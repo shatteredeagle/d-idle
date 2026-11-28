@@ -1,10 +1,11 @@
 ---
 id: TASK-1154
 title: 'specfix: record owner answers to the legit-hero spec questions'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T18:35:00Z'
+updated_date: '2026-11-28T18:48:00Z'
 labels:
   - docs
   - research

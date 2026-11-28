@@ -72,7 +72,6 @@
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json`<br>`docs/probes/autoalloc-lab-2026-11-28.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | d2tools | proposed | - | `docs/research/d2-tooling-landscape-2026-11-28.md` | - |
-| specfix | proposed | - | `docs/design/legit-hero-generator-2026-11-28.md`<br>`docs/process/test-heroes.md`<br>`docs/process/gamecode-guard.md` | - |
 | decisions | proposed | - | `docs/decisions.md`<br>`docs/process/test-heroes.md`<br>`docs/probes/test-characters.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
