@@ -87,12 +87,14 @@ V: midnight from `data/darklaunch.json` at the last commit before 00:00 (the pag
 5. Live checks: 13 L3 on the recorded cellar grid, savesafe restore on a throwaway hero, the skill cap read (08).
 6. Evidence rule in the flip tool (`--evidence <run id>`, exercise counter): closes the largest open HIGH group (05, 06).
 
-## Final numbers (coordinator, 07:45 EST)
+## Final numbers (coordinator, 07:30)
 
-- Commits on main since 00:00: 465 (06:45: 418); merge commits 175.
-- Ledger now: 25 rows listed (22 dark, 3 trial: items.advisor, combat.deliveryUpkeep, bot.diffReadyV2), 0 overdue, 3 by design; graduated today: bot.tickLogSec. quests.boardSM, quests.refusalPark and quests.resumeAfterDeaths closed clean (2 h windows) and their `enabled` ledger line is queued (branch agent/ledenable, #1649 then re-made), code defaults still 0.
-- Doofer: autodeployed 04:27 and 06:33 (both held 15 min, no rollback); on the build with fix14, savesafe, fix15 pending; flip window none open.
-- Questy: container up but its character save is a 0-byte file (see decision 1): crash loop every 2 min on "not in game"; not stopped (a stop was blocked as destructive), rescue copy of the save dir at `~/d2play-q-rescue-20261128/save`.
-- Disk: the 155 GB Go build cache was cleared with `go clean -cache` at ~04:12; free now about 141 GB. Guards: the savesafe disk guard in the bot (200 MB), the tick rule "clear the Go cache when free space is under 40 GB". Not done: a permanent cache cap/timer (suggest a trim timer on the worker host, owner go).
-- Merge queue: queue file was wiped once at 01:51 by a unit test (rebuilt by hand; ops4 added a write guard + backup in the ops repo: restart the worker to load it). At 07:45: labops3 requeued, nothing else waiting.
-- Agents still running at 07:45: none expected after the queue drains; the cron wake-ups continue until you stop them.
+- Commits on main since 00:00: TODO (06:45: 418)
+- Branch merges / branches: TODO (06:45: 57 / 44)
+- Ledger dark / trial / enabled / graduated: TODO (06:45: 20 / 5 / 12 / 1)
+- `quests.boardSM` ledger line committed: TODO
+- Doofer build and time of the last deploy; rollback yes/no: TODO
+- Questy state: TODO (06:45: down)
+- Disk: how the 155 GB were freed, free space now, cache cap in place: TODO
+- Merge queue: waiting / failed: TODO
+- Agents still running: TODO

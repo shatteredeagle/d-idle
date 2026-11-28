@@ -1,0 +1,38 @@
+---
+id: TASK-1137
+title: 'amazonbow: a fresh Amazon on the default bow table loses her javelin, never wears a bow and levels by bare Attack (clvl 10 after 700 virtual minutes)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-28T11:34:00Z'
+labels:
+  - bot
+  - bug
+dependencies:
+  - TASK-1109
+priority: medium
+ordinal: 540000
+card: "amazonbow"
+lane: next
+owns:
+  - "internal/plandata/"
+  - "internal/bot/"
+  - "tools/provingground/scenarios/amazon-assassin.json"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Lab 2026-11-28 on main 88afb1633 (docs/probes/lab-night-results-2026-11-28c.md), amazon.level-1-30 seed 11, fresh hero, zero setup writes: RED after the full 700 virtual minutes, level 10 (wanted 30), skillsspent 10. All 3705 kills read last_skill=Attack; the points went to Fire Arrow 8, Magic Arrow 1, Multiple Shot 1. worn at zone entry reads 4:1/47 5:2/328 (javelin and buckler) for the first 42 entries and only the buckler afterwards; gear risk: medium (no weapon equipped (yours to equip)). The loot lines skip Short Bows for no room (35 lines), the purse stays near zero (invariant economy-stall 285, gold 31 at the end, town-thrash 155, field-entry-no-kit 142) and 346 of the 700 minutes pass in the Blood Moor. The three other fresh classes of the same run killed with a class skill. Done when the three criteria hold.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The cause of the empty weapon slot is named from the lab log (run dir 20261128-052533 of the labops3 lab checkout: worn reads 4:1/47 for 42 zone entries, then never a weapon again), tagged V or U
+- [ ] #2 A fresh Amazon on amazon_bow_normal30 gets and wears a bow with arrows (bought or picked up) before the first bow skill point is spent, or the default table for a fresh Amazon is the javelin one; the rule is data of the build, tested for the Amazon and one other class whose first skill needs a weapon type
+- [ ] #3 amazon.level-1-30 on the lab: kills by a class skill, not only Attack, and the level line of the scenario is met or the remaining gap is named
+<!-- AC:END -->
