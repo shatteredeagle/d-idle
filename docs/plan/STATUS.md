@@ -60,6 +60,9 @@
 | drilldrivers | proposed | - | `internal/combat/`<br>`tools/provingground/scenarios/combatdrills.json`<br>`tools/provingground/scenarios/necro.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | fix14 | proposed | - | `internal/admit/`<br>`internal/quest/objective.go`<br>`internal/bot/`<br>`internal/combat/`<br>`internal/vaultkeep/`<br>`internal/arbiter/`<br>`internal/town/` | - |
 | zonek | proposed | - | `internal/survival/`<br>`docs/survival/zonemodel.md` | - |
+| missilekind | proposed | - | `internal/combat/`<br>`internal/d2/`<br>`tools/provingground/scenarios/evidence.json` | - |
+| amazonbow | proposed | - | `internal/plandata/`<br>`internal/bot/`<br>`tools/provingground/scenarios/amazon-assassin.json` | - |
+| auraoffclass | proposed | - | `internal/bot/` | - |
 | designbrief | proposed | - | `docs/research/design-brief-v1.md` | - |
 | fix15 | proposed | - | `cmd/d2bot`<br>`internal/bot` | - |
 | navdodge | proposed | - | `internal/nav/`<br>`internal/combat/`<br>`tools/provingground/scenarios/navexit.json`<br>`tools/provingground/scenarios/evidence.json`<br>`tools/provingground/golden/` | - |
@@ -206,6 +209,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 0f4612ace 11-28 08:40 `Merge agent/labops3: lab night results 2026-11-28c (docs, cards)` (labops3)
+- 9ceb62efd 11-28 07:45 `Merge agent/brief2: morning briefing final numbers (docs)` (brief2)
 - 3b9260e75 11-28 07:30 `Merge agent/navdodge: navdodge: ExitTo door toward an unproven strip, missile dodge outcomes (TASK-1102/1136)` (navdodge)
 - 814132659 11-28 07:29 `Merge branch 'main' into navdodge` (-)
 - 16a74dccf 11-28 07:20 `Merge agent/replan: replan: poverty-mode level guard no longer cancels every tick (TASK-1143)` (replan)
@@ -214,6 +219,4 @@
 - d3444152f 11-28 07:18 `Merge branch 'main' into nightlog` (-)
 - 765e0d225 11-28 07:09 `Merge agent/clsfix: clsfix: toggled-aura facts for mastery passives, amazon gear in scenario (TASK-1139/1137)` (clsfix)
 - d9bdaf6d9 11-28 07:07 `Merge branch 'main' into clsfix` (-)
-- 6b1d500c3 11-28 07:06 `Merge agent/zonek: zonek: hero k counts move time per kill (TASK-1135)` (zonek)
-- 93f8fe336 11-28 07:05 `Merge branch 'main' into zonek` (-)
 <!-- statusgen:end -->

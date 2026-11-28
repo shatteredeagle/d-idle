@@ -278,6 +278,8 @@ internal/arbiter/replay.go  live-agent  ticklog
 internal/arbiter/replay_ticklog_test.go  live-agent  ticklog
 internal/bot  credit-runner  fix15
 internal/bot/  credit-runner  act2night
+internal/bot/  credit-runner  amazonbow
+internal/bot/  credit-runner  auraoffclass
 internal/bot/  credit-runner  cainfix3
 internal/bot/  credit-runner  cainspin
 internal/bot/  credit-runner  clsfix
@@ -318,6 +320,7 @@ internal/combat/  credit-runner  dlv-mark
 internal/combat/  credit-runner  dlv-upkeep-state
 internal/combat/  credit-runner  drilldrivers
 internal/combat/  credit-runner  fix14
+internal/combat/  credit-runner  missilekind
 internal/combat/  credit-runner  navdodge
 internal/combat/  live-agent  dlv-aim-corpse
 internal/combat/  live-agent  dlv-aim-point
@@ -334,6 +337,7 @@ internal/combat/fighter.go  live-agent  agencyp1b
 internal/combat/fighter.go  live-agent  inputl3
 internal/combat/portalverb.go  live-agent  inputl3
 internal/combat/portalverb_test.go  live-agent  inputl3
+internal/d2/  credit-runner  missilekind
 internal/d2dcombat/  live-agent  dlv-press
 internal/d2dctl/fake/fake.go  credit-runner  inputl4
 internal/d2dctl/fake/fake.go  live-agent  inputl3
@@ -386,6 +390,7 @@ internal/nav/  credit-runner  summonerstall
 internal/nav/  live-agent  dlv-move-tele
 internal/nav/cellar3gate_test.go  live-agent  cellar3gate
 internal/nav/exit.go  live-agent  cellar3gate
+internal/plandata/  credit-runner  amazonbow
 internal/plandata/act2plan.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_leveling_normal30.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_summoner_endgame90.json  live-agent  epic-class-necromancer
@@ -522,6 +527,7 @@ tools/provingground/pgenv.sh  credit-runner  pgledgeron
 tools/provingground/pgenv_test.sh  credit-runner  pgledgeron
 tools/provingground/run.sh  credit-runner  pgledgeron
 tools/provingground/scenarios  credit-runner  pgfix
+tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  clsfix
 tools/provingground/scenarios/board.json  credit-runner  bsmnight
 tools/provingground/scenarios/board.json  live-agent  bsmdef
@@ -529,6 +535,7 @@ tools/provingground/scenarios/cain.json  credit-runner  cainfix3
 tools/provingground/scenarios/cain.json  credit-runner  pgearned
 tools/provingground/scenarios/combatdrills.json  credit-runner  drilldrivers
 tools/provingground/scenarios/combatdrills.json  credit-runner  drillskills
+tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/evidence.json  credit-runner  navdodge
 tools/provingground/scenarios/navexit.json  credit-runner  navdodge
 tools/provingground/scenarios/necro-acts.json  live-agent  epic-class-necromancer
