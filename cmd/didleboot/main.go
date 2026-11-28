@@ -105,11 +105,12 @@ func realMain(args []string) int {
 	if devOn() {
 		b.Policy = DevPolicy()
 		os.MkdirAll(layout.Root, 0o755)
-		if pid, ok := otherShimRunning(layout, os.Getpid(), func(p int) ([]byte, error) { return os.ReadFile(fmt.Sprintf("/proc/%d/cmdline", p)) }); ok {
+		if pid, ok := otherShimRunning(layout, os.Getpid(), realProc()); ok {
 			fmt.Fprintf(os.Stderr, "didleboot: another boot shim is already running (pid %d); not starting a second one. Use `boot check-now` or `boot rollback-now` to talk to it.\n", pid)
 			return 1
 		}
-		os.WriteFile(pidFile(layout), []byte(strconv.Itoa(os.Getpid())+"\n"), 0o644)
+		writeShimPid(layout, os.Getpid(), realProc())
+		defer os.Remove(pidFile(layout)) // a clean stop leaves no stale pid behind
 	}
 	var reload atomic.Bool
 	b.Reload = func() bool { return reload.CompareAndSwap(true, false) }

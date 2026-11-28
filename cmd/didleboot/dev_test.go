@@ -206,26 +206,81 @@ func TestCheckNowAgainstDevDir(t *testing.T) {
 	}
 }
 
-// Drill finding: a second shim must not take over boot.pid of a running one.
+// Drill finding: a second shim must not take over boot.pid of a running one; canary finding: a pid file that
+// survived `docker restart` names a pid that is live again (reused) and must not block the start.
 func TestOtherShimRunning(t *testing.T) {
+	mk := func(cmd string, ticks uint64, at time.Time, ppids map[int]int) procView {
+		return procView{
+			cmdline: func(pid int) ([]byte, error) {
+				if cmd == "" {
+					return nil, os.ErrNotExist
+				}
+				return []byte(cmd), nil
+			},
+			start: func(pid int) (uint64, time.Time, error) {
+				if cmd == "" {
+					return 0, time.Time{}, os.ErrNotExist
+				}
+				return ticks, at, nil
+			},
+			ppid: func(pid int) (int, error) {
+				if pp, ok := ppids[pid]; ok {
+					return pp, nil
+				}
+				return 0, os.ErrNotExist
+			},
+		}
+	}
+	boot := "/opt/didle/boot\x00"
+	old := time.Now().Add(-time.Hour)
 	l := selfupdate.Layout{Root: t.TempDir()}
-	alive := func(pid int) ([]byte, error) { return []byte("/opt/didle/boot\x00"), nil }
-	dead := func(pid int) ([]byte, error) { return nil, os.ErrNotExist }
-	other := func(pid int) ([]byte, error) { return []byte("sleep\x0060\x00"), nil }
-	if _, ok := otherShimRunning(l, 50, alive); ok {
+	if _, ok := otherShimRunning(l, 50, mk(boot, 7, old, nil)); ok {
 		t.Error("no pid file: reported a shim")
 	}
-	os.WriteFile(pidFile(l), []byte("4242\n"), 0o644)
-	if pid, ok := otherShimRunning(l, 50, alive); !ok || pid != 4242 {
-		t.Errorf("live shim not seen: %d %v", pid, ok)
+	write := func(s string) { os.WriteFile(pidFile(l), []byte(s), 0o644) }
+	write("4242 777\n")
+	if pid, ok := otherShimRunning(l, 50, mk(boot, 777, old, nil)); !ok || pid != 4242 {
+		t.Errorf("real live second shim not seen: %d %v", pid, ok)
 	}
-	if _, ok := otherShimRunning(l, 4242, alive); ok {
-		t.Error("our own pid counted as another shim (restart of the container reuses the file)")
+	if _, ok := otherShimRunning(l, 50, mk(boot, 999, old, nil)); ok {
+		t.Error("stale pid reused by a process with another start time blocked the start")
 	}
-	if _, ok := otherShimRunning(l, 50, dead); ok {
+	if _, ok := otherShimRunning(l, 4242, mk(boot, 777, old, nil)); ok {
+		t.Error("our own pid counted as another shim")
+	}
+	if _, ok := otherShimRunning(l, 50, mk(boot, 777, old, map[int]int{50: 20, 20: 4242})); ok {
+		t.Error("an ancestor counted as another shim")
+	}
+	if _, ok := otherShimRunning(l, 50, mk("", 0, old, nil)); ok {
 		t.Error("stale pid (process gone) blocked the start")
 	}
-	if _, ok := otherShimRunning(l, 50, other); ok {
+	if _, ok := otherShimRunning(l, 50, mk("sleep\x0060\x00", 777, old, nil)); ok {
 		t.Error("pid reused by another program blocked the start")
+	}
+	write("4242\n") // legacy file: pid only
+	if _, ok := otherShimRunning(l, 50, mk(boot, 1, old, nil)); !ok {
+		t.Error("legacy file, process older than the file: a real shim was missed")
+	}
+	if _, ok := otherShimRunning(l, 50, mk(boot, 1, time.Now().Add(time.Hour), nil)); ok {
+		t.Error("legacy file, process newer than the file: reused pid blocked the start")
+	}
+	write("garbage\n")
+	if _, ok := otherShimRunning(l, 50, mk(boot, 1, old, nil)); ok {
+		t.Error("garbage file blocked the start")
+	}
+}
+
+func TestWriteShimPidRoundTrip(t *testing.T) {
+	l := selfupdate.Layout{Root: t.TempDir()}
+	p := realProc()
+	writeShimPid(l, os.Getpid(), p)
+	raw, _ := os.ReadFile(pidFile(l))
+	if f := strings.Fields(string(raw)); len(f) != 2 {
+		t.Fatalf("pid file %q has no start time", raw)
+	}
+	// seen from a different "self", our own live process must be recognised as the recorded shim when it is named boot
+	p.cmdline = func(int) ([]byte, error) { return []byte("boot\x00"), nil }
+	if pid, ok := otherShimRunning(l, 1<<30, p); !ok || pid != os.Getpid() {
+		t.Errorf("round trip failed: %d %v", pid, ok)
 	}
 }

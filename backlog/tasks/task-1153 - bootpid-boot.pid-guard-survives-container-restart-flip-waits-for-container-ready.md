@@ -1,0 +1,36 @@
+---
+id: TASK-1153
+title: 'bootpid: boot.pid guard survives container restart; flip waits for container ready'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-28T16:46:00Z'
+labels:
+  - container
+  - bug
+dependencies: []
+priority: medium
+ordinal: 545000
+card: "bootpid"
+lane: next
+owns:
+  - "cmd/didleboot"
+  - "tools/flip"
+exclusive: []
+contracts: []
+result: "boot.pid holds pid+start time, own ancestors and stale files ignored, removed on clean exit; flip waits for the container (240 s) before verify, write and restart, pending write retry idempotent. Offline tests only, not verified live."
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 otherShimRunning ignores a reused pid, ancestors, stale files; keeps real second shim guard
+- [x] #2 flip verify/restore wait for container ready (bounded 240 s), pending write retry idempotent
+<!-- AC:END -->

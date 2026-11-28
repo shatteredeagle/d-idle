@@ -54,6 +54,11 @@ class FakeSandbox:
     def measured_run(self):
         return self.run
 
+    def ready(self):
+        if getattr(self, "settling", 0) > 0:
+            self.settling -= 1
+            raise F.NotReady("container is restarting")
+
     def read_tuning(self):
         return self.tuning
 
@@ -122,6 +127,55 @@ class FlipTest(unittest.TestCase):
         self.assertTrue(w["tag"].startswith("bak-flip-"))
         self.assertEqual(self.row()["status"], "trial")
         self.assertEqual(self.row()["trial_started"], "2026-11-26T12:00:00Z")
+
+    def test_verify_waits_for_a_restarting_container(self):
+        orig_restart = self.sb.restart
+        def restart():
+            orig_restart()
+            self.sb.settling = 6  # the restart returned, the container needs 6 probes (30 s) to answer
+        self.sb.restart = restart
+        orig = self.sb.read_tuning
+        def read():
+            self.assertEqual(getattr(self.sb, "settling", 0), 0, "read before the container was ready")
+            return orig()
+        self.sb.read_tuning = read
+        self.flip()
+        self.assertEqual(self.sb.restarts, 1)  # no second restart while settling
+
+    def test_never_ready_is_not_reported_as_missing_file(self):
+        orig_restart = self.sb.restart
+        def restart():
+            orig_restart()
+            self.sb.settling = 10 ** 6
+        self.sb.restart = restart
+        with self.assertRaises(F.FlipError) as c:
+            self.flip()
+        self.assertNotIn("missing", str(c.exception))
+        self.assertIn("not ready", " ".join(self.out) + str(c.exception))
+
+    def test_missing_file_on_a_ready_container_still_fails(self):
+        self.sb.restart = lambda: setattr(self.sb, "tuning", None)
+        with self.assertRaises(F.FlipError):
+            self.flip()
+        self.assertTrue(any("missing" in o for o in self.out))
+
+    def test_pending_write_retry_is_idempotent(self):
+        self.flip()
+        w = self.f.store.get("sb1")
+        w["revert_reason"], w["pending"] = "x", "write: container is restarting"
+        self.sb.tuning = w["backup"]  # the values are already the backup's
+        n = self.sb.restarts
+        self.assertTrue(self.f.revert(w, "x"))
+        self.assertEqual(self.sb.restarts, n)  # no restart
+        self.assertIsNone(self.f.store.get("sb1"))
+
+    def test_restore_waits_before_write_and_restart(self):
+        self.flip()
+        w = self.f.store.get("sb1")
+        self.sb.settling = 3
+        self.assertTrue(self.f.revert(w, "x"))
+        self.assertEqual(self.sb.settling, 0)
+        self.assertEqual(json.loads(self.sb.tuning), json.loads(ENVELOPE))
 
     def test_breach_in_window_reverts(self):
         self.flip()
@@ -734,3 +788,28 @@ for _n, _m in vars(_Flipfix2).items():
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SandboxReady(unittest.TestCase):
+    def mk(self, answers):
+        sb = F.Sandbox.__new__(F.Sandbox)
+        sb.instance, sb.path, sb.run = "c1", "/t.json", []
+        def x(args, stdin=None, timeout=120):
+            a = answers.pop(0)
+            if isinstance(a, Exception):
+                raise a
+            return a
+        sb._x = x
+        return sb
+
+    def test_restarting_container_is_not_ready(self):
+        with self.assertRaises(F.NotReady):
+            self.mk(["true true\n"]).ready()
+        with self.assertRaises(F.NotReady):
+            self.mk(["true false\n", F.FlipError("docker exec failed: container is restarting")]).ready()
+        self.mk(["true false\n", ""]).ready()
+
+    def test_read_distinguishes_missing_from_not_ready(self):
+        self.assertIsNone(self.mk([F.FlipError("cat failed"), "true false\n", ""]).read_tuning())
+        with self.assertRaises(F.NotReady):
+            self.mk([F.FlipError("cat failed"), "false false\n"]).read_tuning()

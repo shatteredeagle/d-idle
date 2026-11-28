@@ -140,6 +140,10 @@ def load_env(root=None):
     return env
 
 
+class NotReady(FlipError):
+    """The container is restarting or not answering `docker exec`: a wait, not a verdict about any file."""
+
+
 class Sandbox:
     """The four things the tool needs from a sandbox. Tests replace this class with a fake."""
 
@@ -183,11 +187,24 @@ class Sandbox:
         out = self._x(["docker", "exec", self.instance, "sh", "-c", script], timeout=PROBE_S)
         return next((l.strip() for l in out.splitlines() if l.strip()), "")
 
+    def ready(self):
+        """State.Running and a working `docker exec true`; raises NotReady otherwise."""
+        try:
+            out = self._x(["docker", "inspect", "--format", "{{.State.Running}} {{.State.Restarting}}", self.instance], timeout=PROBE_S)
+            if out.split() != ["true", "false"]:
+                raise NotReady(f"container {self.instance} is not running ({out.strip()})")
+            self._x(["docker", "exec", self.instance, "true"], timeout=PROBE_S)
+        except NotReady:
+            raise
+        except FlipError as e:
+            raise NotReady(f"container {self.instance} not ready: {e}") from None
+
     def read_tuning(self):
         try:
             return self._x(["docker", "exec", self.instance, "cat", self.path])
         except FlipError:
-            return None  # no file yet: the profile applies
+            self.ready()  # raises NotReady when the container is the problem
+            return None  # container fine, no file yet: the profile applies
 
     def write_tuning(self, text):
         """Atomic and checked: the text travels as a base64 ARGUMENT (labrun does not forward stdin; an empty file once
@@ -388,15 +405,39 @@ class Flipper:
         self.dry = dry_run
         self.reflip = reflip
         self.verify_s = int(self.env.get("D2_FLIP_VERIFY_S", 240))
+        self.ready_s = int(self.env.get("D2_FLIP_READY_S", 240))
+
+    def wait_ready(self, sb):
+        """Block until the container runs and answers docker exec (bounded by D2_FLIP_READY_S, default 240 s). Never
+        starts a restart itself. A sandbox without ready() (the test fake) is always ready."""
+        ready = getattr(sb, "ready", None)
+        waited = 0
+        while ready:
+            try:
+                ready()
+                return
+            except NotReady as e:
+                if waited >= self.ready_s:
+                    raise NotReady(f"container not ready after {waited}s: {e}") from None
+            self.sleep(5)
+            waited += 5
 
     def verify(self, sb, knobs):
         """Wait for `ops status --why` to show the flipped value among the live knobs (the new child read the file).
         Returns the hard counters (since, counts) of the new child; FlipError when the value never shows."""
+        self.wait_ready(sb)  # the restart returns before the container answers; a missing file is judged only after that
         waited, last = 0, "no answer"
         while True:
             # A flip always leaves a non-empty file; zero bytes (or none) after the restart is a hard failure, not a
             # wait: the bot quarantines an empty file and runs on defaults, so the live check below could mislead.
-            txt = sb.read_tuning()
+            try:
+                txt = sb.read_tuning()
+            except NotReady as e:
+                if waited >= self.verify_s:
+                    raise FlipError(f"verify failed: {e}") from None
+                self.sleep(5)
+                waited += 5
+                continue
             if txt is None or not txt.strip():
                 raise FlipError("verify failed: tuning file is " + ("missing" if txt is None else "zero bytes") + " after the restart")
             try:
@@ -441,6 +482,7 @@ class Flipper:
         if not self.dry and not heartbeat_alive(self.store.d, self.clock()):
             self.out("WARNING: no watcher is alive (no fresh heartbeat): this window will not be watched or reverted. "
                      "Start `flip.py watch --daemon` (see `flip.py watch --install-unit`)")
+        self.wait_ready(sb)  # a flip never starts into a container that is still settling from an earlier restart
         before = sb.read_tuning()
         if before is not None and not before.strip():
             raise FlipError("tuning file is zero bytes before the flip: restore it from tuning.json.bak first (the bot would run on defaults)")
@@ -460,6 +502,7 @@ class Flipper:
             return w
         self.store.put(instance, w)  # the backup is on disk before any knob moves
         try:
+            self.wait_ready(sb)
             sb.write_tuning(new_text)
             if sb.read_tuning() != new_text:  # the file must be exactly what was meant BEFORE anything restarts
                 raise FlipError("written tuning differs from the intended text")
@@ -504,10 +547,18 @@ class Flipper:
 
     # --- restore / revert ---------------------------------------------------------------------------------
     def _restore(self, sb, w):
-        """Put the backup back and restart. Sets w['pending'] to the step that failed ('' when done)."""
+        """Put the backup back and restart. Sets w['pending'] to the step that failed ('' when done). Waits for the
+        container first (never writes into, or restarts, a container that is still settling). A retry of a pending
+        write whose knob values are already the backup's drops the record without a restart."""
+        retry = w.get("pending", "").startswith("write")
         w["pending"] = ""
-        if w["pending"] == "" and not w.get("restored"):
+        if not w.get("restored"):
             try:
+                self.wait_ready(sb)
+                if retry and self._already_restored(sb, w):
+                    w["restored"] = True
+                    self.out(f"RESTORE {w['instance']}: knob values already equal the backup; pending dropped, no restart")
+                    return
                 if w["backup"] is None:
                     sb.remove_tuning()
                 else:
@@ -517,9 +568,23 @@ class Flipper:
                 w["pending"] = f"write: {e}"
                 return
         try:
+            self.wait_ready(sb)
             sb.restart()
         except Exception as e:
             w["pending"] = f"restart: {e}"
+
+    @staticmethod
+    def _knob_values(text, knobs):
+        try:
+            ov = json.loads(text).get("data", {}).get("overrides", {}) if text and text.strip() else {}
+        except (ValueError, AttributeError):
+            return None
+        return {k: ov.get(k) for k in knobs}
+
+    def _already_restored(self, sb, w):
+        want = self._knob_values(w["backup"], w["knobs"])
+        have = self._knob_values(sb.read_tuning(), w["knobs"])
+        return want is not None and want == have
 
     def revert(self, w, reason):
         sb = self.make(w["instance"])
