@@ -29,5 +29,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Test with Questy's listing passes
+- [x] #1 Test with Questy's listing passes
 <!-- AC:END -->
