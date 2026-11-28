@@ -1,33 +1,22 @@
 package bot
 
 import (
-	"bytes"
 	"context"
-	"log/slog"
-	"strings"
 	"testing"
 	"time"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/env"
 )
 
 type mercTownFake struct {
 	*fakeTown
-	hires, revives int
-	hireOK         bool
-	unverified     bool
+	hires  int
+	hireOK bool
 }
 
 func (m *mercTownFake) HireMerc(context.Context, *d2.Snapshot) (bool, error) {
 	m.hires++
 	return m.hireOK, nil
-}
-
-func (m *mercTownFake) ReviveMerc(_ context.Context, u bool) (bool, error) {
-	m.revives++
-	m.unverified = u
-	return true, nil
 }
 
 func townSnap(area, gold int, mons ...d2.Unit) *d2.Snapshot {
@@ -60,23 +49,20 @@ func TestMercHireChore(t *testing.T) {
 	}
 }
 
-func TestMercReviveKnob(t *testing.T) {
-	for _, on := range []bool{false, true} {
-		rg := newRig(t, func(_ *Config, _ *Deps, tn *env.Tuning) { tn.Bot.MercReviveUnverified = on })
-		mt := &mercTownFake{fakeTown: rg.town}
-		rg.r.d.Town = mt
-		r := rg.r
-		r.merc.known = true // hired earlier this run
-		s := townSnap(areaLutGholein, 50000)
-		r.resInput(s)
-		r.e.Clock.Sleep(mercGoneAfter + time.Second)
-		got := r.mercWanted(s)
-		if on && got != "revive" || !on && got != "" {
-			t.Errorf("knob %v: got %q", on, got)
-		}
-		if in := r.resInput(s); !in.MercKnown || !in.MercDead() {
-			t.Errorf("sticky known merc must read dead: %+v", in)
-		}
+// The legacy chore never revives: a dead known merc is the d2dmerc wire's job.
+func TestMercLegacyDoesNotRevive(t *testing.T) {
+	rg := newRig(t)
+	rg.r.d.Town = &mercTownFake{fakeTown: rg.town}
+	r := rg.r
+	r.merc.known = true // hired earlier this run
+	s := townSnap(areaLutGholein, 50000)
+	r.resInput(s)
+	r.e.Clock.Sleep(mercGoneAfter + time.Second)
+	if got := r.mercWanted(s); got != "" {
+		t.Errorf("got %q", got)
+	}
+	if in := r.resInput(s); !in.MercKnown || !in.MercDead() {
+		t.Errorf("sticky known merc must read dead: %+v", in)
 	}
 }
 
@@ -108,42 +94,5 @@ func TestDifficultyForResistGate(t *testing.T) {
 	ok := d2.Resists{Fire: 75, Cold: 75, Lightning: 75, Poison: 50}
 	if got := p.DifficultyFor(36, 0, &ok); got != "nightmare" {
 		t.Errorf("capped: %s", got)
-	}
-}
-
-// A dead merc with the revive knob off used to say nothing at all (2026-11-27: Doofer's stayed dead 22 minutes).
-func TestMercDeadReviveOffIsVisible(t *testing.T) {
-	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
-		t.Run(class.String(), func(t *testing.T) {
-			rg := newRig(t)
-			var buf bytes.Buffer
-			rg.r.e.Log = slog.New(slog.NewTextHandler(&buf, nil))
-			rg.r.d.Town = &mercTownFake{fakeTown: rg.town}
-			r := rg.r
-			r.merc.known = true
-			s := townSnap(areaLutGholein, 50000)
-			s.Player.Class = class
-			r.resInput(s)
-			r.e.Clock.Sleep(mercGoneAfter + time.Second)
-			if got := r.mercWanted(s); got != "" {
-				t.Fatalf("knob off must not revive: %q", got)
-			}
-			if !strings.Contains(buf.String(), "revive off (bot.mercReviveUnverified)") || !strings.Contains(buf.String(), "merc dead since 0m") {
-				t.Errorf("no visible refusal line:\n%s", buf.String())
-			}
-			var found bool
-			for _, f := range r.Explain().Refusals {
-				found = found || f.What == "merc revive" && strings.Contains(f.Need, "bot.mercReviveUnverified=0")
-			}
-			if !found {
-				t.Errorf("no /api/explain refusal: %+v", r.Explain().Refusals)
-			}
-			n := strings.Count(buf.String(), "revive off")
-			r.e.Clock.Sleep(time.Minute)
-			r.mercWanted(s)
-			if strings.Count(buf.String(), "revive off") != n {
-				t.Error("the line repeated inside its spacing")
-			}
-		})
 	}
 }

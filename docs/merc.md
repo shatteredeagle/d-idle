@@ -37,7 +37,7 @@ Plan v2 names `merc_equip`/`merc_strip`/`merc_reqcheck`; this package uses the `
 `merc.Reader`: `State() (MercState, error)` (class, owned, alive, life %, merc level, aura if the caller kept it, own Str/Dex with `StatsKnown`, gear per slot with name/base/kind/sockets/ethereal/defense/damage/life/resists/requirements/footprint, `FreeCells`; `Known` false when unreadable) and `Offers() ([]HireOffer, error)` (rows of the open hire window: row, class, aura or arrow skill, level, price; error when no window is open).
 `merc.Actor`: `Hire(ctx, row) (paid, err)`, `Revive(ctx) (paid, err)`, `Equip(ctx, slot, item)`, `Unequip(ctx, slot)`, `GiveHealing(ctx)`. Each verifies itself (gold delta, slot content) and returns the price actually paid so the log line carries the truth.
 Context supplied by the caller (`Ctx`): gold (carried plus stash), kit gold, difficulty, act, player class, bow/javelin flag, Blood Raven skipped flag, first-Lut-Gholein-visit flag per difficulty, TP and potion flags, revives and merc deaths in the last 60 minutes.
-Wiring later: call the policy from the town visit; install `task.MercAlive = merc.AliveHook(r)`; map `bot.mercReviveUnverified` to "revive path verified".
+Wiring later: call the policy from the town visit; install `task.MercAlive = merc.AliveHook(r)`. (The `bot.mercReviveUnverified` knob was retired 2026-11-28; the d2dmerc wire revives.)
 
 ## UNVERIFIED (probe list, plan M4; throwaway character, ledgered cheats only)
 1. Hire window rows: layout, scroll, whether level/price columns read as the formula says (`OfferedLevel`, `HireCost`: S), whether Kashya lists rows before Blood Raven dies, and whether the free-reward row shows 0 gold or a flag. Hire payment source (carried vs stash).
