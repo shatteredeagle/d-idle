@@ -1,10 +1,11 @@
 ---
 id: TASK-1145
 title: 'fastlane: ship on by default; dark launch only for risky changes'
-status: In Progress
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-11-28T14:18:00Z'
+updated_date: '2026-11-28T14:44:00Z'
 labels:
   - ops
   - chore
