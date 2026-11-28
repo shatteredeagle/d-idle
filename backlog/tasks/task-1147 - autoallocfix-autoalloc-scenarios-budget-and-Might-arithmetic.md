@@ -1,0 +1,34 @@
+---
+id: TASK-1147
+title: 'autoallocfix: autoalloc scenarios budget and Might arithmetic'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-28T14:19:00Z'
+labels:
+  - ops
+  - drill
+dependencies: []
+priority: low
+ordinal: 542000
+card: "autoallocfix"
+lane: next
+owns:
+  - "tools/provingground/scenarios/autoalloc.json"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: S
+
+Lab 2026-11-28 (docs/probes/autoalloc-lab-2026-11-28.md): the 10 virtual minute budget ends the run in about 35 s wall, before the 40 s and 50 s api triggers and before the 3 s allocator ticker has spent a Paladin's 10 points; follows-build wants Might 8 but the banked hero has no Den of Evil point. Scenario data only; a lockstep-aware ticker is a separate question.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 points.autoalloc-refuses-locked-switch is GREEN as shipped (budget in wall seconds covers the 50 s trigger)
+- [ ] #2 follows-build expects Might 7 (no Den quest point) and the sorc twin its own arithmetic; both GREEN on the lab
+<!-- AC:END -->
