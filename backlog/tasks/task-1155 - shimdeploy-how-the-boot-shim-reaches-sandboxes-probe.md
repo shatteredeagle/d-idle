@@ -1,10 +1,11 @@
 ---
 id: TASK-1155
 title: 'shimdeploy: how the boot shim reaches sandboxes (probe)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T18:36:00Z'
+updated_date: '2026-11-28T18:44:00Z'
 labels:
   - container
   - probe
