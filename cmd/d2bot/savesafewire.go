@@ -44,9 +44,9 @@ func saveNotices() []string {
 
 // repairSaveAtStart runs before d2d is started: a missing, empty or corrupt character file comes back from the newest
 // valid backup. It must run before classForStart, which reads an empty file as "no save" and lets d2d create a new hero.
-func repairSaveAtStart(home, state, name string, log *slog.Logger) {
+func repairSaveAtStart(home, state, name string, log *slog.Logger) (restored bool) {
 	if home == "" || state == "" || name == "" {
-		return
+		return false
 	}
 	saveNoticeState.Store(&state)
 	rep, ok, err := savesafe.Repair(d2dSaveFolder(home), state, name, savesafe.FreeBytes, time.Now())
@@ -56,6 +56,18 @@ func repairSaveAtStart(home, state, name string, log *slog.Logger) {
 	case ok:
 		log.Error(rep.String(), "char", name, "broken", rep.Broken, "note", "progress since that backup is lost")
 	}
+	return ok && err == nil
+}
+
+// repairSaveUnlessLive is the start-up repair with its one precondition: no d2d listens on the control socket. A save
+// is never renamed or replaced under a running game (review 15 H1: a torn read of a file d2d was writing failed the
+// checksum and an older backup went over the live file).
+func repairSaveUnlessLive(live bool, sock, home, state, name string, log *slog.Logger) {
+	if live {
+		log.Warn("save repair skipped: a d2d listens on the control socket", "sock", sock, "char", name)
+		return
+	}
+	repairSaveAtStart(home, state, name, log)
 }
 
 // startSaveGuard runs the rolling backup until ctx ends. The clock is the wall clock: a backup every ten real minutes
