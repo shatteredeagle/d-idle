@@ -1,10 +1,22 @@
 # Legit-constrained test heroes: plan and spec (2026-11-28)
 
-> status: proposal (card herogen, TASK-1152, owner request 2026-11-28). Nothing here is built; no game, no lab slot and no sandbox was touched. Consumer cards: the six proposed in section 7. Current process doc for test heroes stays docs/process/test-heroes.md.
+> status: proposal, owner answers recorded 2026-11-28 (card specfix) (card herogen, TASK-1152, owner request 2026-11-28). Nothing here is built; no game, no lab slot and no sandbox was touched. Consumer cards: the six proposed in section 7. Current process doc for test heroes stays docs/process/test-heroes.md.
 
 Tags: V = read in the repo or run today (how is named), S = another doc or common game knowledge, not checked by us, U = unverified. Opinion is marked (opinion).
 
-Inputs read (V): docs/research/d2-tooling-landscape-2026-11-28.md (branch `agent/d2tools`), docs/probes/hero-kit-plan-2026-11-28.md, docs/process/test-heroes.md, data/heroes/*.json, tools/hero-kit/herokit.py, docs/probes/clone-sandbox-2026-11-28.md, docs/probes/test-characters.md, docs/process/gamecode-guard.md, internal/savesafe, internal/cheat/d2s, internal/saves, internal/data, internal/skilltree, internal/points, internal/scenario/hero, internal/plandata/build-sorceress_normal30.json, docs/plan/data/quest-points.json, docs/cheats.md (lab verbs), docs/process/proving-ground.md (pre block, earned saves). No decompiled-code repository was opened.
+Inputs read (V): docs/research/d2-tooling-landscape-2026-11-28.md (branch `agent/d2tools`), docs/probes/hero-kit-plan-2026-11-28.md, docs/process/test-heroes.md, data/heroes/*.json, tools/hero-kit/herokit.py, docs/probes/clone-sandbox-2026-11-28.md, docs/probes/test-characters.md, docs/process/gamecode-guard.md, internal/savesafe, internal/cheat/d2s, internal/saves, internal/data, internal/skilltree, internal/points, internal/scenario/hero, internal/plandata/build-sorceress_normal30.json, docs/plan/data/quest-points.json, docs/cheats.md (lab verbs), docs/process/proving-ground.md (pre block, earned saves). No decompiled-code repository was opened (owner answer 7 below now allows read-only reference use, see 6).
+
+## Owner answers 2026-11-28
+
+| # | question | answer | effect on this spec |
+|---|---|---|---|
+| 1 | sub-tag `CHEATED constrained` and rule E6 | YES. Only played, lab-played or CHEATED-constrained heroes run in long-lived sandboxes (never plain created ones). Constrained proves mechanics only, never behaviour | section 11, test-heroes.md E6 |
+| 2 | item from the vault or an item verb | leaves a hero `played` | item audit must allow vault-recalled and verb-made items; they are not findings |
+| 3 | real game.exe zero-write saves in a corpus | YES, lab-only reference corpus, kept out of the repo and out of public CI | tier T3 of section 5 |
+| 4 | d2d and game.exe disagree | the ORIGINAL GAME wins; log it as a fork issue | triage 2.5(c) |
+| 5 | fork source plus own summary for a quest-reward constant | enough for V; a real save later upgrades it to verified-by-save | card 1 evidence rule |
+| 6 | hardcore, classic, ladder | HARDCORE is earmarked for much later, not out of scope; NON-EXPANSION (classic) and LADDER are ALWAYS out of scope unless the owner says otherwise | H2, risk table |
+| 7 | decompiled-code repositories (redivivus, d2-114d-codex) | READ-ONLY REFERENCE: read to confirm how things should work, never copy code or data into the repo; redivivus is a recreation, not the original, so anything from it is a hint tagged U unless a second source agrees | section 5.7, 9.8, gamecode-guard.md |
 
 ## 0. Verdict in eight lines
 
@@ -43,7 +55,7 @@ Phase 1 rules (no item reader needed):
 | id | rule | source | computed as | status | unit-test oracle |
 |---|---|---|---|---|---|
 | H1 | file is a valid save | `savesafe.Valid` | precondition; not a legit rule | V | existing savesafe tests |
-| H2 | class 0 to 6; expansion, softcore, non-ladder; else `unsupported` (never judged by softcore expansion rules) | save status byte | flag test | V layout (docs/saves.md) | fresh save passes; hardcore flag gives `unsupported` |
+| H2 | class 0 to 6; expansion, softcore, non-ladder; else `unsupported` (never judged by softcore expansion rules; hardcore is earmarked for much later, classic and ladder are always out of scope unless the owner says otherwise) | save status byte | flag test | V layout (docs/saves.md) | fresh save passes; hardcore flag gives `unsupported` (hardcore is earmarked for much later; classic and ladder stay out of scope) |
 | H3 | header level equals stat 12 | save | equality | S | mutation: change one, caught |
 | H4 | experience fits the level | `experience` class column | `ToReach(L) <= exp < ToReach(L+1)` (`data.Experience`) | table V, rule S | L 1 exp 0; the clvl 19 clone; mutation exp+1 level |
 | P1 | stat budget | `charstats` str, dex, int, vit, `StatPerLevel`; const: Lam Esen +5 per difficulty | `sum(4 stats) + unspent(stat 4) == sum(base) + StatPerLevel*(L-1) + 5*lamEsenGranted`; `>` is impossible, `<` is `unchecked` (points lost cannot happen either, but the quest bit is U) | table V, const S | Sorceress and Paladin L 1 (base totals 80 and 85 per data/heroes/rules.json, S), plan table at clvl 24 spends 115 (V counted today) |
@@ -189,44 +201,45 @@ No 1.14d legitimacy validator exists to lean on (S tooling survey; a negative se
 
 Not in any phase: the treasure class reachability proof, duplicate scanning, magic-find statistics, whole-inventory "wealth plausibility".
 
-One thing to settle first (U, open question 2): the sandbox image carries item and vault verbs (V test-characters.md: "item and vault verbs, no lab verbs"; the vault spike created items at ilvl 30 that "are not play-obtainable"). If a played hero can receive an item through a vault recall, an item audit will flag genuinely played heroes. The audit must know which items came back from the vault, or the rule set must allow them.
+Settled (owner answer 2, 2026-11-28): the sandbox image carries item and vault verbs (V test-characters.md: "item and vault verbs, no lab verbs"; the vault spike created items at ilvl 30 that "are not play-obtainable"). An item recalled from the vault or made by an item verb leaves a hero `played`. So the item audit must not flag such items as findings: it either knows which items came back from the vault or the rule set allows them, and the report lists them as `info`.
 
 ## 5. Test strategy
 
 1. Table-free unit tests (default, run everywhere): each rule against hand-built `Tables` with two classes (Sorceress and Paladin, per the build flexibility rule), one passing and one failing hero per rule. No game table in the repo.
 2. Property tests on `Budget`: monotone in level; adding a taken quest reward never lowers an allowance; `Validate(hero built by spending exactly Budget)` is clean; one more point is caught; table-driven over all seven classes when a table cache is present, skipped with a message when not (the pattern main uses for `TestStarterWeapon`).
-3. Golden corpus (lab only; no `.d2s` is tracked in this repo today, V `git ls-files`): tier T0 fresh level 1 saves of the seven classes; tier T1 the backup-set SERIES of the play sandboxes (up to 12 sets per hero, V hero-kit plan: the same hero at rising levels, which is what proves the budget equalities and promotes P6); tier T2 exported earned saves; tier T3 real game.exe saves with zero writes when the owner allows (open question 3). The repo holds a manifest only: sha256, class, level, source, expected verdict, table stamp. Every corpus save must audit clean or carry a filed triage.
+3. Golden corpus (lab only; no `.d2s` is tracked in this repo today, V `git ls-files`): tier T0 fresh level 1 saves of the seven classes; tier T1 the backup-set SERIES of the play sandboxes (up to 12 sets per hero, V hero-kit plan: the same hero at rising levels, which is what proves the budget equalities and promotes P6); tier T2 exported earned saves; tier T3 real game.exe saves with zero writes (owner answer 3: allowed, lab-only reference corpus, never in the repo or public CI). The repo holds a manifest only: sha256, class, level, source, expected verdict, table stamp. Every corpus save must audit clean or carry a filed triage.
 4. Mutation suite (the validator's own gate): from each corpus save derive one mutant per rule with `internal/cheat/d2s` setters on a scratch copy (stat +1, skill +1, a skill without its prerequisite, a foreign-class skill, gold over the cap, a later-act waypoint, active act 2 with Act 1 open, level without experience). Every mutant must be caught by exactly its rule. A mutant that passes is a failed test. Mutants never leave the test's temp dir.
 5. Known-bad regression: the recorded CHEATED/IMPOSSIBLE heroes of test-characters.md whose saves still exist, as expected-finding cases.
 6. Cross-parse (Phase 3, lab only).
-7. No game code and no decompiled source anywhere; rule comments cite tables, our own docs or "fork source, own summary".
+7. No game code and no decompiled source in the repo; rule comments cite tables, our own docs or "fork source, own summary". Decompiled-code repositories (redivivus, d2-114d-codex) may be read as reference only; anything taken from redivivus is a hint tagged U unless a second source agrees (docs/process/gamecode-guard.md).
 
 ## 6. Risks, unknowns, open questions
 
 | risk | tag | handling |
 |---|---|---|
 | quest rewards, gold caps, Ancients gate are constants from memory | S | card 1 verifies them; until then they cannot emit `impossible` |
-| d2d deviates from game.exe, so "played on d2d" can be illegit by game rules | U | triage 2.5(c); corpus tier T3 |
+| d2d deviates from game.exe, so "played on d2d" can be illegit by game rules | U | triage 2.5(c); corpus tier T3; the original game wins, log a fork issue (owner answer 4) |
 | d.idle overlay changes tables | V the stamp carries the overlay hash | audit with the instance's own cache; print the stamp |
-| vault and item verbs in sandboxes | U | open question 2 |
+| vault and item verbs in sandboxes | V | owner answer 2: such items leave a hero `played`; the item audit allows them |
 | respec (once per difficulty from Akara after the Den, since 1.13: S; whether d2d implements it: U) | S/U | end-state rules only; order checked on the plan |
 | 1.13 references against 1.14d | S: same file version 96; table values differ between patches | never take a number from a 1.13 tool; tables from our own install |
-| hardcore, classic, ladder | S | `unsupported`, not judged; classic differs in resist penalty, stash, merc gear, Act 5 |
+| hardcore | S | `unsupported` for now, not judged; earmarked for much later (owner answer 6) |
+| classic (non-expansion), ladder | S | `unsupported`, always out of scope unless the owner says otherwise; classic differs in resist penalty, stash, merc gear, Act 5 |
 | reward bits of the quest words | U (progress.go says U for the bit meaning) | budget uses `<=` with the largest plausible grant; equality stays `unchecked` |
 | item reader bugs read as hero faults | - | Phase 3 cross-parse before any item rule becomes V |
-| licences | V/S tooling survey | MIT parser run outside the module; unlicensed one called only; GPL editor: format notes only; no decompiled repo opened |
+| licences | V/S tooling survey | MIT parser run outside the module; unlicensed one called only; GPL editor: format notes only; decompiled repos (redivivus, d2-114d-codex) read-only reference, nothing copied, redivivus hints are U (owner answer 7) |
 | scope creep into an item-economy simulator | - | section 9 |
 | a clean audit read as "this hero is as good as played" | - | E1 unchanged; the tag keeps the word CHEATED |
 
-Open questions for the owner:
+Open questions for the owner: none. All seven were answered on 2026-11-28 (table `Owner answers 2026-11-28` near the top):
 
-1. Accept the sub-tag `CHEATED constrained` and rule E6 (only constrained heroes in long-running sandboxes)?
-2. Does an item recalled from the vault, or made by an item verb, leave a hero "played"? (decides the item audit)
-3. May real game.exe saves (zero writes) be collected into a lab-only corpus, and are there genuinely played ones beyond level 1?
-4. When d2d and game.exe disagree on a rule, game.exe wins and the case is a fork issue: confirm.
-5. Is "read in the fork source, own summary" enough to mark a quest-reward constant V, or must a save show it?
-6. Hardcore, classic and ladder stay out of scope: confirm.
-7. Still no reading of decompiled-code repositories (the tooling survey left this open): confirm.
+1. `CHEATED constrained` and rule E6: accepted.
+2. Vault or item-verb items: the hero stays `played`.
+3. Real game.exe zero-write saves: allowed in a lab-only corpus.
+4. d2d versus game.exe: the original game wins, fork issue.
+5. Fork source plus own summary marks a quest-reward constant V; a real save upgrades it to verified-by-save.
+6. Hardcore earmarked for much later; classic and ladder always out of scope.
+7. Decompiled-code repositories: read-only reference, never copied; redivivus hints stay U.
 
 ## 7. Milestones and cards
 
@@ -299,7 +312,7 @@ Snapshot semantics: the savesafe backup sets are the snapshots (test-heroes.md s
 5. Hard level bands per act. They are guards (`implausible`).
 6. A duplicate-item scanner, a rename tool, a save editor UI.
 7. Game numbers duplicated in Python. One Go engine; herokit calls it.
-8. A port or vendored copy of any external parser; any reading of decompiled game code.
+8. A port or vendored copy of any external parser; any copying of decompiled game code or data into the repo (reading the reference repositories is allowed, owner answer 7).
 9. A legit check inside `savesafe`. Never in the load, backup or repair path.
 10. K3, and any created hero for a row whose first blocker is code.
 
@@ -313,12 +326,14 @@ Snapshot semantics: the savesafe backup sets are the snapshots (test-heroes.md s
 6. **medium**, test-heroes.md rule E5 ("the record is wrong"): one of three causes (2.5).
 7. **medium**, test-heroes.md section 6 "no worn item above the hero's level": it compares the `req_level` the template's own snapshot declares, not a table value, and `rules.json` copies the class base stats that `charstats` provides at runtime. Both go away with card 3.
 8. **low**, clone state set: the hero-kit plan (5.1) says copy the vault and currency and leave out deaths and the survival ledger; pal19 did the reverse; test-heroes.md section 4 states the current rule (no vault, no currency, no deaths, no ledger). Three docs, three sets: test-heroes.md wins, and the pal19 record already says what it copied.
-9. **low**, hero-kit plan and test-heroes.md: "the sandbox image has no lab verbs, so `writes after start: 0` holds by construction". True for lab verbs; the image does carry item and vault verbs (V test-characters.md). Whether those can change a hero's items is open question 2.
+9. **low**, hero-kit plan and test-heroes.md: "the sandbox image has no lab verbs, so `writes after start: 0` holds by construction". True for lab verbs; the image does carry item and vault verbs (V test-characters.md). Settled by owner answer 2: items from those verbs leave a hero `played`; the claim about items still needs the item rule in test-heroes.md.
 10. **low**, the brief for this card named branches `agent/herokit`, `agent/herotpl` and `agent/pal19`; their docs are on main today (V), only the tooling survey is still branch-only. The owner's list "skill level requirements" should be read as P4 (required level for the first point), not as a per-level cap (P5).
+
+11. **medium**, tooling survey and the first draft of this spec: "no reading of decompiled-code repositories" and "hardcore, classic, ladder out of scope". Superseded by owner answers 6 and 7 (2026-11-28): reading is allowed as reference only, hardcore is earmarked for later, classic and ladder stay out.
 
 ## 11. Proposed decision text (for the owner or the coordinator; not written to docs/decisions.md or an ADR by this card)
 
-> Test heroes, legitimacy layer (proposed 2026-11-28). A hero's END STATE is audited by `internal/legit` against rules built from our extracted tables plus verified constants. Played-clone and lab-played heroes must audit with zero `impossible` findings; a finding holds the hero until it is filed as record wrong, rule wrong or fork deviation (game.exe is the reference). Created heroes are built from a plan that the engine constrains; a clean audit gives the tag `CHEATED constrained`, and only such heroes may be seeded into long-running sandboxes. A clean audit never changes the evidence class: created heroes prove mechanics only. Legitimacy is separate from save validity and never runs in the load, backup or repair path. Saves are written by the game, never synthesised.
+> Test heroes, legitimacy layer (proposed 2026-11-28). A hero's END STATE is audited by `internal/legit` against rules built from our extracted tables plus verified constants. Played-clone and lab-played heroes must audit with zero `impossible` findings; a finding holds the hero until it is filed as record wrong, rule wrong or fork deviation (game.exe is the reference). Created heroes are built from a plan that the engine constrains; a clean audit gives the tag `CHEATED constrained`; only played, lab-played or CHEATED-constrained heroes run in long-lived sandboxes (rule E6, never plain created ones), and constrained still proves mechanics only. An item recalled from the vault or made by an item verb leaves a hero `played`. When d2d and game.exe disagree, the original game wins and the case is a fork issue; fork source plus our own summary marks a quest-reward constant V, a real save later upgrades it to verified-by-save. Real game.exe zero-write saves may form a lab-only corpus outside the repo and public CI. Scope: expansion softcore non-ladder now, hardcore much later, classic and ladder always out unless the owner says otherwise. Decompiled-code repositories are read-only reference, nothing copied, redivivus hints are U unless a second source agrees. A clean audit never changes the evidence class: created heroes prove mechanics only. Legitimacy is separate from save validity and never runs in the load, backup or repair path. Saves are written by the game, never synthesised.
 
 ## 12. Dead ends and limits of this review
 
