@@ -20,6 +20,7 @@ owns:
   - "docs/process/test-heroes.md"
 exclusive: []
 contracts: []
+result: "herokit.py validate tags a created hero with no IMPOSSIBLE and no errors as CHEATED constrained (plus CHEATED); tests and docs/process/test-heroes.md updated; mechanics only, offline, template-level check (the built save still needs save check --legit)."
 ---
 
 ## Description
@@ -32,7 +33,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 herokit tags a created hero that passes save check --legit with no IMPOSSIBLE as CHEATED constrained
-- [ ] #2 docs/process/test-heroes.md says it, mechanics only
-- [ ] #3 herokit tests cover it
+- [x] #1 herokit tags a created hero that passes save check --legit with no IMPOSSIBLE as CHEATED constrained
+- [x] #2 docs/process/test-heroes.md says it, mechanics only
+- [x] #3 herokit tests cover it
 <!-- AC:END -->

@@ -71,7 +71,7 @@ K2 against K2L: a lab-played Sorceress through Act 1 is the better hero (behavio
 
 ## 6. Verification and plausibility
 
-After the start: `d2bot ops save check` says `valid`; the first `zone entry` line shows the expected clvl; `ops quest status` matches the template's location. `herokit.py validate` also checks plausibility from `data/heroes/rules.json`: clvl within the act and difficulty band (U guard values), carried gold up to 10,000 per clvl and stash gold up to the cap (S), stat total up to class base + 5 per level + quest points, skill points up to 1 per level + quest points, no worn item above the hero's level. A created hero that fails is tagged IMPOSSIBLE (mechanics only, as CHEATED); a played one that fails is a validation error.
+After the start: `d2bot ops save check` says `valid`; the first `zone entry` line shows the expected clvl; `ops quest status` matches the template's location. `herokit.py validate` also checks plausibility from `data/heroes/rules.json`: clvl within the act and difficulty band (U guard values), carried gold up to 10,000 per clvl and stash gold up to the cap (S), stat total up to class base + 5 per level + quest points, skill points up to 1 per level + quest points, no worn item above the hero's level. A created hero that fails is tagged IMPOSSIBLE (mechanics only, as CHEATED); one that passes with no IMPOSSIBLE finding and no validation error also gets the tag `CHEATED constrained` (`herokit.py validate` prints `CHEATED,CHEATED constrained`; the built save still gets `d2bot ops save check --legit` before a long-lived sandbox, E6), which stays mechanics only and never proves behaviour, balance or parity; a played one that fails is a validation error.
 
 ## 7. Naming and registration
 

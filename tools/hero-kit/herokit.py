@@ -327,6 +327,10 @@ def validate(t, root=ROOT):
             e.append(f"instance container {inst.get('container')!r} must match d2play-<date>-<short>")
         if inst.get("container") == src.get("container"):
             e.append("an instance cannot be its own source container")
+    if p == "created" and not imp and not e:
+        # Built by writes but nothing in the template fails the legit plausibility rules (the same rules `d2bot ops
+        # save check --legit` applies to the built save): still CHEATED, mechanics only, never evidence for balance or parity.
+        tags.append("CHEATED constrained")
     return e, tags
 
 

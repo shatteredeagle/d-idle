@@ -20,6 +20,7 @@ owns:
   - "cmd/d2bot/opscmd_test.go"
 exclusive: []
 contracts: []
+result: "d2bot ops usage lists save check --legit [--tables DIR]; TestOpsUsageListsLegit pins it. Offline."
 ---
 
 ## Description
@@ -32,6 +33,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 opsUsage lists save check --legit [--tables]
-- [ ] #2 a test pins it
+- [x] #1 opsUsage lists save check --legit [--tables]
+- [x] #2 a test pins it
 <!-- AC:END -->

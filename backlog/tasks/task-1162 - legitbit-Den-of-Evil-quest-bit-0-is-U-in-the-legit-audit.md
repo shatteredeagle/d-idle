@@ -21,6 +21,7 @@ owns:
   - "docs/legit.md"
 exclusive: []
 contracts: []
+result: "Den of Evil reward_bit U in facts.json and QuestFact.BitU: bit 0 never counts or excludes the point, a non-zero word accepts it paid or unpaid; TestDenOfEvilBitZeroIsUnchecked. Offline, not verified live."
 ---
 
 ## Description
@@ -33,6 +34,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 facts.json and internal/legit treat Den bit 0 as U
-- [ ] #2 regression test
+- [x] #1 facts.json and internal/legit treat Den bit 0 as U
+- [x] #2 regression test
 <!-- AC:END -->
