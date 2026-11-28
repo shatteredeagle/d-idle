@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- ledger review 2026-11-28 (docs) <!--sg:agent/ledgerrev-->
 - forka1: fork atomic-save notes (docs) <!--sg:agent/forka1-->
 - questyfresh: fresh Questy write-up and test-characters row (docs) <!--sg:agent/questyfresh-->
 - lab night results 2026-11-28c (docs, cards) <!--sg:agent/labops3-->
