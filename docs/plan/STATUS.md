@@ -71,6 +71,7 @@
 | ownerdec | proposed | - | `internal/bot/`<br>`internal/town/`<br>`cmd/d2bot/`<br>`internal/questspec/`<br>`data/questspec/`<br>`data/darklaunch/bot.tickLogSec.json`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/`<br>`docs/gear-policy.md`<br>`docs/questboard.md` | - |
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json`<br>`docs/probes/autoalloc-lab-2026-11-28.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
+| d2tools | proposed | - | `docs/research/d2-tooling-landscape-2026-11-28.md` | - |
 | herogen | proposed | - | `docs/design/legit-hero-generator-2026-11-28.md` | - |
 | bootpid | proposed | - | `cmd/didleboot`<br>`tools/flip` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
@@ -213,6 +214,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- cb86cb326 11-28 11:55 `Merge agent/d2tools: d2tools: D2 tooling landscape (docs)` (d2tools)
+- 38511784f 11-28 11:54 `Merge branch 'main' into d2tools` (-)
 - f04942deb 11-28 11:53 `Merge agent/herogen: herogen: legit hero generator plan and spec (docs)` (herogen)
 - eabe6d29e 11-28 11:52 `Merge branch 'main' into herogen` (-)
 - bda7e1cf7 11-28 11:52 `Merge agent/ledenable2: ledger: town.plan enabled (clean window)` (ledenable2)
@@ -221,6 +224,4 @@
 - 6b4bb1528 11-28 11:49 `Merge branch 'main' into bootpid` (-)
 - 96a2b6863 11-28 11:37 `Merge agent/pal19: pal19: clone sandbox alias, provenance row, steps (docs, tools/flip)` (pal19)
 - 35235b9d2 11-28 11:36 `Merge branch 'main' into pal19` (-)
-- 801c222a0 11-28 11:35 `Merge agent/herotpl: herotpl: test-hero spec, templates, hero-kit tool (TASK-1150)` (herotpl)
-- 80d6387c5 11-28 11:34 `Merge branch 'main' into herotpl` (-)
 <!-- statusgen:end -->

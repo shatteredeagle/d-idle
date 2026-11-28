@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- d2tools: D2 tooling landscape (docs) <!--sg:agent/d2tools-->
 - herogen: legit hero generator plan and spec (docs) <!--sg:agent/herogen-->
 - ledger: town.plan enabled (clean window) <!--sg:agent/ledenable2-->
 - bootpid: boot.pid start-time check, flip tool waits for container readiness (TASK-1153) <!--sg:agent/bootpid-->

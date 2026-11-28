@@ -1694,6 +1694,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - bootpid: boot.pid guard survives container restart; flip waits for container ready (TASK-1153, merged 2026-11-28, acceptance 2 of 2): boot.pid holds pid+start time, own ancestors and stale files ignored, removed on clean exit; flip waits for the container (240 s) before verify, write and restart, pending write retry idempotent. Offline tests only, not verified live. <!--sg:agent/bootpid-->
 - agent/ledenable2: ledger: town.plan enabled (clean window) (merged 2026-11-28) <!--sg:agent/ledenable2-->
 - herogen: plan and spec for a legit-constrained test-hero generator (TASK-1152, merged 2026-11-28, acceptance 3 of 3): Design doc written (docs/design/legit-hero-generator-2026-11-28.md): rule catalogue with V/S/U status, internal/legit API, modes, item scope, tests, risks, six cards, reproducibility spec, ten corrections. Docs only, nothing built, not verified live. ... <!--sg:agent/herogen-->
+- d2tools: D2 tooling landscape survey (TASK-1151, merged 2026-11-28, acceptance 0 of 2) <!--sg:agent/d2tools-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
