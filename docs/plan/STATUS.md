@@ -69,6 +69,7 @@
 | clsfix | proposed | - | `internal/bot/`<br>`internal/town/`<br>`internal/data/`<br>`internal/skilltree/`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/` | - |
 | replan | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/observe.go`<br>`internal/bot/replan_level_test.go` | - |
 | fastlane | in-progress | - | `docs/process/fast-lane.md`<br>`docs/process/dark-launch.md`<br>`docs/backlog-howto.md`<br>`tools/backlog/check.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_new_task.py`<br>`AGENTS.md` | - |
+| ledexec | proposed | - | `cmd/d2bot`<br>`cmd/d2dview`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/video-feed.md`<br>`docs/friend-guide.md`<br>`docs/merc.md`<br>`docs/inventory-actions.md`<br>`docs/design/item-verbs.md`<br>`docs/probes/merc-revive-live-checklist.md`<br>`internal/bot`<br>`internal/env`<br>`internal/invdesk`<br>`internal/loot`<br>`internal/town`<br>`internal/watch/palfeed`<br>`tools/itemverbs`<br>`tools/knobdump`<br>`tools/provingground` | - |
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
@@ -211,6 +212,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- b9ae17c2d 11-28 09:31 `Merge agent/ledexec: ledexec: retire 3 knobs, graduate paletteFeed and loot.vault, by_design for two rows (TASK-1146)` (ledexec)
+- f95602eb6 11-28 09:30 `Merge branch 'main' into ledexec` (-)
 - 77364e708 11-28 09:29 `Merge agent/fastlane: fastlane: fast-lane policy, ship: on|dark card key (TASK-1145)` (fastlane)
 - ae6415138 11-28 09:28 `Merge branch 'main' into fastlane` (-)
 - 1eafb742b 11-28 09:28 `Merge agent/sandboxes: sandboxes: expansion survey, flip aliases, provenance (docs, tools/flip)` (sandboxes)
@@ -219,6 +222,4 @@
 - ecbfebc32 11-28 09:21 `Merge branch 'main' into autoalloc` (-)
 - 0effc396d 11-28 09:09 `Merge agent/ledgerrev: ledger review 2026-11-28 (docs)` (ledgerrev)
 - f31470ff0 11-28 09:08 `Merge branch 'main' into ledgerrev` (-)
-- eefca49a3 11-28 09:08 `Merge agent/forka1: forka1: fork atomic-save notes (docs)` (forka1)
-- 92a020c0c 11-28 09:07 `Merge branch 'main' into forka1` (-)
 <!-- statusgen:end -->
