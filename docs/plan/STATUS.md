@@ -218,6 +218,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 1e4cb082d 11-28 17:25 `Merge agent/imgroll: Merge branch 'main' into imgroll` (imgroll)
+- 94ead2d52 11-28 17:24 `Merge branch 'main' into imgroll` (-)
 - 3cec527c3 11-28 17:11 `Merge agent/ledenable3: darklaunch: agency.autoAlloc, bot.diffReadyV2, combat.deliveryUpkeep, items.advisor enabled` (ledenable3)
 - 76a4b743d 11-28 16:14 `Merge agent/herorebuild: Merge branch 'main' into herorebuild` (herorebuild)
 - 96c103110 11-28 16:13 `Merge branch 'main' into herorebuild` (-)
@@ -226,6 +228,4 @@
 - 04e02b997 11-28 13:44 `Merge agent/decisions: decisions: fast lane, test heroes, hero generator scope, sandboxes (TASK-1159, owner approved)` (decisions)
 - 4ff738c39 11-28 13:43 `Merge branch 'main' into decisions` (-)
 - 0002fdb9d 11-28 13:41 `Merge agent/shimdeploy: shimdeploy: how the boot-shim fix reaches containers (docs)` (shimdeploy)
-- dc7a09737 11-28 13:40 `Merge branch 'main' into shimdeploy` (-)
-- c1771d96b 11-28 13:40 `Merge agent/specfix: specfix: owner answers folded into legit-hero and test-hero specs (docs)` (specfix)
 <!-- statusgen:end -->
