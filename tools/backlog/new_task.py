@@ -41,13 +41,15 @@ def yaml_value(v):
     return v if plain else dq(v)
 
 
-def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None):
+def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None):
     out = [f"card: {dq(card)}"]
-    for k, v in (("lane", lane), ("due", due), ("epic", epic)):
+    for k, v in (("lane", lane), ("due", due), ("epic", epic), ("ship", ship), ("evidence", evidence)):
         if v:
             out.append(f"{k}: {yaml_value(v)}")
     for key, vals in (("owns", owns), ("exclusive", exclusive), ("contracts", contracts)):
         out.append(f"{key}: []" if not vals else f"{key}:\n" + "\n".join(f"  - {dq(v)}" for v in vals))
+    if knob:
+        out.append("knob:\n" + "\n".join(f"  - {dq(v)}" for v in knob))
     return "\n".join(out)
 
 
@@ -97,6 +99,9 @@ def main(argv, run=subprocess.run):
     ap.add_argument("--lane", default="next", choices=sorted(scheme.LANES), help="planning lane (default next)")
     ap.add_argument("--due", help="YYYY-MM-DD")
     ap.add_argument("--epic", help="parent epic card id")
+    ap.add_argument("--ship", choices=sorted(scheme.SHIP), help="on (default path, needs --evidence) or dark (needs --knob and its ledger row); docs/process/fast-lane.md")
+    ap.add_argument("--evidence", help="ship on: the log line, scenario or drill the canary window judges the change by")
+    ap.add_argument("--knob", action="append", default=[], help="ship dark: the default-0 knob(s) with a row in data/darklaunch/")
     ap.add_argument("--ac", action="append", default=[])
     ap.add_argument("-d", "--description")
     a = ap.parse_args(argv)
@@ -107,6 +112,10 @@ def main(argv, run=subprocess.run):
         ap.error("component and kind go in --component and --kind, not -l")
     if a.lane in ("parked", "waiting-owner"):
         ap.error(f"lane {a.lane} needs a lane_note: create the card with lane next, then add the lane and lane_note lines by hand")
+    if a.ship == "on" and not a.evidence:
+        ap.error("--ship on needs --evidence (the log line, scenario or drill the canary judges it by)")
+    if a.ship == "dark" and not a.knob:
+        ap.error("--ship dark needs --knob")
     cmd = ["backlog", "task", "create", a.title, "-s", a.status, "--plain", "-a", a.assignee]
     for x in [a.component, a.kind] + a.label:
         cmd += ["-l", x]
@@ -123,7 +132,7 @@ def main(argv, run=subprocess.run):
         sys.stderr.write(r.stdout + r.stderr)
         return 1
     path = created_path(r.stdout)
-    path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic))))
+    path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob))))
     bad = scheme.yaml_findings(scheme.front_matter(path) or "")
     if bad:
         sys.stderr.write(f"{path}: front matter is not valid YAML: {bad}\n")
