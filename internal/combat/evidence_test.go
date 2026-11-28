@@ -67,6 +67,45 @@ func TestMissileDodgeEvidence(t *testing.T) {
 	}
 }
 
+// Listed hostile missiles the sidestep does not act on say which gate dropped them (lab evid.missile-dodge: 0 lines
+// with missiles listed). Kinds come from the names: the Gloam's two rows are lightning, a Fallen Shaman's is not.
+func TestMissileDodgeUnmetEvidenceTwoBuilds(t *testing.T) {
+	names := map[int]string{1: "willowisplightningbolt", 2: "chainlightning", 3: "shafire"}
+	missileKinds = func(c int) d2.MissileKind { return d2.MissileKindByName(names[c]) }
+	defer func() { missileKinds = nil }()
+	for _, cls := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, c := range []struct {
+			class, x, knob int
+			want           string
+		}{
+			{1, 130, 1, "outcome=seen-far missiles=1 nearest=30 class=1"},
+			{2, 120, 1, "outcome=seen-far missiles=1 nearest=20 class=2"},
+			{3, 102, 1, "outcome=seen-other-kind missiles=1 class=3"},
+			{1, 102, 1, "outcome=sidestep"},
+			{1, 130, 0, ""},
+		} {
+			h := newHarness(t, func(t *env.Tuning) { t.Combat.MissileDodge = c.knob })
+			buf := logTo(h)
+			snap := &d2.Snapshot{Player: &d2.Player{ID: 1, Class: cls, X: 100, Y: 100, Life: 100, MaxLife: 100}, Missiles: []d2.Unit{
+				{ID: 9, Class: c.class, OwnerID: 50, OwnerType: 1, X: c.x, Y: 100},
+				{ID: 10, Class: 1, OwnerID: 1, OwnerType: 0, X: 101, Y: 100}, // the hero's own never counts
+			}}
+			n := 0
+			h.f.sidestepMissiles(t.Context(), snap, &n)
+			got := evidenceLines(buf.String(), "missileDodge")
+			if c.want == "" && len(got) != 0 || c.want != "" && (len(got) != 1 || !strings.Contains(got[0], c.want)) {
+				t.Errorf("%v class %d x %d knob %d: %q, want %q", cls, c.class, c.x, c.knob, got, c.want)
+			}
+		}
+	}
+	h := newHarness(t, func(t *env.Tuning) { t.Combat.MissileDodge = 1 })
+	buf := logTo(h)
+	h.f.noteMissilesUnmet(&d2.Snapshot{Player: &d2.Player{ID: 1, X: 100, Y: 100}, Missiles: []d2.Unit{{ID: 9, Class: 2, OwnerID: 50, OwnerType: 1, X: 103, Y: 100}}}, input.Point{X: 100, Y: 100}, "seen-no-cast")
+	if got := evidenceLines(buf.String(), "missileDodge"); len(got) != 1 || !strings.Contains(got[0], "outcome=seen-no-cast missiles=1 nearest=3") {
+		t.Errorf("no recent cast: %q", got)
+	}
+}
+
 // The guard's pass in mode 1 and its refusal each write one line, for a caster and a melee class.
 func TestPortalGuardEvidenceTwoBuilds(t *testing.T) {
 	for _, cls := range []d2.Class{d2.Sorceress, d2.Paladin} {
