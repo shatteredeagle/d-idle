@@ -413,6 +413,7 @@ internal/questboard/  live-agent  live1
 internal/questboard/def.go  credit-runner  cainfix3
 internal/questspec/  credit-runner  ownerdec
 internal/resource  live-agent  town5
+internal/savesafe/savesafe_test.go  credit-runner  qbackup
 internal/scenario  credit-runner  pgfix
 internal/scenario/  credit-runner  drillskills
 internal/scenario/earned.go  credit-runner  pgearned

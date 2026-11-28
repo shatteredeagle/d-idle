@@ -1688,6 +1688,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - ownerdec: owner decisions 2026-11-28 (player-claimed rewards, starter weapon, ticklog text) (TASK-1144, merged 2026-11-28, acceptance 3 of 4): NOT verified live (offline tests only); see docs/gear-policy.md and docs/questboard.md <!--sg:agent/ownerdec-->
 - autoallocfix: autoalloc scenarios budget and Might arithmetic (TASK-1147, merged 2026-11-28, acceptance 2 of 2): Verified on the lab (hidden slots, CHEATED banked setups, mechanics only): all five points.autoalloc-* scenarios GREEN as shipped (follows-build 60 vmin Might 7; sorc-fire goal reach:11, 150 vmin, Fire Bolt 8; refuses-locked-switch 60 vmin ... <!--sg:agent/autoalloc2-->
 - agent/herokit: hero kit plan 2026-11-28 (docs) (merged 2026-11-28) <!--sg:agent/herokit-->
+- qbackup: Questy savebackups missing (old binary), regression test (TASK-1149, merged 2026-11-28, acceptance 1 of 1): Cause is a deployment fact: Questy runs release 0.0.261128134819 built before savesafe merged (no savesafe strings in its binary; sorc releases 140322 and 143351 have them). Code verified offline with the Questy listing, not live. <!--sg:agent/qbackup-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

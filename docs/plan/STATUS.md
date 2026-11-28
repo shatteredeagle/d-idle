@@ -70,6 +70,7 @@
 | replan | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/observe.go`<br>`internal/bot/replan_level_test.go` | - |
 | ownerdec | proposed | - | `internal/bot/`<br>`internal/town/`<br>`cmd/d2bot/`<br>`internal/questspec/`<br>`data/questspec/`<br>`data/darklaunch/bot.tickLogSec.json`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/`<br>`docs/gear-policy.md`<br>`docs/questboard.md` | - |
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json`<br>`docs/probes/autoalloc-lab-2026-11-28.md` | - |
+| qbackup | proposed | - | `internal/savesafe/savesafe_test.go` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
@@ -211,6 +212,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 0904eebe4 11-28 11:21 `Merge agent/qbackup: qbackup: Questy-listing savesafe test, card TASK-1149` (qbackup)
+- 216b1e617 11-28 11:20 `Merge branch 'main' into qbackup` (-)
 - 88a852211 11-28 11:18 `Merge agent/herokit: hero kit plan 2026-11-28 (docs)` (herokit)
 - f03f60dce 11-28 09:45 `Merge agent/autoalloc2: autoalloc2: autoalloc scenarios fixed, five green (TASK-1147)` (autoalloc2)
 - 6bffd8966 11-28 09:45 `Merge agent/ownerdec: ownerdec: quest reward claim:player, starter weapon bot-managed, tick criteria (TASK-1144)` (ownerdec)
@@ -219,6 +222,4 @@
 - e9702bd81 11-28 09:31 `Merge agent/mergefix: mergefix: preflight-local.sh for agents (TASK-1148)` (mergefix)
 - b9ae17c2d 11-28 09:31 `Merge agent/ledexec: ledexec: retire 3 knobs, graduate paletteFeed and loot.vault, by_design for two rows (TASK-1146)` (ledexec)
 - 0554d2624 11-28 09:30 `Merge branch 'main' into mergefix` (-)
-- f95602eb6 11-28 09:30 `Merge branch 'main' into ledexec` (-)
-- 9ffbb7ca3 11-28 09:29 `Merge remote-tracking branch 'origin/main' into agent/ownerdec` (-)
 <!-- statusgen:end -->
