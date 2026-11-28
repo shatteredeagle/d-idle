@@ -72,6 +72,9 @@
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json`<br>`docs/probes/autoalloc-lab-2026-11-28.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | d2tools | proposed | - | `docs/research/d2-tooling-landscape-2026-11-28.md` | - |
+| legitfacts | in-progress | - | `data/legit/`<br>`docs/legit.md`<br>`docs/plan/data/quest-points.json`<br>`internal/plandata/quest-points.json` | - |
+| legitcore | in-progress | - | `internal/legit/` | - |
+| legitcli | in-progress | - | `tools/hero-kit/`<br>`data/heroes/`<br>`cmd/d2bot/savesafewire.go`<br>`cmd/d2bot/savelegit_test.go` | - |
 | decisions | proposed | - | `docs/decisions.md`<br>`docs/process/test-heroes.md`<br>`docs/probes/test-characters.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
@@ -213,6 +216,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 6bcdce7ae 11-28 13:54 `Merge agent/legit1: legit1: internal/legit Budget/Validate, facts, hero-kit quest points, ops save check --legit (TASK-1156/1157/1158)` (legit1)
 - 04e02b997 11-28 13:44 `Merge agent/decisions: decisions: fast lane, test heroes, hero generator scope, sandboxes (TASK-1159, owner approved)` (decisions)
 - 4ff738c39 11-28 13:43 `Merge branch 'main' into decisions` (-)
 - 0002fdb9d 11-28 13:41 `Merge agent/shimdeploy: shimdeploy: how the boot-shim fix reaches containers (docs)` (shimdeploy)
@@ -222,5 +226,4 @@
 - 38511784f 11-28 11:54 `Merge branch 'main' into d2tools` (-)
 - f04942deb 11-28 11:53 `Merge agent/herogen: herogen: legit hero generator plan and spec (docs)` (herogen)
 - eabe6d29e 11-28 11:52 `Merge branch 'main' into herogen` (-)
-- bda7e1cf7 11-28 11:52 `Merge agent/ledenable2: ledger: town.plan enabled (clean window)` (ledenable2)
 <!-- statusgen:end -->
