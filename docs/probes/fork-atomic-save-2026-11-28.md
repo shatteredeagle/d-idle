@@ -5,7 +5,7 @@
 ## Where the patch sits
 
 - Private fork branch `didle/atomic-save-20261128`, commit `69e8e62a7bec1f884e0ffcfa5345740773c33422` (V: `git ls-remote <private remote> refs/heads/didle/atomic-save-20261128` printed it after the push). One commit, no patch text in this repo.
-- Base: `didle/directequip-20261125` tip `4c5d1ae03` (V). That branch holds `b057d7dd8`, the commit the running lab binary was built from: `~/d2d-lab/featuresoak/bin/d2d.lab` has the same sha256 (prefix `3a73eca2fd7d2f0a`) as the builder output `d2d.devp29-b057d7dd-linuxbuild` (V: `sha256sum` of both). The three commits after `b057d7dd8` on that branch are tests only (S: subjects). The rebased branch `didle/rebase-20261128` was not touched.
+- Base: `didle/directequip-20261125` tip `4c5d1ae03` (V). That branch holds `b057d7dd8`, the commit the running lab binary was built from: `<lab bin dir>/d2d.lab` has the same sha256 (prefix `3a73eca2fd7d2f0a`) as the builder output `d2d.devp29-b057d7dd-linuxbuild` (V: `sha256sum` of both). The three commits after `b057d7dd8` on that branch are tests only (S: subjects). The rebased branch `didle/rebase-20261128` was not touched.
 - U: which image the sandbox CONTAINER runs today (`d2dbot:devp27` on 2026-11-25 per [sandbox-devp30.md](../process/sandbox-devp30.md), S). The patch touches only `character_store.hpp` and the `.key` writer, so it should cherry-pick onto that round too; not tried.
 
 ## What the save code really did (corrects the request)
@@ -38,8 +38,8 @@ Not verified (U): a real full tmpfs (needs root to mount; RLIMIT_FSIZE gives the
 
 ## Binary
 
-- `~/d2d-lab/fork/bin/d2d.devp9029-69e8e62a-linuxbuild`, 18442136 bytes, sha256 prefix `ab9343bf86e43e4e` (V: builder output line).
-- The same file copied as `~/d2d-lab/featuresoak/bin/d2d.lab-atomicsave` beside the lab binary (V: sha256). `d2d.lab` itself is unchanged (sha256 prefix `3a73eca2fd7d2f0a`, V).
+- `<fork bin dir>/d2d.devp9029-69e8e62a-linuxbuild`, 18442136 bytes, sha256 prefix `ab9343bf86e43e4e` (V: builder output line).
+- The same file copied as `<lab bin dir>/d2d.lab-atomicsave` beside the lab binary (V: sha256). `d2d.lab` itself is unchanged (sha256 prefix `3a73eca2fd7d2f0a`, V).
 
 ## How to switch (steps only, owner's go each; not done)
 
