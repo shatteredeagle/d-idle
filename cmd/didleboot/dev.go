@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 
 	"d2lod-bot/internal/selfupdate"
 )
@@ -42,20 +43,106 @@ func signalShim(layout selfupdate.Layout) error {
 	return sendHUP(pid)
 }
 
+// procView is the /proc access of the shim guard (a parameter for the tests).
+type procView struct {
+	cmdline func(pid int) ([]byte, error)
+	// start is the process start time in clock ticks since host boot (field 22 of /proc/<pid>/stat) and the same as a
+	// wall-clock time.
+	start func(pid int) (ticks uint64, at time.Time, err error)
+	ppid  func(pid int) (int, error)
+}
+
+func realProc() procView {
+	var btime int64
+	if raw, err := os.ReadFile("/proc/stat"); err == nil {
+		for _, l := range strings.Split(string(raw), "\n") {
+			if f := strings.Fields(l); len(f) == 2 && f[0] == "btime" {
+				btime, _ = strconv.ParseInt(f[1], 10, 64)
+			}
+		}
+	}
+	stat := func(pid int) ([]string, error) {
+		raw, err := os.ReadFile(fmt.Sprintf("/proc/%d/stat", pid))
+		if err != nil {
+			return nil, err
+		}
+		i := strings.LastIndexByte(string(raw), ')') // comm may hold spaces and parens
+		if i < 0 {
+			return nil, errors.New("bad stat")
+		}
+		return strings.Fields(string(raw)[i+1:]), nil // [0]=state [1]=ppid ... [19]=starttime
+	}
+	return procView{
+		cmdline: func(pid int) ([]byte, error) { return os.ReadFile(fmt.Sprintf("/proc/%d/cmdline", pid)) },
+		start: func(pid int) (uint64, time.Time, error) {
+			f, err := stat(pid)
+			if err != nil || len(f) < 20 {
+				return 0, time.Time{}, errors.New("no stat")
+			}
+			t, err := strconv.ParseUint(f[19], 10, 64)
+			return t, time.Unix(btime+int64(t/100), 0), err // CLK_TCK is 100 on Linux
+		},
+		ppid: func(pid int) (int, error) {
+			f, err := stat(pid)
+			if err != nil || len(f) < 2 {
+				return 0, errors.New("no stat")
+			}
+			return strconv.Atoi(f[1])
+		},
+	}
+}
+
+// writeShimPid records "pid starttime" so a later start can tell a live shim from a reused pid.
+func writeShimPid(layout selfupdate.Layout, pid int, p procView) {
+	line := strconv.Itoa(pid) + "\n"
+	if t, _, err := p.start(pid); err == nil {
+		line = strconv.Itoa(pid) + " " + strconv.FormatUint(t, 10) + "\n"
+	}
+	os.WriteFile(pidFile(layout), []byte(line), 0o644)
+}
+
 // otherShimRunning reports the pid of another running shim named by boot.pid. Drill finding (docs/friend-drills.md):
 // a second `boot` started by hand in a running container overwrote boot.pid, after which check-now answered "pid N is not
-// the boot shim" and the next update was rolled back. cmdline reads /proc/<pid>/cmdline (a parameter for the test).
-func otherShimRunning(layout selfupdate.Layout, self int, cmdline func(pid int) ([]byte, error)) (int, bool) {
+// the boot shim" and the next update was rolled back. Canary finding: boot.pid survives `docker restart` and its pid
+// is live again in the new pid namespace, so the pid alone is not proof. The file also holds the process start time;
+// a live process with another start time is a reused pid. A legacy pid-only file counts as stale when the process
+// started after the file was written. Our own pid and our ancestors are never "another shim".
+func otherShimRunning(layout selfupdate.Layout, self int, p procView) (int, bool) {
 	raw, err := os.ReadFile(pidFile(layout))
 	if err != nil {
 		return 0, false
 	}
-	pid, err := strconv.Atoi(strings.TrimSpace(string(raw)))
+	f := strings.Fields(string(raw))
+	if len(f) == 0 {
+		return 0, false
+	}
+	pid, err := strconv.Atoi(f[0])
 	if err != nil || pid <= 1 || pid == self {
 		return 0, false
 	}
-	c, err := cmdline(pid)
+	for a, n := self, 0; n < 64; n++ { // ancestors (the container init, a wrapper script)
+		pp, err := p.ppid(a)
+		if err != nil || pp <= 0 {
+			break
+		}
+		if pp == pid {
+			return 0, false
+		}
+		a = pp
+	}
+	c, err := p.cmdline(pid)
 	if err != nil || !strings.Contains(string(c), "boot") {
+		return 0, false
+	}
+	ticks, at, err := p.start(pid)
+	if err != nil {
+		return 0, false
+	}
+	if len(f) >= 2 {
+		if want, err := strconv.ParseUint(f[1], 10, 64); err != nil || want != ticks {
+			return 0, false
+		}
+	} else if st, err := os.Stat(pidFile(layout)); err == nil && at.After(st.ModTime().Add(2*time.Second)) {
 		return 0, false
 	}
 	return pid, true
