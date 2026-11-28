@@ -68,6 +68,7 @@
 | navdodge | proposed | - | `internal/nav/`<br>`internal/combat/`<br>`tools/provingground/scenarios/navexit.json`<br>`tools/provingground/scenarios/evidence.json`<br>`tools/provingground/golden/` | - |
 | clsfix | proposed | - | `internal/bot/`<br>`internal/town/`<br>`internal/data/`<br>`internal/skilltree/`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/` | - |
 | replan | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/observe.go`<br>`internal/bot/replan_level_test.go` | - |
+| fastlane | in-progress | - | `docs/process/fast-lane.md`<br>`docs/process/dark-launch.md`<br>`docs/backlog-howto.md`<br>`tools/backlog/check.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_new_task.py`<br>`AGENTS.md` | - |
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
@@ -210,6 +211,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 77364e708 11-28 09:29 `Merge agent/fastlane: fastlane: fast-lane policy, ship: on|dark card key (TASK-1145)` (fastlane)
+- ae6415138 11-28 09:28 `Merge branch 'main' into fastlane` (-)
 - 1eafb742b 11-28 09:28 `Merge agent/sandboxes: sandboxes: expansion survey, flip aliases, provenance (docs, tools/flip)` (sandboxes)
 - 3a992b1cf 11-28 09:27 `Merge branch 'main' into sandboxes` (-)
 - dcc7c64a6 11-28 09:23 `Merge agent/autoalloc: autoalloc: lab results for points.autoalloc scenarios, card autoallocfix (docs)` (autoalloc)
@@ -218,6 +221,4 @@
 - f31470ff0 11-28 09:08 `Merge branch 'main' into ledgerrev` (-)
 - eefca49a3 11-28 09:08 `Merge agent/forka1: forka1: fork atomic-save notes (docs)` (forka1)
 - 92a020c0c 11-28 09:07 `Merge branch 'main' into forka1` (-)
-- a033fd2d8 11-28 08:58 `Merge agent/questyfresh: questyfresh: fresh Questy write-up and test-characters row (docs)` (questyfresh)
-- 0f4612ace 11-28 08:40 `Merge agent/labops3: lab night results 2026-11-28c (docs, cards)` (labops3)
 <!-- statusgen:end -->
