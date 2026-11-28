@@ -209,6 +209,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- a033fd2d8 11-28 08:58 `Merge agent/questyfresh: questyfresh: fresh Questy write-up and test-characters row (docs)` (questyfresh)
 - 0f4612ace 11-28 08:40 `Merge agent/labops3: lab night results 2026-11-28c (docs, cards)` (labops3)
 - 9ceb62efd 11-28 07:45 `Merge agent/brief2: morning briefing final numbers (docs)` (brief2)
 - 3b9260e75 11-28 07:30 `Merge agent/navdodge: navdodge: ExitTo door toward an unproven strip, missile dodge outcomes (TASK-1102/1136)` (navdodge)
@@ -218,5 +219,4 @@
 - 2b0135f67 11-28 07:19 `Merge agent/nightlog: nightlog tick (docs)` (nightlog)
 - d3444152f 11-28 07:18 `Merge branch 'main' into nightlog` (-)
 - 765e0d225 11-28 07:09 `Merge agent/clsfix: clsfix: toggled-aura facts for mastery passives, amazon gear in scenario (TASK-1139/1137)` (clsfix)
-- d9bdaf6d9 11-28 07:07 `Merge branch 'main' into clsfix` (-)
 <!-- statusgen:end -->
