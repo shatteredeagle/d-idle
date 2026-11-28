@@ -3,17 +3,14 @@ package town
 import (
 	"context"
 	"errors"
-	"fmt"
 	"sort"
 
+	"d2lod-bot/internal/cubejobs"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/loot"
 	"d2lod-bot/internal/town/hand"
 )
-
-// ErrCubeNoRoom: the cube chore needs pack room to pull its inputs from the stash and there is none.
-var ErrCubeNoRoom = errors.New("town: no pack room for the cube inputs")
 
 // neverSell lists base codes that are never sold to make room: quest items, the Cube, keys and tomes.
 var neverSell = func() map[string]bool {
@@ -201,11 +198,17 @@ func (t *Town) sellAtVendors(ctx context.Context, a *Act, list []d2.Unit, rep *C
 	return list, nil
 }
 
-// cubeSig summarises what decides whether the cube chore can run: the item counts and the free pack cells.
-func (t *Town) cubeSig(s *d2.Snapshot, counts map[string]int) string {
-	free := -1
-	if lay, err := t.layout(s); err == nil {
-		free = t.h.Occupancy(s.Inventory, d2.ContInventory, lay.Inventory).FreeCells()
+// isCubeItem: gems and runes, the stock the player cubes by hand; never sold to make room.
+func isCubeItem(code string) bool {
+	for _, c := range cubejobs.GemCodes() {
+		if c == code {
+			return true
+		}
 	}
-	return fmt.Sprint(counts, free)
+	for _, c := range cubejobs.RuneCodes() {
+		if c == code {
+			return true
+		}
+	}
+	return false
 }
