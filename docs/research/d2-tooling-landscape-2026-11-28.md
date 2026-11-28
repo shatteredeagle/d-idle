@@ -174,7 +174,7 @@ Integration cost: none to our Go tree. Risks: GPL-3.0 reaches us only through d2
 
 Search found mostly D2R and PD2 (a mod) tools:
 - Almar's Guides FCR/FHR frame tables for LoD, e.g. Amazon FCR 0%:19, 7%:18, 14%:17 (S from the search snippet, https://www.almarsguides.com/Computer/Games/Diablo2/Misc/GameMechanics/Breakpoints/FasterCastRate/index.cfm; not opened).
-- Maxroll breakpoints/animations https://maxroll.gg/d2/resources/breakpoints-animations `[D2R]` (S, Maxroll fetched via Orion browser was not attempted in this run).
+- Maxroll breakpoints/animations https://maxroll.gg/d2/resources/breakpoints-animations `[D2R]` (S, Maxroll fetched via the worker-host browser was not attempted in this run).
 - IAS has no simple table (S).
 - ChthonVII/d2r_24ptr2_wereform_calculator, dongaroo IAS simulators: `[D2R]` 2.4+ (V metadata).
 - Doudline/pd2-damage-calculator: Project Diablo 2 mod (V metadata); wrong ruleset.
