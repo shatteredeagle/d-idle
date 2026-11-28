@@ -1116,6 +1116,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [akara-handin-click-2026-11-27.md](probes/akara-handin-click-2026-11-27.md): Hand in to Akara (Search for Cain): why a click can be a silent no-op (2026-11-27) (status: read-only code diagnosis, nothing run, sandbox untouched. Tags: V = read in the code at main 388dcc3da...)
 - [andariel-gate-recalibration-2026-11-24.md](probes/andariel-gate-recalibration-2026-11-24.md): Andariel gate recalibration: a proposal, nothing applied (2026-11-24)
 - [arbiter-families-note-2026-11-27.md](probes/arbiter-families-note-2026-11-27.md): Arbiter families and admission: data note (2026-11-27) (status: data note for the coordinator (TASK-1096, card fix7). No knob was changed on any sandbox by this card;...)
+- [autoalloc-lab-2026-11-28.md](probes/autoalloc-lab-2026-11-28.md): agency.autoAlloc: the five points.autoalloc-* scenarios on the lab, 2026-11-28 (status: current (lab operator autoalloc, no task card; docs and one scenario-fix card only, hidden lab slots, no...)
 - [autoalloc-necro-summoner-default-2026-11-23.md](probes/autoalloc-necro-summoner-default-2026-11-23.md): Necromancer Summoner auto-alloc: what the table says, which default (2026-11-23) (status: recommendation, no data defaults changed here (the build-choice card owns `defaultVariant`).)
 
 `probes/baseline-runs/20261102/`
@@ -1201,6 +1202,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [fidprobe.md](probes/fidprobe.md): d2fidprobe run recipe (same-save probe, slice 1) (status: first live run done 2026-11-07 (scenarios 1 to 4, see the last section); the recipe below is VERIFIED LIVE...)
 - [firsthour.md](probes/firsthour.md): First hour: fresh hero, 60 realtime minutes at 1x
+- [fork-atomic-save-2026-11-28.md](probes/fork-atomic-save-2026-11-28.md): Fork atomic save (A1), cherry-picked onto the lab round, 2026-11-28 (status: current (2026-11-28, request A1 of fork-requests-2026-11-28.md, owner's go for the cherry-pick onto the...)
 - [fork-rebase-20261128.md](probes/fork-rebase-20261128.md): Fork rebase round 2026-11-28 (branch pushed, built, tested; nothing switched) (status: current (2026-11-28, round `didle/rebase-20261128` of docs/process/fork-sync-cadence.md; user go for the...)
 - [graduations-2026-11-28.md](probes/graduations-2026-11-28.md): Graduations, 2026-11-28 (card grad1, TASK-1112) (status: current. Policy (user, 2026-11-27): a feature that ran clean on a sandbox graduates: its behaviour becomes...)
 - [gridwhole-2026-11-22.md](probes/gridwhole-2026-11-22.md): gridwhole: is `debug grid 5` whole at arrival? (card gridwhole, 2026-11-22) (status: current. Card `gridwhole` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user...)
@@ -1216,6 +1218,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [lab-night-results-2026-11-28.md](probes/lab-night-results-2026-11-28.md): Lab night results, 2026-11-28: triage of the three Proving Ground jobs (status: current (card labtriage, TASK-1101; docs and scenario data only, no game run by this card). Consumer:...)
 - [lab-night-results-2026-11-28b.md](probes/lab-night-results-2026-11-28b.md): Lab night results 2026-11-28, part b: reruns after the fixes (status: current (lab operator labops2, no task card; docs and scenario data, lab slots only, no live game)....)
 - [lab-night-results-2026-11-28c.md](probes/lab-night-results-2026-11-28c.md): Lab night results 2026-11-28, part c: head-of-main reruns (status: current (lab operator labops3, no task card; docs and scenario data, lab slots only, no live game)....)
+- [ledger-review-2026-11-28.md](probes/ledger-review-2026-11-28.md): Dark ledger review, 2026-11-28 (reviewer, branch agent/ledgerrev) (status: current. Read-only review of every open row in `data/darklaunch/*.json` at main `11261bcc9`. Question per...)
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
 - [merc-revive-live-checklist.md](probes/merc-revive-live-checklist.md): Merc revive and hire: what is wired, what is not, live checklist (card mercgold) (status: current 2026-11-27. Tags: V verified (how), S secondary, U unverified. Source:...)
 - [mercbr-2026-11-21.md](probes/mercbr-2026-11-21.md): mercbr: Blood Raven hand-in at Kashya and the free Act 1 merc (2026-11-21) (status: current. Tags: V verified (run named), S secondary, U unverified. Setups are CHEATED (quest word, level,...)
