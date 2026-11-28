@@ -40,7 +40,19 @@ Copy rule for JSON state: each file read twice 2 s apart by `docker cp`, kept on
 
 ## Run (V)
 
-RUNLOG
+21 minutes, 16:12Z to 16:33Z, release dbebd7d1f, no operator action:
+
+| | start (16:12:30Z) | end (16:33:40Z) |
+|---|---|---|
+| container | healthy, restarts 0 | healthy, restarts 0 |
+| clvl | 19 | 19 |
+| kills / xp (tick totals carried from the canary's goals) | 25 330 / 472 535 | 25 632 / 477 619 (+302 kills, +5 084 xp) |
+| deaths, chickens, ERROR lines, `creat*char` lines | - | 0, 0, 0, 0 |
+| area | town (Rogue Encampment) | Tamoe Highland; 24 zone entries (Blood Moor through Outer Cloister and back) |
+| CPU / RAM / volume | - | 0.58 core sample / 1.25 GiB of 3 / 87 MB |
+| host | load1 4.95 | load1 5.46 |
+
+Quest board: coherent with the canary. The clone retried Tools of the Trade (`to-barracks`) and parked it `gave_up` after 3 tries (`nav: no exit to that level: level 28 from 27`); the canary shows the same quest `blocked ... gave_up` (V read of its `ops quest status`). So the clone reproduces the canary's open Barracks problem, which makes it a test bed for that fix; it is not a fault of the cloning. U: the first save backup of the clone (written at a town arrival when the file changed) was not checked.
 
 ## Undo
 
