@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- zonek: hero k counts move time per kill (TASK-1135) <!--sg:agent/zonek-->
 - fix15: save repair not under a live game, hole hold bound, no-portal evidence, parked boss dungeon (TASK-1140) <!--sg:agent/fix15-->
 - morning briefing 2026-11-28 (docs) <!--sg:agent/morning-->
 - review 15: round-4 deploy readiness (docs) <!--sg:agent/rv6-->
