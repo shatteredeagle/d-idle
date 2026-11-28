@@ -210,6 +210,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 1eafb742b 11-28 09:28 `Merge agent/sandboxes: sandboxes: expansion survey, flip aliases, provenance (docs, tools/flip)` (sandboxes)
+- 3a992b1cf 11-28 09:27 `Merge branch 'main' into sandboxes` (-)
 - dcc7c64a6 11-28 09:23 `Merge agent/autoalloc: autoalloc: lab results for points.autoalloc scenarios, card autoallocfix (docs)` (autoalloc)
 - ecbfebc32 11-28 09:21 `Merge branch 'main' into autoalloc` (-)
 - 0effc396d 11-28 09:09 `Merge agent/ledgerrev: ledger review 2026-11-28 (docs)` (ledgerrev)
@@ -218,6 +220,4 @@
 - 92a020c0c 11-28 09:07 `Merge branch 'main' into forka1` (-)
 - a033fd2d8 11-28 08:58 `Merge agent/questyfresh: questyfresh: fresh Questy write-up and test-characters row (docs)` (questyfresh)
 - 0f4612ace 11-28 08:40 `Merge agent/labops3: lab night results 2026-11-28c (docs, cards)` (labops3)
-- 9ceb62efd 11-28 07:45 `Merge agent/brief2: morning briefing final numbers (docs)` (brief2)
-- 3b9260e75 11-28 07:30 `Merge agent/navdodge: navdodge: ExitTo door toward an unproven strip, missile dodge outcomes (TASK-1102/1136)` (navdodge)
 <!-- statusgen:end -->
