@@ -9,6 +9,9 @@ import (
 // Owner decision 2026-11-28: under the player policy the weapon hand stays bot-managed only while it is empty, or (bow
 // path) still holds the class start weapon from the charstats table. Amazon plus Paladin and Sorceress.
 func TestStarterWeapon(t *testing.T) {
+	if err := gear.Available(); err != nil {
+		t.Skip(err) // CI and public forks have no extracted game tables
+	}
 	bow := &Town{ammoPath: "bow"}
 	thrown := &Town{ammoPath: "javelin"}
 	none := &Town{}
