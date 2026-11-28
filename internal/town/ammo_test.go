@@ -133,3 +133,55 @@ func TestAmmoWearsTwoHandedBowOverJavelinAndBuckler(t *testing.T) {
 		t.Fatalf("worn %v cursor %v steps %+v", codes, w.Cursor, rep.Steps)
 	}
 }
+
+// TASK-1137: a thrown stack that is gone leaves the hand empty and nothing to top up. The thrown path buys its start
+// stack again; a stack waiting in the pack is worn, not bought twice; the bow path and a class without an ammo path
+// keep their own rules for an empty hand.
+func TestAmmoPlanThrownStackGone(t *testing.T) {
+	geartest.Need(t)
+	bare := gear.Equipped{Offhand: "buc"}
+	if got := codesOf(town.AmmoPlan("Amazon", "javelin", bare, nil)); len(got) != 1 || got[0] != "jav" {
+		t.Fatalf("thrown path, empty hand: %v, want [jav]", got)
+	}
+	if got := town.AmmoPlan("Amazon", "javelin", bare, map[string]bool{"jav": true}); len(got) != 0 {
+		t.Fatalf("thrown path, stack in the pack: %v, want nothing", got)
+	}
+	if got := codesOf(town.AmmoPlan("Amazon", "bow", bare, nil)); len(got) != 2 || got[0] != "sbw" || got[1] != "aqv" {
+		t.Fatalf("bow path, empty hand: %v, want [sbw aqv]", got)
+	}
+	for _, class := range []string{"Barbarian", "Sorceress"} {
+		if got := town.AmmoPlan(class, "", gear.Equipped{}, nil); len(got) != 0 {
+			t.Fatalf("%s, empty hand, no ammo path: %v, want nothing", class, got)
+		}
+	}
+}
+
+// The chore end to end on the fake town: the thrown-path hero with an empty weapon hand buys the stack and wears it.
+func TestAmmoChoreRebuysGoneThrownStack(t *testing.T) {
+	geartest.Need(t)
+	r := newRig(t)
+	w := r.W
+	w.Player.Class = d2.Amazon
+	w.Stock(r.Charsi, "jav", "aqv")
+	w.Add("buc", d2.ContEquipment, 0, 0).Item.Body = d2.BodyLHand
+	r.T.SetAmmoPath("javelin")
+	rep, err := r.T.Chores(context.Background(), town.ChorePlan{Ammo: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rep.Bought["Javelin"] != 1 {
+		t.Fatalf("bought %v steps %+v", rep.Bought, rep.Steps)
+	}
+	worn := ""
+	for _, u := range w.Items {
+		if u.Item.Where == d2.ContEquipment && u.Item.Body == d2.BodyRHand {
+			worn = w.DB.Items[u.Class].Code
+		}
+	}
+	if worn != "jav" {
+		t.Errorf("weapon hand holds %q, want the bought stack; steps %+v", worn, rep.Steps)
+	}
+	if w.UI.AnyPanelOpen() || w.Cursor != nil {
+		t.Errorf("panels %v cursor %v", w.UI, w.Cursor)
+	}
+}

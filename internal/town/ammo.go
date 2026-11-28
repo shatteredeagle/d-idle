@@ -80,8 +80,17 @@ func AmmoPlan(class, path string, e gear.Equipped, pack map[string]bool) []gear.
 		} else {
 			want = gear.Restock(gear.Equipped{Weapon: launcher, Offhand: e.Offhand, OffhandQty: e.OffhandQty})
 		}
-	} else {
-		want = gear.Restock(e)
+	} else if want = gear.Restock(e); path == "javelin" && e.Weapon == "" {
+		// A thrown stack that ran out leaves the hand empty, and Restock has nothing worn to top up (TASK-1137: the lab
+		// Amazon's start Javelin left slot 4 in the field and no visit bought another). The table's thrown path buys
+		// its start stack again unless one waits in the pack.
+		thrower := false
+		for code := range pack {
+			thrower = thrower || (gear.Equipped{Weapon: code}).Thrower()
+		}
+		if !thrower {
+			want = gear.StartPurchases(class, path)
+		}
 	}
 	var out []gear.Purchase
 	for _, p := range want {
@@ -135,8 +144,8 @@ type equipJob struct {
 	body int
 }
 
-// equipTodo lists pack items to wear: a launcher into the right hand when none is worn (bow path only) and a
-// matching quiver into the left hand when the launcher has none.
+// equipTodo lists pack items to wear: a launcher into the right hand when none is worn (bow path only), a thrown stack
+// into an empty right hand (thrown path only) and a matching quiver into the left hand when the launcher has none.
 func (t *Town) equipTodo(class string, e gear.Equipped, pack map[string]d2.Unit) []equipJob {
 	var jobs []equipJob
 	if gear.ClassCode(class) != "ama" || !t.botGear() {
@@ -148,6 +157,14 @@ func (t *Town) equipTodo(class string, e gear.Equipped, pack map[string]d2.Unit)
 			if (gear.Equipped{Weapon: code}).Launcher() {
 				jobs = append(jobs, equipJob{u, "rArm", d2.BodyRHand})
 				launcher = code
+				break
+			}
+		}
+	}
+	if t.ammoPath == "javelin" && e.Weapon == "" && !t.isPinned(d2.BodyRHand) {
+		for code, u := range pack {
+			if (gear.Equipped{Weapon: code}).Thrower() {
+				jobs = append(jobs, equipJob{u, "rArm", d2.BodyRHand})
 				break
 			}
 		}
