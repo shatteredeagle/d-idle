@@ -63,6 +63,7 @@
 | designbrief | proposed | - | `docs/research/design-brief-v1.md` | - |
 | fix15 | proposed | - | `cmd/d2bot`<br>`internal/bot` | - |
 | clsfix | proposed | - | `internal/bot/`<br>`internal/town/`<br>`internal/data/`<br>`internal/skilltree/`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/` | - |
+| replan | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/observe.go`<br>`internal/bot/replan_level_test.go` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
@@ -204,6 +205,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 16a74dccf 11-28 07:20 `Merge agent/replan: replan: poverty-mode level guard no longer cancels every tick (TASK-1143)` (replan)
+- 0c17b133d 11-28 07:19 `Merge branch 'main' into replan` (-)
 - 2b0135f67 11-28 07:19 `Merge agent/nightlog: nightlog tick (docs)` (nightlog)
 - d3444152f 11-28 07:18 `Merge branch 'main' into nightlog` (-)
 - 765e0d225 11-28 07:09 `Merge agent/clsfix: clsfix: toggled-aura facts for mastery passives, amazon gear in scenario (TASK-1139/1137)` (clsfix)
@@ -212,6 +215,4 @@
 - 93f8fe336 11-28 07:05 `Merge branch 'main' into zonek` (-)
 - e38c47593 11-28 06:56 `Merge agent/fix15: fix15: save repair not under a live game, hole hold bound, no-portal evidence, parked boss dungeon (TASK-1140)` (fix15)
 - 703569326 11-28 06:55 `Merge branch 'main' into fix15` (-)
-- ba5ccdbde 11-28 06:48 `Merge agent/morning: morning briefing 2026-11-28 (docs)` (morning)
-- f84dc9cc4 11-28 06:47 `Merge branch 'main' into morning` (-)
 <!-- statusgen:end -->
