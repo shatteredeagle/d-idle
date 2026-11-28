@@ -78,7 +78,6 @@
 | legitusage | proposed | - | `cmd/d2bot/opscmd.go`<br>`cmd/d2bot/opscmd_test.go` | - |
 | legitplan | proposed | - | `tools/hero-kit/`<br>`docs/process/test-heroes.md` | - |
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
-| herorebuild | proposed | - | `tools/hero-kit/`<br>`docs/process/test-heroes.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |

@@ -1,10 +1,13 @@
 ---
 id: TASK-1163
-title: 'herorebuild: herokit.py rebuild prints the ordered rebuild steps and checks every input of a hero spec'
-status: Proposed
+title: >-
+  herorebuild: herokit.py rebuild prints the ordered rebuild steps and checks
+  every input of a hero spec
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T21:09:00Z'
+updated_date: '2026-11-28T21:29:00Z'
 labels:
   - ops
   - chore

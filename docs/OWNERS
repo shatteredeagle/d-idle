@@ -261,7 +261,6 @@ docs/process/proving-ground-status.md  credit-runner  pgpage
 docs/process/proving-ground.md  credit-runner  pgearned
 docs/process/proving-ground.md  credit-runner  pgfix
 docs/process/test-heroes.md  credit-runner  decisions
-docs/process/test-heroes.md  credit-runner  herorebuild
 docs/process/test-heroes.md  credit-runner  legitplan
 docs/quest-givers.md  credit-runner  campaign1
 docs/questboard.md  credit-runner  cainfix3
@@ -541,7 +540,6 @@ tools/friendpack/compose.yml  credit-runner  cut012
 tools/friendpack/didle  credit-runner  cut012
 tools/friendpack/install.sh  credit-runner  cut012
 tools/friendpack/pack_test.go  credit-runner  cut012
-tools/hero-kit/  credit-runner  herorebuild
 tools/hero-kit/  credit-runner  legitplan
 tools/hero-kit/  live-agent  legitcli
 tools/provingground/arbiter-outcomes/  live-agent  arbmig
