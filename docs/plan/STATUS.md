@@ -209,14 +209,14 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 0effc396d 11-28 09:09 `Merge agent/ledgerrev: ledger review 2026-11-28 (docs)` (ledgerrev)
+- f31470ff0 11-28 09:08 `Merge branch 'main' into ledgerrev` (-)
+- eefca49a3 11-28 09:08 `Merge agent/forka1: forka1: fork atomic-save notes (docs)` (forka1)
+- 92a020c0c 11-28 09:07 `Merge branch 'main' into forka1` (-)
+- a033fd2d8 11-28 08:58 `Merge agent/questyfresh: questyfresh: fresh Questy write-up and test-characters row (docs)` (questyfresh)
 - 0f4612ace 11-28 08:40 `Merge agent/labops3: lab night results 2026-11-28c (docs, cards)` (labops3)
 - 9ceb62efd 11-28 07:45 `Merge agent/brief2: morning briefing final numbers (docs)` (brief2)
 - 3b9260e75 11-28 07:30 `Merge agent/navdodge: navdodge: ExitTo door toward an unproven strip, missile dodge outcomes (TASK-1102/1136)` (navdodge)
 - 814132659 11-28 07:29 `Merge branch 'main' into navdodge` (-)
 - 16a74dccf 11-28 07:20 `Merge agent/replan: replan: poverty-mode level guard no longer cancels every tick (TASK-1143)` (replan)
-- 0c17b133d 11-28 07:19 `Merge branch 'main' into replan` (-)
-- 2b0135f67 11-28 07:19 `Merge agent/nightlog: nightlog tick (docs)` (nightlog)
-- d3444152f 11-28 07:18 `Merge branch 'main' into nightlog` (-)
-- 765e0d225 11-28 07:09 `Merge agent/clsfix: clsfix: toggled-aura facts for mastery passives, amazon gear in scenario (TASK-1139/1137)` (clsfix)
-- d9bdaf6d9 11-28 07:07 `Merge branch 'main' into clsfix` (-)
 <!-- statusgen:end -->
