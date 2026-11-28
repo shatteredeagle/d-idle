@@ -68,6 +68,8 @@
 | navdodge | proposed | - | `internal/nav/`<br>`internal/combat/`<br>`tools/provingground/scenarios/navexit.json`<br>`tools/provingground/scenarios/evidence.json`<br>`tools/provingground/golden/` | - |
 | clsfix | proposed | - | `internal/bot/`<br>`internal/town/`<br>`internal/data/`<br>`internal/skilltree/`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/` | - |
 | replan | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/observe.go`<br>`internal/bot/replan_level_test.go` | - |
+| fastlane | in-progress | - | `docs/process/fast-lane.md`<br>`docs/process/dark-launch.md`<br>`docs/backlog-howto.md`<br>`tools/backlog/check.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_new_task.py`<br>`AGENTS.md` | - |
+| autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
@@ -209,14 +211,14 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 77364e708 11-28 09:29 `Merge agent/fastlane: fastlane: fast-lane policy, ship: on|dark card key (TASK-1145)` (fastlane)
+- ae6415138 11-28 09:28 `Merge branch 'main' into fastlane` (-)
+- 1eafb742b 11-28 09:28 `Merge agent/sandboxes: sandboxes: expansion survey, flip aliases, provenance (docs, tools/flip)` (sandboxes)
+- 3a992b1cf 11-28 09:27 `Merge branch 'main' into sandboxes` (-)
+- dcc7c64a6 11-28 09:23 `Merge agent/autoalloc: autoalloc: lab results for points.autoalloc scenarios, card autoallocfix (docs)` (autoalloc)
+- ecbfebc32 11-28 09:21 `Merge branch 'main' into autoalloc` (-)
 - 0effc396d 11-28 09:09 `Merge agent/ledgerrev: ledger review 2026-11-28 (docs)` (ledgerrev)
 - f31470ff0 11-28 09:08 `Merge branch 'main' into ledgerrev` (-)
 - eefca49a3 11-28 09:08 `Merge agent/forka1: forka1: fork atomic-save notes (docs)` (forka1)
 - 92a020c0c 11-28 09:07 `Merge branch 'main' into forka1` (-)
-- a033fd2d8 11-28 08:58 `Merge agent/questyfresh: questyfresh: fresh Questy write-up and test-characters row (docs)` (questyfresh)
-- 0f4612ace 11-28 08:40 `Merge agent/labops3: lab night results 2026-11-28c (docs, cards)` (labops3)
-- 9ceb62efd 11-28 07:45 `Merge agent/brief2: morning briefing final numbers (docs)` (brief2)
-- 3b9260e75 11-28 07:30 `Merge agent/navdodge: navdodge: ExitTo door toward an unproven strip, missile dodge outcomes (TASK-1102/1136)` (navdodge)
-- 814132659 11-28 07:29 `Merge branch 'main' into navdodge` (-)
-- 16a74dccf 11-28 07:20 `Merge agent/replan: replan: poverty-mode level guard no longer cancels every tick (TASK-1143)` (replan)
 <!-- statusgen:end -->
