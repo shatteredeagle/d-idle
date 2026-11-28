@@ -169,7 +169,7 @@ func TestDecisionLineSplitsK(t *testing.T) {
 			in := supplyScene(e, b.hero(12), b.arch, ZoneKey{}, t0)
 			l := NewLedger(e.p)
 			// slow kills everywhere: the hero-wide ratio goes to the clamp
-			l.Observe(in.Cands[0].Key, t0, Event{Kind: EvFight, Kills: 200, Seconds: 2000, PredKillSec: 200, Taken: 200, PredTaken: 200}, in.Power)
+			l.Observe(in.Cands[0].Key, t0, Event{Kind: EvFight, Kills: 200, Seconds: 6000, PredKillSec: 200, Taken: 200, PredTaken: 200}, in.Power)
 			d, err := l.Choose(in)
 			if err != nil {
 				t.Fatal(err)
