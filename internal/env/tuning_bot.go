@@ -141,11 +141,10 @@ type BotTuning struct {
 	RecoveryDryKills   int
 	RecoveryDrySkipMin int
 
+	ZoneDial int // risk dial of the quest board's readiness margin: 0 cautious, 1 balanced, 2 bold
+
 	// Town portal cast guard (internal/resource/castguard.go, card portalguard). A hit does not interrupt a Town Portal cast
 	// (V run, decomp28 Q5); the risk is the damage taken during the cast and the walk into the portal.
-	// Survival slice S-D (docs/survival/design-2026-11-14.md section 10, docs/survival/zonemodel.md).
-	ZoneModel int // 0 = plan tables choose the zone (legacy), 1 = the survival controller's power-vs-danger margin decides, the plan tables stay candidates and fallback
-	ZoneDial  int // risk dial of the margin model: 0 cautious, 1 balanced, 2 bold
 
 	PortalGuard   int // 0 = old rule (3 adjacent block the cast), 1 = expected damage over the exposure (falls back to the old rule when a damage term is missing)
 	PortalCastMs  int // cast time of the scroll or tome read (U until drill R3)
@@ -156,10 +155,6 @@ type BotTuning struct {
 	// Mercenary chore (docs/merc-farm.md). Hiring clicks a verified dialog; reviving clicks an UNVERIFIED one, so it is off.
 	MercRetryMin    int // minutes between merc chore attempts (a failed hire or revive is not retried sooner)
 	MercHireMinGold int // gold in Act 2 town below which no hire is attempted
-	// Merc revive loop breaker (survival controller, bot.zoneModel 1 only): after MercReviveLoopN revives that each ended
-	// in his death within MercReviveLoopMin minutes in the same zone, no revive while that zone is the plan. 0 = off.
-	MercReviveLoopN   int
-	MercReviveLoopMin int
 
 	// Cube chore (internal/cubejobs): gold-free gem and rune upgrades in town. UNVERIFIED live, so it is off.
 	CubeJobs    bool // run the cube chore
@@ -177,17 +172,15 @@ func DefaultBotTuning() BotTuning {
 		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, HeapLimitMB: 4096, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
 		Invariants: 1, TypedOutcome: 1, ArbiterShadow: 0, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3, Admission: 0,
 		Rung3WindowMax: 3, Rung3WindowMin: 20, DroughtMin: 8, EmptyFieldSec: 150, ClearIdleMin: 3, NoPortalWaitSec: 20, PortalRetryWaitSec: 3, CheckpointEnable: 0, CheckpointMinLifePct: 80, CheckpointRetreatPct: 40, CheckpointGapSec: 60, CheckpointMinScrolls: 2, CheckpointSafeRadius: 30, CheckpointEntryDist: 40, CheckpointReach: 60, CheckpointArrivalHostiles: 4, DroughtStage2Min: 2, DroughtSlowMin: 10, DroughtSlowKills: 3, DroughtSlowMaxLevel: 10, FreshAfterRecoverySec: 180, RecoveryDryMin: 5, RecoveryDryKills: 5, RecoveryDrySkipMin: 15,
-		ZoneModel: 0, ZoneDial: 1, PortalGuard: 0, PortalCastMs: 3000, PortalWalkMs: 3000, PortalHitMs: 700, PortalLifePct: 50,
-		MercRetryMin: 10, MercHireMinGold: 400, MercReviveLoopN: 3, MercReviveLoopMin: 10, CubeMaxJobs: 6, CubeRuneCap: 10, CubeGemCap: 2,
+		ZoneDial: 1, PortalGuard: 0, PortalCastMs: 3000, PortalWalkMs: 3000, PortalHitMs: 700, PortalLifePct: 50,
+		MercRetryMin: 10, MercHireMinGold: 400, CubeMaxJobs: 6, CubeRuneCap: 10, CubeGemCap: 2,
 	}
 }
 
 func botKnobs() []Knob {
 	return []Knob{
-		{Key: "bot.zoneModel", Label: "Zone choice model", Unit: "mode", Default: 0, Min: 0, Max: 1, HigherIsBetter: false, NoHandicap: true,
-			Desc: "0 (default until the A/B of docs/survival/ab-harness.md passes): the plan tables choose the leveling zone. 1: the survival controller chooses among the plan's zones by power-vs-danger margin and expected value (docs/survival/zonemodel.md); any controller error falls back to the plan tables with a log line. Also lets the margin replace the Andariel level floor when boss margin data exists, may leave a dead merc dead, and may ask for a fresh game when the best zone is cleared."},
 		{Key: "bot.zoneDial", Label: "Zone risk dial", Unit: "mode", Default: 1, Min: 0, Max: 2, HigherIsBetter: false, NoHandicap: true,
-			Desc: "Risk setting of the margin model (bot.zoneModel 1): 0 cautious, 1 balanced, 2 bold. Moves the enter and stay lines of the margin; read only by the model."},
+			Desc: "Risk setting of the quest board's readiness margin: 0 cautious, 1 balanced, 2 bold. Moves the enter and stay lines of the margin. The zone choice itself is the plan tables (bot.zoneModel is retired)."},
 		{Key: "bot.portalGuard", Label: "Portal cast guard", Unit: "mode", Default: 0, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
 			Desc: "0 (default until drill R3, docs/fixportalmelee.md): three or more adjacent attackers block a town portal cast (the old count rule). 1: block it when the expected damage of the adjacent attackers over the cast and the walk reaches bot.portalLifePct of current life; with any damage term missing the count rule applies. A hit does not interrupt the cast (V run, decomp28), so the risk is damage taken, not a cut."},
 		{Key: "bot.portalCastMs", Label: "Portal cast time", Unit: "ms", Default: 3000, Min: 500, Max: 5000,
@@ -387,10 +380,6 @@ func botKnobs() []Knob {
 			Desc: "Minutes between merc chore attempts; a failed hire or revive is not retried sooner."},
 		{Key: "bot.mercHireMinGold", Label: "Merc hire gold", Unit: "gold", Default: 400, Min: 0, Max: 2000, NoHandicap: true,
 			Desc: "Gold in Act 2 town below which no hire is attempted."},
-		{Key: "bot.mercReviveLoopN", Label: "Merc revive loop limit", Unit: "count", Default: 3, Min: 0, Max: 10, NoHandicap: true,
-			Desc: "Only with bot.zoneModel 1. After this many revives that each ended in the merc's death within bot.mercReviveLoopMin minutes in the same zone, the model stops reviving him while that zone is its plan (it stays closed for the survival noReviveMinutes, 60). A death after a longer life resets the count. 0 turns the breaker off. Every revive and every death logs the merc's time to death either way."},
-		{Key: "bot.mercReviveLoopMin", Label: "Merc revive loop window", Unit: "min", Default: 10, Min: 1, Max: 120, NoHandicap: true,
-			Desc: "A merc who dies within this many minutes of a revive counts toward bot.mercReviveLoopN (seed 103 of the screen: 4 revives, each lived about a minute)."},
 		{Key: "bot.cubeJobs", Label: "Cube chore", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1 runs the gold-free gem and rune upgrade chore in town. UNVERIFIED live (docs/items.md), so off."},
 		{Key: "bot.cubeMaxJobs", Label: "Cube jobs per visit", Unit: "count", Default: 6, Min: 1, Max: 12, HigherIsBetter: true, NoHandicap: true,

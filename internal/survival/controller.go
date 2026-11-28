@@ -40,7 +40,7 @@ type Input struct {
 	FreshAllowed bool
 	// OffenceUnread is true when the hero's weapon terms were not read (power quality default): k_hero is then capped.
 	OffenceUnread bool
-	// Active is true when the controller decides (bot.zoneModel 1), not when it only shadows: only then do the realized
+	// Active is true when the controller decides (no caller since bot.zoneModel was retired, 2026-11-28), not when it only shadows: only then do the realized
 	// yield, the mana floor and the fresh-game guard act (card survfix2). The log lines are the same either way.
 	Active    bool
 	Archetype string // power profile id: selects the archetype row of params (data)

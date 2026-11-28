@@ -1,6 +1,6 @@
 # Survival A/B harness, S-D readiness audit and drill R3 plan (card survab, 2026-11-16)
 
-> status: current (TASK-550). Offline: nothing here ran against a live game; the report tool ran on synthetic logs only. Tags: V verified (how), S secondary (a doc), I inferred, U unverified. Gate source: [design](design-2026-11-14.md) section 10 (S-D) and [decisions](decisions-2026-11-14.md) answers 10; knob defaults are the user's later answer "default on right away", the A/B stays the gate.
+> status: RETIRED 2026-11-28 (card zoneretire, user decision): bot.zoneModel and the zone-model code path were deleted; the plan tables choose the zone. Why: zone danger is mostly predictable, so no behaviour is modelled for monster-affix outliers; the A/B failed the Sorceress (XP ratio 0.355) and showed no measurable safety win on the Paladin. Kept as history; the shadow ledger and glance stay ([ledger.md](ledger.md)). Original banner: current (TASK-550). Offline: nothing here ran against a live game; the report tool ran on synthetic logs only. Tags: V verified (how), S secondary (a doc), I inferred, U unverified. Gate source: [design](design-2026-11-14.md) section 10 (S-D) and [decisions](decisions-2026-11-14.md) answers 10; knob defaults are the user's later answer "default on right away", the A/B stays the gate.
 
 ## 0. Decision memo (what the user must approve)
 

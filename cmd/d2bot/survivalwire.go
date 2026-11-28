@@ -68,17 +68,6 @@ func wireSurvival(db *data.DB, ledgerPath string, now func() time.Time) (func(*d
 	return w.choice, w.observe
 }
 
-// wireSurvivalModel is wireSurvival plus the S-D hooks: the zone decision (bot.zoneModel 1) and the boss margin. All nil
-// without game tables or a loadable model.
-func wireSurvivalModel(db *data.DB, ledgerPath string, now func() time.Time) (choice func(*d2.Snapshot, int, string, int, []bot.ZoneCand) string, observe func(bot.ZoneEvent),
-	decide func(*d2.Snapshot, int, string, int, string, []bot.ZoneCand) (bot.ZoneVerdict, error), boss func(*d2.Snapshot, string, string, string) (string, bool)) {
-	w := newSurvivalShadow(db, ledgerPath, now)
-	if w == nil {
-		return nil, nil, nil, nil
-	}
-	return w.choice, w.observe, w.decide, w.bossMargin
-}
-
 // newSurvivalShadow: now must be the clock the runner stamps its events with (Env.Clock.Now). Mixing it with time.Now made
 // every lockstep event 56 years old to the ledger (the Pacer counts from the Unix epoch), so chickens, deaths and merc
 // deaths never counted (docs/survival/ab-screen-analysis-2026-11-16.md). nil means the wall clock.
@@ -149,60 +138,25 @@ func (w *survivalShadow) save() {
 	}
 }
 
-// choice is the bot.Deps.ZoneChoice hook: the shadow choice at the default dial, as log lines. Shadow only.
+// choice is the bot.Deps.ZoneChoice hook: the shadow choice at the default dial, as log lines.
 func (w *survivalShadow) choice(s *d2.Snapshot, area int, diff string, potions int, cands []bot.ZoneCand) string {
 	w.mu.Lock()
 	defer w.mu.Unlock()
-	v, err := w.judge(s, area, diff, potions, "", cands, false)
+	v, err := w.judge(s, area, diff, potions, cands)
 	if err != nil {
 		return w.warn(err)
 	}
 	return v.Line
 }
 
-// decide is the bot.Deps.ZoneDecide hook (slice S-D): the same judgement at the knob's dial, returned to the planner.
-// The caller falls back to the plan tables on an error.
-func (w *survivalShadow) decide(s *d2.Snapshot, area int, diff string, potions int, dial string, cands []bot.ZoneCand) (bot.ZoneVerdict, error) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	return w.judge(s, area, diff, potions, dial, cands, true)
-}
-
-// bossMargin is the bot.Deps.BossMargin hook: the word of the hero's margin against a boss, ok false without data.
-func (w *survivalShadow) bossMargin(s *d2.Snapshot, key, diff, dial string) (string, bool) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	if s == nil || s.Player == nil {
-		return "", false
-	}
-	b, err := w.tab.FindBoss(key, diff)
-	if err != nil {
-		return "", false
-	}
-	hero, a, err := heroOf(w.m, w.db, s, -1, w.warn)
-	if err != nil {
-		return "", false
-	}
-	word, _, err := w.m.BossWord(hero, a, b, dial)
-	if err != nil {
-		w.warn(err)
-		return "", false
-	}
-	return word, true
-}
-
-// judge is one controller decision. dial "" is the profile default (the shadow); model true publishes the glance as the
-// deciding block.
-func (w *survivalShadow) judge(s *d2.Snapshot, area int, diff string, potions int, dialID string, cands []bot.ZoneCand, model bool) (bot.ZoneVerdict, error) {
+// judge is one controller decision at the profile's default dial. Shadow only: the plan tables choose the zone.
+func (w *survivalShadow) judge(s *d2.Snapshot, area int, diff string, potions int, cands []bot.ZoneCand) (bot.ZoneVerdict, error) {
 	p := s.Player
 	hero, a, err := heroOf(w.m, w.db, s, potions, w.warn)
 	if err != nil {
 		return bot.ZoneVerdict{}, err
 	}
-	if dialID == "" {
-		dialID = w.m.P.DefaultDial
-	}
-	dial, err := w.m.P.Dial(dialID)
+	dial, err := w.m.P.Dial(w.m.P.DefaultDial)
 	if err != nil {
 		return bot.ZoneVerdict{}, err
 	}
@@ -244,7 +198,7 @@ func (w *survivalShadow) judge(s *d2.Snapshot, area int, diff string, potions in
 	w.power, w.lastDiff = survival.PowerOf(hero), diff
 	in := survival.Input{Now: w.now(), Dial: dial, Current: survival.ZoneKey{Area: area, Diff: diff}, Power: w.power,
 		Purse: survival.Purse{Gold: p.Gold, Need: need}, Cands: cs, FreshAllowed: true, OffenceUnread: w.m.OffenceUnread(hero),
-		Active: model, Archetype: a.ID, MercDead: mercDead, Level: p.Level}
+		Archetype: a.ID, MercDead: mercDead, Level: p.Level}
 	d, err := w.led.Choose(in)
 	if err != nil {
 		return bot.ZoneVerdict{}, err
@@ -265,7 +219,6 @@ func (w *survivalShadow) judge(s *d2.Snapshot, area int, diff string, potions in
 		}
 	}
 	g := survival.GlanceOf(d, dial.ID, merc)
-	g.Model = model
 	survGlance.Store(g)
 	v.Line = lines
 	return v, nil
