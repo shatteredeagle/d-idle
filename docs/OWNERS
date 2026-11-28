@@ -161,6 +161,7 @@ cmd/d2scenario/run.go  live-agent  pgtaps
 cmd/d2scenario/tap.go  live-agent  pgtaps
 cmd/d2scenario/tap_test.go  live-agent  pgtaps
 cmd/d2scenario/validate.go  credit-runner  pgearned
+cmd/didleboot  credit-runner  bootpid
 data/capabilities/  live-agent  dlv-stance-pack
 data/darklaunch-cap.json  credit-runner  led1
 data/darklaunch.json  credit-runner  dlv-upkeep-state
@@ -195,6 +196,7 @@ docs/design/input-cast-verbs.md  live-agent  inputl3
 docs/design/input-i3.md  live-agent  inputl3
 docs/design/input-i4.md  credit-runner  inputl4
 docs/design/input-i5-i7.md  credit-runner  inputl5
+docs/design/legit-hero-generator-2026-11-28.md  credit-runner  herogen
 docs/design/ticklog-t4.md  live-agent  ticklog
 docs/design/townflip-p5.md  live-agent  town11
 docs/design/townflip-p5.md  live-agent  townflip
@@ -518,6 +520,7 @@ tools/emu/mb_gate.py  credit-runner  decomp43
 tools/emu/mb_mut.py  credit-runner  decomp43
 tools/emu/mb_mut2.py  credit-runner  decomp43
 tools/emu/zd_*  credit-runner  zealdiff
+tools/flip  credit-runner  bootpid
 tools/flip/  credit-runner  led1
 tools/flip/flip.py  credit-runner  fix4
 tools/flip/test_flip.py  credit-runner  fix4

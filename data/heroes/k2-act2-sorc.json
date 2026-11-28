@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "kit": "k2-act2-sorc",
+ "title": "K2 Act2-Sorc (created): Sorceress clvl 24 in Lut Gholein with the Horadric Cube, mechanics only",
+ "status": "blocked",
+ "blocked_on": [
+  "the cube success log line and a lab scenario town.cube-upgrade (bot.cubeJobs has none: hero-kit plan 4.1)",
+  "risk check 1: a save written by the lab d2d build loads in the sandbox image (U)",
+  "risk check 2: the quest board rebuilds 'Act 1 done' for a hero with no board file (U)"
+ ],
+ "provenance": "created",
+ "card": "herotpl",
+ "why": "bot.cubeJobs needs a hero that owns the cube with three equal gems and runes; no played hero reaches Act 2 inside 14 days (hero-kit plan section 2). Mechanics only: it may close bot.cubeJobs and unblock the Act 2 half of quests.stepExec; never any combat, yield, death or threshold claim. Prefer k2l-act2-sorc-labplayed once it is unblocked.",
+ "serves": [
+  {"row": "bot.cubeJobs", "effect": "close", "criteria": "mechanics", "combat": false},
+  {"row": "quests.stepExec", "effect": "unblock", "criteria": "mechanics", "combat": false},
+  {"row": "combat.missileDodge", "effect": "unblock", "criteria": "mechanics", "combat": true}
+ ],
+ "hero": {"name": "Sorkit", "class": "sorceress", "difficulty": "normal", "act": 2, "clvl": 24, "location": "Lut Gholein", "gold": 20000, "stash_gold": 50000},
+ "build_spec": {
+  "plan": "sorceress_normal30",
+  "skill_order": "plan table rows up to clvl 24 (Warmth, Charged Bolt x8, Frozen Armor, Frost Nova, Telekinesis, Ice Bolt, Ice Blast x10, Teleport, Glacial Spike), applied by pre.hero_profile played",
+  "stat_order": "plan table rows up to clvl 24, applied by pre.hero_profile played",
+  "gear_tier": "Normal Act 2 shop gear: staff or wand from Akara/Drognan, 2-socket armor and helm from Charsi, belt from Fara (docs/sme/builds-gear.md section 7, Normal Act 2-3 row). Shop gear, not dropped: part of why it is CHEATED",
+  "merc": "Act 2 hireling (hireling.txt id chosen at prep), level near the hero",
+  "aura": "Act 2 Normal merc aura per the hireling id (Defensive: Prayer, Offensive: Blessed Aim, Combat: Thorns); written in the instance record",
+  "spec_snapshot": {"from": "plan", "clvl": 24},
+  "gear_snapshot": {"pending": "the item list is the prep's items block below plus the shop gear bought at prep; capture GET /api/inventory after the copy-in and store it in the instance record"}
+ },
+ "source": {
+  "lab_recipe": "Proving Ground pre block on a lab slot: d2scenario setup <kit scenario> -class Sorceress -seed 11 prints the exact lines; run, SaveExit, d2bot ops save check, then copy the save set into a fresh sandbox volume with tools/play-sandbox/new.sh --seed-save",
+  "seed": 11
+ },
+ "writes": [
+  {"verb": "level", "value": 24, "reason": "Act 2 state without a 14-day playthrough"},
+  {"verb": "hero_profile", "value": "played", "reason": "points spent as the plan table does (cmd stat, cmd skillpt), main attack bound"},
+  {"verb": "gold", "value": 20000, "reason": "buy shop gear and potions"},
+  {"verb": "stash", "value": 50000, "reason": "stash gold for repairs"},
+  {"verb": "quests", "value": "Act 1 records done, Andariel included", "reason": "Act 2 open"},
+  {"verb": "waypoints", "value": "Act 1 all, Lut Gholein, Sewers 2, Dry Hills", "reason": "reach the Act 2 quest areas"},
+  {"verb": "items", "value": "Horadric Cube; 3 chipped gems of one kind; 3 El runes; 4 belt rows of potions; tomes", "reason": "the cube job needs inputs"},
+  {"verb": "merc", "value": "Act 2 hireling", "reason": "Act 2 survival as a player would have it"},
+  {"verb": "start", "value": "Lut Gholein", "reason": "town start"}
+ ],
+ "sandbox": {"short": "act2sorc", "image": "d2dbot:devp30", "cpus": 2, "mem": "3g", "tuning_from": "d2play-20261128-sorc", "drop": []},
+ "instances": [],
+ "expires": "2026-12-12",
+ "cost": {"cores": 0.3, "mem_gib": 1.0, "disk_gb": 0.2}
+}
