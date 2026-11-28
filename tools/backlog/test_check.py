@@ -45,6 +45,31 @@ class T(unittest.TestCase):
             self.assertTrue(any("needs a real YYYY-MM-DD" in x for x in self.run_dir([task(1, "a", extra=f"due: {bad}\n")])), bad)
         self.assertTrue(any("empty epic" in x for x in self.run_dir([task(1, "a", extra="epic: \n")])))
 
+    def run_ship(self, extra, rows=()):
+        with tempfile.TemporaryDirectory() as d:
+            t, led = Path(d) / "tasks", Path(d) / "darklaunch"
+            t.mkdir()
+            led.mkdir()
+            for r in rows:
+                (led / f"{r}.json").write_text("{}")
+            (t / "task-1 - x.md").write_text(task(1, "a", extra=extra))
+            return check.check(str(t), str(led))
+
+    def test_ship_key(self):
+        self.assertEqual(self.run_ship(""), [])  # the key is optional
+        self.assertEqual(self.run_ship("ship: on\nevidence: \"scenario cain, log line town.plan stage=3\"\n"), [])
+        self.assertTrue(any("ship 'soon'" in x for x in self.run_ship("ship: soon\n")))
+        for ev in ("", "evidence: U\n", "evidence: TBD\n"):
+            self.assertTrue(any("needs an evidence: line" in x for x in self.run_ship("ship: on\n" + ev)), ev)
+
+    def test_ship_dark_needs_knob_and_row(self):
+        self.assertTrue(any("needs a knob: key" in x for x in self.run_ship("ship: dark\n")))
+        self.assertTrue(any("bot.x has no ledger row" in x for x in self.run_ship("ship: dark\nknob: bot.x\n")))
+        self.assertEqual(self.run_ship("ship: dark\nknob: bot.x\n", rows=["bot.x"]), [])
+        out = self.run_ship("ship: dark\nknob:\n  - bot.x\n  - town.y\n", rows=["bot.x"])
+        self.assertEqual(len(out), 1)
+        self.assertIn("town.y", out[0])
+
     def test_parked_needs_note_and_to_do_is_a_status(self):
         self.assertTrue(any("lane_note" in x for x in self.run_dir([task(1, "a", extra="lane: parked\n")])))
         self.assertTrue(any("lane_note" in x for x in self.run_dir([task(1, "a", extra="lane: waiting-owner\n")])))

@@ -995,11 +995,12 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [credit.md](process/credit.md): Credit for work carried upstream (status: current (card creditkit, approved by the maintainer 2026-11-02).)
 - [d2d-worker-host.md](process/d2d-worker-host.md): d2d worker host (status: moved to the private ops repo (d2lod-ops, `docs/process/d2d-worker-host.md`). Not part of the public tree.)
 - [d2dfarm.md](process/d2dfarm.md): d2dfarm: distributed d2d test nodes (status: v1 (ssh push). Spec: `openspec/changes/d2dfarm/specs/d2d-farm/spec.md`. Tags: V = run, U = not run. Hidden...)
-- [dark-launch.md](process/dark-launch.md): Dark-launch rule: sandbox first, graduate fast, the ledger never grows (status: current (card darkthrottle, 2026-11-27, user directive). Supersedes the 14-day dark window of card...)
+- [dark-launch.md](process/dark-launch.md): Dark-launch rule: sandbox first, graduate fast, the ledger never grows (status: current, but the EXCEPTION path since 2026-11-28: new work ships on by default (fast-lane.md, card...)
 - [dispatcher-brief-proposed.md](process/dispatcher-brief-proposed.md): Dispatcher brief, proposed replacement (agent ROADMAP, 2026-10-31) (status: PROPOSAL (its WIP limit 3 and milestone rule were ADOPTED by the user on 2026-10-31, docs/roadmap.md...)
 - [dispatcher-brief.md](process/dispatcher-brief.md): Dispatcher brief (status: moved to the private ops repo (d2lod-ops, `docs/process/dispatcher-brief.md`). Not part of the public tree.)
 - [doc-audit.md](process/doc-audit.md): Doc audit (2026-10-30)
 - [druid-support.md](process/druid-support.md): Druid fire: what the engine plays, and what a later card must build (status: current (card druid1, 2026-11-20; Fable roadmap Q8, class 5 after the Sorceress fire build, the...)
+- [fast-lane.md](process/fast-lane.md): Fast lane: new work ships on by default (status: current (card fastlane, TASK-1145, 2026-11-28; owner goal of the same day, step 1 of the pre-approved...)
 - [feed-after-events.md](process/feed-after-events.md): Feed after events (status: current rule (card feeds, 2026-11-01). The helper is `tools/discord/feed.py`; details in...)
 - [flaky-tests.md](process/flaky-tests.md): Flaky tests: the waiting pattern (status: current. Load-sensitive tests cost 45-minute gate re-runs; this is the rule that keeps new ones out.)
 - [fork-rebase.md](process/fork-rebase.md): Fork rebase routine (status: current (task forkrebase, user decision 2026-11-19: rebase the private d2d fork onto upstream main...)
@@ -1116,6 +1117,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [akara-handin-click-2026-11-27.md](probes/akara-handin-click-2026-11-27.md): Hand in to Akara (Search for Cain): why a click can be a silent no-op (2026-11-27) (status: read-only code diagnosis, nothing run, sandbox untouched. Tags: V = read in the code at main 388dcc3da...)
 - [andariel-gate-recalibration-2026-11-24.md](probes/andariel-gate-recalibration-2026-11-24.md): Andariel gate recalibration: a proposal, nothing applied (2026-11-24)
 - [arbiter-families-note-2026-11-27.md](probes/arbiter-families-note-2026-11-27.md): Arbiter families and admission: data note (2026-11-27) (status: data note for the coordinator (TASK-1096, card fix7). No knob was changed on any sandbox by this card;...)
+- [autoalloc-lab-2026-11-28.md](probes/autoalloc-lab-2026-11-28.md): agency.autoAlloc: the five points.autoalloc-* scenarios on the lab, 2026-11-28 (status: current (lab operator autoalloc, no task card; docs and one scenario-fix card only, hidden lab slots, no...)
 - [autoalloc-necro-summoner-default-2026-11-23.md](probes/autoalloc-necro-summoner-default-2026-11-23.md): Necromancer Summoner auto-alloc: what the table says, which default (2026-11-23) (status: recommendation, no data defaults changed here (the build-choice card owns `defaultVariant`).)
 
 `probes/baseline-runs/20261102/`
@@ -1201,6 +1203,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [fidprobe.md](probes/fidprobe.md): d2fidprobe run recipe (same-save probe, slice 1) (status: first live run done 2026-11-07 (scenarios 1 to 4, see the last section); the recipe below is VERIFIED LIVE...)
 - [firsthour.md](probes/firsthour.md): First hour: fresh hero, 60 realtime minutes at 1x
+- [fork-atomic-save-2026-11-28.md](probes/fork-atomic-save-2026-11-28.md): Fork atomic save (A1), cherry-picked onto the lab round, 2026-11-28 (status: current (2026-11-28, request A1 of fork-requests-2026-11-28.md, owner's go for the cherry-pick onto the...)
 - [fork-rebase-20261128.md](probes/fork-rebase-20261128.md): Fork rebase round 2026-11-28 (branch pushed, built, tested; nothing switched) (status: current (2026-11-28, round `didle/rebase-20261128` of docs/process/fork-sync-cadence.md; user go for the...)
 - [graduations-2026-11-28.md](probes/graduations-2026-11-28.md): Graduations, 2026-11-28 (card grad1, TASK-1112) (status: current. Policy (user, 2026-11-27): a feature that ran clean on a sandbox graduates: its behaviour becomes...)
 - [gridwhole-2026-11-22.md](probes/gridwhole-2026-11-22.md): gridwhole: is `debug grid 5` whole at arrival? (card gridwhole, 2026-11-22) (status: current. Card `gridwhole` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user...)
@@ -1216,6 +1219,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [lab-night-results-2026-11-28.md](probes/lab-night-results-2026-11-28.md): Lab night results, 2026-11-28: triage of the three Proving Ground jobs (status: current (card labtriage, TASK-1101; docs and scenario data only, no game run by this card). Consumer:...)
 - [lab-night-results-2026-11-28b.md](probes/lab-night-results-2026-11-28b.md): Lab night results 2026-11-28, part b: reruns after the fixes (status: current (lab operator labops2, no task card; docs and scenario data, lab slots only, no live game)....)
 - [lab-night-results-2026-11-28c.md](probes/lab-night-results-2026-11-28c.md): Lab night results 2026-11-28, part c: head-of-main reruns (status: current (lab operator labops3, no task card; docs and scenario data, lab slots only, no live game)....)
+- [ledger-review-2026-11-28.md](probes/ledger-review-2026-11-28.md): Dark ledger review, 2026-11-28 (reviewer, branch agent/ledgerrev) (status: current. Read-only review of every open row in `data/darklaunch/*.json` at main `11261bcc9`. Question per...)
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
 - [merc-revive-live-checklist.md](probes/merc-revive-live-checklist.md): Merc revive and hire: what is wired, what is not, live checklist (card mercgold) (status: current 2026-11-27. Tags: V verified (how), S secondary, U unverified. Source:...)
 - [mercbr-2026-11-21.md](probes/mercbr-2026-11-21.md): mercbr: Blood Raven hand-in at Kashya and the free Act 1 merc (2026-11-21) (status: current. Tags: V verified (run named), S secondary, U unverified. Setups are CHEATED (quest word, level,...)
@@ -1279,6 +1283,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [review-sweep2-2026-11-28.md](probes/review-sweep2-2026-11-28.md): Review sweep 2, 2026-11-28: the OPEN rows of sweep 1 after the fixers merged (status: current on 2026-11-28 (card sweep2, TASK-1128). A snapshot against main at `f58d585f2` (fix1b, vault2,...)
 - [roadmap-refresh-2026-11-28.md](probes/roadmap-refresh-2026-11-28.md): Roadmap refresh 2026-11-28: every row of roadmap-fable.md against main (status: current (card roadfresh, TASK-1123; docs and one read-only script, no game run). Consumer: the...)
 - [sandbox-deploy-plan-2026-11-27.md](probes/sandbox-deploy-plan-2026-11-27.md): Sandbox deploy plan, 2026-11-27 (runbook, nothing run) (status: PLAN, docs only. Nothing was deployed, restarted or pruned in writing this. Tags: V = read in code or...)
+- [sandbox-expansion-2026-11-28.md](probes/sandbox-expansion-2026-11-28.md): Sandbox expansion, 2026-11-28 (survey and first new sandboxes) (status: record (agent sandboxes). Owner request 2026-11-28: as many play sandboxes as run RELIABLY, to speed up...)
 - [sandbox-fresh-20261115.md](probes/sandbox-fresh-20261115.md): Sandbox reset to a fresh hero, 2026-11-15 (status: record. Task sandboxfresh. Tags: V = verified in this run, U = not verified.)
 - [sandbox-log-analysis-2026-11-27.md](probes/sandbox-log-analysis-2026-11-27.md): Sandbox log analysis, 2026-11-27 (sandbox Doofer, Paladin; sandbox Questy, Paladin) (status: research, read-only (card sandboxlogs). Window: the last 12 h before 2026-11-27 16:45 EST, i.e. from 04:45...)
 - [sandbox-postdeploy-audit-2026-11-27.md](probes/sandbox-postdeploy-audit-2026-11-27.md): Sandbox post-deploy audit, 2026-11-27 (Doofer and Questy, builds 0.0.261127225902 and 0.0.261127225945) (status: research, read-only (card postdeploy). Window: deploy 17:59 EST (22:59Z) to 19:09 EST (00:09Z next day),...)

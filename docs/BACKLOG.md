@@ -1679,6 +1679,10 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - navbarracks: no route from the Barracks up to the Outer Cloister when the hero starts in the Barracks (TASK-1102, merged 2026-11-28, acceptance 1 of 2): Cause found offline, NOT verified live: unprovenTarget planned only every fifth cell of a 131 cell frontier, so a sealed pocket sorting before the 4 real strip cells hid them (live error reproduced by TestExitToFindsTheStripBehindASealedFrontierPocket, fails ... <!--sg:agent/navdodge-->
 - agent/labops3: lab night results 2026-11-28c (docs, cards) (merged 2026-11-28) <!--sg:agent/labops3-->
 - agent/questyfresh: questyfresh: fresh Questy write-up and test-characters row (docs) (merged 2026-11-28) <!--sg:agent/questyfresh-->
+- agent/forka1: forka1: fork atomic-save notes (docs) (merged 2026-11-28) <!--sg:agent/forka1-->
+- agent/ledgerrev: ledger review 2026-11-28 (docs) (merged 2026-11-28) <!--sg:agent/ledgerrev-->
+- agent/sandboxes: sandboxes: expansion survey, flip aliases, provenance (docs, tools/flip) (merged 2026-11-28) <!--sg:agent/sandboxes-->
+- fastlane: ship on by default; dark launch only for risky changes (TASK-1145, merged 2026-11-28, acceptance 5 of 5): New work ships on by default (docs/process/fast-lane.md: lanes, ship-on checklist, canary judging, revert); dark-launch.md is the exception path ... <!--sg:agent/fastlane-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

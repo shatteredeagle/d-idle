@@ -11,6 +11,9 @@ Rules, for every card in backlog/tasks (archived cards live elsewhere):
   - each task has an `owns` frontmatter key
   - optional planning keys (all cards, keys may be absent): `lane` one of now next later blocked waiting-owner parked; `due` a real YYYY-MM-DD date;
     `epic` a non-empty card id; a parked or waiting-owner card (not Done) carries a `lane_note` reason line
+  - optional ship key (docs/process/fast-lane.md): `ship: on` needs an `evidence:` line naming the log line, scenario or
+    drill a canary window can judge it by; `ship: dark` needs a `knob:` key (one name or a list) and a ledger row
+    data/darklaunch/<knob>.json for each knob named
   - card ids (the part of the title before the first colon) are unique; task ids (TASK-N) are unique
   - the front matter is valid YAML (yaml_findings: an unquoted value with ': ' in it, an unclosed quote, two keys glued on one
     line); the Backlog CLI answers "Task N not found" for such a card, so it can never be closed
@@ -34,6 +37,8 @@ KNOWN = COMPONENTS | KINDS | D2D_AREAS | TRACKS | TIERS | GATES | MODIFIERS
 PRIORITIES = {"high", "medium", "low"}
 LANES = {"now", "next", "later", "blocked", "waiting-owner", "parked"}  # planning lanes, docs/backlog-howto.md "Planning lanes"
 ASSIGNEES = {"pro-runner", "credit-runner", "live-agent", "user"}
+SHIP = {"on", "dark"}  # docs/process/fast-lane.md
+EMPTY_EVIDENCE = {"", "u", "none", "tbd", "todo", "-", "n/a"}
 
 
 def parse(path):
@@ -181,8 +186,31 @@ def lane_findings(fname, card, fm):
     return out
 
 
-def check(tasks_dir):
+def ledger_names(ledger_dir):
+    """Knob names that have a design row (data/darklaunch/<knob>.json); empty when the directory is missing."""
+    d = Path(ledger_dir)
+    return {f.name[:-5] for f in d.glob("*.json")} if d.is_dir() else set()
+
+
+def ship_findings(fname, card, fm, rows):
+    if "ship" not in fm:
+        return []
+    ship = fm.get("ship", "")
+    if ship not in SHIP:
+        return [f"{fname}: {card} has ship {ship!r}, allowed: on dark (docs/process/fast-lane.md)"]
+    if ship == "on":
+        if fm.get("evidence", "").strip().lower() in EMPTY_EVIDENCE:
+            return [f"{fname}: {card} ships on and needs an evidence: line naming the log line, scenario or drill the canary judges it by"]
+        return []
+    knobs = fm["_lists"].get("knob") or ([fm["knob"]] if fm.get("knob", "").strip() else [])
+    if not knobs:
+        return [f"{fname}: {card} ships dark and needs a knob: key naming its default-0 knob(s)"]
+    return [f"{fname}: {card} ships dark but knob {k} has no ledger row data/darklaunch/{k}.json" for k in knobs if k not in rows]
+
+
+def check(tasks_dir, ledger_dir=None):
     findings, seen, ids = [], {}, {}
+    rows = ledger_names(ledger_dir if ledger_dir is not None else Path(tasks_dir).resolve().parents[1] / "data" / "darklaunch")
     files = sorted(Path(tasks_dir).glob("task-*.md"))
     if not files:
         return [f"{tasks_dir}: no task files"]
@@ -231,6 +259,7 @@ def check(tasks_dir):
             if not re.fullmatch(r"Size: [SML]\b.*", first_desc_line(f)):
                 findings.append(f"{f.name}: {card} ({fm.get('status')}) needs 'Size: S|M|L' as the first line of the description")
         findings += lane_findings(f.name, card, fm)
+        findings += ship_findings(f.name, card, fm, rows)
         ms = fm.get("milestone")
         if ms and milestones is not None and ms not in milestones:
             findings.append(f"{f.name}: {card} milestone {ms!r} has no file in backlog/milestones")
