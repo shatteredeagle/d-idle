@@ -71,6 +71,7 @@
 | ownerdec | proposed | - | `internal/bot/`<br>`internal/town/`<br>`cmd/d2bot/`<br>`internal/questspec/`<br>`data/questspec/`<br>`data/darklaunch/bot.tickLogSec.json`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/`<br>`docs/gear-policy.md`<br>`docs/questboard.md` | - |
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json`<br>`docs/probes/autoalloc-lab-2026-11-28.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
+| bootpid | proposed | - | `cmd/didleboot`<br>`tools/flip` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -211,6 +212,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- a8ea78f98 11-28 11:50 `Merge agent/bootpid: bootpid: boot.pid start-time check, flip tool waits for container readiness (TASK-1153)` (bootpid)
+- 6b4bb1528 11-28 11:49 `Merge branch 'main' into bootpid` (-)
 - 96a2b6863 11-28 11:37 `Merge agent/pal19: pal19: clone sandbox alias, provenance row, steps (docs, tools/flip)` (pal19)
 - 35235b9d2 11-28 11:36 `Merge branch 'main' into pal19` (-)
 - 801c222a0 11-28 11:35 `Merge agent/herotpl: herotpl: test-hero spec, templates, hero-kit tool (TASK-1150)` (herotpl)
@@ -219,6 +222,4 @@
 - 216b1e617 11-28 11:20 `Merge branch 'main' into qbackup` (-)
 - 88a852211 11-28 11:18 `Merge agent/herokit: hero kit plan 2026-11-28 (docs)` (herokit)
 - f03f60dce 11-28 09:45 `Merge agent/autoalloc2: autoalloc2: autoalloc scenarios fixed, five green (TASK-1147)` (autoalloc2)
-- 6bffd8966 11-28 09:45 `Merge agent/ownerdec: ownerdec: quest reward claim:player, starter weapon bot-managed, tick criteria (TASK-1144)` (ownerdec)
-- 93e1de6cc 11-28 09:44 `Merge branch 'main' into autoalloc2` (-)
 <!-- statusgen:end -->
