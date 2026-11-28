@@ -11,14 +11,9 @@
   "paladin":     {"strength": 25, "dexterity": 20, "vitality": 25, "energy": 15},
   "sorceress":   {"strength": 10, "dexterity": 25, "vitality": 10, "energy": 35}
  },
- "points_source": "S: 5 stat points and 1 skill point per level up; quest rewards per difficulty: Den of Evil +1 skill (act 1), Radament +1 skill (act 2), Lam Esen +5 stat (act 3), Izual +2 skill (act 4)",
+ "points_source": "S: 5 stat points and 1 skill point per level up (V in the fork, data/legit/facts.json). Quest rewards and gold caps live in data/legit/facts.json (card legitfacts), counted per quest taken and per difficulty",
  "stat_per_level": 5,
  "skill_per_level": 1,
- "quest_stat_points": {"3": 5},
- "quest_skill_points": {"1": 1, "2": 1, "4": 2},
- "gold_source": "S: carried gold is capped at 10,000 per character level; stash gold cap 2,500,000 in 1.14d",
- "gold_per_level": 10000,
- "stash_gold_cap": 2500000,
  "max_clvl_source": "U: a guard, not a game rule. A played hero above this level for its act and difficulty is unlikely enough that a created one claiming it is tagged IMPOSSIBLE; raise with a played example",
  "max_clvl": {
   "normal":    {"1": 32, "2": 36, "3": 40, "4": 44, "5": 50},

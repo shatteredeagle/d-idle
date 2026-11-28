@@ -1,11 +1,12 @@
 {
  "schema": "bonus points from quests; apply immediately on turn-in",
  "evidence": "R unless noted",
+ "difficulty_source": "V (card legitfacts, data/legit/facts.json): every reward is paid from the active difficulty's quest log, once per difficulty; the earlier normal-only rows for Den of Evil, Lam Esen and Golden Bird were wrong",
  "quests": [
   {
    "id": "den_of_evil",
    "act": 1,
-   "difficulty": "normal",
+   "difficulty": "all",
    "reward": "1 skill point",
    "tag": "V (Maxroll: Den gives CB point at lvl 2-4)"
   },
@@ -19,7 +20,7 @@
   {
    "id": "lam_esen",
    "act": 3,
-   "difficulty": "normal",
+   "difficulty": "all",
    "reward": "+5 stat points (Lam Esen's Tome)",
    "tag": "R"
   },
@@ -33,7 +34,7 @@
   {
    "id": "golden_bird",
    "act": 3,
-   "difficulty": "normal",
+   "difficulty": "all",
    "reward": "potion of life (+20 life) from Alkor",
    "tag": "R"
   },

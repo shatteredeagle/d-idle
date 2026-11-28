@@ -114,8 +114,46 @@ def plan_spec(table, clvl):
     return stats, skills
 
 
-def plausibility(t, rl):
+DIFFICULTIES = ("normal", "nightmare", "hell")
+
+
+def facts(root=ROOT):
+    """data/legit/facts.json: quest rewards and gold caps (card legitfacts); a fixture root without it uses the repo's."""
+    p = os.path.join(root, "data", "legit", "facts.json")
+    return load_json(p if os.path.exists(p) else os.path.join(ROOT, "data", "legit", "facts.json"))
+
+
+def quests_taken(h, fx):
+    """Reward quest ids per difficulty: the template's hero.quests_taken, else every reward the hero could have taken
+    (all acts of earlier difficulties, acts up to its own act in its difficulty: the generous bound, so a legit hero
+    is never over budget)."""
+    if "quests_taken" in h:
+        return {d: list(h["quests_taken"].get(d, [])) for d in DIFFICULTIES}
+    diff = h.get("difficulty", "normal")
+    i = DIFFICULTIES.index(diff) if diff in DIFFICULTIES else 0
+    act = int(h.get("act", 1))
+    return {d: [q["id"] for q in fx["quests"] if j < i or (j == i and q["act"] <= act)] for j, d in enumerate(DIFFICULTIES)}
+
+
+def quest_points(h, fx):
+    """Stat and skill points the quests taken pay, once per quest and difficulty (facts.json), and unknown ids."""
+    by = {q["id"]: q for q in fx["quests"]}
+    stat = skill = 0
+    unknown = []
+    for d, ids in quests_taken(h, fx).items():
+        for qid in ids:
+            q = by.get(qid)
+            if q is None:
+                unknown.append(f"{d}:{qid}")
+                continue
+            stat += q.get("stat_points", 0)
+            skill += q.get("skill_points", 0)
+    return stat, skill, unknown
+
+
+def plausibility(t, rl, fx=None):
     """Reasons the stated hero could not exist at its level, act and difficulty (empty: plausible)."""
+    fx = fx or facts()
     h = t.get("hero", {})
     out = []
     cls, clvl, act, diff = h.get("class"), h.get("clvl", 0), str(h.get("act", 1)), h.get("difficulty", "normal")
@@ -125,13 +163,14 @@ def plausibility(t, rl):
         out.append(f"no level band for {diff} act {act}")
     elif not lo <= clvl <= hi:
         out.append(f"clvl {clvl} outside {lo}..{hi} for {diff} act {act} (rules.json max_clvl/min_clvl)")
-    if h.get("gold", 0) > rl["gold_per_level"] * clvl:
-        out.append(f"gold {h['gold']} above {rl['gold_per_level']} x clvl")
-    if h.get("stash_gold", 0) > rl["stash_gold_cap"]:
-        out.append(f"stash gold {h['stash_gold']} above the cap {rl['stash_gold_cap']}")
-    acts_done = int(act) - 1  # quest points: only acts before the current one count (difficulty multiplier not modelled)
-    qstat = sum(v for a, v in rl["quest_stat_points"].items() if int(a) <= acts_done)
-    qskill = sum(v for a, v in rl["quest_skill_points"].items() if int(a) <= acts_done)
+    gold = {g["id"]: g["value"] for g in fx["gold"]}
+    if h.get("gold", 0) > gold["purse_per_level"] * clvl:
+        out.append(f"gold {h['gold']} above {gold['purse_per_level']} x clvl")
+    if h.get("stash_gold", 0) > gold["stash_cap"]:
+        out.append(f"stash gold {h['stash_gold']} above the cap {gold['stash_cap']}")
+    qstat, qskill, unknown = quest_points(h, fx)
+    if unknown:
+        out.append(f"unknown quests_taken ids {unknown} (data/legit/facts.json)")
     spec = t.get("build_spec", {}).get("spec_snapshot") or {}
     base = rl["classes"].get(cls)
     if base and "stats" in spec:
@@ -271,7 +310,7 @@ def validate(t, root=ROOT):
         for s in t["serves"]:
             if s["criteria"] == "behaviour" and s["effect"] == "close":
                 e.append(f"created hero cannot close the behaviour criteria of {s['row']}")
-    imp = plausibility(t, rl)
+    imp = plausibility(t, rl, facts(root))
     if imp:
         if p == "created":
             tags.append("IMPOSSIBLE")
