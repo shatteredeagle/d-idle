@@ -69,6 +69,11 @@ python3 -I tools/ci/test_literalcount.py >/dev/null 2>&1 || bad "tools/ci/test_l
 # --- no decompiled game code or game data tables (docs/process/gamecode-guard.md) ---
 tools/ci/gamecode_guard.sh || fail=1
 
+# --- test heroes: templates valid; a card or ledger line naming a mechanics-only hero says so (docs/process/test-heroes.md) ---
+python3 -I tools/hero-kit/herokit.py validate >/dev/null || { python3 -I tools/hero-kit/herokit.py validate; bad "tools/hero-kit validate"; }
+python3 -I tools/hero-kit/herokit.py evidence-check >/dev/null || { python3 -I tools/hero-kit/herokit.py evidence-check; bad "tools/hero-kit evidence-check"; }
+python3 -I -m unittest discover -s tools/hero-kit >/dev/null 2>&1 || bad "tools/hero-kit unit tests"
+
 # --- watch UI panel contract: layered CSS, panel scope, no inline styles (tools/uilint, docs/ui-regression-plan.md) ---
 go run ./tools/uilint >/dev/null 2>&1 || { go run ./tools/uilint; bad "tools/uilint (watch UI panel contract)"; }
 
