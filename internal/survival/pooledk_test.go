@@ -21,7 +21,7 @@ func TestPooledKLetsAnUnvisitedZoneEnter(t *testing.T) {
 			}
 			mk := func(p *Params) *Ledger {
 				l := NewLedger(p)
-				l.HeroKill, l.HeroPred, l.HeroSec = 400, 100, 300 // hero k at the clamp (3)
+				l.HeroKill, l.HeroPred, l.HeroSec = 400, 4000, 20000 // hero k at the clamp (3), past the walking allowance
 				// the visited field took half the damage the hero-wide ratio predicts: k_zone 0.5, k 1.5
 				l.Observe(ZoneKey{2, "normal"}, t0, Event{Kind: EvFight, Seconds: 600, Kills: 200, PredTaken: 1000, Taken: 1000 * 1.5 / 3}, 150)
 				return l

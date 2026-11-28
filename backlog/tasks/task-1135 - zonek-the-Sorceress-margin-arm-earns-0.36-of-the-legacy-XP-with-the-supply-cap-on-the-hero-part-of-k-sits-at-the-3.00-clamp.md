@@ -19,6 +19,7 @@ owns:
   - "docs/survival/zonemodel.md"
 exclusive: []
 contracts: []
+result: "k_hero compared fight seconds (approach, targeting, mana waits) with the paper kill time alone: 6 to 14 times on all eight seeds (V ledgers). It now adds the existing moveSecondsPerKill per kill to the expectation; generic, no build data, no new parameter. Tests fail without it for Sorceress and Paladin. Not verified live: the 8-seed rerun (criterion 3) is open."
 ---
 
 ## Description
@@ -31,7 +32,7 @@ Lab A/B 2026-11-28 on main 88afb1633 (docs/probes/lab-night-results-2026-11-28c.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The cause of the hero part of k reading 3.00 from the second zone choice on is named from a margin log of seeds 331 to 347 (which kill time feeds it, against which expectation), tagged V or U
-- [ ] #2 A test in internal/survival reproduces the Cold Plains camp (the pick stays there while Stony Field and Dark Wood read margin_low at k 3.00) and fails before the fix, for the Sorceress and one other build
+- [x] #1 The cause of the hero part of k reading 3.00 from the second zone choice on is named from a margin log of seeds 331 to 347 (which kill time feeds it, against which expectation), tagged V or U
+- [x] #2 A test in internal/survival reproduces the Cold Plains camp (the pick stays there while Stony Field and Dark Wood read margin_low at k 3.00) and fails before the fix, for the Sorceress and one other build
 - [ ] #3 Lab rerun of the zone5 checklist (docs/survival/zonemodel.md section 8) on the same eight seeds: abreport does not say FAIL on XP
 <!-- AC:END -->
