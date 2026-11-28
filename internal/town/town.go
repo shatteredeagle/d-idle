@@ -79,52 +79,50 @@ type Town struct {
 	lastVisit Visit // measurement of the last NPC open (skip.go)
 
 	// Seam for tests (the snapshot seam is t.h.Snap).
-	owner            func(it d2.Unit) (uint32, error)         // unit address of the container owner of an item
-	itemsFn          func() ([]d2.Unit, error)                // all item units (default: Reader.Units)
-	withdrew         bool                                     // this Chores round took gold out of the stash (lifts the recovery potion floor)
-	potionCap        int                                      // when > 0, buyPotions spends at most this much in total (poverty mode)
-	arrived          time.Time                                // when ToTown last arrived
-	pages            []int                                    // stock pages of the open vendor, sorted (tab layout)
-	tab              int                                      // vendor tab currently shown (Page+1; 0 = unknown); reset when a shop opens
-	sellByCursor     bool                                     // right-click selling did not work live: sell by dropping the item on the vendor grid
-	menuAdj          map[int]int                              // pixel adjustment of NPC dialog clicks that worked, by NPC class
-	statsFn          func(addr uint32) (d2.Stats, error)      // unit stat list (default: Reader.UnitStats)
-	req              RequirementSource                        // effective item requirements (require.go; default: item tables + affix names)
-	beltFullAt       *beltSignature                           // belt contents at the last failed move (beltfill.go)
-	skipLogged       map[string]bool                          // equip skips already logged, by item/level/reason
-	planFn           func(class d2.Class, clvl int) belt.Band // belt plan override (SetPlan)
-	beltBuyGold      int                                      // gold at the last belt purchase attempt that bought nothing; 0 = none
-	unrepairable     map[uint32][2]int                        // worn unit -> {durability percent, repairs that left it there}: counted out after two, until the percent changes
-	repairFail       repairLatch                              // BASICSFIX: last failed repair
-	castCancelled    atomic.Bool                              // set by ToTown when the portal cast was cancelled before the click
-	portalFrom       int                                      // field area the last portal trip to town started in: where the standing town portal leads (0 unknown)
-	droppedPortals   map[uint32]bool                          // portal object ids BackToField gave up on (fixstaleportal)
-	portalEmpty      bool                                     // the last ToTown found no usable portal source: the game says empty whatever the stat read says (FIXPROGRESS)
-	emptyStreak      int                                      // town visits in a row that began with portalEmpty (FIXPROGRESS watchdog)
-	tscQuietUntil    time.Time                                // no "no town portal scroll" trip before this (FIXPROGRESS watchdog)
-	choreDeadline    time.Time                                // end of the current Chores call's time budget (zero outside Chores)
-	idTomeLogged     bool                                     // "identify tome skipped" already logged for this Chores call
-	budgetLogged     bool                                     // "resupply budget hit" already logged for this Chores call
-	futile           map[string]futileMark                    // trip reason -> when and with how much gold a visit left it unfixed
-	presetsFn        func() []d2map.Preset                    // test seam: preset units of the current level
-	ammoPath         string                                   // "bow" or "javelin" for an Amazon (SetAmmoPath)
-	reviveUnverified bool                                     // Revive may click the unverified resurrect dialog
-	mercKnown        bool                                     // a merc was hired this run
-	noManaGold       int                                      // gold+1 at the last "caster: no mana" log line, 0 = none (logged once per change)
-	emptyHPLogged    bool                                     // the "belt has no healing potion, gold buys none" line was logged (reset when a potion is back)
-	build            string                                   // leveler build name, picks the mana-heavy belt columns (SetBuild)
-	stashFull        bool                                     // stash gold is at the cap (one log line per fill)
-	stashCapSeen     int                                      // stash gold at the last refused deposit (0 = none seen)
-	stashLeft        []d2.Unit                                // pack items the last stashItems could not fit
-	tidyDrops        *tidy.Drops                              // items the Tidy chore dropped, for the looter's ignore test
-	stashRefused     map[uint32]bool                          // pack items a full stash refused and relieveStash could not place
-	cubeBlocked      string                                   // state signature after a cube chore found no pack room
-	shopClass        int                                      // class of the NPC whose trade window is open (0 = none): chores of one NPC share it
-	planErrLogged    bool                                     // the belt plan error was logged once
-	noWalk           bool                                     // openNPC clicks a loaded NPC without walking next to it first
-	menuEntry        func(Entry) (input.Point, bool)          // backend-reported dialog line point (replaces the pixel model of entryPoint)
-	menuIndex        func(idx int) (input.Point, bool)        // same, by line index below the header
-	fixedTabs        bool                                     // the vendor panel always draws four tabs; a page's tab slot is its page number
+	owner          func(it d2.Unit) (uint32, error)         // unit address of the container owner of an item
+	itemsFn        func() ([]d2.Unit, error)                // all item units (default: Reader.Units)
+	withdrew       bool                                     // this Chores round took gold out of the stash (lifts the recovery potion floor)
+	potionCap      int                                      // when > 0, buyPotions spends at most this much in total (poverty mode)
+	arrived        time.Time                                // when ToTown last arrived
+	pages          []int                                    // stock pages of the open vendor, sorted (tab layout)
+	tab            int                                      // vendor tab currently shown (Page+1; 0 = unknown); reset when a shop opens
+	sellByCursor   bool                                     // right-click selling did not work live: sell by dropping the item on the vendor grid
+	menuAdj        map[int]int                              // pixel adjustment of NPC dialog clicks that worked, by NPC class
+	statsFn        func(addr uint32) (d2.Stats, error)      // unit stat list (default: Reader.UnitStats)
+	req            RequirementSource                        // effective item requirements (require.go; default: item tables + affix names)
+	beltFullAt     *beltSignature                           // belt contents at the last failed move (beltfill.go)
+	skipLogged     map[string]bool                          // equip skips already logged, by item/level/reason
+	planFn         func(class d2.Class, clvl int) belt.Band // belt plan override (SetPlan)
+	beltBuyGold    int                                      // gold at the last belt purchase attempt that bought nothing; 0 = none
+	unrepairable   map[uint32][2]int                        // worn unit -> {durability percent, repairs that left it there}: counted out after two, until the percent changes
+	repairFail     repairLatch                              // BASICSFIX: last failed repair
+	castCancelled  atomic.Bool                              // set by ToTown when the portal cast was cancelled before the click
+	portalFrom     int                                      // field area the last portal trip to town started in: where the standing town portal leads (0 unknown)
+	droppedPortals map[uint32]bool                          // portal object ids BackToField gave up on (fixstaleportal)
+	portalEmpty    bool                                     // the last ToTown found no usable portal source: the game says empty whatever the stat read says (FIXPROGRESS)
+	emptyStreak    int                                      // town visits in a row that began with portalEmpty (FIXPROGRESS watchdog)
+	tscQuietUntil  time.Time                                // no "no town portal scroll" trip before this (FIXPROGRESS watchdog)
+	choreDeadline  time.Time                                // end of the current Chores call's time budget (zero outside Chores)
+	idTomeLogged   bool                                     // "identify tome skipped" already logged for this Chores call
+	budgetLogged   bool                                     // "resupply budget hit" already logged for this Chores call
+	futile         map[string]futileMark                    // trip reason -> when and with how much gold a visit left it unfixed
+	presetsFn      func() []d2map.Preset                    // test seam: preset units of the current level
+	ammoPath       string                                   // "bow" or "javelin" for an Amazon (SetAmmoPath)
+	noManaGold     int                                      // gold+1 at the last "caster: no mana" log line, 0 = none (logged once per change)
+	emptyHPLogged  bool                                     // the "belt has no healing potion, gold buys none" line was logged (reset when a potion is back)
+	build          string                                   // leveler build name, picks the mana-heavy belt columns (SetBuild)
+	stashFull      bool                                     // stash gold is at the cap (one log line per fill)
+	stashCapSeen   int                                      // stash gold at the last refused deposit (0 = none seen)
+	stashLeft      []d2.Unit                                // pack items the last stashItems could not fit
+	tidyDrops      *tidy.Drops                              // items the Tidy chore dropped, for the looter's ignore test
+	stashRefused   map[uint32]bool                          // pack items a full stash refused and relieveStash could not place
+	cubeBlocked    string                                   // state signature after a cube chore found no pack room
+	shopClass      int                                      // class of the NPC whose trade window is open (0 = none): chores of one NPC share it
+	planErrLogged  bool                                     // the belt plan error was logged once
+	noWalk         bool                                     // openNPC clicks a loaded NPC without walking next to it first
+	menuEntry      func(Entry) (input.Point, bool)          // backend-reported dialog line point (replaces the pixel model of entryPoint)
+	menuIndex      func(idx int) (input.Point, bool)        // same, by line index below the header
+	fixedTabs      bool                                     // the vendor panel always draws four tabs; a page's tab slot is its page number
 }
 
 // New builds the Townsman. It creates its own loot.Looter as the Judge; use SetJudge to share one.

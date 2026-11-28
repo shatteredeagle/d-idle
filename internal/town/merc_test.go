@@ -88,30 +88,6 @@ func TestHirePolicy(t *testing.T) {
 	}
 }
 
-func TestReviveReady(t *testing.T) {
-	dead := d2.Merc{Present: true}
-	for _, c := range []struct {
-		name  string
-		act   int
-		m     d2.Merc
-		known bool
-		gold  int
-		lvl   int
-		want  error
-	}{
-		{"ok", 2, dead, true, 7000, 30, nil},
-		{"vanished but known", 4, d2.Merc{}, true, 7000, 30, nil},
-		{"alive", 2, d2.Merc{Present: true, Alive: true}, true, 9999, 30, ErrMercAlive},
-		{"never hired", 2, d2.Merc{}, false, 9999, 30, ErrNoMerc},
-		{"poor", 2, dead, true, 6000, 30, ErrMercGold},
-		{"bad act", 9, dead, true, 9999, 30, ErrNoMercNPC},
-	} {
-		if err := ReviveReady(c.act, c.m, c.known, c.gold, c.lvl); !errors.Is(err, c.want) {
-			t.Errorf("%s: %v want %v", c.name, err, c.want)
-		}
-	}
-}
-
 func TestHasMercByClass(t *testing.T) {
 	s := &d2.Snapshot{Player: &d2.Player{X: 100, Y: 100}, Monsters: []d2.Unit{{Class: 338, Mode: d2.MonModeStand, X: 400, Y: 400}}}
 	if !HasMerc(s) {

@@ -26,6 +26,21 @@ class T(unittest.TestCase):
             self.assertEqual(new_task.yaml_value(v), want)
             self.assertEqual(new_task.scheme.yaml_findings("result: " + new_task.yaml_value(v)), [])
 
+    def test_render_ship_keys(self):
+        k = new_task.render_keys("c", ["a/b"], [], [], ship="on", evidence="scenario cain: green")
+        self.assertIn("ship: on", k)
+        self.assertIn('evidence: "scenario cain: green"', k)
+        self.assertEqual(new_task.scheme.yaml_findings(k), [])
+        k = new_task.render_keys("c", ["a/b"], [], [], ship="dark", knob=["bot.x"])
+        self.assertIn('knob:\n  - "bot.x"', k)
+        self.assertEqual(new_task.scheme.yaml_findings(k), [])
+
+    def test_ship_flags_refused_without_their_partner(self):
+        for extra in (["--ship", "on"], ["--ship", "dark"]):
+            with self.assertRaises(SystemExit):
+                new_task.main(["t: x", "--card", "t", "--owns", "a", "--component", "ops", "--kind", "chore"] + extra,
+                              run=lambda *a, **k: self.fail("CLI must not run"))
+
     def test_insert_keeps_body_and_order(self):
         out = new_task.insert_keys(FM, 'card: "c"')
         self.assertEqual(out, FM.replace("ordinal: 9000\n", 'ordinal: 9000\ncard: "c"\n'))

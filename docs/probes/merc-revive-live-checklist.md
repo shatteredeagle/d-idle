@@ -1,5 +1,7 @@
 # Merc revive and hire: what is wired, what is not, live checklist (card mercgold)
 
+> status: knob `bot.mercReviveUnverified` retired 2026-11-28 (card ledexec): the legacy chore no longer revives and logs no `revive off` line; the d2dmerc wire revives.
+
 > status: current 2026-11-27. Tags: V verified (how), S secondary, U unverified. Source: `docs/probes/sandbox-postdeploy-audit-2026-11-27.md` problem 2.
 
 ## Why (b) a dead merc stayed dead 22 minutes with 98k in the stash

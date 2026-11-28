@@ -48,7 +48,7 @@ func main() {
 	backoff := flag.Float64("frame-backoff", 4, "the next frame waits at least this many times the last frame's cost (screenshot: the verb's wall time inside d2d; -feed: our read and encode); 0 off")
 	hideCursor := flag.Bool("hide-cursor", true, "ask the d2d fork (verb `cursor off`) to leave the game's pointer sprite out of the frames; a d2d without the verb is left as it is")
 	feedPath := flag.String("feed", "", "frame ring file for the d2d fork's framefeed verb (docs/viewer-fps.md), e.g. /dev/shm/d2dview/frames.ring (keep it on tmpfs); empty: screenshots only; a d2d without the verb falls back to screenshots")
-	palFeed := flag.Bool("palette-feed", env.PaletteFeedOn(0), "also serve the lossless tile-delta picture feed (/stream.pfeed, docs/video-feed.md) from the -feed ring; env D2_PALETTE_FEED=1 or the knob watch.paletteFeed; the page falls back to MJPEG on any trouble")
+	palFeed := flag.Bool("palette-feed", env.PaletteFeedOn(), "also serve the lossless tile-delta picture feed (/stream.pfeed, docs/video-feed.md) from the -feed ring; on by default, env D2_PALETTE_FEED=0 turns it off; the page falls back to MJPEG on any trouble")
 	badgeFlag := flag.String("badge", envOr("D2DVIEW_BADGE", Backend), "header badge text of the stream page and the /api/pub backend field (env D2DVIEW_BADGE)")
 	var wo watchOpts
 	flag.BoolVar(&wo.on, "watch", false, "serve the player screen on /watch (read-only GET routes here; answers on -watch-answer-addr); without -upstream it runs on the simulated runner alone")

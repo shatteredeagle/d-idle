@@ -2,9 +2,9 @@
  "name": "town.identifyTome",
  "built_by": "idtome (bb2634cc9)",
  "dark_since": "2026-11-15",
- "why_off": "Optional chore off by default.",
- "enable_criteria": "Live check buy+fill; owner go",
- "owner": "coordinator",
+ "why_off": "Optional player errand: may the bot buy identify scrolls/tomes (permanent option, owner decision 2026-11-28).",
+ "enable_criteria": "None: permanent player option",
+ "owner": "owner",
  "review_by": "2026-12-09",
- "status": "dark"
+ "status": "by_design"
 }

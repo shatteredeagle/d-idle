@@ -11,7 +11,6 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/input"
-	"d2lod-bot/internal/resource"
 )
 
 // Mercenary hire and revive (agent LEVELERCLASS). Tags: V = verified live (how stated), S = secondary, U = not verified.
@@ -114,18 +113,9 @@ type HireReport struct {
 	Skipped string
 }
 
-// ReviveReport is what a revive attempt did.
-type ReviveReport struct {
-	Revived bool
-	Spent   int
-	Steps   []string
-	Skipped string
-}
-
-// Hirer is the mercenary contract for the bot: hire once, revive after a death. Implemented by *Town.
+// Hirer is the mercenary contract for the bot: hire once. Implemented by *Town.
 type Hirer interface {
 	Hire(ctx context.Context, w MercWant) (HireReport, error)
-	Revive(ctx context.Context) (ReviveReport, error)
 }
 
 var _ Hirer = (*Town)(nil)
@@ -279,101 +269,5 @@ func (t *Town) Hire(ctx context.Context, w MercWant) (HireReport, error) {
 	}
 	rep.Hired, rep.Spent = true, before-s2.Player.Gold
 	rep.Steps = append(rep.Steps, fmt.Sprintf("hired row %d for %d gold", row, rep.Spent))
-	return rep, t.h.CloseAll(ctx)
-}
-
-// ReviveMenu is the dialog of a hireling NPC while the merc is dead, top to bottom. U: never seen live (the merc was
-// never dead); the line order and the very existence of a "Resurrect" line are guesses from Kolbot and the community
-// pages (S docs/merc-farm.md 1.3). ReviveLine overrides the index once a live run found it.
-var (
-	ReviveMenu = []Entry{EntryTalk, EntryTrade, EntryResurrect, EntryCancel}
-	ReviveLine = -1
-)
-
-// reviveNPCs lists the hireling NPC classes that revive any merc: Kashya 150, Greiz 198, Asheara 252, Qual-Kehk 515
-// and Tyrael 367 in Act 4 (S: Hive Workshop and Maxroll; the Tyrael class is U, from quest/dialog.go and Kolbot).
-var reviveNPCs = map[int][]int{1: {150}, 2: {198}, 3: {252}, 4: {367}, 5: {515}}
-
-// ReviveReady is the pure pre-flight of a revive: the merc must be known and dead, the act must have a reviver, and
-// the gold must cover the price. level 0 prices at 0 (unknown level).
-func ReviveReady(act int, merc d2.Merc, known bool, gold, level int) error {
-	if _, ok := reviveNPCs[act]; !ok {
-		return ErrNoMercNPC
-	}
-	if merc.Alive {
-		return ErrMercAlive
-	}
-	if !known && !merc.Present {
-		return ErrNoMerc
-	}
-	if need := resource.MercReviveCost(level); gold < need {
-		return fmt.Errorf("%w: have %d, need about %d", ErrMercGold, gold, need)
-	}
-	return nil
-}
-
-var (
-	ErrMercAlive = errors.New("town: the mercenary is alive")
-	ErrNoMerc    = errors.New("town: no mercenary was ever hired")
-	ErrMercGold  = errors.New("town: not enough gold to revive")
-)
-
-// SetReviveUnverified lets Revive click the U dialog (live probe only). Off by default: the skeleton refuses with
-// ErrMercUnverified so nothing clicks an unseen dialog.
-func (t *Town) SetReviveUnverified(on bool) { t.reviveUnverified = on }
-
-// SetMercKnown tells Revive that a merc was hired this run (a dead merc may vanish from the unit table, U).
-func (t *Town) SetMercKnown(known bool) { t.mercKnown = known }
-
-// Revive talks to the current act's hireling NPC and picks the resurrect line, then proves it by the gold falling and a
-// living merc unit in the table. Needs SetReviveUnverified(true): every step after opening the dialog is U.
-func (t *Town) Revive(ctx context.Context) (ReviveReport, error) {
-	var rep ReviveReport
-	s, err := t.current()
-	if err != nil {
-		return rep, err
-	}
-	a := ActOfLevel(s.Player.Area)
-	if a == nil {
-		return rep, ErrNotInTown
-	}
-	m := d2.FindMerc(s)
-	if err := ReviveReady(a.No, m, t.mercKnown, s.Player.Gold, m.Level); err != nil {
-		rep.Skipped = err.Error()
-		return rep, err
-	}
-	if !t.reviveUnverified {
-		rep.Skipped = "revive dialog unverified"
-		return rep, ErrMercUnverified
-	}
-	classes := reviveNPCs[a.No]
-	t.noWalk = true
-	defer func() { t.noWalk = false }()
-	npc, err := t.openNPC(ctx, classes, t.npcPreset(classes...))
-	if err != nil {
-		return rep, err
-	}
-	rep.Steps = append(rep.Steps, "dialog open")
-	idx, n := ReviveLine, len(ReviveMenu)
-	if idx < 0 {
-		for i, e := range ReviveMenu {
-			if e == EntryResurrect {
-				idx = i
-			}
-		}
-	}
-	before := s.Player.Gold
-	if err := t.PickLine(ctx, npc, idx, n); err != nil {
-		return rep, err
-	}
-	s2, ok, err := t.h.Wait(ctx, 4*time.Second, func(s *d2.Snapshot) bool {
-		return s.Player.Gold < before && d2.FindMerc(s).Alive
-	})
-	if err != nil || !ok {
-		_ = t.h.CloseAll(ctx)
-		return rep, fmt.Errorf("town: revive not confirmed (gold or merc unchanged): %v", err)
-	}
-	rep.Revived, rep.Spent = true, before-s2.Player.Gold
-	rep.Steps = append(rep.Steps, fmt.Sprintf("revived for %d gold", rep.Spent))
 	return rep, t.h.CloseAll(ctx)
 }

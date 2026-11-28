@@ -159,9 +159,8 @@ the user's devices (dpr 1 to 3).
 
 ## 9. Mounted (card videofeed2, 2026-11-16; offline tests only, nothing deployed)
 
-Turn it on (default OFF, nothing changes without it): the environment switch `D2_PALETTE_FEED=1` (friends pack: a line in
-`.env`, passed through `tools/friendpack/compose.yml`) or the knob `watch.paletteFeed` = 1 (docs/knobs.md; `env.PaletteFeedOn`
-is the one rule: `D2_PALETTE_FEED=0` forces off, `1` forces on, else the knob). d2dview also has `-palette-feed` (default from that
+It is ON by default since 2026-11-28 (the knob `watch.paletteFeed` was graduated, card ledexec; U: the sandbox A/B of section 10 has not run). `D2_PALETTE_FEED=0` (friends pack: a line in
+`.env`, passed through `tools/friendpack/compose.yml`) turns it off; `env.PaletteFeedOn` is the one rule. d2dview also has `-palette-feed` (default from that
 rule). It needs the framefeed ring (`-feed ...`, `-fps > 0`): without it d2dview logs one line and the feed stays off.
 
 - d2dview: `Frames.Pal` receives every ring frame (`palfeed.Hub.Publish`); `/stream.pfeed` and `/api/palfeed` are mounted next

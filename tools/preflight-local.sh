@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# The merge queue's preflight set, run by the agent in its own worktree before it reports done (card mergefix, TASK-1148).
+# Catches what the queue would refuse: a dirty tree, a conflict with origin/main the queue cannot resolve, leakcheck, the
+# hygiene checks (check.sh --hygiene-only: ownscheck, contracts, dark-launch, ...), the backlog check, gofmt and the Proving
+# Ground setup golden files. Exit 0 clean, 1 when any check fails. No game, no network except `git fetch`.
+# Usage: tools/preflight-local.sh [--no-fetch] [--base REF]   (default base origin/main)
+set -u
+cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
+base=origin/main fetch=1
+while [ $# -gt 0 ]; do
+	case $1 in
+	--no-fetch) fetch=0 ;;
+	--base) base=$2; shift ;;
+	*) echo "usage: tools/preflight-local.sh [--no-fetch] [--base REF]" >&2; exit 2 ;;
+	esac
+	shift
+done
+fail=0
+ok() { echo "ok    $*"; }
+bad() { echo "FAIL  $*"; fail=1; }
+step() { # step NAME CMD...: runs CMD, prints its output only on failure
+	local n=$1 out; shift
+	if out=$("$@" 2>&1); then ok "$n"; else bad "$n"; printf '%s\n' "$out" | grep -E '(^|[[:space:]])FAIL' | head -n 8 | sed 's/^/      /'; printf '%s\n' "$out" | tail -n 12 | sed 's/^/      /'; fi
+}
+
+# 1. mergeq add refuses a worktree with uncommitted tracked changes
+dirty=$(git status --porcelain --untracked-files=no)
+if [ -n "$dirty" ]; then bad "uncommitted tracked changes (commit first):"; printf '%s\n' "$dirty" | head -n 10 | sed 's/^/      /'; else ok "tree committed"; fi
+
+# 2. conflicts with main. The queue resolves generated files, cards and the union-listed data itself; anything else fails it.
+[ "$fetch" = 1 ] && { git fetch -q origin 2>/dev/null || echo "warn  git fetch origin failed; using the local $base"; }
+if git rev-parse -q --verify "$base^{commit}" >/dev/null; then
+	if mt=$(git merge-tree --write-tree --name-only --no-messages "$base" HEAD 2>/dev/null); then
+		ok "merges cleanly onto $base"
+	else
+		hard=
+		while IFS= read -r f; do
+			[ -n "$f" ] || continue
+			case $f in
+			docs/BACKLOG.md|CHANGELOG.md|docs/INDEX.md|docs/OWNERS|docs/plan/STATUS.md|docs/knobs.md|docs/cards.md|docs/coverage/*|docs/research/*|\
+			docs/plan/data/*.json|tools/provingground/golden/setup-*.tsv|tools/provingground/scenarios/*.json|data/stepgrounds/verdicts/*.json|\
+			cmd/d2scenario/invariants.json|docs/probes/test-characters.md|backlog/tasks/*.md)
+				echo "info  conflict in $f: the queue resolves this kind itself (a card or JSON key changed differently on both sides still fails)" ;;
+			*) hard="$hard $f" ;;
+			esac
+		done < <(printf '%s\n' "$mt" | tail -n +2)
+		if [ -n "$hard" ]; then bad "conflict with $base the queue cannot resolve:$hard (merge $base into your branch and fix it)"; else ok "conflicts only in files the queue resolves"; fi
+	fi
+else
+	echo "warn  no $base: conflict check skipped"
+fi
+
+# 3. the preflight gates
+step "leakcheck" go run ./cmd/leakcheck -mode fail
+step "hygiene (tools/ci/check.sh --hygiene-only)" tools/ci/check.sh --hygiene-only
+step "backlog check" python3 -I tools/backlog/check.py
+step "contracts check" python3 -I tools/contracts/check.py
+changed=$(git diff --name-only "$(git merge-base "$base" HEAD 2>/dev/null || echo HEAD)" HEAD 2>/dev/null)
+gofiles=$(printf '%s\n' "$changed" | grep -E '\.go$' | while read -r f; do [ -f "$f" ] && echo "$f"; done)
+if [ -n "$gofiles" ]; then
+	unf=$(gofmt -l $gofiles)
+	if [ -n "$unf" ]; then bad "gofmt: $(echo $unf)"; else ok "gofmt"; fi
+fi
+if printf '%s\n' "$changed" | grep -qE '^(cmd/d2scenario/|internal/scenario/|internal/plandata/|internal/combat/classdata/|tools/provingground/)'; then
+	step "setup golden (go run ./cmd/d2scenario setup-golden; regenerate with -write)" go run ./cmd/d2scenario setup-golden
+fi
+if [ "$fail" = 0 ]; then echo "preflight-local: clean"; else echo "preflight-local: FAILED (the merge queue would refuse this branch)"; fi
+exit $fail

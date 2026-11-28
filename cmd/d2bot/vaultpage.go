@@ -124,16 +124,9 @@ func vaultAPIWith(root string, on func() bool, hero func() string, eh *etherHome
 	return api, nil
 }
 
-// vaultKnobOn is the loot.vault knob as a bool; an unreadable knob counts as off.
-func vaultKnobOn(knob func(string) (float64, string, error)) func() bool {
-	return func() bool {
-		if knob == nil {
-			return false
-		}
-		v, _, err := knob("loot.vault")
-		return err == nil && v != 0
-	}
-}
+// vaultOn says the Vault page is writable: always, except in a measured run (D2BOT_RUN), where it stays read only as
+// loot.vault 0 used to.
+func vaultOn() bool { return !measuredRun() }
 
 // scrollGold is the base price of a Scroll of Identify from the item tables (information in the mass reveal line; 0 when
 // the tables lack it).

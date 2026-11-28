@@ -1,6 +1,6 @@
 // Package palfeed is the prototype of a lossless frame feed for the watch viewer (docs/video-feed.md): the d2d frame
 // ring's RGBA frames, sent as tile deltas against the last frame a client holds, deflated with the stdlib, drawn on a
-// canvas by web/palfeed.js. Off unless the host wires it in (knob watch.paletteFeed, default off); the MJPEG path is the
+// canvas by web/palfeed.js. On unless the host sets D2_PALETTE_FEED=0 (the knob watch.paletteFeed was graduated 2026-11-28); the MJPEG path is the
 // fallback and is not touched.
 //
 // Wire message (little endian), one per frame:
