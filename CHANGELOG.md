@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- morning briefing final numbers (docs) <!--sg:agent/brief2-->
 - navdodge: ExitTo door toward an unproven strip, missile dodge outcomes (TASK-1102/1136) <!--sg:agent/navdodge-->
 - replan: poverty-mode level guard no longer cancels every tick (TASK-1143) <!--sg:agent/replan-->
 - clsfix: toggled-aura facts for mastery passives, amazon gear in scenario (TASK-1139/1137) <!--sg:agent/clsfix-->

@@ -206,6 +206,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 9ceb62efd 11-28 07:45 `Merge agent/brief2: morning briefing final numbers (docs)` (brief2)
 - 3b9260e75 11-28 07:30 `Merge agent/navdodge: navdodge: ExitTo door toward an unproven strip, missile dodge outcomes (TASK-1102/1136)` (navdodge)
 - 814132659 11-28 07:29 `Merge branch 'main' into navdodge` (-)
 - 16a74dccf 11-28 07:20 `Merge agent/replan: replan: poverty-mode level guard no longer cancels every tick (TASK-1143)` (replan)
@@ -215,5 +216,4 @@
 - 765e0d225 11-28 07:09 `Merge agent/clsfix: clsfix: toggled-aura facts for mastery passives, amazon gear in scenario (TASK-1139/1137)` (clsfix)
 - d9bdaf6d9 11-28 07:07 `Merge branch 'main' into clsfix` (-)
 - 6b1d500c3 11-28 07:06 `Merge agent/zonek: zonek: hero k counts move time per kill (TASK-1135)` (zonek)
-- 93f8fe336 11-28 07:05 `Merge branch 'main' into zonek` (-)
 <!-- statusgen:end -->
