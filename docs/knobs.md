@@ -146,7 +146,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | town.tripPackUsedPct | 80 | 40..100 | % | 100 | 6 | Go to town when the backpack is this full. |
 | town.tripRepairPct | 20 | 0..60 | % | 0 | 1 | Go to town when an equipped item is below this durability. |
 | town.beltFillPct | 100 | 25..100 | % | 25 | 1 | Refill each potion type to this share of its planned columns. |
-| town.plan | 0 | 0..5 | stage | 5 | 20 | 0 = old town code (default). 1 = shadow: every chores visit logs 'town plan (shadow)' with what the supply plan needs, has and would buy; no behaviour change. 2 = guards, chunk preconditions and the shop read the plan (belt plus pack counted; a guard blocks only on a line the plan cannot close). 3 = the purse is settled once per visit to the plan's spend plus the carry line. 4 = the sell chore never sells a pack potion the plan line needs (keeps max(target, min) belt plus pack, best tier first; the rest is surplus under pack pressure); pickup still reads the old buffer. 5 = route (the enabled chores run in the order of the cheapest walk under precedence rules, one stash stop; nav path cost when the navigator can price it, else straight line). Measured run records carry the stage. |
+| town.plan | 0 | 0..5 | stage | 5 | 18 | 0 = old town code (default). 1 = shadow: every chores visit logs 'town plan (shadow)' with what the supply plan needs, has and would buy; no behaviour change. 2 = guards, chunk preconditions and the shop read the plan (belt plus pack counted; a guard blocks only on a line the plan cannot close). 3 = the purse is settled once per visit to the plan's spend plus the carry line. 4 = the sell chore never sells a pack potion the plan line needs (keeps max(target, min) belt plus pack, best tier first; the rest is surplus under pack pressure); pickup still reads the old buffer. 5 = route (the enabled chores run in the order of the cheapest walk under precedence rules, one stash stop; nav path cost when the navigator can price it, else straight line). Measured run records carry the stage. |
 | town.equipKindFails | 2 | 1..10 | count | 10 | 1 | Failed equips of one item kind (base class) into one slot before that kind is skipped until the character gains a level. The memory is by kind, so a fresh game (new item ids) does not repeat the same refused swap (g2g E1: Cap to head failed in every game). |
 | town.tpScrollTarget | 2 | 1..20 | count | 1 | 5 | Scrolls to hold when no tome is owned. |
 | town.looseScrollKeep | 2 | 0..10 | count | 0 | 3 | Town portal and identify scrolls kept loose in the pack while a tome of the same kind is owned. The pickup rule takes no more, and the sell chore sells the surplus (sandbox hero: 22 loose scrolls beside a tome of 10 filled the pack to 82%). |
@@ -187,7 +187,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | town.spareKeep | 4 | 0..30 | count | 0 | 1 | A full pack sells spare potions and identify scrolls beyond this many per kind (they fill the pack but are never belted). |
 | town.sellMaxS | 60 | 15..300 | s | 15 | 2 | Time the sell chore alone may take before it is cut off. |
 | town.potionsFirst | 1 | 0..1 | bool | 0 | 2 | 1 buys the kit potions before the first town portal scroll, which then needs gold for the scroll plus tpScrollPotions potions (d2-sme order, decision D3). 0 = scroll first (old). |
-| town.sellLowGems | 1 | 0..1 | bool | 0 | 1 | 1 sells chipped and flawed gems until the Horadric Cube is in the pack or stash (decision D4, SME: the Cube recipe comes in Act 2); better gems, runes and charms stay. 0 keeps low gems for cube upgrades (old). |
+| town.sellLowGems | 1 | 0..1 | bool | 0 | 1 | 1 sells chipped and flawed gems until the Horadric Cube is in the pack or stash (decision D4, SME: the Cube recipe comes in Act 2); better gems, runes and charms stay. 0 keeps them (the player cubes by hand; the bot cube chore is retired). |
 | town.tpFirstLevel | 0 | 0..30 | clvl | 30 | 1 | potionsFirst: extra floor, no first town portal scroll below this level. 0 = none (default, the SME gold rule decides); 4 with tpScrollPotions 0 restores the old BASICSFIX rule. |
 | town.tpScrollPotions | 2 | 0..10 | potions | 10 | 2 | potionsFirst: the first town portal scroll is bought only when the gold left after the kit potions covers the scroll plus this many healing potions (d2-sme order, decision D3). 0 = no gold margin. |
 | town.idScrollNeed | 1 | 0..1 | bool | 0 | 2 | 1 buys identify scrolls only while an unidentified set, rare, unique or crafted item is in the pack; 0 = always idScrollTarget (old). |
@@ -355,10 +355,6 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | bot.arbiterLogGapSec | 60 | 1..3600 | s | 60 | 1 | Arbiter shadow: minimum seconds between two divergence lines of the same (chain, arbiter) pair. |
 | bot.mercRetryMin | 10 | 1..60 | min | 10 | 1 | Minutes between merc chore attempts; a failed hire or revive is not retried sooner. |
 | bot.mercHireMinGold | 400 | 0..2000 | gold | 400 | 1 | Gold in Act 2 town below which no hire is attempted. |
-| bot.cubeJobs | 0 | 0..1 | bool | 0 | 3 | 1 runs the gold-free gem and rune upgrade chore in town. UNVERIFIED live (docs/items.md), so off. |
-| bot.cubeMaxJobs | 6 | 1..12 | count | 6 | 1 | Transmutes per town visit when the cube chore is on. |
-| bot.cubeRuneCap | 10 | 1..10 | rune | 10 | 1 | Highest rune number the chore produces (10 = Thul; Dol to Hel and above are ladder-flagged, docs/items.md Q1). |
-| bot.cubeGemCap | 2 | 0..4 | grade | 2 | 1 | Highest gem grade the chore produces: 0 chipped, 1 flawed, 2 normal, 3 flawless, 4 perfect. |
 
 ### boss.*
 

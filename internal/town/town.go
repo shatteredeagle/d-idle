@@ -117,7 +117,6 @@ type Town struct {
 	stashLeft      []d2.Unit                                // pack items the last stashItems could not fit
 	tidyDrops      *tidy.Drops                              // items the Tidy chore dropped, for the looter's ignore test
 	stashRefused   map[uint32]bool                          // pack items a full stash refused and relieveStash could not place
-	cubeBlocked    string                                   // state signature after a cube chore found no pack room
 	shopClass      int                                      // class of the NPC whose trade window is open (0 = none): chores of one NPC share it
 	planErrLogged  bool                                     // the belt plan error was logged once
 	noWalk         bool                                     // openNPC clicks a loaded NPC without walking next to it first
@@ -267,14 +266,12 @@ type ChorePlan struct {
 	Ammo                                                        bool // ammo and ranged gear (ammo.go); no-op for classes without a launcher
 	Insure                                                      bool // also stash valuables (see loot.Valuables) before a dangerous trip
 	Force                                                       bool
-	ReserveGold                                                 int            // > 0: the shop leaves this much for the merc revive (tome, spare scrolls and mana potions only buy above it)
-	KitHealing                                                  int            // > 0: the shop also buys healing (into the pack when the belt plan is full) until belt and pack hold this many (the route guard kit, task chores)
-	KitMana                                                     int            // > 0: the same for mana potions (belt and pack), set at town.plan >= 2
-	PotionFloor                                                 int            // > 0: buy healing potions only up to this many in the belt, no mana or rejuvenation (recovery keeps the gold for the kit)
-	Cube                                                        bool           // gem and rune cube upgrades (cubejobs.go); the Tuning.Bot.CubeJobs knob decides in the adapter
-	CubeKeep                                                    map[string]int // item codes the cube chore must not consume
-	BossPurse                                                   int            // > 0: the purse the trip leaves town with when the stash has it (the boss kit, supply profile gold_carry); the bank chore keeps it too
-	Profile                                                     string         // supply profile of the next excursion for the town plan (internal/supply; empty = field); only read while town.plan > 0
+	ReserveGold                                                 int    // > 0: the shop leaves this much for the merc revive (tome, spare scrolls and mana potions only buy above it)
+	KitHealing                                                  int    // > 0: the shop also buys healing (into the pack when the belt plan is full) until belt and pack hold this many (the route guard kit, task chores)
+	KitMana                                                     int    // > 0: the same for mana potions (belt and pack), set at town.plan >= 2
+	PotionFloor                                                 int    // > 0: buy healing potions only up to this many in the belt, no mana or rejuvenation (recovery keeps the gold for the kit)
+	BossPurse                                                   int    // > 0: the purse the trip leaves town with when the stash has it (the boss kit, supply profile gold_carry); the bank chore keeps it too
+	Profile                                                     string // supply profile of the next excursion for the town plan (internal/supply; empty = field); only read while town.plan > 0
 }
 
 // FullPlan is every chore.
@@ -308,7 +305,6 @@ type ChoreReport struct {
 	PackPct    int  // backpack cells in use after the chores, percent
 	StashPct   int  // stash cells in use (as far as the snapshot lists the stash), percent
 	Errors     int
-	Cubed      int  // cube transmutes done
 	Broke      bool // a purchase was skipped because gold ran out: a clean "cannot afford", not an error
 }
 

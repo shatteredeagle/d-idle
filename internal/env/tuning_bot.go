@@ -156,11 +156,6 @@ type BotTuning struct {
 	MercRetryMin    int // minutes between merc chore attempts (a failed hire or revive is not retried sooner)
 	MercHireMinGold int // gold in Act 2 town below which no hire is attempted
 
-	// Cube chore (internal/cubejobs): gold-free gem and rune upgrades in town. UNVERIFIED live, so it is off.
-	CubeJobs    bool // run the cube chore
-	CubeMaxJobs int  // transmutes per town visit
-	CubeRuneCap int  // highest rune number the chore produces (10 = Thul; Dol->Hel and above are ladder-flagged, docs/items.md Q1)
-	CubeGemCap  int  // highest gem grade it produces, 0 chipped .. 4 perfect
 }
 
 func DefaultBotTuning() BotTuning {
@@ -173,7 +168,7 @@ func DefaultBotTuning() BotTuning {
 		Invariants: 1, TypedOutcome: 1, ArbiterShadow: 0, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3, Admission: 0,
 		Rung3WindowMax: 3, Rung3WindowMin: 20, DroughtMin: 8, EmptyFieldSec: 150, ClearIdleMin: 3, NoPortalWaitSec: 20, PortalRetryWaitSec: 3, CheckpointEnable: 0, CheckpointMinLifePct: 80, CheckpointRetreatPct: 40, CheckpointGapSec: 60, CheckpointMinScrolls: 2, CheckpointSafeRadius: 30, CheckpointEntryDist: 40, CheckpointReach: 60, CheckpointArrivalHostiles: 4, DroughtStage2Min: 2, DroughtSlowMin: 10, DroughtSlowKills: 3, DroughtSlowMaxLevel: 10, FreshAfterRecoverySec: 180, RecoveryDryMin: 5, RecoveryDryKills: 5, RecoveryDrySkipMin: 15,
 		ZoneDial: 1, PortalGuard: 0, PortalCastMs: 3000, PortalWalkMs: 3000, PortalHitMs: 700, PortalLifePct: 50,
-		MercRetryMin: 10, MercHireMinGold: 400, CubeMaxJobs: 6, CubeRuneCap: 10, CubeGemCap: 2,
+		MercRetryMin: 10, MercHireMinGold: 400,
 	}
 }
 
@@ -375,18 +370,10 @@ func botKnobs() []Knob {
 			Desc: "Arbiter shadow: an area change that would undo the previous one inside this window is refused unless a kill, XP, gold or belt change happened in between."},
 		{Key: "bot.arbiterLogGapSec", Label: "Arbiter log gap", Unit: "s", Default: 60, Min: 1, Max: 3600, NoHandicap: true,
 			Desc: "Arbiter shadow: minimum seconds between two divergence lines of the same (chain, arbiter) pair."},
-		// Merc and cube chores: switches and policy, not skill, so no handicap profile moves them (NoHandicap).
+		// Merc chore: switches and policy, not skill, so no handicap profile moves them (NoHandicap).
 		{Key: "bot.mercRetryMin", Label: "Merc chore retry", Unit: "min", Default: 10, Min: 1, Max: 60, NoHandicap: true,
 			Desc: "Minutes between merc chore attempts; a failed hire or revive is not retried sooner."},
 		{Key: "bot.mercHireMinGold", Label: "Merc hire gold", Unit: "gold", Default: 400, Min: 0, Max: 2000, NoHandicap: true,
 			Desc: "Gold in Act 2 town below which no hire is attempted."},
-		{Key: "bot.cubeJobs", Label: "Cube chore", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "1 runs the gold-free gem and rune upgrade chore in town. UNVERIFIED live (docs/items.md), so off."},
-		{Key: "bot.cubeMaxJobs", Label: "Cube jobs per visit", Unit: "count", Default: 6, Min: 1, Max: 12, HigherIsBetter: true, NoHandicap: true,
-			Desc: "Transmutes per town visit when the cube chore is on."},
-		{Key: "bot.cubeRuneCap", Label: "Cube rune cap", Unit: "rune", Default: 10, Min: 1, Max: 10, HigherIsBetter: true, NoHandicap: true,
-			Desc: "Highest rune number the chore produces (10 = Thul; Dol to Hel and above are ladder-flagged, docs/items.md Q1)."},
-		{Key: "bot.cubeGemCap", Label: "Cube gem cap", Unit: "grade", Default: 2, Min: 0, Max: 4, HigherIsBetter: true, NoHandicap: true,
-			Desc: "Highest gem grade the chore produces: 0 chipped, 1 flawed, 2 normal, 3 flawless, 4 perfect."},
 	}
 }
