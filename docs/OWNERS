@@ -132,6 +132,7 @@ backlog/tasks/task-726 - dlv-cast-verbs-input-caps-cast-unit-cast-point-cast-hol
 backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md  live-agent  town11
 cmd/d2bot  credit-runner  fix15
 cmd/d2bot  credit-runner  ledexec
+cmd/d2bot/  credit-runner  ownerdec
 cmd/d2bot/adapters.go  credit-runner  cainfix3
 cmd/d2bot/agencydrive_test.go  live-agent  agencyp1b
 cmd/d2bot/agencywire.go  live-agent  agencyp1b
@@ -170,9 +171,11 @@ data/darklaunch.json  credit-runner  led1
 data/darklaunch.json  live-agent  arbmig
 data/darklaunch.json  live-agent  ticklog
 data/darklaunch/  credit-runner  led1
+data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
 data/input/caps/  live-agent  inputl3
 data/input/caps_test.go  live-agent  inputl3
 data/questboard/act1.json  credit-runner  cainfix3
+data/questspec/  credit-runner  ownerdec
 deploy/d2d-container/compose.friends.yml  credit-runner  ghcrpublish
 deploy/d2d-container/compose.tester.yml  credit-runner  ghcrpublish
 deploy/d2d-container/context.sh  credit-runner  ghcrpublish
@@ -219,6 +222,7 @@ docs/epics/epic-normal.md  live-agent  epic-normal
 docs/friend-checklist-0.1.2.md  credit-runner  cut012
 docs/friend-guide.md  credit-runner  cut012
 docs/friend-guide.md  credit-runner  ledexec
+docs/gear-policy.md  credit-runner  ownerdec
 docs/inventory-actions.md  credit-runner  campaign1
 docs/inventory-actions.md  credit-runner  ledexec
 docs/knobs.md  credit-runner  cainfix3
@@ -257,6 +261,7 @@ docs/process/proving-ground.md  credit-runner  pgearned
 docs/process/proving-ground.md  credit-runner  pgfix
 docs/quest-givers.md  credit-runner  campaign1
 docs/questboard.md  credit-runner  cainfix3
+docs/questboard.md  credit-runner  ownerdec
 docs/questboard.md  live-agent  bsmdef
 docs/registry-publish.md  credit-runner  ghcrpublish
 docs/releases/0.1.2.md  credit-runner  cut012
@@ -296,6 +301,7 @@ internal/bot/  credit-runner  cainfix3
 internal/bot/  credit-runner  cainspin
 internal/bot/  credit-runner  clsfix
 internal/bot/  credit-runner  fix14
+internal/bot/  credit-runner  ownerdec
 internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
 internal/bot/arbiter_control.go  live-agent  arbmig
@@ -419,6 +425,7 @@ internal/questboard/  credit-runner  durieltyrael
 internal/questboard/  live-agent  cellar3gate
 internal/questboard/  live-agent  live1
 internal/questboard/def.go  credit-runner  cainfix3
+internal/questspec/  credit-runner  ownerdec
 internal/resource  live-agent  town5
 internal/scenario  credit-runner  pgfix
 internal/scenario/  credit-runner  drillskills
@@ -451,6 +458,7 @@ internal/town  live-agent  town11
 internal/town  live-agent  town5
 internal/town/  credit-runner  clsfix
 internal/town/  credit-runner  fix14
+internal/town/  credit-runner  ownerdec
 internal/town/  credit-runner  townnight
 internal/town/chores.go  credit-runner  inputl4
 internal/town/chores.go  live-agent  townflip
@@ -543,6 +551,7 @@ tools/provingground/arbiter-outcomes/  live-agent  arbmig
 tools/provingground/earned  credit-runner  pgearned
 tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/  credit-runner  navdodge
+tools/provingground/golden/  credit-runner  ownerdec
 tools/provingground/golden/setup-played.tsv  credit-runner  drilldrivers
 tools/provingground/golden/setup-played.tsv  credit-runner  drillskills
 tools/provingground/pgenv.sh  credit-runner  pgledgeron
@@ -551,6 +560,7 @@ tools/provingground/run.sh  credit-runner  pgledgeron
 tools/provingground/scenarios  credit-runner  pgfix
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  clsfix
+tools/provingground/scenarios/amazon-assassin.json  credit-runner  ownerdec
 tools/provingground/scenarios/autoalloc.json  credit-runner  autoallocfix
 tools/provingground/scenarios/board.json  credit-runner  bsmnight
 tools/provingground/scenarios/board.json  live-agent  bsmdef

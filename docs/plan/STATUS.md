@@ -68,6 +68,7 @@
 | navdodge | proposed | - | `internal/nav/`<br>`internal/combat/`<br>`tools/provingground/scenarios/navexit.json`<br>`tools/provingground/scenarios/evidence.json`<br>`tools/provingground/golden/` | - |
 | clsfix | proposed | - | `internal/bot/`<br>`internal/town/`<br>`internal/data/`<br>`internal/skilltree/`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/` | - |
 | replan | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/observe.go`<br>`internal/bot/replan_level_test.go` | - |
+| ownerdec | proposed | - | `internal/bot/`<br>`internal/town/`<br>`cmd/d2bot/`<br>`internal/questspec/`<br>`data/questspec/`<br>`data/darklaunch/bot.tickLogSec.json`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/`<br>`docs/gear-policy.md`<br>`docs/questboard.md` | - |
 | ledexec | proposed | - | `cmd/d2bot`<br>`cmd/d2dview`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/video-feed.md`<br>`docs/friend-guide.md`<br>`docs/merc.md`<br>`docs/inventory-actions.md`<br>`docs/design/item-verbs.md`<br>`docs/probes/merc-revive-live-checklist.md`<br>`internal/bot`<br>`internal/env`<br>`internal/invdesk`<br>`internal/loot`<br>`internal/town`<br>`internal/watch/palfeed`<br>`tools/itemverbs`<br>`tools/knobdump`<br>`tools/provingground` | - |
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json` | - |
 | mergefix | in-progress | - | `tools/preflight-local.sh`<br>`tools/ci/tests/preflight_local_test.sh` | - |
@@ -212,14 +213,14 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 6bffd8966 11-28 09:45 `Merge agent/ownerdec: ownerdec: quest reward claim:player, starter weapon bot-managed, tick criteria (TASK-1144)` (ownerdec)
+- eaa27f5a3 11-28 09:44 `Merge branch 'main' into ownerdec` (-)
 - e9702bd81 11-28 09:31 `Merge agent/mergefix: mergefix: preflight-local.sh for agents (TASK-1148)` (mergefix)
 - b9ae17c2d 11-28 09:31 `Merge agent/ledexec: ledexec: retire 3 knobs, graduate paletteFeed and loot.vault, by_design for two rows (TASK-1146)` (ledexec)
 - 0554d2624 11-28 09:30 `Merge branch 'main' into mergefix` (-)
 - f95602eb6 11-28 09:30 `Merge branch 'main' into ledexec` (-)
+- 9ffbb7ca3 11-28 09:29 `Merge remote-tracking branch 'origin/main' into agent/ownerdec` (-)
 - 77364e708 11-28 09:29 `Merge agent/fastlane: fastlane: fast-lane policy, ship: on|dark card key (TASK-1145)` (fastlane)
 - ae6415138 11-28 09:28 `Merge branch 'main' into fastlane` (-)
 - 1eafb742b 11-28 09:28 `Merge agent/sandboxes: sandboxes: expansion survey, flip aliases, provenance (docs, tools/flip)` (sandboxes)
-- 3a992b1cf 11-28 09:27 `Merge branch 'main' into sandboxes` (-)
-- dcc7c64a6 11-28 09:23 `Merge agent/autoalloc: autoalloc: lab results for points.autoalloc scenarios, card autoallocfix (docs)` (autoalloc)
-- ecbfebc32 11-28 09:21 `Merge branch 'main' into autoalloc` (-)
 <!-- statusgen:end -->
