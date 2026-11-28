@@ -1201,6 +1201,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [fidprobe.md](probes/fidprobe.md): d2fidprobe run recipe (same-save probe, slice 1) (status: first live run done 2026-11-07 (scenarios 1 to 4, see the last section); the recipe below is VERIFIED LIVE...)
 - [firsthour.md](probes/firsthour.md): First hour: fresh hero, 60 realtime minutes at 1x
+- [fork-atomic-save-2026-11-28.md](probes/fork-atomic-save-2026-11-28.md): Fork atomic save (A1), cherry-picked onto the lab round, 2026-11-28 (status: current (2026-11-28, request A1 of fork-requests-2026-11-28.md, owner's go for the cherry-pick onto the...)
 - [fork-rebase-20261128.md](probes/fork-rebase-20261128.md): Fork rebase round 2026-11-28 (branch pushed, built, tested; nothing switched) (status: current (2026-11-28, round `didle/rebase-20261128` of docs/process/fork-sync-cadence.md; user go for the...)
 - [graduations-2026-11-28.md](probes/graduations-2026-11-28.md): Graduations, 2026-11-28 (card grad1, TASK-1112) (status: current. Policy (user, 2026-11-27): a feature that ran clean on a sandbox graduates: its behaviour becomes...)
 - [gridwhole-2026-11-22.md](probes/gridwhole-2026-11-22.md): gridwhole: is `debug grid 5` whole at arrival? (card gridwhole, 2026-11-22) (status: current. Card `gridwhole` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user...)
