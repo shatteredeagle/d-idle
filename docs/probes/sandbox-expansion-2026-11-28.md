@@ -54,6 +54,28 @@ Next when a night with five shows headroom: one of the new classes (Amazon first
 
 Tuning of the new ones: the canary's tuning store as of 2026-11-28, except `town.plan`, which had an open flip window on Doofer (value 4) and is set to 3, the value before that window. The trial rows that Doofer runs without a window (bot.diffReadyV2, combat.deliveryUpkeep, items.advisor) come along, so the new sandboxes add evidence for them.
 
-## 5. Build log and status
+## 5. Build log and status (V, 2026-11-28)
 
-See section 6 (filled after the build).
+Gates at the start (09:00 EST): load1 5.3 (under 12), 138 GB free (over 100 after 5 GB planned), 42 GiB available RAM (over 15; "free" in the strict sense was 3.6 GiB, the rest is page cache).
+
+1. `D2_WATCH_HOSTS=<the watch host names> tools/play-sandbox/new.sh --name d2play-20261128-<x> --hero <H> --class <c> --port <P> --tuning-from d2play-20261108 --drop town.plan=3` (ops repo) for sorc 8921, necro 8931, pal2 8941.
+2. The image's base release (devp30) refused the copied tuning store (`unknown tuning knob "bot.arbiterControl"`) and its supervisor restarted with back-off, as designed. Fix: bring the canary's code first, `tools/dev-update.sh --commit 9f8f40320326 --to <container>` (the commit the canary runs; `UPDATED ... 0.0.0 -> 0.0.2611281403xx in 6 to 8 s`). Lesson, built into the next-steps line of the tool: deploy the release right after creation (or seed the tuning only after the update).
+3. `tools/flip/sandboxes.json`: aliases sorc, necro, pal2 (roles "dark-ledger evidence").
+
+After 22 minutes of play (09:25 EST):
+
+| Sandbox | health / restarts | clvl | area | kills | xp | deaths | ERROR lines | CPU (cgroup mean) | RAM | volume |
+|---|---|---|---|---|---|---|---|---|---|---|
+| sorc (Sorbox) | healthy / 0 | 3 | Blood Moor | 136 | 3099 | 0 | 0 | 0.38 core | 0.72 GiB | 85 MB |
+| necro (Necbox) | healthy / 0 | 4 | Cold Plains | 186 | 4212 | 0 | 0 | 0.47 core | 0.76 GiB | 85 MB |
+| pal2 (Palbox) | healthy / 0 | 3 | Blood Moor | 121 | 2553 | 0 | 0 | 0.35 core | 0.70 GiB | 85 MB |
+
+`d2bot ops status --why` answers on all three. Observation (not changed): the status ends with `waiting for Start: den_of_evil/clear_den (start_tap, auto=off)`, so the Den of Evil quest waits for a tap on the Quests page; the heroes level in the recovery and sweep chains meanwhile.
+
+Host at 09:25 EST: load1 12.7 to 13.7, but most of it is other agents' daytime lab runs (nice-19 `d2bot`/`d2d.lab`/`bot.test` processes at 1 to 1.4 cores each); the three new sandboxes add about 1.2 cores. RAM available 37 GiB, disk free 135 GB. Verdict: do NOT add a fourth new sandbox until the load sits under 10 with the lab running; re-measure at night.
+
+## 6. What the coordinator must apply
+
+- Merge the ops branch `agent/sandboxes` (`tools/play-sandbox/new.sh`, autodeploy followers with tests) and this branch (doc, aliases, test, provenance).
+- Autodeploy: add `Environment=AD_FOLLOWERS=d2play-20261128-sorc,d2play-20261128-necro,d2play-20261128-pal2` to the user unit `d2-autodeploy.service` (text: `tools/autodeploy.sh --print-unit`), then `systemctl --user daemon-reload`. Followers only get a release after it passed the canary's 15-minute watch; each has its own flip-window and measured-run check, a 300 s watch and its own rollback and hold. The first run updates each follower once (no follower state yet).
+- The docker log options (`max-size`) of the canary and Questy are a separate owner decision (needs a container recreate); the new three have them.
