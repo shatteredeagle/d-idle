@@ -88,7 +88,7 @@ func (f *Fighter) auraActive(p *d2.Player, id int) bool {
 func (f *Fighter) wantAura(p *d2.Player, pr *Profile, tg *Target, resting bool) (SkillSpec, bool) {
 	known := KnownSkills(p, f.cat, f.keys)
 	has := func(n string) bool { _, ok := known[n]; return ok }
-	ladder := f.driveAura(auraPrefs(pr.Rotation(p.Level, has)))
+	ladder := auraPrefs(pr.Rotation(p.Level, has))
 	reachable := func(a AuraPref) (SkillSpec, bool) {
 		sp, ok := known[a.Name]
 		return sp, ok && (sp.Key != "" || p.RightSkill == sp.ID)
@@ -289,35 +289,4 @@ func (f *Fighter) repickVia(p *d2.Player, id int) (int, bool) {
 		}
 	}
 	return best, found
-}
-
-// driveAura moves the planner's aura (Drive) ahead of the profile's standing auras. The profile's entry keeps its fields
-// (element, needsCrowd), so the immunity and crowd skips still apply to it, and the resting and low-life entries
-// (restLifePct rows, Prayer) stay ahead: they only win under their life lines. An aura the profile does not list goes in
-// as a plain entry; one the hero cannot reach falls back to the profile's choice. Without a Drive the ladder is returned
-// as it is.
-func (f *Fighter) driveAura(ladder []AuraPref) []AuraPref {
-	if f.Drive == nil {
-		return ladder
-	}
-	_, a := f.Drive()
-	if a == "" {
-		return ladder
-	}
-	driven := AuraPref{Name: a}
-	var life, rest []AuraPref
-	for _, e := range ladder {
-		switch {
-		case e.RestLifePct > 0:
-			if e.Name == a {
-				return ladder // the planner named a life aura: the profile's lines already decide when it is on
-			}
-			life = append(life, e)
-		case e.Name == a:
-			driven = e
-		default:
-			rest = append(rest, e)
-		}
-	}
-	return append(append(life, driven), rest...)
 }

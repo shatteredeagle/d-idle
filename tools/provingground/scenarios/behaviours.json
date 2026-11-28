@@ -292,7 +292,7 @@
   {
    "id": "agency.plan",
    "group": "points",
-   "title": "the shadow planner derives the attack and aura from the skills the hero has and logs it next to the combat profile's pick (knob agency.planner 1)",
+   "title": "the shadow planner derives the attack and aura from the skills the hero has and logs it next to the combat profile's pick",
    "where": "internal/agency, cmd/d2bot/agencywire.go"
   },
   {
