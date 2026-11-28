@@ -79,6 +79,7 @@
 | legitplan | proposed | - | `tools/hero-kit/`<br>`docs/process/test-heroes.md` | - |
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
 | adfix | proposed | - | `cmd/didleboot/` | - |
+| zoneretire | proposed | - | `internal/bot`<br>`internal/survival`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`tools/survival`<br>`data/darklaunch`<br>`docs/survival`<br>`docs/knobs.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -219,6 +220,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 130010f5f 11-28 17:59 `Merge agent/zoneretire: zoneretire: card result and boxes` (zoneretire)
 - af56bdb76 11-28 17:29 `Merge agent/adfix: didleboot: check-now reads the two-column boot.pid (pid starttime)` (adfix)
 - 1e4cb082d 11-28 17:25 `Merge agent/imgroll: Merge branch 'main' into imgroll` (imgroll)
 - 94ead2d52 11-28 17:24 `Merge branch 'main' into imgroll` (-)
@@ -228,5 +230,4 @@
 - 792543e63 11-28 16:10 `Merge agent/legit2: legit2: CHEATED constrained tag in herokit, task cards (TASK-1160..1162)` (legit2)
 - 6bcdce7ae 11-28 13:54 `Merge agent/legit1: legit1: internal/legit Budget/Validate, facts, hero-kit quest points, ops save check --legit (TASK-1156/1157/1158)` (legit1)
 - 04e02b997 11-28 13:44 `Merge agent/decisions: decisions: fast lane, test heroes, hero generator scope, sandboxes (TASK-1159, owner approved)` (decisions)
-- 4ff738c39 11-28 13:43 `Merge branch 'main' into decisions` (-)
 <!-- statusgen:end -->

@@ -701,7 +701,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `survival/`
 
 - [survival/README.md](survival/README.md): Survival: review and design (2026-11-14) (status: proposal, docs only (TASK-430). Nothing is implemented. Read this page; the detail is in...)
-- [ab-harness.md](survival/ab-harness.md): Survival A/B harness, S-D readiness audit and drill R3 plan (card survab, 2026-11-16) (status: current (TASK-550). Offline: nothing here ran against a live game; the report tool ran on synthetic logs...)
+- [ab-harness.md](survival/ab-harness.md): Survival A/B harness, S-D readiness audit and drill R3 plan (card survab, 2026-11-16) (status: RETIRED 2026-11-28 (card zoneretire, user decision): bot.zoneModel and the zone-model code path were...)
 - [ab-screen-analysis-2026-11-16.md](survival/ab-screen-analysis-2026-11-16.md): A/B screen analysis and fixes (card survfix), 2026-11-16 (status: current. Reads the screen (TASK-554) and its worker-host logs (`survab/ab-pal`, `survab/ab`, seeds 101 and...)
 - [calibration-2026-11-14.md](survival/calibration-2026-11-14.md): Survival calibration from the sandbox replay (card survcal, 2026-11-14) (status: current (TASK-460). Acts on the findings of docs/survival/replay-2026-11-14.md. Tags: V verified (how), S...)
 - [danger.md](survival/danger.md): Danger profile (survival slice S-A) (status: current (card survA). Implements design-2026-11-14.md section 3. Read-only, no behaviour change. Tags: V...)
@@ -713,7 +713,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [review-2026-11-14.md](survival/review-2026-11-14.md): Survival and zone-choice review: every mechanism, and why we keep going in circles (2026-11-14) (status: review, docs only (TASK-430, agent survivaldesign). No code, no game, no sandbox change. The design that...)
 - [units-fit-2026-11-15.md](survival/units-fit-2026-11-15.md): Units per clear: the danger generator against game.exe's room population (Acts 1 and 2, Normal) (status: current (2026-11-15, card decomp28). Tags: V run (game.exe's room population and room list under the...)
 - [wiring-2026-11-15.md](survival/wiring-2026-11-15.md): Survival shadow lines missing in the sandbox (diagnosis 2026-11-15)
-- [zonemodel.md](survival/zonemodel.md): Survival slice S-D: bot.zoneModel (card survsd, 2026-11-16) (status: current (TASK-552). Offline: nothing here ran against a live game. Tags: V verified (how), S secondary (a...)
+- [zonemodel.md](survival/zonemodel.md): Survival slice S-D: bot.zoneModel (card survsd, 2026-11-16) (status: RETIRED 2026-11-28 (card zoneretire, user decision): bot.zoneModel and the zone-model code path were...)
 - [swingmodel.md](swingmodel.md): Swing model of the resource simulator (TASK-404)
 - [t0-slice.md](t0-slice.md): T0 slice (TASK-21, phase A3: offline) (status: phase A3 is code and tests only (A3 wires the four T0 fight-time points on top of the five T1 points of...)
 - [tally-strip.md](tally-strip.md): Tally strip: credits from events, the strip, the charter sink (status: built offline 2026-11-07 and wired into the bot by TASK-140 (see Wiring), TASK-129 (fun loop, ADR 0018,...)
