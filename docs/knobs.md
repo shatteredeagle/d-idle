@@ -542,12 +542,6 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 |---|---|---|---|---|---|---|
 | ui.managementFast | 0 | 0..1 | bool | 0 | 0 | 1: the viewer's management actions (equip, unequip, drop, identify, stash and take, gold) run at once through the backend's item verbs, not behind the bot's goal loop, and Recall now (POST /api/recall) takes the hero to town at the next safe moment. Needs a backend that advertises the item verbs; without them, in a named run, or when the lane refuses, the action queues as before and the page names the reason. Driving orders (farm, quest, pause) stay queued. 0 (default): everything queues. Off until the user has seen it work live (docs/process/management-fast-path.md). |
 
-### watch.*
-
-| key | default | range | unit | worst (rookie) | readers | what it changes |
-|---|---|---|---|---|---|---|
-| watch.paletteFeed | 0 | 0..1 | bool | 0 | env.PaletteFeedOn | 1: the viewer (d2dview, and the watch screen through the tap relay) also serves the lossless RGBA tile-delta feed of the game picture (/stream.pfeed; measured 0.4 to 0.7 MB/s against 1.8 MB/s of JPEG q72, docs/probes/video-feed-2026-11-15.md) and the page draws it on a canvas when the glance reply lists it; any decode trouble falls back to MJPEG. Needs the d2d framefeed ring. d2dview and the friends pack read the environment switch D2_PALETTE_FEED=1 (same meaning; the d2dview process has no tuning file). 0 (default): MJPEG only, nothing changes. Off until the live A/B has run (docs/video-feed.md section 9). |
-
 ### quests.*
 
 | key | default | range | unit | worst (rookie) | readers | what it changes |

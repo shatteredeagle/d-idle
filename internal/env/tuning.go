@@ -22,7 +22,6 @@ type Tuning struct {
 	Senses   SensesTuning
 	Invdesk  InvdeskTuning
 	UI       UITuning
-	Watch    WatchTuning
 	Quests   QuestsTuning
 	Identify IdentifyTuning
 	Input    InputTuning
@@ -48,7 +47,6 @@ func DefaultTuning() Tuning {
 		Senses:   DefaultSensesTuning(),
 		Invdesk:  DefaultInvdeskTuning(),
 		UI:       DefaultUITuning(),
-		Watch:    DefaultWatchTuning(),
 		Quests:   DefaultQuestsTuning(),
 		Identify: DefaultIdentifyTuning(),
 		Input:    DefaultInputTuning(),
@@ -73,7 +71,7 @@ type Knob struct {
 
 // RetiredKnobs are keys of knobs that no longer exist. Old config.json "tuning" objects and saved tuner state may
 // still name them; they load and are ignored.
-var RetiredKnobs = map[string]bool{"bot.starveGold": true, "bot.starveRecoverGold": true, "merc.reviveReserveMax": true, "bot.farmReset": true, "bot.tickLogSec": true, "bot.mercReviveUnverified": true, "invdesk.verbs": true, "invdesk.instant": true}
+var RetiredKnobs = map[string]bool{"bot.starveGold": true, "bot.starveRecoverGold": true, "merc.reviveReserveMax": true, "bot.farmReset": true, "bot.tickLogSec": true, "bot.mercReviveUnverified": true, "invdesk.verbs": true, "invdesk.instant": true, "watch.paletteFeed": true}
 
 // Knobs lists every tuning knob across domains.
 func Knobs() []Knob {
@@ -91,7 +89,6 @@ func Knobs() []Knob {
 	k = append(k, sensesKnobs()...)
 	k = append(k, invdeskKnobs()...)
 	k = append(k, uiKnobs()...)
-	k = append(k, watchKnobs()...)
 	k = append(k, questsKnobs()...)
 	k = append(k, identifyKnobs()...)
 	k = append(k, inputKnobs()...)
