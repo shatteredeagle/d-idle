@@ -1692,6 +1692,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - herotpl: test hero spec, kit templates and hero-kit tool (TASK-1150, merged 2026-11-28, acceptance 5 of 6): Spec docs/process/test-heroes.md (three provenance classes incl. lab-played, build spec, plausibility, evidence rules E1-E5, zero-write PG rows listed); templates data/heroes K1 ready, K2/K2L/K3 blocked ... <!--sg:agent/herotpl-->
 - agent/pal19: pal19: clone sandbox alias, provenance row, steps (docs, tools/flip) (merged 2026-11-28) <!--sg:agent/pal19-->
 - bootpid: boot.pid guard survives container restart; flip waits for container ready (TASK-1153, merged 2026-11-28, acceptance 2 of 2): boot.pid holds pid+start time, own ancestors and stale files ignored, removed on clean exit; flip waits for the container (240 s) before verify, write and restart, pending write retry idempotent. Offline tests only, not verified live. <!--sg:agent/bootpid-->
+- agent/ledenable2: ledger: town.plan enabled (clean window) (merged 2026-11-28) <!--sg:agent/ledenable2-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
