@@ -1,6 +1,6 @@
 # Dark-launch rule: sandbox first, graduate fast, the ledger never grows
 
-> status: current (card darkthrottle, 2026-11-27, user directive). Supersedes the 14-day dark window of card darklaunch. Why: the arbiter, `town.plan` and `quests.boardSM` were built, shipped at 0 and never enabled (docs/research/fable-logic-review-2026-11-25.md section 2.5); the ledger then kept growing.
+> status: current, but the EXCEPTION path since 2026-11-28: new work ships on by default ([fast-lane.md](fast-lane.md), card fastlane); a dark knob and a row here are only for the risky changes that page lists. Earlier: card darkthrottle, 2026-11-27, user directive. Supersedes the 14-day dark window of card darklaunch. Why: the arbiter, `town.plan` and `quests.boardSM` were built, shipped at 0 and never enabled (docs/research/fable-logic-review-2026-11-25.md section 2.5); the ledger then kept growing.
 
 ## Where the ledger lives (card led1, 2026-11-28)
 The ledger has two halves; nothing else is a source.
@@ -19,6 +19,8 @@ A feature that is complete goes to the sandbox and is monitored; it does not wai
 3. A clean close (window over, no breach) makes the row `enabled`.
 4. GRADUATION: the next card sets the code default to the new behaviour, deletes the knob and closes the row (`default-on`, or `retired` when the code path goes). A knob that stays at 0 after a clean close is a defect.
 No step is a long wait (user decision 2026-11-26/27); the accelerated lab soak, scenarios and replays are the evidence.
+
+This policy applies only to a change that took the dark lane of [fast-lane.md](fast-lane.md) (card `ship: dark`); a change without a new default-0 knob needs no row.
 
 A default-0 dark launch (a ledger row that stays `dark`) is only for
 - features the owner gates: status `by_design` or owner rows (a product decision, "owner go only"), or
