@@ -17,6 +17,7 @@ result: "NOT verified live (offline tests only); see docs/gear-policy.md and doc
 owns:
   - "internal/bot/"
   - "internal/town/"
+  - "cmd/d2bot/"
   - "internal/questspec/"
   - "data/questspec/"
   - "data/darklaunch/bot.tickLogSec.json"

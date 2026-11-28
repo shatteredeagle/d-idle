@@ -414,3 +414,8 @@ func (a questAdapter) Claim(ctx context.Context, quest string) error {
 func (a townAdapter) SupplyPlan(s *d2.Snapshot, profile string, reserve int) (supply.Plan, error) {
 	return a.t.SupplyPlan(s, profile, reserve)
 }
+
+// SetRewardHold forwards the quest-reward hold to the town (bot/rewardhold.go).
+func (a townAdapter) SetRewardHold(held map[int]string, note func(what, need string)) {
+	a.t.SetRewardHold(held, note)
+}
