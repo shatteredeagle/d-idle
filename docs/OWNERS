@@ -524,6 +524,7 @@ tools/ci/check.sh  credit-runner  inputl5
 tools/ci/pointercount-baseline.json  credit-runner  inputl5
 tools/ci/pointercount.py  credit-runner  inputl5
 tools/ci/test_pointercount.py  credit-runner  inputl5
+tools/ci/tests/preflight_local_test.sh  credit-runner  mergefix
 tools/darklaunch/  credit-runner  led1
 tools/emu/mb_act2.py  credit-runner  decomp43
 tools/emu/mb_block.py  credit-runner  decomp43
@@ -544,6 +545,7 @@ tools/friendpack/install.sh  credit-runner  cut012
 tools/friendpack/pack_test.go  credit-runner  cut012
 tools/itemverbs  credit-runner  ledexec
 tools/knobdump  credit-runner  ledexec
+tools/preflight-local.sh  credit-runner  mergefix
 tools/provingground  credit-runner  ledexec
 tools/provingground/arbiter-outcomes/  live-agent  arbmig
 tools/provingground/earned  credit-runner  pgearned
