@@ -1,0 +1,46 @@
+---
+id: TASK-1144
+title: 'ownerdec: owner decisions 2026-11-28 (player-claimed rewards, starter weapon, ticklog text)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-28T13:53:00Z'
+labels:
+  - bot
+  - feature
+dependencies: []
+priority: medium
+ordinal: 542000
+card: "ownerdec"
+lane: next
+result: "NOT verified live (offline tests only); see docs/gear-policy.md and docs/questboard.md"
+owns:
+  - "internal/bot/"
+  - "internal/town/"
+  - "cmd/d2bot/"
+  - "internal/questspec/"
+  - "data/questspec/"
+  - "data/darklaunch/bot.tickLogSec.json"
+  - "tools/provingground/scenarios/amazon-assassin.json"
+  - "tools/provingground/golden/"
+  - "docs/gear-policy.md"
+  - "docs/questboard.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 claim row key: the bot never talks to or shops at the NPC of a player-claimed reward; the status says so
+- [x] #2 starter weapon stays bot-managed under gear.decisions=player; amazon.level-1-30 drops resource.gearDecisions
+- [x] #3 ticklog criteria text edited, row stays default-on
+- [ ] #4 live: Questy passes Akara with the Cain reward pending and does not claim it (not run)
+<!-- AC:END -->

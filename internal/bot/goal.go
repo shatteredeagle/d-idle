@@ -27,6 +27,7 @@ func (r *Runner) runGoal(ctx context.Context, snap *d2.Snapshot, c control) bool
 	p := snap.Player
 	inTown := p.InTown()
 	r.syncGames()
+	r.syncRewardHold(snap)
 
 	if r.d.Prepare != nil && !l.prepared && l.prepTries < 3 && r.hostileNear(snap, r.e.Tune.Bot.ClearRadius) == 0 {
 		l.prepTries++

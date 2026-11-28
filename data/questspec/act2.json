@@ -868,7 +868,8 @@
       "wait_ms": 500,
       "backoff_ms": 500,
       "backoff_cap_ms": 2000
-     }
+     },
+     "claim": "player"
     }
    ]
   },

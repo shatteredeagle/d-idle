@@ -657,7 +657,8 @@
      "discover": "preset_always",
      "budget_s": 180,
      "on_fail": "retry",
-     "tries": 3
+     "tries": 3,
+     "claim": "player"
     }
    ]
   },

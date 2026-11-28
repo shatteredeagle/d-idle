@@ -25,6 +25,9 @@ User decision 2026-11-10 ("Fully player-only"): the bot never makes equipment de
 
 Tests: `internal/resource` (TestPlayerGate), `internal/town` (TestPlayerPolicy*), `internal/bot` (TestGearStepPlayer*), run for Paladin and Sorceress.
 
+## Starter weapon exception (owner decision 2026-11-28)
+Under `gear.decisions=player` the first class weapon is still the bot's: the poverty rebuy buys and wears a weapon for an EMPTY weapon hand (`town.botOrWeapon`), and a bow-path Amazon whose hand still holds the class start weapon (`gear.StartItems` rarm, the Javelin) buys and wears the table's bow and its quiver (`town.starterWeapon`, `town.starterOffhand`; the thrown path rebuys a gone stack). Everything after the first weapon stays the player's: a worn bow, a chosen shield or any other weapon is never replaced. Build-specific part: the ammo path comes from the build table (`ammo` key), the start items from charstats. V offline: `TestStarterWeapon` (Amazon, Paladin, Sorceress), `TestPlayerPolicyBuysFirstWeaponOnly` and `TestPlayerPolicyAmazonStarterBow` (need the game tables, skipped without them: U until run where /tmp/d2mpq exists). The Proving Ground row amazon.level-1-30 no longer sets `resource.gearDecisions`.
+
 ## Advice and the onboarding prompt
 `bot.Runner.adviseGear` (gear step, in town) reads `leveler.SwapsFor` (pure) into a cache; `invdesk.Config.Advice` returns the text for a pack item ("Hand Axe: better than your Short Sword in the weapon slot") and `invdesk.Config.Prompt` fills `View.Prompt`. The cache exists so the desk never calls the leveler while it holds its own lock (the Desk.View deadlock, see below). The log line `gear advice` appears when the text changes.
 

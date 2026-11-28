@@ -437,6 +437,13 @@ func (r *Runner) claimStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 		return false
 	}
 	for q := range l.questPending {
+		execStep("", "") // loads the embedded chains once
+		if _, player := execPlayerNPC[q]; player {
+			r.e.Log.Info("quest reward left to the player: not claimed", "quest", q)
+			r.noteStanding("quest reward", "the reward of "+q+" waits for you; the bot does not claim it")
+			delete(l.questPending, q)
+			continue
+		}
 		if met, known := r.questObjectiveMet(q); known && !met {
 			r.e.Log.Info("quest reward not claimed: the quest word says the objective is open", "quest", q)
 			delete(l.questPending, q)

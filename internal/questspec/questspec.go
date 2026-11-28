@@ -97,7 +97,17 @@ type Step struct {
 	Explore    *Explore `json:"explore,omitempty"`
 	// Exec is how the generic step executor runs the step (exec.go); absent: not run by it.
 	Exec *Exec `json:"exec,omitempty"`
+	// Claim says who takes the quest reward this talk step pays: "bot" (the default, the step is run by the bot) or
+	// "player" (a player-owned quest: the game pays on first contact with the NPC, so the bot never talks to, or passes
+	// by, that NPC while the reward waits; the player claims it; owner decision 2026-11-28).
+	Claim string `json:"claim,omitempty"`
 }
+
+// Claim values of Step.Claim.
+const (
+	ClaimBot    = "bot"
+	ClaimPlayer = "player"
+)
 
 // Pred is one named fact with arguments, written name(a,b).
 type Pred struct {
@@ -239,6 +249,9 @@ func (c *Chain) Validate() error {
 		w := func(f string, a ...any) { bad("step %s: "+f, append([]any{s.ID}, a...)...) }
 		if !acts[s.Act] {
 			w("act %q", s.Act)
+		}
+		if s.Claim != "" && s.Claim != ClaimBot && s.Claim != ClaimPlayer || s.Claim != "" && s.Act != "talk" {
+			w("claim %q (talk steps only: bot or player)", s.Claim)
 		}
 		if !onFails[s.OnFail] {
 			w("on_fail %q", s.OnFail)
