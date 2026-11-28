@@ -157,26 +157,22 @@ func (n *Navigator) ExitTo(ctx context.Context, levelNo int) error {
 				}
 				continue
 			}
+			// No strip cell can be planned to: a maze level shuts its rooms with doors (Barracks, a start away from the arrival
+			// room; S, the lab run only shows `unproven 131 cands 0` and no strip walk). openGateDoor needs a proven gate, so
+			// the door toward the strip was never looked for.
+			if n.openDoorToward(ctx, o, n.unprovenGates(o, levelNo), levelNo, true) {
+				if doorOpened() {
+					attempt--
+				}
+				continue
+			}
 		}
 		if !ok && approached > 0 {
 			// The strip was walked to and d2d still cannot read across it (the neighbour is linked, pending stays 1: Barracks
 			// back to the Outer Cloister, Proving Ground nav.barracks-return 2026-11-23, both classes). The border is crossed by
 			// walking over it, so the unproven strip cells are the gate: the push beyond them changes the level.
-			all := n.gatesFromCells(o.lm, levelNo, o.lm.UnprovenCells(levelNo), o.lm.Unproven)
-			us := all[:0:0]
-			for _, c := range all {
-				if !n.gateIsBad(o.level, levelNo, c.at) { // a strip that did not lead out is not tried again at once: rotate along the border
-					us = append(us, c)
-				}
-			}
+			us := n.unprovenGates(o, levelNo)
 			if len(us) > 0 {
-				// the shallowest frontier first (a notch in the wall is where the way out is), then the nearest
-				sort.Slice(us, func(i, j int) bool {
-					if us[i].depth != us[j].depth {
-						return us[i].depth < us[j].depth
-					}
-					return dist(o.pos, us[i].at) < dist(o.pos, us[j].at)
-				})
 				// a sealed pocket of the frontier (a cell no plan reaches) sorts first as often as not: take the first reachable one
 				pick := 0
 				for i, c := range us {
@@ -187,14 +183,15 @@ func (n *Navigator) ExitTo(ctx context.Context, levelNo int) error {
 				}
 				g, ok = us[pick], true
 				g.unproven = true
-				n.log.Info("nav: crossing an unproven border strip", "to", levelNo, "strip", g.at, "push", g.push, "gates", len(us), "tried", len(all)-len(us), "scan", o.lm.BorderNote)
+				n.log.Info("nav: crossing an unproven border strip", "to", levelNo, "strip", g.at, "push", g.push, "gates", len(us), "scan", o.lm.BorderNote)
 			}
 		}
 		if !ok {
 			// The facts behind "no gate": what the map shows toward levelNo and why none is usable (card andariel1).
 			n.log.Info("nav no usable gate", "from", o.level, "to", levelNo, "exits", len(o.lm.Exits), "adjacent", len(o.lm.Adjacent),
 				"borderCells", len(o.lm.BorderCells(levelNo)), "unproven", len(o.lm.UnprovenCells(levelNo)), "pending", o.lm.Pending,
-				"cands", len(n.gateCands(o, levelNo)), "known", o.lm.Grid.KnownCount(), "fullyKnown", n.fullyKnown(), "badTTL", n.badTTL() > 0)
+				"cands", len(n.gateCands(o, levelNo)), "known", o.lm.Grid.KnownCount(), "fullyKnown", n.fullyKnown(), "badTTL", n.badTTL() > 0,
+				"pos", o.pos, "reach", n.reachCells(o), "closedDoors", n.closedDoors(o), "scan", o.lm.BorderNote)
 			n.log.Info("nav no exit known yet, exploring", "from", o.level, "to", levelNo)
 			known := o.lm.Grid.KnownCount()
 			explore := n.explore
@@ -398,6 +395,55 @@ func (n *Navigator) unprovenTarget(o *obs, levelNo int) (input.Point, bool) {
 		}
 	}
 	return input.Point{}, false
+}
+
+// unprovenGates lists the gaps of the unproven strip toward levelNo that were not tried yet (a strip that did not lead
+// out is not tried again at once: rotate along the border), the shallowest frontier first (a notch in the wall is where
+// the way out is), then the nearest.
+func (n *Navigator) unprovenGates(o *obs, levelNo int) []gate {
+	var us []gate
+	for _, c := range n.gatesFromCells(o.lm, levelNo, o.lm.UnprovenCells(levelNo), o.lm.Unproven) {
+		if !n.gateIsBad(o.level, levelNo, c.at) {
+			us = append(us, c)
+		}
+	}
+	sort.Slice(us, func(i, j int) bool {
+		if us[i].depth != us[j].depth {
+			return us[i].depth < us[j].depth
+		}
+		return dist(o.pos, us[i].at) < dist(o.pos, us[j].at)
+	})
+	return us
+}
+
+// reachCells counts the cells the hero can walk to on the known grid (the size of its part of the level).
+func (n *Navigator) reachCells(o *obs) int {
+	n.planMu.Lock()
+	defer n.planMu.Unlock()
+	f := n.fieldFor(o.lm)
+	f.ClearDyn()
+	sx, sy, ok := f.nearestWalkable(o.pos.X, o.pos.Y, 8)
+	if !ok {
+		return 0
+	}
+	c := 0
+	for _, h := range floodHops(f, sx, sy) {
+		if h >= 0 {
+			c++
+		}
+	}
+	return c
+}
+
+// closedDoors counts the door presets of the level whose cell does not read open.
+func (n *Navigator) closedDoors(o *obs) int {
+	c := 0
+	for _, p := range o.lm.Presets {
+		if p.Kind == d2map.PresetObject && n.isDoorClass(p.ID) && !doorAlreadyOpen(o.lm, p.Pos.X, p.Pos.Y) {
+			c++
+		}
+	}
+	return c
 }
 
 // pendingGate waits while the level still has borders it cannot read, for a gate to levelNo to show up. It reports
