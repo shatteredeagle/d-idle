@@ -72,6 +72,8 @@
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json`<br>`docs/probes/autoalloc-lab-2026-11-28.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | d2tools | proposed | - | `docs/research/d2-tooling-landscape-2026-11-28.md` | - |
+| specfix | proposed | - | `docs/design/legit-hero-generator-2026-11-28.md`<br>`docs/process/test-heroes.md`<br>`docs/process/gamecode-guard.md` | - |
+| shimdeploy | proposed | - | `docs/probes/shim-deploy-2026-11-28.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -212,6 +214,9 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 0002fdb9d 11-28 13:41 `Merge agent/shimdeploy: shimdeploy: how the boot-shim fix reaches containers (docs)` (shimdeploy)
+- dc7a09737 11-28 13:40 `Merge branch 'main' into shimdeploy` (-)
+- c1771d96b 11-28 13:40 `Merge agent/specfix: specfix: owner answers folded into legit-hero and test-hero specs (docs)` (specfix)
 - cb86cb326 11-28 11:55 `Merge agent/d2tools: d2tools: D2 tooling landscape (docs)` (d2tools)
 - 38511784f 11-28 11:54 `Merge branch 'main' into d2tools` (-)
 - f04942deb 11-28 11:53 `Merge agent/herogen: herogen: legit hero generator plan and spec (docs)` (herogen)
@@ -219,7 +224,4 @@
 - bda7e1cf7 11-28 11:52 `Merge agent/ledenable2: ledger: town.plan enabled (clean window)` (ledenable2)
 - 1d4f40b7c 11-28 11:51 `Merge branch 'main' into ledenable2` (-)
 - a8ea78f98 11-28 11:50 `Merge agent/bootpid: bootpid: boot.pid start-time check, flip tool waits for container readiness (TASK-1153)` (bootpid)
-- 6b4bb1528 11-28 11:49 `Merge branch 'main' into bootpid` (-)
-- 96a2b6863 11-28 11:37 `Merge agent/pal19: pal19: clone sandbox alias, provenance row, steps (docs, tools/flip)` (pal19)
-- 35235b9d2 11-28 11:36 `Merge branch 'main' into pal19` (-)
 <!-- statusgen:end -->
