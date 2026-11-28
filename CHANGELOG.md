@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- cuberetire: retire bot.cubeJobs and the bot's cube chore <!--sg:agent/cuberetire-->
 - zoneretire: card result and boxes <!--sg:agent/zoneretire-->
 - didleboot: check-now reads the two-column boot.pid (pid starttime) <!--sg:agent/adfix-->
 - Merge branch 'main' into imgroll <!--sg:agent/imgroll-->
