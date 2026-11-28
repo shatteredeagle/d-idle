@@ -27,6 +27,7 @@ owns:
   - "docs/knobs.md"
 exclusive: []
 contracts: []
+result: "Retired bot.zoneModel, bot.mercReviveLoopN/Min, the zone-model pick/recover/reask/boss-floor/merc-leave code, PickOptions.Model, survival.ReviveLoop. Kept bot.zoneDial (quest board), shadow ledger and glance. Offline only, not verified live."
 ---
 
 ## Description
@@ -39,7 +40,7 @@ User decision 2026-11-28: retire bot.zoneModel. Zone danger is mostly predictabl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 bot.zoneModel, its dark code path and the knobs only it read (bot.mercReviveLoopN/Min) are deleted; RetiredKnobs lists them; ledger row retired
-- [ ] #2 bot.zoneDial and the shadow ledger/glance stay (consumers checked); plan tables are the zone chooser
-- [ ] #3 gofmt, vet, tests of touched packages, contracts/backlog/darklaunch checks, leakcheck pass
+- [x] #1 bot.zoneModel, its dark code path and the knobs only it read (bot.mercReviveLoopN/Min) are deleted; RetiredKnobs lists them; ledger row retired
+- [x] #2 bot.zoneDial and the shadow ledger/glance stay (consumers checked); plan tables are the zone chooser
+- [x] #3 gofmt, vet, tests of touched packages, contracts/backlog/darklaunch checks, leakcheck pass
 <!-- AC:END -->
