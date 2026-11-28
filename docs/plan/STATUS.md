@@ -71,6 +71,7 @@
 | ownerdec | proposed | - | `internal/bot/`<br>`internal/town/`<br>`cmd/d2bot/`<br>`internal/questspec/`<br>`data/questspec/`<br>`data/darklaunch/bot.tickLogSec.json`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/`<br>`docs/gear-policy.md`<br>`docs/questboard.md` | - |
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json`<br>`docs/probes/autoalloc-lab-2026-11-28.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
+| herogen | proposed | - | `docs/design/legit-hero-generator-2026-11-28.md` | - |
 | bootpid | proposed | - | `cmd/didleboot`<br>`tools/flip` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
@@ -212,6 +213,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- f04942deb 11-28 11:53 `Merge agent/herogen: herogen: legit hero generator plan and spec (docs)` (herogen)
+- eabe6d29e 11-28 11:52 `Merge branch 'main' into herogen` (-)
 - bda7e1cf7 11-28 11:52 `Merge agent/ledenable2: ledger: town.plan enabled (clean window)` (ledenable2)
 - 1d4f40b7c 11-28 11:51 `Merge branch 'main' into ledenable2` (-)
 - a8ea78f98 11-28 11:50 `Merge agent/bootpid: bootpid: boot.pid start-time check, flip tool waits for container readiness (TASK-1153)` (bootpid)
@@ -220,6 +223,4 @@
 - 35235b9d2 11-28 11:36 `Merge branch 'main' into pal19` (-)
 - 801c222a0 11-28 11:35 `Merge agent/herotpl: herotpl: test-hero spec, templates, hero-kit tool (TASK-1150)` (herotpl)
 - 80d6387c5 11-28 11:34 `Merge branch 'main' into herotpl` (-)
-- 0904eebe4 11-28 11:21 `Merge agent/qbackup: qbackup: Questy-listing savesafe test, card TASK-1149` (qbackup)
-- 216b1e617 11-28 11:20 `Merge branch 'main' into qbackup` (-)
 <!-- statusgen:end -->
