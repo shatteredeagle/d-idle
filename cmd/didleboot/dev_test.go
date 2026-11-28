@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"os/exec"
 	"os/signal"
 	"strconv"
 	"strings"
@@ -119,6 +120,16 @@ func TestSignalShimRejectsNonShimPid(t *testing.T) {
 	os.WriteFile(pidFile(l), []byte("0\n"), 0o644)
 	if err := signalShim(l); err == nil {
 		t.Error("pid 0 accepted")
+	}
+	// the two-column file ("pid starttime") must reach the cmdline check, not fail as "not a pid"
+	sl := exec.Command("sleep", "30") // a live pid whose cmdline is not a shim (never signal this test binary)
+	if err := sl.Start(); err != nil {
+		t.Skip(err)
+	}
+	defer func() { sl.Process.Kill(); sl.Wait() }()
+	os.WriteFile(pidFile(l), []byte(strconv.Itoa(sl.Process.Pid)+" 19190170\n"), 0o644)
+	if err := signalShim(l); err == nil || strings.Contains(err.Error(), "not a pid") {
+		t.Errorf("two-column pid file: %v", err)
 	}
 }
 
