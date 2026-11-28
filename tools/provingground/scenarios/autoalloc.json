@@ -101,7 +101,7 @@
     "level": 11
    },
    "trigger": {
-    "goals": "idle",
+    "goals": "reach:11",
     "knobs": {
      "agency.autoAlloc": 1,
      "resource.pointsDecisions": 0
@@ -117,7 +117,7 @@
     ]
    },
    "budget": {
-    "virtual_min": 60
+    "virtual_min": 150
    },
    "matrix": {
     "classes": [
@@ -128,7 +128,7 @@
     ]
    },
    "provenance": "SETUP: level N with the points a played level gives (debug stat, statpts, skillpts). CHEATED setup: mechanics evidence only, never evidence about balance or parity.",
-   "notes": "Expected totals of the first 11 rows: Fire Bolt 8 (9 minus the Den of Evil quest row), Frozen Armor 1, Warmth 1 (V: the data file). Budget 60 virtual min: the allocator ticks every 3 wall seconds and the api triggers are wall seconds, so a 10 virtual min run (about 35 s wall) ended before the points and the replies (lab 2026-11-28, docs/probes/autoalloc-lab-2026-11-28.md).",
+   "notes": "Expected totals of the first 11 rows: Fire Bolt 8 (9 minus the Den of Evil quest row), Frozen Armor 1, Warmth 1 (V: the data file). Budget 150 virtual min and the goal reach:11 (already met, the hero stays calm in town; campaign fights kept the desk busy): the allocator ticks every 3 wall seconds and the api triggers are wall seconds, so a 10 virtual min run (about 35 s wall) ended before the points and the replies (lab 2026-11-28, docs/probes/autoalloc-lab-2026-11-28.md).",
    "assert": [
     {
      "kind": "api_reply",
