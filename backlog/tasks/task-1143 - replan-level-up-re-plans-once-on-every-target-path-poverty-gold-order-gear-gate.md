@@ -1,0 +1,37 @@
+---
+id: TASK-1143
+title: 'replan: level-up re-plans once on every target path (poverty, gold order, gear gate)'
+status: In Progress
+assignee:
+  - credit-runner
+created_date: '2026-11-28T12:09:00Z'
+labels:
+  - bot
+  - bot-fix
+dependencies: []
+priority: medium
+ordinal: 540000
+card: "replan"
+lane: next
+owns:
+  - "internal/bot/goal.go"
+  - "internal/bot/observe.go"
+  - "internal/bot/replan_level_test.go"
+exclusive: []
+contracts: []
+result: "Not verified live. Cause (V, lab bot logs of run 20261128-052533, all four classes): the guard compared the level with ob.stepLevel, which only the plan step wrote; in poverty mode (also gold order, gear gate) the target bypasses that step, so after a level-up every guard tick cancelled the clearing action until poverty ended. Fix: Runner.target records the level on every reach_level answer. Not build-specific (no class data); test on Druid and Barbarian, both bypass paths, fails without the fix."
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: S
+
+Lab 2026-11-28: 6096 to 11188 'action cancelled: re-plan' (character level changed) lines per class run. Done when the guard cancels once per level-up on every target path.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 guard cancels once per level-up when the target bypasses the plan step; must-fail test on Druid and Barbarian
+- [ ] #2 lab level-1-30 rerun shows no cancel burst after a level-up in poverty mode (live check)
+<!-- AC:END -->

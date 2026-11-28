@@ -143,7 +143,7 @@ type observer struct {
 	targetArea    int  // the area the loop wants to be clearing
 	fromTown      bool // the current area was entered from a town (portal, waypoint, walk out): a jump, never a border crossing
 	crossArea     int  // the area whose border-crossing stamp was already taken (one stamp per arrival)
-	stepLevel     int  // level the reach_level planner last chose for
+	stepLevel     int  // level the reach_level target was last chosen at (any path, not only the plan step)
 
 	lastHealth   time.Time
 	gone         *gameGone
