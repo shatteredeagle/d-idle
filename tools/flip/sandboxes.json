@@ -5,6 +5,7 @@
   "questy": {"container": "d2play-20261125q", "role": "quest sandbox"},
   "sorc": {"container": "d2play-20261128-sorc", "role": "dark-ledger evidence (Sorceress)"},
   "necro": {"container": "d2play-20261128-necro", "role": "dark-ledger evidence (Necromancer)"},
-  "pal2": {"container": "d2play-20261128-pal2", "role": "dark-ledger evidence (second Paladin)"}
+  "pal2": {"container": "d2play-20261128-pal2", "role": "dark-ledger evidence (second Paladin)"},
+  "pal19": {"container": "d2play-20261128-pal19", "role": "clone of the canary Paladin"}
  }
 }
