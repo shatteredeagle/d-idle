@@ -199,7 +199,7 @@ func TestUnverifiedNeverImpossible(t *testing.T) {
 // An unread Book of Skill explains one missing point: Info, never Impossible.
 func TestUnreadBook(t *testing.T) {
 	tb := synth()
-	h := legalHero(t, tb, "Sorceress", 20, "den_of_evil", "radament")
+	h := legalHero(t, tb, "Sorceress", 20, "radament") // Den of Evil is ambiguous by design (TestDenOfEvilBitZeroIsUnchecked)
 	h.SkillBlock[0]--
 	r := Validate(tb, h)
 	if !r.Has("P3", Info) || len(impossibles(r)) != 0 {
@@ -222,6 +222,7 @@ func TestFactsMatchJSON(t *testing.T) {
 			Life        int
 			ViaItem     string `json:"via_item"`
 			Tag         string
+			RewardBit   string `json:"reward_bit"`
 		}
 		Gold []struct {
 			ID    string
@@ -242,7 +243,7 @@ func TestFactsMatchJSON(t *testing.T) {
 	}
 	for i, q := range f.Quests {
 		g := questFacts[i]
-		if q.ID != g.ID || q.QuestWord != g.Word || q.Act != g.Act || q.SkillPoints != g.SkillPoints || q.StatPoints != g.StatPoints || q.Life != g.Life || q.Tag != g.Status || (q.ViaItem == "Book of Skill") != g.Book {
+		if q.ID != g.ID || q.QuestWord != g.Word || q.Act != g.Act || q.SkillPoints != g.SkillPoints || q.StatPoints != g.StatPoints || q.Life != g.Life || q.Tag != g.Status || (q.RewardBit == "U") != g.BitU || (q.ViaItem == "Book of Skill") != g.Book {
 			t.Errorf("quest %d: JSON %+v, Go %+v", i, q, g)
 		}
 	}
@@ -255,5 +256,34 @@ func TestFactsMatchJSON(t *testing.T) {
 	}
 	if len(f.Gates) != 1 || f.Gates[0].Word != riteWord || fmt.Sprint(f.Gates[0].Level) != fmt.Sprint(RiteLevel[:]) {
 		t.Errorf("gates %+v", f.Gates)
+	}
+}
+
+// Den of Evil leaves bit 0 of its quest word clear after the payout on d2d: neither a paid nor an unpaid hero with
+// the bit clear may be called suspicious, and the point never makes a hero impossible.
+func TestDenOfEvilBitZeroIsUnchecked(t *testing.T) {
+	tb := synth()
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		paid := legalHero(t, tb, class, 24, "den_of_evil")
+		paid.Quests[0][1] = 0x2000 // bit 0 clear, as d2d leaves it
+		if r := Validate(tb, paid); len(r.Findings) != 0 {
+			t.Errorf("%s paid, bit 0 clear: %+v", class, r.Findings)
+		}
+		unpaid := paid
+		unpaid.SkillBlock = [30]byte{}
+		pts := 23
+		for i := 0; pts > 0; i++ {
+			n := min(pts, 20)
+			unpaid.SkillBlock[i] = byte(n)
+			pts -= n
+		}
+		if r := Validate(tb, unpaid); len(r.Findings) != 0 {
+			t.Errorf("%s unpaid, bit 0 clear: %+v", class, r.Findings)
+		}
+		extra := paid
+		extra.UnspentSkill += 2 // one point above even the paid reading
+		if r := Validate(tb, extra); len(impossibles(r)) == 0 && len(r.Findings) == 0 {
+			t.Errorf("%s: an extra skill point went unnoticed", class)
+		}
 	}
 }

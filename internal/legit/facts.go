@@ -15,10 +15,13 @@ type QuestFact struct {
 	Life        int
 	Book        bool   // the point arrives only when the Book of Skill is read
 	Status      string // V, S or U
+	// BitU: the reward-paid bit of the quest word is U. Den of Evil: bit 0 stays clear after the payout on d2d (Phase 1
+	// finding), so a non-zero word is the only proof of the quest and bit 0 never says the reward was not paid.
+	BitU bool
 }
 
 var questFacts = []QuestFact{
-	{ID: "den_of_evil", Word: 1, Act: 1, SkillPoints: 1, Status: "V"},
+	{ID: "den_of_evil", Word: 1, Act: 1, SkillPoints: 1, Status: "V", BitU: true},
 	{ID: "radament", Word: 9, Act: 2, SkillPoints: 1, Book: true, Status: "V"},
 	{ID: "lam_esen", Word: 17, Act: 3, StatPoints: 5, Status: "V"},
 	{ID: "golden_bird", Word: 20, Act: 3, Life: 20, Status: "V"},

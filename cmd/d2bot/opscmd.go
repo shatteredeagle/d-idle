@@ -25,6 +25,7 @@ const opsUsage = `usage: d2bot ops quest status [--json] [--why]
        d2bot ops quest auto <quest> --on|--off --why "reason"
        d2bot ops status --why                                 (the decision ring and standing refusals, read only)
        d2bot ops save check [--char NAME] [--save DIR] [--state DIR]   (live character file validity and its backups, read only)
+       d2bot ops save check --legit [--tables DIR]            (also audit the character against the legit rules, read only; never changes the exit code)
        d2bot ops hold|home --why "reason"                    (hold: stop and rest in town; home: queue a rest in town)
        d2bot ops go <area> [--minutes N] --why "reason"      (a go order, default 60 minutes)
        d2bot ops park <quest> <hours 1..24> --why "reason"   (stop the quest's chunk, refuse start and retry until then)

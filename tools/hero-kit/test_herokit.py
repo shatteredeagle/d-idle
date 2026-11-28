@@ -272,6 +272,31 @@ class Build(unittest.TestCase):
             finally:
                 del os.environ["D2_SBX_NEVER"]
 
+    def test_constrained_tag(self):
+        t = kit("k2-act2-sorc")
+        errs, tags = hk.validate(t)
+        self.assertEqual(errs, [])
+        self.assertIn("CHEATED", tags)
+        self.assertIn("CHEATED constrained", tags)
+        self.assertNotIn("IMPOSSIBLE", tags)
+
+    def test_impossible_is_not_constrained(self):
+        t = kit("k2-act2-sorc")
+        t["hero"]["gold"] = 10 ** 6
+        tags = hk.validate(t)[1]
+        self.assertIn("IMPOSSIBLE", tags)
+        self.assertNotIn("CHEATED constrained", tags)
+
+    def test_played_never_constrained(self):
+        for name in ("k1-doofer-clone", "k2l-act2-sorc-labplayed"):
+            self.assertNotIn("CHEATED constrained", hk.validate(kit(name))[1], name)
+
+    def test_constrained_second_build(self):
+        t = kit("k3-nm-gate")  # created paladin
+        errs, tags = hk.validate(t)
+        if t["provenance"] == "created" and not errs:
+            self.assertIn("CHEATED constrained", tags)
+
     def test_plan_lines_per_provenance(self):
         self.assertTrue(any("--seed-save" in x for x in hk.plan_lines(kit("k1-doofer-clone"))))
         self.assertTrue(any("reason:" in x for x in hk.plan_lines(kit("k2-act2-sorc"))))
