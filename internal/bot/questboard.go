@@ -231,8 +231,36 @@ func (r *Runner) parkedBossAreas(ex map[int]bool) {
 		}
 	}
 	for _, a := range rt.parkedBoss {
-		ex[a] = true
+		for _, l := range r.dungeonLevels(a) {
+			ex[l] = true
+		}
 	}
+}
+
+// dungeonLevels is a and every other level of the same dungeon, by the level name ("Tower Cellar Level 1" to "Level 5";
+// the ids of one dungeon are consecutive). The boss stands on the last level, and the live symptom was a pick of the
+// level above it (review 14 M4). An area whose name has no level number is alone.
+func (r *Runner) dungeonLevels(a int) []int {
+	stem := func(id int) string {
+		n := r.areaName(id)
+		i := strings.LastIndex(n, " Level ")
+		if i < 0 {
+			return ""
+		}
+		return n[:i]
+	}
+	out := []int{a}
+	st := stem(a)
+	if st == "" {
+		return out
+	}
+	for id := a - 1; id > 0 && stem(id) == st; id-- {
+		out = append(out, id)
+	}
+	for id := a + 1; stem(id) == st; id++ {
+		out = append(out, id)
+	}
+	return out
 }
 
 // parkedBossEvery spaces the plan file reads of parkedBossAreas (some pickers ask every tick). U: judgment.
@@ -336,7 +364,12 @@ func (rt *boardRT) assess(s *d2.Snapshot) {
 		hero.Potions = 1 << 20 // the belt was not read: never claim a shortage
 	}
 	bosses := map[string]*questboard.Encounter{}
-	rt.explain, rt.bossArea = map[string]questboard.Readiness{}, map[string]int{}
+	// bossArea is kept across assessments: one read without an encounter (hook error, boss not ranked this pass) must
+	// not give a parked boss's dungeon back to the leveling picks (review 14 M4).
+	rt.explain = map[string]questboard.Readiness{}
+	if rt.bossArea == nil {
+		rt.bossArea = map[string]int{}
+	}
 	for _, q := range rt.board.Quests() {
 		floor, hasFloor, _ := rt.board.Floor(q, rt.class)
 		for _, c := range q.Chunks {

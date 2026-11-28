@@ -164,3 +164,54 @@ func TestArbiterDeclinedHookIsAskedAgainAfterTheCap(t *testing.T) {
 		}
 	}
 }
+
+// Review 14 M4: the parked boss exclusion covered only the boss's own level and was forgotten by the next assessment
+// that came back without the encounter. The Countess stands on Tower Cellar Level 5; the pick seen live was Level 4.
+func TestParkedBossExcludesTheWholeDungeonAndSurvivesAnEmptyAssess(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(class.String(), func(t *testing.T) {
+			g, x, st := smBoardRig(t, class, nil)
+			g.w.set(func(w *world) { w.level, w.maxL, w.life = 30, 1400, 1400 })
+			for a := 21; a <= 25; a++ {
+				ar := g.r.d.Plan.Areas[a]
+				ar.Name = "Tower Cellar Level " + string(rune('0'+a-20))
+				g.r.d.Plan.Areas[a] = ar
+			}
+			var blind bool
+			g.r.SetQuestMargin(func(s *d2.Snapshot, boss, diff string, potions int) (questboard.Hero, *questboard.Encounter, bool) {
+				h := questboard.Hero{Class: class.String(), Level: s.Player.Level, MercHired: true, MercAlive: true, Potions: 8}
+				if boss == "" || blind {
+					return h, nil, true
+				}
+				return h, &questboard.Encounter{Name: boss, Kind: "boss", Best: 3, Low: 2, Known: true, Area: map[string]int{"countess": 25}[boss]}, true
+			})
+			g.run()
+			defer g.finish()
+			g.waitFor("snapshot", func() bool { return g.r.QuestClass() != "" })
+			if err := x.Accept("forgotten_tower", "countess"); err != nil {
+				t.Fatal(err)
+			}
+			d := questboard.Decision{Quest: "forgotten_tower", Chunk: "countess"}
+			x.Report(d, questboard.StepResult{Outcome: questboard.StepDied, Why: "The Countess"})
+			x.Report(d, questboard.StepResult{Outcome: questboard.StepDied, Why: "The Countess"})
+			if !boardParked(t, st) {
+				t.Fatal("not parked")
+			}
+			check := func(when string) {
+				t.Helper()
+				g.clock.Sleep(parkedBossEvery)
+				ex := map[int]bool{}
+				g.r.guardedAreasNoFarm(g.r.latest(), ex)
+				for a := 21; a <= 25; a++ {
+					if !ex[a] {
+						t.Fatalf("%s: tower cellar level %d is still a leveling candidate: %v", when, a-20, ex)
+					}
+				}
+			}
+			check("parked")
+			blind = true
+			g.r.qbRT().assess(g.r.latest())
+			check("after an assessment with no encounter")
+		})
+	}
+}
