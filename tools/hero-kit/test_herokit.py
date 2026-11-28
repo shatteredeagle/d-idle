@@ -281,5 +281,50 @@ class Build(unittest.TestCase):
         self.assertEqual(hk.main(["build", "k2-act2-sorc", "--apply", "--date", "20261201", "--port", "8971"]), 1)
 
 
+class Rebuild(unittest.TestCase):
+    def setUp(self):
+        self.ops = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.ops, "tools", "play-sandbox"))
+        open(os.path.join(self.ops, "tools", "play-sandbox", "new.sh"), "w").close()
+        self.old = os.environ.get("D2_OPS_DIR")
+        os.environ["D2_OPS_DIR"] = self.ops
+
+    def tearDown(self):
+        if self.old is None:
+            os.environ.pop("D2_OPS_DIR", None)
+        else:
+            os.environ["D2_OPS_DIR"] = self.old
+
+    def test_two_classes_print_ordered_steps_with_legit(self):
+        for name, cls in (("k1-doofer-clone", "paladin"), ("k2-act2-sorc", "sorceress")):
+            ok, lines = hk.rebuild_lines(kit(name), "20261201", "8123")
+            self.assertTrue(ok, lines)
+            txt = "\n".join(lines)
+            self.assertIn(f"--class {cls}", txt)
+            self.assertIn("--legit", txt)
+            self.assertIn("provenance row", txt)
+            self.assertIn("new.sh --name d2play-20261201-", txt.replace("ops repo tools/play-sandbox/", ""))
+            nums = [int(x.split(".")[0]) for x in lines if x[:1].isdigit()]
+            self.assertEqual(nums, sorted(nums))
+
+    def test_missing_scenario_is_named(self):
+        ok, lines = hk.rebuild_lines(kit("k2l-act2-sorc-labplayed"), "20261201", "8123")
+        self.assertFalse(ok)
+        self.assertTrue(any("MISSING scenario sorceress.earned-act2" in x for x in lines))
+
+    def test_missing_plan_and_ops_script_are_named(self):
+        t = kit("k1-doofer-clone")
+        t["build_spec"]["plan"] = "no-such-plan"
+        os.environ["D2_OPS_DIR"] = os.path.join(self.ops, "absent")
+        ok, bad, _ = hk.rebuild_inputs(t)
+        self.assertEqual(len(bad), 2)
+        self.assertTrue(any("no-such-plan" in x for x in bad) and any("new.sh" in x for x in bad))
+
+    def test_cli_exit_codes_and_no_side_effects(self):
+        self.assertEqual(hk.main(["rebuild", "k1-doofer-clone"]), 0)
+        self.assertEqual(hk.main(["rebuild", "k2l-act2-sorc-labplayed"]), 1)
+        self.assertEqual(hk.main(["rebuild", "k1-doofer-clone", "--date", "bad"]), 2)
+
+
 if __name__ == "__main__":
     unittest.main()
