@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "kit": "k2l-act2-sorc-labplayed",
+ "title": "K2L Act2-Sorc (lab-played): a Sorceress the bot played from level 1 through Act 1 on the virtual clock, zero writes",
+ "status": "blocked",
+ "blocked_on": [
+  "no zero-write Sorceress scenario exists: the earned rows (<class>.level-1-30, <class>.earned-act2) cover Amazon, Assassin, Barbarian, Druid and Necromancer only; add sorceress.earned-act2 with pre {hero_profile: banked} and the no_writes assert",
+  "the four level-1-30 rows of lab night c ended RED at clvl 10 to 16 in 700 virtual minutes (V docs/probes/lab-night-results-2026-11-28c.md); an Act 1 clear is not yet reliable (TASK-1109, TASK-1111, TASK-1137)",
+  "the earned-save export is defined but no save has been exported yet and pre.from_save is not wired (S docs/process/proving-ground.md section 11)"
+ ],
+ "provenance": "lab-played",
+ "card": "herotpl",
+ "why": "Same rows as K2 but with a hero whose gear, spec and history come from play: allowed as behaviour evidence, also for combat beyond Act 1 when the spec matches the plan. Cheaper per rebuild once green (one nightly row, no prep, no risk check 2), dearer to obtain today (8 h wall per attempt, not yet reaching Act 2).",
+ "serves": [
+  {"row": "bot.cubeJobs", "effect": "close", "criteria": "mechanics", "combat": false},
+  {"row": "combat.missileDodge", "effect": "unblock", "criteria": "behaviour", "combat": true},
+  {"row": "combat.deliveryUpkeep", "effect": "unblock", "criteria": "behaviour", "combat": true}
+ ],
+ "hero": {"name": "Sorlab", "class": "sorceress", "difficulty": "normal", "act": 2, "clvl": 24, "location": "Lut Gholein (wherever the run ends)"},
+ "build_spec": {
+  "plan": "sorceress_normal30",
+  "skill_order": "plan table rows, spent by the bot in play (resource.pointsDecisions 1)",
+  "stat_order": "plan table rows, spent by the bot in play",
+  "gear_tier": "whatever the run found and bought: Normal Act 1-2 drops and shop (docs/sme/builds-gear.md section 7)",
+  "merc": "whatever the bot hired in play",
+  "aura": "of the hired merc, read at export",
+  "spec_snapshot": null,
+  "gear_snapshot": {"pending": "taken from the exported save at export time; the manifest's file hashes pin it"}
+ },
+ "source": {
+  "scenario": "sorceress.earned-act2",
+  "run": null,
+  "writes_after_start": 0,
+  "milestone": "before-andariel",
+  "manifest": "didle.pg-earned/1 manifest of the export (PG_EARNED_DIR/<milestone>/<class>/manifest.json)"
+ },
+ "writes": [],
+ "sandbox": {"short": "sorlab", "image": "d2dbot:devp30", "cpus": 2, "mem": "3g", "tuning_from": "d2play-20261128-sorc", "drop": []},
+ "instances": [],
+ "expires": "2026-12-26",
+ "cost": {"cores": 0.3, "mem_gib": 1.0, "disk_gb": 0.2}
+}

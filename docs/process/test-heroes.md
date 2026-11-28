@@ -1,0 +1,97 @@
+# Test heroes: when, how and what they may prove
+
+> status: current (card herotpl, TASK-1150, owner request 2026-11-28). Tool: `tools/hero-kit/herokit.py`; templates: `data/heroes/<kit>.json`; rules data: `data/heroes/rules.json`. Nothing here was built live by this card; K1 exists as the hand-built clone of card pal19 (docs/probes/clone-sandbox-2026-11-28.md). Inputs: docs/probes/hero-kit-plan-2026-11-28.md (on branch agent/herokit until merged), docs/probes/test-characters.md, docs/ops/save-backups.md.
+
+Tags: V = checked in the repo or by a unit test today, S = another doc says so, U = unverified.
+
+## 1. When a test hero is justified
+
+Only when a row, scenario or test needs a hero STATE that no running hero has and no played hero will reach in time (an act, the cube, a merc, a level band, a gear tier, a difficulty). Not justified: "more samples" of a state a sandbox already has (two clones of one hero are one sample), a row whose first blocker is code, a scenario or an owner word (hero-kit plan section 4: 12 of 30 rows), or a fresh class sandbox (that is `new.sh` without a kit, zero writes, cheaper). A kit names its consumer rows in `serves` and expires with them.
+
+## 2. Gear, spec and history matter beyond Act 1 (owner, 2026-11-28)
+
+Past Act 1 a hero's gear, skill and stat spend and play history decide most combat outcomes. So every template carries a BUILD SPEC (section 4) and a rebuild states "same state as before" (same save bytes, sha256 in the instance record, gear snapshot), never "equivalent". A combat claim about a hero beyond Act 1 needs a played source and a spec that matches the plan table (section 3, rule E4).
+
+## 3. Provenance classes and what each may prove
+
+| class | how made | setup writes | tag | may prove |
+|---|---|---|---|---|
+| **played-clone** | byte copy of a savesafe-valid backup set of a genuinely played sandbox hero plus its bot state, seeded into a fresh volume | 0 | not CHEATED | any evidence (rules E2 to E4) |
+| **lab-played** | a hero the bot played in the lab on the virtual clock from a fresh character, zero setup writes, GREEN with the `no_writes` assert, then its earned save (manifest `didle.pg-earned/1`) seeded into a sandbox | 0, `writes after start: 0` from `d2cheat ledger --since-run <run>` | not CHEATED (EARNED) | any evidence (rules E2 to E4) |
+| **created** | setup writes on a lab slot (Proving Ground `pre`, ledgered lab verbs), saved, copied in | at least one, each with a reason | CHEATED; IMPOSSIBLE when the plausibility check fails | MECHANICS only: does it load, does the rule fire, does the chore produce the item, does the reader return the value. Never behaviour, balance, pace, survival, parity, tuning or design |
+
+Evidence rules (enforced by `herokit.py validate` and `evidence-check`, V unit tests):
+- E1. A created hero is mechanics only for everything; it may close mechanics criteria and only unblock behaviour criteria.
+- E2. Two clones of one hero are ONE hero for coverage claims. A clone that later gets any setup write becomes created (CHEATED) from that moment.
+- E3. A played hero (clone or lab-played) whose spec differs from its plan table (`internal/plandata/build-<plan>.json`) is mechanics only for COMBAT questions; non-combat behaviour (town, quests, UI, economy) still counts.
+- E4. Combat behaviour evidence beyond Act 1 needs played-clone or lab-played AND a spec known to match the plan. An unknown spec (no snapshot yet) is allowed for Act 1 combat and is mechanics only beyond it.
+- E5. A played hero that fails the plausibility check is an error, not a tag: the record is wrong.
+
+Which Proving Ground rows are truly zero-write today (V: `pre` blocks read with a script over `tools/provingground/scenarios/*.json`; all eleven declare only `pre.hero_profile: banked` on a fresh hero, which spends nothing at level 1, and assert `no_writes`):
+- zero-write: `amazon|assassin|barbarian|druid|necro.level-1-30`, `amazon|assassin|barbarian|druid|necro.earned-act2`, `necro.act1-earned`.
+- NOT zero-write: every other row. `pre.hero_profile: played` means `cmd stat`/`cmd skillpt`/`cmd select` after level verbs (created); `banked` with `level`, `gold`, `items`, `quests`, `waypoints`, `merc` or a field `start` is created; the five `soak.fault.*` rows set clvl 12, gold, potions and a field start (created, mechanics only).
+- Gaps: no Sorceress or Paladin earned row exists. The four level-1-30 rows of lab night c ended RED at clvl 10 to 16 in 700 virtual minutes (V docs/probes/lab-night-results-2026-11-28c.md), the earned-act2 rows have not run, no earned save has been exported yet and `pre.from_save` is not wired (S docs/process/proving-ground.md section 11). So lab-played is the right class for Act 2+ combat heroes, but it is not available today.
+
+## 4. Template format (`data/heroes/<kit>.json`, schema 1)
+
+| key | meaning |
+|---|---|
+| `kit`, `title`, `card`, `why` | id (file name), one line, the card that owns it, the state no hero has |
+| `status` | `ready`, `blocked` (needs `blocked_on`: list of reasons), `retired` |
+| `provenance` | `played-clone`, `lab-played` or `created` |
+| `serves` | rows: `{row, effect: close or unblock, criteria: mechanics or behaviour, combat: bool}` |
+| `hero` | `name` (2 to 15 letters, the name inside the save), `class`, `difficulty`, `act`, `clvl`, `location`; optional `gold`, `stash_gold` (plausibility) |
+| `build_spec` | `plan` (plan table id), `skill_order`, `stat_order`, `gear_tier` (with the docs/sme reference), `merc`, `aura`, `spec_snapshot` (null, `{"from": "plan", "clvl": N}` for a created hero whose points are spent by the plan, or `{"stats": {...}, "skills": {name: points}}`), `gear_snapshot` (`{"items": [{code, slot, worn, req_level, quality}...]}` or `{"pending": "why"}`) |
+| `source` | played-clone: `container`, `char`, `backup` (`newest-valid` or a `<unix>`), `state_files` (paths under `/data`), `not_copied`. lab-played: `scenario`, `run`, `writes_after_start` (0), `milestone`, `manifest`. created: `lab_recipe`, `seed` |
+| `writes` | empty for played-clone and lab-played; for created every `{verb, value, reason}` |
+| `sandbox` | `short` (alias and container suffix), `image`, `cpus`, `mem`, `tuning_from`, `drop` (new.sh `--drop`) |
+| `instances` | one record per build: `container`, `alias`, `built`, `backup`, `save_sha256`, `release`, `note` |
+| `expires`, `cost` | date tied to the consumer rows; `cores`, `mem_gib`, `disk_gb` per running instance |
+
+State copy decision for clones (this card): copy the goal queue, the quest board and points files and the ladder onboarding files; never the vault, the currency ledger (no doubled wallet), logs or incidents; the survival `ledger.json` and the deaths files are left out so the clone keeps its own counters (pal19 copied them; its record says so).
+
+Current kits (V `herokit.py validate`): K1 `k1-doofer-clone` ready (clone, combat evidence allowed in Act 1, spec snapshot pending); K2 `k2-act2-sorc` blocked (created, CHEATED, mechanics only); K2L `k2l-act2-sorc-labplayed` blocked (lab-played; no Sorceress earned row yet); K3 `k3-nm-gate` blocked stub (fork answers).
+
+K2 against K2L: a lab-played Sorceress through Act 1 is the better hero (behaviour evidence, real gear and history, no quest-board risk) and cheaper per rebuild once it exists (one nightly row, no prep), but not cheaper today: it needs a new `sorceress.earned-act2` row, about 8 h wall per attempt, and the bot does not yet clear Act 1 reliably in the lab. Build K2 (created) only for `bot.cubeJobs` mechanics; switch to K2L when an earned Sorceress save exists.
+
+## 5. Build steps
+
+`herokit.py plan <kit>` prints these with the real values and the resource check; `herokit.py build <kit> --dry-run` adds the container name.
+
+1. Resource check (section 8). Refused over the sandbox cap.
+2. played-clone: `herokit.py build <kit> --apply --date YYYYMMDD --port P` on the worker host. It lists the source's `state/savebackups/`, takes the newest set whose `.d2s` passes the savesafe rule (never the live save), reads each state file twice 2 s apart with `docker exec cat` and keeps it only when equal, stages it in a temp dir, and calls the ops repo's `tools/play-sandbox/new.sh ... --seed-save <stage>/save --seed-state <stage>/state`. The source is only read (`ls`, `cat`; V unit test).
+3. lab-played: run the scenario on a lab slot, check `writes after start: 0`, take the exported save with its manifest, `d2bot ops save check`, then `new.sh --seed-save <export dir>`. Printed, not run by the tool.
+4. created: the printed lab-slot recipe, every write through the logged verbs with its reason, `SaveExit`, `ops save check`, then `new.sh --seed-save`. The sandbox image has no lab verbs, so `writes after start: 0` holds by construction. Printed, not run.
+5. `new.sh --seed-save DIR` refuses unless `DIR/<hero>.d2s` passes the savesafe rule and DIR holds only `<hero>.*` files; it puts the set into the save folder and as a backup set (so the startup repair has a fallback). `--seed-state DIR` refuses a vault or currency path and any invalid `.d2s` (V `tools/play-sandbox/test_new.sh` in the ops repo; `--seed` of card pal19 stays as an alias of `--seed-state`).
+6. Capture: the `save_sha256` of the seeded save (the tool prints the instance record), `GET /api/inventory` as `gear_snapshot.items` (U: the exact shape of that answer), stats and skill levels as `spec_snapshot`. Commit the record into the template.
+
+## 6. Verification and plausibility
+
+After the start: `d2bot ops save check` says `valid`; the first `zone entry` line shows the expected clvl; `ops quest status` matches the template's location. `herokit.py validate` also checks plausibility from `data/heroes/rules.json`: clvl within the act and difficulty band (U guard values), carried gold up to 10,000 per clvl and stash gold up to the cap (S), stat total up to class base + 5 per level + quest points, skill points up to 1 per level + quest points, no worn item above the hero's level. A created hero that fails is tagged IMPOSSIBLE (mechanics only, as CHEATED); a played one that fails is a validation error.
+
+## 7. Naming and registration
+
+- Container `d2play-<YYYYMMDD>-<short>`, volume `<container>-data`, alias `<short>`; the character name is the one inside the save (a clone keeps its source's name; container isolation makes that harmless).
+- Register: a row in `tools/flip/sandboxes.json`; a row in `docs/probes/test-characters.md` naming the provenance class, the source (backup `<unix>` or run id), the writes (0 or the list) and CHEATED/IMPOSSIBLE where it applies; optionally the container in `AD_FOLLOWERS` of the autodeploy unit (coordinator).
+- New hero request card: `herokit.py request <kit>` prints the `new_task.py` command (owns the template, the provenance log and the alias file; four criteria).
+
+## 8. Budget
+
+At most 7 sandboxes at once (`data/heroes/rules.json` `sandbox_cap`; the tool counts running `d2play-*` containers, else the registered aliases). A sandbox costs about 0.3 to 0.45 core, 0.7 to 1.3 GiB and 0.1 to 0.25 GB (S hero-kit plan section 2), capped at 2 cores and 3 GiB by `new.sh`. Also on the worker host: idle + nice at least 25 percent and 10 GB free disk.
+
+## 9. Evidence lines and lifecycle
+
+- A card `result:`/`evidence:` line or a dark-launch ledger string that names a mechanics-only hero (kit id, alias, container, or a non-clone hero name) must say `mechanics only` and must not claim `behaviour evidence`; for a hero that is mechanics only for combat, the same holds when the line is about combat (`combat.`, dodge, death, survival, kills). `tools/ci/check.sh` runs `herokit.py evidence-check` in its hygiene part.
+- Every soak or gate record on a test hero carries its provenance: `hero: <kit> <provenance> (backup <unix> | run <id> | CHEATED), writes after start: N`.
+- Lifecycle: `expires` follows the consumer rows; on expiry or when the rows close, stop the container (owner's call to delete the volume), set `status: retired`, drop the alias. Rebuild from the same backup set gives the same `save_sha256` (same state); a rebuild from a newer set is a new instance record. Snapshot before any flip window you may want to replay: the savesafe backup sets are the snapshots.
+
+## 10. Review checklist (for the card that builds a hero)
+
+- [ ] the consumer rows need a state no running hero has (section 1)
+- [ ] provenance class right; created heroes list every write with a reason; clones name a valid backup and zero writes; lab-played names the run and `writes after start: 0`
+- [ ] `herokit.py validate` ok, tags (CHEATED, IMPOSSIBLE) and the evidence class read and accepted
+- [ ] build spec filled: plan id matches the class, gear tier with its SME reference, merc and aura
+- [ ] resource check yes; the source container only read
+- [ ] instance record with `save_sha256`, gear snapshot and spec snapshot
+- [ ] sandboxes.json and test-characters.md rows; expiry date set
+- [ ] every evidence line that cites the hero names its provenance
