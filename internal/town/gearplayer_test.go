@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/gear"
 	"d2lod-bot/internal/gear/geartest"
 	"d2lod-bot/internal/town"
 )
@@ -61,7 +62,7 @@ func TestPlayerPolicyOffKeepsLegacyEquip(t *testing.T) {
 // nothing else is (Paladin and Sorceress; the weapon comes from the vendor stock, not from a class literal).
 func TestPlayerPolicyBuysFirstWeaponOnly(t *testing.T) {
 	for _, cls := range []d2.Class{d2.Paladin, d2.Sorceress} {
-		r := earlyRig(t, cls, 8)
+		r := earlyRig(t, cls, 30)
 		r.Env.Tune.Resource.GearDecisions = 0
 		r.W.Player.Gold = 3000
 		if _, err := r.T.Rebuy(context.Background(), 3000); err != nil {
@@ -84,6 +85,7 @@ func TestPlayerPolicyBuysFirstWeaponOnly(t *testing.T) {
 func TestPlayerPolicyAmazonStarterBow(t *testing.T) {
 	geartest.Need(t)
 	r := newRig(t)
+	r.Env.Tune.Resource.GearDecisions = 0
 	w := r.W
 	w.Player.Class = d2.Amazon
 	w.Stock(r.Charsi, "sbw", "aqv")
@@ -105,6 +107,7 @@ func TestPlayerPolicyAmazonStarterBow(t *testing.T) {
 
 	// a player-chosen weapon (a Long Bow stands in for any pick) is not replaced
 	r2 := newRig(t)
+	r2.Env.Tune.Resource.GearDecisions = 0
 	r2.W.Player.Class = d2.Amazon
 	r2.W.Stock(r2.Charsi, "sbw", "aqv")
 	r2.W.Add("axe", d2.ContEquipment, 0, 0).Item.Body = d2.BodyRHand
@@ -114,7 +117,7 @@ func TestPlayerPolicyAmazonStarterBow(t *testing.T) {
 	}
 	for _, u := range r2.W.Items {
 		if u.Item.Where == d2.ContEquipment && u.Item.Body == d2.BodyRHand && r2.W.DB.Items[u.Class].Code != "axe" {
-			t.Fatal("the player's weapon was replaced")
+			t.Fatalf("the player's weapon was replaced: %s start=%v", r2.W.DB.Items[u.Class].Code, gear.StartItems("Amazon"))
 		}
 	}
 }
