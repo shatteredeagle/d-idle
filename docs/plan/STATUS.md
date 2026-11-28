@@ -80,6 +80,7 @@
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
+| plannerclose | proposed | - | `cmd/d2bot/`<br>`internal/agency/`<br>`internal/combat/`<br>`internal/env/`<br>`internal/shadowlog/`<br>`data/darklaunch/agency.planner.json`<br>`docs/agency.md`<br>`docs/knobs.md`<br>`tools/provingground/scenarios/` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -220,6 +221,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 63d0a508e 11-28 18:58 `Merge agent/plannerclose: plannerclose: regenerate setup golden (agency.plan-matches-profile trigger changed)` (plannerclose)
 - 5b8e3a9e1 11-28 18:33 `Merge agent/cuberetire: cuberetire: retire bot.cubeJobs and the bot's cube chore` (cuberetire)
 - 130010f5f 11-28 17:59 `Merge agent/zoneretire: zoneretire: card result and boxes` (zoneretire)
 - af56bdb76 11-28 17:29 `Merge agent/adfix: didleboot: check-now reads the two-column boot.pid (pid starttime)` (adfix)
@@ -229,5 +231,4 @@
 - 76a4b743d 11-28 16:14 `Merge agent/herorebuild: Merge branch 'main' into herorebuild` (herorebuild)
 - 96c103110 11-28 16:13 `Merge branch 'main' into herorebuild` (-)
 - 792543e63 11-28 16:10 `Merge agent/legit2: legit2: CHEATED constrained tag in herokit, task cards (TASK-1160..1162)` (legit2)
-- 6bcdce7ae 11-28 13:54 `Merge agent/legit1: legit1: internal/legit Budget/Validate, facts, hero-kit quest points, ops save check --legit (TASK-1156/1157/1158)` (legit1)
 <!-- statusgen:end -->
