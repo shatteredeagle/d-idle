@@ -553,6 +553,11 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 			emergency = true
 		}
 	}
+	if why2, ok := r.objectiveKitTrip(s); ok && known {
+		hard = true // the hold it answers has no other end
+		plan.Potions = true
+		why = append(why, why2)
+	}
 	if known {
 		threshold := t.ResupplyPotions
 		if p.InTown() {

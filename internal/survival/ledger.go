@@ -286,7 +286,19 @@ func (l *Ledger) khero() float64 {
 		return 1
 	}
 	w := l.HeroKill / (l.HeroKill + l.P.ShrinkKills)
-	return l.clamp(1 + w*(l.HeroSec/l.HeroPred-1))
+	return l.clamp(1 + w*(l.heroRatio()-1))
+}
+
+// heroRatio is observed fight seconds over expected. A fight's clock also runs while the hero closes in, picks the
+// next target and waits for mana, which the model's seconds per kill (life over damage) do not carry; the Economy adds
+// MoveSecondsPerKill for it, and so does the expectation here. Without it a hero that kills in a fraction of a second
+// on paper read 6 to 13 times too slow after the first trivial packs and k_hero sat at the clamp (card zonek: Sorceress,
+// 4.2 s a kill observed against 0.57 predicted, V ledger of seed 331). The allowance only forgives slowness: a hero
+// faster than the bare prediction keeps the bare ratio.
+func (l *Ledger) heroRatio() float64 {
+	raw := l.HeroSec / l.HeroPred
+	with := l.HeroSec / (l.HeroPred + l.HeroKill*l.P.MoveSecondsPerKill)
+	return math.Max(with, math.Min(1, raw))
 }
 
 // KZone multiplies the zone's predicted damage taken (design 5.4): the observed ratio net of KHero (which already

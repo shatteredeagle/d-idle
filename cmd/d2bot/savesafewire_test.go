@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"io"
 	"log/slog"
+	"net"
 	"os"
 	"path/filepath"
 	"strings"
@@ -80,5 +81,63 @@ func TestStartupRepairBeforeClassForStart(t *testing.T) {
 	}
 	if code, _ := opsSave([]string{"repair"}, io.Discard); code != 2 {
 		t.Fatalf("unknown save verb: %d", code)
+	}
+}
+
+// Review 15 H1: while a d2d listens on the control socket the start-up repair must not touch the save, however broken
+// the file looks (a torn read of a file d2d is writing looks exactly like this). Two classes; without the listener the
+// same file is repaired.
+func TestStartupRepairNeverUnderALiveD2D(t *testing.T) {
+	for _, h := range []struct {
+		name  string
+		class byte
+	}{{"Sorcy", 1}, {"Questy", 3}} {
+		t.Run(h.name, func(t *testing.T) {
+			home, state := t.TempDir(), t.TempDir()
+			dir := d2dSaveFolder(home)
+			if err := os.MkdirAll(dir, 0o755); err != nil {
+				t.Fatal(err)
+			}
+			live := filepath.Join(dir, h.name+".d2s")
+			img := saveImage(h.name, h.class, 9)
+			os.WriteFile(live, img, 0o644)
+			if _, err := savesafe.Save(dir, state, h.name, nil, time.Now()); err != nil {
+				t.Fatal(err)
+			}
+			torn := append([]byte(nil), img...)
+			torn[len(torn)-1] ^= 0xff // bad checksum, one valid backup
+			os.WriteFile(live, torn, 0o644)
+
+			sockDir, err := os.MkdirTemp("", "d2s")
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer os.RemoveAll(sockDir)
+			sock := filepath.Join(sockDir, "c.sock")
+			if socketListens(sock) {
+				t.Fatal("no listener yet")
+			}
+			ln, err := net.Listen("unix", sock)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var logs bytes.Buffer
+			log := slog.New(slog.NewTextHandler(&logs, nil))
+			repairSaveUnlessLive(socketListens(sock), sock, home, state, h.name, log)
+			if got, _ := os.ReadFile(live); !bytes.Equal(got, torn) {
+				t.Fatal("the live file changed under a listening d2d")
+			}
+			if m, _ := filepath.Glob(live + ".broken-*"); len(m) != 0 {
+				t.Fatalf("the live file was renamed under a listening d2d: %v", m)
+			}
+			if !strings.Contains(logs.String(), "save repair skipped") {
+				t.Fatalf("log: %s", logs.String())
+			}
+			ln.Close()
+			repairSaveUnlessLive(socketListens(sock), sock, home, state, h.name, log)
+			if got, _ := os.ReadFile(live); !bytes.Equal(got, img) {
+				t.Fatal("not repaired once the d2d is gone")
+			}
+		})
 	}
 }

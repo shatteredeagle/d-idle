@@ -3,6 +3,7 @@ package bot
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
@@ -391,5 +392,56 @@ func TestZoneHoleNotWalkedAfterFaultBansOrWithoutMargin(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+// Review 15 H2: a hole hold used to wait in town for ever with the watchdog fed, no status and no log line. It now
+// names itself (status line, `ops status --why` row) and ends after holeHoldMax on the fresh-game path.
+func TestZoneHoleHoldIsVisibleAndBounded(t *testing.T) {
+	for _, cl := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(cl.String(), func(t *testing.T) {
+			g, _ := modelRig(t, cl, func(area int, c []ZoneCand) (ZoneVerdict, error) {
+				return ZoneVerdict{Area: 3, Hole: true, Hold: true, Margin: "too hard", Line: "zone choice: hole test"}, nil
+			})
+			safe := g.r.safeFarmArea(g.r.latest())
+			cleared := map[int]bool{safe: true}
+			g.r.d.Cycler = fakeCycler{g.w}
+			g.r.syncGames()
+			g.w.set(func(w *world) { w.area = 1 })
+			g.r.poll()
+			g.r.loop.cleared = cleared
+			start := g.r.e.Clock.Now()
+			steps := 0
+			for ; g.w.count("newgame normal") == 0; steps++ {
+				if steps > 400 {
+					t.Fatalf("held %v with no end", g.r.e.Clock.Now().Sub(start))
+				}
+				if _, ok := g.modelPick(12, cleared); ok { // the slice asks the model again before every wait
+					t.Fatal("the hold picked a zone")
+				}
+				if done, err := g.r.freshGameToLevel(context.Background(), g.r.latest()); !done || err != nil {
+					t.Fatalf("step %d: done %v err %v", steps, done, err)
+				}
+				if steps == 0 {
+					if a := g.r.Status().Activity; !strings.Contains(a, "Waiting in town") || !strings.Contains(a, "no margin") {
+						t.Fatalf("status during the hold: %q", a)
+					}
+					found := false
+					for _, ref := range g.r.Explain().Refusals {
+						found = found || ref.What == "zone hold" && strings.Contains(ref.Need, "no margin")
+					}
+					if !found {
+						t.Fatalf("no zone hold row for ops status --why: %+v", g.r.Explain().Refusals)
+					}
+				}
+			}
+			held := g.r.e.Clock.Now().Sub(start)
+			if held < holeHoldMax || held > holeHoldMax+2*time.Minute {
+				t.Fatalf("fresh game after %v, want just past %v", held, holeHoldMax)
+			}
+			if n := g.w.count("newgame normal"); n != 1 {
+				t.Fatalf("%d fresh games at the ceiling, want 1", n)
+			}
+		})
 	}
 }
