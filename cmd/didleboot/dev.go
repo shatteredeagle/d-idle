@@ -32,7 +32,12 @@ func signalShim(layout selfupdate.Layout) error {
 	if err != nil {
 		return fmt.Errorf("no running shim (%v)", err)
 	}
-	pid, err := strconv.Atoi(strings.TrimSpace(string(raw)))
+	// the file is "pid starttime" since the start-time guard (otherShimRunning reads it the same way)
+	f := strings.Fields(string(raw))
+	if len(f) == 0 {
+		return errors.New("boot.pid is not a pid")
+	}
+	pid, err := strconv.Atoi(f[0])
 	if err != nil || pid <= 1 {
 		return errors.New("boot.pid is not a pid")
 	}
