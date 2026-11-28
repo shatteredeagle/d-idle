@@ -120,9 +120,6 @@ func (r *Runner) reflexDrink(snap *d2.Snapshot, a SafetyAction) (SafetyAction, b
 		}
 		return a, false
 	}
-	if a == SafetyDrinkRejuv {
-		r.zonePotion()
-	}
 	r.noteSent(a, r.e.Clock.Now(), true)
 	if p := snap.Player; p != nil {
 		r.e.Log.Info(fmt.Sprintf("guard: reflex drank %s at life %d%% (state=%s)", potionName(a), p.Life*100/max(p.MaxLife, 1), r.State()))

@@ -1,6 +1,6 @@
 # Survival slice S-D: bot.zoneModel (card survsd, 2026-11-16)
 
-> status: current (TASK-552). Offline: nothing here ran against a live game. Tags: V verified (how), S secondary (a doc), U unverified. Design: [design-2026-11-14.md](design-2026-11-14.md) sections 5.3, 10, 12; gate: [ab-harness.md](ab-harness.md). The knob DEFAULT STAYS 0: the shipped default flips only after the A/B passes and the user says go.
+> status: RETIRED 2026-11-28 (card zoneretire, user decision): bot.zoneModel and the zone-model code path were deleted; the plan tables choose the zone. Why: zone danger is mostly predictable, so no behaviour is modelled for monster-affix outliers; the A/B failed the Sorceress (XP ratio 0.355) and showed no measurable safety win on the Paladin. Kept as history; the shadow ledger and glance stay ([ledger.md](ledger.md)). Original banner: current (TASK-552). Offline: nothing here ran against a live game. Tags: V verified (how), S secondary (a doc), U unverified. Design: [design-2026-11-14.md](design-2026-11-14.md) sections 5.3, 10, 12; gate: [ab-harness.md](ab-harness.md). The knob DEFAULT STAYS 0: the shipped default flips only after the A/B passes and the user says go.
 
 ## 1. What the knobs do
 

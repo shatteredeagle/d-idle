@@ -12,7 +12,7 @@ import (
 func TestReturnToFieldWalksPastAStalePack(t *testing.T) {
 	for _, cl := range reaskClasses {
 		t.Run(cl.String(), func(t *testing.T) {
-			g, _ := reaskRig(t, cl, nil)
+			g, _ := reaskRig(t, cl)
 			g.w.set(func(w *world) { w.level = 12; w.area = 9 })
 			g.r.poll()
 			g.w.set(func(w *world) { w.area = 1 })
@@ -35,7 +35,7 @@ func TestReturnToFieldWalksPastAStalePack(t *testing.T) {
 func TestCorpseRunIsExemptFromTheEarlyRoad(t *testing.T) {
 	for _, class := range reaskClasses {
 		t.Run(class.String(), func(t *testing.T) {
-			g, _ := reaskRig(t, class, nil)
+			g, _ := reaskRig(t, class)
 			g.r.e.Tune.Route.EarlyRoute = 1
 			g.w.set(func(w *world) { w.level, w.area = 4, 1 })
 			g.r.poll()
