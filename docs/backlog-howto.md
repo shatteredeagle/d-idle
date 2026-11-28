@@ -11,6 +11,7 @@
 - Shared files (BACKLOG.md, INDEX.md, CHANGELOG.md, OWNERS, STATUS.md) are not yours and need no lines from you: the merge step generates them from your card (`title`, `result:`, ticked boxes, `owns:`), the queue summary and the branch name (`tools/sharedgen/sharedgen.py`). Keep the card true instead. A `backlog/merge-lines/<branch>.txt` (`BACKLOG: ..`, `CHANGELOG: ..`) is still accepted and then replaces the generated line; `INDEX:` lines are ignored (INDEX.md is built from the docs' own titles). Boxes that only ask for a live check may stay unticked: at merge they move to `docs/live-checks.md` and the card still closes; any other unticked box keeps it open.
 - Owns is enforced: `tools/ci/ownscheck.py` (in `tools/ci/check.sh` and the merge preflight) fails a branch whose changed files fall outside the card's `owns:` (warning only until 2026-12-01) and any branch that touches `docs/adr/`, `docs/decisions.md` or `GLOSSARY.md` without `allow-adr: true` as a line of the card's front matter (set by the coordinator when the brief names those files).
 - Threshold rows and knobs: a floor changes only with the margin model's number or a seed set (`evidence`, `evidence_ref` on the row), and a card that adds a knob removes one or carries `knob_net: +1 owner-ok` (docs/process/threshold-governance.md, `tools/ci/knobbudget.py`).
+- Ship lane (optional key, [docs/process/fast-lane.md](process/fast-lane.md)): `ship: on` (the default path: ships on to the canary) needs `evidence: <log line, scenario or drill>`; `ship: dark` needs `knob: <name>` (or a list) with a row `data/darklaunch/<knob>.json`. `new_task.py --ship on --evidence ".."` or `--ship dark --knob K` writes them; `tools/backlog/check.py` enforces both.
 - Before reporting: `python3 -I tools/backlog/check.py`, `python3 -I tools/contracts/check.py` (and `python3 tools/merge_lines_check.py --changed` only if you wrote a legacy merge-lines file).
 - Brief shape you will receive: `docs/agents/brief-template.md`.
 
@@ -74,7 +75,7 @@ Every agent job gets a task. Create it BEFORE launching the agent (`new_task.py`
 
 ## Custom frontmatter fields (ours; the tool has no native field)
 
-`card`, `owns` (list), `exclusive` (list), `branch`, `agent`, `result` (say verified live or not), `live`, `merge_hash`, `overlap` (declared overlap paragraph), `skip_specs`, `source` (old openspec path).
+`card`, `owns` (list), `exclusive` (list), `ship` (`on` or `dark`), `evidence` (with `ship: on`), `knob` (with `ship: dark`), `branch`, `agent`, `result` (say verified live or not), `live`, `merge_hash`, `overlap` (declared overlap paragraph), `skip_specs`, `source` (old openspec path).
 
 | tool | can read them |
 |---|---|

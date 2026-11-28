@@ -13,6 +13,8 @@ priority: high
 ordinal: 542000
 card: "fastlane"
 lane: next
+ship: on
+evidence: "tools/backlog/test_check.py test_ship_key; no bot code changes, nothing to watch on the canary"
 owns:
   - "docs/process/fast-lane.md"
   - "docs/process/dark-launch.md"
