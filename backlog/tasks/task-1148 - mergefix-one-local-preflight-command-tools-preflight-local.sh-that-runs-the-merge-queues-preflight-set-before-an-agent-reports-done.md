@@ -18,6 +18,7 @@ owns:
   - "tools/ci/tests/preflight_local_test.sh"
 exclusive: []
 contracts: []
+result: "tools/preflight-local.sh runs the merge queue preflight set in the agent worktree (clean on this branch in 1 min 47 s); tools/ci/tests/preflight_local_test.sh 5 passed. Ops-side fixes and the 80.7 percent first-try measurement are in the ops repo branch agent/mergefix. Not build-specific. No game involved; not verified live (nothing to verify live)."
 ---
 
 ## Description
@@ -30,6 +31,6 @@ Owner goal 2026-11-28: at least 90 percent of branches merge on the first try. P
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/preflight-local.sh runs from an agent worktree: dirty-tree refusal, conflict check against origin/main (names the files the queue resolves by itself), leakcheck, check.sh --hygiene-only, backlog and contracts checks, gofmt of changed Go files, setup golden check when Proving Ground paths changed; exits non-zero on any failure
-- [ ] #2 Offline test with a scratch repo: a clean branch passes, a conflicting branch and a dirty tree fail
+- [x] #1 tools/preflight-local.sh runs from an agent worktree: dirty-tree refusal, conflict check against origin/main (names the files the queue resolves by itself), leakcheck, check.sh --hygiene-only, backlog and contracts checks, gofmt of changed Go files, setup golden check when Proving Ground paths changed; exits non-zero on any failure
+- [x] #2 Offline test with a scratch repo: a clean branch passes, a conflicting branch and a dirty tree fail
 <!-- AC:END -->
