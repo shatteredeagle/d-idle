@@ -1682,6 +1682,9 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/forka1: forka1: fork atomic-save notes (docs) (merged 2026-11-28) <!--sg:agent/forka1-->
 - agent/ledgerrev: ledger review 2026-11-28 (docs) (merged 2026-11-28) <!--sg:agent/ledgerrev-->
 - agent/sandboxes: sandboxes: expansion survey, flip aliases, provenance (docs, tools/flip) (merged 2026-11-28) <!--sg:agent/sandboxes-->
+- fastlane: ship on by default; dark launch only for risky changes (TASK-1145, merged 2026-11-28, acceptance 5 of 5): New work ships on by default (docs/process/fast-lane.md: lanes, ship-on checklist, canary judging, revert); dark-launch.md is the exception path ... <!--sg:agent/fastlane-->
+- ledexec: retire three dark knobs, graduate paletteFeed and loot.vault, two rows by_design (TASK-1146, merged 2026-11-28, acceptance 3 of 3): Retired bot.mercReviveUnverified (legacy chore no longer revives), invdesk.verbs, invdesk.instant (ui.managementFast stands for both); graduated watch.paletteFeed (D2_PALETTE_FEED=0 turns off) and loot.vault (measured runs stay off) ... <!--sg:agent/ledexec-->
+- mergefix: one local preflight command (tools/preflight-local.sh) that runs the merge queue''s preflight set before an agent reports done (TASK-1148, merged 2026-11-28, acceptance 2 of 2): tools/preflight-local.sh runs the merge queue preflight set in the agent worktree (clean on this branch in 1 min 47 s); tools/ci/tests/preflight_local_test.sh 5 passed. ... <!--sg:agent/mergefix-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

@@ -158,9 +158,8 @@ type BotTuning struct {
 	MercHireMinGold int // gold in Act 2 town below which no hire is attempted
 	// Merc revive loop breaker (survival controller, bot.zoneModel 1 only): after MercReviveLoopN revives that each ended
 	// in his death within MercReviveLoopMin minutes in the same zone, no revive while that zone is the plan. 0 = off.
-	MercReviveLoopN      int
-	MercReviveLoopMin    int
-	MercReviveUnverified bool // allow town.Revive to click the unverified revive dialog (live probe only)
+	MercReviveLoopN   int
+	MercReviveLoopMin int
 
 	// Cube chore (internal/cubejobs): gold-free gem and rune upgrades in town. UNVERIFIED live, so it is off.
 	CubeJobs    bool // run the cube chore
@@ -388,8 +387,6 @@ func botKnobs() []Knob {
 			Desc: "Minutes between merc chore attempts; a failed hire or revive is not retried sooner."},
 		{Key: "bot.mercHireMinGold", Label: "Merc hire gold", Unit: "gold", Default: 400, Min: 0, Max: 2000, NoHandicap: true,
 			Desc: "Gold in Act 2 town below which no hire is attempted."},
-		{Key: "bot.mercReviveUnverified", Label: "Merc revive (unverified)", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "1 lets the town visit click the revive dialog, which is UNVERIFIED live (docs/merc-farm.md). Off until a live probe."},
 		{Key: "bot.mercReviveLoopN", Label: "Merc revive loop limit", Unit: "count", Default: 3, Min: 0, Max: 10, NoHandicap: true,
 			Desc: "Only with bot.zoneModel 1. After this many revives that each ended in the merc's death within bot.mercReviveLoopMin minutes in the same zone, the model stops reviving him while that zone is its plan (it stays closed for the survival noReviveMinutes, 60). A death after a longer life resets the count. 0 turns the breaker off. Every revive and every death logs the merc's time to death either way."},
 		{Key: "bot.mercReviveLoopMin", Label: "Merc revive loop window", Unit: "min", Default: 10, Min: 1, Max: 120, NoHandicap: true,

@@ -42,7 +42,6 @@ func newVaultRig(t *testing.T, class d2.Class, capN int) *vaultRig {
 	v := &vaultRig{l: l, in: input.NewFake(input.Point{}), mv: &vMover{}, api: d2dctl.NewVaultFake(class.String())}
 	l.mv = v.mv
 	l.e.In, l.e.Clock = v.in, &vClock{time.Unix(1000, 0)}
-	l.e.Tune.Loot.Vault = 1
 	v.snap = &d2.Snapshot{State: d2.StateInGame, Inventory: &d2.Inventory{},
 		Player: &d2.Player{Class: class, Level: 12, Gold: 5000, Strength: 25, Dexterity: 25, Area: 2, X: 100, Y: 100}}
 	l.UseSource(func() (*d2.Snapshot, error) { return v.snap, nil }, nil)
@@ -267,20 +266,6 @@ func TestVaultForcedOffInMeasuredRun(t *testing.T) {
 	}
 }
 
-func TestVaultKnobZeroIsToday(t *testing.T) {
-	v := newVaultRig(t, d2.Sorceress, 10)
-	v.l.e.Tune.Loot.Vault = 0
-	v.drop(t, "r01", d2.QualityNormal, 102, 100, "a")
-	rep := v.pick(t)
-	if len(rep.Vaulted) != 0 || v.clicks() == 0 || v.l.VaultInfo().Active {
-		t.Fatalf("picked %+v vaulted %+v", rep.Picked, rep.Vaulted)
-	}
-	v.l.e.Tune.Bot.LootShadow = 0
-	if p := v.l.ShadowPass(v.snap, 0, 0); p != nil {
-		t.Error("knob 0, shadow 0, stage 0 must give no pass")
-	}
-}
-
 func TestVaultRecordAllToggle(t *testing.T) {
 	for _, all := range []int{0, 1} {
 		v := newVaultRig(t, d2.Amazon, 10)
@@ -293,7 +278,7 @@ func TestVaultRecordAllToggle(t *testing.T) {
 	}
 }
 
-// The shadow expects the vault action only with loot.vault 1; with 0 a vault rule folds to ignore.
+// The shadow expects the vault action only with the vault on; in a measured run a vault rule folds to ignore.
 func TestVaultShadowFold(t *testing.T) {
 	v := newVaultRig(t, d2.Sorceress, 10)
 	d := lootrules.Decision{Action: lootrules.Vault, Prio: 90, Tier: "S"}
@@ -301,7 +286,7 @@ func TestVaultShadowFold(t *testing.T) {
 	if p == nil || !p.vault || p.groundFold(d) != lootrules.Vault {
 		t.Fatalf("vault on: pass %+v", p)
 	}
-	v.l.e.Tune.Loot.Vault = 0
+	v.l.SetVaultSeams(nil, func() bool { return true }) // D2BOT_RUN set
 	v.l.e.Tune.Bot.LootShadow = 1
 	if p = v.l.ShadowPass(v.snap, 0, 0); p == nil || p.vault || p.groundFold(d) != lootrules.Ignore {
 		t.Fatalf("vault off: pass %+v", p)

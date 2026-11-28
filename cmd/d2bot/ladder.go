@@ -343,8 +343,8 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 			rig.Fun.LootRules = lootRulesAPI(stateDir, l.storeProfile(), l.knobValue)
 		}
 		if l.vaultRoot != "" {
-			eh := etherFor(l.currencyDir, l.vaultRoot, vaultKnobOn(l.knobValue), func() string { return hub.Hero().Name })
-			if rig.Fun.Vault, err = vaultAPIWith(l.vaultRoot, vaultKnobOn(l.knobValue), func() string { return hub.Hero().Name }, eh, l.db); err != nil {
+			eh := etherFor(l.currencyDir, l.vaultRoot, vaultOn, func() string { return hub.Hero().Name })
+			if rig.Fun.Vault, err = vaultAPIWith(l.vaultRoot, vaultOn, func() string { return hub.Hero().Name }, eh, l.db); err != nil {
 				return nil, nil, err
 			}
 			if eh != nil {
@@ -704,17 +704,13 @@ func (l ladderOptions) newVideo() (*watch.Video, error) {
 	return watch.NewVideo(watch.VideoOptions{Capture: capture})
 }
 
-// palFeed relays the tap's lossless picture feed (docs/video-feed.md) when the knob watch.paletteFeed or D2_PALETTE_FEED=1
-// is on and the video comes from the tap; nil otherwise (MJPEG only).
+// palFeed relays the tap's lossless picture feed (docs/video-feed.md) unless D2_PALETTE_FEED=0
+// and the video comes from the tap; nil otherwise (MJPEG only).
 func (l ladderOptions) palFeed(hasVideo bool) (*watch.PalFeed, error) {
 	if !hasVideo || l.videoSource != videoTap {
 		return nil, nil
 	}
-	var knob float64
-	if l.knobValue != nil {
-		knob, _, _ = l.knobValue("watch.paletteFeed")
-	}
-	if !env.PaletteFeedOn(knob) {
+	if !env.PaletteFeedOn() {
 		return nil, nil
 	}
 	return watch.PalFeedRelay(l.tapURL, os.Getenv("D2DVIEW_TOKEN"))
