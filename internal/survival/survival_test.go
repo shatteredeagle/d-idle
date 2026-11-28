@@ -237,7 +237,7 @@ func TestKZoneAndKHero(t *testing.T) {
 	}
 	// a slow hero everywhere: k_hero up, and k_zone no longer double-counts it
 	l2 := NewLedger(p)
-	l2.Observe(k, t0, Event{Kind: EvFight, Kills: 300, Seconds: 1200, Taken: 2000, PredTaken: 1000, PredKillSec: 600}, 100)
+	l2.Observe(k, t0, Event{Kind: EvFight, Kills: 300, Seconds: 3600, Taken: 2000, PredTaken: 1000, PredKillSec: 600}, 100)
 	if l2.KHero() < 1.7 {
 		t.Fatalf("k_hero %.2f, want about 1.9", l2.KHero())
 	}
@@ -521,8 +521,8 @@ func TestKHeroUnreadIsBounded(t *testing.T) {
 	p := params(t)
 	k := ZoneKey{2, "normal"}
 	l := NewLedger(p)
-	// the model's default kill speed is 5 times too slow for this hero
-	l.Observe(k, t0, Event{Kind: EvFight, Kills: 600, Seconds: 3000, Taken: 600, PredTaken: 600, PredKillSec: 600}, 100)
+	// the model's default kill speed is far too fast for this hero, also with the walking allowance per kill
+	l.Observe(k, t0, Event{Kind: EvFight, Kills: 600, Seconds: 12000, Taken: 600, PredTaken: 600, PredKillSec: 600}, 100)
 	if v := l.KHeroFor(false); v < 2.5 || v > p.KMax {
 		t.Fatalf("a read weapon keeps the full correction up to kMax: %.2f", v)
 	}

@@ -309,3 +309,8 @@ func (s *Skill) AuraFrames(level int) (frames int, ok bool) {
 	frames = s.Param[a] + s.Param[b]*(level-1)
 	return frames, frames > 0
 }
+
+// ToggledAura reports a skill the hero switches on and that then shows as the active aura. skills.txt also sets `aura`
+// on three always-on passives (V 2026-11-28, extracted 1.14d table: Sword, Axe and Mace Mastery carry aura=1 passive=1;
+// all 20 Paladin auras carry aura=1 with `passive` empty), and those never become the active aura.
+func (s *Skill) ToggledAura() bool { return s != nil && s.Aura && !s.Passive }

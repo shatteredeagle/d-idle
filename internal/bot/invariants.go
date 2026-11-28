@@ -569,17 +569,22 @@ func (m *invMon) Counters() []InvCounter {
 }
 
 // auraFacts reports whether the aura-off row applies: the backend gives the active aura (d2d state line) and the hero has
-// learned a skill the data marks as an aura. No class check: a class without aura skills never qualifies.
+// learned a toggled aura (data.Skill.ToggledAura: an `aura` row that is not also `passive`, so a weapon mastery does not
+// count). No class check: a class without aura skills never qualifies.
 func (r *Runner) auraFacts(p *d2.Player) (watch bool, id int) {
 	if !p.AuraKnown || r.e.Data == nil {
 		return false, 0
 	}
-	for _, sk := range p.Skills {
-		if d := r.e.Data.SkillByID(sk.ID); sk.Level > 0 && d != nil && d.Aura {
-			return true, p.Aura
+	return learnedToggledAura(p.Skills, r.e.Data.SkillByID), p.Aura
+}
+
+func learnedToggledAura(skills []d2.Skill, byID func(int) *data.Skill) bool {
+	for _, sk := range skills {
+		if sk.Level > 0 && byID(sk.ID).ToggledAura() {
+			return true
 		}
 	}
-	return false, p.Aura
+	return false
 }
 
 // summonFacts reports whether the summon-missing row applies: the backend gives the minion count (d2d state line) and the hero

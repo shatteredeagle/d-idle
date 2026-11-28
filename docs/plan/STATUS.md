@@ -59,8 +59,10 @@
 | durieltyrael | proposed | - | `internal/questboard/`<br>`internal/task/`<br>`internal/bot/stepexec.go`<br>`internal/bot/stepexec_act2chunks_test.go` | - |
 | drilldrivers | proposed | - | `internal/combat/`<br>`tools/provingground/scenarios/combatdrills.json`<br>`tools/provingground/scenarios/necro.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | fix14 | proposed | - | `internal/admit/`<br>`internal/quest/objective.go`<br>`internal/bot/`<br>`internal/combat/`<br>`internal/vaultkeep/`<br>`internal/arbiter/`<br>`internal/town/` | - |
+| zonek | proposed | - | `internal/survival/`<br>`docs/survival/zonemodel.md` | - |
 | designbrief | proposed | - | `docs/research/design-brief-v1.md` | - |
 | fix15 | proposed | - | `cmd/d2bot`<br>`internal/bot` | - |
+| clsfix | proposed | - | `internal/bot/`<br>`internal/town/`<br>`internal/data/`<br>`internal/skilltree/`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
@@ -202,14 +204,14 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 765e0d225 11-28 07:09 `Merge agent/clsfix: clsfix: toggled-aura facts for mastery passives, amazon gear in scenario (TASK-1139/1137)` (clsfix)
+- d9bdaf6d9 11-28 07:07 `Merge branch 'main' into clsfix` (-)
+- 6b1d500c3 11-28 07:06 `Merge agent/zonek: zonek: hero k counts move time per kill (TASK-1135)` (zonek)
+- 93f8fe336 11-28 07:05 `Merge branch 'main' into zonek` (-)
 - e38c47593 11-28 06:56 `Merge agent/fix15: fix15: save repair not under a live game, hole hold bound, no-portal evidence, parked boss dungeon (TASK-1140)` (fix15)
 - 703569326 11-28 06:55 `Merge branch 'main' into fix15` (-)
 - ba5ccdbde 11-28 06:48 `Merge agent/morning: morning briefing 2026-11-28 (docs)` (morning)
 - f84dc9cc4 11-28 06:47 `Merge branch 'main' into morning` (-)
 - b41ae5eb9 11-28 06:44 `Merge agent/nightlog: nightlog tick (docs)` (nightlog)
 - 8da0064ff 11-28 06:43 `Merge branch 'main' into nightlog` (-)
-- ab0b8fd6f 11-28 06:42 `Merge agent/ledenable: ledger: boardSM, refusalPark, resumeAfterDeaths enabled (clean windows)` (ledenable)
-- 021487992 11-28 06:18 `Merge agent/rv6: review 15: round-4 deploy readiness (docs)` (rv6)
-- 72ebe1f87 11-28 06:17 `Merge branch 'main' into rv6` (-)
-- d33d5bed4 11-28 06:08 `Merge agent/road5: road5: literal-count ratchet, gatemark, questspec pending coverage (TASK-1133)` (road5)
 <!-- statusgen:end -->
