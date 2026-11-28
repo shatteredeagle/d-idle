@@ -1,10 +1,11 @@
 ---
 id: TASK-1156
 title: 'legitfacts: verify quest-reward and gold constants for the legit engine'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-28T18:37:00Z'
+updated_date: '2026-11-28T19:08:00Z'
 labels:
   - bot
   - research

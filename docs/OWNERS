@@ -174,7 +174,6 @@ data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
 data/heroes/  live-agent  legitcli
 data/input/caps/  live-agent  inputl3
 data/input/caps_test.go  live-agent  inputl3
-data/legit/  live-agent  legitfacts
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 deploy/d2d-container/compose.friends.yml  credit-runner  ghcrpublish
@@ -227,11 +226,9 @@ docs/inventory-actions.md  credit-runner  campaign1
 docs/knobs.md  credit-runner  cainfix3
 docs/knobs.md  credit-runner  dlv-upkeep-state
 docs/knobs.md  live-agent  arbmig
-docs/legit.md  live-agent  legitfacts
 docs/live1.md  live-agent  live1
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/ops/docker-volumes.md  credit-runner  fix4
-docs/plan/data/quest-points.json  live-agent  legitfacts
 docs/probes/autoalloc-lab-2026-11-28.md  credit-runner  autoallocfix
 docs/probes/cellar3-gate-capture.md  live-agent  cellar3gate
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
@@ -413,7 +410,6 @@ internal/plandata/act2plan.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_leveling_normal30.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_summoner_endgame90.json  live-agent  epic-class-necromancer
 internal/plandata/levelplan-normal.json  live-agent  epic-class-necromancer
-internal/plandata/quest-points.json  live-agent  legitfacts
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/objective.go  credit-runner  fix14
 internal/questboard  live-agent  bsmdef

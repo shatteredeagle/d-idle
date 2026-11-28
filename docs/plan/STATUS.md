@@ -72,7 +72,6 @@
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json`<br>`docs/probes/autoalloc-lab-2026-11-28.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | d2tools | proposed | - | `docs/research/d2-tooling-landscape-2026-11-28.md` | - |
-| legitfacts | in-progress | - | `data/legit/`<br>`docs/legit.md`<br>`docs/plan/data/quest-points.json`<br>`internal/plandata/quest-points.json` | - |
 | legitcore | in-progress | - | `internal/legit/` | - |
 | legitcli | in-progress | - | `tools/hero-kit/`<br>`data/heroes/`<br>`cmd/d2bot/savesafewire.go`<br>`cmd/d2bot/savelegit_test.go` | - |
 | decisions | proposed | - | `docs/decisions.md`<br>`docs/process/test-heroes.md`<br>`docs/probes/test-characters.md` | - |
