@@ -76,10 +76,11 @@ const (
 )
 
 // KindOf classifies a skill from its own skills.txt flags: `aura` first (V: Resist Fire has both a passivestate and
-// aura=1, and it is an aura), then `passive`, everything else is active. No per-skill names.
+// aura=1, and it is an aura; a row with `passive` AND `aura`, the weapon masteries, is a passive), then `passive`,
+// everything else is active. No per-skill names.
 func KindOf(s *data.Skill) string {
 	switch {
-	case s.Aura:
+	case s.ToggledAura():
 		return KindAura
 	case s.Passive:
 		return KindPassive
