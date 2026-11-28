@@ -1,0 +1,40 @@
+---
+id: TASK-1142
+title: 'clsfix: aura-off watches only toggled auras; thrown path rebuys a gone stack; amazon.level-1-30 runs with the bot gear policy'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-28T11:59:00Z'
+labels:
+  - bot
+  - bug
+dependencies: []
+priority: medium
+ordinal: 540000
+card: "clsfix"
+lane: next
+owns:
+  - "internal/bot/"
+  - "internal/town/"
+  - "internal/data/"
+  - "internal/skilltree/"
+  - "tools/provingground/scenarios/amazon-assassin.json"
+exclusive: []
+contracts: []
+result: "NOT verified live (offline tests only). TASK-1139: Sword, Axe and Mace Mastery carry aura=1 passive=1 in skills.txt (V extracted table), auraFacts now needs a toggled aura. TASK-1137 cause V from the lab log: gear.decisions=player drops the bow purchase and the start Javelin left slot 4 in the field; the thrown path now rebuys and wears a gone stack (bot gear policy only; build-specific part is the table ammo key), and amazon.level-1-30 sets resource.gearDecisions 1. Druid clvl 14: not fixed; lead: 6096 to 11188 action cancelled re-plan (character level changed) lines per class run."
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 aura-off: only a toggled aura (aura and not passive) is watched; test with a mastery-holding Barbarian and a Paladin
+- [x] #2 thrown path: an empty weapon hand buys and wears the start stack under the bot gear policy; bow path and classes without an ammo path unchanged
+- [ ] #3 lab: amazon.level-1-30 kills by a class skill and barbarian.level-1-30 logs 0 aura-off lines
+<!-- AC:END -->
