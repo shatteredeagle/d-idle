@@ -127,6 +127,35 @@ func (r *Runner) earlyRouteCheck(s *d2.Snapshot, a int) (why string, kitOnly boo
 	return "", false
 }
 
+// objectiveKitTrip is the way out of the hold above (review 15 H3): a hero on a road, short of the road's potions and
+// with no portal, is refused at the boss or chest level and nothing else moved it, so it could stand in the approach
+// level for ever. The refusal now makes a town trip due; with no scroll the trip is the walk home (Town.ToTown).
+// U live: the walk home from a deep dungeon level is not shown; a failed walk is paced by the trip cooldown.
+func (r *Runner) objectiveKitTrip(s *d2.Snapshot) (why string, ok bool) {
+	if s == nil || s.Player == nil || s.Player.InTown() || quest.ObjectiveAreas()[s.Player.Area] {
+		return "", false // inside the objective level the trip rules decide alone
+	}
+	in := r.resInput(s)
+	if in.HasTP {
+		return "", false // with a portal the refusal is kit-only and the task layer inserts the trip
+	}
+	rs, _ := loadEarlyRoutes()
+	for _, rt := range rs {
+		if !onRoad(rt, s.Player.Area) || healingOf(in) >= rt.Kit.Healing {
+			continue
+		}
+		for _, a := range rt.Areas {
+			if a == s.Player.Area || !quest.ObjectiveAreas()[a] {
+				continue
+			}
+			if w, kit := r.earlyRouteCheck(s, a); w != "" && !kit {
+				return "objective level refused with no portal (" + w + "): walking home to restock", true
+			}
+		}
+	}
+	return "", false
+}
+
 func onRoad(rt earlyRoute, area int) bool {
 	for _, a := range rt.Areas {
 		if a == area {
