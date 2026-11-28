@@ -99,11 +99,7 @@
      "hp2",
      "hp2",
      "mp2"
-    ],
-    "warp": {
-     "x": 38,
-     "y": 64
-    }
+    ]
    },
    "trigger": {
     "goals": "farm:Outer Cloister",
@@ -128,8 +124,8 @@
    "needs": [
     "lab-verbs-attach"
    ],
-   "provenance": "SETUP: level 26, gold 3000, potions, field start in the Barracks (area 28) by debug goto 28, then debug warp 38 64 (subtiles 190,320, the walked-in arrival point of the live capture 2026-11-23: 25 subtiles above the south strip). CHEATED position. Mechanics only.",
-   "notes": "The return leg of the stage 1 failure (run 20261123-023115-028d: from the Barracks `nav no usable gate from 28 to 27`, `border not readable from here, walking to its strip`). Goal: leave the Barracks for the Outer Cloister. The forward leg is the toolstrade work (act1.tools.*). The plain goto start (65,212) stood far from the arrival strip and the planner found no plan (run 20261123-033306); the warp is the second start for the same level (Scenario.Warp). U: the warp cell lands on the walked-in point, the cell size of 5 subtiles is S (the scenario schema comment); the first lab run decides. Pass: 'Entered Outer Cloister' and no 'unwanted exit' refusal line in the bot log (count it next to the verdict as in nav.bloodmoor-coldplains).",
+   "provenance": "SETUP: level 26, gold 3000, potions, field start in the Barracks (area 28) by debug goto 28 (no warp since 2026-11-28, see the notes). CHEATED position. Mechanics only.",
+   "notes": "The return leg of the stage 1 failure (run 20261123-023115-028d: from the Barracks `nav no usable gate from 28 to 27`, `border not readable from here, walking to its strip`). Goal: leave the Barracks for the Outer Cloister. The forward leg is the toolstrade work (act1.tools.*). The plain goto start (65,212) stood far from the arrival strip and the planner found no plan (run 20261123-033306); the warp 38 64 that replaced it was removed on 2026-11-28 (card navdodge): the lab Barracks of seeds 11 and 3 is 30 or 35 tiles wide (V: 63000 and 73500 known cells, the south probe at tile y 84.1), so tile x 38 lies outside the grid, the hero never took a step there and the portal click was dropped (lab-night-results-2026-11-28c). The goto start is the product case: no strip cell can be planned to, ExitTo now opens the door toward the unproven strip (S that doors are the cause; the `nav no usable gate` line now carries pos, reach, closedDoors and the strip scan, which decides it). Pass: 'Entered Outer Cloister' and no 'unwanted exit' refusal line in the bot log (count it next to the verdict as in nav.bloodmoor-coldplains).",
    "assert": [
     {
      "kind": "log_line",

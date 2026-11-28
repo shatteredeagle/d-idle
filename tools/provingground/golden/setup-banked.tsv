@@ -216,8 +216,8 @@ merc.hire-act1	Paladin	10	45	9	-	-	0	9b8ec615dba1
 merc.hire-act1	Sorceress	10	45	9	-	-	0	9a0c8f59667c
 merc.kashya-handin	Paladin	17	80	16	-	-	0	88e0e4b316e4
 merc.kashya-handin	Sorceress	17	80	16	-	-	0	318da2cd89f1
-nav.barracks-return	Necromancer	26	125	25	-	-	0	8669f12f6752
-nav.barracks-return	Paladin	26	125	25	-	-	0	660cda302cb6
+nav.barracks-return	Necromancer	26	125	25	-	-	0	5d8630d97964
+nav.barracks-return	Paladin	26	125	25	-	-	0	da25f1bfcc59
 nav.bloodmoor-coldplains	Necromancer	8	35	7	-	-	0	adb5ef51d334
 nav.bloodmoor-coldplains	Paladin	8	35	7	-	-	0	80d550282b4e
 nav.catacombs-hop-33-34	Necromancer	30	145	29	-	-	0	a26b2528af38
