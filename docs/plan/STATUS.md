@@ -218,6 +218,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 3cec527c3 11-28 17:11 `Merge agent/ledenable3: darklaunch: agency.autoAlloc, bot.diffReadyV2, combat.deliveryUpkeep, items.advisor enabled` (ledenable3)
 - 76a4b743d 11-28 16:14 `Merge agent/herorebuild: Merge branch 'main' into herorebuild` (herorebuild)
 - 96c103110 11-28 16:13 `Merge branch 'main' into herorebuild` (-)
 - 792543e63 11-28 16:10 `Merge agent/legit2: legit2: CHEATED constrained tag in herokit, task cards (TASK-1160..1162)` (legit2)
@@ -227,5 +228,4 @@
 - 0002fdb9d 11-28 13:41 `Merge agent/shimdeploy: shimdeploy: how the boot-shim fix reaches containers (docs)` (shimdeploy)
 - dc7a09737 11-28 13:40 `Merge branch 'main' into shimdeploy` (-)
 - c1771d96b 11-28 13:40 `Merge agent/specfix: specfix: owner answers folded into legit-hero and test-hero specs (docs)` (specfix)
-- cb86cb326 11-28 11:55 `Merge agent/d2tools: d2tools: D2 tooling landscape (docs)` (d2tools)
 <!-- statusgen:end -->
