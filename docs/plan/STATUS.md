@@ -75,6 +75,9 @@
 | legitcore | in-progress | - | `internal/legit/` | - |
 | legitcli | in-progress | - | `tools/hero-kit/`<br>`data/heroes/`<br>`cmd/d2bot/savesafewire.go`<br>`cmd/d2bot/savelegit_test.go` | - |
 | decisions | proposed | - | `docs/decisions.md`<br>`docs/process/test-heroes.md`<br>`docs/probes/test-characters.md` | - |
+| legitusage | proposed | - | `cmd/d2bot/opscmd.go`<br>`cmd/d2bot/opscmd_test.go` | - |
+| legitplan | proposed | - | `tools/hero-kit/`<br>`docs/process/test-heroes.md` | - |
+| legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -215,6 +218,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 792543e63 11-28 16:10 `Merge agent/legit2: legit2: CHEATED constrained tag in herokit, task cards (TASK-1160..1162)` (legit2)
 - 6bcdce7ae 11-28 13:54 `Merge agent/legit1: legit1: internal/legit Budget/Validate, facts, hero-kit quest points, ops save check --legit (TASK-1156/1157/1158)` (legit1)
 - 04e02b997 11-28 13:44 `Merge agent/decisions: decisions: fast lane, test heroes, hero generator scope, sandboxes (TASK-1159, owner approved)` (decisions)
 - 4ff738c39 11-28 13:43 `Merge branch 'main' into decisions` (-)
@@ -224,5 +228,4 @@
 - cb86cb326 11-28 11:55 `Merge agent/d2tools: d2tools: D2 tooling landscape (docs)` (d2tools)
 - 38511784f 11-28 11:54 `Merge branch 'main' into d2tools` (-)
 - f04942deb 11-28 11:53 `Merge agent/herogen: herogen: legit hero generator plan and spec (docs)` (herogen)
-- eabe6d29e 11-28 11:52 `Merge branch 'main' into herogen` (-)
 <!-- statusgen:end -->
