@@ -392,3 +392,32 @@ func TestInvariantNoCombatProfile(t *testing.T) {
 		t.Fatalf("pending %v", m.pending)
 	}
 }
+
+// TASK-1139: skills.txt marks Sword, Axe and Mace Mastery `aura` AND `passive`, so a Barbarian who learned one was
+// watched for an active aura he can never have (314 aura-off lines in one lab levelling run). Only a toggled aura counts;
+// the rows mirror the extracted table, the rule reads flags, never a class.
+func TestAuraWatchOnlyToggledAuras(t *testing.T) {
+	tbl := map[int]*data.Skill{
+		1: {ID: 1, Key: "weapon mastery", Class: "bar", Aura: true, Passive: true},
+		2: {ID: 2, Key: "plain attack", Class: "bar"},
+		3: {ID: 3, Key: "warcry", Class: "bar"},
+		4: {ID: 4, Key: "toggled aura", Class: "pal", Aura: true},
+		5: {ID: 5, Key: "plain passive", Class: "ama", Passive: true},
+	}
+	byID := func(id int) *data.Skill { return tbl[id] }
+	for _, c := range []struct {
+		name   string
+		skills []d2.Skill
+		want   bool
+	}{
+		{"barbarian with a mastery, an attack and a warcry", []d2.Skill{{ID: 1, Level: 3}, {ID: 2, Level: 1}, {ID: 3, Level: 1}}, false},
+		{"paladin with an aura", []d2.Skill{{ID: 4, Level: 1}}, true},
+		{"paladin whose aura has no point yet", []d2.Skill{{ID: 4, Level: 0}}, false},
+		{"amazon with a passive", []d2.Skill{{ID: 5, Level: 2}}, false},
+		{"skill missing from the table", []d2.Skill{{ID: 99, Level: 1}}, false},
+	} {
+		if got := learnedToggledAura(c.skills, byID); got != c.want {
+			t.Errorf("%s: watch=%v, want %v", c.name, got, c.want)
+		}
+	}
+}
