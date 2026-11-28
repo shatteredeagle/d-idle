@@ -78,6 +78,7 @@
 | legitusage | proposed | - | `cmd/d2bot/opscmd.go`<br>`cmd/d2bot/opscmd_test.go` | - |
 | legitplan | proposed | - | `tools/hero-kit/`<br>`docs/process/test-heroes.md` | - |
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
+| adfix | proposed | - | `cmd/didleboot/` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -218,6 +219,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- af56bdb76 11-28 17:29 `Merge agent/adfix: didleboot: check-now reads the two-column boot.pid (pid starttime)` (adfix)
 - 1e4cb082d 11-28 17:25 `Merge agent/imgroll: Merge branch 'main' into imgroll` (imgroll)
 - 94ead2d52 11-28 17:24 `Merge branch 'main' into imgroll` (-)
 - 3cec527c3 11-28 17:11 `Merge agent/ledenable3: darklaunch: agency.autoAlloc, bot.diffReadyV2, combat.deliveryUpkeep, items.advisor enabled` (ledenable3)
@@ -227,5 +229,4 @@
 - 6bcdce7ae 11-28 13:54 `Merge agent/legit1: legit1: internal/legit Budget/Validate, facts, hero-kit quest points, ops save check --legit (TASK-1156/1157/1158)` (legit1)
 - 04e02b997 11-28 13:44 `Merge agent/decisions: decisions: fast lane, test heroes, hero generator scope, sandboxes (TASK-1159, owner approved)` (decisions)
 - 4ff738c39 11-28 13:43 `Merge branch 'main' into decisions` (-)
-- 0002fdb9d 11-28 13:41 `Merge agent/shimdeploy: shimdeploy: how the boot-shim fix reaches containers (docs)` (shimdeploy)
 <!-- statusgen:end -->

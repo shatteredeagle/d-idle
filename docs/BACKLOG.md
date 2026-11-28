@@ -1703,6 +1703,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - herorebuild: herokit.py rebuild prints the ordered rebuild steps and checks every input of a hero spec (TASK-1163, merged 2026-11-28, acceptance 3 of 3): herokit.py rebuild KIT: read-only dry run that checks every spec input (plan table, registry, provenance log, ops new.sh, scenario, recipe) and prints the ordered steps with the legit audit and provenance row ... <!--sg:agent/herorebuild-->
 - agent/ledenable3: darklaunch: agency.autoAlloc, bot.diffReadyV2, combat.deliveryUpkeep, items.advisor enabled (merged 2026-11-28) <!--sg:agent/ledenable3-->
 - agent/imgroll: Merge branch 'main' into imgroll (merged 2026-11-28) <!--sg:agent/imgroll-->
+- adfix: signalShim reads boot.pid with a start-time column (TASK-1164, merged 2026-11-28, acceptance 1 of 1) <!--sg:agent/adfix-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
