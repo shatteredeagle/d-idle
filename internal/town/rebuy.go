@@ -186,7 +186,8 @@ func (t *Town) Rebuy(ctx context.Context, budget int) (RebuyReport, error) {
 	// Weapon and body armor come before any potion: a character without them dies in the first fight, and the cheapest
 	// of each costs a fraction of one potion round (DEATHSPIRAL, V: Soaky died four times with neither). Potions follow,
 	// then the lesser slots.
-	if todo := missing(s, 1); len(todo) > 0 && t.botGear() {
+	// Under the player gear policy only an empty weapon hand is bought (owner decision 2026-11-28: the first class weapon).
+	if todo := t.botOrWeapon(missing(s, 1)); len(todo) > 0 {
 		t.rebuyGear(ctx, a, todo, startGold-budget, &out)
 		if s, err = t.current(); err != nil {
 			return out, err
@@ -217,6 +218,14 @@ func (t *Town) Rebuy(ctx context.Context, budget int) (RebuyReport, error) {
 		}
 	}
 	return out, t.h.CloseAll(ctx)
+}
+
+// botOrWeapon is todo when the bot decides gear, else only its weapon-hand entry.
+func (t *Town) botOrWeapon(todo []gearSlot) []gearSlot {
+	if t.botGear() {
+		return todo
+	}
+	return slices.DeleteFunc(slices.Clone(todo), func(g gearSlot) bool { return g.slot != "rArm" })
 }
 
 // rebuyGear buys and equips; floor is the gold that must remain (startGold - budget).

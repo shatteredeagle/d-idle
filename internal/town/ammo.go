@@ -101,11 +101,36 @@ func AmmoPlan(class, path string, e gear.Equipped, pack map[string]bool) []gear.
 	return out
 }
 
+// startItem is the class's charstats start item in a body location ("rarm", "larm"), "" when it has none.
+func startItem(class, loc string) string {
+	for _, it := range gear.StartItems(class) {
+		if it.Loc == loc {
+			return it.Code
+		}
+	}
+	return ""
+}
+
+// starterWeapon says whether the bot may still choose the weapon hand under the player gear policy (owner decision
+// 2026-11-28): the hand is empty, or the table's path wants a launcher and the hand still holds the class's start weapon.
+// Everything the player has chosen since stays the player's.
+func (t *Town) starterWeapon(class string, e gear.Equipped) bool {
+	if e.Weapon == "" {
+		return true
+	}
+	return t.ammoPath == "bow" && !e.Launcher() && e.Weapon == startItem(class, "rarm")
+}
+
+// starterOffhand is the same for the left hand: free, or still the class's start item, so the first quiver may go there.
+func (t *Town) starterOffhand(class string, e gear.Equipped) bool {
+	return e.Offhand == "" || e.Offhand == startItem(class, "larm")
+}
+
 // ammoPlan is AmmoPlan under the gear policy. When the player owns equipment the plan restocks ammo for the launcher or
-// thrown stack that is already worn and never buys a bow or a quiver for an empty slot.
+// thrown stack that is already worn and buys the first weapon only for an empty or starter weapon hand (starterWeapon).
 func (t *Town) ammoPlan(class string, e gear.Equipped, pack map[string]bool) []gear.Purchase {
 	plan := AmmoPlan(class, t.ammoPath, e, pack)
-	if t.botGear() {
+	if t.botGear() || t.starterWeapon(class, e) {
 		return plan
 	}
 	var out []gear.Purchase
@@ -148,11 +173,15 @@ type equipJob struct {
 // into an empty right hand (thrown path only) and a matching quiver into the left hand when the launcher has none.
 func (t *Town) equipTodo(class string, e gear.Equipped, pack map[string]d2.Unit) []equipJob {
 	var jobs []equipJob
-	if gear.ClassCode(class) != "ama" || !t.botGear() {
+	if gear.ClassCode(class) != "ama" {
+		return nil
+	}
+	bot, starter := t.botGear(), t.starterWeapon(class, e)
+	if !bot && !starter && !(e.Launcher() && t.starterOffhand(class, e)) {
 		return nil
 	}
 	launcher := e.Weapon
-	if t.ammoPath == "bow" && !e.Launcher() && !t.isPinned(d2.BodyRHand) {
+	if (bot || starter) && t.ammoPath == "bow" && !e.Launcher() && !t.isPinned(d2.BodyRHand) {
 		for code, u := range pack {
 			if (gear.Equipped{Weapon: code}).Launcher() {
 				jobs = append(jobs, equipJob{u, "rArm", d2.BodyRHand})
@@ -161,7 +190,7 @@ func (t *Town) equipTodo(class string, e gear.Equipped, pack map[string]d2.Unit)
 			}
 		}
 	}
-	if t.ammoPath == "javelin" && e.Weapon == "" && !t.isPinned(d2.BodyRHand) {
+	if (bot || starter) && t.ammoPath == "javelin" && e.Weapon == "" && !t.isPinned(d2.BodyRHand) {
 		for code, u := range pack {
 			if (gear.Equipped{Weapon: code}).Thrower() {
 				jobs = append(jobs, equipJob{u, "rArm", d2.BodyRHand})
@@ -172,7 +201,7 @@ func (t *Town) equipTodo(class string, e gear.Equipped, pack map[string]d2.Unit)
 	if (gear.Equipped{Weapon: launcher}).Launcher() {
 		if b, code, ok := gear.AmmoFor(launcher); ok {
 			quiverWorn := e.Offhand != "" && gear.IsA(gear.TypeOf(e.Offhand), b.Type)
-			if u, have := pack[code]; have && !quiverWorn && !t.isPinned(d2.BodyLHand) {
+			if u, have := pack[code]; have && !quiverWorn && !t.isPinned(d2.BodyLHand) && (bot || t.starterOffhand(class, e)) {
 				jobs = append(jobs, equipJob{u, "lArm", d2.BodyLHand})
 			}
 		}
@@ -375,11 +404,11 @@ const bowTripGold = 150
 
 // wantsBow says whether the character is a bow-path Amazon with no launcher worn or in the pack and the gold to buy one.
 func (t *Town) wantsBow(s *d2.Snapshot) bool {
-	if !t.botGear() || t.ammoPath != "bow" || s.Player.Class != d2.Amazon || s.Player.Gold < bowTripGold {
+	if t.ammoPath != "bow" || s.Player.Class != d2.Amazon || s.Player.Gold < bowTripGold {
 		return false
 	}
 	e, ok := t.gearOf(s)
-	if !ok || e.Launcher() {
+	if !ok || e.Launcher() || !(t.botGear() || t.starterWeapon(s.Player.Class.String(), e)) {
 		return false
 	}
 	for code := range t.packCodes(s) {
