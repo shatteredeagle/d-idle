@@ -80,7 +80,6 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultSellInstant": 1,
           "loot.vaultEquip": 1

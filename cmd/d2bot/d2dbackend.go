@@ -428,7 +428,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	if o.data != "" {
 		o.ladder.vaultRoot = filepath.Join(o.data, "vaults") // the recorder's root (wireVault): the Vault page reads the same stores
 		// The account's ETHER wallet gives these stores their capacity (owned tiers); the ladder wiring adds the hero and the routes.
-		etherFor(o.ladder.currencyDir, o.ladder.vaultRoot, vaultKnobOn(o.ladder.knobValue), nil)
+		etherFor(o.ladder.currencyDir, o.ladder.vaultRoot, vaultOn, nil)
 	}
 	o.ladder.repair, o.ladder.farm = ref.rep, ref.gf
 	o.ladder.quests = ref.qd

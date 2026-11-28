@@ -2,7 +2,7 @@
 """Live click-vs-verb comparison of the item actions (docs/design/item-verbs.md 9a, docs/probes/itemverbs-live-*.md).
 
 THROWAWAY ONLY: runs on the worker host with its own temp data dir, ports and a fresh character; it never touches the
-sandbox container or its volume. For each mode (click = knob invdesk.verbs 0, verb = 1) and class it
+sandbox container or its volume. For each mode (click = knob ui.managementFast 0, verb = 1) and class it
   A. creates the hero in a harness d2d (lab verbs), sets the scenario up with declared SETUP cheats (`debug give`,
      `debug stat`), saves and quits;
   B. starts the real d2bot on that hero with an idle goal, runs the player actions through the watch API
@@ -92,7 +92,7 @@ def api(method, path, body=None):
 def start_bot(work, name, verbs):
     env = dict(os.environ, D2BOT_INSTANCE="iv", D2D_RUN="on", D2D_BIN=args.d2d, D2D_DATA=args.game)
     cfg = os.path.join(work, "config.json")
-    json.dump({"tuning": {"invdesk.verbs": 1 if verbs else 0, "town.sellJunk": 0, "town.stashGoldBase": 1000000, "town.stashGoldPerLvl": 0}}, open(cfg, "w"))
+    json.dump({"tuning": {"ui.managementFast": 1 if verbs else 0, "town.sellJunk": 0, "town.stashGoldBase": 1000000, "town.stashGoldPerLvl": 0}}, open(cfg, "w"))
     cmd = [args.bot, "--backend", "d2d", "--managed", "--d2d-class", "-1", "--char", name, "--seed", args.seed, "--toggle", "autoloot=off,autoparty=off",
            "--d2d-args", "--item-verbs", "--d2d-linkwait", "60s", "--gamedir", args.game, "--d2d-data", args.game, "--data", work,
            "--d2d-sock", work + "/d2d.sock", "--addr", f"127.0.0.1:{args.port}", "--token", "api" + TOKEN, "--config", cfg, "--run-for", "1500s", "--stop-game",

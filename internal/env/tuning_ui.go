@@ -3,7 +3,7 @@ package env
 // UITuning holds the viewer's management switches (docs/process/management-fast-path.md).
 type UITuning struct {
 	// ManagementFast: 1 lets the player's management actions (equip, unequip, drop, identify, stash, gold) run at once
-	// through the item verbs and opens the Recall now command. It stands for invdesk.verbs, invdesk.instant and
+	// through the item verbs and opens the Recall now command. It stands for the item verbs, the instant lane and
 	// input.planner together for the desk's lane and executors. Default 0.
 	ManagementFast int
 }

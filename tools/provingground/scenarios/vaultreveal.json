@@ -65,7 +65,6 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultRevealGold": 1
         },
@@ -195,7 +194,6 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultRevealGold": 1
         },
@@ -344,7 +342,6 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultRevealGold": 1
         },

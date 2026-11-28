@@ -132,7 +132,7 @@ func (t *Town) planLineTail(s *d2.Snapshot, pl supply.Plan) string {
 	if lay, err := t.layout(s); err == nil {
 		sellN = len(t.sellable(s, lay))
 	}
-	return planTail(pl, sellN, t.e.Tune.Loot.Vault != 0 && t.e.Tune.Loot.VaultSellPrompt != 0)
+	return planTail(pl, sellN, t.e.Tune.Loot.VaultSellPrompt != 0)
 }
 
 func planTail(pl supply.Plan, sellN int, vaultPrompt bool) string {

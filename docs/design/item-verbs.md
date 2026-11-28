@@ -1,5 +1,7 @@
 # Item verbs: inventory, stash and equipment actions through d2d's own item handlers (TASK-367)
 
+> status: the knobs `invdesk.verbs` and `invdesk.instant` were retired 2026-11-28 (card ledexec); read them as `ui.managementFast` (one switch for the verbs, the instant lane and input.planner).
+
 > status: DESIGN plus the built verbs (equip, unequip, move, identify, drop, gold, `caps`), 2026-11-12; stage 2 and the bot wiring built in TASK-371 (user go 2026-11-12), knob still off. User decision 2026-11-12 (popup): go for item verbs. Nothing here ran against a live game; the fork slice is tested headless. Tags: V = verified (how is said), S = secondary (read in code or docs), U = unverified. Author: agent itemverbs (Claude).
 
 ## 1. Idea in four lines

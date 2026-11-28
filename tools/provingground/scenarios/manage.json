@@ -226,7 +226,6 @@
         "goals": "campaign",
         "knobs": {
           "ui.managementFast": 1,
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1
         },
