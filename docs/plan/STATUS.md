@@ -70,7 +70,6 @@
 | replan | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/observe.go`<br>`internal/bot/replan_level_test.go` | - |
 | ownerdec | proposed | - | `internal/bot/`<br>`internal/town/`<br>`cmd/d2bot/`<br>`internal/questspec/`<br>`data/questspec/`<br>`data/darklaunch/bot.tickLogSec.json`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/`<br>`docs/gear-policy.md`<br>`docs/questboard.md` | - |
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json`<br>`docs/probes/autoalloc-lab-2026-11-28.md` | - |
-| qbackup | proposed | - | `internal/savesafe/savesafe_test.go` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
