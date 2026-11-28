@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- pal19: clone sandbox alias, provenance row, steps (docs, tools/flip) <!--sg:agent/pal19-->
 - herotpl: test-hero spec, templates, hero-kit tool (TASK-1150) <!--sg:agent/herotpl-->
 - qbackup: Questy-listing savesafe test, card TASK-1149 <!--sg:agent/qbackup-->
 - hero kit plan 2026-11-28 (docs) <!--sg:agent/herokit-->

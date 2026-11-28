@@ -212,6 +212,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 96a2b6863 11-28 11:37 `Merge agent/pal19: pal19: clone sandbox alias, provenance row, steps (docs, tools/flip)` (pal19)
+- 35235b9d2 11-28 11:36 `Merge branch 'main' into pal19` (-)
 - 801c222a0 11-28 11:35 `Merge agent/herotpl: herotpl: test-hero spec, templates, hero-kit tool (TASK-1150)` (herotpl)
 - 80d6387c5 11-28 11:34 `Merge branch 'main' into herotpl` (-)
 - 0904eebe4 11-28 11:21 `Merge agent/qbackup: qbackup: Questy-listing savesafe test, card TASK-1149` (qbackup)
@@ -220,6 +222,4 @@
 - f03f60dce 11-28 09:45 `Merge agent/autoalloc2: autoalloc2: autoalloc scenarios fixed, five green (TASK-1147)` (autoalloc2)
 - 6bffd8966 11-28 09:45 `Merge agent/ownerdec: ownerdec: quest reward claim:player, starter weapon bot-managed, tick criteria (TASK-1144)` (ownerdec)
 - 93e1de6cc 11-28 09:44 `Merge branch 'main' into autoalloc2` (-)
-- eaa27f5a3 11-28 09:44 `Merge branch 'main' into ownerdec` (-)
-- e9702bd81 11-28 09:31 `Merge agent/mergefix: mergefix: preflight-local.sh for agents (TASK-1148)` (mergefix)
 <!-- statusgen:end -->
