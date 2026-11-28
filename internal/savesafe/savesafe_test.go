@@ -328,3 +328,27 @@ func TestCheckReadOnly(t *testing.T) {
 		t.Fatal("bad name accepted")
 	}
 }
+
+// TestSaveQuestyListing mimics the quest sandbox save folder: a valid fresh hero beside a .bak, a zero-byte
+// .zero-<date> leftover and the key/automap side files. The first backup must be written with no prior backup.
+func TestSaveQuestyListing(t *testing.T) {
+	save, state := t.TempDir(), t.TempDir()
+	live := fixture("Questy", 3, 5)
+	write(t, filepath.Join(save, "Questy.d2s"), live)
+	write(t, filepath.Join(save, "Questy.d2s.bak"), make([]byte, 1020))
+	write(t, filepath.Join(save, "Questy.d2s.zero-20261128"), nil)
+	write(t, filepath.Join(save, "Questy.key"), []byte("key"))
+	write(t, filepath.Join(save, "Questy.ma0"), []byte("map0"))
+	write(t, filepath.Join(save, "Questy.ma1"), []byte("map1"))
+	write(t, filepath.Join(save, "Questy.map"), []byte("map"))
+	r, err := Save(save, state, "Questy", plenty, time.Unix(1_800_000_000, 0))
+	if err != nil || r.Unchanged {
+		t.Fatalf("first backup: %+v %v", r, err)
+	}
+	if got, _ := os.ReadFile(r.Path); !bytes.Equal(got, live) {
+		t.Fatal("backup differs from the live file")
+	}
+	if bs, err := List(state, "Questy"); err != nil || len(bs) != 1 {
+		t.Fatalf("list: %v %v", bs, err)
+	}
+}

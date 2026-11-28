@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "kit": "k1-doofer-clone",
+ "title": "K1 Doofer clone: the canary's played clvl 19 Paladin, Act 1, cloned into its own sandbox",
+ "status": "ready",
+ "provenance": "played-clone",
+ "card": "pal19",
+ "why": "Rows that need a mid-Act-1 played hero on a sandbox that is not the canary (docs/probes/hero-kit-plan-2026-11-28.md section 5.1): close bot.checkpointEnable and bot.portalGuard, unblock ui.managementFast and the arbiter 24 h windows without touching the canary.",
+ "serves": [
+  {"row": "bot.checkpointEnable", "effect": "close", "criteria": "mechanics", "combat": false},
+  {"row": "bot.portalGuard", "effect": "close", "criteria": "mechanics", "combat": true},
+  {"row": "ui.managementFast", "effect": "unblock", "criteria": "mechanics", "combat": false},
+  {"row": "bot.arbiterShadow", "effect": "unblock", "criteria": "behaviour", "combat": true}
+ ],
+ "hero": {"name": "Doofer", "class": "paladin", "difficulty": "normal", "act": 1, "clvl": 19, "location": "Act 1 town, Tools of the Trade in progress, Andariel available (S: clone-sandbox-2026-11-28.md)"},
+ "build_spec": {
+  "plan": "paladin-normal30-v2",
+  "skill_order": "plan table rows (internal/plandata/build-paladin-normal30-v2.json), auto-allocated by the bot",
+  "stat_order": "plan table rows, auto-allocated by the bot",
+  "gear_tier": "Normal Act 1 by play: shop and drop gear, no runewords (docs/sme/builds-gear.md section 7, Normal Act 1 row)",
+  "merc": "Act 1 Rogue, alive, level 18 at the source (S: hero-kit plan section 2)",
+  "aura": "per plan table (Might early, then the table's aura); read at build time",
+  "spec_snapshot": null,
+  "spec_snapshot_note": "not captured yet: capture stats and skill levels at the next build (section 5 step 6 of docs/process/test-heroes.md); until then combat evidence is 'unknown-spec'",
+  "gear_snapshot": {"pending": "capture the worn, pack, belt and stash item list from the clone's GET /api/inventory at the next build; the save hash below already pins the exact state"}
+ },
+ "source": {
+  "container": "d2play-20261108",
+  "char": "Doofer",
+  "backup": "newest-valid",
+  "state_files": [
+   "instances/main/goals.json",
+   "instances/main/state/quests/Doofer.quests.json",
+   "instances/main/state/quests/Doofer.quests.audit.jsonl",
+   "instances/main/state/quests/Doofer.points.json",
+   "instances/main/state/quests/Doofer.points.audit.jsonl",
+   "instances/main/state/ladder/onboarding.json",
+   "instances/main/state/ladder/unlocks-human.json",
+   "instances/main/state/ladder/questhints-human.json"
+  ],
+  "not_copied": ["vaults", "instances/main/state/currency", "logs", "incidents", "ledger.json", "deaths.json"],
+  "not_copied_why": "the clone keeps its own death and survival record and an empty vault and wallet (no doubled currency); pal19 copied ledger.json and the deaths files, this template does not (decision in docs/process/test-heroes.md section 4)"
+ },
+ "writes": [],
+ "sandbox": {"short": "dooferb", "image": "d2dbot:devp30", "cpus": 2, "mem": "3g", "tuning_from": "d2play-20261108", "drop": ["town.plan=3"]},
+ "instances": [
+  {"container": "d2play-20261128-pal19", "alias": "pal19", "built": "2026-11-28", "backup": 1795880860, "release": "dbebd7d1f", "save_sha256": null, "note": "built by hand by card pal19 before this tool (docs/probes/clone-sandbox-2026-11-28.md); it also copied ledger.json and the deaths files"}
+ ],
+ "expires": "2026-12-12",
+ "cost": {"cores": 0.4, "mem_gib": 1.3, "disk_gb": 0.25}
+}

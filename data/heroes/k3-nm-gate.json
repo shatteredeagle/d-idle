@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "kit": "k3-nm-gate",
+ "title": "K3 NM-gate (stub): Paladin clvl 40 at the Throne, Normal done but for Baal; the kill itself played",
+ "status": "blocked",
+ "blocked_on": [
+  "fork answer: does d2d play Act 5 through the Worldstone (U)",
+  "fork answer: does d2d support a second difficulty (U)",
+  "the owner-go verb of bot.diffReadyV2"
+ ],
+ "provenance": "created",
+ "card": "herotpl",
+ "why": "bot.diffReadyV2 mechanics half only. Never set the Baal quest word by a write: reading back a written word is circular (hero-kit plan 5.3).",
+ "serves": [
+  {"row": "bot.diffReadyV2", "effect": "unblock", "criteria": "mechanics", "combat": false}
+ ],
+ "hero": {"name": "Nmgate", "class": "paladin", "difficulty": "normal", "act": 5, "clvl": 40, "location": "Throne of Destruction waypoint"},
+ "build_spec": {
+  "plan": "paladin-normal30-v2",
+  "skill_order": "plan table rows (the table ends at 30; levels above follow the table's tail rule, U)",
+  "stat_order": "plan table rows",
+  "gear_tier": "Normal Act 5 shop gear (docs/sme/builds-gear.md section 7)",
+  "merc": "Act 2 Defensive (Prayer) hireling",
+  "aura": "Prayer",
+  "spec_snapshot": {"from": "plan", "clvl": 30},
+  "gear_snapshot": {"pending": "blocked kit"}
+ },
+ "source": {"lab_recipe": "to be written after the fork answers; Act 5 quests before Baal set by the lab prep, Baal killed in play", "seed": 11},
+ "writes": [
+  {"verb": "level", "value": 40, "reason": "Nightmare eligibility without a month of play"},
+  {"verb": "quests", "value": "Normal acts 1 to 5 done except Eve of Destruction", "reason": "stand before Baal"},
+  {"verb": "waypoints", "value": "all Normal", "reason": "reach the Throne"},
+  {"verb": "start", "value": "Worldstone Keep Level 2 waypoint", "reason": "placement"}
+ ],
+ "sandbox": {"short": "nmgate", "image": "d2dbot:devp30", "cpus": 2, "mem": "3g", "tuning_from": "d2play-20261108", "drop": []},
+ "instances": [],
+ "expires": "2027-01-31",
+ "cost": {"cores": 0.3, "mem_gib": 1.0, "disk_gb": 0.2}
+}
