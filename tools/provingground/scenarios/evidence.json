@@ -67,11 +67,11 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP: level 30, gold 3000, potions and scrolls, field start by debug goto 2, monsters by debug spawn (CHEATED position and encounter: mechanics only, never evidence about balance or play).",
-   "notes": "Three Gloams (willowisp1, lightning) beside a clvl 30 hero. The rule only counts missiles whose missiles.txt name holds firewall, hydra, chaos or lightning (d2.MissileKindByName, U names). U: that debug spawn takes willowisp1 and that its bolt's name holds `lightning`; a run with zero evidence lines and zero `sidestepping missile` lines DISPROVES the kind match for this monster and is the finding. Pass also proves the knob for graduation only together with `outcome=sidestep` and no death; count the outcomes beside the verdict. Card evid1.",
+   "notes": "Three Gloams (willowisp1) beside a clvl 30 hero. Their rows are willowisplightningbolt (monstats MissC) and chainlightning (Skill1 Chain Lightning), V mpqcat on the 1.14d tables, so d2.MissileKindByName classes both as lightning: a run without lines does NOT disprove the kind match (lab 2026-11-28: 0 lines, missiles listed in 6 of 2532 reads). The assert counts only the acting outcomes (sidestep, held, no-room): a dangerous missile inside max(combat.dodgeRadius, 6) subtiles at a read while a cast is under 2 s old. The bolt flies about 35 subtiles a second, so that is rare; the diagnostic outcomes seen-far (nearest, class), seen-no-cast and seen-other-kind (class) say which gate dropped the listed missiles and are the finding of a RED run. U: how often the lab d2d lists the bolt at all. Pass proves the knob for graduation only together with `outcome=sidestep` and no death; count the outcomes beside the verdict. Cards evid1, missilekind (TASK-1136).",
    "assert": [
     {
      "kind": "log_line",
-     "pattern": "^combat evidence .*\\brule=missileDodge\\b",
+     "pattern": "^combat evidence .*\\brule=missileDodge outcome=(sidestep|held|no-room)\\b",
      "min": 1,
      "why": "the rule met a dangerous missile (V marker: dodge.go sidestepMissiles, `combat evidence rule=missileDodge outcome=...`)"
     },

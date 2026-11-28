@@ -97,6 +97,7 @@ func (f *Fighter) sidestepMissiles(ctx context.Context, snap *d2.Snapshot, done 
 	me := input.Point{X: snap.Player.X, Y: snap.Player.Y}
 	near := dangerousMissiles(snap, me, max(t.DodgeRadius, 6))
 	if len(near) == 0 {
+		f.noteMissilesUnmet(snap, me, "seen-far")
 		return false, nil
 	}
 	if !f.mayEvade() || *done >= maxMissileDodges || f.now().Sub(f.lastDodge) < 800*time.Millisecond {
@@ -113,6 +114,37 @@ func (f *Fighter) sidestepMissiles(ctx context.Context, snap *d2.Snapshot, done 
 	f.info("sidestepping missile", "to", pt, "missiles", len(near))
 	f.evidence("missileDodge", "sidestep", "missiles", len(near))
 	return true, f.evade(ctx, me, pt)
+}
+
+// noteMissilesUnmet writes why the sidestep did not meet its case although hostile missiles are listed: none of a
+// dangerous kind (seen-other-kind), or a dangerous one the rule did not act on (outcome: seen-far outside the radius,
+// seen-no-cast when the fight may not evade). Lab 2026-11-28 (evid.missile-dodge, both classes): missiles were listed
+// in 6 of 2532 reads and no line said which gate dropped them. The Gloam's rows are willowisplightningbolt and
+// chainlightning (V mpqcat monstats.txt MissC and Skill1, 1.14d tables), both of the lightning kind.
+func (f *Fighter) noteMissilesUnmet(snap *d2.Snapshot, me input.Point, outcome string) {
+	if f.tune().MissileDodge == 0 || missileKinds == nil {
+		return
+	}
+	dangerous, other, nearest, class := 0, 0, -1.0, 0
+	for _, m := range hostileMissileUnits(snap) {
+		if missileKinds(m.Class) == d2.MissileOther {
+			other++
+			if dangerous == 0 {
+				class = m.Class
+			}
+			continue
+		}
+		if d := pdist(me, input.Point{X: m.X, Y: m.Y}); dangerous == 0 || d < nearest {
+			nearest, class = d, m.Class
+		}
+		dangerous++
+	}
+	switch {
+	case dangerous > 0:
+		f.evidence("missileDodge", outcome, "missiles", dangerous, "nearest", int(nearest), "class", class)
+	case other > 0:
+		f.evidence("missileDodge", "seen-other-kind", "missiles", other, "class", class)
+	}
 }
 
 // FightTelemetry accumulates one fight for the soak report: kills, damage taken, potions, sidesteps.

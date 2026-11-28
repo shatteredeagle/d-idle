@@ -600,6 +600,8 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 			f.decision(st, "sidestep", "dangerous missile")
 			return err
 		}
+	} else {
+		f.noteMissilesUnmet(snap, me, "seen-no-cast")
 	}
 
 	hard := p.Difficulty != d2.Normal

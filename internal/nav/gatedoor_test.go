@@ -1027,3 +1027,44 @@ func TestSlicedGoToReachesTheDoorPastTheClosestPoint(t *testing.T) {
 		})
 	}
 }
+
+// nav.barracks-return, lab night 2026-11-28 (goto start, both seeds): `nav no usable gate from=28 to=27 ... unproven=131
+// cands=0`, no strip walk, no door line. The neighbour is never read across (no proven gate), and the hero's part of the
+// level is shut by a door, so no strip cell can be planned to; openGateDoor only looked for a door toward a PROVEN gate.
+// Must fail without the door step for the unproven strip. Both classes: the geometry knows none.
+func TestExitToOpensTheDoorTowardAnUnprovenStrip(t *testing.T) {
+	for _, cls := range []string{"Paladin", "Sorceress"} {
+		t.Run(cls, func(t *testing.T) {
+			s, cells := doorWorld(t)
+			s.revealRooms()
+			l := s.levels[0]
+			if len(l.lm.Adjacent) == 0 {
+				t.Fatal("the sim builds no adjacency for this layout")
+			}
+			strip := []d2map.Adjacent{{LevelNo: 2, Rect: l.lm.Adjacent[0].Rect, Contact: l.lm.Adjacent[0].Contact}}
+			base := s.onStep
+			s.onStep = func(s *sim) { // d2d never reads across
+				base(s)
+				l.lm.Adjacent, l.lm.Pending, l.lm.Unproven = nil, 1, strip
+			}
+			s.onStep(s)
+			opened := 0
+			s.onInteract = func(s *sim, tg input.Target) error {
+				if tg.ID == 77 {
+					opened++
+					openDoor(s, cells)
+				}
+				return nil
+			}
+			n := s.navigator()
+			n.doorFn = func(class int) bool { return class == 24 }
+			n.exploreFn = func(context.Context, func() bool, *input.Point) error { return ErrExplored }
+			if err := n.ExitTo(ctxT(t), 2); err != nil {
+				t.Fatalf("%s: %v (at %v)", cls, err, s.pos())
+			}
+			if opened != 1 || s.cur().no != 2 {
+				t.Fatalf("%s: door used %d times, level %d at %v", cls, opened, s.cur().no, s.pos())
+			}
+		})
+	}
+}
