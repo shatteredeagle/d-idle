@@ -144,4 +144,3 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-1118 evid1 | #6 | live: the seven evid.* scenarios run in the lab, three seeds each | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1125 sec2 | #8 | Live check: run tester-report.sh in a tester container and read the bundle | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1132 savesafe | #7 | LIVE: on a sandbox, truncate a copy hero's d2s while stopped, start, see save repair in ops log and the viewer bar | live drill on the sandbox, fresh hero, per the card result | open |
-| TASK-1143 replan | #2 | lab level-1-30 rerun shows no cancel burst after a level-up in poverty mode (live check) | live drill on the sandbox, fresh hero, per the card result | open |

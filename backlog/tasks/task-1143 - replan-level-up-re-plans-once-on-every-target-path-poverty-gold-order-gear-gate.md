@@ -1,13 +1,10 @@
 ---
 id: TASK-1143
-title: >-
-  replan: level-up re-plans once on every target path (poverty, gold order, gear
-  gate)
-status: Done
+title: 'replan: level-up re-plans once on every target path (poverty, gold order, gear gate)'
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-11-28T12:09:00Z'
-updated_date: '2026-11-28T12:49:00Z'
 labels:
   - bot
   - bot-fix

@@ -146,6 +146,84 @@
    ]
   },
   {
+   "id": "nav.barracks-return.goto",
+   "title": "Standing in the Barracks at the plain goto cell: walk back up to the Outer Cloister (control of nav.barracks-return without the warp)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "travel.area-transition"
+   ],
+   "touches": [
+    "internal/nav/"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "level": 26,
+    "gold": 3000,
+    "start": "field",
+    "area": 28,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Outer Cloister",
+    "knobs": {
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0
+    }
+   },
+   "budget": {
+    "virtual_min": 10
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Necromancer"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP: level 26, gold 3000, potions, field start in the Barracks (area 28) by debug goto 28, no warp. CHEATED position. Mechanics only.",
+   "notes": "Control arm added by the lab operator 2026-11-28 (labops3): nav.barracks-return was RED in every arm on every build with the hero frozen on the warp cell (190,320), every town portal click dropped there and `cands=0` on a fully known grid, while a portal cast from the plain goto cell of the same level works (evid.checkpoint-cast). This row starts on the plain goto cell, so a GREEN here with the warp row RED puts the fault on the warp cell (setup), and a RED here keeps TASK-1102 open on the planner. The plain start failed once before nf1 (run 20261123-033306).",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^Entered Outer Cloister",
+     "min": 1,
+     "why": "the hero walked back up out of the Barracks"
+    },
+    {
+     "kind": "area_changes_le",
+     "max": 30
+    },
+    {
+     "kind": "log_line",
+     "pattern": "crossing .*unwanted exit|mouth gate refus",
+     "max": 0,
+     "why": "the return leg is not refused by the unwanted-exit mouth gate"
+    }
+   ]
+  },
+  {
    "id": "nav.inner-cloister-cathedral",
    "title": "Standing in the Inner Cloister: walk north to the Cathedral (the Cathedral is a border link d2d links only near its edge)",
    "kind": "behaviour",

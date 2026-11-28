@@ -515,6 +515,11 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "nav.barracks-return.goto": {
+   "tier": "T3",
+   "source": "map",
+   "note": "control row without the warp cell (labops3); tier like nav.barracks-return"
+  },
   "nav.bloodmoor-coldplains": {
    "tier": "T3",
    "source": "map",
