@@ -204,6 +204,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 2b0135f67 11-28 07:19 `Merge agent/nightlog: nightlog tick (docs)` (nightlog)
+- d3444152f 11-28 07:18 `Merge branch 'main' into nightlog` (-)
 - 765e0d225 11-28 07:09 `Merge agent/clsfix: clsfix: toggled-aura facts for mastery passives, amazon gear in scenario (TASK-1139/1137)` (clsfix)
 - d9bdaf6d9 11-28 07:07 `Merge branch 'main' into clsfix` (-)
 - 6b1d500c3 11-28 07:06 `Merge agent/zonek: zonek: hero k counts move time per kill (TASK-1135)` (zonek)
@@ -212,6 +214,4 @@
 - 703569326 11-28 06:55 `Merge branch 'main' into fix15` (-)
 - ba5ccdbde 11-28 06:48 `Merge agent/morning: morning briefing 2026-11-28 (docs)` (morning)
 - f84dc9cc4 11-28 06:47 `Merge branch 'main' into morning` (-)
-- b41ae5eb9 11-28 06:44 `Merge agent/nightlog: nightlog tick (docs)` (nightlog)
-- 8da0064ff 11-28 06:43 `Merge branch 'main' into nightlog` (-)
 <!-- statusgen:end -->
