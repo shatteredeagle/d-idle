@@ -79,7 +79,6 @@
 | legitplan | proposed | - | `tools/hero-kit/`<br>`docs/process/test-heroes.md` | - |
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
 | adfix | proposed | - | `cmd/didleboot/` | - |
-| zoneretire | proposed | - | `internal/bot`<br>`internal/survival`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`tools/survival`<br>`data/darklaunch`<br>`docs/survival`<br>`docs/knobs.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
