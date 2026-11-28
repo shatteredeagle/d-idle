@@ -211,6 +211,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 88a852211 11-28 11:18 `Merge agent/herokit: hero kit plan 2026-11-28 (docs)` (herokit)
 - f03f60dce 11-28 09:45 `Merge agent/autoalloc2: autoalloc2: autoalloc scenarios fixed, five green (TASK-1147)` (autoalloc2)
 - 6bffd8966 11-28 09:45 `Merge agent/ownerdec: ownerdec: quest reward claim:player, starter weapon bot-managed, tick criteria (TASK-1144)` (ownerdec)
 - 93e1de6cc 11-28 09:44 `Merge branch 'main' into autoalloc2` (-)
@@ -220,5 +221,4 @@
 - 0554d2624 11-28 09:30 `Merge branch 'main' into mergefix` (-)
 - f95602eb6 11-28 09:30 `Merge branch 'main' into ledexec` (-)
 - 9ffbb7ca3 11-28 09:29 `Merge remote-tracking branch 'origin/main' into agent/ownerdec` (-)
-- 77364e708 11-28 09:29 `Merge agent/fastlane: fastlane: fast-lane policy, ship: on|dark card key (TASK-1145)` (fastlane)
 <!-- statusgen:end -->
