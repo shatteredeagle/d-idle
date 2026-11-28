@@ -9,7 +9,7 @@ import (
 // Knobs retired by the ledger review of 2026-11-28 (card ledexec): a tuning.json that still names one loads and
 // changes nothing, and the key is no longer a knob.
 func TestRetiredLedgerKnobsKeyLoads(t *testing.T) {
-	for _, key := range []string{"bot.mercReviveUnverified"} {
+	for _, key := range []string{"bot.mercReviveUnverified", "invdesk.verbs", "invdesk.instant"} {
 		nt := env.DefaultTuning()
 		want := nt
 		if err := ApplyOverrides(&nt, map[string]float64{key: 1}); err != nil || nt != want {

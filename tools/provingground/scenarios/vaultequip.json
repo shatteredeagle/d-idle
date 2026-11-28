@@ -549,8 +549,7 @@
           "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1,
-          "invdesk.verbs": 1,
-          "invdesk.instant": 1
+          "ui.managementFast": 1
         },
         "api": [
           {
@@ -656,8 +655,7 @@
           "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1,
-          "invdesk.verbs": 1,
-          "invdesk.instant": 1,
+          "ui.managementFast": 1,
           "identify.policy": 2
         },
         "api": [
@@ -757,8 +755,7 @@
           "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1,
-          "invdesk.verbs": 1,
-          "invdesk.instant": 1,
+          "ui.managementFast": 1,
           "loot.vaultRevealGold": 1,
           "identify.policy": 1
         },

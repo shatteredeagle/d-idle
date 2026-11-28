@@ -15,7 +15,7 @@ import (
 )
 
 // wireItemVerbs puts the verb-first executors in front of the click paths on the d2d backend
-// (docs/design/item-verbs.md). Every executor asks the knob invdesk.verbs (default 0) at call time and the backend's
+// (docs/design/item-verbs.md). Every executor asks ui.managementFast (default 0) at call time and the backend's
 // caps, and falls back to the click path it wraps, so with the knob off nothing changes. Stash verbs are only asked by
 // the town while the stash is open at the chest. Not used on Game.exe (no client).
 //
@@ -74,13 +74,14 @@ func newItemMover(e *env.Env, verbs invdesk.MoverVerbs, on, inputCaps func() boo
 	return mover
 }
 
-// verbKnobs reads the three switches of the item verbs at call time. ui.managementFast stands for invdesk.verbs,
-// invdesk.instant and input.planner together (docs/process/management-fast-path.md).
+// verbKnobs reads the three switches of the item verbs at call time. ui.managementFast stands for the item verbs, the
+// instant lane and input.planner together (docs/process/management-fast-path.md; the invdesk.verbs and invdesk.instant
+// knobs were retired 2026-11-28).
 func verbKnobs(e *env.Env) (verbs, inputCaps, instant func() bool) {
 	fast := func() bool { return e.Tune != nil && e.Tune.UI.ManagementFast != 0 }
-	verbs = func() bool { return e.Tune != nil && e.Tune.Invdesk.Verbs != 0 || fast() }
+	verbs = func() bool { return fast() }
 	inputCaps = func() bool { return e.Tune != nil && e.Tune.Input.Planner == 1 || fast() }
-	instant = func() bool { return e.Tune != nil && e.Tune.Invdesk.Instant != 0 || fast() }
+	instant = func() bool { return fast() }
 	return
 }
 

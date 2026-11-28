@@ -1,5 +1,7 @@
 # Inventory item actions (TASK-282, itemactions; identify commands TASK-298; stash actions TASK-339)
 
+> status: the knobs `invdesk.verbs` and `invdesk.instant` were retired 2026-11-28 (card ledexec); read them as `ui.managementFast` (one switch for the verbs, the instant lane and input.planner).
+
 Click, tap or press Enter on an item on `/watch/inventory` (backpack, stash, belt or a worn slot): a menu offers Equip, Mark for sale, Keep, Trash and (worn pinned slot) Unpin. A choice QUEUES a request; the bot performs it at the next open opportunity. A phone gets the same menu as a bottom sheet. Tags: V verified by the offline tests named, S secondary, U unverified. NOTHING here ran live.
 
 ## Request model (`internal/invdesk`)

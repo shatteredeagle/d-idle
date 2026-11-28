@@ -44,7 +44,7 @@ type Howser interface{ LastHow() string }
 type VerbEquipper struct {
 	Click  Equipper                                             // the click path; checks always come from here
 	Verbs  ItemVerbs                                            // nil: always click
-	On     func() bool                                          // the knob invdesk.verbs; nil: off
+	On     func() bool                                          // the knob ui.managementFast; nil: off
 	Verify func(ctx context.Context, id uint32, body int) error // proves from a fresh snapshot that id is worn on body; nil: trust the reply
 	Now    func() time.Time
 	// InputCaps, when it returns true (the knob input.planner), lets input.item-equip stand for item.equip.
