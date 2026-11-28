@@ -130,6 +130,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
 backlog/tasks/task-726 - dlv-cast-verbs-input-caps-cast-unit-cast-point-cast-hold.md  live-agent  inputl3
 backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md  live-agent  town11
+cmd/d2bot  credit-runner  fix15
 cmd/d2bot/adapters.go  credit-runner  cainfix3
 cmd/d2bot/agencydrive_test.go  live-agent  agencyp1b
 cmd/d2bot/agencywire.go  live-agent  agencyp1b
@@ -258,6 +259,7 @@ docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/merc-gear.md  credit-runner  uib9
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
+docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/tester-licence.md  credit-runner  testerlicence
@@ -274,9 +276,11 @@ internal/arbiter/  live-agent  arbmig
 internal/arbiter/  live-agent  live1
 internal/arbiter/replay.go  live-agent  ticklog
 internal/arbiter/replay_ticklog_test.go  live-agent  ticklog
+internal/bot  credit-runner  fix15
 internal/bot/  credit-runner  act2night
 internal/bot/  credit-runner  cainfix3
 internal/bot/  credit-runner  cainspin
+internal/bot/  credit-runner  clsfix
 internal/bot/  credit-runner  fix14
 internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
@@ -286,13 +290,16 @@ internal/bot/arbloop_test.go  live-agent  arbloop
 internal/bot/broke.go  live-agent  town5
 internal/bot/diffready.go  credit-runner  fix4
 internal/bot/diffready_test.go  credit-runner  fix4
+internal/bot/goal.go  credit-runner  replan
 internal/bot/goal.go  live-agent  arbloop
 internal/bot/guided.go  credit-runner  campaign1
 internal/bot/guided_test.go  credit-runner  campaign1
 internal/bot/leveling.go  live-agent  town5
 internal/bot/loop.go  live-agent  arbmig
+internal/bot/observe.go  credit-runner  replan
 internal/bot/questboard.go  credit-runner  boardsidestart
 internal/bot/questboard.go  live-agent  bsmdef
+internal/bot/replan_level_test.go  credit-runner  replan
 internal/bot/routeguard.go  live-agent  bsmdef
 internal/bot/runner.go  credit-runner  campaign1
 internal/bot/shadow.go  live-agent  arbmig
@@ -338,6 +345,7 @@ internal/d2dctl/use_verb_test.go  live-agent  inputl3
 internal/d2dinput/repairverbs.go  credit-runner  inputl4
 internal/d2dinput/useitem.go  live-agent  inputl3
 internal/d2dworld/  credit-runner  navbarracks
+internal/data/  credit-runner  clsfix
 internal/data/  credit-runner  dlv-upkeep-state
 internal/decide/build_test.go  live-agent  epic-class-necromancer
 internal/decide/catalogue.json  live-agent  epic-class-necromancer
@@ -403,8 +411,10 @@ internal/scenario/result.go  live-agent  pgtaps
 internal/scenario/scenario.go  credit-runner  pgearned
 internal/scenario/setup.go  credit-runner  pgearned
 internal/scenario/taps.go  live-agent  pgtaps
+internal/skilltree/  credit-runner  clsfix
 internal/supply  live-agent  town10
 internal/supply/  credit-runner  townnight
+internal/survival/  credit-runner  zonek
 internal/survival/  live-agent  live1
 internal/task  live-agent  bsmdef
 internal/task/  credit-runner  durieltyrael
@@ -416,6 +426,7 @@ internal/task/guided_test.go  credit-runner  campaign1
 internal/task/world.go  credit-runner  cainfix3
 internal/town  live-agent  town11
 internal/town  live-agent  town5
+internal/town/  credit-runner  clsfix
 internal/town/  credit-runner  fix14
 internal/town/  credit-runner  townnight
 internal/town/chores.go  credit-runner  inputl4
@@ -501,12 +512,14 @@ tools/friendpack/install.sh  credit-runner  cut012
 tools/friendpack/pack_test.go  credit-runner  cut012
 tools/provingground/arbiter-outcomes/  live-agent  arbmig
 tools/provingground/earned  credit-runner  pgearned
+tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/setup-played.tsv  credit-runner  drilldrivers
 tools/provingground/golden/setup-played.tsv  credit-runner  drillskills
 tools/provingground/pgenv.sh  credit-runner  pgledgeron
 tools/provingground/pgenv_test.sh  credit-runner  pgledgeron
 tools/provingground/run.sh  credit-runner  pgledgeron
 tools/provingground/scenarios  credit-runner  pgfix
+tools/provingground/scenarios/amazon-assassin.json  credit-runner  clsfix
 tools/provingground/scenarios/board.json  credit-runner  bsmnight
 tools/provingground/scenarios/board.json  live-agent  bsmdef
 tools/provingground/scenarios/cain.json  credit-runner  cainfix3

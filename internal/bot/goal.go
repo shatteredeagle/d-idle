@@ -553,6 +553,11 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 			emergency = true
 		}
 	}
+	if why2, ok := r.objectiveKitTrip(s); ok && known {
+		hard = true // the hold it answers has no other end
+		plan.Potions = true
+		why = append(why, why2)
+	}
 	if known {
 		threshold := t.ResupplyPotions
 		if p.InTown() {
@@ -1020,6 +1025,12 @@ func (r *Runner) target(s *d2.Snapshot, c control) (int, bool) {
 	}
 	r.obMu.Lock()
 	r.ob.targetArea = a
+	if c.spec.kind == goals.ReachLevel {
+		// Every answer counts as planned for this level, also the ones that bypass the plan step (poverty farm, gold
+		// order, gear gate, nothing open): the guard otherwise cancels the action on every tick until the plan step runs
+		// again (lab 2026-11-28, V: 6096 to 11188 cancels per class run, all inside poverty mode after a level-up).
+		r.ob.stepLevel = s.Player.Level
+	}
 	r.obMu.Unlock()
 	return a, ok
 }
@@ -1222,9 +1233,6 @@ func (r *Runner) target0(s *d2.Snapshot, c control) (int, bool) {
 		}
 		r.e.Log.Info(levelPlanLine(p.Level, step, t.LevelMargin, t.LeaveSlack))
 		l.stepArea, l.stepLevel = step.Area, p.Level
-		r.obMu.Lock()
-		r.ob.stepLevel = p.Level
-		r.obMu.Unlock()
 		return step.Area, true
 	default:
 		a := c.spec.area

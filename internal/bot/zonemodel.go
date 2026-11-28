@@ -48,6 +48,46 @@ type zoneState struct {
 	burn   map[int]zoneBurn     // zones that just cost the hero something (zonerecover)
 	recov  map[int]zoneHold     // answers of the recovery/return questions, kept for recoverHold
 	noted1 map[string]time.Time // once-per-hour notes (dropped unreachable area, hole fallback, empty field), by key
+	// The running hole hold (review 15 H2): when it began and why. Zero while no hold stands.
+	holdSince time.Time
+	holdWhy   string
+	holdSaid  bool // its log line is written
+}
+
+// holeHoldMax bounds one hole hold. The fault bans that cause most holds end within minutes; a hold that outlives this
+// is the "no margin anywhere" kind, which waiting in town never ends, so the fresh-game path runs instead.
+const holeHoldMax = 10 * time.Minute
+
+func (r *Runner) holeHoldBegin(why string) {
+	z := &r.zst
+	z.mu.Lock()
+	if z.holdSince.IsZero() {
+		z.holdSince, z.holdSaid = r.e.Clock.Now(), false
+	}
+	z.holdWhy = why
+	z.mu.Unlock()
+}
+
+func (r *Runner) holeHoldEnd() {
+	z := &r.zst
+	z.mu.Lock()
+	z.holdSince, z.holdWhy, z.holdSaid = time.Time{}, "", false
+	z.mu.Unlock()
+}
+
+// holeHoldState is the reason and age of the running hold; first is true once per hold (its log line).
+func (r *Runner) holeHoldState() (why string, age time.Duration, first bool) {
+	z, now := &r.zst, r.e.Clock.Now()
+	z.mu.Lock()
+	defer z.mu.Unlock()
+	if z.holdSince.IsZero() { // held without a pick that began it: the bound still starts now
+		z.holdSince, z.holdSaid = now, false
+	}
+	if z.holdWhy == "" {
+		z.holdWhy = "no zone with margin"
+	}
+	first, z.holdSaid = !z.holdSaid, true
+	return z.holdWhy, now.Sub(z.holdSince), first
 }
 
 // Cost-event re-ask (card survreask). A chicken, a death, a merc death or a potion crisis feeds the ledger at once, but
@@ -267,15 +307,18 @@ func (r *Runner) zoneModelPick(s *d2.Snapshot, diff string, cleared map[int]bool
 				safe := r.safeFarmArea(s)
 				for _, st := range eligible {
 					if st.Area == safe && r.fullKit(s) {
+						r.holeHoldEnd()
 						return safe, false, true
 					}
 				}
+				r.holeHoldBegin(why)
 				// fresh=true only so that Pick reports nothing eligible; holeHeld tells freshGameToLevel to wait in town
 				// instead of starting a game for a hold a new game does not end (review 14 H4).
 				r.holeHeld.Store(true)
 				return 0, true, false
 			}
 		}
+		r.holeHoldEnd()
 		if v.Hole && v.Area != s.Player.Area && !r.fullKit(s) {
 			// the first-field fallback walks a hero who is not safe here into a zone below the margin: only with the kit
 			// the plan itself asks for (potions and a town portal); otherwise the plan tables decide

@@ -6,6 +6,7 @@ import (
 	"flag"
 	"fmt"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -124,6 +125,17 @@ func answers(ctx context.Context, p *d2denv.Proc) bool {
 		time.Sleep(300 * time.Millisecond)
 	}
 	return false
+}
+
+// socketListens reports whether something accepts on the control socket. It is the widest "a d2d may be running"
+// test: a d2d too busy to answer a ping still accepts.
+func socketListens(sock string) bool {
+	c, err := net.DialTimeout("unix", sock, 2*time.Second)
+	if err != nil {
+		return false
+	}
+	c.Close()
+	return true
 }
 
 // ownerFile marks a socket whose d2d a managed d2bot started: only such a d2d is quit by --clean-start. The d2d control
@@ -248,8 +260,11 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 			return err
 		}
 	}
-	if o.managed { // before d2dConfig: classForStart reads an empty save as "create a new hero"
-		repairSaveAtStart(filepath.Join(ip.Dir(), "d2d"), ip.State(), d2dCharName(o), log)
+	// Before d2dConfig: classForStart reads an empty save as "create a new hero". Never while a d2d listens on the
+	// socket: it may be writing the file in place, and a restore under it would lose the hero's last minutes.
+	d2dLive := o.managed && socketListens(d2dSock(o))
+	if o.managed {
+		repairSaveUnlessLive(d2dLive, d2dSock(o), filepath.Join(ip.Dir(), "d2d"), ip.State(), d2dCharName(o), log)
 	}
 	be, err := d2denv.Build(ctx, d2dConfig(o, log, &tune, db, filepath.Join(ip.Dir(), "d2d")))
 	if err != nil {
@@ -269,6 +284,16 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 		qc()
 		for i := 0; i < 40 && be.Proc.Alive(ctx); i++ {
 			time.Sleep(250 * time.Millisecond)
+		}
+	}
+	if d2dLive {
+		// The repair was skipped above and the start config was read from the unchecked file: check it now that the
+		// old d2d is gone, and start over when it had to be restored.
+		if socketListens(d2dSock(o)) {
+			return fmt.Errorf("the d2d on %s did not quit: its save is not checked while it runs", d2dSock(o))
+		}
+		if repairSaveAtStart(filepath.Join(ip.Dir(), "d2d"), ip.State(), d2dCharName(o), log) {
+			return fmt.Errorf("save repaired after the old d2d quit: restart to load the restored hero")
 		}
 	}
 	e := be.Env
