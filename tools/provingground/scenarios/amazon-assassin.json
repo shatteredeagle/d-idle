@@ -153,7 +153,8 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "resource.pointsDecisions": 1
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1
     }
    },
    "budget": {
@@ -161,7 +162,7 @@
     "wall_min": 240
    },
    "provenance": "No setup write: a fresh level 1 hero, town start. Not CHEATED if no_writes holds.",
-   "notes": "Card cls2, shape of necro.level-1-30. Default table (amazon_bow_normal30). The bow table needs a bow and arrows bought at the first town visit (start gear is a javelin stack, docs/gear.md); the ammo path comes from the table's ammo key. NOT run yet; the ceiling and the budget are guesses (U).",
+   "notes": "Card cls2, shape of necro.level-1-30. Default table (amazon_bow_normal30). The bow table needs a bow and arrows bought at the first town visit (start gear is a javelin stack, docs/gear.md); the ammo path comes from the table's ammo key. Run 2026-11-28 with the gear policy at its default (player): RED at clvl 10, every kill by bare Attack, because under that policy nobody buys or wears the bow (TASK-1137); an unattended lab hero has no player, so the row sets resource.gearDecisions 1 (the ammo chore then buys bow and arrows). The ceiling and the budget are guesses (U).",
    "assert": [
     {
      "kind": "level_at_least",
