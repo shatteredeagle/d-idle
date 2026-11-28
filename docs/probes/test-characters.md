@@ -1,6 +1,6 @@
 # Test characters created by agents (provenance log)
 
-> status: current. One line per character an agent created on a lab slot or in a container (PROVENANCE RULE of the private rules). Tags: V verified live.
+> status: current. One line per character an agent created on a lab slot or in a container (PROVENANCE RULE of the private rules). Tags: V verified live. A zero-write clone of a genuinely played hero is not cheated (owner, 2026-11-28).
 
 | date (EST) | character | class | created by | path | writes (setup) | where it lives |
 |---|---|---|---|---|---|---|

@@ -14,18 +14,22 @@ Past Act 1 a hero's gear, skill and stat spend and play history decide most comb
 
 ## 3. Provenance classes and what each may prove
 
+A zero-write clone of a genuinely played hero is not cheated (owner, 2026-11-28).
+
 | class | how made | setup writes | tag | may prove |
 |---|---|---|---|---|
 | **played-clone** | byte copy of a savesafe-valid backup set of a genuinely played sandbox hero plus its bot state, seeded into a fresh volume | 0 | not CHEATED | any evidence (rules E2 to E4) |
 | **lab-played** | a hero the bot played in the lab on the virtual clock from a fresh character, zero setup writes, GREEN with the `no_writes` assert, then its earned save (manifest `didle.pg-earned/1`) seeded into a sandbox | 0, `writes after start: 0` from `d2cheat ledger --since-run <run>` | not CHEATED (EARNED) | any evidence (rules E2 to E4) |
-| **created** | setup writes on a lab slot (Proving Ground `pre`, ledgered lab verbs), saved, copied in | at least one, each with a reason | CHEATED; IMPOSSIBLE when the plausibility check fails | MECHANICS only: does it load, does the rule fire, does the chore produce the item, does the reader return the value. Never behaviour, balance, pace, survival, parity, tuning or design |
+| **created** | setup writes on a lab slot (Proving Ground `pre`, ledgered lab verbs), saved, copied in | at least one, each with a reason | CHEATED; IMPOSSIBLE when the plausibility check fails; sub-tag `CHEATED constrained` when the legit audit (docs/design/legit-hero-generator-2026-11-28.md) is clean | MECHANICS only: does it load, does the rule fire, does the chore produce the item, does the reader return the value. Never behaviour, balance, pace, survival, parity, tuning or design |
 
 Evidence rules (enforced by `herokit.py validate` and `evidence-check`, V unit tests):
 - E1. A created hero is mechanics only for everything; it may close mechanics criteria and only unblock behaviour criteria.
 - E2. Two clones of one hero are ONE hero for coverage claims. A clone that later gets any setup write becomes created (CHEATED) from that moment.
 - E3. A played hero (clone or lab-played) whose spec differs from its plan table (`internal/plandata/build-<plan>.json`) is mechanics only for COMBAT questions; non-combat behaviour (town, quests, UI, economy) still counts.
 - E4. Combat behaviour evidence beyond Act 1 needs played-clone or lab-played AND a spec known to match the plan. An unknown spec (no snapshot yet) is allowed for Act 1 combat and is mechanics only beyond it.
-- E5. A played hero that fails the plausibility check is an error, not a tag: the record is wrong.
+- E5. A played hero that fails the plausibility check is an error, not a tag: the record is wrong (or the rule is wrong, or d2d deviates from the original game; the original wins and a deviation is a fork issue).
+- E6 (owner, 2026-11-28). Only played, lab-played or `CHEATED constrained` heroes run in long-lived sandboxes; a plain created hero never does. `CHEATED constrained` means the created hero passed the legit audit with no `impossible` finding; it still proves mechanics only, never behaviour, and a clean audit never raises the class.
+- Item rule (owner, 2026-11-28). An item recalled from the vault or made by an item verb leaves a hero `played`; it is not a setup write for E2 and the item audit does not flag it.
 
 Which Proving Ground rows are truly zero-write today (V: `pre` blocks read with a script over `tools/provingground/scenarios/*.json`; all eleven declare only `pre.hero_profile: banked` on a fresh hero, which spends nothing at level 1, and assert `no_writes`):
 - zero-write: `amazon|assassin|barbarian|druid|necro.level-1-30`, `amazon|assassin|barbarian|druid|necro.earned-act2`, `necro.act1-earned`.
@@ -65,9 +69,13 @@ K2 against K2L: a lab-played Sorceress through Act 1 is the better hero (behavio
 5. `new.sh --seed-save DIR` refuses unless `DIR/<hero>.d2s` passes the savesafe rule and DIR holds only `<hero>.*` files; it puts the set into the save folder and as a backup set (so the startup repair has a fallback). `--seed-state DIR` refuses a vault or currency path and any invalid `.d2s` (V `tools/play-sandbox/test_new.sh` in the ops repo; `--seed` of card pal19 stays as an alias of `--seed-state`).
 6. Capture: the `save_sha256` of the seeded save (the tool prints the instance record), `GET /api/inventory` as `gear_snapshot.items` (U: the exact shape of that answer), stats and skill levels as `spec_snapshot`. Commit the record into the template.
 
+### Rebuild (card herorebuild)
+
+`herokit.py rebuild <kit> [--date YYYYMMDD] [--port P]` is a read-only dry run (V unit tests `Rebuild`). It checks every input of the spec that exists in the repo or the ops checkout (plan table, `tools/flip/sandboxes.json`, `docs/probes/test-characters.md`, the ops `new.sh` via `D2_OPS_DIR`, the tuning and source containers as registered aliases, the Proving Ground scenario of a lab-played kit, recipe, seed and writes of a created kit). A missing one prints `input MISSING <what>: <why>` and the exit code is 1 with no steps; the remote ones (source backup set, state files) are listed as `input remote` and checked by `build --apply` on the worker host. With all inputs present it prints the `plan` steps plus the legit audit (`d2bot ops save check --legit`) and the provenance row to add. Blocked kits print a NOTE but are still planned; the command never runs anything.
+
 ## 6. Verification and plausibility
 
-After the start: `d2bot ops save check` says `valid`; the first `zone entry` line shows the expected clvl; `ops quest status` matches the template's location. `herokit.py validate` also checks plausibility from `data/heroes/rules.json`: clvl within the act and difficulty band (U guard values), carried gold up to 10,000 per clvl and stash gold up to the cap (S), stat total up to class base + 5 per level + quest points, skill points up to 1 per level + quest points, no worn item above the hero's level. A created hero that fails is tagged IMPOSSIBLE (mechanics only, as CHEATED); a played one that fails is a validation error.
+After the start: `d2bot ops save check` says `valid`; the first `zone entry` line shows the expected clvl; `ops quest status` matches the template's location. `herokit.py validate` also checks plausibility from `data/heroes/rules.json`: clvl within the act and difficulty band (U guard values), carried gold up to 10,000 per clvl and stash gold up to the cap (S), stat total up to class base + 5 per level + quest points, skill points up to 1 per level + quest points, no worn item above the hero's level. A created hero that fails is tagged IMPOSSIBLE (mechanics only, as CHEATED); one that passes with no IMPOSSIBLE finding and no validation error also gets the tag `CHEATED constrained` (`herokit.py validate` prints `CHEATED,CHEATED constrained`; the built save still gets `d2bot ops save check --legit` before a long-lived sandbox, E6), which stays mechanics only and never proves behaviour, balance or parity; a played one that fails is a validation error.
 
 ## 7. Naming and registration
 

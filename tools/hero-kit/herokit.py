@@ -7,6 +7,8 @@ Spec: docs/process/test-heroes.md. Templates: data/heroes/<kit>.json, rules: dat
   herokit.py plan KIT                     the exact steps and the resource check (read only)
   herokit.py build KIT --dry-run|--apply --date YYYYMMDD --port P
                                           apply: played-clone only (docker exec cat from the source, new.sh --seed-save/--seed-state)
+  herokit.py rebuild KIT [--date YYYYMMDD] [--port P]
+                                          dry run: every input of the spec checked, then the ordered steps with the legit check (never builds)
   herokit.py evidence-check [--root DIR]  card result/evidence lines and ledger rows naming a mechanics-only hero must say so
   herokit.py request KIT                  print the new_task.py command of a 'new hero request' card
 
@@ -114,8 +116,46 @@ def plan_spec(table, clvl):
     return stats, skills
 
 
-def plausibility(t, rl):
+DIFFICULTIES = ("normal", "nightmare", "hell")
+
+
+def facts(root=ROOT):
+    """data/legit/facts.json: quest rewards and gold caps (card legitfacts); a fixture root without it uses the repo's."""
+    p = os.path.join(root, "data", "legit", "facts.json")
+    return load_json(p if os.path.exists(p) else os.path.join(ROOT, "data", "legit", "facts.json"))
+
+
+def quests_taken(h, fx):
+    """Reward quest ids per difficulty: the template's hero.quests_taken, else every reward the hero could have taken
+    (all acts of earlier difficulties, acts up to its own act in its difficulty: the generous bound, so a legit hero
+    is never over budget)."""
+    if "quests_taken" in h:
+        return {d: list(h["quests_taken"].get(d, [])) for d in DIFFICULTIES}
+    diff = h.get("difficulty", "normal")
+    i = DIFFICULTIES.index(diff) if diff in DIFFICULTIES else 0
+    act = int(h.get("act", 1))
+    return {d: [q["id"] for q in fx["quests"] if j < i or (j == i and q["act"] <= act)] for j, d in enumerate(DIFFICULTIES)}
+
+
+def quest_points(h, fx):
+    """Stat and skill points the quests taken pay, once per quest and difficulty (facts.json), and unknown ids."""
+    by = {q["id"]: q for q in fx["quests"]}
+    stat = skill = 0
+    unknown = []
+    for d, ids in quests_taken(h, fx).items():
+        for qid in ids:
+            q = by.get(qid)
+            if q is None:
+                unknown.append(f"{d}:{qid}")
+                continue
+            stat += q.get("stat_points", 0)
+            skill += q.get("skill_points", 0)
+    return stat, skill, unknown
+
+
+def plausibility(t, rl, fx=None):
     """Reasons the stated hero could not exist at its level, act and difficulty (empty: plausible)."""
+    fx = fx or facts()
     h = t.get("hero", {})
     out = []
     cls, clvl, act, diff = h.get("class"), h.get("clvl", 0), str(h.get("act", 1)), h.get("difficulty", "normal")
@@ -125,13 +165,14 @@ def plausibility(t, rl):
         out.append(f"no level band for {diff} act {act}")
     elif not lo <= clvl <= hi:
         out.append(f"clvl {clvl} outside {lo}..{hi} for {diff} act {act} (rules.json max_clvl/min_clvl)")
-    if h.get("gold", 0) > rl["gold_per_level"] * clvl:
-        out.append(f"gold {h['gold']} above {rl['gold_per_level']} x clvl")
-    if h.get("stash_gold", 0) > rl["stash_gold_cap"]:
-        out.append(f"stash gold {h['stash_gold']} above the cap {rl['stash_gold_cap']}")
-    acts_done = int(act) - 1  # quest points: only acts before the current one count (difficulty multiplier not modelled)
-    qstat = sum(v for a, v in rl["quest_stat_points"].items() if int(a) <= acts_done)
-    qskill = sum(v for a, v in rl["quest_skill_points"].items() if int(a) <= acts_done)
+    gold = {g["id"]: g["value"] for g in fx["gold"]}
+    if h.get("gold", 0) > gold["purse_per_level"] * clvl:
+        out.append(f"gold {h['gold']} above {gold['purse_per_level']} x clvl")
+    if h.get("stash_gold", 0) > gold["stash_cap"]:
+        out.append(f"stash gold {h['stash_gold']} above the cap {gold['stash_cap']}")
+    qstat, qskill, unknown = quest_points(h, fx)
+    if unknown:
+        out.append(f"unknown quests_taken ids {unknown} (data/legit/facts.json)")
     spec = t.get("build_spec", {}).get("spec_snapshot") or {}
     base = rl["classes"].get(cls)
     if base and "stats" in spec:
@@ -271,7 +312,7 @@ def validate(t, root=ROOT):
         for s in t["serves"]:
             if s["criteria"] == "behaviour" and s["effect"] == "close":
                 e.append(f"created hero cannot close the behaviour criteria of {s['row']}")
-    imp = plausibility(t, rl)
+    imp = plausibility(t, rl, facts(root))
     if imp:
         if p == "created":
             tags.append("IMPOSSIBLE")
@@ -288,6 +329,10 @@ def validate(t, root=ROOT):
             e.append(f"instance container {inst.get('container')!r} must match d2play-<date>-<short>")
         if inst.get("container") == src.get("container"):
             e.append("an instance cannot be its own source container")
+    if p == "created" and not imp and not e:
+        # Built by writes but nothing in the template fails the legit plausibility rules (the same rules `d2bot ops
+        # save check --legit` applies to the built save): still CHEATED, mechanics only, never evidence for balance or parity.
+        tags.append("CHEATED constrained")
     return e, tags
 
 
@@ -508,6 +553,98 @@ def build_clone(t, date, port, stage, run=subprocess.run, new_sh=None, sleep=tim
 
 # --- cli ---
 
+def ops_new_sh():
+    return os.path.join(os.environ.get("D2_OPS_DIR", os.path.expanduser("~/code/d2lod-ops")), "tools", "play-sandbox", "new.sh")
+
+
+def scenario_exists(name, root=ROOT):
+    """A Proving Ground row is named inside one of the scenario files (as an id or a key)."""
+    for p in glob.glob(os.path.join(root, "tools", "provingground", "scenarios", "*.json")):
+        with open(p) as f:
+            if f'"{name}"' in f.read():
+                return True
+    return False
+
+
+def rebuild_inputs(t, root=ROOT):
+    """(present, missing, remote): inputs of the spec found here, missing here, and ones only the worker host can check."""
+    ok, bad, remote = [], [], []
+
+    def need(cond, what, why):
+        (ok if cond else bad).append(what if cond else f"{what}: {why}")
+
+    bs, src, sb, p = t["build_spec"], t["source"], t["sandbox"], t["provenance"]
+    need(plan_rows(bs.get("plan", ""), root) is not None, f"plan table {bs.get('plan')}",
+         f"internal/plandata/build-{bs.get('plan')}.json not found")
+    reg = {}
+    try:
+        reg = load_json(os.path.join(root, "tools", "flip", "sandboxes.json"))["sandboxes"]
+        ok.append("tools/flip/sandboxes.json")
+    except (OSError, ValueError, KeyError):
+        bad.append("tools/flip/sandboxes.json: missing or unreadable")
+    need(os.path.exists(os.path.join(root, "docs", "probes", "test-characters.md")), "docs/probes/test-characters.md",
+         "provenance log not found")
+    need(os.path.exists(ops_new_sh()), "ops tools/play-sandbox/new.sh",
+         f"{ops_new_sh()} not found (set D2_OPS_DIR to the ops checkout)")
+    known = {v.get("container") for v in reg.values()} | set(reg)
+    tf = sb.get("tuning_from")
+    if tf:
+        need(tf in known, f"tuning source {tf}", "not a container or alias in tools/flip/sandboxes.json")
+    if p == "played-clone":
+        need(src.get("container") in known, f"source container {src.get('container')}", "not registered in tools/flip/sandboxes.json")
+        need(bool(src.get("state_files")), "source.state_files", "empty list")
+        remote += [f"source backup set of {src.get('char')} in {src.get('container')}: {src.get('backup')}"]
+        remote += [f"state file {x}" for x in src.get("state_files", [])]
+    elif p == "lab-played":
+        need(scenario_exists(src.get("scenario", ""), root), f"scenario {src.get('scenario')}",
+             "no tools/provingground/scenarios/*.json names it (no such earned row yet)")
+        remote += ["earned save export of the run with its manifest (didle.pg-earned/1)"]
+    else:
+        need(bool(src.get("lab_recipe")), "source.lab_recipe", "missing")
+        need(isinstance(src.get("seed"), int), "source.seed", "missing or not an integer")
+        need(bool(t.get("writes")), "writes", "a created hero must list its setup writes")
+        remote += ["a free lab slot for the recipe"]
+    return ok, bad, remote
+
+
+def rebuild_lines(t, date, port, root=ROOT):
+    """Ordered, copy-pasteable rebuild: header, inputs, steps. Returns (ok, lines)."""
+    ok, bad, remote = rebuild_inputs(t, root)
+    h, sb = t["hero"], t["sandbox"]
+    name = container_name(t, date)
+    out = [f"rebuild {t['kit']}: {h['name']} ({h['class']}, clvl {h['clvl']}, {t['provenance']}), container {name}, dry run only"]
+    if t["status"] != "ready":
+        out.append("NOTE not ready: " + "; ".join(t.get("blocked_on", [t["status"]])))
+    out += [f"input ok      {x}" for x in ok]
+    out += [f"input MISSING {x}" for x in bad]
+    out += [f"input remote  {x} (checked on the worker host at build time)" for x in remote]
+    if bad:
+        out.append(f"REFUSE: {len(bad)} input(s) missing, nothing to run")
+        return False, out
+    out += plan_lines(t, date, port)
+    stage = f"<stage>/save/{h['name']}.d2s"
+    out += [
+        "8. legit audit of the seeded save (read only, never changes the file): "
+        f"d2bot ops save check --char {h['name']} --save <save folder> --state <state folder> --legit",
+        f"   and the savesafe rule on the stage before seeding: d2bot ops save check on {stage}",
+        "9. provenance row to add to docs/probes/test-characters.md: "
+        f"| <date> | {h['name']} (in {name}, alias {sb['short']}) | {h['class']} | {t['card']} | {t['provenance']}"
+        + (", writes: " + "; ".join(w["verb"] for w in t["writes"]) if t["writes"] else ", 0 writes") + " |",
+    ]
+    return True, out
+
+
+def cmd_rebuild(a, t):
+    if a.date != "<YYYYMMDD>" and not re.match(r"^\d{8}$", a.date):
+        print("herokit: --date must be YYYYMMDD", file=sys.stderr)
+        return 2
+    ok, lines = rebuild_lines(t, a.date, a.port, a.root)
+    print("\n".join(lines))
+    if ok:
+        print("DRY-RUN nothing changed (use build --apply for a ready played clone)")
+    return 0 if ok else 1
+
+
 def cmd_validate(files, root):
     bad = 0
     for p in files or kit_files(root):
@@ -537,6 +674,10 @@ def main(argv=None):
     g.add_argument("--apply", action="store_true")
     b.add_argument("--date", default=time.strftime("%Y%m%d"))
     b.add_argument("--port", default="<port>")
+    rb = sub.add_parser("rebuild")
+    rb.add_argument("kit")
+    rb.add_argument("--date", default="<YYYYMMDD>")
+    rb.add_argument("--port", default="<port>")
     sub.add_parser("evidence-check")
     rq = sub.add_parser("request")
     rq.add_argument("kit")
@@ -568,6 +709,8 @@ def main(argv=None):
             "--ac", "review checklist of docs/process/test-heroes.md section 10 ticked",
         ]))
         return 0
+    if a.cmd == "rebuild":
+        return cmd_rebuild(a, t)
     if a.cmd == "plan":
         for ln in plan_lines(t):
             print(ln)

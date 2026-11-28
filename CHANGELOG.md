@@ -8,6 +8,13 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- darklaunch: agency.autoAlloc, bot.diffReadyV2, combat.deliveryUpkeep, items.advisor enabled <!--sg:agent/ledenable3-->
+- Merge branch 'main' into herorebuild <!--sg:agent/herorebuild-->
+- legit2: CHEATED constrained tag in herokit, task cards (TASK-1160..1162) <!--sg:agent/legit2-->
+- legit1: internal/legit Budget/Validate, facts, hero-kit quest points, ops save check --legit (TASK-1156/1157/1158) <!--sg:agent/legit1-->
+- decisions: fast lane, test heroes, hero generator scope, sandboxes (TASK-1159, owner approved) <!--sg:agent/decisions-->
+- shimdeploy: how the boot-shim fix reaches containers (docs) <!--sg:agent/shimdeploy-->
+- specfix: owner answers folded into legit-hero and test-hero specs (docs) <!--sg:agent/specfix-->
 - d2tools: D2 tooling landscape (docs) <!--sg:agent/d2tools-->
 - herogen: legit hero generator plan and spec (docs) <!--sg:agent/herogen-->
 - ledger: town.plan enabled (clean window) <!--sg:agent/ledenable2-->

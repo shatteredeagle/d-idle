@@ -15,6 +15,9 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
+	"d2lod-bot/internal/legit"
+	"d2lod-bot/internal/paths"
 	"d2lod-bot/internal/savesafe"
 )
 
@@ -114,7 +117,9 @@ func saveDiskGuard(home, state string, log *slog.Logger) func() bool {
 }
 
 // opsSave is `d2bot ops save check`: the validity of the live character file and the list of its backups. It reads
-// files only, needs no socket and no running bot. Exit 0: every live file valid, 1: one is not, 2: usage.
+// files only, needs no socket and no running bot. Exit 0: every live file valid, 1: one is not, 2: usage. --legit adds
+// the internal/legit audit of each valid live file after its validity line (docs/legit.md); it never changes the exit
+// code: legitimacy is about evidence, validity about corruption.
 func opsSave(args []string, out io.Writer) (int, error) {
 	if len(args) == 0 || args[0] != "check" {
 		return 2, errors.New(opsUsage)
@@ -124,8 +129,15 @@ func opsSave(args []string, out io.Writer) (int, error) {
 	char := fs.String("char", "", "character name (default: every character with a live file or a backup)")
 	save := fs.String("save", defaultSaveFolder, "the d2d save folder")
 	state := fs.String("state", defaultStateDir, "the instance state folder")
+	audit := fs.Bool("legit", false, "also audit each valid live file against the game rules (read only)")
+	tables := fs.String("tables", envOr("D2BOT_TABLES", ""), "extracted table cache for --legit (default <data>/cache/tables)")
 	if err := fs.Parse(args[1:]); err != nil || fs.NArg() != 0 {
 		return 2, fmt.Errorf("%v\n%s", err, opsUsage)
+	}
+	var lt *legit.Tables
+	var ltErr error
+	if *audit {
+		lt, ltErr = legitTables(*tables)
 	}
 	names := []string{*char}
 	if *char == "" {
@@ -143,6 +155,9 @@ func opsSave(args []string, out io.Writer) (int, error) {
 			verdict, code = "INVALID: "+r.LiveErr.Error(), 1
 		}
 		fmt.Fprintf(out, "live\t%s\t%d bytes\t%s\n", r.Live, r.LiveLen, verdict)
+		if *audit && r.LiveErr == nil {
+			legitLines(out, r.Live, lt, ltErr)
+		}
 		for _, b := range r.Backups {
 			v := "valid"
 			if b.Err != nil {
@@ -156,6 +171,45 @@ func opsSave(args []string, out io.Writer) (int, error) {
 	}
 	fmt.Fprintf(out, "save check: %d character(s), nothing was changed\n", len(names))
 	return code, nil
+}
+
+// legitTables loads the table cache --legit audits with: dir, else <data root>/cache/tables.
+func legitTables(dir string) (*legit.Tables, error) {
+	if dir == "" {
+		l, err := paths.FromEnv()
+		if err != nil {
+			return nil, err
+		}
+		dir = filepath.Join(l.Root, "cache", "tables")
+	}
+	db, err := data.Load(dir)
+	if err != nil {
+		return nil, fmt.Errorf("no tables in %s: %w", dir, err)
+	}
+	t := legit.TablesOf(db)
+	return &t, nil
+}
+
+// legitLines prints the audit of one save: a summary line, then every finding that is not info.
+func legitLines(out io.Writer, path string, t *legit.Tables, terr error) {
+	if terr != nil {
+		fmt.Fprintf(out, "legit\t%s\tunchecked (%v)\n", path, terr)
+		return
+	}
+	b, err := os.ReadFile(path)
+	if err == nil {
+		var rep legit.Report
+		if rep, err = legit.ValidateSave(*t, b); err == nil {
+			fmt.Fprintf(out, "legit\t%s\t%s\n", path, rep.Summary())
+			for _, f := range rep.Findings {
+				if f.Severity != legit.Info {
+					fmt.Fprintf(out, "legit-finding\t%s\t%s\t%s (rule status %s)\t%s\n", path, f.Rule, f.Severity, f.Status, f.Msg)
+				}
+			}
+			return
+		}
+	}
+	fmt.Fprintf(out, "legit\t%s\tunchecked (%v)\n", path, err)
 }
 
 // saveNames lists the characters with a live .d2s or a backup.

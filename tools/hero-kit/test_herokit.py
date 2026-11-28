@@ -98,6 +98,35 @@ class Templates(unittest.TestCase):
             t["build_spec"]["spec_snapshot"] = {"stats": {"strength": base + 5 * t["hero"]["clvl"] + 100}}
             self.assertIn("IMPOSSIBLE", hk.validate(t)[1], name)
 
+    def test_quest_points_per_quest_and_difficulty(self):
+        fx = hk.facts()
+        # Act 2 hero: Den and Radament may both be taken (the old count gave Act 1 only).
+        self.assertEqual(hk.quest_points({"difficulty": "normal", "act": 2}, fx)[:2], (0, 2))
+        # Nightmare Act 1 hero: all of Normal (5 stat, 4 skill) plus the Nightmare Den.
+        self.assertEqual(hk.quest_points({"difficulty": "nightmare", "act": 1}, fx)[:2], (5, 5))
+        self.assertEqual(hk.quest_points({"quests_taken": {"normal": ["den_of_evil"], "hell": ["izual"]}}, fx)[:2], (0, 3))
+        self.assertEqual(hk.quest_points({"quests_taken": {"normal": ["andariel"]}}, fx)[2], ["normal:andariel"])
+
+    def test_no_false_impossible_from_quest_undercount(self):
+        for cls, kitname in (("sorceress", "k2-act2-sorc"), ("paladin", "k3-nm-gate")):
+            t = kit(kitname)
+            t["hero"].update({"difficulty": "nightmare", "act": 2, "clvl": 40})
+            # every point a legit NM Act 2 hero can hold: 39 levels + Normal 4 + NM Den and Radament 2
+            t["build_spec"]["spec_snapshot"] = {"skills": {"x": 39 + 4 + 2}}
+            self.assertNotIn("IMPOSSIBLE", hk.validate(t)[1], cls)
+            t["build_spec"]["spec_snapshot"] = {"skills": {"x": 39 + 4 + 2 + 1}}
+            self.assertIn("IMPOSSIBLE", hk.validate(t)[1], cls)
+            t["hero"]["quests_taken"] = {"normal": ["den_of_evil"]}
+            t["build_spec"]["spec_snapshot"] = {"skills": {"x": 39 + 2}}
+            self.assertIn("IMPOSSIBLE", hk.validate(t)[1], cls)
+
+    def test_k2_prose_matches_plan_budget(self):
+        t = kit("k2-act2-sorc")
+        _, skills = hk.plan_spec(hk.plan_rows(t["build_spec"]["plan"]), t["hero"]["clvl"])
+        self.assertEqual(skills["Charged Bolt"], 7)
+        self.assertIn("Charged Bolt x7", t["build_spec"]["skill_order"])
+        self.assertLessEqual(sum(skills.values()), t["hero"]["clvl"] - 1 + hk.quest_points(t["hero"], hk.facts())[1])
+
     def test_played_implausible_is_an_error(self):
         t = kit("k1-doofer-clone")
         t["hero"]["clvl"] = 70
@@ -243,6 +272,31 @@ class Build(unittest.TestCase):
             finally:
                 del os.environ["D2_SBX_NEVER"]
 
+    def test_constrained_tag(self):
+        t = kit("k2-act2-sorc")
+        errs, tags = hk.validate(t)
+        self.assertEqual(errs, [])
+        self.assertIn("CHEATED", tags)
+        self.assertIn("CHEATED constrained", tags)
+        self.assertNotIn("IMPOSSIBLE", tags)
+
+    def test_impossible_is_not_constrained(self):
+        t = kit("k2-act2-sorc")
+        t["hero"]["gold"] = 10 ** 6
+        tags = hk.validate(t)[1]
+        self.assertIn("IMPOSSIBLE", tags)
+        self.assertNotIn("CHEATED constrained", tags)
+
+    def test_played_never_constrained(self):
+        for name in ("k1-doofer-clone", "k2l-act2-sorc-labplayed"):
+            self.assertNotIn("CHEATED constrained", hk.validate(kit(name))[1], name)
+
+    def test_constrained_second_build(self):
+        t = kit("k3-nm-gate")  # created paladin
+        errs, tags = hk.validate(t)
+        if t["provenance"] == "created" and not errs:
+            self.assertIn("CHEATED constrained", tags)
+
     def test_plan_lines_per_provenance(self):
         self.assertTrue(any("--seed-save" in x for x in hk.plan_lines(kit("k1-doofer-clone"))))
         self.assertTrue(any("reason:" in x for x in hk.plan_lines(kit("k2-act2-sorc"))))
@@ -250,6 +304,51 @@ class Build(unittest.TestCase):
 
     def test_cli_apply_refuses_created(self):
         self.assertEqual(hk.main(["build", "k2-act2-sorc", "--apply", "--date", "20261201", "--port", "8971"]), 1)
+
+
+class Rebuild(unittest.TestCase):
+    def setUp(self):
+        self.ops = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.ops, "tools", "play-sandbox"))
+        open(os.path.join(self.ops, "tools", "play-sandbox", "new.sh"), "w").close()
+        self.old = os.environ.get("D2_OPS_DIR")
+        os.environ["D2_OPS_DIR"] = self.ops
+
+    def tearDown(self):
+        if self.old is None:
+            os.environ.pop("D2_OPS_DIR", None)
+        else:
+            os.environ["D2_OPS_DIR"] = self.old
+
+    def test_two_classes_print_ordered_steps_with_legit(self):
+        for name, cls in (("k1-doofer-clone", "paladin"), ("k2-act2-sorc", "sorceress")):
+            ok, lines = hk.rebuild_lines(kit(name), "20261201", "8123")
+            self.assertTrue(ok, lines)
+            txt = "\n".join(lines)
+            self.assertIn(f"--class {cls}", txt)
+            self.assertIn("--legit", txt)
+            self.assertIn("provenance row", txt)
+            self.assertIn("new.sh --name d2play-20261201-", txt.replace("ops repo tools/play-sandbox/", ""))
+            nums = [int(x.split(".")[0]) for x in lines if x[:1].isdigit()]
+            self.assertEqual(nums, sorted(nums))
+
+    def test_missing_scenario_is_named(self):
+        ok, lines = hk.rebuild_lines(kit("k2l-act2-sorc-labplayed"), "20261201", "8123")
+        self.assertFalse(ok)
+        self.assertTrue(any("MISSING scenario sorceress.earned-act2" in x for x in lines))
+
+    def test_missing_plan_and_ops_script_are_named(self):
+        t = kit("k1-doofer-clone")
+        t["build_spec"]["plan"] = "no-such-plan"
+        os.environ["D2_OPS_DIR"] = os.path.join(self.ops, "absent")
+        ok, bad, _ = hk.rebuild_inputs(t)
+        self.assertEqual(len(bad), 2)
+        self.assertTrue(any("no-such-plan" in x for x in bad) and any("new.sh" in x for x in bad))
+
+    def test_cli_exit_codes_and_no_side_effects(self):
+        self.assertEqual(hk.main(["rebuild", "k1-doofer-clone"]), 0)
+        self.assertEqual(hk.main(["rebuild", "k2l-act2-sorc-labplayed"]), 1)
+        self.assertEqual(hk.main(["rebuild", "k1-doofer-clone", "--date", "bad"]), 2)
 
 
 if __name__ == "__main__":
