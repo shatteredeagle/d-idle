@@ -17,6 +17,7 @@ owns:
   - "internal/savesafe/savesafe_test.go"
 exclusive: []
 contracts: []
+result: "Cause is a deployment fact: Questy runs release 0.0.261128134819 built before savesafe merged (no savesafe strings in its binary; sorc releases 140322 and 143351 have them). Code verified offline with the Questy listing, not live."
 ---
 
 ## Description
