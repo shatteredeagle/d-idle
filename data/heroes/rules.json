@@ -1,0 +1,36 @@
+{
+ "schema": 1,
+ "note": "Plausibility rules for tools/hero-kit validate (docs/process/test-heroes.md section 6). Data, not code: class base stats, point budgets and caps. Tags per block: S = standard 1.14d knowledge from the SME docs, not measured here; U = a ceiling chosen as a guard, not a game rule.",
+ "classes_source": "S (docs/sme/class-*.md; character creation screen values)",
+ "classes": {
+  "amazon":      {"strength": 20, "dexterity": 25, "vitality": 20, "energy": 15},
+  "assassin":    {"strength": 20, "dexterity": 20, "vitality": 20, "energy": 25},
+  "barbarian":   {"strength": 30, "dexterity": 20, "vitality": 25, "energy": 10},
+  "druid":       {"strength": 15, "dexterity": 20, "vitality": 25, "energy": 20},
+  "necromancer": {"strength": 15, "dexterity": 25, "vitality": 15, "energy": 25},
+  "paladin":     {"strength": 25, "dexterity": 20, "vitality": 25, "energy": 15},
+  "sorceress":   {"strength": 10, "dexterity": 25, "vitality": 10, "energy": 35}
+ },
+ "points_source": "S: 5 stat points and 1 skill point per level up; quest rewards per difficulty: Den of Evil +1 skill (act 1), Radament +1 skill (act 2), Lam Esen +5 stat (act 3), Izual +2 skill (act 4)",
+ "stat_per_level": 5,
+ "skill_per_level": 1,
+ "quest_stat_points": {"3": 5},
+ "quest_skill_points": {"1": 1, "2": 1, "4": 2},
+ "gold_source": "S: carried gold is capped at 10,000 per character level; stash gold cap 2,500,000 in 1.14d",
+ "gold_per_level": 10000,
+ "stash_gold_cap": 2500000,
+ "max_clvl_source": "U: a guard, not a game rule. A played hero above this level for its act and difficulty is unlikely enough that a created one claiming it is tagged IMPOSSIBLE; raise with a played example",
+ "max_clvl": {
+  "normal":    {"1": 32, "2": 36, "3": 40, "4": 44, "5": 50},
+  "nightmare": {"1": 55, "2": 60, "3": 65, "4": 68, "5": 75},
+  "hell":      {"1": 85, "2": 88, "3": 90, "4": 92, "5": 99}
+ },
+ "min_clvl_source": "U: entering a later act or difficulty below this level is not impossible but is not something the bot plays; a created hero below it is IMPOSSIBLE for this tool",
+ "min_clvl": {
+  "normal":    {"1": 1, "2": 12, "3": 18, "4": 22, "5": 25},
+  "nightmare": {"1": 35, "2": 38, "3": 41, "4": 45, "5": 48},
+  "hell":      {"1": 60, "2": 63, "3": 66, "4": 70, "5": 72}
+ },
+ "sandbox_cap": 7,
+ "protected_sources_note": "the canary and the quest sandbox may be read (docker cp out, docker exec cat) but never written; tools/play-sandbox/new.sh D2_SBX_NEVER"
+}
