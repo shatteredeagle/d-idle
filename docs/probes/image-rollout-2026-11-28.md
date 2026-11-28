@@ -25,7 +25,7 @@ Steps for each: `prep.sh` (safety copy of the newest valid savebackup, its side 
 
 | Container | Old image | Recreated (UTC) | Rescue copy | Result |
 |---|---|---|---|---|
-| d2play-20261128-sorc | devp30 | 19:00:41 | `~/d2play-rescue-20261128-sorc-20261128T185706Z` | in progress |
+| d2play-20261128-sorc | devp30 | 19:00:41 | `~/d2play-rescue-20261128-sorc-20261128T185706Z` | CLEAN at 28 min (V): healthy, restarts 0 (was 2 on the old container), shim `e5b85eb5`, d2d `4be8fb23`, `boot.pid` = `7 18381258` (pid and start time), release `0.0.261128140322` unchanged, xp 37082 -> 39327 (continuous across the recreate, clvl 8), 0 ERROR in `bot.log` and `docker logs`, 0 SAVE FAILED, save check valid, savebackups written at 19:15 and 19:18, status answers. Save path of the new d2d seen: at 19:18 the `.d2s` was replaced and `.d2s.bak` became the previous whole save (before: one `.bak` from 14:15, the old first-save-only rule). |
 
 ## Rollback (per container)
 
