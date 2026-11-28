@@ -32,7 +32,6 @@
       "trigger": {
         "goals": "campaign",
         "knobs": {
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1
         },
@@ -150,7 +149,6 @@
       "trigger": {
         "goals": "campaign",
         "knobs": {
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1
         },
@@ -274,7 +272,6 @@
       "trigger": {
         "goals": "campaign",
         "knobs": {
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1
         },
@@ -393,7 +390,6 @@
       "trigger": {
         "goals": "campaign",
         "knobs": {
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1
         },
@@ -546,7 +542,6 @@
       "trigger": {
         "goals": "campaign",
         "knobs": {
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1,
           "ui.managementFast": 1
@@ -652,7 +647,6 @@
       "trigger": {
         "goals": "campaign",
         "knobs": {
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1,
           "ui.managementFast": 1,
@@ -752,7 +746,6 @@
       "trigger": {
         "goals": "campaign",
         "knobs": {
-          "loot.vault": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1,
           "ui.managementFast": 1,

@@ -33,13 +33,13 @@ import (
 // activeKeeper is the process's keeper for the Needs-you row (one hero per process).
 var activeKeeper atomic.Pointer[vaultkeep.Keeper]
 
-// keepOn is the kill switch: loot.vault and loot.vaultKeep on, and never in a measured run (D2BOT_RUN).
+// keepOn is the kill switch: loot.vaultKeep on, and never in a measured run (D2BOT_RUN).
 func keepOn(e *env.Env) func() bool {
 	return func() bool {
 		if e == nil || e.Tune == nil || os.Getenv("D2BOT_RUN") != "" {
 			return false
 		}
-		return e.Tune.Loot.Vault != 0 && e.Tune.Loot.VaultKeep != 0
+		return e.Tune.Loot.VaultKeep != 0
 	}
 }
 
@@ -135,7 +135,7 @@ func wireVaultKeep(ref *runnerRef, e *env.Env, c *d2dctl.Client, dataDir, curren
 	// Equip v2: the fork's direct verbs (ledgered, player-ordered only, never in a measured run). The knob also needs the Vault itself.
 	k.Direct = &d2dctl.DirectEquip{C: c, Ledger: cheat.NewLedger(cheat.DefaultLedgerPath()), Actor: "bot:vault", Instance: os.Getenv("D2BOT_INSTANCE"),
 		Character: hero(), Measured: measuredRun}
-	k.DirectOn = func() bool { return e.Tune.Loot.Vault != 0 && e.Tune.Loot.VaultDirectEquip != 0 }
+	k.DirectOn = func() bool { return e.Tune.Loot.VaultDirectEquip != 0 }
 	k.Pinner = func(slot string, unit uint32, name string) {
 		if d := ref.inv; d != nil {
 			_ = d.PinSlot(slot, unit, name)

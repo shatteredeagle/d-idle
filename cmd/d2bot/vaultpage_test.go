@@ -43,21 +43,13 @@ func TestVaultHomeOpensOnlyExistingVaults(t *testing.T) {
 	}
 }
 
-func TestVaultKnobOn(t *testing.T) {
-	val := 0.0
-	knob := func(k string) (float64, string, error) {
-		if k != "loot.vault" {
-			t.Errorf("read %q", k)
-		}
-		return val, "", nil
+func TestVaultOn(t *testing.T) {
+	if !vaultOn() {
+		t.Error("the vault page is writable by default")
 	}
-	on := vaultKnobOn(knob)
-	if on() {
-		t.Error("default 0 must be off")
-	}
-	val = 1
-	if !on() || vaultKnobOn(nil)() {
-		t.Error("knob 1 on, no knob off")
+	t.Setenv("D2BOT_RUN", "x")
+	if vaultOn() {
+		t.Error("a measured run keeps the page read only")
 	}
 }
 
@@ -88,12 +80,8 @@ func TestKeepReadyAndKillSwitch(t *testing.T) {
 	e := &env.Env{Tune: &env.Tuning{}}
 	e.Tune.Loot = env.DefaultLootTuning()
 	on := keepOn(e)
-	if on() {
-		t.Error("loot.vault 0 must keep Keep off")
-	}
-	e.Tune.Loot.Vault = 1
 	if !on() {
-		t.Error("loot.vault 1 with loot.vaultKeep default 1 is on")
+		t.Error("loot.vaultKeep default 1 is on")
 	}
 	e.Tune.Loot.VaultKeep = 0
 	if on() {

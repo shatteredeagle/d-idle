@@ -22,8 +22,8 @@ import (
 
 // The Ethereal Vault at the ground stage (docs/vault.md, slice V3 of docs/design/loot-vault-2026-11-16.md): for an item
 // the Vault preset says `vault`, the looter walks next to it as for a pickup, PEEKS it (`ground full`), records it in the
-// vault store and sends no pickup click: no pack space is used and the item stays on the floor. Default OFF (loot.vault 0);
-// with 0 nothing here runs and every decision is byte-identical to today's.
+// vault store and sends no pickup click: no pack space is used and the item stays on the floor. On by default (loot.vault was graduated 2026-11-28, card ledexec);
+// it does nothing without the vault verbs of the backend and never runs in a measured run (D2BOT_RUN).
 
 // VaultRecorder is the part of *vault.Store the looter uses.
 type VaultRecorder interface {
@@ -82,7 +82,7 @@ func (v *vaultState) init() {
 // cmd/d2bot/gearpolicy.go and invverbs.go).
 func measuredRun() bool { return os.Getenv("D2BOT_RUN") != "" }
 
-// UseVault wires the vault verbs and store. Without it loot.vault does nothing.
+// UseVault wires the vault verbs and store. Without it the vault does nothing.
 func (l *Looter) UseVault(w *VaultWiring) {
 	l.vault.mu.Lock()
 	l.vault.w = w
@@ -129,9 +129,9 @@ func (l *Looter) vaultNotice(text string) {
 	}
 }
 
-// vaultOn is the cheap gate: the knob, the wiring, the measured-run rule, a working fork. It never talks to the game.
+// vaultOn is the cheap gate: the wiring, the measured-run rule, a working fork. It never talks to the game.
 func (l *Looter) vaultOn() bool {
-	if l == nil || l.e == nil || l.e.Tune == nil || l.e.Tune.Loot.Vault == 0 {
+	if l == nil || l.e == nil || l.e.Tune == nil {
 		return false
 	}
 	v := &l.vault
@@ -140,10 +140,10 @@ func (l *Looter) vaultOn() bool {
 	v.init()
 	switch {
 	case v.w == nil:
-		l.vaultOnce("nowire", "loot.vault is on but this backend has no vault verbs: pickups work as before")
+		l.vaultOnce("nowire", "the vault is on but this backend has no vault verbs: pickups work as before")
 		return false
 	case v.isMeasured():
-		l.vaultOnce("measured", "loot.vault forced off: a measured run is in progress (D2BOT_RUN)")
+		l.vaultOnce("measured", "the vault is forced off: a measured run is in progress (D2BOT_RUN)")
 		return false
 	}
 	return v.inert == ""
@@ -171,7 +171,7 @@ func (l *Looter) vaultCheck(ctx context.Context) {
 		l.vaultOnce("caps", "vault caps unreadable; pickups work as before for now", "err", err)
 	case !caps.GroundFull:
 		v.checked, v.inert = true, "verbs absent"
-		l.vaultOnce("verbs", "loot.vault is inert: this d2d build lacks the vault verbs (start d2d with --vault-verbs)")
+		l.vaultOnce("verbs", "the vault is inert: this d2d build lacks the vault verbs (start d2d with --vault-verbs)")
 		l.vaultNotice("The vault is on, but this d2d build has no vault verbs. Looting works as before.")
 	default:
 		v.checked = true
@@ -195,7 +195,7 @@ func (l *Looter) VaultInfo() VaultInfo {
 	v.mu.Lock()
 	defer v.mu.Unlock()
 	in := VaultInfo{Active: on, Inert: v.inert, Recorded: v.recorded, Dups: v.dups, Fallback: v.fallback}
-	if !on && l.e != nil && l.e.Tune != nil && l.e.Tune.Loot.Vault != 0 && v.w != nil && v.isMeasured() {
+	if !on && l.e != nil && l.e.Tune != nil && v.w != nil && v.isMeasured() {
 		in.Inert = "measured run"
 	}
 	in.Blocked = !v.blocked.IsZero() && v.clock().Before(v.blocked)
@@ -230,7 +230,7 @@ func (l *Looter) vaultEngine() *Engine {
 	return v.eng
 }
 
-// VaultDecision is the ground decision under loot.vault 1: the Vault preset's verdict in the pickit's vocabulary, with
+// VaultDecision is the ground decision with the vault on: the Vault preset's verdict in the pickit's vocabulary, with
 // vault=true when the preset says record it. ok=false (no pass, vault off, engine failed) keeps today's verdict.
 func (p *ShadowPass) VaultDecision(u d2.Unit, stats d2.Stats) (vaulted bool, v Verdict, ok bool) {
 	if p == nil || !p.vault || u.Item == nil {
