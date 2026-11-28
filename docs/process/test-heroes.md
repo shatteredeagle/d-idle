@@ -14,6 +14,8 @@ Past Act 1 a hero's gear, skill and stat spend and play history decide most comb
 
 ## 3. Provenance classes and what each may prove
 
+A zero-write clone of a genuinely played hero is not cheated (owner, 2026-11-28).
+
 | class | how made | setup writes | tag | may prove |
 |---|---|---|---|---|
 | **played-clone** | byte copy of a savesafe-valid backup set of a genuinely played sandbox hero plus its bot state, seeded into a fresh volume | 0 | not CHEATED | any evidence (rules E2 to E4) |
