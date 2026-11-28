@@ -11,7 +11,7 @@ State dir `/data/instances/main/state/quests/`:
 Kept: `Questy.d2s.bak` (1020 B, level-1 creation copy), `.key`, `.map`, `.ma0` (U: whether per-character automap data should be reset is not documented; the game rewrote `.map` and created `.ma1` for the new hero), `/data/vaults/Questy` untouched, a copy of the broken dir is in `~/d2play-q-rescue-20261128/save`.
 
 ## Deploy
-`D2_LABRUN_HOST=orion tools/dev-update.sh --to d2play-20261125q -v`: 0.0.261128071012 -> 0.0.261128134819. Tuning overrides in `state/tuning.json` unchanged.
+`tools/dev-update.sh --to d2play-20261125q -v` (local mode on the worker host): 0.0.261128071012 -> 0.0.261128134819. Tuning overrides in `state/tuning.json` unchanged.
 
 ## Result
 V: after the deploy the bot logged a fresh Paladin at level 2, state `clearing` in act 1. No memory writes (provenance in docs/probes/test-characters.md). Watch: the first `.d2s` write lands at the next game save; disk was 92 percent used (140 GB free) at the time.
