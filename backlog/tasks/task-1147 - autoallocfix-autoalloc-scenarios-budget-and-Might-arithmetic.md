@@ -15,8 +15,10 @@ card: "autoallocfix"
 lane: next
 owns:
   - "tools/provingground/scenarios/autoalloc.json"
+  - "docs/probes/autoalloc-lab-2026-11-28.md"
 exclusive: []
 contracts: []
+result: "Verified on the lab (hidden slots, CHEATED banked setups, mechanics only): all five points.autoalloc-* scenarios GREEN as shipped (follows-build 60 vmin Might 7; sorc-fire goal reach:11, 150 vmin, Fire Bolt 8; refuses-locked-switch 60 vmin; necro x2 unchanged). Scenario data only, no product bug; runs cited in docs/probes/autoalloc-lab-2026-11-28.md. Nothing flipped."
 ---
 
 ## Description
@@ -29,6 +31,6 @@ Lab 2026-11-28 (docs/probes/autoalloc-lab-2026-11-28.md): the 10 virtual minute 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 points.autoalloc-refuses-locked-switch is GREEN as shipped (budget in wall seconds covers the 50 s trigger)
-- [ ] #2 follows-build expects Might 7 (no Den quest point) and the sorc twin its own arithmetic; both GREEN on the lab
+- [x] #1 points.autoalloc-refuses-locked-switch is GREEN as shipped (budget in wall seconds covers the 50 s trigger)
+- [x] #2 follows-build expects Might 7 (no Den quest point) and the sorc twin its own arithmetic; both GREEN on the lab
 <!-- AC:END -->

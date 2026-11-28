@@ -37,7 +37,7 @@
     ]
    },
    "budget": {
-    "virtual_min": 10
+    "virtual_min": 60
    },
    "matrix": {
     "classes": [
@@ -48,7 +48,7 @@
     ]
    },
    "provenance": "SETUP: level N with the points a played level gives (debug stat, statpts, skillpts). CHEATED setup: mechanics evidence only, never evidence about balance or parity.",
-   "notes": "Expected totals of the first 11 rows: Might 8, Sacrifice 1, Prayer 1, Smite 1 (V: the data file). resource.pointsDecisions is 0 on purpose: only the allocator may spend, the leveler gate stays closed while the build is locked. The Sorceress fire build twin is points.autoalloc-follows-build-sorc-fire.",
+   "notes": "Expected totals of the first 11 rows: Might 7 (the table total of 8 counts the Den of Evil quest point; the banked hero has no quest point), Sacrifice 1, Prayer 1, Smite 1 (V: the data file). resource.pointsDecisions is 0 on purpose: only the allocator may spend, the leveler gate stays closed while the build is locked. The Sorceress fire build twin is points.autoalloc-follows-build-sorc-fire.",
    "assert": [
     {
      "kind": "api_reply",
@@ -66,9 +66,9 @@
     {
      "kind": "skill_points",
      "skill": 98,
-     "min": 8,
+     "min": 7,
      "at_level": 11,
-     "why": "Might 8 (rows 2 to 11; id 98 is S: vanilla skills.txt)"
+     "why": "Might 7 (rows 2 to 11 without the Den of Evil quest row; id 98 is S: vanilla skills.txt)"
     },
     {
      "kind": "log_line",
@@ -101,7 +101,7 @@
     "level": 11
    },
    "trigger": {
-    "goals": "campaign",
+    "goals": "reach:11",
     "knobs": {
      "agency.autoAlloc": 1,
      "resource.pointsDecisions": 0
@@ -117,7 +117,7 @@
     ]
    },
    "budget": {
-    "virtual_min": 10
+    "virtual_min": 150
    },
    "matrix": {
     "classes": [
@@ -128,7 +128,7 @@
     ]
    },
    "provenance": "SETUP: level N with the points a played level gives (debug stat, statpts, skillpts). CHEATED setup: mechanics evidence only, never evidence about balance or parity.",
-   "notes": "Expected totals of the first 11 rows: Fire Bolt 9, Frozen Armor 1, Warmth 1 (V: the data file).",
+   "notes": "Expected totals of the first 11 rows: Fire Bolt 8 (9 minus the Den of Evil quest row), Frozen Armor 1, Warmth 1 (V: the data file). Budget 150 virtual min and the goal reach:11 (already met, the hero stays calm in town; campaign fights kept the desk busy): the allocator ticks every 3 wall seconds and the api triggers are wall seconds, so a 10 virtual min run (about 35 s wall) ended before the points and the replies (lab 2026-11-28, docs/probes/autoalloc-lab-2026-11-28.md).",
    "assert": [
     {
      "kind": "api_reply",
@@ -146,9 +146,9 @@
     {
      "kind": "skill_points",
      "skill": 36,
-     "min": 9,
+     "min": 8,
      "at_level": 11,
-     "why": "Fire Bolt 9 (id 36, V in points.sorc-fire-lands-at-30)"
+     "why": "Fire Bolt 8 (id 36, V in points.sorc-fire-lands-at-30)"
     },
     {
      "kind": "log_line",
@@ -219,7 +219,7 @@
     ]
    },
    "budget": {
-    "virtual_min": 10
+    "virtual_min": 60
    },
    "matrix": {
     "classes": [

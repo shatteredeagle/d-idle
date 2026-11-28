@@ -33,3 +33,23 @@ No product bug found: nothing here shows the allocator spending a wrong point, s
 - Build-lock drill green: the lock itself (refuse a second build with 409 `locked`, `already true` for the same build, 400 for an unknown one) is GREEN in one run (`20261128-091253`, `points.autoalloc-refuses-locked-switch`) but only with a budget raised to 60 virtual min in a local edit. The scenario as shipped is BLOCKED (`20261128-091015`). So the row's text is NOT met by a cited green run of the shipped scenario; it is met in substance by one GREEN run of the drill with a changed budget. After the card autoallocfix lands, one clean rerun of the shipped file makes the citation exact. The two Necromancer rows are GREEN as shipped (allocation by table, handoff at clvl 30). The follows-build rows (Paladin, Sorceress) are RED for the reasons above and are not part of the written criterion.
 
 Nothing is flipped; `data/darklaunch/agency.autoAlloc.json` is unchanged.
+
+## Rerun after the scenario fix (card autoallocfix, TASK-1147; branch agent/autoalloc2)
+
+Same recipe (`tools/provingground/run.sh` on the worker host under `tools/agentrun.sh`, nice 19, `D2D_SLOTS=2`, `-parallel 2`, hidden slots, lab d2d of the featuresoak build), bot from the head of this branch. All setups CHEATED (banked hero): mechanics evidence only. `writes after start: 0` in every run (V, `no_writes` assert). The scenario data changed in `tools/provingground/scenarios/autoalloc.json` only; no product code.
+
+What changed (V, diff of that file):
+- follows-build and refuses-locked-switch: budget 10 to 60 virtual min (the 3 s wall ticker and the wall-second `api` triggers need about 230 s wall).
+- follows-build: `Might 8` to `Might 7` (the table's 8 counts the Den of Evil quest point the banked hero does not have; product behaviour was right).
+- sorc-fire: `Fire Bolt 9` to `8` (same arithmetic), goal `campaign` to `reach:11` (already met at level 11, so the hero stays calm in town and the desk is not busy; with `campaign` fights kept it busy and 3 of 10 points were spent), budget 150 (the idle hero runs at about 75 virtual min per 45 s wall, so 60 gave only 8 of 10 points: run `20261128-092757`, RED `skillpts 2`).
+- The `idle` goal cannot be used: it needs minutes the `--goals` spec cannot give (V: `idle needs minutes or a schedule window`, BLOCKED in `20261128-092257`).
+
+| scenario | class/seed | budget | result | run dir (under `provingground-out/`, deleted after this summary) |
+|---|---|---|---|---|
+| points.autoalloc-follows-build | Paladin 11 | 60 | GREEN (Might 7, Sacrifice, Prayer, Smite, skillpts 0) | `20261128-092257`, and `20261128-093719` alone after one harness cut (class c: "bot run cut before its virtual budget", BLOCKED in the five-at-once run) |
+| points.autoalloc-follows-build-sorc-fire | Sorceress 3 | 150 | GREEN | `20261128-092902`, `20261128-093100` |
+| points.autoalloc-refuses-locked-switch | Paladin 11 | 60 | GREEN (200 ok, 409 `locked`, 200 `already`, 400 `unknown_build`) | `20261128-092257`, `20261128-093100` |
+| points.autoalloc-necro-clvl4 | Necromancer 5 | 10 | GREEN | `20261128-093100` |
+| points.autoalloc-handoff | Necromancer 6 | 10 | GREEN | `20261128-093100` |
+
+All five scenarios are GREEN as shipped on this branch. So the enable criterion `build-lock drill green` is now met by a cited green run of the shipped drill (`points.autoalloc-refuses-locked-switch`, `20261128-093100`); `Owner go` is the owner's. Class c note: the sorceress needs a calm moment (`runner.FightOn` gates the desk), which the scenario now provides by its goal; in a real game a hero in a long fight waits, as `docs/autoalloc.md` section 1 says. No product bug found; nothing flipped.
