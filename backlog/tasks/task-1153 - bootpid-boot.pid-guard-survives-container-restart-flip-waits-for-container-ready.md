@@ -1,10 +1,13 @@
 ---
 id: TASK-1153
-title: 'bootpid: boot.pid guard survives container restart; flip waits for container ready'
-status: Proposed
+title: >-
+  bootpid: boot.pid guard survives container restart; flip waits for container
+  ready
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T16:46:00Z'
+updated_date: '2026-11-28T16:59:00Z'
 labels:
   - container
   - bug
