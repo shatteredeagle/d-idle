@@ -12,3 +12,4 @@ The worker host root disk filled (go build cache 155 GB, many agents). The d2d f
 - Decision needed from you: (a) restore the Nov 25 level-1 `.bak` and let the bot level again, (b) create a fresh Questy via the OOG tooling and replay quest state, or (c) leave it. Your Search for Cain progress on Questy is gone with the character.
 - Prevention: fix agent `savesafe` (rolling backups, zero-byte restore, disk guard) running; fork request for atomic save in docs/design/fork-save-atomic.md.
 - Owner question (forkreq): atomic-save request A1: if the fork switch is days away, cherry-pick A1 onto the fork round the sandboxes run today? (fork changes need your go)
+- Amazon (clsfix): under gear.decisions=player the Amazon stays unarmed (the knob never fills an empty slot); scenario sets resource.gearDecisions 1 as a workaround. Decision: should the starter weapon/bow purchase be exempt from player-driven gear decisions (starter gear is bot-managed per your 2026-11-27 rule)?
