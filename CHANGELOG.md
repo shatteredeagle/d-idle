@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- decisions: fast lane, test heroes, hero generator scope, sandboxes (TASK-1159, owner approved) <!--sg:agent/decisions-->
 - shimdeploy: how the boot-shim fix reaches containers (docs) <!--sg:agent/shimdeploy-->
 - specfix: owner answers folded into legit-hero and test-hero specs (docs) <!--sg:agent/specfix-->
 - d2tools: D2 tooling landscape (docs) <!--sg:agent/d2tools-->

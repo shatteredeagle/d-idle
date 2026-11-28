@@ -74,6 +74,7 @@
 | d2tools | proposed | - | `docs/research/d2-tooling-landscape-2026-11-28.md` | - |
 | specfix | proposed | - | `docs/design/legit-hero-generator-2026-11-28.md`<br>`docs/process/test-heroes.md`<br>`docs/process/gamecode-guard.md` | - |
 | shimdeploy | proposed | - | `docs/probes/shim-deploy-2026-11-28.md` | - |
+| decisions | proposed | - | `docs/decisions.md`<br>`docs/process/test-heroes.md`<br>`docs/probes/test-characters.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -214,6 +215,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 04e02b997 11-28 13:44 `Merge agent/decisions: decisions: fast lane, test heroes, hero generator scope, sandboxes (TASK-1159, owner approved)` (decisions)
+- 4ff738c39 11-28 13:43 `Merge branch 'main' into decisions` (-)
 - 0002fdb9d 11-28 13:41 `Merge agent/shimdeploy: shimdeploy: how the boot-shim fix reaches containers (docs)` (shimdeploy)
 - dc7a09737 11-28 13:40 `Merge branch 'main' into shimdeploy` (-)
 - c1771d96b 11-28 13:40 `Merge agent/specfix: specfix: owner answers folded into legit-hero and test-hero specs (docs)` (specfix)
@@ -222,6 +225,4 @@
 - f04942deb 11-28 11:53 `Merge agent/herogen: herogen: legit hero generator plan and spec (docs)` (herogen)
 - eabe6d29e 11-28 11:52 `Merge branch 'main' into herogen` (-)
 - bda7e1cf7 11-28 11:52 `Merge agent/ledenable2: ledger: town.plan enabled (clean window)` (ledenable2)
-- 1d4f40b7c 11-28 11:51 `Merge branch 'main' into ledenable2` (-)
-- a8ea78f98 11-28 11:50 `Merge agent/bootpid: bootpid: boot.pid start-time check, flip tool waits for container readiness (TASK-1153)` (bootpid)
 <!-- statusgen:end -->

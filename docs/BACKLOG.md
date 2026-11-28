@@ -1697,6 +1697,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - d2tools: D2 tooling landscape survey (TASK-1151, merged 2026-11-28, acceptance 0 of 2) <!--sg:agent/d2tools-->
 - specfix: record owner answers to the legit-hero spec questions (TASK-1154, merged 2026-11-28, acceptance 3 of 3): Owner answers of 2026-11-28 recorded in the spec, test-heroes.md (E6, item rule) and gamecode-guard.md; docs only, not live. <!--sg:agent/specfix-->
 - shimdeploy: how the boot shim reaches sandboxes (probe) (TASK-1155, merged 2026-11-28, acceptance 1 of 1): Shim is baked into the image, not the release; all six run the old shim; rollout plan in the doc. Read-only, not run. <!--sg:agent/shimdeploy-->
+- decisions: fast lane, test heroes, hero generator scope, sandboxes (TASK-1159, merged 2026-11-28, acceptance 0 of 2) <!--sg:agent/decisions-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
