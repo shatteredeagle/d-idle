@@ -41,6 +41,7 @@ var (
 	execInteracts map[string]string // object adapter name -> "<chain>/<step>" of the interact steps
 	execCubes     map[string]string // sorted input names joined by "+" -> "<chain>/<step>" of the transmute steps
 	execKills     map[string]string // normalized monster name -> "<chain>/<step>" of the kill steps (no exec row needed)
+	execPlayerNPC map[string]int    // quest id -> class of the NPC whose reward the player claims (a talk step with claim "player")
 	execErr       error
 )
 
@@ -68,6 +69,12 @@ func execStep(chain, step string) (questspec.Step, error) {
 			for _, c := range cs {
 				for _, s := range c.Steps {
 					execIndex(c.ID+"/"+s.ID, s)
+					if s.Act == "talk" && s.Claim == questspec.ClaimPlayer && c.Quest != "" {
+						if execPlayerNPC == nil {
+							execPlayerNPC = map[string]int{}
+						}
+						execPlayerNPC[c.Quest] = s.Target.Class
+					}
 				}
 			}
 		}
@@ -252,6 +259,10 @@ func (b *execBackend) Act(ctx context.Context, verb string, t questspec.Target, 
 		}
 		if td == nil || td.Dialog == nil {
 			return &questspec.FatalError{Err: errors.New("no dialog capability")}
+		}
+		if why, held := a.r.rewardLeftToPlayer(t.Class); held {
+			a.r.noteStanding("quest reward", why)
+			return &questspec.FatalError{Err: errors.New(why)}
 		}
 		return a.tag(td.Dialog.Talk(ctx, name, args.Pick))
 	case "use":
