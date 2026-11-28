@@ -69,7 +69,6 @@
 | clsfix | proposed | - | `internal/bot/`<br>`internal/town/`<br>`internal/data/`<br>`internal/skilltree/`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/` | - |
 | replan | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/observe.go`<br>`internal/bot/replan_level_test.go` | - |
 | ownerdec | proposed | - | `internal/bot/`<br>`internal/town/`<br>`cmd/d2bot/`<br>`internal/questspec/`<br>`data/questspec/`<br>`data/darklaunch/bot.tickLogSec.json`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/`<br>`docs/gear-policy.md`<br>`docs/questboard.md` | - |
-| ledexec | proposed | - | `cmd/d2bot`<br>`cmd/d2dview`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/vault.md`<br>`docs/video-feed.md`<br>`docs/friend-guide.md`<br>`docs/merc.md`<br>`docs/inventory-actions.md`<br>`docs/design/item-verbs.md`<br>`docs/probes/merc-revive-live-checklist.md`<br>`internal/bot`<br>`internal/env`<br>`internal/invdesk`<br>`internal/loot`<br>`internal/town`<br>`internal/watch/palfeed`<br>`tools/itemverbs`<br>`tools/knobdump`<br>`tools/provingground` | - |
 | autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json`<br>`docs/probes/autoalloc-lab-2026-11-28.md` | - |
 | mergefix | in-progress | - | `tools/preflight-local.sh`<br>`tools/ci/tests/preflight_local_test.sh` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
