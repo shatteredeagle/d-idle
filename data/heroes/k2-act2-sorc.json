@@ -19,7 +19,7 @@
  "hero": {"name": "Sorkit", "class": "sorceress", "difficulty": "normal", "act": 2, "clvl": 24, "location": "Lut Gholein", "gold": 20000, "stash_gold": 50000},
  "build_spec": {
   "plan": "sorceress_normal30",
-  "skill_order": "plan table rows up to clvl 24 (Warmth, Charged Bolt x8, Frozen Armor, Frost Nova, Telekinesis, Ice Bolt, Ice Blast x10, Teleport, Glacial Spike), applied by pre.hero_profile played",
+  "skill_order": "plan table rows up to clvl 24 (Warmth, Charged Bolt x7, Frozen Armor, Frost Nova, Telekinesis, Ice Bolt, Ice Blast x10, Teleport, Glacial Spike), applied by pre.hero_profile played",
   "stat_order": "plan table rows up to clvl 24, applied by pre.hero_profile played",
   "gear_tier": "Normal Act 2 shop gear: staff or wand from Akara/Drognan, 2-socket armor and helm from Charsi, belt from Fara (docs/sme/builds-gear.md section 7, Normal Act 2-3 row). Shop gear, not dropped: part of why it is CHEATED",
   "merc": "Act 2 hireling (hireling.txt id chosen at prep), level near the hero",

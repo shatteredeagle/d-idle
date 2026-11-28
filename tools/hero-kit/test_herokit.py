@@ -98,6 +98,35 @@ class Templates(unittest.TestCase):
             t["build_spec"]["spec_snapshot"] = {"stats": {"strength": base + 5 * t["hero"]["clvl"] + 100}}
             self.assertIn("IMPOSSIBLE", hk.validate(t)[1], name)
 
+    def test_quest_points_per_quest_and_difficulty(self):
+        fx = hk.facts()
+        # Act 2 hero: Den and Radament may both be taken (the old count gave Act 1 only).
+        self.assertEqual(hk.quest_points({"difficulty": "normal", "act": 2}, fx)[:2], (0, 2))
+        # Nightmare Act 1 hero: all of Normal (5 stat, 4 skill) plus the Nightmare Den.
+        self.assertEqual(hk.quest_points({"difficulty": "nightmare", "act": 1}, fx)[:2], (5, 5))
+        self.assertEqual(hk.quest_points({"quests_taken": {"normal": ["den_of_evil"], "hell": ["izual"]}}, fx)[:2], (0, 3))
+        self.assertEqual(hk.quest_points({"quests_taken": {"normal": ["andariel"]}}, fx)[2], ["normal:andariel"])
+
+    def test_no_false_impossible_from_quest_undercount(self):
+        for cls, kitname in (("sorceress", "k2-act2-sorc"), ("paladin", "k3-nm-gate")):
+            t = kit(kitname)
+            t["hero"].update({"difficulty": "nightmare", "act": 2, "clvl": 40})
+            # every point a legit NM Act 2 hero can hold: 39 levels + Normal 4 + NM Den and Radament 2
+            t["build_spec"]["spec_snapshot"] = {"skills": {"x": 39 + 4 + 2}}
+            self.assertNotIn("IMPOSSIBLE", hk.validate(t)[1], cls)
+            t["build_spec"]["spec_snapshot"] = {"skills": {"x": 39 + 4 + 2 + 1}}
+            self.assertIn("IMPOSSIBLE", hk.validate(t)[1], cls)
+            t["hero"]["quests_taken"] = {"normal": ["den_of_evil"]}
+            t["build_spec"]["spec_snapshot"] = {"skills": {"x": 39 + 2}}
+            self.assertIn("IMPOSSIBLE", hk.validate(t)[1], cls)
+
+    def test_k2_prose_matches_plan_budget(self):
+        t = kit("k2-act2-sorc")
+        _, skills = hk.plan_spec(hk.plan_rows(t["build_spec"]["plan"]), t["hero"]["clvl"])
+        self.assertEqual(skills["Charged Bolt"], 7)
+        self.assertIn("Charged Bolt x7", t["build_spec"]["skill_order"])
+        self.assertLessEqual(sum(skills.values()), t["hero"]["clvl"] - 1 + hk.quest_points(t["hero"], hk.facts())[1])
+
     def test_played_implausible_is_an_error(self):
         t = kit("k1-doofer-clone")
         t["hero"]["clvl"] = 70

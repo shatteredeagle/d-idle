@@ -1,0 +1,35 @@
+{
+ "schema": 1,
+ "note": "Game constants the legit engine (internal/legit) needs that are in no extracted table. Card legitfacts (docs/legit.md). Tags: V = read today in the d2d fork source (commit bf7671a78, on the fork's private remote) and summarised in our own words, which the owner accepted as enough for V (2026-11-28); S = common game knowledge or another doc, not checked; U = unverified. Only V facts may make a rule emit 'impossible'. When d2d and game.exe disagree, game.exe wins and the case is a fork issue (owner 2026-11-28).",
+ "per_difficulty_source": "V: the save holds one quest-word block per difficulty (internal/cheat/d2s questOff) and every reward below is paid from the quest bits of the ACTIVE difficulty (fork: the quest handlers read the active difficulty's quest log), so each reward can be earned once in each of normal, nightmare and hell.",
+ "quests": [
+  {"id": "den_of_evil", "quest_word": 1, "act": 1, "skill_points": 1, "stat_points": 0, "per_difficulty": true, "tag": "V",
+   "source": "fork components/game/world/quests/act1.cpp: when Akara's Den of Evil talk reports the reward, the hero's unspent skill points (stat 5) go up by one; no difficulty test on that path."},
+  {"id": "radament", "quest_word": 9, "act": 2, "skill_points": 1, "stat_points": 0, "per_difficulty": true, "via_item": "Book of Skill", "tag": "V",
+   "source": "fork components/rules/quests.hpp RadamentQuest::read_book and the item-use path in components/game/world/commands.cpp: reading the Book of Skill while the quest's 'book due' bit is set clears that bit and adds one unspent skill point. The point arrives only when the book is read, so a hero with the quest done can be one point short."},
+  {"id": "lam_esen", "quest_word": 17, "act": 3, "skill_points": 0, "stat_points": 5, "per_difficulty": true, "tag": "V",
+   "source": "fork components/rules/quests_act3.hpp LamEsenQuest (kStatPoints 5) and hand_in_credit: the first hand-in of the tome to Alkor pays five unspent stat points (stat 4) when the reward bit is set, then clears it."},
+  {"id": "golden_bird", "quest_word": 20, "act": 3, "skill_points": 0, "stat_points": 0, "life": 20, "per_difficulty": true, "via_item": "Potion of Life", "tag": "V",
+   "source": "fork components/rules/quests_act3.hpp GoldenBirdQuest (kLifeBonus 20) and the item-use path in commands.cpp: drinking Alkor's Potion of Life raises max life by 20 (stored with 8 fraction bits)."},
+  {"id": "izual", "quest_word": 25, "act": 4, "skill_points": 2, "stat_points": 0, "per_difficulty": true, "tag": "V",
+   "source": "fork components/rules/quests_act4.hpp (kSkillPoints 2) and components/game/world/quests/act4.cpp: Tyrael's reward line, given while the 'kill done' bit is set, adds two unspent skill points and marks the quest done."},
+  {"id": "scroll_of_resistance", "quest_word": 37, "act": 5, "resist_all": 10, "per_difficulty": true, "tag": "S",
+   "source": "docs/plan/data/quest-points.json (Anya's scroll, +10 all resistances). Not read in the fork for this card."}
+ ],
+ "gold": [
+  {"id": "purse_per_level", "value": 10000, "tag": "V",
+   "source": "fork components/game/loot.hpp take(): gold picked up goes into the purse only up to character level x 10000; the rest stays on the ground."},
+  {"id": "stash_cap", "value": 2500000, "tag": "V",
+   "source": "fork components/game/world/commands.cpp, the stash gold button: a deposit moves at most what keeps the stash at or under 2,500,000 (a flat cap, not per level)."}
+ ],
+ "gates": [
+  {"id": "rite_of_passage_level", "quest_word": 39, "per_difficulty_level": [20, 40, 60], "tag": "V",
+   "source": "fork components/rules/quests_act5.hpp RiteQuest::level_enough: the Ancients accept a hero of level (difficulty index + 1) x 20 or more, so 20, 40 and 60."}
+ ],
+ "level_up": [
+  {"id": "skill_per_level", "value": 1, "tag": "V",
+   "source": "fork components/rules/combat.hpp gain_exp: each level gained adds one unspent skill point and the class's StatPerLevel stat points (charstats column)."}
+ ],
+ "respec": {"tag": "V", "note": "fork components/rules/rules.hpp respec: Akara's reset returns every skill point to the unspent pool and every stat to the class base with the difference to the stat pool, so the totals are kept; end-state budgets are unaffected."},
+ "reward_bits": {"tag": "U", "note": "Which bit of a quest word means 'reward paid' is U in internal/saves/progress.go. internal/legit therefore bounds the impossible test by every quest whose word is non-zero (the most generous reading) and checks the bit-0 reading only at severity unchecked."}
+}
