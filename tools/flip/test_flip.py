@@ -636,8 +636,10 @@ class NamesTest(unittest.TestCase):
 
     def test_shipped_table_has_both_sandboxes_with_roles(self):
         n = F.Names.load()
-        self.assertEqual(n.aliases(), ["doofer", "questy"])
-        self.assertEqual({a: n.table[a]["role"] for a in n.aliases()}, {"doofer": "canary", "questy": "quest sandbox"})
+        self.assertLessEqual({"doofer", "questy"}, set(n.aliases()))
+        self.assertEqual({a: n.table[a]["role"] for a in ("doofer", "questy")}, {"doofer": "canary", "questy": "quest sandbox"})
+        self.assertTrue(all(n.table[a].get("role") for a in n.aliases()), "every sandbox row has a role")
+        self.assertEqual(len({n.container(a) for a in n.aliases()}), len(n.aliases()))
         self.assertNotEqual(n.container("doofer"), n.container("questy"))
 
     def test_bad_tables_are_refused(self):
