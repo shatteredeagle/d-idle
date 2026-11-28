@@ -233,6 +233,7 @@ docs/live1.md  live-agent  live1
 docs/merc.md  credit-runner  ledexec
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/ops/docker-volumes.md  credit-runner  fix4
+docs/probes/autoalloc-lab-2026-11-28.md  credit-runner  autoallocfix
 docs/probes/cellar3-gate-capture.md  live-agent  cellar3gate
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1

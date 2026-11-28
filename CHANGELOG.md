@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- autoalloc2: autoalloc scenarios fixed, five green (TASK-1147) <!--sg:agent/autoalloc2-->
 - ownerdec: quest reward claim:player, starter weapon bot-managed, tick criteria (TASK-1144) <!--sg:agent/ownerdec-->
 - mergefix: preflight-local.sh for agents (TASK-1148) <!--sg:agent/mergefix-->
 - ledexec: retire 3 knobs, graduate paletteFeed and loot.vault, by_design for two rows (TASK-1146) <!--sg:agent/ledexec-->
