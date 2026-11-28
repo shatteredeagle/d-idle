@@ -19,6 +19,7 @@ owns:
   - "internal/data/"
   - "internal/skilltree/"
   - "tools/provingground/scenarios/amazon-assassin.json"
+  - "tools/provingground/golden/"
 exclusive: []
 contracts: []
 result: "NOT verified live (offline tests only). TASK-1139: Sword, Axe and Mace Mastery carry aura=1 passive=1 in skills.txt (V extracted table), auraFacts now needs a toggled aura. TASK-1137 cause V from the lab log: gear.decisions=player drops the bow purchase and the start Javelin left slot 4 in the field; the thrown path now rebuys and wears a gone stack (bot gear policy only; build-specific part is the table ammo key), and amazon.level-1-30 sets resource.gearDecisions 1. Druid clvl 14: not fixed; lead: 6096 to 11188 action cancelled re-plan (character level changed) lines per class run."
