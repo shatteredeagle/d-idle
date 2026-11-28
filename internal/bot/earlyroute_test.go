@@ -52,3 +52,58 @@ func TestEarlyRoadKitIsAnEntryRule(t *testing.T) {
 		}
 	}
 }
+
+// Review 15 H3: on the road, no portal, potions under the road's kit, the next level is the objective. The refusal is a
+// hold (not kit-only), and nothing ended it: the hero stood in the approach level. It now makes a town trip due, whose
+// reason is the log evidence ("town trip reason=..."). With a portal or with the kit in hand this rule stays silent.
+func TestObjectiveKitRefusalWithoutPortalWalksHome(t *testing.T) {
+	const lair1, lair3 = 62, 64
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, tc := range []struct {
+			name    string
+			potions int
+			portal  bool
+			want    bool
+		}{{"no portal, no potions", 0, false, true}, {"portal, no potions", 0, true, false}, {"no portal, kit in hand", 4, false, false}} {
+			t.Run(class.String()+"/"+tc.name, func(t *testing.T) {
+				g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1 })
+				g.w.set(func(w *world) {
+					w.class, w.level, w.area, w.maxL, w.life = class, 30, lair1, 1400, 1400
+					var keep []d2.Unit
+					for _, u := range w.items {
+						if u.Class != 1 && u.Class != 5 {
+							keep = append(keep, u)
+						}
+					}
+					for i := 0; i < tc.potions; i++ {
+						keep = append(keep, d2.Unit{ID: uint32(700 + i), Type: d2.TypeItem, Class: 1, Item: &d2.Item{Where: d2.ContBelt}})
+					}
+					if tc.portal {
+						keep = append(keep, d2.Unit{ID: 790, Type: d2.TypeItem, Class: 5, Item: &d2.Item{Where: d2.ContInventory}})
+					}
+					w.items = keep
+				})
+				g.r.poll()
+				s := g.r.latest()
+				if got := g.r.resInput(s).HasTP; got != tc.portal {
+					t.Fatalf("rig: portal %v, want %v", got, tc.portal)
+				}
+				why, kit := g.r.earlyRouteCheck(s, lair3)
+				if tc.potions == 0 && (why == "" || kit != tc.portal) {
+					t.Fatalf("objective level: why %q kitOnly %v", why, kit)
+				}
+				trip, ok := g.r.objectiveKitTrip(s)
+				if ok != tc.want {
+					t.Fatalf("objectiveKitTrip = %q %v, want %v", trip, ok, tc.want)
+				}
+				plan, _, due := g.r.choresDue(s)
+				if tc.want && (!due || !plan.Potions || !strings.Contains(plan.Reason, "objective level refused with no portal")) {
+					t.Fatalf("no trip home for the hold: due %v plan %+v", due, plan)
+				}
+				if !tc.want && strings.Contains(plan.Reason, "objective level refused") {
+					t.Fatalf("trip rule fired: %q", plan.Reason)
+				}
+			})
+		}
+	}
+}
