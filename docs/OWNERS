@@ -280,6 +280,7 @@ internal/bot  credit-runner  fix15
 internal/bot/  credit-runner  act2night
 internal/bot/  credit-runner  cainfix3
 internal/bot/  credit-runner  cainspin
+internal/bot/  credit-runner  clsfix
 internal/bot/  credit-runner  fix14
 internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
@@ -341,6 +342,7 @@ internal/d2dctl/use_verb_test.go  live-agent  inputl3
 internal/d2dinput/repairverbs.go  credit-runner  inputl4
 internal/d2dinput/useitem.go  live-agent  inputl3
 internal/d2dworld/  credit-runner  navbarracks
+internal/data/  credit-runner  clsfix
 internal/data/  credit-runner  dlv-upkeep-state
 internal/decide/build_test.go  live-agent  epic-class-necromancer
 internal/decide/catalogue.json  live-agent  epic-class-necromancer
@@ -406,6 +408,7 @@ internal/scenario/result.go  live-agent  pgtaps
 internal/scenario/scenario.go  credit-runner  pgearned
 internal/scenario/setup.go  credit-runner  pgearned
 internal/scenario/taps.go  live-agent  pgtaps
+internal/skilltree/  credit-runner  clsfix
 internal/supply  live-agent  town10
 internal/supply/  credit-runner  townnight
 internal/survival/  credit-runner  zonek
@@ -420,6 +423,7 @@ internal/task/guided_test.go  credit-runner  campaign1
 internal/task/world.go  credit-runner  cainfix3
 internal/town  live-agent  town11
 internal/town  live-agent  town5
+internal/town/  credit-runner  clsfix
 internal/town/  credit-runner  fix14
 internal/town/  credit-runner  townnight
 internal/town/chores.go  credit-runner  inputl4
@@ -505,12 +509,14 @@ tools/friendpack/install.sh  credit-runner  cut012
 tools/friendpack/pack_test.go  credit-runner  cut012
 tools/provingground/arbiter-outcomes/  live-agent  arbmig
 tools/provingground/earned  credit-runner  pgearned
+tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/setup-played.tsv  credit-runner  drilldrivers
 tools/provingground/golden/setup-played.tsv  credit-runner  drillskills
 tools/provingground/pgenv.sh  credit-runner  pgledgeron
 tools/provingground/pgenv_test.sh  credit-runner  pgledgeron
 tools/provingground/run.sh  credit-runner  pgledgeron
 tools/provingground/scenarios  credit-runner  pgfix
+tools/provingground/scenarios/amazon-assassin.json  credit-runner  clsfix
 tools/provingground/scenarios/board.json  credit-runner  bsmnight
 tools/provingground/scenarios/board.json  live-agent  bsmdef
 tools/provingground/scenarios/cain.json  credit-runner  cainfix3
