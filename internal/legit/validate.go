@@ -22,6 +22,21 @@ func questsWhere(h Hero, keep func(w uint16) bool) Quests {
 	return q
 }
 
+// questsBit0 is the reward-bit reading: a quest counts when bit 0 of its word is set, except a BitU quest, whose
+// bit 0 is not trusted: it counts when its word is non-zero iff widen, and never otherwise.
+func questsBit0(h Hero, widen bool) Quests {
+	var q Quests
+	for d := 0; d < 3; d++ {
+		for _, f := range questFacts {
+			w := h.Quests[d][f.Word]
+			if (f.BitU && widen && w != 0) || (!f.BitU && w&1 != 0) {
+				q[d] = append(q[d], f.ID)
+			}
+		}
+	}
+	return q
+}
+
 func activeDifficulty(h Hero) int {
 	for d := 2; d >= 0; d-- {
 		if h.Active[d]&0x80 != 0 {
@@ -80,7 +95,8 @@ func Validate(t Tables, h Hero) Report {
 		add("H4", Unchecked, "V", "no budget: %v", err)
 		return r
 	}
-	bit0, _ := Budget(t, BudgetIn{Class: c.Name, Level: h.Level, Quests: questsWhere(h, func(w uint16) bool { return w&1 != 0 }), Difficulty: diff})
+	bit0, _ := Budget(t, BudgetIn{Class: c.Name, Level: h.Level, Quests: questsBit0(h, false), Difficulty: diff})
+	bit0hi, _ := Budget(t, BudgetIn{Class: c.Name, Level: h.Level, Quests: questsBit0(h, true), Difficulty: diff})
 
 	// H4: experience fits the level (table V; the fork levels up as soon as the experience reaches the next row).
 	ran("H4")
@@ -127,8 +143,8 @@ func Validate(t Tables, h Hero) Report {
 		fail("P3", "V", "%d skill points (%d spent, %d unspent) above the %s level %d maximum %d with the quests touched", skills, spent, h.UnspentSkill, c.Name, h.Level, wide.SkillPoints)
 	case skills < SkillPerLevel*(h.Level-1):
 		fail("P3", "V", "%d skill points below the %d that level %d always has", skills, SkillPerLevel*(h.Level-1), h.Level)
-	case skills > bit0.SkillPoints || skills < bit0.SkillPoints-bit0.BookPoints:
-		add("P3", Suspicious, "U", "%d skill points; the reward-bit reading expects %d (%d of them from a book)", skills, bit0.SkillPoints, bit0.BookPoints)
+	case skills > bit0hi.SkillPoints || skills < bit0.SkillPoints-bit0.BookPoints:
+		add("P3", Suspicious, "U", "%d skill points; the reward-bit reading expects %d to %d (%d of them from a book)", skills, bit0.SkillPoints, bit0hi.SkillPoints, bit0.BookPoints)
 	case skills < bit0.SkillPoints:
 		add("P3", Info, "V", "%d skill point(s) short: a Book of Skill not read yet", bit0.SkillPoints-skills)
 	}

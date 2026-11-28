@@ -128,3 +128,9 @@ func TestOpsCLIHeroVerbs(t *testing.T) {
 		t.Fatalf("usage: %d", c)
 	}
 }
+
+func TestOpsUsageListsLegit(t *testing.T) {
+	if !strings.Contains(opsUsage, "ops save check --legit [--tables") {
+		t.Errorf("opsUsage does not list save check --legit [--tables]:\n%s", opsUsage)
+	}
+}
