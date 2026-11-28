@@ -17,3 +17,6 @@ Tune patterns in the script, never exempt a file just to pass. Counter-test: `to
 
 ## tools/ci/scrub_paths.py
 `tools/ci/scrub_paths.py [--check] [ROOT]` (default `docs/probes`) rewrites in place: `~/d2d-lab` to `<lab>`, `~/labrun/<host>` to `<labrun>`, `~/d2lod-wt` to `<wt>`, `~/d2lod-ops` to `<ops>`, `/home/<name>/` to `<home>/`, and prints a count per file. Only that text changes, so values and line counts stay; files only shrink. Run it on every new drill or soak log before committing (leakcheck fails otherwise). First run (2026-11-01): 801 paths in 105 files, 100 files under `docs/probes/drills/` and 5 in navsoak, navsoak2, navsoak3 and soakfull.
+
+## Reading decompiled-code repositories for reference
+Owner decision 2026-11-28. Agents may READ the decompiled-code repositories (redivivus, d2-114d-codex) to confirm how something should work. They never copy code or data from them into this repo, a doc, a fixture or a comment; notes stay our own summary. redivivus is a recreation of the Blizzard source, not the original, so it is not always accurate: anything taken from it is a hint tagged UNVERIFIED unless a second source agrees (a table, a real save, a live measurement). The guard on repo content above is unchanged.
