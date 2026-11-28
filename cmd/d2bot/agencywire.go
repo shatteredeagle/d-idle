@@ -16,7 +16,7 @@ import (
 	"d2lod-bot/internal/watch"
 )
 
-// The skill planner in shadow (docs/agency.md, knob agency.planner): from the skills the hero actually has it derives the
+// The skill planner in shadow (docs/agency.md, always on; mode 2 "drive" was superseded by the loadout design): from the skills the hero actually has it derives the
 // rotation, the aura and a viability line, logs `planner shadow:` once a minute next to what the combat profile picks, and
 // serves GET /api/hero/plan. Nothing reads its result: the hero plays as before.
 
@@ -24,7 +24,6 @@ import (
 type agencyWire struct {
 	pl    *agency.Planner
 	db    *data.DB
-	tune  func() env.AgencyTuning
 	hero  func() string
 	log   *slog.Logger
 	lim   *agency.Limiter
@@ -32,12 +31,10 @@ type agencyWire struct {
 	combo sync.Map                        // table name -> combat line
 	owned func(*d2.Player) map[string]int // hard points by skill name; the leveler's reading of the skill list
 
-	drvLim *agency.Limiter // mode 2: the plan is re-read at most every ten seconds
-	mu     sync.Mutex
-	drive  agency.Drive // mode 2: the last decision, read by the fighter
-	snap   *d2.Snapshot
-	view   *agency.View
-	viewT  time.Time
+	mu    sync.Mutex
+	snap  *d2.Snapshot
+	view  *agency.View
+	viewT time.Time
 }
 
 // wireAgency returns nil without game tables or when the capability table or the model cannot load (one warning).
@@ -64,13 +61,7 @@ func wireAgency(db *data.DB, e *env.Env, hero func() string, now func() time.Tim
 	if now == nil {
 		now = time.Now
 	}
-	w := &agencyWire{pl: p, db: db, hero: hero, log: log, lim: agency.NewLimiter(time.Minute), drvLim: agency.NewLimiter(10 * time.Second), now: now,
-		tune: func() env.AgencyTuning {
-			if e.Tune == nil {
-				return env.DefaultAgencyTuning()
-			}
-			return e.Tune.Agency
-		}}
+	w := &agencyWire{pl: p, db: db, hero: hero, log: log, lim: agency.NewLimiter(time.Minute), now: now}
 	w.owned = func(pl *d2.Player) map[string]int { return leveler.OwnedSkills(db, pl) }
 	return w
 }
@@ -86,7 +77,7 @@ func chainSnap(fns ...func(*d2.Snapshot)) func(*d2.Snapshot) {
 	}
 }
 
-// OnSnapshot keeps the last snapshot and, when the knob says shadow, writes the minute's line. Quick: the planner runs at most
+// OnSnapshot keeps the last snapshot and writes the minute's line. Quick: the planner runs at most
 // once a minute here.
 func (w *agencyWire) OnSnapshot(s *d2.Snapshot) {
 	if w == nil || s == nil || s.Player == nil {
@@ -95,11 +86,7 @@ func (w *agencyWire) OnSnapshot(s *d2.Snapshot) {
 	w.mu.Lock()
 	w.snap = s
 	w.mu.Unlock()
-	mode := w.tune().Planner
-	if mode == agency.ModeDrive && w.drvLim.Allow(w.now()) {
-		w.driveStep(s)
-	}
-	if mode != 1 || !w.lim.Allow(w.now()) {
+	if !w.lim.Allow(w.now()) {
 		return
 	}
 	v, pl, err := w.eval(s)
@@ -111,37 +98,6 @@ func (w *agencyWire) OnSnapshot(s *d2.Snapshot) {
 	w.log.Info(agency.ShadowLine(v, pl))
 }
 
-// driveStep (mode 2) re-reads the plan and keeps the decision the fighter asks for; a failed plan keeps the profile.
-func (w *agencyWire) driveStep(s *d2.Snapshot) {
-	v, pl, err := w.eval(s)
-	d := agency.Drive{Why: "keep profile: no plan"}
-	if err != nil {
-		w.log.Warn("planner drive: no plan", "err", err)
-	} else {
-		v.Mode, v.ShadowOnly = "drive", false
-		w.store(v)
-		d = agency.DriveOf(pl)
-	}
-	w.mu.Lock()
-	changed := w.drive.Attack != d.Attack || w.drive.Aura != d.Aura
-	w.drive = d
-	w.mu.Unlock()
-	if changed {
-		w.log.Info("planner drive: " + d.Why)
-	}
-}
-
-// Drive is the fighter's seam (combat.Fighter.Drive): the planner's attack and aura at knob mode 2, "" otherwise (the
-// profile plays, mode 0 and 1 are as before).
-func (w *agencyWire) Drive() (attack, aura string) {
-	if w == nil || w.tune().Planner != agency.ModeDrive {
-		return "", ""
-	}
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	return w.drive.Attack, w.drive.Aura
-}
-
 func (w *agencyWire) store(v agency.View) {
 	w.mu.Lock()
 	w.view, w.viewT = &v, w.now()
@@ -149,39 +105,26 @@ func (w *agencyWire) store(v agency.View) {
 }
 
 // View is the API's source: a fresh evaluation of the last snapshot at most every ten seconds; the "off" view with the
-// reason when the knob is 0.
+// "off" view when there are no game tables.
 func (w *agencyWire) View() any {
 	if w == nil {
 		return agency.View{Schema: "didle.plan/1", Mode: "off", Note: "no game tables", Rotation: []agency.ViewSkill{}, Warnings: []agency.ViewWarn{}, ShadowOnly: true}
-	}
-	if w.tune().Planner == 0 {
-		return agency.View{Schema: "didle.plan/1", Mode: "off", Note: "the planner is off (knob agency.planner 0)", Rotation: []agency.ViewSkill{}, Warnings: []agency.ViewWarn{}, ShadowOnly: true}
 	}
 	w.mu.Lock()
 	s, v, at := w.snap, w.view, w.viewT
 	w.mu.Unlock()
 	if s == nil {
-		return agency.View{Schema: "didle.plan/1", Enabled: true, Mode: w.modeName(), Note: "no snapshot yet", Rotation: []agency.ViewSkill{}, Warnings: []agency.ViewWarn{}, ShadowOnly: true}
+		return agency.View{Schema: "didle.plan/1", Enabled: true, Mode: "shadow", Note: "no snapshot yet", Rotation: []agency.ViewSkill{}, Warnings: []agency.ViewWarn{}, ShadowOnly: true}
 	}
 	if v != nil && w.now().Sub(at) < 10*time.Second {
 		return *v
 	}
 	nv, _, err := w.eval(s)
 	if err != nil {
-		return agency.View{Schema: "didle.plan/1", Enabled: true, Mode: w.modeName(), Note: "no plan: " + err.Error(), Rotation: []agency.ViewSkill{}, Warnings: []agency.ViewWarn{}, ShadowOnly: true}
-	}
-	if w.tune().Planner == agency.ModeDrive {
-		nv.Mode, nv.ShadowOnly = "drive", false
+		return agency.View{Schema: "didle.plan/1", Enabled: true, Mode: "shadow", Note: "no plan: " + err.Error(), Rotation: []agency.ViewSkill{}, Warnings: []agency.ViewWarn{}, ShadowOnly: true}
 	}
 	w.store(nv)
 	return nv
-}
-
-func (w *agencyWire) modeName() string {
-	if w.tune().Planner == agency.ModeDrive {
-		return "drive"
-	}
-	return "shadow"
 }
 
 // eval reads the hero out of the snapshot and runs the planner.

@@ -10,12 +10,6 @@ import (
 	"d2lod-bot/internal/power"
 )
 
-// Modes of the knob agency.planner.
-const (
-	ModeOff    = 0
-	ModeShadow = 1
-)
-
 // Input is what the planner reads about the hero at one moment. All of it comes from the snapshot the bot already has.
 type Input struct {
 	Hero     string

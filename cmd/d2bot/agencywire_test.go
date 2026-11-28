@@ -39,19 +39,11 @@ func TestChainSnapRunsEveryHookAndSkipsNil(t *testing.T) {
 	}
 }
 
-// The knob defaults to off: shipping this card changes nothing until someone sets agency.planner.
-func TestAgencyPlannerDefaultsOff(t *testing.T) {
-	if env.DefaultTuning().Agency.Planner != 0 {
-		t.Fatal("agency.planner must default to 0")
-	}
-}
-
-// With the knob at 1 the wire logs one `planner shadow:` line a minute and serves the view; at 0 it does neither.
+// The wire logs one `planner shadow:` line a minute and serves the view.
 func TestAgencyWireShadowLineAndView(t *testing.T) {
 	var logs strings.Builder
 	log := slog.New(slog.NewTextHandler(&logs, nil))
 	e := &env.Env{Tune: &env.Tuning{}}
-	e.Tune.Agency.Planner = 1
 	now := time.Unix(5000, 0)
 	db := &data.DB{Skills: []*data.Skill{{Key: "Zeal"}}, Classes: []*data.CharClass{{}, {}, {}, {Int: 15}}}
 	w := wireAgency(db, e, func() string { return "Testy" }, func() time.Time { return now }, log)
@@ -78,14 +70,5 @@ func TestAgencyWireShadowLineAndView(t *testing.T) {
 	w.OnSnapshot(snap)
 	if n := strings.Count(logs.String(), "planner shadow:"); n != 2 {
 		t.Errorf("a minute later: %d lines", n)
-	}
-	e.Tune.Agency.Planner = 0
-	now = now.Add(time.Hour)
-	w.OnSnapshot(snap)
-	if n := strings.Count(logs.String(), "planner shadow:"); n != 2 {
-		t.Errorf("knob 0 must log nothing: %d lines", n)
-	}
-	if v := w.View().(agency.View); v.Mode != "off" || v.Enabled {
-		t.Errorf("knob 0 view %+v", v)
 	}
 }

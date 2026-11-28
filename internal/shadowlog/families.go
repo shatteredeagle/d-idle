@@ -60,7 +60,7 @@ func addPlanner(a *acc, msg string, _ map[string]any, n int) bool {
 func plannerVerdict(a *acc) (string, string) {
 	switch {
 	case a.lines == 0:
-		return NoLines, "no planner line: the shadow did not run (agency.planner 0) or the log holds no planning pass"
+		return NoLines, "no planner line: the shadow did not run or the log holds no planning pass"
 	case a.differ == 0:
 		return Clean, fmt.Sprintf("the plan agreed with the combat profile on all %d line(s)", a.lines)
 	}
