@@ -1,11 +1,11 @@
 ---
 id: TASK-1150
 title: 'herotpl: test hero spec, kit templates and hero-kit tool'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T16:25:00Z'
-updated_date: '2026-11-28T16:31:00Z'
+updated_date: '2026-11-28T16:45:00Z'
 labels:
   - ops
   - feature
