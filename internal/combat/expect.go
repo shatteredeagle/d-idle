@@ -76,12 +76,11 @@ func (f *Fighter) expectMode() int {
 	if f == nil || f.e == nil {
 		return expectOff
 	}
-	m := f.tune().DeliveryExpect
-	if m == expectLog && f.ld.experimental.Load() {
-		// own and Auto loadouts demote (design Q6, user 2026-11-28); the knob's 0 still turns the ledger off for all
+	if f.ld.experimental.Load() {
+		// own and Auto loadouts always demote (design Q6, user 2026-11-28, card loadoutwire); the knob governs the rest
 		return expectDemote
 	}
-	return m
+	return f.tune().DeliveryExpect
 }
 
 // expectRecord notes the expectation of a cast just sent. A skill that costs nothing has nothing to observe by mana.
@@ -147,6 +146,7 @@ func (f *Fighter) expectSettle(k expectKey, ok, cut bool, now time.Time) {
 			l.until[k] = now.Add(b)
 			l.fails[k] = 0
 			c.Demotions++
+			f.ld.noteDemoted(k.skill, l.until[k])
 			f.log().Info("delivery expect demoted", "skill", k.skill, "reason", k.reason, "backoffMs", b.Milliseconds(), "mode", f.expectMode())
 		}
 	}

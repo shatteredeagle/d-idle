@@ -135,18 +135,60 @@ func TestLoadoutSeamErrorPlaysTheProfile(t *testing.T) {
 	}
 }
 
-// Breaker hook (design Q6): at the knob default 0 nothing is recorded for anyone; at 1 an own or Auto loadout
-// demotes (mode 2) while a hero on its example only logs; at 2 everyone demotes, as before.
+// Breaker hook (design Q6, card loadoutwire): an own or Auto loadout demotes (mode 2) whatever the knob says; a hero on
+// its example keeps the knob (default 0: nothing recorded).
 func TestLoadoutBreakerOnlyForOwnAndAuto(t *testing.T) {
 	for _, tc := range []struct {
 		knob         int
 		experimental bool
 		want         int
-	}{{0, false, expectOff}, {0, true, expectOff}, {1, false, expectLog}, {1, true, expectDemote}, {2, false, expectDemote}, {2, true, expectDemote}} {
+	}{{0, false, expectOff}, {0, true, expectDemote}, {1, false, expectLog}, {1, true, expectDemote}, {2, false, expectDemote}, {2, true, expectDemote}} {
 		h := newHarness(t, expectMode(tc.knob))
 		h.f.ld.experimental.Store(tc.experimental)
 		if got := h.f.expectMode(); got != tc.want {
 			t.Errorf("knob %d experimental %v: mode %d, want %d", tc.knob, tc.experimental, got, tc.want)
+		}
+	}
+}
+
+// The loadout page reads the breaker's demotions: only while mode 2 acts, only until the back-off ends.
+func TestDemotedSkillsForTheLoadoutPage(t *testing.T) {
+	f := newHarness(t).f
+	now := f.now()
+	for range expectStrikes {
+		f.expectSettle(expectKey{"Zeal", expectReasonMana}, false, false, now)
+	}
+	if got := f.DemotedSkills(); got != nil {
+		t.Errorf("example hero, knob 0: %v, want none", got)
+	}
+	f.ld.experimental.Store(true)
+	if got := f.DemotedSkills(); len(got) != 1 || got[0] != "Zeal" {
+		t.Errorf("own list: %v, want [Zeal]", got)
+	}
+	f.ld.mu.Lock()
+	f.ld.demoted["Zeal"] = now.Add(-time.Second)
+	f.ld.mu.Unlock()
+	if got := f.DemotedSkills(); len(got) != 0 {
+		t.Errorf("after the back-off: %v", got)
+	}
+}
+
+// Side-loop classes show their example read-only; the slot-list classes do not (design section 2), read from the data.
+func TestProfileSideLoops(t *testing.T) {
+	byClass := map[string]bool{}
+	for i := range Profiles() {
+		if pr := &Profiles()[i]; pr.SideLoops() {
+			byClass[pr.Class] = true
+		}
+	}
+	for _, c := range []string{"necromancer", "druid", "assassin"} {
+		if !byClass[c] {
+			t.Errorf("%s: no profile with a side loop", c)
+		}
+	}
+	for _, c := range []string{"paladin", "sorceress", "barbarian"} {
+		if byClass[c] {
+			t.Errorf("%s: a profile with a side loop", c)
 		}
 	}
 }
