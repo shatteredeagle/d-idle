@@ -1,7 +1,7 @@
 ---
 id: TASK-1100
 title: 'fix4: security fixes from fable review 4 (scrubber, watch token, difficulty go, flip run check, log tail)'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-11-28T03:55:00Z'
@@ -54,3 +54,5 @@ Fixes for findings 1, 3, 4, 5, 7 of docs/design/fable-review-2026-11-28/04-secur
 - [x] #6 docs/ops/docker-volumes.md: remove by name, label and back up the hero volumes, never prune -a
 - [ ] #7 live check: open /watch?t=<token> in a browser on a sandbox and see the clean address; run tester-report.sh in a tester container
 <!-- AC:END -->
+
+remaining: live check: open /watch?t=<token> in a browser on a sandbox and see the clean address; run tester-re. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 20786 days (limit 3), not in the merge queue; set In Progress when work restarts.)

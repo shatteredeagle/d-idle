@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Read-only drift report: backlog tasks whose status disagrees with git. Never writes, always exits 0.
 
-  python3 -I tools/backlog/drift.py [--repo DIR] [--ref origin/main] [--days 14]
+  python3 -I tools/backlog/drift.py [--repo DIR] [--ref origin/main] [--days 3]
 
 One line per finding, "<code> TASK-N <card> [<status>]: <what>":
   A  status Proposed/In Progress but every acceptance box is ticked (close it?)
   B  status Done but some acceptance box is unticked
-  C  In Progress, owns: paths exist, no commit on --ref (or HEAD) touched them in the last --days days
-  E  In Progress with no activity for --days days (no commit on its agent branch, no commit on --ref whose subject names the card or
-     the task, and no open entry in the merge queue); `tools/backlog/reap_stale.py` moves these to Deferred
+  C  In Progress, owns: paths exist, no commit on --ref (or HEAD) touched them in the last 14 days
+  E  In Progress with no activity for --days days (default 3: no unmerged commit on its agent branch, no open entry in the merge
+     queue); `tools/backlog/reap_stale.py` moves these to To Do (partially merged) or Deferred
   D  a merge subject on --ref names the task (Merge agent/<card>, or task-N / TASK-N) but the task is not Done
 --summary prints the one-line CI form (tools/ci/check.sh; a warning only, the exit code is always 0).
 --json prints {"ref", "total", "counts": {code: n}, "ids": {code: [TASK-N, ...]}} for a timer or loop to read.
@@ -27,6 +27,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import parse  # noqa: E402
+
+DAYS = 3  # the In Progress rule: an unmerged branch commit in the last 3 days, or an open merge-queue entry
 
 
 def git(repo, *a):
@@ -82,23 +84,17 @@ def branch_of(t):
 
 
 def last_activity(repo, ref, t):
-    """Epoch of the newest sign of life of a card: a commit on its agent branch (local or remote), a commit on `ref` whose subject names the
-    card or the task, else the card's created_date. 0 when nothing is known. Commits to shared owns paths do not count: other cards touch them."""
+    """Epoch of the newest sign of life of a card: an UNMERGED commit on its agent branch (local or remote; commits already on `ref` do not
+    count, the work is merged), else, when the card has no branch ref and no merge of its branch on `ref`, its created_date (a grace period for a card just started).
+    0 when nothing is known. Commits on `ref` that name the card never count: a merged slice is not active work."""
     best = 0
     br = branch_of(t)
     refs = [r for r in (br, "origin/" + br) if br and git(repo, "rev-parse", "--verify", "-q", r).strip()]
     for r in refs:
-        v = git(repo, "log", "-1", "--format=%ct", r).strip()
+        v = git(repo, "log", "-1", "--format=%ct", r, "^" + ref).strip()
         best = max(best, int(v) if v.isdigit() else 0)
-    esc = lambda x: x.replace(".", r"\.")  # card and branch names are [\w.-]
-    pats = [r"\btask-%s\b" % re.sub(r"\D", "", t["id"])]
-    if t["card"]:
-        pats.append("^%s[: ]" % esc(t["card"]))
-    if br:
-        pats.append(esc(br) + r"\b")
-    v = git(repo, "log", "-1", "--format=%ct", "-i", "-E", *["--grep=" + p for p in pats], ref).strip()
-    best = max(best, int(v) if v.isdigit() else 0)
-    if not best and t.get("created"):
+    merged = br and git(repo, "log", "-1", "--merges", "--format=%h", "-E", "--grep=Merge .*" + br.replace(".", r"\.") + r"\b", ref).strip()
+    if not best and not refs and not merged and t.get("created"):
         try:
             c = datetime.fromisoformat(t["created"].replace("Z", "+00:00"))
             best = int((c if c.tzinfo else c.replace(tzinfo=timezone.utc)).timestamp())
@@ -107,7 +103,7 @@ def last_activity(repo, ref, t):
     return best
 
 
-def stale(repo, ref, tasks, days=14, now=None, queue=None):
+def stale(repo, ref, tasks, days=DAYS, now=None, queue=None):
     """In Progress cards with no activity for `days` days and no open merge-queue entry: [(task, age_days, last_epoch)]."""
     now = now or time.time()
     queue = queue_entries() if queue is None else queue
@@ -124,7 +120,7 @@ def stale(repo, ref, tasks, days=14, now=None, queue=None):
     return out
 
 
-def report(repo, ref=None, days=14, queue=None):
+def report(repo, ref=None, days=DAYS, queue=None, c_days=14):
     repo = Path(repo)
     if ref is None or not git(repo, "rev-parse", "--verify", "-q", ref).strip():
         ref = "HEAD"
@@ -141,10 +137,10 @@ def report(repo, ref=None, days=14, queue=None):
         if st == "Done" and t["ticked"] < t["total"]:
             add("B", t, "%d of %d acceptance boxes unticked" % (t["total"] - t["ticked"], t["total"]))
         if st == "In Progress" and t["owns"]:
-            if not git(repo, "log", "-1", "--since=%d.days" % days, "--format=%h", ref, "--", *t["owns"]).strip():
-                add("C", t, "no commit touching its owns paths in the last %d days" % days)
+            if not git(repo, "log", "-1", "--since=%d.days" % c_days, "--format=%h", ref, "--", *t["owns"]).strip():
+                add("C", t, "no commit touching its owns paths in the last %d days" % c_days)
     for t, age, _ in stale(repo, ref, tasks, days, queue=queue):
-        add("E", t, "no activity for %d days (no branch commit, no commit naming it, not in the merge queue)" % age)
+        add("E", t, "no activity for %d days (no unmerged branch commit, not in the merge queue)" % age)
     by_card = {t["card"]: t for t in tasks if t["card"]}
     by_branch = {}
     for t in tasks:
@@ -174,7 +170,7 @@ def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--repo", default=".")
     ap.add_argument("--ref", default="origin/main")
-    ap.add_argument("--days", type=int, default=14)
+    ap.add_argument("--days", type=int, default=DAYS)
     ap.add_argument("--summary", action="store_true", help="CI warning form: counts per code and the first findings, prefixed 'WARN drift'")
     ap.add_argument("--json", action="store_true", help="counts and task ids per code as one JSON object")
     a = ap.parse_args(argv)

@@ -1,7 +1,7 @@
 ---
 id: TASK-1213
 title: 'imgroll3: switch the sandboxes'' d2d to the integrate-20261129 fork line (d2dbot:devp30u)'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-29T06:07:00Z'
@@ -39,3 +39,5 @@ Why: the owner approved (2026-11-28) moving the sandboxes to the fork line didle
 - [x] #5 Questy d2play-20261125q recreated last, clean after 30 minutes
 - [x] #6 caps on a sandbox lists cube.make and save backups keep updating
 <!-- AC:END -->
+
+Done 2026-11-29 by boardfix2: result says DONE and verified live (rollout 3 on devp30v finished and merged); boxes 1 and 2 name devp30u and were replaced by the devp30v round, see result.

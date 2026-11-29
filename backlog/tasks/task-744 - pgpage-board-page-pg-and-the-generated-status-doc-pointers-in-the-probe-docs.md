@@ -3,7 +3,7 @@ id: TASK-744
 title: >-
   pgpage: board page /pg and the generated status doc; pointers in the probe
   docs
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-11-21T04:49:00Z'
@@ -51,3 +51,5 @@ Design section 5.2, 7 card 10. Design: docs/design/fable-review-2026-11-21/provi
 - [x] #2 docs/process/proving-ground-status.md generated from the ledger, never hand-edited
 - [x] #3 probe docs get a status pointer (Q10: they stop carrying verdict tables)
 <!-- AC:END -->
+
+remaining: Board page /pg (ops repo, by role) with grid, last 30 runs, release view. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 20786 days (limit 3), not in the merge queue; set In Progress when work restarts.)

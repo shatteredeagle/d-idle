@@ -105,7 +105,7 @@ class Drift(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         j = json.loads(r.stdout)
         self.assertEqual(j["total"], len(lines))
-        self.assertEqual(j["counts"], {"A": 1, "B": 0, "C": 0, "D": 2, "E": 0})
+        self.assertEqual(j["counts"], {"A": 1, "B": 0, "C": 0, "D": 2, "E": 1})
         self.assertEqual(j["ids"]["A"], ["TASK-2"])
         self.assertEqual(sorted(j["ids"]["D"]), ["TASK-1", "TASK-2"])
 
@@ -123,12 +123,12 @@ class Drift(unittest.TestCase):
         self.commit("wip")
         subprocess.run(["git", "checkout", "-q", "main"], cwd=self.r, check=True)
         q = {"agent/queued": {"branch": "agent/queued", "status": "queued"}}
-        e = [l.split()[1] for l in drift.report(self.r, "main", 14, queue=q) if l.startswith("E ")]
-        self.assertEqual(e, ["TASK-1"])
+        e = [l.split()[1] for l in drift.report(self.r, "main", 3, queue=q) if l.startswith("E ")]
+        self.assertEqual(e, ["TASK-1", "TASK-2"])  # a commit on main naming the card is a merged slice, not activity
         # a merged queue entry is not an open one
         q = {"agent/queued": {"branch": "agent/queued", "status": "merged"}}
-        e = [l.split()[1] for l in drift.report(self.r, "main", 14, queue=q) if l.startswith("E ")]
-        self.assertEqual(e, ["TASK-1", "TASK-3"])
+        e = [l.split()[1] for l in drift.report(self.r, "main", 3, queue=q) if l.startswith("E ")]
+        self.assertEqual(e, ["TASK-1", "TASK-2", "TASK-3"])
 
     def test_clean_and_exit_zero(self):
         self.put(1, "one", "Done", [1])
