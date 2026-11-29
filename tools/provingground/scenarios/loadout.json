@@ -1,0 +1,122 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "loadout.paladin-example-fresh",
+   "title": "Fresh Paladin plays the shipped example from clvl 1, zero setup writes: every example skill attributed from the bot's own lines",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 1200,
+    "wall_min": 230
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Paladin profile (the shipped example). Not CHEATED if no_writes holds.",
+   "notes": "Card demo-paladin-scen (TASK-1222), design docs/design/combat-loadout-2026-11-28.md amendment (demo build). One run per seed; each skill's assertion is its own verdict: a skill is proven when its assertion and no_writes pass in 2 of 3 seeds (docs/probes/paladin-proof-2026-11-29.md). Skills the default plan table (paladin_normal30_v2) never learns (Thorns, Holy Shield) or learns late (Holy Fire 16, Blessed Hammer 21, Concentration 23) and Charge (driver none, move lane behind combat.deliveryUpkeep) are expected RED; the row stays RED until a hero reaches them by play. Budget U.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=paladin_normal30",
+     "min": 1,
+     "why": "the class default table was selected (the shipped example's plan)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Attack\\b",
+     "min": 1,
+     "why": "skill Attack (damage): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Might\\b",
+     "min": 1,
+     "why": "skill Might (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Prayer\\b",
+     "min": 1,
+     "why": "skill Prayer (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Zeal\\b",
+     "min": 1,
+     "why": "skill Zeal (damage): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Holy Fire\\b",
+     "min": 1,
+     "why": "skill Holy Fire (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Blessed Hammer\\b",
+     "min": 1,
+     "why": "skill Blessed Hammer (damage): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Concentration\\b",
+     "min": 1,
+     "why": "skill Concentration (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Thorns\\b",
+     "min": 1,
+     "why": "skill Thorns (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Holy Shield\\b",
+     "min": 1,
+     "why": "skill Holy Shield (upkeep, state): the buff cast line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat move .*\\bskill=Charge\\b",
+     "min": 1,
+     "why": "skill Charge (move): the gap-closer line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "min": 0,
+     "why": "survival ceiling: no death spiral (U ceiling, as the level rows)",
+     "max": 6
+    }
+   ]
+  }
+ ]
+}
