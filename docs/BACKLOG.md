@@ -1730,6 +1730,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/mgmtgrad2: mgmtgrad: regenerate setup golden (manage.* and vaultequip triggers lost the knob) (merged 2026-11-28) <!--sg:agent/mgmtgrad2-->
 - itemgen-g6: live cube transmute check, d2d itemgen-fix3 vs game.exe oracle (G6) (TASK-1197, merged 2026-11-28, acceptance 4 of 4): VERIFIED LIVE (headless d2d of fork itemgen-fix3 3f26aaede on the worker host): 219 real cube transmutes (8 forced recipes, socket rows 123-126, caster crafted 88/89, rare reroll 61, magic reroll 60) match game.exe's cube (FUN_00565ab0 in the emulator, 2000 ... <!--sg:agent/itemgen-g6-->
 - agent/hotkeyfix2: hotkeyfix: basic Attack needs no hotkey slot, graduate input.hotkeyMap (merged 2026-11-28) <!--sg:agent/hotkeyfix2-->
+- agent/gridgrad: gridgrad: clamp out-of-grid goal, graduate nav.fullGrid (always on, knob retired) (merged 2026-11-28) <!--sg:agent/gridgrad-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
