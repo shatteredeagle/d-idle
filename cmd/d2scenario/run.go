@@ -473,6 +473,11 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if _, err := c.Step(ctx, 50); err != nil {
 		return seedOut{}, fmt.Sprintf("settle: %v", err)
 	}
+	if su.FromSave != "" {
+		// The hero is whatever the staged save holds (its level, points and gear; the class was checked at staging):
+		// there is no declared hero to compare with. V: the first clone run was BLOCKED on "level want 1 got 20".
+		return seeded, ""
+	}
 	if failed := prepSelfCheck(ctx, c, s, r.Class, p.ledger, tabs); failed != "" { // design 6.2: refuse a hero that is not the declared one
 		return seedOut{}, fmt.Sprintf("selfcheck: %s (rows in %s)", failed, p.ledger)
 	}
