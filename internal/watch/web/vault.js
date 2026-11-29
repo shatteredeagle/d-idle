@@ -1693,8 +1693,8 @@ export function mountVault(d) {
     const cs = r && r.width > 0 ? r.width / t.cols : 44;
     floatG.hidden = false;
     floatG.textContent = DR.item ? DR.item.name : DR.code;
-    floatG.style.width = (DR.w * cs) + 'px'; floatG.style.height = (DR.h * cs) + 'px';
-    floatG.style.left = (px - (DR.gx + 0.5) * cs) + 'px'; floatG.style.top = (py - (DR.gy + 0.5) * cs) + 'px';
+    floatG.style.setProperty('--vt-fw', (DR.w * cs) + 'px'); floatG.style.setProperty('--vt-fh', (DR.h * cs) + 'px');
+    floatG.style.setProperty('--vt-fx', (px - (DR.gx + 0.5) * cs) + 'px'); floatG.style.setProperty('--vt-fy', (py - (DR.gy + 0.5) * cs) + 'px');
   }
   doc.addEventListener('pointermove', (e) => {
     if (DR.down) {
