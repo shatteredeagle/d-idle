@@ -1,10 +1,13 @@
 ---
 id: TASK-1289
-title: 'breakerdrop: drop automatic skill skipping; keep cast expectation recording as diagnostics'
-status: Proposed
+title: >-
+  breakerdrop: drop automatic skill skipping; keep cast expectation recording as
+  diagnostics
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:43:00Z'
+updated_date: '2026-11-29T20:09:00Z'
 labels:
   - bot
   - feature

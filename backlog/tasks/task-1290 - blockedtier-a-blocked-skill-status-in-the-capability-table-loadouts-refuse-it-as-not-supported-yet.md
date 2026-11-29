@@ -1,10 +1,13 @@
 ---
 id: TASK-1290
-title: 'blockedtier: a blocked skill status in the capability table; loadouts refuse it as not supported yet'
-status: Proposed
+title: >-
+  blockedtier: a blocked skill status in the capability table; loadouts refuse
+  it as not supported yet
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:44:00Z'
+updated_date: '2026-11-29T20:09:00Z'
 labels:
   - bot
   - feature

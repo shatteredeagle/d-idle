@@ -32,7 +32,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | m-5 Vault tabs | 22 | 5 | 0 | 0 | 16 | 0 | 1 | 23% | 2026-11-29 | 4 | TASK-1203 twinsafe |
-| m-6 Combat loadout | 17 | 7 | 1 | 0 | 6 | 0 | 3 | 41% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote, TASK-1289 breakerdrop |
+| m-6 Combat loadout | 17 | 7 | 1 | 0 | 8 | 0 | 1 | 41% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-8 Fork and upstream sync | 9 | 4 | 0 | 0 | 5 | 0 | 0 | 44% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 14 | 0 | 0 | 19 | 0 | 3 | 39% | 2026-11-29 | 4 | TASK-1110 led1, TASK-1167 cuberetire, TASK-1288 diffreadygrad |
