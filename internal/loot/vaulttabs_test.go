@@ -185,7 +185,7 @@ func TestTabsFilterDoor(t *testing.T) {
 		for _, on := range []bool{false, true} {
 			r := newTabRig(t, cls)
 			rs := lootrules.Starter()
-			lootrules.ApplyFilter(rs, &lootrules.VaultFilter{On: on, Never: []string{"Ring"}})
+			lootrules.ApplyFilter(rs, &lootrules.VaultFilter{On: on, Bases: map[string]string{"rin": lootrules.BaseSkip}})
 			r.l.SetEngine(NewEngine(rs))
 			r.drop(t, "rin", d2.QualityMagic, 110, 100, "ring")
 			r.drop(t, "sst", d2.QualityMagic, 111, 100, "sword")

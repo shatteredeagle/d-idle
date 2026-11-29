@@ -12,14 +12,31 @@ import (
 // PlaceVault is the scope the main-tab door asks (ground units only; the adapter fills an Item with Place vault).
 const PlaceVault = "vault"
 
-// FilterVersion is the version of the editor object.
-const FilterVersion = 1
+// FilterVersion is the version of the editor object. Version 2 (card vaultfilterbase) replaces the Always and Never name
+// lists with the base item list (Bases); a version 1 document is migrated on load by migrateFilter, which drops its names.
+const FilterVersion = 2
 
-// Limits of the name lists (design 5.3, U).
+// Base item states. A base that is absent from VaultFilter.Bases is Default, which counts as keep.
 const (
-	maxFilterNames   = 40
-	maxFilterNameLen = 40
+	BaseKeep = "keep"
+	BaseSkip = "skip"
 )
+
+// maxFilterBases bounds the base list (the game has fewer than 400 spawnable weapon and armor bases).
+const maxFilterBases = 600
+
+// baseCodeOK is the shape of an item code: 3 or 4 lower case letters or digits. The code is an exact match, never a glob.
+func baseCodeOK(c string) bool {
+	if len(c) < 3 || len(c) > 4 {
+		return false
+	}
+	for _, r := range c {
+		if !(r >= 'a' && r <= 'z' || r >= '0' && r <= '9') {
+			return false
+		}
+	}
+	return true
+}
 
 // filterRulePrefix marks the rules compiled from the editor object; ApplyFilter replaces exactly these.
 const filterRulePrefix = "vf-"
@@ -27,7 +44,7 @@ const filterRulePrefix = "vf-"
 // Allowlist is the field set a scope-vault rule may read in version 1: item type (with groups), the ground label, the
 // real quality and the gem grade. No affix, item level, socket, ethereal, usability or true-name field is allowed to the
 // player; a later meta unlock widens this list (V: the rule language has the finer fields, `Fields()`).
-var Allowlist = []string{"group", "grade", "name", "quality", "type"}
+var Allowlist = []string{"code", "group", "grade", "name", "quality", "type"}
 
 // FilterRow is one row of the grid: a display name, the item types it covers and the rarity columns that exist for it.
 type FilterRow struct {
@@ -78,14 +95,42 @@ var gemRows = []GemRow{
 }
 
 // VaultFilter is the editor's object. A grid row that is absent is fully ticked (record); a present row lists the ticked
-// rarities. A gem type that is absent is fully ticked; a present one lists the ticked grades.
+// rarities. A gem type that is absent is fully ticked; a present one lists the ticked grades. Bases maps an item code to
+// "keep" or "skip"; a code that is absent is Default. An item is kept only when its base row AND its rarity box both say
+// keep, so Default and Keep are the same to the door and differ only in what the page shows and what a bulk set does.
 type VaultFilter struct {
-	V      int                 `json:"v"`
-	On     bool                `json:"on"` // false: the door lets everything pass; ticks and lists are kept
-	Grid   map[string][]string `json:"grid,omitempty"`
-	Gems   map[string][]string `json:"gems,omitempty"`
-	Always []string            `json:"always,omitempty"` // name contains: record, wins over the grid
-	Never  []string            `json:"never,omitempty"`  // name contains: skip, wins over the grid
+	V     int                 `json:"v"`
+	On    bool                `json:"on"` // false: the door lets everything pass; ticks and lists are kept
+	Grid  map[string][]string `json:"grid,omitempty"`
+	Gems  map[string][]string `json:"gems,omitempty"`
+	Bases map[string]string   `json:"bases,omitempty"`
+	// Always and Never are the version 1 name lists. They are read only so that an old document parses; a version 2
+	// document may not carry them (Check) and the migration drops them.
+	Always []string `json:"always,omitempty"`
+	Never  []string `json:"never,omitempty"`
+	// Migrated is the one-time note of a migration from version 1: the names that were dropped. The store sets it, the
+	// player's next save clears it, and a PUT body cannot carry it (PutFilter).
+	Migrated *FilterMigration `json:"migrated,omitempty"`
+}
+
+// FilterMigration records what the version 1 to 2 migration dropped (the old names are never mapped to bases).
+type FilterMigration struct {
+	From          int      `json:"from"`
+	DroppedAlways []string `json:"droppedAlways,omitempty"`
+	DroppedNever  []string `json:"droppedNever,omitempty"`
+}
+
+// migrateFilter brings a stored version 1 filter to version 2: the Always and Never names are dropped (they matched ground
+// labels, the new list matches base items, and a name is not silently mapped to a base) and the note says what went.
+// Rows, gems and the toggle carry over unchanged. A version 2 filter is left as it is.
+func migrateFilter(f *VaultFilter) {
+	if f == nil || f.V >= FilterVersion {
+		return
+	}
+	if len(f.Always) > 0 || len(f.Never) > 0 {
+		f.Migrated = &FilterMigration{From: f.V, DroppedAlways: f.Always, DroppedNever: f.Never}
+	}
+	f.V, f.Always, f.Never = FilterVersion, nil, nil
 }
 
 // FilterRows and GemRows are the editor's data (GET /api/lootfilter).
@@ -94,7 +139,10 @@ func GemRows() []GemRow       { return append([]GemRow(nil), gemRows...) }
 
 // Normalized returns f with every row and gem type spelled out (absent = all ticked), so the editor reads back one shape.
 func (f VaultFilter) Normalized() VaultFilter {
-	g := VaultFilter{V: FilterVersion, On: f.On, Grid: map[string][]string{}, Gems: map[string][]string{}, Always: f.Always, Never: f.Never}
+	g := VaultFilter{V: FilterVersion, On: f.On, Grid: map[string][]string{}, Gems: map[string][]string{}, Bases: map[string]string{}, Migrated: f.Migrated}
+	for c, st := range f.Bases {
+		g.Bases[c] = st
+	}
 	for _, r := range filterRows {
 		if t, ok := f.Grid[r.ID]; ok {
 			g.Grid[r.ID] = sortedAs(t, r.Rarities)
@@ -160,23 +208,23 @@ func (f *VaultFilter) Check() Errors {
 			}
 		}
 	}
-	for _, l := range []struct {
-		p string
-		v []string
-	}{{"always", f.Always}, {"never", f.Never}} {
-		if len(l.v) > maxFilterNames {
-			add(l.p, "more than %d names", maxFilterNames)
-		}
-		for i, n := range l.v {
-			if strings.TrimSpace(n) == "" || len(n) > maxFilterNameLen {
-				add(fmt.Sprintf("%s[%d]", l.p, i), "a name is 1 to %d characters", maxFilterNameLen)
-			}
+	if len(f.Always) > 0 || len(f.Never) > 0 {
+		add("always", "the name lists were removed in filter version 2; use the base item list")
+	}
+	if len(f.Bases) > maxFilterBases {
+		add("bases", "more than %d bases", maxFilterBases)
+	}
+	for _, c := range sortedMapKeys(f.Bases) {
+		if !baseCodeOK(c) {
+			add("bases."+c, "not an item code (3 or 4 lower case letters or digits)")
+		} else if st := f.Bases[c]; st != BaseKeep && st != BaseSkip {
+			add("bases."+c, "%q is not keep or skip (Default is the absence of the code)", st)
 		}
 	}
 	return es
 }
 
-func sortedMapKeys(m map[string][]string) []string {
+func sortedMapKeys[V any](m map[string]V) []string {
 	ks := make([]string, 0, len(m))
 	for k := range m {
 		ks = append(ks, k)
@@ -185,26 +233,25 @@ func sortedMapKeys(m map[string][]string) []string {
 	return ks
 }
 
-// Rules compiles the object into scope-vault rules in the fixed, invisible order: always names, never names, one ignore
-// rule per unticked cell; the engine's default (record) follows. Ignore rules never carry onUnknown match, so an
-// unreadable field records the item (design D6).
+// Rules compiles the object into scope-vault rules in the fixed, invisible order: one ignore rule for the skipped bases,
+// then one ignore rule per unticked cell; the engine's default (record) follows. Ignore rules never carry onUnknown
+// match, so an unreadable field records the item (design D6). A row and a base both only ever ignore, so an item is kept
+// only when both say keep (Default counts as keep).
 func (f VaultFilter) Rules() []Rule {
 	n := f.Normalized()
 	var out []Rule
 	vs := []string{PlaceVault}
-	name := func(act, id, word, why string) Rule {
-		return Rule{ID: id, Scope: vs, Action: act, Reason: why, When: &Cond{F: "name", Op: "contains", V: mustRaw(word)}}
-	}
-	for i, w := range f.Always {
-		r := name(Vault, fmt.Sprintf("%salways-%d", filterRulePrefix, i), w, "your filter always lets in names with "+w)
-		r.OnUnknown = "match"
-		out = append(out, r)
-	}
-	for i, w := range f.Never {
-		out = append(out, name(Ignore, fmt.Sprintf("%snever-%d", filterRulePrefix, i), w, "your filter never lets in names with "+w))
-	}
 	ignore := func(id, why string, c Cond) {
 		out = append(out, Rule{ID: filterRulePrefix + id, Scope: vs, Action: Ignore, Reason: why, When: &c})
+	}
+	var skipped []string
+	for _, c := range sortedMapKeys(n.Bases) {
+		if n.Bases[c] == BaseSkip {
+			skipped = append(skipped, c)
+		}
+	}
+	if len(skipped) > 0 {
+		ignore("bases", "your filter skips this base item", Cond{F: "code", Op: "in", V: mustRaw(skipped)})
 	}
 	var known []string
 	for _, r := range filterRows {
