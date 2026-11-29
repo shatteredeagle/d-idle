@@ -830,6 +830,9 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 	if f.Appetite != nil {
 		m.Handle(AppetiteRoute, f.Appetite.Handler())
 	}
+	if f.Unlocks != nil {
+		m.Handle(RevealsRoute, f.Unlocks.RevealsHandler())
+	}
 	if f.Merc != nil {
 		for _, p := range MercRoutes {
 			m.Handle(p, f.Merc.Handler())
@@ -885,6 +888,7 @@ func (f *Fun) wrapAnswer(base http.Handler, o AnswerOptions) http.Handler {
 	}
 	if f.Unlocks != nil {
 		m.Handle(UnlocksBuyRoute, f.Unlocks.BuyHandler(o))
+		m.Handle(RevealsAckRoute, f.Unlocks.RevealsAckHandler(o))
 	}
 	cp := CommandsPostHandler(o, m, f.CommandSources)
 	m.Handle(CommandsRoute, cp)
