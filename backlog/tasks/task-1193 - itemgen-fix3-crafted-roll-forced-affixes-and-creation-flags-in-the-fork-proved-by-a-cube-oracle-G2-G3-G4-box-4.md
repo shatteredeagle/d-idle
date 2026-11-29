@@ -21,6 +21,8 @@ evidence: drops.py cube runs game.exe's FUN_00565ab0 on its compiled cubemain ro
 owns:
   - "docs/research/itemgen-oracle.md"
   - "backlog/tasks/task-1184 - itemgen-cubemods-cube-output-mods-on-the-item-and-its-own-seed-G4.md"
+  - "backlog/tasks/task-1190 - itemoracle-twin-the-forks-item-oracle-twin-drop-dump-igo-vs-game.exe-in-the-emulator-G0b.md"
+  - "backlog/tasks/task-1192 - itemgen-upgrade-a-cube-base-upgrade-redraws-the-new-bases-stats-in-the-fork-G5b.md"
 exclusive:
   - "fork-branch:itemgen-fix3"
 contracts: []
