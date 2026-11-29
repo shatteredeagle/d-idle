@@ -1,6 +1,7 @@
 package watch
 
 import (
+	"bytes"
 	"encoding/json"
 	"net/http"
 	"sync"
@@ -103,7 +104,9 @@ func (a *LootFilterAPI) PutHandler(o AnswerOptions) http.Handler {
 			Seq    int                    `json:"seq"`
 			Filter *lootrules.VaultFilter `json:"filter"`
 		}
-		if err := json.Unmarshal(b, &in); err != nil || in.Filter == nil {
+		dec := json.NewDecoder(bytes.NewReader(b))
+		dec.DisallowUnknownFields() // a rule or a field name must not ride along
+		if err := dec.Decode(&in); err != nil || in.Filter == nil {
 			writeJSON(w, http.StatusBadRequest, lootRulesReply{Code: "invalid", Error: "send {\"seq\": N, \"filter\": {...}}"})
 			return
 		}
