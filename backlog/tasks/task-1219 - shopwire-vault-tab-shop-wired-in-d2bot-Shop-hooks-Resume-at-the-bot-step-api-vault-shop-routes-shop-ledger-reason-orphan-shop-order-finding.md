@@ -1,10 +1,13 @@
 ---
 id: TASK-1219
-title: 'shopwire: vault tab shop wired in d2bot (Shop hooks, Resume at the bot step, /api/vault/shop routes), shop ledger reason, orphan-shop-order finding'
-status: Proposed
+title: >-
+  shopwire: vault tab shop wired in d2bot (Shop hooks, Resume at the bot step,
+  /api/vault/shop routes), shop ledger reason, orphan-shop-order finding
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T07:03:00Z'
+updated_date: '2026-11-29T07:44:00Z'
 labels:
   - bot
   - feature
