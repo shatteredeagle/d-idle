@@ -12,7 +12,7 @@ import (
 // Move driver (cards dlv-move-tele and dlv-move-melee; docs/design/fable-review-2026-11-21/combat-engine-d-cards.md).
 // A move skill is a profile row (Profile.Moves): Teleport hops, Charge and Leap Attack close a gap. The driver is the
 // only caller of the cast; navigation keeps the route and asks the driver for what a hop is (HopInfo: key, range, cost,
-// refusal), so no range or mana constant lives in nav and a character without the skill, a demoted skill (expect.go) or
+// refusal), so no range or mana constant lives in nav and a character without the skill or
 // too little mana is a refusal with a reason, not a failed cast. A row names its uses:
 //   - travel: navigation may hop along its route (HopInfo).
 //   - escape: out of a surround, in the fight loop (moveTick): EscapeSurround hostiles within stancePackContact and life
@@ -102,7 +102,6 @@ func validateMoves(ps []Profile) error {
 const (
 	MoveNoRow    = "no move row"
 	MoveUnknown  = "skill not known or not bound"
-	MoveDemoted  = "demoted by the expectation ledger"
 	MoveNoMana   = "mana"
 	MoveNoSelect = "left-hand skill on a backend that cannot cast it by id"
 	MoveNotUsing = "row has no such use"
@@ -119,7 +118,7 @@ type HopInfo struct {
 }
 
 // HopInfo reports the travel row of the character: the first row with the travel use. Refused is set (and Key empty)
-// when there is none, the skill is unknown, unbound, demoted or unaffordable.
+// when there is none, the skill is unknown, unbound or unaffordable.
 func (f *Fighter) HopInfo(p *d2.Player) HopInfo {
 	if p == nil {
 		return HopInfo{Refused: MoveNoRow}
@@ -152,8 +151,6 @@ func (f *Fighter) moveSpec(p *d2.Player, r *MoveRule) (SkillSpec, string) {
 		return sp, MoveNoSelect // a hotkey selects only the right-hand skill
 	case sp.Hand != HandLeft && sp.Key == "" && !f.castsByID():
 		return sp, MoveUnknown
-	case f.expectDemoted(r.Name):
-		return sp, MoveDemoted
 	case p.MaxMana > 0 && p.Mana < sp.Cost:
 		return sp, MoveNoMana
 	}

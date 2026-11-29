@@ -40,12 +40,10 @@ type LoadoutView struct {
 	Origin   string             `json:"origin"` // what the hero plays: example, preset, auto, own
 	Editable bool               `json:"editable"`
 	Ceiling  string             `json:"ceiling,omitempty"` // the plain line when the class cannot have an own list yet
-	Breaker  bool               `json:"breaker"`           // the expectation breaker acts on this list
 	Slots    []LoadoutRow       `json:"slots"`
 	Tray     []LoadoutSkill     `json:"tray"`
 	Presets  []LoadoutPreset    `json:"presets"`
 	Notes    []loadout.Note     `json:"notes,omitempty"`
-	Demoted  []LoadoutDemotion  `json:"demoted,omitempty"`
 	Problem  string             `json:"problem,omitempty"` // the stored file could not be played; the hero plays its example
 	Survival string             `json:"survival"`
 	Sealed   map[string]string  `json:"sealed,omitempty"` // word -> its one-line meaning, for the tooltip of a sealed word
@@ -55,14 +53,13 @@ type LoadoutView struct {
 // LoadoutRow is one slot as the tab shows it. State is usable, not-learned or unsupported; Sealed are the words of a
 // preset row the player cannot edit yet (greyed with a dotted underline); When is the delivery-type default.
 type LoadoutRow struct {
-	Skill   string   `json:"skill"`
-	Lane    string   `json:"lane"`
-	Label   string   `json:"label"`
-	State   string   `json:"state"`
-	When    string   `json:"when"`
-	Sealed  []string `json:"sealed,omitempty"`
-	Demoted bool     `json:"demoted,omitempty"`
-	Words   []string `json:"words,omitempty"` // an own slot's words (card wordsreveal; not active yet)
+	Skill  string   `json:"skill"`
+	Lane   string   `json:"lane"`
+	Label  string   `json:"label"`
+	State  string   `json:"state"`
+	When   string   `json:"when"`
+	Sealed []string `json:"sealed,omitempty"`
+	Words  []string `json:"words,omitempty"` // an own slot's words (card wordsreveal; not active yet)
 }
 
 // LoadoutSkill is one skill of the hero in the tray: usable (can be slotted), unsupported or passive.
@@ -79,12 +76,6 @@ type LoadoutSkill struct {
 type LoadoutPreset struct {
 	Follow string `json:"follow"`
 	Label  string `json:"label"`
-}
-
-// LoadoutDemotion is the plain note of a skill the breaker set aside.
-type LoadoutDemotion struct {
-	Skill string `json:"skill"`
-	Text  string `json:"text"`
 }
 
 // LoadoutLaneLabel names a lane for the tab.

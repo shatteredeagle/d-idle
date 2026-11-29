@@ -47,7 +47,7 @@ type Library struct {
 	Auto    func() (*Preset, error)
 }
 
-// Origin says where a compiled rotation came from; the breaker and the death autopsy read it.
+// Origin says where a compiled rotation came from; the change log line and the death autopsy read it.
 type Origin string
 
 const (
@@ -56,10 +56,6 @@ const (
 	OriginAuto    Origin = "auto"
 	OriginOwn     Origin = "own"
 )
-
-// Experimental reports whether the origin is a list no profile ever gave: the expectation breaker acts there first
-// (design Q6, user 2026-11-28: own or Auto loadouts only).
-func (o Origin) Experimental() bool { return o == OriginOwn || o == OriginAuto }
 
 // Note is one fact about a compiled own list, for the editor and the log: a slot that was left out and why.
 type Note struct {

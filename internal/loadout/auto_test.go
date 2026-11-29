@@ -53,7 +53,7 @@ func TestAutoFollowsThePlanner(t *testing.T) {
 		if want := pl.Rotation(); !reflect.DeepEqual(got.Rotation, want) || len(want.Slots) == 0 {
 			t.Errorf("%s: auto %+v, plan %+v", key, got.Rotation, want)
 		}
-		if got.Origin != loadout.OriginAuto || !got.Origin.Experimental() {
+		if got.Origin != loadout.OriginAuto {
 			t.Errorf("%s: origin %s", key, got.Origin)
 		}
 	}
