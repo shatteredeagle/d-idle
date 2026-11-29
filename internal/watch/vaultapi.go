@@ -14,6 +14,7 @@ import (
 	"d2lod-bot/internal/bulkid"
 	item "d2lod-bot/internal/status"
 	"d2lod-bot/internal/vault"
+	"d2lod-bot/internal/vaultplace"
 )
 
 // The Ethereal Vault page and its routes (docs/vault.md, UI section; design docs/design/loot-vault-2026-11-16.md section 6, slice V4).
@@ -48,7 +49,7 @@ const (
 // VaultRoutes are the viewer paths (the page and its files, the two GET routes); VaultPostRoutes the answer ones.
 var (
 	VaultRoutes     = []string{VaultRoute, VaultItemRoute, VaultEquipGet, "/watch/vault", "/watch/vault.js", "/watch/vault-logic.js", "/watch/vault.css", "/watch/vault.json"}
-	VaultPostRoutes = []string{VaultPinRoute, VaultUnpinRoute, VaultDiscardRoute, VaultKeepRoute, VaultRevealRoute, VaultSellRoute, VaultCancelRoute, VaultPromptRoute, VaultMissedRoute, VaultEquipRoute, VaultEquipCancel, VaultCarryRoute, VaultStowRoute, VaultRevealGoldRoute, VaultRevealGoldCancelRoute, VaultSellQuote}
+	VaultPostRoutes = []string{VaultPinRoute, VaultUnpinRoute, VaultDiscardRoute, VaultKeepRoute, VaultRevealRoute, VaultSellRoute, VaultCancelRoute, VaultPromptRoute, VaultMissedRoute, VaultEquipRoute, VaultEquipCancel, VaultCarryRoute, VaultStowRoute, VaultRevealGoldRoute, VaultRevealGoldCancelRoute, VaultSellQuote, VaultMoveRoute, VaultTabsRoute}
 )
 
 // VaultDesk is what the routes need from the bot side (cmd/d2bot/vaultwire.go). Every field is a func read per request, so a
@@ -69,6 +70,11 @@ type VaultDesk struct {
 	ScrollGold int
 	// AutoTrim is the knob loot.vaultAutoTrim (default off): off means a full vault removes and sells nothing by itself.
 	AutoTrim func() bool
+	// Tabs (vaultapi_tabs.go, card tabapi; only with loot.vaultTabs on in the store). Footprint is the game's item table at
+	// runtime (vault.DataFootprint); Placer is data/vault/tabs.json for the "first free place" move. Either nil: sizes come
+	// from the stored positions, and a move must name x and y.
+	Footprint func(code string) (w, h int, ok bool)
+	Placer    *vaultplace.Placer
 }
 
 // VaultTip is what the inventory tooltip needs beyond the stored fields: the same fields status.Item carries (base facts, art
@@ -430,6 +436,9 @@ type VaultItem struct {
 	RevealWhy  string         `json:"revealReason,omitempty"` // why a reveal failed
 	Sell       string         `json:"sell,omitempty"`         // queued, selling, sold or failed
 	SellWhy    string         `json:"sellReason,omitempty"`
+	At         *vault.At      `json:"at,omitempty"` // loot.vaultTabs on: the tab position; absent on the shelf
+	W          int            `json:"w,omitempty"`  // loot.vaultTabs on: the footprint in cells (the game's item table)
+	H          int            `json:"h,omitempty"`
 }
 
 const (
@@ -572,6 +581,8 @@ type VaultView struct {
 	Missed *VaultMissed `json:"missed,omitempty"`
 	// Marked lists the records flagged for sale that wait for the player's "Sell these N now" (a POST to the sell route with these ids); absent when none.
 	Marked *VaultMarked `json:"marked,omitempty"`
+	// Tabs is the tab view (loot.vaultTabs on only; absent with the knob at 0, so the reply is the one it always was).
+	Tabs *VaultTabsView `json:"tabs,omitempty"`
 }
 
 // VaultMissed is the missed-drops counter of the page.
@@ -598,6 +609,7 @@ type VaultMarked struct {
 type vaultQuery struct {
 	f      vault.Filter
 	facets bool
+	tab    string // ?tab=<id>|shelf, applied only with loot.vaultTabs on
 }
 
 // parseVaultQuery turns the query string into a vault.Filter; a bad value is a 400 naming it. kinds come from web/vault.json.
@@ -667,6 +679,11 @@ func parseVaultQuery(q map[string][]string, kinds []vaultKind) (vaultQuery, erro
 		return o, err
 	}
 	o.facets = get("facets") == "1"
+	if s := get("tab"); len(s) > 16 {
+		return o, errors.New("bad tab")
+	} else {
+		o.tab = s
+	}
 	if s := get("q"); len(s) > 64 {
 		return o, errors.New("q is longer than 64 characters")
 	} else {
@@ -891,10 +908,19 @@ func (d *VaultDesk) view(ctx context.Context, q vaultQuery, kinds vaultTexts) Va
 	if v.Act != nil && d.MassFilter != nil && d.Quality != nil && d.on() {
 		d.massPreview(ctx, st, v.Act)
 	}
+	tabsOn := st.TabsOn()
+	if tabsOn {
+		q.f.Tab = q.tab
+		v.Tabs = d.tabsView(st)
+	}
 	recs, total := st.Query(q.f)
 	v.Total = total
 	for i := range recs {
-		v.Items = append(v.Items, vaultRow(&recs[i], d.Tip))
+		row := vaultRow(&recs[i], d.Tip)
+		if tabsOn {
+			d.placeRow(&row, &recs[i])
+		}
+		v.Items = append(v.Items, row)
 	}
 	s := st.Status()
 	v.Capacity, v.Anomalies = capacityOf(s), s.Anomalies
@@ -1035,7 +1061,11 @@ func (a *VaultAPI) Handler() http.Handler {
 			writeJSON(w, http.StatusNotFound, policyReply{Code: "missing", Error: "no such item"})
 			return
 		}
-		writeJSON(w, 200, detailOf(&rec, d.Tip, !d.on(), d.keepAction(r.Context(), &rec), d.revealAction(r.Context(), &rec), d.sellAction(r.Context(), &rec)))
+		det := detailOf(&rec, d.Tip, !d.on(), d.keepAction(r.Context(), &rec), d.revealAction(r.Context(), &rec), d.sellAction(r.Context(), &rec))
+		if st.TabsOn() {
+			d.placeRow(&det.Item, &rec)
+		}
+		writeJSON(w, 200, det)
 	})
 	m.HandleFunc(VaultEquipGet, func(w http.ResponseWriter, r *http.Request) {
 		d := a.desk()
@@ -1128,6 +1158,9 @@ func vaultCode(err error) string {
 // store archives the record before it leaves (docs/vault.md). A partly refused batch answers 200 with the failures listed;
 // a batch where nothing worked answers 409.
 func (a *VaultAPI) PostHandler(o AnswerOptions, route string) http.Handler {
+	if route == VaultMoveRoute || route == VaultTabsRoute {
+		return a.tabsPost(o, route)
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var b vaultBody
 		if !policyGate(o, w, r, &b) {

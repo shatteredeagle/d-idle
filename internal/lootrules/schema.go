@@ -79,6 +79,8 @@ func ActionsFor(scope string) []string {
 		return []string{Keep, Sell, Ignore}
 	case PlaceSell:
 		return []string{Keep, Sell, Stash, Ignore}
+	case PlaceVault:
+		return []string{Vault, Ignore}
 	}
 	return nil
 }

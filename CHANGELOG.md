@@ -8,6 +8,11 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into tabwire <!--sg:agent/tabwire-->
+- Merge branch 'main' into tabapi <!--sg:agent/tabapi-->
+- Merge branch 'main' into forkcube <!--sg:agent/forkcube-->
+- Merge branch 'main' into tabstore <!--sg:agent/tabstore-->
+- Merge branch 'main' into filterscope <!--sg:agent/filterscope-->
 - appetite: pickup appetite band on wealth, town cost getters, GET /api/appetite <!--sg:agent/appetite-->
 - Merge branch 'main' into twinsafe <!--sg:agent/twinsafe-->
 - Merge branch 'main' into tabplace <!--sg:agent/tabplace-->

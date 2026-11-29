@@ -1,10 +1,13 @@
 ---
 id: TASK-1202
-title: 'retiredfiles: retired knobs register through one file per knob, not one shared line'
-status: Proposed
+title: >-
+  retiredfiles: retired knobs register through one file per knob, not one shared
+  line
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T04:51:00Z'
+updated_date: '2026-11-29T05:44:00Z'
 labels:
   - bot
   - chore
