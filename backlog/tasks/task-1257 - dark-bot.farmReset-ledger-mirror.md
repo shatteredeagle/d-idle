@@ -1,14 +1,13 @@
 ---
 id: TASK-1257
 title: 'dark-bot.farmReset: dark-launch knob bot.farmReset (ledger mirror)'
-status: Dark
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'
 labels:
   - bot
   - feature
-  - dark
 milestone: m-13
 dependencies: []
 priority: medium
@@ -20,6 +19,7 @@ owns:
   - "data/darklaunch/bot.farmReset.json"
 exclusive: []
 contracts: []
+result: "ledger row default-on, synced from data/darklaunch by darkcards.py (not verified live)"
 ---
 
 ## Description
@@ -32,5 +32,5 @@ Mirror of data/darklaunch/bot.farmReset.json, kept by tools/backlog/darkcards.py
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the ledger row graduates (default-on, knob deleted) or retires
+- [x] #1 the ledger row graduates (default-on, knob deleted) or retires
 <!-- AC:END -->
