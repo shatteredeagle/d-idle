@@ -1,10 +1,11 @@
 ---
 id: TASK-1250
 title: 'boardfix2: In Progress means active, 3-day rule, duplicate-key check'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:29:00Z'
+updated_date: '2026-11-29T17:43:00Z'
 labels:
   - ops
   - chore
