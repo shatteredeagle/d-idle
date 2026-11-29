@@ -43,6 +43,7 @@ const pointsPage = `<!DOCTYPE html>
  <section class="d-card" data-part="build" aria-labelledby="t-build">
   <div class="d-card-head"><h2 id="t-build" tabindex="-1">Build</h2><span class="meta" id="bmeta"></span></div>
   <p class="d-hint" id="bstate"></p>
+  <div id="bautospend" hidden></div>
   <p class="d-note" data-sev="info" id="boffnote" hidden></p>
   <p class="d-hint" id="bplan" hidden></p>
   <p class="d-hint" id="bact" hidden></p>

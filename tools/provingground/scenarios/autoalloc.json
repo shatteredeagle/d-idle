@@ -23,7 +23,6 @@
    "trigger": {
     "goals": "campaign",
     "knobs": {
-     "agency.autoAlloc": 1,
      "resource.pointsDecisions": 0
     },
     "api": [
@@ -103,7 +102,6 @@
    "trigger": {
     "goals": "reach:11",
     "knobs": {
-     "agency.autoAlloc": 1,
      "resource.pointsDecisions": 0
     },
     "api": [
@@ -183,7 +181,6 @@
    "trigger": {
     "goals": "campaign",
     "knobs": {
-     "agency.autoAlloc": 1,
      "resource.pointsDecisions": 0
     },
     "api": [
@@ -285,7 +282,6 @@
    "trigger": {
     "goals": "campaign",
     "knobs": {
-     "agency.autoAlloc": 1,
      "resource.pointsDecisions": 0
     },
     "api": [
@@ -358,7 +354,6 @@
    "trigger": {
     "goals": "campaign",
     "knobs": {
-     "agency.autoAlloc": 1,
      "resource.pointsDecisions": 0
     },
     "api": [
