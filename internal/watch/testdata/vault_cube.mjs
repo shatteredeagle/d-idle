@@ -151,7 +151,8 @@ async function run(width) {
   ok(cg && cg.children.filter((x) => x.className.includes('vt-tcell')).length === 12, W + 'a 3 by 4 grid');
   ok(find('vc-combine') && find('vc-combine').disabled, W + 'Combine waits for an item');
   ok(!find('vc-example'), W + 'no Example button');
-  ok(/Drag items in/.test(text(c.panel)) && !/recipe/i.test(text(c.panel)), W + 'the hint names no recipe');
+  const hint = c.panel.children.find((x) => x.className === 'vc-hint');
+  ok(hint && /Drag items in/.test(text(hint)) && !/recipe/i.test(text(hint)), W + 'the hint names no recipe');
 
   // preview: a mouse over a grid cell
   const ac = page.grid.children.find((x) => x.dataset.vid === 'a');
@@ -203,6 +204,8 @@ async function run(width) {
   let got = null; win.VaultRecipes = { open(ctx) { got = ctx; } };
   await rb().click();
   ok(got && got.cubeItems().length === 2 && Array.isArray(got.vaultItems()) && typeof got.onDiscovered === 'function', W + 'the book gets cubeItems, vaultItems, onDiscovered');
+  got = null; await find('vc-book2').click();
+  ok(got && got.cubeItems().length === 2, W + 'the Recipes button in the cube header opens the book too');
   delete win.VaultRecipes;
 
   // close with the caret on the cube's header: the grid stays where it was

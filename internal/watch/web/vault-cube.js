@@ -159,7 +159,8 @@ export function mountCube(d) {
     const q = btn('[?]', 'vc-help', 'ghost'); q.setAttribute('aria-expanded', 'false'); q.setAttribute('aria-label', C.helpLabel);
     const help = el('p', 'vs-helptext', S.help || C.help); help.hidden = true; help.dataset.key = 'vc-helptext';
     q.addEventListener('click', () => { help.hidden = !help.hidden; q.setAttribute('aria-expanded', String(!help.hidden)); });
-    head.append(hb, q);
+    const bk = btn(C.book, 'vc-book2', 'ghost'); bk.setAttribute('aria-label', C.bookLabel); bk.addEventListener('click', openBook); // the book, also from the cube's header
+    head.append(hb, bk, q);
     panel.append(head, help);
     if (S.v.code) panel.appendChild(el('p', 'vs-why', (C.refusals || {})[S.v.code] || S.v.why)).dataset.key = 'vc-why';
     if (S.v.order && (S.v.order.state === 'queued' || S.v.order.state === 'made')) panel.appendChild(el('p', 'vs-why', C.orderOpen)).dataset.key = 'vc-open';
