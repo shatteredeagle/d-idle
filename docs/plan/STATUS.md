@@ -224,6 +224,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 6544802d0 11-29 14:47 `Merge agent/skp-paladin: Merge branch 'main' into skp-paladin` (skp-paladin)
+- 16d9f775f 11-29 14:45 `Merge branch 'main' into skp-paladin` (-)
 - e38a9ef2a 11-29 14:38 `Merge agent/breakerdrop: Merge branch 'main' into breakerdrop` (breakerdrop)
 - f351c6138 11-29 14:35 `Merge branch 'main' into breakerdrop` (-)
 - 086c8122a 11-29 14:29 `Merge agent/skillmatrix: Merge branch 'main' into skillmatrix` (skillmatrix)
@@ -232,6 +234,4 @@
 - cc611b48c 11-29 14:26 `Merge branch 'main' into autoallocgrad` (-)
 - f72b2e5aa 11-29 14:16 `Merge agent/gradwave-quests: Merge branch 'main' into gradwave-quests` (gradwave-quests)
 - 1681de217 11-29 14:13 `Merge branch 'main' into gradwave-quests` (-)
-- 635b5f0ad 11-29 14:08 `Merge agent/gradwave-combat: gradwave-combat: card owns the mirror cards it moves to Done` (gradwave-combat)
-- c5c7131eb 11-29 14:01 `Merge agent/gradwave-bot: gradwave-bot: card owns the mirror cards it moves to Done` (gradwave-bot)
 <!-- statusgen:end -->
