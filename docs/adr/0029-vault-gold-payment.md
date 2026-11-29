@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted (amended 2026-11-23, 2026-11-25, 2026-11-28: see "Amended 2026-11-28", widened to player-paid management costs)
 date: 2026-11-21
 decision-makers: user (popup)
 ---
@@ -50,3 +50,17 @@ Source: user request 2026-11-25 ("Equipping gear from the vault is still too slo
 - No waiting for a safe moment: the verb is one atomic engine command on the shared control socket, so it may run while the hero fights, between two bot commands, in the field or in town. Unrevealed records are refused (`reveal it first`: the game will not wear an unidentified item); requirements (class, level, strength, dexterity, hands) are the engine's own answer, per piece.
 - Knob `loot.vaultDirectEquip` (default 1; needs `loot.vault` 1). A fork build without the verbs (probed with `caps` at start, cached 60 s) or the knob at 0 keeps the order flow of `loot.vaultEquip` (docs/vault.md, Equip v2).
 
+## Amended 2026-11-28: widened to player-paid management costs (user decision, popup walk-through)
+
+Source: user decisions 2026-11-28 on the vault tabs design (docs/design/vault-tabs-2026-11-28.md, section 17 question 6) and the combat loadout design (docs/design/combat-loadout-2026-11-28.md, question Q2, card A0). The fifth write purpose widens from "a player-paid vault cost" to "a player-paid MANAGEMENT cost on an explicit player order", paid from the stash gold through `debug paygold`. Three purchase classes, and only these:
+
+1. Loadout condition words: taught with stash gold, bought once per ACCOUNT, revealed per HERO (a purchased word is usable only on heroes that have revealed it).
+2. Vault shop: tab purchases and tab affinity and cap tiers (`POST /api/vault/shop`, reason `player vault shop order <id>`).
+3. The gold respec.
+
+Guard rails 1 to 7 above hold unchanged for every class (player-ordered only, never autonomous, never in a measured run, bounded by the stash gold, idempotent by order id, ledgered before the verb, off without the flag, the bot's own play never depends on it). Two more, binding for the new classes:
+
+- The bot's own reserve (potions, repairs, mercenary revive) is protected first: a purchase that would take the stash below it is refused, and nothing is bought if it would starve the bot.
+- Payment goes through the stash-gold path only, never the bot's purse or the inventory gold.
+
+Prices are not decided here: each lives in its own data file and never comes from the page. Nothing built on this amendment ships before its own card.
