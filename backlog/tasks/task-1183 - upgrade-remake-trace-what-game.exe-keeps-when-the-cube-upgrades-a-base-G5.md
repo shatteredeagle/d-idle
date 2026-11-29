@@ -1,10 +1,11 @@
 ---
 id: TASK-1183
 title: 'upgrade-remake-trace: what game.exe keeps when the cube upgrades a base (G5)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:18:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - d2d
   - research
