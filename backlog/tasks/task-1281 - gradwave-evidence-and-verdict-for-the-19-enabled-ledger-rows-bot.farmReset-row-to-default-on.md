@@ -1,10 +1,13 @@
 ---
 id: TASK-1281
-title: 'gradwave: evidence and verdict for the 19 enabled ledger rows; bot.farmReset row to default-on'
-status: Proposed
+title: >-
+  gradwave: evidence and verdict for the 19 enabled ledger rows; bot.farmReset
+  row to default-on
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:53:00Z'
+updated_date: '2026-11-29T19:06:00Z'
 labels:
   - docs
   - readonly

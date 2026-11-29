@@ -1,10 +1,11 @@
 ---
 id: TASK-1286
 title: 'darkstatus: Dark status for dark-launch ledger mirror cards'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:18:00Z'
+updated_date: '2026-11-29T18:32:00Z'
 labels:
   - bot
   - chore
