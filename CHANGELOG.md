@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into vaultcubedrawer <!--sg:agent/vaultcubedrawer-->
 - Merge branch 'main' into vaultfilterbase <!--sg:agent/vaultfilterbase-->
 - TASK-1322 levelplateau: Paladin catacombs_late row (clvl 15-24) and stale-field regression test <!--sg:agent/levelplateau-->
 - Merge branch 'main' into upstreamprs <!--sg:agent/upstreamprs-->
