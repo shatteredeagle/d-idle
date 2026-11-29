@@ -251,7 +251,8 @@ func cmdExecOne(args []string) error {
 	if *journal {
 		os.Setenv(journalEnv, filepath.Join(*out, strings.TrimSuffix(resultName(r), ".json")+".jnl"))
 	}
-	res := execOne(s, r, *out, *bot)
+	var staged scenario.StagedSave
+	res := execOne(s, r, *out, *bot, &staged)
 	if *journal {
 		res.Journal = os.Getenv(journalEnv)
 	}
@@ -260,6 +261,9 @@ func cmdExecOne(args []string) error {
 		if su, err := scenario.BuildSetup(s, *class, *seed); err == nil {
 			res.Tags = su.Tags
 		}
+	}
+	if staged.Key != "" { // the hero's own provenance replaces the static tag (a played clone is EARNED, a created save CHEATED)
+		scenario.ApplyStaged(&res, staged)
 	}
 	if res.Status == "" { // not blocked by the infrastructure: judge the observed state
 		if res.State == nil {
@@ -293,7 +297,7 @@ func blocked(why string, a ...any) scenario.Result {
 
 // execOne does prep, bot and observation for one run. Every infrastructure failure is BLOCKED, never GREEN or RED: a
 // red verdict is only ever a failed assertion on observed state.
-func execOne(s scenario.Scenario, r scenario.Run, out, bot string) scenario.Result {
+func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scenario.StagedSave) scenario.Result {
 	su, err := scenario.BuildSetup(s, r.Class, r.Seed)
 	if err != nil {
 		return blocked("%v", err)
@@ -317,6 +321,23 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string) scenario.Resu
 			return blocked("%v", err)
 		}
 	}
+	spec := d2dinput.Spec{Name: hero, Class: cidx, Seed: r.Seed}
+	if su.FromSave != "" { // a copy of the corpus set goes into the slot's private data dir before the d2d starts (never the original)
+		corpus, err := scenario.CorpusFromEnv()
+		if err != nil {
+			return blocked("%v", err)
+		}
+		st, err := scenario.StageHeroSet(corpus, su.FromSave, filepath.Join(home, "data"))
+		if err != nil {
+			return blocked("%v", err)
+		}
+		if !strings.EqualFold(st.Class, r.Class) {
+			return blocked("hero save set %q holds a %s hero, the run is %s", st.Key, st.Class, r.Class)
+		}
+		*staged = st
+		hero = st.Hero
+		spec = d2dinput.Spec{Name: hero, Class: -1} // load the existing hero, like the observer
+	}
 	sock := os.Getenv("D2D_SOCK")
 	if sock == "" {
 		sock = filepath.Join(work, "d2d.sock")
@@ -330,7 +351,7 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string) scenario.Resu
 		Nice: 10, ExtraArgs: withItemVerbs(withPay(withVault([]string{"--lockstep", "--lab-verbs", "--toggle", "autoloot=off,autoparty=off"}, su.VaultVerbs), s.Needs), s.Needs)}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(s.Budget.WallMin+15)*time.Minute)
 	defer cancel()
-	if err := prep.Start(ctx, d2dinput.Spec{Name: hero, Class: cidx, Seed: r.Seed}); err != nil {
+	if err := prep.Start(ctx, spec); err != nil {
 		return blocked("prep d2d start: %v", err)
 	}
 	if err := prep.WaitInGame(ctx, 3*time.Minute); err != nil {

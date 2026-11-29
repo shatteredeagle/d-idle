@@ -154,8 +154,7 @@ func TestFromSaveScenarioIsEarnedForTwoClasses(t *testing.T) {
 		if SetupTag(su.Tags) != SetupEarned || su.FromSave != "clvl-12" || len(su.Verbs) != 0 {
 			t.Fatalf("%s: tags %v from %q verbs %d", c, su.Tags, su.FromSave, len(su.Verbs))
 		}
-		// no verb loads a save yet: the run is BLOCKED naming it, never faked
-		if len(su.Unsupported) != 1 || !strings.Contains(su.Unsupported[0], "from_save clvl-12") {
+		if len(su.Unsupported) != 0 { // the runner stages the corpus set (herosave.go)
 			t.Fatalf("%s: unsupported %v", c, su.Unsupported)
 		}
 	}
