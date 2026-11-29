@@ -211,7 +211,6 @@ data/heroes/  live-agent  legitcli
 data/input/caps/  live-agent  inputl3
 data/input/caps_test.go  live-agent  inputl3
 data/legit/  credit-runner  legitbit
-data/loadout/  credit-runner  wordsdata
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 data/stepgrounds/steps.json  credit-runner  gridfix
@@ -536,7 +535,6 @@ internal/legit/  live-agent  legitcore
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/loadout/  credit-runner  loadoutexec
 internal/loadout/  credit-runner  loadoutmodel
-internal/loadout/  credit-runner  wordsdata
 internal/loadoutwords/  credit-runner  wordsreveal
 internal/logx/sink.go  credit-runner  fix4
 internal/logx/sink_test.go  credit-runner  fix4

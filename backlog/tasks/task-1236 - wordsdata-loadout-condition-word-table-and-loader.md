@@ -1,10 +1,11 @@
 ---
 id: TASK-1236
 title: 'wordsdata: loadout condition word table and loader'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T13:06:00Z'
+updated_date: '2026-11-29T14:07:00Z'
 labels:
   - bot
   - feature
