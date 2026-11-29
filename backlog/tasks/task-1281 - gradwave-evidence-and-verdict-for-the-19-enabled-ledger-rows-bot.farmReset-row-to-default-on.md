@@ -21,6 +21,7 @@ result: "Doc docs/probes/gradwave-2026-11-29.md: 19 rows, READY 6 (bot.farmReset
 owns:
   - "docs/probes/gradwave-2026-11-29.md"
   - "data/darklaunch/bot.farmReset.json"
+  - "backlog/tasks/task-1257 - dark-bot.farmReset-ledger-mirror.md"
 exclusive: []
 contracts: []
 ---
