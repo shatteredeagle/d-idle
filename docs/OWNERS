@@ -133,7 +133,6 @@ backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-
 cmd/d2bot  credit-runner  cuberetire
 cmd/d2bot  credit-runner  fix15
 cmd/d2bot/  credit-runner  ownerdec
-cmd/d2bot/  credit-runner  plannerclose
 cmd/d2bot/adapters.go  credit-runner  cainfix3
 cmd/d2bot/agencydrive_test.go  live-agent  agencyp1b
 cmd/d2bot/agencywire.go  live-agent  agencyp1b
@@ -170,16 +169,13 @@ cmd/d2scenario/validate.go  credit-runner  pgearned
 cmd/didleboot/  credit-runner  adfix
 data/capabilities/  live-agent  dlv-stance-pack
 data/darklaunch  credit-runner  cuberetire
-data/darklaunch  credit-runner  userlook
 data/darklaunch-cap.json  credit-runner  led1
 data/darklaunch.json  credit-runner  dlv-upkeep-state
 data/darklaunch.json  credit-runner  led1
 data/darklaunch.json  live-agent  arbmig
 data/darklaunch.json  live-agent  ticklog
 data/darklaunch/  credit-runner  led1
-data/darklaunch/agency.planner.json  credit-runner  plannerclose
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
-data/darklaunch/town.plan.json  credit-runner  townplanwaive
 data/heroes/  live-agent  legitcli
 data/input/caps/  live-agent  inputl3
 data/input/caps_test.go  live-agent  inputl3
@@ -192,10 +188,6 @@ deploy/d2d-container/context.sh  credit-runner  ghcrpublish
 deploy/d2d-container/tester-report.sh  credit-runner  fix4
 deploy/d2d-container/tester_image_test.go  credit-runner  ghcrpublish
 deploy/d2d-container/tester_report_test.go  credit-runner  fix4
-docs/adr/0028-one-supply-need-town-planner.md  credit-runner  townplanwaive
-docs/adr/0031-synthetic-proof-over-user-look.md  credit-runner  userlook
-docs/adr/README.md  credit-runner  userlook
-docs/agency.md  credit-runner  plannerclose
 docs/arbiter.md  live-agent  arbmig
 docs/arbiter.md  live-agent  ticklog
 docs/away-drill.md  live-agent  awaydrill
@@ -204,18 +196,15 @@ docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/decisions.md  credit-runner  decisions
-docs/decisions.md  credit-runner  userlook
 docs/design/agency-p1b.md  live-agent  agencyp1b
 docs/design/arbiter-migration-p6.md  live-agent  arbmig
 docs/design/boardsm-flip.md  live-agent  bsmdef
-docs/design/combat-loadout-2026-11-28.md  credit-runner  loadoutspec
 docs/design/fable-review-2026-11-21/town-planner-b-model.md  live-agent  town5
 docs/design/fable-review-2026-11-21/town-profiles-sme.md  live-agent  town12
 docs/design/input-cast-verbs.md  live-agent  inputl3
 docs/design/input-i3.md  live-agent  inputl3
 docs/design/input-i4.md  credit-runner  inputl4
 docs/design/input-i5-i7.md  credit-runner  inputl5
-docs/design/loot-vault-player-agency-2026-11-28.md  credit-runner  lootspec
 docs/design/ticklog-t4.md  live-agent  ticklog
 docs/design/townflip-p5.md  live-agent  town11
 docs/design/townflip-p5.md  live-agent  townflip
@@ -244,7 +233,6 @@ docs/items.md  credit-runner  cuberetire
 docs/knobs.md  credit-runner  cainfix3
 docs/knobs.md  credit-runner  cuberetire
 docs/knobs.md  credit-runner  dlv-upkeep-state
-docs/knobs.md  credit-runner  plannerclose
 docs/knobs.md  live-agent  arbmig
 docs/legit.md  credit-runner  legitbit
 docs/live1.md  live-agent  live1
@@ -257,7 +245,6 @@ docs/probes/classorder1.md  user  classorder1
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
-docs/probes/managementfast-synthetic-2026-11-28.md  credit-runner  mgmtproof
 docs/probes/provingground-act1more-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-act1next-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-cain-2026-11-19.md  credit-runner  pgpage
@@ -271,10 +258,8 @@ docs/probes/test-characters.md  credit-runner  decisions
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-plan-stage3-2026-11-22.md  live-agent  town5
 docs/probes/tpreserve.md  live-agent  tpreserve-live
-docs/probes/userlook-sweep-2026-11-28.md  credit-runner  userlook
 docs/process/autoflip.md  credit-runner  led1
 docs/process/dark-launch.md  credit-runner  led1
-docs/process/dark-launch.md  credit-runner  userlook
 docs/process/pg-ledger-ops.md  credit-runner  pgledgeron
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground-status.md  credit-runner  pgpage
@@ -306,7 +291,6 @@ docs/town.md  live-agent  town11
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
 internal/admit/  credit-runner  fix14
-internal/agency/  credit-runner  plannerclose
 internal/agency/drive.go  live-agent  agencyp1b
 internal/agency/drive_test.go  live-agent  agencyp1b
 internal/arbiter  live-agent  town10
@@ -362,7 +346,6 @@ internal/combat/  credit-runner  drilldrivers
 internal/combat/  credit-runner  fix14
 internal/combat/  credit-runner  missilekind
 internal/combat/  credit-runner  navdodge
-internal/combat/  credit-runner  plannerclose
 internal/combat/  live-agent  dlv-aim-corpse
 internal/combat/  live-agent  dlv-aim-point
 internal/combat/  live-agent  dlv-move-melee
@@ -408,7 +391,6 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/diffready/  credit-runner  fix4
 internal/env  credit-runner  cuberetire
-internal/env/  credit-runner  plannerclose
 internal/env/tuning_agency.go  live-agent  agencyp1b
 internal/env/tuning_bot.go  live-agent  arbmig
 internal/env/tuning_bot.go  live-agent  ticklog
@@ -464,7 +446,6 @@ internal/scenario/result.go  live-agent  pgtaps
 internal/scenario/scenario.go  credit-runner  pgearned
 internal/scenario/setup.go  credit-runner  pgearned
 internal/scenario/taps.go  live-agent  pgtaps
-internal/shadowlog/  credit-runner  plannerclose
 internal/skilltree/  credit-runner  clsfix
 internal/supply  live-agent  town10
 internal/supply/  credit-runner  townnight
@@ -580,7 +561,6 @@ tools/provingground/pgenv.sh  credit-runner  pgledgeron
 tools/provingground/pgenv_test.sh  credit-runner  pgledgeron
 tools/provingground/run.sh  credit-runner  pgledgeron
 tools/provingground/scenarios  credit-runner  pgfix
-tools/provingground/scenarios/  credit-runner  plannerclose
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  clsfix
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  ownerdec

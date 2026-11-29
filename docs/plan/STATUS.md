@@ -80,12 +80,6 @@
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
-| plannerclose | proposed | - | `cmd/d2bot/`<br>`internal/agency/`<br>`internal/combat/`<br>`internal/env/`<br>`internal/shadowlog/`<br>`data/darklaunch/agency.planner.json`<br>`docs/agency.md`<br>`docs/knobs.md`<br>`tools/provingground/scenarios/` | - |
-| userlook | proposed | - | `docs/probes/userlook-sweep-2026-11-28.md`<br>`data/darklaunch`<br>`docs/adr/0031-synthetic-proof-over-user-look.md`<br>`docs/decisions.md`<br>`docs/adr/README.md`<br>`docs/process/dark-launch.md` | - |
-| loadoutspec | in-progress | - | `docs/design/combat-loadout-2026-11-28.md` | - |
-| lootspec | proposed | - | `docs/design/loot-vault-player-agency-2026-11-28.md` | - |
-| townplanwaive | proposed | - | `docs/adr/0028-one-supply-need-town-planner.md`<br>`data/darklaunch/town.plan.json` | - |
-| mgmtproof | proposed | - | `docs/probes/managementfast-synthetic-2026-11-28.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -226,6 +220,9 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 3550a0562 11-28 19:36 `Merge agent/mgmtfix: Merge branch 'main' into mgmtfix` (mgmtfix)
+- c9246d132 11-28 19:34 `Merge branch 'main' into mgmtfix` (-)
+- c8c5aa4d0 11-28 19:34 `Merge agent/ledenable4: darklaunch: bot.admission, combat.minionRead, input.hotkeyMap, input.planner, ui.managementFast enabled` (ledenable4)
 - 447a960aa 11-28 19:26 `Merge agent/loadoutspec: Merge branch 'main' into loadoutspec` (loadoutspec)
 - 1f3612df1 11-28 19:24 `Merge branch 'main' into loadoutspec` (-)
 - 7b3f9e572 11-28 19:24 `Merge agent/lootspec: Merge branch 'main' into lootspec` (lootspec)
@@ -233,7 +230,4 @@
 - ba4b10608 11-28 19:21 `Merge agent/mgmtproof: Merge branch 'main' into mgmtproof` (mgmtproof)
 - bd4e5a100 11-28 19:20 `Merge branch 'main' into mgmtproof` (-)
 - 5c5e24a57 11-28 19:17 `Merge agent/townplanwaive: townplanwaive: waive the owner look for town.plan stages 3 to 5 (ADR 0028 amended, ADR 0031)` (townplanwaive)
-- 08cf5d9e2 11-28 19:10 `Merge agent/userlook: userlook: sweep, ADR 0031, rewrite open dark rows` (userlook)
-- 63d0a508e 11-28 18:58 `Merge agent/plannerclose: plannerclose: regenerate setup golden (agency.plan-matches-profile trigger changed)` (plannerclose)
-- 5b8e3a9e1 11-28 18:33 `Merge agent/cuberetire: cuberetire: retire bot.cubeJobs and the bot's cube chore` (cuberetire)
 <!-- statusgen:end -->
