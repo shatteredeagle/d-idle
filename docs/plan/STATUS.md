@@ -77,6 +77,7 @@
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
 | dark-resource.pointsDecisions | deferred | - | `data/darklaunch/resource.pointsDecisions.json` | - |
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
+| gradwave | proposed | - | `docs/probes/gradwave-2026-11-29.md`<br>`data/darklaunch/bot.farmReset.json`<br>`backlog/tasks/task-1257 - dark-bot.farmReset-ledger-mirror.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -196,6 +197,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- e2519c6d3 11-29 13:58 `Merge agent/gradwave: gradwave: card owns the mirror cards it moves to Done` (gradwave)
 - 0de6ac282 11-29 13:28 `Merge agent/darkstatus: darkstatus: Dark status for dark-launch ledger mirror cards (TASK-1286)` (darkstatus)
 - 02a5c5c1d 11-29 13:11 `Merge agent/backlogstates2: backlogstates2: Queued and Verify statuses, dependencies, Definition of Done defaults rebuilt on the milestone code (TASK-1278..1280)` (backlogstates2)
 - 416065f75 11-29 13:01 `Merge agent/milestonefix: backlog: fill the milestone on task-1249 and task-1277 (check.py was failing)` (milestonefix)
@@ -205,5 +207,4 @@
 - e663e6107 11-29 12:48 `Merge branch 'main' into milestones` (-)
 - 697c6c360 11-29 12:48 `Merge agent/backlogweb: Merge branch 'main' into backlogweb` (backlogweb)
 - ec2f05e86 11-29 12:46 `Merge branch 'main' into backlogweb` (-)
-- 371098c0c 11-29 12:39 `Merge agent/boardfix2: Merge branch 'main' into boardfix2` (boardfix2)
 <!-- statusgen:end -->

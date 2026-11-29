@@ -128,6 +128,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
 backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md  live-agent  demo-sorc-scen
+backlog/tasks/task-1257 - dark-bot.farmReset-ledger-mirror.md  credit-runner  gradwave
 cmd/d2bot  credit-runner  cuberetire
 cmd/d2bot  credit-runner  fix15
 cmd/d2bot/  credit-runner  ownerdec
@@ -152,6 +153,7 @@ cmd/didleboot/  credit-runner  adfix
 data/capabilities/proven.json  credit-runner  demo-sorc-promote
 data/capabilities/proven.json  live-agent  demo-sorc-scen
 data/darklaunch  credit-runner  cuberetire
+data/darklaunch/bot.farmReset.json  credit-runner  gradwave
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
@@ -191,6 +193,7 @@ docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/fight-row-rebase-2026-11-29.md  live-agent  fightrowdiag
 docs/probes/flipwave2.md  live-agent  flipwave2
+docs/probes/gradwave-2026-11-29.md  credit-runner  gradwave
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/ready-audit.md  live-agent  ready-audit
