@@ -7,6 +7,7 @@ import { createRequire } from 'module';
 globalThis.dToast = createRequire(import.meta.url)('./toast.cjs');
 import { shown, place, cubeTab, fitIn, order, putBody, replyText, mountCube, WIDE } from './vault-cube.mjs';
 import { mountVault, edgeStep } from './vault.mjs';
+import { mountShop } from './vault-shop.mjs';
 const T = JSON.parse(readFileSync(new URL('./vault.json', import.meta.url), 'utf8'));
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
@@ -95,6 +96,8 @@ const posts = [], sends = [];
 const get = async (p) => {
   if (p === '/api/ether') return { schema: 'watch.ether/1', enabled: false };
   if (p === '/api/vault/cube') return cubeView();
+  if (p === '/api/lootfilter') return lf;
+  if (p === '/api/vault/shop') return { locked: true };
   if (p.startsWith('/api/vault/item/')) { const r = recs.find((x) => x.id === decodeURIComponent(p.slice(16))); return r ? { item: r } : null; }
   if (p === '/api/reveals') return null;
   const q = new URLSearchParams(p.split('?')[1] || ''), tb = q.get('tab');
@@ -111,6 +114,7 @@ const post = async (route, body) => {
   }
   return { ok: true, version: 8 };
 };
+let lf = null;
 let combineReply = { ok: false, code: 'cannot_yet', error: 'The cube cannot do this one yet' };
 const send = async (method, route, body) => {
   sends.push(body);
@@ -149,6 +153,14 @@ async function run(width) {
   eq(body.children.map((n) => n.dataset.key || n.className.split(' ')[0]), ['vt-main', 'cube-slot', 'vt-detail'], W + 'grid, cube slot, preview in that order');
   ok(body.dataset.tabgrid === '1', W + 'a grid tab lays out in one flow');
   ok(!ctl.children.some((b) => b.dataset.ctl === 'cube'), W + 'before the cube: no Cube button');
+  // the filter's on/off lives in the pinned top bar once the filter is revealed (card vaultglue)
+  lf = { locked: false, seq: 1, filter: { on: true } };
+  mountShop({ doc, root, texts: T, get, send });
+  await tick(); await tick();
+  doc.dispatchEvent({ type: 'd2:vault-tabs', detail: doc.d2vaultTabs }); await tick();
+  const fbs = ctl.children.filter((b) => b.dataset.ctl === 'filter');
+  ok(fbs.length === 1 && /Filter/.test(text(fbs[0])) && /\bon\b/.test(text(fbs[0])) && fbs[0].dataset.on === '1', W + 'one Filter on button in the top bar: ' + fbs.map(text).join('|'));
+  ok(fbs[0] && /\(on\)/.test(fbs[0].attrs['aria-label'] || ''), W + 'the Filter button names its state');
   ok(c.panel.hidden, W + 'before the cube: no panel');
   const aside = body.children[2];
   ok(!aside.hidden && /Point at an item/.test(text(aside)), W + 'the preview sits beside the grid with its hint: ' + text(aside));

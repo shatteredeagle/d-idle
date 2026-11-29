@@ -19,7 +19,7 @@ func TestVaultCubeUIJS(t *testing.T) {
 	}
 	dir := t.TempDir()
 	files := map[string][]byte{}
-	for n, name := range map[string]string{"vault-cube.js": "vault-cube.mjs", "vault.js": "vault.mjs", "toast.js": "toast.cjs", "vault-logic.js": "vault-logic.mjs", "vault.json": "vault.json"} {
+	for n, name := range map[string]string{"vault-cube.js": "vault-cube.mjs", "vault-shop.js": "vault-shop.mjs", "vault.js": "vault.mjs", "toast.js": "toast.cjs", "vault-logic.js": "vault-logic.mjs", "vault.json": "vault.json"} {
 		b, err := webFS.ReadFile("web/" + n)
 		if err != nil {
 			t.Fatal(err)

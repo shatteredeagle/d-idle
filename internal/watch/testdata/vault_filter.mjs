@@ -83,6 +83,8 @@ async function run() {
   drawFilterSheet(env, st);
   const host = key(card, 'fb-tree');
   ok(!!host && !!key(card, 'fb-search'), 'the list and the search box are drawn');
+  { const top = card.children.findIndex((c) => c.className.includes('vf-acts')), sw = card.children.findIndex((c) => c.dataset && c.dataset.key === 'f-switch');
+    ok(top >= 0 && top < sw && !!key(card.children[top], 'f-save'), 'Save sits at the top of the panel, above the switch'); }
   ok(host.all((e) => e.className === 'vf-base').length === 0, 'collapsed: no base rows');
   eq(host.all((e) => e.className === 'vf-h').length, 3, 'two slot headers and the Gem row');
   ok(host.textContent.includes('Mixed'), 'weapons holds a Skip and defaults: Mixed');
