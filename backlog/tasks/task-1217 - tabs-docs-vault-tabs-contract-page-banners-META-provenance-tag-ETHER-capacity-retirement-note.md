@@ -12,6 +12,7 @@ dependencies: []
 priority: medium
 ordinal: 572000
 card: "tabs-docs"
+branch: agent/tabsdocs
 lane: next
 ship: on
 evidence: python3 -I tools/contracts/check.py clean on the new page
@@ -23,8 +24,8 @@ owns:
   - "docs/process/test-heroes.md"
 exclusive: []
 contracts:
+  - "vault-tabs"
 result: "Contract page vault-tabs, banners on vault.md, the 2026-11-16 design and ether.md (capacity retirement note), META tag M1-M4 in test-heroes.md. Docs only; nothing built or run."
-  - "docs/contracts/vault-tabs.md"
 ---
 
 ## Description
