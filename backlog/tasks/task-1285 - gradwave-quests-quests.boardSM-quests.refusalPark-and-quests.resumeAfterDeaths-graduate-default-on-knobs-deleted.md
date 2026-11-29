@@ -8,7 +8,7 @@ created_date: '2026-11-29T18:07:00Z'
 labels:
   - bot
   - feature
-milestone: Dark ledger closeout
+milestone: m-9
 dependencies:
   - TASK-1284
 priority: medium
