@@ -85,7 +85,7 @@ def branch_of(t):
 
 def last_activity(repo, ref, t):
     """Epoch of the newest sign of life of a card: an UNMERGED commit on its agent branch (local or remote; commits already on `ref` do not
-    count, the work is merged), else, when the card has no branch ref at all, its created_date (a grace period for a card just started).
+    count, the work is merged), else, when the card has no branch ref and no merge of its branch on `ref`, its created_date (a grace period for a card just started).
     0 when nothing is known. Commits on `ref` that name the card never count: a merged slice is not active work."""
     best = 0
     br = branch_of(t)
@@ -93,7 +93,8 @@ def last_activity(repo, ref, t):
     for r in refs:
         v = git(repo, "log", "-1", "--format=%ct", r, "^" + ref).strip()
         best = max(best, int(v) if v.isdigit() else 0)
-    if not best and not refs and t.get("created"):
+    merged = br and git(repo, "log", "-1", "--merges", "--format=%h", "-E", "--grep=Merge .*" + br.replace(".", r"\.") + r"\b", ref).strip()
+    if not best and not refs and not merged and t.get("created"):
         try:
             c = datetime.fromisoformat(t["created"].replace("Z", "+00:00"))
             best = int((c if c.tzinfo else c.replace(tzinfo=timezone.utc)).timestamp())

@@ -23,6 +23,7 @@ owns:
   - "backlog/tasks/"
 exclusive: []
 contracts: []
+result: "Not verified live (offline tools). 3-day rule in drift E and reap_stale (To Do for partially merged, else Deferred); check.py fails duplicate frontmatter keys, task-393 repaired; 31 In Progress cards triaged: 1 Done, 26 To Do, 2 Deferred (plus TASK-28 earlier), demo-sorc-scen stays. Table in docs/probes/backlog-inprogress-2026-11-29.md. No build-specific part."
 ---
 
 ## Description
@@ -37,7 +38,7 @@ Why: backlog board should show only what is in progress. Done when the rule is c
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 reap_stale.py and drift E use the 3-day rule; partially merged goes to To Do, else Deferred (tests)
-- [ ] #2 check.py fails on a duplicate frontmatter key; task-393 repaired (test)
-- [ ] #3 the 31 In Progress cards triaged with evidence in docs/probes/backlog-inprogress-2026-11-29.md
+- [x] #1 reap_stale.py and drift E use the 3-day rule; partially merged goes to To Do, else Deferred (tests)
+- [x] #2 check.py fails on a duplicate frontmatter key; task-393 repaired (test)
+- [x] #3 the 31 In Progress cards triaged with evidence in docs/probes/backlog-inprogress-2026-11-29.md
 <!-- AC:END -->

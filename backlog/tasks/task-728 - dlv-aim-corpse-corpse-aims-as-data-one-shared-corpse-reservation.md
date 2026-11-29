@@ -1,7 +1,7 @@
 ---
 id: TASK-728
 title: 'dlv-aim-corpse: corpse aims as data, one shared corpse reservation'
-status: In Progress
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-21T04:43:00Z'
@@ -35,3 +35,5 @@ Design: docs/design/fable-review-2026-11-21/combat-engine-d-cards.md (user-appro
 - [x] #3 Knob combat.delivery.<driver> 0/1/2 where a driver ships; rollback is the knob
 - [ ] #4 go test -race -count=20 on touched packages; tools/ci/check.sh, contracts/backlog checks and leakcheck clean
 <!-- AC:END -->
+
+remaining: Scenario combat.corpse-explodes; go test -race -count=20 on touched packages; tools/ci/check.sh, contracts/backlog checks and leakche. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 8 days (limit 3), not in the merge queue; set In Progress when work restarts.)

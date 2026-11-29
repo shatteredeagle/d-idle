@@ -73,7 +73,7 @@ def main(argv):
     for t, age, _ in hits:
         st = target(a.repo, ref, t)
         done = apply_one(t["path"], age, a.days, today, st) if a.apply else False
-        print("%s %s %s %s: idle %d days%s" % ("moved to" if done else "would move to", st, t["id"], t["card"], age, "" if a.apply else " (dry run)"))
+        print("%s %s %s %s: %s%s" % ("moved to" if done else "would move to", st, t["id"], t["card"], "no unmerged branch commit" if age > 3650 else "idle %d days" % age, "" if a.apply else " (dry run)"))
     if not hits:
         print("no stale In Progress cards")
     return 0

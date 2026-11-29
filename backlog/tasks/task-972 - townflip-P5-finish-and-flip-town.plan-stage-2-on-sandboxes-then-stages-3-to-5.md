@@ -3,7 +3,7 @@ id: TASK-972
 title: >-
   townflip: P5 finish and flip town.plan: stage 2 on sandboxes, then stages 3 to
   5
-status: In Progress
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-26T03:54:00Z'
@@ -42,3 +42,5 @@ Cause class killed: C supply and economy (49, the largest). Roadmap row P5 (docs
 - [ ] #1 Stage 2 set on both sandboxes with the 24 h watch recorded
 - [ ] #2 Default flipped per stage with counts in the card result; darklaunch row updated each step
 <!-- AC:END -->
+
+remaining: Stage 2 set on both sandboxes with the 24 h watch recorded; Default flipped per stage with counts in the card result; darklaunch row updated each step. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 20786 days (limit 3), not in the merge queue; set In Progress when work restarts.)
