@@ -48,6 +48,7 @@ type RuleSet struct {
 	Ack      []string          `json:"ack,omitempty"`      // the player's explicit acknowledgements ("drop-valuable")
 	Preset   string            `json:"preset,omitempty"`   // the preset this set was made from ("starter", "class:<Name>"); "" or "custom" = hand-edited
 	Options  *Options          `json:"options,omitempty"`  // the simple editor's knobs; with Preset the store rebuilds Rules from them on PUT
+	Filter   *VaultFilter      `json:"filter,omitempty"`   // the player's loot filter; its rules are the vf- rules of scope vault
 	Rules    []Rule            `json:"rules"`
 }
 
