@@ -1,10 +1,11 @@
 ---
 id: TASK-1182
 title: 'itemoracle-probe: game.exe item makers in the emulator (G0a)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:17:00Z'
+updated_date: '2026-11-29T01:37:00Z'
 labels:
   - d2d
   - probe
