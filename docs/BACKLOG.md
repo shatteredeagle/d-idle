@@ -1724,6 +1724,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/arbitergrad2: Merge branch 'main' into arbitergrad2 (merged 2026-11-28) <!--sg:agent/arbitergrad2-->
 - agent/itemgen-fix2: Merge branch 'main' into itemgen-fix2 (merged 2026-11-28) <!--sg:agent/itemgen-fix2-->
 - agent/inputminion: inputminion-b: graduate input.planner, record the input.hotkeyMap finding (merged 2026-11-28) <!--sg:agent/inputminion-->
+- navproof: synthetic proof for nav.warpRead and nav.fullGrid (on vs off, 3 seeds, 5 areas, Countess A/B) (TASK-1180, merged 2026-11-28, acceptance 3 of 3): Verified in the lab (builder, 72 runs, writes after start 0 in all): nav.warpRead can graduate (verdict equals off in 15 pairs, Countess GREEN 3 of 3; barracks-return red in off too, TASK-1102) ... <!--sg:agent/navproof-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

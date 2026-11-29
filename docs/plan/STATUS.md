@@ -81,6 +81,7 @@
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
 | admissiongrad | proposed | - | `internal/bot/admission.go`<br>`internal/bot/admission_test.go`<br>`internal/bot/admission_old_test.go`<br>`internal/bot/admission_differential_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/earlyroute.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.admission.json`<br>`docs/knobs.md`<br>`docs/design/admission-p4.md`<br>`docs/probes/admission-differential-2026-11-28.md`<br>`backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md` | - |
+| navproof | proposed | - | `docs/probes/nav-pair-proof-2026-11-28.md` | - |
 | arbitergrad | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/arbiter_control.go`<br>`internal/bot/runner.go`<br>`internal/bot/shadow_test.go`<br>`internal/bot/ticklog_test.go`<br>`internal/bot/upkeepwire_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/arbloop_test.go`<br>`internal/bot/arbiter_control_test.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`docs/knobs.md`<br>`docs/arbiter.md` | - |
 | upgrade-remake-trace | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-trace` |
 | itemgen-cubemods | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-cubemods` |
@@ -227,6 +228,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 8ece537a4 11-28 21:49 `Merge agent/navproof: Merge branch 'main' into navproof` (navproof)
+- d89534d1d 11-28 21:48 `Merge branch 'main' into navproof` (-)
 - 778ee3d74 11-28 21:31 `Merge agent/inputminion: inputminion-b: graduate input.planner, record the input.hotkeyMap finding` (inputminion)
 - cb4e23d87 11-28 21:16 `Merge agent/itemgen-fix2: Merge branch 'main' into itemgen-fix2` (itemgen-fix2)
 - 4682ef321 11-28 21:15 `Merge branch 'main' into itemgen-fix2` (-)
@@ -235,6 +238,4 @@
 - 1d6329351 11-28 20:57 `Merge agent/loadoutspec2: Merge branch 'main' into loadoutspec2` (loadoutspec2)
 - 7da816a7b 11-28 20:55 `Merge branch 'main' into loadoutspec2` (-)
 - 032d07799 11-28 20:54 `Merge agent/lootspec2: lootspec2: v1 spec revised to v2 (change map, superseded notes), card result` (lootspec2)
-- 8e00cd49b 11-28 20:33 `Merge agent/itemgen-fix1: Merge branch 'main' into itemgen-fix1` (itemgen-fix1)
-- 38ceac4c5 11-28 20:32 `Merge branch 'main' into itemgen-fix1` (-)
 <!-- statusgen:end -->
