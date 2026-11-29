@@ -140,4 +140,25 @@ ok(offDet.all().filter((n) => n.className === 'bc-r').length === 7, 'the detail 
   ok(!bad.test(txt.join(' | ')), 'detail view: no plan id in visible text');
   ok(dv.all().filter((n) => n.tag === 'input').length === 0, 'detail view: no radios');
 }
+// the Auto-spend switch (card autoallocgrad) over the desk's real state JSON
+{
+  const d = newDoc(), as = data.autospend;
+  ok(BC.autoSpendNode(d, as.unlocked, {}) === null, 'autospend: no switch without a locked build');
+  const old = Object.assign({}, as.on); delete old.autoSpend;
+  ok(BC.autoSpendNode(d, old, {}) === null, 'autospend: an older bot without the field shows no switch');
+  let want = null;
+  const n = BC.autoSpendNode(d, as.on, { onToggle: (v) => { want = v; } });
+  const btn = n && n.all().find((x) => x.tag === 'button');
+  ok(btn && btn.attrs.role === 'switch' && btn.attrs['aria-checked'] === 'true' && /on$/.test(btn.textContent), 'autospend: a lock shows the switch on');
+  ok(btn && d.N.prototype.all.call(n).some((x) => x.id === btn.attrs['aria-describedby']), 'autospend: the switch is described by its hint');
+  if (btn) btn.click();
+  ok(want === false, 'autospend: pressing on asks to pause');
+  const p = BC.autoSpendNode(d, as.paused, { onToggle: (v) => { want = v; } });
+  const pb = p && p.all().find((x) => x.tag === 'button');
+  ok(pb && pb.attrs['aria-checked'] === 'false' && /paused/.test(pb.textContent), 'autospend: paused reads paused');
+  ok(p && /banked/.test(p.all().map((x) => x.textContent).join(' ')), 'autospend: paused says the points bank');
+  if (pb) pb.click();
+  ok(want === true, 'autospend: pressing paused asks to resume');
+  ok(as.paused.rev > as.on.rev, 'autospend: the pause moved the revision');
+}
 console.log(JSON.stringify({ fails }));
