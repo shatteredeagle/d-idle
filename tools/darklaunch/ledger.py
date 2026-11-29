@@ -236,6 +236,8 @@ def sync_cards(root):
     tool = os.path.join(root, "tools", "backlog")
     if not os.path.isfile(os.path.join(tool, "darkcards.py")):
         return []
+    # tools/darklaunch has its own check.py: hide it while the backlog modules import theirs.
+    saved = {m: sys.modules.pop(m) for m in ("check", "milestone_map", "darkcards") if m in sys.modules}
     sys.path.insert(0, tool)
     try:
         import darkcards
@@ -244,6 +246,9 @@ def sync_cards(root):
         return [f"not synced: {e}"]
     finally:
         sys.path.remove(tool)
+        for m in ("check", "milestone_map", "darkcards"):
+            sys.modules.pop(m, None)
+        sys.modules.update(saved)
 
 
 if __name__ == "__main__":
