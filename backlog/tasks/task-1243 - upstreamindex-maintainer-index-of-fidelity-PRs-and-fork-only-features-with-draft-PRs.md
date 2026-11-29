@@ -20,6 +20,7 @@ owns:
 exclusive:
   - "upstream-pr:index"
 contracts: []
+result: "docs/upstream/MAINTAINER-INDEX.md: summary table, Part 1 = itemgen I1..I6 (after side equal V, before-counts and verifier owed) plus W1 warp click whole pixels (fork 6e1556ee2, no differential yet); Part 2 = 15 fork-only features F1..F15 with a draft each (docs/upstream/drafts/fork-*.md), pushed commits by hash, completeness; --ladder-runewords built fork side (runewords only, cube ladder rows still refused) and bot side (knob items.ladderRunewords), enabled nowhere today; fork defect found: 554cff0ee renamed the Town strings in load.cpp and skillpad portal_name. Docs only, read-only on the fork, nothing posted; not verified live."
 ---
 
 ## Description
@@ -32,9 +33,9 @@ Index the user can present to the d2d maintainer. Read-only on the fork; nothing
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 MAINTAINER-INDEX.md: summary table, Part 1 fidelity PR candidates with status, size, risk, order
-- [ ] #2 Part 2: one pitch per fork-only feature with pushed commit hashes and an honest completeness line
-- [ ] #3 a draft PR file under docs/upstream/drafts/ for each fork-only feature that lacked one
-- [ ] #4 ladder-runewords answered: built fork side and bot side, enabled anywhere today
-- [ ] #5 contracts, backlog, leakcheck, ownscheck checks pass
+- [x] #1 MAINTAINER-INDEX.md: summary table, Part 1 fidelity PR candidates with status, size, risk, order
+- [x] #2 Part 2: one pitch per fork-only feature with pushed commit hashes and an honest completeness line
+- [x] #3 a draft PR file under docs/upstream/drafts/ for each fork-only feature that lacked one
+- [x] #4 ladder-runewords answered: built fork side and bot side, enabled anywhere today
+- [x] #5 contracts, backlog, leakcheck, ownscheck checks pass
 <!-- AC:END -->
