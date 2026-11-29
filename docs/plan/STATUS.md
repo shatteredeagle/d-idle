@@ -71,6 +71,7 @@
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
+| fightrowdiag | in-progress | - | `docs/probes/fight-row-rebase-2026-11-29.md` | - |
 | milestones | in-progress | - | `tools/backlog/`<br>`backlog/config.yml`<br>`backlog/milestones/`<br>`backlog/tasks/`<br>`docs/MILESTONES.md`<br>`docs/probes/`<br>`docs/backlog-howto.md`<br>`tools/darklaunch/ledger.py`<br>`tools/darklaunch/test_ledger_cards.py` | - |
 | dark-agency.autoAlloc | in-progress | - | `data/darklaunch/agency.autoAlloc.json` | - |
 | dark-bot.arbiterControl | in-progress | - | `data/darklaunch/bot.arbiterControl.json` | - |
@@ -217,6 +218,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 8fd2b9034 11-29 12:54 `Merge agent/fightrowdiag: Merge branch 'main' into fightrowdiag` (fightrowdiag)
+- a22e9946b 11-29 12:52 `Merge branch 'main' into fightrowdiag` (-)
 - 3065c97e6 11-29 12:50 `Merge agent/milestones: Merge branch 'main' into milestones` (milestones)
 - e663e6107 11-29 12:48 `Merge branch 'main' into milestones` (-)
 - 697c6c360 11-29 12:48 `Merge agent/backlogweb: Merge branch 'main' into backlogweb` (backlogweb)
@@ -225,6 +228,4 @@
 - 320484643 11-29 12:37 `Merge branch 'main' into boardfix2` (-)
 - 1c45f1e55 11-29 12:29 `Merge agent/boardfix: boardfix: card-first board, drift category E, reap_stale, In Progress triage` (boardfix)
 - 22afb40f5 11-29 12:02 `Merge agent/cardsync: Merge branch 'main' into cardsync` (cardsync)
-- 30dfec4de 11-29 12:00 `Merge branch 'main' into cardsync` (-)
-- dc9375bab 11-29 11:58 `Merge agent/backlogsync: backlogsync: set 31 merged cards Done, category B drift report` (backlogsync)
 <!-- statusgen:end -->

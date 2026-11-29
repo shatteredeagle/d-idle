@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into fightrowdiag <!--sg:agent/fightrowdiag-->
 - Merge branch 'main' into milestones <!--sg:agent/milestones-->
 - Merge branch 'main' into backlogweb <!--sg:agent/backlogweb-->
 - Merge branch 'main' into boardfix2 <!--sg:agent/boardfix2-->
