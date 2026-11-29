@@ -275,7 +275,11 @@ func (w *loadoutWire) view(p *d2.Player) (watch.LoadoutView, error) {
 	}
 	if c.Origin == loadout.OriginOwn {
 		for _, s := range f.Slots {
-			v.Slots = append(v.Slots, w.row(s.Skill, "", delivery.When{}, has, demoted, true))
+			r := w.row(s.Skill, "", delivery.When{}, has, demoted, true)
+			for _, wd := range s.When {
+				r.Words = append(r.Words, wd.Word)
+			}
+			v.Slots = append(v.Slots, r)
 		}
 	} else {
 		for _, s := range c.Rotation.Slots {
@@ -419,6 +423,9 @@ func (w *loadoutWire) Put(rev string, body []byte) (watch.LoadoutView, error) {
 	}
 	if err := loadout.Validate(f, pr.Class, w.caps, lib); err != nil {
 		return watch.LoadoutView{}, plainProblems(err, f)
+	}
+	if err := loadout.CheckLocked(f, wordUsable); err != nil { // card wordsreveal: only the words this hero may use
+		return watch.LoadoutView{}, err
 	}
 	if err := st.Save(f); err != nil {
 		return watch.LoadoutView{}, fmt.Errorf("loadout: save: %w", err)

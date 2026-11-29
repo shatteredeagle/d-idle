@@ -355,6 +355,42 @@
       "id": "uicube", "group": "ui",
       "trigger": {"kind": "seen", "args": {"what": "cube_owned"}},
       "reveal": {"title": "Horadric Cube", "text": "Put items from your vault into the cube and press Combine. What comes out is what the game would make. The result is a vault item like any other.", "teaser": "???", "overlay": "cube"}
+    },
+    {
+      "id": "word.tough", "group": "words",
+      "trigger": {"kind": "codex_first", "args": {"sub": "champion"}},
+      "alt": [{"kind": "codex_first", "args": {"sub": "monster", "ids": ["corpsefire", "bishibosh", "rakanishu", "blood_raven", "treehead", "griswold", "countess"]}}],
+      "reveal": {"title": "Word: tough", "text": "A new word for your loadout: tough, to keep a skill for a champion, a unique or a boss.", "overlay": "word.tough"}
+    },
+    {
+      "id": "word.groups", "group": "words",
+      "trigger": {"kind": "quest_stage", "args": {"quest": "den_of_evil", "min": 2}},
+      "reveal": {"title": "Word: groups", "text": "A new word for your loadout: groups, to keep a skill for when several monsters stand around the hero.", "overlay": "word.groups"}
+    },
+    {
+      "id": "word.hurt", "group": "words",
+      "trigger": {"kind": "seen", "args": {"what": "near_death_survived"}},
+      "reveal": {"title": "Word: hurt", "text": "A new word for your loadout: hurt, to keep a skill for when the hero's life is low.", "overlay": "word.hurt"}
+    },
+    {
+      "id": "word.opening", "group": "words",
+      "trigger": {"kind": "quest_stage", "args": {"quest": "sisters_burial", "min": 2}},
+      "reveal": {"title": "Word: opening", "text": "A new word for your loadout: opening, to use a skill in the first moments against a new target.", "overlay": "word.opening"}
+    },
+    {
+      "id": "word.mana", "group": "words",
+      "trigger": {"kind": "level", "args": {"min": 6}},
+      "reveal": {"title": "Word: mana", "text": "A new word for your loadout: mana, to use a skill only while mana is above a line.", "overlay": "word.mana"}
+    },
+    {
+      "id": "word.close", "group": "words",
+      "trigger": {"kind": "level", "args": {"min": 12}},
+      "reveal": {"title": "Word: close", "text": "A new word for your loadout: close, to use a skill when a monster is right next to the hero.", "overlay": "word.close"}
+    },
+    {
+      "id": "word.far", "group": "words",
+      "trigger": {"kind": "level", "args": {"min": 12}},
+      "reveal": {"title": "Word: far", "text": "A new word for your loadout: far, to use a skill while the target is still far away.", "overlay": "word.far"}
     }
   ],
   "overlays": [
@@ -374,6 +410,48 @@
       },
       "how": "It unlocks when you find the Horadric Cube.",
       "show": "/watch/vault?cube=1"
+    },
+    {
+      "id": "word.tough", "title": "Word: tough",
+      "lead": {"codex_first": "Your hero met a monster that is more than the rest of its kind."},
+      "how": "It shows up the first time your hero meets a champion or a named monster.",
+      "show": "/watch/loadout?words=1"
+    },
+    {
+      "id": "word.groups", "title": "Word: groups",
+      "lead": {"quest_stage": "The Den of Evil is clear. Your hero has fought whole packs at once."},
+      "how": "It shows up when your hero clears the Den of Evil.",
+      "show": "/watch/loadout?words=1"
+    },
+    {
+      "id": "word.hurt", "title": "Word: hurt",
+      "lead": {"seen": "That was close. Your hero came back from the edge of death."},
+      "how": "It shows up the first time your hero survives a brush with death.",
+      "show": "/watch/loadout?words=1"
+    },
+    {
+      "id": "word.opening", "title": "Word: opening",
+      "lead": {"quest_stage": "Blood Raven is dead. The first blow of a fight matters now."},
+      "how": "It shows up when your hero kills Blood Raven.",
+      "show": "/watch/loadout?words=1"
+    },
+    {
+      "id": "word.mana", "title": "Word: mana",
+      "lead": {"level": "Your hero has more skills than mana to cast them all."},
+      "how": "It shows up when your hero reaches level 6.",
+      "show": "/watch/loadout?words=1"
+    },
+    {
+      "id": "word.close", "title": "Word: close",
+      "lead": {"level": "Your hero has learned to tell near from far."},
+      "how": "It shows up when your hero reaches level 12.",
+      "show": "/watch/loadout?words=1"
+    },
+    {
+      "id": "word.far", "title": "Word: far",
+      "lead": {"level": "Your hero has learned to tell near from far."},
+      "how": "It shows up when your hero reaches level 12.",
+      "show": "/watch/loadout?words=1"
     }
   ]
 }

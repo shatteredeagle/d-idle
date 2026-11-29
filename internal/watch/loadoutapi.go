@@ -20,9 +20,9 @@ import (
 const LoadoutSchema = "watch.loadout/1"
 
 var (
-	LoadoutRoutes     = []string{"/api/loadout", "/watch/loadout", "/watch/loadout.js", "/watch/loadout.css"}
+	LoadoutRoutes     = []string{"/api/loadout", "/watch/loadout", "/watch/loadout.js", "/watch/loadout.css", LoadoutWordsRoute}
 	LoadoutPutRoutes  = []string{"/api/loadout"}
-	LoadoutPostRoutes = []string{"/api/loadout/undo"}
+	LoadoutPostRoutes = []string{"/api/loadout/undo", LoadoutWordsRoute}
 	loadoutMaxBody    = int64(16 << 10)
 )
 
@@ -62,6 +62,7 @@ type LoadoutRow struct {
 	When    string   `json:"when"`
 	Sealed  []string `json:"sealed,omitempty"`
 	Demoted bool     `json:"demoted,omitempty"`
+	Words   []string `json:"words,omitempty"` // an own slot's words (card wordsreveal; not active yet)
 }
 
 // LoadoutSkill is one skill of the hero in the tray: usable (can be slotted), unsupported or passive.
@@ -117,6 +118,7 @@ func (c LoadoutConflict) Error() string { return "loadout: the loadout changed s
 type LoadoutAPI struct {
 	mu sync.Mutex
 	d  LoadoutDesk
+	w  LoadoutWordsDesk // the account's words (loadoutwordsapi.go); nil answers 503 "off"
 }
 
 func NewLoadoutAPI() *LoadoutAPI { return &LoadoutAPI{} }
@@ -157,6 +159,7 @@ func (a *LoadoutAPI) Handler() http.Handler {
 		}
 		writeJSON(w, 200, v)
 	})
+	m.HandleFunc(LoadoutWordsRoute, a.wordsGet)
 	mountLoadoutPage(m)
 	return readOnly(m)
 }
@@ -188,6 +191,10 @@ func (a *LoadoutAPI) PostHandler(o AnswerOptions) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		b, ok := loadoutGate(o, http.MethodPost, w, r)
 		if !ok {
+			return
+		}
+		if r.URL.Path == LoadoutWordsRoute {
+			a.wordsPost(w, r, b)
 			return
 		}
 		var in struct {

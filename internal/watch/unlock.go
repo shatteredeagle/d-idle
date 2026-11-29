@@ -33,6 +33,8 @@ type Unlocks struct {
 	Engine *unlock.Engine
 	Hub    *Hub
 	Spend  unlock.Spender // nil: tally is off, buying answers 503
+	// Words also sees every event, for the hero's own word reveals (card wordsreveal, internal/loadoutwords); nil: none.
+	Words func(unlock.Event) error
 
 	mu      sync.Mutex
 	errs    []string
@@ -64,6 +66,11 @@ func (u *Unlocks) Observe(ev unlock.Event) {
 	}
 	for _, e := range opened {
 		u.reveal(e)
+	}
+	if u.Words != nil {
+		if err := u.Words(ev); err != nil {
+			u.fail(err)
+		}
 	}
 }
 
