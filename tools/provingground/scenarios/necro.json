@@ -895,8 +895,7 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "combat.minionRead": 1,
-     "quests.layoutRead": 1
+     "combat.minionRead": 1
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -1027,8 +1026,7 @@
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
      "combat.minionRead": 1,
-     "boss.andarielHold": 0,
-     "quests.layoutRead": 1
+     "boss.andarielHold": 0
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -1255,8 +1253,7 @@
     "knobs": {
      "quests.board": 1,
      "resource.pointsDecisions": 1,
-     "town.bankFirst": 0,
-     "quests.layoutRead": 1
+     "town.bankFirst": 0
     },
     "driver": "board-taps",
     "tap_chunks": [
