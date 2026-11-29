@@ -247,6 +247,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- a23336c49 11-29 07:32 `Merge agent/imgroll3-cont2: Merge branch 'main' into imgroll3-cont2` (imgroll3-cont2)
+- 1cdcf031f 11-29 07:30 `Merge branch 'main' into imgroll3-cont2` (-)
 - 78e5bf9df 11-29 07:12 `Merge agent/sorcproof: Merge remote-tracking branch 'origin/main' into agent/sorcproof` (sorcproof)
 - 3237850ae 11-29 06:55 `Merge remote-tracking branch 'origin/main' into agent/sorcproof` (-)
 - 108bba3c6 11-29 05:56 `Merge agent/loadoutapi: loadoutwire, loadouteditor: docs/loadout.md, cards ticked with results (offline only)` (loadoutapi)
@@ -255,6 +257,4 @@
 - 2af389f55 11-29 05:24 `Merge agent/paladinpromote: Merge branch 'main' into paladinpromote` (paladinpromote)
 - aac800343 11-29 05:22 `Merge branch 'main' into paladinpromote` (-)
 - 3ae6b678b 11-29 05:20 `Merge agent/paladinproof: Merge branch 'main' into paladinproof` (paladinproof)
-- 1f8997512 11-29 05:19 `Merge branch 'main' into paladinproof` (-)
-- b34ae50f9 11-29 04:48 `Merge agent/cubeui: Merge branch 'main' into cubeui` (cubeui)
 <!-- statusgen:end -->
