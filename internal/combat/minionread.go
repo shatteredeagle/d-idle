@@ -9,12 +9,12 @@ type MinionRow struct {
 	Name  string
 }
 
-// census is the minion count the Necromancer rules use. With the combat.minionRead knob on and a reader wired it comes from
+// census is the minion count the Necromancer rules use. With a reader wired it comes from
 // the engine read, mapped to kinds by the profile's own summon and golem names (data, no skill literal); a failed read, an
-// unknown skill or the knob off falls back to the snapshot census.
+// unknown skill falls back to the snapshot census.
 func (f *Fighter) census(snap *d2.Snapshot) Minions {
 	fallback := CountMinions(snap, f.cat)
-	if f.e.Tune.Combat.MinionRead == 0 || f.MinionRead == nil || snap == nil || snap.Player == nil {
+	if f.MinionRead == nil || snap == nil || snap.Player == nil {
 		return fallback
 	}
 	nd := f.profileFor(snap.Player).Necro
@@ -49,5 +49,6 @@ func (f *Fighter) census(snap *d2.Snapshot) Minions {
 			m.Other++
 		}
 	}
+	f.noteCensusDiff(m, fallback)
 	return m
 }

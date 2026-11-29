@@ -2,9 +2,10 @@
  "name": "input.hotkeyMap",
  "built_by": "q13input (356efa17b)",
  "dark_since": "2026-11-20",
- "why_off": "Depends on input.planner.",
+ "why_off": "Planner graduated; the map itself fails at slot 0 (Attack) on the sandbox, so it is unproven.",
  "enable_criteria": "input.planner enabled; scripted hotkey drill run by an agent: the written map is read back from the game's hotkey file and each key selects its skill (no user look)",
  "owner": "coordinator",
  "review_by": "2026-12-09",
- "status": "enabled"
+ "status": "enabled",
+ "note": "2026-11-28 inputminion: not retired. pal2 sandbox minute lines show input=verb/key/click with key in the hundreds to 1000 and click 0 (key tier runs), so the retire rule does not apply. But the map never applied there: one WARN at start, `hotkey map: not applied ... bind slot 0 (Attack): combat: skill \"Attack\" not known` (BindSkill resolves through KnownSkills, which has no Attack row). Fix that, then a live read-back is the proof. input.planner graduated, so the dependency is gone."
 }
