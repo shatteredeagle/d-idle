@@ -115,20 +115,16 @@ func TestNonNecromancerNeverReadsNecroData(t *testing.T) {
 	}
 }
 
-// necro5: the engine read replaces the snapshot census only with the knob on, a reader and a profile with summon data; it
-// fails to the snapshot census otherwise. Must fail if census ignored the reader or the knob.
+// necro5: the engine read replaces the snapshot census with a reader and a profile with summon data; it
+// fails to the snapshot census otherwise. Must fail if census ignored the reader.
 func TestCensusEngineRead(t *testing.T) {
 	h, w := newNecro(t)
 	w.snap.Monsters = append(w.snap.Monsters, d2.Unit{ID: 600, Type: d2.TypeMonster, Class: clsGolem, Mode: d2.MonModeStand,
 		X: 100, Y: 100, Monster: &d2.MonsterInfo{LifePct: 100, States: []uint8{d2.StateMinion}}})
 	rows := []MinionRow{{Skill: idRaise}, {Skill: idRaise}, {Skill: idClay}}
 	h.f.MinionRead = func() ([]MinionRow, error) { return rows, nil }
-	if m := h.f.census(w.snap); m.Total() != 1 || m.Golems != 1 {
-		t.Fatalf("knob 0 must use the snapshot: %+v", m)
-	}
-	h.f.e.Tune.Combat.MinionRead = 1
 	if m := h.f.census(w.snap); m.Skeletons != 2 || m.Golems != 1 {
-		t.Fatalf("knob 1 must use the read: %+v", m)
+		t.Fatalf("the read must be used: %+v", m)
 	}
 	h.f.MinionRead = func() ([]MinionRow, error) { return nil, errors.New("no flag") }
 	if m := h.f.census(w.snap); m.Total() != 1 {

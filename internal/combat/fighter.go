@@ -41,8 +41,10 @@ type Fighter struct {
 	MercState func() (merc.MercState, error)
 
 	// MinionRead, when set, lists the hero's summons from the engine (the d2d backend wires the `debug minions` read). It is
-	// used only when the combat.minionRead knob is 1; nil or a failed read leaves the snapshot census.
+	// used whenever it is set; nil or a failed read leaves the snapshot census. A disagreement with the snapshot census is
+	// logged once per distinct pair (noteCensusDiff).
 	MinionRead func() ([]MinionRow, error)
+	censusDiff string
 
 	// OnFight, when set, gets one FightEnd per finished fight that took damage or lasted FightMinSec (passive: the
 	// policy preview's feed, card previewfeed). It runs on the fight goroutine and must not block.
