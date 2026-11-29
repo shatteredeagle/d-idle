@@ -34,6 +34,11 @@ func TestCubeWire(t *testing.T) {
 	for _, hero := range []string{"Sorcy", "Pally"} {
 		t.Run(hero, func(t *testing.T) {
 			cubeOwnedSeen.Store(false)
+			cubeChecked.Store(false)
+			var seen []string
+			sink := func(w string) { seen = append(seen, w) }
+			vaultSeenSink.Store(&sink)
+			t.Cleanup(func() { vaultSeenSink.Store(nil) })
 			root := t.TempDir()
 			home := vaultHomeFor(root)
 			home.setTabs(func() bool { return true })
@@ -61,12 +66,22 @@ func TestCubeWire(t *testing.T) {
 				t.Fatalf("before the cube: %v", err)
 			}
 			snap(&d2.Snapshot{Inventory: &d2.Inventory{Items: []d2.Unit{{Class: 0, Item: &d2.Item{Where: d2.ContInventory}}}}})
-			if desk.CubeOwned() || cubeOwnedSeen.Load() {
-				t.Fatal("a gem opened the cube")
+			if desk.CubeOwned() || cubeOwnedSeen.Load() || len(seen) != 0 {
+				t.Fatalf("a gem opened the cube: seen %v", seen)
 			}
 			snap(&d2.Snapshot{Inventory: &d2.Inventory{Items: []d2.Unit{{Class: 2, Item: &d2.Item{Where: d2.ContStash}}}}})
 			if !desk.CubeOwned() || !cubeOwnedSeen.Load() {
 				t.Fatal("the cube in the stash did not open the cube")
+			}
+			if len(seen) != 1 || seen[0] != SeenCubeOwned {
+				t.Fatalf("the ladder event: %v", seen)
+			}
+			// a restart: the journal's flag sends the event again at the first snapshot, cube or not
+			cubeOwnedSeen.Store(false)
+			cubeChecked.Store(false)
+			snap(&d2.Snapshot{Inventory: &d2.Inventory{}})
+			if len(seen) != 2 {
+				t.Fatalf("after a restart: %v", seen)
 			}
 			// sticky: a new desk over the same journal (a restart) is open without a snapshot
 			if again := newVaultCube(home, fake, db, func() string { return hero }, nil); !again.CubeOwned() {

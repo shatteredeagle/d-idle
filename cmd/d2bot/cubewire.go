@@ -83,15 +83,33 @@ func cubeSizer(db *data.DB) vaulttabs.Sizer {
 	}
 }
 
-// cubeSnap is a Deps.OnSnapshot hook: it feeds the desk's flag from loot.HasCube. Quick: once the flag is set it does
-// nothing, and before that the desk never holds its lock for long (Combine and Resume need the flag).
+// SeenCubeOwned is the ladder's seen event of the cube-owned flag: it opens the row uicube (data/unlocks/ladder.json,
+// card cubeui) and with it the cube panel's reveal card.
+const SeenCubeOwned = "cube_owned"
+
+// cubeChecked: the first snapshot also reads the flag from the journal, so a hero that earned the cube before a restart
+// sends the seen event again (the ladder ignores a repeat) even when the cube is not in this snapshot.
+var cubeChecked atomic.Bool
+
+// cubeSnap is a Deps.OnSnapshot hook: it feeds the desk's flag from loot.HasCube and sends SeenCubeOwned once the flag
+// is set. Quick: once the flag is set it does nothing, and before that the desk never holds its lock for long (Combine
+// and Resume need the flag).
 func cubeSnap(db *data.DB, desk func() *vaultcube.Desk) func(*d2.Snapshot) {
 	return func(s *d2.Snapshot) {
-		if cubeOwnedSeen.Load() || s == nil || !loot.HasCube(db, s.Inventory) {
+		if cubeOwnedSeen.Load() || s == nil {
 			return
 		}
-		if d := desk(); d != nil && d.Observe(true) {
+		d := desk()
+		if d == nil {
+			return
+		}
+		owned := !cubeChecked.Swap(true) && d.CubeOwned()
+		if !owned && loot.HasCube(db, s.Inventory) {
+			owned = d.Observe(true)
+		}
+		if owned {
 			cubeOwnedSeen.Store(true)
+			vaultSeen(SeenCubeOwned)
 		}
 	}
 }
