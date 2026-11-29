@@ -1,6 +1,7 @@
 # Management fast path (audit, lane design, first slice)
 
-> status: current (2026-11-21, branch agent/mgmtfast). Built offline and tested; the live RED and green runs are NOT done (U, checklist in section 6).
+> status: GRADUATED 2026-11-28 (card mgmtgrad): the knob `ui.managementFast` is deleted (retired key in `internal/env/tuning.go`); the fast lane, the item verbs and Recall now are the default. Evidence: docs/probes/managementfast-synthetic-2026-11-28.md (unequip/equip API and buttons, drop, recall PASS; stash, take and gold queue about 7 s) and the capability-flap fix (card mgmtfix). They fall back to the queue, and the page names the reason, when the backend lacks the item verbs, in a named run (D2BOT_RUN) or when the lane refuses. Unproven but accepted (ADR 0031): identify with a real unidentified item, the Vault "Do it now" button. Below, "the knob" and "default 0" describe the build history (2026-11-21 first slice).
+
 
 User principle (2026-11-21): driving the bot (farm X, do quest Y, pause, orders) may queue; MANAGEMENT (identify, equip, unequip, drop, move items, bank gold, vendor buy and sell, Vault take-out, equip and reveal) must answer in seconds through a direct engine path, not behind the goal loop and the town-visit cadence. When a management action physically needs the town and the hero is in the field, the page offers "Do it now" (a priority walk home) instead of silently queueing.
 
