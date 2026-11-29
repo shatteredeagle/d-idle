@@ -1,7 +1,7 @@
 ---
 id: TASK-1251
 title: 'milestones: one Backlog.md milestone per initiative, backfill, check and status page'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:30:00Z'
@@ -30,6 +30,7 @@ owns:
 exclusive: []
 result: "26 milestones (21 new: 9 initiatives incl. Dark ledger, 12 older-era areas), every card has one (1029 backfilled by milestone_fill.py, 0 unassigned), 25 Dark ledger mirror cards (darkcards.py, ledger.py status syncs them), new_task --milestone/--no-milestone, check.py fails new cards without one, milestones.py status page with DARK NOW and docs/MILESTONES.md regenerated through status.py --write at merge. Offline tests only, not verified live (no live part). Build-specific: nothing."
 contracts: []
+updated_date: '2026-11-29 17:58'
 ---
 
 ## Description
