@@ -291,7 +291,6 @@
      "town.bankFirst": 0,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "quests.stepExec": 1
     },
     "driver": "board-taps",
@@ -463,7 +462,6 @@
      "town.bankFirst": 0,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "quests.stepExec": 1
     },
     "driver": "board-taps",
@@ -632,7 +630,6 @@
      "town.bankFirst": 0,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "quests.stepExec": 1
     },
     "driver": "board-taps",
@@ -815,7 +812,6 @@
      "town.bankFirst": 0,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "quests.stepExec": 1
     },
     "driver": "board-taps",
