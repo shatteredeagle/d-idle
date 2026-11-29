@@ -2,6 +2,7 @@ package nav
 
 import (
 	"context"
+	"log/slog"
 	"math"
 	"time"
 
@@ -154,7 +155,14 @@ func (n *Navigator) hopAt(ctx context.Context, o *obs, cell input.Point) (moved 
 		n.log.Info("nav teleport did not move", "to", cell)
 		return false, true, nil
 	}
-	n.log.Debug("nav teleport", "from", o.pos, "to", after.pos, "aimed", cell)
+	// The first hop that moved in a level logs at info, the rest at debug: a log kept at info then shows that
+	// Teleport was used (the Proving Ground's skill attribution reads it) without one line per hop. One line per
+	// hop either way, so hop counters over the debug log (cmd/d2drill d22) keep their numbers.
+	lvl := slog.LevelDebug
+	if !n.teleInfo || n.teleInfoLevel != o.level {
+		n.teleInfo, n.teleInfoLevel, lvl = true, o.level, slog.LevelInfo
+	}
+	n.log.Log(ctx, lvl, "nav teleport", "from", o.pos, "to", after.pos, "aimed", cell, "level", o.level)
 	return true, true, nil
 }
 

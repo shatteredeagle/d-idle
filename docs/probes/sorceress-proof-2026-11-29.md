@@ -1,6 +1,6 @@
 # Sorceress example proof, 2026-11-29 (card P3, demo-sorc-scen TASK-1231, demo-sorc-promote TASK-1232)
 
-> status: current (agent sorcproof, branch agent/sorcproof). Source: card P3 "Sorceress tuples" of [docs/design/combat-loadout-2026-11-28.md](../design/combat-loadout-2026-11-28.md) (the delivery types the Paladin cannot prove) and the Paladin method of [paladin-proof-2026-11-29.md](paladin-proof-2026-11-29.md). Tags: V = read in a run's result JSON, bot log or run ledger on the worker host (`d2d-lab/sorcproof/`), or in the repo data named; S = read in another doc; U = unverified.
+> status: current (agents sorcproof and sorcproof2, branches agent/sorcproof and agent/sorcproof2; the judged runs and the promotion are sections 6 and 7, which supersede the verdict of section 4). Source: card P3 "Sorceress tuples" of [docs/design/combat-loadout-2026-11-28.md](../design/combat-loadout-2026-11-28.md) (the delivery types the Paladin cannot prove) and the Paladin method of [paladin-proof-2026-11-29.md](paladin-proof-2026-11-29.md). Tags: V = read in a run's result JSON, bot log or run ledger on the worker host (`d2d-lab/sorcproof/`), or in the repo data named; S = read in another doc; U = unverified.
 
 ## 1. The example under proof (V, read from the data and the bot's start line)
 
@@ -26,7 +26,7 @@ Not in the example: Lightning and Chain Lightning (the profile's `avoid` list; a
 - Two rows in `tools/provingground/scenarios/loadout.json` (written by `python3 -I docs/probes/sorcproof/mkscen.py`, which keeps the Paladin row): `loadout.sorceress-example-fresh` (1800 virtual minutes, wall bound 330) and `loadout.sorceress-example-early` (the same hero, knobs, profile and assertions, cut to 600 virtual minutes and a 44 minute wall bound so that it ends inside a lab window). Both: fresh clvl 1 Sorceress made by the lab d2d, `pre.hero_profile: banked` and nothing else, so no setup verb (V `d2scenario setup ... -class Sorceress -seed 11` prints `verbs: null`, tag `EARNED`); the trigger knobs are the Paladin row's (`quests.board` (1), `resource.pointsDecisions` (1)); seeds 11, 12, 13; tier T4 (window-only).
 - Harness: the Paladin row's (P0): a per-run cheat ledger `<out>/<id>_Sorceress_<seed>.cheats.jsonl` with the `runstart` marker; `writes after start` = refused gated writes plus entries after the marker.
 - Attribution (`python3 -I docs/probes/sorcproof/attrib.py <out> <scenario id>`): the bot's own info lines over the whole log. Damage skills: `combat kill ... last_skill=X` (the skill cast most recently before a kill, not a hit credit, S `docs/logfields.md`); buffs: `combat buff skill=X`; Teleport: `combat move ... skill=Teleport` only. GREEN = the line is present and writes after start is 0 in at least 2 of 3 runs.
-- Teleport attribution gap (V `internal/nav/teleport.go` `hopAt`): a hop that moved logs `nav teleport` at debug, which the Proving Ground log does not keep (V: no debug line in any run log); the info lines are a pad choice, `did not move` and `declined`. The combat escape hop (`combat move use=escape skill=Teleport`) runs only with `combat.deliveryUpkeep` above 0 (dark). So a travel hop that worked leaves no info line; the attribution script reports the three nav counts as context, never as a verdict.
+- Teleport attribution gap, closed by card nav-tele-info (section 6): before it (V `internal/nav/teleport.go` `hopAt`) a hop that moved logs `nav teleport` at debug, which the Proving Ground log does not keep (V: no debug line in any run log); the info lines are a pad choice, `did not move` and `declined`. The combat escape hop (`combat move use=escape skill=Teleport`) runs only with `combat.deliveryUpkeep` above 0 (dark). So a travel hop that worked leaves no info line; the attribution script reports the three nav counts as context, never as a verdict.
 - Smoke (V, 06:05 EST, mechanics only, never counted): one seed, 90 virtual minutes, 275 wall s: clvl 7, `writes after start: 0`, Charged Bolt 562 kill lines from clvl 3, Frozen Armor 24 buff lines from clvl 5, Frost Nova 9 kill lines from clvl 6, Attack 200 (before clvl 3: `combat no bound attack skill, swinging the basic attack`). The smoke row still named the blizzard profile, which is how the cold profile was found.
 
 ## 3. Runs (V, worker host, 2026-11-29 06:10 to 06:54 EST)
@@ -70,3 +70,61 @@ The bot's own lines show five example skills cast by an EARNED hero with zero wr
 - The default Sorceress profile id is ambiguous: `LookupProfile(sorceress, "")` answers `blizzard`, but a fresh hero plays `cold` (the plan table's `combat` key). Owner of `internal/combat` / the loadout design: say which one "the shipped example" is.
 - A wall-bounded run is BLOCKED, never judged (`cmd/d2scenario`): size every proof row so its virtual budget ends well inside the wall bound at the planned parallelism.
 - Teleport: no info line for a hop that moved (section 2).
+
+## 6. Rerun, judged (V, worker host, 2026-11-29 07:07 to 08:45 EST): five skills promoted
+
+No lab window applies (the user's grant of 2026-11-26 lifts it), so the wall bounds are now generous caps: early row 180 wall minutes, full row 600 (`mkscen.py`). Before the rerun, card nav-tele-info (TASK-1233, ship on) made the first Teleport hop that moved in a level log `nav teleport` at info (level attribute; later hops in that level stay debug, one line per hop either way, so the d22 hop counters keep their numbers; V `TestTeleportFirstHopPerLevelLogsAtInfo`); the Teleport assertion and `attrib.py` now accept that line or the combat move line, and `attrib.py` never counts a BLOCKED run.
+
+Command (hidden lab slots 0 to 2 for the early row, 3 to 5 for the full row at the same time, lockstep virtual clock, nice 10, under `tools/agentrun.sh sorcproof2`): `PG_DIR=<lab dir>/sorcproof2/w-<row> PG_D2D_BIN=<fork bin>/d2d.devp29-b057d7dd-linuxbuild PG_DATA=<lab dir>/data D2D_AGENT=sorcproof2 nice -n 10 tools/provingground/run.sh -id loadout.sorceress-example-<row> -class Sorceress -parallel 3 -out <lab dir>/sorcproof2/<row>`. d2d sha256 `3a73eca2fd7d` (V `prov.d2d_sha256`), bot commit `34146c7ee` (V `prov.bot_commit`). Hero: fresh, EARNED, no setup write; `class-aware start ... combatProfile=sorceress/cold ... levelerBuild=sorceress_normal30` in every run (V assertion).
+
+Early row `loadout.sorceress-example-early` (450 virtual minutes): all three runs JUDGED (row status RED only because Glacial Spike, Energy Shield and Teleport are in the same row and not reached). `writes after start: 0` in the runner's result and from `d2cheat --ledger <early>/loadout.sorceress-example-early_Sorceress_<seed>.cheats.jsonl ledger --since-run loadout.sorceress-example-early_Sorceress_<seed>` (exit 0) for all three.
+
+| seed | row status | writes after start | clvl reached | deaths | virtual min | wall s |
+|---|---|---|---|---|---|---|
+| 11 | RED (judged) | 0 | 13 | 0 | 450 | 4804 |
+| 12 | RED (judged) | 0 | 14 | 0 | 450 | 5876 |
+| 13 | RED (judged) | 0 | 13 | 1 | 450 | 4175 |
+
+| skill | delivery | seed 11 | seed 12 | seed 13 | verdict |
+|---|---|---|---|---|---|
+| Charged Bolt | damage, unit, tap (projectile) | 1961 kills (from clvl 3) | 2040 (3) | 2191 (2) | GREEN 3 of 3 |
+| Ice Bolt | damage, unit, tap (projectile) | 688 (11) | 740 (11) | 456 (12) | GREEN 3 of 3 |
+| Ice Blast | damage, unit, tap (projectile) | 200 (13) | 268 (13) | 110 (13) | GREEN 3 of 3 |
+| Frost Nova | damage, self, tap (nova) | 49 (6) | 59 (6) | 54 (6) | GREEN 3 of 3 |
+| Frozen Armor | upkeep, self, state (buff) | 187 buff lines (5) | 180 (6) | 176 (5) | GREEN 3 of 3 |
+| Glacial Spike | damage, unit, tap | 0 | 0 | 0 | RED: not learned (plan clvl 24) |
+| Energy Shield | upkeep, self, state | 0 | 0 | 0 | RED: never learned by sorceress_normal30 |
+| Static Field | damage, self, tap | 0 | 0 | 0 | RED: never learned; layout only (no assertion in the row) |
+| Teleport | move | 0 | 0 | 0 | RED: not learned by clvl 14 (plan clvl 18): section 7 |
+
+(Counts are the attribution script's, over the whole log; the runner keeps at most 500 lines per pattern, so its own counts cap at 500.)
+
+Promotion (card demo-sorc-promote, TASK-1232): rows in `data/capabilities/proven.json` for Charged Bolt, Ice Bolt, Ice Blast, Frost Nova and Frozen Armor (scenario `loadout.sorceress-example-early`, runs `_Sorceress_11/12/13`, `writes_after_start` 0, date 2026-11-29); `TestProvenRowsAreEvidenced` now wants them lifted to supported beside the Paladin four and keeps Glacial Spike, Energy Shield, Static Field and Blizzard experimental, Lightning and Chain Lightning unsupported. Delivery tuples proven: damage/unit/tap projectile, damage/self/tap nova, upkeep/self/state.
+
+Not provable with the shipped example, no rows: Glacial Spike (plan clvl 24; the full row aims at clvl 18 to 20, U), Energy Shield and Static Field (never learned by `sorceress_normal30`), Blizzard (the ground tuple; only in the blizzard, lightning and fire profiles, which a fresh hero does not play), Lightning and Chain Lightning (the cold profile's avoid list, unsupported on this d2d).
+
+## 7. Full row (Teleport): not reached, nothing to promote (V, worker host, 2026-11-29 07:08 to 17:08 EST)
+
+`loadout.sorceress-example-fresh` (1800 virtual minutes, 600 wall minute cap), same command and binaries as section 6, slots 3 to 5, run beside the early row.
+
+| seed | row status | writes after start (run ledger) | clvl reached | first minute at clvl 15 | deaths | minute lines | wall s |
+|---|---|---|---|---|---|---|---|
+| 11 | BLOCKED (cap at 1765 virtual min) | 0 | 16 | 807 | 0 | 1765 | 36026 |
+| 12 | BLOCKED (cap at 1425 virtual min) | 0 | 16 | 718 | 0 | 1425 | 36022 |
+| 13 | RED (judged, 1800) | 0 | 15 | 1112 | 2 | 1795 | 24757 |
+
+- Teleport: no `nav teleport` line and no `combat move ... skill=Teleport` line in any run, because no hero reached clvl 18 (the plan's Teleport level). Two runs were cut by the 600 minute cap; the pace fell to about 2 to 3 virtual minutes per wall minute after the early row ended, against 8 to 12 before (U why: six slots plus the other agents' load). Even the judged run and the 1765 minute run stalled at clvl 15 to 16 for 700 to 1000 virtual minutes, so a longer row is not a fix: the stall itself is the blocker (finding for the leveler / farming owner: a fresh cold Sorceress plateaus at clvl 15 to 16 around 800 virtual minutes, V the minute lines above, cause U).
+- The other skills repeat section 6 (Charged Bolt, Ice Bolt, Ice Blast, Frost Nova, Frozen Armor present in 3 of 3, writes 0), but only seed 13 is judged here; the promotion rests on section 6.
+- Teleport stays experimental. Proving it on default knobs now needs a hero that reaches clvl 18 with zero writes: either the clvl 15 to 16 stall fixed, or a played save as the start (`pre.from_save`, not wired in the runner, S paladin proof section 4). The log side is ready (card nav-tele-info).
+
+## 8. Per-skill status of the shipped example (sorceress/cold, sorceress_normal30)
+
+| skill | status | why |
+|---|---|---|
+| Charged Bolt, Ice Bolt, Ice Blast, Frost Nova, Frozen Armor | PROVEN (row in proven.json) | section 6: 3 of 3 judged, writes 0 |
+| Attack | already proven (generic row, Paladin) | used before clvl 3 here too |
+| Teleport | not proven | not reached: plan clvl 18, heroes stall at 15 to 16 (section 7) |
+| Glacial Spike | not proven | plan clvl 24 |
+| Energy Shield, Static Field | not provable | never learned by sorceress_normal30 |
+| Blizzard | not in the example | ground tuple only in the blizzard, lightning and fire profiles |
+| Lightning, Chain Lightning | not attempted | the cold profile's avoid list, unsupported on this d2d |

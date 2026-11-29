@@ -64,6 +64,71 @@
    "writes_after_start": 0,
    "date": "2026-11-29",
    "evidence": "docs/probes/paladin-proof-2026-11-29.md section 3 (fresh EARNED clvl-1 Paladin, lab d2d sha256 3a73eca2fd7d, skill assertion and no_writes pass in 2 of 3 seeds)"
+  },
+  {
+   "skill": "Charged Bolt",
+   "scenario": "loadout.sorceress-example-early",
+   "backend": "d2d",
+   "runs": [
+    "loadout.sorceress-example-early_Sorceress_11",
+    "loadout.sorceress-example-early_Sorceress_12",
+    "loadout.sorceress-example-early_Sorceress_13"
+   ],
+   "writes_after_start": 0,
+   "date": "2026-11-29",
+   "evidence": "docs/probes/sorceress-proof-2026-11-29.md section 6 (fresh EARNED clvl-1 Sorceress playing sorceress/cold, lab d2d sha256 3a73eca2fd7d, runs judged by the runner, skill assertion and no_writes pass in 3 of 3 seeds)"
+  },
+  {
+   "skill": "Ice Bolt",
+   "scenario": "loadout.sorceress-example-early",
+   "backend": "d2d",
+   "runs": [
+    "loadout.sorceress-example-early_Sorceress_11",
+    "loadout.sorceress-example-early_Sorceress_12",
+    "loadout.sorceress-example-early_Sorceress_13"
+   ],
+   "writes_after_start": 0,
+   "date": "2026-11-29",
+   "evidence": "docs/probes/sorceress-proof-2026-11-29.md section 6 (fresh EARNED clvl-1 Sorceress playing sorceress/cold, lab d2d sha256 3a73eca2fd7d, runs judged by the runner, skill assertion and no_writes pass in 3 of 3 seeds)"
+  },
+  {
+   "skill": "Ice Blast",
+   "scenario": "loadout.sorceress-example-early",
+   "backend": "d2d",
+   "runs": [
+    "loadout.sorceress-example-early_Sorceress_11",
+    "loadout.sorceress-example-early_Sorceress_12",
+    "loadout.sorceress-example-early_Sorceress_13"
+   ],
+   "writes_after_start": 0,
+   "date": "2026-11-29",
+   "evidence": "docs/probes/sorceress-proof-2026-11-29.md section 6 (fresh EARNED clvl-1 Sorceress playing sorceress/cold, lab d2d sha256 3a73eca2fd7d, runs judged by the runner, skill assertion and no_writes pass in 3 of 3 seeds)"
+  },
+  {
+   "skill": "Frost Nova",
+   "scenario": "loadout.sorceress-example-early",
+   "backend": "d2d",
+   "runs": [
+    "loadout.sorceress-example-early_Sorceress_11",
+    "loadout.sorceress-example-early_Sorceress_12",
+    "loadout.sorceress-example-early_Sorceress_13"
+   ],
+   "writes_after_start": 0,
+   "date": "2026-11-29",
+   "evidence": "docs/probes/sorceress-proof-2026-11-29.md section 6 (fresh EARNED clvl-1 Sorceress playing sorceress/cold, lab d2d sha256 3a73eca2fd7d, runs judged by the runner, skill assertion and no_writes pass in 3 of 3 seeds)"
+  },
+  {
+   "skill": "Frozen Armor",
+   "scenario": "loadout.sorceress-example-early",
+   "backend": "d2d",
+   "runs": [
+    "loadout.sorceress-example-early_Sorceress_11",
+    "loadout.sorceress-example-early_Sorceress_12",
+    "loadout.sorceress-example-early_Sorceress_13"
+   ],
+   "writes_after_start": 0,
+   "date": "2026-11-29",
+   "evidence": "docs/probes/sorceress-proof-2026-11-29.md section 6 (fresh EARNED clvl-1 Sorceress playing sorceress/cold, lab d2d sha256 3a73eca2fd7d, runs judged by the runner, skill assertion and no_writes pass in 3 of 3 seeds)"
   }
  ]
 }

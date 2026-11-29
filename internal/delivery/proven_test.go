@@ -86,18 +86,23 @@ func TestProvenRowsAreEvidenced(t *testing.T) {
 		}
 	}
 	sort.Strings(lifted)
-	if want := "Holy Fire,Might,Prayer,Zeal"; strings.Join(lifted, ",") != want {
+	// Paladin 2026-11-29 (four) plus the Sorceress example (cold profile) of the same day: the projectile, nova and
+	// upkeep/state tuples (docs/probes/sorceress-proof-2026-11-29.md section 6).
+	if want := "Charged Bolt,Frost Nova,Frozen Armor,Holy Fire,Ice Blast,Ice Bolt,Might,Prayer,Zeal"; strings.Join(lifted, ",") != want {
 		t.Errorf("skills lifted to supported = %v, want %s", lifted, want)
 	}
 	if !proven["Attack"] {
 		t.Error("Attack (generic) must have its row")
 	}
-	for _, n := range []string{"Blessed Hammer", "Concentration", "Thorns", "Holy Shield"} {
+	for _, n := range []string{"Blessed Hammer", "Concentration", "Thorns", "Holy Shield",
+		"Glacial Spike", "Energy Shield", "Static Field", "Blizzard"} {
 		if after[n] != Experimental {
 			t.Errorf("%s must stay experimental, got %s", n, after[n])
 		}
 	}
-	if after["Charge"] != Unsupported {
-		t.Errorf("Charge must stay unsupported, got %s", after["Charge"])
+	for _, n := range []string{"Charge", "Lightning", "Chain Lightning"} {
+		if after[n] != Unsupported {
+			t.Errorf("%s must stay unsupported, got %s", n, after[n])
+		}
 	}
 }
