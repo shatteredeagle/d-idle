@@ -81,6 +81,7 @@
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
 | admissiongrad | proposed | - | `internal/bot/admission.go`<br>`internal/bot/admission_test.go`<br>`internal/bot/admission_old_test.go`<br>`internal/bot/admission_differential_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/earlyroute.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.admission.json`<br>`docs/knobs.md`<br>`docs/design/admission-p4.md`<br>`docs/probes/admission-differential-2026-11-28.md`<br>`backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md` | - |
+| itemgen-gaps | proposed | - | `docs/research/d2d-item-generator-gaps-2026-11-28.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -221,6 +222,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 941ee7e26 11-28 20:28 `Merge agent/itemgen-gaps: Merge branch 'main' into itemgen-gaps` (itemgen-gaps)
+- 542a1fb1f 11-28 20:27 `Merge branch 'main' into itemgen-gaps` (-)
 - bb70c7599 11-28 20:16 `Merge agent/admissiongrad2: Merge branch 'main' into admissiongrad2` (admissiongrad2)
 - ee55b6617 11-28 20:15 `Merge branch 'main' into admissiongrad2` (-)
 - f7b392dd7 11-28 20:14 `Merge agent/ledenable5: darklaunch: loot.rulesEngine, quests.layoutRead enabled` (ledenable5)
@@ -229,6 +232,4 @@
 - 3550a0562 11-28 19:36 `Merge agent/mgmtfix: Merge branch 'main' into mgmtfix` (mgmtfix)
 - c9246d132 11-28 19:34 `Merge branch 'main' into mgmtfix` (-)
 - c8c5aa4d0 11-28 19:34 `Merge agent/ledenable4: darklaunch: bot.admission, combat.minionRead, input.hotkeyMap, input.planner, ui.managementFast enabled` (ledenable4)
-- 447a960aa 11-28 19:26 `Merge agent/loadoutspec: Merge branch 'main' into loadoutspec` (loadoutspec)
-- 1f3612df1 11-28 19:24 `Merge branch 'main' into loadoutspec` (-)
 <!-- statusgen:end -->
