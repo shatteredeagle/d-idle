@@ -26,7 +26,7 @@ d.idle uses them to put a throwaway hero into a test's starting state (setup bef
 
 ## Files touched
 
-`apps/d2d/devctl/debug_lab.cpp` (new, about 480 lines), `apps/d2d/devctl/debug_skills.cpp` (new), `apps/d2d/devctl/debug_hero.cpp`, `apps/d2d/devctl/debug.{hpp,cpp}`, `apps/d2d/devctl/world_verbs.hpp`, `components/game/fight.hpp` and `fight/tick.cpp` (`debug_blow`: the blow goes through `hurt_side`), `apps/d2d/main.cpp`.
+`apps/d2d/devctl/debug_lab.cpp` (new, about 480 lines), `apps/d2d/devctl/debug_skills.cpp` (new), `apps/d2d/devctl/debug_hero.cpp`, `apps/d2d/devctl/debug.{hpp,cpp}`, `components/game/fight.hpp` and `fight/tick.cpp` (`debug_blow`: the blow goes through `hurt_side`), `apps/d2d/main.cpp`.
 
 ## Commits (pushed)
 
