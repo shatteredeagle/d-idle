@@ -24,6 +24,7 @@ owns:
   - "internal/scenario/earned.go"
   - "internal/scenario/fromsavefile_test.go"
   - "tools/provingground/scenarios/loadout.json"
+  - "tools/provingground/scenarios/tiers.json"
   - "tools/provingground/golden/"
   - "data/capabilities/proven.json"
   - "internal/delivery/proven_test.go"
