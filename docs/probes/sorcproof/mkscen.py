@@ -53,7 +53,7 @@ def row():
             kill("Ice Blast", "unit, tap: projectile"),
             kill("Glacial Spike", "unit, tap: projectile"),
             ll(r"^combat buff .*\bskill=Energy Shield\b", "skill Energy Shield (upkeep, self, state): the bot's own buff line"),
-            ll(r"^(nav teleport pad |combat move .*\bskill=Teleport\b)", "skill Teleport (move): a chosen pad hop or a combat move line (a hop that moved logs at debug only)"),
+            ll(r"^combat move .*\bskill=Teleport\b", "skill Teleport (move): the combat move line (a travel hop that moved logs at debug only)"),
         ],
     }
 

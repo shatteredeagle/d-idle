@@ -204,9 +204,9 @@
     },
     {
      "kind": "log_line",
-     "pattern": "^(nav teleport pad |combat move .*\\bskill=Teleport\\b)",
+     "pattern": "^combat move .*\\bskill=Teleport\\b",
      "min": 1,
-     "why": "skill Teleport (move): a chosen pad hop or a combat move line (a hop that moved logs at debug only)"
+     "why": "skill Teleport (move): the combat move line (a travel hop that moved logs at debug only)"
     }
    ]
   },
@@ -303,9 +303,9 @@
     },
     {
      "kind": "log_line",
-     "pattern": "^(nav teleport pad |combat move .*\\bskill=Teleport\\b)",
+     "pattern": "^combat move .*\\bskill=Teleport\\b",
      "min": 1,
-     "why": "skill Teleport (move): a chosen pad hop or a combat move line (a hop that moved logs at debug only)"
+     "why": "skill Teleport (move): the combat move line (a travel hop that moved logs at debug only)"
     }
    ]
   }

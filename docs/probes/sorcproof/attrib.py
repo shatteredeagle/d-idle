@@ -6,8 +6,8 @@ Same method as docs/probes/paladinproof/attrib.py: reads OUTDIR/<id>_Sorceress_<
 start) and the matching .bot.log, counts the bot's own info lines over the whole log, and prints one table. A skill
 is GREEN when its line is there and writes after start is 0 in at least 2 of the runs. Lines: `combat kill ...
 last_skill=X` (the skill cast most recently before a kill, not a hit credit), `combat buff skill=X`, and for Teleport
-`nav teleport pad` / `combat move skill=Teleport` (a hop that moved is a debug line, so Teleport also gets the
-context counts `nav teleport did not move` and `nav teleport declined`, which are never a verdict).
+`combat move skill=Teleport` only (a travel hop that moved is a debug line, so Teleport also gets the context counts
+`nav teleport pad`, `nav teleport did not move` and `nav teleport declined`, which are never a verdict).
 """
 import glob
 import json
@@ -50,7 +50,6 @@ def scan(log):
             elif m == "combat move" and j.get("skill"):
                 k = ("move", j["skill"])
             elif m == "nav teleport pad":
-                k = ("move", "Teleport")
                 ctx["tele_pad"] += 1
             elif m == "nav teleport did not move":
                 ctx["tele_nomove"] += 1
