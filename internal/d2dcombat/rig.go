@@ -157,11 +157,11 @@ func (r *Rig) BindSkills() (int, error) {
 	return len(keys), nil
 }
 
-// newPlanner builds the input planner for a d2d backend: switched by the knob input.planner (read live, default off) and
+// newPlanner builds the input planner for a d2d backend: always on (the knob input.planner graduated 2026-11-28) and
 // told what the connected build can do by its "caps" reply (asked once, on the first planned action).
 func newPlanner(ctx context.Context, e *env.Env, c *d2dctl.Client) *input.Planner {
 	return &input.Planner{
-		Enabled: func() bool { return e.Tune != nil && e.Tune.Input.Planner == 1 },
+		Enabled: func() bool { return true },
 		CapsFn: func() []string {
 			names, _ := c.Caps(ctx)
 			return names

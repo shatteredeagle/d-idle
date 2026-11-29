@@ -6,5 +6,5 @@
  "enable_criteria": "Scripted skill-select drill run by an agent on 2 classes: each select verified by reading the active skill back (no user look)",
  "owner": "coordinator",
  "review_by": "2026-12-09",
- "status": "enabled"
+ "status": "default-on"
 }

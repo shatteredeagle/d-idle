@@ -28,6 +28,7 @@ owns:
   - "data/darklaunch/combat.minionRead.json"
 exclusive: []
 contracts: []
+result: "combat.minionRead graduated (default on, knob retired): the fork read is used whenever a reader is wired, a failed read falls back to the snapshot census, a disagreement logs one `combat minion census differs` line. Synthetic proof only (offline tests, Necromancer and Assassin), not verified live."
 ---
 
 ## Description
