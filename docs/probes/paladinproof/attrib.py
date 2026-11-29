@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Per-skill attribution of a Proving Ground run set of loadout.paladin-example-fresh (card demo-paladin-scen).
 
-Usage: python3 -I docs/probes/paladinproof/attrib.py OUTDIR
+Usage: python3 -I docs/probes/paladinproof/attrib.py OUTDIR [SCENARIO_ID]
+SCENARIO_ID defaults to loadout.paladin-example-fresh; loadout.paladin-example-clone (card paladinlate) uses the same lines.
 Reads OUTDIR/<id>_Paladin_<seed>.json (the runner's result: status, assertions, writes after start) and the matching
 .bot.log (the bot's own lines), and prints one table: per skill and seed the count of its line, then the skill verdict
 (GREEN when its line is there and writes after start is 0 in at least 2 of the runs). Counts come from the whole log,
@@ -52,9 +53,9 @@ def scan(log):
     return counts, clvl, deaths, first
 
 
-def main(out):
+def main(out, sid="loadout.paladin-example-fresh"):
     runs = []
-    for res in sorted(glob.glob(os.path.join(out, "loadout.paladin-example-fresh_Paladin_*.json"))):
+    for res in sorted(glob.glob(os.path.join(out, sid + "_Paladin_*.json"))):
         r = json.load(open(res))
         st = r.get("state") or {}
         w = st.get("writes_after_start", -1)
@@ -84,4 +85,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else ".")
+    main(sys.argv[1] if len(sys.argv) > 1 else ".", *sys.argv[2:3])

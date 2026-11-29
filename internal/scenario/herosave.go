@@ -36,7 +36,7 @@ const (
 )
 
 // HeroSetFile is one file of a set: Name is relative to the corpus entry and is copied to the same relative name under
-// the instance data directory.
+// the instance's d2d save folder (cmd/d2scenario d2dSaveDir), so a plain `<hero>.d2s` is what the d2d loads.
 type HeroSetFile struct {
 	Name   string `json:"name"`
 	SHA256 string `json:"sha256"`
