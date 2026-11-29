@@ -1,8 +1,10 @@
 package combat
 
 import (
+	"slices"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/delivery"
@@ -17,6 +19,56 @@ type LoadoutFunc func(p *d2.Player, pr *Profile, known func(string) bool) (deliv
 type loadoutState struct {
 	experimental atomic.Bool  // the last rotation came from an own or Auto loadout: the breaker may demote (expect.go)
 	origin       atomic.Value // loadout.Origin of the last rotation, for the one change line
+
+	mu      sync.Mutex
+	demoted map[string]time.Time // skill -> end of its back-off, published for the loadout page (DemotedSkills)
+}
+
+func (s *loadoutState) noteDemoted(skill string, until time.Time) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.demoted == nil {
+		s.demoted = map[string]time.Time{}
+	}
+	s.demoted[skill] = until
+}
+
+// DemotedSkills lists, sorted, the skills the expectation breaker has set aside right now (card loadoutwire: the
+// loadout page shows a plain note for each). Empty unless the breaker acts (mode 2). Safe from another goroutine.
+func (f *Fighter) DemotedSkills() []string {
+	if f.expectMode() != expectDemote {
+		return nil
+	}
+	now := f.now()
+	f.ld.mu.Lock()
+	defer f.ld.mu.Unlock()
+	var out []string
+	for n, t := range f.ld.demoted {
+		if now.Before(t) {
+			out = append(out, n)
+		}
+	}
+	slices.Sort(out)
+	return out
+}
+
+// LoadoutExample is what the loadout page needs from the Fighter for a hero: the profile its build selects (the class
+// example) and the skills it can use by name. A hero without a profile is the selection error, never another class.
+func (f *Fighter) LoadoutExample(p *d2.Player) (*Profile, map[string]SkillSpec, error) {
+	pr, err := SelectProfile(p, f.cat, f.Build) // the selection the Fighter plays by (profileFor)
+	if err != nil {
+		return nil, nil, err
+	}
+	return pr, KnownSkills(p, f.cat, nil), nil
+}
+
+// BasicAttack is the name of the plain attack, the fixed last row of every loadout that every hero has.
+func BasicAttack() string { return meleeSpec().Name }
+
+// SideLoops reports whether part of the profile's play runs in a side loop that does not read loadout slots yet
+// (summons, curses, corpses, traps: design section 2). Such a class shows its example read-only.
+func (p *Profile) SideLoops() bool {
+	return p.Necro != nil || p.Minions != nil || len(p.Marks) > 0 || len(p.Traps) > 0
 }
 
 var loggedLoadoutErr sync.Map

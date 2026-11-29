@@ -176,6 +176,7 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 	o.ladder.supportKnobs, o.ladder.supportLayout = func() any { return tuner.Snapshot().Values }, o.layout
 	o.ladder.inv = invAPI(ref.inv)
 	o.ladder.skills = skillsAPI(db, ref)
+	o.ladder.loadout = wireLoadout(ip.State(), charName, bh.combat, ref, log).api()
 	o.ladder.art = artSource(gameDir, o.data, db)
 	o.ladder.repair, o.ladder.farm = ref.rep, ref.gf
 	o.ladder.quests = ref.qd
