@@ -1,10 +1,11 @@
 ---
 id: TASK-1235
 title: 'fromsave: pre.from_save stages a hero save set from a lab corpus'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T12:41:00Z'
+updated_date: '2026-11-29T12:58:00Z'
 labels:
   - bot
   - feature

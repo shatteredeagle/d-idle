@@ -168,7 +168,6 @@ cmd/d2bot/savesafewire.go  live-agent  legitcli
 cmd/d2bot/survivalwire.go  live-agent  live1
 cmd/d2scenario  credit-runner  pgfix
 cmd/d2scenario/  credit-runner  drillskills
-cmd/d2scenario/  credit-runner  fromsave
 cmd/d2scenario/  live-agent  arbmig
 cmd/d2scenario/  live-agent  demo-harness
 cmd/d2scenario/ledger.go  credit-runner  pgearned
@@ -315,11 +314,9 @@ docs/process/management-fast-path.md  credit-runner  mgmtgrad
 docs/process/pg-ledger-ops.md  credit-runner  pgledgeron
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground-status.md  credit-runner  pgpage
-docs/process/proving-ground.md  credit-runner  fromsave
 docs/process/proving-ground.md  credit-runner  pgearned
 docs/process/proving-ground.md  credit-runner  pgfix
 docs/process/test-heroes.md  credit-runner  decisions
-docs/process/test-heroes.md  credit-runner  fromsave
 docs/process/test-heroes.md  credit-runner  legitplan
 docs/quest-givers.md  credit-runner  campaign1
 docs/questboard.md  credit-runner  cainfix3
@@ -557,7 +554,6 @@ internal/questspec/  credit-runner  ownerdec
 internal/resource  live-agent  town5
 internal/scenario  credit-runner  pgfix
 internal/scenario/  credit-runner  drillskills
-internal/scenario/  credit-runner  fromsave
 internal/scenario/earned.go  credit-runner  pgearned
 internal/scenario/earned_test.go  credit-runner  pgearned
 internal/scenario/ledger.go  credit-runner  pgearned
