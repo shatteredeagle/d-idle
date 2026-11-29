@@ -100,15 +100,12 @@ func (n *Navigator) ObjectiveView() (level int, p input.Point, ok bool) {
 	return lm.No, n.goal, true
 }
 
-// fullyKnown: the world source says its maps arrive whole and, with nav.fullGrid, the current level's grid really is
+// fullyKnown: the world source says its maps arrive whole and the current level's grid really is
 // whole (measured, not assumed).
 func (n *Navigator) fullyKnown() bool {
 	f, ok := n.w.(fullyKnown)
 	if !ok || !f.FullyKnown() {
 		return false
-	}
-	if !n.tune().FullGrid {
-		return true
 	}
 	return gridWhole(n.w.Current())
 }

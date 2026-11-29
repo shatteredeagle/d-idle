@@ -395,7 +395,7 @@ func (n *Navigator) plan(lm *d2map.LevelMap, start, goal input.Point, tol float6
 func (n *Navigator) planSearch(lm *d2map.LevelMap, start, goal input.Point, tol float64, units []d2.Unit, ignore uint32) (planResult, error) {
 	res, err := n.planHard(lm, start, goal, tol, units, ignore, true)
 	// A whole grid says the goal is cut off: before giving up try the diagonal seams (narrow floors that meet at corners).
-	seams := gridWhole(lm) && n.tune().FullGrid
+	seams := gridWhole(lm)
 	withSeams := func(hard bool) (planResult, bool) {
 		n.seamsOnce = true
 		r2, e2 := n.planHard(lm, start, goal, tol, units, ignore, hard)
@@ -483,10 +483,21 @@ func (n *Navigator) planHard(lm *d2map.LevelMap, start, goal input.Point, tol fl
 	goalUnknown := f.idx(gx, gy) >= 0 && f.flags[f.idx(gx, gy)]&fKnown == 0
 	f.passMask = fWalk
 	defer func() { f.passMask = fWalk }()
-	whole := t.FullGrid && gridWhole(lm)
+	whole := gridWhole(lm)
+	clamped := false
 	if whole && f.idx(gx, gy) < 0 {
-		// a whole grid knows the level: a goal beyond it is not there, so no walk toward a "known edge"
-		return res, fmt.Errorf("%w: goal %v is outside the whole level grid", ErrNoPath, goal)
+		// A whole grid knows the level: a goal beyond it is not there, so no walk toward a "known edge". The goal is
+		// projected onto the nearest cell of the grid and the result is partial, the same "closest reachable point" the
+		// open-edge path gives (V lab 2026-11-28, Countess locate: the refusal parked the chunk, docs/probes/gridfix-2026-11-28.md).
+		gx = min(max(gx, f.X0), f.X0+f.W-1)
+		gy = min(max(gy, f.Y0), f.Y0+f.H-1)
+		clamped = true
+		if !f.Walkable(gx, gy) {
+			if x, y, ok := f.nearestWalkable(gx, gy, 12); ok {
+				gx, gy = x, y
+			}
+		}
+		reach = 0
 	}
 	if !goalUnknown {
 		cells, partial = n.pl.Plan(f, sx, sy, gx, gy, reach, hw)
@@ -501,6 +512,7 @@ func (n *Navigator) planHard(lm *d2map.LevelMap, start, goal input.Point, tol fl
 			f.passMask = fWalk
 		}
 	}
+	partial = partial || clamped
 	res.partial, res.cells = partial, len(cells)
 	if len(cells) == 0 {
 		return res, ErrNoPath
