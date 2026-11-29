@@ -34,6 +34,7 @@ owns:
 exclusive: []
 contracts: []
 allow-adr: true
+result: "mode-2 demotion, back-off, own/Auto always-mode-2 rule, DemotedSkills and the editor demotion note deleted; recorder always on, line 'cast expect failed' with reason no_mana|cooldown|los|cut|no_effect and defect=, 30 s rate limit; knob combat.deliveryExpect retired (retired_combat_deliveryExpect.go, ledger default-on, knobs.md; setup golden unchanged). Tests: go test -short ./internal/combat -run TestExpect (Paladin Zeal short of mana on example and own list, Sorceress nova rotation, cause classes), ./cmd/d2bot TestLoadoutDesk, uishots flow; tools/ci/check.sh, d2scenario smoke, whole repo on the worker host. Build-specific: none (no skill in Go). Not verified live."
 ---
 
 ## Description
@@ -46,19 +47,19 @@ User decision 2026-11-29: drop automatic skill skipping. The canary's mode-1 log
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the mode-2 demotion, back-off, own/Auto always-mode-2 rule, DemotedSkills and the editor demotion note are deleted
-- [ ] #2 expectation recording stays always on as diagnostics with a classified reason (no_mana, cooldown, los, cut, no_effect) and a rate-limited log line that no longer says demoted
-- [ ] #3 knob combat.deliveryExpect retired (per-file RetiredKnobs entry, ledger default-on, docs/knobs.md regenerated, setup golden reviewed)
-- [ ] #4 tests: example and own loadouts never skip a skill after failed casts (Paladin Zeal with low mana, Sorceress); recorder still logs; editor shows no demotion note
-- [ ] #5 docs: loadout design amendment note, ADR 0026 status banner, docs/loadout.md
+- [x] #1 the mode-2 demotion, back-off, own/Auto always-mode-2 rule, DemotedSkills and the editor demotion note are deleted
+- [x] #2 expectation recording stays always on as diagnostics with a classified reason (no_mana, cooldown, los, cut, no_effect) and a rate-limited log line that no longer says demoted
+- [x] #3 knob combat.deliveryExpect retired (per-file RetiredKnobs entry, ledger default-on, docs/knobs.md regenerated, setup golden reviewed)
+- [x] #4 tests: example and own loadouts never skip a skill after failed casts (Paladin Zeal with low mana, Sorceress); recorder still logs; editor shows no demotion note
+- [x] #5 docs: loadout design amendment note, ADR 0026 status banner, docs/loadout.md
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->

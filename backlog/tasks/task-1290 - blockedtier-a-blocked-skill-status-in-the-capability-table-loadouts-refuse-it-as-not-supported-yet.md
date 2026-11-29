@@ -30,6 +30,7 @@ owns:
   - "docs/loadout.md"
 exclusive: []
 contracts: []
+result: "blocked + blocked_reason in capabilities.json (loader refuses one without the other), seeded Lightning, Chain Lightning (d2d deviation), Charge (driver none, RED in the Paladin proof); own lists refused with skill_blocked '<skill>: not supported yet', editor and tray greyed as unsupported; followed lists, profile lists drop it silently, move rows refuse it (MoveBlocked), Playable no. Tests (Sorceress and Paladin): go test -short ./internal/delivery ./internal/loadout ./internal/combat -run Blocked, ./cmd/d2bot TestLoadoutDeskBlocked; tools/ci/check.sh, d2scenario smoke, whole repo on the worker host. Build-specific data lives in capabilities.json. Not verified live."
 ---
 
 ## Description
@@ -42,19 +43,19 @@ User decision 2026-11-29 (with breakerdrop): ensure skills work by proof per cla
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 capabilities.json rows may carry blocked: true with a required blocked_reason; seeded Lightning, Chain Lightning, Charge (no merely-unproven skill blocked)
-- [ ] #2 loadout validation refuses a blocked skill with the plain text 'not supported yet'; the editor shows it greyed with that text
-- [ ] #3 example and profile lists skip blocked skills silently, like the avoid lists
-- [ ] #4 tests per rule on two classes (Sorceress, Paladin)
-- [ ] #5 docs/loadout.md section 'Blocked skills': how a skill becomes blocked and unblocked
+- [x] #1 capabilities.json rows may carry blocked: true with a required blocked_reason; seeded Lightning, Chain Lightning, Charge (no merely-unproven skill blocked)
+- [x] #2 loadout validation refuses a blocked skill with the plain text 'not supported yet'; the editor shows it greyed with that text
+- [x] #3 example and profile lists skip blocked skills silently, like the avoid lists
+- [x] #4 tests per rule on two classes (Sorceress, Paladin)
+- [x] #5 docs/loadout.md section 'Blocked skills': how a skill becomes blocked and unblocked
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
