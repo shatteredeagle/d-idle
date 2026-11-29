@@ -499,12 +499,19 @@ func lowGem(code string) bool {
 	return strings.HasPrefix(code, "gc") || strings.HasPrefix(code, "gf") || code == "skc" || code == "skf"
 }
 
-// haveCube reports whether the Horadric Cube (code box) is in the pack or the stash: the Cube recipe is available from
-// then on. UNVERIFIED that no earlier state (the quest chain) should count; the Cube item is the only existing helper.
-func (n needsOf) haveCube() bool {
+// haveCube reports whether the Horadric Cube is held (HasCube over the snapshot).
+func (n needsOf) haveCube() bool { return HasCube(n.l.e.Data, n.s.Inventory) }
+
+// HasCube reports whether the Horadric Cube (code box) is in the pack or the stash: the Cube recipe is available from
+// then on. It is the one cube-owned test: town.sellLowGems and the vault cube's sticky flag (internal/vaultcube) read it.
+// UNVERIFIED that no earlier state (the quest chain) should count; the Cube item is the only existing helper.
+func HasCube(db *data.DB, inv *d2.Inventory) bool {
+	if db == nil || inv == nil {
+		return false
+	}
 	for _, c := range []d2.Container{d2.ContInventory, d2.ContStash} {
-		for _, u := range n.s.Inventory.Container(c) {
-			if bb := n.l.base(u.Class); bb != nil && bb.Code == "box" {
+		for _, u := range inv.Container(c) {
+			if u.Class >= 0 && u.Class < len(db.Items) && db.Items[u.Class] != nil && db.Items[u.Class].Code == "box" {
 				return true
 			}
 		}
