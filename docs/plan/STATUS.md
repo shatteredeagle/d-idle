@@ -94,7 +94,6 @@
 | gridfix | proposed | - | `internal/nav/`<br>`internal/env/tuning_nav.go`<br>`internal/env/tuning.go`<br>`docs/knobs.md`<br>`docs/probes/gridfix-2026-11-28.md`<br>`data/darklaunch/nav.fullGrid.json`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`data/stepgrounds/steps.json` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | layoutgrad | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go`<br>`internal/d2denv/`<br>`data/darklaunch/quests.layoutRead.json`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/knobs.md` | - |
-| lootstage1 | proposed | - | `internal/env/tuning_loot.go`<br>`internal/loot/`<br>`internal/lootrules/`<br>`data/darklaunch/loot.rulesEngine.json`<br>`docs/lootrules.md`<br>`docs/knobs.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
