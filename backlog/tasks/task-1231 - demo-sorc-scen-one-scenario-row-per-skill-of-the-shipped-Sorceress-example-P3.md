@@ -1,7 +1,7 @@
 ---
 id: TASK-1231
 title: 'demo-sorc-scen: one scenario row per skill of the shipped Sorceress example (P3)'
-status: Proposed
+status: In Progress
 assignee:
   - live-agent
 created_date: '2026-11-29T11:01:00Z'
@@ -12,6 +12,7 @@ dependencies: []
 priority: medium
 ordinal: 580000
 card: "demo-sorc-scen"
+branch: "agent/sorcproof"
 lane: next
 ship: on
 evidence: per-skill table in docs/probes/sorceress-proof-2026-11-29.md
@@ -20,6 +21,9 @@ owns:
   - "tools/provingground/golden/"
   - "docs/probes/sorceress-proof-2026-11-29.md"
   - "docs/probes/sorcproof/"
+  - "data/capabilities/proven.json"
+  - "internal/delivery/proven_test.go"
+  - "backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md"
 exclusive:
   - "instance:pg-slots"
   - "d2d-control-socket"
