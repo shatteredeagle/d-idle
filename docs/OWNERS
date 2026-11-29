@@ -141,6 +141,7 @@ cmd/d2bot/behaviors.go  credit-runner  campaign1
 cmd/d2bot/boss.go  credit-runner  summonerstall
 cmd/d2bot/boss_test.go  credit-runner  summonerstall
 cmd/d2bot/d2dbackend.go  credit-runner  campaign1
+cmd/d2bot/d2dbackend.go  credit-runner  loadoutwire
 cmd/d2bot/d2dwire.go  credit-runner  hotkeyfix
 cmd/d2bot/d2dwire.go  live-agent  agencyp1b
 cmd/d2bot/hotkeydrift_test.go  live-agent  epic-class-necromancer
@@ -151,9 +152,13 @@ cmd/d2bot/invverbs.go  credit-runner  mgmtgrad
 cmd/d2bot/invverbs.go  credit-runner  uib9
 cmd/d2bot/invverbs_test.go  credit-runner  uib9
 cmd/d2bot/journeywire.go  credit-runner  campaign1
+cmd/d2bot/ladder.go  credit-runner  loadoutwire
 cmd/d2bot/ladder.go  live-agent  pgtaps
 cmd/d2bot/live.go  credit-runner  campaign1
+cmd/d2bot/live.go  credit-runner  loadoutwire
 cmd/d2bot/live.go  live-agent  agencyp1b
+cmd/d2bot/loadoutwire.go  credit-runner  loadoutwire
+cmd/d2bot/loadoutwire_test.go  credit-runner  loadoutwire
 cmd/d2bot/necroplay_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/opscmd.go  credit-runner  legitusage
 cmd/d2bot/opscmd_test.go  credit-runner  legitusage
@@ -262,10 +267,12 @@ docs/knobs.md  credit-runner  gridfix
 docs/knobs.md  credit-runner  hotkeyfix
 docs/knobs.md  credit-runner  inputminion-a
 docs/knobs.md  credit-runner  layoutgrad
+docs/knobs.md  credit-runner  loadoutwire
 docs/knobs.md  credit-runner  mgmtgrad
 docs/knobs.md  live-agent  arbmig
 docs/legit.md  credit-runner  legitbit
 docs/live1.md  live-agent  live1
+docs/loadout.md  credit-runner  loadoutwire
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/ops/docker-volumes.md  credit-runner  fix4
 docs/probes/admission-differential-2026-11-28.md  credit-runner  admissiongrad
@@ -425,6 +432,7 @@ internal/combat/classdata.go  credit-runner  hotkeyfix
 internal/combat/classdata/profiles.json  live-agent  epic-class-necromancer
 internal/combat/drive_test.go  live-agent  agencyp1b
 internal/combat/expect.go  credit-runner  loadoutexec
+internal/combat/expect.go  credit-runner  loadoutwire
 internal/combat/fighter.go  credit-runner  inputminion-a
 internal/combat/fighter.go  credit-runner  loadoutexec
 internal/combat/fighter.go  live-agent  agencyp1b
@@ -439,7 +447,9 @@ internal/combat/portalverb_test.go  live-agent  inputl3
 internal/combat/preset.go  credit-runner  loadoutmodel
 internal/combat/preset_test.go  credit-runner  loadoutmodel
 internal/combat/slot.go  credit-runner  loadoutexec
+internal/combat/slot.go  credit-runner  loadoutwire
 internal/combat/slot_test.go  credit-runner  loadoutexec
+internal/combat/slot_test.go  credit-runner  loadoutwire
 internal/d2/  credit-runner  missilekind
 internal/d2dcombat/  live-agent  dlv-press
 internal/d2dcombat/rig.go  credit-runner  inputminion-b
@@ -488,6 +498,7 @@ internal/env/tuning_bot.go  live-agent  ticklog
 internal/env/tuning_combat.go  credit-runner  cainfix3
 internal/env/tuning_combat.go  credit-runner  dlv-upkeep-state
 internal/env/tuning_combat.go  credit-runner  inputminion-a
+internal/env/tuning_combat.go  credit-runner  loadoutwire
 internal/env/tuning_input.go  credit-runner  hotkeyfix
 internal/env/tuning_input.go  credit-runner  inputminion-b
 internal/env/tuning_nav.go  credit-runner  gridfix
@@ -594,10 +605,15 @@ internal/vaultkeep/twins_test.go  credit-runner  twinsafe
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/difficultydesk.go  credit-runner  fix4
 internal/watch/difficultydesk_test.go  credit-runner  fix4
+internal/watch/funwire.go  credit-runner  loadoutwire
 internal/watch/gate.go  credit-runner  fix4
 internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
 internal/watch/layout_test.go  credit-runner  uis1
+internal/watch/loadoutapi.go  credit-runner  loadoutwire
+internal/watch/loadoutapi_test.go  credit-runner  loadoutwire
+internal/watch/loadoutui.go  credit-runner  loadouteditor
+internal/watch/loadoutui_test.go  credit-runner  loadouteditor
 internal/watch/logtab.go  credit-runner  uis6
 internal/watch/logtab_test.go  credit-runner  uis6
 internal/watch/onboardingtour_test.go  credit-runner  onboardtour
@@ -611,6 +627,7 @@ internal/watch/serve_test.go  credit-runner  fix4
 internal/watch/stance_test.go  live-agent  epic-class-necromancer
 internal/watch/testdata/areamap/  credit-runner  uis6
 internal/watch/testdata/logpanel/  credit-runner  uis6
+internal/watch/testdata/nav_test.cjs  credit-runner  loadouteditor
 internal/watch/testdata/onboarding_tour_test.cjs  credit-runner  onboardtour
 internal/watch/unlockrisk_test.go  live-agent  epic-class-necromancer
 internal/watch/web/components.css  credit-runner  uis6
@@ -619,6 +636,9 @@ internal/watch/web/layout.js  credit-runner  uis6
 internal/watch/web/layout.json  credit-runner  uis1
 internal/watch/web/layouts/  credit-runner  uis1
 internal/watch/web/layouts/cockpit.json  credit-runner  uis6
+internal/watch/web/loadout.css  credit-runner  loadouteditor
+internal/watch/web/loadout.js  credit-runner  loadouteditor
+internal/watch/web/nav.json  credit-runner  loadouteditor
 internal/watch/web/onboarding.css  credit-runner  onboardtour
 internal/watch/web/onboarding.js  credit-runner  onboardtour
 internal/watch/web/onboarding.json  credit-runner  onboardtour
@@ -710,8 +730,10 @@ tools/uilint/  credit-runner  uis1
 tools/uilint/lint.go  credit-runner  uis6
 tools/uishots.sh  credit-runner  uis6
 tools/uishots/  credit-runner  uis6
+tools/uishots/fixtures_loadout.go  credit-runner  loadouteditor
 tools/uishots/genlayouts.js  credit-runner  uis1
 tools/uishots/layout-rows.json  credit-runner  uis1
+tools/uishots/serve.go  credit-runner  loadouteditor
 town-basics  live-agent  town11
 town-basics  live-agent  town5
 # END GENERATED OWNERS

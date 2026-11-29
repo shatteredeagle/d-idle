@@ -191,6 +191,9 @@ type Fun struct {
 	TownPlan *TownPlanAPI
 	// LootRules mounts GET (viewer) and PUT (answer listener) /api/lootrules (lootrulesapi.go); nil: no routes.
 	LootRules *LootRulesAPI
+	// Loadout is the combat loadout (loadoutapi.go). Its page and routes are always mounted; nil answers 503 "off" and
+	// the page says the loadout is not available.
+	Loadout *LoadoutAPI
 	// LootFilter mounts GET (viewer) and PUT (answer listener) /api/lootfilter (lootfilterapi.go); set by BindLootFilter, nil: no routes.
 	LootFilter *LootFilterAPI
 	// Appetite mounts GET /api/appetite (appetite.go); set by BindAppetite, nil: no route.
@@ -834,6 +837,9 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 			m.Handle(p, f.LootRules.Handler())
 		}
 	}
+	for _, p := range LoadoutRoutes { // nil-safe: an unbound API still serves the page and answers 503 "off"
+		m.Handle(p, f.Loadout.Handler())
+	}
 	if f.LootFilter != nil {
 		for _, p := range LootFilterRoutes {
 			m.Handle(p, f.LootFilter.Handler())
@@ -988,6 +994,12 @@ func (f *Fun) wrapAnswer(base http.Handler, o AnswerOptions) http.Handler {
 		for _, p := range LootRulesPostRoutes {
 			m.Handle(p, f.LootRules.PostHandler(o))
 		}
+	}
+	for _, p := range LoadoutPutRoutes {
+		m.Handle(p, f.Loadout.PutHandler(o))
+	}
+	for _, p := range LoadoutPostRoutes {
+		m.Handle(p, f.Loadout.PostHandler(o))
 	}
 	if f.LootFilter != nil {
 		for _, p := range LootFilterPutRoutes {
