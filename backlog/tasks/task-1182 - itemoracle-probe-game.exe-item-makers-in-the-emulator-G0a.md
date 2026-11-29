@@ -24,6 +24,7 @@ owns:
   - "docs/research/itemgen-oracle.md"
 exclusive: []
 contracts: []
+result: "igo_probe.py runs game.exe's own magic, rare and crafted rolls in the emulator, deterministic, 140 items/s; R1, R8 and C1 now V (docs/research/itemgen-oracle.md). Not live (emulator only)."
 ---
 
 ## Description
@@ -36,7 +37,7 @@ Done when: the emulator makes rare, crafted and magic items with game.exe's own 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 igo_probe.py runs game.exe's quality roll on a prepared item for a seed, base, ilvl and quality (magic, rare, crafted) and prints affix ids, rare name ids, mods, defence, durability, sockets, ethereal
-- [ ] #2 the probe's output for one seed is stable across two runs (deterministic)
-- [ ] #3 docs/research/itemgen-oracle.md says what works, what is hooked, the line format the twin (G0b) must print, and the speed per item
+- [x] #1 igo_probe.py runs game.exe's quality roll on a prepared item for a seed, base, ilvl and quality (magic, rare, crafted) and prints affix ids, rare name ids, mods, defence, durability, sockets, ethereal
+- [x] #2 the probe's output for one seed is stable across two runs (deterministic)
+- [x] #3 docs/research/itemgen-oracle.md says what works, what is hooked, the line format the twin (G0b) must print, and the speed per item
 <!-- AC:END -->

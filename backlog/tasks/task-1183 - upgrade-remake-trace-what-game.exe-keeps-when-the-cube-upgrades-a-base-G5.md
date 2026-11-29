@@ -21,6 +21,7 @@ owns:
 exclusive:
   - "fork-branch:itemgen-trace"
 contracts: []
+result: "keep list traced on fork branch itemgen-trace 6c09f378f (pushed): defence and durability redrawn, ethereal bonus lost, seed restarts from the fingerprint. Emulator and disassembly, not live."
 ---
 
 ## Description
@@ -33,6 +34,6 @@ Done when: the keep list is traced, tagged, and pushed on the fork branch.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the trace of FUN_00557ab0 when the cube changes a base (what is redrawn, what is kept: defence, durability ratio, ethereal, sockets) is in the fork's docs/research/re/cube.md on fork branch itemgen-trace, pushed to the private remote
-- [ ] #2 each claim is tagged V (emulator run) or S, checked with the igo probe where it can run
+- [x] #1 the trace of FUN_00557ab0 when the cube changes a base (what is redrawn, what is kept: defence, durability ratio, ethereal, sockets) is in the fork's docs/research/re/cube.md on fork branch itemgen-trace, pushed to the private remote
+- [x] #2 each claim is tagged V (emulator run) or S, checked with the igo probe where it can run
 <!-- AC:END -->
