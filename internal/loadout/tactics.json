@@ -1,0 +1,27 @@
+{
+  "schema": "didle.tactics/1",
+  "note": "Default tactics by delivery type (docs/design/combat-loadout-2026-11-28.md sections 4.2 and 4.3; cards loadoutmodel and loadoutexec). uses: the lane and rotation role of a slot by its skill's delivery purpose and observe (observe '*' matches any); a row without a role is not slottable and its ceiling is the reason the editor shows as 'not supported yet'. shapes: the default tactic per capability-table shape (the old delivery key); a shape with a ceiling is a side loop that does not read slots yet. Text is U until the Tier S matrix of section 8.1 runs; nothing here changes the profile path.",
+  "uses": [
+    {"purpose": "damage", "observe": "*", "lane": "cast", "role": "attack", "label": "Attack"},
+    {"purpose": "upkeep", "observe": "state", "lane": "cast", "role": "upkeep", "label": "Keep up"},
+    {"purpose": "upkeep", "observe": "clock", "lane": "cast", "role": "upkeep", "label": "Keep up"},
+    {"purpose": "upkeep", "observe": "none", "lane": "cast", "role": "upkeep", "label": "Keep up"},
+    {"purpose": "upkeep", "observe": "aura", "lane": "aura", "role": "aura", "label": "Aura"},
+    {"purpose": "upkeep", "observe": "minions", "lane": "cast", "label": "Summon", "ceiling": "the summon loop does not read slots yet"},
+    {"purpose": "upkeep", "observe": "traps", "lane": "cast", "label": "Trap", "ceiling": "the trap loop does not read slots yet"},
+    {"purpose": "mark", "observe": "*", "lane": "cast", "label": "Curse", "ceiling": "the curse loop does not read slots yet"},
+    {"purpose": "move", "observe": "*", "lane": "move", "label": "Move"},
+    {"purpose": "utility", "observe": "*", "lane": "cast", "label": "Use", "ceiling": "a utility slot needs a word"},
+    {"purpose": "passive", "observe": "*", "label": "Passive", "ceiling": "a passive has nothing to cast"}
+  ],
+  "shapes": {
+    "": {"tactic": "the plain attack of the engine: approach to reach, swing at the ranked target"},
+    "melee": {"tactic": "approach to reach, swing at the ranked target"},
+    "projectile": {"tactic": "keep inside range minus margin, cast at the target"},
+    "nova": {"tactic": "cast when hostiles stand inside the skill's radius"},
+    "ground": {"tactic": "aim row if the skill has one, else the target's cell"},
+    "self": {"tactic": "cast on the hero: keep up when absent, hold as the aura, or cast in place"},
+    "pet": {"tactic": "raise until the census reaches the wanted count", "ceiling": "the summon loop does not read slots yet"},
+    "trap": {"tactic": "lay near the pack, re-lay when spent", "ceiling": "the trap loop does not read slots yet"}
+  }
+}
