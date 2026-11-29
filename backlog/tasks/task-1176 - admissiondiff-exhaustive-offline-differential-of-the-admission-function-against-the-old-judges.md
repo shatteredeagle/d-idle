@@ -1,10 +1,13 @@
 ---
 id: TASK-1176
-title: 'admissiondiff: exhaustive offline differential of the admission function against the old judges'
-status: Proposed
+title: >-
+  admissiondiff: exhaustive offline differential of the admission function
+  against the old judges
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:38:00Z'
+updated_date: '2026-11-29T01:09:00Z'
 labels:
   - bot
   - probe

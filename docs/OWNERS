@@ -238,7 +238,6 @@ docs/legit.md  credit-runner  legitbit
 docs/live1.md  live-agent  live1
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/ops/docker-volumes.md  credit-runner  fix4
-docs/probes/admission-differential-2026-11-28.md  credit-runner  admissiondiff
 docs/probes/autoalloc-lab-2026-11-28.md  credit-runner  autoallocfix
 docs/probes/cellar3-gate-capture.md  live-agent  cellar3gate
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
@@ -311,7 +310,6 @@ internal/bot/  credit-runner  fix14
 internal/bot/  credit-runner  ownerdec
 internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
-internal/bot/admission_differential_test.go  credit-runner  admissiondiff
 internal/bot/arbiter_control.go  live-agent  arbmig
 internal/bot/arbiter_control_test.go  live-agent  arbmig
 internal/bot/arbloop_test.go  live-agent  arbloop
