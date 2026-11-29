@@ -1,10 +1,13 @@
 ---
 id: TASK-1240
-title: 'paladinlate: prove the late Paladin example skills from a played-clone save of the canary hero'
+title: >-
+  paladinlate: prove the late Paladin example skills from a played-clone save of
+  the canary hero
 status: In Progress
 assignee:
   - live-agent
 created_date: '2026-11-29T14:33:00Z'
+updated_date: '2026-11-29T20:45:00Z'
 labels:
   - bot
   - drill
@@ -36,6 +39,7 @@ owns:
 exclusive:
   - "instance:pg-slots"
 contracts: []
+result: "Verified live: pre.from_save now loads a staged save on the lab d2d (three runner fixes: save folder, default difficulty, self-check skip; unit tests for two classes) and the played-clone set pal-canary-clvl20 (clvl 20, EARNED) plays with 0 writes. The 3-seed clone row was stopped unjudged after 825 to 887 virtual minutes (worker host too loaded to finish in its wall cap); no seed reached clvl 21 because the level plan sends a clvl 20 hero back to clvl 1-7 fields. Blessed Hammer and Concentration NOT proven, no proven.json rows. Build-specific data: the Paladin plan table and profile, none in Go."
 ---
 
 ## Description
@@ -48,8 +52,8 @@ Why: the five late Paladin example skills could not be proven on a fresh hero (d
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A played-clone hero set of the canary Paladin exists in the lab corpus (outside the repo, sha256 per file) and is recorded in docs/probes/test-characters.md
-- [ ] #2 pre.from_save is verified to load the staged hero on the lab d2d (fixed in the runner if it did not)
+- [x] #1 A played-clone hero set of the canary Paladin exists in the lab corpus (outside the repo, sha256 per file) and is recorded in docs/probes/test-characters.md
+- [x] #2 pre.from_save is verified to load the staged hero on the lab d2d (fixed in the runner if it did not)
 - [ ] #3 Scenario loadout.paladin-example-clone runs 3 seeds from the set with zero writes after start; casts attributed per skill with attrib.py
 - [ ] #4 Skills GREEN in 2 of 3 zero-write runs get proven.json rows with hero played-clone, TestProvenRowsAreEvidenced extended; unreachable skills listed, no rows
 <!-- AC:END -->
