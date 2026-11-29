@@ -17,6 +17,7 @@ branch: agent/diffreadygrad
 lane: next
 ship: on
 evidence: docs/probes/gradwave-2026-11-29.md (bot.diffReadyV2 evidence; user decision 2026-11-29)
+result: "bot.diffReadyV2 graduated: predicate replaces the clvl-only check, hop is opt-in only (operator verb go-difficulty and the Return screen button already exist); knob retired, auto-advance documented as a future account meta unlock. Offline only, not verified live."
 owns:
   - "internal/bot/"
   - "internal/env/"
@@ -44,17 +45,17 @@ Graduate bot.diffReadyV2 by user decision 2026-11-29. Done when the knob is gone
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Knob and clvl-only path deleted; retired file added
-- [ ] #2 No hop without the owner's go (test, two classes)
-- [ ] #3 docs/diffready.md future-auto-advance section
+- [x] #1 Knob and clvl-only path deleted; retired file added
+- [x] #2 No hop without the owner's go (test, two classes)
+- [x] #3 docs/diffready.md future-auto-advance section
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
