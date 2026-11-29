@@ -244,11 +244,11 @@
     }
    },
    "budget": {
-    "virtual_min": 600,
-    "wall_min": 44
+    "virtual_min": 450,
+    "wall_min": 90
    },
    "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Sorceress profile the plan table selects (sorceress/cold, the shipped example). Not CHEATED if no_writes holds.",
-   "notes": "Card demo-sorc-scen: the early cut of loadout.sorceress-example-fresh (same hero, knobs, profile and assertions), sized to end inside a lab window; the skills learned by clvl 13 (Charged Bolt 3, Frozen Armor 5, Frost Nova 6, Ice Bolt 12, Ice Blast 13) can be proven by it, the later ones only by the full row. A wall-bound end is not a failure: each skill assertion counts the bot's lines up to the end. Budget U.",
+   "notes": "Card demo-sorc-scen: the early cut of loadout.sorceress-example-fresh (same hero, knobs, profile and assertions), sized to end inside one lab hour (about 12 virtual minutes per wall minute at 3 slots); the skills learned by clvl 13 (Charged Bolt 3, Frozen Armor 5, Frost Nova 6, Ice Bolt 12, Ice Blast 13) can be proven by it, the later ones only by the full row. The wall bound is a cap only: a run cut by it is BLOCKED. Budget U.",
    "assert": [
     {
      "kind": "no_writes"

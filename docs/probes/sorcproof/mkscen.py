@@ -59,15 +59,16 @@ def row():
 
 
 def early():
-    """The same row, cut to the early skills: a 600 virtual minute bound (wall bound 44, the end of a lab window)."""
+    """The same row, cut to the early skills: 450 virtual minutes (clvl 13 was reached at 330 to 350 in the lab run
+    of 2026-11-29). The wall bound is a safety cap only: a bot cut by it is BLOCKED (not judged), V that run."""
     sc = row()
     sc["id"] = ID_EARLY
     sc["title"] = "Fresh Sorceress plays the shipped example from clvl 1 for 600 virtual minutes, zero setup writes: the early example skills attributed from the bot's own lines"
-    sc["budget"] = {"virtual_min": 600, "wall_min": 44}
+    sc["budget"] = {"virtual_min": 450, "wall_min": 90}
     sc["notes"] = ("Card demo-sorc-scen: the early cut of " + ID + " (same hero, knobs, profile and assertions), sized to "
-                   "end inside a lab window; the skills learned by clvl 13 (Charged Bolt 3, Frozen Armor 5, Frost Nova 6, "
-                   "Ice Bolt 12, Ice Blast 13) can be proven by it, the later ones only by the full row. A wall-bound end "
-                   "is not a failure: each skill assertion counts the bot's lines up to the end. Budget U.")
+                   "end inside one lab hour (about 12 virtual minutes per wall minute at 3 slots); the skills learned by clvl 13 (Charged Bolt 3, Frozen Armor 5, Frost Nova 6, "
+                   "Ice Bolt 12, Ice Blast 13) can be proven by it, the later ones only by the full row. The wall bound "
+                   "is a cap only: a run cut by it is BLOCKED. Budget U.")
     return sc
 
 

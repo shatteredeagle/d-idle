@@ -28,3 +28,45 @@ Not in the example: Lightning and Chain Lightning (the profile's `avoid` list; a
 - Attribution (`python3 -I docs/probes/sorcproof/attrib.py <out> <scenario id>`): the bot's own info lines over the whole log. Damage skills: `combat kill ... last_skill=X` (the skill cast most recently before a kill, not a hit credit, S `docs/logfields.md`); buffs: `combat buff skill=X`; Teleport: `combat move ... skill=Teleport` only. GREEN = the line is present and writes after start is 0 in at least 2 of 3 runs.
 - Teleport attribution gap (V `internal/nav/teleport.go` `hopAt`): a hop that moved logs `nav teleport` at debug, which the Proving Ground log does not keep (V: no debug line in any run log); the info lines are a pad choice, `did not move` and `declined`. The combat escape hop (`combat move use=escape skill=Teleport`) runs only with `combat.deliveryUpkeep` above 0 (dark). So a travel hop that worked leaves no info line; the attribution script reports the three nav counts as context, never as a verdict.
 - Smoke (V, 06:05 EST, mechanics only, never counted): one seed, 90 virtual minutes, 275 wall s: clvl 7, `writes after start: 0`, Charged Bolt 562 kill lines from clvl 3, Frozen Armor 24 buff lines from clvl 5, Frost Nova 9 kill lines from clvl 6, Attack 200 (before clvl 3: `combat no bound attack skill, swinging the basic attack`). The smoke row still named the blizzard profile, which is how the cold profile was found.
+
+## 3. Runs (V, worker host, 2026-11-29 06:10 to 06:54 EST)
+
+Command (lab window, hidden lab slots 0 to 2, lockstep virtual clock, nice 19, under `tools/agentrun.sh sorcproof`):
+`PG_DIR=<lab dir>/sorcproof PG_D2D_BIN=<fork bin>/d2d.devp29-b057d7dd-linuxbuild PG_DATA=<lab dir>/data D2D_AGENT=sorcproof tools/provingground/run.sh -id loadout.sorceress-example-early -class Sorceress -parallel 3 -out <lab dir>/sorcproof/early`.
+d2d sha256 `3a73eca2fd7d` (the Paladin proof's binary, V `prov.d2d_sha256`); bot commit `28dbc8ba9` (V `prov.bot_commit`; no bot code changed on this branch). Hero: fresh, EARNED, no setup write. Table: `python3 -I docs/probes/sorcproof/attrib.py <lab dir>/sorcproof/early loadout.sorceress-example-early`. The row then had a 600 virtual minute budget and a 44 minute wall bound (the end of the lab window).
+
+| seed | row status | writes after start (run ledger) | clvl reached | deaths | wall s |
+|---|---|---|---|---|---|
+| 11 | BLOCKED | 0 | 13 | 0 | 2647 |
+| 12 | BLOCKED | 0 | 13 | 0 | 2647 |
+| 13 | BLOCKED | 0 | 13 | 1 | 2647 |
+
+BLOCKED (V runner line): "the bot run was cut before its virtual budget (no 'virtual run length reached' in its log): not judged". The wall bound stopped every bot at about 400 virtual minutes (12 per wall minute at 3 slots, not the 19 of the single-slot smoke), so the runner judged no assertion and its own `writes_after_start` is -1 (not judged). `d2cheat --ledger <early>/loadout.sorceress-example-early_Sorceress_<seed>.cheats.jsonl ledger --since-run loadout.sorceress-example-early_Sorceress_<seed>` prints `writes after start: 0`, exit 0, for all three.
+
+| skill | delivery | seed 11 | seed 12 | seed 13 | lines present |
+|---|---|---|---|---|---|
+| Charged Bolt | damage, unit, tap (projectile) | 2017 kills (from clvl 3) | 2038 (3) | 2185 (2) | 3 of 3 |
+| Ice Bolt | damage, unit, tap (projectile) | 553 (11) | 449 (11) | 538 (12) | 3 of 3 |
+| Ice Blast | damage, unit, tap (projectile) | 195 (12) | 75 (13) | 149 (13) | 3 of 3 |
+| Frost Nova | damage, self, tap (nova) | 42 (6) | 49 (6) | 56 (6) | 3 of 3 |
+| Frozen Armor | upkeep, self, state (buff) | 180 buff lines (5) | 145 (6) | 189 (5) | 3 of 3 |
+| Glacial Spike | damage, unit, tap | 0 | 0 | 0 | not learned (plan clvl 24) |
+| Energy Shield | upkeep, self, state | 0 | 0 | 0 | never learned by sorceress_normal30 |
+| Static Field | damage, self, tap | 0 | 0 | 0 | never learned; layout only |
+| Teleport | move | 0 | 0 | 0 | not learned (plan clvl 18); see the attribution gap |
+
+(The "from clvl" values come from the last minute line before the first line, so a skill can read one level early, e.g. Ice Bolt "from 11" when the plan buys it at 12.)
+
+## 4. Verdict: nothing promoted yet
+
+The bot's own lines show five example skills cast by an EARNED hero with zero writes in 3 of 3 runs (Charged Bolt, Ice Bolt, Ice Blast, Frost Nova, Frozen Armor: the projectile, nova and upkeep/state tuples). But the runner did not judge the runs (BLOCKED by the wall bound), so they are not GREEN by the Proving Ground's own rule and **no proven.json row was written** (card demo-sorc-promote stays open). To promote:
+
+1. Next lab window (23:00 to 07:00 EST): rerun the early row, now 450 virtual minutes with a 90 minute safety cap (about 40 wall minutes at 3 slots), same command with `-out <lab dir>/sorcproof/early2`. Expected: the five skills above GREEN.
+2. The full row `loadout.sorceress-example-fresh` (1800 virtual minutes, about 2.5 wall hours at 3 slots) for Teleport: run it in the same window. Teleport can only turn GREEN if a combat move line appears (escape hop, dark behind `combat.deliveryUpkeep` (0)); a travel hop that moved logs at debug only. Proving Teleport on default knobs needs an info line for a successful hop in `internal/nav` (owner of that package), else it stays unprovable from the log.
+3. Not provable with the shipped example at all: Glacial Spike before clvl 24 (beyond reach of a fresh hero in a lab window), Energy Shield and Static Field (never learned by the table), Blizzard and the ground tuple (not in the cold profile; it is in `sorceress/blizzard`, which a fresh hero does not play). Lightning and Chain Lightning: not attempted (avoid list, broken on this d2d).
+
+## 5. Findings for other owners
+
+- The default Sorceress profile id is ambiguous: `LookupProfile(sorceress, "")` answers `blizzard`, but a fresh hero plays `cold` (the plan table's `combat` key). Owner of `internal/combat` / the loadout design: say which one "the shipped example" is.
+- A wall-bounded run is BLOCKED, never judged (`cmd/d2scenario`): size every proof row so its virtual budget ends well inside the wall bound at the planned parallelism.
+- Teleport: no info line for a hop that moved (section 2).
