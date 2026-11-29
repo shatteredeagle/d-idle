@@ -18,6 +18,7 @@ lane: next
 ship: on
 evidence: "scenario rows for paladin/default; GREEN in 2 of 3 zero-write runs"
 verify: live
+result: "NOT proven live by this card: Blessed Hammer is covered by the running paladinlate clone row (loadout.paladin-example-clone, not on main) so no duplicate run; Holy Shield dead on default (not in the plan table, only hammerdin), recommend block via skb-paladin-dead; Thorns and Charge unchanged. No promotion rows, no live run, writes after start: n/a. See docs/probes/paladin-default-proof-2026-11-29.md"
 owns:
   - "tools/provingground/scenarios/loadout.json"
   - "data/capabilities/proven.json"
