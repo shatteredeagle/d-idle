@@ -1,10 +1,14 @@
 ---
 id: TASK-1224
-title: 'cubewire: wire the vault cube desk into d2bot (Desk, Observe from snapshots, Resume at the vault step, /api/vault/cube routes) and close the Release-then-Discard gap with Store.Consume'
-status: Proposed
+title: >-
+  cubewire: wire the vault cube desk into d2bot (Desk, Observe from snapshots,
+  Resume at the vault step, /api/vault/cube routes) and close the
+  Release-then-Discard gap with Store.Consume
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T09:04:00Z'
+updated_date: '2026-11-29T10:01:00Z'
 labels:
   - bot
   - feature
