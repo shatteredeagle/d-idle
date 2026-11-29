@@ -334,7 +334,7 @@ func TestKeyIdempotent(t *testing.T) {
 // The process dies right after every step; a restart (store and desk read back from disk) resumes the order, and a
 // repeat of the POST with the same key as well. The inputs are consumed once and the output is recorded once.
 func TestCrashAfterEveryStep(t *testing.T) {
-	steps := []string{"journaled", "reserved", "made", "released", "consumed-0", "consumed-1", "consumed-2", "recorded-0"}
+	steps := []string{"journaled", "reserved", "made", "consumed", "recorded-0"}
 	for _, step := range steps {
 		for _, via := range []string{"resume", "repost"} {
 			r := newRig(t, "sorceress")

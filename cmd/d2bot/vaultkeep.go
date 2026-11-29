@@ -127,6 +127,9 @@ func wireVaultKeep(ref *runnerRef, e *env.Env, c *d2dctl.Client, dataDir, curren
 		activeShop.Store(shop)
 		vaultShopAPI.Bind(shop)
 	}
+	cube := newVaultCube(home, c, e.Data, hero, log)
+	activeCube.Store(cube)
+	vaultCubeAPI.Bind(cube)
 	// The instant sale: the engine's price (read), the stash credit (ledgered write), the stash read; loot.vaultSellInstant.
 	k.Credit, k.Pricer, k.StashGold = pay, c, ha.Stash
 	k.SellInstant = func() bool { return e.Tune.Loot.VaultSellInstant != 0 }
@@ -183,7 +186,7 @@ func vaultKeepDep(ref *runnerRef) bot.VaultKeep {
 	if ref == nil || ref.vk == nil {
 		return nil
 	}
-	return keepShop{k: ref.vk, shop: activeShop.Load}
+	return keepShop{k: ref.vk, shop: activeShop.Load, cube: activeCube.Load}
 }
 
 // keepFace adapts the keeper of a vaultHome to watch.VaultKeeper; late bound, so the page works before and without one.

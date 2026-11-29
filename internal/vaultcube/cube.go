@@ -421,6 +421,17 @@ func (d *Desk) Combine(ctx context.Context, r Request) (*Order, error) {
 	return out, out.err()
 }
 
+// Pending reports an order a restart or a lost step left open (the bot's vault step asks it before Resume). It never
+// waits: while a Combine runs, that Combine settles its own order and Pending answers false.
+func (d *Desk) Pending() bool {
+	if !d.mu.TryLock() {
+		return false
+	}
+	defer d.mu.Unlock()
+	a, err := d.find((*Order).active)
+	return err == nil && a != nil
+}
+
 // Resume finishes an order a restart left open (the bot's vault step and the API call it).
 func (d *Desk) Resume(ctx context.Context) *Order {
 	d.mu.Lock()
@@ -515,35 +526,37 @@ func (d *Desk) settle(ctx context.Context, st *vault.Store, o Order) *Order {
 	return end(Done, nil, strings.Join(o.Where, ","))
 }
 
-// consume archives the inputs the transmute takes and frees the rest. A hold must be released before the store
-// discards, so a retry skips what is already gone. false: try again at the next step.
+// consume archives the inputs the transmute takes and frees the rest in one logged batch (vault.Store.Consume): a taken
+// input is held until the moment it is discarded, so no other path can take it in between. A replay skips what is
+// already gone. An input that lost its hold (it cannot, short of an old journal) is held again first. false: try again
+// at the next step.
 func (d *Desk) consume(st *vault.Store, o *Order) bool {
-	if _, err := st.Release(o.ID); err != nil {
-		d.log("order %s: the inputs could not be released (%v)", o.ID, err)
-		return false
+	ids := make([]string, 0, len(o.Consumed))
+	for _, i := range o.Consumed {
+		ids = append(ids, o.Inputs[i])
 	}
-	if d.crashed("released") {
-		return false
-	}
-	for k, i := range o.Consumed {
-		id := o.Inputs[i]
-		r, ok := st.Get(id)
-		if !ok || !r.State.Live() {
-			if ok && r.Reason != o.Reason() {
-				// Resolved toward the player having the item: it left by another path, the output is still recorded.
-				d.log("order %s: input %s left the vault as %s before the cube took it", o.ID, id, r.State)
+	n, bad, err := st.Consume(o.ID, ids, o.Reason())
+	if errors.Is(err, vault.ErrState) && bad != "" {
+		var live []string
+		for _, id := range ids {
+			if r, ok := st.Get(id); ok && r.State.Live() {
+				live = append(live, id)
 			}
-			continue
 		}
-		if err := st.Discard(id, o.Reason()); err != nil {
-			d.log("order %s: input %s could not be consumed yet (%v)", o.ID, id, err)
+		if b, rerr := st.Reserve(live, o.ID, 0); rerr != nil {
+			d.log("order %s: input %s could not be held again (%v)", o.ID, b, rerr)
 			return false
 		}
-		if d.crashed(fmt.Sprintf("consumed-%d", k)) {
-			return false
-		}
+		n, bad, err = st.Consume(o.ID, ids, o.Reason())
 	}
-	return true
+	if err != nil {
+		d.log("order %s: the inputs could not be consumed yet (%s: %v)", o.ID, bad, err)
+		return false
+	}
+	if n < len(ids) {
+		d.log("order %s: %d of %d inputs were consumed already", o.ID, len(ids)-n, len(ids))
+	}
+	return !d.crashed("consumed")
 }
 
 // record files each output through the player chain (claimers, main, plain tabs, any grid tab, then the shelf). An

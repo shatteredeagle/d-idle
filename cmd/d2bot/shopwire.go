@@ -13,6 +13,7 @@ import (
 	"d2lod-bot/internal/d2dctl"
 	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/vault"
+	"d2lod-bot/internal/vaultcube"
 	"d2lod-bot/internal/vaultkeep"
 	"d2lod-bot/internal/watch"
 )
@@ -108,10 +109,12 @@ func (p shopPayer) PayGold(ctx context.Context, amount int, order string) (d2dct
 }
 
 // keepShop is bot.Deps.VaultKeep: the Keep queue, plus the shop's open order finished at the same step (a restart or a lost
-// reply left it paid without its tab line, or unanswered). Resume pays nothing new.
+// reply left it paid without its tab line, or unanswered) and the vault cube's open order (card cubewire). Resume pays
+// nothing new and combines nothing new.
 type keepShop struct {
 	k    *vaultkeep.Keeper
 	shop func() *vaultkeep.Shop
+	cube func() *vaultcube.Desk
 }
 
 func (w keepShop) Pending() int {
@@ -119,7 +122,17 @@ func (w keepShop) Pending() int {
 	if s := w.shop(); s != nil && s.Pending() {
 		n++
 	}
+	if d := w.cubeDesk(); d != nil && d.Pending() {
+		n++
+	}
 	return n
+}
+
+func (w keepShop) cubeDesk() *vaultcube.Desk {
+	if w.cube == nil {
+		return nil
+	}
+	return w.cube()
 }
 
 func (w keepShop) Run(ctx context.Context) []string {
@@ -127,6 +140,11 @@ func (w keepShop) Run(ctx context.Context) []string {
 	if s := w.shop(); s != nil {
 		if o := s.Resume(ctx); o != nil {
 			out = append(out, fmt.Sprintf("vault shop: order %s resumed: %s", o.PayID, o.State))
+		}
+	}
+	if d := w.cubeDesk(); d != nil {
+		if o := d.Resume(ctx); o != nil {
+			out = append(out, fmt.Sprintf("vault cube: order %s resumed: %s", o.ID, o.State))
 		}
 	}
 	return append(out, w.k.Run(ctx)...)
