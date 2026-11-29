@@ -1,13 +1,14 @@
 package bot
 
 import (
+	"d2lod-bot/internal/env"
 	"testing"
 
 	"d2lod-bot/internal/d2"
 )
 
 func recallRig(t *testing.T, class d2.Class, area int) *rig {
-	g := newRig(t, nil)
+	g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) {})
 	g.w.set(func(w *world) { w.class, w.area = class, area })
 	g.mover.exploreFn = blockExplore
 	return g

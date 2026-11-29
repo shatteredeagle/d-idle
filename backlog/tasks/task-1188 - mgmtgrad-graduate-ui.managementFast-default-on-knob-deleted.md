@@ -17,17 +17,17 @@ ship: on
 evidence: docs/probes/managementfast-synthetic-2026-11-28.md
 result: "knob ui.managementFast deleted (retired key); fast lane on by default except named runs, fallbacks to the queue kept with reasons; synthetic proof only (ADR 0031), not verified live; build-specific: none (Sorceress and Paladin tests)"
 owns:
-  - "internal/env"
+  - "internal/env/"
   - "internal/bot/recall.go"
   - "internal/bot/recall_test.go"
-  - "internal/invdesk"
+  - "internal/invdesk/"
   - "internal/watch/recallapi_test.go"
   - "cmd/d2bot/invverbs.go"
   - "data/darklaunch/ui.managementFast.json"
   - "docs/knobs.md"
   - "docs/process/management-fast-path.md"
-  - "tools/provingground/scenarios"
-  - "tools/itemverbs"
+  - "tools/provingground/scenarios/"
+  - "tools/itemverbs/"
 exclusive: []
 contracts: []
 ---
