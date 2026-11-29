@@ -68,7 +68,8 @@ type Knob struct {
 }
 
 // RetiredKnobs are keys of knobs that no longer exist. Old config.json "tuning" objects and saved tuner state may
-// still name them; they load and are ignored.
+// still name them; they load and are ignored. These entries are the historical set: a NEW retirement or graduation
+// adds a file internal/env/retired_<knob>.go instead of editing this line (see retire.go), so branches never conflict.
 var RetiredKnobs = map[string]bool{"bot.starveGold": true, "bot.starveRecoverGold": true, "merc.reviveReserveMax": true, "bot.farmReset": true, "bot.tickLogSec": true, "bot.mercReviveUnverified": true, "invdesk.verbs": true, "invdesk.instant": true, "watch.paletteFeed": true, "loot.vault": true, "bot.zoneModel": true, "bot.mercReviveLoopN": true, "bot.mercReviveLoopMin": true, "bot.cubeJobs": true, "bot.cubeMaxJobs": true, "agency.planner": true, "bot.cubeRuneCap": true, "bot.cubeGemCap": true, "bot.admission": true, "bot.arbiterShadow": true, "combat.minionRead": true, "input.planner": true, "nav.warpRead": true, "ui.managementFast": true, "input.hotkeyMap": true, "nav.fullGrid": true, "quests.layoutRead": true}
 
 // Knobs lists every tuning knob across domains.
