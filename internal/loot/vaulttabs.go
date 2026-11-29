@@ -15,6 +15,7 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/lootrules"
 	"d2lod-bot/internal/merc"
+	"d2lod-bot/internal/town/belt"
 	"d2lod-bot/internal/vault"
 	"d2lod-bot/internal/vaultplace"
 )
@@ -154,7 +155,7 @@ func freeCells(ts TabStore) int {
 // vaultRecordable: everything but gold, supplies and quest items is recorded with tabs on (design 3.1, 3.2).
 func (l *Looter) vaultRecordable(u d2.Unit) bool {
 	b := l.base(u.Class)
-	if b == nil || u.Item == nil || l.e.Data == nil || b.Quest || QuestCode(b.Code) {
+	if b == nil || u.Item == nil || l.e.Data == nil || b.Quest || QuestCode(b.Code) || belt.PotionKind(b) != belt.None {
 		return false
 	}
 	for _, t := range merc.TypeChain(l.e.Data, b.Type) {
