@@ -12,6 +12,7 @@ import (
 	"d2lod-bot/internal/currency"
 	"d2lod-bot/internal/decide"
 	"d2lod-bot/internal/goals"
+	"d2lod-bot/internal/lootrules"
 	"d2lod-bot/internal/unlock"
 )
 
@@ -241,6 +242,13 @@ func (f *Fun) BindLootFilter(d LootFilterDesk) {
 		return f.Unlocks != nil && f.Unlocks.Engine != nil && f.Unlocks.Engine.Allowed(LootFilterUnlockID)
 	})
 	f.LootFilter = a
+}
+
+// SetLootFilterCatalog gives the filter its base item list (call after BindLootFilter; nil leaves the page without one).
+func (f *Fun) SetLootFilterCatalog(c *lootrules.Catalog) {
+	if f.LootFilter != nil {
+		f.LootFilter.SetCatalog(c)
+	}
 }
 
 // BindAppetite mounts GET /api/appetite over d (an appetite band); nil leaves the route off.

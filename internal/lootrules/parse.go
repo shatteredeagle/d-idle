@@ -60,10 +60,20 @@ func Parse(b []byte) (*RuleSet, error) {
 		}
 		return nil, Errors{{Path: "$", Msg: err.Error()}}
 	}
+	upgradeFilter(&rs)
 	if es := rs.Validate(); len(es) > 0 {
 		return nil, es
 	}
 	return &rs, nil
+}
+
+// upgradeFilter migrates a version 1 filter (name lists) and recompiles its rules, so the old always and never rules
+// leave the set with the names.
+func upgradeFilter(rs *RuleSet) {
+	if rs.Filter != nil && rs.Filter.V < FilterVersion {
+		migrateFilter(rs.Filter)
+		ApplyFilter(rs, rs.Filter)
+	}
 }
 
 // Marshal writes the canonical form (export).
