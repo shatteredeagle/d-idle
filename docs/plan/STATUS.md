@@ -78,6 +78,7 @@
 | imgroll3 | in-progress | - | `docs/probes/image-rollout3-2026-11-29.md` | - |
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
+| boardfix | proposed | - | `tools/backlog/`<br>`backlog/config.yml`<br>`docs/backlog-howto.md`<br>`docs/probes/`<br>`backlog/tasks/`<br>`tools/ci/check.sh` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -103,7 +104,7 @@
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
-| testerlicence | in-progress | - | `docs/tester-licence.md` | - |
+| testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | testerpack | proposed | - | `tools/tester-pack.sh`<br>`docs/tester-guide.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | zealdiff | proposed | - | `tools/emu/zd_*` | - |
@@ -217,6 +218,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 1c45f1e55 11-29 12:29 `Merge agent/boardfix: boardfix: card-first board, drift category E, reap_stale, In Progress triage` (boardfix)
 - 22afb40f5 11-29 12:02 `Merge agent/cardsync: Merge branch 'main' into cardsync` (cardsync)
 - 30dfec4de 11-29 12:00 `Merge branch 'main' into cardsync` (-)
 - dc9375bab 11-29 11:58 `Merge agent/backlogsync: backlogsync: set 31 merged cards Done, category B drift report` (backlogsync)
@@ -226,5 +228,4 @@
 - afb2159b7 11-29 10:53 `Merge branch 'main' into forksyncdoc` (-)
 - b20a29207 11-29 10:44 `Merge agent/upstreamindex: upstreamindex: card result and criteria` (upstreamindex)
 - e7a8d71b7 11-29 09:50 `Merge agent/upstreamsync2: Merge branch 'main' into upstreamsync2` (upstreamsync2)
-- 2c5b07ba2 11-29 09:48 `Merge branch 'main' into upstreamsync2` (-)
 <!-- statusgen:end -->
