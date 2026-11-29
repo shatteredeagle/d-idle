@@ -199,6 +199,7 @@ data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 data/stepgrounds/steps.json  credit-runner  gridfix
 data/stepgrounds/steps.json  credit-runner  layoutgrad
+data/vault/tabs.json  credit-runner  tabplace
 deploy/d2d-container/compose.friends.yml  credit-runner  ghcrpublish
 deploy/d2d-container/compose.tester.yml  credit-runner  ghcrpublish
 deploy/d2d-container/context.sh  credit-runner  ghcrpublish
@@ -288,6 +289,7 @@ docs/probes/town-plan-stage3-2026-11-22.md  live-agent  town5
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/autoflip.md  credit-runner  led1
 docs/process/dark-launch.md  credit-runner  led1
+docs/process/dark-launch.md  credit-runner  retiredfiles
 docs/process/management-fast-path.md  credit-runner  mgmtgrad
 docs/process/pg-ledger-ops.md  credit-runner  pgledgeron
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
@@ -456,6 +458,7 @@ internal/decide/variants_test.go  credit-runner  qdensity
 internal/diffready/  credit-runner  fix4
 internal/env  credit-runner  cuberetire
 internal/env/  credit-runner  mgmtgrad
+internal/env/  credit-runner  retiredfiles
 internal/env/tuning.go  credit-runner  admissiongrad
 internal/env/tuning.go  credit-runner  arbitergrad
 internal/env/tuning.go  credit-runner  gridfix
@@ -563,6 +566,13 @@ internal/town/shop.go  live-agent  townflip
 internal/town/town.go  live-agent  townflip
 internal/town/trip.go  live-agent  inputl3
 internal/vaultkeep/  credit-runner  fix14
+internal/vaultkeep/carry.go  credit-runner  twinsafe
+internal/vaultkeep/equip.go  credit-runner  twinsafe
+internal/vaultkeep/keep.go  credit-runner  twinsafe
+internal/vaultkeep/sell.go  credit-runner  twinsafe
+internal/vaultkeep/twins.go  credit-runner  twinsafe
+internal/vaultkeep/twins_test.go  credit-runner  twinsafe
+internal/vaultplace/  credit-runner  tabplace
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/difficultydesk.go  credit-runner  fix4
 internal/watch/difficultydesk_test.go  credit-runner  fix4
@@ -612,6 +622,7 @@ tools/ci/pointercount-baseline.json  credit-runner  inputl5
 tools/ci/pointercount.py  credit-runner  inputl5
 tools/ci/test_pointercount.py  credit-runner  inputl5
 tools/darklaunch/  credit-runner  led1
+tools/darklaunch/  credit-runner  retiredfiles
 tools/emu/mb_act2.py  credit-runner  decomp43
 tools/emu/mb_block.py  credit-runner  decomp43
 tools/emu/mb_col.py  credit-runner  decomp43

@@ -74,3 +74,12 @@ Flip on the sandboxes once the scenario, drill or replay passes, watch a 2 h win
 - Tests: `python3 -I tools/flip/test_flip.py` includes a transport that drops stdin and one that empties the payload.
 
 See also: [autoflip](autoflip.md) (planned flips and graduation briefs).
+
+## Retiring or graduating a knob: add one file (card retiredfiles, 2026-11-29)
+When a knob is deleted (graduation or retirement) its key must stay loadable, so a `tuning.json` that names it does not fail. Do NOT edit the `RetiredKnobs` line in `internal/env/tuning.go` (the historical set; editing it conflicted in every concurrent graduation). Add one new file `internal/env/retired_<group>_<name>.go`:
+```go
+package env
+
+func init() { retire("group.name") }
+```
+Two branches then never touch the same path. `TestLedgerRetiredKeysRegistered` (internal/env) fails when a `data/darklaunch/*.json` row with status `retired` or `default-on` names a knob that is neither in `Knobs()` nor registered; `TestRetiredHistoricalSetUnchanged` pins the historical keys. Consumers read the one map `env.RetiredKnobs` (`internal/bot/profile.go`), unchanged.

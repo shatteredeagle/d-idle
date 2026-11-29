@@ -144,11 +144,15 @@ func (k *Keeper) runSell(ctx context.Context) []string {
 			break
 		}
 		if r.Stage != "" {
-			have, err := k.API.ItemFull(ctx, -1)
+			all, err := k.API.ItemFull(ctx, -1)
 			if err != nil {
 				return append(lines, "sell: cannot read the hero, in-flight sales stay as they are: "+err.Error())
 			}
-			if line, halt := k.resumeSell(ctx, st, r, have); line != "" {
+			have, bot := k.split(all)
+			if line := twinLine("sell", r.ID, bot, r.Raw); line != "" {
+				lines = append(lines, line)
+			}
+			if line, halt := k.resumeSell(ctx, st, r, have, bot); line != "" {
 				lines = append(lines, line)
 				if halt {
 					break
@@ -193,7 +197,13 @@ func (k *Keeper) sellOne(ctx context.Context, st *vault.Store, r vault.Rec) (str
 	if err := st.SetStage(r.ID, vault.StageSellBegin, gold); err != nil {
 		return "sell: " + r.ID + " begin: " + err.Error(), true
 	}
-	res, err := k.API.ItemCreate(ctx, r.Raw, d2dctl.CreateOpts{Pack: true, Key: fmt.Sprintf("%s%s-%d", sellKey, r.ID, r.Attempts+1)})
+	return k.createSale(ctx, st, r, r.Attempts+1, gold)
+}
+
+// createSale sends the create of attempt n (the begin line is written) and sells the copy. The fork's key makes it
+// idempotent: a resume sends the interrupted attempt again and a copy made before the stop answers ErrVaultDup.
+func (k *Keeper) createSale(ctx context.Context, st *vault.Store, r vault.Rec, n, gold int) (string, bool) {
+	res, err := k.API.ItemCreate(ctx, r.Raw, d2dctl.CreateOpts{Pack: true, Key: fmt.Sprintf("%s%s-%d", sellKey, r.ID, n)})
 	if err != nil {
 		wait := func(why string) (string, bool) {
 			_ = st.SetStage(r.ID, "", 0)
@@ -217,7 +227,7 @@ func (k *Keeper) sellOne(ctx context.Context, st *vault.Store, r vault.Rec) (str
 			_ = st.FailSell(r.ID, sellStored(ReasonVersion))
 			return "sell: " + r.Name + " not sold: " + ReasonVersion, false
 		case errors.Is(err, d2dctl.ErrVaultDup):
-			return "sell: " + r.Name + " already created in this game, resolved at the next look", true
+			return k.claimSale(ctx, st, r, gold)
 		}
 		var vr *d2dctl.VaultRefused
 		if errors.As(err, &vr) {
@@ -242,6 +252,7 @@ func (k *Keeper) sellOne(ctx context.Context, st *vault.Store, r vault.Rec) (str
 		_ = st.FailSell(r.ID, sellStored(why))
 		return "sell: " + r.Name + " not sold: " + why, true
 	}
+	k.markPack(res.ID) // P1 until the sale: the copy is the player's, never a twin (the sale puts its own mark on it)
 	if err := st.SetStage(r.ID, vault.StageSellMade, gold); err != nil {
 		return "sell: " + r.ID + " stage: " + err.Error(), true
 	}
@@ -304,8 +315,36 @@ func (k *Keeper) gone(ctx context.Context, unit int) (bool, error) {
 	return len(recs) == 0, nil
 }
 
-// resumeSell settles a sale a restart interrupted by looking at the hero.
-func (k *Keeper) resumeSell(ctx context.Context, st *vault.Store, r vault.Rec, have []d2dctl.VaultRecord) (string, bool) {
+// claimSale: the game made a copy under the sale's key and the copy carries no mark (the stop came before it). Units are
+// interchangeable, so the newest unmarked unit of the bytes is marked and sold; none left means the bot's chore sold it.
+func (k *Keeper) claimSale(ctx context.Context, st *vault.Store, r vault.Rec, gold int) (string, bool) {
+	all, err := k.API.ItemFull(ctx, -1)
+	if err != nil {
+		return "sell: " + r.Name + " already created in this game, the hero could not be read; left in flight", true
+	}
+	have, bot := k.split(all)
+	u := k.presentUnit(st, r.Raw, have)
+	if u == 0 {
+		u = newestNorm(bot, r.Raw)
+	}
+	switch {
+	case u == 0 && k.BotOwned == nil:
+		return "sell: " + r.Name + " already created in this game, resolved at the next look", true
+	case u == 0:
+		return k.settleGone(ctx, st, r)
+	}
+	k.markPack(u)
+	if err := st.SetStage(r.ID, vault.StageSellMade, gold); err != nil {
+		return "sell: " + r.ID + " stage: " + err.Error(), true
+	}
+	return k.sellUnit(ctx, st, r, u, gold)
+}
+
+// resumeSell settles a sale a restart interrupted by looking at the hero: have is the player's items, bot the bot's own.
+// A copy is always marked before the made line, so after it an absent copy was sold. Before it, the interrupted create is
+// sent again under its own key: it makes the copy now, or answers that it made one (claimSale). A bot twin is never sold
+// for the record while the copy may still be made.
+func (k *Keeper) resumeSell(ctx context.Context, st *vault.Store, r vault.Rec, have, bot []d2dctl.VaultRecord) (string, bool) {
 	if u := k.presentUnit(st, r.Raw, have); u != 0 {
 		gold, err := k.Vendor.Gold(ctx)
 		if err != nil {
@@ -317,11 +356,18 @@ func (k *Keeper) resumeSell(ctx context.Context, st *vault.Store, r vault.Rec, h
 		_ = gold
 		return k.sellUnit(ctx, st, r, u, r.GoldPre)
 	}
-	if r.Stage == vault.StageSellBegin { // the copy never appeared: the sale starts again
-		_ = st.SetStage(r.ID, "", 0)
-		return "sell: " + r.Name + " was not created before the restart, queued again", false
+	if r.Stage == vault.StageSellBegin {
+		if k.BotOwned == nil || countNorm(bot, r.Raw) == 0 { // the copy never appeared: the sale starts again
+			_ = st.SetStage(r.ID, "", 0)
+			return "sell: " + r.Name + " was not created before the restart, queued again", false
+		}
+		return k.createSale(ctx, st, r, r.Attempts, r.GoldPre)
 	}
-	// created, now gone: it was sold. The purse tells how much, if it grew.
+	return k.settleGone(ctx, st, r)
+}
+
+// settleGone closes a sale whose copy was created and is gone: it was sold. The purse tells how much, if it grew.
+func (k *Keeper) settleGone(ctx context.Context, st *vault.Store, r vault.Rec) (string, bool) {
 	gold, err := k.Vendor.Gold(ctx)
 	if err != nil {
 		return "sell: purse unreadable, in-flight sale stays as it is", true
