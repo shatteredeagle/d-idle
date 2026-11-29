@@ -1,5 +1,6 @@
 # warptrigger: the trigger areas of warps, read from the engine (card warptrigger, 2026-11-22)
 
+> status update 2026-11-28: knob `nav.warpRead` graduated (always on, retired; card warpgrad). Where this page speaks of the knob or its off state, read: always on; exits without a read area keep the guessed bound.
 > status: current. Card `warptrigger` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user answer Q3: yes, a read verb under ADR 0022). Tags: V = measured in a named run, S = source reading of the private fork, U = unverified.
 
 ## What the engine does (S, fork source `components/game/world.hpp`, `world/commands.cpp`, `world/travel.cpp`; V by the test below)

@@ -26,7 +26,7 @@ func stubTriggers() *d2dctl.WarpTriggers {
 func TestWarpReadGivesExitsTheirTriggerAreas(t *testing.T) {
 	s := newStub()
 	s.wt = stubTriggers()
-	w := New(s, Options{WarpRead: func() bool { return true }})
+	w := New(s, Options{})
 	if _, err := w.Update(); err != nil {
 		t.Fatal(err)
 	}
@@ -39,24 +39,18 @@ func TestWarpReadGivesExitsTheirTriggerAreas(t *testing.T) {
 	}
 }
 
-func TestWarpReadOffAbsentOrMismatchedChangesNothing(t *testing.T) {
+func TestWarpReadAbsentOrMismatchedChangesNothing(t *testing.T) {
 	bad := stubTriggers()
 	bad.Warps[0].To = 9 // another level than the exit list says
 	cases := map[string]func() *World{
-		"knob off": func() *World {
-			s := newStub()
-			s.wt = stubTriggers()
-			return New(s, Options{WarpRead: func() bool { return false }})
-		},
-		"knob unset": func() *World { s := newStub(); s.wt = stubTriggers(); return New(s, Options{}) },
 		"verb absent": func() *World {
-			return New(struct{ Verbs }{newStub()}, Options{WarpRead: func() bool { return true }})
+			return New(struct{ Verbs }{newStub()}, Options{})
 		},
-		"verb errors": func() *World { return New(newStub(), Options{WarpRead: func() bool { return true }}) },
+		"verb errors": func() *World { return New(newStub(), Options{}) },
 		"mismatch": func() *World {
 			s := newStub()
 			s.wt = bad
-			return New(s, Options{WarpRead: func() bool { return true }})
+			return New(s, Options{})
 		},
 	}
 	for name, mk := range cases {
@@ -76,7 +70,7 @@ func TestWarpReadExactCellBecomesTheClickPoint(t *testing.T) {
 	s := newStub()
 	s.wt = stubTriggers()
 	s.wt.Warps[0].Exact = &[2]float64{13.5, 4.5} // cells (tiles), 5 subtiles each: 67, 22
-	w := New(s, Options{WarpRead: func() bool { return true }})
+	w := New(s, Options{})
 	if _, err := w.Update(); err != nil {
 		t.Fatal(err)
 	}

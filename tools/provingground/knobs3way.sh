@@ -3,7 +3,7 @@
 #   tools/provingground/knobs3way.sh <scenario-id> <class> "<seeds>" [<label>=<knobs> ...]
 set -u
 id=$1 cls=$2 seeds=$3; shift 3
-[ $# -gt 0 ] || set -- off= grid=nav.fullGrid=1 gridwarp=nav.fullGrid=1,nav.warpRead=1
+[ $# -gt 0 ] || set -- off= grid=nav.fullGrid=1
 tag=$(date +%H%M%S)
 for seed in $seeds; do for c in "$@"; do
   lab=${c%%=*} knobs=${c#*=}

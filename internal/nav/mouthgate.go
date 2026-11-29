@@ -43,7 +43,7 @@ const (
 	mouthCoreR = 10.0
 	// gateDetourMargin: the detour waypoint lies this far outside the bound.
 	gateDetourMargin = 5.0
-	// readTriggerMargin: with a READ trigger area (nav.warpRead) a click within this many subtiles of a cell that takes
+	// readTriggerMargin: with a READ trigger area a click within this many subtiles of a cell that takes
 	// the warp is refused too. The engine tests the click point itself; the margin covers a click sent a subtile off
 	// (rounding of the target, the replan) and costs a corridor 2 subtiles wide beside the area at most.
 	readTriggerMargin = 2
@@ -67,10 +67,10 @@ func (g mouthGate) ClickWorld(p input.Point) error {
 	return g.Controller.ClickWorld(q)
 }
 
-// splitAreas takes the exits that carry a read trigger area (only with nav.warpRead) out of the gated list: for those
+// splitAreas takes the exits that carry a read trigger area out of the gated list: for those
 // the engine's own click set decides, the guessed bound keeps deciding for the rest.
 func (n *Navigator) splitAreas(lm *d2map.LevelMap, exits []input.Point) (areas []*d2map.Trigger, rest []input.Point) {
-	if lm == nil || !n.tune().WarpRead {
+	if lm == nil {
 		return nil, exits
 	}
 	for _, p := range exits {
