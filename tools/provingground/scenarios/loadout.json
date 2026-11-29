@@ -209,6 +209,105 @@
      "why": "skill Teleport (move): a chosen pad hop or a combat move line (a hop that moved logs at debug only)"
     }
    ]
+  },
+  {
+   "id": "loadout.sorceress-example-early",
+   "title": "Fresh Sorceress plays the shipped example from clvl 1 for 600 virtual minutes, zero setup writes: the early example skills attributed from the bot's own lines",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/nav/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 600,
+    "wall_min": 44
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Sorceress profile the plan table selects (sorceress/cold, the shipped example). Not CHEATED if no_writes holds.",
+   "notes": "Card demo-sorc-scen: the early cut of loadout.sorceress-example-fresh (same hero, knobs, profile and assertions), sized to end inside a lab window; the skills learned by clvl 13 (Charged Bolt 3, Frozen Armor 5, Frost Nova 6, Ice Bolt 12, Ice Blast 13) can be proven by it, the later ones only by the full row. A wall-bound end is not a failure: each skill assertion counts the bot's lines up to the end. Budget U.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*combatProfile=sorceress/cold.*levelerBuild=sorceress[-_]normal30",
+     "min": 1,
+     "why": "the class default table and the profile it selects (the shipped example)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Charged Bolt\\b",
+     "min": 1,
+     "why": "skill Charged Bolt (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Frozen Armor\\b",
+     "min": 1,
+     "why": "skill Frozen Armor (upkeep, self, state): the bot's own buff line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Frost Nova\\b",
+     "min": 1,
+     "why": "skill Frost Nova (damage, self, tap: nova): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Ice Bolt\\b",
+     "min": 1,
+     "why": "skill Ice Bolt (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Ice Blast\\b",
+     "min": 1,
+     "why": "skill Ice Blast (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Glacial Spike\\b",
+     "min": 1,
+     "why": "skill Glacial Spike (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Energy Shield\\b",
+     "min": 1,
+     "why": "skill Energy Shield (upkeep, self, state): the bot's own buff line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^(nav teleport pad |combat move .*\\bskill=Teleport\\b)",
+     "min": 1,
+     "why": "skill Teleport (move): a chosen pad hop or a combat move line (a hop that moved logs at debug only)"
+    }
+   ]
   }
  ]
 }

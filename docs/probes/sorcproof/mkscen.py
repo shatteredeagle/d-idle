@@ -14,6 +14,7 @@ import sys
 
 PATH = "tools/provingground/scenarios/loadout.json"
 ID = "loadout.sorceress-example-fresh"
+ID_EARLY = "loadout.sorceress-example-early"
 
 
 def ll(p, why, mn=1, mx=None):
@@ -57,6 +58,19 @@ def row():
     }
 
 
+def early():
+    """The same row, cut to the early skills: a 600 virtual minute bound (wall bound 44, the end of a lab window)."""
+    sc = row()
+    sc["id"] = ID_EARLY
+    sc["title"] = "Fresh Sorceress plays the shipped example from clvl 1 for 600 virtual minutes, zero setup writes: the early example skills attributed from the bot's own lines"
+    sc["budget"] = {"virtual_min": 600, "wall_min": 44}
+    sc["notes"] = ("Card demo-sorc-scen: the early cut of " + ID + " (same hero, knobs, profile and assertions), sized to "
+                   "end inside a lab window; the skills learned by clvl 13 (Charged Bolt 3, Frozen Armor 5, Frost Nova 6, "
+                   "Ice Bolt 12, Ice Blast 13) can be proven by it, the later ones only by the full row. A wall-bound end "
+                   "is not a failure: each skill assertion counts the bot's lines up to the end. Budget U.")
+    return sc
+
+
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--smoke":
         sc = row()
@@ -70,8 +84,9 @@ def main():
         return
     with open(PATH) as f:
         doc = json.load(f)
-    rows = [s for s in doc["scenarios"] if s["id"] != ID]
+    rows = [s for s in doc["scenarios"] if s["id"] not in (ID, ID_EARLY)]
     rows.append(row())
+    rows.append(early())
     doc["scenarios"] = rows
     with open(PATH, "w") as f:
         json.dump(doc, f, indent=1)
