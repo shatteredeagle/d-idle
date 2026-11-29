@@ -310,7 +310,6 @@ docs/probes/test-characters.md  live-agent  demo-harness
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-plan-stage3-2026-11-22.md  live-agent  town5
 docs/probes/tpreserve.md  live-agent  tpreserve-live
-docs/probes/upstream-sync-2026-11-29.md  credit-runner  upstreamsync2
 docs/process/autoflip.md  credit-runner  led1
 docs/process/dark-launch.md  credit-runner  led1
 docs/process/management-fast-path.md  credit-runner  mgmtgrad
@@ -349,7 +348,6 @@ docs/tester-registry.md  credit-runner  ghcrpublish
 docs/town.md  live-agent  town11
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
-docs/upstream/drafts/  credit-runner  upstreamsync2
 internal/admit/  credit-runner  fix14
 internal/agency/drive.go  live-agent  agencyp1b
 internal/agency/drive_test.go  live-agent  agencyp1b
