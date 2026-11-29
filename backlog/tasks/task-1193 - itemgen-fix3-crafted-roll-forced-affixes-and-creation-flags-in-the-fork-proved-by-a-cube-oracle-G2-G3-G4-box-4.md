@@ -1,0 +1,44 @@
+---
+id: TASK-1193
+title: 'itemgen-fix3: crafted roll, forced affixes and creation flags in the fork, proved by a cube oracle (G2, G3, G4 box 4)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-29T02:28:00Z'
+labels:
+  - d2d
+  - feature
+  - d2d-items
+  - fidelity
+dependencies:
+  - TASK-1185
+  - TASK-1184
+priority: high
+ordinal: 566000
+card: "itemgen-fix3"
+lane: next
+evidence: drops.py cube runs game.exe's FUN_00565ab0 on its compiled cubemain rows in the emulator; drop-dump cube runs the fork's cube_make; equal line for line
+owns:
+  - "docs/research/itemgen-oracle.md"
+  - "backlog/tasks/task-1184 - itemgen-cubemods-cube-output-mods-on-the-item-and-its-own-seed-G4.md"
+exclusive:
+  - "fork-branch:itemgen-fix3"
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Gap doc 2.1, 2.2, 2.5, 2.6: crafted items were rares relabelled, forced rows and creation flags never reached the item maker, and the cube itself had no oracle. Done when: the fork's cube outputs equal game.exe's in the emulator on those rows.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 a cube oracle: FUN_00565ab0 on game.exe's compiled rows in the emulator and its fork twin, equal on the 7 socket rows (G4 box 4)
+- [ ] #2 crafted (quality 8) is game.exe's FUN_005c21d0 in generate_item; equal on the 36 crafted rows at four item-level bands and on direct crafted asks (G2)
+- [ ] #3 forced pre= / suf= and the creation flags (never / always ethereal, no / sure sockets) reach generate_item; equal on the 8 forced rows (G3)
+- [ ] #4 the earlier rare, magic, unique / set and items cells still equal (no regression)
+- [ ] #5 committed and pushed on the fork's private remote the same day (fork branch itemgen-fix3)
+<!-- AC:END -->
