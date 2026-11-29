@@ -87,7 +87,7 @@ var (
 	ErrNotOpen        = errors.New("unlock: nothing of the overlay is open")
 )
 
-var groups = []string{"senses", "ui", "pacts"}
+var groups = []string{"senses", "ui", "pacts", "words"}
 
 var difficulties = []string{"normal", "nightmare", "hell"}
 
@@ -312,4 +312,23 @@ func contains(l []string, s string) bool {
 		}
 	}
 	return false
+}
+
+// Group is a copy of the ladder with only the entries of one group and the overlays they name (the per-hero word
+// reveals open the "words" rows in their own file, card wordsreveal).
+func (l *Ladder) Group(g string) *Ladder {
+	out := &Ladder{Schema: l.Schema, Doc: l.Doc}
+	used := map[string]bool{}
+	for _, e := range l.Entries {
+		if e.Group == g {
+			out.Entries = append(out.Entries, e)
+			used[e.Reveal.Overlay] = true
+		}
+	}
+	for _, o := range l.Overlays {
+		if used[o.ID] {
+			out.Overlays = append(out.Overlays, o)
+		}
+	}
+	return out
 }
