@@ -179,6 +179,7 @@ data/darklaunch.json  live-agent  ticklog
 data/darklaunch/  credit-runner  led1
 data/darklaunch/agency.planner.json  credit-runner  plannerclose
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
+data/darklaunch/town.plan.json  credit-runner  townplanwaive
 data/heroes/  live-agent  legitcli
 data/input/caps/  live-agent  inputl3
 data/input/caps_test.go  live-agent  inputl3
@@ -191,6 +192,7 @@ deploy/d2d-container/context.sh  credit-runner  ghcrpublish
 deploy/d2d-container/tester-report.sh  credit-runner  fix4
 deploy/d2d-container/tester_image_test.go  credit-runner  ghcrpublish
 deploy/d2d-container/tester_report_test.go  credit-runner  fix4
+docs/adr/0028-one-supply-need-town-planner.md  credit-runner  townplanwaive
 docs/adr/0031-synthetic-proof-over-user-look.md  credit-runner  userlook
 docs/adr/README.md  credit-runner  userlook
 docs/agency.md  credit-runner  plannerclose
