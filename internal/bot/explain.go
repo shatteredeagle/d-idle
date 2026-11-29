@@ -53,7 +53,7 @@ type ExplainView struct {
 	// Admission is the admission function's line (admission.go): mode, agreement with the old judges, last refusal with its row, need and wake.
 	Admission AdmissionExplain `json:"admission"`
 	Journey   string           `json:"journey,omitempty"` // why the quest journey is blocked now
-	// Difficulty is the readiness line for the next difficulty (bot.diffReadyV2 1): ready and waiting for the owner's go, or what is missing.
+	// Difficulty is the readiness line for the next difficulty: ready and waiting for the owner's go, or what is missing.
 	Difficulty string `json:"difficulty,omitempty"`
 	// DifficultyOffer is the same as fields: target, ready, whether the owner's go is pending, what is missing.
 	DifficultyOffer *DifficultyOffer `json:"difficultyOffer,omitempty"`

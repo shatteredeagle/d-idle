@@ -12,7 +12,7 @@ import (
 	"d2lod-bot/internal/questboard"
 )
 
-// The owner's go for the difficulty hop (bot.diffReadyV2, docs/diffready.md): a Return screen section that shows the
+// The owner's go for the difficulty hop (docs/diffready.md): a Return screen section that shows the
 // readiness line and, only when the hero is ready, one button "Ready for Nightmare: Go"; POST /api/difficulty/go on
 // the answer listener records the go. The bot never hops alone (user decision 2026-11-27).
 
