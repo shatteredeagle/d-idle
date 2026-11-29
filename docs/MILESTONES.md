@@ -14,7 +14,6 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | bot.arbiterControl | enabled | 2026-11-26 | 2026-12-09 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-09 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-09 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
-| bot.portalGuard | enabled | 2026-11-15 | 2026-12-09 | Drill R3 green |
 | combat.deliveryExpect | enabled | 2026-11-21 | 2026-12-09 | Mode 1 failure log reviewed; then scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
 | combat.missileDodge | enabled | 2026-10-30 | 2026-12-09 | Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail |
 | combat.standOK | enabled | 2026-11-01 | 2026-12-09 | Live drill with a standing Fallen |
@@ -43,11 +42,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-6 Combat loadout | 15 | 7 | 1 | 0 | 6 | 0 | 1 | 47% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-8 Fork and upstream sync | 9 | 4 | 0 | 0 | 5 | 0 | 0 | 44% | 2026-11-29 | 0 | - |
-| m-9 Dark ledger closeout | 31 | 14 | 0 | 0 | 14 | 0 | 3 | 45% | 2026-11-29 | 3 | TASK-1110 led1, TASK-1167 cuberetire, TASK-1281 gradwave |
+| m-9 Dark ledger closeout | 32 | 14 | 0 | 0 | 14 | 0 | 4 | 44% | 2026-11-29 | 3 | TASK-1110 led1, TASK-1167 cuberetire, TASK-1281 gradwave |
 | m-10 Backlog and merge tooling | 17 | 10 | 0 | 0 | 7 | 0 | 0 | 59% | 2026-11-29 | 1 | - |
 | m-11 Legit hero generator and test heroes | 16 | 10 | 0 | 0 | 5 | 0 | 1 | 62% | 2026-11-29 | 3 | TASK-1151 d2tools |
 | m-12 Sandboxes and autodeploy | 25 | 21 | 0 | 0 | 2 | 0 | 2 | 84% | 2026-11-29 | 3 | TASK-998 flipwave2, TASK-1164 adfix |
-| m-13 Dark ledger | 25 | 1 | 0 | 0 | 0 | 19 | 0 | 4% | 2026-11-29 | 24 | - |
+| m-13 Dark ledger | 25 | 2 | 0 | 0 | 0 | 18 | 0 | 8% | 2026-11-29 | 23 | - |
 | m-17 Combat (legacy) | 84 | 56 | 1 | 0 | 10 | 0 | 16 | 67% | 2026-11-29 | 44 | TASK-1249 fightrowdiag, TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions |
 | m-14 Proving Ground and lab | 109 | 91 | 0 | 0 | 5 | 0 | 11 | 83% | 2026-11-28 | 22 | TASK-738 pgtaps, TASK-744 pgpage, TASK-337 campaign1 |
 | m-15 Town and economy | 56 | 38 | 0 | 0 | 9 | 0 | 5 | 68% | 2026-11-28 | 17 | TASK-972 townflip, TASK-757 town5, TASK-763 town10 |

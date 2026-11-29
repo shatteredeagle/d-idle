@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- gradwave-bot: card owns the mirror cards it moves to Done <!--sg:agent/gradwave-bot-->
 - gradwave: card owns the mirror cards it moves to Done <!--sg:agent/gradwave-->
 - darkstatus: Dark status for dark-launch ledger mirror cards (TASK-1286) <!--sg:agent/darkstatus-->
 - backlogstates2: Queued and Verify statuses, dependencies, Definition of Done defaults rebuilt on the milestone code (TASK-1278..1280) <!--sg:agent/backlogstates2-->
