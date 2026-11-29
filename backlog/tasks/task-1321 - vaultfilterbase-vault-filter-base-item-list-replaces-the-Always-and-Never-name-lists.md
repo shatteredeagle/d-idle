@@ -1,10 +1,13 @@
 ---
 id: TASK-1321
-title: 'vaultfilterbase: vault filter base item list replaces the Always and Never name lists'
-status: Proposed
+title: >-
+  vaultfilterbase: vault filter base item list replaces the Always and Never
+  name lists
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T20:22:00Z'
+updated_date: '2026-11-29T21:49:00Z'
 labels:
   - watch
   - feature

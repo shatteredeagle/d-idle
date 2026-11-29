@@ -940,7 +940,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [I4.md](upstream/prs/I4.md): I4: the crafted roll (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I4` (on `prep/I3`) in the private fork,...)
 - [I5.md](upstream/prs/I5.md): I5: the Cube's forced `pre=` / `suf=` rows (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I5` (on `prep/I4`) in the private fork,...)
 - [I6.md](upstream/prs/I6.md): I6: class affix filter: DROPPED (no PR) (status: dropped 2026-11-29 (card upstreamprs, TASK-1316). No branch, nothing pushed or posted. Tags: V verified...)
-- [TEMPLATE.md](upstream/prs/TEMPLATE.md): PR text template for our upstream PRs (user direction 2026-11-29) (status: current (card upstreamprs). Every PR text in this folder starts with the top section below, then keeps its...)
+- [TEMPLATE.md](upstream/prs/TEMPLATE.md): PR text template for our upstream PRs (user direction 2026-11-29) (status: current (card upstreamprs). FEATURE PRs only (F14, F1, the ladder-content flag; one PR each) start with...)
 
 `upstream/`
 
