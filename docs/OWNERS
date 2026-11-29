@@ -154,16 +154,12 @@ cmd/d2bot/invverbs.go  credit-runner  uib9
 cmd/d2bot/invverbs_test.go  credit-runner  uib9
 cmd/d2bot/journeywire.go  credit-runner  campaign1
 cmd/d2bot/ladder.go  credit-runner  loadoutwire
-cmd/d2bot/ladder.go  credit-runner  wordsreveal
 cmd/d2bot/ladder.go  live-agent  pgtaps
 cmd/d2bot/live.go  credit-runner  campaign1
 cmd/d2bot/live.go  credit-runner  loadoutwire
 cmd/d2bot/live.go  live-agent  agencyp1b
 cmd/d2bot/loadoutwire.go  credit-runner  loadoutwire
-cmd/d2bot/loadoutwire.go  credit-runner  wordsreveal
 cmd/d2bot/loadoutwire_test.go  credit-runner  loadoutwire
-cmd/d2bot/loadoutwordswire.go  credit-runner  wordsreveal
-cmd/d2bot/loadoutwordswire_test.go  credit-runner  wordsreveal
 cmd/d2bot/necroplay_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/opscmd.go  credit-runner  legitusage
 cmd/d2bot/opscmd_test.go  credit-runner  legitusage
@@ -215,7 +211,6 @@ data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 data/stepgrounds/steps.json  credit-runner  gridfix
 data/stepgrounds/steps.json  credit-runner  layoutgrad
-data/unlocks/ladder.json  credit-runner  wordsreveal
 deploy/d2d-container/compose.friends.yml  credit-runner  ghcrpublish
 deploy/d2d-container/compose.tester.yml  credit-runner  ghcrpublish
 deploy/d2d-container/context.sh  credit-runner  ghcrpublish
@@ -282,7 +277,6 @@ docs/knobs.md  credit-runner  mgmtgrad
 docs/knobs.md  live-agent  arbmig
 docs/legit.md  credit-runner  legitbit
 docs/live1.md  live-agent  live1
-docs/loadout-words.md  credit-runner  wordsreveal
 docs/loadout.md  credit-runner  loadoutwire
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/ops/docker-volumes.md  credit-runner  fix4
@@ -535,7 +529,6 @@ internal/legit/  live-agent  legitcore
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/loadout/  credit-runner  loadoutexec
 internal/loadout/  credit-runner  loadoutmodel
-internal/loadoutwords/  credit-runner  wordsreveal
 internal/logx/sink.go  credit-runner  fix4
 internal/logx/sink_test.go  credit-runner  fix4
 internal/nav/  credit-runner  gridfix
@@ -612,7 +605,6 @@ internal/town/sellplan_test.go  live-agent  townflip
 internal/town/shop.go  live-agent  townflip
 internal/town/town.go  live-agent  townflip
 internal/town/trip.go  live-agent  inputl3
-internal/unlock/ladder.go  credit-runner  wordsreveal
 internal/vaultkeep/  credit-runner  fix14
 internal/vaultkeep/carry.go  credit-runner  twinsafe
 internal/vaultkeep/equip.go  credit-runner  twinsafe
@@ -629,13 +621,10 @@ internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
 internal/watch/layout_test.go  credit-runner  uis1
 internal/watch/loadoutapi.go  credit-runner  loadoutwire
-internal/watch/loadoutapi.go  credit-runner  wordsreveal
 internal/watch/loadoutapi_test.go  credit-runner  loadoutwire
 internal/watch/loadoutui.go  credit-runner  loadouteditor
 internal/watch/loadoutui.go  credit-runner  wordsui
 internal/watch/loadoutui_test.go  credit-runner  loadouteditor
-internal/watch/loadoutwordsapi.go  credit-runner  wordsreveal
-internal/watch/loadoutwordsapi_test.go  credit-runner  wordsreveal
 internal/watch/logtab.go  credit-runner  uis6
 internal/watch/logtab_test.go  credit-runner  uis6
 internal/watch/onboardingtour_test.go  credit-runner  onboardtour
@@ -651,7 +640,6 @@ internal/watch/testdata/areamap/  credit-runner  uis6
 internal/watch/testdata/logpanel/  credit-runner  uis6
 internal/watch/testdata/nav_test.cjs  credit-runner  loadouteditor
 internal/watch/testdata/onboarding_tour_test.cjs  credit-runner  onboardtour
-internal/watch/unlock.go  credit-runner  wordsreveal
 internal/watch/unlockrisk_test.go  live-agent  epic-class-necromancer
 internal/watch/web/components.css  credit-runner  uis6
 internal/watch/web/layout.js  credit-runner  uis1

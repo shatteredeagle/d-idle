@@ -1,10 +1,13 @@
 ---
 id: TASK-1237
-title: 'wordsreveal: loadout words revealed per hero by play, bought once per account with stash gold'
-status: Proposed
+title: >-
+  wordsreveal: loadout words revealed per hero by play, bought once per account
+  with stash gold
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T13:14:00Z'
+updated_date: '2026-11-29T14:08:00Z'
 labels:
   - bot
   - feature
