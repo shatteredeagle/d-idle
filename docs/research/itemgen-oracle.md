@@ -1,6 +1,6 @@
 # Item generator oracle: game.exe's own item rolls in the emulator
 
-> status: current (2026-11-28, cards itemoracle-probe TASK-1182, upgrade-remake-trace TASK-1183, itemgen-cubemods TASK-1184, itemgen-rare TASK-1185). Gap list and proof standard: `docs/research/d2d-item-generator-gaps-2026-11-28.md` (sections 2 to 4).
+> status: current (2026-11-28, cards itemoracle-probe TASK-1182, upgrade-remake-trace TASK-1183, itemgen-cubemods TASK-1184, itemgen-rare TASK-1185; G0b, G1, G5b in section 5). Gap list and proof standard: `docs/research/d2d-item-generator-gaps-2026-11-28.md` (sections 2 to 4).
 
 Tags: **V** checked here (says how), **S** secondary, **U** unverified. No game, no Wine: everything below ran in the emulator image on the worker host (`docs/emu-image.md`) at nice 19.
 
@@ -54,14 +54,28 @@ Traced on fork branch `itemgen-trace`, commit `6c09f378f` (on the private remote
 
 ## 3. Cube output mods (G4)
 
-Fork branch `itemgen-cubemods`, commit `03f0839c4` (on the private remote): `cube_make` applies the five output mods with the item as target (sockets open, ac% lifts an armor's defence first) and rolls a copied input's mods on a stream seeded from its fingerprint (`Item::uid`), which section 2 confirms for the copy. `test_cube` checks a socket output in range, spread over inputs and the same for the same input, and the safety ac% lift (V: built and run on the worker host). Open: for a NEW item (usetype / code outputs) the fork rolls the mods on the item's own seed after making; whether game.exe uses the unit seed there instead is U (G5b or G0b settles it with the oracle). The equality check against the oracle on the 7 socket rows waits for the twin (G0b).
+Fork branch `itemgen-cubemods`, commit `03f0839c4` (on the private remote): `cube_make` applies the five output mods with the item as target (sockets open, ac% lifts an armor's defence first) and rolls a copied input's mods on a stream seeded from its fingerprint (`Item::uid`), which section 2 confirms for the copy. `test_cube` checks a socket output in range, spread over inputs and the same for the same input, and the safety ac% lift (V: built and run on the worker host). Settled 2026-11-28 (V read of FUN_00565ab0 at 0x566204 and FUN_0065e9e0): the chance roll `rand(100)` draws on the item's **unit** seed, the mod values on its **own** seed. A new item's streams carry on from its making; a copy's unit seed restarts from the fingerprint while its own seed is a fresh one off the game seed (FUN_00555230). So G4's "roll on the fingerprint" was half right; section 5 (G5b, branch `itemgen-upgrade`) corrects it. The equality check on the 7 socket rows still needs a cube oracle (FUN_00565ab0 in the emulator); the item twin of section 5 does not cover the cube.
 
 ## 4. What remains
 
 | Card | State |
 |---|---|
-| G0a itemoracle-probe | done (this page, section 1) |
+| G0a itemoracle-probe | done (section 1) |
 | G5 upgrade-remake-trace | done (section 2) |
-| G4 itemgen-cubemods | fork change and unit test done; oracle equality waits for G0b |
-| G1 itemgen-rare | not started: the port needs FUN_005c21a0 / FUN_005c1bf0 / FUN_005c1e80 traced; the oracle above is ready for it, and G0b's twin (the fork's drop-dump `items` mode extended to qualities 6 and 8) is the equality test |
-| G5b upgrade-remake | can start now from section 2 |
+| G0b itemoracle-twin | done (section 5): `drop-dump igo` + `drops.py igo` on fork branch `itemgen-rare` |
+| G1 itemgen-rare | done (section 5): bit-exact on every cell run |
+| G5b upgrade-remake | done (section 5), fork branch `itemgen-upgrade` |
+| G4 itemgen-cubemods | fork change done, seed split corrected in G5b; socket-row equality needs a cube oracle (open) |
+| G2 crafted-roll | next: FUN_005c21d0 on top of G1's pick; the twin already prints quality 8 (today it mismatches: the fork makes crafted as rare) |
+| G3 drop-request | open: forced affixes (args +0x68 / +0x74, read by FUN_005c1560 as the forced row) and the creation flags |
+
+## 5. Twin, rare port, base upgrade (G0b, G1, G5b; 2026-11-28)
+
+All fork commits below are on the private remote (V `git branch -r --contains`). Nothing of the game's code is in this repo; the fork's `docs/research/re/drops.md` section "Rare" and `cube.md` hold the trace.
+
+- **G0b twin** (branch `itemgen-rare`, first in commit `06d932afd`): `drop-dump igo` prints made items in section 1's line format (affix ids as game.exe keeps them: a suffix's id is the fork's row, a prefix's the row plus the suffix rows minus 1, V by the oracle); `drops.py igo CODES QUALITY ILVL FIRST-LAST` runs game.exe's FUN_00557ab0 with its quality step in the emulator and diffs the two line for line. `drops.py items` now also runs the quality step for unique, set and rare asks (it used to redo the pick by hand and never compared the fallbacks): 9994 / 9995, the known elixir.
+- **G1 rare port** (commits `06d932afd`, `a3cdd908f`, `e574f1b1a`, doc `63f7e76a9`): the expansion rare routine (R1..R9 of the gap doc; the classic FUN_005c1e80 is not used for expansion items): type-filtered rare names; count {3,4,4,5,5,5,6,6} by a step's low 3 bits, jewels 3 + rand(2); a coin per pick (odd suffix), a failed pick closes its side and does not count; the shared affix filter (rare-capable, class, sockets, groups); mods after all picks, prefix 1, suffix 1, ...; staff mods; the finishing tail; a failed rare goes magic, superior, normal from the saved own seed. Found on the way and fixed: a failed **set** goes magic, not rare (FUN_00557450 V read), and both reseed the own seed first; the class affix (FUN_005c1940) skips the spawnable test, needs rare-capable rows on rares and respects the item's affix groups; the unique / set durability bonus asks FUN_00629930.
+- **Equality (V, emulator vs fork on the worker host, nice 19)**: every line equal. Rare: rin, jew, aar, ob1, sst, am1, dr1 at ilvl 30 and 85, 10 000 seeds each (140 000 items). Magic: amu, ob1, dr1 at 30 / 85, 5 000 each. Unique and set asks with their fallbacks: rin, aar, cap at ilvl 1 / 30 (3 000 each) and 8cb, hax, aar at 5 (1 500 each). Bit-exact equality is stronger than the chi-square plan of the gap doc section 3.1, so no statistical test was needed for these cells. Command: `drops.py igo <codes> <quality> <ilvl> 1-10000` in the fork's `tools/emu` with the emulator image's MPQs.
+- **G5b base upgrade** (branch `itemgen-upgrade` on top of `itemgen-cubemods`, commits `66e35dbea`, `583ce9909`): `useitem,mod,exc/eli` now changes the code to the tier's base (it did not before); a copied input takes two game-seed draws per unit (the item and each socketed item), its unit seed restarts from the fingerprint, and with `mod` armor durability then defence (weapons: stack, durability) are redrawn from the new base; the ethereal flag stays without its bonus. Checked against game.exe's FUN_00557ab0 (quality step off) in the emulator on 7 exceptional / elite bases, 200 fingerprints each: defence and durability 1 400 / 1 400 equal (V). `test_cube` passes (an upgrade test added). Not kept on the fork's item: block, speed, a weapon's base damage.
+
+Not verified live (no game instance used). Crafted (quality 8) remains the G2 gap.
