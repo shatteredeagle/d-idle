@@ -18,7 +18,7 @@ branch: agent/vaultcubedrawer
 lane: next
 ship: on
 evidence: "log line 'vault cube: put' / 'vault cube: take' on the canary; uishots vault-cube-open-1200 and -390"
-result: "Built, NOT verified live (offline: stub DOM, fakes, headless shots). Tests: go test -p 1 -short ./internal/vaultcube ./internal/watch ./tools/uishots ./cmd/d2bot (slots put/move/take/stale/overlap/outside/full/footprint/restart on sorceress, necromancer, paladin, barbarian heroes; API put/take; TestVaultCubeUIJS: vault.js + vault-cube.js at 1200 and 390, top bar, in-flow cube, preview, drag in and out with POST bodies, 0.6 s tab hold, edge scroll, Combine cannot_yet, book hook). Shots docs/ui/vault-cube/ (headless Chrome, uishots tabs-cube and tabs-cube-open). Deviations: a record in the cube keeps its vault cell (drawn dimmed in the cube; freeing it needs a cube pseudo-tab in internal/vault); the Old vault refuses a drop from the cube (contract: remove-only); the filter on/off button and Save-at-top belong to the filter agent (mount data-ctl=filter); touch drag from list rows not added. Build-specific: none."
+result: "Built, NOT verified live (offline: stub DOM, fakes, headless shots). Tests: go test -p 1 -short ./internal/vaultcube ./internal/watch ./tools/uishots ./cmd/d2bot (slots put/move/take/stale/overlap/outside/full/footprint/restart on sorceress, necromancer, paladin, barbarian heroes; API put/take; TestVaultCubeUIJS: vault.js + vault-cube.js at 1200 and 390, top bar, in-flow cube, preview, drag in and out with POST bodies, 0.6 s tab hold, edge scroll, Combine cannot_yet, book hook). Shots docs/ui/vault-cube/ (headless Chrome, uishots tabs-cube and tabs-cube-open). Deviations: a record in the cube keeps its vault cell (drawn dimmed in the cube; freeing it needs a cube pseudo-tab in internal/vault); the Old vault refuses a drop from the cube (contract: remove-only); the filter on/off button and Save-at-top belong to the filter agent (mount data-ctl=filter); touch drag from list rows not added. Rebased on vaultrecipes and vaultfilterbase: both Recipes buttons import /watch/vault-recipes.js on first press and call window.VaultRecipes.open (lazy, so the page asset budget only rose to 110,000 for the drawer itself). Build-specific: none."
 wireframe: https://claude.ai/artifact/GehbBuxV1yKrB1BeJT4ZDe
 owns:
   - "docs/ui/vault-cube/"
@@ -36,6 +36,8 @@ owns:
   - "internal/watch/web/vault.json"
   - "tools/uishots/"
   - "docs/vault.md"
+  - "internal/watch/assetbudget_test.go"
+  - "docs/ui-design-system.md"
 exclusive: []
 contracts: []
 ---
