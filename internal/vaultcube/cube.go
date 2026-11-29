@@ -159,8 +159,6 @@ type journal struct {
 	Owned   bool    `json:"owned,omitempty"` // sticky: the hero has held the Horadric Cube (design v1 8.5)
 	OwnedAt int64   `json:"ownedAt,omitempty"`
 	Orders  []Order `json:"orders"`
-	Slots   []Slot  `json:"slots,omitempty"` // the cube's contents (slots.go)
-	CVer    uint64  `json:"cver,omitempty"`
 }
 
 const keep = 64 // finished orders the journal keeps
@@ -534,7 +532,6 @@ func (d *Desk) settle(ctx context.Context, st *vault.Store, o Order) *Order {
 	if !d.record(st, &o) {
 		return &o
 	}
-	d.settleSlots(st, &o)
 	if d.OnDone != nil {
 		var taken []vault.Rec
 		for _, i := range o.Consumed {
@@ -580,7 +577,8 @@ func (d *Desk) consume(st *vault.Store, o *Order) bool {
 	return !d.crashed("consumed")
 }
 
-// record files each output through the player chain (claimers, main, plain tabs, any grid tab, then the shelf). An
+// record files each output into the first free cube cells (card vaultglue), past them through the player chain
+// (claimers, main, plain tabs, any grid tab, then the shelf). An
 // output whose tag is in the vault already (an earlier pass) is not recorded again, whatever became of it since.
 func (d *Desk) record(st *vault.Store, o *Order) bool {
 	have := map[string]vault.Rec{}
@@ -595,7 +593,7 @@ func (d *Desk) record(st *vault.Store, o *Order) bool {
 			o.Made, o.Where = append(o.Made, r.ID), append(o.Where, whereOf(r))
 			continue
 		}
-		rec, where, err := vaulttabs.AddPlayer(d.Placer, d.Size, st, it)
+		rec, where, err := d.addOutput(st, it)
 		if err != nil {
 			d.log("order %s: output %d could not be recorded yet (%v)", o.ID, n, err)
 			return false
@@ -672,9 +670,10 @@ func (d *Desk) viewLocked() View {
 		}
 		v.Order = &o
 	}
-	if j, err := d.journal(); err == nil && d.Store != nil {
+	if d.Store != nil {
 		if st := d.Store(); st != nil {
-			v.CVer, v.Slots = j.CVer, slotViews(st, j.Slots)
+			v.Slots = slotViews(st)
+			v.CVer = cubeVer(v.Slots)
 		}
 	}
 	return v
