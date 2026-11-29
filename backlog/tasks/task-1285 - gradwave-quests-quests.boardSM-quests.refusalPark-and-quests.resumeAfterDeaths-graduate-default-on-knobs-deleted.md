@@ -1,10 +1,13 @@
 ---
 id: TASK-1285
-title: 'gradwave-quests: quests.boardSM, quests.refusalPark and quests.resumeAfterDeaths graduate default-on, knobs deleted'
-status: Proposed
+title: >-
+  gradwave-quests: quests.boardSM, quests.refusalPark and
+  quests.resumeAfterDeaths graduate default-on, knobs deleted
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:07:00Z'
+updated_date: '2026-11-29T20:09:00Z'
 labels:
   - bot
   - feature
