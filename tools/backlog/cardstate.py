@@ -9,6 +9,7 @@ share one branch (docs/backlog-howto.md, "One branch, many cards"). For each car
   - every acceptance box ticked, or `partial: true` with a `partial_reason:` line. An unticked box that only asks for a live
     check does not count when at least one box is ticked (the auto-done live-check rule; those boxes move to docs/live-checks.md).
 A branch with no card carrying its `branch:` is a problem too: auto-done cannot match it reliably.
+A UI card (label ui or web, or owns under internal/watch/web/) with no `wireframe:` URL and not `wireframe: n/a` is a WARN (never a failure).
 A card without a `milestone:` (and no `no_milestone:` reason) is always a WARN, never a failure (milestone_warnings).
 One line per problem. WARN only and exit 0 by default; CARDSTATE_STRICT=1 prints FAIL and exits 1.
 Definition of Done (backlog/config.yml `definition_of_done`, copied into each new card's DOD block): every unticked DoD item is
@@ -75,6 +76,20 @@ def milestone_warnings(repo, branch):
     return out
 
 
+UI_LABELS = {"ui", "web"}
+UI_PATH = "internal/watch/web/"
+
+
+def wireframe_warnings(path, fm):
+    """WARN when a UI card (label ui/web, or owns under internal/watch/web/) has no wireframe: URL and is not wireframe: n/a."""
+    lists = fm.get("_lists", {})
+    ui = bool(UI_LABELS & set(lists.get("labels", []))) or any(o.startswith(UI_PATH) for o in lists.get("owns", []))
+    if not ui or fm.get("wireframe", "").strip():
+        return []
+    tag = "%s %s" % (fm.get("id", path.name).upper(), fm.get("card") or fm.get("title", "").split(":", 1)[0])
+    return ["%s: UI card without wireframe: (add the mockup URL, or wireframe: n/a for copy-only or backend-only; docs/backlog-howto.md, Wireframes)" % tag]
+
+
 def dod_warnings(path, fm):
     """One line per unticked Definition of Done item of the card (warn-only)."""
     tag = "%s %s" % (fm.get("id", path.name).upper(), fm.get("card") or fm.get("title", "").split(":", 1)[0])
@@ -109,7 +124,8 @@ def main(argv=None):
     lines, n = run(a.repo, branch)
     for ln in lines:
         print(("FAIL" if strict else "WARN") + " cardstate: " + ln)
-    for ln in milestone_warnings(a.repo, branch) + dod(a.repo, branch):
+    wfw = [w for f, fm in cards_of(a.repo, branch) for w in wireframe_warnings(f, fm)]
+    for ln in milestone_warnings(a.repo, branch) + dod(a.repo, branch) + wfw:
         print("WARN cardstate: " + ln)
     if not lines:
         print("cardstate ok (%s, %d card(s))" % (branch, n))

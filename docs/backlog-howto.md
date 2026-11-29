@@ -131,9 +131,17 @@ A branch may carry several cards (loadout model + exec, words data + reveal + ui
 
 Card-state rule (`tools/backlog/cardstate.py`, run by `tools/ci/check.sh` and the merge preflight; WARN by default, `CARDSTATE_STRICT=1` makes it fail): for each card whose `branch:` is the current branch, `result:` is filled and every acceptance box is ticked, or the card carries `partial: true` with a `partial_reason:` line (it then stays open after merge, on purpose). An unticked box that only asks for a live check is allowed once another box is ticked (it moves to `docs/live-checks.md`). A branch with no card carrying its `branch:` is reported too. `check.py` fails a `branch:` that is not `agent/<name>` and a `partial: true` without `partial_reason:`. Tests: `python3 -I tools/backlog/test_cardstate.py`, `test_new_task.py`, `test_check.py`, `test_drift.py`, `python3 -I tools/ci/test_ownscheck.py`.
 
+## Wireframes (user decision 2026-11-29: wireframe-first for UI work)
+
+- When they pay: a card that changes a screen's layout or adds an interaction the user will judge by feel (new layouts, new panels, anything where "looks right" is the acceptance test). Show before and after where it makes sense.
+- When to skip: backend, API, data or copy-only edits. Write `wireframe: n/a` on such a card that would otherwise look like UI (owns under `internal/watch/web/`).
+- How: an agent builds the mockup with the Artifact tool (quickstart intent `other`, the dashboard CSS tokens, placeholder numbers labelled as placeholders), publishes it private and puts the URL on the card as `wireframe: https://...` (`new_task.py --wireframe URL`). The link is private: never paste it into docs or code (see the card).
+- The user approves the wireframe BEFORE the build agent starts. The build card then follows the wireframe, and the result line says where it deviates.
+- Checks: `check.py` accepts the key (https URL or `n/a`) and never fails on its absence; `cardstate.py` WARNs for a UI card (label `ui` or `web`, or owns under `internal/watch/web/`) with neither.
+
 ## Custom frontmatter fields (ours; the tool has no native field)
 
-`card`, `owns` (list), `exclusive` (list), `ship` (`on` or `dark`), `evidence` (with `ship: on`), `knob` (with `ship: dark`), `branch` (agent/<name>; shared by a branch group), `partial` and `partial_reason`, `agent`, `result` (say verified live or not), `live`, `merge_hash`, `overlap` (declared overlap paragraph), `skip_specs`, `source` (old openspec path).
+`card`, `owns` (list), `exclusive` (list), `ship` (`on` or `dark`), `evidence` (with `ship: on`), `knob` (with `ship: dark`), `branch` (agent/<name>; shared by a branch group), `partial` and `partial_reason`, `agent`, `result` (say verified live or not), `live`, `merge_hash`, `wireframe` (https URL of the mockup, or `n/a`), `overlap` (declared overlap paragraph), `skip_specs`, `source` (old openspec path).
 
 | tool | can read them |
 |---|---|

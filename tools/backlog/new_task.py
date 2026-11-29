@@ -103,13 +103,13 @@ def resolve_after(tasks_dir, refs):
 
 
 def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None, branch=None,
-                no_milestone=None, verify=None):
+                no_milestone=None, verify=None, wireframe=None):
     out = [f"card: {dq(card)}"]
     if no_milestone:
         out.append(f"no_milestone: {dq(no_milestone)}")
     if branch:
         out.append(f"branch: {branch}")
-    for k, v in (("lane", lane), ("due", due), ("epic", epic), ("ship", ship), ("evidence", evidence), ("verify", verify)):
+    for k, v in (("lane", lane), ("due", due), ("epic", epic), ("ship", ship), ("evidence", evidence), ("verify", verify), ("wireframe", wireframe)):
         if v:
             out.append(f"{k}: {yaml_value(v)}")
     for key, vals in (("owns", owns), ("exclusive", exclusive), ("contracts", contracts)):
@@ -182,6 +182,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     ap.add_argument("--dep", "--depends", "--after", action="append", default=[],
                     help="native dependencies: card keys or TASK-N that must be Done or Verify first (board.py lists the card as blocked until then)")
     ap.add_argument("--verify", choices=sorted(scheme.VERIFY), help="live: merged work goes to Verify (not Done) until someone checks it live")
+    ap.add_argument("--wireframe", help="https URL of the published Artifact mockup (UI cards; docs/backlog-howto.md, Wireframes) or n/a")
     ap.add_argument("--lane", default="next", choices=sorted(scheme.LANES), help="planning lane (default next)")
     ap.add_argument("--due", help="YYYY-MM-DD")
     ap.add_argument("--epic", help="parent epic card id")
@@ -199,6 +200,8 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         ap.error("component and kind go in --component and --kind, not -l")
     if a.lane in ("parked", "waiting-owner"):
         ap.error(f"lane {a.lane} needs a lane_note: create the card with lane next, then add the lane and lane_note lines by hand")
+    if a.wireframe and a.wireframe != "n/a" and not a.wireframe.startswith("https://"):
+        ap.error("--wireframe takes an https URL or n/a")
     if a.ship == "on" and not a.evidence:
         ap.error("--ship on needs --evidence (the log line, scenario or drill the canary judges it by)")
     if a.ship == "dark" and not a.knob:
@@ -236,7 +239,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         return 1
     path = created_path(r.stdout)
     path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob, branch,
-                                                                       a.no_milestone, a.verify))))
+                                                                       a.no_milestone, a.verify, a.wireframe))))
     bad = scheme.yaml_findings(scheme.front_matter(path) or "")
     if bad:
         sys.stderr.write(f"{path}: front matter is not valid YAML: {bad}\n")

@@ -43,6 +43,19 @@ class T(unittest.TestCase):
         self.assertEqual(rc, 0)  # DoD never fails, also under strict
         self.assertIn("WARN cardstate: TASK-1 c1: DoD #2 unticked: docs updated", out.getvalue())
 
+    def test_wireframe_warnings(self):
+        ui = card(1, extra="owns:\n  - internal/watch/web/\n")
+        lab = card(2, extra="labels:\n  - ui\n")
+        ok = card(3, extra="owns:\n  - internal/watch/web/\nwireframe: https://claude.ai/artifact/x\n")
+        na = card(4, extra="owns:\n  - internal/watch/web/\nwireframe: n/a\n")
+        back = card(5, extra="owns:\n  - internal/x/\n")
+        d = self.repo(ui, lab, ok, na, back)
+        w = [x for f, fm in cardstate.cards_of(d, "agent/x") for x in cardstate.wireframe_warnings(f, fm)]
+        self.assertEqual(len(w), 2)
+        self.assertIn("TASK-1", w[0])
+        self.assertIn("TASK-2", w[1])
+        self.assertEqual(cardstate.run(d, "agent/x")[0], [])  # never a failure
+
     def test_missing_result_and_open_box(self):
         lines, n = cardstate.run(self.repo(card(1, result="''", boxes=("[x] a", "[ ] write the doc"))), "agent/x")
         self.assertEqual(n, 1)
