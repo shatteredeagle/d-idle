@@ -49,6 +49,8 @@ type LedgerRecord struct {
 	FromSave  string   `json:"from_save,omitempty"`
 	SaveRun   string   `json:"save_run,omitempty"`
 	SavePort  string   `json:"save_portability,omitempty"`
+	SaveSHA   string   `json:"save_sha256,omitempty"`
+	SaveProv  string   `json:"save_provenance,omitempty"`
 	Setup     string   `json:"setup"`
 	SetupTags []string `json:"setup_tags,omitempty"`
 	BotCommit string   `json:"bot_commit"`
@@ -132,6 +134,7 @@ func NewLedgerRecord(r Result, c LedgerCtx) (LedgerRecord, error) {
 		rec.WritesN = &n
 	}
 	rec.FromSave, rec.SaveRun, rec.SavePort = r.FromSave, r.SaveRun, r.SavePort
+	rec.SaveSHA, rec.SaveProv = r.SaveSHA256, r.SaveProv
 	rec.Cut = strings.Contains(r.Reason, "cut before its virtual budget")
 	rec.Run = fmt.Sprintf("%s/%s", c.Job, r.Key())
 	return rec, rec.Validate()
@@ -158,6 +161,17 @@ func (l LedgerRecord) Validate() error {
 	}
 	if l.FromSave != "" {
 		switch {
+		case l.SaveProv != "":
+			// a corpus set: the setup tag must be the one its provenance class gives (a created save is never EARNED)
+			want, err := ProvenanceSetup(l.SaveProv)
+			switch {
+			case err != nil:
+				return fmt.Errorf("ledger line refused: from_save %s: %v", l.FromSave, err)
+			case l.Setup != want:
+				return fmt.Errorf("ledger line refused: from_save %s is %s but the line says %s", l.FromSave, l.SaveProv, l.Setup)
+			case l.SaveSHA == "" || l.SaveRun == "" || l.SavePort != PortCorpus:
+				return fmt.Errorf("ledger line refused: from_save %s needs save_sha256, save_run and portability %q", l.FromSave, PortCorpus)
+			}
 		case l.Setup != SetupEarned:
 			return fmt.Errorf("ledger line refused: from_save %s with setup %s (an earned-save run is EARNED)", l.FromSave, l.Setup)
 		case l.SaveRun == "":

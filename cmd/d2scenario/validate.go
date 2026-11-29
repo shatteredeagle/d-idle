@@ -46,7 +46,7 @@ func cmdValidate(args []string, w io.Writer) error {
 	if len(problems) > 0 {
 		return fmt.Errorf("%s", strings.Join(problems, "; "))
 	}
-	ms, err := scenario.LoadMilestones(*earned)
+	_, err = scenario.LoadMilestones(*earned)
 	if err != nil {
 		return err
 	}
@@ -54,11 +54,7 @@ func cmdValidate(args []string, w io.Writer) error {
 		if err := s.CheckProvenance(); err != nil {
 			return err
 		}
-		if s.Pre.FromSave != "" {
-			if _, ok := ms.Find(s.Pre.FromSave); !ok {
-				return fmt.Errorf("scenario %s: pre.from_save %q is not a milestone of %s", s.ID, s.Pre.FromSave, *earned)
-			}
-		}
+		// pre.from_save is a hero corpus key (herosave.go); the corpus is lab-local, so a missing key is the run's BLOCKED, not a CI error
 		if s.Faults != "" {
 			if _, err := faultSet(s.Faults); err != nil {
 				return fmt.Errorf("scenario %s: faults: %w", s.ID, err)

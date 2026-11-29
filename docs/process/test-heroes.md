@@ -41,7 +41,18 @@ Evidence rules (enforced by `herokit.py validate` and `evidence-check`, V unit t
 Which Proving Ground rows are truly zero-write today (V: `pre` blocks read with a script over `tools/provingground/scenarios/*.json`; all eleven declare only `pre.hero_profile: banked` on a fresh hero, which spends nothing at level 1, and assert `no_writes`):
 - zero-write: `amazon|assassin|barbarian|druid|necro.level-1-30`, `amazon|assassin|barbarian|druid|necro.earned-act2`, `necro.act1-earned`.
 - NOT zero-write: every other row. `pre.hero_profile: played` means `cmd stat`/`cmd skillpt`/`cmd select` after level verbs (created); `banked` with `level`, `gold`, `items`, `quests`, `waypoints`, `merc` or a field `start` is created; the five `soak.fault.*` rows set clvl 12, gold, potions and a field start (created, mechanics only).
-- Gaps: no Sorceress or Paladin earned row exists. The four level-1-30 rows of lab night c ended RED at clvl 10 to 16 in 700 virtual minutes (V docs/probes/lab-night-results-2026-11-28c.md), the earned-act2 rows have not run, no earned save has been exported yet and `pre.from_save` is not wired (S docs/process/proving-ground.md section 11). So lab-played is the right class for Act 2+ combat heroes, but it is not available today.
+- Gaps: no Sorceress or Paladin earned row exists. The four level-1-30 rows of lab night c ended RED at clvl 10 to 16 in 700 virtual minutes (V docs/probes/lab-night-results-2026-11-28c.md), the earned-act2 rows have not run, no earned save has been exported yet and `pre.from_save` is wired from a lab corpus (section 3a) but no set exists in it yet. So lab-played is the right class for Act 2+ combat heroes, but it is not available today.
+
+## 3a. `pre.from_save`: starting a Proving Ground run from a hero save set (card fromsave)
+
+V by unit tests (`internal/scenario/herosave_test.go`); the d2d load of a staged save is U (needs a lab run).
+
+- A scenario names a set by key: `"pre": {"hero_profile": "banked", "from_save": "pal-clvl-23"}`. It may declare no setup write and no field start (`validate`, unchanged).
+- The sets live OUTSIDE the repo, in the lab corpus `$PG_HERO_CORPUS/<key>/` (`set.json` plus the files it lists; a `.d2s` is never committed, `tools/ci/check.sh` and `TestNoSaveFilesInRepoTree` refuse one). `set.json` (`didle.pg-heroset/1`): `key`, `class`, `hero` (name in the save), `provenance` (`played-clone`, `lab-played`, `created`, `CHEATED`, `IMPOSSIBLE`), `source` (free text), `files` (`name` relative to the entry, `sha256`).
+- The runner (`exec-one`) checks every file against its hash, then COPIES the set into the slot's private data directory (`<slot>/pg-<inst>/.../d2d/data/<name>`); the original is only read, and a destination inside the corpus entry is refused. The d2d then loads that hero by name instead of creating one. A missing key, an unset `PG_HERO_CORPUS`, a changed file or a class that differs from the run's makes the run BLOCKED with a reason naming the key and the path.
+- `d2cheat runstart` equivalent: the run ledger starts after the copy, so `writes after start` counts only what the bot did.
+- Provenance tag: `played-clone` and `lab-played` give EARNED (not cheated, any evidence); `created`/`CHEATED` give CHEATED and `IMPOSSIBLE` gives IMPOSSIBLE (mechanics only, section 3). The result and the ledger line carry `from_save`, `save_provenance`, `save_sha256` (hash over the set's file hashes), `save_run` (`corpus:<key>@<sha12>`) and portability `corpus` (byte-identical to the recorded hash; never loaded on this d2d build before the run). The ledger refuses a line whose setup tag differs from the class its provenance gives.
+- To add a set: copy the backup files into `<corpus>/<key>/`, write `set.json` with `sha256sum` of each file, and add a row to `docs/probes/test-characters.md` if the hero is created. Never hand-edit a played save and keep the class `played-clone`.
 
 ## 4. Template format (`data/heroes/<kit>.json`, schema 1)
 

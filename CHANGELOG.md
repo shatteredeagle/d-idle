@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- fromsave: pre.from_save stages a hero save set from a lab corpus (TASK-1235) <!--sg:agent/fromsave-->
 - Merge branch 'main' into imgroll3-cont2 <!--sg:agent/imgroll3-cont2-->
 - Merge remote-tracking branch 'origin/main' into agent/sorcproof <!--sg:agent/sorcproof-->
 - loadoutwire, loadouteditor: docs/loadout.md, cards ticked with results (offline only) <!--sg:agent/loadoutapi-->

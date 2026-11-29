@@ -247,6 +247,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 7cff0a13d 11-29 07:49 `Merge agent/fromsave: fromsave: pre.from_save stages a hero save set from a lab corpus (TASK-1235)` (fromsave)
 - a23336c49 11-29 07:32 `Merge agent/imgroll3-cont2: Merge branch 'main' into imgroll3-cont2` (imgroll3-cont2)
 - 1cdcf031f 11-29 07:30 `Merge branch 'main' into imgroll3-cont2` (-)
 - 78e5bf9df 11-29 07:12 `Merge agent/sorcproof: Merge remote-tracking branch 'origin/main' into agent/sorcproof` (sorcproof)
@@ -256,5 +257,4 @@
 - 16ce3060e 11-29 05:25 `Merge branch 'main' into loadoutcore` (-)
 - 2af389f55 11-29 05:24 `Merge agent/paladinpromote: Merge branch 'main' into paladinpromote` (paladinpromote)
 - aac800343 11-29 05:22 `Merge branch 'main' into paladinpromote` (-)
-- 3ae6b678b 11-29 05:20 `Merge agent/paladinproof: Merge branch 'main' into paladinproof` (paladinproof)
 <!-- statusgen:end -->
