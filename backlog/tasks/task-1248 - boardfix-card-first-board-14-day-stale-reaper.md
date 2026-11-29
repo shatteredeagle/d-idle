@@ -1,10 +1,11 @@
 ---
 id: TASK-1248
 title: 'boardfix: card-first board, 14-day stale reaper'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:21:00Z'
+updated_date: '2026-11-29T17:36:00Z'
 labels:
   - ops
   - chore

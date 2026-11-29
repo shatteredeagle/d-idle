@@ -78,7 +78,6 @@
 | imgroll3 | in-progress | - | `docs/probes/image-rollout3-2026-11-29.md` | - |
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
-| boardfix | proposed | - | `tools/backlog/`<br>`backlog/config.yml`<br>`docs/backlog-howto.md`<br>`docs/probes/`<br>`backlog/tasks/`<br>`tools/ci/check.sh` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
