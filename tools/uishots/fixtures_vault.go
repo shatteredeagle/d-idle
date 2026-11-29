@@ -47,6 +47,7 @@ type vaultSet struct {
 	compare        bool   // the Equip preview that the Compare button reads
 	tabs           bool   // loot.vaultTabs on: starter tabs, the first `placed` records laid on them (fixtures_vaulttabs.go)
 	placed         int
+	cube           int // 0 no cube; 1 owned; n>1 owned with n-1 records of Main inside (fixtures_vaultcube.go)
 }
 
 var vaultModes = map[string]vaultSet{
@@ -199,6 +200,9 @@ func newVaultFor(mode string, dir string) *watch.VaultAPI {
 	}
 	if set.shrinkTo > 0 {
 		capacity = set.shrinkTo
+	}
+	if set.cube > 0 {
+		newCubeFor(mode, s, set.cube)
 	}
 	if set.keep != "" {
 		k := &fixtureKeeper{st: s, mode: set.keep}
