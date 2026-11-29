@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into backlogweb <!--sg:agent/backlogweb-->
 - Merge branch 'main' into boardfix2 <!--sg:agent/boardfix2-->
 - boardfix: card-first board, drift category E, reap_stale, In Progress triage <!--sg:agent/boardfix-->
 - backlogsync: set 31 merged cards Done, category B drift report <!--sg:agent/backlogsync-->
