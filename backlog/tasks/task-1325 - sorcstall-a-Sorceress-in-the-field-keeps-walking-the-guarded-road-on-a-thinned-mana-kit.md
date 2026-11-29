@@ -1,10 +1,13 @@
 ---
 id: TASK-1325
-title: 'sorcstall: a Sorceress in the field keeps walking the guarded road on a thinned mana kit'
-status: In Progress
+title: >-
+  sorcstall: a Sorceress in the field keeps walking the guarded road on a
+  thinned mana kit
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T22:18:00Z'
+updated_date: '2026-11-29T23:02:00Z'
 labels:
   - bot
   - bot-fix
