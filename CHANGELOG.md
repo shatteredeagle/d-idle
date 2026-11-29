@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- TASK-1322 levelplateau: Paladin catacombs_late row (clvl 15-24) and stale-field regression test <!--sg:agent/levelplateau-->
 - Merge branch 'main' into upstreamprs <!--sg:agent/upstreamprs-->
 - Merge branch 'main' into paladinlate <!--sg:agent/paladinlate-->
 - vaultrecipes: build the lock icon without an HTML sink (uilint) <!--sg:agent/vaultrecipes-->
