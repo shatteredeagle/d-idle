@@ -19,15 +19,12 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | combat.standOK | enabled | 2026-11-01 | 2026-12-09 | Live drill with a standing Fallen |
 | items.ladderRunewords | by_design | 2026-11-20 | 2026-12-09 | Owner go (ladder context) |
 | ladder.enabled | by_design | 2026-11-05 | 2026-12-09 | None: permanent mode switch |
-| quests.boardSM | enabled | 2026-11-20 | 2026-12-09 | Restart drill green with boardSM 1 (a park survives); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; cleanup card one release later |
 | resource.gearDecisions | by_design | 2026-11-10 | 2026-12-09 | Owner go only; stays 0 by design |
 | resource.pointsDecisions | by_design | 2026-11-19 | 2026-12-09 | Owner go only (product decision, not a defect); stays 0 by design |
 | town.identifyTome | by_design | 2026-11-15 | 2026-12-09 | None: permanent player option |
 | town.plan | enabled | 2026-11-20 | 2026-12-09 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
 | combat.deliveryUpkeep | enabled | 2026-11-27 | 2026-12-11 | Mode 1 shadow on a sandbox night shows no disagreement beyond the state learning lines; scenario combat.buffs-stay-up green for Sorceress and Barbarian at mode 2; then 24 h watch with automatic revert on a hard breach |
 | items.advisor | enabled | 2026-11-27 | 2026-12-11 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
-| quests.refusalPark | enabled | 2026-11-27 | 2026-12-11 | Fake-clock tests green (go test ./internal/questboard ./internal/bot), then a 2 h flip window on one sandbox whose quests.boardSM is 1: a repeated coded refusal shows reason refused_repeatedly with its code and text in /api/quests and the Return screen's Quests paused section, no game restart for a refusal-only stall; no hard breach (docs/process/dark-launch.md). |
-| quests.resumeAfterDeaths | enabled | 2026-11-27 | 2026-12-11 | Flip on one sandbox whose quests.boardSM is 1 with a 24 h watch: a death park shows reason paused_after_deaths with its clears text in /api/quests, lifts itself after afterMin quiet minutes at the policy life, and a second park on the same chunk stays until Try again; at least one resume seen in the window, no hard breach (docs/process/dark-launch.md). |
 | loot.rulesEngine | dark | 2026-11-14 | 2026-12-12 | stage 2: tidy stash/drop decisions replay differential then a 2 h flip window |
 | bot.diffReadyV2 | enabled | 2026-11-27 | 2026-12-18 | Live check docs/diffready.md passes on a throwaway Nightmare-eligible hero (Baal word reads Done after the kill, ready line shows in ops why); an owner-go verb exists; then one sandbox for a week with the owner granting the hop by hand |
 
@@ -41,11 +38,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-6 Combat loadout | 15 | 7 | 1 | 0 | 6 | 0 | 1 | 47% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-8 Fork and upstream sync | 9 | 4 | 0 | 0 | 5 | 0 | 0 | 44% | 2026-11-29 | 0 | - |
-| m-9 Dark ledger closeout | 33 | 14 | 0 | 0 | 15 | 0 | 4 | 42% | 2026-11-29 | 3 | TASK-1110 led1, TASK-1167 cuberetire, TASK-1283 gradwave-bot |
+| m-9 Dark ledger closeout | 34 | 14 | 0 | 0 | 15 | 0 | 5 | 41% | 2026-11-29 | 3 | TASK-1110 led1, TASK-1167 cuberetire, TASK-1283 gradwave-bot |
 | m-10 Backlog and merge tooling | 17 | 10 | 0 | 0 | 7 | 0 | 0 | 59% | 2026-11-29 | 1 | - |
 | m-11 Legit hero generator and test heroes | 16 | 10 | 0 | 0 | 5 | 0 | 1 | 62% | 2026-11-29 | 3 | TASK-1151 d2tools |
 | m-12 Sandboxes and autodeploy | 25 | 21 | 0 | 0 | 2 | 0 | 2 | 84% | 2026-11-29 | 3 | TASK-998 flipwave2, TASK-1164 adfix |
-| m-13 Dark ledger | 25 | 3 | 0 | 0 | 0 | 17 | 0 | 12% | 2026-11-29 | 22 | - |
+| m-13 Dark ledger | 25 | 6 | 0 | 0 | 0 | 14 | 0 | 24% | 2026-11-29 | 19 | - |
 | m-17 Combat (legacy) | 84 | 56 | 1 | 0 | 10 | 0 | 16 | 67% | 2026-11-29 | 44 | TASK-1249 fightrowdiag, TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions |
 | m-14 Proving Ground and lab | 109 | 91 | 0 | 0 | 5 | 0 | 11 | 83% | 2026-11-28 | 22 | TASK-738 pgtaps, TASK-744 pgpage, TASK-337 campaign1 |
 | m-15 Town and economy | 56 | 38 | 0 | 0 | 9 | 0 | 5 | 68% | 2026-11-28 | 17 | TASK-972 townflip, TASK-757 town5, TASK-763 town10 |
