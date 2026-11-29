@@ -3,7 +3,7 @@
 // HERO (the ladder rows "word.<id>", data/unlocks/ladder.json, opened in a per-hero unlock file); STASH GOLD teaches it
 // once for the ACCOUNT (this package's ledger); a hero may author with a word it has revealed and the account owns. The
 // account's first word is free at its reveal. Prices come from data/loadout/words.json (placeholders, U), never from
-// the page. The words change no play yet: the executor does not read them (internal/loadout, activePredicates).
+// the page. The Fighter reads the words of activePredicates (internal/loadout, card wordsexec).
 //
 //	queued -> paid -> done | failed        one order at a time, ledger loadout-words-<profile>.json fsynced at every step
 //

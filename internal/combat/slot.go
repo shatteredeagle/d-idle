@@ -22,6 +22,7 @@ type loadoutState struct {
 
 	mu      sync.Mutex
 	demoted map[string]time.Time // skill -> end of its back-off, published for the loadout page (DemotedSkills)
+	words   wordState            // the loadout words in play (words.go)
 }
 
 func (s *loadoutState) noteDemoted(skill string, until time.Time) {
@@ -74,7 +75,8 @@ func (p *Profile) SideLoops() bool {
 var loggedLoadoutErr sync.Map
 
 // rotationFor is the one place the Fighter asks for its rotation (upkeep groups, attack order, aura ladder). With no
-// loadout wired, or on an error, it is the profile's Rotation, unchanged.
+// loadout wired, or on an error, it is the profile's Rotation, unchanged. An own slot with words is in it only while
+// its words hold (words.go).
 func (f *Fighter) rotationFor(p *d2.Player, pr *Profile, known func(string) bool) delivery.Rotation {
 	if f.Loadout == nil || pr == noProfile {
 		f.ld.experimental.Store(false)
@@ -92,7 +94,7 @@ func (f *Fighter) rotationFor(p *d2.Player, pr *Profile, known func(string) bool
 	if prev, _ := f.ld.origin.Swap(origin).(loadout.Origin); prev != origin {
 		f.log().Info("combat loadout", "origin", string(origin), "profile", pr.ProfileID(), "slots", len(r.Slots))
 	}
-	return r
+	return f.narrowWords(p, r)
 }
 
 // NewLoadout builds the Fighter's LoadoutFunc from a file source (the per-hero store; nil file = follow the example),

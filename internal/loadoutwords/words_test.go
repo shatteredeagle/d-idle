@@ -120,8 +120,8 @@ func TestRevealPerHeroPurchasePerAccount(t *testing.T) {
 	if w["tough"].State != StateOwned || !w["tough"].Free || w["mana"].State != StateRevealed || len(w) != 2 {
 		t.Fatalf("Palli after two moments: %+v", w)
 	}
-	if w["mana"].How == "" || w["mana"].Meaning == "" || w["mana"].Price != 2500 || !w["mana"].OK || w["mana"].Active {
-		t.Errorf("a revealed word shows its meaning, how and price, and is not active: %+v", w["mana"])
+	if w["mana"].How == "" || w["mana"].Meaning == "" || w["mana"].Price != 2500 || !w["mana"].OK || !w["mana"].Active {
+		t.Errorf("a revealed word shows its meaning, how and price, and is active (card wordsexec): %+v", w["mana"])
 	}
 	r.hero = "Sorci"
 	if w := states(t, a); len(w) != 0 {
