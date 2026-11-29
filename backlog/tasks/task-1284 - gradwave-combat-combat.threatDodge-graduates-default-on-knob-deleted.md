@@ -1,10 +1,11 @@
 ---
 id: TASK-1284
 title: 'gradwave-combat: combat.threatDodge graduates default-on, knob deleted'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:59:00Z'
+updated_date: '2026-11-29T19:26:00Z'
 labels:
   - bot
   - feature
