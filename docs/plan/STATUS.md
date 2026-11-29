@@ -91,7 +91,6 @@
 | inputminion-b | proposed | - | `internal/d2dcombat/rig.go`<br>`cmd/d2bot/invverbs.go`<br>`internal/env/tuning_input.go`<br>`internal/combat/plannerclass_test.go`<br>`data/darklaunch/input.planner.json`<br>`data/darklaunch/input.hotkeyMap.json` | - |
 | itemgen-upgrade | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-upgrade` |
 | hotkeyfix | proposed | - | `internal/hotkeymap`<br>`internal/combat/classdata`<br>`internal/combat/classdata.go`<br>`cmd/d2bot/hotkeymapwire.go`<br>`cmd/d2bot/hotkeymapwire_test.go`<br>`cmd/d2bot/d2dwire.go`<br>`internal/env/tuning_input.go`<br>`internal/env/tuning.go`<br>`data/darklaunch/input.hotkeyMap.json`<br>`docs/knobs.md` | - |
-| itemgen-g6 | in-progress | - | `docs/probes/itemgen-live-check-2026-11-28.md`<br>`docs/probes/test-characters.md` | `d2d-control-socket`<br>`d2d-lab-binary` |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |

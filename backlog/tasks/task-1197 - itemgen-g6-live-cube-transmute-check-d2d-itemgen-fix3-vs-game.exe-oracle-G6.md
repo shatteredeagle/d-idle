@@ -3,11 +3,11 @@ id: TASK-1197
 title: >-
   itemgen-g6: live cube transmute check, d2d itemgen-fix3 vs game.exe oracle
   (G6)
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-29T03:03:00Z'
-updated_date: '2026-11-29T03:18:00Z'
+updated_date: '2026-11-29T03:35:00Z'
 labels:
   - d2d
   - probe
