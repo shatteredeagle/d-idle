@@ -107,6 +107,7 @@
 | loadouteditor | proposed | - | `internal/watch/loadoutui.go`<br>`internal/watch/loadoutui_test.go`<br>`internal/watch/web/loadout.js`<br>`internal/watch/web/loadout.css`<br>`internal/watch/web/nav.json`<br>`internal/watch/testdata/nav_test.cjs`<br>`tools/uishots/fixtures_loadout.go`<br>`tools/uishots/serve.go` | - |
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
+| fromsave | proposed | - | `internal/scenario/`<br>`cmd/d2scenario/`<br>`docs/process/test-heroes.md`<br>`docs/process/proving-ground.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -247,6 +248,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 7cff0a13d 11-29 07:49 `Merge agent/fromsave: fromsave: pre.from_save stages a hero save set from a lab corpus (TASK-1235)` (fromsave)
 - a23336c49 11-29 07:32 `Merge agent/imgroll3-cont2: Merge branch 'main' into imgroll3-cont2` (imgroll3-cont2)
 - 1cdcf031f 11-29 07:30 `Merge branch 'main' into imgroll3-cont2` (-)
 - 78e5bf9df 11-29 07:12 `Merge agent/sorcproof: Merge remote-tracking branch 'origin/main' into agent/sorcproof` (sorcproof)
@@ -256,5 +258,4 @@
 - 16ce3060e 11-29 05:25 `Merge branch 'main' into loadoutcore` (-)
 - 2af389f55 11-29 05:24 `Merge agent/paladinpromote: Merge branch 'main' into paladinpromote` (paladinpromote)
 - aac800343 11-29 05:22 `Merge branch 'main' into paladinpromote` (-)
-- 3ae6b678b 11-29 05:20 `Merge agent/paladinproof: Merge branch 'main' into paladinproof` (paladinproof)
 <!-- statusgen:end -->
