@@ -40,7 +40,7 @@ Refusals carry `code` and `reason` in words. Other codes: `off` (resource.points
 
 ## 5. Knobs (`docs/knobs.md`)
 
-`resource.pointsApi` (1: the read-only sheet and tile), `resource.pointsDecisions` (0: the player; 1: the bot, set to 1 by `withGearPolicy` for measured and drill runs) (the former `resource.skillCapPerLevel` is retired). Group `resource` because the knob groups are a closed set (like `gearDecisions`). Per hero: the autopilot switch.
+`resource.pointsApi` (1: the read-only sheet and tile), `resource.pointsDecisions` (0: the player; 1: the bot, set to 1 by `withGearPolicy` for measured and drill runs) (the former `resource.skillCapPerLevel` is retired). Group `resource` because the knob groups are a closed set (like `gearDecisions`). Per hero: the autopilot switch, and for a locked build the Auto-spend switch (docs/autoalloc.md; it replaced the knob `agency.autoAlloc`, retired 2026-11-29).
 
 ## 6. Tests and scenarios
 
