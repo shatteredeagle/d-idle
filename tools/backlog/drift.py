@@ -7,6 +7,8 @@ One line per finding, "<code> TASK-N <card> [<status>]: <what>":
   A  status Proposed/In Progress but every acceptance box is ticked (close it?)
   B  status Done but some acceptance box is unticked
   C  In Progress, owns: paths exist, no commit on --ref (or HEAD) touched them in the last --days days
+  E  In Progress with no activity for --days days (no commit on its agent branch, no commit on --ref whose subject names the card or
+     the task, and no open entry in the merge queue); `tools/backlog/reap_stale.py` moves these to Deferred
   D  a merge subject on --ref names the task (Merge agent/<card>, or task-N / TASK-N) but the task is not Done
 --summary prints the one-line CI form (tools/ci/check.sh; a warning only, the exit code is always 0).
 --json prints {"ref", "total", "counts": {code: n}, "ids": {code: [TASK-N, ...]}} for a timer or loop to read.
@@ -16,8 +18,11 @@ Standard library only. docs/backlog-howto.md, "Drift report".
 import argparse
 import json
 import re
+import os
 import subprocess
 import sys
+import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -48,11 +53,78 @@ def load(repo):
         card = fm.get("card") or fm.get("title", "").split(":", 1)[0].strip()
         total, ticked = boxes(text)
         out.append(dict(id=tid, card=card, branch=fm.get("branch", ""), status=fm.get("status", ""), total=total, ticked=ticked,
-                        owns=fm["_lists"].get("owns", [])))
+                        owns=fm["_lists"].get("owns", []), title=fm.get("title", ""), created=fm.get("created_date", ""), updated=fm.get("updated_date", ""), path=f))
     return out
 
 
-def report(repo, ref=None, days=14):
+def queue_path():
+    return Path(os.environ.get("D2_MERGEQ_QUEUE") or Path.home() / ".cache" / "d2-mergeq" / "queue.jsonl")
+
+
+def queue_entries(path=None):
+    """Last record per branch of the merge queue (read-only; {} when the file is absent). Open = status not merged/dropped."""
+    out = {}
+    try:
+        for ln in Path(path or queue_path()).read_text().splitlines():
+            try:
+                d = json.loads(ln)
+            except ValueError:
+                continue
+            if d.get("branch"):
+                out[d["branch"]] = d
+    except OSError:
+        pass
+    return out
+
+
+def branch_of(t):
+    return t["branch"] or ("agent/" + t["card"] if t["card"] else "")
+
+
+def last_activity(repo, ref, t):
+    """Epoch of the newest sign of life of a card: a commit on its agent branch (local or remote), a commit on `ref` whose subject names the
+    card or the task, else the card's created_date. 0 when nothing is known. Commits to shared owns paths do not count: other cards touch them."""
+    best = 0
+    br = branch_of(t)
+    refs = [r for r in (br, "origin/" + br) if br and git(repo, "rev-parse", "--verify", "-q", r).strip()]
+    for r in refs:
+        v = git(repo, "log", "-1", "--format=%ct", r).strip()
+        best = max(best, int(v) if v.isdigit() else 0)
+    esc = lambda x: x.replace(".", r"\.")  # card and branch names are [\w.-]
+    pats = [r"\btask-%s\b" % re.sub(r"\D", "", t["id"])]
+    if t["card"]:
+        pats.append("^%s[: ]" % esc(t["card"]))
+    if br:
+        pats.append(esc(br) + r"\b")
+    v = git(repo, "log", "-1", "--format=%ct", "-i", "-E", *["--grep=" + p for p in pats], ref).strip()
+    best = max(best, int(v) if v.isdigit() else 0)
+    if not best and t.get("created"):
+        try:
+            c = datetime.fromisoformat(t["created"].replace("Z", "+00:00"))
+            best = int((c if c.tzinfo else c.replace(tzinfo=timezone.utc)).timestamp())
+        except ValueError:
+            pass
+    return best
+
+
+def stale(repo, ref, tasks, days=14, now=None, queue=None):
+    """In Progress cards with no activity for `days` days and no open merge-queue entry: [(task, age_days, last_epoch)]."""
+    now = now or time.time()
+    queue = queue_entries() if queue is None else queue
+    out = []
+    for t in tasks:
+        if t["status"] != "In Progress":
+            continue
+        q = queue.get(branch_of(t))
+        if q and q.get("status") not in ("merged", "dropped"):
+            continue
+        last = last_activity(repo, ref, t)
+        if now - last > days * 86400:
+            out.append((t, int((now - last) // 86400), last))
+    return out
+
+
+def report(repo, ref=None, days=14, queue=None):
     repo = Path(repo)
     if ref is None or not git(repo, "rev-parse", "--verify", "-q", ref).strip():
         ref = "HEAD"
@@ -71,6 +143,8 @@ def report(repo, ref=None, days=14):
         if st == "In Progress" and t["owns"]:
             if not git(repo, "log", "-1", "--since=%d.days" % days, "--format=%h", ref, "--", *t["owns"]).strip():
                 add("C", t, "no commit touching its owns paths in the last %d days" % days)
+    for t, age, _ in stale(repo, ref, tasks, days, queue=queue):
+        add("E", t, "no activity for %d days (no branch commit, no commit naming it, not in the merge queue)" % age)
     by_card = {t["card"]: t for t in tasks if t["card"]}
     by_branch = {}
     for t in tasks:
@@ -92,7 +166,7 @@ def report(repo, ref=None, days=14):
 
 
 def as_json(lines, ref):
-    ids = {c: [ln.split()[1] for ln in lines if ln.startswith(c + " ")] for c in "ABCD"}
+    ids = {c: [ln.split()[1] for ln in lines if ln.startswith(c + " ")] for c in "ABCDE"}
     return {"ref": ref, "total": len(lines), "counts": {c: len(v) for c, v in ids.items()}, "ids": ids}
 
 
@@ -112,9 +186,9 @@ def main(argv):
         for ln in lines:
             print(ln)
         return 0
-    counts = {c: sum(1 for ln in lines if ln.startswith(c + " ")) for c in "ABCD"}
-    print("WARN drift: %d finding(s) (A all boxes ticked but open %d, B Done with open boxes %d, C In Progress idle %d, D merged but not Done %d); "
-          "full list: python3 -I tools/backlog/drift.py" % (len(lines), counts["A"], counts["B"], counts["C"], counts["D"]))
+    counts = {c: sum(1 for ln in lines if ln.startswith(c + " ")) for c in "ABCDE"}
+    print("WARN drift: %d finding(s) (A all boxes ticked but open %d, B Done with open boxes %d, C In Progress idle %d, D merged but not Done %d, E In Progress stale %d); "
+          "full list: python3 -I tools/backlog/drift.py" % (len(lines), counts["A"], counts["B"], counts["C"], counts["D"], counts["E"]))
     for ln in lines[:5]:
         print("WARN drift: " + ln)
     return 0

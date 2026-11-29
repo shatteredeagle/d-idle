@@ -42,7 +42,7 @@ class Drift(unittest.TestCase):
         subprocess.run(G + ["commit", "-q", "-m", msg], cwd=self.r, check=True, env=env)
 
     def rep(self):
-        return drift.report(self.r, "main", 14)
+        return drift.report(self.r, "main", 14, queue={})
 
     def test_a_all_ticked_but_open(self):
         self.put(1, "one", "In Progress", [1, 1])
@@ -105,9 +105,30 @@ class Drift(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         j = json.loads(r.stdout)
         self.assertEqual(j["total"], len(lines))
-        self.assertEqual(j["counts"], {"A": 1, "B": 0, "C": 0, "D": 2})
+        self.assertEqual(j["counts"], {"A": 1, "B": 0, "C": 0, "D": 2, "E": 0})
         self.assertEqual(j["ids"]["A"], ["TASK-2"])
         self.assertEqual(sorted(j["ids"]["D"]), ["TASK-1", "TASK-2"])
+
+    def test_e_stale_in_progress(self):
+        self.put(1, "idle", "In Progress", [0])
+        self.put(2, "named", "In Progress", [0])
+        self.put(3, "queued", "In Progress", [0])
+        self.put(4, "branchy", "In Progress", [0])
+        self.put(5, "waiting", "Proposed", [0])
+        self.commit("old", date="2020-01-01T00:00:00")
+        (self.r / "g").write_text("1")
+        self.commit("named: fresh work")
+        subprocess.run(G + ["checkout", "-q", "-b", "agent/branchy"], cwd=self.r, check=True)
+        (self.r / "f").write_text("1")
+        self.commit("wip")
+        subprocess.run(["git", "checkout", "-q", "main"], cwd=self.r, check=True)
+        q = {"agent/queued": {"branch": "agent/queued", "status": "queued"}}
+        e = [l.split()[1] for l in drift.report(self.r, "main", 14, queue=q) if l.startswith("E ")]
+        self.assertEqual(e, ["TASK-1"])
+        # a merged queue entry is not an open one
+        q = {"agent/queued": {"branch": "agent/queued", "status": "merged"}}
+        e = [l.split()[1] for l in drift.report(self.r, "main", 14, queue=q) if l.startswith("E ")]
+        self.assertEqual(e, ["TASK-1", "TASK-3"])
 
     def test_clean_and_exit_zero(self):
         self.put(1, "one", "Done", [1])
