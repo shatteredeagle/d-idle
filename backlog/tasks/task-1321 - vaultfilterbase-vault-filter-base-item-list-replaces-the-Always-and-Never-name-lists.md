@@ -41,7 +41,7 @@ owns:
   - "docs/contracts/vault-tabs.md"
   - "docs/lootrules.md"
 exclusive: []
-contracts:
+contracts: vault-tabs
   - "docs/contracts/vault-tabs.md"
 ---
 
