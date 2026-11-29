@@ -566,6 +566,12 @@ internal/town/shop.go  live-agent  townflip
 internal/town/town.go  live-agent  townflip
 internal/town/trip.go  live-agent  inputl3
 internal/vaultkeep/  credit-runner  fix14
+internal/vaultkeep/carry.go  credit-runner  twinsafe
+internal/vaultkeep/equip.go  credit-runner  twinsafe
+internal/vaultkeep/keep.go  credit-runner  twinsafe
+internal/vaultkeep/sell.go  credit-runner  twinsafe
+internal/vaultkeep/twins.go  credit-runner  twinsafe
+internal/vaultkeep/twins_test.go  credit-runner  twinsafe
 internal/vaultplace/  credit-runner  tabplace
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/difficultydesk.go  credit-runner  fix4

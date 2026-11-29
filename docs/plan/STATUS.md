@@ -95,6 +95,7 @@
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | layoutgrad | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go`<br>`internal/d2denv/`<br>`data/darklaunch/quests.layoutRead.json`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/knobs.md` | - |
 | retiredfiles | proposed | - | `internal/env/`<br>`docs/process/dark-launch.md`<br>`tools/darklaunch/` | - |
+| twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | tabplace | proposed | - | `internal/vaultplace/`<br>`data/vault/tabs.json` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -235,6 +236,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 59fc25048 11-29 00:07 `Merge agent/twinsafe: Merge branch 'main' into twinsafe` (twinsafe)
+- 4843a41a2 11-29 00:06 `Merge branch 'main' into twinsafe` (-)
 - ce07be177 11-29 00:01 `Merge agent/tabplace: Merge branch 'main' into tabplace` (tabplace)
 - 05867a1cf 11-28 23:59 `Merge branch 'main' into tabplace` (-)
 - 5ee21cc20 11-28 23:55 `Merge agent/retiredfiles: retiredfiles: owns dirs with slash` (retiredfiles)
@@ -243,6 +246,4 @@
 - eae827779 11-28 23:39 `Merge agent/imgroll2: Merge branch 'main' into imgroll2` (imgroll2)
 - 27bd5ccfe 11-28 23:38 `Merge branch 'main' into imgroll2` (-)
 - 87fed1e54 11-28 23:28 `Merge agent/layoutgrad3: layoutgrad: quests.layoutRead graduates default-on, knob deleted (rebuilt on current main)` (layoutgrad3)
-- d82bb935a 11-28 23:12 `Merge agent/gridgrad: gridgrad: clamp out-of-grid goal, graduate nav.fullGrid (always on, knob retired)` (gridgrad)
-- 8afcee1ef 11-28 22:30 `Merge agent/hotkeyfix2: hotkeyfix: basic Attack needs no hotkey slot, graduate input.hotkeyMap` (hotkeyfix2)
 <!-- statusgen:end -->
