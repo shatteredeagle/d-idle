@@ -38,7 +38,7 @@ The Cube and the item maker as game.exe 1.14d makes them, in five claims: a new 
 | items: crafted | `roll_item` quality 8 | `FUN_005c21d0` | `drops.py igo rin,amu,aar,sst 8 <20/40/60/90>` 0 / 48,000 before, 48,000 after; the 36 crafted rows x 4 levels 5,472 / 43,200 before, 43,200 after; `test_cube` |
 | items: forced rows | `ForcedAffixes` beside `record_flags`; the pick takes the row past its level window | `FUN_005c1560` | rows 6..10, 17..19: 0 / 16,000 before, 16,000 / 16,000 after; `test_cube` |
 
-Every cell, whole series (V, run on our copy; field-by-field counts in our notes): before (main + the oracle commit) 1,297 / 163,600 Cube and crafted lines equal; after the last commit see the index table (expected 333,600 / 333,600 with the regression cells). Regression cells (rares on seven bases x 2 levels, 140,000; magic on three x 2, 30,000) equal before and after.
+Every cell, whole series (V, run on our copy; field-by-field counts in our notes): before (main + the oracle commit) 171,297 / 333,600 lines equal (1,297 / 163,600 of the Cube and crafted lines); after the last commit 333,600 / 333,600. Regression cells (rares on seven bases x 2 levels, 140,000; magic on three x 2, 30,000) equal before and after.
 
 ## How to re-check
 
