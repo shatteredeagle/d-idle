@@ -13,6 +13,7 @@ Rules, for every card in backlog/tasks (archived cards live elsewhere):
   - each task has an `owns` frontmatter key
   - optional planning keys (all cards, keys may be absent): `lane` one of now next later blocked waiting-owner parked; `due` a real YYYY-MM-DD date;
     `epic` a non-empty card id; a parked or waiting-owner card (not Done) carries a `lane_note` reason line
+  - optional `wireframe:` key (https URL of the Artifact mockup, or `n/a`; docs/backlog-howto.md, Wireframes)
   - optional ship key (docs/process/fast-lane.md): `ship: on` needs an `evidence:` line naming the log line, scenario or
     drill a canary window can judge it by; `ship: dark` needs a `knob:` key (one name or a list) and a ledger row
     data/darklaunch/<knob>.json for each knob named
@@ -329,6 +330,9 @@ def check(tasks_dir, ledger_dir=None):
             findings.append(f"{f.name}: {card} has status {fm.get('status')!r}, allowed: {', '.join(statuses)}")
         if "verify" in fm and fm["verify"] not in VERIFY:
             findings.append(f"{f.name}: {card} has verify {fm['verify']!r}, allowed: live")
+        wf = fm.get("wireframe")  # optional; a UI card without one is only a cardstate WARN
+        if wf is not None and wf != "n/a" and not wf.startswith("https://"):
+            findings.append(f"{f.name}: {card} has wireframe {wf!r}, allowed: an https URL or n/a")
         findings += lane_findings(f.name, card, fm)
         findings += ship_findings(f.name, card, fm, rows)
         findings += branch_findings(f.name, card, fm)

@@ -37,6 +37,12 @@ class T(unittest.TestCase):
         self.assertIn('knob:\n  - "bot.x"', k)
         self.assertEqual(new_task.scheme.yaml_findings(k), [])
 
+    def test_render_wireframe(self):
+        self.assertIn("wireframe: https://claude.ai/artifact/x\n", new_task.render_keys("c", ["a/"], [], [], wireframe="https://claude.ai/artifact/x"))
+        self.assertNotIn("wireframe", new_task.render_keys("c", ["a/"], [], []))
+        with self.assertRaises(SystemExit):
+            new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--wireframe", "http://x"])
+
     def test_ship_flags_refused_without_their_partner(self):
         for extra in (["--ship", "on"], ["--ship", "dark"]):
             with self.assertRaises(SystemExit):

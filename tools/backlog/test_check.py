@@ -210,6 +210,13 @@ class T(unittest.TestCase):
             self.assertEqual(len(w), 1, w)
             self.assertIn("bot.b", w[0])
 
+    def test_wireframe_key(self):
+        ok = [task(1, "a"), task(2, "b", extra="wireframe: https://claude.ai/artifact/x\n"), task(3, "c", extra="wireframe: n/a\n")]
+        self.assertEqual(self.run_dir(ok), [])
+        f = self.run_dir([task(1, "a", extra="wireframe: http://x\n")])
+        self.assertEqual(len(f), 1)
+        self.assertIn("wireframe", f[0])
+
     def test_statuses_queued_verify_and_verify_key(self):
         ok = [task(1, "a", "Queued"), task(2, "b", "Verify", asg="", size=False, extra="verify: live\n"),
               task(3, "c", "Dark", asg="", size=False)]
