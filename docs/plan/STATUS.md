@@ -100,6 +100,7 @@
 | tabplace | proposed | - | `internal/vaultplace/`<br>`data/vault/tabs.json` | - |
 | filterscope | proposed | - | `internal/lootrules/`<br>`internal/watch/lootfilterapi.go`<br>`internal/watch/lootfilterapi_test.go`<br>`docs/lootrules.md` | - |
 | appetite | proposed | - | `internal/appetite/`<br>`internal/town/appetitecosts.go`<br>`internal/town/appetitecosts_test.go`<br>`internal/watch/appetite.go`<br>`internal/watch/appetite_test.go` | - |
+| forkcube | proposed | - | `internal/d2dctl/` | `fork-branch:forkcube`<br>`d2d-lab-binary` |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -239,6 +240,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 76b4df966 11-29 00:31 `Merge agent/forkcube: Merge branch 'main' into forkcube` (forkcube)
+- efbeef933 11-29 00:30 `Merge branch 'main' into forkcube` (-)
 - 2d00240f4 11-29 00:25 `Merge agent/tabstore: Merge branch 'main' into tabstore` (tabstore)
 - 0f83e586c 11-29 00:24 `Merge agent/filterscope: Merge branch 'main' into filterscope` (filterscope)
 - 41fd098c0 11-29 00:23 `Merge branch 'main' into tabstore` (-)
@@ -247,6 +250,4 @@
 - 808377366 11-29 00:09 `Merge remote-tracking branch 'origin/main' into agent/tabstore` (-)
 - 59fc25048 11-29 00:07 `Merge agent/twinsafe: Merge branch 'main' into twinsafe` (twinsafe)
 - 4843a41a2 11-29 00:06 `Merge branch 'main' into twinsafe` (-)
-- ce07be177 11-29 00:01 `Merge agent/tabplace: Merge branch 'main' into tabplace` (tabplace)
-- 05867a1cf 11-28 23:59 `Merge branch 'main' into tabplace` (-)
 <!-- statusgen:end -->
