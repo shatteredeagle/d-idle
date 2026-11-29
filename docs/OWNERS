@@ -199,7 +199,6 @@ docs/decisions.md  credit-runner  decisions
 docs/design/agency-p1b.md  live-agent  agencyp1b
 docs/design/arbiter-migration-p6.md  live-agent  arbmig
 docs/design/boardsm-flip.md  live-agent  bsmdef
-docs/design/combat-loadout-2026-11-28.md  credit-runner  loadoutspec
 docs/design/fable-review-2026-11-21/town-planner-b-model.md  live-agent  town5
 docs/design/fable-review-2026-11-21/town-profiles-sme.md  live-agent  town12
 docs/design/input-cast-verbs.md  live-agent  inputl3
