@@ -163,7 +163,7 @@ Reproduce: `labrun BUILDER --lane long --detach --pull provingground-out -- env 
 - A save is exported only by a GREEN, EARNED run with zero writes after the start on a clean tree (`scenario.NewManifest`); the manifest records the run id, bot commit, d2d hash, the parent save, file hashes and every load check. `SaveManifest.Portability(d2d hash)` answers same-build, verified, unverified or refused; the runner must not use an unverified or refused save (U: whether a save loads unchanged on a newer d2d is the first live check, design 6.3).
 - Ledger lines gain `from_save`, `save_run`, `save_portability`; an EARNED line with writes after the start, or a from_save line that is not EARNED, with no save run or with an unverified save, is refused.
 - Release rule (ADR 0027 item 8, from the release after this card): `d2scenario ledger release-check -in L.jsonl -commit C` exits 3 unless the release commit has a GREEN EARNED T4 act run with zero writes; CHEATED and IMPOSSIBLE runs never enter the release view, so they stay out of the release notes.
-- Not wired yet: `BuildSetup` lists `pre.from_save` as Unsupported, so a run of such a scenario is BLOCKED naming it (never faked) until the runner copies a verified save into the instance. No scenario uses `from_save` yet.
+- Wired by card fromsave: `pre.from_save` is a key of the lab hero corpus (`$PG_HERO_CORPUS`), staged as a copy with its provenance class; see docs/process/test-heroes.md section 3a. Milestone saves of the earned chain are used the same way by putting them in the corpus. U: a live run that loads a staged save.
 
 ## 14. The net after review 6 (card fix6, 2026-11-28)
 
