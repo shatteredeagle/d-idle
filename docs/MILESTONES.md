@@ -35,7 +35,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-6 Combat loadout | 17 | 7 | 1 | 0 | 8 | 0 | 1 | 41% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-8 Fork and upstream sync | 9 | 4 | 0 | 0 | 5 | 0 | 0 | 44% | 2026-11-29 | 0 | - |
-| m-9 Dark ledger closeout | 36 | 14 | 0 | 0 | 19 | 0 | 3 | 39% | 2026-11-29 | 4 | TASK-1110 led1, TASK-1167 cuberetire, TASK-1288 diffreadygrad |
+| m-9 Dark ledger closeout | 36 | 14 | 0 | 0 | 20 | 0 | 2 | 39% | 2026-11-29 | 4 | TASK-1110 led1, TASK-1167 cuberetire |
 | m-10 Backlog and merge tooling | 18 | 10 | 0 | 0 | 7 | 0 | 1 | 56% | 2026-11-29 | 1 | TASK-1317 wireframekey |
 | m-11 Legit hero generator and test heroes | 16 | 10 | 0 | 0 | 5 | 0 | 1 | 62% | 2026-11-29 | 3 | TASK-1151 d2tools |
 | m-12 Sandboxes and autodeploy | 25 | 21 | 0 | 0 | 2 | 0 | 2 | 84% | 2026-11-29 | 3 | TASK-998 flipwave2, TASK-1164 adfix |

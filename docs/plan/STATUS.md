@@ -77,7 +77,6 @@
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
 | dark-resource.pointsDecisions | deferred | - | `data/darklaunch/resource.pointsDecisions.json` | - |
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
-| diffreadygrad | proposed | - | `internal/bot/`<br>`internal/env/`<br>`internal/watch/`<br>`cmd/d2bot/`<br>`docs/diffready.md`<br>`docs/knobs.md`<br>`data/darklaunch/`<br>`data/heroes/`<br>`data/scenarios/`<br>`docs/probes/`<br>`backlog/tasks/task-1256 - dark-bot.diffReadyV2-ledger-mirror.md` | - |
 | skp-paladin-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-cold | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-paladin-dead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/`<br>`docs/probes/` | - |

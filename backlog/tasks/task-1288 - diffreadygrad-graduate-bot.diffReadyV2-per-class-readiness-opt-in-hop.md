@@ -1,10 +1,11 @@
 ---
 id: TASK-1288
 title: 'diffreadygrad: graduate bot.diffReadyV2 (per-class readiness, opt-in hop)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:40:00Z'
+updated_date: '2026-11-29T20:09:00Z'
 labels:
   - bot
   - feature
