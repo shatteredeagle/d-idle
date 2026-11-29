@@ -1,0 +1,41 @@
+---
+id: TASK-1185
+title: 'itemgen-rare: port game.exe''s rare roll into the fork (G1)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-29T01:18:00Z'
+labels:
+  - d2d
+  - feature
+  - d2d-items
+  - fidelity
+dependencies:
+  - TASK-1182
+priority: high
+ordinal: 562000
+card: "itemgen-rare"
+lane: next
+ship: on
+evidence: "bit-exact: igo oracle and the fork's rare twin print equal lines on 10000 seeds per cell (ring, jewel, body armor, class item, staff at ilvl 30 and 85)"
+owns:
+  - "docs/research/itemgen-oracle.md"
+exclusive:
+  - "fork-branch:itemgen-rare"
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+Gap doc section 2.0: every rare (drops, cube, imbue, gambling) uses a roll that is not game.exe's.
+Done when: the fork's rare roll matches the emulator oracle on the cells of gap doc 3.1.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 generate_item quality 6: count table, coin per pick, filtered rare names, class filter, inclusive weight draw, mods after all picks on the item, staff mods, finishing tail, rare to magic to superior to normal fallback (R1..R9)
+- [ ] #2 fork test mode prints the igo line format; bit-exact on 10000 seeds per cell for two item types per path, or chi-square/KS with Holm at 20000 items per cell
+- [ ] #3 committed and pushed on fork branch itemgen-rare the same day
+<!-- AC:END -->
