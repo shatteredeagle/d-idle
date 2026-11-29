@@ -42,7 +42,7 @@ def row():
         "trigger": {"goals": "reach:30", "knobs": {"quests.board": 1, "resource.pointsDecisions": 1}},
         "budget": {"virtual_min": 1800, "wall_min": 600},
         "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Sorceress profile the plan table selects (sorceress/cold, the shipped example). Not CHEATED if no_writes holds.",
-        "notes": "Card demo-sorc-scen (P3 of docs/design/combat-loadout-2026-11-28.md): the delivery types the Paladin cannot prove. One run per seed; each skill's assertion is its own verdict: a skill is proven when its assertion and no_writes pass in 2 of 3 seeds (docs/probes/sorceress-proof-2026-11-29.md). Budget 1800 virtual minutes (Teleport is learned at clvl 18; the Paladin row reached clvl 14 to 18 in 1200). Expected RED: Glacial Spike (plan clvl 24), Energy Shield (never learned by sorceress_normal30), Teleport (learned at 18; a hop that moved logs at debug only). Lightning and Chain Lightning are in the profile's avoid list; Blizzard (the ground tuple) is not in the cold profile. Budget U.",
+        "notes": "Card demo-sorc-scen (P3 of docs/design/combat-loadout-2026-11-28.md): the delivery types the Paladin cannot prove. One run per seed; each skill's assertion is its own verdict: a skill is proven when its assertion and no_writes pass in 2 of 3 seeds (docs/probes/sorceress-proof-2026-11-29.md). Budget 1800 virtual minutes (Teleport is learned at clvl 18; the Paladin row reached clvl 14 to 18 in 1200). Expected RED: Glacial Spike (plan clvl 24), Energy Shield (never learned by sorceress_normal30), Teleport before clvl 18. Lightning and Chain Lightning are in the profile's avoid list; Blizzard (the ground tuple) is not in the cold profile. Budget U.",
         "assert": [
             {"kind": "no_writes"},
             ll(r"class-aware start.*combatProfile=sorceress/cold.*levelerBuild=sorceress[-_]normal30", "the class default table and the profile it selects (the shipped example)"),
@@ -53,7 +53,7 @@ def row():
             kill("Ice Blast", "unit, tap: projectile"),
             kill("Glacial Spike", "unit, tap: projectile"),
             ll(r"^combat buff .*\bskill=Energy Shield\b", "skill Energy Shield (upkeep, self, state): the bot's own buff line"),
-            ll(r"^combat move .*\bskill=Teleport\b", "skill Teleport (move): the combat move line (a travel hop that moved logs at debug only)"),
+            ll(r"^(combat move .*\bskill=Teleport\b|nav teleport aimed=)", "skill Teleport (move): the combat move line, or the nav hop line (the first hop that moved in a level logs at info since card nav-tele-info)"),
         ],
     }
 

@@ -6,8 +6,9 @@ Same method as docs/probes/paladinproof/attrib.py: reads OUTDIR/<id>_Sorceress_<
 start) and the matching .bot.log, counts the bot's own info lines over the whole log, and prints one table. A skill
 is GREEN when its line is there and writes after start is 0 in at least 2 of the runs. Lines: `combat kill ...
 last_skill=X` (the skill cast most recently before a kill, not a hit credit), `combat buff skill=X`, and for Teleport
-`combat move skill=Teleport` only (a travel hop that moved is a debug line, so Teleport also gets the context counts
-`nav teleport pad`, `nav teleport did not move` and `nav teleport declined`, which are never a verdict).
+`combat move skill=Teleport` or the nav hop line `nav teleport` (a hop that moved: the first one in a level logs at info
+since card nav-tele-info); context counts `nav teleport pad`, `did not move` and `declined` are never a verdict.
+A run the runner did not judge (BLOCKED) never counts toward GREEN.
 """
 import glob
 import json
@@ -49,6 +50,8 @@ def scan(log):
                 k = ("buff", j["skill"])
             elif m == "combat move" and j.get("skill"):
                 k = ("move", j["skill"])
+            elif m == "nav teleport":
+                k = ("move", "Teleport")
             elif m == "nav teleport pad":
                 ctx["tele_pad"] += 1
             elif m == "nav teleport did not move":
@@ -88,7 +91,7 @@ def main(out, sid):
             n = r["counts"].get((kind, name), 0)
             fl = r["first"].get((kind, name))
             cells.append(f"{n}" + (f" (from clvl {fl})" if n else ""))
-            if n > 0 and r["writes"] == 0:
+            if n > 0 and r["writes"] == 0 and r["status"] != "BLOCKED":
                 green += 1
         verdict = "GREEN" if green >= 2 else "RED"
         print(f"| {name} | {tup} | " + " | ".join(cells) + f" | {verdict} ({green} of {len(runs)}) |")
