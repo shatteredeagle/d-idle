@@ -94,6 +94,22 @@ def dark_now(root):
                   key=lambda r: (r["review_by"] or "9999", r["name"]))
 
 
+def board_header(root=ROOT):
+    """Short milestone summary lines for the top of tools/backlog/board.py (active milestones only)."""
+    return [f"{m['id']} {m['name']}: {m['done']}/{m['total']} done ({m['percent']}%), {m['in_progress']} in progress, {m['todo']} to do"
+            for m in summary(root) if m["total"] and m["done"] < m["total"]]
+
+
+def in_progress_by_milestone(root=ROOT):
+    """{milestone title: ["TASK-N card", ...]} of the In Progress cards, for board.py's grouped In Progress column."""
+    names = load_milestones(Path(root) / "backlog" / "milestones")
+    out = {}
+    for c in sorted(cards(root), key=lambda c: task_num(c["id"])):
+        if c["status"] == "In Progress":
+            out.setdefault(names.get(c["milestone"], "no milestone"), []).append(f"{c['id']} {c['card']}")
+    return dict(sorted(out.items()))
+
+
 def one_line(s, n=None):
     s = re.sub(r"\s+", " ", str(s)).strip()
     return s if n is None or len(s) <= n else s[: n - 3] + "..."

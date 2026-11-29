@@ -56,6 +56,13 @@ class T(unittest.TestCase):
         self.assertNotIn("Gate 2 pass", out.getvalue())  # finished: hidden without --all
         self.assertIn("a \\| b", milestones.markdown(milestones.summary(d), milestones.dark_now(d)))
 
+    def test_board_helpers(self):
+        d = fixture(self)
+        self.assertEqual(milestones.in_progress_by_milestone(d), {"Vault tabs": ["TASK-2 tabui"]})
+        head = milestones.board_header(d)
+        self.assertTrue(any(h.startswith("m-5 Vault tabs: 1/4 done (25%)") for h in head), head)
+        self.assertFalse(any("Gate 2 pass" in h for h in head))
+
     def test_write_and_check(self):
         d = fixture(self)
         with contextlib.redirect_stdout(io.StringIO()):
