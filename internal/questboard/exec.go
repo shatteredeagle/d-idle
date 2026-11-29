@@ -59,7 +59,7 @@ type Stepper func(ctx context.Context, q Quest, c Chunk) StepResult
 // Options are the executor limits. Zero values take the defaults.
 type Options struct {
 	Enabled          bool   // the knob quests.board
-	SM               bool   // the knob quests.boardSM: runs and latches in the plan file drive the board (sm.go, exec_sm.go)
+	SM               bool   // runs and latches in the plan file drive the board (sm.go, exec_sm.go); the bot always sets it since quests.boardSM graduated (2026-11-29); off is the legacy arm, kept for this package's tests until the removal of docs/questboard.md "boardSM legacy removal"
 	MaxFailures      int    // consecutive failed slices before the chunk parks (default 3)
 	MaxDeaths        int    // deaths on one chunk before it parks (default 2)
 	MaxHandIn        int    // dialogue attempts per HandIn call before it parks (default 3)

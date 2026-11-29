@@ -53,7 +53,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     },
     "api": [
@@ -157,7 +156,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     },
     "api": [
@@ -257,7 +255,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     },
     "api": [
@@ -367,7 +364,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     }
    },
@@ -440,7 +436,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     },
     "api": [
@@ -530,7 +525,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     },
     "restart_at_s": 240
@@ -613,7 +607,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     }
    },
@@ -698,7 +691,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     },
     "restart_at_s": 420
@@ -785,7 +777,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     },
     "api": [
@@ -873,7 +864,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     }
    },
@@ -963,7 +953,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     }
    },
@@ -1045,7 +1034,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     }
    },
@@ -1123,7 +1111,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     }
    },
@@ -1211,7 +1198,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     }
    },
@@ -1297,7 +1283,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     }
    },
@@ -1384,7 +1369,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     },
     "api": [
@@ -1489,7 +1473,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     },
     "api": [
@@ -1580,7 +1563,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     }
    },
@@ -1659,7 +1641,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     },
     "restart_at_s": 300,
@@ -1748,7 +1729,6 @@
     "goals": "reach:30",
     "knobs": {
      "quests.board": 1,
-     "quests.boardSM": 1,
      "resource.pointsDecisions": 1
     },
     "api": [
