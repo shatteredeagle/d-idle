@@ -83,6 +83,7 @@
 | plannerclose | proposed | - | `cmd/d2bot/`<br>`internal/agency/`<br>`internal/combat/`<br>`internal/env/`<br>`internal/shadowlog/`<br>`data/darklaunch/agency.planner.json`<br>`docs/agency.md`<br>`docs/knobs.md`<br>`tools/provingground/scenarios/` | - |
 | userlook | proposed | - | `docs/probes/userlook-sweep-2026-11-28.md`<br>`data/darklaunch`<br>`docs/adr/0031-synthetic-proof-over-user-look.md`<br>`docs/decisions.md`<br>`docs/adr/README.md`<br>`docs/process/dark-launch.md` | - |
 | townplanwaive | proposed | - | `docs/adr/0028-one-supply-need-town-planner.md`<br>`data/darklaunch/town.plan.json` | - |
+| mgmtproof | proposed | - | `docs/probes/managementfast-synthetic-2026-11-28.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -223,6 +224,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- ba4b10608 11-28 19:21 `Merge agent/mgmtproof: Merge branch 'main' into mgmtproof` (mgmtproof)
+- bd4e5a100 11-28 19:20 `Merge branch 'main' into mgmtproof` (-)
 - 5c5e24a57 11-28 19:17 `Merge agent/townplanwaive: townplanwaive: waive the owner look for town.plan stages 3 to 5 (ADR 0028 amended, ADR 0031)` (townplanwaive)
 - 08cf5d9e2 11-28 19:10 `Merge agent/userlook: userlook: sweep, ADR 0031, rewrite open dark rows` (userlook)
 - 63d0a508e 11-28 18:58 `Merge agent/plannerclose: plannerclose: regenerate setup golden (agency.plan-matches-profile trigger changed)` (plannerclose)
@@ -231,6 +234,4 @@
 - af56bdb76 11-28 17:29 `Merge agent/adfix: didleboot: check-now reads the two-column boot.pid (pid starttime)` (adfix)
 - 1e4cb082d 11-28 17:25 `Merge agent/imgroll: Merge branch 'main' into imgroll` (imgroll)
 - 94ead2d52 11-28 17:24 `Merge branch 'main' into imgroll` (-)
-- 3cec527c3 11-28 17:11 `Merge agent/ledenable3: darklaunch: agency.autoAlloc, bot.diffReadyV2, combat.deliveryUpkeep, items.advisor enabled` (ledenable3)
-- 76a4b743d 11-28 16:14 `Merge agent/herorebuild: Merge branch 'main' into herorebuild` (herorebuild)
 <!-- statusgen:end -->
