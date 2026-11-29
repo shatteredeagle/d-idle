@@ -1,7 +1,7 @@
 ---
 id: TASK-1321
 title: 'vaultfilterbase: vault filter base item list replaces the Always and Never name lists'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-11-29T20:22:00Z'
@@ -44,6 +44,7 @@ exclusive: []
 result: "Vault filter v2 built offline, not verified live (no game). Base item list (slot, family, type, tier, base; Default/Keep/Skip per hero) replaces the Always and Never lists; v1 documents migrate with names dropped and a note; door ignores skipped bases (kept only when base row AND rarity box say keep); GET/PUT lootfilter v2 with typed refusals; panel in web/vault-filter.js. Tests: go test -p 1 -short ./internal/lootrules ./internal/loot ./internal/watch ./internal/scenario ./tools/uishots ./cmd/d2bot (node stub-DOM TestVaultFilterUIJS); tools/ci/check.sh ok. Build-specific data: class items per class come from the item type table's class column via loot.BaseCatalog; nothing is keyed to one class."
 contracts:
   - vault-tabs
+updated_date: '2026-11-29 21:49'
 ---
 
 ## Description

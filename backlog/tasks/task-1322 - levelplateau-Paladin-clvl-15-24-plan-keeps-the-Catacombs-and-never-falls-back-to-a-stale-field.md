@@ -1,10 +1,11 @@
 ---
 id: TASK-1322
 title: 'levelplateau: Paladin clvl 15-24 plan keeps the Catacombs to clvl 24'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T21:08:00Z'
+updated_date: '2026-11-29T21:49:00Z'
 labels:
   - bot
   - bot-fix
