@@ -24,6 +24,7 @@ owns:
   - "internal/watch/web/nav.json"
   - "internal/watch/testdata/nav_test.cjs"
   - "tools/uishots/fixtures_loadout.go"
+  - "tools/uishots/serve.go"
 exclusive: []
 contracts: []
 ---

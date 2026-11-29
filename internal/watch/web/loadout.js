@@ -29,7 +29,7 @@
   function answerBase() {
     if (base) return Promise.resolve(base);
     return fetch('/api/config', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) {
-      base = c.answerBase ? c.answerBase : location.protocol + '//' + location.hostname + ':' + c.answerPort;
+      base = c.answerBase ? c.answerBase : c.answerPort ? location.protocol + '//' + location.hostname + ':' + c.answerPort : location.origin;
       return base;
     });
   }
@@ -167,7 +167,8 @@
       tipped(name, view.editable ? T.lockedSkill : view.ceiling);
       li.appendChild(name);
     }
-    li.appendChild(el('span', 'lo-use', (r.label || '') + (r.lane && r.lane !== 'cast' ? ' · ' + laneLabel(r.lane) : '')));
+    var lane = r.lane && r.lane !== 'cast' ? laneLabel(r.lane) : '';
+    li.appendChild(el('span', 'lo-use', (r.label || '') + (lane && lane !== r.label ? ' · ' + lane : '')));
     var when = el('span', 'lo-when');
     if (r.sealed && r.sealed.length) {
       r.sealed.forEach(function (w) {
