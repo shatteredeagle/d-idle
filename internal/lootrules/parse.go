@@ -35,7 +35,7 @@ func (es Errors) Error() string {
 }
 
 var qualities = map[string]bool{"low": true, "normal": true, "superior": true, "magic": true, "set": true, "rare": true, "unique": true, "crafted": true}
-var scopes = map[string]bool{PlaceGround: true, PlacePack: true, PlaceStash: true, PlaceSell: true}
+var scopes = map[string]bool{PlaceGround: true, PlacePack: true, PlaceStash: true, PlaceSell: true, PlaceVault: true}
 var actions = map[string]bool{Ask: true, KeepMerc: true, Pickup: true, Keep: true, Stash: true, Sell: true, Drop: true, Identify: true, Ignore: true, Vault: true}
 var needKinds = map[string]bool{"potion": true, "scroll": true, "tome": true, "key": true, "gold": true, "gem": true, "runeword": true, "emptyslot": true, "charmroom": true, "poor": true}
 
@@ -99,6 +99,8 @@ func (rs *RuleSet) Validate() Errors {
 	for sc, a := range rs.Defaults {
 		if !scopes[sc] {
 			add("defaults."+sc, "unknown scope")
+		} else if sc == PlaceVault {
+			add("defaults."+sc, "the main-tab door records whatever no rule ignores; it has no default to set")
 		} else if a != Ignore && !legal(a, sc) {
 			add("defaults."+sc, "action %q is not valid in scope %s", a, sc)
 		}
@@ -137,8 +139,16 @@ func (rs *RuleSet) Validate() Errors {
 				add(p+".action", "%q is not valid in scope %s", r.Action, sc)
 			}
 		}
+		if has(r.effScope(), PlaceVault) {
+			checkVaultRule(r, p, add)
+		}
 		if r.When != nil {
 			validCond(*r.When, p+".when", groups, add)
+		}
+	}
+	if rs.Filter != nil {
+		for _, e := range rs.Filter.Check() {
+			add("filter."+e.Path, "%s", e.Msg)
 		}
 	}
 	return es
@@ -157,6 +167,8 @@ func legal(a, scope string) bool {
 		return a == Keep || a == Sell || a == Ignore
 	case PlaceSell:
 		return a == Keep || a == Sell || a == Stash || a == Ignore
+	case PlaceVault:
+		return a == Vault || a == Ignore
 	}
 	return false
 }

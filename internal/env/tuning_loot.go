@@ -47,6 +47,7 @@ type LootTuning struct {
 	VaultSellConfirm       int // gold from which the Sell sheet asks for a confirming press
 	VaultRevealGoldConfirm int // gold from which the page asks for a confirm step before a gold reveal
 	VaultRevealMethods     int // which payments the Vault page offers for a reveal, a bit mask: 1 Free (Cain, scrolls, tome charge), 2 Ether, 4 Gold; default 4 (hidden for now: user decision 2026-11-21)
+	VaultTabs              int // [dark-launch] 1: the vault store keeps tab positions and unit records (docs/vault.md, Tabs); 0 (default): the item-count vault
 	RulesEngine            int // loot rules engine stage: 0 off, 1 ground (default), 2 ground and tidy, 3 plus sell
 }
 
@@ -80,6 +81,7 @@ func lootKnobs() []Knob {
 		lootK("vaultSellInstant", "Vault Sell is instant", "0/1", "1 (default): Sell removes the records from the Vault at once and adds what the engine's own sell function pays for them to the STASH gold (the fork's debug creditgold and item price verbs, ledgered, once per order id, never in a measured run). A fork without those verbs keeps the old queue. 0: the old behaviour, the hero sells them at the vendor at the next town visit.", d.VaultSellInstant, 0, 1, false),
 		lootK("vaultSellConfirm", "Vault sale confirm from", "gold", "A sale worth this much gold or more asks for a second confirming press on the page (Sell N items for G gold? Stash after: S).", d.VaultSellConfirm, 0, 2500000, false),
 		lootK("vaultRevealGoldConfirm", "Gold reveal confirm from", "gold", "A gold reveal that costs this much or more (paid from the stash gold) asks for a second confirming press on the page.", d.VaultRevealGoldConfirm, 0, 99999, false),
+		lootK("vaultTabs", "Vault tabs (store)", "0/1", "[dark-launch] 1: the Ethereal Vault store works in tabs: records may carry a position (tab, cell, footprint) and move between tabs, identical drops are separate unit records (no dedupe) and the item-count capacity does not apply; a record without a position sits on the remove-only Old vault shelf (docs/vault.md, Tabs; design docs/design/vault-tabs-2026-11-28.md). 0 (default): the item-count vault as before; a log written with tabs on still reads (positions ignored). Never in a measured run (the vault is off there).", d.VaultTabs, 0, 1, false),
 		lootK("vaultRevealMethods", "Vault reveal payments offered", "mask", "Which ways to reveal an unidentified vault item the Vault page offers, a bit mask: 1 Free (Cain, scrolls, tome charge), 2 Ether, 4 Gold. Default 4: only Gold (hidden for now: user decision 2026-11-21). The other routes and the keeper still work; this only decides what the page draws and which payments the Reveal bar quotes.", d.VaultRevealMethods, 1, 7, false),
 		lootK("vaultAll", "Record everything non-gold", "0/1", "1: every ground item that is not gold, a gem or a stack and that no other rule takes is recorded too, plain and low items included. 0 (default): the Vault preset only.", d.VaultAll, 0, 1, false),
 		lootK("pickRadius", "Pickup radius", "subtiles", "Ground items within this distance are considered.", d.PickRadius, 5, 60, true),

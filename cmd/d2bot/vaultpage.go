@@ -24,6 +24,7 @@ type vaultHome struct {
 	hero     string
 	st       *vault.Store
 	autoTrim atomic.Value      // func() bool: loot.vaultAutoTrim
+	tabs     atomic.Value      // func() bool: loot.vaultTabs (card tabstore)
 	capf     atomic.Value      // func() int: the capacity the stores read at every insert (the ETHER wallet's owned tiers, etherwire.go)
 	keep     *vaultkeep.Keeper // the Keep queue (vaultkeep.go); nil until wireVaultKeep
 }
@@ -43,6 +44,14 @@ func (h *vaultHome) autoTrimOn() bool {
 	return f != nil && f()
 }
 
+// setTabs late-binds loot.vaultTabs for every store of this root (nil or unset: off, the item-count vault).
+func (h *vaultHome) setTabs(f func() bool) { h.tabs.Store(f) }
+
+func (h *vaultHome) tabsOn() bool {
+	f, _ := h.tabs.Load().(func() bool)
+	return f != nil && f()
+}
+
 // setCapacity late-binds the capacity of every store of this root, those already open included.
 func (h *vaultHome) setCapacity(f func() int) { h.capf.Store(f) }
 
@@ -53,7 +62,7 @@ func (h *vaultHome) Open(hero string) (*vault.Store, error) {
 	if h.st != nil && h.hero == hero {
 		return h.st, nil
 	}
-	st, err := vault.OpenHero(h.root, hero, vault.Options{Capacity: h.storeCapacity, AutoTrim: h.autoTrimOn})
+	st, err := vault.OpenHero(h.root, hero, vault.Options{Capacity: h.storeCapacity, AutoTrim: h.autoTrimOn, Tabs: h.tabsOn})
 	if err != nil {
 		return nil, err
 	}

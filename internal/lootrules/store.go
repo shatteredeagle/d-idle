@@ -169,6 +169,9 @@ func (s *Store) build(in *RuleSet) (*RuleSet, error) {
 		return nil, Errors{{Path: "options", Msg: "options need a preset to apply to; send \"preset\" too"}}
 	}
 	next.Preset = orStr(in.Preset, PresetCustom)
+	if f := orFilter(in.Filter, s.cur.Filter); f != nil {
+		ApplyFilter(next, f) // a rebuilt preset or an older client keeps the player's filter
+	}
 	if es := next.Validate(); len(es) > 0 {
 		return nil, es
 	}
@@ -176,6 +179,53 @@ func (s *Store) build(in *RuleSet) (*RuleSet, error) {
 		return nil, Errors{{Path: "$", Msg: err.Error()}}
 	}
 	return next, nil
+}
+
+func orFilter(a, b *VaultFilter) *VaultFilter {
+	if a != nil {
+		return a
+	}
+	return b
+}
+
+// Filter is the player's loot filter as stored (a copy; the zero value, off, when none was ever saved).
+func (s *Store) Filter() VaultFilter {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.cur.Filter == nil {
+		return VaultFilter{V: FilterVersion}
+	}
+	return *s.cur.Filter
+}
+
+// PutFilter saves a new filter object (validated, compiled to scope-vault rules next to the other rules) when seq is the
+// stored version, the same compare-and-set as Put.
+func (s *Store) PutFilter(f VaultFilter, seq int) (*RuleSet, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if seq != s.cur.Seq {
+		return nil, ErrConflict{Seq: s.cur.Seq}
+	}
+	next := *s.cur
+	next.Rules = append([]Rule(nil), s.cur.Rules...)
+	f.V = FilterVersion
+	ApplyFilter(&next, &f)
+	if es := next.Validate(); len(es) > 0 {
+		return nil, es
+	}
+	if _, err := Compile(&next, "", ""); err != nil {
+		return nil, Errors{{Path: "$", Msg: err.Error()}}
+	}
+	next.Seq = s.cur.Seq + 1
+	if err := s.write(&next); err != nil {
+		return nil, err
+	}
+	s.cur = &next
+	s.fresh = false
+	if s.onChange != nil {
+		s.onChange(&next)
+	}
+	return &next, nil
 }
 
 // Build is build for a request body (the preview route): nothing is saved and the seq is not checked.
