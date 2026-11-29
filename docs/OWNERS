@@ -128,6 +128,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/tester-image.yml  credit-runner  ghcrpublish
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
+backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md  credit-runner  admissiongrad
 backlog/tasks/task-726 - dlv-cast-verbs-input-caps-cast-unit-cast-point-cast-hold.md  live-agent  inputl3
 backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md  live-agent  town11
 cmd/d2bot  credit-runner  cuberetire
@@ -175,6 +176,7 @@ data/darklaunch.json  credit-runner  led1
 data/darklaunch.json  live-agent  arbmig
 data/darklaunch.json  live-agent  ticklog
 data/darklaunch/  credit-runner  led1
+data/darklaunch/bot.admission.json  credit-runner  admissiongrad
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
 data/heroes/  live-agent  legitcli
 data/input/caps/  live-agent  inputl3
@@ -196,6 +198,7 @@ docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/decisions.md  credit-runner  decisions
+docs/design/admission-p4.md  credit-runner  admissiongrad
 docs/design/agency-p1b.md  live-agent  agencyp1b
 docs/design/arbiter-migration-p6.md  live-agent  arbmig
 docs/design/boardsm-flip.md  live-agent  bsmdef
@@ -230,6 +233,7 @@ docs/friend-guide.md  credit-runner  cut012
 docs/gear-policy.md  credit-runner  ownerdec
 docs/inventory-actions.md  credit-runner  campaign1
 docs/items.md  credit-runner  cuberetire
+docs/knobs.md  credit-runner  admissiongrad
 docs/knobs.md  credit-runner  cainfix3
 docs/knobs.md  credit-runner  cuberetire
 docs/knobs.md  credit-runner  dlv-upkeep-state
@@ -238,6 +242,7 @@ docs/legit.md  credit-runner  legitbit
 docs/live1.md  live-agent  live1
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/ops/docker-volumes.md  credit-runner  fix4
+docs/probes/admission-differential-2026-11-28.md  credit-runner  admissiongrad
 docs/probes/autoalloc-lab-2026-11-28.md  credit-runner  autoallocfix
 docs/probes/cellar3-gate-capture.md  live-agent  cellar3gate
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
@@ -310,12 +315,17 @@ internal/bot/  credit-runner  fix14
 internal/bot/  credit-runner  ownerdec
 internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
+internal/bot/admission.go  credit-runner  admissiongrad
+internal/bot/admission_differential_test.go  credit-runner  admissiongrad
+internal/bot/admission_old_test.go  credit-runner  admissiongrad
+internal/bot/admission_test.go  credit-runner  admissiongrad
 internal/bot/arbiter_control.go  live-agent  arbmig
 internal/bot/arbiter_control_test.go  live-agent  arbmig
 internal/bot/arbloop_test.go  live-agent  arbloop
 internal/bot/broke.go  live-agent  town5
 internal/bot/diffready.go  credit-runner  fix4
 internal/bot/diffready_test.go  credit-runner  fix4
+internal/bot/earlyroute.go  credit-runner  admissiongrad
 internal/bot/goal.go  credit-runner  replan
 internal/bot/goal.go  live-agent  arbloop
 internal/bot/guided.go  credit-runner  campaign1
@@ -332,6 +342,7 @@ internal/bot/shadow.go  live-agent  arbmig
 internal/bot/shadow.go  live-agent  ticklog
 internal/bot/stepexec.go  credit-runner  durieltyrael
 internal/bot/stepexec_act2chunks_test.go  credit-runner  durieltyrael
+internal/bot/sweep2_test.go  credit-runner  admissiongrad
 internal/bot/task.go  live-agent  bsmdef
 internal/bot/ticklog.go  live-agent  ticklog
 internal/bot/ticklog_test.go  live-agent  ticklog
@@ -391,7 +402,9 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/diffready/  credit-runner  fix4
 internal/env  credit-runner  cuberetire
+internal/env/tuning.go  credit-runner  admissiongrad
 internal/env/tuning_agency.go  live-agent  agencyp1b
+internal/env/tuning_bot.go  credit-runner  admissiongrad
 internal/env/tuning_bot.go  live-agent  arbmig
 internal/env/tuning_bot.go  live-agent  ticklog
 internal/env/tuning_combat.go  credit-runner  cainfix3
