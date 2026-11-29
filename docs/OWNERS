@@ -188,6 +188,7 @@ deploy/d2d-container/tester_report_test.go  credit-runner  fix4
 docs/arbiter.md  live-agent  arbmig
 docs/arbiter.md  live-agent  ticklog
 docs/away-drill.md  live-agent  awaydrill
+docs/backlog-howto.md  credit-runner  cardsync2
 docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
@@ -524,7 +525,11 @@ internal/watch/web/shell.json  credit-runner  uis1
 internal/watch/web/shell.json  credit-runner  uis6
 internal/watch/web/tokens.css  credit-runner  uis1
 internal/watch/web/watch.html  credit-runner  onboardtour
+tools/backlog/  credit-runner  cardsync2
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/check.sh  credit-runner  cardsync2
+tools/ci/ownscheck.py  credit-runner  cardsync2
+tools/ci/test_ownscheck.py  credit-runner  cardsync2
 tools/darklaunch/  credit-runner  led1
 tools/emu/mb_act2.py  credit-runner  decomp43
 tools/emu/mb_block.py  credit-runner  decomp43

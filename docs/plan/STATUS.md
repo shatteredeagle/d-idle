@@ -78,6 +78,7 @@
 | imgroll3 | in-progress | - | `docs/probes/image-rollout3-2026-11-29.md` | - |
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
+| cardsync2 | in-progress | - | `tools/backlog/`<br>`tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py`<br>`tools/ci/check.sh`<br>`docs/backlog-howto.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -217,6 +218,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 22afb40f5 11-29 12:02 `Merge agent/cardsync: Merge branch 'main' into cardsync` (cardsync)
+- 30dfec4de 11-29 12:00 `Merge branch 'main' into cardsync` (-)
 - dc9375bab 11-29 11:58 `Merge agent/backlogsync: backlogsync: set 31 merged cards Done, category B drift report` (backlogsync)
 - fc82fbbbf 11-29 11:16 `Merge agent/forkrebase3: Merge branch 'main' into forkrebase3` (forkrebase3)
 - e5af5f93c 11-29 11:14 `Merge branch 'main' into forkrebase3` (-)
@@ -225,6 +228,4 @@
 - b20a29207 11-29 10:44 `Merge agent/upstreamindex: upstreamindex: card result and criteria` (upstreamindex)
 - e7a8d71b7 11-29 09:50 `Merge agent/upstreamsync2: Merge branch 'main' into upstreamsync2` (upstreamsync2)
 - 2c5b07ba2 11-29 09:48 `Merge branch 'main' into upstreamsync2` (-)
-- c937d8ab9 11-29 09:43 `Merge agent/wordsexec: wordsexec: gofmt test` (wordsexec)
-- 925b8d420 11-29 08:58 `Merge agent/ledenable6: darklaunch: loot.vaultTabs enabled (pal19 2h window closed clean)` (ledenable6)
 <!-- statusgen:end -->
