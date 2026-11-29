@@ -80,6 +80,7 @@
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
+| imgroll2 | proposed | - | `docs/probes/image-rollout2-2026-11-28.md` | - |
 | admissiongrad | proposed | - | `internal/bot/admission.go`<br>`internal/bot/admission_test.go`<br>`internal/bot/admission_old_test.go`<br>`internal/bot/admission_differential_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/earlyroute.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.admission.json`<br>`docs/knobs.md`<br>`docs/design/admission-p4.md`<br>`docs/probes/admission-differential-2026-11-28.md`<br>`backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md` | - |
 | arbitergrad | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/arbiter_control.go`<br>`internal/bot/runner.go`<br>`internal/bot/shadow_test.go`<br>`internal/bot/ticklog_test.go`<br>`internal/bot/upkeepwire_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/arbloop_test.go`<br>`internal/bot/arbiter_control_test.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`docs/knobs.md`<br>`docs/arbiter.md` | - |
 | upgrade-remake-trace | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-trace` |
@@ -233,6 +234,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- eae827779 11-28 23:39 `Merge agent/imgroll2: Merge branch 'main' into imgroll2` (imgroll2)
+- 27bd5ccfe 11-28 23:38 `Merge branch 'main' into imgroll2` (-)
 - 87fed1e54 11-28 23:28 `Merge agent/layoutgrad3: layoutgrad: quests.layoutRead graduates default-on, knob deleted (rebuilt on current main)` (layoutgrad3)
 - d82bb935a 11-28 23:12 `Merge agent/gridgrad: gridgrad: clamp out-of-grid goal, graduate nav.fullGrid (always on, knob retired)` (gridgrad)
 - 8afcee1ef 11-28 22:30 `Merge agent/hotkeyfix2: hotkeyfix: basic Attack needs no hotkey slot, graduate input.hotkeyMap` (hotkeyfix2)
@@ -241,6 +244,4 @@
 - e1f391fb2 11-28 22:12 `Merge agent/mgmtgrad2: mgmtgrad: regenerate setup golden (manage.* and vaultequip triggers lost the knob)` (mgmtgrad2)
 - 7f55aa287 11-28 21:55 `Merge agent/warpgrad: Merge branch 'main' into warpgrad` (warpgrad)
 - f1eb18585 11-28 21:54 `Merge branch 'main' into warpgrad` (-)
-- af7e3bdbb 11-28 21:52 `Merge agent/itemgen-fix3: Merge branch 'main' into itemgen-fix3` (itemgen-fix3)
-- 14f82f83b 11-28 21:51 `Merge branch 'main' into itemgen-fix3` (-)
 <!-- statusgen:end -->

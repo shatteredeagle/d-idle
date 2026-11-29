@@ -1732,6 +1732,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/hotkeyfix2: hotkeyfix: basic Attack needs no hotkey slot, graduate input.hotkeyMap (merged 2026-11-28) <!--sg:agent/hotkeyfix2-->
 - agent/gridgrad: gridgrad: clamp out-of-grid goal, graduate nav.fullGrid (always on, knob retired) (merged 2026-11-28) <!--sg:agent/gridgrad-->
 - agent/layoutgrad3: layoutgrad: quests.layoutRead graduates default-on, knob deleted (rebuilt on current main) (merged 2026-11-28) <!--sg:agent/layoutgrad3-->
+- imgroll2: roll the sandboxes to d2dbot:devp30t (fixed boot shim) (TASK-1175, merged 2026-11-28, acceptance 5 of 5): verified live: all six sandboxes recreated on d2dbot:devp30t (shim 07553152, d2d 4be8fb23), each clean after a 30-minute watch; autodeploy deploys to the canary passed the 900 s watch twice (74a9e5b2b4c1, d213454eb673); no build-specific part <!--sg:agent/imgroll2-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
