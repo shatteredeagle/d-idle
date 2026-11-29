@@ -1,10 +1,11 @@
 ---
 id: TASK-1194
 title: 'hotkeyfix: basic Attack needs no hotkey slot, graduate input.hotkeyMap'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:33:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - bot-fix

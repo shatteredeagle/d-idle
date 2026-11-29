@@ -1,11 +1,11 @@
 ---
 id: TASK-1221
 title: 'demo-harness: zero-write Paladin proof path in the Proving Ground (P0)'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-29T07:41:00Z'
-updated_date: '2026-11-29T10:13:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - drill

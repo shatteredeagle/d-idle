@@ -1,10 +1,11 @@
 ---
 id: TASK-1196
 title: 'gridfix: clamp an out-of-grid goal under nav.fullGrid, then graduate the knob'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:49:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - bot-fix
