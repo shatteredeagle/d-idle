@@ -1,7 +1,7 @@
 ---
 id: TASK-1110
 title: 'led1: dark ledger split, one design file per knob in git, runtime state in the flip tool''s state file'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:31:00Z'
@@ -43,3 +43,5 @@ Reviews 05 and 09 (docs/design/fable-review-2026-11-28): the ledger was one file
 - [x] #5 close and revert print the one-line design commit when the status word in git must change
 - [ ] #6 Live: the watcher is restarted on the new code and the state file is seeded from the main checkout's ledger (coordinator)
 <!-- AC:END -->
+
+remaining: Live: the watcher is restarted on the new code and the state file is seeded from the main checkout's. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 20786 days (limit 3), not in the merge queue; set In Progress when work restarts.)

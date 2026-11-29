@@ -1,7 +1,7 @@
 ---
 id: TASK-120
 title: 'ghcrpublish: publish the tester image to ghcr.io from the public bot repo'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-11-07T23:28:00Z'
@@ -50,3 +50,5 @@ Tier 1 of docs/research/self-update-design.md (user decision 2026-11-07). Friend
 <!-- SECTION:NOTES:BEGIN -->
 Closed in the 2026-11-10 true-up (docs/research/project-review-2026-11-10.md section 3.1): merged, offline acceptance proven; open live checks moved to docs/live-checks.md (TASK-253).
 <!-- SECTION:NOTES:END -->
+
+remaining: workflow file written (tag tester-v*, workflow_dispatch dry run, amd64 only, tags X.Y.Z latest d2d-<; compose.friends.yml with image tag variable, explicit pull_policy, optional Watchtower label documen; dry run on the worker host proves the public-source build (fork tag checkout) gives a working image . (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 21 days (limit 3), not in the merge queue; set In Progress when work restarts.)
