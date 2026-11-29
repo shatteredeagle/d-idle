@@ -320,8 +320,15 @@ func TestDifficultyWishWaitsAfterRecentDeaths(t *testing.T) {
 	g := newRig(t)
 	g.w.set(func(w *world) { w.level = 60 })
 	s, _ := g.w.snapshot()
+	s.State = d2.StateInGame
+	s.Player.MaxLife = 900
+	s.Player.Resist = d2.Resists{Fire: 80, Cold: 80, Lightning: 80, Poison: 80}
+	g.r.obMu.Lock()
+	g.r.ob.lastSnap = s
+	g.r.obMu.Unlock()
+	g.r.GrantDifficultyGo("nightmare")
 	if got := g.r.wantedDifficulty(s); got != "nightmare" {
-		t.Fatalf("level 60 wants %q", got)
+		t.Fatalf("level 60 with the go wants %q", got)
 	}
 	g.r.obMu.Lock()
 	for i := 0; i < 4; i++ {
