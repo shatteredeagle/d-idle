@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 )
 
 // Export versions (docs/vault.md): 1 is the item list; 2 (tabs on, card tabstore) adds the tabs and each record's position.
@@ -56,7 +57,7 @@ type ImportResult struct {
 }
 
 // Import validates the whole file first (version, size, every item) and only then adds. Items go through the
-// normal Add path: dedupe applies (also with tabs on: an import restores, it does not record drops), capacity is
+// normal Add path: dedupe applies (with tabs on by count: a copy the vault holds already is a duplicate, while the units of a stack are restored as units), capacity is
 // respected with tabs off, and import never trims (it stops at "full" and counts the rest as Blocked). With tabs on an
 // item keeps its exported position when that tab exists here and the place is free, else it goes to the shelf; the
 // file's tab list is informational (tabs are bought, not imported). The hero in the file is informational: items are
@@ -86,7 +87,15 @@ func (s *Store) Import(r io.Reader) (ImportResult, error) {
 	}
 	var res ImportResult
 	tabs := s.TabsOn()
+	s.mu.Lock()
+	held := maps.Clone(s.liveN) // with tabs on, the copies the vault holds already: a re-import adds nothing
+	s.mu.Unlock()
 	for _, it := range ef.Items {
+		if h := hashOf(it.Raw); tabs && held[h] > 0 {
+			held[h]--
+			res.Duplicate++
+			continue
+		}
 		s.mu.Lock()
 		full := !tabs && s.live >= s.capacity()
 		s.mu.Unlock()
@@ -98,10 +107,10 @@ func (s *Store) Import(r io.Reader) (ImportResult, error) {
 		if tabs {
 			at = it.At
 		}
-		_, err := s.add(it.Item, at, 0, true)
+		_, err := s.add(it.Item, at, 0, !tabs)
 		if at != nil && PlaceKind(err) != "" {
 			res.Unplaced++
-			_, err = s.add(it.Item, nil, 0, true)
+			_, err = s.add(it.Item, nil, 0, !tabs)
 		}
 		switch err {
 		case nil:

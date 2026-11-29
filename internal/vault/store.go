@@ -905,6 +905,9 @@ func (s *Store) dry(ev *event) error {
 }
 
 func (s *Store) pinLimit() int {
+	if s.TabsOn() { // the pin cap guarded the auto-trim of a count vault; tabs have neither (design 4.4)
+		return s.live + 1
+	}
 	return max(s.capacity(), 0) * s.opt.Tiers.PinPercent / 100
 }
 

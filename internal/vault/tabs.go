@@ -464,6 +464,9 @@ func (s *Store) applyTab(t *Tab) error {
 		return fmt.Errorf("%w: only %q is the main tab", ErrTab, MainTab)
 	}
 	nt := *t
+	if string(nt.Aff) == "null" {
+		nt.Aff = nil
+	}
 	if nt.Grid() {
 		if nt.Cols == 0 && nt.Rows == 0 {
 			nt.Cols, nt.Rows = DefaultCols, DefaultRows
@@ -521,7 +524,10 @@ func (s *Store) applyOrder(order []string) error {
 // shelf with a finding, as on replay.
 func (s *Store) rebuildOcc() {
 	s.occ = map[string]*tabOcc{}
-	for _, t := range s.tabs {
+	for i, t := range s.tabs {
+		if string(t.Aff) == "null" {
+			s.tabs[i].Aff = nil
+		}
 		s.occ[t.ID] = &tabOcc{cells: map[int]*group{}, slots: map[string]*group{}}
 	}
 	for _, r := range s.recs {
