@@ -1,10 +1,11 @@
 ---
 id: TASK-1175
 title: 'imgroll2: roll the sandboxes to d2dbot:devp30t (fixed boot shim)'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-29T00:32:00Z'
+updated_date: '2026-11-29T04:45:00Z'
 labels:
   - container
   - chore
