@@ -47,6 +47,7 @@ type VaultCaps struct {
 	PayGold                                                 bool // `debug paygold` (fork flag --vault-pay, ADR 0029); not part of Complete
 	CreditGold                                              bool // `debug creditgold` (fork flag --vault-pay; the instant vault sale); not part of Complete
 	Price                                                   bool // `item price` (read-only engine sell price); not part of Complete
+	Cube                                                    bool // `cube make` (read-only dry transmute, cube_make.go); not part of Complete
 }
 
 // Complete reports whether every verb of the keep flow is there (peek, take, create, and vault for the deposit side).
@@ -58,7 +59,7 @@ func (v VaultCaps) Complete() bool {
 func VaultCapsOf(caps []string) VaultCaps {
 	return VaultCaps{
 		GroundFull: HasCap(caps, CapGroundFull), GroundTake: HasCap(caps, CapGroundTake), ItemFull: HasCap(caps, CapItemFull),
-		ItemCreate: HasCap(caps, CapItemCreate), ItemVault: HasCap(caps, CapItemVault), PayGold: HasCap(caps, CapVaultPaygold), CreditGold: HasCap(caps, CapVaultCreditgold), Price: HasCap(caps, CapItemPrice), Decode: HasCap(caps, CapItemDecode),
+		ItemCreate: HasCap(caps, CapItemCreate), ItemVault: HasCap(caps, CapItemVault), PayGold: HasCap(caps, CapVaultPaygold), CreditGold: HasCap(caps, CapVaultCreditgold), Price: HasCap(caps, CapItemPrice), Decode: HasCap(caps, CapItemDecode), Cube: HasCap(caps, CapCubeMake),
 	}
 }
 
@@ -113,6 +114,10 @@ func (e *VaultRefused) Is(target error) bool {
 		return e.Code == VaultErrItem
 	case ErrVaultVersion:
 		return e.Code == VaultErrVersion
+	case ErrCubeNotOwned:
+		return e.Code == CubeErrNoCube
+	case ErrCubeNoRecipe:
+		return e.Code == CubeErrNoRecipe
 	}
 	return false
 }
@@ -134,7 +139,7 @@ func mapVaultErr(err error) error {
 		return fmt.Errorf("%w: %s", ErrVaultUnsupported, msg)
 	case strings.HasPrefix(msg, "not in a game"):
 		return &VaultRefused{Code: VaultErrNoGame, Why: msg}
-	case strings.HasPrefix(msg, "item decode <") || strings.HasPrefix(msg, "item create <") || strings.HasPrefix(msg, "ground take <") || strings.HasPrefix(msg, "vault stats"):
+	case strings.HasPrefix(msg, "item decode <") || strings.HasPrefix(msg, "item create <") || strings.HasPrefix(msg, "ground take <") || strings.HasPrefix(msg, "vault stats") || strings.HasPrefix(msg, "cube make"):
 		return &VaultRefused{Code: VaultErrUsage, Why: msg}
 	}
 	code, why, _ := strings.Cut(msg, " ")
