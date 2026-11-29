@@ -7,10 +7,9 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/env"
+	"d2lod-bot/internal/input"
+	"d2lod-bot/internal/loadout"
 )
-
-func expectMode(n int) func(*env.Tuning) { return func(t *env.Tuning) { t.Combat.DeliveryExpect = n } }
 
 type simRun struct {
 	keys        []string
@@ -18,111 +17,133 @@ type simRun struct {
 	end         time.Time
 }
 
-func expectRun(t *testing.T, mode int, refuse bool) (simRun, *harness) {
-	h := novaHarness(t, expectMode(mode))
-	h.s.castCost = 20 // at least any skill's catalog cost: a cast that happened drops the pool by its price
-	if refuse {
-		h.s.castCost = 1e6 // every paid cast is refused: the pool never drops
-	}
+// Card breakerdrop (user 2026-11-29): a simulator that refuses every paid cast (the pool never drops) records the
+// failures as no_effect, and the hero keeps its rotation: nothing is skipped because of failed casts.
+func TestExpectRefusedCastsAreRecordedNeverSkipped(t *testing.T) {
+	h := novaHarness(t)
+	buf := logTo(h)
+	h.s.castCost = 1e6
 	for i := 0; i < 3; i++ {
 		h.s.addMon(uint32(10+i), clsFallen, 101+float64(i), 101, 60, 1, 0)
 	}
 	h.f.Clear(context.Background(), ClearOpts{Timeout: 8 * time.Second})
-	return simRun{append([]string(nil), h.s.castKeys...), len(h.s.moves), h.s.casts, h.f.now()}, h
+	keys := h.s.castKeys
+	if len(keys) < 6 {
+		t.Fatalf("too few casts to judge: %v", keys)
+	}
+	for i := 3; i < len(keys); i++ { // the nova rotation (nova, bolt, bolt) repeats unchanged to the end
+		if keys[i] != keys[i-3] {
+			t.Fatalf("the rotation changed after failed casts at cast %d: %v", i, keys)
+		}
+	}
+	fails := 0
+	for _, c := range h.f.ExpectCounters() {
+		fails += c.NoEffect
+	}
+	if fails < 3 {
+		t.Errorf("refused casts must be recorded as no_effect: %v", h.f.ExpectCounters())
+	}
+	if out := buf.String(); !strings.Contains(out, "cast expect failed") || !strings.Contains(out, "reason=no_effect") || strings.Contains(out, "demoted") {
+		t.Errorf("failure line:\n%s", out)
+	}
 }
 
-// INVARIANT (golden parity, knob 0 against 1): recording and logging never change what the hero does.
-func TestExpectLogOnlyChangesNoDecision(t *testing.T) {
-	off, _ := expectRun(t, 0, false)
-	on, h := expectRun(t, 1, false)
-	if strings.Join(off.keys, ",") != strings.Join(on.keys, ",") || off.moves != on.moves || off.cast != on.cast || !off.end.Equal(on.end) {
-		t.Fatalf("off %+v\non  %+v", off, on)
+// Recording on by default changes no decision: the same fight with casts that land settles them as met.
+func TestExpectMetCastsSettleOK(t *testing.T) {
+	h := novaHarness(t)
+	h.s.castCost = 20
+	for i := 0; i < 3; i++ {
+		h.s.addMon(uint32(10+i), clsFallen, 101+float64(i), 101, 60, 1, 0)
 	}
-	if len(off.keys) == 0 {
-		t.Fatal("no casts")
-	}
+	h.f.Clear(context.Background(), ClearOpts{Timeout: 8 * time.Second})
 	ok := 0
 	for _, c := range h.f.ExpectCounters() {
 		ok += c.OK
 	}
 	if ok == 0 {
-		t.Error("mode 1 must settle paid casts as met")
+		t.Errorf("paid casts that landed must settle as met: %v", h.f.ExpectCounters())
 	}
 }
 
-func TestExpectCountersStayEmptyWhenOff(t *testing.T) {
-	_, h := expectRun(t, 0, false)
-	if n := len(h.f.ExpectCounters()); n != 0 {
-		t.Errorf("mode 0 recorded %d skills", n)
+// The canary case (Paladin Zeal short of mana, logged as a demotion before): the failures are no_mana (not a defect),
+// logged once per window, and Zeal stays the first attack on the example and on an own list. The Sorceress check
+// below is the second build.
+func TestExpectZealShortOfManaNeverSkipped(t *testing.T) {
+	ownPal := &loadout.File{Schema: loadout.Schema, Class: "paladin", Slots: []loadout.Slot{{Skill: "Zeal"}, {Skill: "Attack"}}}
+	for _, own := range []bool{false, true} {
+		h, g := newHandGame(t)
+		h.f.e.In = &d2dClick{handGame: g}
+		h.f.SetListRows(nil)
+		h.f.SetHotkeys(nil)
+		if own {
+			h.f.Loadout = NewLoadout(fileOf(ownPal), testCaps(t), nil)
+		}
+		buf := logTo(h)
+		a := h.f.attackSkills(g.p)
+		if len(a) == 0 || a[0].Name != "Zeal" {
+			t.Fatalf("own %v: before: %v", own, a)
+		}
+		zeal := a[0]
+		short := *g.p
+		short.Mana = zeal.Cost - 1
+		for range 20 {
+			h.f.expectRecord(&short, zeal, h.f.expectCause(&short, zeal, input.Point{X: 104, Y: 100}))
+			h.s.t = h.s.t.Add(2 * time.Second)
+			h.f.expectTick(&short)
+		}
+		if c := h.f.ExpectCounters()["Zeal"]; c.NoMana != 20 || c.NoEffect != 0 {
+			t.Errorf("own %v: counters %+v, want 20 no_mana", own, c)
+		}
+		if out := buf.String(); strings.Count(out, "cast expect failed") != 2 || !strings.Contains(out, "reason=no_mana") || !strings.Contains(out, "defect=false") {
+			t.Errorf("own %v: want two rate-limited no_mana lines in 40 s:\n%s", own, out)
+		}
+		if a := h.f.attackSkills(g.p); len(a) == 0 || a[0].Name != "Zeal" {
+			t.Errorf("own %v: Zeal skipped after failed casts: %v", own, a)
+		}
 	}
 }
 
-// A refusing simulator: mode 1 counts the failures and demotes in the books only; mode 2 acts on them.
-func TestExpectRefusedCastsDemoteOnlyInModeTwo(t *testing.T) {
-	_, h1 := expectRun(t, 1, true)
-	_, h2 := expectRun(t, 2, true)
-	demoted := func(h *harness) (n int) {
-		for _, c := range h.f.ExpectCounters() {
-			n += c.Demotions
-		}
-		return n
+func TestExpectSorceressAttackNeverSkipped(t *testing.T) {
+	h := novaHarness(t)
+	snap, _ := h.s.snapshot()
+	before := h.f.attackSkills(snap.Player)
+	if len(before) == 0 {
+		t.Fatal("no attack")
 	}
-	if demoted(h1) == 0 || demoted(h2) == 0 {
-		t.Fatalf("refused casts must reach the demotion threshold: mode1 %v mode2 %v", h1.f.ExpectCounters(), h2.f.ExpectCounters())
+	for range 50 {
+		h.f.expectSettle(before[0].Name, expectNoEffect)
 	}
-	for n := range h1.f.ExpectCounters() {
-		if h1.f.expectDemoted(n) {
-			t.Errorf("mode 1 acted on a demotion of %s", n)
-		}
-	}
-	acted := false
-	for n := range h2.f.ExpectCounters() {
-		acted = acted || h2.f.expectDemoted(n)
-	}
-	if !acted {
-		t.Error("mode 2 must report the demoted skill")
+	after := h.f.attackSkills(snap.Player)
+	if len(after) != len(before) || after[0].Name != before[0].Name {
+		t.Errorf("failed casts changed the attack list: %v -> %v", before, after)
 	}
 }
 
-// The ledger knows no class: skills of two classes strike out and recover the same way.
-func TestExpectLedgerStrikesAndBackoff(t *testing.T) {
-	for _, cl := range []d2.Class{d2.Sorceress, d2.Paladin} {
-		pr := ProfileFor(cl, "")
-		names := pr.AttackNames(60, func(string) bool { return true })
-		if len(names) == 0 {
-			t.Fatalf("%v: no attack name", cl)
-		}
-		name := names[0]
-		h := novaHarness(t, expectMode(2))
-		f := h.f
-		k := expectKey{name, expectReasonMana}
-		now := f.now()
-		for i := 0; i < expectStrikes-1; i++ {
-			f.expectSettle(k, false, false, now)
-		}
-		if f.expectDemoted(name) {
-			t.Fatalf("%s: demoted before %d strikes", name, expectStrikes)
-		}
-		f.expectSettle(k, false, false, now)
-		if !f.expectDemoted(name) {
-			t.Fatalf("%s: not demoted after %d strikes", name, expectStrikes)
-		}
-		// the back-off ends and the skill plays again; a second demotion lasts longer.
-		h.s.t = h.s.t.Add(expectBackoff + time.Second)
-		if f.expectDemoted(name) {
-			t.Fatalf("%s: still demoted after the back-off", name)
-		}
-		for i := 0; i < expectStrikes; i++ {
-			f.expectSettle(k, false, false, f.now())
-		}
-		if b := f.expect.backoff[k]; b != 2*expectBackoff {
-			t.Errorf("%s: second back-off %v, want %v", name, b, 2*expectBackoff)
-		}
-		// a met expectation clears the books; a cut says nothing about the skill.
-		f.expectSettle(k, true, false, f.now())
-		f.expectSettle(k, false, true, f.now())
-		if f.expect.fails[k] != 0 || f.expect.backoff[k] != 0 {
-			t.Errorf("%s: a met cast must reset strikes and back-off: %v %v", name, f.expect.fails[k], f.expect.backoff[k])
-		}
+// A cast inside the skill's own delay or without a clear line is classified before it is sent.
+func TestExpectCauseClassifies(t *testing.T) {
+	h := novaHarness(t)
+	f := h.f
+	p := &d2.Player{X: 100, Y: 100, Mana: 100}
+	bolt := SkillSpec{ID: 999, Name: "Some Bolt", Kind: KindBolt, Cost: 5, Delay: time.Second}
+	if got := f.expectCause(p, bolt, input.Point{X: 110, Y: 100}); got != "" {
+		t.Errorf("clear: %q", got)
+	}
+	f.lastCastSkill[bolt.ID] = f.now()
+	if got := f.expectCause(p, bolt, input.Point{X: 110, Y: 100}); got != expectCooldown {
+		t.Errorf("cooldown: %q", got)
+	}
+	delete(f.lastCastSkill, bolt.ID)
+	f.sight = func(a, b input.Point) bool { return false }
+	if got := f.expectCause(p, bolt, input.Point{X: 110, Y: 100}); got != expectLOS {
+		t.Errorf("los: %q", got)
+	}
+	melee := bolt
+	melee.Kind = KindMelee
+	if got := f.expectCause(p, melee, input.Point{X: 101, Y: 100}); got != "" {
+		t.Errorf("melee needs no line: %q", got)
+	}
+	p.Mana = 1
+	if got := f.expectCause(p, bolt, input.Point{X: 110, Y: 100}); got != expectNoMana {
+		t.Errorf("mana: %q", got)
 	}
 }

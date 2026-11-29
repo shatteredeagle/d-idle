@@ -764,7 +764,7 @@ func (f *Fighter) buffPass(ctx context.Context, snap *d2.Snapshot) (cast bool, e
 	for _, group := range f.rotationFor(p, prof, has).Groups() {
 		for _, name := range group {
 			sp, ok := known[name]
-			if !ok || f.expectDemoted(name) || (sp.Key == "" && p.RightSkill != sp.ID) {
+			if !ok || (sp.Key == "" && p.RightSkill != sp.ID) {
 				continue
 			}
 			mark := curses[name]
@@ -886,6 +886,7 @@ type holdClicker interface {
 }
 
 func (f *Fighter) cast(snap *d2.Snapshot, sp SkillSpec, at input.Point) error {
+	cause := f.expectCause(snap.Player, sp, at)
 	delivered, err := f.deliverCast(snap.Player, sp, at) // input.planner on: one cast request (castdeliver.go)
 	left := sp.Hand == HandLeft || sp.ID == meleeSpec().ID
 	sw, swings := f.e.In.(swinger)
@@ -914,7 +915,7 @@ func (f *Fighter) cast(snap *d2.Snapshot, sp SkillSpec, at input.Point) error {
 	f.lastCastSkill[sp.ID] = f.lastCast
 	f.noteCast(sp.ID, f.lastCast)
 	f.castLogStart(snap, sp)
-	f.expectRecord(snap, sp)
+	f.expectRecord(snap.Player, sp, cause)
 	f.upk.noteCast()
 	return err
 }
@@ -1013,7 +1014,7 @@ func (f *Fighter) attackSkills(p *d2.Player) []SkillSpec {
 			// and is the only attack left when gear rules out the build's skill (Smite needs a shield).
 			sp, ok = meleeSpec(), true
 		}
-		if !ok || f.expectDemoted(name) || (pr.costsLife(name) && !f.lifePriceOK()) {
+		if !ok || (pr.costsLife(name) && !f.lifePriceOK()) {
 			continue
 		}
 		if sp.Hand == HandLeft {

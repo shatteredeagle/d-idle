@@ -44,9 +44,6 @@ func TestLoadoutSeamFollowExampleIdentical(t *testing.T) {
 					if !reflect.DeepEqual(got, want) || !reflect.DeepEqual(want, pr.Rotation(clvl, known)) {
 						t.Fatalf("%s clvl %d: seam %+v, profile %+v", pr.ProfileID(), clvl, got, want)
 					}
-					if f.ld.experimental.Load() {
-						t.Fatalf("%s: following the example must not arm the breaker", pr.ProfileID())
-					}
 				}
 			}
 		}
@@ -92,9 +89,6 @@ func TestLoadoutSeamOwnListOrdersAttacks(t *testing.T) {
 	if a := h.f.attackSkills(g.p); len(a) < 2 || a[0].Name != "Attack" || a[1].Name != "Zeal" {
 		t.Fatalf("own Paladin list: %v", a)
 	}
-	if !h.f.ld.experimental.Load() {
-		t.Error("an own list arms the breaker")
-	}
 
 	const idTeeth = 67
 	hn, w := newNecro(t)
@@ -129,47 +123,9 @@ func TestLoadoutSeamErrorPlaysTheProfile(t *testing.T) {
 	} {
 		f := newHarness(t).f
 		f.Loadout = NewLoadout(src, caps, nil)
-		if got := f.rotationFor(p, pr, all); !reflect.DeepEqual(got, pr.Rotation(30, all)) || f.ld.experimental.Load() {
+		if got := f.rotationFor(p, pr, all); !reflect.DeepEqual(got, pr.Rotation(30, all)) {
 			t.Errorf("error path: %+v", got)
 		}
-	}
-}
-
-// Breaker hook (design Q6, card loadoutwire): an own or Auto loadout demotes (mode 2) whatever the knob says; a hero on
-// its example keeps the knob (default 0: nothing recorded).
-func TestLoadoutBreakerOnlyForOwnAndAuto(t *testing.T) {
-	for _, tc := range []struct {
-		knob         int
-		experimental bool
-		want         int
-	}{{0, false, expectOff}, {0, true, expectDemote}, {1, false, expectLog}, {1, true, expectDemote}, {2, false, expectDemote}, {2, true, expectDemote}} {
-		h := newHarness(t, expectMode(tc.knob))
-		h.f.ld.experimental.Store(tc.experimental)
-		if got := h.f.expectMode(); got != tc.want {
-			t.Errorf("knob %d experimental %v: mode %d, want %d", tc.knob, tc.experimental, got, tc.want)
-		}
-	}
-}
-
-// The loadout page reads the breaker's demotions: only while mode 2 acts, only until the back-off ends.
-func TestDemotedSkillsForTheLoadoutPage(t *testing.T) {
-	f := newHarness(t).f
-	now := f.now()
-	for range expectStrikes {
-		f.expectSettle(expectKey{"Zeal", expectReasonMana}, false, false, now)
-	}
-	if got := f.DemotedSkills(); got != nil {
-		t.Errorf("example hero, knob 0: %v, want none", got)
-	}
-	f.ld.experimental.Store(true)
-	if got := f.DemotedSkills(); len(got) != 1 || got[0] != "Zeal" {
-		t.Errorf("own list: %v, want [Zeal]", got)
-	}
-	f.ld.mu.Lock()
-	f.ld.demoted["Zeal"] = now.Add(-time.Second)
-	f.ld.mu.Unlock()
-	if got := f.DemotedSkills(); len(got) != 0 {
-		t.Errorf("after the back-off: %v", got)
 	}
 }
 

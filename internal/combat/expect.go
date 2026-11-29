@@ -4,51 +4,48 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/input"
 )
 
-// The expectation ledger (card dlv-expect, combat plan section 3.4): every paid cast records what should be
-// observable and by when; later ticks settle it. Three consecutive failures of one (skill, reason) demote the skill
-// for a back-off time. Modes of combat.deliveryExpect: 0 off (nothing recorded), 1 log only (record, settle, count and
-// log, decisions unchanged), 2 demote (a demoted skill is skipped by the attack and buff passes).
+// The cast expectation recorder (card dlv-expect, combat plan section 3.4; reduced to diagnostics by card breakerdrop,
+// user decision 2026-11-29): every paid cast records what should be observable (the mana pool drops by the cost) and
+// by when; later ticks settle it from fresh snapshots. It never changes a decision: there is no demotion and no skill
+// is skipped because of failed casts. A skill is proven per class and build (proven.json) or blocked in the
+// capability table instead (docs/loadout.md, "Blocked skills").
 //
-// Only the reason "mana" exists today: an expectation is a closure, so the other reasons of the plan (state present,
-// census grew, target lost life, position changed) join with the drivers that know what to look for. The ad-hoc
-// memories it will absorb (capSeen, curse tries, leftFail, buff cut) are untouched in this card (U: they stay until
-// mode 2 has been seen live).
+// A failure is classified so the log is readable: a cast sent short of mana, during the skill's own delay, without a
+// clear line or cut by a hit says nothing about the skill (not a defect); only no_effect (none of these, the pool did
+// not move) may point at a broken skill.
 const (
-	expectOff    = 0
-	expectLog    = 1
-	expectDemote = 2
+	expectNoMana   = "no_mana"
+	expectCooldown = "cooldown"
+	expectLOS      = "los"
+	expectCut      = "cut"
+	expectNoEffect = "no_effect"
 
-	expectReasonMana = "mana"
-	expectStrikes    = 3 // consecutive failures that demote
-)
-
-// Back-off of a demoted (skill, reason): the first demotion lasts expectBackoff, each next one doubles, up to the cap (U).
-const (
-	expectBackoff    = 20 * time.Second
-	expectBackoffMax = 5 * time.Minute
+	// expectLogEvery limits the failure line to one per (skill, reason) in this window; the line carries the count.
+	expectLogEvery = 30 * time.Second
 )
 
 type expectKey struct{ skill, reason string }
 
-// expectation is one pending cast. check returns done when the outcome is known; ok then says met. cut means the
-// cast was interrupted by a hit, which says nothing about the skill.
+// expectation is one pending cast. cause is the non-defect reason known when it was sent ("" when none).
 type expectation struct {
-	key      expectKey
+	skill    string
+	cause    string
+	mana     int
+	cost     int
 	deadline time.Time
-	check    func(p *d2.Player) (done, ok, cut bool)
 }
 
 // ExpectCounters are the telemetry counters of one skill.
-type ExpectCounters struct{ OK, NoEffect, Cut, Demotions int }
+type ExpectCounters struct{ OK, NoMana, Cooldown, LOS, Cut, NoEffect int }
 
 type expectLedger struct {
 	pending  []expectation
-	fails    map[expectKey]int
-	until    map[expectKey]time.Time
-	backoff  map[expectKey]time.Duration
 	counters map[string]*ExpectCounters
+	logged   map[expectKey]time.Time // last failure line per (skill, reason)
+	quiet    map[expectKey]int       // failures not logged since
 }
 
 func (l *expectLedger) counter(skill string) *ExpectCounters {
@@ -72,96 +69,86 @@ func (f *Fighter) ExpectCounters() map[string]ExpectCounters {
 	return out
 }
 
-func (f *Fighter) expectMode() int {
-	if f == nil || f.e == nil {
-		return expectOff
+// expectCause is what is already known before a cast is sent that would make it fail for a reason other than the
+// skill: short of mana, inside the skill's own delay, or no clear line to a ranged target.
+func (f *Fighter) expectCause(p *d2.Player, sp SkillSpec, at input.Point) string {
+	switch {
+	case sp.Cost <= 0:
+		return "" // nothing is recorded for it
+	case p.Mana < sp.Cost:
+		return expectNoMana
+	case !f.skillReady(sp):
+		return expectCooldown
+	case (sp.Kind == KindBolt || sp.Kind == KindGround) && !f.los(input.Point{X: p.X, Y: p.Y}, at):
+		return expectLOS
 	}
-	if f.ld.experimental.Load() {
-		// own and Auto loadouts always demote (design Q6, user 2026-11-28, card loadoutwire); the knob governs the rest
-		return expectDemote
-	}
-	return f.tune().DeliveryExpect
+	return ""
 }
 
 // expectRecord notes the expectation of a cast just sent. A skill that costs nothing has nothing to observe by mana.
-func (f *Fighter) expectRecord(snap *d2.Snapshot, sp SkillSpec) {
-	if f.expectMode() == expectOff || sp.Cost <= 0 {
+func (f *Fighter) expectRecord(p *d2.Player, sp SkillSpec, cause string) {
+	if f == nil || f.e == nil || sp.Cost <= 0 {
 		return
 	}
-	mana, cost := snap.Player.Mana, sp.Cost
 	f.expect.pending = append(f.expect.pending, expectation{
-		key:      expectKey{sp.Name, expectReasonMana},
-		deadline: f.now().Add(f.castWindow(sp.Name)),
-		check: func(p *d2.Player) (bool, bool, bool) {
-			if mana-p.Mana >= cost {
-				return true, true, false
-			}
-			if p.Mode == modeGetHit {
-				return true, false, true
-			}
-			return false, false, false
-		},
+		skill: sp.Name, cause: cause, mana: p.Mana, cost: sp.Cost, deadline: f.now().Add(f.castWindow(sp.Name)),
 	})
 }
 
 // expectTick settles the pending expectations against the fresh player; the fight loop calls it once per tick.
 func (f *Fighter) expectTick(p *d2.Player) {
-	if f.expectMode() == expectOff || len(f.expect.pending) == 0 {
+	if len(f.expect.pending) == 0 {
 		return
 	}
-	l, now := &f.expect, f.now()
-	keep := l.pending[:0]
-	for _, e := range l.pending {
-		done, ok, cut := e.check(p)
-		if !done && now.Before(e.deadline) {
+	now := f.now()
+	keep := f.expect.pending[:0]
+	for _, e := range f.expect.pending {
+		switch {
+		case e.mana-p.Mana >= e.cost:
+			f.expectSettle(e.skill, "")
+		case p.Mode == modeGetHit:
+			f.expectSettle(e.skill, expectCut)
+		case now.Before(e.deadline):
 			keep = append(keep, e)
-			continue
+		case e.cause != "":
+			f.expectSettle(e.skill, e.cause)
+		default:
+			f.expectSettle(e.skill, expectNoEffect)
 		}
-		f.expectSettle(e.key, done && ok, done && cut, now)
 	}
-	l.pending = keep
+	f.expect.pending = keep
 }
 
-func (f *Fighter) expectSettle(k expectKey, ok, cut bool, now time.Time) {
+// expectSettle counts one settled cast; reason "" is met. A failure logs at most once per (skill, reason) per
+// expectLogEvery, with the failures folded since.
+func (f *Fighter) expectSettle(skill, reason string) {
 	l := &f.expect
-	c := l.counter(k.skill)
-	switch {
-	case ok:
+	c := l.counter(skill)
+	switch reason {
+	case "":
 		c.OK++
-		delete(l.fails, k)
-		delete(l.backoff, k)
-	case cut:
+		return
+	case expectNoMana:
+		c.NoMana++
+	case expectCooldown:
+		c.Cooldown++
+	case expectLOS:
+		c.LOS++
+	case expectCut:
 		c.Cut++
 	default:
 		c.NoEffect++
-		if l.fails == nil {
-			l.fails, l.until, l.backoff = map[expectKey]int{}, map[expectKey]time.Time{}, map[expectKey]time.Duration{}
-		}
-		l.fails[k]++
-		f.log().Debug("delivery expect failed", "skill", k.skill, "reason", k.reason, "strikes", l.fails[k])
-		if l.fails[k] >= expectStrikes {
-			b := l.backoff[k]
-			b = min(max(2*b, expectBackoff), expectBackoffMax)
-			l.backoff[k] = b
-			l.until[k] = now.Add(b)
-			l.fails[k] = 0
-			c.Demotions++
-			f.ld.noteDemoted(k.skill, l.until[k])
-			f.log().Info("delivery expect demoted", "skill", k.skill, "reason", k.reason, "backoffMs", b.Milliseconds(), "mode", f.expectMode())
-		}
 	}
-}
-
-// expectDemoted reports whether the skill is demoted now; only mode 2 acts on it.
-func (f *Fighter) expectDemoted(name string) bool {
-	if f.expectMode() != expectDemote {
-		return false
+	if l.logged == nil {
+		l.logged, l.quiet = map[expectKey]time.Time{}, map[expectKey]int{}
 	}
-	now := f.now()
-	for k, t := range f.expect.until {
-		if k.skill == name && now.Before(t) {
-			return true
-		}
+	k, now := expectKey{skill, reason}, f.now()
+	if last, ok := l.logged[k]; ok && now.Sub(last) < expectLogEvery {
+		l.quiet[k]++
+		return
 	}
-	return false
+	l.logged[k] = now
+	f.log().Info("cast expect failed", "skill", skill, "reason", reason, "defect", reason == expectNoEffect,
+		"folded", l.quiet[k], "ok", c.OK)
+	l.quiet[k] = 0
 }

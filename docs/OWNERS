@@ -126,18 +126,17 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
-backlog/milestones/  credit-runner  skillmatrix
-backlog/tasks/  credit-runner  skillmatrix
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
 backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md  live-agent  demo-sorc-scen
-backlog/tasks/task-1252 - dark-agency.autoAlloc-ledger-mirror.md  credit-runner  autoallocgrad
 backlog/tasks/task-1258 - dark-bot.portalGuard-ledger-mirror.md  credit-runner  gradwave-bot
+backlog/tasks/task-1259 - dark-combat.deliveryExpect-ledger-mirror.md  credit-runner  breakerdrop
 backlog/tasks/task-1269 - dark-quests.boardSM-ledger-mirror.md  credit-runner  gradwave-quests
 backlog/tasks/task-1270 - dark-quests.refusalPark-ledger-mirror.md  credit-runner  gradwave-quests
 backlog/tasks/task-1271 - dark-quests.resumeAfterDeaths-ledger-mirror.md  credit-runner  gradwave-quests
 cmd/d2bot  credit-runner  cuberetire
 cmd/d2bot  credit-runner  fix15
-cmd/d2bot/  credit-runner  autoallocgrad
+cmd/d2bot/  credit-runner  blockedtier
+cmd/d2bot/  credit-runner  breakerdrop
 cmd/d2bot/  credit-runner  ownerdec
 cmd/d2bot/adapters.go  credit-runner  cainfix3
 cmd/d2bot/behaviors.go  credit-runner  campaign1
@@ -152,11 +151,13 @@ cmd/d2bot/live.go  credit-runner  campaign1
 cmd/d2bot/necroplay_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/survivalwire.go  live-agent  live1
 cmd/d2scenario  credit-runner  pgfix
+cmd/d2scenario/  credit-runner  breakerdrop
 cmd/d2scenario/  credit-runner  drillskills
 cmd/d2scenario/ledger.go  credit-runner  pgearned
 cmd/d2scenario/main_test.go  credit-runner  pgearned
 cmd/d2scenario/validate.go  credit-runner  pgearned
 cmd/didleboot/  credit-runner  adfix
+data/capabilities/  credit-runner  blockedtier
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  credit-runner  demo-sorc-promote
 data/capabilities/proven.json  live-agent  demo-sorc-scen
@@ -182,7 +183,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch  credit-runner  cuberetire
-data/darklaunch/  credit-runner  autoallocgrad
+data/darklaunch/  credit-runner  breakerdrop
 data/darklaunch/bot.portalGuard.json  credit-runner  gradwave-bot
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
 data/darklaunch/quests.boardSM.json  credit-runner  gradwave-quests
@@ -191,13 +192,14 @@ data/darklaunch/quests.resumeAfterDeaths.json  credit-runner  gradwave-quests
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 data/stepgrounds/steps.json  credit-runner  gradwave-quests
-docs/autoalloc.md  credit-runner  autoallocgrad
+docs/adr/0026-combat-engine-capability-table-and-grammar.md  credit-runner  breakerdrop
 docs/away-drill.md  live-agent  awaydrill
 docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/decisions.md  credit-runner  decisions
+docs/design/combat-loadout-2026-11-28.md  credit-runner  breakerdrop
 docs/design/input-i4.md  credit-runner  inputl4
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
@@ -220,16 +222,16 @@ docs/friend-guide.md  credit-runner  cut012
 docs/gear-policy.md  credit-runner  ownerdec
 docs/inventory-actions.md  credit-runner  campaign1
 docs/items.md  credit-runner  cuberetire
-docs/knobs.md  credit-runner  autoallocgrad
+docs/knobs.md  credit-runner  breakerdrop
 docs/knobs.md  credit-runner  cainfix3
 docs/knobs.md  credit-runner  cuberetire
 docs/live1.md  live-agent  live1
+docs/loadout.md  credit-runner  blockedtier
+docs/loadout.md  credit-runner  breakerdrop
 docs/onboarding-tour.md  credit-runner  onboardtour
-docs/points.md  credit-runner  autoallocgrad
 docs/probes/  credit-runner  skb-paladin-dead
 docs/probes/  credit-runner  skb-sorc-lightning
 docs/probes/  credit-runner  skb-unsupported
-docs/probes/  credit-runner  skillmatrix
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
 docs/probes/  live-agent  skp-amazon-multishot
@@ -282,13 +284,13 @@ docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/merc-gear.md  credit-runner  uib9
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
-docs/skill-proof-matrix.md  credit-runner  skillmatrix
 docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
 internal/admit/  credit-runner  fix14
+internal/agency/  credit-runner  blockedtier
 internal/arbiter/  credit-runner  fix14
 internal/arbiter/  live-agent  live1
 internal/bot  credit-runner  fix15
@@ -317,6 +319,8 @@ internal/bot/stepexec.go  credit-runner  durieltyrael
 internal/bot/stepexec_act2chunks_test.go  credit-runner  durieltyrael
 internal/bot/task.go  credit-runner  gradwave-quests
 internal/campaign/  credit-runner  campaign1
+internal/combat/  credit-runner  blockedtier
+internal/combat/  credit-runner  breakerdrop
 internal/combat/  credit-runner  cainfix3
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  drilldrivers
@@ -353,10 +357,11 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
+internal/delivery/  credit-runner  blockedtier
 internal/delivery/proven_test.go  credit-runner  demo-sorc-promote
 internal/delivery/proven_test.go  live-agent  demo-sorc-scen
 internal/env  credit-runner  cuberetire
-internal/env/  credit-runner  autoallocgrad
+internal/env/  credit-runner  breakerdrop
 internal/env/retired_bot_portalGuard.go  credit-runner  gradwave-bot
 internal/env/retired_quests_boardSM.go  credit-runner  gradwave-quests
 internal/env/retired_quests_refusalPark.go  credit-runner  gradwave-quests
@@ -372,6 +377,8 @@ internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
 internal/leveler/  credit-runner  skb-sorc-lightning
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
+internal/loadout/  credit-runner  blockedtier
+internal/loadout/  credit-runner  breakerdrop
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
 internal/nav/  credit-runner  summonerstall
@@ -381,7 +388,6 @@ internal/plandata/act2plan.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_leveling_normal30.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_summoner_endgame90.json  live-agent  epic-class-necromancer
 internal/plandata/levelplan-normal.json  live-agent  epic-class-necromancer
-internal/points/  credit-runner  autoallocgrad
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/objective.go  credit-runner  fix14
 internal/questboard/  credit-runner  boardsidestart
@@ -434,7 +440,8 @@ internal/vaultkeep/keep.go  credit-runner  twinsafe
 internal/vaultkeep/sell.go  credit-runner  twinsafe
 internal/vaultkeep/twins.go  credit-runner  twinsafe
 internal/vaultkeep/twins_test.go  credit-runner  twinsafe
-internal/watch/  credit-runner  autoallocgrad
+internal/watch/  credit-runner  blockedtier
+internal/watch/  credit-runner  breakerdrop
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
@@ -471,6 +478,7 @@ internal/watch/web/shell.json  credit-runner  uis1
 internal/watch/web/shell.json  credit-runner  uis6
 internal/watch/web/tokens.css  credit-runner  uis1
 internal/watch/web/watch.html  credit-runner  onboardtour
+tools/capgen/  credit-runner  blockedtier
 tools/ci/  credit-runner  dlv-cleanup
 tools/emu/mb_act2.py  credit-runner  decomp43
 tools/emu/mb_block.py  credit-runner  decomp43
@@ -491,7 +499,6 @@ tools/knobdump/main.go  credit-runner  gradwave-bot
 tools/provingground/  credit-runner  gradwave-bot
 tools/provingground/  credit-runner  gradwave-quests
 tools/provingground/earned  credit-runner  pgearned
-tools/provingground/golden/  credit-runner  autoallocgrad
 tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/  credit-runner  navdodge
 tools/provingground/golden/  credit-runner  ownerdec
@@ -502,7 +509,6 @@ tools/provingground/pgenv.sh  credit-runner  pgledgeron
 tools/provingground/pgenv_test.sh  credit-runner  pgledgeron
 tools/provingground/run.sh  credit-runner  pgledgeron
 tools/provingground/scenarios  credit-runner  pgfix
-tools/provingground/scenarios/  credit-runner  autoallocgrad
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  clsfix
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  ownerdec
@@ -544,12 +550,11 @@ tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2night
 tools/provingground/scenarios/tiers.json  live-agent  demo-sorc-scen
 tools/provingground/scenarios/tiers.json  live-agent  epic-class-necromancer
 tools/provingground/scenarios/townplan.json  credit-runner  townnight
-tools/skillmatrix/  credit-runner  skillmatrix
 tools/tester-pack.sh  credit-runner  testerpack
 tools/uilint/  credit-runner  uis1
 tools/uilint/lint.go  credit-runner  uis6
 tools/uishots.sh  credit-runner  uis6
-tools/uishots/  credit-runner  autoallocgrad
+tools/uishots/  credit-runner  breakerdrop
 tools/uishots/  credit-runner  uis6
 tools/uishots/genlayouts.js  credit-runner  uis1
 tools/uishots/layout-rows.json  credit-runner  uis1
