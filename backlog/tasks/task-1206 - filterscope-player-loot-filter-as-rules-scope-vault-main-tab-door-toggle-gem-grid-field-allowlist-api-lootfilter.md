@@ -22,6 +22,7 @@ owns:
   - "docs/lootrules.md"
 exclusive: []
 contracts: []
+result: "Scope vault (main-tab door) in internal/lootrules: filter object compiled to vf- rules, whole-filter ON/OFF (off or absent = everything passes), gem type by grade grid, field allowlist (type, group, quality, name, grade; affix, usability and every other field refused), Store.PutFilter and GET/PUT /api/lootfilter locked until a reveal flag is bound. Not wired into funwire or the bot yet (cards tabwire, filterui). Not verified live: unit tests only. Build-specific: row and gem type code tables in internal/lootrules/vaultfilter.go (U against game tables)."
 ---
 
 ## Description
@@ -34,8 +35,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 scope vault with the filter object compiled to rules, whole-filter ON/OFF, gem type by grade grid
-- [ ] #2 field allowlist refuses affix, usability and other fields in scope vault
-- [ ] #3 GET/PUT /api/lootfilter honours a locked state (default locked until the reveal)
-- [ ] #4 docs/lootrules.md section for scope vault
+- [x] #1 scope vault with the filter object compiled to rules, whole-filter ON/OFF, gem type by grade grid
+- [x] #2 field allowlist refuses affix, usability and other fields in scope vault
+- [x] #3 GET/PUT /api/lootfilter honours a locked state (default locked until the reveal)
+- [x] #4 docs/lootrules.md section for scope vault
 <!-- AC:END -->
