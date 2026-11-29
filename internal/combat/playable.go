@@ -1,12 +1,12 @@
 package combat
 
 // Playable says whether the fighter has a rule for a skill today: some profile names it (attack band, aura ladder,
-// buffs or layout) and, for an attack skill, no profile that names it lists it in Avoid on its own. It is the interim
+// buffs or layout), the capability table does not block it, and, for an attack skill, no profile that names it lists it in Avoid on its own. It is the interim
 // capability test of the points sheet (docs/points.md) until the capability table is generated from Proving Ground
 // results (design review 2026-11-19, 04 section 3.1). Names are skills.txt skill names.
 func Playable(skill string) bool {
 	db := loadClassData()
-	if !db.names[skill] {
+	if !db.names[skill] || db.blocked[skill] {
 		return false
 	}
 	named, avoided := 0, 0

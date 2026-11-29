@@ -4,6 +4,10 @@
 >
 > Tags: **V** read in this tree at `1946d9d8c` or computed from its data files by me (the file is named; "V read" means the code or data says so, NOT that it was seen in a game); **S** read in another doc of this repo or on the web (named); **U** unverified: judgment, memory or a placeholder. Every price and every threshold in this doc is a placeholder tagged U.
 
+## Amendment 2026-11-29 (user decision: no automatic skill skipping)
+
+The user dropped the expectation breaker on 2026-11-29 (card breakerdrop): the canary's mode-1 log showed `delivery expect demoted skill=Zeal reason=mana` repeatedly, a mana shortfall read as a broken skill, so mode 2 would have switched off the Paladin's proven main attack (and own and Auto lists already ran it). Q6 below, the `demoted` row state and reason code (4.2), the breaker rail (section 7), the breaker leash of 8.4 and the breaker mitigations in section 10 are void. Instead skills are proven per class and build (the "proven completely" rows below) and a skill known broken on the d2d build or one the bot cannot cast is BLOCKED in the capability table (card blockedtier; the editor says "not supported yet"). The cast recorder stays as always-on diagnostics with a classified reason (docs/loadout.md).
+
 ## Amendment 2026-11-28 (user decisions)
 
 Source: the user's popup answers of 2026-11-28, about 18:35 to 21:35 EST (S; the owner's decision log, not in this repo). They win over any line of this spec they touch; touched lines carry `(amended: see the amendment)`. The design itself (sections 3 to 8) is unchanged.

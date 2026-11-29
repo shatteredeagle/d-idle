@@ -3,7 +3,7 @@
 // "Make it mine" copies it into a draft the player orders (drag, Alt+arrow keys, the arrow buttons), Save sends
 // PUT /api/loadout with the revision it was loaded at, Undo steps the draft back or, with no draft, restores the save
 // before (POST /api/loadout/undo). No game-knowledge hint is shown: only "not learned", "not supported yet", "passive"
-// and the breaker's plain note. Text through textContent only; the only style write is the tooltip transform (CSSOM).
+// and the notes of the compiled list. Text through textContent only; the only style write is the tooltip transform (CSSOM).
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -18,7 +18,6 @@
     conflict: 'The loadout changed elsewhere, so the page reloaded it.',
     unsaved: 'Not saved',
     saved: 'Saved',
-    demoted: 'set aside for now',
     notActive: 'not active yet',
     inactive: 'Not active yet: your hero leaves this slot out until the word is.',
     yours: 'yours',
@@ -189,7 +188,6 @@
     li.appendChild(when);
     if (r.state === 'not-learned') li.appendChild(el('span', 'lo-tag', 'not learned'));
     if (r.state === 'unsupported') li.appendChild(el('span', 'lo-tag', 'not supported yet'));
-    if (r.demoted) li.appendChild(el('span', 'lo-tag', T.demoted)).setAttribute('data-sev', 'warn');
     if (problems[i]) li.appendChild(el('span', 'lo-tag', problems[i])).setAttribute('data-sev', 'bad');
     if (editing) {
       var ctl = el('span', 'lo-ctl');
@@ -248,10 +246,8 @@
 
   function notes() {
     var u = $('lonotes'); clear(u);
-    (view.demoted || []).forEach(function (d) { u.appendChild(el('li', 'lo-note', d.skill + ': ' + d.text)).setAttribute('data-sev', 'warn'); });
     if (!dirty()) (view.notes || []).forEach(function (n) { if (n.code === 'not_supported_yet') u.appendChild(el('li', 'lo-note', n.skill + ': not supported yet')); });
     if (dirty() && copied) u.appendChild(el('li', 'lo-note', T.copied));
-    if (view.breaker && !dirty()) u.appendChild(el('li', 'lo-note', 'A skill that keeps failing is set aside for a while, and the list goes on to the next slot.'));
   }
 
   function tray() {
