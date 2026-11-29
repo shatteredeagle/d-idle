@@ -3,11 +3,11 @@ id: TASK-1231
 title: >-
   demo-sorc-scen: one scenario row per skill of the shipped Sorceress example
   (P3)
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-29T11:01:00Z'
-updated_date: '2026-11-29T11:55:00Z'
+updated_date: '2026-11-29T22:40:00Z'
 labels:
   - bot
   - drill
