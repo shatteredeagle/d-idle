@@ -3,11 +3,11 @@ id: TASK-1209
 title: >-
   forkintegrate: one fork integration branch didle/integrate-20261129 (rebase
   line + atomic save + item generator fixes + cube make)
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:33:00Z'
-updated_date: '2026-11-29T05:57:00Z'
+updated_date: '2026-11-29T06:15:00Z'
 labels:
   - d2d
   - chore
