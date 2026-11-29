@@ -144,6 +144,7 @@ cmd/d2bot/d2dbackend.go  credit-runner  campaign1
 cmd/d2bot/d2dwire.go  live-agent  agencyp1b
 cmd/d2bot/hotkeydrift_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/invverbs.go  credit-runner  inputminion-b
+cmd/d2bot/invverbs.go  credit-runner  mgmtgrad
 cmd/d2bot/invverbs.go  credit-runner  uib9
 cmd/d2bot/invverbs_test.go  credit-runner  uib9
 cmd/d2bot/journeywire.go  credit-runner  campaign1
@@ -183,6 +184,7 @@ data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
 data/darklaunch/combat.minionRead.json  credit-runner  inputminion-a
 data/darklaunch/input.hotkeyMap.json  credit-runner  inputminion-b
 data/darklaunch/input.planner.json  credit-runner  inputminion-b
+data/darklaunch/ui.managementFast.json  credit-runner  mgmtgrad
 data/heroes/  live-agent  legitcli
 data/input/caps/  live-agent  inputl3
 data/input/caps_test.go  live-agent  inputl3
@@ -245,6 +247,7 @@ docs/knobs.md  credit-runner  cainfix3
 docs/knobs.md  credit-runner  cuberetire
 docs/knobs.md  credit-runner  dlv-upkeep-state
 docs/knobs.md  credit-runner  inputminion-a
+docs/knobs.md  credit-runner  mgmtgrad
 docs/knobs.md  live-agent  arbmig
 docs/legit.md  credit-runner  legitbit
 docs/live1.md  live-agent  live1
@@ -273,6 +276,7 @@ docs/probes/town-plan-stage3-2026-11-22.md  live-agent  town5
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/autoflip.md  credit-runner  led1
 docs/process/dark-launch.md  credit-runner  led1
+docs/process/management-fast-path.md  credit-runner  mgmtgrad
 docs/process/pg-ledger-ops.md  credit-runner  pgledgeron
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground-status.md  credit-runner  pgpage
@@ -351,6 +355,8 @@ internal/bot/loop.go  live-agent  arbmig
 internal/bot/observe.go  credit-runner  replan
 internal/bot/questboard.go  credit-runner  boardsidestart
 internal/bot/questboard.go  live-agent  bsmdef
+internal/bot/recall.go  credit-runner  mgmtgrad
+internal/bot/recall_test.go  credit-runner  mgmtgrad
 internal/bot/replan_level_test.go  credit-runner  replan
 internal/bot/routeguard.go  live-agent  bsmdef
 internal/bot/runner.go  credit-runner  arbitergrad
@@ -432,6 +438,7 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/diffready/  credit-runner  fix4
 internal/env  credit-runner  cuberetire
+internal/env/  credit-runner  mgmtgrad
 internal/env/tuning.go  credit-runner  admissiongrad
 internal/env/tuning.go  credit-runner  arbitergrad
 internal/env/tuning.go  credit-runner  inputminion-a
@@ -451,6 +458,7 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/input/repairverbs.go  credit-runner  inputl4
 internal/input/useitem.go  live-agent  inputl3
 internal/input/useitem_test.go  live-agent  inputl3
+internal/invdesk/  credit-runner  mgmtgrad
 internal/invdesk/mercverbs.go  credit-runner  uib9
 internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
@@ -543,6 +551,7 @@ internal/watch/onboardingtour_test.go  credit-runner  onboardtour
 internal/watch/panels.go  credit-runner  uis6
 internal/watch/policypreview_test.go  live-agent  epic-class-necromancer
 internal/watch/policysheet_test.go  live-agent  epic-class-necromancer
+internal/watch/recallapi_test.go  credit-runner  mgmtgrad
 internal/watch/serve.go  credit-runner  fix4
 internal/watch/serve.go  credit-runner  uis6
 internal/watch/serve_test.go  credit-runner  fix4
@@ -597,6 +606,7 @@ tools/friendpack/install.sh  credit-runner  cut012
 tools/friendpack/pack_test.go  credit-runner  cut012
 tools/hero-kit/  credit-runner  legitplan
 tools/hero-kit/  live-agent  legitcli
+tools/itemverbs/  credit-runner  mgmtgrad
 tools/knobdump  credit-runner  cuberetire
 tools/provingground/arbiter-outcomes/  live-agent  arbmig
 tools/provingground/earned  credit-runner  pgearned
@@ -609,6 +619,7 @@ tools/provingground/pgenv.sh  credit-runner  pgledgeron
 tools/provingground/pgenv_test.sh  credit-runner  pgledgeron
 tools/provingground/run.sh  credit-runner  pgledgeron
 tools/provingground/scenarios  credit-runner  pgfix
+tools/provingground/scenarios/  credit-runner  mgmtgrad
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  clsfix
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  ownerdec

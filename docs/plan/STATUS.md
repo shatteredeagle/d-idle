@@ -85,6 +85,7 @@
 | upgrade-remake-trace | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-trace` |
 | itemgen-cubemods | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-cubemods` |
 | itemgen-rare | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-rare` |
+| mgmtgrad | proposed | - | `internal/env/`<br>`internal/bot/recall.go`<br>`internal/bot/recall_test.go`<br>`internal/invdesk/`<br>`internal/watch/recallapi_test.go`<br>`cmd/d2bot/invverbs.go`<br>`data/darklaunch/ui.managementFast.json`<br>`docs/knobs.md`<br>`docs/process/management-fast-path.md`<br>`tools/provingground/scenarios/`<br>`tools/itemverbs/` | - |
 | inputminion-a | proposed | - | `internal/combat/minionread.go`<br>`internal/combat/minions.go`<br>`internal/combat/fighter.go`<br>`internal/combat/minions_test.go`<br>`internal/combat/necro_data_test.go`<br>`internal/combat/censusdiff_test.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`data/darklaunch/combat.minionRead.json` | - |
 | itemoracle-twin | proposed | - | `docs/research/itemgen-oracle.md` | - |
 | inputminion-b | proposed | - | `internal/d2dcombat/rig.go`<br>`cmd/d2bot/invverbs.go`<br>`internal/env/tuning_input.go`<br>`internal/combat/plannerclass_test.go`<br>`data/darklaunch/input.planner.json`<br>`data/darklaunch/input.hotkeyMap.json` | - |
@@ -229,6 +230,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- e1f391fb2 11-28 22:12 `Merge agent/mgmtgrad2: mgmtgrad: regenerate setup golden (manage.* and vaultequip triggers lost the knob)` (mgmtgrad2)
 - 7f55aa287 11-28 21:55 `Merge agent/warpgrad: Merge branch 'main' into warpgrad` (warpgrad)
 - f1eb18585 11-28 21:54 `Merge branch 'main' into warpgrad` (-)
 - af7e3bdbb 11-28 21:52 `Merge agent/itemgen-fix3: Merge branch 'main' into itemgen-fix3` (itemgen-fix3)
@@ -238,5 +240,4 @@
 - 778ee3d74 11-28 21:31 `Merge agent/inputminion: inputminion-b: graduate input.planner, record the input.hotkeyMap finding` (inputminion)
 - 5cc8af583 11-28 21:28 `Merge remote-tracking branch 'origin/main' into agent/itemgen-fix3` (-)
 - cb4e23d87 11-28 21:16 `Merge agent/itemgen-fix2: Merge branch 'main' into itemgen-fix2` (itemgen-fix2)
-- 4682ef321 11-28 21:15 `Merge branch 'main' into itemgen-fix2` (-)
 <!-- statusgen:end -->
