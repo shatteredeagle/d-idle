@@ -33,7 +33,9 @@ Suggested wording, neutral: "We keep a fork of d2d for an idle-play bot. Part 1 
 | F10 | vault verbs | d.idle only | M | built, on sandboxes | keep fork-only |
 | F11 | vault gold pay / credit, price | d.idle only | S to M | built, one flaky test | keep fork-only |
 | F12 | direct equip verbs | d.idle only | S to M | built | keep fork-only |
-| F13 | `--ladder-runewords` | deliberate deviation | S | built, off everywhere | offer, expect decline |
+| F13 | `--ladder-runewords` (old single row) | SUPERSEDED 2026-11-29 by L1 and L2 below | S | see L1, L2 | superseded |
+| L1 | ladder cube recipes and ladder uniques taken by default (no flag) | fidelity (single player takes them) | S | PREPARED `prep/L1` on upstream `52b4e211d` (private remote) ([prs/L1.md](prs/L1.md)); live check pending | PR, fidelity text, when the user says go |
+| L2 | `--ladder-runewords` | feature beyond game.exe, off by default | S | PREPARED `prep/L2` on upstream `52b4e211d`, independent of L1 ([prs/L2.md](prs/L2.md)) | offer, expect decline |
 | F14 | atomic save | data-loss fix | M | PREPARED `prep/F14-fix` (`5a66df37f`): test fails on upstream main, passes with it; presubmit --quick 0 FAIL; full presubmit pending ([prs/F14.md](prs/F14.md)) | offer first of Part 2 |
 | F15 | `cube make` dry transmute | tooling | S to M | built, not rolled out | offer after I1..I6 |
 
@@ -55,7 +57,7 @@ Shared prerequisites for I1..I6 (S: [../probes/upstream-sync-2026-11-29.md](../p
 
 Fork commits that are fidelity work but not a candidate: `06d932afd` (the rare roll, FUN_005c1bf0) is superseded by upstream's own port (#730, not ours; S sync doc); `e574f1b1a` (a failed unique or set multiplies durability only where FUN_00629930 says the item has some) was not found in the integration diff, so it is either in upstream's port or was dropped in the hand merge (U; check before any rare-roll follow-up).
 
-Fidelity leads with no fork commit yet (not candidates until built and proven): the cube's ladder-flagged recipes are refused in every d2d game, while the higher rune upgrades are said to work offline in the original (S, bot repo docs/items.md Q1; U on game.exe's check); Tyrael's door at Duriel's death (fork-requests 2026-11-28, C1); a raised monster's resurrect mode, the hire list made once per NPC, Pierce rows on the last-unit rule ([pr-queue.md](pr-queue.md) rows 4 to 6).
+Fidelity leads with no fork commit yet (not candidates until built and proven): Tyrael's door at Duriel's death (fork-requests 2026-11-28, C1); a raised monster's resurrect mode, the hire list made once per NPC, Pierce rows on the last-unit rule ([pr-queue.md](pr-queue.md) rows 4 to 6).
 
 ## Part 2: features beyond game.exe (for the maintainer to choose; no PR without his word and the user's go)
 
@@ -75,7 +77,7 @@ Each draft has the same sections: what and why, interface, tests, files touched,
 | F10 | Vault verbs: whole item records out of and into the game (list, take, vault, create with a key, decode, ledger) plus the item id counter fix | off (`--vault-verbs`) | [fork-vault-verbs.md](drafts/fork-vault-verbs.md) | 16 commits (listed) | built, tested (V `vault_verbs_d2d`), on sandboxes (S) |
 | F11 | Vault gold: `debug paygold` / `creditgold` (stash gold, once per order id), `item price` | off (`--vault-pay`) | [fork-vault-gold.md](drafts/fork-vault-gold.md) | `ee5d28811`, `384c0ffd9`, `de0aef2b5`, `63b1cecde` | built; `paygold_d2d` fail, pass, pass (flake U); on sandboxes (S) |
 | F12 | Direct equip: wear a record on a body slot, answer the displaced one | off (item / lab / vault flags) | [fork-direct-equip.md](drafts/fork-direct-equip.md) | `b057d7dd8`, `99504e0b5`, `13564adf6`, `4c5d1ae03` | built, tested (S); order-id safety not built |
-| F13 | `--ladder-runewords`: the Runes.txt ladder rows (Spirit, Insight, ...) accepted offline; d.idle mode by user decision (bot ADR 0024); offline players who want them | off | [fork-ladder-runewords.md](drafts/fork-ladder-runewords.md) | `eecc5c666` | built, unit-tested; enabled nowhere (answer below) |
+| F13 | SUPERSEDED by L2 (runewords) and L1 (cube, uniques): see the two rows under Part 1 | off | [fork-ladder-runewords.md](drafts/fork-ladder-runewords.md) (old draft) | `eecc5c666` | see L1, L2 |
 | F14 | Atomic save: temp file, checked writes, fsync, rename, `.bak` only of a whole save; fixes a 0-byte hero on a full disk for every player | always (bug fix) | [fork-atomic-save.md](drafts/fork-atomic-save.md) | `f93afaed4` | built, tested (V `test_save_file`, `save_atomic_d2d`), on sandboxes since 2026-11-28 (S); Windows U |
 | F15 | `cube make`: a dry transmute answering recipe, consumed inputs and outputs, `det=0|1`; cube planning; recipe browsers and tests | no flag (read) | [fork-cube-make.md](drafts/fork-cube-make.md) | `ac945d804`, `4bf2537eb`, `5619dac3b`, `1475e4828` | built, tested (V `test_cube_make`, `cubemake_d2d`); in no running binary (integration not rolled out) |
 
@@ -86,6 +88,8 @@ Not offered (fork identity or upkeep, no draft): the d.idle window icon and Stea
 `554cff0ee` (2026-11-22, the fork's mirror of upstream's Town to ClientSession rename) also replaced text inside string literals: the level-type names `"1 Town"` .. `"5 Town"` in `apps/d2d/load.cpp` (matched against AutoMap.txt's LevelName) became `"1 ClientSession"` .., and `skillpad::portal_name` in `apps/d2d/skills/pad.hpp` compares a skill name with `"ClientSession Portal"` instead of `"Town Portal"` (V: `git diff upstream/main...` and `git grep` on both refs). Upstream has the original strings. The commit is an ancestor of the sandbox build's base `418eb9319` (V `merge-base --is-ancestor`), so every running fork binary carries it. Effect U: the town automap rows likely lose their level type, and the Town Portal skill on the skill pad and touch paths likely stops routing through the tome; the bot's own portal verb (F9) does not use this path (U). Fix: restore the two literals (and the comments) on the next fork branch; a one-line regression test per literal.
 
 ## Is `--ladder-runewords` fully built, and is it on anywhere?
+
+> status: partly superseded 2026-11-29: the cube recipes and uniques are the fidelity PR L1 (default on, no flag), the runewords the feature PR L2 ([prs/L1.md](prs/L1.md), [prs/L2.md](prs/L2.md)).
 
 - Fork side: built and unit-tested (`eecc5c666`, carried into `item_gen.hpp` / `rules.cpp` on the integration branch, V source read). It covers runewords only: ladder-flagged cube recipes stay refused with the switch on (V `cube.cpp`), there is no `caps` name for it, and a runeword kept across a load with the switch off was not checked (U).
 - Bot side: built. Knob `items.ladderRunewords` (default 0, ledger row "by design"), the managed d2d start adds `--ladder-runewords` when the knob is 1 (V `cmd/d2bot/d2dbackend.go`), the data layer, planner table (Paladin, Sorceress: Spirit, Insight) and advisor honour it, the Return screen shows the rule. Gap: the advisor also counts ladder-flagged rune upgrades under the knob, which the fork switch does not unlock.
