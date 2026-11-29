@@ -4,6 +4,8 @@
   flip.py <instance> <knob>=<value> [<knob>=<value> ...] --why TEXT [--window 24h] [--dry-run]   flip a bundle, open ONE window
   flip.py bisect <instance> --without KNOB                                  the last bundle of the instance minus one knob (a re-flip line)
   flip.py <instance> <knob>=<value> ... --reflip                            also accept an `enabled` row (sandbox on, code default still 0)
+  flip.py <instance> loot.vaultTabs=1 ... --why TEXT --clear-vault [--force-clear] [--dry-run]   the same flip, but the OLD vault is cleared first
+                                                                (backup, stop, `d2bot ops vault clear`, start, flip; tools/flip/vault_reset.py)
   flip.py watch [--interval 60] [--once] [--daemon]                         poll every open window; revert or close (--daemon: never exits, for the unit)
   flip.py watch --install-unit [--write]                                    print (or write) a systemd user unit for the watcher; never enables it
   flip.py status                                                            open windows (end and minutes left, EST), watcher, ledger state
@@ -42,6 +44,8 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "darklaunch"))
 import ledger as L  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vault_reset as VR  # noqa: E402
 
 MAX_WRITE_B64 = 100000  # the text rides in a command line
 PROBE_S = 20  # `docker inspect` before a flip: fail fast on a wrong transport
@@ -724,6 +728,8 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true", help="with --install-unit: write the unit file (never enables it)")
     ap.add_argument("--reflip", action="store_true", help="also accept ledger rows with status enabled")
     ap.add_argument("--commit-ledger", action="store_true", help=argparse.SUPPRESS)  # retired (led1): old command lines still parse
+    ap.add_argument("--clear-vault", action="store_true", help="clear the old vault of the sandbox first (needs loot.vaultTabs=1)")
+    ap.add_argument("--force-clear", action="store_true", help="with --clear-vault: also on a sandbox that already has loot.vaultTabs on")
     ap.add_argument("--dry-run", action="store_true", help="print every step, write and restart nothing")
     a = ap.parse_args(argv)
     env = load_env()
@@ -764,10 +770,15 @@ def main(argv=None):
                     knobs[knob] = float(v)
                 except ValueError:
                     raise FlipError(f"value {v!r} of {knob} is not a number (tuning overrides are numbers)")
-            f.flip(a.args[0], knobs, a.why, parse_window(a.window))
+            if a.clear_vault:
+                VR.run(f, f.make, a.args[0], knobs, a.why, parse_window(a.window), names.alias(a.args[0]), env, force_clear=a.force_clear)
+            elif a.force_clear:
+                raise FlipError("--force-clear goes with --clear-vault")
+            else:
+                f.flip(a.args[0], knobs, a.why, parse_window(a.window))
             if not a.dry_run:
                 print(f"ledger: trial state written to {ledger.state}; nothing to commit")
-    except FlipError as e:
+    except (FlipError, VR.ResetError) as e:
         print(f"flip: {e}", file=sys.stderr)
         return 1
     return 0

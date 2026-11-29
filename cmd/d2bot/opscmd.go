@@ -34,6 +34,7 @@ const opsUsage = `usage: d2bot ops quest status [--json] [--why]
        d2bot ops log [--tail N] [--grep REGEXP] [--file PATH]   (the bot's own log file, read only, no socket; default N 50)
        d2bot ops vault check --dir DIR [--items FILE] [--json]   (the dry run of a vault repair: read only, no socket; DIR is
                                                               <data>/vaults/<hero>/vault; FILE: the hero's item bytes, one hex a line)
+       d2bot ops vault clear --dir DIR --reason R --confirm   (moves the vault to DIR.cleared-<UTC ts>, never deletes; refused while a bot holds it)
        d2bot ops quest wait <quest> [--chunk ID] [--timeout 600]
 flags: --sock PATH (default $D2BOT_OPERATOR_SOCK, else the sandbox container's state directory)`
 
@@ -321,6 +322,9 @@ func opsLog(args []string, out io.Writer) (int, error) {
 // records they do not hold), read from the files of one hero's vault directory. It changes nothing and needs no socket.
 // Exit 0: clean, 1: findings or unreadable, 2: usage.
 func opsVault(args []string, out io.Writer) (int, error) {
+	if len(args) > 0 && args[0] == "clear" {
+		return opsVaultClear(args[1:], out)
+	}
 	if len(args) == 0 || args[0] != "check" {
 		return 2, errors.New(opsUsage)
 	}
