@@ -209,7 +209,7 @@ func (f *VaultFilter) CheckBases(c *Catalog) Errors {
 	known := c.Codes()
 	var es Errors
 	for _, code := range sortedMapKeys(f.Bases) {
-		if !known[code] {
+		if baseCodeOK(code) && !known[code] { // a malformed code is Check's finding
 			es = append(es, Error{Path: "filter.bases." + code, Msg: "unknown base item"})
 		}
 	}
