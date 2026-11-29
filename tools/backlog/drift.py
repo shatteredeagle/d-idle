@@ -9,9 +9,12 @@ One line per finding, "<code> TASK-N <card> [<status>]: <what>":
   C  In Progress, owns: paths exist, no commit on --ref (or HEAD) touched them in the last --days days
   D  a merge subject on --ref names the task (Merge agent/<card>, or task-N / TASK-N) but the task is not Done
 --summary prints the one-line CI form (tools/ci/check.sh; a warning only, the exit code is always 0).
+--json prints {"ref", "total", "counts": {code: n}, "ids": {code: [TASK-N, ...]}} for a timer or loop to read.
+D matches every card of a branch group (several cards with the same `branch:`), not only one.
 Standard library only. docs/backlog-howto.md, "Drift report".
 """
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -69,13 +72,16 @@ def report(repo, ref=None, days=14):
             if not git(repo, "log", "-1", "--since=%d.days" % days, "--format=%h", ref, "--", *t["owns"]).strip():
                 add("C", t, "no commit touching its owns paths in the last %d days" % days)
     by_card = {t["card"]: t for t in tasks if t["card"]}
-    by_branch = {t["branch"]: t for t in tasks if t["branch"]}
+    by_branch = {}
+    for t in tasks:
+        if t["branch"]:
+            by_branch.setdefault(t["branch"], []).append(t)
     by_id = {t["id"]: t for t in tasks}
     seen = set()
     for subj in git(repo, "log", ref, "--merges", "--format=%s").splitlines():
         hits = []
         for b in re.findall(r"\b(agent/[\w.-]+)", subj):
-            hits.append(by_branch.get(b) or by_card.get(b[len("agent/"):]))
+            hits += by_branch.get(b) or [by_card.get(b[len("agent/"):])]
         for n in re.findall(r"\btask-(\d+)\b", subj, re.I):
             hits.append(by_id.get("TASK-" + n))
         for t in hits:
@@ -85,14 +91,23 @@ def report(repo, ref=None, days=14):
     return lines
 
 
+def as_json(lines, ref):
+    ids = {c: [ln.split()[1] for ln in lines if ln.startswith(c + " ")] for c in "ABCD"}
+    return {"ref": ref, "total": len(lines), "counts": {c: len(v) for c, v in ids.items()}, "ids": ids}
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--repo", default=".")
     ap.add_argument("--ref", default="origin/main")
     ap.add_argument("--days", type=int, default=14)
     ap.add_argument("--summary", action="store_true", help="CI warning form: counts per code and the first findings, prefixed 'WARN drift'")
+    ap.add_argument("--json", action="store_true", help="counts and task ids per code as one JSON object")
     a = ap.parse_args(argv)
     lines = report(a.repo, a.ref, a.days)
+    if a.json:
+        print(json.dumps(as_json(lines, a.ref), sort_keys=True))
+        return 0
     if not a.summary:
         for ln in lines:
             print(ln)
