@@ -322,6 +322,7 @@ func vaultFixture() http.Handler {
 }
 
 func mountVault(m *http.ServeMux) {
+	mountLootFilter(m)
 	h := vaultFixture()
 	for _, p := range watch.VaultRoutes {
 		m.Handle(p, h)

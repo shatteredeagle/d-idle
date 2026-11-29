@@ -72,7 +72,7 @@ export function mountShop(d) {
   const el = (tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const btn = (label, key, variant) => { const b = el('button', 'd-btn', label); b.type = 'button'; b.dataset.size = 'md'; if (key) b.dataset.key = key; if (variant) b.dataset.variant = variant; return b; };
   const S = { tv: null, tab: '', items: [], shop: null, lf: null, help: {}, keys: {}, armed: '', ver: -1, opened: false, sheet: '', msg: '', msgLevel: '' };
-  const wantShop = !!d.openShop;
+  const wantShop = !!d.openShop, wantFilter = !!d.openFilter;
 
   const wrap = el('div', 'vt-sheet vs-sheet'); wrap.hidden = true;
   const card = el('div', 'vt-sheet-card vs-card'); card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true');
@@ -127,6 +127,7 @@ export function mountShop(d) {
       bar.appendChild(sb);
     }
     if (wantShop && !S.opened && unlocked()) { S.opened = true; openShop(null); } // ?shop=1: the reveal overlay's Show me
+    if (wantFilter && !S.opened && filterOpen()) { S.opened = true; openFilter(null); } // ?filter=1: the picture run opens the panel
   }
   function drawExt() {
     const t = tabById(S.tab);
@@ -366,6 +367,6 @@ async function boot() {
   const base = cfg.answerBase || (cfg.answerPort ? location.protocol + '//' + location.hostname + ':' + cfg.answerPort : '');
   const send = (method, p, b) => fetch(base + p, { method, credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) })
     .then(async (r) => ({ status: r.status, body: await json(r) })).catch(() => null);
-  mountShop({ doc, root: doc.getElementById('vt-root'), texts, get, send, overlays: ov, openShop: qs.get('shop') === '1' });
+  mountShop({ doc, root: doc.getElementById('vt-root'), texts, get, send, overlays: ov, openShop: qs.get('shop') === '1', openFilter: qs.get('filter') === '1' });
 }
 if (typeof document !== 'undefined' && document.body && document.body.dataset && document.body.dataset.vault !== undefined) boot();
