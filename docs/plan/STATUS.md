@@ -84,6 +84,7 @@
 | upgrade-remake-trace | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-trace` |
 | itemgen-cubemods | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-cubemods` |
 | itemgen-rare | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-rare` |
+| lootspec2 | in-progress | - | `docs/design/loot-vault-player-agency-2026-11-28.md`<br>`docs/design/vault-tabs-2026-11-28.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -224,6 +225,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 032d07799 11-28 20:54 `Merge agent/lootspec2: lootspec2: v1 spec revised to v2 (change map, superseded notes), card result` (lootspec2)
 - 8e00cd49b 11-28 20:33 `Merge agent/itemgen-fix1: Merge branch 'main' into itemgen-fix1` (itemgen-fix1)
 - 38ceac4c5 11-28 20:32 `Merge branch 'main' into itemgen-fix1` (-)
 - 941ee7e26 11-28 20:28 `Merge agent/itemgen-gaps: Merge branch 'main' into itemgen-gaps` (itemgen-gaps)
@@ -233,5 +235,4 @@
 - f7b392dd7 11-28 20:14 `Merge agent/ledenable5: darklaunch: loot.rulesEngine, quests.layoutRead enabled` (ledenable5)
 - b63988b0e 11-28 19:52 `Merge agent/admissiondiff: Merge branch 'main' into admissiondiff` (admissiondiff)
 - 59559d6ae 11-28 19:49 `Merge branch 'main' into admissiondiff` (-)
-- 3550a0562 11-28 19:36 `Merge agent/mgmtfix: Merge branch 'main' into mgmtfix` (mgmtfix)
 <!-- statusgen:end -->
