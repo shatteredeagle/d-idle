@@ -543,8 +543,7 @@
         "goals": "campaign",
         "knobs": {
           "loot.vaultKeep": 1,
-          "loot.vaultEquip": 1,
-          "ui.managementFast": 1
+          "loot.vaultEquip": 1
         },
         "api": [
           {
@@ -649,7 +648,6 @@
         "knobs": {
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1,
-          "ui.managementFast": 1,
           "identify.policy": 2
         },
         "api": [
@@ -748,7 +746,6 @@
         "knobs": {
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1,
-          "ui.managementFast": 1,
           "loot.vaultRevealGold": 1,
           "identify.policy": 1
         },

@@ -54,7 +54,7 @@ type MoverVerbs interface {
 // VerbMover implements Mover and HowSource on a backend that may offer the verbs.
 type VerbMover struct {
 	Verbs MoverVerbs
-	On    func() bool // the knob ui.managementFast
+	On    func() bool // nil: off (cmd/d2bot: on unless a named run)
 	// InputCaps, when it returns true (the knob input.planner), lets the input.* capability names stand for the lab names.
 	InputCaps func() bool
 	// Fresh reads a snapshot taken now; Settle polls it for the end state after a verb (the verb answers "queued").

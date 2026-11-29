@@ -174,9 +174,8 @@ var _ FastVerbs = Serial{}
 // FastLane is the lane's configuration (Desk.SetFast). Verbs should be a Serial over the shared Channel.
 type FastLane struct {
 	Verbs FastVerbs
-	On    func() bool // the knob ui.managementFast; nil: off
-	// Instant is the knob ui.managementFast (default 0): the lane has its own switch because the verbs may be on for the bot's
-	// own executors long before the instant lane has been seen working live. nil: off.
+	On    func() bool // item verbs on; nil: off (cmd/d2bot: on unless a named run)
+	// Instant: the instant lane is on; nil: off.
 	Instant func() bool
 	// Named says the process is a named run (D2BOT_RUN: gate, soak, drill): the lane is off there (the crutch rule, user
 	// decision pending, docs/design/item-verbs.md section 10). nil: not named.
@@ -225,9 +224,9 @@ func (f *FastLane) now() time.Time {
 func (f *FastLane) why(s *d2.Snapshot) string {
 	switch {
 	case f.Instant == nil || !f.Instant():
-		return "instant actions are off (knob ui.managementFast)"
+		return "instant actions are off"
 	case f.Verbs == nil || f.On == nil || !f.On():
-		return "item verbs are off (knob ui.managementFast)"
+		return "item verbs are off"
 	case f.Named != nil && f.Named():
 		return "a named run: instant actions are off"
 	case s == nil || s.Player == nil:
@@ -335,7 +334,7 @@ func waitOf(r Request, inTown bool) string {
 // InstantView is what would run at once right now (API schema 9). Why says why nothing would ("" = the lane is open);
 // Done counts the requests this process finished, by how.
 type InstantView struct {
-	Enabled  bool           `json:"enabled"` // the knob ui.managementFast; false: the UI uses the queue path
+	Enabled  bool           `json:"enabled"` // false: the UI uses the queue path
 	Equip    bool           `json:"equip"`
 	Unequip  bool           `json:"unequip"`
 	Move     bool           `json:"move"` // the backend has the pack move verb; the desk has no pack-to-pack request yet (docs)
