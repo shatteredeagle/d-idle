@@ -71,9 +71,13 @@ class T(unittest.TestCase):
             def run(cmd, **kw):
                 calls.append(cmd)
                 return SimpleNamespace(returncode=0, stdout=f"File: {f}\n", stderr="")
-            rc = new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "-l", "T0", "--ac", "s"], run=run,
-                               git_branch=lambda: "agent/c", tasks_dir=d)
+            ms = Path(d) / "ms"
+            ms.mkdir()
+            (ms / "m-5 - vault-tabs.md").write_text("---\nid: m-5\ntitle: \"Vault tabs\"\n---\n")
+            rc = new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "-l", "T0", "--ac", "s",
+                                "--milestone", "vault TABS"], run=run, git_branch=lambda: "agent/c", tasks_dir=d, milestones_dir=ms)
             self.assertEqual(rc, 0)
+            self.assertEqual(calls[0][calls[0].index("--milestone") + 1], "m-5")
             self.assertIn("--ac", calls[0])
             self.assertIn("medium", calls[0])
             self.assertIn("credit-runner", calls[0])
@@ -104,10 +108,28 @@ class T(unittest.TestCase):
             f.write_text(FM)
             err = io.StringIO()
             with contextlib.redirect_stderr(err):
-                new_task.main(["t", "--card", "c2", "--owns", "a", "--component", "bot", "--kind", "bug", "--branch", "agent/c"],
+                new_task.main(["t", "--card", "c2", "--owns", "a", "--component", "bot", "--kind", "bug", "--branch", "agent/c",
+                               "--no-milestone", "scratch card of a test"],
                               run=lambda *a, **k: SimpleNamespace(returncode=0, stdout=f"File: {f}\n", stderr=""), tasks_dir=d)
             self.assertIn("TASK-1", err.getvalue())
             self.assertIn("branch: agent/c\n", f.read_text())
+            self.assertIn('no_milestone: "scratch card of a test"', f.read_text())
+
+    def test_milestone_required_or_from_branch(self):
+        with tempfile.TemporaryDirectory() as d:
+            ms = Path(d)
+            (ms / "m-5 - vault-tabs.md").write_text("---\nid: m-5\ntitle: Vault tabs\n---\n")
+            (ms / "m-10 - tooling.md").write_text("---\nid: m-10\ntitle: Backlog and merge tooling\n---\n")
+            self.assertEqual(new_task.resolve_milestone("m-10", "", ms), ("m-10", ""))
+            self.assertEqual(new_task.resolve_milestone(None, "agent/tabshop", ms), ("m-5", ""))
+            self.assertEqual(new_task.resolve_milestone(None, "agent/boardfix3", ms), ("m-10", ""))
+            mid, err = new_task.resolve_milestone(None, "agent/whatever", ms)
+            self.assertIsNone(mid)
+            self.assertIn("--no-milestone", err)
+            self.assertIn("unknown milestone", new_task.resolve_milestone("m-99", "", ms)[1])
+            with self.assertRaises(SystemExit):
+                new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--branch", "agent/whatever"],
+                              run=lambda *a, **k: self.fail("CLI must not run"), tasks_dir=d, milestones_dir=ms)
 
     def test_owns_required(self):
         with self.assertRaises(SystemExit):

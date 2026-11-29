@@ -82,7 +82,7 @@ def summary(root):
             "open_boxes": sum(c["open_boxes"] for c in cs),
             "next": [f"{c['id']} {c['card']}" for c in nxt[:3]],
         })
-    out.sort(key=lambda m: (m["total"] > 0 and m["done"] == m["total"], m["newest"] and -int(m["newest"].replace("-", "")), task_num(m["id"])))
+    out.sort(key=lambda m: (m["total"] > 0 and m["done"] == m["total"], -int(m["newest"].replace("-", "")) if m["newest"] else 0, task_num(m["id"])))
     return out
 
 

@@ -9,6 +9,7 @@ share one branch (docs/backlog-howto.md, "One branch, many cards"). For each car
   - every acceptance box ticked, or `partial: true` with a `partial_reason:` line. An unticked box that only asks for a live
     check does not count when at least one box is ticked (the auto-done live-check rule; those boxes move to docs/live-checks.md).
 A branch with no card carrying its `branch:` is a problem too: auto-done cannot match it reliably.
+A card without a `milestone:` (and no `no_milestone:` reason) is always a WARN, never a failure (milestone_warnings).
 One line per problem. WARN only and exit 0 by default; CARDSTATE_STRICT=1 prints FAIL and exits 1.
 Branches that are not agent/* are skipped. Called by tools/ci/check.sh and the merge preflight. Standard library only.
 """
@@ -64,6 +65,14 @@ def problems(path, fm):
     return out
 
 
+def milestone_warnings(repo, branch):
+    out = []
+    for f, fm in cards_of(repo, branch):
+        if not fm.get("milestone") and not fm.get("no_milestone", "").strip():
+            out.append("%s: no milestone: (backlog task edit N -m m-K; one milestone per initiative)" % fm.get("id", f.name).upper())
+    return out
+
+
 def run(repo, branch):
     """-> (problem lines, number of cards)."""
     cards = cards_of(repo, branch)
@@ -88,6 +97,8 @@ def main(argv=None):
     lines, n = run(a.repo, branch)
     for ln in lines:
         print(("FAIL" if strict else "WARN") + " cardstate: " + ln)
+    for ln in milestone_warnings(a.repo, branch):
+        print("WARN cardstate: " + ln)
     if not lines:
         print("cardstate ok (%s, %d card(s))" % (branch, n))
     return 1 if strict and lines else 0
