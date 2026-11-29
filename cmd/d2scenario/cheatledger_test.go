@@ -20,6 +20,8 @@ func TestRunLedgerSetupBeforeMarkerAndCount(t *testing.T) {
 		b.Write(append(j, '\n'))
 	}
 	b.WriteString("not json\n")
+	j, _ := json.Marshal(ledgerLine{Time: "2026-11-29T03:00:01Z", Verb: "selfcheck", Reason: "READ-ONLY hero self-check"})
+	b.Write(append(j, '\n'))
 	if err := os.WriteFile(setup, []byte(b.String()), 0o644); err != nil {
 		t.Fatal(err)
 	}

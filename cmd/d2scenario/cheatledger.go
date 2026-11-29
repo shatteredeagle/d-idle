@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"strings"
 	"time"
 
 	"d2lod-bot/internal/cheat"
@@ -27,8 +28,8 @@ func startRunLedger(path, setupLedger, run, inst, hero string, now time.Time) (*
 		sc.Buffer(make([]byte, 0, 64*1024), 1<<20)
 		for sc.Scan() {
 			var s ledgerLine
-			if json.Unmarshal(sc.Bytes(), &s) != nil || s.Verb == "" {
-				continue
+			if json.Unmarshal(sc.Bytes(), &s) != nil || s.Verb == "" || strings.HasPrefix(s.Reason, "READ-ONLY") {
+				continue // the self-check is a read (validate.go), not a write
 			}
 			at, err := time.Parse(time.RFC3339, s.Time)
 			if err != nil {
