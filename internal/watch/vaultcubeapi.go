@@ -14,6 +14,11 @@ import (
 // {ids, key, ver?} combines the chosen vault records, on the answer listener's gate. The key makes the POST idempotent:
 // the same key answers the same order and never combines twice. The desk is late-bound (the d2bot wiring binds the
 // hero's *vaultcube.Desk).
+//
+// The same POST with op "put" ({op, cver, put:[{id, x?, y?}]}) or "take" ({op, cver, take:[id]}) changes the cube's
+// contents (card vaultcubedrawer, vaultcube/slots.go): answer listener only, all or none against the cube version cver,
+// one audit line per change in the bot log ("vault cube: put ..." / "vault cube: take ..."). The reply carries the
+// cube view (VaultCubeReply.Cube) so the page redraws from the server's answer.
 
 const VaultCubeRoute = "/api/vault/cube"
 
@@ -21,6 +26,11 @@ const VaultCubeRoute = "/api/vault/cube"
 type VaultCubeDesk interface {
 	View() vaultcube.View
 	Combine(ctx context.Context, r vaultcube.Request) (*vaultcube.Order, error)
+}
+
+// VaultCubeSlotter is the optional slot side of a desk (*vaultcube.Desk has it).
+type VaultCubeSlotter interface {
+	Slots(r vaultcube.Request) (vaultcube.View, error)
 }
 
 // VaultCubeAPI holds the desk once it exists.
@@ -42,6 +52,7 @@ type VaultCubeReply struct {
 	Code    string           `json:"code,omitempty"`
 	Error   string           `json:"error,omitempty"`
 	Order   *vaultcube.Order `json:"order,omitempty"`
+	Cube    *vaultcube.View  `json:"cube,omitempty"` // a put or take: the cube as it stands after it (or before it, refused)
 }
 
 // cubeStatus maps a refusal code to its HTTP status. A recipe answer (norecipe, cannot_yet) is a normal outcome of
@@ -54,7 +65,7 @@ func cubeStatus(code string) int {
 		return http.StatusForbidden
 	case vaultcube.ErrPending.Code:
 		return http.StatusAccepted
-	case vaultcube.ErrKey.Code, vaultcube.ErrInput.Code:
+	case vaultcube.ErrKey.Code, vaultcube.ErrInput.Code, vaultcube.ErrFootprint.Code:
 		return http.StatusBadRequest
 	case vaultcube.ErrNoEngine.Code, vaultcube.ErrEngine.Code:
 		return http.StatusServiceUnavailable
@@ -91,6 +102,10 @@ func (a *VaultCubeAPI) PostHandler(o AnswerOptions) http.Handler {
 			writeJSON(w, http.StatusServiceUnavailable, VaultCubeReply{Code: "off", Error: "the vault cube is not available yet"})
 			return
 		}
+		if b.Op == vaultcube.OpPut || b.Op == vaultcube.OpTake {
+			a.slots(w, d, b)
+			return
+		}
 		order, err := d.Combine(r.Context(), b)
 		rep := VaultCubeReply{OK: err == nil, Order: order}
 		if order != nil {
@@ -107,4 +122,24 @@ func (a *VaultCubeAPI) PostHandler(o AnswerOptions) http.Handler {
 		}
 		writeJSON(w, status, rep)
 	})
+}
+
+// slots answers a put or take: 200 with the new cube, or the typed refusal with the cube as it stands.
+func (a *VaultCubeAPI) slots(w http.ResponseWriter, d VaultCubeDesk, b vaultcube.Request) {
+	sl, ok := d.(VaultCubeSlotter)
+	if !ok {
+		writeJSON(w, http.StatusServiceUnavailable, VaultCubeReply{Code: "off", Error: "this bot cannot fill the cube"})
+		return
+	}
+	v, err := sl.Slots(b)
+	if err == nil {
+		writeJSON(w, http.StatusOK, VaultCubeReply{OK: true, Cube: &v})
+		return
+	}
+	var e *vaultcube.Error
+	if !errors.As(err, &e) {
+		e = &vaultcube.Error{Code: "internal", Text: err.Error()}
+	}
+	now := d.View()
+	writeJSON(w, cubeStatus(e.Code), VaultCubeReply{Code: e.Code, Error: e.Error(), Cube: &now})
 }

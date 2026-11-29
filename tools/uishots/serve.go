@@ -163,6 +163,7 @@ func serve(addr, class string) error {
 	mountSkills(m)
 	mountVault(m)
 	mountVaultRecipes(m)
+	mountVaultCube(m)
 	mountLoadout(m)
 	if fogStage != "" {
 		pub, err := fogPublisher(fogStage)

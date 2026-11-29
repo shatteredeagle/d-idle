@@ -733,6 +733,20 @@
     "made": "The cube made {what}.",
     "madeOne": "{name} (in {where})",
     "orderOpen": "The last Combine is still being finished; it settles by itself at the bot's next vault step.",
+    "buttonN": "Cube ({n})",
+    "openLabel": "Horadric Cube: open the cube beside the vault",
+    "closeLabel": "Horadric Cube: close the cube",
+    "head": "Horadric Cube",
+    "headN": "Horadric Cube ({n} inside)",
+    "headLabel": "Close the Horadric Cube",
+    "gridLabel": "Horadric Cube: {cols} by {rows} cells. Drag an item in or out.",
+    "hint": "Drag items in from any tab, the All tabs list or the Old vault; hold an item over a tab label to switch tabs. Drag the result out to any tab; what you leave here stays.",
+    "putDone": "Put {name} into the cube.",
+    "tookOut": "Took {name} out of the cube.",
+    "inCube": "in the cube",
+    "book": "Recipes",
+    "bookLabel": "Open the cube's book",
+    "shelfNo": "The Old vault takes nothing new. Nothing moved.",
     "refusals": {
       "tabs_off": "The vault cube needs vault tabs.",
       "nocube": "The cube unlocks when your hero finds the Horadric Cube.",
@@ -748,7 +762,18 @@
       "engine": "The cube could not be asked; nothing was used.",
       "pending": "The cube is still working on it; press Combine again to see the result.",
       "journal": "The order could not be saved; nothing was used.",
-      "internal": "Something went wrong; nothing was used."
+      "internal": "Something went wrong; nothing was used.",
+      "overlap": "That place in the cube is taken.",
+      "outside": "That item does not fit there in the cube.",
+      "full": "The cube has no room for it: take something out first.",
+      "footprint": "The size of that item is not known here."
     }
+  },
+  "preview": {
+    "empty": "Point at an item to preview it here; tap to keep it selected.",
+    "hover": "preview",
+    "dragging": "dragging",
+    "size": "{w} by {h} cells",
+    "ilvl": "item level {n}"
   }
 }
