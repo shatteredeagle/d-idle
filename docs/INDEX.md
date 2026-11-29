@@ -232,6 +232,24 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [decomp37-gear-absorb-body.md](upstream/bodies/decomp37-gear-absorb-body.md): decomp37-gear-absorb-body
 - [decomp37-open-wounds-body.md](upstream/bodies/decomp37-open-wounds-body.md): decomp37-open-wounds-body
 - [decomp39-melee-reach-body.md](upstream/bodies/decomp39-melee-reach-body.md): decomp39-melee-reach-body
+
+`upstream/drafts/`
+
+- [fork-atomic-save.md](upstream/drafts/fork-atomic-save.md): Draft (local, NOT posted): "Write the character file atomically and keep the last whole save" (fork... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-combat-journal.md](upstream/drafts/fork-combat-journal.md): Draft (local, NOT posted): "A read-only combat journal and its read verbs" (fork feature F4, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-cube-make.md](upstream/drafts/fork-cube-make.md): Draft (local, NOT posted): "cube make: a read-only dry transmute" (fork feature F15, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-debug-reads.md](upstream/drafts/fork-debug-reads.md): Draft (local, NOT posted): "More read-only debug verbs: missiles, level map, monsters and objects, warp... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-direct-equip.md](upstream/drafts/fork-direct-equip.md): Draft (local, NOT posted): "Direct equip verbs: a record straight onto a body slot" (fork feature F12, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-dump-verbs.md](upstream/drafts/fork-dump-verbs.md): Draft (local, NOT posted): "Read-only JSON dump verbs" (fork feature F2, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-framefeed.md](upstream/drafts/fork-framefeed.md): Draft (local, NOT posted): "framefeed and cursor verbs: drawn frames for a local viewer" (fork feature F7,... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-input-verbs.md](upstream/drafts/fork-input-verbs.md): Draft (local, NOT posted): "Input verbs: select, repair, menu choose, buy, sell, waypoint, portal, pickup,... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-item-verbs.md](upstream/drafts/fork-item-verbs.md): Draft (local, NOT posted): "Item verbs and caps: the client's own item messages as control verbs" (fork... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-lab-verbs.md](upstream/drafts/fork-lab-verbs.md): Draft (local, NOT posted): "Test setup verbs behind --lab-verbs" (fork feature F5, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-ladder-runewords.md](upstream/drafts/fork-ladder-runewords.md): Draft (local, NOT posted): "--ladder-runewords: accept the ladder-only runewords offline" (fork feature... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-lockstep-clock.md](upstream/drafts/fork-lockstep-clock.md): Draft (local, NOT posted): "A lockstep clock and a time scale for headless runs" (fork feature F1, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer for the maintainer to take or leave, not...)
+- [fork-overlay-dir.md](upstream/drafts/fork-overlay-dir.md): Draft (local, NOT posted): "--overlay-dir: append rows to game tables from a folder" (fork feature F6, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-vault-gold.md](upstream/drafts/fork-vault-gold.md): Draft (local, NOT posted): "Vault gold: pay and credit stash gold, read an item's sell price" (fork... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-vault-verbs.md](upstream/drafts/fork-vault-verbs.md): Draft (local, NOT posted): "Vault verbs: whole item records out of and into the game" (fork feature F10,... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
 - [upstreamsync.md](upstreamsync.md): Upstream sync after #152 and #153 merged (2026-11-01) (status: current (card upstreamsync, 2026-11-01). Read-only measurement plus local rebases on the worker host;...)
 - [viewport.md](viewport.md): Viewport: capture and stream library (agent VIEWPORT)
 
@@ -824,6 +842,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [unlock-risk.md](unlock-risk.md): Hero risk meter (TASK-159, unlockrisk)
 - [unlock-voice.md](unlock-voice.md): Hero voice and diary (TASK-155, unlockvoice)
 
+`upstream/`
+
+- [MAINTAINER-INDEX.md](upstream/MAINTAINER-INDEX.md): What the d.idle fork could offer upstream: one index for the maintainer (status: current (card upstreamindex, TASK-1243, 2026-11-29). Nothing here has been posted, pushed to the GitHub...)
+
 `upstream/bodies/`
 
 - [cairn-portal-body.md](upstream/bodies/cairn-portal-body.md): cairn-portal-body
@@ -1020,7 +1042,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [feed-after-events.md](process/feed-after-events.md): Feed after events (status: current rule (card feeds, 2026-11-01). The helper is `tools/discord/feed.py`; details in...)
 - [flaky-tests.md](process/flaky-tests.md): Flaky tests: the waiting pattern (status: current. Load-sensitive tests cost 45-minute gate re-runs; this is the rule that keeps new ones out.)
 - [fork-rebase.md](process/fork-rebase.md): Fork rebase routine (status: current (task forkrebase, user decision 2026-11-19: rebase the private d2d fork onto upstream main...)
-- [fork-sync-cadence.md](process/fork-sync-cadence.md): Fork sync cadence (status: current (card forksync, 2026-11-23). Keeps the private d2d fork close to upstream so a rebase stays small....)
+- [fork-sync-cadence.md](process/fork-sync-cadence.md): Fork sync cadence (status: current (card forksync, 2026-11-23; amended by card forksyncdoc 2026-11-29: rule 2 and the mechanics)....)
 - [friends-gamedata-2026-11-15.md](process/friends-gamedata-2026-11-15.md): Friends game-data bundle (2026-11-15)
 - [gamecode-guard.md](process/gamecode-guard.md): Game-code guard, labpath class, path scrubber
 - [generated-files.md](process/generated-files.md): Generated and single-source files (dedupdata, 2026-11-27) (status: current. Reason: most merge conflicts of the speed review (docs/research/speed-review-2026-11-27.md) were...)
