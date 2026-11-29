@@ -30,6 +30,7 @@ owns:
   - "tools/knobdump/main.go"
   - "tools/provingground/"
   - "data/darklaunch/bot.portalGuard.json"
+  - "backlog/tasks/task-1258 - dark-bot.portalGuard-ledger-mirror.md"
 exclusive: []
 contracts: []
 knob:
