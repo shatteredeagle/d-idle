@@ -64,7 +64,7 @@ func TestFunMountsLootFilterAndAppetite(t *testing.T) {
 		}
 		opts := AnswerOptions{Token: "tok", Origins: []string{"http://ok.test"}}
 		ans := f.wrapAnswer(http.NotFoundHandler(), opts)
-		put := `{"seq":1,"filter":{"v":1,"on":true}}`
+		put := `{"seq":1,"filter":{"v":2,"on":true}}`
 		if w := lfReq(ans, "PUT", put, map[string]string{"Authorization": "Bearer tok"}); w.Code != 403 {
 			t.Errorf("row %v: the answer listener has the PUT and refuses it while locked: %d %s", withRow, w.Code, w.Body)
 		}

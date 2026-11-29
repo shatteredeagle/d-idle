@@ -33,6 +33,7 @@ import (
 	"d2lod-bot/internal/goldfarm"
 	"d2lod-bot/internal/ladder"
 	"d2lod-bot/internal/launch"
+	"d2lod-bot/internal/loot"
 	"d2lod-bot/internal/lootrules"
 	"d2lod-bot/internal/overlay"
 	"d2lod-bot/internal/repair"
@@ -347,6 +348,10 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 			var lst *lootrules.Store
 			rig.Fun.LootRules, lst = lootRulesWith(stateDir, l.storeProfile(), l.knobValue)
 			rig.Fun.BindLootFilter(lst)
+			if l.db != nil { // the filter's base item list comes from the bot's own item tables
+				c := loot.BaseCatalog(l.db)
+				rig.Fun.SetLootFilterCatalog(&c)
+			}
 		}
 		if l.vaultRoot != "" {
 			eh := etherFor(l.currencyDir, l.vaultRoot, vaultOn, func() string { return hub.Hero().Name })

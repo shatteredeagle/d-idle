@@ -1,0 +1,31 @@
+/* The base item list of the main-tab filter (vault-filter.js, card vaultfilterbase). Linked by the module when the panel opens.
+   Skip is not told by colour alone: the word, a dashed border and a struck-through name. */
+@layer panels {
+  .vf-tree { display: grid; border: var(--d-bw) solid var(--d-line); border-radius: var(--d-r-2); background: var(--d-surface-1, var(--d-surface-0)); }
+  .vf-tree[data-off="1"] { opacity: .6; }
+  .vf-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 4px 8px 4px calc(8px + var(--d, 0) * 14px); border-block-start: var(--d-bw) solid var(--d-line); }
+  .vf-tree > .vf-h:first-child { border-block-start: 0; }
+  .vf-h[data-depth="0"] { background: var(--d-surface-2, var(--d-surface-0)); }
+  .vf-chev { flex: 1 1 8rem; min-inline-size: 0; display: flex; align-items: center; gap: 6px; min-block-size: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; text-align: start; font-weight: 600; font-size: var(--d-fs-1); }
+  .vf-chev.vf-plain { cursor: default; min-block-size: 32px; }
+  .vf-chev:not(.vf-plain)::before { content: ""; flex: none; inline-size: 0; block-size: 0; border-style: solid; border-width: 5px 0 5px 7px; border-color: transparent transparent transparent currentColor; transition: transform .12s; }
+  .vf-chev[aria-expanded="true"]::before { transform: rotate(90deg); }
+  .vf-h[data-depth="2"] .vf-chev, .vf-h[data-depth="3"] .vf-chev { font-weight: 500; color: var(--d-text-2); }
+  .vf-st { font-size: var(--d-fs-0); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--d-text-3, var(--d-text-2)); }
+  .vf-st[data-s="keep"] { color: var(--d-good); }
+  .vf-st[data-s="skip"] { color: var(--d-bad); }
+  .vf-bulk { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+  .vf-bulk button, .vf-base { min-block-size: 44px; padding: 1px 8px; font: 600 var(--d-fs-0) var(--d-font-body, inherit); color: inherit; border-radius: var(--d-r-round, 999px); border: var(--d-bw) solid var(--d-line-control, var(--d-line)); background: var(--d-surface-0); cursor: pointer; }
+  .vf-leaves { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 8px 8px calc(8px + var(--d, 0) * 14px); }
+  .vf-base { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+  .vf-base b { font-size: var(--d-fs-0); text-transform: uppercase; color: var(--d-text-3, var(--d-text-2)); }
+  .vf-base[data-s="keep"] { border-color: var(--d-good); }
+  .vf-base[data-s="keep"] b { color: var(--d-good); }
+  .vf-base[data-s="skip"] { border-color: var(--d-bad); border-style: dashed; }
+  .vf-base[data-s="skip"] b { color: var(--d-bad); }
+  .vf-base[data-s="skip"] span { text-decoration: line-through; }
+  .vf-none { margin: 0; padding: var(--d-sp-2); color: var(--d-text-2); }
+  .vf-migrated { padding: var(--d-sp-1) var(--d-sp-2); border-inline-start: 3px solid var(--d-accent, var(--d-line)); background: var(--d-state-bg-info, var(--d-surface-1)); }
+  @media (prefers-reduced-motion: reduce) { .vf-chev:not(.vf-plain)::before { transition: none; } }
+  @media (max-width: 599px) { .vf-bulk button { padding-inline: 4px; } }
+}

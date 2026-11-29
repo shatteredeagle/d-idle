@@ -2,6 +2,8 @@ package lootrules
 
 import (
 	"encoding/json"
+	"fmt"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -34,7 +36,7 @@ var (
 
 // Off, and no filter at all, let everything pass whatever is ticked; two item classes (a weapon and a gem).
 func TestVaultFilterOffLetsEverythingPass(t *testing.T) {
-	f := VaultFilter{Grid: map[string][]string{"weapons": {}}, Gems: map[string][]string{"sapphire": {}}, Never: []string{"Sword"}}
+	f := VaultFilter{Grid: map[string][]string{"weapons": {}}, Gems: map[string][]string{"sapphire": {}}, Bases: map[string]string{"crs": BaseSkip}}
 	f.On = false
 	c := filterSet(t, f)
 	for _, it := range []Item{magicSword, whiteSword, chippedSap, perfectSap} {
@@ -56,20 +58,21 @@ func TestVaultFilterOffLetsEverythingPass(t *testing.T) {
 	}
 }
 
-func TestVaultFilterGridGemsAndNames(t *testing.T) {
+func TestVaultFilterGridGemsAndBases(t *testing.T) {
 	c := filterSet(t, VaultFilter{On: true,
-		Grid:   map[string][]string{"weapons": {"magic", "rare", "set", "unique"}}, // plain weapons unticked
-		Gems:   map[string][]string{"sapphire": {"flawless", "perfect"}},           // sapphire below flawless unticked, other gems untouched
-		Always: []string{"Crystal"}, Never: []string{"Monarch"}})
+		Grid:  map[string][]string{"weapons": {"magic", "rare", "set", "unique"}}, // plain weapons unticked
+		Gems:  map[string][]string{"sapphire": {"flawless", "perfect"}},           // sapphire below flawless unticked, other gems untouched
+		Bases: map[string]string{"crs": BaseKeep, "mon": BaseSkip, "lsd": BaseKeep}})
 	for _, tc := range []struct {
 		label string
 		it    Item
 		want  string
 	}{
-		{"always beats the grid", whiteSword, Vault},
-		{"plain sword other name", Item{Name: "Long Sword", Types: []string{"swor", "weap"}, Quality: "superior"}, Ignore},
-		{"magic sword other name", Item{Name: "Long Sword", Types: []string{"swor", "weap"}, Quality: "magic"}, Vault},
-		{"never beats the grid", Item{Name: "Monarch", Types: []string{"shld"}, Quality: "unique"}, Ignore},
+		{"a Keep base does not override an unticked rarity box", whiteSword, Ignore},
+		{"plain sword other base", Item{Code: "lsd", Name: "Long Sword", Types: []string{"swor", "weap"}, Quality: "superior"}, Ignore},
+		{"magic sword other base", Item{Code: "lsd", Name: "Long Sword", Types: []string{"swor", "weap"}, Quality: "magic"}, Vault},
+		{"a skipped base blocks a unique", Item{Code: "mon", Name: "Monarch", Types: []string{"shld"}, Quality: "unique"}, Ignore},
+		{"a base the filter does not list is Default and keeps", Item{Code: "kit", Name: "Kite Shield", Types: []string{"shld"}, Quality: "unique"}, Vault},
 		{"chipped sapphire", chippedSap, Ignore},
 		{"perfect sapphire", perfectSap, Vault},
 		{"chipped ruby is another gem type", chippedRub, Vault},
@@ -109,14 +112,14 @@ func TestVaultFilterUnknownRecords(t *testing.T) {
 // The field allowlist: affix, usability, item level and every other field is refused in scope vault, in any nesting.
 func TestVaultScopeFieldAllowlist(t *testing.T) {
 	ok := []string{
-		`{"f":"type","op":"in","v":["weap"]}`, `{"f":"quality","op":"eq","v":"rare"}`, `{"f":"name","op":"contains","v":"ring"}`,
+		`{"f":"type","op":"in","v":["weap"]}`, `{"f":"quality","op":"eq","v":"rare"}`, `{"f":"name","op":"contains","v":"ring"}`, `{"f":"code","op":"in","v":["7cr"]}`,
 		`{"f":"grade","op":"le","v":2}`, `{"f":"group","op":"in","v":["gems"]}`,
 		`{"all":[{"f":"type","op":"in","v":["weap"]},{"not":{"f":"quality","op":"eq","v":"normal"}}]}`,
 	}
 	bad := []string{
 		`{"f":"stat:life","op":"ge","v":20}`, `{"f":"stat:ressum","op":"ge","v":40}`, `{"f":"ilvl","op":"ge","v":80}`,
 		`{"f":"sockets","op":"ge","v":4}`, `{"f":"ethereal","op":"eq","v":true}`, `{"f":"usable_by","op":"eq","v":"hero"}`,
-		`{"f":"hero_usable_from","op":"le","v":30}`, `{"f":"class_restricted","op":"in","v":["Amazon"]}`, `{"f":"code","op":"in","v":["7cr"]}`,
+		`{"f":"hero_usable_from","op":"le","v":30}`, `{"f":"class_restricted","op":"in","v":["Amazon"]}`,
 		`{"f":"identified","op":"eq","v":true}`, `{"f":"owned","op":"eq","v":0}`, `{"f":"need","op":"eq","v":"potion"}`,
 		`{"any":[{"f":"name","op":"contains","v":"x"},{"all":[{"f":"stat:fcr","op":"ge","v":10}]}]}`,
 		`{"not":{"f":"reqlvl","op":"le","v":10}}`,
@@ -152,16 +155,186 @@ func TestVaultScopeFieldAllowlist(t *testing.T) {
 
 func TestVaultFilterCheck(t *testing.T) {
 	for _, f := range []VaultFilter{
-		{V: 2}, {V: 1, Grid: map[string][]string{"nope": {}}}, {V: 1, Grid: map[string][]string{"runes": {"magic"}}},
-		{V: 1, Gems: map[string][]string{"ruby": {"huge"}}}, {V: 1, Always: []string{""}}, {V: 1, Never: []string{strings.Repeat("x", 41)}},
-		{V: 1, Always: make([]string, 41)},
+		{V: 1}, {V: 2, Grid: map[string][]string{"nope": {}}}, {V: 2, Grid: map[string][]string{"runes": {"magic"}}},
+		{V: 2, Gems: map[string][]string{"ruby": {"huge"}}}, {V: 2, Always: []string{"Jewel"}}, {V: 2, Never: []string{"x"}},
+		{V: 2, Bases: map[string]string{"crs": "default"}}, {V: 2, Bases: map[string]string{"": BaseSkip}},
+		{V: 2, Bases: map[string]string{"7*r": BaseSkip}}, {V: 2, Bases: map[string]string{"CRS": BaseSkip}},
 	} {
 		if len(f.Check()) == 0 {
 			t.Errorf("accepted %+v", f)
 		}
 	}
-	if es := (&VaultFilter{V: 1, Grid: map[string][]string{"rings": {"rare"}}, Gems: map[string][]string{"ruby": {"perfect"}}, Always: []string{"Jewel"}}).Check(); len(es) != 0 {
+	if es := (&VaultFilter{V: 2, Grid: map[string][]string{"rings": {"rare"}}, Gems: map[string][]string{"ruby": {"perfect"}},
+		Bases: map[string]string{"crs": BaseSkip, "7cr": BaseKeep}}).Check(); len(es) != 0 {
 		t.Error(es)
+	}
+	big := VaultFilter{V: 2, Bases: map[string]string{}}
+	for i := 0; i <= maxFilterBases; i++ {
+		big.Bases[fmt.Sprintf("a%03x", i)] = BaseKeep
+	}
+	if len(big.Check()) == 0 {
+		t.Error("too many bases accepted")
+	}
+}
+
+// Skip blocks even when the rarity box says keep; Default and Keep are the same to the door; a base that is Keep but whose
+// rarity box is unticked is blocked: kept only when the base row AND the rarity box both say keep. Two item classes (a
+// sorceress orb, an amazon javelin) so a rule that only passes for one class does not pass.
+func TestVaultFilterBaseRows(t *testing.T) {
+	orbMagic := Item{Code: "orb", Name: "Eagle Orb", Types: []string{"orb", "weap"}, Quality: "magic", ClassOnly: "Sorceress"}
+	javRare := Item{Code: "ajv", Name: "Maiden Javelin", Types: []string{"ajav", "jave", "weap"}, Quality: "rare", ClassOnly: "Amazon"}
+	for _, tc := range []struct {
+		label string
+		f     VaultFilter
+		it    Item
+		want  string
+	}{
+		{"skip beats a ticked rarity (orb)", VaultFilter{Bases: map[string]string{"orb": BaseSkip}}, orbMagic, Ignore},
+		{"skip beats a ticked rarity (javelin)", VaultFilter{Bases: map[string]string{"ajv": BaseSkip}}, javRare, Ignore},
+		{"skip of another base is no matter", VaultFilter{Bases: map[string]string{"ajv": BaseSkip}}, orbMagic, Vault},
+		{"default and a ticked box keep", VaultFilter{}, javRare, Vault},
+		{"keep and a ticked box keep", VaultFilter{Bases: map[string]string{"ajv": BaseKeep}}, javRare, Vault},
+		{"keep does not rescue an unticked box", VaultFilter{Bases: map[string]string{"orb": BaseKeep}, Grid: map[string][]string{"weapons": {"rare"}}}, orbMagic, Ignore},
+		{"default with an unticked box is blocked", VaultFilter{Grid: map[string][]string{"weapons": {"magic"}}}, javRare, Ignore},
+	} {
+		tc.f.On = true
+		if d := door(filterSet(t, tc.f), tc.it); d.Action != tc.want {
+			t.Errorf("%s: got %+v want %s", tc.label, d, tc.want)
+		}
+	}
+	// an unreadable code is not blocked: no code, no skip
+	f := VaultFilter{On: true, Bases: map[string]string{"orb": BaseSkip}}
+	if d := door(filterSet(t, f), Item{Name: "?", Types: []string{"weap"}, Quality: "magic"}); d.Action != Vault {
+		t.Errorf("an item without a code: %+v", d)
+	}
+	// the bases compile to exactly one ignore rule, sorted
+	rs := Starter()
+	f.Bases = map[string]string{"zzz": BaseSkip, "aaa": BaseSkip, "mmm": BaseKeep}
+	ApplyFilter(rs, &f)
+	var n int
+	for _, r := range rs.Rules {
+		if r.ID == "vf-bases" {
+			n++
+			if string(r.When.V) != `["aaa","zzz"]` {
+				t.Errorf("codes %s", r.When.V)
+			}
+		}
+	}
+	if n != 1 {
+		t.Errorf("%d base rules", n)
+	}
+}
+
+// Version 1 documents (name lists) migrate on load: the names are dropped, never mapped, the note says which, rows, gems
+// and the toggle carry over, and the old always and never rules leave the compiled set.
+func TestVaultFilterMigratesV1(t *testing.T) {
+	rs := Starter()
+	old := VaultFilter{V: 1, On: true, Grid: map[string][]string{"belts": {}}, Always: []string{"Crystal"}, Never: []string{"Monarch", "Arrows"}}
+	rs.Filter = &old
+	rs.Rules = append(rs.Rules, Rule{ID: "vf-always-0", Scope: []string{PlaceVault}, Action: Vault, Reason: "old", OnUnknown: "match",
+		When: &Cond{F: "name", Op: "contains", V: mustRaw("Crystal")}},
+		Rule{ID: "vf-never-0", Scope: []string{PlaceVault}, Action: Ignore, Reason: "old", When: &Cond{F: "name", Op: "contains", V: mustRaw("Monarch")}})
+	b, err := json.Marshal(rs)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := filepath.Join(t.TempDir(), "lr.json")
+	if err := os.WriteFile(p, b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s := OpenStore(p, nil)
+	if s.LoadErr != "" {
+		t.Fatal(s.LoadErr)
+	}
+	f := s.Filter()
+	if f.V != FilterVersion || !f.On || len(f.Always)+len(f.Never) != 0 || len(f.Bases) != 0 {
+		t.Errorf("migrated filter %+v", f)
+	}
+	if f.Migrated == nil || f.Migrated.From != 1 || strings.Join(f.Migrated.DroppedAlways, ",") != "Crystal" || strings.Join(f.Migrated.DroppedNever, ",") != "Monarch,Arrows" {
+		t.Errorf("note %+v", f.Migrated)
+	}
+	for _, r := range s.Active().Rules {
+		if strings.HasPrefix(r.ID, "vf-always") || strings.HasPrefix(r.ID, "vf-never") {
+			t.Errorf("old rule %s survived", r.ID)
+		}
+	}
+	c, err := Compile(s.Active(), "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if d := door(c, Item{Name: "Monarch", Code: "mon", Types: []string{"shld"}, Quality: "unique"}); d.Action != Vault {
+		t.Errorf("a dropped Never name still blocks: %+v", d)
+	}
+	if d := door(c, Item{Name: "Belt", Code: "mbl", Types: []string{"belt"}, Quality: "rare"}); d.Action != Ignore {
+		t.Errorf("the unticked row must carry over: %+v", d)
+	}
+	// the next save by the player clears the note; a body cannot bring one in; an old page's version 1 body is refused
+	if _, err := s.PutFilter(VaultFilter{V: 1, On: true}, s.Active().Seq); err == nil || !strings.Contains(err.Error(), "filter.v") {
+		t.Errorf("version 1 body: %v", err)
+	}
+	g := f
+	g.Migrated = &FilterMigration{From: 1, DroppedNever: []string{"forged"}}
+	if _, err := s.PutFilter(g, s.Active().Seq); err != nil {
+		t.Fatal(err)
+	}
+	if s.Filter().Migrated != nil {
+		t.Error("the note must clear on the next save")
+	}
+	// a version 2 document is untouched by the migration
+	h := VaultFilter{V: 2, On: true}
+	migrateFilter(&h)
+	if h.Migrated != nil {
+		t.Error("v2 migrated")
+	}
+}
+
+// The catalog groups by slot, family (1-hand, 2-hand, a family per class) and type, with the tiers in order; two classes.
+func TestBuildCatalog(t *testing.T) {
+	wc := []string{"weap"}
+	in := []BaseIn{
+		{Code: "ssd", Name: "Short Sword", Type: "swor", TypeName: "Sword", Chain: append([]string{"swor"}, wc...), Tier: "normal"},
+		{Code: "scm", Name: "Scimitar", Type: "swor", TypeName: "Sword", Chain: append([]string{"swor"}, wc...), Tier: "normal"},
+		{Code: "9sc", Name: "Phase Blade", Type: "swor", TypeName: "Sword", Chain: append([]string{"swor"}, wc...), Tier: "exceptional"},
+		{Code: "2hs", Name: "Claymore", Type: "swor", TypeName: "Sword", Chain: append([]string{"swor"}, wc...), Tier: "normal", TwoHanded: true},
+		{Code: "orb", Name: "Eagle Orb", Type: "orb", TypeName: "Orb", Chain: []string{"orb", "weap"}, Tier: "normal", Class: "Sorceress"},
+		{Code: "ajv", Name: "Maiden Javelin", Type: "ajav", TypeName: "Amazon Javelin", Chain: []string{"ajav", "jave", "weap"}, Tier: "normal", Class: "Amazon"},
+		{Code: "pel", Name: "Wolf Head", Type: "pelt", TypeName: "Druid Pelt", Chain: []string{"pelt", "helm"}, Tier: "normal", Class: "Druid"},
+		{Code: "cap", Name: "Cap", Type: "helm", TypeName: "Helm", Chain: []string{"helm"}, Tier: "normal"},
+		{Code: "rin", Name: "Ring", Type: "ring", TypeName: "Ring", Chain: []string{"ring"}},
+		{Code: "", Name: "No code", Type: "swor", Chain: wc},
+	}
+	c := BuildCatalog(in)
+	var got []string
+	for _, s := range c.Slots {
+		for _, f := range s.Families {
+			for _, ty := range f.Types {
+				for _, ti := range ty.Tiers {
+					var cs []string
+					for _, b := range ti.Bases {
+						cs = append(cs, b.Code)
+					}
+					got = append(got, s.ID+"/"+f.ID+"/"+ty.ID+"/"+ti.ID+"="+strings.Join(cs, ","))
+				}
+			}
+		}
+	}
+	want := []string{
+		"weapons/1h/swor/normal=ssd,scm", "weapons/1h/swor/exceptional=9sc", "weapons/2h/swor/normal=2hs",
+		"weapons/class-Amazon/ajav/normal=ajv", "weapons/class-Sorceress/orb/normal=orb",
+		"helms/all/helm/normal=cap", "helms/class-Druid/pelt/normal=pel",
+	}
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Errorf("catalog\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+	if codes := c.Codes(); len(codes) != 8 || codes["rin"] {
+		t.Errorf("codes %v", codes)
+	}
+	f := &VaultFilter{Bases: map[string]string{"ssd": BaseSkip, "nope": BaseSkip}}
+	if es := f.CheckBases(&c); len(es) != 1 || es[0].Path != "filter.bases.nope" {
+		t.Errorf("unknown base: %v", es)
+	}
+	if es := f.CheckBases(nil); len(es) != 0 {
+		t.Errorf("no catalog checks nothing: %v", es)
 	}
 }
 

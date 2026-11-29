@@ -103,6 +103,7 @@
 | skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
+| vaultfilterbase | proposed | - | `internal/lootrules/`<br>`internal/loot/basecatalog.go`<br>`internal/loot/vaultfilterbase_test.go`<br>`internal/loot/vaulttabs_test.go`<br>`internal/watch/lootfilterapi.go`<br>`internal/watch/lootfilterapi_test.go`<br>`internal/watch/vaultfilterui.go`<br>`internal/watch/vaultfilterui_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/tabwire_test.go`<br>`internal/watch/web/vault-filter.js`<br>`internal/watch/web/vault-filter.css`<br>`internal/watch/web/vault-shop.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_filter.mjs`<br>`internal/watch/testdata/vault_shop.mjs`<br>`cmd/d2bot/ladder.go`<br>`tools/uishots/fixtures_lootfilter.go`<br>`tools/uishots/fixtures_vault.go`<br>`docs/lootrules.md`<br>`docs/contracts/vault-tabs.md` | - |
 | levelplateau | in-progress | - | `internal/plandata/levelplan-normal.json`<br>`docs/plan/data/levelplan-normal.json`<br>`internal/bot/levelplateau_test.go`<br>`docs/levelplan3.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -222,6 +223,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- f482b3a03 11-29 16:36 `Merge agent/vaultfilterbase: Merge branch 'main' into vaultfilterbase` (vaultfilterbase)
+- 445866c0c 11-29 16:34 `Merge branch 'main' into vaultfilterbase` (-)
 - ba3101be4 11-29 16:24 `Merge agent/levelplateau: TASK-1322 levelplateau: Paladin catacombs_late row (clvl 15-24) and stale-field regression test` (levelplateau)
 - e8160d3d4 11-29 16:09 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
 - 5a98c37cb 11-29 16:06 `Merge branch 'main' into upstreamprs` (-)
@@ -230,6 +233,4 @@
 - f1a5a34a2 11-29 15:57 `Merge agent/vaultrecipes: vaultrecipes: build the lock icon without an HTML sink (uilint)` (vaultrecipes)
 - be5678156 11-29 15:05 `Merge agent/wireframekey: Merge branch 'main' into wireframekey` (wireframekey)
 - ff5b266f1 11-29 15:03 `Merge branch 'main' into wireframekey` (-)
-- 5dc357361 11-29 14:49 `Merge agent/diffreadygrad: Merge branch 'main' into diffreadygrad` (diffreadygrad)
-- 85e566e6e 11-29 14:47 `Merge branch 'main' into diffreadygrad` (-)
 <!-- statusgen:end -->
