@@ -1,10 +1,11 @@
 ---
 id: TASK-1195
 title: 'warpgrad: graduate nav.warpRead (always on, knob retired)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:49:00Z'
+updated_date: '2026-11-29T03:04:00Z'
 labels:
   - bot
   - feature

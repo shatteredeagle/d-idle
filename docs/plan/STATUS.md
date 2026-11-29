@@ -89,7 +89,6 @@
 | itemoracle-twin | proposed | - | `docs/research/itemgen-oracle.md` | - |
 | inputminion-b | proposed | - | `internal/d2dcombat/rig.go`<br>`cmd/d2bot/invverbs.go`<br>`internal/env/tuning_input.go`<br>`internal/combat/plannerclass_test.go`<br>`data/darklaunch/input.planner.json`<br>`data/darklaunch/input.hotkeyMap.json` | - |
 | itemgen-upgrade | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-upgrade` |
-| warpgrad | proposed | - | `internal/nav/`<br>`internal/d2dworld/`<br>`internal/d2denv/`<br>`internal/env/tuning.go`<br>`internal/env/tuning_nav.go`<br>`data/darklaunch/nav.warpRead.json`<br>`data/stepgrounds/steps.json`<br>`tools/provingground/`<br>`docs/probes/warptrigger-2026-11-22.md`<br>`docs/knobs.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
