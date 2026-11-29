@@ -129,6 +129,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/tester-image.yml  credit-runner  ghcrpublish
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
 backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md  credit-runner  admissiongrad
+backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md  live-agent  demo-sorc-scen
 backlog/tasks/task-726 - dlv-cast-verbs-input-caps-cast-unit-cast-point-cast-hold.md  live-agent  inputl3
 backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md  live-agent  town11
 cmd/d2bot  credit-runner  cuberetire
@@ -181,6 +182,8 @@ cmd/d2scenario/validate.go  credit-runner  pgearned
 cmd/didleboot/  credit-runner  adfix
 data/capabilities/  live-agent  dlv-stance-pack
 data/capabilities/proven.json  credit-runner  demo-paladin-promote
+data/capabilities/proven.json  credit-runner  demo-sorc-promote
+data/capabilities/proven.json  live-agent  demo-sorc-scen
 data/darklaunch  credit-runner  cuberetire
 data/darklaunch-cap.json  credit-runner  led1
 data/darklaunch.json  credit-runner  dlv-upkeep-state
@@ -298,6 +301,8 @@ docs/probes/provingground-countess-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-pgfix4-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-run-2026-11-19.md  credit-runner  pgpage
 docs/probes/ready-audit.md  live-agent  ready-audit
+docs/probes/sorceress-proof-2026-11-29.md  live-agent  demo-sorc-scen
+docs/probes/sorcproof/  live-agent  demo-sorc-scen
 docs/probes/test-characters.md  credit-runner  decisions
 docs/probes/test-characters.md  live-agent  demo-harness
 docs/probes/test-characters.md  live-agent  fid-fixtures
@@ -481,6 +486,8 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/proven_test.go  credit-runner  demo-paladin-promote
+internal/delivery/proven_test.go  credit-runner  demo-sorc-promote
+internal/delivery/proven_test.go  live-agent  demo-sorc-scen
 internal/diffready/  credit-runner  fix4
 internal/env  credit-runner  cuberetire
 internal/env/  credit-runner  mgmtgrad
@@ -689,6 +696,7 @@ tools/provingground/golden/  credit-runner  gridfix
 tools/provingground/golden/  credit-runner  navdodge
 tools/provingground/golden/  credit-runner  ownerdec
 tools/provingground/golden/  live-agent  demo-paladin-scen
+tools/provingground/golden/  live-agent  demo-sorc-scen
 tools/provingground/golden/setup-banked.tsv  credit-runner  demo-paladin-promote
 tools/provingground/golden/setup-banked.tsv  credit-runner  tabs-pg
 tools/provingground/golden/setup-played.tsv  credit-runner  drilldrivers
@@ -713,6 +721,7 @@ tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/evidence.json  credit-runner  navdodge
 tools/provingground/scenarios/loadout.json  credit-runner  demo-paladin-promote
 tools/provingground/scenarios/loadout.json  live-agent  demo-paladin-scen
+tools/provingground/scenarios/loadout.json  live-agent  demo-sorc-scen
 tools/provingground/scenarios/navexit.json  credit-runner  navdodge
 tools/provingground/scenarios/necro-acts.json  live-agent  epic-class-necromancer
 tools/provingground/scenarios/necro-epic.json  live-agent  epic-class-necromancer
@@ -720,6 +729,7 @@ tools/provingground/scenarios/necro.json  credit-runner  drilldrivers
 tools/provingground/scenarios/necro.json  credit-runner  drillskills
 tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2night
 tools/provingground/scenarios/tiers.json  credit-runner  tabs-pg
+tools/provingground/scenarios/tiers.json  live-agent  demo-sorc-scen
 tools/provingground/scenarios/tiers.json  live-agent  epic-class-necromancer
 tools/provingground/scenarios/townplan.json  credit-runner  townnight
 tools/provingground/scenarios/townplan.json  live-agent  town5

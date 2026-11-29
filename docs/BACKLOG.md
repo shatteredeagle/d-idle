@@ -1759,6 +1759,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/paladinpromote: Merge branch 'main' into paladinpromote (merged 2026-11-29) <!--sg:agent/paladinpromote-->
 - agent/loadoutcore: Merge branch 'main' into loadoutcore (merged 2026-11-29) <!--sg:agent/loadoutcore-->
 - agent/loadoutapi: loadoutwire, loadouteditor: docs/loadout.md, cards ticked with results (offline only) (merged 2026-11-29) <!--sg:agent/loadoutapi-->
+- demo-sorc-scen: one scenario row per skill of the shipped Sorceress example (P3) (TASK-1231, merged 2026-11-29, acceptance 3 of 4): Not verified live as GREEN: 3 lab runs of loadout.sorceress-example-early (fresh EARNED Sorceress, profile sorceress/cold, writes after start 0 by each run ledger) show Charged Bolt, Ice Bolt, Ice Blast, Frost Nova and Frozen Armor lines in 3 of 3, but the ... <!--sg:agent/sorcproof-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
