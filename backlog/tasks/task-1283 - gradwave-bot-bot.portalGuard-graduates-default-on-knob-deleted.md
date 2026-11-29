@@ -1,10 +1,11 @@
 ---
 id: TASK-1283
 title: 'gradwave-bot: bot.portalGuard graduates default-on, knob deleted'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:56:00Z'
+updated_date: '2026-11-29T20:08:00Z'
 labels:
   - bot
   - feature
