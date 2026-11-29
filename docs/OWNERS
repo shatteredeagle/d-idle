@@ -335,7 +335,6 @@ docs/vault.md  credit-runner  tabstore
 internal/admit/  credit-runner  fix14
 internal/agency/drive.go  live-agent  agencyp1b
 internal/agency/drive_test.go  live-agent  agencyp1b
-internal/appetite/  credit-runner  appetite
 internal/arbiter  live-agent  town10
 internal/arbiter/  credit-runner  fix14
 internal/arbiter/  live-agent  arbmig
@@ -559,8 +558,6 @@ internal/town/  credit-runner  clsfix
 internal/town/  credit-runner  fix14
 internal/town/  credit-runner  ownerdec
 internal/town/  credit-runner  townnight
-internal/town/appetitecosts.go  credit-runner  appetite
-internal/town/appetitecosts_test.go  credit-runner  appetite
 internal/town/chores.go  credit-runner  inputl4
 internal/town/chores.go  live-agent  townflip
 internal/town/portalverb.go  live-agent  inputl3
@@ -584,8 +581,6 @@ internal/vaultkeep/keep.go  credit-runner  twinsafe
 internal/vaultkeep/sell.go  credit-runner  twinsafe
 internal/vaultkeep/twins.go  credit-runner  twinsafe
 internal/vaultkeep/twins_test.go  credit-runner  twinsafe
-internal/watch/appetite.go  credit-runner  appetite
-internal/watch/appetite_test.go  credit-runner  appetite
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/difficultydesk.go  credit-runner  fix4
 internal/watch/difficultydesk_test.go  credit-runner  fix4
