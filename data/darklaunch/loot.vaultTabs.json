@@ -6,7 +6,7 @@
  "enable_criteria": "go test ./internal/vault green (replay both directions, torn lines, occupancy property test), then scenarios vault.tabs-place and vault.tabs-nowhere green once cards tabwire and tabapi land; no hard invariant breach in the 2 h window and `d2bot ops vault check` clean on the sandbox vault after it",
  "owner": "coordinator",
  "review_by": "2026-12-01",
- "status": "dark",
+ "status": "enabled",
  "flip_plan": {
   "instance": "doofer",
   "bundle": "loot.vaultTabs",
