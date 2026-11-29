@@ -108,11 +108,11 @@ for (const [p, kind] of [['/watch/inventory', 'band'], ['/watch/vault', 'bare'],
   ok(t && /Theme: dark/.test(t.textContent), 'a theme button is made when the page has none');
   t.click(); ok(m.doc.documentElement.dataset.theme === 'light', 'it switches the theme');
 }
-// 6. sub-tabs of the Skills area
-for (const [p, q, sub] of [['/watch/skills', '', 'tree'], ['/watch/points', '', 'points'], ['/watch/points', '?tab=build', 'build']]) {
+// 6. sub-tabs of the Skills area (Loadout: card loadouteditor)
+for (const [p, q, sub] of [['/watch/skills', '', 'tree'], ['/watch/points', '', 'points'], ['/watch/points', '?tab=build', 'build'], ['/watch/loadout', '', 'loadout']]) {
   const doc = makeDoc(); const cur = pickCurrent(cfg, p, q);
   const bar = subtabs({ doc, cfg }, cur);
-  ok(bar && bar.children.map((a) => a.textContent).join() === 'Tree,Points,Build', p + q + ': three sub-tabs');
+  ok(bar && bar.children.map((a) => a.textContent).join() === 'Tree,Points,Build,Loadout', p + q + ': four sub-tabs');
   ok(bar.children.filter((a) => a.attrs['aria-current']).length === 1 && bar.children.find((a) => a.attrs['aria-current']).dataset.sub === sub, p + q + ': ' + sub + ' is current');
   ok(doc.body.dataset.subtab === sub, 'body[data-subtab] is ' + sub);
 }
