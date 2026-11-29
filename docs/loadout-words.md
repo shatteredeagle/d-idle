@@ -1,8 +1,8 @@
 # Loadout words (option B, O3)
 
-> status: current (cards wordsdata, wordsreveal, wordsui; 2026-11-29). Design: [combat-loadout-2026-11-28.md](design/combat-loadout-2026-11-28.md) section 6 and its amendment (Q1 O3, Q2 gold, Q3 reveal per hero, purchase per account); payment rules: [ADR 0029](adr/0029-vault-gold-payment.md) amended 2026-11-28. Tags: V verified by the offline test named, U unverified.
+> status: current (cards wordsdata, wordsreveal, wordsui, wordsexec; 2026-11-29). Design: [combat-loadout-2026-11-28.md](design/combat-loadout-2026-11-28.md) section 6 and its amendment (Q1 O3, Q2 gold, Q3 reveal per hero, purchase per account); payment rules: [ADR 0029](adr/0029-vault-gold-payment.md) amended 2026-11-28. Tags: V verified by the offline test named, U unverified.
 
-The words are the plain-language conditions on a skill slot of an own loadout. **They change no play yet**: no executor reads them (`activePredicates` in `internal/loadout/words.go` is empty), so a slot that carries a word plays exactly as without it and the editor marks the word "not active yet" (V `TestCompileWordsNotActiveYet`, Paladin and Sorceress). The executor card adds each predicate with its engine code.
+The words are the plain-language conditions on a skill slot of an own loadout. Since card wordsexec **all seven words are active**: the Fighter reads them, and a slot with a word applies only while its word holds (section "In play"). Heroes that follow their example, a preset or Auto carry no word and play exactly as before (V the unchanged parity tests `TestLoadoutSeamFollowExampleIdentical`, `TestLoadoutSeamSameFightOnTheSimulator`, `TestPresetFromProfileEqualsRotation`, plus `TestExampleIgnoresWordState`).
 
 ## Pieces
 
@@ -39,8 +39,31 @@ Proposed later moments (no emitter today): `groups` on the first fight with five
 - Crash safety: queued is journaled before the payment; the word is owned in the same write that ends the order; a restart's `Resume` finishes an open order and pays nothing new (V `TestCrashAfterEachStep`, crash after journal, after the unjournaled payment and after paid).
 - Refusals (code, HTTP): `broke` 402, `locked` 403, `unknown` 404, `key` 400, `pending` 202, `noshop`/`payoff`/`nohero` 503, `owned`/`reserve`/`price`/`busy`/`measured`/`pay` 409.
 
+## In play (card wordsexec)
+
+- Compile (`internal/loadout`) resolves each word of an own slot to a `delivery.Cond` (predicate, number, kinds, slot) on the compiled slot. The number is the slot's own pick, else the word's `n.default`, else its fixed `param`; target kinds come from `kinds`. All thresholds are data in `data/loadout/words.json`; no class, skill or build literal is in the code.
+- The Fighter (`internal/combat/words.go`) records the fight part of the situation each engage tick and in the cast-first loop (target, its champion/boss/elite flags, distance, casts at it, hostiles within the crowd radius, nearest hostile), and `rotationFor` drops the slots whose words do not hold (`loadout.Narrow`). The order of the rest is kept, so the first applicable slot still fires and the next one applies when a word does not hold. Upkeep groups, the aura ladder and the attack order all read the narrowed rotation.
+- Outside a fight (no engage tick for 1.5 s) every fight word is false; `hurt` and `mana` read life and mana at any time, so they also narrow upkeep between fights. An unknown value never makes a word hold.
+- A word that is not in the table or whose predicate is not in `activePredicates` keeps its slot OUT with a compile note (`word_unknown`, `word_inactive`); it never plays without its condition (V `TestCompileInactiveWordKeepsSlotOut`).
+- Fallback: an own list whose every attack slot carries a word is refused with `no_fallback` (typed `*loadout.Error`); one attack without a word (the basic attack will do) is enough (V `TestValidateNoFallback`, Paladin and Sorceress).
+- Decision line: `combat loadout slot=<n> word=<id> skill=<s> holds=<bool>` on each switch of a slot, at most one per slot per 5 s.
+
+| word | predicate | holds when (V `TestWordPredicates`, Paladin melee and Sorceress at range) | threshold (data, U until a live drill) |
+|---|---|---|---|
+| tough | targetIs | in a fight, the current target is a champion or a boss (named unique or boss) | kinds champion, boss |
+| groups | crowdAtLeast | in a fight, at least n hostiles within the crowd radius (8) | n 5 (3, 5, 8) |
+| hurt | heroLifeBelowPct | life percent below n (also between fights) | n 50 (25, 50, 75) |
+| opening | castsOnTargetBelow | in a fight, fewer than param attack casts at the current target (per target, per fight) | param 2 |
+| mana | manaAbovePct | mana percent above n (also between fights) | n 50 (25, 50, 75) |
+| close | enemyWithin | in a fight, the nearest hostile within param subtiles | param 5 |
+| far | targetDistAbove | in a fight, the current target farther than param subtiles | param 20 |
+
+Build-specific: none in code; the thresholds and kinds live in the word table. Inactive predicates: `resting` and `targetNotImmuneTo` name no word and stay out of `activePredicates`.
+
 ## Not done
 
-- No executor reads a word (later card, B1 of the design).
+- U live: no word was run against a game. The thresholds (`param` of close, far, opening) are placeholders; the champion and boss flags are the ones the potion and elite rules read (docs/champions.md).
+- An aura slot with `hurt` or `mana` may switch at the line; the aura hold of the crowd rule does not apply to words (watch the decision lines in the first soak).
+- A file saved before wordsexec whose attack slots all carry words still compiles (Validate runs at save time); when no word holds, the Fighter falls back to its basic attack rule.
 - U live: the bot wiring was not run against a game; the stash path is the vault shop's (`wireVaultKeep`), so words answer `noshop` until the vault is wired.
 - An open word order (a lost reply, a crash) is finished at the next Buy press or by `Account.Resume`; nothing calls `Resume` at the bot's vault step yet.
