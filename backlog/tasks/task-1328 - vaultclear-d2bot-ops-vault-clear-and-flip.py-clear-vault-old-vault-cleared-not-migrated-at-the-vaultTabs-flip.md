@@ -1,10 +1,13 @@
 ---
 id: TASK-1328
-title: 'vaultclear: d2bot ops vault clear and flip.py --clear-vault (old vault cleared, not migrated, at the vaultTabs flip)'
-status: Proposed
+title: >-
+  vaultclear: d2bot ops vault clear and flip.py --clear-vault (old vault
+  cleared, not migrated, at the vaultTabs flip)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T23:02:00Z'
+updated_date: '2026-11-29T23:32:00Z'
 labels:
   - bot
   - feature
