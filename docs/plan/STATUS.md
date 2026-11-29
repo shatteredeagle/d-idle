@@ -98,6 +98,8 @@
 | imgroll3 | in-progress | - | `docs/probes/image-rollout3-2026-11-29.md` | - |
 | adr29 | proposed | - | `docs/adr/`<br>`docs/decisions.md` | - |
 | tabs-pg | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| demo-harness | in-progress | - | `internal/scenario/logline.go`<br>`internal/scenario/logline_test.go`<br>`cmd/d2scenario/`<br>`docs/probes/paladin-proof-2026-11-29.md`<br>`docs/probes/paladinproof/`<br>`docs/probes/test-characters.md` | `instance:pg-slots`<br>`d2d-lab-binary` |
+| demo-paladin-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`docs/probes/paladin-proof-2026-11-29.md`<br>`docs/probes/paladinproof/` | `instance:pg-slots`<br>`d2d-lab-binary` |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -238,6 +240,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 3ae6b678b 11-29 05:20 `Merge agent/paladinproof: Merge branch 'main' into paladinproof` (paladinproof)
+- 1f8997512 11-29 05:19 `Merge branch 'main' into paladinproof` (-)
 - b34ae50f9 11-29 04:48 `Merge agent/cubeui: Merge branch 'main' into cubeui` (cubeui)
 - 8a92f4bdf 11-29 04:47 `Merge branch 'main' into cubeui` (-)
 - e2ca2bbce 11-29 04:41 `Merge agent/cubewire: cubewire: card result and criteria` (cubewire)
@@ -246,6 +250,4 @@
 - 64d4aea21 11-29 02:39 `Merge agent/shopui: Merge branch 'main' into shopui` (shopui)
 - 65405bce2 11-29 02:38 `Merge branch 'main' into shopui` (-)
 - f3f3276f6 11-29 02:31 `Merge agent/shopwire: shopwire: docs/vault.md section, card result` (shopwire)
-- 5067124af 11-29 02:02 `Merge agent/tabshop: Merge branch 'main' into tabshop` (tabshop)
-- b27db6614 11-29 02:01 `Merge branch 'main' into tabshop` (-)
 <!-- statusgen:end -->
