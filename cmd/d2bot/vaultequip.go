@@ -363,6 +363,27 @@ func (h equipHand) Protect(unit uint32) {
 	}
 }
 
+// BotOwned is invariant P1 seen from the hero (card twinsafe): a backpack unit without a player mark is the bot's own copy.
+// The desk re-attaches marks to renumbered or reprinted items first, so the player's marked items never read as unmarked.
+// No desk, a unit the snapshot does not list or one outside the backpack: false (the rule of doubt, the player's).
+func (h equipHand) BotOwned(unit int) bool {
+	d := h.ref.inv
+	if d == nil || unit <= 0 {
+		return false
+	}
+	s := h.fresh()
+	if s == nil || s.Inventory == nil {
+		return false
+	}
+	d.Reconcile(s.Inventory.Items)
+	for _, u := range s.Inventory.Items {
+		if int(u.ID) == unit && u.Item != nil {
+			return u.Item.Where == d2.ContInventory && d.MarkOf(u) == ""
+		}
+	}
+	return false
+}
+
 // StashRoom: the size of a worn item and the stash layout are not read before the wear, so the answer is no. An order whose
 // Vault is over its capacity is therefore refused up front; the stash only catches an item the Vault turns away after the
 // wear (Stash below, a backpack item the desk can check).

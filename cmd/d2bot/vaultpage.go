@@ -62,7 +62,14 @@ func (h *vaultHome) Open(hero string) (*vault.Store, error) {
 	if h.st != nil && h.hero == hero {
 		return h.st, nil
 	}
-	st, err := vault.OpenHero(h.root, hero, vault.Options{Capacity: h.storeCapacity, AutoTrim: h.autoTrimOn, Tabs: h.tabsOn})
+	opt := vault.Options{Capacity: h.storeCapacity, AutoTrim: h.autoTrimOn, Tabs: h.tabsOn}
+	// data/vault/tabs.json is the only source of the starting tabs and the stackable types (card tabwire).
+	starters, stack, err := loot.VaultTabOptions()
+	if err != nil {
+		return nil, err
+	}
+	opt.StarterTabs, opt.StackTypes = starters, stack
+	st, err := vault.OpenHero(h.root, hero, opt)
 	if err != nil {
 		return nil, err
 	}

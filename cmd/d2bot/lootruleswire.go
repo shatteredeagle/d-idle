@@ -70,10 +70,16 @@ func heroClasses() []string {
 
 // lootRulesAPI opens the store beside the other state files and activates its set.
 func lootRulesAPI(stateDir, profile string, knob func(string) (float64, string, error)) *watch.LootRulesAPI {
+	api, _ := lootRulesWith(stateDir, profile, knob)
+	return api
+}
+
+// lootRulesWith is lootRulesAPI that also hands back the hero's rule store (the loot filter routes edit the same one).
+func lootRulesWith(stateDir, profile string, knob func(string) (float64, string, error)) (*watch.LootRulesAPI, *lootrules.Store) {
 	st := lootrules.OpenStore(filepath.Join(stateDir, "lootrules-"+profile+".json"), heroClasses())
 	loot.SetActiveRules(st.Active())
 	st.OnChange(loot.SetActiveRules)
 	api := watch.NewLootRulesAPI()
 	api.Bind(lootRulesDesk{st, knob})
-	return api
+	return api, st
 }

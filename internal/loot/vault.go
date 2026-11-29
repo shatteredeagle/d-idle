@@ -36,6 +36,8 @@ type VaultWiring struct {
 	API    d2dctl.VaultAPI
 	Store  func() (VaultRecorder, error) // opened lazily, once the hero is known
 	Notice func(text string)             // a Needs-you info line (called once per state change); may be nil
+	// Seen sends a seen event to the unlock ladder (vault tabs: SeenVaultNowhere, the reveal trigger); may be nil.
+	Seen func(what string)
 }
 
 // vaultBlockedFor is how long a full vault stays blocked before one more insert is tried (a discard may have freed room).
@@ -59,6 +61,10 @@ type vaultState struct {
 	done     map[vaultKey]bool // recorded or duplicate: never walk to it again
 	fell     map[vaultKey]bool // peek or record failed: today's pickup decision applies
 	missed   map[vaultKey]bool // counted as a missed drop (vault full): once per floor unit
+	tabbed   map[vaultKey]bool // vault tabs: a picked-up item already went through the chain (vaulttabs.go)
+	fill     tabFill           // vault tabs: the running window of the `vault fill` line
+	lastFill *VaultFill        // vault tabs: the last closed window
+	nowhere  bool              // vault tabs: the seen event vault_nowhere went out in this process
 	logged   map[string]bool
 	recorded int
 	dups     int
@@ -75,6 +81,9 @@ func (v *vaultState) init() {
 	}
 	if v.missed == nil {
 		v.missed = map[vaultKey]bool{}
+	}
+	if v.tabbed == nil {
+		v.tabbed = map[vaultKey]bool{}
 	}
 }
 
@@ -186,11 +195,17 @@ type VaultInfo struct {
 	Recorded int    `json:"recorded"`
 	Dups     int    `json:"dups"`
 	Fallback int    `json:"fallback"` // peeks that failed and fell back to the pickup decision
+	// Fill is the pacing of the vault tabs (loot.vaultTabs): the running window of the `vault fill` line; nil with tabs off.
+	Fill *VaultFill `json:"fill,omitempty"`
 }
 
 // VaultInfo reports the state.
 func (l *Looter) VaultInfo() VaultInfo {
 	on := l.vaultOn()
+	var ts TabStore
+	if on {
+		ts = l.tabStore()
+	}
 	v := &l.vault
 	v.mu.Lock()
 	defer v.mu.Unlock()
@@ -199,6 +214,10 @@ func (l *Looter) VaultInfo() VaultInfo {
 		in.Inert = "measured run"
 	}
 	in.Blocked = !v.blocked.IsZero() && v.clock().Before(v.blocked)
+	if ts != nil {
+		f := v.fill.view(v.clock(), freeCells(ts))
+		in.Fill = &f
+	}
 	return in
 }
 
@@ -274,54 +293,55 @@ var (
 	errVaultRetry = errors.New("loot: vault state changed, listing again") // not a failure of the item
 )
 
-// vaultOne walks next to the cand like a pickup, peeks it and records it. It sends no pickup click. A nil error means the
-// item is handled (recorded or already in the vault); errVaultRetry means the state changed (fell back to the pickup
-// decision, or the vault is full) and the caller lists the candidates again.
-func (l *Looter) vaultOne(ctx context.Context, c cand, o PickOpts) (recorded bool, err error) {
-	t := &l.e.Tune.Loot
-	if o.Abort != nil && o.Abort() {
-		return false, errAborted
-	}
-	s, err := l.hand.Fresh()
-	if err != nil {
-		return false, err
-	}
-	u, on := groundItem(s, c.u.ID)
-	if !on {
-		return false, errGone
-	}
-	if d := math.Hypot(float64(u.X-s.Player.X), float64(u.Y-s.Player.Y)); d > float64(t.WalkDist) {
+// vaultFall is a peek or record failure after which the item falls back to the pickup decision.
+type vaultFall struct {
+	why string
+	err error
+}
+
+func (f *vaultFall) Error() string { return "vault: " + f.why }
+
+// vaultFallback remembers the floor unit as fallen back (today's pickup decision applies to it) and logs once per reason.
+func (l *Looter) vaultFallback(c cand, u d2.Unit, f *vaultFall) (bool, error) {
+	v := &l.vault
+	v.mu.Lock()
+	v.init()
+	v.fell[keyOf(u)] = true
+	v.fallback++
+	v.mu.Unlock()
+	l.vaultOnce("fall:"+f.why, "vault: "+f.why+"; this item falls back to the pickup decision (logged once)", "item", c.name, "err", f.err)
+	return false, errVaultRetry
+}
+
+// vaultWalk walks next to the floor unit as a pickup would and closes an open panel.
+func (l *Looter) vaultWalk(ctx context.Context, u d2.Unit, s *d2.Snapshot) error {
+	if d := math.Hypot(float64(u.X-s.Player.X), float64(u.Y-s.Player.Y)); d > float64(l.e.Tune.Loot.WalkDist) {
 		if err := l.mv.GoTo(ctx, input.Point{X: u.X, Y: u.Y}); err != nil {
-			return false, fmt.Errorf("walk: %w", err)
+			return fmt.Errorf("walk: %w", err)
 		}
 	}
 	if hand.PanelOpen(s.UI) {
-		if err := l.hand.CloseAll(ctx); err != nil {
-			return false, err
-		}
+		return l.hand.CloseAll(ctx)
 	}
+	return nil
+}
+
+// vaultPeek reads the floor unit with `ground full` (no walk is needed for the verb) and builds the vault item. A
+// *vaultFall error means the item falls back to the pickup decision.
+func (l *Looter) vaultPeek(ctx context.Context, c cand, u d2.Unit, s *d2.Snapshot) (vault.Item, error) {
 	v := &l.vault
-	fall := func(why string, err error) (bool, error) {
-		v.mu.Lock()
-		v.init()
-		v.fell[keyOf(u)] = true
-		v.fallback++
-		v.mu.Unlock()
-		l.vaultOnce("fall:"+why, "vault: "+why+"; this item falls back to the pickup decision (logged once)", "item", c.name, "err", err)
-		return false, errVaultRetry
-	}
 	recs, err := v.w.API.GroundFull(ctx, int(u.ID))
 	switch {
 	case ctx.Err() != nil:
-		return false, ctx.Err()
+		return vault.Item{}, ctx.Err()
 	case errors.Is(err, d2dctl.ErrVaultUnsupported), errors.Is(err, d2dctl.ErrVaultOff):
 		v.mu.Lock()
 		v.inert = "verbs absent"
 		v.mu.Unlock()
 		l.vaultNotice("The vault is on, but d2d refused the vault verbs. Looting works as before.")
-		return fall("the fork refuses the vault verbs", err)
+		return vault.Item{}, &vaultFall{"the fork refuses the vault verbs", err}
 	case err != nil:
-		return fall("peek failed", err)
+		return vault.Item{}, &vaultFall{"peek failed", err}
 	}
 	var rec *d2dctl.VaultRecord
 	for i := range recs {
@@ -331,11 +351,7 @@ func (l *Looter) vaultOne(ctx context.Context, c cand, o PickOpts) (recorded boo
 		}
 	}
 	if rec == nil {
-		return fall("peek returned no record", nil)
-	}
-	st, err := v.w.Store()
-	if err != nil {
-		return fall("vault store unavailable", err)
+		return vault.Item{}, &vaultFall{"peek returned no record", nil}
 	}
 	it := vault.Item{Raw: rec.Norm, Code: rec.Code, Name: c.name, Quality: rec.Quality, Ilvl: rec.ILvl, Identified: rec.Identified,
 		Sockets: rec.Sockets, Eth: rec.Ethereal, Found: vault.Found{Time: v.clock().UTC(), Zone: "area " + strconv.Itoa(s.Player.Area)}}
@@ -356,6 +372,43 @@ func (l *Looter) vaultOne(ctx context.Context, c cand, o PickOpts) (recorded boo
 	it.Pic, it.Tint, it.FileIndex = rec.Pic, rec.Tint, rec.FileIndex()
 	if b := l.base(u.Class); b != nil && l.e.Data != nil {
 		it.Chain = merc.TypeChain(l.e.Data, b.Type)
+	}
+	return it, nil
+}
+
+// vaultOne walks next to the cand like a pickup, peeks it and records it. It sends no pickup click. A nil error means the
+// item is handled (recorded or already in the vault); errVaultRetry means the state changed (fell back to the pickup
+// decision, or the vault is full) and the caller lists the candidates again. With vault tabs on the placement chain
+// decides instead (vaulttabs.go): peek and plan first, walk only to a drop that has a place.
+func (l *Looter) vaultOne(ctx context.Context, c cand, o PickOpts) (recorded bool, err error) {
+	if ts := l.tabStore(); ts != nil {
+		return l.vaultTabOne(ctx, c, o, ts, false)
+	}
+	if o.Abort != nil && o.Abort() {
+		return false, errAborted
+	}
+	s, err := l.hand.Fresh()
+	if err != nil {
+		return false, err
+	}
+	u, on := groundItem(s, c.u.ID)
+	if !on {
+		return false, errGone
+	}
+	if err := l.vaultWalk(ctx, u, s); err != nil {
+		return false, err
+	}
+	v := &l.vault
+	it, err := l.vaultPeek(ctx, c, u, s)
+	var vf *vaultFall
+	if errors.As(err, &vf) {
+		return l.vaultFallback(c, u, vf)
+	} else if err != nil {
+		return false, err
+	}
+	st, err := v.w.Store()
+	if err != nil {
+		return l.vaultFallback(c, u, &vaultFall{"vault store unavailable", err})
 	}
 	_, err = st.Add(it)
 	v.mu.Lock()
