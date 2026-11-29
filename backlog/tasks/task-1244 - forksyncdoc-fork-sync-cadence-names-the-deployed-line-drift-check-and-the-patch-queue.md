@@ -1,10 +1,13 @@
 ---
 id: TASK-1244
-title: 'forksyncdoc: fork-sync-cadence names the deployed-line drift check and the patch queue'
-status: Proposed
+title: >-
+  forksyncdoc: fork-sync-cadence names the deployed-line drift check and the
+  patch queue
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T15:47:00Z'
+updated_date: '2026-11-29T15:59:00Z'
 labels:
   - docs
   - chore
