@@ -95,6 +95,7 @@
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | layoutgrad | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go`<br>`internal/d2denv/`<br>`data/darklaunch/quests.layoutRead.json`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/knobs.md` | - |
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
+| tabui | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.css`<br>`internal/watch/web/vault.json`<br>`internal/watch/vaulttabsui_test.go`<br>`internal/watch/testdata/vault_tabs.mjs`<br>`internal/watch/assetbudget_test.go`<br>`docs/ui-design-system.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -234,6 +235,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 1c648cc6a 11-29 01:21 `Merge agent/tabui: tabui: asset budget for the tabs page, card result and ticks` (tabui)
 - 750d5cf35 11-29 01:11 `Merge agent/forkintegrate: Merge branch 'main' into forkintegrate` (forkintegrate)
 - c6f11af2b 11-29 01:08 `Merge branch 'main' into forkintegrate` (-)
 - 52f7a215d 11-29 01:03 `Merge agent/tabwire: Merge branch 'main' into tabwire` (tabwire)
@@ -243,5 +245,4 @@
 - 7b020f0fa 11-29 00:45 `Merge remote-tracking branch 'origin/main' into agent/tabapi` (-)
 - 76b4df966 11-29 00:31 `Merge agent/forkcube: Merge branch 'main' into forkcube` (forkcube)
 - efbeef933 11-29 00:30 `Merge branch 'main' into forkcube` (-)
-- 2d00240f4 11-29 00:25 `Merge agent/tabstore: Merge branch 'main' into tabstore` (tabstore)
 <!-- statusgen:end -->
