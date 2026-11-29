@@ -214,6 +214,7 @@ docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
 docs/contracts/decision-queue.md  credit-runner  qqueue
+docs/contracts/vault-tabs.md  credit-runner  tabs-docs
 docs/decisions.md  credit-runner  adr29
 docs/decisions.md  credit-runner  decisions
 docs/design/admission-p4.md  credit-runner  admissiongrad
@@ -226,6 +227,7 @@ docs/design/input-cast-verbs.md  live-agent  inputl3
 docs/design/input-i3.md  live-agent  inputl3
 docs/design/input-i4.md  credit-runner  inputl4
 docs/design/input-i5-i7.md  credit-runner  inputl5
+docs/design/loot-vault-2026-11-16.md  credit-runner  tabs-docs
 docs/design/ticklog-t4.md  live-agent  ticklog
 docs/design/townflip-p5.md  live-agent  town11
 docs/design/townflip-p5.md  live-agent  townflip
@@ -246,6 +248,7 @@ docs/epics/epic-hell.md  live-agent  epic-hell
 docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
+docs/ether.md  credit-runner  tabs-docs
 docs/friend-checklist-0.1.2.md  credit-runner  cut012
 docs/friend-guide.md  credit-runner  cut012
 docs/gear-policy.md  credit-runner  ownerdec
@@ -299,6 +302,7 @@ docs/process/proving-ground.md  credit-runner  pgearned
 docs/process/proving-ground.md  credit-runner  pgfix
 docs/process/test-heroes.md  credit-runner  decisions
 docs/process/test-heroes.md  credit-runner  legitplan
+docs/process/test-heroes.md  credit-runner  tabs-docs
 docs/quest-givers.md  credit-runner  campaign1
 docs/questboard.md  credit-runner  cainfix3
 docs/questboard.md  credit-runner  ownerdec
@@ -327,6 +331,7 @@ docs/tester-registry.md  credit-runner  ghcrpublish
 docs/town.md  live-agent  town11
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
+docs/vault.md  credit-runner  tabs-docs
 internal/admit/  credit-runner  fix14
 internal/agency/drive.go  live-agent  agencyp1b
 internal/agency/drive_test.go  live-agent  agencyp1b
@@ -649,6 +654,7 @@ tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/  credit-runner  gridfix
 tools/provingground/golden/  credit-runner  navdodge
 tools/provingground/golden/  credit-runner  ownerdec
+tools/provingground/golden/setup-banked.tsv  credit-runner  tabs-pg
 tools/provingground/golden/setup-played.tsv  credit-runner  drilldrivers
 tools/provingground/golden/setup-played.tsv  credit-runner  drillskills
 tools/provingground/pgenv.sh  credit-runner  pgledgeron
@@ -675,9 +681,11 @@ tools/provingground/scenarios/necro-epic.json  live-agent  epic-class-necromance
 tools/provingground/scenarios/necro.json  credit-runner  drilldrivers
 tools/provingground/scenarios/necro.json  credit-runner  drillskills
 tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2night
+tools/provingground/scenarios/tiers.json  credit-runner  tabs-pg
 tools/provingground/scenarios/tiers.json  live-agent  epic-class-necromancer
 tools/provingground/scenarios/townplan.json  credit-runner  townnight
 tools/provingground/scenarios/townplan.json  live-agent  town5
+tools/provingground/scenarios/vaulttabs.json  credit-runner  tabs-pg
 tools/provingground/status_doc.sh  credit-runner  pgpage
 tools/tester-pack.sh  credit-runner  testerpack
 tools/uilint/  credit-runner  uis1
