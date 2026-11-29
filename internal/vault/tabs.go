@@ -44,6 +44,23 @@ const (
 // against the tables for every gem grade. Options.StackTypes replaces the list.
 var DefaultStackTypes = []string{"gem", "rune"}
 
+// The Horadric Cube is a place the vault knows (card vaultglue, user decision 2026-11-29: an item put in the cube frees
+// its vault cell, as in the game). A record in the cube has the position At{Tab: CubeTab, X, Y, W, H} in a fixed
+// CubeCols by CubeRows grid that no stack shares. The cube is not a tab: it is not in Tabs(), the tab order, the placer
+// or the shop, its id is reserved, and the one move that may leave a record without a position is "from the cube to
+// the shelf" (a take with no room anywhere). An older binary reads the cube position as an unknown tab and puts the
+// record on the shelf with a finding: nothing is lost. S: 3 by 4 is the game's cube inventory (internal/vaultcube).
+const (
+	CubeTab  = "cube"
+	KindCube = "cube"
+	CubeCols = 3
+	CubeRows = 4
+)
+
+func cubeTabDef() Tab {
+	return Tab{ID: CubeTab, Kind: KindCube, Name: "Horadric Cube", Order: -1, Cols: CubeCols, Rows: CubeRows}
+}
+
 var (
 	ErrTabsOff = errors.New("vault: tabs are off (loot.vaultTabs 0)")
 	ErrPlace   = errors.New("vault: position not free")
@@ -64,7 +81,7 @@ type Tab struct {
 }
 
 // Grid reports whether the tab is a grid of cells (main, plain, affinity) rather than named slots.
-func (t Tab) Grid() bool { return t.Kind == KindMain || t.Kind == KindPlain }
+func (t Tab) Grid() bool { return t.Kind == KindMain || t.Kind == KindPlain || t.Kind == KindCube }
 
 // At is a position: Tab plus a rectangle (X, Y from the top left, W by H the item's footprint, stored so occupancy is
 // rebuilt without the game tables) on a grid tab, or Tab plus Slot (the item's base code) on a currency tab.
@@ -210,6 +227,7 @@ const (
 	PosUnknownTab = "unknown-tab"
 	PosIDClash    = "idclash"
 	PosMove       = "move"
+	PosShelf      = "shelf" // a move to the shelf of a record that is not in the cube
 )
 
 const maxFindings = 200
@@ -233,6 +251,10 @@ func PlaceKind(err error) string {
 }
 
 func (s *Store) tabByID(id string) *Tab {
+	if id == CubeTab {
+		t := cubeTabDef()
+		return &t
+	}
 	for i := range s.tabs {
 		if s.tabs[i].ID == id {
 			return &s.tabs[i]
@@ -260,7 +282,7 @@ func (s *Store) fit(r *Rec, at At) error {
 	if t == nil {
 		return posErr(PosUnknownTab, "%s: no tab %q", r.ID, at.Tab)
 	}
-	o := s.occ[t.ID]
+	o := s.occOf(t.ID)
 	if !t.Grid() {
 		if at.Slot == "" || at.Slot != r.Code {
 			return posErr(PosSlot, "%s (%s) in slot %q of %s", r.ID, r.Code, at.Slot, t.ID)
@@ -294,6 +316,8 @@ func (s *Store) fit(r *Rec, at At) error {
 		return nil
 	}
 	switch {
+	case t.Kind == KindCube:
+		return posErr(PosOverlap, "%s at %s overlaps %s in the cube", r.ID, at, join.at)
 	case join.at != at:
 		return posErr(PosOverlap, "%s at %s overlaps %s", r.ID, at, join.at)
 	case join.hash != r.Hash || !s.stackable(r):
@@ -304,10 +328,20 @@ func (s *Store) fit(r *Rec, at At) error {
 	return nil
 }
 
+// occOf is the index of one tab, made on first use (the cube has no tab line).
+func (s *Store) occOf(id string) *tabOcc {
+	o := s.occ[id]
+	if o == nil {
+		o = &tabOcc{cells: map[int]*group{}, slots: map[string]*group{}}
+		s.occ[id] = o
+	}
+	return o
+}
+
 // occupy puts r at at; fit must have passed.
 func (s *Store) occupy(r *Rec, at At) {
 	t := s.tabByID(at.Tab)
-	o := s.occ[t.ID]
+	o := s.occOf(t.ID)
 	a := at
 	r.At = &a
 	if !t.Grid() {
@@ -342,7 +376,7 @@ func (s *Store) vacate(r *Rec) {
 	if t == nil {
 		return
 	}
-	o := s.occ[t.ID]
+	o := s.occOf(t.ID)
 	var g *group
 	if !t.Grid() {
 		g = o.slots[at.Slot]
@@ -411,17 +445,26 @@ func (s *Store) applyMoves(moves []Move) error {
 		old[i] = r.At
 		s.vacate(r)
 	}
+	undo := func(err error) error {
+		for _, d := range recs {
+			s.vacate(d)
+		}
+		for j, d := range recs {
+			if old[j] != nil {
+				s.occupy(d, *old[j])
+			}
+		}
+		return err
+	}
 	for i, r := range recs {
+		if moves[i].At.Tab == ShelfTab {
+			if old[i] != nil && old[i].Tab == CubeTab {
+				continue // out of the cube with no room anywhere: unplaced, on the shelf
+			}
+			return undo(posErr(PosShelf, "%s: only an item in the cube may go to the shelf", r.ID))
+		}
 		if err := s.fit(r, moves[i].At); err != nil {
-			for _, d := range recs[:i] {
-				s.vacate(d)
-			}
-			for j, d := range recs {
-				if old[j] != nil {
-					s.occupy(d, *old[j])
-				}
-			}
-			return err
+			return undo(err)
 		}
 		s.occupy(r, moves[i].At)
 	}
@@ -436,7 +479,7 @@ func inTab(r *Rec, tab string) bool {
 }
 
 func validTabID(id string) bool {
-	if id == "" || len(id) > 16 || id == ShelfTab {
+	if id == "" || len(id) > 16 || id == ShelfTab || id == CubeTab {
 		return false
 	}
 	for _, c := range id {
@@ -453,7 +496,7 @@ func (s *Store) applyTab(t *Tab) error {
 	if t == nil || !validTabID(t.ID) || len(t.Name) > 40 || len(t.Aff) > maxAff || t.AffTier < 0 || t.CapTier < 0 {
 		return fmt.Errorf("%w: bad tab line", ErrTab)
 	}
-	if !validTabID(t.Kind) {
+	if !validTabID(t.Kind) || t.Kind == KindCube {
 		return fmt.Errorf("%w: kind %q", ErrTab, t.Kind)
 	}
 	if len(t.Aff) > 0 && !json.Valid(t.Aff) {
@@ -632,7 +675,7 @@ func (s *Store) tabsGate(ver uint64) error {
 
 // checkFootprint compares a grid position's size with the game's footprint for the item, when the store has the table.
 func (s *Store) checkFootprint(r *Rec, at At) error {
-	if s.opt.Footprint == nil || at.Slot != "" {
+	if s.opt.Footprint == nil || at.Slot != "" || at.Tab == ShelfTab {
 		return nil
 	}
 	if w, h, ok := s.opt.Footprint(r.Code); ok && (w != at.W || h != at.H) {
