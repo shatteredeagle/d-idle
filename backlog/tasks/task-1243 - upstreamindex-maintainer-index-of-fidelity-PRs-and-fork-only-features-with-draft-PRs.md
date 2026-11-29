@@ -1,10 +1,13 @@
 ---
 id: TASK-1243
-title: 'upstreamindex: maintainer index of fidelity PRs and fork-only features, with draft PRs'
-status: Proposed
+title: >-
+  upstreamindex: maintainer index of fidelity PRs and fork-only features, with
+  draft PRs
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T15:28:00Z'
+updated_date: '2026-11-29T15:47:00Z'
 labels:
   - docs
   - upstream-pr

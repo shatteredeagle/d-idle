@@ -347,7 +347,6 @@ docs/tester-licence.md  credit-runner  testerlicence
 docs/tester-registry.md  credit-runner  ghcrpublish
 docs/town.md  live-agent  town11
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
-docs/upstream/  credit-runner  upstreamindex
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
 internal/admit/  credit-runner  fix14
 internal/agency/drive.go  live-agent  agencyp1b
