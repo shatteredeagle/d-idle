@@ -70,9 +70,13 @@ func (c *Compiled) Decide(it *Item, cx *Ctx) Decision {
 		return Decision{Action: Ignore, Rule: "invariant:place", Why: "Left alone: only ground, backpack and stash items are decided"}
 	}
 	switch {
+	case sc == PlaceVault && (c.rs.Filter == nil || !c.rs.Filter.On):
+		return Decision{Action: Vault, Rule: "filter-off", Why: "Let in: your filter is off"}
+	case sc == PlaceVault && it.Quest:
+		return Decision{Action: Vault, Rule: "invariant:quest", Why: "Let in: quest item"}
 	case sc == PlaceGround && it.Quest:
 		return Decision{Action: Pickup, Rule: "invariant:quest", Why: "Will pick up: quest item", Prio: 100}
-	case sc == PlaceGround:
+	case sc == PlaceGround || sc == PlaceVault:
 	case it.Mark == "keep":
 		return Decision{Action: Ignore, Rule: "invariant:mark", Why: "Kept: you marked it keep"}
 	case it.Mark == "sell":
@@ -106,6 +110,9 @@ func (c *Compiled) Decide(it *Item, cx *Ctx) Decision {
 		return d
 	}
 	a := c.rs.Defaults[sc]
+	if sc == PlaceVault {
+		a = Vault // the door lets in whatever no rule ignores
+	}
 	if a == "" || a == Ignore {
 		return Decision{Action: Ignore, Rule: "default", Why: "Left alone: no rule", Pending: pending}
 	}
