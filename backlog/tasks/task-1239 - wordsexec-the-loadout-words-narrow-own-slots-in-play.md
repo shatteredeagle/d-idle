@@ -1,10 +1,11 @@
 ---
 id: TASK-1239
 title: 'wordsexec: the loadout words narrow own slots in play'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T14:24:00Z'
+updated_date: '2026-11-29T14:53:00Z'
 labels:
   - bot
   - feature
