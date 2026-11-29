@@ -34,11 +34,17 @@ var PointsRoutes = []string{PointsRoute, BuildRoute, "/watch/points", "/watch/po
 // {"build": name, "confirm": bool} on the answer listener (docs/autoalloc.md). Idempotent; refused while locked.
 const BuildRoute = "/api/hero/build"
 
+// AutoSpendRoute is the player's per-hero Auto-spend switch of a locked build: POST {"on": bool, "rev": N} on the
+// answer listener, where rev is state.rev of GET /api/hero/build. A stale rev is a 409 "conflict" carrying the current
+// rev; no locked build is a 409 "no_build". The state is hero data (<hero>.points.json), not a knob.
+const AutoSpendRoute = "/api/hero/build/autospend"
+
 // BuildDesk is the part of the points desk the build routes need; a desk without it answers 501.
 type BuildDesk interface {
 	BuildView() points.BuildView
 	SetBuild(name string, confirm bool) points.Reply
 	BuildDetail(id string) (points.BuildDetail, error)
+	SetAutoSpend(on bool, rev int) points.Reply
 }
 
 // PointsDesk is what the routes need from the points service (points.Desk).
@@ -248,6 +254,40 @@ func (a *PointsAPI) BuildPostHandler(o AnswerOptions) http.Handler {
 		}
 		d.Record(points.Event{Path: safePath(r.URL.Path), Remote: remoteClass(r.RemoteAddr), Agent: agentFamily(r.UserAgent()), Action: "build",
 			Target: safeID(b.Build), Confirm: b.Confirm, OK: rep.OK, Status: code, Code: rep.Code, Reason: rep.Reason})
+		writeJSON(w, code, rep)
+	})
+}
+
+type autoSpendBody struct {
+	On  *bool `json:"on"`
+	Rev *int  `json:"rev"`
+}
+
+// AutoSpendPostHandler serves POST /api/hero/build/autospend behind the same gate as the build POST. Audited like it.
+func (a *PointsAPI) AutoSpendPostHandler(o AnswerOptions) http.Handler {
+	return http.HandlerFunc(func(w0 http.ResponseWriter, r *http.Request) {
+		w := &statusWriter{ResponseWriter: w0, code: http.StatusOK}
+		var b autoSpendBody
+		if !policyGate(o, w, r, &b) {
+			return
+		}
+		d := a.desk()
+		bd, _ := d.(BuildDesk)
+		if bd == nil {
+			writeJSON(w, http.StatusServiceUnavailable, policyReply{Code: "off", Error: "the build picker is not available yet"})
+			return
+		}
+		if b.On == nil || b.Rev == nil {
+			writeJSON(w, http.StatusBadRequest, policyReply{Code: "body", Error: `send {"on": true|false, "rev": <state.rev of GET /api/hero/build>}`})
+			return
+		}
+		rep := bd.SetAutoSpend(*b.On, *b.Rev)
+		code := rep.Status
+		if code == 0 {
+			code = http.StatusOK
+		}
+		d.Record(points.Event{Path: safePath(r.URL.Path), Remote: remoteClass(r.RemoteAddr), Agent: agentFamily(r.UserAgent()), Action: "autospend",
+			Target: map[bool]string{true: "on", false: "off"}[*b.On], OK: rep.OK, Status: code, Code: rep.Code, Reason: rep.Reason})
 		writeJSON(w, code, rep)
 	})
 }

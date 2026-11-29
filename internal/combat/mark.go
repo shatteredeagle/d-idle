@@ -228,7 +228,7 @@ func (f *Fighter) markChoose(p *d2.Player, rows []MarkRule, known map[string]Ski
 	f.mark.init()
 	for _, r := range rows {
 		sp, ok := known[r.Name]
-		if r.When == "" || !ok || f.expectDemoted(r.Name) || (sp.Key == "" && p.RightSkill != sp.ID) || sp.Cost*2 > p.Mana {
+		if r.When == "" || !ok || (sp.Key == "" && p.RightSkill != sp.ID) || sp.Cost*2 > p.Mana {
 			continue
 		}
 		if c, ok := f.markTarget(p, rows, known, r, hs); ok {

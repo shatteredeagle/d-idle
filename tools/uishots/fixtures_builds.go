@@ -34,7 +34,6 @@ func mountBuilds(m *http.ServeMux) {
 		}
 		return points.NewDesk(points.Config{
 			Hero: hero, T: tb, Dir: dir,
-			AutoOn: func() bool { return true },
 			Builds: func() []points.BuildInfo {
 				pre := []points.PreviewRow{row(2, "Might", 1), row(4, "Holy Fire", 1), row(6, "Blessed Hammer", 2)}
 				mk := func(name, tier string) points.BuildInfo {

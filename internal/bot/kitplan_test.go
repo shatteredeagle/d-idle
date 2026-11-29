@@ -33,12 +33,13 @@ func (f fixedPlanner) SupplyPlan(*d2.Snapshot, string, int) (supply.Plan, error)
 // was refused "0 mana potions" for 29 minutes while the shop saw nothing to buy); stage 2 also hands the guards the plan.
 func TestFillKitStages(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin, d2.Necromancer} {
-		for _, stage := range []int{0, 1, 2, 10} { // 10: stage 0 with quests.boardSM (the guard reads the plan then)
+		for _, stage := range []int{0, 1, 2, 10} { // 10: stage 0 under the quest board (the guard reads the plan then)
 			g := newRig(t)
 			g.r.d.Catalog = manaCatalog{}
 			g.r.e.Tune.Town.Plan = stage
+			g.r.e.Tune.Quests.Board = 0 // the floor planner of measured runs: the plan only from stage 2
 			if stage == 10 {
-				g.r.e.Tune.Town.Plan, g.r.e.Tune.Quests.BoardSM = 0, 1
+				g.r.e.Tune.Town.Plan, g.r.e.Tune.Quests.Board = 0, 1
 			}
 			g.w.set(func(w *world) {
 				w.class = class
@@ -117,7 +118,7 @@ func TestKitPlanUsesTheBossProfileNearAndariel(t *testing.T) {
 			want  string
 		}{{20, "andariel"}, {5, kitProfile}} {
 			g := newRig(t)
-			g.r.e.Tune.Quests.BoardSM = 1
+			g.r.e.Tune.Quests.Board = 1
 			g.r.e.Tune.Boss.AndarielHold = 0
 			var got string
 			g.r.d.Town = profilePlanner{Townsman: g.r.d.Town, got: &got}
@@ -143,7 +144,7 @@ func TestKitPlanUsesTheBossProfileNearAndariel(t *testing.T) {
 func TestBossKitIsNotAskedWhileAndarielIsHeld(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Necromancer} {
 		g := newRig(t)
-		g.r.e.Tune.Quests.BoardSM = 1
+		g.r.e.Tune.Quests.Board = 1
 		g.r.e.Tune.Boss.AndarielHold = 1
 		var got string
 		g.r.d.Town = profilePlanner{Townsman: g.r.d.Town, got: &got}

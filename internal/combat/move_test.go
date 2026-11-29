@@ -136,6 +136,7 @@ func TestValidateMoves(t *testing.T) {
 // gap at 2, are logged at 1 and stay silent at 0; a target inside the gap or beyond the range gets no cast; the
 // Barbarian leaps out of a surround. Row added to combat.teleport-reposition for both classes.
 func TestGapClose(t *testing.T) {
+	unblock(t, "Charge") // blocked in the capability table (card blockedtier); the driver mechanics need a second class
 	for _, c := range []struct {
 		class   d2.Class
 		skill   int
@@ -211,6 +212,7 @@ func (m *mouthAt) NearMouth(p input.Point) bool { return pdist(p, m.c) <= m.r }
 // Fable review 3 finding 5: a gap landing (Leap Attack, Charge) is a movement and must not end in a cave mouth's
 // trigger area; a gap cast and a whirl leg count as casts of the fight. Two classes for the gap, one whirl build.
 func TestGapAndWhirlAskTheMouthGateAndCountAsCasts(t *testing.T) {
+	unblock(t, "Charge") // blocked in the capability table (card blockedtier); the driver mechanics need a second class
 	for _, c := range []struct {
 		class d2.Class
 		skill int

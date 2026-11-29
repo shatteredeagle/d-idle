@@ -144,7 +144,7 @@ func TestCompileOwnListByDeliveryType(t *testing.T) {
 		for _, n := range got.Notes {
 			noted = append(noted, n.Skill)
 		}
-		if !slices.Equal(noted, tc.notes) || got.Origin != OriginOwn || !got.Origin.Experimental() {
+		if !slices.Equal(noted, tc.notes) || got.Origin != OriginOwn {
 			t.Errorf("%s: notes %+v origin %s", tc.class, got.Notes, got.Origin)
 		}
 	}

@@ -70,7 +70,6 @@ type CombatTuning struct {
 	KiteMaxSteps    int // retreat steps per target before standing and fighting
 	KiteRetreat     int // how far one retreat step goes
 	DodgeRadius     int // step away from hostile missiles closer than this
-	ThreatDodge     int // 1 = dodge only missiles the threat table says can be dodged in DodgeReactMs (card botthreat, U live)
 	DodgeReactMs    int // time from poll to the character moving, the threat model's dodge budget (I)
 	ShooterKillMin  int // >0: kill first ranged monsters with an elemental-only attack and a peak hit of at least this (card botthreat, U)
 	RunnerGuard     int // 1 = no walk-away retreat while a monster that runs after the player is close (V run, monster-ai-trace D1-D5)
@@ -93,8 +92,6 @@ type CombatTuning struct {
 	Sacrifice           int // 1 = a profile may attack with Sacrifice (its band lists it); 0 = never, plain Attack instead
 	SacrificeMinLifePct int // Sacrifice only at or above this life %; below it plain Attack until life is back 10 points above
 	SacrificeMinPotions int // Sacrifice only with at least this many healing/rejuvenation potions in the belt
-	// DeliveryExpect: the cast expectation ledger (internal/combat/expect.go): 0 off, 1 log only, 2 skip skills that failed three casts in a row.
-	DeliveryExpect int
 	// DeliveryUpkeep: the state-observed upkeep driver (internal/combat/upkeep.go): 0 old buff pass, 1 shadow (log where
 	// the driver would decide otherwise), 2 the driver acts.
 	DeliveryUpkeep      int
@@ -116,9 +113,9 @@ func DefaultCombatTuning() CombatTuning {
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
 		CastGapMs: 650, CastPerSkill: 1, CastMarginMs: 90, CastFCR: 0, LowManaWaitMs: 700, StaticCasts: 4, StaticCastsBR: 0, StaticFloorNorm: 25, StaticFloorNM: 33, StaticFloorHell: 50, NovaManaFloor: 25,
-		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, MissileDodge: 0, ThreatDodge: 0, DodgeReactMs: 400, ShooterKillMin: 0, RunnerGuard: 1, StandOK: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
+		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, MissileDodge: 0, DodgeReactMs: 400, ShooterKillMin: 0, RunnerGuard: 1, StandOK: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
 		BuffRecastSec: 150, BuffMarginSec: 6, AuraCheckMs: 1500, LeftFailSec: 60,
-		Sacrifice: 1, SacrificeMinLifePct: 70, SacrificeMinPotions: 1, HolyFireMinMonsters: 3, DeliveryExpect: 0, DeliveryUpkeep: 0,
+		Sacrifice: 1, SacrificeMinLifePct: 70, SacrificeMinPotions: 1, HolyFireMinMonsters: 3, DeliveryUpkeep: 0,
 	}
 }
 
@@ -175,8 +172,7 @@ func combatKnobs() []Knob {
 		k("kiteRetreat", "Kite step length", "subtiles", "Length of one retreat step.", float64(d.KiteRetreat), 6, 20, true),
 		k("dodgeRadius", "Missile dodge radius", "subtiles", "Step away from hostile missiles closer than this.", float64(d.DodgeRadius), 0, 8, true),
 		k("missileDodge", "Sidestep dangerous missiles", "bool", "1 sidesteps fire walls, lightning, hydra and chaos missiles (unverified live, off by default).", float64(d.MissileDodge), 0, 1, true),
-		k("threatDodge", "Threat-model dodge", "bool", "1 dodges only hostile missiles the missile threat table says can be dodged in dodgeReactMs and fights the owners of the fast ones first (card botthreat, off until a live drill).", float64(d.ThreatDodge), 0, 1, true),
-		k("dodgeReactMs", "Dodge reaction budget", "ms", "Poll plus click time the threat model assumes before the character moves; a missile reaching us sooner is not dodged (I).", float64(d.DodgeReactMs), 100, 800, true),
+		k("dodgeReactMs", "Dodge reaction budget", "ms", "Poll plus click time the threat model assumes before the character moves; a missile reaching us sooner is not dodged and its owner is fought first (I; combat.threatDodge graduated 2026-11-29).", float64(d.DodgeReactMs), 100, 800, true),
 		k("shooterKillMin", "Kill shooters first from", "pts", "Ranged monsters with an elemental-only attack and a peak hit of at least this are fought first; 0 = off (derived from monstats, U).", float64(d.ShooterKillMin), 0, 200, true),
 		k("runnerGuard", "No retreat from runners", "bool", "1 skips the kite, step-back and curse retreat while a monster that runs at the player (Zombie, Brute, Blood Hawk, Corrupt Rogue) is close; walking away cannot break contact.", float64(d.RunnerGuard), 0, 1, true),
 		k("standOK", "Standing Fallen is fine", "bool", "1 does not drop a Fallen that stands still as never in range (S, off until a live drill).", float64(d.StandOK), 0, 1, true),
@@ -189,7 +185,6 @@ func combatKnobs() []Knob {
 		k("sacrifice", "Paladin Sacrifice attack", "bool", "1 lets a profile attack with Sacrifice (about x1.9 damage over Attack, costs 8 percent of the damage dealt in life, docs/palprofile.md); 0 keeps plain Attack.", float64(d.Sacrifice), 0, 1, true),
 		k("sacrificeMinLifePct", "Sacrifice life floor", "%", "Sacrifice only at or above this life percent; below it plain Attack until life is 10 points above the floor again.", float64(d.SacrificeMinLifePct), 40, 100, true),
 		k("sacrificeMinPotions", "Sacrifice potion floor", "count", "Sacrifice only with at least this many healing or rejuvenation potions in the belt (and no dead merc).", float64(d.SacrificeMinPotions), 0, 8, true),
-		k("deliveryExpect", "Cast expectation ledger", "mode", "0 = off; 1 = record what each paid cast should change, settle it from later snapshots and log failures (decisions unchanged); 2 = also skip a skill after three failed casts in a row for a growing back-off (combat plan section 3.4). Governs heroes on their class example only: an own or Auto loadout always runs mode 2 (combat loadout design Q6).", float64(d.DeliveryExpect), 0, 2, false),
 		k("deliveryUpkeep", "Upkeep driver (state observed)", "mode", "[dark-launch] 0 = old buff pass; 1 = shadow: the old pass acts and a line is logged wherever the driver would decide otherwise; 2 = the driver acts: buff state ids from the game tables (Skills.txt aurastate), curses never kept up as self buffs, inside a fight non-vital upkeep limited to one cast in the profile's share and above its mana reserve, and a pass after each clear (combat plan 3.2, Q7).", float64(d.DeliveryUpkeep), 0, 2, false),
 		k("holyFireMinMonsters", "Holy Fire crowd size", "count", "A needsCrowd aura (Holy Fire) is wanted only with at least this many hostiles within 8 subtiles; fewer and Might is used (Might wins below about 3 monsters, docs/palprofile.md).", float64(d.HolyFireMinMonsters), 1, 10, false),
 		k("buffRecastSec", "Buff recast", "s", "Upper bound and fallback: recast armors and shields this long after the last cast. An armor whose real duration is known (Frozen Armor 120 s at level 1) is recast earlier, see buffMarginSec.", float64(d.BuffRecastSec), 60, 300, false),

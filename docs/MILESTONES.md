@@ -10,27 +10,19 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 |---|---|---|---|---|
 | loot.vaultTabs | enabled | 2026-11-28 | 2026-12-01 | go test ./internal/vault green (replay both directions, torn lines, occupancy property test), then scenarios vault.tabs-place and vault.tabs-nowhere green once cards tabwire and tabapi land; no hard invariant breach in the 2 h window and `d2bot ops vault check` clean on the sandbox vault after it |
 | quests.stepExec | enabled | 2026-11-26 | 2026-12-03 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
-| agency.autoAlloc | enabled | 2026-11-21 | 2026-12-09 | Owner go; build-lock drill green |
 | bot.arbiterControl | enabled | 2026-11-26 | 2026-12-09 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-09 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-09 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
-| bot.farmReset | enabled | 2026-11-15 | 2026-12-09 | levelsim -farmreset beats baseline XP/min; sandbox day |
-| bot.portalGuard | enabled | 2026-11-15 | 2026-12-09 | Drill R3 green |
-| combat.deliveryExpect | enabled | 2026-11-21 | 2026-12-09 | Mode 1 failure log reviewed; then scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
 | combat.missileDodge | enabled | 2026-10-30 | 2026-12-09 | Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail |
 | combat.standOK | enabled | 2026-11-01 | 2026-12-09 | Live drill with a standing Fallen |
-| combat.threatDodge | enabled | 2026-11-01 | 2026-12-09 | Live drill green; then scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
 | items.ladderRunewords | by_design | 2026-11-20 | 2026-12-09 | Owner go (ladder context) |
 | ladder.enabled | by_design | 2026-11-05 | 2026-12-09 | None: permanent mode switch |
-| quests.boardSM | enabled | 2026-11-20 | 2026-12-09 | Restart drill green with boardSM 1 (a park survives); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; cleanup card one release later |
 | resource.gearDecisions | by_design | 2026-11-10 | 2026-12-09 | Owner go only; stays 0 by design |
 | resource.pointsDecisions | by_design | 2026-11-19 | 2026-12-09 | Owner go only (product decision, not a defect); stays 0 by design |
 | town.identifyTome | by_design | 2026-11-15 | 2026-12-09 | None: permanent player option |
 | town.plan | enabled | 2026-11-20 | 2026-12-09 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
 | combat.deliveryUpkeep | enabled | 2026-11-27 | 2026-12-11 | Mode 1 shadow on a sandbox night shows no disagreement beyond the state learning lines; scenario combat.buffs-stay-up green for Sorceress and Barbarian at mode 2; then 24 h watch with automatic revert on a hard breach |
 | items.advisor | enabled | 2026-11-27 | 2026-12-11 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
-| quests.refusalPark | enabled | 2026-11-27 | 2026-12-11 | Fake-clock tests green (go test ./internal/questboard ./internal/bot), then a 2 h flip window on one sandbox whose quests.boardSM is 1: a repeated coded refusal shows reason refused_repeatedly with its code and text in /api/quests and the Return screen's Quests paused section, no game restart for a refusal-only stall; no hard breach (docs/process/dark-launch.md). |
-| quests.resumeAfterDeaths | enabled | 2026-11-27 | 2026-12-11 | Flip on one sandbox whose quests.boardSM is 1 with a 24 h watch: a death park shows reason paused_after_deaths with its clears text in /api/quests, lifts itself after afterMin quiet minutes at the policy life, and a second park on the same chunk stays until Try again; at least one resume seen in the window, no hard breach (docs/process/dark-launch.md). |
 | loot.rulesEngine | dark | 2026-11-14 | 2026-12-12 | stage 2: tidy stash/drop decisions replay differential then a 2 h flip window |
 | bot.diffReadyV2 | enabled | 2026-11-27 | 2026-12-18 | Live check docs/diffready.md passes on a throwaway Nightmare-eligible hero (Baal word reads Done after the kill, ready line shows in ops why); an owner-go verb exists; then one sandbox for a week with the owner granting the hop by hand |
 
@@ -41,15 +33,16 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | m-5 Vault tabs | 22 | 5 | 0 | 0 | 16 | 0 | 1 | 23% | 2026-11-29 | 4 | TASK-1203 twinsafe |
-| m-6 Combat loadout | 15 | 7 | 1 | 0 | 6 | 0 | 1 | 47% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote |
+| m-6 Combat loadout | 17 | 7 | 1 | 0 | 6 | 0 | 3 | 41% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote, TASK-1289 breakerdrop |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-8 Fork and upstream sync | 9 | 4 | 0 | 0 | 5 | 0 | 0 | 44% | 2026-11-29 | 0 | - |
-| m-9 Dark ledger closeout | 30 | 14 | 0 | 0 | 14 | 0 | 2 | 47% | 2026-11-29 | 3 | TASK-1110 led1, TASK-1167 cuberetire |
+| m-9 Dark ledger closeout | 35 | 14 | 0 | 0 | 17 | 0 | 4 | 40% | 2026-11-29 | 4 | TASK-1110 led1, TASK-1167 cuberetire, TASK-1283 gradwave-bot |
 | m-10 Backlog and merge tooling | 17 | 10 | 0 | 0 | 7 | 0 | 0 | 59% | 2026-11-29 | 1 | - |
 | m-11 Legit hero generator and test heroes | 16 | 10 | 0 | 0 | 5 | 0 | 1 | 62% | 2026-11-29 | 3 | TASK-1151 d2tools |
 | m-12 Sandboxes and autodeploy | 25 | 21 | 0 | 0 | 2 | 0 | 2 | 84% | 2026-11-29 | 3 | TASK-998 flipwave2, TASK-1164 adfix |
-| m-13 Dark ledger | 25 | 0 | 0 | 0 | 0 | 20 | 0 | 0% | 2026-11-29 | 25 | - |
+| m-13 Dark ledger | 25 | 8 | 0 | 0 | 0 | 12 | 0 | 32% | 2026-11-29 | 17 | - |
 | m-17 Combat (legacy) | 84 | 56 | 1 | 0 | 10 | 0 | 16 | 67% | 2026-11-29 | 44 | TASK-1249 fightrowdiag, TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions |
+| m-26 Skill proof | 25 | 0 | 0 | 0 | 1 | 0 | 24 | 0% | 2026-11-29 | 72 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1293 skb-paladin-dead |
 | m-14 Proving Ground and lab | 109 | 91 | 0 | 0 | 5 | 0 | 11 | 83% | 2026-11-28 | 22 | TASK-738 pgtaps, TASK-744 pgpage, TASK-337 campaign1 |
 | m-15 Town and economy | 56 | 38 | 0 | 0 | 9 | 0 | 5 | 68% | 2026-11-28 | 17 | TASK-972 townflip, TASK-757 town5, TASK-763 town10 |
 | m-16 Quests and navigation | 107 | 88 | 0 | 0 | 9 | 0 | 9 | 82% | 2026-11-28 | 17 | TASK-983 bsmdef, TASK-680 cainfix3, TASK-1102 navbarracks |

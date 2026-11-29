@@ -437,11 +437,11 @@ type supplyPlanner interface {
 // kitProfile is the supply profile the route and tower guards ask for (internal/supply/profiles.json).
 const kitProfile = "monastery_road"
 
-// kitPlanOn: the guards and the shop read the supply plan at stage 2 of town.plan, and always with the quest board's
-// state machine (quests.boardSM). The guard's constants ask for more healing than a belt with a mana column holds, so a
+// kitPlanOn: the guards and the shop read the supply plan at stage 2 of town.plan, and always under the quest board
+// (quests.board 1; its state machine is always on since quests.boardSM graduated 2026-11-29). The guard's constants ask for more healing than a belt with a mana column holds, so a
 // chores trip ended one potion short and the chunk was parked (Proving Ground boardsmrun, hold.restock); the plan is
 // clamped to what the hero can carry and names the line it cannot close.
-func (r *Runner) kitPlanOn() bool { return r.e.Tune.Town.Plan >= 2 || !r.boardLegacy() }
+func (r *Runner) kitPlanOn() bool { return r.e.Tune.Town.Plan >= 2 || r.questBoardOn() }
 
 // kitPlanOf is the town planner's view of the guard kit at stage 2 of the knob town.plan: nil at stage 0 or 1 (the
 // guards keep their constants) or when the planner cannot answer, which is logged once.

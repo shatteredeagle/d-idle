@@ -2,7 +2,6 @@ package combat
 
 import (
 	"fmt"
-	"slices"
 
 	"d2lod-bot/internal/delivery"
 	"d2lod-bot/internal/loadout"
@@ -19,7 +18,7 @@ func (p *Profile) Preset() *loadout.Preset {
 		b := &p.Bands[i]
 		var attack []string
 		for _, n := range b.Attack {
-			if !slices.Contains(p.Avoid, n) {
+			if !p.skips(n) {
 				attack = append(attack, n)
 			}
 		}
@@ -46,10 +45,15 @@ func (p *Profile) presetSlots(attack []string, aura []AuraPref) []delivery.Slot 
 	}
 	for g, names := range p.Buffs {
 		for _, n := range names {
-			s = append(s, delivery.Slot{Skill: n, Role: delivery.RoleUpkeep, Group: g})
+			if !Blocked(n) {
+				s = append(s, delivery.Slot{Skill: n, Role: delivery.RoleUpkeep, Group: g})
+			}
 		}
 	}
 	for _, a := range aura {
+		if Blocked(a.Name) {
+			continue
+		}
 		s = append(s, delivery.Slot{Skill: a.Name, Role: delivery.RoleAura,
 			When: delivery.When{HeroLifeBelowPct: a.RestLifePct, FightHeroLifeBelowPct: a.FightLifePct, FightMaxPotions: a.MaxPotions, CrowdKnob: a.NeedsCrowd, TargetNotImmuneTo: a.Elem}})
 	}

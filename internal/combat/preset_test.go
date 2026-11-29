@@ -51,7 +51,7 @@ func TestPresetFromProfileEqualsRotation(t *testing.T) {
 					if !reflect.DeepEqual(got.Rotation, want) {
 						t.Fatalf("%s follow %q clvl %d known %d:\n got  %+v\n want %+v", pr.ProfileID(), file.Follow, clvl, k, got.Rotation, want)
 					}
-					if got.Origin.Experimental() {
+					if got.Origin == loadout.OriginOwn || got.Origin == loadout.OriginAuto {
 						t.Fatalf("%s: a followed profile is origin %s", pr.ProfileID(), got.Origin)
 					}
 				}

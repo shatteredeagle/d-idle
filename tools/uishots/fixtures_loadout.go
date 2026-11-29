@@ -40,7 +40,6 @@ type fxLoadout struct {
 	example []fxLoadoutRow
 	auto    []string
 	tray    map[string]int // skill -> points; the state comes from the capability table
-	demoted []string       // what the breaker set aside while an own or Auto list plays
 	cur     *loadout.File
 	prev    *loadout.File
 	saves   int
@@ -123,7 +122,7 @@ func fxLoadouts(reset ...bool) map[string]*watch.LoadoutAPI {
 		fxLoadoutModes = map[string]*watch.LoadoutAPI{
 			"paladin": bind(&fxLoadout{class: "paladin", level: 14, example: []fxLoadoutRow{{skill: "Zeal"}, {skill: "Sacrifice", state: "not-learned"},
 				{skill: "Holy Fire", sealed: []string{"groups"}}, {skill: "Might"}, {skill: "Prayer", sealed: []string{"resting", "hurt"}}},
-				auto: []string{"Zeal", "Holy Fire"}, demoted: []string{"Zeal"},
+				auto: []string{"Zeal", "Holy Fire"},
 				tray: map[string]int{"Attack": 1, "Zeal": 6, "Might": 3, "Holy Fire": 4, "Prayer": 1, "Resist Fire": 1, "Vengeance": 1, "Smite": 1}}),
 			"sorceress": bind(&fxLoadout{class: "sorceress", level: 18, example: []fxLoadoutRow{{skill: "Frozen Armor"}, {skill: "Blizzard", state: "not-learned"}, {skill: "Ice Bolt"}},
 				auto: []string{"Ice Bolt", "Frozen Armor"}, tray: map[string]int{"Attack": 1, "Ice Bolt": 8, "Frozen Armor": 3, "Fire Bolt": 1, "Warmth": 1, "Lightning": 1, "Teleport": 1}}),
@@ -199,17 +198,6 @@ func (d *fxLoadout) view() watch.LoadoutView {
 				r.Words = append(r.Words, w.Word)
 			}
 			v.Slots = append(v.Slots, r)
-		}
-	}
-	if v.Origin == "own" || v.Origin == "auto" {
-		v.Breaker = true
-		for _, n := range d.demoted {
-			v.Demoted = append(v.Demoted, watch.LoadoutDemotion{Skill: n, Text: "This skill did not do what was expected and was set aside for now."})
-		}
-		for i := range v.Slots {
-			for _, n := range d.demoted {
-				v.Slots[i].Demoted = v.Slots[i].Demoted || v.Slots[i].Skill == n
-			}
 		}
 	}
 	names := make([]string, 0, len(d.tray))
@@ -415,7 +403,7 @@ const loadoutFlowJS = `(async () => {
         $('#losavebtn').click();
         ok(await until(() => /Your own list$/.test($('#lofollow').textContent)), 'saved: ' + $('#lofollow').textContent);
         ok(/Saved/.test($('#losave').textContent) && $('#lobar').dataset.mode === 'edit', 'saved and still editable');
-        ok(/set aside for now/.test($('#lonotes').textContent) && $$('#lobar .lo-tag[data-sev=warn]').length >= 1, 'the breaker note on the demoted skill');
+        ok(!/set aside|keeps failing/.test($('#lonotes').textContent), 'no demotion note (card breakerdrop)');
       }],
       ['Auto, then undo the save, then back to the example', async () => {
         $('#loauto').click();

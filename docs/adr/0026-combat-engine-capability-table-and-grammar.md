@@ -5,6 +5,8 @@ decision-makers: user (popups, Fable review 2026-11-21, combat engine)
 ---
 # 0026: Combat engine: one capability table, generated tiers, delivery grammar, reads a player can see
 
+> status: item 6's expectation breaker (experimental skills run behind automatic demotion) is superseded by the user's decision of 2026-11-29: no automatic skill skipping; skills are proven per class and build or blocked in the capability table (card breakerdrop, docs/loadout.md). The rest stands.
+
 Source: user popups, 2026-11-21, on [combat-engine.md](../design/fable-review-2026-11-21/combat-engine.md) section 6 (Q1 to Q11); appendices [A](../design/fable-review-2026-11-21/combat-engine-a-today.md), [B](../design/fable-review-2026-11-21/combat-engine-b-grammar.md), [C](../design/fable-review-2026-11-21/combat-engine-c-tests.md), [D](../design/fable-review-2026-11-21/combat-engine-d-cards.md). Builds on [ADR 0020](0020-proving-ground-and-stat-skill-agency.md) (capability table, no freeze lift without a green scenario), [ADR 0021](0021-input-rule-verb-key-click.md) (input rule) and [ADR 0022](0022-hero-knowledge-reads-never-cheat.md) (reads). Fidelity per [ADR 0023](0023-fidelity-by-rule-differentials.md).
 
 ## Context
