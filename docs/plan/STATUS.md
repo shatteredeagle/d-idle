@@ -77,7 +77,6 @@
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
 | dark-resource.pointsDecisions | deferred | - | `data/darklaunch/resource.pointsDecisions.json` | - |
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
-| darkstatus | in-progress | - | `tools/backlog/`<br>`backlog/config.yml`<br>`backlog/tasks/`<br>`docs/MILESTONES.md`<br>`docs/backlog-howto.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
