@@ -45,7 +45,7 @@
     },
     {
      "kind": "log_line",
-     "pattern": "class-aware start.*levelerBuild=paladin_normal30",
+     "pattern": "class-aware start.*levelerBuild=paladin[-_]normal30",
      "min": 1,
      "why": "the class default table was selected (the shipped example's plan)"
     },
