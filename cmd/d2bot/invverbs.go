@@ -75,12 +75,12 @@ func newItemMover(e *env.Env, verbs invdesk.MoverVerbs, on, inputCaps func() boo
 }
 
 // verbKnobs reads the three switches of the item verbs at call time. ui.managementFast stands for the item verbs, the
-// instant lane and input.planner together (docs/process/management-fast-path.md; the invdesk.verbs and invdesk.instant
+// instant lane and input.planner together (input.planner graduated 2026-11-28 and is always on; docs/process/management-fast-path.md; the invdesk.verbs and invdesk.instant
 // knobs were retired 2026-11-28).
 func verbKnobs(e *env.Env) (verbs, inputCaps, instant func() bool) {
 	fast := func() bool { return e.Tune != nil && e.Tune.UI.ManagementFast != 0 }
 	verbs = func() bool { return fast() }
-	inputCaps = func() bool { return e.Tune != nil && e.Tune.Input.Planner == 1 || fast() }
+	inputCaps = func() bool { return true }
 	instant = func() bool { return fast() }
 	return
 }

@@ -196,7 +196,6 @@ func TestMinionDriverShadow(t *testing.T) {
 func TestMinionCensusFromEngineRead(t *testing.T) {
 	h, w := newNecro(t)
 	h.f.SetCatalog(withSummonKeys(necroCat()))
-	h.f.e.Tune.Combat.MinionRead = 1
 	h.f.MinionRead = func() ([]MinionRow, error) {
 		return []MinionRow{{Skill: idRaise}, {Skill: idRaise}, {Skill: idClay}, {Skill: 999}}, nil
 	}

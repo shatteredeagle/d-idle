@@ -114,7 +114,22 @@ func (f *Fighter) minionCensus(snap *d2.Snapshot, groups []MinionGroup) map[stri
 			}
 		}
 	}
-	if f.e.Tune.Combat.MinionRead != 0 && f.MinionRead != nil {
+	snapCount := func() map[string]int {
+		out := map[string]int{}
+		for _, u := range friendlyUnits(snap, f.cat) {
+			key := ""
+			if m := f.cat.Monster(u.Class); m != nil {
+				key = m.Key
+			}
+			if g, ok := byMon[key]; ok {
+				out[g]++
+			} else if raised != "" && u.Monster.HasState(d2.StateMinion) {
+				out[raised]++
+			}
+		}
+		return out
+	}
+	if f.MinionRead != nil {
 		if rows, err := f.MinionRead(); err == nil {
 			for _, r := range rows {
 				if g, ok := bySkill[r.Skill]; ok {
@@ -123,18 +138,35 @@ func (f *Fighter) minionCensus(snap *d2.Snapshot, groups []MinionGroup) map[stri
 					out[raised]++
 				}
 			}
+			f.noteCensusDiff(trimZero(out), trimZero(snapCount()))
 			return out
 		}
 	}
-	for _, u := range friendlyUnits(snap, f.cat) {
-		key := ""
-		if m := f.cat.Monster(u.Class); m != nil {
-			key = m.Key
-		}
-		if g, ok := byMon[key]; ok {
-			out[g]++
-		} else if raised != "" && u.Monster.HasState(d2.StateMinion) {
-			out[raised]++
+	return snapCount()
+}
+
+// noteCensusDiff logs, once per distinct pair, when the engine read and the snapshot census disagree (the read is the
+// one used). A read with the fork flag off or a unit out of view differs legitimately; the line makes the difference
+// visible in a sandbox log instead of silent.
+func (f *Fighter) noteCensusDiff(read, snap any) {
+	rs, ss := fmt.Sprint(read), fmt.Sprint(snap)
+	if rs == ss {
+		f.censusDiff = ""
+		return
+	}
+	key := rs + "|" + ss
+	if key == f.censusDiff {
+		return
+	}
+	f.censusDiff = key
+	f.log().Info("combat minion census differs", "read", read, "snapshot", snap)
+}
+
+func trimZero(m map[string]int) map[string]int {
+	out := map[string]int{}
+	for k, v := range m {
+		if v != 0 {
+			out[k] = v
 		}
 	}
 	return out

@@ -137,7 +137,7 @@ func (r *Runner) arbCompare(sh *arbiter.Shadow, d arbiter.Decision, now float64,
 // the quest step or nothing.
 func (r *Runner) arbHoldsQuest() bool {
 	t := r.e.Tune.Bot
-	if t.ArbiterShadow == 0 || t.ArbiterControl == 0 {
+	if t.ArbiterControl == 0 {
 		return false
 	}
 	r.arb.mu.Lock()
