@@ -1,5 +1,7 @@
 # Draft (local, NOT posted): "An item's class affix uses FUN_005c1940's filters" (itemgen PR 6 of 6)
 
+> status: DROPPED 2026-11-29 (card upstreamprs): the before-count is 0 and 1.14d's tables make the filters no-ops; see [../prs/I6.md](../prs/I6.md). Kept for the record.
+
 > status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base, nothing posted. Fork source: `itemgen-rare` (the G1 commits `06d932afd`, `a3cdd908f`, `e574f1b1a`; which one holds this filter not re-checked, U), ported onto upstream's rare code in `didle/integrate-20261129` (`411e9c9c5`). Independent of PRs 1..5 apart from the `igo` oracle mode. Tags: V, S, U as in the sync doc.
 
 PR title (when unblocked): `items: an item's class affix skips the spawnable test and respects its class and groups (FUN_005c1940)`

@@ -2,6 +2,8 @@
 
 > status: current (card upstreamindex, TASK-1243, 2026-11-29). Nothing here has been posted, pushed to the GitHub fork or commented upstream. Read-only on the fork: `git fetch` of the private remote and `git log` / `git diff` of `didle/integrate-20261129` (tip `1475e4828`, V `git rev-parse` after the fetch) against upstream main `10cc53438` (V, fetched the same day by card upstreamsync2). All commit hashes below are ancestors of that pushed tip (V `git log upstream/main..<private remote>/didle/integrate-20261129`). Tags: V verified (how said), S secondary (a doc or log), U unverified. Not verified live (no game instance used).
 
+> Prepared 2026-11-29 (card upstreamprs, TASK-1316, user go of 2026-11-29): I1..I5, F14 and F1 have branches `prep/<id>` on upstream main `3fb9ed7c0` in the private fork (pushed to the private remote only), PR texts in [prs/](prs/), coverage verdicts (step 0) in [prs/COVERAGE.md](prs/COVERAGE.md); I1..I5 go best as ONE batch PR ([prs/BUNDLE-itemgen.md](prs/BUNDLE-itemgen.md)); I6 dropped. Nothing opened or posted.
+
 User policy (2026-11-29): pull requests are opened ONLY for changes that make d2d 1:1 with game.exe (Part 1), each with the proof the project's [PR standard](../process/upstream-pr-standard.md) asks for and the user's go. Everything the fork adds beyond game.exe (Part 2) is NOT opened as a PR: each has a draft so the maintainer can say which, if any, he wants.
 
 ## How to present this to the maintainer
@@ -12,14 +14,14 @@ Suggested wording, neutral: "We keep a fork of d2d for an idle-play bot. Part 1 
 
 | # | Item | Kind | Size (U) | State | Our recommendation |
 |---|---|---|---|---|---|
-| I1 | cube passes creation flags | fidelity | S | after-side equal (V); before-count, base, verifier owed | PR 1 when the user says go |
-| I2 | cube output mods land on the item | fidelity | S | as I1 | PR 2 |
-| I3 | cube base upgrade remakes the base | fidelity | S to M | as I1 | PR 3 (on I2) |
-| I4 | crafted roll is game.exe's | fidelity | M | as I1 | PR 4 |
-| I5 | forced `pre=` / `suf=` rows | fidelity | S to M | as I1 | PR 5 (after I4) |
-| I6 | class affix filter | fidelity | S | as I1; before-count may be 0 | PR 6, or drop |
+| I1 | cube passes creation flags | fidelity | S | PREPARED `prep/I1` on upstream `3fb9ed7c0` (private remote), before / after counted ([prs/I1.md](prs/I1.md)); verifier owed | PR 1 when the user says go |
+| I2 | cube output mods land on the item | fidelity | S | PREPARED `prep/I2`, 0 / 55,000 -> 55,000 / 55,000 ([prs/I2.md](prs/I2.md)) | PR 2 |
+| I3 | cube base upgrade remakes the base | fidelity | S to M | PREPARED `prep/I3`, 0 / 1,400 -> 1,400 / 1,400 ([prs/I3.md](prs/I3.md)) | PR 3 (on I2) |
+| I4 | crafted roll is game.exe's | fidelity | M | PREPARED `prep/I4`, 5,472 / 91,200 -> 91,200 / 91,200 ([prs/I4.md](prs/I4.md)) | PR 4 |
+| I5 | forced `pre=` / `suf=` rows | fidelity | S to M | PREPARED `prep/I5` (series tip), 0 / 16,000 -> 16,000 / 16,000 ([prs/I5.md](prs/I5.md)) | PR 5 (after I4) |
+| I6 | class affix filter | fidelity | S | DROPPED: before-count 0 on 170,000, and 1.14d's tables make the filters no-ops ([prs/I6.md](prs/I6.md)) | drop |
 | W1 | a warp click compares whole pixels | fidelity | S | fork patch only; no differential | build the proof first |
-| F1 | lockstep clock, time scale | tooling | M | built, used | offer |
+| F1 | lockstep clock, time scale | tooling | M | PREPARED `prep/F1` on upstream main, unit test added ([prs/F1.md](prs/F1.md)) | offer |
 | F2 | `dump` JSON verbs | tooling | M | built, used | offer |
 | F3 | read-only debug reads | tooling | M | built, used | offer |
 | F4 | combat journal | instrumentation | M | built, used | offer (fight call sites) |
@@ -32,7 +34,7 @@ Suggested wording, neutral: "We keep a fork of d2d for an idle-play bot. Part 1 
 | F11 | vault gold pay / credit, price | d.idle only | S to M | built, one flaky test | keep fork-only |
 | F12 | direct equip verbs | d.idle only | S to M | built | keep fork-only |
 | F13 | `--ladder-runewords` | deliberate deviation | S | built, off everywhere | offer, expect decline |
-| F14 | atomic save | data-loss fix | M | built, on sandboxes | offer first of Part 2 |
+| F14 | atomic save | data-loss fix | M | PREPARED `prep/F14`: test fails on upstream main, passes with it ([prs/F14.md](prs/F14.md)) | offer first of Part 2 |
 | F15 | `cube make` dry transmute | tooling | S to M | built, not rolled out | offer after I1..I6 |
 
 Sizes: S under about 100 changed lines of code, M a few hundred, L more (from the fork's diffstat, tests excluded, U as an estimate of an upstream PR).
