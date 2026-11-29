@@ -169,6 +169,10 @@ type Navigator struct {
 	seen         map[edgeKey]bool                                                     // level crossings made (Route)
 	bad          map[edgeKey]badEdge                                                  // guessed edges that turned out not to exist
 	avoid        atomic.Pointer[map[int]bool]                                         // levels a walk should not pass through (SetAvoidLevels)
+
+	// a hop that moved was logged at info, in level teleInfoLevel (teleport.go hopAt); another level logs at info again
+	teleInfo      bool
+	teleInfoLevel int
 }
 
 type fieldKey struct {
