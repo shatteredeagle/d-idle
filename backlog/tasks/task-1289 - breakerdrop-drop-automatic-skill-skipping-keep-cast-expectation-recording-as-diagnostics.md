@@ -30,6 +30,7 @@ owns:
   - "docs/design/combat-loadout-2026-11-28.md"
   - "docs/adr/0026-combat-engine-capability-table-and-grammar.md"
   - "cmd/d2scenario/"
+  - "backlog/tasks/task-1259 - dark-combat.deliveryExpect-ledger-mirror.md"
 exclusive: []
 contracts: []
 allow-adr: true
