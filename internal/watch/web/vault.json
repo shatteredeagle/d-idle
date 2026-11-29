@@ -610,7 +610,7 @@
     "groupAffinity": "Tab affinity",
     "groupCurrency": "Currency tabs",
     "groupCap": "Currency tab caps",
-    "offerTab": "One more tab (8 by 12 cells)",
+    "offerTab": "One more grid tab",
     "offerAffinity": "{tab}: affinity tier {n} ({tier})",
     "offerCurrency": "{tab} tab",
     "offerCap": "{tab} tab: cap tier {tier}",
