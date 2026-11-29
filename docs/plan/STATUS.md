@@ -90,6 +90,7 @@
 | itemoracle-twin | proposed | - | `docs/research/itemgen-oracle.md` | - |
 | inputminion-b | proposed | - | `internal/d2dcombat/rig.go`<br>`cmd/d2bot/invverbs.go`<br>`internal/env/tuning_input.go`<br>`internal/combat/plannerclass_test.go`<br>`data/darklaunch/input.planner.json`<br>`data/darklaunch/input.hotkeyMap.json` | - |
 | itemgen-upgrade | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-upgrade` |
+| hotkeyfix | proposed | - | `internal/hotkeymap`<br>`internal/combat/classdata`<br>`internal/combat/classdata.go`<br>`cmd/d2bot/hotkeymapwire.go`<br>`cmd/d2bot/hotkeymapwire_test.go`<br>`cmd/d2bot/d2dwire.go`<br>`internal/env/tuning_input.go`<br>`internal/env/tuning.go`<br>`data/darklaunch/input.hotkeyMap.json`<br>`docs/knobs.md` | - |
 | itemgen-g6 | in-progress | - | `docs/probes/itemgen-live-check-2026-11-28.md`<br>`docs/probes/test-characters.md` | `d2d-control-socket`<br>`d2d-lab-binary` |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
@@ -231,6 +232,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 8afcee1ef 11-28 22:30 `Merge agent/hotkeyfix2: hotkeyfix: basic Attack needs no hotkey slot, graduate input.hotkeyMap` (hotkeyfix2)
 - 25535f704 11-28 22:26 `Merge agent/itemgen-g6: Merge branch 'main' into itemgen-g6` (itemgen-g6)
 - 307be1460 11-28 22:24 `Merge branch 'main' into itemgen-g6` (-)
 - e1f391fb2 11-28 22:12 `Merge agent/mgmtgrad2: mgmtgrad: regenerate setup golden (manage.* and vaultequip triggers lost the knob)` (mgmtgrad2)
@@ -240,5 +242,4 @@
 - 14f82f83b 11-28 21:51 `Merge branch 'main' into itemgen-fix3` (-)
 - 8ece537a4 11-28 21:49 `Merge agent/navproof: Merge branch 'main' into navproof` (navproof)
 - d89534d1d 11-28 21:48 `Merge branch 'main' into navproof` (-)
-- 778ee3d74 11-28 21:31 `Merge agent/inputminion: inputminion-b: graduate input.planner, record the input.hotkeyMap finding` (inputminion)
 <!-- statusgen:end -->
