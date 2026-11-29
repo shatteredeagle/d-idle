@@ -225,6 +225,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- cb4e23d87 11-28 21:16 `Merge agent/itemgen-fix2: Merge branch 'main' into itemgen-fix2` (itemgen-fix2)
+- 4682ef321 11-28 21:15 `Merge branch 'main' into itemgen-fix2` (-)
 - 5be89677c 11-28 21:05 `Merge agent/arbitergrad2: Merge branch 'main' into arbitergrad2` (arbitergrad2)
 - 206b727e4 11-28 21:04 `Merge branch 'main' into arbitergrad2` (-)
 - 1d6329351 11-28 20:57 `Merge agent/loadoutspec2: Merge branch 'main' into loadoutspec2` (loadoutspec2)
@@ -233,6 +235,4 @@
 - 8e00cd49b 11-28 20:33 `Merge agent/itemgen-fix1: Merge branch 'main' into itemgen-fix1` (itemgen-fix1)
 - 38ceac4c5 11-28 20:32 `Merge branch 'main' into itemgen-fix1` (-)
 - 941ee7e26 11-28 20:28 `Merge agent/itemgen-gaps: Merge branch 'main' into itemgen-gaps` (itemgen-gaps)
-- 542a1fb1f 11-28 20:27 `Merge branch 'main' into itemgen-gaps` (-)
-- bb70c7599 11-28 20:16 `Merge agent/admissiongrad2: Merge branch 'main' into admissiongrad2` (admissiongrad2)
 <!-- statusgen:end -->

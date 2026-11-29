@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into itemgen-fix2 <!--sg:agent/itemgen-fix2-->
 - Merge branch 'main' into arbitergrad2 <!--sg:agent/arbitergrad2-->
 - Merge branch 'main' into loadoutspec2 <!--sg:agent/loadoutspec2-->
 - lootspec2: v1 spec revised to v2 (change map, superseded notes), card result <!--sg:agent/lootspec2-->

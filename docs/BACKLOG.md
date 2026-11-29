@@ -1722,6 +1722,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - lootspec2: loot/vault design spec v2 (stash tabs with grid space, gold tab shop, affinity, currency tabs, main-tab filter, overlay reveal) (TASK-1186, merged 2026-11-28, acceptance 4 of 4): Docs only, nothing built, not verified live (no game ran). Spec v2 written: docs/design/vault-tabs-2026-11-28.md (tab model, schema, placement chain, shelf migration, shop and price placeholders, twin safety, main-tab filter, reveal overlay, cube inputs, UI ... <!--sg:agent/lootspec2-->
 - loadoutspec2: amend the combat loadout spec with the 2026-11-28 user decisions (TASK-1187, merged 2026-11-28, acceptance 1 of 1): Spec amended (docs only, not verified live): amendment section, Q1 Q2 Q3 Q6 answered, Paladin demo build first with a proven-completely definition, cards P0-P3 and A0 added, v1 slice shrunk to the Paladin. <!--sg:agent/loadoutspec2-->
 - agent/arbitergrad2: Merge branch 'main' into arbitergrad2 (merged 2026-11-28) <!--sg:agent/arbitergrad2-->
+- agent/itemgen-fix2: Merge branch 'main' into itemgen-fix2 (merged 2026-11-28) <!--sg:agent/itemgen-fix2-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
