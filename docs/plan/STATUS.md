@@ -97,6 +97,9 @@
 | dark-resource.pointsDecisions | deferred | - | `data/darklaunch/resource.pointsDecisions.json` | - |
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
 | dark-town.plan | in-progress | - | `data/darklaunch/town.plan.json` | - |
+| backlogstates | in-progress | - | `tools/backlog/`<br>`backlog/config.yml`<br>`docs/backlog-howto.md`<br>`docs/probes/`<br>`backlog/tasks/` | - |
+| backlogdeps | in-progress | - | `tools/backlog/`<br>`backlog/tasks/`<br>`docs/backlog-howto.md`<br>`docs/probes/` | - |
+| backlogdod | in-progress | - | `backlog/config.yml`<br>`tools/backlog/`<br>`docs/backlog-howto.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -216,6 +219,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 02a5c5c1d 11-29 13:11 `Merge agent/backlogstates2: backlogstates2: Queued and Verify statuses, dependencies, Definition of Done defaults rebuilt on the milestone code (TASK-1278..1280)` (backlogstates2)
 - 416065f75 11-29 13:01 `Merge agent/milestonefix: backlog: fill the milestone on task-1249 and task-1277 (check.py was failing)` (milestonefix)
 - 8fd2b9034 11-29 12:54 `Merge agent/fightrowdiag: Merge branch 'main' into fightrowdiag` (fightrowdiag)
 - a22e9946b 11-29 12:52 `Merge branch 'main' into fightrowdiag` (-)
@@ -225,5 +229,4 @@
 - ec2f05e86 11-29 12:46 `Merge branch 'main' into backlogweb` (-)
 - 371098c0c 11-29 12:39 `Merge agent/boardfix2: Merge branch 'main' into boardfix2` (boardfix2)
 - 320484643 11-29 12:37 `Merge branch 'main' into boardfix2` (-)
-- 1c45f1e55 11-29 12:29 `Merge agent/boardfix: boardfix: card-first board, drift category E, reap_stale, In Progress triage` (boardfix)
 <!-- statusgen:end -->
