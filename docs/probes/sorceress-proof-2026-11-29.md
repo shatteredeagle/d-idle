@@ -102,3 +102,29 @@ Early row `loadout.sorceress-example-early` (450 virtual minutes): all three run
 Promotion (card demo-sorc-promote, TASK-1232): rows in `data/capabilities/proven.json` for Charged Bolt, Ice Bolt, Ice Blast, Frost Nova and Frozen Armor (scenario `loadout.sorceress-example-early`, runs `_Sorceress_11/12/13`, `writes_after_start` 0, date 2026-11-29); `TestProvenRowsAreEvidenced` now wants them lifted to supported beside the Paladin four and keeps Glacial Spike, Energy Shield, Static Field and Blizzard experimental, Lightning and Chain Lightning unsupported. Delivery tuples proven: damage/unit/tap projectile, damage/self/tap nova, upkeep/self/state.
 
 Not provable with the shipped example, no rows: Glacial Spike (plan clvl 24; the full row aims at clvl 18 to 20, U), Energy Shield and Static Field (never learned by `sorceress_normal30`), Blizzard (the ground tuple; only in the blizzard, lightning and fire profiles, which a fresh hero does not play), Lightning and Chain Lightning (the cold profile's avoid list, unsupported on this d2d).
+
+## 7. Full row (Teleport): not reached, nothing to promote (V, worker host, 2026-11-29 07:08 to 17:08 EST)
+
+`loadout.sorceress-example-fresh` (1800 virtual minutes, 600 wall minute cap), same command and binaries as section 6, slots 3 to 5, run beside the early row.
+
+| seed | row status | writes after start (run ledger) | clvl reached | first minute at clvl 15 | deaths | minute lines | wall s |
+|---|---|---|---|---|---|---|---|
+| 11 | BLOCKED (cap at 1765 virtual min) | 0 | 16 | 807 | 0 | 1765 | 36026 |
+| 12 | BLOCKED (cap at 1425 virtual min) | 0 | 16 | 718 | 0 | 1425 | 36022 |
+| 13 | RED (judged, 1800) | 0 | 15 | 1112 | 2 | 1795 | 24757 |
+
+- Teleport: no `nav teleport` line and no `combat move ... skill=Teleport` line in any run, because no hero reached clvl 18 (the plan's Teleport level). Two runs were cut by the 600 minute cap; the pace fell to about 2 to 3 virtual minutes per wall minute after the early row ended, against 8 to 12 before (U why: six slots plus the other agents' load). Even the judged run and the 1765 minute run stalled at clvl 15 to 16 for 700 to 1000 virtual minutes, so a longer row is not a fix: the stall itself is the blocker (finding for the leveler / farming owner: a fresh cold Sorceress plateaus at clvl 15 to 16 around 800 virtual minutes, V the minute lines above, cause U).
+- The other skills repeat section 6 (Charged Bolt, Ice Bolt, Ice Blast, Frost Nova, Frozen Armor present in 3 of 3, writes 0), but only seed 13 is judged here; the promotion rests on section 6.
+- Teleport stays experimental. Proving it on default knobs now needs a hero that reaches clvl 18 with zero writes: either the clvl 15 to 16 stall fixed, or a played save as the start (`pre.from_save`, not wired in the runner, S paladin proof section 4). The log side is ready (card nav-tele-info).
+
+## 8. Per-skill status of the shipped example (sorceress/cold, sorceress_normal30)
+
+| skill | status | why |
+|---|---|---|
+| Charged Bolt, Ice Bolt, Ice Blast, Frost Nova, Frozen Armor | PROVEN (row in proven.json) | section 6: 3 of 3 judged, writes 0 |
+| Attack | already proven (generic row, Paladin) | used before clvl 3 here too |
+| Teleport | not proven | not reached: plan clvl 18, heroes stall at 15 to 16 (section 7) |
+| Glacial Spike | not proven | plan clvl 24 |
+| Energy Shield, Static Field | not provable | never learned by sorceress_normal30 |
+| Blizzard | not in the example | ground tuple only in the blizzard, lightning and fire profiles |
+| Lightning, Chain Lightning | not attempted | the cold profile's avoid list, unsupported on this d2d |

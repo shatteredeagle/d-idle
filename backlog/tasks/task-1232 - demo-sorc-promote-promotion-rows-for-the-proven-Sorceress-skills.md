@@ -20,7 +20,7 @@ owns:
   - "internal/delivery/proven_test.go"
 exclusive: []
 contracts: []
-result: "Not started: no run of the Sorceress rows was judged GREEN yet (docs/probes/sorceress-proof-2026-11-29.md section 4); proven.json unchanged."
+result: "Done, from live runs (section 6 of docs/probes/sorceress-proof-2026-11-29.md): proven.json rows for Charged Bolt, Ice Bolt, Ice Blast, Frost Nova and Frozen Armor (scenario loadout.sorceress-example-early, seeds 11 to 13 judged, writes 0); TestProvenRowsAreEvidenced wants them lifted and keeps Glacial Spike, Energy Shield, Static Field, Blizzard experimental, Lightning, Chain Lightning, Charge unsupported. Teleport not promoted (not reached)."
 ---
 
 ## Description
@@ -33,6 +33,6 @@ Why: proven skills lift to supported through the existing ProvenSkills mechanism
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Rows in data/capabilities/proven.json only for skills GREEN in 2 of 3 zero-write runs
-- [ ] #2 TestProvenRowsAreEvidenced covers the Sorceress rows
+- [x] #1 Rows in data/capabilities/proven.json only for skills GREEN in 2 of 3 zero-write runs
+- [x] #2 TestProvenRowsAreEvidenced covers the Sorceress rows
 <!-- AC:END -->

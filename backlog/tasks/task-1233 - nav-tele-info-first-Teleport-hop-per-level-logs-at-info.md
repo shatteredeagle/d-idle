@@ -21,6 +21,7 @@ owns:
   - "internal/nav/teleport_infolog_test.go"
 exclusive: []
 contracts: []
+result: "Done offline (TestTeleportFirstHopPerLevelLogsAtInfo, nav short tests green): the first Teleport hop that moved in a level logs nav teleport at info with a level attribute, later hops stay debug. Not yet seen in a live log: no Sorceress reached Teleport (clvl 18) in the proof runs."
 ---
 
 ## Description
@@ -33,6 +34,6 @@ Why: a successful Teleport hop logged only at debug, so a Proving Ground log (in
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The first hop that moved in a level logs nav teleport at info (level attr), later hops stay debug, one line per hop either way
-- [ ] #2 Unit test with an info-level logger
+- [x] #1 The first hop that moved in a level logs nav teleport at info (level attr), later hops stay debug, one line per hop either way
+- [x] #2 Unit test with an info-level logger
 <!-- AC:END -->

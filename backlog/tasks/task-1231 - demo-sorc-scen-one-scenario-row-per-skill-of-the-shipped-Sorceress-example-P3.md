@@ -37,7 +37,7 @@ exclusive:
   - "d2d-control-socket"
   - "d2d-lab-binary"
 contracts: []
-result: "Not verified live as GREEN: 3 lab runs of loadout.sorceress-example-early (fresh EARNED Sorceress, profile sorceress/cold, writes after start 0 by each run ledger) show Charged Bolt, Ice Bolt, Ice Blast, Frost Nova and Frozen Armor lines in 3 of 3, but the runner marked them BLOCKED (wall bound before the virtual budget), so nothing is judged or promoted; the early row is resized (450 virtual min) to rerun in the next lab window. Glacial Spike, Energy Shield, Static Field not learned; Teleport has no info line for a moved hop; Blizzard not in the example. Build-specific data: the cold profile and sorceress_normal30, none in Go."
+result: "Verified live (worker host, 2026-11-29): the early row loadout.sorceress-example-early (450 virtual min) was JUDGED in 3 of 3 seeds with writes after start 0 (fresh EARNED Sorceress, sorceress/cold): Charged Bolt, Ice Bolt, Ice Blast, Frost Nova, Frozen Armor GREEN 3 of 3. The full row (1800 virtual min) did not reach clvl 18: heroes stalled at clvl 15 to 16, so Teleport is unproven; Glacial Spike (clvl 24), Energy Shield and Static Field (never learned) cannot be proven; Blizzard is not in the example. Per-skill table: docs/probes/sorceress-proof-2026-11-29.md sections 6 to 8. Build-specific data: the cold profile and sorceress_normal30, none in Go."
 ---
 
 ## Description
@@ -52,6 +52,6 @@ Why: the Sorceress proves the delivery types the Paladin cannot (projectile, nov
 <!-- AC:BEGIN -->
 - [x] #1 The Sorceress example's skills and delivery types are listed from profiles.json, the plan table and capabilities.json
 - [x] #2 A zero-write scenario row exercises each reachable skill and attributes casts per skill from the bot's own log lines
-- [ ] #3 3 lab runs (hidden slots, lockstep, nice 19), per skill 2 of 3 green with writes after start 0, recorded per run
+- [x] #3 3 lab runs (hidden slots, lockstep, nice 19), per skill 2 of 3 green with writes after start 0, recorded per run
 - [x] #4 Skills that cannot be proven are listed with the exact reason
 <!-- AC:END -->
