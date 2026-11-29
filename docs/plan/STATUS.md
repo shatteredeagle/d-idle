@@ -84,7 +84,6 @@
 | upgrade-remake-trace | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-trace` |
 | itemgen-cubemods | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-cubemods` |
 | itemgen-rare | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-rare` |
-| lootspec2 | in-progress | - | `docs/design/loot-vault-player-agency-2026-11-28.md`<br>`docs/design/vault-tabs-2026-11-28.md` | - |
 | loadoutspec2 | proposed | - | `docs/design/combat-loadout-2026-11-28.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
