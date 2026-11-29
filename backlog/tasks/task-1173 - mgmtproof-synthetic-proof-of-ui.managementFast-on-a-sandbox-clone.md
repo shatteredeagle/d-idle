@@ -17,6 +17,7 @@ owns:
   - "docs/probes/managementfast-synthetic-2026-11-28.md"
 exclusive: []
 ship: on
+evidence: "log line player take done (how=verb) and answer how:fast on the sandbox clone"
 result: "Synthetic run on pal19: equip, unequip, drop, recall PASS; stash/take/gold fall back to the queue; identify, Vault recall button, scenarios not run. Verdict: not enough to graduate the knob. Verified live on the clone (docs/probes/managementfast-synthetic-2026-11-28.md)."
 contracts: []
 ---
