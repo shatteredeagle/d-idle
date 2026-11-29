@@ -42,10 +42,13 @@ func bindVaultTabs(f *watch.Fun) {
 		if eng := f.Unlocks.Engine; eng != nil {
 			open := func() bool { return eng.Allowed(VaultShopUnlockID) }
 			vaultShopRevealed.Store(&open)
+			recipes := eng.Allowed
+			recipesOpen.Store(&recipes)
 		}
 	}
-	f.VaultShop = vaultShopAPI // the shop answers locked or off by itself (Shop.View); no hero yet: "not available"
-	f.VaultCube = vaultCubeAPI // the desk answers off or nocube by itself (Desk.View); no hero yet: "not available"
+	f.VaultShop = vaultShopAPI       // the shop answers locked or off by itself (Shop.View); no hero yet: "not available"
+	f.VaultRecipes = vaultRecipesAPI // the cube's recipe book (card vaultrecipes); no hero yet: "not available"
+	f.VaultCube = vaultCubeAPI       // the desk answers off or nocube by itself (Desk.View); no hero yet: "not available"
 	if appetiteBand != nil {
 		f.BindAppetite(appetiteBand)
 	}

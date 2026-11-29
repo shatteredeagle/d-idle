@@ -64,7 +64,7 @@ func (s *Service) gate() (*Book, string, error) {
 }
 
 // Discovered is the seam the cube calls when a recipe has been worked out: it files the recipe for the hero and, the
-// first time the count reaches the unlock's threshold, sends the ladder's seen event. Calling it twice is harmless.
+// count has reached the unlock's threshold, sends the ladder's seen event. Calling it twice is harmless.
 func (s *Service) Discovered(hero, recipeID string) error {
 	var b *Book
 	if s.Book != nil {
@@ -80,13 +80,14 @@ func (s *Service) Discovered(hero, recipeID string) error {
 	if err != nil {
 		return err
 	}
-	if !fresh {
-		return nil
-	}
 	set, _ := s.Store.Set(hero)
-	s.log("%s worked out %s (%d of %d)", hero, recipeID, len(set), len(b.Recipes))
+	if fresh {
+		s.log("%s worked out %s (%d of %d)", hero, recipeID, len(set), len(b.Recipes))
+	}
+	// Sent on every call once the threshold is met, not only on the fresh one: a restart between the file and the event
+	// would otherwise lose it for good. The ladder ignores a repeat.
 	if len(set) >= b.Cfg.Unlock.After && s.Seen != nil {
-		s.Seen(b.Cfg.Unlock.Seen) // the ladder ignores a repeat
+		s.Seen(b.Cfg.Unlock.Seen)
 	}
 	return nil
 }

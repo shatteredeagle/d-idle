@@ -145,7 +145,9 @@ func TestStoreAtomicPerHero(t *testing.T) {
 	}
 }
 
-func item(id, code string, chain ...string) Item { return Item{ID: id, Code: code, Chain: chain, Quality: 2} }
+func item(id, code string, chain ...string) Item {
+	return Item{ID: id, Code: code, Chain: chain, Quality: 2}
+}
 
 func service(t *testing.T, hero string, open bool, pool []Item, st *Store, seen *[]string) *Service {
 	b := book(t)
@@ -256,7 +258,6 @@ func TestCanMakeNowGatedAndNoLeak(t *testing.T) {
 		t.Errorf("discovered %+v", r)
 	}
 }
-
 
 func TestAssignSpecificBeforeAny(t *testing.T) {
 	r := Recipe{Inputs: []string{"any", "gcv"}}
