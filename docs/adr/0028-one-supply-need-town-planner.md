@@ -29,7 +29,7 @@ Answers to the review's questions:
 - Q11: `docs/contracts/town-basics.md` "Bank before the shop" is reworded to "the purse is settled once per visit to planned spend + chunk gold + carry line", in the card that changes the code.
 - Q12: this ADR and the glossary terms excursion, supply need, supply count, town plan, verdict.
 - Q13: the SME agent reviews the profile numbers once (one card).
-- Delivery: 11 cards; stages 1 and 2 first (counter and shadow, then guards and shop); pause for the user's look before purse, sell and pickup, and route.
+- Delivery: 11 cards; stages 1 and 2 first (counter and shadow, then guards and shop); pause before purse, sell and pickup, and route. Amended 2026-11-28 (user, ADR 0031): the pause is no longer a user look; each of those stages goes on with synthetic proof (stage scenario set green, invmon counts do not rise, 24 h sandbox watch with auto-revert) and the user reports anything that feels off.
 
 ## Consequences
 
