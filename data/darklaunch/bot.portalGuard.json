@@ -6,5 +6,5 @@
  "enable_criteria": "Drill R3 green",
  "owner": "coordinator",
  "review_by": "2026-12-09",
- "status": "enabled"
+ "status": "default-on"
 }

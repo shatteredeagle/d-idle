@@ -153,7 +153,7 @@ func Decide(in SafetyInput) SafetyAction {
 // meleeCastGuard replaces a town portal cast that is too exposed (cards fixportalmelee, portalguard). A hit does NOT
 // interrupt the cast (V run, decomp28 Q5); the cast and the walk into the portal take game time during which the
 // attackers keep hitting (soak 2 death: scroll spent, character died). Too exposed is resource.CastGuard: the count
-// rule (resource.CastAdjacentMax adjacent) or, with bot.portalGuard 1, expected damage over the exposure. Order: drink
+// rule (resource.CastAdjacentMax adjacent) when a damage term is missing, else expected damage over the exposure. Order: drink
 // if a potion is ready, else leave the game. A step
 // away is not offered: melee monsters follow at walking speed and the hits continue (INFERRED, UNVERIFIED live).
 // Only fights count; quiet town trips and every case below the adjacent count are untouched.

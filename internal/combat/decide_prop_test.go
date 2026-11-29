@@ -14,7 +14,7 @@ import (
 const propCases = 20000
 
 // propBuild shapes the random inputs like one build: its life and mana pools and whether its portal guard reads
-// damage terms (bot.portalGuard 1). Labels only; Decide itself takes no class.
+// damage terms (the expected-damage rule). Labels only; Decide itself takes no class.
 type propBuild struct {
 	name               string
 	lifeMax, manaMax   int
