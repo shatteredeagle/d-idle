@@ -68,7 +68,10 @@ class Board(unittest.TestCase):
     def test_reap_dry_run_then_apply(self):
         self.put("idle", "In Progress", created="2020-01-01T00:00:00Z")
         self.put("busy", "In Progress", created="2020-01-01T00:00:00Z")
-        self.commit("busy: still going")
+        self.commit("base")
+        subprocess.run(G + ["checkout", "-q", "-b", "agent/busy"], cwd=self.r, check=True)
+        self.commit("busy: unmerged work")
+        subprocess.run(["git", "checkout", "-q", "main"], cwd=self.r, check=True)
         argv = ["--repo", str(self.r), "--ref", "main"]
         f = self.r / "backlog" / "tasks" / "task-1 - x.md"
         before = f.read_text()
@@ -79,6 +82,26 @@ class Board(unittest.TestCase):
         self.assertIn("reap_stale.py", f.read_text())
         self.assertIn("status: In Progress", (self.r / "backlog" / "tasks" / "task-2 - x.md").read_text())
 
+    def test_reap_partially_merged_goes_to_todo(self):
+        # a merged slice with a box left over, and a slice with a ticked box, are To Do with a remaining line; a card nobody started is Deferred
+        self.put("slice", "In Progress", created="2020-01-01T00:00:00Z")
+        self.put("ticked", "In Progress", created="2020-01-01T00:00:00Z")
+        self.put("never", "In Progress", created="2020-01-01T00:00:00Z")
+        self.commit("base")
+        p = self.r / "backlog" / "tasks" / "task-2 - x.md"
+        p.write_text(p.read_text().replace("- [ ] #1 x", "- [x] #1 x\n- [ ] #2 live check"))
+        subprocess.run(G + ["checkout", "-q", "-b", "agent/slice"], cwd=self.r, check=True)
+        self.commit("slice: first slice")
+        subprocess.run(["git", "checkout", "-q", "main"], cwd=self.r, check=True)
+        subprocess.run(G + ["merge", "-q", "--no-ff", "-m", "Merge agent/slice", "agent/slice"], cwd=self.r, check=True)
+        self.assertEqual(reap_stale.main(["--repo", str(self.r), "--ref", "main", "--apply"]), 0)
+        got = {n: (self.r / "backlog" / "tasks" / ("task-%d - x.md" % n)).read_text() for n in (1, 2, 3)}
+        self.assertIn("status: To Do", got[1])
+        self.assertIn("remaining: x", got[1])
+        self.assertIn("status: To Do", got[2])
+        self.assertIn("remaining: live check", got[2])
+        self.assertIn("status: Deferred", got[3])
+        self.assertNotIn("remaining:", got[3])
 
 if __name__ == "__main__":
     unittest.main()

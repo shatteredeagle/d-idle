@@ -163,6 +163,13 @@ class T(unittest.TestCase):
                     "labels:\n  - \"a\"b: c", "x: *star", "junk line", "result: \"open\nnext: 1"):
             self.assertTrue(check.yaml_findings(bad), bad)
 
+    def test_duplicate_front_matter_key(self):
+        self.assertTrue(check.yaml_findings('id: TASK-1\nresult: "a"\nowns: []\nresult: "b"'))
+        f = self.run_dir([task(1, "a", extra='result: "x"\nresult: "y"\n')])
+        self.assertEqual(len(f), 1)
+        self.assertIn("duplicate key", f[0])
+        self.assertEqual(self.run_dir([task(1, "a", extra='result: "x"\n')]), [])
+
     def test_shared_branch_group_and_partial(self):
         b = "branch: agent/x\n"
         self.assertEqual(self.run_dir([task(1, "a", extra=b), task(2, "b", extra=b)]), [])

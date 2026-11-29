@@ -105,6 +105,7 @@ def yaml_findings(fm_text):
     Backlog CLI and our tools write: `key: scalar`, `key:` plus `- item` lines, block scalars (`>-`, `|`) and
     indented continuation lines. Standard library only, so it is stricter than YAML where that is cheap."""
     out, key, mode, open_q = [], None, None, None
+    seen = {}
     for n, line in enumerate(fm_text.splitlines(), 2):  # line 1 of the file is the opening ---
         if open_q:  # inside a quoted scalar that spans lines
             body = line.strip()
@@ -123,6 +124,9 @@ def yaml_findings(fm_text):
         km = re.match(r"^([A-Za-z_][\w-]*):(?:[ \t]+(.*))?$", line)
         if km:
             key, val = km.group(1), (km.group(2) or "").strip()
+            if key in seen:  # `backlog board` and any YAML parser refuse a repeated key
+                out.append((n, key, "duplicate key (first on line %d)" % seen[key]))
+            seen.setdefault(key, n)
             if re.fullmatch(r"[>|][-+]?\d?", val):
                 mode = "block"
                 continue
