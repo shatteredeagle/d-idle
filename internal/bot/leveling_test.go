@@ -303,10 +303,13 @@ func TestDifficultySwitchIsBannedAfterItDoesNotHappen(t *testing.T) {
 	g := newRig(t)
 	g.r.d.Cycler = fakeCycler{g.w} // NewGame leaves the difficulty at Normal (the character has not finished the act)
 	g.mover.exploreFn = blockExplore
-	g.w.set(func(w *world) { w.level = 60; w.area = 1 })
+	g.r.d.Catalog = nil
+	g.w.set(func(w *world) { w.level = 60; w.area = 1; w.maxL = 900 })
 	g.run()
 	defer g.finish()
 	g.r.Start(reach(70))
+	g.waitFor("a snapshot", func() bool { return g.r.latest() != nil })
+	g.r.GrantDifficultyGo("nightmare") // the owner's go: without it the hero never hops (diffready_test.go)
 	g.waitFor("asked for nightmare", func() bool { return g.w.count("newgame nightmare") == 1 })
 	time.Sleep(50 * time.Millisecond)
 	g.w.set(func(w *world) { w.level = 61 }) // next level: the ban, not diffTried, keeps it from asking again
@@ -317,15 +320,7 @@ func TestDifficultySwitchIsBannedAfterItDoesNotHappen(t *testing.T) {
 }
 
 func TestDifficultyWishWaitsAfterRecentDeaths(t *testing.T) {
-	g := newRig(t)
-	g.w.set(func(w *world) { w.level = 60 })
-	s, _ := g.w.snapshot()
-	s.State = d2.StateInGame
-	s.Player.MaxLife = 900
-	s.Player.Resist = d2.Resists{Fire: 80, Cold: 80, Lightning: 80, Poison: 80}
-	g.r.obMu.Lock()
-	g.r.ob.lastSnap = s
-	g.r.obMu.Unlock()
+	g, s := readyRig(t, 60)
 	g.r.GrantDifficultyGo("nightmare")
 	if got := g.r.wantedDifficulty(s); got != "nightmare" {
 		t.Fatalf("level 60 with the go wants %q", got)
