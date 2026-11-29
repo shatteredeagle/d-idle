@@ -17,7 +17,6 @@ import (
 // shop's stash path with the words' ledger reason and leaves the shop's own payer as it was.
 func TestLoadoutWordsWired(t *testing.T) {
 	defer activeWords.Store(nil)
-	defer activeShop.Store(nil)
 	lad, err := unlock.Shipped()
 	if err != nil {
 		t.Fatal(err)
@@ -44,6 +43,8 @@ func TestLoadoutWordsWired(t *testing.T) {
 		t.Error("far is not revealed: the PUT must refuse it")
 	}
 
+	prev := activeShop.Swap(nil) // another test of the package may have wired a vault
+	defer activeShop.Store(prev)
 	if _, err := (wordsPayer{}).Stash(context.Background()); err == nil {
 		t.Error("no vault wired: the words cannot pay")
 	}
