@@ -261,7 +261,7 @@ type WordView struct {
 	Price   int                `json:"price"`
 	State   string             `json:"state"` // revealed or owned
 	Free    bool               `json:"free,omitempty"`
-	Active  bool               `json:"active"` // the hero's play reads it (false until the executor card)
+	Active  bool               `json:"active"` // the hero's play reads it (card wordsexec)
 	OK      bool               `json:"ok"`     // Buy would be accepted now
 	Code    string             `json:"code,omitempty"`
 	Why     string             `json:"why,omitempty"`

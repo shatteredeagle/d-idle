@@ -66,7 +66,7 @@ func fxWordsMode() *watch.LoadoutAPI {
 		}
 	}
 	d := &fxLoadout{class: "paladin", level: 14, usable: acct.Usable,
-		cur:  &loadout.File{Schema: loadout.Schema, Class: "paladin", Slots: []loadout.Slot{{Skill: "Zeal"}, {Skill: "Might"}, {Skill: "Holy Fire"}}},
+		cur:  &loadout.File{Schema: loadout.Schema, Class: "paladin", Slots: []loadout.Slot{{Skill: "Zeal"}, {Skill: "Might"}, {Skill: "Holy Fire"}, {Skill: "Attack"}}},
 		tray: map[string]int{"Attack": 1, "Zeal": 6, "Might": 3, "Holy Fire": 4, "Prayer": 1}}
 	a := watch.NewLoadoutAPI()
 	a.Bind(d)
@@ -433,7 +433,7 @@ const loadoutFlowJS = `(async () => {
         ok(await until(() => !$('#lowordsc').hidden), 'Words card shown');
         const rows = $$('#lowords .lo-wordrow'), st = (id) => { const r = $('#lowords [data-word=' + id + ']'); return r && r.dataset.state; };
         ok(rows.length === 4 && st('tough') === 'owned' && st('mana') === 'revealed' && st('far') === 'revealed', 'four words: ' + rows.map((r) => r.dataset.word + ':' + r.dataset.state).join());
-        ok(/first word was free/.test($('#lowords [data-word=tough]').textContent) && /not active yet/.test($('#lowords [data-word=tough]').textContent), 'tough: yours, free, not active yet');
+        ok(/first word was free/.test($('#lowords [data-word=tough]').textContent) && !/not active yet/.test($('#lowords [data-word=tough]').textContent), 'tough: yours, free, active');
         const mana = $('#lowords [data-word=mana]'), far = $('#lowords [data-word=far]');
         ok(/2,500 gold/.test(mana.textContent) && !mana.querySelector('button').disabled, 'mana: 2,500 gold, Buy enabled');
         ok(far.querySelector('button').disabled && /stash holds 3,000/.test(far.textContent), 'far: Buy disabled, says why');
@@ -446,7 +446,7 @@ const loadoutFlowJS = `(async () => {
       ['the when field offers owned words, shows bought-later ones locked with their price', async () => {
         const p = $$('#lobar select.lo-wordpick')[0], o = [...p.options];
         const tough = o.find((x) => x.value === 'tough'), mana = o.find((x) => x.value === 'mana');
-        ok(tough && !tough.disabled && /not active yet/.test(tough.textContent), 'tough selectable, not active yet');
+        ok(tough && !tough.disabled && !/not active yet/.test(tough.textContent), 'tough selectable and active');
         ok(mana && mana.disabled && /2,500 gold/.test(mana.textContent) && /mana is above/.test(mana.textContent), 'mana locked with meaning and price: ' + (mana && mana.textContent));
         const far = o.find((x) => x.value === 'far'), aura = [...$$('#lobar select.lo-wordpick')[1].options].map((x) => x.value);
         ok(far && far.disabled, 'far locked on an Attack slot');
@@ -457,7 +457,7 @@ const loadoutFlowJS = `(async () => {
         ok(!!$('#lobar [data-slot="0"] .lo-myword[data-word=tough]'), 'tough chip on slot 1');
         $('#losavebtn').click();
         ok(await until(() => /Saved/.test($('#losave').textContent)), 'saved');
-        ok(/not active yet/.test($('#lobar [data-slot="0"]').textContent), 'the saved slot says not active yet');
+        ok(!/not active yet/.test($('#lobar [data-slot="0"]').textContent), 'the saved slot plays its word (no not-active note)');
       }],
       ['buy mana with stash gold', async () => {
         $('#lowords [data-word=mana] button').click();
