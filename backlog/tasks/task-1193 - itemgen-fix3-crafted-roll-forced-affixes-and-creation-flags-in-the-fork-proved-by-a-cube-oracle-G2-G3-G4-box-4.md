@@ -1,10 +1,13 @@
 ---
 id: TASK-1193
-title: 'itemgen-fix3: crafted roll, forced affixes and creation flags in the fork, proved by a cube oracle (G2, G3, G4 box 4)'
+title: >-
+  itemgen-fix3: crafted roll, forced affixes and creation flags in the fork,
+  proved by a cube oracle (G2, G3, G4 box 4)
 status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:28:00Z'
+updated_date: '2026-11-29T02:40:00Z'
 labels:
   - d2d
   - feature
@@ -38,9 +41,9 @@ Gap doc 2.1, 2.2, 2.5, 2.6: crafted items were rares relabelled, forced rows and
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a cube oracle: FUN_00565ab0 on game.exe's compiled rows in the emulator and its fork twin, equal on the 7 socket rows (G4 box 4)
-- [ ] #2 crafted (quality 8) is game.exe's FUN_005c21d0 in generate_item; equal on the 36 crafted rows at four item-level bands and on direct crafted asks (G2)
-- [ ] #3 forced pre= / suf= and the creation flags (never / always ethereal, no / sure sockets) reach generate_item; equal on the 8 forced rows (G3)
+- [x] #1 a cube oracle: FUN_00565ab0 on game.exe's compiled rows in the emulator and its fork twin, equal on the 7 socket rows (G4 box 4)
+- [x] #2 crafted (quality 8) is game.exe's FUN_005c21d0 in generate_item; equal on the 36 crafted rows at four item-level bands and on direct crafted asks (G2)
+- [x] #3 forced pre= / suf= and the creation flags (never / always ethereal, no / sure sockets) reach generate_item; equal on the 8 forced rows (G3)
 - [ ] #4 the earlier rare, magic, unique / set and items cells still equal (no regression)
-- [ ] #5 committed and pushed on the fork's private remote the same day (fork branch itemgen-fix3)
+- [x] #5 committed and pushed on the fork's private remote the same day (fork branch itemgen-fix3)
 <!-- AC:END -->

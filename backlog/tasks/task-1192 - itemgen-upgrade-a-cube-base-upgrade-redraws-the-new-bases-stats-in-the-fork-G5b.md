@@ -1,10 +1,13 @@
 ---
 id: TASK-1192
-title: 'itemgen-upgrade: a cube base upgrade redraws the new base''s stats in the fork (G5b)'
+title: >-
+  itemgen-upgrade: a cube base upgrade redraws the new base's stats in the fork
+  (G5b)
 status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:27:00Z'
+updated_date: '2026-11-29T02:40:00Z'
 labels:
   - d2d
   - feature
@@ -23,6 +26,7 @@ owns:
 exclusive:
   - "fork-branch:itemgen-upgrade"
 contracts: []
+result: "fork branch itemgen-upgrade 66e35dbea, 583ce9909 (pushed): base upgrade redraws defence and durability from the new base; equal to the emulator 1400/1400; test_cube passes. Not live."
 ---
 
 ## Description
@@ -35,8 +39,8 @@ Gap doc 2.3 U1 / U3 with G5's trace (TASK-1183): an upgraded item kept its old d
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 useitem,mod,exc / eli changes the code to the tier's base; a copied input takes two game-seed draws per unit and its unit seed restarts from the fingerprint
-- [ ] #2 armor durability then defence (weapons: stack, durability) redrawn from the new base; the ethereal flag kept without its bonus; mod chances on the unit seed, values on the own seed
-- [ ] #3 defence and durability equal to the emulator on 7 bases x 200 fingerprints; test_cube passes
-- [ ] #4 committed and pushed on the fork's private remote the same day (fork branch itemgen-upgrade, commits 66e35dbea, 583ce9909)
+- [x] #1 useitem,mod,exc / eli changes the code to the tier's base; a copied input takes two game-seed draws per unit and its unit seed restarts from the fingerprint
+- [x] #2 armor durability then defence (weapons: stack, durability) redrawn from the new base; the ethereal flag kept without its bonus; mod chances on the unit seed, values on the own seed
+- [x] #3 defence and durability equal to the emulator on 7 bases x 200 fingerprints; test_cube passes
+- [x] #4 committed and pushed on the fork's private remote the same day (fork branch itemgen-upgrade, commits 66e35dbea, 583ce9909)
 <!-- AC:END -->

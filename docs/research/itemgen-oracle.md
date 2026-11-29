@@ -1,6 +1,6 @@
 # Item generator oracle: game.exe's own item rolls in the emulator
 
-> status: current (2026-11-28, cards itemoracle-probe TASK-1182, upgrade-remake-trace TASK-1183, itemgen-cubemods TASK-1184, itemgen-rare TASK-1185; G0b, G1, G5b in section 5). Gap list and proof standard: `docs/research/d2d-item-generator-gaps-2026-11-28.md` (sections 2 to 4).
+> status: current (2026-11-28, cards itemoracle-probe TASK-1182, upgrade-remake-trace TASK-1183, itemgen-cubemods TASK-1184, itemgen-rare TASK-1185; G0b TASK-1190, G1, G5b TASK-1192 in section 5; G2, G3, the cube oracle TASK-1193 in section 6). Gap list and proof standard: `docs/research/d2d-item-generator-gaps-2026-11-28.md` (sections 2 to 4).
 
 Tags: **V** checked here (says how), **S** secondary, **U** unverified. No game, no Wine: everything below ran in the emulator image on the worker host (`docs/emu-image.md`) at nice 19.
 
@@ -65,9 +65,10 @@ Fork branch `itemgen-cubemods`, commit `03f0839c4` (on the private remote): `cub
 | G0b itemoracle-twin | done (section 5): `drop-dump igo` + `drops.py igo` on fork branch `itemgen-rare` |
 | G1 itemgen-rare | done (section 5): bit-exact on every cell run |
 | G5b upgrade-remake | done (section 5), fork branch `itemgen-upgrade` |
-| G4 itemgen-cubemods | fork change done, seed split corrected in G5b; socket-row equality needs a cube oracle (open) |
-| G2 crafted-roll | next: FUN_005c21d0 on top of G1's pick; the twin already prints quality 8 (today it mismatches: the fork makes crafted as rare) |
-| G3 drop-request | open: forced affixes (args +0x68 / +0x74, read by FUN_005c1560 as the forced row) and the creation flags |
+| G4 itemgen-cubemods | done: fork change, seed split corrected in G5b, socket-row equality by the cube oracle (section 6) |
+| G2 crafted-roll | done (section 6), fork branch `itemgen-fix3` |
+| G3 drop-request | done for the cube (section 6), fork branch `itemgen-fix3`; drops pass no request (game.exe's drops: none, S) |
+| G6 cube-live-check | waits on the user's ruling on seeded input items (not this card) |
 
 ## 5. Twin, rare port, base upgrade (G0b, G1, G5b; 2026-11-28)
 
@@ -79,3 +80,26 @@ All fork commits below are on the private remote (V `git branch -r --contains`).
 - **G5b base upgrade** (branch `itemgen-upgrade` on top of `itemgen-cubemods`, commits `66e35dbea`, `583ce9909`): `useitem,mod,exc/eli` now changes the code to the tier's base (it did not before); a copied input takes two game-seed draws per unit (the item and each socketed item), its unit seed restarts from the fingerprint, and with `mod` armor durability then defence (weapons: stack, durability) are redrawn from the new base; the ethereal flag stays without its bonus. Checked against game.exe's FUN_00557ab0 (quality step off) in the emulator on 7 exceptional / elite bases, 200 fingerprints each: defence and durability 1 400 / 1 400 equal (V). `test_cube` passes (an upgrade test added). Not kept on the fork's item: block, speed, a weapon's base damage.
 
 Not verified live (no game instance used). Crafted (quality 8) remains the G2 gap.
+
+## 6. Cube oracle, crafted, forced rows, creation flags (G4 box 4, G2, G3; TASK-1193, 2026-11-28)
+
+Fork branch `itemgen-fix3` (on the private remote, V `git branch -r --contains`): CELLS_COMMITS. The trace is in the fork's `docs/research/re/drops.md` ("Crafted, forced rows, creation flags") and `cube.md`; nothing of the game's code is in this repo.
+
+- **Cube oracle** (`drops.py cube ROWS CLVL CODES ILVL FIRST-LAST`): FUN_00565ab0 runs natively on game.exe's own compiled cubemain row (FUN_0066a1b0), so the level formula, the type's random base, the creation args and flags, the item maker with its quality step, the output mods and the socket words are game.exe's. Hooked: the item unit (its seeds drawn off the game seed as game.exe draws them), the copy of a `useitem` / `mod` input (the save and reload of section 2, modelled), the inventory and the event. Its twin `drop-dump cube` runs the fork's `cube_make`. Line: the item's code, quality, ilvl, names, the six affix ids, class affix, ethereal, sockets, defence, durability, mods, and the own, unit and game seed lows after. V.
+- **What the cube asks** (V read, FUN_00565ab0 0x565fee..0x5660c0): every new item carries "no drop sockets" (8) unless the output says `sock` without a count (0x10), and "never ethereal" (2) unless `eth` (4); the forced `pre=` / `suf=` go to args +0x68 / +0x74. So the gap doc's E1 (one cube output in 20 ethereal in the fork) and E2 (drop sockets on cube normals) are both real fork gaps, now closed; E2's S claim ("without sock no flag") was wrong.
+- **Forced rows** (V read, FUN_005c1560): the forced row skips only the level window and is taken at once when it passes the other filters (type, rare, class, group, frequency); one that fails is passed over and an ordinary row is drawn (F2: V, e.g. row 17's shield suffix on a non-shield base). Rare and crafted take a forced row per slot.
+- **Crafted** (V read, FUN_005c21d0): names as a rare; count rand(5) raised to the ilvl floor 1 / 2 / 3 / 4 (above 30 / 50 / 70); a coin per pick, a full side gives way; a repeated row or group is redrawn up to 251 times; a pick that finds nothing still takes its slot; no "no affix" failure; mods slot by slot, staff mods, then the tail. A failed crafted (no names) is made normal (C3).
+- **Found on the way** (V read and run): after each cube output mod, game.exe re-applies the ethereal x1.5 on an ethereal item (FUN_00660240 calls FUN_0065e4d0): an ethereal armor through a socket recipe gains another half of its defence (264 of 5 000 ethereal inputs differed before the fork did the same). Base weapon damage gets the same x1.5 in game.exe; the fork does not keep base damage (known ponytail).
+
+Equality (V, emulator vs fork on the worker host, nice 19), every line equal:
+
+| Cell | Rows, bases | Items |
+|---|---|---|
+| socket, `useitem` | 123 aar/qui, 124 axe/lsd, 125 cap/skp, 126 buc/kit; input ilvl 20 and 50 | 8 x 5 000 |
+| socket, `usetype,mag` | 15, 16, 147 on axe and lsd | 3 x 5 000 |
+| forced | 6 amu; 7..10 rin; 17 buc/kit; 18 ssd; 19 kri | 2 000 each (8 000 for 7..10) |
+| crafted | all 36 rows on their base, item level 20 / 40 / 60 / 90 | 144 x 300 |
+| crafted asked directly | rin, amu, aar, sst at ilvl 20 / 40 / 60 / 90 | REGRESS_CRF |
+| regression | rare, magic, unique / set cells of section 5; `drops.py items` | REGRESS_REST |
+
+Bit-exact equality is stronger than the chi-square plan of the gap doc section 3.1. Not verified live (no game instance used). G6 (the live transmute check) waits on the user's ruling on seeded input items.
