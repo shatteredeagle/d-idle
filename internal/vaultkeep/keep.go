@@ -23,6 +23,7 @@ import (
 	"d2lod-bot/internal/bulkid"
 	"d2lod-bot/internal/d2dctl"
 	"d2lod-bot/internal/vault"
+	"d2lod-bot/internal/vaultplace"
 )
 
 // Reasons shown on cards and rows; each is a specific cause, never a generic failure.
@@ -115,6 +116,11 @@ type Keeper struct {
 	EquipPath string                     // the orders file (empty: memory only)
 	EquipOn   func() bool                // loot.vaultEquip; nil counts as on
 	Chain     func(code string) []string // base type chain of an item code, for the record of a displaced item
+	// Placer and Footprint place what the player's own action brings in (the displaced piece of an Equip, a stowed charm,
+	// an item sent back) by the player chain when loot.vaultTabs is on (place.go, card tabapi). Footprint is the game's item
+	// table at runtime (vault.DataFootprint). Either nil: such items go to the shelf (recorded without a position).
+	Placer    *vaultplace.Placer
+	Footprint func(code string) (w, h int, ok bool)
 
 	// Direct equip (equipdirect.go; ADR 0029 amended 2026-11-25): the player's Equip writes the item into its body slot and
 	// the displaced items come back as vault records. nil Direct or DirectOn false: the order flow stays.
