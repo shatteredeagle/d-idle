@@ -2,6 +2,7 @@ package loot
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
 	"log/slog"
@@ -10,6 +11,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/lootrules"
 	"d2lod-bot/internal/vault"
 )
@@ -256,5 +258,48 @@ func TestTabsOffKeepsTheCountVault(t *testing.T) {
 	v.pick(t)
 	if recs := v.st.Dump(); len(recs) != 1 || recs[0].At != nil || v.l.VaultInfo().Fill != nil {
 		t.Fatalf("records %+v", recs)
+	}
+}
+
+// moveOnWalk changes the store while the bot walks (as a player's drag on the page would).
+type moveOnWalk struct {
+	r    *tabRig
+	t    *testing.T
+	done bool
+}
+
+func (m *moveOnWalk) GoTo(context.Context, input.Point) error {
+	if !m.done {
+		m.done = true
+		it := vault.Item{Raw: "ffffeeee", Code: "rin", Name: "Ring", Quality: 4, Chain: []string{"ring"}}
+		if _, err := m.r.st.AddAt(it, &vault.At{Tab: vault.MainTab, X: 0, Y: 0, W: 1, H: 1}, 0); err != nil {
+			m.t.Fatal(err)
+		}
+	}
+	return nil
+}
+
+// A store that changed while the bot walked refuses the planned version (or, for a brand-new store whose version 0
+// means "no check", the position); the recorder plans once more and the drop lands beside what arrived in between.
+func TestTabsStaleVersionPlansAgain(t *testing.T) {
+	for _, cls := range tabClasses {
+		for _, used := range []bool{false, true} {
+			r := newTabRig(t, cls)
+			if used { // a store with history: the planned version is not 0, AddAt answers ErrStale
+				it := vault.Item{Raw: "ffffdddd", Code: "rin", Name: "Ring", Quality: 4, Chain: []string{"ring"}}
+				if _, err := r.st.AddAt(it, &vault.At{Tab: vault.MainTab, X: 7, Y: 11, W: 1, H: 1}, 0); err != nil || r.st.Version() == 0 {
+					t.Fatal(err)
+				}
+			}
+			r.l.mv = &moveOnWalk{r: r, t: t}
+			r.drop(t, "sst", d2.QualityMagic, 110, 100, "sword")
+			if rep := r.pick(t); len(rep.Vaulted) != 1 {
+				t.Fatalf("%v used=%v: %+v\n%s", cls, used, rep, r.logs)
+			}
+			at := r.placed(t)
+			if len(at) != 1 || at[0] == nil || at[0].Tab != vault.MainTab || at[0].X == 0 {
+				t.Fatalf("%v used=%v: re-planned around the new record: %+v", cls, used, at)
+			}
+		}
 	}
 }

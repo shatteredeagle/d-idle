@@ -275,8 +275,10 @@ func (l *Looter) vaultTabOne(ctx context.Context, c cand, o PickOpts, ts TabStor
 		a := dec.At
 		at := vault.At{Tab: a.Tab, X: a.X, Y: a.Y, W: a.W, H: a.H, Slot: a.Slot}
 		_, err = ts.AddAt(it, &at, ver)
-		if errors.Is(err, vault.ErrStale) && try == 0 {
-			continue // the player moved something while the bot walked: plan once more
+		// The player moved something while the bot walked: plan once more. A fresh store's version is 0, which AddAt reads
+		// as "no check", so a position taken in between answers ErrPlace instead of ErrStale.
+		if (errors.Is(err, vault.ErrStale) || errors.Is(err, vault.ErrPlace)) && try == 0 {
+			continue
 		}
 		if err != nil {
 			return fail(&vaultFall{"tab record failed", err})
