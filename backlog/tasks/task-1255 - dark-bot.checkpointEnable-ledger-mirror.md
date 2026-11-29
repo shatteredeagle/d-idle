@@ -1,7 +1,7 @@
 ---
 id: TASK-1255
 title: 'dark-bot.checkpointEnable: dark-launch knob bot.checkpointEnable (ledger mirror)'
-status: In Progress
+status: Dark
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'

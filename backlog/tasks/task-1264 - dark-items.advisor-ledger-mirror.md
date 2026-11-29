@@ -1,7 +1,7 @@
 ---
 id: TASK-1264
 title: 'dark-items.advisor: dark-launch knob items.advisor (ledger mirror)'
-status: In Progress
+status: Dark
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'

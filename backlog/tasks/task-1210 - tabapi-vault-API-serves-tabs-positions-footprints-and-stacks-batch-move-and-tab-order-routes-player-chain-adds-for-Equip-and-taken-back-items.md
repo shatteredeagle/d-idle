@@ -11,6 +11,7 @@ updated_date: '2026-11-29T06:15:00Z'
 labels:
   - watch
   - feature
+  - dark
 milestone: m-5
 dependencies:
   - TASK-1204

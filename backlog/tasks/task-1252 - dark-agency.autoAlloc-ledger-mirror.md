@@ -1,7 +1,7 @@
 ---
 id: TASK-1252
 title: 'dark-agency.autoAlloc: dark-launch knob agency.autoAlloc (ledger mirror)'
-status: In Progress
+status: Dark
 assignee:
   - user
 created_date: '2026-11-29T17:32:46Z'

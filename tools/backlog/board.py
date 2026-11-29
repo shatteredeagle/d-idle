@@ -84,7 +84,8 @@ def build(repo, ref, new=10, days=7, now=None, queue=None, done_list=10):
     done = [row(t, updated=day(epoch(t["updated"]))) for t in tasks
             if t["status"] == "Done" and epoch(t["updated"]) >= now - days * 86400]
     done.sort(key=lambda r: r["updated"], reverse=True)
-    return {"milestones": milestones.board_header(repo) if mnames else [], "in_progress": prog, "queued": queued, "verify": verify, "ready": ready, "blocked": blocked,
+    dark = [r for r in milestones.dark_now(repo) if r["status"] in ("dark", "trial", "enabled")]
+    return {"milestones": milestones.board_header(repo) if mnames else [], "dark": dark, "in_progress": prog, "queued": queued, "verify": verify, "ready": ready, "blocked": blocked,
             "open_counts": counts, "open_newest": newest,
             "deferred": sum(1 for t in tasks if t["status"] == "Deferred"), "done_days": days, "done_count": len(done), "done_recent": done[:done_list]}
 
@@ -108,6 +109,9 @@ def text(b):
     out += ["", "QUEUED (%d)  open merge-queue entry (mergeq add)" % len(b["queued"])]
     for r in b["queued"]:
         out.append("  %-28s %-5s %s  [%s, queue %s]" % (r["card"], r["boxes"], r["title"], r["branch"] or "-", r["queue"]))
+    out += ["", "DARK (%d)  knob exists, not graduated (ledger rows in data/darklaunch; tools/darklaunch/ledger.py)" % len(b["dark"])]
+    for r in b["dark"]:
+        out.append("  %-28s %-8s since %-10s review by %s" % (r["name"], r["status"], r["dark_since"] or "?", r["review_by"] or "?"))
     out += ["", "VERIFY (%d)  merged, not yet checked live; oldest first (drift F after 14 days)" % len(b["verify"])]
     for r in b["verify"]:
         out.append("  %-28s %3dd %s" % (r["card"], r["age"], r["title"]))

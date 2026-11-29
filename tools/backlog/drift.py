@@ -111,7 +111,7 @@ def stale(repo, ref, tasks, days=DAYS, now=None, queue=None):
     queue = queue_entries() if queue is None else queue
     out = []
     for t in tasks:
-        if t["status"] != "In Progress" or t.get("mirror"):  # a mirror card (darkcards.py) is In Progress while its ledger row is open
+        if t["status"] != "In Progress":  # Dark mirror cards (darkcards.py) have their own status and never match
             continue
         q = queue.get(branch_of(t))
         if q and q.get("status") not in ("merged", "dropped"):

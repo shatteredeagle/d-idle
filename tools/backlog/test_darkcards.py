@@ -27,7 +27,7 @@ class T(unittest.TestCase):
         self.assertEqual(len(lines), 4, lines)
         f, fm = mirror(d, "loot.x")
         self.assertEqual(f.name, "task-9 - dark-loot.x-ledger-mirror.md")  # next free id, rows in name order (bot.y is 8)
-        self.assertEqual((fm["status"], fm["milestone"]), ("In Progress", "m-13"))
+        self.assertEqual((fm["status"], fm["milestone"]), ("Dark", "m-13"))
         self.assertEqual(fm["_lists"]["labels"], ["bot", "feature", "dark"])
         _, fm = mirror(d, "town.z")
         self.assertEqual(fm["status"], "Deferred")

@@ -211,12 +211,13 @@ class T(unittest.TestCase):
             self.assertIn("bot.b", w[0])
 
     def test_statuses_queued_verify_and_verify_key(self):
-        ok = [task(1, "a", "Queued"), task(2, "b", "Verify", asg="", size=False, extra="verify: live\n")]
+        ok = [task(1, "a", "Queued"), task(2, "b", "Verify", asg="", size=False, extra="verify: live\n"),
+              task(3, "c", "Dark", asg="", size=False)]
         self.assertEqual(self.run_dir(ok), [])
         f = self.run_dir([task(1, "a", "Bogus"), task(2, "b", extra="verify: yes\n")])
         self.assertEqual(len(f), 2, f)
         self.assertIn("status 'Bogus'", f[0])
-        self.assertIn("Queued, Verify, Done", f[0])
+        self.assertIn("Queued, Dark, Verify, Done", f[0])
         self.assertIn("verify 'yes'", f[1])
         # a Queued card still needs an assignee and the Size line, like In Progress
         self.assertEqual(len(self.run_dir([task(1, "a", "Queued", asg="")])), 1)

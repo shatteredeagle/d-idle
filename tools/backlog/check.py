@@ -31,10 +31,10 @@ import sys
 from datetime import date
 from pathlib import Path
 
-OPEN = {"Proposed", "To Do", "Deferred", "In Progress", "Queued"}
+OPEN = {"Proposed", "To Do", "Deferred", "Dark", "In Progress", "Queued"}
 ACTIVE = {"Proposed", "To Do", "In Progress", "Queued"}
 CLOSED = {"Done", "Verify"}  # merged; Verify = code-complete with the live check still open (a dependency on it is satisfied)
-STATUSES = ["Proposed", "To Do", "Deferred", "In Progress", "Queued", "Verify", "Done"]  # fallback when config.yml has no list
+STATUSES = ["Proposed", "To Do", "Deferred", "In Progress", "Queued", "Dark", "Verify", "Done"]  # fallback when config.yml has no list
 VERIFY = {"live"}
 COMPONENTS = {"bot", "d2d", "container", "watch", "ops", "docs"}
 KINDS = {"feature", "bug", "probe", "oracle", "drill", "research", "chore", "readonly", "d2d-measure", "model-check", "upstream-pr", "bot-fix"}

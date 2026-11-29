@@ -4,7 +4,7 @@
   python3 -I tools/backlog/darkcards.py sync [--dry-run] [--root DIR]
 
 One mirror card per ledger row (card id `dark-<knob>`, milestone `Dark ledger`, `mirror: darklaunch`):
-  - dark, trial, enabled (on a sandbox, not graduated): status In Progress, label `dark`
+  - dark, trial, enabled (on a sandbox, not graduated): status Dark (the knob exists, not graduated), label `dark`
   - by_design (a permanent default the owner gates): status Deferred, labels `dark` and `by-design`
   - default-on, retired: status Done, box ticked, no `dark` label
 A mirror card is created for every row that is not default-on or retired; a row that graduates or retires updates its
@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MILESTONE = "Dark ledger"
 OPEN = ("dark", "trial", "enabled")
 CLOSED = ("default-on", "retired")
-STATUS = {"dark": "In Progress", "trial": "In Progress", "enabled": "In Progress", "by_design": "Deferred",
+STATUS = {"dark": "Dark", "trial": "Dark", "enabled": "Dark", "by_design": "Deferred",
           "default-on": "Done", "retired": "Done"}
 WATCH_PREFIXES = ("watch.",)
 
@@ -56,7 +56,7 @@ def q(v):
 
 def new_card(tid, row, mid, now):
     st = row.get("status")
-    status = STATUS.get(st, "In Progress")
+    status = STATUS.get(st, "Dark")
     labels = labels_for(row)
     done = status == "Done"
     result = f"\nresult: {q('ledger row ' + st + ', synced from data/darklaunch by darkcards.py (not verified live)')}" if done else ""
@@ -169,7 +169,7 @@ def sync(root=ROOT, write=True, now=None):
             continue
         f, fm = mirrors[key]
         text = f.read_text()
-        status = STATUS.get(st, "In Progress")
+        status = STATUS.get(st, "Dark")
         new = set_labels(set_fm(text, "status", status), labels_for(row, fm["_lists"].get("labels", []) or ["bot", "feature"]))
         new = tick(new, status == "Done")
         if status == "Done" and not fm.get("result"):
