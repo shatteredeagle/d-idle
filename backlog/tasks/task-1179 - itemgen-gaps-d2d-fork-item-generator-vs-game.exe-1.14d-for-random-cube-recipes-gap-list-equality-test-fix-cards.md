@@ -1,0 +1,40 @@
+---
+id: TASK-1179
+title: 'itemgen-gaps: d2d fork item generator vs game.exe 1.14d for random cube recipes (gap list, equality test, fix cards)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-29T01:09:00Z'
+labels:
+  - docs
+  - research
+dependencies: []
+priority: high
+ordinal: 559000
+card: "itemgen-gaps"
+lane: now
+ship: on
+evidence: "docs-only research: no code path changes; the doc cites fork commit bf7671a78 (on the private remote) and game data read at runtime"
+owns:
+  - "docs/research/d2d-item-generator-gaps-2026-11-28.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Consumer: lootspec (TASK-1171, UI cube random recipes) and the fork fix cards this doc proposes.
+
+User decision 2026-11-28: vanilla statistical correctness is the baseline; fork gaps versus game.exe must be fixed before deliberate deviations. Done when the doc lists the gaps, the equality test and the fix cards.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Gap list per random recipe class, source-referenced and tagged V/S/U
+- [ ] #2 Verification method with sample size, test statistic and lab-time estimate
+- [ ] #3 Fix plan as cards with sizes, order and what can start now
+- [ ] #4 Checks clean: contracts, backlog, leakcheck, ownscheck
+<!-- AC:END -->
