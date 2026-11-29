@@ -97,9 +97,6 @@
 | dark-resource.pointsDecisions | deferred | - | `data/darklaunch/resource.pointsDecisions.json` | - |
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
 | dark-town.plan | in-progress | - | `data/darklaunch/town.plan.json` | - |
-| backlogstates | in-progress | - | `tools/backlog/`<br>`backlog/config.yml`<br>`docs/backlog-howto.md`<br>`docs/probes/`<br>`backlog/tasks/` | - |
-| backlogdeps | in-progress | - | `tools/backlog/`<br>`backlog/tasks/`<br>`docs/backlog-howto.md`<br>`docs/probes/` | - |
-| backlogdod | in-progress | - | `backlog/config.yml`<br>`tools/backlog/`<br>`docs/backlog-howto.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |

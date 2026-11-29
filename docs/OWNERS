@@ -126,10 +126,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
-backlog/config.yml  credit-runner  backlogdod
-backlog/config.yml  credit-runner  backlogstates
-backlog/tasks/  credit-runner  backlogdeps
-backlog/tasks/  credit-runner  backlogstates
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
 backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md  live-agent  demo-sorc-scen
 cmd/d2bot  credit-runner  cuberetire
@@ -180,9 +176,6 @@ data/darklaunch/town.plan.json  credit-runner  dark-town.plan
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 docs/away-drill.md  live-agent  awaydrill
-docs/backlog-howto.md  credit-runner  backlogdeps
-docs/backlog-howto.md  credit-runner  backlogdod
-docs/backlog-howto.md  credit-runner  backlogstates
 docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
@@ -214,8 +207,6 @@ docs/knobs.md  credit-runner  cainfix3
 docs/knobs.md  credit-runner  cuberetire
 docs/live1.md  live-agent  live1
 docs/onboarding-tour.md  credit-runner  onboardtour
-docs/probes/  credit-runner  backlogdeps
-docs/probes/  credit-runner  backlogstates
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/fight-row-rebase-2026-11-29.md  live-agent  fightrowdiag
@@ -400,9 +391,6 @@ internal/watch/web/shell.json  credit-runner  uis1
 internal/watch/web/shell.json  credit-runner  uis6
 internal/watch/web/tokens.css  credit-runner  uis1
 internal/watch/web/watch.html  credit-runner  onboardtour
-tools/backlog/  credit-runner  backlogdeps
-tools/backlog/  credit-runner  backlogdod
-tools/backlog/  credit-runner  backlogstates
 tools/ci/  credit-runner  dlv-cleanup
 tools/emu/mb_act2.py  credit-runner  decomp43
 tools/emu/mb_block.py  credit-runner  decomp43

@@ -45,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-8 Fork and upstream sync | 9 | 4 | 0 | 0 | 5 | 0 | 44% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 30 | 14 | 0 | 0 | 14 | 2 | 47% | 2026-11-29 | 3 | TASK-1110 led1, TASK-1167 cuberetire |
-| m-10 Backlog and merge tooling | 16 | 8 | 3 | 0 | 5 | 0 | 50% | 2026-11-29 | 1 | TASK-1278 backlogstates, TASK-1279 backlogdeps, TASK-1280 backlogdod |
+| m-10 Backlog and merge tooling | 16 | 10 | 0 | 0 | 6 | 0 | 62% | 2026-11-29 | 1 | - |
 | m-11 Legit hero generator and test heroes | 16 | 10 | 0 | 0 | 5 | 1 | 62% | 2026-11-29 | 3 | TASK-1151 d2tools |
 | m-12 Sandboxes and autodeploy | 25 | 21 | 0 | 0 | 2 | 2 | 84% | 2026-11-29 | 3 | TASK-998 flipwave2, TASK-1164 adfix |
 | m-13 Dark ledger | 25 | 0 | 20 | 0 | 0 | 0 | 0% | 2026-11-29 | 25 | TASK-1252 dark-agency.autoAlloc, TASK-1253 dark-bot.arbiterControl, TASK-1254 dark-bot.arbiterFamilies |

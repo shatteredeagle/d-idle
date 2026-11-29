@@ -1,10 +1,13 @@
 ---
 id: TASK-1279
-title: 'backlogdeps: dependencies with --after, cycle check, READY and blocked by, chains backfilled'
-status: In Progress
+title: >-
+  backlogdeps: dependencies with --after, cycle check, READY and blocked by,
+  chains backfilled
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:46:00Z'
+updated_date: '2026-11-29T18:15:00Z'
 labels:
   - ops
   - feature

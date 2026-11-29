@@ -1,10 +1,13 @@
 ---
 id: TASK-1278
-title: 'backlogstates: Queued and Verify statuses, merge rule, drift F, board columns, Verify backfill'
-status: In Progress
+title: >-
+  backlogstates: Queued and Verify statuses, merge rule, drift F, board columns,
+  Verify backfill
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:45:00Z'
+updated_date: '2026-11-29T18:14:00Z'
 labels:
   - ops
   - feature

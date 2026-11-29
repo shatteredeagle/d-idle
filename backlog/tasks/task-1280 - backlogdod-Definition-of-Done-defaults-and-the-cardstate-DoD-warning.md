@@ -1,10 +1,11 @@
 ---
 id: TASK-1280
 title: 'backlogdod: Definition of Done defaults and the cardstate DoD warning'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:46:00Z'
+updated_date: '2026-11-29T18:15:00Z'
 labels:
   - ops
   - feature
