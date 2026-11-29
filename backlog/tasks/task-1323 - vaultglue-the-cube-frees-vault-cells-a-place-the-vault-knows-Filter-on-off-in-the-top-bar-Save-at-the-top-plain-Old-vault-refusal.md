@@ -1,10 +1,13 @@
 ---
 id: TASK-1323
-title: 'vaultglue: the cube frees vault cells (a place the vault knows), Filter on/off in the top bar, Save at the top, plain Old vault refusal'
-status: Proposed
+title: >-
+  vaultglue: the cube frees vault cells (a place the vault knows), Filter on/off
+  in the top bar, Save at the top, plain Old vault refusal
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T21:54:00Z'
+updated_date: '2026-11-29T23:02:00Z'
 labels:
   - watch
   - feature
