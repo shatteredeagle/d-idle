@@ -78,6 +78,11 @@
 | legitusage | proposed | - | `cmd/d2bot/opscmd.go`<br>`cmd/d2bot/opscmd_test.go` | - |
 | legitplan | proposed | - | `tools/hero-kit/`<br>`docs/process/test-heroes.md` | - |
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
+| adfix | proposed | - | `cmd/didleboot/` | - |
+| cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
+| plannerclose | proposed | - | `cmd/d2bot/`<br>`internal/agency/`<br>`internal/combat/`<br>`internal/env/`<br>`internal/shadowlog/`<br>`data/darklaunch/agency.planner.json`<br>`docs/agency.md`<br>`docs/knobs.md`<br>`tools/provingground/scenarios/` | - |
+| userlook | proposed | - | `docs/probes/userlook-sweep-2026-11-28.md`<br>`data/darklaunch`<br>`docs/adr/0031-synthetic-proof-over-user-look.md`<br>`docs/decisions.md`<br>`docs/adr/README.md`<br>`docs/process/dark-launch.md` | - |
+| townplanwaive | proposed | - | `docs/adr/0028-one-supply-need-town-planner.md`<br>`data/darklaunch/town.plan.json` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -218,14 +223,14 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 5c5e24a57 11-28 19:17 `Merge agent/townplanwaive: townplanwaive: waive the owner look for town.plan stages 3 to 5 (ADR 0028 amended, ADR 0031)` (townplanwaive)
+- 08cf5d9e2 11-28 19:10 `Merge agent/userlook: userlook: sweep, ADR 0031, rewrite open dark rows` (userlook)
+- 63d0a508e 11-28 18:58 `Merge agent/plannerclose: plannerclose: regenerate setup golden (agency.plan-matches-profile trigger changed)` (plannerclose)
+- 5b8e3a9e1 11-28 18:33 `Merge agent/cuberetire: cuberetire: retire bot.cubeJobs and the bot's cube chore` (cuberetire)
+- 130010f5f 11-28 17:59 `Merge agent/zoneretire: zoneretire: card result and boxes` (zoneretire)
+- af56bdb76 11-28 17:29 `Merge agent/adfix: didleboot: check-now reads the two-column boot.pid (pid starttime)` (adfix)
+- 1e4cb082d 11-28 17:25 `Merge agent/imgroll: Merge branch 'main' into imgroll` (imgroll)
+- 94ead2d52 11-28 17:24 `Merge branch 'main' into imgroll` (-)
+- 3cec527c3 11-28 17:11 `Merge agent/ledenable3: darklaunch: agency.autoAlloc, bot.diffReadyV2, combat.deliveryUpkeep, items.advisor enabled` (ledenable3)
 - 76a4b743d 11-28 16:14 `Merge agent/herorebuild: Merge branch 'main' into herorebuild` (herorebuild)
-- 96c103110 11-28 16:13 `Merge branch 'main' into herorebuild` (-)
-- 792543e63 11-28 16:10 `Merge agent/legit2: legit2: CHEATED constrained tag in herokit, task cards (TASK-1160..1162)` (legit2)
-- 6bcdce7ae 11-28 13:54 `Merge agent/legit1: legit1: internal/legit Budget/Validate, facts, hero-kit quest points, ops save check --legit (TASK-1156/1157/1158)` (legit1)
-- 04e02b997 11-28 13:44 `Merge agent/decisions: decisions: fast lane, test heroes, hero generator scope, sandboxes (TASK-1159, owner approved)` (decisions)
-- 4ff738c39 11-28 13:43 `Merge branch 'main' into decisions` (-)
-- 0002fdb9d 11-28 13:41 `Merge agent/shimdeploy: shimdeploy: how the boot-shim fix reaches containers (docs)` (shimdeploy)
-- dc7a09737 11-28 13:40 `Merge branch 'main' into shimdeploy` (-)
-- c1771d96b 11-28 13:40 `Merge agent/specfix: specfix: owner answers folded into legit-hero and test-hero specs (docs)` (specfix)
-- cb86cb326 11-28 11:55 `Merge agent/d2tools: d2tools: D2 tooling landscape (docs)` (d2tools)
 <!-- statusgen:end -->

@@ -87,16 +87,10 @@ type Deps struct {
 	ZoneChoice func(s *d2.Snapshot, area int, diff string, potions int, cands []ZoneCand) string
 	// ZoneObserve, if set, receives the hard events and the area summaries the per-zone ledger learns from. Passive.
 	ZoneObserve func(ZoneEvent)
-	// ZoneDecide, if set and bot.zoneModel is 1, is asked for the leveling zone (survival slice S-D): the controller's
-	// choice among cands with the dial id (cautious, balanced, bold). An error makes the planner use the plan tables.
-	ZoneDecide func(s *d2.Snapshot, area int, diff string, potions int, dial string, cands []ZoneCand) (ZoneVerdict, error)
-	// BossMargin, if set and bot.zoneModel is 1, says whether the hero's margin against a boss exists and its word; ok is
-	// false without margin data for that boss (the legacy level floor then stays).
-	BossMargin func(s *d2.Snapshot, key, diff, dial string) (word string, ok bool)
 	// QuestMargin, if set, is the quest board's read-only margin query (slice S4, docs/questboard.md "Readiness"): the hero as
 	// readiness sees it and the hero's margin against a boss (nil without data for that boss; boss "" asks for the hero only).
 	// potions is the healing potion count, -1 when the belt was not read. ok is false when the hero is unreadable. It must not
-	// change any decision; bot.zoneModel is not consulted.
+	// change any decision.
 	QuestMargin func(s *d2.Snapshot, boss, diff string, potions int) (hero questboard.Hero, enc *questboard.Encounter, ok bool)
 }
 
@@ -198,7 +192,6 @@ type Runner struct {
 	inv            invMon                  // invariant monitor (invariants.go)
 	relaunch       relaunchLog             // relaunches by reason (relaunch.go)
 	arb            arbShadow               // intent arbiter in shadow mode (shadow.go); idle unless bot.arbiterShadow is 1
-	zst            zoneState               // the last zone model verdict (zonemodel.go)
 	zmerc          zoneMerc                // merc alive/dead edge detection for ZoneObserve (zoneshadow.go)
 	deathW         combat.DeathWeights     // lessons of Nightmare/Hell deaths, guarded by obMu (deathweights.go)
 	dlog           *deathLog               // guarded by obMu
@@ -223,7 +216,6 @@ type Runner struct {
 	stepMu         sync.Mutex                   // held for a whole loop step: the loop state is only touched under it or from the step itself (questboard.go world)
 	noProfile      atomic.Bool                  // parked in town without a combat profile (noprofile.go)
 	noProfileWhat  string                       // the park line last logged; loop goroutine only
-	holeHeld       atomic.Bool                  // the zone model's last answer was a hole hold: wait in town, no fresh game (zonemodel.go)
 	boardTraining  atomic.Bool                  // the board's last slice was its training slice: the leveling filler's own work (starvedcause.go)
 	parkedBoard    atomic.Bool                  // quest board Idle mode: standing in town on purpose, the stall watchdog stays quiet (boardmode.go)
 	noTP           atomic.Bool                  // the running task step has Constraints.NoTownPortal: no safety portal, no trip

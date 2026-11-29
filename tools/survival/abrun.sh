@@ -1,4 +1,5 @@
 #!/bin/bash
+# RETIRED 2026-11-28 (card zoneretire): bot.zoneModel is gone, this A/B can no longer run. Kept as history.
 # usage (ON THE WORKER, NEVER ON THE USER'S SANDBOX VOLUME): abrun.sh ARM(legacy|margin) SEED HOURS [SLOT]
 # One run of the survival A/B (docs/survival/ab-harness.md), late-start variant of tools/ab/mercrun.sh: prep.abmerc starts the lab
 # d2d WITH --lab-verbs, makes the prepared hero (declared SETUP, ledger in the instance dir) and saves it; d2bot then loads the save

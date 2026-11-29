@@ -1229,29 +1229,6 @@ func (r *Runner) setTargetArea(a int) {
 // start a new game (monsters respawn) rather than farm areas far below the character for no experience. done is false
 // when that is not possible (no out-of-game flow, or nothing was cleared, so the lack of a target has another cause).
 func (r *Runner) freshGameToLevel(ctx context.Context, s *d2.Snapshot) (done bool, err error) {
-	if r.holeHeld.Load() {
-		// The zone model holds (no zone with margin, or a fault ban left only the hard ones): a new game ends neither,
-		// so the hero waits in town; the bans are short and the model is asked again next slice (review 14 H4). The
-		// wait is bounded and visible (review 15 H2): it fed the watchdog with no status, no log line and no end.
-		why, age, first := r.holeHoldState()
-		if age < holeHoldMax {
-			if !s.Player.InTown() && r.d.Town != nil {
-				return true, r.d.Town.ToTown(ctx)
-			}
-			if first {
-				r.e.Log.Info("zone hold: waiting in town", "why", why, "maxSec", int(holeHoldMax/time.Second))
-			}
-			r.setState(StateInTown, "Waiting in town: no zone to farm safely ("+why+")")
-			r.noteStanding("zone hold", fmt.Sprintf("no zone to farm safely: %s; a fresh game is taken after %s", why, holeHoldMax))
-			r.pause(ctx, 5*time.Second)
-			r.Beat()
-			return true, ctx.Err()
-		}
-		r.e.Log.Warn("zone hold: ceiling reached, taking the fresh-game path", "why", why, "heldSec", int(age/time.Second))
-		r.noteStanding("zone hold", fmt.Sprintf("held %s (%s): escalated to a fresh game", age.Round(time.Second), why))
-		r.holeHoldEnd() // the next hold is bounded anew
-		r.holeHeld.Store(false)
-	}
 	dry := len(r.dryAreas()) > 0
 	if r.d.Cycler == nil || len(r.loop.cleared) == 0 && !dry {
 		return false, nil

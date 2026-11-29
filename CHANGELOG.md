@@ -8,6 +8,14 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- townplanwaive: waive the owner look for town.plan stages 3 to 5 (ADR 0028 amended, ADR 0031) <!--sg:agent/townplanwaive-->
+- userlook: sweep, ADR 0031, rewrite open dark rows <!--sg:agent/userlook-->
+- plannerclose: regenerate setup golden (agency.plan-matches-profile trigger changed) <!--sg:agent/plannerclose-->
+- cuberetire: retire bot.cubeJobs and the bot's cube chore <!--sg:agent/cuberetire-->
+- zoneretire: card result and boxes <!--sg:agent/zoneretire-->
+- didleboot: check-now reads the two-column boot.pid (pid starttime) <!--sg:agent/adfix-->
+- Merge branch 'main' into imgroll <!--sg:agent/imgroll-->
+- darklaunch: agency.autoAlloc, bot.diffReadyV2, combat.deliveryUpkeep, items.advisor enabled <!--sg:agent/ledenable3-->
 - Merge branch 'main' into herorebuild <!--sg:agent/herorebuild-->
 - legit2: CHEATED constrained tag in herokit, task cards (TASK-1160..1162) <!--sg:agent/legit2-->
 - legit1: internal/legit Budget/Validate, facts, hero-kit quest points, ops save check --legit (TASK-1156/1157/1158) <!--sg:agent/legit1-->

@@ -2,6 +2,8 @@
 
 > status: current (card agencyp1a, 2026-11-19; roadmap R7, first slice). Decision: ADR 0020, path D (the player spends every stat and skill point, the hero plays what it actually has, the table says plainly which skills it can use). Design: `docs/design/fable-review-2026-11-19/04-stat-skill-agency.md`. Builds on `docs/points.md` (P0). Tags: V verified (how said), S secondary, U unverified. **Nothing here changes what the hero does**: the planner runs in shadow, the knob is off by default.
 
+> status: update 2026-11-28 (card plannerclose, user decision): the shadow (mode 1) is always on and the knob `agency.planner` is gone (retired key); mode 2 ("drive", `agency.DriveOf` and `Fighter.Drive`) was superseded by a future player-built combat loadout (separate design, not built) and its code is deleted. The capability table, planner, `GET /api/hero/plan`, the Points page line and the build files stay. Read the knob and mode 2 mentions below as history.
+
 ## 1. What shipped
 
 | piece | where | state |

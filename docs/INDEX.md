@@ -41,6 +41,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0028-one-supply-need-town-planner.md](adr/0028-one-supply-need-town-planner.md): 0028: One supply need (town planner)
 - [0029-vault-gold-payment.md](adr/0029-vault-gold-payment.md): 0029: The vault gold reveal is paid at once from the stash gold (amends ADR 0014 for one purpose)
 - [0030-operator-quest-control.md](adr/0030-operator-quest-control.md): 0030: Operator quest control without the viewer passcode (local socket, quest verbs only)
+- [0031-synthetic-proof-over-user-look.md](adr/0031-synthetic-proof-over-user-look.md): 0031: Synthetic proof replaces "the user has seen it work live"
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -701,7 +702,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `survival/`
 
 - [survival/README.md](survival/README.md): Survival: review and design (2026-11-14) (status: proposal, docs only (TASK-430). Nothing is implemented. Read this page; the detail is in...)
-- [ab-harness.md](survival/ab-harness.md): Survival A/B harness, S-D readiness audit and drill R3 plan (card survab, 2026-11-16) (status: current (TASK-550). Offline: nothing here ran against a live game; the report tool ran on synthetic logs...)
+- [ab-harness.md](survival/ab-harness.md): Survival A/B harness, S-D readiness audit and drill R3 plan (card survab, 2026-11-16) (status: RETIRED 2026-11-28 (card zoneretire, user decision): bot.zoneModel and the zone-model code path were...)
 - [ab-screen-analysis-2026-11-16.md](survival/ab-screen-analysis-2026-11-16.md): A/B screen analysis and fixes (card survfix), 2026-11-16 (status: current. Reads the screen (TASK-554) and its worker-host logs (`survab/ab-pal`, `survab/ab`, seeds 101 and...)
 - [calibration-2026-11-14.md](survival/calibration-2026-11-14.md): Survival calibration from the sandbox replay (card survcal, 2026-11-14) (status: current (TASK-460). Acts on the findings of docs/survival/replay-2026-11-14.md. Tags: V verified (how), S...)
 - [danger.md](survival/danger.md): Danger profile (survival slice S-A) (status: current (card survA). Implements design-2026-11-14.md section 3. Read-only, no behaviour change. Tags: V...)
@@ -713,7 +714,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [review-2026-11-14.md](survival/review-2026-11-14.md): Survival and zone-choice review: every mechanism, and why we keep going in circles (2026-11-14) (status: review, docs only (TASK-430, agent survivaldesign). No code, no game, no sandbox change. The design that...)
 - [units-fit-2026-11-15.md](survival/units-fit-2026-11-15.md): Units per clear: the danger generator against game.exe's room population (Acts 1 and 2, Normal) (status: current (2026-11-15, card decomp28). Tags: V run (game.exe's room population and room list under the...)
 - [wiring-2026-11-15.md](survival/wiring-2026-11-15.md): Survival shadow lines missing in the sandbox (diagnosis 2026-11-15)
-- [zonemodel.md](survival/zonemodel.md): Survival slice S-D: bot.zoneModel (card survsd, 2026-11-16) (status: current (TASK-552). Offline: nothing here ran against a live game. Tags: V verified (how), S secondary (a...)
+- [zonemodel.md](survival/zonemodel.md): Survival slice S-D: bot.zoneModel (card survsd, 2026-11-16) (status: RETIRED 2026-11-28 (card zoneretire, user decision): bot.zoneModel and the zone-model code path were...)
 - [swingmodel.md](swingmodel.md): Swing model of the resource simulator (TASK-404)
 - [t0-slice.md](t0-slice.md): T0 slice (TASK-21, phase A3: offline) (status: phase A3 is code and tests only (A3 wires the four T0 fight-time points on top of the five T1 points of...)
 - [tally-strip.md](tally-strip.md): Tally strip: credits from events, the strip, the charter sink (status: built offline 2026-11-07 and wired into the bot by TASK-140 (see Wiring), TASK-129 (fun loop, ADR 0018,...)
@@ -1216,6 +1217,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [hotkeydrift-2026-11-26.md](probes/hotkeydrift-2026-11-26.md): Build hotkeys versus profile layout (card hotkeydrift, 2026-11-26) (status: current. Tags: V verified (how said), S read in code or data, U unverified.)
 - [hour1-analysis-2026-11-12.md](probes/hour1-analysis-2026-11-12.md): Fresh Paladin first hour: where the 60 minutes went (2026-11-12) (status: analysis, no code changed. Source: the sandbox bot log from the reset (build 0.0.261112021709), window...)
 - [hour4-analysis-2026-11-14.md](probes/hour4-analysis-2026-11-14.md): Fresh Paladin first hour 4: where the 60 minutes went (2026-11-14) (status: analysis, no code changed. Source: the sandbox bot log, build 0.0.261113174258 on d2d devp6 (rebased...)
+- [image-rollout-2026-11-28.md](probes/image-rollout-2026-11-28.md): Sandbox image rollout: boot-shim fix and atomic-save d2d, 2026-11-28 (status: DONE 2026-11-28 17:19 EST (agent/imgroll): all six sandboxes run `d2dbot:devp30s`, each clean after a...)
 - [incident-scenarios.md](probes/incident-scenarios.md): Incident to scenario (report-only tier) (status: current (card incident1, Fable logic review 2026-11-25 T2 and P8; ADR 0020 amended 2026-11-25). TOOLS...)
 - [itemverbs-live-2026-11-12.md](probes/itemverbs-live-2026-11-12.md): Item verbs: live click-vs-verb comparison (TASK-383, 2026-11-12) (status: result record. Tags: V = run and seen on the worker host. Driver: `tools/itemverbs/live_compare.py`;...)
 - [killdrop-2026-11-13.md](probes/killdrop-2026-11-13.md): Kill drop on the rebased fork: `debug players` gained a column (TASK-396, 2026-11-13) (status: result record. Tags: V = run and seen on the worker host; S = read in source. Follows...)
@@ -1327,6 +1329,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [town-plan-stage2-2026-11-21.md](probes/town-plan-stage2-2026-11-21.md): Town planner, stages 1 and 2 (2026-11-21) (status: current. Design: docs/design/fable-review-2026-11-21/town-planner.md and appendix B. Nothing here was run...)
 - [town-plan-stage3-2026-11-22.md](probes/town-plan-stage3-2026-11-22.md): Town planner, stage 3 (purse), 2026-11-22 (status: current. Design: docs/design/fable-review-2026-11-21/town-planner-b-model.md (card tp-purse, TASK-757)....)
 - [treefix3-2026-11-19.md](probes/treefix3-2026-11-19.md): treefix3: why the Inifuss tree was not found for 17 hours (2026-11-19)
+- [userlook-sweep-2026-11-28.md](probes/userlook-sweep-2026-11-28.md): User-look sweep, 2026-11-28
 - [vault-equip-2026-11-23.md](probes/vault-equip-2026-11-23.md): Vault equip: why it took many taps and left gear in the backpack (2026-11-23, card vaultequip)
 - [vault-perf-2026-11-23.md](probes/vault-perf-2026-11-23.md): Vault page load time, 2026-11-23 (status: findings + fixes (branch agent/vaultperf). Sandbox read-only: file sizes and logs only; no credentials, no...)
 - [vault-perf-2026-11-27.md](probes/vault-perf-2026-11-27.md): Vault poll cost, 2026-11-27 (status: measured and fixed (branch agent/vaultpoll, TASK-1054). Follows vault-perf-2026-11-23.md ("Left" list). V...)

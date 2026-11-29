@@ -11,7 +11,7 @@ import (
 // The between-chunks modes of the quest board (slice S6, docs/questboard.md "Modes"; design 3.4). With quests.board = 1
 // and no accepted chunk the hero is in the mode the player picked:
 //
-//	train  the leveling slice (best zone for the level, the zone model when bot.zoneModel is 1) with the next quest
+//	train  the leveling slice (best zone for the level, from the plan tables) with the next quest
 //	       as the pinned target: it names the goal and feeds the readiness meter; it never starts the quest.
 //	idle   parked in town on purpose: the town chores of the normal loop, no field work, no watchdog stall.
 //	farm   the leveling slice with the farm-gold zone choice (one rung below what the level is ready for, so never
