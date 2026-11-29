@@ -83,7 +83,7 @@ Not verified live (no game instance used). Crafted (quality 8) remains the G2 ga
 
 ## 6. Cube oracle, crafted, forced rows, creation flags (G4 box 4, G2, G3; TASK-1193, 2026-11-28)
 
-Fork branch `itemgen-fix3` (on the private remote, V `git branch -r --contains`): CELLS_COMMITS. The trace is in the fork's `docs/research/re/drops.md` ("Crafted, forced rows, creation flags") and `cube.md`; nothing of the game's code is in this repo.
+Fork branch `itemgen-fix3` (on the private remote, V `git branch -r --contains`): commits `4cf9f11b8` (crafted, forced rows, flags, the cube oracle and twin), `8bfcc9e7d` (tests), `bf7f64c4f` (ethereal per cube mod), docs `c48896bd2`, `dadd353c4`, `3f26aaede`. The trace is in the fork's `docs/research/re/drops.md` ("Crafted, forced rows, creation flags") and `cube.md`; nothing of the game's code is in this repo.
 
 - **Cube oracle** (`drops.py cube ROWS CLVL CODES ILVL FIRST-LAST`): FUN_00565ab0 runs natively on game.exe's own compiled cubemain row (FUN_0066a1b0), so the level formula, the type's random base, the creation args and flags, the item maker with its quality step, the output mods and the socket words are game.exe's. Hooked: the item unit (its seeds drawn off the game seed as game.exe draws them), the copy of a `useitem` / `mod` input (the save and reload of section 2, modelled), the inventory and the event. Its twin `drop-dump cube` runs the fork's `cube_make`. Line: the item's code, quality, ilvl, names, the six affix ids, class affix, ethereal, sockets, defence, durability, mods, and the own, unit and game seed lows after. V.
 - **What the cube asks** (V read, FUN_00565ab0 0x565fee..0x5660c0): every new item carries "no drop sockets" (8) unless the output says `sock` without a count (0x10), and "never ethereal" (2) unless `eth` (4); the forced `pre=` / `suf=` go to args +0x68 / +0x74. So the gap doc's E1 (one cube output in 20 ethereal in the fork) and E2 (drop sockets on cube normals) are both real fork gaps, now closed; E2's S claim ("without sock no flag") was wrong.
@@ -99,7 +99,7 @@ Equality (V, emulator vs fork on the worker host, nice 19), every line equal:
 | socket, `usetype,mag` | 15, 16, 147 on axe and lsd | 3 x 5 000 |
 | forced | 6 amu; 7..10 rin; 17 buc/kit; 18 ssd; 19 kri | 2 000 each (8 000 for 7..10) |
 | crafted | all 36 rows on their base, item level 20 / 40 / 60 / 90 | 144 x 300 |
-| crafted asked directly | rin, amu, aar, sst at ilvl 20 / 40 / 60 / 90 | REGRESS_CRF |
-| regression | rare, magic, unique / set cells of section 5; `drops.py items` | REGRESS_REST |
+| crafted asked directly | rin, amu, aar, sst at ilvl 20 / 40 / 60 / 90 | 16 x 3 000 |
+| regression | rare, magic, unique / set cells of section 5; `drops.py items` | rare 14 x 10 000, magic 6 x 5 000, unique / set 12 x 3 000; items 9 994 / 9 995 (the known elixir, unchanged) |
 
 Bit-exact equality is stronger than the chi-square plan of the gap doc section 3.1. Not verified live (no game instance used). G6 (the live transmute check) waits on the user's ruling on seeded input items.

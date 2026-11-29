@@ -7,7 +7,7 @@ status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:28:00Z'
-updated_date: '2026-11-29T02:40:00Z'
+updated_date: '2026-11-29T02:48:00Z'
 labels:
   - d2d
   - feature
@@ -29,6 +29,7 @@ owns:
 exclusive:
   - "fork-branch:itemgen-fix3"
 contracts: []
+result: "fork branch itemgen-fix3 3f26aaede (pushed): crafted roll, forced rows and creation flags (ItemRequest) in generate_item; cube passes them; drops.py cube (FUN_00565ab0 in the emulator) vs drop-dump cube equal on socket rows 55000, forced rows 16000, crafted rows 43200 outputs; direct crafted 48000; regression rare/magic/unique/set equal, items 9994/9995 (elixir, unchanged). Found: game.exe re-applies ethereal x1.5 per cube mod (ported, defence only). Build-specific: none. Not verified live."
 ---
 
 ## Description
@@ -44,6 +45,6 @@ Gap doc 2.1, 2.2, 2.5, 2.6: crafted items were rares relabelled, forced rows and
 - [x] #1 a cube oracle: FUN_00565ab0 on game.exe's compiled rows in the emulator and its fork twin, equal on the 7 socket rows (G4 box 4)
 - [x] #2 crafted (quality 8) is game.exe's FUN_005c21d0 in generate_item; equal on the 36 crafted rows at four item-level bands and on direct crafted asks (G2)
 - [x] #3 forced pre= / suf= and the creation flags (never / always ethereal, no / sure sockets) reach generate_item; equal on the 8 forced rows (G3)
-- [ ] #4 the earlier rare, magic, unique / set and items cells still equal (no regression)
+- [x] #4 the earlier rare, magic, unique / set and items cells still equal (no regression)
 - [x] #5 committed and pushed on the fork's private remote the same day (fork branch itemgen-fix3)
 <!-- AC:END -->
