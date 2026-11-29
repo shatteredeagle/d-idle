@@ -1,10 +1,14 @@
 ---
 id: TASK-1211
-title: 'tabwire: the recorder runs the vault tab chain (dry run before walking, AddAt, miss nowhere, seen vault_nowhere, vault fill line), twin hook and filter and appetite routes'
-status: Proposed
+title: >-
+  tabwire: the recorder runs the vault tab chain (dry run before walking, AddAt,
+  miss nowhere, seen vault_nowhere, vault fill line), twin hook and filter and
+  appetite routes
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:43:00Z'
+updated_date: '2026-11-29T06:15:00Z'
 labels:
   - bot
   - feature
