@@ -10,6 +10,7 @@ labels:
   - d2d
   - feature
   - d2d-loot
+milestone: m-20
 dependencies: []
 priority: medium
 ordinal: 301000

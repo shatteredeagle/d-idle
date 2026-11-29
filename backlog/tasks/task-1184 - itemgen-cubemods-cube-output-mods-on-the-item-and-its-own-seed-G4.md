@@ -11,6 +11,7 @@ labels:
   - feature
   - d2d-items
   - fidelity
+milestone: m-7
 dependencies: []
 priority: high
 ordinal: 561000

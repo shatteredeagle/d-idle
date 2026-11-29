@@ -12,6 +12,7 @@ labels:
   - bot
   - feature
   - T0
+milestone: m-6
 dependencies: []
 priority: medium
 ordinal: 578000

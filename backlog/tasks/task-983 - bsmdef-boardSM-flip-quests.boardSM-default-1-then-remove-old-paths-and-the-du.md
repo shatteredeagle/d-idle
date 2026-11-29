@@ -8,6 +8,7 @@ created_date: '2026-11-26T03:57:00Z'
 labels:
   - bot
   - chore
+milestone: m-16
 dependencies:
   - TASK-955
 priority: high

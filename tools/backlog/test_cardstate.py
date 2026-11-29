@@ -71,5 +71,16 @@ class T(unittest.TestCase):
         self.assertIn("skipped", out.getvalue())
 
 
+    def test_missing_milestone_warns_only(self):
+        d = self.repo(card(1), card(2, extra="milestone: m-5\n"), card(3, extra='no_milestone: "scratch"\n'))
+        self.assertEqual(cardstate.milestone_warnings(d, "agent/x")[0][:7], "TASK-1:")
+        self.assertEqual(len(cardstate.milestone_warnings(d, "agent/x")), 1)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), mock.patch.dict(os.environ, {"CARDSTATE_STRICT": "1"}):
+            rc = cardstate.main(["--repo", d, "--branch", "agent/x"])
+        self.assertEqual(rc, 0)
+        self.assertIn("WARN cardstate: TASK-1: no milestone", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

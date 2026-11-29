@@ -11,6 +11,7 @@ updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - drill
+milestone: m-6
 dependencies:
   - TASK-1221
 priority: medium

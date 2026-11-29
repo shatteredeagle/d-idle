@@ -9,6 +9,7 @@ updated_date: '2026-11-27T02:03:00Z'
 labels:
   - ops
   - feature
+milestone: m-12
 dependencies:
   - TASK-955
 priority: high

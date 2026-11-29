@@ -13,6 +13,7 @@ labels:
   - chore
   - d2d-items
   - fidelity
+milestone: m-8
 dependencies: []
 priority: high
 ordinal: 570000

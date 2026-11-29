@@ -8,6 +8,7 @@ created_date: '2026-11-28T06:04:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-24
 dependencies: []
 priority: high
 ordinal: 534000

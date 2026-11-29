@@ -9,6 +9,7 @@ updated_date: '2026-11-18T15:20:00Z'
 labels:
   - d2d
   - drill
+milestone: m-16
 dependencies: []
 priority: medium
 ordinal: 247000

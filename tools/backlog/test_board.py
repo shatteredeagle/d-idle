@@ -65,6 +65,24 @@ class Board(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(json.loads(r.stdout)["in_progress"][0]["card"], "live")
 
+    def test_in_progress_grouped_by_milestone(self):
+        ms = self.r / "backlog" / "milestones"
+        ms.mkdir()
+        (ms / "m-5 - vault-tabs.md").write_text('---\nid: m-5\ntitle: "Vault tabs"\n---\n')
+        (ms / "m-10 - tooling.md").write_text('---\nid: m-10\ntitle: "Backlog and merge tooling"\n---\n')
+        for name, mid in (("tabui", "m-5"), ("boardx", "m-10"), ("loose", None), ("tabapi", "m-5")):
+            self.put(name, "In Progress")
+            if mid:
+                f = self.r / "backlog" / "tasks" / ("task-%d - x.md" % self.n)
+                f.write_text(f.read_text().replace("status: In Progress\n", "status: In Progress\nmilestone: %s\n" % mid))
+        self.commit("cards")
+        b = board.build(self.r, "main", queue={})
+        self.assertEqual([r["milestone"] for r in b["in_progress"]], ["Backlog and merge tooling", "Vault tabs", "Vault tabs", ""])
+        t = board.text(b)
+        self.assertTrue(t.startswith("MILESTONES"))
+        self.assertIn("m-5 Vault tabs: 0/2 done", t)
+        self.assertLess(t.index(" [Vault tabs]"), t.index(" [no milestone]"))
+
     def test_reap_dry_run_then_apply(self):
         self.put("idle", "In Progress", created="2020-01-01T00:00:00Z")
         self.put("busy", "In Progress", created="2020-01-01T00:00:00Z")

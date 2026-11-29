@@ -11,6 +11,7 @@ updated_date: '2026-11-23T02:43:00Z'
 labels:
   - bot
   - drill
+milestone: m-15
 dependencies: []
 priority: medium
 ordinal: 381000

@@ -8,6 +8,7 @@ created_date: '2026-11-26T03:58:00Z'
 labels:
   - d2d
   - feature
+milestone: m-15
 dependencies:
   - TASK-986
 priority: medium

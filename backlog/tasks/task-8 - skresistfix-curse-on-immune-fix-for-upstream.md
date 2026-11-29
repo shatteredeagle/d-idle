@@ -10,6 +10,7 @@ labels:
   - upstream-pr
   - d2d-monsters
   - d2d-skills
+milestone: m-18
 dependencies: []
 priority: medium
 ordinal: 8000

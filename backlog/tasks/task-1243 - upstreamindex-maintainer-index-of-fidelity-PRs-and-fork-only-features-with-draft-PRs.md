@@ -11,6 +11,7 @@ updated_date: '2026-11-29T15:47:00Z'
 labels:
   - docs
   - upstream-pr
+milestone: m-8
 dependencies: []
 priority: medium
 ordinal: 587000

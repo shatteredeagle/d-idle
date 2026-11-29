@@ -11,6 +11,7 @@ updated_date: '2026-11-29T16:50:00Z'
 labels:
   - bot
   - feature
+milestone: m-21
 dependencies:
   - TASK-988
 priority: low

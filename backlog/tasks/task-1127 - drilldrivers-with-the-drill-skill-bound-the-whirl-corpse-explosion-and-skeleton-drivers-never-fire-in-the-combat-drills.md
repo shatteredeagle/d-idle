@@ -8,6 +8,7 @@ created_date: '2026-11-28T07:26:00Z'
 labels:
   - bot
   - bug
+milestone: m-14
 dependencies:
   - TASK-1105
 priority: medium

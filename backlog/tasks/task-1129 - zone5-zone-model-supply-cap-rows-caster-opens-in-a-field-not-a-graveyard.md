@@ -9,6 +9,7 @@ updated_date: '2026-11-28T08:48:00Z'
 labels:
   - bot
   - bug
+milestone: m-16
 dependencies: []
 priority: medium
 ordinal: 535000

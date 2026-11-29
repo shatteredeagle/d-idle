@@ -170,6 +170,11 @@ def main(argv):
     elif "--write" in argv:
         write(ts, ms)
         print("docs/plan/STATUS.md block rewritten")
+        # docs/MILESTONES.md rides on the same merge-time hook (sharedgen runs `status --write`, then `git add -u`)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import milestones
+        if os.path.isdir(p("backlog", "milestones")):
+            print(milestones.DOC + (" rewritten" if milestones.write(ROOT) else " unchanged"))
     else:
         print(block(ts, ms), end="")
     return 0

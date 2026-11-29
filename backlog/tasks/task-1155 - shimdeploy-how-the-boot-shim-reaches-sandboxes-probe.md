@@ -9,6 +9,7 @@ updated_date: '2026-11-28T18:44:00Z'
 labels:
   - container
   - probe
+milestone: m-12
 dependencies: []
 priority: medium
 ordinal: 546000

@@ -8,6 +8,7 @@ created_date: '2026-11-21T04:54:00Z'
 labels:
   - docs
   - research
+milestone: m-15
 dependencies:
   - TASK-715
 priority: medium
