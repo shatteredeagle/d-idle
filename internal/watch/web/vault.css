@@ -312,8 +312,6 @@
     .vt-body:not([data-tabgrid="1"]) > .vt-cubeslot { position: sticky; inset-block-start: 0; align-self: start; padding: var(--d-sp-3) var(--d-sp-2); }
   }
   @media (max-width: 759px) { .vt-body:not([data-tabgrid="1"]) > .vt-cubeslot { order: -1; padding: var(--d-sp-2); } }
-  .vt-cell[data-incube="all"] { opacity: .35; outline: 1px dashed var(--d-ornament, var(--d-line-strong)); outline-offset: -3px; }
-  .vt-cell[data-incube="some"] { outline: 1px dashed var(--d-ornament, var(--d-line-strong)); outline-offset: -3px; }
   .vt-peek { align-content: start; padding: var(--d-sp-2) var(--d-sp-3); }
   .vt-peek-empty { margin: 0; color: var(--d-text-2); font-size: var(--d-fs-1); }
   .vt-peek-tag { color: var(--d-text-3, var(--d-text-2)); font-size: var(--d-fs-0); text-transform: uppercase; letter-spacing: .04em; }

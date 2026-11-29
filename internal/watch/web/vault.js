@@ -1558,9 +1558,6 @@ export function mountVault(d) {
         b = el('span', 'vt-dimcell', p.code); b.setAttribute('role', 'img'); b.setAttribute('aria-label', p.code + ', ' + TT.dimmed);
       } else b = cell(S.items[i], i + 1, true);
       b.dataset.place = String(k); b.dataset.ids = p.ids.join(' ');
-      const nc = hub.lookup ? p.ids.filter((id) => hub.lookup(id)).length : 0; // units in the cube keep this place: drawn as taken
-      b.dataset.incube = nc && nc === p.ids.length ? 'all' : nc ? 'some' : '';
-      if (nc) b.setAttribute('aria-label', (b.getAttribute('aria-label') || '') + ', ' + ((T.cube || {}).inCube || ''));
       b.style.gridColumn = (p.at.x + 1) + ' / span ' + p.at.w; b.style.gridRow = (p.at.y + 1) + ' / span ' + p.at.h;
       if (p.ids.length > 1) {
         const s = el('b', 'vt-stack', String(p.ids.length)); s.dataset.tag = 'stack'; s.setAttribute('aria-hidden', 'true'); b.appendChild(s);
@@ -1648,7 +1645,7 @@ export function mountVault(d) {
     delete grid.dataset.drag; floatG.hidden = true; setPeek(null, false); paintDrag();
   }
   // drop: on a tab label is "first free place there", on the grid is that place; an unchanged place sends nothing
-  // drop on a module's zone (the cube) is the zone's; an item from the cube that lands on its own vault place only leaves the cube
+  // drop on a module's zone (the cube) is the zone's; an item from the cube has no vault place (it freed it), so any drop is a move
   function dropDrag() {
     const ids = DR.ids, size = { w: DR.w, h: DR.h }, over = DR.over, at = DR.at, origin = DR.origin, zone = DR.zone, info = Object.assign({}, DR), after = DR.onMoved, shelf = DR.shelf;
     DR.zone = null; // the zone clears its own preview in drop
@@ -1658,8 +1655,6 @@ export function mountVault(d) {
     if (shelf && info.from === 'cube') { setMsg('bad', (T.cube || {}).shelfNo || ''); return null; }
     if (over && over !== S.tab) return then(moveIds(ids, over, undefined, undefined, size));
     if (!at || !gridTab() || (origin && origin.x === at.x && origin.y === at.y)) return null;
-    const home = info.from === 'cube' ? S.items.find((x) => x.id === ids[0]) : null;
-    if (home && home.at && home.at.tab === S.tab && home.at.x === at.x && home.at.y === at.y) return after ? after() : null;
     return then(moveIds(ids, S.tab, at.x, at.y, size));
   }
   // ---- the drag hub (card vaultcubedrawer): what another module of the page (vault-cube.js) uses to take part in a drag ----
