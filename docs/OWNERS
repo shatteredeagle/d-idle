@@ -189,6 +189,7 @@ data/darklaunch/input.hotkeyMap.json  credit-runner  hotkeyfix
 data/darklaunch/input.hotkeyMap.json  credit-runner  inputminion-b
 data/darklaunch/input.planner.json  credit-runner  inputminion-b
 data/darklaunch/nav.fullGrid.json  credit-runner  gridfix
+data/darklaunch/quests.layoutRead.json  credit-runner  layoutgrad
 data/darklaunch/ui.managementFast.json  credit-runner  mgmtgrad
 data/heroes/  live-agent  legitcli
 data/input/caps/  live-agent  inputl3
@@ -197,6 +198,7 @@ data/legit/  credit-runner  legitbit
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 data/stepgrounds/steps.json  credit-runner  gridfix
+data/stepgrounds/steps.json  credit-runner  layoutgrad
 deploy/d2d-container/compose.friends.yml  credit-runner  ghcrpublish
 deploy/d2d-container/compose.tester.yml  credit-runner  ghcrpublish
 deploy/d2d-container/context.sh  credit-runner  ghcrpublish
@@ -255,6 +257,7 @@ docs/knobs.md  credit-runner  dlv-upkeep-state
 docs/knobs.md  credit-runner  gridfix
 docs/knobs.md  credit-runner  hotkeyfix
 docs/knobs.md  credit-runner  inputminion-a
+docs/knobs.md  credit-runner  layoutgrad
 docs/knobs.md  credit-runner  mgmtgrad
 docs/knobs.md  live-agent  arbmig
 docs/legit.md  credit-runner  legitbit
@@ -378,7 +381,9 @@ internal/bot/stepexec.go  credit-runner  durieltyrael
 internal/bot/stepexec_act2chunks_test.go  credit-runner  durieltyrael
 internal/bot/sweep2_test.go  credit-runner  admissiongrad
 internal/bot/sweep2_test.go  credit-runner  arbitergrad
+internal/bot/task.go  credit-runner  layoutgrad
 internal/bot/task.go  live-agent  bsmdef
+internal/bot/task_test.go  credit-runner  layoutgrad
 internal/bot/ticklog.go  live-agent  ticklog
 internal/bot/ticklog_test.go  credit-runner  arbitergrad
 internal/bot/ticklog_test.go  live-agent  ticklog
@@ -429,6 +434,7 @@ internal/d2dctl/repair_verb.go  credit-runner  inputl4
 internal/d2dctl/use_verb.go  live-agent  inputl3
 internal/d2dctl/use_verb_test.go  credit-runner  inputl4
 internal/d2dctl/use_verb_test.go  live-agent  inputl3
+internal/d2denv/  credit-runner  layoutgrad
 internal/d2dinput/repairverbs.go  credit-runner  inputl4
 internal/d2dinput/useitem.go  live-agent  inputl3
 internal/d2dworld/  credit-runner  navbarracks
@@ -455,6 +461,7 @@ internal/env/tuning.go  credit-runner  arbitergrad
 internal/env/tuning.go  credit-runner  gridfix
 internal/env/tuning.go  credit-runner  hotkeyfix
 internal/env/tuning.go  credit-runner  inputminion-a
+internal/env/tuning.go  credit-runner  layoutgrad
 internal/env/tuning_agency.go  live-agent  agencyp1b
 internal/env/tuning_bot.go  credit-runner  admissiongrad
 internal/env/tuning_bot.go  credit-runner  arbitergrad
@@ -466,6 +473,7 @@ internal/env/tuning_combat.go  credit-runner  inputminion-a
 internal/env/tuning_input.go  credit-runner  hotkeyfix
 internal/env/tuning_input.go  credit-runner  inputminion-b
 internal/env/tuning_nav.go  credit-runner  gridfix
+internal/env/tuning_quests.go  credit-runner  layoutgrad
 internal/env/tuning_quests.go  live-agent  bsmdef
 internal/env/tuning_quests_legacy_test.go  live-agent  bsmdef
 internal/env/tuning_town.go  live-agent  townflip
@@ -625,6 +633,7 @@ tools/hero-kit/  credit-runner  legitplan
 tools/hero-kit/  live-agent  legitcli
 tools/itemverbs/  credit-runner  mgmtgrad
 tools/knobdump  credit-runner  cuberetire
+tools/provingground/  credit-runner  layoutgrad
 tools/provingground/arbiter-outcomes/  live-agent  arbmig
 tools/provingground/earned  credit-runner  pgearned
 tools/provingground/golden/  credit-runner  clsfix
