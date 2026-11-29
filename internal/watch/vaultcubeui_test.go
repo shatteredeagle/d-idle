@@ -19,7 +19,7 @@ func TestVaultCubeUIJS(t *testing.T) {
 	}
 	dir := t.TempDir()
 	files := map[string][]byte{}
-	for n, name := range map[string]string{"vault-cube.js": "vault-cube.mjs", "vault-logic.js": "vault-logic.mjs", "vault.json": "vault.json"} {
+	for n, name := range map[string]string{"vault-cube.js": "vault-cube.mjs", "vault.js": "vault.mjs", "toast.js": "toast.cjs", "vault-logic.js": "vault-logic.mjs", "vault.json": "vault.json"} {
 		b, err := webFS.ReadFile("web/" + n)
 		if err != nil {
 			t.Fatal(err)
@@ -40,8 +40,12 @@ func TestVaultCubeUIJS(t *testing.T) {
 	if err != nil {
 		t.Fatalf("node: %v\n%s", err, out)
 	}
+	i := strings.LastIndex(string(out), `{"fails"`) // node may print warnings first
+	if i < 0 {
+		t.Fatalf("no result line\n%s", out)
+	}
 	var r struct{ Fails []string }
-	if err := json.Unmarshal(out, &r); err != nil {
+	if err := json.Unmarshal(out[i:], &r); err != nil {
 		t.Fatalf("%v: %s", err, out)
 	}
 	for _, f := range r.Fails {

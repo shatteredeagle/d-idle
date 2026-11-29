@@ -1651,6 +1651,7 @@ export function mountVault(d) {
   // drop on a module's zone (the cube) is the zone's; an item from the cube that lands on its own vault place only leaves the cube
   function dropDrag() {
     const ids = DR.ids, size = { w: DR.w, h: DR.h }, over = DR.over, at = DR.at, origin = DR.origin, zone = DR.zone, info = Object.assign({}, DR), after = DR.onMoved, shelf = DR.shelf;
+    DR.zone = null; // the zone clears its own preview in drop
     endDrag();
     const then = (p) => (after ? p.then((ok) => (ok ? after() : ok)) : p);
     if (zone) return zone.drop(info);
