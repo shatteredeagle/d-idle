@@ -1,10 +1,11 @@
 ---
 id: TASK-1169
 title: 'userlook: dismiss user-look conditions, synthetic proof is enough'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:05:00Z'
+updated_date: '2026-11-29T00:30:00Z'
 labels:
   - docs
   - chore

@@ -8,6 +8,10 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- darklaunch: bot.admission, combat.minionRead, input.hotkeyMap, input.planner, ui.managementFast enabled <!--sg:agent/ledenable4-->
+- Merge branch 'main' into loadoutspec <!--sg:agent/loadoutspec-->
+- Merge branch 'main' into lootspec <!--sg:agent/lootspec-->
+- Merge branch 'main' into mgmtproof <!--sg:agent/mgmtproof-->
 - townplanwaive: waive the owner look for town.plan stages 3 to 5 (ADR 0028 amended, ADR 0031) <!--sg:agent/townplanwaive-->
 - userlook: sweep, ADR 0031, rewrite open dark rows <!--sg:agent/userlook-->
 - plannerclose: regenerate setup golden (agency.plan-matches-profile trigger changed) <!--sg:agent/plannerclose-->
