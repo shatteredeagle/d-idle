@@ -350,6 +350,11 @@
       "trigger": {"kind": "seen", "args": {"what": "vault_nowhere"}},
       "alt": [{"kind": "boss_kill", "args": {"boss": "Andariel"}}],
       "reveal": {"title": "Main tab filter", "text": "Set a filter on your main tab. It starts off; an item it refuses is not kept anywhere.", "teaser": "???", "overlay": "vault"}
+    },
+    {
+      "id": "uicube", "group": "ui",
+      "trigger": {"kind": "seen", "args": {"what": "cube_owned"}},
+      "reveal": {"title": "Horadric Cube", "text": "Put items from your vault into the cube and press Combine. What comes out is what the game would make. The result is a vault item like any other.", "teaser": "???", "overlay": "cube"}
     }
   ],
   "overlays": [
@@ -361,6 +366,14 @@
       },
       "how": "It unlocks the first time your vault has no room for a drop, or when you kill Andariel.",
       "show": "/watch/vault?shop=1"
+    },
+    {
+      "id": "cube", "title": "Horadric Cube",
+      "lead": {
+        "seen": "Your hero holds the Horadric Cube. The vault has a cube of its own now."
+      },
+      "how": "It unlocks when you find the Horadric Cube.",
+      "show": "/watch/vault?cube=1"
     }
   ]
 }

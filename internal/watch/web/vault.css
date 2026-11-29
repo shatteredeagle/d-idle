@@ -273,5 +273,18 @@
   .vs-slotrow[data-full="1"] { border-color: var(--d-warn); }
   .vs-slotcap { font-weight: 650; font-variant-numeric: tabular-nums; }
   .vs-slotlist { margin-block-start: var(--d-sp-1); padding-inline-start: var(--d-sp-3); font-size: var(--d-fs-1); }
+  /* the Horadric Cube panel (vault-cube.js, card cubeui): the cube's contents beside what the open tab offers */
+  .vc-panel[hidden] { display: none; }
+  .vc-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--d-sp-2) var(--d-sp-4); padding: var(--d-sp-3) var(--d-sp-4); border-block-end: var(--d-bw) solid var(--d-line); background: var(--d-surface-1, var(--d-surface-0)); }
+  .vc-panel > .vs-head, .vc-panel > .vs-helptext, .vc-panel > .vs-why { grid-column: 1 / -1; }
+  .vc-panel h2 { margin: 0; font-size: var(--d-fs-2); }
+  .vc-panel h3 { margin: 0 0 var(--d-sp-1); font-size: var(--d-fs-2); }
+  .vc-box { display: grid; gap: var(--d-sp-2); align-content: start; padding: var(--d-sp-2); border: var(--d-bw) solid var(--d-line); border-radius: var(--d-r-2); }
+  .vc-slots, .vc-picks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--d-sp-1); }
+  .vc-slots .d-btn, .vc-picks .d-btn { min-block-size: 44px; }
+  .vc-x { color: var(--d-text-2); }
+  .vc-pickrow { display: inline-flex; gap: 2px; }
+  .vc-pick { align-content: start; display: grid; gap: var(--d-sp-1); }
+  @media (max-width: 599px) { .vc-panel { grid-template-columns: minmax(0, 1fr); padding: var(--d-sp-2); } }
   @media (max-width: 599px) { .vs-card { padding: var(--d-sp-3); } .vs-grid th .d-btn { min-inline-size: 0; } .vs-grid { font-size: var(--d-fs-0); } .vs-grid th[scope="row"] { white-space: normal; overflow-wrap: anywhere; } .vs-grid .d-btn { padding-inline: 2px; min-inline-size: 44px; } .vs-sheet { padding: var(--d-sp-1); } }
 }
