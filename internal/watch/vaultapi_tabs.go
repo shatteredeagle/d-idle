@@ -282,7 +282,7 @@ func (d *VaultDesk) moveBatch(st *vault.Store, b vaultMoveBody) ([]vault.Move, e
 		case !rec.State.Live() || seen[m.ID]:
 			return nil, refuse(http.StatusConflict, "state", m.ID, "the item cannot move now ("+string(rec.State)+")")
 		case m.At.Tab == vault.ShelfTab:
-			return nil, refuse(http.StatusConflict, VaultCodeShelf, m.ID, "the Old vault shelf only gives: move the item to a tab")
+			return nil, refuse(http.StatusConflict, VaultCodeShelf, m.ID, "Items on the Old vault shelf can only be moved to a tab")
 		}
 		seen[m.ID] = true
 		t, ok := byID[m.At.Tab]

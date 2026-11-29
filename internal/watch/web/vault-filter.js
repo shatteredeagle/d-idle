@@ -128,6 +128,9 @@ export function drawFilterSheet(env, st) {
   card.replaceChildren();
   env.head(ST.filterTitle, 'lootfilter');
   const redrawAll = () => { env.card.replaceChildren(); drawFilterSheet(env, st); const again = card.querySelector && card.querySelector('[data-key="f-switch"]'); if (again && again.focus) again.focus(); };
+  // Save sits at the top of the panel (card vaultglue, the approved wireframe): the list below is long
+  const save = btn(ST.save, 'f-save'), cancel = btn(ST.close, 'f-cancel', 'ghost');
+  const row = el('div', 'vt-row vf-acts'); row.append(cancel, save); card.append(row, env.status());
   const sw = btn(st.on ? ST.filterOn : ST.filterOff, 'f-switch'); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(st.on)); sw.dataset.on = st.on ? '1' : '';
   sw.addEventListener('click', () => { st.on = !st.on; redrawAll(); });
   card.appendChild(sw);
@@ -156,8 +159,6 @@ export function drawFilterSheet(env, st) {
     card.append(q, host);
     drawBaseList(env, st, host, tree);
   }
-  const save = btn(ST.save, 'f-save'), cancel = btn(ST.close, 'f-cancel', 'ghost');
-  const row = el('div', 'vt-row'); row.append(cancel, save); card.append(row, env.status());
   cancel.addEventListener('click', env.close);
   save.addEventListener('click', async () => {
     save.disabled = true;

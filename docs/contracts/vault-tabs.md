@@ -54,11 +54,22 @@ An item with no taker SHALL be left on the ground, not walked to, and counted: o
 - **THEN** every one is unplaced on the shelf ("Old vault"), the tabs are empty, and queued or in-flight records are untouched
 
 ### Requirement: The shelf is remove-only
-Exactly one shelf SHALL exist and be shown only while it holds a record. It SHALL accept nothing by drag or by drop; only a record without a position is on it, and the player may sell, keep, reveal or drag a shelf record into a tab. The shelf is not capacity. Source: design sections 4.1 and 6; user answer to question 4 (default yes), 2026-11-28.
+Exactly one shelf SHALL exist and be shown only while it holds a record. It SHALL accept nothing by drag or by drop (a drop on it is refused with "Items on the Old vault shelf can only be moved to a tab"); only a record without a position is on it (also an item taken out of the cube when no tab has room), and the player may sell, keep, reveal or drag a shelf record into a tab. The shelf is not capacity. Source: design sections 4.1 and 6; user answer to question 4 (default yes), 2026-11-28; refusal text and the cube exception: user decision 2026-11-29 (card vaultglue).
 
 #### Scenario: The shelf empties
 - **WHEN** the last shelf record is placed into a tab or sold
 - **THEN** the shelf is no longer shown
+
+### Requirement: The cube is a place the vault knows
+An item put into the Horadric Cube SHALL free its vault cell, as in the game: while inside it has the position `cube` (a fixed 3 by 4 grid, no stacks, no overlap) and no tab cell, so the freed cell takes other items. The cube is not a tab: it is not in the tab list, the tab order, the placement chains or the shop, and a tab MUST NOT use its id. An item leaves the cube to a free place the player picks (a drag to a tab cell or a tab label) or, on Take, through the player chain; with no room anywhere it goes to the shelf and is never lost. A Combine result SHALL go to the first free cube cells and only past them through the player chain. A refusal of a cube change is typed (stale, overlap, outside, full, footprint, busy). The cube position is vault-side only like every other position (invariant P1): it never enters the bytes, the hash or a compare, so the keep marks and the twin rule hold unchanged. An older binary reads the cube position as an unknown tab and puts the item on the shelf with a finding. Source: user decision 2026-11-29 (card vaultglue).
+
+#### Scenario: A sword into the cube
+- **WHEN** the player drags a 1 by 3 sword from the main tab into the cube
+- **THEN** its three main tab cells are free at once, the cube shows it, and the Old vault does not
+
+#### Scenario: Take with everything full
+- **WHEN** the player takes an item out of the cube and no tab has room for it
+- **THEN** it goes to the shelf, nothing is lost, and the page says where it went
 
 ### Requirement: Moves are all or none against a version
 Every player move SHALL be one `move` log line carrying the store version it was planned against; a stale version or an occupied target MUST be refused and nothing is written. The player may drag to any free place of any grid tab whatever its affinity (affinity routes drops, it does not police the player). Source: design sections 4.4 and 5.4.

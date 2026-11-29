@@ -31,20 +31,25 @@ func TestSlotsPutMoveTakePersist(t *testing.T) {
 			t.Fatalf("%s: empty cube view %+v", hero, v)
 		}
 		v, err := d.Slots(Request{Op: OpPut, CVer: 0, Put: []Put{{ID: gems[0], X: ip(2), Y: ip(3)}}})
-		if err != nil || v.CVer != 1 || len(v.Slots) != 1 || v.Slots[0].X != 2 || v.Slots[0].Y != 3 || v.Slots[0].Code != "gcs" {
+		if err != nil || v.CVer == 0 || len(v.Slots) != 1 || v.Slots[0].X != 2 || v.Slots[0].Y != 3 || v.Slots[0].Code != "gcs" {
 			t.Fatalf("%s: put %+v %v", hero, v, err)
 		}
 		if _, err := d.Slots(Request{Op: OpPut, CVer: 0, Put: []Put{{ID: gems[1]}}}); !errors.Is(err, ErrStale) {
 			t.Fatalf("%s: stale cver: %v", hero, err)
 		}
-		if _, err := d.Slots(Request{Op: OpPut, CVer: 1, Put: []Put{{ID: gems[1], X: ip(2), Y: ip(3)}}}); !errors.Is(err, ErrOverlap) {
+		c1 := v.CVer
+		// the gem left its stack in the main tab: the cube freed that unit's place, the other two stay
+		if o, _ := r.st.Occupancy(vault.MainTab); len(o.Items) != 3 {
+			t.Fatalf("%s: main tab after the put %+v", hero, o.Items)
+		}
+		if _, err := d.Slots(Request{Op: OpPut, CVer: c1, Put: []Put{{ID: gems[1], X: ip(2), Y: ip(3)}}}); !errors.Is(err, ErrOverlap) {
 			t.Fatalf("%s: overlap: %v", hero, err)
 		}
-		if _, err := d.Slots(Request{Op: OpPut, CVer: 1, Put: []Put{{ID: armor[0], X: ip(2), Y: ip(0)}}}); !errors.Is(err, ErrOutside) {
+		if _, err := d.Slots(Request{Op: OpPut, CVer: c1, Put: []Put{{ID: armor[0], X: ip(2), Y: ip(0)}}}); !errors.Is(err, ErrOutside) {
 			t.Fatalf("%s: outside: %v", hero, err)
 		}
 		// a stack drag: two units, first fit, and the 2 by 3 armor at the first free 2 by 3 hole
-		v, err = d.Slots(Request{Op: OpPut, CVer: 1, Put: []Put{{ID: gems[1]}, {ID: gems[2]}, {ID: armor[0]}}})
+		v, err = d.Slots(Request{Op: OpPut, CVer: c1, Put: []Put{{ID: gems[1]}, {ID: gems[2]}, {ID: armor[0]}}})
 		if err != nil || len(v.Slots) != 4 {
 			t.Fatalf("%s: batch put %+v %v", hero, v, err)
 		}
@@ -54,6 +59,10 @@ func TestSlotsPutMoveTakePersist(t *testing.T) {
 		}
 		if at[gems[1]] != [2]int{0, 0} || at[gems[2]] != [2]int{1, 0} || at[armor[0]] != [2]int{0, 1} {
 			t.Fatalf("%s: first fit %v", hero, at)
+		}
+		// everything is in the cube: the main tab is empty and the Old vault holds nothing
+		if o, _ := r.st.Occupancy(vault.MainTab); len(o.Items) != 0 || len(r.st.Unplaced()) != 0 {
+			t.Fatalf("%s: main tab %+v, shelf %d", hero, o.Items, len(r.st.Unplaced()))
 		}
 		// move inside the cube
 		if v, err = d.Slots(Request{Op: OpPut, CVer: v.CVer, Put: []Put{{ID: gems[0], X: ip(2), Y: ip(1)}}}); err != nil {
@@ -72,9 +81,12 @@ func TestSlotsPutMoveTakePersist(t *testing.T) {
 		if v2.CVer != v.CVer || len(v2.Slots) != 3 {
 			t.Fatalf("%s: after restart %+v, want %+v", hero, v2, v)
 		}
-		// the record keeps its vault position: the vault does not know the cube
-		if x, _ := r.st.Get(gems[0]); x.At == nil || x.At.Tab != vault.MainTab {
-			t.Fatalf("%s: record moved in the vault: %+v", hero, x.At)
+		// the taken gem is back in a main tab cell; the others hold no tab cell while in the cube
+		if x, _ := r.st.Get(gems[2]); x.At == nil || x.At.Tab != vault.MainTab {
+			t.Fatalf("%s: taken record at %+v", hero, x.At)
+		}
+		if x, _ := r.st.Get(gems[0]); x.At == nil || x.At.Tab != vault.CubeTab {
+			t.Fatalf("%s: cube record at %+v", hero, x.At)
 		}
 	}
 }
@@ -112,7 +124,8 @@ func TestSlotsGateAndBusyRecords(t *testing.T) {
 	}
 }
 
-// Combine settles the cube: the consumed inputs leave, an unused input stays, the result comes in. A random row and a
+// Combine settles the cube: the consumed inputs leave, an unused input stays, the result comes into the first free cube
+// cell (it never takes a tab cell while there is room in the cube). A random row and a
 // refusal leave the cube as it was.
 func TestSlotsAfterCombine(t *testing.T) {
 	for _, hero := range []string{"sorceress", "paladin"} {
@@ -162,5 +175,63 @@ func TestSlotsDropGoneRecords(t *testing.T) {
 	}
 	if got := slotIDs(d.View()); len(got) != 1 || got[0] != ids[1] {
 		t.Fatalf("view %v", got)
+	}
+}
+
+// A take with no room anywhere goes to the Old vault shelf (never lost); with room it takes the first free place of the
+// player chain. Two heroes.
+func TestSlotsTakeWithNoRoomGoesToTheShelf(t *testing.T) {
+	for _, hero := range []string{"sorceress", "barbarian"} {
+		r := newRig(t, hero)
+		armor := r.put("tst1", 1, vault.At{Tab: vault.MainTab, X: 0, Y: 0, W: 2, H: 3})
+		d := r.desk()
+		d.Observe(true)
+		v, err := d.Slots(Request{Op: OpPut, Put: []Put{{ID: armor[0]}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		// the freed cells fill up while the armor is in the cube: a 2 by 3 armor and a column of three 1 by 1 gems
+		r.put("tst1", 1, vault.At{Tab: vault.MainTab, X: 0, Y: 0, W: 2, H: 3})
+		for y := 0; y < 3; y++ {
+			r.put("gcs", 1, vault.At{Tab: vault.MainTab, X: 2, Y: y, W: 1, H: 1})
+		}
+		if v, err = d.Slots(Request{Op: OpTake, CVer: v.CVer, Take: []string{armor[0]}}); err != nil || len(v.Slots) != 0 {
+			t.Fatalf("%s: take %+v %v", hero, v, err)
+		}
+		if x, _ := r.st.Get(armor[0]); x.At != nil || !x.State.Live() {
+			t.Fatalf("%s: no room: %+v %s", hero, x.At, x.State)
+		}
+		if len(r.st.Unplaced()) != 1 {
+			t.Fatalf("%s: shelf %d", hero, len(r.st.Unplaced()))
+		}
+	}
+}
+
+// A result the cube has no room for goes through the player chain (here the main tab, emptied by the puts).
+func TestCombineResultPastAFullCube(t *testing.T) {
+	for _, hero := range []string{"sorceress", "paladin"} {
+		r := newRig(t, hero)
+		var ids []string
+		for x, n := range []int{5, 5, 2} {
+			ids = append(ids, r.put("gcs", n, vault.At{Tab: vault.MainTab, X: x, Y: 0, W: 1, H: 1})...)
+		}
+		d := r.desk()
+		d.Observe(true)
+		puts := make([]Put, 0, len(ids))
+		for _, id := range ids {
+			puts = append(puts, Put{ID: id})
+		}
+		v, err := d.Slots(Request{Op: OpPut, Put: puts})
+		if err != nil || len(v.Slots) != Cols*Rows {
+			t.Fatalf("%s: fill %d %v", hero, len(v.Slots), err)
+		}
+		r.recipe([]string{"gcs", "gcs", "gcs"}, rec("tst1", 2))
+		o, err := d.Combine(ctx, Request{IDs: slotIDs(v)[:3], Key: "big"})
+		if err != nil || len(o.Where) != 1 || o.Where[0] != vault.MainTab {
+			t.Fatalf("%s: order %+v %v", hero, o, err)
+		}
+		if v = d.View(); len(v.Slots) != Cols*Rows-3 {
+			t.Fatalf("%s: cube after %d", hero, len(v.Slots))
+		}
 	}
 }
