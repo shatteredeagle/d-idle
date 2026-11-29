@@ -1,0 +1,4 @@
+{
+"note": "Skills the game gives every hero as the default hand skill: not a learned skill row, so they have no popup icon to bind and need no hotkey (the left click already swings). Names are Skills.txt rows. V: Attack is the id 0 default left skill (docs/d2-1.14d-memory.md); the pal2 sandbox WARN 'skill Attack not known' came from binding it.",
+"unbound": ["Attack"]
+}
