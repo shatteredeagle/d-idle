@@ -28,12 +28,9 @@ func (r *Runner) QuestLevel() int {
 	return 0
 }
 
-// questResumeOptions is the pause policy of the board (quests.resumeAfterDeaths, table in data/questboard/resume.json).
-// A table that does not parse leaves the policy off: a parked chunk then waits for the player, as before.
+// questResumeOptions is the pause policy of the board (table in data/questboard/resume.json; quests.resumeAfterDeaths
+// graduated 2026-11-29). A table that does not parse leaves the policy off: a parked chunk then waits for the player.
 func (r *Runner) questResumeOptions() questboard.ResumeOptions {
-	if r.e.Tune.Quests.ResumeAfterDeaths == 0 {
-		return questboard.ResumeOptions{}
-	}
 	p, err := questboard.LoadResume()
 	if err != nil {
 		r.boardNote("resume", "quest board: pause policy off: "+err.Error())
@@ -42,12 +39,9 @@ func (r *Runner) questResumeOptions() questboard.ResumeOptions {
 	return questboard.ResumeOptions{Enabled: true, Policy: p}
 }
 
-// questRefusalParkAfter is the number of identical coded refusals that park a chunk (quests.refusalPark, table in
-// data/questboard/refusal.json). A table that does not parse leaves the rule off.
+// questRefusalParkAfter is the number of identical coded refusals that park a chunk (table in
+// data/questboard/refusal.json; quests.refusalPark graduated 2026-11-29). A table that does not parse leaves the rule off.
 func (r *Runner) questRefusalParkAfter() int {
-	if r.e.Tune.Quests.RefusalPark == 0 {
-		return 0
-	}
 	p, err := questboard.LoadRefusal()
 	if err != nil {
 		r.boardNote("refusal", "quest board: refusal park off: "+err.Error())

@@ -12,7 +12,7 @@ import "fmt"
 // whenever a term is missing (no damage terms for an adjacent monster, no exposure, no life), so it never allows a
 // cast the old rule blocked unless every adjacent attacker has a damage term and the sum is shown safe.
 type CastGuard struct {
-	Mode        int     // bot.portalGuard
+	Mode        int     // 1 = expected damage (combat always sets it since bot.portalGuard graduated); 0 = the count rule
 	ExposureSec float64 // cast time plus the walk into the portal (bot.portalCastMs + bot.portalWalkMs), U until drill R3
 	LifeFrac    float64 // block when expected damage reaches this fraction of current life (bot.portalLifePct / 100)
 	Incoming    float64 // summed damage per second of the adjacent attackers; only read when DmgKnown

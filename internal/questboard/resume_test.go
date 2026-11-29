@@ -43,6 +43,7 @@ func diedRig(t *testing.T, class string, on bool) (*rig, *clock) {
 
 func fit() ResumeInput { return ResumeInput{Calm: true, LifePct: 100} }
 
+// The policy is off only when its table did not load (quests.resumeAfterDeaths graduated): the park then waits for the player.
 func TestResumeKnobOffNeverLifts(t *testing.T) {
 	for _, class := range smClasses {
 		t.Run(class, func(t *testing.T) {
@@ -54,7 +55,7 @@ func TestResumeKnobOffNeverLifts(t *testing.T) {
 			if d := r.next(); d.Kind != DecBlocked {
 				t.Fatalf("park gone: %+v", d)
 			}
-			if n := r.x.ResumeNote(r.x.runOf(t, den, clr)); !strings.Contains(n, "Only you can clear it") || !strings.Contains(n, "off") {
+			if n := r.x.ResumeNote(r.x.runOf(t, den, clr)); !strings.Contains(n, "Only you can clear it") || !strings.Contains(n, "did not load") {
 				t.Fatalf("note does not say the park waits for the player: %q", n)
 			}
 		})
