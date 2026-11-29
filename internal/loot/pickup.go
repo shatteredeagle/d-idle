@@ -64,13 +64,14 @@ type PickReport struct {
 }
 
 type cand struct {
-	u     d2.Unit
-	v     Verdict
-	dist  float64
-	name  string
-	gold0 int  // player gold when the candidate list was built
-	held0 int  // items of the same class in the pack and belt when the list was built
-	vault bool // record in the vault instead of picking up (vault.go)
+	u      d2.Unit
+	v      Verdict
+	dist   float64
+	name   string
+	gold0  int  // player gold when the candidate list was built
+	held0  int  // items of the same class in the pack and belt when the list was built
+	vault  bool // record in the vault instead of picking up (vault.go)
+	record bool // vault tabs: record it in the vault, then pick it up as usual (vaulttabs.go)
 }
 
 var errGone = errors.New("loot: item left the ground without arriving in the pack")
@@ -202,6 +203,16 @@ func (l *Looter) pickUp(ctx context.Context, o PickOpts) (PickReport, error) {
 				return rep, nil
 			}
 			continue
+		}
+		if c.record { // vault tabs: the player's copy is recorded before the bot's pickup click
+			if ts := l.tabStore(); ts != nil {
+				if _, rerr := l.vaultTabOne(ctx, c, o, ts, true); ctx.Err() != nil {
+					return rep, ctx.Err()
+				} else if errors.Is(rerr, errAborted) {
+					rep.Aborted = true
+					return rep, nil
+				}
+			}
 		}
 		goldBefore := s.Player.Gold
 		err = l.pickOne(ctx, c, o)
@@ -542,13 +553,13 @@ func (l *Looter) candidates(s *d2.Snapshot, o PickOpts, failed map[uint32]int) (
 				continue
 			}
 			shadow("pickup")
-			out = append(out, cand{u, v, d, name, s.Player.Gold, l.heldOf(s.Inventory, u.Class), false})
+			out = append(out, cand{u, v, d, name, s.Player.Gold, l.heldOf(s.Inventory, u.Class), false, false})
 			continue
 		}
 		shadow("pickup") // every filter above said yes; pack room below is not a loot decision
 		// Potions the belt will take (a same-kind column with room or an empty column, B2) do not need pack space.
 		if k := belt.PotionKind(b); k != belt.None && belt.WillBelt(l.e.Data, s.Inventory, k) {
-			out = append(out, cand{u, v, d, name, s.Player.Gold, l.heldOf(s.Inventory, u.Class), false})
+			out = append(out, cand{u, v, d, name, s.Player.Gold, l.heldOf(s.Inventory, u.Class), false, false})
 			continue
 		}
 		w, h := 1, 1
@@ -574,7 +585,10 @@ func (l *Looter) candidates(s *d2.Snapshot, o PickOpts, failed map[uint32]int) (
 				continue
 			}
 		}
-		out = append(out, cand{u, v, d, name, s.Player.Gold, l.heldOf(s.Inventory, u.Class), false})
+		out = append(out, cand{u, v, d, name, s.Player.Gold, l.heldOf(s.Inventory, u.Class), false, false})
+	}
+	if vlt {
+		out, skipped = l.tabCandidates(s, o, out, skipped, cx, cy)
 	}
 	sort.SliceStable(out, func(i, j int) bool {
 		if out[i].v.Prio != out[j].v.Prio {
