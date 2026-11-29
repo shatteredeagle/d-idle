@@ -19,6 +19,7 @@ owns:
   - "docs/research/d2d-item-generator-gaps-2026-11-28.md"
 exclusive: []
 contracts: []
+result: "docs/research/d2d-item-generator-gaps-2026-11-28.md: fork rare roll (all rares, not only cube), crafted, forced affixes, base upgrades, socket recipes and cube creation flags differ from game.exe; emulator oracle (bit-exact, else chi-square N=20000 per cell) and 9 fix cards (G0a, G5, G1, G4 can start now). Docs only, not verified live."
 ---
 
 ## Description
@@ -33,8 +34,8 @@ User decision 2026-11-28: vanilla statistical correctness is the baseline; fork 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Gap list per random recipe class, source-referenced and tagged V/S/U
-- [ ] #2 Verification method with sample size, test statistic and lab-time estimate
-- [ ] #3 Fix plan as cards with sizes, order and what can start now
-- [ ] #4 Checks clean: contracts, backlog, leakcheck, ownscheck
+- [x] #1 Gap list per random recipe class, source-referenced and tagged V/S/U
+- [x] #2 Verification method with sample size, test statistic and lab-time estimate
+- [x] #3 Fix plan as cards with sizes, order and what can start now
+- [x] #4 Checks clean: contracts, backlog, leakcheck, ownscheck
 <!-- AC:END -->
