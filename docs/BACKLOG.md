@@ -1762,6 +1762,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - demo-sorc-scen: one scenario row per skill of the shipped Sorceress example (P3) (TASK-1231, merged 2026-11-29, acceptance 3 of 4): Not verified live as GREEN: 3 lab runs of loadout.sorceress-example-early (fresh EARNED Sorceress, profile sorceress/cold, writes after start 0 by each run ledger) show Charged Bolt, Ice Bolt, Ice Blast, Frost Nova and Frozen Armor lines in 3 of 3, but the ... <!--sg:agent/sorcproof-->
 - agent/imgroll3-cont2: Merge branch 'main' into imgroll3-cont2 (merged 2026-11-29) <!--sg:agent/imgroll3-cont2-->
 - fromsave: pre.from_save stages a hero save set from a lab corpus (TASK-1235, merged 2026-11-29, acceptance 3 of 3): Offline: corpus set staged as a verified copy, provenance and sha in result and ledger, created is CHEATED; unit tests only, NOT verified live (d2d load of a staged save is U). <!--sg:agent/fromsave-->
+- tabsscen: vault tabs scenarios on real fields, section 13 set, click flows (TASK-1234, merged 2026-11-29, acceptance 5 of 5) <!--sg:agent/tabsscen-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

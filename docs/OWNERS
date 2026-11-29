@@ -176,6 +176,8 @@ cmd/d2scenario/ledger_test.go  credit-runner  pgpage
 cmd/d2scenario/main.go  credit-runner  pgpage
 cmd/d2scenario/main_test.go  credit-runner  pgearned
 cmd/d2scenario/run.go  live-agent  pgtaps
+cmd/d2scenario/tablisten_test.go  credit-runner  tabsscen
+cmd/d2scenario/tap.go  credit-runner  tabsscen
 cmd/d2scenario/tap.go  live-agent  pgtaps
 cmd/d2scenario/tap_test.go  live-agent  pgtaps
 cmd/d2scenario/validate.go  credit-runner  pgearned
@@ -554,6 +556,7 @@ internal/questspec/  credit-runner  ownerdec
 internal/resource  live-agent  town5
 internal/scenario  credit-runner  pgfix
 internal/scenario/  credit-runner  drillskills
+internal/scenario/  credit-runner  tabsscen
 internal/scenario/earned.go  credit-runner  pgearned
 internal/scenario/earned_test.go  credit-runner  pgearned
 internal/scenario/ledger.go  credit-runner  pgearned
@@ -695,6 +698,7 @@ tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/  credit-runner  gridfix
 tools/provingground/golden/  credit-runner  navdodge
 tools/provingground/golden/  credit-runner  ownerdec
+tools/provingground/golden/  credit-runner  tabsscen
 tools/provingground/golden/  live-agent  demo-paladin-scen
 tools/provingground/golden/  live-agent  demo-sorc-scen
 tools/provingground/golden/setup-banked.tsv  credit-runner  demo-paladin-promote
@@ -729,16 +733,20 @@ tools/provingground/scenarios/necro.json  credit-runner  drilldrivers
 tools/provingground/scenarios/necro.json  credit-runner  drillskills
 tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2night
 tools/provingground/scenarios/tiers.json  credit-runner  tabs-pg
+tools/provingground/scenarios/tiers.json  credit-runner  tabsscen
 tools/provingground/scenarios/tiers.json  live-agent  demo-sorc-scen
 tools/provingground/scenarios/tiers.json  live-agent  epic-class-necromancer
 tools/provingground/scenarios/townplan.json  credit-runner  townnight
 tools/provingground/scenarios/townplan.json  live-agent  town5
 tools/provingground/scenarios/vaulttabs.json  credit-runner  tabs-pg
+tools/provingground/scenarios/vaulttabs.json  credit-runner  tabsscen
 tools/provingground/status_doc.sh  credit-runner  pgpage
 tools/tester-pack.sh  credit-runner  testerpack
 tools/uilint/  credit-runner  uis1
 tools/uilint/lint.go  credit-runner  uis6
+tools/uishots.sh  credit-runner  tabsscen
 tools/uishots.sh  credit-runner  uis6
+tools/uishots/  credit-runner  tabsscen
 tools/uishots/  credit-runner  uis6
 tools/uishots/fixtures_loadout.go  credit-runner  loadouteditor
 tools/uishots/genlayouts.js  credit-runner  uis1
