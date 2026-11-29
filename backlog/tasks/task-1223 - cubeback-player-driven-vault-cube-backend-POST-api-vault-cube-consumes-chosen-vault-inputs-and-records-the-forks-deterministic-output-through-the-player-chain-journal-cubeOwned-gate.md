@@ -23,6 +23,7 @@ owns:
   - "internal/watch/vaultcubeapi_test.go"
 exclusive: []
 contracts: []
+result: "Built, offline only (not verified live): vaultcube.Desk.Combine holds the chosen vault records (store Reserve), asks the fork's read-only cube make (d2dctl.CubeMaker), and on a deterministic row archives the consumed inputs (Discard, reason cubed: order vc-<key>) and records each output as a new vault record through the player chain (vaulttabs.AddPlayer: claimers, main, plain, any grid tab, then the shelf), Found.Zone cube, prov empty (vanilla); a random row answers CubeCannotYet, no row Nothing happens, both consume nothing. Gated by loot.vaultTabs, the sticky cubeOwned flag (Desk.Observe fed by loot.HasCube, the test town.sellLowGems uses; kept in cube.json), measured runs. Journal cube.json fsynced per step, idempotent key; tests kill the order after every step (go test ./internal/vaultcube, ./internal/watch -run TestVaultCube, ./internal/loot -run TestHasCube). Build-specific: none. Not wired yet: cmd/d2bot must build the Desk, feed Observe(loot.HasCube) from Deps.OnSnapshot, call Resume at the vault step and mount VaultCubeRoute in funwire.go."
 knob:
   - "loot.vaultTabs"
 ---
@@ -37,8 +38,8 @@ Card 16 of docs/design/vault-tabs-2026-11-28.md (section 12.1) and v1 section 8.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Combine of three equal gems from a stack and of a rune upgrade consumes the inputs (archived) and records one output through the player chain
-- [ ] #2 A random-roll recipe answers CubeCannotYet and a missing cube answers nocube; nothing is consumed
-- [ ] #3 Crash after every step: inputs consumed once, output recorded once, idempotent key
-- [ ] #4 POST/GET /api/vault/cube handler with typed refusals
+- [x] #1 Combine of three equal gems from a stack and of a rune upgrade consumes the inputs (archived) and records one output through the player chain
+- [x] #2 A random-roll recipe answers CubeCannotYet and a missing cube answers nocube; nothing is consumed
+- [x] #3 Crash after every step: inputs consumed once, output recorded once, idempotent key
+- [x] #4 POST/GET /api/vault/cube handler with typed refusals
 <!-- AC:END -->
