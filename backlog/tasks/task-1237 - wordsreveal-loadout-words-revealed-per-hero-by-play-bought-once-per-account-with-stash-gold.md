@@ -27,7 +27,7 @@ owns:
   - "cmd/d2bot/loadoutwordswire.go"
   - "cmd/d2bot/loadoutwordswire_test.go"
   - "cmd/d2bot/loadoutwire.go"
-  - "cmd/d2bot/funwire.go"
+  - "cmd/d2bot/ladder.go"
   - "docs/loadout-words.md"
 exclusive: []
 contracts: []

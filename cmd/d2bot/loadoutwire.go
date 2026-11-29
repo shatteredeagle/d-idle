@@ -420,6 +420,9 @@ func (w *loadoutWire) Put(rev string, body []byte) (watch.LoadoutView, error) {
 	if err := loadout.Validate(f, pr.Class, w.caps, lib); err != nil {
 		return watch.LoadoutView{}, plainProblems(err, f)
 	}
+	if err := loadout.CheckLocked(f, wordUsable); err != nil { // card wordsreveal: only the words this hero may use
+		return watch.LoadoutView{}, err
+	}
 	if err := st.Save(f); err != nil {
 		return watch.LoadoutView{}, fmt.Errorf("loadout: save: %w", err)
 	}
