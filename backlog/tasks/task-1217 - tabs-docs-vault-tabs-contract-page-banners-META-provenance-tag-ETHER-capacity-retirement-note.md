@@ -1,10 +1,13 @@
 ---
 id: TASK-1217
-title: 'tabs-docs: vault tabs contract page, banners, META provenance tag, ETHER capacity retirement note'
-status: Proposed
+title: >-
+  tabs-docs: vault tabs contract page, banners, META provenance tag, ETHER
+  capacity retirement note
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T06:52:00Z'
+updated_date: '2026-11-29T08:39:00Z'
 labels:
   - docs
   - chore
