@@ -50,6 +50,6 @@
   [data-panel="video"] .reveal-items { margin: 0 0 var(--d-sp-2); padding-inline-start: 1.1rem; }
   [data-panel="video"] .reveal-items li + li { margin-block-start: var(--d-sp-1); }
   [data-panel="video"] .reveal-how { margin: 0 0 var(--d-sp-2); color: var(--d-text-2); font-size: var(--d-fs-0); }
-  [data-panel="video"] .reveal-btns { display: flex; flex-wrap: wrap; gap: var(--d-sp-1); justify-content: flex-end; }
-  [data-panel="video"] .reveal-btns > .d-btn { min-block-size: 44px; }
+  /* the buttons stick to the card's bottom edge, so a small picture that scrolls the text never hides them */
+  [data-panel="video"] .reveal-btns { position: sticky; inset-block-end: 0; display: flex; flex-wrap: wrap; gap: var(--d-sp-1); justify-content: flex-end; padding-block: var(--d-sp-1) 0; background: var(--d-surface-1); }  [data-panel="video"] .reveal-btns > .d-btn { min-block-size: 44px; }
 }
