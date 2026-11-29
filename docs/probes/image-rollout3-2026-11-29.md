@@ -95,6 +95,11 @@ What the image needs: the same d2d source built with the linux build container (
 
 ### Per container (round 2)
 
+Same method as above (`check.sh`, `prep.sh` safety copy to `~/d2play-rescue4-<name>-<ts>/`, recreate under `flock ~/.cache/d2-mergeq/autodeploy.lock`, checks at about 2, 10, 20 and 30 minutes). The autodeploy timer ran back to back this night (a run of about 45 minutes, then about 10 minutes idle), so each recreate waited for the lock, and the follower deploys of those runs landed inside some watches (a new release, same image; `rel` changes in the rows below). From necro on, `roll4.sh` takes the safety copy inside the lock, right before the recreate.
+
+| Container | Recreated (UTC) | Rescue copy | Result |
+|---|---|---|---|
+| d2play-20261128-sorc | 07:25:04 (`~/play-20261128-sorc/up.sh d2dbot:devp30v`, after 34 min waiting for the lock) | `~/d2play-rescue4-sorc-20261129T065042Z` (taken at 06:50, before the wait; save check valid) | CLEAN at 30 min (V `check.sh` at 07:26, 07:34, 07:44, 07:55): shim `07553152`, d2d `eaba5280`, restarts 0, `boot.pid` `6 22847541`, 0 SAVE FAILED, 0 docker ERROR, save check valid, savebackups 07:26, 07:32, 07:39, 07:50, status answering; release `0.0.261129065824`, then `0.0.261129075023` from the autodeploy follower deploy at about 07:50. clvl 12, xp 90715 -> 91221: slow, because the hero is broke (gold 20 in the 06:50 rescue copy, 22 now, stash 0) and farms gold in the Blood Moor (`needs_gold_farm`, zombies at 1 xp). One `bot.log` ERROR, `failsafe: paused` (quest board step, no eligible leveling area for level 12) at 07:40: the same failsafe the devp30t bot hit at 06:37 (clvl 11) before any recreate, so it is the bot's economy state, not the image; it resumed and kept fighting |
 ROLL2_ROWS
 
 ## Rollback (per container)
