@@ -1789,6 +1789,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - skp-paladin-default: proof paladin default: Blessed Hammer, Holy Shield, ... (TASK-1291, merged 2026-11-29, acceptance 0 of 3) <!--sg:agent/skillmatrix-->
 - breakerdrop: drop automatic skill skipping; keep cast expectation recording as diagnostics (TASK-1289, merged 2026-11-29, acceptance 5 of 5): mode-2 demotion, back-off, own/Auto always-mode-2 rule, DemotedSkills and the editor demotion note deleted; recorder always on, line 'cast expect failed' with reason no_mana|cooldown|los|cut|no_effect and defect=, 30 s rate limit ... <!--sg:agent/breakerdrop-->
 - agent/skp-paladin: Merge branch 'main' into skp-paladin (merged 2026-11-29) <!--sg:agent/skp-paladin-->
+- diffreadygrad: graduate bot.diffReadyV2 (per-class readiness, opt-in hop) (TASK-1288, merged 2026-11-29, acceptance 3 of 3): bot.diffReadyV2 graduated: predicate replaces the clvl-only check, hop is opt-in only (operator verb go-difficulty and the Return screen button already exist); knob retired, auto-advance documented as a future account meta unlock. ... <!--sg:agent/diffreadygrad-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

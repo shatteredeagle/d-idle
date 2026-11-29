@@ -79,6 +79,7 @@
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
 | gradwave-bot | proposed | - | `internal/env/tuning_bot.go`<br>`internal/env/retired_bot_portalGuard.go`<br>`internal/combat/castguard.go`<br>`internal/combat/castguard_test.go`<br>`internal/combat/decide_prop_test.go`<br>`internal/combat/safety.go`<br>`internal/resource/castguard.go`<br>`tools/knobdump/main.go`<br>`tools/provingground/`<br>`data/darklaunch/bot.portalGuard.json`<br>`backlog/tasks/task-1258 - dark-bot.portalGuard-ledger-mirror.md` | - |
 | gradwave-quests | proposed | - | `internal/env/tuning_quests.go`<br>`internal/env/tuning_quests_legacy_test.go`<br>`internal/env/retired_quests_boardSM.go`<br>`internal/env/retired_quests_refusalPark.go`<br>`internal/env/retired_quests_resumeAfterDeaths.go`<br>`internal/bot/loop.go`<br>`internal/bot/questauto.go`<br>`internal/bot/questboard.go`<br>`internal/bot/task.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fix2_test.go`<br>`internal/bot/kitplan_test.go`<br>`internal/bot/failsafe_test.go`<br>`internal/task/world.go`<br>`internal/task/gate.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/resume_test.go`<br>`internal/questboard/desk_reason.go`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/questboard.md`<br>`data/darklaunch/quests.boardSM.json`<br>`data/darklaunch/quests.refusalPark.json`<br>`data/darklaunch/quests.resumeAfterDeaths.json`<br>`backlog/tasks/task-1269 - dark-quests.boardSM-ledger-mirror.md`<br>`backlog/tasks/task-1270 - dark-quests.refusalPark-ledger-mirror.md`<br>`backlog/tasks/task-1271 - dark-quests.resumeAfterDeaths-ledger-mirror.md` | - |
+| diffreadygrad | proposed | - | `internal/bot/`<br>`internal/env/`<br>`internal/watch/`<br>`cmd/d2bot/`<br>`docs/diffready.md`<br>`docs/knobs.md`<br>`data/darklaunch/`<br>`data/heroes/`<br>`data/scenarios/`<br>`docs/probes/`<br>`backlog/tasks/task-1256 - dark-bot.diffReadyV2-ledger-mirror.md` | - |
 | breakerdrop | proposed | - | `internal/combat/`<br>`internal/loadout/`<br>`cmd/d2bot/`<br>`internal/watch/`<br>`tools/uishots/`<br>`internal/env/`<br>`data/darklaunch/`<br>`docs/knobs.md`<br>`docs/loadout.md`<br>`docs/design/combat-loadout-2026-11-28.md`<br>`docs/adr/0026-combat-engine-capability-table-and-grammar.md`<br>`cmd/d2scenario/`<br>`backlog/tasks/task-1259 - dark-combat.deliveryExpect-ledger-mirror.md` | - |
 | blockedtier | proposed | - | `data/capabilities/`<br>`internal/delivery/`<br>`internal/loadout/`<br>`internal/combat/`<br>`internal/watch/`<br>`cmd/d2bot/`<br>`tools/capgen/`<br>`internal/agency/`<br>`docs/loadout.md` | - |
 | skp-paladin-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
@@ -224,6 +225,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 5dc357361 11-29 14:49 `Merge agent/diffreadygrad: Merge branch 'main' into diffreadygrad` (diffreadygrad)
+- 85e566e6e 11-29 14:47 `Merge branch 'main' into diffreadygrad` (-)
 - 6544802d0 11-29 14:47 `Merge agent/skp-paladin: Merge branch 'main' into skp-paladin` (skp-paladin)
 - 16d9f775f 11-29 14:45 `Merge branch 'main' into skp-paladin` (-)
 - e38a9ef2a 11-29 14:38 `Merge agent/breakerdrop: Merge branch 'main' into breakerdrop` (breakerdrop)
@@ -232,6 +235,4 @@
 - d68bdc669 11-29 14:29 `Merge agent/autoallocgrad: Merge branch 'main' into autoallocgrad` (autoallocgrad)
 - 528843a1b 11-29 14:26 `Merge branch 'main' into skillmatrix` (-)
 - cc611b48c 11-29 14:26 `Merge branch 'main' into autoallocgrad` (-)
-- f72b2e5aa 11-29 14:16 `Merge agent/gradwave-quests: Merge branch 'main' into gradwave-quests` (gradwave-quests)
-- 1681de217 11-29 14:13 `Merge branch 'main' into gradwave-quests` (-)
 <!-- statusgen:end -->
