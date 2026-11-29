@@ -42,7 +42,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-12 Sandboxes and autodeploy | 25 | 21 | 0 | 0 | 2 | 0 | 2 | 84% | 2026-11-29 | 3 | TASK-998 flipwave2, TASK-1164 adfix |
 | m-13 Dark ledger | 25 | 8 | 0 | 0 | 0 | 12 | 0 | 32% | 2026-11-29 | 17 | - |
 | m-17 Combat (legacy) | 84 | 56 | 1 | 0 | 10 | 0 | 16 | 67% | 2026-11-29 | 44 | TASK-1249 fightrowdiag, TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions |
-| m-26 Skill proof | 25 | 0 | 0 | 0 | 0 | 0 | 25 | 0% | 2026-11-29 | 72 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1293 skb-paladin-dead |
+| m-26 Skill proof | 25 | 0 | 0 | 0 | 1 | 0 | 24 | 0% | 2026-11-29 | 72 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1293 skb-paladin-dead |
 | m-14 Proving Ground and lab | 109 | 91 | 0 | 0 | 5 | 0 | 11 | 83% | 2026-11-28 | 22 | TASK-738 pgtaps, TASK-744 pgpage, TASK-337 campaign1 |
 | m-15 Town and economy | 56 | 38 | 0 | 0 | 9 | 0 | 5 | 68% | 2026-11-28 | 17 | TASK-972 townflip, TASK-757 town5, TASK-763 town10 |
 | m-16 Quests and navigation | 107 | 88 | 0 | 0 | 9 | 0 | 9 | 82% | 2026-11-28 | 17 | TASK-983 bsmdef, TASK-680 cainfix3, TASK-1102 navbarracks |

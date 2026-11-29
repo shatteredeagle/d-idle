@@ -126,8 +126,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
-backlog/milestones/  credit-runner  skillmatrix
-backlog/tasks/  credit-runner  skillmatrix
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
 backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md  live-agent  demo-sorc-scen
 backlog/tasks/task-1258 - dark-bot.portalGuard-ledger-mirror.md  credit-runner  gradwave-bot
@@ -234,7 +232,6 @@ docs/onboarding-tour.md  credit-runner  onboardtour
 docs/probes/  credit-runner  skb-paladin-dead
 docs/probes/  credit-runner  skb-sorc-lightning
 docs/probes/  credit-runner  skb-unsupported
-docs/probes/  credit-runner  skillmatrix
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
 docs/probes/  live-agent  skp-amazon-multishot
@@ -287,7 +284,6 @@ docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/merc-gear.md  credit-runner  uib9
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
-docs/skill-proof-matrix.md  credit-runner  skillmatrix
 docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
@@ -554,7 +550,6 @@ tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2night
 tools/provingground/scenarios/tiers.json  live-agent  demo-sorc-scen
 tools/provingground/scenarios/tiers.json  live-agent  epic-class-necromancer
 tools/provingground/scenarios/townplan.json  credit-runner  townnight
-tools/skillmatrix/  credit-runner  skillmatrix
 tools/tester-pack.sh  credit-runner  testerpack
 tools/uilint/  credit-runner  uis1
 tools/uilint/lint.go  credit-runner  uis6

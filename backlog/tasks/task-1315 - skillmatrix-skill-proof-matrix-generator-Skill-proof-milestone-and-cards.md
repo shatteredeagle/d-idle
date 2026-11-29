@@ -1,10 +1,11 @@
 ---
 id: TASK-1315
 title: 'skillmatrix: skill proof matrix, generator, Skill proof milestone and cards'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:49:00Z'
+updated_date: '2026-11-29T19:45:00Z'
 labels:
   - docs
   - chore
