@@ -682,9 +682,10 @@ func (k *Keeper) equipOne(ctx context.Context, st *vault.Store, id string) strin
 	return fmt.Sprintf("equip: %s worn in %s, %s went to the %s", o.Name, slot, strings.Join(names, ", "), where)
 }
 
-// unitFor finds the unit the Keep created for rec in the backpack: the newest pack item with the recorded bytes.
+// unitFor finds the unit the Keep created for rec in the backpack: the newest pack item with the recorded bytes that is
+// the player's (a bot twin is never worn in its place).
 func (k *Keeper) unitFor(ctx context.Context, rec vault.Rec) int {
-	have, err := k.API.ItemFull(ctx, -1)
+	have, err := k.heroItems(ctx)
 	if err != nil {
 		return 0
 	}
