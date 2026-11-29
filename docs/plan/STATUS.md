@@ -251,6 +251,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 925b8d420 11-29 08:58 `Merge agent/ledenable6: darklaunch: loot.vaultTabs enabled (pal19 2h window closed clean)` (ledenable6)
 - c56f2d264 11-29 08:50 `Merge agent/wordsui: Merge branch 'main' into wordsui` (wordsui)
 - 66cdffeea 11-29 08:49 `Merge branch 'main' into wordsui` (-)
 - 77af54b0b 11-29 08:43 `Merge agent/wordsreveal: wordsreveal: the wire test clears the vault another test may have wired` (wordsreveal)
@@ -260,5 +261,4 @@
 - 7cff0a13d 11-29 07:49 `Merge agent/fromsave: fromsave: pre.from_save stages a hero save set from a lab corpus (TASK-1235)` (fromsave)
 - a23336c49 11-29 07:32 `Merge agent/imgroll3-cont2: Merge branch 'main' into imgroll3-cont2` (imgroll3-cont2)
 - 1cdcf031f 11-29 07:30 `Merge branch 'main' into imgroll3-cont2` (-)
-- 78e5bf9df 11-29 07:12 `Merge agent/sorcproof: Merge remote-tracking branch 'origin/main' into agent/sorcproof` (sorcproof)
 <!-- statusgen:end -->
