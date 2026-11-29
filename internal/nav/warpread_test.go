@@ -20,10 +20,9 @@ func cellar5Area() *d2map.Trigger {
 	return t
 }
 
-func warpNav(t *testing.T, start input.Point, area *d2map.Trigger, knob bool) (*sim, *Navigator) {
+func warpNav(t *testing.T, start input.Point, area *d2map.Trigger) (*sim, *Navigator) {
 	t.Helper()
 	s, n := cellar5Nav(t, start)
-	tuningOf(n).Nav.WarpRead = knob
 	lm := n.w.Current()
 	for i := range lm.Exits {
 		lm.Exits[i].Trigger = area
@@ -34,7 +33,7 @@ func warpNav(t *testing.T, start input.Point, area *d2map.Trigger, knob bool) (*
 // Fails without the read area (the guessed bound refuses the waypoint 13.5 from the stairs, no goal set).
 func TestReadAreaAllowsTheClickTheGuessedBoundRefused(t *testing.T) {
 	for _, c := range cellar5Starts {
-		s, n := warpNav(t, c.start, cellar5Area(), true)
+		s, n := warpNav(t, c.start, cellar5Area())
 		if err := n.in.ClickWorld(cellar5Edge); err != nil {
 			t.Fatalf("%s: refused a click %.1f from the stairs and off the read area: %v", c.class, dist(cellar5Edge, mp(cellar5Stairs.Pos)), err)
 		}
@@ -46,7 +45,7 @@ func TestReadAreaAllowsTheClickTheGuessedBoundRefused(t *testing.T) {
 
 func TestReadAreaRefusesAClickOnIt(t *testing.T) {
 	for _, c := range cellar5Starts {
-		s, n := warpNav(t, c.start, cellar5Area(), true)
+		s, n := warpNav(t, c.start, cellar5Area())
 		for _, to := range []input.Point{{X: 130, Y: 60}, {X: 126, Y: 58}} { // on it; inside the margin
 			if n.MouthClickOK(c.start, to) {
 				t.Errorf("%s: MouthClickOK allows %v on the read area", c.class, to)
@@ -71,18 +70,12 @@ func TestReadAreaClipsAClickBeyondIt(t *testing.T) {
 	}
 }
 
-// With the knob off, or an exit without a read area, the guessed bound decides as before.
+// An exit without a read area keeps the guessed bound.
 func TestNoReadAreaKeepsTheGuessedBound(t *testing.T) {
 	for _, c := range cellar5Starts {
-		for _, tc := range []struct {
-			name string
-			area *d2map.Trigger
-			knob bool
-		}{{"knob off", cellar5Area(), false}, {"no area", nil, true}} {
-			s, n := warpNav(t, c.start, tc.area, tc.knob)
-			if err := n.in.ClickWorld(cellar5Edge); err == nil && len(s.clicks) > 0 && s.clicks[len(s.clicks)-1] == cellar5Edge {
-				t.Errorf("%s (%s): sent inside the guessed bound without a goal", c.class, tc.name)
-			}
+		s, n := warpNav(t, c.start, nil)
+		if err := n.in.ClickWorld(cellar5Edge); err == nil && len(s.clicks) > 0 && s.clicks[len(s.clicks)-1] == cellar5Edge {
+			t.Errorf("%s: sent inside the guessed bound without a goal", c.class)
 		}
 	}
 }

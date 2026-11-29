@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"strings"
 
 	"d2lod-bot/internal/agency"
 	"d2lod-bot/internal/combat"
@@ -13,7 +14,7 @@ import (
 	"d2lod-bot/internal/hotkeymap"
 )
 
-// The generated hotkey map (knob input.hotkeyMap, default 0; docs/design/fable-review-2026-11-19/07-input-layer.md I7):
+// The generated hotkey map (was knob input.hotkeyMap, retired 2026-11-28; docs/design/fable-review-2026-11-19/07-input-layer.md I7):
 // once a game has started the hero's hotkey table is filled from the planner's slots and read back from the game state.
 // No save file is read or written here; the only route is the game's own skill popup (hover, F key), which Fighter.BindSkill
 // already drives and verifies. U: not run on a live game; the unit tests use a fake Binder.
@@ -50,12 +51,9 @@ func (b popupBinder) Read(ctx context.Context) ([hotkeymap.Slots]int, error) {
 	return hotkeymap.ParseState(r.Text())
 }
 
-// applyHotkeyMap is the knob-gated step: knob off (the default) does nothing and asks nothing. The plan comes from plan
+// applyHotkeyMap is the prepare-time step (always on since the synthetic proof, 2026-11-28). The plan comes from plan
 // (the agency planner on the current snapshot); a failure is logged, never fatal (the hotkeys are a convenience).
-func applyHotkeyMap(ctx context.Context, e *env.Env, plan func() (agency.Plan, error), resolve func(string) (int, bool), tp string, b hotkeymap.Binder, log *slog.Logger) bool {
-	if e == nil || e.Tune == nil || e.Tune.Input.HotkeyMap != 1 {
-		return false
-	}
+func applyHotkeyMap(ctx context.Context, plan func() (agency.Plan, error), resolve func(string) (int, bool), tp string, b hotkeymap.Binder, log *slog.Logger) bool {
 	pl, err := plan()
 	if err != nil {
 		log.Warn("hotkey map: no plan", "err", err)
@@ -65,7 +63,7 @@ func applyHotkeyMap(ctx context.Context, e *env.Env, plan func() (agency.Plan, e
 		log.Info("hotkey map: no town portal skill row, left out", "skill", tp)
 		tp = ""
 	}
-	m, err := hotkeymap.Generate(pl, hotkeymap.Options{Resolve: resolve, TownPortal: tp})
+	m, err := hotkeymap.Generate(pl, hotkeymap.Options{Resolve: resolve, TownPortal: tp, NoKey: combat.NeedsNoHotkey})
 	if err != nil {
 		log.Warn("hotkey map: not generated", "err", err)
 		return false
@@ -75,7 +73,7 @@ func applyHotkeyMap(ctx context.Context, e *env.Env, plan func() (agency.Plan, e
 		log.Warn("hotkey map: not applied", "err", err, "slots", len(m.Slots))
 		return false
 	}
-	log.Info("hotkey map applied", "slots", len(m.Slots), "written", res.Written, "already", res.Already, "beyond", res.Beyond)
+	log.Info("hotkey map applied", "slots", len(m.Slots), "no_key", strings.Join(m.Skipped, ","), "written", res.Written, "already", res.Already, "beyond", res.Beyond)
 	return true
 }
 
@@ -111,6 +109,6 @@ func d2dHotkeyStep(e *env.Env, aw *agencyWire, c *d2dctl.Client, f *combat.Fight
 			_, pl, err := aw.eval(snap)
 			return pl, err
 		}
-		applyHotkeyMap(ctx, e, plan, resolve, townPortalSkill, b, log)
+		applyHotkeyMap(ctx, plan, resolve, townPortalSkill, b, log)
 	}
 }

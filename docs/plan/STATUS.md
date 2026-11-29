@@ -80,13 +80,20 @@
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
-| plannerclose | proposed | - | `cmd/d2bot/`<br>`internal/agency/`<br>`internal/combat/`<br>`internal/env/`<br>`internal/shadowlog/`<br>`data/darklaunch/agency.planner.json`<br>`docs/agency.md`<br>`docs/knobs.md`<br>`tools/provingground/scenarios/` | - |
-| userlook | proposed | - | `docs/probes/userlook-sweep-2026-11-28.md`<br>`data/darklaunch`<br>`docs/adr/0031-synthetic-proof-over-user-look.md`<br>`docs/decisions.md`<br>`docs/adr/README.md`<br>`docs/process/dark-launch.md` | - |
-| loadoutspec | in-progress | - | `docs/design/combat-loadout-2026-11-28.md` | - |
-| lootspec | proposed | - | `docs/design/loot-vault-player-agency-2026-11-28.md` | - |
-| townplanwaive | proposed | - | `docs/adr/0028-one-supply-need-town-planner.md`<br>`data/darklaunch/town.plan.json` | - |
-| mgmtproof | proposed | - | `docs/probes/managementfast-synthetic-2026-11-28.md` | - |
+| admissiongrad | proposed | - | `internal/bot/admission.go`<br>`internal/bot/admission_test.go`<br>`internal/bot/admission_old_test.go`<br>`internal/bot/admission_differential_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/earlyroute.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.admission.json`<br>`docs/knobs.md`<br>`docs/design/admission-p4.md`<br>`docs/probes/admission-differential-2026-11-28.md`<br>`backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md` | - |
+| arbitergrad | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/arbiter_control.go`<br>`internal/bot/runner.go`<br>`internal/bot/shadow_test.go`<br>`internal/bot/ticklog_test.go`<br>`internal/bot/upkeepwire_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/arbloop_test.go`<br>`internal/bot/arbiter_control_test.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`docs/knobs.md`<br>`docs/arbiter.md` | - |
+| upgrade-remake-trace | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-trace` |
+| itemgen-cubemods | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-cubemods` |
+| itemgen-rare | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-rare` |
+| mgmtgrad | proposed | - | `internal/env/`<br>`internal/bot/recall.go`<br>`internal/bot/recall_test.go`<br>`internal/invdesk/`<br>`internal/watch/recallapi_test.go`<br>`cmd/d2bot/invverbs.go`<br>`data/darklaunch/ui.managementFast.json`<br>`docs/knobs.md`<br>`docs/process/management-fast-path.md`<br>`tools/provingground/scenarios/`<br>`tools/itemverbs/` | - |
+| inputminion-a | proposed | - | `internal/combat/minionread.go`<br>`internal/combat/minions.go`<br>`internal/combat/fighter.go`<br>`internal/combat/minions_test.go`<br>`internal/combat/necro_data_test.go`<br>`internal/combat/censusdiff_test.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`data/darklaunch/combat.minionRead.json` | - |
+| itemoracle-twin | proposed | - | `docs/research/itemgen-oracle.md` | - |
+| inputminion-b | proposed | - | `internal/d2dcombat/rig.go`<br>`cmd/d2bot/invverbs.go`<br>`internal/env/tuning_input.go`<br>`internal/combat/plannerclass_test.go`<br>`data/darklaunch/input.planner.json`<br>`data/darklaunch/input.hotkeyMap.json` | - |
+| itemgen-upgrade | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-upgrade` |
+| hotkeyfix | proposed | - | `internal/hotkeymap`<br>`internal/combat/classdata`<br>`internal/combat/classdata.go`<br>`cmd/d2bot/hotkeymapwire.go`<br>`cmd/d2bot/hotkeymapwire_test.go`<br>`cmd/d2bot/d2dwire.go`<br>`internal/env/tuning_input.go`<br>`internal/env/tuning.go`<br>`data/darklaunch/input.hotkeyMap.json`<br>`docs/knobs.md` | - |
+| gridfix | proposed | - | `internal/nav/`<br>`internal/env/tuning_nav.go`<br>`internal/env/tuning.go`<br>`docs/knobs.md`<br>`docs/probes/gridfix-2026-11-28.md`<br>`data/darklaunch/nav.fullGrid.json`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`data/stepgrounds/steps.json` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
+| layoutgrad | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go`<br>`internal/d2denv/`<br>`data/darklaunch/quests.layoutRead.json`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/knobs.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -226,14 +233,14 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
-- 447a960aa 11-28 19:26 `Merge agent/loadoutspec: Merge branch 'main' into loadoutspec` (loadoutspec)
-- 1f3612df1 11-28 19:24 `Merge branch 'main' into loadoutspec` (-)
-- 7b3f9e572 11-28 19:24 `Merge agent/lootspec: Merge branch 'main' into lootspec` (lootspec)
-- 5b0ff9a41 11-28 19:21 `Merge branch 'main' into lootspec` (-)
-- ba4b10608 11-28 19:21 `Merge agent/mgmtproof: Merge branch 'main' into mgmtproof` (mgmtproof)
-- bd4e5a100 11-28 19:20 `Merge branch 'main' into mgmtproof` (-)
-- 5c5e24a57 11-28 19:17 `Merge agent/townplanwaive: townplanwaive: waive the owner look for town.plan stages 3 to 5 (ADR 0028 amended, ADR 0031)` (townplanwaive)
-- 08cf5d9e2 11-28 19:10 `Merge agent/userlook: userlook: sweep, ADR 0031, rewrite open dark rows` (userlook)
-- 63d0a508e 11-28 18:58 `Merge agent/plannerclose: plannerclose: regenerate setup golden (agency.plan-matches-profile trigger changed)` (plannerclose)
-- 5b8e3a9e1 11-28 18:33 `Merge agent/cuberetire: cuberetire: retire bot.cubeJobs and the bot's cube chore` (cuberetire)
+- 87fed1e54 11-28 23:28 `Merge agent/layoutgrad3: layoutgrad: quests.layoutRead graduates default-on, knob deleted (rebuilt on current main)` (layoutgrad3)
+- d82bb935a 11-28 23:12 `Merge agent/gridgrad: gridgrad: clamp out-of-grid goal, graduate nav.fullGrid (always on, knob retired)` (gridgrad)
+- 8afcee1ef 11-28 22:30 `Merge agent/hotkeyfix2: hotkeyfix: basic Attack needs no hotkey slot, graduate input.hotkeyMap` (hotkeyfix2)
+- 25535f704 11-28 22:26 `Merge agent/itemgen-g6: Merge branch 'main' into itemgen-g6` (itemgen-g6)
+- 307be1460 11-28 22:24 `Merge branch 'main' into itemgen-g6` (-)
+- e1f391fb2 11-28 22:12 `Merge agent/mgmtgrad2: mgmtgrad: regenerate setup golden (manage.* and vaultequip triggers lost the knob)` (mgmtgrad2)
+- 7f55aa287 11-28 21:55 `Merge agent/warpgrad: Merge branch 'main' into warpgrad` (warpgrad)
+- f1eb18585 11-28 21:54 `Merge branch 'main' into warpgrad` (-)
+- af7e3bdbb 11-28 21:52 `Merge agent/itemgen-fix3: Merge branch 'main' into itemgen-fix3` (itemgen-fix3)
+- 14f82f83b 11-28 21:51 `Merge branch 'main' into itemgen-fix3` (-)
 <!-- statusgen:end -->

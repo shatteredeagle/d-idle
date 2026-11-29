@@ -132,7 +132,7 @@ func buildD2DStack(ctx context.Context, o options, be *d2denv.Backend, nv *nav.N
 	s.prepare = func(ctx context.Context) error {
 		applyClass(ctx, e.Snapshot, cb, tw, lt, cfg.LevelerBuild, db, log)
 		_, err := rig.BindSkills()
-		if hk != nil { // knob input.hotkeyMap (default 0): the generated map into the game's hotkey table, read back
+		if hk != nil { // the generated map into the game's hotkey table, read back
 			hk(ctx)
 		}
 		return err

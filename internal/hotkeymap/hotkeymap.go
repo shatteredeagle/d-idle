@@ -42,7 +42,8 @@ type Slot struct {
 
 // Map is the generated table, filled from index 0 without gaps.
 type Map struct {
-	Slots []Slot
+	Slots   []Slot
+	Skipped []string // plan skills that need no hotkey (Options.NoKey)
 }
 
 // Options are what Generate needs from the caller.
@@ -51,6 +52,9 @@ type Options struct {
 	Resolve func(name string) (int, bool)
 	// TownPortal is the Skills.txt row name of the skill that opens a portal from the scroll or tome ("" leaves it out).
 	TownPortal string
+	// NoKey says a skill needs no hotkey (the default hand skill, no popup icon to bind); it gets no slot and is
+	// listed in Map.Skipped. nil: every skill gets a slot.
+	NoKey func(name string) bool
 }
 
 // Generate orders the plan's skills: main attack, the attack when it differs (summoner), second element, movement,
@@ -96,6 +100,11 @@ func Generate(pl agency.Plan, o Options) (Map, error) {
 func addName(m *Map, seen map[string]bool, firstErr *error, o Options, role, name string) {
 	key := strings.ToLower(name)
 	if seen[key] || len(m.Slots) >= Slots {
+		return
+	}
+	if o.NoKey != nil && o.NoKey(name) {
+		seen[key] = true
+		m.Skipped = append(m.Skipped, name)
 		return
 	}
 	id, ok := o.Resolve(name)

@@ -1,6 +1,7 @@
 # Management fast path (audit, lane design, first slice)
 
-> status: current (2026-11-21, branch agent/mgmtfast). Built offline and tested; the live RED and green runs are NOT done (U, checklist in section 6).
+> status: GRADUATED 2026-11-28 (card mgmtgrad): the knob `ui.managementFast` is deleted (retired key in `internal/env/tuning.go`); the fast lane, the item verbs and Recall now are the default. Evidence: docs/probes/managementfast-synthetic-2026-11-28.md (unequip/equip API and buttons, drop, recall PASS; stash, take and gold queue about 7 s) and the capability-flap fix (card mgmtfix). They fall back to the queue, and the page names the reason, when the backend lacks the item verbs, in a named run (D2BOT_RUN) or when the lane refuses. Unproven but accepted (ADR 0031): identify with a real unidentified item, the Vault "Do it now" button. Below, "the knob" and "default 0" describe the build history (2026-11-21 first slice).
+
 
 User principle (2026-11-21): driving the bot (farm X, do quest Y, pause, orders) may queue; MANAGEMENT (identify, equip, unequip, drop, move items, bank gold, vendor buy and sell, Vault take-out, equip and reveal) must answer in seconds through a direct engine path, not behind the goal loop and the town-visit cadence. When a management action physically needs the town and the hero is in the field, the page offers "Do it now" (a priority walk home) instead of silently queueing.
 
@@ -17,7 +18,7 @@ Served today: IMM = answered by the POST itself, LANE = instant lane when `invde
 | Drop / trash (`/api/inventory/trash`) | LANE, else QUEUE | same | anywhere |
 | Identify pack or worn item (`/api/inventory/identify`) | LANE (verb), else QUEUE (scroll or tome click path) | same | scroll or tome in the pack |
 | Identify stash item | QUEUE, `wait: town` | next town visit | town, stash |
-| Stash / take / gold (`/api/inventory/stash`, `take`, `gold`) | LANE in town at the chest, else QUEUE `wait: town` | lane under 4 s in town; field: walk home | town, stash |
+| Stash / take / gold (`/api/inventory/stash`, `take`, `gold`) | LANE only while the hero stands at the chest (seconds in a town visit); in town elsewhere QUEUE `wait: safe` (about 7 s, V live 2026-11-28); in the field QUEUE `wait: town` | lane under 4 s in town; field: walk home | town, stash |
 | Buy scrolls, Identify all (Cain) (`buyid`, `cain`) | QUEUE (errand trip) | trip at the next safe moment | town, vendor or Cain |
 | Sell now (`sell` kind) and marks (`/api/inventory/mark`) | marks IMM (data); sale QUEUE (errand) | trip | town, vendor |
 | Gear sets apply (`/api/inventory/sets/apply`) | QUEUE (series of equips) | tick each | anywhere |
@@ -75,3 +76,8 @@ Latency target: equip, unequip, drop, identify in the field under 2 s from the t
 3. Knob 1: the same tap answers `how: fast` within 2 s, no `totown` in the log, the fight continues, the old helm is still in the pack. Repeat with Identify (scroll in the pack) and Drop.
 4. Vault item, hero in the field: tap Equip, then "Do it now": expect `recall trip` in the log, state `going` then `arrived`, the helm worn, the hero back on its goal.
 5. Determinism pair on one host; `writes after start: 0`. Paladin and Sorceress.
+
+## 7. Capability read and the chest lane (2026-11-28, agent/mgmtfix)
+
+- Capability flap (fixed, V offline: `internal/invdesk/capflap_test.go`, Paladin and Sorceress). Two causes: an empty `Caps` read was cached for a minute as "no verbs", and a `far` or `cursor` answer from a stash verb (a coded answer, hero in town but not at the chest) called `dropCaps`, which closed the lane for every kind for a minute (this is the 40 s after a town visit). Now an empty read keeps the last good set and is read again after 5 s, an empty list alone is cached 5 s and the view says "reading what the backend offers", and a coded verb answer never drops the list. Live confirmation: U.
+- Stash, take and gold take the queue in town (U for the lane): the lane runs on the API goroutine and the verb refuses `far` unless the hero stands at the chest; the bot's own stash visit walks there. Making the lane walk would put a second mover next to the bot goroutine, so it is a DESIGN DECISION, not done here. Options: (a) accept, the queue answers in about 7 s (current, no code); (b) let the lane post a "go to the chest" intent the bot consumes first (like Recall now), then send the verb; (c) drop the lane claim for these three kinds from the doc and the page.

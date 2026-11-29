@@ -262,6 +262,7 @@ type classData struct {
 	skills   map[string]skillMeta
 	profiles []Profile
 	names    map[string]bool // every skill name some profile mentions
+	unbound  map[string]bool // default hand skills that need no hotkey (classdata/basic.json)
 }
 
 var (
@@ -281,6 +282,18 @@ func loadClassData() *classData {
 			if err != nil {
 				panic(fmt.Sprintf("combat: %s: %v", name, err))
 			}
+		}
+		var bs struct{ Unbound []string }
+		b, err := classFS.ReadFile("classdata/basic.json")
+		if err == nil {
+			err = json.Unmarshal(b, &bs)
+		}
+		if err != nil {
+			panic(fmt.Sprintf("combat: classdata/basic.json: %v", err))
+		}
+		classDB.unbound = map[string]bool{}
+		for _, n := range bs.Unbound {
+			classDB.unbound[n] = true
 		}
 		classDB.skills = map[string]skillMeta{}
 		for _, s := range sk.Skills {
@@ -597,3 +610,7 @@ func profileUses(p *Profile, name string) bool {
 	_, ok := p.Layout[name]
 	return ok
 }
+
+// NeedsNoHotkey reports whether a skill is a default hand skill (the plain weapon swing) that the game gives every
+// hero without a skill row to bind; the hotkey map leaves it out (data: classdata/basic.json).
+func NeedsNoHotkey(name string) bool { return loadClassData().unbound[name] }

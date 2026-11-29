@@ -23,7 +23,6 @@ type noPathKey struct {
 	tol         float64
 	ignore      uint32
 	hard, black int
-	fullGrid    bool
 }
 
 type noPathMemo struct {
@@ -35,7 +34,7 @@ type noPathMemo struct {
 func (n *Navigator) noPathKeyFor(lm *d2map.LevelMap, start, goal input.Point, tol float64, ignore uint32) noPathKey {
 	n.planMu.Lock()
 	defer n.planMu.Unlock()
-	return noPathKey{field: n.fieldFor(lm), start: start, goal: goal, tol: tol, ignore: ignore, hard: len(n.hard), black: len(n.black), fullGrid: n.tune().FullGrid}
+	return noPathKey{field: n.fieldFor(lm), start: start, goal: goal, tol: tol, ignore: ignore, hard: len(n.hard), black: len(n.black)}
 }
 
 func (n *Navigator) noPathHit(k noPathKey) (noPathMemo, bool) {

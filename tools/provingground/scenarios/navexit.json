@@ -42,7 +42,7 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP: level 8, purse 1500, field start in the Blood Moor by debug goto 2 (CHEATED position). Mechanics only.",
-   "notes": "Run twice per class and seed: defaults, then D2SCEN_KNOBS=nav.warpRead=1,nav.fullGrid=1. The evidence is the count of 'unwanted exit' and 'mouth gate' lines in the bot log next to the verdict (run 6208 and c261 never produced a refusal in the Blood Raven scenario; the refusal of the fresh drill happened on this walk). U: the farm goal walks to Cold Plains first.",
+   "notes": "Run twice per class and seed: defaults (nav.fullGrid and nav.warpRead are always on since cards gridfix and warpgrad). The evidence is the count of 'unwanted exit' and 'mouth gate' lines in the bot log next to the verdict (run 6208 and c261 never produced a refusal in the Blood Raven scenario; the refusal of the fresh drill happened on this walk). U: the farm goal walks to Cold Plains first.",
    "assert": [
     {
      "kind": "area_in",

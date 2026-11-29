@@ -1,10 +1,11 @@
 ---
 id: TASK-1173
 title: 'mgmtproof: synthetic proof of ui.managementFast on a sandbox clone'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:17:00Z'
+updated_date: '2026-11-29T00:31:00Z'
 labels:
   - watch
   - probe

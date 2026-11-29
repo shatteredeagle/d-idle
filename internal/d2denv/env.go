@@ -98,8 +98,7 @@ func Build(ctx context.Context, cfg Config) (*Backend, error) {
 		cfg.LinkWait = DefaultLinkWait
 	}
 	w := d2dworld.New(d2dworld.Client{Client: c}, d2dworld.Options{LinkWait: cfg.LinkWait, Sleep: clk.Poll, Now: clk.Now,
-		LayoutRead: func() bool { return cfg.Tune != nil && cfg.Tune.Quests.LayoutRead != 0 },
-		WarpRead:   func() bool { return cfg.Tune != nil && cfg.Tune.Nav.WarpRead },
+		LayoutRead: func() bool { return true }, // graduated: was knob quests.layoutRead (stock d2d or an error still falls back to exploring)
 		Logf:       func(f string, a ...any) { cfg.Log.Info(sprintf(f, a...)) }})
 	p := &Proc{C: c, Bin: cfg.Bin, Data: cfg.DataDir, Sock: cfg.Sock, Home: cfg.Home, Nice: cfg.Nice, NoSave: cfg.Spec.NoSave, ExtraArgs: cfg.ExtraArgs}
 	if cfg.LogFile != "" && cfg.Bin != "" {

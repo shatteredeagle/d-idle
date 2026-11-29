@@ -191,7 +191,7 @@ type Runner struct {
 	explain        explainState            // decision ring and standing refusals (explain.go)
 	inv            invMon                  // invariant monitor (invariants.go)
 	relaunch       relaunchLog             // relaunches by reason (relaunch.go)
-	arb            arbShadow               // intent arbiter in shadow mode (shadow.go); idle unless bot.arbiterShadow is 1
+	arb            arbShadow               // intent arbiter in shadow mode (shadow.go); always on
 	zmerc          zoneMerc                // merc alive/dead edge detection for ZoneObserve (zoneshadow.go)
 	deathW         combat.DeathWeights     // lessons of Nightmare/Hell deaths, guarded by obMu (deathweights.go)
 	dlog           *deathLog               // guarded by obMu

@@ -90,8 +90,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -229,8 +227,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -341,8 +337,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -502,8 +496,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -673,11 +665,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
-     "town.plan": 1,
-     "quests.layoutRead": 1
+     "town.plan": 1
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -846,11 +835,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
-     "town.plan": 1,
-     "quests.layoutRead": 1
+     "town.plan": 1
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -1016,11 +1002,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
-     "town.plan": 1,
-     "quests.layoutRead": 1
+     "town.plan": 1
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -1208,11 +1191,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
-     "town.plan": 1,
-     "quests.layoutRead": 1
+     "town.plan": 1
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -1398,11 +1378,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
-     "town.plan": 1,
-     "quests.layoutRead": 1
+     "town.plan": 1
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -1590,11 +1567,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
-     "town.plan": 1,
-     "quests.layoutRead": 1
+     "town.plan": 1
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -1759,8 +1733,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -1891,8 +1863,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -2058,8 +2028,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -2225,11 +2193,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
-     "town.plan": 1,
-     "quests.layoutRead": 1
+     "town.plan": 1
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -2397,8 +2362,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -2564,8 +2527,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -2739,8 +2700,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -2909,11 +2868,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
-     "town.plan": 1,
-     "quests.layoutRead": 1
+     "town.plan": 1
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -3084,8 +3040,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -3262,8 +3216,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -3448,8 +3400,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -3637,8 +3587,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -3831,8 +3779,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -4029,8 +3975,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -4231,11 +4175,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
-     "town.plan": 1,
-     "quests.layoutRead": 1
+     "town.plan": 1
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -4437,8 +4378,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -4599,8 +4538,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "boss.andarielHold": 0
@@ -4751,9 +4688,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.layoutRead": 1,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -4933,8 +4867,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },
@@ -5088,12 +5020,9 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "boss.andarielHold": 0,
-     "quests.layoutRead": 1
+     "boss.andarielHold": 0
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -5245,12 +5174,9 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "boss.andarielHold": 0,
-     "quests.layoutRead": 1
+     "boss.andarielHold": 0
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -5402,12 +5328,9 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "boss.andarielHold": 0,
-     "quests.layoutRead": 1
+     "boss.andarielHold": 0
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -5559,12 +5482,9 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "boss.andarielHold": 0,
-     "quests.layoutRead": 1,
      "bot.zoneDial": 2
     },
     "driver": "board-taps",
@@ -5717,12 +5637,9 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "boss.andarielHold": 0,
-     "quests.layoutRead": 1,
      "bot.zoneDial": 2
     },
     "driver": "board-taps",
@@ -5882,11 +5799,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
-     "town.plan": 1,
-     "quests.layoutRead": 1
+     "town.plan": 1
     },
     "driver": "board-taps",
     "tap_chunks": [
@@ -6052,8 +5966,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.warpRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1
     },

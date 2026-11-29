@@ -8,6 +8,26 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- layoutgrad: quests.layoutRead graduates default-on, knob deleted (rebuilt on current main) <!--sg:agent/layoutgrad3-->
+- gridgrad: clamp out-of-grid goal, graduate nav.fullGrid (always on, knob retired) <!--sg:agent/gridgrad-->
+- hotkeyfix: basic Attack needs no hotkey slot, graduate input.hotkeyMap <!--sg:agent/hotkeyfix2-->
+- Merge branch 'main' into itemgen-g6 <!--sg:agent/itemgen-g6-->
+- mgmtgrad: regenerate setup golden (manage.* and vaultequip triggers lost the knob) <!--sg:agent/mgmtgrad2-->
+- Merge branch 'main' into warpgrad <!--sg:agent/warpgrad-->
+- Merge branch 'main' into itemgen-fix3 <!--sg:agent/itemgen-fix3-->
+- Merge branch 'main' into navproof <!--sg:agent/navproof-->
+- inputminion-b: graduate input.planner, record the input.hotkeyMap finding <!--sg:agent/inputminion-->
+- Merge branch 'main' into itemgen-fix2 <!--sg:agent/itemgen-fix2-->
+- Merge branch 'main' into arbitergrad2 <!--sg:agent/arbitergrad2-->
+- Merge branch 'main' into loadoutspec2 <!--sg:agent/loadoutspec2-->
+- lootspec2: v1 spec revised to v2 (change map, superseded notes), card result <!--sg:agent/lootspec2-->
+- Merge branch 'main' into itemgen-fix1 <!--sg:agent/itemgen-fix1-->
+- Merge branch 'main' into itemgen-gaps <!--sg:agent/itemgen-gaps-->
+- Merge branch 'main' into admissiongrad2 <!--sg:agent/admissiongrad2-->
+- darklaunch: loot.rulesEngine, quests.layoutRead enabled <!--sg:agent/ledenable5-->
+- Merge branch 'main' into admissiondiff <!--sg:agent/admissiondiff-->
+- Merge branch 'main' into mgmtfix <!--sg:agent/mgmtfix-->
+- darklaunch: bot.admission, combat.minionRead, input.hotkeyMap, input.planner, ui.managementFast enabled <!--sg:agent/ledenable4-->
 - Merge branch 'main' into loadoutspec <!--sg:agent/loadoutspec-->
 - Merge branch 'main' into lootspec <!--sg:agent/lootspec-->
 - Merge branch 'main' into mgmtproof <!--sg:agent/mgmtproof-->

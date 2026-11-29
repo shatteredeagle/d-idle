@@ -11,8 +11,8 @@ import (
 // action needs the town (a Vault item to equip, the stash, the vendor) and the hero is in the field. The runner walks home
 // at the next safe moment (the errand trip's rule, safeMoment), ahead of the other player steps, and the queued town work
 // (vault keep and equip orders, stash moves) runs on arrival in the same visit. It never walks through a fight and never
-// undoes anything: after the walk the hero is simply in town and the goal loop resumes its goal. Gated by
-// ui.managementFast; a measured run never installs the desk.
+// undoes anything: after the walk the hero is simply in town and the goal loop resumes its goal. A measured run never installs the desk
+// (cmd/d2bot/recallwire.go).
 
 // Recall states, the values of RecallView.State.
 const (
@@ -35,7 +35,7 @@ const recallShown = 30 * time.Second
 // RecallView is what GET /api/recall shows.
 type RecallView struct {
 	Schema  string     `json:"schema"`
-	Enabled bool       `json:"enabled"` // ui.managementFast is on: the page offers the button
+	Enabled bool       `json:"enabled"` // the page offers the button
 	State   string     `json:"state"`
 	InTown  bool       `json:"in_town"`
 	Since   *time.Time `json:"since,omitempty"`
@@ -51,16 +51,9 @@ type recallState struct {
 	until  time.Time // an "arrived" answer is shown until then
 }
 
-func (r *Runner) recallOn() bool { return r.e.Tune != nil && r.e.Tune.UI.ManagementFast != 0 }
-
 // RecallNow asks the hero to walk home at the next safe moment and returns the new view. In town it is answered at once
 // ("arrived": nothing to walk).
 func (r *Runner) RecallNow() RecallView {
-	if !r.recallOn() {
-		v := r.RecallView()
-		v.Error = "immediate management is off (knob ui.managementFast)"
-		return v
-	}
 	if r.d.Town == nil {
 		v := r.RecallView()
 		v.Error = "this bot has no way home"
@@ -90,7 +83,7 @@ func (r *Runner) RecallView() RecallView {
 	r.mu.Lock()
 	rc := r.rcl
 	r.mu.Unlock()
-	v := RecallView{Schema: RecallSchema, Enabled: r.recallOn(), State: rc.state, Reason: rc.reason}
+	v := RecallView{Schema: RecallSchema, Enabled: true, State: rc.state, Reason: rc.reason}
 	if v.State == "" {
 		v.State = RecallIdle
 	}

@@ -21,7 +21,6 @@ type Tuning struct {
 	Ladder   LadderTuning
 	Senses   SensesTuning
 	Invdesk  InvdeskTuning
-	UI       UITuning
 	Quests   QuestsTuning
 	Identify IdentifyTuning
 	Input    InputTuning
@@ -46,7 +45,6 @@ func DefaultTuning() Tuning {
 		Ladder:   DefaultLadderTuning(),
 		Senses:   DefaultSensesTuning(),
 		Invdesk:  DefaultInvdeskTuning(),
-		UI:       DefaultUITuning(),
 		Quests:   DefaultQuestsTuning(),
 		Identify: DefaultIdentifyTuning(),
 		Input:    DefaultInputTuning(),
@@ -71,7 +69,7 @@ type Knob struct {
 
 // RetiredKnobs are keys of knobs that no longer exist. Old config.json "tuning" objects and saved tuner state may
 // still name them; they load and are ignored.
-var RetiredKnobs = map[string]bool{"bot.starveGold": true, "bot.starveRecoverGold": true, "merc.reviveReserveMax": true, "bot.farmReset": true, "bot.tickLogSec": true, "bot.mercReviveUnverified": true, "invdesk.verbs": true, "invdesk.instant": true, "watch.paletteFeed": true, "loot.vault": true, "bot.zoneModel": true, "bot.mercReviveLoopN": true, "bot.mercReviveLoopMin": true, "bot.cubeJobs": true, "bot.cubeMaxJobs": true, "agency.planner": true, "bot.cubeRuneCap": true, "bot.cubeGemCap": true}
+var RetiredKnobs = map[string]bool{"bot.starveGold": true, "bot.starveRecoverGold": true, "merc.reviveReserveMax": true, "bot.farmReset": true, "bot.tickLogSec": true, "bot.mercReviveUnverified": true, "invdesk.verbs": true, "invdesk.instant": true, "watch.paletteFeed": true, "loot.vault": true, "bot.zoneModel": true, "bot.mercReviveLoopN": true, "bot.mercReviveLoopMin": true, "bot.cubeJobs": true, "bot.cubeMaxJobs": true, "agency.planner": true, "bot.cubeRuneCap": true, "bot.cubeGemCap": true, "bot.admission": true, "bot.arbiterShadow": true, "combat.minionRead": true, "input.planner": true, "nav.warpRead": true, "ui.managementFast": true, "input.hotkeyMap": true, "nav.fullGrid": true, "quests.layoutRead": true}
 
 // Knobs lists every tuning knob across domains.
 func Knobs() []Knob {
@@ -88,7 +86,6 @@ func Knobs() []Knob {
 	k = append(k, ladderKnobs()...)
 	k = append(k, sensesKnobs()...)
 	k = append(k, invdeskKnobs()...)
-	k = append(k, uiKnobs()...)
 	k = append(k, questsKnobs()...)
 	k = append(k, identifyKnobs()...)
 	k = append(k, inputKnobs()...)

@@ -33,9 +33,6 @@
       },
       "trigger": {
         "goals": "campaign",
-        "knobs": {
-          "ui.managementFast": 1
-        },
         "api": [
           {
             "after_s": 3,
@@ -64,7 +61,7 @@
         "item.equip"
       ],
       "provenance": "SETUP (CHEATED, mechanics only): level, gold, the given and worn items and the vault record come from lab verbs and the runner's seeding. Not evidence about balance or parity.",
-      "notes": "Both classes wear a helm (cap). RED first: with ui.managementFast 0 the same request waits for the bot's safe moment and the assert on the 2 s window fails.",
+      "notes": "Both classes wear a helm (cap). RED first (knob retired 2026-11-28): on the queue path the same request waits for the bot's safe moment and the assert on the 2 s window fails.",
       "assert": [
         {
           "kind": "api_reply",
@@ -133,9 +130,6 @@
       },
       "trigger": {
         "goals": "campaign",
-        "knobs": {
-          "ui.managementFast": 1
-        },
         "api": [
           {
             "after_s": 3,
@@ -225,7 +219,6 @@
       "trigger": {
         "goals": "campaign",
         "knobs": {
-          "ui.managementFast": 1,
           "loot.vaultKeep": 1,
           "loot.vaultEquip": 1
         },

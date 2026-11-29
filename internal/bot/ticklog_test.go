@@ -13,12 +13,11 @@ import (
 	"d2lod-bot/internal/env"
 )
 
-func tickRig(t *testing.T, shadow int) (*rig, *bytes.Buffer) {
+func tickRig(t *testing.T) (*rig, *bytes.Buffer) {
 	t.Helper()
 	g := newRig(t)
 	var buf bytes.Buffer
 	g.r.e.Log = slog.New(slog.NewJSONHandler(&buf, nil))
-	g.r.e.Tune.Bot.ArbiterShadow = shadow
 	g.w.set(func(w *world) { w.area = 5 })
 	g.r.poll()
 	return g, &buf
@@ -49,29 +48,28 @@ func TestRetiredTickLogSecKeyLoads(t *testing.T) {
 	}
 }
 
-// The tick line is written by default, rate-limited by the bot clock (tickLogGap), carries the arbiter's facts, works with the shadow off or on, never
-// creates the shadow by itself, and its output replays through internal/arbiter (cmd/d2arbiter -follow).
+// The tick line is written by default, rate-limited by the bot clock (tickLogGap), carries the arbiter's facts, runs beside the always-on shadow, and its output replays through internal/arbiter (cmd/d2arbiter -follow).
 func TestTickLogRateLimitedAndReplays(t *testing.T) {
-	for _, shadow := range []int{0, 1} {
-		g, buf := tickRig(t, shadow)
+	{
+		g, buf := tickRig(t)
 		for i := 0; i < 10; i++ {
 			g.clock.Sleep(250 * time.Millisecond)
 			g.r.runGoalShadowed(context.Background(), g.r.latest(), levelGoalControl())
 		}
 		lines := tickLines(buf)
 		if len(lines) < 2 || len(lines) > 3 {
-			t.Fatalf("shadow %d: %d tick lines in 2.5 s at a 1 s gap", shadow, len(lines))
+			t.Fatalf("%d tick lines in 2.5 s at a 1 s gap", len(lines))
 		}
 		facts, _ := lines[0]["facts"].(map[string]any)
 		if _, ok := facts[arbiter.FactPotions]; !ok || lines[0]["area"] == nil || lines[0]["vtMs"] == nil {
-			t.Fatalf("shadow %d: tick line lacks facts, area or clock: %v", shadow, lines[0])
+			t.Fatalf("tick line lacks facts, area or clock: %v", lines[0])
 		}
-		if _, ok := g.r.Arbiter(); ok != (shadow == 1) {
-			t.Fatalf("shadow %d: shadow decision present = %v", shadow, ok)
+		if _, ok := g.r.Arbiter(); !ok {
+			t.Fatal("no shadow decision")
 		}
 		res, err := arbiter.Replay(bytes.NewReader(buf.Bytes()), arbiter.DefaultConfig(), arbiter.ShadowConfig{LogGapSec: 60}, true)
 		if err != nil || res.Ticks != len(lines) {
-			t.Fatalf("shadow %d: replay ticks %d of %d, err %v", shadow, res.Ticks, len(lines), err)
+			t.Fatalf("replay ticks %d of %d, err %v", res.Ticks, len(lines), err)
 		}
 	}
 }

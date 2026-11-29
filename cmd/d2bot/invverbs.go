@@ -15,7 +15,7 @@ import (
 )
 
 // wireItemVerbs puts the verb-first executors in front of the click paths on the d2d backend
-// (docs/design/item-verbs.md). Every executor asks ui.managementFast (default 0) at call time and the backend's
+// (docs/design/item-verbs.md). Every executor asks verbKnobs at call time and the backend's
 // caps, and falls back to the click path it wraps, so with the knob off nothing changes. Stash verbs are only asked by
 // the town while the stash is open at the chest. Not used on Game.exe (no client).
 //
@@ -43,10 +43,8 @@ func wireItemVerbs(ref *runnerRef, tw *town.Town, lv *leveler.Leveler, c *d2dctl
 		ref.inv.SetTrasher(invdesk.VerbTrasher{Click: lv, Mover: mover})
 	}
 	ref.inv.SetFast(&invdesk.FastLane{
-		Verbs: verbs,
-		On:    on,
-		// The lane has its own knob (default 0): the verbs may be on for the bot's executors long before the instant lane
-		// has been seen working live.
+		Verbs:   verbs,
+		On:      on,
 		Instant: instant,
 		// A named run (gate, soak, drill, D2BOT_RUN) keeps the queue path: whether a verb in a measured run satisfies the
 		// crutch rule is the user's decision (item-verbs section 10), so the lane stays off there. Read once at wiring.
@@ -74,14 +72,15 @@ func newItemMover(e *env.Env, verbs invdesk.MoverVerbs, on, inputCaps func() boo
 	return mover
 }
 
-// verbKnobs reads the three switches of the item verbs at call time. ui.managementFast stands for the item verbs, the
-// instant lane and input.planner together (docs/process/management-fast-path.md; the invdesk.verbs and invdesk.instant
-// knobs were retired 2026-11-28).
+// verbKnobs reads the three switches of the item verbs at call time. The item verbs and the instant lane are on by
+// default (ui.managementFast, retired 2026-11-28; input.planner graduated earlier and the input.* names are always on) except in a named run (D2BOT_RUN: gate,
+// soak, drill), where whether a verb satisfies the crutch rule is the user's decision (item-verbs section 10) and the
+// queue and click paths stay. A backend without the verbs still falls back to them (capability check per call).
 func verbKnobs(e *env.Env) (verbs, inputCaps, instant func() bool) {
-	fast := func() bool { return e.Tune != nil && e.Tune.UI.ManagementFast != 0 }
-	verbs = func() bool { return fast() }
-	inputCaps = func() bool { return e.Tune != nil && e.Tune.Input.Planner == 1 || fast() }
-	instant = func() bool { return fast() }
+	fast := func() bool { return os.Getenv("D2BOT_RUN") == "" }
+	verbs = fast
+	inputCaps = func() bool { return true }
+	instant = fast
 	return
 }
 

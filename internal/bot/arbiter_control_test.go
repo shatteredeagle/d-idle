@@ -18,7 +18,7 @@ func controlRig(t *testing.T, class d2.Class, ctl, mask int) *rig {
 		w.area, w.life, w.class = 5, 30, class
 		w.mons = []d2.Unit{{ID: 9, Type: d2.TypeMonster, Class: 10, Mode: d2.MonModeStand, X: 103, Y: 100}}
 	})
-	g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, ctl, mask
+	g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = ctl, mask
 	g.fight.safety = func(*d2.Snapshot) SafetyAction { return SafetyDrinkLife }
 	g.r.poll()
 	g.clock.Sleep(time.Second)
@@ -64,7 +64,7 @@ func fieldRig(t *testing.T, class d2.Class, ctl, mask int) *rig {
 	g := newRig(t)
 	g.w.set(func(w *world) { w.area, w.class, w.level = 5, class, 6 })
 	g.w.belt()
-	g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, ctl, mask
+	g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = ctl, mask
 	g.r.poll()
 	g.clock.Sleep(time.Second)
 	return g
@@ -145,7 +145,7 @@ func TestArbiterControlGoldFarmAndRecovery(t *testing.T) {
 				g.w.set(func(w *world) { w.area = 4 })
 			}
 			g.w.belt(101, 102, 103, 104)
-			g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 1, tc.mask
+			g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, tc.mask
 			if tc.farm {
 				gf.Start()
 			}
@@ -181,7 +181,7 @@ func TestArbiterControlQuestHeldWhileRefillIsWanted(t *testing.T) {
 			g, _ := farmRig(t, 6, class)
 			g.w.set(func(w *world) { w.gold0 = 900 })
 			g.w.belt()
-			g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, tc.ctl, tc.mask
+			g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = tc.ctl, tc.mask
 			g.r.setLastTrip(g.clock.Now())
 			g.r.poll()
 			g.clock.Sleep(time.Second)
@@ -198,7 +198,6 @@ func TestArbiterControlQuestHeldWhileRefillIsWanted(t *testing.T) {
 // A standing typed refusal silences the quest source until a wake fact changes (arbRefused records the facts).
 func TestQuestSourceReadsTheTypedRefusal(t *testing.T) {
 	g, _ := farmRig(t, 6, d2.Sorceress)
-	g.r.e.Tune.Bot.ArbiterShadow = 1
 	g.r.poll()
 	s := g.r.latest()
 	if g.r.questRefusalStands(s) {
@@ -227,7 +226,7 @@ func TestArbiterControlLevel(t *testing.T) {
 			g, _ := farmRig(t, 6, class)
 			g.w.set(func(w *world) { w.gold0 = 900 })
 			g.w.belt(101, 102, 103, 104)
-			g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, tc.ctl, tc.mask
+			g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = tc.ctl, tc.mask
 			g.r.poll()
 			g.r.arbRefused("not_ready", "any of level, kit, gold or area changes")
 			g.clock.Sleep(time.Second)
@@ -260,7 +259,7 @@ func TestArbiterControlFarmHonoursTheLowLifeGate(t *testing.T) {
 			g, gf := farmRig(t, 10, class)
 			g.w.set(func(w *world) { w.area, w.life = 4, tc.life })
 			g.w.belt()
-			g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 1, tc.mask
+			g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, tc.mask
 			if tc.farm {
 				gf.Start()
 			} else {
@@ -291,7 +290,7 @@ func TestArbiterControlDeclinedHookReportsAndDoesNotVeto(t *testing.T) {
 			g, _ := farmRig(t, 6, class)
 			g.w.set(func(w *world) { w.gold0 = 900 })
 			g.w.belt()
-			g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 1, tc.mask
+			g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, tc.mask
 			g.r.setLastTrip(g.clock.Now())
 			g.r.poll()
 			g.clock.Sleep(time.Second)
@@ -323,7 +322,7 @@ func TestArbiterControlDeclinedHookReportsAndDoesNotVeto(t *testing.T) {
 func TestArbiterRecoveryChoiceDoesNotVetoTheChunkTheChainAllows(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		g, _ := farmRig(t, 6, class)
-		g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 1, 3|64
+		g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 3|64
 		for fam, want := range map[string]bool{arbiter.SrcRecovery: false, arbiter.SrcGoldFarm: false, "chores": true, arbiter.SrcQuest: false} {
 			g.r.arb.chose = fam
 			if got := g.r.arbHoldsQuest(); got != want {
@@ -379,7 +378,7 @@ func TestArbiterControlBackoffNeverTakesARunningTrip(t *testing.T) {
 		g.w.belt()
 		// the upkeep source (one key for "the plan would buy" and "a trip runs") needs a town with a planner
 		g.r.d.Town = fixedPlanner{Townsman: g.r.d.Town, pl: supply.Plan{Lines: []supply.PlanLine{{Line: supply.Healing, Have: 1, Min: 3, Buy: 2}}}}
-		g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 1, 255
+		g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 255
 		g.r.setLastTrip(g.clock.Now())
 		g.r.poll()
 		g.clock.Sleep(time.Second)
@@ -410,7 +409,7 @@ func TestArbiterFarmHooksHonourTheTripPrefix(t *testing.T) {
 				g, gf := farmRig(t, 6, class)
 				g.w.set(func(w *world) { w.gold0 = 900 })
 				g.w.belt()
-				g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 1, 255
+				g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 255
 				if fam == arbiter.SrcGoldFarm {
 					gf.Start()
 				} else {
