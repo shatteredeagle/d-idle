@@ -127,7 +127,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "quests.layoutRead": 1,
-     "nav.warpRead": 1,
      "nav.fullGrid": 1,
      "quests.boardSM": 1
     }
@@ -272,7 +271,6 @@
     "goals": "farm:Barracks",
     "knobs": {
      "resource.pointsDecisions": 1,
-     "nav.warpRead": 1,
      "nav.fullGrid": 1
     }
    },
@@ -409,7 +407,6 @@
     "goals": "farm:Barracks",
     "knobs": {
      "resource.pointsDecisions": 1,
-     "nav.warpRead": 1,
      "nav.fullGrid": 1
     }
    },
@@ -553,7 +550,6 @@
     "goals": "farm:Barracks",
     "knobs": {
      "resource.pointsDecisions": 1,
-     "nav.warpRead": 1,
      "nav.fullGrid": 1
     }
    },
@@ -679,7 +675,6 @@
     "goals": "farm:Barracks",
     "knobs": {
      "resource.pointsDecisions": 1,
-     "nav.warpRead": 1,
      "nav.fullGrid": 1
     }
    },
@@ -823,7 +818,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "quests.layoutRead": 1,
-     "nav.warpRead": 1,
      "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "combat.minionRead": 1
@@ -978,7 +972,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "quests.layoutRead": 1,
-     "nav.warpRead": 1,
      "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "combat.minionRead": 1
@@ -1194,7 +1187,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "quests.layoutRead": 1,
-     "nav.warpRead": 1,
      "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "combat.minionRead": 1
@@ -1335,7 +1327,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "quests.layoutRead": 1,
-     "nav.warpRead": 1,
      "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "combat.minionRead": 1
@@ -1472,7 +1463,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "quests.layoutRead": 1,
-     "nav.warpRead": 1,
      "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "combat.minionRead": 1

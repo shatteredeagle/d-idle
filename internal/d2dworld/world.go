@@ -69,12 +69,9 @@ type Options struct {
 	// LayoutRead reports whether the fork's read-only "debug levelmap" feeds the level's presets and room rows (knob
 	// quests.layoutRead, ADR 0022); nil or false: today's behaviour, the verb is never sent.
 	LayoutRead func() bool
-	// WarpRead reports whether the fork's read-only "debug warptriggers" gives the exits their trigger areas (knob
-	// nav.warpRead); nil or false: the verb is never sent.
-	WarpRead func() bool
-	Now      func() time.Time                 // test seam (virtual or fake clock for MinRefetch)
-	Logf     func(format string, args ...any) // arrival diagnostics (nil: silent)
-	Sleep    func(time.Duration)              // LinkWait pause between polls (step the game here), nil: time.Sleep
+	Now        func() time.Time                 // test seam (virtual or fake clock for MinRefetch)
+	Logf       func(format string, args ...any) // arrival diagnostics (nil: silent)
+	Sleep      func(time.Duration)              // LinkWait pause between polls (step the game here), nil: time.Sleep
 }
 
 const maxLinkTries = 20
@@ -753,12 +750,9 @@ type WarpTriggerer interface {
 	WarpTriggers(ctx context.Context) (*d2dctl.WarpTriggers, error)
 }
 
-// mergeTriggers gives the level's exits their trigger areas. Only with Options.WarpRead on; warp i of the verb is
+// mergeTriggers gives the level's exits their trigger areas; warp i of the verb is
 // exit i of "debug warps" (checked by destination); any error, a missing verb or a mismatch leaves the exits as fetched.
 func (w *World) mergeTriggers(ctx context.Context, l *lvl) {
-	if w.o.WarpRead == nil || !w.o.WarpRead() {
-		return
-	}
 	tv, ok := w.v.(WarpTriggerer)
 	if !ok {
 		return
