@@ -7,6 +7,7 @@ import { createRequire } from 'module';
 globalThis.dToast = createRequire(import.meta.url)('./toast.cjs');
 import { shown, place, cubeTab, fitIn, order, putBody, replyText, mountCube, WIDE } from './vault-cube.mjs';
 import { mountVault, edgeStep } from './vault.mjs';
+import { mountShop } from './vault-shop.mjs';
 const T = JSON.parse(readFileSync(new URL('./vault.json', import.meta.url), 'utf8'));
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
@@ -77,14 +78,26 @@ const docFire = async (e, arg) => { for (const f of bus[e] || []) await f(Object
 const tab = (o) => Object.assign({ id: 'main', kind: 'main', grid: true, cols: 8, rows: 12, cells: 96, used: 0, places: [] }, o);
 const row = (id, code, name, w, h, at) => Object.assign({ id, code, name, state: 'recorded', quality: 'normal', q: 2, ilvl: 5, identified: true, kind: 'armor', value: 3, pin: false, w, h }, at ? { at } : {});
 const armorAt = { tab: 'main', x: 0, y: 0, w: 2, h: 3 }, gemAt = { tab: 'main', x: 3, y: 0, w: 1, h: 1 };
-const recs = [row('a', 'qui', 'Quilted Armor', 2, 3, armorAt), row('g1', 'gxx', 'Small Gem', 1, 1, gemAt), row('g2', 'gxx', 'Small Gem', 1, 1, gemAt)];
-const tabsBlock = () => ({ version: 7, shelf: 0, tabs: [tab({ used: 7, places: [{ at: armorAt, code: 'qui', ids: ['a'] }, { at: gemAt, code: 'gxx', ids: ['g1', 'g2'] }] }), tab({ id: 't1', kind: 'plain' })] });
+let recs = [];
+const home = { a: armorAt, g1: gemAt, g2: gemAt };
+// a record in the cube has the position tab "cube" and no tab cell (card vaultglue): the tabs are drawn from the records
+const placesOf = (t) => {
+  const out = [];
+  for (const r of recs.filter((x) => x.at && x.at.tab === t)) {
+    const p = out.find((q) => q.at.x === r.at.x && q.at.y === r.at.y);
+    if (p) p.ids.push(r.id); else out.push({ at: r.at, code: r.code, ids: [r.id] });
+  }
+  return out;
+};
+const tabsBlock = () => ({ version: 7, shelf: 0, tabs: [tab({ places: placesOf('main') }), tab({ id: 't1', kind: 'plain', places: placesOf('t1') })] });
 let cube;
 const cubeView = () => ({ owned: cube.owned, code: cube.owned ? '' : 'nocube', maxInputs: 12, cols: 3, rows: 4, cver: cube.cver, slots: cube.slots.map((s) => Object.assign({ code: recs.find((r) => r.id === s.id).code, name: recs.find((r) => r.id === s.id).name, q: 2 }, s)) });
 const posts = [], sends = [];
 const get = async (p) => {
   if (p === '/api/ether') return { schema: 'watch.ether/1', enabled: false };
   if (p === '/api/vault/cube') return cubeView();
+  if (p === '/api/lootfilter') return lf;
+  if (p === '/api/vault/shop') return { locked: true };
   if (p.startsWith('/api/vault/item/')) { const r = recs.find((x) => x.id === decodeURIComponent(p.slice(16))); return r ? { item: r } : null; }
   if (p === '/api/reveals') return null;
   const q = new URLSearchParams(p.split('?')[1] || ''), tb = q.get('tab');
@@ -92,16 +105,28 @@ const get = async (p) => {
   return { schema: 'watch.vault/1', mode: 'on', hero: 'Sorc', total: items.length, offset: 0, limit: 200, items, kinds: [], types: [], marked: null,
     capacity: { count: recs.length, capacity: 400, pins: 0, pinLimit: 0, percent: 1, level: 'ok' }, upgrade: { available: false, currency: 'Ether', reason: 'x', max: 2400 }, tabs: tabsBlock() };
 };
-const post = async (route, body) => { posts.push({ route, body }); return { ok: true, version: 8 }; };
+const post = async (route, body) => {
+  posts.push({ route, body });
+  for (const m of (route === '/api/vault/move' && body.moves) || []) {
+    const r = recs.find((x) => x.id === m.id);
+    r.at = { tab: m.at.tab, x: m.at.x, y: m.at.y, w: r.w, h: r.h };
+    if (cube.slots.some((s) => s.id === m.id)) { cube.slots = cube.slots.filter((s) => s.id !== m.id); cube.cver++; }
+  }
+  return { ok: true, version: 8 };
+};
+let lf = null;
 let combineReply = { ok: false, code: 'cannot_yet', error: 'The cube cannot do this one yet' };
 const send = async (method, route, body) => {
   sends.push(body);
   if (body.op === 'put') {
     if (body.cver !== cube.cver) return { status: 409, body: { ok: false, code: 'stale', cube: cubeView() } };
-    for (const p of body.put) { const r = recs.find((x) => x.id === p.id); cube.slots.push({ id: p.id, x: p.x === undefined ? 2 : p.x, y: p.y === undefined ? 3 : p.y, w: r.w, h: r.h }); }
+    for (const p of body.put) {
+      const r = recs.find((x) => x.id === p.id), s = { id: p.id, x: p.x === undefined ? 2 : p.x, y: p.y === undefined ? 3 : p.y, w: r.w, h: r.h };
+      cube.slots.push(s); r.at = { tab: 'cube', x: s.x, y: s.y, w: s.w, h: s.h };
+    }
     cube.cver++; return { status: 200, body: { ok: true, cube: cubeView() } };
   }
-  if (body.op === 'take') { cube.slots = cube.slots.filter((s) => !body.take.includes(s.id)); cube.cver++; return { status: 200, body: { ok: true, cube: cubeView() } }; }
+  if (body.op === 'take') { cube.slots = cube.slots.filter((s) => !body.take.includes(s.id)); for (const id of body.take) recs.find((x) => x.id === id).at = home[id]; cube.cver++; return { status: 200, body: { ok: true, cube: cubeView() } }; }
   return { status: 200, body: combineReply };
 };
 let timers = [];
@@ -111,6 +136,7 @@ const runTimers = (ms) => { const due = timers.filter((t) => !t.dead && t.ms ===
 async function run(width) {
   const W = 'w' + width + ': ';
   cube = { owned: false, cver: 0, slots: [] };
+  recs = [row('a', 'qui', 'Quilted Armor', 2, 3, armorAt), row('g1', 'gxx', 'Small Gem', 1, 1, gemAt), row('g2', 'gxx', 'Small Gem', 1, 1, gemAt)];
   for (const k of Object.keys(bus)) delete bus[k];
   doc.d2vaultTabs = null; timers = []; posts.length = 0; sends.length = 0;
   const scrolls = [];
@@ -127,6 +153,14 @@ async function run(width) {
   eq(body.children.map((n) => n.dataset.key || n.className.split(' ')[0]), ['vt-main', 'cube-slot', 'vt-detail'], W + 'grid, cube slot, preview in that order');
   ok(body.dataset.tabgrid === '1', W + 'a grid tab lays out in one flow');
   ok(!ctl.children.some((b) => b.dataset.ctl === 'cube'), W + 'before the cube: no Cube button');
+  // the filter's on/off lives in the pinned top bar once the filter is revealed (card vaultglue)
+  lf = { locked: false, seq: 1, filter: { on: true } };
+  mountShop({ doc, root, texts: T, get, send });
+  await tick(); await tick();
+  doc.dispatchEvent({ type: 'd2:vault-tabs', detail: doc.d2vaultTabs }); await tick();
+  const fbs = ctl.children.filter((b) => b.dataset.ctl === 'filter');
+  ok(fbs.length === 1 && /Filter/.test(text(fbs[0])) && /\bon\b/.test(text(fbs[0])) && fbs[0].dataset.on === '1', W + 'one Filter on button in the top bar: ' + fbs.map(text).join('|'));
+  ok(fbs[0] && /\(on\)/.test(fbs[0].attrs['aria-label'] || ''), W + 'the Filter button names its state');
   ok(c.panel.hidden, W + 'before the cube: no panel');
   const aside = body.children[2];
   ok(!aside.hidden && /Point at an item/.test(text(aside)), W + 'the preview sits beside the grid with its hint: ' + text(aside));
@@ -173,10 +207,11 @@ async function run(width) {
   ok(!posts.some((p) => p.route === '/api/vault/move'), W + 'a put moves nothing in the vault');
   cb = ctl.children.find((b) => b.dataset.ctl === 'cube');
   ok(/Cube \(1\)/.test(text(cb)), W + 'the button counts what is inside: ' + text(cb));
-  ok(page.grid.children.find((x) => x.dataset.vid === 'a').dataset.incube === 'all', W + 'its vault place is drawn as in the cube');
+  await tick(); await tick();
+  ok(!page.grid.children.some((x) => x.dataset.vid === 'a' || x.dataset.incube), W + 'its vault cells are free while it is in the cube: no dimmed ghost');
   ok(find('vc-item-a'), W + 'the cube draws it');
 
-  // drag it out of the cube, hold over tab t1 for 0.6 s, drop on t1's grid: a vault move, then a take
+  // drag it out of the cube, hold over tab t1 for 0.6 s, drop on t1's grid: one vault move takes it out of the cube
   await fire(find('vc-item-a'), 'pointerdown', { clientX: 460, clientY: 110 });
   await docFire('pointermove', { clientX: 100, clientY: 5 });
   ok(scrolls.includes(-16), W + 'the page scrolls near the top edge');
@@ -186,7 +221,7 @@ async function run(width) {
   await docFire('pointermove', { clientX: 210, clientY: 260 });
   await docFire('pointerup', {}); await tick(); await tick();
   eq(posts.filter((p) => p.route === '/api/vault/move').pop(), { route: '/api/vault/move', body: { ver: 7, moves: [{ id: 'a', at: { tab: 't1', x: 4, y: 3 } }] } }, W + 'the drop on tab 1 is one vault move');
-  eq(sends.filter((b) => b.op).pop(), { op: 'take', cver: 1, take: ['a'] }, W + 'then the cube lets it go');
+  ok(!sends.some((b) => b.op === 'take'), W + 'no take: the vault move took it out of the cube');
   ok(!find('vc-item-a'), W + 'the cube is empty again');
 
   // Combine: the honest refusal of a random row

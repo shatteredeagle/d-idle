@@ -34,7 +34,7 @@ Suggested wording, neutral: "We keep a fork of d2d for an idle-play bot. Part 1 
 | F11 | vault gold pay / credit, price | d.idle only | S to M | built, one flaky test | keep fork-only |
 | F12 | direct equip verbs | d.idle only | S to M | built | keep fork-only |
 | F13 | `--ladder-runewords` | deliberate deviation | S | built, off everywhere | offer, expect decline |
-| F14 | atomic save | data-loss fix | M | PREPARED `prep/F14`: test fails on upstream main, passes with it ([prs/F14.md](prs/F14.md)) | offer first of Part 2 |
+| F14 | atomic save | data-loss fix | M | PREPARED `prep/F14-fix` (`5a66df37f`): test fails on upstream main, passes with it; presubmit --quick 0 FAIL; full presubmit pending ([prs/F14.md](prs/F14.md)) | offer first of Part 2 |
 | F15 | `cube make` dry transmute | tooling | S to M | built, not rolled out | offer after I1..I6 |
 | M1 | modding API issue: draft, not posted ([drafts/issue-modding-api.md](drafts/issue-modding-api.md)) | issue | - | draft 2026-11-29 (card modapiissue): options A-F, staged plan built on devctl | post only on the user's go; frames F1..F9 as one direction question |
 

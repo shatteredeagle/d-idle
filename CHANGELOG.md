@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into vaultglue <!--sg:agent/vaultglue-->
+- Merge branch 'main' into sorccards <!--sg:agent/sorccards-->
+- sorcstall: task card TASK-1325 and levelplan3 section 10 <!--sg:agent/sorcstall-->
 - Merge branch 'main' into sorcproof2 <!--sg:agent/sorcproof2-->
 - Merge branch 'main' into vaultcubedrawer <!--sg:agent/vaultcubedrawer-->
 - Merge branch 'main' into vaultfilterbase <!--sg:agent/vaultfilterbase-->

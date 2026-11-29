@@ -1,24 +1,27 @@
 package vaultcube
 
 import (
+	"errors"
 	"fmt"
+	"hash/fnv"
 	"slices"
 
 	"d2lod-bot/internal/vault"
+	"d2lod-bot/internal/vaultplace"
+	"d2lod-bot/internal/vaulttabs"
 )
 
-// The cube's contents (card vaultcubedrawer). What the player drags into the cube stays there across reloads and
-// restarts: the journal keeps one Slot per record with its cell in the cube's grid, and a cube version (CVer) that every
-// change bumps so a page that drew an older cube is refused as stale. A record in the cube keeps its vault position:
-// the vault store knows nothing of the cube (a position is vault-side only), so its tab cell stays taken and the page
-// draws it there as "in the cube". Combine settles the slots: the inputs it consumed leave, the outputs come in at the
-// first free cells (a result the cube has no room for stays where the player chain put it).
+// The cube's contents (card vaultcubedrawer; since card vaultglue they live in the vault store). The cube is a place the
+// vault knows (vault.CubeTab): a record put in the cube moves there and FREES its tab cell, as in the game; out of the
+// cube it takes a free place again, through the player chain, else the shelf. Nothing about the cube's contents is kept
+// in the journal. The cube version (CVer) is a fingerprint of what the cube holds and where, so a page that drew another
+// cube is refused as stale while a change elsewhere in the vault (a drop recorded) is not. Combine puts its outputs into
+// the first free cube cells (addOutput).
 
-// Cols and Rows are the cube's grid. S: the Horadric Cube's 3 by 4 inventory (the game's layout table, read for the
-// stash and the pack in internal/data/layout.go; the cube page entry itself not re-read here).
+// Cols and Rows are the cube's grid (vault.CubeCols by vault.CubeRows).
 const (
-	Cols = 3
-	Rows = 4
+	Cols = vault.CubeCols
+	Rows = vault.CubeRows
 )
 
 // Slot is one record in the cube at its top-left cell; W and H are its footprint from the game's item table.
@@ -45,7 +48,7 @@ type Put struct {
 	Y  *int   `json:"y,omitempty"`
 }
 
-// Typed refusals of the slot changes (besides ErrOff, ErrNoCube, ErrMeasured, ErrInput and ErrStale).
+// Typed refusals of the slot changes (besides ErrOff, ErrNoCube, ErrMeasured, ErrInput, ErrBusy and ErrStale).
 var (
 	ErrOverlap   = &Error{Code: "overlap"}   // the cell is taken by another item in the cube
 	ErrOutside   = &Error{Code: "outside"}   // the item would stick out of the cube's grid
@@ -59,6 +62,9 @@ const (
 	OpPut     = "put"
 	OpTake    = "take"
 )
+
+// WhereCube is the Order.Where of an output that went into the cube.
+const WhereCube = vault.CubeTab
 
 // slotGate is the gate of a slot change: tabs on, the cube owned, not a measured run. The cube verb is not needed to
 // fill the cube.
@@ -78,15 +84,32 @@ func (d *Desk) slotGate() (*vault.Store, error) {
 	return st, nil
 }
 
-// liveSlots drops the slots whose record is gone or no longer live (sold, kept, discarded by another path).
-func liveSlots(st *vault.Store, in []Slot) []Slot {
-	out := make([]Slot, 0, len(in))
-	for _, s := range in {
-		if r, ok := st.Get(s.ID); ok && r.State.Live() {
-			out = append(out, s)
-		}
+// cubeSlots is what the cube holds now, in reading order.
+func cubeSlots(st *vault.Store) []Slot {
+	o, err := st.Occupancy(vault.CubeTab)
+	if err != nil {
+		return nil
+	}
+	out := make([]Slot, 0, len(o.Items))
+	for _, p := range o.Items {
+		out = append(out, Slot{ID: p.ID, X: p.At.X, Y: p.At.Y, W: p.At.W, H: p.At.H})
 	}
 	return out
+}
+
+// cubeVer is the fingerprint of the cube's contents; 0 is the empty cube.
+func cubeVer(slots []SlotView) uint64 {
+	if len(slots) == 0 {
+		return 0
+	}
+	h := fnv.New64a()
+	for _, s := range slots {
+		fmt.Fprintf(h, "%s@%d,%d;", s.ID, s.X, s.Y)
+	}
+	if v := h.Sum64(); v != 0 {
+		return v
+	}
+	return 1
 }
 
 func overlaps(a Slot, x, y, w, h int) bool {
@@ -125,9 +148,9 @@ func (d *Desk) size(code string) (int, int, bool) {
 	return d.Size(code)
 }
 
-// Slots changes the cube's contents: op put places records (all or none), op take removes them. cver is the cube
-// version the page drew; a change in between refuses as stale and nothing is written. Every change is one journal
-// write and one log line ("vault cube: put ..." / "vault cube: take ...").
+// Slots changes the cube's contents: op put places records (all or none), op take sends them back to the vault. cver is
+// the cube version the page drew; a change of the cube in between refuses as stale and nothing moves. Every change is one
+// vault `move` line and one log line ("vault cube: put ..." / "vault cube: take ...").
 func (d *Desk) Slots(r Request) (View, error) {
 	d.mu.Lock()
 	defer d.mu.Unlock()
@@ -135,132 +158,163 @@ func (d *Desk) Slots(r Request) (View, error) {
 	if err != nil {
 		return View{}, err
 	}
-	j, err := d.journal()
-	if err != nil {
-		return View{}, err
-	}
 	if a, _ := d.find((*Order).active); a != nil {
 		return View{}, cubeErr(ErrBusy, "the cube is combining: wait a moment")
 	}
-	if r.CVer != j.CVer {
+	if r.CVer != cubeVer(slotViews(st)) {
 		return View{}, cubeErr(ErrStale, "the cube changed: look again")
 	}
-	slots := liveSlots(st, j.Slots)
+	slots := cubeSlots(st)
 	var line string
 	switch r.Op {
 	case OpTake:
-		if len(r.Take) == 0 {
-			return View{}, cubeErr(ErrInput, "name the items to take out of the cube")
-		}
-		for _, id := range r.Take {
-			i := slices.IndexFunc(slots, func(s Slot) bool { return s.ID == id })
-			if i < 0 {
-				return View{}, cubeErr(ErrInput, "%s is not in the cube", id)
-			}
-			slots = slices.Delete(slots, i, i+1)
-		}
-		line = fmt.Sprintf("take %v", r.Take)
+		line, err = d.take(st, slots, r.Take)
 	case OpPut:
-		if slots, line, err = d.put1(st, slots, r.Put); err != nil {
-			return View{}, err
-		}
+		line, err = d.putSlots(st, slots, r.Put)
 	default:
-		return View{}, cubeErr(ErrInput, "op is put or take")
+		err = cubeErr(ErrInput, "op is put or take")
 	}
-	next := *j
-	next.Slots, next.CVer = slots, j.CVer+1
-	if err := d.save(&next); err != nil {
-		return View{}, cubeErr(ErrJournal, "the cube could not be saved (%v): nothing moved", err)
+	if err != nil {
+		return View{}, err
 	}
-	d.log("%s (cube version %d)", line, next.CVer)
-	return d.viewLocked(), nil
+	v := d.viewLocked()
+	d.log("%s (cube version %d)", line, v.CVer)
+	return v, nil
 }
 
-// put1 places every put or none. A record already in the cube moves inside it.
-func (d *Desk) put1(st *vault.Store, slots []Slot, puts []Put) ([]Slot, string, error) {
+// putSlots places every put or none. A record already in the cube moves inside it; a record from a tab frees its cell.
+func (d *Desk) putSlots(st *vault.Store, slots []Slot, puts []Put) (string, error) {
 	if len(puts) == 0 {
-		return nil, "", cubeErr(ErrInput, "name the items to put into the cube")
+		return "", cubeErr(ErrInput, "name the items to put into the cube")
 	}
 	moving := make([]string, 0, len(puts))
 	for _, p := range puts {
 		if slices.Contains(moving, p.ID) {
-			return nil, "", cubeErr(ErrInput, "%s is put twice", p.ID)
+			return "", cubeErr(ErrInput, "%s is put twice", p.ID)
 		}
 		moving = append(moving, p.ID)
 	}
 	occ := slices.DeleteFunc(slices.Clone(slots), func(s Slot) bool { return slices.Contains(moving, s.ID) })
 	line := "put"
+	moves := make([]vault.Move, 0, len(puts))
 	for _, p := range puts {
 		rec, ok := st.Get(p.ID)
 		switch {
 		case !ok || !rec.State.Live():
-			return nil, "", cubeErr(ErrInput, "%s is not in the vault", p.ID)
+			return "", cubeErr(ErrInput, "%s is not in the vault", p.ID)
 		case rec.State != vault.Recorded || rec.Hold != "" || rec.Stage != "" || rec.InFlight || rec.RevQ:
-			return nil, "", cubeErr(ErrInput, "the %s is busy (%s): let it finish first", label(rec), rec.Status())
+			return "", cubeErr(ErrInput, "the %s is busy (%s): let it finish first", label(rec), rec.Status())
 		case rec.Pin:
-			return nil, "", cubeErr(ErrInput, "the %s is pinned: unpin it to cube it", label(rec))
+			return "", cubeErr(ErrInput, "the %s is pinned: unpin it to cube it", label(rec))
 		}
 		w, h, ok := d.size(rec.Code)
 		if !ok || w < 1 || h < 1 {
-			return nil, "", cubeErr(ErrFootprint, "the size of the %s is not known here", label(rec))
+			return "", cubeErr(ErrFootprint, "the size of the %s is not known here", label(rec))
 		}
 		var x, y int
 		if p.X == nil || p.Y == nil {
 			if x, y, ok = FirstFit(occ, w, h); !ok {
-				return nil, "", cubeErr(ErrFull, "the cube has no room for the %s: take something out first", label(rec))
+				return "", cubeErr(ErrFull, "the cube has no room for the %s: take something out first", label(rec))
 			}
 		} else {
 			x, y = *p.X, *p.Y
 			if e := fits(occ, x, y, w, h); e != nil {
 				if e == ErrOutside {
-					return nil, "", cubeErr(ErrOutside, "the %s does not fit there: it is %d by %d", label(rec), w, h)
+					return "", cubeErr(ErrOutside, "the %s does not fit there: it is %d by %d", label(rec), w, h)
 				}
-				return nil, "", cubeErr(ErrOverlap, "that place in the cube is taken")
+				return "", cubeErr(ErrOverlap, "that place in the cube is taken")
 			}
 		}
-		if len(occ) >= Cols*Rows {
-			return nil, "", cubeErr(ErrFull, "the cube is full")
-		}
 		occ = append(occ, Slot{ID: p.ID, X: x, Y: y, W: w, H: h})
+		moves = append(moves, vault.Move{ID: p.ID, At: vault.At{Tab: vault.CubeTab, X: x, Y: y, W: w, H: h}})
 		line += fmt.Sprintf(" %s at %d,%d", p.ID, x, y)
 	}
-	return occ, line, nil
+	if err := st.Move(moves, 0); err != nil {
+		return "", storeErr(err)
+	}
+	return line, nil
 }
 
-// settleSlots is the cube after a finished order (callers hold mu): the consumed inputs leave, the outputs come in at
-// the first free cells while there is room. A failed order leaves the cube as it was.
-func (d *Desk) settleSlots(st *vault.Store, o *Order) {
-	j, err := d.journal()
-	if err != nil {
-		return
+// take sends records out of the cube through the player chain (claimers, main, plain tabs, any grid tab with room); a
+// record with no room anywhere goes to the shelf (never lost). All or none; a plan gone stale is planned once more.
+func (d *Desk) take(st *vault.Store, slots []Slot, ids []string) (string, error) {
+	if len(ids) == 0 {
+		return "", cubeErr(ErrInput, "name the items to take out of the cube")
 	}
-	gone := make([]string, 0, len(o.Consumed))
-	for _, i := range o.Consumed {
-		gone = append(gone, o.Inputs[i])
-	}
-	slots := slices.DeleteFunc(liveSlots(st, j.Slots), func(s Slot) bool { return slices.Contains(gone, s.ID) })
-	for _, id := range o.Made {
-		r, ok := st.Get(id)
-		if !ok || slices.ContainsFunc(slots, func(s Slot) bool { return s.ID == id }) {
-			continue
-		}
-		w, h, ok := d.size(r.Code)
-		if !ok {
-			continue
-		}
-		if x, y, ok := FirstFit(slots, w, h); ok {
-			slots = append(slots, Slot{ID: id, X: x, Y: y, W: w, H: h})
+	for i, id := range ids {
+		if !slices.ContainsFunc(slots, func(s Slot) bool { return s.ID == id }) || slices.Contains(ids[:i], id) {
+			return "", cubeErr(ErrInput, "%s is not in the cube", id)
 		}
 	}
-	next := *j
-	next.Slots, next.CVer = slots, j.CVer+1
-	if err := d.save(&next); err != nil {
-		d.log("order %s: the cube contents could not be written (%v)", o.ID, err)
+	var err error
+	for try := 0; try < 2; try++ {
+		ver, moves := d.planTake(st, ids)
+		if err = st.Move(moves, ver); err == nil {
+			line := "take"
+			for _, m := range moves {
+				line += fmt.Sprintf(" %s to %s", m.ID, m.At.Tab)
+			}
+			return line, nil
+		}
+		if !errors.Is(err, vault.ErrStale) {
+			break
+		}
 	}
+	return "", storeErr(err)
 }
 
-// slotViews is the cube's contents for the page (live records only).
-func slotViews(st *vault.Store, slots []Slot) []SlotView {
+// planTake places each record as the player chain would, one after the other (each takes room the next cannot have).
+func (d *Desk) planTake(st *vault.Store, ids []string) (uint64, []vault.Move) {
+	ver, tabs, lay := vaulttabs.Input(st)
+	moves := make([]vault.Move, 0, len(ids))
+	for _, id := range ids {
+		rec, _ := st.Get(id)
+		at := vault.At{Tab: vault.ShelfTab}
+		if w, h, ok := d.size(rec.Code); ok && d.Placer != nil {
+			if dec := d.Placer.PlanPlayer(vaulttabs.Item(rec.Item), vaultplace.Footprint{W: w, H: h}, tabs, lay); dec.Outcome == vaultplace.Place {
+				at = vaulttabs.StoreAt(dec.At)
+				lay[at.Tab] = append(lay[at.Tab], vaultplace.Unit{ID: id, At: dec.At, Hash: rec.Hash, Code: rec.Code, Types: rec.Chain})
+			}
+		}
+		moves = append(moves, vault.Move{ID: id, At: at})
+	}
+	return ver, moves
+}
+
+// storeErr maps a refused vault move to a typed cube refusal.
+func storeErr(err error) error {
+	switch {
+	case errors.Is(err, vault.ErrStale):
+		return cubeErr(ErrStale, "the vault changed: look again")
+	case errors.Is(err, vault.ErrPlace):
+		if vault.PlaceKind(err) == vault.PosOutside {
+			return cubeErr(ErrOutside, "%v", err)
+		}
+		return cubeErr(ErrOverlap, "that place is taken: look again")
+	case errors.Is(err, vault.ErrTabsOff):
+		return cubeErr(ErrOff, "the vault cube needs vault tabs (loot.vaultTabs 0)")
+	}
+	return cubeErr(ErrInput, "%v", err)
+}
+
+// addOutput records one Combine output: into the first free cube cells when the vault has tabs and the size is known,
+// else (and when the cube has no room) through the player chain.
+func (d *Desk) addOutput(st *vault.Store, it vault.Item) (*vault.Rec, string, error) {
+	if st.TabsOn() {
+		if w, h, ok := d.size(it.Code); ok {
+			if x, y, ok := FirstFit(cubeSlots(st), w, h); ok {
+				if rec, err := st.AddAt(it, &vault.At{Tab: vault.CubeTab, X: x, Y: y, W: w, H: h}, 0); err == nil {
+					return rec, WhereCube, nil
+				}
+			}
+		}
+	}
+	return vaulttabs.AddPlayer(d.Placer, d.Size, st, it)
+}
+
+// slotViews is the cube's contents for the page.
+func slotViews(st *vault.Store) []SlotView {
+	slots := cubeSlots(st)
 	out := make([]SlotView, 0, len(slots))
 	for _, s := range slots {
 		r, ok := st.Get(s.ID)

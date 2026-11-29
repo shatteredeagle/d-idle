@@ -262,6 +262,8 @@
   .vs-sheet[hidden], .vs-ext[hidden] { display: none; }
   .vs-mark { font-size: var(--d-fs-0); color: var(--d-text-2); }
   .vs-funnel[data-on="1"] { color: var(--d-accent-text); font-weight: 650; }
+  .vs-filterbtn .vs-fstate { color: var(--d-text-2); }
+  .vs-filterbtn[data-on="1"] .vs-fstate { color: var(--d-accent-text); font-weight: 650; }
   .vs-shopbtn { font-weight: 650; }
   .vs-ext { display: flex; flex-wrap: wrap; align-items: center; gap: var(--d-sp-2); padding: var(--d-sp-2) var(--d-sp-4); border-block-end: var(--d-bw) solid var(--d-line); background: var(--d-surface-0); }
   .vs-extline, .vs-note, .vs-why { font-size: var(--d-fs-1); color: var(--d-text-2); overflow-wrap: anywhere; margin: 0; }
@@ -312,8 +314,6 @@
     .vt-body:not([data-tabgrid="1"]) > .vt-cubeslot { position: sticky; inset-block-start: 0; align-self: start; padding: var(--d-sp-3) var(--d-sp-2); }
   }
   @media (max-width: 759px) { .vt-body:not([data-tabgrid="1"]) > .vt-cubeslot { order: -1; padding: var(--d-sp-2); } }
-  .vt-cell[data-incube="all"] { opacity: .35; outline: 1px dashed var(--d-ornament, var(--d-line-strong)); outline-offset: -3px; }
-  .vt-cell[data-incube="some"] { outline: 1px dashed var(--d-ornament, var(--d-line-strong)); outline-offset: -3px; }
   .vt-peek { align-content: start; padding: var(--d-sp-2) var(--d-sp-3); }
   .vt-peek-empty { margin: 0; color: var(--d-text-2); font-size: var(--d-fs-1); }
   .vt-peek-tag { color: var(--d-text-3, var(--d-text-2)); font-size: var(--d-fs-0); text-transform: uppercase; letter-spacing: .04em; }
