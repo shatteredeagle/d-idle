@@ -108,6 +108,7 @@
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
 | tabsscen | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`internal/scenario/`<br>`tools/uishots/`<br>`tools/uishots.sh`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tablisten_test.go` | - |
+| forkrebase3 | in-progress | - | `docs/probes/fork-rebase-20261130.md` | `fork-branch:didle/rebase-20261130`<br>`d2d-lab-binary` |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -248,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- fc82fbbbf 11-29 11:16 `Merge agent/forkrebase3: Merge branch 'main' into forkrebase3` (forkrebase3)
+- e5af5f93c 11-29 11:14 `Merge branch 'main' into forkrebase3` (-)
 - c52d3dc6c 11-29 10:55 `Merge agent/forksyncdoc: Merge branch 'main' into forksyncdoc` (forksyncdoc)
 - afb2159b7 11-29 10:53 `Merge branch 'main' into forksyncdoc` (-)
 - b20a29207 11-29 10:44 `Merge agent/upstreamindex: upstreamindex: card result and criteria` (upstreamindex)
@@ -256,6 +259,4 @@
 - c937d8ab9 11-29 09:43 `Merge agent/wordsexec: wordsexec: gofmt test` (wordsexec)
 - 925b8d420 11-29 08:58 `Merge agent/ledenable6: darklaunch: loot.vaultTabs enabled (pal19 2h window closed clean)` (ledenable6)
 - c56f2d264 11-29 08:50 `Merge agent/wordsui: Merge branch 'main' into wordsui` (wordsui)
-- 66cdffeea 11-29 08:49 `Merge branch 'main' into wordsui` (-)
-- 77af54b0b 11-29 08:43 `Merge agent/wordsreveal: wordsreveal: the wire test clears the vault another test may have wired` (wordsreveal)
 <!-- statusgen:end -->
