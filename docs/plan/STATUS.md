@@ -110,6 +110,7 @@
 | tabsscen | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`internal/scenario/`<br>`tools/uishots/`<br>`tools/uishots.sh`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tablisten_test.go` | - |
 | wordsdata | proposed | - | `data/loadout/`<br>`internal/loadout/` | - |
 | wordsreveal | proposed | - | `internal/loadoutwords/`<br>`data/unlocks/ladder.json`<br>`internal/unlock/ladder.go`<br>`internal/watch/loadoutapi.go`<br>`internal/watch/loadoutwordsapi.go`<br>`internal/watch/loadoutwordsapi_test.go`<br>`internal/watch/unlock.go`<br>`cmd/d2bot/loadoutwordswire.go`<br>`cmd/d2bot/loadoutwordswire_test.go`<br>`cmd/d2bot/loadoutwire.go`<br>`cmd/d2bot/ladder.go`<br>`docs/loadout-words.md` | - |
+| wordsui | proposed | - | `internal/watch/web/loadout.js`<br>`internal/watch/web/loadout.css`<br>`internal/watch/loadoutui.go`<br>`tools/uishots/fixtures_loadout.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -250,6 +251,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- c56f2d264 11-29 08:50 `Merge agent/wordsui: Merge branch 'main' into wordsui` (wordsui)
+- 66cdffeea 11-29 08:49 `Merge branch 'main' into wordsui` (-)
 - 77af54b0b 11-29 08:43 `Merge agent/wordsreveal: wordsreveal: the wire test clears the vault another test may have wired` (wordsreveal)
 - 67bdc7b0b 11-29 08:39 `Merge agent/wordsdata: wordsdata: card result` (wordsdata)
 - badfeff4d 11-29 08:00 `Merge agent/tabsscen: Merge branch 'main' into tabsscen` (tabsscen)
@@ -258,6 +261,4 @@
 - a23336c49 11-29 07:32 `Merge agent/imgroll3-cont2: Merge branch 'main' into imgroll3-cont2` (imgroll3-cont2)
 - 1cdcf031f 11-29 07:30 `Merge branch 'main' into imgroll3-cont2` (-)
 - 78e5bf9df 11-29 07:12 `Merge agent/sorcproof: Merge remote-tracking branch 'origin/main' into agent/sorcproof` (sorcproof)
-- 3237850ae 11-29 06:55 `Merge remote-tracking branch 'origin/main' into agent/sorcproof` (-)
-- 108bba3c6 11-29 05:56 `Merge agent/loadoutapi: loadoutwire, loadouteditor: docs/loadout.md, cards ticked with results (offline only)` (loadoutapi)
 <!-- statusgen:end -->
