@@ -18,14 +18,12 @@ import (
 // create key or any compare. The store keeps the structural invariants (inside the grid, no overlap, stacks of one
 // content and at most StackDepth units, known tab); where a drop SHOULD go is the placer's (card tabplace).
 
-// Tab kinds. "affinity" is a plain tab with an affinity tier bought; gems, runes and other are currency tabs.
+// Tab kinds, as the placer (internal/vaultplace) reads them: main and plain are grids; an affinity tab is a plain tab with
+// an affinity (Aff, AffTier); any other kind is a currency tab named by its currency id in data/vault/tabs.json ("gems",
+// "runes"), drawn as named slots.
 const (
-	KindMain     = "main"
-	KindPlain    = "plain"
-	KindAffinity = "affinity"
-	KindGems     = "gems"
-	KindRunes    = "runes"
-	KindOther    = "other"
+	KindMain  = "main"
+	KindPlain = "plain"
 )
 
 const (
@@ -66,7 +64,7 @@ type Tab struct {
 }
 
 // Grid reports whether the tab is a grid of cells (main, plain, affinity) rather than named slots.
-func (t Tab) Grid() bool { return t.Kind == KindMain || t.Kind == KindPlain || t.Kind == KindAffinity }
+func (t Tab) Grid() bool { return t.Kind == KindMain || t.Kind == KindPlain }
 
 // At is a position: Tab plus a rectangle (X, Y from the top left, W by H the item's footprint, stored so occupancy is
 // rebuilt without the game tables) on a grid tab, or Tab plus Slot (the item's base code) on a currency tab.
@@ -446,15 +444,13 @@ func validTabID(id string) bool {
 	return true
 }
 
-// applyTab creates or updates a tab. The id and the geometry never change; the kind changes only between plain and
-// affinity (an affinity bought or given back); there is exactly one main tab.
+// applyTab creates or updates a tab. The id, the kind and the geometry never change (an affinity is Aff and AffTier on a
+// plain tab); there is exactly one main tab.
 func (s *Store) applyTab(t *Tab) error {
 	if t == nil || !validTabID(t.ID) || len(t.Name) > 40 || len(t.Aff) > maxAff || t.AffTier < 0 || t.CapTier < 0 {
 		return fmt.Errorf("%w: bad tab line", ErrTab)
 	}
-	switch t.Kind {
-	case KindMain, KindPlain, KindAffinity, KindGems, KindRunes, KindOther:
-	default:
+	if !validTabID(t.Kind) {
 		return fmt.Errorf("%w: kind %q", ErrTab, t.Kind)
 	}
 	if len(t.Aff) > 0 && !json.Valid(t.Aff) {
@@ -467,9 +463,13 @@ func (s *Store) applyTab(t *Tab) error {
 	if string(nt.Aff) == "null" {
 		nt.Aff = nil
 	}
+	cur := s.tabByID(t.ID)
 	if nt.Grid() {
 		if nt.Cols == 0 && nt.Rows == 0 {
 			nt.Cols, nt.Rows = DefaultCols, DefaultRows
+			if cur != nil { // a rename or an affinity line need not repeat the grid
+				nt.Cols, nt.Rows = cur.Cols, cur.Rows
+			}
 		}
 		if nt.Cols < 1 || nt.Rows < 1 || nt.Cols > maxGrid || nt.Rows > maxGrid {
 			return fmt.Errorf("%w: grid %dx%d", ErrTab, nt.Cols, nt.Rows)
@@ -477,9 +477,8 @@ func (s *Store) applyTab(t *Tab) error {
 	} else {
 		nt.Cols, nt.Rows = 0, 0
 	}
-	if cur := s.tabByID(t.ID); cur != nil {
-		plainish := func(k string) bool { return k == KindPlain || k == KindAffinity }
-		if cur.Kind != nt.Kind && !(plainish(cur.Kind) && plainish(nt.Kind)) {
+	if cur != nil {
+		if cur.Kind != nt.Kind {
 			return fmt.Errorf("%w: %s is %s, not %s", ErrTab, cur.ID, cur.Kind, nt.Kind)
 		}
 		if cur.Cols != nt.Cols || cur.Rows != nt.Rows {

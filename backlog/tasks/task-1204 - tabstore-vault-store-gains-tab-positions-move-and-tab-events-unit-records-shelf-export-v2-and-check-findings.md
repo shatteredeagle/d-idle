@@ -16,7 +16,7 @@ lane: now
 ship: dark
 evidence: go test ./internal/vault -run Tab (replay both directions, torn lines, occupancy property test); vault check findings overlap/outside/stack/unknown-tab; knob loot.vaultTabs flips with a 2 h sandbox window
 owns:
-  - "internal/vault"
+  - "internal/vault/"
   - "cmd/d2bot/opscmd.go"
   - "cmd/d2bot/opsvault_test.go"
   - "cmd/d2bot/vaultpage.go"

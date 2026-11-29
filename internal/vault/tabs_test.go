@@ -157,9 +157,9 @@ func TestTabEventsAndCurrencySlots(t *testing.T) {
 	on := true
 	dir := t.TempDir()
 	s := openTabs(t, dir, "paladin", &on)
-	must(t, s.SetTab(Tab{ID: "gems", Kind: KindGems, Name: "Gems", CapTier: 1}, "order shop-1"))
-	must(t, s.SetTab(Tab{ID: "t1", Kind: KindAffinity, AffTier: 1, Aff: json.RawMessage(`{"v":1,"cells":{"rare":["rare"]}}`)}, "order shop-2"))
-	if err := s.SetTab(Tab{ID: "t1", Kind: KindGems}, "x"); !errors.Is(err, ErrTab) {
+	must(t, s.SetTab(Tab{ID: "gems", Kind: "gems", Name: "Gems", CapTier: 1}, "order shop-1"))
+	must(t, s.SetTab(Tab{ID: "t1", Kind: KindPlain, AffTier: 1, Aff: json.RawMessage(`{"v":1,"cells":{"rare":["rare"]}}`)}, "order shop-2"))
+	if err := s.SetTab(Tab{ID: "t1", Kind: "gems"}, "x"); !errors.Is(err, ErrTab) {
 		t.Fatalf("kind change: %v", err)
 	}
 	if err := s.SetTab(Tab{ID: "t2", Kind: KindPlain, Cols: 10, Rows: 10}, "x"); !errors.Is(err, ErrTab) {
@@ -183,7 +183,7 @@ func TestTabEventsAndCurrencySlots(t *testing.T) {
 		t.Fatalf("partial order: %v", err)
 	}
 	tabs := s.Tabs()
-	if tabs[0].ID != "gems" || tabs[0].Order != 0 || tabs[2].ID != MainTab || tabs[1].Kind != KindAffinity || string(tabs[1].Aff) == "" {
+	if tabs[0].ID != "gems" || tabs[0].Order != 0 || tabs[2].ID != MainTab || tabs[1].AffTier != 1 || string(tabs[1].Aff) == "" {
 		t.Fatalf("tabs: %+v", tabs)
 	}
 	o, err := s.Occupancy("gems")
