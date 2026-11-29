@@ -16,9 +16,9 @@ lane: next
 ship: on
 evidence: five failed graduation merges on 2026-11-28 all conflicted on the RetiredKnobs line; go test ./internal/env passes with the new per-knob files
 owns:
-  - "internal/env"
+  - "internal/env/"
   - "docs/process/dark-launch.md"
-  - "tools/darklaunch"
+  - "tools/darklaunch/"
 exclusive: []
 contracts: []
 result: "Per-knob retired_*.go files register through env.retire; historical line kept; resource.skillCapPerLevel (retired in ledger, unregistered) now registered. Offline tests only."
