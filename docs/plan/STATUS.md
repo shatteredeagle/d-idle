@@ -96,7 +96,6 @@
 | layoutgrad | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go`<br>`internal/d2denv/`<br>`data/darklaunch/quests.layoutRead.json`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/knobs.md` | - |
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | tabstore | proposed | - | `internal/vault/`<br>`cmd/d2bot/opscmd.go`<br>`cmd/d2bot/opsvault_test.go`<br>`cmd/d2bot/vaultpage.go`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`data/darklaunch/loot.vaultTabs.json`<br>`docs/vault.md` | - |
-| filterscope | proposed | - | `internal/lootrules/`<br>`internal/watch/lootfilterapi.go`<br>`internal/watch/lootfilterapi_test.go`<br>`docs/lootrules.md` | - |
 | forkcube | proposed | - | `internal/d2dctl/` | `fork-branch:forkcube`<br>`d2d-lab-binary` |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
