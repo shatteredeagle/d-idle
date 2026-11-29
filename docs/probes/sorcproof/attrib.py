@@ -19,11 +19,10 @@ SKILLS = [  # (skill, delivery tuple from capabilities.json, the line kind that 
     ("Ice Bolt", "damage unit tap (projectile)", "kill"),
     ("Ice Blast", "damage unit tap (projectile)", "kill"),
     ("Glacial Spike", "damage unit tap (projectile)", "kill"),
-    ("Fire Bolt", "damage unit tap (projectile)", "kill"),
     ("Frost Nova", "damage self tap (nova)", "kill"),
-    ("Blizzard", "damage point tap (ground)", "kill"),
     ("Static Field", "damage self tap", "kill"),
     ("Frozen Armor", "upkeep self tap, observe state", "buff"),
+    ("Energy Shield", "upkeep self tap, observe state", "buff"),
     ("Teleport", "move", "move"),
 ]
 
