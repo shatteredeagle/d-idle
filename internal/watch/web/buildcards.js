@@ -155,7 +155,30 @@
     return S.open(doc, Object.assign({ confirmText: 'Choose and lock' }, o));
   }
 
-  const api = { chooseSheet, stars, ratingRow, sourceWord, cardNode, detailNode, variantNode, openSheet };
+  // The per-hero Auto-spend switch of a locked build (card autoallocgrad). st is GET /api/hero/build's state; null when no
+  // build is locked or the bot does not send the field (an older bot: the page works without it). o.onToggle(wantOn, button).
+  function autoSpendNode(doc, st, o) {
+    if (!st || !st.locked || typeof st.autoSpend !== 'boolean') return null;
+    o = o || {};
+    const on = st.autoSpend;
+    const box = mk(doc, 'div', 'bc-autospend');
+    const btn = mk(doc, 'button', 'd-btn', 'Auto-spend points: ' + (on ? 'on' : 'paused'));
+    btn.type = 'button';
+    btn.id = 'bautospend-btn';
+    btn.setAttribute('role', 'switch');
+    btn.setAttribute('aria-checked', String(on));
+    btn.setAttribute('data-variant', on ? 'primary' : 'ghost');
+    const hint = mk(doc, 'p', 'd-hint', on
+      ? 'The hero spends every new point where the build says. Pause it to place points yourself; they bank until you resume.'
+      : 'Paused by you: new points are banked, nothing is spent. Resume and the build picks up where it stopped.');
+    hint.id = 'bautospend-hint';
+    btn.setAttribute('aria-describedby', hint.id);
+    btn.addEventListener('click', () => { if (!btn.disabled && o.onToggle) o.onToggle(!on, btn); });
+    box.append(btn, hint);
+    return box;
+  }
+
+  const api = { chooseSheet, stars, ratingRow, sourceWord, cardNode, detailNode, variantNode, openSheet, autoSpendNode };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else g.dBuildCards = api;
 })(typeof window !== 'undefined' ? window : globalThis);

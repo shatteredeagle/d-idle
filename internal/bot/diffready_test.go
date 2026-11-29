@@ -17,7 +17,6 @@ import (
 // Opt-in hop: under bot.diffReadyV2 the hero is told ready but hops only after the owner's go, once.
 func TestDifficultyV2WaitsForOwnerGo(t *testing.T) {
 	g := newRig(t)
-	g.r.e.Tune.Bot.DiffReadyV2 = 1
 	g.r.d.Catalog = nil // potions unread: listed as unread, not a blocker
 	g.w.set(func(w *world) { w.level = 60 })
 	s, _ := g.w.snapshot()
@@ -49,7 +48,6 @@ func TestDifficultyV2WaitsForOwnerGo(t *testing.T) {
 
 func TestDifficultyV2NotReadyShowsMissing(t *testing.T) {
 	g := newRig(t)
-	g.r.e.Tune.Bot.DiffReadyV2 = 1
 	g.w.set(func(w *world) { w.level = 20 })
 	s, _ := g.w.snapshot()
 	g.r.GrantDifficultyGo("nightmare")
@@ -59,18 +57,13 @@ func TestDifficultyV2NotReadyShowsMissing(t *testing.T) {
 	if line := g.r.DifficultyReadiness(); !strings.Contains(line, "not ready for nightmare") || !strings.Contains(line, "clvl 20, need 38") {
 		t.Fatalf("line %q", line)
 	}
-	if ok, why, active := g.r.DifficultyGate("nightmare", 20); ok || !active || why == "" {
-		t.Fatalf("gate %v %q %v", ok, why, active)
-	}
-	g.r.e.Tune.Bot.DiffReadyV2 = 0
-	if _, _, active := g.r.DifficultyGate("nightmare", 20); active {
-		t.Fatal("knob 0 must leave the old rule")
+	if ok, why := g.r.DifficultyGate("nightmare", 20); ok || why == "" {
+		t.Fatalf("gate %v %q", ok, why)
 	}
 }
 
 func readyRig(t *testing.T, level int) (*rig, *d2.Snapshot) {
 	g := newRig(t)
-	g.r.e.Tune.Bot.DiffReadyV2 = 1
 	g.r.d.Catalog = nil
 	g.w.set(func(w *world) { w.level = level })
 	s, _ := g.w.snapshot()
@@ -95,10 +88,6 @@ func TestRequestDifficultyGoRefusedWhenNotReady(t *testing.T) {
 	}
 	if o := g.r.DifficultyOffer(); o.Ready || len(o.Missing) == 0 || o.Target != "nightmare" {
 		t.Fatalf("offer %+v", o)
-	}
-	g.r.e.Tune.Bot.DiffReadyV2 = 0
-	if _, err := g.r.RequestDifficultyGo("nightmare"); err == nil {
-		t.Fatal("knob 0 must refuse")
 	}
 }
 
@@ -163,7 +152,7 @@ func TestDifficultyGoSurvivesRestart(t *testing.T) {
 	// the difficulty moved on (hero now in Nightmare): a stale nightmare go is dropped, not kept for later
 	g.r.GrantDifficultyGo("nightmare")
 	s.Player.Difficulty = d2.Difficulty(1)
-	g.r.wantedDifficultyV2(s)
+	g.r.wantedDifficulty(s)
 	if g.r.diffGo.Granted("nightmare", s.Player.Name, g.r.e.Clock.Now()) {
 		t.Fatal("stale go kept")
 	}
@@ -245,8 +234,8 @@ func TestDifficultyGoKeptUntilTheHopStarts(t *testing.T) {
 			if _, err := os.Stat(path); err != nil {
 				t.Fatalf("the go file is gone before the hop: %v", err)
 			}
-			if ok, _, active := g.r.DifficultyGate("nightmare", 60); !ok || !active || !g.r.diffGo.Granted("nightmare", s.Player.Name, g.r.e.Clock.Now()) {
-				t.Fatalf("the chain's gate: ok %v active %v granted %v", ok, active, g.r.diffGo.Granted("nightmare", s.Player.Name, g.r.e.Clock.Now()))
+			if ok, _ := g.r.DifficultyGate("nightmare", 60); !ok || !g.r.diffGo.Granted("nightmare", s.Player.Name, g.r.e.Clock.Now()) {
+				t.Fatalf("the chain's gate: ok %v granted %v", ok, g.r.diffGo.Granted("nightmare", s.Player.Name, g.r.e.Clock.Now()))
 			}
 			s.Player.Area = 1
 			g.r.loop.diffNext = time.Time{}
@@ -279,4 +268,33 @@ func (c hopCycler) NewGame(ctx context.Context, d string) error {
 		return errors.New("create game timed out")
 	}
 	return c.fakeCycler.NewGame(ctx, d)
+}
+
+// The bot never hops alone: a hero that is fully ready, over many checks and for two classes, stays in its difficulty
+// until the owner's go; the go then hops it once (user decision 2026-11-29: friction-free is earned, no auto-advance).
+func TestDifficultyNeverHopsWithoutGo(t *testing.T) {
+	for _, c := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		t.Run(c.String(), func(t *testing.T) {
+			g, s := readyRig(t, 90)
+			s.Player.Class = c
+			for i := 0; i < 5; i++ {
+				if got := g.r.wantedDifficulty(s); got != "" {
+					t.Fatalf("ready hero hopped alone: %q", got)
+				}
+				if ok, _ := g.r.DifficultyGate("nightmare", 90); ok {
+					t.Fatal("the chain's gate opened without a go")
+				}
+				g.e.Clock.Sleep(time.Minute)
+			}
+			if o := g.r.DifficultyOffer(); !o.Ready || o.Pending {
+				t.Fatalf("offer %+v", o)
+			}
+			if _, err := g.r.RequestDifficultyGo("nightmare"); err != nil {
+				t.Fatal(err)
+			}
+			if got := g.r.wantedDifficulty(s); got != "nightmare" {
+				t.Fatalf("with the go: %q", got)
+			}
+		})
+	}
 }

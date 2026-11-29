@@ -3,6 +3,7 @@ package points
 import (
 	"context"
 	"d2lod-bot/internal/d2"
+	"errors"
 	"fmt"
 	"net/http"
 	"strings"
@@ -94,6 +95,10 @@ type BuildState struct {
 	Locked        bool   `json:"locked"`
 	LockedAtLevel int    `json:"lockedAtLevel,omitempty"`
 	Respecs       int    `json:"respecs"`
+	// AutoSpend is the player's per-hero switch (on unless paused; meaningful only while locked). Rev is the revision
+	// a toggle must name (POST /api/hero/build/autospend).
+	AutoSpend bool `json:"autoSpend"`
+	Rev       int  `json:"rev"`
 }
 
 // RespecView is the respec line of the build page. Available stays false until the fork verb exists (next card).
@@ -107,7 +112,7 @@ type RespecView struct {
 type BuildView struct {
 	Class     string      `json:"class,omitempty"`
 	Level     int         `json:"level,omitempty"`
-	AutoAlloc bool        `json:"autoAlloc"`
+	AutoAlloc bool        `json:"autoAlloc"` // always true since the graduation (knob agency.autoAlloc gone); older pages read it
 	State     BuildState  `json:"state"`
 	Builds    []BuildInfo `json:"builds"`
 	Cards     []BuildCard `json:"cards"`
@@ -140,13 +145,42 @@ type autoState struct {
 	waiting string
 }
 
-func (d *Desk) autoOn() bool { return d.c.AutoOn != nil && d.c.AutoOn() }
+// PausedWaiting is the Waiting line while the player has paused Auto-spend.
+const PausedWaiting = "Paused by the player: points are banked until Auto-spend is turned back on."
 
 // Locked says whether a build is locked and the allocator owns the hero's points (the leveler's own spending then stays
-// closed so the two never double-spend).
+// closed so the two never double-spend). It stays true while Auto-spend is paused, so a pause banks every point.
 func (d *Desk) Locked() bool {
 	s := d.store.Get()
-	return d.autoOn() && s.Locked && s.Build != ""
+	return s.Locked && s.Build != ""
+}
+
+// SetAutoSpend is the player's Auto-spend switch of a locked build. rev is the revision the page read (BuildState.Rev);
+// a stale one is a 409 "conflict" carrying the current revision. Without a locked build there is nothing to switch.
+func (d *Desk) SetAutoSpend(on bool, rev int) Reply {
+	s := d.store.Get()
+	if !s.Locked || s.Build == "" {
+		return refuse(http.StatusConflict, "no_build", "no build is locked: choose a build first, then Auto-spend can be paused")
+	}
+	out, changed, err := d.store.SetAutoSpend(on, rev, d.c.Now())
+	if errors.Is(err, ErrStale) {
+		r := refuse(http.StatusConflict, "conflict", fmt.Sprintf("the settings changed since the page read them (revision %d, now %d); reload and try again", rev, out.Rev))
+		r.Rev = out.Rev
+		return r
+	}
+	if err != nil {
+		return refuse(http.StatusInternalServerError, "store", "could not save the switch: "+err.Error())
+	}
+	if changed {
+		word := map[bool]string{true: "resumed", false: "paused"}[on]
+		d.logf("auto-alloc: "+word+" by the player (build "+s.Build+")", "build", s.Build)
+		if on {
+			d.setWaiting("")
+		} else {
+			d.setWaiting(PausedWaiting)
+		}
+	}
+	return Reply{OK: true, Already: !changed, Rev: out.Rev}
 }
 
 func (d *Desk) buildsOf(class string) []BuildInfo {
@@ -164,9 +198,9 @@ func (d *Desk) buildsOf(class string) []BuildInfo {
 
 // BuildView is the picker and the state.
 func (d *Desk) BuildView() BuildView {
-	v := BuildView{Builds: []BuildInfo{}, Cards: []BuildCard{}, AutoAlloc: d.autoOn()}
+	v := BuildView{Builds: []BuildInfo{}, Cards: []BuildCard{}, AutoAlloc: true}
 	s := d.store.Get()
-	v.State = BuildState{Build: s.Build, Locked: s.Locked, LockedAtLevel: s.LockedAtLevel, Respecs: s.Respecs}
+	v.State = BuildState{Build: s.Build, Locked: s.Locked, LockedAtLevel: s.LockedAtLevel, Respecs: s.Respecs, AutoSpend: s.Locked && !s.Paused, Rev: s.Rev}
 	var p *d2.Player
 	if d.c.Player != nil {
 		p = d.c.Player()
@@ -194,6 +228,9 @@ func (d *Desk) BuildView() BuildView {
 	v.Held = append(v.Held, d.auto.held...)
 	v.Spent, v.Waiting = d.auto.spent, d.auto.waiting
 	d.auto.mu.Unlock()
+	if s.Locked && s.Paused {
+		v.Waiting = PausedWaiting
+	}
 	if p != nil {
 		v.Unspent = UnspentView{Stat: p.StatPoints, Skill: p.SkillPoints}
 	}
@@ -270,14 +307,16 @@ func (d *Desk) logf(msg string, kv ...any) {
 	}
 }
 
-// AutoAllocOnce spends at most one point from the locked build when the knob is on and the moment is calm. It returns
-// what it did ("" when nothing). A skill the hero cannot use yet is held with its reason, never spent silently.
+// AutoAllocOnce spends at most one point from the locked build when the moment is calm and the player has not paused
+// Auto-spend. It returns what it did ("" when nothing). A skill the hero cannot use yet is held with its reason, never
+// spent silently.
 func (d *Desk) AutoAllocOnce(ctx context.Context) (did string) {
-	if !d.autoOn() {
-		return ""
-	}
 	s := d.store.Get()
 	if !s.Locked || s.Build == "" || d.c.Next == nil {
+		return ""
+	}
+	if s.Paused {
+		d.setWaiting(PausedWaiting)
 		return ""
 	}
 	p, bad := d.precheck()

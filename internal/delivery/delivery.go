@@ -72,11 +72,16 @@ type Observe struct {
 	By string `json:"by"`
 }
 
-// Entry is one row of the table, reduced to what this package reads.
+// Entry is one row of the table, reduced to what this package reads. Blocked marks a skill known broken on the d2d
+// build in use or one the bot cannot cast (card blockedtier, user 2026-11-29): no list plays it and the loadout
+// refuses it as "not supported yet"; BlockedReason (required with it) names the evidence. A promotion row in
+// proven.json unblocks it (the block is removed in the same change). A merely unproven skill is never blocked.
 type Entry struct {
-	Class    string    `json:"class"`
-	Reason   string    `json:"reason"`
-	Delivery *Delivery `json:"delivery"`
+	Class         string    `json:"class"`
+	Reason        string    `json:"reason"`
+	Blocked       bool      `json:"blocked,omitempty"`
+	BlockedReason string    `json:"blocked_reason,omitempty"`
+	Delivery      *Delivery `json:"delivery"`
 }
 
 // Table is the capability table as this package sees it. Generic holds the engine's basics (Attack, Kick), which
@@ -110,6 +115,9 @@ func Load(b []byte) (*Table, error) {
 		for n, e := range m {
 			if e.Delivery == nil {
 				return nil, fmt.Errorf("delivery: skill %q has no delivery object", n)
+			}
+			if e.Blocked != (strings.TrimSpace(e.BlockedReason) != "") {
+				return nil, fmt.Errorf("delivery: skill %q: blocked and blocked_reason go together", n)
 			}
 			if err := e.Delivery.Validate(); err != nil {
 				return nil, fmt.Errorf("delivery: skill %q: %w", n, err)
@@ -252,6 +260,8 @@ type CombatSkill struct {
 	Range int    `json:"range"`
 	Hand  string `json:"hand,omitempty"`
 	Hold  bool   `json:"hold,omitempty"`
+	// Blocked: no list plays the skill (Entry.Blocked).
+	Blocked bool `json:"blocked,omitempty"`
 }
 
 // CombatView is the generated content of classdata/skills.json, sorted by name.
@@ -266,7 +276,7 @@ func (t *Table) CombatView() ([]CombatSkill, error) {
 		if err != nil {
 			return nil, fmt.Errorf("delivery: skill %q: %w", n, err)
 		}
-		out = append(out, CombatSkill{Name: n, Kind: k, Range: d.Reach.Range, Hand: d.Use.Hand, Hold: d.Use.Press == "repeat"})
+		out = append(out, CombatSkill{Name: n, Kind: k, Range: d.Reach.Range, Hand: d.Use.Hand, Hold: d.Use.Press == "repeat", Blocked: e.Blocked})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out, nil
@@ -288,6 +298,17 @@ func (t *Table) Tiers(proven map[string]bool) map[string]string {
 	m := make(map[string]string, len(t.Skills))
 	for n, e := range t.Skills {
 		m[n] = e.Delivery.TierOf(proven[n])
+	}
+	return m
+}
+
+// Blocked returns the set of blocked skills (class skills and generics).
+func (t *Table) Blocked() map[string]bool {
+	m := map[string]bool{}
+	for n, e := range t.All() {
+		if e.Blocked {
+			m[n] = true
+		}
 	}
 	return m
 }

@@ -18,7 +18,7 @@ import (
 )
 
 // testLoadoutWire is the desk for one hero of class c knowing the named skills, with no game behind it.
-func testLoadoutWire(t *testing.T, c d2.Class, level int, skills ...string) (*loadoutWire, *d2.Snapshot, *[]string) {
+func testLoadoutWire(t *testing.T, c d2.Class, level int, skills ...string) (*loadoutWire, *d2.Snapshot) {
 	t.Helper()
 	caps, err := loadout.DefaultCaps()
 	if err != nil {
@@ -30,13 +30,11 @@ func testLoadoutWire(t *testing.T, c d2.Class, level int, skills ...string) (*lo
 		known[n] = combat.SkillSpec{Name: n, Level: 3}
 	}
 	snap := &d2.Snapshot{Player: &d2.Player{Class: c, Level: level}}
-	demoted := &[]string{}
 	w := &loadoutWire{dir: t.TempDir(), hero: func() string { return "Testy" }, caps: caps, now: time.Now,
 		log:     slog.New(slog.NewTextHandler(io.Discard, nil)),
 		snap:    func() *d2.Snapshot { return snap },
-		example: func(*d2.Player) (*combat.Profile, map[string]combat.SkillSpec, error) { return pr, known, nil },
-		demoted: func() []string { return *demoted }}
-	return w, snap, demoted
+		example: func(*d2.Player) (*combat.Profile, map[string]combat.SkillSpec, error) { return pr, known, nil }}
+	return w, snap
 }
 
 func ownFile(class string, skills ...string) []byte {
@@ -80,7 +78,7 @@ func TestLoadoutDeskTwoClasses(t *testing.T) {
 			map[string]string{"Fire Bolt": "cast", "Frozen Armor": "cast"}, "Warmth", "Ice Bolt"},
 	} {
 		t.Run(tc.key, func(t *testing.T) {
-			w, _, demoted := testLoadoutWire(t, tc.class, 12, tc.skills...)
+			w, _ := testLoadoutWire(t, tc.class, 12, tc.skills...)
 			w.plan = func() (delivery.Rotation, error) {
 				return delivery.Rotation{Slots: []delivery.Slot{{Skill: tc.autoSkillOne, Role: delivery.RoleAttack}}}, nil
 			}
@@ -88,7 +86,7 @@ func TestLoadoutDeskTwoClasses(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if v.Schema != watch.LoadoutSchema || v.Follow != loadout.FollowExample || v.Origin != "example" || v.Breaker || !v.Editable || v.Saved || v.Rev != "" || len(v.Slots) == 0 {
+			if v.Schema != watch.LoadoutSchema || v.Follow != loadout.FollowExample || v.Origin != "example" || !v.Editable || v.Saved || v.Rev != "" || len(v.Slots) == 0 {
 				t.Fatalf("first view: %+v", v)
 			}
 			if f, err := w.fileFor(tc.key); err != nil || f.Follow != loadout.FollowExample {
@@ -109,7 +107,7 @@ func TestLoadoutDeskTwoClasses(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if v.Origin != "own" || !v.Breaker || v.Rev == "" || !v.Saved || strings.Join(rowSkills(v), ",") != strings.Join(tc.own, ",") {
+			if v.Origin != "own" || v.Rev == "" || !v.Saved || strings.Join(rowSkills(v), ",") != strings.Join(tc.own, ",") {
 				t.Fatalf("own view: %+v", v)
 			}
 			for _, r := range v.Slots {
@@ -128,20 +126,19 @@ func TestLoadoutDeskTwoClasses(t *testing.T) {
 			}
 			_, err = w.Put(v.Rev, ownFile(tc.key, tc.own[0], tc.unsupported))
 			var le *loadout.Error
-			if !errors.As(err, &le) || len(le.Problems) != 1 || le.Problems[0].Code != loadout.CodeSkillUnsupported || le.Problems[0].Text != tc.unsupported+": not supported yet" || le.Problems[0].Slot != 1 {
+			if !errors.As(err, &le) || len(le.Problems) != 1 || (le.Problems[0].Code != loadout.CodeSkillUnsupported && !combat.Blocked(tc.unsupported)) || le.Problems[0].Text != tc.unsupported+": not supported yet" || le.Problems[0].Slot != 1 {
 				t.Fatalf("unsupported: %v", err)
 			}
 
-			*demoted = []string{tc.own[0]}
 			auto, err := w.Put(v.Rev, followFile(tc.key, loadout.FollowAuto))
 			if err != nil {
 				t.Fatal(err)
 			}
-			if auto.Origin != "auto" || !auto.Breaker || len(auto.Slots) != 1 || auto.Slots[0].Skill != tc.autoSkillOne {
+			if auto.Origin != "auto" || len(auto.Slots) != 1 || auto.Slots[0].Skill != tc.autoSkillOne {
 				t.Errorf("auto: %+v", auto)
 			}
-			if len(auto.Demoted) != 1 || auto.Demoted[0].Skill != tc.own[0] || !strings.Contains(auto.Demoted[0].Text, "set aside for now") {
-				t.Errorf("demotion note: %+v", auto.Demoted)
+			if b, _ := json.Marshal(auto); strings.Contains(string(b), "demot") || strings.Contains(string(b), "breaker") {
+				t.Errorf("the page shows no demotion note (card breakerdrop): %s", b)
 			}
 			if !auto.CanUndo {
 				t.Error("after two saves undo is possible")
@@ -165,7 +162,7 @@ func TestLoadoutDeskTwoClasses(t *testing.T) {
 
 // The example's conditions are sealed words with a meaning; a skill the hero lacks shows as not learned.
 func TestLoadoutDeskExampleSealedAndNotLearned(t *testing.T) {
-	w, _, _ := testLoadoutWire(t, d2.Paladin, 30, "Zeal", "Might")
+	w, _ := testLoadoutWire(t, d2.Paladin, 30, "Zeal", "Might")
 	v, err := w.View()
 	if err != nil {
 		t.Fatal(err)
@@ -188,9 +185,35 @@ func TestLoadoutDeskExampleSealedAndNotLearned(t *testing.T) {
 	}
 }
 
+// Card blockedtier, two classes: a blocked skill is refused with the plain text only, and the tray shows it greyed
+// as unsupported (the page's "not supported yet").
+func TestLoadoutDeskBlocked(t *testing.T) {
+	for _, tc := range []struct {
+		class      d2.Class
+		key, skill string
+		ok         string
+	}{{d2.Paladin, "paladin", "Charge", "Zeal"}, {d2.Sorceress, "sorceress", "Chain Lightning", "Ice Bolt"}} {
+		w, _ := testLoadoutWire(t, tc.class, 30, tc.ok, tc.skill)
+		v, err := w.View()
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, s := range v.Tray {
+			if s.Skill == tc.skill && s.State != "unsupported" {
+				t.Errorf("%s: tray %+v", tc.key, s)
+			}
+		}
+		_, err = w.Put(v.Rev, ownFile(tc.key, tc.ok, tc.skill, combat.BasicAttack()))
+		var le *loadout.Error
+		if !errors.As(err, &le) || len(le.Problems) != 1 || le.Problems[0].Code != loadout.CodeSkillBlocked || le.Problems[0].Text != tc.skill+": not supported yet" {
+			t.Errorf("%s: %v", tc.key, err)
+		}
+	}
+}
+
 // A side-loop class shows its example read-only with the plain line and refuses an own list.
 func TestLoadoutDeskCeilingClass(t *testing.T) {
-	w, _, _ := testLoadoutWire(t, d2.Necromancer, 12, "Teeth", "Raise Skeleton")
+	w, _ := testLoadoutWire(t, d2.Necromancer, 12, "Teeth", "Raise Skeleton")
 	v, err := w.View()
 	if err != nil {
 		t.Fatal(err)
@@ -208,7 +231,7 @@ func TestLoadoutDeskCeilingClass(t *testing.T) {
 
 // No game yet, a broken file and nothing to undo: typed answers, and the Fighter plays its example on a broken file.
 func TestLoadoutDeskEdges(t *testing.T) {
-	w, snap, _ := testLoadoutWire(t, d2.Sorceress, 10, "Ice Bolt")
+	w, snap := testLoadoutWire(t, d2.Sorceress, 10, "Ice Bolt")
 	if _, err := w.Undo(""); !errors.Is(err, watch.ErrLoadoutNoUndo) {
 		t.Errorf("undo with no file: %v", err)
 	}

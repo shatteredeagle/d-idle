@@ -243,11 +243,11 @@ necro.earned-act2	Necromancer	1	0	0	-	-	0	e34465da493a
 necro.level-1-30	Necromancer	1	0	0	-	-	0	e34465da493a
 points.api-skill-legal-and-illegal	Paladin	6	25	5	-	-	0	838209f05016
 points.api-skill-legal-and-illegal	Sorceress	6	25	5	-	-	0	92c46fd28923
-points.autoalloc-follows-build	Paladin	11	50	10	-	-	0	d42099fa0c9a
-points.autoalloc-follows-build-sorc-fire	Sorceress	11	50	10	-	-	0	71aec20dec5c
-points.autoalloc-handoff	Necromancer	30	145	29	-	-	0	6a783ebbd5c1
-points.autoalloc-necro-clvl4	Necromancer	4	15	3	-	-	0	5d7d92e3b0bd
-points.autoalloc-refuses-locked-switch	Paladin	6	25	5	-	-	0	2994446b0681
+points.autoalloc-follows-build	Paladin	11	50	10	-	-	0	9094068d32ff
+points.autoalloc-follows-build-sorc-fire	Sorceress	11	50	10	-	-	0	58b4efbd3a6d
+points.autoalloc-handoff	Necromancer	30	145	29	-	-	0	aa9d90d9b1c6
+points.autoalloc-necro-clvl4	Necromancer	4	15	3	-	-	0	28e0274be888
+points.autoalloc-refuses-locked-switch	Paladin	6	25	5	-	-	0	2c3de888186e
 points.autopilot-spends-by-verb	Paladin	6	25	5	-	-	0	c284f1ee8085
 points.autopilot-spends-by-verb	Sorceress	6	25	5	-	-	0	f3fc4b46ef1b
 points.bank-by-default	Paladin	6	25	5	-	-	0	958084633b33

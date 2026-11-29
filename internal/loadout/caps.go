@@ -47,6 +47,7 @@ type tactics struct {
 type Row struct {
 	Class    string             `json:"class"`
 	Shape    string             `json:"shape"`
+	Blocked  bool               `json:"blocked"` // known broken or not castable (delivery.Entry.Blocked)
 	Delivery *delivery.Delivery `json:"delivery"`
 }
 
@@ -148,6 +149,12 @@ func (c *Caps) useRow(d *delivery.Delivery) (useRow, bool) {
 	return useRow{}, false
 }
 
+// WhyBlocked is the reason Use gives for a blocked skill. The player sees only "not supported yet".
+const WhyBlocked = "blocked"
+
+// Blocked reports whether the capability table blocks the skill (card blockedtier).
+func (c *Caps) Blocked(skill string) bool { return c != nil && c.rows[skill].Blocked }
+
 // Use says how a slot of skill is carried out. When the slot cannot be compiled (Role "" outside the move lane) the
 // second value is the plain reason behind "not supported yet": no driver, no use block, or a loop that does not read
 // slots yet. An unknown skill has no use.
@@ -162,6 +169,8 @@ func (c *Caps) Use(skill string) (Use, string) {
 	out := Use{Lane: u.Lane, Role: u.Role, Label: u.Label, Tactic: sh.Tactic}
 	why := ""
 	switch {
+	case r.Blocked:
+		why = WhyBlocked
 	case d.Driver == "none":
 		why = "no driver"
 	case u.Ceiling != "":
