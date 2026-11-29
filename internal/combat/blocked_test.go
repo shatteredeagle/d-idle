@@ -45,3 +45,16 @@ func TestMoveRowRefusesBlocked(t *testing.T) {
 		t.Errorf("Charge move row: %q, want %q", why, MoveBlocked)
 	}
 }
+
+// unblock lifts a block for one test (the package's tests are not parallel): the move driver's mechanics stay tested
+// on a second class while the block itself is TestMoveRowRefusesBlocked.
+func unblock(t testing.TB, skill string) {
+	db := loadClassData()
+	was := db.blocked[skill]
+	delete(db.blocked, skill)
+	t.Cleanup(func() {
+		if was {
+			db.blocked[skill] = true
+		}
+	})
+}
