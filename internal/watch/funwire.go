@@ -183,6 +183,8 @@ type Fun struct {
 	VaultShop *VaultShopAPI
 	// VaultCube mounts GET (viewer) and POST (answer listener) /api/vault/cube (vaultcubeapi.go, card cubewire); nil: no routes.
 	VaultCube *VaultCubeAPI
+	// VaultRecipes mounts GET /api/vault/recipes, the cube's recipe book (vaultrecipesapi.go, card vaultrecipes); nil: no route.
+	VaultRecipes *VaultRecipesAPI
 	// Ether mounts GET /api/ether (viewer) and POST /api/vault/upgrade and /downgrade (answer listener); nil: no routes (etherapi.go, docs/ether.md).
 	Ether *EtherAPI
 	// LootShadow mounts GET /api/lootrules/shadow (lootshadowapi.go); nil: no route.
@@ -808,12 +810,16 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 		}
 		m.Handle(VaultShopScript, VaultShopAsset())
 		m.Handle(VaultCubeScript, VaultCubeAsset())
+		m.Handle(VaultRecipesScript, VaultRecipesAsset())
 	}
 	if f.VaultShop != nil {
 		m.Handle(VaultShopRoute, f.VaultShop.Handler())
 	}
 	if f.VaultCube != nil {
 		m.Handle(VaultCubeRoute, f.VaultCube.Handler())
+	}
+	if f.VaultRecipes != nil {
+		m.Handle(VaultRecipesRoute, f.VaultRecipes.Handler())
 	}
 	if f.Ether != nil {
 		m.Handle(EtherRoute, f.Ether.Get())

@@ -23,3 +23,9 @@ var Ether []byte
 //
 //go:embed tabs.json
 var Tabs []byte
+
+// RecipeBook is recipebook.json (the cube recipe book: group rules, the hide_name flag and the Can make now unlock; card
+// vaultrecipes). The recipes themselves are the loaded cubemain table, never a copy.
+//
+//go:embed recipebook.json
+var RecipeBook []byte
