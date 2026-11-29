@@ -1,10 +1,14 @@
 ---
 id: TASK-1215
-title: 'revealoverlay: vault reveal (tab shop, affinity, loot filter) as three ladder rows, a stub-text overlay over the dashboard game picture that waits for acknowledgement, findable [?] texts and a per-hero acknowledged state'
-status: Proposed
+title: >-
+  revealoverlay: vault reveal (tab shop, affinity, loot filter) as three ladder
+  rows, a stub-text overlay over the dashboard game picture that waits for
+  acknowledgement, findable [?] texts and a per-hero acknowledged state
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T06:25:00Z'
+updated_date: '2026-11-29T07:00:00Z'
 labels:
   - watch
   - feature
