@@ -97,6 +97,7 @@
 | retiredfiles | proposed | - | `internal/env/`<br>`docs/process/dark-launch.md`<br>`tools/darklaunch/` | - |
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | tabplace | proposed | - | `internal/vaultplace/`<br>`data/vault/tabs.json` | - |
+| filterscope | proposed | - | `internal/lootrules/`<br>`internal/watch/lootfilterapi.go`<br>`internal/watch/lootfilterapi_test.go`<br>`docs/lootrules.md` | - |
 | appetite | proposed | - | `internal/appetite/`<br>`internal/town/appetitecosts.go`<br>`internal/town/appetitecosts_test.go`<br>`internal/watch/appetite.go`<br>`internal/watch/appetite_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -237,6 +238,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 0f83e586c 11-29 00:24 `Merge agent/filterscope: Merge branch 'main' into filterscope` (filterscope)
+- 0cf08b7e0 11-29 00:23 `Merge branch 'main' into filterscope` (-)
 - 26e98a267 11-29 00:18 `Merge agent/appetite: appetite: pickup appetite band on wealth, town cost getters, GET /api/appetite` (appetite)
 - 59fc25048 11-29 00:07 `Merge agent/twinsafe: Merge branch 'main' into twinsafe` (twinsafe)
 - 4843a41a2 11-29 00:06 `Merge branch 'main' into twinsafe` (-)
@@ -245,6 +248,4 @@
 - 5ee21cc20 11-28 23:55 `Merge agent/retiredfiles: retiredfiles: owns dirs with slash` (retiredfiles)
 - 0400bbb43 11-28 23:41 `Merge agent/lootstage1: Merge branch 'main' into lootstage1` (lootstage1)
 - d2a3af9e6 11-28 23:39 `Merge branch 'main' into lootstage1` (-)
-- eae827779 11-28 23:39 `Merge agent/imgroll2: Merge branch 'main' into imgroll2` (imgroll2)
-- 27bd5ccfe 11-28 23:38 `Merge branch 'main' into imgroll2` (-)
 <!-- statusgen:end -->

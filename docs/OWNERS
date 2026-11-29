@@ -263,6 +263,7 @@ docs/knobs.md  credit-runner  mgmtgrad
 docs/knobs.md  live-agent  arbmig
 docs/legit.md  credit-runner  legitbit
 docs/live1.md  live-agent  live1
+docs/lootrules.md  credit-runner  filterscope
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/ops/docker-volumes.md  credit-runner  fix4
 docs/probes/admission-differential-2026-11-28.md  credit-runner  admissiongrad
@@ -495,6 +496,7 @@ internal/legit/  live-agent  legitcore
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/logx/sink.go  credit-runner  fix4
 internal/logx/sink_test.go  credit-runner  fix4
+internal/lootrules/  credit-runner  filterscope
 internal/nav/  credit-runner  gridfix
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
@@ -587,6 +589,8 @@ internal/watch/layout.go  credit-runner  uis6
 internal/watch/layout_test.go  credit-runner  uis1
 internal/watch/logtab.go  credit-runner  uis6
 internal/watch/logtab_test.go  credit-runner  uis6
+internal/watch/lootfilterapi.go  credit-runner  filterscope
+internal/watch/lootfilterapi_test.go  credit-runner  filterscope
 internal/watch/onboardingtour_test.go  credit-runner  onboardtour
 internal/watch/panels.go  credit-runner  uis6
 internal/watch/policypreview_test.go  live-agent  epic-class-necromancer
