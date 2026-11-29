@@ -1,10 +1,13 @@
 ---
 id: TASK-1247
-title: 'cardsync2: keep backlog cards 1:1 with branches (shared-branch groups, card-state check, drift json)'
-status: In Progress
+title: >-
+  cardsync2: keep backlog cards 1:1 with branches (shared-branch groups,
+  card-state check, drift json)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T16:52:00Z'
+updated_date: '2026-11-29T17:10:00Z'
 labels:
   - ops
   - chore
