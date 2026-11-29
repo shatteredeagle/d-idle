@@ -17,11 +17,12 @@ import (
 //	  cube row=<n> det=0 why=random|portal consumed=..      a random-roll (or portal) row: no item
 //	  err norecipe nothing happens | err nocube .. | err nogame .. | err parse .. | err version .. | err usage ..
 //
-// V (fork test tests/test_cube_make on the worker host, 2026-11-29): the three gem tiers of one kind, the chipped gem of
-// two more kinds and a rune upgrade answer det=1 and their one output; a random row answers det=0 and no item; the
-// inputs are unchanged; owned=0 and a missing owned= are refused. U: no run against a live d2d game yet (the verb is
-// built into d2d on the fork branch, not yet into the lab binary the bot runs; that binary's `caps` will list cube.make
-// once it carries the verb).
+// V (fork tests on the worker host, 2026-11-29): tests/test_cube_make (synthetic rows) and tests/cubemake_d2d.py (headless d2d
+// on the game's own cubemain, no save): chipped to flawed to normal to flawless ruby, chipped sapphire, amethyst and skull,
+// r01 and r05 answer det=1 and their one output; a random row answers det=0 and no item; owned=0 and a missing owned= are
+// refused; the inputs and the hero's state are unchanged. U: the output bytes are not yet compared with an in-game
+// transmute, and the verb is on fork branch forkcube (from itemgen-fix3), not yet in the lab binary the bot runs, whose
+// `caps` will list cube.make once it carries the verb (until then an older build answers ErrVaultUnsupported).
 //
 // The fork does not check that the hero holds a Horadric Cube (d2d transmutes without one, a leniency kept as it is), so
 // the caller states it: CubeMake refuses locally when CubeOwned is false and never asks the fork.
