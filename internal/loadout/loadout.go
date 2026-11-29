@@ -161,10 +161,9 @@ func Validate(f *File, heroClass string, caps *Caps, lib *Library) error {
 	if len(f.Slots) > MaxSlots {
 		add(CodeTooManySlots, -1, "%d slots, at most %d", len(f.Slots), MaxSlots)
 	}
+	words, _ := ShippedWords() // a table that does not load leaves every word unknown
 	for i, s := range f.Slots {
-		for _, w := range s.When {
-			add(CodeWordUnknown, i, "the word %q is not in the word table", w.Word)
-		}
+		ps = append(ps, wordProblems(words, caps, i, s)...)
 		row, ok := caps.Row(s.Skill)
 		switch {
 		case !ok:

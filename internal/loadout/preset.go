@@ -122,8 +122,12 @@ func Compile(f *File, heroClass string, caps *Caps, lib *Library, clvl int, know
 	out := Compiled{Origin: OriginOwn}
 	for i, s := range f.Slots {
 		if len(s.When) > 0 { // words only narrow: a word this build does not know makes the slot never apply
-			out.Notes = append(out.Notes, Note{i, s.Skill, CodeWordUnknown, "a word this build does not know"})
-			continue
+			if !wordsKnown(s.When) {
+				out.Notes = append(out.Notes, Note{i, s.Skill, CodeWordUnknown, "a word this build does not know"})
+				continue
+			}
+			// no predicate is read yet (activePredicates is empty): the slot plays as without its words
+			out.Notes = append(out.Notes, Note{i, s.Skill, NoteWordInactive, "not active yet: this slot plays as without its words"})
 		}
 		row, ok := caps.Row(s.Skill)
 		if !ok || (row.Class != "" && row.Class != heroClass) {
