@@ -16,6 +16,7 @@ card: "wordsreveal"
 lane: next
 ship: on
 evidence: "log lines 'loadout words: <hero> revealed the word <id>' and 'loadout words: order lw-<key> done'; go test ./internal/loadoutwords ./internal/watch -run 'Words'"
+result: "Built, verified offline with fakes, not live (behaviour-neutral: words change no play). Seven ladder rows word.<id> (new group words) with one reveal overlay each (lead per trigger, one-sentence how, show /watch/loadout?words=1, no teaser): tough on the first champion or named monster, groups on the Den of Evil cleared, hurt on the first near death survived, opening on Blood Raven killed (U: sisters_burial stage 2 read as cleared), mana at level 6, close and far at level 12. internal/loadoutwords: per-hero reveal file unlocks-<profile>~words~<hero>.json, account ledger loadout-words-<profile>.json (the vault shop's order journal: queued, paid, done; owned in the same write that ends the order), the first word free at its reveal, ADR 0029 rails (reserve first, stash only, measured refused, idempotent key lw-<key>, reason 'player loadout word order'), typed refusals broke, reserve, locked, unknown, owned, key, price, measured, noshop, busy, pending. GET/POST /api/loadout/words; the loadout PUT refuses word_locked; cmd/d2bot binds it to the ladder and pays through the vault shop's stash path. Proof: go test ./internal/loadoutwords (reveal per hero, purchase per account across two heroes, crash after each of three steps, reserve, first word free), ./internal/watch -run LoadoutWords, ./cmd/d2bot -run LoadoutWordsWired. Build-specific: nothing. Doc docs/loadout-words.md."
 owns:
   - "internal/loadoutwords/"
   - "data/unlocks/ladder.json"
@@ -43,9 +44,9 @@ Card 2 of 3 of the loadout words (O3, design section 6 and amendment Q1 to Q3; A
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ladder rows word.<id> (group words) with one overlay each: lead per trigger and a one-sentence how; no teaser (no hint)
-- [ ] #2 per-hero reveal file and an account ledger with the shop's crash-safe order journal; first word free at its reveal; ADR 0029 rails: reserve first, stash only, measured refused, idempotent key
-- [ ] #3 typed refusals broke, reserve, locked, unknown, owned (and key, price, measured, noshop, busy, pending)
-- [ ] #4 GET /api/loadout/words (viewer) and POST /api/loadout/words (answer listener gates); the loadout PUT refuses a word the hero may not use (word_locked)
-- [ ] #5 tests: reveal per hero, purchase per account across two heroes, crash after each step, reserve protection, first word free
+- [x] #1 ladder rows word.<id> (group words) with one overlay each: lead per trigger and a one-sentence how; no teaser (no hint)
+- [x] #2 per-hero reveal file and an account ledger with the shop's crash-safe order journal; first word free at its reveal; ADR 0029 rails: reserve first, stash only, measured refused, idempotent key
+- [x] #3 typed refusals broke, reserve, locked, unknown, owned (and key, price, measured, noshop, busy, pending)
+- [x] #4 GET /api/loadout/words (viewer) and POST /api/loadout/words (answer listener gates); the loadout PUT refuses a word the hero may not use (word_locked)
+- [x] #5 tests: reveal per hero, purchase per account across two heroes, crash after each step, reserve protection, first word free
 <!-- AC:END -->
