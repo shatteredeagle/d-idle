@@ -623,7 +623,6 @@ internal/watch/layout_test.go  credit-runner  uis1
 internal/watch/loadoutapi.go  credit-runner  loadoutwire
 internal/watch/loadoutapi_test.go  credit-runner  loadoutwire
 internal/watch/loadoutui.go  credit-runner  loadouteditor
-internal/watch/loadoutui.go  credit-runner  wordsui
 internal/watch/loadoutui_test.go  credit-runner  loadouteditor
 internal/watch/logtab.go  credit-runner  uis6
 internal/watch/logtab_test.go  credit-runner  uis6
@@ -648,9 +647,7 @@ internal/watch/web/layout.json  credit-runner  uis1
 internal/watch/web/layouts/  credit-runner  uis1
 internal/watch/web/layouts/cockpit.json  credit-runner  uis6
 internal/watch/web/loadout.css  credit-runner  loadouteditor
-internal/watch/web/loadout.css  credit-runner  wordsui
 internal/watch/web/loadout.js  credit-runner  loadouteditor
-internal/watch/web/loadout.js  credit-runner  wordsui
 internal/watch/web/nav.json  credit-runner  loadouteditor
 internal/watch/web/onboarding.css  credit-runner  onboardtour
 internal/watch/web/onboarding.js  credit-runner  onboardtour
@@ -752,7 +749,6 @@ tools/uishots.sh  credit-runner  uis6
 tools/uishots/  credit-runner  tabsscen
 tools/uishots/  credit-runner  uis6
 tools/uishots/fixtures_loadout.go  credit-runner  loadouteditor
-tools/uishots/fixtures_loadout.go  credit-runner  wordsui
 tools/uishots/genlayouts.js  credit-runner  uis1
 tools/uishots/layout-rows.json  credit-runner  uis1
 tools/uishots/serve.go  credit-runner  loadouteditor

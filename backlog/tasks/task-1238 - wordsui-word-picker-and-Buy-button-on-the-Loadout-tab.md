@@ -1,10 +1,11 @@
 ---
 id: TASK-1238
 title: 'wordsui: word picker and Buy button on the Loadout tab'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T13:25:00Z'
+updated_date: '2026-11-29T14:08:00Z'
 labels:
   - watch
   - feature
