@@ -195,6 +195,20 @@ type FastLane struct {
 	mu      sync.Mutex
 	caps    map[string]bool
 	capsAt  time.Time
+	capsOld map[string]bool // last non-empty read: kept when a later read comes back empty
+}
+
+const (
+	capsLife      = time.Minute
+	capsEmptyLife = 5 * time.Second // an empty read is not a definite "no verbs": look again soon
+)
+
+func (f *FastLane) capsFresh() bool {
+	life := capsLife
+	if len(f.caps) == 0 {
+		life = capsEmptyLife
+	}
+	return f.caps != nil && f.now().Sub(f.capsAt) < life
 }
 
 // SetFast installs the lane; nil removes it (every request queues, as before).
@@ -230,7 +244,7 @@ func (f *FastLane) why(s *d2.Snapshot) string {
 // capSet reads the capability list at most once a minute; a transport error is not cached and gives no capability.
 func (f *FastLane) capSet(ctx context.Context) map[string]bool {
 	f.mu.Lock()
-	if f.caps != nil && f.now().Sub(f.capsAt) < time.Minute {
+	if f.capsFresh() {
 		c := f.caps
 		f.mu.Unlock()
 		return c
@@ -245,16 +259,25 @@ func (f *FastLane) capSet(ctx context.Context) map[string]bool {
 		set[c] = true
 	}
 	f.mu.Lock()
+	defer f.mu.Unlock()
+	if len(set) == 0 && f.capsOld != nil {
+		// Seen flapping after a town visit (V, managementfast-synthetic-2026-11-28): keep the last good set, read again soon.
+		set = f.capsOld
+		f.caps, f.capsAt = set, f.now().Add(capsEmptyLife-capsLife)
+		return set
+	}
+	if len(set) > 0 {
+		f.capsOld = set
+	}
 	f.caps, f.capsAt = set, f.now()
-	f.mu.Unlock()
 	return set
 }
 
-// cachedCaps is the capability list as last read, and whether it is still fresh (a minute).
+// cachedCaps is the capability list as last read, and whether it is still fresh (a minute; an empty list 5 s).
 func (f *FastLane) cachedCaps() (map[string]bool, bool) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	return f.caps, f.caps != nil && f.now().Sub(f.capsAt) < time.Minute
+	return f.caps, f.capsFresh()
 }
 
 // refreshAsync reads the capability list in the background (at most one read at a time) for the view.
@@ -272,7 +295,7 @@ func (f *FastLane) refreshAsync() {
 
 func (f *FastLane) dropCaps() {
 	f.mu.Lock()
-	f.caps, f.capsAt = map[string]bool{}, f.now()
+	f.caps, f.capsAt, f.capsOld = map[string]bool{}, f.now(), nil
 	f.mu.Unlock()
 }
 
@@ -366,6 +389,9 @@ func (d *Desk) instantView(f *FastLane, s *d2.Snapshot) *InstantView {
 	}
 	if len(caps) == 0 {
 		v.Why = "the backend does not offer the item verbs"
+		if !fresh {
+			v.Why = "reading what the backend offers"
+		}
 		return v
 	}
 	town := s.Player.InTown()
@@ -491,7 +517,10 @@ func (d *Desk) runFast(f *FastLane, r Request) (Request, error) {
 			d.st.Queue[j].State = StateQueued
 			_ = d.saveLocked()
 		}
-		if !errors.Is(err, context.DeadlineExceeded) && !errors.Is(err, context.Canceled) {
+		// A coded answer ("far", "cursor") proves the backend offers the verbs: dropping the list would close the lane
+		// for every kind (seen after a town visit, managementfast-synthetic-2026-11-28).
+		var c coded
+		if !errors.Is(err, context.DeadlineExceeded) && !errors.Is(err, context.Canceled) && !errors.As(err, &c) {
 			f.dropCaps()
 		}
 		return queued(r, inTown), nil
