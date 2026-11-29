@@ -212,3 +212,11 @@ func TestParseState(t *testing.T) {
 		}
 	}
 }
+
+func TestGenerateNoKeySkillTakesNoSlot(t *testing.T) {
+	o := Options{Resolve: func(n string) (int, bool) { return len(n), true }, NoKey: func(n string) bool { return n == "Attack" }}
+	m, err := Generate(agency.Plan{Main: ch("Attack"), Attack: ch("Attack"), Secondary: ch("Fire Bolt")}, o)
+	if err != nil || len(m.Slots) != 1 || m.Slots[0].Index != 0 || m.Slots[0].Skill != "Fire Bolt" || len(m.Skipped) != 1 {
+		t.Fatalf("%+v %v", m, err)
+	}
+}
