@@ -47,6 +47,7 @@ type Opened struct {
 	ID  string `json:"id"`
 	How string `json:"how"`
 	At  string `json:"at"`
+	Via string `json:"via,omitempty"` // the trigger kind that opened it (the overlay's lead line); absent in older files
 }
 
 // FileVersion is the on-disk version of unlocks-<profile>.json.
@@ -57,6 +58,9 @@ type file struct {
 	Profile string   `json:"profile"`
 	Opened  []Opened `json:"opened"`
 	Met     []string `json:"met,omitempty"` // "<sub>/<name>" of every Codex first seen
+	// Acked lists the entries whose reveal overlay the viewer acknowledged (additive: an older binary ignores it and
+	// keeps the file at version 1).
+	Acked []string `json:"acked,omitempty"`
 }
 
 // Path is the per-profile file, next to the ledger and the Codex.
@@ -80,6 +84,7 @@ type Engine struct {
 	opened map[string]Opened
 	order  []string
 	met    map[string]bool
+	acked  map[string]bool
 }
 
 // Open loads (or starts) the profile's file in dir. dir "" keeps everything in memory (tests, no state dir).
@@ -90,7 +95,7 @@ func Open(dir, profile string, l *Ladder, now func() time.Time) (*Engine, error)
 	if now == nil {
 		now = time.Now
 	}
-	e := &Engine{l: l, profile: profile, now: now, opened: map[string]Opened{}, met: map[string]bool{}}
+	e := &Engine{l: l, profile: profile, now: now, opened: map[string]Opened{}, met: map[string]bool{}, acked: map[string]bool{}}
 	if dir == "" {
 		return e, nil
 	}
@@ -118,6 +123,9 @@ func Open(dir, profile string, l *Ladder, now func() time.Time) (*Engine, error)
 	for _, m := range f.Met {
 		e.met[m] = true
 	}
+	for _, id := range f.Acked {
+		e.acked[id] = true
+	}
 	return e, nil
 }
 
@@ -144,6 +152,10 @@ func (e *Engine) saveLocked() error {
 		f.Met = append(f.Met, m)
 	}
 	sort.Strings(f.Met)
+	for id := range e.acked {
+		f.Acked = append(f.Acked, id)
+	}
+	sort.Strings(f.Acked)
 	b, err := json.MarshalIndent(f, "", "  ")
 	if err != nil {
 		return err
@@ -155,8 +167,8 @@ func (e *Engine) saveLocked() error {
 	return os.Rename(tmp, e.path)
 }
 
-func (e *Engine) openLocked(id, how string) {
-	e.opened[id] = Opened{ID: id, How: how, At: e.now().UTC().Format(time.RFC3339)}
+func (e *Engine) openLocked(id, how, via string) {
+	e.opened[id] = Opened{ID: id, How: how, At: e.now().UTC().Format(time.RFC3339), Via: via}
 	e.order = append(e.order, id)
 }
 
@@ -194,7 +206,7 @@ func (e *Engine) Observe(ev Event) ([]Entry, error) {
 		}
 		for _, t := range append([]Trigger{en.Trigger}, en.Alt...) {
 			if t.matches(ev) {
-				e.openLocked(en.ID, ByTrigger)
+				e.openLocked(en.ID, ByTrigger, t.Kind)
 				out = append(out, en)
 				ids = append(ids, en.ID)
 				break
@@ -377,7 +389,7 @@ func (e *Engine) Buy(id string, sp Spender) (Entry, error) {
 	if err := sp.Spend("unlock/"+e.profile+"/"+id, en.Price, "unlock "+en.Reveal.Title); err != nil {
 		return Entry{}, err
 	}
-	e.openLocked(id, ByBuying)
+	e.openLocked(id, ByBuying, TallySpend)
 	if err := e.saveLocked(); err != nil {
 		e.rollbackLocked([]string{id}, "", false)
 		return Entry{}, err
@@ -396,7 +408,7 @@ func (e *Engine) Adopt(id string) (bool, error) {
 	if _, open := e.opened[id]; open {
 		return false, nil
 	}
-	e.openLocked(id, ByMigration)
+	e.openLocked(id, ByMigration, "")
 	if err := e.saveLocked(); err != nil {
 		e.rollbackLocked([]string{id}, "", false)
 		return false, err

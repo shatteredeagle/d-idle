@@ -213,7 +213,8 @@ func TestShippedPactUnlockReveals(t *testing.T) {
 		}
 		r.fun.Unlocks.Observe(unlock.Event{Type: unlock.EvBossKill, Name: "Andariel", Sub: "normal"})
 		r.fun.Unlocks.Observe(unlock.Event{Type: unlock.EvBossKill, Name: "Andariel", Sub: "normal"})
-		if got := storyLines(r); len(got) != 1 || !strings.Contains(got[0], "Pacts") {
+		// the same kill also opens the three vault reveal rows (card revealoverlay), after the Pact
+		if got := storyLines(r); len(got) != 4 || !strings.Contains(got[0], "Pacts") {
 			t.Fatalf("%s: %v", class, got)
 		}
 		var v UnlocksView

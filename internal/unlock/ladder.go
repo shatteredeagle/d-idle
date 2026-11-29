@@ -41,6 +41,20 @@ type Reveal struct {
 	Title  string `json:"title"`
 	Text   string `json:"text"`
 	Teaser string `json:"teaser,omitempty"`
+	// Overlay names the reveal card (Ladder.Overlays) that presents this entry over the dashboard's game picture and
+	// waits for the viewer's acknowledgement; "" means the Chronicle line alone.
+	Overlay string `json:"overlay,omitempty"`
+}
+
+// Overlay is one reveal card drawn over the dashboard's game picture (docs/unlock-reveal.md). It presents every entry
+// whose reveal names it, together, and stays until the viewer acknowledges it. Lead is the opening line per trigger kind
+// (the kind that opened the first of its entries); How is the one sentence a player can pass on by word of mouth.
+type Overlay struct {
+	ID    string            `json:"id"`
+	Title string            `json:"title"`
+	Lead  map[string]string `json:"lead"`
+	How   string            `json:"how"`
+	Show  string            `json:"show,omitempty"` // the page "Show me" opens (a /watch path)
 }
 
 // Entry is one row of the ladder. Group says who consumes it ("senses": Tier is the senses tier; "ui": a view or
@@ -57,9 +71,10 @@ type Entry struct {
 
 // Ladder is the loaded table.
 type Ladder struct {
-	Schema  string  `json:"schema"`
-	Doc     string  `json:"doc,omitempty"`
-	Entries []Entry `json:"entries"`
+	Schema   string    `json:"schema"`
+	Doc      string    `json:"doc,omitempty"`
+	Entries  []Entry   `json:"entries"`
+	Overlays []Overlay `json:"overlays,omitempty"`
 }
 
 var (
@@ -68,6 +83,8 @@ var (
 	ErrUnknownEvent   = errors.New("unlock: unknown event type")
 	ErrNotBuyable     = errors.New("unlock: entry is not for sale")
 	ErrAlreadyOpen    = errors.New("unlock: entry is already open")
+	ErrUnknownOverlay = errors.New("unlock: unknown overlay")
+	ErrNotOpen        = errors.New("unlock: nothing of the overlay is open")
 )
 
 var groups = []string{"senses", "ui", "pacts"}
@@ -129,7 +146,71 @@ func Parse(b []byte) (*Ladder, error) {
 			return nil, fmt.Errorf("unlock: entry %q: a price without a tally_spend trigger", e.ID)
 		}
 	}
+	if err := l.validateOverlays(); err != nil {
+		return nil, err
+	}
 	return &l, nil
+}
+
+// validateOverlays: unique ids, a title, a one-sentence How, a Show path under /watch, at least one entry, and a lead
+// for every trigger kind that can open one of its entries (so the card never opens without its first line).
+func (l *Ladder) validateOverlays() error {
+	ids := map[string]bool{}
+	for _, o := range l.Overlays {
+		if o.ID == "" || strings.ContainsAny(o.ID, " /\\\"") || ids[o.ID] {
+			return fmt.Errorf("unlock: overlay id %q is empty, has a space, slash or quote, or is a duplicate", o.ID)
+		}
+		ids[o.ID] = true
+	}
+	for _, e := range l.Entries {
+		if e.Reveal.Overlay != "" && !ids[e.Reveal.Overlay] {
+			return fmt.Errorf("unlock: entry %q: %w %q", e.ID, ErrUnknownOverlay, e.Reveal.Overlay)
+		}
+	}
+	for _, o := range l.Overlays {
+		if o.Title == "" {
+			return fmt.Errorf("unlock: overlay %q: needs a title", o.ID)
+		}
+		if !oneSentence(o.How) {
+			return fmt.Errorf("unlock: overlay %q: how %q must be one sentence (word of mouth)", o.ID, o.How)
+		}
+		if o.Show != "" && !strings.HasPrefix(o.Show, "/watch") {
+			return fmt.Errorf("unlock: overlay %q: show %q is not a /watch page", o.ID, o.Show)
+		}
+		n := 0
+		for _, e := range l.Entries {
+			if e.Reveal.Overlay != o.ID {
+				continue
+			}
+			n++
+			for _, t := range append([]Trigger{e.Trigger}, e.Alt...) {
+				if o.Lead[t.Kind] == "" {
+					return fmt.Errorf("unlock: overlay %q: no lead for trigger %s of entry %q", o.ID, t.Kind, e.ID)
+				}
+			}
+		}
+		if n == 0 {
+			return fmt.Errorf("unlock: overlay %q: no entry names it", o.ID)
+		}
+	}
+	return nil
+}
+
+// oneSentence: not empty, ends with a full stop, no other sentence end inside.
+func oneSentence(s string) bool {
+	s = strings.TrimSpace(s)
+	body, ok := strings.CutSuffix(s, ".")
+	return ok && body != "" && !strings.ContainsAny(body, "!?") && !strings.Contains(body, ". ")
+}
+
+// Overlay returns the overlay with id, or an error naming it.
+func (l *Ladder) Overlay(id string) (Overlay, error) {
+	for _, o := range l.Overlays {
+		if o.ID == id {
+			return o, nil
+		}
+	}
+	return Overlay{}, fmt.Errorf("%w %q", ErrUnknownOverlay, id)
 }
 
 func (t Trigger) validate() error {

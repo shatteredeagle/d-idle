@@ -817,6 +817,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [unlock-ladder.md](unlock-ladder.md): Unlock ladder (TASK-153, unlockladder)
 - [unlock-orderqueue.md](unlock-orderqueue.md): Order queue (TASK-161, unlockorderqueue)
 - [unlock-questlog.md](unlock-questlog.md): Quest log (TASK-156, unlockquestlog)
+- [unlock-reveal.md](unlock-reveal.md): Reveal overlay (card revealoverlay, TASK-1215) (status: current (2026-11-29). Card 13 of `docs/design/vault-tabs-2026-11-28.md` (section 10, decision B4)....)
 - [unlock-risk.md](unlock-risk.md): Hero risk meter (TASK-159, unlockrisk)
 - [unlock-voice.md](unlock-voice.md): Hero voice and diary (TASK-155, unlockvoice)
 

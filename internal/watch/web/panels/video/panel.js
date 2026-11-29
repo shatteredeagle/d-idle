@@ -1,6 +1,7 @@
 import { videoController, openStream, streamingSupported, registerVideo } from '../../mjpeg.js';
 import { questCaption } from '../quest-board/panel.js';
 import { mountBrightness } from './brightness.js';
+import { mountReveal } from './reveal.js';
 import { StreamMonitor, SlowGate, draw as drawStats, HEIGHT_FULL, HEIGHT_COMPACT } from '../../streamstats.js';
 
 // Game video (stage band), shown only when the server offers a stream (/api/config frameUrl). The stream is read by
@@ -396,6 +397,9 @@ export function mount(root, ctx) {
     }, () => { if (ctx.toast) ctx.toast('warn', 'Could not reach the bot'); }).then(() => { labelsBusy = false; labelsBtn.disabled = false; });
   });
   if (typeof ctx.get === 'function') (function labelsLoop() { labelsRead().then(() => ctx.later(labelsLoop, 20000)); })();
+  // the unlock reveal card (reveal.js): a layer of the picture that waits for the viewer; the bot plays on
+  // (typeof: the panel harness of the older tests loads this file without its imports)
+  if (typeof mountReveal === 'function') mountReveal(ctx, frame, (b) => (bar.insertBefore ? bar.insertBefore(b, statLine) : bar.append(b)));
   registerVideo(ctl);
   if (typeof window !== 'undefined' && window.d2video) window.d2video.controls = { add: addControl };
   startVideo();
