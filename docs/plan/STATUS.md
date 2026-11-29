@@ -72,31 +72,12 @@
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
 | fightrowdiag | in-progress | - | `docs/probes/fight-row-rebase-2026-11-29.md` | - |
-| dark-agency.autoAlloc | in-progress | - | `data/darklaunch/agency.autoAlloc.json` | - |
-| dark-bot.arbiterControl | in-progress | - | `data/darklaunch/bot.arbiterControl.json` | - |
-| dark-bot.arbiterFamilies | in-progress | - | `data/darklaunch/bot.arbiterFamilies.json` | - |
-| dark-bot.checkpointEnable | in-progress | - | `data/darklaunch/bot.checkpointEnable.json` | - |
-| dark-bot.diffReadyV2 | in-progress | - | `data/darklaunch/bot.diffReadyV2.json` | - |
-| dark-bot.farmReset | in-progress | - | `data/darklaunch/bot.farmReset.json` | - |
-| dark-bot.portalGuard | in-progress | - | `data/darklaunch/bot.portalGuard.json` | - |
-| dark-combat.deliveryExpect | in-progress | - | `data/darklaunch/combat.deliveryExpect.json` | - |
-| dark-combat.deliveryUpkeep | in-progress | - | `data/darklaunch/combat.deliveryUpkeep.json` | - |
-| dark-combat.missileDodge | in-progress | - | `data/darklaunch/combat.missileDodge.json` | - |
-| dark-combat.standOK | in-progress | - | `data/darklaunch/combat.standOK.json` | - |
-| dark-combat.threatDodge | in-progress | - | `data/darklaunch/combat.threatDodge.json` | - |
-| dark-items.advisor | in-progress | - | `data/darklaunch/items.advisor.json` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
-| dark-loot.rulesEngine | in-progress | - | `data/darklaunch/loot.rulesEngine.json` | - |
-| dark-loot.vaultTabs | in-progress | - | `data/darklaunch/loot.vaultTabs.json` | - |
-| dark-quests.boardSM | in-progress | - | `data/darklaunch/quests.boardSM.json` | - |
-| dark-quests.refusalPark | in-progress | - | `data/darklaunch/quests.refusalPark.json` | - |
-| dark-quests.resumeAfterDeaths | in-progress | - | `data/darklaunch/quests.resumeAfterDeaths.json` | - |
-| dark-quests.stepExec | in-progress | - | `data/darklaunch/quests.stepExec.json` | - |
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
 | dark-resource.pointsDecisions | deferred | - | `data/darklaunch/resource.pointsDecisions.json` | - |
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
-| dark-town.plan | in-progress | - | `data/darklaunch/town.plan.json` | - |
+| darkstatus | in-progress | - | `tools/backlog/`<br>`backlog/config.yml`<br>`backlog/tasks/`<br>`docs/MILESTONES.md`<br>`docs/backlog-howto.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -216,6 +197,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 0de6ac282 11-29 13:28 `Merge agent/darkstatus: darkstatus: Dark status for dark-launch ledger mirror cards (TASK-1286)` (darkstatus)
 - 02a5c5c1d 11-29 13:11 `Merge agent/backlogstates2: backlogstates2: Queued and Verify statuses, dependencies, Definition of Done defaults rebuilt on the milestone code (TASK-1278..1280)` (backlogstates2)
 - 416065f75 11-29 13:01 `Merge agent/milestonefix: backlog: fill the milestone on task-1249 and task-1277 (check.py was failing)` (milestonefix)
 - 8fd2b9034 11-29 12:54 `Merge agent/fightrowdiag: Merge branch 'main' into fightrowdiag` (fightrowdiag)
@@ -225,5 +207,4 @@
 - 697c6c360 11-29 12:48 `Merge agent/backlogweb: Merge branch 'main' into backlogweb` (backlogweb)
 - ec2f05e86 11-29 12:46 `Merge branch 'main' into backlogweb` (-)
 - 371098c0c 11-29 12:39 `Merge agent/boardfix2: Merge branch 'main' into boardfix2` (boardfix2)
-- 320484643 11-29 12:37 `Merge branch 'main' into boardfix2` (-)
 <!-- statusgen:end -->

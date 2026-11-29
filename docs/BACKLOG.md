@@ -1780,6 +1780,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - fightrowdiag: why the PG fight row combat.point-spell-hits is RED on the rebase-20261130 d2d (TASK-1249, merged 2026-11-29, acceptance 2 of 3): Not verified live (lab slot runs only). Verdict: upstream seed-step fidelity commits (20c8377d9, 134f4591b, b111ff329, 47b2c72bc) reshuffle the world from frame 0 and tip a one-Blizzard row; casts did not drop (window metric). Seed sweep BLOCKED by host load ... <!--sg:agent/fightrowdiag-->
 - agent/milestonefix: backlog: fill the milestone on task-1249 and task-1277 (check.py was failing) (merged 2026-11-29) <!--sg:agent/milestonefix-->
 - backlogstates: Queued and Verify statuses, merge rule, drift F, board columns, Verify backfill (TASK-1278, merged 2026-11-29, acceptance 7 of 7): Queued and Verify in config.yml, check.py validates status and verify: live, new_task.py --verify live, drift F, board QUEUED and VERIFY with age ... <!--sg:agent/backlogstates2-->
+- darkstatus: Dark status for dark-launch ledger mirror cards (TASK-1286, merged 2026-11-29, acceptance 3 of 3): Dark status added; 20 mirror cards migrated; board DARK section; tests pass (not verified live) <!--sg:agent/darkstatus-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
