@@ -1,0 +1,45 @@
+---
+id: TASK-1230
+title: 'loadouteditor: the Loadout tab, a skill bar of slots the player orders, Auto and Make it mine'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-29T10:28:00Z'
+labels:
+  - watch
+  - feature
+  - T0
+dependencies: []
+priority: medium
+ordinal: 581000
+card: "loadouteditor"
+lane: next
+ship: on
+evidence: page /watch/loadout draws the bar from GET /api/loadout; go test ./internal/watch -run TestLoadoutPage; headless click run against a fake API (screenshots described in the result)
+owns:
+  - "internal/watch/loadoutui.go"
+  - "internal/watch/loadoutui_test.go"
+  - "internal/watch/web/loadout.js"
+  - "internal/watch/web/loadout.css"
+  - "internal/watch/web/nav.json"
+  - "internal/watch/http_view.go"
+  - "tools/uishots/fixtures_loadout.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: L
+
+Card L5 of docs/design/combat-loadout-2026-11-28.md, v1 without words.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Loadout tab in the Skills area: a skill-bar row of slots mirroring the in-game bar, each slot a picker of the hero's own skills
+- [ ] #2 Reorder by drag and by keyboard, add, remove, Auto, Make it mine, Back to the example, Save, Undo; read-only on the example from the start with greyed dotted-underline parts and an unlock tooltip; the when field shows the delivery-type default
+- [ ] #3 not supported yet beside unsupported skills, the demotion note, no game-knowledge hints; graceful fallback when the API is off
+- [ ] #4 Headless-browser click run against a fake API with screenshots described in the card result; no alert dialogs
+<!-- AC:END -->
