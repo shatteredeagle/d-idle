@@ -170,7 +170,7 @@ export function mountCube(d) {
     const t = replyText(rep, T, tabName);
     if (!rep || rep.code !== 'pending') S.key = S.keyIds = ''; // a pending order is settled by the same key
     if (rep && rep.ok) S.chosen = [];
-    if (rep && (rep.ok || rep.code === 'stale' || rep.code === 'input')) doc.dispatchEvent(new CustomEvent('d2:vault-reload'));
+    if (rep && rep.code !== 'pending') doc.dispatchEvent(new CustomEvent('d2:vault-reload')); // a refused order held and released its inputs: the version moved
     say(t.level, t.text);
     draw();
   }
