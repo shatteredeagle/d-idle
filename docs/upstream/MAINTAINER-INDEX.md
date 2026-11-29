@@ -34,8 +34,8 @@ Suggested wording, neutral: "We keep a fork of d2d for an idle-play bot. Part 1 
 | F11 | vault gold pay / credit, price | d.idle only | S to M | built, one flaky test | keep fork-only |
 | F12 | direct equip verbs | d.idle only | S to M | built | keep fork-only |
 | F13 | `--ladder-runewords` (old single row) | SUPERSEDED 2026-11-29 by L1 and L2 below | S | see L1, L2 | superseded |
-| L1 | ladder cube recipes and ladder uniques taken by default (no flag) | fidelity (single player takes them) | S | PREPARED `prep/L1` on upstream `52b4e211d` (private remote) ([prs/L1.md](prs/L1.md)); live check pending | PR, fidelity text, when the user says go |
-| L2 | `--ladder-runewords` | feature beyond game.exe, off by default | S | PREPARED `prep/L2` on upstream `52b4e211d`, independent of L1 ([prs/L2.md](prs/L2.md)) | offer, expect decline |
+| L1 | ladder cube recipes and ladder uniques taken by default (no flag) | fidelity (single player takes them) | S | PREPARED `prep/L1` on upstream `52b4e211d`, tip `fc2a5ba90` (private remote), oracle 19,962 -> 19,988 / 19,990 at game type 3 ([prs/L1.md](prs/L1.md)); live check pending | PR, fidelity text, when the user says go |
+| L2 | `--ladder-runewords` | feature beyond game.exe, off by default | S | PREPARED `prep/L2` on upstream `52b4e211d`, tip `658179da7`, independent of L1 ([prs/L2.md](prs/L2.md)) | offer, expect decline |
 | F14 | atomic save | data-loss fix | M | PREPARED `prep/F14-fix` (`5a66df37f`): test fails on upstream main, passes with it; presubmit --quick 0 FAIL; full presubmit pending ([prs/F14.md](prs/F14.md)) | offer first of Part 2 |
 | F15 | `cube make` dry transmute | tooling | S to M | built, not rolled out | offer after I1..I6 |
 
