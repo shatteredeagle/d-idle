@@ -130,7 +130,7 @@ func TestArbiterDeclinedHookIsAskedAgainAfterTheCap(t *testing.T) {
 		g, _ := farmRig(t, 6, class)
 		g.w.set(func(w *world) { w.gold0 = 900 })
 		g.w.belt()
-		g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 1, 3|4|64
+		g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 3|4|64
 		for i := 0; i < 8; i++ {
 			g.r.setLastTrip(g.clock.Now()) // the trip cooldown: the chores hook declines
 			g.r.poll()
