@@ -77,7 +77,7 @@ func TestBaseCatalogFromTables(t *testing.T) {
 	all := strings.Join(got, " ")
 	for _, want := range []string{
 		"weapons/1h/swor/normal/sst", "weapons/1h/swor/exceptional/crs", "weapons/2h/swor/normal/clm",
-		"weapons/class-Amazon/ajav/normal/ams", "body/all/tors/normal/qui", "helms/class-dru/pelt/normal/dr1", // no class row for the code: the code names the family, "helms/all/helm/normal/cap",
+		"weapons/class-Amazon/ajav/normal/ams", "body/all/tors/normal/qui", "helms/class-dru/pelt/normal/dr1", "helms/all/helm/normal/cap", // dru has no class row: the code names the family
 	} {
 		if !strings.Contains(all, want) {
 			t.Errorf("missing %s in %v", want, got)

@@ -66,12 +66,6 @@ export function slotRows(tab, names) {
   return [...by.values()].map((g) => Object.assign(g, { cap: tab.cap || 0, full: !!tab.cap && g.n >= tab.cap }));
 }
 
-// filterBody is the PUT body of the panel's state (the grid and the gem sub-grid spelled out; names one per line).
-export function filterBody(seq, f) {
-  const names = (s) => String(s || '').split('\n').map((x) => x.trim()).filter(Boolean);
-  return { seq, filter: { v: 1, on: !!f.on, grid: f.grid || {}, gems: f.gems || {}, always: names(f.always), never: names(f.never) } };
-}
-
 export function mountShop(d) {
   const doc = d.doc, T = d.texts, ST = T.shop || {}, TT = T.tabs || {};
   const later = d.later || ((fn, ms) => setTimeout(fn, ms));
@@ -342,53 +336,18 @@ export function mountShop(d) {
     return tb;
   }
 
-  // the filter panel of the main tab: ON/OFF first, the type by rarity grid, the gem sub-grid, the Always and Never names
+  // the filter panel of the main tab (vault-filter.js, card vaultfilterbase): loaded when it opens, so a page that never opens it
+  // does not carry it
   async function openFilter(by) {
     open('filter', by, ST.filterTitle);
-    await Promise.all([loadFilter(), S.help.lootfilter ? null : loadHelp()]);
+    const [mod] = await Promise.all([import('/watch/vault-filter.js'), loadFilter(), S.help.lootfilter ? null : loadHelp()]);
     if (S.sheet !== 'filter') return;
     if (!filterOpen()) { card.replaceChildren(); head(ST.filterTitle, 'lootfilter'); card.appendChild(el('p', '', S.lf ? ST.filterLocked : T.noAnswer)); return; }
-    const f = S.lf.filter || {};
-    const st = { on: !!f.on, grid: JSON.parse(JSON.stringify(f.grid || {})), gems: JSON.parse(JSON.stringify(f.gems || {})), always: (f.always || []).join('\n'), never: (f.never || []).join('\n') };
-    drawFilter(st);
-  }
-  function drawFilter(st) {
-    const lf = S.lf;
-    card.replaceChildren();
-    head(ST.filterTitle, 'lootfilter');
-    const sw = btn(st.on ? ST.filterOn : ST.filterOff, 'f-switch'); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(st.on)); sw.dataset.on = st.on ? '1' : '';
-    sw.addEventListener('click', () => { st.on = !st.on; drawFilter(st); const again = card.querySelector('[data-key="f-switch"]'); if (again) again.focus(); });
-    card.appendChild(sw);
-    card.appendChild(el('p', 'vs-note', st.on ? ST.filterOnNote : ST.filterOffNote)).dataset.key = 'f-note';
-    const tog = (store) => (row, c) => { const v = store[row] || (store[row] = []); const i = v.indexOf(c); if (i < 0) v.push(c); else v.splice(i, 1); drawFilter(st); };
-    const rar = ['plain', 'magic', 'rare', 'set', 'unique'];
-    const rows = (lf.rows || []).map((r) => (r.rarities.length === 1 && r.rarities[0] === 'any' ? { id: r.id, label: r.label, one: true, oneId: 'any' } : { id: r.id, label: r.label, cols: r.rarities }));
-    card.appendChild(el('h3', '', ST.filterGrid));
-    card.appendChild(gridTable(rows, rar, ST.rarities || {}, (id) => st.grid[id] || [], tog(st.grid), 'f', ST.filterGrid));
-    card.appendChild(el('h3', '', ST.filterGems));
-    const grades = lf.gemGrades || [];
-    card.appendChild(gridTable((lf.gems || []).map((g) => ({ id: g.id, label: g.label })), grades, ST.grades || {}, (id) => st.gems[id] || [], tog(st.gems), 'fg', ST.filterGems));
-    const names = (k, label, hint) => {
-      const lab = el('label', 'vs-names'); lab.appendChild(el('span', '', label));
-      const ta = el('textarea', 'vt-input'); ta.rows = 3; ta.dataset.key = 'f-' + k; ta.value = st[k]; ta.setAttribute('aria-describedby', 'vs-' + k + '-hint');
-      ta.addEventListener('input', () => { st[k] = ta.value; });
-      const h = el('small', 'vs-note', hint); h.id = 'vs-' + k + '-hint';
-      lab.append(ta, h); return lab;
-    };
-    card.append(names('always', ST.filterAlways, ST.filterAlwaysHint), names('never', ST.filterNever, ST.filterNeverHint));
-    const save = btn(ST.save, 'f-save'), cancel = btn(ST.close, 'f-cancel', 'ghost');
-    const row = el('div', 'vt-row'); row.append(cancel, save); card.append(row, status());
-    cancel.addEventListener('click', close);
-    save.addEventListener('click', async () => {
-      save.disabled = true;
-      const r = await d.send('PUT', FILTER_ROUTE, filterBody(lf.seq || 0, st));
-      save.disabled = false;
-      const rep = r && r.body;
-      if (rep && rep.ok) { await loadFilter(); say('good', ST.filterSaved); if (S.tv) { const bar = doc.querySelector && doc.querySelector('.vt-tabs'); decorate(bar); drawExt(); } return; }
-      if (r && r.status === 409) { await loadFilter(); say('bad', ST.filterStale); return; }
-      const errs = rep && rep.errors ? rep.errors.map((e) => e.error || e.message || String(e)).join(' ') : '';
-      say('bad', (rep && ((ST.refusals || {})[rep.code] || rep.error)) || errs || T.noAnswer);
-    });
+    mod.drawFilterSheet({
+      doc, el, btn, ST, T, card, head, status, say, gridTable, d, close, get lf() { return S.lf; },
+      reload: loadFilter,
+      saved: () => { if (S.tv) { const bar = doc.querySelector && doc.querySelector('.vt-tabs'); decorate(bar); drawExt(); } },
+    }, mod.initialState(S.lf));
   }
 
   if (doc.addEventListener) doc.addEventListener('d2:vault-tabs', (e) => onTabs(e.detail || {}));
