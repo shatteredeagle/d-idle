@@ -1,7 +1,7 @@
 ---
 id: TASK-1270
 title: 'dark-quests.refusalPark: dark-launch knob quests.refusalPark (ledger mirror)'
-status: In Progress
+status: Dark
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'

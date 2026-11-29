@@ -1,7 +1,7 @@
 ---
 id: TASK-1276
 title: 'dark-town.plan: dark-launch knob town.plan (ledger mirror)'
-status: In Progress
+status: Dark
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'

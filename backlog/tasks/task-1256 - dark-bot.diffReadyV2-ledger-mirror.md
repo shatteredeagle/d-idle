@@ -1,7 +1,7 @@
 ---
 id: TASK-1256
 title: 'dark-bot.diffReadyV2: dark-launch knob bot.diffReadyV2 (ledger mirror)'
-status: In Progress
+status: Dark
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:46Z'

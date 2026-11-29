@@ -105,6 +105,22 @@ class Board(unittest.TestCase):
         self.assertIn("m-5 Vault tabs: 0/2 done", t)
         self.assertLess(t.index(" [Vault tabs]"), t.index(" [no milestone]"))
 
+    def test_dark_section_and_in_progress_count(self):
+        self.put("work", "In Progress")
+        self.put("dark-bot.x", "Dark")
+        d = self.r / "data" / "darklaunch"
+        d.mkdir(parents=True)
+        (d / "bot.x.json").write_text(json.dumps({"name": "bot.x", "status": "trial", "dark_since": "2026-11-20", "review_by": "2026-12-09"}))
+        (d / "bot.y.json").write_text(json.dumps({"name": "bot.y", "status": "by_design", "dark_since": "2026-11-20", "review_by": "2026-12-09"}))
+        self.commit("cards")
+        b = board.build(self.r, "main", queue={})
+        self.assertEqual(len(b["in_progress"]), 1)
+        self.assertEqual([r["name"] for r in b["dark"]], ["bot.x"])
+        t = board.text(b)
+        self.assertIn("IN PROGRESS (1)", t)
+        self.assertIn("DARK (1)", t)
+        self.assertIn("bot.x", t.split("DARK (1)")[1])
+
     def test_reap_dry_run_then_apply(self):
         self.put("idle", "In Progress", created="2020-01-01T00:00:00Z")
         self.put("busy", "In Progress", created="2020-01-01T00:00:00Z")

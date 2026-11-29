@@ -11,6 +11,7 @@ updated_date: '2026-11-29T07:17:00Z'
 labels:
   - bot
   - feature
+  - dark
 milestone: m-5
 dependencies:
   - TASK-1204

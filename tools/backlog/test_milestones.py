@@ -47,6 +47,14 @@ class T(unittest.TestCase):
         self.assertIn("1 queued, 2 to verify", milestones.board_header(d)[0])
         self.assertIn("| 1 | 2 |", milestones.markdown(milestones.summary(d), []))
 
+    def test_dark_cards_are_counted_separately(self):
+        d = repo(self, cards=[(1, card(1, "a: x", status="In Progress", milestone="m-5")), (2, card(2, "b: x", status="Dark", milestone="m-5")),
+                              (3, card(3, "c: x", status="Dark", milestone="m-5"))], rows=[])
+        v = {m["id"]: m for m in milestones.summary(d)}["m-5"]
+        self.assertEqual((v["in_progress"], v["dark"], v["done"]), (1, 2, 0))
+        self.assertIn("1 in progress, 0 queued, 0 to verify, 2 dark", milestones.board_header(d)[0])
+        self.assertIn("| Dark |", milestones.markdown(milestones.summary(d), []))
+
     def test_dark_now_sorted_by_review_by(self):
         d = fixture(self)
         self.assertEqual([r["name"] for r in milestones.dark_now(d)], ["loot.a", "loot.b", "town.c"])
