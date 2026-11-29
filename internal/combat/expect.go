@@ -76,7 +76,12 @@ func (f *Fighter) expectMode() int {
 	if f == nil || f.e == nil {
 		return expectOff
 	}
-	return f.tune().DeliveryExpect
+	m := f.tune().DeliveryExpect
+	if m == expectLog && f.ld.experimental.Load() {
+		// own and Auto loadouts demote (design Q6, user 2026-11-28); the knob's 0 still turns the ledger off for all
+		return expectDemote
+	}
+	return m
 }
 
 // expectRecord notes the expectation of a cast just sent. A skill that costs nothing has nothing to observe by mana.

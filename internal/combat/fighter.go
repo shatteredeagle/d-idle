@@ -53,6 +53,8 @@ type Fighter struct {
 	OnSummary func(FightSummary)
 	// OnNote, when set, hears of target ignores, melee target fallbacks and nav yields (failure markers of the minimap). Passive.
 	OnNote func(Note)
+	// Loadout, when set, writes the rotation instead of the profile adapter (slot.go, card loadoutexec); nil = the profile.
+	Loadout LoadoutFunc
 
 	mercSt mercFieldState
 
@@ -132,6 +134,7 @@ type Fighter struct {
 	weaponProblem    string
 	planErr          atomic.Pointer[error] // set by the caller that picks the build (SetProfileErr)
 	selErr           atomic.Pointer[error] // the last profile selection failed; cleared by the next good one
+	ld               loadoutState          // origin of the last rotation (slot.go)
 	weaponLogged     string
 	statsFn          func(uint32) (d2.Stats, error) // test seam; nil = e.Read.UnitStats
 	skipWhy          string                         // last skipped-drink reason logged (noteDrinkSkip)
@@ -760,7 +763,7 @@ func (f *Fighter) buffPass(ctx context.Context, snap *d2.Snapshot) (cast bool, e
 	if nd := prof.Necro; nd != nil {
 		curses = nd.curseSet()
 	}
-	for _, group := range prof.Rotation(p.Level, has).Groups() {
+	for _, group := range f.rotationFor(p, prof, has).Groups() {
 		for _, name := range group {
 			sp, ok := known[name]
 			if !ok || f.expectDemoted(name) || (sp.Key == "" && p.RightSkill != sp.ID) {
@@ -1005,7 +1008,7 @@ func (f *Fighter) attackSkills(p *d2.Player) []SkillSpec {
 		reserve = pr.Melee.ManaReserve
 	}
 	var out []SkillSpec
-	for _, name := range pr.Rotation(p.Level, func(n string) bool { _, ok := known[n]; return ok }).Names(delivery.RoleAttack) {
+	for _, name := range f.rotationFor(p, pr, func(n string) bool { _, ok := known[n]; return ok }).Names(delivery.RoleAttack) {
 		sp, ok := known[name]
 		if !ok && name == meleeSpec().Name {
 			// The skill dump may omit the basic attack (live 2026-11-09: known had no Attack), yet it is always usable
