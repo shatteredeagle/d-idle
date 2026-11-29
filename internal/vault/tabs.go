@@ -177,6 +177,9 @@ func DataFootprint(db ItemSizer) func(code string) (w, h int, ok bool) {
 	}
 }
 
+// ContentHash is the store's identity of item bytes (hex): units with the same hash may share a stack.
+func ContentHash(raw string) string { return hashOf(raw) }
+
 // ---- the occupancy index ----
 
 // group is the units sharing one position: one unit, a stack of up to StackDepth in a grid cell, or a currency slot.
