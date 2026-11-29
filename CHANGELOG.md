@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into upstreamsync2 <!--sg:agent/upstreamsync2-->
 - wordsexec: gofmt test <!--sg:agent/wordsexec-->
 - darklaunch: loot.vaultTabs enabled (pal19 2h window closed clean) <!--sg:agent/ledenable6-->
 - Merge branch 'main' into wordsui <!--sg:agent/wordsui-->
