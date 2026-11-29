@@ -1,10 +1,11 @@
 ---
 id: TASK-1316
 title: 'upstreamprs: prepare upstream PRs I1-I6, F14, F1 (prep branches, proof, text)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T19:26:00Z'
+updated_date: '2026-11-29T21:13:00Z'
 labels:
   - d2d
   - upstream-pr
