@@ -43,7 +43,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-5 Vault tabs | 22 | 21 | 0 | 1 | 95% | 2026-11-29 | 1 | TASK-1203 twinsafe |
 | m-6 Combat loadout | 15 | 13 | 1 | 1 | 87% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote |
 | m-9 Dark ledger closeout | 30 | 28 | 1 | 1 | 93% | 2026-11-29 | 1 | TASK-1110 led1, TASK-1167 cuberetire |
-| m-10 Backlog and merge tooling | 10 | 9 | 1 | 0 | 90% | 2026-11-29 | 6 | TASK-1251 milestones |
+| m-10 Backlog and merge tooling | 10 | 9 | 1 | 0 | 90% | 2026-11-29 | 0 | TASK-1251 milestones |
 | m-11 Legit hero generator and test heroes | 16 | 15 | 0 | 1 | 94% | 2026-11-29 | 2 | TASK-1151 d2tools |
 | m-12 Sandboxes and autodeploy | 25 | 22 | 1 | 2 | 88% | 2026-11-29 | 5 | TASK-1213 imgroll3, TASK-998 flipwave2, TASK-1164 adfix |
 | m-13 Dark ledger | 25 | 0 | 20 | 0 | 0% | 2026-11-29 | 25 | TASK-1252 dark-agency.autoAlloc, TASK-1253 dark-bot.arbiterControl, TASK-1254 dark-bot.arbiterFamilies |
