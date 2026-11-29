@@ -19,6 +19,7 @@ evidence: per-skill table in docs/probes/sorceress-proof-2026-11-29.md
 owns:
   - "tools/provingground/scenarios/loadout.json"
   - "tools/provingground/golden/"
+  - "tools/provingground/scenarios/tiers.json"
   - "docs/probes/sorceress-proof-2026-11-29.md"
   - "docs/probes/sorcproof/"
   - "data/capabilities/proven.json"
