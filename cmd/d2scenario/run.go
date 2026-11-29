@@ -372,8 +372,23 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string) scenario.Resu
 	if s.Build == "sandbox" {
 		d2dBot = os.Getenv("D2D_BIN_SANDBOX")
 	}
+	runID := strings.TrimSuffix(resultName(r), ".json")
+	cpath := strings.TrimSuffix(trace, ".bot.log") + ".cheats.jsonl"
+	_ = os.Remove(cpath) // one run, one ledger (a -repeat run overwrites its trace too)
+	cl, lerr := startRunLedger(cpath, ledger, runID, inst, hero, time.Now())
+	if lerr != nil {
+		return blocked("run ledger %s: %v", cpath, lerr)
+	}
 	refused, taps, tapsAt, berr := runBot(ctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
 	res.Taps, res.TapsAt = taps, tapsAt
+	nref := refused
+	if refused, lerr = endRunLedger(cl, runID, inst, hero, nref, time.Now()); lerr != nil {
+		refused = -1 // a count the ledger cannot back is unknown, never 0
+	}
+	if tf, err := os.OpenFile(trace, os.O_WRONLY|os.O_APPEND, 0o644); err == nil {
+		_, _ = fmt.Fprintln(tf, runLedgerLine(cpath, runID, refused, nref))
+		tf.Close()
+	}
 	if why := botFailure(trace); why != "" {
 		return withVerdict(res, blocked("the bot exited with an error, it did not play: %s", why))
 	}

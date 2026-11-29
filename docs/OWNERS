@@ -163,6 +163,7 @@ cmd/d2bot/survivalwire.go  live-agent  live1
 cmd/d2scenario  credit-runner  pgfix
 cmd/d2scenario/  credit-runner  drillskills
 cmd/d2scenario/  live-agent  arbmig
+cmd/d2scenario/  live-agent  demo-harness
 cmd/d2scenario/ledger.go  credit-runner  pgearned
 cmd/d2scenario/ledger.go  credit-runner  pgpage
 cmd/d2scenario/ledger_test.go  credit-runner  pgpage
@@ -174,6 +175,7 @@ cmd/d2scenario/tap_test.go  live-agent  pgtaps
 cmd/d2scenario/validate.go  credit-runner  pgearned
 cmd/didleboot/  credit-runner  adfix
 data/capabilities/  live-agent  dlv-stance-pack
+data/capabilities/proven.json  credit-runner  demo-paladin-promote
 data/darklaunch  credit-runner  cuberetire
 data/darklaunch-cap.json  credit-runner  led1
 data/darklaunch.json  credit-runner  dlv-upkeep-state
@@ -276,6 +278,10 @@ docs/probes/gridfix-2026-11-28.md  credit-runner  gridfix
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/image-rollout3-2026-11-29.md  live-agent  imgroll3
+docs/probes/paladin-proof-2026-11-29.md  live-agent  demo-harness
+docs/probes/paladin-proof-2026-11-29.md  live-agent  demo-paladin-scen
+docs/probes/paladinproof/  live-agent  demo-harness
+docs/probes/paladinproof/  live-agent  demo-paladin-scen
 docs/probes/provingground-act1more-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-act1next-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-cain-2026-11-19.md  credit-runner  pgpage
@@ -286,6 +292,7 @@ docs/probes/provingground-pgfix4-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-run-2026-11-19.md  credit-runner  pgpage
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/test-characters.md  credit-runner  decisions
+docs/probes/test-characters.md  live-agent  demo-harness
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-plan-stage3-2026-11-22.md  live-agent  town5
 docs/probes/tpreserve.md  live-agent  tpreserve-live
@@ -456,6 +463,7 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
+internal/delivery/proven_test.go  credit-runner  demo-paladin-promote
 internal/diffready/  credit-runner  fix4
 internal/env  credit-runner  cuberetire
 internal/env/  credit-runner  mgmtgrad
@@ -522,6 +530,8 @@ internal/scenario/  credit-runner  drillskills
 internal/scenario/earned.go  credit-runner  pgearned
 internal/scenario/earned_test.go  credit-runner  pgearned
 internal/scenario/ledger.go  credit-runner  pgearned
+internal/scenario/logline.go  live-agent  demo-harness
+internal/scenario/logline_test.go  live-agent  demo-harness
 internal/scenario/pgpage.go  credit-runner  pgearned
 internal/scenario/pgpage.go  credit-runner  pgpage
 internal/scenario/pgpage_test.go  credit-runner  pgpage
@@ -649,6 +659,8 @@ tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/  credit-runner  gridfix
 tools/provingground/golden/  credit-runner  navdodge
 tools/provingground/golden/  credit-runner  ownerdec
+tools/provingground/golden/  live-agent  demo-paladin-scen
+tools/provingground/golden/setup-banked.tsv  credit-runner  demo-paladin-promote
 tools/provingground/golden/setup-banked.tsv  credit-runner  tabs-pg
 tools/provingground/golden/setup-played.tsv  credit-runner  drilldrivers
 tools/provingground/golden/setup-played.tsv  credit-runner  drillskills
@@ -670,6 +682,8 @@ tools/provingground/scenarios/combatdrills.json  credit-runner  drilldrivers
 tools/provingground/scenarios/combatdrills.json  credit-runner  drillskills
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/evidence.json  credit-runner  navdodge
+tools/provingground/scenarios/loadout.json  credit-runner  demo-paladin-promote
+tools/provingground/scenarios/loadout.json  live-agent  demo-paladin-scen
 tools/provingground/scenarios/navexit.json  credit-runner  navdodge
 tools/provingground/scenarios/necro-acts.json  live-agent  epic-class-necromancer
 tools/provingground/scenarios/necro-epic.json  live-agent  epic-class-necromancer

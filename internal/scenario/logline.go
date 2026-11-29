@@ -16,7 +16,7 @@ type LogLine struct {
 	Text string  `json:"text"`
 }
 
-// maxLogLines caps what one run keeps (a pattern that matches every line must not bloat the result file).
+// maxLogLines caps what one run keeps per log_line pattern (a pattern that matches every line must not bloat the result file).
 const maxLogLines = 500
 
 func (a Assert) validateLogLine() error {
@@ -84,20 +84,26 @@ func CollectLog(as []Assert, log []byte, virtualMin float64) (lines []LogLine, o
 		return nil, false
 	}
 	t0, t1 := all[0].t, all[len(all)-1].t
+	// The cap is per pattern (card demo-harness): with one cap for all patterns a frequent line (every kill of a long
+	// run) filled it in the first virtual minutes and a rare later line (a skill learned at clvl 12) was never kept, so
+	// its assertion read RED on a run that had it.
+	kept := make([]int, len(res))
 	for _, r := range all {
-		for _, re := range res {
-			if re.MatchString(r.text) {
-				v := 0.0
-				if span := t1.Sub(t0); span > 0 {
-					v = float64(r.t.Sub(t0)) / float64(span) * virtualMin
-				}
-				lines = append(lines, LogLine{T: v, Text: r.text})
-				break
+		keep := false
+		for i, re := range res {
+			if kept[i] < maxLogLines && re.MatchString(r.text) {
+				kept[i]++
+				keep = true
 			}
 		}
-		if len(lines) >= maxLogLines {
-			break
+		if !keep {
+			continue
 		}
+		v := 0.0
+		if span := t1.Sub(t0); span > 0 {
+			v = float64(r.t.Sub(t0)) / float64(span) * virtualMin
+		}
+		lines = append(lines, LogLine{T: v, Text: r.text})
 	}
 	return lines, true
 }

@@ -1,1 +1,69 @@
-{"schema":"didle.proven/1","rows":[]}
+{
+ "schema": "didle.proven/1",
+ "rows": [
+  {
+   "skill": "Attack",
+   "scenario": "loadout.paladin-example-fresh",
+   "backend": "d2d",
+   "runs": [
+    "loadout.paladin-example-fresh_Paladin_11",
+    "loadout.paladin-example-fresh_Paladin_12",
+    "loadout.paladin-example-fresh_Paladin_13"
+   ],
+   "writes_after_start": 0,
+   "date": "2026-11-29",
+   "evidence": "docs/probes/paladin-proof-2026-11-29.md section 3 (fresh EARNED clvl-1 Paladin, lab d2d sha256 3a73eca2fd7d, skill assertion and no_writes pass in 3 of 3 seeds)"
+  },
+  {
+   "skill": "Zeal",
+   "scenario": "loadout.paladin-example-fresh",
+   "backend": "d2d",
+   "runs": [
+    "loadout.paladin-example-fresh_Paladin_11",
+    "loadout.paladin-example-fresh_Paladin_12",
+    "loadout.paladin-example-fresh_Paladin_13"
+   ],
+   "writes_after_start": 0,
+   "date": "2026-11-29",
+   "evidence": "docs/probes/paladin-proof-2026-11-29.md section 3 (fresh EARNED clvl-1 Paladin, lab d2d sha256 3a73eca2fd7d, skill assertion and no_writes pass in 3 of 3 seeds)"
+  },
+  {
+   "skill": "Might",
+   "scenario": "loadout.paladin-example-fresh",
+   "backend": "d2d",
+   "runs": [
+    "loadout.paladin-example-fresh_Paladin_11",
+    "loadout.paladin-example-fresh_Paladin_12",
+    "loadout.paladin-example-fresh_Paladin_13"
+   ],
+   "writes_after_start": 0,
+   "date": "2026-11-29",
+   "evidence": "docs/probes/paladin-proof-2026-11-29.md section 3 (fresh EARNED clvl-1 Paladin, lab d2d sha256 3a73eca2fd7d, skill assertion and no_writes pass in 3 of 3 seeds)"
+  },
+  {
+   "skill": "Prayer",
+   "scenario": "loadout.paladin-example-fresh",
+   "backend": "d2d",
+   "runs": [
+    "loadout.paladin-example-fresh_Paladin_11",
+    "loadout.paladin-example-fresh_Paladin_12",
+    "loadout.paladin-example-fresh_Paladin_13"
+   ],
+   "writes_after_start": 0,
+   "date": "2026-11-29",
+   "evidence": "docs/probes/paladin-proof-2026-11-29.md section 3 (fresh EARNED clvl-1 Paladin, lab d2d sha256 3a73eca2fd7d, skill assertion and no_writes pass in 3 of 3 seeds)"
+  },
+  {
+   "skill": "Holy Fire",
+   "scenario": "loadout.paladin-example-fresh",
+   "backend": "d2d",
+   "runs": [
+    "loadout.paladin-example-fresh_Paladin_11",
+    "loadout.paladin-example-fresh_Paladin_13"
+   ],
+   "writes_after_start": 0,
+   "date": "2026-11-29",
+   "evidence": "docs/probes/paladin-proof-2026-11-29.md section 3 (fresh EARNED clvl-1 Paladin, lab d2d sha256 3a73eca2fd7d, skill assertion and no_writes pass in 2 of 3 seeds)"
+  }
+ ]
+}
