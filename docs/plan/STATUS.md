@@ -80,7 +80,6 @@
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
-| userlook | proposed | - | `docs/probes/userlook-sweep-2026-11-28.md`<br>`data/darklaunch`<br>`docs/adr/0031-synthetic-proof-over-user-look.md`<br>`docs/decisions.md`<br>`docs/adr/README.md`<br>`docs/process/dark-launch.md` | - |
 | loadoutspec | in-progress | - | `docs/design/combat-loadout-2026-11-28.md` | - |
 | lootspec | proposed | - | `docs/design/loot-vault-player-agency-2026-11-28.md` | - |
 | townplanwaive | proposed | - | `docs/adr/0028-one-supply-need-town-planner.md`<br>`data/darklaunch/town.plan.json` | - |

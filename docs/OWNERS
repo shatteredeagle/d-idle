@@ -169,7 +169,6 @@ cmd/d2scenario/validate.go  credit-runner  pgearned
 cmd/didleboot/  credit-runner  adfix
 data/capabilities/  live-agent  dlv-stance-pack
 data/darklaunch  credit-runner  cuberetire
-data/darklaunch  credit-runner  userlook
 data/darklaunch-cap.json  credit-runner  led1
 data/darklaunch.json  credit-runner  dlv-upkeep-state
 data/darklaunch.json  credit-runner  led1
@@ -191,8 +190,6 @@ deploy/d2d-container/tester-report.sh  credit-runner  fix4
 deploy/d2d-container/tester_image_test.go  credit-runner  ghcrpublish
 deploy/d2d-container/tester_report_test.go  credit-runner  fix4
 docs/adr/0028-one-supply-need-town-planner.md  credit-runner  townplanwaive
-docs/adr/0031-synthetic-proof-over-user-look.md  credit-runner  userlook
-docs/adr/README.md  credit-runner  userlook
 docs/arbiter.md  live-agent  arbmig
 docs/arbiter.md  live-agent  ticklog
 docs/away-drill.md  live-agent  awaydrill
@@ -201,7 +198,6 @@ docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/decisions.md  credit-runner  decisions
-docs/decisions.md  credit-runner  userlook
 docs/design/agency-p1b.md  live-agent  agencyp1b
 docs/design/arbiter-migration-p6.md  live-agent  arbmig
 docs/design/boardsm-flip.md  live-agent  bsmdef
@@ -267,10 +263,8 @@ docs/probes/test-characters.md  credit-runner  decisions
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-plan-stage3-2026-11-22.md  live-agent  town5
 docs/probes/tpreserve.md  live-agent  tpreserve-live
-docs/probes/userlook-sweep-2026-11-28.md  credit-runner  userlook
 docs/process/autoflip.md  credit-runner  led1
 docs/process/dark-launch.md  credit-runner  led1
-docs/process/dark-launch.md  credit-runner  userlook
 docs/process/pg-ledger-ops.md  credit-runner  pgledgeron
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground-status.md  credit-runner  pgpage
