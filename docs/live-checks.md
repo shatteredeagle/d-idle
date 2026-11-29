@@ -146,3 +146,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-1132 savesafe | #7 | LIVE: on a sandbox, truncate a copy hero's d2s while stopped, start, see save repair in ops log and the viewer bar | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1150 herotpl | #6 | live: build K1 rebuild with --apply on the worker host (not done here) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1208 forkcube | #6 | Live drill: cube make on three gems equals the in-game transmute bytes (item full) in a hidden d2d slot | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-1210 tabapi | #6 | Live: page drag on a sandbox with loot.vaultTabs 1 (needs card 9) | live drill on the sandbox, fresh hero, per the card result | open |
