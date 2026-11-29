@@ -1,6 +1,6 @@
 # Sandbox image rollout 3: the integrate-20261129 fork line, 2026-11-29
 
-> status: STOPPED AT STEP 0 2026-11-29 01:25 EST (agent/imgroll3, card imgroll3, TASK-1213): upstream ctest has 6 failures out of 657, so per the brief nothing was rolled out; all six sandboxes still run `d2dbot:devp30t`, untouched. `d2dbot:devp30u` is built and loaded but used by no container. Owner approval 2026-11-28 ("yes when you see fit") to switch the sandboxes' d2d to the new fork line. Template: [image-rollout2-2026-11-28.md](image-rollout2-2026-11-28.md). Binary: [fork-integration-2026-11-29.md](fork-integration-2026-11-29.md). Tags: V = verified by a command on the worker host (said which), S = read in a doc, U = unverified.
+> status: IN PROGRESS 2026-11-29 (agent/imgroll3, card imgroll3, TASK-1213): step 0 found 6 upstream ctest failures of 657; step A showed all six fail the same way on the pure base `didle/rebase-20261128`, so the rollout continues one sandbox at a time. `d2dbot:devp30u` is built and loaded but used by no container. Owner approval 2026-11-28 ("yes when you see fit") to switch the sandboxes' d2d to the new fork line. Template: [image-rollout2-2026-11-28.md](image-rollout2-2026-11-28.md). Binary: [fork-integration-2026-11-29.md](fork-integration-2026-11-29.md). Tags: V = verified by a command on the worker host (said which), S = read in a doc, U = unverified.
 
 ## Step 0: the rebase round's open checks on the binary (V)
 
@@ -25,6 +25,23 @@ Binary `bin/d2d.integrate-20261129-1475e4828` under the fork directory on the wo
 | `touch_controls_d2d` (`pad_use_d2d.py --touch-ux`) | `touch stock gesture did not buy` | fails earlier (`Inventory touch toggle did not close`) | U: the new line's touch buy path; the bot buys by verb (vendor row GREEN), not by touch |
 
 None is a crash of d2d in play; four of the six fail the same way, or worse, on what the sandboxes run now. But the brief's rule was "any failure: stop", so the call is the coordinator's: accept these six as known (and then the rollout below can run as written), or have the fork owner look at `paygold_d2d` and `touch_controls_d2d` first, and check the data dir for the two C++ tests.
+
+### Step A: baseline on the pure base `didle/rebase-20261128` (V, 2026-11-29 01:50 EST)
+
+Coordinator decision: compare with the pure base first, continue only if no test passes there and fails on the integration line. Built `df517276a` in its own fork worktree `wt-rebase-20261128` (the integration worktree untouched), build dir `build-rebase-20261128-base`, same cmake options plus `D2D_BUILD_TESTS=ON`, targets `d2d test_mpq test_outdoor` (`ninja -j8`, nice 19, under `tools/agentrun.sh`), then `ctest -R <the six>` once with `-j6` and once serial (`D2_MPQ_DIR` = the lab data dir, `SDL_VIDEODRIVER=dummy`), then `paygold_d2d.py` three times standalone on each binary, alternating.
+
+| Test | Fails on pure base | Same message as integration | Fails on integration | Same message |
+|---|---|---|---|---|
+| `test_mpq` | yes (both runs) | yes, `test_mpq.cpp:179` `intact.files > 2000 && intact.damaged.empty()` | yes | yes |
+| `test_outdoor` | yes (both runs) | yes, `test_outdoor.cpp:132` `monstats == 734 && superuniques == 66 && corpsefire` | yes | yes |
+| `paygold_d2d` | yes, flaky: passed in both ctest runs, failed 2 of 3 standalone | yes, `digest differs in 0 line(s)`, `repeat leaves the digest as it was`, `refusals leave the digest as it was` (the step-0 lines) | yes, flaky: failed 2 of 3 standalone (run 1 on `the differing line carries only the stash gold`, run 2 the base's lines), passed run 3; integration round: fail, pass, pass | yes |
+| `item_create_identified_d2d` | yes | yes, 4 x `err dup same seed and code already carried` | yes | yes |
+| `coop_d2d` | yes | yes, `select: skill 32766 is not on the hero` | yes | yes |
+| `touch_controls_d2d` | yes | yes, `touch stock gesture did not buy` | yes | yes |
+
+The two C++ tests read only the data dir: `test_mpq` asserts that `verify()` of `d2sfx.mpq` finds more than 2000 files and none damaged; `test_outdoor` loads `d2exp.mpq` and `d2data.mpq` (no patch MPQ unless `D2_PATCH_INSTALLER` is set) and asserts 734 MonStats rows, 66 SuperUniques and Corpsefire at room (40, 8) of the Den. The integration diff `df517276a..1475e4828` touches no MPQ or level code (V `git diff --stat`: cube, item generation, save file, devctl, tests, docs), so both failures come from the worker host's data dir (U which file or count differs; the test does not say which half of the `&&` fails). No game data was copied anywhere.
+
+Result: all six fail on the pure base with the same messages, so they are upstream baseline failures (or a baseline flake, `paygold_d2d`), not regressions of our patches. The rollout continues.
 
 ## Build (V)
 
