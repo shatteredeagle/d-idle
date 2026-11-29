@@ -1,10 +1,11 @@
 ---
 id: TASK-1187
 title: 'loadoutspec2: amend the combat loadout spec with the 2026-11-28 user decisions'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:53:00Z'
+updated_date: '2026-11-29T02:00:00Z'
 labels:
   - docs
   - research
