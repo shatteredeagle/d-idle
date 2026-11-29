@@ -45,6 +45,9 @@ owns:
   - "data/darklaunch/quests.boardSM.json"
   - "data/darklaunch/quests.refusalPark.json"
   - "data/darklaunch/quests.resumeAfterDeaths.json"
+  - "backlog/tasks/task-1269 - dark-quests.boardSM-ledger-mirror.md"
+  - "backlog/tasks/task-1270 - dark-quests.refusalPark-ledger-mirror.md"
+  - "backlog/tasks/task-1271 - dark-quests.resumeAfterDeaths-ledger-mirror.md"
 exclusive: []
 contracts: []
 knob:
