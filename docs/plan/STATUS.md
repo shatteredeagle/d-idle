@@ -224,6 +224,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 000e8e52f 11-29 17:45 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
+- 87def78f8 11-29 17:43 `Merge branch 'main' into upstreamprs` (-)
 - cb5aa8b52 11-29 17:43 `Merge agent/sorccards: Merge branch 'main' into sorccards` (sorccards)
 - 82a39f27d 11-29 17:41 `Merge branch 'main' into sorccards` (-)
 - 5e13df035 11-29 17:31 `Merge agent/sorcstall: sorcstall: task card TASK-1325 and levelplan3 section 10` (sorcstall)
@@ -232,6 +234,4 @@
 - ec4b71685 11-29 17:02 `Merge agent/vaultcubedrawer: Merge branch 'main' into vaultcubedrawer` (vaultcubedrawer)
 - 4873dbed7 11-29 16:59 `Merge branch 'main' into vaultcubedrawer` (-)
 - 79de0757f 11-29 16:44 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
-- 45967cea8 11-29 16:42 `Merge branch 'main' into upstreamprs` (-)
-- f482b3a03 11-29 16:36 `Merge agent/vaultfilterbase: Merge branch 'main' into vaultfilterbase` (vaultfilterbase)
 <!-- statusgen:end -->
