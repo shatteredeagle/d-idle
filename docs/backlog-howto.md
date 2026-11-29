@@ -12,6 +12,7 @@
 - Owns is enforced: `tools/ci/ownscheck.py` (in `tools/ci/check.sh` and the merge preflight) fails a branch whose changed files fall outside the card's `owns:` (warning only until 2026-12-01) and any branch that touches `docs/adr/`, `docs/decisions.md` or `GLOSSARY.md` without `allow-adr: true` as a line of the card's front matter (set by the coordinator when the brief names those files).
 - Threshold rows and knobs: a floor changes only with the margin model's number or a seed set (`evidence`, `evidence_ref` on the row), and a card that adds a knob removes one or carries `knob_net: +1 owner-ok` (docs/process/threshold-governance.md, `tools/ci/knobbudget.py`).
 - Ship lane (optional key, [docs/process/fast-lane.md](process/fast-lane.md)): `ship: on` (the default path: ships on to the canary) needs `evidence: <log line, scenario or drill>`; `ship: dark` needs `knob: <name>` (or a list) with a row `data/darklaunch/<knob>.json`. `new_task.py --ship on --evidence ".."` or `--ship dark --knob K` writes them; `tools/backlog/check.py` enforces both.
+- Branch key: `new_task.py` writes `branch: agent/<name>` from the current git branch (or `--branch agent/<name>`; a harness `worktree-...` branch writes nothing and asks for `--branch`). Several cards on one branch: see "One branch, many cards" below. Before reporting, `python3 -I tools/backlog/cardstate.py` should print `cardstate ok`.
 - Before reporting: `python3 -I tools/backlog/check.py`, `python3 -I tools/contracts/check.py` (and `python3 tools/merge_lines_check.py --changed` only if you wrote a legacy merge-lines file).
 - Brief shape you will receive: `docs/agents/brief-template.md`.
 
@@ -73,9 +74,19 @@ A change that claims to be a strategy improvement (not a bug fix) gets a paired 
 
 Every agent job gets a task. Create it BEFORE launching the agent (`new_task.py`, status Proposed) or name an existing one in the brief; a job with no task is invisible on the board and was the main cause of the mess found on 2026-11-06 (merged work with Proposed tasks, stale statuses, 14 pieces of open work with no task). The agent ticks its boxes and fills `result:`; the coordinator sets the status at merge (Done only when every box is ticked, else In Progress with a note naming the open box). `python3 -I tools/backlog/drift.py` in the coordinator tick shows the misses. The grooming pass of 2026-11-06 is in docs/research/backlog-groom-2026-11-06.md.
 
+## One branch, many cards
+
+A branch may carry several cards (loadout model + exec, words data + reveal + ui). The schema is plain: every card of the group has the same `branch: agent/<name>` line, nothing else. Rules:
+
+- Auto-done at merge sets Done on EVERY card whose `branch:` equals the merged branch (each judged by the card-state rule below), not only the first match. Without a `branch:` key a card is only found by `card:` = branch name, which is the drift cause of 2026-11-29 (231 cards).
+- `tools/ci/ownscheck.py` allows the union of the group's `owns:` and `contracts:` and the group's own card files; a file outside every card's owns still fails; `allow-adr: true` on any card of the group opens the guard paths.
+- `new_task.py` names the cards that already carry the branch when it adds one to a group. `drift.py` code D matches every card of a merged group.
+
+Card-state rule (`tools/backlog/cardstate.py`, run by `tools/ci/check.sh` and the merge preflight; WARN by default, `CARDSTATE_STRICT=1` makes it fail): for each card whose `branch:` is the current branch, `result:` is filled and every acceptance box is ticked, or the card carries `partial: true` with a `partial_reason:` line (it then stays open after merge, on purpose). An unticked box that only asks for a live check is allowed once another box is ticked (it moves to `docs/live-checks.md`). A branch with no card carrying its `branch:` is reported too. `check.py` fails a `branch:` that is not `agent/<name>` and a `partial: true` without `partial_reason:`. Tests: `python3 -I tools/backlog/test_cardstate.py`, `test_new_task.py`, `test_check.py`, `test_drift.py`, `python3 -I tools/ci/test_ownscheck.py`.
+
 ## Custom frontmatter fields (ours; the tool has no native field)
 
-`card`, `owns` (list), `exclusive` (list), `ship` (`on` or `dark`), `evidence` (with `ship: on`), `knob` (with `ship: dark`), `branch`, `agent`, `result` (say verified live or not), `live`, `merge_hash`, `overlap` (declared overlap paragraph), `skip_specs`, `source` (old openspec path).
+`card`, `owns` (list), `exclusive` (list), `ship` (`on` or `dark`), `evidence` (with `ship: on`), `knob` (with `ship: dark`), `branch` (agent/<name>; shared by a branch group), `partial` and `partial_reason`, `agent`, `result` (say verified live or not), `live`, `merge_hash`, `overlap` (declared overlap paragraph), `skip_specs`, `source` (old openspec path).
 
 | tool | can read them |
 |---|---|
@@ -145,7 +156,7 @@ Statuses and labels cannot be added by the CLI: hand-edit `backlog/config.yml`. 
 
 ## Drift report
 
-`python3 -I tools/backlog/drift.py [--repo DIR] [--ref origin/main] [--days 14]` is read-only (it never edits a task and exits 0 always). One line per finding, `<code> TASK-N <card> [<status>]: <what>`: A = Proposed/In Progress with every acceptance box ticked; B = Done with an unticked box; C = In Progress whose `owns:` paths have no commit on the ref in the last 14 days; D = a merge subject on the ref names the task (`Merge agent/<card>`, `task-N`) but the task is not Done. The dispatcher tick prints `DRIFT n tasks` plus the first three lines under `--delta` when the count changed. Tests: `python3 -I tools/backlog/test_drift.py`. V (ran on this repo and on a temp-repo fixture).
+`python3 -I tools/backlog/drift.py [--repo DIR] [--ref origin/main] [--days 14]` is read-only (it never edits a task and exits 0 always). One line per finding, `<code> TASK-N <card> [<status>]: <what>`: A = Proposed/In Progress with every acceptance box ticked; B = Done with an unticked box; C = In Progress whose `owns:` paths have no commit on the ref in the last 14 days; D = a merge subject on the ref names the task (`Merge agent/<card>`, `task-N`) but the task is not Done. `--json` prints one object `{"ref", "total", "counts": {"A".."D": n}, "ids": {"A".."D": [TASK-N, ...]}}` for a timer or loop. The dispatcher tick prints `DRIFT n tasks` plus the first three lines under `--delta` when the count changed. Tests: `python3 -I tools/backlog/test_drift.py`. V (ran on this repo and on a temp-repo fixture).
 
 ## Status rules
 
