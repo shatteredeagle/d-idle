@@ -327,7 +327,7 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		if err != nil {
 			return blocked("%v", err)
 		}
-		st, err := scenario.StageHeroSet(corpus, su.FromSave, filepath.Join(home, "data"))
+		st, err := scenario.StageHeroSet(corpus, su.FromSave, d2dSaveDir(home))
 		if err != nil {
 			return blocked("%v", err)
 		}
@@ -473,6 +473,11 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if _, err := c.Step(ctx, 50); err != nil {
 		return seedOut{}, fmt.Sprintf("settle: %v", err)
 	}
+	if su.FromSave != "" {
+		// The hero is whatever the staged save holds (its level, points and gear; the class was checked at staging):
+		// there is no declared hero to compare with. V: the first clone run was BLOCKED on "level want 1 got 20".
+		return seeded, ""
+	}
 	if failed := prepSelfCheck(ctx, c, s, r.Class, p.ledger, tabs); failed != "" { // design 6.2: refuse a hero that is not the declared one
 		return seedOut{}, fmt.Sprintf("selfcheck: %s (rows in %s)", failed, p.ledger)
 	}
@@ -516,6 +521,12 @@ func withVerdict(res, b scenario.Result) scenario.Result {
 }
 
 // newestSave returns the newest .d2s mtime under dir (zero when none).
+// d2dSaveDir is where the d2d of an instance home keeps its saves: XDG_CONFIG_HOME (Process.ConfigDir, home/config)
+// plus d2d/save (V: the canary container's live save sits at <home>/config/d2d/save/<hero>.d2s, read by `d2bot ops save
+// check`; cmd/d2bot classForStart reads the same path). A set staged anywhere else is not found, and the d2d started
+// with class -1 has no hero to load (card paladinlate: the first staging went to XDG_DATA_HOME).
+func d2dSaveDir(home string) string { return filepath.Join(home, "config", "d2d", "save") }
+
 func newestSave(dir string) time.Time {
 	var t time.Time
 	_ = filepath.Walk(dir, func(p string, fi os.FileInfo, err error) error {

@@ -31,6 +31,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (none) no milestone | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0% | 2026-11-29 | 2 | TASK-1240 paladinlate |
 | m-5 Vault tabs | 23 | 5 | 0 | 0 | 16 | 0 | 2 | 22% | 2026-11-29 | 4 | TASK-1203 twinsafe, TASK-1319 vaultrecipes |
 | m-6 Combat loadout | 17 | 7 | 1 | 0 | 8 | 0 | 1 | 41% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
