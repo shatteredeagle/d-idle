@@ -49,7 +49,7 @@ ok(text(rowOf('g1')).includes('3 chipped amethysts') && text(rowOf('g1')).includ
 const hidden = text(rowOf('g2'));
 ok(hidden.includes('Standard amethyst') && hidden.includes('???') && !hidden.toLowerCase().includes('chipped') && !hidden.includes('discovered'), 'an undiscovered recipe shows its name and ???: ' + hidden);
 const tog = find('vr-can');
-ok(tog.attrs['aria-disabled'] === 'true' && tog.innerHTML.includes('svg'), 'the toggle is locked with a lock icon');
+ok(tog.attrs['aria-disabled'] === 'true' && all(tog).some((n) => n.className === 'vr-lock'), 'the toggle is locked with a lock icon');
 ok(text(find('vr-cap')).includes('earned unlock'), 'the caption says earned unlock');
 await fire(tog, 'click');
 ok(rowOf('r1') && rowOf('g2'), 'clicking the locked toggle filters nothing');

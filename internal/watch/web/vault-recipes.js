@@ -82,7 +82,7 @@ const CSS = `
 @media (min-width:900px){.vr-sheet{align-items:stretch;justify-content:flex-end;background:rgba(0,0,0,.2)}.vr-card{width:26rem;max-height:none;border-radius:0}}
 `;
 
-const LOCK = '<svg class="vr-lock" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 118 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 10-4 0v2z"/></svg>';
+const NS = 'http://www.w3.org/2000/svg';
 
 export function open(ctx) {
   ctx = ctx || {};
@@ -104,6 +104,14 @@ export function open(ctx) {
     for (const it of [].concat(call(ctx.vaultItems), call(ctx.cubeItems))) if (it && it.id) m.set(it.id, it.name || it.code || 'item');
     return m;
   };
+  function lock() {
+    if (!doc.createElementNS) return el('span', 'vr-lock');
+    const svg = doc.createElementNS(NS, 'svg'), path = doc.createElementNS(NS, 'path');
+    svg.setAttribute('class', 'vr-lock'); svg.setAttribute('viewBox', '0 0 16 16'); svg.setAttribute('aria-hidden', 'true');
+    path.setAttribute('fill', 'currentColor'); path.setAttribute('d', 'M4 7V5a4 4 0 118 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 10-4 0v2z');
+    svg.appendChild(path);
+    return svg;
+  }
   function call(f) { try { const v = typeof f === 'function' ? f() : null; return Array.isArray(v) ? v : []; } catch (e) { return []; } }
 
   function close() {
@@ -154,7 +162,7 @@ export function open(ctx) {
       t.textContent = TEXT.ready; t.setAttribute('aria-pressed', String(S.can));
       t.addEventListener('click', () => { S.can = !S.can; draw(); });
     } else {
-      t.innerHTML = LOCK; t.appendChild(el('span', '', ' ' + TEXT.ready)); t.setAttribute('aria-disabled', 'true'); t.setAttribute('aria-label', TEXT.lockedFor);
+      t.append(lock(), el('span', '', ' ' + TEXT.ready)); t.setAttribute('aria-disabled', 'true'); t.setAttribute('aria-label', TEXT.lockedFor);
       t.title = u.how || '';
       t.addEventListener('click', (e) => e.preventDefault());
     }
@@ -178,7 +186,7 @@ export function open(ctx) {
           if (use) li.appendChild(el('div', 'vr-note', use));
         } else {
           const ing = el('div', 'vr-ing'); ing.dataset.hidden = '1'; ing.setAttribute('aria-label', TEXT.hiddenLabel);
-          ing.innerHTML = LOCK; ing.appendChild(el('span', '', TEXT.hiddenIng));
+          ing.append(lock(), el('span', '', TEXT.hiddenIng));
           li.appendChild(ing);
           if (r.note) li.appendChild(el('div', 'vr-note', r.note));
         }
