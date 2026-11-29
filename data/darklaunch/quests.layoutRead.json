@@ -6,5 +6,5 @@
  "enable_criteria": "Quest layout drill: quest objects found by read in 3 areas",
  "owner": "coordinator",
  "review_by": "2026-12-09",
- "status": "enabled"
+ "status": "default-on"
 }

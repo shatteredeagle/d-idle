@@ -119,7 +119,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "combat.minionRead": 1
@@ -291,10 +290,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "combat.minionRead": 1
     },
     "driver": "board-taps",
@@ -464,10 +461,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "combat.minionRead": 1
     },
     "driver": "board-taps",
@@ -634,10 +629,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "combat.minionRead": 1
     },
     "driver": "board-taps",
@@ -814,10 +807,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "combat.minionRead": 1
     },
     "driver": "board-taps",
@@ -1000,10 +991,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "combat.minionRead": 1
     },
     "driver": "board-taps",
@@ -1184,10 +1173,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "combat.minionRead": 1
     },
     "driver": "board-taps",
@@ -1358,7 +1345,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "combat.minionRead": 1
@@ -1526,7 +1512,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "combat.minionRead": 1
@@ -1694,10 +1679,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "combat.minionRead": 1
     },
     "driver": "board-taps",
@@ -1863,7 +1846,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "combat.minionRead": 1
@@ -2031,7 +2013,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "combat.minionRead": 1
@@ -2208,7 +2189,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "combat.minionRead": 1
@@ -2383,7 +2363,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "combat.minionRead": 1
@@ -2565,7 +2544,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "combat.minionRead": 1
@@ -2752,7 +2730,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "combat.minionRead": 1
@@ -2943,7 +2920,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "combat.minionRead": 1
@@ -3138,10 +3114,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
-     "quests.layoutRead": 1,
      "combat.minionRead": 1
     },
     "driver": "board-taps",
@@ -3337,7 +3311,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "town.plan": 1,
      "combat.minionRead": 1

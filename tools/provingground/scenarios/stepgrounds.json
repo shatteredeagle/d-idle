@@ -126,8 +126,6 @@
     "knobs": {
      "quests.board": 1,
      "resource.pointsDecisions": 1,
-     "quests.layoutRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1
     }
    },
@@ -270,8 +268,7 @@
    "trigger": {
     "goals": "farm:Barracks",
     "knobs": {
-     "resource.pointsDecisions": 1,
-     "nav.fullGrid": 1
+     "resource.pointsDecisions": 1
     }
    },
    "budget": {
@@ -406,8 +403,7 @@
    "trigger": {
     "goals": "farm:Barracks",
     "knobs": {
-     "resource.pointsDecisions": 1,
-     "nav.fullGrid": 1
+     "resource.pointsDecisions": 1
     }
    },
    "budget": {
@@ -549,8 +545,7 @@
    "trigger": {
     "goals": "farm:Barracks",
     "knobs": {
-     "resource.pointsDecisions": 1,
-     "nav.fullGrid": 1
+     "resource.pointsDecisions": 1
     }
    },
    "budget": {
@@ -674,8 +669,7 @@
    "trigger": {
     "goals": "farm:Barracks",
     "knobs": {
-     "resource.pointsDecisions": 1,
-     "nav.fullGrid": 1
+     "resource.pointsDecisions": 1
     }
    },
    "budget": {
@@ -817,8 +811,6 @@
     "knobs": {
      "quests.board": 1,
      "resource.pointsDecisions": 1,
-     "quests.layoutRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "combat.minionRead": 1
     },
@@ -971,8 +963,6 @@
     "knobs": {
      "quests.board": 1,
      "resource.pointsDecisions": 1,
-     "quests.layoutRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "combat.minionRead": 1
     },
@@ -1186,8 +1176,6 @@
     "knobs": {
      "quests.board": 1,
      "resource.pointsDecisions": 1,
-     "quests.layoutRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "combat.minionRead": 1
     },
@@ -1326,8 +1314,6 @@
     "knobs": {
      "quests.board": 1,
      "resource.pointsDecisions": 1,
-     "quests.layoutRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "combat.minionRead": 1
     },
@@ -1462,8 +1448,6 @@
     "knobs": {
      "quests.board": 1,
      "resource.pointsDecisions": 1,
-     "quests.layoutRead": 1,
-     "nav.fullGrid": 1,
      "quests.boardSM": 1,
      "combat.minionRead": 1
     },

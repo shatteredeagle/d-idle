@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into imgroll2 <!--sg:agent/imgroll2-->
+- layoutgrad: quests.layoutRead graduates default-on, knob deleted (rebuilt on current main) <!--sg:agent/layoutgrad3-->
+- gridgrad: clamp out-of-grid goal, graduate nav.fullGrid (always on, knob retired) <!--sg:agent/gridgrad-->
 - hotkeyfix: basic Attack needs no hotkey slot, graduate input.hotkeyMap <!--sg:agent/hotkeyfix2-->
 - Merge branch 'main' into itemgen-g6 <!--sg:agent/itemgen-g6-->
 - mgmtgrad: regenerate setup golden (manage.* and vaultequip triggers lost the knob) <!--sg:agent/mgmtgrad2-->

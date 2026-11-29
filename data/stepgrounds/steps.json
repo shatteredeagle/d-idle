@@ -65,8 +65,6 @@
    "knobs": {
     "quests.board": 1,
     "resource.pointsDecisions": 1,
-    "quests.layoutRead": 1,
-    "nav.fullGrid": 1,
     "quests.boardSM": 1
    }
   },

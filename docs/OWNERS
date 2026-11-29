@@ -188,6 +188,8 @@ data/darklaunch/combat.minionRead.json  credit-runner  inputminion-a
 data/darklaunch/input.hotkeyMap.json  credit-runner  hotkeyfix
 data/darklaunch/input.hotkeyMap.json  credit-runner  inputminion-b
 data/darklaunch/input.planner.json  credit-runner  inputminion-b
+data/darklaunch/nav.fullGrid.json  credit-runner  gridfix
+data/darklaunch/quests.layoutRead.json  credit-runner  layoutgrad
 data/darklaunch/ui.managementFast.json  credit-runner  mgmtgrad
 data/heroes/  live-agent  legitcli
 data/input/caps/  live-agent  inputl3
@@ -195,6 +197,8 @@ data/input/caps_test.go  live-agent  inputl3
 data/legit/  credit-runner  legitbit
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
+data/stepgrounds/steps.json  credit-runner  gridfix
+data/stepgrounds/steps.json  credit-runner  layoutgrad
 deploy/d2d-container/compose.friends.yml  credit-runner  ghcrpublish
 deploy/d2d-container/compose.tester.yml  credit-runner  ghcrpublish
 deploy/d2d-container/context.sh  credit-runner  ghcrpublish
@@ -250,8 +254,10 @@ docs/knobs.md  credit-runner  arbitergrad
 docs/knobs.md  credit-runner  cainfix3
 docs/knobs.md  credit-runner  cuberetire
 docs/knobs.md  credit-runner  dlv-upkeep-state
+docs/knobs.md  credit-runner  gridfix
 docs/knobs.md  credit-runner  hotkeyfix
 docs/knobs.md  credit-runner  inputminion-a
+docs/knobs.md  credit-runner  layoutgrad
 docs/knobs.md  credit-runner  mgmtgrad
 docs/knobs.md  live-agent  arbmig
 docs/legit.md  credit-runner  legitbit
@@ -264,8 +270,10 @@ docs/probes/cellar3-gate-capture.md  live-agent  cellar3gate
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/flipwave2.md  live-agent  flipwave2
+docs/probes/gridfix-2026-11-28.md  credit-runner  gridfix
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
+docs/probes/image-rollout2-2026-11-28.md  live-agent  imgroll2
 docs/probes/provingground-act1more-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-act1next-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-cain-2026-11-19.md  credit-runner  pgpage
@@ -374,7 +382,9 @@ internal/bot/stepexec.go  credit-runner  durieltyrael
 internal/bot/stepexec_act2chunks_test.go  credit-runner  durieltyrael
 internal/bot/sweep2_test.go  credit-runner  admissiongrad
 internal/bot/sweep2_test.go  credit-runner  arbitergrad
+internal/bot/task.go  credit-runner  layoutgrad
 internal/bot/task.go  live-agent  bsmdef
+internal/bot/task_test.go  credit-runner  layoutgrad
 internal/bot/ticklog.go  live-agent  ticklog
 internal/bot/ticklog_test.go  credit-runner  arbitergrad
 internal/bot/ticklog_test.go  live-agent  ticklog
@@ -425,6 +435,7 @@ internal/d2dctl/repair_verb.go  credit-runner  inputl4
 internal/d2dctl/use_verb.go  live-agent  inputl3
 internal/d2dctl/use_verb_test.go  credit-runner  inputl4
 internal/d2dctl/use_verb_test.go  live-agent  inputl3
+internal/d2denv/  credit-runner  layoutgrad
 internal/d2dinput/repairverbs.go  credit-runner  inputl4
 internal/d2dinput/useitem.go  live-agent  inputl3
 internal/d2dworld/  credit-runner  navbarracks
@@ -448,8 +459,10 @@ internal/env  credit-runner  cuberetire
 internal/env/  credit-runner  mgmtgrad
 internal/env/tuning.go  credit-runner  admissiongrad
 internal/env/tuning.go  credit-runner  arbitergrad
+internal/env/tuning.go  credit-runner  gridfix
 internal/env/tuning.go  credit-runner  hotkeyfix
 internal/env/tuning.go  credit-runner  inputminion-a
+internal/env/tuning.go  credit-runner  layoutgrad
 internal/env/tuning_agency.go  live-agent  agencyp1b
 internal/env/tuning_bot.go  credit-runner  admissiongrad
 internal/env/tuning_bot.go  credit-runner  arbitergrad
@@ -460,6 +473,8 @@ internal/env/tuning_combat.go  credit-runner  dlv-upkeep-state
 internal/env/tuning_combat.go  credit-runner  inputminion-a
 internal/env/tuning_input.go  credit-runner  hotkeyfix
 internal/env/tuning_input.go  credit-runner  inputminion-b
+internal/env/tuning_nav.go  credit-runner  gridfix
+internal/env/tuning_quests.go  credit-runner  layoutgrad
 internal/env/tuning_quests.go  live-agent  bsmdef
 internal/env/tuning_quests_legacy_test.go  live-agent  bsmdef
 internal/env/tuning_town.go  live-agent  townflip
@@ -477,6 +492,7 @@ internal/legit/  live-agent  legitcore
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/logx/sink.go  credit-runner  fix4
 internal/logx/sink_test.go  credit-runner  fix4
+internal/nav/  credit-runner  gridfix
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
 internal/nav/  credit-runner  summonerstall
@@ -618,9 +634,11 @@ tools/hero-kit/  credit-runner  legitplan
 tools/hero-kit/  live-agent  legitcli
 tools/itemverbs/  credit-runner  mgmtgrad
 tools/knobdump  credit-runner  cuberetire
+tools/provingground/  credit-runner  layoutgrad
 tools/provingground/arbiter-outcomes/  live-agent  arbmig
 tools/provingground/earned  credit-runner  pgearned
 tools/provingground/golden/  credit-runner  clsfix
+tools/provingground/golden/  credit-runner  gridfix
 tools/provingground/golden/  credit-runner  navdodge
 tools/provingground/golden/  credit-runner  ownerdec
 tools/provingground/golden/setup-played.tsv  credit-runner  drilldrivers
@@ -629,6 +647,7 @@ tools/provingground/pgenv.sh  credit-runner  pgledgeron
 tools/provingground/pgenv_test.sh  credit-runner  pgledgeron
 tools/provingground/run.sh  credit-runner  pgledgeron
 tools/provingground/scenarios  credit-runner  pgfix
+tools/provingground/scenarios/  credit-runner  gridfix
 tools/provingground/scenarios/  credit-runner  mgmtgrad
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  clsfix

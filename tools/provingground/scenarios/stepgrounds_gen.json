@@ -112,10 +112,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -236,10 +234,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -356,10 +352,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -478,10 +472,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -606,10 +598,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -726,10 +716,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -853,10 +841,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -975,10 +961,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -1097,10 +1081,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -1219,10 +1201,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -1342,10 +1322,8 @@
    "trigger": {
     "goals": "farm:Tower Cellar Level 5",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -1464,10 +1442,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -1613,10 +1589,8 @@
     "goals": "farm:Catacombs Level 4",
     "knobs": {
      "boss.andarielHold": 0,
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -1770,10 +1744,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -1932,10 +1904,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -2077,10 +2047,8 @@
    "trigger": {
     "goals": "farm:Claw Viper Temple Level 2",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -2221,10 +2189,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -2365,10 +2331,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -2517,10 +2481,8 @@
    "trigger": {
     "goals": "farm:Palace Cellar Level 1",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -2647,10 +2609,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -2777,10 +2737,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -2945,10 +2903,8 @@
    "trigger": {
     "goals": "farm:Durance of Hate Level 2",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -3114,10 +3070,8 @@
    "trigger": {
     "goals": "farm:Durance of Hate Level 3",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -3245,10 +3199,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -3421,10 +3373,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -3607,10 +3557,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -3781,10 +3729,8 @@
    "trigger": {
     "goals": "farm:Chaos Sanctuary",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -3955,10 +3901,8 @@
    "trigger": {
     "goals": "farm:Chaos Sanctuary",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -4129,10 +4073,8 @@
    "trigger": {
     "goals": "farm:Chaos Sanctuary",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -4298,10 +4240,8 @@
    "trigger": {
     "goals": "farm:River of Flame",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -4467,10 +4407,8 @@
    "trigger": {
     "goals": "farm:Chaos Sanctuary",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -4598,10 +4536,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1
     }
    }
@@ -4766,10 +4702,8 @@
    "trigger": {
     "goals": "farm:Frigid Highlands",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -4935,10 +4869,8 @@
    "trigger": {
     "goals": "farm:Frozen River",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }
@@ -5112,10 +5044,8 @@
    "trigger": {
     "goals": "reach:30",
     "knobs": {
-     "nav.fullGrid": 1,
      "quests.board": 1,
      "quests.boardSM": 1,
-     "quests.layoutRead": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0
     }

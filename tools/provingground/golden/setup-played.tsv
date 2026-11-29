@@ -16,56 +16,56 @@ combat.teleport-reposition	Sorceress	24	0	0	Fire Bolt	left	26	e133ec26e848
 combat.traps-stand	Assassin	30	0	0	Lightning Sentry	right	32	4fecaa1242a3
 combat.whirlwind-clears	Barbarian	30	0	0	Frenzy	left	34	a3c75ac236b4
 combat.whirlwind-clears.control	Barbarian	30	0	0	Frenzy	left	34	4b9fb17aa632
-drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	ef43a3096aa0
-drill.act2.amulet.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	8c02f9fa5a86
-drill.act2.cube.stepexec	Paladin	22	0	0	Blessed Hammer	left	25	9b7c1554fa63
-drill.act2.cube.stepexec	Sorceress	22	0	0	Charged Bolt	left	23	59aacb825180
-drill.act2.radament.handin.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	94e3a1fbeea4
-drill.act2.radament.handin.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	9fad57738e6e
-drill.act2.radament.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	1cb629d7bb31
-drill.act2.radament.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	c4673c092de4
-drill.act2.shaft.stepexec	Paladin	30	0	0	Blessed Hammer	left	33	04f2b9c7328c
-drill.act2.shaft.stepexec	Sorceress	30	0	0	Blizzard	left	32	d6a90528cd09
+drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	2c813855851d
+drill.act2.amulet.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	7e3ea97277a2
+drill.act2.cube.stepexec	Paladin	22	0	0	Blessed Hammer	left	25	e1c4552d65c1
+drill.act2.cube.stepexec	Sorceress	22	0	0	Charged Bolt	left	23	60564a64edc5
+drill.act2.radament.handin.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	1448551eeb15
+drill.act2.radament.handin.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	d2c19ea6b7c7
+drill.act2.radament.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	b230241e8241
+drill.act2.radament.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	40dd3dd58d9d
+drill.act2.shaft.stepexec	Paladin	30	0	0	Blessed Hammer	left	33	814bf7b32b68
+drill.act2.shaft.stepexec	Sorceress	30	0	0	Blizzard	left	32	7d399f199704
 druid.soak-3h-kit	Druid	14	0	0	Eruption	right	16	a508be1ab407
 evid.checkpoint-cast	Paladin	30	0	0	Blessed Hammer	left	33	ea80f6f1f82c
 evid.checkpoint-cast	Sorceress	30	0	0	Blizzard	left	32	004092e94bea
 evid.missile-dodge	Paladin	30	0	0	Blessed Hammer	left	33	df9950d54805
 evid.missile-dodge	Sorceress	30	0	0	Blizzard	left	32	48ab0ff461a8
-necro.act1-andariel	Necromancer	26	0	0	Attack	left	29	491e33a2791d
+necro.act1-andariel	Necromancer	26	0	0	Attack	left	29	9516ed641a53
 necro.act1-stage1	Necromancer	16	0	0	Attack	left	19	473234c3bf4c
 necro.act1-stage1-nomp	Necromancer	16	0	0	Attack	left	19	aefc1591849e
-necro.act1-tools	Necromancer	40	0	0	Attack	left	43	c4a368ad5af8
+necro.act1-tools	Necromancer	40	0	0	Attack	left	43	b2c8917e0f27
 necro.corpse-ce1	Necromancer	30	0	0	Teeth	right	34	469cf28221bb
 necro.corpse-ce5	Necromancer	30	0	0	Corpse Explosion	right	34	73198317c171
 necro.curse-unique	Necromancer	30	0	0	Attack	left	33	0086b893df3f
 necro.den-l14	Necromancer	14	0	0	Attack	left	17	ea65c9e5a746
 necro.den-l16	Necromancer	16	0	0	Attack	left	19	1b5f0e3e6e3a
-necro.drill.act2.amulet	Necromancer	24	0	0	Corpse Explosion	right	27	7a059fe3e3ad
-necro.drill.act2.assemble	Necromancer	22	0	0	Corpse Explosion	right	25	3a32868a5f17
-necro.drill.act2.cube	Necromancer	22	0	0	Corpse Explosion	right	25	a94f2c10df2a
-necro.drill.act2.duriel	Necromancer	30	0	0	Corpse Explosion	right	33	05a2d397be76
-necro.drill.act2.radament	Necromancer	24	0	0	Corpse Explosion	right	27	b6da0a57db71
-necro.drill.act2.radament.handin	Necromancer	24	0	0	Corpse Explosion	right	27	84463491a87a
-necro.drill.act2.shaft	Necromancer	30	0	0	Corpse Explosion	right	33	e04d6b687a2e
-necro.drill.act2.summoner	Necromancer	30	0	0	Corpse Explosion	right	33	bc8fdadb46ae
-necro.drill.act3.blade	Necromancer	28	0	0	Corpse Explosion	right	31	cd88f8d2d044
-necro.drill.act3.council	Necromancer	28	0	0	Corpse Explosion	right	31	58992c556079
-necro.drill.act3.golden_bird	Necromancer	28	0	0	Corpse Explosion	right	31	b9bd262dae79
-necro.drill.act3.lam_esen	Necromancer	28	0	0	Corpse Explosion	right	31	0821e8ba16e7
-necro.drill.act4.hellforge	Necromancer	60	150	30	Teeth	right	33	dc322ce3c16a
-necro.drill.act4.izual	Necromancer	60	150	30	Teeth	right	33	bb3ad0ac599f
-necro.drill.act5.ancients	Necromancer	60	150	30	Teeth	right	33	0e352b7b00bd
-necro.drill.act5.baal	Necromancer	60	150	30	Teeth	right	33	c847835fff43
-necro.drill.act5.betrayal	Necromancer	60	150	30	Teeth	right	33	975be06fd568
-necro.drill.act5.prison	Necromancer	60	150	30	Teeth	right	33	9514b11557ca
-necro.drill.act5.siege	Necromancer	60	150	30	Teeth	right	33	a765cda69c4c
+necro.drill.act2.amulet	Necromancer	24	0	0	Corpse Explosion	right	27	68e643039a36
+necro.drill.act2.assemble	Necromancer	22	0	0	Corpse Explosion	right	25	e2509baf1c3c
+necro.drill.act2.cube	Necromancer	22	0	0	Corpse Explosion	right	25	ce0e177c987e
+necro.drill.act2.duriel	Necromancer	30	0	0	Corpse Explosion	right	33	38a6c2c5e2ad
+necro.drill.act2.radament	Necromancer	24	0	0	Corpse Explosion	right	27	e41af939c164
+necro.drill.act2.radament.handin	Necromancer	24	0	0	Corpse Explosion	right	27	1480e8a4f188
+necro.drill.act2.shaft	Necromancer	30	0	0	Corpse Explosion	right	33	75751163f5a1
+necro.drill.act2.summoner	Necromancer	30	0	0	Corpse Explosion	right	33	69c94037938d
+necro.drill.act3.blade	Necromancer	28	0	0	Corpse Explosion	right	31	c578c89c32aa
+necro.drill.act3.council	Necromancer	28	0	0	Corpse Explosion	right	31	fc59dec7a3ed
+necro.drill.act3.golden_bird	Necromancer	28	0	0	Corpse Explosion	right	31	4e25e3e0f6a2
+necro.drill.act3.lam_esen	Necromancer	28	0	0	Corpse Explosion	right	31	df2efb656d8a
+necro.drill.act4.hellforge	Necromancer	60	150	30	Teeth	right	33	aec5e6ef0f10
+necro.drill.act4.izual	Necromancer	60	150	30	Teeth	right	33	6f4dd6836380
+necro.drill.act5.ancients	Necromancer	60	150	30	Teeth	right	33	949fc0cc48f7
+necro.drill.act5.baal	Necromancer	60	150	30	Teeth	right	33	6fd9387b8754
+necro.drill.act5.betrayal	Necromancer	60	150	30	Teeth	right	33	11bd050da26e
+necro.drill.act5.prison	Necromancer	60	150	30	Teeth	right	33	783eae2cd887
+necro.drill.act5.siege	Necromancer	60	150	30	Teeth	right	33	96b34d377632
 necro.mana-budget-10min	Necromancer	30	0	0	Attack	left	33	091aaaa22bca
 necro.nova-immune	Necromancer	40	0	0	Bone Spear	left	43	ad73f37e56d8
 necro.nova-pack	Necromancer	40	0	0	Bone Spear	left	43	675bd6755db9
 necro.paladin-pack	Paladin	24	0	0	Blessed Hammer	left	27	2a576f09e3ad
 necro.revive-after-death	Necromancer	36	0	0	Attack	left	39	e87114893d08
 necro.soak-3h-kit	Necromancer	14	0	0	Teeth	right	17	c06342fe63a6
-necro.tools-paladin-control	Paladin	60	150	30	Blessed Hammer	left	33	7419bbf67585
+necro.tools-paladin-control	Paladin	60	150	30	Blessed Hammer	left	33	9e7f7002697d
 necro.upkeep-pack	Necromancer	24	0	0	Attack	left	27	871d85a1c57c
 points.amazon-bow-normal30-lands-at-30	Amazon	30	0	0	Exploding Arrow	right	34	fa5adc730337
 points.amazon-javelin-normal30-lands-at-30	Amazon	30	0	0	Lightning Bolt	right	33	70b9a5277bff
