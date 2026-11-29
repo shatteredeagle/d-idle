@@ -122,7 +122,7 @@ Total 398587 / 398595, the 8 unequal lines the known elixir ones. So the flags d
 
 ## Bot side
 
-TODO-BOT
+V: `D2D_AGENT=forkrebase3 tools/d2dslot.sh run -w 1800 -- realtest.sh` (the image-rollout3 script, paths changed) under `tools/agentrun.sh`, got slot 6 after the admission wait (the worker host's load stayed above 2 per core for about 25 minutes): the rollout binary `d2d.rebase-20261130-d7e6d776-linuxbuild` headless (`--item-verbs --vault-verbs --vault-pay --no-save`, slot-private XDG dirs, no real save read or written), then the `go test -c` binaries of `internal/d2dctl`, `d2dinput`, `d2dsrc`, `d2dworld` built from bot main `b4d61e31c`: `TestRealD2D` x 3 and `TestLive` PASS, all rc 0; 0 error lines in the d2d log. Not run: a `caps` listing on this binary (the `cubemake_d2d` and `vault_verbs_d2d` tests above use those verbs and pass).
 
 ## What differs from game.exe now
 
