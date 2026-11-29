@@ -81,6 +81,10 @@
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
 | admissiongrad | proposed | - | `internal/bot/admission.go`<br>`internal/bot/admission_test.go`<br>`internal/bot/admission_old_test.go`<br>`internal/bot/admission_differential_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/earlyroute.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.admission.json`<br>`docs/knobs.md`<br>`docs/design/admission-p4.md`<br>`docs/probes/admission-differential-2026-11-28.md`<br>`backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md` | - |
+| itemoracle-probe | proposed | - | `tools/emu/igo_*`<br>`backlog/tasks/task-118[3-5] - *`<br>`docs/research/itemgen-oracle.md` | - |
+| upgrade-remake-trace | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-trace` |
+| itemgen-cubemods | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-cubemods` |
+| itemgen-rare | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-rare` |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -221,6 +225,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 8e00cd49b 11-28 20:33 `Merge agent/itemgen-fix1: Merge branch 'main' into itemgen-fix1` (itemgen-fix1)
+- 38ceac4c5 11-28 20:32 `Merge branch 'main' into itemgen-fix1` (-)
 - 941ee7e26 11-28 20:28 `Merge agent/itemgen-gaps: Merge branch 'main' into itemgen-gaps` (itemgen-gaps)
 - 542a1fb1f 11-28 20:27 `Merge branch 'main' into itemgen-gaps` (-)
 - bb70c7599 11-28 20:16 `Merge agent/admissiongrad2: Merge branch 'main' into admissiongrad2` (admissiongrad2)
@@ -229,6 +235,4 @@
 - b63988b0e 11-28 19:52 `Merge agent/admissiondiff: Merge branch 'main' into admissiondiff` (admissiondiff)
 - 59559d6ae 11-28 19:49 `Merge branch 'main' into admissiondiff` (-)
 - 3550a0562 11-28 19:36 `Merge agent/mgmtfix: Merge branch 'main' into mgmtfix` (mgmtfix)
-- c9246d132 11-28 19:34 `Merge branch 'main' into mgmtfix` (-)
-- c8c5aa4d0 11-28 19:34 `Merge agent/ledenable4: darklaunch: bot.admission, combat.minionRead, input.hotkeyMap, input.planner, ui.managementFast enabled` (ledenable4)
 <!-- statusgen:end -->
