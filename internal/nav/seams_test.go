@@ -16,7 +16,6 @@ func TestPlanCrossesADiagonalSeamOnAWholeGrid(t *testing.T) {
 			blockRect(g, d2map.Rect{X: 100, Y: 20, W: 120, H: 50}) // north-east solid
 			blockRect(g, d2map.Rect{X: 20, Y: 70, W: 80, H: 70})   // south-west solid: the floors meet at (99,69) and (100,70)
 			_, n := newKnown(t, g, input.Point{X: 40, Y: 40}, true)
-			tuningOf(n).Nav.FullGrid = true
 			o, err := n.observe()
 			if err != nil {
 				t.Fatal(err)
@@ -42,7 +41,6 @@ func TestPlanCrossesASeamBehindAHardBlock(t *testing.T) {
 			blockRect(g, d2map.Rect{X: 120, Y: 80, W: 100, H: 60}) // the far floor is a walkway 10 subtiles wide
 			from, goal := input.Point{X: 40, Y: 40}, input.Point{X: 200, Y: 75}
 			_, n := newKnown(t, g, from, true)
-			tuningOf(n).Nav.FullGrid = true
 			o, err := n.observe()
 			if err != nil {
 				t.Fatal(err)
