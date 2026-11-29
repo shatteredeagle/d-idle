@@ -140,7 +140,10 @@ cmd/d2bot/agencywire.go  live-agent  agencyp1b
 cmd/d2bot/behaviors.go  credit-runner  campaign1
 cmd/d2bot/boss.go  credit-runner  summonerstall
 cmd/d2bot/boss_test.go  credit-runner  summonerstall
+cmd/d2bot/cubewire.go  credit-runner  cubewire
+cmd/d2bot/cubewire_test.go  credit-runner  cubewire
 cmd/d2bot/d2dbackend.go  credit-runner  campaign1
+cmd/d2bot/d2dbackend.go  credit-runner  cubewire
 cmd/d2bot/d2dwire.go  credit-runner  hotkeyfix
 cmd/d2bot/d2dwire.go  live-agent  agencyp1b
 cmd/d2bot/hotkeydrift_test.go  live-agent  epic-class-necromancer
@@ -159,7 +162,10 @@ cmd/d2bot/opscmd.go  credit-runner  legitusage
 cmd/d2bot/opscmd_test.go  credit-runner  legitusage
 cmd/d2bot/savelegit_test.go  live-agent  legitcli
 cmd/d2bot/savesafewire.go  live-agent  legitcli
+cmd/d2bot/shopwire.go  credit-runner  cubewire
 cmd/d2bot/survivalwire.go  live-agent  live1
+cmd/d2bot/tabwire.go  credit-runner  cubewire
+cmd/d2bot/vaultkeep.go  credit-runner  cubewire
 cmd/d2scenario  credit-runner  pgfix
 cmd/d2scenario/  credit-runner  drillskills
 cmd/d2scenario/  live-agent  arbmig
@@ -565,6 +571,8 @@ internal/town/sellplan_test.go  live-agent  townflip
 internal/town/shop.go  live-agent  townflip
 internal/town/town.go  live-agent  townflip
 internal/town/trip.go  live-agent  inputl3
+internal/vault/  credit-runner  cubewire
+internal/vaultcube/  credit-runner  cubewire
 internal/vaultkeep/  credit-runner  fix14
 internal/vaultkeep/carry.go  credit-runner  twinsafe
 internal/vaultkeep/equip.go  credit-runner  twinsafe
@@ -575,6 +583,7 @@ internal/vaultkeep/twins_test.go  credit-runner  twinsafe
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/difficultydesk.go  credit-runner  fix4
 internal/watch/difficultydesk_test.go  credit-runner  fix4
+internal/watch/funwire.go  credit-runner  cubewire
 internal/watch/gate.go  credit-runner  fix4
 internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
