@@ -39,5 +39,17 @@
   .lo-chip { display: inline-flex; align-items: center; gap: var(--d-sp-1); padding: var(--d-sp-1) var(--d-sp-2); background: var(--d-surface-3); border: 1px solid var(--d-line-strong); border-radius: var(--d-r-round); }
   .lo-chip[data-state="unsupported"], .lo-chip[data-state="passive"] { color: var(--d-text-2); border-style: dashed; }
   .lo-pts { font: 700 var(--d-fs-0)/1 var(--d-font-num); color: var(--d-text-3); }
+  /* words (card wordsui): a slot's own word is a chip that says it is not active yet; the Words card lists the revealed ones */
+  .lo-myword { display: inline-flex; align-items: center; gap: var(--d-sp-1); padding: 0 var(--d-sp-1); border: 1px solid var(--d-line-strong); border-radius: var(--d-r-1); color: var(--d-text-2); }
+  .lo-myword .d-btn { min-inline-size: 1.5rem; }
+  .lo-wordpick { font-size: var(--d-fs-0); max-inline-size: 100%; }
+  .lo-words { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--d-sp-2); }
+  .lo-wordrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--d-sp-2); padding: var(--d-sp-2); background: var(--d-surface-3); border: 1px dotted var(--d-line-strong); border-radius: var(--d-r-1); }
+  .lo-wordrow[data-state="owned"] { border-style: solid; }
+  .lo-word-name { font-weight: 700; }
+  .lo-word-mean { flex: 1 1 12rem; color: var(--d-text-2); font-size: var(--d-fs-1); }
+  .lo-how { color: var(--d-muted); cursor: help; }
+  .lo-how:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 1px; }
+  .lo-price { font: 700 var(--d-fs-1)/1 var(--d-font-num); }
   .lo-tip { position: fixed; inset: 0 auto auto 0; z-index: var(--d-z-sheet); max-inline-size: min(22rem, calc(100vw - 16px)); padding: var(--d-sp-2) var(--d-sp-3); background: var(--d-tip-bg); color: var(--d-tip-text); border: 1px solid var(--d-tip-line); border-radius: var(--d-r-1); font-size: var(--d-fs-1); box-shadow: var(--d-shadow-2); pointer-events: none; }
 }
