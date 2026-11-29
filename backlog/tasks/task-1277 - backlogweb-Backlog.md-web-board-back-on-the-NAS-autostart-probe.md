@@ -1,11 +1,11 @@
 ---
 id: TASK-1277
 title: 'backlogweb: Backlog.md web board back on the NAS, autostart, probe'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:32:00Z'
-updated_date: '2026-11-29T17:33:00Z'
+updated_date: '2026-11-29T17:58:00Z'
 labels:
   - ops
   - chore

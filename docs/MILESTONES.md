@@ -40,7 +40,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 2 | 0 | 1 | 1 | 0% | 2026-11-29 | 1 | TASK-1249 fightrowdiag, TASK-1277 backlogweb |
+| (none) no milestone | 2 | 1 | 1 | 0 | 50% | 2026-11-29 | 1 | TASK-1249 fightrowdiag |
 | m-5 Vault tabs | 22 | 21 | 0 | 1 | 95% | 2026-11-29 | 1 | TASK-1203 twinsafe |
 | m-6 Combat loadout | 15 | 13 | 1 | 1 | 87% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote |
 | m-9 Dark ledger closeout | 30 | 28 | 0 | 2 | 93% | 2026-11-29 | 1 | TASK-1110 led1, TASK-1167 cuberetire |
