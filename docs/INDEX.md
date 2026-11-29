@@ -1161,6 +1161,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [autoalloc-necro-summoner-default-2026-11-23.md](probes/autoalloc-necro-summoner-default-2026-11-23.md): Necromancer Summoner auto-alloc: what the table says, which default (2026-11-23) (status: recommendation, no data defaults changed here (the build-choice card owns `defaultVariant`).)
 - [backlog-drift-2026-11-29.md](probes/backlog-drift-2026-11-29.md): Backlog drift, category B (Done with unticked boxes), 2026-11-29
 - [backlog-inprogress-2026-11-29.md](probes/backlog-inprogress-2026-11-29.md): In Progress triage, 2026-11-29 (status: one-off record of card `boardfix`. The permanent rule and tools are in docs/backlog-howto.md, "The board...)
+- [backlog-web-2026-11-29.md](probes/backlog-web-2026-11-29.md): Backlog.md web board on the NAS: back online (2026-11-29) (status: current. Design and deploy steps: `docs/process/backlog-board-nas.md` (deployed 2026-11-05). Tags: V...)
 
 `probes/baseline-runs/20261102/`
 

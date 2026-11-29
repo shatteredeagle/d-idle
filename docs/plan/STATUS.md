@@ -71,6 +71,7 @@
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
+| backlogweb | proposed | - | `docs/probes/backlog-web-2026-11-29.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -190,6 +191,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 697c6c360 11-29 12:48 `Merge agent/backlogweb: Merge branch 'main' into backlogweb` (backlogweb)
+- ec2f05e86 11-29 12:46 `Merge branch 'main' into backlogweb` (-)
 - 371098c0c 11-29 12:39 `Merge agent/boardfix2: Merge branch 'main' into boardfix2` (boardfix2)
 - 320484643 11-29 12:37 `Merge branch 'main' into boardfix2` (-)
 - 1c45f1e55 11-29 12:29 `Merge agent/boardfix: boardfix: card-first board, drift category E, reap_stale, In Progress triage` (boardfix)
@@ -198,6 +201,4 @@
 - dc9375bab 11-29 11:58 `Merge agent/backlogsync: backlogsync: set 31 merged cards Done, category B drift report` (backlogsync)
 - fc82fbbbf 11-29 11:16 `Merge agent/forkrebase3: Merge branch 'main' into forkrebase3` (forkrebase3)
 - e5af5f93c 11-29 11:14 `Merge branch 'main' into forkrebase3` (-)
-- c52d3dc6c 11-29 10:55 `Merge agent/forksyncdoc: Merge branch 'main' into forksyncdoc` (forksyncdoc)
-- afb2159b7 11-29 10:53 `Merge branch 'main' into forksyncdoc` (-)
 <!-- statusgen:end -->
