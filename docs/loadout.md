@@ -12,6 +12,13 @@ No list skips a skill because its casts failed: the expectation breaker (`combat
 
 The recorder stays, always on, as diagnostics (`internal/combat/expect.go`): every paid cast records that the mana pool should drop by its cost, later snapshots settle it, and a failure logs `cast expect failed skill=.. reason=.. defect=.. folded=..` at most once per skill and reason per 30 s. Reasons: `no_mana` (sent short of mana), `cooldown` (inside the skill's own delay), `los` (no clear line to a ranged target), `cut` (a hit interrupted it); these say nothing about the skill (`defect=false`). Only `no_effect` (none of these, the pool did not move) may point at a broken skill: read it as a lead for a proof scenario, never as a verdict. `Fighter.ExpectCounters` holds the per-skill counts.
 
+## Blocked skills (card blockedtier, user 2026-11-29)
+A row of `data/capabilities/capabilities.json` may carry `"blocked": true` with a required `"blocked_reason"` (the loader refuses one without the other). A blocked skill is one known broken on the d2d build in use, or one the bot cannot cast; a merely unproven skill is never blocked (it stays `experimental` and playable). Seeded: Lightning and Chain Lightning (d2d deviation, on the Sorceress avoid lists, docs/capabilities.md), Charge (driver `none`, the RED gap row of docs/probes/paladin-proof-2026-11-29.md).
+- Effect: an own list naming one is refused with code `skill_blocked` and the plain text "<skill>: not supported yet" (no reason, no game hint); the editor shows it greyed with that text (row state `unsupported`, tray too). Followed lists (example, other presets, Auto) and the profile lists drop it silently, as the avoid lists do; a move row refuses it (`MoveBlocked`); `combat.Playable` says no.
+- How a skill becomes blocked: the evidence goes into a proof doc (a probe under `docs/probes/`, or a d2d deviation row), then the row gets `blocked` and a `blocked_reason` that cites it.
+- How it is unblocked: a promotion row in `data/capabilities/proven.json` (a green Proving Ground scenario on the backend in use), and the block is removed in the same change; `TestBlockedHasNoProvenRow` (internal/delivery) fails while both stand.
+- Our own builds are tested (proof rows per class and build); friends' builds meet the blocks.
+
 ## API (`watch.loadout/1`)
 | route | listener | body / answer |
 |---|---|---|

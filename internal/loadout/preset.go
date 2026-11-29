@@ -96,7 +96,9 @@ func Compile(f *File, heroClass string, caps *Caps, lib *Library, clvl int, know
 		if p.Class != heroClass {
 			return Compiled{}, fmt.Errorf("loadout: preset %q is for class %q, the hero is %q", p.ID, p.Class, heroClass)
 		}
-		return Compiled{Rotation: p.At(clvl, known), Origin: o}, nil
+		r := p.At(clvl, known)
+		r.Slots = slices.DeleteFunc(r.Slots, func(s delivery.Slot) bool { return caps.Blocked(s.Skill) }) // silently, like Avoid
+		return Compiled{Rotation: r, Origin: o}, nil
 	}
 	switch {
 	case f.Follow == FollowExample:
@@ -139,6 +141,8 @@ func Compile(f *File, heroClass string, caps *Caps, lib *Library, clvl int, know
 		switch {
 		case u.Lane == LaneMove:
 			out.Notes = append(out.Notes, Note{i, s.Skill, NoteMoveLane, "the move lane closes gaps by its own rules"})
+		case why == WhyBlocked:
+			out.Notes = append(out.Notes, Note{i, s.Skill, NoteUnsupported, "not supported yet"})
 		case u.Role == "":
 			out.Notes = append(out.Notes, Note{i, s.Skill, NoteUnsupported, "not supported yet: " + why})
 		default:

@@ -145,7 +145,9 @@ func TestGoldenParityWithTheOldTables(t *testing.T) {
 		got[s.Name] = s
 	}
 	for _, o := range old.Skills {
-		if got[o.Name] != o {
+		g := got[o.Name]
+		g.Blocked = false // card blockedtier adds the flag; the aiming stays the old table's
+		if g != o {
 			t.Errorf("%s: generated %+v, old %+v", o.Name, got[o.Name], o)
 		}
 	}

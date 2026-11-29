@@ -97,6 +97,7 @@ const (
 	CodeSkillUnknown     = "skill_unknown"
 	CodeSkillOtherClass  = "skill_other_class"
 	CodeSkillUnsupported = "skill_unsupported"
+	CodeSkillBlocked     = "skill_blocked"
 	CodeWordUnknown      = "word_unknown"
 	CodeTooManySlots     = "too_many_slots"
 	CodeFollowUnknown    = "follow_unknown"
@@ -170,6 +171,8 @@ func Validate(f *File, heroClass string, caps *Caps, lib *Library) error {
 			add(CodeSkillUnknown, i, "%q is not in the capability table", s.Skill)
 		case row.Class != "" && row.Class != heroClass:
 			add(CodeSkillOtherClass, i, "%q is a %s skill, the hero is %s", s.Skill, row.Class, heroClass)
+		case row.Blocked:
+			add(CodeSkillBlocked, i, "%s: not supported yet", s.Skill) // no reason: the evidence is engineering, not a hint
 		default:
 			if u, why := caps.Use(s.Skill); u.Role == "" && u.Lane != LaneMove {
 				add(CodeSkillUnsupported, i, "%q: not supported yet (%s)", s.Skill, why)

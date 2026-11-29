@@ -103,6 +103,7 @@ const (
 	MoveNoRow    = "no move row"
 	MoveUnknown  = "skill not known or not bound"
 	MoveNoMana   = "mana"
+	MoveBlocked  = "blocked in the capability table"
 	MoveNoSelect = "left-hand skill on a backend that cannot cast it by id"
 	MoveNotUsing = "row has no such use"
 )
@@ -145,6 +146,8 @@ func (f *Fighter) HopInfo(p *d2.Player) HopInfo {
 func (f *Fighter) moveSpec(p *d2.Player, r *MoveRule) (SkillSpec, string) {
 	sp, ok := KnownSkills(p, f.cat, f.keys)[r.Name]
 	switch {
+	case Blocked(r.Name):
+		return sp, MoveBlocked
 	case !ok:
 		return sp, MoveUnknown
 	case sp.Hand == HandLeft && !f.swings():

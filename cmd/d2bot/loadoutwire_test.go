@@ -126,7 +126,7 @@ func TestLoadoutDeskTwoClasses(t *testing.T) {
 			}
 			_, err = w.Put(v.Rev, ownFile(tc.key, tc.own[0], tc.unsupported))
 			var le *loadout.Error
-			if !errors.As(err, &le) || len(le.Problems) != 1 || le.Problems[0].Code != loadout.CodeSkillUnsupported || le.Problems[0].Text != tc.unsupported+": not supported yet" || le.Problems[0].Slot != 1 {
+			if !errors.As(err, &le) || len(le.Problems) != 1 || (le.Problems[0].Code != loadout.CodeSkillUnsupported && !combat.Blocked(tc.unsupported)) || le.Problems[0].Text != tc.unsupported+": not supported yet" || le.Problems[0].Slot != 1 {
 				t.Fatalf("unsupported: %v", err)
 			}
 
@@ -182,6 +182,32 @@ func TestLoadoutDeskExampleSealedAndNotLearned(t *testing.T) {
 	}
 	if !sealed || !notLearned || !aura {
 		t.Errorf("example rows: sealed %v not-learned %v aura %v: %+v", sealed, notLearned, aura, v.Slots)
+	}
+}
+
+// Card blockedtier, two classes: a blocked skill is refused with the plain text only, and the tray shows it greyed
+// as unsupported (the page's "not supported yet").
+func TestLoadoutDeskBlocked(t *testing.T) {
+	for _, tc := range []struct {
+		class      d2.Class
+		key, skill string
+		ok         string
+	}{{d2.Paladin, "paladin", "Charge", "Zeal"}, {d2.Sorceress, "sorceress", "Chain Lightning", "Ice Bolt"}} {
+		w, _ := testLoadoutWire(t, tc.class, 30, tc.ok, tc.skill)
+		v, err := w.View()
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, s := range v.Tray {
+			if s.Skill == tc.skill && s.State != "unsupported" {
+				t.Errorf("%s: tray %+v", tc.key, s)
+			}
+		}
+		_, err = w.Put(v.Rev, ownFile(tc.key, tc.ok, tc.skill, combat.BasicAttack()))
+		var le *loadout.Error
+		if !errors.As(err, &le) || len(le.Problems) != 1 || le.Problems[0].Code != loadout.CodeSkillBlocked || le.Problems[0].Text != tc.skill+": not supported yet" {
+			t.Errorf("%s: %v", tc.key, err)
+		}
 	}
 }
 
