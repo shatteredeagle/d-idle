@@ -206,6 +206,19 @@ func (r *Runner) areaLeaveWhy(s *d2.Snapshot, a int) string {
 	return r.areaGuardWhy(s, a)
 }
 
+// hopGuardWhy is areaGuardWhy for a hop of a walk that starts in area cur. A hero that already stands in a field (it
+// passed the gate when it left town) goes on along the road with a kit that merely thinned: the mid-route verdict of
+// areaLeaveWhy, the one fieldReady and guardedExit already use. With the strict verdict a caster that drank one of its
+// two mana potions between the town and the next hop was refused at the first guarded hop, every time (V lab
+// 2026-11-29, Sorceress sorceress/cold: 11 refusals "1 mana potions < 2" at Black Marsh, the Catacombs never entered, clvl 15 to 16 for
+// 700 virtual minutes).
+func (r *Runner) hopGuardWhy(s *d2.Snapshot, h, cur int) string {
+	if cur != 0 && !r.d.Plan.IsTown(cur) && task.RouteGuarded(task.Area(h)) {
+		return r.areaLeaveWhy(s, h)
+	}
+	return r.areaGuardWhy(s, h)
+}
+
 // barracksGuardWhy is the Barracks floor for the areas that need it (28 to 37): a hero below the class level or max life
 // neither walks through the Barracks arrival nor farms past it (V live 2026-11-23: the farm walk to the Catacombs crossed
 // it at clvl 20 and chickened or portalled out seven times in ten minutes).
@@ -324,11 +337,11 @@ func (r *Runner) guardedExit(ctx context.Context, snap *d2.Snapshot, c control) 
 }
 
 // routeGuardHop is the error of a walk through a guarded area while the guard is closed (nil = fine).
-func (r *Runner) routeGuardHop(s *d2.Snapshot, h int) error {
+func (r *Runner) routeGuardHop(s *d2.Snapshot, h, cur int) error {
 	if !task.AreaGuarded(task.Area(h)) {
 		return nil
 	}
-	if why := r.areaGuardWhy(s, h); why != "" {
+	if why := r.hopGuardWhy(s, h, cur); why != "" {
 		return r.refuse(fmt.Errorf("%w: %s (%d): route guard (%s)", errAreaGated, r.areaName(h), h, why))
 	}
 	return nil

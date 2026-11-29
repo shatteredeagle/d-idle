@@ -116,8 +116,11 @@ func (r *Runner) areaAllowed(s *d2.Snapshot, area int) string {
 }
 
 // areaRulesWhy is areaAllowed without the ban check (routeAllowed judges bans per hop with routeBanned).
-func (r *Runner) areaRulesWhy(s *d2.Snapshot, area int) string {
-	if why := r.areaGuardWhy(s, area); why != "" {
+func (r *Runner) areaRulesWhy(s *d2.Snapshot, area int) string { return r.areaRulesWhyFrom(s, area, 0) }
+
+// areaRulesWhyFrom is areaRulesWhy for a hop of a walk that starts in area cur (0 = unknown or town): see hopGuardWhy.
+func (r *Runner) areaRulesWhyFrom(s *d2.Snapshot, area, cur int) string {
+	if why := r.hopGuardWhy(s, area, cur); why != "" {
 		return "route guard (" + why + ")"
 	}
 	if v := r.gearVerdict(s); v.Gated && area != r.safeFarmArea(s) {
@@ -143,13 +146,13 @@ func (r *Runner) routeAllowed(s *d2.Snapshot, cur, target int, hops []int) error
 			continue
 		}
 		why := ""
-		if err := r.routeGuardHop(s, h); err != nil {
+		if err := r.routeGuardHop(s, h, cur); err != nil {
 			return err
 		}
 		if r.routeBanned(h, target) && !(i < jumped && !dangerBan(r.avoidWhyOf(h))) {
 			why = r.banReason(h) // a hop the waypoint trip jumps over is only a danger when deaths banned it
 		} else if !safe {
-			why = r.areaRulesWhy(s, h)
+			why = r.areaRulesWhyFrom(s, h, cur)
 		}
 		if why != "" {
 			return r.refuse(fmt.Errorf("%w: %s (%d): %s", errAreaGated, r.areaName(h), h, why))
