@@ -568,6 +568,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [lifelog.md](lifelog.md): Life log fields
 - [live-checks.md](live-checks.md): Live checks still open
 - [live1.md](live1.md): live1: fixes from the sandbox live review of 2026-11-28 (status: current. Offline only, nothing here was run against a live game. Source of the findings: the review. Task:...)
+- [loadout.md](loadout.md): Combat loadout: wiring, API and the Loadout tab (status: current (cards loadoutwire TASK-1229 and loadouteditor TASK-1230, 2026-11-29). Design:...)
 - [locks.md](locks.md): Lock order and rules (status: current (lock audit, 2026-11-12, after the sandbox freeze of 2026-11-12: nav.roam called done() under...)
 - [logfields.md](logfields.md): Log fields for the per-skill soak report (change logfields)
 - [loop-order.md](loop-order.md): The Loop order and its unlock (status: built offline (task uib7), not verified live. Design: `docs/ui/redesign-2026-11-14/C-orders.md` section 8....)
