@@ -1725,6 +1725,9 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/itemgen-fix2: Merge branch 'main' into itemgen-fix2 (merged 2026-11-28) <!--sg:agent/itemgen-fix2-->
 - agent/inputminion: inputminion-b: graduate input.planner, record the input.hotkeyMap finding (merged 2026-11-28) <!--sg:agent/inputminion-->
 - navproof: synthetic proof for nav.warpRead and nav.fullGrid (on vs off, 3 seeds, 5 areas, Countess A/B) (TASK-1180, merged 2026-11-28, acceptance 3 of 3): Verified in the lab (builder, 72 runs, writes after start 0 in all): nav.warpRead can graduate (verdict equals off in 15 pairs, Countess GREEN 3 of 3; barracks-return red in off too, TASK-1102) ... <!--sg:agent/navproof-->
+- itemgen-fix3: crafted roll, forced affixes and creation flags in the fork, proved by a cube oracle (G2, G3, G4 box 4) (TASK-1193, merged 2026-11-28, acceptance 5 of 5): fork branch itemgen-fix3 3f26aaede (pushed): crafted roll, forced rows and creation flags (ItemRequest) in generate_item; cube passes them ... <!--sg:agent/itemgen-fix3-->
+- warpgrad: graduate nav.warpRead (always on, knob retired) (TASK-1195, merged 2026-11-28, acceptance 2 of 2): nav.warpRead graduated (always on, knob retired, ledger default-on) on synthetic proof (ADR 0031): 15 area-seed pairs equal to off, Countess GREEN 3 of 3, 72 runs, writes after start 0; Paladin only, no caster arm. ... <!--sg:agent/warpgrad-->
+- agent/mgmtgrad2: mgmtgrad: regenerate setup golden (manage.* and vaultequip triggers lost the knob) (merged 2026-11-28) <!--sg:agent/mgmtgrad2-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

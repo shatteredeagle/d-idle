@@ -1,19 +1,14 @@
 package bot
 
 import (
+	"d2lod-bot/internal/env"
 	"testing"
-	"time"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/env"
 )
 
-func recallRig(t *testing.T, class d2.Class, area int, on bool) *rig {
-	g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) {
-		if on {
-			tu.UI.ManagementFast = 1
-		}
-	})
+func recallRig(t *testing.T, class d2.Class, area int) *rig {
+	g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) {})
 	g.w.set(func(w *world) { w.class, w.area = class, area })
 	g.mover.exploreFn = blockExplore
 	return g
@@ -22,7 +17,7 @@ func recallRig(t *testing.T, class d2.Class, area int, on bool) *rig {
 // Recall now in the field walks home at the safe moment, says "arrived", and the goal loop resumes afterwards.
 func TestRecallNowFieldGoesHomeAndResumes(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
-		g := recallRig(t, class, 2, true)
+		g := recallRig(t, class, 2)
 		g.run()
 		g.r.Start(reach(10))
 		g.waitFor("exploring", func() bool { return g.w.count("explore") > 0 })
@@ -39,28 +34,9 @@ func TestRecallNowFieldGoesHomeAndResumes(t *testing.T) {
 	}
 }
 
-// With the knob off the command is refused with the reason and nothing walks (the queue path stays as it was).
-func TestRecallNowKnobOffIsRefused(t *testing.T) {
-	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
-		g := recallRig(t, class, 2, false)
-		g.run()
-		g.r.Start(reach(10))
-		g.waitFor("exploring", func() bool { return g.w.count("explore") > 0 })
-		v := g.r.RecallNow()
-		if v.Error == "" || v.Enabled || v.State != RecallIdle {
-			t.Fatalf("%v: %+v", class, v)
-		}
-		time.Sleep(30 * time.Millisecond)
-		if n := g.w.count("totown"); n != 0 {
-			t.Fatalf("%v: walked home %d times with the knob off", class, n)
-		}
-		g.finish()
-	}
-}
-
 // A hostile in reach holds the walk (the same safe moment as every player command): the fight comes first, the view says why.
 func TestRecallNowWaitsForTheFight(t *testing.T) {
-	g := recallRig(t, d2.Paladin, 2, true)
+	g := recallRig(t, d2.Paladin, 2)
 	g.w.addMonster(7, 10, 8, 0)
 	g.run()
 	g.r.Start(reach(10))
@@ -86,7 +62,7 @@ func TestRecallNowWaitsForTheFight(t *testing.T) {
 
 // A failed walk is reported as failed with a reason and retried; cancel withdraws a waiting command.
 func TestRecallNowFailedWalkAndCancel(t *testing.T) {
-	g := recallRig(t, d2.Sorceress, 2, true)
+	g := recallRig(t, d2.Sorceress, 2)
 	g.town.toTownErr = errBoom
 	g.run()
 	g.r.Start(reach(10))

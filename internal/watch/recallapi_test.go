@@ -44,7 +44,7 @@ func TestRecallRoute(t *testing.T) {
 	if w = invPost(post, RecallRoute, `{}`, nil); w.Code == 200 {
 		t.Errorf("POST without the token answered 200")
 	}
-	f.err = "immediate management is off (knob ui.managementFast)"
+	f.err = "this bot has no way home"
 	w = invPost(post, RecallRoute, `{}`, auth)
 	m = nil
 	if json.Unmarshal(w.Body.Bytes(), &m) != nil || m["ok"] != false || m["code"] != "recall_refused" || m["error"] == "" {

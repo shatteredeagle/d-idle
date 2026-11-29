@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- mgmtgrad: regenerate setup golden (manage.* and vaultequip triggers lost the knob) <!--sg:agent/mgmtgrad2-->
+- Merge branch 'main' into warpgrad <!--sg:agent/warpgrad-->
+- Merge branch 'main' into itemgen-fix3 <!--sg:agent/itemgen-fix3-->
 - Merge branch 'main' into navproof <!--sg:agent/navproof-->
 - inputminion-b: graduate input.planner, record the input.hotkeyMap finding <!--sg:agent/inputminion-->
 - Merge branch 'main' into itemgen-fix2 <!--sg:agent/itemgen-fix2-->

@@ -1,10 +1,13 @@
 ---
 id: TASK-1180
-title: 'navproof: synthetic proof for nav.warpRead and nav.fullGrid (on vs off, 3 seeds, 5 areas, Countess A/B)'
-status: Proposed
+title: >-
+  navproof: synthetic proof for nav.warpRead and nav.fullGrid (on vs off, 3
+  seeds, 5 areas, Countess A/B)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:13:00Z'
+updated_date: '2026-11-29T03:04:00Z'
 labels:
   - docs
   - drill
