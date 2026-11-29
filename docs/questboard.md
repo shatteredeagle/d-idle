@@ -423,6 +423,8 @@ Hand-in tap (akarafix): the log has `quest board: hand-in queued|served|dropped 
 
 ## boardSM legacy removal (card bsmdef prep, 2026-11-27; plan only, nothing removed)
 
+> status 2026-11-29 (card gradwave-quests): the knob is deleted (`quests.boardSM`, with `quests.refusalPark` and `quests.resumeAfterDeaths`, all default-on, retired keys in `internal/env/retired_quests_*.go`). Done: the env rows, `internal/bot` (`boardLegacy` gone, the executor is always built with `SM: true`), and the task guards, whose coded faults now follow the board itself (`World.BoardSM = quests.board`, so the floor planner of measured runs keeps the old uncoded faults). Left: the `internal/questboard` rows below (the library's `Options.SM` legacy arm and its tests), one cleanup card.
+
 Precondition (all three, in this order): the restart drill is green (`board.sm.restart-mid-chain`, `board.park.persist-restart`, `board.sm.stop-cascades`, Paladin 11 and Sorceress 3; docs/probes/lab-night-plan-2026-11-27.md Run 1), the 2 h flip window with `quests.boardSM` 1 on the quest sandbox is clean, and the accelerated soak is green. Then flip the default (`internal/env/tuning_quests.go`, `BoardSM: 1`), keep it for one release, and do the removal below. Every read of the knob goes through one seam per package; removal deletes the branches that read it. V: inventory from `grep -rn "BoardLegacy\|boardLegacy()" internal cmd` (no read of the knob in cmd/d2bot or cmd/d2drill; the scenario runner only sets it as a knob).
 
 | File | Symbol | Replacement |

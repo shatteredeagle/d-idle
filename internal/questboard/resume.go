@@ -95,7 +95,7 @@ func decideResume(o ResumeOptions, run Run, in ResumeInput, now time.Time, dayUs
 		return resumeVerdict{Final: true}
 	}
 	if !o.Enabled {
-		return resumeVerdict{Final: true, Wait: "Only you can clear it: tap Try again. Nothing resumes it by itself (quests.resumeAfterDeaths is off)."}
+		return resumeVerdict{Final: true, Wait: "Only you can clear it: tap Try again. Nothing resumes it by itself (the pause policy table did not load)."}
 	}
 	row, ok := o.Policy.row(run.Code)
 	if !ok {

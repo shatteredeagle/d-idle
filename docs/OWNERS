@@ -128,6 +128,10 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
 backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md  live-agent  demo-sorc-scen
+backlog/tasks/task-1258 - dark-bot.portalGuard-ledger-mirror.md  credit-runner  gradwave-bot
+backlog/tasks/task-1269 - dark-quests.boardSM-ledger-mirror.md  credit-runner  gradwave-quests
+backlog/tasks/task-1270 - dark-quests.refusalPark-ledger-mirror.md  credit-runner  gradwave-quests
+backlog/tasks/task-1271 - dark-quests.resumeAfterDeaths-ledger-mirror.md  credit-runner  gradwave-quests
 cmd/d2bot  credit-runner  cuberetire
 cmd/d2bot  credit-runner  fix15
 cmd/d2bot/  credit-runner  ownerdec
@@ -152,9 +156,14 @@ cmd/didleboot/  credit-runner  adfix
 data/capabilities/proven.json  credit-runner  demo-sorc-promote
 data/capabilities/proven.json  live-agent  demo-sorc-scen
 data/darklaunch  credit-runner  cuberetire
+data/darklaunch/bot.portalGuard.json  credit-runner  gradwave-bot
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
+data/darklaunch/quests.boardSM.json  credit-runner  gradwave-quests
+data/darklaunch/quests.refusalPark.json  credit-runner  gradwave-quests
+data/darklaunch/quests.resumeAfterDeaths.json  credit-runner  gradwave-quests
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
+data/stepgrounds/steps.json  credit-runner  gradwave-quests
 docs/away-drill.md  live-agent  awaydrill
 docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
@@ -206,6 +215,7 @@ docs/process/proving-ground.md  credit-runner  pgfix
 docs/process/test-heroes.md  credit-runner  decisions
 docs/quest-givers.md  credit-runner  campaign1
 docs/questboard.md  credit-runner  cainfix3
+docs/questboard.md  credit-runner  gradwave-quests
 docs/questboard.md  credit-runner  ownerdec
 docs/releases/0.1.2.md  credit-runner  cut012
 docs/research/d2-tooling-landscape-2026-11-28.md  credit-runner  d2tools
@@ -236,12 +246,20 @@ internal/bot/  credit-runner  fix14
 internal/bot/  credit-runner  ownerdec
 internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
+internal/bot/failsafe_test.go  credit-runner  gradwave-quests
+internal/bot/fix2_test.go  credit-runner  gradwave-quests
 internal/bot/guided.go  credit-runner  campaign1
 internal/bot/guided_test.go  credit-runner  campaign1
+internal/bot/kitplan_test.go  credit-runner  gradwave-quests
+internal/bot/loop.go  credit-runner  gradwave-quests
+internal/bot/questauto.go  credit-runner  gradwave-quests
 internal/bot/questboard.go  credit-runner  boardsidestart
+internal/bot/questboard.go  credit-runner  gradwave-quests
+internal/bot/routeguard.go  credit-runner  gradwave-quests
 internal/bot/runner.go  credit-runner  campaign1
 internal/bot/stepexec.go  credit-runner  durieltyrael
 internal/bot/stepexec_act2chunks_test.go  credit-runner  durieltyrael
+internal/bot/task.go  credit-runner  gradwave-quests
 internal/campaign/  credit-runner  campaign1
 internal/combat/  credit-runner  cainfix3
 internal/combat/  credit-runner  dlv-cleanup
@@ -249,7 +267,11 @@ internal/combat/  credit-runner  drilldrivers
 internal/combat/  credit-runner  fix14
 internal/combat/  credit-runner  missilekind
 internal/combat/  credit-runner  navdodge
+internal/combat/castguard.go  credit-runner  gradwave-bot
+internal/combat/castguard_test.go  credit-runner  gradwave-bot
 internal/combat/classdata/profiles.json  live-agent  epic-class-necromancer
+internal/combat/decide_prop_test.go  credit-runner  gradwave-bot
+internal/combat/safety.go  credit-runner  gradwave-bot
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/fake/fake.go  credit-runner  inputl4
 internal/d2dctl/item_verbs_merc.go  credit-runner  uib9
@@ -275,7 +297,14 @@ internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/proven_test.go  credit-runner  demo-sorc-promote
 internal/delivery/proven_test.go  live-agent  demo-sorc-scen
 internal/env  credit-runner  cuberetire
+internal/env/retired_bot_portalGuard.go  credit-runner  gradwave-bot
+internal/env/retired_quests_boardSM.go  credit-runner  gradwave-quests
+internal/env/retired_quests_refusalPark.go  credit-runner  gradwave-quests
+internal/env/retired_quests_resumeAfterDeaths.go  credit-runner  gradwave-quests
+internal/env/tuning_bot.go  credit-runner  gradwave-bot
 internal/env/tuning_combat.go  credit-runner  cainfix3
+internal/env/tuning_quests.go  credit-runner  gradwave-quests
+internal/env/tuning_quests_legacy_test.go  credit-runner  gradwave-quests
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/input/repairverbs.go  credit-runner  inputl4
 internal/invdesk/mercverbs.go  credit-runner  uib9
@@ -297,7 +326,12 @@ internal/questboard/  credit-runner  bsmnight
 internal/questboard/  credit-runner  durieltyrael
 internal/questboard/  live-agent  live1
 internal/questboard/def.go  credit-runner  cainfix3
+internal/questboard/desk_reason.go  credit-runner  gradwave-quests
+internal/questboard/exec.go  credit-runner  gradwave-quests
+internal/questboard/resume.go  credit-runner  gradwave-quests
+internal/questboard/resume_test.go  credit-runner  gradwave-quests
 internal/questspec/  credit-runner  ownerdec
+internal/resource/castguard.go  credit-runner  gradwave-bot
 internal/scenario  credit-runner  pgfix
 internal/scenario/  credit-runner  drillskills
 internal/scenario/earned.go  credit-runner  pgearned
@@ -315,9 +349,11 @@ internal/task/  credit-runner  durieltyrael
 internal/task/banote_test.go  credit-runner  cainfix3
 internal/task/campaign.go  credit-runner  campaign1
 internal/task/gate.go  credit-runner  cainfix3
+internal/task/gate.go  credit-runner  gradwave-quests
 internal/task/guided.go  credit-runner  campaign1
 internal/task/guided_test.go  credit-runner  campaign1
 internal/task/world.go  credit-runner  cainfix3
+internal/task/world.go  credit-runner  gradwave-quests
 internal/town  credit-runner  cuberetire
 internal/town/  credit-runner  clsfix
 internal/town/  credit-runner  fix14
@@ -387,6 +423,9 @@ tools/friendpack/didle  credit-runner  cut012
 tools/friendpack/install.sh  credit-runner  cut012
 tools/friendpack/pack_test.go  credit-runner  cut012
 tools/knobdump  credit-runner  cuberetire
+tools/knobdump/main.go  credit-runner  gradwave-bot
+tools/provingground/  credit-runner  gradwave-bot
+tools/provingground/  credit-runner  gradwave-quests
 tools/provingground/earned  credit-runner  pgearned
 tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/  credit-runner  navdodge
