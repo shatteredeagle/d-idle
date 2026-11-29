@@ -65,8 +65,14 @@ func TestLadderReplayIdempotentAndPersistent(t *testing.T) {
 	}
 	e, _ := unlock.Open(dir, "p", lad, nil)
 	ev := unlock.Event{Type: unlock.EvBossKill, Name: "Andariel", Sub: "normal"}
-	first, _ := e.Observe(ev)
+	all, _ := e.Observe(ev)
 	again, _ := e.Observe(ev)
+	var first []unlock.Entry // the same kill also opens the vault reveal rows (group ui, card revealoverlay)
+	for _, en := range all {
+		if en.Group == "pacts" {
+			first = append(first, en)
+		}
+	}
 	if len(first) != 1 || first[0].ID != "pact_andariel_first_kill" || len(again) != 0 {
 		t.Fatalf("first %v again %v", first, again)
 	}

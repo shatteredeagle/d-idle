@@ -23,6 +23,8 @@ owns:
   - "internal/watch/revealapi_test.go"
   - "internal/watch/funwire.go"
   - "docs/unlock-reveal.md"
+  - "internal/watch/unlock_test.go"
+  - "internal/pact/ladder_test.go"
 exclusive: []
 contracts: []
 ---
