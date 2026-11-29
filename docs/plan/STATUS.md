@@ -97,6 +97,7 @@
 | retiredfiles | proposed | - | `internal/env/`<br>`docs/process/dark-launch.md`<br>`tools/darklaunch/` | - |
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | tabplace | proposed | - | `internal/vaultplace/`<br>`data/vault/tabs.json` | - |
+| appetite | proposed | - | `internal/appetite/`<br>`internal/town/appetitecosts.go`<br>`internal/town/appetitecosts_test.go`<br>`internal/watch/appetite.go`<br>`internal/watch/appetite_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -236,6 +237,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 26e98a267 11-29 00:18 `Merge agent/appetite: appetite: pickup appetite band on wealth, town cost getters, GET /api/appetite` (appetite)
 - 59fc25048 11-29 00:07 `Merge agent/twinsafe: Merge branch 'main' into twinsafe` (twinsafe)
 - 4843a41a2 11-29 00:06 `Merge branch 'main' into twinsafe` (-)
 - ce07be177 11-29 00:01 `Merge agent/tabplace: Merge branch 'main' into tabplace` (tabplace)
@@ -245,5 +247,4 @@
 - d2a3af9e6 11-28 23:39 `Merge branch 'main' into lootstage1` (-)
 - eae827779 11-28 23:39 `Merge agent/imgroll2: Merge branch 'main' into imgroll2` (imgroll2)
 - 27bd5ccfe 11-28 23:38 `Merge branch 'main' into imgroll2` (-)
-- 87fed1e54 11-28 23:28 `Merge agent/layoutgrad3: layoutgrad: quests.layoutRead graduates default-on, knob deleted (rebuilt on current main)` (layoutgrad3)
 <!-- statusgen:end -->
