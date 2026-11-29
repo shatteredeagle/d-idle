@@ -154,6 +154,11 @@ func (f *Fighter) forceCast(snap *d2.Snapshot, cand []Target, st *fightState, id
 		return false, nil
 	}
 	f.refineResists(tg, p.Difficulty)
+	casts := 0
+	if tr := st.tracks[tg.Unit.ID]; tr != nil {
+		casts = tr.casts
+	}
+	f.seeWords(tg, casts, cand)
 	short := false // an attack that is ready and in reach but costs more mana than the hero has
 	for _, sp := range f.attackSkills(p) {
 		if sp.Kind != KindSelf && sp.Kind != KindBuff && sp.Cost > p.Mana && !tg.Immune(sp.Elem) {
