@@ -220,6 +220,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- f7b392dd7 11-28 20:14 `Merge agent/ledenable5: darklaunch: loot.rulesEngine, quests.layoutRead enabled` (ledenable5)
 - b63988b0e 11-28 19:52 `Merge agent/admissiondiff: Merge branch 'main' into admissiondiff` (admissiondiff)
 - 59559d6ae 11-28 19:49 `Merge branch 'main' into admissiondiff` (-)
 - 3550a0562 11-28 19:36 `Merge agent/mgmtfix: Merge branch 'main' into mgmtfix` (mgmtfix)
@@ -229,5 +230,4 @@
 - 1f3612df1 11-28 19:24 `Merge branch 'main' into loadoutspec` (-)
 - 7b3f9e572 11-28 19:24 `Merge agent/lootspec: Merge branch 'main' into lootspec` (lootspec)
 - 5b0ff9a41 11-28 19:21 `Merge branch 'main' into lootspec` (-)
-- ba4b10608 11-28 19:21 `Merge agent/mgmtproof: Merge branch 'main' into mgmtproof` (mgmtproof)
 <!-- statusgen:end -->
