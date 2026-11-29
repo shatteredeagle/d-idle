@@ -20,6 +20,7 @@ owns:
   - "internal/delivery/proven_test.go"
 exclusive: []
 contracts: []
+result: "Not started: no run of the Sorceress rows was judged GREEN yet (docs/probes/sorceress-proof-2026-11-29.md section 4); proven.json unchanged."
 ---
 
 ## Description

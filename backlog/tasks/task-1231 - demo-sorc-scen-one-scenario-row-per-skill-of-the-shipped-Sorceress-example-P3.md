@@ -1,10 +1,13 @@
 ---
 id: TASK-1231
-title: 'demo-sorc-scen: one scenario row per skill of the shipped Sorceress example (P3)'
+title: >-
+  demo-sorc-scen: one scenario row per skill of the shipped Sorceress example
+  (P3)
 status: In Progress
 assignee:
   - live-agent
 created_date: '2026-11-29T11:01:00Z'
+updated_date: '2026-11-29T11:55:00Z'
 labels:
   - bot
   - drill
@@ -30,6 +33,7 @@ exclusive:
   - "d2d-control-socket"
   - "d2d-lab-binary"
 contracts: []
+result: "Not verified live as GREEN: 3 lab runs of loadout.sorceress-example-early (fresh EARNED Sorceress, profile sorceress/cold, writes after start 0 by each run ledger) show Charged Bolt, Ice Bolt, Ice Blast, Frost Nova and Frozen Armor lines in 3 of 3, but the runner marked them BLOCKED (wall bound before the virtual budget), so nothing is judged or promoted; the early row is resized (450 virtual min) to rerun in the next lab window. Glacial Spike, Energy Shield, Static Field not learned; Teleport has no info line for a moved hop; Blizzard not in the example. Build-specific data: the cold profile and sorceress_normal30, none in Go."
 ---
 
 ## Description
@@ -42,8 +46,8 @@ Why: the Sorceress proves the delivery types the Paladin cannot (projectile, nov
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The Sorceress example's skills and delivery types are listed from profiles.json, the plan table and capabilities.json
-- [ ] #2 A zero-write scenario row exercises each reachable skill and attributes casts per skill from the bot's own log lines
+- [x] #1 The Sorceress example's skills and delivery types are listed from profiles.json, the plan table and capabilities.json
+- [x] #2 A zero-write scenario row exercises each reachable skill and attributes casts per skill from the bot's own log lines
 - [ ] #3 3 lab runs (hidden slots, lockstep, nice 19), per skill 2 of 3 green with writes after start 0, recorded per run
-- [ ] #4 Skills that cannot be proven are listed with the exact reason
+- [x] #4 Skills that cannot be proven are listed with the exact reason
 <!-- AC:END -->

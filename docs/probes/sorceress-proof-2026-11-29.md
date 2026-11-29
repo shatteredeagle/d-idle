@@ -41,7 +41,7 @@ d2d sha256 `3a73eca2fd7d` (the Paladin proof's binary, V `prov.d2d_sha256`); bot
 | 12 | BLOCKED | 0 | 13 | 0 | 2647 |
 | 13 | BLOCKED | 0 | 13 | 1 | 2647 |
 
-BLOCKED (V runner line): "the bot run was cut before its virtual budget (no 'virtual run length reached' in its log): not judged". The wall bound stopped every bot at about 400 virtual minutes (12 per wall minute at 3 slots, not the 19 of the single-slot smoke), so the runner judged no assertion and its own `writes_after_start` is -1 (not judged). `d2cheat --ledger <early>/loadout.sorceress-example-early_Sorceress_<seed>.cheats.jsonl ledger --since-run loadout.sorceress-example-early_Sorceress_<seed>` prints `writes after start: 0`, exit 0, for all three.
+BLOCKED (V runner line): "the bot run was cut before its virtual budget (no 'virtual run length reached' in its log): not judged". The wall bound stopped the bots at 432, 360 and 484 virtual minutes (minute lines; 8 to 11 per wall minute at 3 slots, not the 19 of the single-slot smoke), so the runner judged no assertion and its own `writes_after_start` is -1 (not judged). `d2cheat --ledger <early>/loadout.sorceress-example-early_Sorceress_<seed>.cheats.jsonl ledger --since-run loadout.sorceress-example-early_Sorceress_<seed>` prints `writes after start: 0`, exit 0, for all three.
 
 | skill | delivery | seed 11 | seed 12 | seed 13 | lines present |
 |---|---|---|---|---|---|
@@ -61,8 +61,8 @@ BLOCKED (V runner line): "the bot run was cut before its virtual budget (no 'vir
 
 The bot's own lines show five example skills cast by an EARNED hero with zero writes in 3 of 3 runs (Charged Bolt, Ice Bolt, Ice Blast, Frost Nova, Frozen Armor: the projectile, nova and upkeep/state tuples). But the runner did not judge the runs (BLOCKED by the wall bound), so they are not GREEN by the Proving Ground's own rule and **no proven.json row was written** (card demo-sorc-promote stays open). To promote:
 
-1. Next lab window (23:00 to 07:00 EST): rerun the early row, now 450 virtual minutes with a 90 minute safety cap (about 40 wall minutes at 3 slots), same command with `-out <lab dir>/sorcproof/early2`. Expected: the five skills above GREEN.
-2. The full row `loadout.sorceress-example-fresh` (1800 virtual minutes, about 2.5 wall hours at 3 slots) for Teleport: run it in the same window. Teleport can only turn GREEN if a combat move line appears (escape hop, dark behind `combat.deliveryUpkeep` (0)); a travel hop that moved logs at debug only. Proving Teleport on default knobs needs an info line for a successful hop in `internal/nav` (owner of that package), else it stays unprovable from the log.
+1. Next lab window (23:00 to 07:00 EST): rerun the early row, now 450 virtual minutes with a 90 minute safety cap (40 to 56 wall minutes at 3 slots), same command with `-out <lab dir>/sorcproof/early2`. Expected: the five skills above GREEN.
+2. The full row `loadout.sorceress-example-fresh` (1800 virtual minutes, about 3 wall hours at 3 slots; its 330 minute cap leaves room) for Teleport: run it in the same window. Teleport can only turn GREEN if a combat move line appears (escape hop, dark behind `combat.deliveryUpkeep` (0)); a travel hop that moved logs at debug only. Proving Teleport on default knobs needs an info line for a successful hop in `internal/nav` (owner of that package), else it stays unprovable from the log.
 3. Not provable with the shipped example at all: Glacial Spike before clvl 24 (beyond reach of a fresh hero in a lab window), Energy Shield and Static Field (never learned by the table), Blizzard and the ground tuple (not in the cold profile; it is in `sorceress/blizzard`, which a fresh hero does not play). Lightning and Chain Lightning: not attempted (avoid list, broken on this d2d).
 
 ## 5. Findings for other owners
