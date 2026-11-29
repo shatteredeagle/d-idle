@@ -187,6 +187,9 @@ func (c chosen) wornName(slot string) (string, bool) {
 // vaultRoom is how many records the vault can still take once the pieces' own records have left.
 func vaultRoom(st *vault.Store, leaving int) int {
 	s := st.Status()
+	if s.Tabs {
+		return roomTabs // loot.vaultTabs: the player chain ends on the shelf, so a player's item always has a place
+	}
 	return s.Capacity - s.Count + leaving
 }
 
@@ -539,7 +542,7 @@ func (k *Keeper) recordItem(ctx context.Context, st *vault.Store, r d2dctl.Vault
 			}
 		}
 	}
-	_, err := st.Add(it)
+	_, err := k.addPlayer(st, it)
 	if err == nil {
 		return name, "vault", true
 	}
