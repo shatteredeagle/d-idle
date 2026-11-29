@@ -213,7 +213,23 @@
 /* Vault tabs (card tabui; only while GET /api/vault carries the tabs block): the tab bar, a grid tab drawn at its footprint (each cell one
    square, an item spans w by h cells, a stack shows its count), the drop preview, the Old vault line. 8 columns of at least 44 px fit 360 px. */
 @layer panels {
-  .vt-tabs { display: flex; gap: var(--d-sp-1); padding: var(--d-sp-2) var(--d-sp-4) 0; overflow-x: auto; scrollbar-width: none; border-block-end: 1px solid var(--d-line); }
+  /* the bar (card vaultcubedrawer): the tab strip, then right-aligned the page controls in a fixed order (filter, shop, cube, recipes),
+     whichever module put them there; on a phone the controls take their own row above the strip */
+  .vt-tabs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--d-sp-1) var(--d-sp-2); padding: var(--d-sp-2) var(--d-sp-4) 0; border-block-end: 1px solid var(--d-line); }
+  .vt-tabstrip { order: 1; flex: 1 1 14rem; min-inline-size: 0; display: flex; gap: var(--d-sp-1); overflow-x: auto; scrollbar-width: none; }
+  .vt-tabctl { display: contents; }
+  .vt-tabs > .d-btn, .vt-tabctl > .d-btn { flex: none; align-self: center; margin-block-end: var(--d-sp-1); min-block-size: 44px; align-items: center; gap: var(--d-sp-1); }
+  .vt-tabctl > [data-ctl="filter"] { order: 2; }
+  .vt-tabs > .vs-shopbtn, .vt-tabctl > [data-ctl="shop"] { order: 3; }
+  .vt-tabctl > [data-ctl="cube"] { order: 4; }
+  .vt-tabctl > [data-ctl="recipes"] { order: 5; }
+  .vt-tabctl > [aria-expanded="true"] { border-color: var(--d-ornament, var(--d-accent)); background: var(--d-surface-3); }
+  .vc-chev { inline-size: 0; block-size: 0; border-style: solid; border-width: 5px 0 5px 7px; border-color: transparent transparent transparent currentColor; }
+  [aria-expanded="true"] > .vc-chev { transform: rotate(90deg); }
+  @media (max-width: 759px) {
+    .vt-tabs::before { content: ""; order: 0; flex: 1 1 0; } /* pushes the controls to the right of their own row */
+    .vt-tabstrip { order: 10; flex-basis: 100%; }
+  }
   .vt-tab { flex: 0 0 auto; display: inline-flex; flex-direction: column; align-items: flex-start; min-block-size: 44px; border-end-start-radius: 0; border-end-end-radius: 0; border-block-end: 3px solid transparent; }
   .vt-tab[aria-pressed="true"] { border-block-end-color: var(--d-accent); background: var(--d-surface-2); color: var(--d-text); }
   .vt-tab-used { color: var(--d-text-2); font-size: var(--d-fs-0); }
@@ -224,7 +240,9 @@
   .vt-capacity[data-tabs="1"] > :not(.vt-wallet) { display: none; }
   .vt-shelfnote { margin: 0; color: var(--d-text-2); font-size: var(--d-fs-1); }
   .vt-main[data-tabgrid="1"] { justify-items: start; }
-  .vt-grid[data-mode="tab"] { --vt-tc: clamp(44px, calc((100vw - 8px) / var(--vt-cols, 8)), 4rem); grid-template-columns: repeat(var(--vt-cols, 8), var(--vt-tc)); grid-template-rows: repeat(var(--vt-rows, 12), var(--vt-tc));
+  /* one cell size for the vault grid and the cube (vault.js sets --vt-cols on the body from the open tab) */
+  .vt-body { --vt-tc: clamp(44px, calc((100vw - 8px) / var(--vt-cols, 8)), 4rem); }
+  .vt-grid[data-mode="tab"] { grid-template-columns: repeat(var(--vt-cols, 8), var(--vt-tc)); grid-template-rows: repeat(var(--vt-rows, 12), var(--vt-tc));
     grid-auto-rows: unset; gap: 0; padding: 0; inline-size: max-content; max-inline-size: 100%; background: var(--d-surface-1); border: 1px solid var(--d-line-strong); position: relative; user-select: none; }
   .vt-grid[data-mode="tab"] .vt-tcell { border: 1px solid var(--d-line); pointer-events: none; }
   .vt-grid[data-mode="tab"] .vt-cell { margin: 1px; touch-action: none; cursor: grab; z-index: 1; }
@@ -273,18 +291,50 @@
   .vs-slotrow[data-full="1"] { border-color: var(--d-warn); }
   .vs-slotcap { font-weight: 650; font-variant-numeric: tabular-nums; }
   .vs-slotlist { margin-block-start: var(--d-sp-1); padding-inline-start: var(--d-sp-3); font-size: var(--d-fs-1); }
-  /* the Horadric Cube panel (vault-cube.js, card cubeui): the cube's contents beside what the open tab offers */
+  /* the page with a grid tab (card vaultcubedrawer): the grid, the cube's slot and the preview in the page flow. The grid comes
+     first and never moves or resizes; the cube takes the place beside it (wide) or under it (phone) and the preview follows. */
+  .vt-body[data-tabgrid="1"] { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--d-sp-3) var(--d-sp-4); padding-inline-end: var(--d-sp-4); }
+  .vt-body[data-tabgrid="1"] > .vt-main { flex: none; max-inline-size: 100%; }
+  .vt-body[data-tabgrid="1"] > .vt-cubeslot { flex: none; max-inline-size: 100%; padding-block-start: var(--d-sp-3); }
+  .vt-body[data-tabgrid="1"] > .vt-detail { position: static; inset: auto; z-index: auto; flex: 1 1 16rem; min-inline-size: 0; max-inline-size: 28rem; max-block-size: none; margin-block-start: var(--d-sp-3);
+    box-shadow: none; border: var(--d-bw) solid var(--d-line); border-radius: var(--d-r-2); background: var(--d-surface-0); }
+  .vt-body[data-tabgrid="1"] .vt-dhead { position: static; margin-block-start: 0; background: var(--d-surface-0); }
+  @media (max-width: 759px) {
+    .vt-body[data-tabgrid="1"] { padding-inline: 4px; }
+    .vt-body[data-tabgrid="1"] > .vt-main, .vt-body[data-tabgrid="1"] > .vt-cubeslot, .vt-body[data-tabgrid="1"] > .vt-detail { flex: 1 1 100%; max-inline-size: none; }
+  }
+  /* the list, the Old vault and a currency tab: the cube is a column on the right (wide) or on top (phone), the list under it */
+  .vt-body:not([data-tabgrid="1"]) > .vt-cubeslot:not([data-open="1"]) { display: none; }
+  @media (min-width: 760px) {
+    .vt-body:not([data-tabgrid="1"]):has(> .vt-cubeslot[data-open="1"]) { grid-template-columns: minmax(0, 1fr) auto; }
+    .vt-body:not([data-tabgrid="1"]):has(> .vt-cubeslot[data-open="1"])[data-detail="1"] { grid-template-columns: minmax(0, 1fr) auto 20rem; }
+    .vt-body:not([data-tabgrid="1"]) > .vt-cubeslot { position: sticky; inset-block-start: 0; align-self: start; padding: var(--d-sp-3) var(--d-sp-2); }
+  }
+  @media (max-width: 759px) { .vt-body:not([data-tabgrid="1"]) > .vt-cubeslot { order: -1; padding: var(--d-sp-2); } }
+  .vt-cell[data-incube="all"] { opacity: .35; outline: 1px dashed var(--d-ornament, var(--d-line-strong)); outline-offset: -3px; }
+  .vt-cell[data-incube="some"] { outline: 1px dashed var(--d-ornament, var(--d-line-strong)); outline-offset: -3px; }
+  .vt-peek { align-content: start; padding: var(--d-sp-2) var(--d-sp-3); }
+  .vt-peek-empty { margin: 0; color: var(--d-text-2); font-size: var(--d-fs-1); }
+  .vt-peek-tag { color: var(--d-text-3, var(--d-text-2)); font-size: var(--d-fs-0); text-transform: uppercase; letter-spacing: .04em; }
+  .vt-float { position: fixed; z-index: var(--d-z-banner); pointer-events: none; display: grid; place-items: center; overflow: hidden; padding: 2px; font-size: var(--d-fs-0); text-align: center;
+    color: var(--d-text); background: var(--d-surface-3); border: 2px solid var(--d-accent); border-radius: 2px; opacity: .85; box-shadow: var(--d-shadow-2); }
+  .vt-float[hidden] { display: none; }
+
+  /* the Horadric Cube (vault-cube.js): a 3 by 4 grid at the vault's own cell size, Combine beside it, the close caret on its header */
   .vc-panel[hidden] { display: none; }
-  .vc-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--d-sp-2) var(--d-sp-4); padding: var(--d-sp-3) var(--d-sp-4); border-block-end: var(--d-bw) solid var(--d-line); background: var(--d-surface-1, var(--d-surface-0)); }
-  .vc-panel > .vs-head, .vc-panel > .vs-helptext, .vc-panel > .vs-why { grid-column: 1 / -1; }
-  .vc-panel h2 { margin: 0; font-size: var(--d-fs-2); }
-  .vc-panel h3 { margin: 0 0 var(--d-sp-1); font-size: var(--d-fs-2); }
-  .vc-box { display: grid; gap: var(--d-sp-2); align-content: start; padding: var(--d-sp-2); border: var(--d-bw) solid var(--d-line); border-radius: var(--d-r-2); }
-  .vc-slots, .vc-picks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--d-sp-1); }
-  .vc-slots .d-btn, .vc-picks .d-btn { min-block-size: 44px; }
-  .vc-x { color: var(--d-text-2); }
-  .vc-pickrow { display: inline-flex; gap: 2px; }
-  .vc-pick { align-content: start; display: grid; gap: var(--d-sp-1); }
-  @media (max-width: 599px) { .vc-panel { grid-template-columns: minmax(0, 1fr); padding: var(--d-sp-2); } }
+  .vc-panel { display: grid; gap: var(--d-sp-2); align-content: start; padding: var(--d-sp-2); border: var(--d-bw) solid var(--d-ornament, var(--d-line-strong)); border-radius: var(--d-r-2); background: var(--d-surface-1, var(--d-surface-0)); max-inline-size: 100%; }
+  .vc-headrow { display: flex; align-items: center; gap: var(--d-sp-1); }
+  .vc-head { flex: 1 1 auto; justify-content: flex-start; gap: var(--d-sp-2); min-block-size: 44px; font-weight: 650; color: var(--d-accent-text); }
+  .vc-row { display: flex; flex-wrap: wrap; gap: var(--d-sp-2); align-items: flex-start; }
+  .vc-grid { position: relative; display: grid; grid-template-columns: repeat(var(--vc-cols, 3), var(--vt-tc, 44px)); grid-template-rows: repeat(var(--vc-rows, 4), var(--vt-tc, 44px));
+    border: 2px solid var(--d-ornament, var(--d-line-strong)); background: var(--d-surface-1); user-select: none; flex: none; }
+  .vc-grid .vt-tcell { border: 1px solid var(--d-line); pointer-events: none; }
+  .vc-grid .vt-cell { margin: 1px; touch-action: none; cursor: grab; z-index: 1; }
+  .vc-grid .vt-cell .vt-name { font-size: .56rem; overflow: hidden; }
+  .vc-acts { display: grid; gap: var(--d-sp-1); align-content: start; }
+  .vc-acts .d-btn { justify-content: center; align-items: center; min-block-size: 44px; }
+  .vc-hint { margin: 0; max-inline-size: calc(var(--vt-tc, 44px) * 3 + 8rem); color: var(--d-text-2); font-size: var(--d-fs-0); overflow-wrap: anywhere; }
+  .vc-msg { max-inline-size: calc(var(--vt-tc, 44px) * 3 + 8rem); }
+  .vt-tabctl > .d-btn[data-drop="1"] { outline: 2px dashed var(--d-accent); outline-offset: -2px; }
   @media (max-width: 599px) { .vs-card { padding: var(--d-sp-3); } .vs-grid th .d-btn { min-inline-size: 0; } .vs-grid { font-size: var(--d-fs-0); } .vs-grid th[scope="row"] { white-space: normal; overflow-wrap: anywhere; } .vs-grid .d-btn { padding-inline: 2px; min-inline-size: 44px; } .vs-sheet { padding: var(--d-sp-1); } }
 }
