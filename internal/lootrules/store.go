@@ -208,7 +208,7 @@ func (s *Store) PutFilter(f VaultFilter, seq int) (*RuleSet, error) {
 	}
 	next := *s.cur
 	next.Rules = append([]Rule(nil), s.cur.Rules...)
-	if f.V != FilterVersion { // an older page sends version 1 with name lists: refuse, never map or drop them silently
+	if f.V != 0 && f.V != FilterVersion { // an older page sends version 1 with name lists: refuse, never map or drop them silently
 		return nil, Errors{{Path: "filter.v", Msg: fmt.Sprintf("got %d, this build reads %d", f.V, FilterVersion)}}
 	}
 	f.Migrated = nil
