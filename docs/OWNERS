@@ -199,6 +199,7 @@ data/scenarios/  credit-runner  diffreadygrad
 data/stepgrounds/steps.json  credit-runner  gradwave-quests
 docs/adr/0026-combat-engine-capability-table-and-grammar.md  credit-runner  breakerdrop
 docs/away-drill.md  live-agent  awaydrill
+docs/backlog-howto.md  credit-runner  wireframekey
 docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
@@ -489,6 +490,7 @@ internal/watch/web/shell.json  credit-runner  uis1
 internal/watch/web/shell.json  credit-runner  uis6
 internal/watch/web/tokens.css  credit-runner  uis1
 internal/watch/web/watch.html  credit-runner  onboardtour
+tools/backlog/  credit-runner  wireframekey
 tools/capgen/  credit-runner  blockedtier
 tools/ci/  credit-runner  dlv-cleanup
 tools/emu/mb_act2.py  credit-runner  decomp43
