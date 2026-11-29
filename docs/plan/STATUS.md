@@ -77,7 +77,6 @@
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
 | dark-resource.pointsDecisions | deferred | - | `data/darklaunch/resource.pointsDecisions.json` | - |
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
-| gradwave | proposed | - | `docs/probes/gradwave-2026-11-29.md`<br>`data/darklaunch/bot.farmReset.json`<br>`backlog/tasks/task-1257 - dark-bot.farmReset-ledger-mirror.md` | - |
 | gradwave-bot | proposed | - | `internal/env/tuning_bot.go`<br>`internal/env/retired_bot_portalGuard.go`<br>`internal/combat/castguard.go`<br>`internal/combat/castguard_test.go`<br>`internal/combat/decide_prop_test.go`<br>`internal/combat/safety.go`<br>`internal/resource/castguard.go`<br>`tools/knobdump/main.go`<br>`tools/provingground/`<br>`data/darklaunch/bot.portalGuard.json`<br>`backlog/tasks/task-1258 - dark-bot.portalGuard-ledger-mirror.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
