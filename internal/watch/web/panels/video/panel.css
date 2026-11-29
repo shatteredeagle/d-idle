@@ -40,9 +40,11 @@
   [data-panel="video"] .qcap[hidden] { display: none; }
   /* the unlock reveal card (reveal.js): a layer of the picture, under the page's sheets and toasts (no z-index of theirs is
      touched); it scrolls inside the picture on a small screen instead of growing the card */
-  [data-panel="video"] .reveal { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--d-sp-2); background: color-mix(in srgb, var(--d-video-bg) 55%, transparent); overflow: auto; }
+  [data-panel="video"] .reveal { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--d-sp-2); background: var(--d-scrim); overflow: auto; }
   [data-panel="video"] .reveal[hidden] { display: none; }
-  [data-panel="video"] .reveal-card { max-inline-size: 26rem; max-block-size: 100%; overflow: auto; padding: var(--d-sp-3) var(--d-sp-3) var(--d-sp-2); border-radius: var(--d-r-2); background: var(--d-surface-1); color: var(--d-text); border: 1px solid var(--d-line-strong); box-shadow: var(--d-shadow-1); font-size: var(--d-fs-1); }
+  /* a column: the text scrolls inside the card on a small picture, the buttons below it always show */
+  [data-panel="video"] .reveal-card { display: flex; flex-direction: column; max-inline-size: 26rem; max-block-size: 100%; overflow: hidden; padding: var(--d-sp-3) var(--d-sp-3) var(--d-sp-2); border-radius: var(--d-r-2); background: var(--d-surface-1); color: var(--d-text); border: 1px solid var(--d-line-strong); box-shadow: var(--d-shadow-1); font-size: var(--d-fs-1); }
+  [data-panel="video"] .reveal-text { flex: 1 1 auto; min-block-size: 0; overflow: auto; }
   [data-panel="video"] .reveal-card + .reveal-card { margin-block-start: var(--d-sp-2); }
   [data-panel="video"] .reveal-anim:empty { display: none; }
   [data-panel="video"] .reveal-title { margin: 0 0 var(--d-sp-1); font-size: var(--d-fs-2); }
@@ -50,6 +52,6 @@
   [data-panel="video"] .reveal-items { margin: 0 0 var(--d-sp-2); padding-inline-start: 1.1rem; }
   [data-panel="video"] .reveal-items li + li { margin-block-start: var(--d-sp-1); }
   [data-panel="video"] .reveal-how { margin: 0 0 var(--d-sp-2); color: var(--d-text-2); font-size: var(--d-fs-0); }
-  /* the buttons stick to the card's bottom edge, so a small picture that scrolls the text never hides them */
-  [data-panel="video"] .reveal-btns { position: sticky; inset-block-end: 0; display: flex; flex-wrap: wrap; gap: var(--d-sp-1); justify-content: flex-end; padding-block: var(--d-sp-1) 0; background: var(--d-surface-1); }  [data-panel="video"] .reveal-btns > .d-btn { min-block-size: 44px; }
+  [data-panel="video"] .reveal-btns { flex: none; display: flex; flex-wrap: wrap; gap: var(--d-sp-1); justify-content: flex-end; padding-block-start: var(--d-sp-1); }
+  [data-panel="video"] .reveal-btns > .d-btn { min-block-size: 44px; }
 }

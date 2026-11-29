@@ -47,17 +47,19 @@ export function mountReveal(ctx, frame, place, nav) {
     const p = cardParts(ov);
     const c = ctx.el('div', 'reveal-card');
     c.dataset.overlay = ov.id;
-    c.append(ctx.el('div', 'reveal-anim'));
-    c.append(ctx.el('h3', 'reveal-title', p.title));
-    if (p.lead) c.append(ctx.el('p', 'reveal-lead', p.lead));
+    const t = ctx.el('div', 'reveal-text'); // scrolls on a small picture; the buttons are appended to c, below it
+    c.append(t);
+    t.append(ctx.el('div', 'reveal-anim'));
+    t.append(ctx.el('h3', 'reveal-title', p.title));
+    if (p.lead) t.append(ctx.el('p', 'reveal-lead', p.lead));
     const ul = ctx.el('ul', 'reveal-items');
     for (const it of p.items) {
       const li = ctx.el('li', '');
       li.append(ctx.el('strong', '', it.title + '. '), ctx.el('span', '', it.text));
       ul.append(li);
     }
-    c.append(ul);
-    if (p.how) c.append(ctx.el('p', 'reveal-how', p.how));
+    t.append(ul);
+    if (p.how) t.append(ctx.el('p', 'reveal-how', p.how));
     return c;
   }
   function button(label, fn) {
