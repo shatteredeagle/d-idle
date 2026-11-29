@@ -201,10 +201,11 @@ func (k *Keeper) repairCarry(ctx context.Context) {
 	}
 	units := k.carriedUnits(have)
 	k.refreshCarried(units)
+	mine, _ := k.split(have)
 	for _, c := range open {
 		// A twin with equal bytes elsewhere on the hero must not pass for the charm: the count of such items before the
-		// move (Seen) decides, the unit only says which one to mark.
-		u, n := units[c.ID], countNorm(have, c.Hex)
+		// move (Seen) decides, the unit only says which one to mark. The bot's own items are not counted (P1, twins.go).
+		u, n := units[c.ID], countNorm(mine, c.Hex)
 		switch {
 		case c.State == carryIntent && u != 0 && (c.Hex == "" || n > c.Seen):
 			k.Hand.Protect(uint32(u))
@@ -315,7 +316,8 @@ func (k *Keeper) Carry(ctx context.Context, id string) Result {
 		res.Code, res.Why = carryErr(err)
 		return res
 	}
-	c.Seen = countNorm(have, c.Hex)
+	mine, _ := k.split(have)
+	c.Seen = countNorm(mine, c.Hex)
 	if err := k.carryPut(id, &c); err != nil {
 		res.Code, res.Why = "journal", "the carry could not be written down first ("+err.Error()+"): nothing was moved"
 		return res
@@ -406,7 +408,8 @@ func (k *Keeper) Stow(ctx context.Context, id string) Result {
 			vr = h
 		}
 	}
-	c.Seen = countNorm(have, vr.Norm)
+	mine, _ := k.split(have)
+	c.Seen = countNorm(mine, vr.Norm)
 	c.Unit, c.Hex, c.State, c.Tag = unit, vr.Norm, stowIntent, fmt.Sprintf("stow-%s-%d", orderTag(id), k.now().UnixMilli())
 	if err := k.carryPut(id, c); err != nil {
 		res.Code, res.Why = "journal", "the stow could not be written down first ("+err.Error()+"): nothing was moved"

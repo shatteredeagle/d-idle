@@ -108,7 +108,10 @@ type Keeper struct {
 	loaded string
 
 	// One-tap Equip (equip.go); a nil Hand leaves it off.
-	Hand      Hand
+	Hand Hand
+	// BotOwned is the hero side of invariant P1 (twins.go): true for a carried unit that is a backpack item with no player
+	// mark (keep or sell), the bot's own copy. The byte-counting recoveries leave such items out. nil: every item counts.
+	BotOwned  func(unit int) bool
 	EquipPath string                     // the orders file (empty: memory only)
 	EquipOn   func() bool                // loot.vaultEquip; nil counts as on
 	Chain     func(code string) []string // base type chain of an item code, for the record of a displaced item
@@ -464,7 +467,7 @@ func (k *Keeper) runKeep(ctx context.Context) []string {
 	stop := false
 
 	// 1. what a restart or a failed save left in flight: look at the hero first
-	var pack []d2dctl.VaultRecord
+	var pack, bot []d2dctl.VaultRecord
 	havePack := false
 	look := func() ([]d2dctl.VaultRecord, error) {
 		if !havePack {
@@ -472,7 +475,8 @@ func (k *Keeper) runKeep(ctx context.Context) []string {
 			if err != nil {
 				return nil, err
 			}
-			pack, havePack = p, true
+			pack, bot = k.split(p)
+			havePack = true
 		}
 		return pack, nil
 	}
@@ -484,6 +488,9 @@ func (k *Keeper) runKeep(ctx context.Context) []string {
 		if err != nil {
 			k.setWaiting(ReasonBusy)
 			return append(lines, "keep: cannot read the hero, in-flight items stay as they are: "+err.Error())
+		}
+		if line := twinLine("keep", r.ID, bot, createHex(r)); line != "" {
+			lines = append(lines, line)
 		}
 		if r.RevQ && k.Tools != nil {
 			if c, line := k.resumeKeepReveal(ctx, st, r, have); c != nil {
@@ -497,6 +504,7 @@ func (k *Keeper) runKeep(ctx context.Context) []string {
 			havePack = false
 		} else if k.presentIn(st, r, have) {
 			confirm = append(confirm, created{r, placeOf(r)})
+			pack = consume(pack, createHex(r)) // a second in-flight record of the same content needs a unit of its own
 		} else if k.twinDoubt(st, r, have) {
 			if err := st.FailKeep(r.ID, stored(ReasonTwin)); err != nil {
 				lines = append(lines, "keep: "+r.ID+" fail: "+err.Error())
@@ -708,12 +716,19 @@ func (k *Keeper) createOne(ctx context.Context, st *vault.Store, r vault.Rec) (*
 		case errors.Is(err, d2dctl.ErrVaultVersion):
 			return fail(ReasonVersion)
 		case errors.Is(err, d2dctl.ErrVaultDup):
-			have, lerr := k.API.ItemFull(ctx, -1)
-			if lerr == nil && k.presentIn(st, r, have) {
-				return &created{r, placeOf(r)}, "", false
-			}
+			all, lerr := k.API.ItemFull(ctx, -1)
 			if lerr != nil {
 				return nil, "keep: " + r.ID + " dup, hero unreadable: " + lerr.Error(), true
+			}
+			have, bot := k.split(all)
+			if k.presentIn(st, r, have) {
+				return &created{r, placeOf(r)}, "", false
+			}
+			// The game made an item under this key and no player item explains it: the unmarked copy is this Keep's (its
+			// mark was lost in a stop) or the bot's twin. Units are interchangeable, so the rule of doubt claims one.
+			if u := newestNorm(bot, createHex(r)); u != 0 {
+				k.markPack(u)
+				return &created{r, placeOf(r)}, "twinsafe: keep " + r.ID + " claimed an unmarked copy created under its key", false
 			}
 			return fail(ReasonDup)
 		}
@@ -739,6 +754,9 @@ func (k *Keeper) createOne(ctx context.Context, st *vault.Store, r vault.Rec) (*
 		k.trip("read-back mismatch")
 		_, line, _ := fail(why)
 		return nil, line, true
+	}
+	if o.Pack {
+		k.markPack(res.ID) // P1: the player's item in the backpack carries the keep mark
 	}
 	place := fmt.Sprintf("%s %d,%d", map[bool]string{true: "backpack", false: "stash"}[o.Pack], res.Col, res.Row)
 	if r.RevQ && !r.Identified && k.Tools != nil {

@@ -144,11 +144,15 @@ func (k *Keeper) runSell(ctx context.Context) []string {
 			break
 		}
 		if r.Stage != "" {
-			have, err := k.API.ItemFull(ctx, -1)
+			all, err := k.API.ItemFull(ctx, -1)
 			if err != nil {
 				return append(lines, "sell: cannot read the hero, in-flight sales stay as they are: "+err.Error())
 			}
-			if line, halt := k.resumeSell(ctx, st, r, have); line != "" {
+			have, bot := k.split(all)
+			if line := twinLine("sell", r.ID, bot, r.Raw); line != "" {
+				lines = append(lines, line)
+			}
+			if line, halt := k.resumeSell(ctx, st, r, have, bot); line != "" {
 				lines = append(lines, line)
 				if halt {
 					break
@@ -242,6 +246,7 @@ func (k *Keeper) sellOne(ctx context.Context, st *vault.Store, r vault.Rec) (str
 		_ = st.FailSell(r.ID, sellStored(why))
 		return "sell: " + r.Name + " not sold: " + why, true
 	}
+	k.markPack(res.ID) // P1 until the sale: the copy is the player's, never a twin (the sale puts its own mark on it)
 	if err := st.SetStage(r.ID, vault.StageSellMade, gold); err != nil {
 		return "sell: " + r.ID + " stage: " + err.Error(), true
 	}
@@ -304,9 +309,15 @@ func (k *Keeper) gone(ctx context.Context, unit int) (bool, error) {
 	return len(recs) == 0, nil
 }
 
-// resumeSell settles a sale a restart interrupted by looking at the hero.
-func (k *Keeper) resumeSell(ctx context.Context, st *vault.Store, r vault.Rec, have []d2dctl.VaultRecord) (string, bool) {
-	if u := k.presentUnit(st, r.Raw, have); u != 0 {
+// resumeSell settles a sale a restart interrupted by looking at the hero: have is the player's items, bot the bot's own.
+// A sale whose copy was made may have lost the copy's mark in the stop: then an unmarked copy is sold (the copy, or a twin
+// of the same bytes the bot would sell anyway); the player's items are never taken for it.
+func (k *Keeper) resumeSell(ctx context.Context, st *vault.Store, r vault.Rec, have, bot []d2dctl.VaultRecord) (string, bool) {
+	u := k.presentUnit(st, r.Raw, have)
+	if u == 0 && r.Stage == vault.StageSellMade {
+		u = newestNorm(bot, r.Raw)
+	}
+	if u != 0 {
 		gold, err := k.Vendor.Gold(ctx)
 		if err != nil {
 			return "sell: purse unreadable, in-flight sale stays as it is", true
