@@ -90,7 +90,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -227,7 +226,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -337,7 +335,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -496,7 +493,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -665,7 +661,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -835,7 +830,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -1002,7 +996,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -1191,7 +1184,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -1378,7 +1370,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -1567,7 +1558,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -1733,7 +1723,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -1863,7 +1852,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -2028,7 +2016,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -2193,7 +2180,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -2362,7 +2348,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -2527,7 +2512,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -2700,7 +2684,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -2868,7 +2851,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -3040,7 +3022,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -3216,7 +3197,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -3400,7 +3380,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -3587,7 +3566,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -3779,7 +3757,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -3975,7 +3952,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -4175,7 +4151,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -4378,7 +4353,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -4538,7 +4512,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1,
      "boss.andarielHold": 0
     },
@@ -4688,7 +4661,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -4867,7 +4839,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -5020,7 +4991,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1,
      "boss.andarielHold": 0
     },
@@ -5174,7 +5144,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1,
      "boss.andarielHold": 0
     },
@@ -5328,7 +5297,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1,
      "boss.andarielHold": 0
     },
@@ -5482,7 +5450,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1,
      "boss.andarielHold": 0,
      "bot.zoneDial": 2
@@ -5637,7 +5604,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1,
      "boss.andarielHold": 0,
      "bot.zoneDial": 2
@@ -5799,7 +5765,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",
@@ -5966,7 +5931,6 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "town.bankFirst": 0,
-     "quests.boardSM": 1,
      "town.plan": 1
     },
     "driver": "board-taps",

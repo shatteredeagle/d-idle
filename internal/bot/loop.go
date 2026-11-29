@@ -769,7 +769,7 @@ func (r *Runner) escalate(ctx context.Context, c control, what string, err error
 					l.stuckStage = 4 // the next rung is the visible pause
 					break
 				}
-				if r.e.Tune.Quests.RefusalPark != 0 && r.inv.refusalOnlyStall(refusalStallMin) {
+				if r.inv.refusalOnlyStall(refusalStallMin) {
 					// the game is fine, a guard keeps refusing: a restart changes nothing and costs the session (card refusalpark)
 					r.e.Log.Warn("failsafe: rung 4 skipped, the stall is refusals only", "what", what, "restarts", l.restarts)
 					l.restarts--

@@ -130,9 +130,11 @@ type World struct {
 	Gated    bool
 	GatedWhy string
 	// GatedFix is "potions" when the only thing that gates the character is a missing potion kit that a town visit with its
-	// gold fixes (knob quests.boardSM): the guard then sends it to town instead of refusing the step.
+	// gold fixes (with World.BoardSM): the guard then sends it to town instead of refusing the step.
 	GatedFix string
-	// BoardSM mirrors the knob quests.boardSM: guards then return coded faults (Fault.Code) and holds (Fault.Hold).
+	// BoardSM: the quest board drives quests (quests.board 1; its run state machine is always on since quests.boardSM
+	// graduated 2026-11-29): guards then return coded faults (Fault.Code) and holds (Fault.Hold). Off (the floor planner of
+	// measured runs and gates): the old uncoded faults.
 	BoardSM  bool
 	SafeArea Area
 	// Banned: areas the death-spiral breaker keeps the character out of for now (travel, clear and kill steps wait).
