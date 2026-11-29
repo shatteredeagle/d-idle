@@ -103,6 +103,7 @@
 | skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
+| upstreamprs | proposed | - | `docs/upstream/` | `fork-branch:prep/*` |
 | vaultrecipes | proposed | - | `internal/cuberecipes/`<br>`internal/watch/web/vault-recipes.js`<br>`internal/watch/vaultrecipesapi.go`<br>`internal/watch/vaultrecipesapi_test.go`<br>`internal/watch/vaultrecipesui_test.go`<br>`internal/watch/testdata/vault_recipes.mjs`<br>`data/vault/`<br>`data/unlocks/ladder.json`<br>`internal/vaultcube/cube.go`<br>`internal/watch/funwire.go`<br>`internal/vaultcube/ondone_test.go`<br>`tools/uishots/fixtures_vaultrecipes.go`<br>`tools/uishots/fixtures_vaultrecipes_test.go`<br>`tools/uishots/serve.go`<br>`docs/vault.md`<br>`cmd/d2bot/cubewire.go`<br>`cmd/d2bot/recipewire.go`<br>`cmd/d2bot/recipewire_test.go`<br>`cmd/d2bot/tabwire.go` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -222,6 +223,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- e8160d3d4 11-29 16:09 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
+- 5a98c37cb 11-29 16:06 `Merge branch 'main' into upstreamprs` (-)
 - c190ea016 11-29 16:05 `Merge agent/paladinlate: Merge branch 'main' into paladinlate` (paladinlate)
 - d1eae13d8 11-29 16:03 `Merge branch 'main' into paladinlate` (-)
 - f1a5a34a2 11-29 15:57 `Merge agent/vaultrecipes: vaultrecipes: build the lock icon without an HTML sink (uilint)` (vaultrecipes)
@@ -230,6 +233,4 @@
 - 5dc357361 11-29 14:49 `Merge agent/diffreadygrad: Merge branch 'main' into diffreadygrad` (diffreadygrad)
 - 85e566e6e 11-29 14:47 `Merge branch 'main' into diffreadygrad` (-)
 - 6544802d0 11-29 14:47 `Merge agent/skp-paladin: Merge branch 'main' into skp-paladin` (skp-paladin)
-- 16d9f775f 11-29 14:45 `Merge branch 'main' into skp-paladin` (-)
-- e38a9ef2a 11-29 14:38 `Merge agent/breakerdrop: Merge branch 'main' into breakerdrop` (breakerdrop)
 <!-- statusgen:end -->

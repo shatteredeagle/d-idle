@@ -906,7 +906,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [hitrec-modes.md](upstream/drafts/hitrec-modes.md): Draft (local, NOT posted): "A player's block holds game.exe's length" (status: r2, **all required changes of the verifier done** (card prfix2, 2026-11-14; verifier report...)
 - [hitrec-norestart.md](upstream/drafts/hitrec-norestart.md): Draft (local, NOT posted): "A hit never restarts a get-hit" (r3) (status: r3 2026-11-15 (card prfix3). Superseded by the PR body bodies/hitrec-norestart-body.md; this page is the...)
 - [itemgen-base-upgrade.md](upstream/drafts/itemgen-base-upgrade.md): Draft (local, NOT posted): "A cube base upgrade remakes the item on its new base" (itemgen PR 3 of 6) (status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base, nothing posted. Fork...)
-- [itemgen-class-affix.md](upstream/drafts/itemgen-class-affix.md): Draft (local, NOT posted): "An item's class affix uses FUN_005c1940's filters" (itemgen PR 6 of 6) (status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base, nothing posted. Fork...)
+- [itemgen-class-affix.md](upstream/drafts/itemgen-class-affix.md): Draft (local, NOT posted): "An item's class affix uses FUN_005c1940's filters" (itemgen PR 6 of 6) (status: DROPPED 2026-11-29 (card upstreamprs): the before-count is 0 and 1.14d's tables make the filters no-ops;...)
 - [itemgen-crafted.md](upstream/drafts/itemgen-crafted.md): Draft (local, NOT posted): "Crafted items roll as game.exe's crafted routine" (itemgen PR 4 of 6) (status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base, nothing posted. Fork...)
 - [itemgen-cube-flags.md](upstream/drafts/itemgen-cube-flags.md): Draft (local, NOT posted): "The cube's new items carry game.exe's creation flags" (itemgen PR 1 of 6) (status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base yet, nothing pushed...)
 - [itemgen-cube-mods.md](upstream/drafts/itemgen-cube-mods.md): Draft (local, NOT posted): "A cube output's mods land on the item" (itemgen PR 2 of 6) (status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base, nothing posted. Fork...)
@@ -927,6 +927,23 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [pipeline-2026-11-14.md](upstream/pipeline-2026-11-14.md): Upstream PR pipeline: from finding to merged PR (2026-11-14) (status: current, 2026-11-14 (card TASK-422, agent prpipeline, Sonnet). User instruction 2026-11-14: run every...)
 - [pr-queue.md](upstream/pr-queue.md): Upstream PR queue (d2d fidelity fixes against game.exe 1.14d) (status: current, 2026-11-11 (card TASK-332, agent prprep). Audit of every local candidate against upstream main...)
 - [prfix7-p04-r3-2026-11-15.md](upstream/prfix7-p04-r3-2026-11-15.md): P04 r3: the first verifier's required changes applied (2026-11-15, card prfix7, TASK-509) (status: current. Private fork branch `fid/hitrec-interrupt-r3` (private remote only, never force-pushed): oracle...)
+
+`upstream/prs/`
+
+- [BUNDLE-itemgen.md](upstream/prs/BUNDLE-itemgen.md): The item series I1..I5 as one batch PR (user direction 2026-11-29: ONE PR, oracle commit first; PR body,... (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Nothing posted to GitHub. Branch `prep/I5` in the...)
+- [COVERAGE.md](upstream/prs/COVERAGE.md): Does upstream already cover it? Step 0 for the approved PRs (2026-11-29) (status: current (card upstreamprs, TASK-1316, 2026-11-29). Asked by the user before any PR branch: check each...)
+- [F1.md](upstream/prs/F1.md): F1: a virtual game clock, `--lockstep` and `--time-scale` (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/F1` in the private fork, on upstream main...)
+- [F14.md](upstream/prs/F14.md): F14: a save that can't be written whole keeps the old one (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/F14` in the private fork, on upstream main...)
+- [I1.md](upstream/prs/I1.md): I1: cube creation flags (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I1` in the private fork, on upstream main...)
+- [I2.md](upstream/prs/I2.md): I2: cube output mods on the item (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I2` (on `prep/I1`) in the private fork,...)
+- [I3.md](upstream/prs/I3.md): I3: cube base upgrade remakes the base (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I3` (on `prep/I2`) in the private fork,...)
+- [I4.md](upstream/prs/I4.md): I4: the crafted roll (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I4` (on `prep/I3`) in the private fork,...)
+- [I5.md](upstream/prs/I5.md): I5: the Cube's forced `pre=` / `suf=` rows (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I5` (on `prep/I4`) in the private fork,...)
+- [I6.md](upstream/prs/I6.md): I6: class affix filter: DROPPED (no PR) (status: dropped 2026-11-29 (card upstreamprs, TASK-1316). No branch, nothing pushed or posted. Tags: V verified...)
+- [TEMPLATE.md](upstream/prs/TEMPLATE.md): PR text template for our upstream PRs (user direction 2026-11-29) (status: current (card upstreamprs). Every PR text in this folder starts with the top section below, then keeps its...)
+
+`upstream/`
+
 - [verification-2026-11-11.md](upstream/verification-2026-11-11.md): Independent verification of upstream PR candidates 1 and 2 (2026-11-11) (status: current, 2026-11-11 (TASK-340, agent prverify). Both candidates NEEDS-WORK; nothing is cleared for posting...)
 - [verification-swing-start-2026-11-14.md](upstream/verification-swing-start-2026-11-14.md): Independent verification of the swing-start PR r1 (2026-11-14) (status: current, 2026-11-14 (TASK-415, agent prverify5). Verdict **NEEDS-WORK** on r1: one code edit (the held...)
 - [verification-swing-start-r2-2026-11-14.md](upstream/verification-swing-start-r2-2026-11-14.md): Independent verification of the swing-start PR r2 (2026-11-14) (status: current, 2026-11-14 (TASK-418, agent prverify6). Verdict **NEEDS-WORK, text only**: the code, the test and...)
