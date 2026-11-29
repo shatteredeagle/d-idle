@@ -1757,6 +1757,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - cubeui: the cube panel in the vault page (pick vault items and stacks, Combine, the fork''s deterministic result or The cube cannot do this one yet, typed refusals), revealed by ladder row uicube when the hero holds the Horadric Cube (TASK-1225, merged 2026-11-29, acceptance 4 of 4): Built, proven synthetically (ADR 0031), NOT verified live. New module internal/watch/web/vault-cube.js (served at /watch/vault-cube.js with the Vault page) hangs on the tab bar through d2:vault-tabs: a Cube button opens a panel under the bar with the cube's ... <!--sg:agent/cubeui-->
 - agent/paladinproof: Merge branch 'main' into paladinproof (merged 2026-11-29) <!--sg:agent/paladinproof-->
 - agent/paladinpromote: Merge branch 'main' into paladinpromote (merged 2026-11-29) <!--sg:agent/paladinpromote-->
+- agent/loadoutcore: Merge branch 'main' into loadoutcore (merged 2026-11-29) <!--sg:agent/loadoutcore-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
