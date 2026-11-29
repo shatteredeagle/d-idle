@@ -1,3 +1,5 @@
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
@@ -69,7 +71,8 @@ class T(unittest.TestCase):
             def run(cmd, **kw):
                 calls.append(cmd)
                 return SimpleNamespace(returncode=0, stdout=f"File: {f}\n", stderr="")
-            rc = new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "-l", "T0", "--ac", "s"], run=run)
+            rc = new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "-l", "T0", "--ac", "s"], run=run,
+                               git_branch=lambda: "agent/c", tasks_dir=d)
             self.assertEqual(rc, 0)
             self.assertIn("--ac", calls[0])
             self.assertIn("medium", calls[0])
@@ -77,6 +80,34 @@ class T(unittest.TestCase):
             self.assertEqual([calls[0][i + 1] for i, x in enumerate(calls[0]) if x == "-l"], ["bot", "bug", "T0"])
             self.assertTrue(calls[0][calls[0].index("-d") + 1].startswith("Size: M\n\n"))
             self.assertIn('owns:\n  - "a"', f.read_text())
+            self.assertIn('card: "c"\nbranch: agent/c\n', f.read_text())
+
+    def test_pick_branch(self):
+        self.assertEqual(new_task.pick_branch("agent/x", "agent/y"), ("agent/x", ""))
+        self.assertEqual(new_task.pick_branch(None, "agent/y"), ("agent/y", ""))
+        b, note = new_task.pick_branch(None, "worktree-agent-a80")
+        self.assertEqual(b, "")
+        self.assertIn("--branch", note)
+        self.assertEqual(new_task.pick_branch(None, "main")[0], "")
+
+    def test_bad_branch_refused(self):
+        with self.assertRaises(SystemExit):
+            new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--branch", "worktree-x"],
+                          run=lambda *a, **k: self.fail("CLI must not run"))
+
+    def test_shared_branch_reported(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "task-1 - a.md").write_text("---\nid: TASK-1\ntitle: a\nbranch: agent/c\n---\n")
+            self.assertEqual(new_task.siblings(d, "agent/c"), ["TASK-1"])
+            self.assertEqual(new_task.siblings(d, "agent/z"), [])
+            f = Path(d) / "task-9 - x.md"
+            f.write_text(FM)
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                new_task.main(["t", "--card", "c2", "--owns", "a", "--component", "bot", "--kind", "bug", "--branch", "agent/c"],
+                              run=lambda *a, **k: SimpleNamespace(returncode=0, stdout=f"File: {f}\n", stderr=""), tasks_dir=d)
+            self.assertIn("TASK-1", err.getvalue())
+            self.assertIn("branch: agent/c\n", f.read_text())
 
     def test_owns_required(self):
         with self.assertRaises(SystemExit):

@@ -81,6 +81,28 @@ class T(unittest.TestCase):
         f, _ = self.branch("a", ["internal/a/**"], ["internal/a/x.go", "docs/contracts/c.md"], extra="contracts:\n  - docs/contracts/c.md\n")
         self.assertEqual(f, [])
 
+    def group(self, files, third=None):
+        """Branch agent/g with two cards (branch: agent/g) owning internal/a and internal/b; `third` adds a card of another branch."""
+        self.g("checkout", "-q", "-b", "agent/g", "main")
+        self.put("backlog/tasks/task-1 - g1.md", card(1, "g1", ["internal/a/**"], "branch: agent/g\n"))
+        self.put("backlog/tasks/task-2 - g2.md", card(2, "g2", ["internal/b/"], "branch: \"agent/g\"\n"))
+        if third:
+            self.put("backlog/tasks/task-3 - g.md", card(3, "g", ["internal/c/"], "branch: agent/other\n"))
+        for f in files:
+            self.put(f)
+        self.g("add", "-A")
+        self.g("commit", "-qm", "work")
+        return ownscheck.check(self.d, "main", "HEAD", "agent/g")
+
+    def test_branch_group_union_of_owns(self):
+        self.assertEqual(self.group(["internal/a/x.go", "internal/b/y.go"]), ([], []))
+
+    def test_branch_group_outside_every_card_fails(self):
+        f, _ = self.group(["internal/a/x.go", "internal/c/z.go"], third=True)
+        # the other branch's card file is not part of the group either
+        self.assertEqual(sorted(x.split(":")[0] for x in f), ["backlog/tasks/task-3 - g.md", "internal/c/z.go"])
+        self.assertIn("g1+g2", f[0])
+
     def test_main_is_skipped(self):
         self.assertEqual(ownscheck.main(["--root", self.d, "--base", "main", "--branch", "main"]), 0)
 
