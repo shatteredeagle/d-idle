@@ -9,6 +9,7 @@ labels:
   - bot
   - feature
   - fidelity
+milestone: m-25
 dependencies:
   - TASK-214
 priority: medium

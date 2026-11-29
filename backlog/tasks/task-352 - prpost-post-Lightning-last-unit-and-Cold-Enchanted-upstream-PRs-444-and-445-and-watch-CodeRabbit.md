@@ -12,6 +12,7 @@ labels:
   - d2d
   - upstream-pr
   - d2d-skills
+milestone: m-18
 dependencies:
   - TASK-332
 priority: high

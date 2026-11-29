@@ -11,6 +11,7 @@ labels:
   - bot-fix
   - fidelity
   - parked
+milestone: m-25
 dependencies:
   - TASK-214
 priority: medium

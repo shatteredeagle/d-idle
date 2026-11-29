@@ -11,6 +11,7 @@ updated_date: '2026-11-29T08:39:00Z'
 labels:
   - docs
   - chore
+milestone: m-5
 dependencies: []
 priority: medium
 ordinal: 572000

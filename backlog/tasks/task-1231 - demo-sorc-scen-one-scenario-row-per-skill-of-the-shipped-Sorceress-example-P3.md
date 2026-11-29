@@ -11,11 +11,12 @@ updated_date: '2026-11-29T11:55:00Z'
 labels:
   - bot
   - drill
+milestone: m-6
 dependencies: []
 priority: medium
 ordinal: 580000
 card: "demo-sorc-scen"
-branch: "agent/sorcproof"
+branch: "agent/sorcproof2"
 lane: next
 ship: on
 evidence: per-skill table in docs/probes/sorceress-proof-2026-11-29.md

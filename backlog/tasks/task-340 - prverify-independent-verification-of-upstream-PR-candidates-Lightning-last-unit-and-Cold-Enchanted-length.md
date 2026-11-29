@@ -11,6 +11,7 @@ updated_date: '2026-11-12T01:06:00Z'
 labels:
   - d2d
   - readonly
+milestone: m-18
 dependencies: []
 priority: high
 ordinal: 225000

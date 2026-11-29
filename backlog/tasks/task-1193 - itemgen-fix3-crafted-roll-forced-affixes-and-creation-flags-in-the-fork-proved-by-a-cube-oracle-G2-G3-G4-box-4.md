@@ -13,6 +13,7 @@ labels:
   - feature
   - d2d-items
   - fidelity
+milestone: m-7
 dependencies:
   - TASK-1185
   - TASK-1184

@@ -1,13 +1,14 @@
 ---
 id: TASK-738
 title: 'pgtaps: scripted taps and API calls on the virtual clock inside the bot'
-status: In Progress
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-21T04:46:00Z'
 labels:
   - bot
   - feature
+milestone: m-14
 dependencies: []
 priority: medium
 ordinal: 344000
@@ -40,3 +41,5 @@ Design section 2.8 step 3, 7 card 4. Medium risk: touches the bot answer path. D
 - [ ] #3 two-run pair of one board scenario has equal D1 and equal Start tick
 - [x] #4 STEP 1: board tapper polls on virtual time (grid), taps_at recorded, wall fallback, tests
 <!-- AC:END -->
+
+remaining: two-run pair of one board scenario has equal D1 and equal Start tick. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 8 days (limit 3), not in the merge queue; set In Progress when work restarts.)

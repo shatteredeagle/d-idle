@@ -8,6 +8,7 @@ created_date: '2026-11-26T03:59:00Z'
 labels:
   - bot
   - drill
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 477000

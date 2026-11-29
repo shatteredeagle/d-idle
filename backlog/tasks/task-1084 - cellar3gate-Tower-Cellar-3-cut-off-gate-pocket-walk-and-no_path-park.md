@@ -1,13 +1,14 @@
 ---
 id: TASK-1084
 title: 'cellar3gate: Tower Cellar 3 cut-off gate, pocket walk and no_path park'
-status: In Progress
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-28T00:25:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 519000
@@ -37,3 +38,5 @@ Why: Doofer parked the Countess chunk twice on a cut-off gate in Tower Cellar 3.
 - [x] #2 A chunk that fails on a no-path with a cause parks as no_path with the exit and cause
 - [ ] #3 Real Tower Cellar 3 grid captured live (checklist in docs/probes/cellar3-gate-capture.md)
 <!-- AC:END -->
+
+remaining: Real Tower Cellar 3 grid captured live (checklist in docs/probes/cellar3-gate-capture.md). (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 20786 days (limit 3), not in the merge queue; set In Progress when work restarts.)

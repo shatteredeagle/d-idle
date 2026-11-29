@@ -11,6 +11,7 @@ updated_date: '2026-11-16T18:50:00Z'
 labels:
   - d2d
   - research
+milestone: m-18
 dependencies: []
 priority: high
 ordinal: 290000

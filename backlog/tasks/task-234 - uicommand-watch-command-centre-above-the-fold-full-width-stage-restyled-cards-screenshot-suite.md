@@ -12,6 +12,7 @@ labels:
   - watch
   - feature
   - T0
+milestone: m-19
 dependencies:
   - TASK-231
 priority: high

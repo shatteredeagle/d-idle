@@ -9,6 +9,7 @@ updated_date: '2026-11-16T19:00:00Z'
 labels:
   - bot
   - d2d-measure
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 292000

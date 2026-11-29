@@ -1,7 +1,7 @@
 ---
 id: TASK-724
 title: 'dlv-mark: mark driver: curses and taunts as data'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-11-21T04:42:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-27T18:49:00Z'
 labels:
   - bot
   - feature
+milestone: m-17
 dependencies: []
 priority: medium
 ordinal: 347000
@@ -37,3 +38,5 @@ Design: docs/design/fable-review-2026-11-21/combat-engine-d-cards.md (user-appro
 - [x] #4 Knob combat.delivery.<driver> 0/1/2 where a driver ships; rollback is the knob
 - [ ] #5 go test -race -count=20 on touched packages; tools/ci/check.sh, contracts/backlog checks and leakcheck clean
 <!-- AC:END -->
+
+remaining: Scenario combat.curse-covers-pack; go test -race -count=20 on touched packages; tools/ci/check.sh, contracts/backlog checks and leakche. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 8 days (limit 3), not in the merge queue; set In Progress when work restarts.)

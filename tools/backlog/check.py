@@ -8,6 +8,8 @@ Rules, for every card in backlog/tasks (archived cards live elsewhere):
   - a `priority` (high medium low)
   - Proposed and In Progress cards: an assignee from the runner set, and `Size: S|M|L` as the first line of the description (Deferred and Done are exempt)
   - `milestone`, when set, names a file in backlog/milestones; every dependency is an existing task id
+  - a card numbered MILESTONE_FROM or later needs a `milestone:` (or `no_milestone:` with a reason); older cards only WARN
+    (docs/backlog-howto.md, "Milestones: one per initiative")
   - each task has an `owns` frontmatter key
   - optional planning keys (all cards, keys may be absent): `lane` one of now next later blocked waiting-owner parked; `due` a real YYYY-MM-DD date;
     `epic` a non-empty card id; a parked or waiting-owner card (not Done) carries a `lane_note` reason line
@@ -21,6 +23,7 @@ Rules, for every card in backlog/tasks (archived cards live elsewhere):
     line); the Backlog CLI answers "Task N not found" for such a card, so it can never be closed
 Exit 0 when clean, 1 when there are findings. Standard library only.
 """
+import json
 import re
 import sys
 from datetime import date
@@ -34,12 +37,13 @@ D2D_AREAS = {"d2d-" + x for x in ("combat skills monsters items loot town vendor
 TRACKS = {"fidelity", "gate", "tester", "onboarding", "metacurrency", "ladder"}
 TIERS = {f"T{i}" for i in range(6)}
 GATES = {f"G-{c}" for c in "ABCDEFG"}
-MODIFIERS = {"soak", "parked"}
+MODIFIERS = {"soak", "parked", "dark", "by-design"}  # dark: mirrors an open dark-launch ledger row (darkcards.py)
 KNOWN = COMPONENTS | KINDS | D2D_AREAS | TRACKS | TIERS | GATES | MODIFIERS
 PRIORITIES = {"high", "medium", "low"}
 LANES = {"now", "next", "later", "blocked", "waiting-owner", "parked"}  # planning lanes, docs/backlog-howto.md "Planning lanes"
 ASSIGNEES = {"pro-runner", "credit-runner", "live-agent", "user"}
 SHIP = {"on", "dark"}  # docs/process/fast-lane.md
+MILESTONE_FROM = 1252  # first card number after the milestone backfill of 2026-11-29 (TASK-1251)
 EMPTY_EVIDENCE = {"", "u", "none", "tbd", "todo", "-", "n/a"}
 
 
@@ -105,6 +109,7 @@ def yaml_findings(fm_text):
     Backlog CLI and our tools write: `key: scalar`, `key:` plus `- item` lines, block scalars (`>-`, `|`) and
     indented continuation lines. Standard library only, so it is stricter than YAML where that is cheap."""
     out, key, mode, open_q = [], None, None, None
+    seen = {}
     for n, line in enumerate(fm_text.splitlines(), 2):  # line 1 of the file is the opening ---
         if open_q:  # inside a quoted scalar that spans lines
             body = line.strip()
@@ -123,6 +128,9 @@ def yaml_findings(fm_text):
         km = re.match(r"^([A-Za-z_][\w-]*):(?:[ \t]+(.*))?$", line)
         if km:
             key, val = km.group(1), (km.group(2) or "").strip()
+            if key in seen:  # `backlog board` and any YAML parser refuse a repeated key
+                out.append((n, key, "duplicate key (first on line %d)" % seen[key]))
+            seen.setdefault(key, n)
             if re.fullmatch(r"[>|][-+]?\d?", val):
                 mode = "block"
                 continue
@@ -223,6 +231,11 @@ def branch_findings(fname, card, fm):
     return out
 
 
+def task_number(tid):
+    m = re.search(r"(\d+)", tid or "")
+    return int(m.group(1)) if m else 0
+
+
 def check(tasks_dir, ledger_dir=None):
     findings, seen, ids = [], {}, {}
     rows = ledger_names(ledger_dir if ledger_dir is not None else Path(tasks_dir).resolve().parents[1] / "data" / "darklaunch")
@@ -279,6 +292,8 @@ def check(tasks_dir, ledger_dir=None):
         ms = fm.get("milestone")
         if ms and milestones is not None and ms not in milestones:
             findings.append(f"{f.name}: {card} milestone {ms!r} has no file in backlog/milestones")
+        if not ms and not fm.get("no_milestone", "").strip() and task_number(tid) >= MILESTONE_FROM:
+            findings.append(f"{f.name}: {card} has no milestone: (new_task.py --milestone m-N, or --no-milestone REASON)")
         for d in fm["_lists"].get("dependencies", []):
             if d.upper() not in known_ids:
                 findings.append(f"{f.name}: {card} depends on {d}, which is not a task")
@@ -303,10 +318,33 @@ def warnings(tasks_dir):
     return out
 
 
+def milestone_warnings(tasks_dir, ledger_dir=None):
+    """WARN lines: an older card without a milestone, and an open dark-launch ledger row without its Dark ledger mirror card
+    (tools/backlog/darkcards.py sync creates it)."""
+    out, mirrors = [], set()
+    for f in sorted(Path(tasks_dir).glob("task-*.md")):
+        fm = parse(f)
+        if not fm:
+            continue
+        if fm.get("mirror") == "darklaunch":
+            mirrors.add(fm.get("card", ""))
+        if not fm.get("milestone") and not fm.get("no_milestone", "").strip() and task_number(fm.get("id")) < MILESTONE_FROM:
+            out.append(f"{f.name}: no milestone: (python3 -I tools/backlog/milestone_fill.py --write picks one from the keyword map)")
+    d = Path(ledger_dir) if ledger_dir else Path(tasks_dir).resolve().parents[1] / "data" / "darklaunch"
+    for k in sorted(ledger_names(d)):
+        try:
+            st = json.loads((d / (k + ".json")).read_text()).get("status")
+        except ValueError:
+            continue
+        if st in ("dark", "trial", "enabled", "by_design") and "dark-" + k not in mirrors:
+            out.append(f"ledger row {k} ({st}) has no Dark ledger card: run python3 -I tools/backlog/darkcards.py sync")
+    return out
+
+
 def main(argv):
     d = argv[1] if len(argv) > 1 else str(Path(__file__).resolve().parents[2] / "backlog/tasks")
     findings = check(d)
-    for x in warnings(d):
+    for x in warnings(d) + milestone_warnings(d):
         print("WARN", x)
     for x in findings:
         print("FAIL", x)

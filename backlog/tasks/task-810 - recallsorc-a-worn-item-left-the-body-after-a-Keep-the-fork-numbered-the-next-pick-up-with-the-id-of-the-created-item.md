@@ -11,6 +11,7 @@ updated_date: '2026-11-22T19:55:00Z'
 labels:
   - d2d
   - bug
+milestone: m-25
 dependencies: []
 priority: medium
 ordinal: 371000

@@ -11,6 +11,7 @@ labels:
   - research
   - d2d-items
   - fidelity
+milestone: m-7
 dependencies:
   - TASK-1182
 priority: high

@@ -1,13 +1,14 @@
 ---
 id: TASK-984
 title: 'agencyp1b: Agency P1b: planner drives combat choice (agency.planner 2) and the h'
-status: In Progress
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-26T03:57:00Z'
 labels:
   - bot
   - feature
+milestone: m-22
 dependencies: []
 priority: medium
 ordinal: 472000
@@ -42,3 +43,5 @@ Recommendation of the 2026-11-19 design review (06-roadmap R7; ADR 0020 item 2):
 - [ ] #1 Review of the planner shadow lines (replay) recorded
 - [x] #2 Mode 2 behind its knob with the viability line
 <!-- AC:END -->
+
+remaining: Review of the planner shadow lines (replay) recorded. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 3 days (limit 3), not in the merge queue; set In Progress when work restarts.)

@@ -9,6 +9,7 @@ updated_date: '2026-11-12T00:58:00Z'
 labels:
   - watch
   - feature
+milestone: m-14
 dependencies:
   - TASK-337
 priority: high

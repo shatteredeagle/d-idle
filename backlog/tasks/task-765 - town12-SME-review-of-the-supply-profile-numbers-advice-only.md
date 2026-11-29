@@ -1,13 +1,14 @@
 ---
 id: TASK-765
 title: 'town12: SME review of the supply profile numbers (advice only)'
-status: In Progress
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-21T04:54:00Z'
 labels:
   - docs
   - research
+milestone: m-15
 dependencies:
   - TASK-715
 priority: medium
@@ -33,3 +34,7 @@ Why: TODO. Done when: TODO.
 <!-- AC:BEGIN -->
 - [ ] #1 d2-sme reviews internal/supply/profiles.json numbers (healing, mana, portal, gold_carry per profile) and records advice in the doc; advice only, no numbers changed
 <!-- AC:END -->
+
+Deferred 2026-11-29 by tools/backlog/reap_stale.py: no activity for 8 days (limit 3), nothing merged, not in the merge queue. Set it back to In Progress when work restarts.
+
+Why parked: needs a d2-sme run (advice only), not a worker step; the numbers table is already in docs/design/fable-review-2026-11-21/town-profiles-sme.md.

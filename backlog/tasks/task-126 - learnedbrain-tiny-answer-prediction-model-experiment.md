@@ -10,6 +10,7 @@ labels:
   - bot
   - research
   - parked
+milestone: m-21
 dependencies:
   - TASK-106
 priority: low

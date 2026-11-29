@@ -1,13 +1,14 @@
 ---
 id: TASK-1034
 title: 'arbloop: no chicken and re-enter loop when only some families are under arbiter control'
-status: In Progress
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-27T06:16:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 500000
@@ -34,3 +35,5 @@ Featuresoak pass 1 (2026-11-26): with bot.arbiterControl 1 and bot.arbiterFamili
 - [x] #1 The trip's leg back to the field never leaves town under the resume line; the hero heals first (offline test, Necromancer and Paladin, arbiter off, families 3 and 255)
 - [ ] #2 featuresoak arbiter3 necromancer seed 201 rerun shows Save and Exit near the base count and no mode-no-exit hit (lab)
 <!-- AC:END -->
+
+remaining: featuresoak arbiter3 necromancer seed 201 rerun shows Save and Exit near the base count and no mode-. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 20786 days (limit 3), not in the merge queue; set In Progress when work restarts.)

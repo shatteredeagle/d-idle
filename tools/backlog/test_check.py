@@ -163,6 +163,13 @@ class T(unittest.TestCase):
                     "labels:\n  - \"a\"b: c", "x: *star", "junk line", "result: \"open\nnext: 1"):
             self.assertTrue(check.yaml_findings(bad), bad)
 
+    def test_duplicate_front_matter_key(self):
+        self.assertTrue(check.yaml_findings('id: TASK-1\nresult: "a"\nowns: []\nresult: "b"'))
+        f = self.run_dir([task(1, "a", extra='result: "x"\nresult: "y"\n')])
+        self.assertEqual(len(f), 1)
+        self.assertIn("duplicate key", f[0])
+        self.assertEqual(self.run_dir([task(1, "a", extra='result: "x"\n')]), [])
+
     def test_shared_branch_group_and_partial(self):
         b = "branch: agent/x\n"
         self.assertEqual(self.run_dir([task(1, "a", extra=b), task(2, "b", extra=b)]), [])
@@ -173,6 +180,35 @@ class T(unittest.TestCase):
         self.assertEqual(len(f), 1)
         self.assertIn("task-1", f[0])
         self.assertIn("partial_reason", f[0])
+
+    def test_new_cards_need_a_milestone(self):
+        n = check.MILESTONE_FROM
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / f"task-{n} - x.md").write_text(task(n, "new"))
+            (p / f"task-{n + 1} - x.md").write_text(task(n + 1, "newok", extra='no_milestone: "scratch"\n'))
+            (p / "task-5 - x.md").write_text(task(5, "old"))
+            f = check.check(d)
+            self.assertEqual(len(f), 1, f)
+            self.assertIn("new has no milestone", f[0])
+            w = check.milestone_warnings(d, ledger_dir=p / "none")
+            self.assertEqual(len(w), 1, w)
+            self.assertIn("task-5", w[0])
+
+    def test_labels_dark_and_by_design_are_modifiers(self):
+        self.assertEqual(self.run_dir([task(1, "a", labels=("bot", "feature", "dark", "by-design"))]), [])
+
+    def test_open_ledger_row_without_mirror_card_warns(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "tasks").mkdir()
+            (p / "led").mkdir()
+            (p / "tasks" / "task-1 - x.md").write_text(task(1, "dark-bot.a", extra="milestone: m-1\nmirror: darklaunch\ncard: dark-bot.a\n"))
+            for name, st in (("bot.a", "enabled"), ("bot.b", "dark"), ("bot.c", "retired")):
+                (p / "led" / f"{name}.json").write_text('{"name": "%s", "status": "%s"}' % (name, st))
+            w = check.milestone_warnings(p / "tasks", ledger_dir=p / "led")
+            self.assertEqual(len(w), 1, w)
+            self.assertIn("bot.b", w[0])
 
 
 if __name__ == "__main__":
