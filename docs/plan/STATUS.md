@@ -104,6 +104,8 @@
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
 | sorcstall | in-progress | - | `internal/bot/geargate.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/hopguard_test.go`<br>`internal/bot/outcome_routeguard_test.go`<br>`docs/levelplan3.md` | - |
+| sorcstall-rerun | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| towerguard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -222,6 +224,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- cb5aa8b52 11-29 17:43 `Merge agent/sorccards: Merge branch 'main' into sorccards` (sorccards)
+- 82a39f27d 11-29 17:41 `Merge branch 'main' into sorccards` (-)
 - 5e13df035 11-29 17:31 `Merge agent/sorcstall: sorcstall: task card TASK-1325 and levelplan3 section 10` (sorcstall)
 - 7227d2ae0 11-29 17:18 `Merge agent/sorcproof2: Merge branch 'main' into sorcproof2` (sorcproof2)
 - 717bf3cb3 11-29 17:15 `Merge branch 'main' into sorcproof2` (-)
@@ -230,6 +234,4 @@
 - 79de0757f 11-29 16:44 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
 - 45967cea8 11-29 16:42 `Merge branch 'main' into upstreamprs` (-)
 - f482b3a03 11-29 16:36 `Merge agent/vaultfilterbase: Merge branch 'main' into vaultfilterbase` (vaultfilterbase)
-- 445866c0c 11-29 16:34 `Merge branch 'main' into vaultfilterbase` (-)
-- ba3101be4 11-29 16:24 `Merge agent/levelplateau: TASK-1322 levelplateau: Paladin catacombs_late row (clvl 15-24) and stale-field regression test` (levelplateau)
 <!-- statusgen:end -->

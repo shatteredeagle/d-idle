@@ -152,6 +152,7 @@ cmd/d2scenario/validate.go  credit-runner  pgearned
 cmd/didleboot/  credit-runner  adfix
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  credit-runner  demo-sorc-promote
+data/capabilities/proven.json  credit-runner  sorcstall-rerun
 data/capabilities/proven.json  live-agent  paladinlate
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -214,6 +215,7 @@ docs/onboarding-tour.md  credit-runner  onboardtour
 docs/probes/  credit-runner  skb-paladin-dead
 docs/probes/  credit-runner  skb-sorc-lightning
 docs/probes/  credit-runner  skb-unsupported
+docs/probes/  credit-runner  sorcstall-rerun
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
 docs/probes/  live-agent  skp-amazon-multishot
@@ -294,6 +296,8 @@ internal/bot/hopguard_test.go  credit-runner  sorcstall
 internal/bot/outcome_routeguard_test.go  credit-runner  sorcstall
 internal/bot/questboard.go  credit-runner  boardsidestart
 internal/bot/routeguard.go  credit-runner  sorcstall
+internal/bot/routeguard.go  credit-runner  towerguard
+internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  campaign1
 internal/bot/stepexec.go  credit-runner  durieltyrael
 internal/bot/stepexec_act2chunks_test.go  credit-runner  durieltyrael
@@ -474,6 +478,7 @@ tools/provingground/scenarios/combatdrills.json  credit-runner  drilldrivers
 tools/provingground/scenarios/combatdrills.json  credit-runner  drillskills
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/evidence.json  credit-runner  navdodge
+tools/provingground/scenarios/loadout.json  credit-runner  sorcstall-rerun
 tools/provingground/scenarios/loadout.json  live-agent  paladinlate
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-javelin
