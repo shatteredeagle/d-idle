@@ -27,6 +27,7 @@ owns:
   - "internal/combat/threat_test.go"
   - "tools/provingground/"
   - "data/darklaunch/combat.threatDodge.json"
+  - "backlog/tasks/task-1263 - dark-combat.threatDodge-ledger-mirror.md"
 exclusive: []
 contracts: []
 knob:
