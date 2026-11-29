@@ -10,7 +10,7 @@ derived (a dark or enabled row takes the runtime `state`: trial, enabled, dark).
 
 An old one-file ledger ({"items": [...]}, runtime fields inside the rows) still loads through the same functions.
 
-  python3 -I tools/darklaunch/ledger.py status <word> <knob> [<knob> ...]   set the design status word in the knob files
+  python3 -I tools/darklaunch/ledger.py status <word> <knob> [<knob> ...]   set the design status word in the knob files (and sync the Dark ledger cards)
 """
 import json
 import os
@@ -225,7 +225,25 @@ def main(argv=None):
     except ValueError as e:
         print(f"ledger: {e}", file=sys.stderr)
         return 1
+    for line in sync_cards(ROOT):
+        print("card: " + line)
     return 0
+
+
+def sync_cards(root):
+    """Mirror the new status words onto the Dark ledger cards (tools/backlog/darkcards.py). A checkout without the
+    backlog tool or its milestone prints one line and leaves the cards alone: the ledger write already happened."""
+    tool = os.path.join(root, "tools", "backlog")
+    if not os.path.isfile(os.path.join(tool, "darkcards.py")):
+        return []
+    sys.path.insert(0, tool)
+    try:
+        import darkcards
+        return darkcards.sync(root)
+    except SystemExit as e:
+        return [f"not synced: {e}"]
+    finally:
+        sys.path.remove(tool)
 
 
 if __name__ == "__main__":
