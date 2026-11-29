@@ -105,6 +105,7 @@
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
 | sorcstall-rerun | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | towerguard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go` | - |
+| vaultclear | proposed | - | `cmd/d2bot/opsvaultclear.go`<br>`cmd/d2bot/opsvaultclear_test.go`<br>`cmd/d2bot/opscmd.go`<br>`tools/flip/`<br>`docs/vault.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -223,6 +224,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 12 requirements
 
 ### Recent merges
+- f7e61ffee 11-29 18:23 `Merge agent/vaultclear: vaultclear: flip.py --clear-vault (backup, stop, ephemeral clear, start, flip, restore), docs, card result` (vaultclear)
 - b5324e13e 11-29 17:47 `Merge agent/vaultglue: Merge branch 'main' into vaultglue` (vaultglue)
 - 1caee20fa 11-29 17:45 `Merge branch 'main' into vaultglue` (-)
 - 000e8e52f 11-29 17:45 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
@@ -232,5 +234,4 @@
 - 5e13df035 11-29 17:31 `Merge agent/sorcstall: sorcstall: task card TASK-1325 and levelplan3 section 10` (sorcstall)
 - 7227d2ae0 11-29 17:18 `Merge agent/sorcproof2: Merge branch 'main' into sorcproof2` (sorcproof2)
 - 717bf3cb3 11-29 17:15 `Merge branch 'main' into sorcproof2` (-)
-- ec4b71685 11-29 17:02 `Merge agent/vaultcubedrawer: Merge branch 'main' into vaultcubedrawer` (vaultcubedrawer)
 <!-- statusgen:end -->
