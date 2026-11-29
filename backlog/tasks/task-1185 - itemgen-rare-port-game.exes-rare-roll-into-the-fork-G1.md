@@ -23,6 +23,7 @@ owns:
 exclusive:
   - "fork-branch:itemgen-rare"
 contracts: []
+result: "fork branch itemgen-rare 63f7e76a9 (pushed): game.exe rare roll ported; drop-dump igo twin (G0b) bit-exact vs the emulator oracle on 7 bases x ilvl 30/85 x 10000 seeds, plus magic, unique/set fallbacks; drops.py items 9994/9995. G5b on fork branch itemgen-upgrade 583ce9909. Not verified live."
 ---
 
 ## Description
@@ -35,7 +36,7 @@ Done when: the fork's rare roll matches the emulator oracle on the cells of gap 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 generate_item quality 6: count table, coin per pick, filtered rare names, class filter, inclusive weight draw, mods after all picks on the item, staff mods, finishing tail, rare to magic to superior to normal fallback (R1..R9)
-- [ ] #2 fork test mode prints the igo line format; bit-exact on 10000 seeds per cell for two item types per path, or chi-square/KS with Holm at 20000 items per cell
-- [ ] #3 committed and pushed on fork branch itemgen-rare the same day
+- [x] #1 generate_item quality 6: count table, coin per pick, filtered rare names, class filter, inclusive weight draw, mods after all picks on the item, staff mods, finishing tail, rare to magic to superior to normal fallback (R1..R9)
+- [x] #2 fork test mode prints the igo line format; bit-exact on 10000 seeds per cell for two item types per path, or chi-square/KS with Holm at 20000 items per cell
+- [x] #3 committed and pushed on fork branch itemgen-rare the same day
 <!-- AC:END -->
