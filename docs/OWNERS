@@ -129,6 +129,9 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/tester-image.yml  credit-runner  ghcrpublish
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
 backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md  credit-runner  admissiongrad
+backlog/tasks/task-1184 - itemgen-cubemods-cube-output-mods-on-the-item-and-its-own-seed-G4.md  credit-runner  itemgen-fix3
+backlog/tasks/task-1190 - itemoracle-twin-the-forks-item-oracle-twin-drop-dump-igo-vs-game.exe-in-the-emulator-G0b.md  credit-runner  itemgen-fix3
+backlog/tasks/task-1192 - itemgen-upgrade-a-cube-base-upgrade-redraws-the-new-bases-stats-in-the-fork-G5b.md  credit-runner  itemgen-fix3
 backlog/tasks/task-726 - dlv-cast-verbs-input-caps-cast-unit-cast-point-cast-hold.md  live-agent  inputl3
 backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md  live-agent  town11
 cmd/d2bot  credit-runner  cuberetire
@@ -294,7 +297,10 @@ docs/research/earlydeath13.md  pro-runner  earlydeath13
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/itemgen-oracle.md  credit-runner  itemgen-cubemods
+docs/research/itemgen-oracle.md  credit-runner  itemgen-fix3
 docs/research/itemgen-oracle.md  credit-runner  itemgen-rare
+docs/research/itemgen-oracle.md  credit-runner  itemgen-upgrade
+docs/research/itemgen-oracle.md  credit-runner  itemoracle-twin
 docs/research/itemgen-oracle.md  credit-runner  upgrade-remake-trace
 docs/research/merc-gear.md  credit-runner  uib9
 docs/research/upstream-next.md  credit-runner  upstream-next

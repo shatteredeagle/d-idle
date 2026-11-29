@@ -87,7 +87,10 @@
 | itemgen-cubemods | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-cubemods` |
 | itemgen-rare | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-rare` |
 | inputminion-a | proposed | - | `internal/combat/minionread.go`<br>`internal/combat/minions.go`<br>`internal/combat/fighter.go`<br>`internal/combat/minions_test.go`<br>`internal/combat/necro_data_test.go`<br>`internal/combat/censusdiff_test.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`data/darklaunch/combat.minionRead.json` | - |
+| itemoracle-twin | proposed | - | `docs/research/itemgen-oracle.md` | - |
 | inputminion-b | proposed | - | `internal/d2dcombat/rig.go`<br>`cmd/d2bot/invverbs.go`<br>`internal/env/tuning_input.go`<br>`internal/combat/plannerclass_test.go`<br>`data/darklaunch/input.planner.json`<br>`data/darklaunch/input.hotkeyMap.json` | - |
+| itemgen-upgrade | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-upgrade` |
+| itemgen-fix3 | proposed | - | `docs/research/itemgen-oracle.md`<br>`backlog/tasks/task-1184 - itemgen-cubemods-cube-output-mods-on-the-item-and-its-own-seed-G4.md`<br>`backlog/tasks/task-1190 - itemoracle-twin-the-forks-item-oracle-twin-drop-dump-igo-vs-game.exe-in-the-emulator-G0b.md`<br>`backlog/tasks/task-1192 - itemgen-upgrade-a-cube-base-upgrade-redraws-the-new-bases-stats-in-the-fork-G5b.md` | `fork-branch:itemgen-fix3` |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -228,14 +231,14 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- af7e3bdbb 11-28 21:52 `Merge agent/itemgen-fix3: Merge branch 'main' into itemgen-fix3` (itemgen-fix3)
+- 14f82f83b 11-28 21:51 `Merge branch 'main' into itemgen-fix3` (-)
 - 8ece537a4 11-28 21:49 `Merge agent/navproof: Merge branch 'main' into navproof` (navproof)
 - d89534d1d 11-28 21:48 `Merge branch 'main' into navproof` (-)
 - 778ee3d74 11-28 21:31 `Merge agent/inputminion: inputminion-b: graduate input.planner, record the input.hotkeyMap finding` (inputminion)
+- 5cc8af583 11-28 21:28 `Merge remote-tracking branch 'origin/main' into agent/itemgen-fix3` (-)
 - cb4e23d87 11-28 21:16 `Merge agent/itemgen-fix2: Merge branch 'main' into itemgen-fix2` (itemgen-fix2)
 - 4682ef321 11-28 21:15 `Merge branch 'main' into itemgen-fix2` (-)
+- 13dcc4c17 11-28 21:08 `Merge branch 'agent/itemgen-fix2' into agent/itemgen-fix3` (itemgen-fix2)
 - 5be89677c 11-28 21:05 `Merge agent/arbitergrad2: Merge branch 'main' into arbitergrad2` (arbitergrad2)
-- 206b727e4 11-28 21:04 `Merge branch 'main' into arbitergrad2` (-)
-- 1d6329351 11-28 20:57 `Merge agent/loadoutspec2: Merge branch 'main' into loadoutspec2` (loadoutspec2)
-- 7da816a7b 11-28 20:55 `Merge branch 'main' into loadoutspec2` (-)
-- 032d07799 11-28 20:54 `Merge agent/lootspec2: lootspec2: v1 spec revised to v2 (change map, superseded notes), card result` (lootspec2)
 <!-- statusgen:end -->
