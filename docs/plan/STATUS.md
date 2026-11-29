@@ -108,7 +108,6 @@
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
 | tabsscen | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`internal/scenario/`<br>`tools/uishots/`<br>`tools/uishots.sh`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tablisten_test.go` | - |
-| forkrebase3 | in-progress | - | `docs/probes/fork-rebase-20261130.md` | `fork-branch:didle/rebase-20261130`<br>`d2d-lab-binary` |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
