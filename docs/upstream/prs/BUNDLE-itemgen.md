@@ -12,25 +12,6 @@ I6 (class affix) is dropped: no differential can show it on 1.14d's tables ([I6.
 
 ---
 
-## What this adds
-
-Five fixes that make d2d's Horadric Cube and item maker match game.exe 1.14d. A Cube item no longer turns ethereal or gets sockets when the recipe does not ask for it. The socket recipes now give sockets, and the upgrade recipes give the upgraded base. Crafted items get their own roll, and recipes that name an affix give that affix.
-
-**Fidelity:** this makes d2d match game.exe. Differential below: 171,297 / 333,600 lines equal on main, 333,600 / 333,600 with this PR.
-
-## Why it was built
-
-d2d's own `docs/research/re/cube.md` "Gaps" lists most of these. Players notice them: socket recipes do nothing, upgrades eat the gems and return the same item, and crafted items have rare affix counts. We found them while checking Cube results against game.exe for an offline bot, and the fixes have run in our fork since 2026-11-28.
-
-## Other pertinent info
-
-- **Size:** six commits, about 190 lines of code plus about 160 lines of tests. The first commit adds the oracle (`drops.py igo` / `cube` and their `drop-dump` twins, about 300 lines). There is one claim per commit, so you can drop any one.
-- **How to review:** read the oracle commit first, then one claim at a time. Each claim row below has the command that re-checks it.
-- **Risk:** medium. Cube outputs and crafted items change, and each claim moves some seed draws. Drops, uniques, sets and plain rares do not change: the regression cells are equal before and after, and so are your `items` / `remade` / `rare` oracle modes.
-- **Turning it off:** not needed. This is game.exe behaviour, not an option.
-- **Not included:** the AutoMagic class-affix filter. It cannot change anything with 1.14d's tables.
-- **Verified:** emulator differential on 203 cells (333,600 items), `test_cube`, the item unit tests and `pr_guard`. **Not run:** the whole `ctest` and a live transmute in the game.
-
 ## What changes
 
 The Cube and the item maker as game.exe 1.14d makes them, in five claims: a new Cube item gets the creation flags (no stray ethereal or drop sockets); output mods go on the item (the socket recipes give sockets); a base upgrade takes the tier's base and redraws its defence and durability; a crafted item gets its own roll (1..4 affixes by item level), not a relabelled rare; a recipe's `pre=` / `suf=` row is taken. `docs/research/re/cube.md` "Gaps" loses the four lines this closes. The first commit adds the oracle (`tools/emu/drops.py igo` / `cube`, `drop-dump igo` / `cube`) that checks every claim against game.exe's own code.
