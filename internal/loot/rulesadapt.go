@@ -99,8 +99,11 @@ func (a *RulesAdapter) Item(u d2.Unit, o ItemOpts) (lootrules.Item, error) {
 	}
 	it.MercTypes = merc.WearTypes(chain, b.TwoHanded)
 	if o.LabelOnly {
-		it.Hidden |= lootrules.HILvl | lootrules.HIdentified
-		it.ILvl, it.Identified = 0, false
+		it.Hidden |= lootrules.HILvl
+		it.ILvl = 0
+		if !it.Identified { // a label carries no flag, so a set one was read: identified, as the pickit sees it
+			it.Hidden |= lootrules.HIdentified
+		}
 		if magicPlus(it.Quality) {
 			it.Hidden |= lootrules.HValue
 		}

@@ -125,7 +125,12 @@ func (l *Looter) Engine() *Engine { return l.engine }
 // minimum priority, per-cell value, small gold piles, pack room) applies to it unchanged.
 func (p *ShadowPass) groundVerdict(d lootrules.Decision) Verdict {
 	v := Verdict{Tier: d.Tier, Prio: d.Prio, Rule: d.Rule, Reason: d.Why, NeedID: d.Pending}
+	if v.Tier == "" && d.Action == lootrules.Pickup && strings.HasPrefix(d.Rule, "invariant:") {
+		v.Tier = "S" // a code floor (the quest item) outranks every rule, as the pickit's tier S quest rows do
+	}
 	switch {
+	case d.Action == lootrules.Pickup && d.Fate == lootrules.Sell:
+		v.Action, v.Take = Sell, true // a sell rule that asks for the pickup (the poor sell): taken to sell, room and bar as today
 	case d.Action == lootrules.Pickup:
 		v.Action = Keep
 	case d.Action == lootrules.Ignore && d.Fate == lootrules.Sell:

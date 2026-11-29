@@ -267,7 +267,7 @@ func (l *Looter) vaultPoorPick(today Verdict, b *data.ItemBase, u d2.Unit, c Ctx
 	if SellValue(l.e.Data, b, u.Item, 0) < t.PoorMinSell {
 		return Verdict{}, false
 	}
-	return Verdict{Action: Sell, Tier: "B", Prio: 3, Rule: poorRule, Reason: "poor: the vault would only record it, it sells for gold"}, true
+	return Verdict{Action: Sell, Tier: "B", Prio: 3, Rule: poorRule, Reason: "poor: the vault would only record it, it sells for gold", Take: true}, true
 }
 
 var (

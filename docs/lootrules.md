@@ -1,6 +1,6 @@
 # Loot rules: one engine for every item decision (TASK-421)
 
-> status: design plus the PROTOTYPE (`internal/lootrules/`) WIRED IN SHADOW since wave 1 (cards lootwire-L2 to L4, branch agent/lootwire1): the bot still decides with today's code; the Starter preset also judges every ground pickup, tidy and sell decision and the differences are only logged and counted (section 11, knob `bot.lootShadow`, `GET /api/lootrules/shadow`). Wave 2a (cards lootwire2, section 12) adds the per-stage switch `loot.rulesEngine` (0 off, 1 ground, 2 ground and tidy; the sell chore stays on today's code), the rule store with `GET/PUT /api/lootrules` and the Loot Rules sheet; the default is OFF. The player-facing editor is designed in parallel in `docs/ui/redesign-2026-11-14/loot-rules-ux.md` (branch agent/uidesign2); section 8 maps its section 5 needs to this engine. Tags: V verified (how), S secondary (a doc, the SME, memory of public tools), U unverified, EXP veteran-player advice (SME consult 2026-11-14). Nothing here ran against a live game.
+> status: design plus the PROTOTYPE (`internal/lootrules/`) WIRED IN SHADOW since wave 1 (cards lootwire-L2 to L4, branch agent/lootwire1): the bot still decides with today's code; the Starter preset also judges every ground pickup, tidy and sell decision and the differences are only logged and counted (section 11, knob `bot.lootShadow`, `GET /api/lootrules/shadow`). Wave 2a (cards lootwire2, section 12) adds the per-stage switch `loot.rulesEngine` (0 off, 1 ground, 2 ground and tidy; the sell chore stays on today's code), the rule store with `GET/PUT /api/lootrules` and the Loot Rules sheet; the default is stage 1 (ground; Starter preset = today's pickit) since 2026-11-28, stages 2 and 3 stay behind the knob. The player-facing editor is designed in parallel in `docs/ui/redesign-2026-11-14/loot-rules-ux.md` (branch agent/uidesign2); section 8 maps its section 5 needs to this engine. Tags: V verified (how), S secondary (a doc, the SME, memory of public tools), U unverified, EXP veteran-player advice (SME consult 2026-11-14). Nothing here ran against a live game.
 
 ## 0. Summary
 
@@ -87,7 +87,7 @@ place; marks; start kit; quest items; tomes, scrolls and keys never sold or drop
 | today | where | becomes |
 |---|---|---|
 | pickit rules (quest, runes, gems, uniques, potions "needed", charms with stats, jewelry, runeword bases, junk) | `internal/loot/pickit_starter.json`, `rules.go` | Starter ground rules `g-*` (translated 1:1 by name and order) |
-| `needed` (potion, scroll, tome, key, gold, gem, runeword, charmroom) | `loot.needsOf` | `need eq <kind>`; `Ctx.Needs` stays the loot package's function |
+| `needed` (potion, scroll, tome, key, gold, gem, runeword, charmroom, poor) | `loot.needsOf` | `need eq <kind>`; `Ctx.Needs` stays the loot package's function |
 | stat conditions `{stat id, min, shift}` | pickit | `stat:<name> ge N` (id table S, section 1) |
 | tier S/A/B/C and strictness | pickit | `tier` kept on the rule; strictness is a tier floor applied by L2 |
 | `fillsEmptySlot` (empty weapon or body slot) | `loot.EvaluateWith` | rule `g-empty-slot`, `need eq emptyslot` (keeps a wearable weapon or armor; picking up is not equipping) |
@@ -337,3 +337,11 @@ The tools row (Preview, Undo, Export, Import) sits under the mode buttons. Previ
 - `loot.vault` 1 makes the Vault preset decide the ground stage (any `loot.rulesEngine` value); `loot.vaultAll` 1 adds the catch-all `g-vault-all` (not gold, gem or stackable) and drops the junk rule. Min-priority and named-item overrides still apply; strictness and pack-room filters do not (no pickup).
 - Shadow: the pass expects `vault` only when `loot.vault` is working; otherwise a `vault` rule folds to `ignore`, so golden comparisons with knob 0 are byte-identical.
 - Safety: forced off while `D2BOT_RUN` is set (logged once), when the fork lacks `ground.full` (Needs-you info line, no stall), when the wiring is absent. A failed peek or record falls back to today's pickup decision for that unit (logged once). Over capacity (`vault.ErrFull` / `ErrOverCapacity`) stops new records: items are skipped as `vault full` for 2 minutes, then one insert is tried again; one notice per episode.
+
+## 15. Stage 1 default: what the decision-level equality missed (card lootstage1)
+
+The first attempt to make stage 1 the default (agent/lootquests) failed six pickup tests at the merge gate. The equality tests compared only take or leave after the strictness filter; the pickup path also reads the verdict's action and prio (a sell pickup leaves `sellKeepExtra` more cells free, prio 70 and up takes the last cells, the poor sell skips the per-cell value bar). V (sim with the real tables, `TestEnginePickUpEqualsTodayInThePackAndPoorPaths`: 14 of 18 outcomes differed before the fix, 0 after):
+- a sell rule with `pickup: true` (the poor sell) came back as Keep: it is now a Sell verdict with `Verdict.Take`;
+- the quest invariant has no tier, so `passes` filtered it: an invariant pickup is tier S, like the pickit's quest rows;
+- the Starter poor rule said `gold lt 300`, while the pickit uses the looter's poor line (`loot.poorGoldBelow` (300), raised to `resource.recoveryKitGold` while recovering): the rule now uses the need `poor`, answered by the loot package;
+- a label-only ground unit (item level 0) hid the identified flag even when it was set: a d2d label carries no flag, so a set one was read and the item is judged identified, as the pickit does (U: live d2d labels are expected to carry flag 0, docs/d2d-loot.md).

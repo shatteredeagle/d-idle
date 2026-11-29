@@ -145,7 +145,8 @@ type Ctx struct {
 	Owned                     func(*Item) int // how many of this base the hero holds (pack plus stash); nil = 0
 	PackFullPct, StashFullPct int
 	IDTome                    bool // a Tome of Identify is in the pack (the field idtome)
-	// Needs answers the "need" condition (belt, scroll, tome, key, gold, gem, charmroom needs); nil = every need is
+	// Needs answers the "need" condition (belt, scroll, tome, key, gold, gem, charmroom needs; poor: the hero is under the
+	// poor gold line the loot package keeps); nil = every need is
 	// satisfied, so a need rule never matches.
 	Needs func(kind string, it *Item) bool
 }

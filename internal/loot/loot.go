@@ -33,6 +33,8 @@ type Verdict struct {
 	Rule   string // name of the matching rule, "" for the default
 	Reason string
 	NeedID bool // the verdict is provisional: identify the item and ask again
+	// Take: the rule takes the item to sell whatever its value per cell (the poor sell); the per-cell bar does not apply.
+	Take bool
 }
 
 // Wanted reports whether the item is worth carrying (keep or stash).
@@ -226,7 +228,7 @@ func (l *Looter) EvaluateWith(u d2.Unit, c Ctx) Verdict {
 		return Verdict{Action: Keep, Tier: "A", Prio: 75, Rule: nakedRule, Reason: "empty weapon or body armor slot"}
 	}
 	if v.Action == Drop && c.Gold < l.poorBelow() && l.poorSellable(b, u.Item) {
-		return Verdict{Action: Sell, Tier: "B", Prio: 3, Rule: poorRule, Reason: "poor: junk gear sells for gold"}
+		return Verdict{Action: Sell, Tier: "B", Prio: 3, Rule: poorRule, Reason: "poor: junk gear sells for gold", Take: true}
 	}
 	return v
 }
@@ -547,6 +549,8 @@ type needsOf struct {
 func (n needsOf) Want(kind string, b *data.ItemBase) bool {
 	p, inv, db := n.s.Player, n.s.Inventory, n.l.e.Data
 	switch kind {
+	case "poor":
+		return p.Gold < n.l.poorBelow() // the poor line EvaluateWith uses (loot.poorGoldBelow, the kit gold while recovering)
 	case "potion":
 		k := belt.PotionKind(b)
 		if k == belt.None {

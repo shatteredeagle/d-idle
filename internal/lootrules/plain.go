@@ -69,6 +69,8 @@ func plain(c Cond, nested bool) string {
 	}
 	val := valueText(c.V)
 	switch {
+	case c.F == "need" && val == "poor":
+		return "the hero is poor (gold under the poor line)"
 	case c.F == "need":
 		return "the bot needs more " + val
 	case c.Op == "eq" && (val == "true" || val == "false"):
