@@ -239,7 +239,7 @@ func (s Scenario) validateFromSave() error {
 	}
 	var writes []string
 	for name, set := range map[string]bool{
-		"level": p.Level > 0, "gold": p.Gold > 0, "stash": p.Stash > 0, "difficulty": p.Difficulty != "", "waypoints": len(p.Waypoints) > 0,
+		"level": p.Level > 0, "gold": p.Gold > 0, "stash": p.Stash > 0, "difficulty": p.Difficulty != "" && p.Difficulty != "normal", "waypoints": len(p.Waypoints) > 0,
 		"quests": len(p.Quests) > 0, "items": len(p.Items) > 0, "belt": len(p.Belt) > 0, "merc": p.Merc != nil, "merc_level": p.MercLevel > 0,
 		"rooms_up": p.RoomsUp, "life_pct": p.LifePct > 0, "pack": len(p.Pack) > 0, "worn": len(p.Worn) > 0, "vault_records": p.Vault != nil,
 		"spawn": len(p.Spawn) > 0, "warp": p.Warp != nil, "objects": len(p.Objects) > 0, "stats": len(p.Stats) > 0, "ether": p.Ether > 0,
