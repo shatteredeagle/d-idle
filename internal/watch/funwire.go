@@ -187,6 +187,10 @@ type Fun struct {
 	TownPlan *TownPlanAPI
 	// LootRules mounts GET (viewer) and PUT (answer listener) /api/lootrules (lootrulesapi.go); nil: no routes.
 	LootRules *LootRulesAPI
+	// LootFilter mounts GET (viewer) and PUT (answer listener) /api/lootfilter (lootfilterapi.go); set by BindLootFilter, nil: no routes.
+	LootFilter *LootFilterAPI
+	// Appetite mounts GET /api/appetite (appetite.go); set by BindAppetite, nil: no route.
+	Appetite *AppetiteAPI
 	// GoldFarm mounts the Farm gold order routes (goldfarmapi.go); set it before Serve, nil: no routes.
 	GoldFarm   *GoldFarmAPI
 	QuestBoard *QuestsAPI // the quest board routes (questsapi.go); nil: none
@@ -210,6 +214,34 @@ type Fun struct {
 	tracker *decide.Tracker
 	pending []decide.FirstEvent // first-sight edges seen before the hero's class was known
 	errs    []string
+}
+
+// LootFilterUnlockID is the ladder entry that reveals the loot filter (card revealoverlay adds the row; without it the
+// filter stays locked).
+const LootFilterUnlockID = "lootfilter"
+
+// BindLootFilter mounts /api/lootfilter over d (the hero's lootrules.Store). The filter is locked until the unlock ladder
+// has opened LootFilterUnlockID: no ladder, no row or not yet revealed all answer locked.
+func (f *Fun) BindLootFilter(d LootFilterDesk) {
+	if d == nil {
+		return
+	}
+	a := NewLootFilterAPI()
+	a.Bind(d)
+	a.SetRevealed(func() bool {
+		return f.Unlocks != nil && f.Unlocks.Engine != nil && f.Unlocks.Engine.Allowed(LootFilterUnlockID)
+	})
+	f.LootFilter = a
+}
+
+// BindAppetite mounts GET /api/appetite over d (an appetite band); nil leaves the route off.
+func (f *Fun) BindAppetite(d AppetiteDesk) {
+	if d == nil {
+		return
+	}
+	a := NewAppetiteAPI()
+	a.Bind(d)
+	f.Appetite = a
 }
 
 // maxPendingFirsts bounds the edges kept while the class is unknown.
@@ -790,6 +822,14 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 			m.Handle(p, f.LootRules.Handler())
 		}
 	}
+	if f.LootFilter != nil {
+		for _, p := range LootFilterRoutes {
+			m.Handle(p, f.LootFilter.Handler())
+		}
+	}
+	if f.Appetite != nil {
+		m.Handle(AppetiteRoute, f.Appetite.Handler())
+	}
 	if f.Merc != nil {
 		for _, p := range MercRoutes {
 			m.Handle(p, f.Merc.Handler())
@@ -925,6 +965,11 @@ func (f *Fun) wrapAnswer(base http.Handler, o AnswerOptions) http.Handler {
 		}
 		for _, p := range LootRulesPostRoutes {
 			m.Handle(p, f.LootRules.PostHandler(o))
+		}
+	}
+	if f.LootFilter != nil {
+		for _, p := range LootFilterPutRoutes {
+			m.Handle(p, f.LootFilter.PutHandler(o))
 		}
 	}
 	if f.GoldFarm != nil {

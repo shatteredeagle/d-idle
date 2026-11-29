@@ -17,3 +17,9 @@ var Value []byte
 //
 //go:embed ether.json
 var Ether []byte
+
+// Tabs is tabs.json (the vault tab geometry, starting tabs, stackable types, caps and prices; card tabplace). The
+// recorder and the store read it through internal/vaultplace (card tabwire): it is the only source of those values.
+//
+//go:embed tabs.json
+var Tabs []byte

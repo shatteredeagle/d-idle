@@ -8,6 +8,10 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into adr29 <!--sg:agent/adr29-->
+- tabui: asset budget for the tabs page, card result and ticks <!--sg:agent/tabui-->
+- Merge branch 'main' into forkintegrate <!--sg:agent/forkintegrate-->
+- Merge branch 'main' into tabwire <!--sg:agent/tabwire-->
 - Merge branch 'main' into tabapi <!--sg:agent/tabapi-->
 - Merge branch 'main' into forkcube <!--sg:agent/forkcube-->
 - Merge branch 'main' into tabstore <!--sg:agent/tabstore-->

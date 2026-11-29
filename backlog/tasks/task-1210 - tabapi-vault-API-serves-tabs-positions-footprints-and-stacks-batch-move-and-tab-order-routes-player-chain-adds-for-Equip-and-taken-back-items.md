@@ -1,10 +1,13 @@
 ---
 id: TASK-1210
-title: 'tabapi: vault API serves tabs, positions, footprints and stacks; batch move and tab order routes; player-chain adds for Equip and taken-back items'
-status: Proposed
+title: >-
+  tabapi: vault API serves tabs, positions, footprints and stacks; batch move
+  and tab order routes; player-chain adds for Equip and taken-back items
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:34:00Z'
+updated_date: '2026-11-29T06:15:00Z'
 labels:
   - watch
   - feature
