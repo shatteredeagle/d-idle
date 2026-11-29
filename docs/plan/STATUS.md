@@ -94,6 +94,7 @@
 | gridfix | proposed | - | `internal/nav/`<br>`internal/env/tuning_nav.go`<br>`internal/env/tuning.go`<br>`docs/knobs.md`<br>`docs/probes/gridfix-2026-11-28.md`<br>`data/darklaunch/nav.fullGrid.json`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`data/stepgrounds/steps.json` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | layoutgrad | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go`<br>`internal/d2denv/`<br>`data/darklaunch/quests.layoutRead.json`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/knobs.md` | - |
+| retiredfiles | proposed | - | `internal/env/`<br>`docs/process/dark-launch.md`<br>`tools/darklaunch/` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -233,6 +234,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 5ee21cc20 11-28 23:55 `Merge agent/retiredfiles: retiredfiles: owns dirs with slash` (retiredfiles)
 - 0400bbb43 11-28 23:41 `Merge agent/lootstage1: Merge branch 'main' into lootstage1` (lootstage1)
 - d2a3af9e6 11-28 23:39 `Merge branch 'main' into lootstage1` (-)
 - eae827779 11-28 23:39 `Merge agent/imgroll2: Merge branch 'main' into imgroll2` (imgroll2)
@@ -242,5 +244,4 @@
 - 8afcee1ef 11-28 22:30 `Merge agent/hotkeyfix2: hotkeyfix: basic Attack needs no hotkey slot, graduate input.hotkeyMap` (hotkeyfix2)
 - 25535f704 11-28 22:26 `Merge agent/itemgen-g6: Merge branch 'main' into itemgen-g6` (itemgen-g6)
 - 307be1460 11-28 22:24 `Merge branch 'main' into itemgen-g6` (-)
-- e1f391fb2 11-28 22:12 `Merge agent/mgmtgrad2: mgmtgrad: regenerate setup golden (manage.* and vaultequip triggers lost the knob)` (mgmtgrad2)
 <!-- statusgen:end -->
