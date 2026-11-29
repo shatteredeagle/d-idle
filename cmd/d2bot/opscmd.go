@@ -16,6 +16,7 @@ import (
 	"d2lod-bot/internal/ops"
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/support"
+	"d2lod-bot/internal/vault"
 	"d2lod-bot/internal/vaultkeep"
 )
 
@@ -342,6 +343,13 @@ func opsVault(args []string, out io.Writer) (int, error) {
 	fnd, err := vaultkeep.Check(*dir, hero)
 	if err != nil {
 		return 1, err
+	}
+	pos, err := vault.InspectFindings(*dir) // tab positions (card tabstore): what went to the shelf on replay, and why
+	if err != nil {
+		return 1, err
+	}
+	for _, p := range pos {
+		fnd = append(fnd, vaultkeep.Finding{Kind: p.Kind, ID: p.ID, Text: p.Text})
 	}
 	for _, f := range fnd {
 		if *asJSON {
