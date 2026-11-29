@@ -104,7 +104,6 @@
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
 | vaultglue | proposed | - | `internal/vault/`<br>`internal/vaultcube/`<br>`docs/contracts/vault-tabs.md`<br>`internal/watch/vaultapi_tabs.go`<br>`internal/watch/web/vault-cube.js`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault.css`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault-shop.js`<br>`internal/watch/web/vault-filter.js`<br>`internal/watch/testdata/vault_cube.mjs`<br>`internal/watch/testdata/vault_filter.mjs`<br>`internal/watch/vaultcubeui_test.go`<br>`tools/uishots/`<br>`docs/ui/vault-cube/`<br>`docs/vault.md`<br>`internal/watch/assetbudget_test.go`<br>`docs/ui-design-system.md` | - |
-| sorcstall | in-progress | - | `internal/bot/geargate.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/hopguard_test.go`<br>`internal/bot/outcome_routeguard_test.go`<br>`docs/levelplan3.md` | - |
 | sorcstall-rerun | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | towerguard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
