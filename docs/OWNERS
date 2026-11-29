@@ -135,6 +135,7 @@ cmd/d2bot/adapters.go  credit-runner  cainfix3
 cmd/d2bot/behaviors.go  credit-runner  campaign1
 cmd/d2bot/boss.go  credit-runner  summonerstall
 cmd/d2bot/boss_test.go  credit-runner  summonerstall
+cmd/d2bot/cubewire.go  credit-runner  vaultrecipes
 cmd/d2bot/d2dbackend.go  credit-runner  campaign1
 cmd/d2bot/hotkeydrift_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/invverbs.go  credit-runner  uib9
@@ -142,7 +143,10 @@ cmd/d2bot/invverbs_test.go  credit-runner  uib9
 cmd/d2bot/journeywire.go  credit-runner  campaign1
 cmd/d2bot/live.go  credit-runner  campaign1
 cmd/d2bot/necroplay_test.go  live-agent  epic-class-necromancer
+cmd/d2bot/recipewire.go  credit-runner  vaultrecipes
+cmd/d2bot/recipewire_test.go  credit-runner  vaultrecipes
 cmd/d2bot/survivalwire.go  live-agent  live1
+cmd/d2bot/tabwire.go  credit-runner  vaultrecipes
 cmd/d2scenario  credit-runner  pgfix
 cmd/d2scenario/  credit-runner  drillskills
 cmd/d2scenario/ledger.go  credit-runner  pgearned
@@ -177,6 +181,8 @@ data/darklaunch  credit-runner  cuberetire
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
+data/unlocks/ladder.json  credit-runner  vaultrecipes
+data/vault/  credit-runner  vaultrecipes
 docs/away-drill.md  live-agent  awaydrill
 docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
@@ -268,6 +274,7 @@ docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
+docs/vault.md  credit-runner  vaultrecipes
 internal/admit/  credit-runner  fix14
 internal/arbiter/  credit-runner  fix14
 internal/arbiter/  live-agent  live1
@@ -299,6 +306,7 @@ internal/combat/classdata/profiles.json  credit-runner  skb-paladin-dead
 internal/combat/classdata/profiles.json  credit-runner  skb-sorc-lightning
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  live-agent  epic-class-necromancer
+internal/cuberecipes/  credit-runner  vaultrecipes
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/fake/fake.go  credit-runner  inputl4
 internal/d2dctl/item_verbs_merc.go  credit-runner  uib9
@@ -379,6 +387,8 @@ internal/town/portalverb_export_test.go  credit-runner  inputl4
 internal/town/portalverb_unit_test.go  credit-runner  inputl4
 internal/town/repairverb.go  credit-runner  inputl4
 internal/town/repairverb_test.go  credit-runner  inputl4
+internal/vaultcube/cube.go  credit-runner  vaultrecipes
+internal/vaultcube/ondone_test.go  credit-runner  vaultrecipes
 internal/vaultkeep/  credit-runner  fix14
 internal/vaultkeep/carry.go  credit-runner  twinsafe
 internal/vaultkeep/equip.go  credit-runner  twinsafe
@@ -387,6 +397,7 @@ internal/vaultkeep/sell.go  credit-runner  twinsafe
 internal/vaultkeep/twins.go  credit-runner  twinsafe
 internal/vaultkeep/twins_test.go  credit-runner  twinsafe
 internal/watch/areamap_test.go  credit-runner  uis6
+internal/watch/funwire.go  credit-runner  vaultrecipes
 internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
 internal/watch/layout_test.go  credit-runner  uis1
@@ -401,7 +412,11 @@ internal/watch/stance_test.go  live-agent  epic-class-necromancer
 internal/watch/testdata/areamap/  credit-runner  uis6
 internal/watch/testdata/logpanel/  credit-runner  uis6
 internal/watch/testdata/onboarding_tour_test.cjs  credit-runner  onboardtour
+internal/watch/testdata/vault_recipes.mjs  credit-runner  vaultrecipes
 internal/watch/unlockrisk_test.go  live-agent  epic-class-necromancer
+internal/watch/vaultrecipesapi.go  credit-runner  vaultrecipes
+internal/watch/vaultrecipesapi_test.go  credit-runner  vaultrecipes
+internal/watch/vaultrecipesui_test.go  credit-runner  vaultrecipes
 internal/watch/web/components.css  credit-runner  uis6
 internal/watch/web/layout.js  credit-runner  uis1
 internal/watch/web/layout.js  credit-runner  uis6
@@ -421,6 +436,7 @@ internal/watch/web/shell.js  credit-runner  uis6
 internal/watch/web/shell.json  credit-runner  uis1
 internal/watch/web/shell.json  credit-runner  uis6
 internal/watch/web/tokens.css  credit-runner  uis1
+internal/watch/web/vault-recipes.js  credit-runner  vaultrecipes
 internal/watch/web/watch.html  credit-runner  onboardtour
 tools/ci/  credit-runner  dlv-cleanup
 tools/emu/mb_act2.py  credit-runner  decomp43
@@ -495,6 +511,9 @@ tools/uilint/  credit-runner  uis1
 tools/uilint/lint.go  credit-runner  uis6
 tools/uishots.sh  credit-runner  uis6
 tools/uishots/  credit-runner  uis6
+tools/uishots/fixtures_vaultrecipes.go  credit-runner  vaultrecipes
+tools/uishots/fixtures_vaultrecipes_test.go  credit-runner  vaultrecipes
 tools/uishots/genlayouts.js  credit-runner  uis1
 tools/uishots/layout-rows.json  credit-runner  uis1
+tools/uishots/serve.go  credit-runner  vaultrecipes
 # END GENERATED OWNERS

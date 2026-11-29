@@ -102,6 +102,7 @@
 | skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
+| vaultrecipes | proposed | - | `internal/cuberecipes/`<br>`internal/watch/web/vault-recipes.js`<br>`internal/watch/vaultrecipesapi.go`<br>`internal/watch/vaultrecipesapi_test.go`<br>`internal/watch/vaultrecipesui_test.go`<br>`internal/watch/testdata/vault_recipes.mjs`<br>`data/vault/`<br>`data/unlocks/ladder.json`<br>`internal/vaultcube/cube.go`<br>`internal/watch/funwire.go`<br>`internal/vaultcube/ondone_test.go`<br>`tools/uishots/fixtures_vaultrecipes.go`<br>`tools/uishots/fixtures_vaultrecipes_test.go`<br>`tools/uishots/serve.go`<br>`docs/vault.md`<br>`cmd/d2bot/cubewire.go`<br>`cmd/d2bot/recipewire.go`<br>`cmd/d2bot/recipewire_test.go`<br>`cmd/d2bot/tabwire.go` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -220,6 +221,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- f1a5a34a2 11-29 15:57 `Merge agent/vaultrecipes: vaultrecipes: build the lock icon without an HTML sink (uilint)` (vaultrecipes)
 - be5678156 11-29 15:05 `Merge agent/wireframekey: Merge branch 'main' into wireframekey` (wireframekey)
 - ff5b266f1 11-29 15:03 `Merge branch 'main' into wireframekey` (-)
 - 5dc357361 11-29 14:49 `Merge agent/diffreadygrad: Merge branch 'main' into diffreadygrad` (diffreadygrad)
@@ -229,5 +231,4 @@
 - e38a9ef2a 11-29 14:38 `Merge agent/breakerdrop: Merge branch 'main' into breakerdrop` (breakerdrop)
 - f351c6138 11-29 14:35 `Merge branch 'main' into breakerdrop` (-)
 - 086c8122a 11-29 14:29 `Merge agent/skillmatrix: Merge branch 'main' into skillmatrix` (skillmatrix)
-- d68bdc669 11-29 14:29 `Merge agent/autoallocgrad: Merge branch 'main' into autoallocgrad` (autoallocgrad)
 <!-- statusgen:end -->
