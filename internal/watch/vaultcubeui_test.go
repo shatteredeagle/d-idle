@@ -93,4 +93,7 @@ func TestVaultCubeAsset(t *testing.T) {
 	if !strings.Contains(string(page), `src="`+VaultCubeScript+`"`) {
 		t.Fatal("vault.html does not load the cube module")
 	}
+	if !strings.Contains(string(page), `src="`+VaultRecipesScript+`"`) {
+		t.Fatal("vault.html does not load the recipe book (the Recipes buttons open window.VaultRecipes)")
+	}
 }
