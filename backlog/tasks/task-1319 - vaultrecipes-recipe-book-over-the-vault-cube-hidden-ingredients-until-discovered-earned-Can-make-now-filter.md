@@ -1,10 +1,13 @@
 ---
 id: TASK-1319
-title: 'vaultrecipes: recipe book over the vault cube (hidden ingredients until discovered, earned Can make now filter)'
-status: Proposed
+title: >-
+  vaultrecipes: recipe book over the vault cube (hidden ingredients until
+  discovered, earned Can make now filter)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T20:10:00Z'
+updated_date: '2026-11-29T21:13:00Z'
 labels:
   - watch
   - feature
