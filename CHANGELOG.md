@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into tabshop <!--sg:agent/tabshop-->
 - Merge branch 'main' into revealoverlay <!--sg:agent/revealoverlay-->
 - Merge branch 'main' into imgroll3-cont <!--sg:agent/imgroll3-cont-->
 - Merge branch 'main' into adr29 <!--sg:agent/adr29-->
