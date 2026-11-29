@@ -97,7 +97,6 @@
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | imgroll3 | in-progress | - | `docs/probes/image-rollout3-2026-11-29.md` | - |
 | adr29 | proposed | - | `docs/adr/`<br>`docs/decisions.md` | - |
-| tabshop | proposed | - | `internal/vaultkeep/shop.go`<br>`internal/vaultkeep/shop_test.go`<br>`internal/watch/vaultshopapi.go`<br>`internal/watch/vaultshopapi_test.go`<br>`data/vault/` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
