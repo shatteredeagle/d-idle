@@ -179,6 +179,8 @@ type Fun struct {
 	Merc *MercAPI
 	// Vault mounts the Ethereal Vault page and /api/vault (vaultapi.go, docs/vault.md); nil: no routes.
 	Vault *VaultAPI
+	// VaultShop mounts GET (viewer) and POST (answer listener) /api/vault/shop (vaultshopapi.go, card shopwire); nil: no routes.
+	VaultShop *VaultShopAPI
 	// Ether mounts GET /api/ether (viewer) and POST /api/vault/upgrade and /downgrade (answer listener); nil: no routes (etherapi.go, docs/ether.md).
 	Ether *EtherAPI
 	// LootShadow mounts GET /api/lootrules/shadow (lootshadowapi.go); nil: no route.
@@ -800,6 +802,9 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 			m.Handle(p, f.Vault.Handler())
 		}
 	}
+	if f.VaultShop != nil {
+		m.Handle(VaultShopRoute, f.VaultShop.Handler())
+	}
 	if f.Ether != nil {
 		m.Handle(EtherRoute, f.Ether.Get())
 	}
@@ -943,6 +948,9 @@ func (f *Fun) wrapAnswer(base http.Handler, o AnswerOptions) http.Handler {
 		for _, p := range VaultPostRoutes {
 			m.Handle(p, f.Vault.PostHandler(o, p))
 		}
+	}
+	if f.VaultShop != nil {
+		m.Handle(VaultShopRoute, f.VaultShop.PostHandler(o))
 	}
 	if f.Ether != nil {
 		m.Handle(UpgradeRoute, f.Ether.Upgrade(o))
