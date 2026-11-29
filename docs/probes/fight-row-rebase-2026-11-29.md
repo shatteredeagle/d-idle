@@ -15,7 +15,16 @@ Bot: `origin/main` `9a9b630c6` for every run (the image-rollout4 tree; result `p
 
 **UPSTREAM cannot run this row (V).** The scenario `needs: lab-verbs-attach` and d2scenario starts d2d with `--lockstep --lab-verbs` (`cmd/d2scenario/run.go:351`); both flags are fork-only (`apps/d2d/main.cpp` of the fork has them at 2220 / 2238, pure upstream's `d2d --help` lists neither). Without lockstep the run is not reproducible and without the lab verbs the setup (`debug points`, `debug goto 2`, `debug spawn fallen1 x14`) cannot be made. So the brief's step 3 (pure upstream through the same bot) is replaced by the argument in "Our carried patches" below.
 
-SEEDTABLE
+## Per binary per seed (V where run)
+
+| Binary | Seed 11 | Seeds 12-15 |
+|---|---|---|
+| OLD `eaba5280` | GREEN, 1 aim hit, digest `750f8ef19dc0b6f3` (image-rollout4) | not run: BLOCKED |
+| NEW `6a0e3d85` | RED, 0 aim hits, digest `9862964af4b9eff9`, twice (image-rollout4) | not run: BLOCKED |
+| MERGE `2f479a58` | not run: BLOCKED (12:25 to 12:48 EST, `d2dslot` admission, exit 124) | not run |
+| UPSTREAM `10cc53438` | cannot run (above) | cannot run |
+
+The sweep (`fightrowdiag/sweep.sh` in the lab directory, retrying every BLOCKED run) got no slot: slots 0 to 5 were held by long agents and slot 6 needs load1 per core at or below 2.0; load1 stayed 37 to 44 on 16 cores. It was stopped at handback. To finish it in a quiet hour: `tools/agentrun.sh fightrowdiag --ttl 6000 -- <lab dir>/fightrowdiag/sweep.sh "<bin>:<seed> ..."` (bin = the suffix after `d2d.` in the fork's `bin/`).
 
 ## Seed 11 in detail (V, the two image-rollout4 runs)
 
@@ -53,7 +62,7 @@ Upstream commits in `28a6c6491..10cc53438` that change exactly that (V `git show
 
 All are game.exe fidelity work with oracles (S, their commit messages); together they move every draw of the game seed after join. The 14 spawned Fallen therefore get other seeds, lives and AI rolls, and stand closer to the hero at the opening on seed 11 (frame 1097: Frost Nova range on NEW, Blizzard range on OLD at the same hero position 27.5,47.5).
 
-ATTRIB
+**Attribution (V for the place, U for the single commit):** the first divergence is in game creation and join, which the upstream seed-step commits above change; no carried commit of ours runs there. Which one of them alone flips seed 11 is U (a per-commit bisect needs fork-line builds with lockstep; not done).
 
 ## Our carried patches (V where said)
 
@@ -62,4 +71,8 @@ ATTRIB
 - The Town strings fix `d7e6d7769`: MERGE vs NEW on seed 11, see the seed table.
 - The conflict resolutions of the round (item `record_flags` / `ForcedAffixes`, `Fight::land` journal note): the oracle and `test_start_items` pass on the rebase build (S, fork-rebase-20261130.md); nothing in the first divergence points at them.
 
-VERDICT
+## Verdict
+
+**(a) with (c): an upstream fidelity change reshuffled the random stream and tipped a one-cast row; not our patches.** Evidence: the worlds differ at frame 0 before any bot input (upstream seed-step commits); the cast rate did not drop (the 3x was the last-minute window metric; whole-run skill commands -5 %, casts per fight minute +16 %); the row's pass on every recorded binary hangs on one opening Blizzard with 35 mana and no mana potions. The seed sweep that would turn (c) from S into V was BLOCKED.
+
+Recommendation: **accept the new line** for the rollout, after the coordinator either (1) runs seeds 12 to 15 on OLD and NEW when load allows (accept if both lines show a mixed GREEN/RED pattern), or (2) treats this row as not a rollout gate until it is made robust on the bot/scenario side, not the fork side (give the scenario mana potions or more mana, or assert aim hits over several seeds). No fork fix is indicated; `cmd select` and the vault/item verbs are ruled out.

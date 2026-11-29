@@ -20,6 +20,7 @@ owns:
   - "docs/probes/fight-row-rebase-2026-11-29.md"
 exclusive: []
 contracts: []
+result: "Not verified live (lab slot runs only). Verdict: upstream seed-step fidelity commits (20c8377d9, 134f4591b, b111ff329, 47b2c72bc) reshuffle the world from frame 0 and tip a one-Blizzard row; casts did not drop (window metric). Seed sweep BLOCKED by host load; accept the line after seeds 12-15 or de-gate the row."
 ---
 
 ## Description
@@ -33,6 +34,6 @@ Step 0 of image rollout 4 failed the fight row on the rebased fork d2d. Done whe
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Fight row per binary per seed (old eaba5280, new 6a0e3d85, upstream 10cc53438 where runnable), seeds 11-13 at least
-- [ ] #2 First divergence attributed to an upstream commit or a carried commit
-- [ ] #3 Verdict and recommendation (accept / fix our patch / wait for upstream) in the probe doc
+- [x] #2 First divergence attributed to an upstream commit or a carried commit
+- [x] #3 Verdict and recommendation (accept / fix our patch / wait for upstream) in the probe doc
 <!-- AC:END -->
