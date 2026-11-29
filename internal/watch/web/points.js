@@ -96,13 +96,20 @@
     if (key === bkey) return; // nothing changed: keep the DOM, the focus and the open details as they are
     bkey = key; bview = b;
     var st = b.state || {};
-    $('bmeta').textContent = st.locked ? 'locked' : (b.autoAlloc ? 'on' : 'off');
+    $('bmeta').textContent = st.locked ? (st.autoSpend === false ? 'locked, paused' : 'locked') : (b.autoAlloc ? 'on' : 'off');
     var line = st.locked
       ? 'Locked to ' + (st.label || st.build) + ' since level ' + st.lockedAtLevel + '. Respec to change.'
       : 'No build chosen: points are banked for you. Choose a build and the hero puts every new point where it says.';
     $('bstate').textContent = line;
     var off = $('boffnote'); off.hidden = !!b.autoAlloc;
-    off.textContent = b.autoAlloc ? '' : 'Auto-allocation is off (knob agency.autoAlloc): you can read about the builds here, but choosing one stays closed until it is on.';
+    off.textContent = b.autoAlloc ? '' : 'Auto-allocation is not available on this bot: you can read about the builds here, but choosing one stays closed.';
+    var asp = $('bautospend');
+    if (asp) {
+      clear(asp);
+      var sw = BC.autoSpendNode(document, st, { onToggle: setAutoSpend });
+      asp.hidden = !sw;
+      if (sw) asp.appendChild(sw);
+    }
     var u = b.unspent || {};
     var act = $('bact');
     if (act) {
@@ -152,6 +159,15 @@
       say(j.ok ? '' : (j.reason || j.error || ('error ' + j.status)));
       loadBuild(); $('t-build').focus();
     }).catch(function () { say('the answer route is not reachable'); });
+  }
+  // The Auto-spend switch names the revision it was read at; a stale one (409 conflict) re-reads the state and says why.
+  function setAutoSpend(on, btn) {
+    var st = (bview && bview.state) || {};
+    btn.disabled = true;
+    post('/api/hero/build/autospend', { on: on, rev: st.rev || 0 }).then(function (j) {
+      say(j.ok ? '' : (j.reason || j.error || ('error ' + j.status)));
+      bkey = ''; loadBuild();
+    }).catch(function () { btn.disabled = false; say('the answer route is not reachable'); });
   }
   function loadBuild() {
     if (sheet) return; // a sheet is open: do not redraw under it

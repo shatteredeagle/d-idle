@@ -572,19 +572,10 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 
 	// missiles on top of us
 	if t.DodgeRadius > 0 && f.mv != nil && f.mayEvade() && f.evadeOK(st) && now.Sub(f.lastDodge) > 1200*time.Millisecond && st.dodges < 40 {
-		var near []input.Point
-		var inc Incoming
-		if t.ThreatDodge != 0 {
-			inc = RankIncoming(snap, threatTable, float64(t.DodgeRadius), float64(t.DodgeReactMs)/1000)
-			near = inc.Dodge
-		} else {
-			for _, m := range hostileMissiles(snap) {
-				if pdist(me, m) < float64(t.DodgeRadius) {
-					near = append(near, m)
-				}
-			}
-		}
-		if pt, ok := awayPoint(me, near, nil, t.DodgeRadius+4, f.valid); ok {
+		// threat model (combat.threatDodge graduated 2026-11-29): only missiles that can be dodged in DodgeReactMs; a class
+		// missing from the table is dodged as before
+		inc := RankIncoming(snap, threatTable, float64(t.DodgeRadius), float64(t.DodgeReactMs)/1000)
+		if pt, ok := awayPoint(me, inc.Dodge, nil, t.DodgeRadius+4, f.valid); ok {
 			f.lastDodge = now
 			st.dodges++
 			f.decision(st, "dodge", "missile on top of us")

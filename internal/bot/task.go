@@ -368,11 +368,11 @@ func (e taskEnv) World(ctx context.Context) (task.World, error) {
 		w.MercAlive, w.MercKnown = task.MercAlive()
 	}
 	w.Caster = p.Class.Caster()
+	w.BoardSM = r.questBoardOn()
 	bt := r.e.Tune.Boss
 	w.BRHigh = p.Class == d2.Sorceress || p.Class == d2.Druid || p.Class == d2.Amazon
 	w.BR = task.BRKnobs{CasterLevel: bt.BRCasterLevel, MeleeLevel: bt.BRMeleeLevel, Potions: bt.BRPotions, ManaPotions: bt.BRManaPotions, TPCharges: bt.BRTPCharges, Gold: bt.BRGold}
 	w.BRWaitLevel = l.br.waitLvl
-	w.BoardSM = !r.boardLegacy()
 	if g := r.gearVerdict(s); g.Gated {
 		w.Gated, w.GatedWhy, w.SafeArea = true, g.Reason, task.Area(r.safeFarmArea(s))
 		if !g.Naked && w.Potions == 0 && w.Gold > 0 {

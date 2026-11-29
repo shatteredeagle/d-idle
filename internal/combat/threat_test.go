@@ -117,6 +117,32 @@ func TestThreatKillsFastShooterFirst(t *testing.T) {
 	}
 }
 
+// combat.threatDodge graduated: the fighter's hostile context always carries the reaction budget, so the owner of a
+// missile too fast to dodge is fought first on the default tuning, for a caster and a melee class alike.
+func TestThreatModelOnByDefaultTwoBuilds(t *testing.T) {
+	tbl := threatTable
+	threatTable = testThreats()
+	defer func() { threatTable = tbl }()
+	cat := MapCatalog{Monsters: map[int]*data.Monster{7: {Key: "sk_archer", Killable: true, Ranged: true}, 3: {Key: "zombie", Killable: true}}}
+	for _, cls := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		h := newHarness(t)
+		h.f.cat = cat
+		p := &d2.Player{ID: 1, Class: cls, X: 100, Y: 100, Area: 5}
+		hc := h.f.hostileCtx(p)
+		if want := float64(env.DefaultCombatTuning().DodgeReactMs) / 1000; want <= 0 || hc.ThreatReactSec != want {
+			t.Fatalf("%v: ThreatReactSec %v, want %v", cls, hc.ThreatReactSec, want)
+		}
+		snap := &d2.Snapshot{State: d2.StateInGame, Player: p,
+			Monsters: []d2.Unit{{ID: 10, Class: 7, Mode: 1, X: 112, Y: 100}, {ID: 11, Class: 3, Mode: 1, X: 102, Y: 100}},
+			Missiles: []d2.Unit{{Class: 30, OwnerType: 1, OwnerID: 10, X: 103, Y: 100}}}
+		for _, hs := range Hostiles(snap, hc) {
+			if hs.KillFast != (hs.Unit.ID == 10) {
+				t.Errorf("%v: unit %d KillFast %v", cls, hs.Unit.ID, hs.KillFast)
+			}
+		}
+	}
+}
+
 func TestRunnerAndStander(t *testing.T) {
 	for ai, want := range map[string]bool{"Zombie": true, "Brute": true, "BloodHawk": true, "Fallen": false, "Skeleton": false, "Goatman": false} {
 		if got := Runs(&data.Monster{AI: ai}); got != want {

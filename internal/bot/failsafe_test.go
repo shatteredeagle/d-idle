@@ -304,31 +304,24 @@ func TestGameLostRestartFailureIsFatal(t *testing.T) {
 }
 
 // Card refusalpark: a stall made only of refusals skips the game restart (rung 4) and ends in the visible pause; the
-// same stall without refusals, or with the knob off, still restarts (TestFailsafeTravelWithNoProgress). Only coded
+// same stall without refusals still restarts (TestFailsafeTravelWithNoProgress). Only coded
 // refusals count: a stall of steps that failed without a code (a walk, a dialogue, a path error: the game stopped taking
-// input) still restarts with the knob on (fable review 2 finding 2, card fix2).
+// input) still restarts (fable review 2 finding 2, card fix2).
 func TestFailsafeRung4SkippedForRefusalOnlyStall(t *testing.T) {
 	coded := task.Result{Outcome: task.OutRetry, StepID: "x", Kind: task.KindDanger, Code: "needs_level", Err: task.Errorf(task.KindDanger, "not ready: too weak")}
 	uncoded := task.Result{Outcome: task.OutRetry, StepID: "x", Kind: task.KindTimeout, Err: task.Errorf(task.KindTimeout, "walk failed: no movement")}
 	for _, tc := range []struct {
 		name    string
 		class   d2.Class
-		on      bool
 		res     task.Result
 		restart bool
 	}{
-		{"coded refusals, knob on", d2.Sorceress, true, coded, false},
-		{"coded refusals, knob on, Paladin", d2.Paladin, true, coded, false},
-		{"coded refusals, knob off", d2.Sorceress, false, coded, true},
-		{"failed steps without a code, knob on", d2.Sorceress, true, uncoded, true},
-		{"failed steps without a code, knob on, Paladin", d2.Paladin, true, uncoded, true},
+		{"coded refusals", d2.Sorceress, coded, false},
+		{"coded refusals, Paladin", d2.Paladin, coded, false},
+		{"failed steps without a code", d2.Sorceress, uncoded, true},
+		{"failed steps without a code, Paladin", d2.Paladin, uncoded, true},
 	} {
-		on := tc.on
-		g := failsafeRig(t, func(c *Config, d *Deps, tu *env.Tuning) {
-			if on {
-				tu.Quests.RefusalPark = 1
-			}
-		})
+		g := failsafeRig(t)
 		g.w.set(func(w *world) { w.class = tc.class })
 		g.mover.exitBlock = true
 		g.run()

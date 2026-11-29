@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -122,6 +123,11 @@ type Settings struct {
 	// the hero level when it took over.
 	Plan        string `json:"plan,omitempty"`
 	PlanAtLevel int    `json:"planAtLevel,omitempty"`
+	// Paused is the player's per-hero Auto-spend switch, stored inverted so that a file without it (and every new lock)
+	// means on: while paused the locked build spends nothing and the points bank. Rev counts saved changes; a toggle
+	// names the Rev it was made against and a stale one is refused.
+	Paused bool `json:"autoSpendPaused,omitempty"`
+	Rev    int  `json:"rev,omitempty"`
 }
 
 // Store reads and writes Settings; safe for concurrent use.
@@ -166,6 +172,7 @@ func (s *Store) update(f func(*Settings) bool) (bool, error) {
 	if !f(&cur) {
 		return false, nil
 	}
+	cur.Rev++
 	if s.path == "" {
 		s.mem = cur
 		return true, nil
@@ -199,6 +206,7 @@ func (s *Store) LockBuild(name string, level int, now time.Time) (changed bool, 
 			return false
 		}
 		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt, c.Changed = name, true, level, now, now
+		c.Paused = false
 		return true
 	})
 }
@@ -213,6 +221,30 @@ func (s *Store) SetPlan(table string, level int, now time.Time) error {
 		return true
 	})
 	return err
+}
+
+// ErrStale is returned by SetAutoSpend when the settings moved since the caller read them.
+var ErrStale = errors.New("stale revision")
+
+// SetAutoSpend stores the Auto-spend switch when rev is the current revision and returns the settings after the call.
+func (s *Store) SetAutoSpend(on bool, rev int, now time.Time) (out Settings, changed bool, err error) {
+	stale := false
+	changed, err = s.update(func(c *Settings) bool {
+		if c.Rev != rev {
+			stale = true
+		} else if c.Paused == on {
+			c.Paused, c.Changed = !on, now
+			out = *c
+			out.Rev++
+			return true
+		}
+		out = *c
+		return false
+	})
+	if err == nil && stale {
+		err = ErrStale
+	}
+	return out, changed, err
 }
 
 // ClearBuild is what a paid respec does (the respec card calls it after the game took the refund): the build and the

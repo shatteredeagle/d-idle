@@ -78,7 +78,34 @@
 | dark-resource.pointsDecisions | deferred | - | `data/darklaunch/resource.pointsDecisions.json` | - |
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
 | gradwave-bot | proposed | - | `internal/env/tuning_bot.go`<br>`internal/env/retired_bot_portalGuard.go`<br>`internal/combat/castguard.go`<br>`internal/combat/castguard_test.go`<br>`internal/combat/decide_prop_test.go`<br>`internal/combat/safety.go`<br>`internal/resource/castguard.go`<br>`tools/knobdump/main.go`<br>`tools/provingground/`<br>`data/darklaunch/bot.portalGuard.json`<br>`backlog/tasks/task-1258 - dark-bot.portalGuard-ledger-mirror.md` | - |
+| gradwave-quests | proposed | - | `internal/env/tuning_quests.go`<br>`internal/env/tuning_quests_legacy_test.go`<br>`internal/env/retired_quests_boardSM.go`<br>`internal/env/retired_quests_refusalPark.go`<br>`internal/env/retired_quests_resumeAfterDeaths.go`<br>`internal/bot/loop.go`<br>`internal/bot/questauto.go`<br>`internal/bot/questboard.go`<br>`internal/bot/task.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/fix2_test.go`<br>`internal/bot/kitplan_test.go`<br>`internal/bot/failsafe_test.go`<br>`internal/task/world.go`<br>`internal/task/gate.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/resume_test.go`<br>`internal/questboard/desk_reason.go`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/questboard.md`<br>`data/darklaunch/quests.boardSM.json`<br>`data/darklaunch/quests.refusalPark.json`<br>`data/darklaunch/quests.resumeAfterDeaths.json`<br>`backlog/tasks/task-1269 - dark-quests.boardSM-ledger-mirror.md`<br>`backlog/tasks/task-1270 - dark-quests.refusalPark-ledger-mirror.md`<br>`backlog/tasks/task-1271 - dark-quests.resumeAfterDeaths-ledger-mirror.md` | - |
+| autoallocgrad | proposed | - | `internal/points/`<br>`internal/watch/`<br>`internal/env/`<br>`cmd/d2bot/`<br>`tools/uishots/`<br>`tools/provingground/scenarios/`<br>`data/darklaunch/`<br>`docs/autoalloc.md`<br>`docs/knobs.md`<br>`docs/points.md`<br>`backlog/tasks/task-1252 - dark-agency.autoAlloc-ledger-mirror.md`<br>`tools/provingground/golden/` | - |
+| skp-paladin-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-sorceress-cold | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skb-paladin-dead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/`<br>`docs/probes/` | - |
+| skb-sorc-lightning | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/leveler/`<br>`docs/probes/` | - |
+| skp-amazon-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-amazon-javelin | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-amazon-multishot | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-assassin-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-barbarian-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
+| skp-barbarian-frenzy | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-barbarian-warcry | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-druid-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-druid-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-druid-tornado | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-necromancer-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-necromancer-bonespear | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-necromancer-poisonnova | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-necromancer-summoner | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-paladin-hammerdin | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-paladin-hammerdinzeal | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-sorceress-blizzard | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
+| skillmatrix | proposed | - | `docs/skill-proof-matrix.md`<br>`tools/skillmatrix/`<br>`docs/probes/`<br>`backlog/tasks/`<br>`backlog/milestones/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -197,14 +224,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 086c8122a 11-29 14:29 `Merge agent/skillmatrix: Merge branch 'main' into skillmatrix` (skillmatrix)
+- d68bdc669 11-29 14:29 `Merge agent/autoallocgrad: Merge branch 'main' into autoallocgrad` (autoallocgrad)
+- 528843a1b 11-29 14:26 `Merge branch 'main' into skillmatrix` (-)
+- cc611b48c 11-29 14:26 `Merge branch 'main' into autoallocgrad` (-)
+- f72b2e5aa 11-29 14:16 `Merge agent/gradwave-quests: Merge branch 'main' into gradwave-quests` (gradwave-quests)
+- 1681de217 11-29 14:13 `Merge branch 'main' into gradwave-quests` (-)
+- 635b5f0ad 11-29 14:08 `Merge agent/gradwave-combat: gradwave-combat: card owns the mirror cards it moves to Done` (gradwave-combat)
 - c5c7131eb 11-29 14:01 `Merge agent/gradwave-bot: gradwave-bot: card owns the mirror cards it moves to Done` (gradwave-bot)
 - e2519c6d3 11-29 13:58 `Merge agent/gradwave: gradwave: card owns the mirror cards it moves to Done` (gradwave)
 - 0de6ac282 11-29 13:28 `Merge agent/darkstatus: darkstatus: Dark status for dark-launch ledger mirror cards (TASK-1286)` (darkstatus)
-- 02a5c5c1d 11-29 13:11 `Merge agent/backlogstates2: backlogstates2: Queued and Verify statuses, dependencies, Definition of Done defaults rebuilt on the milestone code (TASK-1278..1280)` (backlogstates2)
-- 416065f75 11-29 13:01 `Merge agent/milestonefix: backlog: fill the milestone on task-1249 and task-1277 (check.py was failing)` (milestonefix)
-- 8fd2b9034 11-29 12:54 `Merge agent/fightrowdiag: Merge branch 'main' into fightrowdiag` (fightrowdiag)
-- a22e9946b 11-29 12:52 `Merge branch 'main' into fightrowdiag` (-)
-- 3065c97e6 11-29 12:50 `Merge agent/milestones: Merge branch 'main' into milestones` (milestones)
-- e663e6107 11-29 12:48 `Merge branch 'main' into milestones` (-)
-- 697c6c360 11-29 12:48 `Merge agent/backlogweb: Merge branch 'main' into backlogweb` (backlogweb)
 <!-- statusgen:end -->
