@@ -221,3 +221,26 @@ func wordsKnown(ws []Word) bool {
 	}
 	return true
 }
+
+var (
+	tacOnce sync.Once
+	tacUses []useRow
+)
+
+// Labels lists the editor labels of the slot uses the word may narrow (the uses rows of tactics.json), so the page can
+// offer a word only on a fitting slot without naming a purpose.
+func (d WordDef) Labels() []string {
+	tacOnce.Do(func() {
+		var t tactics
+		if json.Unmarshal(tacticsJSON, &t) == nil {
+			tacUses = t.Uses
+		}
+	})
+	var out []string
+	for _, u := range tacUses {
+		if d.AppliesTo(u.Purpose) && u.Label != "" && !slices.Contains(out, u.Label) {
+			out = append(out, u.Label)
+		}
+	}
+	return out
+}

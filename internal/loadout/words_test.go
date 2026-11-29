@@ -8,6 +8,18 @@ import (
 	"d2lod-bot/internal/delivery"
 )
 
+func TestWordLabels(t *testing.T) {
+	w, _ := ShippedWords()
+	far, _ := w.Word("far")
+	hurt, _ := w.Word("hurt")
+	if l := far.Labels(); !slices.Contains(l, "Attack") || slices.Contains(l, "Keep up") {
+		t.Errorf("far: %v", l)
+	}
+	if l := hurt.Labels(); !slices.Contains(l, "Keep up") || !slices.Contains(l, "Aura") || slices.Contains(l, "Curse") {
+		t.Errorf("hurt: %v", l)
+	}
+}
+
 func TestShippedWordsLoad(t *testing.T) {
 	w, err := ShippedWords()
 	if err != nil {
