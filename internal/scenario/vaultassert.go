@@ -52,6 +52,24 @@ func VaultJournal(ev, code, id string) (string, bool) {
 	return strings.TrimSpace(fmt.Sprintf("%s %s %s", w, code, id)), true
 }
 
+// TabsJournal words the tab events of the vault log (loot.vaultTabs): `moved` (one line per accepted batch, a refused one
+// writes nothing), `missed <reason>` (a drop no tab could take: reason nowhere) and `tab <reason>` (a purchase or a change
+// of a tab; the starter tabs written on first use are not a result and give nothing).
+func TabsJournal(ev, reason string) (string, bool) {
+	switch ev {
+	case "move":
+		return "moved", true
+	case "miss":
+		return strings.TrimSpace("missed " + reason), true
+	case "tab":
+		if reason == "" || reason == "starter" {
+			return "", false
+		}
+		return "tab " + reason, true
+	}
+	return "", false
+}
+
 // JournalFromBotLog maps a bot log line to the journal line `skipped (full)` and `equipped ...`, nothing else.
 func JournalFromBotLog(text string) (string, bool) {
 	switch {
@@ -234,10 +252,11 @@ func BuildJournal(storeLog []byte, seedSeq int64, botLog []byte) []string {
 	code := map[string]string{}
 	for _, l := range strings.Split(string(storeLog), "\n") {
 		var e struct {
-			Seq  int64  `json:"seq"`
-			Ev   string `json:"ev"`
-			ID   string `json:"id"`
-			Item *struct {
+			Seq    int64  `json:"seq"`
+			Ev     string `json:"ev"`
+			ID     string `json:"id"`
+			Reason string `json:"reason"`
+			Item   *struct {
 				Code string `json:"code"`
 			} `json:"item"`
 		}
@@ -251,6 +270,8 @@ func BuildJournal(storeLog []byte, seedSeq int64, botLog []byte) []string {
 			continue
 		}
 		if w, ok := VaultJournal(e.Ev, code[e.ID], e.ID); ok {
+			out = append(out, w)
+		} else if w, ok := TabsJournal(e.Ev, e.Reason); ok {
 			out = append(out, w)
 		}
 	}

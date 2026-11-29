@@ -304,10 +304,13 @@ type Trigger struct {
 
 // APICall is one request of Trigger.API. Path starts with /api/; the body is sent as JSON.
 type APICall struct {
-	After  int            `json:"after_s"`
-	Method string         `json:"method,omitempty"` // default POST
-	Path   string         `json:"path"`
-	Body   map[string]any `json:"body,omitempty"`
+	After  int    `json:"after_s"`
+	Method string `json:"method,omitempty"` // default POST
+	// Listener is "answer" (default: the bot's answer listener, where the POST routes are) or "view" (the viewer listener:
+	// the GET routes such as /api/vault/shop, whose `locked` field is the reveal state).
+	Listener string         `json:"listener,omitempty"`
+	Path     string         `json:"path"`
+	Body     map[string]any `json:"body,omitempty"`
 }
 
 // TappedQuest is the quest id the board driver taps ("" when the scenario has no driver).
@@ -466,6 +469,9 @@ func (s Scenario) Validate() error {
 	for i, c := range s.Trigger.API {
 		if !strings.HasPrefix(c.Path, "/api/") || c.After < 0 || (c.Method != "" && c.Method != "GET" && c.Method != "POST") {
 			return fmt.Errorf("%s: trigger.api[%d]: want path /api/..., after_s >= 0, method GET or POST", at, i)
+		}
+		if c.Listener != "" && c.Listener != "answer" && c.Listener != "view" {
+			return fmt.Errorf("%s: trigger.api[%d]: listener %q (want answer or view)", at, i, c.Listener)
 		}
 	}
 	if s.Trigger.RestartNewRelease && s.Trigger.RestartAtS <= 0 {

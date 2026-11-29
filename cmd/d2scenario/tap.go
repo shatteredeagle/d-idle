@@ -319,7 +319,11 @@ func runAPICalls(ctx context.Context, base, view, token string, calls []scenario
 			continue
 		}
 		b, _ := json.Marshal(body)
-		req, _ := http.NewRequestWithContext(ctx, method, base+path, bytes.NewReader(b))
+		root := base
+		if c.Listener == "view" {
+			root = view
+		}
+		req, _ := http.NewRequestWithContext(ctx, method, root+path, bytes.NewReader(b))
 		req.Header.Set("Authorization", "Bearer "+token)
 		req.Header.Set("Content-Type", "application/json")
 		resp, err := client.Do(req)
@@ -348,6 +352,7 @@ func runAPICalls(ctx context.Context, base, view, token string, calls []scenario
 func resolveCall(ctx context.Context, client *http.Client, view, token string, c scenario.APICall, vaultIDs []string) (string, map[string]any, error) {
 	r := scenario.Resolver{VaultIDs: vaultIDs}
 	need := scenario.NeedsInventory(c.Body)
+	needVer := scenario.NeedsVaultVer(c.Body)
 	deadline := time.Now().Add(20 * time.Second)
 	for {
 		status := 0
@@ -360,6 +365,20 @@ func resolveCall(ctx context.Context, client *http.Client, view, token string, c
 				resp.Body.Close()
 			}
 		}
+		if needVer { // the version of the vault now, for a tab move planned against it
+			req, _ := http.NewRequestWithContext(ctx, "GET", view+"/api/vault?limit=1", nil)
+			req.Header.Set("Authorization", "Bearer "+token)
+			if resp, err := client.Do(req); err == nil {
+				b, _ := io.ReadAll(io.LimitReader(resp.Body, 4<<20))
+				resp.Body.Close()
+				if v, ok := scenario.JSONPath(b, "tabs.version"); ok {
+					if f, isNum := v.(float64); isNum {
+						ver := uint64(f)
+						r.VaultVer = &ver
+					}
+				}
+			}
+		}
 		path, err := r.ResolveString(c.Path)
 		if err == nil {
 			var body map[string]any
@@ -367,7 +386,7 @@ func resolveCall(ctx context.Context, client *http.Client, view, token string, c
 				return path, body, nil
 			}
 		}
-		if !need || time.Now().After(deadline) || ctx.Err() != nil {
+		if !(need || needVer) || time.Now().After(deadline) || ctx.Err() != nil {
 			return "", nil, fmt.Errorf("%w (GET /api/inventory: HTTP %d, %d bytes)", err, status, len(r.Inventory))
 		}
 		select {
