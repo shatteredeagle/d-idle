@@ -15,13 +15,13 @@ func TestRouteGuardHopIsTypedRefusal(t *testing.T) {
 		g.w.set(func(w *world) { w.area = 3; w.class = class })
 		g.r.poll()
 		s := g.r.latest()
-		err := g.r.routeGuardHop(s, 25) // Forgotten Tower: guarded, no merc, clvl 14 < 15
+		err := g.r.routeGuardHop(s, 25, 0) // Forgotten Tower: guarded, no merc, clvl 14 < 15
 		var ref *Refused
 		if !errors.As(err, &ref) || !errors.Is(err, errAreaGated) || ref.Need != "route_closed" || ref.Wake == "" {
 			t.Fatalf("%v: %v", class, err)
 		}
 		g.r.e.Tune.Bot.TypedOutcome = 0
-		if err := g.r.routeGuardHop(s, 25); errors.As(err, &ref) || !errors.Is(err, errAreaGated) {
+		if err := g.r.routeGuardHop(s, 25, 0); errors.As(err, &ref) || !errors.Is(err, errAreaGated) {
 			t.Fatalf("%v knob off: %v", class, err)
 		}
 	}
