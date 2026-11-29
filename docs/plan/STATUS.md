@@ -108,6 +108,7 @@
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
 | tabsscen | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`internal/scenario/`<br>`tools/uishots/`<br>`tools/uishots.sh`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tablisten_test.go` | - |
+| wordsdata | proposed | - | `data/loadout/`<br>`internal/loadout/` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -248,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 67bdc7b0b 11-29 08:39 `Merge agent/wordsdata: wordsdata: card result` (wordsdata)
 - badfeff4d 11-29 08:00 `Merge agent/tabsscen: Merge branch 'main' into tabsscen` (tabsscen)
 - bdd92722b 11-29 07:58 `Merge branch 'main' into tabsscen` (-)
 - 7cff0a13d 11-29 07:49 `Merge agent/fromsave: fromsave: pre.from_save stages a hero save set from a lab corpus (TASK-1235)` (fromsave)
@@ -257,5 +259,4 @@
 - 3237850ae 11-29 06:55 `Merge remote-tracking branch 'origin/main' into agent/sorcproof` (-)
 - 108bba3c6 11-29 05:56 `Merge agent/loadoutapi: loadoutwire, loadouteditor: docs/loadout.md, cards ticked with results (offline only)` (loadoutapi)
 - 857711c89 11-29 05:26 `Merge agent/loadoutcore: Merge branch 'main' into loadoutcore` (loadoutcore)
-- 16ce3060e 11-29 05:25 `Merge branch 'main' into loadoutcore` (-)
 <!-- statusgen:end -->

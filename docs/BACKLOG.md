@@ -1763,6 +1763,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/imgroll3-cont2: Merge branch 'main' into imgroll3-cont2 (merged 2026-11-29) <!--sg:agent/imgroll3-cont2-->
 - fromsave: pre.from_save stages a hero save set from a lab corpus (TASK-1235, merged 2026-11-29, acceptance 3 of 3): Offline: corpus set staged as a verified copy, provenance and sha in result and ledger, created is CHEATED; unit tests only, NOT verified live (d2d load of a staged save is U). <!--sg:agent/fromsave-->
 - tabsscen: vault tabs scenarios on real fields, section 13 set, click flows (TASK-1234, merged 2026-11-29, acceptance 5 of 5) <!--sg:agent/tabsscen-->
+- wordsdata: loadout condition word table and loader (TASK-1236, merged 2026-11-29, acceptance 3 of 3): Built, verified offline, not live (behaviour-neutral: no executor reads a word). data/loadout/words.json holds seven words (tough, groups, hurt, opening, mana, close, far) with a one-line meaning, the slot purposes each may narrow, the engine predicate, the ... <!--sg:agent/wordsdata-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
