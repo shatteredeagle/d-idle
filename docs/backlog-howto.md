@@ -156,7 +156,15 @@ Statuses and labels cannot be added by the CLI: hand-edit `backlog/config.yml`. 
 
 ## Drift report
 
-`python3 -I tools/backlog/drift.py [--repo DIR] [--ref origin/main] [--days 14]` is read-only (it never edits a task and exits 0 always). One line per finding, `<code> TASK-N <card> [<status>]: <what>`: A = Proposed/In Progress with every acceptance box ticked; B = Done with an unticked box; C = In Progress whose `owns:` paths have no commit on the ref in the last 14 days; D = a merge subject on the ref names the task (`Merge agent/<card>`, `task-N`) but the task is not Done. `--json` prints one object `{"ref", "total", "counts": {"A".."D": n}, "ids": {"A".."D": [TASK-N, ...]}}` for a timer or loop. The dispatcher tick prints `DRIFT n tasks` plus the first three lines under `--delta` when the count changed. Tests: `python3 -I tools/backlog/test_drift.py`. V (ran on this repo and on a temp-repo fixture).
+`python3 -I tools/backlog/drift.py [--repo DIR] [--ref origin/main] [--days 14]` is read-only (it never edits a task and exits 0 always). One line per finding, `<code> TASK-N <card> [<status>]: <what>`: A = Proposed/In Progress with every acceptance box ticked; B = Done with an unticked box; C = In Progress whose `owns:` paths have no commit on the ref in the last 14 days; D = a merge subject on the ref names the task (`Merge agent/<card>`, `task-N`) but the task is not Done; E = In Progress with no sign of life for 14 days (no commit on its `agent/<card>` branch, no commit on the ref whose subject starts with the card or names the task, no open entry in the merge queue; commits to shared `owns:` paths do not count, other cards touch them). `--json` prints one object `{"ref", "total", "counts": {"A".."E": n}, "ids": {"A".."E": [TASK-N, ...]}}` for a timer or loop. The dispatcher tick prints `DRIFT n tasks` plus the first three lines under `--delta` when the count changed. Tests: `python3 -I tools/backlog/test_drift.py`. V (ran on this repo and on a temp-repo fixture).
+
+## The board and the In Progress rule
+
+`backlog board` (the TUI) shows `TASK-N - title` columns; every id starts with `TASK-`, so the card key is hard to see. `backlog/config.yml` now sets `max_column_width: 60` (any positive integer is accepted by 1.55.3, default 80; V from the binary's config parser, the TUI itself needs a terminal and was not rendered here). `task_prefix` stays `task`: renaming the ids is out of scope.
+
+`python3 -I tools/backlog/board.py [--json] [--new 10] [--days 7] [--done-list 10]` prints a plain text board that leads with the card key: In Progress first (card, boxes, title, branch, last activity, merge-queue status from `~/.cache/d2-mergeq/queue.jsonl`, read-only), then Proposed and To Do counts with the newest cards, then the Done count of the last 7 days. Tests: `python3 -I tools/backlog/test_board.py`.
+
+In Progress means an active branch or a queue entry; anything else is Deferred or Proposed. `python3 -I tools/backlog/reap_stale.py` (dry run) lists In Progress cards that drift.py reports as category E; `--apply` sets them to Deferred and appends one note line to the card (set a card back to In Progress when work restarts). Work that is merged but has boxes left over is not In Progress either: remove or carry the live-check boxes as under Status rules, or park the rest as its own Proposed card.
 
 ## Status rules
 

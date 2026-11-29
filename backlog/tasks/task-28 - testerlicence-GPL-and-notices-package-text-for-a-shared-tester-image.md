@@ -1,11 +1,11 @@
 ---
 id: TASK-28
 title: 'testerlicence: GPL package for the d.idle fork shipped with its source'
-status: In Progress
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-06T14:27:00Z'
-updated_date: '2026-11-07T14:24:00Z'
+updated_date: '2026-11-29T17:19:00Z'
 labels:
   - container
   - feature
@@ -39,3 +39,5 @@ Done when: docs/tester-licence.md: NOTICE and SOURCE.txt text (without the NOT F
 - [ ] #1 docs/tester-licence.md: NOTICE and SOURCE.txt text (without the NOT FOR DISTRIBUTION line), the written offer, the list of what ships (fork source tarball at the pinned ref, vendor inputs with hashes, build recipe, our source tarball, licence files), Ubuntu package source pointer, Freepik icon question, game data never shipped
 - [x] #2 the explicit USER DECISION list: ADR 0003 amendment first, GPL reviewer named or waived, when the d.idle fork repo is made public, whether lab and cheat verbs are stripped or flag-gated, the user's go on the day of the first copy; no legal advice claimed; nothing is published or posted
 <!-- AC:END -->
+
+Deferred 2026-11-29: In Progress since 2026-11-07 with no commit or branch since (22 days idle, not in the merge queue); box 1 (docs/tester-licence.md) still open. Set back to In Progress when work restarts.
