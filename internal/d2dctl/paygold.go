@@ -63,6 +63,22 @@ type Pay struct {
 	Instance  string
 	Character string
 	Measured  func() bool
+	// ReasonPrefix starts the ledger reason and the order id follows it: "" is the gold reveal's ReasonReveal, the tab
+	// shop sets ReasonShop (ADR 0029 amended 2026-11-28).
+	ReasonPrefix string
+}
+
+// Ledger reason prefixes of the player-paid vault costs (ADR 0029).
+const (
+	ReasonReveal = "vault gold reveal order "
+	ReasonShop   = "player vault shop order "
+)
+
+func (p *Pay) reason(order string) string {
+	if p.ReasonPrefix == "" {
+		return ReasonReveal + order
+	}
+	return p.ReasonPrefix + order
 }
 
 func measuredNow(f func() bool) bool {
@@ -88,7 +104,7 @@ func (p *Pay) PayGold(ctx context.Context, amount int, order string) (PayResult,
 	}
 	verb := fmt.Sprintf("debug paygold %d %s", amount, order)
 	e := cheat.Entry{Time: time.Now().UTC(), Actor: p.Actor, Instance: p.Instance, Character: p.Character, Kind: KindD2DDebug,
-		Params: map[string]any{"verb": "debug paygold", "amount": amount, "order": order}, Reason: "vault gold reveal order " + order}
+		Params: map[string]any{"verb": "debug paygold", "amount": amount, "order": order}, Reason: p.reason(order)}
 	if err := p.Ledger.Append(e); err != nil { // before anything is sent
 		return PayResult{}, err
 	}
