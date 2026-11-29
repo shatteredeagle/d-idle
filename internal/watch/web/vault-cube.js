@@ -78,6 +78,7 @@ export function mountCube(d) {
   panel.id = 'vc-panel';
   const tabName = (id) => {
     if (id === 'shelf') return C.shelf;
+    if (id === 'cube') return C.cubeWhere;
     const t = S.tv && S.tv.tabs.find((x) => x.id === id);
     return t ? tabTitle(t, S.tv.tabs.indexOf(t), T.tabs || {}) : id;
   };
@@ -196,7 +197,7 @@ export function mountCube(d) {
     b.addEventListener('pointerdown', (e) => {
       if (!S.hub) return;
       const cl = cellAt(g.getBoundingClientRect ? g.getBoundingClientRect() : null, S.v.cols || 3, S.v.rows || 4, e.clientX, e.clientY);
-      S.hub.start({ ids: [s.id], code: s.code, w: s.w, h: s.h, gx: cl ? cl.x - s.x : 0, gy: cl ? cl.y - s.y : 0, from: 'cube', item: r, onMoved: () => take([s.id]) }, e);
+      S.hub.start({ ids: [s.id], code: s.code, w: s.w, h: s.h, gx: cl ? cl.x - s.x : 0, gy: cl ? cl.y - s.y : 0, from: 'cube', item: r, onMoved: refresh }, e); // a vault move takes it out of the cube by itself
     });
     b.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && S.hub && !S.hub.dragging()) S.hub.peek(r); });
     b.addEventListener('click', () => { if (S.hub && S.hub.swallowed()) return; if (S.hub) S.hub.peek(r); });
@@ -235,12 +236,14 @@ export function mountCube(d) {
     const r = await d.send('POST', CUBE_ROUTE, body);
     const rep = r && r.body;
     if (rep && rep.cube) S.v = rep.cube;
-    if (rep && rep.ok) say('good', okText);
+    if (rep && rep.ok) { say('good', okText); reloadVault(); } // the vault frees or takes a cell: it reads again
     else say('bad', rep ? (C.refusals || {})[rep.code] || rep.error || T.noAnswer : T.noAnswer);
     await readRows();
     decorate(); draw(); markGrid();
     return !!(rep && rep.ok);
   }
+  function reloadVault() { if (doc.dispatchEvent && typeof CustomEvent !== 'undefined') doc.dispatchEvent(new CustomEvent('d2:vault-reload')); }
+  async function refresh() { await load(); decorate(); draw(); markGrid(); return true; }
   function nameOf(id) { const r = row(id) || (S.items || []).find((x) => x.id === id); return r ? r.name : id; }
   function put(ids, x, y) {
     if (!S.v || !ids || !ids.length) return null;

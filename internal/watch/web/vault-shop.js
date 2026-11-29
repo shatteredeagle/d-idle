@@ -101,7 +101,7 @@ export function mountShop(d) {
 
   // ---- the bar and the strip under it ----
   function onTabs(det) {
-    S.tv = det.view; S.tab = det.tab; S.items = det.items || [];
+    S.tv = det.view; S.tab = det.tab; S.items = det.items || []; S.ctl = det.ctl || null;
     const bar = det.bar;
     if (ext.parentNode !== bar.parentNode && bar.parentNode) bar.parentNode.insertBefore(ext, bar.nextSibling);
     if (!S.tv) { ext.hidden = true; return; }
@@ -110,7 +110,7 @@ export function mountShop(d) {
   }
   function decorate(bar) {
     if (!bar || !S.tv || !bar.querySelectorAll) return;
-    bar.querySelectorAll('.vs-mark, .vs-shopbtn').forEach((n) => n.remove());
+    for (const s of ['.vs-mark', '.vs-shopbtn', '.vs-filterbtn']) bar.querySelectorAll(s).forEach((n) => n.remove());
     for (const b of bar.querySelectorAll('.vt-tab[data-tab]')) {
       const t = tabById(b.dataset.tab);
       if (!t) continue;
@@ -120,6 +120,14 @@ export function mountShop(d) {
       } else if (t.kind === 'plain' && t.aff && unlocked() && needTier(t.aff, S.tv.affinity || { rows: [], rarities: [] }) > 0) {
         b.appendChild(el('small', 'vs-mark vs-aff', ST.affMark));
       }
+    }
+    if (filterOpen()) { // the filter's on/off lives in the pinned top bar (card vaultglue): it shows the state and opens the panel
+      const on = !!(S.lf.filter && S.lf.filter.on);
+      const fb = btn(ST.filterButton, 'vs-filterbtn', 'ghost'); fb.classList.add('vt-tab', 'vs-filterbtn'); fb.dataset.ctl = 'filter'; fb.dataset.on = on ? '1' : '';
+      const st = el('span', 'vs-fstate', on ? ST.filterBtnOn : ST.filterBtnOff); fb.appendChild(st);
+      fb.setAttribute('aria-label', fmt(ST.filterBtnLabel, { state: on ? ST.filterBtnOn : ST.filterBtnOff }));
+      fb.addEventListener('click', () => openFilter(fb));
+      (S.ctl || bar).appendChild(fb);
     }
     if (unlocked()) {
       const sb = btn(ST.shopButton, 'vs-shop', 'ghost'); sb.classList.add('vt-tab', 'vs-shopbtn'); sb.setAttribute('aria-label', ST.shopLabel);
