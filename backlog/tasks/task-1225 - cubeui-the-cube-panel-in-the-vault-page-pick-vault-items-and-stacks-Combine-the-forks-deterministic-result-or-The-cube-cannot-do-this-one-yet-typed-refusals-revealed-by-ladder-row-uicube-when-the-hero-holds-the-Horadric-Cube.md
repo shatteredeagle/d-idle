@@ -1,10 +1,15 @@
 ---
 id: TASK-1225
-title: 'cubeui: the cube panel in the vault page (pick vault items and stacks, Combine, the fork''s deterministic result or The cube cannot do this one yet, typed refusals), revealed by ladder row uicube when the hero holds the Horadric Cube'
-status: Proposed
+title: >-
+  cubeui: the cube panel in the vault page (pick vault items and stacks,
+  Combine, the fork's deterministic result or The cube cannot do this one yet,
+  typed refusals), revealed by ladder row uicube when the hero holds the
+  Horadric Cube
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T09:11:00Z'
+updated_date: '2026-11-29T10:01:00Z'
 labels:
   - watch
   - feature

@@ -98,7 +98,6 @@
 | imgroll3 | in-progress | - | `docs/probes/image-rollout3-2026-11-29.md` | - |
 | adr29 | proposed | - | `docs/adr/`<br>`docs/decisions.md` | - |
 | tabs-pg | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| cubeui | proposed | - | `internal/watch/web/vault-cube.js`<br>`internal/watch/web/vault.html`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault.css`<br>`internal/watch/vaultcubeui.go`<br>`internal/watch/vaultcubeui_test.go`<br>`internal/watch/testdata/vault_cube.mjs`<br>`internal/watch/assetbudget_test.go`<br>`internal/watch/funwire.go`<br>`data/unlocks/ladder.json`<br>`cmd/d2bot/cubewire.go`<br>`cmd/d2bot/cubewire_test.go`<br>`docs/vault.md`<br>`docs/ui-design-system.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
