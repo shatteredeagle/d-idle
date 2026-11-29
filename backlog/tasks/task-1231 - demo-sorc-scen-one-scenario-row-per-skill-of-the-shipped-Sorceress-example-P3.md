@@ -28,6 +28,10 @@ owns:
   - "data/capabilities/proven.json"
   - "internal/delivery/proven_test.go"
   - "backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md"
+  - "backlog/tasks/task-1233 - nav-tele-info-first-Teleport-hop-per-level-logs-at-info.md"
+  - "internal/nav/teleport.go"
+  - "internal/nav/nav.go"
+  - "internal/nav/teleport_infolog_test.go"
 exclusive:
   - "instance:pg-slots"
   - "d2d-control-socket"
