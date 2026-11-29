@@ -4,32 +4,13 @@
 
 ## Why one PR and not five
 
-All five claims change `components/rules/items/cube.cpp` and four of them `rules.cpp` / `item_gen.hpp`. Upstream's AGENTS.md section 5 asks for one open pull request per file, and allows a batch from one subsystem with one claim per commit, a row each, each commit standing alone. So the recommended shape is ONE pull request from the tip (`prep/I5`, six commits: the oracle, then I1..I5), opened from the public GitHub fork after the user's go. If the maintainer prefers them one at a time, `prep/I1` .. `prep/I5` are ready as a stack (each PR merges before the next opens). The maintainer asked for "the best solution": this is it, and the drafts' one-PR-per-claim order still holds inside the batch.
+All five claims change `components/rules/items/cube.cpp` and four of them `rules.cpp` / `item_gen.hpp`. Upstream's AGENTS.md section 5 asks for one open pull request per file. The user's direction (2026-11-29): ONE pull request from the tip (`prep/I5`: the oracle commit first, then I1..I5, one claim per commit). The commits are a stack: none of I2..I5 applies without the commits below it (independent verifier, V `git apply --check`), so the series can only be cut from the top (drop I5, then I4, ...), not one commit from the middle. The body says so.
 
 I6 (class affix) is dropped: no differential can show it on 1.14d's tables ([I6.md](I6.md)).
 
 ## Body (paste as is after the user's go; fill the ctest counts from the run)
 
 ---
-
-## What this adds
-
-Five fixes that make d2d's Horadric Cube and item maker match game.exe 1.14d. A Cube item no longer turns ethereal or gets sockets when the recipe does not ask for it. The socket recipes now give sockets, and the upgrade recipes give the upgraded base. Crafted items get their own roll, and recipes that name an affix give that affix.
-
-**Fidelity:** this makes d2d match game.exe. Differential below: 171,297 / 333,600 lines equal on main, 333,600 / 333,600 with this PR.
-
-## Why it was built
-
-d2d's own `docs/research/re/cube.md` "Gaps" lists most of these. Players notice them: socket recipes do nothing, upgrades eat the gems and return the same item, and crafted items have rare affix counts. We found them while checking Cube results against game.exe for an offline bot, and the fixes have run in our fork since 2026-11-28.
-
-## Other pertinent info
-
-- **Size:** six commits, about 190 lines of code plus about 160 lines of tests. The first commit adds the oracle (`drops.py igo` / `cube` and their `drop-dump` twins, about 300 lines). There is one claim per commit, so you can drop any one.
-- **How to review:** read the oracle commit first, then one claim at a time. Each claim row below has the command that re-checks it.
-- **Risk:** medium. Cube outputs and crafted items change, and each claim moves some seed draws. Drops, uniques, sets and plain rares do not change: the regression cells are equal before and after, and so are your `items` / `remade` / `rare` oracle modes.
-- **Turning it off:** not needed. This is game.exe behaviour, not an option.
-- **Not included:** the AutoMagic class-affix filter. It cannot change anything with 1.14d's tables.
-- **Verified:** emulator differential on 203 cells (333,600 items), `test_cube`, the item unit tests and `pr_guard`. **Not run:** the whole `ctest` and a live transmute in the game.
 
 ## What changes
 
@@ -48,7 +29,9 @@ The Cube and the item maker as game.exe 1.14d makes them, in five claims: a new 
 
 ## Claims
 
-| Commit | Claim or change | Evidence | Re-check |
+Before / after per row: the I1 row's "before" is main + the oracle commit; every later row's "before" is the commit below it (the claim alone). The per-cell numbers on plain main are in the series line under the table.
+
+| Commit | Claim or change | Evidence | Re-check (before = the commit below) |
 |---|---|---|---|
 | tools: drops.py igo and cube | the oracle and its twin; `CubeMade::seeds` for the twin | runs `FUN_00557ab0` / `FUN_00565ab0` natively | `uv run python drops.py cube 123 40 aar,qui 20 1-2500` |
 | cube: creation flags | 2 / 4 / 8 and a new 0x10 passed by `cube_make` | `FUN_00565ab0`, `FUN_00556b60`, `FUN_00556ca0` | `drops.py cube 15,16,147 40 axe,lsd 30 1-2500`: the `eth` field differs on 761 of 15,000 before, 0 after; `test_cube` |
@@ -77,6 +60,11 @@ uv run python drops.py igo rin,jew,aar 6 30 1-10000
 ```
 
 ## Limits
+
+- The commits are a stack (each needs the ones below it); cut the series only from the top.
+- The Cube oracle runs the transmute natively but replaces two of game.exe's routines with Python models: the item copy routine (a `useitem` / `mod` input saved and reloaded) and the new-item routine (a fresh item unit). Their seed draws (two game-seed draws per unit, own seed the second, unit seed restarted from the fingerprint) follow our disassembly read of those routines (V read, not run). So for the copied-input cells (the socket rows and the upgrades) the copy's seed placement is checked against that model, not against game.exe's own code.
+- The upgrade cells feed normal items without sockets and set the tier base by hand (the twin does not run the recipe match). That quality, affixes, a unique / set row and socketed items survive an upgrade is covered by `test_cube`, not by the differential.
+- Case counts below our own 100,000-case target for two claims: the upgrades 1,400 lines, the forced rows 16,000. An independent re-run added cells (upgrades 4,400, forced 21,000, crafted at the floor boundaries 30/31, 50/51, 70/71), all equal (S: our verifier's report). Raising them is a cheap re-run if wanted.
 
 - The Cube oracle hands `FUN_00565ab0` the match array (it does not run the recipe match) and models the input as a normal item made without sockets; inventory placement and the transmute's events are hooked.
 - An ethereal weapon's base damage takes the per-mod x1.5 in game.exe; d2d's item does not keep a weapon's base damage, so it is not applied. Block chance, attack speed and base damage of an upgraded base follow the code as before.
