@@ -40,6 +40,11 @@ const loadoutPage = `<!DOCTYPE html>
   <div class="d-card-head"><h2 id="t-tray">Skills you have</h2></div>
   <ul class="lo-tray" id="lotray"></ul>
  </section>
+ <section class="d-card" id="lowordsc" aria-labelledby="t-words" hidden>
+  <div class="d-card-head"><h2 id="t-words">Words</h2><span class="meta" id="lowordsmeta"></span></div>
+  <p class="d-hint">Words are conditions you can put on a slot of your own list. Your hero finds them by playing; your stash gold teaches them once for every hero.</p>
+  <ul class="lo-words" id="lowords"></ul>
+ </section>
  <section class="d-card" aria-labelledby="t-surv">
   <div class="d-card-head"><h2 id="t-surv">Survival</h2><span class="meta">not part of the loadout yet</span></div>
   <p class="d-hint" id="losurv"></p>

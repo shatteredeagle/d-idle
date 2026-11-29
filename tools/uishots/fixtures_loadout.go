@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -9,8 +10,13 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
+	"d2lod-bot/internal/appetite"
+	"d2lod-bot/internal/d2dctl"
 	"d2lod-bot/internal/loadout"
+	"d2lod-bot/internal/loadoutwords"
+	"d2lod-bot/internal/unlock"
 	"d2lod-bot/internal/watch"
 )
 
@@ -38,6 +44,63 @@ type fxLoadout struct {
 	cur     *loadout.File
 	prev    *loadout.File
 	saves   int
+	usable  func(word string) bool // the words mode's lock check; nil: every word is locked
+}
+
+// fxWordsMode is a Paladin with an own list and the real word account over a fake stash (3,000 gold, no reserve): the
+// first champion revealed tough (free: the account's first word), level 12 revealed mana (2,500, affordable), close and
+// far (4,000 each, short). Nothing is written to disk.
+func fxWordsMode() *watch.LoadoutAPI {
+	acct, err := loadoutwords.New(nil, nil)
+	if err != nil {
+		panic(err)
+	}
+	clock := time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
+	acct.Profile, acct.Hero = "fixture", func() string { return "Fixture" }
+	acct.Now = func() time.Time { clock = clock.Add(time.Second); return clock }
+	acct.Payer = &fxStash{gold: 3000}
+	acct.Upkeep = func(context.Context) (appetite.Costs, int, error) { return appetite.Costs{}, 0, nil }
+	for _, ev := range []unlock.Event{{Type: unlock.EvCodexFirst, Sub: "champion", Name: "Bishibosh"}, {Type: unlock.EvLevel, N: 12}} {
+		if err := acct.Observe(ev); err != nil {
+			panic(err)
+		}
+	}
+	d := &fxLoadout{class: "paladin", level: 14, usable: acct.Usable,
+		cur:  &loadout.File{Schema: loadout.Schema, Class: "paladin", Slots: []loadout.Slot{{Skill: "Zeal"}, {Skill: "Might"}, {Skill: "Holy Fire"}}},
+		tray: map[string]int{"Attack": 1, "Zeal": 6, "Might": 3, "Holy Fire": 4, "Prayer": 1}}
+	a := watch.NewLoadoutAPI()
+	a.Bind(d)
+	a.BindWords(acct)
+	return a
+}
+
+// fxStash is the fake stash-gold path: idempotent by order id, never below zero.
+type fxStash struct {
+	mu   sync.Mutex
+	gold int
+	paid map[string]bool
+}
+
+func (s *fxStash) Stash(context.Context) (int, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.gold, nil
+}
+
+func (s *fxStash) PayGold(_ context.Context, amount int, order string) (d2dctl.PayResult, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.paid[order] {
+		return d2dctl.PayResult{Order: order, Already: true, StashAfter: s.gold}, nil
+	}
+	if amount > s.gold {
+		return d2dctl.PayResult{}, d2dctl.ErrPayShort
+	}
+	if s.paid == nil {
+		s.paid = map[string]bool{}
+	}
+	s.paid[order], s.gold = true, s.gold-amount
+	return d2dctl.PayResult{Paid: amount, StashAfter: s.gold, Order: order}, nil
 }
 
 var (
@@ -68,6 +131,7 @@ func fxLoadouts(reset ...bool) map[string]*watch.LoadoutAPI {
 				tray: map[string]int{"Attack": 1, "Teeth": 5, "Bone Armor": 2, "Raise Skeleton": 4}}),
 			"off": watch.NewLoadoutAPI(),
 		}
+		fxLoadoutModes["words"] = fxWordsMode()
 	}
 	return fxLoadoutModes
 }
@@ -130,7 +194,11 @@ func (d *fxLoadout) view() watch.LoadoutView {
 	default:
 		v.Origin = "own"
 		for _, s := range f.Slots {
-			v.Slots = append(v.Slots, d.row(s.Skill, nil, ""))
+			r := d.row(s.Skill, nil, "")
+			for _, w := range s.When {
+				r.Words = append(r.Words, w.Word)
+			}
+			v.Slots = append(v.Slots, r)
 		}
 	}
 	if v.Origin == "own" || v.Origin == "auto" {
@@ -187,6 +255,9 @@ func (d *fxLoadout) Put(rev string, b []byte) (watch.LoadoutView, error) {
 	if err := loadout.Validate(f, d.class, fxLoadoutCaps, lib); err != nil {
 		return watch.LoadoutView{}, err
 	}
+	if err := loadout.CheckLocked(f, d.usable); err != nil {
+		return watch.LoadoutView{}, err
+	}
 	d.prev, d.cur = d.file(), f
 	d.saves++
 	return d.view(), nil
@@ -232,6 +303,10 @@ func mountLoadout(m *http.ServeMux) {
 				api.PutHandler(o(r)).ServeHTTP(w, r)
 				return
 			}
+			if route == watch.LoadoutWordsRoute && r.Method == http.MethodPost { // one mux here: the bot splits viewer and answer
+				api.PostHandler(o(r)).ServeHTTP(w, r)
+				return
+			}
 			if route == "/watch/loadout" && r.URL.Query().Get("frame") == "1" {
 				// the click flow frames the page: the same page with the page CSP's frame-ancestors relaxed to this origin
 				rec := httptest.NewRecorder()
@@ -248,6 +323,9 @@ func mountLoadout(m *http.ServeMux) {
 		})
 	}
 	for _, p := range watch.LoadoutPostRoutes {
+		if p == watch.LoadoutWordsRoute {
+			continue // served above by method
+		}
 		m.HandleFunc(p, func(w http.ResponseWriter, r *http.Request) {
 			fxLoadouts()[loadoutModeOf(r)].PostHandler(o(r)).ServeHTTP(w, r)
 		})
@@ -348,6 +426,45 @@ const loadoutFlowJS = `(async () => {
         $('#loback').click();
         ok(await until(() => /Following: Example/.test($('#lofollow').textContent)), 'back to the example');
         ok(!!$('#lomine') && $$('#lobar select').length === 0, 'read-only again');
+      }],
+    ],
+    words: [
+      ['the Words card lists the revealed words with meaning, how and price', async () => {
+        ok(await until(() => !$('#lowordsc').hidden), 'Words card shown');
+        const rows = $$('#lowords .lo-wordrow'), st = (id) => { const r = $('#lowords [data-word=' + id + ']'); return r && r.dataset.state; };
+        ok(rows.length === 4 && st('tough') === 'owned' && st('mana') === 'revealed' && st('far') === 'revealed', 'four words: ' + rows.map((r) => r.dataset.word + ':' + r.dataset.state).join());
+        ok(/first word was free/.test($('#lowords [data-word=tough]').textContent) && /not active yet/.test($('#lowords [data-word=tough]').textContent), 'tough: yours, free, not active yet');
+        const mana = $('#lowords [data-word=mana]'), far = $('#lowords [data-word=far]');
+        ok(/2,500 gold/.test(mana.textContent) && !mana.querySelector('button').disabled, 'mana: 2,500 gold, Buy enabled');
+        ok(far.querySelector('button').disabled && /stash holds 3,000/.test(far.textContent), 'far: Buy disabled, says why');
+        const how = mana.querySelector('.lo-how'); how.dispatchEvent(new MouseEvent('mouseenter')); await wait(100);
+        ok(/level 6/.test($('#lo-tip').textContent), '[?] says how: ' + $('#lo-tip').textContent);
+        how.dispatchEvent(new MouseEvent('mouseleave'));
+        const hint = $('#lo').textContent.match(/.{0,30}(damage|weak|better|viab).{0,30}/i);
+        ok(!hint, 'no purpose or viability hint on the page' + (hint ? ': ' + hint[0] : ''));
+      }],
+      ['the when field offers owned words, shows bought-later ones locked with their price', async () => {
+        const p = $$('#lobar select.lo-wordpick')[0], o = [...p.options];
+        const tough = o.find((x) => x.value === 'tough'), mana = o.find((x) => x.value === 'mana');
+        ok(tough && !tough.disabled && /not active yet/.test(tough.textContent), 'tough selectable, not active yet');
+        ok(mana && mana.disabled && /2,500 gold/.test(mana.textContent) && /mana is above/.test(mana.textContent), 'mana locked with meaning and price: ' + (mana && mana.textContent));
+        const far = o.find((x) => x.value === 'far'), aura = [...$$('#lobar select.lo-wordpick')[1].options].map((x) => x.value);
+        ok(far && far.disabled, 'far locked on an Attack slot');
+        ok(aura.includes('tough') && !aura.includes('far'), 'far does not fit the Aura slot: ' + aura.join());
+      }],
+      ['pick tough on slot 1 and save', async () => {
+        change($$('#lobar select.lo-wordpick')[0], 'tough'); await wait(50);
+        ok(!!$('#lobar [data-slot="0"] .lo-myword[data-word=tough]'), 'tough chip on slot 1');
+        $('#losavebtn').click();
+        ok(await until(() => /Saved/.test($('#losave').textContent)), 'saved');
+        ok(/not active yet/.test($('#lobar [data-slot="0"]').textContent), 'the saved slot says not active yet');
+      }],
+      ['buy mana with stash gold', async () => {
+        $('#lowords [data-word=mana] button').click();
+        ok(await until(() => $('#lowords [data-word=mana]').dataset.state === 'owned'), 'mana is owned');
+        ok(/Learned: mana/.test($('#msg').textContent) && /500 gold/.test($('#lowordsmeta').textContent), 'note and stash: ' + $('#lowordsmeta').textContent);
+        const o = [...$$('#lobar select.lo-wordpick')[0].options].find((x) => x.value === 'mana');
+        ok(o && !o.disabled, 'mana is now selectable on slot 1');
       }],
     ],
     necro: [['side-loop class is read-only with the ceiling line', async () => {
