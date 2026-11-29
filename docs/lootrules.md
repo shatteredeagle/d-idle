@@ -1,6 +1,6 @@
 # Loot rules: one engine for every item decision (TASK-421)
 
-> status: design plus the PROTOTYPE (`internal/lootrules/`) WIRED IN SHADOW since wave 1 (cards lootwire-L2 to L4, branch agent/lootwire1): the bot still decides with today's code; the Starter preset also judges every ground pickup, tidy and sell decision and the differences are only logged and counted (section 11, knob `bot.lootShadow`, `GET /api/lootrules/shadow`). Wave 2a (cards lootwire2, section 12) adds the per-stage switch `loot.rulesEngine` (0 off, 1 ground, 2 ground and tidy; the sell chore stays on today's code), the rule store with `GET/PUT /api/lootrules` and the Loot Rules sheet; the default is OFF. The player-facing editor is designed in parallel in `docs/ui/redesign-2026-11-14/loot-rules-ux.md` (branch agent/uidesign2); section 8 maps its section 5 needs to this engine. Tags: V verified (how), S secondary (a doc, the SME, memory of public tools), U unverified, EXP veteran-player advice (SME consult 2026-11-14). Nothing here ran against a live game.
+> status: design plus the PROTOTYPE (`internal/lootrules/`) WIRED IN SHADOW since wave 1 (cards lootwire-L2 to L4, branch agent/lootwire1): the bot still decides with today's code; the Starter preset also judges every ground pickup, tidy and sell decision and the differences are only logged and counted (section 11, knob `bot.lootShadow`, `GET /api/lootrules/shadow`). Wave 2a (cards lootwire2, section 12) adds the per-stage switch `loot.rulesEngine` (0 off, 1 ground, 2 ground and tidy; the sell chore stays on today's code), the rule store with `GET/PUT /api/lootrules` and the Loot Rules sheet; the default is stage 1 (ground; Starter preset = today's pickit) since 2026-11-28, stages 2 and 3 stay behind the knob. The player-facing editor is designed in parallel in `docs/ui/redesign-2026-11-14/loot-rules-ux.md` (branch agent/uidesign2); section 8 maps its section 5 needs to this engine. Tags: V verified (how), S secondary (a doc, the SME, memory of public tools), U unverified, EXP veteran-player advice (SME consult 2026-11-14). Nothing here ran against a live game.
 
 ## 0. Summary
 
@@ -87,7 +87,7 @@ place; marks; start kit; quest items; tomes, scrolls and keys never sold or drop
 | today | where | becomes |
 |---|---|---|
 | pickit rules (quest, runes, gems, uniques, potions "needed", charms with stats, jewelry, runeword bases, junk) | `internal/loot/pickit_starter.json`, `rules.go` | Starter ground rules `g-*` (translated 1:1 by name and order) |
-| `needed` (potion, scroll, tome, key, gold, gem, runeword, charmroom) | `loot.needsOf` | `need eq <kind>`; `Ctx.Needs` stays the loot package's function |
+| `needed` (potion, scroll, tome, key, gold, gem, runeword, charmroom, poor) | `loot.needsOf` | `need eq <kind>`; `Ctx.Needs` stays the loot package's function |
 | stat conditions `{stat id, min, shift}` | pickit | `stat:<name> ge N` (id table S, section 1) |
 | tier S/A/B/C and strictness | pickit | `tier` kept on the rule; strictness is a tier floor applied by L2 |
 | `fillsEmptySlot` (empty weapon or body slot) | `loot.EvaluateWith` | rule `g-empty-slot`, `need eq emptyslot` (keeps a wearable weapon or armor; picking up is not equipping) |

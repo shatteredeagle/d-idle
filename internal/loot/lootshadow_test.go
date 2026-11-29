@@ -328,6 +328,7 @@ func TestShadowLogLineDedupRateAndKnob(t *testing.T) {
 	}
 	// The knob: off means no pass at all.
 	l.e.Tune.Bot.LootShadow = 0
+	l.e.Tune.Loot.RulesEngine = 0 // the pass also serves the engine (stage above 0, the default is 1)
 	if l.ShadowPass(s, 0, 0) != nil {
 		t.Error("knob off must give no pass")
 	}

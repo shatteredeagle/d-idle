@@ -19,8 +19,11 @@ func TestVaultPresetGround(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			cx := &Ctx{Class: cls, CLvl: 20, Gold: 5000, Needs: func(k string, _ *Item) bool { return k == "potion" }}
-			poor := &Ctx{Class: cls, CLvl: 20, Gold: 100, Needs: cx.Needs}
+			needs := func(gold int) func(string, *Item) bool {
+				return func(k string, _ *Item) bool { return k == "potion" || k == "poor" && gold < 300 }
+			}
+			cx := &Ctx{Class: cls, CLvl: 20, Gold: 5000, Needs: needs(5000)}
+			poor := &Ctx{Class: cls, CLvl: 20, Gold: 100, Needs: needs(100)}
 			for _, tc := range []struct {
 				label, want string
 				ctx         *Ctx

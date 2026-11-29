@@ -205,3 +205,12 @@ func TestEngineSellStage(t *testing.T) {
 		t.Error("a broken rule set must fall back")
 	}
 }
+
+// Stage 1 is the shipped default (card lootq-stage1): a looter built from the default tuning decides the ground with the
+// engine and leaves stash, drop and sell on today's code.
+func TestEngineDefaultStageIsGround(t *testing.T) {
+	l, _ := synthLooter(t)
+	if got := l.EngineStage(); got != StageGround {
+		t.Fatalf("default stage %d, want %d (ground)", got, StageGround)
+	}
+}

@@ -111,7 +111,8 @@ func TestStarterGroundSpotChecks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	cx := &Ctx{Class: "Sorceress", CLvl: 10, Gold: 100, Needs: func(k string, _ *Item) bool { return k == "potion" }}
+	cx := &Ctx{Class: "Sorceress", CLvl: 10, Gold: 100}
+	cx.Needs = func(k string, _ *Item) bool { return k == "potion" || k == "poor" && cx.Gold < 300 }
 	for _, tc := range []struct {
 		label, want string
 		it          Item

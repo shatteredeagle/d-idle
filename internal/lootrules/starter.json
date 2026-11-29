@@ -40,7 +40,7 @@
   {"id":"g-keys","scope":["ground"],"when":{"all":[{"f":"code","op":"in","v":["key"]},{"f":"need","op":"eq","v":"key"}]},"action":"keep","reason":"key","tier":"A","prio":20},
   {"id":"g-cube-gems","scope":["ground"],"when":{"all":[{"f":"type","op":"in","v":["gem"]},{"f":"need","op":"eq","v":"gem"}]},"action":"stash","reason":"gem kept for cube upgrades","tier":"A","prio":45},
   {"id":"g-empty-slot","scope":["ground"],"when":{"f":"need","op":"eq","v":"emptyslot"},"action":"keep","reason":"empty weapon or body armor slot","tier":"A","prio":75},
-  {"id":"g-poor-gear","scope":["ground"],"when":{"all":[{"f":"gold","op":"lt","v":300},{"f":"group","op":"in","v":["gear"]},{"f":"value","op":"ge","v":20},{"f":"quality","op":"in","v":["low","normal","superior"]}]},"action":"sell","reason":"poor: junk gear sells for gold","tier":"B","prio":3,"pickup":true},
+  {"id":"g-poor-gear","scope":["ground"],"when":{"all":[{"f":"need","op":"eq","v":"poor"},{"f":"group","op":"in","v":["gear"]},{"f":"value","op":"ge","v":20},{"f":"quality","op":"in","v":["low","normal","superior"]}]},"action":"sell","reason":"poor: junk gear sells for gold","tier":"B","prio":3,"pickup":true},
   {"id":"g-low-gems","scope":["ground"],"when":{"f":"type","op":"in","v":["gem"]},"action":"sell","reason":"surplus low gem","tier":"B","prio":10},
   {"id":"g-magic-rare","scope":["ground"],"when":{"f":"quality","op":"in","v":["magic","rare","crafted"]},"action":"sell","reason":"magic or rare item, sells","tier":"B","prio":5},
   {"id":"g-junk","scope":["ground"],"when":{"f":"quality","op":"in","v":["low","normal","superior"]},"action":"drop","reason":"plain or inferior item","tier":"C","prio":0},

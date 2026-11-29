@@ -232,7 +232,7 @@ func TestDescribePlainLanguage(t *testing.T) {
 	for _, r := range rs.Rules {
 		if r.ID == "g-poor-gear" {
 			got := Describe(r)
-			if !strings.HasPrefix(got, "On the ground: sell when ") || !strings.Contains(got, "gold on hand less than 300") {
+			if !strings.HasPrefix(got, "On the ground: sell when ") || !strings.Contains(got, "the hero is poor") {
 				t.Errorf("poor gear: %q", got)
 			}
 		}

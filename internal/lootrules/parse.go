@@ -37,7 +37,7 @@ func (es Errors) Error() string {
 var qualities = map[string]bool{"low": true, "normal": true, "superior": true, "magic": true, "set": true, "rare": true, "unique": true, "crafted": true}
 var scopes = map[string]bool{PlaceGround: true, PlacePack: true, PlaceStash: true, PlaceSell: true}
 var actions = map[string]bool{Ask: true, KeepMerc: true, Pickup: true, Keep: true, Stash: true, Sell: true, Drop: true, Identify: true, Ignore: true, Vault: true}
-var needKinds = map[string]bool{"potion": true, "scroll": true, "tome": true, "key": true, "gold": true, "gem": true, "runeword": true, "emptyslot": true, "charmroom": true}
+var needKinds = map[string]bool{"potion": true, "scroll": true, "tome": true, "key": true, "gold": true, "gem": true, "runeword": true, "emptyslot": true, "charmroom": true, "poor": true}
 
 // Parse reads and validates a rule set. A syntax error carries line and column; field errors carry the path of the field.
 // Unknown keys are refused so a typo cannot silently disable a rule.
@@ -308,7 +308,7 @@ func validCond(c Cond, p string, groups map[string]Group, add func(string, strin
 		}
 	case kNeed:
 		if c.Op != "eq" || json.Unmarshal(c.V, &s) != nil || !needKinds[s] {
-			add(p+".v", "need uses eq with one of potion scroll tome key gold gem runeword charmroom")
+			add(p+".v", "need uses eq with one of potion scroll tome key gold gem runeword emptyslot charmroom poor")
 		}
 	}
 }
