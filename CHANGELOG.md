@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into imgroll3-cont <!--sg:agent/imgroll3-cont-->
 - Merge branch 'main' into adr29 <!--sg:agent/adr29-->
 - tabui: asset budget for the tabs page, card result and ticks <!--sg:agent/tabui-->
 - Merge branch 'main' into forkintegrate <!--sg:agent/forkintegrate-->

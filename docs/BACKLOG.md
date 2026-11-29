@@ -1746,6 +1746,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - forkintegrate: one fork integration branch didle/integrate-20261129 (rebase line + atomic save + item generator fixes + cube make) (TASK-1209, merged 2026-11-29, acceptance 6 of 6): Fork branch didle/integrate-20261129 (private remote, tip 1475e4828): rebase-20261128 + atomic save (f93afaed4) + forkcube merged (411e9c9c5; itemgen deltas hand-ported onto upstream's moved generator) + caps cube.make. ... <!--sg:agent/forkintegrate-->
 - tabui: vault page becomes stash tabs (tab bar, footprint grid, drag to move, stacks, Old vault shelf, list over all tabs) (TASK-1212, merged 2026-11-29, acceptance 7 of 7): The Vault page follows the tabs block of GET /api/vault (card tabapi): a tab bar in the player's order (used/cells, a full tab says full in text, Tab n named from the id, All tabs, Old vault (N) while the shelf holds anything), a grid tab drawn whole at its ... <!--sg:agent/tabui-->
 - adr29: widen ADR 0029 to player-paid management costs (TASK-1214, merged 2026-11-29, acceptance 1 of 1) <!--sg:agent/adr29-->
+- agent/imgroll3-cont: Merge branch 'main' into imgroll3-cont (merged 2026-11-29) <!--sg:agent/imgroll3-cont-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

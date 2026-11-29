@@ -95,6 +95,7 @@
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | layoutgrad | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go`<br>`internal/d2denv/`<br>`data/darklaunch/quests.layoutRead.json`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/knobs.md` | - |
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
+| imgroll3 | in-progress | - | `docs/probes/image-rollout3-2026-11-29.md` | - |
 | adr29 | proposed | - | `docs/adr/`<br>`docs/decisions.md` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -235,6 +236,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 9e81aa48a 11-29 01:43 `Merge agent/imgroll3-cont: Merge branch 'main' into imgroll3-cont` (imgroll3-cont)
+- 8a60e9386 11-29 01:42 `Merge branch 'main' into imgroll3-cont` (-)
 - 2fce9cc23 11-29 01:27 `Merge agent/adr29: Merge branch 'main' into adr29` (adr29)
 - a9698a42a 11-29 01:26 `Merge branch 'main' into adr29` (-)
 - 1c648cc6a 11-29 01:21 `Merge agent/tabui: tabui: asset budget for the tabs page, card result and ticks` (tabui)
@@ -243,6 +246,4 @@
 - 52f7a215d 11-29 01:03 `Merge agent/tabwire: Merge branch 'main' into tabwire` (tabwire)
 - 3b741f829 11-29 01:02 `Merge branch 'main' into tabwire` (-)
 - c888d5215 11-29 00:57 `Merge agent/tabapi: Merge branch 'main' into tabapi` (tabapi)
-- f8eb0f680 11-29 00:55 `Merge branch 'main' into tabapi` (-)
-- 7b020f0fa 11-29 00:45 `Merge remote-tracking branch 'origin/main' into agent/tabapi` (-)
 <!-- statusgen:end -->
