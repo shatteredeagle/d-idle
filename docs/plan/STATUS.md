@@ -103,6 +103,7 @@
 | skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
+| vaultglue | proposed | - | `internal/vault/`<br>`internal/vaultcube/`<br>`docs/contracts/vault-tabs.md`<br>`internal/watch/vaultapi_tabs.go`<br>`internal/watch/web/vault-cube.js`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault.css`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault-shop.js`<br>`internal/watch/web/vault-filter.js`<br>`internal/watch/testdata/vault_cube.mjs`<br>`internal/watch/testdata/vault_filter.mjs`<br>`internal/watch/vaultcubeui_test.go`<br>`tools/uishots/`<br>`docs/ui/vault-cube/`<br>`docs/vault.md`<br>`internal/watch/assetbudget_test.go`<br>`docs/ui-design-system.md` | - |
 | sorcstall | in-progress | - | `internal/bot/geargate.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/hopguard_test.go`<br>`internal/bot/outcome_routeguard_test.go`<br>`docs/levelplan3.md` | - |
 | sorcstall-rerun | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | towerguard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go` | - |
@@ -221,9 +222,11 @@
 - contract [soak-gates](../contracts/soak-gates.md): 25 requirements
 - contract [town-basics](../contracts/town-basics.md): 23 requirements
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
-- contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
+- contract [vault-tabs](../contracts/vault-tabs.md): 12 requirements
 
 ### Recent merges
+- b5324e13e 11-29 17:47 `Merge agent/vaultglue: Merge branch 'main' into vaultglue` (vaultglue)
+- 1caee20fa 11-29 17:45 `Merge branch 'main' into vaultglue` (-)
 - 000e8e52f 11-29 17:45 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
 - 87def78f8 11-29 17:43 `Merge branch 'main' into upstreamprs` (-)
 - cb5aa8b52 11-29 17:43 `Merge agent/sorccards: Merge branch 'main' into sorccards` (sorccards)
@@ -232,6 +235,4 @@
 - 7227d2ae0 11-29 17:18 `Merge agent/sorcproof2: Merge branch 'main' into sorcproof2` (sorcproof2)
 - 717bf3cb3 11-29 17:15 `Merge branch 'main' into sorcproof2` (-)
 - ec4b71685 11-29 17:02 `Merge agent/vaultcubedrawer: Merge branch 'main' into vaultcubedrawer` (vaultcubedrawer)
-- 4873dbed7 11-29 16:59 `Merge branch 'main' into vaultcubedrawer` (-)
-- 79de0757f 11-29 16:44 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
 <!-- statusgen:end -->

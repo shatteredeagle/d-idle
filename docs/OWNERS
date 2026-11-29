@@ -184,6 +184,7 @@ docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
 docs/contracts/decision-queue.md  credit-runner  qqueue
+docs/contracts/vault-tabs.md  credit-runner  vaultglue
 docs/decisions.md  credit-runner  decisions
 docs/design/input-i4.md  credit-runner  inputl4
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -273,8 +274,11 @@ docs/session-record.md  live-agent  sessions
 docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
+docs/ui-design-system.md  credit-runner  vaultglue
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/ui/vault-cube/  credit-runner  vaultglue
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
+docs/vault.md  credit-runner  vaultglue
 internal/admit/  credit-runner  fix14
 internal/arbiter/  credit-runner  fix14
 internal/arbiter/  live-agent  live1
@@ -398,6 +402,8 @@ internal/town/portalverb_export_test.go  credit-runner  inputl4
 internal/town/portalverb_unit_test.go  credit-runner  inputl4
 internal/town/repairverb.go  credit-runner  inputl4
 internal/town/repairverb_test.go  credit-runner  inputl4
+internal/vault/  credit-runner  vaultglue
+internal/vaultcube/  credit-runner  vaultglue
 internal/vaultkeep/  credit-runner  fix14
 internal/vaultkeep/carry.go  credit-runner  twinsafe
 internal/vaultkeep/equip.go  credit-runner  twinsafe
@@ -406,6 +412,7 @@ internal/vaultkeep/sell.go  credit-runner  twinsafe
 internal/vaultkeep/twins.go  credit-runner  twinsafe
 internal/vaultkeep/twins_test.go  credit-runner  twinsafe
 internal/watch/areamap_test.go  credit-runner  uis6
+internal/watch/assetbudget_test.go  credit-runner  vaultglue
 internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
 internal/watch/layout_test.go  credit-runner  uis1
@@ -420,7 +427,11 @@ internal/watch/stance_test.go  live-agent  epic-class-necromancer
 internal/watch/testdata/areamap/  credit-runner  uis6
 internal/watch/testdata/logpanel/  credit-runner  uis6
 internal/watch/testdata/onboarding_tour_test.cjs  credit-runner  onboardtour
+internal/watch/testdata/vault_cube.mjs  credit-runner  vaultglue
+internal/watch/testdata/vault_filter.mjs  credit-runner  vaultglue
 internal/watch/unlockrisk_test.go  live-agent  epic-class-necromancer
+internal/watch/vaultapi_tabs.go  credit-runner  vaultglue
+internal/watch/vaultcubeui_test.go  credit-runner  vaultglue
 internal/watch/web/components.css  credit-runner  uis6
 internal/watch/web/layout.js  credit-runner  uis1
 internal/watch/web/layout.js  credit-runner  uis6
@@ -440,6 +451,12 @@ internal/watch/web/shell.js  credit-runner  uis6
 internal/watch/web/shell.json  credit-runner  uis1
 internal/watch/web/shell.json  credit-runner  uis6
 internal/watch/web/tokens.css  credit-runner  uis1
+internal/watch/web/vault-cube.js  credit-runner  vaultglue
+internal/watch/web/vault-filter.js  credit-runner  vaultglue
+internal/watch/web/vault-shop.js  credit-runner  vaultglue
+internal/watch/web/vault.css  credit-runner  vaultglue
+internal/watch/web/vault.js  credit-runner  vaultglue
+internal/watch/web/vault.json  credit-runner  vaultglue
 internal/watch/web/watch.html  credit-runner  onboardtour
 tools/ci/  credit-runner  dlv-cleanup
 tools/emu/mb_act2.py  credit-runner  decomp43
@@ -515,6 +532,7 @@ tools/uilint/  credit-runner  uis1
 tools/uilint/lint.go  credit-runner  uis6
 tools/uishots.sh  credit-runner  uis6
 tools/uishots/  credit-runner  uis6
+tools/uishots/  credit-runner  vaultglue
 tools/uishots/genlayouts.js  credit-runner  uis1
 tools/uishots/layout-rows.json  credit-runner  uis1
 # END GENERATED OWNERS
