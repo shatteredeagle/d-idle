@@ -18,3 +18,4 @@ MADR-style, one file per decision the user made or the project depends on; `docs
 - [0028](0028-one-supply-need-town-planner.md): accepted 2026-11-21 (user popups: One supply need, town plan, staged knob town.plan; builds on 0020)
 - [0029](0029-vault-gold-payment.md): accepted 2026-11-21 (user popup: the vault gold Reveal pays from the stash gold at once through a ledgered, bounded, idempotent write; amends 0014 for one purpose, never in measured runs) Amended 2026-11-23: vault sales credit the stash gold.
 - [0030](0030-operator-quest-control.md): accepted 2026-11-23 (user: operator quest control over a local socket, quest verbs only, off by default, audited, rate limited). Amended 2026-11-24: agents may use the owner try-anyway start in the sandbox.
+- [0031](0031-synthetic-proof-over-user-look.md): accepted 2026-11-28 (user policy: synthetic proof replaces user-look and owner-go conditions; taste and product owner decisions stay)

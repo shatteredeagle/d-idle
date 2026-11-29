@@ -20,10 +20,12 @@ owns:
   - "data/darklaunch"
   - "docs/adr/0031-synthetic-proof-over-user-look.md"
   - "docs/decisions.md"
+  - "docs/adr/README.md"
   - "docs/process/dark-launch.md"
 allow-adr: true
 exclusive: []
 contracts: []
+result: "Sweep of all 43 ledger rows; 6 open dark rows rewritten (no owner go or user look), closed rows listed only; ADR 0031 plus decisions and dark-launch lines. Not verified live (docs only)."
 ---
 
 ## Description
@@ -36,7 +38,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Sweep table written
-- [ ] #2 Open dark rows rewritten
-- [ ] #3 ADR, decisions line, dark-launch line added
+- [x] #1 Sweep table written
+- [x] #2 Open dark rows rewritten
+- [x] #3 ADR, decisions line, dark-launch line added
 <!-- AC:END -->
