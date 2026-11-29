@@ -9,6 +9,7 @@ updated_date: '2026-11-12T21:14:00Z'
 labels:
   - d2d
   - feature
+milestone: m-20
 dependencies:
   - TASK-371
 priority: medium

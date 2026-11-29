@@ -11,6 +11,7 @@ updated_date: '2026-11-22T18:58:00Z'
 labels:
   - bot
   - probe
+milestone: m-16
 dependencies: []
 priority: medium
 ordinal: 369000

@@ -162,6 +162,8 @@ func serve(addr, class string) error {
 	m.Handle(watch.LogRoute, sim.Hub.LogHandler(m))
 	mountSkills(m)
 	mountVault(m)
+	mountVaultRecipes(m)
+	mountVaultCube(m)
 	mountLoadout(m)
 	if fogStage != "" {
 		pub, err := fogPublisher(fogStage)

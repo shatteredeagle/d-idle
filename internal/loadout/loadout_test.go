@@ -84,7 +84,7 @@ func TestValidateCodesNameTheClassOrSkill(t *testing.T) {
 		{own("paladin", "Ice Bolt"), CodeSkillOtherClass, "Ice Bolt"},
 		{own("sorceress", "Fire Wall"), CodeSkillUnsupported, "Fire Wall"}, // no driver
 		{own("sorceress", "Warmth"), CodeSkillUnsupported, "Warmth"},       // passive
-		{&File{Schema: Schema, Class: "paladin", Slots: []Slot{{Skill: "Zeal", When: []Word{{Word: "tough"}}}}}, CodeWordUnknown, "tough"},
+		{&File{Schema: Schema, Class: "paladin", Slots: []Slot{{Skill: "Zeal", When: []Word{{Word: "sometimes"}}}}}, CodeWordUnknown, "sometimes"},
 		{many, CodeTooManySlots, "17"},
 		{&File{Schema: Schema, Class: "paladin", Follow: "preset:nope"}, CodeFollowUnknown, "nope"},
 		{&File{Schema: Schema, Class: "paladin", Follow: "whatever"}, CodeFollowUnknown, "whatever"},
@@ -144,7 +144,7 @@ func TestCompileOwnListByDeliveryType(t *testing.T) {
 		for _, n := range got.Notes {
 			noted = append(noted, n.Skill)
 		}
-		if !slices.Equal(noted, tc.notes) || got.Origin != OriginOwn || !got.Origin.Experimental() {
+		if !slices.Equal(noted, tc.notes) || got.Origin != OriginOwn {
 			t.Errorf("%s: notes %+v origin %s", tc.class, got.Notes, got.Origin)
 		}
 	}

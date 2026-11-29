@@ -3,7 +3,7 @@ id: TASK-1220
 title: >-
   shopui: vault shop sheet, affinity editor, currency tab view and the main-tab
   filter panel on the Vault page (design cards 11 and 12)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T07:12:00Z'
@@ -11,8 +11,13 @@ updated_date: '2026-11-29T07:48:00Z'
 labels:
   - watch
   - feature
+  - dark
+milestone: m-5
 dependencies:
   - TASK-1219
+  - TASK-1212
+  - TASK-1216
+  - TASK-1206
 priority: medium
 ordinal: 574000
 card: "shopui"

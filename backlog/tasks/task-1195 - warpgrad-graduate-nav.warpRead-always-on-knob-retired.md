@@ -1,7 +1,7 @@
 ---
 id: TASK-1195
 title: 'warpgrad: graduate nav.warpRead (always on, knob retired)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:49:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-29T03:04:00Z'
 labels:
   - bot
   - feature
+milestone: m-9
 dependencies: []
 priority: medium
 ordinal: 566000

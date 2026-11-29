@@ -272,8 +272,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	}
 	if p.FromSave != "" {
 		su.FromSave = p.FromSave
-		// no verb can load a save yet: the run is BLOCKED naming it, never run from a made-up hero (card pgearned live part, U)
-		su.Unsupported = append(su.Unsupported, fmt.Sprintf("pre.from_save %s: the runner does not copy an earned save into the instance yet", p.FromSave))
+		// the static tag is EARNED; the runner replaces it with the staged set's provenance (herosave.go ApplyStaged)
 	}
 	if err := s.validateHandSkills(); err != nil {
 		return Setup{}, err

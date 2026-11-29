@@ -308,6 +308,117 @@
      "why": "skill Teleport (move): the combat move line, or the nav hop line (the first hop that moved in a level logs at info since card nav-tele-info)"
     }
    ]
+  },
+  {
+   "id": "loadout.paladin-example-clone",
+   "title": "Played-clone Paladin (clvl 20, lab corpus) plays the shipped example on, zero writes: the late example skills attributed from the bot's own lines",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "pal-canary-clvl20"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 1400,
+    "wall_min": 720
+   },
+   "provenance": "No setup write: the hero is a byte-identical copy of a played save (lab corpus set pal-canary-clvl20, provenance played-clone, EARNED), staged by pre.from_save before the d2d starts; town start, default knobs and the default Paladin profile. EARNED while no_writes holds.",
+   "notes": "Card paladinlate. The clone is clvl 20: Blessed Hammer (plan clvl 21) and Concentration (23) are learned by play during the run. A skill is proven when its assertion and no_writes pass in 2 of 3 seeds (docs/probes/paladin-late-proof-2026-11-29.md). Thorns and Holy Shield (never learned by the plan table) and Charge (driver none) are expected RED. Needs PG_HERO_CORPUS on the lab host; without the set the run is BLOCKED. Budget: the clone gains about 60 XP per virtual minute in the Act 1 cellars the level plan picks at clvl 20 (V, 40-minute probe 2026-11-29), on the fixed seeds 11 to 13 the first 70 to 100 minutes gained 130 to 510 XP per minute (V, first launch, stopped because the shared worker host ran at 15 to 35 wall seconds per virtual minute): clvl 21 (94k XP) fits 1400 minutes, clvl 23 (472k) only on the fastest seed. wall_min is wide because a run cut by wall time is not judged.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=paladin[-_]normal30",
+     "min": 1,
+     "why": "the class default table was selected (the shipped example's plan)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Attack\\b",
+     "min": 1,
+     "why": "skill Attack (damage): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Might\\b",
+     "min": 1,
+     "why": "skill Might (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Prayer\\b",
+     "min": 1,
+     "why": "skill Prayer (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Zeal\\b",
+     "min": 1,
+     "why": "skill Zeal (damage): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Holy Fire\\b",
+     "min": 1,
+     "why": "skill Holy Fire (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Blessed Hammer\\b",
+     "min": 1,
+     "why": "skill Blessed Hammer (damage): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Concentration\\b",
+     "min": 1,
+     "why": "skill Concentration (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Thorns\\b",
+     "min": 1,
+     "why": "skill Thorns (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Holy Shield\\b",
+     "min": 1,
+     "why": "skill Holy Shield (upkeep, state): the buff cast line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat move .*\\bskill=Charge\\b",
+     "min": 1,
+     "why": "skill Charge (move): the gap-closer line"
+    }
+   ]
   }
  ]
 }

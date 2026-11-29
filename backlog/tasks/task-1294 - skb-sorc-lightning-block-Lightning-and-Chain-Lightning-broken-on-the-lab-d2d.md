@@ -1,0 +1,53 @@
+---
+id: TASK-1294
+title: 'skb-sorc-lightning: block Lightning and Chain Lightning (broken on the lab d2d)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-29T18:50:00Z'
+labels:
+  - bot
+  - bot-fix
+milestone: m-26
+dependencies: []
+priority: high
+ordinal: 599000
+card: "skb-sorc-lightning"
+branch: agent/skillmatrix
+lane: next
+ship: on
+evidence: "matrix row reads blocked-candidate; test: no Sorceress band or plan row names Lightning or Chain Lightning"
+owns:
+  - "internal/combat/classdata/profiles.json"
+  - "internal/leveler/"
+  - "docs/probes/"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Evidence the skills are broken: docs/capabilities.md (Known broken: d2d re-hits and casts differently from game.exe), docs/research/sk-lightning-trace.md, docs/research/pr-nexthit-proof.md (the hit-once fix does not cover these two), docs/probes/sorceress-proof-2026-11-29.md (not attempted). Hurts: our Sorceress lightning and fire builds if a plan or chooser ever picks them; a friend's cold Sorceress only if a plan buys them (the cold plan does not).
+
+Done when: the bot cannot select either skill on d2d (test), or the d2d fix lands and the skills go through a proof card instead.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 every Sorceress profile keeps both skills in `avoid` (true today) and no plan table spends points on them while the lab d2d re-hits; decide whether the chooser must also refuse them
+- [ ] #2 a test fails when a Sorceress profile band lists either skill
+- [ ] #3 docs/skill-proof-matrix.md regenerated; the card says whether a friend's Sorceress can reach them
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Tests run and named in result: (the exact commands)
+- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
+- [ ] #4 result: line filled
+- [ ] #5 evidence: line names the log line, scenario or drill
+- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+<!-- DOD:END -->

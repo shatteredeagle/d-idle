@@ -53,6 +53,9 @@ type Result struct {
 	FromSave string `json:"from_save,omitempty"`
 	SaveRun  string `json:"save_run,omitempty"`
 	SavePort string `json:"save_portability,omitempty"`
+	// SaveSHA256 and SaveProv are the hash of the staged corpus set and its provenance class (herosave.go).
+	SaveSHA256 string `json:"save_sha256,omitempty"`
+	SaveProv   string `json:"save_provenance,omitempty"`
 	// Faults says which fault set ran and what it injected (nil: no fault proxy).
 	Faults *FaultReport `json:"faults,omitempty"`
 }

@@ -23,15 +23,14 @@ import (
 
 // The combat loadout on the real bot (card loadoutwire; docs/loadout.md, design docs/design/combat-loadout-2026-11-28.md):
 // the hero's file loadout-<hero>.json in the state dir writes the Fighter's rotation (a missing file is "follow the
-// example", today's play), and the same wire is the desk of GET/PUT /api/loadout. Own and Auto lists run the
-// expectation breaker (internal/combat/expect.go); the page shows a plain note for a skill it set aside.
+// example", today's play), and the same wire is the desk of GET/PUT /api/loadout. No list skips a skill because its
+// casts failed (card breakerdrop, user 2026-11-29); a skill known broken is blocked in the capability table instead.
 
 const (
-	loadoutAutoTTL   = time.Minute // the planner's Auto list is recomputed at most this often
-	loadoutCeiling   = "Your hero follows its example for now."
-	loadoutDemotedTx = "This skill did not do what was expected and was set aside for now."
-	loadoutSurvival  = "Your hero drinks, steps back, leaves the game and escapes on its own rules, whatever the loadout says."
-	loadoutMoveWhen  = "closes the gap on the move lane's own rules"
+	loadoutAutoTTL  = time.Minute // the planner's Auto list is recomputed at most this often
+	loadoutCeiling  = "Your hero follows its example for now."
+	loadoutSurvival = "Your hero drinks, steps back, leaves the game and escapes on its own rules, whatever the loadout says."
+	loadoutMoveWhen = "closes the gap on the move lane's own rules"
 )
 
 // Sealed words of a preset row, by the delivery.When field that carries them (the example's rules today; the word
@@ -58,7 +57,6 @@ type loadoutWire struct {
 	caps    *loadout.Caps
 	snap    func() *d2.Snapshot
 	example func(p *d2.Player) (*combat.Profile, map[string]combat.SkillSpec, error)
-	demoted func() []string
 	plan    func() (delivery.Rotation, error) // the planner's rotation (Auto); nil: no Auto offered
 	now     func() time.Time
 	log     *slog.Logger
@@ -93,7 +91,7 @@ func wireLoadout(dir string, hero func() string, f *combat.Fighter, ref *runnerR
 		log.Warn("combat loadout off: the capability table does not load", "err", err)
 		return nil
 	}
-	w := &loadoutWire{dir: dir, hero: hero, caps: caps, example: f.LoadoutExample, demoted: f.DemotedSkills, now: time.Now, log: log,
+	w := &loadoutWire{dir: dir, hero: hero, caps: caps, example: f.LoadoutExample, now: time.Now, log: log,
 		snap: func() *d2.Snapshot {
 			if r := ref.p.Load(); r != nil {
 				return r.LastSnapshot()
@@ -267,19 +265,18 @@ func (w *loadoutWire) view(p *d2.Player) (watch.LoadoutView, error) {
 			return watch.LoadoutView{}, err
 		}
 	}
-	v.Follow, v.Origin, v.Breaker, v.Notes = f.Follow, string(c.Origin), c.Origin.Experimental(), c.Notes
-	demoted := map[string]bool{}
-	for _, n := range w.demoted() {
-		demoted[n] = true
-		v.Demoted = append(v.Demoted, watch.LoadoutDemotion{Skill: n, Text: loadoutDemotedTx})
-	}
+	v.Follow, v.Origin, v.Notes = f.Follow, string(c.Origin), c.Notes
 	if c.Origin == loadout.OriginOwn {
 		for _, s := range f.Slots {
-			v.Slots = append(v.Slots, w.row(s.Skill, "", delivery.When{}, has, demoted, true))
+			r := w.row(s.Skill, "", delivery.When{}, has, true)
+			for _, wd := range s.When {
+				r.Words = append(r.Words, wd.Word)
+			}
+			v.Slots = append(v.Slots, r)
 		}
 	} else {
 		for _, s := range c.Rotation.Slots {
-			r := w.row(s.Skill, s.Role, s.When, has, demoted, false)
+			r := w.row(s.Skill, s.Role, s.When, has, false)
 			for _, wd := range r.Sealed {
 				for _, x := range loadoutWords {
 					if x.word == wd {
@@ -297,9 +294,9 @@ func (w *loadoutWire) view(p *d2.Player) (watch.LoadoutView, error) {
 
 // row is one slot for the page. An own slot that cannot be compiled is unsupported; a preset slot always plays (the
 // profile drives it), its conditions are sealed words.
-func (w *loadoutWire) row(skill, role string, when delivery.When, has func(string) bool, demoted map[string]bool, own bool) watch.LoadoutRow {
+func (w *loadoutWire) row(skill, role string, when delivery.When, has func(string) bool, own bool) watch.LoadoutRow {
 	u, why := w.caps.Use(skill)
-	r := watch.LoadoutRow{Skill: skill, Lane: u.Lane, Label: u.Label, When: u.Tactic, State: "usable", Demoted: demoted[skill]}
+	r := watch.LoadoutRow{Skill: skill, Lane: u.Lane, Label: u.Label, When: u.Tactic, State: "usable"}
 	switch role {
 	case delivery.RoleAura:
 		r.Lane = loadout.LaneAura
@@ -419,6 +416,9 @@ func (w *loadoutWire) Put(rev string, body []byte) (watch.LoadoutView, error) {
 	}
 	if err := loadout.Validate(f, pr.Class, w.caps, lib); err != nil {
 		return watch.LoadoutView{}, plainProblems(err, f)
+	}
+	if err := loadout.CheckLocked(f, wordUsable); err != nil { // card wordsreveal: only the words this hero may use
+		return watch.LoadoutView{}, err
 	}
 	if err := st.Save(f); err != nil {
 		return watch.LoadoutView{}, fmt.Errorf("loadout: save: %w", err)

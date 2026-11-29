@@ -3,7 +3,7 @@ id: TASK-1081
 title: >-
   refusalpark: park identical coded refusals as refused_repeatedly, skip rung 4
   for refusal-only stalls
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T00:05:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-28T00:38:00Z'
 labels:
   - bot
   - feature
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 518000

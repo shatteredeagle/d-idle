@@ -19,7 +19,7 @@ func TestVaultCubeUIJS(t *testing.T) {
 	}
 	dir := t.TempDir()
 	files := map[string][]byte{}
-	for n, name := range map[string]string{"vault-cube.js": "vault-cube.mjs", "vault-logic.js": "vault-logic.mjs", "vault.json": "vault.json"} {
+	for n, name := range map[string]string{"vault-cube.js": "vault-cube.mjs", "vault.js": "vault.mjs", "toast.js": "toast.cjs", "vault-logic.js": "vault-logic.mjs", "vault.json": "vault.json"} {
 		b, err := webFS.ReadFile("web/" + n)
 		if err != nil {
 			t.Fatal(err)
@@ -40,8 +40,12 @@ func TestVaultCubeUIJS(t *testing.T) {
 	if err != nil {
 		t.Fatalf("node: %v\n%s", err, out)
 	}
+	i := strings.LastIndex(string(out), `{"fails"`) // node may print warnings first
+	if i < 0 {
+		t.Fatalf("no result line\n%s", out)
+	}
 	var r struct{ Fails []string }
-	if err := json.Unmarshal(out, &r); err != nil {
+	if err := json.Unmarshal(out[i:], &r); err != nil {
 		t.Fatalf("%v: %s", err, out)
 	}
 	for _, f := range r.Fails {
@@ -49,7 +53,7 @@ func TestVaultCubeUIJS(t *testing.T) {
 	}
 }
 
-// No recipe is given away: the module and its texts name no item code and no recipe (the player discovers them; the
+// No recipe is given away: the module and its texts name no item code and no ingredient (the player discovers them; the
 // fork's verb answers).
 func TestVaultCubeUINoRecipeHints(t *testing.T) {
 	js, err := webFS.ReadFile("web/vault-cube.js")
@@ -65,7 +69,9 @@ func TestVaultCubeUINoRecipeHints(t *testing.T) {
 	code := regexp.MustCompile(`'(g[cfsl][vybgrwk]|r[0-3][0-9]|gz?[cfsl]?[a-z])'`)
 	for name, src := range map[string]string{"vault-cube.js": string(js), "vault.json cube": string(tb)} {
 		low := strings.ReplaceAll(strings.ToLower(regexp.MustCompile(`(?m)^\s*//.*$`).ReplaceAllString(src, "")), "norecipe", "") // comments and the refusal code are not shown
-		for _, w := range []string{"recipe", "sapphire", "rune", "chipped", "flawed", "amethyst", "topaz"} {
+		// "recipe" is allowed since card vaultcubedrawer: the Recipes button opens the book (vault-recipes.js, its own
+		// module); the cube itself still names no ingredient and no item.
+		for _, w := range []string{"sapphire", "rune", "chipped", "flawed", "amethyst", "topaz"} {
 			if strings.Contains(low, w) {
 				t.Errorf("%s mentions %q: the cube gives no hints", name, w)
 			}
@@ -86,5 +92,11 @@ func TestVaultCubeAsset(t *testing.T) {
 	page, _ := webFS.ReadFile("web/vault.html")
 	if !strings.Contains(string(page), `src="`+VaultCubeScript+`"`) {
 		t.Fatal("vault.html does not load the cube module")
+	}
+	// the recipe book is imported on the first Recipes press (kept out of the page's asset budget); both Recipes buttons
+	// then call window.VaultRecipes.open (vault_cube.mjs)
+	js, _ := webFS.ReadFile("web/vault-cube.js")
+	if !strings.Contains(string(js), `BOOK_MODULE = '`+VaultRecipesScript+`'`) {
+		t.Fatal("vault-cube.js does not import the recipe book module " + VaultRecipesScript)
 	}
 }

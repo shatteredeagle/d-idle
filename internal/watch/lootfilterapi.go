@@ -21,7 +21,9 @@ var (
 )
 
 // LootFilterSchema is the version of the GET answer.
-const LootFilterSchema = "watch.lootfilter/1"
+// A bot that has no item tables sends no "bases" and the page then shows no base list (the page also copes with an older
+// bot that never sent one). Version 2 (card vaultfilterbase) adds "bases" and the filter's base states.
+const LootFilterSchema = "watch.lootfilter/2"
 
 // LootFilterDesk is what the routes need from the bot side: the hero's lootrules.Store satisfies it.
 type LootFilterDesk interface {
@@ -36,6 +38,7 @@ type LootFilterAPI struct {
 	mu       sync.Mutex
 	d        LootFilterDesk
 	revealed func() bool
+	catalog  *lootrules.Catalog
 	gate     *LootRulesAPI // only its request gates and error mapping are used
 }
 
@@ -45,6 +48,23 @@ func (a *LootFilterAPI) Bind(d LootFilterDesk) { a.mu.Lock(); a.d = d; a.mu.Unlo
 
 // SetRevealed binds the reveal flag (the unlock ladder's lootfilter entry, another card). nil keeps it locked.
 func (a *LootFilterAPI) SetRevealed(f func() bool) { a.mu.Lock(); a.revealed = f; a.mu.Unlock() }
+
+// SetCatalog gives the base item list (loot.BaseCatalog over the bot's item tables). nil or empty: no list is served and
+// the PUT checks the shape of a base code only.
+func (a *LootFilterAPI) SetCatalog(c *lootrules.Catalog) {
+	a.mu.Lock()
+	if c != nil && len(c.Slots) == 0 {
+		c = nil
+	}
+	a.catalog = c
+	a.mu.Unlock()
+}
+
+func (a *LootFilterAPI) bases() *lootrules.Catalog {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	return a.catalog
+}
 
 func (a *LootFilterAPI) state() (LootFilterDesk, bool) {
 	a.mu.Lock()
@@ -61,6 +81,7 @@ type lootFilterView struct {
 	Gems      any    `json:"gems,omitempty"`
 	GemGrades any    `json:"gemGrades,omitempty"`
 	Allowlist any    `json:"allowlist,omitempty"`
+	Bases     any    `json:"bases,omitempty"` // the base item list (slot, family, type, tier, base); absent when the bot has none
 }
 
 // Handler serves the viewer GET route.
@@ -77,8 +98,12 @@ func (a *LootFilterAPI) Handler() http.Handler {
 			writeJSON(w, 200, lootFilterView{Schema: LootFilterSchema, Locked: true})
 			return
 		}
-		writeJSON(w, 200, lootFilterView{Schema: LootFilterSchema, Seq: d.Active().Seq, Filter: d.Filter().Normalized(),
-			Rows: lootrules.FilterRows(), Gems: lootrules.GemRows(), GemGrades: lootrules.GemGrades, Allowlist: lootrules.Allowlist})
+		v := lootFilterView{Schema: LootFilterSchema, Seq: d.Active().Seq, Filter: d.Filter().Normalized(),
+			Rows: lootrules.FilterRows(), Gems: lootrules.GemRows(), GemGrades: lootrules.GemGrades, Allowlist: lootrules.Allowlist}
+		if c := a.bases(); c != nil {
+			v.Bases = c
+		}
+		writeJSON(w, 200, v)
 	})
 	return readOnly(m)
 }
@@ -108,6 +133,11 @@ func (a *LootFilterAPI) PutHandler(o AnswerOptions) http.Handler {
 		dec.DisallowUnknownFields() // a rule or a field name must not ride along
 		if err := dec.Decode(&in); err != nil || in.Filter == nil {
 			writeJSON(w, http.StatusBadRequest, lootRulesReply{Code: "invalid", Error: "send {\"seq\": N, \"filter\": {...}}"})
+			return
+		}
+		// a base code the item tables do not have is refused before the store sees it (400, typed errors by path)
+		if es := in.Filter.CheckBases(a.bases()); len(es) > 0 {
+			writeJSON(w, http.StatusBadRequest, lootRulesReply{Code: "invalid", Error: "the filter names a base item that does not exist", Errors: es})
 			return
 		}
 		rs, err := d.PutFilter(*in.Filter, in.Seq)

@@ -8,36 +8,48 @@ Rules, for every card in backlog/tasks (archived cards live elsewhere):
   - a `priority` (high medium low)
   - Proposed and In Progress cards: an assignee from the runner set, and `Size: S|M|L` as the first line of the description (Deferred and Done are exempt)
   - `milestone`, when set, names a file in backlog/milestones; every dependency is an existing task id
+  - a card numbered MILESTONE_FROM or later needs a `milestone:` (or `no_milestone:` with a reason); older cards only WARN
+    (docs/backlog-howto.md, "Milestones: one per initiative")
   - each task has an `owns` frontmatter key
   - optional planning keys (all cards, keys may be absent): `lane` one of now next later blocked waiting-owner parked; `due` a real YYYY-MM-DD date;
     `epic` a non-empty card id; a parked or waiting-owner card (not Done) carries a `lane_note` reason line
+  - optional `wireframe:` key (https URL of the Artifact mockup, or `n/a`; docs/backlog-howto.md, Wireframes)
   - optional ship key (docs/process/fast-lane.md): `ship: on` needs an `evidence:` line naming the log line, scenario or
     drill a canary window can judge it by; `ship: dark` needs a `knob:` key (one name or a list) and a ledger row
     data/darklaunch/<knob>.json for each knob named
+  - `branch:`, when set, is agent/<name>; several cards may share one branch (a branch group, docs/backlog-howto.md
+    "One branch, many cards"); `partial: true` needs a non-empty `partial_reason:` line
   - card ids (the part of the title before the first colon) are unique; task ids (TASK-N) are unique
+  - `status` is one of backlog/config.yml `statuses`; `verify:`, when set, is `live` (auto-done then sets Verify, not Done, at merge;
+    docs/backlog-howto.md "Statuses"); dependencies form no cycle (a card waiting on itself never becomes READY)
   - the front matter is valid YAML (yaml_findings: an unquoted value with ': ' in it, an unclosed quote, two keys glued on one
     line); the Backlog CLI answers "Task N not found" for such a card, so it can never be closed
 Exit 0 when clean, 1 when there are findings. Standard library only.
 """
+import json
 import re
 import sys
 from datetime import date
 from pathlib import Path
 
-OPEN = {"Proposed", "To Do", "Deferred", "In Progress"}
-ACTIVE = {"Proposed", "To Do", "In Progress"}
+OPEN = {"Proposed", "To Do", "Deferred", "Dark", "In Progress", "Queued"}
+ACTIVE = {"Proposed", "To Do", "In Progress", "Queued"}
+CLOSED = {"Done", "Verify"}  # merged; Verify = code-complete with the live check still open (a dependency on it is satisfied)
+STATUSES = ["Proposed", "To Do", "Deferred", "In Progress", "Queued", "Dark", "Verify", "Done"]  # fallback when config.yml has no list
+VERIFY = {"live"}
 COMPONENTS = {"bot", "d2d", "container", "watch", "ops", "docs"}
 KINDS = {"feature", "bug", "probe", "oracle", "drill", "research", "chore", "readonly", "d2d-measure", "model-check", "upstream-pr", "bot-fix"}
 D2D_AREAS = {"d2d-" + x for x in ("combat skills monsters items loot town vendor movement pathing levels network time data ui".split())}
 TRACKS = {"fidelity", "gate", "tester", "onboarding", "metacurrency", "ladder"}
 TIERS = {f"T{i}" for i in range(6)}
 GATES = {f"G-{c}" for c in "ABCDEFG"}
-MODIFIERS = {"soak", "parked"}
+MODIFIERS = {"soak", "parked", "dark", "by-design"}  # dark: mirrors an open dark-launch ledger row (darkcards.py)
 KNOWN = COMPONENTS | KINDS | D2D_AREAS | TRACKS | TIERS | GATES | MODIFIERS
 PRIORITIES = {"high", "medium", "low"}
 LANES = {"now", "next", "later", "blocked", "waiting-owner", "parked"}  # planning lanes, docs/backlog-howto.md "Planning lanes"
 ASSIGNEES = {"pro-runner", "credit-runner", "live-agent", "user"}
 SHIP = {"on", "dark"}  # docs/process/fast-lane.md
+MILESTONE_FROM = 1252  # first card number after the milestone backfill of 2026-11-29 (TASK-1251)
 EMPTY_EVIDENCE = {"", "u", "none", "tbd", "todo", "-", "n/a"}
 
 
@@ -103,6 +115,7 @@ def yaml_findings(fm_text):
     Backlog CLI and our tools write: `key: scalar`, `key:` plus `- item` lines, block scalars (`>-`, `|`) and
     indented continuation lines. Standard library only, so it is stricter than YAML where that is cheap."""
     out, key, mode, open_q = [], None, None, None
+    seen = {}
     for n, line in enumerate(fm_text.splitlines(), 2):  # line 1 of the file is the opening ---
         if open_q:  # inside a quoted scalar that spans lines
             body = line.strip()
@@ -121,6 +134,9 @@ def yaml_findings(fm_text):
         km = re.match(r"^([A-Za-z_][\w-]*):(?:[ \t]+(.*))?$", line)
         if km:
             key, val = km.group(1), (km.group(2) or "").strip()
+            if key in seen:  # `backlog board` and any YAML parser refuse a repeated key
+                out.append((n, key, "duplicate key (first on line %d)" % seen[key]))
+            seen.setdefault(key, n)
             if re.fullmatch(r"[>|][-+]?\d?", val):
                 mode = "block"
                 continue
@@ -181,7 +197,7 @@ def lane_findings(fname, card, fm):
             out.append(f"{fname}: {card} has due {due!r}, needs a real YYYY-MM-DD date")
     if "epic" in fm and not fm["epic"].strip():
         out.append(f"{fname}: {card} has an empty epic key")
-    if lane in ("parked", "waiting-owner") and fm.get("status") != "Done" and not fm.get("lane_note", "").strip():
+    if lane in ("parked", "waiting-owner") and fm.get("status") not in CLOSED and not fm.get("lane_note", "").strip():
         out.append(f"{fname}: {card} is in lane {lane} and needs a lane_note reason line")
     return out
 
@@ -208,6 +224,57 @@ def ship_findings(fname, card, fm, rows):
     return [f"{fname}: {card} ships dark but knob {k} has no ledger row data/darklaunch/{k}.json" for k in knobs if k not in rows]
 
 
+BRANCH = re.compile(r"agent/[A-Za-z0-9._-]+")
+
+
+def branch_findings(fname, card, fm):
+    out = []
+    b = fm.get("branch", "")
+    if b and not BRANCH.fullmatch(b):
+        out.append(f"{fname}: {card} branch {b!r} is not agent/<name>")
+    if fm.get("partial", "").lower() == "true" and not fm.get("partial_reason", "").strip():
+        out.append(f"{fname}: {card} has partial: true but no partial_reason: line")
+    return out
+
+
+def task_number(tid):
+    m = re.search(r"(\d+)", tid or "")
+    return int(m.group(1)) if m else 0
+
+
+def config_statuses(tasks_dir):
+    """The `statuses:` list of backlog/config.yml next to tasks_dir; STATUSES when the file or the key is missing."""
+    f = Path(tasks_dir).parent / "config.yml"
+    m = re.search(r"^statuses:\s*\[(.*)\]\s*$", f.read_text(), re.M) if f.is_file() else None
+    return [x.strip().strip("\"'") for x in m.group(1).split(",") if x.strip()] if m else list(STATUSES)
+
+
+def dep_cycles(graph):
+    """Cycles of a {id: [dependency ids]} graph, each once, as a list of ids starting at its smallest id."""
+    out, seen, state = [], set(), {}
+
+    def visit(n, path):
+        state[n] = 1
+        path.append(n)
+        for d in graph.get(n, []):
+            if state.get(d) == 1:
+                cyc = path[path.index(d):]
+                k = cyc.index(min(cyc))
+                cyc = cyc[k:] + cyc[:k]
+                if tuple(cyc) not in seen:
+                    seen.add(tuple(cyc))
+                    out.append(cyc)
+            elif d in graph and not state.get(d):
+                visit(d, path)
+        path.pop()
+        state[n] = 2
+
+    for n in sorted(graph):
+        if not state.get(n):
+            visit(n, [])
+    return out
+
+
 def check(tasks_dir, ledger_dir=None):
     findings, seen, ids = [], {}, {}
     rows = ledger_names(ledger_dir if ledger_dir is not None else Path(tasks_dir).resolve().parents[1] / "data" / "darklaunch")
@@ -218,6 +285,7 @@ def check(tasks_dir, ledger_dir=None):
     milestones = {re.match(r"(m-\d+)", f.name).group(1) for f in ms_dir.glob("m-*.md")} if ms_dir.is_dir() else None
     parsed = [(f, parse(f)) for f in files]
     known_ids = {fm.get("id", "").upper() for _, fm in parsed if fm}
+    statuses = config_statuses(tasks_dir)
     for f, fm in parsed:
         if fm is None:
             findings.append(f"{f.name}: no frontmatter")
@@ -258,14 +326,27 @@ def check(tasks_dir, ledger_dir=None):
                 findings.append(f"{f.name}: {card} ({fm.get('status')}) has no assignee")
             if not re.fullmatch(r"Size: [SML]\b.*", first_desc_line(f)):
                 findings.append(f"{f.name}: {card} ({fm.get('status')}) needs 'Size: S|M|L' as the first line of the description")
+        if fm.get("status") not in statuses:
+            findings.append(f"{f.name}: {card} has status {fm.get('status')!r}, allowed: {', '.join(statuses)}")
+        if "verify" in fm and fm["verify"] not in VERIFY:
+            findings.append(f"{f.name}: {card} has verify {fm['verify']!r}, allowed: live")
+        wf = fm.get("wireframe")  # optional; a UI card without one is only a cardstate WARN
+        if wf is not None and wf != "n/a" and not wf.startswith("https://"):
+            findings.append(f"{f.name}: {card} has wireframe {wf!r}, allowed: an https URL or n/a")
         findings += lane_findings(f.name, card, fm)
         findings += ship_findings(f.name, card, fm, rows)
+        findings += branch_findings(f.name, card, fm)
         ms = fm.get("milestone")
         if ms and milestones is not None and ms not in milestones:
             findings.append(f"{f.name}: {card} milestone {ms!r} has no file in backlog/milestones")
+        if not ms and not fm.get("no_milestone", "").strip() and task_number(tid) >= MILESTONE_FROM:
+            findings.append(f"{f.name}: {card} has no milestone: (new_task.py --milestone m-N, or --no-milestone REASON)")
         for d in fm["_lists"].get("dependencies", []):
             if d.upper() not in known_ids:
                 findings.append(f"{f.name}: {card} depends on {d}, which is not a task")
+    graph = {fm.get("id", "").upper(): [d.upper() for d in fm["_lists"].get("dependencies", [])] for _, fm in parsed if fm}
+    for cyc in dep_cycles(graph):
+        findings.append(f"dependency cycle: {' -> '.join(cyc + cyc[:1])} (remove one dependency)")
     return findings
 
 
@@ -287,10 +368,33 @@ def warnings(tasks_dir):
     return out
 
 
+def milestone_warnings(tasks_dir, ledger_dir=None):
+    """WARN lines: an older card without a milestone, and an open dark-launch ledger row without its Dark ledger mirror card
+    (tools/backlog/darkcards.py sync creates it)."""
+    out, mirrors = [], set()
+    for f in sorted(Path(tasks_dir).glob("task-*.md")):
+        fm = parse(f)
+        if not fm:
+            continue
+        if fm.get("mirror") == "darklaunch":
+            mirrors.add(fm.get("card", ""))
+        if not fm.get("milestone") and not fm.get("no_milestone", "").strip() and task_number(fm.get("id")) < MILESTONE_FROM:
+            out.append(f"{f.name}: no milestone: (python3 -I tools/backlog/milestone_fill.py --write picks one from the keyword map)")
+    d = Path(ledger_dir) if ledger_dir else Path(tasks_dir).resolve().parents[1] / "data" / "darklaunch"
+    for k in sorted(ledger_names(d)):
+        try:
+            st = json.loads((d / (k + ".json")).read_text()).get("status")
+        except ValueError:
+            continue
+        if st in ("dark", "trial", "enabled", "by_design") and "dark-" + k not in mirrors:
+            out.append(f"ledger row {k} ({st}) has no Dark ledger card: run python3 -I tools/backlog/darkcards.py sync")
+    return out
+
+
 def main(argv):
     d = argv[1] if len(argv) > 1 else str(Path(__file__).resolve().parents[2] / "backlog/tasks")
     findings = check(d)
-    for x in warnings(d):
+    for x in warnings(d) + milestone_warnings(d):
         print("WARN", x)
     for x in findings:
         print("FAIL", x)

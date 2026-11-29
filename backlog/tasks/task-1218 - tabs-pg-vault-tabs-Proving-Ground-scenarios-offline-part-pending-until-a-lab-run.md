@@ -1,14 +1,19 @@
 ---
 id: TASK-1218
-title: 'tabs-pg: vault tabs Proving Ground scenarios (offline part, pending until a lab run)'
-status: Proposed
+title: >-
+  tabs-pg: vault tabs Proving Ground scenarios (offline part, pending until a
+  lab run)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T06:52:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - watch
   - chore
-dependencies: []
+milestone: m-5
+dependencies:
+  - TASK-1211
 priority: medium
 ordinal: 573000
 card: "tabs-pg"

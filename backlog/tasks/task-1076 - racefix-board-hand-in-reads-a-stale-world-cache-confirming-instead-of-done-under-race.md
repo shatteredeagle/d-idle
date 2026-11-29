@@ -3,7 +3,7 @@ id: TASK-1076
 title: >-
   racefix: board hand-in reads a stale world cache (confirming instead of done
   under -race)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T22:57:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-27T23:47:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 516000

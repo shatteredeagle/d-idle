@@ -3,7 +3,7 @@ id: TASK-1057
 title: >-
   townguard: short-gold hand-over in the guard refusal, route knob text, nav
   path cost
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T19:22:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-27T20:06:00Z'
 labels:
   - bot
   - feature
+milestone: m-15
 dependencies: []
 priority: medium
 ordinal: 511000

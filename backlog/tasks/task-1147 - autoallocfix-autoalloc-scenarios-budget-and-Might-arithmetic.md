@@ -1,13 +1,15 @@
 ---
 id: TASK-1147
 title: 'autoallocfix: autoalloc scenarios budget and Might arithmetic'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T14:19:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - ops
   - drill
+milestone: m-14
 dependencies: []
 priority: low
 ordinal: 542000

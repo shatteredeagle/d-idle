@@ -1,6 +1,6 @@
 # Sandbox image rollout 3: the integrate-20261129 fork line, 2026-11-29
 
-> status: STOPPED AT THE FIRST SANDBOX 2026-11-29 01:39 EST (agent/imgroll3, card imgroll3, TASK-1213): step A showed the six ctest failures are baseline on the pure base `didle/rebase-20261128`; the first follower (sorc) on `d2dbot:devp30u` could not start d2d (`GLIBC_2.44` not found: the integration binary was built on the worker host, not in the linux build container) and was rolled back to `d2dbot:devp30t` within 30 s; the other five were never touched. Owner approval 2026-11-28 ("yes when you see fit") to switch the sandboxes' d2d to the new fork line. Template: [image-rollout2-2026-11-28.md](image-rollout2-2026-11-28.md). Binary: [fork-integration-2026-11-29.md](fork-integration-2026-11-29.md). Tags: V = verified by a command on the worker host (said which), S = read in a doc, U = unverified.
+> status: DONE 2026-11-29 07:25 EST (agent/imgroll3-cont2, card imgroll3, TASK-1213): round 2 below rebuilt the integration d2d in the linux build container (`d2d.integrate-20261129-1475e482-linuxbuild`), made `d2dbot:devp30v`, passed the new step-0 checks inside the image and moved all six sandboxes to it one at a time, each clean after a 30-minute watch, no rollback. Round 1 (above round 2) stopped at the first sandbox on `d2dbot:devp30u` (`GLIBC_2.44` not found, host-built d2d) and rolled sorc back to devp30t. Owner approval 2026-11-28 to switch the sandboxes' d2d to the new fork line. Template: [image-rollout2-2026-11-28.md](image-rollout2-2026-11-28.md). Binary: [fork-integration-2026-11-29.md](fork-integration-2026-11-29.md). Tags: V = verified by a command on the worker host (said which), S = read in a doc, U = unverified.
 
 ## Step 0: the rebase round's open checks on the binary (V)
 
@@ -71,6 +71,44 @@ Baseline at 01:08 EST (V `check.sh`): all six healthy on devp30t, restarts 0, 0 
 The bot never ran a game on devp30u (d2d did not start), so the save was not written by it; one ERROR line before the recreate (`failsafe: paused`, quest board step at clvl 11, 06:37:28) is the devp30t bot's, not the image's.
 
 What the image needs: the same d2d source built with the linux build container (the `-linuxbuild` route of `tools/build-fork.sh` in the ops repo), a new tag (not `devp30u` again), and the image rebuilt with that file; then this procedure from the first follower. Note for step 0 next time: the real-d2d suite and the Proving Ground rows ran the binary on the host, where glibc 2.44 exists, so they could not catch this; a `docker run --rm --entrypoint /opt/d2d/d2d <image> --version` of the new image would have.
+
+## Round 2: the linux-build binary and `d2dbot:devp30v` (agent imgroll3c, 2026-11-29)
+
+### Build (V)
+
+| Item | Value |
+|---|---|
+| d2d | `bin/d2d.integrate-20261129-1475e482-linuxbuild` under the fork directory, sha256 `eaba5280edd892c0...`, 18781680 bytes, provenance `.txt` next to it. Built by `tools/ops.sh run build-fork.sh integrate-20261129` (the ops script, in the linux build container, 306 s, rc 0) from a local alias branch `integrate-20261129` at `1475e4828` (the script names files after the branch, and a `/` in `didle/integrate-20261129` would make a directory); the alias was deleted after the build. `build-fork.sh` takes 8 hash characters, so the name says `1475e482`. Highest symbol versions `GLIBC_2.38` (V `objdump -T`), below the image's 2.43 |
+| Source | bot-repo `origin/main` `3ce3a181e`, tree from `git archive` |
+| Command | `tools/dev-update-host.sh --url http://127.0.0.1:18899 --image d2dbot:devp30v --d2d <that d2d> --src <tree> --stamp 3ce3a18` (nice 19, legacy builder, 22 s) |
+| Image | `d2dbot:devp30v`, id `89dc2dfa5b36`; `/opt/d2d/d2d` `eaba5280...`, `/opt/didle/boot` `07553152...` (the same shim as devp30t and devp30u) (V `docker run --rm --entrypoint sha256sum`) |
+| Kept | `d2dbot:devp30u` (the failed one), `devp30t` (rollback), `devp30s`, `devp30` untouched |
+
+### Step 0 on the image (V)
+
+| Check | How | Result |
+|---|---|---|
+| d2d starts in the image | `docker run --rm --entrypoint /opt/d2d/d2d d2dbot:devp30v --version`; `ldd /opt/d2d/d2d` in the image | PASS: version banner printed (built 06:43:14Z), no `not found` from `ldd`. The exit code is 109 with `--version` not an accepted flag: the devp30t d2d prints the same line, so the banner is the test, not the code |
+| 60 s headless run | throwaway `docker run --rm --network none --cpus 1 --memory 2g` of the image, `/game` read-only, tmp HOME and XDG dirs, `--headless --no-video --no-save --start-screen ingame --item-verbs --vault-verbs --vault-pay`, `timeout 60`, under `tools/agentrun.sh` | PASS: d2d ran the whole 60 s (exit 124 from `timeout`), 72 log lines, 0 lines matching glibc, not found, error, fatal or segfault, `alive: 299 frames/5s` to the end |
+| `caps` | `capsq caps` on that run's control socket | PASS: lists `cube.make`, `item.vault`, `vault.stats`, `vault.paygold`, `vault.creditgold` |
+| Bot real-d2d suite | `D2D_AGENT=imgroll3c tools/d2dslot.sh run -- realtest.sh`, the new binary headless in slot 0 on the host, `go test -c` binaries of `internal/d2dctl`, `d2dinput`, `d2dsrc`, `d2dworld` built from main `3ce3a181e` | PASS: all four rc 0 (`TestRealD2D` x 3, `TestLive`) |
+
+### Per container (round 2)
+
+Same method as above (`check.sh`, `prep.sh` safety copy to `~/d2play-rescue4-<name>-<ts>/`, recreate under `flock ~/.cache/d2-mergeq/autodeploy.lock`, checks at about 2, 10, 20 and 30 minutes). The autodeploy timer ran back to back this night (a run of about 45 minutes, then about 10 minutes idle), so each recreate waited for the lock, and the follower deploys of those runs landed inside some watches (a new release, same image; `rel` changes in the rows below). From necro on, `roll4.sh` takes the safety copy inside the lock, right before the recreate.
+
+| Container | Recreated (UTC) | Rescue copy | Result |
+|---|---|---|---|
+| d2play-20261128-sorc | 07:25:04 (`~/play-20261128-sorc/up.sh d2dbot:devp30v`, after 34 min waiting for the lock) | `~/d2play-rescue4-sorc-20261129T065042Z` (taken at 06:50, before the wait; save check valid) | CLEAN at 30 min (V `check.sh` at 07:26, 07:34, 07:44, 07:55): shim `07553152`, d2d `eaba5280`, restarts 0, `boot.pid` `6 22847541`, 0 SAVE FAILED, 0 docker ERROR, save check valid, savebackups 07:26, 07:32, 07:39, 07:50, status answering; release `0.0.261129065824`, then `0.0.261129075023` from the autodeploy follower deploy at about 07:50. clvl 12, xp 90715 -> 91221: slow, because the hero is broke (gold 20 in the 06:50 rescue copy, 22 now, stash 0) and farms gold in the Blood Moor (`needs_gold_farm`, zombies at 1 xp). One `bot.log` ERROR, `failsafe: paused` (quest board step, no eligible leveling area for level 12) at 07:40: the same failsafe the devp30t bot hit at 06:37 (clvl 11) before any recreate, so it is the bot's economy state, not the image; it resumed and kept fighting |
+| d2play-20261128-necro | 08:17:09 (`~/play-20261128-necro/up.sh d2dbot:devp30v`, lock taken 08:17:01) | `~/d2play-rescue4-necro-20261129T081703Z` (save check valid) | CLEAN at 30 min (V `check.sh` at 08:19, 08:27, 08:37, 08:47): shim `07553152`, d2d `eaba5280`, restarts 0, `boot.pid` `7 23160097`, release `0.0.261129075540` unchanged, clvl 12, xp 92591 -> 95252, 0 ERROR, 0 SAVE FAILED, save check valid, savebackups 08:17, 08:27, 08:47 (none between 08:27 and 08:47: no town visit; the bot's `minute` lines show it fighting in area 3 with xp rising), status answering |
+| d2play-20261128-pal2 | 09:09:24 (`~/play-20261128-pal2/up.sh d2dbot:devp30v`) | `~/d2play-rescue4-pal2-20261129T090915Z` (taken inside the lock, save check valid) | CLEAN at 30 min (V `check.sh` at 09:11, 09:19, 09:29, 09:39): shim `07553152`, d2d `eaba5280`, restarts 0, `boot.pid` `7 23473517`, release `0.0.261129085313` unchanged, clvl 13, xp 119550 -> 120010 in the save (120753 in the bot's 09:39 `minute` line, 30 `minute` lines in the window, area 4), 0 ERROR, 0 SAVE FAILED, save check valid, savebackups 09:09, 09:24, status answering |
+| d2play-20261128-pal19 | 10:01:39 (`~/play-20261128-pal19/up.sh d2dbot:devp30v`) | `~/d2play-rescue4-pal19-20261129T100128Z` (save check valid) | CLEAN at 30 min (V `check.sh` at 10:03, 10:11, 10:21, 10:31): shim `07553152`, d2d `eaba5280`, restarts 0, `boot.pid` `7 23787009`, release `0.0.261129095047` unchanged, clvl 20, xp 578281 -> 579587, 0 ERROR, 0 SAVE FAILED, save check valid (its current release has the verb), savebackups 10:01, 10:17, 10:24, `.bak` rotating, status answering |
+| d2play-20261108 (canary) | 10:53:23 (`~/play-build-20261108/recreate-current.sh d2dbot:devp30v`) | `~/d2play-rescue4-canary-20261129T105313Z` (save check valid) | CLEAN at 30 min (V `check.sh` at 10:55, 11:03, 11:13, 11:23): shim `07553152`, d2d `eaba5280`, restarts 0, `boot.pid` `7 24097427`, clvl 20, xp 577218 -> 578636, 0 ERROR, 0 SAVE FAILED, save check valid, savebackups 10:53, 11:12, 11:13, status answering. Release `0.0.261129101130`, then the autodeploy deploy at 11:13:36 (`UPDATED ... -> 0.0.261129111316 in 20s`, V `deploys.log`) on the new image |
+| d2play-20261125q (Questy) | 11:55:22 (`~/play-q-20261125/up.sh d2dbot:devp30v`) | `~/d2play-rescue4-questy-20261129T115514Z` (save check valid) | CLEAN at 30 min (V `check.sh` at 11:57, 12:05, 12:15, 12:25): shim `07553152`, d2d `eaba5280`, restarts 0, `boot.pid` `7 24469320`, release `0.0.261129114952` unchanged, clvl 17, xp 286146 -> 295307, 0 ERROR, 0 SAVE FAILED, save check valid, savebackups 11:55, 12:17 (none from 11:55 to 12:15: one long run in area 10; its `minute` lines show xp rising from 287794 to 295689 in that span), status answering |
+
+After all six: `capsbox.sh d2play-20261128-sorc` (a second headless d2d of the container's own `/opt/d2d/d2d`, throwaway HOME, `--no-save`, 30 s) lists `cube.make`, `item.vault`, `vault.stats`, `vault.paygold`, `vault.creditgold` (V, 10:55 UTC; nothing left in the container afterwards). Ops branch `agent/imgroll3b` sets the `tools/play-sandbox/new.sh` default image to `d2dbot:devp30v`.
+
+Rollback for round 2: `<dir>/up.sh d2dbot:devp30t` (canary: `~/play-build-20261108/recreate-current.sh d2dbot:devp30t`); `~/d2play-rescue4-*` hold the pre-recreate saves.
 
 ## Rollback (per container)
 

@@ -1,7 +1,7 @@
 ---
 id: TASK-787
 title: 'autoalloc: Automatic Allocate Skills slice, respec knobs, currency design'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-21T19:18:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-21T20:10:00Z'
 labels:
   - bot
   - feature
+milestone: m-17
 dependencies: []
 priority: medium
 ordinal: 361000

@@ -25,9 +25,9 @@ var groupDir = map[string]string{"nav": "internal/nav", "combat": "internal/comb
 // annotated readers: live knobs the field-reference heuristic cannot count (read through accessor methods or a local copy).
 var annotated = map[string]string{"nav.pollMs": "accessor", "nav.replanMs": "accessor", "nav.stuckMs": "accessor",
 	"nav.walkTimeoutSec": "accessor", "nav.exploreTimeoutSec": "accessor", "nav.loadWaitSec": "accessor",
-	"nav.panelWaitMs": "accessor",
-	"bot.zoneDial":    "1",                                                                                                     // read as an env.BotTuning field in internal/bot (zoneshadow.go)
-	"bot.portalGuard": "1", "bot.portalCastMs": "1", "bot.portalWalkMs": "1", "bot.portalHitMs": "1", "bot.portalLifePct": "1", // read as env.BotTuning fields in internal/combat (castguard.go)
+	"nav.panelWaitMs":  "accessor",
+	"bot.zoneDial":     "1",                                                                            // read as an env.BotTuning field in internal/bot (zoneshadow.go)
+	"bot.portalCastMs": "1", "bot.portalWalkMs": "1", "bot.portalHitMs": "1", "bot.portalLifePct": "1", // read as env.BotTuning fields in internal/combat (castguard.go)
 	"resource.waitMaxSec": "local var", "quests.board": "1", "campaign.denMinLevelCaster": "1", "campaign.denMinLevelMelee": "1"} // read in bot.denFloor through a local copy
 
 const (

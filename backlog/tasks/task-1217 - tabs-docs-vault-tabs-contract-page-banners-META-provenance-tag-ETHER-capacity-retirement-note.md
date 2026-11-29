@@ -11,7 +11,9 @@ updated_date: '2026-11-29T08:39:00Z'
 labels:
   - docs
   - chore
-dependencies: []
+milestone: m-5
+dependencies:
+  - TASK-1212
 priority: medium
 ordinal: 572000
 card: "tabs-docs"

@@ -9,6 +9,7 @@ updated_date: '2026-11-26T18:34:00Z'
 labels:
   - d2d
   - d2d-measure
+milestone: m-17
 dependencies: []
 priority: medium
 ordinal: 483000

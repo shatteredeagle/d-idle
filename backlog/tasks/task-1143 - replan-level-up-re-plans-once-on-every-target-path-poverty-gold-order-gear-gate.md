@@ -1,13 +1,14 @@
 ---
 id: TASK-1143
 title: 'replan: level-up re-plans once on every target path (poverty, gold order, gear gate)'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-11-28T12:09:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-22
 dependencies: []
 priority: medium
 ordinal: 540000
@@ -35,3 +36,5 @@ Lab 2026-11-28: 6096 to 11188 'action cancelled: re-plan' (character level chang
 - [x] #1 guard cancels once per level-up when the target bypasses the plan step; must-fail test on Druid and Barbarian
 - [ ] #2 lab level-1-30 rerun shows no cancel burst after a level-up in poverty mode (live check)
 <!-- AC:END -->
+
+remaining: lab level-1-30 rerun shows no cancel burst after a level-up in poverty mode (live check). (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 20786 days (limit 3), not in the merge queue; set In Progress when work restarts.)

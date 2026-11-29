@@ -179,7 +179,6 @@ func fillAutoAlloc(cfg *points.Config, db *data.DB, e *env.Env, log *slog.Logger
 	if w == nil {
 		return
 	}
-	cfg.AutoOn = func() bool { return e.Tune != nil && e.Tune.Agency.AutoAlloc != 0 }
 	cfg.Builds, cfg.Next, cfg.OffBuild = w.builds, w.next, w.offBuild
 	cfg.Respec = func() points.RespecParams {
 		t := env.DefaultRespecTuning()
@@ -191,7 +190,7 @@ func fillAutoAlloc(cfg *points.Config, db *data.DB, e *env.Env, log *slog.Logger
 	cfg.Logf = func(msg string, kv ...any) { log.Info(msg, kv...) }
 }
 
-// runAutoAlloc asks the desk for one point every few seconds while the knob is on and a build is locked. The desk checks
+// runAutoAlloc asks the desk for one point every few seconds while a build is locked and Auto-spend is on. The desk checks
 // the calm moment, the game's rules and the read-back; this loop only paces it.
 func runAutoAlloc(ctx context.Context, d *points.Desk, every time.Duration) {
 	t := time.NewTicker(every)

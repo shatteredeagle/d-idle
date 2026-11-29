@@ -370,5 +370,5 @@ func gatedReady(w World) *Fault {
 	return nil
 }
 
-// boardLegacy is true while quests.boardSM is 0: guards keep the old uncoded faults. Removal deletes the branches that read it.
+// boardLegacy is true without the quest board (World.BoardSM off): guards keep the old uncoded faults.
 func (w *World) boardLegacy() bool { return !w.BoardSM }

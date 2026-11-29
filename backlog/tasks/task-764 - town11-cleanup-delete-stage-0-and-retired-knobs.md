@@ -1,13 +1,14 @@
 ---
 id: TASK-764
 title: 'town11: cleanup, delete stage 0 and retired knobs'
-status: In Progress
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-21T04:53:00Z'
 labels:
   - bot
   - feature
+milestone: m-15
 dependencies:
   - TASK-715
 priority: medium
@@ -39,3 +40,7 @@ Why: TODO. Done when: TODO.
 - [ ] #1 stage 0 code and bankFirst, withdrawShop, duplicate trip knobs removed
 - [ ] #2 B4 set green twice per class
 <!-- AC:END -->
+
+Deferred 2026-11-29 by tools/backlog/reap_stale.py: no activity for 20786 days (limit 3), nothing merged, not in the merge queue. Set it back to In Progress when work restarts.
+
+Why parked: blocked on a precondition (town.plan stages 3 to 5 are still dark and no release is at stage 5), so deleting stage 0 would break the default path; pick it up after the townflip stage flips.

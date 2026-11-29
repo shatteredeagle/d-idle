@@ -88,7 +88,7 @@
   },
   {
    "id": "evid.threat-dodge",
-   "title": "combat.threatDodge 1: a ranked hostile missile writes the evidence line (dodge, no-room or kill-shooter)",
+   "title": "threat dodge (combat.threatDodge graduated): a ranked hostile missile writes the evidence line (dodge, no-room or kill-shooter)",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -136,9 +136,7 @@
    },
    "trigger": {
     "goals": "farm:Blood Moor",
-    "knobs": {
-     "combat.threatDodge": 1
-    }
+    "knobs": {}
    },
    "budget": {
     "virtual_min": 6
@@ -355,7 +353,7 @@
   },
   {
    "id": "evid.portal-guard",
-   "title": "bot.portalGuard 1: a town portal asked for in a fight is passed or refused by the damage rule, with its line",
+   "title": "portal guard (bot.portalGuard graduated): a town portal asked for in a fight is passed or refused by the damage rule, with its line",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -388,9 +386,7 @@
    },
    "trigger": {
     "goals": "farm:Blood Moor",
-    "knobs": {
-     "bot.portalGuard": 1
-    }
+    "knobs": {}
    },
    "budget": {
     "virtual_min": 6

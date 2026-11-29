@@ -163,6 +163,85 @@ class T(unittest.TestCase):
                     "labels:\n  - \"a\"b: c", "x: *star", "junk line", "result: \"open\nnext: 1"):
             self.assertTrue(check.yaml_findings(bad), bad)
 
+    def test_duplicate_front_matter_key(self):
+        self.assertTrue(check.yaml_findings('id: TASK-1\nresult: "a"\nowns: []\nresult: "b"'))
+        f = self.run_dir([task(1, "a", extra='result: "x"\nresult: "y"\n')])
+        self.assertEqual(len(f), 1)
+        self.assertIn("duplicate key", f[0])
+        self.assertEqual(self.run_dir([task(1, "a", extra='result: "x"\n')]), [])
+
+    def test_shared_branch_group_and_partial(self):
+        b = "branch: agent/x\n"
+        self.assertEqual(self.run_dir([task(1, "a", extra=b), task(2, "b", extra=b)]), [])
+        f = self.run_dir([task(1, "a", extra="branch: worktree-agent-x\n")])
+        self.assertEqual(len(f), 1)
+        self.assertIn("not agent/<name>", f[0])
+        f = self.run_dir([task(1, "a", extra="partial: true\n"), task(2, "b", extra="partial: true\npartial_reason: live box left\n")])
+        self.assertEqual(len(f), 1)
+        self.assertIn("task-1", f[0])
+        self.assertIn("partial_reason", f[0])
+
+    def test_new_cards_need_a_milestone(self):
+        n = check.MILESTONE_FROM
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / f"task-{n} - x.md").write_text(task(n, "new"))
+            (p / f"task-{n + 1} - x.md").write_text(task(n + 1, "newok", extra='no_milestone: "scratch"\n'))
+            (p / "task-5 - x.md").write_text(task(5, "old"))
+            f = check.check(d)
+            self.assertEqual(len(f), 1, f)
+            self.assertIn("new has no milestone", f[0])
+            w = check.milestone_warnings(d, ledger_dir=p / "none")
+            self.assertEqual(len(w), 1, w)
+            self.assertIn("task-5", w[0])
+
+    def test_labels_dark_and_by_design_are_modifiers(self):
+        self.assertEqual(self.run_dir([task(1, "a", labels=("bot", "feature", "dark", "by-design"))]), [])
+
+    def test_open_ledger_row_without_mirror_card_warns(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "tasks").mkdir()
+            (p / "led").mkdir()
+            (p / "tasks" / "task-1 - x.md").write_text(task(1, "dark-bot.a", extra="milestone: m-1\nmirror: darklaunch\ncard: dark-bot.a\n"))
+            for name, st in (("bot.a", "enabled"), ("bot.b", "dark"), ("bot.c", "retired")):
+                (p / "led" / f"{name}.json").write_text('{"name": "%s", "status": "%s"}' % (name, st))
+            w = check.milestone_warnings(p / "tasks", ledger_dir=p / "led")
+            self.assertEqual(len(w), 1, w)
+            self.assertIn("bot.b", w[0])
+
+    def test_wireframe_key(self):
+        ok = [task(1, "a"), task(2, "b", extra="wireframe: https://claude.ai/artifact/x\n"), task(3, "c", extra="wireframe: n/a\n")]
+        self.assertEqual(self.run_dir(ok), [])
+        f = self.run_dir([task(1, "a", extra="wireframe: http://x\n")])
+        self.assertEqual(len(f), 1)
+        self.assertIn("wireframe", f[0])
+
+    def test_statuses_queued_verify_and_verify_key(self):
+        ok = [task(1, "a", "Queued"), task(2, "b", "Verify", asg="", size=False, extra="verify: live\n"),
+              task(3, "c", "Dark", asg="", size=False)]
+        self.assertEqual(self.run_dir(ok), [])
+        f = self.run_dir([task(1, "a", "Bogus"), task(2, "b", extra="verify: yes\n")])
+        self.assertEqual(len(f), 2, f)
+        self.assertIn("status 'Bogus'", f[0])
+        self.assertIn("Queued, Dark, Verify, Done", f[0])
+        self.assertIn("verify 'yes'", f[1])
+        # a Queued card still needs an assignee and the Size line, like In Progress
+        self.assertEqual(len(self.run_dir([task(1, "a", "Queued", asg="")])), 1)
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "tasks").mkdir()
+            (Path(d) / "config.yml").write_text('statuses: ["Proposed", "Done"]\n')
+            (Path(d) / "tasks/task-1 - x.md").write_text(task(1, "a", "Queued"))
+            self.assertIn("allowed: Proposed, Done", check.check(Path(d) / "tasks")[0])
+
+    def test_dependency_cycles(self):
+        dep = lambda *ids: "dependencies:\n" + "".join(f"  - TASK-{i}\n" for i in ids)
+        f = self.run_dir([task(1, "a", extra=dep(2)), task(2, "b", extra=dep(3)), task(3, "c", extra=dep(1)), task(4, "d", extra=dep(1))])
+        self.assertEqual(f, ["dependency cycle: TASK-1 -> TASK-2 -> TASK-3 -> TASK-1 (remove one dependency)"])
+        self.assertEqual(self.run_dir([task(1, "a", extra=dep(1))]), ["dependency cycle: TASK-1 -> TASK-1 (remove one dependency)"])
+        self.assertEqual(self.run_dir([task(1, "a", extra=dep(2, 3)), task(2, "b", extra=dep(3)), task(3, "c")]), [])
+        self.assertEqual(check.dep_cycles({"A": ["B"], "B": ["A"], "C": ["A"]}), [["A", "B"]])
+
 
 if __name__ == "__main__":
     unittest.main()

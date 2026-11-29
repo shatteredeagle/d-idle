@@ -9,6 +9,7 @@ updated_date: '2026-11-28T11:51:00Z'
 labels:
   - docs
   - readonly
+milestone: m-24
 dependencies: []
 priority: medium
 ordinal: 539000

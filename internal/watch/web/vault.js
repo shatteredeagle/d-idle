@@ -19,6 +19,16 @@ const LOAD = 200; // the server's page size cap: scrolling near the end of what 
 const OVER_ROWS = 4; // rows drawn above and below the view
 const TAB_ROWS = 600; // rows read for one grid tab: every unit of a full tab of 5-stacks (a tab is drawn whole, never windowed)
 const DRAG_PX = 6; // a press becomes a drag after this much movement
+const HOVER_SWITCH_MS = 600; // a dragged item held over a tab label this long opens that tab (card vaultcubedrawer)
+const EDGE_TOP = 70, EDGE_BOT = 50, EDGE_STEP = 16; // a drag this close to the top or bottom of the window scrolls the page
+
+// edgeStep is the page scroll of one pointer move during a drag: up near the top, down near the bottom, else 0.
+export function edgeStep(y, h) {
+  if (!(h > 0)) return 0;
+  if (y < EDGE_TOP) return -EDGE_STEP;
+  if (y > h - EDGE_BOT) return EDGE_STEP;
+  return 0;
+}
 
 const fmt = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : ''));
 
@@ -181,7 +191,9 @@ export function mountVault(d) {
   const shelfNote = el('p', 'vt-shelfnote'); shelfNote.dataset.key = 'shelf-note'; shelfNote.hidden = true; // the Old vault's one line (loot.vaultTabs on)
   main.append(shelfNote, state, grid, shown, more);
   const aside = el('aside', 'vt-detail'); aside.hidden = true; aside.setAttribute('aria-label', T.detailEmpty);
-  body.append(main, aside);
+  // a grid tab lays out in one row: the grid (never moves), the cube's place (vault-cube.js mounts there), the item preview
+  const cubeSlot = el('div', 'vt-cubeslot'); cubeSlot.dataset.key = 'cube-slot';
+  body.append(main, cubeSlot, aside);
 
   // ---- the confirm sheet ----
   const sheetWrap = el('div', 'vt-sheet'); sheetWrap.hidden = true;
@@ -206,8 +218,14 @@ export function mountVault(d) {
   tools.append(slotRow, search, ftoggle, sortSel, viewBtn, selBtn, markChip, identB, sellAllB);
   const identWhys = el('div', 'vt-whys'); // the reasons of Identify all and Sell all, under the toolbar
   // the tab bar (loot.vaultTabs on only): the tabs in the player's order, then All tabs (the list) and the Old vault while it holds anything
-  const tabBar = el('nav', 'vt-tabs'); tabBar.setAttribute('aria-label', TT.barLabel || ''); tabBar.dataset.hscroll = ''; tabBar.hidden = true;
-  page.append(head, banner, tabBar, tools, identWhys, saChip, filters, bar, body);
+  // The bar is one row: the tab strip (scrolls sideways) and, right-aligned, the page controls the modules put into tabCtl with a
+  // data-ctl of filter, shop, cube or recipes (vault.css orders them; on a phone they take their own row above the strip).
+  const tabBar = el('nav', 'vt-tabs'); tabBar.setAttribute('aria-label', TT.barLabel || ''); tabBar.hidden = true;
+  const tabStrip = el('div', 'vt-tabstrip'); tabStrip.dataset.hscroll = '';
+  const tabCtl = el('div', 'vt-tabctl'); tabCtl.dataset.key = 'tab-ctl';
+  tabBar.append(tabStrip, tabCtl);
+  const floatG = el('div', 'vt-float'); floatG.hidden = true; floatG.setAttribute('aria-hidden', 'true'); // follows the pointer during a drag
+  page.append(head, banner, tabBar, tools, identWhys, saChip, filters, bar, body, floatG);
   root.replaceChildren ? root.replaceChildren(page, sheetWrap) : (root.appendChild(page), root.appendChild(sheetWrap));
 
   // ---- loading ----
@@ -726,6 +744,7 @@ export function mountVault(d) {
     const fk = doc.activeElement && aside.contains && aside.contains(doc.activeElement) && doc.activeElement.dataset ? doc.activeElement.dataset.key : ''; // a redraw must not drop the focus (the Compare press loads data and draws again)
     aside.replaceChildren();
     const it = S.items.find((x) => x.id === S.detailId);
+    if (gridTab() && (!it || (S.peek && S.peek.id !== S.detailId))) return drawPeek(S.peek);
     aside.hidden = !it; body.dataset.detail = it ? '1' : ''; // docked (wide) or a bottom sheet (phone) only while an item is open; the grid has the width otherwise
     if (!it) return;
     const det = S.detail && S.detail.item && S.detail.item.id === it.id ? S.detail : null;
@@ -793,6 +812,25 @@ export function mountVault(d) {
     if (S.cmp !== 'off' && !S.cmpBusy && (!S.cmpData || S.cmpData.id !== it.id || now() - S.cmpData.at > 20000)) loadCompare(it);
     keepInView(it.id);
     if (fk) { const again = aside.querySelector ? aside.querySelector('[data-key="' + fk + '"]') : null; if (again && again.focus) again.focus({ preventScroll: true }); }
+  }
+
+  // drawPeek is the preview beside the grid of a grid tab: the item under the pointer (or being dragged), else a hint. The full
+  // card with its actions comes back with a tap (openDetail).
+  function drawPeek(row) {
+    const P = T.preview || {};
+    aside.hidden = false; body.dataset.detail = '';
+    const card = el('div', 'vt-dcard vt-peek'); card.dataset.key = 'peek';
+    if (!row) { card.appendChild(el('p', 'vt-peek-empty', P.empty || T.detailEmpty)); aside.appendChild(card); return; }
+    const inCube = !!(row.inCube || (hub.lookup && hub.lookup(row.id)));
+    card.appendChild(el('span', 'vt-peek-tag', (S.peekDrag ? P.dragging : P.hover) + (inCube ? ' · ' + ((T.cube || {}).inCube || '') : '')));
+    const nm = el('h2', 'vt-dname', row.name); nm.classList.add('q-' + (row.quality === 'normal' || row.quality === 'superior' || !row.quality ? 'normal' : row.quality));
+    card.appendChild(nm);
+    const ul = el('ul', 'vt-dlines');
+    if (row.quality && T.qualities) ul.appendChild(el('li', '', T.qualities[row.q] || row.quality));
+    if (row.w && row.h) ul.appendChild(el('li', '', fmt(P.size, { w: row.w, h: row.h })));
+    if (row.ilvl) ul.appendChild(el('li', '', fmt(P.ilvl, { n: row.ilvl })));
+    card.appendChild(ul);
+    aside.appendChild(card);
   }
 
   // The base and requirement lines of the inventory tooltip (inventory-tip.js build), once each: the property lines are the list below them.
@@ -923,6 +961,12 @@ export function mountVault(d) {
   });
   const endPress = () => { if (lpTimer && d.clear) d.clear(lpTimer); lpTimer = null; };
   grid.addEventListener('pointerup', endPress); grid.addEventListener('pointercancel', endPress); grid.addEventListener('pointermove', (e) => { if (lpTimer && (e.movementX || e.movementY) && Math.abs(e.movementX) + Math.abs(e.movementY) > 6) endPress(); });
+  grid.addEventListener('pointerover', (e) => {
+    if (!gridTab() || e.pointerType !== 'mouse' || DR.on) return;
+    const c = cellOf(e.target);
+    setPeek(c ? rowOf(c.dataset.vid) : null, false);
+  });
+  grid.addEventListener('pointerleave', () => { if (!DR.on) setPeek(null, false); });
   grid.addEventListener('contextmenu', (e) => { if (e.pointerType === 'touch' || lpFired) e.preventDefault(); });
   grid.addEventListener('click', (e) => {
     const c = cellOf(e.target);
@@ -1461,7 +1505,7 @@ export function mountVault(d) {
   function drawTabs() {
     drawTabBar();
     if (typeof doc.dispatchEvent === 'function' && typeof CustomEvent !== 'undefined') {
-      const detail = { bar: tabBar, view: tabsView(), tab: S.tab, items: S.items };
+      const detail = { bar: tabBar, ctl: tabCtl, cubeSlot, hub, view: tabsView(), tab: S.tab, items: S.items };
       doc.d2vaultTabs = detail; // the last one, for a listener that starts later
       doc.dispatchEvent(new CustomEvent('d2:vault-tabs', { detail }));
     }
@@ -1470,8 +1514,9 @@ export function mountVault(d) {
   function drawTabBar() {
     const tv = tabsView(), gt = gridTab();
     tabBar.hidden = !tv; shelfNote.hidden = true;
-    viewBtn.hidden = !!gt; main.dataset.tabgrid = gt ? '1' : '';
-    if (!tv) { tabBar.replaceChildren(); return; }
+    viewBtn.hidden = !!gt; main.dataset.tabgrid = gt ? '1' : ''; body.dataset.tabgrid = gt ? '1' : '';
+    if (gt) body.style.setProperty('--vt-cols', String(gt.cols)); // the vault and the cube share one cell size (vault.css --vt-tc)
+    if (!tv) { tabStrip.replaceChildren(); return; }
     const mk = (id, label, sub, key) => {
       const b = el('button', 'd-btn vt-tab'); b.type = 'button'; b.dataset.variant = 'ghost'; b.dataset.tab = id; b.dataset.key = key;
       b.setAttribute('aria-pressed', String(S.tab === id));
@@ -1491,7 +1536,7 @@ export function mountVault(d) {
     const all = mk(TAB_ALL, TT.all, '', 'tab-all'); all.classList.add('vt-tab-all'); all.setAttribute('aria-label', TT.allLabel || TT.all);
     bs.push(all);
     if (tv.shelf > 0 || S.tab === TAB_SHELF) { const sh = mk(TAB_SHELF, fmt(TT.shelf, { n: tv.shelf }), '', 'tab-shelf'); sh.classList.add('vt-tab-shelf'); bs.push(sh); }
-    tabBar.replaceChildren(...bs);
+    tabStrip.replaceChildren(...bs);
     if (S.tab === TAB_SHELF) { shelfNote.hidden = false; shelfNote.textContent = fmt(TT.shelfNote, { n: tv.shelf }); }
   }
   function drawTabGrid() {
@@ -1513,6 +1558,9 @@ export function mountVault(d) {
         b = el('span', 'vt-dimcell', p.code); b.setAttribute('role', 'img'); b.setAttribute('aria-label', p.code + ', ' + TT.dimmed);
       } else b = cell(S.items[i], i + 1, true);
       b.dataset.place = String(k); b.dataset.ids = p.ids.join(' ');
+      const nc = hub.lookup ? p.ids.filter((id) => hub.lookup(id)).length : 0; // units in the cube keep this place: drawn as taken
+      b.dataset.incube = nc && nc === p.ids.length ? 'all' : nc ? 'some' : '';
+      if (nc) b.setAttribute('aria-label', (b.getAttribute('aria-label') || '') + ', ' + ((T.cube || {}).inCube || ''));
       b.style.gridColumn = (p.at.x + 1) + ' / span ' + p.at.w; b.style.gridRow = (p.at.y + 1) + ' / span ' + p.at.h;
       if (p.ids.length > 1) {
         const s = el('b', 'vt-stack', String(p.ids.length)); s.dataset.tag = 'stack'; s.setAttribute('aria-hidden', 'true'); b.appendChild(s);
@@ -1527,7 +1575,8 @@ export function mountVault(d) {
   }
 
   // the drag of an item (DR) and of a tab label (TD)
-  const DR = { down: false, on: false, kb: false, swallow: false, ids: [], code: '', w: 1, h: 1, gx: 0, gy: 0, sx: 0, sy: 0, origin: null, at: null, fit: '', over: '' };
+  const DR = { down: false, on: false, kb: false, swallow: false, ids: [], code: '', w: 1, h: 1, gx: 0, gy: 0, sx: 0, sy: 0, origin: null, at: null, fit: '', over: '',
+    from: '', item: null, onMoved: null, zone: null, hot: '', hotT: null, shelf: false };
   const TD = { down: false, on: false, swallow: false, id: '', sx: 0, sy: 0 };
   const placeOf = (c) => { const t = gridTab(), k = c && c.dataset ? c.dataset.place : undefined; return t && k !== undefined ? t.places[Number(k)] : null; };
   const unitIds = (p, one) => (one && p.ids.length > 1 ? [p.ids[p.ids.length - 1]] : p.ids.slice()); // shift takes one unit off a stack
@@ -1535,25 +1584,49 @@ export function mountVault(d) {
     const c = cellOf(e.target);
     if (!c || !tabsView() || (e.pointerType === 'mouse' && e.button !== 0)) return;
     const t = gridTab(), p = t ? placeOf(c) : null;
-    const base = { down: true, on: false, kb: false, sx: e.clientX, sy: e.clientY, at: null, fit: '', over: '', gx: 0, gy: 0 };
+    const base = { down: true, on: false, kb: false, sx: e.clientX, sy: e.clientY, at: null, fit: '', over: '', gx: 0, gy: 0, from: '', item: null, onMoved: null, zone: null, shelf: false };
     if (p) {
       const cl = cellAt(grid.getBoundingClientRect(), t.cols, t.rows, e.clientX, e.clientY);
-      Object.assign(DR, base, { ids: unitIds(p, e.shiftKey), code: p.code, w: p.at.w, h: p.at.h, origin: { x: p.at.x, y: p.at.y }, gx: cl ? cl.x - p.at.x : 0, gy: cl ? cl.y - p.at.y : 0 });
+      Object.assign(DR, base, { ids: unitIds(p, e.shiftKey), code: p.code, w: p.at.w, h: p.at.h, origin: { x: p.at.x, y: p.at.y }, gx: cl ? cl.x - p.at.x : 0, gy: cl ? cl.y - p.at.y : 0,
+        from: 'tab', item: S.items.find((x) => x.id === p.ids[0]) || null });
     } else if (!t && e.pointerType !== 'touch') { // the list or the Old vault: a mouse drag onto a tab label (a touch scrolls the list; the card has Move)
       const it = S.items.find((x) => x.id === c.dataset.vid);
-      if (it) Object.assign(DR, base, { ids: [it.id], code: it.code, w: it.w || 1, h: it.h || 1, origin: null });
+      if (it) Object.assign(DR, base, { ids: [it.id], code: it.code, w: it.w || 1, h: it.h || 1, origin: null, from: 'list', item: it });
     }
   });
   function dragTo(px, py) {
     const t = gridTab(), hit = doc.elementFromPoint ? doc.elementFromPoint(px, py) : null;
     const lab = hit && hit.closest ? hit.closest('.vt-tab[data-tab]') : null;
-    DR.over = ''; DR.at = null; DR.fit = '';
+    const was = DR.zone;
+    DR.over = ''; DR.at = null; DR.fit = ''; DR.zone = null; DR.shelf = false;
     if (lab && lab.dataset.tab !== TAB_ALL && lab.dataset.tab !== TAB_SHELF) DR.over = lab.dataset.tab;
-    else if (t) {
-      const cl = cellAt(grid.getBoundingClientRect(), t.cols, t.rows, px, py);
-      if (cl) { DR.at = { x: cl.x - DR.gx, y: cl.y - DR.gy, w: DR.w, h: DR.h }; DR.fit = fitAt(t, DR.at, DR.ids, DR.code); }
+    else if (lab && lab.dataset.tab === TAB_SHELF) DR.shelf = true;
+    else {
+      for (const z of zones) if (hit && z.el && z.el.contains && z.el.contains(hit)) { DR.zone = z; DR.fit = z.over(px, py, DR) || ''; break; }
+      if (!DR.zone && t) {
+        const cl = cellAt(grid.getBoundingClientRect(), t.cols, t.rows, px, py);
+        if (cl) { DR.at = { x: cl.x - DR.gx, y: cl.y - DR.gy, w: DR.w, h: DR.h }; DR.fit = fitAt(t, DR.at, DR.ids, DR.code); }
+      }
     }
+    if (was && was !== DR.zone && was.clear) was.clear();
+    hoverTab(DR.over);
+    const hc = hit && hit.closest ? hit.closest('[data-vid]') : null; // the preview follows what is under the pointer, else the dragged item
+    setPeek((hc && rowOf(hc.dataset.vid)) || DR.item, true);
     paintDrag();
+  }
+  // a dragged item held over a grid tab's label for HOVER_SWITCH_MS opens that tab; the drag goes on in it
+  function hoverTab(id) {
+    if (id === DR.hot) return;
+    if (DR.hotT && d.clear) d.clear(DR.hotT);
+    DR.hotT = null; DR.hot = id;
+    const tv = tabsView(), t = id && tv ? tv.tabs.find((q) => q.id === id) : null;
+    if (!t || !t.grid || id === S.tab || !d.later) return;
+    DR.hotT = d.later(() => {
+      DR.hotT = null;
+      if (!DR.on || DR.over !== id) return;
+      DR.origin = null; // its place was in the tab it came from
+      selectTab(id);
+    }, HOVER_SWITCH_MS);
   }
   function paintDrag() {
     const t = gridTab(), live = DR.on || DR.kb;
@@ -1568,18 +1641,67 @@ export function mountVault(d) {
     g.style.gridColumn = (clamp(DR.at.x, 0, t.cols - w) + 1) + ' / span ' + w; g.style.gridRow = (clamp(DR.at.y, 0, t.rows - h) + 1) + ' / span ' + h;
     g.dataset.fit = DR.fit;
   }
-  function endDrag() { DR.down = false; DR.on = false; DR.kb = false; DR.at = null; DR.over = ''; delete grid.dataset.drag; paintDrag(); }
+  function endDrag() {
+    if (DR.zone && DR.zone.clear) DR.zone.clear();
+    if (DR.hotT && d.clear) d.clear(DR.hotT);
+    DR.down = false; DR.on = false; DR.kb = false; DR.at = null; DR.over = ''; DR.zone = null; DR.hot = ''; DR.hotT = null; DR.shelf = false;
+    delete grid.dataset.drag; floatG.hidden = true; setPeek(null, false); paintDrag();
+  }
   // drop: on a tab label is "first free place there", on the grid is that place; an unchanged place sends nothing
+  // drop on a module's zone (the cube) is the zone's; an item from the cube that lands on its own vault place only leaves the cube
   function dropDrag() {
-    const ids = DR.ids, size = { w: DR.w, h: DR.h }, over = DR.over, at = DR.at, origin = DR.origin;
+    const ids = DR.ids, size = { w: DR.w, h: DR.h }, over = DR.over, at = DR.at, origin = DR.origin, zone = DR.zone, info = Object.assign({}, DR), after = DR.onMoved, shelf = DR.shelf;
+    DR.zone = null; // the zone clears its own preview in drop
     endDrag();
-    if (over && over !== S.tab) return moveIds(ids, over, undefined, undefined, size);
-    if (at && gridTab() && !(origin && origin.x === at.x && origin.y === at.y)) return moveIds(ids, S.tab, at.x, at.y, size);
-    return null;
+    const then = (p) => (after ? p.then((ok) => (ok ? after() : ok)) : p);
+    if (zone) return zone.drop(info);
+    if (shelf && info.from === 'cube') { setMsg('bad', (T.cube || {}).shelfNo || ''); return null; }
+    if (over && over !== S.tab) return then(moveIds(ids, over, undefined, undefined, size));
+    if (!at || !gridTab() || (origin && origin.x === at.x && origin.y === at.y)) return null;
+    const home = info.from === 'cube' ? S.items.find((x) => x.id === ids[0]) : null;
+    if (home && home.at && home.at.tab === S.tab && home.at.x === at.x && home.at.y === at.y) return after ? after() : null;
+    return then(moveIds(ids, S.tab, at.x, at.y, size));
+  }
+  // ---- the drag hub (card vaultcubedrawer): what another module of the page (vault-cube.js) uses to take part in a drag ----
+  // zone({el, over(px, py, drag) -> fit word, drop(drag) -> promise, clear()}) makes el a drop target (returns its remover);
+  // start(o, e) starts a drag from outside the grid (o: ids, code, w, h, gx, gy, item, onMoved called after a successful vault move);
+  // lookup(id) -> row lets the preview show items the page did not load (the cube's); peek(row) shows one in the preview.
+  const zones = new Set();
+  const hub = {
+    zone(z) { zones.add(z); return () => zones.delete(z); },
+    start(o, e) {
+      if (!tabsView() || (e && e.pointerType === 'mouse' && e.button !== 0)) return;
+      Object.assign(DR, { down: true, on: false, kb: false, sx: e ? e.clientX : 0, sy: e ? e.clientY : 0, at: null, fit: '', over: '', zone: null, origin: null, shelf: false,
+        ids: o.ids.slice(), code: o.code, w: o.w || 1, h: o.h || 1, gx: o.gx || 0, gy: o.gy || 0, from: o.from || 'cube', item: o.item || null, onMoved: o.onMoved || null });
+    },
+    swallowed() { return DR.swallow; },
+    dragging() { return DR.on ? { ids: DR.ids.slice(), from: DR.from } : null; },
+    lookup: null,
+    peek(row) { setPeek(row || null, false); },
+    say(level, text) { setMsg(level, text); },
+    redraw() { if (gridTab()) drawTabGrid(); },
+  };
+  const rowOf = (id) => S.items.find((x) => x.id === id) || (hub.lookup ? hub.lookup(id) : null) || null;
+  function setPeek(row, dragging) {
+    const id = row ? row.id : '';
+    if (id === S.peekId && !!dragging === S.peekDrag) return;
+    S.peek = row; S.peekId = id; S.peekDrag = !!dragging;
+    drawDetail();
+  }
+  function moveFloat(px, py) {
+    const t = gridTab(), r = t && grid.getBoundingClientRect ? grid.getBoundingClientRect() : null;
+    const cs = r && r.width > 0 ? r.width / t.cols : 44;
+    floatG.hidden = false;
+    floatG.textContent = DR.item ? DR.item.name : DR.code;
+    floatG.style.setProperty('--vt-fw', (DR.w * cs) + 'px'); floatG.style.setProperty('--vt-fh', (DR.h * cs) + 'px');
+    floatG.style.setProperty('--vt-fx', (px - (DR.gx + 0.5) * cs) + 'px'); floatG.style.setProperty('--vt-fy', (py - (DR.gy + 0.5) * cs) + 'px');
   }
   doc.addEventListener('pointermove', (e) => {
     if (DR.down) {
       if (!DR.on) { if (Math.abs(e.clientX - DR.sx) + Math.abs(e.clientY - DR.sy) < DRAG_PX) return; DR.on = true; endPress(); grid.dataset.drag = '1'; }
+      const dy = win ? edgeStep(e.clientY, win.innerHeight) : 0;
+      if (dy && win.scrollBy) win.scrollBy(0, dy);
+      moveFloat(e.clientX, e.clientY);
       dragTo(e.clientX, e.clientY);
     } else if (TD.down) {
       if (!TD.on) { if (Math.abs(e.clientX - TD.sx) + Math.abs(e.clientY - TD.sy) < DRAG_PX) return; TD.on = true; tabBar.dataset.drag = '1'; }

@@ -1,7 +1,7 @@
 ---
 id: TASK-1085
 title: 'questauto-visible: show which ready quest chunks wait for the Start tap'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T00:27:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-28T01:11:00Z'
 labels:
   - bot
   - feature
+milestone: m-16
 dependencies: []
 priority: medium
 ordinal: 519000

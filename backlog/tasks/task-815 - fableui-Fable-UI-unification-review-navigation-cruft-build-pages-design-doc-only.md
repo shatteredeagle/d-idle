@@ -11,6 +11,7 @@ updated_date: '2026-11-22T20:10:00Z'
 labels:
   - docs
   - research
+milestone: m-24
 dependencies: []
 priority: medium
 ordinal: 372000

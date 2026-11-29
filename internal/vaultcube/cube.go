@@ -92,7 +92,11 @@ type Desk struct {
 	Measured func() bool
 	Journal  func() string // the hero's cube.json; "" keeps the journal in memory (tests)
 	Log      func(string)  // one line per order step; the card's evidence line starts "vault cube:"
-	Now      func() time.Time
+	// OnDone is called once an order has been consumed and recorded (state done, also on a replay after a crash), with the
+	// order and the vault records the cube took: the recipe book files what the hero has worked out (card vaultrecipes).
+	// It must be quick and idempotent.
+	OnDone func(o *Order, taken []vault.Rec)
+	Now    func() time.Time
 
 	mu     sync.Mutex
 	mem    *journal
@@ -105,6 +109,11 @@ type Request struct {
 	IDs []string `json:"ids"`
 	Key string   `json:"key"`           // the page's order key: the same key is the same order, never a second one
 	Ver uint64   `json:"ver,omitempty"` // the vault version the page read the records at (0: no check)
+	// Op "put" or "take" changes the cube's contents instead (slots.go); "" or "combine" is a Combine.
+	Op   string   `json:"op,omitempty"`
+	CVer uint64   `json:"cver,omitempty"` // put and take: the cube version the page drew
+	Put  []Put    `json:"put,omitempty"`
+	Take []string `json:"take,omitempty"`
 }
 
 // Order is a journal entry.
@@ -150,6 +159,8 @@ type journal struct {
 	Owned   bool    `json:"owned,omitempty"` // sticky: the hero has held the Horadric Cube (design v1 8.5)
 	OwnedAt int64   `json:"ownedAt,omitempty"`
 	Orders  []Order `json:"orders"`
+	Slots   []Slot  `json:"slots,omitempty"` // the cube's contents (slots.go)
+	CVer    uint64  `json:"cver,omitempty"`
 }
 
 const keep = 64 // finished orders the journal keeps
@@ -523,6 +534,16 @@ func (d *Desk) settle(ctx context.Context, st *vault.Store, o Order) *Order {
 	if !d.record(st, &o) {
 		return &o
 	}
+	d.settleSlots(st, &o)
+	if d.OnDone != nil {
+		var taken []vault.Rec
+		for _, i := range o.Consumed {
+			if r, ok := st.Get(o.Inputs[i]); ok {
+				taken = append(taken, r)
+			}
+		}
+		d.OnDone(&o, taken)
+	}
 	return end(Done, nil, strings.Join(o.Where, ","))
 }
 
@@ -623,13 +644,22 @@ type View struct {
 	Why       string `json:"why,omitempty"`
 	MaxInputs int    `json:"maxInputs"`
 	Order     *Order `json:"order,omitempty"` // the open order, else the last one
+	// The cube's contents (card vaultcubedrawer): its grid, the version a put or take sends back, what lies where.
+	Cols  int        `json:"cols"`
+	Rows  int        `json:"rows"`
+	CVer  uint64     `json:"cver"`
+	Slots []SlotView `json:"slots"`
 }
 
 // View reports the flag, the gate and the last order.
 func (d *Desk) View() View {
 	d.mu.Lock()
 	defer d.mu.Unlock()
-	v := View{Owned: d.ownedLocked(), MaxInputs: d2dctl.MaxCubeInputs}
+	return d.viewLocked()
+}
+
+func (d *Desk) viewLocked() View {
+	v := View{Owned: d.ownedLocked(), MaxInputs: d2dctl.MaxCubeInputs, Cols: Cols, Rows: Rows, Slots: []SlotView{}}
 	if _, err := d.gate(); err != nil {
 		var e *Error
 		errors.As(err, &e)
@@ -641,6 +671,11 @@ func (d *Desk) View() View {
 			o = *a
 		}
 		v.Order = &o
+	}
+	if j, err := d.journal(); err == nil && d.Store != nil {
+		if st := d.Store(); st != nil {
+			v.CVer, v.Slots = j.CVer, slotViews(st, j.Slots)
+		}
 	}
 	return v
 }

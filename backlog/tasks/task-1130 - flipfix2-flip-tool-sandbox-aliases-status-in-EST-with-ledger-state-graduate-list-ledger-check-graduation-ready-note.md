@@ -3,7 +3,7 @@ id: TASK-1130
 title: >-
   flipfix2: flip tool sandbox aliases, status in EST with ledger state,
   graduate-list ledger check, graduation-ready note
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T08:41:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-28T09:00:00Z'
 labels:
   - ops
   - bug
+milestone: m-9
 dependencies: []
 priority: medium
 ordinal: 536000

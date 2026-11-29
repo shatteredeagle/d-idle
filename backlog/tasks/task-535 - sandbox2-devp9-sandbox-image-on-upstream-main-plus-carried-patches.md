@@ -9,6 +9,7 @@ updated_date: '2026-11-16T04:47:00Z'
 labels:
   - d2d
   - chore
+milestone: m-12
 dependencies: []
 priority: medium
 ordinal: 246000

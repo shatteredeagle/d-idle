@@ -251,7 +251,8 @@ func cmdExecOne(args []string) error {
 	if *journal {
 		os.Setenv(journalEnv, filepath.Join(*out, strings.TrimSuffix(resultName(r), ".json")+".jnl"))
 	}
-	res := execOne(s, r, *out, *bot)
+	var staged scenario.StagedSave
+	res := execOne(s, r, *out, *bot, &staged)
 	if *journal {
 		res.Journal = os.Getenv(journalEnv)
 	}
@@ -260,6 +261,9 @@ func cmdExecOne(args []string) error {
 		if su, err := scenario.BuildSetup(s, *class, *seed); err == nil {
 			res.Tags = su.Tags
 		}
+	}
+	if staged.Key != "" { // the hero's own provenance replaces the static tag (a played clone is EARNED, a created save CHEATED)
+		scenario.ApplyStaged(&res, staged)
 	}
 	if res.Status == "" { // not blocked by the infrastructure: judge the observed state
 		if res.State == nil {
@@ -293,7 +297,7 @@ func blocked(why string, a ...any) scenario.Result {
 
 // execOne does prep, bot and observation for one run. Every infrastructure failure is BLOCKED, never GREEN or RED: a
 // red verdict is only ever a failed assertion on observed state.
-func execOne(s scenario.Scenario, r scenario.Run, out, bot string) scenario.Result {
+func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scenario.StagedSave) scenario.Result {
 	su, err := scenario.BuildSetup(s, r.Class, r.Seed)
 	if err != nil {
 		return blocked("%v", err)
@@ -317,6 +321,23 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string) scenario.Resu
 			return blocked("%v", err)
 		}
 	}
+	spec := d2dinput.Spec{Name: hero, Class: cidx, Seed: r.Seed}
+	if su.FromSave != "" { // a copy of the corpus set goes into the slot's private data dir before the d2d starts (never the original)
+		corpus, err := scenario.CorpusFromEnv()
+		if err != nil {
+			return blocked("%v", err)
+		}
+		st, err := scenario.StageHeroSet(corpus, su.FromSave, d2dSaveDir(home))
+		if err != nil {
+			return blocked("%v", err)
+		}
+		if !strings.EqualFold(st.Class, r.Class) {
+			return blocked("hero save set %q holds a %s hero, the run is %s", st.Key, st.Class, r.Class)
+		}
+		*staged = st
+		hero = st.Hero
+		spec = d2dinput.Spec{Name: hero, Class: -1} // load the existing hero, like the observer
+	}
 	sock := os.Getenv("D2D_SOCK")
 	if sock == "" {
 		sock = filepath.Join(work, "d2d.sock")
@@ -330,7 +351,7 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string) scenario.Resu
 		Nice: 10, ExtraArgs: withItemVerbs(withPay(withVault([]string{"--lockstep", "--lab-verbs", "--toggle", "autoloot=off,autoparty=off"}, su.VaultVerbs), s.Needs), s.Needs)}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(s.Budget.WallMin+15)*time.Minute)
 	defer cancel()
-	if err := prep.Start(ctx, d2dinput.Spec{Name: hero, Class: cidx, Seed: r.Seed}); err != nil {
+	if err := prep.Start(ctx, spec); err != nil {
 		return blocked("prep d2d start: %v", err)
 	}
 	if err := prep.WaitInGame(ctx, 3*time.Minute); err != nil {
@@ -452,6 +473,11 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if _, err := c.Step(ctx, 50); err != nil {
 		return seedOut{}, fmt.Sprintf("settle: %v", err)
 	}
+	if su.FromSave != "" {
+		// The hero is whatever the staged save holds (its level, points and gear; the class was checked at staging):
+		// there is no declared hero to compare with. V: the first clone run was BLOCKED on "level want 1 got 20".
+		return seeded, ""
+	}
 	if failed := prepSelfCheck(ctx, c, s, r.Class, p.ledger, tabs); failed != "" { // design 6.2: refuse a hero that is not the declared one
 		return seedOut{}, fmt.Sprintf("selfcheck: %s (rows in %s)", failed, p.ledger)
 	}
@@ -495,6 +521,12 @@ func withVerdict(res, b scenario.Result) scenario.Result {
 }
 
 // newestSave returns the newest .d2s mtime under dir (zero when none).
+// d2dSaveDir is where the d2d of an instance home keeps its saves: XDG_CONFIG_HOME (Process.ConfigDir, home/config)
+// plus d2d/save (V: the canary container's live save sits at <home>/config/d2d/save/<hero>.d2s, read by `d2bot ops save
+// check`; cmd/d2bot classForStart reads the same path). A set staged anywhere else is not found, and the d2d started
+// with class -1 has no hero to load (card paladinlate: the first staging went to XDG_DATA_HOME).
+func d2dSaveDir(home string) string { return filepath.Join(home, "config", "d2d", "save") }
+
 func newestSave(dir string) time.Time {
 	var t time.Time
 	_ = filepath.Walk(dir, func(p string, fi os.FileInfo, err error) error {

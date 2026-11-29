@@ -3,7 +3,7 @@ id: TASK-982
 title: >-
   bsmchk: boardsm checker: questspec rules 12 to 14 in the merge gate (card 8 of
   t
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-26T03:57:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-27T19:42:00Z'
 labels:
   - bot
   - feature
+milestone: m-16
 dependencies: []
 priority: low
 ordinal: 470000

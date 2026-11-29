@@ -1,7 +1,7 @@
 ---
 id: TASK-1058
 title: 'diffready: per-class ready-for-next-difficulty predicate (opt-in hop)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T19:46:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-27T21:28:00Z'
 labels:
   - bot
   - feature
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 512000

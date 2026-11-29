@@ -135,9 +135,11 @@ func (w WornItem) Validate() error {
 //	{{pack.item[name=cap,nth=1].id}}     the second one (nth counts from 0); name is a case-insensitive part of the item's
 //	                                     name, base name or icon name (art) (the inventory view's `code` is the numeric base class, not the 3-letter code)
 //	{{worn.head.id}}                     the id of the item worn in that slot (a number)
+//	{{vault.ver}}                        the vault's version now (a number: `tabs.version` of GET /api/vault, read when the call is made)
 type Resolver struct {
 	VaultIDs  []string
 	Inventory []byte
+	VaultVer  *uint64 // nil: not read
 }
 
 var tmplRe = regexp.MustCompile(`\{\{\s*([^{}]+?)\s*\}\}`)
@@ -148,6 +150,18 @@ func HasTemplate(v any) bool {
 	found := false
 	walk(v, func(s string) string { found = found || tmplRe.MatchString(s); return s })
 	return found
+}
+
+// NeedsVaultVer reports whether a placeholder of v reads the vault's version.
+func NeedsVaultVer(v any) bool {
+	need := false
+	walk(v, func(s string) string {
+		for _, m := range tmplRe.FindAllStringSubmatch(s, -1) {
+			need = need || strings.TrimSpace(m[1]) == "vault.ver"
+		}
+		return s
+	})
+	return need
 }
 
 // NeedsInventory reports whether a placeholder of v reads the inventory.
@@ -238,6 +252,11 @@ func (r Resolver) sub(v any, first *error) any {
 func (r Resolver) lookup(expr string) (any, error) {
 	parts := strings.Split(expr, ".")
 	switch {
+	case expr == "vault.ver":
+		if r.VaultVer == nil {
+			return nil, fmt.Errorf("template {{vault.ver}}: the vault version was not read")
+		}
+		return *r.VaultVer, nil
 	case len(parts) == 3 && parts[0] == "vault" && parts[2] == "id":
 		n, err := strconv.Atoi(parts[1])
 		if err != nil || n < 0 || n >= len(r.VaultIDs) {

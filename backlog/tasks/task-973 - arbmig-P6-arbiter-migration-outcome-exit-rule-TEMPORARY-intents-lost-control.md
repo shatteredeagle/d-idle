@@ -3,7 +3,7 @@ id: TASK-973
 title: >-
   arbmig: P6 arbiter migration: outcome exit rule, TEMPORARY intents,
   lost-control
-status: In Progress
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-26T03:54:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-27T18:49:00Z'
 labels:
   - bot
   - feature
+milestone: m-21
 dependencies: []
 priority: high
 ordinal: 461000
@@ -46,3 +47,5 @@ Cause classes killed: A (deciders undo each other, 29) and E (stale state after 
 - [x] #1 docs/arbiter.md migration table rewritten to the outcome rule
 - [ ] #2 First family (survive, player) acting on one sandbox behind its own knob with a ledger row
 <!-- AC:END -->
+
+remaining: First family (survive, player) acting on one sandbox behind its own knob with a ledger row. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 3 days (limit 3), not in the merge queue; set In Progress when work restarts.)

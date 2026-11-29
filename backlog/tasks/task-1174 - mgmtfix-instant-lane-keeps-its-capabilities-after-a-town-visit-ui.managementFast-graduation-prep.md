@@ -3,7 +3,7 @@ id: TASK-1174
 title: >-
   mgmtfix: instant lane keeps its capabilities after a town visit
   (ui.managementFast graduation prep)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:21:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-29T00:47:00Z'
 labels:
   - bot
   - bug
+milestone: m-9
 dependencies: []
 priority: medium
 ordinal: 558000

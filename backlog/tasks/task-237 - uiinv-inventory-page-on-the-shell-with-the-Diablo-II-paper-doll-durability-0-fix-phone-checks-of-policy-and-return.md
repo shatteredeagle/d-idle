@@ -12,6 +12,7 @@ labels:
   - watch
   - bug
   - T0
+milestone: m-19
 dependencies:
   - TASK-234
 priority: high

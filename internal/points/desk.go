@@ -25,6 +25,8 @@ type Reply struct {
 	After  int `json:"after,omitempty"`
 	// Left is the unspent count of the kind that was spent, after the action.
 	Left int `json:"left,omitempty"`
+	// Rev is the settings revision after an Auto-spend toggle (and the current one on a "conflict").
+	Rev int `json:"rev,omitempty"`
 }
 
 // Config wires a Desk to the bot. Every function may be nil: the desk then refuses with a reason instead of guessing.
@@ -52,10 +54,9 @@ type Config struct {
 	Playable func(skillName string) bool
 	Attack   func(skillName string) bool
 
-	// Automatic allocator (autoalloc.go). AutoOn is the knob agency.autoAlloc; Builds lists every build file with its
-	// class and tier; Next is the build's remaining steps for this hero, in order; OffBuild names skills the hero owns
-	// that the build does not call for; Respec is the price model; Logf writes the trace lines.
-	AutoOn   func() bool
+	// Automatic allocator (autoalloc.go): Builds lists every build file with its class and tier; Next is the build's
+	// remaining steps for this hero, in order; OffBuild names skills the hero owns that the build does not call for;
+	// Respec is the price model; Logf writes the trace lines.
 	Builds   func() []BuildInfo
 	Next     func(build string, p *d2.Player) ([]Step, error)
 	OffBuild func(build string, p *d2.Player) []string

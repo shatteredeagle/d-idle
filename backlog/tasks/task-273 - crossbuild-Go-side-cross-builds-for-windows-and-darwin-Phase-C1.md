@@ -9,6 +9,7 @@ updated_date: '2026-11-10T22:15:00Z'
 labels:
   - bot
   - chore
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 199000

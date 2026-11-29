@@ -9,6 +9,7 @@ updated_date: '2026-11-15T08:44:00Z'
 labels:
   - d2d
   - upstream-pr
+milestone: m-18
 dependencies: []
 priority: medium
 ordinal: 270000

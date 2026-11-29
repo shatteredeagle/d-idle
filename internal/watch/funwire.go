@@ -12,6 +12,7 @@ import (
 	"d2lod-bot/internal/currency"
 	"d2lod-bot/internal/decide"
 	"d2lod-bot/internal/goals"
+	"d2lod-bot/internal/lootrules"
 	"d2lod-bot/internal/unlock"
 )
 
@@ -183,6 +184,8 @@ type Fun struct {
 	VaultShop *VaultShopAPI
 	// VaultCube mounts GET (viewer) and POST (answer listener) /api/vault/cube (vaultcubeapi.go, card cubewire); nil: no routes.
 	VaultCube *VaultCubeAPI
+	// VaultRecipes mounts GET /api/vault/recipes, the cube's recipe book (vaultrecipesapi.go, card vaultrecipes); nil: no route.
+	VaultRecipes *VaultRecipesAPI
 	// Ether mounts GET /api/ether (viewer) and POST /api/vault/upgrade and /downgrade (answer listener); nil: no routes (etherapi.go, docs/ether.md).
 	Ether *EtherAPI
 	// LootShadow mounts GET /api/lootrules/shadow (lootshadowapi.go); nil: no route.
@@ -239,6 +242,13 @@ func (f *Fun) BindLootFilter(d LootFilterDesk) {
 		return f.Unlocks != nil && f.Unlocks.Engine != nil && f.Unlocks.Engine.Allowed(LootFilterUnlockID)
 	})
 	f.LootFilter = a
+}
+
+// SetLootFilterCatalog gives the filter its base item list (call after BindLootFilter; nil leaves the page without one).
+func (f *Fun) SetLootFilterCatalog(c *lootrules.Catalog) {
+	if f.LootFilter != nil {
+		f.LootFilter.SetCatalog(c)
+	}
 }
 
 // BindAppetite mounts GET /api/appetite over d (an appetite band); nil leaves the route off.
@@ -808,12 +818,18 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 		}
 		m.Handle(VaultShopScript, VaultShopAsset())
 		m.Handle(VaultCubeScript, VaultCubeAsset())
+		m.Handle(VaultRecipesScript, VaultRecipesAsset())
+		m.Handle(VaultFilterScript, VaultFilterAsset())
+		m.Handle(VaultFilterStyle, VaultFilterAsset())
 	}
 	if f.VaultShop != nil {
 		m.Handle(VaultShopRoute, f.VaultShop.Handler())
 	}
 	if f.VaultCube != nil {
 		m.Handle(VaultCubeRoute, f.VaultCube.Handler())
+	}
+	if f.VaultRecipes != nil {
+		m.Handle(VaultRecipesRoute, f.VaultRecipes.Handler())
 	}
 	if f.Ether != nil {
 		m.Handle(EtherRoute, f.Ether.Get())
@@ -1015,6 +1031,7 @@ func (f *Fun) wrapAnswer(base http.Handler, o AnswerOptions) http.Handler {
 	if f.Points != nil {
 		m.Handle(PointsPrefix, f.Points.PostHandler(o))
 		m.Handle(BuildRoute, f.Points.BuildPostHandler(o))
+		m.Handle(AutoSpendRoute, f.Points.AutoSpendPostHandler(o))
 	}
 	if f.ZoneClear != nil {
 		m.Handle(ZoneClearRoute, f.ZoneClear.PostHandler(o))

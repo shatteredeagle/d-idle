@@ -1,13 +1,15 @@
 ---
 id: TASK-1181
 title: 'arbitergrad: graduate bot.arbiterShadow (shadow always on, knob deleted)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:15:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - chore
+milestone: m-9
 dependencies: []
 priority: medium
 ordinal: 559000

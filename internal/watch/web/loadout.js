@@ -3,11 +3,11 @@
 // "Make it mine" copies it into a draft the player orders (drag, Alt+arrow keys, the arrow buttons), Save sends
 // PUT /api/loadout with the revision it was loaded at, Undo steps the draft back or, with no draft, restores the save
 // before (POST /api/loadout/undo). No game-knowledge hint is shown: only "not learned", "not supported yet", "passive"
-// and the breaker's plain note. Text through textContent only; the only style write is the tooltip transform (CSSOM).
+// and the notes of the compiled list. Text through textContent only; the only style write is the tooltip transform (CSSOM).
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var base = null, view = null, draft = null, past = [], busy = false, problems = {}, dragFrom = -1, copied = false;
+  var base = null, view = null, draft = null, past = [], busy = false, problems = {}, dragFrom = -1, copied = false, words = null, toWords = /[?&]words=1/.test(location.search);
   var T = {
     off: 'The loadout is not available on this bot.',
     notReady: 'Your hero is not in a game yet. This page fills in once it is.',
@@ -18,7 +18,11 @@
     conflict: 'The loadout changed elsewhere, so the page reloaded it.',
     unsaved: 'Not saved',
     saved: 'Saved',
-    demoted: 'set aside for now'
+    notActive: 'not active yet',
+    inactive: 'Not active yet: your hero leaves this slot out until the word is.',
+    yours: 'yours',
+    free: 'yours: your first word was free',
+    bought: 'Learned: '
   };
 
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
@@ -66,8 +70,10 @@
   function slottable() { return (view.tray || []).filter(function (s) { return s.state === 'usable'; }); }
   function rowFor(name) {
     var s = trayOf(name);
-    return { skill: name, lane: s ? s.lane : '', label: s ? s.label : '', when: s ? s.when : '', state: s ? 'usable' : 'not-learned' };
+    return { skill: name, lane: s ? s.lane : '', label: s ? s.label : '', when: s ? s.when : '', state: s ? 'usable' : 'not-learned', words: [] };
   }
+  function wordOf(id) { var l = (words && words.words) || []; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+  function gold(n) { return Number(n || 0).toLocaleString('en-US') + ' gold'; }
   function laneLabel(id) { var l = view.lanes || []; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i].label; return ''; }
   function following() { return view.follow !== ''; }
   function dirty() { return draft !== null; }
@@ -77,7 +83,7 @@
 
   function edit(fn) {
     past.push(JSON.stringify(draft)); if (past.length > 50) past.shift();
-    if (!draft) draft = (view.slots || []).map(function (r) { return { skill: r.skill, lane: r.lane, label: r.label, when: r.when, state: r.state }; });
+    if (!draft) draft = (view.slots || []).map(function (r) { return { skill: r.skill, lane: r.lane, label: r.label, when: r.when, state: r.state, words: (r.words || []).slice() }; });
     fn(); problems = {}; render();
   }
   function move(i, d) {
@@ -96,7 +102,7 @@
     $('lofollow').textContent = dirty() ? 'Your own list (draft)' : v.follow === '' ? 'Your own list' : 'Following: ' + (cur ? cur.label : v.follow);
     $('loceiling').hidden = !v.ceiling; $('loceiling').textContent = v.ceiling || '';
     $('loproblem').hidden = !v.problem; $('loproblem').textContent = v.problem || '';
-    tools(); bar(); notes(); tray(); saveLine();
+    tools(); bar(); notes(); tray(); saveLine(); wordsCard();
     $('losurv').textContent = v.survival || '';
   }
 
@@ -178,10 +184,10 @@
     } else if (r.when) {
       when.appendChild(tipped(el('span', 'lo-locked', r.when), T.lockedWhen + r.when + '.'));
     }
+    if (r.state !== 'unsupported') slotWords(when, r, i, editing);
     li.appendChild(when);
     if (r.state === 'not-learned') li.appendChild(el('span', 'lo-tag', 'not learned'));
     if (r.state === 'unsupported') li.appendChild(el('span', 'lo-tag', 'not supported yet'));
-    if (r.demoted) li.appendChild(el('span', 'lo-tag', T.demoted)).setAttribute('data-sev', 'warn');
     if (problems[i]) li.appendChild(el('span', 'lo-tag', problems[i])).setAttribute('data-sev', 'bad');
     if (editing) {
       var ctl = el('span', 'lo-ctl');
@@ -193,12 +199,55 @@
     return li;
   }
 
+  // the words of an own slot: chips (marked "not active yet" only for a word the hero's play does not read), and in a
+  // draft a picker with the hero's revealed words that fit the slot (owned: selectable; not bought: a locked entry with
+  // its price, bought in the Words card)
+  function slotWords(when, r, i, editing) {
+    (r.words || []).forEach(function (id, k) {
+      var w = wordOf(id), c = el('span', 'lo-myword'); c.setAttribute('data-word', id);
+      var on = !!(w && w.active);
+      c.appendChild(tipped(el('span', '', (w ? w.label : id) + (on ? '' : ' · ' + T.notActive)), (w ? w.meaning : '') + (on ? '' : ' ' + T.inactive)));
+      if (editing) { var x = btn('✕', function () { edit(function () { draft[i].words.splice(k, 1); }); }, 'ghost'); x.setAttribute('aria-label', 'Remove the word ' + id + ' from slot ' + (i + 1)); c.appendChild(x); }
+      when.appendChild(c);
+    });
+    var fit = ((words && words.words) || []).filter(function (w) { return (w.fits || []).indexOf(r.label) >= 0 && (r.words || []).indexOf(w.id) < 0; });
+    if (!editing || !fit.length) return;
+    var p = el('select', 'lo-pick lo-wordpick'); p.setAttribute('aria-label', 'Add a word to slot ' + (i + 1));
+    p.appendChild(el('option', '', '+ word')).value = '';
+    fit.forEach(function (w) {
+      var o = p.appendChild(el('option', '', w.state === 'owned' ? w.label + (w.active ? '' : ' (' + T.notActive + ')') : w.label + ': ' + w.meaning + ' ' + gold(w.price)));
+      o.value = w.id; o.disabled = w.state !== 'owned'; o.title = w.meaning;
+    });
+    p.addEventListener('change', function () { var id = p.value; if (id) edit(function () { draft[i].words.push(id); }); });
+    when.appendChild(p);
+  }
+
+  function wordsCard() {
+    var list = (words && words.words) || [], u = $('lowords'); clear(u);
+    $('lowordsc').hidden = !list.length;
+    $('lowordsmeta').textContent = words && words.stash ? 'stash ' + gold(words.stash) : '';
+    list.forEach(function (w) {
+      var li = el('li', 'lo-wordrow'); li.setAttribute('data-word', w.id); li.setAttribute('data-state', w.state);
+      li.appendChild(el('span', 'lo-word-name', w.label));
+      li.appendChild(el('span', 'lo-word-mean', w.meaning));
+      var how = tipped(el('span', 'lo-how', '[?]'), w.how); how.setAttribute('role', 'button'); how.setAttribute('aria-label', 'Why ' + w.label + ' showed up'); li.appendChild(how);
+      if (w.state === 'owned') {
+        li.appendChild(el('span', 'lo-tag', w.free ? T.free : T.yours));
+        if (!w.active) li.appendChild(el('span', 'lo-tag', T.notActive)).setAttribute('data-sev', 'info');
+      } else {
+        li.appendChild(el('span', 'lo-price', gold(w.price)));
+        var b = btn('Buy', function () { buy(w); }, 'primary'); b.setAttribute('aria-label', 'Buy ' + w.label + ' for ' + gold(w.price)); b.disabled = busy || !w.ok;
+        li.appendChild(b);
+        if (!w.ok && w.why) li.appendChild(el('span', 'lo-tag', w.why)).setAttribute('data-sev', 'warn');
+      }
+      u.appendChild(li);
+    });
+  }
+
   function notes() {
     var u = $('lonotes'); clear(u);
-    (view.demoted || []).forEach(function (d) { u.appendChild(el('li', 'lo-note', d.skill + ': ' + d.text)).setAttribute('data-sev', 'warn'); });
     if (!dirty()) (view.notes || []).forEach(function (n) { if (n.code === 'not_supported_yet') u.appendChild(el('li', 'lo-note', n.skill + ': not supported yet')); });
     if (dirty() && copied) u.appendChild(el('li', 'lo-note', T.copied));
-    if (view.breaker && !dirty()) u.appendChild(el('li', 'lo-note', 'A skill that keeps failing is set aside for a while, and the list goes on to the next slot.'));
   }
 
   function tray() {
@@ -238,7 +287,9 @@
   }
 
   function save() {
-    var f = { schema: 'didle.loadout/1', class: view.class, follow: '', slots: draft.map(function (r) { return { skill: r.skill }; }) };
+    var f = { schema: 'didle.loadout/1', class: view.class, follow: '', slots: draft.map(function (r) {
+      var s = { skill: r.skill }; if (r.words && r.words.length) s.when = r.words.map(function (w) { return { word: w }; }); return s;
+    }) };
     write('PUT', '/api/loadout', { rev: view.rev, loadout: f });
   }
 
@@ -263,13 +314,33 @@
     }).catch(function () { busy = false; say('The answer route is not reachable.'); render(); });
   }
 
+  // a Buy press: one order key per press, the price the page showed (the server pays its own price or refuses)
+  function buy(w) {
+    if (busy) return;
+    busy = true; say(''); render();
+    var key = 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    send('POST', '/api/loadout/words', { word: w.id, key: key, price: w.price }).then(function (j) {
+      busy = false;
+      if (j.ok) say(T.bought + w.label + '.'); else say(j.error || ('error ' + j.status));
+      loadWords();
+    }).catch(function () { busy = false; say('The answer route is not reachable.'); render(); });
+  }
+
+  function loadWords() {
+    return fetch('/api/loadout/words', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      words = j && j.schema === 'watch.loadoutwords/1' ? j : null;
+      if (view) render();
+      if (toWords && words && words.words && words.words.length) { toWords = false; $('lowordsc').scrollIntoView(); }
+    }).catch(function () { words = null; });
+  }
+
   function load() {
     fetch('/api/loadout', { cache: 'no-store' }).then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); }).then(function (j) {
       if (j.schema === 'watch.loadout/1') { view = j; if (!dirty()) render(); return; }
       $('lobar').hidden = true; $('lotools').hidden = true; $('lorule').hidden = true;
       $('lofollow').textContent = j.code === 'not-ready' ? T.notReady : j.code === 'off' ? T.off : (j.error || T.off);
       if (j.code === 'not-ready') setTimeout(load, 5000);
-    }).then(function () { if (view) { $('lobar').hidden = false; $('lotools').hidden = false; $('lorule').hidden = false; } })
+    }).then(function () { if (view) { $('lobar').hidden = false; $('lotools').hidden = false; $('lorule').hidden = false; loadWords(); } })
       .catch(function () { $('lofollow').textContent = T.off; });
   }
 

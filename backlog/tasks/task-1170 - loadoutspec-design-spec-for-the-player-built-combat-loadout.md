@@ -1,7 +1,7 @@
 ---
 id: TASK-1170
 title: 'loadoutspec: design spec for the player-built combat loadout'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:08:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-29T00:31:00Z'
 labels:
   - docs
   - research
+milestone: m-6
 dependencies: []
 priority: medium
 ordinal: 556000

@@ -8,6 +8,44 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into vaultcubedrawer <!--sg:agent/vaultcubedrawer-->
+- Merge branch 'main' into vaultfilterbase <!--sg:agent/vaultfilterbase-->
+- TASK-1322 levelplateau: Paladin catacombs_late row (clvl 15-24) and stale-field regression test <!--sg:agent/levelplateau-->
+- Merge branch 'main' into upstreamprs <!--sg:agent/upstreamprs-->
+- Merge branch 'main' into paladinlate <!--sg:agent/paladinlate-->
+- vaultrecipes: build the lock icon without an HTML sink (uilint) <!--sg:agent/vaultrecipes-->
+- Merge branch 'main' into wireframekey <!--sg:agent/wireframekey-->
+- Merge branch 'main' into diffreadygrad <!--sg:agent/diffreadygrad-->
+- Merge branch 'main' into skp-paladin <!--sg:agent/skp-paladin-->
+- Merge branch 'main' into breakerdrop <!--sg:agent/breakerdrop-->
+- Merge branch 'main' into skillmatrix <!--sg:agent/skillmatrix-->
+- Merge branch 'main' into autoallocgrad <!--sg:agent/autoallocgrad-->
+- Merge branch 'main' into gradwave-quests <!--sg:agent/gradwave-quests-->
+- gradwave-combat: card owns the mirror cards it moves to Done <!--sg:agent/gradwave-combat-->
+- gradwave-bot: card owns the mirror cards it moves to Done <!--sg:agent/gradwave-bot-->
+- gradwave: card owns the mirror cards it moves to Done <!--sg:agent/gradwave-->
+- darkstatus: Dark status for dark-launch ledger mirror cards (TASK-1286) <!--sg:agent/darkstatus-->
+- backlogstates2: Queued and Verify statuses, dependencies, Definition of Done defaults rebuilt on the milestone code (TASK-1278..1280) <!--sg:agent/backlogstates2-->
+- backlog: fill the milestone on task-1249 and task-1277 (check.py was failing) <!--sg:agent/milestonefix-->
+- Merge branch 'main' into fightrowdiag <!--sg:agent/fightrowdiag-->
+- Merge branch 'main' into milestones <!--sg:agent/milestones-->
+- Merge branch 'main' into backlogweb <!--sg:agent/backlogweb-->
+- Merge branch 'main' into boardfix2 <!--sg:agent/boardfix2-->
+- boardfix: card-first board, drift category E, reap_stale, In Progress triage <!--sg:agent/boardfix-->
+- backlogsync: set 31 merged cards Done, category B drift report <!--sg:agent/backlogsync-->
+- Merge branch 'main' into forkrebase3 <!--sg:agent/forkrebase3-->
+- Merge branch 'main' into forksyncdoc <!--sg:agent/forksyncdoc-->
+- upstreamindex: card result and criteria <!--sg:agent/upstreamindex-->
+- Merge branch 'main' into upstreamsync2 <!--sg:agent/upstreamsync2-->
+- wordsexec: gofmt test <!--sg:agent/wordsexec-->
+- darklaunch: loot.vaultTabs enabled (pal19 2h window closed clean) <!--sg:agent/ledenable6-->
+- Merge branch 'main' into wordsui <!--sg:agent/wordsui-->
+- wordsreveal: the wire test clears the vault another test may have wired <!--sg:agent/wordsreveal-->
+- wordsdata: card result <!--sg:agent/wordsdata-->
+- Merge branch 'main' into tabsscen <!--sg:agent/tabsscen-->
+- fromsave: pre.from_save stages a hero save set from a lab corpus (TASK-1235) <!--sg:agent/fromsave-->
+- Merge branch 'main' into imgroll3-cont2 <!--sg:agent/imgroll3-cont2-->
+- Merge remote-tracking branch 'origin/main' into agent/sorcproof <!--sg:agent/sorcproof-->
 - loadoutwire, loadouteditor: docs/loadout.md, cards ticked with results (offline only) <!--sg:agent/loadoutapi-->
 - Merge branch 'main' into loadoutcore <!--sg:agent/loadoutcore-->
 - Merge branch 'main' into paladinpromote <!--sg:agent/paladinpromote-->

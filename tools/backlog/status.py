@@ -12,7 +12,7 @@ ROOT = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=Tr
 BEGIN = "<!-- statusgen:begin"
 END = "<!-- statusgen:end -->"
 MERGES_HDR = "### Recent merges"
-OPEN = ("proposed", "deferred", "in progress", "in-progress")
+OPEN = ("proposed", "deferred", "in progress", "in-progress", "queued")
 GATE_CONTRACTS = ("soak-gates", "fidelity-gate")
 
 
@@ -170,6 +170,11 @@ def main(argv):
     elif "--write" in argv:
         write(ts, ms)
         print("docs/plan/STATUS.md block rewritten")
+        # docs/MILESTONES.md rides on the same merge-time hook (sharedgen runs `status --write`, then `git add -u`)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import milestones
+        if os.path.isdir(p("backlog", "milestones")):
+            print(milestones.DOC + (" rewritten" if milestones.write(ROOT) else " unchanged"))
     else:
         print(block(ts, ms), end="")
     return 0

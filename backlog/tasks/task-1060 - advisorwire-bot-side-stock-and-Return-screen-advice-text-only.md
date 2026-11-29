@@ -1,7 +1,7 @@
 ---
 id: TASK-1060
 title: 'advisorwire: bot-side stock and Return screen advice (text only)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T19:55:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-27T20:31:00Z'
 labels:
   - bot
   - feature
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 512000

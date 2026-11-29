@@ -3,7 +3,7 @@ id: TASK-1061
 title: >-
   diffgo: player-facing go for the difficulty hop (ops verb, persisted go,
   Return button)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T20:00:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-27T21:46:00Z'
 labels:
   - bot
   - feature
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 514000

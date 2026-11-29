@@ -42,7 +42,17 @@ func TestBuildCardsDOM(t *testing.T) {
 	if det.DefenseByDifficulty == nil {
 		t.Log("note: the first catalogue build has no defenseByDifficulty; the golden does not show that line")
 	}
-	b, _ := json.Marshal(map[string]any{"card": cards[0], "detail": det})
+	// the Auto-spend switch reads the real state JSON: unlocked, locked and on, locked and paused (card autoallocgrad)
+	unlocked := d.BuildView().State
+	if r := d.SetBuild("paladin-normal30", false); !r.OK {
+		t.Fatalf("lock: %+v", r)
+	}
+	on := d.BuildView().State
+	if r := d.SetAutoSpend(false, on.Rev); !r.OK {
+		t.Fatalf("pause: %+v", r)
+	}
+	paused := d.BuildView().State
+	b, _ := json.Marshal(map[string]any{"card": cards[0], "detail": det, "autospend": map[string]any{"unlocked": unlocked, "on": on, "paused": paused}})
 	dir := t.TempDir()
 	js, _ := webFS.ReadFile("web/buildcards.js")
 	os.WriteFile(filepath.Join(dir, "data.json"), b, 0o600)

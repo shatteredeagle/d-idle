@@ -1,7 +1,7 @@
 ---
 id: TASK-1079
 title: 'relaunches: reason line per relaunch, refusal-storm top reasons'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T23:25:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-27T23:50:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 517000

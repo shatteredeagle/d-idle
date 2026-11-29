@@ -1,7 +1,7 @@
 ---
 id: TASK-1111
 title: 'cls1: Druid and Barbarian playable offline (decide rows, plans, scenarios)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:32:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-28T08:47:00Z'
 labels:
   - bot
   - feature
+milestone: m-17
 dependencies: []
 priority: medium
 ordinal: 533000

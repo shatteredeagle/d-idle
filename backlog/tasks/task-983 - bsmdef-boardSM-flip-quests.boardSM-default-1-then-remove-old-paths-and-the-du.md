@@ -1,13 +1,14 @@
 ---
 id: TASK-983
 title: 'bsmdef: boardSM flip: quests.boardSM default 1, then remove old paths and the du'
-status: In Progress
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-26T03:57:00Z'
 labels:
   - bot
   - chore
+milestone: m-16
 dependencies:
   - TASK-955
 priority: high
@@ -42,3 +43,5 @@ Recommendation of the quest-board review (section 5 card 10) and ADR 0025 item 1
 - [ ] #1 boardSM 1 on the quest sandbox with the restart drill recorded
 - [ ] #2 Default flipped; ledger row updated; cleanup scheduled
 <!-- AC:END -->
+
+remaining: boardSM 1 on the quest sandbox with the restart drill recorded; Default flipped; ledger row updated; cleanup scheduled. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 3 days (limit 3), not in the merge queue; set In Progress when work restarts.)

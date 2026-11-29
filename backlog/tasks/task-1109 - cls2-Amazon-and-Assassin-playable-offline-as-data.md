@@ -1,7 +1,7 @@
 ---
 id: TASK-1109
 title: 'cls2: Amazon and Assassin playable offline as data'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:30:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-28T08:24:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-17
 dependencies: []
 priority: medium
 ordinal: 533000

@@ -3,7 +3,7 @@ id: TASK-1089
 title: >-
   xplostfalse: no false xp lost after a relaunch, planned leaves log INFO,
   auto-start reasons
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T02:39:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-28T03:24:00Z'
 labels:
   - bot
   - bug
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 522000

@@ -3,7 +3,7 @@ id: TASK-986
 title: >-
   inputl3: Input layer I3: town portal as an item-owned skill cast; stat and
   skill
-status: In Progress
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-26T03:58:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-27T18:49:00Z'
 labels:
   - bot
   - feature
+milestone: m-15
 dependencies: []
 priority: medium
 ordinal: 474000
@@ -55,3 +56,5 @@ Recommendation R17 of the 2026-11-19 review (07-input-layer table I3; ADR 0021 v
 - [x] #2 Bot side: town portal by the use-item verb behind input.planner and input.use-item, click fallback only on a send error, tests on two or more classes
 - [x] #3 Differential checklist for the town portal and the points verbs written for the fork (docs/design/input-i3.md section 3)
 <!-- AC:END -->
+
+remaining: Town portal and points on verbs with a differential each. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 20786 days (limit 3), not in the merge queue; set In Progress when work restarts.)

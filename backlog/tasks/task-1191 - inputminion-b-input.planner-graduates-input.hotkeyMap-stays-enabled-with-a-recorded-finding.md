@@ -1,13 +1,17 @@
 ---
 id: TASK-1191
-title: 'inputminion-b: input.planner graduates, input.hotkeyMap stays enabled with a recorded finding'
-status: Proposed
+title: >-
+  inputminion-b: input.planner graduates, input.hotkeyMap stays enabled with a
+  recorded finding
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:27:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - feature
+milestone: m-9
 dependencies: []
 priority: medium
 ordinal: 565000

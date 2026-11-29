@@ -1111,6 +1111,31 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "vault.tabs-affinity": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "vault.gemtab-cap": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "vault.shop-buy": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "vault.shop-reserve": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "cube.gems-from-tab": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
   "vault.reveal-all": {
    "tier": "T3",
    "source": "map",
@@ -1452,6 +1477,11 @@
    "note": "not in the catalogue; tier full mapped"
   },
   "loadout.paladin-example-fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.paladin-example-clone": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"

@@ -86,7 +86,7 @@ The shop, affinity control and filter SHALL stay hidden until the first `miss` w
 - **THEN** the same three entries open, with the Andariel variant of the first sentence pair
 
 ### Requirement: The main-tab filter and its field allowlist
-The filter SHALL screen only the main tab's door (chain step 2). One toggle turns the whole filter on or off; OFF keeps the ticks and lists and passes everything, and the state before the reveal and after it is OFF until the player turns it on. A filtered item is ignored: not walked to, not recorded, not counted as missed, including the spill of a full claimer (question 8 default). The fields the filter MAY use are exactly the allowlist: the item type by rarity grid (gems as a type by grade sub-grid, runes as one row), the Always name list and the Never name list matched against the ground label, and the real quality read from the ground without walking (unknown quality passes). It MUST NOT use affix, item level, socket, ethereal, usability or true-name fields, and the editor MUST NOT show any number computed from vault contents. The compiled rule order is fixed and invisible: Always names, Never names, unticked cells, default record. Source: user decisions B2 and B4, 2026-11-28; design section 8 and section 2 non-goals.
+The filter SHALL screen only the main tab's door (chain step 2). One toggle turns the whole filter on or off; OFF keeps the ticks and base choices and passes everything, and the state before the reveal and after it is OFF until the player turns it on. A filtered item is ignored: not walked to, not recorded, not counted as missed, including the spill of a full claimer (question 8 default). The fields the filter MAY use are exactly the allowlist: the item type by rarity grid (gems as a type by grade sub-grid, runes as one row), the BASE ITEM LIST, and the real quality read from the ground without walking (unknown quality passes). The base item list SHALL be grouped slot, weapon family (1-hand, 2-hand, one family per class that has class items), bottom-level type, then Normal, Exceptional and Elite, and every base SHALL carry one state per hero: Default, Keep or Skip, stored in the hero's filter document, which is versioned (version 2). Names and codes come from the item tables the bot loaded, never from a list in code. A group SHALL show the one state of its bases or the word Mixed and carry bulk Keep all, Skip all and Default; the list SHALL collapse and have a search box. An item is kept only when its base row AND its rarity box both say keep, and Default counts as keep. The filter MUST NOT use affix, item level, socket, ethereal, usability or true-name fields, and the editor MUST NOT show any number computed from vault contents or a usability hint. The Always and Never name lists of version 1 are removed: a stored version 1 filter SHALL be migrated on load with its names dropped (never mapped to bases) and the dropped names recorded in a one-time note that the player's next save clears. The compiled rule order is fixed and invisible: skipped bases, unticked cells, default record. Gems and runes (the currency kinds) have no base rows. Source: user decisions B2 and B4, 2026-11-28; the approved wireframe of 2026-11-29 (card vaultfilterbase); design section 8 and section 2 non-goals.
 
 #### Scenario: Unticked magic boots
 - **WHEN** the filter is on with "Boots, magic" unticked and a magic pair of boots drops with no claimer
@@ -95,6 +95,26 @@ The filter SHALL screen only the main tab's door (chain step 2). One toggle turn
 #### Scenario: Filter off
 - **WHEN** the same boots drop with the filter off
 - **THEN** they go to the main tab, else to the plain tabs
+
+#### Scenario: A skipped base blocks a rarity that is ticked
+- **WHEN** the filter is on with one base set to Skip and "Weapons, magic" ticked, and a magic item of that base drops
+- **THEN** it is ignored, whichever class the hero is
+
+#### Scenario: Default and Keep with a ticked rarity
+- **WHEN** a base is Default or Keep and its rarity box is ticked
+- **THEN** the item is let in; and a Keep base with its rarity box unticked is still ignored
+
+#### Scenario: An old filter with name lists
+- **WHEN** the first start reads a version 1 filter with Always and Never names
+- **THEN** the names are dropped, the rows, gems and toggle stay, the filter is version 2, and `filter.migrated` lists the dropped names until the next save
+
+#### Scenario: The page and an older bot
+- **WHEN** the filter route sends no `bases` (a bot without item tables or an older bot)
+- **THEN** the panel shows the grids and the toggle without a base list and still saves
+
+#### Scenario: Refusals
+- **WHEN** a PUT names an unknown base, a state other than keep or skip, the removed name lists or filter version 1
+- **THEN** it is refused with 400 and typed errors by path and nothing is written
 
 ### Requirement: The vault shop spends stash gold only
 Tabs, affinity tiers and currency tabs SHALL be bought with the hero's stash gold as player-ordered payments (one `debug paygold` per order, journal first, the `tab` line after payment); prices come from `data/vault/tabs.json`, never from the page, and nothing bought is refundable. This needs the ADR 0029 paragraph (design question 6) before the shop card ships. Source: user decisions B1 to B3, 2026-11-28; design section 9; ADR 0029.

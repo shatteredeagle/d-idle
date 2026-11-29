@@ -3,7 +3,7 @@ id: TASK-1099
 title: >-
   fix2: fable review 2 HIGH fixes (stored counters, coded refusals, resume for
   every goal, difficulty go, live boardSM)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T03:54:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-28T04:34:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 524000

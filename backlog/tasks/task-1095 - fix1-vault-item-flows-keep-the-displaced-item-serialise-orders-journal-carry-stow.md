@@ -3,7 +3,7 @@ id: TASK-1095
 title: >-
   fix1: vault item flows keep the displaced item, serialise orders, journal
   carry/stow
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T03:41:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-28T04:33:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 524000

@@ -1,7 +1,7 @@
 ---
 id: TASK-1172
 title: 'townplanwaive: town.plan owner look waived (ADR 0028 amended)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:13:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-29T00:31:00Z'
 labels:
   - docs
   - chore
+milestone: m-9
 dependencies: []
 priority: medium
 ordinal: 557000

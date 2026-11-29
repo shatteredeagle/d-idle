@@ -1,7 +1,7 @@
 ---
 id: TASK-1129
 title: 'zone5: zone model supply cap rows, caster opens in a field not a graveyard'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T08:16:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-28T08:48:00Z'
 labels:
   - bot
   - bug
+milestone: m-16
 dependencies: []
 priority: medium
 ordinal: 535000

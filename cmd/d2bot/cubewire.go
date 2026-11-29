@@ -70,6 +70,7 @@ func newVaultCube(home *vaultHome, maker d2dctl.CubeMaker, db *data.DB, hero fun
 	if log != nil {
 		d.Log = func(line string) { log.Info(line) }
 	}
+	wireRecipes(d, home, db, hero, log) // the recipe book files what a finished Combine worked out (card vaultrecipes)
 	return d
 }
 
