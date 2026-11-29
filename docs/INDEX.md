@@ -41,6 +41,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0028-one-supply-need-town-planner.md](adr/0028-one-supply-need-town-planner.md): 0028: One supply need (town planner)
 - [0029-vault-gold-payment.md](adr/0029-vault-gold-payment.md): 0029: The vault gold reveal is paid at once from the stash gold (amends ADR 0014 for one purpose)
 - [0030-operator-quest-control.md](adr/0030-operator-quest-control.md): 0030: Operator quest control without the viewer passcode (local socket, quest verbs only)
+- [0031-synthetic-proof-over-user-look.md](adr/0031-synthetic-proof-over-user-look.md): 0031: Synthetic proof replaces "the user has seen it work live"
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -424,6 +425,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [item-verbs.md](design/item-verbs.md): Item verbs: inventory, stash and equipment actions through d2d's own item handlers (TASK-367) (status: the knobs `invdesk.verbs` and `invdesk.instant` were retired 2026-11-28 (card ledexec); read them as...)
 - [legit-hero-generator-2026-11-28.md](design/legit-hero-generator-2026-11-28.md): Legit-constrained test heroes: plan and spec (2026-11-28) (status: proposal, owner answers recorded 2026-11-28 (card specfix) (card herogen, TASK-1152, owner request...)
 - [loot-vault-2026-11-16.md](design/loot-vault-2026-11-16.md): Ethereal Vault: a database of every drop, created in the game only on Keep (design and feasibility) (status: DESIGN, 2026-11-16. Nothing here was built or run; the fork was read, not changed. "Ethereal Vault" is the...)
+- [loot-vault-player-agency-2026-11-28.md](design/loot-vault-player-agency-2026-11-28.md): Loot, vault and player agency: the bot's pack, the player's vault, the loot filter and the UI cube (status: DESIGN, 2026-11-28 (card lootspec, TASK-1171). Nothing here is built. Docs only; no game ran. It amends...)
 - [merc-aura-by-archetype.md](design/merc-aura-by-archetype.md): Merc aura by class archetype (design note, no code) (status: built (card mercaura): classtraits.json mercAura, town.HirePolicy(class, ...), task.MercAuraChooser....)
 - [necromancer-sme-answers-2026-11-22.md](design/necromancer-sme-answers-2026-11-22.md): Necromancer build answers for the unattended bot (SME, 2026-11-22) (status: current. Answers the five questions of `docs/probes/necromancer-readiness-2026-11-22.md` section 4 (card...)
 - [proptest-t3.md](design/proptest-t3.md): Property tests on the pure deciders (T3) (status: current (TASK-980, card proptest1). Roadmap row T3, docs/research/fable-logic-review-2026-11-25.md section...)
@@ -1227,6 +1229,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [lab-night-results-2026-11-28c.md](probes/lab-night-results-2026-11-28c.md): Lab night results 2026-11-28, part c: head-of-main reruns (status: current (lab operator labops3, no task card; docs and scenario data, lab slots only, no live game)....)
 - [ledger-review-2026-11-28.md](probes/ledger-review-2026-11-28.md): Dark ledger review, 2026-11-28 (reviewer, branch agent/ledgerrev) (status: current. Read-only review of every open row in `data/darklaunch/*.json` at main `11261bcc9`. Question per...)
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
+- [managementfast-synthetic-2026-11-28.md](probes/managementfast-synthetic-2026-11-28.md): ui.managementFast synthetic proof (2026-11-28) (status: current. Ledger row `ui.managementFast`; user policy 2026-11-28: synthetic proof replaces a human click....)
 - [merc-revive-live-checklist.md](probes/merc-revive-live-checklist.md): Merc revive and hire: what is wired, what is not, live checklist (card mercgold) (status: knob `bot.mercReviveUnverified` retired 2026-11-28 (card ledexec): the legacy chore no longer revives and...)
 - [mercbr-2026-11-21.md](probes/mercbr-2026-11-21.md): mercbr: Blood Raven hand-in at Kashya and the free Act 1 merc (2026-11-21) (status: current. Tags: V verified (run named), S secondary, U unverified. Setups are CHEATED (quest word, level,...)
 - [morning-briefing-2026-11-28.md](probes/morning-briefing-2026-11-28.md): Morning briefing, 2026-11-28 (status: current at 06:50 EST (card morning, TASK-1138). Docs only: nothing was run against a game or a sandbox....)
@@ -1328,6 +1331,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [town-plan-stage2-2026-11-21.md](probes/town-plan-stage2-2026-11-21.md): Town planner, stages 1 and 2 (2026-11-21) (status: current. Design: docs/design/fable-review-2026-11-21/town-planner.md and appendix B. Nothing here was run...)
 - [town-plan-stage3-2026-11-22.md](probes/town-plan-stage3-2026-11-22.md): Town planner, stage 3 (purse), 2026-11-22 (status: current. Design: docs/design/fable-review-2026-11-21/town-planner-b-model.md (card tp-purse, TASK-757)....)
 - [treefix3-2026-11-19.md](probes/treefix3-2026-11-19.md): treefix3: why the Inifuss tree was not found for 17 hours (2026-11-19)
+- [userlook-sweep-2026-11-28.md](probes/userlook-sweep-2026-11-28.md): User-look sweep, 2026-11-28
 - [vault-equip-2026-11-23.md](probes/vault-equip-2026-11-23.md): Vault equip: why it took many taps and left gear in the backpack (2026-11-23, card vaultequip)
 - [vault-perf-2026-11-23.md](probes/vault-perf-2026-11-23.md): Vault page load time, 2026-11-23 (status: findings + fixes (branch agent/vaultperf). Sandbox read-only: file sizes and logs only; no credentials, no...)
 - [vault-perf-2026-11-27.md](probes/vault-perf-2026-11-27.md): Vault poll cost, 2026-11-27 (status: measured and fixed (branch agent/vaultpoll, TASK-1054). Follows vault-perf-2026-11-23.md ("Left" list). V...)
