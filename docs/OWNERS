@@ -199,6 +199,7 @@ data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 data/stepgrounds/steps.json  credit-runner  gridfix
 data/stepgrounds/steps.json  credit-runner  layoutgrad
+data/vault/tabs.json  credit-runner  tabplace
 deploy/d2d-container/compose.friends.yml  credit-runner  ghcrpublish
 deploy/d2d-container/compose.tester.yml  credit-runner  ghcrpublish
 deploy/d2d-container/context.sh  credit-runner  ghcrpublish
@@ -565,6 +566,7 @@ internal/town/shop.go  live-agent  townflip
 internal/town/town.go  live-agent  townflip
 internal/town/trip.go  live-agent  inputl3
 internal/vaultkeep/  credit-runner  fix14
+internal/vaultplace/  credit-runner  tabplace
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/difficultydesk.go  credit-runner  fix4
 internal/watch/difficultydesk_test.go  credit-runner  fix4

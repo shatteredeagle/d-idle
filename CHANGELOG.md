@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into tabplace <!--sg:agent/tabplace-->
 - retiredfiles: owns dirs with slash <!--sg:agent/retiredfiles-->
 - Merge branch 'main' into lootstage1 <!--sg:agent/lootstage1-->
 - Merge branch 'main' into imgroll2 <!--sg:agent/imgroll2-->
