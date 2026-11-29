@@ -204,7 +204,6 @@ data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 data/stepgrounds/steps.json  credit-runner  gridfix
 data/stepgrounds/steps.json  credit-runner  layoutgrad
-data/vault/tabs.json  credit-runner  tabplace
 deploy/d2d-container/compose.friends.yml  credit-runner  ghcrpublish
 deploy/d2d-container/compose.tester.yml  credit-runner  ghcrpublish
 deploy/d2d-container/context.sh  credit-runner  ghcrpublish
@@ -585,7 +584,6 @@ internal/vaultkeep/keep.go  credit-runner  twinsafe
 internal/vaultkeep/sell.go  credit-runner  twinsafe
 internal/vaultkeep/twins.go  credit-runner  twinsafe
 internal/vaultkeep/twins_test.go  credit-runner  twinsafe
-internal/vaultplace/  credit-runner  tabplace
 internal/watch/appetite.go  credit-runner  appetite
 internal/watch/appetite_test.go  credit-runner  appetite
 internal/watch/areamap_test.go  credit-runner  uis6
