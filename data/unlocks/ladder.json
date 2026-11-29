@@ -357,6 +357,11 @@
       "reveal": {"title": "Horadric Cube", "text": "Put items from your vault into the cube and press Combine. What comes out is what the game would make. The result is a vault item like any other.", "teaser": "???", "overlay": "cube"}
     },
     {
+      "id": "cuberecipesnow", "group": "ui",
+      "trigger": {"kind": "seen", "args": {"what": "cube_recipes_5"}},
+      "reveal": {"title": "Can make now", "text": "In the recipe book, show which recipes your vault and cube could make right now. A recipe you have not worked out yet only says you hold everything it needs. It unlocks once your hero has worked out five different cube recipes.", "teaser": "???"}
+    },
+    {
       "id": "word.tough", "group": "words",
       "trigger": {"kind": "codex_first", "args": {"sub": "champion"}},
       "alt": [{"kind": "codex_first", "args": {"sub": "monster", "ids": ["corpsefire", "bishibosh", "rakanishu", "blood_raven", "treehead", "griswold", "countess"]}}],
