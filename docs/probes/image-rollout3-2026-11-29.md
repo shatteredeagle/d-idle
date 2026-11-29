@@ -1,6 +1,6 @@
 # Sandbox image rollout 3: the integrate-20261129 fork line, 2026-11-29
 
-> status: IN PROGRESS 2026-11-29 (agent/imgroll3, card imgroll3, TASK-1213): step 0 found 6 upstream ctest failures of 657; step A showed all six fail the same way on the pure base `didle/rebase-20261128`, so the rollout continues one sandbox at a time. `d2dbot:devp30u` is built and loaded but used by no container. Owner approval 2026-11-28 ("yes when you see fit") to switch the sandboxes' d2d to the new fork line. Template: [image-rollout2-2026-11-28.md](image-rollout2-2026-11-28.md). Binary: [fork-integration-2026-11-29.md](fork-integration-2026-11-29.md). Tags: V = verified by a command on the worker host (said which), S = read in a doc, U = unverified.
+> status: STOPPED AT THE FIRST SANDBOX 2026-11-29 01:39 EST (agent/imgroll3, card imgroll3, TASK-1213): step A showed the six ctest failures are baseline on the pure base `didle/rebase-20261128`; the first follower (sorc) on `d2dbot:devp30u` could not start d2d (`GLIBC_2.44` not found: the integration binary was built on the worker host, not in the linux build container) and was rolled back to `d2dbot:devp30t` within 30 s; the other five were never touched. Owner approval 2026-11-28 ("yes when you see fit") to switch the sandboxes' d2d to the new fork line. Template: [image-rollout2-2026-11-28.md](image-rollout2-2026-11-28.md). Binary: [fork-integration-2026-11-29.md](fork-integration-2026-11-29.md). Tags: V = verified by a command on the worker host (said which), S = read in a doc, U = unverified.
 
 ## Step 0: the rebase round's open checks on the binary (V)
 
@@ -41,7 +41,7 @@ Coordinator decision: compare with the pure base first, continue only if no test
 
 The two C++ tests read only the data dir: `test_mpq` asserts that `verify()` of `d2sfx.mpq` finds more than 2000 files and none damaged; `test_outdoor` loads `d2exp.mpq` and `d2data.mpq` (no patch MPQ unless `D2_PATCH_INSTALLER` is set) and asserts 734 MonStats rows, 66 SuperUniques and Corpsefire at room (40, 8) of the Den. The integration diff `df517276a..1475e4828` touches no MPQ or level code (V `git diff --stat`: cube, item generation, save file, devctl, tests, docs), so both failures come from the worker host's data dir (U which file or count differs; the test does not say which half of the `&&` fails). No game data was copied anywhere.
 
-Result: all six fail on the pure base with the same messages, so they are upstream baseline failures (or a baseline flake, `paygold_d2d`), not regressions of our patches. The rollout continues.
+Result: all six fail on the pure base with the same messages, so they are upstream baseline failures (or a baseline flake, `paygold_d2d`), not regressions of our patches. The rollout continued (and then stopped at the first sandbox, below).
 
 ## Build (V)
 
@@ -63,7 +63,14 @@ Baseline at 01:08 EST (V `check.sh`): all six healthy on devp30t, restarts 0, 0 
 
 ## Per container
 
-Not started: no safety copy, no recreate, no lock taken. An autodeploy run (`5c25e9d74e2a`) was moving the followers' releases during step 0 (canary, sorc, necro at 00:50 to 01:12 EST, V `deploys.log`); that is its own, not this card's. A `capsbox.sh` run on sorc (devp30t) left nothing behind (V `ps` and `/tmp` in the container).
+| Container | Old image | Recreated (UTC) | Rescue copy | Result |
+|---|---|---|---|---|
+| d2play-20261128-sorc | devp30t | 06:38:20 (`~/play-20261128-sorc/up.sh d2dbot:devp30u` under the autodeploy lock) | `~/d2play-rescue3-sorc-20261129T063815Z` (live `Sorbox.d2s`, newest savebackup set, `tuning.json`, `didle/state.json`; save check valid) | REGRESSION, ROLLED BACK (V): the container came up `starting`, and every d2d launch ended `d2denv: d2d exited during startup` (supervise restarts 1, 2, 3 at 06:38:21, :27, :38); `d2d.out` says `/opt/d2d/d2d: libm.so.6: version GLIBC_2.44 not found` and `libstdc++.so.6: version GLIBCXX_3.4.36 not found`. The image's base has glibc 2.43 (Ubuntu `2.43-2ubuntu2.4`, V `docker run --rm d2dbot:devp30t ldd --version`); `objdump -T` of `d2d.integrate-20261129-1475e4828` needs up to `GLIBC_2.44`. Earlier sandbox d2d files carry a `-linuxbuild` suffix (built in the build container by the ops `tools/build-fork.sh`); this one was built on the host. Rolled back at 06:38:50 with `up.sh d2dbot:devp30t` under the lock: healthy, restarts 0, shim `07553152`, d2d `4be8fb23`, `boot.pid` `7 22570107`, release `0.0.261129060606` unchanged, clvl 11 xp 85310, 0 ERROR since, save check valid, savebackup 06:38:53 |
+| d2play-20261128-necro, -pal2, -pal19, d2play-20261108, d2play-20261125q | devp30t | not recreated | none | untouched (stop at the first regression) |
+
+The bot never ran a game on devp30u (d2d did not start), so the save was not written by it; one ERROR line before the recreate (`failsafe: paused`, quest board step at clvl 11, 06:37:28) is the devp30t bot's, not the image's.
+
+What the image needs: the same d2d source built with the linux build container (the `-linuxbuild` route of `tools/build-fork.sh` in the ops repo), a new tag (not `devp30u` again), and the image rebuilt with that file; then this procedure from the first follower. Note for step 0 next time: the real-d2d suite and the Proving Ground rows ran the binary on the host, where glibc 2.44 exists, so they could not catch this; a `docker run --rm --entrypoint /opt/d2d/d2d <image> --version` of the new image would have.
 
 ## Rollback (per container)
 

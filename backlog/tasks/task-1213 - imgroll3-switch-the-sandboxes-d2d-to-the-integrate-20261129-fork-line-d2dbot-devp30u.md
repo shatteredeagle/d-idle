@@ -19,7 +19,7 @@ owns:
   - "docs/probes/image-rollout3-2026-11-29.md"
 exclusive: []
 contracts: []
-result: "STOPPED at step 0, not rolled out (verified on the worker host, no sandbox touched): real-d2d bot suite PASS, PG combat.point-spell-hits and town.resupply GREEN, upstream ctest 6 of 657 fail (test_mpq, test_outdoor, paygold_d2d, item_create_identified_d2d, coop_d2d, touch_controls_d2d; 3 of the 4 python ones fail on the sandbox d2d too); image d2dbot:devp30u built, unused; no build-specific part"
+result: "STOPPED at the first sandbox and rolled back (verified live on the worker host): step A showed all six upstream ctest failures (test_mpq, test_outdoor, paygold_d2d flaky, item_create_identified_d2d, coop_d2d, touch_controls_d2d) fail the same way on the pure base didle/rebase-20261128, so not regressions; sorc on d2dbot:devp30u could not start d2d (GLIBC_2.44 / GLIBCXX_3.4.36 not found: the integration d2d was built on the host, not in the linux build container) and was rolled back to devp30t in 30 s, healthy, save valid; the other five untouched; devp30u must be rebuilt with a -linuxbuild d2d under a new tag; no build-specific part"
 ---
 
 ## Description
