@@ -186,12 +186,14 @@ data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
 data/darklaunch/combat.minionRead.json  credit-runner  inputminion-a
 data/darklaunch/input.hotkeyMap.json  credit-runner  inputminion-b
 data/darklaunch/input.planner.json  credit-runner  inputminion-b
+data/darklaunch/nav.warpRead.json  credit-runner  warpgrad
 data/heroes/  live-agent  legitcli
 data/input/caps/  live-agent  inputl3
 data/input/caps_test.go  live-agent  inputl3
 data/legit/  credit-runner  legitbit
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
+data/stepgrounds/steps.json  credit-runner  warpgrad
 deploy/d2d-container/compose.friends.yml  credit-runner  ghcrpublish
 deploy/d2d-container/compose.tester.yml  credit-runner  ghcrpublish
 deploy/d2d-container/context.sh  credit-runner  ghcrpublish
@@ -248,6 +250,7 @@ docs/knobs.md  credit-runner  cainfix3
 docs/knobs.md  credit-runner  cuberetire
 docs/knobs.md  credit-runner  dlv-upkeep-state
 docs/knobs.md  credit-runner  inputminion-a
+docs/knobs.md  credit-runner  warpgrad
 docs/knobs.md  live-agent  arbmig
 docs/legit.md  credit-runner  legitbit
 docs/live1.md  live-agent  live1
@@ -275,6 +278,7 @@ docs/probes/test-characters.md  credit-runner  decisions
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-plan-stage3-2026-11-22.md  live-agent  town5
 docs/probes/tpreserve.md  live-agent  tpreserve-live
+docs/probes/warptrigger-2026-11-22.md  credit-runner  warpgrad
 docs/process/autoflip.md  credit-runner  led1
 docs/process/dark-launch.md  credit-runner  led1
 docs/process/pg-ledger-ops.md  credit-runner  pgledgeron
@@ -417,9 +421,11 @@ internal/d2dctl/repair_verb.go  credit-runner  inputl4
 internal/d2dctl/use_verb.go  live-agent  inputl3
 internal/d2dctl/use_verb_test.go  credit-runner  inputl4
 internal/d2dctl/use_verb_test.go  live-agent  inputl3
+internal/d2denv/  credit-runner  warpgrad
 internal/d2dinput/repairverbs.go  credit-runner  inputl4
 internal/d2dinput/useitem.go  live-agent  inputl3
 internal/d2dworld/  credit-runner  navbarracks
+internal/d2dworld/  credit-runner  warpgrad
 internal/data/  credit-runner  clsfix
 internal/data/  credit-runner  dlv-upkeep-state
 internal/decide/build_test.go  live-agent  epic-class-necromancer
@@ -440,6 +446,7 @@ internal/env  credit-runner  cuberetire
 internal/env/tuning.go  credit-runner  admissiongrad
 internal/env/tuning.go  credit-runner  arbitergrad
 internal/env/tuning.go  credit-runner  inputminion-a
+internal/env/tuning.go  credit-runner  warpgrad
 internal/env/tuning_agency.go  live-agent  agencyp1b
 internal/env/tuning_bot.go  credit-runner  admissiongrad
 internal/env/tuning_bot.go  credit-runner  arbitergrad
@@ -449,6 +456,7 @@ internal/env/tuning_combat.go  credit-runner  cainfix3
 internal/env/tuning_combat.go  credit-runner  dlv-upkeep-state
 internal/env/tuning_combat.go  credit-runner  inputminion-a
 internal/env/tuning_input.go  credit-runner  inputminion-b
+internal/env/tuning_nav.go  credit-runner  warpgrad
 internal/env/tuning_quests.go  live-agent  bsmdef
 internal/env/tuning_quests_legacy_test.go  live-agent  bsmdef
 internal/env/tuning_town.go  live-agent  townflip
@@ -467,6 +475,7 @@ internal/logx/sink_test.go  credit-runner  fix4
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
 internal/nav/  credit-runner  summonerstall
+internal/nav/  credit-runner  warpgrad
 internal/nav/  live-agent  dlv-move-tele
 internal/nav/cellar3gate_test.go  live-agent  cellar3gate
 internal/nav/exit.go  live-agent  cellar3gate
@@ -603,6 +612,7 @@ tools/friendpack/pack_test.go  credit-runner  cut012
 tools/hero-kit/  credit-runner  legitplan
 tools/hero-kit/  live-agent  legitcli
 tools/knobdump  credit-runner  cuberetire
+tools/provingground/  credit-runner  warpgrad
 tools/provingground/arbiter-outcomes/  live-agent  arbmig
 tools/provingground/earned  credit-runner  pgearned
 tools/provingground/golden/  credit-runner  clsfix
