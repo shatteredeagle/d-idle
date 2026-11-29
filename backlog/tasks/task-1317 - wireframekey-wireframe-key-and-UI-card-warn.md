@@ -1,10 +1,11 @@
 ---
 id: TASK-1317
 title: 'wireframekey: wireframe key and UI card warn'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T19:27:00Z'
+updated_date: '2026-11-29T20:09:00Z'
 labels:
   - ops
   - feature
