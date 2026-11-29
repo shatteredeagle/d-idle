@@ -62,6 +62,9 @@ func (f *Fighter) LoadoutExample(p *d2.Player) (*Profile, map[string]SkillSpec, 
 	return pr, KnownSkills(p, f.cat, nil), nil
 }
 
+// BasicAttack is the name of the plain attack, the fixed last row of every loadout that every hero has.
+func BasicAttack() string { return meleeSpec().Name }
+
 // SideLoops reports whether part of the profile's play runs in a side loop that does not read loadout slots yet
 // (summons, curses, corpses, traps: design section 2). Such a class shows its example read-only.
 func (p *Profile) SideLoops() bool {

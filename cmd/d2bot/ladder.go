@@ -96,6 +96,7 @@ type ladderOptions struct {
 	adviceSockets func(id uint32) int
 	inv           *watch.InvAPI        // the inventory page routes (invwire.go); nil: none
 	skills        *watch.SkillsAPI     // the skill tree page routes (skillswire.go); nil: none
+	loadout       *watch.LoadoutAPI    // the combat loadout routes (loadoutwire.go); nil: the page says it is off
 	art           watch.ArtSource      // the game art of the install (artwire.go); nil: /api/art says available:false
 	pause         watch.PauseDesk      // the player's Pause command (pausewire.go); nil: none
 	recall        watch.RecallDesk     // the player's Recall now command (recallwire.go); nil: none
@@ -304,6 +305,7 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		rig.Fun.Inventory = l.inv
 		bindSetsGate(l.inv, rig.Fun)
 		rig.Fun.Skills = l.skills
+		rig.Fun.Loadout = l.loadout
 		rig.Fun.Art = artAPI(l.art)
 		rig.Fun.Readiness = l.readiness
 		rig.Fun.Danger = l.danger
