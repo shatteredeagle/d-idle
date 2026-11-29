@@ -328,6 +328,8 @@ export function mountVault(d) {
     pinsText.textContent = c && c.pinLimit ? fmt(T.pinnedOf, { n: c.pins, max: c.pinLimit }) : '';
     drawEther(v);
     let b = cv.banner;
+    meterBox.dataset.tabs = v && v.tabs ? '1' : ''; // with tabs the vault is cells, not a count: no count meter, no count banner (design section 6)
+    if (v && v.tabs) b = '';
     if (v && v.mode === 'off') b = T.offBanner;
     banner.hidden = !b; banner.textContent = b || ''; banner.dataset.level = v && v.mode === 'off' ? 'info' : cv.level;
   }

@@ -513,11 +513,14 @@ export const STACK_MAX = 5;
 export const TAB_ALL = 'all'; // the list over every tab and the shelf
 export const TAB_SHELF = 'shelf'; // the remove-only "Old vault" (records without a position)
 
-// tabTitle is a tab's label: the player's name, else the kind's word, else "Tab n" by its place in the order.
+// tabTitle is a tab's label: the player's name, else the kind's word, else "Tab n" with n from the id (t3 is Tab 3 wherever the
+// player moves it), the place in the order only for an id without a number.
 export function tabTitle(t, i, T) {
   if (t.name) return t.name;
   const k = (T.kinds || {})[t.kind];
-  return k || String(T.plain || 'Tab {n}').replace('{n}', String(i + 1));
+  if (k) return k;
+  const m = /^t(\d{1,4})$/.exec(t.id || '');
+  return String(T.plain || 'Tab {n}').replace('{n}', m ? m[1] : String(i + 1));
 }
 
 // tabUsage is the small count beside a label: cells used of cells on a grid tab, units on a currency tab; a full tab says so
