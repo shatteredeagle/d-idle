@@ -40,18 +40,17 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 2 | 1 | 1 | 0 | 50% | 2026-11-29 | 1 | TASK-1249 fightrowdiag |
 | m-5 Vault tabs | 22 | 21 | 0 | 1 | 95% | 2026-11-29 | 1 | TASK-1203 twinsafe |
 | m-6 Combat loadout | 15 | 13 | 1 | 1 | 87% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote |
 | m-9 Dark ledger closeout | 30 | 28 | 0 | 2 | 93% | 2026-11-29 | 1 | TASK-1110 led1, TASK-1167 cuberetire |
-| m-10 Backlog and merge tooling | 12 | 11 | 0 | 0 | 92% | 2026-11-29 | 0 | - |
+| m-10 Backlog and merge tooling | 13 | 12 | 0 | 0 | 92% | 2026-11-29 | 0 | - |
 | m-11 Legit hero generator and test heroes | 16 | 15 | 0 | 1 | 94% | 2026-11-29 | 2 | TASK-1151 d2tools |
 | m-12 Sandboxes and autodeploy | 25 | 23 | 0 | 2 | 92% | 2026-11-29 | 3 | TASK-998 flipwave2, TASK-1164 adfix |
 | m-13 Dark ledger | 25 | 0 | 20 | 0 | 0% | 2026-11-29 | 25 | TASK-1252 dark-agency.autoAlloc, TASK-1253 dark-bot.arbiterControl, TASK-1254 dark-bot.arbiterFamilies |
+| m-17 Combat (legacy) | 84 | 66 | 1 | 16 | 79% | 2026-11-29 | 39 | TASK-1249 fightrowdiag, TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions |
 | m-14 Proving Ground and lab | 109 | 96 | 0 | 11 | 88% | 2026-11-28 | 21 | TASK-738 pgtaps, TASK-744 pgpage, TASK-337 campaign1 |
 | m-15 Town and economy | 56 | 47 | 0 | 5 | 84% | 2026-11-28 | 16 | TASK-972 townflip, TASK-757 town5, TASK-763 town10 |
 | m-16 Quests and navigation | 107 | 97 | 0 | 9 | 91% | 2026-11-28 | 14 | TASK-983 bsmdef, TASK-680 cainfix3, TASK-1102 navbarracks |
-| m-17 Combat (legacy) | 83 | 66 | 0 | 16 | 80% | 2026-11-28 | 38 | TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions, TASK-724 dlv-mark |
 | m-20 Loot and vault (legacy) | 56 | 55 | 0 | 1 | 98% | 2026-11-28 | 1 | TASK-420 stashany |
 | m-21 Bot core and arbiter | 127 | 115 | 0 | 9 | 91% | 2026-11-28 | 20 | TASK-973 arbmig, TASK-981 ticklog, TASK-1034 arbloop |
 | m-22 Agency, ladder and epics | 42 | 19 | 0 | 18 | 45% | 2026-11-28 | 117 | TASK-984 agencyp1b, TASK-1143 replan, TASK-936 epic-act1 |

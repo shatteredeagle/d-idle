@@ -216,6 +216,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 416065f75 11-29 13:01 `Merge agent/milestonefix: backlog: fill the milestone on task-1249 and task-1277 (check.py was failing)` (milestonefix)
 - 8fd2b9034 11-29 12:54 `Merge agent/fightrowdiag: Merge branch 'main' into fightrowdiag` (fightrowdiag)
 - a22e9946b 11-29 12:52 `Merge branch 'main' into fightrowdiag` (-)
 - 3065c97e6 11-29 12:50 `Merge agent/milestones: Merge branch 'main' into milestones` (milestones)
@@ -225,5 +226,4 @@
 - 371098c0c 11-29 12:39 `Merge agent/boardfix2: Merge branch 'main' into boardfix2` (boardfix2)
 - 320484643 11-29 12:37 `Merge branch 'main' into boardfix2` (-)
 - 1c45f1e55 11-29 12:29 `Merge agent/boardfix: boardfix: card-first board, drift category E, reap_stale, In Progress triage` (boardfix)
-- 22afb40f5 11-29 12:02 `Merge agent/cardsync: Merge branch 'main' into cardsync` (cardsync)
 <!-- statusgen:end -->
