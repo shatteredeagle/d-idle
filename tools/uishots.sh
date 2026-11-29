@@ -279,7 +279,17 @@ revealcain vault=revealcain&theme=dark [data-key=select-toggle]|.vt-cell|[data-k
 sellsheet vault=revealpress&theme=dark [data-key=select-toggle]|.vt-cell|[data-key=sell]
 sellall vault=sellall&theme=dark
 sellallarm vault=sellall&theme=dark [data-key=sell-all]
-sellallfull vault=sellall-full&theme=dark [data-key=sell-all]" | while read -r pname pq pclick; do
+sellallfull vault=sellall-full&theme=dark [data-key=sell-all]
+tabs vault=tabs&theme=dark
+tabsl vault=tabs&theme=light
+tabsfull vault=tabs-full&theme=dark
+tabsmigr vault=tabs-shelf&theme=dark
+tabst1 vault=tabs&theme=dark [data-key=tab-t1]
+tabsall vault=tabs&theme=dark [data-key=tab-all]
+tabsshelf vault=tabs&theme=dark [data-key=tab-shelf]
+tabsitem vault=tabs&theme=dark .vt-cell
+tabsmove vault=tabs&theme=dark [data-key=tab-shelf]|.vt-cell|[data-key=d-moveto-go]|[data-key=tab-main]
+tabsmovel vault=tabs&theme=light [data-key=tab-shelf]|.vt-cell|[data-key=d-moveto-go]|[data-key=tab-main]" | while read -r pname pq pclick; do
 		case $pname in $only) ;; *) [ -n "$only" ] && continue ;; esac
 		for sz in ${sizes_only:-1914x930 1366x768 1280x620 412x780 360x640}; do
 			w=${sz%x*} h=${sz#*x}

@@ -15,6 +15,7 @@ import (
 	"d2lod-bot/internal/ether"
 	"d2lod-bot/internal/status"
 	"d2lod-bot/internal/vault"
+	"d2lod-bot/internal/vaultplace"
 	"d2lod-bot/internal/watch"
 )
 
@@ -24,6 +25,7 @@ import (
 //
 //	pop (default) 140 items in 400 slots: every quality, long names, unidentified, pinned, ethereal, socketed, runes
 //	warn 140 in 160 (87 percent), full 140 in 140, over 140 in 100 (a shrink), empty (a vault with nothing in it), none (no vault yet),
+//	tabs, tabs-shelf, tabs-full (loot.vaultTabs on: fixtures_vaulttabs.go),
 //	off (loot.vault is 0: read only, items shown), error (the API answers 500), big 2400 items (the page draws only the rows near the view)
 var (
 	vaultOnce sync.Once
@@ -43,6 +45,8 @@ type vaultSet struct {
 	stash          int    // act "gold": the stash gold of the Identify all button (the price of one reveal is 80)
 	actPreset      bool   // reveal and sell rows in every state, and the "short on gold" prompt
 	compare        bool   // the Equip preview that the Compare button reads
+	tabs           bool   // loot.vaultTabs on: starter tabs, the first `placed` records laid on them (fixtures_vaulttabs.go)
+	placed         int
 }
 
 var vaultModes = map[string]vaultSet{
@@ -72,6 +76,9 @@ var vaultModes = map[string]vaultSet{
 	"eth-max": {n: 140, on: true, eth: true, balance: 12, owned: 6},
 	// the item sheet's Compare button (card vaultcompare): the Equip preview of the fixture hero (a Sorceress with the gear of /api/inventory) and a Desert Guard
 	"cmp": {n: 140, capacity: 400, on: true, compare: true},
+	// the tab page (card tabui): records on Main and t1 and the rest on the shelf; all on the shelf (the migration); every record placed
+	"tabs": {n: 40, capacity: 400, on: true, tabs: true, placed: 32}, "tabs-shelf": {n: 40, capacity: 400, on: true, tabs: true},
+	"tabs-full": {n: 40, capacity: 400, on: true, tabs: true, placed: 40},
 }
 
 // vaultEthers holds the wallet of each wallet state, keyed like vaultAPIs; they answer /api/ether and the two POST routes.
@@ -165,7 +172,12 @@ func newVaultFor(mode string, dir string) *watch.VaultAPI {
 		vaultEthers[mode] = &watch.EtherAPI{W: wal}
 	}
 	now := time.Now()
-	s, err = vault.OpenHero(dir, "Sorc", vault.Options{Capacity: func() int { return capacity }, NoSync: true})
+	opt := vault.Options{Capacity: func() int { return capacity }, NoSync: true}
+	if set.tabs {
+		opt = tabsOptions(opt)
+		desk.Footprint, desk.Placer = tabFootprint, vaultplace.New(tabsConfig())
+	}
+	s, err = vault.OpenHero(dir, "Sorc", opt)
 	if err != nil {
 		log.Fatalf("uishots: vault %s: %v", mode, err)
 	}
@@ -176,6 +188,9 @@ func newVaultFor(mode string, dir string) *watch.VaultAPI {
 			log.Fatalf("uishots: vault %s item %d: %v", mode, i, err)
 		}
 		ids = append(ids, r.ID)
+	}
+	if set.tabs {
+		placeFixture(s, ids, set.placed)
 	}
 	for _, i := range []int{0, 3, 8, 12, 20} { // five pinned
 		if i < len(ids) {
