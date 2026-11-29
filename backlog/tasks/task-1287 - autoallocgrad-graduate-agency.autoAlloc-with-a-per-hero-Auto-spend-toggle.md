@@ -1,10 +1,11 @@
 ---
 id: TASK-1287
 title: 'autoallocgrad: graduate agency.autoAlloc with a per-hero Auto-spend toggle'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:33:00Z'
+updated_date: '2026-11-29T19:45:00Z'
 labels:
   - bot
   - feature
