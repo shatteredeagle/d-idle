@@ -80,7 +80,6 @@
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
-| mgmtfix | proposed | - | `internal/invdesk/instant.go`<br>`internal/invdesk/capflap_test.go`<br>`docs/process/management-fast-path.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |

@@ -260,7 +260,6 @@ docs/probes/town-plan-stage3-2026-11-22.md  live-agent  town5
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/autoflip.md  credit-runner  led1
 docs/process/dark-launch.md  credit-runner  led1
-docs/process/management-fast-path.md  credit-runner  mgmtfix
 docs/process/pg-ledger-ops.md  credit-runner  pgledgeron
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground-status.md  credit-runner  pgpage
@@ -404,8 +403,6 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/input/repairverbs.go  credit-runner  inputl4
 internal/input/useitem.go  live-agent  inputl3
 internal/input/useitem_test.go  live-agent  inputl3
-internal/invdesk/capflap_test.go  credit-runner  mgmtfix
-internal/invdesk/instant.go  credit-runner  mgmtfix
 internal/invdesk/mercverbs.go  credit-runner  uib9
 internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
