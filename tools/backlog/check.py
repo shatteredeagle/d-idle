@@ -14,6 +14,8 @@ Rules, for every card in backlog/tasks (archived cards live elsewhere):
   - optional ship key (docs/process/fast-lane.md): `ship: on` needs an `evidence:` line naming the log line, scenario or
     drill a canary window can judge it by; `ship: dark` needs a `knob:` key (one name or a list) and a ledger row
     data/darklaunch/<knob>.json for each knob named
+  - `branch:`, when set, is agent/<name>; several cards may share one branch (a branch group, docs/backlog-howto.md
+    "One branch, many cards"); `partial: true` needs a non-empty `partial_reason:` line
   - card ids (the part of the title before the first colon) are unique; task ids (TASK-N) are unique
   - the front matter is valid YAML (yaml_findings: an unquoted value with ': ' in it, an unclosed quote, two keys glued on one
     line); the Backlog CLI answers "Task N not found" for such a card, so it can never be closed
@@ -208,6 +210,19 @@ def ship_findings(fname, card, fm, rows):
     return [f"{fname}: {card} ships dark but knob {k} has no ledger row data/darklaunch/{k}.json" for k in knobs if k not in rows]
 
 
+BRANCH = re.compile(r"agent/[A-Za-z0-9._-]+")
+
+
+def branch_findings(fname, card, fm):
+    out = []
+    b = fm.get("branch", "")
+    if b and not BRANCH.fullmatch(b):
+        out.append(f"{fname}: {card} branch {b!r} is not agent/<name>")
+    if fm.get("partial", "").lower() == "true" and not fm.get("partial_reason", "").strip():
+        out.append(f"{fname}: {card} has partial: true but no partial_reason: line")
+    return out
+
+
 def check(tasks_dir, ledger_dir=None):
     findings, seen, ids = [], {}, {}
     rows = ledger_names(ledger_dir if ledger_dir is not None else Path(tasks_dir).resolve().parents[1] / "data" / "darklaunch")
@@ -260,6 +275,7 @@ def check(tasks_dir, ledger_dir=None):
                 findings.append(f"{f.name}: {card} ({fm.get('status')}) needs 'Size: S|M|L' as the first line of the description")
         findings += lane_findings(f.name, card, fm)
         findings += ship_findings(f.name, card, fm, rows)
+        findings += branch_findings(f.name, card, fm)
         ms = fm.get("milestone")
         if ms and milestones is not None and ms not in milestones:
             findings.append(f"{f.name}: {card} milestone {ms!r} has no file in backlog/milestones")

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tests of tools/backlog/drift.py on a temp git repo. Run: python3 -I tools/backlog/test_drift.py"""
+import json
 import os
 import subprocess
 import sys
@@ -87,6 +88,26 @@ class Drift(unittest.TestCase):
         subprocess.run(G + ["merge", "-q", "--no-ff", "-m", "Merge other: closes task-3 and agent/two", "other"], cwd=self.r, check=True)
         d = [l.split()[1] for l in self.rep() if l.startswith("D ")]
         self.assertEqual(sorted(d), ["TASK-1", "TASK-3"])
+
+    def test_d_branch_group_and_json(self):
+        self.put(1, "w1", "In Progress", [0], branch="words")
+        self.put(2, "w2", "Proposed", [1, 1], branch="words")
+        self.put(3, "w3", "Done", [1], branch="words")
+        self.commit("base")
+        subprocess.run(G + ["checkout", "-q", "-b", "agent/words"], cwd=self.r, check=True)
+        (self.r / "f").write_text("1")
+        self.commit("work")
+        subprocess.run(["git", "checkout", "-q", "main"], cwd=self.r, check=True)
+        subprocess.run(G + ["merge", "-q", "--no-ff", "-m", "Merge agent/words: data+ui", "agent/words"], cwd=self.r, check=True)
+        lines = self.rep()
+        self.assertEqual(sorted(l.split()[1] for l in lines if l.startswith("D ")), ["TASK-1", "TASK-2"])
+        r = subprocess.run([sys.executable, "-I", drift.__file__, "--repo", str(self.r), "--ref", "main", "--json"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        j = json.loads(r.stdout)
+        self.assertEqual(j["total"], len(lines))
+        self.assertEqual(j["counts"], {"A": 1, "B": 0, "C": 0, "D": 2})
+        self.assertEqual(j["ids"]["A"], ["TASK-2"])
+        self.assertEqual(sorted(j["ids"]["D"]), ["TASK-1", "TASK-2"])
 
     def test_clean_and_exit_zero(self):
         self.put(1, "one", "Done", [1])

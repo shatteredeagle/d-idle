@@ -163,6 +163,17 @@ class T(unittest.TestCase):
                     "labels:\n  - \"a\"b: c", "x: *star", "junk line", "result: \"open\nnext: 1"):
             self.assertTrue(check.yaml_findings(bad), bad)
 
+    def test_shared_branch_group_and_partial(self):
+        b = "branch: agent/x\n"
+        self.assertEqual(self.run_dir([task(1, "a", extra=b), task(2, "b", extra=b)]), [])
+        f = self.run_dir([task(1, "a", extra="branch: worktree-agent-x\n")])
+        self.assertEqual(len(f), 1)
+        self.assertIn("not agent/<name>", f[0])
+        f = self.run_dir([task(1, "a", extra="partial: true\n"), task(2, "b", extra="partial: true\npartial_reason: live box left\n")])
+        self.assertEqual(len(f), 1)
+        self.assertIn("task-1", f[0])
+        self.assertIn("partial_reason", f[0])
+
 
 if __name__ == "__main__":
     unittest.main()

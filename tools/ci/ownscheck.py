@@ -7,8 +7,10 @@ Looks at the files the branch changed against the merge base with --base and fai
   1. a changed file is outside the card's `owns:` (after the allowances below), or
   2. docs/adr/*, docs/decisions.md or GLOSSARY.md changed and the card has no `allow-adr: true` (a brief that names those files
      is the only reason to set it; AGENTS.md "guard rule").
-The card is found from the branch name like the merge step does (tools/sharedgen resolve: branch key, card key). A branch with no
-card has no owns to check (a WARN) but the guard paths still fail. Branches that are not agent/* and `main` itself are skipped.
+The cards are every card whose `branch:` key equals the branch (a branch group, docs/backlog-howto.md "One branch, many cards"):
+the union of their owns, contracts and own files is allowed, and allow-adr on any of them opens the guard. With no such card the
+card is found like the merge step does (tools/sharedgen resolve: card key). A branch with no card has no owns to check (a WARN)
+but the guard paths still fail. Branches that are not agent/* and `main` itself are skipped.
 
 Allowed without being in `owns:`: the card's own file, generated shared files (BACKLOG, CHANGELOG, INDEX, OWNERS, STATUS,
 cards.md, live-checks.md, knobs.md) and the branch's backlog/merge-lines file, and every path of the card's `contracts:` list.
@@ -87,23 +89,29 @@ def check(root, base, head, branch, warn_until=None, today=None):
     mb = git(root, "merge-base", base, head).strip()
     changed = [f for f in git(root, "diff", "--name-only", mb, head).splitlines() if f]
     sg = load_sharedgen(root)
-    task = sg.resolve(sg.load_tasks(root), branch)
-    fm = front_matter(task["path"]) if task else ""
-    allow_adr = bool(re.search(r"^allow-adr:\s*true\s*$", fm, re.M))
+    tasks = sg.load_tasks(root)
+    group = [t for t in tasks if t["branch"] == branch]
+    if not group:
+        one = sg.resolve(tasks, branch)
+        group = [one] if one else []
+    fms = [front_matter(t["path"]) for t in group]
+    allow_adr = any(re.search(r"^allow-adr:\s*true\s*$", fm, re.M) for fm in fms)
     for f in changed:
         if any(f == g or (g.endswith("/") and f.startswith(g)) for g in GUARDED) and not allow_adr:
             fails.append("%s: guarded path (ADR, decisions, glossary); only a brief that names it sets `allow-adr: true` in the card" % f)
-    if not task:
+    if not group:
         warns.append("no task card found for %s: owns not checked" % branch)
         return fails, warns
-    rel = os.path.relpath(task["path"], root)
-    allowed = list(task["owns"]) + list_key(fm, "contracts")
+    rels = {os.path.relpath(t["path"], root) for t in group}
+    owns = [o for t in group for o in t["owns"]]
+    allowed = owns + [c for fm in fms for c in list_key(fm, "contracts")]
+    names = "+".join(t["card"] or os.path.relpath(t["path"], root) for t in group)
     name = branch.split("/", 1)[-1]
     soft = bool(warn_until) and (today or datetime.date.today()) < datetime.date.fromisoformat(warn_until)
     for f in changed:
-        if f in GENERATED or f == rel or f == "backlog/merge-lines/%s.txt" % name or owned(f, allowed):
+        if f in GENERATED or f in rels or f == "backlog/merge-lines/%s.txt" % name or owned(f, allowed):
             continue
-        (warns if soft else fails).append("%s: not under owns of %s (%s)" % (f, task["card"] or rel, ", ".join(task["owns"]) or "no owns"))
+        (warns if soft else fails).append("%s: not under owns of %s (%s)" % (f, names, ", ".join(owns) or "no owns"))
     return fails, warns
 
 
