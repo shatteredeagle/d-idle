@@ -720,7 +720,7 @@ func (k *Keeper) vaultBack(ctx context.Context, st *vault.Store, w Worn) string 
 	if k.Chain != nil {
 		it.Chain = k.Chain(r.Code)
 	}
-	rec, err := st.Add(it)
+	rec, err := k.addPlayer(st, it)
 	if err != nil { // a duplicate too: an identical live record is another item, so this one stays on the hero, marked
 		if errors.Is(err, vault.ErrDuplicate) {
 			k.Hand.Protect(w.Unit)

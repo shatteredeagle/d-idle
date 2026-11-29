@@ -1,10 +1,11 @@
 ---
 id: TASK-1207
 title: 'appetite: the bot''s pickup appetite band on wealth, shown as a status light'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:12:00Z'
+updated_date: '2026-11-29T05:44:00Z'
 labels:
   - bot
   - feature

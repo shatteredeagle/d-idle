@@ -35,8 +35,12 @@ type VaultFake struct {
 	// Prices maps a record's norm hex to what the fork's `item price` answers for it. A missing norm answers parse. PriceCalls counts the calls.
 	Prices     map[string]ItemPrice
 	PriceCalls int
-	keys       map[string]bool
-	nextID     int
+	// Cube maps CubeKey(inputs) to what the fork's `cube make` answers for them (Out only for a deterministic row). A
+	// missing key answers norecipe. CubeCalls counts the calls.
+	Cube      map[string]CubeResult
+	CubeCalls int
+	keys      map[string]bool
+	nextID    int
 }
 
 // Where an item sits on the hero.
