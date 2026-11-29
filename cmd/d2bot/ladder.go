@@ -33,6 +33,7 @@ import (
 	"d2lod-bot/internal/goldfarm"
 	"d2lod-bot/internal/ladder"
 	"d2lod-bot/internal/launch"
+	"d2lod-bot/internal/lootrules"
 	"d2lod-bot/internal/overlay"
 	"d2lod-bot/internal/repair"
 	"d2lod-bot/internal/senses"
@@ -340,7 +341,9 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		rig.Fun.Merc = mercAPI()
 		rig.Fun.LootShadow = lootShadowAPI(l.knobValue)
 		if stateDir != "" {
-			rig.Fun.LootRules = lootRulesAPI(stateDir, l.storeProfile(), l.knobValue)
+			var lst *lootrules.Store
+			rig.Fun.LootRules, lst = lootRulesWith(stateDir, l.storeProfile(), l.knobValue)
+			rig.Fun.BindLootFilter(lst)
 		}
 		if l.vaultRoot != "" {
 			eh := etherFor(l.currencyDir, l.vaultRoot, vaultOn, func() string { return hub.Hero().Name })
@@ -357,6 +360,7 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		bindPoints(rig.Fun, l.points)
 		bindPlan(rig.Fun, l.plan)
 		bindTownPlan(rig.Fun, l.townPlan)
+		bindVaultTabs(rig.Fun)
 		if src == nil {
 			src = hub // a person answers: the Hub never answers by itself
 		}
