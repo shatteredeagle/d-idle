@@ -33,6 +33,7 @@ export function toQuery(f, page) {
     if (page.offset) p.set('offset', String(page.offset));
     if (page.limit) p.set('limit', String(page.limit));
     if (page.facets) p.set('facets', '1');
+    if (page.tab) p.set('tab', page.tab);
   }
   const s = p.toString();
   return s ? '?' + s : '';
@@ -503,4 +504,101 @@ export function equipWornWords(rep, names, T) {
   failed.slice(0, 3).forEach((x) => parts.push(nm(x.id) + ': ' + (x.error || x.code)));
   if (failed.length > 3) parts.push(T.okWornMore.replace('{k}', String(failed.length - 3)));
   return { text: parts.join(' '), kind: worn.length ? (failed.length ? 'info' : 'good') : 'bad' };
+}
+
+// ---- vault tabs (card tabui; docs/design/vault-tabs-2026-11-28.md sections 4, 5.4 and 12) ----
+// The page only draws what GET /api/vault's `tabs` block says (present only with loot.vaultTabs 1) and asks the server to move;
+// nothing here judges an item (no usable mark, no filter preview). The server re-checks every move (all or none, version).
+export const STACK_MAX = 5;
+export const TAB_ALL = 'all'; // the list over every tab and the shelf
+export const TAB_SHELF = 'shelf'; // the remove-only "Old vault" (records without a position)
+
+// tabTitle is a tab's label: the player's name, else the kind's word, else "Tab n" by its place in the order.
+export function tabTitle(t, i, T) {
+  if (t.name) return t.name;
+  const k = (T.kinds || {})[t.kind];
+  return k || String(T.plain || 'Tab {n}').replace('{n}', String(i + 1));
+}
+
+// tabUsage is the small count beside a label: cells used of cells on a grid tab, units on a currency tab; a full tab says so
+// in text (not by colour alone).
+export function tabUsage(t, T) {
+  if (!t.grid) return { text: String(t.used || 0), full: false };
+  const full = t.cells > 0 && t.used >= t.cells;
+  return { text: String(T.used || '{used}/{cells}').replace('{used}', String(t.used || 0)).replace('{cells}', String(t.cells || 0)) + (full ? ' ' + (T.full || 'full') : ''), full };
+}
+
+// pickTab is the tab the page opens: the remembered one while it exists (the shelf only while it holds anything), else the
+// main tab, else the first tab.
+export function pickTab(tv, want) {
+  if (!tv || !tv.tabs || !tv.tabs.length) return '';
+  if (want === TAB_ALL || (want === TAB_SHELF && tv.shelf > 0) || tv.tabs.some((t) => t.id === want)) return want;
+  const m = tv.tabs.find((t) => t.kind === 'main') || tv.tabs[0];
+  return m.id;
+}
+
+// cellAt is the cell under a point of a grid drawn at rect with cols by rows equal cells; null outside it.
+export function cellAt(rect, cols, rows, px, py) {
+  if (!rect || !(rect.width > 0) || !(rect.height > 0)) return null;
+  const x = Math.floor((px - rect.left) / (rect.width / cols)), y = Math.floor((py - rect.top) / (rect.height / rows));
+  return x >= 0 && y >= 0 && x < cols && y < rows ? { x, y } : null;
+}
+
+const hits = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+// fitAt previews a drop of an item (code, at.w by at.h) on tab t at at.x, at.y while the units `moving` leave their place:
+// free, stack (onto a stack of the same code with room; the server decides by the bytes), overlap or outside. A preview
+// only: what the server answers is what happens.
+export function fitAt(t, at, moving, code) {
+  if (!t || !t.grid) return 'outside';
+  if (at.x < 0 || at.y < 0 || at.x + at.w > t.cols || at.y + at.h > t.rows) return 'outside';
+  const mv = new Set(moving || []);
+  let res = 'free';
+  for (const p of t.places || []) {
+    const left = p.ids.filter((id) => !mv.has(id));
+    if (!left.length || !hits(at, p.at)) continue;
+    const same = p.at.x === at.x && p.at.y === at.y && p.at.w === at.w && p.at.h === at.h;
+    if (same && p.code === code && left.length + mv.size <= STACK_MAX) res = 'stack';
+    else return 'overlap';
+  }
+  return res;
+}
+
+// moveBody is the POST /api/vault/move body: every id to the same place (a stack moves together and stays one); without x
+// and y the server picks the first free place of the tab (a drop on its label).
+export function moveBody(ver, ids, tab, x, y) {
+  const at = { tab };
+  if (Number.isInteger(x) && Number.isInteger(y)) { at.x = x; at.y = y; }
+  return { ver, moves: ids.map((id) => ({ id, at: Object.assign({}, at) })) };
+}
+
+// moveWhy is the plain sentence of a refused move: the code's text (with the item's size), else the server's own sentence.
+export function moveWhy(rep, T, size) {
+  if (!rep) return T.noAnswer || '';
+  const t = (T.refusals || {})[rep.code];
+  if (!t) return rep.error || T.noAnswer || '';
+  return t.replace('{w}', String((size && size.w) || 1)).replace('{h}', String((size && size.h) || 1));
+}
+
+// neighbour is the next place from index i in a direction (the keyboard between items): left and right in reading order, up
+// and down the nearest place above or below that shares a column. -1 when there is none.
+export function neighbour(places, i, dir) {
+  const ps = places.map((p, k) => ({ k, at: p.at })).sort((a, b) => a.at.y - b.at.y || a.at.x - b.at.x);
+  const pos = ps.findIndex((p) => p.k === i);
+  if (pos < 0) return -1;
+  if (dir === 'left' || dir === 'right') { const n = ps[pos + (dir === 'left' ? -1 : 1)]; return n ? n.k : -1; }
+  const c = ps[pos].at;
+  const cand = ps.filter((p) => p.k !== i && p.at.x < c.x + c.w && c.x < p.at.x + p.at.w && (dir === 'up' ? p.at.y + p.at.h <= c.y : p.at.y >= c.y + c.h));
+  if (!cand.length) return -1;
+  cand.sort((a, b) => (dir === 'up' ? b.at.y - a.at.y : a.at.y - b.at.y) || a.at.x - b.at.x);
+  return cand[0].k;
+}
+
+// reorder puts tab `from` in front of `before` ('' = at the end): the new claim order for POST /api/vault/tabs.
+export function reorder(ids, from, before) {
+  if (from === before || !ids.includes(from)) return ids.slice();
+  const out = ids.filter((id) => id !== from);
+  const i = before ? out.indexOf(before) : -1;
+  out.splice(i < 0 ? out.length : i, 0, from);
+  return out;
 }
