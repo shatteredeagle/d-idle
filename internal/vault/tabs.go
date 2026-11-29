@@ -692,7 +692,7 @@ func (s *Store) Place(id string, at At, ver uint64) error {
 
 // Move moves live records as one batch: all or none, one `move` line. A position that is not free, outside its grid, a
 // stack of another content or over StackDepth, or an unknown tab refuses the whole batch with ErrPlace (PlaceKind names
-// why). Moving to the shelf is not a move: the shelf only gives.
+// why). Moving to the shelf is refused (PosShelf) except for a record in the cube: a take with no room anywhere.
 func (s *Store) Move(moves []Move, ver uint64) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
