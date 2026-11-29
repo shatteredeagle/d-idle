@@ -2,6 +2,26 @@
 
 > status: DESIGN, 2026-11-28 (card lootspec, TASK-1171). Nothing here is built. Docs only; no game ran. It amends `docs/design/loot-vault-2026-11-16.md` (the vault design) and `docs/lootrules.md` section 5 (unlock design) where they disagree; those files are not edited by this card. Source of the direction: the user's brainstorm decisions of 2026-11-28 (eight numbered decisions in the brief, quoted as D1 to D8 below). Tags: V = read in this repo's code or the private fork's source today (file named), S = secondary (a doc, a web page, inference), U = unverified or a proposal number. Fork facts name files of the private fork, never hashes. Author: agent lootspec (Claude).
 
+> status: REVISED TO v2 the same day (card lootspec2, TASK-1186) after the user's answers to section 14 and the vault restructure direction (stash tabs). The vault half is now specified in [vault-tabs-2026-11-28.md](vault-tabs-2026-11-28.md), which WINS wherever this page disagrees. Still current here: sections 2, 3.1, 3.2, 3.4, 3.5, 4, 5.1, 5.2, 6, 8, 9. Superseded, kept for the record and marked with a `> v2:` line: 3.3 (counts), 5.3 to 5.5 in part (editor count line, name completion, reveal trigger), 7 (pacing by item count), 10 steps 1 and 6, 11 (cards), 12 in part, 14 (answered). The table below is the map.
+
+## v2 change map (2026-11-28 evening; decisions B1 to B6 of the tabs page)
+
+| v1 said | v2 says | Where now |
+|---|---|---|
+| The vault holds a COUNT of records (base 400, ETHER steps) | Tabs with physical grid space; capacity is cells and shape; tabs are bought with gold | tabs page 4, 9 |
+| Identical bytes become one record with a count, any item, no stack limit (3.3, question 7) | Every drop is its own record; only gems and runes stack, 5 per cell, as a placement fact | tabs page 4.3 |
+| One filter decides what is recorded (5) | Affinity tabs claim first in the player's tab order; the filter sits on the main tab, screens the rest and has an ON/OFF toggle; gem type and grade ticks | tabs page 5, 8 |
+| The editor shows "N of 400 would not have been recorded"; names complete from vault history (5.4) | No count, no completion from vault contents (user) | tabs page 8 |
+| Reveal when the count reaches the limit (5.5) | Reveal at the first drop with NOWHERE TO GO, or the first Andariel kill; it opens the tab shop, affinity and the filter together, as an overlay on the gameplay window | tabs page 10 |
+| Pacing = capacity / records per hour (7) | Pacing in cells per hour and free cells; tab purchases feed back into the wealth band | tabs page 11 |
+| Migration step 1 (counts), step 6 (reveal at once when already full) (10) | No data migration: old records sit on a remove-only shelf; nobody reveals by accident | tabs page 6 |
+| Cards 1 to 12 (11) | New list of 19 cards; v1's twinsafe, filterscope, appetite, forkcube, porterground, porterpack, cubeback, cubeui carry over | tabs page 14 |
+| Question 1: drop `ground take`? | KEEP it in the plan, unused (it may serve culling or performance later) | user |
+| Questions 2, 3, 5, 6 | All as proposed: explanation findable; names match the ground label only; Loot Rules sheet operator-only; the honest cube message | user |
+| Question 4 (the count line) | Removed | user |
+| Question 7 (stacks, cube per hero) | Stacks: see above. Cube per hero: still open, tabs page question 10 | - |
+| (new) | META provenance tag for results beyond vanilla | tabs page 15 |
+
 ## 0. Summary
 
 - Two inventories, two owners. The BOT works from its own pack: it picks up what it needs and, while it is short of money, what sells; it sells everything it does not need; it keeps nothing of its own. The VAULT is the player's inventory: a record of every drop the player's filter lets in, whether or not the bot also picked the thing up and sold it. A copy in the vault and gold from the bot's sale of the same item is accepted (D4).
@@ -10,7 +30,7 @@
 - The filter editor is a grid (item type by rarity) plus two name lists. No rule order to learn in the first version (section 5).
 - The wealth band replaces the two gold thresholds of today's poor and low-gold modes with one hysteresis band measured in upkeep cycles (section 6).
 - The UI cube is feasible for deterministic recipes with ONE new read-only fork verb; the fork already holds a port of the transmute logic. Random-roll recipes are not identical to the game today and stay out (section 8).
-- Seven points need the user (section 14). None blocks the first wave of cards.
+- Seven points needed the user (section 14); all but one are answered (change map above). The open ones are now in the tabs page, section 17.
 
 ## 1. Goals and non-goals
 
@@ -81,6 +101,8 @@ Rule of doubt (new, follows from D4): when a recovery cannot tell whether the pl
 
 ### 3.3 Counts instead of duplicates
 
+> v2: SUPERSEDED. No count records and no `inc`/`dec` events. Every drop is its own record (the dedupe goes away); gems and runes stack 5 to a cell as a placement fact. See the tabs page, 4.3. In 3.2 read "`add` (or count +1)" as "`add` with a position", "Drop, vault full" as "nothing can take it (tabs page 5.1)", and the cube row's "inputs archived, output `add`" as placed by the player chain (tabs page 5.2).
+
 Identical bytes become one record with a count `n` (new events `inc` and `dec`; Keep, Sell and Combine take one unit). One record is one capacity slot whatever its count (S: the capacity unit is already "one item or one stack", `docs/design/loot-vault-2026-11-16.md` 2.4). U: whether stacked junk slows the fill too much; the pacing measure of section 7 answers it. This is a vault store change (lane: section 11).
 
 ### 3.4 Twins: the bot's copy must never look like the player's
@@ -115,7 +137,8 @@ Starter stays byte for byte what it is: the rule set of the classic path (no ver
 - Scope `vault`: actions `vault` (record) and `ignore` (skip); default `vault`. `onUnknown` is `match` for every rule of this scope and for its default: an unreadable field never drops an item out of the vault (D6). It is asked for ground units only. The ground-scope action `vault` of today (record instead of pickup) is removed with the Vault preset; `Parse` refuses it afterwards.
 - Field allowlist: the engine validates scope-`vault` rules against an allowed field set that the server holds per account. Version 1: `type`, `group`, `quality`, `name`. The rule language already has the finer fields (ilvl, sockets, ethereal, stats: V `lootrules.Fields()`); a later meta unlock widens the set and the editor grows a control. Sink rows of kind `filter_field` in the ETHER price table are the hook (S pattern `data/vault/capacity.json`); none is added now.
 - `loot.rulesEngine` (ledger row, status dark): stage 1 ships as the Starter with unchanged behaviour, as the row expects. It governs only the classic path. Porter and the filter do not depend on its stages: like `loot.vault` today, the active vault selects the preset for ground, tidy and sell directly (V precedent: "loot.vault 1 makes the Vault preset decide the ground stage (any loot.rulesEngine value)", `docs/lootrules.md` 14). Recommendation to the coordinator: graduate the row at stage 1 when its replay criterion passes and do not carry stages 2 and 3 as separate flips; Porter's own cards carry the pack and sell behaviour.
-- The existing Loot Rules sheet (V `internal/watch/web/lootrulesui.js`) lets a player edit the bot's rules and exposes usability fields. That conflicts with D2 and D5. Recommendation: it becomes an operator view (read-only for players); the ladder rows proposed in `docs/lootrules.md` section 5 are not added (V: `data/unlocks/ladder.json` has no `lootrules` entry today). Open question 5.
+- The existing Loot Rules sheet (V `internal/watch/web/lootrulesui.js`) lets a player edit the bot's rules and exposes usability fields. That conflicts with D2 and D5. Recommendation: it becomes an operator view (read-only for players); the ladder rows proposed in `docs/lootrules.md` section 5 are not added (V: `data/unlocks/ladder.json` has no `lootrules` entry today). v2: AGREED by the user (operator-only, never offered to players).
+- v2: scope `vault` is now the door of the MAIN TAB only: it is asked for a drop no affinity or currency tab took (tabs page 5.1, 8). It gains a whole-filter ON/OFF flag (OFF skips the scope) and the gem type and grade rows.
 
 ## 5. The player filter
 
@@ -134,7 +157,7 @@ Starter stays byte for byte what it is: the rule set of the classic path (no ver
 | RARITY | a column: Plain (low, normal, superior), Magic, Rare, Set, Unique | real quality |
 | NAME | a word or name in one of two lists | the name as the game shows it on the ground |
 
-NAME is the label, not the identity. An unidentified unique ring is "Ring" on the ground, and the filter sees "Ring". The record does hold the unique's id (V vault design 1.1), and matching on it would let a player filter for a named unique sight unseen: that is exactly the "cheatier" tier D2 reserves for the meta unlock ("true name"). Open question 3 confirms this reading.
+NAME is the label, not the identity. An unidentified unique ring is "Ring" on the ground, and the filter sees "Ring". The record does hold the unique's id (V vault design 1.1), and matching on it would let a player filter for a named unique sight unseen: that is exactly the "cheatier" tier D2 reserves for the meta unlock ("true name"). v2: CONFIRMED by the user (names match the ground label or base type only; true names wait for a future meta unlock).
 
 ### 5.3 Data model
 
@@ -154,6 +177,8 @@ Rows of version 1 (display names; the type codes behind them are data, U final l
 Per hero, like the rule file. Export and import ride on the existing rule-set export (V `docs/lootrules.md` 13.3).
 
 ### 5.4 Editor, first version (in words and ASCII)
+
+> v2: the editor is a panel of the MAIN TAB (a funnel on its label), not a toolbar button of the page. Its first control is the ON/OFF switch. REMOVED: the count line at the bottom of the drawing ("61 of the 400 ...") and the completion of names from vault history (both read vault contents; user). ADDED: the Gems row opens a gem type by grade grid. "Recorded in your vault" now reads "let into your main tab". See the tabs page, 8 and 12.
 
 Entry: a button "Loot filter" in the vault page toolbar, absent until the reveal. It opens a panel (a sheet on a phone).
 
@@ -193,6 +218,8 @@ Entry: a button "Loot filter" in the vault page toolbar, absent until the reveal
 Why a grid and not a rule list: the known confusion of the Last Epoch filter is rule order (hide above or below show; S, forum guide below). A grid has no order. The two name lists have one fixed precedence that can be said in a sentence: "names win over the grid, Always wins over Never".
 
 ### 5.5 Reveal (D1)
+
+> v2: SUPERSEDED by the tabs page, 10. The trigger is the first drop with nowhere to go (`seen: vault_nowhere`), not the count reaching a limit; the alternative (Andariel) stays; the reveal opens the tab shop, affinity and the filter together as an overlay on the gameplay window; the explanation stays findable (`[?]` and the unlocks list: agreed by the user as the rule for every revealed feature).
 
 Unlock ladder entry `lootfilter`, group `ui` (V shape: `data/unlocks/ladder.json`, `trigger`, `alt`, `reveal {title, text, teaser}`):
 - trigger: `seen` with `what: vault_at_cap`, emitted by the recorder the first time an `add` brings the live count to the current capacity (the count reaching the limit, not the first missed drop; capacity is read at that moment, so an upgraded vault reveals at its own limit).
@@ -237,6 +264,8 @@ Build flexibility: no class or skill enters; the costs come from the hero's own 
 
 ## 7. Sell chore pacing (a deliberate parameter)
 
+> v2: SUPERSEDED by the tabs page, 11 (cells per hour and free cells instead of records and a count; the levers are the free tabs, the price curve and the grid size). The measured drop rate below is still the only evidence.
+
 The player's first chore is clearing a full vault: bulk reveal with gold, bulk sell, pin the few keepers (all three exist: V `docs/vault.md` "Sell is instant", "Reveal paid in gold", scenario files `vaultsell.json`, `vaultsellall.json`, `vaultreveal.json`). How often that chore comes round is a design parameter, not an accident:
 
 `FILL TIME = capacity / records per hour of play`.
@@ -250,6 +279,8 @@ The player's first chore is clearing a full vault: bulk reveal with gold, bulk s
 The bot's own vendor sale has no pacing parameter: it sells whenever it is in town with unmarked items.
 
 ## 8. The UI cube (D7)
+
+> v2: stands, with three notes. (1) Inputs are units taken from tabs and currency slots, outputs are placed by the player chain: tabs page 12.1. (2) The refusal "The cube cannot do this one yet" for a random-roll recipe is CONFIRMED by the user and holds until the fork's item generator matches game.exe: the gap list and the fork fix cards G0a to G6 are in `docs/research/d2d-item-generator-gaps-2026-11-28.md` (V the page exists; high priority by the user's baseline rule). (3) Beyond-vanilla recipes and odds are a later META matter (tabs page 15), never mixed into the baseline. `bot.cubeJobs` is retired (card cuberetire, TASK-1167).
 
 ### 8.1 What the fork has (V, read today)
 
@@ -293,10 +324,13 @@ For a deterministic recipe the output bytes come from the same code path as an i
 
 - The vault design's conservation rule ("the verb can only re-create what was taken from the same game earlier", vault design 3.6) no longer holds in quantity: an item can be sold by the bot and created again on Keep, and sold twice for gold. D4 accepts that. What remains true and testable: every record descends from a real drop of this hero, or from a cube transaction whose inputs did, through the engine's own rules.
 - Measured runs are untouched (vault, filter, cube and Porter are all off under `D2BOT_RUN`).
+- v2: results beyond vanilla (meta unlocks: added cube recipes, changed odds, items with extra ordinary stats) get their own META provenance tag, distinct from CHEATED; the proposed text for `docs/process/test-heroes.md` is in the tabs page, 15. Tab, affinity and currency purchases are player-ordered payments under ADR 0029 and need one amending paragraph there (tabs page 9.3 and question 6).
 - A hero that used the vault stays "played" under the user's answer of 2026-11-28 (vault-recalled items leave a hero played, `docs/process/test-heroes.md` is the rule's home). New caution to add there: gold and item counts of a vault-on hero are never evidence about the game's economy or drop rates, because of the accepted double dip.
 - Proposed decision line (for `docs/decisions.md`, coordinator or the user's session): "Loot agency (user, 2026-11-28): the bot loots for its own upkeep from its own pack and keeps nothing; the vault is the player's inventory and may hold a copy of what the bot sold; a hidden loot filter (type, name, rarity) and a UI cube reveal when earned; appetite follows a wealth band the player cannot set."
 
 ## 10. Migration from today's behaviour
+
+> v2: steps 2, 3, 4, 5 and 7 stand (bot side). Step 1 (counts) is replaced by the tab store, step 6's "a vault already at its limit reveals at once" no longer applies: tabs page 6 and 10. The card order is the tabs page, 14.
 
 Order matters; each step is one card of section 11.
 
@@ -311,6 +345,8 @@ Order matters; each step is one card of section 11.
 Existing vault records, pins, marks, orders and the ETHER wallet need no change. The Starter and every measured-run path are untouched throughout.
 
 ## 11. Cards
+
+> v2: SUPERSEDED. Do not cut cards from this table: the list is the tabs page, 14. Carried over unchanged in content: twinsafe (2), appetite (4), forkcube (5), porterground (6), porterpack (7). Changed: filterscope (3, no preview count, main-tab door, toggle, gem grid), filterui (8), cubeback (9), cubeui (10). Dropped: vaultcount (1).
 
 Sizes S, M, L as in `docs/agents/rules-short.md`. Lane per `docs/process/fast-lane.md`: a vault store change and a change to what is sold are on its ship-dark list; the coordinator decides whether the user's fast-lane goal overrides that for the cards marked "rule says dark". Dark here means the sandbox-first path of `docs/process/dark-launch.md`: one knob per card, a 2 h flip window on a sandbox, then graduation and knob deletion; it is not a long wait.
 
@@ -332,6 +368,8 @@ Sizes S, M, L as in `docs/agents/rules-short.md`. Lane per `docs/process/fast-la
 First wave (parallel, no shared files): 1, 2, 3, 4, 5. Cards 8 and 10 both edit `data/unlocks/ladder.json`: one owner per wave. Card 7 is the only L and the one that changes what is sold; it should not be split across agents but may be split in time (preset first, knob retirement second).
 
 ## 12. Verification: synthetic first
+
+> v2: the rows for the band, Porter, twins, record-then-pickup and the cube identity drill stand. The rows about counts, the count-at-capacity reveal and the editor's count line are replaced by the tabs page, 13.
 
 Policy (user, 2026-11-28): scripted API calls, scenarios, replays, headless-browser clicks and screenshots are proof; nothing below waits for the user to look. Live sandbox observation follows a deploy as monitoring, not as a gate.
 
@@ -371,6 +409,8 @@ Cannot be proven synthetically (and is therefore only monitored): whether the re
 | low | The name lists become a back door to unearned knowledge through completion | completion only from names the vault has held |
 
 ## 14. Open questions for the user
+
+> v2: ANSWERED by the user on 2026-11-28 (evening). 1: no, KEEP `ground take` in the plan, unused. 2: yes, findable. 3: yes, label only. 4: REMOVE the count. 5: agreed, operators only. 6: the honest message. 7: stacks superseded by the tab model (gems and runes, 5 per cell); "cube per hero" is still open. The open questions of v2 are in the tabs page, 17. Of the smaller defaults below, "the stash is not imported" and "WEALTH ignores purse gold" stand; supplies are still never recorded.
 
 None of these blocks the first wave (cards 1 to 5). Defaults are what the cards will assume.
 

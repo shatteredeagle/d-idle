@@ -20,6 +20,7 @@ owns:
   - "docs/design/vault-tabs-2026-11-28.md"
 exclusive: []
 contracts: []
+result: "Docs only, nothing built, not verified live (no game ran). Spec v2 written: docs/design/vault-tabs-2026-11-28.md (tab model, schema, placement chain, shelf migration, shop and price placeholders, twin safety, main-tab filter, reveal overlay, cube inputs, UI, pacing, synthetic verification, 19 cards, META tag text); v1 page revised with a change map and per-section v2 notes. Ten open questions with defaults in section 17. Nothing build-specific. Checks: leakcheck 0 hits, contracts ok, backlog check 0 findings."
 ---
 
 ## Description
@@ -32,8 +33,8 @@ User asked for spec v2 (Fable) after the vault restructure direction of 2026-11-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/design/vault-tabs-2026-11-28.md covers the tab model, schema, migration, placement and overflow chain, capacity and gold price curve, twin safety, filter, reveal overlay, UI cube inputs, dashboard UI, pacing, verification, cards, risks, with V/S/U tags
-- [ ] #2 docs/design/loot-vault-player-agency-2026-11-28.md is revised to v2 and marks what is superseded
-- [ ] #3 META provenance tag text proposed for docs/process/test-heroes.md (not edited here)
-- [ ] #4 open questions for the user listed with recommended defaults
+- [x] #1 docs/design/vault-tabs-2026-11-28.md covers the tab model, schema, migration, placement and overflow chain, capacity and gold price curve, twin safety, filter, reveal overlay, UI cube inputs, dashboard UI, pacing, verification, cards, risks, with V/S/U tags
+- [x] #2 docs/design/loot-vault-player-agency-2026-11-28.md is revised to v2 and marks what is superseded
+- [x] #3 META provenance tag text proposed for docs/process/test-heroes.md (not edited here)
+- [x] #4 open questions for the user listed with recommended defaults
 <!-- AC:END -->
