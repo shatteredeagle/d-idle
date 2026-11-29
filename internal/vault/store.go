@@ -34,6 +34,12 @@ type event struct {
 	N      int       `json:"n,omitempty"`     // sold: gold
 	Where  string    `json:"where,omitempty"` // keepq: the target, stash (default) or inv
 	Stage  string    `json:"stage,omitempty"` // reveal and sale steps: the stage entered
+	// Tabs (card tabstore). An older binary ignores the fields and skips the events it does not know.
+	At    *At      `json:"at,omitempty"`    // add: the position; absent = unplaced (the shelf)
+	Unit  bool     `json:"unit,omitempty"`  // add: a unit record of bytes that are live already (tabs on: no dedupe)
+	Moves []Move   `json:"moves,omitempty"` // move: the batch, all or none
+	Tab   *Tab     `json:"tab,omitempty"`   // tab: created or changed
+	Order []string `json:"order,omitempty"` // tabs: the player's tab order
 }
 
 // Options configure a Store. Zero values are usable except Capacity.
@@ -48,6 +54,13 @@ type Options struct {
 	// a full vault never removes anything and a new drop is NOT recorded (ErrFull; see Miss). true: the old behaviour,
 	// an insert at capacity archives the least valuable unpinned record first.
 	AutoTrim func() bool
+	// Tabs reads loot.vaultTabs, live at every operation. On: records may carry positions, Move, Place, SetTab and
+	// OrderTabs work, identical bytes become separate unit records and the item-count capacity and AutoTrim do not
+	// apply. nil or false: the item-count vault. Replay reads a log written either way.
+	Tabs        func() bool
+	StarterTabs []Tab                                 // the tabs a hero starts with; nil: DefaultStarterTabs
+	StackTypes  []string                              // base type codes that stack in a grid cell; nil: DefaultStackTypes
+	Footprint   func(code string) (w, h int, ok bool) // the game's item size (DataFootprint); nil: positions are trusted
 }
 
 // Store is one hero's vault. Safe for concurrent use.
@@ -56,23 +69,27 @@ type Store struct {
 	hero string
 	opt  Options
 
-	mu       sync.Mutex
-	f        *os.File
-	size     int64
-	lastLine [32]byte // sha256 of the last complete line (index check)
-	seq      int64
-	ver      uint64 // bumped by every state change (apply, snapshot load): read caches key on it
-	recs     []*Rec
-	byID     map[string]*Rec
-	liveHash map[string]*Rec
-	gens     map[string]int
-	live     int
-	pins     int
-	ix       index
-	missed   Missed
-	ro       bool // Inspect: replay only, never write
-	anomaly  int  // log lines skipped on replay
-	repaired bool // a torn tail was cut on open
+	mu        sync.Mutex
+	f         *os.File
+	size      int64
+	lastLine  [32]byte // sha256 of the last complete line (index check)
+	seq       int64
+	ver       uint64 // bumped by every state change (apply, snapshot load): read caches key on it
+	recs      []*Rec
+	byID      map[string]*Rec
+	liveN     map[string]int // live records per content hash (more than one only as tab unit records)
+	gens      map[string]int
+	live      int
+	pins      int
+	ix        index
+	missed    Missed
+	ro        bool               // Inspect: replay only, never write
+	anomaly   int                // log lines skipped on replay
+	repaired  bool               // a torn tail was cut on open
+	tabs      []Tab              // in the player's order; empty until the first tab line
+	occ       map[string]*tabOcc // occupancy per tab id
+	misplaced int                // positions that went to the shelf on replay
+	findings  []PosFinding
 
 	// test hook: called with the line about to be written; a non-nil error aborts before it reaches the file.
 	// (A partial write is simulated by the hook returning the prefix to write plus an error.)
@@ -135,6 +152,27 @@ func Inspect(dir string) (recs []Rec, anomalies int, torn bool, err error) {
 	return s.Dump(), s.anomaly, s.repaired, nil
 }
 
+// InspectFindings replays the vault in dir read-only, as Inspect, and returns the position problems of the replay
+// (records that went to the shelf: outside, overlap, stack, slot, unknown-tab; skipped move lines; id clashes).
+func InspectFindings(dir string) ([]PosFinding, error) {
+	if _, err := os.Stat(filepath.Join(dir, LogFile)); err != nil {
+		return nil, err
+	}
+	s := &Store{dir: dir, ro: true, opt: Options{Now: time.Now}}
+	var err error
+	if s.opt.Tiers, err = DefaultTiers(); err != nil {
+		return nil, err
+	}
+	if s.opt.Values, err = DefaultValues(); err != nil {
+		return nil, err
+	}
+	s.reset()
+	if err := s.load(); err != nil {
+		return nil, err
+	}
+	return s.findings, nil
+}
+
 // HeroDir is the per-hero directory under root: root/<hero>/vault.
 func HeroDir(root, hero string) string { return filepath.Join(root, hero, "vault") }
 
@@ -155,8 +193,9 @@ func ValidHero(h string) error {
 }
 
 func (s *Store) reset() {
-	s.recs, s.byID, s.liveHash, s.gens = nil, map[string]*Rec{}, map[string]*Rec{}, map[string]int{}
+	s.recs, s.byID, s.liveN, s.gens = nil, map[string]*Rec{}, map[string]int{}, map[string]int{}
 	s.live, s.pins, s.seq, s.anomaly = 0, 0, 0, 0
+	s.tabs, s.occ, s.misplaced, s.findings = nil, map[string]*tabOcc{}, 0, nil
 	s.missed = Missed{}
 	s.ix = newIndex()
 }
@@ -309,8 +348,12 @@ func (s *Store) apply(ev *event) error {
 		}
 		it := *ev.Item
 		h := hashOf(it.Raw)
-		if s.liveHash[h] != nil {
+		if s.liveN[h] > 0 && !ev.Unit {
 			return ErrDuplicate
+		}
+		if s.byID[it.ID] != nil {
+			s.note(PosIDClash, it.ID, "an add line reuses the id of an earlier record (an older binary wrote it after a newer one): the line is skipped")
+			return fmt.Errorf("%w: id %s exists", ErrState, it.ID)
 		}
 		if ev.Trim != "" {
 			v := s.byID[ev.Trim]
@@ -323,10 +366,22 @@ func (s *Store) apply(ev *event) error {
 		r := &Rec{Item: it, Hash: h, State: Recorded, Updated: ev.T, seq: len(s.recs)}
 		s.recs = append(s.recs, r)
 		s.byID[r.ID] = r
-		s.liveHash[h] = r
+		s.liveN[h]++
 		s.gens[h]++
 		s.live++
 		s.ix.add(r)
+		if ev.At != nil {
+			s.placeOrShelf(r, *ev.At)
+		}
+	case "move":
+		if err := s.applyMoves(ev.Moves); err != nil {
+			s.note(PosMove, "", "a move line does not apply and is skipped: "+err.Error())
+			return err
+		}
+	case "tab":
+		return s.applyTab(ev.Tab)
+	case "tabs":
+		return s.applyOrder(ev.Order)
 	case "miss":
 		if ev.Item == nil {
 			return ErrInvalid
@@ -436,10 +491,15 @@ func (s *Store) apply(ev *event) error {
 		if ev.Item == nil {
 			return ErrInvalid
 		}
-		delete(s.liveHash, r.Hash)
+		s.dropLive(r.Hash)
 		r.Raw, r.Name, r.Identified, r.Value = ev.Item.Raw, ev.Item.Name, true, ev.Item.Value
 		r.Hash = hashOf(r.Raw)
-		s.liveHash[r.Hash] = r
+		s.liveN[r.Hash]++
+		if r.At != nil { // new content: a unit of a stack cannot stay in it
+			at := *r.At
+			s.vacate(r)
+			s.placeOrShelf(r, at)
+		}
 		r.Updated, r.RevQ, r.Reason = ev.T, false, ""
 		if r.Stage == StageRevMade && r.State == Recorded {
 			r.Stage = StageRevCleanup
@@ -557,15 +617,20 @@ func (s *Store) apply(ev *event) error {
 func (s *Store) leave(r *Rec, to State, t time.Time) {
 	if r.State.Live() {
 		s.live--
+		s.dropLive(r.Hash)
 	}
 	if r.Pin {
 		r.Pin = false
 		s.pins--
 	}
-	if s.liveHash[r.Hash] == r {
-		delete(s.liveHash, r.Hash)
-	}
+	s.vacate(r) // a final state holds no cell
 	r.State, r.Updated = to, t
+}
+
+func (s *Store) dropLive(h string) {
+	if s.liveN[h]--; s.liveN[h] <= 0 {
+		delete(s.liveN, h)
+	}
 }
 
 func hashOf(raw string) string {
@@ -580,22 +645,37 @@ func hashOf(raw string) string {
 // ---- public operations ----
 
 // Add records a new drop. The ID is derived from the content (generation g > 0 when the same bytes were
-// recorded and finished before). At exact capacity it returns ErrFull and removes nothing, unless Options.AutoTrim
+// recorded before). At exact capacity it returns ErrFull and removes nothing, unless Options.AutoTrim
 // is on: then it trims one record first (design 2.4). Over capacity it always refuses; a live identical item is a duplicate.
-func (s *Store) Add(it Item) (*Rec, error) {
+// With tabs on (Options.Tabs) there is no dedupe, no capacity and no trim: the record is a unit on the shelf until placed.
+func (s *Store) Add(it Item) (*Rec, error) { return s.add(it, nil, 0, false) }
+
+// add is Add and AddAt. strict keeps the dedupe with tabs on (an import restores records, it does not record drops).
+func (s *Store) add(it Item, at *At, ver uint64, strict bool) (*Rec, error) {
 	if err := s.check(&it); err != nil {
 		return nil, err
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	tabs := s.TabsOn()
+	if at != nil {
+		if err := s.tabsGate(ver); err != nil {
+			return nil, err
+		}
+	}
 	h := hashOf(it.Raw)
-	if s.liveHash[h] != nil {
+	if s.liveN[h] > 0 && (!tabs || strict) {
 		return nil, ErrDuplicate
 	}
 	it.Hero = s.hero
+	g := s.gens[h]
 	it.ID = "v-" + h
-	if g := s.gens[h]; g > 0 {
+	if g > 0 {
 		it.ID += fmt.Sprintf("~%d", g)
+	}
+	for s.byID[it.ID] != nil { // an older binary numbered its own re-records from a smaller count
+		g++
+		it.ID = fmt.Sprintf("v-%s~%d", h, g)
 	}
 	if it.Value == 0 {
 		it.Value = s.opt.Values.Of(&it)
@@ -603,24 +683,37 @@ func (s *Store) Add(it Item) (*Rec, error) {
 	if it.Found.Time.IsZero() {
 		it.Found.Time = s.opt.Now().UTC()
 	}
-	capN := s.capacity()
-	ev := &event{Ev: "add", ID: it.ID, Item: &it}
-	switch {
-	case s.live > capN:
-		return nil, ErrOverCapacity
-	case s.live == capN:
-		if s.opt.AutoTrim == nil || !s.opt.AutoTrim() {
-			return nil, ErrFull
-		}
-		v := s.trimCandidate()
-		if v == nil {
-			return nil, ErrFull
-		}
-		// Archive first: the record is never gone from disk before it is somewhere else.
-		if err := s.archive(v, "trim"); err != nil {
+	ev := &event{Ev: "add", ID: it.ID, Item: &it, Unit: s.liveN[h] > 0}
+	if at != nil {
+		probe := &Rec{Item: it, Hash: h, State: Recorded}
+		if err := s.checkFootprint(probe, *at); err != nil {
 			return nil, err
 		}
-		ev.Trim = v.ID
+		if err := s.fit(probe, *at); err != nil {
+			return nil, err
+		}
+		a := *at
+		ev.At = &a
+	}
+	if !tabs {
+		capN := s.capacity()
+		switch {
+		case s.live > capN:
+			return nil, ErrOverCapacity
+		case s.live == capN:
+			if s.opt.AutoTrim == nil || !s.opt.AutoTrim() {
+				return nil, ErrFull
+			}
+			v := s.trimCandidate()
+			if v == nil {
+				return nil, ErrFull
+			}
+			// Archive first: the record is never gone from disk before it is somewhere else.
+			if err := s.archive(v, "trim"); err != nil {
+				return nil, err
+			}
+			ev.Trim = v.ID
+		}
 	}
 	if err := s.commit(ev); err != nil {
 		return nil, err
@@ -885,7 +978,7 @@ func (s *Store) Reveal(id string, identified Item) error {
 		return fmt.Errorf("%w: %w: %s by %s", ErrState, ErrHeld, id, r.Hold)
 	}
 	h := hashOf(identified.Raw)
-	if o := s.liveHash[h]; o != nil && o != r {
+	if h != r.Hash && s.liveN[h] > 0 && !s.TabsOn() {
 		return ErrDuplicate
 	}
 	if identified.Value == 0 {
@@ -1330,14 +1423,26 @@ type Status struct {
 	Over, Full                      bool
 	Anomalies                       int
 	Repaired                        bool
+	Tabs                            bool // loot.vaultTabs on: Count is not held against Capacity
+	Unplaced                        int  // live records on the shelf (no position)
+	Misplaced                       int  // positions that went to the shelf on replay (PosFindings)
 }
 
 func (s *Store) Status() Status {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	c := s.capacity()
-	return Status{Count: s.live, Capacity: c, Pins: s.pins, PinLimit: s.pinLimit(),
-		Over: s.live > c, Full: s.live == c, Anomalies: s.anomaly, Repaired: s.repaired}
+	st := Status{Count: s.live, Capacity: c, Pins: s.pins, PinLimit: s.pinLimit(),
+		Over: s.live > c, Full: s.live == c, Anomalies: s.anomaly, Repaired: s.repaired, Tabs: s.TabsOn(), Misplaced: s.misplaced}
+	if st.Tabs {
+		st.Over, st.Full = false, false
+	}
+	for _, r := range s.recs {
+		if r.State.Live() && r.At == nil {
+			st.Unplaced++
+		}
+	}
+	return st
 }
 
 // Version changes whenever the records, the index or the missed-drop list change; equal versions mean equal read results.
@@ -1487,7 +1592,15 @@ type snapshot struct {
 	Gens     map[string]int `json:"gens"`
 	Recs     []*Rec         `json:"recs"`
 	Missed   *Missed        `json:"missed,omitempty"`
+	// Version 2 (card tabstore): records carry positions and may share bytes. An older binary accepts only version 1,
+	// so it replays the log instead of loading state it cannot hold; this binary replays a version 1 snapshot for the
+	// same reason (an older binary may have written it over a log with tab lines it skipped).
+	Tabs      []Tab        `json:"tabs,omitempty"`
+	Misplaced int          `json:"misplaced,omitempty"`
+	Findings  []PosFinding `json:"findings,omitempty"`
 }
+
+const snapshotVersion = 2
 
 // Checkpoint writes the index snapshot (also done by Close). The snapshot is only a cache: delete it and the
 // next Open replays the whole log to the same state.
@@ -1498,8 +1611,9 @@ func (s *Store) Checkpoint() error {
 }
 
 func (s *Store) checkpointLocked() error {
-	sn := snapshot{Version: 1, Hero: s.hero, Offset: s.size, LastLine: hex.EncodeToString(s.lastLine[:]),
-		Seq: s.seq, Anomaly: s.anomaly, Gens: s.gens, Recs: s.recs, Missed: &s.missed}
+	sn := snapshot{Version: snapshotVersion, Hero: s.hero, Offset: s.size, LastLine: hex.EncodeToString(s.lastLine[:]),
+		Seq: s.seq, Anomaly: s.anomaly, Gens: s.gens, Recs: s.recs, Missed: &s.missed,
+		Tabs: s.tabs, Misplaced: s.misplaced, Findings: s.findings}
 	b, err := json.Marshal(sn)
 	if err != nil {
 		return err
@@ -1515,7 +1629,7 @@ func (s *Store) loadSnapshot(logPath string, logSize int64) (int64, bool) {
 		return 0, false
 	}
 	var sn snapshot
-	if json.Unmarshal(b, &sn) != nil || sn.Version != 1 || sn.Hero != s.hero || sn.Offset <= 0 || sn.Offset > logSize {
+	if json.Unmarshal(b, &sn) != nil || sn.Version != snapshotVersion || sn.Hero != s.hero || sn.Offset <= 0 || sn.Offset > logSize {
 		return 0, false
 	}
 	fh, err := os.Open(logPath)
@@ -1553,7 +1667,7 @@ func (s *Store) loadSnapshot(logPath string, logSize int64) (int64, bool) {
 		s.byID[r.ID] = r
 		if r.State.Live() {
 			s.live++
-			s.liveHash[r.Hash] = r
+			s.liveN[r.Hash]++
 		}
 		if r.Pin {
 			s.pins++
@@ -1564,5 +1678,7 @@ func (s *Store) loadSnapshot(logPath string, logSize int64) (int64, bool) {
 	if sn.Missed != nil {
 		s.missed = *sn.Missed
 	}
+	s.tabs, s.misplaced, s.findings = sn.Tabs, sn.Misplaced, sn.Findings
+	s.rebuildOcc()
 	return sn.Offset, true
 }

@@ -99,6 +99,7 @@ type Rec struct {
 	// Hold is the order id that reserved the record (Store.Reserve): until that order sells it (soldnow) or releases it,
 	// every other transition (keep, pin, discard, queue sale, reveal) is refused, so a record is either sold or kept.
 	Hold    string    `json:"hold,omitempty"`
+	At      *At       `json:"at,omitempty"` // tab position (card tabstore); nil: unplaced, on the shelf
 	Updated time.Time `json:"updated"`
 	seq     int       // position in insertion order
 }

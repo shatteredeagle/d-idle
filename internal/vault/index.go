@@ -40,6 +40,7 @@ type Filter struct {
 	Pinned     *bool
 	CodePrefix []string // any of: the item code starts with one (runes r01..r33 by "r0","r1","r2","r3")
 	Name       string   // case-insensitive substring
+	Tab        string   // a tab id: the records placed in it; ShelfTab: the unplaced records
 	States     []State  // default: live states
 	Order      string   // "new" (default), "old", "value", "ilvl", "quality" (highest first), "name" (A to Z)
 	Offset     int
@@ -65,6 +66,9 @@ func (s *Store) Query(f Filter) ([]Rec, int) {
 			return false
 		}
 		if f.Code != "" && r.Code != f.Code {
+			return false
+		}
+		if f.Tab != "" && !inTab(r, f.Tab) {
 			return false
 		}
 		if f.Type != "" && !hasStr(r.Chain, f.Type) && r.Code != f.Type {
