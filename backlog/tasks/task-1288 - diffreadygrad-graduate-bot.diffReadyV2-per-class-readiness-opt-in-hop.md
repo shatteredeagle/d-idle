@@ -29,6 +29,7 @@ owns:
   - "data/heroes/"
   - "data/scenarios/"
   - "docs/probes/"
+  - "backlog/tasks/task-1256 - dark-bot.diffReadyV2-ledger-mirror.md"
 exclusive: []
 contracts: []
 knob:
