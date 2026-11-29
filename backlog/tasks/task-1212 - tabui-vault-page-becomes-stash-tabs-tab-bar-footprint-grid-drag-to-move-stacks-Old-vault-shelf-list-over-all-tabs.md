@@ -1,10 +1,13 @@
 ---
 id: TASK-1212
-title: 'tabui: vault page becomes stash tabs (tab bar, footprint grid, drag to move, stacks, Old vault shelf, list over all tabs)'
-status: Proposed
+title: >-
+  tabui: vault page becomes stash tabs (tab bar, footprint grid, drag to move,
+  stacks, Old vault shelf, list over all tabs)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T06:00:00Z'
+updated_date: '2026-11-29T06:31:00Z'
 labels:
   - watch
   - feature
