@@ -8,7 +8,7 @@
   .vf-h[data-depth="0"] { background: var(--d-surface-2, var(--d-surface-0)); }
   .vf-chev { flex: 1 1 8rem; min-inline-size: 0; display: flex; align-items: center; gap: 6px; min-block-size: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; text-align: start; font-weight: 600; font-size: var(--d-fs-1); }
   .vf-chev.vf-plain { cursor: default; min-block-size: 32px; }
-  button.vf-chev::before { content: ""; flex: none; inline-size: 0; block-size: 0; border-style: solid; border-width: 5px 0 5px 7px; border-color: transparent transparent transparent currentColor; transition: transform .12s; }
+  .vf-chev:not(.vf-plain)::before { content: ""; flex: none; inline-size: 0; block-size: 0; border-style: solid; border-width: 5px 0 5px 7px; border-color: transparent transparent transparent currentColor; transition: transform .12s; }
   .vf-chev[aria-expanded="true"]::before { transform: rotate(90deg); }
   .vf-h[data-depth="2"] .vf-chev, .vf-h[data-depth="3"] .vf-chev { font-weight: 500; color: var(--d-text-2); }
   .vf-st { font-size: var(--d-fs-0); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--d-text-3, var(--d-text-2)); }
@@ -26,6 +26,6 @@
   .vf-base[data-s="skip"] span { text-decoration: line-through; }
   .vf-none { margin: 0; padding: var(--d-sp-2); color: var(--d-text-2); }
   .vf-migrated { padding: var(--d-sp-1) var(--d-sp-2); border-inline-start: 3px solid var(--d-accent, var(--d-line)); background: var(--d-state-bg-info, var(--d-surface-1)); }
-  @media (prefers-reduced-motion: reduce) { button.vf-chev::before { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .vf-chev:not(.vf-plain)::before { transition: none; } }
   @media (max-width: 599px) { .vf-bulk button { padding-inline: 4px; } }
 }
