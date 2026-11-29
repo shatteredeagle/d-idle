@@ -1,0 +1,46 @@
+{
+  "_note": "Vault tabs (design docs/design/vault-tabs-2026-11-28.md, card tabplace). EVERY number here is a PLACEHOLDER (U) owned by the user: grid size, starting tabs, stack depth, caps, prices. Type codes are game item type codes; item sizes and type membership are NOT here, they come from the game tables at runtime. Codes tagged U where not yet checked against the tables on the worker host.",
+  "v": 1,
+  "grid": {"cols": 8, "rows": 12},
+  "stackDepth": 5,
+  "stackable": ["gem", "rune"],
+  "plainOverflow": true,
+  "start": [
+    {"id": "main", "kind": "main", "name": "Main"},
+    {"id": "t1", "kind": "plain"},
+    {"id": "t2", "kind": "plain"},
+    {"id": "t3", "kind": "plain"}
+  ],
+  "rarity": {"1": "plain", "2": "plain", "3": "plain", "4": "magic", "5": "set", "6": "rare", "7": "unique", "8": "rare"},
+  "rows": [
+    {"id": "weapons", "types": ["weap"]},
+    {"id": "body", "types": ["tors"]},
+    {"id": "helms", "types": ["helm"]},
+    {"id": "shields", "types": ["shld"]},
+    {"id": "gloves", "types": ["glov"]},
+    {"id": "boots", "types": ["boot"]},
+    {"id": "belts", "types": ["belt"]},
+    {"id": "rings", "types": ["ring"]},
+    {"id": "amulets", "types": ["amul"]},
+    {"id": "charms", "types": ["char"]},
+    {"id": "jewels", "types": ["jewl"]},
+    {"id": "gems", "types": ["gem"], "noRarity": true},
+    {"id": "runes", "types": ["rune"], "noRarity": true}
+  ],
+  "otherRow": "other",
+  "gems": {
+    "_note": "U: gem type and grade type codes, to verify against the item type table on the worker host.",
+    "types": ["gema", "gemd", "geme", "gemr", "gems", "gemt", "gemz"],
+    "grades": ["gem0", "gem1", "gem2", "gem3", "gem4"]
+  },
+  "currency": [
+    {"id": "gems", "accepts": ["gem"], "capBy": "gemtype", "caps": [30, 60, 120]},
+    {"id": "runes", "accepts": ["rune"], "capBy": "code", "caps": [15, 30, 60]}
+  ],
+  "prices": {
+    "plainTabs": [1500, 2400, 3800, 6100, 9800, 15700, 25000, 40000, 64000, 103000, 165000, 264000, 422000, 676000, 1080000, 1730000],
+    "affinity": [5000, 15000, 40000],
+    "currencyTab": {"gems": 5000, "runes": 15000},
+    "capTiers": {"gems": [20000, 100000], "runes": [40000, 200000]}
+  }
+}
