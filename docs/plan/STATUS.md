@@ -80,6 +80,7 @@
 | legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
+| admissiongrad | proposed | - | `internal/bot/admission.go`<br>`internal/bot/admission_test.go`<br>`internal/bot/admission_old_test.go`<br>`internal/bot/admission_differential_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/earlyroute.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.admission.json`<br>`docs/knobs.md`<br>`docs/design/admission-p4.md`<br>`docs/probes/admission-differential-2026-11-28.md`<br>`backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -220,14 +221,14 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- bb70c7599 11-28 20:16 `Merge agent/admissiongrad2: Merge branch 'main' into admissiongrad2` (admissiongrad2)
+- ee55b6617 11-28 20:15 `Merge branch 'main' into admissiongrad2` (-)
+- f7b392dd7 11-28 20:14 `Merge agent/ledenable5: darklaunch: loot.rulesEngine, quests.layoutRead enabled` (ledenable5)
+- b63988b0e 11-28 19:52 `Merge agent/admissiondiff: Merge branch 'main' into admissiondiff` (admissiondiff)
+- 59559d6ae 11-28 19:49 `Merge branch 'main' into admissiondiff` (-)
 - 3550a0562 11-28 19:36 `Merge agent/mgmtfix: Merge branch 'main' into mgmtfix` (mgmtfix)
 - c9246d132 11-28 19:34 `Merge branch 'main' into mgmtfix` (-)
 - c8c5aa4d0 11-28 19:34 `Merge agent/ledenable4: darklaunch: bot.admission, combat.minionRead, input.hotkeyMap, input.planner, ui.managementFast enabled` (ledenable4)
 - 447a960aa 11-28 19:26 `Merge agent/loadoutspec: Merge branch 'main' into loadoutspec` (loadoutspec)
 - 1f3612df1 11-28 19:24 `Merge branch 'main' into loadoutspec` (-)
-- 7b3f9e572 11-28 19:24 `Merge agent/lootspec: Merge branch 'main' into lootspec` (lootspec)
-- 5b0ff9a41 11-28 19:21 `Merge branch 'main' into lootspec` (-)
-- ba4b10608 11-28 19:21 `Merge agent/mgmtproof: Merge branch 'main' into mgmtproof` (mgmtproof)
-- bd4e5a100 11-28 19:20 `Merge branch 'main' into mgmtproof` (-)
-- 5c5e24a57 11-28 19:17 `Merge agent/townplanwaive: townplanwaive: waive the owner look for town.plan stages 3 to 5 (ADR 0028 amended, ADR 0031)` (townplanwaive)
 <!-- statusgen:end -->
