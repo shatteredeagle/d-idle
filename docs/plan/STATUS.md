@@ -85,6 +85,7 @@
 | itemgen-cubemods | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-cubemods` |
 | itemgen-rare | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-rare` |
 | lootspec2 | in-progress | - | `docs/design/loot-vault-player-agency-2026-11-28.md`<br>`docs/design/vault-tabs-2026-11-28.md` | - |
+| loadoutspec2 | proposed | - | `docs/design/combat-loadout-2026-11-28.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -225,6 +226,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 1d6329351 11-28 20:57 `Merge agent/loadoutspec2: Merge branch 'main' into loadoutspec2` (loadoutspec2)
+- 7da816a7b 11-28 20:55 `Merge branch 'main' into loadoutspec2` (-)
 - 032d07799 11-28 20:54 `Merge agent/lootspec2: lootspec2: v1 spec revised to v2 (change map, superseded notes), card result` (lootspec2)
 - 8e00cd49b 11-28 20:33 `Merge agent/itemgen-fix1: Merge branch 'main' into itemgen-fix1` (itemgen-fix1)
 - 38ceac4c5 11-28 20:32 `Merge branch 'main' into itemgen-fix1` (-)
@@ -233,6 +236,4 @@
 - bb70c7599 11-28 20:16 `Merge agent/admissiongrad2: Merge branch 'main' into admissiongrad2` (admissiongrad2)
 - ee55b6617 11-28 20:15 `Merge branch 'main' into admissiongrad2` (-)
 - f7b392dd7 11-28 20:14 `Merge agent/ledenable5: darklaunch: loot.rulesEngine, quests.layoutRead enabled` (ledenable5)
-- b63988b0e 11-28 19:52 `Merge agent/admissiondiff: Merge branch 'main' into admissiondiff` (admissiondiff)
-- 59559d6ae 11-28 19:49 `Merge branch 'main' into admissiondiff` (-)
 <!-- statusgen:end -->
