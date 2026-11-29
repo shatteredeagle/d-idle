@@ -97,6 +97,7 @@
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | imgroll3 | in-progress | - | `docs/probes/image-rollout3-2026-11-29.md` | - |
 | adr29 | proposed | - | `docs/adr/`<br>`docs/decisions.md` | - |
+| shopwire | proposed | - | `cmd/d2bot/shopwire.go`<br>`cmd/d2bot/shopwire_test.go`<br>`cmd/d2bot/vaultkeep.go`<br>`cmd/d2bot/tabwire.go`<br>`cmd/d2bot/opscmd.go`<br>`cmd/d2bot/opsvault_test.go`<br>`internal/d2dctl/`<br>`internal/watch/funwire.go`<br>`internal/vaultkeep/shopcheck.go`<br>`internal/vaultkeep/shopcheck_test.go`<br>`docs/vault.md`<br>`internal/watch/vaultshopmount_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -236,6 +237,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- f3f3276f6 11-29 02:31 `Merge agent/shopwire: shopwire: docs/vault.md section, card result` (shopwire)
 - 5067124af 11-29 02:02 `Merge agent/tabshop: Merge branch 'main' into tabshop` (tabshop)
 - b27db6614 11-29 02:01 `Merge branch 'main' into tabshop` (-)
 - 2a7567216 11-29 01:45 `Merge agent/revealoverlay: Merge branch 'main' into revealoverlay` (revealoverlay)
@@ -245,5 +247,4 @@
 - 62804bc54 11-29 01:36 `Merge branch 'main' into revealoverlay` (-)
 - 2fce9cc23 11-29 01:27 `Merge agent/adr29: Merge branch 'main' into adr29` (adr29)
 - a9698a42a 11-29 01:26 `Merge branch 'main' into adr29` (-)
-- 1c648cc6a 11-29 01:21 `Merge agent/tabui: tabui: asset budget for the tabs page, card result and ticks` (tabui)
 <!-- statusgen:end -->
