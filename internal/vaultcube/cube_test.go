@@ -140,7 +140,7 @@ func (r *rig) noHolds() {
 var ctx = context.Background()
 
 // Three equal chipped gems from a stack of five: three are archived (reason cubed), two stay in the stack, one flawed
-// gem is a new record placed by the player chain, provenance vanilla. Two heroes, as the other vault tests.
+// gem is a new record in the first free cube cell (card vaultglue), provenance vanilla. Two heroes, as the other vault tests.
 func TestGemUpgradeFromStack(t *testing.T) {
 	for _, hero := range []string{"sorceress", "paladin"} {
 		r := newRig(t, hero)
@@ -152,7 +152,7 @@ func TestGemUpgradeFromStack(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: %v", hero, err)
 		}
-		if o.State != Done || len(o.Made) != 1 || o.Prov != "" || o.Where[0] != vault.MainTab {
+		if o.State != Done || len(o.Made) != 1 || o.Prov != "" || o.Where[0] != WhereCube {
 			t.Fatalf("%s: order %+v", hero, o)
 		}
 		if r.live("gcs") != 2 || r.live("gfs") != 1 {
@@ -168,14 +168,14 @@ func TestGemUpgradeFromStack(t *testing.T) {
 			t.Fatalf("%s: archive %d %v, want the 3 inputs", hero, len(arch), err)
 		}
 		out := r.outputs("vc-k1")
-		if len(out) != 1 || out[0].Code != "gfs" || out[0].At == nil {
+		if len(out) != 1 || out[0].Code != "gfs" || out[0].At == nil || *out[0].At != (vault.At{Tab: vault.CubeTab, W: 1, H: 1}) {
 			t.Fatalf("%s: outputs %+v", hero, out)
 		}
 		r.noHolds()
 	}
 }
 
-// A rune upgrade from the rune tab: the output lands in its own rune slot (the currency tab claims it first).
+// A rune upgrade from the rune tab: the output lands in the cube (card vaultglue), not in the rune tab.
 func TestRuneUpgradeCurrencyTab(t *testing.T) {
 	r := newRig(t, "sorceress")
 	if err := r.st.SetTab(vault.Tab{ID: "runes", Kind: "runes", CapTier: 1}, "test"); err != nil {
@@ -190,7 +190,7 @@ func TestRuneUpgradeCurrencyTab(t *testing.T) {
 		t.Fatal(err)
 	}
 	out := r.outputs(o.ID)
-	if len(out) != 1 || out[0].At == nil || out[0].At.Tab != "runes" || out[0].At.Slot != "r02" {
+	if len(out) != 1 || out[0].At == nil || out[0].At.Tab != vault.CubeTab {
 		t.Fatalf("output %+v", out)
 	}
 	if r.live("r01") != 1 {
