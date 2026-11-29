@@ -36,7 +36,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0023-fidelity-by-rule-differentials.md](adr/0023-fidelity-by-rule-differentials.md): 0023: Fidelity acceptance: per-rule differentials replace the A:B verdict; no play on Game.exe
 - [0024-ladder-runewords-in-didle-mode.md](adr/0024-ladder-runewords-in-didle-mode.md): 0024: Ladder-only runewords enabled in d.idle mode
 - [0025-quest-board-lifecycle-stored-runs.md](adr/0025-quest-board-lifecycle-stored-runs.md): 0025: Quest board lifecycle: stored runs, accept chain, stop cascade, restart-persistent parks
-- [0026-combat-engine-capability-table-and-grammar.md](adr/0026-combat-engine-capability-table-and-grammar.md): 0026: Combat engine: one capability table, generated tiers, delivery grammar, reads a player can see
+- [0026-combat-engine-capability-table-and-grammar.md](adr/0026-combat-engine-capability-table-and-grammar.md): 0026: Combat engine: one capability table, generated tiers, delivery grammar, reads a player can see (status: item 6's expectation breaker (experimental skills run behind automatic demotion) is superseded by the...)
 - [0027-proving-ground-gate-and-night-window.md](adr/0027-proving-ground-gate-and-night-window.md): 0027: Proving Ground gate: assertion digest, tiers, quotas, ledger, quarantine; standing night window
 - [0028-one-supply-need-town-planner.md](adr/0028-one-supply-need-town-planner.md): 0028: One supply need (town planner)
 - [0029-vault-gold-payment.md](adr/0029-vault-gold-payment.md): 0029: The vault gold reveal is paid at once from the stash gold (amends ADR 0014 for one purpose)
@@ -232,11 +232,30 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [decomp37-gear-absorb-body.md](upstream/bodies/decomp37-gear-absorb-body.md): decomp37-gear-absorb-body
 - [decomp37-open-wounds-body.md](upstream/bodies/decomp37-open-wounds-body.md): decomp37-open-wounds-body
 - [decomp39-melee-reach-body.md](upstream/bodies/decomp39-melee-reach-body.md): decomp39-melee-reach-body
+
+`upstream/drafts/`
+
+- [fork-atomic-save.md](upstream/drafts/fork-atomic-save.md): Draft (local, NOT posted): "Write the character file atomically and keep the last whole save" (fork... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-combat-journal.md](upstream/drafts/fork-combat-journal.md): Draft (local, NOT posted): "A read-only combat journal and its read verbs" (fork feature F4, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-cube-make.md](upstream/drafts/fork-cube-make.md): Draft (local, NOT posted): "cube make: a read-only dry transmute" (fork feature F15, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-debug-reads.md](upstream/drafts/fork-debug-reads.md): Draft (local, NOT posted): "More read-only debug verbs: missiles, level map, monsters and objects, warp... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-direct-equip.md](upstream/drafts/fork-direct-equip.md): Draft (local, NOT posted): "Direct equip verbs: a record straight onto a body slot" (fork feature F12, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-dump-verbs.md](upstream/drafts/fork-dump-verbs.md): Draft (local, NOT posted): "Read-only JSON dump verbs" (fork feature F2, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-framefeed.md](upstream/drafts/fork-framefeed.md): Draft (local, NOT posted): "framefeed and cursor verbs: drawn frames for a local viewer" (fork feature F7,... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-input-verbs.md](upstream/drafts/fork-input-verbs.md): Draft (local, NOT posted): "Input verbs: select, repair, menu choose, buy, sell, waypoint, portal, pickup,... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-item-verbs.md](upstream/drafts/fork-item-verbs.md): Draft (local, NOT posted): "Item verbs and caps: the client's own item messages as control verbs" (fork... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-lab-verbs.md](upstream/drafts/fork-lab-verbs.md): Draft (local, NOT posted): "Test setup verbs behind --lab-verbs" (fork feature F5, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-ladder-runewords.md](upstream/drafts/fork-ladder-runewords.md): Draft (local, NOT posted): "--ladder-runewords: accept the ladder-only runewords offline" (fork feature... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-lockstep-clock.md](upstream/drafts/fork-lockstep-clock.md): Draft (local, NOT posted): "A lockstep clock and a time scale for headless runs" (fork feature F1, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer for the maintainer to take or leave, not...)
+- [fork-overlay-dir.md](upstream/drafts/fork-overlay-dir.md): Draft (local, NOT posted): "--overlay-dir: append rows to game tables from a folder" (fork feature F6, offer) (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-vault-gold.md](upstream/drafts/fork-vault-gold.md): Draft (local, NOT posted): "Vault gold: pay and credit stash gold, read an item's sell price" (fork... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
+- [fork-vault-verbs.md](upstream/drafts/fork-vault-verbs.md): Draft (local, NOT posted): "Vault verbs: whole item records out of and into the game" (fork feature F10,... (status: 2026-11-29 (card upstreamindex, TASK-1243). Draft only: an offer, not a request. Nothing pushed or posted....)
 - [upstreamsync.md](upstreamsync.md): Upstream sync after #152 and #153 merged (2026-11-01) (status: current (card upstreamsync, 2026-11-01). Read-only measurement plus local rebases on the worker host;...)
 - [viewport.md](viewport.md): Viewport: capture and stream library (agent VIEWPORT)
 
 ## Bot code: capabilities, knobs, contracts, classes and builds
 
+- [MILESTONES.md](MILESTONES.md): Milestones (status: GENERATED by `python3 -I tools/backlog/milestones.py --write` (also run by `tools/backlog/status.py status...)
 - [docs/README.md](README.md): docs/: where to start
 - [START-HERE.md](START-HERE.md): START HERE (status: current (cleanup batch B, 2026-11-05). One page; not a second index. The full map by area is INDEX.md.)
 - [ab-design.md](ab-design.md): A/B protocol for bot changes on d2d (change m2-abdesign) (status: current. Tags: V = computed from committed data with `tools/ab/paired.py`, U = inference. Contract:...)
@@ -259,7 +278,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [areametrics.md](areametrics.md): Per-area gold and XP log (change areametrics)
 - [areathrash.md](areathrash.md): Area thrash, cave-mouth holds and the Dark Wood exit (fun killer 5) (status: analysis V (sandbox log), fix OFFLINE ONLY (unit tests, not run live). Source:...)
 - [armorcut.md](armorcut.md): armorcut: a Frozen Armor recast cut in a fight (card armorcut) (status: current, offline fix, awaits the live proof. Tags: V = verified (read in a log or test), S = read in code...)
-- [autoalloc.md](autoalloc.md): Automatic Allocate Skills (mechanics) (status: built 2026-11-21 (agent autoalloc), knob `agency.autoAlloc` default 0 (off); not run live. The design, the...)
+- [autoalloc.md](autoalloc.md): Automatic Allocate Skills (mechanics) (status: built 2026-11-21 (agent autoalloc); graduated 2026-11-29 (card autoallocgrad, user decision): the knob...)
 - [basics-audit.md](basics-audit.md): Basics audit: town and inventory scenarios against the code (agent BASICSAUDIT, 2026-10-31) (status: current. Offline audit for the milestone in BACKLOG.md section 0. Read-only on production code; no game,...)
 - [belt-plan.md](belt-plan.md): Belt plan knob (TASK-164) (status: built and tested offline; the live drill is below. Tags: V = proven by a test in this tree, S = from a...)
 - [beltfill.md](beltfill.md): Belt fill (BELTFILL)
@@ -442,7 +461,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [dev-reset.md](dev-reset.md): Reset the play sandbox to a fresh hero (status: CURRENT. Task: TASK-263 (devreset). Dev tooling for a DEV container such as `d2play-20261108`...)
 - [dev-update.md](dev-update.md): Dev-loop update: new bot builds in a running container, no image rebuild (status: CURRENT. Task: TASK-192 (devupdate). Builds on the merged updater (docs/self-update-release.md,...)
 - [difficulty.md](difficulty.md): Difficulty: Normal -> Nightmare -> Hell (levels, resists, immunities, affixes, detection work list)
-- [diffready.md](diffready.md): Difficulty readiness and the opt-in hop (diffready, diffbaal) (status: current 2026-11-27, offline only. Design: design/difficulty-transition-2026-11-27.md section 4. Cards...)
+- [diffready.md](diffready.md): Difficulty readiness and the opt-in hop (diffready, diffbaal) (status: current 2026-11-29 (graduated: the knob `bot.diffReadyV2` is gone, the predicate and the opt-in hop are...)
 
 `digest/`
 
@@ -568,7 +587,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [lifelog.md](lifelog.md): Life log fields
 - [live-checks.md](live-checks.md): Live checks still open
 - [live1.md](live1.md): live1: fixes from the sandbox live review of 2026-11-28 (status: current. Offline only, nothing here was run against a live game. Source of the findings: the review. Task:...)
-- [loadout-words.md](loadout-words.md): Loadout words (option B, O3) (status: current (cards wordsdata, wordsreveal, wordsui; 2026-11-29). Design: combat-loadout-2026-11-28.md section...)
+- [loadout-words.md](loadout-words.md): Loadout words (option B, O3) (status: current (cards wordsdata, wordsreveal, wordsui, wordsexec; 2026-11-29). Design:...)
 - [loadout.md](loadout.md): Combat loadout: wiring, API and the Loadout tab (status: current (cards loadoutwire TASK-1229 and loadouteditor TASK-1230, 2026-11-29). Design:...)
 - [locks.md](locks.md): Lock order and rules (status: current (lock audit, 2026-11-12, after the sandbox freeze of 2026-11-12: nav.roam called done() under...)
 - [logfields.md](logfields.md): Log fields for the per-skill soak report (change logfields)
@@ -690,6 +709,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [senses-unlock.md](senses-unlock.md): Senses unlock ladder (TASK-149, sensesunlock)
 - [session-record.md](session-record.md): Session record and decision dataset (status: BUILT offline, fixtures only (TASK-106). Tags: V verified live, S fixture or code, U unverified. Nothing...)
 - [shadowlog.md](shadowlog.md): Shadow log digest (`d2shadow`) (status: current (card road4, TASK-1121, 2026-11-28). Offline tool; nothing here ran against a live game or a...)
+- [skill-proof-matrix.md](skill-proof-matrix.md): Skill proof matrix (status: GENERATED by `python3 -I tools/skillmatrix/gen.py --write` (do not edit; `--check` says whether it is...)
 - [skill-unlocks.md](skill-unlocks.md): Skill unlocks by quest or find (TASK-133) (status: engine and Sorceress table built and tested offline (fixtures and the real tables on the worker host);...)
 - [skilltrees.md](skilltrees.md): Skills page: the hero's skill trees on the watch screen (TASK-355, skilltrees) (status: current 2026-11-11. Read only. Tags: V verified (say how), S secondary, U unverified.)
 - [skmeleebot.md](skmeleebot.md): SKMELEEBOT: the plain Attack in the resource policy (status: current (2026-11-01). Offline: no game, no d2d slot. Source: docs/research/sk-melee-trace.md (B1 to B4),...)
@@ -824,6 +844,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [unlock-risk.md](unlock-risk.md): Hero risk meter (TASK-159, unlockrisk)
 - [unlock-voice.md](unlock-voice.md): Hero voice and diary (TASK-155, unlockvoice)
 
+`upstream/`
+
+- [MAINTAINER-INDEX.md](upstream/MAINTAINER-INDEX.md): What the d.idle fork could offer upstream: one index for the maintainer (status: current (card upstreamindex, TASK-1243, 2026-11-29). Nothing here has been posted, pushed to the GitHub...)
+
 `upstream/bodies/`
 
 - [cairn-portal-body.md](upstream/bodies/cairn-portal-body.md): cairn-portal-body
@@ -881,6 +905,12 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [hitrec-knock-in-hit.md](upstream/drafts/hitrec-knock-in-hit.md): Draft (local, NOT posted): "A knocking hit does not start a knockback in a get-hit" (P03c) (status: 2026-11-15 (card decomp27, supersedes the decomp26 candidate note). Fork branch `fid/knock-in-gethit-r1`...)
 - [hitrec-modes.md](upstream/drafts/hitrec-modes.md): Draft (local, NOT posted): "A player's block holds game.exe's length" (status: r2, **all required changes of the verifier done** (card prfix2, 2026-11-14; verifier report...)
 - [hitrec-norestart.md](upstream/drafts/hitrec-norestart.md): Draft (local, NOT posted): "A hit never restarts a get-hit" (r3) (status: r3 2026-11-15 (card prfix3). Superseded by the PR body bodies/hitrec-norestart-body.md; this page is the...)
+- [itemgen-base-upgrade.md](upstream/drafts/itemgen-base-upgrade.md): Draft (local, NOT posted): "A cube base upgrade remakes the item on its new base" (itemgen PR 3 of 6) (status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base, nothing posted. Fork...)
+- [itemgen-class-affix.md](upstream/drafts/itemgen-class-affix.md): Draft (local, NOT posted): "An item's class affix uses FUN_005c1940's filters" (itemgen PR 6 of 6) (status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base, nothing posted. Fork...)
+- [itemgen-crafted.md](upstream/drafts/itemgen-crafted.md): Draft (local, NOT posted): "Crafted items roll as game.exe's crafted routine" (itemgen PR 4 of 6) (status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base, nothing posted. Fork...)
+- [itemgen-cube-flags.md](upstream/drafts/itemgen-cube-flags.md): Draft (local, NOT posted): "The cube's new items carry game.exe's creation flags" (itemgen PR 1 of 6) (status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base yet, nothing pushed...)
+- [itemgen-cube-mods.md](upstream/drafts/itemgen-cube-mods.md): Draft (local, NOT posted): "A cube output's mods land on the item" (itemgen PR 2 of 6) (status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base, nothing posted. Fork...)
+- [itemgen-forced-affix.md](upstream/drafts/itemgen-forced-affix.md): Draft (local, NOT posted): "The cube's pre= / suf= rows are the maker's preferred affixes" (itemgen PR 5 of 6) (status: 2026-11-29 (card upstreamsync2, TASK-1241). Draft only: no branch on upstream's base, nothing posted. Fork...)
 - [lightning-last-unit.md](upstream/drafts/lightning-last-unit.md): Draft (local, NOT posted): "Lightning hits one unit a frame and skips the last (FUN_005ae1f0)" (status: r3, ready for the verifier's second pass (prprep2, 2026-11-11). Branch `fid/missile-last-unit-r3` on the...)
 - [load-gold-clamp.md](upstream/drafts/load-gold-clamp.md): Draft (local, NOT posted): "game: a saved purse or stash over its cap is 0 on entering a game" (status: r3, **all required changes of the verifier done** (card prfix2, 2026-11-14; verifier report...)
 - [merc-aura-issue.md](upstream/drafts/merc-aura-issue.md): Issue draft (local, NOT posted): the merc's own life regeneration (stat 0x4a); friendly auras on the merc... (status: draft 2026-11-15 (card decomp26, P10). Nothing posted. Source: `docs/research/merc2-trace.md` D1 to D3,...)
@@ -1014,7 +1044,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [feed-after-events.md](process/feed-after-events.md): Feed after events (status: current rule (card feeds, 2026-11-01). The helper is `tools/discord/feed.py`; details in...)
 - [flaky-tests.md](process/flaky-tests.md): Flaky tests: the waiting pattern (status: current. Load-sensitive tests cost 45-minute gate re-runs; this is the rule that keeps new ones out.)
 - [fork-rebase.md](process/fork-rebase.md): Fork rebase routine (status: current (task forkrebase, user decision 2026-11-19: rebase the private d2d fork onto upstream main...)
-- [fork-sync-cadence.md](process/fork-sync-cadence.md): Fork sync cadence (status: current (card forksync, 2026-11-23). Keeps the private d2d fork close to upstream so a rebase stays small....)
+- [fork-sync-cadence.md](process/fork-sync-cadence.md): Fork sync cadence (status: current (card forksync, 2026-11-23; amended by card forksyncdoc 2026-11-29: rule 2 and the mechanics)....)
 - [friends-gamedata-2026-11-15.md](process/friends-gamedata-2026-11-15.md): Friends game-data bundle (2026-11-15)
 - [gamecode-guard.md](process/gamecode-guard.md): Game-code guard, labpath class, path scrubber
 - [generated-files.md](process/generated-files.md): Generated and single-source files (dedupdata, 2026-11-27) (status: current. Reason: most merge conflicts of the speed review (docs/research/speed-review-2026-11-27.md) were...)
@@ -1131,6 +1161,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [arbiter-families-note-2026-11-27.md](probes/arbiter-families-note-2026-11-27.md): Arbiter families and admission: data note (2026-11-27) (status: data note for the coordinator (TASK-1096, card fix7). No knob was changed on any sandbox by this card;...)
 - [autoalloc-lab-2026-11-28.md](probes/autoalloc-lab-2026-11-28.md): agency.autoAlloc: the five points.autoalloc-* scenarios on the lab, 2026-11-28 (status: current (lab operator autoalloc, no task card; docs and one scenario-fix card only, hidden lab slots, no...)
 - [autoalloc-necro-summoner-default-2026-11-23.md](probes/autoalloc-necro-summoner-default-2026-11-23.md): Necromancer Summoner auto-alloc: what the table says, which default (2026-11-23) (status: recommendation, no data defaults changed here (the build-choice card owns `defaultVariant`).)
+- [backlog-drift-2026-11-29.md](probes/backlog-drift-2026-11-29.md): Backlog drift, category B (Done with unticked boxes), 2026-11-29
+- [backlog-inprogress-2026-11-29.md](probes/backlog-inprogress-2026-11-29.md): In Progress triage, 2026-11-29 (status: one-off record of card `boardfix`. The permanent rule and tools are in docs/backlog-howto.md, "The board...)
+- [backlog-verify-2026-11-29.md](probes/backlog-verify-2026-11-29.md): Backlog Verify backfill (card backlogstates, 2026-11-29) (status: current (one-off record of the Verify backfill; reader: the coordinator, who sets each card Done after its...)
+- [backlog-web-2026-11-29.md](probes/backlog-web-2026-11-29.md): Backlog.md web board on the NAS: back online (2026-11-29) (status: current. Design and deploy steps: `docs/process/backlog-board-nas.md` (deployed 2026-11-05). Tags: V...)
 
 `probes/baseline-runs/20261102/`
 
@@ -1215,11 +1249,14 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [fidprobe.md](probes/fidprobe.md): d2fidprobe run recipe (same-save probe, slice 1) (status: first live run done 2026-11-07 (scenarios 1 to 4, see the last section); the recipe below is VERIFIED LIVE...)
+- [fight-row-rebase-2026-11-29.md](probes/fight-row-rebase-2026-11-29.md): Fight row RED on the rebase-20261130 d2d: diagnosis, 2026-11-29 (status: current (card fightrowdiag, TASK-1249, branch agent/fightrowdiag). Why Proving Ground row...)
 - [firsthour.md](probes/firsthour.md): First hour: fresh hero, 60 realtime minutes at 1x
 - [fork-atomic-save-2026-11-28.md](probes/fork-atomic-save-2026-11-28.md): Fork atomic save (A1), cherry-picked onto the lab round, 2026-11-28 (status: current (2026-11-28, request A1 of fork-requests-2026-11-28.md, owner's go for the cherry-pick onto the...)
 - [fork-integration-2026-11-29.md](probes/fork-integration-2026-11-29.md): Fork integration branch 2026-11-29 (built, tested; nothing switched) (status: current (card forkintegrate, TASK-1209, 2026-11-29). One private fork branch carries the rebased line, the...)
 - [fork-rebase-20261128.md](probes/fork-rebase-20261128.md): Fork rebase round 2026-11-28 (branch pushed, built, tested; nothing switched) (status: current (2026-11-28, round `didle/rebase-20261128` of docs/process/fork-sync-cadence.md; user go for the...)
+- [fork-rebase-20261130.md](probes/fork-rebase-20261130.md): Fork rebase round 2026-11-30 (branch pushed, built, tested; nothing switched) (status: current (card forkrebase3, TASK-1242, 2026-11-29). Private fork line `didle/rebase-20261130` = upstream...)
 - [graduations-2026-11-28.md](probes/graduations-2026-11-28.md): Graduations, 2026-11-28 (card grad1, TASK-1112) (status: current. Policy (user, 2026-11-27): a feature that ran clean on a sandbox graduates: its behaviour becomes...)
+- [gradwave-2026-11-29.md](probes/gradwave-2026-11-29.md): Graduation wave: the 19 rows still `enabled` in git, 2026-11-29 (status: current (agent gradwave, branch agent/gradwave). Evidence and verdict per row; graduations built on the...)
 - [gridfix-2026-11-28.md](probes/gridfix-2026-11-28.md): Gridfix: out-of-grid goal under `nav.fullGrid`, Countess A/B and nav drill (2026-11-28) (status: current. Card gridfix (TASK-1196). Follows `docs/probes/nav-pair-proof-2026-11-28.md` (which found the...)
 - [gridwhole-2026-11-22.md](probes/gridwhole-2026-11-22.md): gridwhole: is `debug grid 5` whole at arrival? (card gridwhole, 2026-11-22) (status: current. Card `gridwhole` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user...)
 - [hero-kit-plan-2026-11-28.md](probes/hero-kit-plan-2026-11-28.md): Hero kits for the dark ledger, 2026-11-28 (reviewer, branch agent/herokit) (status: current. Plan only: nothing was built, flipped, cloned or written to a sandbox; sandbox logs and folders...)
@@ -1244,6 +1281,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [managementfast-synthetic-2026-11-28.md](probes/managementfast-synthetic-2026-11-28.md): ui.managementFast synthetic proof (2026-11-28) (status: current. Ledger row `ui.managementFast`; user policy 2026-11-28: synthetic proof replaces a human click....)
 - [merc-revive-live-checklist.md](probes/merc-revive-live-checklist.md): Merc revive and hire: what is wired, what is not, live checklist (card mercgold) (status: knob `bot.mercReviveUnverified` retired 2026-11-28 (card ledexec): the legacy chore no longer revives and...)
 - [mercbr-2026-11-21.md](probes/mercbr-2026-11-21.md): mercbr: Blood Raven hand-in at Kashya and the free Act 1 merc (2026-11-21) (status: current. Tags: V verified (run named), S secondary, U unverified. Setups are CHEATED (quest word, level,...)
+- [milestone-map-2026-11-29.md](probes/milestone-map-2026-11-29.md): Milestone map 2026-11-29 (TASK-1251) (status: current. The code is the source: `tools/backlog/milestone_map.py` (rules) and...)
 - [morning-briefing-2026-11-28.md](probes/morning-briefing-2026-11-28.md): Morning briefing, 2026-11-28 (status: current at 06:50 EST (card morning, TASK-1138). Docs only: nothing was run against a game or a sandbox....)
 - [nav-pair-proof-2026-11-28.md](probes/nav-pair-proof-2026-11-28.md): Nav pair proof: `nav.warpRead` and `nav.fullGrid` on versus off (2026-11-28) (status: current. Card navproof (TASK-1180). Answers `docs/probes/ledger-review-2026-11-28.md` sections 3.18 and...)
 - [navsoak-compare.md](probes/navsoak-compare.md): navsoak vs navsoak2: paired soak comparison (2026-10-31) (status: analysis of two hidden d2d soaks, read-only. Handoffs: branches agent/navsoak, agent/navsoak2...)
@@ -1277,6 +1315,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [pactnative.md](probes/pactnative.md): pactnative: do the native difficulty levers work offline on 1.14d? (TASK-170) (status: probe result of 2026-11-08 (overnight, one hidden instance). Facts for the Pact design note...)
 - [paladin-aura-audit-2026-11-26.md](probes/paladin-aura-audit-2026-11-26.md): Paladin aura audit (2026-11-26) (status: audit, read-only; no fix made. Question (owner): auras only work when selected on an active skill slot...)
 - [paladin-aura-live-2026-11-26.md](probes/paladin-aura-live-2026-11-26.md): Paladin aura state on d2d, measured live (2026-11-26) (status: probe result, read-only on the bot; no fix needed for the pick path. Follows...)
+- [paladin-default-proof-2026-11-29.md](probes/paladin-default-proof-2026-11-29.md): Paladin default build: Blessed Hammer, Holy Shield (card skp-paladin-default, TASK-1291) (status: current (agent skp-paladin, branch agent/skp-paladin). No live run was made by this card (see section 1)....)
 - [paladin-proof-2026-11-29.md](probes/paladin-proof-2026-11-29.md): Paladin demo build proof, 2026-11-29 (cards P0 demo-harness TASK-1221, P1 demo-paladin-scen TASK-1222) (status: current (agent paladinproof, branch agent/paladinproof). Source: the amendment of...)
 - [paladin-smoke.md](probes/paladin-smoke.md): Paladin smoke (pointer) (status: current. The results of TASK-142 are in `docs/paladinsmoke.md` (the card's owned file); the run scripts,...)
 - [panels-live.md](probes/panels-live.md): Live check of the watch panels against real lockstep runs (panelslive) (status: measured 2026-11-08 (EST). Tags: V verified live (how stated), S code reading, U unverified. Evidence is a...)
@@ -1346,6 +1385,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [town-plan-stage2-2026-11-21.md](probes/town-plan-stage2-2026-11-21.md): Town planner, stages 1 and 2 (2026-11-21) (status: current. Design: docs/design/fable-review-2026-11-21/town-planner.md and appendix B. Nothing here was run...)
 - [town-plan-stage3-2026-11-22.md](probes/town-plan-stage3-2026-11-22.md): Town planner, stage 3 (purse), 2026-11-22 (status: current. Design: docs/design/fable-review-2026-11-21/town-planner-b-model.md (card tp-purse, TASK-757)....)
 - [treefix3-2026-11-19.md](probes/treefix3-2026-11-19.md): treefix3: why the Inifuss tree was not found for 17 hours (2026-11-19)
+- [upstream-sync-2026-11-29.md](probes/upstream-sync-2026-11-29.md): d2d upstream sync and the item generator PR drafts (2026-11-29) (status: current (card upstreamsync2, TASK-1241, 2026-11-29). Read-only on upstream: `git fetch` and `git...)
 - [userlook-sweep-2026-11-28.md](probes/userlook-sweep-2026-11-28.md): User-look sweep, 2026-11-28
 - [vault-equip-2026-11-23.md](probes/vault-equip-2026-11-23.md): Vault equip: why it took many taps and left gear in the backpack (2026-11-23, card vaultequip)
 - [vault-perf-2026-11-23.md](probes/vault-perf-2026-11-23.md): Vault page load time, 2026-11-23 (status: findings + fixes (branch agent/vaultperf). Sandbox read-only: file sizes and logs only; no credentials, no...)

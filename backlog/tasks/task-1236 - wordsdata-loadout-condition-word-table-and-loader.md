@@ -9,7 +9,9 @@ updated_date: '2026-11-29T14:07:00Z'
 labels:
   - bot
   - feature
-dependencies: []
+milestone: m-6
+dependencies:
+  - TASK-1227
 priority: medium
 ordinal: 583000
 card: "wordsdata"

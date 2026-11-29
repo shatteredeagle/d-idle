@@ -7,7 +7,6 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/input"
-	"d2lod-bot/internal/leveler"
 	"d2lod-bot/internal/resource"
 	"d2lod-bot/internal/task"
 )
@@ -474,35 +473,6 @@ func (r *Runner) claimStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 }
 
 // ---- difficulty ----------------------------------------------------------------------------------
-
-// wantedDifficulty is the auto rule for reach_level: go up to the highest difficulty whose first plan step the
-// character qualifies for (LevelMargin extra levels), unless the bot recently failed to get there or died too often.
-// It never asks to go down. "" means stay.
-//
-// The game only offers Nightmare to a character that finished Normal and Hell to one that finished Nightmare; the bot
-// cannot read that (UNVERIFIED quest flags), so the switch is an attempt: after the new game it checks the real
-// difficulty and, if it did not change, bans the wish for DifficultyBanMin minutes.
-func (r *Runner) wantedDifficulty(s *d2.Snapshot) string {
-	if r.e.Tune.Bot.DiffReadyV2 != 0 {
-		return r.wantedDifficultyV2(s)
-	}
-	p := s.Player
-	raw := leveler.RawResists(p)
-	want := r.d.Plan.DifficultyFor(p.Level, r.e.Tune.Bot.LevelMargin, &raw) // a failed resist gate keeps farming here
-	if rank(want) <= int(p.Difficulty) {
-		return ""
-	}
-	if until, ok := r.loop.diffBan[want]; ok && r.e.Clock.Now().Before(until) {
-		return ""
-	}
-	r.obMu.Lock()
-	deaths := r.dlog.since(r.e.Clock.Now().Add(-time.Hour), 0)
-	r.obMu.Unlock()
-	if deaths >= max(1, r.e.Tune.Bot.PauseDeathsPerHour/2) {
-		return "" // too shaky to take on a harder difficulty
-	}
-	return want
-}
 
 // verifyDifficulty runs after a NewGame asked for want: it bans the wish when the game stayed in the old difficulty.
 func (r *Runner) verifyDifficulty(want string) {

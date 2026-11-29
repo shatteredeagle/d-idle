@@ -1,0 +1,13 @@
+{
+  "hide_name": false,
+  "locked_mark": "???",
+  "unlock": {"id": "cuberecipesnow", "seen": "cube_recipes_5", "after": 5, "caption": "earned unlock", "how": "It unlocks once your hero has worked out five different cube recipes."},
+  "groups": ["Gems", "Runes", "Upgrades", "Crafting", "Runeword-related", "Other"],
+  "rules": [
+    {"group": "Gems", "out_type": "gem"},
+    {"group": "Runes", "out_type": "rune"},
+    {"group": "Upgrades", "desc_has": ["exception", "elite", "repair", "recharge", "-> normal"]},
+    {"group": "Crafting", "out_has": ["crf", "pre=", "suf="], "desc_has": ["rare item", "magic item"]},
+    {"group": "Runeword-related", "desc_has": ["socket"]}
+  ]
+}

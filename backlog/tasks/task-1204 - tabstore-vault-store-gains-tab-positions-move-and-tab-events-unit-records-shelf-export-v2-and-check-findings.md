@@ -3,7 +3,7 @@ id: TASK-1204
 title: >-
   tabstore: vault store gains tab positions, move and tab events, unit records,
   shelf, export v2 and check findings
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T04:53:00Z'
@@ -11,6 +11,8 @@ updated_date: '2026-11-29T05:45:00Z'
 labels:
   - bot
   - feature
+  - dark
+milestone: m-5
 dependencies: []
 priority: medium
 ordinal: 568000

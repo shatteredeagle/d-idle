@@ -24,7 +24,6 @@ type Tuning struct {
 	Quests   QuestsTuning
 	Identify IdentifyTuning
 	Input    InputTuning
-	Agency   AgencyTuning
 	Items    ItemsTuning
 	Respec   RespecTuning
 }
@@ -48,7 +47,6 @@ func DefaultTuning() Tuning {
 		Quests:   DefaultQuestsTuning(),
 		Identify: DefaultIdentifyTuning(),
 		Input:    DefaultInputTuning(),
-		Agency:   DefaultAgencyTuning(),
 		Items:    DefaultItemsTuning(),
 		Respec:   DefaultRespecTuning(),
 	}
@@ -90,7 +88,6 @@ func Knobs() []Knob {
 	k = append(k, questsKnobs()...)
 	k = append(k, identifyKnobs()...)
 	k = append(k, inputKnobs()...)
-	k = append(k, agencyKnobs()...)
 	k = append(k, itemsKnobs()...)
 	k = append(k, respecKnobs()...)
 	return k

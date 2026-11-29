@@ -41,6 +41,8 @@ type skillJSON struct {
 	Range int    `json:"range"`
 	Hand  string `json:"hand"`
 	Hold  bool   `json:"hold"` // the button is held on the target (Zeal's chain, Whirlwind)
+	// Blocked: known broken on the d2d build or not castable by the bot (capability table, card blockedtier).
+	Blocked bool `json:"blocked"`
 }
 
 // AuraPref is one entry of an aura ladder. Elem is the damage type the aura adds: it is skipped against targets
@@ -263,6 +265,7 @@ type classData struct {
 	profiles []Profile
 	names    map[string]bool // every skill name some profile mentions
 	unbound  map[string]bool // default hand skills that need no hotkey (classdata/basic.json)
+	blocked  map[string]bool // skills no list plays (Blocked)
 }
 
 var (
@@ -296,7 +299,11 @@ func loadClassData() *classData {
 			classDB.unbound[n] = true
 		}
 		classDB.skills = map[string]skillMeta{}
+		classDB.blocked = map[string]bool{}
 		for _, s := range sk.Skills {
+			if s.Blocked {
+				classDB.blocked[s.Name] = true
+			}
 			classDB.skills[s.Name] = skillMeta{Kind: kindOf(s.Kind), Range: s.Range, Hand: handOf(s.Hand), Hold: s.Hold}
 		}
 		if err := validateMarks(pr.Profiles); err != nil {
@@ -475,18 +482,22 @@ func (p *Profile) band(clvl int, known func(string) bool) *Band {
 	return nil
 }
 
+// Blocked reports whether the capability table blocks the skill (card blockedtier): no profile list plays it, the
+// way an Avoid entry drops it, and a move row refuses it.
+func Blocked(skill string) bool { return loadClassData().blocked[skill] }
+
+// skips says whether a profile list leaves the skill out silently: on the profile's Avoid list or blocked.
+func (p *Profile) skips(n string) bool { return slices.Contains(p.Avoid, n) || Blocked(n) }
+
 // AttackNames is the preference list of attack skill names at a character level.
 func (p *Profile) AttackNames(clvl int, known func(string) bool) []string {
 	b := p.band(clvl, known)
 	if b == nil {
 		return nil
 	}
-	if len(p.Avoid) == 0 {
-		return b.Attack
-	}
 	out := make([]string, 0, len(b.Attack))
 	for _, n := range b.Attack {
-		if !slices.Contains(p.Avoid, n) {
+		if !p.skips(n) {
 			out = append(out, n)
 		}
 	}

@@ -3,7 +3,7 @@ id: TASK-1186
 title: >-
   lootspec2: loot/vault design spec v2 (stash tabs with grid space, gold tab
   shop, affinity, currency tabs, main-tab filter, overlay reveal)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:39:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-29T01:57:00Z'
 labels:
   - docs
   - research
+milestone: m-5
 dependencies: []
 priority: high
 ordinal: 563000

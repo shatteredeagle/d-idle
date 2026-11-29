@@ -1,13 +1,14 @@
 ---
 id: TASK-856
 title: 'qdmatrix: quest drill matrix for the chunks after Tools of the Trade'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-23T05:09:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-14
 dependencies: []
 priority: medium
 ordinal: 387000

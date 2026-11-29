@@ -1,7 +1,7 @@
 ---
 id: TASK-43
 title: 'playsession: one command for a LAN play session'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-06T16:02:00Z'

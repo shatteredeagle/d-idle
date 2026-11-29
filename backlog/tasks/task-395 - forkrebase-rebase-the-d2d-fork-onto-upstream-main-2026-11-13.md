@@ -10,6 +10,7 @@ labels:
   - d2d
   - chore
   - tester
+milestone: m-8
 dependencies: []
 priority: high
 ordinal: 246000

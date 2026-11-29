@@ -1,13 +1,15 @@
 ---
 id: TASK-1158
 title: 'legitcli: hero-kit validate budget fix and ops save check --legit'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-28T18:37:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - feature
+milestone: m-11
 dependencies: []
 priority: medium
 ordinal: 548000

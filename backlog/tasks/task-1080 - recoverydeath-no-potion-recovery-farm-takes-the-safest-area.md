@@ -1,7 +1,7 @@
 ---
 id: TASK-1080
 title: 'recoverydeath: no-potion recovery farm takes the safest area'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T23:27:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-28T00:06:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-21
 dependencies: []
 priority: medium
 ordinal: 517000

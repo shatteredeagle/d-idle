@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Generate docs/skill-proof-matrix.md from the data files.
+
+  python3 -I tools/skillmatrix/gen.py            print the page
+  python3 -I tools/skillmatrix/gen.py --write    rewrite docs/skill-proof-matrix.md
+  python3 -I tools/skillmatrix/gen.py --check    exit 1 when the page is stale (CI)
+  python3 -I tools/skillmatrix/gen.py --cards    one line per profile: its unproven skills (feeds the card list)
+
+Inputs: internal/combat/classdata/profiles.json (skills a build uses), data/capabilities/capabilities.json (delivery),
+data/capabilities/proven.json (proof rows), `go run ./tools/capgen -tiers` (the computed tier; --tiers FILE reads a
+saved copy instead), tools/skillmatrix/evidence.json (hand-kept known-broken and friends notes). Stdlib only.
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PAGE = ROOT / "docs" / "skill-proof-matrix.md"
+BACKEND = "d2d"
+
+
+def load(rel):
+    return json.loads((ROOT / rel).read_text())
+
+
+def profile_skills(p):
+    """Skill names a profile uses, each with the role it plays, in first-seen order."""
+    out = {}
+
+    def add(name, role):
+        if name and name not in out:
+            out[name] = role
+
+    for b in p.get("bands", []):
+        for n in b.get("attack", []):
+            add(n, "attack")
+    for g in p.get("buffs", []):
+        for n in g:
+            add(n, "buff")
+    for a in p.get("aura", []):
+        add(a.get("name"), "aura")
+    for m in p.get("moves", []):
+        add(m.get("name"), "move")
+    for a in p.get("aims", []):
+        add(a.get("name"), "aim")
+    for a in p.get("corpseAims", []):
+        add(a.get("name"), "corpse")
+    for g in (p.get("minions") or {}).get("groups", []):
+        for n in g.get("skills", []):
+            add(n, "minion")
+    for n in p.get("traps", []):
+        add(n, "trap")
+    for s in (p.get("necro") or {}).get("summons", []):
+        add(s.get("name"), "summon")
+    for n in p.get("avoid", []):
+        add(n, "avoid")
+    return out
+
+
+def delivery_text(row):
+    d = (row or {}).get("delivery")
+    if not d:
+        return "no row"
+    use = d.get("use") or {}
+    bits = [d.get("purpose", "?"), use.get("target", ""), use.get("press", ""), d.get("driver", "none")]
+    return "/".join(b for b in bits if b)
+
+
+def proven_index(proven):
+    idx = {}
+    for r in proven["rows"]:
+        if r.get("backend", BACKEND) == BACKEND:
+            idx.setdefault(r["skill"], []).append(r)
+    return idx
+
+
+def tiers_from_text(text):
+    t = {}
+    for line in text.splitlines():
+        parts = line.split("\t")
+        if len(parts) == 3:
+            t[parts[1]] = parts[2]
+    return t
+
+
+def build(tiers, caps=None, profiles=None, proven=None, ev=None):
+    caps = caps or load("data/capabilities/capabilities.json")
+    profiles = profiles or load("internal/combat/classdata/profiles.json")["profiles"]
+    idx = proven_index(proven or load("data/capabilities/proven.json"))
+    ev = ev or load("tools/skillmatrix/evidence.json")
+    evid = {(e["class"], e["skill"]): e for e in ev["skills"]}
+    friends = {tuple(b) for b in ev["friends"]["builds"]}
+    rows = []
+    for p in profiles:
+        cls, bld = p["class"], p.get("build") or ""
+        avoid = set(p.get("avoid", []))
+        for name, role in profile_skills(p).items():
+            row = caps["skills"].get(name) or caps["generic"].get(name)
+            tier = tiers.get(name, "no row")
+            e = evid.get((cls, name))
+            if e and e["status"] == "broken":
+                tier = "blocked-candidate"
+            proven_rows = idx.get(name)
+            proof = f"{proven_rows[0]['scenario']} ({proven_rows[0]['date']})" if proven_rows else "missing"
+            fr = (cls, bld) in friends
+            rows.append({"class": cls, "build": bld or "(default)", "skill": name, "role": role,
+                         "avoided": name in avoid, "delivery": delivery_text(row), "tier": tier,
+                         "proof": proof, "evidence": e["text"] if e else "", "estatus": e["status"] if e else "",
+                         "who": "friends and ours" if fr else "ours", "friend": fr})
+    return rows
+
+
+def keys_of(rows):
+    keys = []
+    for r in rows:
+        k = (r["class"], r["build"])
+        if k not in keys:
+            keys.append(k)
+    return keys
+
+
+def table(rs):
+    t = ["| class / build | skill | role | delivery | tier | proven | evidence | matters to |", "|---|---|---|---|---|---|---|---|"]
+    for r in rs:
+        ev = (r["estatus"] + ": " + r["evidence"]) if r["estatus"] else ""
+        role = r["role"] + (" (avoid)" if r["avoided"] and r["role"] != "avoid" else "")
+        t.append(f"| {r['class']} / {r['build']} | {r['skill']} | {role} | {r['delivery']} | {r['tier']} | {r['proof']} | {ev} | {r['who']} |")
+    return t
+
+
+def render(rows, ev):
+    out = ["# Skill proof matrix", "",
+           "> status: GENERATED by `python3 -I tools/skillmatrix/gen.py --write` (do not edit; `--check` says whether it is current). "
+           "Inputs: `internal/combat/classdata/profiles.json`, `data/capabilities/capabilities.json`, `data/capabilities/proven.json`, "
+           "`go run ./tools/capgen -tiers`, and the hand-kept `tools/skillmatrix/evidence.json`. Milestone: m-26 Skill proof.", "",
+           "User direction 2026-11-29: make skills actually work per class and build, and block skills that are broken on the friends' builds; our own builds need testing first.", "",
+           "## How to read it", "",
+           "- Skills of a build: every name in the profile's attack bands, buffs, auras, moves, aims, corpse aims, minion groups, traps, summons and `avoid` list (role column). The plan table decides what a hero actually learns; where a proof doc says a skill is never learned, the evidence column says so.",
+           "- Delivery: purpose/target/press/driver of the capability row (V: read from `capabilities.json`). `none` as driver means the engine cannot cast it yet.",
+           "- Tier: computed by `go run ./tools/capgen -tiers` (unsupported = no driver, supported = passive or proven on d2d, experimental = valid delivery without a proven row). `blocked-candidate` is added here for a skill the evidence file marks broken on the lab d2d.",
+           "- Proven: a row in `data/capabilities/proven.json` for the d2d backend (scenario and date), else `missing`. Rows are written only by a promotion card after a zero-write lab run.",
+           "- Evidence: `broken` (block candidate), `dead` (in the profile, never learned), `unprovable` (the shipped example cannot reach it today), `bydesign` (avoided on purpose); each with its source doc.",
+           "- Matters to: `friends and ours` for the builds a friend is expected to play, else `ours`.", ""]
+    out += ["## Cards", "",
+            "Milestone m-26 Skill proof (`python3 -I tools/backlog/milestones.py`). One proof card per class and build with unproven skills, named `skp-<class>-<build>` (friends' builds first, our own builds after them); block cards `skb-*` for skills that are broken or have no driver. The proof cards write scenario rows only; promotion rows in `proven.json` come after GREEN runs.", ""]
+    fr = ev["friends"]
+    out += ["## Friends' builds", "", f"Source: {fr['source']}", "",
+            "So the friends' builds are taken as: " + ", ".join(f"{c}{'/' + b if b else ' (default)'}" for c, b in fr["builds"]) + ". Their skills:", ""]
+    out += table([r for r in rows if r["friend"]])
+    out += ["", "## Summary per class and build", "",
+            "| class | build | skills | proven | missing | unsupported | blocked-candidate | friends |", "|---|---|---|---|---|---|---|---|"]
+    for k in keys_of(rows):
+        mine = [r for r in rows if (r["class"], r["build"]) == k]
+        rs = [r for r in mine if not r["avoided"]]
+        pr = sum(1 for r in rs if r["proof"] != "missing")
+        un = sum(1 for r in rs if r["tier"] == "unsupported")
+        bc = sum(1 for r in mine if r["tier"] == "blocked-candidate")
+        out.append(f"| {k[0]} | {k[1]} | {len(rs)} | {pr} | {len(rs) - pr} | {un} | {bc} | {'yes' if mine[0]['friend'] else ''} |")
+    out += ["", "Skills on an `avoid` list are not counted in `skills` or `missing` (the bot never casts them); a broken one is counted under blocked-candidate. `(default)` is the profile with no build id.", ""]
+    for k in keys_of(rows):
+        out += [f"## {k[0]} / {k[1]}", ""] + table([r for r in rows if (r["class"], r["build"]) == k]) + [""]
+    return "\n".join(out).rstrip() + "\n"
+
+
+def cards(rows):
+    """Per profile: castable skills without a proof row."""
+    res = {}
+    for r in rows:
+        if r["avoided"] or r["proof"] != "missing":
+            continue
+        res.setdefault((r["class"], r["build"], r["friend"]), []).append((r["skill"], r["tier"], r["estatus"]))
+    return res
+
+
+def get_tiers(path=None):
+    if path:
+        return tiers_from_text(Path(path).read_text())
+    res = subprocess.run(["go", "run", "./tools/capgen", "-tiers"], cwd=ROOT, capture_output=True, text=True)
+    if res.returncode:
+        sys.exit("gen.py: capgen -tiers failed: " + res.stderr.strip())
+    return tiers_from_text(res.stdout)
+
+
+def main(argv):
+    path = argv[argv.index("--tiers") + 1] if "--tiers" in argv else None
+    rows = build(get_tiers(path))
+    page = render(rows, load("tools/skillmatrix/evidence.json"))
+    if "--cards" in argv:
+        for (c, b, f), sk in sorted(cards(rows).items(), key=lambda x: (not x[0][2], x[0][0], x[0][1])):
+            print(f"{'FRIEND' if f else 'ours'}\t{c}/{b}\t" + "; ".join(f"{s}[{t}{',' + e if e else ''}]" for s, t, e in sk))
+        return 0
+    if "--write" in argv:
+        PAGE.write_text(page)
+        print("wrote", PAGE.relative_to(ROOT))
+        return 0
+    if "--check" in argv:
+        if not PAGE.exists() or PAGE.read_text() != page:
+            print("skill-proof-matrix.md is stale: run python3 -I tools/skillmatrix/gen.py --write", file=sys.stderr)
+            return 1
+        return 0
+    sys.stdout.write(page)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

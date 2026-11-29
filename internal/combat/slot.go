@@ -1,10 +1,8 @@
 package combat
 
 import (
-	"slices"
 	"sync"
 	"sync/atomic"
-	"time"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/delivery"
@@ -17,39 +15,10 @@ import (
 type LoadoutFunc func(p *d2.Player, pr *Profile, known func(string) bool) (delivery.Rotation, loadout.Origin, error)
 
 type loadoutState struct {
-	experimental atomic.Bool  // the last rotation came from an own or Auto loadout: the breaker may demote (expect.go)
-	origin       atomic.Value // loadout.Origin of the last rotation, for the one change line
+	origin atomic.Value // loadout.Origin of the last rotation, for the one change line
 
-	mu      sync.Mutex
-	demoted map[string]time.Time // skill -> end of its back-off, published for the loadout page (DemotedSkills)
-}
-
-func (s *loadoutState) noteDemoted(skill string, until time.Time) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.demoted == nil {
-		s.demoted = map[string]time.Time{}
-	}
-	s.demoted[skill] = until
-}
-
-// DemotedSkills lists, sorted, the skills the expectation breaker has set aside right now (card loadoutwire: the
-// loadout page shows a plain note for each). Empty unless the breaker acts (mode 2). Safe from another goroutine.
-func (f *Fighter) DemotedSkills() []string {
-	if f.expectMode() != expectDemote {
-		return nil
-	}
-	now := f.now()
-	f.ld.mu.Lock()
-	defer f.ld.mu.Unlock()
-	var out []string
-	for n, t := range f.ld.demoted {
-		if now.Before(t) {
-			out = append(out, n)
-		}
-	}
-	slices.Sort(out)
-	return out
+	mu    sync.Mutex
+	words wordState // the loadout words in play (words.go)
 }
 
 // LoadoutExample is what the loadout page needs from the Fighter for a hero: the profile its build selects (the class
@@ -74,10 +43,10 @@ func (p *Profile) SideLoops() bool {
 var loggedLoadoutErr sync.Map
 
 // rotationFor is the one place the Fighter asks for its rotation (upkeep groups, attack order, aura ladder). With no
-// loadout wired, or on an error, it is the profile's Rotation, unchanged.
+// loadout wired, or on an error, it is the profile's Rotation, unchanged. An own slot with words is in it only while
+// its words hold (words.go).
 func (f *Fighter) rotationFor(p *d2.Player, pr *Profile, known func(string) bool) delivery.Rotation {
 	if f.Loadout == nil || pr == noProfile {
-		f.ld.experimental.Store(false)
 		return pr.Rotation(p.Level, known)
 	}
 	r, origin, err := f.Loadout(p, pr, known)
@@ -85,14 +54,12 @@ func (f *Fighter) rotationFor(p *d2.Player, pr *Profile, known func(string) bool
 		if _, seen := loggedLoadoutErr.LoadOrStore(err.Error(), true); !seen {
 			f.log().Error("combat loadout failed, playing the example", "err", err, "profile", pr.ProfileID())
 		}
-		f.ld.experimental.Store(false)
 		return pr.Rotation(p.Level, known)
 	}
-	f.ld.experimental.Store(origin.Experimental())
 	if prev, _ := f.ld.origin.Swap(origin).(loadout.Origin); prev != origin {
 		f.log().Info("combat loadout", "origin", string(origin), "profile", pr.ProfileID(), "slots", len(r.Slots))
 	}
-	return r
+	return f.narrowWords(p, r)
 }
 
 // NewLoadout builds the Fighter's LoadoutFunc from a file source (the per-hero store; nil file = follow the example),

@@ -3,7 +3,7 @@ id: TASK-1179
 title: >-
   itemgen-gaps: d2d fork item generator vs game.exe 1.14d for random cube
   recipes (gap list, equality test, fix cards)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:09:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-29T01:31:00Z'
 labels:
   - docs
   - research
+milestone: m-7
 dependencies: []
 priority: high
 ordinal: 559000

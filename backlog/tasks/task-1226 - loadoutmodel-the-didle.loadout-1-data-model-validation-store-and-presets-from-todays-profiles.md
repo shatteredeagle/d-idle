@@ -3,16 +3,18 @@ id: TASK-1226
 title: >-
   loadoutmodel: the didle.loadout/1 data model, validation, store and presets
   from today's profiles
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T10:10:00Z'
-updated_date: '2026-11-29T10:17:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - feature
   - T0
-dependencies: []
+milestone: m-6
+dependencies:
+  - TASK-1187
 priority: medium
 ordinal: 578000
 card: "loadoutmodel"

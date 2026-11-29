@@ -47,7 +47,7 @@ type Library struct {
 	Auto    func() (*Preset, error)
 }
 
-// Origin says where a compiled rotation came from; the breaker and the death autopsy read it.
+// Origin says where a compiled rotation came from; the change log line and the death autopsy read it.
 type Origin string
 
 const (
@@ -56,10 +56,6 @@ const (
 	OriginAuto    Origin = "auto"
 	OriginOwn     Origin = "own"
 )
-
-// Experimental reports whether the origin is a list no profile ever gave: the expectation breaker acts there first
-// (design Q6, user 2026-11-28: own or Auto loadouts only).
-func (o Origin) Experimental() bool { return o == OriginOwn || o == OriginAuto }
 
 // Note is one fact about a compiled own list, for the editor and the log: a slot that was left out and why.
 type Note struct {
@@ -100,7 +96,9 @@ func Compile(f *File, heroClass string, caps *Caps, lib *Library, clvl int, know
 		if p.Class != heroClass {
 			return Compiled{}, fmt.Errorf("loadout: preset %q is for class %q, the hero is %q", p.ID, p.Class, heroClass)
 		}
-		return Compiled{Rotation: p.At(clvl, known), Origin: o}, nil
+		r := p.At(clvl, known)
+		r.Slots = slices.DeleteFunc(r.Slots, func(s delivery.Slot) bool { return caps.Blocked(s.Skill) }) // silently, like Avoid
+		return Compiled{Rotation: r, Origin: o}, nil
 	}
 	switch {
 	case f.Follow == FollowExample:
@@ -121,13 +119,18 @@ func Compile(f *File, heroClass string, caps *Caps, lib *Library, clvl int, know
 	}
 	out := Compiled{Origin: OriginOwn}
 	for i, s := range f.Slots {
-		if len(s.When) > 0 { // words only narrow: a word this build does not know makes the slot never apply
-			if !wordsKnown(s.When) {
-				out.Notes = append(out.Notes, Note{i, s.Skill, CodeWordUnknown, "a word this build does not know"})
+		var cs []delivery.Cond
+		if len(s.When) > 0 { // words only narrow: a word that cannot be read makes the slot never apply
+			var why string
+			var ok bool
+			if cs, why, ok = conds(s.When, i); !ok {
+				text := "a word this build does not know"
+				if why == NoteWordInactive {
+					text = "not active yet: this slot waits until its word is"
+				}
+				out.Notes = append(out.Notes, Note{i, s.Skill, why, text})
 				continue
 			}
-			// no predicate is read yet (activePredicates is empty): the slot plays as without its words
-			out.Notes = append(out.Notes, Note{i, s.Skill, NoteWordInactive, "not active yet: this slot plays as without its words"})
 		}
 		row, ok := caps.Row(s.Skill)
 		if !ok || (row.Class != "" && row.Class != heroClass) {
@@ -138,10 +141,12 @@ func Compile(f *File, heroClass string, caps *Caps, lib *Library, clvl int, know
 		switch {
 		case u.Lane == LaneMove:
 			out.Notes = append(out.Notes, Note{i, s.Skill, NoteMoveLane, "the move lane closes gaps by its own rules"})
+		case why == WhyBlocked:
+			out.Notes = append(out.Notes, Note{i, s.Skill, NoteUnsupported, "not supported yet"})
 		case u.Role == "":
 			out.Notes = append(out.Notes, Note{i, s.Skill, NoteUnsupported, "not supported yet: " + why})
 		default:
-			sl := delivery.Slot{Skill: s.Skill, Role: u.Role}
+			sl := delivery.Slot{Skill: s.Skill, Role: u.Role, Conds: cs}
 			if u.Role == delivery.RoleUpkeep {
 				sl.Group = i // every Keep-up slot of an own list is its own group: no alternatives without a word
 			}

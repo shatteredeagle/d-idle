@@ -92,7 +92,11 @@ type Desk struct {
 	Measured func() bool
 	Journal  func() string // the hero's cube.json; "" keeps the journal in memory (tests)
 	Log      func(string)  // one line per order step; the card's evidence line starts "vault cube:"
-	Now      func() time.Time
+	// OnDone is called once an order has been consumed and recorded (state done, also on a replay after a crash), with the
+	// order and the vault records the cube took: the recipe book files what the hero has worked out (card vaultrecipes).
+	// It must be quick and idempotent.
+	OnDone func(o *Order, taken []vault.Rec)
+	Now    func() time.Time
 
 	mu     sync.Mutex
 	mem    *journal
@@ -522,6 +526,15 @@ func (d *Desk) settle(ctx context.Context, st *vault.Store, o Order) *Order {
 	}
 	if !d.record(st, &o) {
 		return &o
+	}
+	if d.OnDone != nil {
+		var taken []vault.Rec
+		for _, i := range o.Consumed {
+			if r, ok := st.Get(o.Inputs[i]); ok {
+				taken = append(taken, r)
+			}
+		}
+		d.OnDone(&o, taken)
 	}
 	return end(Done, nil, strings.Join(o.Where, ","))
 }

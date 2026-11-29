@@ -2,6 +2,8 @@ package points
 
 import (
 	"context"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -33,7 +35,6 @@ func TestRespecPrice(t *testing.T) {
 type allocFake struct {
 	p      d2.Player
 	logs   []string
-	on     bool
 	busy   bool
 	builds map[string][]string
 	late   string // tier of the endgame tables when set (a test makes them experimental)
@@ -78,7 +79,6 @@ func (f *allocFake) desk(t *testing.T, dir string) *Desk {
 		},
 		Playable: func(n string) bool { return n != "Blessed Hammer" && n != "Fire Ball" },
 		Attack:   func(n string) bool { return n != "Warmth" && n != "Might" },
-		AutoOn:   func() bool { return f.on },
 		Respec:   func() RespecParams { return RespecParams{BaseGold: 500, PerLevel: 100, MinGold: 1000} },
 		Builds: func() []BuildInfo {
 			return []BuildInfo{
@@ -119,7 +119,7 @@ func (f *allocFake) desk(t *testing.T, dir string) *Desk {
 }
 
 func newAllocFake(class d2.Class) *allocFake {
-	return &allocFake{p: d2.Player{Class: class, Level: 2}, on: true, builds: map[string][]string{
+	return &allocFake{p: d2.Player{Class: class, Level: 2}, builds: map[string][]string{
 		"pal_a": {"Might", "Sacrifice", "Blessed Hammer"},
 		"pal_x": {"Blessed Hammer"},
 		"sor_a": {"Fire Bolt", "Warmth", "Fire Ball"},
@@ -184,11 +184,15 @@ func TestAutoAllocFollowsBuildTwoClasses(t *testing.T) {
 		if r := d.SetBuild(c.build, false); !r.OK {
 			t.Fatal(r)
 		}
-		f.on = false
-		if got := d.AutoAllocOnce(ctx); got != "" || f.p.SkillPoints != 1 {
-			t.Fatalf("%s: knob off still spent: %q", c.build, got)
+		if r := d.SetAutoSpend(false, d.BuildView().State.Rev); !r.OK {
+			t.Fatal(r)
 		}
-		f.on = true
+		if got := d.AutoAllocOnce(ctx); got != "" || f.p.SkillPoints != 1 {
+			t.Fatalf("%s: paused still spent: %q", c.build, got)
+		}
+		if r := d.SetAutoSpend(true, d.BuildView().State.Rev); !r.OK {
+			t.Fatal(r)
+		}
 		f.busy = true
 		if got := d.AutoAllocOnce(ctx); got != "" || f.p.SkillPoints != 1 {
 			t.Fatalf("%s: spent in a fight: %q", c.build, got)
@@ -256,9 +260,80 @@ func TestLockedGate(t *testing.T) {
 	if !d.Locked() {
 		t.Fatal("not locked")
 	}
-	f.on = false
-	if d.Locked() {
-		t.Error("the allocator owns the points only while the knob is on")
+	d.SetAutoSpend(false, d.BuildView().State.Rev)
+	if !d.Locked() {
+		t.Error("a paused build must keep the leveler closed, so the points bank")
+	}
+}
+
+// The per-hero Auto-spend switch (user decision 2026-11-29): a lock turns it on, a pause banks every point with a
+// visible reason, a resume spends again, and the switch survives a restart. Two classes.
+func TestAutoSpendToggleTwoClasses(t *testing.T) {
+	ctx := context.Background()
+	for _, c := range []struct {
+		class d2.Class
+		build string
+		first string
+	}{{d2.Paladin, "pal_a", "Might"}, {d2.Sorceress, "sor_a", "Fire Bolt"}} {
+		dir := t.TempDir()
+		f := newAllocFake(c.class)
+		d := f.desk(t, dir)
+		f.p.Level, f.p.SkillPoints = 5, 1
+		if r := d.SetAutoSpend(false, 0); r.OK || r.Status != 409 || r.Code != "no_build" {
+			t.Errorf("%s: toggle without a lock: %+v", c.build, r)
+		}
+		d.SetBuild(c.build, false)
+		v := d.BuildView()
+		if !v.State.AutoSpend || v.State.Rev == 0 {
+			t.Fatalf("%s: a lock must turn Auto-spend on: %+v", c.build, v.State)
+		}
+		if r := d.SetAutoSpend(false, v.State.Rev+7); r.OK || r.Status != 409 || r.Code != "conflict" || r.Rev != v.State.Rev {
+			t.Errorf("%s: stale rev: %+v", c.build, r)
+		}
+		r := d.SetAutoSpend(false, v.State.Rev)
+		if !r.OK || r.Already || r.Rev != v.State.Rev+1 {
+			t.Fatalf("%s: pause: %+v", c.build, r)
+		}
+		if again := d.SetAutoSpend(false, r.Rev); !again.OK || !again.Already || again.Rev != r.Rev {
+			t.Errorf("%s: pause again: %+v", c.build, again)
+		}
+		if got := d.AutoAllocOnce(ctx); got != "" || f.p.SkillPoints != 1 {
+			t.Fatalf("%s: paused spent %q", c.build, got)
+		}
+		// a restart keeps the pause and says why nothing is spent
+		d2nd := f.desk(t, dir)
+		if v := d2nd.BuildView(); v.State.AutoSpend || !v.State.Locked || v.Waiting != PausedWaiting {
+			t.Errorf("%s: after restart %+v waiting %q", c.build, v.State, v.Waiting)
+		}
+		if got := d2nd.AutoAllocOnce(ctx); got != "" || f.p.SkillPoints != 1 {
+			t.Fatalf("%s: paused after restart spent %q", c.build, got)
+		}
+		if r := d2nd.SetAutoSpend(true, d2nd.BuildView().State.Rev); !r.OK || r.Already {
+			t.Fatalf("%s: resume: %+v", c.build, r)
+		}
+		if got := d2nd.AutoAllocOnce(ctx); got != "skill "+c.first {
+			t.Errorf("%s: resumed got %q", c.build, got)
+		}
+		if v := d2nd.BuildView(); !v.State.AutoSpend || v.Waiting != "" {
+			t.Errorf("%s: resumed view %+v waiting %q", c.build, v.State, v.Waiting)
+		}
+	}
+}
+
+// An old <hero>.points.json (locked, no autoSpendPaused, no rev) reads as Auto-spend on.
+func TestAutoSpendOldFileIsOn(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "Palli.points.json"), []byte(`{"autopilot":false,"build":"pal_a","locked":true,"lockedAtLevel":2}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	f := newAllocFake(d2.Paladin)
+	f.p.Level, f.p.SkillPoints = 5, 1
+	d := f.desk(t, dir)
+	if v := d.BuildView(); !v.State.AutoSpend || v.State.Rev != 0 {
+		t.Fatalf("%+v", v.State)
+	}
+	if got := d.AutoAllocOnce(context.Background()); got != "skill Might" {
+		t.Errorf("got %q", got)
 	}
 }
 

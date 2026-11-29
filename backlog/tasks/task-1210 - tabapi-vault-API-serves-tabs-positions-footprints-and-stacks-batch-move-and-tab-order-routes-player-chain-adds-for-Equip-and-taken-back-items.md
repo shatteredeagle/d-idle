@@ -3,7 +3,7 @@ id: TASK-1210
 title: >-
   tabapi: vault API serves tabs, positions, footprints and stacks; batch move
   and tab order routes; player-chain adds for Equip and taken-back items
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:34:00Z'
@@ -11,7 +11,11 @@ updated_date: '2026-11-29T06:15:00Z'
 labels:
   - watch
   - feature
-dependencies: []
+  - dark
+milestone: m-5
+dependencies:
+  - TASK-1204
+  - TASK-1205
 priority: medium
 ordinal: 570000
 card: "tabapi"

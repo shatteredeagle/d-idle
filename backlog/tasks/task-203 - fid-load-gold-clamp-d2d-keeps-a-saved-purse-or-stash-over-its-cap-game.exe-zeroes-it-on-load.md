@@ -11,6 +11,7 @@ labels:
   - upstream-pr
   - d2d-items
   - fidelity
+milestone: m-18
 dependencies:
   - TASK-79
 priority: low

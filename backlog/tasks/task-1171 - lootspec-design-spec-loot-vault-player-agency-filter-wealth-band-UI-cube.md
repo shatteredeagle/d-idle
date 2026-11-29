@@ -1,7 +1,7 @@
 ---
 id: TASK-1171
 title: 'lootspec: design spec, loot vault player agency (filter, wealth band, UI cube)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:10:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-29T00:31:00Z'
 labels:
   - docs
   - research
+milestone: m-5
 dependencies: []
 priority: medium
 ordinal: 556000

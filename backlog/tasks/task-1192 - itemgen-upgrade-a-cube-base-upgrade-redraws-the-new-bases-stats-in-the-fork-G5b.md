@@ -3,16 +3,17 @@ id: TASK-1192
 title: >-
   itemgen-upgrade: a cube base upgrade redraws the new base's stats in the fork
   (G5b)
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:27:00Z'
-updated_date: '2026-11-29T02:40:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - d2d
   - feature
   - d2d-items
   - fidelity
+milestone: m-7
 dependencies:
   - TASK-1183
   - TASK-1184

@@ -12,6 +12,7 @@ labels:
   - ladder
   - T0
   - parked
+milestone: m-22
 dependencies:
   - TASK-34
 priority: low

@@ -1,13 +1,14 @@
 ---
 id: TASK-762
 title: 'town9: viewer, GET /api/townplan and the Town plan card'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-21T04:53:00Z'
 labels:
   - watch
   - feature
+milestone: m-15
 dependencies:
   - TASK-715
 priority: medium

@@ -1,13 +1,15 @@
 ---
 id: TASK-1188
 title: 'mgmtgrad: graduate ui.managementFast (default-on, knob deleted)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:24:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - feature
+milestone: m-9
 dependencies: []
 priority: medium
 ordinal: 564000

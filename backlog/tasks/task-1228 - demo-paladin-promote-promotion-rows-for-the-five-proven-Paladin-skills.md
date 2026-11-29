@@ -1,13 +1,15 @@
 ---
 id: TASK-1228
 title: 'demo-paladin-promote: promotion rows for the five proven Paladin skills'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T10:20:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - feature
+milestone: m-6
 dependencies: []
 priority: medium
 ordinal: 578000

@@ -12,7 +12,9 @@ updated_date: '2026-11-29T07:00:00Z'
 labels:
   - watch
   - feature
-dependencies: []
+milestone: m-5
+dependencies:
+  - TASK-1211
 priority: medium
 ordinal: 571000
 card: "revealoverlay"

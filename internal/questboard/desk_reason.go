@@ -140,7 +140,7 @@ func handInReady() *ReasonView {
 	return &ReasonView{Code: CodeHandInReady, Text: "The field work is already done: Start goes straight to the hand-in.", Remedy: RemedyPlayer}
 }
 
-// SMOn reports the knob quests.boardSM.
+// SMOn reports whether the board runs on the run machine (Options.SM; always for the bot since quests.boardSM graduated).
 func (e *Exec) SMOn() bool { e.mu.Lock(); defer e.mu.Unlock(); return !e.boardLegacy() }
 
 // handInWaitReason is the reason of a hand-in tap the bot loop has not served yet: the holder in words, from the

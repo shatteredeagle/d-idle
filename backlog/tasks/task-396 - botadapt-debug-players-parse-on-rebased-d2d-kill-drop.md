@@ -10,6 +10,7 @@ labels:
   - bot
   - bug
   - tester
+milestone: m-1
 dependencies: []
 priority: high
 ordinal: 247000

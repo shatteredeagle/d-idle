@@ -119,7 +119,7 @@ type Runner struct {
 	pointsGate atomic.Pointer[func() bool] // who spends points: nil = the bot (pointsgate.go)
 	readiness  *readiness.Evaluator        // nil: no readiness model wired (TASK-218)
 
-	// diffGo is the owner's go for a difficulty hop and diffWhy the last readiness line (diffready.go, bot.diffReadyV2).
+	// diffGo is the owner's go for a difficulty hop and diffWhy the last readiness line (diffready.go).
 	diffGo  diffready.Consent
 	diffMu  sync.Mutex
 	diffWhy string

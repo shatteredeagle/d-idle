@@ -97,7 +97,7 @@ func (r *Runner) newQuestBoard(b *questboard.Board, st *questboard.Store, hero s
 		lastFail: map[string]time.Time{}, noted: map[string]string{}, unpark: map[string]bool{}}
 	rt.exec = questboard.NewExec(b, st, boardEnv{rt}, boardActions{rt}, questboard.Options{
 		Enabled:          r.questBoardOn(),
-		SM:               !r.boardLegacy(),
+		SM:               true, // the run machine (quests.boardSM graduated 2026-11-29)
 		Release:          botReleaseID(),
 		Log:              func(msg string, kv ...any) { r.e.Log.Info(msg, kv...) },
 		Now:              r.e.Clock.Now,
@@ -166,7 +166,6 @@ func (r *Runner) boardRTFor() *boardRT {
 	}
 	if rt != nil {
 		rt.exec.SetEnabled(r.questBoardOn())
-		rt.exec.SetSM(!r.boardLegacy())
 		rt.exec.SetAutoOptions(r.questAutoOptions())
 		rt.exec.SetResume(r.questResumeOptions())
 		rt.exec.SetRefusal(r.questRefusalParkAfter())
@@ -849,11 +848,11 @@ func (p boardPlan) Plan(w task.World, s task.Session) task.Plan {
 	return pl
 }
 
-// boardResumeTick runs the pause policy (quests.resumeAfterDeaths) for every goal kind, at most every 10 s. It is called
+// boardResumeTick runs the pause policy (data/questboard/resume.json) for every goal kind, at most every 10 s. It is called
 // before the goal branches: a level, farm, boss, idle or runs goal never reaches boardStep while the head run is parked,
 // and the page promises that the park lifts by itself (fable review 2 finding 3).
 func (r *Runner) boardResumeTick(snap *d2.Snapshot) {
-	if r.e.Tune.Quests.ResumeAfterDeaths == 0 || !r.questBoardOn() || snap == nil || snap.Player == nil {
+	if !r.questBoardOn() || snap == nil || snap.Player == nil {
 		return
 	}
 	rt := r.boardRTFor()
@@ -877,7 +876,6 @@ func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 	}
 	rt.worldLoop()
 	rt.exec.SetEnabled(true)
-	rt.exec.SetSM(!r.boardLegacy())
 	rt.exec.SetAutoOptions(r.questAutoOptions())
 	r.parkedBoard.Store(false)
 	if r.boardServeHandIn(ctx, snap, c) {
@@ -980,7 +978,7 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 			r.boardNote("wait "+questboard.ChunkKey(d.Quest, d.Chunk), "quest board: waiting: "+w)
 		}
 	case res.Outcome == task.OutRetry && res.Hold && res.Code != "":
-		// quests.boardSM: a guard refused for a reason that is no failure (potions, ban, too weak, closed road): a hold.
+		// A guard refused for a reason that is no failure (potions, ban, too weak, closed road): a hold.
 		// Nothing is counted and the hero trains meanwhile; the board parks it with hold_timeout when it outlives its budget.
 		out = questboard.StepResult{Outcome: questboard.StepHeld, Code: res.Code, Why: nonEmptyStr(whyOf(res), "the step was refused")}
 		held = true
@@ -990,9 +988,7 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		r.boardNote("explore "+questboard.ChunkKey(d.Quest, d.Chunk), "quest board: "+whyOf(res))
 	case res.Outcome == task.OutRetry || res.Outcome == task.OutBlocked:
 		out = questboard.StepResult{Outcome: questboard.StepFailed, Why: nonEmptyStr(whyOf(res), "the step was refused")}
-		if r.e.Tune.Quests.RefusalPark != 0 {
-			out.Code = res.Code // quests.refusalPark: identical coded refusals park as refused_repeatedly (questboard.Exec.Report)
-		}
+		out.Code = res.Code // identical coded refusals park as refused_repeatedly (questboard.Exec.Report)
 		// A refusal by the area ban or a guard ran nothing: under a lockstep clock no time passes, so the failure gap never
 		// elapses and the chunk spins (Proving Ground cain.chain, 2026-11-19: virtual time frozen 20 minutes wall after the
 		// re-entry step met a banned Stony Field). Going to town spends time; three counted failures then park the chunk.
@@ -1005,7 +1001,7 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		out.Outcome = questboard.StepWaiting
 	}
 	if out.Outcome == questboard.StepRan && res.Via != "" {
-		// quests.boardSM: a coded refusal (a potion shortage) sent the hero to the chores trip that just ran. The board shows
+		// A coded refusal (a potion shortage) sent the hero to the chores trip that just ran. The board shows
 		// the hold for the trip; nothing is counted, and the next slice clears it when the guard lets the step through.
 		out = questboard.StepResult{Outcome: questboard.StepHeld, Code: res.Via, Why: nonEmptyStr(res.ViaWhy, "a town trip fixes it")}
 		r.boardNote("hold "+questboard.ChunkKey(d.Quest, d.Chunk)+" "+res.Via, "quest board: hold "+res.Via+": "+out.Why)
@@ -1410,7 +1406,3 @@ func botReleaseID() string {
 	}
 	return buildinfo.Current()
 }
-
-// boardLegacy is true while quests.boardSM is 0; every bot-side branch between the old board and the run machine reads
-// it here (docs/questboard.md, "boardSM legacy removal").
-func (r *Runner) boardLegacy() bool { return r.e.Tune.Quests.BoardLegacy() }

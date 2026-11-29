@@ -1,13 +1,14 @@
 ---
 id: TASK-757
 title: 'town5: stage 3 purse settled once per visit, recovery reads wealth, contract reworded'
-status: In Progress
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-11-21T04:51:00Z'
 labels:
   - bot
   - feature
+milestone: m-15
 dependencies:
   - TASK-715
 priority: medium
@@ -43,3 +44,5 @@ Why: the bank leaves the purse at the carry line, so a hero with gold in the sta
 - [x] #2 contract line 'Bank before the shop' reworded to 'the purse is settled once per visit to planned spend + chunk gold + carry line' and the sentence shown in the result
 - [ ] #3 scenarios broke-after-bank, malus-errand-gold
 <!-- AC:END -->
+
+remaining: scenarios broke-after-bank, malus-errand-gold. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 8 days (limit 3), not in the merge queue; set In Progress when work restarts.)

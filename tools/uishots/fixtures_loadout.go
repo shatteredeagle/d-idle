@@ -40,7 +40,6 @@ type fxLoadout struct {
 	example []fxLoadoutRow
 	auto    []string
 	tray    map[string]int // skill -> points; the state comes from the capability table
-	demoted []string       // what the breaker set aside while an own or Auto list plays
 	cur     *loadout.File
 	prev    *loadout.File
 	saves   int
@@ -66,7 +65,7 @@ func fxWordsMode() *watch.LoadoutAPI {
 		}
 	}
 	d := &fxLoadout{class: "paladin", level: 14, usable: acct.Usable,
-		cur:  &loadout.File{Schema: loadout.Schema, Class: "paladin", Slots: []loadout.Slot{{Skill: "Zeal"}, {Skill: "Might"}, {Skill: "Holy Fire"}}},
+		cur:  &loadout.File{Schema: loadout.Schema, Class: "paladin", Slots: []loadout.Slot{{Skill: "Zeal"}, {Skill: "Might"}, {Skill: "Holy Fire"}, {Skill: "Attack"}}},
 		tray: map[string]int{"Attack": 1, "Zeal": 6, "Might": 3, "Holy Fire": 4, "Prayer": 1}}
 	a := watch.NewLoadoutAPI()
 	a.Bind(d)
@@ -123,7 +122,7 @@ func fxLoadouts(reset ...bool) map[string]*watch.LoadoutAPI {
 		fxLoadoutModes = map[string]*watch.LoadoutAPI{
 			"paladin": bind(&fxLoadout{class: "paladin", level: 14, example: []fxLoadoutRow{{skill: "Zeal"}, {skill: "Sacrifice", state: "not-learned"},
 				{skill: "Holy Fire", sealed: []string{"groups"}}, {skill: "Might"}, {skill: "Prayer", sealed: []string{"resting", "hurt"}}},
-				auto: []string{"Zeal", "Holy Fire"}, demoted: []string{"Zeal"},
+				auto: []string{"Zeal", "Holy Fire"},
 				tray: map[string]int{"Attack": 1, "Zeal": 6, "Might": 3, "Holy Fire": 4, "Prayer": 1, "Resist Fire": 1, "Vengeance": 1, "Smite": 1}}),
 			"sorceress": bind(&fxLoadout{class: "sorceress", level: 18, example: []fxLoadoutRow{{skill: "Frozen Armor"}, {skill: "Blizzard", state: "not-learned"}, {skill: "Ice Bolt"}},
 				auto: []string{"Ice Bolt", "Frozen Armor"}, tray: map[string]int{"Attack": 1, "Ice Bolt": 8, "Frozen Armor": 3, "Fire Bolt": 1, "Warmth": 1, "Lightning": 1, "Teleport": 1}}),
@@ -199,17 +198,6 @@ func (d *fxLoadout) view() watch.LoadoutView {
 				r.Words = append(r.Words, w.Word)
 			}
 			v.Slots = append(v.Slots, r)
-		}
-	}
-	if v.Origin == "own" || v.Origin == "auto" {
-		v.Breaker = true
-		for _, n := range d.demoted {
-			v.Demoted = append(v.Demoted, watch.LoadoutDemotion{Skill: n, Text: "This skill did not do what was expected and was set aside for now."})
-		}
-		for i := range v.Slots {
-			for _, n := range d.demoted {
-				v.Slots[i].Demoted = v.Slots[i].Demoted || v.Slots[i].Skill == n
-			}
 		}
 	}
 	names := make([]string, 0, len(d.tray))
@@ -415,7 +403,7 @@ const loadoutFlowJS = `(async () => {
         $('#losavebtn').click();
         ok(await until(() => /Your own list$/.test($('#lofollow').textContent)), 'saved: ' + $('#lofollow').textContent);
         ok(/Saved/.test($('#losave').textContent) && $('#lobar').dataset.mode === 'edit', 'saved and still editable');
-        ok(/set aside for now/.test($('#lonotes').textContent) && $$('#lobar .lo-tag[data-sev=warn]').length >= 1, 'the breaker note on the demoted skill');
+        ok(!/set aside|keeps failing/.test($('#lonotes').textContent), 'no demotion note (card breakerdrop)');
       }],
       ['Auto, then undo the save, then back to the example', async () => {
         $('#loauto').click();
@@ -433,7 +421,7 @@ const loadoutFlowJS = `(async () => {
         ok(await until(() => !$('#lowordsc').hidden), 'Words card shown');
         const rows = $$('#lowords .lo-wordrow'), st = (id) => { const r = $('#lowords [data-word=' + id + ']'); return r && r.dataset.state; };
         ok(rows.length === 4 && st('tough') === 'owned' && st('mana') === 'revealed' && st('far') === 'revealed', 'four words: ' + rows.map((r) => r.dataset.word + ':' + r.dataset.state).join());
-        ok(/first word was free/.test($('#lowords [data-word=tough]').textContent) && /not active yet/.test($('#lowords [data-word=tough]').textContent), 'tough: yours, free, not active yet');
+        ok(/first word was free/.test($('#lowords [data-word=tough]').textContent) && !/not active yet/.test($('#lowords [data-word=tough]').textContent), 'tough: yours, free, active');
         const mana = $('#lowords [data-word=mana]'), far = $('#lowords [data-word=far]');
         ok(/2,500 gold/.test(mana.textContent) && !mana.querySelector('button').disabled, 'mana: 2,500 gold, Buy enabled');
         ok(far.querySelector('button').disabled && /stash holds 3,000/.test(far.textContent), 'far: Buy disabled, says why');
@@ -446,7 +434,7 @@ const loadoutFlowJS = `(async () => {
       ['the when field offers owned words, shows bought-later ones locked with their price', async () => {
         const p = $$('#lobar select.lo-wordpick')[0], o = [...p.options];
         const tough = o.find((x) => x.value === 'tough'), mana = o.find((x) => x.value === 'mana');
-        ok(tough && !tough.disabled && /not active yet/.test(tough.textContent), 'tough selectable, not active yet');
+        ok(tough && !tough.disabled && !/not active yet/.test(tough.textContent), 'tough selectable and active');
         ok(mana && mana.disabled && /2,500 gold/.test(mana.textContent) && /mana is above/.test(mana.textContent), 'mana locked with meaning and price: ' + (mana && mana.textContent));
         const far = o.find((x) => x.value === 'far'), aura = [...$$('#lobar select.lo-wordpick')[1].options].map((x) => x.value);
         ok(far && far.disabled, 'far locked on an Attack slot');
@@ -457,7 +445,7 @@ const loadoutFlowJS = `(async () => {
         ok(!!$('#lobar [data-slot="0"] .lo-myword[data-word=tough]'), 'tough chip on slot 1');
         $('#losavebtn').click();
         ok(await until(() => /Saved/.test($('#losave').textContent)), 'saved');
-        ok(/not active yet/.test($('#lobar [data-slot="0"]').textContent), 'the saved slot says not active yet');
+        ok(!/not active yet/.test($('#lobar [data-slot="0"]').textContent), 'the saved slot plays its word (no not-active note)');
       }],
       ['buy mana with stash gold', async () => {
         $('#lowords [data-word=mana] button').click();

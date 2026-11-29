@@ -11,6 +11,7 @@ labels:
   - readonly
   - d2d-combat
   - fidelity
+milestone: m-18
 dependencies: []
 priority: high
 ordinal: 315000

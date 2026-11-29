@@ -3,7 +3,7 @@ id: TASK-766
 title: >-
   countess3b: boss presets on d2d from the navigator's world; Countess found,
   nav mouth gate blocks the walk
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-21T04:59:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-27T20:31:00Z'
 labels:
   - d2d
   - bug
+milestone: m-16
 dependencies: []
 priority: medium
 ordinal: 341000

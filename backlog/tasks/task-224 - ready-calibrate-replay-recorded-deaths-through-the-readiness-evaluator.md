@@ -11,6 +11,7 @@ labels:
   - drill
   - fidelity
   - parked
+milestone: m-25
 dependencies:
   - TASK-214
 priority: medium

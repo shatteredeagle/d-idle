@@ -1,13 +1,15 @@
 ---
 id: TASK-1157
 title: 'legitcore: internal/legit budget and validate rules engine'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-28T18:37:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - feature
+milestone: m-11
 dependencies: []
 priority: medium
 ordinal: 547000

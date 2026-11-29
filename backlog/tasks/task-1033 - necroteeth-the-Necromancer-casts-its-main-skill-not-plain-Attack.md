@@ -1,7 +1,7 @@
 ---
 id: TASK-1033
 title: 'necroteeth: the Necromancer casts its main skill, not plain Attack'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T06:15:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-27T19:07:00Z'
 labels:
   - bot
   - bug
+milestone: m-17
 dependencies: []
 priority: high
 ordinal: 500000

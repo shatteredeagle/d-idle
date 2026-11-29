@@ -1,7 +1,7 @@
 ---
 id: TASK-1052
 title: 'charmvault: charms flow into the Vault, player Carry and Stow'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T18:34:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-27T19:42:00Z'
 labels:
   - watch
   - feature
+milestone: m-20
 dependencies: []
 priority: medium
 ordinal: 510000

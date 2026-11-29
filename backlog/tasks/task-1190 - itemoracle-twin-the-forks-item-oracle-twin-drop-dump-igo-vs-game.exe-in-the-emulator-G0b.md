@@ -3,16 +3,17 @@ id: TASK-1190
 title: >-
   itemoracle-twin: the fork's item oracle twin, drop-dump igo vs game.exe in the
   emulator (G0b)
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:27:00Z'
-updated_date: '2026-11-29T02:40:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - d2d
   - oracle
   - d2d-items
   - fidelity
+milestone: m-7
 dependencies:
   - TASK-1182
 priority: high

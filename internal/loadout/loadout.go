@@ -40,7 +40,7 @@ type File struct {
 // Slot is one entry of an own list. The slot's use is not stored: it is the skill's delivery purpose.
 type Slot struct {
 	Skill string `json:"skill"`
-	// When is a conjunction of words (option B). No word exists in v1, so any word is word_unknown.
+	// When is a conjunction of words (option B, data/loadout/words.json): the slot applies only while all hold.
 	When []Word `json:"when,omitempty"`
 	// Sealed marks a phrase copied from a preset with a word the account has not learned.
 	Sealed bool `json:"sealed,omitempty"`
@@ -97,6 +97,7 @@ const (
 	CodeSkillUnknown     = "skill_unknown"
 	CodeSkillOtherClass  = "skill_other_class"
 	CodeSkillUnsupported = "skill_unsupported"
+	CodeSkillBlocked     = "skill_blocked"
 	CodeWordUnknown      = "word_unknown"
 	CodeTooManySlots     = "too_many_slots"
 	CodeFollowUnknown    = "follow_unknown"
@@ -170,11 +171,16 @@ func Validate(f *File, heroClass string, caps *Caps, lib *Library) error {
 			add(CodeSkillUnknown, i, "%q is not in the capability table", s.Skill)
 		case row.Class != "" && row.Class != heroClass:
 			add(CodeSkillOtherClass, i, "%q is a %s skill, the hero is %s", s.Skill, row.Class, heroClass)
+		case row.Blocked:
+			add(CodeSkillBlocked, i, "%s: not supported yet", s.Skill) // no reason: the evidence is engineering, not a hint
 		default:
 			if u, why := caps.Use(s.Skill); u.Role == "" && u.Lane != LaneMove {
 				add(CodeSkillUnsupported, i, "%q: not supported yet (%s)", s.Skill, why)
 			}
 		}
+	}
+	if f.Follow == FollowOwn {
+		ps = append(ps, fallbackProblem(f, caps)...)
 	}
 	if len(ps) > 0 {
 		return &Error{Problems: ps}

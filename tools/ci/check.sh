@@ -37,6 +37,12 @@ python3 -I tools/backlog/cards_md.py --check || fail=1
 # --- drift report as a warning only (tools/backlog/drift.py exits 0): tasks whose status disagrees with git ---
 python3 -I tools/backlog/drift.py --summary || true
 
+# --- card state of this branch's cards (result filled, boxes ticked or partial; tools/backlog/cardstate.py): WARN, CARDSTATE_STRICT=1 fails ---
+python3 -I tools/backlog/cardstate.py || fail=1
+for t in test_cardstate test_new_task test_check test_drift test_board; do
+  python3 -I tools/backlog/$t.py >/dev/null 2>&1 || bad "tools/backlog/$t.py"
+done
+
 # --- d2d shim register (docs/d2d-deviations.md): every d2d branch outside the adapters needs a row ---
 python3 -I tools/shims/check.py || fail=1
 python3 -I tools/shims/test_check.py >/dev/null 2>&1 || bad "tools/shims/test_check.py"

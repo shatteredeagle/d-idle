@@ -3,7 +3,7 @@ id: TASK-1133
 title: >-
   road5: offline halves of the three open roadmap rows (R13 chain coverage, PG11
   gate marker, DLVc literal ratchet)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T10:12:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-28T11:22:00Z'
 labels:
   - ops
   - feature
+milestone: m-24
 dependencies: []
 priority: medium
 ordinal: 537000

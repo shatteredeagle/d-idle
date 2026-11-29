@@ -3,7 +3,7 @@
 // "Make it mine" copies it into a draft the player orders (drag, Alt+arrow keys, the arrow buttons), Save sends
 // PUT /api/loadout with the revision it was loaded at, Undo steps the draft back or, with no draft, restores the save
 // before (POST /api/loadout/undo). No game-knowledge hint is shown: only "not learned", "not supported yet", "passive"
-// and the breaker's plain note. Text through textContent only; the only style write is the tooltip transform (CSSOM).
+// and the notes of the compiled list. Text through textContent only; the only style write is the tooltip transform (CSSOM).
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
@@ -18,9 +18,8 @@
     conflict: 'The loadout changed elsewhere, so the page reloaded it.',
     unsaved: 'Not saved',
     saved: 'Saved',
-    demoted: 'set aside for now',
     notActive: 'not active yet',
-    inactive: 'Not active yet: your hero plays this slot as without the word for now.',
+    inactive: 'Not active yet: your hero leaves this slot out until the word is.',
     yours: 'yours',
     free: 'yours: your first word was free',
     bought: 'Learned: '
@@ -189,7 +188,6 @@
     li.appendChild(when);
     if (r.state === 'not-learned') li.appendChild(el('span', 'lo-tag', 'not learned'));
     if (r.state === 'unsupported') li.appendChild(el('span', 'lo-tag', 'not supported yet'));
-    if (r.demoted) li.appendChild(el('span', 'lo-tag', T.demoted)).setAttribute('data-sev', 'warn');
     if (problems[i]) li.appendChild(el('span', 'lo-tag', problems[i])).setAttribute('data-sev', 'bad');
     if (editing) {
       var ctl = el('span', 'lo-ctl');
@@ -201,12 +199,14 @@
     return li;
   }
 
-  // the words of an own slot: chips marked "not active yet", and in a draft a picker with the hero's revealed words that
-  // fit the slot (owned: selectable; not bought: a locked entry with its price, bought in the Words card)
+  // the words of an own slot: chips (marked "not active yet" only for a word the hero's play does not read), and in a
+  // draft a picker with the hero's revealed words that fit the slot (owned: selectable; not bought: a locked entry with
+  // its price, bought in the Words card)
   function slotWords(when, r, i, editing) {
     (r.words || []).forEach(function (id, k) {
       var w = wordOf(id), c = el('span', 'lo-myword'); c.setAttribute('data-word', id);
-      c.appendChild(tipped(el('span', '', (w ? w.label : id) + ' · ' + T.notActive), (w ? w.meaning + ' ' : '') + T.inactive));
+      var on = !!(w && w.active);
+      c.appendChild(tipped(el('span', '', (w ? w.label : id) + (on ? '' : ' · ' + T.notActive)), (w ? w.meaning : '') + (on ? '' : ' ' + T.inactive)));
       if (editing) { var x = btn('✕', function () { edit(function () { draft[i].words.splice(k, 1); }); }, 'ghost'); x.setAttribute('aria-label', 'Remove the word ' + id + ' from slot ' + (i + 1)); c.appendChild(x); }
       when.appendChild(c);
     });
@@ -215,7 +215,7 @@
     var p = el('select', 'lo-pick lo-wordpick'); p.setAttribute('aria-label', 'Add a word to slot ' + (i + 1));
     p.appendChild(el('option', '', '+ word')).value = '';
     fit.forEach(function (w) {
-      var o = p.appendChild(el('option', '', w.state === 'owned' ? w.label + ' (' + T.notActive + ')' : w.label + ': ' + w.meaning + ' ' + gold(w.price)));
+      var o = p.appendChild(el('option', '', w.state === 'owned' ? w.label + (w.active ? '' : ' (' + T.notActive + ')') : w.label + ': ' + w.meaning + ' ' + gold(w.price)));
       o.value = w.id; o.disabled = w.state !== 'owned'; o.title = w.meaning;
     });
     p.addEventListener('change', function () { var id = p.value; if (id) edit(function () { draft[i].words.push(id); }); });
@@ -233,7 +233,7 @@
       var how = tipped(el('span', 'lo-how', '[?]'), w.how); how.setAttribute('role', 'button'); how.setAttribute('aria-label', 'Why ' + w.label + ' showed up'); li.appendChild(how);
       if (w.state === 'owned') {
         li.appendChild(el('span', 'lo-tag', w.free ? T.free : T.yours));
-        li.appendChild(el('span', 'lo-tag', T.notActive)).setAttribute('data-sev', 'info');
+        if (!w.active) li.appendChild(el('span', 'lo-tag', T.notActive)).setAttribute('data-sev', 'info');
       } else {
         li.appendChild(el('span', 'lo-price', gold(w.price)));
         var b = btn('Buy', function () { buy(w); }, 'primary'); b.setAttribute('aria-label', 'Buy ' + w.label + ' for ' + gold(w.price)); b.disabled = busy || !w.ok;
@@ -246,10 +246,8 @@
 
   function notes() {
     var u = $('lonotes'); clear(u);
-    (view.demoted || []).forEach(function (d) { u.appendChild(el('li', 'lo-note', d.skill + ': ' + d.text)).setAttribute('data-sev', 'warn'); });
     if (!dirty()) (view.notes || []).forEach(function (n) { if (n.code === 'not_supported_yet') u.appendChild(el('li', 'lo-note', n.skill + ': not supported yet')); });
     if (dirty() && copied) u.appendChild(el('li', 'lo-note', T.copied));
-    if (view.breaker && !dirty()) u.appendChild(el('li', 'lo-note', 'A skill that keeps failing is set aside for a while, and the list goes on to the next slot.'));
   }
 
   function tray() {

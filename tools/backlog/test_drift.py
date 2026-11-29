@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Tests of tools/backlog/drift.py on a temp git repo. Run: python3 -I tools/backlog/test_drift.py"""
+import json
 import os
 import subprocess
 import sys
@@ -41,7 +42,7 @@ class Drift(unittest.TestCase):
         subprocess.run(G + ["commit", "-q", "-m", msg], cwd=self.r, check=True, env=env)
 
     def rep(self):
-        return drift.report(self.r, "main", 14)
+        return drift.report(self.r, "main", 14, queue={})
 
     def test_a_all_ticked_but_open(self):
         self.put(1, "one", "In Progress", [1, 1])
@@ -49,6 +50,17 @@ class Drift(unittest.TestCase):
         self.commit("t")
         out = self.rep()
         self.assertEqual([l for l in out if l.startswith("A ")], ["A TASK-1 one [In Progress]: all 2 acceptance boxes ticked"])
+
+    def test_f_verify_too_long_and_d_accepts_verify(self):
+        for n, upd in ((1, "2026-11-01 10:00"), (2, "2026-11-25 10:00")):
+            (self.r / "backlog" / "tasks" / ("task-%d - x.md" % n)).write_text(
+                task(n, "v%d" % n, "Verify", [1]).replace("---\n\n", "updated_date: '%s'\n---\n\n" % upd, 1))
+        self.commit("t")
+        subprocess.run(G + ["commit", "-q", "--allow-empty", "-m", "Merge agent/v1: x"], cwd=self.r, check=True)
+        now = 1795953600  # 2026-11-29 12:00 UTC
+        out = drift.report(self.r, "main", 14, queue={}, now=now)
+        self.assertEqual(out, ["F TASK-1 v1 [Verify]: in Verify for 28 days (merged, not checked live): run the live check, then -s Done with a verified: line"])
+        self.assertEqual(drift.as_json(out, "main")["counts"]["F"], 1)
 
     def test_b_done_with_unticked(self):
         self.put(1, "one", "Done", [1, 0, 0])
@@ -87,6 +99,55 @@ class Drift(unittest.TestCase):
         subprocess.run(G + ["merge", "-q", "--no-ff", "-m", "Merge other: closes task-3 and agent/two", "other"], cwd=self.r, check=True)
         d = [l.split()[1] for l in self.rep() if l.startswith("D ")]
         self.assertEqual(sorted(d), ["TASK-1", "TASK-3"])
+
+    def test_d_branch_group_and_json(self):
+        self.put(1, "w1", "In Progress", [0], branch="words")
+        self.put(2, "w2", "Proposed", [1, 1], branch="words")
+        self.put(3, "w3", "Done", [1], branch="words")
+        self.commit("base")
+        subprocess.run(G + ["checkout", "-q", "-b", "agent/words"], cwd=self.r, check=True)
+        (self.r / "f").write_text("1")
+        self.commit("work")
+        subprocess.run(["git", "checkout", "-q", "main"], cwd=self.r, check=True)
+        subprocess.run(G + ["merge", "-q", "--no-ff", "-m", "Merge agent/words: data+ui", "agent/words"], cwd=self.r, check=True)
+        lines = self.rep()
+        self.assertEqual(sorted(l.split()[1] for l in lines if l.startswith("D ")), ["TASK-1", "TASK-2"])
+        r = subprocess.run([sys.executable, "-I", drift.__file__, "--repo", str(self.r), "--ref", "main", "--json"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+        j = json.loads(r.stdout)
+        self.assertEqual(j["total"], len(lines))
+        self.assertEqual(j["counts"], {"A": 1, "B": 0, "C": 0, "D": 2, "E": 1, "F": 0})
+        self.assertEqual(j["ids"]["A"], ["TASK-2"])
+        self.assertEqual(sorted(j["ids"]["D"]), ["TASK-1", "TASK-2"])
+
+    def test_e_stale_in_progress(self):
+        self.put(1, "idle", "In Progress", [0])
+        self.put(2, "named", "In Progress", [0])
+        self.put(3, "queued", "In Progress", [0])
+        self.put(4, "branchy", "In Progress", [0])
+        self.put(5, "waiting", "Proposed", [0])
+        self.commit("old", date="2020-01-01T00:00:00")
+        (self.r / "g").write_text("1")
+        self.commit("named: fresh work")
+        subprocess.run(G + ["checkout", "-q", "-b", "agent/branchy"], cwd=self.r, check=True)
+        (self.r / "f").write_text("1")
+        self.commit("wip")
+        subprocess.run(["git", "checkout", "-q", "main"], cwd=self.r, check=True)
+        q = {"agent/queued": {"branch": "agent/queued", "status": "queued"}}
+        e = [l.split()[1] for l in drift.report(self.r, "main", 3, queue=q) if l.startswith("E ")]
+        self.assertEqual(e, ["TASK-1", "TASK-2"])  # a commit on main naming the card is a merged slice, not activity
+        # a merged queue entry is not an open one
+        q = {"agent/queued": {"branch": "agent/queued", "status": "merged"}}
+        e = [l.split()[1] for l in drift.report(self.r, "main", 3, queue=q) if l.startswith("E ")]
+        self.assertEqual(e, ["TASK-1", "TASK-2", "TASK-3"])
+
+    def test_dark_cards_are_exempt_from_every_stale_rule(self):
+        self.put(1, "idle", "In Progress", [0])
+        self.put(2, "dark-bot.x", "Dark", [1])
+        self.commit("old", date="2020-01-01T00:00:00")
+        lines = drift.report(self.r, "main", 3, queue={})
+        self.assertEqual([l.split()[1] for l in lines if l.startswith("E ")], ["TASK-1"])
+        self.assertFalse([l for l in lines if "TASK-2" in l])
 
     def test_clean_and_exit_zero(self):
         self.put(1, "one", "Done", [1])

@@ -7,6 +7,7 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/env"
+	"d2lod-bot/internal/resource"
 )
 
 func guardMon(hit int) *data.Monster {
@@ -24,16 +25,20 @@ func guardTargets(n int, m *data.Monster, elite bool) []Target {
 }
 
 // portalDecision runs the whole path: build the guard from the hostiles, then decide with the pure survival rule at the
-// given life, with a healing potion ready (the fallback when the cast is refused) and no rejuvenation.
+// given life, with a healing potion ready (the fallback when the cast is refused) and no rejuvenation. Mode 1 is the
+// guard combat builds (bot.portalGuard graduated); mode 0 is the zero-value guard, the count rule that stays the
+// fallback (and what resource callers without damage terms get).
 func portalDecision(cls d2.Class, mode, life int, hs []Target) (SafetyAction, SafetyInput) {
 	bt, ct := env.DefaultBotTuning(), env.DefaultCombatTuning()
-	bt.PortalGuard = mode
 	p := &d2.Player{Class: cls, Difficulty: d2.Normal}
 	var belt Belt
 	belt.Cols[0] = BeltColumn{PotionHealing, 3, 2, false}
 	in := SafetyInput{Life: life, Max: 400, Belt: belt, InFight: true, HasPortal: true, HealReady: true, Tune: ct}
 	in.Crowd, in.Adjacent = Crowd(p, hs, float64(ct.CrowdAdjacent))
 	in.CastGuard = castGuard(bt, ct, p, hs)
+	if mode == 0 {
+		in.CastGuard = resource.CastGuard{}
+	}
 	// no healing potion in the belt for the base decision: it opens a portal (decideBase), the guard may refuse it
 	in.Belt = Belt{}
 	a := Decide(in)

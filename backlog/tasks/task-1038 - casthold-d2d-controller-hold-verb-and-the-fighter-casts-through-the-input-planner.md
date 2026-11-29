@@ -11,6 +11,7 @@ updated_date: '2026-11-27T08:19:00Z'
 labels:
   - bot
   - feature
+milestone: m-22
 dependencies: []
 priority: medium
 ordinal: 502000

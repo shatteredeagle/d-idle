@@ -1,16 +1,17 @@
 ---
 id: TASK-1184
 title: 'itemgen-cubemods: cube output mods on the item and its own seed (G4)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:18:00Z'
-updated_date: '2026-11-29T02:40:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - d2d
   - feature
   - d2d-items
   - fidelity
+milestone: m-7
 dependencies: []
 priority: high
 ordinal: 561000

@@ -3,7 +3,7 @@ id: TASK-1063
 title: >-
   classkeys: main-attack keys for every class, profile skills by name, merc aura
   note
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T20:14:00Z'
@@ -11,6 +11,7 @@ updated_date: '2026-11-27T20:57:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-17
 dependencies: []
 priority: medium
 ordinal: 512000

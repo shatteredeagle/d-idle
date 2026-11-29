@@ -1,7 +1,7 @@
 ---
 id: TASK-1166
 title: 'zoneretire: retire bot.zoneModel and its zone-model code path'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T22:51:00Z'
@@ -9,6 +9,7 @@ updated_date: '2026-11-28T23:15:00Z'
 labels:
   - bot
   - chore
+milestone: m-9
 dependencies: []
 priority: medium
 ordinal: 553000

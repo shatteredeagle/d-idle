@@ -1,13 +1,15 @@
 ---
 id: TASK-1161
 title: 'legitplan: CHEATED constrained provenance tag in herokit'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T21:05:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - feature
+milestone: m-11
 dependencies: []
 priority: medium
 ordinal: 550000

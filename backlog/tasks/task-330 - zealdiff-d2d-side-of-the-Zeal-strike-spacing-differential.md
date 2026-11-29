@@ -10,6 +10,7 @@ labels:
   - oracle
   - d2d-combat
   - fidelity
+milestone: m-25
 dependencies: []
 priority: medium
 ordinal: 224000

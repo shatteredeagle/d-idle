@@ -34,6 +34,19 @@ type Slot struct {
 	// Group numbers the alternatives of an upkeep slot (the profile's buff groups); 0 for the other roles.
 	Group int  `json:"group,omitempty"`
 	When  When `json:"when,omitzero"`
+	// Conds are the condition words of an own loadout slot (card wordsexec): the slot applies only while all hold.
+	// Profiles and presets carry none.
+	Conds []Cond `json:"conds,omitempty"`
+}
+
+// Cond is one condition word resolved at compile time: the engine predicate with its number or kinds. Slot is the
+// 1-based slot of the own list it came from, for the decision line.
+type Cond struct {
+	Word  string   `json:"word"`
+	Pred  string   `json:"pred"`
+	N     int      `json:"n,omitempty"`
+	Kinds []string `json:"kinds,omitempty"`
+	Slot  int      `json:"slot"`
 }
 
 // Rotation is what the Fighter reads: the ordered list of slots for one hero at one level. It carries no class and
