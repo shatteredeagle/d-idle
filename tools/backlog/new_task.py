@@ -10,6 +10,11 @@ the new file, then runs check.py. Stdlib only; run from the repo root.
       [--owns more] [--exclusive instance:i2] [--contracts docs/contracts/x.md] \
       [-l T0|tester|d2d-skills|..] [-s Proposed] [--priority medium] [--assignee credit-runner] \
       [--size M] [--milestone m-1] [--dep TASK-5] [--lane next] [--due 2026-12-01] [--epic epic-act1] [--ac "step"]... [-d "why, then Done when"]
+      [--branch agent/x]
+
+`branch:` is written from the current git branch when it is agent/*, or from --branch. A harness worktree branch
+(worktree-agent-...) is not the branch that merges, so nothing is written and a note asks for --branch. Several cards
+may carry the same `branch:` (one branch, many cards, docs/backlog-howto.md): auto-done sets all of them Done.
 
 The closed label scheme (component, kind, d2d area, track, tier, modifier) is in
 docs/backlog-howto.md and enforced by check.py. --component and --kind are required;
@@ -41,8 +46,39 @@ def yaml_value(v):
     return v if plain else dq(v)
 
 
-def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None):
+BRANCH = re.compile(r"agent/[A-Za-z0-9._-]+")
+
+
+def current_branch():
+    r = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def pick_branch(explicit, current):
+    """-> (branch to write or "", note for stderr or "")."""
+    if explicit:
+        return explicit, ""
+    if BRANCH.fullmatch(current or ""):
+        return current, ""
+    if (current or "").startswith("worktree-"):
+        return "", f"note: {current} is a harness worktree branch, not the branch that merges; no branch: written, pass --branch agent/<name>"
+    return "", f"note: current branch {current or '?'} is not agent/*; no branch: written (pass --branch agent/<name> if the card belongs to one)"
+
+
+def siblings(tasks_dir, branch):
+    """Ids of the cards that already carry `branch:` = branch."""
+    out = []
+    for f in sorted(Path(tasks_dir).glob("task-*.md")):
+        fm = scheme.parse(f)
+        if fm and fm.get("branch") == branch:
+            out.append(fm.get("id", f.name).upper())
+    return out
+
+
+def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None, branch=None):
     out = [f"card: {dq(card)}"]
+    if branch:
+        out.append(f"branch: {branch}")
     for k, v in (("lane", lane), ("due", due), ("epic", epic), ("ship", ship), ("evidence", evidence)):
         if v:
             out.append(f"{k}: {yaml_value(v)}")
@@ -80,7 +116,7 @@ def created_path(output):
     return Path(m.group(1).strip())
 
 
-def main(argv, run=subprocess.run):
+def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.parents[1] / "backlog" / "tasks"):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("title")
     ap.add_argument("--card", required=True)
@@ -102,6 +138,7 @@ def main(argv, run=subprocess.run):
     ap.add_argument("--ship", choices=sorted(scheme.SHIP), help="on (default path, needs --evidence) or dark (needs --knob and its ledger row); docs/process/fast-lane.md")
     ap.add_argument("--evidence", help="ship on: the log line, scenario or drill the canary window judges the change by")
     ap.add_argument("--knob", action="append", default=[], help="ship dark: the default-0 knob(s) with a row in data/darklaunch/")
+    ap.add_argument("--branch", help="agent/<name> the card merges with (default: the current git branch when it is agent/*)")
     ap.add_argument("--ac", action="append", default=[])
     ap.add_argument("-d", "--description")
     a = ap.parse_args(argv)
@@ -116,6 +153,14 @@ def main(argv, run=subprocess.run):
         ap.error("--ship on needs --evidence (the log line, scenario or drill the canary judges it by)")
     if a.ship == "dark" and not a.knob:
         ap.error("--ship dark needs --knob")
+    if a.branch and not BRANCH.fullmatch(a.branch):
+        ap.error(f"--branch must look like agent/<name>, not {a.branch!r}")
+    branch, note = pick_branch(a.branch, "" if a.branch else git_branch())
+    if note:
+        sys.stderr.write(note + "\n")
+    shared = siblings(tasks_dir, branch) if branch else []
+    if shared:
+        sys.stderr.write(f"note: {branch} already carries {', '.join(shared)}; this card joins that branch group (all are set Done at merge)\n")
     cmd = ["backlog", "task", "create", a.title, "-s", a.status, "--plain", "-a", a.assignee]
     for x in [a.component, a.kind] + a.label:
         cmd += ["-l", x]
@@ -132,7 +177,7 @@ def main(argv, run=subprocess.run):
         sys.stderr.write(r.stdout + r.stderr)
         return 1
     path = created_path(r.stdout)
-    path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob))))
+    path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob, branch))))
     bad = scheme.yaml_findings(scheme.front_matter(path) or "")
     if bad:
         sys.stderr.write(f"{path}: front matter is not valid YAML: {bad}\n")
