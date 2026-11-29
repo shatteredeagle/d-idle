@@ -27,6 +27,8 @@ owns:
   - "data/darklaunch/bot.admission.json"
   - "docs/knobs.md"
   - "docs/design/admission-p4.md"
+  - "docs/probes/admission-differential-2026-11-28.md"
+  - "backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md"
 exclusive: []
 result: "offline, not verified live: internal/admit decides the entry rows and the quest-walk kit, knob bot.admission deleted (RetiredKnobs), ledger default-on; differential green (5.8M cases, only the intended lean exit line differs, never acted on); the admission shadow log line and agree/differ counters are gone; Barracks, tower, boss floors untouched"
 contracts: []
