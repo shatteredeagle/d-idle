@@ -19,6 +19,7 @@ owns:
   - "docs/probes/image-rollout2-2026-11-28.md"
 exclusive: []
 contracts: []
+result: "verified live: all six sandboxes recreated on d2dbot:devp30t (shim 07553152, d2d 4be8fb23), each clean after a 30-minute watch; autodeploy deploys to the canary passed the 900 s watch twice (74a9e5b2b4c1, d213454eb673); no build-specific part"
 ---
 
 ## Description
@@ -31,9 +32,9 @@ Why: the shim in devp30s cannot parse the two-column boot.pid, so autodeploy fai
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 image d2dbot:devp30t built from main with the devp30s d2d, shim holds the boot.pid fix
-- [ ] #2 followers sorc, necro, pal2, pal19 recreated one at a time, each clean after 30 minutes
-- [ ] #3 canary d2play-20261108 recreated, clean after 30 minutes
-- [ ] #4 Questy d2play-20261125q recreated last, clean after 30 minutes
-- [ ] #5 one autodeploy run deploys to the canary and passes its 15-minute watch
+- [x] #1 image d2dbot:devp30t built from main with the devp30s d2d, shim holds the boot.pid fix
+- [x] #2 followers sorc, necro, pal2, pal19 recreated one at a time, each clean after 30 minutes
+- [x] #3 canary d2play-20261108 recreated, clean after 30 minutes
+- [x] #4 Questy d2play-20261125q recreated last, clean after 30 minutes
+- [x] #5 one autodeploy run deploys to the canary and passes its 15-minute watch
 <!-- AC:END -->
