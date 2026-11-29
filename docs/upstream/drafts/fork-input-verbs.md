@@ -29,7 +29,7 @@ No flag (they are messages a real client can send). `caps` lists `input.select`,
 ## Risk and maintenance
 
 - No rule changes; a protocol change upstream (as `cmd::Buy` on 2026-11-28) needs the verb to follow.
-- `cmd select`'s skill bar fix touches client code (`walk.cpp` path); worth a look on its own.
+- `cmd select` sets the skill bar inside the verb (devctl), so the client's own walk code no longer sends the old button back a frame later. The client's update gains one hook, `menu_choose` (a line index taken instead of the one under the pointer).
 
 ## Completeness
 
@@ -37,4 +37,4 @@ Built; select, use, cast and the second set differential-tested (S); repair and 
 
 ## Offer, not request
 
-The maintainer may want none of this upstream; if any, the `cmd select` skill bar part is the one most likely to matter to players.
+The maintainer may want none of this upstream; if any, `caps` and `menu choose` are the most general.
