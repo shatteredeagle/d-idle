@@ -1716,6 +1716,8 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - mgmtfix: instant lane keeps its capabilities after a town visit (ui.managementFast graduation prep) (TASK-1174, merged 2026-11-28, acceptance 2 of 2): capability flap fixed offline (Paladin, Sorceress); chest lane left as a design decision; not verified live <!--sg:agent/mgmtfix-->
 - admissiondiff: exhaustive offline differential of the admission function against the old judges (TASK-1176, merged 2026-11-28, acceptance 2 of 2): offline only, not live: 5.8M cases over 3 builds, 0 acted-on disagreements, 1 intended shadow-only class (lean town-exit line); no bug; bot.admission can graduate (docs/probes/admission-differential-2026-11-28.md) <!--sg:agent/admissiondiff-->
 - agent/ledenable5: darklaunch: loot.rulesEngine, quests.layoutRead enabled (merged 2026-11-28) <!--sg:agent/ledenable5-->
+- agent/admissiongrad2: Merge branch 'main' into admissiongrad2 (merged 2026-11-28) <!--sg:agent/admissiongrad2-->
+- itemgen-gaps: d2d fork item generator vs game.exe 1.14d for random cube recipes (gap list, equality test, fix cards) (TASK-1179, merged 2026-11-28, acceptance 4 of 4): docs/research/d2d-item-generator-gaps-2026-11-28.md: fork rare roll (all rares, not only cube), crafted, forced affixes, base upgrades, socket recipes and cube creation flags differ from game.exe ... <!--sg:agent/itemgen-gaps-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
