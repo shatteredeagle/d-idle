@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- wordsreveal: the wire test clears the vault another test may have wired <!--sg:agent/wordsreveal-->
 - wordsdata: card result <!--sg:agent/wordsdata-->
 - Merge branch 'main' into tabsscen <!--sg:agent/tabsscen-->
 - fromsave: pre.from_save stages a hero save set from a lab corpus (TASK-1235) <!--sg:agent/fromsave-->
