@@ -205,6 +205,7 @@ deploy/d2d-container/context.sh  credit-runner  ghcrpublish
 deploy/d2d-container/tester-report.sh  credit-runner  fix4
 deploy/d2d-container/tester_image_test.go  credit-runner  ghcrpublish
 deploy/d2d-container/tester_report_test.go  credit-runner  fix4
+docs/adr/  credit-runner  adr29
 docs/arbiter.md  credit-runner  arbitergrad
 docs/arbiter.md  live-agent  arbmig
 docs/arbiter.md  live-agent  ticklog
@@ -213,6 +214,7 @@ docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
 docs/contracts/decision-queue.md  credit-runner  qqueue
+docs/decisions.md  credit-runner  adr29
 docs/decisions.md  credit-runner  decisions
 docs/design/admission-p4.md  credit-runner  admissiongrad
 docs/design/agency-p1b.md  live-agent  agencyp1b
