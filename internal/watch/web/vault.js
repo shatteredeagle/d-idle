@@ -1456,7 +1456,18 @@ export function mountVault(d) {
     if (id === TAB_ALL) S.mode = 'list';
     changed();
   }
+  // The shop, affinity, currency slots and filter (vault-shop.js, card shopui) hang on the bar through this event; the page
+  // itself knows nothing of them. 'd2:vault-reload' is their way to have the vault read again after a purchase or a change.
   function drawTabs() {
+    drawTabBar();
+    if (typeof doc.dispatchEvent === 'function' && typeof CustomEvent !== 'undefined') {
+      const detail = { bar: tabBar, view: tabsView(), tab: S.tab, items: S.items };
+      doc.d2vaultTabs = detail; // the last one, for a listener that starts later
+      doc.dispatchEvent(new CustomEvent('d2:vault-tabs', { detail }));
+    }
+  }
+  if (doc.addEventListener) doc.addEventListener('d2:vault-reload', () => { reload(true); });
+  function drawTabBar() {
     const tv = tabsView(), gt = gridTab();
     tabBar.hidden = !tv; shelfNote.hidden = true;
     viewBtn.hidden = !!gt; main.dataset.tabgrid = gt ? '1' : '';

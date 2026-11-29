@@ -21,7 +21,8 @@ const (
 	// VaultMoveRoute: POST {ver, moves:[{id, at:{tab, x, y}}]}: one batch, all or none, planned against version ver. An
 	// at without x and y is "first fit in that tab" (the drop onto a tab label); a currency tab takes the item's slot.
 	VaultMoveRoute = "/api/vault/move"
-	// VaultTabsRoute: POST {ver, order:[every tab id]} (the claim order) or {ver, rename:{id, name}}.
+	// VaultTabsRoute: POST {ver, order:[every tab id]} (the claim order), {ver, rename:{id, name}} or {ver, affinity:{id, aff}}
+	// (vaultapi_aff.go).
 	VaultTabsRoute = "/api/vault/tabs"
 
 	vaultMaxMoves   = 40 // moves in one batch (the answer body is capped at 4 KiB)
@@ -47,6 +48,7 @@ type VaultTabsView struct {
 	Tabs      []VaultTabView `json:"tabs"`    // in the player's order, which is the claim order
 	Shelf     int            `json:"shelf"`   // live records without a position ("Old vault"); list them with ?tab=shelf
 	Misplaced int            `json:"misplaced,omitempty"`
+	Affinity  *VaultAffGrid  `json:"affinity,omitempty"` // the affinity editor's grid (card shopui)
 }
 
 // VaultTabView is one tab: its grid (or named slots), how full it is and what lies where.
@@ -61,6 +63,7 @@ type VaultTabView struct {
 	Aff     json.RawMessage `json:"aff,omitempty"`
 	AffTier int             `json:"afftier,omitempty"`
 	CapTier int             `json:"captier,omitempty"`
+	Cap     int             `json:"cap,omitempty"`   // a currency tab: units per cap key at its cap tier (card shopui)
 	Used    int             `json:"used"`            // cells covered (a stack once) on a grid, units on a currency tab
 	Cells   int             `json:"cells,omitempty"` // cols by rows
 	Places  []VaultPlace    `json:"places"`
@@ -70,7 +73,8 @@ type VaultTabView struct {
 type VaultPlace struct {
 	At   vault.At `json:"at"`
 	Code string   `json:"code"`
-	IDs  []string `json:"ids"` // oldest first
+	IDs  []string `json:"ids"`           // oldest first
+	Key  string   `json:"key,omitempty"` // a currency slot: what the cap counts it under (its gem type, or its code)
 }
 
 func (d *VaultDesk) tabsView(st *vault.Store) *VaultTabsView {
@@ -92,6 +96,8 @@ func (d *VaultDesk) tabsView(st *vault.Store) *VaultTabsView {
 	}
 	s := st.Status()
 	v.Shelf, v.Misplaced = s.Unplaced, s.Misplaced
+	v.Affinity = d.affGrid()
+	d.currencyView(st, v)
 	return v
 }
 
@@ -144,9 +150,10 @@ type vaultTabRename struct {
 }
 
 type vaultTabsBody struct {
-	Ver    *uint64         `json:"ver"`
-	Order  []string        `json:"order,omitempty"`
-	Rename *vaultTabRename `json:"rename,omitempty"`
+	Ver      *uint64           `json:"ver"`
+	Order    []string          `json:"order,omitempty"`
+	Rename   *vaultTabRename   `json:"rename,omitempty"`
+	Affinity *vaultTabAffinity `json:"affinity,omitempty"`
 }
 
 // VaultTabsReply is the reply of both tab routes.
@@ -337,8 +344,8 @@ func (d *VaultDesk) tabsChange(st *vault.Store, b vaultTabsBody) error {
 	if err := gateTabs(st, b.Ver); err != nil {
 		return err
 	}
-	if (len(b.Order) > 0) == (b.Rename != nil) {
-		return refuse(http.StatusBadRequest, "body", "", "send order or rename")
+	if n := btoi(len(b.Order) > 0) + btoi(b.Rename != nil) + btoi(b.Affinity != nil); n != 1 {
+		return refuse(http.StatusBadRequest, "body", "", "send order, rename or affinity")
 	}
 	tabs := st.Tabs()
 	find := func(id string) (vault.Tab, bool) {
@@ -347,6 +354,13 @@ func (d *VaultDesk) tabsChange(st *vault.Store, b vaultTabsBody) error {
 			return vault.Tab{}, false
 		}
 		return tabs[i], true
+	}
+	if b.Affinity != nil {
+		t, ok := find(b.Affinity.ID)
+		if !ok {
+			return refuse(http.StatusConflict, VaultCodeUnknownTab, "", "there is no tab "+b.Affinity.ID)
+		}
+		return d.setAffinity(st, t, b.Affinity.Aff)
 	}
 	if b.Rename != nil {
 		t, ok := find(b.Rename.ID)
