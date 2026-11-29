@@ -44,7 +44,8 @@ sc = {
         kill("Blessed Hammer"), aura("Concentration"), aura("Thorns"),
         ll(r"^combat buff .*\bskill=Holy Shield\b", "skill Holy Shield (upkeep, state): the buff cast line"),
         ll(r"^combat move .*\bskill=Charge\b", "skill Charge (move): the gap-closer line"),
-        ll(r"^character died ", "survival ceiling: no death spiral (U ceiling, as the level rows)", 0, 6),
+        # no death ceiling: a log_line with min 0 and max N > 0 still wants one line (evalLogLine), so "0 to 6 deaths"
+        # cannot be written; deaths are counted by attrib.py instead (lab run 2026-11-29: 0, 1, 0)
     ],
 }
 

@@ -5,6 +5,7 @@ status: In Progress
 assignee:
   - live-agent
 created_date: '2026-11-29T07:41:00Z'
+updated_date: '2026-11-29T10:13:00Z'
 labels:
   - bot
   - drill
@@ -26,6 +27,7 @@ exclusive:
   - "instance:pg-slots"
   - "d2d-lab-binary"
 contracts: []
+result: "Verified live (worker host lab slots, d2d devp29 3a73eca2): every town-start Proving Ground run writes a cheat ledger at <out>/<run>.cheats.jsonl (setup verbs before the runstart marker); d2cheat --ledger <path> ledger --since-run <run> read writes after start: 0 on town.resupply Paladin 11 (created hero, mechanics only) and on the three fresh EARNED Paladin runs. log_line cap is per pattern now (unit test, two classes)."
 ---
 
 ## Description
@@ -38,7 +40,7 @@ Why: proven completely needs a played or clean-created hero with writes after st
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A fresh clean-created Paladin runs a Proving Ground row with zero setup verbs and the record carries writes after start: N
-- [ ] #2 The count is real: a cheat ledger at an explicit path holds the runstart marker and any writes, and d2cheat --ledger <path> ledger --since-run <run> reads it
-- [ ] #3 log_line keeps lines per pattern, so a frequent pattern cannot starve a later one in a long run
+- [x] #1 A fresh clean-created Paladin runs a Proving Ground row with zero setup verbs and the record carries writes after start: N
+- [x] #2 The count is real: a cheat ledger at an explicit path holds the runstart marker and any writes, and d2cheat --ledger <path> ledger --since-run <run> reads it
+- [x] #3 log_line keeps lines per pattern, so a frequent pattern cannot starve a later one in a long run
 <!-- AC:END -->

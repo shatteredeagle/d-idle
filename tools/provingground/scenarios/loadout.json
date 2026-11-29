@@ -108,13 +108,6 @@
      "pattern": "^combat move .*\\bskill=Charge\\b",
      "min": 1,
      "why": "skill Charge (move): the gap-closer line"
-    },
-    {
-     "kind": "log_line",
-     "pattern": "^character died ",
-     "min": 0,
-     "why": "survival ceiling: no death spiral (U ceiling, as the level rows)",
-     "max": 6
     }
    ]
   }
