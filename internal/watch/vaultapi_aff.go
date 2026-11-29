@@ -110,3 +110,19 @@ func btoi(b bool) int {
 	}
 	return 0
 }
+
+// VaultShopScript is the page module of the shop, the affinity editor, the currency slots and the filter panel
+// (web/vault-shop.js); mounted with the Vault page.
+const VaultShopScript = "/watch/vault-shop.js"
+
+// VaultShopAsset serves VaultShopScript.
+func VaultShopAsset() http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		b, err := webFS.ReadFile("web/vault-shop.js")
+		if err != nil {
+			http.NotFound(w, r)
+			return
+		}
+		serveAsset(w, r, "vault-shop.js", b, func(w http.ResponseWriter) { pactHdr(w, "text/javascript; charset=utf-8") })
+	})
+}

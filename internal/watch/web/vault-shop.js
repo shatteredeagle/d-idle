@@ -5,6 +5,8 @@
 // funnel and no price. Prices and refusals come from GET/POST /api/vault/shop; the page never sends a price to pay, only
 // the one it showed. The filter panel shows no number computed from the vault's contents (design 8).
 
+import { tabTitle } from '/watch/vault-logic.js';
+
 const grp = (n) => String(Math.max(Math.round(n) || 0, 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const fmt = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : ''));
 export const SHOP_ROUTE = '/api/vault/shop';
@@ -36,7 +38,7 @@ export function offerTitle(o, tabName, T) {
   const S = T.shop || {};
   switch (o.buy) {
     case 'tab': return S.offerTab;
-    case 'affinity': return fmt(S.offerAffinity, { tab: tabName(o.tab), tier: (S.tiers || [])[o.tier] || o.tier });
+    case 'affinity': return fmt(S.offerAffinity, { tab: tabName(o.tab), n: o.tier, tier: (S.tiers || [])[o.tier] || o.tier });
     case 'currency': return fmt(S.offerCurrency, { tab: (S.currency || {})[o.currency] || o.currency });
     case 'cap': return fmt(S.offerCap, { tab: tabName(o.tab), tier: o.tier });
   }
@@ -91,10 +93,7 @@ export function mountShop(d) {
   const tabById = (id) => (S.tv ? S.tv.tabs.find((t) => t.id === id) : null);
   const tabName = (id) => {
     const t = tabById(id), i = S.tv ? S.tv.tabs.indexOf(t) : -1;
-    if (!t) return (ST.currency || {})[id] || id;
-    if (t.name) return t.name;
-    if ((TT.kinds || {})[t.kind]) return TT.kinds[t.kind];
-    return fmt(TT.plain, { n: i + 1 });
+    return t ? tabTitle(t, i, TT) : (ST.currency || {})[id] || id;
   };
   const itemName = (id) => { const it = S.items.find((x) => x.id === id); return it ? it.name : ''; };
 
@@ -227,7 +226,7 @@ export function mountShop(d) {
     }
     card.appendChild(status());
   }
-  const offerId = (o) => o.buy + ':' + (o.tab || o.currency || '');
+  const offerId = (o) => o.buy + '-' + (o.tab || o.currency || 'new'); // a key without ':' (it ends up in an id selector)
   function offerLine(o, v) {
     const id = offerId(o), li = el('li', 'vs-offer'); li.dataset.key = 'offer-' + id; li.dataset.ok = o.ok ? '1' : '';
     li.appendChild(el('span', 'vs-otitle', offerTitle(o, tabName, T)));
