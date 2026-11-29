@@ -10,6 +10,7 @@ BRANCH_PREFIX maps an agent/<name> branch to a default milestone for new_task.py
 Standard library only.
 """
 import re
+from pathlib import Path
 
 # (milestone title, card-id regex). Ordered: the first hit wins.
 INITIATIVES = [
@@ -98,3 +99,31 @@ def for_branch(branch):
         if rx.fullmatch(m.group(1).lower()):
             return name
     return None
+
+
+def load_milestones(ms_dir):
+    """{id: title} of the milestone files in backlog/milestones (front matter id and title)."""
+    out = {}
+    d = Path(ms_dir)
+    for f in sorted(d.glob("m-*.md")) if d.is_dir() else []:
+        text = f.read_text()
+        mid = re.search(r"^id:\s*(\S+)", text, re.M)
+        title = re.search(r"^title:\s*(.+)$", text, re.M)
+        if mid and title:
+            out[mid.group(1).strip("\"'")] = title.group(1).strip().strip("\"'")
+    return out
+
+
+def set_milestone(text, mid):
+    """`text` of a card with `milestone: mid` added where the Backlog CLI puts it (before `dependencies:`, else at the
+    end of the front matter). A card that already has a milestone key is returned unchanged."""
+    m = re.match(r"(---\n)(.*?\n)(---\n)", text, re.S)
+    if not m:
+        raise ValueError("no frontmatter")
+    fm = m.group(2)
+    if re.search(r"^milestone:", fm, re.M):
+        return text
+    line = f"milestone: {mid}\n"
+    dm = re.search(r"^dependencies:", fm, re.M)
+    fm = fm[:dm.start()] + line + fm[dm.start():] if dm else fm + line
+    return m.group(1) + fm + text[m.end(2):]

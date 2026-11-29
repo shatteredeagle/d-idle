@@ -11,6 +11,7 @@ updated_date: '2026-11-27T18:49:00Z'
 labels:
   - bot
   - chore
+milestone: m-15
 dependencies:
   - TASK-955
 priority: high

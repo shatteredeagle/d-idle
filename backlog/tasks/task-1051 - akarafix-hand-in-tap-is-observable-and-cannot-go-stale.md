@@ -9,6 +9,7 @@ updated_date: '2026-11-27T19:03:00Z'
 labels:
   - bot
   - bot-fix
+milestone: m-15
 dependencies: []
 priority: medium
 ordinal: 510000

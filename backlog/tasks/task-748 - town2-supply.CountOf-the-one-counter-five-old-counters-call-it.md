@@ -9,6 +9,7 @@ updated_date: '2026-11-21T06:01:00Z'
 labels:
   - bot
   - feature
+milestone: m-15
 dependencies:
   - TASK-715
 priority: medium

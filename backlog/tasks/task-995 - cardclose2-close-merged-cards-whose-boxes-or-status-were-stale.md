@@ -8,6 +8,7 @@ created_date: '2026-11-26T05:37:00Z'
 labels:
   - docs
   - chore
+milestone: m-24
 dependencies: []
 priority: medium
 ordinal: 480000

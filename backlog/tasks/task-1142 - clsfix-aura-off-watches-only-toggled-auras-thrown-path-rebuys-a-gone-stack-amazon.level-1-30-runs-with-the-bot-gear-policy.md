@@ -8,6 +8,7 @@ created_date: '2026-11-28T11:59:00Z'
 labels:
   - bot
   - bug
+milestone: m-17
 dependencies: []
 priority: medium
 ordinal: 540000

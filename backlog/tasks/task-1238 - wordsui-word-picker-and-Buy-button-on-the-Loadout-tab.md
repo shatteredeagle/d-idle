@@ -9,6 +9,7 @@ updated_date: '2026-11-29T14:08:00Z'
 labels:
   - watch
   - feature
+milestone: m-6
 dependencies:
   - TASK-1237
 priority: medium

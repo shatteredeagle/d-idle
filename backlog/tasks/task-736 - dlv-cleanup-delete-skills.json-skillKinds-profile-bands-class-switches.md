@@ -8,6 +8,7 @@ created_date: '2026-11-21T04:45:00Z'
 labels:
   - bot
   - chore
+milestone: m-17
 dependencies: []
 priority: medium
 ordinal: 357000

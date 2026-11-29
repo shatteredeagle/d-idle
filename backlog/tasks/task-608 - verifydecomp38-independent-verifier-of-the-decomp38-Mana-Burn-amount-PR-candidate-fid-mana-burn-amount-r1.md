@@ -11,6 +11,7 @@ updated_date: '2026-11-17T13:08:00Z'
 labels:
   - d2d
   - readonly
+milestone: m-18
 dependencies:
   - TASK-606
 priority: high

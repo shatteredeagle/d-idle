@@ -10,6 +10,7 @@ labels:
   - bot
   - bot-fix
   - fidelity
+milestone: m-25
 dependencies: []
 priority: medium
 ordinal: 223000

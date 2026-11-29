@@ -8,6 +8,7 @@ created_date: '2026-11-29T04:53:00Z'
 labels:
   - bot
   - feature
+milestone: m-5
 dependencies: []
 priority: high
 ordinal: 568000

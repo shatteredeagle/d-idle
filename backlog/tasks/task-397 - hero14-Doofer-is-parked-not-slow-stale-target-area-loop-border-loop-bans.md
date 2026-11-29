@@ -9,6 +9,7 @@ updated_date: '2026-11-14T10:12:00Z'
 labels:
   - bot
   - research
+milestone: m-11
 dependencies: []
 priority: medium
 ordinal: 248000

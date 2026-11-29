@@ -11,6 +11,7 @@ updated_date: '2026-11-28T11:22:00Z'
 labels:
   - ops
   - feature
+milestone: m-24
 dependencies: []
 priority: medium
 ordinal: 537000
