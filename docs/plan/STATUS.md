@@ -69,8 +69,9 @@
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
-| demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
+| demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md`<br>`backlog/tasks/task-1233 - nav-tele-info-first-Teleport-hop-per-level-logs-at-info.md`<br>`internal/nav/teleport.go`<br>`internal/nav/nav.go`<br>`internal/nav/teleport_infolog_test.go` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
+| nav-tele-info | proposed | - | `internal/nav/teleport.go`<br>`internal/nav/nav.go`<br>`internal/nav/teleport_infolog_test.go` | - |
 | paladinlate | in-progress | - | `cmd/d2scenario/run.go`<br>`cmd/d2scenario/herostage_test.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/fromsavefile_test.go`<br>`tools/provingground/scenarios/loadout.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`docs/probes/paladin-late-proof-2026-11-29.md`<br>`docs/probes/paladinlate/`<br>`docs/probes/paladinproof/attrib.py`<br>`docs/probes/test-characters.md`<br>`docs/process/test-heroes.md` | `instance:pg-slots` |
 | fightrowdiag | in-progress | - | `docs/probes/fight-row-rebase-2026-11-29.md` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
@@ -221,6 +222,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 7227d2ae0 11-29 17:18 `Merge agent/sorcproof2: Merge branch 'main' into sorcproof2` (sorcproof2)
+- 717bf3cb3 11-29 17:15 `Merge branch 'main' into sorcproof2` (-)
 - ec4b71685 11-29 17:02 `Merge agent/vaultcubedrawer: Merge branch 'main' into vaultcubedrawer` (vaultcubedrawer)
 - 4873dbed7 11-29 16:59 `Merge branch 'main' into vaultcubedrawer` (-)
 - 79de0757f 11-29 16:44 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
@@ -229,6 +232,4 @@
 - 445866c0c 11-29 16:34 `Merge branch 'main' into vaultfilterbase` (-)
 - ba3101be4 11-29 16:24 `Merge agent/levelplateau: TASK-1322 levelplateau: Paladin catacombs_late row (clvl 15-24) and stale-field regression test` (levelplateau)
 - e8160d3d4 11-29 16:09 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
-- 5a98c37cb 11-29 16:06 `Merge branch 'main' into upstreamprs` (-)
-- c190ea016 11-29 16:05 `Merge agent/paladinlate: Merge branch 'main' into paladinlate` (paladinlate)
 <!-- statusgen:end -->

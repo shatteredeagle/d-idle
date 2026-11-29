@@ -128,6 +128,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
 backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md  live-agent  demo-sorc-scen
+backlog/tasks/task-1233 - nav-tele-info-first-Teleport-hop-per-level-logs-at-info.md  live-agent  demo-sorc-scen
 cmd/d2bot  credit-runner  cuberetire
 cmd/d2bot  credit-runner  fix15
 cmd/d2bot/  credit-runner  ownerdec
@@ -344,6 +345,12 @@ internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
 internal/nav/  credit-runner  summonerstall
+internal/nav/nav.go  live-agent  demo-sorc-scen
+internal/nav/nav.go  live-agent  nav-tele-info
+internal/nav/teleport.go  live-agent  demo-sorc-scen
+internal/nav/teleport.go  live-agent  nav-tele-info
+internal/nav/teleport_infolog_test.go  live-agent  demo-sorc-scen
+internal/nav/teleport_infolog_test.go  live-agent  nav-tele-info
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  skb-paladin-dead
 internal/plandata/act2plan.json  live-agent  epic-class-necromancer
