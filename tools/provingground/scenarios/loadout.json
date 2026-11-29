@@ -343,11 +343,11 @@
     }
    },
    "budget": {
-    "virtual_min": 1500,
-    "wall_min": 300
+    "virtual_min": 2700,
+    "wall_min": 480
    },
    "provenance": "No setup write: the hero is a byte-identical copy of a played save (lab corpus set pal-canary-clvl20, provenance played-clone, EARNED), staged by pre.from_save before the d2d starts; town start, default knobs and the default Paladin profile. EARNED while no_writes holds.",
-   "notes": "Card paladinlate. The clone is clvl 20: Blessed Hammer (plan clvl 21) and Concentration (23) are learned by play during the run. A skill is proven when its assertion and no_writes pass in 2 of 3 seeds (docs/probes/paladin-late-proof-2026-11-29.md). Thorns and Holy Shield (never learned by the plan table) and Charge (driver none) are expected RED. Needs PG_HERO_CORPUS on the lab host; without the set the run is BLOCKED. Budget U.",
+   "notes": "Card paladinlate. The clone is clvl 20: Blessed Hammer (plan clvl 21) and Concentration (23) are learned by play during the run. A skill is proven when its assertion and no_writes pass in 2 of 3 seeds (docs/probes/paladin-late-proof-2026-11-29.md). Thorns and Holy Shield (never learned by the plan table) and Charge (driver none) are expected RED. Needs PG_HERO_CORPUS on the lab host; without the set the run is BLOCKED. Budget: the clone gains about 60 XP per virtual minute in the Act 1 cellars the level plan picks at clvl 20 (V, 40-minute probe 2026-11-29), so clvl 21 needs about 1600 virtual minutes; clvl 23 (about 470k XP) is out of reach of this budget.",
    "assert": [
     {
      "kind": "no_writes"
