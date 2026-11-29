@@ -275,7 +275,11 @@ func (w *loadoutWire) view(p *d2.Player) (watch.LoadoutView, error) {
 	}
 	if c.Origin == loadout.OriginOwn {
 		for _, s := range f.Slots {
-			v.Slots = append(v.Slots, w.row(s.Skill, "", delivery.When{}, has, demoted, true))
+			r := w.row(s.Skill, "", delivery.When{}, has, demoted, true)
+			for _, wd := range s.When {
+				r.Words = append(r.Words, wd.Word)
+			}
+			v.Slots = append(v.Slots, r)
 		}
 	} else {
 		for _, s := range c.Rotation.Slots {

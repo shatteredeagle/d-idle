@@ -62,6 +62,7 @@ type LoadoutRow struct {
 	When    string   `json:"when"`
 	Sealed  []string `json:"sealed,omitempty"`
 	Demoted bool     `json:"demoted,omitempty"`
+	Words   []string `json:"words,omitempty"` // an own slot's words (card wordsreveal; not active yet)
 }
 
 // LoadoutSkill is one skill of the hero in the tray: usable (can be slotted), unsupported or passive.
