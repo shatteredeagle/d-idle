@@ -42,7 +42,6 @@
 | h1baseline | proposed | - | `docs/probes/h1-baseline.md` | - |
 | qdensity | proposed | - | `internal/decide/variants.go`<br>`internal/decide/variants_test.go`<br>`docs/t0-variants.md` | - |
 | cellar3gate | in-progress | - | `internal/nav/exit.go`<br>`internal/nav/cellar3gate_test.go`<br>`internal/questboard/`<br>`docs/probes/cellar3-gate-capture.md` | - |
-| holereach | proposed | - | `internal/bot/zonemodel.go`<br>`internal/bot/zonemodel_test.go` | - |
 | pgfix | proposed | - | `cmd/d2scenario`<br>`internal/scenario`<br>`tools/provingground/scenarios`<br>`docs/process/proving-ground.md` | - |
 | fix4 | in-progress | - | `deploy/d2d-container/tester-report.sh`<br>`deploy/d2d-container/tester_report_test.go`<br>`internal/watch/serve.go`<br>`internal/watch/serve_test.go`<br>`internal/watch/gate.go`<br>`internal/watch/web/shell.js`<br>`internal/watch/difficultydesk.go`<br>`internal/watch/difficultydesk_test.go`<br>`internal/diffready/`<br>`internal/bot/diffready.go`<br>`internal/bot/diffready_test.go`<br>`tools/flip/flip.py`<br>`tools/flip/test_flip.py`<br>`internal/logx/sink.go`<br>`internal/logx/sink_test.go`<br>`docs/ops/docker-volumes.md`<br>`docs/diffready.md` | - |
 | navbarracks | proposed | - | `internal/nav/`<br>`internal/d2dworld/` | - |
@@ -69,45 +68,16 @@
 | clsfix | proposed | - | `internal/bot/`<br>`internal/town/`<br>`internal/data/`<br>`internal/skilltree/`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/` | - |
 | replan | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/observe.go`<br>`internal/bot/replan_level_test.go` | - |
 | ownerdec | proposed | - | `internal/bot/`<br>`internal/town/`<br>`cmd/d2bot/`<br>`internal/questspec/`<br>`data/questspec/`<br>`data/darklaunch/bot.tickLogSec.json`<br>`tools/provingground/scenarios/amazon-assassin.json`<br>`tools/provingground/golden/`<br>`docs/gear-policy.md`<br>`docs/questboard.md` | - |
-| autoallocfix | proposed | - | `tools/provingground/scenarios/autoalloc.json`<br>`docs/probes/autoalloc-lab-2026-11-28.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | d2tools | proposed | - | `docs/research/d2-tooling-landscape-2026-11-28.md` | - |
-| legitcore | in-progress | - | `internal/legit/` | - |
-| legitcli | in-progress | - | `tools/hero-kit/`<br>`data/heroes/`<br>`cmd/d2bot/savesafewire.go`<br>`cmd/d2bot/savelegit_test.go` | - |
 | decisions | proposed | - | `docs/decisions.md`<br>`docs/process/test-heroes.md`<br>`docs/probes/test-characters.md` | - |
-| legitusage | proposed | - | `cmd/d2bot/opscmd.go`<br>`cmd/d2bot/opscmd_test.go` | - |
-| legitplan | proposed | - | `tools/hero-kit/`<br>`docs/process/test-heroes.md` | - |
-| legitbit | proposed | - | `data/legit/`<br>`internal/legit/`<br>`docs/legit.md` | - |
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
-| admissiongrad | proposed | - | `internal/bot/admission.go`<br>`internal/bot/admission_test.go`<br>`internal/bot/admission_old_test.go`<br>`internal/bot/admission_differential_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/earlyroute.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.admission.json`<br>`docs/knobs.md`<br>`docs/design/admission-p4.md`<br>`docs/probes/admission-differential-2026-11-28.md`<br>`backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md` | - |
-| arbitergrad | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/arbiter_control.go`<br>`internal/bot/runner.go`<br>`internal/bot/shadow_test.go`<br>`internal/bot/ticklog_test.go`<br>`internal/bot/upkeepwire_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/arbloop_test.go`<br>`internal/bot/arbiter_control_test.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`docs/knobs.md`<br>`docs/arbiter.md` | - |
-| upgrade-remake-trace | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-trace` |
-| itemgen-cubemods | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-cubemods` |
-| itemgen-rare | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-rare` |
-| mgmtgrad | proposed | - | `internal/env/`<br>`internal/bot/recall.go`<br>`internal/bot/recall_test.go`<br>`internal/invdesk/`<br>`internal/watch/recallapi_test.go`<br>`cmd/d2bot/invverbs.go`<br>`data/darklaunch/ui.managementFast.json`<br>`docs/knobs.md`<br>`docs/process/management-fast-path.md`<br>`tools/provingground/scenarios/`<br>`tools/itemverbs/` | - |
-| inputminion-a | proposed | - | `internal/combat/minionread.go`<br>`internal/combat/minions.go`<br>`internal/combat/fighter.go`<br>`internal/combat/minions_test.go`<br>`internal/combat/necro_data_test.go`<br>`internal/combat/censusdiff_test.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`data/darklaunch/combat.minionRead.json` | - |
-| itemoracle-twin | proposed | - | `docs/research/itemgen-oracle.md` | - |
-| inputminion-b | proposed | - | `internal/d2dcombat/rig.go`<br>`cmd/d2bot/invverbs.go`<br>`internal/env/tuning_input.go`<br>`internal/combat/plannerclass_test.go`<br>`data/darklaunch/input.planner.json`<br>`data/darklaunch/input.hotkeyMap.json` | - |
-| itemgen-upgrade | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-upgrade` |
-| hotkeyfix | proposed | - | `internal/hotkeymap`<br>`internal/combat/classdata`<br>`internal/combat/classdata.go`<br>`cmd/d2bot/hotkeymapwire.go`<br>`cmd/d2bot/hotkeymapwire_test.go`<br>`cmd/d2bot/d2dwire.go`<br>`internal/env/tuning_input.go`<br>`internal/env/tuning.go`<br>`data/darklaunch/input.hotkeyMap.json`<br>`docs/knobs.md` | - |
-| gridfix | proposed | - | `internal/nav/`<br>`internal/env/tuning_nav.go`<br>`internal/env/tuning.go`<br>`docs/knobs.md`<br>`docs/probes/gridfix-2026-11-28.md`<br>`data/darklaunch/nav.fullGrid.json`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`data/stepgrounds/steps.json` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
-| layoutgrad | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go`<br>`internal/d2denv/`<br>`data/darklaunch/quests.layoutRead.json`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/knobs.md` | - |
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | imgroll3 | in-progress | - | `docs/probes/image-rollout3-2026-11-29.md` | - |
-| adr29 | proposed | - | `docs/adr/`<br>`docs/decisions.md` | - |
-| tabs-pg | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| demo-harness | in-progress | - | `internal/scenario/logline.go`<br>`internal/scenario/logline_test.go`<br>`cmd/d2scenario/`<br>`docs/probes/paladin-proof-2026-11-29.md`<br>`docs/probes/paladinproof/`<br>`docs/probes/test-characters.md` | `instance:pg-slots`<br>`d2d-lab-binary` |
-| demo-paladin-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`docs/probes/paladin-proof-2026-11-29.md`<br>`docs/probes/paladinproof/` | `instance:pg-slots`<br>`d2d-lab-binary` |
-| loadoutmodel | proposed | - | `internal/loadout/`<br>`internal/combat/preset.go`<br>`internal/combat/preset_test.go` | - |
-| loadoutexec | proposed | - | `internal/combat/slot.go`<br>`internal/combat/slot_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/aura.go`<br>`internal/combat/expect.go`<br>`internal/loadout/` | - |
-| demo-paladin-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| loadoutwire | proposed | - | `cmd/d2bot/loadoutwire.go`<br>`cmd/d2bot/loadoutwire_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/ladder.go`<br>`internal/watch/loadoutapi.go`<br>`internal/watch/loadoutapi_test.go`<br>`internal/watch/funwire.go`<br>`internal/combat/slot.go`<br>`internal/combat/slot_test.go`<br>`internal/combat/expect.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`docs/loadout.md` | - |
-| loadouteditor | proposed | - | `internal/watch/loadoutui.go`<br>`internal/watch/loadoutui_test.go`<br>`internal/watch/web/loadout.js`<br>`internal/watch/web/loadout.css`<br>`internal/watch/web/nav.json`<br>`internal/watch/testdata/nav_test.cjs`<br>`tools/uishots/fixtures_loadout.go`<br>`tools/uishots/serve.go` | - |
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
-| tabsscen | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`internal/scenario/`<br>`tools/uishots/`<br>`tools/uishots.sh`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tablisten_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -220,7 +190,6 @@
 | agencyp1b | in-progress | - | `docs/design/agency-p1b.md`<br>`internal/agency/drive.go`<br>`internal/agency/drive_test.go`<br>`cmd/d2bot/agencywire.go`<br>`cmd/d2bot/agencydrive_test.go`<br>`cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/live.go`<br>`internal/combat/drive_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/aura.go`<br>`internal/env/tuning_agency.go` | - |
 | inputl3 | in-progress | - | `docs/design/input-i3.md`<br>`internal/input/useitem.go`<br>`internal/input/useitem_test.go`<br>`internal/d2dctl/use_verb.go`<br>`internal/d2dctl/use_verb_test.go`<br>`internal/d2dctl/fake/fake.go`<br>`internal/d2dinput/useitem.go`<br>`internal/combat/portalverb.go`<br>`internal/combat/portalverb_test.go`<br>`internal/combat/fighter.go`<br>`internal/town/portalverb.go`<br>`internal/town/portalverb_test.go`<br>`internal/town/portalverb_unit_test.go`<br>`internal/town/portalverb_export_test.go`<br>`internal/town/trip.go`<br>`data/input/caps/`<br>`data/input/caps_test.go`<br>`docs/design/input-cast-verbs.md`<br>`backlog/tasks/task-726 - dlv-cast-verbs-input-caps-cast-unit-cast-point-cast-hold.md` | - |
 | inputl4 | proposed | - | `docs/design/input-i4.md`<br>`internal/input/repairverbs.go`<br>`internal/d2dctl/repair_verb.go`<br>`internal/d2dctl/use_verb_test.go`<br>`internal/d2dctl/fake/fake.go`<br>`internal/d2dinput/repairverbs.go`<br>`internal/town/repairverb.go`<br>`internal/town/repairverb_test.go`<br>`internal/town/chores.go`<br>`internal/town/portalverb_export_test.go`<br>`internal/town/portalverb_unit_test.go` | - |
-| inputl5 | proposed | - | `docs/design/input-i5-i7.md`<br>`tools/ci/pointercount.py`<br>`tools/ci/test_pointercount.py`<br>`tools/ci/pointercount-baseline.json`<br>`tools/ci/check.sh` | - |
 | fid-lowvalue | deferred | - | `docs/probes/fid/fid-lowvalue.md` | - |
 | ckptlive | proposed | - | `docs/probes/checkpoint-live-drill.md` | - |
 | flipwave2 | proposed | - | `docs/probes/flipwave2.md` | - |
@@ -248,6 +217,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- dc9375bab 11-29 11:58 `Merge agent/backlogsync: backlogsync: set 31 merged cards Done, category B drift report` (backlogsync)
 - fc82fbbbf 11-29 11:16 `Merge agent/forkrebase3: Merge branch 'main' into forkrebase3` (forkrebase3)
 - e5af5f93c 11-29 11:14 `Merge branch 'main' into forkrebase3` (-)
 - c52d3dc6c 11-29 10:55 `Merge agent/forksyncdoc: Merge branch 'main' into forksyncdoc` (forksyncdoc)
@@ -257,5 +227,4 @@
 - 2c5b07ba2 11-29 09:48 `Merge branch 'main' into upstreamsync2` (-)
 - c937d8ab9 11-29 09:43 `Merge agent/wordsexec: wordsexec: gofmt test` (wordsexec)
 - 925b8d420 11-29 08:58 `Merge agent/ledenable6: darklaunch: loot.vaultTabs enabled (pal19 2h window closed clean)` (ledenable6)
-- c56f2d264 11-29 08:50 `Merge agent/wordsui: Merge branch 'main' into wordsui` (wordsui)
 <!-- statusgen:end -->
