@@ -81,6 +81,7 @@
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
 | plannerclose | proposed | - | `cmd/d2bot/`<br>`internal/agency/`<br>`internal/combat/`<br>`internal/env/`<br>`internal/shadowlog/`<br>`data/darklaunch/agency.planner.json`<br>`docs/agency.md`<br>`docs/knobs.md`<br>`tools/provingground/scenarios/` | - |
+| userlook | proposed | - | `docs/probes/userlook-sweep-2026-11-28.md`<br>`data/darklaunch`<br>`docs/adr/0031-synthetic-proof-over-user-look.md`<br>`docs/decisions.md`<br>`docs/adr/README.md`<br>`docs/process/dark-launch.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -221,6 +222,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 08cf5d9e2 11-28 19:10 `Merge agent/userlook: userlook: sweep, ADR 0031, rewrite open dark rows` (userlook)
 - 63d0a508e 11-28 18:58 `Merge agent/plannerclose: plannerclose: regenerate setup golden (agency.plan-matches-profile trigger changed)` (plannerclose)
 - 5b8e3a9e1 11-28 18:33 `Merge agent/cuberetire: cuberetire: retire bot.cubeJobs and the bot's cube chore` (cuberetire)
 - 130010f5f 11-28 17:59 `Merge agent/zoneretire: zoneretire: card result and boxes` (zoneretire)
@@ -230,5 +232,4 @@
 - 3cec527c3 11-28 17:11 `Merge agent/ledenable3: darklaunch: agency.autoAlloc, bot.diffReadyV2, combat.deliveryUpkeep, items.advisor enabled` (ledenable3)
 - 76a4b743d 11-28 16:14 `Merge agent/herorebuild: Merge branch 'main' into herorebuild` (herorebuild)
 - 96c103110 11-28 16:13 `Merge branch 'main' into herorebuild` (-)
-- 792543e63 11-28 16:10 `Merge agent/legit2: legit2: CHEATED constrained tag in herokit, task cards (TASK-1160..1162)` (legit2)
 <!-- statusgen:end -->

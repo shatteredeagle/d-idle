@@ -1707,6 +1707,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - zoneretire: retire bot.zoneModel and its zone-model code path (TASK-1166, merged 2026-11-28, acceptance 3 of 3): Retired bot.zoneModel, bot.mercReviveLoopN/Min, the zone-model pick/recover/reask/boss-floor/merc-leave code, PickOptions.Model, survival.ReviveLoop. Kept bot.zoneDial (quest board), shadow ledger and glance. Offline only, not verified live. <!--sg:agent/zoneretire-->
 - cuberetire: retire bot.cubeJobs and the bot''s cube chore (TASK-1167, merged 2026-11-28, acceptance 3 of 3) <!--sg:agent/cuberetire-->
 - plannerclose: shadow planner always on, planner mode 2 drive superseded and deleted (TASK-1168, merged 2026-11-28, acceptance 3 of 3): Shadow always on, knob agency.planner retired, mode 2 drive deleted; offline tests only, NOT verified live. <!--sg:agent/plannerclose-->
+- userlook: dismiss user-look conditions, synthetic proof is enough (TASK-1169, merged 2026-11-28, acceptance 3 of 3): Sweep of all 43 ledger rows; 6 open dark rows rewritten (no owner go or user look), closed rows listed only; ADR 0031 plus decisions and dark-launch lines. Not verified live (docs only). <!--sg:agent/userlook-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

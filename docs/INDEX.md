@@ -41,6 +41,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0028-one-supply-need-town-planner.md](adr/0028-one-supply-need-town-planner.md): 0028: One supply need (town planner)
 - [0029-vault-gold-payment.md](adr/0029-vault-gold-payment.md): 0029: The vault gold reveal is paid at once from the stash gold (amends ADR 0014 for one purpose)
 - [0030-operator-quest-control.md](adr/0030-operator-quest-control.md): 0030: Operator quest control without the viewer passcode (local socket, quest verbs only)
+- [0031-synthetic-proof-over-user-look.md](adr/0031-synthetic-proof-over-user-look.md): 0031: Synthetic proof replaces "the user has seen it work live"
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -1328,6 +1329,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [town-plan-stage2-2026-11-21.md](probes/town-plan-stage2-2026-11-21.md): Town planner, stages 1 and 2 (2026-11-21) (status: current. Design: docs/design/fable-review-2026-11-21/town-planner.md and appendix B. Nothing here was run...)
 - [town-plan-stage3-2026-11-22.md](probes/town-plan-stage3-2026-11-22.md): Town planner, stage 3 (purse), 2026-11-22 (status: current. Design: docs/design/fable-review-2026-11-21/town-planner-b-model.md (card tp-purse, TASK-757)....)
 - [treefix3-2026-11-19.md](probes/treefix3-2026-11-19.md): treefix3: why the Inifuss tree was not found for 17 hours (2026-11-19)
+- [userlook-sweep-2026-11-28.md](probes/userlook-sweep-2026-11-28.md): User-look sweep, 2026-11-28
 - [vault-equip-2026-11-23.md](probes/vault-equip-2026-11-23.md): Vault equip: why it took many taps and left gear in the backpack (2026-11-23, card vaultequip)
 - [vault-perf-2026-11-23.md](probes/vault-perf-2026-11-23.md): Vault page load time, 2026-11-23 (status: findings + fixes (branch agent/vaultperf). Sandbox read-only: file sizes and logs only; no credentials, no...)
 - [vault-perf-2026-11-27.md](probes/vault-perf-2026-11-27.md): Vault poll cost, 2026-11-27 (status: measured and fixed (branch agent/vaultpoll, TASK-1054). Follows vault-perf-2026-11-23.md ("Left" list). V...)

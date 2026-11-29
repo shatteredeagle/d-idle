@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- userlook: sweep, ADR 0031, rewrite open dark rows <!--sg:agent/userlook-->
 - plannerclose: regenerate setup golden (agency.plan-matches-profile trigger changed) <!--sg:agent/plannerclose-->
 - cuberetire: retire bot.cubeJobs and the bot's cube chore <!--sg:agent/cuberetire-->
 - zoneretire: card result and boxes <!--sg:agent/zoneretire-->
