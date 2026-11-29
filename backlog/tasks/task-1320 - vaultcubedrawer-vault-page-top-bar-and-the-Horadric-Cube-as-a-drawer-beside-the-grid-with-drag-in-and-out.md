@@ -1,10 +1,13 @@
 ---
 id: TASK-1320
-title: 'vaultcubedrawer: vault page top bar and the Horadric Cube as a drawer beside the grid with drag in and out'
-status: Proposed
+title: >-
+  vaultcubedrawer: vault page top bar and the Horadric Cube as a drawer beside
+  the grid with drag in and out
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T20:12:00Z'
+updated_date: '2026-11-29T22:14:00Z'
 labels:
   - watch
   - feature

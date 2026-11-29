@@ -103,7 +103,6 @@
 | skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
-| vaultcubedrawer | proposed | - | `docs/ui/vault-cube/`<br>`internal/watch/web/vault.html`<br>`internal/watch/web/vault.css`<br>`internal/watch/web/vault-cube.js`<br>`internal/watch/web/vault.js`<br>`internal/vaultcube/`<br>`internal/watch/vaultcubeapi.go`<br>`internal/watch/vaultcubeapi_test.go`<br>`internal/watch/vaultcubeui.go`<br>`internal/watch/vaultcubeui_test.go`<br>`internal/watch/testdata/vault_cube.mjs`<br>`internal/watch/testdata/vault_cubelayout.mjs`<br>`internal/watch/web/vault.json`<br>`tools/uishots/`<br>`docs/vault.md`<br>`internal/watch/assetbudget_test.go`<br>`docs/ui-design-system.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
