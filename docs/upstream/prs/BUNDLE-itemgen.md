@@ -1,4 +1,4 @@
-# The item series I1..I5 as one batch PR (recommended shape; PR body, NOT posted)
+# The item series I1..I5 as one batch PR (user direction 2026-11-29: ONE PR, oracle commit first; PR body, NOT posted)
 
 > status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Nothing posted to GitHub. Branch `prep/I5` in the private fork (pushed to the private remote only) holds the whole series; `prep/I1`..`prep/I4` are its prefixes. Tags: V verified (how said), S secondary, U unverified. Not verified live.
 
@@ -11,6 +11,25 @@ I6 (class affix) is dropped: no differential can show it on 1.14d's tables ([I6.
 ## Body (paste as is after the user's go; fill the ctest counts from the run)
 
 ---
+
+## What this adds
+
+Five fixes that make d2d's Horadric Cube and item maker match game.exe 1.14d. A Cube item no longer turns ethereal or gets sockets when the recipe does not ask for it. The socket recipes now give sockets, and the upgrade recipes give the upgraded base. Crafted items get their own roll, and recipes that name an affix give that affix.
+
+**Fidelity:** this makes d2d match game.exe. Differential below: 171,297 / 333,600 lines equal on main, 333,600 / 333,600 with this PR.
+
+## Why it was built
+
+d2d's own `docs/research/re/cube.md` "Gaps" lists most of these. Players notice them: socket recipes do nothing, upgrades eat the gems and return the same item, and crafted items have rare affix counts. We found them while checking Cube results against game.exe for an offline bot, and the fixes have run in our fork since 2026-11-28.
+
+## Other pertinent info
+
+- **Size:** six commits, about 190 lines of code plus about 160 lines of tests. The first commit adds the oracle (`drops.py igo` / `cube` and their `drop-dump` twins, about 300 lines). There is one claim per commit, so you can drop any one.
+- **How to review:** read the oracle commit first, then one claim at a time. Each claim row below has the command that re-checks it.
+- **Risk:** medium. Cube outputs and crafted items change, and each claim moves some seed draws. Drops, uniques, sets and plain rares do not change: the regression cells are equal before and after, and so are your `items` / `remade` / `rare` oracle modes.
+- **Turning it off:** not needed. This is game.exe behaviour, not an option.
+- **Not included:** the AutoMagic class-affix filter. It cannot change anything with 1.14d's tables.
+- **Verified:** emulator differential on 203 cells (333,600 items), `test_cube`, the item unit tests and `pr_guard`. **Not run:** the whole `ctest` and a live transmute in the game.
 
 ## What changes
 
