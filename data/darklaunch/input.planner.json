@@ -3,7 +3,7 @@
  "built_by": "inputlayer I1 (e136a3d10)",
  "dark_since": "2026-11-19",
  "why_off": "Skill select via planner not default.",
- "enable_criteria": "Live skill-select drill on 2 classes",
+ "enable_criteria": "Scripted skill-select drill run by an agent on 2 classes: each select verified by reading the active skill back (no user look)",
  "owner": "coordinator",
  "review_by": "2026-12-09",
  "status": "dark"

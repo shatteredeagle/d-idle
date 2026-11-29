@@ -3,7 +3,7 @@
  "built_by": "q13input (356efa17b)",
  "dark_since": "2026-11-20",
  "why_off": "Depends on input.planner.",
- "enable_criteria": "input.planner enabled; hotkey drill",
+ "enable_criteria": "input.planner enabled; scripted hotkey drill run by an agent: the written map is read back from the game's hotkey file and each key selects its skill (no user look)",
  "owner": "coordinator",
  "review_by": "2026-12-09",
  "status": "dark"

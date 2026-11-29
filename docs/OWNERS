@@ -170,6 +170,7 @@ cmd/d2scenario/validate.go  credit-runner  pgearned
 cmd/didleboot/  credit-runner  adfix
 data/capabilities/  live-agent  dlv-stance-pack
 data/darklaunch  credit-runner  cuberetire
+data/darklaunch  credit-runner  userlook
 data/darklaunch-cap.json  credit-runner  led1
 data/darklaunch.json  credit-runner  dlv-upkeep-state
 data/darklaunch.json  credit-runner  led1
@@ -178,6 +179,7 @@ data/darklaunch.json  live-agent  ticklog
 data/darklaunch/  credit-runner  led1
 data/darklaunch/agency.planner.json  credit-runner  plannerclose
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
+data/darklaunch/town.plan.json  credit-runner  townplanwaive
 data/heroes/  live-agent  legitcli
 data/input/caps/  live-agent  inputl3
 data/input/caps_test.go  live-agent  inputl3
@@ -190,6 +192,9 @@ deploy/d2d-container/context.sh  credit-runner  ghcrpublish
 deploy/d2d-container/tester-report.sh  credit-runner  fix4
 deploy/d2d-container/tester_image_test.go  credit-runner  ghcrpublish
 deploy/d2d-container/tester_report_test.go  credit-runner  fix4
+docs/adr/0028-one-supply-need-town-planner.md  credit-runner  townplanwaive
+docs/adr/0031-synthetic-proof-over-user-look.md  credit-runner  userlook
+docs/adr/README.md  credit-runner  userlook
 docs/agency.md  credit-runner  plannerclose
 docs/arbiter.md  live-agent  arbmig
 docs/arbiter.md  live-agent  ticklog
@@ -199,6 +204,7 @@ docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/decisions.md  credit-runner  decisions
+docs/decisions.md  credit-runner  userlook
 docs/design/agency-p1b.md  live-agent  agencyp1b
 docs/design/arbiter-migration-p6.md  live-agent  arbmig
 docs/design/boardsm-flip.md  live-agent  bsmdef
@@ -249,6 +255,7 @@ docs/probes/classorder1.md  user  classorder1
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
+docs/probes/managementfast-synthetic-2026-11-28.md  credit-runner  mgmtproof
 docs/probes/provingground-act1more-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-act1next-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-cain-2026-11-19.md  credit-runner  pgpage
@@ -262,8 +269,10 @@ docs/probes/test-characters.md  credit-runner  decisions
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-plan-stage3-2026-11-22.md  live-agent  town5
 docs/probes/tpreserve.md  live-agent  tpreserve-live
+docs/probes/userlook-sweep-2026-11-28.md  credit-runner  userlook
 docs/process/autoflip.md  credit-runner  led1
 docs/process/dark-launch.md  credit-runner  led1
+docs/process/dark-launch.md  credit-runner  userlook
 docs/process/pg-ledger-ops.md  credit-runner  pgledgeron
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground-status.md  credit-runner  pgpage

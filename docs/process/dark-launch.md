@@ -27,6 +27,9 @@ A default-0 dark launch (a ledger row that stays `dark`) is only for
 - behaviour with no sandbox signal (nothing the invariant monitor or a scenario can observe).
 Everything else goes through the flip plan above.
 
+## No user-look criteria (user policy 2026-11-28, ADR 0031)
+An `enable_criteria` never requires the user to see or approve something live. Prove it synthetically (scenario, scripted API call, headless-browser click with screenshot, replay, differential); the user reports what feels off afterwards. A look stays only for taste and feel; a product owner decision (`by_design` rows, mode gates) is not a look and stays. Sweep: docs/probes/userlook-sweep-2026-11-28.md.
+
 ## Rule for a card that adds a knob
 1. The card's `result:` says how the knob graduates (its `flip_plan`) and the card must not push the cap below (see Cap). Knob budget: docs/process/threshold-governance.md. AGENTS.md should link this file.
 2. A feature that ships behind a knob with default 0 MUST, in the same PR:
