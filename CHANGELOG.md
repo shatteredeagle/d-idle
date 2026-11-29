@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into loadoutspec <!--sg:agent/loadoutspec-->
 - Merge branch 'main' into lootspec <!--sg:agent/lootspec-->
 - Merge branch 'main' into mgmtproof <!--sg:agent/mgmtproof-->
 - townplanwaive: waive the owner look for town.plan stages 3 to 5 (ADR 0028 amended, ADR 0031) <!--sg:agent/townplanwaive-->
