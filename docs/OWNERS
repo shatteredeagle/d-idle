@@ -649,6 +649,7 @@ tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/  credit-runner  gridfix
 tools/provingground/golden/  credit-runner  navdodge
 tools/provingground/golden/  credit-runner  ownerdec
+tools/provingground/golden/setup-banked.tsv  credit-runner  tabs-pg
 tools/provingground/golden/setup-played.tsv  credit-runner  drilldrivers
 tools/provingground/golden/setup-played.tsv  credit-runner  drillskills
 tools/provingground/pgenv.sh  credit-runner  pgledgeron
@@ -675,9 +676,11 @@ tools/provingground/scenarios/necro-epic.json  live-agent  epic-class-necromance
 tools/provingground/scenarios/necro.json  credit-runner  drilldrivers
 tools/provingground/scenarios/necro.json  credit-runner  drillskills
 tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2night
+tools/provingground/scenarios/tiers.json  credit-runner  tabs-pg
 tools/provingground/scenarios/tiers.json  live-agent  epic-class-necromancer
 tools/provingground/scenarios/townplan.json  credit-runner  townnight
 tools/provingground/scenarios/townplan.json  live-agent  town5
+tools/provingground/scenarios/vaulttabs.json  credit-runner  tabs-pg
 tools/provingground/status_doc.sh  credit-runner  pgpage
 tools/tester-pack.sh  credit-runner  testerpack
 tools/uilint/  credit-runner  uis1

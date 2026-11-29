@@ -31,6 +31,7 @@ type event struct {
 	Item   *Item     `json:"item,omitempty"`
 	Trim   string    `json:"trim,omitempty"` // add: the record this insert displaced (already archived)
 	Reason string    `json:"reason,omitempty"`
+	Hold   string    `json:"hold,omitempty"`  // discard: the order whose hold it ends (Consume); an older binary ignores it
 	N      int       `json:"n,omitempty"`     // sold: gold
 	Where  string    `json:"where,omitempty"` // keepq: the target, stash (default) or inv
 	Stage  string    `json:"stage,omitempty"` // reveal and sale steps: the stage entered
@@ -605,7 +606,10 @@ func (s *Store) apply(ev *event) error {
 		if err != nil {
 			return err
 		}
-		r.Reason = ev.Reason
+		if r.Hold != "" && r.Hold != ev.Hold {
+			return fmt.Errorf("%w: %w: %s by %s", ErrState, ErrHeld, r.ID, r.Hold)
+		}
+		r.Reason, r.Hold = ev.Reason, ""
 		s.leave(r, Discarded, ev.T)
 	default:
 		return fmt.Errorf("vault: unknown event %q", ev.Ev)
@@ -826,7 +830,8 @@ func (s *Store) dry(ev *event) error {
 	}
 	// A reserved record moves only by its own order: sold by it, held again by it, or released.
 	// (seal and props only add decoded text to the record; they change neither its place nor its price.)
-	if r.Hold != "" && ev.Ev != "release" && ev.Ev != "seal" && ev.Ev != "props" && !((ev.Ev == "soldnow" || ev.Ev == "hold") && ev.Reason == r.Hold) {
+	if r.Hold != "" && ev.Ev != "release" && ev.Ev != "seal" && ev.Ev != "props" && !((ev.Ev == "soldnow" || ev.Ev == "hold") && ev.Reason == r.Hold) &&
+		!(ev.Ev == "discard" && ev.Hold == r.Hold) {
 		return fmt.Errorf("%w: %w: %s by %s", ErrState, ErrHeld, r.ID, r.Hold)
 	}
 	switch ev.Ev {
@@ -1303,6 +1308,62 @@ func (s *Store) releaseLocked(order string) (int, error) {
 		return 0, nil
 	}
 	return len(evs), s.commitBatch(evs)
+}
+
+// Consume ends an order that used up some of the records it holds (the vault cube, card cubewire): every id is archived
+// with reason (the archive line is durable before the log line, as Discard) and marked discarded, and every other record
+// the order holds is released, all in ONE logged batch. So a consumed record is never free between its hold and its
+// discard, and no other path can take it in between. An id that has already left the vault is skipped (a replay after
+// a crash); an id that is live but not held by order refuses the whole call with nothing written (bad names it). It
+// returns how many records it discarded.
+func (s *Store) Consume(order string, ids []string, reason string) (n int, bad string, err error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if order == "" {
+		return 0, "", ErrInvalid
+	}
+	var evs []*event
+	var arch []byte
+	take := map[string]bool{}
+	for _, id := range ids {
+		r := s.byID[id]
+		switch {
+		case r == nil:
+			return 0, id, ErrNotFound
+		case take[id] || !r.State.Live():
+			continue
+		case r.Hold != order:
+			return 0, id, fmt.Errorf("%w: %s is not held by %s", ErrState, id, order)
+		}
+		ev := &event{Ev: "discard", ID: id, Reason: reason, Hold: order}
+		if e := s.dry(ev); e != nil {
+			return 0, id, e
+		}
+		b, e := json.Marshal(archived{At: s.opt.Now().UTC(), Reason: "discard: " + reason, Rec: *r})
+		if e != nil {
+			return 0, id, e
+		}
+		take[id] = true
+		arch = append(append(arch, b...), '\n')
+		evs = append(evs, ev)
+	}
+	for _, r := range s.recs {
+		if r.Hold == order && !take[r.ID] {
+			evs = append(evs, &event{Ev: "release", ID: r.ID, Reason: order})
+		}
+	}
+	if len(evs) == 0 {
+		return 0, "", nil
+	}
+	if len(arch) > 0 {
+		if e := s.appendArchive(arch); e != nil {
+			return 0, "", e
+		}
+	}
+	if e := s.commitBatch(evs); e != nil {
+		return 0, "", e
+	}
+	return len(take), "", nil
 }
 
 // Held lists the records an order holds, by order id, in insertion order.

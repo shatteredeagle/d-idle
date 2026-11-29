@@ -109,6 +109,27 @@ func wireVaultKeep(ref *runnerRef, e *env.Env, c *d2dctl.Client, dataDir, curren
 	pay := &d2dctl.Pay{C: c, Ledger: cheat.NewLedger(cheat.DefaultLedgerPath()), Actor: "bot:vault", Instance: os.Getenv("D2BOT_INSTANCE"),
 		Character: hero(), Measured: measuredRun}
 	k.Payer = goldPayer{heroActs: ha, pay: pay}
+	tw := func() upkeeper {
+		if t := ref.tw.Load(); t != nil {
+			return t
+		}
+		return nil
+	}
+	fresh := func() *d2.Snapshot {
+		if s, err := e.Snapshot(); err == nil && s != nil && s.Player != nil {
+			return s
+		}
+		return snap()
+	}
+	if shop, err := newVaultShop(e, home, shopPayer{stash: ha.Stash, pay: shopPay(pay)}, tw, fresh, hero, log); err != nil {
+		log.Warn("vault shop: not built", "err", err)
+	} else {
+		activeShop.Store(shop)
+		vaultShopAPI.Bind(shop)
+	}
+	cube := newVaultCube(home, c, e.Data, hero, log)
+	activeCube.Store(cube)
+	vaultCubeAPI.Bind(cube)
 	// The instant sale: the engine's price (read), the stash credit (ledgered write), the stash read; loot.vaultSellInstant.
 	k.Credit, k.Pricer, k.StashGold = pay, c, ha.Stash
 	k.SellInstant = func() bool { return e.Tune.Loot.VaultSellInstant != 0 }
@@ -160,12 +181,12 @@ func wireVaultKeep(ref *runnerRef, e *env.Env, c *d2dctl.Client, dataDir, curren
 	activeKeeper.Store(k)
 }
 
-// vaultKeepDep is bot.Deps.VaultKeep (nil interface when there is no keeper).
+// vaultKeepDep is bot.Deps.VaultKeep (nil interface when there is no keeper): the Keep queue and the tab shop's open order.
 func vaultKeepDep(ref *runnerRef) bot.VaultKeep {
 	if ref == nil || ref.vk == nil {
 		return nil
 	}
-	return ref.vk
+	return keepShop{k: ref.vk, shop: activeShop.Load, cube: activeCube.Load}
 }
 
 // keepFace adapts the keeper of a vaultHome to watch.VaultKeeper; late bound, so the page works before and without one.

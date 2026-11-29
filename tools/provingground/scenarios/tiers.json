@@ -1086,6 +1086,31 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "loot.copy-and-sell": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "loot.filter-reveal": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "loot.filter-reveal-andariel": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "vault.tabs-move": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "vault.tabs-place": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
   "vault.reveal-all": {
    "tier": "T3",
    "source": "map",

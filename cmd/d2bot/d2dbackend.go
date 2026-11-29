@@ -332,7 +332,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	}
 	ref.aw = wireAgency(db, e, func() string { return charName }, be.Clock.Now, log)
 	deps := bot.Deps{SavedExp: savedExp, Mover: moverAdapter{nv}, Cycler: be.Cycler, CorpseTake: d2dCorpse{be.Client}, Catalog: cat, Health: d2dHealth(be.Proc, be.Beat, func() bool { return be.Clock.Lockstep() || ref.frozen() }, be.Clock.LastStep, log),
-		OnSnapshot: chainSnap(disp.OnSnapshot, ref.aw.OnSnapshot), Bus: bus, Restart: func(ctx context.Context) error { return be.Cycler.NewGame(ctx, "") }}
+		OnSnapshot: chainSnap(disp.OnSnapshot, ref.aw.OnSnapshot, cubeSnap(db, activeCube.Load)), Bus: bus, Restart: func(ctx context.Context) error { return be.Cycler.NewGame(ctx, "") }}
 	if o.managed {
 		deps.DiskLow = saveDiskGuard(filepath.Join(ip.Dir(), "d2d"), ip.State(), log)
 	}

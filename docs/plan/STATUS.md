@@ -97,6 +97,7 @@
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | imgroll3 | in-progress | - | `docs/probes/image-rollout3-2026-11-29.md` | - |
 | adr29 | proposed | - | `docs/adr/`<br>`docs/decisions.md` | - |
+| tabs-pg | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -234,16 +235,17 @@
 - contract [soak-gates](../contracts/soak-gates.md): 25 requirements
 - contract [town-basics](../contracts/town-basics.md): 23 requirements
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
+- contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- b34ae50f9 11-29 04:48 `Merge agent/cubeui: Merge branch 'main' into cubeui` (cubeui)
+- 8a92f4bdf 11-29 04:47 `Merge branch 'main' into cubeui` (-)
+- e2ca2bbce 11-29 04:41 `Merge agent/cubewire: cubewire: card result and criteria` (cubewire)
+- 150056907 11-29 04:04 `Merge agent/cubeback: cubeback: HasCube test, card result` (cubeback)
+- 46b6a79d5 11-29 03:28 `Merge agent/tabsdocs: tabs-docs: fix card keys` (tabsdocs)
+- 64d4aea21 11-29 02:39 `Merge agent/shopui: Merge branch 'main' into shopui` (shopui)
+- 65405bce2 11-29 02:38 `Merge branch 'main' into shopui` (-)
+- f3f3276f6 11-29 02:31 `Merge agent/shopwire: shopwire: docs/vault.md section, card result` (shopwire)
 - 5067124af 11-29 02:02 `Merge agent/tabshop: Merge branch 'main' into tabshop` (tabshop)
 - b27db6614 11-29 02:01 `Merge branch 'main' into tabshop` (-)
-- 2a7567216 11-29 01:45 `Merge agent/revealoverlay: Merge branch 'main' into revealoverlay` (revealoverlay)
-- 8a7fe908f 11-29 01:44 `Merge branch 'main' into revealoverlay` (-)
-- 9e81aa48a 11-29 01:43 `Merge agent/imgroll3-cont: Merge branch 'main' into imgroll3-cont` (imgroll3-cont)
-- 8a60e9386 11-29 01:42 `Merge branch 'main' into imgroll3-cont` (-)
-- 62804bc54 11-29 01:36 `Merge branch 'main' into revealoverlay` (-)
-- 2fce9cc23 11-29 01:27 `Merge agent/adr29: Merge branch 'main' into adr29` (adr29)
-- a9698a42a 11-29 01:26 `Merge branch 'main' into adr29` (-)
-- 1c648cc6a 11-29 01:21 `Merge agent/tabui: tabui: asset budget for the tabs page, card result and ticks` (tabui)
 <!-- statusgen:end -->
