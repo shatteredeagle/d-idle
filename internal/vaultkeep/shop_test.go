@@ -105,7 +105,9 @@ func (r *shopRig) reopen() {
 	r.shop = sh
 }
 
-func (r *shopRig) buy(req ShopRequest) (*ShopOrder, error) { return r.shop.Buy(context.Background(), req) }
+func (r *shopRig) buy(req ShopRequest) (*ShopOrder, error) {
+	return r.shop.Buy(context.Background(), req)
+}
 
 func (r *shopRig) tab(id string) (vault.Tab, bool) { return tabByID(r.st.Tabs(), id) }
 
