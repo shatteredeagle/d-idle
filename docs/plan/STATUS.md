@@ -108,6 +108,7 @@
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
 | tabsscen | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`internal/scenario/`<br>`tools/uishots/`<br>`tools/uishots.sh`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tablisten_test.go` | - |
+| upstreamindex | proposed | - | `docs/upstream/` | `upstream-pr:index` |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -248,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- b20a29207 11-29 10:44 `Merge agent/upstreamindex: upstreamindex: card result and criteria` (upstreamindex)
 - e7a8d71b7 11-29 09:50 `Merge agent/upstreamsync2: Merge branch 'main' into upstreamsync2` (upstreamsync2)
 - 2c5b07ba2 11-29 09:48 `Merge branch 'main' into upstreamsync2` (-)
 - c937d8ab9 11-29 09:43 `Merge agent/wordsexec: wordsexec: gofmt test` (wordsexec)
@@ -257,5 +259,4 @@
 - 77af54b0b 11-29 08:43 `Merge agent/wordsreveal: wordsreveal: the wire test clears the vault another test may have wired` (wordsreveal)
 - 67bdc7b0b 11-29 08:39 `Merge agent/wordsdata: wordsdata: card result` (wordsdata)
 - badfeff4d 11-29 08:00 `Merge agent/tabsscen: Merge branch 'main' into tabsscen` (tabsscen)
-- bdd92722b 11-29 07:58 `Merge branch 'main' into tabsscen` (-)
 <!-- statusgen:end -->
