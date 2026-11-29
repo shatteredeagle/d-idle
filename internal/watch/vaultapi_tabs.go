@@ -32,8 +32,7 @@ const (
 const (
 	VaultCodeTabsOff    = "tabs_off"    // loot.vaultTabs is 0
 	VaultCodeStale      = "stale"       // the vault changed since ver: redraw and plan again
-	VaultCodeOverlap    = "overlap"     // the target touches another item
-	VaultCodeStack      = "stack"       // a stack of another item, of an item that does not stack, or already full
+	VaultCodeOverlap    = "overlap"     // the target touches another item, or a stack it cannot join (another item, one that does not stack, full)
 	VaultCodeOutside    = "outside"     // outside the tab's grid, or a size that is not the item's
 	VaultCodeUnknownTab = "unknown_tab" // no such tab
 	VaultCodeTabFull    = "tab_full"    // first fit: the tab has no room for the item (or does not take it)
@@ -187,7 +186,7 @@ func tabStoreErr(err error) *tabRefusal {
 	case errors.Is(err, vault.ErrState):
 		return refuse(http.StatusConflict, "state", "", err.Error())
 	case errors.Is(err, vault.ErrPlace):
-		code := map[string]string{vault.PosOverlap: VaultCodeOverlap, vault.PosStack: VaultCodeStack, vault.PosOutside: VaultCodeOutside,
+		code := map[string]string{vault.PosOverlap: VaultCodeOverlap, vault.PosStack: VaultCodeOverlap, vault.PosOutside: VaultCodeOutside,
 			vault.PosSlot: VaultCodeSlot, vault.PosUnknownTab: VaultCodeUnknownTab}[vault.PlaceKind(err)]
 		if code == "" {
 			code = VaultCodeOverlap

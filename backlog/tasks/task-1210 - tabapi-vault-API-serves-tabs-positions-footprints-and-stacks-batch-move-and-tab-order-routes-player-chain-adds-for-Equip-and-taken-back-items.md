@@ -20,6 +20,7 @@ owns:
   - "internal/watch/vaultapi_tabs.go"
   - "internal/watch/vaultapi_tabs_test.go"
   - "internal/watch/vaultapi_test.go"
+  - "internal/watch/testdata/vault_tabs_off.golden.json"
   - "internal/vaulttabs/"
   - "internal/vaultkeep/"
 exclusive: []
