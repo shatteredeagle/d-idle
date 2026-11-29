@@ -3,7 +3,8 @@
 
   python3 -I tools/backlog/board.py [--repo DIR] [--ref origin/main] [--json] [--new N] [--days 7]
 
-In Progress first (card, title, branch, last activity, queue status), then Proposed / To Do counts with the newest few, then the cards
+A milestone summary leads (tools/backlog/milestones.py board_header), then In Progress grouped by milestone (card, title, branch,
+last activity, queue status), then Proposed / To Do counts with the newest few, then the cards
 Done in the last --days days. Queue status comes from ~/.cache/d2-mergeq/queue.jsonl (read-only; D2_MERGEQ_QUEUE overrides).
 Standard library only. docs/backlog-howto.md, "The board".
 """
@@ -16,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import drift  # noqa: E402
+import milestones  # noqa: E402
 
 
 def epoch(s):
@@ -49,26 +51,37 @@ def build(repo, ref, new=10, days=7, now=None, queue=None, done_list=10):
         r.update(extra)
         return r
 
+    mnames = milestones.load_milestones(Path(repo) / "backlog" / "milestones")
+    mof = {c["id"]: mnames.get(c["milestone"], "") for c in milestones.cards(repo)}
     prog = []
     for t in tasks:
         if t["status"] == "In Progress":
             br = drift.branch_of(t)
             q = queue.get(br) or {}
-            prog.append(row(t, branch=br, last=day(drift.last_activity(repo, ref, t)), queue=q.get("status", "-")))
+            prog.append(row(t, branch=br, last=day(drift.last_activity(repo, ref, t)), queue=q.get("status", "-"),
+                            milestone=mof.get(str(t["id"]).upper(), "")))
     prog.sort(key=lambda r: r["last"], reverse=True)
+    prog.sort(key=lambda r: (r["milestone"] == "", r["milestone"]))  # stable: newest first inside each milestone
     open_ = [t for t in tasks if t["status"] in ("Proposed", "To Do")]
     counts = {s: sum(1 for t in open_ if t["status"] == s) for s in ("To Do", "Proposed")}
     newest = [row(t, created=day(epoch(t["created"]))) for t in sorted(open_, key=lambda t: epoch(t["created"]), reverse=True)[:new]]
     done = [row(t, updated=day(epoch(t["updated"]))) for t in tasks
             if t["status"] == "Done" and epoch(t["updated"]) >= now - days * 86400]
     done.sort(key=lambda r: r["updated"], reverse=True)
-    return {"in_progress": prog, "open_counts": counts, "open_newest": newest,
+    return {"milestones": milestones.board_header(repo) if mnames else [], "in_progress": prog, "open_counts": counts, "open_newest": newest,
             "deferred": sum(1 for t in tasks if t["status"] == "Deferred"), "done_days": days, "done_count": len(done), "done_recent": done[:done_list]}
 
 
 def text(b):
-    out = ["IN PROGRESS (%d)  active branch or queue entry; idle ones belong in Deferred (reap_stale.py)" % len(b["in_progress"])]
+    out = []
+    if b.get("milestones"):
+        out += ["MILESTONES (python3 -I tools/backlog/milestones.py for the full page)"] + ["  " + x for x in b["milestones"]] + [""]
+    out.append("IN PROGRESS (%d)  active branch or queue entry; idle ones belong in Deferred (reap_stale.py)" % len(b["in_progress"]))
+    grouped, cur = any(r.get("milestone") for r in b["in_progress"]), None
     for r in b["in_progress"]:
+        if grouped and r.get("milestone") != cur:
+            cur = r.get("milestone")
+            out.append(" [%s]" % (cur or "no milestone"))
         out.append("  %-28s %-5s %s" % (r["card"], r["boxes"], r["title"]))
         out.append("  %-28s branch %s, last %s, queue %s" % ("", r["branch"] or "-", r["last"], r["queue"]))
     c = b["open_counts"]

@@ -42,24 +42,24 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|
 | m-5 Vault tabs | 22 | 21 | 0 | 1 | 95% | 2026-11-29 | 1 | TASK-1203 twinsafe |
 | m-6 Combat loadout | 15 | 13 | 1 | 1 | 87% | 2026-11-29 | 3 | TASK-1231 demo-sorc-scen, TASK-1232 demo-sorc-promote |
-| m-9 Dark ledger closeout | 30 | 28 | 1 | 1 | 93% | 2026-11-29 | 1 | TASK-1110 led1, TASK-1167 cuberetire |
-| m-10 Backlog and merge tooling | 10 | 9 | 1 | 0 | 90% | 2026-11-29 | 0 | TASK-1251 milestones |
+| m-9 Dark ledger closeout | 30 | 28 | 0 | 2 | 93% | 2026-11-29 | 1 | TASK-1110 led1, TASK-1167 cuberetire |
+| m-10 Backlog and merge tooling | 12 | 10 | 1 | 1 | 83% | 2026-11-29 | 0 | TASK-1251 milestones, TASK-1250 boardfix2 |
 | m-11 Legit hero generator and test heroes | 16 | 15 | 0 | 1 | 94% | 2026-11-29 | 2 | TASK-1151 d2tools |
-| m-12 Sandboxes and autodeploy | 25 | 22 | 1 | 2 | 88% | 2026-11-29 | 5 | TASK-1213 imgroll3, TASK-998 flipwave2, TASK-1164 adfix |
+| m-12 Sandboxes and autodeploy | 25 | 23 | 0 | 2 | 92% | 2026-11-29 | 3 | TASK-998 flipwave2, TASK-1164 adfix |
 | m-13 Dark ledger | 25 | 0 | 20 | 0 | 0% | 2026-11-29 | 25 | TASK-1252 dark-agency.autoAlloc, TASK-1253 dark-bot.arbiterControl, TASK-1254 dark-bot.arbiterFamilies |
-| m-14 Proving Ground and lab | 109 | 96 | 2 | 9 | 88% | 2026-11-28 | 21 | TASK-738 pgtaps, TASK-744 pgpage, TASK-337 campaign1 |
-| m-15 Town and economy | 56 | 47 | 6 | 1 | 84% | 2026-11-28 | 16 | TASK-972 townflip, TASK-757 town5, TASK-763 town10 |
-| m-16 Quests and navigation | 107 | 97 | 1 | 8 | 91% | 2026-11-28 | 14 | TASK-983 bsmdef, TASK-680 cainfix3, TASK-1102 navbarracks |
-| m-17 Combat (legacy) | 83 | 66 | 10 | 6 | 80% | 2026-11-28 | 38 | TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions, TASK-724 dlv-mark |
+| m-14 Proving Ground and lab | 109 | 96 | 0 | 11 | 88% | 2026-11-28 | 21 | TASK-738 pgtaps, TASK-744 pgpage, TASK-337 campaign1 |
+| m-15 Town and economy | 56 | 47 | 0 | 5 | 84% | 2026-11-28 | 16 | TASK-972 townflip, TASK-757 town5, TASK-763 town10 |
+| m-16 Quests and navigation | 107 | 97 | 0 | 9 | 91% | 2026-11-28 | 14 | TASK-983 bsmdef, TASK-680 cainfix3, TASK-1102 navbarracks |
+| m-17 Combat (legacy) | 83 | 66 | 0 | 16 | 80% | 2026-11-28 | 38 | TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions, TASK-724 dlv-mark |
 | m-20 Loot and vault (legacy) | 56 | 55 | 0 | 1 | 98% | 2026-11-28 | 1 | TASK-420 stashany |
-| m-21 Bot core and arbiter | 127 | 115 | 5 | 4 | 91% | 2026-11-28 | 20 | TASK-973 arbmig, TASK-981 ticklog, TASK-1034 arbloop |
-| m-22 Agency, ladder and epics | 42 | 19 | 2 | 16 | 45% | 2026-11-28 | 117 | TASK-984 agencyp1b, TASK-1143 replan, TASK-936 epic-act1 |
+| m-21 Bot core and arbiter | 127 | 115 | 0 | 9 | 91% | 2026-11-28 | 20 | TASK-973 arbmig, TASK-981 ticklog, TASK-1034 arbloop |
+| m-22 Agency, ladder and epics | 42 | 19 | 0 | 18 | 45% | 2026-11-28 | 117 | TASK-984 agencyp1b, TASK-1143 replan, TASK-936 epic-act1 |
 | m-24 Research and reviews | 41 | 38 | 0 | 2 | 93% | 2026-11-28 | 9 | TASK-1119 live1, TASK-1159 decisions |
 | m-18 Upstream PRs (decomp) | 100 | 98 | 0 | 2 | 98% | 2026-11-27 | 3 | TASK-683 decomp43, TASK-45 upstream-next |
 | m-23 Lab ops and tooling | 15 | 14 | 0 | 1 | 93% | 2026-11-27 | 4 | TASK-745 mgonejob |
 | m-19 Watch screen and UI | 117 | 114 | 0 | 3 | 97% | 2026-11-23 | 4 | TASK-424 uis1, TASK-454 uis6, TASK-472 uib9 |
 | m-25 Fidelity gates | 24 | 15 | 0 | 2 | 62% | 2026-11-22 | 8 | TASK-216 ready-audit, TASK-330 zealdiff |
-| m-1 Friends build | 53 | 45 | 2 | 3 | 85% | 2026-11-16 | 21 | TASK-28 testerlicence, TASK-120 ghcrpublish, TASK-29 testerpack |
+| m-1 Friends build | 53 | 45 | 0 | 4 | 85% | 2026-11-16 | 21 | TASK-120 ghcrpublish, TASK-29 testerpack, TASK-48 onboardtour |
 | m-4 Find the fun | 90 | 75 | 0 | 7 | 83% | 2026-11-10 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-246 sessions |
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-0 Gate 2 pass | 17 | 15 | 0 | 2 | 88% | 2026-11-07 | 3 | TASK-39 earlydeath13, TASK-40 tpreserve-live |

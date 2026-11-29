@@ -55,7 +55,8 @@ def load(repo):
         card = fm.get("card") or fm.get("title", "").split(":", 1)[0].strip()
         total, ticked = boxes(text)
         out.append(dict(id=tid, card=card, branch=fm.get("branch", ""), status=fm.get("status", ""), total=total, ticked=ticked,
-                        owns=fm["_lists"].get("owns", []), title=fm.get("title", ""), created=fm.get("created_date", ""), updated=fm.get("updated_date", ""), path=f))
+                        owns=fm["_lists"].get("owns", []), title=fm.get("title", ""), created=fm.get("created_date", ""), updated=fm.get("updated_date", ""), path=f,
+                        mirror=fm.get("mirror", "")))
     return out
 
 
@@ -109,7 +110,7 @@ def stale(repo, ref, tasks, days=DAYS, now=None, queue=None):
     queue = queue_entries() if queue is None else queue
     out = []
     for t in tasks:
-        if t["status"] != "In Progress":
+        if t["status"] != "In Progress" or t.get("mirror"):  # a mirror card (darkcards.py) is In Progress while its ledger row is open
             continue
         q = queue.get(branch_of(t))
         if q and q.get("status") not in ("merged", "dropped"):

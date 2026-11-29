@@ -130,6 +130,15 @@ class Drift(unittest.TestCase):
         e = [l.split()[1] for l in drift.report(self.r, "main", 3, queue=q) if l.startswith("E ")]
         self.assertEqual(e, ["TASK-1", "TASK-2", "TASK-3"])
 
+    def test_e_skips_dark_ledger_mirror_cards(self):
+        self.put(1, "idle", "In Progress", [0])
+        self.put(2, "dark-bot.x", "In Progress", [0])
+        f = self.r / "backlog" / "tasks" / "task-2 - x.md"
+        f.write_text(f.read_text().replace("card:", "mirror: darklaunch\ncard:"))
+        self.commit("old", date="2020-01-01T00:00:00")
+        e = [l.split()[1] for l in drift.report(self.r, "main", 3, queue={}) if l.startswith("E ")]
+        self.assertEqual(e, ["TASK-1"])
+
     def test_clean_and_exit_zero(self):
         self.put(1, "one", "Done", [1])
         self.commit("t")
