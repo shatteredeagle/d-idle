@@ -40,7 +40,7 @@ func (a *arbShadow) minuteKV() []any {
 	return kv
 }
 
-// Arbiter is the last shadow decision for the watch API and the debug page (read only; false while the knob is off).
+// Arbiter is the last shadow decision for the watch API and the debug page (read only; false before the first tick).
 func (r *Runner) Arbiter() (arbiter.Decision, bool) {
 	r.arb.mu.Lock()
 	sh := r.arb.sh
@@ -51,7 +51,7 @@ func (r *Runner) Arbiter() (arbiter.Decision, bool) {
 	return sh.Last()
 }
 
-// runGoalShadowed runs the chain and, with the knob on, asks the shadow. The shadow never blocks, never acts and its
+// runGoalShadowed runs the chain and asks the shadow. The shadow never blocks, never acts and its
 // panics are recovered inside; the chain's result is returned untouched.
 func (r *Runner) runGoalShadowed(ctx context.Context, snap *d2.Snapshot, c control) bool {
 	acted := r.runGoalArb(ctx, snap, c)
@@ -61,13 +61,6 @@ func (r *Runner) runGoalShadowed(ctx context.Context, snap *d2.Snapshot, c contr
 
 func (r *Runner) runGoalArb(ctx context.Context, snap *d2.Snapshot, c control) bool {
 	t := r.e.Tune.Bot
-	if t.ArbiterShadow == 0 {
-		acted := r.runGoal(ctx, snap, c)
-		if v, ok := r.arbView(snap, c); ok {
-			r.tickLog(snap, v, acted)
-		}
-		return acted
-	}
 	v, ok := r.shadowView(snap, c)
 	if ok && t.ArbiterControl != 0 {
 		acted := r.runGoalControlled(ctx, snap, c, v)
@@ -197,12 +190,9 @@ func (r *Runner) shadowTick(v arbiter.View, acted bool) {
 }
 
 // arbRefused hands a typed refusal to the arbiter: a need with a row in arbiter.RefusalIntents becomes a temporary
-// intent. Idle while the arbiter knobs are off.
+// intent.
 func (r *Runner) arbRefused(need, wake string) {
 	defer func() { _ = recover() }()
-	if r.e.Tune.Bot.ArbiterShadow == 0 {
-		return
-	}
 	now := r.shadowNow()
 	facts := r.wakeFacts(r.latest())
 	r.arb.mu.Lock()
@@ -261,7 +251,7 @@ func (r *Runner) upkeepOn() bool {
 	if _, ok := r.d.Town.(supplyPlanner); !ok {
 		return false
 	}
-	return t.ArbiterShadow != 0 && t.ArbiterControl != 0 && arbiter.Controlled(t.ArbiterFamilies, "chores")
+	return t.ArbiterControl != 0 && arbiter.Controlled(t.ArbiterFamilies, "chores")
 }
 
 // arbSources is the source set of the shadow: StdSources, or UpkeepSources when the chores family is controlled.

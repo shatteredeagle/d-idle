@@ -4,6 +4,34 @@
 >
 > Tags: **V** read in this tree at `1946d9d8c` or computed from its data files by me (the file is named; "V read" means the code or data says so, NOT that it was seen in a game); **S** read in another doc of this repo or on the web (named); **U** unverified: judgment, memory or a placeholder. Every price and every threshold in this doc is a placeholder tagged U.
 
+## Amendment 2026-11-28 (user decisions)
+
+Source: the user's popup answers of 2026-11-28, about 18:35 to 21:35 EST (S; the owner's decision log, not in this repo). They win over any line of this spec they touch; touched lines carry `(amended: see the amendment)`. The design itself (sections 3 to 8) is unchanged.
+
+**Decisions**
+
+| # | decision | effect |
+|---|---|---|
+| Q1 | **O3.** A play moment reveals a condition word in the picker (one-line meaning and price); gold teaches it; the first word is free at its reveal | section 6.4 stands as written |
+| Q2 | **Yes.** Stash gold may pay for words. ADR 0029 widens to "player-paid management costs" (the gold respec needs the same), same guard rails, the bot's reserve protected first | the ADR edit is its own card with `allow-adr` (card A0 below); this spec edits no ADR. The bot's wealth band must account for the bot reserve |
+| Q3 | **Middle option.** The word REVEAL is per HERO (this hero saw the moment); the PURCHASE is per ACCOUNT (pay once; any hero that has revealed the word can use it) | replaces "the account owns the word" of 6.4: a purchased word is usable only on heroes that have revealed it |
+| Q6 | **Agreed.** The expectation breaker (`combat.deliveryExpect` mode 2) is on for OWN or AUTO loadouts only at first; all heroes after a week of sandbox logs without a false demotion. A demoted skill shows the player a plain note | L2 as written; the plain note is part of L5 (a row state: "this skill did not do what was expected and was set aside for now") |
+| v1 | **Option A first**: ordered skill list plus delivery-type default tactics; conditions as words later. Every class ships a greyed-out example build in the same editor with a cue that parts unlock | as written (section 5.3) |
+| demo | **DEMO BUILD PRIORITY.** ONE full build is proven completely first: the **Paladin** (Zeal, Might, Holy Fire and the rest of the shipped Paladin example), then the **Sorceress** for the delivery types the Paladin cannot prove (projectile, nova, ground) | v1 is the Paladin demo build; the four-class slice becomes later waves (cards and slice below) |
+
+**"Proven completely"** (the exit test of the demo build, and of every later build):
+
+1. every skill of the build has a passing scenario on a played or clean-created hero with zero setup writes after the run starts (`writes after start: 0`; a CHEATED hero proves mechanics only, never this);
+2. every delivery tuple the build uses is proven in the lab (Tier P row, green, no quirk flag);
+3. the editor drives the build end to end (add, remove, reorder, make mine, preview, save, the hero then plays it: scripted API calls plus headless-browser clicks);
+4. the proof lands as promotion rows in the proof file (`data/capabilities/proven.json`, `skill` and `tuple` rows of 8.4) so those skills become `supported`.
+
+Until all four hold, the build is not shown as proven anywhere and the other classes stay behind the engineering ceiling.
+
+**Still open** (recommended defaults unchanged): Q4 slot cap 16, Q5 tab visibility, Q7 which Sorceress example, Q8 Necromancer, Druid and Assassin line, Q9 life-price rail, Q10 example update behaviour, Q11 advisor notes. Section 12 shows each answer state.
+
+**Card order after the amendment** (details in section 9): wave 1 is the Paladin demo build: P0 proof harness and zero-write hero, L1, L0 rows the Paladin needs, L2, P1 Paladin scenarios, L4, L5, P2 promotion rows. Wave 2 is the Sorceress delivery types (P3), then L3, L8, L6, L7 and the other classes, then the words (B1 to B3, after A0).
+
 ## 0. Answer in twelve lines
 
 1. A **loadout** is the player's ordered list of skill slots. The hero reads it top to bottom every moment and the first slot that has something to do acts. That is the whole rule a player has to learn.
@@ -11,8 +39,8 @@
 3. The file is `didle.loadout/1`, one per hero, names only (no ids). It either FOLLOWS a preset (the class example, another shipped build, or Auto) or holds the player's own slots. One file is active per hero; nothing else decides the cast order.
 4. Today's combat profiles become presets by the existing adapter, with a golden test that the compiled preset equals `Profile.Rotation` at every level. The default for every hero is "follow the class example", which is exactly today's behaviour, so the work ships ON.
 5. **How** a slot is carried out (aim, range, stance, press, upkeep check) is engine data keyed by the skill's delivery row, never by class. 137 castable skills fall into 12 delivery tuples (V, section 4.3), so the lab proves tuples, not skills.
-6. v1 is option A: add, remove and reorder slots; no conditions of the player's own. The class example carries conditions (they are today's rules), shown as sealed phrases with a dotted underline: visible, movable, not editable until the word is learned.
-7. Option B, the **words**: plain-language conditions the player learns one at a time. Recommended progression: play reveals a word, gold from the stash teaches it, and a learned word belongs to the account (section 6).
+6. v1 is option A (amended: see the amendment; the demo build is the Paladin): add, remove and reorder slots; no conditions of the player's own. The class example carries conditions (they are today's rules), shown as sealed phrases with a dotted underline: visible, movable, not editable until the word is learned.
+7. Option B, the **words**: plain-language conditions the player learns one at a time. Recommended progression: play reveals a word, gold from the stash teaches it; the reveal is per hero, the purchase per account (amended: see the amendment).
 8. Bad builds are allowed. The engine refuses only what it cannot play at all ("not supported yet") and never reorders, removes or second-guesses a slot. Viability lines and "unplayed" hints are off by default.
 9. Survival (potions, retreat, chicken, escape hops) is not in the loadout. The editor shows it as a fixed read-only footer; sliders come later.
 10. Preview is a dry run over the hero's last fights: a recorded fight tape is replayed through the slot selector and shows which slot would have fired when, and why the others did not.
@@ -319,7 +347,7 @@ Rows of group `ui` in `data/unlocks/ladder.json`, ids `word_<id>`, each with a p
 | resting, not immune | first immune monster met; first rest under half life | 6 000 each |
 | fine control of a word | the word used in a saved loadout for one hour of play | 5 000 per word |
 
-Scope: a learned word belongs to the ACCOUNT (the unlock file is per profile, V `docs/unlock-ladder.md`), paid from the current hero's stash. Knowledge that a second hero must buy again reads as a tax (U judgment); and decision 1's "game knowledge is earned" is about the player. Per-hero words are the alternative if gold needs more sinks (Q3).
+Scope (amended: see the amendment: reveal per hero, purchase per account): a learned word belongs to the ACCOUNT (the unlock file is per profile, V `docs/unlock-ladder.md`), paid from the current hero's stash. Knowledge that a second hero must buy again reads as a tax (U judgment); and decision 1's "game knowledge is earned" is about the player. Per-hero words are the alternative if gold needs more sinks (Q3).
 
 Interplay with the other wallets: Tally stays the price of the fun-loop unlocks and Ether stops getting new sinks (S autoalloc-and-currencies section 4, a proposal, not a recorded decision: U whether accepted). Words take gold only. An `alt` Tally price per row is possible in the ladder as it stands (V `alt` triggers) and is NOT recommended: one price per thing.
 
@@ -395,7 +423,12 @@ Sizes: S up to 4 h, M up to 8 h, L more. Owners are paths. Every card ships ON; 
 | # | card | what | owns | size | after |
 |---|---|---|---|---|---|
 | L1 | loadout-model | `internal/loadout`: schema, strict parse, validation codes, `Compile`, preset stages from the adapter, parity golden, the zoo fixtures | `internal/loadout/`, `internal/combat/rotation.go` (stages) | M | none |
+| P0 | demo-harness | the zero-write proof path: a played or clean-created Paladin hero (no setup writes after start), run records with `writes after start: N`, the scenario list of the shipped Paladin example | `tools/provingground/scenarios/`, `docs/probes/` | S | none |
 | L2 | loadout-exec | the Fighter's `rotationFor` seam and provider; per-hero store; wire in `cmd/d2bot`; default `follow: example`; `combat slot` line; breaker mode 2 when the loadout is own or Auto; Tier S matrix for melee, missile, nova, buff, aura | `internal/combat/` (fighter, aura, new `slot.go`), `cmd/d2bot/loadoutwire.go` | M | L1 |
+| P1 | demo-paladin-scen | one passing scenario per skill of the shipped Paladin example (Zeal, Might, Holy Fire and the rest) on the hero of P0; the delivery tuples they use proven in the lab (night window) | `tools/provingground/scenarios/loadout.json` | M | P0, L2 |
+| P2 | demo-paladin-promote | promotion rows for the Paladin skills and tuples into `proven.json` once P1 is green; the end-to-end editor click flow for the Paladin | `data/capabilities/proven.json`, `internal/delivery/` | S | P1, L5 |
+| P3 | demo-sorc-tuples | the Sorceress scenarios for the projectile, nova and ground tuples the Paladin cannot prove; promotion rows | `tools/provingground/scenarios/loadout.json`, `data/capabilities/proven.json` | M | P2 |
+| A0 | adr0029-widen | widen ADR 0029 to player-paid management costs (words, gold respec), guard rails unchanged, bot reserve first (the card carries `allow-adr`; coordinator brief) | `docs/adr/0029-*` | S | none |
 | L4 | loadout-api | `GET`, `PUT`, `undo`; the ceiling flag per class; scripted-call tests | `internal/watch/loadoutapi.go` | S | L1 |
 | L5 | loadout-ui | the Loadout tab of 5.2 for own lists without words; sealed-word rendering; node tests, `--loadout` shots, the click flow | `internal/watch/web/loadout.*`, `internal/watch/loadoutui.go`, `tools/uishots/` (new mode) | L | L4 |
 | L3 | loadout-tape | the fight tape ring, the shared selector function, `POST preview`, the preview strip in the tab, Tier R | `internal/combat/tape.go`, `internal/loadout/preview.go`, `internal/watch/loadoutapi.go` | M | L2, L5 |
@@ -405,14 +438,16 @@ Sizes: S up to 4 h, M up to 8 h, L more. Owners are paths. Every card ships ON; 
 | L7 | loadout-tactics | the skill-keyed tactics index and stance records by `reach.stance`; own loadouts stop reading the class default profile | `internal/combat/` (classdata, aim, move, press, stance) | M | L2 |
 | C1, C2, C3 | loadout-necro, -druid, -assassin | each side loop reads its slots (summon, mark, corpse, trap) and the class leaves the ceiling; one Tier S tuple matrix and one Tier P row each | `internal/combat/` (necro, minions, mark, trap, druid files) | L each | L0, L2 |
 | B1 | loadout-words-engine | the generic predicates of 6.1 in `delivery.When`, each deleting the by-name rule it replaces (two builds per rule) | `internal/delivery/`, `internal/combat/` | L (split per predicate if over the guide) | L2 |
-| B2 | loadout-words-unlock | `words.json`, ladder rows, reveal emitters, the `gold_spend` trigger, the payment | `data/loadouts/`, `data/unlocks/`, `internal/unlock/`, `internal/watch/` | M | B1, Q2 answered |
+| B2 | loadout-words-unlock | `words.json`, ladder rows, reveal emitters, the `gold_spend` trigger, the payment | `data/loadouts/`, `data/unlocks/`, `internal/unlock/`, `internal/watch/` | M | B1, A0 |
 | B3 | loadout-words-ui | the word picker, Learn button, number choices | `internal/watch/web/loadout.*` | M | B2 |
 | S1 | loadout-survival | the survival sheet as sliders | `internal/watch/` | M | after B, own decision |
 | X1 | loadout-presets-file | presets leave `profiles.json` for `data/loadouts/presets/`; bands, buffs, aura, avoid deleted from the profile type | `data/loadouts/presets/`, `internal/combat/classdata*` | M | L7, C1 to C3 |
 
-**v1, the smallest shippable slice: L1, L2, L4, L5** (about three agent days in sequence, U). It covers the four classes whose play is the slot list today: Sorceress, Paladin, Barbarian, Amazon; 80 rows with a driver of 137 (V computed: 17, 26, 11, 26). Of those, 70 are slottable on a generic driver path (V computed: rows with a use block in the melee, missile, nova, buff and aura tuples, plus Teleport on the move lane), 4 are point-aimed and run on the tuple default (cast at the target's cell) until the aim rows leave their dark knob, 2 are Amazon summons (ceiling until C-cards) and 4 are the Amazon rows without a use block. U: that the Amazon, which only had short smoke runs (S docs/capabilities.md), plays acceptably on those paths; the zoo and `loadout.own-list-plays` are its first real test. Necromancer, Druid and Assassin show their example read-only with the ceiling line. L3 (preview) and L8 follow at once and do not gate the slice; L0 runs in parallel as the one owner of the table.
+**v1, the smallest shippable slice (amended: see the amendment): the Paladin demo build, cards P0, L1, L2, L4, L5, P1, P2** (L0 only for the rows the Paladin needs). Nothing else is promised until it is proven completely. The former four-class slice is kept below as a later wave, unchanged except that it follows P3:
 
-Order after the slice: L3, L8, L0, L6, L7, then C1 (the Necromancer is the next class by ADR 0020 item 4), B1 to B3 once Q1 to Q3 are answered, C2, C3, S1, X1.
+> Former slice L1, L2, L4, L5: (about three agent days in sequence, U). It covers the four classes whose play is the slot list today: Sorceress, Paladin, Barbarian, Amazon; 80 rows with a driver of 137 (V computed: 17, 26, 11, 26). Of those, 70 are slottable on a generic driver path (V computed: rows with a use block in the melee, missile, nova, buff and aura tuples, plus Teleport on the move lane), 4 are point-aimed and run on the tuple default (cast at the target's cell) until the aim rows leave their dark knob, 2 are Amazon summons (ceiling until C-cards) and 4 are the Amazon rows without a use block. U: that the Amazon, which only had short smoke runs (S docs/capabilities.md), plays acceptably on those paths; the zoo and `loadout.own-list-plays` are its first real test. Necromancer, Druid and Assassin show their example read-only with the ceiling line. L3 (preview) and L8 follow at once and do not gate the slice; L0 runs in parallel as the one owner of the table.
+
+Order after the demo slice (amended: see the amendment): P3 (Sorceress tuples), then L3, L8, L0, L6, L7, then the four-class wave, then C1 (the Necromancer is the next class by ADR 0020 item 4), B1 to B3 after A0 (Q1 to Q3 are answered), C2, C3, S1, X1.
 
 ## 10. Risks
 
@@ -433,19 +468,19 @@ Order after the slice: L3, L8, L0, L6, L7, then C1 (the Necromancer is the next 
 
 - `docs/decisions.md`, one line: "2026-11-28 (user): the cast order of a hero is its combat loadout (`didle.loadout/1`): an ordered slot list the player owns, first applicable slot fires, profiles are presets, Auto is the planner's derivation, bad builds are allowed, survival is not in the loadout; design docs/design/combat-loadout-2026-11-28.md."
 - ADR 0020, an amendment line: the "one confirmation for attack skills" on unsupported skills is replaced by the editor's plain "not supported yet"; viability and unplayed hints are off by default.
-- ADR 0029, if Q2 is yes: the payment purpose widens from "a vault cost" to "a player-paid management cost on an explicit player order" (respec and words), same guard rails.
+- ADR 0029, Q2 is YES (amended: see the amendment; card A0): the payment purpose widens from "a vault cost" to "a player-paid management cost on an explicit player order" (respec and words), same guard rails.
 - GLOSSARY: loadout, slot, lane, word, sealed phrase, example build, fight tape. None of these terms exists there today (U: not checked line by line).
 
-## 12. Open questions for the user (none blocks v1; the default is what the cards assume)
+## 12. Open questions for the user (none blocks v1; the default is what the cards assume; Q1, Q2, Q3, Q6 ANSWERED 2026-11-28)
 
 | # | question | recommended default |
 |---|---|---|
-| Q1 | Progression shape for words: O1 gold shop, O2 earned by play, O3 reveal by play then gold, O4 slots by level | **O3**, first word free |
-| Q2 | May gold pay for a word through the stash-gold payment (widening ADR 0029 to "player-paid management costs", which the gold respec also needs)? | **Yes**, same guard rails; nothing is built on it before B2 |
-| Q3 | Is a learned word the account's or the hero's? | **Account** (pay once, every hero writes with it) |
+| Q1 | Progression shape for words: O1 gold shop, O2 earned by play, O3 reveal by play then gold, O4 slots by level | **ANSWERED: O3**, first word free at its reveal. (was: **O3**, first word free) |
+| Q2 | May gold pay for a word through the stash-gold payment (widening ADR 0029 to "player-paid management costs", which the gold respec also needs)? | **ANSWERED: yes** (card A0 widens ADR 0029). (was: **Yes**, same guard rails; nothing is built on it before B2) |
+| Q3 | Is a learned word the account's or the hero's? | **ANSWERED: middle option**, reveal per hero, purchase per account. (was: **Account** (pay once, every hero writes with it)) |
 | Q4 | Slot cap | **16**, not a progression gate |
 | Q5 | When does the Loadout tab appear? The loot filter is hidden until earned | **From the start**, read-only on the example until the hero has two usable skills, then Make it mine lights up; no reveal ceremony, because the example is the tutorial |
-| Q6 | Turn the expectation breaker on (mode 2) for every hero, or only where the loadout is own or Auto? | **Own or Auto only** in L2 (no change for heroes on their example); all heroes once a week of sandbox logs shows no false demotion |
+| Q6 | Turn the expectation breaker on (mode 2) for every hero, or only where the loadout is own or Auto? | **ANSWERED: own or Auto only first**, all heroes after a week of sandbox logs without a false demotion; a demoted skill shows a plain note. (was: **Own or Auto only** in L2 (no change for heroes on their example); all heroes once a week of sandbox logs shows no false demotion) |
 | Q7 | Which Sorceress profile is "the example"? | the one the default plan table selects |
 | Q8 | Necromancer, Druid and Assassin in v1: read-only example with the line "Your hero follows its example for now", or hide Make it mine silently? | **Show the line**: it is an engineering ceiling like "not supported yet" |
 | Q9 | A skill that costs life (the life-price rail): may the hero hold it back when hurt even though the player slotted it first? | **Yes**: it is survival, shown on the survival sheet; a later slider can set the line |

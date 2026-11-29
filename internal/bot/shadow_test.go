@@ -5,26 +5,26 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"d2lod-bot/internal/env"
 )
 
-func TestShadowOffByDefault(t *testing.T) {
-	g := newRig(t)
-	if g.r.e.Tune.Bot.ArbiterShadow != 0 {
-		t.Fatal("bot.arbiterShadow must default to 0")
+// The knob bot.arbiterShadow is gone (always on): a tuning.json that still names it loads and changes nothing.
+func TestRetiredArbiterShadowKeyLoads(t *testing.T) {
+	nt := env.DefaultTuning()
+	want := nt.Bot
+	if err := ApplyOverrides(&nt, map[string]float64{"bot.arbiterShadow": 0}); err != nil || nt.Bot != want {
+		t.Fatalf("retired key: %v", err)
 	}
-	g.r.poll()
-	g.r.runGoalShadowed(context.Background(), g.r.latest(), levelGoalControl())
-	if _, ok := g.r.Arbiter(); ok {
-		t.Fatal("the shadow ran with the knob off")
-	}
-	if kv := g.r.arb.minuteKV(); kv != nil {
-		t.Fatalf("minute line carries %v with the knob off", kv)
+	for _, k := range env.Knobs() {
+		if k.Key == "bot.arbiterShadow" {
+			t.Fatal("bot.arbiterShadow is still a knob")
+		}
 	}
 }
 
 func TestShadowOnLogsAndKeepsTheChain(t *testing.T) {
 	g := newRig(t)
-	g.r.e.Tune.Bot.ArbiterShadow = 1
 	g.w.set(func(w *world) { w.area = 5 })
 	g.r.poll()
 	for i := 0; i < 5; i++ {
@@ -32,7 +32,7 @@ func TestShadowOnLogsAndKeepsTheChain(t *testing.T) {
 		g.r.runGoalShadowed(context.Background(), g.r.latest(), levelGoalControl())
 	}
 	if _, ok := g.r.Arbiter(); !ok {
-		t.Fatal("no shadow decision with the knob on")
+		t.Fatal("no shadow decision")
 	}
 	if kv := g.r.arb.minuteKV(); len(kv) != 2 || !strings.Contains(kv[1].(string), "panics=0") {
 		t.Fatalf("minute kv %v", kv)
@@ -52,11 +52,7 @@ func TestRefusalBecomesArbiterTempIntent(t *testing.T) {
 		g := newRig(t)
 		g.w.set(func(w *world) { w.area = 5 })
 		g.r.poll()
-		g.r.arbRefused(tc.need, "w") // knob off: nothing happens
-		if _, ok := g.r.Arbiter(); ok {
-			t.Fatal("the arbiter ran with the knob off")
-		}
-		g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ResupplyPotions = 1, 100
+		g.r.e.Tune.Bot.ResupplyPotions = 100
 		g.r.arbRefused(tc.need, "w")
 		g.clock.Sleep(time.Second)
 		g.r.runGoalShadowed(context.Background(), g.r.latest(), levelGoalControl())
