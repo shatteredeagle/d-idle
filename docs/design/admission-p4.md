@@ -1,6 +1,6 @@
 # Admission function (P4, card admit1, TASK-970)
 
-> status: step 1 built (package, data, tests); step 2 wired in shadow for the four entry rows and the quest-walk kit (knob `bot.admission`, default 0); control and the other providers not yet.
+> status: graduated (card admissiongrad, 2026-11-28): the function decides the four entry rows and the quest-walk kit; the knob `bot.admission` is retired. The shadow description below is history. Not wired: Barracks, tower, boss floors, gear gate (they were never behind the knob).
 
 One pure function decides whether a hero may enter an area or leave town. Package `internal/admit`; floors are rows in
 `internal/plandata/admission.json` (mirrored in `docs/plan/data/`). Source: review `research/fable-logic-review-2026-11-25.md`

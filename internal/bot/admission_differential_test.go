@@ -52,7 +52,7 @@ func TestAdmissionDifferentialExhaustive(t *testing.T) {
 		{d2.Nightmare, []int{5, 8, 20, 26}, []int{100, 220}, []int{30, 100}, []int{0, 2, 4}, []int{1, 2, 47}},
 	}
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress, d2.Necromancer} {
-		g := admitRig(t, class, 1, 2, 100, 0, true, 0)
+		g := admitRig(t, class, 1, 2, 100, 0, true)
 		classes := map[string]*diffClass{}
 		cases, agreeRefused := 0, 0
 		note := func(key, ex string) {
