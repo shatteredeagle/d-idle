@@ -337,3 +337,11 @@ The tools row (Preview, Undo, Export, Import) sits under the mode buttons. Previ
 - `loot.vault` 1 makes the Vault preset decide the ground stage (any `loot.rulesEngine` value); `loot.vaultAll` 1 adds the catch-all `g-vault-all` (not gold, gem or stackable) and drops the junk rule. Min-priority and named-item overrides still apply; strictness and pack-room filters do not (no pickup).
 - Shadow: the pass expects `vault` only when `loot.vault` is working; otherwise a `vault` rule folds to `ignore`, so golden comparisons with knob 0 are byte-identical.
 - Safety: forced off while `D2BOT_RUN` is set (logged once), when the fork lacks `ground.full` (Needs-you info line, no stall), when the wiring is absent. A failed peek or record falls back to today's pickup decision for that unit (logged once). Over capacity (`vault.ErrFull` / `ErrOverCapacity`) stops new records: items are skipped as `vault full` for 2 minutes, then one insert is tried again; one notice per episode.
+
+## 15. Stage 1 default: what the decision-level equality missed (card lootstage1)
+
+The first attempt to make stage 1 the default (agent/lootquests) failed six pickup tests at the merge gate. The equality tests compared only take or leave after the strictness filter; the pickup path also reads the verdict's action and prio (a sell pickup leaves `sellKeepExtra` more cells free, prio 70 and up takes the last cells, the poor sell skips the per-cell value bar). V (sim with the real tables, `TestEnginePickUpEqualsTodayInThePackAndPoorPaths`: 14 of 18 outcomes differed before the fix, 0 after):
+- a sell rule with `pickup: true` (the poor sell) came back as Keep: it is now a Sell verdict with `Verdict.Take`;
+- the quest invariant has no tier, so `passes` filtered it: an invariant pickup is tier S, like the pickit's quest rows;
+- the Starter poor rule said `gold lt 300`, while the pickit uses the looter's poor line (`loot.poorGoldBelow` (300), raised to `resource.recoveryKitGold` while recovering): the rule now uses the need `poor`, answered by the loot package;
+- a label-only ground unit (item level 0) hid the identified flag even when it was set: a d2d label carries no flag, so a set one was read and the item is judged identified, as the pickit does (U: live d2d labels are expected to carry flag 0, docs/d2d-loot.md).
