@@ -95,6 +95,7 @@
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | layoutgrad | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go`<br>`internal/d2denv/`<br>`data/darklaunch/quests.layoutRead.json`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/knobs.md` | - |
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
+| forkintegrate | in-progress | - | `docs/probes/fork-integration-2026-11-29.md` | `fork-branch:didle/integrate-20261129`<br>`d2d-lab-binary` |
 | tabapi | proposed | - | `internal/watch/vaultapi.go`<br>`internal/watch/vaultapi_tabs.go`<br>`internal/watch/vaultapi_tabs_test.go`<br>`internal/watch/vaultapi_test.go`<br>`internal/watch/testdata/vault_tabs_off.golden.json`<br>`internal/vaulttabs/`<br>`internal/vaultkeep/` | - |
 | tabwire | proposed | - | `internal/loot/`<br>`cmd/d2bot/vaultwire.go`<br>`cmd/d2bot/vaultkeep.go`<br>`cmd/d2bot/vaultequip.go`<br>`cmd/d2bot/vaultpage.go`<br>`cmd/d2bot/lootruleswire.go`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/tabwire.go`<br>`cmd/d2bot/tabwire_test.go`<br>`data/vault/vault.go`<br>`internal/vault/missreason.go`<br>`internal/watch/funwire.go`<br>`internal/watch/tabwire_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
@@ -236,6 +237,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 750d5cf35 11-29 01:11 `Merge agent/forkintegrate: Merge branch 'main' into forkintegrate` (forkintegrate)
+- c6f11af2b 11-29 01:08 `Merge branch 'main' into forkintegrate` (-)
 - 52f7a215d 11-29 01:03 `Merge agent/tabwire: Merge branch 'main' into tabwire` (tabwire)
 - 3b741f829 11-29 01:02 `Merge branch 'main' into tabwire` (-)
 - c888d5215 11-29 00:57 `Merge agent/tabapi: Merge branch 'main' into tabapi` (tabapi)
@@ -244,6 +247,4 @@
 - 76b4df966 11-29 00:31 `Merge agent/forkcube: Merge branch 'main' into forkcube` (forkcube)
 - efbeef933 11-29 00:30 `Merge branch 'main' into forkcube` (-)
 - 2d00240f4 11-29 00:25 `Merge agent/tabstore: Merge branch 'main' into tabstore` (tabstore)
-- 0f83e586c 11-29 00:24 `Merge agent/filterscope: Merge branch 'main' into filterscope` (filterscope)
-- 41fd098c0 11-29 00:23 `Merge branch 'main' into tabstore` (-)
 <!-- statusgen:end -->

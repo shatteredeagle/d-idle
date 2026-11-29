@@ -279,6 +279,7 @@ docs/probes/cellar3-gate-capture.md  live-agent  cellar3gate
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/flipwave2.md  live-agent  flipwave2
+docs/probes/fork-integration-2026-11-29.md  credit-runner  forkintegrate
 docs/probes/gridfix-2026-11-28.md  credit-runner  gridfix
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
