@@ -255,8 +255,8 @@ type WordView struct {
 	Label   string             `json:"label"`
 	Phrase  string             `json:"phrase"`
 	Meaning string             `json:"meaning"`
-	How     string             `json:"how"` // the one-sentence word-of-mouth reason it showed up (the [?] text)
-	Applies []string           `json:"applies"`
+	How     string             `json:"how"`  // the one-sentence word-of-mouth reason it showed up (the [?] text)
+	Fits    []string           `json:"fits"` // the editor labels of the slots it may narrow (Attack, Keep up, ...)
 	N       *loadout.WordRange `json:"n,omitempty"`
 	Price   int                `json:"price"`
 	State   string             `json:"state"` // revealed or owned
@@ -323,7 +323,7 @@ func (a *Account) View(ctx context.Context) (View, error) {
 		if !e.Allowed(d.Reveal) {
 			continue
 		}
-		w := WordView{ID: d.ID, Label: d.Label, Phrase: d.Phrase, Meaning: d.Meaning, Applies: d.Applies, N: d.N,
+		w := WordView{ID: d.ID, Label: d.Label, Phrase: d.Phrase, Meaning: d.Meaning, Fits: d.Labels(), N: d.N,
 			Price: d.Price, State: StateRevealed, Active: d.Active()}
 		if en, err := a.ladder.Entry(d.Reveal); err == nil {
 			if ov, err := a.ladder.Overlay(en.Reveal.Overlay); err == nil {
