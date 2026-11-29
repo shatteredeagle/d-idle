@@ -1,5 +1,7 @@
 # Ethereal Vault store (internal/vault) and its file formats
 
+> status: PARTLY SUPERSEDED 2026-11-29 (card tabs-docs): the vault becomes TABS with physical grid space, a gold shop and the main-tab filter; the item-count capacity, the count-at-capacity reveal and the ETHER capacity steps described below are replaced. Current rules: [docs/contracts/vault-tabs.md](contracts/vault-tabs.md), design [docs/design/vault-tabs-2026-11-28.md](design/vault-tabs-2026-11-28.md). Until `loot.vaultTabs` is built and on, this page describes the running store.
+
 > status: the knob `loot.vault` was graduated 2026-11-28 (card ledexec): the vault is on by default wherever the backend has the vault verbs and never in a measured run (D2BOT_RUN). Read "loot.vault 1" below as the default.
 
 > status: V2 store BUILT offline, V3 bot wiring BUILT offline (section 'Bot wiring (V3)'), V4 read API and page BUILT offline (section 'UI and API (slice V4)'), V5 Keep queue BUILT offline (section 'Keep (slice V5)', live drill NOT run) (slice V2 of docs/design/loot-vault-2026-11-16.md). Sell is instant since 2026-11-22: section "Sell is instant" below. Additive and unused until V3 (rules action) and V5 (keep queue) call it. Not run against a live game: every claim below is about the offline package (V: `go test ./internal/vault/`). Item hex comes from the fork codec later (V1); here it is opaque bytes.

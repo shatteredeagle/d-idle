@@ -1,5 +1,7 @@
 # ETHER: the account meta wallet of the Ethereal Vault
 
+> status: CAPACITY STEPS RETIRED (decision 2026-11-28, design `docs/design/vault-tabs-2026-11-28.md` question 5, rule in [contracts/vault-tabs.md](contracts/vault-tabs.md)): with the tab model on, the capacity steps of `data/vault/capacity.json` (base 400 and six steps) are no longer read or sold, and a step a hero owns is refunded in full through the existing `Downgrade` path (nothing is deleted; the shelf holds the old records). ETHER stays as the account meta wallet for meta unlocks (deeper stacks, finer filter fields). Nothing in `internal/ether` changes in card tabs-docs; the refund and the stop-selling land with card tabstore. Until then the text below is how the code behaves.
+
 > status: built offline 2026-11-17 (agents vaultv7 and vaultv7b, slices V7 and V7b of [design/loot-vault-2026-11-16.md](design/loot-vault-2026-11-16.md) section 2.6). Wired into the bot behind `loot.vault` (default 0) in V7b; NOT run live. Tags: **V** verified by a test in this repo, **U** unverified or a placeholder number.
 
 User decisions 2026-11-16: the currency is called ETHER; it is account-level (survives heroes and runs, not hero gold); it is earned from quest hand-ins, "a first" rows, boss kills, milestones and a small capped kill trickle, NOT from pressing Keep; it is spent on vault capacity first (auto-pickup range and filter slots later, as more rows of the same kind).
