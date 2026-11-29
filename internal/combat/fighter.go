@@ -251,9 +251,7 @@ func isDead(p *d2.Player) bool { return IsDead(p) }
 func (f *Fighter) hostileCtx(p *d2.Player) HostileCtx {
 	hc := HostileCtx{Cat: f.cat, Diff: p.Difficulty, ClassLvl: p.Level, Weights: f.deathWeights()}
 	t := f.tune()
-	if t.ThreatDodge != 0 {
-		hc.ThreatReactSec = float64(t.DodgeReactMs) / 1000
-	}
+	hc.ThreatReactSec = float64(t.DodgeReactMs) / 1000
 	hc.ShooterKillMin = t.ShooterKillMin
 	return hc
 }

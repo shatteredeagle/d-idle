@@ -193,8 +193,8 @@ evid.stand-ok	Paladin	30	145	29	-	-	0	7ff2d8df5cf0
 evid.stand-ok	Sorceress	30	145	29	-	-	0	558f239298cd
 evid.stand-ok.control	Paladin	30	145	29	-	-	0	154e735d9439
 evid.stand-ok.control	Sorceress	30	145	29	-	-	0	211aee8711b2
-evid.threat-dodge	Paladin	30	145	29	-	-	0	d2109bda6f0f
-evid.threat-dodge	Sorceress	30	145	29	-	-	0	b2b161ce2954
+evid.threat-dodge	Paladin	30	145	29	-	-	0	88cb1fe7f639
+evid.threat-dodge	Sorceress	30	145	29	-	-	0	6d873683a36d
 flail.areachanges	Paladin	17	80	16	-	-	0	25c24e0c2212
 flail.areachanges	Sorceress	17	80	16	-	-	0	525cf5e312c0
 heal.town	Paladin	10	45	9	-	-	0	85d1629a4003
