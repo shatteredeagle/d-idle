@@ -156,14 +156,10 @@ cmd/d2bot/live.go  credit-runner  campaign1
 cmd/d2bot/live.go  live-agent  agencyp1b
 cmd/d2bot/necroplay_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/opscmd.go  credit-runner  legitusage
-cmd/d2bot/opscmd.go  credit-runner  tabstore
 cmd/d2bot/opscmd_test.go  credit-runner  legitusage
-cmd/d2bot/opsvault_test.go  credit-runner  tabstore
 cmd/d2bot/savelegit_test.go  live-agent  legitcli
 cmd/d2bot/savesafewire.go  live-agent  legitcli
 cmd/d2bot/survivalwire.go  live-agent  live1
-cmd/d2bot/vaultkeep.go  credit-runner  tabstore
-cmd/d2bot/vaultpage.go  credit-runner  tabstore
 cmd/d2scenario  credit-runner  pgfix
 cmd/d2scenario/  credit-runner  drillskills
 cmd/d2scenario/  live-agent  arbmig
@@ -192,7 +188,6 @@ data/darklaunch/combat.minionRead.json  credit-runner  inputminion-a
 data/darklaunch/input.hotkeyMap.json  credit-runner  hotkeyfix
 data/darklaunch/input.hotkeyMap.json  credit-runner  inputminion-b
 data/darklaunch/input.planner.json  credit-runner  inputminion-b
-data/darklaunch/loot.vaultTabs.json  credit-runner  tabstore
 data/darklaunch/nav.fullGrid.json  credit-runner  gridfix
 data/darklaunch/quests.layoutRead.json  credit-runner  layoutgrad
 data/darklaunch/ui.managementFast.json  credit-runner  mgmtgrad
@@ -264,7 +259,6 @@ docs/knobs.md  credit-runner  hotkeyfix
 docs/knobs.md  credit-runner  inputminion-a
 docs/knobs.md  credit-runner  layoutgrad
 docs/knobs.md  credit-runner  mgmtgrad
-docs/knobs.md  credit-runner  tabstore
 docs/knobs.md  live-agent  arbmig
 docs/legit.md  credit-runner  legitbit
 docs/live1.md  live-agent  live1
@@ -330,7 +324,6 @@ docs/tester-registry.md  credit-runner  ghcrpublish
 docs/town.md  live-agent  town11
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
-docs/vault.md  credit-runner  tabstore
 internal/admit/  credit-runner  fix14
 internal/agency/drive.go  live-agent  agencyp1b
 internal/agency/drive_test.go  live-agent  agencyp1b
@@ -480,7 +473,6 @@ internal/env/tuning_combat.go  credit-runner  dlv-upkeep-state
 internal/env/tuning_combat.go  credit-runner  inputminion-a
 internal/env/tuning_input.go  credit-runner  hotkeyfix
 internal/env/tuning_input.go  credit-runner  inputminion-b
-internal/env/tuning_loot.go  credit-runner  tabstore
 internal/env/tuning_nav.go  credit-runner  gridfix
 internal/env/tuning_quests.go  credit-runner  layoutgrad
 internal/env/tuning_quests.go  live-agent  bsmdef
@@ -571,7 +563,6 @@ internal/town/sellplan_test.go  live-agent  townflip
 internal/town/shop.go  live-agent  townflip
 internal/town/town.go  live-agent  townflip
 internal/town/trip.go  live-agent  inputl3
-internal/vault/  credit-runner  tabstore
 internal/vaultkeep/  credit-runner  fix14
 internal/vaultkeep/carry.go  credit-runner  twinsafe
 internal/vaultkeep/equip.go  credit-runner  twinsafe
