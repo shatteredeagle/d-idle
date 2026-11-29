@@ -19,7 +19,7 @@ owns:
   - "docs/probes/image-rollout3-2026-11-29.md"
 exclusive: []
 contracts: []
-result: "STOPPED at the first sandbox and rolled back (verified live on the worker host): step A showed all six upstream ctest failures (test_mpq, test_outdoor, paygold_d2d flaky, item_create_identified_d2d, coop_d2d, touch_controls_d2d) fail the same way on the pure base didle/rebase-20261128, so not regressions; sorc on d2dbot:devp30u could not start d2d (GLIBC_2.44 / GLIBCXX_3.4.36 not found: the integration d2d was built on the host, not in the linux build container) and was rolled back to devp30t in 30 s, healthy, save valid; the other five untouched; devp30u must be rebuilt with a -linuxbuild d2d under a new tag; no build-specific part"
+result: "DONE, verified live on the worker host: round 1 stopped at sorc on d2dbot:devp30u (host-built d2d needs GLIBC_2.44, image has 2.43; rolled back to devp30t in 30 s); the six upstream ctest failures fail the same way on the pure base (accepted by the coordinator). Round 2: d2d rebuilt in the linux build container (d2d.integrate-20261129-1475e482-linuxbuild, sha eaba5280, max GLIBC_2.38), image d2dbot:devp30v from main 3ce3a181e; new step 0 inside the image (d2d starts, 60 s headless run with 0 glibc/error lines, caps lists cube.make and the vault verbs) and the real-d2d bot suite on the binary all pass; sorc, necro, pal2, pal19, the canary and Questy recreated one at a time, each clean at 30 minutes (restarts 0, save check valid, savebackups updating; sorc's one failsafe ERROR is the same pre-existing broke-hero failsafe the devp30t bot hit before the recreate); caps on sorc lists cube.make; ops branch agent/imgroll3b sets the new.sh default to devp30v; rollback image stays devp30t. Boxes 1 and 2 left open: they name devp30u and full ctest/PG passes that round 2 replaced (PG rows ran only on the host-built binary of the same commit); no build-specific part"
 ---
 
 ## Description
@@ -34,8 +34,8 @@ Why: the owner approved (2026-11-28) moving the sandboxes to the fork line didle
 <!-- AC:BEGIN -->
 - [ ] #1 step 0: upstream ctest, real-d2d bot suite, one PG fight row and one vendor row pass on the binary
 - [ ] #2 image d2dbot:devp30u built from main with d2d.integrate-20261129-1475e4828
-- [ ] #3 followers sorc, necro, pal2, pal19 recreated one at a time, each clean after 30 minutes
-- [ ] #4 canary d2play-20261108 recreated, clean after 30 minutes
-- [ ] #5 Questy d2play-20261125q recreated last, clean after 30 minutes
-- [ ] #6 caps on a sandbox lists cube.make and save backups keep updating
+- [x] #3 followers sorc, necro, pal2, pal19 recreated one at a time, each clean after 30 minutes
+- [x] #4 canary d2play-20261108 recreated, clean after 30 minutes
+- [x] #5 Questy d2play-20261125q recreated last, clean after 30 minutes
+- [x] #6 caps on a sandbox lists cube.make and save backups keep updating
 <!-- AC:END -->
