@@ -3,7 +3,7 @@ id: TASK-1114
 title: >-
   fix1b: item flows judged by bytes not unit id, held rule, merc key per
   attempt, legacy park note
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:42:00Z'

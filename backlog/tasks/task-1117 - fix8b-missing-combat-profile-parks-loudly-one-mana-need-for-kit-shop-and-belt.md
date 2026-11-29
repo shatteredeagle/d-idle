@@ -3,7 +3,7 @@ id: TASK-1117
 title: >-
   fix8b: missing combat profile parks loudly, one mana need for kit, shop and
   belt
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:55:00Z'

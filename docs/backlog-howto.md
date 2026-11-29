@@ -5,7 +5,8 @@
 ## For agents (one page; read this, the rest is on demand)
 
 - Your task is `backlog/tasks/task-<n> - <slug>.md` (the brief names it; `backlog task <n> --plain` also works). Read its keys `owns:`, `exclusive:`, `contracts:` and the acceptance criteria. Edit only paths under `owns:`; use only resources under `exclusive:`; change a contract only if `contracts:` names it. Need more: say so in your report.
-- Create a task only when the brief says so: `python3 -I tools/backlog/new_task.py "<card>: <what>" --card <card> --owns <path> --component <c> --kind <k> --milestone <m-N|title> --ac ".."` (closed label set below; keep the title under 80 characters; every card names its milestone, see "Milestones: one per initiative"; `python3 -I tools/backlog/milestones.py` shows where each stands).
+- Create a task only when the brief says so: `python3 -I tools/backlog/new_task.py "<card>: <what>" --card <card> --owns <path> --component <c> --kind <k> --milestone <m-N|title> [--after <card>|TASK-N] [--verify live] --ac ".."` (closed label set below; keep the title under 80 characters; every card names its milestone, see "Milestones: one per initiative"; `python3 -I tools/backlog/milestones.py` shows where each stands).
+- Statuses: Proposed, To Do, Deferred, In Progress (active branch), Queued (in the merge queue), Verify (merged, live check open), Done (section "Statuses"). Your merged card lands in Verify when it carries `verify: live` or its `result:` says "not verified"; set `verify: live` (`new_task.py --verify live`) when only a live run proves the change. New cards carry a Definition of Done block: tick it with `--check-dod <k>` (warn-only).
 - Tick criteria with `backlog task edit <n> --check-ac <k>` (or the checkbox by hand), fill `result:` by hand (say verified live or not). After ANY CLI edit run `git diff` (expect quote-style noise) and `python3 -I tools/backlog/check.py`; a folded `title: >-` breaks the checker, rewrite it as one quoted line.
 - Never run `backlog init`, `archive` or `delete`; never edit another task's file or the status; the coordinator closes tasks at merge.
 - Shared files (BACKLOG.md, INDEX.md, CHANGELOG.md, OWNERS, STATUS.md) are not yours and need no lines from you: the merge step generates them from your card (`title`, `result:`, ticked boxes, `owns:`), the queue summary and the branch name (`tools/sharedgen/sharedgen.py`). Keep the card true instead. A `backlog/merge-lines/<branch>.txt` (`BACKLOG: ..`, `CHANGELOG: ..`) is still accepted and then replaces the generated line; `INDEX:` lines are ignored (INDEX.md is built from the docs' own titles). Boxes that only ask for a live check may stay unticked: at merge they move to `docs/live-checks.md` and the card still closes; any other unticked box keeps it open.
@@ -20,7 +21,7 @@
 
 ## What is where
 
-- `backlog/config.yml`: project `d.idle`, statuses Proposed, To Do, Deferred, In Progress, Done (To Do = accepted and scheduled; Proposed = an idea not yet accepted; a To Do card needs an assignee and the Size line like Proposed); labels: see "Labels and fields" below; `auto_commit: false`. V
+- `backlog/config.yml`: project `d.idle`, statuses Proposed, To Do, Deferred, In Progress, Queued, Verify, Done (meanings in "Statuses" below; a To Do or Queued card needs an assignee and the Size line like Proposed), `definition_of_done` (the project's Definition of Done defaults, section "Definition of Done"); labels: see "Labels and fields" below; `auto_commit: false`. V
 - `backlog/tasks/task-N - <slug>.md`: one file per card, markdown with YAML frontmatter. V
 - `tools/backlog/openspec_to_backlog.py`: the one-shot copier (dry run by default, `--apply`, `--force`; idempotent, keeps a card's TASK number). Re-running without `--force` skips cards that already have a file, so CLI edits are not overwritten.
 - `tools/backlog/check.py` (+ `test_check.py`, run `python3 -I tools/backlog/test_check.py`): read-only checker. It checks the closed label scheme and fields (section "Labels and fields"), an `owns` key on every task, unique card and task ids, no folded `title: >-` block. V
@@ -31,6 +32,38 @@
 - Labels: see "Labels and fields" below. Keep a title under 80 characters: the CLI rewrites a longer title as a folded `title: >-` block on its next edit, which hides the card id from greps and from `check.py` (it now fails such a file; `new_task.py` unfolds on create; after any `task edit` on a long title look at the first lines). V (2026-11-06, TASK-24 showed a bare `>-`).
 - Priority and dependencies: see "Labels and fields".
 - Acceptance criteria are the tasks.md checkboxes (checked stay checked). The card's gates are listed in the description, not as criteria, so the progress count shows work, not prose.
+
+## Statuses (user go 2026-11-29)
+
+The board shows these columns in this order; `tools/backlog/check.py` fails any other status.
+
+| Status | Means | Who sets it |
+|---|---|---|
+| Proposed | an idea, not accepted yet | `new_task.py` (default); a `mergeq drop` sends a card the queue had started back here |
+| To Do | accepted and scheduled, no branch yet | the coordinator |
+| Deferred | parked on purpose; the `lane_note` says why | the coordinator, `reap_stale.py --apply` |
+| In Progress | an active branch, not in the merge queue yet | the coordinator or the agent; auto-done when a merge leaves a Queued card open |
+| Queued | the card's branch has an open merge-queue entry (queued, running or failed) | the queue's status sync after `mergeq add` (ops repo, docs/merging.md) |
+| Verify | merged and code-complete, NOT yet checked live in a running sandbox or hero | auto-done at merge, when the card carries `verify: live` or its `result:` contains `not verified` (any case) |
+| Done | merged, and verified live or needing no live check | auto-done at merge otherwise; a Verify card by hand after its live check |
+
+- `verify: live` (optional front matter key, set by the author, `new_task.py --verify live`): the merge closes the card as Verify whatever the result says. Use it for any change whose real proof is a live run (a page, a bot behaviour, a sandbox flow). A `result:` that says "not verified live" has the same effect without the key.
+- Verify to Done: whoever ran the live check runs `backlog task edit <n> -s Done` and adds ONE front matter line `verified: <date> <where> <how>` (example: `verified: 2026-11-30 sandbox i2, moved a charm between tabs, log line vault move ok`). A failed check reopens the card instead: `-s "In Progress"` with a note, or a new bug card that depends on it.
+- A dependency on a Verify card counts as met (the code is on main); `drift.py` code F lists Verify cards older than 14 days so unverified work does not rot.
+- Backfill of 2026-11-29: docs/probes/backlog-verify-2026-11-29.md (127 cards merged in the 48 hours before, result "not verified live").
+
+## Definition of Done (project defaults)
+
+`backlog/config.yml` `definition_of_done` is the native Backlog.md mechanism (1.55.3; V: `backlog config get definitionOfDone` lists it and a new card gets a `## Definition of Done` block between `<!-- DOD:BEGIN -->` and `<!-- DOD:END -->`). `new_task.py` creates through the CLI, so every new card carries:
+
+1. Tests run and named in `result:` (the exact commands)
+2. Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (`tools/ci/check.sh`)
+3. Docs of the area updated (or: no doc change needed, say why)
+4. `result:` line filled
+5. `evidence:` line names the log line, scenario or drill
+6. Live-check status stated: verified live (how), or `verify: live` set
+
+Tick them with `backlog task edit <n> --check-dod <k>` (or the checkbox by hand). `tools/backlog/cardstate.py` prints one `WARN cardstate: TASK-N card: DoD #k unticked` line per open item of the branch's cards; it never fails, also not under `CARDSTATE_STRICT=1`, and auto-done ignores the DoD block (only acceptance boxes gate a merge). Change the defaults by editing `definition_of_done` in config.yml (or `backlog config set`); a card opts out with `backlog task create --no-dod-defaults`. Older cards have no DoD block and get no warning.
 
 ## Labels and fields (closed scheme of 2026-11-07)
 
@@ -49,7 +82,7 @@ Mapping of the retired labels: `bot-defect` is kind `bug` (or `bot-fix` for a bo
 
 Fields on every card (the checker enforces the first three for all cards, the rest for Proposed and In Progress):
 - `priority`: `high` = blocks a gate or the friends/tester build; `medium` = planned; `low` = parked or nice to have.
-- `dependencies`: real task ids (`backlog task edit N --dep M`), never a label or a card name.
+- `dependencies`: real task ids (`backlog task edit N --dep M`, or `new_task.py --after <card key or TASK-N>`, which resolves a card key to its id), never a label or a card name in the file. `check.py` fails an id that is not a task and any cycle. A dependency is met when its card is Done or Verify; `board.py` shows `blocked by <cards>` and a READY list (open cards whose dependencies are all met).
 - `assignee`: the runner or agent type that does the work: `pro-runner` (bot defects only), `credit-runner` (docs, tooling, offline Go), `live-agent` (needs a live game instance), `user` (a user decision). Required on Proposed and In Progress; Deferred and Done cards may stay empty (a Done card keeps the runner when its result line says so).
 - `milestone`: the native Backlog.md mechanism, one per initiative: section "Milestones: one per initiative" below. `check.py` fails a `milestone:` that has no file, and a new card without one. V
 - Description: first line `Size: S|M|L` (S up to 4 h, M up to 8 h, L more), then a one-sentence why, and a `Done when:` line derived from the acceptance criteria. Do not invent facts.
@@ -58,7 +91,7 @@ Cutting merge conflicts (2026-11-24): queue only a clean worktree (`mergeq add` 
 
 `docs/cards.md` is generated and gitignored (TASK-116): it is not committed and nothing regenerates it for you. Run `python3 -I tools/backlog/cards_md.py --write` locally if you want to read it; CI only checks `cards_md.py --check` (the generator runs). If a merge of main reports a conflict in `docs/cards.md` (your branch still edits it), take the deletion: `git rm --cached docs/cards.md` and keep the file out of your commit.
 
-Creating a card: `python3 -I tools/backlog/new_task.py "<card>: <what>" --card <card> --owns <path> --component <c> --kind <k> [-l <area|track|tier|modifier>] [--priority medium] [--assignee credit-runner] [--size M] (--milestone m-N|"title" | --no-milestone "reason") [--dep TASK-N]`. `--component` and `--kind` are required (an old call without them stops with the allowed values); an unknown or retired label is refused. Fidelity cards: map docs/research/fidelity-cards.md. Dependencies are the `dependencies:` key, never a label.
+Creating a card: `python3 -I tools/backlog/new_task.py "<card>: <what>" --card <card> --owns <path> --component <c> --kind <k> [-l <area|track|tier|modifier>] [--priority medium] [--assignee credit-runner] [--size M] (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-N] [--verify live]`. `--component` and `--kind` are required (an old call without them stops with the allowed values); an unknown or retired label is refused. Fidelity cards: map docs/research/fidelity-cards.md. Dependencies are the `dependencies:` key, never a label.
 
 ## Milestones: one per initiative
 
@@ -169,19 +202,19 @@ Statuses and labels cannot be added by the CLI: hand-edit `backlog/config.yml`. 
 
 ## Drift report
 
-`python3 -I tools/backlog/drift.py [--repo DIR] [--ref origin/main] [--days 3]` is read-only (it never edits a task and exits 0 always). One line per finding, `<code> TASK-N <card> [<status>]: <what>`: A = Proposed/In Progress with every acceptance box ticked; B = Done with an unticked box; C = In Progress whose `owns:` paths have no commit on the ref in the last 14 days; D = a merge subject on the ref names the task (`Merge agent/<card>`, `task-N`) but the task is not Done; E = In Progress with no sign of life for 3 days (no unmerged commit on its `agent/<card>` or `branch:` ref, no open entry in the merge queue; a merged commit naming the card and commits to shared `owns:` paths do not count). `--json` prints one object `{"ref", "total", "counts": {"A".."E": n}, "ids": {"A".."E": [TASK-N, ...]}}` for a timer or loop. The dispatcher tick prints `DRIFT n tasks` plus the first three lines under `--delta` when the count changed. Tests: `python3 -I tools/backlog/test_drift.py`. V (ran on this repo and on a temp-repo fixture).
+`python3 -I tools/backlog/drift.py [--repo DIR] [--ref origin/main] [--days 3]` is read-only (it never edits a task and exits 0 always). One line per finding, `<code> TASK-N <card> [<status>]: <what>`: A = Proposed/In Progress with every acceptance box ticked; B = Done with an unticked box; C = In Progress whose `owns:` paths have no commit on the ref in the last 14 days; D = a merge subject on the ref names the task (`Merge agent/<card>`, `task-N`) but the task is not Done or Verify; F = Verify for more than 14 days (from `updated_date`, which the merge sets): run the live check and set Done, or reopen; E = In Progress with no sign of life for 3 days (no unmerged commit on its `agent/<card>` or `branch:` ref, no open entry in the merge queue; a merged commit naming the card and commits to shared `owns:` paths do not count). `--json` prints one object `{"ref", "total", "counts": {"A".."F": n}, "ids": {"A".."F": [TASK-N, ...]}}` for a timer or loop. The dispatcher tick prints `DRIFT n tasks` plus the first three lines under `--delta` when the count changed. Tests: `python3 -I tools/backlog/test_drift.py`. V (ran on this repo and on a temp-repo fixture).
 
 ## The board and the In Progress rule
 
 `backlog board` (the TUI) shows `TASK-N - title` columns; every id starts with `TASK-`, so the card key is hard to see. `backlog/config.yml` now sets `max_column_width: 60` (any positive integer is accepted by 1.55.3, default 80; V from the binary's config parser, the TUI itself needs a terminal and was not rendered here). `task_prefix` stays `task`: renaming the ids is out of scope.
 
-`python3 -I tools/backlog/board.py [--json] [--new 10] [--days 7] [--done-list 10]` prints a plain text board that leads with the card key: In Progress first (card, boxes, title, branch, last activity, merge-queue status from `~/.cache/d2-mergeq/queue.jsonl`, read-only), then Proposed and To Do counts with the newest cards, then the Done count of the last 7 days. Tests: `python3 -I tools/backlog/test_board.py`.
+`python3 -I tools/backlog/board.py [--json] [--new 10] [--days 7] [--done-list 10]` prints a plain text board that leads with the card key: In Progress first (card, boxes, title, branch, last activity, merge-queue status from `~/.cache/d2-mergeq/queue.jsonl`, read-only, and `blocked by` when a dependency is open), then QUEUED (open merge-queue entry), VERIFY (age in days, oldest first), READY (open cards with dependencies, all met), BLOCKED (open cards waiting on a dependency, with `blocked by`), then Proposed and To Do counts with the newest cards, then the Done count of the last 7 days. `--json` has the same keys (`queued`, `verify`, `ready`, `blocked`). `tools/backlog/plan.py` treats Queued as lane now and leaves Verify out like Done. Tests: `python3 -I tools/backlog/test_board.py`.
 
-`In Progress` means an ACTIVE branch (an unmerged commit on the card's `agent/<card>` or `branch:` ref, local or remote, in the last 3 days) or an OPEN entry in the merge queue; anything else is not In Progress. A merged commit that names the card is a merged slice, not activity. Everything else is one of: Done (merged, every box ticked, `result:` filled); `To Do` (a partially merged slice: some box ticked or its branch already merged, the rest is real future work; the card gets a line `remaining: <open boxes>`); or `Deferred` (parked, superseded or abandoned: a note says why). `python3 -I tools/backlog/reap_stale.py [--days 3] [--apply]` (dry run by default) applies it: drift.py category E is the same test (default `--days 3`; category C keeps its 14 days on the card's `owns:` paths). It moves a stale card to To Do when partially merged and to Deferred otherwise, appends the note line, and prints one line per card; set the card back to In Progress when work restarts. A card with no branch ref yet counts as active for 3 days from `created_date` (grace for a card just started) unless its branch is already merged. The first triage (2026-11-29) is in docs/probes/backlog-inprogress-2026-11-29.md. `check.py` also fails a card whose front matter repeats a key (the Backlog CLI and `backlog board` refuse such a card).
+`In Progress` means an ACTIVE branch (an unmerged commit on the card's `agent/<card>` or `branch:` ref, local or remote, in the last 3 days) that is not in the merge queue yet; an OPEN queue entry makes the card `Queued` (see "Statuses"), a merge makes it `Verify` or `Done`; anything else is not In Progress. A merged commit that names the card is a merged slice, not activity. Everything else is one of: Done (merged, every box ticked, `result:` filled); `To Do` (a partially merged slice: some box ticked or its branch already merged, the rest is real future work; the card gets a line `remaining: <open boxes>`); or `Deferred` (parked, superseded or abandoned: a note says why). `python3 -I tools/backlog/reap_stale.py [--days 3] [--apply]` (dry run by default) applies it: drift.py category E is the same test (default `--days 3`; category C keeps its 14 days on the card's `owns:` paths). It moves a stale card to To Do when partially merged and to Deferred otherwise, appends the note line, and prints one line per card; set the card back to In Progress when work restarts. A card with no branch ref yet counts as active for 3 days from `created_date` (grace for a card just started) unless its branch is already merged. The first triage (2026-11-29) is in docs/probes/backlog-inprogress-2026-11-29.md. `check.py` also fails a card whose front matter repeats a key (the Backlog CLI and `backlog board` refuse such a card).
 
 ## Status rules
 
-- A task is Done when its code or docs are merged on main AND every acceptance box that can be checked offline is ticked. A criterion that only a live run can satisfy is not left as an unticked box on a Done task: remove it (`task edit N --remove-ac`, or by hand) and carry it in the Implementation Notes as `merged, offline tested; live proof pending: <log line / gate>`. Say verified live or not in `result:`.
+- A task is Verify when merged with the live check still open (see "Statuses"), Done when its code or docs are merged on main AND every acceptance box that can be checked offline is ticked AND it was verified live or needs no live check. A criterion that only a live run can satisfy is not left as an unticked box on a Done task: remove it (`task edit N --remove-ac`, or by hand) and carry it in the Implementation Notes as `merged, offline tested; live proof pending: <log line / gate>`. Say verified live or not in `result:`.
 - A task stays In Progress while real work is open (an unbuilt slice, a drill row still to run, a verdict table still to fill).
 - A fix card for an upstream PR is Done when that PR is merged upstream (`gh pr list --repo psi29a/d2decomped --author shatteredeagle --state all`), the note names the PR number; it stays In Progress while the PR is only a draft or open.
 - `python3 -I tools/backlog/drift.py` (read-only, run it in the tick) reports the mismatches: A all boxes ticked but not Done, B Done with an unticked box, C no recent commit on owned paths, D merged branch but not Done. Fix them with `task edit`; do not leave a D line without a reason in the task's note.

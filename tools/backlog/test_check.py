@@ -210,6 +210,30 @@ class T(unittest.TestCase):
             self.assertEqual(len(w), 1, w)
             self.assertIn("bot.b", w[0])
 
+    def test_statuses_queued_verify_and_verify_key(self):
+        ok = [task(1, "a", "Queued"), task(2, "b", "Verify", asg="", size=False, extra="verify: live\n")]
+        self.assertEqual(self.run_dir(ok), [])
+        f = self.run_dir([task(1, "a", "Bogus"), task(2, "b", extra="verify: yes\n")])
+        self.assertEqual(len(f), 2, f)
+        self.assertIn("status 'Bogus'", f[0])
+        self.assertIn("Queued, Verify, Done", f[0])
+        self.assertIn("verify 'yes'", f[1])
+        # a Queued card still needs an assignee and the Size line, like In Progress
+        self.assertEqual(len(self.run_dir([task(1, "a", "Queued", asg="")])), 1)
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "tasks").mkdir()
+            (Path(d) / "config.yml").write_text('statuses: ["Proposed", "Done"]\n')
+            (Path(d) / "tasks/task-1 - x.md").write_text(task(1, "a", "Queued"))
+            self.assertIn("allowed: Proposed, Done", check.check(Path(d) / "tasks")[0])
+
+    def test_dependency_cycles(self):
+        dep = lambda *ids: "dependencies:\n" + "".join(f"  - TASK-{i}\n" for i in ids)
+        f = self.run_dir([task(1, "a", extra=dep(2)), task(2, "b", extra=dep(3)), task(3, "c", extra=dep(1)), task(4, "d", extra=dep(1))])
+        self.assertEqual(f, ["dependency cycle: TASK-1 -> TASK-2 -> TASK-3 -> TASK-1 (remove one dependency)"])
+        self.assertEqual(self.run_dir([task(1, "a", extra=dep(1))]), ["dependency cycle: TASK-1 -> TASK-1 (remove one dependency)"])
+        self.assertEqual(self.run_dir([task(1, "a", extra=dep(2, 3)), task(2, "b", extra=dep(3)), task(3, "c")]), [])
+        self.assertEqual(check.dep_cycles({"A": ["B"], "B": ["A"], "C": ["A"]}), [["A", "B"]])
+
 
 if __name__ == "__main__":
     unittest.main()

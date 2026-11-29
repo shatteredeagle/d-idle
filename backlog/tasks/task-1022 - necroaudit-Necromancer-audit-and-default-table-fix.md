@@ -1,7 +1,7 @@
 ---
 id: TASK-1022
 title: 'necroaudit: Necromancer audit and default table fix'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-26T19:15:00Z'

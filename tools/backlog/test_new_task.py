@@ -131,6 +131,27 @@ class T(unittest.TestCase):
                 new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--branch", "agent/whatever"],
                               run=lambda *a, **k: self.fail("CLI must not run"), tasks_dir=d, milestones_dir=ms)
 
+    def test_after_resolves_card_keys_and_verify_key(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "task-1 - a.md").write_text("---\nid: TASK-1\ntitle: 'alpha: x'\n---\n")
+            (Path(d) / "task-2 - b.md").write_text("---\nid: TASK-2\ntitle: 'b: x'\ncard: beta\n---\n")
+            self.assertEqual(new_task.resolve_after(d, ["alpha", "beta", "task-2", "TASK-1"]), (["TASK-1", "TASK-2"], []))
+            self.assertEqual(new_task.resolve_after(d, ["nope"]), ([], ["nope"]))
+            f = Path(d) / "task-9 - x.md"
+            f.write_text(FM)
+            calls = []
+
+            def run(cmd, **kw):
+                calls.append(cmd)
+                return SimpleNamespace(returncode=0, stdout=f"File: {f}\n", stderr="")
+            new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--after", "alpha", "--dep", "TASK-2",
+                           "--verify", "live", "--no-milestone", "test", "--branch", "agent/c"], run=run, tasks_dir=d)
+            self.assertEqual([calls[0][i + 1] for i, x in enumerate(calls[0]) if x == "--dep"], ["TASK-1", "TASK-2"])
+            self.assertIn("verify: live\n", f.read_text())
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--after", "nope"],
+                              run=lambda *a, **k: self.fail("CLI must not run"), tasks_dir=d)
+
     def test_owns_required(self):
         with self.assertRaises(SystemExit):
             new_task.main(["t", "--card", "c", "--component", "bot", "--kind", "bug"])

@@ -5,7 +5,7 @@ title: >-
   Combine, the fork's deterministic result or The cube cannot do this one yet,
   typed refusals), revealed by ladder row uicube when the hero holds the
   Horadric Cube
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T09:11:00Z'
@@ -16,6 +16,8 @@ labels:
 milestone: m-5
 dependencies:
   - TASK-1224
+  - TASK-1212
+  - TASK-1223
 priority: medium
 ordinal: 577000
 card: "cubeui"

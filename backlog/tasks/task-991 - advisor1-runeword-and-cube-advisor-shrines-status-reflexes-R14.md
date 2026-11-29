@@ -1,7 +1,7 @@
 ---
 id: TASK-991
 title: 'advisor1: runeword and cube advisor, shrines, status reflexes (R14)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-26T03:59:00Z'

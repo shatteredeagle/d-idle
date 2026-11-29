@@ -32,6 +32,17 @@ class T(unittest.TestCase):
         d = self.repo(card(1), card(2, boxes=("[x] a", "[ ] live drill on i2")), card(3, branch="agent/other", result=None))
         self.assertEqual(cardstate.run(d, "agent/x"), ([], 2))
 
+    def test_dod_items_warn_only(self):
+        dod = "\n## Definition of Done\n<!-- DOD:BEGIN -->\n- [x] #1 tests run\n- [ ] #2 docs updated\n<!-- DOD:END -->\n"
+        d = self.repo(card(1) + dod, card(2))
+        self.assertEqual(cardstate.run(d, "agent/x"), ([], 2))
+        self.assertEqual(cardstate.dod(d, "agent/x"), ["TASK-1 c1: DoD #2 unticked: docs updated"])
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {"CARDSTATE_STRICT": "1"}), contextlib.redirect_stdout(out):
+            rc = cardstate.main(["--repo", d, "--branch", "agent/x"])
+        self.assertEqual(rc, 0)  # DoD never fails, also under strict
+        self.assertIn("WARN cardstate: TASK-1 c1: DoD #2 unticked: docs updated", out.getvalue())
+
     def test_missing_result_and_open_box(self):
         lines, n = cardstate.run(self.repo(card(1, result="''", boxes=("[x] a", "[ ] write the doc"))), "agent/x")
         self.assertEqual(n, 1)

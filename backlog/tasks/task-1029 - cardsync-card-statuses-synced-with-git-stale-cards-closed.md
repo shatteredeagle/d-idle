@@ -1,7 +1,7 @@
 ---
 id: TASK-1029
 title: 'cardsync: card statuses synced with git, stale cards closed'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T02:03:00Z'

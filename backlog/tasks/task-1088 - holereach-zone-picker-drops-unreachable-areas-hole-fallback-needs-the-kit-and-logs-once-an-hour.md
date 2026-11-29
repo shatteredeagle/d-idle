@@ -3,7 +3,7 @@ id: TASK-1088
 title: >-
   holereach: zone picker drops unreachable areas, hole fallback needs the kit
   and logs once an hour
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T02:36:00Z'

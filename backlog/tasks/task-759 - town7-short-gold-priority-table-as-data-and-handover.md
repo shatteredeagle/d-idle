@@ -1,7 +1,7 @@
 ---
 id: TASK-759
 title: 'town7: short-gold priority table as data and handover'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-21T04:52:00Z'

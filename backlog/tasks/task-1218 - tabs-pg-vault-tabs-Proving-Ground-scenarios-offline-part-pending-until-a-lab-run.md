@@ -12,7 +12,8 @@ labels:
   - watch
   - chore
 milestone: m-5
-dependencies: []
+dependencies:
+  - TASK-1211
 priority: medium
 ordinal: 573000
 card: "tabs-pg"

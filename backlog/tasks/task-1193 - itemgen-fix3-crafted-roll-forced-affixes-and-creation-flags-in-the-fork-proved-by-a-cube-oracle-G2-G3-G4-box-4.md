@@ -3,7 +3,7 @@ id: TASK-1193
 title: >-
   itemgen-fix3: crafted roll, forced affixes and creation flags in the fork,
   proved by a cube oracle (G2, G3, G4 box 4)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:28:00Z'

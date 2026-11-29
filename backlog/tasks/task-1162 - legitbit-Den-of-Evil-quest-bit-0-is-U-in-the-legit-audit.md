@@ -1,7 +1,7 @@
 ---
 id: TASK-1162
 title: 'legitbit: Den of Evil quest bit 0 is U in the legit audit'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T21:05:00Z'

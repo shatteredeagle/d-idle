@@ -1,7 +1,7 @@
 ---
 id: TASK-1094
 title: 'fix3: review 3 fixes (pack stance, recovery area, band, aura, corpses)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T03:41:00Z'

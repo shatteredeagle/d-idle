@@ -3,7 +3,7 @@ id: TASK-1086
 title: >-
   devupdatefix: dev-update works when labrun is local, stages per run, names its
   host
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T02:06:00Z'

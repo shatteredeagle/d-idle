@@ -1,7 +1,7 @@
 ---
 id: TASK-1208
 title: 'forkcube: read-only fork verb cube make and the d2dctl client'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:18:00Z'

@@ -3,7 +3,7 @@ id: TASK-1216
 title: >-
   tabshop: vault tab shop orders paid with stash gold (plain tabs, affinity
   tiers, currency tabs and cap tiers), journal, idempotent POST /api/vault/shop
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T06:52:00Z'
@@ -12,7 +12,8 @@ labels:
   - bot
   - feature
 milestone: m-5
-dependencies: []
+dependencies:
+  - TASK-1204
 priority: medium
 ordinal: 572000
 card: "tabshop"

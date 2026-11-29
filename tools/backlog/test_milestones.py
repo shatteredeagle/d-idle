@@ -38,6 +38,15 @@ class T(unittest.TestCase):
         order = [m["id"] for m in milestones.summary(d)]
         self.assertLess(order.index("m-5"), order.index("m-0"))  # m-0 is all Done: listed after the active ones
 
+    def test_queued_and_verify_are_counted_not_done(self):
+        d = repo(self, cards=[(1, card(1, "a: x", milestone="m-5")), (2, card(2, "b: x", status="Queued", milestone="m-5")),
+                              (3, card(3, "c: x", status="Verify", milestone="m-5")), (4, card(4, "d: x", status="Verify", milestone="m-5"))], rows=[])
+        v = {m["id"]: m for m in milestones.summary(d)}["m-5"]
+        self.assertEqual((v["total"], v["done"], v["queued"], v["verify"], v["percent"]), (4, 1, 1, 2, 25))
+        self.assertEqual(v["next"], ["TASK-2 b"])
+        self.assertIn("1 queued, 2 to verify", milestones.board_header(d)[0])
+        self.assertIn("| 1 | 2 |", milestones.markdown(milestones.summary(d), []))
+
     def test_dark_now_sorted_by_review_by(self):
         d = fixture(self)
         self.assertEqual([r["name"] for r in milestones.dark_now(d)], ["loot.a", "loot.b", "town.c"])

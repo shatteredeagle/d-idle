@@ -41,6 +41,28 @@ class Board(unittest.TestCase):
         subprocess.run(["git", "add", "-A"], cwd=self.r, check=True)
         subprocess.run(G + ["commit", "-q", "--allow-empty", "-m", msg], cwd=self.r, check=True)
 
+    def test_queued_verify_ready_blocked(self):
+        self.put("q", "Queued")
+        self.put("v", "Verify", updated="2026-11-20T00:00:00Z")
+        self.put("open", "Proposed")
+        self.put("waits", "Proposed")
+        self.put("free", "To Do")
+        self.put("gone", "Done")
+        deps = {4: ["TASK-3", "TASK-2"], 5: ["TASK-2", "TASK-6"]}  # waits: on open (open) and v (Verify); free: on v and gone
+        for n, ds in deps.items():
+            f = self.r / "backlog" / "tasks" / ("task-%d - x.md" % n)
+            f.write_text(f.read_text().replace("owns: []\n", "owns: []\ndependencies:\n" + "".join("  - %s\n" % d for d in ds)))
+        self.commit("t")
+        now = 1795953600  # 2026-11-29 12:00 UTC
+        b = board.build(self.r, "main", now=now, queue={"agent/q": {"status": "queued"}})
+        self.assertEqual([(r["card"], r["queue"]) for r in b["queued"]], [("q", "queued")])
+        self.assertEqual([(r["card"], r["age"]) for r in b["verify"]], [("v", 9)])
+        self.assertEqual([r["card"] for r in b["ready"]], ["free"])
+        self.assertEqual([(r["card"], r["blocked_by"]) for r in b["blocked"]], [("waits", ["open"])])
+        out = board.text(b)
+        for s in ("QUEUED (1)", "VERIFY (1)", "  9d ", "READY (1)", "BLOCKED (1)", "(blocked by open)"):
+            self.assertIn(s, out)
+
     def test_board_sections_and_card_first(self):
         self.put("live", "In Progress")
         self.put("newer", "Proposed", created="2026-11-28T00:00:00Z")

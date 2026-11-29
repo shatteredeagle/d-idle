@@ -3,7 +3,7 @@ id: TASK-1209
 title: >-
   forkintegrate: one fork integration branch didle/integrate-20261129 (rebase
   line + atomic save + item generator fixes + cube make)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:33:00Z'

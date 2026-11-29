@@ -25,7 +25,7 @@ from milestone_map import load_milestones  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 DOC = "docs/MILESTONES.md"
 DARK_OPEN = ("dark", "trial", "enabled", "by_design")
-NEXT_ORDER = {"In Progress": 0, "To Do": 1, "Proposed": 2}
+NEXT_ORDER = {"In Progress": 0, "Queued": 0, "To Do": 1, "Proposed": 2}
 PRIO = {"high": 0, "medium": 1, "low": 2}
 
 
@@ -75,6 +75,8 @@ def summary(root):
             "total": len(cs),
             "done": done,
             "in_progress": st.count("In Progress"),
+            "queued": st.count("Queued"),
+            "verify": st.count("Verify"),
             "todo": st.count("To Do") + st.count("Proposed"),
             "deferred": st.count("Deferred"),
             "percent": round(100 * done / len(cs)) if cs else 0,
@@ -96,7 +98,7 @@ def dark_now(root):
 
 def board_header(root=ROOT):
     """Short milestone summary lines for the top of tools/backlog/board.py (active milestones only)."""
-    return [f"{m['id']} {m['name']}: {m['done']}/{m['total']} done ({m['percent']}%), {m['in_progress']} in progress, {m['todo']} to do"
+    return [f"{m['id']} {m['name']}: {m['done']}/{m['total']} done ({m['percent']}%), {m['in_progress']} in progress, {m['queued']} queued, {m['verify']} to verify, {m['todo']} to do"
             for m in summary(root) if m["total"] and m["done"] < m["total"]]
 
 
@@ -122,13 +124,13 @@ def text(ms, dark, show_all=False):
                      f"{one_line(r['enable_criteria'], 110)}")
     if not dark:
         lines.append("  (nothing dark)")
-    lines += ["", f"{'milestone':<38} {'total':>5} {'done':>5} {'prog':>5} {'todo':>5} {'%':>4} {'newest':<10} {'boxes':>5}  next"]
+    lines += ["", f"{'milestone':<38} {'total':>5} {'done':>5} {'prog':>5} {'queu':>5} {'veri':>5} {'todo':>5} {'%':>4} {'newest':<10} {'boxes':>5}  next"]
     hidden = 0
     for m in ms:
         if not show_all and m["total"] and m["done"] == m["total"]:
             hidden += 1
             continue
-        lines.append(f"{(m['id'] + ' ' + m['name'])[:38]:<38} {m['total']:>5} {m['done']:>5} {m['in_progress']:>5} {m['todo']:>5} "
+        lines.append(f"{(m['id'] + ' ' + m['name'])[:38]:<38} {m['total']:>5} {m['done']:>5} {m['in_progress']:>5} {m['queued']:>5} {m['verify']:>5} {m['todo']:>5} "
                      f"{m['percent']:>3}% {m['newest']:<10} {m['open_boxes']:>5}  {', '.join(m['next']) or '-'}")
     if hidden:
         lines.append(f"({hidden} finished milestone(s) hidden, --all shows them)")
@@ -150,10 +152,10 @@ def markdown(ms, dark):
     out += [f"| {r['name']} | {r['status']} | {r['dark_since']} | {r['review_by']} | {cell(r['enable_criteria'])} |" for r in dark] or ["| (none) | | | | |"]
     out += ["", "## Milestones", "",
             "Active first (newest card first), then the finished ones. `boxes` = open acceptance boxes of the cards not Done.", "",
-            "| Milestone | Cards | Done | In Progress | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |",
-            "|---|---|---|---|---|---|---|---|---|"]
+            "| Milestone | Cards | Done | In Progress | Queued | Verify | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |",
+            "|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in ms:
-        out.append(f"| {m['id']} {cell(m['name'])} | {m['total']} | {m['done']} | {m['in_progress']} | {m['todo']} | {m['percent']}% | "
+        out.append(f"| {m['id']} {cell(m['name'])} | {m['total']} | {m['done']} | {m['in_progress']} | {m['queued']} | {m['verify']} | {m['todo']} | {m['percent']}% | "
                    f"{m['newest']} | {m['open_boxes']} | {cell(', '.join(m['next'])) or '-'} |")
     out += ["", "Look one up: `python3 -I tools/backlog/milestones.py`, `backlog milestone list`, or `backlog task list -m <id> --plain`.", ""]
     return "\n".join(out)

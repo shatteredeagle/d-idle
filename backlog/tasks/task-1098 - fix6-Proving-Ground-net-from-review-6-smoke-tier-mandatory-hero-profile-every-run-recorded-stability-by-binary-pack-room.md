@@ -3,7 +3,7 @@ id: TASK-1098
 title: >-
   fix6: Proving Ground net from review 6: smoke tier, mandatory hero profile,
   every run recorded, stability by binary, pack room
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T03:48:00Z'

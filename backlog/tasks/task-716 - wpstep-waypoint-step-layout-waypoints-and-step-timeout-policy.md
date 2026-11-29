@@ -1,7 +1,7 @@
 ---
 id: TASK-716
 title: 'wpstep: waypoint step layout waypoints and step timeout policy'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-21T04:38:00Z'

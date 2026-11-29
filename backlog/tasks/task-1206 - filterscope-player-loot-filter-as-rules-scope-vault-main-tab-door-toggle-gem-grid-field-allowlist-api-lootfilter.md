@@ -3,7 +3,7 @@ id: TASK-1206
 title: >-
   filterscope: player loot filter as rules scope vault (main-tab door), toggle,
   gem grid, field allowlist, /api/lootfilter
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:11:00Z'

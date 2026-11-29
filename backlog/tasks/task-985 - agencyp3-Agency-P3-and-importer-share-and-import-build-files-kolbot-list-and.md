@@ -3,7 +3,7 @@ id: TASK-985
 title: >-
   agencyp3: Agency P3 and importer: share and import build files, kolbot list
   and
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-26T03:57:00Z'

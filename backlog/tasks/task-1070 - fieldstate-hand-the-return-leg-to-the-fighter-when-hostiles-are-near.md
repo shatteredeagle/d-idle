@@ -1,7 +1,7 @@
 ---
 id: TASK-1070
 title: 'fieldstate: hand the return leg to the fighter when hostiles are near'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T21:55:00Z'

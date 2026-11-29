@@ -9,7 +9,7 @@ the new file, then runs check.py. Stdlib only; run from the repo root.
       --component bot --kind bug \
       [--owns more] [--exclusive instance:i2] [--contracts docs/contracts/x.md] \
       [-l T0|tester|d2d-skills|..] [-s Proposed] [--priority medium] [--assignee credit-runner] \
-      [--size M] (--milestone m-N|"title" | --no-milestone "reason") [--dep TASK-5] [--lane next] [--due 2026-12-01] [--epic epic-act1] [--ac "step"]... [-d "why, then Done when"]
+      [--size M] (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-5] [--verify live] [--lane next] [--due 2026-12-01] [--epic epic-act1] [--ac "step"]... [-d "why, then Done when"]
       [--branch agent/x]
 
 `branch:` is written from the current git branch when it is agent/*, or from --branch. A harness worktree branch
@@ -80,14 +80,36 @@ def siblings(tasks_dir, branch):
     return out
 
 
+def resolve_after(tasks_dir, refs):
+    """Card keys or TASK-N -> task ids (for --after). -> (ids, unknown refs). A card key matches the `card:` key, else the title prefix."""
+    by_id, by_card = {}, {}
+    for f in sorted(Path(tasks_dir).glob("task-*.md")) if refs else []:
+        fm = scheme.parse(f)
+        if not fm:
+            continue
+        tid = fm.get("id", "").upper()
+        by_id[tid] = tid
+        for c in (fm.get("card"), fm.get("title", "").split(":", 1)[0].strip()):
+            if c:
+                by_card.setdefault(c, tid)
+    ids, bad = [], []
+    for r in refs:
+        tid = by_id.get(r.upper()) or by_card.get(r)
+        if tid:
+            ids.append(tid) if tid not in ids else None
+        else:
+            bad.append(r)
+    return ids, bad
+
+
 def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None, branch=None,
-                no_milestone=None):
+                no_milestone=None, verify=None):
     out = [f"card: {dq(card)}"]
     if no_milestone:
         out.append(f"no_milestone: {dq(no_milestone)}")
     if branch:
         out.append(f"branch: {branch}")
-    for k, v in (("lane", lane), ("due", due), ("epic", epic), ("ship", ship), ("evidence", evidence)):
+    for k, v in (("lane", lane), ("due", due), ("epic", epic), ("ship", ship), ("evidence", evidence), ("verify", verify)):
         if v:
             out.append(f"{k}: {yaml_value(v)}")
     for key, vals in (("owns", owns), ("exclusive", exclusive), ("contracts", contracts)):
@@ -157,7 +179,9 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     ms = ap.add_mutually_exclusive_group()
     ms.add_argument("--milestone", help="id (m-5) or title; default from the branch name (milestone_map.BRANCH_PREFIX)")
     ms.add_argument("--no-milestone", metavar="REASON", help="no milestone fits: say why (written as no_milestone:)")
-    ap.add_argument("--dep", "--depends", action="append", default=[], help="native dependencies: task ids that must be Done first (plan.py marks the card blocked)")
+    ap.add_argument("--dep", "--depends", "--after", action="append", default=[],
+                    help="native dependencies: card keys or TASK-N that must be Done or Verify first (board.py lists the card as blocked until then)")
+    ap.add_argument("--verify", choices=sorted(scheme.VERIFY), help="live: merged work goes to Verify (not Done) until someone checks it live")
     ap.add_argument("--lane", default="next", choices=sorted(scheme.LANES), help="planning lane (default next)")
     ap.add_argument("--due", help="YYYY-MM-DD")
     ap.add_argument("--epic", help="parent epic card id")
@@ -181,6 +205,9 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         ap.error("--ship dark needs --knob")
     if a.branch and not BRANCH.fullmatch(a.branch):
         ap.error(f"--branch must look like agent/<name>, not {a.branch!r}")
+    deps, unknown = resolve_after(tasks_dir, a.dep)
+    if unknown:
+        ap.error(f"--after/--dep {unknown}: no card key or task id like that in {tasks_dir}")
     branch, note = pick_branch(a.branch, "" if a.branch else git_branch())
     if note:
         sys.stderr.write(note + "\n")
@@ -195,7 +222,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     cmd = ["backlog", "task", "create", a.title, "-s", a.status, "--plain", "-a", a.assignee]
     for x in [a.component, a.kind] + a.label:
         cmd += ["-l", x]
-    for x in a.dep:
+    for x in deps:
         cmd += ["--dep", x]
     if milestone:
         cmd += ["--milestone", milestone]
@@ -209,7 +236,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         return 1
     path = created_path(r.stdout)
     path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob, branch,
-                                                                       a.no_milestone))))
+                                                                       a.no_milestone, a.verify))))
     bad = scheme.yaml_findings(scheme.front_matter(path) or "")
     if bad:
         sys.stderr.write(f"{path}: front matter is not valid YAML: {bad}\n")

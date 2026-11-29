@@ -3,7 +3,7 @@ id: TASK-1227
 title: >-
   loadoutexec: one seam where a loadout writes the Fighter's rotation,
   delivery-type tactics as data
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T10:10:00Z'

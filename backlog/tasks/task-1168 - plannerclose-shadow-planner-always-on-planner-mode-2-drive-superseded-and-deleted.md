@@ -3,7 +3,7 @@ id: TASK-1168
 title: >-
   plannerclose: shadow planner always on, planner mode 2 drive superseded and
   deleted
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T23:49:00Z'

@@ -4,7 +4,7 @@ title: >-
   cubewire: wire the vault cube desk into d2bot (Desk, Observe from snapshots,
   Resume at the vault step, /api/vault/cube routes) and close the
   Release-then-Discard gap with Store.Consume
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T09:04:00Z'
@@ -13,7 +13,8 @@ labels:
   - bot
   - feature
 milestone: m-5
-dependencies: []
+dependencies:
+  - TASK-1223
 priority: medium
 ordinal: 576000
 card: "cubewire"

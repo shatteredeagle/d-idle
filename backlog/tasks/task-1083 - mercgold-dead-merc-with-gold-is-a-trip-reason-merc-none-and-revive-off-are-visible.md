@@ -3,7 +3,7 @@ id: TASK-1083
 title: >-
   mercgold: dead merc with gold is a trip reason, merc none and revive-off are
   visible
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T00:17:00Z'

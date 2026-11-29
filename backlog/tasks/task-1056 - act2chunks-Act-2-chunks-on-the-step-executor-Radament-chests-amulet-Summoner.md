@@ -3,7 +3,7 @@ id: TASK-1056
 title: >-
   act2chunks: Act 2 chunks on the step executor (Radament, chests, amulet,
   Summoner)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T19:08:00Z'

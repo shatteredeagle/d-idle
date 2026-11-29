@@ -4,7 +4,7 @@ title: >-
   tabwire: the recorder runs the vault tab chain (dry run before walking, AddAt,
   miss nowhere, seen vault_nowhere, vault fill line), twin hook and filter and
   appetite routes
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:43:00Z'
@@ -13,7 +13,10 @@ labels:
   - bot
   - feature
 milestone: m-5
-dependencies: []
+dependencies:
+  - TASK-1204
+  - TASK-1205
+  - TASK-1206
 priority: medium
 ordinal: 570000
 card: "tabwire"

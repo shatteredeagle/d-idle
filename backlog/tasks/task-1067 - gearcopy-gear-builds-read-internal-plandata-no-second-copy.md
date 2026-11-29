@@ -1,7 +1,7 @@
 ---
 id: TASK-1067
 title: 'gearcopy: gear builds read internal/plandata, no second copy'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T21:30:00Z'

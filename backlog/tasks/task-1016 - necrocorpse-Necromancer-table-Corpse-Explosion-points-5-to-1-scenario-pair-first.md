@@ -3,7 +3,7 @@ id: TASK-1016
 title: >-
   necrocorpse: Necromancer table: Corpse Explosion points 5 to 1, scenario pair
   first
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-26T19:13:00Z'

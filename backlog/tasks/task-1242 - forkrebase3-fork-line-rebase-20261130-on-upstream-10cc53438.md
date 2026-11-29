@@ -1,7 +1,7 @@
 ---
 id: TASK-1242
 title: 'forkrebase3: fork line rebase-20261130 on upstream 10cc53438'
-status: Done
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-11-29T14:51:00Z'

@@ -3,7 +3,7 @@ id: TASK-1212
 title: >-
   tabui: vault page becomes stash tabs (tab bar, footprint grid, drag to move,
   stacks, Old vault shelf, list over all tabs)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T06:00:00Z'
@@ -12,7 +12,8 @@ labels:
   - watch
   - feature
 milestone: m-5
-dependencies: []
+dependencies:
+  - TASK-1210
 priority: medium
 ordinal: 570000
 card: "tabui"

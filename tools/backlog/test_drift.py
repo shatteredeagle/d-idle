@@ -51,6 +51,17 @@ class Drift(unittest.TestCase):
         out = self.rep()
         self.assertEqual([l for l in out if l.startswith("A ")], ["A TASK-1 one [In Progress]: all 2 acceptance boxes ticked"])
 
+    def test_f_verify_too_long_and_d_accepts_verify(self):
+        for n, upd in ((1, "2026-11-01 10:00"), (2, "2026-11-25 10:00")):
+            (self.r / "backlog" / "tasks" / ("task-%d - x.md" % n)).write_text(
+                task(n, "v%d" % n, "Verify", [1]).replace("---\n\n", "updated_date: '%s'\n---\n\n" % upd, 1))
+        self.commit("t")
+        subprocess.run(G + ["commit", "-q", "--allow-empty", "-m", "Merge agent/v1: x"], cwd=self.r, check=True)
+        now = 1795953600  # 2026-11-29 12:00 UTC
+        out = drift.report(self.r, "main", 14, queue={}, now=now)
+        self.assertEqual(out, ["F TASK-1 v1 [Verify]: in Verify for 28 days (merged, not checked live): run the live check, then -s Done with a verified: line"])
+        self.assertEqual(drift.as_json(out, "main")["counts"]["F"], 1)
+
     def test_b_done_with_unticked(self):
         self.put(1, "one", "Done", [1, 0, 0])
         self.put(2, "two", "Done", [1])
@@ -105,7 +116,7 @@ class Drift(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         j = json.loads(r.stdout)
         self.assertEqual(j["total"], len(lines))
-        self.assertEqual(j["counts"], {"A": 1, "B": 0, "C": 0, "D": 2, "E": 1})
+        self.assertEqual(j["counts"], {"A": 1, "B": 0, "C": 0, "D": 2, "E": 1, "F": 0})
         self.assertEqual(j["ids"]["A"], ["TASK-2"])
         self.assertEqual(sorted(j["ids"]["D"]), ["TASK-1", "TASK-2"])
 

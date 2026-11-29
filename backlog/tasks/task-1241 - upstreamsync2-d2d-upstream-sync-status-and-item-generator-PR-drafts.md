@@ -1,7 +1,7 @@
 ---
 id: TASK-1241
 title: 'upstreamsync2: d2d upstream sync status and item generator PR drafts'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T14:39:00Z'

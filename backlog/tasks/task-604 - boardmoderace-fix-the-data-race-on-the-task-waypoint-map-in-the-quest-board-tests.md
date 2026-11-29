@@ -1,7 +1,7 @@
 ---
 id: TASK-604
 title: 'boardmoderace: fix the data race on the task waypoint map in the quest board tests'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-17T09:34:00Z'

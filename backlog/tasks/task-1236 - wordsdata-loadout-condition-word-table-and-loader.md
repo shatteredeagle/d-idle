@@ -10,7 +10,8 @@ labels:
   - bot
   - feature
 milestone: m-6
-dependencies: []
+dependencies:
+  - TASK-1227
 priority: medium
 ordinal: 583000
 card: "wordsdata"

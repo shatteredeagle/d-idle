@@ -3,7 +3,7 @@ id: TASK-1090
 title: >-
   farmresetretire: farm loop always on (flip bot.farmReset to default, remove
   the gate)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T02:48:00Z'

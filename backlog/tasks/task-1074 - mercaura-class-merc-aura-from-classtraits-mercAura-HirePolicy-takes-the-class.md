@@ -3,7 +3,7 @@ id: TASK-1074
 title: >-
   mercaura: class merc aura from classtraits mercAura (HirePolicy takes the
   class)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T22:38:00Z'

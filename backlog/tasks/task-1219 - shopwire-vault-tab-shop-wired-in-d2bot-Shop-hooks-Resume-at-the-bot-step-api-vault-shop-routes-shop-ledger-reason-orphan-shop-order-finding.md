@@ -3,7 +3,7 @@ id: TASK-1219
 title: >-
   shopwire: vault tab shop wired in d2bot (Shop hooks, Resume at the bot step,
   /api/vault/shop routes), shop ledger reason, orphan-shop-order finding
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T07:03:00Z'

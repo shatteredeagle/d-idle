@@ -13,7 +13,8 @@ labels:
   - watch
   - feature
 milestone: m-5
-dependencies: []
+dependencies:
+  - TASK-1211
 priority: medium
 ordinal: 571000
 card: "revealoverlay"

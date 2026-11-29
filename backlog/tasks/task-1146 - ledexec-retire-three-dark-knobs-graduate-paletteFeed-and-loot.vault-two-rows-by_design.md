@@ -3,7 +3,7 @@ id: TASK-1146
 title: >-
   ledexec: retire three dark knobs, graduate paletteFeed and loot.vault, two
   rows by_design
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T14:19:00Z'

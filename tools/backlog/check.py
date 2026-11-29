@@ -19,6 +19,8 @@ Rules, for every card in backlog/tasks (archived cards live elsewhere):
   - `branch:`, when set, is agent/<name>; several cards may share one branch (a branch group, docs/backlog-howto.md
     "One branch, many cards"); `partial: true` needs a non-empty `partial_reason:` line
   - card ids (the part of the title before the first colon) are unique; task ids (TASK-N) are unique
+  - `status` is one of backlog/config.yml `statuses`; `verify:`, when set, is `live` (auto-done then sets Verify, not Done, at merge;
+    docs/backlog-howto.md "Statuses"); dependencies form no cycle (a card waiting on itself never becomes READY)
   - the front matter is valid YAML (yaml_findings: an unquoted value with ': ' in it, an unclosed quote, two keys glued on one
     line); the Backlog CLI answers "Task N not found" for such a card, so it can never be closed
 Exit 0 when clean, 1 when there are findings. Standard library only.
@@ -29,8 +31,11 @@ import sys
 from datetime import date
 from pathlib import Path
 
-OPEN = {"Proposed", "To Do", "Deferred", "In Progress"}
-ACTIVE = {"Proposed", "To Do", "In Progress"}
+OPEN = {"Proposed", "To Do", "Deferred", "In Progress", "Queued"}
+ACTIVE = {"Proposed", "To Do", "In Progress", "Queued"}
+CLOSED = {"Done", "Verify"}  # merged; Verify = code-complete with the live check still open (a dependency on it is satisfied)
+STATUSES = ["Proposed", "To Do", "Deferred", "In Progress", "Queued", "Verify", "Done"]  # fallback when config.yml has no list
+VERIFY = {"live"}
 COMPONENTS = {"bot", "d2d", "container", "watch", "ops", "docs"}
 KINDS = {"feature", "bug", "probe", "oracle", "drill", "research", "chore", "readonly", "d2d-measure", "model-check", "upstream-pr", "bot-fix"}
 D2D_AREAS = {"d2d-" + x for x in ("combat skills monsters items loot town vendor movement pathing levels network time data ui".split())}
@@ -191,7 +196,7 @@ def lane_findings(fname, card, fm):
             out.append(f"{fname}: {card} has due {due!r}, needs a real YYYY-MM-DD date")
     if "epic" in fm and not fm["epic"].strip():
         out.append(f"{fname}: {card} has an empty epic key")
-    if lane in ("parked", "waiting-owner") and fm.get("status") != "Done" and not fm.get("lane_note", "").strip():
+    if lane in ("parked", "waiting-owner") and fm.get("status") not in CLOSED and not fm.get("lane_note", "").strip():
         out.append(f"{fname}: {card} is in lane {lane} and needs a lane_note reason line")
     return out
 
@@ -236,6 +241,39 @@ def task_number(tid):
     return int(m.group(1)) if m else 0
 
 
+def config_statuses(tasks_dir):
+    """The `statuses:` list of backlog/config.yml next to tasks_dir; STATUSES when the file or the key is missing."""
+    f = Path(tasks_dir).parent / "config.yml"
+    m = re.search(r"^statuses:\s*\[(.*)\]\s*$", f.read_text(), re.M) if f.is_file() else None
+    return [x.strip().strip("\"'") for x in m.group(1).split(",") if x.strip()] if m else list(STATUSES)
+
+
+def dep_cycles(graph):
+    """Cycles of a {id: [dependency ids]} graph, each once, as a list of ids starting at its smallest id."""
+    out, seen, state = [], set(), {}
+
+    def visit(n, path):
+        state[n] = 1
+        path.append(n)
+        for d in graph.get(n, []):
+            if state.get(d) == 1:
+                cyc = path[path.index(d):]
+                k = cyc.index(min(cyc))
+                cyc = cyc[k:] + cyc[:k]
+                if tuple(cyc) not in seen:
+                    seen.add(tuple(cyc))
+                    out.append(cyc)
+            elif d in graph and not state.get(d):
+                visit(d, path)
+        path.pop()
+        state[n] = 2
+
+    for n in sorted(graph):
+        if not state.get(n):
+            visit(n, [])
+    return out
+
+
 def check(tasks_dir, ledger_dir=None):
     findings, seen, ids = [], {}, {}
     rows = ledger_names(ledger_dir if ledger_dir is not None else Path(tasks_dir).resolve().parents[1] / "data" / "darklaunch")
@@ -246,6 +284,7 @@ def check(tasks_dir, ledger_dir=None):
     milestones = {re.match(r"(m-\d+)", f.name).group(1) for f in ms_dir.glob("m-*.md")} if ms_dir.is_dir() else None
     parsed = [(f, parse(f)) for f in files]
     known_ids = {fm.get("id", "").upper() for _, fm in parsed if fm}
+    statuses = config_statuses(tasks_dir)
     for f, fm in parsed:
         if fm is None:
             findings.append(f"{f.name}: no frontmatter")
@@ -286,6 +325,10 @@ def check(tasks_dir, ledger_dir=None):
                 findings.append(f"{f.name}: {card} ({fm.get('status')}) has no assignee")
             if not re.fullmatch(r"Size: [SML]\b.*", first_desc_line(f)):
                 findings.append(f"{f.name}: {card} ({fm.get('status')}) needs 'Size: S|M|L' as the first line of the description")
+        if fm.get("status") not in statuses:
+            findings.append(f"{f.name}: {card} has status {fm.get('status')!r}, allowed: {', '.join(statuses)}")
+        if "verify" in fm and fm["verify"] not in VERIFY:
+            findings.append(f"{f.name}: {card} has verify {fm['verify']!r}, allowed: live")
         findings += lane_findings(f.name, card, fm)
         findings += ship_findings(f.name, card, fm, rows)
         findings += branch_findings(f.name, card, fm)
@@ -297,6 +340,9 @@ def check(tasks_dir, ledger_dir=None):
         for d in fm["_lists"].get("dependencies", []):
             if d.upper() not in known_ids:
                 findings.append(f"{f.name}: {card} depends on {d}, which is not a task")
+    graph = {fm.get("id", "").upper(): [d.upper() for d in fm["_lists"].get("dependencies", [])] for _, fm in parsed if fm}
+    for cyc in dep_cycles(graph):
+        findings.append(f"dependency cycle: {' -> '.join(cyc + cyc[:1])} (remove one dependency)")
     return findings
 
 
