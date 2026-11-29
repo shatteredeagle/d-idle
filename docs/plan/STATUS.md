@@ -94,12 +94,9 @@
 | gridfix | proposed | - | `internal/nav/`<br>`internal/env/tuning_nav.go`<br>`internal/env/tuning.go`<br>`docs/knobs.md`<br>`docs/probes/gridfix-2026-11-28.md`<br>`data/darklaunch/nav.fullGrid.json`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`data/stepgrounds/steps.json` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | layoutgrad | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go`<br>`internal/d2denv/`<br>`data/darklaunch/quests.layoutRead.json`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/knobs.md` | - |
-| retiredfiles | proposed | - | `internal/env/`<br>`docs/process/dark-launch.md`<br>`tools/darklaunch/` | - |
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | tabstore | proposed | - | `internal/vault/`<br>`cmd/d2bot/opscmd.go`<br>`cmd/d2bot/opsvault_test.go`<br>`cmd/d2bot/vaultpage.go`<br>`cmd/d2bot/vaultkeep.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`data/darklaunch/loot.vaultTabs.json`<br>`docs/vault.md` | - |
-| tabplace | proposed | - | `internal/vaultplace/`<br>`data/vault/tabs.json` | - |
-| filterscope | proposed | - | `internal/lootrules/`<br>`internal/watch/lootfilterapi.go`<br>`internal/watch/lootfilterapi_test.go`<br>`docs/lootrules.md` | - |
-| appetite | proposed | - | `internal/appetite/`<br>`internal/town/appetitecosts.go`<br>`internal/town/appetitecosts_test.go`<br>`internal/watch/appetite.go`<br>`internal/watch/appetite_test.go` | - |
+| forkcube | proposed | - | `internal/d2dctl/` | `fork-branch:forkcube`<br>`d2d-lab-binary` |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -239,6 +236,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 76b4df966 11-29 00:31 `Merge agent/forkcube: Merge branch 'main' into forkcube` (forkcube)
+- efbeef933 11-29 00:30 `Merge branch 'main' into forkcube` (-)
 - 2d00240f4 11-29 00:25 `Merge agent/tabstore: Merge branch 'main' into tabstore` (tabstore)
 - 0f83e586c 11-29 00:24 `Merge agent/filterscope: Merge branch 'main' into filterscope` (filterscope)
 - 41fd098c0 11-29 00:23 `Merge branch 'main' into tabstore` (-)
@@ -247,6 +246,4 @@
 - 808377366 11-29 00:09 `Merge remote-tracking branch 'origin/main' into agent/tabstore` (-)
 - 59fc25048 11-29 00:07 `Merge agent/twinsafe: Merge branch 'main' into twinsafe` (twinsafe)
 - 4843a41a2 11-29 00:06 `Merge branch 'main' into twinsafe` (-)
-- ce07be177 11-29 00:01 `Merge agent/tabplace: Merge branch 'main' into tabplace` (tabplace)
-- 05867a1cf 11-28 23:59 `Merge branch 'main' into tabplace` (-)
 <!-- statusgen:end -->
