@@ -81,7 +81,6 @@
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
 | admissiongrad | proposed | - | `internal/bot/admission.go`<br>`internal/bot/admission_test.go`<br>`internal/bot/admission_old_test.go`<br>`internal/bot/admission_differential_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/earlyroute.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.admission.json`<br>`docs/knobs.md`<br>`docs/design/admission-p4.md`<br>`docs/probes/admission-differential-2026-11-28.md`<br>`backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md` | - |
-| itemgen-gaps | proposed | - | `docs/research/d2d-item-generator-gaps-2026-11-28.md` | - |
 | ghcrpublish | in-progress | - | `.github/workflows/tester-image.yml`<br>`docs/registry-publish.md`<br>`deploy/d2d-container/compose.friends.yml`<br>`docs/tester-registry.md`<br>`deploy/d2d-container/compose.tester.yml`<br>`deploy/d2d-container/context.sh`<br>`deploy/d2d-container/tester_image_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
