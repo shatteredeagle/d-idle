@@ -98,6 +98,7 @@
 | imgroll3 | in-progress | - | `docs/probes/image-rollout3-2026-11-29.md` | - |
 | adr29 | proposed | - | `docs/adr/`<br>`docs/decisions.md` | - |
 | tabs-pg | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| cubeback | in-progress | - | `internal/vaultcube/`<br>`internal/loot/`<br>`internal/bot/`<br>`internal/watch/vaultcubeapi.go`<br>`internal/watch/vaultcubeapi_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -238,6 +239,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 150056907 11-29 04:04 `Merge agent/cubeback: cubeback: HasCube test, card result` (cubeback)
 - 46b6a79d5 11-29 03:28 `Merge agent/tabsdocs: tabs-docs: fix card keys` (tabsdocs)
 - 64d4aea21 11-29 02:39 `Merge agent/shopui: Merge branch 'main' into shopui` (shopui)
 - 65405bce2 11-29 02:38 `Merge branch 'main' into shopui` (-)
@@ -247,5 +249,4 @@
 - 2a7567216 11-29 01:45 `Merge agent/revealoverlay: Merge branch 'main' into revealoverlay` (revealoverlay)
 - 8a7fe908f 11-29 01:44 `Merge branch 'main' into revealoverlay` (-)
 - 9e81aa48a 11-29 01:43 `Merge agent/imgroll3-cont: Merge branch 'main' into imgroll3-cont` (imgroll3-cont)
-- 8a60e9386 11-29 01:42 `Merge branch 'main' into imgroll3-cont` (-)
 <!-- statusgen:end -->

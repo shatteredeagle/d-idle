@@ -343,6 +343,7 @@ internal/bot/  credit-runner  auraoffclass
 internal/bot/  credit-runner  cainfix3
 internal/bot/  credit-runner  cainspin
 internal/bot/  credit-runner  clsfix
+internal/bot/  credit-runner  cubeback
 internal/bot/  credit-runner  fix14
 internal/bot/  credit-runner  ownerdec
 internal/bot/  credit-runner  summonerstall
@@ -494,6 +495,7 @@ internal/legit/  live-agent  legitcore
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/logx/sink.go  credit-runner  fix4
 internal/logx/sink_test.go  credit-runner  fix4
+internal/loot/  credit-runner  cubeback
 internal/nav/  credit-runner  gridfix
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
@@ -565,6 +567,7 @@ internal/town/sellplan_test.go  live-agent  townflip
 internal/town/shop.go  live-agent  townflip
 internal/town/town.go  live-agent  townflip
 internal/town/trip.go  live-agent  inputl3
+internal/vaultcube/  credit-runner  cubeback
 internal/vaultkeep/  credit-runner  fix14
 internal/vaultkeep/carry.go  credit-runner  twinsafe
 internal/vaultkeep/equip.go  credit-runner  twinsafe
@@ -594,6 +597,8 @@ internal/watch/testdata/areamap/  credit-runner  uis6
 internal/watch/testdata/logpanel/  credit-runner  uis6
 internal/watch/testdata/onboarding_tour_test.cjs  credit-runner  onboardtour
 internal/watch/unlockrisk_test.go  live-agent  epic-class-necromancer
+internal/watch/vaultcubeapi.go  credit-runner  cubeback
+internal/watch/vaultcubeapi_test.go  credit-runner  cubeback
 internal/watch/web/components.css  credit-runner  uis6
 internal/watch/web/layout.js  credit-runner  uis1
 internal/watch/web/layout.js  credit-runner  uis6
