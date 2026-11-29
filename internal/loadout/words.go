@@ -11,11 +11,13 @@ import (
 	"sync"
 
 	loadoutdata "d2lod-bot/data/loadout"
+	"d2lod-bot/internal/delivery"
 )
 
 // The condition words of option B (docs/design/combat-loadout-2026-11-28.md section 6, card wordsdata). The table is
-// data (data/loadout/words.json); no word is a Go literal. A word only ever narrows when a slot applies. Until the
-// executor card reads a word's predicate, the word is "not active yet": a slot that carries it plays as without it.
+// data (data/loadout/words.json); no word is a Go literal. A word only ever narrows when a slot applies: the Fighter
+// reads the predicates of activePredicates (card wordsexec, exec.go); a slot with a word whose predicate is not active
+// never applies (it is left out with a note, never played without its condition).
 
 // WordsSchema names the word table document.
 const WordsSchema = "didle.words/1"
@@ -29,15 +31,24 @@ const (
 	CodeWordNotForUse = "word_not_for_use" // the word cannot narrow a slot of this purpose
 	CodeWordNumber    = "word_number"      // a number the word does not offer
 	NoteWordInactive  = "word_inactive"    // compile note: a known word the executor does not read yet
+	CodeNoFallback    = "no_fallback"      // every attack slot of an own list has a word: nothing is left to attack with
 )
 
 // predicates is the closed set of engine predicates a word may name (design 6.1, appendix B section 4).
 var predicates = []string{"targetIs", "crowdAtLeast", "heroLifeBelowPct", "castsOnTargetBelow", "manaAbovePct",
 	"enemyWithin", "targetDistAbove", "resting", "targetNotImmuneTo"}
 
-// activePredicates are the predicates the executor reads. Empty: no word changes play yet (card wordsdata is
-// behaviour-neutral); the executor card adds each predicate here together with its engine code.
-var activePredicates = []string{}
+// activePredicates are the predicates the executor reads (each has its evaluator in exec.go, card wordsexec).
+// resting and targetNotImmuneTo name no word yet and stay out.
+var activePredicates = []string{"targetIs", "crowdAtLeast", "heroLifeBelowPct", "castsOnTargetBelow", "manaAbovePct",
+	"enemyWithin", "targetDistAbove"}
+
+// paramPredicates need the engine's fixed threshold (param) when the word offers no number.
+var paramPredicates = []string{"castsOnTargetBelow", "enemyWithin", "targetDistAbove", "crowdAtLeast", "heroLifeBelowPct",
+	"manaAbovePct"}
+
+// targetKinds is the closed set of kinds targetIs may name.
+var targetKinds = []string{"champion", "boss", "elite"}
 
 // slotPurposes are the delivery purposes a slot can have (a passive is never slotted).
 var slotPurposes = []string{"damage", "upkeep", "mark", "move", "utility"}
@@ -50,6 +61,8 @@ type WordDef struct {
 	Meaning   string     `json:"meaning"`
 	Applies   []string   `json:"applies"`
 	Predicate string     `json:"predicate"`
+	Kinds     []string   `json:"kinds,omitempty"` // targetIs: the target kinds that count
+	Param     int        `json:"param,omitempty"` // the fixed threshold of a word that offers no number
 	Reveal    string     `json:"reveal"`
 	Price     int        `json:"price"`
 	N         *WordRange `json:"n,omitempty"`
@@ -61,7 +74,7 @@ type WordRange struct {
 	Choices []int `json:"choices"`
 }
 
-// Active reports whether the executor reads this word (false for every word today).
+// Active reports whether the executor reads this word.
 func (d WordDef) Active() bool { return slices.Contains(activePredicates, d.Predicate) }
 
 // AppliesTo reports whether the word may narrow a slot of that delivery purpose.
@@ -120,6 +133,21 @@ func (d WordDef) validate() error {
 		return fmt.Errorf("reveal %q, want %q", d.Reveal, WordRevealPrefix+d.ID)
 	case d.Price < 0:
 		return fmt.Errorf("price %d is below 0", d.Price)
+	case d.Predicate == "targetIs" && len(d.Kinds) == 0:
+		return errors.New("targetIs needs kinds")
+	case d.Predicate != "targetIs" && len(d.Kinds) > 0:
+		return fmt.Errorf("kinds only go with targetIs, not %q", d.Predicate)
+	case d.Param < 0:
+		return fmt.Errorf("param %d is below 0", d.Param)
+	case d.N != nil && d.Param != 0:
+		return errors.New("a word has a number (n) or a fixed param, not both")
+	case slices.Contains(paramPredicates, d.Predicate) && d.N == nil && d.Param == 0:
+		return fmt.Errorf("predicate %q needs a number (n) or a param", d.Predicate)
+	}
+	for _, k := range d.Kinds {
+		if !slices.Contains(targetKinds, k) {
+			return fmt.Errorf("kind %q is not one of %v", k, targetKinds)
+		}
 	}
 	for _, p := range d.Applies {
 		if !slices.Contains(slotPurposes, p) {
@@ -207,19 +235,31 @@ func CheckLocked(f *File, usable func(word string) bool) error {
 	return nil
 }
 
-// wordsKnown reports whether every word is in the shipped table and none is active (an active word needs the
-// executor's predicate, which Compile does not evaluate).
-func wordsKnown(ws []Word) bool {
+// conds resolves the words of slot i (0-based) to engine conditions. ok is false when a word is not in the shipped
+// table or its predicate is not active: such a slot never applies (why says which).
+func conds(ws []Word, i int) (out []delivery.Cond, why string, ok bool) {
 	words, err := ShippedWords()
 	if err != nil {
-		return false
+		return nil, CodeWordUnknown, false
 	}
 	for _, w := range ws {
-		if d, ok := words.Word(w.Word); !ok || d.Active() {
-			return false
+		d, known := words.Word(w.Word)
+		switch {
+		case !known:
+			return nil, CodeWordUnknown, false
+		case !d.Active():
+			return nil, NoteWordInactive, false
 		}
+		c := delivery.Cond{Word: d.ID, Pred: d.Predicate, N: d.Param, Kinds: slices.Clone(d.Kinds), Slot: i + 1}
+		if d.N != nil {
+			c.N = d.N.Default
+			if w.N != 0 {
+				c.N = w.N
+			}
+		}
+		out = append(out, c)
 	}
-	return true
+	return out, "", true
 }
 
 var (
