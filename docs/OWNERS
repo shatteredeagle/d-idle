@@ -151,15 +151,23 @@ cmd/d2bot/invverbs.go  credit-runner  mgmtgrad
 cmd/d2bot/invverbs.go  credit-runner  uib9
 cmd/d2bot/invverbs_test.go  credit-runner  uib9
 cmd/d2bot/journeywire.go  credit-runner  campaign1
+cmd/d2bot/ladder.go  credit-runner  tabwire
 cmd/d2bot/ladder.go  live-agent  pgtaps
 cmd/d2bot/live.go  credit-runner  campaign1
 cmd/d2bot/live.go  live-agent  agencyp1b
+cmd/d2bot/lootruleswire.go  credit-runner  tabwire
 cmd/d2bot/necroplay_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/opscmd.go  credit-runner  legitusage
 cmd/d2bot/opscmd_test.go  credit-runner  legitusage
 cmd/d2bot/savelegit_test.go  live-agent  legitcli
 cmd/d2bot/savesafewire.go  live-agent  legitcli
 cmd/d2bot/survivalwire.go  live-agent  live1
+cmd/d2bot/tabwire.go  credit-runner  tabwire
+cmd/d2bot/tabwire_test.go  credit-runner  tabwire
+cmd/d2bot/vaultequip.go  credit-runner  tabwire
+cmd/d2bot/vaultkeep.go  credit-runner  tabwire
+cmd/d2bot/vaultpage.go  credit-runner  tabwire
+cmd/d2bot/vaultwire.go  credit-runner  tabwire
 cmd/d2scenario  credit-runner  pgfix
 cmd/d2scenario/  credit-runner  drillskills
 cmd/d2scenario/  live-agent  arbmig
@@ -199,6 +207,7 @@ data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 data/stepgrounds/steps.json  credit-runner  gridfix
 data/stepgrounds/steps.json  credit-runner  layoutgrad
+data/vault/vault.go  credit-runner  tabwire
 deploy/d2d-container/compose.friends.yml  credit-runner  ghcrpublish
 deploy/d2d-container/compose.tester.yml  credit-runner  ghcrpublish
 deploy/d2d-container/context.sh  credit-runner  ghcrpublish
@@ -491,6 +500,7 @@ internal/legit/  live-agent  legitcore
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/logx/sink.go  credit-runner  fix4
 internal/logx/sink_test.go  credit-runner  fix4
+internal/loot/  credit-runner  tabwire
 internal/nav/  credit-runner  gridfix
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
@@ -562,6 +572,7 @@ internal/town/sellplan_test.go  live-agent  townflip
 internal/town/shop.go  live-agent  townflip
 internal/town/town.go  live-agent  townflip
 internal/town/trip.go  live-agent  inputl3
+internal/vault/missreason.go  credit-runner  tabwire
 internal/vaultkeep/  credit-runner  fix14
 internal/vaultkeep/  credit-runner  tabapi
 internal/vaultkeep/carry.go  credit-runner  twinsafe
@@ -574,6 +585,7 @@ internal/vaulttabs/  credit-runner  tabapi
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/difficultydesk.go  credit-runner  fix4
 internal/watch/difficultydesk_test.go  credit-runner  fix4
+internal/watch/funwire.go  credit-runner  tabwire
 internal/watch/gate.go  credit-runner  fix4
 internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
@@ -589,6 +601,7 @@ internal/watch/serve.go  credit-runner  fix4
 internal/watch/serve.go  credit-runner  uis6
 internal/watch/serve_test.go  credit-runner  fix4
 internal/watch/stance_test.go  live-agent  epic-class-necromancer
+internal/watch/tabwire_test.go  credit-runner  tabwire
 internal/watch/testdata/areamap/  credit-runner  uis6
 internal/watch/testdata/logpanel/  credit-runner  uis6
 internal/watch/testdata/onboarding_tour_test.cjs  credit-runner  onboardtour

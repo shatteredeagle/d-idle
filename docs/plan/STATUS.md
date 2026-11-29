@@ -96,6 +96,7 @@
 | layoutgrad | proposed | - | `internal/env/tuning.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go`<br>`internal/d2denv/`<br>`data/darklaunch/quests.layoutRead.json`<br>`tools/provingground/`<br>`data/stepgrounds/steps.json`<br>`docs/knobs.md` | - |
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | tabapi | proposed | - | `internal/watch/vaultapi.go`<br>`internal/watch/vaultapi_tabs.go`<br>`internal/watch/vaultapi_tabs_test.go`<br>`internal/watch/vaultapi_test.go`<br>`internal/watch/testdata/vault_tabs_off.golden.json`<br>`internal/vaulttabs/`<br>`internal/vaultkeep/` | - |
+| tabwire | proposed | - | `internal/loot/`<br>`cmd/d2bot/vaultwire.go`<br>`cmd/d2bot/vaultkeep.go`<br>`cmd/d2bot/vaultequip.go`<br>`cmd/d2bot/vaultpage.go`<br>`cmd/d2bot/lootruleswire.go`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/tabwire.go`<br>`cmd/d2bot/tabwire_test.go`<br>`data/vault/vault.go`<br>`internal/vault/missreason.go`<br>`internal/watch/funwire.go`<br>`internal/watch/tabwire_test.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -235,6 +236,8 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- 52f7a215d 11-29 01:03 `Merge agent/tabwire: Merge branch 'main' into tabwire` (tabwire)
+- 3b741f829 11-29 01:02 `Merge branch 'main' into tabwire` (-)
 - c888d5215 11-29 00:57 `Merge agent/tabapi: Merge branch 'main' into tabapi` (tabapi)
 - f8eb0f680 11-29 00:55 `Merge branch 'main' into tabapi` (-)
 - 7b020f0fa 11-29 00:45 `Merge remote-tracking branch 'origin/main' into agent/tabapi` (-)
@@ -243,6 +246,4 @@
 - 2d00240f4 11-29 00:25 `Merge agent/tabstore: Merge branch 'main' into tabstore` (tabstore)
 - 0f83e586c 11-29 00:24 `Merge agent/filterscope: Merge branch 'main' into filterscope` (filterscope)
 - 41fd098c0 11-29 00:23 `Merge branch 'main' into tabstore` (-)
-- 0cf08b7e0 11-29 00:23 `Merge branch 'main' into filterscope` (-)
-- 26e98a267 11-29 00:18 `Merge agent/appetite: appetite: pickup appetite band on wealth, town cost getters, GET /api/appetite` (appetite)
 <!-- statusgen:end -->
