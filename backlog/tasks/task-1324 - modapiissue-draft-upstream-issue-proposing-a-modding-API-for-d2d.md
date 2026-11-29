@@ -17,6 +17,7 @@ branch: agent/modapiissue
 lane: next
 ship: on
 evidence: "docs-only: no runtime effect; the draft file exists and leakcheck is clean"
+result: "Draft docs/upstream/drafts/issue-modding-api.md (options A-F, recommended devctl-based versioned protocol with caps, staged 0-4) and MAINTAINER-INDEX row M1; docs only, not verified live (no game needed), nothing posted. Checks: gamecode_guard, leakcheck -mode fail 0 hits, backlog and contracts check, tools/ci/check.sh."
 owns:
   - "docs/upstream/"
 exclusive: []
@@ -35,17 +36,17 @@ The maintainer is to be offered a modding API / framework proposal built from wh
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Draft docs/upstream/drafts/issue-modding-api.md: summary, current state of upstream (tagged), fork evidence, options A-F with pros and cons, recommended staged shape, open questions, non-goals, testing, offer wording
-- [ ] #2 Row M1 in docs/upstream/MAINTAINER-INDEX.md (issue, draft, not posted)
-- [ ] #3 Leakcheck and gamecode guard clean; nothing posted
+- [x] #1 Draft docs/upstream/drafts/issue-modding-api.md: summary, current state of upstream (tagged), fork evidence, options A-F with pros and cons, recommended staged shape, open questions, non-goals, testing, offer wording
+- [x] #2 Row M1 in docs/upstream/MAINTAINER-INDEX.md (issue, draft, not posted)
+- [x] #3 Leakcheck and gamecode guard clean; nothing posted
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
