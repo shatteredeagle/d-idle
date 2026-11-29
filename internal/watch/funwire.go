@@ -804,6 +804,7 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 			m.Handle(p, f.Vault.Handler())
 		}
 		m.Handle(VaultShopScript, VaultShopAsset())
+		m.Handle(VaultCubeScript, VaultCubeAsset())
 	}
 	if f.VaultShop != nil {
 		m.Handle(VaultShopRoute, f.VaultShop.Handler())
