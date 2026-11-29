@@ -77,9 +77,9 @@ func TestWordPredicates(t *testing.T) {
 func TestEligibleSkipsAndFallback(t *testing.T) {
 	all := func(string) bool { return true }
 	for _, tc := range []struct {
-		class, word     string
-		cond, plain     string
-		on, off         Situation
+		class, word string
+		cond, plain string
+		on, off     Situation
 	}{
 		{"paladin", "tough", "Zeal", "Sacrifice",
 			Situation{Fight: true, Target: true, TargetBoss: true, LifePct: 90, ManaPct: 90},
