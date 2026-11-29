@@ -72,6 +72,31 @@ The bot never ran a game on devp30u (d2d did not start), so the save was not wri
 
 What the image needs: the same d2d source built with the linux build container (the `-linuxbuild` route of `tools/build-fork.sh` in the ops repo), a new tag (not `devp30u` again), and the image rebuilt with that file; then this procedure from the first follower. Note for step 0 next time: the real-d2d suite and the Proving Ground rows ran the binary on the host, where glibc 2.44 exists, so they could not catch this; a `docker run --rm --entrypoint /opt/d2d/d2d <image> --version` of the new image would have.
 
+## Round 2: the linux-build binary and `d2dbot:devp30v` (agent imgroll3c, 2026-11-29)
+
+### Build (V)
+
+| Item | Value |
+|---|---|
+| d2d | `bin/d2d.integrate-20261129-1475e482-linuxbuild` under the fork directory, sha256 `eaba5280edd892c0...`, 18781680 bytes, provenance `.txt` next to it. Built by `tools/ops.sh run build-fork.sh integrate-20261129` (the ops script, in the linux build container, 306 s, rc 0) from a local alias branch `integrate-20261129` at `1475e4828` (the script names files after the branch, and a `/` in `didle/integrate-20261129` would make a directory); the alias was deleted after the build. `build-fork.sh` takes 8 hash characters, so the name says `1475e482`. Highest symbol versions `GLIBC_2.38` (V `objdump -T`), below the image's 2.43 |
+| Source | bot-repo `origin/main` `3ce3a181e`, tree from `git archive` |
+| Command | `tools/dev-update-host.sh --url http://127.0.0.1:18899 --image d2dbot:devp30v --d2d <that d2d> --src <tree> --stamp 3ce3a18` (nice 19, legacy builder, 22 s) |
+| Image | `d2dbot:devp30v`, id `89dc2dfa5b36`; `/opt/d2d/d2d` `eaba5280...`, `/opt/didle/boot` `07553152...` (the same shim as devp30t and devp30u) (V `docker run --rm --entrypoint sha256sum`) |
+| Kept | `d2dbot:devp30u` (the failed one), `devp30t` (rollback), `devp30s`, `devp30` untouched |
+
+### Step 0 on the image (V)
+
+| Check | How | Result |
+|---|---|---|
+| d2d starts in the image | `docker run --rm --entrypoint /opt/d2d/d2d d2dbot:devp30v --version`; `ldd /opt/d2d/d2d` in the image | PASS: version banner printed (built 06:43:14Z), no `not found` from `ldd`. The exit code is 109 with `--version` not an accepted flag: the devp30t d2d prints the same line, so the banner is the test, not the code |
+| 60 s headless run | throwaway `docker run --rm --network none --cpus 1 --memory 2g` of the image, `/game` read-only, tmp HOME and XDG dirs, `--headless --no-video --no-save --start-screen ingame --item-verbs --vault-verbs --vault-pay`, `timeout 60`, under `tools/agentrun.sh` | PASS: d2d ran the whole 60 s (exit 124 from `timeout`), 72 log lines, 0 lines matching glibc, not found, error, fatal or segfault, `alive: 299 frames/5s` to the end |
+| `caps` | `capsq caps` on that run's control socket | PASS: lists `cube.make`, `item.vault`, `vault.stats`, `vault.paygold`, `vault.creditgold` |
+| Bot real-d2d suite | `D2D_AGENT=imgroll3c tools/d2dslot.sh run -- realtest.sh`, the new binary headless in slot 0 on the host, `go test -c` binaries of `internal/d2dctl`, `d2dinput`, `d2dsrc`, `d2dworld` built from main `3ce3a181e` | PASS: all four rc 0 (`TestRealD2D` x 3, `TestLive`) |
+
+### Per container (round 2)
+
+ROLL2_ROWS
+
 ## Rollback (per container)
 
 `<dir>/up.sh d2dbot:devp30t` (canary: `~/play-build-20261108/recreate-current.sh d2dbot:devp30t`). The hero is in the named volume; `~/d2play-rescue3-*` hold the pre-recreate saves.
