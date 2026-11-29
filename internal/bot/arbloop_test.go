@@ -23,7 +23,7 @@ func TestTripLegBackDoesNotLeaveTownUnderTheResumeLine(t *testing.T) {
 			g := newRig(t)
 			g.w.set(func(w *world) { w.class, w.level, w.area, w.life, w.maxL = class, 12, 1, 20, 100 })
 			g.w.belt()
-			g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = a.ctl, a.ctl, a.mask
+			g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = a.ctl, a.mask
 			g.r.poll()
 			g.r.loop.trip = &trip{returnTo: 2, stage: 3, emergency: true}
 			for i := 0; i < 6 && g.w.count("chores") == 0; i++ {

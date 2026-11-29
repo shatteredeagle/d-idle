@@ -40,7 +40,7 @@ func TestUpkeepWiredBehindChoresBit(t *testing.T) {
 			g := newRig(t)
 			g.w.set(func(w *world) { w.class = class })
 			g.r.d.Town = fixedPlanner{Townsman: g.r.d.Town, pl: pl}
-			g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = c.shadow, c.ctl, c.mask
+			g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = c.ctl, c.mask
 			g.r.poll()
 			got := sourceNames(g.r.arbSources())
 			want := std
@@ -75,7 +75,7 @@ func TestUpkeepWiredBehindChoresBit(t *testing.T) {
 // A town without a planner keeps trip and resupply even with the chores bit set (the upkeep source needs the plan facts).
 func TestUpkeepNeedsAPlanner(t *testing.T) {
 	g := newRig(t)
-	g.r.e.Tune.Bot.ArbiterShadow, g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 1, 7
+	g.r.e.Tune.Bot.ArbiterControl, g.r.e.Tune.Bot.ArbiterFamilies = 1, 7
 	if _, ok := g.r.d.Town.(supplyPlanner); ok {
 		t.Skip("the fake town has a planner")
 	}

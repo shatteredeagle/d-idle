@@ -81,6 +81,7 @@
 | adfix | proposed | - | `cmd/didleboot/` | - |
 | cuberetire | proposed | - | `internal/town`<br>`internal/env`<br>`cmd/d2bot`<br>`tools/knobdump`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/items.md` | - |
 | admissiongrad | proposed | - | `internal/bot/admission.go`<br>`internal/bot/admission_test.go`<br>`internal/bot/admission_old_test.go`<br>`internal/bot/admission_differential_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/earlyroute.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.admission.json`<br>`docs/knobs.md`<br>`docs/design/admission-p4.md`<br>`docs/probes/admission-differential-2026-11-28.md`<br>`backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md` | - |
+| arbitergrad | proposed | - | `internal/bot/shadow.go`<br>`internal/bot/arbiter_control.go`<br>`internal/bot/runner.go`<br>`internal/bot/shadow_test.go`<br>`internal/bot/ticklog_test.go`<br>`internal/bot/upkeepwire_test.go`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/arbloop_test.go`<br>`internal/bot/arbiter_control_test.go`<br>`internal/env/tuning.go`<br>`internal/env/tuning_bot.go`<br>`data/darklaunch/bot.arbiterShadow.json`<br>`docs/knobs.md`<br>`docs/arbiter.md` | - |
 | upgrade-remake-trace | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-trace` |
 | itemgen-cubemods | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-cubemods` |
 | itemgen-rare | proposed | - | `docs/research/itemgen-oracle.md` | `fork-branch:itemgen-rare` |
@@ -224,14 +225,14 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- cb4e23d87 11-28 21:16 `Merge agent/itemgen-fix2: Merge branch 'main' into itemgen-fix2` (itemgen-fix2)
+- 4682ef321 11-28 21:15 `Merge branch 'main' into itemgen-fix2` (-)
+- 5be89677c 11-28 21:05 `Merge agent/arbitergrad2: Merge branch 'main' into arbitergrad2` (arbitergrad2)
+- 206b727e4 11-28 21:04 `Merge branch 'main' into arbitergrad2` (-)
 - 1d6329351 11-28 20:57 `Merge agent/loadoutspec2: Merge branch 'main' into loadoutspec2` (loadoutspec2)
 - 7da816a7b 11-28 20:55 `Merge branch 'main' into loadoutspec2` (-)
 - 032d07799 11-28 20:54 `Merge agent/lootspec2: lootspec2: v1 spec revised to v2 (change map, superseded notes), card result` (lootspec2)
 - 8e00cd49b 11-28 20:33 `Merge agent/itemgen-fix1: Merge branch 'main' into itemgen-fix1` (itemgen-fix1)
 - 38ceac4c5 11-28 20:32 `Merge branch 'main' into itemgen-fix1` (-)
 - 941ee7e26 11-28 20:28 `Merge agent/itemgen-gaps: Merge branch 'main' into itemgen-gaps` (itemgen-gaps)
-- 542a1fb1f 11-28 20:27 `Merge branch 'main' into itemgen-gaps` (-)
-- bb70c7599 11-28 20:16 `Merge agent/admissiongrad2: Merge branch 'main' into admissiongrad2` (admissiongrad2)
-- ee55b6617 11-28 20:15 `Merge branch 'main' into admissiongrad2` (-)
-- f7b392dd7 11-28 20:14 `Merge agent/ledenable5: darklaunch: loot.rulesEngine, quests.layoutRead enabled` (ledenable5)
 <!-- statusgen:end -->
