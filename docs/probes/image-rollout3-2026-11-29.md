@@ -1,17 +1,30 @@
 # Sandbox image rollout 3: the integrate-20261129 fork line, 2026-11-29
 
-> status: IN PROGRESS (agent/imgroll3, card imgroll3, TASK-1213). Owner approval 2026-11-28 ("yes when you see fit") to switch the sandboxes' d2d to the new fork line. Template: [image-rollout2-2026-11-28.md](image-rollout2-2026-11-28.md). Binary: [fork-integration-2026-11-29.md](fork-integration-2026-11-29.md). Tags: V = verified by a command on the worker host (said which), S = read in a doc, U = unverified.
+> status: STOPPED AT STEP 0 2026-11-29 01:25 EST (agent/imgroll3, card imgroll3, TASK-1213): upstream ctest has 6 failures out of 657, so per the brief nothing was rolled out; all six sandboxes still run `d2dbot:devp30t`, untouched. `d2dbot:devp30u` is built and loaded but used by no container. Owner approval 2026-11-28 ("yes when you see fit") to switch the sandboxes' d2d to the new fork line. Template: [image-rollout2-2026-11-28.md](image-rollout2-2026-11-28.md). Binary: [fork-integration-2026-11-29.md](fork-integration-2026-11-29.md). Tags: V = verified by a command on the worker host (said which), S = read in a doc, U = unverified.
 
 ## Step 0: the rebase round's open checks on the binary (V)
 
-Binary `~/d2d-lab/fork/bin/d2d.integrate-20261129-1475e4828` on the worker host, sha256 `761793e3c5dda3b1...` (V `sha256sum`), fork branch `didle/integrate-20261129` tip `1475e4828`.
+Binary `bin/d2d.integrate-20261129-1475e4828` under the fork directory on the worker host, sha256 `761793e3c5dda3b1...` (V `sha256sum`), fork branch `didle/integrate-20261129` tip `1475e4828`.
 
 | Check | How | Result |
 |---|---|---|
-| Upstream ctest | `ninja` (all 1392 targets, nice 19) then `ctest -j8 --timeout 600` in the integration build dir (`D2D_BUILD_TESTS=ON`, 657 tests), under `tools/agentrun.sh` | PENDING |
+| Upstream ctest | `ninja` (all 1392 targets, nice 19) then `ctest -j8 --timeout 600` in the integration build dir (`D2D_BUILD_TESTS=ON`, 657 tests), under `tools/agentrun.sh` | FAIL: 6 of 657 (ctest: "99% tests passed, 6 tests failed out of 657"), each failure reproduced in a serial rerun (below) |
 | Bot real-d2d suite | `D2D_AGENT=imgroll3 tools/d2dslot.sh run -- realtest.sh`: the binary headless in slot 0 (`--item-verbs --vault-verbs --vault-pay --no-save`, private XDG dirs), then the `go test -c` binaries of `internal/d2dctl`, `d2dinput`, `d2dsrc`, `d2dworld` from main `a1c727c55` with `D2D_SOCK` set | PASS: `d2dctl` TestRealD2D, `d2dinput` TestRealD2D, `d2dsrc` TestRealD2D, `d2dworld` TestLive (all rc 0) |
 | Proving Ground fight row | `PG_D2D_BIN=<binary> tools/provingground/run.sh -id combat.point-spell-hits -class Sorceress -seed 11 -parallel 1` (lockstep, nice 19, hidden slot, main `a1c727c55`) | GREEN (`[CHEATED setup]`, mechanics only) |
 | Proving Ground vendor row | same, `-id town.resupply -class Paladin -seed 11` | GREEN: three `shop: bought` lines (`path: verb`: 2 x Minor Healing Potion, Tome of Town Portal), asserts `3 x hp1`, `1 x tbk`, `writes after start: 0`, 0 ERROR lines |
+
+### The six ctest failures (V `ctest -R ... --output-on-failure`, serial rerun; baseline = the same test scripts against the sandboxes' current d2d `d2d.devp9031-56890093-linuxbuild`, sha `4be8fb23`)
+
+| Test | Message on the new binary | Same test on the sandbox d2d | Reading |
+|---|---|---|---|
+| `test_mpq` | assertion `intact.files > 2000 && intact.damaged.empty()` | not a binary test (C++ unit over the game data dir) | U: the worker host's lab data dir may not be the MPQ set the test expects |
+| `test_outdoor` | assertion `monstats == 734 && superuniques == 66 && corpsefire` | as above | U: same data-dir question |
+| `paygold_d2d` | `repeat leaves the digest as it was`, `refusals leave the digest as it was` FAIL (twice in a row) | FAIL (`the differing line carries only the stash gold 7200 -> 1400`) | fails on both; the integration round saw fail, pass, pass; here 2 of 2 on the new binary, with different failing lines than the old one |
+| `item_create_identified_d2d` | `err dup same seed and code already carried` (4 FAIL) | the same 4 lines | pre-existing on the sandbox d2d (U why) |
+| `coop_d2d` | `cmd select 32766 0 -> err select: skill 32766 is not on the hero` | the same | pre-existing on the sandbox d2d |
+| `touch_controls_d2d` (`pad_use_d2d.py --touch-ux`) | `touch stock gesture did not buy` | fails earlier (`Inventory touch toggle did not close`) | U: the new line's touch buy path; the bot buys by verb (vendor row GREEN), not by touch |
+
+None is a crash of d2d in play; four of the six fail the same way, or worse, on what the sandboxes run now. But the brief's rule was "any failure: stop", so the call is the coordinator's: accept these six as known (and then the rollout below can run as written), or have the fork owner look at `paygold_d2d` and `touch_controls_d2d` first, and check the data dir for the two C++ tests.
 
 ## Build (V)
 
@@ -33,7 +46,7 @@ Baseline at 01:08 EST (V `check.sh`): all six healthy on devp30t, restarts 0, 0 
 
 ## Per container
 
-PENDING
+Not started: no safety copy, no recreate, no lock taken. An autodeploy run (`5c25e9d74e2a`) was moving the followers' releases during step 0 (canary, sorc, necro at 00:50 to 01:12 EST, V `deploys.log`); that is its own, not this card's. A `capsbox.sh` run on sorc (devp30t) left nothing behind (V `ps` and `/tmp` in the container).
 
 ## Rollback (per container)
 

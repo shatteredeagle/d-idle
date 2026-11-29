@@ -19,6 +19,7 @@ owns:
   - "docs/probes/image-rollout3-2026-11-29.md"
 exclusive: []
 contracts: []
+result: "STOPPED at step 0, not rolled out (verified on the worker host, no sandbox touched): real-d2d bot suite PASS, PG combat.point-spell-hits and town.resupply GREEN, upstream ctest 6 of 657 fail (test_mpq, test_outdoor, paygold_d2d, item_create_identified_d2d, coop_d2d, touch_controls_d2d; 3 of the 4 python ones fail on the sandbox d2d too); image d2dbot:devp30u built, unused; no build-specific part"
 ---
 
 ## Description
