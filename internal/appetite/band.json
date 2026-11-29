@@ -1,0 +1,7 @@
+{
+  "tag": "U: starting numbers from docs/design/loot-vault-player-agency-2026-11-28.md section 6; tune from the canary window reviews",
+  "lowCycles": 2,
+  "highCycles": 6,
+  "lowFloor": 500,
+  "highFloor": 2000
+}
