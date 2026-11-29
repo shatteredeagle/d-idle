@@ -18,6 +18,7 @@ owns:
   - "cmd/d2bot/cubewire.go"
   - "cmd/d2bot/cubewire_test.go"
   - "cmd/d2bot/vaultkeep.go"
+  - "cmd/d2bot/shopwire.go"
   - "cmd/d2bot/d2dbackend.go"
   - "cmd/d2bot/tabwire.go"
   - "internal/watch/funwire.go"

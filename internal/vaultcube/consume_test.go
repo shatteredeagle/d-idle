@@ -24,8 +24,14 @@ func TestInputsStayHeldUntilConsumed(t *testing.T) {
 			t.Fatalf("%s: a held input was discarded by another path: %v", hero, err)
 		}
 		d.crash = nil
+		if !d.Pending() {
+			t.Fatalf("%s: the open order is not pending", hero)
+		}
 		if o := d.Resume(ctx); o == nil || o.State != Done {
 			t.Fatalf("%s: resume %+v", hero, o)
+		}
+		if d.Pending() {
+			t.Fatalf("%s: pending after the order finished", hero)
 		}
 		if r.live("gcs") != 0 || r.live("gfs") != 1 {
 			t.Fatalf("%s: chipped %d flawed %d", hero, r.live("gcs"), r.live("gfs"))

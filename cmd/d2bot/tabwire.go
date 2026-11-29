@@ -45,6 +45,7 @@ func bindVaultTabs(f *watch.Fun) {
 		}
 	}
 	f.VaultShop = vaultShopAPI // the shop answers locked or off by itself (Shop.View); no hero yet: "not available"
+	f.VaultCube = vaultCubeAPI // the desk answers off or nocube by itself (Desk.View); no hero yet: "not available"
 	if appetiteBand != nil {
 		f.BindAppetite(appetiteBand)
 	}

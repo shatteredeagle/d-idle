@@ -421,6 +421,17 @@ func (d *Desk) Combine(ctx context.Context, r Request) (*Order, error) {
 	return out, out.err()
 }
 
+// Pending reports an order a restart or a lost step left open (the bot's vault step asks it before Resume). It never
+// waits: while a Combine runs, that Combine settles its own order and Pending answers false.
+func (d *Desk) Pending() bool {
+	if !d.mu.TryLock() {
+		return false
+	}
+	defer d.mu.Unlock()
+	a, err := d.find((*Order).active)
+	return err == nil && a != nil
+}
+
 // Resume finishes an order a restart left open (the bot's vault step and the API call it).
 func (d *Desk) Resume(ctx context.Context) *Order {
 	d.mu.Lock()
