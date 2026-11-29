@@ -71,6 +71,7 @@
 | twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
+| paladinlate | in-progress | - | `cmd/d2scenario/run.go`<br>`cmd/d2scenario/herostage_test.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/fromsavefile_test.go`<br>`tools/provingground/scenarios/loadout.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`docs/probes/paladin-late-proof-2026-11-29.md`<br>`docs/probes/paladinlate/`<br>`docs/probes/paladinproof/attrib.py`<br>`docs/probes/test-characters.md`<br>`docs/process/test-heroes.md` | `instance:pg-slots` |
 | fightrowdiag | in-progress | - | `docs/probes/fight-row-rebase-2026-11-29.md` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
@@ -221,6 +222,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- c190ea016 11-29 16:05 `Merge agent/paladinlate: Merge branch 'main' into paladinlate` (paladinlate)
+- d1eae13d8 11-29 16:03 `Merge branch 'main' into paladinlate` (-)
 - f1a5a34a2 11-29 15:57 `Merge agent/vaultrecipes: vaultrecipes: build the lock icon without an HTML sink (uilint)` (vaultrecipes)
 - be5678156 11-29 15:05 `Merge agent/wireframekey: Merge branch 'main' into wireframekey` (wireframekey)
 - ff5b266f1 11-29 15:03 `Merge branch 'main' into wireframekey` (-)
@@ -229,6 +232,4 @@
 - 6544802d0 11-29 14:47 `Merge agent/skp-paladin: Merge branch 'main' into skp-paladin` (skp-paladin)
 - 16d9f775f 11-29 14:45 `Merge branch 'main' into skp-paladin` (-)
 - e38a9ef2a 11-29 14:38 `Merge agent/breakerdrop: Merge branch 'main' into breakerdrop` (breakerdrop)
-- f351c6138 11-29 14:35 `Merge branch 'main' into breakerdrop` (-)
-- 086c8122a 11-29 14:29 `Merge agent/skillmatrix: Merge branch 'main' into skillmatrix` (skillmatrix)
 <!-- statusgen:end -->
