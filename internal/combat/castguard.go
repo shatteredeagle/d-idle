@@ -38,12 +38,12 @@ func MonsterDps(m *data.Monster, d d2.Difficulty, hitSec float64, elite bool) (d
 // scroll/tome row are not parsed by internal/data; R3 measures it), plus the walk into the portal.
 func castGuard(bt env.BotTuning, ct env.CombatTuning, p *d2.Player, hs []Target) resource.CastGuard {
 	g := resource.CastGuard{
-		Mode:        bt.PortalGuard,
+		Mode:        1, // expected damage (bot.portalGuard graduated); a missing term falls back to the count rule
 		ExposureSec: float64(bt.PortalCastMs+bt.PortalWalkMs) / 1000,
 		LifeFrac:    float64(bt.PortalLifePct) / 100,
 		DmgKnown:    true,
 	}
-	if g.Mode != 1 || p == nil {
+	if p == nil {
 		return g
 	}
 	for _, h := range hs {

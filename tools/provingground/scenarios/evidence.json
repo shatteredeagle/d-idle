@@ -355,7 +355,7 @@
   },
   {
    "id": "evid.portal-guard",
-   "title": "bot.portalGuard 1: a town portal asked for in a fight is passed or refused by the damage rule, with its line",
+   "title": "portal guard (bot.portalGuard graduated): a town portal asked for in a fight is passed or refused by the damage rule, with its line",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -388,9 +388,7 @@
    },
    "trigger": {
     "goals": "farm:Blood Moor",
-    "knobs": {
-     "bot.portalGuard": 1
-    }
+    "knobs": {}
    },
    "budget": {
     "virtual_min": 6
