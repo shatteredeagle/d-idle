@@ -129,6 +129,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/tester-image.yml  credit-runner  ghcrpublish
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
 backlog/tasks/task-1176 - admissiondiff-exhaustive-offline-differential-of-the-admission-function-against-the-old-judges.md  credit-runner  admissiongrad
+backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md  live-agent  demo-sorc-scen
 backlog/tasks/task-726 - dlv-cast-verbs-input-caps-cast-unit-cast-point-cast-hold.md  live-agent  inputl3
 backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md  live-agent  town11
 cmd/d2bot  credit-runner  cuberetire
@@ -141,6 +142,7 @@ cmd/d2bot/behaviors.go  credit-runner  campaign1
 cmd/d2bot/boss.go  credit-runner  summonerstall
 cmd/d2bot/boss_test.go  credit-runner  summonerstall
 cmd/d2bot/d2dbackend.go  credit-runner  campaign1
+cmd/d2bot/d2dbackend.go  credit-runner  loadoutwire
 cmd/d2bot/d2dwire.go  credit-runner  hotkeyfix
 cmd/d2bot/d2dwire.go  live-agent  agencyp1b
 cmd/d2bot/hotkeydrift_test.go  live-agent  epic-class-necromancer
@@ -151,9 +153,13 @@ cmd/d2bot/invverbs.go  credit-runner  mgmtgrad
 cmd/d2bot/invverbs.go  credit-runner  uib9
 cmd/d2bot/invverbs_test.go  credit-runner  uib9
 cmd/d2bot/journeywire.go  credit-runner  campaign1
+cmd/d2bot/ladder.go  credit-runner  loadoutwire
 cmd/d2bot/ladder.go  live-agent  pgtaps
 cmd/d2bot/live.go  credit-runner  campaign1
+cmd/d2bot/live.go  credit-runner  loadoutwire
 cmd/d2bot/live.go  live-agent  agencyp1b
+cmd/d2bot/loadoutwire.go  credit-runner  loadoutwire
+cmd/d2bot/loadoutwire_test.go  credit-runner  loadoutwire
 cmd/d2bot/necroplay_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/opscmd.go  credit-runner  legitusage
 cmd/d2bot/opscmd_test.go  credit-runner  legitusage
@@ -163,6 +169,7 @@ cmd/d2bot/survivalwire.go  live-agent  live1
 cmd/d2scenario  credit-runner  pgfix
 cmd/d2scenario/  credit-runner  drillskills
 cmd/d2scenario/  live-agent  arbmig
+cmd/d2scenario/  live-agent  demo-harness
 cmd/d2scenario/ledger.go  credit-runner  pgearned
 cmd/d2scenario/ledger.go  credit-runner  pgpage
 cmd/d2scenario/ledger_test.go  credit-runner  pgpage
@@ -174,6 +181,9 @@ cmd/d2scenario/tap_test.go  live-agent  pgtaps
 cmd/d2scenario/validate.go  credit-runner  pgearned
 cmd/didleboot/  credit-runner  adfix
 data/capabilities/  live-agent  dlv-stance-pack
+data/capabilities/proven.json  credit-runner  demo-paladin-promote
+data/capabilities/proven.json  credit-runner  demo-sorc-promote
+data/capabilities/proven.json  live-agent  demo-sorc-scen
 data/darklaunch  credit-runner  cuberetire
 data/darklaunch-cap.json  credit-runner  led1
 data/darklaunch.json  credit-runner  dlv-upkeep-state
@@ -260,10 +270,12 @@ docs/knobs.md  credit-runner  gridfix
 docs/knobs.md  credit-runner  hotkeyfix
 docs/knobs.md  credit-runner  inputminion-a
 docs/knobs.md  credit-runner  layoutgrad
+docs/knobs.md  credit-runner  loadoutwire
 docs/knobs.md  credit-runner  mgmtgrad
 docs/knobs.md  live-agent  arbmig
 docs/legit.md  credit-runner  legitbit
 docs/live1.md  live-agent  live1
+docs/loadout.md  credit-runner  loadoutwire
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/ops/docker-volumes.md  credit-runner  fix4
 docs/probes/admission-differential-2026-11-28.md  credit-runner  admissiongrad
@@ -276,6 +288,10 @@ docs/probes/gridfix-2026-11-28.md  credit-runner  gridfix
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/image-rollout3-2026-11-29.md  live-agent  imgroll3
+docs/probes/paladin-proof-2026-11-29.md  live-agent  demo-harness
+docs/probes/paladin-proof-2026-11-29.md  live-agent  demo-paladin-scen
+docs/probes/paladinproof/  live-agent  demo-harness
+docs/probes/paladinproof/  live-agent  demo-paladin-scen
 docs/probes/provingground-act1more-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-act1next-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-cain-2026-11-19.md  credit-runner  pgpage
@@ -285,7 +301,10 @@ docs/probes/provingground-countess-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-pgfix4-2026-11-20.md  credit-runner  pgpage
 docs/probes/provingground-run-2026-11-19.md  credit-runner  pgpage
 docs/probes/ready-audit.md  live-agent  ready-audit
+docs/probes/sorceress-proof-2026-11-29.md  live-agent  demo-sorc-scen
+docs/probes/sorcproof/  live-agent  demo-sorc-scen
 docs/probes/test-characters.md  credit-runner  decisions
+docs/probes/test-characters.md  live-agent  demo-harness
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-plan-stage3-2026-11-22.md  live-agent  town5
 docs/probes/tpreserve.md  live-agent  tpreserve-live
@@ -410,13 +429,17 @@ internal/combat/  live-agent  dlv-press
 internal/combat/  live-agent  dlv-stance-pack
 internal/combat/  live-agent  dlv-upkeep-minions
 internal/combat/  live-agent  dlv-whirl
+internal/combat/aura.go  credit-runner  loadoutexec
 internal/combat/aura.go  live-agent  agencyp1b
 internal/combat/censusdiff_test.go  credit-runner  inputminion-a
 internal/combat/classdata  credit-runner  hotkeyfix
 internal/combat/classdata.go  credit-runner  hotkeyfix
 internal/combat/classdata/profiles.json  live-agent  epic-class-necromancer
 internal/combat/drive_test.go  live-agent  agencyp1b
+internal/combat/expect.go  credit-runner  loadoutexec
+internal/combat/expect.go  credit-runner  loadoutwire
 internal/combat/fighter.go  credit-runner  inputminion-a
+internal/combat/fighter.go  credit-runner  loadoutexec
 internal/combat/fighter.go  live-agent  agencyp1b
 internal/combat/fighter.go  live-agent  inputl3
 internal/combat/minionread.go  credit-runner  inputminion-a
@@ -426,6 +449,12 @@ internal/combat/necro_data_test.go  credit-runner  inputminion-a
 internal/combat/plannerclass_test.go  credit-runner  inputminion-b
 internal/combat/portalverb.go  live-agent  inputl3
 internal/combat/portalverb_test.go  live-agent  inputl3
+internal/combat/preset.go  credit-runner  loadoutmodel
+internal/combat/preset_test.go  credit-runner  loadoutmodel
+internal/combat/slot.go  credit-runner  loadoutexec
+internal/combat/slot.go  credit-runner  loadoutwire
+internal/combat/slot_test.go  credit-runner  loadoutexec
+internal/combat/slot_test.go  credit-runner  loadoutwire
 internal/d2/  credit-runner  missilekind
 internal/d2dcombat/  live-agent  dlv-press
 internal/d2dcombat/rig.go  credit-runner  inputminion-b
@@ -456,6 +485,9 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
+internal/delivery/proven_test.go  credit-runner  demo-paladin-promote
+internal/delivery/proven_test.go  credit-runner  demo-sorc-promote
+internal/delivery/proven_test.go  live-agent  demo-sorc-scen
 internal/diffready/  credit-runner  fix4
 internal/env  credit-runner  cuberetire
 internal/env/  credit-runner  mgmtgrad
@@ -473,6 +505,7 @@ internal/env/tuning_bot.go  live-agent  ticklog
 internal/env/tuning_combat.go  credit-runner  cainfix3
 internal/env/tuning_combat.go  credit-runner  dlv-upkeep-state
 internal/env/tuning_combat.go  credit-runner  inputminion-a
+internal/env/tuning_combat.go  credit-runner  loadoutwire
 internal/env/tuning_input.go  credit-runner  hotkeyfix
 internal/env/tuning_input.go  credit-runner  inputminion-b
 internal/env/tuning_nav.go  credit-runner  gridfix
@@ -492,6 +525,8 @@ internal/invdesk/sets.go  credit-runner  uib9
 internal/legit/  credit-runner  legitbit
 internal/legit/  live-agent  legitcore
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
+internal/loadout/  credit-runner  loadoutexec
+internal/loadout/  credit-runner  loadoutmodel
 internal/logx/sink.go  credit-runner  fix4
 internal/logx/sink_test.go  credit-runner  fix4
 internal/nav/  credit-runner  gridfix
@@ -522,6 +557,8 @@ internal/scenario/  credit-runner  drillskills
 internal/scenario/earned.go  credit-runner  pgearned
 internal/scenario/earned_test.go  credit-runner  pgearned
 internal/scenario/ledger.go  credit-runner  pgearned
+internal/scenario/logline.go  live-agent  demo-harness
+internal/scenario/logline_test.go  live-agent  demo-harness
 internal/scenario/pgpage.go  credit-runner  pgearned
 internal/scenario/pgpage.go  credit-runner  pgpage
 internal/scenario/pgpage_test.go  credit-runner  pgpage
@@ -575,10 +612,15 @@ internal/vaultkeep/twins_test.go  credit-runner  twinsafe
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/difficultydesk.go  credit-runner  fix4
 internal/watch/difficultydesk_test.go  credit-runner  fix4
+internal/watch/funwire.go  credit-runner  loadoutwire
 internal/watch/gate.go  credit-runner  fix4
 internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
 internal/watch/layout_test.go  credit-runner  uis1
+internal/watch/loadoutapi.go  credit-runner  loadoutwire
+internal/watch/loadoutapi_test.go  credit-runner  loadoutwire
+internal/watch/loadoutui.go  credit-runner  loadouteditor
+internal/watch/loadoutui_test.go  credit-runner  loadouteditor
 internal/watch/logtab.go  credit-runner  uis6
 internal/watch/logtab_test.go  credit-runner  uis6
 internal/watch/onboardingtour_test.go  credit-runner  onboardtour
@@ -592,6 +634,7 @@ internal/watch/serve_test.go  credit-runner  fix4
 internal/watch/stance_test.go  live-agent  epic-class-necromancer
 internal/watch/testdata/areamap/  credit-runner  uis6
 internal/watch/testdata/logpanel/  credit-runner  uis6
+internal/watch/testdata/nav_test.cjs  credit-runner  loadouteditor
 internal/watch/testdata/onboarding_tour_test.cjs  credit-runner  onboardtour
 internal/watch/unlockrisk_test.go  live-agent  epic-class-necromancer
 internal/watch/web/components.css  credit-runner  uis6
@@ -600,6 +643,9 @@ internal/watch/web/layout.js  credit-runner  uis6
 internal/watch/web/layout.json  credit-runner  uis1
 internal/watch/web/layouts/  credit-runner  uis1
 internal/watch/web/layouts/cockpit.json  credit-runner  uis6
+internal/watch/web/loadout.css  credit-runner  loadouteditor
+internal/watch/web/loadout.js  credit-runner  loadouteditor
+internal/watch/web/nav.json  credit-runner  loadouteditor
 internal/watch/web/onboarding.css  credit-runner  onboardtour
 internal/watch/web/onboarding.js  credit-runner  onboardtour
 internal/watch/web/onboarding.json  credit-runner  onboardtour
@@ -649,6 +695,10 @@ tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/  credit-runner  gridfix
 tools/provingground/golden/  credit-runner  navdodge
 tools/provingground/golden/  credit-runner  ownerdec
+tools/provingground/golden/  live-agent  demo-paladin-scen
+tools/provingground/golden/  live-agent  demo-sorc-scen
+tools/provingground/golden/setup-banked.tsv  credit-runner  demo-paladin-promote
+tools/provingground/golden/setup-banked.tsv  credit-runner  tabs-pg
 tools/provingground/golden/setup-played.tsv  credit-runner  drilldrivers
 tools/provingground/golden/setup-played.tsv  credit-runner  drillskills
 tools/provingground/pgenv.sh  credit-runner  pgledgeron
@@ -669,23 +719,31 @@ tools/provingground/scenarios/combatdrills.json  credit-runner  drilldrivers
 tools/provingground/scenarios/combatdrills.json  credit-runner  drillskills
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/evidence.json  credit-runner  navdodge
+tools/provingground/scenarios/loadout.json  credit-runner  demo-paladin-promote
+tools/provingground/scenarios/loadout.json  live-agent  demo-paladin-scen
+tools/provingground/scenarios/loadout.json  live-agent  demo-sorc-scen
 tools/provingground/scenarios/navexit.json  credit-runner  navdodge
 tools/provingground/scenarios/necro-acts.json  live-agent  epic-class-necromancer
 tools/provingground/scenarios/necro-epic.json  live-agent  epic-class-necromancer
 tools/provingground/scenarios/necro.json  credit-runner  drilldrivers
 tools/provingground/scenarios/necro.json  credit-runner  drillskills
 tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  act2night
+tools/provingground/scenarios/tiers.json  credit-runner  tabs-pg
+tools/provingground/scenarios/tiers.json  live-agent  demo-sorc-scen
 tools/provingground/scenarios/tiers.json  live-agent  epic-class-necromancer
 tools/provingground/scenarios/townplan.json  credit-runner  townnight
 tools/provingground/scenarios/townplan.json  live-agent  town5
+tools/provingground/scenarios/vaulttabs.json  credit-runner  tabs-pg
 tools/provingground/status_doc.sh  credit-runner  pgpage
 tools/tester-pack.sh  credit-runner  testerpack
 tools/uilint/  credit-runner  uis1
 tools/uilint/lint.go  credit-runner  uis6
 tools/uishots.sh  credit-runner  uis6
 tools/uishots/  credit-runner  uis6
+tools/uishots/fixtures_loadout.go  credit-runner  loadouteditor
 tools/uishots/genlayouts.js  credit-runner  uis1
 tools/uishots/layout-rows.json  credit-runner  uis1
+tools/uishots/serve.go  credit-runner  loadouteditor
 town-basics  live-agent  town11
 town-basics  live-agent  town5
 # END GENERATED OWNERS

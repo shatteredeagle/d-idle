@@ -8,6 +8,19 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/sorcproof <!--sg:agent/sorcproof-->
+- loadoutwire, loadouteditor: docs/loadout.md, cards ticked with results (offline only) <!--sg:agent/loadoutapi-->
+- Merge branch 'main' into loadoutcore <!--sg:agent/loadoutcore-->
+- Merge branch 'main' into paladinpromote <!--sg:agent/paladinpromote-->
+- Merge branch 'main' into paladinproof <!--sg:agent/paladinproof-->
+- Merge branch 'main' into cubeui <!--sg:agent/cubeui-->
+- cubewire: card result and criteria <!--sg:agent/cubewire-->
+- cubeback: HasCube test, card result <!--sg:agent/cubeback-->
+- tabs-docs: fix card keys <!--sg:agent/tabsdocs-->
+- Merge branch 'main' into shopui <!--sg:agent/shopui-->
+- shopwire: docs/vault.md section, card result <!--sg:agent/shopwire-->
+- Merge branch 'main' into tabshop <!--sg:agent/tabshop-->
+- Merge branch 'main' into revealoverlay <!--sg:agent/revealoverlay-->
 - Merge branch 'main' into imgroll3-cont <!--sg:agent/imgroll3-cont-->
 - Merge branch 'main' into adr29 <!--sg:agent/adr29-->
 - tabui: asset budget for the tabs page, card result and ticks <!--sg:agent/tabui-->

@@ -332,6 +332,48 @@
       "alt": [{"kind": "tally_spend"}],
       "price": 75,
       "reveal": {"title": "Order queue, third slot", "text": "A third order may wait in the queue.", "teaser": "Rescue Deckard Cain, or buy it with tally."}
+    },
+    {
+      "id": "vaultshop", "group": "ui",
+      "trigger": {"kind": "seen", "args": {"what": "vault_nowhere"}},
+      "alt": [{"kind": "boss_kill", "args": {"boss": "Andariel"}}],
+      "reveal": {"title": "Vault shop", "text": "Buy more vault tabs with your hero's stash gold. A full tab never sells anything by itself.", "teaser": "???", "overlay": "vault"}
+    },
+    {
+      "id": "vaultaffinity", "group": "ui",
+      "trigger": {"kind": "seen", "args": {"what": "vault_nowhere"}},
+      "alt": [{"kind": "boss_kill", "args": {"boss": "Andariel"}}],
+      "reveal": {"title": "Tab affinity", "text": "Give a tab an affinity so it collects one kind of item first; the leftmost matching tab gets it.", "teaser": "???", "overlay": "vault"}
+    },
+    {
+      "id": "lootfilter", "group": "ui",
+      "trigger": {"kind": "seen", "args": {"what": "vault_nowhere"}},
+      "alt": [{"kind": "boss_kill", "args": {"boss": "Andariel"}}],
+      "reveal": {"title": "Main tab filter", "text": "Set a filter on your main tab. It starts off; an item it refuses is not kept anywhere.", "teaser": "???", "overlay": "vault"}
+    },
+    {
+      "id": "uicube", "group": "ui",
+      "trigger": {"kind": "seen", "args": {"what": "cube_owned"}},
+      "reveal": {"title": "Horadric Cube", "text": "Put items from your vault into the cube and press Combine. What comes out is what the game would make. The result is a vault item like any other.", "teaser": "???", "overlay": "cube"}
+    }
+  ],
+  "overlays": [
+    {
+      "id": "vault", "title": "Vault upgrades",
+      "lead": {
+        "seen": "No room. Your hero found something and your vault had nowhere to put it, so it stayed behind.",
+        "boss_kill": "Andariel is dead. From here on you will want more room and more order."
+      },
+      "how": "It unlocks the first time your vault has no room for a drop, or when you kill Andariel.",
+      "show": "/watch/vault?shop=1"
+    },
+    {
+      "id": "cube", "title": "Horadric Cube",
+      "lead": {
+        "seen": "Your hero holds the Horadric Cube. The vault has a cube of its own now."
+      },
+      "how": "It unlocks when you find the Horadric Cube.",
+      "show": "/watch/vault?cube=1"
     }
   ]
 }

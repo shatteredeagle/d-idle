@@ -239,4 +239,52 @@
   .vt-moveto { align-items: center; flex-wrap: wrap; }
   .vt-moveto-label { color: var(--d-text-2); font-size: var(--d-fs-1); }
   @media (max-width: 599px) { .vt-main[data-tabgrid="1"] { padding-inline: 4px; } .vt-tabs { padding-inline: var(--d-sp-2); } }
+  /* the shop, affinity, currency slots and the main-tab filter (vault-shop.js, card shopui) */
+  .vs-sheet[hidden], .vs-ext[hidden] { display: none; }
+  .vs-mark { font-size: var(--d-fs-0); color: var(--d-text-2); }
+  .vs-funnel[data-on="1"] { color: var(--d-accent-text); font-weight: 650; }
+  .vs-shopbtn { font-weight: 650; }
+  .vs-ext { display: flex; flex-wrap: wrap; align-items: center; gap: var(--d-sp-2); padding: var(--d-sp-2) var(--d-sp-4); border-block-end: var(--d-bw) solid var(--d-line); background: var(--d-surface-0); }
+  .vs-extline, .vs-note, .vs-why { font-size: var(--d-fs-1); color: var(--d-text-2); overflow-wrap: anywhere; margin: 0; }
+  .vs-card { inline-size: min(100%, 40rem); }
+  .vs-head { display: flex; align-items: center; gap: var(--d-sp-2); }
+  .vs-head h2 { flex: 1 1 auto; }
+  .vs-helptext { padding: var(--d-sp-2) var(--d-sp-3); background: var(--d-state-bg-info); border-radius: var(--d-r-2); }
+  .vs-group h3, .vs-card h3 { margin: 0 0 var(--d-sp-1); font-size: var(--d-fs-2); }
+  .vs-offers, .vs-slots, .vs-slotlist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--d-sp-2); }
+  .vs-offer { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--d-sp-1) var(--d-sp-2); }
+  .vs-offer .vs-why { grid-column: 1 / -1; }
+  .vs-offer .d-btn { min-block-size: 44px; display: grid; text-align: start; }
+  .vs-offer .d-btn[data-state="confirm"] { background: var(--d-bad); color: var(--d-on-bad); border-color: var(--d-bad); }
+  .vs-msg { min-block-size: 1.2em; margin: 0; font-size: var(--d-fs-1); }
+  .vs-msg[data-level="bad"] { color: var(--d-bad); } .vs-msg[data-level="good"] { color: var(--d-good); }
+  .vs-grid { border-collapse: collapse; font-size: var(--d-fs-1); inline-size: 100%; }
+  .vs-grid th, .vs-grid td { padding: 2px; text-align: center; border-block-end: 1px solid var(--d-line); }
+  .vs-grid th[scope="row"] { text-align: start; white-space: nowrap; }
+  .vs-grid .d-btn { min-block-size: 44px; padding-inline: var(--d-sp-1); }
+  .vs-cell { display: inline-flex; align-items: center; justify-content: center; gap: var(--d-sp-1); min-inline-size: 44px; min-block-size: 44px; cursor: pointer; }
+  .vs-cell input { inline-size: 1.2rem; block-size: 1.2rem; }
+  .vs-na { color: var(--d-text-3, var(--d-text-2)); }
+  .vs-names { display: grid; gap: var(--d-sp-1); }
+  .d-btn[role="switch"][data-on="1"] { border-color: var(--d-accent); box-shadow: inset 0 0 0 1px var(--d-accent); }
+  .vs-cur { flex: 1 1 100%; display: grid; gap: var(--d-sp-2); }
+  .vs-curhead { margin: 0; font-size: var(--d-fs-2); }
+  .vs-slotrow { padding: var(--d-sp-1) var(--d-sp-2); border: var(--d-bw) solid var(--d-line); border-radius: var(--d-r-2); }
+  .vs-slotrow[data-full="1"] { border-color: var(--d-warn); }
+  .vs-slotcap { font-weight: 650; font-variant-numeric: tabular-nums; }
+  .vs-slotlist { margin-block-start: var(--d-sp-1); padding-inline-start: var(--d-sp-3); font-size: var(--d-fs-1); }
+  /* the Horadric Cube panel (vault-cube.js, card cubeui): the cube's contents beside what the open tab offers */
+  .vc-panel[hidden] { display: none; }
+  .vc-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--d-sp-2) var(--d-sp-4); padding: var(--d-sp-3) var(--d-sp-4); border-block-end: var(--d-bw) solid var(--d-line); background: var(--d-surface-1, var(--d-surface-0)); }
+  .vc-panel > .vs-head, .vc-panel > .vs-helptext, .vc-panel > .vs-why { grid-column: 1 / -1; }
+  .vc-panel h2 { margin: 0; font-size: var(--d-fs-2); }
+  .vc-panel h3 { margin: 0 0 var(--d-sp-1); font-size: var(--d-fs-2); }
+  .vc-box { display: grid; gap: var(--d-sp-2); align-content: start; padding: var(--d-sp-2); border: var(--d-bw) solid var(--d-line); border-radius: var(--d-r-2); }
+  .vc-slots, .vc-picks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--d-sp-1); }
+  .vc-slots .d-btn, .vc-picks .d-btn { min-block-size: 44px; }
+  .vc-x { color: var(--d-text-2); }
+  .vc-pickrow { display: inline-flex; gap: 2px; }
+  .vc-pick { align-content: start; display: grid; gap: var(--d-sp-1); }
+  @media (max-width: 599px) { .vc-panel { grid-template-columns: minmax(0, 1fr); padding: var(--d-sp-2); } }
+  @media (max-width: 599px) { .vs-card { padding: var(--d-sp-3); } .vs-grid th .d-btn { min-inline-size: 0; } .vs-grid { font-size: var(--d-fs-0); } .vs-grid th[scope="row"] { white-space: normal; overflow-wrap: anywhere; } .vs-grid .d-btn { padding-inline: 2px; min-inline-size: 44px; } .vs-sheet { padding: var(--d-sp-1); } }
 }

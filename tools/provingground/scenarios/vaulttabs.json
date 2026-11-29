@@ -1,0 +1,439 @@
+{
+  "version": "didle.scenario/1",
+  "scenarios": [
+    {
+      "id": "loot.copy-and-sell",
+      "title": "Loot: a drop is recorded in the vault AND sold by the bot; Keep creates it again",
+      "kind": "behaviour",
+      "tier": "full",
+      "status": "pending",
+      "pending_reason": "the tab model is not built yet (docs/design/vault-tabs-2026-11-28.md cards 1, 2, 7, 8): `loot.vaultTabs`, the tab fields of GET /api/vault and POST /api/vault/move do not exist; the file is the agreed shape, to be run on a hidden lab slot once cards 7 and 8 are merged",
+      "covers": [
+        "town.vault"
+      ],
+      "touches": [
+        "internal/vault/",
+        "internal/vaultplace/",
+        "internal/loot/vault.go",
+        "internal/watch/vaultapi.go"
+      ],
+      "pre": {
+        "hero_profile": "banked",
+        "level": 20,
+        "gold": 5000,
+        "stash": 0,
+        "vault_records": {
+          "count": 10,
+          "quality": "normal"
+        }
+      },
+      "trigger": {
+        "goals": "reach:25",
+        "knobs": {
+          "loot.vaultKeep": 1,
+          "loot.vaultTabs": 1
+        },
+        "api": [
+          {
+            "after_s": 600,
+            "path": "/api/vault/keep",
+            "body": {
+              "ids": [
+                "{{vault.0.id}}"
+              ]
+            }
+          }
+        ]
+      },
+      "budget": {
+        "virtual_min": 20
+      },
+      "matrix": {
+        "classes": [
+          "Paladin",
+          "Sorceress"
+        ],
+        "seeds": [
+          11,
+          3
+        ]
+      },
+      "provenance": "SETUP (CHEATED, mechanics only): level and gold by stat verbs; vault records seeded by the runner (pre.vault_records). Not evidence about balance or parity.",
+      "assert": [
+        {
+          "kind": "vault_count",
+          "min": 10,
+          "max": 11,
+          "why": "the seeded ten stay; the drop is recorded once and Keep ends one record"
+        },
+        {
+          "kind": "vault_records_present",
+          "which": "seeded",
+          "why": "selling the bot's copy never removes a vault record"
+        },
+        {
+          "kind": "vault_log",
+          "pattern": "^sold",
+          "max": 0,
+          "why": "the bot's own sale is not a vault sale"
+        },
+        {
+          "kind": "vault_log",
+          "pattern": "^add",
+          "min": 1,
+          "why": "the drop was recorded with a position"
+        }
+      ],
+      "notes": "Design section 13 (and v1 section 3: the Porter copy). A worthwhile drop in the field is recorded with a position and picked up for the bot's own sale; the vault record stays live after the sale, no cell is freed; one Keep order creates the item in the pack (read back) and the record ends. Expected: vault_count 11 after the drop, then 10 after Keep; no `sold` journal line for the vault record; purse up by the sale. The drop needs a field start (the town start never reaches it, see vault.full-notice): add `pre.start field` when the runner supports a seeded ground item. Assertion values are the first guess (U).",
+      "needs": [
+        "item.create",
+        "item.full",
+        "item.vault"
+      ]
+    },
+    {
+      "id": "loot.filter-reveal",
+      "title": "Loot: the first item with nowhere to go opens the shop, affinity and filter entries",
+      "kind": "behaviour",
+      "tier": "full",
+      "status": "pending",
+      "pending_reason": "the tab model is not built yet (docs/design/vault-tabs-2026-11-28.md cards 1, 2, 7, 8): `loot.vaultTabs`, the tab fields of GET /api/vault and POST /api/vault/move do not exist; the file is the agreed shape, to be run on a hidden lab slot once cards 7 and 8 are merged",
+      "covers": [
+        "town.vault"
+      ],
+      "touches": [
+        "internal/vault/",
+        "internal/vaultplace/",
+        "internal/loot/vault.go",
+        "internal/watch/vaultapi.go"
+      ],
+      "pre": {
+        "hero_profile": "banked",
+        "level": 20,
+        "gold": 5000,
+        "stash": 0,
+        "vault_records": {
+          "count": 383,
+          "quality": "normal"
+        }
+      },
+      "trigger": {
+        "goals": "reach:25",
+        "knobs": {
+          "loot.vaultKeep": 1,
+          "loot.vaultTabs": 1
+        }
+      },
+      "budget": {
+        "virtual_min": 20
+      },
+      "matrix": {
+        "classes": [
+          "Paladin",
+          "Sorceress"
+        ],
+        "seeds": [
+          11,
+          3
+        ]
+      },
+      "provenance": "SETUP (CHEATED, mechanics only): level and gold by stat verbs; vault records seeded by the runner (pre.vault_records). Not evidence about balance or parity.",
+      "assert": [
+        {
+          "kind": "vault_missed",
+          "min": 1,
+          "why": "the second drop had nowhere to go"
+        },
+        {
+          "kind": "vault_log",
+          "pattern": "^miss",
+          "min": 1,
+          "why": "a miss line with reason nowhere"
+        },
+        {
+          "kind": "vault_api",
+          "path": "unlocks.vaultshop",
+          "equals": true,
+          "why": "the reveal opened (field name U, read of the unlock state)"
+        }
+      ],
+      "notes": "Design sections 5.1 step 4 and 10. Tabs seeded to capacity minus one (main plus three plain tabs of 96 cells, U: 384; the runner seed form for cell counts is added with card 7), then ONE worthwhile drop that fits: it is placed and nothing opens. A second drop has nowhere to go: `miss` with reason `nowhere`, `seen: vault_nowhere`, and the three ladder entries vaultshop, vaultaffinity, lootfilter are open (read by API). Before the miss the unlock list holds none of them. Needs a field start with two ground items.",
+      "needs": [
+        "item.create",
+        "item.full",
+        "item.vault",
+        "unlock.state"
+      ]
+    },
+    {
+      "id": "loot.filter-reveal-andariel",
+      "title": "Loot: the first Andariel kill opens the same three entries with room left in the vault",
+      "kind": "behaviour",
+      "tier": "full",
+      "status": "pending",
+      "pending_reason": "the tab model is not built yet (docs/design/vault-tabs-2026-11-28.md cards 1, 2, 7, 8): `loot.vaultTabs`, the tab fields of GET /api/vault and POST /api/vault/move do not exist; the file is the agreed shape, to be run on a hidden lab slot once cards 7 and 8 are merged",
+      "covers": [
+        "town.vault"
+      ],
+      "touches": [
+        "internal/vault/",
+        "internal/vaultplace/",
+        "internal/loot/vault.go",
+        "internal/watch/vaultapi.go"
+      ],
+      "pre": {
+        "hero_profile": "banked",
+        "level": 20,
+        "gold": 5000,
+        "stash": 0,
+        "vault_records": {
+          "count": 10,
+          "quality": "normal"
+        }
+      },
+      "trigger": {
+        "goals": "reach:25",
+        "knobs": {
+          "loot.vaultKeep": 1,
+          "loot.vaultTabs": 1
+        }
+      },
+      "budget": {
+        "virtual_min": 20
+      },
+      "matrix": {
+        "classes": [
+          "Paladin",
+          "Sorceress"
+        ],
+        "seeds": [
+          11,
+          3
+        ]
+      },
+      "provenance": "SETUP (CHEATED, mechanics only): level and gold by stat verbs; vault records seeded by the runner (pre.vault_records). Not evidence about balance or parity.",
+      "assert": [
+        {
+          "kind": "vault_missed",
+          "max": 0,
+          "why": "no drop was missed: the other trigger fired"
+        },
+        {
+          "kind": "vault_api",
+          "path": "unlocks.vaultshop",
+          "equals": true,
+          "why": "the reveal opened by the Andariel kill (field name U)"
+        }
+      ],
+      "notes": "Variant of loot.filter-reveal (design section 10, alternative trigger). The vault has room; a kill event for Andariel (a quest word write is not allowed in the measured phase; the trigger is the `seen` event fed through a lab event verb, U which) opens vaultshop, vaultaffinity and lootfilter without any miss.",
+      "needs": [
+        "item.create",
+        "item.full",
+        "item.vault",
+        "unlock.state"
+      ]
+    },
+    {
+      "id": "vault.tabs-place",
+      "title": "Vault tabs: seeded drops land where the chain says",
+      "kind": "behaviour",
+      "tier": "full",
+      "status": "pending",
+      "pending_reason": "the tab model is not built yet (docs/design/vault-tabs-2026-11-28.md cards 1, 2, 7, 8): `loot.vaultTabs`, the tab fields of GET /api/vault and POST /api/vault/move do not exist; the file is the agreed shape, to be run on a hidden lab slot once cards 7 and 8 are merged",
+      "covers": [
+        "town.vault"
+      ],
+      "touches": [
+        "internal/vault/",
+        "internal/vaultplace/",
+        "internal/loot/vault.go",
+        "internal/watch/vaultapi.go"
+      ],
+      "pre": {
+        "hero_profile": "banked",
+        "level": 20,
+        "gold": 5000,
+        "stash": 0,
+        "vault_records": {
+          "count": 1,
+          "quality": "normal"
+        }
+      },
+      "trigger": {
+        "goals": "reach:25",
+        "knobs": {
+          "loot.vaultKeep": 1,
+          "loot.vaultTabs": 1
+        }
+      },
+      "budget": {
+        "virtual_min": 20
+      },
+      "matrix": {
+        "classes": [
+          "Paladin",
+          "Sorceress"
+        ],
+        "seeds": [
+          11,
+          3
+        ]
+      },
+      "provenance": "SETUP (CHEATED, mechanics only): level and gold by stat verbs; vault records seeded by the runner (pre.vault_records). Not evidence about balance or parity.",
+      "assert": [
+        {
+          "kind": "vault_api",
+          "path": "tabs.t1.items",
+          "min": 1,
+          "why": "the rare gloves are in the affinity tab (path U)"
+        },
+        {
+          "kind": "vault_api",
+          "path": "placed.ignored",
+          "min": 1,
+          "why": "the filtered boots were ignored, not recorded (path U)"
+        },
+        {
+          "kind": "vault_missed",
+          "max": 0,
+          "why": "nothing was missed while rooms existed"
+        }
+      ],
+      "notes": "Design section 5.3 as a scenario: tabs `Rares` (affinity rare), `Gloves`, `Gems` (currency), `Main`, `Spare`; filter ON with boots-magic unticked; drops in order: rare gloves, magic boots, chipped sapphire, a 2 by 3 armor into a nearly full Main. Read back by GET /api/vault: the rare gloves sit in Rares at the first free 2 by 2, the magic boots are not recorded, the sapphire is in the Gems slot. Seeding tabs needs the tab file of card 1 (the seed form is U). The tab names and order are rows 1 to 4 of section 5.3 so the placer unit tests and this scenario share one table.",
+      "needs": [
+        "item.create",
+        "item.full",
+        "item.vault"
+      ]
+    },
+    {
+      "id": "vault.tabs-move",
+      "title": "Vault tabs: moves are all-or-none, stale versions are refused, and positions survive a restart",
+      "kind": "behaviour",
+      "tier": "full",
+      "status": "pending",
+      "pending_reason": "the tab model is not built yet (docs/design/vault-tabs-2026-11-28.md cards 1, 2, 7, 8): `loot.vaultTabs`, the tab fields of GET /api/vault and POST /api/vault/move do not exist; the file is the agreed shape, to be run on a hidden lab slot once cards 7 and 8 are merged",
+      "covers": [
+        "town.vault"
+      ],
+      "touches": [
+        "internal/vault/",
+        "internal/vaultplace/",
+        "internal/loot/vault.go",
+        "internal/watch/vaultapi.go"
+      ],
+      "pre": {
+        "hero_profile": "banked",
+        "level": 20,
+        "gold": 5000,
+        "stash": 0,
+        "vault_records": {
+          "items": [
+            {
+              "code": "cap",
+              "quality": 4,
+              "n": 2
+            },
+            {
+              "code": "lea",
+              "quality": 4
+            }
+          ]
+        }
+      },
+      "trigger": {
+        "goals": "reach:25",
+        "knobs": {
+          "loot.vaultKeep": 1,
+          "loot.vaultTabs": 1
+        },
+        "api": [
+          {
+            "after_s": 20,
+            "path": "/api/vault/move",
+            "body": {
+              "ver": "{{vault.ver}}",
+              "moves": [
+                {
+                  "id": "{{vault.0.id}}",
+                  "at": {
+                    "tab": "t2",
+                    "x": 0,
+                    "y": 0
+                  }
+                },
+                {
+                  "id": "{{vault.1.id}}",
+                  "at": {
+                    "tab": "t2",
+                    "x": 1,
+                    "y": 0
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "after_s": 30,
+            "path": "/api/vault/move",
+            "body": {
+              "ver": "{{vault.ver}}",
+              "moves": [
+                {
+                  "id": "{{vault.2.id}}",
+                  "at": {
+                    "tab": "t2",
+                    "x": 1,
+                    "y": 0
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "budget": {
+        "virtual_min": 20
+      },
+      "matrix": {
+        "classes": [
+          "Paladin",
+          "Sorceress"
+        ],
+        "seeds": [
+          11,
+          3
+        ]
+      },
+      "provenance": "SETUP (CHEATED, mechanics only): level and gold by stat verbs; vault records seeded by the runner (pre.vault_records). Not evidence about balance or parity.",
+      "assert": [
+        {
+          "kind": "api_reply",
+          "index": 0,
+          "status": 200,
+          "ok": true,
+          "why": "the first move was accepted"
+        },
+        {
+          "kind": "api_reply",
+          "index": 1,
+          "status": 409,
+          "why": "the occupied target and the stale version are refused"
+        },
+        {
+          "kind": "vault_log",
+          "pattern": "^move",
+          "min": 1,
+          "max": 1,
+          "why": "exactly one move line: the refused batch wrote nothing"
+        }
+      ],
+      "notes": "Design sections 4.4 and 5.4. First move: two items into tab t2 in one `move` line, accepted. Second move: the target cell is taken and the version is stale: refused (409) and nothing changes. After the run the log replays to the same occupancy (`d2bot ops vault check` clean).",
+      "needs": [
+        "item.create",
+        "item.full",
+        "item.vault"
+      ]
+    }
+  ]
+}

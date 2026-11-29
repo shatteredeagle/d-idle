@@ -83,6 +83,19 @@ func TestPayGoldLineLedgerAndReply(t *testing.T) {
 	}
 }
 
+// The tab shop's payment carries its own ledger reason (card shopwire; ADR 0029 amended 2026-11-28).
+func TestPayGoldShopReason(t *testing.T) {
+	p, _, led := newPay(t, false, `{"ok":true,"paid":1500,"stash_before":9000,"stash_after":7500,"order":"vs-k1"}`+"\nok\n")
+	p.ReasonPrefix = d2dctl.ReasonShop
+	if _, err := p.PayGold(context.Background(), 1500, "vs-k1"); err != nil {
+		t.Fatal(err)
+	}
+	es, err := led.List(cheat.Filter{Kind: d2dctl.KindD2DDebug})
+	if err != nil || len(es) != 2 || es[0].Reason != "player vault shop order vs-k1" || es[1].Reason != es[0].Reason {
+		t.Fatalf("ledger %v %+v", err, es)
+	}
+}
+
 func TestPayGoldRefusals(t *testing.T) {
 	cases := []struct {
 		reply string

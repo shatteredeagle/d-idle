@@ -344,6 +344,8 @@ func opsVault(args []string, out io.Writer) (int, error) {
 	if err != nil {
 		return 1, err
 	}
+	// open tab shop orders (card shopwire)
+	fnd = append(fnd, vaultkeep.CheckShop(*dir)...)
 	pos, err := vault.InspectFindings(*dir) // tab positions (card tabstore): what went to the shelf on replay, and why
 	if err != nil {
 		return 1, err

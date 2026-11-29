@@ -76,6 +76,10 @@ func (f *Fighter) expectMode() int {
 	if f == nil || f.e == nil {
 		return expectOff
 	}
+	if f.ld.experimental.Load() {
+		// own and Auto loadouts always demote (design Q6, user 2026-11-28, card loadoutwire); the knob governs the rest
+		return expectDemote
+	}
 	return f.tune().DeliveryExpect
 }
 
@@ -142,6 +146,7 @@ func (f *Fighter) expectSettle(k expectKey, ok, cut bool, now time.Time) {
 			l.until[k] = now.Add(b)
 			l.fails[k] = 0
 			c.Demotions++
+			f.ld.noteDemoted(k.skill, l.until[k])
 			f.log().Info("delivery expect demoted", "skill", k.skill, "reason", k.reason, "backoffMs", b.Milliseconds(), "mode", f.expectMode())
 		}
 	}

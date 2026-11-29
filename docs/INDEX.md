@@ -344,6 +344,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [replay.md](contracts/replay.md): replay contract (status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: none)
 - [town-basics.md](contracts/town-basics.md): town-basics contract (status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: none)
 - [upstream-pr.md](contracts/upstream-pr.md): upstream-pr contract (status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: none)
+- [vault-tabs.md](contracts/vault-tabs.md): vault-tabs contract (status: the rules are agreed (user, 2026-11-28); the code follows in the cards of design section 14 behind the...)
 - [coverage.md](coverage.md): Test coverage and unattended-run gaps
 - [currency.md](currency.md): Currencies: registry, ledger and the bank operation (status: implemented offline, 2026-11-06, TASK-62. NOT verified live: nothing here has met a real game. The...)
 - [deathautopsy.md](deathautopsy.md): deathautopsy (archived)
@@ -425,7 +426,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [item-colour-2026-11-18.md](design/item-colour-2026-11-18.md): Item colour in the inventory art: chain and slice plan (2026-11-18) (status: design, task-634 (card itemcolour). Follow-up to jewelcolor (task-632), which removed the invented wash....)
 - [item-verbs.md](design/item-verbs.md): Item verbs: inventory, stash and equipment actions through d2d's own item handlers (TASK-367) (status: the knobs `invdesk.verbs` and `invdesk.instant` were retired 2026-11-28 (card ledexec); read them as...)
 - [legit-hero-generator-2026-11-28.md](design/legit-hero-generator-2026-11-28.md): Legit-constrained test heroes: plan and spec (2026-11-28) (status: proposal, owner answers recorded 2026-11-28 (card specfix) (card herogen, TASK-1152, owner request...)
-- [loot-vault-2026-11-16.md](design/loot-vault-2026-11-16.md): Ethereal Vault: a database of every drop, created in the game only on Keep (design and feasibility) (status: DESIGN, 2026-11-16. Nothing here was built or run; the fork was read, not changed. "Ethereal Vault" is the...)
+- [loot-vault-2026-11-16.md](design/loot-vault-2026-11-16.md): Ethereal Vault: a database of every drop, created in the game only on Keep (design and feasibility) (status: PARTLY SUPERSEDED 2026-11-29 (card tabs-docs): the vault becomes TABS with physical grid space, a gold...)
 - [loot-vault-player-agency-2026-11-28.md](design/loot-vault-player-agency-2026-11-28.md): Loot, vault and player agency: the bot's pack, the player's vault, the loot filter and the UI cube (status: DESIGN, 2026-11-28 (card lootspec, TASK-1171). Nothing here is built. Docs only; no game ran. It amends...)
 - [merc-aura-by-archetype.md](design/merc-aura-by-archetype.md): Merc aura by class archetype (design note, no code) (status: built (card mercaura): classtraits.json mercAura, town.HirePolicy(class, ...), task.MercAuraChooser....)
 - [necromancer-sme-answers-2026-11-22.md](design/necromancer-sme-answers-2026-11-22.md): Necromancer build answers for the unattended bot (SME, 2026-11-22) (status: current. Answers the five questions of `docs/probes/necromancer-readiness-2026-11-22.md` section 4 (card...)
@@ -473,7 +474,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [epic-merc.md](epics/epic-merc.md): epic-merc (status: OPEN epic, 2026-11-25.)
 - [epic-nightmare.md](epics/epic-nightmare.md): epic-nightmare (status: OPEN epic, 2026-11-25, blocked on epic-normal. docs/nightmare-campaign.md is U (offline only, 400+ commits...)
 - [epic-normal.md](epics/epic-normal.md): epic-normal: Normal complete (status: OPEN epic, 2026-11-25. Roll-up page; per-act status is in epic-act1..5.md. Nothing is proven live end to...)
-- [ether.md](ether.md): ETHER: the account meta wallet of the Ethereal Vault (status: built offline 2026-11-17 (agents vaultv7 and vaultv7b, slices V7 and V7b of...)
+- [ether.md](ether.md): ETHER: the account meta wallet of the Ethereal Vault (status: CAPACITY STEPS RETIRED (decision 2026-11-28, design `docs/design/vault-tabs-2026-11-28.md` question 5,...)
 - [exploredpct.md](exploredpct.md): Explored share: when a zone counts as explored (bot.exploredPct) (status: CURRENT. Tags: V = read from the code in this worktree and covered by a unit test, U = not run in a live game.)
 - [farm.md](farm.md): Farm runs (FARMRUNS, 2026-10-29)
 - [farmfallback.md](farmfallback.md): farmfallback: the gold farm as data, with a fallback
@@ -567,6 +568,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [lifelog.md](lifelog.md): Life log fields
 - [live-checks.md](live-checks.md): Live checks still open
 - [live1.md](live1.md): live1: fixes from the sandbox live review of 2026-11-28 (status: current. Offline only, nothing here was run against a live game. Source of the findings: the review. Task:...)
+- [loadout.md](loadout.md): Combat loadout: wiring, API and the Loadout tab (status: current (cards loadoutwire TASK-1229 and loadouteditor TASK-1230, 2026-11-29). Design:...)
 - [locks.md](locks.md): Lock order and rules (status: current (lock audit, 2026-11-12, after the sandbox freeze of 2026-11-12: nav.roam called done() under...)
 - [logfields.md](logfields.md): Log fields for the per-skill soak report (change logfields)
 - [loop-order.md](loop-order.md): The Loop order and its unlock (status: built offline (task uib7), not verified live. Design: `docs/ui/redesign-2026-11-14/C-orders.md` section 8....)
@@ -817,6 +819,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [unlock-ladder.md](unlock-ladder.md): Unlock ladder (TASK-153, unlockladder)
 - [unlock-orderqueue.md](unlock-orderqueue.md): Order queue (TASK-161, unlockorderqueue)
 - [unlock-questlog.md](unlock-questlog.md): Quest log (TASK-156, unlockquestlog)
+- [unlock-reveal.md](unlock-reveal.md): Reveal overlay (card revealoverlay, TASK-1215) (status: current (2026-11-29). Card 13 of `docs/design/vault-tabs-2026-11-28.md` (section 10, decision B4)....)
 - [unlock-risk.md](unlock-risk.md): Hero risk meter (TASK-159, unlockrisk)
 - [unlock-voice.md](unlock-voice.md): Hero voice and diary (TASK-155, unlockvoice)
 
@@ -925,7 +928,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [verifier2-p06-2026-11-15.md](upstream/verifier2-p06-2026-11-15.md): Verifier 2: P06 r4 recheck, a monster missile with no physical damage cannot be blocked (2026-11-15) (status: current, 2026-11-15 (card verifyp06b, TASK-496, Opus, singly; second pass after...)
 - [verifier3-p02-2026-11-15.md](upstream/verifier3-p02-2026-11-15.md): Verifier 3: P02 r3 recheck: the empty-path rule and the nondeterminism (2026-11-15) (status: current, 2026-11-15 (card verifyp02c, TASK-484, Opus; third pass after verifier2-p02-2026-11-15.md and...)
 - [usage.md](usage.md): Usage view (`tools/usage/usage.py`) (status: current (TASK-309; source: docs/research/project-review-2026-11-10.md section 6.1 and 6.3 item 5).)
-- [vault.md](vault.md): Ethereal Vault store (internal/vault) and its file formats (status: the knob `loot.vault` was graduated 2026-11-28 (card ledexec): the vault is on by default wherever the...)
+- [vault.md](vault.md): Ethereal Vault store (internal/vault) and its file formats (status: PARTLY SUPERSEDED 2026-11-29 (card tabs-docs): the vault becomes TABS with physical grid space, a gold...)
 - [video-feed.md](video-feed.md): Lossless delta frame feed for the watch video (card videofeed, 2026-11-15) (status: mounted behind the knob `watch.paletteFeed` (default OFF) by card videofeed2 (2026-11-16); not deployed....)
 - [viewer-fps.md](viewer-fps.md): Viewer game video at 12.5 to 25 fps (card viewerfps1, TASK-293, 2026-11-10)
 - [walksmooth.md](walksmooth.md): walksmooth: the stop-and-go walk (TASK-188) (status: offline fix merged-ready, NOT proven live. Tags: V verified (how stated), S read in code, U unverified.)
@@ -1273,6 +1276,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [pactnative.md](probes/pactnative.md): pactnative: do the native difficulty levers work offline on 1.14d? (TASK-170) (status: probe result of 2026-11-08 (overnight, one hidden instance). Facts for the Pact design note...)
 - [paladin-aura-audit-2026-11-26.md](probes/paladin-aura-audit-2026-11-26.md): Paladin aura audit (2026-11-26) (status: audit, read-only; no fix made. Question (owner): auras only work when selected on an active skill slot...)
 - [paladin-aura-live-2026-11-26.md](probes/paladin-aura-live-2026-11-26.md): Paladin aura state on d2d, measured live (2026-11-26) (status: probe result, read-only on the bot; no fix needed for the pick path. Follows...)
+- [paladin-proof-2026-11-29.md](probes/paladin-proof-2026-11-29.md): Paladin demo build proof, 2026-11-29 (cards P0 demo-harness TASK-1221, P1 demo-paladin-scen TASK-1222) (status: current (agent paladinproof, branch agent/paladinproof). Source: the amendment of...)
 - [paladin-smoke.md](probes/paladin-smoke.md): Paladin smoke (pointer) (status: current. The results of TASK-142 are in `docs/paladinsmoke.md` (the card's owned file); the run scripts,...)
 - [panels-live.md](probes/panels-live.md): Live check of the watch panels against real lockstep runs (panelslive) (status: measured 2026-11-08 (EST). Tags: V verified live (how stated), S code reading, U unverified. Evidence is a...)
 - [park-retry-after-release-2026-11-21.md](probes/park-retry-after-release-2026-11-21.md): Park retry after a new release (2026-11-21)
@@ -1319,6 +1323,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sme-necromancer-review-2026-11-27.md](probes/sme-necromancer-review-2026-11-27.md): SME review: Necromancer data built by card necroepic (2026-11-27) (status: current. Advice only, no code run, no game. Tags: SRC (read in this repo, path given), EXP (veteran...)
 - [sme-other-classes-review-2026-11-27.md](probes/sme-other-classes-review-2026-11-27.md): SME review: Druid, Barbarian, Amazon, Assassin (2026-11-27) (status: advice only, no code or data changed. Tags: SRC = read in this checkout this turn (path given), EXP =...)
 - [sme-paladin-sorceress-review-2026-11-27.md](probes/sme-paladin-sorceress-review-2026-11-27.md): SME review: Sorceress (cold default) and Paladin (hammerdin, hammerdin_zeal), 2026-11-27 (status: advice only, no code or data changed. Tags: SRC = read in this checkout this turn (path given), EXP =...)
+- [sorceress-proof-2026-11-29.md](probes/sorceress-proof-2026-11-29.md): Sorceress example proof, 2026-11-29 (card P3, demo-sorc-scen TASK-1231, demo-sorc-promote TASK-1232) (status: current (agent sorcproof, branch agent/sorcproof). Source: card P3 "Sorceress tuples" of...)
 - [stepgrounds-fork-request.md](probes/stepgrounds-fork-request.md): Fork request card: verbs the step proving grounds are missing (card stepgrounds, 2026-11-23) (status: F1 and F2 DONE in devp25 stepverbs (2026-11-23, V proofs in the devp25 doc and docs/probes/stepgrounds.md...)
 - [stepgrounds-stand.md](probes/stepgrounds-stand.md): Smith stand click, why the scenario was RED (toolstrade38, 2026-11-23)
 - [stepgrounds.md](probes/stepgrounds.md): Step-level proving grounds (card stepgrounds, 2026-11-23) (status: current. Tags: V verified by a named run or probe, U unverified. Every setup is CHEATED (lab verbs,...)

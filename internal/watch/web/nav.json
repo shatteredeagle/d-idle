@@ -4,7 +4,7 @@
   "destinations": [
     { "id": "live", "label": "Live", "href": "/watch?live=1", "match": ["/watch", "/watch/"] },
     { "id": "gear", "label": "Gear", "href": "/watch/inventory", "match": ["/watch/inventory"] },
-    { "id": "skills", "label": "Skills", "href": "/watch/skills", "match": ["/watch/skills", "/watch/points"] },
+    { "id": "skills", "label": "Skills", "href": "/watch/skills", "match": ["/watch/skills", "/watch/points", "/watch/loadout"] },
     { "id": "vault", "label": "Vault", "href": "/watch/vault", "match": ["/watch/vault"] },
     { "id": "more", "label": "More", "sheet": true, "match": ["/watch/return", "/watch/policy", "/watch/hall", "/watch/characters"] }
   ],
@@ -20,7 +20,8 @@
     "skills": [
       { "id": "tree", "label": "Tree", "href": "/watch/skills" },
       { "id": "points", "label": "Points", "href": "/watch/points" },
-      { "id": "build", "label": "Build", "href": "/watch/points?tab=build" }
+      { "id": "build", "label": "Build", "href": "/watch/points?tab=build" },
+      { "id": "loadout", "label": "Loadout", "href": "/watch/loadout" }
     ]
   },
   "texts": {
