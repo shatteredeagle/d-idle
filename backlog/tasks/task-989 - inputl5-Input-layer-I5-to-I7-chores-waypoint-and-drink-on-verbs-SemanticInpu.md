@@ -1,10 +1,13 @@
 ---
 id: TASK-989
-title: 'inputl5: Input layer I5 to I7: chores, waypoint and drink on verbs; SemanticInpu'
-status: Proposed
+title: >-
+  inputl5: Input layer I5 to I7: chores, waypoint and drink on verbs;
+  SemanticInpu
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-26T03:59:00Z'
+updated_date: '2026-11-29T16:50:00Z'
 labels:
   - bot
   - feature

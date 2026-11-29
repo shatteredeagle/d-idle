@@ -1,10 +1,11 @@
 ---
 id: TASK-1185
 title: 'itemgen-rare: port game.exe''s rare roll into the fork (G1)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:18:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - d2d
   - feature

@@ -3,11 +3,11 @@ id: TASK-1229
 title: >-
   loadoutwire: the hero's loadout plays in d2bot, GET/PUT /api/loadout with
   undo, breaker on for own and Auto lists
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T10:28:00Z'
-updated_date: '2026-11-29T10:46:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - feature

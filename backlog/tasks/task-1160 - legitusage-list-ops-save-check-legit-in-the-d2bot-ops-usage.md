@@ -1,10 +1,11 @@
 ---
 id: TASK-1160
 title: 'legitusage: list ops save check --legit in the d2bot ops usage'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T21:05:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - bot-fix

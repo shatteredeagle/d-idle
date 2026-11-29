@@ -1,10 +1,11 @@
 ---
 id: TASK-1200
 title: 'layoutgrad: quests.layoutRead graduates default-on, knob deleted'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T04:08:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - feature

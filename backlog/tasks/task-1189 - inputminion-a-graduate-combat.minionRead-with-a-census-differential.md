@@ -1,10 +1,11 @@
 ---
 id: TASK-1189
 title: 'inputminion-a: graduate combat.minionRead with a census differential'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:24:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - bot
   - feature

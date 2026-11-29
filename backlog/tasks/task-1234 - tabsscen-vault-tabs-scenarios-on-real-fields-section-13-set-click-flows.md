@@ -1,10 +1,11 @@
 ---
 id: TASK-1234
 title: 'tabsscen: vault tabs scenarios on real fields, section 13 set, click flows'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T12:40:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - watch
   - feature

@@ -1,10 +1,11 @@
 ---
 id: TASK-1214
 title: 'adr29: widen ADR 0029 to player-paid management costs'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T06:23:00Z'
+updated_date: '2026-11-29T16:51:00Z'
 labels:
   - docs
   - chore
@@ -37,4 +38,3 @@ Why: user decision 2026-11-28 widens the stash-gold payment. Done when: ADR 0029
 <!-- AC:END -->
 
 result: ADR 0029 amended (docs only, nothing built, no prices); not live-verified.
-
