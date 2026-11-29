@@ -613,7 +613,9 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		}
 	}
 	pr := f.profileFor(p)
-	f.auraCrowd, _ = Crowd(p, Hostiles(snap, f.hostileCtx(p)), 0)
+	hs := Hostiles(snap, f.hostileCtx(p))
+	f.auraCrowd, _ = Crowd(p, hs, 0)
+	f.seeWords(&tg, tr.casts, hs)
 	if _, err := f.KeepAura(ctx, snap, &tg, false); err != nil {
 		return err
 	}

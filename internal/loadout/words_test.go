@@ -4,8 +4,6 @@ import (
 	"slices"
 	"strings"
 	"testing"
-
-	"d2lod-bot/internal/delivery"
 )
 
 func TestWordLabels(t *testing.T) {
@@ -31,8 +29,8 @@ func TestShippedWordsLoad(t *testing.T) {
 			t.Errorf("the v1 word %q is missing", id)
 			continue
 		}
-		if d.Active() {
-			t.Errorf("%q is active: no executor reads a word yet", id)
+		if !d.Active() {
+			t.Errorf("%q is not active: the Fighter reads every v1 word (card wordsexec)", id)
 		}
 		if d.Reveal != "word."+id || d.Price <= 0 {
 			t.Errorf("%q: reveal %q price %d", id, d.Reveal, d.Price)
@@ -44,7 +42,7 @@ func TestParseWordsRejects(t *testing.T) {
 	row := func(s string) string {
 		return `{"schema":"didle.words/1","words":[` + s + `]}`
 	}
-	ok := `{"id":"tough","label":"tough","phrase":"p","meaning":"One line.","applies":["damage"],"predicate":"targetIs","reveal":"word.tough","price":5}`
+	ok := `{"id":"tough","label":"tough","phrase":"p","meaning":"One line.","applies":["damage"],"predicate":"targetIs","kinds":["boss"],"reveal":"word.tough","price":5}`
 	if _, err := ParseWords([]byte(row(ok))); err != nil {
 		t.Fatalf("a good row: %v", err)
 	}
@@ -59,6 +57,10 @@ func TestParseWordsRejects(t *testing.T) {
 		"price":     {row(strings.Replace(ok, `"price":5`, `"price":-1`, 1)), "price"},
 		"n":         {row(strings.Replace(ok, `"price":5`, `"price":5,"n":{"default":4,"choices":[3,5]}`, 1)), "default 4"},
 		"trailing":  {row(ok) + "{}", "trailing"},
+		"nokinds":   {row(strings.Replace(ok, `"kinds":["boss"],`, "", 1)), "needs kinds"},
+		"kind":      {row(strings.Replace(ok, `["boss"]`, `["rare"]`, 1)), "rare"},
+		"noparam":   {row(strings.Replace(strings.Replace(ok, "targetIs", "enemyWithin", 1), `"kinds":["boss"],`, "", 1)), "needs a number"},
+		"both":      {row(strings.Replace(strings.Replace(ok, "targetIs", "crowdAtLeast", 1), `"kinds":["boss"],`, `"param":3,"n":{"default":3,"choices":[3]},`, 1)), "not both"},
 	} {
 		_, err := ParseWords([]byte(tc.doc))
 		if err == nil || !strings.Contains(err.Error(), tc.want) {
@@ -85,7 +87,7 @@ func TestValidateKnowsWords(t *testing.T) {
 		{"paladin", slot("Zeal", "tough", 3), CodeWordNumber},
 		{"paladin", slot("Zeal", "sometimes", 0), CodeWordUnknown},
 	} {
-		f := &File{Schema: Schema, Class: tc.class, Slots: []Slot{tc.slot}}
+		f := &File{Schema: Schema, Class: tc.class, Slots: []Slot{tc.slot, {Skill: "Attack"}}} // Attack: the fallback
 		got := codes(Validate(f, tc.class, c, lib(tc.class)))
 		if tc.code == "" && len(got) > 0 || tc.code != "" && !slices.Contains(got, tc.code) {
 			t.Errorf("%s %+v: want %q, got %v", tc.class, tc.slot, tc.code, got)
@@ -106,46 +108,5 @@ func TestCheckLocked(t *testing.T) {
 	}
 	if err := CheckLocked(f, func(string) bool { return true }); err != nil {
 		t.Errorf("all usable: %v", err)
-	}
-}
-
-// Behaviour-neutral: a known word is "not active yet", so the slot compiles exactly as without it, for two builds;
-// an unknown word still makes the slot never apply.
-func TestCompileWordsNotActiveYet(t *testing.T) {
-	c := caps(t)
-	all := func(string) bool { return true }
-	for _, tc := range []struct {
-		class string
-		plain []string
-		word  string
-	}{
-		{"paladin", []string{"Holy Shield", "Zeal", "Might"}, "tough"},
-		{"sorceress", []string{"Frozen Armor", "Ice Bolt", "Frost Nova"}, "groups"},
-	} {
-		base, err := Compile(own(tc.class, tc.plain...), tc.class, c, lib(tc.class), 30, all)
-		if err != nil {
-			t.Fatal(err)
-		}
-		f := own(tc.class, tc.plain...)
-		for i := range f.Slots {
-			f.Slots[i].When = []Word{{Word: tc.word}}
-		}
-		got, err := Compile(f, tc.class, c, lib(tc.class), 30, all)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if !slices.Equal(got.Rotation.Names(delivery.RoleAttack), base.Rotation.Names(delivery.RoleAttack)) ||
-			!slices.Equal(got.Rotation.Names(delivery.RoleUpkeep), base.Rotation.Names(delivery.RoleUpkeep)) ||
-			!slices.Equal(got.Rotation.Names(delivery.RoleAura), base.Rotation.Names(delivery.RoleAura)) {
-			t.Errorf("%s: words changed the rotation: %+v vs %+v", tc.class, got.Rotation, base.Rotation)
-		}
-		if len(got.Notes) != len(tc.plain) || got.Notes[0].Code != NoteWordInactive {
-			t.Errorf("%s: want one inactive note per slot, got %+v", tc.class, got.Notes)
-		}
-		f.Slots[0].When = []Word{{Word: "sometimes"}}
-		got, _ = Compile(f, tc.class, c, lib(tc.class), 30, all)
-		if slices.Contains(got.Rotation.Names(delivery.RoleUpkeep), tc.plain[0]) {
-			t.Errorf("%s: an unknown word must keep the slot out", tc.class)
-		}
 	}
 }

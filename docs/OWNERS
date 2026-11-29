@@ -207,6 +207,7 @@ data/heroes/  live-agent  legitcli
 data/input/caps/  live-agent  inputl3
 data/input/caps_test.go  live-agent  inputl3
 data/legit/  credit-runner  legitbit
+data/loadout/words.json  credit-runner  wordsexec
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 data/stepgrounds/steps.json  credit-runner  gridfix
@@ -277,6 +278,7 @@ docs/knobs.md  credit-runner  mgmtgrad
 docs/knobs.md  live-agent  arbmig
 docs/legit.md  credit-runner  legitbit
 docs/live1.md  live-agent  live1
+docs/loadout-words.md  credit-runner  wordsexec
 docs/loadout.md  credit-runner  loadoutwire
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/ops/docker-volumes.md  credit-runner  fix4
@@ -433,6 +435,7 @@ internal/combat/  live-agent  dlv-upkeep-minions
 internal/combat/  live-agent  dlv-whirl
 internal/combat/aura.go  credit-runner  loadoutexec
 internal/combat/aura.go  live-agent  agencyp1b
+internal/combat/castfirst.go  credit-runner  wordsexec
 internal/combat/censusdiff_test.go  credit-runner  inputminion-a
 internal/combat/classdata  credit-runner  hotkeyfix
 internal/combat/classdata.go  credit-runner  hotkeyfix
@@ -440,6 +443,7 @@ internal/combat/classdata/profiles.json  live-agent  epic-class-necromancer
 internal/combat/drive_test.go  live-agent  agencyp1b
 internal/combat/expect.go  credit-runner  loadoutexec
 internal/combat/expect.go  credit-runner  loadoutwire
+internal/combat/fight.go  credit-runner  wordsexec
 internal/combat/fighter.go  credit-runner  inputminion-a
 internal/combat/fighter.go  credit-runner  loadoutexec
 internal/combat/fighter.go  live-agent  agencyp1b
@@ -455,8 +459,11 @@ internal/combat/preset.go  credit-runner  loadoutmodel
 internal/combat/preset_test.go  credit-runner  loadoutmodel
 internal/combat/slot.go  credit-runner  loadoutexec
 internal/combat/slot.go  credit-runner  loadoutwire
+internal/combat/slot.go  credit-runner  wordsexec
 internal/combat/slot_test.go  credit-runner  loadoutexec
 internal/combat/slot_test.go  credit-runner  loadoutwire
+internal/combat/words.go  credit-runner  wordsexec
+internal/combat/words_test.go  credit-runner  wordsexec
 internal/d2/  credit-runner  missilekind
 internal/d2dcombat/  live-agent  dlv-press
 internal/d2dcombat/rig.go  credit-runner  inputminion-b
@@ -490,6 +497,7 @@ internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/proven_test.go  credit-runner  demo-paladin-promote
 internal/delivery/proven_test.go  credit-runner  demo-sorc-promote
 internal/delivery/proven_test.go  live-agent  demo-sorc-scen
+internal/delivery/rotation.go  credit-runner  wordsexec
 internal/diffready/  credit-runner  fix4
 internal/env  credit-runner  cuberetire
 internal/env/  credit-runner  mgmtgrad
@@ -529,6 +537,8 @@ internal/legit/  live-agent  legitcore
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/loadout/  credit-runner  loadoutexec
 internal/loadout/  credit-runner  loadoutmodel
+internal/loadout/  credit-runner  wordsexec
+internal/loadoutwords/  credit-runner  wordsexec
 internal/logx/sink.go  credit-runner  fix4
 internal/logx/sink_test.go  credit-runner  fix4
 internal/nav/  credit-runner  gridfix
@@ -648,6 +658,7 @@ internal/watch/web/layouts/  credit-runner  uis1
 internal/watch/web/layouts/cockpit.json  credit-runner  uis6
 internal/watch/web/loadout.css  credit-runner  loadouteditor
 internal/watch/web/loadout.js  credit-runner  loadouteditor
+internal/watch/web/loadout.js  credit-runner  wordsexec
 internal/watch/web/nav.json  credit-runner  loadouteditor
 internal/watch/web/onboarding.css  credit-runner  onboardtour
 internal/watch/web/onboarding.js  credit-runner  onboardtour
@@ -749,6 +760,7 @@ tools/uishots.sh  credit-runner  uis6
 tools/uishots/  credit-runner  tabsscen
 tools/uishots/  credit-runner  uis6
 tools/uishots/fixtures_loadout.go  credit-runner  loadouteditor
+tools/uishots/fixtures_loadout.go  credit-runner  wordsexec
 tools/uishots/genlayouts.js  credit-runner  uis1
 tools/uishots/layout-rows.json  credit-runner  uis1
 tools/uishots/serve.go  credit-runner  loadouteditor

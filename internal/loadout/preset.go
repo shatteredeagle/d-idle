@@ -121,13 +121,18 @@ func Compile(f *File, heroClass string, caps *Caps, lib *Library, clvl int, know
 	}
 	out := Compiled{Origin: OriginOwn}
 	for i, s := range f.Slots {
-		if len(s.When) > 0 { // words only narrow: a word this build does not know makes the slot never apply
-			if !wordsKnown(s.When) {
-				out.Notes = append(out.Notes, Note{i, s.Skill, CodeWordUnknown, "a word this build does not know"})
+		var cs []delivery.Cond
+		if len(s.When) > 0 { // words only narrow: a word that cannot be read makes the slot never apply
+			var why string
+			var ok bool
+			if cs, why, ok = conds(s.When, i); !ok {
+				text := "a word this build does not know"
+				if why == NoteWordInactive {
+					text = "not active yet: this slot waits until its word is"
+				}
+				out.Notes = append(out.Notes, Note{i, s.Skill, why, text})
 				continue
 			}
-			// no predicate is read yet (activePredicates is empty): the slot plays as without its words
-			out.Notes = append(out.Notes, Note{i, s.Skill, NoteWordInactive, "not active yet: this slot plays as without its words"})
 		}
 		row, ok := caps.Row(s.Skill)
 		if !ok || (row.Class != "" && row.Class != heroClass) {
@@ -141,7 +146,7 @@ func Compile(f *File, heroClass string, caps *Caps, lib *Library, clvl int, know
 		case u.Role == "":
 			out.Notes = append(out.Notes, Note{i, s.Skill, NoteUnsupported, "not supported yet: " + why})
 		default:
-			sl := delivery.Slot{Skill: s.Skill, Role: u.Role}
+			sl := delivery.Slot{Skill: s.Skill, Role: u.Role, Conds: cs}
 			if u.Role == delivery.RoleUpkeep {
 				sl.Group = i // every Keep-up slot of an own list is its own group: no alternatives without a word
 			}

@@ -108,6 +108,7 @@
 | demo-sorc-scen | in-progress | - | `tools/provingground/scenarios/loadout.json`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/sorceress-proof-2026-11-29.md`<br>`docs/probes/sorcproof/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`backlog/tasks/task-1232 - demo-sorc-promote-promotion-rows-for-the-proven-Sorceress-skills.md` | `instance:pg-slots`<br>`d2d-control-socket`<br>`d2d-lab-binary` |
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
 | tabsscen | proposed | - | `tools/provingground/scenarios/vaulttabs.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`internal/scenario/`<br>`tools/uishots/`<br>`tools/uishots.sh`<br>`cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tablisten_test.go` | - |
+| wordsexec | in-progress | - | `internal/loadout/`<br>`internal/delivery/rotation.go`<br>`internal/combat/slot.go`<br>`internal/combat/words.go`<br>`internal/combat/words_test.go`<br>`internal/combat/fight.go`<br>`internal/combat/castfirst.go`<br>`data/loadout/words.json`<br>`internal/watch/web/loadout.js`<br>`internal/loadoutwords/`<br>`docs/loadout-words.md`<br>`tools/uishots/fixtures_loadout.go` | - |
 | d2d-container-soak | deferred | d2d-container-soak | `docs/d2d-container-soak.md` | `soak-slot:1` |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -248,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- c937d8ab9 11-29 09:43 `Merge agent/wordsexec: wordsexec: gofmt test` (wordsexec)
 - 925b8d420 11-29 08:58 `Merge agent/ledenable6: darklaunch: loot.vaultTabs enabled (pal19 2h window closed clean)` (ledenable6)
 - c56f2d264 11-29 08:50 `Merge agent/wordsui: Merge branch 'main' into wordsui` (wordsui)
 - 66cdffeea 11-29 08:49 `Merge branch 'main' into wordsui` (-)
@@ -257,5 +259,4 @@
 - bdd92722b 11-29 07:58 `Merge branch 'main' into tabsscen` (-)
 - 7cff0a13d 11-29 07:49 `Merge agent/fromsave: fromsave: pre.from_save stages a hero save set from a lab corpus (TASK-1235)` (fromsave)
 - a23336c49 11-29 07:32 `Merge agent/imgroll3-cont2: Merge branch 'main' into imgroll3-cont2` (imgroll3-cont2)
-- 1cdcf031f 11-29 07:30 `Merge branch 'main' into imgroll3-cont2` (-)
 <!-- statusgen:end -->
