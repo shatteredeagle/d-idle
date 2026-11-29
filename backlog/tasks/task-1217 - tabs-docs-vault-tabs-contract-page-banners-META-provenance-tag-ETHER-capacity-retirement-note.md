@@ -12,7 +12,8 @@ labels:
   - docs
   - chore
 milestone: m-5
-dependencies: []
+dependencies:
+  - TASK-1212
 priority: medium
 ordinal: 572000
 card: "tabs-docs"

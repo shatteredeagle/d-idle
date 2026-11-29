@@ -3,7 +3,7 @@ id: TASK-1101
 title: >-
   labtriage: classify the lab night 2026-11-28 results, fix scenario-side
   faults, ledger verdicts
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:18:00Z'

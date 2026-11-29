@@ -3,7 +3,7 @@ id: TASK-1112
 title: >-
   grad1: graduate dark-launch knobs that ran clean on the sandboxes
   (bot.tickLogSec), NOT YET list for the rest
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:33:00Z'

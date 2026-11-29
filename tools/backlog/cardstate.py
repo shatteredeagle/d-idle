@@ -11,6 +11,8 @@ share one branch (docs/backlog-howto.md, "One branch, many cards"). For each car
 A branch with no card carrying its `branch:` is a problem too: auto-done cannot match it reliably.
 A card without a `milestone:` (and no `no_milestone:` reason) is always a WARN, never a failure (milestone_warnings).
 One line per problem. WARN only and exit 0 by default; CARDSTATE_STRICT=1 prints FAIL and exits 1.
+Definition of Done (backlog/config.yml `definition_of_done`, copied into each new card's DOD block): every unticked DoD item is
+one WARN line, also under CARDSTATE_STRICT (it never fails the check).
 Branches that are not agent/* are skipped. Called by tools/ci/check.sh and the merge preflight. Standard library only.
 """
 import argparse
@@ -30,9 +32,9 @@ LIVE_BOX = re.compile(r"\b(verified live|verified on the live|live check|live dr
 EMPTY = {"", "[]", "todo", "tbd", "-", "none"}
 
 
-def boxes(text):
-    """-> [(ticked, text)] of the acceptance block."""
-    m = re.search(r"<!-- AC:BEGIN -->(.*?)<!-- AC:END -->", text, re.S)
+def boxes(text, block="AC"):
+    """-> [(ticked, text)] of the acceptance block (block="DOD": the Definition of Done block)."""
+    m = re.search(r"<!-- %s:BEGIN -->(.*?)<!-- %s:END -->" % (block, block), text, re.S)
     if not m:
         return []
     return [(c != " ", t.strip()) for c, t in re.findall(r"^- \[([ xX])\] (?:#\d+ )?(.*)$", m.group(1), re.M)]
@@ -73,12 +75,22 @@ def milestone_warnings(repo, branch):
     return out
 
 
+def dod_warnings(path, fm):
+    """One line per unticked Definition of Done item of the card (warn-only)."""
+    tag = "%s %s" % (fm.get("id", path.name).upper(), fm.get("card") or fm.get("title", "").split(":", 1)[0])
+    return ["%s: DoD #%d unticked: %s" % (tag, k, t[:80]) for k, (ok, t) in enumerate(boxes(path.read_text(), "DOD"), 1) if not ok]
+
+
 def run(repo, branch):
     """-> (problem lines, number of cards)."""
     cards = cards_of(repo, branch)
     if not cards:
         return ["no card carries branch: %s (add the key to your card; new_task.py writes it)" % branch], 0
     return [p for f, fm in cards for p in problems(f, fm)], len(cards)
+
+
+def dod(repo, branch):
+    return [w for f, fm in cards_of(repo, branch) for w in dod_warnings(f, fm)]
 
 
 def main(argv=None):
@@ -97,7 +109,7 @@ def main(argv=None):
     lines, n = run(a.repo, branch)
     for ln in lines:
         print(("FAIL" if strict else "WARN") + " cardstate: " + ln)
-    for ln in milestone_warnings(a.repo, branch):
+    for ln in milestone_warnings(a.repo, branch) + dod(a.repo, branch):
         print("WARN cardstate: " + ln)
     if not lines:
         print("cardstate ok (%s, %d card(s))" % (branch, n))

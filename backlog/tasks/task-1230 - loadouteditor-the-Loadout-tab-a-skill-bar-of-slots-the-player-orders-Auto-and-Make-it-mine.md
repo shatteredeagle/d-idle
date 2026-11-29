@@ -3,7 +3,7 @@ id: TASK-1230
 title: >-
   loadouteditor: the Loadout tab, a skill bar of slots the player orders, Auto
   and Make it mine
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T10:28:00Z'
@@ -13,7 +13,8 @@ labels:
   - feature
   - T0
 milestone: m-6
-dependencies: []
+dependencies:
+  - TASK-1229
 priority: medium
 ordinal: 581000
 card: "loadouteditor"

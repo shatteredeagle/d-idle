@@ -12,6 +12,7 @@ labels:
 milestone: m-6
 dependencies:
   - TASK-1237
+  - TASK-1230
 priority: medium
 ordinal: 585000
 card: "wordsui"

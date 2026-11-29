@@ -3,7 +3,7 @@ id: TASK-770
 title: >-
   levelobjects: object presets of all rooms feed the waypoint, tree, stones and
   cage steps
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-21T06:32:00Z'

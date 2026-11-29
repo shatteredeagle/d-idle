@@ -3,7 +3,7 @@ id: TASK-1148
 title: >-
   mergefix: one local preflight command (tools/preflight-local.sh) that runs the
   merge queue's preflight set before an agent reports done
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T14:22:00Z'

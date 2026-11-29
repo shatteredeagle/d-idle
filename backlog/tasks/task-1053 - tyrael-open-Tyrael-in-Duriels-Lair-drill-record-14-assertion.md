@@ -1,7 +1,7 @@
 ---
 id: TASK-1053
 title: 'tyrael: open Tyrael in Duriel''s Lair, drill record 14 assertion'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T18:50:00Z'

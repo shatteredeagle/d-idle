@@ -4,7 +4,7 @@ title: >-
   cubeback: player-driven vault cube backend, POST /api/vault/cube consumes
   chosen vault inputs and records the fork's deterministic output through the
   player chain, journal, cubeOwned gate
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T08:52:00Z'
@@ -13,7 +13,10 @@ labels:
   - bot
   - feature
 milestone: m-5
-dependencies: []
+dependencies:
+  - TASK-1204
+  - TASK-1205
+  - TASK-1208
 priority: medium
 ordinal: 575000
 card: "cubeback"

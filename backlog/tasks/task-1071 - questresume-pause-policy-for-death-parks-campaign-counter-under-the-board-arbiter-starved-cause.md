@@ -3,7 +3,7 @@ id: TASK-1071
 title: >-
   questresume: pause policy for death parks, campaign counter under the board,
   arbiter-starved cause
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T22:00:00Z'

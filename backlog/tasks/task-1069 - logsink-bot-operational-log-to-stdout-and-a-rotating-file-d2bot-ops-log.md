@@ -1,7 +1,7 @@
 ---
 id: TASK-1069
 title: 'logsink: bot operational log to stdout and a rotating file, d2bot ops log'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T21:54:00Z'

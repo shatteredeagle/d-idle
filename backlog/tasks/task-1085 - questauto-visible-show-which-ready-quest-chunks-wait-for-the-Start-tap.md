@@ -1,7 +1,7 @@
 ---
 id: TASK-1085
 title: 'questauto-visible: show which ready quest chunks wait for the Start tap'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T00:27:00Z'

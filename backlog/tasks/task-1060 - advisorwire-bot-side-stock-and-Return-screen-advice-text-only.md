@@ -1,7 +1,7 @@
 ---
 id: TASK-1060
 title: 'advisorwire: bot-side stock and Return screen advice (text only)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T19:55:00Z'

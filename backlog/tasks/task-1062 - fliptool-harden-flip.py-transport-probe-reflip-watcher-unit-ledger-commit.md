@@ -3,7 +3,7 @@ id: TASK-1062
 title: >-
   fliptool: harden flip.py (transport probe, --reflip, watcher unit, ledger
   commit)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T20:14:00Z'

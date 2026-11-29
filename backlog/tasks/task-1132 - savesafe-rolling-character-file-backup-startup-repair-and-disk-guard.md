@@ -1,7 +1,7 @@
 ---
 id: TASK-1132
 title: 'savesafe: rolling character file backup, startup repair and disk guard'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T09:49:00Z'

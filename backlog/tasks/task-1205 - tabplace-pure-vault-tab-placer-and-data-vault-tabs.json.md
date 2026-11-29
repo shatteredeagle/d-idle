@@ -1,7 +1,7 @@
 ---
 id: TASK-1205
 title: 'tabplace: pure vault tab placer and data/vault/tabs.json'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T04:53:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-1178
 title: 'admissiongrad: graduate bot.admission, admit decides, knob retired'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:53:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-1152
 title: 'herogen: plan and spec for a legit-constrained test-hero generator'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T16:43:00Z'

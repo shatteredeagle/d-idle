@@ -12,7 +12,7 @@ ROOT = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=Tr
 BEGIN = "<!-- statusgen:begin"
 END = "<!-- statusgen:end -->"
 MERGES_HDR = "### Recent merges"
-OPEN = ("proposed", "deferred", "in progress", "in-progress")
+OPEN = ("proposed", "deferred", "in progress", "in-progress", "queued")
 GATE_CONTRACTS = ("soak-gates", "fidelity-gate")
 
 

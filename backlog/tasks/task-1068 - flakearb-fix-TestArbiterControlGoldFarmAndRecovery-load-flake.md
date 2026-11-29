@@ -1,7 +1,7 @@
 ---
 id: TASK-1068
 title: 'flakearb: fix TestArbiterControlGoldFarmAndRecovery load flake'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T21:33:00Z'

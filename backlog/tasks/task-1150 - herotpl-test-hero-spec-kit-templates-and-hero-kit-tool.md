@@ -1,7 +1,7 @@
 ---
 id: TASK-1150
 title: 'herotpl: test hero spec, kit templates and hero-kit tool'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T16:25:00Z'

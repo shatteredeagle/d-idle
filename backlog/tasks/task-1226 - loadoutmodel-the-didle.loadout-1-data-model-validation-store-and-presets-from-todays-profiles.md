@@ -3,7 +3,7 @@ id: TASK-1226
 title: >-
   loadoutmodel: the didle.loadout/1 data model, validation, store and presets
   from today's profiles
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T10:10:00Z'
@@ -13,7 +13,8 @@ labels:
   - feature
   - T0
 milestone: m-6
-dependencies: []
+dependencies:
+  - TASK-1187
 priority: medium
 ordinal: 578000
 card: "loadoutmodel"

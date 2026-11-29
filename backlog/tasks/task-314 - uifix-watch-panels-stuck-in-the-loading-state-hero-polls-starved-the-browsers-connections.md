@@ -3,7 +3,7 @@ id: TASK-314
 title: >-
   uifix: watch panels stuck in the loading state (hero polls starved the
   browser's connections)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-11T18:31:00Z'

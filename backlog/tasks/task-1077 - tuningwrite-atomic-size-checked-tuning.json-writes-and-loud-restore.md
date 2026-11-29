@@ -1,7 +1,7 @@
 ---
 id: TASK-1077
 title: 'tuningwrite: atomic, size-checked tuning.json writes and loud restore'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T23:22:00Z'

@@ -5,8 +5,8 @@
   python3 -I tools/backlog/plan.py --write docs/plan/QUEUE.md     # generated page, do not edit by hand
 
 Lane of a card: its `lane:` key (now next later blocked waiting-owner parked); without one an In Progress card is
-`now`, a Deferred card `parked` and anything else open `next`. A card in lane next/now whose native `dependencies` are not all Done is
-shown as BLOCKED (with the open ids). Done cards never appear. STALE = In Progress or To Do whose `owns:` paths
+`now` (also Queued), a Deferred card `parked` and anything else open `next`. A card in lane next/now whose native `dependencies` are not all Done or Verify is
+shown as BLOCKED (with the open ids). Done and Verify cards never appear (board.py lists Verify). STALE = In Progress or To Do whose `owns:` paths
 have no commit on --ref in --days days (same test as drift.py code C). Never writes a task. Standard library only.
 """
 import argparse
@@ -33,10 +33,10 @@ def load(repo):
     out = []
     for f in sorted((Path(repo) / "backlog" / "tasks").glob("task-*.md")):
         fm = parse(f)
-        if not fm or fm.get("status") == "Done":
+        if not fm or fm.get("status") in ("Done", "Verify"):
             continue
         L = fm["_lists"]
-        lane = fm.get("lane") or {"In Progress": "now", "Deferred": "parked"}.get(fm.get("status"), "next")
+        lane = fm.get("lane") or {"In Progress": "now", "Queued": "now", "Deferred": "parked"}.get(fm.get("status"), "next")
         out.append(dict(
             id=fm.get("id", "").upper(), card=fm.get("card") or fm.get("title", "").split(":", 1)[0].strip(),
             title=fm.get("title", "").split(":", 1)[-1].strip(), status=fm.get("status", ""), lane=lane,
@@ -50,7 +50,7 @@ def done_ids(repo):
     ids = set()
     for f in (Path(repo) / "backlog" / "tasks").glob("task-*.md"):
         fm = parse(f)
-        if fm and fm.get("status") == "Done":
+        if fm and fm.get("status") in ("Done", "Verify"):
             ids.add(fm.get("id", "").upper())
     return ids
 
