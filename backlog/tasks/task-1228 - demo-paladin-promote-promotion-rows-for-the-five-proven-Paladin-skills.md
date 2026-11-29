@@ -19,6 +19,7 @@ owns:
   - "data/capabilities/proven.json"
   - "internal/delivery/proven_test.go"
   - "tools/provingground/scenarios/loadout.json"
+  - "tools/provingground/golden/setup-banked.tsv"
 result: "Five rows in data/capabilities/proven.json (the existing ProvenSkills mechanism, tiers computed, capabilities.json untouched); Holy Fire, Might, Prayer, Zeal now supported (Attack is a generic, no tier). Not verified live here: evidence is the paladinproof lab runs."
 exclusive: []
 contracts: []
