@@ -223,6 +223,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 11 requirements
 
 ### Recent merges
+- 79de0757f 11-29 16:44 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
+- 45967cea8 11-29 16:42 `Merge branch 'main' into upstreamprs` (-)
 - f482b3a03 11-29 16:36 `Merge agent/vaultfilterbase: Merge branch 'main' into vaultfilterbase` (vaultfilterbase)
 - 445866c0c 11-29 16:34 `Merge branch 'main' into vaultfilterbase` (-)
 - ba3101be4 11-29 16:24 `Merge agent/levelplateau: TASK-1322 levelplateau: Paladin catacombs_late row (clvl 15-24) and stale-field regression test` (levelplateau)
@@ -231,6 +233,4 @@
 - c190ea016 11-29 16:05 `Merge agent/paladinlate: Merge branch 'main' into paladinlate` (paladinlate)
 - d1eae13d8 11-29 16:03 `Merge branch 'main' into paladinlate` (-)
 - f1a5a34a2 11-29 15:57 `Merge agent/vaultrecipes: vaultrecipes: build the lock icon without an HTML sink (uilint)` (vaultrecipes)
-- be5678156 11-29 15:05 `Merge agent/wireframekey: Merge branch 'main' into wireframekey` (wireframekey)
-- ff5b266f1 11-29 15:03 `Merge branch 'main' into wireframekey` (-)
 <!-- statusgen:end -->
