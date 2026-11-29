@@ -14,7 +14,7 @@ import (
 // owned. States (the vault= of the page; ?cube=1 opens the cube on load):
 //
 //	tabs-cube       the cube owned and empty (cube 1): the Cube button in the top bar, the cube closed
-//	tabs-cube-open  three records of Main in the cube (cube 4: owned plus three; vault.html?vault=tabs-cube-open&cube=1 shows it open)
+//	tabs-cube-open  three records of Main in the cube (cube 4: owned plus three; their Main cells are free, card vaultglue; vault.html?vault=tabs-cube-open&cube=1 shows it open)
 //
 // The cube verb is d2dctl's fake (nothing is pressed in a picture); every other state answers the way a bot without a cube does.
 var vaultCubes = map[string]*watch.VaultCubeAPI{}

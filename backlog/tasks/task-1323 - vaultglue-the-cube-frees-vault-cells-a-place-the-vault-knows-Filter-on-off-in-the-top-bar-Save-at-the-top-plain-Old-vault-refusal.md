@@ -18,7 +18,7 @@ branch: agent/vaultglue
 lane: next
 ship: on
 evidence: "log line 'vault cube: put ... at' then 'vault cube: take ... to <tab>' on the canary; uishots vaultglue-tabs-cube-open-1200 and -390"
-result: "Built, NOT verified live (offline: store and desk tests, stub DOM). Tests: go test -p 1 -short ./internal/vault (TestCubeFreesTheVaultCell, TestCubeIDIsReserved, TestCubeKeepAndTwins on sorceress and paladin heroes) ./internal/vaultcube (put frees the tab cell, take to the player chain, take with no room to the shelf, results into the cube, a result past a full cube to the main tab; sorceress, necromancer, paladin, barbarian) ./internal/watch (TestVaultCubeUIJS: no ghost cell, drag-out is one vault move, one Filter on button in the top bar; TestVaultFilterUIJS: Save above the switch) ./tools/uishots ./cmd/d2bot. Interface: vault.CubeTab pseudo-tab (3 by 4, no stacks, not in Tabs()); a move to the shelf is taken only out of the cube; cube cver is a fingerprint of the contents; Order.Where cube. Build-specific: none."
+result: "Built, NOT verified live (offline: store and desk tests, stub DOM). Tests: go test -p 1 -short ./internal/vault (TestCubeFreesTheVaultCell, TestCubeIDIsReserved, TestCubeKeepAndTwins on sorceress and paladin heroes) ./internal/vaultcube (put frees the tab cell, take to the player chain, take with no room to the shelf, results into the cube, a result past a full cube to the main tab; sorceress, necromancer, paladin, barbarian) ./internal/watch (TestVaultCubeUIJS: no ghost cell, drag-out is one vault move, one Filter on button in the top bar; TestVaultFilterUIJS: Save above the switch) ./tools/uishots ./cmd/d2bot. Interface: vault.CubeTab pseudo-tab (3 by 4, no stacks, not in Tabs()); a move to the shelf is taken only out of the cube; cube cver is a fingerprint of the contents; Order.Where cube. Shots docs/ui/vault-cube/ (headless Chrome, uishots tabs-cube and tabs-cube-open at 1200 and 390: Filter on in the top bar, freed Main cells, no ghost). Build-specific: none."
 wireframe: https://claude.ai/artifact/GehbBuxV1yKrB1BeJT4ZDe
 owns:
   - "internal/vault/"
@@ -60,7 +60,7 @@ User decisions 2026-11-29 (brief): (a) cube items free their vault cell, (b) Fil
 - [x] #4 The page draws no dimmed ghost cell for cube items; a drag out of the cube is one vault move
 - [x] #5 Filter on/off button in the pinned top bar; the filter panel's Save at the top
 - [x] #6 Old vault drop refusal reads: Items on the Old vault shelf can only be moved to a tab
-- [ ] #7 Contract vault-tabs updated (the cube is a place the vault knows); uishots shots refreshed
+- [x] #7 Contract vault-tabs updated (the cube is a place the vault knows); uishots shots refreshed
 <!-- AC:END -->
 
 ## Definition of Done
