@@ -220,6 +220,7 @@
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 
 ### Recent merges
+- c8c5aa4d0 11-28 19:34 `Merge agent/ledenable4: darklaunch: bot.admission, combat.minionRead, input.hotkeyMap, input.planner, ui.managementFast enabled` (ledenable4)
 - 447a960aa 11-28 19:26 `Merge agent/loadoutspec: Merge branch 'main' into loadoutspec` (loadoutspec)
 - 1f3612df1 11-28 19:24 `Merge branch 'main' into loadoutspec` (-)
 - 7b3f9e572 11-28 19:24 `Merge agent/lootspec: Merge branch 'main' into lootspec` (lootspec)
@@ -229,5 +230,4 @@
 - 5c5e24a57 11-28 19:17 `Merge agent/townplanwaive: townplanwaive: waive the owner look for town.plan stages 3 to 5 (ADR 0028 amended, ADR 0031)` (townplanwaive)
 - 08cf5d9e2 11-28 19:10 `Merge agent/userlook: userlook: sweep, ADR 0031, rewrite open dark rows` (userlook)
 - 63d0a508e 11-28 18:58 `Merge agent/plannerclose: plannerclose: regenerate setup golden (agency.plan-matches-profile trigger changed)` (plannerclose)
-- 5b8e3a9e1 11-28 18:33 `Merge agent/cuberetire: cuberetire: retire bot.cubeJobs and the bot's cube chore` (cuberetire)
 <!-- statusgen:end -->

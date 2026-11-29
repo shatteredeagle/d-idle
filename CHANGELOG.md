@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- darklaunch: bot.admission, combat.minionRead, input.hotkeyMap, input.planner, ui.managementFast enabled <!--sg:agent/ledenable4-->
 - Merge branch 'main' into loadoutspec <!--sg:agent/loadoutspec-->
 - Merge branch 'main' into lootspec <!--sg:agent/lootspec-->
 - Merge branch 'main' into mgmtproof <!--sg:agent/mgmtproof-->
