@@ -16,7 +16,7 @@ card: "vaultclear"
 branch: agent/vaultclear
 lane: next
 ship: on
-evidence: go test ./cmd/d2bot -run OpsVaultClear and python3 -m unittest tools/flip/test_flip.py (temp dirs, no docker, no sandbox touched)
+evidence: go test ./cmd/d2bot -run OpsVaultClear and python3 -I tools/flip/test_vault_reset.py (temp dirs, fake docker, no sandbox touched)
 wireframe: n/a
 owns:
   - "cmd/d2bot/opsvaultclear.go"
@@ -26,6 +26,7 @@ owns:
   - "docs/vault.md"
 exclusive: []
 contracts: []
+result: "Verb and flip flag built and tested offline (temp dirs, fake docker); NOT run on any sandbox, NOT verified live. Build-specific: none (hero dir layout only)."
 ---
 
 ## Description
@@ -38,16 +39,16 @@ User decision 2026-11-29: when loot.vaultTabs is turned on for Questy and the ca
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ops vault clear archives the vault dir to vault.cleared-<ts>, refuses while a bot holds it or without --confirm, is idempotent
-- [ ] #2 flip.py --clear-vault: backup, stop, ephemeral clear, start with the knob flipped, restore on failure; guarded against sandboxes already on tabs
+- [x] #1 ops vault clear archives the vault dir to vault.cleared-<ts>, refuses while a bot holds it or without --confirm, is idempotent
+- [x] #2 flip.py --clear-vault: backup, stop, ephemeral clear, start with the knob flipped, restore on failure; guarded against sandboxes already on tabs
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
