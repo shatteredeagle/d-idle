@@ -42,6 +42,8 @@
   .vt-sellall { font-weight: 650; border-block-end-color: var(--d-warn); }
   .vt-sellall[data-state="confirm"] { background: var(--d-bad); color: var(--d-on-bad); border-color: var(--d-bad); max-inline-size: 100%; white-space: normal; text-align: start; }
   .vt-sellall[data-state="checking"], .vt-sellall[data-state="busy"] { opacity: .7; }
+  .vt-fbar { display: flex; inline-size: 100%; box-sizing: border-box; min-block-size: 44px; align-items: center; text-align: start; white-space: normal; overflow-wrap: anywhere; margin-block: var(--d-sp-1); border: var(--d-bw) solid var(--d-line-strong); border-inline-start: 4px solid var(--d-warn); background: var(--d-state-bg-info); }
+  .vt-fbar[hidden] { display: none; }
   .vt-sachip { margin: 0; padding: var(--d-sp-1) var(--d-sp-4); font-size: var(--d-fs-1); background: var(--d-state-bg-info); border-block-end: var(--d-bw) solid var(--d-line); overflow-wrap: anywhere; }
   .vt-sachip[data-level="good"] { background: var(--d-state-bg-ok); } .vt-sachip[data-level="bad"] { background: var(--d-state-bg-danger); }
   .vt-sachip[hidden] { display: none; }
