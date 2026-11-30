@@ -109,7 +109,6 @@
 | loadoutadvisor | proposed | - | `internal/watch/loadoutwordsapi_test.go`<br>`internal/loadout/advisor.go`<br>`internal/loadout/advisor_test.go`<br>`data/loadout/advisor.json`<br>`data/unlocks/ladder.json`<br>`internal/loadoutwords/buy.go`<br>`internal/loadoutwords/words_test.go` | - |
 | loadoutsurvival | proposed | - | `internal/watch/mapview.go`<br>`internal/loadout/survival.go`<br>`internal/loadout/survival_test.go`<br>`data/loadout/survival.json` | - |
 | plateau2 | proposed | - | `internal/bot/plan.go`<br>`internal/bot/levelplateau_test.go`<br>`docs/levelplan3.md` | - |
-| prfinal2 | proposed | - | `docs/upstream/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |

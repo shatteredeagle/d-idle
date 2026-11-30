@@ -1,10 +1,11 @@
 ---
 id: TASK-1342
 title: 'prfinal2: L1 and L2 live evidence, send order, open PRs'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T04:01:00Z'
+updated_date: '2026-11-30T04:22:00Z'
 labels:
   - docs
   - upstream-pr
