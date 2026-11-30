@@ -17,13 +17,13 @@ combat.traps-stand	Assassin	30	0	0	Lightning Sentry	right	32	4fecaa1242a3
 combat.whirlwind-clears	Barbarian	30	0	0	Frenzy	left	34	a3c75ac236b4
 combat.whirlwind-clears.control	Barbarian	30	0	0	Frenzy	left	34	4b9fb17aa632
 drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	925385737dd0
-drill.act2.amulet.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	e50a5aaf9f9e
+drill.act2.amulet.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	181f37b3db62
 drill.act2.cube.stepexec	Paladin	22	0	0	Blessed Hammer	left	25	58022d027655
-drill.act2.cube.stepexec	Sorceress	22	0	0	Charged Bolt	left	23	38ce565319c7
+drill.act2.cube.stepexec	Sorceress	22	0	0	Charged Bolt	left	23	b74a4b86cb2a
 drill.act2.radament.handin.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	759a8a8854f3
-drill.act2.radament.handin.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	4ccfb8029f65
+drill.act2.radament.handin.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	811d2a2df5f2
 drill.act2.radament.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	68fcd3ad393b
-drill.act2.radament.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	22664f63d818
+drill.act2.radament.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	2cf3830f7a5a
 drill.act2.shaft.stepexec	Paladin	30	0	0	Blessed Hammer	left	33	97fd14ec46d1
 drill.act2.shaft.stepexec	Sorceress	30	0	0	Blizzard	left	32	05f1055577ec
 druid.soak-3h-kit	Druid	14	0	0	Eruption	right	16	a508be1ab407
