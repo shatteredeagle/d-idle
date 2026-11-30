@@ -50,7 +50,7 @@ Deviations from the veteran schedule, all because a skill is a row of the class'
 - Assassin: Wake of Fire (veteran: Blood Raven) is free; it is the main attack from clvl 12.
 - Barbarian: Battle Orders (veteran: Blood Raven), Frenzy (Andariel) and Howl are free; the table spends Howl at 7, Battle Orders at 26, Frenzy at 24, and Battle Orders is the class's defensive buff. Shout stays free as the veteran says.
 - Necromancer: Skeleton Mastery (veteran: Den) is free (summoner table row clvl 3); Raise Skeletal Mage (Andariel) is free (row 12); Bone Spear moves from Andariel to the Cain quest (U, leveling table row 18).
-- Paladin: Resist Fire stays free (Corpsefire is fire; the legacy table spends it at clvl 4), only Resist Lightning locks at the Den; Prayer stays free as the veteran says, only Cleansing locks.
+- Paladin: Blessed Hammer is NOT gated (user decision Gate A, 2026-11-30: Arreat Summit gives it at clvl 18, no boss gate; the old Andariel row was a veteran estimate); Fist of the Heavens keeps boss:andariel. Resist Fire stays free (Corpsefire is fire; the legacy table spends it at clvl 4), only Resist Lightning locks at the Den; Prayer stays free as the veteran says, only Cleansing locks.
 - Amazon "Slow Missiles or Critical Strike" is ambiguous in the schedule: both are locked until the Den (U, open choice).
 
 Tests (`internal/plandata/unlocks_class_test.go`): all seven files load; each class keeps its main attack, a defensive buff and an immunity skill free; at the expected event levels no row of the class's build tables is refused (`TestNoBuildRowIsRefusedByAnUnlock`; event levels are S estimates kept in the test); unknown class is an error naming it. Not verified live; the expected event levels are estimates.
