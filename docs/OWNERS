@@ -284,12 +284,9 @@ internal/bot/  credit-runner  fix14
 internal/bot/  credit-runner  ownerdec
 internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
-internal/bot/cloisterfloor_test.go  credit-runner  sorcfloor
 internal/bot/guided.go  credit-runner  campaign1
 internal/bot/guided_test.go  credit-runner  campaign1
 internal/bot/leveling.go  credit-runner  pointsbusy
-internal/bot/levelplateau_test.go  credit-runner  sorcfloor
-internal/bot/plan_test.go  credit-runner  sorcfloor
 internal/bot/pointsbusy_test.go  credit-runner  pointsbusy
 internal/bot/questboard.go  credit-runner  boardsidestart
 internal/bot/routeguard.go  credit-runner  towerguard
@@ -337,7 +334,6 @@ internal/input/repairverbs.go  credit-runner  inputl4
 internal/invdesk/mercverbs.go  credit-runner  uib9
 internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
-internal/leveler/early_test.go  credit-runner  sorcfloor
 internal/leveler/leveler.go  credit-runner  pointsbusy
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/nav/  credit-runner  navbarracks
@@ -347,11 +343,7 @@ internal/plandata/  credit-runner  amazonbow
 internal/plandata/act2plan.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_leveling_normal30.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_summoner_endgame90.json  live-agent  epic-class-necromancer
-internal/plandata/build-sorceress_normal30.json  credit-runner  sorcfloor
 internal/plandata/levelplan-normal.json  live-agent  epic-class-necromancer
-internal/plandata/progression-normal.json  credit-runner  sorcfloor
-internal/plandata/sorcfrost_test.go  credit-runner  sorcfloor
-internal/plandata/sorcnormal30_test.go  credit-runner  sorcfloor
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/objective.go  credit-runner  fix14
 internal/questboard/  credit-runner  boardsidestart
@@ -444,7 +436,6 @@ tools/friendpack/compose.yml  credit-runner  cut012
 tools/friendpack/didle  credit-runner  cut012
 tools/friendpack/install.sh  credit-runner  cut012
 tools/friendpack/pack_test.go  credit-runner  cut012
-tools/levelsim/data/areas.csv  credit-runner  sorcfloor
 tools/provingground/earned  credit-runner  pgearned
 tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/  credit-runner  navdodge

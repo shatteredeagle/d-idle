@@ -1,10 +1,11 @@
 ---
 id: TASK-1367
 title: 'sorcfloor: Sorceress cloister/jail entry 18 and one more Frost Nova'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T14:33:00Z'
+updated_date: '2026-11-30T16:22:00Z'
 labels:
   - bot
   - bot-fix

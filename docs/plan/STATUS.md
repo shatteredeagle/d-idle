@@ -104,7 +104,6 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
-| sorcfloor | proposed | - | `internal/plandata/progression-normal.json`<br>`internal/plandata/build-sorceress_normal30.json`<br>`internal/plandata/sorcnormal30_test.go`<br>`internal/plandata/sorcfrost_test.go`<br>`internal/bot/cloisterfloor_test.go`<br>`internal/leveler/early_test.go`<br>`internal/bot/levelplateau_test.go`<br>`internal/bot/plan_test.go`<br>`tools/levelsim/data/areas.csv` | - |
 | pointsbusy | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/pointsbusy_test.go`<br>`internal/leveler/leveler.go` | - |
 | linkwait | proposed | - | `internal/d2dworld/`<br>`internal/d2denv/`<br>`cmd/d2bot/d2dbackend.go` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
