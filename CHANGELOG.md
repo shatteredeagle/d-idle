@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into loadoutui <!--sg:agent/loadoutui-->
 - revealanim: reduced-motion rule in the layer stylesheet <!--sg:agent/revealanim-->
 - vaultflip: Questy window closed clean <!--sg:agent/vaultflip3-->
 - prfinal: PR texts match the final tips, WARN answers, presubmit method <!--sg:agent/prfinal-->
