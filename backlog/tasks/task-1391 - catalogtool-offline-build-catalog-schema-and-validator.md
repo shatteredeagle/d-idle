@@ -1,10 +1,11 @@
 ---
 id: TASK-1391
 title: 'catalogtool: offline build catalog schema and validator'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:14:00Z'
+updated_date: '2026-11-30T19:04:00Z'
 labels:
   - docs
   - chore
