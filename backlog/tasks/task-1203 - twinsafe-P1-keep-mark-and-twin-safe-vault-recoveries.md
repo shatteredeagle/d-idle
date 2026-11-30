@@ -14,6 +14,7 @@ priority: high
 parent_task_id: TASK-1333
 ordinal: 568000
 card: "twinsafe"
+branch: agent/twinsafe-card
 lane: next
 ship: on
 evidence: "go test ./internal/vaultkeep -run Twin (TestTwinKeepCrash, TestTwinIdenticalUnitsKeptAndCarried, TestTwinDupClaimsTheUnmarkedCopy, TestTwinEquipWearsThePlayersCopy, TestTwinSellCrash, TestTwinCarryRepair; Sorceress and Paladin); canary log line 'twinsafe: set aside'"
@@ -25,7 +26,7 @@ owns:
   - "internal/vaultkeep/carry.go"
   - "internal/vaultkeep/equip.go"
 exclusive: []
-result: "Keeper.BotOwned seam (nil = old behaviour) and P1 marks on backpack Keep and Sell copies; Keep, Sell, Carry recoveries and Equip unit lookup count only the player's items, a lost-mark copy under the flow's key is claimed (rule of doubt); identical units consumed per in-flight record. Existing vaultkeep tests unchanged and green, twin tests with Sorceress and Paladin. Not build-specific. Not verified live; BotOwned wired in cmd/d2bot by fe5537bd4 (tabwire); live check still open."
+result: "Keeper.BotOwned seam (nil = old behaviour) and P1 marks on backpack Keep and Sell copies; Keep, Sell, Carry recoveries and Equip unit lookup count only the player's items, a lost-mark copy under the flow's key is claimed (rule of doubt); identical units consumed per in-flight record. Existing vaultkeep tests unchanged and green, twin tests with Sorceress and Paladin. Not build-specific. Not verified live; live only after cmd/d2bot wires BotOwned (coordinator)."
 contracts: []
 ---
 
@@ -43,5 +44,5 @@ Card 3 of docs/design/vault-tabs-2026-11-28.md section 7 (v1 section 3.4 of docs
 - [x] #2 P1: every Keep, Equip and Sell copy created into the backpack gets the keep mark at once
 - [x] #3 Identical units: in-flight Keeps of the same content are completed only as far as the count explains
 - [x] #4 Existing vaultkeep tests pass unchanged; twin tests for Keep crash, Equip, Sell, Carry with two classes
-- [x] #5 cmd/d2bot wiring of BotOwned (one method on equipHand) handed to the coordinator (wired in fe5537bd4 tabwire, cmd/d2bot/vaultkeep.go)
+- [x] #5 cmd/d2bot wiring of BotOwned (equipHand.BotOwned in cmd/d2bot/vaultequip.go, already on main)
 <!-- AC:END -->
