@@ -168,8 +168,7 @@ func TestSettings(t *testing.T) {
 	if err != nil || v.Access != AccessLoopback || v.Goals != DefaultGoals {
 		t.Fatalf("%+v %v", v, err)
 	}
-	for _, bad := range []Settings{{Name: "Hero"}, {Game: "/g"}, {Game: "/g", Name: "H"}, {Game: "/g", Name: "Hero", Access: AccessLAN},
-		{Game: "/g", Name: "Hero", Access: "world"}} {
+	for _, bad := range []Settings{{Name: "Hero"}, {Game: "/g"}, {Game: "/g", Name: "H"}, {Game: "/g", Name: "Hero", Access: "world"}} {
 		if _, err := bad.Validate(); err == nil {
 			t.Errorf("accepted %+v", bad)
 		}

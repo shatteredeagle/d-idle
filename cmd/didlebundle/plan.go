@@ -86,20 +86,25 @@ type PlanInput struct {
 	RunDir   string
 	Token    string // tap token, new per start
 	BaseEnv  []string
-	Realtime bool // d2d's clock; the product always plays in real time, lockstep is the lab
+	Patch    string // downloaded patch installer to hand to d2d ("" = none), see patchwire.go
+	Realtime bool   // d2d's clock; the product always plays in real time, lockstep is the lab
+	// Bind is the address of the dashboard (and its answer route) when Set.Access is lan or tailscale (ResolveBind);
+	// empty or ignored for loopback. WatchToken is the stored token an exposed dashboard requires (EnsureToken).
+	Bind       string
+	WatchToken string
 }
 
 // Plan is the resolved start: the two children, the sockets and the dashboard address.
 type Plan struct {
 	Tap, Bot  Cmd
 	Sock, Ctl string
-	Dashboard string // base URL on loopback; the token is added by DashboardURL once d2bot has written it
+	Dashboard string // base URL (loopback unless access is lan or tailscale); the token is added by DashboardURL once d2bot has written it
 	TokenFile string
 }
 
 // BuildPlan mirrors the bot mode of deploy/d2d-container/entrypoint.sh without a shell: the tap listens on the
 // control socket the bot dials, and d2bot --managed starts d2d, saves and quits it. Every listen address is checked
-// to be loopback; a later "lan" setting is the only thing that may change that.
+// to be loopback; only the dashboard and its answer route may move, and only for access lan or tailscale (access.go).
 func BuildPlan(in PlanInput) (Plan, error) {
 	s, err := in.Set.Validate()
 	if err != nil {
@@ -109,6 +114,17 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		return Plan{}, errors.New("the hero has no save yet: pass --class with the d2d class index to create one")
 	}
 	p := in.Ports
+	bind := "127.0.0.1"
+	if Exposed(s.Access) {
+		ip := net.ParseIP(in.Bind)
+		if ip == nil || !(lanIP(ip) || tailscaleIP(ip)) {
+			return Plan{}, fmt.Errorf("access %q needs a private or Tailscale address to listen on, got %q", s.Access, in.Bind)
+		}
+		if len(strings.TrimSpace(in.WatchToken)) < MinTokenLen {
+			return Plan{}, fmt.Errorf("access %q needs an access token of at least %d characters and there is none; not starting", s.Access, MinTokenLen)
+		}
+		bind = in.Bind
+	}
 	for _, a := range []string{
 		net.JoinHostPort("127.0.0.1", strconv.Itoa(p.Watch)), net.JoinHostPort("127.0.0.1", strconv.Itoa(p.Answer)),
 		net.JoinHostPort("127.0.0.1", strconv.Itoa(p.Tap)), net.JoinHostPort("127.0.0.1", strconv.Itoa(p.API)),
@@ -122,11 +138,15 @@ func BuildPlan(in PlanInput) (Plan, error) {
 	if len(ctl) > maxSockPath {
 		return Plan{}, fmt.Errorf("the socket path %q is too long for the system (%d > %d characters); set XDG_RUNTIME_DIR to a shorter folder", ctl, len(ctl), maxSockPath)
 	}
-	watch := "127.0.0.1:" + strconv.Itoa(p.Watch)
+	watch := net.JoinHostPort(bind, strconv.Itoa(p.Watch))
+	answer := net.JoinHostPort(bind, strconv.Itoa(p.Answer))
 	tapAddr := "127.0.0.1:" + strconv.Itoa(p.Tap)
 	api := "127.0.0.1:" + strconv.Itoa(p.API)
 	token := filepath.Join(in.L.Data, "watch.token")
 	origins := fmt.Sprintf("http://127.0.0.1:%d,http://localhost:%d", p.Watch, p.Watch)
+	if bind != "127.0.0.1" {
+		origins = "http://" + watch
+	}
 	class := "-1"
 	if !in.Saved {
 		class = strconv.Itoa(*s.Class)
@@ -139,12 +159,15 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		"XDG_DATA_HOME="+filepath.Join(in.L.Data, "share"),
 		"D2D_SOCK="+sock, "D2D_BIN="+in.L.Daemon, "D2D_DATA="+in.Game, "D2BOT_GAMEDIR="+in.Game,
 		"D2BOT_LADDER=1", "D2BOT_WATCH=1", "D2BOT_WATCH_VIDEO=1", "D2BOT_WATCH_VIDEO_SOURCE=tap",
-		"D2BOT_WATCH_ADDR="+watch, "D2BOT_WATCH_ANSWER_ADDR=127.0.0.1:"+strconv.Itoa(p.Answer),
+		"D2BOT_WATCH_ADDR="+watch, "D2BOT_WATCH_ANSWER_ADDR="+answer,
 		"D2BOT_WATCH_ORIGIN="+origins, "D2BOT_WATCH_TOKEN_FILE="+token, "D2BOT_LADDER_STORE=shared",
 		"D2BOT_SUPERVISE=1", // needed for Character Select switches (docs/charselect.md)
 		"D2DVIEW_ADDR="+tapAddr, "D2BOT_WATCH_TAP_URL=http://"+tapAddr, "D2DVIEW_TOKEN="+in.Token,
 		"SDL_VIDEODRIVER=dummy", "SDL_AUDIODRIVER=dummy", // headless engine; U: not yet run without the container's setup
 	)
+	if in.Patch != "" {
+		env = append(env, PatchEnv+"="+in.Patch)
+	}
 	tapArgs := []string{"-addr", tapAddr, "-upstream", sock, "-bot-sock", ctl, "-shots", filepath.Join(in.RunDir, "shots"), "-jpeg"}
 	botArgs := []string{"--backend", "d2d", "--managed", "--addr", api, "--char", s.Name,
 		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", "autoloot=off,autoparty=off",

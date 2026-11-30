@@ -59,7 +59,7 @@ func TestDownloadPatchRefusals(t *testing.T) {
 		h    http.HandlerFunc
 		want string
 	}{
-		{"unset default", DefaultPatchSource, nil, "no vendor address"},
+		{"unset source", PatchSource{}, nil, "no vendor address"},
 		{"wrong hash", PatchSource{URL: good.URL, SHA256: sum([]byte("else")), Name: "x.exe"}, nil, "does not match"},
 		{"bad hash text", PatchSource{URL: good.URL, SHA256: "ABC", Name: "x.exe"}, nil, "not a SHA-256"},
 		{"path in name", PatchSource{URL: good.URL, SHA256: good.SHA256, Name: "../x.exe"}, nil, "plain name"},

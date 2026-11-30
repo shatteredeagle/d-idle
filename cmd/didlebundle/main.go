@@ -50,6 +50,8 @@ type deps struct {
 	UID            int
 	Listen         func(network, addr string) (net.Listener, error)
 	Token          func() string
+	Interfaces     func() ([]NetIface, error) // nil: SystemInterfaces
+	Rand           io.Reader                  // nil: crypto/rand; the access token source
 	NewRunner      func(logDir string) Runner
 	Open           func(url string)
 	Tick           func() <-chan time.Time // dashboard token poll
@@ -108,7 +110,8 @@ func run(ctx context.Context, args []string, d deps) int {
 		name   = fl.String("name", "", "hero name (remembered)")
 		class  = fl.String("class", "", "d2d class index of a NEW hero (remembered; unused once the hero has a save)")
 		goals  = fl.String("goals", "", "goal spec (remembered)")
-		access = fl.String("access", "", "dashboard access: loopback (default)")
+		access = fl.String("access", "", "dashboard access: loopback (default, this computer only), lan or tailscale (remembered; needs the access token)")
+		iface  = fl.String("iface", "", "with access lan: the network interface to listen on when there are several (remembered)")
 		ignore = fl.Bool("ignore-version", false, "continue although Patch_D2.mpq is not a known 1.14d file")
 		check  = fl.Bool("check", false, "validate the bundle and the game folder, start nothing")
 		dry    = fl.Bool("dry-run", false, "print the resolved commands, start nothing")
@@ -153,6 +156,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	set.Name = firstNonEmpty(*name, set.Name)
 	set.Goals = firstNonEmpty(*goals, set.Goals)
 	set.Access = firstNonEmpty(*access, set.Access)
+	set.Iface = firstNonEmpty(*iface, set.Iface)
 	if *class != "" {
 		c, err := strconv.Atoi(*class)
 		if err != nil || c < 0 {
@@ -197,14 +201,22 @@ func run(ctx context.Context, args []string, d deps) int {
 		return exitOK
 	}
 
+	bind, watchTok, err := d.exposure(set, filepath.Join(l.Data, "watch.token"))
+	if err != nil {
+		return fail(exitSetup, "%v", err)
+	}
 	saved := HasSave(os.DirFS(l.Data), set.Name)
 	runDir := RunDir(d.Getenv, d.Tmp, d.UID, l.Data)
 	ports, err := PickPorts(d.Listen)
 	if err != nil {
 		return fail(exitFail, "%v", err)
 	}
-	plan, err := BuildPlan(PlanInput{L: l, Game: gameDir, Set: set, Saved: saved, Ports: ports, RunDir: runDir,
-		Token: d.Token(), BaseEnv: d.Environ, Realtime: true})
+	patch := PatchPath(l.Data)
+	if fi, err := os.Stat(patch); err != nil || !fi.Mode().IsRegular() {
+		patch = ""
+	}
+	plan, err := BuildPlan(PlanInput{L: l, Patch: patch, Game: gameDir, Set: set, Saved: saved, Ports: ports, RunDir: runDir,
+		Token: d.Token(), BaseEnv: d.Environ, Realtime: true, Bind: bind, WatchToken: watchTok})
 	if err != nil {
 		return fail(exitSetup, "%v", err)
 	}
@@ -227,7 +239,11 @@ func run(ctx context.Context, args []string, d deps) int {
 	}
 
 	// The dashboard address is known now; the token appears once d2bot has created it.
-	go announce(ctx, d, plan, *open)
+	// run waits for announce before returning, so nothing writes to d.Stdout after run is done.
+	actx, stopAnnounce := context.WithCancel(ctx)
+	announced := make(chan struct{})
+	go func() { defer close(announced); announce(actx, d, plan, set, *open) }()
+	defer func() { stopAnnounce(); <-announced }()
 	stateFile := filepath.Join(l.Data, "state.json")
 	_ = writeState(stateFile, plan, ports)
 	defer os.Remove(stateFile)
@@ -239,9 +255,41 @@ func run(ctx context.Context, args []string, d deps) int {
 	return exitOK
 }
 
+// exposure resolves the listen address and the access token for the access setting. Loopback needs neither (d2bot
+// makes its own token). lan or tailscale returns the interface address and a stored token of MinTokenLen or more,
+// created when missing; any failure refuses the start.
+func (d deps) exposure(set Settings, tokenFile string) (bind, token string, err error) {
+	if !Exposed(set.Access) {
+		return "127.0.0.1", "", nil
+	}
+	ifs := d.Interfaces
+	if ifs == nil {
+		ifs = SystemInterfaces
+	}
+	list, err := ifs()
+	if err != nil {
+		return "", "", fmt.Errorf("cannot list the network interfaces: %v", err)
+	}
+	if bind, err = ResolveBind(set, list); err != nil {
+		return "", "", err
+	}
+	r := d.Rand
+	if r == nil {
+		r = RandomSource
+	}
+	if token, err = EnsureToken(tokenFile, r); err != nil {
+		return "", "", err
+	}
+	return bind, token, nil
+}
+
 // announce prints the dashboard address and, once d2bot has written the token file, the URL that logs the owner in.
-func announce(ctx context.Context, d deps, p Plan, open bool) {
-	fmt.Fprintf(d.Stdout, "dashboard (this computer only): %s\n", p.Dashboard)
+func announce(ctx context.Context, d deps, p Plan, set Settings, open bool) {
+	if Exposed(set.Access) {
+		fmt.Fprintf(d.Stdout, "dashboard (%s): %s\nthis is plain http: anyone on that network who gets the link below can open the dashboard; prefer tailscale\n", set.Access, p.Dashboard)
+	} else {
+		fmt.Fprintf(d.Stdout, "dashboard (this computer only): %s\n", p.Dashboard)
+	}
 	tok, ok := waitToken(ctx, func() string { b, _ := os.ReadFile(p.TokenFile); return string(b) }, d.Tick)
 	if !ok {
 		return

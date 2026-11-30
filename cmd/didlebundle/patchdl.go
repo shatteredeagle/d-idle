@@ -2,11 +2,8 @@ package main
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"errors"
 	"fmt"
-	"io"
 	"net"
 	"net/http"
 	"net/url"
@@ -14,6 +11,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"d2lod-bot/internal/launch"
 )
 
 // Opt-in download of the official 1.14d patch (decision D4, docs/research/standalone-app-2026-11-30.md). Rules:
@@ -25,19 +24,22 @@ import (
 //     the user's game folder;
 //   - no game file is ever shipped by us.
 //
-// DefaultPatchSource is EMPTY on purpose: the vendor address and the hash of the file it serves have to be taken from
-// the vendor's server by the owner (U: neither is known to this repo), and until they are, a download is refused
-// with a sentence. The function itself is proven only against a fake local server (patchdl_test.go).
+// The vendor address, size and fingerprint are taken from internal/launch (the one place that pins them; a drift
+// test in patchwire_test.go guards the copy in docs/research/patch-source-2026-11-30.md). V: the file was fetched and
+// hashed on 2026-11-30. The server answers plain http only (https fails certificate verification), so the SHA-256 is
+// the only integrity check and is mandatory.
 
 // PatchSource says where the file is and what it must hash to.
 type PatchSource struct {
-	URL    string // https, the vendor's server
+	URL    string // the vendor's server; https, or the one pinned plain-http address
 	SHA256 string // lowercase hex of the file served
 	Name   string // file name to keep it under in the data folder, a base name
+	Size   int64  // exact size in bytes, 0 = unknown (then only MaxPatchBytes bounds it)
 }
 
-// DefaultPatchSource is deliberately unset (U, see above).
-var DefaultPatchSource = PatchSource{}
+// DefaultPatchSource is the official LoD 1.14d patch installer. The launcher passes it to d2d as it is (an MPQ
+// appended to an installer stub, read directly by the engine); nothing is unpacked.
+var DefaultPatchSource = PatchSource{URL: launch.PatchURL, SHA256: launch.PatchSHA256, Name: PatchFileName, Size: launch.PatchSize}
 
 // MaxPatchBytes bounds the download: the installers of the 1.14 line are tens of MB.
 const MaxPatchBytes = 256 << 20
@@ -61,7 +63,8 @@ func (s PatchSource) validate() error {
 	if err != nil || u.Host == "" {
 		return fmt.Errorf("the patch address %q is not a web address", s.URL)
 	}
-	if u.Scheme != "https" && !(u.Scheme == "http" && isLoopbackHost(u.Hostname())) { // plain http only to this computer (tests)
+	// plain http only to this computer (tests) or to the one pinned vendor address, which has no https
+	if u.Scheme != "https" && !(u.Scheme == "http" && (isLoopbackHost(u.Hostname()) || s.URL == launch.PatchURL)) {
 		return fmt.Errorf("the patch address must be https, got %q", u.Scheme)
 	}
 	return nil
@@ -76,8 +79,9 @@ func isLoopbackHost(h string) bool {
 }
 
 // DownloadPatch fetches src into destDir (created 0700) and returns the final path. client may be nil (a plain
-// client with the redirect rule below). The file is written under a temporary name and renamed only after the hash
-// matched; on any failure nothing stays behind.
+// client with the redirect rule below). It reuses launch.Fetch: a .part file is resumed with a Range request, the
+// hash is checked before the atomic rename, and a mismatch deletes the file (launch.ErrChecksum). A cut connection
+// leaves the .part file for the next try; every other failure leaves nothing behind.
 func DownloadPatch(ctx context.Context, client *http.Client, src PatchSource, destDir string) (string, error) {
 	if err := src.validate(); err != nil {
 		return "", err
@@ -93,48 +97,45 @@ func DownloadPatch(ctx context.Context, client *http.Client, src PatchSource, de
 		}
 		return nil
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, src.URL, nil)
-	if err != nil {
-		return "", err
-	}
-	resp, err := c.Do(req)
-	if err != nil {
-		return "", fmt.Errorf("download failed: %w", err)
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return "", fmt.Errorf("download failed: the server answered %s", resp.Status)
-	}
-	if resp.ContentLength > MaxPatchBytes {
-		return "", fmt.Errorf("download refused: the file is %d MB, more than the %d MB limit", resp.ContentLength>>20, MaxPatchBytes>>20)
-	}
+	c.Transport = &sizeGuard{next: c.Transport, max: maxFor(src)}
 	if err := os.MkdirAll(destDir, 0o700); err != nil {
 		return "", err
 	}
-	tmp, err := os.CreateTemp(destDir, ".patch-*")
-	if err != nil {
-		return "", err
-	}
-	defer os.Remove(tmp.Name()) // a no-op after the rename
-	h := sha256.New()
-	n, err := io.Copy(io.MultiWriter(tmp, h), io.LimitReader(resp.Body, MaxPatchBytes+1))
-	if cerr := tmp.Close(); err == nil {
-		err = cerr
-	}
-	if err != nil {
+	final := filepath.Join(destDir, src.Name)
+	err := launch.Fetch(ctx, &c, launch.Download{URL: src.URL, Dest: final, SHA256: src.SHA256, Size: src.Size})
+	switch {
+	case errors.Is(err, launch.ErrChecksum):
+		return "", errors.New("the downloaded file does not match the expected fingerprint; it was discarded")
+	case err != nil:
 		return "", fmt.Errorf("download failed: %w", err)
 	}
-	if n > MaxPatchBytes {
-		return "", fmt.Errorf("download refused: more than %d MB", MaxPatchBytes>>20)
-	}
-	if got := hex.EncodeToString(h.Sum(nil)); got != src.SHA256 {
-		return "", fmt.Errorf("the downloaded file does not match the expected fingerprint (got %s); it was discarded", got)
-	}
-	final := filepath.Join(destDir, src.Name)
-	if err := os.Rename(tmp.Name(), final); err != nil {
-		return "", err
-	}
 	return final, nil
+}
+
+func maxFor(s PatchSource) int64 {
+	if s.Size > 0 {
+		return s.Size
+	}
+	return MaxPatchBytes
+}
+
+// sizeGuard refuses a full (200) answer that announces more than the pinned size before a byte is stored.
+type sizeGuard struct {
+	next http.RoundTripper
+	max  int64
+}
+
+func (g *sizeGuard) RoundTrip(r *http.Request) (*http.Response, error) {
+	next := g.next
+	if next == nil {
+		next = http.DefaultTransport
+	}
+	resp, err := next.RoundTrip(r)
+	if err == nil && resp.StatusCode == http.StatusOK && resp.ContentLength > g.max {
+		resp.Body.Close()
+		return nil, fmt.Errorf("download refused: the file is %d bytes, more than the %d byte limit", resp.ContentLength, g.max)
+	}
+	return resp, err
 }
 
 // Confirm reads one line and says whether it is exactly ConfirmWord (case and surrounding space ignored). Anything

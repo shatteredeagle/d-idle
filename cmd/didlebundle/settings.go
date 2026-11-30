@@ -18,7 +18,8 @@ type Settings struct {
 	Name   string `json:"name,omitempty"`   // hero name
 	Class  *int   `json:"class,omitempty"`  // d2d class index of a NEW hero; unused once the hero has a save
 	Goals  string `json:"goals,omitempty"`  // goal spec of d2bot
-	Access string `json:"access,omitempty"` // "loopback" (default). "lan" is a later setting and refused here
+	Access string `json:"access,omitempty"` // "loopback" (default), "lan" or "tailscale"; see access.go
+	Iface  string `json:"iface,omitempty"`  // access "lan": the interface to listen on when there are several
 }
 
 const (
@@ -55,18 +56,16 @@ func SaveSettings(file string, s Settings) error {
 	return os.Rename(tmp, file)
 }
 
-// Validate normalises the settings and says what is missing. Access "lan" needs the auth gate (decision D6, a later
-// slice), so it is refused with a sentence instead of silently binding wider.
+// Validate normalises the settings and says what is missing. An empty access means loopback: a fresh config never
+// listens beyond this computer.
 func (s Settings) Validate() (Settings, error) {
 	if s.Access == "" {
 		s.Access = AccessLoopback
 	}
 	switch s.Access {
-	case AccessLoopback:
-	case AccessLAN:
-		return s, errors.New("access \"lan\" is not available yet: it needs the login gate of a later release; the dashboard stays on this computer")
+	case AccessLoopback, AccessLAN, AccessTailscale:
 	default:
-		return s, fmt.Errorf("access %q is not known; the only choice today is %q", s.Access, AccessLoopback)
+		return s, fmt.Errorf("access %q is not known; the choices are loopback, lan and tailscale", s.Access)
 	}
 	if s.Goals == "" {
 		s.Goals = DefaultGoals
