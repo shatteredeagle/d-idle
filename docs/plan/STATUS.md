@@ -105,7 +105,6 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
-| guidefix-dru-nec | proposed | - | `internal/plandata/build-druid_fire_normal30.json`<br>`internal/plandata/build-necromancer_leveling_normal30.json`<br>`internal/plandata/build-necromancer_summoner_normal30.json`<br>`internal/plandata/build-necromancer_summoner_ce1.json`<br>`internal/plandata/unlocks-druid.json`<br>`internal/plandata/skillpoints_test.go`<br>`internal/leveler/necroapply_test.go`<br>`docs/classes/druid.md`<br>`docs/skill-proof-matrix.md`<br>`internal/scenario/skillid_test.go`<br>`tools/provingground/scenarios/combatdrills.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
 | catalogtool | proposed | - | `docs/research/build-catalog/SCHEMA.md`<br>`tools/buildcatalog/`<br>`tools/ci/check.sh`<br>`docs/research/build-catalog/INDEX.md`<br>`docs/research/build-catalog/README.md` | - |
 | catalog-necromancer | in-progress | - | `docs/research/build-catalog/necromancer.json`<br>`docs/research/build-catalog/sources-necromancer.md` | - |
