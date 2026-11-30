@@ -242,7 +242,6 @@ docs/probes/fight-row-rebase-2026-11-29.md  live-agent  fightrowdiag
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
-docs/probes/image-rollout4-2026-11-29.md  live-agent  imgroll4
 docs/probes/paladin-late-proof-2026-11-29.md  live-agent  paladinlate
 docs/probes/paladinlate/  live-agent  paladinlate
 docs/probes/paladinproof/attrib.py  live-agent  paladinlate
@@ -274,7 +273,6 @@ docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
-docs/upstream/  credit-runner  modapiissue
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
 internal/admit/  credit-runner  fix14
 internal/arbiter/  credit-runner  fix14
@@ -439,7 +437,6 @@ internal/watch/web/shell.json  credit-runner  uis6
 internal/watch/web/tokens.css  credit-runner  uis1
 internal/watch/web/watch.html  credit-runner  onboardtour
 tools/ci/  credit-runner  dlv-cleanup
-tools/ci/  credit-runner  guardallow
 tools/emu/mb_act2.py  credit-runner  decomp43
 tools/emu/mb_block.py  credit-runner  decomp43
 tools/emu/mb_col.py  credit-runner  decomp43

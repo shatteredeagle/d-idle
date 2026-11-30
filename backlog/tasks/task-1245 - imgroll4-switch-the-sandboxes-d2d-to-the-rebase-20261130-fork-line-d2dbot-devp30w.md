@@ -1,7 +1,7 @@
 ---
 id: TASK-1245
 title: 'imgroll4: switch the sandboxes'' d2d to the rebase-20261130 fork line (d2dbot:devp30w)'
-status: In Progress
+status: Queued
 assignee:
   - live-agent
 created_date: '2026-11-29T16:16:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "DONE, verified live on the six sandboxes: all six (sorc, necro, pal2, pal19, canary d2play-20261108, Questy last) run d2dbot:devp30w (d2d 6a0e3d85, fork line didle/rebase-20261130 tip d7e6d7769), each clean after a 30-minute watch (healthy, 0 restarts, boot.pid on the boot process, release unchanged or an autodeploy deploy that passed its watch, xp rising, 0 ERROR, 0 SAVE FAILED, save check valid, backups updating), no rollback; vault tabs on in pal19, necro, pal2 (/api/vault 401, ops vault check 0 findings) after each recreate. Step 0: vendor row GREEN, image checks PASS; the fight row combat.point-spell-hits stays RED and was WAIVED by the coordinator as a fragile one-cast gate (criterion 1 therefore not ticked); the alternate fight row was skipped (no slot within 15 minutes). Ops branch agent/imgroll4 commit 6181bcc: new.sh devp30w, current-line and carried.txt (130 files, 12 topics) on didle/rebase-20261130, runbook rollback line. No build-specific part"
+updated_date: '2026-11-30 00:16'
 ---
 
 ## Description

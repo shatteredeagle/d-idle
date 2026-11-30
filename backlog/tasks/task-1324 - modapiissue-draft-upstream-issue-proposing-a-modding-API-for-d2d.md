@@ -1,7 +1,7 @@
 ---
 id: TASK-1324
 title: 'modapiissue: draft upstream issue proposing a modding API for d2d'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-11-29T22:17:00Z'
@@ -22,6 +22,7 @@ owns:
   - "docs/upstream/"
 exclusive: []
 contracts: []
+updated_date: '2026-11-30 00:16'
 ---
 
 ## Description
