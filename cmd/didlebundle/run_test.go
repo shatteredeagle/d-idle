@@ -105,7 +105,7 @@ func TestBuildPlanRefusals(t *testing.T) {
 }
 
 func TestLoopback(t *testing.T) {
-	for a, want := range map[string]bool{"127.0.0.1:1": true, "localhost:8": true, "[::1]:9": true, "0.0.0.0:1": false, "192.168.1.5:1": false,
+	for a, want := range map[string]bool{"127.0.0.1:1": true, "localhost:8": true, "[::1]:9": true, "0.0.0.0:1": false, "example.org:1": false,
 		":8891": false, "example.com:80": false, "nonsense": false} {
 		if Loopback(a) != want {
 			t.Errorf("Loopback(%q) = %v", a, !want)

@@ -55,7 +55,7 @@ Commands: `go vet ./cmd/didlebundle && go test -short -count=1 -p 1 ./cmd/didleb
 - U: nothing here ran the real `d2bot`, `d2dview` or `d2d`; the argv and environment are copied from `entrypoint.sh` and the flag definitions (`cmd/d2bot/d2dbackend.go`, `cmd/d2dview/main.go`, read, not run). The first real run is the slice 2 drill.
 - U: `SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy` is set for the headless engine; the container gets a display some other way and which of the two works for the fork's d2d is not known.
 - U: whether d2d writes anything into `--data` (the user's game folder). If it does, the "read only, never written" promise needs a copy or overlay, which would change the layout.
-- U: `Patch_D2.mpq` hash list has one entry; other languages or sources may be `wrong_version` (hence `--ignore-version`). `Game.exe` version (`internal/launch/pe.go`, 1.14.3.71) is not used yet as the second proof.
+- U: `Patch_D2.mpq` hash list has one entry; other languages or sources may be `wrong_version` (hence `--ignore-version`). `Game.exe` version (`internal/launch/pe.go`) is not used yet as the second proof.
 - U: `Pdeathsig` kills nothing if the launcher is SIGKILLed while d2bot is mid-save; d2d's own child of d2bot is covered only through d2bot's SIGTERM handling.
 - The socket directory (`$XDG_RUNTIME_DIR` or the temp dir, 0700) is created by the launcher; ownership of a pre-existing directory is not checked (U, a shared `/tmp` risk).
 
