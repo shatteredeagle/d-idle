@@ -287,8 +287,10 @@ internal/bot/  live-agent  live1
 internal/bot/cloisterfloor_test.go  credit-runner  sorcfloor
 internal/bot/guided.go  credit-runner  campaign1
 internal/bot/guided_test.go  credit-runner  campaign1
+internal/bot/leveling.go  credit-runner  pointsbusy
 internal/bot/levelplateau_test.go  credit-runner  sorcfloor
 internal/bot/plan_test.go  credit-runner  sorcfloor
+internal/bot/pointsbusy_test.go  credit-runner  pointsbusy
 internal/bot/questboard.go  credit-runner  boardsidestart
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
@@ -336,6 +338,7 @@ internal/invdesk/mercverbs.go  credit-runner  uib9
 internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
 internal/leveler/early_test.go  credit-runner  sorcfloor
+internal/leveler/leveler.go  credit-runner  pointsbusy
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge

@@ -105,6 +105,7 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcfloor | proposed | - | `internal/plandata/progression-normal.json`<br>`internal/plandata/build-sorceress_normal30.json`<br>`internal/plandata/sorcnormal30_test.go`<br>`internal/plandata/sorcfrost_test.go`<br>`internal/bot/cloisterfloor_test.go`<br>`internal/leveler/early_test.go`<br>`internal/bot/levelplateau_test.go`<br>`internal/bot/plan_test.go`<br>`tools/levelsim/data/areas.csv` | - |
+| pointsbusy | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/pointsbusy_test.go`<br>`internal/leveler/leveler.go` | - |
 | linkwait | proposed | - | `internal/d2dworld/`<br>`internal/d2denv/`<br>`cmd/d2bot/d2dbackend.go` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -223,7 +224,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 764735437 11-30 11:12 `Merge agent/pointsbusy: Merge branch 'main' into pointsbusy` (pointsbusy)
 - c8fcfa2cb 11-30 11:12 `Merge agent/linkwait: Merge branch 'main' into linkwait` (linkwait)
+- 07953a859 11-30 11:11 `Merge branch 'main' into pointsbusy` (-)
 - 3e80f2a1a 11-30 11:11 `Merge branch 'main' into linkwait` (-)
 - ca6c955e4 11-30 11:02 `Merge agent/sorcfloor: Merge branch 'main' into sorcfloor` (sorcfloor)
 - ddbe720e1 11-30 11:00 `Merge branch 'main' into sorcfloor` (-)
@@ -231,6 +234,4 @@
 - c885d6742 11-30 10:32 `Merge agent/earlydeath13: Merge branch 'main' into earlydeath13` (earlydeath13)
 - 57287fa5f 11-30 10:32 `Merge agent/linkfork: Merge branch 'main' into linkfork` (linkfork)
 - 081cce046 11-30 10:30 `Merge branch 'main' into earlydeath13` (-)
-- 5f57d32ee 11-30 10:30 `Merge branch 'main' into linkfork` (-)
-- d2ad0fcc3 11-30 10:19 `Merge branch 'main' into sorcfloor` (-)
 <!-- statusgen:end -->
