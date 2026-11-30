@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- guardallow: allow generated docs/INDEX.md past the 256 KB game-code guard <!--sg:agent/guardallow-->
 - vaultclear: flip.py --clear-vault (backup, stop, ephemeral clear, start, flip, restore), docs, card result <!--sg:agent/vaultclear-->
 - Merge branch 'main' into vaultglue <!--sg:agent/vaultglue-->
 - Merge branch 'main' into sorccards <!--sg:agent/sorccards-->
