@@ -14,7 +14,7 @@ labels:
   - parked
 milestone: m-22
 dependencies: []
-priority: high
+priority: low
 ordinal: 19000
 card: "decision-point-store"
 owns:

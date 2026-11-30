@@ -14,7 +14,7 @@ labels:
 milestone: m-4
 dependencies:
   - TASK-19
-priority: medium
+priority: high
 ordinal: 108000
 card: "qqueue"
 owns:

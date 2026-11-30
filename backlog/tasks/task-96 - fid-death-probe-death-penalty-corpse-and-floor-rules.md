@@ -15,7 +15,7 @@ labels:
   - parked
 milestone: m-2
 dependencies: []
-priority: high
+priority: low
 ordinal: 94000
 card: "fid-death"
 owns:

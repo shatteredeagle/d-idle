@@ -12,7 +12,7 @@ labels:
   - gate
 milestone: m-25
 dependencies: []
-priority: high
+priority: low
 ordinal: 4000
 card: "gameexe-retire-soak"
 owns:

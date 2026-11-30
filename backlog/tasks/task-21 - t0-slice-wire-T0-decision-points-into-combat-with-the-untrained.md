@@ -14,7 +14,7 @@ labels:
   - parked
 milestone: m-17
 dependencies: []
-priority: high
+priority: low
 ordinal: 21000
 card: "t0-slice"
 owns:

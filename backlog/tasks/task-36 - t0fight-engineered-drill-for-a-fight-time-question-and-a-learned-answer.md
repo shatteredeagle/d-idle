@@ -14,7 +14,7 @@ labels:
   - parked
 milestone: m-14
 dependencies: []
-priority: high
+priority: low
 ordinal: 36000
 card: "t0fight"
 owns:

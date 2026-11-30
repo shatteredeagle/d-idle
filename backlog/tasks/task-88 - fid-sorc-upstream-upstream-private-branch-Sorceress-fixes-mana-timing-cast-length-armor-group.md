@@ -17,7 +17,7 @@ labels:
 milestone: m-2
 dependencies:
   - TASK-92
-priority: medium
+priority: low
 ordinal: 86000
 card: "fid-sorc-upstream"
 owns:

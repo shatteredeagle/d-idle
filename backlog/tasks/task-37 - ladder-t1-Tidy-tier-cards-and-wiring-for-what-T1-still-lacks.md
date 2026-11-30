@@ -14,7 +14,7 @@ labels:
   - parked
 milestone: m-22
 dependencies: []
-priority: medium
+priority: low
 ordinal: 37000
 card: "ladder-t1"
 owns:

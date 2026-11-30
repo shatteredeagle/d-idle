@@ -16,7 +16,7 @@ labels:
 milestone: m-2
 dependencies:
   - TASK-55
-priority: high
+priority: low
 ordinal: 71000
 card: "fid-probe-equip"
 owns:

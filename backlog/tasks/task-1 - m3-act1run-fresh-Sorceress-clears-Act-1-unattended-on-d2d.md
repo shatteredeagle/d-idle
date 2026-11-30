@@ -14,7 +14,7 @@ labels:
 milestone: m-16
 dependencies:
   - TASK-2
-priority: high
+priority: low
 ordinal: 1000
 card: "m3-act1run"
 owns:

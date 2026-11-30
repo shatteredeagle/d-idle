@@ -13,7 +13,7 @@ labels:
   - feature
 milestone: m-14
 dependencies: []
-priority: medium
+priority: high
 ordinal: 359000
 card: "pgledgeron"
 owns:

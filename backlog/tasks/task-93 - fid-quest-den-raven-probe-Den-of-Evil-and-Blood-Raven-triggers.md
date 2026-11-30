@@ -17,7 +17,7 @@ labels:
 milestone: m-2
 dependencies:
   - TASK-55
-priority: high
+priority: low
 ordinal: 91000
 card: "fid-quest-den-raven"
 owns:

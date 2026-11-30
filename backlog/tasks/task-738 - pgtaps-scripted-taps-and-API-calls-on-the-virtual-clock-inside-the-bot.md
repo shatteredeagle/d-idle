@@ -10,7 +10,7 @@ labels:
   - feature
 milestone: m-14
 dependencies: []
-priority: medium
+priority: high
 ordinal: 344000
 card: "pgtaps"
 owns:

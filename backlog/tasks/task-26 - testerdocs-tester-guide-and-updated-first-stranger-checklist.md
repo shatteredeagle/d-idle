@@ -14,7 +14,7 @@ labels:
 milestone: m-1
 dependencies:
   - TASK-31
-priority: high
+priority: low
 ordinal: 26000
 card: "testerdocs"
 owns:

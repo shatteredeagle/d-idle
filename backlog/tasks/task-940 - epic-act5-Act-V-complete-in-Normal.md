@@ -12,7 +12,7 @@ labels:
   - gate
 milestone: m-22
 dependencies: []
-priority: medium
+priority: low
 ordinal: 441000
 card: "epic-act5"
 owns:

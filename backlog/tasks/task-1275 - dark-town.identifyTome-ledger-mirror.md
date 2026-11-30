@@ -12,7 +12,7 @@ labels:
   - by-design
 milestone: m-13
 dependencies: []
-priority: medium
+priority: low
 card: "dark-town.identifyTome"
 mirror: darklaunch
 knob:

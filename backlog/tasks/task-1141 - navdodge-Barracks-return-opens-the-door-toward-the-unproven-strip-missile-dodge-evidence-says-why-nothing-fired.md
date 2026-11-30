@@ -10,7 +10,7 @@ labels:
   - bug
 milestone: m-16
 dependencies: []
-priority: medium
+priority: high
 ordinal: 540000
 card: "navdodge"
 lane: now

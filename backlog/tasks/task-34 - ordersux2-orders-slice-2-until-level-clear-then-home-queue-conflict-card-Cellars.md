@@ -14,7 +14,7 @@ labels:
   - parked
 milestone: m-1
 dependencies: []
-priority: medium
+priority: low
 ordinal: 34000
 card: "ordersux2"
 owns:

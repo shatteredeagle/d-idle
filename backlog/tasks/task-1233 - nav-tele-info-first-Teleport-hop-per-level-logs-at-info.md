@@ -9,7 +9,7 @@ labels:
   - bot
   - feature
 dependencies: []
-priority: medium
+priority: high
 ordinal: 582000
 card: "nav-tele-info"
 lane: now

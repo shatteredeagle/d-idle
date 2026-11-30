@@ -14,7 +14,7 @@ labels:
 milestone: m-25
 dependencies:
   - TASK-214
-priority: medium
+priority: low
 ordinal: 173000
 card: "ready-calibrate"
 owns:

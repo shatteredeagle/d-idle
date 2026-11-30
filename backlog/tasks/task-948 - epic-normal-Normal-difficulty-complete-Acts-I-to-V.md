@@ -11,7 +11,7 @@ labels:
   - T4
 milestone: m-22
 dependencies: []
-priority: high
+priority: low
 ordinal: 449000
 card: "epic-normal"
 owns:

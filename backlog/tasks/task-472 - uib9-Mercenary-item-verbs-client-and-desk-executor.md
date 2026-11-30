@@ -11,7 +11,7 @@ labels:
   - feature
 milestone: m-19
 dependencies: []
-priority: medium
+priority: high
 ordinal: 266000
 card: "uib9"
 owns:
