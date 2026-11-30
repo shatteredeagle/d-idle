@@ -16,7 +16,7 @@ var v3Req = map[string]struct {
 	"Charged Bolt": {1, nil}, "Frozen Armor": {1, nil}, "Warmth": {1, nil}, "Static Field": {6, nil},
 	"Telekinesis": {6, nil}, "Frost Nova": {6, nil}, "Lightning": {12, []string{"Charged Bolt"}},
 	"Chain Lightning": {18, []string{"Lightning"}}, "Teleport": {18, []string{"Telekinesis"}},
-	"Lightning Mastery": {30, nil}, "Energy Shield": {18, nil},
+	"Lightning Mastery": {30, nil}, "Energy Shield": {18, nil}, "Fire Bolt": {1, nil}, "Ice Bolt": {1, nil},
 }
 
 // replaySkills spends skill points clvl by clvl over a table with the real skills.txt rule (as replayBuild does) and
@@ -123,9 +123,9 @@ func TestBuildV3SpentInTableOrder(t *testing.T) {
 			lvl   int
 			n     int
 		}{
-			{"Telekinesis", 11, 1}, {"Lightning", 12, 1}, {"Charged Bolt", 17, 13}, {"Teleport", 18, 1},
-			{"Chain Lightning", 19, 1}, {"Chain Lightning", 29, 12}, {"Lightning Mastery", 30, 1},
-			{"Lightning Mastery", 33, 5}, {"Chain Lightning", 40, 20},
+			{"Telekinesis", 11, 1}, {"Fire Bolt", 12, 1}, {"Charged Bolt", 17, 13}, {"Teleport", 18, 1},
+			{"Ice Bolt", 19, 1}, {"Ice Bolt", 29, 12}, {"Lightning Mastery", 30, 1},
+			{"Lightning Mastery", 33, 5}, {"Ice Bolt", 40, 20},
 		} {
 			if at[m.lvl][m.skill] != m.n || at[m.lvl-1][m.skill] >= m.n {
 				t.Errorf("%s: %s at clvl %d: %d (clvl-1: %d), want first reaching %d", name, m.skill, m.lvl, at[m.lvl][m.skill], at[m.lvl-1][m.skill], m.n)

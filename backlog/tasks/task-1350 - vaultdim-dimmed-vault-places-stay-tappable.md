@@ -1,10 +1,11 @@
 ---
 id: TASK-1350
 title: 'vaultdim: dimmed vault places stay tappable'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:10:00Z'
+updated_date: '2026-11-30T13:24:00Z'
 labels:
   - watch
   - bug

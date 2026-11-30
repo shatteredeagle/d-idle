@@ -8,6 +8,19 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into dpneed <!--sg:agent/dpneed-->
+- Merge branch 'main' into routeban <!--sg:agent/routeban-->
+- Merge branch 'main' into groom <!--sg:agent/groom-->
+- Merge branch 'main' into vaultfilterreset <!--sg:agent/vaultfilterreset-->
+- Merge branch 'main' into fix14c <!--sg:agent/fix14c-->
+- Merge branch 'main' into sorcplateau <!--sg:agent/sorcplateau-->
+- Merge branch 'main' into boltline <!--sg:agent/boltline-->
+- Merge branch 'main' into paladinstall <!--sg:agent/paladinstall-->
+- Merge branch 'main' into sorcrerun <!--sg:agent/sorcrerun-->
+- onboardroute: serve the tour files and fix children.find <!--sg:agent/onboardroute-->
+- Merge branch 'main' into skb-sorc-lightning-plans <!--sg:agent/skb-sorc-lightning-plans-->
+- Merge branch 'main' into dlvmark <!--sg:agent/dlvmark-->
+- Merge branch 'main' into donesweep <!--sg:agent/donesweep-->
 - Merge branch 'main' into tomeid <!--sg:agent/tomeid-->
 - Merge branch 'main' into cardsweep <!--sg:agent/cardsweep-->
 - Merge branch 'main' into skb-sorc-lightning <!--sg:agent/skb-sorc-lightning-->

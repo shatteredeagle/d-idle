@@ -1,10 +1,11 @@
 ---
 id: TASK-1293
 title: 'skb-paladin-dead: Thorns and Holy Shield never learned by the Paladin tables'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:50:00Z'
+updated_date: '2026-11-30T13:24:00Z'
 labels:
   - bot
   - bot-fix

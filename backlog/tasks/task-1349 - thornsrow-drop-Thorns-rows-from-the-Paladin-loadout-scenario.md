@@ -1,10 +1,11 @@
 ---
 id: TASK-1349
 title: 'thornsrow: drop Thorns rows from the Paladin loadout scenario'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:08:00Z'
+updated_date: '2026-11-30T13:24:00Z'
 labels:
   - docs
   - chore

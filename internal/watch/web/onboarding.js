@@ -83,7 +83,7 @@
       row.append(btn(T.skip, 'tour-skip', () => dismiss(true), 'ghost'));
       card.replaceChildren(mk('span', 'meta', fill(T.step, { n: pos + 1, total: Math.max(shown.length, due.length) })), mk('h2', '', s.title), mk('p', '', s.body), row);
       card.hidden = false;
-      const nb = row.children.find((c) => c.dataset.key === 'tour-next');
+      const nb = Array.from(row.children).find((c) => c.dataset.key === 'tour-next');
       if (nb && nb.focus) nb.focus();
     }
     function dismiss(all) {

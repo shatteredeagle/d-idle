@@ -218,4 +218,26 @@ eq(posts.filter((p) => p.route === '/api/vault/tabs').pop().body, { ver: 7, orde
   await fire(r.pg.grid, 'click', { target: r.dims[2] });
   ok(r.pg.state.detailId === 'd3', 'even then every dimmed item can be tapped: ' + r.pg.state.detailId);
 }
+// the filter bar and no remembered slot (user decision 2026-11-30): a stored vt-slot is not restored; any filter shows the bar; a tap clears it
+{
+  const store = { 'vt-slot': 'weap' }; const got = [];
+  globalThis.localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } };
+  const g = async (p) => { got.push(p); return get(p); };
+  root.replaceChildren(); tabsOn = false;
+  const pg = mountVault({ toastHost: root, doc, root, get: g, post, later, clear, texts: T, now: () => 0 });
+  await pg.start(); await tick(); await tick();
+  const fb = () => find('filter-bar');
+  ok(pg.state.f.type === '', 'a stored vt-slot is not restored at boot: ' + pg.state.f.type);
+  ok(!got.some((u) => u.includes('type=weap')), 'no list read carries the stored slot: ' + got.join(' '));
+  ok(fb() && fb().hidden, 'a fresh boot shows no filter bar');
+  const chip = all(root).find((n) => n.dataset && n.dataset.slot === 'weap');
+  if (chip) { await fire(chip, 'click'); } else { pg.state.f.type = 'weap'; await fire(find('filters-toggle'), 'click'); }
+  pg.state.f.type = 'weap'; pg.state.f.q = 'bow'; await tick();
+  await fire(find('chip-kept'), 'click'); await tick();
+  ok(!fb().hidden && /^Filter active: .*Weapons.*\. Tap to clear$/.test(fb().textContent), 'a filter shows the bar: ' + fb().textContent);
+  ok(store['vt-slot'] === 'weap', 'the page writes nothing to vt-slot itself');
+  await fire(fb(), 'click'); await tick();
+  ok(fb().hidden && pg.state.f.type === '' && pg.state.f.state === '' && pg.state.f.q === '', 'a tap on the bar clears every filter: ' + JSON.stringify(pg.state.f));
+  delete globalThis.localStorage;
+}
 console.log(JSON.stringify({ fails }));

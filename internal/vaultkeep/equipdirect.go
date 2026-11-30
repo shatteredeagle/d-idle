@@ -404,6 +404,16 @@ func (k *Keeper) resolveDirect(ctx context.Context, st *vault.Store, key string,
 		open()
 		return
 	}
+	// The new item is worn, but the old one still lies on the hero (taken out by hand while the order was open): filing the
+	// copy read before the call would double it. Left open; the next look sees where it went.
+	if o.Before != "" {
+		for _, h := range have {
+			if strings.EqualFold(h.Norm, o.Before) && h.UnitID != int(k.Hand.WornUnit(slot)) {
+				open()
+				return
+			}
+		}
+	}
 	var removed []string
 	if o.Before != "" {
 		removed = append(removed, o.Before)

@@ -15,6 +15,9 @@ priority: medium
 parent_task_id: TASK-1331
 ordinal: 347000
 card: "dlv-mark"
+branch: agent/dlvmark
+partial: true
+partial_reason: "AC1 needs the live scenario runner; AC5 race x20 passes for the mark tests, whole-package x20 hit the 10 min go test timeout (palprobe test), rerun with -timeout 40m on the worker host"
 owns:
   - "internal/combat/"
 exclusive: []
@@ -40,4 +43,4 @@ Design: docs/design/fable-review-2026-11-21/combat-engine-d-cards.md (user-appro
 - [ ] #5 go test -race -count=20 on touched packages; tools/ci/check.sh, contracts/backlog checks and leakcheck clean
 <!-- AC:END -->
 
-remaining: Scenario combat.curse-covers-pack; go test -race -count=20 on touched packages; tools/ci/check.sh, contracts/backlog checks and leakche. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 8 days (limit 3), not in the merge queue; set In Progress when work restarts.)
+remaining: Scenario combat.curse-covers-pack (live); whole-package go test -race -count=20 with -timeout 40m.
