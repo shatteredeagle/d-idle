@@ -30,6 +30,7 @@ owns:
   - "cmd/didlebundle/supervise.go"
   - "cmd/didlebundle/main.go"
   - "docs/standalone-bundle2.md"
+  - "docs/d2d-deviations.md"
 exclusive: []
 contracts: []
 result: "New cmd/didlepack (portable folder + deterministic tarball + SOURCE.txt from fake inputs) and in cmd/didlebundle the first-run wizard (detection, folder or zip, remembered), the opt-in patch download function (hash checked, fake HTTP server only, reachable only through --offer-patch and a typed word, vendor address unset), the d2d RSS watchdog in the supervisor (fake clock), d2d/lib on LD_LIBRARY_PATH; doc docs/standalone-bundle2.md. Unit tests pass with -race; NOT verified live: no game, d2d, real download or clean machine."
