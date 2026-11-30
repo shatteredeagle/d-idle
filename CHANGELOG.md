@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into builds-sor-pal <!--sg:agent/builds-sor-pal-->
 - Merge branch 'main' into builds-dru-nec <!--sg:agent/builds-dru-nec-->
 - Merge branch 'main' into guides-general <!--sg:agent/guides-general-->
 - Merge branch 'main' into guides-dru-nec <!--sg:agent/guides-dru-nec-->
