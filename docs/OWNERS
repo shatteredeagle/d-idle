@@ -241,8 +241,11 @@ docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/paladin-late-proof-2026-11-29.md  live-agent  paladinlate
+docs/probes/paladin-proof-2026-11-29.md  credit-runner  thornsrow
 docs/probes/paladinlate/  live-agent  paladinlate
+docs/probes/paladinlate/mkscen.py  credit-runner  thornsrow
 docs/probes/paladinproof/attrib.py  live-agent  paladinlate
+docs/probes/paladinproof/mkscen.py  credit-runner  thornsrow
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/test-characters.md  credit-runner  decisions
 docs/probes/test-characters.md  live-agent  fid-fixtures
@@ -407,6 +410,7 @@ internal/watch/stance_test.go  live-agent  epic-class-necromancer
 internal/watch/testdata/areamap/  credit-runner  uis6
 internal/watch/testdata/logpanel/  credit-runner  uis6
 internal/watch/testdata/onboarding_tour_test.cjs  credit-runner  onboardtour
+internal/watch/testdata/vault_tabs.mjs  credit-runner  vaultdim
 internal/watch/unlockrisk_test.go  live-agent  epic-class-necromancer
 internal/watch/web/components.css  credit-runner  uis6
 internal/watch/web/layout.js  credit-runner  uis1
@@ -427,6 +431,8 @@ internal/watch/web/shell.js  credit-runner  uis6
 internal/watch/web/shell.json  credit-runner  uis1
 internal/watch/web/shell.json  credit-runner  uis6
 internal/watch/web/tokens.css  credit-runner  uis1
+internal/watch/web/vault.css  credit-runner  vaultdim
+internal/watch/web/vault.js  credit-runner  vaultdim
 internal/watch/web/watch.html  credit-runner  onboardtour
 tools/ci/  credit-runner  dlv-cleanup
 tools/emu/mb_act2.py  credit-runner  decomp43
@@ -464,6 +470,7 @@ tools/provingground/scenarios/combatdrills.json  credit-runner  drillskills
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/evidence.json  credit-runner  navdodge
 tools/provingground/scenarios/loadout.json  credit-runner  sorcstall-rerun
+tools/provingground/scenarios/loadout.json  credit-runner  thornsrow
 tools/provingground/scenarios/loadout.json  live-agent  paladinlate
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-javelin
