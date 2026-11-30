@@ -13,7 +13,7 @@ priority: medium
 ordinal: 658000
 card: "bundle1"
 no_milestone: "new initiative (stand-alone app); milestone follows the user's approval of the plan"
-branch: agent/bundle1
+branch: agent/bundle1b
 lane: next
 ship: on
 evidence: fake-fs and fake-runner tests; new command, no existing default changes
