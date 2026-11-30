@@ -45,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-9 Dark ledger closeout | 36 | 14 | 0 | 0 | 21 | 0 | 1 | 39% | 2026-11-29 | 4 | TASK-1110 led1 |
 | m-11 Legit hero generator and test heroes | 16 | 10 | 0 | 0 | 5 | 0 | 1 | 62% | 2026-11-29 | 3 | TASK-1151 d2tools |
 | m-13 Dark ledger | 25 | 9 | 0 | 0 | 0 | 11 | 0 | 36% | 2026-11-29 | 16 | - |
-| m-26 Skill proof | 26 | 0 | 0 | 0 | 1 | 0 | 25 | 0% | 2026-11-29 | 76 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1293 skb-paladin-dead |
+| m-26 Skill proof | 26 | 0 | 0 | 0 | 1 | 0 | 25 | 0% | 2026-11-29 | 73 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1293 skb-paladin-dead |
 | m-14 Proving Ground and lab | 109 | 91 | 0 | 0 | 6 | 0 | 10 | 83% | 2026-11-28 | 22 | TASK-738 pgtaps, TASK-744 pgpage, TASK-337 campaign1 |
 | m-16 Quests and navigation | 107 | 88 | 0 | 0 | 9 | 0 | 9 | 82% | 2026-11-28 | 17 | TASK-983 bsmdef, TASK-1141 navdodge, TASK-680 cainfix3 |
 | m-22 Agency, ladder and epics | 42 | 18 | 0 | 0 | 1 | 0 | 18 | 43% | 2026-11-28 | 117 | TASK-984 agencyp1b, TASK-1143 replan, TASK-936 epic-act1 |

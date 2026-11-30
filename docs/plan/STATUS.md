@@ -76,7 +76,7 @@
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
 | skp-paladin-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-cold | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
-| skb-paladin-dead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/`<br>`docs/probes/` | - |
+| skb-paladin-dead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/`<br>`docs/probes/`<br>`tools/skillmatrix/evidence.json`<br>`docs/skill-proof-matrix.md` | - |
 | skb-sorc-lightning | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/leveler/`<br>`docs/probes/` | - |
 | skp-amazon-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-amazon-javelin | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
@@ -224,6 +224,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9cdef9cb0 11-30 08:10 `Merge agent/skb-paladin-dead: skb-paladin-dead: drop Thorns from Paladin ladders, test profile skills against plan tables` (skb-paladin-dead)
 - 9b16affff 11-30 01:18 `Merge agent/revealonce: Merge branch 'main' into revealonce` (revealonce)
 - a1444632e 11-30 01:16 `Merge branch 'main' into revealonce` (-)
 - 3a5dde66d 11-30 01:11 `Merge agent/vaultart: vaultart: gofmt` (vaultart)
@@ -233,5 +234,4 @@
 - 299523283 11-29 23:34 `Merge agent/loadoutlanes: loadoutlanes: fixtures and click flows (lanes, lanesopen, lanessorc), stub-DOM test, docs, cards, pictures` (loadoutlanes)
 - d7019f4d5 11-29 23:12 `Merge agent/plateau2: Merge branch 'main' into plateau2` (plateau2)
 - c89032bc6 11-29 23:11 `Merge agent/ladderlive: Merge branch 'main' into ladderlive` (ladderlive)
-- 48a25cdf1 11-29 23:09 `Merge branch 'main' into plateau2` (-)
 <!-- statusgen:end -->
