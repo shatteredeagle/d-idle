@@ -457,6 +457,10 @@ func main() {
 			e.state()
 		}
 		fmt.Println("closeall:", game.CloseAll())
+	case "cube": // cube CODE...: the bot's own Town.Transmute with those pack items (cube in the pack); prints the output codes
+		out, err := t.Transmute(ctx, os.Args[2:])
+		fmt.Println("transmute outputs:", out, "err:", err)
+		e.state()
 	case "equip": // equip CODE: equip a pack item by pick-up and slot click
 		fmt.Println("equip:", t.EquipForTest(ctx, os.Args[2]))
 		e.state()

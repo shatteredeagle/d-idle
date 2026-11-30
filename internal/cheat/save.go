@@ -255,6 +255,29 @@ func (e *Env) applySave(f *d2s.File, req Request) (string, error) {
 		}
 		did = append(did, "skills "+s)
 	}
+	if s := req.Str("items"); s != "" { // "box@0.0,r14@4.0,gcg@5.0:4": CODE@COL.ROW[:PANE] (pane 1 pack, 4 cube, 5 stash)
+		var add []d2s.SimpleItem
+		for _, kv := range strings.Split(s, ",") {
+			var code string
+			var col, row int
+			pane := 1
+			body, p, hasP := strings.Cut(kv, ":")
+			if hasP {
+				if _, err := fmt.Sscanf(p, "%d", &pane); err != nil {
+					return "", fmt.Errorf("cheat: items entry %q (want CODE@COL.ROW[:PANE])", kv)
+				}
+			}
+			code, pos, ok := strings.Cut(body, "@")
+			if _, err := fmt.Sscanf(pos, "%d.%d", &col, &row); !ok || err != nil {
+				return "", fmt.Errorf("cheat: items entry %q (want CODE@COL.ROW[:PANE])", kv)
+			}
+			add = append(add, d2s.SimpleItem{Code: code, Col: col, Row: row, Pane: pane})
+		}
+		if err := f.AddSimpleItems(add); err != nil {
+			return "", err
+		}
+		did = append(did, "items "+s)
+	}
 	pg, err := e.applyProgress(f, req)
 	if err != nil {
 		return "", err
