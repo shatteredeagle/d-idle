@@ -52,3 +52,7 @@ Tags: V = page fetched and read; S = read only partly or only as a list of title
 - No source gave a clvl 1-30 Normal leveling path that stays on an endgame skill for Bow or Spear builds; entries mark those `U`.
 - No 1.14d-specific Almar or d2runewizard pass, so ladder-only runeword flags in the JSON follow this repo's table (`docs/sme/builds-gear.md` section 0, REPO) and Fextralife/Icy names; check against the install's `runes.txt` before relying on them.
 - Mercenary Decrepify via The Reaper's Toll and Hustle/Mania/Eternity items are D2R-only (Maxroll S16); marked in entry notes.
+
+## Access rule
+
+User rule 2026-11-30: do not spoof User-Agents to bypass blocks; read pages with the Chrome extension or a normal fetch only. Any earlier fetch that used a browser User-Agent is disclosed above and stays as written.

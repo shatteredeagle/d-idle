@@ -13,7 +13,7 @@ priority: medium
 ordinal: 654000
 card: "catalog-assassin"
 no_milestone: "docs-only research card, no initiative"
-branch: agent/catalog-assassin
+branch: agent/catalog
 lane: next
 owns:
   - "docs/research/build-catalog/assassin.json"
@@ -39,10 +39,10 @@ Size: M. Consumer: the offline build catalog and plan tables. Docs-only offline 
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->

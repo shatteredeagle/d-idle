@@ -50,3 +50,7 @@ Method: pages read in the claude-in-chrome extension (own tab, read-only, no log
 - Icy Veins singer slug guesses (`war-cry-barbarian-build`, `singer-barbarian-build`): 404; the real slug is `war-cry-barbarian-singer-build`.
 - Diablo Wiki `Category:Barbarian_Builds`: empty category.
 - No page was bot-walled for this class; no CAPTCHA was met and no fake browser header was used.
+
+## Access rule
+
+User rule 2026-11-30: do not spoof User-Agents to bypass blocks; read pages with the Chrome extension or a normal fetch only. Any earlier fetch that used a browser User-Agent is disclosed above and stays as written.

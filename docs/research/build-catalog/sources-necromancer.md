@@ -52,3 +52,7 @@ Prior reuse: `docs/research/builds-druid-necromancer-2026-11-30.md` (clvl gates 
 - Whether 1.14d Poison Nova or Corpse Explosion re-hit under d2d (a nova-shape watch item) is not checked here.
 - The 1.14d Normal mercenary choice for any build, and Eruption-style cooldown questions, remain open; no source gives a Normal-only plan.
 - Guides assume three respecs (D2R Token of Absolution); 1.14d has one (Den of Evil reward). Entries with `respec` "one" spend that single respec, and several (Bone Spear, Poison Nova) also expect a clvl 28-30 respec, which fits one.
+
+## Access rule
+
+User rule 2026-11-30: do not spoof User-Agents to bypass blocks; read pages with the Chrome extension or a normal fetch only. Any earlier fetch that used a browser User-Agent is disclosed above and stays as written.

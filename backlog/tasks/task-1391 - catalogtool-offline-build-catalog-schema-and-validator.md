@@ -13,13 +13,14 @@ priority: medium
 ordinal: 654000
 card: "catalogtool"
 no_milestone: "tooling for research agents"
-branch: agent/catalogtool
+branch: agent/catalog
 lane: next
 owns:
   - "docs/research/build-catalog/SCHEMA.md"
   - "tools/buildcatalog/"
   - "tools/ci/check.sh"
   - "docs/research/build-catalog/INDEX.md"
+  - "docs/research/build-catalog/README.md"
 result: "SCHEMA.md, tools/buildcatalog/check.py (--index, --check-index) and unit tests added, wired into tools/ci/check.sh; python3 -I -m unittest discover -s tools/buildcatalog passes; offline, no live check needed"
 exclusive: []
 contracts: []

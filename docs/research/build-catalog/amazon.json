@@ -142,7 +142,7 @@
   "runewords": [
    {
     "name": "Infinity",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "merc polearm or own spear: -85% lightning resist aura is the standard answer to lightning immunes"
    },
    {
@@ -152,7 +152,7 @@
    },
    {
     "name": "Spirit",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "shield or Monarch"
    },
    {
@@ -336,7 +336,7 @@
   "runewords": [
    {
     "name": "Infinity",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Chains of Honor",
@@ -344,7 +344,7 @@
    },
    {
     "name": "Faith",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "merc"
    }
   ],
@@ -418,7 +418,10 @@
    "lightning",
    "shield",
    "mana-hungry",
-   "no-respec"
+   "no-respec",
+   "ammo-needed",
+   "late-online",
+   "teleport"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -534,7 +537,9 @@
    "cold",
    "mana-hungry",
    "ammo-needed",
-   "glass-cannon"
+   "glass-cannon",
+   "late-online",
+   "throwing"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -599,12 +604,12 @@
   "runewords": [
    {
     "name": "Insight",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "merc polearm mana aura"
    },
    {
     "name": "Infinity",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Rhyme",
@@ -678,7 +683,8 @@
    "physical",
    "mana-hungry",
    "ammo-needed",
-   "late-online"
+   "late-online",
+   "throwing"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -862,7 +868,7 @@
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Lore",
@@ -964,7 +970,9 @@
    "shield",
    "kiting",
    "ammo-needed",
-   "tanky"
+   "tanky",
+   "early-online",
+   "throwing"
   ],
   "leveling_viability": 4,
   "bot_suitability": {
@@ -1056,8 +1064,8 @@
    "physical",
    "glass-cannon",
    "ammo-needed",
-   "late-online",
-   "kiting"
+   "kiting",
+   "early-online"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -1129,11 +1137,11 @@
   "runewords": [
    {
     "name": "Faith",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Fortitude",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Treachery",
@@ -1141,12 +1149,12 @@
    },
    {
     "name": "Insight",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "merc polearm"
    },
    {
     "name": "Pride",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "merc"
    }
   ],
@@ -1227,7 +1235,8 @@
    "physical",
    "budget",
    "ammo-needed",
-   "glass-cannon"
+   "glass-cannon",
+   "early-online"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -1322,8 +1331,8 @@
    "ranged",
    "physical",
    "ammo-needed",
-   "late-online",
-   "kiting"
+   "kiting",
+   "early-online"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -1381,15 +1390,15 @@
   "runewords": [
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Pride",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Faith",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Treachery",
@@ -1565,16 +1574,16 @@
    },
    {
     "name": "Insight",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "merc"
    },
    {
     "name": "Faith",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Infinity",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "merc, fire immunes"
    }
   ],
@@ -1742,7 +1751,7 @@
   "runewords": [
    {
     "name": "Faith",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Harmony",
@@ -1751,12 +1760,12 @@
    },
    {
     "name": "Hustle",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "D2R"
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Chains of Honor",
@@ -1764,7 +1773,7 @@
    },
    {
     "name": "Infinity",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "merc, breaks cold immunes"
    }
   ],
@@ -1850,7 +1859,8 @@
    "cold",
    "mana-hungry",
    "ammo-needed",
-   "budget"
+   "budget",
+   "early-online"
   ],
   "leveling_viability": 4,
   "bot_suitability": {
@@ -1920,7 +1930,7 @@
   "runewords": [
    {
     "name": "Faith",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Chains of Honor",
@@ -1932,12 +1942,12 @@
    },
    {
     "name": "Infinity",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "merc"
    },
    {
     "name": "Fortitude",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "merc"
    }
   ],
@@ -2092,7 +2102,7 @@
    "physical",
    "ammo-needed",
    "glass-cannon",
-   "late-online"
+   "early-online"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -2190,7 +2200,8 @@
    "fire",
    "magic",
    "budget",
-   "ammo-needed"
+   "ammo-needed",
+   "early-online"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -2340,11 +2351,11 @@
    },
    {
     "name": "Breath of the Dying",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Fortitude",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Treachery",
@@ -2475,7 +2486,7 @@
   "runewords": [
    {
     "name": "Infinity",
-    "ladder_only": true,
+    "ladder_only": null,
     "note": "D2R patch 2.4 allows spear bases; classic 1.14d polearm/spear class rules differ (U)"
    },
    {
@@ -2616,7 +2627,7 @@
    "javelin",
    "physical",
    "glass-cannon",
-   "late-online"
+   "early-online"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -2816,7 +2827,8 @@
    "melee",
    "lightning",
    "tanky",
-   "no-respec"
+   "no-respec",
+   "late-online"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -3080,7 +3092,8 @@
    "mana-hungry",
    "ammo-needed",
    "early-online",
-   "budget"
+   "budget",
+   "teleport"
   ],
   "leveling_viability": 5,
   "bot_suitability": {
@@ -3172,7 +3185,7 @@
    },
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Hire an Act 2 merc after entering Act 4, wield a Pike from Halbu",

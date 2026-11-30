@@ -13,7 +13,7 @@ priority: medium
 ordinal: 654000
 card: "catalogpal"
 no_milestone: "tooling for research agents"
-branch: agent/catalog-paladin
+branch: agent/catalog
 lane: next
 owns:
   - "docs/research/build-catalog/paladin.json"

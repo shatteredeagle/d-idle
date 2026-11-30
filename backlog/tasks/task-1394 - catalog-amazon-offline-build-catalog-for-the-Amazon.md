@@ -13,7 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 654000
 card: "catalog-amazon"
-branch: agent/catalog-amazon
+branch: agent/catalog
 result: "24 Amazon builds in amazon.json from 22 pages (Arreat, Maxroll, Icy Veins, Fextralife, PureDiablo, GamePressure); docs only, not verified live; json validated by a local script (no catalogtool checker on main yet)"
 lane: next
 owns:

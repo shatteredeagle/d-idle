@@ -45,9 +45,16 @@ class T(unittest.TestCase):
                  mut(name=None), mut(extra=1), mut(sources=[]), mut(confidence="MAYBE"),
                  mut(runewords=[{"name": "A"}]),
                  mut(sources=[dict(GOOD["sources"][0], accessed="2026-13-01")]),
-                 mut(mercenary="http://box.lan.birbhub.com"), mut(bot_suitability={"score": 9, "notes": ""})]
+                 mut(mercenary="http://box.lan.example"), mut(bot_suitability={"score": 9, "notes": ""}),
+                 mut(blocked_skills_needed=["Charge (blocked in capabilities.json)"]),
+                 mut(leveling_path=[{"clvl_from": 12, "clvl_to": 20, "skills": ["A"], "note": ""},
+                                    {"clvl_from": 1, "clvl_to": 12, "skills": ["B"], "note": ""}])]
         for c in cases:
             self.assertTrue(check.validate_entry(c, "sorceress"), c)
+
+    def test_blocked_wording(self):
+        ok = mut(blocked_skills_needed=["Charge: blocked", "Whirlwind: no driver", "Holy Shield: prerequisite Charge"])
+        self.assertEqual(check.validate_entry(ok, "sorceress"), [])
 
     def test_class_mismatch(self):
         self.assertTrue(check.validate_entry(GOOD, "amazon"))

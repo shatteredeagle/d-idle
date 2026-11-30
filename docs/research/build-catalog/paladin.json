@@ -29,8 +29,9 @@
    "magic",
    "kiting",
    "tanky",
-   "late-online",
-   "mana-hungry"
+   "mana-hungry",
+   "early-online",
+   "teleport"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -97,7 +98,7 @@
    },
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Enigma",
@@ -109,7 +110,7 @@
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Act 2 Desert Guard with Holy Freeze (Nightmare defensive) wielding Insight for Meditation mana; Treachery or Fortitude body armor, Andariel's Visage helm (Maxroll, Icy Veins, D2Runewizard agree).",
@@ -125,7 +126,10 @@
    "mana hungry until Insight or Spirit",
    "unplayable as a hammer build before clvl 18"
   ],
-  "blocked_skills_needed": [],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
+  ],
   "sources": [
    {
     "name": "Maxroll, Blessed Hammer Paladin (Jymnasium, S16)",
@@ -233,7 +237,7 @@
   "runewords": [
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Stealth",
@@ -245,7 +249,7 @@
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Insight on the Act 2 Holy Freeze mercenary as early as possible (D2Runewizard).",
@@ -389,7 +393,10 @@
    "formulas come from the author's own approximation (1.09/1.10), not rechecked on 1.14d (U)",
    "assumes mule-supplied Khalim's Will"
   ],
-  "blocked_skills_needed": [],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
+  ],
   "sources": [
    {
     "name": "PureDiablo, Max Damage Hammerdin (Rush, 2005)",
@@ -492,7 +499,7 @@
   "runewords": [
    {
     "name": "Fortitude",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Call to Arms",
@@ -500,7 +507,7 @@
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Act 2 Might or Holy Freeze Desert Guard with Insight; Maxroll also names an Act 5 Frenzy or Bash mercenary with Lawbringer for Decrepify.",
@@ -515,7 +522,8 @@
    "weapon dependent"
   ],
   "blocked_skills_needed": [
-   "Charge"
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
   ],
   "sources": [
    {
@@ -562,7 +570,8 @@
    "shield",
    "physical",
    "budget",
-   "early-online"
+   "late-online",
+   "teleport"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -610,7 +619,7 @@
   "runewords": [
    {
     "name": "Oath",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Treachery",
@@ -627,7 +636,8 @@
    "mercenary must stay alive"
   ],
   "blocked_skills_needed": [
-   "Charge"
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
   ],
   "sources": [
    {
@@ -735,11 +745,11 @@
    },
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Budget: Insight plus Treachery with a life-leech helm; keep him close so Conviction applies on the standard version (Maxroll).",
@@ -754,7 +764,8 @@
    "weak on high player counts"
   ],
   "blocked_skills_needed": [
-   "Charge"
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
   ],
   "sources": [
    {
@@ -905,7 +916,7 @@
    "cold",
    "physical",
    "tanky",
-   "late-online"
+   "early-online"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -969,7 +980,7 @@
   "runewords": [
    {
     "name": "Fortitude",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Act 2 Might Desert Guard with Infinity, or an Act 1 Rogue with a Faith bow if you do not use Fanaticism yourself.",
@@ -983,7 +994,8 @@
    "damage lower than a pure Fanaticism Zealot"
   ],
   "blocked_skills_needed": [
-   "Charge"
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
   ],
   "sources": [
    {
@@ -1093,7 +1105,7 @@
    },
    {
     "name": "Fortitude",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Call to Arms",
@@ -1111,7 +1123,8 @@
    "dangerous playstyle"
   ],
   "blocked_skills_needed": [
-   "Charge"
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
   ],
   "sources": [
    {
@@ -1162,7 +1175,8 @@
    "melee",
    "aura",
    "shield",
-   "late-online"
+   "late-online",
+   "physical"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -1320,7 +1334,7 @@
    },
    {
     "name": "Last Wish",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Treachery",
@@ -1328,7 +1342,7 @@
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Dedicated Smiters often hire none; for general play an Act 2 Might or Holy Freeze Desert Guard with Pride, Breath of the Dying or Reaper's Toll (Icy Veins, Maxroll).",
@@ -1344,7 +1358,8 @@
    "clunky early game (Maxroll)"
   ],
   "blocked_skills_needed": [
-   "Charge"
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
   ],
   "sources": [
    {
@@ -1392,7 +1407,7 @@
    "physical",
    "budget",
    "tanky",
-   "early-online"
+   "late-online"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -1440,7 +1455,8 @@
    "single target only"
   ],
   "blocked_skills_needed": [
-   "Charge"
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
   ],
   "sources": [
    {
@@ -1538,7 +1554,7 @@
    },
    {
     "name": "Last Wish",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Not described on the page read; the standard Smiter Act 2 Desert Guard is the fit.",
@@ -1551,7 +1567,11 @@
    "skill split across five maxed skills"
   ],
   "blocked_skills_needed": [
-   "Charge"
+   "Charge: blocked",
+   "Conversion: no driver",
+   "Fist of the Heavens: no driver",
+   "Holy Shield: prerequisite Charge",
+   "Vengeance: no driver"
   ],
   "sources": [
    {
@@ -1672,7 +1692,7 @@
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Insight Giant Thresher for Meditation, Andariel's Visage, Fortitude armor (Maxroll); Icy Veins: Infinity, Fortitude, Ral-socketed Andariel's.",
@@ -1687,7 +1707,11 @@
    "outclassed before the D2R 2.4 changes"
   ],
   "blocked_skills_needed": [
-   "Charge"
+   "Charge: blocked",
+   "Conversion: no driver",
+   "Fist of the Heavens: no driver",
+   "Holy Shield: prerequisite Charge",
+   "Vengeance: no driver"
   ],
   "sources": [
    {
@@ -1733,7 +1757,8 @@
    "shield",
    "lightning",
    "magic",
-   "late-online"
+   "late-online",
+   "teleport"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -1779,7 +1804,7 @@
    "very complicated"
   ],
   "blocked_skills_needed": [
-   "Charge"
+   "Charge: blocked"
   ],
   "sources": [
    {
@@ -1966,7 +1991,7 @@
   "runewords": [
    {
     "name": "Breath of the Dying",
-    "ladder_only": false
+    "ladder_only": null
    },
    {
     "name": "Dream",
@@ -1978,7 +2003,7 @@
    },
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Call to Arms",
@@ -1999,7 +2024,11 @@
    "needs a strong high-damage weapon",
    "not good before clvl 30"
   ],
-  "blocked_skills_needed": [],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge",
+   "Vengeance: no driver"
+  ],
   "sources": [
    {
     "name": "Icy Veins, Avenger Paladin",
@@ -2050,7 +2079,8 @@
    "fire",
    "cold",
    "lightning",
-   "physical"
+   "physical",
+   "late-online"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -2131,7 +2161,8 @@
    "fire",
    "physical",
    "early-online",
-   "budget"
+   "budget",
+   "teleport"
   ],
   "leveling_viability": 5,
   "bot_suitability": {
@@ -2328,11 +2359,11 @@
    },
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "As the Holy Fire leveler; Insight for mana from Nightmare.",

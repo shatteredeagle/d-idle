@@ -26,7 +26,8 @@
    "melee",
    "dual-wield",
    "tanky",
-   "early-online"
+   "early-online",
+   "physical"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -115,11 +116,11 @@
   "runewords": [
    {
     "name": "Grief",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Fortitude",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Death",
@@ -127,7 +128,7 @@
    },
    {
     "name": "Oath",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Treachery",
@@ -145,7 +146,11 @@
    "Slow against physical immunes",
    "Two good weapons needed"
   ],
-  "blocked_skills_needed": [],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Double Throw: no driver",
+   "Frenzy: prerequisite Double Throw"
+  ],
   "sources": [
    {
     "name": "Icy Veins Frenzy Barbarian Build",
@@ -203,7 +208,9 @@
    "melee",
    "dual-wield",
    "tanky",
-   "late-online"
+   "late-online",
+   "physical",
+   "teleport"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -266,15 +273,15 @@
   "runewords": [
    {
     "name": "Grief",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Fortitude",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Oath",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Enigma",
@@ -297,9 +304,12 @@
    "Cannot drink potions while spinning"
   ],
   "blocked_skills_needed": [
-   "Whirlwind",
-   "Leap Attack",
-   "Leap"
+   "Battle Command: no driver",
+   "Double Throw: no driver",
+   "Frenzy: prerequisite Double Throw",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "Whirlwind: no driver"
   ],
   "sources": [
    {
@@ -360,7 +370,8 @@
    "javelin",
    "dual-wield",
    "ammo-needed",
-   "late-online"
+   "early-online",
+   "physical"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -439,15 +450,15 @@
   "runewords": [
    {
     "name": "Fortitude",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Faith",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Pride",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Act 1 Rogue with Faith (ladder-flagged) or an Act 2 Blessed Aim, Might or Holy Freeze hire (IV).",
@@ -461,8 +472,9 @@
    "Stationary throwing"
   ],
   "blocked_skills_needed": [
-   "Double Throw",
-   "Leap"
+   "Battle Command: no driver",
+   "Double Throw: no driver",
+   "Leap: no driver"
   ],
   "sources": [
    {
@@ -514,7 +526,9 @@
   "tags": [
    "melee",
    "mana-hungry",
-   "late-online"
+   "late-online",
+   "physical",
+   "teleport"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -597,11 +611,11 @@
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Fortitude",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Act 2 offensive Might with Insight, Ethereal Fortitude and Andariel's Visage socketed with a Ral (IV).",
@@ -616,10 +630,11 @@
    "Mana drain at high FCR"
   ],
   "blocked_skills_needed": [
-   "War Cry",
-   "Battle Cry",
-   "Battle Command",
-   "Leap"
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "War Cry: no driver"
   ],
   "sources": [
    {
@@ -669,7 +684,8 @@
   "tags": [
    "melee",
    "mana-hungry",
-   "early-online"
+   "early-online",
+   "physical"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -774,11 +790,11 @@
    "Slow Normal levels 1-18"
   ],
   "blocked_skills_needed": [
-   "War Cry",
-   "Leap Attack",
-   "Leap",
-   "Battle Cry",
-   "Battle Command"
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "War Cry: no driver"
   ],
   "sources": [
    {
@@ -894,7 +910,7 @@
   "runewords": [
    {
     "name": "Grief",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Enigma",
@@ -921,9 +937,11 @@
    "Needs endgame gear"
   ],
   "blocked_skills_needed": [
-   "Find Item",
-   "Find Potion",
-   "Battle Command"
+   "Battle Command: no driver",
+   "Double Throw: no driver",
+   "Find Item: no driver",
+   "Find Potion: no driver",
+   "Frenzy: prerequisite Double Throw"
   ],
   "sources": [
    {
@@ -1049,7 +1067,7 @@
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Act 2 Might with Insight in an Ethereal base; The Reaper's Toll or Lawbringer for Decrepify.",
@@ -1064,10 +1082,13 @@
    "Weak density"
   ],
   "blocked_skills_needed": [
-   "Leap Attack",
-   "Leap",
-   "Find Item",
-   "Battle Command"
+   "Battle Command: no driver",
+   "Double Throw: no driver",
+   "Find Item: no driver",
+   "Find Potion: no driver",
+   "Frenzy: prerequisite Double Throw",
+   "Leap Attack: no driver",
+   "Leap: no driver"
   ],
   "sources": [
    {
@@ -1101,7 +1122,8 @@
   "tags": [
    "melee",
    "budget",
-   "late-online"
+   "late-online",
+   "physical"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -1183,11 +1205,15 @@
    "Repetitive, Travincal only"
   ],
   "blocked_skills_needed": [
-   "War Cry",
-   "Leap",
-   "Leap Attack",
-   "Find Item",
-   "Battle Command"
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Double Throw: no driver",
+   "Find Item: no driver",
+   "Find Potion: no driver",
+   "Frenzy: prerequisite Double Throw",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "War Cry: no driver"
   ],
   "sources": [
    {
@@ -1231,7 +1257,8 @@
    "melee",
    "shapeshift",
    "tanky",
-   "late-online"
+   "late-online",
+   "physical"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -1274,15 +1301,15 @@
   "runewords": [
    {
     "name": "Grief",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Phoenix",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Lawbringer",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Bone Break",
@@ -1301,7 +1328,7 @@
    "Gear dependent"
   ],
   "blocked_skills_needed": [
-   "Battle Command"
+   "Battle Command: no driver"
   ],
   "sources": [
    {
@@ -1346,7 +1373,9 @@
   "tags": [
    "melee",
    "tanky",
-   "shield"
+   "shield",
+   "early-online",
+   "physical"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -1418,7 +1447,7 @@
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Obedience",
@@ -1445,8 +1474,9 @@
    "Heavy gear need for damage"
   ],
   "blocked_skills_needed": [
-   "War Cry",
-   "Battle Command"
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "War Cry: no driver"
   ],
   "sources": [
    {
@@ -1493,7 +1523,9 @@
    "melee",
    "two-hand",
    "budget",
-   "no-respec"
+   "no-respec",
+   "late-online",
+   "physical"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -1579,11 +1611,11 @@
   "runewords": [
    {
     "name": "Oath",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Insight",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Obedience",
@@ -1626,11 +1658,12 @@
    "War Cry fails on bosses"
   ],
   "blocked_skills_needed": [
-   "War Cry",
-   "Battle Cry",
-   "Battle Command",
-   "Leap Attack",
-   "Whirlwind"
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "War Cry: no driver",
+   "Whirlwind: no driver"
   ],
   "sources": [
    {
@@ -1670,7 +1703,8 @@
    "two-hand",
    "magic",
    "glass-cannon",
-   "no-respec"
+   "no-respec",
+   "late-online"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -1727,11 +1761,11 @@
    "Defense 0 during Berserk"
   ],
   "blocked_skills_needed": [
-   "War Cry",
-   "Battle Cry",
-   "Battle Command",
-   "Leap Attack",
-   "Leap"
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "War Cry: no driver"
   ],
   "sources": [
    {
@@ -1769,7 +1803,9 @@
    "dual-wield",
    "tanky",
    "budget",
-   "no-respec"
+   "no-respec",
+   "early-online",
+   "physical"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -1822,9 +1858,13 @@
    "No shield, so no block"
   ],
   "blocked_skills_needed": [
-   "Whirlwind",
-   "Battle Cry",
-   "Battle Command"
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Double Throw: no driver",
+   "Frenzy: prerequisite Double Throw",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "Whirlwind: no driver"
   ],
   "sources": [
    {
@@ -1860,7 +1900,8 @@
    "melee",
    "tanky",
    "shield",
-   "late-online"
+   "late-online",
+   "physical"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -1889,7 +1930,8 @@
    "Expensive"
   ],
   "blocked_skills_needed": [
-   "Leap Attack"
+   "Leap Attack: no driver",
+   "Leap: no driver"
   ],
   "sources": [
    {
@@ -1924,7 +1966,8 @@
   "tags": [
    "melee",
    "two-hand",
-   "late-online"
+   "late-online",
+   "physical"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -1954,7 +1997,9 @@
    "Expensive"
   ],
   "blocked_skills_needed": [
-   "Whirlwind"
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "Whirlwind: no driver"
   ],
   "sources": [
    {
@@ -1996,7 +2041,8 @@
    "caster",
    "fire",
    "poison",
-   "summoner"
+   "summoner",
+   "late-online"
   ],
   "leveling_viability": 1,
   "bot_suitability": {

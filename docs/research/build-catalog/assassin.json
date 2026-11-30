@@ -197,7 +197,8 @@
    "summoner",
    "tanky",
    "budget",
-   "no-respec"
+   "no-respec",
+   "early-online"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -327,7 +328,8 @@
    "physical",
    "summoner",
    "tanky",
-   "no-respec"
+   "no-respec",
+   "early-online"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -846,7 +848,6 @@
    "ranged",
    "fire",
    "lightning",
-   "teleport",
    "glass-cannon",
    "late-online"
   ],
@@ -967,7 +968,8 @@
    "ranged",
    "lightning",
    "caster",
-   "budget"
+   "budget",
+   "late-online"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -1058,7 +1060,8 @@
    "dual-wield",
    "tanky",
    "no-respec",
-   "summoner"
+   "summoner",
+   "late-online"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -1340,7 +1343,9 @@
    "poison",
    "tanky",
    "shield",
-   "dual-wield"
+   "dual-wield",
+   "early-online",
+   "teleport"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -1590,7 +1595,8 @@
    "fire",
    "dual-wield",
    "tanky",
-   "late-online"
+   "late-online",
+   "teleport"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -1728,7 +1734,8 @@
    "physical",
    "lightning",
    "two-hand",
-   "no-respec"
+   "no-respec",
+   "late-online"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -1947,7 +1954,8 @@
    "lightning",
    "cold",
    "dual-wield",
-   "tanky"
+   "tanky",
+   "late-online"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -2044,7 +2052,8 @@
    "physical",
    "poison",
    "trap",
-   "tanky"
+   "tanky",
+   "early-online"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -2143,7 +2152,8 @@
    "dual-wield",
    "physical",
    "poison",
-   "no-respec"
+   "no-respec",
+   "late-online"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -2222,7 +2232,8 @@
    "dual-wield",
    "physical",
    "poison",
-   "budget"
+   "budget",
+   "late-online"
   ],
   "leveling_viability": 2,
   "bot_suitability": {
@@ -2381,7 +2392,9 @@
    "poor against act bosses"
   ],
   "blocked_skills_needed": [
-   "Whirlwind"
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "Whirlwind: no driver"
   ],
   "sources": [
    {

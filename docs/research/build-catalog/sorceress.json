@@ -31,7 +31,7 @@
    "kiting",
    "glass-cannon",
    "budget",
-   "late-online"
+   "early-online"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -122,7 +122,7 @@
   "runewords": [
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Insight (merc)",
@@ -156,7 +156,10 @@
    "Cold immune monsters in Hell (skip or merc kills)",
    "Nothing before clvl 24; Cold Mastery only at 30"
   ],
-  "blocked_skills_needed": [],
+  "blocked_skills_needed": [
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
   "sources": [
    {
     "name": "Maxroll Blizzard Sorceress",
@@ -213,7 +216,8 @@
    "ranged",
    "cold",
    "glass-cannon",
-   "late-online"
+   "late-online",
+   "teleport"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -237,7 +241,7 @@
   "runewords": [
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Not relevant in duels.",
@@ -360,7 +364,7 @@
   "runewords": [
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Insight (merc)",
@@ -376,7 +380,9 @@
    "relies on a D2R-only rule change"
   ],
   "blocked_skills_needed": [
-   "Frozen Orb (no delivery driver in capabilities.json)"
+   "Frozen Orb: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -489,7 +495,7 @@
   "runewords": [
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Stealth",
@@ -515,8 +521,12 @@
    "one-second Orb cooldown"
   ],
   "blocked_skills_needed": [
-   "Frozen Orb (no delivery driver in capabilities.json)",
-   "Fire Wall (no delivery driver in capabilities.json)"
+   "Blaze: no driver",
+   "Fire Wall: no driver",
+   "Frozen Orb: no driver",
+   "Inferno: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -627,7 +637,7 @@
   "runewords": [
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Stealth",
@@ -653,7 +663,13 @@
    "needs FCR and FHR breakpoints"
   ],
   "blocked_skills_needed": [
-   "Frozen Orb (no delivery driver in capabilities.json)"
+   "Blaze: no driver",
+   "Fire Wall: no driver",
+   "Frozen Orb: no driver",
+   "Inferno: no driver",
+   "Meteor: prerequisite Fire Wall",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -788,7 +804,7 @@
    },
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Call to Arms (swap)",
@@ -806,7 +822,14 @@
    "mana hungry early",
    "squishy"
   ],
-  "blocked_skills_needed": [],
+  "blocked_skills_needed": [
+   "Blaze: no driver",
+   "Fire Wall: no driver",
+   "Inferno: no driver",
+   "Meteor: prerequisite Fire Wall",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
   "sources": [
    {
     "name": "Maxroll Fire Ball Meteor Sorceress",
@@ -925,9 +948,12 @@
    "needs +skills gear"
   ],
   "blocked_skills_needed": [
-   "Inferno (no delivery driver in capabilities.json)",
-   "Blaze (no delivery driver in capabilities.json)",
-   "Fire Wall (no delivery driver in capabilities.json)"
+   "Blaze: no driver",
+   "Fire Wall: no driver",
+   "Inferno: no driver",
+   "Meteor: prerequisite Fire Wall",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -975,7 +1001,8 @@
    "teleport",
    "glass-cannon",
    "budget",
-   "mana-hungry"
+   "mana-hungry",
+   "early-online"
   ],
   "leveling_viability": 1,
   "bot_suitability": {
@@ -1021,7 +1048,7 @@
   "runewords": [
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Stealth",
@@ -1043,9 +1070,15 @@
    "limited farm spots"
   ],
   "blocked_skills_needed": [
-   "Fire Wall (no delivery driver in capabilities.json)",
-   "Inferno (no delivery driver in capabilities.json)",
-   "Enchant (no delivery driver in capabilities.json)"
+   "Blaze: no driver",
+   "Chain Lightning: blocked",
+   "Enchant: no driver",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Fire Wall: no driver",
+   "Inferno: no driver",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -1133,7 +1166,7 @@
   "runewords": [
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Act 2 Might with Infinity or Insight.",
@@ -1146,7 +1179,10 @@
    "single damage type"
   ],
   "blocked_skills_needed": [
-   "Hydra (no delivery driver in capabilities.json)"
+   "Enchant: no driver",
+   "Hydra: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -1240,7 +1276,7 @@
    },
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Act 2 Might or Holy Freeze; Infinity or Insight weapon.",
@@ -1252,8 +1288,11 @@
    "needs patch 2.4 Hydra"
   ],
   "blocked_skills_needed": [
-   "Hydra (no delivery driver in capabilities.json)",
-   "Frozen Orb (no delivery driver in capabilities.json)"
+   "Enchant: no driver",
+   "Frozen Orb: no driver",
+   "Hydra: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -1375,7 +1414,7 @@
    },
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Act 2 Might or Holy Freeze; Infinity weapon breaks lightning immunes.",
@@ -1389,8 +1428,11 @@
    "no Static Field help vs immunes"
   ],
   "blocked_skills_needed": [
-   "Lightning (blocked in capabilities.json)",
-   "Chain Lightning (blocked in capabilities.json)"
+   "Chain Lightning: blocked",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis",
+   "Thunder Storm: prerequisite Chain Lightning"
   ],
   "sources": [
    {
@@ -1497,7 +1539,12 @@
    "Lightning immunes in Hell"
   ],
   "blocked_skills_needed": [
-   "Lightning (blocked in capabilities.json)"
+   "Chain Lightning: blocked",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis",
+   "Thunder Storm: prerequisite Chain Lightning"
   ],
   "sources": [
    {
@@ -1642,8 +1689,11 @@
    "not for new Sorceresses (author)"
   ],
   "blocked_skills_needed": [
-   "Chain Lightning (blocked in capabilities.json)",
-   "Frozen Orb (no delivery driver in capabilities.json)"
+   "Chain Lightning: blocked",
+   "Frozen Orb: no driver",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -1751,11 +1801,11 @@
   "runewords": [
    {
     "name": "Infinity",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Call to Arms",
@@ -1777,7 +1827,14 @@
    "heavy item dependency",
    "weak on act bosses unless hybrid"
   ],
-  "blocked_skills_needed": [],
+  "blocked_skills_needed": [
+   "Chain Lightning: blocked",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis",
+   "Thunder Storm: prerequisite Chain Lightning"
+  ],
   "sources": [
    {
     "name": "Maxroll Nova Sorceress",
@@ -1848,11 +1905,11 @@
   "runewords": [
    {
     "name": "Fortitude",
-    "ladder_only": true
+    "ladder_only": null
    },
    {
     "name": "Infinity",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Defiance merc; chilling-armor proc.",
@@ -1962,7 +2019,7 @@
   "runewords": [
    {
     "name": "Spirit",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Not specified in the part read.",
@@ -1973,7 +2030,10 @@
   "weaknesses": [
    "Needs high-end items for two trees"
   ],
-  "blocked_skills_needed": [],
+  "blocked_skills_needed": [
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
   "sources": [
    {
     "name": "PureDiablo Blova Sorceress",
@@ -2045,7 +2105,7 @@
   "runewords": [
    {
     "name": "Infinity",
-    "ladder_only": true
+    "ladder_only": null
    }
   ],
   "mercenary": "Act 2 Might with Insight, Fortitude and Andariel's Visage.",
@@ -2057,7 +2117,12 @@
    "cold immunes without Cold Rupture"
   ],
   "blocked_skills_needed": [
-   "Frozen Orb (no delivery driver in capabilities.json)"
+   "Chain Lightning: blocked",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Frozen Orb: no driver",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -2141,7 +2206,9 @@
    "Poor solo in Hell"
   ],
   "blocked_skills_needed": [
-   "Enchant (no delivery driver in capabilities.json)"
+   "Enchant: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -2225,7 +2292,9 @@
    "Meant for the 75+ endgame"
   ],
   "blocked_skills_needed": [
-   "Enchant (no delivery driver in capabilities.json)"
+   "Enchant: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -2305,7 +2374,12 @@
    "clunky"
   ],
   "blocked_skills_needed": [
-   "Enchant (no delivery driver in capabilities.json)"
+   "Chain Lightning: blocked",
+   "Enchant: no driver",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -2382,8 +2456,8 @@
    "Heavy investment"
   ],
   "blocked_skills_needed": [
-   "Enchant (no delivery driver in capabilities.json)",
-   "Telekinesis (no delivery driver in capabilities.json)"
+   "Enchant: no driver",
+   "Telekinesis: no driver"
   ],
   "sources": [
    {
@@ -2475,7 +2549,12 @@
    "dangerous"
   ],
   "blocked_skills_needed": [
-   "Enchant (no delivery driver in capabilities.json)"
+   "Chain Lightning: blocked",
+   "Enchant: no driver",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
   ],
   "sources": [
    {
@@ -2570,8 +2649,10 @@
    "squishy outside bear form"
   ],
   "blocked_skills_needed": [
-   "Enchant (no delivery driver in capabilities.json)",
-   "Werebear (shape shifting: no driver)"
+   "Enchant: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis",
+   "Wearbear: no driver"
   ],
   "sources": [
    {
@@ -2599,7 +2680,7 @@
   "aliases": [
    "HC Sorc"
   ],
-  "summary": "Hardcore guide: Static Field as main damage dealer with Meteor or Fire Wall, Energy Shield sized by EHP formula, 75 Strength for a 3D tower shield, no Dexterity; untwinked leveling starts in melee with a Fire Bolt staff.",
+  "summary": "Hardcore guide: Static Field as main damage dealer with Meteor or Fire Wall, Energy Shield sized by EHP formula, 75 Strength for a 3D large shield, no Dexterity; untwinked leveling starts in melee with a Fire Bolt staff.",
   "roles": [
    "hardcore",
    "farm",
@@ -2620,7 +2701,8 @@
    "fire",
    "teleport",
    "tanky",
-   "no-respec"
+   "no-respec",
+   "early-online"
   ],
   "leveling_viability": 3,
   "bot_suitability": {
@@ -2641,7 +2723,7 @@
    }
   ],
   "stats": {
-   "strength": "75 after items (3D tower shield)",
+   "strength": "75 after items (3D large shield)",
    "dexterity": "base 25",
    "vitality": "main",
    "energy": "by Energy Shield sizing formula"
@@ -2650,7 +2732,7 @@
    "Frostburn gloves",
    "Stone of Jordan",
    "Twitchthroe",
-   "Diamond tower shield",
+   "Diamond large shield",
    "Nightsmoke belt"
   ],
   "runewords": [],
@@ -2750,7 +2832,10 @@
   "weaknesses": [
    "Respec needed to finish as cold"
   ],
-  "blocked_skills_needed": [],
+  "blocked_skills_needed": [
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
   "sources": [
    {
     "name": "Maxroll Sorceress Leveling",

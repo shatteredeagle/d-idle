@@ -13,7 +13,7 @@ priority: medium
 ordinal: 654000
 card: "catalog-sorceress"
 no_milestone: "tooling for research agents"
-branch: agent/catalog-sorceress
+branch: agent/catalog
 lane: next
 result: "27 Sorceress build entries in sorceress.json validated with the catalogtool check.py (copied from agent/catalogtool); sources-sorceress.md lists pages read and not read; docs only, not verified live (no game)"
 owns:

@@ -26,13 +26,17 @@ Rules: sources are full written guides or official pages (no forum posts, no vid
 | `endgame_allocation` | optional, object skill -> integer points |
 | `stats` | object with `strength`, `dexterity`, `vitality`, `energy` guidance strings |
 | `key_gear` | list of strings |
-| `runewords` | list of `{name, ladder_only: bool|null}`; `ladder_only` null when unknown |
+| `runewords` | list of `{name, ladder_only: bool|null}`; `ladder_only` null when unchecked or when the sources disagree |
 | `mercenary` | string |
 | `strengths`, `weaknesses` | lists of strings |
-| `blocked_skills_needed` | list of skills our d2d marks blocked or unsupported (see docs/capabilities.md and the didle.cap/2 table) |
+| `blocked_skills_needed` | list of `'<Skill>: blocked'`, `'<Skill>: no driver'` or `'<Skill>: prerequisite <Skill>'`; skill names as in `data/capabilities/capabilities.json`; lists every skill the build needs that our d2d cannot run, INCLUDING prerequisite points (Holy Shield needs Charge); empty list when none |
 | `sources` | list (at least 1) of `{name, url, type: official|fullguide|wiki, accessed: 'YYYY-MM-DD', version: classic|d2r|both}` |
 | `confidence` | SRC, CONSENSUS, DISAGREE, UNVERIFIED |
 | `notes` | optional string |
+
+## Derived tags (kept consistent across classes)
+
+`early-online` when `online_clvl` is 24 or lower, else `late-online` (exactly one of the two); `teleport` for every Sorceress and for any build with Enigma in its runewords or key gear; `ammo-needed` when the tags have `bow` or `throwing`; `throwing` whenever `javelin` and `ranged` both appear; a melee, throwing, bow or martial-arts build has at least one damage tag (`physical`, `fire`, `cold`, `lightning`, `poison`, `magic`).
 
 ## Closed tag vocabulary
 

@@ -63,3 +63,7 @@ Tags: V = page fetched in a real browser and read; S = snippet or secondary (the
 ## Cleanup
 
 Own browser tab closed at the end of the run; no files downloaded; no processes started.
+
+## Access rule
+
+User rule 2026-11-30: do not spoof User-Agents to bypass blocks; read pages with the Chrome extension or a normal fetch only. Any earlier fetch that used a browser User-Agent is disclosed above and stays as written.

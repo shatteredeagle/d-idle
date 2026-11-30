@@ -52,3 +52,7 @@ The six Maxroll guides, the Maxroll and Icy Veins index pages and Icy Veins Clas
 - Skill-order tables for endgame builds come from D2R guides; point totals assume clvl 99 (110 skill points). A 1.14d Normal run reaches clvl 30 at best with about 29 level points plus 4 quest points, so only the leveling entries are directly usable there.
 - `ladder_only` is null for items the Almar's pages do not cover (Grief, Exile, Hand of Justice, Dragon, Doom, Pride, Lawbringer, Phoenix, Hexfire, Hearth, Unbending Will).
 - D2R-only: patch 2.4 FoH changes, Terror Zones, Sunder charms, Hellwarden's Will, Sling, Heaven's Light, Hearth, Veil of Steel, Bone Break, Flame Rift, Act 5 mercenary details.
+
+## Access rule
+
+User rule 2026-11-30: do not spoof User-Agents to bypass blocks; read pages with the Chrome extension or a normal fetch only. Any earlier fetch that used a browser User-Agent is disclosed above and stays as written.

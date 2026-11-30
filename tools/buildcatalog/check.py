@@ -29,7 +29,8 @@ KEYS = {"id", "class", "name", "aliases", "summary", "roles", "versions", "diffi
 OPTIONAL = {"endgame_allocation", "notes"}
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 URL = re.compile(r"^https?://[^\s/]+\S*$")
-PRIVATE = re.compile(r"\.lan\b|birbhub|/home/\w+", re.I)
+BLOCKED = re.compile(r"^[A-Za-z][A-Za-z' ]*: (blocked|no driver|prerequisite [A-Za-z][A-Za-z' ]*)$")
+PRIVATE = re.compile(r"\.lan\b|/home/\w+", re.I)
 
 
 def isint(v):
@@ -104,6 +105,9 @@ def validate_entry(e, cls=None):
                       and strlist(st["skills"]) and isinstance(st["note"], str))
                 if not ok:
                     errs.append(f"leveling_path[{n}]: {{clvl_from<=clvl_to ints, skills: [str], note: str}}")
+            starts = [st["clvl_from"] for st in lp if isinstance(st, dict) and isint(st.get("clvl_from"))]
+            if starts != sorted(starts):
+                errs.append("leveling_path: steps must be ordered by clvl_from")
     ea = e.get("endgame_allocation")
     if "endgame_allocation" in e and not (isinstance(ea, dict) and all(isint(v) and v >= 0 for v in ea.values())):
         errs.append("endgame_allocation: object skill -> non-negative integer")
@@ -114,6 +118,9 @@ def validate_entry(e, cls=None):
     for key in ("key_gear", "strengths", "weaknesses", "blocked_skills_needed"):
         if key in e and not strlist(e[key]):
             errs.append(f"{key}: must be a list of strings")
+    for n, b in enumerate(e.get("blocked_skills_needed") or []):
+        if isinstance(b, str) and not BLOCKED.match(b):
+            errs.append(f"blocked_skills_needed[{n}]: '<Skill>: blocked|no driver|prerequisite <Skill>'")
     if "mercenary" in e and not isinstance(e["mercenary"], str):
         errs.append("mercenary: must be a string")
     rw = e.get("runewords")

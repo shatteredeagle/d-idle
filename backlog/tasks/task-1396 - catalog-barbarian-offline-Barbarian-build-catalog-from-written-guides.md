@@ -13,7 +13,7 @@ priority: medium
 ordinal: 654000
 card: "catalog-barbarian"
 no_milestone: "docs-only research feeding the build catalog"
-branch: agent/catalog-barbarian
+branch: agent/catalog
 lane: next
 owns:
   - "docs/research/build-catalog/barbarian.json"

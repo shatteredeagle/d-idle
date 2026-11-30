@@ -56,3 +56,7 @@ Read through earlier research notes (not re-fetched here): `docs/research/builds
 - Which item makes the Melee Werebear Enchantress (1.10 guide) a Werebear: not stated in the part read (UNVERIFIED).
 - Ladder-only flags use the repo's `docs/sme/builds-gear.md` section 0 list (Spirit, Insight, Fortitude, Infinity, Dream and others flagged; Beast, Enigma, Heart of the Oak, Stealth, Lore, Ancients' Pledge not); Passion and Leaf were not in it, so they are `null`.
 - bot_suitability scores and leveling_viability are my judgement from capabilities.json drivers (Lightning and Chain Lightning blocked; Fire Wall, Hydra, Enchant, Frozen Orb, Telekinesis, Inferno, Blaze have no delivery driver) and the guides' level gates.
+
+## Access rule
+
+User rule 2026-11-30: do not spoof User-Agents to bypass blocks; read pages with the Chrome extension or a normal fetch only. Any earlier fetch that used a browser User-Agent is disclosed above and stays as written.
