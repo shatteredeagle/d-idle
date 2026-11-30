@@ -1,7 +1,7 @@
 ---
 id: TASK-1126
 title: 'durieltyrael: the Duriel chunk parks at Talk to Tyrael (npc not found) and the lab drill ends BLOCKED'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T06:59:00Z'
@@ -23,6 +23,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Root cause found offline (V: the fork's drlg-dump and Objects.txt on the game data, level 73; bot logs of 10 runs): Tyrael's preset is at subtile 78,88; the arena's only way to him is the 1x5 opening at 110,207 closed by object 153 (tyrael's door: collision in modes 0 and 1, not selectable, no operate function), which game.exe opens at Duriel's death and the d2d fork never does (its own note: Tyrael's prison is not opened), so the hero's walk ends in the arena (12 coverage points, x 136 to 150, y 189 to 216 in every run) and his room never comes up. The fix at the cause is in the fork (open object 153 at Duriel's death), outside this card's owns. Bot side, all builds alike (no build-specific data): the talk row's Approach now fails with npc_out_of_reach (not found) plus a diagnostic line instead of sending the town walker, and the board counts that text once per minute, so the park reason names the cause. Tests for Sorceress and Paladin, shown to fail without the change. Box 2 is a synthetic lair state, not a recorded one. Not verified live or on the lab; box 3 needs the fork fix."
+partial: true
+partial_reason: "merged on origin/main (9ebe774bf Merge agent/dur2: dur2: Tyrael door finding (fork)); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 Unit test for the step with a recorded Duriel's Lair state, two classe; #3 drill.act2.duriel.stepexec GREEN 2 of 3 on the lab (Paladin 11), then "
+merge_hash: "9ebe774bf"
 ---
 
 ## Description

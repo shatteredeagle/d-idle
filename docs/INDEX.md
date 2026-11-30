@@ -722,6 +722,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sorcnormal30.md](sorcnormal30.md): Sorceress normal30 table (TASK-144, card sorcnormal30) (status: since TASK-267 (sorcready2) the table is no longer v3-identical: Warmth at clvl 2, a cold line from clvl...)
 - [staletarget.md](staletarget.md): Stale target area, border-loop bans and blocked journey steps (TASK-398) (status: fix landed on branch agent/staletarget (not deployed; no live run). Tags: V verified (how is said), S...)
 - [stance.md](stance.md): Fight stance (cards stancefix, stancelever) (status: built and tested offline; NOT run in a live game. Tags: V = proven by a test in this tree or by a log...)
+- [standalone-bundle.md](standalone-bundle.md): Stand-alone portable folder, slice 1 (Linux launcher) (status: current (card bundle1, TASK-1407, 2026-11-30). Offline part of slice 1 of...)
 - [summon.md](summon.md): Necromancer upkeep (internal/combat/necro.go)
 - [support-bundle.md](support-bundle.md): Support bundle: the "Send support bundle" button (status: new (card `support`, task 542). Code: `internal/support` (build, redact, scan, send),...)
 

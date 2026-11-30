@@ -1,7 +1,7 @@
 ---
 id: TASK-472
 title: 'uib9: Mercenary item verbs, client and desk executor'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-15T04:59:00Z'
@@ -27,6 +27,9 @@ exclusive: []
 contracts: []
 result: "Go half done and tested offline for two hirelings and each refusal; fork half NOT done (no fork checkout here); not verified live. Remaining (fork): AC 1 fork tests and fork commit."
 lane: now
+partial: true
+partial_reason: "merged on origin/main (c895fcf74 Merge agent/uib9: Merge branch 'main' into TASK-47); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #1 Fork tests green on the worker host; the fork commit is on the private"
+merge_hash: "c895fcf74"
 ---
 
 ## Description

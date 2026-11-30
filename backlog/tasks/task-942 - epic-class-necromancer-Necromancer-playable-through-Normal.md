@@ -1,7 +1,7 @@
 ---
 id: TASK-942
 title: 'epic-class-necromancer: Necromancer playable through Normal'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-26T03:03:00Z'
@@ -45,6 +45,9 @@ exclusive: []
 contracts: []
 lane: later
 result: "2026-11-27 card necroepic, offline only (not verified live): AC 1 done (bonespear profile, endgame90 combat key, decide/levelplan/act2plan rows, tests on Necromancer plus Sorceress). AC 2 to 6 need the new Proving Ground rows (necro.level-1-30, necro.earned-act2, necro.drill.act2..5, necro.soak-3h-kit, points.necro-*), AC 7 needs the fork (Tools of the Trade word 0x204e). docs/classes/necromancer-gap-2026-11-27.md."
+partial: true
+partial_reason: "merged on origin/main (5ee52c7a2 Merge agent/necroepic: necroepic: Necromancer prof); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 Necromancer: leveling plan clvl 1 to 30+ per the XP table with surviva; #3 Necromancer: stat and skill allocation plan locked and tested (autoall; #4 Necromancer: kit and economy profile (belt, potions, merc) for the cla; #5 Necromancer: quest drills GREEN as Necromancer for every act (drill ma; #6 Necromancer: a fresh-hero live Normal run (no cheats, writes after sta; #7 Necromancer: known blockers listed and closed. Current: necro.act1-too"
+merge_hash: "5ee52c7a2"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-683
 title: 'decomp43: P07 monster block gate, crush follow-ups, next deviations scan'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-20T03:12:00Z'
@@ -29,6 +29,9 @@ exclusive:
 contracts: []
 result: "P07 monster block gate built as local private-fork branch fid/monster-block-r1 (oracle e5425263, claim e0236ed1, README row 91e3d4c5, on upstream 8ae5cfcb, pushed to the private remote only): a monster blocks only with MonStats NoShldBlock or a shield (item type shie) in its layer-7 look entry, ToBlock at most 75; the per-spawn shield is derivable (d2d already rolls the look into npc.comp[7]); parent 228 of 2,469 cases differ, claim 0; item-code rule 659 codes 0 differ; cap V run; 4 of 15 mutants run (all abort), the rest scripted but blocked by six stopped compiler processes of my cancelled job left on the builder. Crush follow-ups: missile already in r3 of #637, merc and pet not built (no early reach). Scan: three open items ranked, none provable yet. Offline, no live game; whole-tree ctest not run; verifier pending. Remaining: AC 3 mutants and pins of the claim."
 lane: next
+partial: true
+partial_reason: "merged on origin/main (de7e7997c Merge agent/decomp43: Merge branch 'main' into dec); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 mutants and pins of the claim"
+merge_hash: "de7e7997c"
 ---
 
 ## Description
