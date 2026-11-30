@@ -1,7 +1,7 @@
 ---
 id: TASK-48
 title: "onboardtour: first-30-minutes in-app tour, Help sheet and state banners (beta explain)"
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-06T16:20:00Z'
@@ -27,6 +27,9 @@ exclusive: []
 contracts: []
 result: "Built offline 2026-11-27 (no sample thought, no browser check, so #1 and #3 stay open): tour of five state-tied tips, Now line from explain, Help sheet, seen in localStorage; node stub-DOM tests green; not looked at in a browser (checklist in docs/onboarding-tour.md), not verified live."
 lane: next
+partial: true
+partial_reason: "merged on origin/main (719aeae00 Merge agent/onboardtour2: onboardtour2: tour tips,); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #1 Tour of five steps with a page-only sample thought, Back/Skip/resume, ; #3 Tests and a 390/1280 px check"
+merge_hash: "719aeae00"
 ---
 
 ## Description

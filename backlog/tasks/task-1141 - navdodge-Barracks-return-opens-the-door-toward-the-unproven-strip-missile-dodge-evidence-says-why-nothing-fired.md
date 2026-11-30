@@ -1,7 +1,7 @@
 ---
 id: TASK-1141
 title: 'navdodge: Barracks return opens the door toward the unproven strip; missile-dodge evidence says why nothing fired'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T11:58:00Z'
@@ -23,6 +23,9 @@ owns:
 exclusive: []
 contracts: []
 result: "NOT verified live. Barracks (TASK-1102): no door was ever looked for toward an UNPROVEN strip (openGateDoor needs a proven gate), so a hero shut in by a door had cands 0; ExitTo now opens it (TestExitToOpensTheDoorTowardAnUnprovenStrip, fails before); S that doors are the lab cause, the no-gate line now says pos, reach, closedDoors, scan. The warp 38 64 lay outside the lab grid (30 or 35 tiles wide, V) and is removed. Missile dodge (TASK-1136): Gloam rows are willowisplightningbolt and chainlightning (V tables), the kind match holds; U which gate drops them, new outcomes seen-far, seen-no-cast, seen-other-kind say it. Nothing build-specific; no new knob."
+partial: true
+partial_reason: "merged on origin/main (3b9260e75 Merge agent/navdodge: navdodge: ExitTo door toward); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #4 LIVE: nav.barracks-return and evid.missile-dodge GREEN on the lab (Pal"
+merge_hash: "3b9260e75"
 ---
 
 ## Description

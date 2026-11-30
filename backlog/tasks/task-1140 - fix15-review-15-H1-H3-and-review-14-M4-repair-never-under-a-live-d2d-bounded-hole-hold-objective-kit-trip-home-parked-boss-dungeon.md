@@ -1,7 +1,7 @@
 ---
 id: TASK-1140
 title: 'fix15: review 15 H1-H3 and review 14 M4 (repair never under a live d2d, bounded hole hold, objective kit trip home, parked boss dungeon)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T11:47:00Z'
@@ -20,6 +20,9 @@ owns:
 exclusive: []
 contracts: []
 result: "H1, H2, H3, M4 fixed with must-fail tests on fakes (two classes each), not verified live. M2 and M3 (vaultkeep) NOT done: both change when a held record is released or a copy is filed and need a dupe/loss analysis this card had no time for. H3 walk home from a deep dungeon level is U live. Nothing build-specific: no skill, class or level literal; holeHoldMax (10 min) is a constant, no new knob."
+partial: true
+partial_reason: "merged on origin/main (e38c47593 Merge agent/fix15: fix15: save repair not under a ); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #5 M2 and M3 (vaultkeep) fixed; #6 H3 shown live: hero walks out of a dungeon approach level without a po"
+merge_hash: "e38c47593"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1104
 title: 'summonerstall: drill.act2.summoner.stepexec ends in the runner watchdog after a nav stuck loop'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:19:00Z'
@@ -23,6 +23,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Cause found offline (not verified live): in the Arcane Sanctuary the Summoner at 26,450 is unreachable on the nav map; each fight approach re-ran the full 900x900 search plus 24 teleport pad searches (about 0.5 s wall, almost no game time), so the boss attack slice (wall clock, gclock) ran out first, cmd/d2bot mapKillErr read that as no error, the boss fail counter never grew and the runner watchdog fired at 614 s wall with 36 s of game time. Fix: internal/nav asks a failed plan once per field (nopath.go, test TestUnreachableGoalIsSearchedOnce), so the fight fails fast and the boss runner ends after 5 failed attacks. Proposed for cmd/d2bot (not owned): mapKillErr should return the fight error even when the slice also ended. The reachability of the Summoner itself (teleport pads none usable) stays open (class D). nf3b (not verified live): the Summoner was reachable; the hero walked onto his platform twice (48,455 and 33,472), the stalls of those walks hard-blocked cells on the way (102,503 / 83,462 / 48,455 / 50,458, game-time TTL 180 s, 36 s passed) and the plan retry without hard blocks never tried the seams the Arcane Sanctuary grid needs, so the third walk found no way (U that those cells lie on a seam route: the level grid was not kept). Fix: planSearch tries seams also without the hard blocks (internal/nav/nav.go, test TestPlanCrossesASeamBehindAHardBlock, class-independent, run as Paladin and Sorceress). Not the pads (the pad arm is another arm; the one pad tried was 368 subtiles away), not the goal cell. cmd/d2bot mapKillErr now returns a fight's own error when the slice also ended (boss.go, test TestMapKillErrAndBossErr). Nothing build-specific. Open: hopPad marks a pad used before the jump is seen."
+partial: true
+partial_reason: "merged on origin/main (f9b1c3551 Merge agent/nf3b: nf3b: nav seam, mapKillErr, Appr); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 drill.act2.summoner.stepexec Paladin 11 is judged (GREEN or RED), not "
+merge_hash: "f9b1c3551"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1084
 title: 'cellar3gate: Tower Cellar 3 cut-off gate, pocket walk and no_path park'
-status: To Do
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-28T00:25:00Z'
@@ -22,6 +22,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Synthetic Tower Cellar 3 fixture (two maps) reproduces the logged cut-off: the pocket click was refused by the mouth gate and dropped; pocketTarget now prefers a clickable cell, errors carry cause=cut_off|exit_trigger, the board parks no_path. Offline only; real grid capture is an open live checklist (U). Remaining (live): AC 3 capture the real Tower Cellar 3 grid (checklist in docs/probes/cellar3-gate-capture.md)."
+partial: true
+partial_reason: "merged on origin/main (1542a59b7 Merge agent/cellar3gate: cellar3gate: leave the po); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 Real Tower Cellar 3 grid captured live (checklist in docs/probes/cella"
+merge_hash: "1542a59b7"
 ---
 
 ## Description
