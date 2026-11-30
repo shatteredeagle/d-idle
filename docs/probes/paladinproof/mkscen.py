@@ -36,12 +36,12 @@ sc = {
     "trigger": {"goals": "reach:30", "knobs": {"quests.board": 1, "resource.pointsDecisions": 1}},
     "budget": {"virtual_min": 1200, "wall_min": 230},
     "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Paladin profile (the shipped example). Not CHEATED if no_writes holds.",
-    "notes": "Card demo-paladin-scen (TASK-1222), design docs/design/combat-loadout-2026-11-28.md amendment (demo build). One run per seed; each skill's assertion is its own verdict: a skill is proven when its assertion and no_writes pass in 2 of 3 seeds (docs/probes/paladin-proof-2026-11-29.md). Skills the default plan table (paladin_normal30_v2) never learns (Thorns, Holy Shield) or learns late (Holy Fire 16, Blessed Hammer 21, Concentration 23) and Charge (driver none, move lane behind combat.deliveryUpkeep) are expected RED; the row stays RED until a hero reaches them by play. Budget U.",
+    "notes": "Card demo-paladin-scen (TASK-1222), design docs/design/combat-loadout-2026-11-28.md amendment (demo build). One run per seed; each skill's assertion is its own verdict: a skill is proven when its assertion and no_writes pass in 2 of 3 seeds (docs/probes/paladin-proof-2026-11-29.md). Skills the default plan table (paladin_normal30_v2) never learns (Holy Shield; Thorns is no longer in the ladders, TASK-1293) or learns late (Holy Fire 16, Blessed Hammer 21, Concentration 23) and Charge (driver none, move lane behind combat.deliveryUpkeep) are expected RED; the row stays RED until a hero reaches them by play. Budget U.",
     "assert": [
         {"kind": "no_writes"},
         ll(r"class-aware start.*levelerBuild=paladin[-_]normal30", "the class default table was selected (the shipped example's plan)"),
         kill("Attack"), aura("Might"), aura("Prayer"), kill("Zeal"), aura("Holy Fire"),
-        kill("Blessed Hammer"), aura("Concentration"), aura("Thorns"),
+        kill("Blessed Hammer"), aura("Concentration"),
         ll(r"^combat buff .*\bskill=Holy Shield\b", "skill Holy Shield (upkeep, state): the buff cast line"),
         ll(r"^combat move .*\bskill=Charge\b", "skill Charge (move): the gap-closer line"),
         # no death ceiling: a log_line with min 0 and max N > 0 still wants one line (evalLogLine), so "0 to 6 deaths"
