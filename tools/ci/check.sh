@@ -79,6 +79,8 @@ tools/ci/gamecode_guard.sh || fail=1
 python3 -I tools/hero-kit/herokit.py validate >/dev/null || { python3 -I tools/hero-kit/herokit.py validate; bad "tools/hero-kit validate"; }
 python3 -I tools/hero-kit/herokit.py evidence-check >/dev/null || { python3 -I tools/hero-kit/herokit.py evidence-check; bad "tools/hero-kit evidence-check"; }
 python3 -I -m unittest discover -s tools/hero-kit >/dev/null 2>&1 || bad "tools/hero-kit unit tests"
+python3 -I tools/buildcatalog/check.py --check-index >/dev/null || { python3 -I tools/buildcatalog/check.py --check-index; bad "tools/buildcatalog check"; }
+python3 -I -m unittest discover -s tools/buildcatalog >/dev/null 2>&1 || bad "tools/buildcatalog unit tests"
 
 # --- watch UI panel contract: layered CSS, panel scope, no inline styles (tools/uilint, docs/ui-regression-plan.md) ---
 go run ./tools/uilint >/dev/null 2>&1 || { go run ./tools/uilint; bad "tools/uilint (watch UI panel contract)"; }
