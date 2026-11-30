@@ -27,6 +27,7 @@ Key = `file:identifier` as the checker sees it. "Last verified" = date the row w
 | R06 | waypoint coordinates, acts 3 to 5 towns | act-absolute positions | level-relative; the bot adds the level origin (V live DRILLS4 per act2hints.go comment) | `internal/nav/act2hints.go:knownWaypointRel` `internal/nav/waypoint.go:knownWaypointRel` | SHIM | none found (U) | d2dworld reports act-absolute positions: move the table into the adapter or delete it | 2026-11-04 |
 | R07 | backend selection (cmd wiring) | n/a | `--backend d2d` picks the d2d environment | `cmd/d2bot/main.go:d2d` `cmd/d2bot/behaviors.go:d2d` | MODEL | n/a | none (this is the seam) | 2026-11-04 |
 | R08 | right skill (aura) selection | the hotkey switches the aura in about 200 ms, no cast | `cmd skill` casts at a point and `cmd select` leaves rskill unchanged (V live palready, docs/palready.md), so the aura is picked through the right popup and read back | `internal/combat/aura.go:D2D` `internal/combat/bindleft.go:D2D` | SHIM | with R02 | delete when `cmd select` sets rskill on d2d | 2026-11-08 |
+| R09 | standalone bundle packer (cmd wiring) | n/a | `didlepack` takes the fork's d2d binary through the `--d2d` flag and writes it into the bundle | `cmd/didlepack/main.go:D2D` `cmd/didlepack/pack.go:D2D` `cmd/didlepack/pack.go:d2d` | MODEL | n/a | none (the bundle ships the d2d engine on purpose) | 2026-11-30 |
 
 ## Seen only in comments or data (not checked by the script)
 

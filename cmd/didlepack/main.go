@@ -1,0 +1,61 @@
+// Command didlepack assembles the portable d.idle folder (docs/standalone-bundle.md, docs/standalone-bundle2.md)
+// from binaries somebody already built, and optionally packs it into a deterministic .tar.gz. It copies files and
+// writes SOURCE.txt and VERSION; it builds nothing and contains no engine source or patch.
+//
+//	didlepack --out DIR --version V --didle F --d2bot F --d2dview F --d2d F [--lib F]... --licenses DIR \
+//	    --d2d-repo URL --d2d-commit HASH [--d2d-tag T] --bot-repo URL --bot-commit HASH [--bot-tag T] [--tar FILE.tar.gz]
+package main
+
+import (
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"strings"
+)
+
+type listFlag []string
+
+func (l *listFlag) String() string     { return strings.Join(*l, ",") }
+func (l *listFlag) Set(v string) error { *l = append(*l, v); return nil }
+
+func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
+
+func run(args []string, stdout, stderr io.Writer) int {
+	fl := flag.NewFlagSet("didlepack", flag.ContinueOnError)
+	fl.SetOutput(stderr)
+	var in Inputs
+	var libs listFlag
+	tar := fl.String("tar", "", "also write a deterministic .tar.gz of the folder here")
+	fl.StringVar(&in.Out, "out", "", "folder to create (must not exist)")
+	fl.StringVar(&in.Version, "version", "", "bundle version, e.g. 0.1.0")
+	fl.StringVar(&in.Didle, "didle", "", "the launcher binary")
+	fl.StringVar(&in.D2Bot, "d2bot", "", "the bot binary")
+	fl.StringVar(&in.D2DView, "d2dview", "", "the tap binary")
+	fl.StringVar(&in.D2D, "d2d", "", "the fork's d2d binary")
+	fl.Var(&libs, "lib", "a shared library d2d links (repeatable); goes to d2d/lib/")
+	fl.StringVar(&in.Licenses, "licenses", "", "folder with the licence texts (must hold GPL-3.0.txt)")
+	fl.StringVar(&in.D2DRepo, "d2d-repo", "", "public URL of the d2d source")
+	fl.StringVar(&in.D2DCommit, "d2d-commit", "", "full commit hash the d2d binary was built from")
+	fl.StringVar(&in.D2DTag, "d2d-tag", "", "tag of that commit (optional)")
+	fl.StringVar(&in.BotRepo, "bot-repo", "", "public URL of the bot source")
+	fl.StringVar(&in.BotCommit, "bot-commit", "", "full commit hash the Go binaries were built from")
+	fl.StringVar(&in.BotTag, "bot-tag", "", "tag of that commit (optional)")
+	if err := fl.Parse(args); err != nil {
+		return 64
+	}
+	in.Libs = libs
+	if err := Assemble(in); err != nil {
+		fmt.Fprintf(stderr, "didlepack: %v\n", err)
+		return 64
+	}
+	fmt.Fprintf(stdout, "assembled %s\n", in.Out)
+	if *tar != "" {
+		if err := WriteTarGz(in.Out, "didle-"+in.Version, *tar); err != nil {
+			fmt.Fprintf(stderr, "didlepack: %v\n", err)
+			return 1
+		}
+		fmt.Fprintf(stdout, "wrote %s\n", *tar)
+	}
+	return 0
+}

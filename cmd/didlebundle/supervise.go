@@ -29,6 +29,8 @@ type RunOpts struct {
 	// After is time.After in production; a fake clock in tests (no wall-clock ceilings in unit tests).
 	After func(time.Duration) <-chan time.Time
 	Logf  func(format string, a ...any)
+	// Watch, when set, runs beside the bot until Run returns (the d2d memory watchdog, ProcWatch).
+	Watch func(ctx context.Context, bot Proc)
 }
 
 type child struct {
@@ -69,6 +71,11 @@ func Run(ctx context.Context, r Runner, p Plan, o RunOpts) error {
 	if err != nil {
 		o.stop(tap)
 		return err
+	}
+	if o.Watch != nil {
+		wctx, cancel := context.WithCancel(ctx)
+		defer cancel()
+		go o.Watch(wctx, bot.p)
 	}
 	select {
 	case <-ctx.Done():
