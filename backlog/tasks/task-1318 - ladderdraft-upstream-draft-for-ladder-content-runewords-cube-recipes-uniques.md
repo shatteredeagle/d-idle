@@ -1,7 +1,7 @@
 ---
 id: TASK-1318
 title: 'ladderdraft: two upstream PRs L1 (fidelity: ladder cube recipes and uniques on by default) and L2 (feature: --ladder-runewords)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-11-29T19:29:00Z'
@@ -21,6 +21,7 @@ exclusive: []
 contracts: []
 result: "two PR texts: docs/upstream/prs/L1.md (fidelity: ladder cube recipes and uniques on by default, fork prep/L1 tip 733ac11f8) and L2.md (feature: --ladder-runewords, prep/L2 tip 658179da7), both on upstream 52b4e211d, pushed to the private remote only; oracle drops.py items at game type 3: 19,962 -> 19,988 of 19,990; found and fixed Cerebus skill-name case bug; single player game-type claim is from a disassembly read, NOT verified live (live check: pending); nothing posted"
 evidence: "fork branches prep/L1 and prep/L2 (private remote), test_ladder_content, test_runeword, drops.py items oracle 1-20000 at game type 3 and 0; live check pending"
+updated_date: '2026-11-30 00:22'
 ---
 
 ## Description
