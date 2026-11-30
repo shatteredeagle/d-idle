@@ -6,7 +6,7 @@
  "selector": "sorceress_normal30",
  "schema": "per-clvl allocation applied on level-up (clvl = new level). skills: skill points spent that level. Quest points (see quest_points) are spent immediately on top; unspent quest points follow 'quest_point_policy'.",
  "respec": null,
- "note": "Community-standard order (user decision 2026-11-30, Option A; sources Icy Veins and Maxroll, D2R tables, no classic-only table found so classic differences are U; docs/research/sorc-guides-2026-11-30.md): Charged Bolt clvl 2-4 plus the Den point, Frost Nova at 6, Static Field at 7, Telekinesis 11, Frozen Armor 12, Charged Bolt as the main attack to clvl 20, Teleport 18, Ice Bolt 21, Ice Blast 22, Glacial Spike 23, Blizzard from 24, no Warmth, no Energy Shield, Vitality-first stats as before. Nova is NOT bought: no combat profile names it, so combat.Playable is false (the points desk labels it unsupported) and the guides' Nova rows 12-20 are Charged Bolt instead (the doc's fallback); Nova is also unlock-gated until Andariel. Re-point those rows to Nova when a profile band and stance for it exist. Frost Nova is experimental on d2d (docs/capabilities.md); Lightning, Chain Lightning and charges are never bought. The planner cannot hold a point and the buildfile export has no quest-only row, so the clvl 5 point the guides save is spent on Charged Bolt (row 5 has two Charged Bolt points) and Static Field follows Frost Nova at 7; there is no respec (respec null), so Blizzard takes the points the guides spend on Nova before their respec. Rows are a priority list: the leveler spends a point on the next row it may legally take. Combat line: profile sorceress/cold. Selected by name (levelerBuild sorceress_normal30), the default of a fresh Sorceress (leveler.SelectBuild).",
+ "note": "Community-standard order (user decision 2026-11-30, Option A; sources Icy Veins and Maxroll, D2R tables, no classic-only table found so classic differences are U; docs/research/sorc-guides-2026-11-30.md): Charged Bolt clvl 2-4 plus the Den point, Frost Nova at 6, Static Field at 7, Telekinesis 11, Frozen Armor 12, Charged Bolt as the main attack to clvl 20, Teleport 18, Ice Bolt 21, Ice Blast 22, Glacial Spike 23, Blizzard from 24, the two Izual points on Glacial Spike (a Blizzard synergy; Blizzard itself is capped at clvl-23 points), no Warmth, no Energy Shield, Vitality-first stats as before. Nova is NOT bought: no combat profile names it, so combat.Playable is false (the points desk labels it unsupported) and the guides' Nova rows 12-20 are Charged Bolt instead (the doc's fallback); Nova is also unlock-gated until Andariel. Re-point those rows to Nova when a profile band and stance for it exist. Frost Nova is experimental on d2d (docs/capabilities.md); Lightning, Chain Lightning and charges are never bought. The planner cannot hold a point and the buildfile export has no quest-only row, so the clvl 5 point the guides save is spent on Charged Bolt (row 5 has two Charged Bolt points) and Static Field follows Frost Nova at 7; there is no respec (respec null), so Blizzard takes the points the guides spend on Nova before their respec. Rows are a priority list: the leveler spends a point on the next row it may legally take. Combat line: profile sorceress/cold. Selected by name (levelerBuild sorceress_normal30), the default of a fresh Sorceress (leveler.SelectBuild).",
  "rows": [
   {
    "clvl": 2,
@@ -392,6 +392,11 @@
     {
      "skill": "Blizzard",
      "points": 1
+    },
+    {
+     "skill": "Glacial Spike",
+     "points": 2,
+     "quest": "izual"
     }
    ]
   }

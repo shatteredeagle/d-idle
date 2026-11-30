@@ -89,8 +89,8 @@ func TestSorcNormal30CommunityOrder(t *testing.T) {
 			t.Errorf("clvl %d: %v, want %v", r.Clvl, have, w)
 		}
 	}
-	if have["Blizzard"] != 7 || have["Frost Nova"] != 1 {
-		t.Errorf("clvl 30: Blizzard %d (want 7), Frost Nova %d (want 1)", have["Blizzard"], have["Frost Nova"])
+	if have["Blizzard"] != 7 || have["Frost Nova"] != 1 || have["Glacial Spike"] != 3 {
+		t.Errorf("clvl 30: Blizzard %d (want 7), Frost Nova %d (want 1), Glacial Spike %d (want 3, two from Izual)", have["Blizzard"], have["Frost Nova"], have["Glacial Spike"])
 	}
 }
 

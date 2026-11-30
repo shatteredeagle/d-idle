@@ -27,6 +27,7 @@ owns:
   - "docs/skill-proof-matrix.md"
   - "docs/sorceress-early.md"
   - "cmd/d2bot/class_test.go"
+  - "internal/plandata/skillpoints_test.go"
   - "tools/provingground/golden/setup-played.tsv"
   - "internal/plandata/unlocks_class_test.go"
   - "tools/hero-kit/test_herokit.py"
