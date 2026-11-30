@@ -1,10 +1,11 @@
 ---
 id: TASK-1407
 title: 'bundle1: stand-alone app slice 1, portable folder launcher'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T21:59:00Z'
+updated_date: '2026-11-30T23:08:00Z'
 labels:
   - container
   - feature
