@@ -105,6 +105,10 @@
 | fam-town | proposed | - | `backlog/` | - |
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
+| loadoutpreview | proposed | - | `internal/loadout/preview.go`<br>`internal/loadout/preview_test.go`<br>`internal/loadout/caps.go`<br>`internal/loadout/exec.go`<br>`data/loadout/preview.json`<br>`data/loadout/loadout.go`<br>`internal/watch/loadoutpanels.go`<br>`internal/watch/loadoutpanels_test.go`<br>`internal/watch/loadoutpanelsjs_test.go`<br>`internal/watch/loadoutui.go`<br>`internal/watch/loadoutapi.go`<br>`internal/watch/web/loadout.js`<br>`internal/watch/web/loadout.css`<br>`internal/watch/web/loadoutpanels.js`<br>`cmd/d2bot/loadoutpanelswire.go`<br>`cmd/d2bot/loadoutpanelswire_test.go`<br>`cmd/d2bot/ladder.go`<br>`tools/uishots/fixtures_loadout.go`<br>`tools/uishots/fixtures_loadoutpanels.go`<br>`docs/loadout.md` | - |
+| loadoutadvisor | proposed | - | `internal/watch/loadoutwordsapi_test.go`<br>`internal/loadout/advisor.go`<br>`internal/loadout/advisor_test.go`<br>`data/loadout/advisor.json`<br>`data/unlocks/ladder.json`<br>`internal/loadoutwords/buy.go`<br>`internal/loadoutwords/words_test.go` | - |
+| loadoutsurvival | proposed | - | `internal/watch/mapview.go`<br>`internal/loadout/survival.go`<br>`internal/loadout/survival_test.go`<br>`data/loadout/survival.json` | - |
+| prfinal2 | proposed | - | `docs/upstream/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -223,14 +227,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 893d92d2b 11-29 23:09 `Merge agent/prfinal2: Merge branch 'main' into prfinal2` (prfinal2)
+- dec8a37fd 11-29 23:07 `Merge branch 'main' into prfinal2` (-)
+- ce00138e6 11-29 23:01 `Merge agent/loadoutui: Merge branch 'main' into loadoutui` (loadoutui)
+- eb24fb187 11-29 23:00 `Merge branch 'main' into loadoutui` (-)
 - 8bb4cb703 11-29 22:37 `Merge agent/revealanim: revealanim: reduced-motion rule in the layer stylesheet` (revealanim)
 - 271a8e2c8 11-29 22:08 `Merge agent/vaultflip3: vaultflip: Questy window closed clean` (vaultflip3)
 - ddc189121 11-29 21:57 `Merge agent/prfinal: prfinal: PR texts match the final tips, WARN answers, presubmit method` (prfinal)
 - 15ed8aa73 11-29 20:13 `Merge agent/flipprobe: flip: _x error keeps stderr tail plus stdout (the refusal text is on stdout)` (flipprobe)
 - 7de92b8b0 11-29 19:41 `Merge agent/backlogutil: backlogutil: prio_sync after rebase` (backlogutil)
 - a724c3bea 11-29 19:18 `Merge agent/ladderdraft: Merge branch 'main' into ladderdraft` (ladderdraft)
-- a4338f1e5 11-29 19:16 `Merge branch 'main' into ladderdraft` (-)
-- c036fd40d 11-29 19:10 `Merge agent/imgroll4d: Merge branch 'main' into imgroll4d` (imgroll4d)
-- 8091adb3d 11-29 19:10 `Merge agent/modapiissue: Merge branch 'main' into modapiissue` (modapiissue)
-- 095b3716e 11-29 19:08 `Merge branch 'main' into imgroll4d` (-)
 <!-- statusgen:end -->

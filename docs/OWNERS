@@ -142,7 +142,10 @@ cmd/d2bot/hotkeydrift_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/invverbs.go  credit-runner  uib9
 cmd/d2bot/invverbs_test.go  credit-runner  uib9
 cmd/d2bot/journeywire.go  credit-runner  campaign1
+cmd/d2bot/ladder.go  credit-runner  loadoutpreview
 cmd/d2bot/live.go  credit-runner  campaign1
+cmd/d2bot/loadoutpanelswire.go  credit-runner  loadoutpreview
+cmd/d2bot/loadoutpanelswire_test.go  credit-runner  loadoutpreview
 cmd/d2bot/necroplay_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/survivalwire.go  live-agent  live1
 cmd/d2scenario/  credit-runner  drillskills
@@ -176,8 +179,13 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
+data/loadout/advisor.json  credit-runner  loadoutadvisor
+data/loadout/loadout.go  credit-runner  loadoutpreview
+data/loadout/preview.json  credit-runner  loadoutpreview
+data/loadout/survival.json  credit-runner  loadoutsurvival
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
+data/unlocks/ladder.json  credit-runner  loadoutadvisor
 docs/away-drill.md  live-agent  awaydrill
 docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
@@ -207,6 +215,7 @@ docs/gear-policy.md  credit-runner  ownerdec
 docs/inventory-actions.md  credit-runner  campaign1
 docs/knobs.md  credit-runner  cainfix3
 docs/live1.md  live-agent  live1
+docs/loadout.md  credit-runner  loadoutpreview
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/probes/  credit-runner  skb-paladin-dead
 docs/probes/  credit-runner  skb-sorc-lightning
@@ -269,6 +278,7 @@ docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/upstream/  credit-runner  prfinal2
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
 internal/admit/  credit-runner  fix14
 internal/arbiter/  credit-runner  fix14
@@ -334,6 +344,16 @@ internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
 internal/leveler/  credit-runner  skb-sorc-lightning
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
+internal/loadout/advisor.go  credit-runner  loadoutadvisor
+internal/loadout/advisor_test.go  credit-runner  loadoutadvisor
+internal/loadout/caps.go  credit-runner  loadoutpreview
+internal/loadout/exec.go  credit-runner  loadoutpreview
+internal/loadout/preview.go  credit-runner  loadoutpreview
+internal/loadout/preview_test.go  credit-runner  loadoutpreview
+internal/loadout/survival.go  credit-runner  loadoutsurvival
+internal/loadout/survival_test.go  credit-runner  loadoutsurvival
+internal/loadoutwords/buy.go  credit-runner  loadoutadvisor
+internal/loadoutwords/words_test.go  credit-runner  loadoutadvisor
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
 internal/nav/  credit-runner  summonerstall
@@ -393,8 +413,15 @@ internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
 internal/watch/layout_test.go  credit-runner  uis1
+internal/watch/loadoutapi.go  credit-runner  loadoutpreview
+internal/watch/loadoutpanels.go  credit-runner  loadoutpreview
+internal/watch/loadoutpanels_test.go  credit-runner  loadoutpreview
+internal/watch/loadoutpanelsjs_test.go  credit-runner  loadoutpreview
+internal/watch/loadoutui.go  credit-runner  loadoutpreview
+internal/watch/loadoutwordsapi_test.go  credit-runner  loadoutadvisor
 internal/watch/logtab.go  credit-runner  uis6
 internal/watch/logtab_test.go  credit-runner  uis6
+internal/watch/mapview.go  credit-runner  loadoutsurvival
 internal/watch/onboardingtour_test.go  credit-runner  onboardtour
 internal/watch/panels.go  credit-runner  uis6
 internal/watch/policypreview_test.go  live-agent  epic-class-necromancer
@@ -411,6 +438,9 @@ internal/watch/web/layout.js  credit-runner  uis6
 internal/watch/web/layout.json  credit-runner  uis1
 internal/watch/web/layouts/  credit-runner  uis1
 internal/watch/web/layouts/cockpit.json  credit-runner  uis6
+internal/watch/web/loadout.css  credit-runner  loadoutpreview
+internal/watch/web/loadout.js  credit-runner  loadoutpreview
+internal/watch/web/loadoutpanels.js  credit-runner  loadoutpreview
 internal/watch/web/onboarding.css  credit-runner  onboardtour
 internal/watch/web/onboarding.js  credit-runner  onboardtour
 internal/watch/web/onboarding.json  credit-runner  onboardtour
@@ -497,6 +527,8 @@ tools/uilint/  credit-runner  uis1
 tools/uilint/lint.go  credit-runner  uis6
 tools/uishots.sh  credit-runner  uis6
 tools/uishots/  credit-runner  uis6
+tools/uishots/fixtures_loadout.go  credit-runner  loadoutpreview
+tools/uishots/fixtures_loadoutpanels.go  credit-runner  loadoutpreview
 tools/uishots/genlayouts.js  credit-runner  uis1
 tools/uishots/layout-rows.json  credit-runner  uis1
 # END GENERATED OWNERS

@@ -22,7 +22,8 @@
     inactive: 'Not active yet: your hero leaves this slot out until the word is.',
     yours: 'yours',
     free: 'yours: your first word was free',
-    bought: 'Learned: '
+    bought: 'Learned: ',
+    notEarned: 'Not yet earned'
   };
 
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
@@ -104,7 +105,37 @@
     $('loproblem').hidden = !v.problem; $('loproblem').textContent = v.problem || '';
     tools(); bar(); notes(); tray(); saveLine(); wordsCard();
     $('losurv').textContent = v.survival || '';
+    listeners.forEach(function (f) { try { f(); } catch (e) {} });
   }
+
+  // ---- the panels' view of the list (loadoutpanels.js): the list as edited, the saved one, and Apply on the draft ----
+  var listeners = [];
+  function fileOf(rows) {
+    return { schema: 'didle.loadout/1', class: view.class, follow: '', slots: rows.map(function (r) {
+      var s = { skill: r.skill }; if (r.words && r.words.length) s.when = r.words.map(function (w) { return { word: w }; }); return s;
+    }) };
+  }
+  function currentFile() {
+    if (!view) return null;
+    if (dirty() || view.follow === '') return fileOf(slots());
+    return { schema: 'didle.loadout/1', class: view.class, follow: view.follow };
+  }
+  // applyEdit makes an advisor note's edit on the draft (never a save): move a row up to a slot, or remove one
+  function applyEdit(op) {
+    if (!view || !editing() || !op) return false;
+    var n = slots().length;
+    if (op.slot < 0 || op.slot >= n || (op.op === 'move' && (op.to < 0 || op.to >= n))) return false;
+    if (op.op !== 'move' && op.op !== 'remove') return false;
+    edit(function () {
+      var x = draft.splice(op.slot, 1)[0];
+      if (op.op === 'move') draft.splice(op.to, 0, x);
+    });
+    return true;
+  }
+  window.dLoadout = {
+    view: function () { return view; }, file: currentFile, editable: function () { return !!view && editing(); },
+    apply: applyEdit, on: function (f) { listeners.push(f); }
+  };
 
   function tools() {
     var t = $('lotools'); clear(t);
@@ -138,6 +169,9 @@
       var add = el('li', 'lo-slot lo-add'), pick = el('select', 'lo-pick'); pick.id = 'loadd'; pick.setAttribute('aria-label', 'Add a slot');
       pick.appendChild(el('option', '', '+ Add a skill')).value = '';
       slottable().forEach(function (k) { pick.appendChild(el('option', '', k.skill)).value = k.skill; });
+      (view.tray || []).filter(function (k) { return k.state === 'unsupported'; }).forEach(function (k) {
+        var o = pick.appendChild(el('option', '', k.skill + ' - not supported yet')); o.value = k.skill; o.disabled = true;
+      });
       pick.addEventListener('change', function () { if (pick.value) { var n = pick.value; edit(function () { draft.push(rowFor(n)); }); } });
       add.appendChild(pick); b.appendChild(add);
     }
@@ -210,12 +244,12 @@
       if (editing) { var x = btn('✕', function () { edit(function () { draft[i].words.splice(k, 1); }); }, 'ghost'); x.setAttribute('aria-label', 'Remove the word ' + id + ' from slot ' + (i + 1)); c.appendChild(x); }
       when.appendChild(c);
     });
-    var fit = ((words && words.words) || []).filter(function (w) { return (w.fits || []).indexOf(r.label) >= 0 && (r.words || []).indexOf(w.id) < 0; });
+    var fit = ((words && words.words) || []).filter(function (w) { return (w.state === 'hidden' || (w.fits || []).indexOf(r.label) >= 0) && (r.words || []).indexOf(w.id) < 0; });
     if (!editing || !fit.length) return;
     var p = el('select', 'lo-pick lo-wordpick'); p.setAttribute('aria-label', 'Add a word to slot ' + (i + 1));
     p.appendChild(el('option', '', '+ word')).value = '';
     fit.forEach(function (w) {
-      var o = p.appendChild(el('option', '', w.state === 'owned' ? w.label + (w.active ? '' : ' (' + T.notActive + ')') : w.label + ': ' + w.meaning + ' ' + gold(w.price)));
+      var o = p.appendChild(el('option', '', w.state === 'owned' ? w.label + (w.active ? '' : ' (' + T.notActive + ')') : w.state === 'hidden' ? w.label + ': ' + T.notEarned : w.label + ': ' + w.meaning + ' ' + gold(w.price)));
       o.value = w.id; o.disabled = w.state !== 'owned'; o.title = w.meaning;
     });
     p.addEventListener('change', function () { var id = p.value; if (id) edit(function () { draft[i].words.push(id); }); });
@@ -224,19 +258,22 @@
 
   function wordsCard() {
     var list = (words && words.words) || [], u = $('lowords'); clear(u);
-    $('lowordsc').hidden = !list.length;
+    $('lowordsc').hidden = !list.some(function (w) { return w.state !== 'hidden'; });
     $('lowordsmeta').textContent = words && words.stash ? 'stash ' + gold(words.stash) : '';
     list.forEach(function (w) {
       var li = el('li', 'lo-wordrow'); li.setAttribute('data-word', w.id); li.setAttribute('data-state', w.state);
       li.appendChild(el('span', 'lo-word-name', w.label));
       li.appendChild(el('span', 'lo-word-mean', w.meaning));
-      var how = tipped(el('span', 'lo-how', '[?]'), w.how); how.setAttribute('role', 'button'); how.setAttribute('aria-label', 'Why ' + w.label + ' showed up'); li.appendChild(how);
+      if (w.state !== 'hidden') { var how = tipped(el('span', 'lo-how', '[?]'), w.how); how.setAttribute('role', 'button'); how.setAttribute('aria-label', 'Why ' + w.label + ' showed up'); li.appendChild(how); }
       if (w.state === 'owned') {
         li.appendChild(el('span', 'lo-tag', w.free ? T.free : T.yours));
         if (!w.active) li.appendChild(el('span', 'lo-tag', T.notActive)).setAttribute('data-sev', 'info');
+      } else if (w.state === 'hidden') {
+        li.appendChild(el('span', 'lo-tag', T.notEarned));
+        if (w.how) li.appendChild(el('span', 'lo-cap', w.how));
       } else {
         li.appendChild(el('span', 'lo-price', gold(w.price)));
-        var b = btn('Buy', function () { buy(w); }, 'primary'); b.setAttribute('aria-label', 'Buy ' + w.label + ' for ' + gold(w.price)); b.disabled = busy || !w.ok;
+        var b = btn('Learn', function () { buy(w); }, 'primary'); b.setAttribute('aria-label', 'Learn ' + w.label + ' for ' + gold(w.price)); b.disabled = busy || !w.ok;
         li.appendChild(b);
         if (!w.ok && w.why) li.appendChild(el('span', 'lo-tag', w.why)).setAttribute('data-sev', 'warn');
       }
@@ -287,10 +324,7 @@
   }
 
   function save() {
-    var f = { schema: 'didle.loadout/1', class: view.class, follow: '', slots: draft.map(function (r) {
-      var s = { skill: r.skill }; if (r.words && r.words.length) s.when = r.words.map(function (w) { return { word: w }; }); return s;
-    }) };
-    write('PUT', '/api/loadout', { rev: view.rev, loadout: f });
+    write('PUT', '/api/loadout', { rev: view.rev, loadout: fileOf(draft) });
   }
 
   function follow(to) {

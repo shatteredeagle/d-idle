@@ -54,10 +54,15 @@ func (h *Hub) SetHero(in HeroInfo) {
 }
 
 // OnClass registers a function run when the hero's class becomes known or changes (the policy sheet settles the
-// class's starting options there).
+// class's starting options there). Functions run in the order registered (the loadout's survival choice goes on top of
+// the stance the policy sheet set).
 func (h *Hub) OnClass(f func()) {
 	h.mu.Lock()
-	h.onClass = f
+	if prev := h.onClass; prev != nil {
+		h.onClass = func() { prev(); f() }
+	} else {
+		h.onClass = f
+	}
 	h.mu.Unlock()
 }
 
