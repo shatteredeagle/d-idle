@@ -75,7 +75,6 @@
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
 | skp-paladin-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-cold | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
-| skb-sorc-lightning | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/leveler/`<br>`internal/combat/castgap_test.go`<br>`internal/combat/sorcready_test.go`<br>`docs/probes/`<br>`docs/skill-proof-matrix.md`<br>`backlog/tasks/task-1348 - skb-sorc-lightning-plans-rework-or-retire-the-Lightning-plan-tables-Lightning-and-Chain-Lightning-are-broken-on-the-lab-d2d.md` | - |
 | skp-amazon-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-amazon-javelin | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-amazon-multishot | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
