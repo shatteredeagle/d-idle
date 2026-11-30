@@ -1,10 +1,11 @@
 ---
 id: TASK-1385
 title: 'guidefix-ama-ass: apply consensus Amazon and Assassin guide changes'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:55:00Z'
+updated_date: '2026-11-30T18:34:00Z'
 labels:
   - bot
   - bot-fix
