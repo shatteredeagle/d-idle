@@ -1,10 +1,11 @@
 ---
 id: TASK-1396
 title: 'catalog-barbarian: offline Barbarian build catalog from written guides'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:22:00Z'
+updated_date: '2026-11-30T19:04:00Z'
 labels:
   - docs
   - research

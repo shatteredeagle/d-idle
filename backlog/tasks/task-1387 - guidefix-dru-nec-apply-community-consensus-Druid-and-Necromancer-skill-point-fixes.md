@@ -1,10 +1,13 @@
 ---
 id: TASK-1387
-title: 'guidefix-dru-nec: apply community-consensus Druid and Necromancer skill-point fixes'
-status: Proposed
+title: >-
+  guidefix-dru-nec: apply community-consensus Druid and Necromancer skill-point
+  fixes
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:58:00Z'
+updated_date: '2026-11-30T19:04:00Z'
 labels:
   - bot
   - bot-fix
