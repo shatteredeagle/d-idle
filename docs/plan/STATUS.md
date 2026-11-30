@@ -65,7 +65,6 @@
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | d2tools | proposed | - | `docs/research/d2-tooling-landscape-2026-11-28.md` | - |
 | decisions | proposed | - | `docs/decisions.md`<br>`docs/process/test-heroes.md`<br>`docs/probes/test-characters.md` | - |
-| twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | paladinlate | in-progress | - | `cmd/d2scenario/run.go`<br>`cmd/d2scenario/herostage_test.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/fromsavefile_test.go`<br>`tools/provingground/scenarios/loadout.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`docs/probes/paladin-late-proof-2026-11-29.md`<br>`docs/probes/paladinlate/`<br>`docs/probes/paladinproof/attrib.py`<br>`docs/probes/test-characters.md`<br>`docs/process/test-heroes.md` | `instance:pg-slots` |
 | imgroll4 | queued | - | `docs/probes/image-rollout4-2026-11-29.md` | - |
 | fightrowdiag | in-progress | - | `docs/probes/fight-row-rebase-2026-11-29.md` | - |
@@ -76,8 +75,6 @@
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
 | skp-paladin-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-cold | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
-| skb-paladin-dead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/`<br>`docs/probes/`<br>`tools/skillmatrix/evidence.json`<br>`docs/skill-proof-matrix.md` | - |
-| skb-sorc-lightning | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/leveler/`<br>`internal/combat/castgap_test.go`<br>`internal/combat/sorcready_test.go`<br>`docs/probes/`<br>`docs/skill-proof-matrix.md`<br>`backlog/tasks/task-1348 - skb-sorc-lightning-plans-rework-or-retire-the-Lightning-plan-tables-Lightning-and-Chain-Lightning-are-broken-on-the-lab-d2d.md` | - |
 | skp-amazon-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-amazon-javelin | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-amazon-multishot | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
@@ -107,9 +104,6 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | skb-sorc-lightning-plans | proposed | - | `internal/plandata/`<br>`internal/leveler/sorclightning_test.go` | - |
-| thornsrow | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`docs/probes/paladin-proof-2026-11-29.md`<br>`docs/probes/paladinproof/mkscen.py`<br>`docs/probes/paladinlate/mkscen.py` | - |
-| vaultdim | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_tabs.mjs` | - |
-| cardsweep | proposed | - | `backlog/tasks/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -228,14 +222,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0da7576f1 11-30 08:39 `Merge agent/dlvmark: Merge branch 'main' into dlvmark` (dlvmark)
+- 6492d4a13 11-30 08:39 `Merge agent/donesweep: Merge branch 'main' into donesweep` (donesweep)
+- a21dfb12b 11-30 08:37 `Merge branch 'main' into dlvmark` (-)
+- 770ce3a5c 11-30 08:37 `Merge branch 'main' into donesweep` (-)
+- f6f3a166d 11-30 08:28 `Merge agent/tomeid: Merge branch 'main' into tomeid` (tomeid)
+- 5c191dd18 11-30 08:27 `Merge branch 'main' into tomeid` (-)
 - 1c908de5c 11-30 08:26 `Merge agent/cardsweep: Merge branch 'main' into cardsweep` (cardsweep)
 - 9a3f19546 11-30 08:25 `Merge branch 'main' into cardsweep` (-)
 - ebaf8d659 11-30 08:23 `Merge agent/skb-sorc-lightning: Merge branch 'main' into skb-sorc-lightning` (skb-sorc-lightning)
 - 6066be6fd 11-30 08:22 `Merge main into cardsweep: take main's 1203 and 1131 cards, add sweep card TASK-1354` (-)
-- ec95dd39e 11-30 08:21 `Merge branch 'main' into skb-sorc-lightning` (-)
-- 71a46144d 11-30 08:21 `Merge agent/zealdiff: Merge branch 'main' into zealdiff` (zealdiff)
-- 38717f69d 11-30 08:20 `Merge branch 'main' into zealdiff` (-)
-- db0a7270d 11-30 08:20 `Merge agent/twinsafe-card: Merge branch 'main' into twinsafe-card` (twinsafe-card)
-- 47a4f2ab9 11-30 08:19 `Merge main into skb-sorc-lightning; matrix regenerated` (-)
-- ce06e502f 11-30 08:18 `Merge branch 'main' into cardsweep` (-)
 <!-- statusgen:end -->
