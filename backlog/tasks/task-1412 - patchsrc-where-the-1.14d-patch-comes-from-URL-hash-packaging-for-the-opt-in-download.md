@@ -1,10 +1,13 @@
 ---
 id: TASK-1412
-title: 'patchsrc: where the 1.14d patch comes from (URL, hash, packaging) for the opt-in download'
-status: Proposed
+title: >-
+  patchsrc: where the 1.14d patch comes from (URL, hash, packaging) for the
+  opt-in download
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T22:50:00Z'
+updated_date: '2026-11-30T22:59:00Z'
 labels:
   - docs
   - research
