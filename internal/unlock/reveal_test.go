@@ -193,3 +193,47 @@ func TestParseRejectsOverlays(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// Card revealonce: the intro mark is per overlay, idempotent, persisted, additive in the file, and never an
+// acknowledgement (the overlay stays pending).
+func TestIntroSeenMark(t *testing.T) {
+	dir := t.TempDir()
+	lad := shipped(t)
+	e, err := Open(dir, "p", lad, fixedClock())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.MarkIntroSeen("ghost"); !errors.Is(err, ErrUnknownOverlay) {
+		t.Fatalf("unknown overlay: %v", err)
+	}
+	if _, err := e.MarkIntroSeen("vault"); !errors.Is(err, ErrNotOpen) {
+		t.Fatalf("nothing open: %v", err)
+	}
+	e.Observe(Event{Type: EvSeen, Name: "vault_nowhere"})
+	if ov := e.Overlays(); len(ov) != 1 || ov[0].IntroSeen || ov[0].Acked {
+		t.Fatalf("fresh overlay: %+v", ov)
+	}
+	if n, err := e.MarkIntroSeen("vault"); err != nil || n != 3 {
+		t.Fatalf("mark: %d %v", n, err)
+	}
+	if n, err := e.MarkIntroSeen("vault"); err != nil || n != 0 {
+		t.Fatalf("mark again: %d %v", n, err)
+	}
+	if ov := e.Overlays(); !ov[0].IntroSeen || ov[0].Acked {
+		t.Fatalf("after the mark the overlay is still pending: %+v", ov)
+	}
+	again, err := Open(dir, "p", lad, fixedClock())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ov := again.Overlays(); len(ov) != 1 || !ov[0].IntroSeen || ov[0].Acked {
+		t.Fatalf("reload: %+v", ov)
+	}
+	if n, err := again.Ack("vault"); err != nil || n != 3 {
+		t.Fatalf("ack after the mark: %d %v", n, err)
+	}
+	b, _ := os.ReadFile(Path(dir, "p"))
+	if !strings.Contains(string(b), `"intro_seen"`) || !strings.Contains(string(b), `"version": 1`) {
+		t.Fatalf("file: %s", b)
+	}
+}

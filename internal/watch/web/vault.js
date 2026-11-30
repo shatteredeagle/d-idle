@@ -5,7 +5,7 @@
 // Reveal and Sell (slice V6) also only queue: the price is shown before the click (revealPlan) and the states come from the GET. The grid and the tooltip are the inventory page's (components.css cells, inventory-tip.js,
 // fed the rows as an inventory view); every text comes from /watch/vault.json or the API and goes in through textContent.
 // Every press is read back: the list is fetched again and what it says is what the page shows.
-import { PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, equipUpgradeWord, artKey, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
+import { PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, equipUpgradeWord, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
 
 export const ROUTE = '/api/vault';
 const POLL_MS = 6000;
@@ -588,7 +588,7 @@ export function mountVault(d) {
   if (win && win.addEventListener) win.addEventListener('scroll', saDisarm, { passive: true });
 
   function cellLabel(it) {
-    const bits = [it.name, T.qualities[it.q] || it.quality, fmt(T.ilvl, { n: it.ilvl })];
+    const bits = [it.name || TT.noName, T.qualities[it.q] || it.quality, fmt(T.ilvl, { n: it.ilvl })];
     if (!it.identified) bits.push(T.unidTag);
     if (it.pin) bits.push(T.pinTag);
     if (it.ethereal) bits.push(T.ethTag);
@@ -612,7 +612,7 @@ export function mountVault(d) {
       im.addEventListener('error', () => { im.remove(); b.classList.remove('has-art'); });
       b.appendChild(im); b.classList.add('has-art');
     }
-    b.appendChild(el('span', 'vt-name', it.name));
+    b.appendChild(el('span', 'vt-name', it.name || TT.noName));
     const tags = el('span', 'vt-tags');
     if (it.pin) { const t = el('b', 'vt-tag', 'P'); t.dataset.tag = 'pin'; tags.appendChild(t); }
     if (it.ethereal) { const t = el('b', 'vt-tag', 'E'); t.dataset.tag = 'eth'; tags.appendChild(t); }
@@ -743,7 +743,7 @@ export function mountVault(d) {
   function drawDetail() {
     const fk = doc.activeElement && aside.contains && aside.contains(doc.activeElement) && doc.activeElement.dataset ? doc.activeElement.dataset.key : ''; // a redraw must not drop the focus (the Compare press loads data and draws again)
     aside.replaceChildren();
-    const it = S.items.find((x) => x.id === S.detailId);
+    const it = S.items.find((x) => x.id === S.detailId) || (S.dimRow && S.dimRow.id === S.detailId ? S.dimRow : null);
     if (gridTab() && (!it || (S.peek && S.peek.id !== S.detailId))) return drawPeek(S.peek);
     aside.hidden = !it; body.dataset.detail = it ? '1' : ''; // docked (wide) or a bottom sheet (phone) only while an item is open; the grid has the width otherwise
     if (!it) return;
@@ -950,13 +950,14 @@ export function mountVault(d) {
   function openDetail(id) {
     S.detailId = id; S.detail = null; S.follow = 3;
     drawList(); drawDetail();
-    d.get('/api/vault/item/' + encodeURIComponent(id)).then((j) => { if (j && j.item && S.detailId === id) { S.detail = j; drawDetail(); } });
+    d.get('/api/vault/item/' + encodeURIComponent(id)).then((j) => { if (j && j.item && S.detailId === id) { S.detail = j; if (!S.items.some((x) => x.id === id)) S.dimRow = j.item; drawDetail(); } });
   }
-  function cellOf(target) { return target && target.closest ? target.closest('.vt-cell') : null; }
+  function cellOf(target) { return target && target.closest ? target.closest('.vt-cell') || target.closest('.vt-dimcell') : null; }
+  const isDim = (c) => (' ' + (c.className || '') + ' ').includes(' vt-dimcell ');
   let lpTimer = null, lpFired = false;
   grid.addEventListener('pointerdown', (e) => {
     const c = cellOf(e.target); lpFired = false;
-    if (!c || (e.pointerType === 'mouse' && e.button !== 0) || !d.later) return;
+    if (!c || isDim(c) || (e.pointerType === 'mouse' && e.button !== 0) || !d.later) return;
     lpTimer = d.later(() => { lpTimer = null; lpFired = true; S.sel.toggle(c.dataset.vid); drawBar(); drawList(); }, LONG_PRESS_MS);
   });
   const endPress = () => { if (lpTimer && d.clear) d.clear(lpTimer); lpTimer = null; };
@@ -974,6 +975,7 @@ export function mountVault(d) {
     if (DR.swallow) { DR.swallow = false; e.preventDefault(); return; } // the click that ends a drag
     if (lpFired) { lpFired = false; e.preventDefault(); return; }
     const id = c.dataset.vid;
+    if (isDim(c)) { openDetail(id); return; } // not in the loaded list, so never selected, only opened
     if (e.shiftKey) S.sel.range(order(), id);
     else if (e.ctrlKey || e.metaKey || S.sel.mode) S.sel.toggle(id);
     else { openDetail(id); return; }
@@ -1555,7 +1557,15 @@ export function mountVault(d) {
       const i = idx.get(p.ids[0]);
       let b;
       if (i === undefined) { // the search or a quick filter left this one out: drawn dim, so the tab still shows what takes its cells
-        b = el('span', 'vt-dimcell', p.code); b.setAttribute('role', 'img'); b.setAttribute('aria-label', p.code + ', ' + TT.dimmed);
+        const face = placeFace(p, TT.noName);
+        b = el('button', 'vt-dimcell'); b.type = 'button'; b.dataset.vid = p.ids[0]; b.setAttribute('aria-label', face.name + ', ' + TT.dimmed); // dim is only how it looks: it still opens like any item
+        const nm = el('span', 'vt-name', face.name);
+        if (face.key) { // the icon fills the footprint; a failed load shows the name
+          const im = el('img', 'ico'); im.setAttribute('alt', ''); im.setAttribute('src', '/watch/art/' + face.key + '.png');
+          im.addEventListener('error', () => { im.remove(); b.classList.remove('has-art'); });
+          b.appendChild(im); b.classList.add('has-art');
+        }
+        b.appendChild(nm);
       } else b = cell(S.items[i], i + 1, true);
       b.dataset.place = String(k); b.dataset.ids = p.ids.join(' ');
       b.style.gridColumn = (p.at.x + 1) + ' / span ' + p.at.w; b.style.gridRow = (p.at.y + 1) + ' / span ' + p.at.h;
@@ -1584,7 +1594,7 @@ export function mountVault(d) {
     const base = { down: true, on: false, kb: false, sx: e.clientX, sy: e.clientY, at: null, fit: '', over: '', gx: 0, gy: 0, from: '', item: null, onMoved: null, zone: null, shelf: false };
     if (p) {
       const cl = cellAt(grid.getBoundingClientRect(), t.cols, t.rows, e.clientX, e.clientY);
-      Object.assign(DR, base, { ids: unitIds(p, e.shiftKey), code: p.code, w: p.at.w, h: p.at.h, origin: { x: p.at.x, y: p.at.y }, gx: cl ? cl.x - p.at.x : 0, gy: cl ? cl.y - p.at.y : 0,
+      Object.assign(DR, base, { ids: unitIds(p, e.shiftKey), code: p.code, label: p.name, w: p.at.w, h: p.at.h, origin: { x: p.at.x, y: p.at.y }, gx: cl ? cl.x - p.at.x : 0, gy: cl ? cl.y - p.at.y : 0,
         from: 'tab', item: S.items.find((x) => x.id === p.ids[0]) || null });
     } else if (!t && e.pointerType !== 'touch') { // the list or the Old vault: a mouse drag onto a tab label (a touch scrolls the list; the card has Move)
       const it = S.items.find((x) => x.id === c.dataset.vid);
@@ -1687,7 +1697,7 @@ export function mountVault(d) {
     const t = gridTab(), r = t && grid.getBoundingClientRect ? grid.getBoundingClientRect() : null;
     const cs = r && r.width > 0 ? r.width / t.cols : 44;
     floatG.hidden = false;
-    floatG.textContent = DR.item ? DR.item.name : DR.code;
+    floatG.textContent = DR.item ? DR.item.name : (DR.label || TT.noName);
     floatG.style.setProperty('--vt-fw', (DR.w * cs) + 'px'); floatG.style.setProperty('--vt-fh', (DR.h * cs) + 'px');
     floatG.style.setProperty('--vt-fx', (px - (DR.gx + 0.5) * cs) + 'px'); floatG.style.setProperty('--vt-fy', (py - (DR.gy + 0.5) * cs) + 'px');
   }
@@ -1738,10 +1748,10 @@ export function mountVault(d) {
     if (!p) return false;
     if (e.key === 'm' || e.key === 'M') {
       e.preventDefault();
-      Object.assign(DR, { kb: true, on: false, down: false, ids: unitIds(p, e.shiftKey), code: p.code, w: p.at.w, h: p.at.h, origin: { x: p.at.x, y: p.at.y }, at: Object.assign({}, p.at), fit: 'free', over: '' });
+      Object.assign(DR, { kb: true, on: false, down: false, ids: unitIds(p, e.shiftKey), code: p.code, label: p.name, w: p.at.w, h: p.at.h, origin: { x: p.at.x, y: p.at.y }, at: Object.assign({}, p.at), fit: 'free', over: '' });
       paintDrag();
       const it = S.items.find((x) => x.id === p.ids[0]);
-      setMsg('info', fmt(TT.picked, { name: it ? it.name : p.code }));
+      setMsg('info', fmt(TT.picked, { name: it ? it.name : (p.name || TT.noName) }));
       return true;
     }
     if (dir) {

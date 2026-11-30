@@ -47,7 +47,8 @@ type vaultSet struct {
 	compare        bool   // the Equip preview that the Compare button reads
 	tabs           bool   // loot.vaultTabs on: starter tabs, the first `placed` records laid on them (fixtures_vaulttabs.go)
 	placed         int
-	cube           int // 0 no cube; 1 owned; n>1 owned with n-1 records of Main inside (fixtures_vaultcube.go)
+	art            bool // the tip names an icon per code, so the grid shows picture cells (the art route serves placeholders, fx=vaultart)
+	cube           int  // 0 no cube; 1 owned; n>1 owned with n-1 records of Main inside (fixtures_vaultcube.go)
 }
 
 var vaultModes = map[string]vaultSet{
@@ -79,7 +80,7 @@ var vaultModes = map[string]vaultSet{
 	"cmp": {n: 140, capacity: 400, on: true, compare: true},
 	// the tab page (card tabui): records on Main and t1 and the rest on the shelf; all on the shelf (the migration); every record placed
 	"tabs": {n: 40, capacity: 400, on: true, tabs: true, placed: 32}, "tabs-shelf": {n: 40, capacity: 400, on: true, tabs: true},
-	"tabs-full": {n: 40, capacity: 400, on: true, tabs: true, placed: 40},
+	"tabs-full": {n: 40, capacity: 400, on: true, tabs: true, placed: 40}, "tabs-art": {n: 40, capacity: 400, on: true, tabs: true, placed: 32, art: true},
 }
 
 // vaultEthers holds the wallet of each wallet state, keyed like vaultAPIs; they answer /api/ether and the two POST routes.
@@ -135,7 +136,11 @@ func newVaultFor(mode string, dir string) *watch.VaultAPI {
 		log.Fatalf("uishots: vault tiers: %v", err)
 	}
 	api := watch.NewVaultAPI()
-	desk := watch.VaultDesk{On: func() bool { return set.on }, Tiers: tiers, Tip: vaultFixtureTip}
+	tip := watch.VaultTipFunc(vaultFixtureTip)
+	if set.art {
+		tip = func(in watch.VaultTipIn) watch.VaultTip { t := vaultFixtureTip(in); t.Art = "inv" + in.Code; return t }
+	}
+	desk := watch.VaultDesk{On: func() bool { return set.on }, Tiers: tiers, Tip: tip}
 	if set.none {
 		desk.Store = func() *vault.Store { return nil }
 		api.Bind(desk)

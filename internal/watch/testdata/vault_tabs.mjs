@@ -51,7 +51,7 @@ ok(L.toQuery(L.defaultFilters(), { tab: '' }) === '', 'no tab, no key');
 const mk = (tag) => { const n = { tag, children: [], hidden: false, className: '', textContent: '', dataset: {}, attrs: {}, listeners: {}, disabled: false, value: '', id: '', style: { setProperty(k, v) { n.style[k] = v; } },
   classList: { add(c) { n.className += ' ' + c; }, remove() {}, contains(c) { return (' ' + n.className + ' ').includes(' ' + c + ' '); }, toggle() {} },
   append(...c) { c.forEach((x) => { x.parent = n; }); n.children.push(...c); }, appendChild(c) { c.parent = n; n.children.push(c); return c; }, replaceChildren(...c) { n.children = c; c.forEach((x) => { x.parent = n; }); },
-  setAttribute(k, v) { n.attrs[k] = v; }, getAttribute(k) { return n.attrs[k]; }, removeAttribute(k) { delete n.attrs[k]; },
+  remove() { if (n.parent) n.parent.children = n.parent.children.filter((c) => c !== n); }, setAttribute(k, v) { n.attrs[k] = v; }, getAttribute(k) { return n.attrs[k]; }, removeAttribute(k) { delete n.attrs[k]; },
   closest(sel) { const c = sel.replace(/^\./, ''); for (let x = n; x; x = x.parent) if ((' ' + x.className + ' ').includes(' ' + c + ' ')) return x; return null; },
   addEventListener(e, f) { (n.listeners[e] = n.listeners[e] || []).push(f); }, focus() { doc.activeElement = n; }, contains() { return false; }, querySelectorAll() { return []; }, click() { return fire(n, 'click'); } };
   return n; };
@@ -154,4 +154,68 @@ eq(posts.filter((p) => p.route === '/api/vault/move').pop().body, { ver: 7, move
 // reorder by keyboard on a tab label
 await fire(find('tab-t1'), 'keydown', { key: 'ArrowLeft', altKey: true }); await tick();
 eq(posts.filter((p) => p.route === '/api/vault/tabs').pop().body, { ver: 7, order: ['t1', 'main', 't2'] }, 'Alt+Left moves the tab in the order');
+// bug fix (vaultart): an item the filter left out is a dimmed place; it draws the place's icon and name, never the 3-letter code
+{
+  const pl = (id, code, name, art, tint, x, y, w, h) => Object.assign({ at: { tab: 'main', x, y, w, h }, code, ids: [id] }, name ? { name } : {}, art ? { art } : {}, tint ? { tint } : {});
+  const places = [pl('p1', 'skc', 'Skull Cap', 'invskc', '', 0, 0, 2, 2), pl('p2', 'opl', 'Ornate Plate', 'invopl', 't1c2', 2, 0, 2, 3), pl('p3', 'hbw', '', '', '', 4, 0, 2, 3), pl('p4', 'sbw', 'Short Bow', '', '', 6, 0, 2, 3)];
+  const g2 = async (p) => (p === '/api/ether' ? { schema: 'watch.ether/1', enabled: false }
+    : { schema: 'watch.vault/1', mode: 'on', hero: 'Pala', total: 0, offset: 0, limit: 200, items: [], kinds: [], types: [], marked: null, tabs: { version: 1, shelf: 0, tabs: [tab({ used: 9, places })] },
+      capacity: { count: 4, capacity: 400, pins: 0, pinLimit: 0, percent: 1, level: 'ok' }, upgrade: { available: false, currency: 'Ether', reason: 'x', max: 2400 } });
+  root.replaceChildren();
+  const pg = mountVault({ toastHost: root, doc, root, get: g2, post, later, clear, texts: T, now: () => 0 });
+  await pg.start(); await tick(); await tick();
+  const dims = pg.grid.children.filter((c) => (c.className || '').includes('vt-dimcell'));
+  ok(dims.length === 4, 'four dimmed places: ' + dims.length);
+  const imgOf = (d) => d.children.find((x) => x.tag === 'img');
+  ok(imgOf(dims[0]) && imgOf(dims[0]).attrs.src === '/watch/art/item-invskc.png', 'dim cell icon: ' + (imgOf(dims[0]) && imgOf(dims[0]).attrs.src));
+  ok(imgOf(dims[1]) && imgOf(dims[1]).attrs.src === '/watch/art/item-invopl~t1c2.png', 'dim cell icon carries the tint');
+  ok(!imgOf(dims[2]) && !imgOf(dims[3]), 'no art in the place: no img');
+  ok(/Skull Cap/.test(shownText(dims[0])) && /Item/.test(shownText(dims[2])) && /Short Bow/.test(shownText(dims[3])), 'dim cells show the name, or the generic word');
+  ok(!/\b(skc|opl|hbw|sbw)\b/.test(shownText(pg.grid) + dims.map((d) => d.attrs['aria-label']).join(' ')), 'no 3-letter code anywhere in the grid');
+  imgOf(dims[0]).listeners.error[0]();
+  ok(!imgOf(dims[0]) && /Skull Cap/.test(shownText(dims[0])), 'a failed icon load keeps the name');
+  // a listed row without a stored name never shows its code either
+  const nameless = { schema: 'watch.vault/1', mode: 'on', hero: 'Pala', total: 1, offset: 0, limit: 200, kinds: [], types: [], marked: null, tabs: { version: 1, shelf: 0, tabs: [tab({ used: 4, places: [pl('n1', 'xyz', '', '', '', 0, 0, 2, 2)] })] },
+    items: [row('n1', 'xyz', '', 2, 2, { tab: 'main', x: 0, y: 0, w: 2, h: 2 })], capacity: { count: 1, capacity: 400, pins: 0, pinLimit: 0, percent: 1, level: 'ok' }, upgrade: { available: false, currency: 'Ether', reason: 'x', max: 2400 } };
+  root.replaceChildren();
+  const pg2 = mountVault({ toastHost: root, doc, root, get: async (p) => (p === '/api/ether' ? { schema: 'watch.ether/1', enabled: false } : nameless), post, later, clear, texts: T, now: () => 0 });
+  await pg2.start(); await tick(); await tick();
+  const nc = pg2.grid.children.find((c) => c.dataset && c.dataset.vid === 'n1');
+  ok(nc && !/xyz/.test(shownText(nc) + nc.attrs['aria-label']) && /Item/.test(shownText(nc)), 'an unnamed row shows the generic word, not its code');
+}
+// bug fix (vaultdim): a place the active filter leaves out is dimmed, and dim is only how it looks: it stays a tappable cell
+{
+  const pl = (id, x) => ({ at: { tab: 'main', x, y: 0, w: 2, h: 3 }, code: 'hbw', ids: [id], name: 'Bow ' + id });
+  const places = [pl('d1', 0), pl('d2', 2), pl('d3', 4)];
+  const rows = ['d1', 'd2', 'd3'].map((id, i) => row(id, 'hbw', 'Bow ' + id, 2, 3, places[i].at));
+  const fetched = [];
+  const run = async (kept, filters) => {
+    const g = async (p) => {
+      if (p === '/api/ether') return { schema: 'watch.ether/1', enabled: false };
+      if (p.startsWith('/api/vault/item/')) { fetched.push(p); const id = decodeURIComponent(p.split('/').pop()); return { schema: 'watch.vaultitem/1', item: rows.find((r) => r.id === id), lines: [], actions: {} }; }
+      const items = rows.filter((r) => kept.includes(r.id));
+      return { schema: 'watch.vault/1', mode: 'on', hero: 'Pala', total: items.length, offset: 0, limit: 200, items, kinds: [], types: [], marked: null, tabs: { version: 1, shelf: 0, tabs: [tab({ used: 9, places })] },
+        capacity: { count: 3, capacity: 400, pins: 0, pinLimit: 0, percent: 1, level: 'ok' }, upgrade: { available: false, currency: 'Ether', reason: 'x', max: 2400 } };
+    };
+    root.replaceChildren();
+    const pg = mountVault(Object.assign({ toastHost: root, doc, root, get: g, post, later, clear, texts: T, now: () => 0 }, filters ? { filters } : {}));
+    await pg.start(); await tick(); await tick();
+    const dim = (c) => (c.className || '').includes('vt-dimcell');
+    return { pg, dims: pg.grid.children.filter((c) => c.dataset.place !== undefined && dim(c)), live: pg.grid.children.filter((c) => c.dataset.place !== undefined && !dim(c)) };
+  };
+  let r = await run(['d1', 'd2', 'd3']);
+  ok(r.dims.length === 0 && r.live.length === 3, 'filter off: nothing is dimmed: ' + r.dims.length);
+  r = await run(['d2'], Object.assign(L.defaultFilters(), { type: 'weap' }));
+  ok(r.dims.length === 2 && r.live.length === 1 && r.live[0].dataset.vid === 'd2', 'filter on, a mix: only the two left out are dim: ' + r.dims.length);
+  ok(r.dims.every((c) => c.tag === 'button' && c.type === 'button' && c.dataset.vid), 'a dim cell is a real button with its item id');
+  await fire(r.pg.grid, 'click', { target: r.dims[0] });
+  ok(r.pg.state.detailId === 'd1' && fetched.includes('/api/vault/item/d1') && r.pg.state.dimRow && r.pg.state.dimRow.id === 'd1', 'a tap on a dimmed item opens its card: ' + r.pg.state.detailId);
+  ok(r.pg.state.sel.size === 0, 'a dimmed item is never put in the selection');
+  await fire(r.pg.grid, 'click', { target: r.live[0] });
+  ok(r.pg.state.detailId === 'd2', 'a tap on a lit item still opens it');
+  r = await run([], Object.assign(L.defaultFilters(), { type: 'gone' }));
+  ok(r.dims.length === 3 && r.live.length === 0, 'a filter that matches nothing dims all three');
+  await fire(r.pg.grid, 'click', { target: r.dims[2] });
+  ok(r.pg.state.detailId === 'd3', 'even then every dimmed item can be tapped: ' + r.pg.state.detailId);
+}
 console.log(JSON.stringify({ fails }));

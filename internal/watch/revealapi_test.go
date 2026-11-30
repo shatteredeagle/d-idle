@@ -303,3 +303,63 @@ func TestRevealFxStylesheetServed(t *testing.T) {
 		t.Fatal("reveal-anim.js does not load its stylesheet")
 	}
 }
+
+// Card revealonce: POST /api/reveals/ack {kind:"seen"} marks the intro played without acknowledging; typed errors, the
+// same gate, idempotent, and a body without kind (an older page) still acknowledges.
+func TestRevealIntroSeenRoute(t *testing.T) {
+	lad, err := unlock.Shipped()
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, err := NewSim("paladin", 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	eng, err := unlock.Open(t.TempDir(), "hero", lad, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := NewFun(FunConfig{Hub: s.Hub, Unlock: eng})
+	if err != nil {
+		t.Fatal(err)
+	}
+	view := http.NewServeMux()
+	f.mountView(view, s.Hub.ViewHandler())
+	ans := f.wrapAnswer(http.NotFoundHandler(), AnswerOptions{Token: "tok", Origins: []string{"http://ok.test"}})
+	auth := map[string]string{"Authorization": "Bearer tok"}
+	post := func(body string, hdr map[string]string) *httptest.ResponseRecorder {
+		return revealReq(ans, "POST", RevealsAckRoute, body, hdr)
+	}
+	if w := post(`{"id":"vaultshop","kind":"seen"}`, auth); w.Code != http.StatusConflict {
+		t.Fatalf("seen before the reveal: %d %s", w.Code, w.Body)
+	}
+	f.Unlocks.Seen("vault_nowhere")
+	for _, c := range []struct {
+		body string
+		hdr  map[string]string
+		code int
+	}{
+		{`{"id":"vaultshop","kind":"seen"}`, nil, http.StatusUnauthorized},
+		{`{"id":"ghost","kind":"seen"}`, auth, http.StatusNotFound},
+		{`{"id":"vaultshop","kind":"bogus"}`, auth, http.StatusBadRequest},
+	} {
+		if w := post(c.body, c.hdr); w.Code != c.code {
+			t.Errorf("%s: %d, want %d", c.body, w.Code, c.code)
+		}
+	}
+	for i, want := range []string{`"marked":1`, `"marked":0`} { // idempotent
+		if w := post(`{"id":"vaultshop","kind":"seen"}`, auth); w.Code != 200 || !strings.Contains(w.Body.String(), want) || !strings.Contains(w.Body.String(), `"kind":"seen"`) {
+			t.Fatalf("seen #%d: %d %s", i, w.Code, w.Body)
+		}
+	}
+	b := artGet(view, "GET", RevealsRoute, nil).Body.String()
+	if strings.Count(b, `"acked":false`) != 3 || strings.Count(b, `"intro_seen":true`) != 1 || !strings.Contains(b, `"pending":[{"id":"vaultshop"`) {
+		t.Fatalf("seen must not acknowledge, and marks only that row: %s", b)
+	}
+	if w := post(`{"id":"vaultshop"}`, auth); w.Code != 200 || !strings.Contains(w.Body.String(), `"kind":"ack"`) {
+		t.Fatalf("plain ack: %d %s", w.Code, w.Body)
+	}
+	if b := artGet(view, "GET", RevealsRoute, nil).Body.String(); strings.Count(b, `"acked":false`) != 2 {
+		t.Fatalf("after the ack: %s", b)
+	}
+}
