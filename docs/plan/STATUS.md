@@ -107,6 +107,7 @@
 | onboardroute | proposed | - | `internal/watch/http_view.go`<br>`internal/watch/web/onboarding.js`<br>`internal/watch/onboardingtour_test.go` | - |
 | boltline | proposed | - | `docs/research/sorc-lightning-line-fate.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| sorcplateau | proposed | - | `docs/research/sorc-clvl16-plateau.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -224,6 +225,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2500e8176 11-30 09:02 `Merge agent/sorcplateau: Merge branch 'main' into sorcplateau` (sorcplateau)
+- 5b48c6259 11-30 09:00 `Merge branch 'main' into sorcplateau` (-)
 - b3bbe8be7 11-30 08:56 `Merge agent/boltline: Merge branch 'main' into boltline` (boltline)
 - c9d5dde9f 11-30 08:56 `Merge agent/paladinstall: Merge branch 'main' into paladinstall` (paladinstall)
 - 7def7df07 11-30 08:54 `Merge branch 'main' into boltline` (-)
@@ -232,6 +235,4 @@
 - c8ba5fde3 11-30 08:52 `Merge branch 'main' into sorcrerun` (-)
 - 4f1cac0b3 11-30 08:47 `Merge agent/onboardroute: onboardroute: serve the tour files and fix children.find` (onboardroute)
 - d5401d023 11-30 08:46 `Merge agent/skb-sorc-lightning-plans: Merge branch 'main' into skb-sorc-lightning-plans` (skb-sorc-lightning-plans)
-- fa6295540 11-30 08:45 `Merge branch 'main' into skb-sorc-lightning-plans` (-)
-- 0da7576f1 11-30 08:39 `Merge agent/dlvmark: Merge branch 'main' into dlvmark` (dlvmark)
 <!-- statusgen:end -->
