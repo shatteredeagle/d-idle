@@ -107,6 +107,7 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | thornsrow | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`docs/probes/paladin-proof-2026-11-29.md`<br>`docs/probes/paladinproof/mkscen.py`<br>`docs/probes/paladinlate/mkscen.py` | - |
+| vaultdim | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_tabs.mjs` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -225,7 +226,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4e6f664e9 11-30 08:14 `Merge agent/vaultdim: Merge branch 'main' into vaultdim` (vaultdim)
 - f443e0ef8 11-30 08:14 `Merge agent/thornsrow: Merge branch 'main' into thornsrow` (thornsrow)
+- da72b2bee 11-30 08:13 `Merge branch 'main' into vaultdim` (-)
 - ac6854e55 11-30 08:13 `Merge branch 'main' into thornsrow` (-)
 - 9cdef9cb0 11-30 08:10 `Merge agent/skb-paladin-dead: skb-paladin-dead: drop Thorns from Paladin ladders, test profile skills against plan tables` (skb-paladin-dead)
 - 9b16affff 11-30 01:18 `Merge agent/revealonce: Merge branch 'main' into revealonce` (revealonce)
@@ -233,6 +236,4 @@
 - 3a5dde66d 11-30 01:11 `Merge agent/vaultart: vaultart: gofmt` (vaultart)
 - c1a20ae35 11-30 00:15 `Merge agent/paladinrerun: Merge branch 'main' into paladinrerun` (paladinrerun)
 - c6eb62fc1 11-30 00:13 `Merge branch 'main' into paladinrerun` (-)
-- 38f1d831d 11-30 00:13 `Merge agent/vaultflip4: vaultflip4: canary window clean` (vaultflip4)
-- 299523283 11-29 23:34 `Merge agent/loadoutlanes: loadoutlanes: fixtures and click flows (lanes, lanesopen, lanessorc), stub-DOM test, docs, cards, pictures` (loadoutlanes)
 <!-- statusgen:end -->
