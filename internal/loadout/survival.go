@@ -232,6 +232,31 @@ func (t *SurvivalTable) Knobs(c SurvivalChoice, stance StanceFunc, defaults map[
 	return out, nil
 }
 
+// KnobEdits is Knobs as a tuner edit: a stop whose value is the knob's default (the Balanced stance sets nothing) is a
+// reset (nil), so the hero's profile value rules as it does on Balanced today.
+func (t *SurvivalTable) KnobEdits(c SurvivalChoice, stance StanceFunc, defaults map[string]float64) (map[string]*float64, error) {
+	kv, err := t.Knobs(c, stance, defaults)
+	if err != nil {
+		return nil, err
+	}
+	out := map[string]*float64{}
+	for i, s := range t.Sliders {
+		v := kv[s.Knob]
+		out[s.Knob] = &v
+		for _, d := range t.Dials {
+			if d.Stop != c.Stops[i] {
+				continue
+			}
+			if sv, err := stance(d.Stance); err == nil {
+				if _, set := sv[s.Knob]; !set {
+					out[s.Knob] = nil
+				}
+			}
+		}
+	}
+	return out, nil
+}
+
 // SurvivalStore is a hero's survival choice beside its loadout: survival-<hero>.json.
 type SurvivalStore struct{ Path string }
 
