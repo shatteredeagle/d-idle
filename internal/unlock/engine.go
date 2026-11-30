@@ -33,6 +33,26 @@ type Event struct {
 	ID   string
 	Name string
 	N    int
+	Miss *Miss // a seen event that carries the drop behind it (card revealanim); nil from an older bot
+}
+
+// MissVersion is the version of the Miss payload; a reader ignores a Miss of a version it does not know.
+const MissVersion = 1
+
+// Miss is what the reveal animation needs of the first drop with nowhere to go: the item (name, quality word), its
+// footprint in cells and its place on the ground. Additive: absent from an older bot's event, and the animation then
+// shows the item fading in at its hang spot. X and Y are map subtiles (HasPos false: unknown).
+type Miss struct {
+	V       int    `json:"v"`
+	Name    string `json:"name,omitempty"`
+	Quality string `json:"quality,omitempty"`
+	W       int    `json:"w,omitempty"`
+	H       int    `json:"h,omitempty"`
+	HasPos  bool   `json:"hasPos,omitempty"`
+	X       int    `json:"x,omitempty"` // the item's ground position
+	Y       int    `json:"y,omitempty"`
+	HeroX   int    `json:"heroX,omitempty"` // the hero's position at the moment, so the page can place the item on the picture
+	HeroY   int    `json:"heroY,omitempty"`
 }
 
 // How an entry was opened.
@@ -44,10 +64,11 @@ const (
 
 // Opened is the persisted record of one open entry.
 type Opened struct {
-	ID  string `json:"id"`
-	How string `json:"how"`
-	At  string `json:"at"`
-	Via string `json:"via,omitempty"` // the trigger kind that opened it (the overlay's lead line); absent in older files
+	ID   string `json:"id"`
+	How  string `json:"how"`
+	At   string `json:"at"`
+	Via  string `json:"via,omitempty"`  // the trigger kind that opened it (the overlay's lead line); absent in older files
+	Miss *Miss  `json:"miss,omitempty"` // the drop behind a seen event, for the reveal animation; absent in older files
 }
 
 // FileVersion is the on-disk version of unlocks-<profile>.json.
@@ -167,8 +188,8 @@ func (e *Engine) saveLocked() error {
 	return os.Rename(tmp, e.path)
 }
 
-func (e *Engine) openLocked(id, how, via string) {
-	e.opened[id] = Opened{ID: id, How: how, At: e.now().UTC().Format(time.RFC3339), Via: via}
+func (e *Engine) openLocked(id, how, via string, miss *Miss) {
+	e.opened[id] = Opened{ID: id, How: how, At: e.now().UTC().Format(time.RFC3339), Via: via, Miss: miss}
 	e.order = append(e.order, id)
 }
 
@@ -206,7 +227,7 @@ func (e *Engine) Observe(ev Event) ([]Entry, error) {
 		}
 		for _, t := range append([]Trigger{en.Trigger}, en.Alt...) {
 			if t.matches(ev) {
-				e.openLocked(en.ID, ByTrigger, t.Kind)
+				e.openLocked(en.ID, ByTrigger, t.Kind, ev.Miss)
 				out = append(out, en)
 				ids = append(ids, en.ID)
 				break
@@ -389,7 +410,7 @@ func (e *Engine) Buy(id string, sp Spender) (Entry, error) {
 	if err := sp.Spend("unlock/"+e.profile+"/"+id, en.Price, "unlock "+en.Reveal.Title); err != nil {
 		return Entry{}, err
 	}
-	e.openLocked(id, ByBuying, TallySpend)
+	e.openLocked(id, ByBuying, TallySpend, nil)
 	if err := e.saveLocked(); err != nil {
 		e.rollbackLocked([]string{id}, "", false)
 		return Entry{}, err
@@ -408,7 +429,7 @@ func (e *Engine) Adopt(id string) (bool, error) {
 	if _, open := e.opened[id]; open {
 		return false, nil
 	}
-	e.openLocked(id, ByMigration, "")
+	e.openLocked(id, ByMigration, "", nil)
 	if err := e.saveLocked(); err != nil {
 		e.rollbackLocked([]string{id}, "", false)
 		return false, err

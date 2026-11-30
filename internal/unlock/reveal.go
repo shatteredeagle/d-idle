@@ -14,10 +14,15 @@ type OverlayView struct {
 	Lead    string  `json:"lead"`
 	How     string  `json:"how"`
 	Show    string  `json:"show,omitempty"`
+	Anim    bool    `json:"anim,omitempty"`   // play the reveal animation first (card revealanim)
+	Target  string  `json:"target,omitempty"` // selector of the control "Show me" flies to
 	Via     string  `json:"via,omitempty"`
 	At      string  `json:"at"`
 	Acked   bool    `json:"acked"`
 	Entries []State `json:"entries"`
+	// Miss is the drop behind the opening seen event (card revealanim), when the bot sent it; nil: the animation shows
+	// the item at its hang spot without the lift-off.
+	Miss *Miss `json:"miss,omitempty"`
 }
 
 // Overlays lists every overlay with at least one open entry, in table order. An entry opened by a migration counts
@@ -28,7 +33,7 @@ func (e *Engine) Overlays() []OverlayView {
 	defer e.mu.Unlock()
 	out := []OverlayView{}
 	for _, o := range e.l.Overlays {
-		v := OverlayView{ID: o.ID, Title: o.Title, How: o.How, Show: o.Show, Acked: true, Entries: []State{}}
+		v := OverlayView{ID: o.ID, Title: o.Title, How: o.How, Show: o.Show, Anim: o.Anim, Target: o.Target, Acked: true, Entries: []State{}}
 		first := -1
 		for i, en := range e.l.Entries {
 			op, open := e.opened[en.ID]
@@ -41,6 +46,9 @@ func (e *Engine) Overlays() []OverlayView {
 			}
 			if k := e.orderIndex(en.ID); first < 0 || k < first {
 				first, v.Via, v.At = k, op.Via, op.At
+			}
+			if v.Miss == nil && op.Miss != nil && op.Miss.V == MissVersion {
+				v.Miss = op.Miss
 			}
 		}
 		if len(v.Entries) == 0 {

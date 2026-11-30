@@ -25,7 +25,8 @@ func wireVault(lt *loot.Looter, c *d2dctl.Client, dataDir string, hero func() st
 			}
 			return s, nil
 		},
-		Notice: func(text string) { log.Info("vault: " + text) },
-		Seen:   vaultSeen,
+		Notice:   func(text string) { log.Info("vault: " + text) },
+		Seen:     vaultSeen,
+		SeenMiss: vaultSeenMiss,
 	})
 }
