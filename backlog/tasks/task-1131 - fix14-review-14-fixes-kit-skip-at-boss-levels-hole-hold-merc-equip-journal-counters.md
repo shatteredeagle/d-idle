@@ -44,5 +44,5 @@ Why: review 14 (docs/design/fable-review-2026-11-28/14-round3-merged-since-midni
 - [x] #5 H2: merc repair files at most the displaced piece of the same slot, never a worn hero item
 - [x] #6 M1: arbiter declines and failures have separate counters
 - [x] #7 M5: a reinserted town chore respects every edge (property test)
-- [ ] #8 M2, M3, M4, M6 of review 14
+- [ ] #8 M2, M3, M6 of review 14 (M4 done in TASK-1140; M2, M3 still open there as its #5)
 <!-- AC:END -->
