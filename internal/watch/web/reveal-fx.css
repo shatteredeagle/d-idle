@@ -19,5 +19,6 @@
   /* the controls Show me points at: outlined until pressed (a pulse unless the viewer asked for less motion: data-still) */
   .reveal-hl { outline: 2px solid var(--d-accent); outline-offset: 2px; animation: reveal-hl 1.1s ease-in-out infinite; }
   .reveal-hl[data-still] { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal-hl { animation: none; } }
   @keyframes reveal-hl { 50% { outline-color: var(--d-bg); } }
 }
