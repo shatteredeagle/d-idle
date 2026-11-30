@@ -77,7 +77,7 @@
 | skp-paladin-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-cold | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-paladin-dead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/`<br>`docs/probes/`<br>`tools/skillmatrix/evidence.json`<br>`docs/skill-proof-matrix.md` | - |
-| skb-sorc-lightning | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/leveler/`<br>`docs/probes/` | - |
+| skb-sorc-lightning | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/leveler/`<br>`internal/combat/castgap_test.go`<br>`internal/combat/sorcready_test.go`<br>`docs/probes/`<br>`docs/skill-proof-matrix.md`<br>`backlog/tasks/task-1348 - skb-sorc-lightning-plans-rework-or-retire-the-Lightning-plan-tables-Lightning-and-Chain-Lightning-are-broken-on-the-lab-d2d.md` | - |
 | skp-amazon-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-amazon-javelin | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-amazon-multishot | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
@@ -106,6 +106,7 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
+| skb-sorc-lightning-plans | proposed | - | `internal/plandata/`<br>`internal/leveler/sorclightning_test.go` | - |
 | thornsrow | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`docs/probes/paladin-proof-2026-11-29.md`<br>`docs/probes/paladinproof/mkscen.py`<br>`docs/probes/paladinlate/mkscen.py` | - |
 | vaultdim | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_tabs.mjs` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
@@ -226,14 +227,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ebaf8d659 11-30 08:23 `Merge agent/skb-sorc-lightning: Merge branch 'main' into skb-sorc-lightning` (skb-sorc-lightning)
+- ec95dd39e 11-30 08:21 `Merge branch 'main' into skb-sorc-lightning` (-)
+- 71a46144d 11-30 08:21 `Merge agent/zealdiff: Merge branch 'main' into zealdiff` (zealdiff)
+- 38717f69d 11-30 08:20 `Merge branch 'main' into zealdiff` (-)
 - db0a7270d 11-30 08:20 `Merge agent/twinsafe-card: Merge branch 'main' into twinsafe-card` (twinsafe-card)
+- 47a4f2ab9 11-30 08:19 `Merge main into skb-sorc-lightning; matrix regenerated` (-)
 - 4cf076228 11-30 08:18 `Merge branch 'main' into twinsafe-card` (-)
 - 4e6f664e9 11-30 08:14 `Merge agent/vaultdim: Merge branch 'main' into vaultdim` (vaultdim)
 - f443e0ef8 11-30 08:14 `Merge agent/thornsrow: Merge branch 'main' into thornsrow` (thornsrow)
 - da72b2bee 11-30 08:13 `Merge branch 'main' into vaultdim` (-)
-- ac6854e55 11-30 08:13 `Merge branch 'main' into thornsrow` (-)
-- 9cdef9cb0 11-30 08:10 `Merge agent/skb-paladin-dead: skb-paladin-dead: drop Thorns from Paladin ladders, test profile skills against plan tables` (skb-paladin-dead)
-- 9b16affff 11-30 01:18 `Merge agent/revealonce: Merge branch 'main' into revealonce` (revealonce)
-- a1444632e 11-30 01:16 `Merge branch 'main' into revealonce` (-)
-- 3a5dde66d 11-30 01:11 `Merge agent/vaultart: vaultart: gofmt` (vaultart)
 <!-- statusgen:end -->
