@@ -105,9 +105,7 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
-| guides-general | proposed | - | `docs/research/guides-general-2026-11-30.md` | - |
-| builds-sor-pal | proposed | - | `docs/research/builds-sorceress-paladin-2026-11-30.md` | - |
-| buildsdn | proposed | - | `docs/research/builds-druid-necromancer-2026-11-30.md` | - |
+| guidefix-ama-ass | proposed | - | `internal/plandata/build-amazon_bow_normal30.json`<br>`internal/plandata/build-assassin_fireblast_normal30.json`<br>`internal/plandata/guidefix_amaass_test.go`<br>`docs/plan/data/build-amazon_bow_normal30.json`<br>`docs/plan/data/build-assassin_fireblast_normal30.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -226,14 +224,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 19d5972f9 11-30 13:27 `Merge agent/guidefix-ama-ass: Merge branch 'main' into guidefix-ama-ass` (guidefix-ama-ass)
+- bb36bbbb2 11-30 13:23 `Merge branch 'main' into guidefix-ama-ass` (-)
+- d7deda5d8 11-30 13:23 `Merge agent/buildcatalog: Merge branch 'main' into buildcatalog` (buildcatalog)
+- b481ae5ac 11-30 13:21 `Merge branch 'main' into buildcatalog` (-)
 - 94436f429 11-30 13:11 `Merge agent/builds-ama-ass-bar: Merge branch 'main' into builds-ama-ass-bar` (builds-ama-ass-bar)
 - 1e9c118f1 11-30 13:11 `Merge agent/builds-sor-pal: Merge branch 'main' into builds-sor-pal` (builds-sor-pal)
 - ece57e24c 11-30 13:11 `Merge agent/builds-dru-nec: Merge branch 'main' into builds-dru-nec` (builds-dru-nec)
 - 98abff8e1 11-30 13:11 `Merge agent/guides-general: Merge branch 'main' into guides-general` (guides-general)
 - f74f5cc55 11-30 13:07 `Merge branch 'main' into builds-ama-ass-bar` (-)
 - 378fa9371 11-30 13:07 `Merge branch 'main' into builds-sor-pal` (-)
-- 522f1d8a0 11-30 13:07 `Merge branch 'main' into builds-dru-nec` (-)
-- f0d3ee10b 11-30 13:07 `Merge branch 'main' into guides-general` (-)
-- 2553fede9 11-30 12:54 `Merge agent/guides-dru-nec: Merge branch 'main' into guides-dru-nec` (guides-dru-nec)
-- 40a1d777f 11-30 12:53 `Merge branch 'main' into guides-dru-nec` (-)
 <!-- statusgen:end -->

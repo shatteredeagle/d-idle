@@ -1,10 +1,11 @@
 ---
 id: TASK-1388
 title: 'buildsdn: community Druid and Necromancer build research for 1.14d'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:59:00Z'
+updated_date: '2026-11-30T18:21:00Z'
 labels:
   - docs
   - research
