@@ -189,6 +189,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ce7e3f878 11-30 18:32 `Merge agent/dlvmark: Merge branch 'main' into dlvmark` (dlvmark)
+- 75aea48b5 11-30 18:30 `Merge branch 'main' into dlvmark` (-)
 - 68a358565 11-30 18:29 `Merge agent/cardsweep: Merge branch 'main' into cardsweep` (cardsweep)
 - e26aa7093 11-30 18:27 `Merge branch 'main' into cardsweep` (-)
 - 60d619327 11-30 18:05 `Merge agent/forkauditb: forkaudit: reword leak hits to roles, add card with branch key` (forkauditb)
@@ -197,6 +199,4 @@
 - bef6b4029 11-30 17:11 `Merge agent/licchk: licchk: licence checklist for the standalone bundle (TASK-1408)` (licchk)
 - 0b020512e 11-30 16:48 `Merge agent/standalone: standalone: research doc, one stand-alone d.idle app without a container` (standalone)
 - 23860be29 11-30 16:00 `Merge agent/questpoints: Merge origin/main into agent/questpoints; questGaps empty, Sorceress fire table spends Radament and Izual too` (questpoints)
-- 5b6ae318a 11-30 15:56 `Merge origin/main into agent/questpoints; questGaps empty, Sorceress fire table spends Radament and Izual too` (-)
-- 4f3bca446 11-30 14:35 `Merge agent/pickitfix: Merge branch 'main' into pickitfix` (pickitfix)
 <!-- statusgen:end -->
