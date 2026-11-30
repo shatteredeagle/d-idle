@@ -1,6 +1,7 @@
 package leveler
 
 import (
+	"reflect"
 	"strings"
 	"testing"
 
@@ -287,5 +288,15 @@ func TestFreeChoicePoint(t *testing.T) {
 	acts = u.Plan(b, h, v3Rule, nil, p)
 	if len(acts) != 1 || acts[0].Skill != "Charged Bolt" {
 		t.Fatalf("plan after the choice: %v", acts)
+	}
+}
+
+// Skill points are never gated by an unlock (user decision 2026-11-30): the Leveler has no option that could carry one.
+func TestLevelerOptionsCarryNoUnlockGate(t *testing.T) {
+	ot := reflect.TypeOf(Options{})
+	for _, f := range []string{"Unlocks", "Progress"} {
+		if _, ok := ot.FieldByName(f); ok {
+			t.Fatalf("Options.%s would gate skill points by event", f)
+		}
 	}
 }
