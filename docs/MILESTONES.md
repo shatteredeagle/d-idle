@@ -31,33 +31,33 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 40 | 10 | 1 | 1 | 28 | 0 | 0 | 25% | 2026-11-30 | 4 | TASK-1240 paladinlate, TASK-1245 imgroll4 |
+| (none) no milestone | 40 | 12 | 0 | 0 | 28 | 0 | 0 | 30% | 2026-11-30 | 1 | - |
 | m-4 Find the fun | 91 | 75 | 0 | 0 | 1 | 0 | 7 | 82% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
-| m-5 Vault tabs | 33 | 7 | 0 | 0 | 24 | 0 | 2 | 21% | 2026-11-30 | 5 | TASK-1333 fam-vaulttabs, TASK-1346 vaultart |
+| m-5 Vault tabs | 33 | 8 | 0 | 0 | 24 | 0 | 1 | 24% | 2026-11-30 | 4 | TASK-1333 fam-vaulttabs |
 | m-6 Combat loadout | 23 | 15 | 0 | 0 | 8 | 0 | 0 | 65% | 2026-11-30 | 0 | - |
 | m-8 Fork and upstream sync | 14 | 5 | 0 | 0 | 9 | 0 | 0 | 36% | 2026-11-30 | 0 | - |
-| m-10 Backlog and merge tooling | 21 | 10 | 0 | 0 | 11 | 0 | 0 | 48% | 2026-11-30 | 1 | - |
+| m-10 Backlog and merge tooling | 22 | 11 | 0 | 0 | 11 | 0 | 0 | 50% | 2026-11-30 | 1 | - |
 | m-12 Sandboxes and autodeploy | 26 | 21 | 0 | 0 | 4 | 0 | 1 | 81% | 2026-11-30 | 3 | TASK-998 flipwave2 |
-| m-15 Town and economy | 57 | 38 | 0 | 0 | 9 | 0 | 6 | 67% | 2026-11-30 | 18 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-17 Combat (legacy) | 85 | 56 | 1 | 0 | 10 | 0 | 17 | 66% | 2026-11-30 | 45 | TASK-1249 fightrowdiag, TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions |
+| m-15 Town and economy | 57 | 40 | 0 | 0 | 9 | 0 | 4 | 70% | 2026-11-30 | 16 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-17 Combat (legacy) | 85 | 63 | 0 | 0 | 10 | 0 | 11 | 74% | 2026-11-30 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 59 | 53 | 0 | 0 | 4 | 0 | 2 | 90% | 2026-11-30 | 3 | TASK-1334 fam-vaultv, TASK-420 stashany |
-| m-21 Bot core and arbiter | 132 | 86 | 0 | 0 | 33 | 0 | 10 | 65% | 2026-11-30 | 34 | TASK-973 arbmig, TASK-981 ticklog, TASK-1034 arbloop |
-| m-24 Research and reviews | 51 | 35 | 0 | 0 | 11 | 0 | 4 | 69% | 2026-11-30 | 12 | TASK-1119 live1, TASK-1159 decisions, TASK-1378 sorcguides |
-| m-26 Skill proof | 30 | 2 | 0 | 0 | 5 | 0 | 23 | 7% | 2026-11-30 | 67 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1295 skp-amazon-default |
+| m-21 Bot core and arbiter | 132 | 93 | 0 | 0 | 33 | 0 | 3 | 70% | 2026-11-30 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
+| m-24 Research and reviews | 51 | 37 | 0 | 0 | 11 | 0 | 2 | 73% | 2026-11-30 | 9 | TASK-1159 decisions, TASK-1378 sorcguides |
+| m-26 Skill proof | 30 | 3 | 0 | 0 | 5 | 0 | 22 | 10% | 2026-11-30 | 66 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1295 skp-amazon-default |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
-| m-9 Dark ledger closeout | 36 | 14 | 0 | 0 | 21 | 0 | 1 | 39% | 2026-11-29 | 4 | TASK-1110 led1 |
+| m-9 Dark ledger closeout | 36 | 15 | 0 | 0 | 21 | 0 | 0 | 42% | 2026-11-29 | 3 | - |
 | m-11 Legit hero generator and test heroes | 16 | 10 | 0 | 0 | 5 | 0 | 1 | 62% | 2026-11-29 | 3 | TASK-1151 d2tools |
 | m-13 Dark ledger | 25 | 9 | 0 | 0 | 0 | 11 | 0 | 36% | 2026-11-29 | 16 | - |
-| m-14 Proving Ground and lab | 109 | 91 | 0 | 0 | 6 | 0 | 10 | 83% | 2026-11-28 | 22 | TASK-738 pgtaps, TASK-744 pgpage, TASK-337 campaign1 |
-| m-16 Quests and navigation | 107 | 88 | 0 | 0 | 9 | 0 | 9 | 82% | 2026-11-28 | 17 | TASK-983 bsmdef, TASK-1141 navdodge, TASK-680 cainfix3 |
-| m-22 Agency, ladder and epics | 42 | 18 | 0 | 0 | 1 | 0 | 18 | 43% | 2026-11-28 | 117 | TASK-984 agencyp1b, TASK-1143 replan, TASK-936 epic-act1 |
-| m-18 Upstream PRs (decomp) | 100 | 98 | 0 | 0 | 0 | 0 | 2 | 98% | 2026-11-27 | 3 | TASK-683 decomp43, TASK-45 upstream-next |
+| m-14 Proving Ground and lab | 109 | 98 | 0 | 0 | 6 | 0 | 3 | 90% | 2026-11-28 | 11 | TASK-756 pgearned, TASK-1107 act2night, TASK-1108 townnight |
+| m-16 Quests and navigation | 107 | 96 | 0 | 0 | 9 | 0 | 1 | 90% | 2026-11-28 | 8 | TASK-983 bsmdef |
+| m-22 Agency, ladder and epics | 42 | 21 | 0 | 0 | 1 | 0 | 15 | 50% | 2026-11-28 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
+| m-18 Upstream PRs (decomp) | 100 | 99 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-11-27 | 2 | TASK-45 upstream-next |
 | m-23 Lab ops and tooling | 15 | 13 | 0 | 0 | 1 | 0 | 1 | 87% | 2026-11-27 | 4 | TASK-745 mgonejob |
-| m-19 Watch screen and UI | 117 | 113 | 0 | 0 | 1 | 0 | 3 | 97% | 2026-11-23 | 4 | TASK-472 uib9, TASK-424 uis1, TASK-454 uis6 |
-| m-25 Fidelity gates | 24 | 15 | 0 | 0 | 0 | 0 | 2 | 62% | 2026-11-22 | 8 | TASK-216 ready-audit, TASK-330 zealdiff |
-| m-1 Friends build | 53 | 44 | 0 | 0 | 1 | 0 | 4 | 83% | 2026-11-16 | 21 | TASK-120 ghcrpublish, TASK-29 testerpack, TASK-48 onboardtour |
+| m-19 Watch screen and UI | 117 | 116 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-11-23 | 0 | - |
+| m-25 Fidelity gates | 24 | 16 | 0 | 0 | 0 | 0 | 1 | 67% | 2026-11-22 | 7 | TASK-216 ready-audit |
+| m-1 Friends build | 53 | 46 | 0 | 0 | 1 | 0 | 2 | 87% | 2026-11-16 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
-| m-0 Gate 2 pass | 17 | 15 | 0 | 0 | 0 | 0 | 2 | 88% | 2026-11-07 | 2 | TASK-39 earlydeath13, TASK-40 tpreserve-live |
+| m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |
 
 Look one up: `python3 -I tools/backlog/milestones.py`, `backlog milestone list`, or `backlog task list -m <id> --plain`.
