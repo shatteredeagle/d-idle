@@ -65,7 +65,6 @@
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
 | d2tools | proposed | - | `docs/research/d2-tooling-landscape-2026-11-28.md` | - |
 | decisions | proposed | - | `docs/decisions.md`<br>`docs/process/test-heroes.md`<br>`docs/probes/test-characters.md` | - |
-| twinsafe | proposed | - | `internal/vaultkeep/twins.go`<br>`internal/vaultkeep/twins_test.go`<br>`internal/vaultkeep/keep.go`<br>`internal/vaultkeep/sell.go`<br>`internal/vaultkeep/carry.go`<br>`internal/vaultkeep/equip.go` | - |
 | paladinlate | in-progress | - | `cmd/d2scenario/run.go`<br>`cmd/d2scenario/herostage_test.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/fromsavefile_test.go`<br>`tools/provingground/scenarios/loadout.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`docs/probes/paladin-late-proof-2026-11-29.md`<br>`docs/probes/paladinlate/`<br>`docs/probes/paladinproof/attrib.py`<br>`docs/probes/test-characters.md`<br>`docs/process/test-heroes.md` | `instance:pg-slots` |
 | imgroll4 | queued | - | `docs/probes/image-rollout4-2026-11-29.md` | - |
 | fightrowdiag | in-progress | - | `docs/probes/fight-row-rebase-2026-11-29.md` | - |
@@ -76,8 +75,6 @@
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
 | skp-paladin-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-cold | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
-| skb-paladin-dead | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/`<br>`docs/probes/` | - |
-| skb-sorc-lightning | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/leveler/`<br>`docs/probes/` | - |
 | skp-amazon-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-amazon-javelin | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-amazon-multishot | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
@@ -105,7 +102,10 @@
 | fam-town | proposed | - | `backlog/` | - |
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
+| vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
+| builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -223,14 +223,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- c1a20ae35 11-30 00:15 `Merge agent/paladinrerun: Merge branch 'main' into paladinrerun` (paladinrerun)
-- c6eb62fc1 11-30 00:13 `Merge branch 'main' into paladinrerun` (-)
-- 38f1d831d 11-30 00:13 `Merge agent/vaultflip4: vaultflip4: canary window clean` (vaultflip4)
-- 299523283 11-29 23:34 `Merge agent/loadoutlanes: loadoutlanes: fixtures and click flows (lanes, lanesopen, lanessorc), stub-DOM test, docs, cards, pictures` (loadoutlanes)
-- d7019f4d5 11-29 23:12 `Merge agent/plateau2: Merge branch 'main' into plateau2` (plateau2)
-- c89032bc6 11-29 23:11 `Merge agent/ladderlive: Merge branch 'main' into ladderlive` (ladderlive)
-- 48a25cdf1 11-29 23:09 `Merge branch 'main' into plateau2` (-)
-- efd0aad59 11-29 23:09 `Merge branch 'main' into ladderlive` (-)
-- 893d92d2b 11-29 23:09 `Merge agent/prfinal2: Merge branch 'main' into prfinal2` (prfinal2)
-- dec8a37fd 11-29 23:07 `Merge branch 'main' into prfinal2` (-)
+- 94436f429 11-30 13:11 `Merge agent/builds-ama-ass-bar: Merge branch 'main' into builds-ama-ass-bar` (builds-ama-ass-bar)
+- 1e9c118f1 11-30 13:11 `Merge agent/builds-sor-pal: Merge branch 'main' into builds-sor-pal` (builds-sor-pal)
+- ece57e24c 11-30 13:11 `Merge agent/builds-dru-nec: Merge branch 'main' into builds-dru-nec` (builds-dru-nec)
+- 98abff8e1 11-30 13:11 `Merge agent/guides-general: Merge branch 'main' into guides-general` (guides-general)
+- f74f5cc55 11-30 13:07 `Merge branch 'main' into builds-ama-ass-bar` (-)
+- 378fa9371 11-30 13:07 `Merge branch 'main' into builds-sor-pal` (-)
+- 522f1d8a0 11-30 13:07 `Merge branch 'main' into builds-dru-nec` (-)
+- f0d3ee10b 11-30 13:07 `Merge branch 'main' into guides-general` (-)
+- 2553fede9 11-30 12:54 `Merge agent/guides-dru-nec: Merge branch 'main' into guides-dru-nec` (guides-dru-nec)
+- 40a1d777f 11-30 12:53 `Merge branch 'main' into guides-dru-nec` (-)
 <!-- statusgen:end -->

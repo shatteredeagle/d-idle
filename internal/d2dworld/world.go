@@ -66,6 +66,12 @@ type Options struct {
 	// nothing; a few hundred ticks did), so Sleep must advance the game (d2dwalk passes the Pacer's). 0: no wait; the
 	// pending retries of Update look again later, and nav may give up on an exit before the neighbour exists.
 	LinkWait time.Duration
+	// LinkAbort, when set, is asked about once per poll of the wait; a non-empty answer ends the wait at once and is
+	// logged (the bot passes a danger check, so a hero among hostiles gets back to its fight and safety loops instead
+	// of idling; the pending retries of Update look again later).
+	LinkAbort func() string
+	// LinkIdle ends the wait when the neighbour list has not changed for this long (wall time); 0: only LinkWait ends it.
+	LinkIdle time.Duration
 	// LayoutRead reports whether the fork's read-only "debug levelmap" feeds the level's presets and room rows (knob
 	// quests.layoutRead, ADR 0022); nil or false: today's behaviour, the verb is never sent.
 	LayoutRead func() bool
@@ -89,8 +95,9 @@ type World struct {
 
 	// Diagnostics for tools and tests.
 	GridFetches     int
-	LastLinked      []int // levels the last neighbour list named (diagnostics)
-	LinkPolls       int   // neighbour-list polls made while waiting on arrival (LinkWait)
+	LastLinked      []int  // levels the last neighbour list named (diagnostics)
+	LinkPolls       int    // neighbour-list polls made while waiting on arrival (LinkWait)
+	LinkEnd         string // why the last wait ended: linked, timeout, idle, canceled or the LinkAbort reason
 	LastGridErr     error
 	LastGridNote    string
 	LastTriggerNote string
@@ -246,7 +253,7 @@ func (w *World) update(ctx context.Context, force bool) (d2map.State, error) {
 		if st.LevelChanged && l.pending > 0 && w.o.LinkWait > 0 {
 			t0 := time.Now()
 			w.waitLinked(ctx, l)
-			w.logf("d2dworld: link wait over after %v, %d polls: %s (pending %d, linked %v)", time.Since(t0).Round(time.Millisecond), w.LinkPolls, w.LastBorderNote, l.pending, w.LastLinked)
+			w.logf("d2dworld: link wait over after %v, %d polls: %s (pending %d, linked %v, ended by %s)", time.Since(t0).Round(time.Millisecond), w.LinkPolls, w.LastBorderNote, l.pending, w.LastLinked, w.LinkEnd)
 		}
 	}
 	return st, nil
@@ -260,11 +267,25 @@ func (w *World) waitLinked(ctx context.Context, l *lvl) {
 	if sleep == nil {
 		sleep = time.Sleep
 	}
-	end := time.Now().Add(w.o.LinkWait)
+	start := time.Now()
+	end := start.Add(w.o.LinkWait)
+	lastChange := start
 	stale := false // the list changed and the level was not refetched yet
+	w.LinkEnd = "timeout"
 	for time.Now().Before(end) && ctx.Err() == nil {
 		if l.pending == 0 || (l.unlinked == 0 && !stale) {
+			w.LinkEnd = "linked"
 			return // done, or everything is linked and a refetch after the last link still shows closed walls
+		}
+		if w.o.LinkIdle > 0 && time.Since(lastChange) >= w.o.LinkIdle {
+			w.LinkEnd = "idle"
+			return
+		}
+		if w.o.LinkAbort != nil {
+			if why := w.o.LinkAbort(); why != "" {
+				w.LinkEnd = why
+				return
+			}
 		}
 		sleep(500 * time.Millisecond)
 		w.LinkPolls++
@@ -272,11 +293,15 @@ func (w *World) waitLinked(ctx context.Context, l *lvl) {
 		w.borders(ctx, l)
 		if len(w.LastLinked) != before {
 			stale = true
+			lastChange = time.Now()
 		}
 		if stale && l.unlinked == 0 || stale && w.LinkPolls%20 == 0 {
 			w.fetch(ctx, l, l.m.Rect, l.fetchedP)
 			stale = false
 		}
+	}
+	if ctx.Err() != nil {
+		w.LinkEnd = "canceled"
 	}
 }
 

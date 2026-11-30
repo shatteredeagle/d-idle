@@ -2,11 +2,13 @@ package bot
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/input"
+	"d2lod-bot/internal/leveler"
 	"d2lod-bot/internal/resource"
 	"d2lod-bot/internal/task"
 )
@@ -58,8 +60,14 @@ func (r *Runner) pointsStep(ctx context.Context, snap *d2.Snapshot, c control) b
 	}
 	l.pointsTryAt = now
 	before := p.StatPoints + p.SkillPoints
+	busy := false
 	r.do(ctx, c, StateInTown, "Spending stat and skill points", sec(r.cfg.TownTimeoutSec), "level up", func(ctx context.Context) error {
-		return r.d.Leveler.Spend(ctx, snap)
+		err := r.d.Leveler.Spend(ctx, snap)
+		if errors.Is(err, leveler.ErrBusy) {
+			busy = true // a fight showed up between the check and the spend: not a failure, retry when calm
+			return nil
+		}
+		return err
 	})
 	after := before
 	if s := r.poll(); s != nil && s.Player != nil {
@@ -70,6 +78,7 @@ func (r *Runner) pointsStep(ctx context.Context, snap *d2.Snapshot, c control) b
 		l.pointsFails, l.pointsTryAt = 0, time.Time{}
 	case after < before: // partial: try the rest soon
 		l.pointsFails, l.pointsTryAt = 0, time.Time{}
+	case busy: // the retry gap still applies (pointsTryAt), but a fight never freezes the level
 	default:
 		l.pointsFails++
 		l.pointsFailLvl = p.Level

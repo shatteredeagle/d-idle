@@ -113,16 +113,18 @@
   {
    "area": 27,
    "name": "Outer Cloister",
-   "enter_clvl": 12,
-   "leave_clvl": 16,
-   "purpose": "Outer Cloister WP (Monastery)"
+   "enter_clvl": 18,
+   "melee_enter_clvl": 12,
+   "leave_clvl": 18,
+   "purpose": "Outer Cloister WP (Monastery); casters enter at 18 (d2-sme EXP 2026-11-30, docs/research/sorc-clvl16-plateau.md finding 3: a cold Sorceress lost 100-190 of ~190 life here and in the Barracks at clvl 15-16), melee classes keep 12"
   },
   {
    "area": 29,
    "name": "Jail 1",
-   "enter_clvl": 13,
-   "leave_clvl": 16,
-   "purpose": "Jail Level 1 (Normal monster level 10, V levels.txt): Jail WP; fallback XP area while Andariel waits for her kit"
+   "enter_clvl": 18,
+   "melee_enter_clvl": 13,
+   "leave_clvl": 18,
+   "purpose": "Jail Level 1 (caster entry 18, same d2-sme EXP; melee keep 13) (Normal monster level 10, V levels.txt): Jail WP; fallback XP area while Andariel waits for her kit"
   },
   {
    "area": 35,

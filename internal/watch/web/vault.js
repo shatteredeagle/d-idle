@@ -5,7 +5,7 @@
 // Reveal and Sell (slice V6) also only queue: the price is shown before the click (revealPlan) and the states come from the GET. The grid and the tooltip are the inventory page's (components.css cells, inventory-tip.js,
 // fed the rows as an inventory view); every text comes from /watch/vault.json or the API and goes in through textContent.
 // Every press is read back: the list is fetched again and what it says is what the page shows.
-import { PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, equipUpgradeWord, artKey, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
+import { PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, equipUpgradeWord, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
 
 export const ROUTE = '/api/vault';
 const POLL_MS = 6000;
@@ -203,9 +203,8 @@ export function mountVault(d) {
   // quick filter chips: one tap for a slot (card mobilequests). A chip is the Type filter with a name and a count; the slot list is data (vault.json "slots").
   const slotRow = el('div', 'vt-slots'); slotRow.setAttribute('role', 'group'); slotRow.dataset.hscroll = ''; // a row that scrolls sideways on purpose (the slot chips)
    slotRow.setAttribute('aria-label', T.slotsLabel || ''); slotRow.hidden = !(T.slots && T.slots.length);
-  const SLOT_KEY = 'vt-slot';
-  const slotStore = (v) => { try { if (v === undefined) return localStorage.getItem(SLOT_KEY) || ''; localStorage.setItem(SLOT_KEY, v); } catch (e) { /* storage blocked */ } return ''; };
-  function pickSlot(id) { S.f.type = id; slotStore(id); changed(); }
+  // The slot is NOT remembered between loads (user decision 2026-11-30): a stored slot silently dimmed the whole vault on a phone.
+  function pickSlot(id) { S.f.type = id; changed(); }
   function drawSlots() {
     const n = {}; (S.facets.types || []).forEach((t) => { n[t.id] = t.n; });
     slotRow.replaceChildren();
@@ -213,7 +212,21 @@ export function mountVault(d) {
     slotRow.appendChild(mk('', T.slotAll || 'All'));
     (T.slots || []).forEach((s) => { if (n[s.id] || S.f.type === s.id) slotRow.appendChild(mk(s.id, s.label, n[s.id] || 0)); });
   }
-  { const was = slotStore(); if (was && !S.f.type) S.f.type = was; }
+  // The filter bar: whenever any filter narrows the list, one 44 px button says so and clears it (the slot chips alone are easy to miss).
+  const fbar = btn('', { key: 'filter-bar', variant: 'ghost' }); fbar.classList.add('vt-fbar'); fbar.hidden = true;
+  fbar.addEventListener('click', () => resetFilters());
+  function filterWhat() {
+    const f = S.f, p = [];
+    if (f.q && f.q.trim()) p.push('"' + f.q.trim() + '"');
+    if (f.quality && f.quality.length) p.push(f.quality.map((n) => T.qualities[n] || n).join('/'));
+    if (f.kind) p.push((S.facets.kinds.find((k) => k.id === f.kind) || {}).label || f.kind);
+    if (f.type) p.push(((T.slots || []).find((x) => x.id === f.type) || {}).label || f.type);
+    if (Number(f.ilvlMin) > 0 || Number(f.ilvlMax) > 0) p.push(T.ilvlMin + ' ' + (f.ilvlMin || 0) + (Number(f.ilvlMax) > 0 ? '-' + f.ilvlMax : '+'));
+    if (f.sockets !== '' && f.sockets != null) p.push(Number(f.sockets) === 0 ? T.socketsNone : fmt(T.socketsN, { n: f.sockets }));
+    if (f.eth) p.push(T.ethLabel); if (f.unid) p.push(T.unidLabel); if (f.pinned) p.push(T.pinnedLabel);
+    if (f.state) p.push(f.state === 'kept' ? T.stateKept : f.state === 'discarded,trimmed' ? T.stateGone : T.stateAll);
+    return p.join(', ');
+  }
   const page = el('div', 'vt-page');
   tools.append(slotRow, search, ftoggle, sortSel, viewBtn, selBtn, markChip, identB, sellAllB);
   const identWhys = el('div', 'vt-whys'); // the reasons of Identify all and Sell all, under the toolbar
@@ -225,7 +238,7 @@ export function mountVault(d) {
   const tabCtl = el('div', 'vt-tabctl'); tabCtl.dataset.key = 'tab-ctl';
   tabBar.append(tabStrip, tabCtl);
   const floatG = el('div', 'vt-float'); floatG.hidden = true; floatG.setAttribute('aria-hidden', 'true'); // follows the pointer during a drag
-  page.append(head, banner, tabBar, tools, identWhys, saChip, filters, bar, body, floatG);
+  page.append(head, banner, tabBar, tools, fbar, identWhys, saChip, filters, bar, body, floatG);
   root.replaceChildren ? root.replaceChildren(page, sheetWrap) : (root.appendChild(page), root.appendChild(sheetWrap));
 
   // ---- loading ----
@@ -328,6 +341,7 @@ export function mountVault(d) {
     ftoggle.setAttribute('aria-expanded', String(S.fopen));
     filters.dataset.open = S.fopen ? '1' : '';
     clear.hidden = n === 0;
+    fbar.hidden = n === 0; if (n) fbar.textContent = fmt(T.filterBar, { what: filterWhat() });
   }
   const sockOpts = () => {
     sockSel.replaceChildren();
@@ -588,7 +602,7 @@ export function mountVault(d) {
   if (win && win.addEventListener) win.addEventListener('scroll', saDisarm, { passive: true });
 
   function cellLabel(it) {
-    const bits = [it.name, T.qualities[it.q] || it.quality, fmt(T.ilvl, { n: it.ilvl })];
+    const bits = [it.name || TT.noName, T.qualities[it.q] || it.quality, fmt(T.ilvl, { n: it.ilvl })];
     if (!it.identified) bits.push(T.unidTag);
     if (it.pin) bits.push(T.pinTag);
     if (it.ethereal) bits.push(T.ethTag);
@@ -612,7 +626,7 @@ export function mountVault(d) {
       im.addEventListener('error', () => { im.remove(); b.classList.remove('has-art'); });
       b.appendChild(im); b.classList.add('has-art');
     }
-    b.appendChild(el('span', 'vt-name', it.name));
+    b.appendChild(el('span', 'vt-name', it.name || TT.noName));
     const tags = el('span', 'vt-tags');
     if (it.pin) { const t = el('b', 'vt-tag', 'P'); t.dataset.tag = 'pin'; tags.appendChild(t); }
     if (it.ethereal) { const t = el('b', 'vt-tag', 'E'); t.dataset.tag = 'eth'; tags.appendChild(t); }
@@ -743,7 +757,7 @@ export function mountVault(d) {
   function drawDetail() {
     const fk = doc.activeElement && aside.contains && aside.contains(doc.activeElement) && doc.activeElement.dataset ? doc.activeElement.dataset.key : ''; // a redraw must not drop the focus (the Compare press loads data and draws again)
     aside.replaceChildren();
-    const it = S.items.find((x) => x.id === S.detailId);
+    const it = S.items.find((x) => x.id === S.detailId) || (S.dimRow && S.dimRow.id === S.detailId ? S.dimRow : null);
     if (gridTab() && (!it || (S.peek && S.peek.id !== S.detailId))) return drawPeek(S.peek);
     aside.hidden = !it; body.dataset.detail = it ? '1' : ''; // docked (wide) or a bottom sheet (phone) only while an item is open; the grid has the width otherwise
     if (!it) return;
@@ -950,13 +964,14 @@ export function mountVault(d) {
   function openDetail(id) {
     S.detailId = id; S.detail = null; S.follow = 3;
     drawList(); drawDetail();
-    d.get('/api/vault/item/' + encodeURIComponent(id)).then((j) => { if (j && j.item && S.detailId === id) { S.detail = j; drawDetail(); } });
+    d.get('/api/vault/item/' + encodeURIComponent(id)).then((j) => { if (j && j.item && S.detailId === id) { S.detail = j; if (!S.items.some((x) => x.id === id)) S.dimRow = j.item; drawDetail(); } });
   }
-  function cellOf(target) { return target && target.closest ? target.closest('.vt-cell') : null; }
+  function cellOf(target) { return target && target.closest ? target.closest('.vt-cell') || target.closest('.vt-dimcell') : null; }
+  const isDim = (c) => (' ' + (c.className || '') + ' ').includes(' vt-dimcell ');
   let lpTimer = null, lpFired = false;
   grid.addEventListener('pointerdown', (e) => {
     const c = cellOf(e.target); lpFired = false;
-    if (!c || (e.pointerType === 'mouse' && e.button !== 0) || !d.later) return;
+    if (!c || isDim(c) || (e.pointerType === 'mouse' && e.button !== 0) || !d.later) return;
     lpTimer = d.later(() => { lpTimer = null; lpFired = true; S.sel.toggle(c.dataset.vid); drawBar(); drawList(); }, LONG_PRESS_MS);
   });
   const endPress = () => { if (lpTimer && d.clear) d.clear(lpTimer); lpTimer = null; };
@@ -974,6 +989,7 @@ export function mountVault(d) {
     if (DR.swallow) { DR.swallow = false; e.preventDefault(); return; } // the click that ends a drag
     if (lpFired) { lpFired = false; e.preventDefault(); return; }
     const id = c.dataset.vid;
+    if (isDim(c)) { openDetail(id); return; } // not in the loaded list, so never selected, only opened
     if (e.shiftKey) S.sel.range(order(), id);
     else if (e.ctrlKey || e.metaKey || S.sel.mode) S.sel.toggle(id);
     else { openDetail(id); return; }
@@ -1555,7 +1571,15 @@ export function mountVault(d) {
       const i = idx.get(p.ids[0]);
       let b;
       if (i === undefined) { // the search or a quick filter left this one out: drawn dim, so the tab still shows what takes its cells
-        b = el('span', 'vt-dimcell', p.code); b.setAttribute('role', 'img'); b.setAttribute('aria-label', p.code + ', ' + TT.dimmed);
+        const face = placeFace(p, TT.noName);
+        b = el('button', 'vt-dimcell'); b.type = 'button'; b.dataset.vid = p.ids[0]; b.setAttribute('aria-label', face.name + ', ' + TT.dimmed); // dim is only how it looks: it still opens like any item
+        const nm = el('span', 'vt-name', face.name);
+        if (face.key) { // the icon fills the footprint; a failed load shows the name
+          const im = el('img', 'ico'); im.setAttribute('alt', ''); im.setAttribute('src', '/watch/art/' + face.key + '.png');
+          im.addEventListener('error', () => { im.remove(); b.classList.remove('has-art'); });
+          b.appendChild(im); b.classList.add('has-art');
+        }
+        b.appendChild(nm);
       } else b = cell(S.items[i], i + 1, true);
       b.dataset.place = String(k); b.dataset.ids = p.ids.join(' ');
       b.style.gridColumn = (p.at.x + 1) + ' / span ' + p.at.w; b.style.gridRow = (p.at.y + 1) + ' / span ' + p.at.h;
@@ -1584,7 +1608,7 @@ export function mountVault(d) {
     const base = { down: true, on: false, kb: false, sx: e.clientX, sy: e.clientY, at: null, fit: '', over: '', gx: 0, gy: 0, from: '', item: null, onMoved: null, zone: null, shelf: false };
     if (p) {
       const cl = cellAt(grid.getBoundingClientRect(), t.cols, t.rows, e.clientX, e.clientY);
-      Object.assign(DR, base, { ids: unitIds(p, e.shiftKey), code: p.code, w: p.at.w, h: p.at.h, origin: { x: p.at.x, y: p.at.y }, gx: cl ? cl.x - p.at.x : 0, gy: cl ? cl.y - p.at.y : 0,
+      Object.assign(DR, base, { ids: unitIds(p, e.shiftKey), code: p.code, label: p.name, w: p.at.w, h: p.at.h, origin: { x: p.at.x, y: p.at.y }, gx: cl ? cl.x - p.at.x : 0, gy: cl ? cl.y - p.at.y : 0,
         from: 'tab', item: S.items.find((x) => x.id === p.ids[0]) || null });
     } else if (!t && e.pointerType !== 'touch') { // the list or the Old vault: a mouse drag onto a tab label (a touch scrolls the list; the card has Move)
       const it = S.items.find((x) => x.id === c.dataset.vid);
@@ -1687,7 +1711,7 @@ export function mountVault(d) {
     const t = gridTab(), r = t && grid.getBoundingClientRect ? grid.getBoundingClientRect() : null;
     const cs = r && r.width > 0 ? r.width / t.cols : 44;
     floatG.hidden = false;
-    floatG.textContent = DR.item ? DR.item.name : DR.code;
+    floatG.textContent = DR.item ? DR.item.name : (DR.label || TT.noName);
     floatG.style.setProperty('--vt-fw', (DR.w * cs) + 'px'); floatG.style.setProperty('--vt-fh', (DR.h * cs) + 'px');
     floatG.style.setProperty('--vt-fx', (px - (DR.gx + 0.5) * cs) + 'px'); floatG.style.setProperty('--vt-fy', (py - (DR.gy + 0.5) * cs) + 'px');
   }
@@ -1738,10 +1762,10 @@ export function mountVault(d) {
     if (!p) return false;
     if (e.key === 'm' || e.key === 'M') {
       e.preventDefault();
-      Object.assign(DR, { kb: true, on: false, down: false, ids: unitIds(p, e.shiftKey), code: p.code, w: p.at.w, h: p.at.h, origin: { x: p.at.x, y: p.at.y }, at: Object.assign({}, p.at), fit: 'free', over: '' });
+      Object.assign(DR, { kb: true, on: false, down: false, ids: unitIds(p, e.shiftKey), code: p.code, label: p.name, w: p.at.w, h: p.at.h, origin: { x: p.at.x, y: p.at.y }, at: Object.assign({}, p.at), fit: 'free', over: '' });
       paintDrag();
       const it = S.items.find((x) => x.id === p.ids[0]);
-      setMsg('info', fmt(TT.picked, { name: it ? it.name : p.code }));
+      setMsg('info', fmt(TT.picked, { name: it ? it.name : (p.name || TT.noName) }));
       return true;
     }
     if (dir) {
@@ -1829,7 +1853,6 @@ async function boot() {
   const early = {};
   const get = (p) => { if (early[p]) { const e = early[p]; delete early[p]; return e; } return fetch(p, { cache: 'no-store' }).then(json).catch(() => null); };
   const f = fromQuery(location.search);
-  try { if (!f.type) f.type = localStorage.getItem('vt-slot') || ''; } catch (e) { /* storage blocked */ }
   const firstUrl = ROUTE + toQuery(f, { offset: 0, limit: Math.min(PAGE, 200), facets: true });
   early[firstUrl] = fetch(firstUrl, { cache: 'no-store' }).then(json).catch(() => null);
   const [cfg0, texts, ov] = await Promise.all([get('/api/config'), get('/watch/vault.json'), import('/watch/overlay.js').then((m) => m.overlays, () => null)]);

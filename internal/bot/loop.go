@@ -1066,13 +1066,14 @@ func (r *Runner) routeKit() (healing, mana int) {
 		return 0, 0
 	}
 	healing = t.Resource.KitMinHP + kitHealingBuffer
-	if k := r.kitPlanOf(s); k != nil {
-		healing, mana = k.Healing+kitHealingBuffer, k.Mana
+	k := r.kitPlanOf(s)
+	if k != nil {
+		healing = k.Healing + kitHealingBuffer
 		if r.andarielKitOn(s) {
 			healing = k.Healing // the boss floor is already what belt and pack carry: no buffer above it, the shop could never close it
 		}
 	}
-	return healing, mana
+	return healing, kitManaFor(s, k)
 }
 
 // antidotesWanted is the antidote stock a town visit buys: the Andariel kit once the character is within two levels of

@@ -53,15 +53,23 @@ func (u *Unlocks) RevealsHandler() http.Handler {
 	})
 }
 
+// revealAckBody is the POST body: kind "" or "ack" acknowledges, "seen" only records that the intro animation played.
+type revealAckBody struct {
+	ID   string `json:"id"`
+	Kind string `json:"kind,omitempty"`
+}
+
 type revealAckReply struct {
 	OK     bool   `json:"ok"`
+	Kind   string `json:"kind,omitempty"`
 	ID     string `json:"id,omitempty"`
 	Marked int    `json:"marked"`
 	Code   string `json:"code,omitempty"`
 	Error  string `json:"error,omitempty"`
 }
 
-// RevealsAckHandler serves POST /api/reveals/ack {id}: same gate as the other answer routes. 200 also for an overlay
+// RevealsAckHandler serves POST /api/reveals/ack {id, kind?}: kind "seen" only marks the intro played (the card stays
+// pending, card revealonce); a bot older than this change would read it as an ack, so the page checks the reply's kind. Same gate as the other answer routes. 200 also for an overlay
 // already acknowledged (marked 0); 404 unknown overlay; 409 nothing of it open yet.
 func (u *Unlocks) RevealsAckHandler(o AnswerOptions) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -69,15 +77,26 @@ func (u *Unlocks) RevealsAckHandler(o AnswerOptions) http.Handler {
 			return
 		}
 		fail := func(code int, c, msg string) { writeJSON(w, code, revealAckReply{Code: c, Error: msg}) }
-		var b unlockBuyBody
+		var b revealAckBody
 		if err := decodeSmall(r, &b); err != nil || b.ID == "" {
-			fail(http.StatusBadRequest, "body", `body must be {"id": "<overlay>"}`)
+			fail(http.StatusBadRequest, "body", `body must be {"id": "<overlay>", "kind": "ack"|"seen"}`)
 			return
 		}
-		n, err := u.Engine.Ack(b.ID)
+		var n int
+		var err error
+		switch b.Kind {
+		case "", "ack":
+			b.Kind = "ack"
+			n, err = u.Engine.Ack(b.ID)
+		case "seen":
+			n, err = u.Engine.MarkIntroSeen(b.ID)
+		default:
+			fail(http.StatusBadRequest, "kind", `kind must be "ack" or "seen"`)
+			return
+		}
 		switch {
 		case err == nil:
-			writeJSON(w, http.StatusOK, revealAckReply{OK: true, ID: b.ID, Marked: n})
+			writeJSON(w, http.StatusOK, revealAckReply{OK: true, Kind: b.Kind, ID: b.ID, Marked: n})
 		case errors.Is(err, unlock.ErrUnknownOverlay):
 			fail(http.StatusNotFound, "not-found", err.Error())
 		case errors.Is(err, unlock.ErrNotOpen):

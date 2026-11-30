@@ -192,6 +192,12 @@ export function artKey(it) {
   return 'item-' + it.art + (it.tint && TINT.test(it.tint) ? '~' + it.tint : '');
 }
 
+// placeFace is what a dimmed place (an item the search or a filter left out of the list) draws: the icon key (from the place's own art and
+// tint, sent by the server) and the item's name. It never carries the 3-letter code: no name sends the generic word.
+export function placeFace(p, generic) {
+  return { key: artKey(p), name: (p && p.name) || generic || '' };
+}
+
 // discardAsk is what the confirm sheet needs for n items: the typed number is asked above `typedAbove` items.
 export function discardAsk(n, typedAbove) { return { n, typed: n > typedAbove }; }
 

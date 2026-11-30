@@ -34,10 +34,8 @@ type Options struct {
 	DebugHold int // ms to wait before undoing a failed equip, for screenshots
 	// Dry plans and logs but never clicks.
 	Dry bool
-	// Unlocks and Progress gate skill points by quest, waypoint or boss (docs/skill-unlocks.md). Nil Unlocks: nothing is
-	// locked (fidelity and measured runs; a table with AllMetProgress is the equivalent).
-	Unlocks  *Unlocks
-	Progress *Progress
+	// No unlock option: skill points follow Skills.txt (level and prerequisites) only, never a quest or boss event (user
+	// decision 2026-11-30). The Unlocks engine (unlocks.go) stays for the automation-word schedule.
 	// Verbs spends points by a protocol verb (docs/points.md): no panel, no clicks. Nil: clicks. A verb error turns the verbs
 	// off for the rest of the run and the click path carries on, so a build without the verb costs nothing.
 	Verbs PointVerbs
@@ -180,13 +178,10 @@ type PointVerbs interface {
 	SkillPoint(ctx context.Context, skillID int) error
 }
 
-// Spend is the bot.Leveler contract: errors only for real failures.
+// Spend is the bot.Leveler contract: nil, ErrBusy (a fight is on, nothing was tried; the bot retries later and does not
+// count it as a failed attempt) or a real failure.
 func (l *Leveler) Spend(ctx context.Context, snap *d2.Snapshot) error {
-	r := l.Do(ctx, snap)
-	if errors.Is(r.Err, ErrBusy) {
-		return nil
-	}
-	return r.Err
+	return l.Do(ctx, snap).Err
 }
 
 // have builds the planner input from a snapshot and memory (base attributes, so item bonuses do not count as spent points).
@@ -304,9 +299,6 @@ func (l *Leveler) PlanFor(snap *d2.Snapshot) []Action {
 	b, err := l.buildFor(p)
 	if err != nil {
 		return nil
-	}
-	if l.o.Unlocks != nil {
-		return l.o.Unlocks.Plan(b, l.have(p), l.ruleFor(l.classCode(p.Class)), l.skipSet(p.Level), l.o.Progress)
 	}
 	return b.Plan(l.have(p), l.ruleFor(l.classCode(p.Class)), l.skipSet(p.Level))
 }

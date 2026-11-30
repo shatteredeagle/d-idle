@@ -11,7 +11,7 @@ import (
 func TestAvoidListIsPerProfile(t *testing.T) {
 	all := func(string) bool { return true }
 	for _, p := range Profiles() {
-		if p.Class == "sorceress" && (p.Build == "lightning" || p.Build == "cold") {
+		if p.Class == "sorceress" { // TASK-1294: every Sorceress build avoids the two broken lightning skills
 			if len(p.Avoid) != 2 {
 				t.Errorf("lightning avoid %v", p.Avoid)
 			}

@@ -1,19 +1,21 @@
 ---
 id: TASK-1203
 title: 'twinsafe: P1 keep mark and twin-safe vault recoveries'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T04:53:00Z'
+updated_date: '2026-11-30T13:24:00Z'
 labels:
   - bot
   - feature
 milestone: m-5
 dependencies: []
-priority: high
 parent_task_id: TASK-1333
+priority: high
 ordinal: 568000
 card: "twinsafe"
+branch: agent/twinsafe-card
 lane: next
 ship: on
 evidence: "go test ./internal/vaultkeep -run Twin (TestTwinKeepCrash, TestTwinIdenticalUnitsKeptAndCarried, TestTwinDupClaimsTheUnmarkedCopy, TestTwinEquipWearsThePlayersCopy, TestTwinSellCrash, TestTwinCarryRepair; Sorceress and Paladin); canary log line 'twinsafe: set aside'"
@@ -43,5 +45,5 @@ Card 3 of docs/design/vault-tabs-2026-11-28.md section 7 (v1 section 3.4 of docs
 - [x] #2 P1: every Keep, Equip and Sell copy created into the backpack gets the keep mark at once
 - [x] #3 Identical units: in-flight Keeps of the same content are completed only as far as the count explains
 - [x] #4 Existing vaultkeep tests pass unchanged; twin tests for Keep crash, Equip, Sell, Carry with two classes
-- [ ] #5 cmd/d2bot wiring of BotOwned (one method on equipHand) handed to the coordinator
+- [x] #5 cmd/d2bot wiring of BotOwned (equipHand.BotOwned in cmd/d2bot/vaultequip.go, already on main)
 <!-- AC:END -->

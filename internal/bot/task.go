@@ -1103,9 +1103,12 @@ func (a taskActs) Chores(ctx context.Context) error {
 	plan := a.r.fullChores("task")
 	// the route guard counts belt and pack: buy up to its minimum plus a buffer (the road drinks potions), not only to the belt plan
 	plan.KitHealing = a.r.e.Tune.Resource.KitMinHP + kitHealingBuffer
-	if k := a.r.kitPlanOf(a.r.latest()); k != nil { // town.plan >= 2: the shop buys to the plan's minima, belt plus pack
-		plan.KitHealing, plan.KitMana = k.Healing+kitHealingBuffer, k.Mana
+	s := a.r.latest()
+	k := a.r.kitPlanOf(s)
+	if k != nil { // town.plan >= 2: the shop buys to the plan's minima, belt plus pack
+		plan.KitHealing = k.Healing + kitHealingBuffer
 	}
+	plan.KitMana = kitManaFor(s, k)
 	_, err := a.r.d.Town.Chores(ctx, plan)
 	a.r.poll() // the executor confirms the step on the latest snapshot: it must see what was just bought
 	if err != nil {
@@ -1117,6 +1120,28 @@ func (a taskActs) Chores(ctx context.Context) error {
 // kitHealingBuffer is the healing potions the task chores buy above the guard minimum (U: judgment; a hero at exactly the
 // minimum drank below it on the first fight and parked the quest, Proving Ground act1.tools.malus).
 const kitHealingBuffer = 2
+
+// kitManaBuffer is kitHealingBuffer for mana: a caster that leaves town with exactly the guard minimum drinks below it in
+// the first fight and the road closes again (seed 11: 725 "mana potions < 2 (caster)" blocks, docs/research/sorc-clvl16-plateau.md).
+const kitManaBuffer = 1
+
+// kitManaFor is the mana potions a town visit buys into belt plus pack: what the guard demands plus the buffer. The guard
+// asks the plan's minimum, or task.RouteKitMana of a caster class when no plan answers; the shop used to buy nothing
+// beyond the belt plan in that second case, so the two disagreed. 0 = the guard asks none (a class without mana use, or a
+// plan without a mana line).
+func kitManaFor(s *d2.Snapshot, k *task.KitPlan) int {
+	n := 0
+	switch {
+	case k != nil:
+		n = k.Mana
+	case s != nil && s.Player != nil && s.Player.Class.Caster():
+		n = task.RouteKitMana
+	}
+	if n <= 0 {
+		return 0
+	}
+	return n + kitManaBuffer
+}
 
 // portalOnlyIdleMax bounds the LevelTo slices spent waiting in a portal-only level (2 s each).
 const portalOnlyIdleMax = 30

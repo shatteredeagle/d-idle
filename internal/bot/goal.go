@@ -955,8 +955,10 @@ func (r *Runner) routeBan(s *d2.Snapshot, target int) (int, time.Time) {
 	if err != nil {
 		return 0, time.Time{}
 	}
-	for _, h := range append(hops, target) {
-		if h == s.Player.Area || r.d.Plan.IsTown(h) || !r.routeBanned(h, target) {
+	// The door graph ignores waypoints: a hop the waypoint trip of travelTo jumps over is no walk (routeAllowed's rule).
+	jumped := r.jumpedHopsLive(s, s.Player.Area, hops)
+	for i, h := range append(hops, target) {
+		if h == s.Player.Area || r.d.Plan.IsTown(h) || !r.routeBanned(h, target) || (i < jumped && !dangerBan(r.avoidWhyOf(h))) {
 			continue
 		}
 		r.obMu.Lock()
@@ -1164,7 +1166,7 @@ func (r *Runner) target0(s *d2.Snapshot, c control) (int, bool) {
 		}
 		r.obMu.Unlock()
 		farmed := r.farmExclude(s, ex)
-		r.guardedAreasNoFarm(s, ex)
+		guardWhy := r.guardedAreasNoFarm(s, ex)
 		t := r.e.Tune.Bot
 		diff := difficultyName(p.Difficulty)
 		if diff == "normal" && r.questClaimed("den_of_evil") {
@@ -1229,7 +1231,7 @@ func (r *Runner) target0(s *d2.Snapshot, c control) (int, bool) {
 			l.run = &run
 			r.e.Log.Info("planner", "level", p.Level, "difficulty", diff, "area", step.Area, "name", step.Name, "run", run.Key, "kind", run.Kind, "why", step.Purpose)
 			r.zoneShadow(s, step.Area, diff)
-			r.e.Log.Info("farm picker", "level", p.Level, "chose", step.Area, "excluded", sortedAreas(ex), "cleared", sortedAreas(cleared), "candidates", r.d.Plan.candidateLine(diff, planClass(p.Class), p.Level, t.LevelMargin))
+			r.e.Log.Info("farm picker", "level", p.Level, "chose", step.Area, "excluded", sortedAreas(ex), "cleared", sortedAreas(cleared), "guards", guardWhy, "candidates", r.d.Plan.candidateLine(diff, planClass(p.Class), p.Level, t.LevelMargin))
 		}
 		r.e.Log.Info(levelPlanLine(p.Level, step, t.LevelMargin, t.LeaveSlack))
 		l.stepArea, l.stepLevel = step.Area, p.Level

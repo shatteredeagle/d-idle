@@ -76,7 +76,9 @@ func lightningHarness(t testing.TB, mods ...func(*env.Tuning)) *harness {
 	pr := ProfileFor(d2.Sorceress, BuildLightning)
 	saved := pr.Avoid
 	pr.Avoid = nil
-	t.Cleanup(func() { pr.Avoid = saved })
+	savedBands := pr.Bands
+	pr.Bands = append([]Band{{Attack: []string{"Lightning"}}}, pr.Bands...) // the shipped bands no longer list it
+	t.Cleanup(func() { pr.Avoid, pr.Bands = saved, savedBands })
 	unblock(t, "Lightning")
 	c := testCatalog()
 	c.Skills[49] = &data.Skill{ID: 49, Key: "Lightning", Name: "Lightning", EType: "ltng", Mana: 8, MinMana: 1}

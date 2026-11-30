@@ -266,30 +266,44 @@ func (r *Runner) guardedAreas(s *d2.Snapshot, ex map[int]bool) {
 	r.guardedAreasNoFarm(s, ex)
 }
 
-func (r *Runner) guardedAreasNoFarm(s *d2.Snapshot, ex map[int]bool) {
+// guardedAreasNoFarm is guardedAreas without the farm restriction. It returns the reason per closed guard ("route=...; forgotten=...") for the farm picker's log line.
+func (r *Runner) guardedAreasNoFarm(s *d2.Snapshot, ex map[int]bool) string {
+	var why []string
 	r.parkedBossAreas(ex)
 	if a := r.stalePackArea(s); a != 0 {
 		ex[a] = true // the pack we fled from is still there: level elsewhere until the kit is rebuilt
+		why = append(why, fmt.Sprintf("stalepack=%d", a))
 	}
 	for _, a := range []int{10, 5} { // the early road (earlyroutes.json): the level picker never offers it while it is closed
-		if r.earlyRouteWhy(s, a) != "" {
+		if w := r.earlyRouteWhy(s, a); w != "" {
 			ex[a] = true
+			why = append(why, fmt.Sprintf("early%d=%s", a, w))
 		}
 	}
 	if r.denGated(s) {
 		ex[areaDenOfEvil] = true // the Den waits for its class floor (campaign.denMinLevel*): level in Blood Moor
+		why = append(why, "den=class floor")
 	}
-	route, tower := r.routeGuardWhy(s) != "", r.towerGuardWhy(s) != ""
-	if r.barracksGuardWhy(s, int(task.Barracks)) != "" {
+	rw, tw := r.routeGuardWhy(s), r.towerGuardWhy(s)
+	route, tower := rw != "", tw != ""
+	if bw := r.barracksGuardWhy(s, int(task.Barracks)); bw != "" {
 		for a := int(task.Barracks); a <= 37; a++ {
 			ex[a] = true // the picker never offers the Barracks or what lies past it below the floor
 		}
+		why = append(why, "barracks="+bw)
 	}
 	for a := 7; a <= 37; a++ {
 		if (route && task.RouteGuarded(task.Area(a))) || (tower && task.TowerGuarded(task.Area(a))) {
 			ex[a] = true
 		}
 	}
+	if route {
+		why = append(why, "route="+rw)
+	}
+	if tw != "" {
+		why = append(why, "forgotten="+tw)
+	}
+	return strings.Join(why, "; ")
 }
 
 // guardCrowdN is the hostile count within guardCrowdRadius at which a town portal is not worth its cast time (the crowd

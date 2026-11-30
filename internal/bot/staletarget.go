@@ -68,12 +68,23 @@ func dangerBan(why string) bool { return why == "" || why == whyDeath || why == 
 // jumpedHops is how many leading hops of a walk from cur the waypoint trip of travelTo skips (0 when none): a hop
 // before the last waypoint area on the route that is far enough away to be worth the panel trip.
 func (r *Runner) jumpedHops(cur int, hops []int) int {
+	return r.jumpedHopsIf(cur, hops, func(int) bool { return true })
+}
+
+// jumpedHopsLive is jumpedHops for the target pick, where the walk is only a waypoint hop when travelTo will really
+// take it: a waypoint known inactive or lately failed (wpTripWorthTrying) is walked exit by exit.
+func (r *Runner) jumpedHopsLive(s *d2.Snapshot, cur int, hops []int) int {
+	active, known := r.activeWaypoints(s)
+	return r.jumpedHopsIf(cur, hops, func(w int) bool { return r.wpTripWorthTrying(s, w, active, known) })
+}
+
+func (r *Runner) jumpedHopsIf(cur int, hops []int, usable func(w int) bool) int {
 	if !r.d.Plan.Waypoints[cur] || !r.e.Tune.Nav.UseWaypoints {
 		return 0
 	}
 	minPath := max(2, int(r.e.Tune.Nav.WpMinDistance))
 	for i := len(hops) - 1; i >= 0; i-- {
-		if i+1 >= minPath && r.d.Plan.Waypoints[hops[i]] {
+		if i+1 >= minPath && r.d.Plan.Waypoints[hops[i]] && usable(hops[i]) {
 			return i
 		}
 	}

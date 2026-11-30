@@ -63,7 +63,7 @@ The runner's own per-assertion verdicts agree with the table (V result JSON: the
 Five of ten example skills are GREEN with zero writes (Attack, Zeal, Might, Prayer, Holy Fire). Five cannot be proven on a played or clean-created hero today, so no promotion rows were written and P2 stays closed:
 
 1. Blessed Hammer and Concentration: reachable by play (plan clvl 21 and 23), but a fresh hero reached clvl 14 to 18 in 1200 virtual minutes (about 2.3 wall hours per seed). Needs either a longer zero-write row (roughly 2000 to 2500 virtual min, U) or a lab-played save to start from, and `pre.from_save` is not wired in the runner (S `docs/process/proving-ground.md` 11).
-2. Thorns: dead in the example as data. No Paladin plan table learns it, and the ladder lists it after Might, so it is never picked while Might is known. That is a call for the example's owner (drop it from the example, or a table that learns it), not a lab gap.
+2. (Status 2026-11-30: Thorns was removed from the Paladin aura ladders by TASK-1293 and its loadout assertion rows dropped; the text below is the record as written.) Thorns: dead in the example as data. No Paladin plan table learns it, and the ladder lists it after Might, so it is never picked while Might is known. That is a call for the example's owner (drop it from the example, or a table that learns it), not a lab gap.
 3. Holy Shield: no shipped Paladin table learns it before clvl 30 (rows 24 to 30 are Blessed Hammer). Same call: change the table or the example.
 4. Charge: capability row driver `none` ("not supported yet" in the loadout design), and the gap-close code runs only with `combat.deliveryUpkeep` above 0 (dark-launch knob, default 0). Not provable on the shipped defaults until the move lane ships ON.
 

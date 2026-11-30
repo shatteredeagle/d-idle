@@ -1,6 +1,7 @@
 package leveler
 
 import (
+	"reflect"
 	"strings"
 	"testing"
 
@@ -149,7 +150,7 @@ func TestBuildV3WithUnlocks(t *testing.T) {
 	}
 }
 
-// Points are never banked: a Catacombs waypoint that is lit late moves Teleport behind Chain Lightning, every point is
+// Points are never banked: a Catacombs waypoint that is lit late moves Teleport behind the clvl 19 row (Ice Bolt), every point is
 // still spent.
 func TestLateTeleportUnlockReordersWithoutBanking(t *testing.T) {
 	u := mustUnlocks(t, "sorceress")
@@ -164,12 +165,12 @@ func TestLateTeleportUnlockReordersWithoutBanking(t *testing.T) {
 		if s == "Teleport" && ti < 0 {
 			ti = i
 		}
-		if s == "Chain Lightning" && ci < 0 {
+		if s == "Ice Bolt" && ci < 0 {
 			ci = i
 		}
 	}
 	if ci < 0 || (ti >= 0 && ti < ci) {
-		t.Fatalf("expected Chain Lightning before Teleport, got teleport at %d, chain at %d", ti, ci)
+		t.Fatalf("expected Ice Bolt (the old Chain Lightning row) before Teleport, got teleport at %d, chain at %d", ti, ci)
 	}
 }
 
@@ -287,5 +288,15 @@ func TestFreeChoicePoint(t *testing.T) {
 	acts = u.Plan(b, h, v3Rule, nil, p)
 	if len(acts) != 1 || acts[0].Skill != "Charged Bolt" {
 		t.Fatalf("plan after the choice: %v", acts)
+	}
+}
+
+// Skill points are never gated by an unlock (user decision 2026-11-30): the Leveler has no option that could carry one.
+func TestLevelerOptionsCarryNoUnlockGate(t *testing.T) {
+	ot := reflect.TypeOf(Options{})
+	for _, f := range []string{"Unlocks", "Progress"} {
+		if _, ok := ot.FieldByName(f); ok {
+			t.Fatalf("Options.%s would gate skill points by event", f)
+		}
 	}
 }

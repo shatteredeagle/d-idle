@@ -8,6 +8,51 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into builds-ama-ass-bar <!--sg:agent/builds-ama-ass-bar-->
+- Merge branch 'main' into builds-sor-pal <!--sg:agent/builds-sor-pal-->
+- Merge branch 'main' into builds-dru-nec <!--sg:agent/builds-dru-nec-->
+- Merge branch 'main' into guides-general <!--sg:agent/guides-general-->
+- Merge branch 'main' into guides-dru-nec <!--sg:agent/guides-dru-nec-->
+- Merge branch 'main' into guides-pal-bar <!--sg:agent/guides-pal-bar-->
+- Merge branch 'main' into guides-ama-ass <!--sg:agent/guides-ama-ass-->
+- Merge branch 'main' into nolocks <!--sg:agent/nolocks-->
+- Merge branch 'main' into hammerunlock <!--sg:agent/hammerunlock-->
+- sorcguides: community Sorceress leveling guides for 1.14d Normal to clvl 30 <!--sg:agent/sorcguides-->
+- buildguides: community build answers for 1.14d Normal to clvl 30 <!--sg:agent/buildguides-->
+- l1vs864: L1 versus upstream PR 864 overlap note <!--sg:agent/l1vs864-->
+- hammerorder: tick card DoD <!--sg:agent/hammerorder-->
+- Merge branch 'main' into pointsbusy <!--sg:agent/pointsbusy-->
+- Merge branch 'main' into linkwait <!--sg:agent/linkwait-->
+- Merge branch 'main' into sorcfloor <!--sg:agent/sorcfloor-->
+- Merge branch 'main' into earlydeath13 <!--sg:agent/earlydeath13-->
+- Merge branch 'main' into linkfork <!--sg:agent/linkfork-->
+- Merge branch 'main' into pal12deaths <!--sg:agent/pal12deaths-->
+- Merge branch 'main' into manakit <!--sg:agent/manakit-->
+- Merge branch 'main' into hammernocast <!--sg:agent/hammernocast-->
+- Merge branch 'main' into paladintomefix <!--sg:agent/paladintomefix-->
+- Merge branch 'main' into dpneed <!--sg:agent/dpneed-->
+- Merge branch 'main' into routeban <!--sg:agent/routeban-->
+- Merge branch 'main' into groom <!--sg:agent/groom-->
+- Merge branch 'main' into vaultfilterreset <!--sg:agent/vaultfilterreset-->
+- Merge branch 'main' into fix14c <!--sg:agent/fix14c-->
+- Merge branch 'main' into sorcplateau <!--sg:agent/sorcplateau-->
+- Merge branch 'main' into boltline <!--sg:agent/boltline-->
+- Merge branch 'main' into paladinstall <!--sg:agent/paladinstall-->
+- Merge branch 'main' into sorcrerun <!--sg:agent/sorcrerun-->
+- onboardroute: serve the tour files and fix children.find <!--sg:agent/onboardroute-->
+- Merge branch 'main' into skb-sorc-lightning-plans <!--sg:agent/skb-sorc-lightning-plans-->
+- Merge branch 'main' into dlvmark <!--sg:agent/dlvmark-->
+- Merge branch 'main' into donesweep <!--sg:agent/donesweep-->
+- Merge branch 'main' into tomeid <!--sg:agent/tomeid-->
+- Merge branch 'main' into cardsweep <!--sg:agent/cardsweep-->
+- Merge branch 'main' into skb-sorc-lightning <!--sg:agent/skb-sorc-lightning-->
+- Merge branch 'main' into zealdiff <!--sg:agent/zealdiff-->
+- Merge branch 'main' into twinsafe-card <!--sg:agent/twinsafe-card-->
+- Merge branch 'main' into vaultdim <!--sg:agent/vaultdim-->
+- Merge branch 'main' into thornsrow <!--sg:agent/thornsrow-->
+- skb-paladin-dead: drop Thorns from Paladin ladders, test profile skills against plan tables <!--sg:agent/skb-paladin-dead-->
+- Merge branch 'main' into revealonce <!--sg:agent/revealonce-->
+- vaultart: gofmt <!--sg:agent/vaultart-->
 - Merge branch 'main' into paladinrerun <!--sg:agent/paladinrerun-->
 - vaultflip4: canary window clean <!--sg:agent/vaultflip4-->
 - loadoutlanes: fixtures and click flows (lanes, lanesopen, lanessorc), stub-DOM test, docs, cards, pictures <!--sg:agent/loadoutlanes-->
