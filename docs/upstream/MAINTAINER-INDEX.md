@@ -34,13 +34,19 @@ Suggested wording, neutral: "We keep a fork of d2d for an idle-play bot. Part 1 
 | F11 | vault gold pay / credit, price | d.idle only | S to M | built, one flaky test | keep fork-only |
 | F12 | direct equip verbs | d.idle only | S to M | built | keep fork-only |
 | F13 | `--ladder-runewords` (old single row) | SUPERSEDED 2026-11-29 by L1 and L2 below | S | see L1, L2 | superseded |
-| L1 | ladder cube recipes and ladder uniques taken by default (no flag) | fidelity (single player takes them) | S | PREPARED `prep/L1` on upstream `52b4e211d`, tip `733ac11f8` (private remote), oracle 19,962 -> 19,988 / 19,990 at game type 3 ([prs/L1.md](prs/L1.md)); live check pending | PR, fidelity text, when the user says go |
-| L2 | `--ladder-runewords` | feature beyond game.exe, off by default | S | PREPARED `prep/L2` on upstream `52b4e211d`, tip `658179da7`, independent of L1 ([prs/L2.md](prs/L2.md)) | offer, expect decline |
+| L1 | ladder cube recipes and ladder uniques taken by default (no flag) | fidelity (single player takes them) | S | PREPARED `prep/L1` on upstream `52b4e211d`, tip `733ac11f8` (private remote), oracle 19,962 -> 19,988 / 19,990 at game type 3 ([prs/L1.md](prs/L1.md)); Cube half verified live in the real game 2026-11-29 (3 Dol + Chipped Emerald -> Hel Rune), unique half not tested live | PR, fidelity text, when the user says go |
+| L2 | `--ladder-runewords` | feature beyond game.exe, off by default | S | PREPARED `prep/L2` on upstream `52b4e211d`, tip `658179da7`, independent of L1 ([prs/L2.md](prs/L2.md)); premise seen live: the real game does not make Spirit in single player (2026-11-29) | offer, expect decline |
 | F14 | atomic save | data-loss fix | M | PREPARED `prep/F14-fix` (`5a66df37f`): test fails on upstream main, passes with it; presubmit --quick 0 FAIL; full presubmit pending ([prs/F14.md](prs/F14.md)) | offer first of Part 2 |
 | F15 | `cube make` dry transmute | tooling | S to M | built, not rolled out | offer after I1..I6 |
 | M1 | modding API issue: draft, not posted ([drafts/issue-modding-api.md](drafts/issue-modding-api.md)) | issue | - | draft 2026-11-29 (card modapiissue): options A-F, staged plan built on devctl | post only on the user's go; frames F1..F9 as one direction question |
 
 Sizes: S under about 100 changed lines of code, M a few hundred, L more (from the fork's diffstat, tests excluded, U as an estimate of an upstream PR).
+
+## Send order and open PRs
+
+- Open upstream now (V, 2026-11-29): F14 (atomic save) is PR #854 and F1 (lockstep clock) is PR #855, both OPEN: https://github.com/psi29a/d2decomped/pull/854 and https://github.com/psi29a/d2decomped/pull/855.
+- Send order for the rest (upstream rule: one open PR per file): 1. the item generator bundle ([prs/BUNDLE-itemgen.md](prs/BUNDLE-itemgen.md), fidelity) first. 2. L1 only after it merges (both change `rules.cpp`). 3. L2 after F1 merges (both change `apps/d2d/main.cpp`) and after L1 (both change `rules.cpp`).
+- Live evidence for L1 and L2: the real game.exe 1.14d in single player took a ladder Cube row (3 Dol + Chipped Emerald -> Hel Rune) and refused the ladder runeword Spirit (record `docs/probes/ladder-live-2026-11-29.md`); the ladder unique half is not tested live.
 
 ## Part 1: fidelity PR candidates (open only on the user's go)
 
