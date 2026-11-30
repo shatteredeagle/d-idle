@@ -144,6 +144,12 @@ def load_env(root=None):
     return env
 
 
+def _tail(text, n=400):
+    """The END of a transport's stderr: the transport banner comes first and can be any length, the real message last."""
+    text = text.strip()
+    return text if len(text) <= n else "..." + text[-n:]
+
+
 class NotReady(FlipError):
     """The container is restarting or not answering `docker exec`: a wait, not a verdict about any file."""
 
@@ -172,7 +178,7 @@ class Sandbox:
         except subprocess.TimeoutExpired:
             raise FlipError(f"{' '.join(args[:3])} timed out after {timeout}s: check D2_FLIP_RUN") from None
         if r.returncode != 0:
-            raise FlipError(f"{' '.join(args[:3])} failed: {r.stderr.strip()[:200]}")
+            raise FlipError(f"{' '.join(args[:3])} failed: {_tail(r.stderr)}")
         return r.stdout
 
     def probe(self):

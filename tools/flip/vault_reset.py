@@ -98,7 +98,7 @@ class VaultReset:
             out = self.x(["docker", "exec", self.c, self.bin, "ops", "vault", "clear", "--dir", f"{VAULTS}/{self.heroes[0]}/vault", "--reason", "probe"], timeout=30)
         except Exception as e:  # a refusal exits non-zero; the transport turns that into an error text
             out = str(e)
-        if "--confirm" not in out:
+        if "refusing without --confirm" not in out:
             raise ResetError(f"{self.bin} in {self.c} has no `ops vault clear` (release too old: update the sandbox first)")
 
     def plan(self):
