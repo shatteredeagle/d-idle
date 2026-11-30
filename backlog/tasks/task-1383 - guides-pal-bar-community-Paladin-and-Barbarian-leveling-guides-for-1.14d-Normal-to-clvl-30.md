@@ -1,10 +1,13 @@
 ---
 id: TASK-1383
-title: 'guides-pal-bar: community Paladin and Barbarian leveling guides for 1.14d Normal to clvl 30'
-status: Proposed
+title: >-
+  guides-pal-bar: community Paladin and Barbarian leveling guides for 1.14d
+  Normal to clvl 30
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:46:00Z'
+updated_date: '2026-11-30T17:58:00Z'
 labels:
   - docs
   - research
