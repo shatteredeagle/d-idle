@@ -1,10 +1,11 @@
 ---
 id: TASK-1336
 title: 'prfinal: final PR texts for the upstream feature and fidelity PRs'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-11-30T02:49:00Z'
+updated_date: '2026-11-30T03:01:00Z'
 labels:
   - docs
   - upstream-pr
