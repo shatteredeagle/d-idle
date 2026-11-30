@@ -1,6 +1,6 @@
 # Skill unlocks by quest or find (TASK-133)
 
-> status: engine and Sorceress table built and tested offline (fixtures and the real tables on the worker host); nothing here has run in a live game. Not wired into the runner yet (see "Not built"). Design: ADR 0018 item 6 and F6, `docs/research/fun-ideas.md` section 12; levels: `docs/research/skill-req-check.md` (V, from the tables).
+> status: SUPERSEDED for skill points (user, 2026-11-30): a skill is never locked by a quest, boss or find; points follow Skills.txt level and prerequisites only (the leveler has no unlock option, `TestLevelerOptionsCarryNoUnlockGate`). The unlock tables below are now the intended schedule for the AUTOMATION WORDS of a skill (loadout words, chips, amounts, advisor); that wiring is NOT built, see "Automation words: wiring gap". The engine (`internal/leveler/unlocks.go`) and the `unlocks-<class>.json` rows are kept as data and tests. The text below describes the old point gating and is history. Original: engine and Sorceress table built offline, never run live; design ADR 0018 item 6 and F6.
 
 ## What it is
 
@@ -54,3 +54,11 @@ Deviations from the veteran schedule, all because a skill is a row of the class'
 - Amazon "Slow Missiles or Critical Strike" is ambiguous in the schedule: both are locked until the Den (U, open choice).
 
 Tests (`internal/plandata/unlocks_class_test.go`): all seven files load; each class keeps its main attack, a defensive buff and an immunity skill free; at the expected event levels no row of the class's build tables is refused (`TestNoBuildRowIsRefusedByAnUnlock`; event levels are S estimates kept in the test); unknown class is an error naming it. Not verified live; the expected event levels are estimates.
+
+## Automation words: wiring gap (2026-11-30)
+
+What the rows do today: nothing at run time. `Options.Unlocks` was removed from the Leveler; no production code calls `Progress.Fire`, `Unlocks.Plan`, `FreeChoices` or `ChooseFree` (only tests), so the engine and the free-choice point (TASK-130/131) are dormant. The rows are data for the word schedule.
+
+Where words unlock today (V, code read): a word is revealed per hero by a ladder row `word.<id>` in `data/unlocks/ladder.json` (`internal/loadoutwords.Account`, via `internal/unlock`), bought once per account with stash gold, and the editor refuses with `word_locked` / `word_amount_locked` (`internal/loadout/words.go` `CheckLocked`, `CheckAmounts`; the `usable` callback is the hook point). Event firing for those rows comes from the unlock engine's own play moments, not from `leveler.Progress`.
+
+To wire: map each row's skill and event (`quest:`, `boss:`, `waypoint:`) to the ladder reveal moments of that skill's words, or make `usable` also ask `Unlocks.Unlocked(skill, progress, clvl)`. Not done: it needs a decision which words of a skill the event opens (all, or the first) and a source of `Progress` events, which the runner does not emit. A follow-up card should decide that.

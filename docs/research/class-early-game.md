@@ -1,5 +1,7 @@
 # Per-class early game (veteran estimate)
 
+> status note 2026-11-30: the unlock schedule in section 2 no longer locks skills (user decision 2026-11-30, docs/skill-unlocks.md); it is the intended schedule for the automation words only.
+
 > status: veteran estimate, not measured. Date 2026-11-07. Source: the d2-sme veteran report below, copied unchanged. Tags in the body: SRC (repo file read), EXP (veteran experience), UNSURE (not verified). Nothing here is V (verified live) except the repo facts the SME read from `internal/plandata`. The measured replacement is card `classpacing`.
 
 ## How the repo uses this
