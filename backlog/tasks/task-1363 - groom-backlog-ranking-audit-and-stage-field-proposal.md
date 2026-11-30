@@ -1,11 +1,11 @@
 ---
 id: TASK-1363
 title: 'groom: backlog ranking audit and stage-field proposal'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T14:00:00Z'
-updated_date: '2026-11-30T14:02:00Z'
+updated_date: '2026-11-30T14:23:00Z'
 labels:
   - docs
   - research

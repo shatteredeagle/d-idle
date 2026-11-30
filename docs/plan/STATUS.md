@@ -109,7 +109,6 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | fix14c | proposed | - | `internal/vaultkeep/` | - |
 | vaultfilterreset | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_tabs.mjs`<br>`internal/watch/testdata/vault_reveal.mjs` | - |
-| groom | proposed | - | `docs/research/backlog-grooming-2026-11-30.md` | - |
 | routeban | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/staletarget.go`<br>`internal/bot/geargate.go`<br>`internal/bot/routeban_test.go` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
