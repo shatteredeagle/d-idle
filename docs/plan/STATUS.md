@@ -103,7 +103,6 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
-| onboardroute | proposed | - | `internal/watch/http_view.go`<br>`internal/watch/web/onboarding.js`<br>`internal/watch/onboardingtour_test.go` | - |
 | boltline | proposed | - | `docs/research/sorc-lightning-line-fate.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | fix14c | proposed | - | `internal/vaultkeep/` | - |

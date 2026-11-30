@@ -387,13 +387,11 @@ internal/vaultkeep/  credit-runner  fix14
 internal/vaultkeep/  credit-runner  fix14c
 internal/watch/  credit-runner  vaultart
 internal/watch/areamap_test.go  credit-runner  uis6
-internal/watch/http_view.go  credit-runner  onboardroute
 internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
 internal/watch/layout_test.go  credit-runner  uis1
 internal/watch/logtab.go  credit-runner  uis6
 internal/watch/logtab_test.go  credit-runner  uis6
-internal/watch/onboardingtour_test.go  credit-runner  onboardroute
 internal/watch/onboardingtour_test.go  credit-runner  onboardtour
 internal/watch/panels.go  credit-runner  uis6
 internal/watch/policypreview_test.go  live-agent  epic-class-necromancer
@@ -413,7 +411,6 @@ internal/watch/web/layout.json  credit-runner  uis1
 internal/watch/web/layouts/  credit-runner  uis1
 internal/watch/web/layouts/cockpit.json  credit-runner  uis6
 internal/watch/web/onboarding.css  credit-runner  onboardtour
-internal/watch/web/onboarding.js  credit-runner  onboardroute
 internal/watch/web/onboarding.js  credit-runner  onboardtour
 internal/watch/web/onboarding.json  credit-runner  onboardtour
 internal/watch/web/panels/area-map/  credit-runner  uis6
