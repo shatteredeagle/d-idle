@@ -149,7 +149,7 @@ func TestBuildV3WithUnlocks(t *testing.T) {
 	}
 }
 
-// Points are never banked: a Catacombs waypoint that is lit late moves Teleport behind Chain Lightning, every point is
+// Points are never banked: a Catacombs waypoint that is lit late moves Teleport behind the clvl 19 row (Ice Bolt), every point is
 // still spent.
 func TestLateTeleportUnlockReordersWithoutBanking(t *testing.T) {
 	u := mustUnlocks(t, "sorceress")
@@ -164,12 +164,12 @@ func TestLateTeleportUnlockReordersWithoutBanking(t *testing.T) {
 		if s == "Teleport" && ti < 0 {
 			ti = i
 		}
-		if s == "Chain Lightning" && ci < 0 {
+		if s == "Ice Bolt" && ci < 0 {
 			ci = i
 		}
 	}
 	if ci < 0 || (ti >= 0 && ti < ci) {
-		t.Fatalf("expected Chain Lightning before Teleport, got teleport at %d, chain at %d", ti, ci)
+		t.Fatalf("expected Ice Bolt (the old Chain Lightning row) before Teleport, got teleport at %d, chain at %d", ti, ci)
 	}
 }
 

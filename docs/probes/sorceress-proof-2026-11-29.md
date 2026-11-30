@@ -128,3 +128,18 @@ Not provable with the shipped example, no rows: Glacial Spike (plan clvl 24; the
 | Energy Shield, Static Field | not provable | never learned by sorceress_normal30 |
 | Blizzard | not in the example | ground tuple only in the blizzard, lightning and fire profiles |
 | Lightning, Chain Lightning | not attempted | the cold profile's avoid list, unsupported on this d2d |
+
+## 9. Full row rerun after the route-guard fix (V, worker host, 2026-11-29 21:35 to 2026-11-30 03:25 EST, card sorcstall-rerun, TASK-1326)
+
+Bot at main with the route-guard fix (TASK-1325, #1793). Lab d2d: `d2d.rebase-20261130-d7e6d776-linuxbuild` (the `didle/rebase-20261130` line of `tools/fork/current-line`; the earlier sections used devp29). Command (slots 0 to 2, seeds 11 to 13, lockstep clock, nice 10, `tools/agentrun.sh sorcproof3`): `PG_DIR=<lab dir>/sorcproof3/w-fresh PG_D2D_BIN=<that binary> PG_DATA=<lab dir>/data D2D_AGENT=sorcproof3 nice -n 10 tools/provingground/run.sh -id loadout.sorceress-example-fresh -class Sorceress -parallel 3 -out <lab dir>/sorcproof3/fresh`. Fresh EARNED hero, no setup write. All three ran the full 1800 virtual minutes (no cap hit: 16300 to 20400 wall s, 5 to 6 virtual min per wall min, host load about 11 at the end).
+
+| seed | row status | writes after start | first min at clvl 13 / 15 / 16 | final clvl, xp | deaths | wall s |
+|---|---|---|---|---|---|---|
+| 11 | RED (judged) | 0 | 290 / 809 / 1275 | 16, 252730 | 0 | 20407 |
+| 12 | RED (judged) | 0 | 362 / 918 / 1651 | 16, 223358 | 8 | 19814 |
+| 13 | RED (judged) | 0 | 289 / 762 / 1499 | 16, 240405 | 0 | 16323 |
+
+- (a) The stall is gone: clvl 15 is reached at minute 760 to 920 and clvl 16 at 1275 to 1650, and 223k to 253k xp after 1800 minutes (164k, 148k, 168k at minute 700, against the old 44k per 700 min, about 3.5 times). No hero reached clvl 17 or 18. The xp rate at clvl 16 is low (seed 11: 214k at minute 1200, 234k at 1500, 253k at 1794, roughly 60 xp per minute), so a longer row is not the fix either; the Teleport level (18) is out of reach on these defaults (cause U: the farm areas at clvl 15 to 16 give little xp).
+- Catacombs 4 survival is NOT judged: no run ever entered level 37 (the minute lines show areas 1 to 10, 13, 17, 26 to 31 only; Outer Cloister 27 and Barracks 28 are the deepest places, 6 to 28 minutes). Deaths: 0 in seeds 11 and 13, 8 in seed 12 (one at clvl 10 in area 4, two in area 1, four at clvl 15 in area 27, one in area 3). Four deaths in 19 minutes of Outer Cloister is a build finding for a fresh 63-mana cold Sorceress, not a Catacombs result.
+- (b) Teleport: 0 `nav teleport` lines and 0 `skill=Teleport` lines in the three logs (it needs clvl 18, not reached). The assertion for Charged Bolt, Ice Bolt, Ice Blast, Frost Nova and Frozen Armor passes again in 3 of 3 (section 6 stands). Glacial Spike (plan clvl 24), Energy Shield and Teleport are RED. No promotion row: Teleport is not proven.
+- Follow-up needed (leveler/farming owner): why a clvl 16 Sorceress stays in the farm areas 4 to 9 and 13 and never takes the Catacombs walk the route-guard fix unblocked, and the Cloister death cluster (four deaths) in seed 12. This card does not fix it.

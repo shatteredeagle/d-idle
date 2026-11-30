@@ -3,6 +3,10 @@
   {
    "class": "sorceress",
    "build": "blizzard",
+   "avoid": [
+    "Chain Lightning",
+    "Lightning"
+   ],
    "aims": [
     {
      "name": "Blizzard",
@@ -127,25 +131,6 @@
    ],
    "bands": [
     {
-     "minLevel": 0,
-     "requires": "Chain Lightning",
-     "attack": [
-      "Chain Lightning",
-      "Lightning",
-      "Charged Bolt",
-      "Fire Bolt"
-     ]
-    },
-    {
-     "minLevel": 26,
-     "attack": [
-      "Chain Lightning",
-      "Lightning",
-      "Charged Bolt",
-      "Fire Bolt"
-     ]
-    },
-    {
      "attack": [
       "Charged Bolt",
       "Fire Bolt",
@@ -188,6 +173,10 @@
   {
    "class": "sorceress",
    "build": "fire",
+   "avoid": [
+    "Chain Lightning",
+    "Lightning"
+   ],
    "bands": [
     {
      "requires": "Fire Ball",
@@ -293,9 +282,6 @@
     },
     {
      "name": "Might"
-    },
-    {
-     "name": "Thorns"
     }
    ],
    "buffs": [
@@ -391,9 +377,6 @@
     },
     {
      "name": "Might"
-    },
-    {
-     "name": "Thorns"
     }
    ],
    "buffs": [
