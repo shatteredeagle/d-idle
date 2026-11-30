@@ -5,6 +5,8 @@ decision-makers: user (popup answers on docs/research/fun-ideas.md, 2026-11-07)
 ---
 # 0018: d.idle's loop is the Expedition Ledger; Act 1 content is the Codex; carry-over is a Hall of Fame first
 
+> status: item 6 amended 2026-11-30 (user): skills are never locked by quests, bosses or finds (Skills.txt level and prerequisites only); the unlock events now gate the automation words for a skill, see docs/skill-unlocks.md.
+
 Amends [ADR 0016](0016-automation-ladder.md) items 10, 15, 16 and 17 (fade, worth unit, pace, altar) and builds on [ADR 0017](0017-direction-fun-first-2026-11-07.md), whose direction decisions D1 to D5 stand. The design and its sources are in [research/fun-ideas.md](../research/fun-ideas.md) (sections 3 to 5, 9, 11 to 13).
 
 ## Context and Problem Statement
