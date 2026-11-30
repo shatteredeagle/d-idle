@@ -25,3 +25,6 @@ Window checks (container healthy, 0 restarts since 20:03:37 EST start, 0 ERROR o
 | 21:21 | 976 | green |
 
 Note: before the first item is stored the new vault dir is empty and `ops vault check` says `stat .../log.jsonl: no such file` (not a finding; it had log.jsonl from 20:14 on).
+| 22:04 (window end) | 1605 | green; the watcher closed the window with no revert, `loot.vaultTabs` stays 1 in tuning |
+
+Questy outcome: CLEAN (2 h, 0 restarts, 0 ERROR or SAVE FAILED, vault check 0 findings, 0 hard breaches). Writes after start: none by this tool apart from the flip itself. The canary waits for the coordinator's go.
