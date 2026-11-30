@@ -846,6 +846,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `upstream/`
 
+- [L1-vs-864.md](upstream/L1-vs-864.md): L1 versus upstream PR 864 (overlap review, 2026-11-30)
 - [MAINTAINER-INDEX.md](upstream/MAINTAINER-INDEX.md): What the d.idle fork could offer upstream: one index for the maintainer (status: current (card upstreamindex, TASK-1243, 2026-11-29). Nothing here has been posted, pushed to the GitHub...)
 
 `upstream/bodies/`

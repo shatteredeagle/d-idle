@@ -105,6 +105,7 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | hammerorder | proposed | - | `internal/plandata/build-paladin-normal30-v2.json`<br>`internal/leveler/hammerorder_test.go`<br>`internal/power/skilldamage_test.go`<br>`internal/agency/testdata/agreement.json` | - |
+| l1vs864 | proposed | - | `docs/upstream/L1-vs-864.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -222,6 +223,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 74632dd22 11-30 11:43 `Merge agent/l1vs864: l1vs864: L1 versus upstream PR 864 overlap note` (l1vs864)
 - 0111f7288 11-30 11:34 `Merge agent/hammerorder: hammerorder: tick card DoD` (hammerorder)
 - 764735437 11-30 11:12 `Merge agent/pointsbusy: Merge branch 'main' into pointsbusy` (pointsbusy)
 - c8fcfa2cb 11-30 11:12 `Merge agent/linkwait: Merge branch 'main' into linkwait` (linkwait)
@@ -231,5 +233,4 @@
 - ddbe720e1 11-30 11:00 `Merge branch 'main' into sorcfloor` (-)
 - f0cc33fc0 11-30 10:42 `Merge remote-tracking branch 'origin/main' into tmp-sorcfloor` (-)
 - c885d6742 11-30 10:32 `Merge agent/earlydeath13: Merge branch 'main' into earlydeath13` (earlydeath13)
-- 57287fa5f 11-30 10:32 `Merge agent/linkfork: Merge branch 'main' into linkfork` (linkfork)
 <!-- statusgen:end -->
