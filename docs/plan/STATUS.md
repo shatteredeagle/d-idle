@@ -105,7 +105,6 @@
 | fam-town | proposed | - | `backlog/` | - |
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
-| revealanim | proposed | - | `internal/unlock/`<br>`internal/watch/web/panels/video/`<br>`internal/watch/revealapi_test.go`<br>`internal/watch/unlock.go`<br>`internal/watch/http_view.go`<br>`internal/watch/web/reveal-fx.css`<br>`internal/watch/testdata/reveal_anim.mjs`<br>`internal/loot/vault.go`<br>`internal/loot/vaulttabs.go`<br>`internal/loot/vaulttabs_test.go`<br>`cmd/d2bot/tabwire.go`<br>`cmd/d2bot/vaultwire.go`<br>`data/unlocks/`<br>`tools/uishots/`<br>`docs/contracts/vault-tabs.md`<br>`docs/unlock-reveal.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
