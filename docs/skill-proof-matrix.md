@@ -39,11 +39,10 @@ So the friends' builds are taken as: paladin (default), sorceress/cold. Their sk
 | paladin / (default) | Blessed Hammer | attack | damage/point/repeat/attack | experimental | missing | unprovable: plan clvl 21; a fresh hero reached clvl 14 to 18 in 1200 virtual min; needs a longer row or pre.from_save (paladin-proof section 4) | friends and ours |
 | paladin / (default) | Zeal | attack | damage/unit/repeat/attack | supported | loadout.paladin-example-fresh (2026-11-29) |  | friends and ours |
 | paladin / (default) | Attack | attack | damage/unit/tap/attack | no row | loadout.paladin-example-fresh (2026-11-29) |  | friends and ours |
-| paladin / (default) | Holy Shield | buff | upkeep/self/tap/buff | experimental | missing | dead: no shipped table learns it before clvl 30 (paladin-proof section 4) | friends and ours |
+| paladin / (default) | Holy Shield | buff | upkeep/self/tap/buff | experimental | missing | unprovable: learned only by the endgame table (Izual quest point), out of reach of a fresh hero in a lab window; the early tables stop at clvl 30 (paladin-proof section 4, TASK-1293) | friends and ours |
 | paladin / (default) | Prayer | aura | upkeep/self/tap/aura | supported | loadout.paladin-example-fresh (2026-11-29) |  | friends and ours |
 | paladin / (default) | Holy Fire | aura | upkeep/self/tap/aura | supported | loadout.paladin-example-fresh (2026-11-29) |  | friends and ours |
 | paladin / (default) | Might | aura | upkeep/self/tap/aura | supported | loadout.paladin-example-fresh (2026-11-29) |  | friends and ours |
-| paladin / (default) | Thorns | aura | upkeep/self/tap/aura | experimental | missing | dead: no Paladin plan table learns it and the ladder lists it after Might (paladin-proof section 4) | friends and ours |
 | paladin / (default) | Charge | move | move/unit/tap/none | unsupported | missing | unprovable: capability driver none; the gap row runs only with combat.deliveryUpkeep above 0 (dark, default 0) (paladin-proof section 4) | friends and ours |
 | paladin / (default) | Sacrifice | avoid | damage/unit/tap/attack | experimental | missing | bydesign: on the Paladin avoid list (prerequisite of Zeal only) | friends and ours |
 
@@ -55,8 +54,8 @@ So the friends' builds are taken as: paladin (default), sorceress/cold. Their sk
 | sorceress | cold | 9 | 4 | 5 | 0 | 2 | yes |
 | sorceress | lightning | 8 | 3 | 5 | 0 | 2 |  |
 | sorceress | fire | 7 | 2 | 5 | 0 | 2 |  |
-| paladin | (default) | 9 | 5 | 4 | 1 | 0 | yes |
-| paladin | hammerdin | 8 | 3 | 5 | 1 | 0 |  |
+| paladin | (default) | 8 | 5 | 3 | 1 | 0 | yes |
+| paladin | hammerdin | 7 | 3 | 4 | 1 | 0 |  |
 | amazon | (default) | 7 | 1 | 6 | 0 | 0 |  |
 | amazon | multishot | 6 | 1 | 5 | 0 | 0 |  |
 | necromancer | (default) | 8 | 1 | 7 | 0 | 0 |  |
@@ -144,11 +143,10 @@ Skills on an `avoid` list are not counted in `skills` or `missing` (the bot neve
 | paladin / (default) | Blessed Hammer | attack | damage/point/repeat/attack | experimental | missing | unprovable: plan clvl 21; a fresh hero reached clvl 14 to 18 in 1200 virtual min; needs a longer row or pre.from_save (paladin-proof section 4) | friends and ours |
 | paladin / (default) | Zeal | attack | damage/unit/repeat/attack | supported | loadout.paladin-example-fresh (2026-11-29) |  | friends and ours |
 | paladin / (default) | Attack | attack | damage/unit/tap/attack | no row | loadout.paladin-example-fresh (2026-11-29) |  | friends and ours |
-| paladin / (default) | Holy Shield | buff | upkeep/self/tap/buff | experimental | missing | dead: no shipped table learns it before clvl 30 (paladin-proof section 4) | friends and ours |
+| paladin / (default) | Holy Shield | buff | upkeep/self/tap/buff | experimental | missing | unprovable: learned only by the endgame table (Izual quest point), out of reach of a fresh hero in a lab window; the early tables stop at clvl 30 (paladin-proof section 4, TASK-1293) | friends and ours |
 | paladin / (default) | Prayer | aura | upkeep/self/tap/aura | supported | loadout.paladin-example-fresh (2026-11-29) |  | friends and ours |
 | paladin / (default) | Holy Fire | aura | upkeep/self/tap/aura | supported | loadout.paladin-example-fresh (2026-11-29) |  | friends and ours |
 | paladin / (default) | Might | aura | upkeep/self/tap/aura | supported | loadout.paladin-example-fresh (2026-11-29) |  | friends and ours |
-| paladin / (default) | Thorns | aura | upkeep/self/tap/aura | experimental | missing | dead: no Paladin plan table learns it and the ladder lists it after Might (paladin-proof section 4) | friends and ours |
 | paladin / (default) | Charge | move | move/unit/tap/none | unsupported | missing | unprovable: capability driver none; the gap row runs only with combat.deliveryUpkeep above 0 (dark, default 0) (paladin-proof section 4) | friends and ours |
 | paladin / (default) | Sacrifice | avoid | damage/unit/tap/attack | experimental | missing | bydesign: on the Paladin avoid list (prerequisite of Zeal only) | friends and ours |
 
@@ -159,10 +157,9 @@ Skills on an `avoid` list are not counted in `skills` or `missing` (the bot neve
 | paladin / hammerdin | Blessed Hammer | attack | damage/point/repeat/attack | experimental | missing | unprovable: plan clvl 21; a fresh hero reached clvl 14 to 18 in 1200 virtual min; needs a longer row or pre.from_save (paladin-proof section 4) | ours |
 | paladin / hammerdin | Smite | attack | damage/unit/tap/attack | experimental | missing |  | ours |
 | paladin / hammerdin | Attack | attack | damage/unit/tap/attack | no row | loadout.paladin-example-fresh (2026-11-29) |  | ours |
-| paladin / hammerdin | Holy Shield | buff | upkeep/self/tap/buff | experimental | missing | dead: no shipped table learns it before clvl 30 (paladin-proof section 4) | ours |
+| paladin / hammerdin | Holy Shield | buff | upkeep/self/tap/buff | experimental | missing | unprovable: learned only by the endgame table (Izual quest point), out of reach of a fresh hero in a lab window; the early tables stop at clvl 30 (paladin-proof section 4, TASK-1293) | ours |
 | paladin / hammerdin | Prayer | aura | upkeep/self/tap/aura | supported | loadout.paladin-example-fresh (2026-11-29) |  | ours |
 | paladin / hammerdin | Might | aura | upkeep/self/tap/aura | supported | loadout.paladin-example-fresh (2026-11-29) |  | ours |
-| paladin / hammerdin | Thorns | aura | upkeep/self/tap/aura | experimental | missing | dead: no Paladin plan table learns it and the ladder lists it after Might (paladin-proof section 4) | ours |
 | paladin / hammerdin | Charge | move | move/unit/tap/none | unsupported | missing | unprovable: capability driver none; the gap row runs only with combat.deliveryUpkeep above 0 (dark, default 0) (paladin-proof section 4) | ours |
 | paladin / hammerdin | Sacrifice | avoid | damage/unit/tap/attack | experimental | missing | bydesign: on the Paladin avoid list (prerequisite of Zeal only) | ours |
 
@@ -360,7 +357,7 @@ Skills on an `avoid` list are not counted in `skills` or `missing` (the bot neve
 | paladin / hammerdin_zeal | Zeal | attack | damage/unit/repeat/attack | supported | loadout.paladin-example-fresh (2026-11-29) |  | ours |
 | paladin / hammerdin_zeal | Attack | attack | damage/unit/tap/attack | no row | loadout.paladin-example-fresh (2026-11-29) |  | ours |
 | paladin / hammerdin_zeal | Smite | attack | damage/unit/tap/attack | experimental | missing |  | ours |
-| paladin / hammerdin_zeal | Holy Shield | buff | upkeep/self/tap/buff | experimental | missing | dead: no shipped table learns it before clvl 30 (paladin-proof section 4) | ours |
+| paladin / hammerdin_zeal | Holy Shield | buff | upkeep/self/tap/buff | experimental | missing | unprovable: learned only by the endgame table (Izual quest point), out of reach of a fresh hero in a lab window; the early tables stop at clvl 30 (paladin-proof section 4, TASK-1293) | ours |
 | paladin / hammerdin_zeal | Prayer | aura | upkeep/self/tap/aura | supported | loadout.paladin-example-fresh (2026-11-29) |  | ours |
 | paladin / hammerdin_zeal | Might | aura | upkeep/self/tap/aura | supported | loadout.paladin-example-fresh (2026-11-29) |  | ours |
 | paladin / hammerdin_zeal | Sacrifice | avoid | damage/unit/tap/attack | experimental | missing | bydesign: on the Paladin avoid list (prerequisite of Zeal only) | ours |

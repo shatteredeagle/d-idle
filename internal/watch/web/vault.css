@@ -253,7 +253,7 @@
   .vt-grid[data-mode="tab"][data-drag="1"] .vt-cell { cursor: grabbing; }
   .vt-cell.vt-lift { opacity: .45; }
   .vt-dimcell .ico { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; pointer-events: none; }
-  .vt-dimcell { position: relative; margin: 1px; z-index: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: var(--d-fs-0); color: var(--d-text-2); background: var(--d-surface-2); opacity: .4; border-radius: 2px; }
+  .vt-dimcell { position: relative; margin: 1px; z-index: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: var(--d-fs-0); color: var(--d-text-2); background: var(--d-surface-2); opacity: .4; border: 0; padding: 0; font-family: inherit; cursor: pointer; border-radius: 2px; }
   .vt-stack { position: absolute; inset-block-end: 2px; inset-inline-end: 3px; z-index: 2; min-inline-size: 1.1rem; padding: 0 3px; border-radius: 2px; font-size: var(--d-fs-0); line-height: 1.1rem; text-align: center; background: var(--d-surface-0); color: var(--d-text); border: 1px solid var(--d-line-strong); }
   .vt-ghost { z-index: 3; pointer-events: none; margin: 1px; border: 2px dashed var(--d-good); background: var(--d-state-bg-ok); border-radius: 2px; }
   .vt-ghost[data-fit="stack"] { border-style: solid; }
