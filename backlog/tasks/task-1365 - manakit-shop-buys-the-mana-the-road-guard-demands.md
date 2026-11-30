@@ -1,10 +1,11 @@
 ---
 id: TASK-1365
 title: 'manakit: shop buys the mana the road guard demands'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T14:10:00Z'
+updated_date: '2026-11-30T15:30:00Z'
 labels:
   - bot
   - bot-fix
