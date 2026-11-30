@@ -1,10 +1,13 @@
 ---
 id: TASK-1347
-title: 'revealonce: the reveal intro animation plays at most once per reveal (client mark plus server intro_seen via ack kind seen)'
-status: Proposed
+title: >-
+  revealonce: the reveal intro animation plays at most once per reveal (client
+  mark plus server intro_seen via ack kind seen)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T05:58:00Z'
+updated_date: '2026-11-30T06:30:00Z'
 labels:
   - watch
   - bug
