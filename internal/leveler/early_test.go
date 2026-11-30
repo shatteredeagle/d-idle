@@ -319,8 +319,9 @@ func TestEarlyAmazonCastsExplodingArrowFromClvl12(t *testing.T) {
 
 func skillAt(snaps map[int]snapshotAt, lv int, name string) int { return snaps[lv].skills[name] }
 
-// Sorceress: Charged Bolt to 4 at clvl 5, the Den reward point on Frozen Armor, Frost Nova at 6 (not Static Field),
-// Charged Bolt 8 at clvl 10, Telekinesis at 11, Charged Bolt 12 at clvl 15; 5 Vitality per level after the Str floor.
+// Sorceress (sorcstd, Option A 2026-11-30, community-standard order): Charged Bolt first (no Warmth, no Energy), Frost
+// Nova at 6, Static Field and Telekinesis next, Frozen Armor after them, Charged Bolt 7 at clvl 12; 5 Vitality per level
+// after the Str floor. The planner cannot hold the clvl 5 point the guides save, so it goes to Charged Bolt.
 func TestBuildV2SorceressSequence(t *testing.T) {
 	geartest.Need(t)
 	for _, denAt := range []int{3, 5, 8} { // the reward point arrives whenever the Den is done: the order is the table's
@@ -328,31 +329,27 @@ func TestBuildV2SorceressSequence(t *testing.T) {
 		for _, p := range problems {
 			t.Errorf("den at %d: %s", denAt, p)
 		}
-		// the 5th skill point (4 level points + Den) is Frozen Armor, whichever level it arrives at
-		want := map[int]string{
-			2: "Warmth=1", 3: "Charged Bolt=1 Warmth=1", // sorcready2: the fresh Sorceress table is sorceress_normal30
-		}
-		for lv, w := range want {
+		for lv, w := range map[int]string{2: "Charged Bolt=1", 3: "Charged Bolt=2"} {
 			if denAt > lv {
 				if got := skillString(snaps[lv].skills); got != w {
 					t.Errorf("den at %d clvl %d: %q, want %q", denAt, lv, got, w)
 				}
 			}
 		}
-		if got := skillString(snaps[15].skills); got != "Charged Bolt=7 Frost Nova=2 Frozen Armor=1 Ice Blast=2 Ice Bolt=1 Telekinesis=1 Warmth=1" {
+		if got := skillString(snaps[15].skills); got != "Charged Bolt=11 Frost Nova=1 Frozen Armor=1 Static Field=1 Telekinesis=1" {
 			t.Errorf("den at %d clvl 15: %q", denAt, got)
 		}
-		if skillAt(snaps, 15, "Static Field") != 0 {
-			t.Errorf("v2 table bought Static Field")
+		if skillAt(snaps, 15, "Warmth") != 0 || skillAt(snaps, 15, "Energy Shield") != 0 {
+			t.Errorf("den at %d: Warmth or Energy Shield bought", denAt)
 		}
 	}
 	snaps, _ := replay(t, "sorceress", 15, 5)
 	for lv, w := range map[int]string{
-		4:  "Charged Bolt=2 Warmth=1",
-		5:  "Charged Bolt=3 Frozen Armor=1 Warmth=1",
-		6:  "Charged Bolt=3 Frost Nova=1 Frozen Armor=1 Warmth=1",
-		10: "Charged Bolt=7 Frost Nova=1 Frozen Armor=1 Warmth=1",
-		11: "Charged Bolt=7 Frost Nova=1 Frozen Armor=1 Telekinesis=1 Warmth=1",
+		4:  "Charged Bolt=3",
+		5:  "Charged Bolt=5",
+		6:  "Charged Bolt=5 Frost Nova=1",
+		10: "Charged Bolt=7 Frost Nova=1 Static Field=1 Telekinesis=1",
+		11: "Charged Bolt=7 Frost Nova=1 Frozen Armor=1 Static Field=1 Telekinesis=1",
 	} {
 		if got := skillString(snaps[lv].skills); got != w {
 			t.Errorf("clvl %d: %q, want %q", lv, got, w)
@@ -447,10 +444,12 @@ func TestBuildV2BarbarianOpensWithBash(t *testing.T) {
 }
 
 // A character that already spent points with the old table (Soaky: clvl 12 with Static Field) keeps it: no table switch,
-// and its next points are the old table's, never Frost Nova or Frozen Armor.
+// and its next points are the old table's, never Frost Nova or Frozen Armor. Since sorcstd (the Sorceress table buys
+// Static Field) only the Paladin keeps this guard: every skill of the old Sorceress rows is in the new table, so an
+// existing Sorceress continues on it.
 func TestBuildV2ExistingCharacterKeepsOldTable(t *testing.T) {
 	geartest.Need(t)
-	for _, class := range []string{"sorceress", "paladin"} {
+	for _, class := range []string{"paladin"} {
 		old := DefaultBuildName(class)
 		snaps, problems := replayBuild(t, class, old, 12, 5)
 		for _, p := range problems {

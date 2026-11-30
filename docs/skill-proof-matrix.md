@@ -25,10 +25,9 @@ So the friends' builds are taken as: paladin (default), sorceress/cold. Their sk
 
 | class / build | skill | role | delivery | tier | proven | evidence | matters to |
 |---|---|---|---|---|---|---|---|
-| sorceress / cold | Ice Blast | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
-| sorceress / cold | Glacial Spike | attack | damage/unit/tap/attack | experimental | missing | unprovable: plan clvl 24, out of reach of a fresh hero in a lab window (sorceress-proof section 4) | friends and ours |
-| sorceress / cold | Ice Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
+| sorceress / cold | Blizzard | attack | damage/point/tap/attack | experimental | missing | unprovable: not in the cold profile; only blizzard, lightning and fire builds use it (sorceress-proof section 4) | friends and ours |
 | sorceress / cold | Charged Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
+| sorceress / cold | Ice Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
 | sorceress / cold | Frozen Armor | buff | upkeep/self/tap/buff | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
 | sorceress / cold | Shiver Armor | buff | upkeep/self/tap/buff | experimental | missing |  | friends and ours |
 | sorceress / cold | Chilling Armor | buff | upkeep/self/tap/buff | experimental | missing |  | friends and ours |
@@ -51,7 +50,7 @@ So the friends' builds are taken as: paladin (default), sorceress/cold. Their sk
 | class | build | skills | proven | missing | unsupported | blocked-candidate | friends |
 |---|---|---|---|---|---|---|---|
 | sorceress | blizzard | 10 | 4 | 6 | 0 | 2 |  |
-| sorceress | cold | 9 | 4 | 5 | 0 | 2 | yes |
+| sorceress | cold | 8 | 3 | 5 | 0 | 2 | yes |
 | sorceress | lightning | 8 | 3 | 5 | 0 | 2 |  |
 | sorceress | fire | 7 | 2 | 5 | 0 | 2 |  |
 | paladin | (default) | 8 | 5 | 3 | 1 | 0 | yes |
@@ -95,10 +94,9 @@ Skills on an `avoid` list are not counted in `skills` or `missing` (the bot neve
 
 | class / build | skill | role | delivery | tier | proven | evidence | matters to |
 |---|---|---|---|---|---|---|---|
-| sorceress / cold | Ice Blast | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
-| sorceress / cold | Glacial Spike | attack | damage/unit/tap/attack | experimental | missing | unprovable: plan clvl 24, out of reach of a fresh hero in a lab window (sorceress-proof section 4) | friends and ours |
-| sorceress / cold | Ice Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
+| sorceress / cold | Blizzard | attack | damage/point/tap/attack | experimental | missing | unprovable: not in the cold profile; only blizzard, lightning and fire builds use it (sorceress-proof section 4) | friends and ours |
 | sorceress / cold | Charged Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
+| sorceress / cold | Ice Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
 | sorceress / cold | Frozen Armor | buff | upkeep/self/tap/buff | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
 | sorceress / cold | Shiver Armor | buff | upkeep/self/tap/buff | experimental | missing |  | friends and ours |
 | sorceress / cold | Chilling Armor | buff | upkeep/self/tap/buff | experimental | missing |  | friends and ours |
