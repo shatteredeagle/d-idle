@@ -8,6 +8,11 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into guides-dru-nec <!--sg:agent/guides-dru-nec-->
+- Merge branch 'main' into guides-pal-bar <!--sg:agent/guides-pal-bar-->
+- Merge branch 'main' into guides-ama-ass <!--sg:agent/guides-ama-ass-->
+- Merge branch 'main' into nolocks <!--sg:agent/nolocks-->
+- Merge branch 'main' into hammerunlock <!--sg:agent/hammerunlock-->
 - sorcguides: community Sorceress leveling guides for 1.14d Normal to clvl 30 <!--sg:agent/sorcguides-->
 - buildguides: community build answers for 1.14d Normal to clvl 30 <!--sg:agent/buildguides-->
 - l1vs864: L1 versus upstream PR 864 overlap note <!--sg:agent/l1vs864-->
