@@ -26,8 +26,9 @@ owns:
   - "internal/leveler/early_test.go"
   - "internal/bot/levelplateau_test.go"
   - "internal/bot/plan_test.go"
+  - "tools/levelsim/data/areas.csv"
 exclusive: []
-result: "EXP, not verified live; confirm with the next Sorceress cold run: life lost per second and potion count at each flee. Data: progression-normal.json Outer Cloister (27) and Jail 1 (29) enter 18 for casters, melee_enter_clvl keeps 12/13, leave 18; sorceress_normal30 clvl 15 point Ice Blast -> Frost Nova. Left alone: Catacombs rows (enter 13-14), Paladin levelplan jail row (11-14) and inactive Sorceress levelplan jail row (monotone check), Barracks has no row."
+result: "EXP (also tools/levelsim/data/areas.csv plan rows for areas 27 and 29 re-derived from plandata), not verified live; confirm with the next Sorceress cold run: life lost per second and potion count at each flee. Data: progression-normal.json Outer Cloister (27) and Jail 1 (29) enter 18 for casters, melee_enter_clvl keeps 12/13, leave 18; sorceress_normal30 clvl 15 point Ice Blast -> Frost Nova. Left alone: Catacombs rows (enter 13-14), Paladin levelplan jail row (11-14) and inactive Sorceress levelplan jail row (monotone check), Barracks has no row."
 contracts: []
 ---
 
