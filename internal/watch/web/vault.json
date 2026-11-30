@@ -52,6 +52,7 @@
   },
   "filters": "Filters",
   "filtersN": "Filters ({n})",
+  "filterBar": "Filter active: {what}. Tap to clear",
   "viewGrid": "Grid",
   "viewList": "List",
   "viewLabel": "View",
