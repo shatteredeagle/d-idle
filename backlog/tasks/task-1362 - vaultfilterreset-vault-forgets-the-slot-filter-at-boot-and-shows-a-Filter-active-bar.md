@@ -16,6 +16,7 @@ card: "vaultfilterreset"
 branch: agent/vaultfilterreset
 result: "vt-slot no longer restored at boot (reset to All every load); Filter active bar (44 px, clears all) when Filters count > 0; go test -p 1 ./internal/watch ok incl. new stub-DOM checks in vault_tabs.mjs; 390 px before/after shots in the status wireframes dir; not verified on the phone"
 evidence: "internal/watch/testdata/vault_tabs.mjs filter-bar block; wireframe n/a (small bar)"
+wireframe: n/a
 lane: next
 owns:
   - "internal/watch/web/vault.js"
