@@ -28,3 +28,18 @@ Note: before the first item is stored the new vault dir is empty and `ops vault 
 | 22:04 (window end) | 1605 | green; the watcher closed the window with no revert, `loot.vaultTabs` stays 1 in tuning |
 
 Questy outcome: CLEAN (2 h, 0 restarts, 0 ERROR or SAVE FAILED, vault check 0 findings, 0 hard breaches). Writes after start: none by this tool apart from the flip itself. The canary waits for the coordinator's go.
+
+## Doofer, the canary (d2play-20261108)
+
+Flip: real run 22:07 EST (`--clear-vault --reflip`), window until 00:07 EST on 2026-11-30, tuning backup `bak-flip-20261130T030705Z`.
+Backup: `~/d2play-rescue6-doofer-20261130T030644Z/vaults/`; archive `/data/vaults/Doofer/vault.cleared-20261130T030658Z/` in the volume (5 files, 6138 records, 400 live items cleared; the archive stayed beside the new `vault/` all window).
+
+Window checks (read-only, through `labrun` docker; the container was never edited): container healthy, 0 restarts since its start at 22:07:12 EST, 0 `ERROR` and 0 `SAVE FAILED` lines in `docker logs --since 2026-11-30T03:07:10Z`, `d2bot ops vault check --dir /data/vaults/Doofer/vault` (docker exec of the sandbox's own binary) 0 findings, `/api/vault` on the dashboard port 401 unauthenticated (the authenticated page was not loaded: no credentials used).
+
+| EST | log lines since start | lines mentioning kill | result |
+|---|---|---|---|
+| 22:08 (2 min, previous agent) | | | green |
+| 22:12 (5 min) | 1505 | 148 | green |
+| 22:37 (30 min) | 9081 | 911 | green |
+| 23:07 (60 min) | 18399 | 1841 | green |
+| 23:37 (90 min) | 27707 | 2869 | green |
