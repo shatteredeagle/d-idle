@@ -101,6 +101,17 @@ const op = (x) => parseFloat(x.r.layer.style.opacity);
   check(pr && pr.x > 400 && pr.y > 340 && project({ hasPos: false }, FRAME) === null && project(null, FRAME) === null, 'ground projection: right and below the hero; none without a position');
 }
 
+// 1b. a small picture (phone): the card covers the hanging item, so the item gives way and comes back for the flight
+{
+  const g = { start: { x: 100, y: 200 }, hang: { x: 150, y: 60 }, hs: 1, H: 292, small: true };
+  const up = introState(T.CARD, g, { kind: 'item' }), hang = introState(T.LIFT + 100, g, { kind: 'item' });
+  check(hang.tile.op === 1 && up.tile.op === 0 && up.tile.opBase === 1, 'small picture: the item steps aside once the card is up');
+  const o = outState(OUT.later.fly0 + 100, 'later', up, { x: 340, y: 20 }, {});
+  check(outState(0, 'later', up, { x: 340, y: 20 }, {}).tile.op === 0 && o.tile.op > 0, 'small picture: the item reappears at the start of the choice');
+  const big = introState(T.CARD, { start: { x: 100, y: 500 }, hang: { x: 400, y: 200 }, hs: 2, H: 600 }, { kind: 'item' });
+  check(big.tile.op === 1, 'a large picture keeps the item next to the card');
+}
+
 // 2. the DOM run on a fake clock: intro, the layer never takes input before the card is up, Esc skips, ack once
 {
   const x = rig({ pending: [mk('vaultshop')] });

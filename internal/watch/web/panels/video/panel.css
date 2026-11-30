@@ -66,7 +66,7 @@
   .reveal-fx-nox::after { transform: rotate(-45deg); }
   .reveal-fx-tile[data-kind="emblem"] .reveal-fx-nox { display: none; }
   .reveal-fx-ring { position: absolute; inset-inline-start: 0; inset-block-start: 0; inline-size: 44px; block-size: 44px; box-sizing: border-box; border: 2px solid var(--d-accent); border-radius: 50%; opacity: 0; }
-  .reveal-fx-skip { position: absolute; inset-block-start: var(--d-sp-2, 8px); inset-inline-end: var(--d-sp-2, 8px); min-block-size: 36px; pointer-events: auto; }
+  .reveal-fx-skip { position: absolute; top: 8px; right: 8px; min-block-size: 36px; pointer-events: auto; }
   .reveal-fx-skip[hidden] { display: none; }
   [data-panel="video"] .reveal-fx-scrim, [data-panel="video"] .reveal-fx-vig { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
   [data-panel="video"] .reveal-fx-scrim { background: #000; }

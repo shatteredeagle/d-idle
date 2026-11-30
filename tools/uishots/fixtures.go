@@ -137,6 +137,8 @@ func mountFixturePanels(h http.Handler) http.Handler {
 			if !serveDefectCSS(w, r) && !serveDefectJS(w, r) {
 				http.NotFound(w, r)
 			}
+		case p == "/__reveal":
+			revealPage(w, r)
 		case p == "/__mapphone":
 			mapPhoneHarness(w, r)
 		case p == "/__fit/mapphone.js":

@@ -40,7 +40,7 @@ export function project(miss, f) {
 
 // g: {start|null, hang, hs (hang scale), H (frame height)}; o: {reduced, kind: 'item'|'emblem'}.
 // Returns {phase, f (freeze 0..1), tile {x,y,s,rot,op}, nox (the red mark 0..1), card (0..1)}.
-export function introState(t, g, o) {
+function introRaw(t, g, o) {
   const R = !!o.reduced, item = o.kind === 'item';
   const tile = { x: g.hang.x, y: g.hang.y, s: g.hs, rot: 0, op: 0 };
   if (R) {
@@ -70,6 +70,16 @@ export function introState(t, g, o) {
   return { phase, f, tile, nox: item ? P(t, T.LIFT, T.LIFT + 200) : 0, card: P(t, T.HANG, T.CARD) };
 }
 
+// On a small picture (g.small, a phone) the card covers the hanging item, so the item gives way as the card fades in and
+// comes back when the viewer chooses (opBase is the item's own opacity).
+export function introState(t, g, o) {
+  const s = introRaw(t, g, o);
+  s.tile.opBase = s.tile.op;
+  s.small = !!g.small;
+  if (g.small) s.tile.op *= 1 - s.card;
+  return s;
+}
+
 // outState: u ms after the choice; from = the intro state when the card was chosen (the tile where it hangs, the freeze);
 // tg = where the item goes (the target control for Show me, the [?] for Later). Returns the same shape plus ring (the
 // pulse around the target, or null), outline (the controls get outlined) and done.
@@ -78,8 +88,10 @@ export function outState(u, choice, from, tg, o) {
   const end = R ? OUT.reducedEnd : OUT[show ? 'show' : 'later'].end;
   const done = u >= end;
   const tile = Object.assign({}, from.tile);
+  const base = from.tile.opBase === undefined ? from.tile.op : from.tile.opBase;
+  tile.op = from.small ? base * P(u, 0, 250) : base;
   if (R) {
-    return { phase: u < 250 ? 'out' : done ? 'done' : 'highlight', f: from.f * (1 - P(u, 0, 300)), tile: Object.assign(tile, { op: from.tile.op * (1 - P(u, 0, 250)) }), nox: 0, card: 1 - P(u, 0, 250), ring: null, outline: show && u >= 250, done };
+    return { phase: u < 250 ? 'out' : done ? 'done' : 'highlight', f: from.f * (1 - P(u, 0, 300)), tile: Object.assign(tile, { op: from.small ? 0 : base * (1 - P(u, 0, 250)) }), nox: 0, card: 1 - P(u, 0, 250), ring: null, outline: show && u >= 250, done };
   }
   const { fly0, fly1 } = OUT[show ? 'show' : 'later'];
   const w = ease(P(u, fly0, fly1));
@@ -90,7 +102,7 @@ export function outState(u, choice, from, tg, o) {
     tile.s = lerp(from.tile.s, 0.32, w);
     tile.rot = -26 * w;
   }
-  if (w > 0.88) tile.op = 1 - P(w, 0.88, 1);
+  if (w > 0.88) tile.op = Math.min(tile.op, 1 - P(w, 0.88, 1));
   let ring = null;
   const pu = u - fly1;
   if (pu > 0 && pu < 1400) { const q = (pu % 700) / 700; ring = { x: tg.x, y: tg.y, s: 1 + q * 1.3, o: (1 - q) * 0.9 }; }
@@ -130,11 +142,14 @@ export function createAnim(env) {
     const cell = 17, w = Math.max(1, (spec.miss && spec.miss.w) || 2), h = Math.max(1, (spec.miss && spec.miss.h) || 2);
     g.tw = spec.kind === 'emblem' ? 46 : cell * w + pad;
     g.th = spec.kind === 'emblem' ? 46 : cell * h + pad;
-    g.hs = Math.max(1.5, Math.min(2.6, (f.height * 0.22) / g.th));
+    g.small = f.height < 420;
+    g.hs = Math.max(g.small ? 1 : 1.5, Math.min(2.6, (f.height * 0.22) / g.th));
     g.start = spec.kind === 'item' ? project(spec.miss, f) : null;
     const ctr = (r) => (r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null);
     g.target = ctr(rectOf(spec.targetSel ? env.find(spec.targetSel) : null));
     g.help = ctr(rectOf(env.help));
+    const lr = rect(layer); // the Skip button sits in the picture's top right corner
+    put(skipBtn, { top: px(f.top + 8), right: px(Math.max(0, (lr.width || f.left + f.width) - (f.left + f.width) + 8)) });
     return g;
   }
 
