@@ -21,27 +21,27 @@
   "table": "sorceress_normal30",
   "class": "sorceress",
   "clvl": 18,
-  "profile": "Ice Blast",
-  "plan": "Ice Blast",
-  "best": "Ice Blast",
+  "profile": "Charged Bolt",
+  "plan": "Charged Bolt",
+  "best": "Charged Bolt",
   "agree": true
  },
  {
   "table": "sorceress_normal30",
   "class": "sorceress",
   "clvl": 24,
-  "profile": "Ice Blast",
-  "plan": "Ice Blast",
-  "best": "Ice Blast",
+  "profile": "Blizzard",
+  "plan": "Blizzard",
+  "best": "Glacial Spike",
   "agree": true
  },
  {
   "table": "sorceress_normal30",
   "class": "sorceress",
   "clvl": 30,
-  "profile": "Ice Blast",
-  "plan": "Ice Blast",
-  "best": "Ice Blast",
+  "profile": "Blizzard",
+  "plan": "Blizzard",
+  "best": "Blizzard",
   "agree": true
  },
  {

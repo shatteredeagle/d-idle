@@ -71,7 +71,7 @@
    "build": "cold",
    "bands": [
     {
-     "minLevel": 26,
+     "minLevel": 24,
      "requires": "Blizzard",
      "attack": [
       "Blizzard",

@@ -56,7 +56,7 @@ func TestColdProfileBands(t *testing.T) {
 	have := learned("Charged Bolt", "Ice Bolt", "Ice Blast", "Glacial Spike", "Blizzard", "Lightning", "Chain Lightning")
 	for lvl := 13; lvl <= 30; lvl++ {
 		want := "Charged Bolt"
-		if lvl >= 26 {
+		if lvl >= 24 {
 			want = "Blizzard"
 		}
 		o := cold.AttackNames(lvl, have)

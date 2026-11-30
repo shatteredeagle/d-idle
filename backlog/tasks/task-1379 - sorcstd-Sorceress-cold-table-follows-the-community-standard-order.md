@@ -26,6 +26,8 @@ owns:
   - "internal/leveler/palzeal_test.go"
   - "docs/skill-proof-matrix.md"
   - "docs/sorceress-early.md"
+  - "cmd/d2bot/class_test.go"
+  - "internal/agency/testdata/agreement.json"
 result: "user decision Option A; sources Icy Veins/Maxroll (D2R tables, no classic-only table found: U for classic differences); not verified live; verify with the next Sorceress cold run: deaths per hour, clvl at 1800 virtual minutes, mana potions used. Nova not bought (not Playable on d2d: no profile names it), Charged Bolt instead; Static Field at clvl 8 (unlock gate Bishibosh); second Frost Nova point of the 2026-11-30 SME experiment dropped"
 evidence: "go test -p 1 ./internal/plandata ./internal/leveler ./internal/combat (TestSorcNormal30CommunityOrder, TestSorcNormal30RowsVsV3, TestPaladinV2TableUnchanged, TestColdProfileBands)"
 exclusive: []
