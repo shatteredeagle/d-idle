@@ -108,6 +108,7 @@
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
 | nolocks | proposed | - | `internal/plandata/`<br>`docs/plan/data/`<br>`internal/leveler/`<br>`docs/skill-unlocks.md`<br>`docs/research/class-early-game.md`<br>`docs/adr/0018-fun-loop-expedition-ledger-2026-11-07.md`<br>`docs/decisions.md` | - |
 | guides-ama-ass | proposed | - | `docs/research/guides-amazon-assassin-2026-11-30.md` | - |
+| guides-pal-bar | proposed | - | `docs/research/guides-paladin-barbarian-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -225,6 +226,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b07ecf057 11-30 12:53 `Merge agent/guides-pal-bar: Merge branch 'main' into guides-pal-bar` (guides-pal-bar)
+- 065769acf 11-30 12:51 `Merge branch 'main' into guides-pal-bar` (-)
 - 3e88eceab 11-30 12:51 `Merge agent/guides-ama-ass: Merge branch 'main' into guides-ama-ass` (guides-ama-ass)
 - f727e05d6 11-30 12:49 `Merge branch 'main' into guides-ama-ass` (-)
 - 677374cfe 11-30 12:44 `Merge agent/nolocks: Merge branch 'main' into nolocks` (nolocks)
@@ -233,6 +236,4 @@
 - b387f332c 11-30 12:37 `Merge branch 'main' into hammerunlock` (-)
 - a911f56b8 11-30 12:28 `Merge agent/sorcguides: sorcguides: community Sorceress leveling guides for 1.14d Normal to clvl 30` (sorcguides)
 - b2a8a0576 11-30 11:58 `Merge agent/buildguides: buildguides: community build answers for 1.14d Normal to clvl 30` (buildguides)
-- 74632dd22 11-30 11:43 `Merge agent/l1vs864: l1vs864: L1 versus upstream PR 864 overlap note` (l1vs864)
-- 0111f7288 11-30 11:34 `Merge agent/hammerorder: hammerorder: tick card DoD` (hammerorder)
 <!-- statusgen:end -->
