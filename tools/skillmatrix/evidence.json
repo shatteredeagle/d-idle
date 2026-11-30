@@ -14,8 +14,7 @@
   {"class": "sorceress", "skill": "Blizzard", "status": "unprovable", "text": "not in the cold profile; only blizzard, lightning and fire builds use it (sorceress-proof section 4)"},
   {"class": "paladin", "skill": "Blessed Hammer", "status": "unprovable", "text": "plan clvl 21; a fresh hero reached clvl 14 to 18 in 1200 virtual min; needs a longer row or pre.from_save (paladin-proof section 4)"},
   {"class": "paladin", "skill": "Concentration", "status": "unprovable", "text": "plan clvl 23, same reach problem as Blessed Hammer (paladin-proof section 4)"},
-  {"class": "paladin", "skill": "Thorns", "status": "dead", "text": "no Paladin plan table learns it and the ladder lists it after Might (paladin-proof section 4)"},
-  {"class": "paladin", "skill": "Holy Shield", "status": "dead", "text": "no shipped table learns it before clvl 30 (paladin-proof section 4)"},
+  {"class": "paladin", "skill": "Holy Shield", "status": "unprovable", "text": "learned only by the endgame table (Izual quest point), out of reach of a fresh hero in a lab window; the early tables stop at clvl 30 (paladin-proof section 4, TASK-1293)"},
   {"class": "paladin", "skill": "Charge", "status": "unprovable", "text": "capability driver none; the gap row runs only with combat.deliveryUpkeep above 0 (dark, default 0) (paladin-proof section 4)"},
   {"class": "paladin", "skill": "Sacrifice", "status": "bydesign", "text": "on the Paladin avoid list (prerequisite of Zeal only)"}
  ]
