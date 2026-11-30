@@ -1,0 +1,2086 @@
+[
+ {
+  "id": "barbarian-frenzy",
+  "class": "barbarian",
+  "name": "Frenzy dual-wield",
+  "aliases": [
+   "Frenzy Barb",
+   "Double Swing to Frenzy"
+  ],
+  "summary": "Dual-wielding melee that stacks attack and run speed with Frenzy and uses Double Swing as its synergy and early attack. Needs little gear to start and is the classic all-round Barbarian.",
+  "roles": [
+   "leveling",
+   "farm",
+   "boss",
+   "uber"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "dual-wield",
+   "tanky",
+   "early-online",
+   "physical"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 4,
+   "notes": "Frenzy, Double Swing and Bash are melee attack-driver rows (experimental), so the Paladin melee loop applies and Barbarian mana is cheap. Needs two one-handers (gearcheck drops Frenzy otherwise), Battle Orders and Shout upkeep, and a Cannot Be Frozen source in Nightmare and Hell. The shipped table barbarian_frenzy_guide is this line."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 5,
+    "skills": [
+     "Bash",
+     "Mace Mastery"
+    ],
+    "note": "Plain attack early, Bash for tough targets (IV leveling table)."
+   },
+   {
+    "clvl_from": 6,
+    "clvl_to": 11,
+    "skills": [
+     "Double Swing",
+     "Weapon Mastery"
+    ],
+    "note": "Double Swing arrives at clvl 6; the IV default is six points by 11."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 23,
+    "skills": [
+     "Double Throw",
+     "Weapon Mastery"
+    ],
+    "note": "One point in Double Throw at 12 (Frenzy prerequisite); the rest to the weapon mastery."
+   },
+   {
+    "clvl_from": 24,
+    "clvl_to": 30,
+    "skills": [
+     "Frenzy"
+    ],
+    "note": "All points to Frenzy from clvl 24, when it unlocks."
+   },
+   {
+    "clvl_from": 31,
+    "clvl_to": 99,
+    "skills": [
+     "Frenzy",
+     "Double Swing",
+     "Battle Orders",
+     "Natural Resistance",
+     "Weapon Mastery"
+    ],
+    "note": "IV suggests a respec in Nightmare to add Natural Resistance and Battle Orders."
+   }
+  ],
+  "endgame_allocation": {
+   "Frenzy": 20,
+   "Double Swing": 20,
+   "Weapon Mastery": 20,
+   "Battle Orders": 20,
+   "Shout": 1,
+   "Battle Command": 1,
+   "Natural Resistance": 1,
+   "Increased Speed": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear (no block with two weapons)",
+   "vitality": "all remaining points",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Grief plus a second Phase Blade, or Breath of the Dying, Death or Doom off-hand",
+   "Arreat's Face",
+   "Fortitude",
+   "Raven Frost",
+   "Highlord's Wrath",
+   "Verdungo's Hearty Cord",
+   "Gore Rider boots",
+   "Dracul's Grasp or Steelrend",
+   "two +3 Warcries weapons on swap"
+  ],
+  "runewords": [
+   {
+    "name": "Grief",
+    "ladder_only": null
+   },
+   {
+    "name": "Fortitude",
+    "ladder_only": null
+   },
+   {
+    "name": "Death",
+    "ladder_only": true
+   },
+   {
+    "name": "Oath",
+    "ladder_only": null
+   },
+   {
+    "name": "Treachery",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 offensive Might (Reaper's Toll or Insight) or defensive Holy Freeze; offline 1.14d the Insight and Reaper's Toll options need ladder-flagged or rare gear.",
+  "strengths": [
+   "Little gear needed to be playable",
+   "Fast movement and attack",
+   "Good single-target and leveling-friendly"
+  ],
+  "weaknesses": [
+   "Needs a Cannot Be Frozen source",
+   "Slow against physical immunes",
+   "Two good weapons needed"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Double Throw: no driver",
+   "Frenzy: prerequisite Double Throw"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins Frenzy Barbarian Build",
+    "url": "https://www.icy-veins.com/d2/frenzy-barbarian-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll Frenzy Barbarian",
+    "url": "https://maxroll.gg/d2/guides/frenzy-barbarian",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Ash's Comprehensive Guide to Frenzy (1.10 era)",
+    "url": "https://www.purediablo.com/strategy/ashs-comprehensive-guide-to-frenzy",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "Arreat Summit Barbarian Strategy",
+    "url": "https://classic.battle.net/diablo2exp/classes/barbarianstrat.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "IV and Maxroll agree: Frenzy 20, Double Swing 20, mastery, Battle Orders 20. The Maxroll page was reused from the earlier research note, not re-fetched. Maxroll's Dual Grief Phase Blade core is ladder-only, so use non-ladder weapons offline. Which skill Frenzy requires (Double Throw) is from the repo's skills.txt notes. The Ash guide (1.10) puts 9 or 10 points into Double Swing as a mana-free backup, up to 20 as a synergy."
+ },
+ {
+  "id": "barbarian-whirlwind",
+  "class": "barbarian",
+  "name": "Whirlwind",
+  "aliases": [
+   "WW Barb"
+  ],
+  "summary": "Spinning melee area attack that moves and hits at once; the iconic Barbarian clear build. Gear and attack-rating dependent and slow against physical immunes.",
+  "roles": [
+   "clear",
+   "farm",
+   "pvp"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "dual-wield",
+   "tanky",
+   "late-online",
+   "physical",
+   "teleport"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Whirlwind, Leap and Leap Attack are unsupported movement-attack rows with no driver; potions cannot be drunk while spinning; the d2d Whirlwind radius deviates from the game. Do not start here."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Bash",
+     "Double Swing",
+     "Frenzy",
+     "Weapon Mastery"
+    ],
+    "note": "Generic Barbarian leveling; IV recommends Frenzy until the clvl 30 respec."
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Whirlwind",
+     "Weapon Mastery",
+     "Battle Orders"
+    ],
+    "note": "Respec into Whirlwind at clvl 30 (needs Leap Attack and Concentrate, both clvl 18)."
+   }
+  ],
+  "endgame_allocation": {
+   "Whirlwind": 20,
+   "Weapon Mastery": 20,
+   "Battle Orders": 20,
+   "Leap Attack": 1,
+   "Increased Speed": 1,
+   "Natural Resistance": 1,
+   "Battle Command": 1,
+   "Shout": 1
+  },
+  "stats": {
+   "strength": "enough for gear, about 150 total (IV)",
+   "dexterity": "enough for gear",
+   "vitality": "all remaining points",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Grief Phase Blade plus a second Phase Blade or Breath of the Dying",
+   "Arreat's Face",
+   "Fortitude or Enigma",
+   "Raven Frost",
+   "Highlord's Wrath",
+   "Verdungo's Hearty Cord",
+   "Gore Rider",
+   "Steelrend or Laying of Hands",
+   "Oath two-hander or Ribcracker with a Shael for a fast spin (PD, 1.10 era)"
+  ],
+  "runewords": [
+   {
+    "name": "Grief",
+    "ladder_only": null
+   },
+   {
+    "name": "Fortitude",
+    "ladder_only": null
+   },
+   {
+    "name": "Oath",
+    "ladder_only": null
+   },
+   {
+    "name": "Enigma",
+    "ladder_only": false
+   },
+   {
+    "name": "Death",
+    "ladder_only": true
+   }
+  ],
+  "mercenary": "Act 2 offensive Might with The Reaper's Toll (Decrepify); Blessed Aim Hell merc as an alternative (IV).",
+  "strengths": [
+   "Moves and attacks at once",
+   "Area damage",
+   "Durable"
+  ],
+  "weaknesses": [
+   "Gear and attack-rating hungry",
+   "Slow vs physical immunes",
+   "Cannot drink potions while spinning"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Double Throw: no driver",
+   "Frenzy: prerequisite Double Throw",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "Whirlwind: no driver"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins Whirlwind Barbarian Build",
+    "url": "https://www.icy-veins.com/d2/whirlwind-barbarian-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll Whirlwind Barbarian",
+    "url": "https://maxroll.gg/d2/guides/whirlwind-barbarian-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo WW Barbarian guide (1.10 era, intro only)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-ww-barb",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo Barbarian Guide Berserk/Concentrate/Whirlwind",
+    "url": "https://www.purediablo.com/strategy/diablo-2-barbarian-guide-berserk-concentrate-whirlwind",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "PD starter guide: only IAS on the weapon itself counts for Whirlwind speed, so it is the pick only when the weapon allows it (sword, Oath, Ribcracker with a Shael). The Maxroll page was reused from the earlier research note."
+ },
+ {
+  "id": "barbarian-double-throw",
+  "class": "barbarian",
+  "name": "Double Throw (Throwbarb)",
+  "aliases": [
+   "Throw Barb",
+   "Throwbarb"
+  ],
+  "summary": "Dual-wielded throwing weapons with Double Throw and Throwing Mastery for strong single-target ranged damage. Gear-hungry with weak area damage; Howl isolates uniques.",
+  "roles": [
+   "boss",
+   "uber",
+   "farm"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "ranged",
+   "throwing",
+   "javelin",
+   "dual-wield",
+   "ammo-needed",
+   "early-online",
+   "physical"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Double Throw is an unsupported row (throwing, no driver); needs quantity handling and stationary throwing. D2R text says Throwing Mastery can avoid consuming ammo; 1.14d behaviour unverified."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 12,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 5,
+    "skills": [
+     "Bash"
+    ],
+    "note": "One point in Bash."
+   },
+   {
+    "clvl_from": 6,
+    "clvl_to": 11,
+    "skills": [
+     "Double Swing",
+     "Throwing Mastery"
+    ],
+    "note": "Five points Double Swing at 6, leftovers to Throwing Mastery."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 29,
+    "skills": [
+     "Double Throw",
+     "Throwing Mastery",
+     "Double Swing"
+    ],
+    "note": "Max Double Throw from 12, then Throwing Mastery, then Double Swing (IV)."
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Battle Orders",
+     "Natural Resistance"
+    ],
+    "note": "IV: respec in Nightmare to add Natural Resistance and Battle Orders."
+   }
+  ],
+  "endgame_allocation": {
+   "Double Throw": 20,
+   "Double Swing": 20,
+   "Throwing Mastery": 20,
+   "Battle Orders": 20,
+   "Howl": 1,
+   "Leap": 1,
+   "Battle Command": 1,
+   "Natural Resistance": 1,
+   "Increased Speed": 1
+  },
+  "stats": {
+   "strength": "around 120 (IV)",
+   "dexterity": "around 110 (IV); Maxroll says 200-300",
+   "vitality": "all remaining points",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Ethereal Lacerator and Ethereal Warshrike",
+   "Arreat's Face",
+   "Fortitude",
+   "Gore Rider",
+   "Razortail",
+   "Laying of Hands",
+   "Raven Frost",
+   "Highlord's Wrath",
+   "two +3 Warcries javelins on swap"
+  ],
+  "runewords": [
+   {
+    "name": "Fortitude",
+    "ladder_only": null
+   },
+   {
+    "name": "Faith",
+    "ladder_only": null
+   },
+   {
+    "name": "Pride",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 1 Rogue with Faith (ladder-flagged) or an Act 2 Blessed Aim, Might or Holy Freeze hire (IV).",
+  "strengths": [
+   "Strong at range and against single targets",
+   "Elite hunter"
+  ],
+  "weaknesses": [
+   "Little area damage",
+   "Heavy gear need",
+   "Stationary throwing"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Double Throw: no driver",
+   "Leap: no driver"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins Throw Barbarian Build",
+    "url": "https://www.icy-veins.com/d2/throw-barbarian-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll Double Throw Barbarian",
+    "url": "https://maxroll.gg/d2/guides/double-throw-barbarian-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Barbarian Throw Barb Guide",
+    "url": "https://www.purediablo.com/strategy/diablo-2-barbarian-throw-barb-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "DISAGREE",
+  "notes": "IV and PD agree that Double Swing supplies the damage synergy and Double Throw itself adds attack rating (PD says only Double Swing, Throwing Mastery and Battle Command must be maxed, leaving about 29 free points by clvl 85). Dexterity targets differ (IV about 110, Maxroll 200-300)."
+ },
+ {
+  "id": "barbarian-war-cry-singer",
+  "class": "barbarian",
+  "name": "War Cry (Singer)",
+  "aliases": [
+   "Singer",
+   "Warcry Barbarian"
+  ],
+  "summary": "Stun-nova clear with War Cry backed by Battle Cry, Taunt, Howl and Battle Orders; low weapon dependence but damage-capped and mana hungry. Maxroll also gives it an MF variant.",
+  "roles": [
+   "clear",
+   "mf",
+   "farm"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "mana-hungry",
+   "late-online",
+   "physical",
+   "teleport"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "War Cry and Battle Cry are unsupported stun and curse novas (no loop, no positioning); mana is the limit; the build avoids bosses. The existing table barbarian_warcry_endgame90 already targets this."
+  },
+  "gear_dependence": "low",
+  "respec": "multiple",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Bash",
+     "Mace Mastery",
+     "Double Swing",
+     "Leap Attack"
+    ],
+    "note": "Leveling table of IV and Maxroll up to the respec."
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 49,
+    "skills": [
+     "War Cry",
+     "Battle Orders",
+     "Battle Command",
+     "Natural Resistance"
+    ],
+    "note": "Respec at 30 into War Cry with 30 Energy, 5 Battle Orders, 13 Battle Cry."
+   },
+   {
+    "clvl_from": 50,
+    "clvl_to": 75,
+    "skills": [
+     "Battle Cry",
+     "Battle Orders",
+     "Taunt"
+    ],
+    "note": "Later points: Battle Cry, then Battle Orders, then Taunt (IV table)."
+   }
+  ],
+  "endgame_allocation": {
+   "War Cry": 20,
+   "Battle Cry": 20,
+   "Battle Orders": 20,
+   "Taunt": 20,
+   "Howl": 20,
+   "Battle Command": 1,
+   "Natural Resistance": 1,
+   "Increased Speed": 1,
+   "Leap": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear",
+   "vitality": "all remaining points",
+   "energy": "about 30 early for mana (IV respec); none later"
+  },
+  "key_gear": [
+   "Heart of the Oak",
+   "Enigma",
+   "+2 Barbarian skills circlet with Faster Cast Rate",
+   "Trang-Oul's Claws",
+   "Arachnid Mesh",
+   "The Stone of Jordan",
+   "Mara's Kaleidoscope",
+   "9 War Cry skiller Grand Charms",
+   "two +3 Warcries weapons on swap"
+  ],
+  "runewords": [
+   {
+    "name": "Heart of the Oak",
+    "ladder_only": false
+   },
+   {
+    "name": "Enigma",
+    "ladder_only": false
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   },
+   {
+    "name": "Fortitude",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 offensive Might with Insight, Ethereal Fortitude and Andariel's Visage socketed with a Ral (IV).",
+  "strengths": [
+   "Little weapon dependence",
+   "Stuns whole screens"
+  ],
+  "weaknesses": [
+   "Damage tops out",
+   "Poor on act bosses",
+   "High APM",
+   "Mana drain at high FCR"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "War Cry: prerequisite Battle Cry"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins War Cry Barbarian (Singer)",
+    "url": "https://www.icy-veins.com/d2/war-cry-barbarian-singer-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll War Cry Barbarian",
+    "url": "https://maxroll.gg/d2/guides/war-cry-barbarian",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Barbarian Fastest Leveling",
+    "url": "https://www.icy-veins.com/d2/barbarian-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "War Cry needs clvl 30, Battle Cry and Battle Orders (repo skills.txt notes), so nothing before the respec. Maxroll has Starter and MF variants; the MF variant also spends Energy. The Maxroll page was reused from the earlier research note."
+ },
+ {
+  "id": "barbarian-singer-leveling",
+  "class": "barbarian",
+  "name": "Singer leveling route (Bash, Double Swing, respecs to War Cry)",
+  "aliases": [
+   "Fastest leveling",
+   "Barbarian fast leveling"
+  ],
+  "summary": "Community fastest-leveling path: Bash and Mace Mastery with Double Swing to clvl 18, a Leap Attack respec, then a second respec at 30 into War Cry. Fast but dependent on two free respecs.",
+  "roles": [
+   "leveling"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare"
+  ],
+  "tags": [
+   "melee",
+   "mana-hungry",
+   "early-online",
+   "physical"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Levels 1-17 are plain Bash and Double Swing and bot-feasible; both respecs and War Cry are not (respec off, War Cry unsupported). Usable only as a Bash/Double Swing build without respecs."
+  },
+  "gear_dependence": "low",
+  "respec": "multiple",
+  "online_clvl": 6,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 2,
+    "skills": [
+     "Bash"
+    ],
+    "note": "Bash at 2, first stat point to Dexterity."
+   },
+   {
+    "clvl_from": 3,
+    "clvl_to": 5,
+    "skills": [
+     "Mace Mastery"
+    ],
+    "note": "Mace Mastery at 3, 4, 5 and the Den of Evil reward."
+   },
+   {
+    "clvl_from": 6,
+    "clvl_to": 6,
+    "skills": [
+     "Double Swing"
+    ],
+    "note": "One point."
+   },
+   {
+    "clvl_from": 7,
+    "clvl_to": 17,
+    "skills": [
+     "Bash",
+     "Leap"
+    ],
+    "note": "Bash points, Leap at 15, the Radament reward to Bash."
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 29,
+    "skills": [
+     "Leap Attack",
+     "Leap",
+     "Mace Mastery"
+    ],
+    "note": "IV respecs at 18 into Leap Attack and Leap; Maxroll differs and keeps Double Swing and Bash."
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "War Cry",
+     "Battle Orders",
+     "Battle Cry",
+     "Battle Command",
+     "Natural Resistance",
+     "Increased Speed"
+    ],
+    "note": "Respec at 30 (Cow Level in Maxroll) to War Cry and buffs; then Battle Cry, Battle Orders, Taunt."
+   }
+  ],
+  "stats": {
+   "strength": "53 total at the clvl 18 respec, 50 at the clvl 30 respec",
+   "dexterity": "35 total",
+   "vitality": "all other points (5 per level)",
+   "energy": "30 at the clvl 30 respec"
+  },
+  "key_gear": [
+   "Two Scepters from Akara or a socketed Flail",
+   "Malice with 3 Tal until clvl 30",
+   "Stealth in 2-socket armor",
+   "Nadir in a helm"
+  ],
+  "runewords": [
+   {
+    "name": "Malice",
+    "ladder_only": false
+   },
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Nadir",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 Desert merc commonly used in Normal; the Act 5 Barbarian merc is the budget option (earlier research note).",
+  "strengths": [
+   "Fastest documented leveling table",
+   "Singer needs no attack rating"
+  ],
+  "weaknesses": [
+   "Two respecs",
+   "Falls off in Hell",
+   "Slow Normal levels 1-18"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "War Cry: prerequisite Battle Cry"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins Barbarian Fastest Leveling",
+    "url": "https://www.icy-veins.com/d2/barbarian-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll Barbarian Leveling",
+    "url": "https://maxroll.gg/d2/guides/barbarian-leveling",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "DISAGREE",
+  "notes": "IV and the Maxroll leveling tabs (read in the earlier research note, not re-fetched) agree on Double Swing at 6 and War Cry after the clvl 30 respec. They differ on levels 7-17 (Maxroll piles Double Swing, IV piles Bash) and on the clvl 18 respec (IV only). Whether 1.14d offers these free respecs is UNVERIFIED (repo setting respec.enabled is false). PD calls the Barbarian the hardest starter."
+ },
+ {
+  "id": "barbarian-berserk-pit-zerker",
+  "class": "barbarian",
+  "name": "Berserk (Pit Zerker, magic find elite hunter)",
+  "aliases": [
+   "Zerk Barb",
+   "Pit Zerker",
+   "Find Item Barb",
+   "MF Barb"
+  ],
+  "summary": "Teleport-frame elite hunter: Howl isolates uniques, Berserk deals magic damage, Find Item doubles up loot from corpses. The best-known Barbarian magic find build; weak on bosses and density.",
+  "roles": [
+   "mf",
+   "farm"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "magic",
+   "teleport",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Berserk is an experimental melee row, but Find Item, Howl isolation, weapon swap for Find Item and Teleport from Enigma are missing or unsupported; a 75+ endgame line outside the d.idle route."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Bash",
+     "Double Swing",
+     "Frenzy"
+    ],
+    "note": "IV: generic leveling, then respec."
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Berserk",
+     "Weapon Mastery",
+     "Howl",
+     "Find Potion",
+     "Find Item",
+     "Battle Orders"
+    ],
+    "note": "Respec to Berserk (clvl 30, needs Concentrate), Howl and Find Item."
+   }
+  ],
+  "endgame_allocation": {
+   "Berserk": 20,
+   "Blade Mastery": 20,
+   "Battle Orders": 20,
+   "Howl": 20,
+   "Find Potion": 20,
+   "Find Item": 15,
+   "Increased Speed": 1,
+   "Natural Resistance": 1,
+   "Battle Command": 1,
+   "Shout": 1,
+   "Concentrate": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear or 75 percent block",
+   "vitality": "all remaining points",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Grief Phase Blade with a Phase Blade holding 6 Ist",
+   "Enigma",
+   "Harlequin Crest",
+   "Chance Guards",
+   "War Traveler",
+   "Goldwrap",
+   "Nagelring",
+   "Highlord's Wrath",
+   "Annihilus, Hellfire Torch, Gheed's Fortune",
+   "Wizardspike swap for FCR"
+  ],
+  "runewords": [
+   {
+    "name": "Grief",
+    "ladder_only": null
+   },
+   {
+    "name": "Enigma",
+    "ladder_only": false
+   },
+   {
+    "name": "Unbending Will",
+    "ladder_only": null
+   },
+   {
+    "name": "Harmony",
+    "ladder_only": true
+   }
+  ],
+  "mercenary": "Act 2 offensive Might (Insight, Fortitude, Andariel's Visage) or Hell Blessed Aim; keep cold damage off gear so corpses are not shattered.",
+  "strengths": [
+   "Best Find Item MF farmer",
+   "Mobile with 105 percent FCR teleport frames",
+   "Berserk magic damage beats most elites"
+  ],
+  "weaknesses": [
+   "Weak bosses and density",
+   "Berserk drops defense to 0",
+   "Needs endgame gear"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Double Throw: no driver",
+   "Find Item: no driver",
+   "Find Potion: no driver",
+   "Frenzy: prerequisite Double Throw"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins Berserk Barbarian Build",
+    "url": "https://www.icy-veins.com/d2/berserk-barbarian-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll Berserk Barbarian",
+    "url": "https://maxroll.gg/d2/guides/berserk-barbarian",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Both sources agree on Berserk 20, mastery 20, Howl, Find Item. Maxroll assumes Terror Zones and Enigma teleport (D2R-flavoured); the gameplay carries to 1.14d. Neither page treats it as a leveler: reach about 75 first. PD says Berserk cannot leech life or mana, so Berserkers need damage-to-mana gear."
+ },
+ {
+  "id": "barbarian-leap-attack",
+  "class": "barbarian",
+  "name": "Leap Attack (mobile elite hunter)",
+  "aliases": [
+   "Leap Barb"
+  ],
+  "summary": "Leap Attack for area crash damage with Berserk as a finisher; stacks 500+ magic find and Find Item with high mobility. A wide farming build with a high skill cap.",
+  "roles": [
+   "mf",
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "magic",
+   "teleport",
+   "shield",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Leap Attack and Leap are unsupported movement rows; the hop positioning and Find Item swap logic are missing."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Bash",
+     "Double Swing",
+     "Frenzy"
+    ],
+    "note": "Generic leveling (Maxroll: use the Barbarian Leveling guide to 75)."
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Leap Attack",
+     "Leap",
+     "Weapon Mastery",
+     "Battle Orders",
+     "Find Item"
+    ],
+    "note": "Respec to Leap Attack with Berserk and Concentrate as 1-point extras."
+   }
+  ],
+  "endgame_allocation": {
+   "Leap Attack": 20,
+   "Leap": 20,
+   "Axe Mastery": 20,
+   "Battle Orders": 20,
+   "Find Item": 20,
+   "Berserk": 1,
+   "Concentrate": 1,
+   "Iron Skin": 1,
+   "Natural Resistance": 1,
+   "Increased Speed": 1,
+   "Battle Command": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for 75 percent block",
+   "vitality": "all remaining points",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Unbending Will Phase Blade (Starter)",
+   "Rhyme shield",
+   "Sigon's three pieces",
+   "Lionheart",
+   "Wormskull",
+   "Slayer Guard",
+   "Enigma for Teleport later"
+  ],
+  "runewords": [
+   {
+    "name": "Unbending Will",
+    "ladder_only": null
+   },
+   {
+    "name": "Rhyme",
+    "ladder_only": false
+   },
+   {
+    "name": "Lionheart",
+    "ladder_only": false
+   },
+   {
+    "name": "Enigma",
+    "ladder_only": false
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Might with Insight in an Ethereal base; The Reaper's Toll or Lawbringer for Decrepify.",
+  "strengths": [
+   "Very mobile",
+   "Huge damage",
+   "Easy to stack MF"
+  ],
+  "weaknesses": [
+   "High skill cap",
+   "Expensive endgame gear",
+   "Weak density"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Double Throw: no driver",
+   "Find Item: no driver",
+   "Find Potion: no driver",
+   "Frenzy: prerequisite Double Throw",
+   "Leap Attack: no driver",
+   "Leap: no driver"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Leap Attack Barbarian",
+    "url": "https://maxroll.gg/d2/guides/leap-attack-barbarian-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Single source. Maxroll variants: Starter, Standard, Magic Find, 2-Handed, Hardcore. The page uses ladder-season runewords."
+ },
+ {
+  "id": "barbarian-gold-find",
+  "class": "barbarian",
+  "name": "Gold Find",
+  "aliases": [
+   "GF Barb"
+  ],
+  "summary": "Gold farmer: dual 6-Lem swords, Wealth armor, Immortal King's Will and maximum gold find while the mercenary lands the killing blows at Travincal. Low budget, repetitive.",
+  "roles": [
+   "farm"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "budget",
+   "late-online",
+   "physical"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "War Cry or Leap pinning is unsupported; Travincal only; the bot does not optimise gold find or swap gear for it."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Bash",
+     "Double Swing",
+     "Frenzy"
+    ],
+    "note": "Generic leveling (IV)."
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Battle Orders",
+     "Shout",
+     "War Cry",
+     "Find Item",
+     "Leap"
+    ],
+    "note": "IV: Battle Orders, Shout, War Cry 20 each; Maxroll Standard: Leap, Battle Orders, Berserk, Find Potion, Howl."
+   }
+  ],
+  "endgame_allocation": {
+   "Battle Orders": 20,
+   "Shout": 20,
+   "War Cry": 20,
+   "Battle Cry": 1,
+   "Taunt": 1,
+   "Find Item": 10,
+   "Battle Command": 1,
+   "Natural Resistance": 1,
+   "Increased Speed": 1
+  },
+  "stats": {
+   "strength": "70 (Maxroll example)",
+   "dexterity": "72",
+   "vitality": "373",
+   "energy": "10"
+  },
+  "key_gear": [
+   "Two Crystal Swords with 6 Lem each",
+   "Wealth",
+   "Immortal King's Will with 2 Lem",
+   "Chance Guards",
+   "Infernostride",
+   "Goldwrap",
+   "Dwarf Star x2",
+   "Mara's Kaleidoscope",
+   "Gheed's Fortune with 160 percent gold find"
+  ],
+  "runewords": [
+   {
+    "name": "Wealth",
+    "ladder_only": true
+   },
+   {
+    "name": "Treachery",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 Might with an Ethereal Tomb Reaver holding 3 Lem; the merc gets final blows so gold find stacks.",
+  "strengths": [
+   "Beginner friendly",
+   "Best gold source for gambling"
+  ],
+  "weaknesses": [
+   "Somewhat squishy",
+   "Repetitive, Travincal only"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Double Throw: no driver",
+   "Find Item: no driver",
+   "Find Potion: no driver",
+   "Frenzy: prerequisite Double Throw",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "War Cry: prerequisite Battle Cry"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins Gold Find Barbarian Build",
+    "url": "https://www.icy-veins.com/d2/gold-find-barbarian-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll Gold Find Barbarian",
+    "url": "https://maxroll.gg/d2/guides/gold-find-barbarian",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "DISAGREE",
+  "notes": "IV maxes War Cry, Battle Orders and Shout; Maxroll Standard maxes Leap, Battle Orders, Berserk, Find Potion, Howl, with War Cry and Whirlwind variants. Gold find drop math not source-checked."
+ },
+ {
+  "id": "barbarian-werewolf",
+  "class": "barbarian",
+  "name": "Werewolf (Wolfbarb)",
+  "aliases": [
+   "Wolfbarb",
+   "Wolfhowl Barb"
+  ],
+  "summary": "Wearing Wolfhowl at clvl 79 turns the Barbarian into a Werewolf who attacks with Feral Rage; only buffs, one mastery and Battle Orders matter. Very tanky with large life; late Hell only.",
+  "roles": [
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "shapeshift",
+   "tanky",
+   "late-online",
+   "physical"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Wolfhowl needs clvl 79; shapeshift and Feral Rage are not supported anywhere; unreachable in the early bot plan."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 79,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 78,
+    "skills": [
+     "any melee leveling build"
+    ],
+    "note": "PD: play any build, or spend nothing on skills a wolf cannot use, then respec at clvl 79."
+   }
+  ],
+  "endgame_allocation": {
+   "Weapon Mastery": 20,
+   "Battle Orders": 20,
+   "Battle Command": 1,
+   "Shout": 20,
+   "Iron Skin": 20,
+   "Natural Resistance": 5
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear or block",
+   "vitality": "to about 3500 buffed life (Maxroll); over 5000 is excessive (PD)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Wolfhowl helm",
+   "Grief Phase Blade (Maxroll)",
+   "Phoenix Monarch (Maxroll)",
+   "Reaper's Toll merc for Decrepify"
+  ],
+  "runewords": [
+   {
+    "name": "Grief",
+    "ladder_only": null
+   },
+   {
+    "name": "Phoenix",
+    "ladder_only": null
+   },
+   {
+    "name": "Lawbringer",
+    "ladder_only": null
+   },
+   {
+    "name": "Bone Break",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Might with The Reaper's Toll; Act 5 Barbarian with Lawbringer as alternative (PD).",
+  "strengths": [
+   "Very tanky",
+   "High life",
+   "Many gear subspecies"
+  ],
+  "weaknesses": [
+   "Level 79 only",
+   "Warcries cannot be cast as a wolf",
+   "Gear dependent"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Werewolf Barbarian",
+    "url": "https://maxroll.gg/d2/guides/werewolf-barbarian",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Wolfbarb Guide",
+    "url": "https://www.purediablo.com/strategy/wolfbarb-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "both"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Wolfhowl level 79 and Hell-only drop are from PD. Bone Break appears only on Maxroll (D2R). PD's Feral Rage numbers differ from the PureDiablo skill pages (PD itself notes this). Skill allocation here is PD's suggested order (Battle Orders, mastery, Shout, Iron Skin)."
+ },
+ {
+  "id": "barbarian-concentrate",
+  "class": "barbarian",
+  "name": "Concentrate (uninterruptible high-defense melee)",
+  "aliases": [
+   "Concentrate Barb",
+   "Combat Masters"
+  ],
+  "summary": "High-defense melee built on Concentrate, which cannot be interrupted and gives Defense and attack rating bonuses, with Berserk as the physical-immune backup. A 1.10-era concept suited to shield or two-hander use.",
+  "roles": [
+   "farm",
+   "boss",
+   "hardcore"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "tanky",
+   "shield",
+   "early-online",
+   "physical"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Concentrate and Berserk are experimental melee attack rows; stays in melee and is never interrupted. A data-only table would be needed; no source here gives a full allocation."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 18,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 17,
+    "skills": [
+     "Bash",
+     "Stun",
+     "Weapon Mastery"
+    ],
+    "note": "Bash and Stun are Concentrate prerequisites (Concentrate is clvl 18)."
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 29,
+    "skills": [
+     "Concentrate",
+     "Weapon Mastery"
+    ],
+    "note": "Concentrate as the main attack; Berserk from 30."
+   }
+  ],
+  "endgame_allocation": {
+   "Concentrate": 20,
+   "Weapon Mastery": 20,
+   "Battle Orders": 20,
+   "War Cry": 20,
+   "Howl": 1,
+   "Shout": 1,
+   "Battle Command": 1,
+   "Berserk": 1,
+   "Natural Resistance": 1,
+   "Iron Skin": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear",
+   "vitality": "all remaining points",
+   "energy": "base"
+  },
+  "key_gear": [
+   "Duress, Lionheart or Treachery body armor",
+   "Guillaume's Face or Rockstopper",
+   "String of Ears",
+   "Laying of Hands",
+   "Angelic ring and amulet",
+   "Insight, Obedience or Savage Polearm, or Ribcracker"
+  ],
+  "runewords": [
+   {
+    "name": "Treachery",
+    "ladder_only": false
+   },
+   {
+    "name": "Duress",
+    "ladder_only": false
+   },
+   {
+    "name": "Lionheart",
+    "ladder_only": false
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   },
+   {
+    "name": "Obedience",
+    "ladder_only": true
+   },
+   {
+    "name": "Honor",
+    "ladder_only": false
+   },
+   {
+    "name": "Crescent Moon",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 offensive Might hired in Nightmare with an Ethereal Insight or Savage Polearm.",
+  "strengths": [
+   "Cannot be interrupted",
+   "Physical, so leech works",
+   "Defense bonus"
+  ],
+  "weaknesses": [
+   "Slower damage",
+   "Magic immunes need Berserk",
+   "Heavy gear need for damage"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "War Cry: prerequisite Battle Cry"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo Concentrate Barbarian (1.10, intro only)",
+    "url": "https://www.purediablo.com/strategy/concentrate-barbarian",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo Barbarian Guide Berserk/Concentrate/Whirlwind",
+    "url": "https://www.purediablo.com/strategy/diablo-2-barbarian-guide-berserk-concentrate-whirlwind",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "UNVERIFIED",
+  "notes": "Only the first part of the 1.10 Concentrate guide was read (intro, Concentrate as the build engine with 20 points); the full allocation, a long guide, was not read. The allocation here follows the PD starter guide's Concentrate variant, which pairs it with a War Cry base."
+ },
+ {
+  "id": "barbarian-two-hander-war-cry-starter",
+  "class": "barbarian",
+  "name": "Two-hander War Cry starter (Berserk, Concentrate or Whirlwind)",
+  "aliases": [
+   "Untwinked two-hander Barb",
+   "Stun and smash"
+  ],
+  "summary": "Big-weapon starter build: max Battle Orders and War Cry first, then pick Berserk, Concentrate or Whirlwind by the weapon found. Written for untwinked softcore players; War Cry stuns packs while the hero smashes.",
+  "roles": [
+   "leveling",
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "two-hand",
+   "budget",
+   "no-respec",
+   "late-online",
+   "physical"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Berserk, Concentrate and Bash are experimental melee rows; War Cry and Battle Cry unsupported, so the bot would fight without the stun. Fits a no-respec single pass."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 12,
+    "skills": [
+     "Bash",
+     "Leap",
+     "Howl",
+     "Shout"
+    ],
+    "note": "Bash at level 2; Leap, Howl, Shout around 6; no mastery until the weapon is known."
+   },
+   {
+    "clvl_from": 13,
+    "clvl_to": 18,
+    "skills": [
+     "Increased Stamina",
+     "Battle Cry",
+     "Concentrate",
+     "Leap Attack"
+    ],
+    "note": "Stamina at 12, Concentrate as main attack from the Act 2 quest levels."
+   },
+   {
+    "clvl_from": 24,
+    "clvl_to": 29,
+    "skills": [
+     "Battle Orders",
+     "Increased Speed"
+    ],
+    "note": "Battle Orders from 24 and then each level."
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "War Cry",
+     "Berserk",
+     "Whirlwind",
+     "Natural Resistance",
+     "Battle Command"
+    ],
+    "note": "Points into the end-game attack at 30; in Nightmare split Battle Orders and War Cry to 12 each."
+   }
+  ],
+  "endgame_allocation": {
+   "War Cry": 20,
+   "Battle Orders": 20,
+   "Weapon Mastery": 20,
+   "Berserk, Concentrate or Whirlwind": 20,
+   "Howl": 1,
+   "Shout": 1,
+   "Battle Command": 1,
+   "Taunt": 1,
+   "Battle Cry": 1,
+   "Natural Resistance": 3
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear (none with a maul)",
+   "vitality": "all remaining points; keep 50 unspent while leveling",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Oath, Insight, Obedience or Honor two-hander",
+   "Ribcracker or Immortal King's Stone Crusher",
+   "Treachery, Duress, Lionheart or Smoke",
+   "Guillaume's Face",
+   "Angelic ring and amulet",
+   "Laying of Hands",
+   "String of Ears or Nightsmoke",
+   "Savage polearm cube recipe"
+  ],
+  "runewords": [
+   {
+    "name": "Oath",
+    "ladder_only": null
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   },
+   {
+    "name": "Obedience",
+    "ladder_only": true
+   },
+   {
+    "name": "Honor",
+    "ladder_only": false
+   },
+   {
+    "name": "Crescent Moon",
+    "ladder_only": false
+   },
+   {
+    "name": "Treachery",
+    "ladder_only": false
+   },
+   {
+    "name": "Duress",
+    "ladder_only": false
+   },
+   {
+    "name": "Lionheart",
+    "ladder_only": false
+   },
+   {
+    "name": "Smoke",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 offensive Might hired in Nightmare; Savage Polearm, Insight, Obedience or Honor weapon; Ethereal armor.",
+  "strengths": [
+   "Weapon-driven pick order",
+   "Written for untwinked play",
+   "Full Normal-to-Hell walkthrough"
+  ],
+  "weaknesses": [
+   "Barbarian is a hard starter (guide)",
+   "Needs a good weapon find",
+   "War Cry fails on bosses"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "War Cry: prerequisite Battle Cry",
+   "Whirlwind: no driver"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo Barbarian Guide Berserk/Concentrate/Whirlwind",
+    "url": "https://www.purediablo.com/strategy/diablo-2-barbarian-guide-berserk-concentrate-whirlwind",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Fully read. The guide keeps the three LoD respec opportunities and deliberately ignores Frenzy and Double Swing. It derives from a hardcore Berserker guide by another author."
+ },
+ {
+  "id": "barbarian-hc-berserker",
+  "class": "barbarian",
+  "name": "Hardcore Berserker (Berserk, War Cry, Howl)",
+  "aliases": [
+   "HC Berserker",
+   "Iron Berserker"
+  ],
+  "summary": "Hardcore, untwinked 1.10 Berserker: max Battle Orders, War Cry, Berserk and Howl with a big two-hander; Strength for gear, base Dexterity, rest Vitality. Defense is zero during Berserk, so War Cry stun covers it.",
+  "roles": [
+   "hardcore",
+   "boss"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "two-hand",
+   "magic",
+   "glass-cannon",
+   "no-respec",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Berserk is an experimental melee row; War Cry and Howl are unsupported or buff rows; hardcore safety needs retreat rules."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Battle Orders",
+     "War Cry",
+     "Berserk",
+     "Howl"
+    ],
+    "note": "Max Battle Orders first, War Cry in parallel from 30, then Berserk, last Howl; finishes at 86-93 skill points."
+   }
+  ],
+  "endgame_allocation": {
+   "Berserk": 20,
+   "Battle Orders": 20,
+   "War Cry": 20,
+   "Howl": 20,
+   "Shout": 1,
+   "Battle Command": 1,
+   "Taunt": 1,
+   "Battle Cry": 1,
+   "Leap": 1,
+   "Leap Attack": 1
+  },
+  "stats": {
+   "strength": "enough for weapon and armor",
+   "dexterity": "base, or 58 for Heart Carver (no block)",
+   "vitality": "all the rest",
+   "energy": "base"
+  },
+  "key_gear": [
+   "Heart Carver on swap (Find Item and Find Potion +4)",
+   "two-handed unique or runeword",
+   "damage-reduction armor"
+  ],
+  "runewords": [],
+  "mercenary": "Act 2 offensive Might (same author family).",
+  "strengths": [
+   "Hardcore tested",
+   "Berserk huge damage"
+  ],
+  "weaknesses": [
+   "Magic damage cannot leech",
+   "Defense 0 during Berserk"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "War Cry: prerequisite Battle Cry"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo 1.10 HC Barbarian Berserker Guide (summary read)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-1-10-hc-barbarian-berserker-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Only the build summary (stats and target skills) was read; equipment and tactics sections are unread. Target 1.10 final, singleplayer hardcore untwinked."
+ },
+ {
+  "id": "barbarian-vitabarb-frenzy-hc",
+  "class": "barbarian",
+  "name": "Vitabarb (hardcore sword Frenzy)",
+  "aliases": [
+   "Vitabarb"
+  ],
+  "summary": "Hardcore-minded sword Frenzy: Dexterity target for weapon requirements, rest Vitality, no shield; Battle Orders doubles life; plays by luring and finishing with Frenzy and Taunt rather than diving packs.",
+  "roles": [
+   "hardcore",
+   "leveling"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "dual-wield",
+   "tanky",
+   "budget",
+   "no-respec",
+   "early-online",
+   "physical"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Frenzy line like barbarian_frenzy; the Whirlwind and Berserk points are optional single points; Dexterity 136 target for Phase Blades."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 24,
+    "clvl_to": 99,
+    "skills": [
+     "Frenzy",
+     "Sword Mastery",
+     "Battle Orders"
+    ],
+    "note": "Frenzy 20, Sword Mastery 20, Battle Orders 20"
+   }
+  ],
+  "endgame_allocation": {
+   "Frenzy": 20,
+   "Sword Mastery": 20,
+   "Battle Orders": 20,
+   "Battle Cry": 1,
+   "Battle Command": 1,
+   "Increased Speed": 1,
+   "Natural Resistance": 1,
+   "Whirlwind": 1,
+   "Berserk": 1,
+   "Throwing Mastery": 1
+  },
+  "stats": {
+   "strength": "base 30",
+   "dexterity": "136",
+   "vitality": "the rest",
+   "energy": "base"
+  },
+  "key_gear": [
+   "Two swords (Phase Blades with 136 Dexterity)"
+  ],
+  "runewords": [],
+  "mercenary": "Not read.",
+  "strengths": [
+   "Cheap to gear",
+   "High life"
+  ],
+  "weaknesses": [
+   "No shield, so no block"
+  ],
+  "blocked_skills_needed": [
+   "Battle Command: no driver",
+   "Battle Cry: no driver",
+   "Double Throw: no driver",
+   "Frenzy: prerequisite Double Throw",
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "Whirlwind: no driver"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo Vitabarb (2005)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-vitabarb",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Intro, attributes and skill distribution read; gear by difficulty and leveling strategy not read. Written for 1.10, so some numbers may differ in 1.14d (U)."
+ },
+ {
+  "id": "barbarian-iron-man",
+  "class": "barbarian",
+  "name": "Iron Man (max-defense tank)",
+  "aliases": [
+   "Ironbarb"
+  ],
+  "summary": "Tank that stacks defense, shield blocking, damage reduction, resists and absorbs to be close to unkillable; the opposite of Vitabarb. Expensive, endgame; sword or mace and shield.",
+  "roles": [
+   "hardcore",
+   "boss"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "tanky",
+   "shield",
+   "late-online",
+   "physical"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Plain melee shield build; very high gear cost; not read beyond the intro and the must-have-skills paragraph."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [],
+  "stats": {
+   "strength": "gear",
+   "dexterity": "block",
+   "vitality": "rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Shield and a sword (Swordguard upgrade mentioned)"
+  ],
+  "runewords": [],
+  "mercenary": "Not read.",
+  "strengths": [
+   "Hard to kill"
+  ],
+  "weaknesses": [
+   "Expensive"
+  ],
+  "blocked_skills_needed": [
+   "Leap Attack: no driver",
+   "Leap: no driver"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo Iron Man Barbarian (intro only)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-iron-man-barbarian",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "UNVERIFIED",
+  "notes": "Only the intro and the must-have-skills paragraph (weapon mastery, Leap Attack, Increased Stamina/Speed, swords preferred) were read; the allocation and gear are UNVERIFIED."
+ },
+ {
+  "id": "barbarian-immortal-king-ww",
+  "class": "barbarian",
+  "name": "Immortal King set Whirlwind",
+  "aliases": [
+   "IK Barb"
+  ],
+  "summary": "Whirlwind wearing the Immortal King set (Stone Crusher maul) for set bonuses and strong magic find; expensive because of the armor.",
+  "roles": [
+   "mf",
+   "farm"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "two-hand",
+   "late-online",
+   "physical"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Whirlwind unsupported; set pieces drop only from Hell act bosses."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 76,
+  "leveling_path": [],
+  "stats": {
+   "strength": "225+ for the Stone Crusher",
+   "dexterity": "low",
+   "vitality": "rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "IK Stone Crusher maul",
+   "IK armor, belt, gloves, boots, helm"
+  ],
+  "runewords": [],
+  "mercenary": "Not read.",
+  "strengths": [
+   "Set bonuses"
+  ],
+  "weaknesses": [
+   "Expensive"
+  ],
+  "blocked_skills_needed": [
+   "Leap Attack: no driver",
+   "Leap: no driver",
+   "Whirlwind: no driver"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo Barbarian IK Guide v1.1 (intro and weapon only)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-barbarian-ik-guide-v1-1",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo Magic Find Immortal King Barbarian (listed only)",
+    "url": "https://www.purediablo.com/strategy/magic-find-immortal-king-barbarian",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "UNVERIFIED",
+  "notes": "Intro and weapon stats read; skills and strategy not read. The MF IK guide was listed but not read."
+ },
+ {
+  "id": "barbarian-magibarb",
+  "class": "barbarian",
+  "name": "Magical Barbarian (fire / poison / summoner)",
+  "aliases": [
+   "Magibarb"
+  ],
+  "summary": "Novelty caster Barbarian who uses item-granted fire and poison spells (Trang-Oul's set) and summons, with the Barbarian skills used for defense and buffs. Very thin evidence.",
+  "roles": [
+   "farm"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "fire",
+   "poison",
+   "summoner",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Relies on item-granted spells; not supportable."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 49,
+  "leveling_path": [],
+  "stats": {
+   "strength": "gear",
+   "dexterity": "gear",
+   "vitality": "rest",
+   "energy": "some"
+  },
+  "key_gear": [
+   "Trang-Oul's set"
+  ],
+  "runewords": [],
+  "mercenary": "Not read.",
+  "strengths": [
+   "Novelty"
+  ],
+  "weaknesses": [
+   "Thin evidence"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo The Magical Barbarians (2006, intro only)",
+    "url": "https://www.purediablo.com/strategy/the-magical-barbarians",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "UNVERIFIED",
+  "notes": "Only the table of contents and intro were read. Level bands 0-49, 49-62, 62-79 appear in the table of contents; online_clvl 49 is taken from those bands."
+ }
+]
