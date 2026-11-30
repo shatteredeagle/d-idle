@@ -13,7 +13,7 @@ priority: high
 ordinal: 659000
 card: "bundle2"
 no_milestone: "stand-alone app initiative, same as bundle1"
-branch: agent/bundle2
+branch: agent/bundle2b
 lane: next
 ship: on
 evidence: fake-input, fake-fs, fake-http and fake-clock tests; nothing runs by default
