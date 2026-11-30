@@ -1,0 +1,11 @@
+{
+  "schema": "didle.advisor/1",
+  "note": "Advisor notes over an own loadout list (card loadoutadvisor; wireframe v2, user 2026-11-29). A note reads the list only: the rows, their words and the capability table's delivery (purpose, mana or not, used next to the target or not). No game fact, number or verdict about a skill is in a text. rule is one of the rules in internal/loadout/advisor.go; {a} and {b} are the skills it names. apply is the edit the earned Apply makes (move: {b} goes above {a}; remove: the named row goes), empty for a note without one. The notes are hints: off by default (account setting), Apply opens with the unlock row loadout_apply.",
+  "rules": [
+    {"rule": "blocked", "text": "{a} is in the list but is not supported yet, so the list cannot be saved like this.", "apply": "remove", "label": "Remove {a}"},
+    {"rule": "redundant", "text": "{a} is in the list twice with the same words. The second row never gets a turn of its own.", "apply": "remove", "label": "Remove the second {a}"},
+    {"rule": "unreachable", "text": "{b} comes after {a}, which has no word and always applies, so {b} does not get a turn.", "apply": "move", "label": "Move {b} above {a}"},
+    {"rule": "melee_first", "text": "{a} comes first and has no word, so your hero walks up to every target. {b} below it only gets a turn when {a} cannot be used.", "apply": "move", "label": "Move {b} above {a}"},
+    {"rule": "all_mana", "text": "Every attack on this list uses mana. When the pool runs dry your hero swings the plain attack until it recovers.", "apply": "", "label": ""}
+  ]
+}
