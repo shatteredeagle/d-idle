@@ -31,7 +31,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 12 | 2 | 1 | 1 | 8 | 0 | 0 | 17% | 2026-11-30 | 4 | TASK-1240 paladinlate, TASK-1245 imgroll4 |
+| (none) no milestone | 16 | 2 | 1 | 1 | 11 | 0 | 1 | 12% | 2026-11-30 | 4 | TASK-1240 paladinlate, TASK-1245 imgroll4, TASK-1367 sorcfloor |
 | m-5 Vault tabs | 33 | 7 | 0 | 0 | 24 | 0 | 2 | 21% | 2026-11-30 | 5 | TASK-1333 fam-vaulttabs, TASK-1346 vaultart |
 | m-6 Combat loadout | 23 | 15 | 0 | 0 | 8 | 0 | 0 | 65% | 2026-11-30 | 0 | - |
 | m-8 Fork and upstream sync | 14 | 5 | 0 | 0 | 9 | 0 | 0 | 36% | 2026-11-30 | 0 | - |
@@ -57,7 +57,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-1 Friends build | 53 | 44 | 0 | 0 | 1 | 0 | 4 | 83% | 2026-11-16 | 21 | TASK-120 ghcrpublish, TASK-29 testerpack, TASK-48 onboardtour |
 | m-4 Find the fun | 90 | 75 | 0 | 0 | 0 | 0 | 7 | 83% | 2026-11-10 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
-| m-0 Gate 2 pass | 17 | 15 | 0 | 0 | 0 | 0 | 2 | 88% | 2026-11-07 | 3 | TASK-39 earlydeath13, TASK-40 tpreserve-live |
+| m-0 Gate 2 pass | 17 | 15 | 0 | 0 | 0 | 0 | 2 | 88% | 2026-11-07 | 2 | TASK-39 earlydeath13, TASK-40 tpreserve-live |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |
 
 Look one up: `python3 -I tools/backlog/milestones.py`, `backlog milestone list`, or `backlog task list -m <id> --plain`.

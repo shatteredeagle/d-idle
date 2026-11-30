@@ -339,7 +339,7 @@ func TestBuildV2SorceressSequence(t *testing.T) {
 				}
 			}
 		}
-		if got := skillString(snaps[15].skills); got != "Charged Bolt=7 Frost Nova=1 Frozen Armor=1 Ice Blast=3 Ice Bolt=1 Telekinesis=1 Warmth=1" {
+		if got := skillString(snaps[15].skills); got != "Charged Bolt=7 Frost Nova=2 Frozen Armor=1 Ice Blast=2 Ice Bolt=1 Telekinesis=1 Warmth=1" {
 			t.Errorf("den at %d clvl 15: %q", denAt, got)
 		}
 		if skillAt(snaps, 15, "Static Field") != 0 {

@@ -73,7 +73,7 @@ func TestClearedWindowFieldsMeanAFreshGameNotAStaleField(t *testing.T) {
 				if ok && lv-s.LeaveLvl > worthFloor {
 					t.Errorf("%s clvl %d xp=%v: picked %d %s (window ends %d), more than %d levels below the hero", class, lv, withXP, s.Area, s.Name, s.LeaveLvl, worthFloor)
 				}
-				if ok && (lv >= 22 || class == "paladin" && lv >= 20) { // Sorceress clvl 20: Jail 1 (window ends 16) is exactly at the floor
+				if ok && (lv >= 23 || class == "paladin" && lv >= 20) { // Sorceress clvl 22: Jail 1 (window ends 18 since sorcfloor) is exactly at the floor
 					t.Errorf("%s clvl %d xp=%v: every window field is cleared, picked %d %s instead of a fresh game", class, lv, withXP, s.Area, s.Name)
 				}
 				// the fresh game refills the best field: nothing cleared, the Catacombs come back

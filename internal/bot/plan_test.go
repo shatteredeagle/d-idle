@@ -214,7 +214,8 @@ func TestPickNeverEmptyInAct1(t *testing.T) {
 	// Catacombs 2 11, Catacombs 3 and 4 12), never a low field
 	for lvl := 12; lvl <= 18; lvl++ {
 		st, _ := p.Pick("normal", lvl, PickOptions{Acts: act1, FullKit: true})
-		if st.Area != 27 && st.Area != 35 && st.Area != 36 && st.Area != 37 {
+		// sorcfloor: casters enter Outer Cloister at 18, so Tamoe Highland (mlvl 8, window 10-14) covers clvl 12-14
+		if st.Area != 27 && st.Area != 35 && st.Area != 36 && st.Area != 37 && !(st.Area == 7 && lvl <= 14) {
 			t.Errorf("clvl %d picked %d %s", lvl, st.Area, st.Name)
 		}
 	}

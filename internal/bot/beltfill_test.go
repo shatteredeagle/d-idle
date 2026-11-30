@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/task"
 )
 
 type beltFillFake struct {
@@ -141,6 +142,28 @@ func TestBarracksFloorKeepsTheFarmWalkOut(t *testing.T) {
 			if tc.closed && !ex[a] {
 				t.Errorf("%v clvl %d life %d: area %d not excluded below the floor", tc.class, tc.level, tc.life, a)
 			}
+		}
+	}
+}
+
+// The shop buys the mana the guard demands plus the buffer: the plan's minimum when a plan answers, task.RouteKitMana for a
+// caster class when none does, nothing for a class without mana use. Sorceress and Paladin; fails without kitManaFor.
+func TestKitManaFor(t *testing.T) {
+	snap := func(c d2.Class) *d2.Snapshot { return &d2.Snapshot{Player: &d2.Player{Class: c}} }
+	for _, tc := range []struct {
+		name string
+		s    *d2.Snapshot
+		k    *task.KitPlan
+		want int
+	}{
+		{"sorceress, no plan", snap(d2.Sorceress), nil, task.RouteKitMana + kitManaBuffer},
+		{"paladin, no plan", snap(d2.Paladin), nil, 0},
+		{"paladin, plan row", snap(d2.Paladin), &task.KitPlan{Mana: 2}, 2 + kitManaBuffer},
+		{"sorceress, plan without mana", snap(d2.Sorceress), &task.KitPlan{}, 0},
+		{"no snapshot", nil, nil, 0},
+	} {
+		if got := kitManaFor(tc.s, tc.k); got != tc.want {
+			t.Errorf("%s: %d, want %d", tc.name, got, tc.want)
 		}
 	}
 }
