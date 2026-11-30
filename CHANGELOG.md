@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into ladderdraft <!--sg:agent/ladderdraft-->
 - Merge branch 'main' into imgroll4d <!--sg:agent/imgroll4d-->
 - Merge branch 'main' into modapiissue <!--sg:agent/modapiissue-->
 - guardallow: allow generated docs/INDEX.md past the 256 KB game-code guard <!--sg:agent/guardallow-->

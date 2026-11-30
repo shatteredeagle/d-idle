@@ -104,6 +104,7 @@
 | skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
+| ladderdraft | proposed | - | `docs/upstream/` | - |
 | modapiissue | queued | - | `docs/upstream/` | - |
 | sorcstall-rerun | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | towerguard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go` | - |
@@ -225,6 +226,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 12 requirements
 
 ### Recent merges
+- a724c3bea 11-29 19:18 `Merge agent/ladderdraft: Merge branch 'main' into ladderdraft` (ladderdraft)
+- a4338f1e5 11-29 19:16 `Merge branch 'main' into ladderdraft` (-)
 - c036fd40d 11-29 19:10 `Merge agent/imgroll4d: Merge branch 'main' into imgroll4d` (imgroll4d)
 - 8091adb3d 11-29 19:10 `Merge agent/modapiissue: Merge branch 'main' into modapiissue` (modapiissue)
 - 095b3716e 11-29 19:08 `Merge branch 'main' into imgroll4d` (-)
@@ -233,6 +236,4 @@
 - c24c67b5a 11-29 18:48 `Merge branch 'main' into imgroll4d` (-)
 - 5270610ae 11-29 18:45 `Merge branch 'main' into modapiissue` (-)
 - 20af6a9d8 11-29 18:25 `Merge branch 'main' into imgroll4d` (-)
-- 42e4009cc 11-29 18:25 `Merge branch 'main' into modapiissue` (-)
-- f7e61ffee 11-29 18:23 `Merge agent/vaultclear: vaultclear: flip.py --clear-vault (backup, stop, ephemeral clear, start, flip, restore), docs, card result` (vaultclear)
 <!-- statusgen:end -->
