@@ -1863,6 +1863,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - buildsdn: community Druid and Necromancer build research for 1.14d (TASK-1388, merged 2026-11-30, acceptance 1 of 1): Docs-only research; 4 Druid + 5 Necromancer builds tagged, 1 Druid slot UNVERIFIED; no live run, nothing applied <!--sg:agent/builds-dru-nec-->
 - builds-sor-pal: community builds survey, Sorceress and Paladin (TASK-1386, merged 2026-11-30, acceptance 2 of 2): Doc written, 10 builds with bot suitability; web research only, nothing verified live, no data changed; checks clean <!--sg:agent/builds-sor-pal-->
 - builds-ama-ass-bar: community builds for Amazon, Assassin, Barbarian (1.14d) (TASK-1389, merged 2026-11-30, acceptance 1 of 1) <!--sg:agent/builds-ama-ass-bar-->
+- guidefix-ama-ass: apply consensus Amazon and Assassin guide changes (TASK-1385, merged 2026-11-30, acceptance 3 of 3): APPLIED: (A2) amazon_bow_normal30 clvl 14-16 Energy 5 -> Vitality 5 (15 Energy removed; Arreat Summit, Icy Veins, Maxroll show none); (S1) assassin_fireblast_normal30 Burst of Speed (Quickness) 5 points by clvl 10 (rows 7-10 Fire Blast -> Quickness ... <!--sg:agent/guidefix-ama-ass-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
