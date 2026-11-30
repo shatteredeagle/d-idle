@@ -227,6 +227,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c89032bc6 11-29 23:11 `Merge agent/ladderlive: Merge branch 'main' into ladderlive` (ladderlive)
+- efd0aad59 11-29 23:09 `Merge branch 'main' into ladderlive` (-)
 - 893d92d2b 11-29 23:09 `Merge agent/prfinal2: Merge branch 'main' into prfinal2` (prfinal2)
 - dec8a37fd 11-29 23:07 `Merge branch 'main' into prfinal2` (-)
 - ce00138e6 11-29 23:01 `Merge agent/loadoutui: Merge branch 'main' into loadoutui` (loadoutui)
@@ -235,6 +237,4 @@
 - 271a8e2c8 11-29 22:08 `Merge agent/vaultflip3: vaultflip: Questy window closed clean` (vaultflip3)
 - ddc189121 11-29 21:57 `Merge agent/prfinal: prfinal: PR texts match the final tips, WARN answers, presubmit method` (prfinal)
 - 15ed8aa73 11-29 20:13 `Merge agent/flipprobe: flip: _x error keeps stderr tail plus stdout (the refusal text is on stdout)` (flipprobe)
-- 7de92b8b0 11-29 19:41 `Merge agent/backlogutil: backlogutil: prio_sync after rebase` (backlogutil)
-- a724c3bea 11-29 19:18 `Merge agent/ladderdraft: Merge branch 'main' into ladderdraft` (ladderdraft)
 <!-- statusgen:end -->
