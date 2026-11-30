@@ -31,7 +31,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 12 | 2 | 1 | 1 | 7 | 0 | 1 | 17% | 2026-11-30 | 4 | TASK-1240 paladinlate, TASK-1245 imgroll4, TASK-1369 hammernocast |
+| (none) no milestone | 12 | 2 | 1 | 1 | 8 | 0 | 0 | 17% | 2026-11-30 | 4 | TASK-1240 paladinlate, TASK-1245 imgroll4 |
 | m-5 Vault tabs | 33 | 7 | 0 | 0 | 24 | 0 | 2 | 21% | 2026-11-30 | 5 | TASK-1333 fam-vaulttabs, TASK-1346 vaultart |
 | m-6 Combat loadout | 23 | 15 | 0 | 0 | 8 | 0 | 0 | 65% | 2026-11-30 | 0 | - |
 | m-8 Fork and upstream sync | 14 | 5 | 0 | 0 | 9 | 0 | 0 | 36% | 2026-11-30 | 0 | - |
@@ -41,7 +41,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-17 Combat (legacy) | 85 | 56 | 1 | 0 | 10 | 0 | 17 | 66% | 2026-11-30 | 45 | TASK-1249 fightrowdiag, TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions |
 | m-20 Loot and vault (legacy) | 58 | 53 | 0 | 0 | 3 | 0 | 2 | 91% | 2026-11-30 | 3 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-21 Bot core and arbiter | 132 | 86 | 0 | 0 | 33 | 0 | 10 | 65% | 2026-11-30 | 34 | TASK-973 arbmig, TASK-981 ticklog, TASK-1034 arbloop |
-| m-26 Skill proof | 28 | 1 | 0 | 0 | 3 | 0 | 24 | 4% | 2026-11-30 | 67 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1295 skp-amazon-default |
+| m-26 Skill proof | 28 | 2 | 0 | 0 | 3 | 0 | 23 | 7% | 2026-11-30 | 67 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1295 skp-amazon-default |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 14 | 0 | 0 | 21 | 0 | 1 | 39% | 2026-11-29 | 4 | TASK-1110 led1 |
 | m-11 Legit hero generator and test heroes | 16 | 10 | 0 | 0 | 5 | 0 | 1 | 62% | 2026-11-29 | 3 | TASK-1151 d2tools |

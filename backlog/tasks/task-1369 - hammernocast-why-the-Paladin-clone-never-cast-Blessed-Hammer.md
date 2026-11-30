@@ -1,10 +1,11 @@
 ---
 id: TASK-1369
 title: 'hammernocast: why the Paladin clone never cast Blessed Hammer'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T14:42:00Z'
+updated_date: '2026-11-30T15:07:00Z'
 labels:
   - docs
   - research

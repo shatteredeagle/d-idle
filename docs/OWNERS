@@ -239,7 +239,6 @@ docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/paladin-late-proof-2026-11-29.md  live-agent  paladinlate
-docs/probes/paladin-tomefix-rerun-2026-11-30.md  credit-runner  paladintomefix
 docs/probes/paladinlate/  live-agent  paladinlate
 docs/probes/paladinproof/attrib.py  live-agent  paladinlate
 docs/probes/ready-audit.md  live-agent  ready-audit
@@ -262,7 +261,6 @@ docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/earlydeath13.md  pro-runner  earlydeath13
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
-docs/research/hammer-nocast-2026-11-30.md  credit-runner  hammernocast
 docs/research/merc-gear.md  credit-runner  uib9
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions

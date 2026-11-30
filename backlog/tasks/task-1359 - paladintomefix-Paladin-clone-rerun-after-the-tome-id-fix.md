@@ -1,10 +1,11 @@
 ---
 id: TASK-1359
 title: 'paladintomefix: Paladin clone rerun after the tome id fix'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:43:00Z'
+updated_date: '2026-11-30T15:06:00Z'
 labels:
   - docs
   - research
