@@ -208,7 +208,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	if err != nil {
 		return fail(exitSetup, "%v", err)
 	}
-	withLibPath(&plan, filepath.Join(filepath.Dir(l.D2D), "lib"))
+	withLibPath(&plan, filepath.Join(filepath.Dir(l.Daemon), "lib"))
 	if *dry {
 		fmt.Fprint(d.Stdout, plan.Masked())
 		return exitOK
