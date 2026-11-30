@@ -1,11 +1,11 @@
 ---
 id: TASK-1373
 title: 'linkfork: private questions for the fork owner on the Barracks link wait'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T15:21:00Z'
-updated_date: '2026-11-30T15:23:00Z'
+updated_date: '2026-11-30T15:57:00Z'
 labels:
   - docs
   - research
