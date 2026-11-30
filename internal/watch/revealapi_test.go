@@ -32,6 +32,7 @@ func TestVaultRevealRoutes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	lad.Regroup(true) // the grouped mode: one card "vault"; the default mode is TestVaultRevealSeparateAndMissRoute
 	for _, trig := range []unlock.Event{{Type: unlock.EvSeen, Name: "vault_nowhere"}, {Type: unlock.EvBossKill, Name: "Andariel", Sub: "normal"}} {
 		dir := t.TempDir()
 		s, err := NewSim("paladin", 1)
@@ -116,6 +117,52 @@ func TestVaultRevealRoutes(t *testing.T) {
 		}
 		if ov := again.Overlays(); len(ov) != 1 || !ov[0].Acked {
 			t.Fatalf("reload: %+v", ov)
+		}
+	}
+}
+
+// The default mode: three cards, one per ladder row, each acknowledged on its own; the miss payload of the opening
+// event rides on every pending card (card revealanim), and an event without one sends no `miss` key.
+func TestVaultRevealSeparateAndMissRoute(t *testing.T) {
+	for _, withMiss := range []bool{true, false} {
+		lad, err := unlock.Shipped()
+		if err != nil {
+			t.Fatal(err)
+		}
+		s, err := NewSim("paladin", 1)
+		if err != nil {
+			t.Fatal(err)
+		}
+		eng, err := unlock.Open(t.TempDir(), "hero", lad, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		f, err := NewFun(FunConfig{Hub: s.Hub, Unlock: eng})
+		if err != nil {
+			t.Fatal(err)
+		}
+		view := http.NewServeMux()
+		f.mountView(view, s.Hub.ViewHandler())
+		ans := f.wrapAnswer(http.NotFoundHandler(), AnswerOptions{Token: "tok", Origins: []string{"http://ok.test"}})
+		auth := map[string]string{"Authorization": "Bearer tok"}
+		if withMiss {
+			f.Unlocks.SeenMiss("vault_nowhere", unlock.Miss{Name: "Plate Mail", Quality: "rare", W: 2, H: 3, HasPos: true, X: 5, Y: 6})
+		} else {
+			f.Unlocks.Seen("vault_nowhere")
+		}
+		b := artGet(view, "GET", RevealsRoute, nil).Body.String()
+		if strings.Count(b, `"anim":true`) != 3 || strings.Contains(b, `"id":"vault"`) {
+			t.Fatalf("pending cards: %s", b)
+		}
+		if got := strings.Count(b, `"miss":{"v":1,"name":"Plate Mail","quality":"rare","w":2,"h":3,"hasPos":true`); (got == 3) != withMiss || (!withMiss && strings.Contains(b, `"miss"`)) {
+			t.Fatalf("withMiss=%v: %s", withMiss, b)
+		}
+		if w := revealReq(ans, "POST", RevealsAckRoute, `{"id":"vaultshop"}`, auth); w.Code != 200 || !strings.Contains(w.Body.String(), `"marked":1`) {
+			t.Fatalf("ack one card: %d %s", w.Code, w.Body)
+		}
+		b = artGet(view, "GET", RevealsRoute, nil).Body.String()
+		if !strings.Contains(b, `"seen":[{"id":"vaultshop"`) || strings.Count(b, `"acked":false`) != 2 {
+			t.Fatalf("after one ack: %s", b)
 		}
 	}
 }

@@ -303,3 +303,28 @@ func TestTabsStaleVersionPlansAgain(t *testing.T) {
 		}
 	}
 }
+
+// Card revealanim: the first nowhere miss sends the drop behind it (item, quality, footprint, ground position, the
+// hero's position) through SeenMiss, once; without SeenMiss the plain Seen goes out as before.
+func TestTabsNowhereSeenMissCarriesTheDrop(t *testing.T) {
+	for _, cls := range tabClasses {
+		r := newTabRig(t, cls)
+		var got []SeenMiss
+		var what []string
+		r.l.vault.w.SeenMiss = func(w string, m SeenMiss) { what = append(what, w); got = append(got, m) }
+		for _, tb := range r.st.Tabs() {
+			r.fill(t, tb.ID)
+		}
+		r.drop(t, "sst", d2.QualityMagic, 110, 100, "a")
+		r.drop(t, "qui", d2.QualityMagic, 111, 100, "b")
+		r.pick(t)
+		r.pick(t)
+		if len(got) != 1 || what[0] != SeenVaultNowhere || len(r.seen) != 0 {
+			t.Fatalf("%v: SeenMiss %v plain %v, want one SeenMiss and no plain event", cls, got, r.seen)
+		}
+		m := got[0]
+		if m.Quality != "magic" || m.W < 1 || m.H < 1 || !m.HasPos || m.Y != 100 || (m.X != 110 && m.X != 111) {
+			t.Errorf("%v: payload %+v", cls, m)
+		}
+	}
+}
