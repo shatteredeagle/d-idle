@@ -106,6 +106,7 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
 | guides-general | proposed | - | `docs/research/guides-general-2026-11-30.md` | - |
+| buildsdn | proposed | - | `docs/research/builds-druid-necromancer-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -223,7 +224,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ece57e24c 11-30 13:11 `Merge agent/builds-dru-nec: Merge branch 'main' into builds-dru-nec` (builds-dru-nec)
 - 98abff8e1 11-30 13:11 `Merge agent/guides-general: Merge branch 'main' into guides-general` (guides-general)
+- 522f1d8a0 11-30 13:07 `Merge branch 'main' into builds-dru-nec` (-)
 - f0d3ee10b 11-30 13:07 `Merge branch 'main' into guides-general` (-)
 - 2553fede9 11-30 12:54 `Merge agent/guides-dru-nec: Merge branch 'main' into guides-dru-nec` (guides-dru-nec)
 - 40a1d777f 11-30 12:53 `Merge branch 'main' into guides-dru-nec` (-)
@@ -231,6 +234,4 @@
 - 065769acf 11-30 12:51 `Merge branch 'main' into guides-pal-bar` (-)
 - 3e88eceab 11-30 12:51 `Merge agent/guides-ama-ass: Merge branch 'main' into guides-ama-ass` (guides-ama-ass)
 - f727e05d6 11-30 12:49 `Merge branch 'main' into guides-ama-ass` (-)
-- 677374cfe 11-30 12:44 `Merge agent/nolocks: Merge branch 'main' into nolocks` (nolocks)
-- 713e3ece0 11-30 12:43 `Merge branch 'main' into nolocks` (-)
 <!-- statusgen:end -->
