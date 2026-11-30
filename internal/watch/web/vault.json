@@ -254,6 +254,7 @@
     "gridLabel": "{tab}: {cols} by {rows} cells. Drag an item to move it, or press M on an item, move it with the arrow keys and press Enter to put it down.",
     "stack": "{n} in this stack",
     "dimmed": "does not match the search",
+    "noName": "Item",
     "moveTo": "Move to tab",
     "moveGo": "Move",
     "moved": "Moved.",
