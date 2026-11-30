@@ -1,0 +1,3215 @@
+[
+ {
+  "id": "amazon-javazon-lightning-fury-charged-strike",
+  "name": "Javazon: Lightning Fury and Charged Strike",
+  "aliases": [
+   "Furyzon",
+   "Lightning Javazon",
+   "LF/CS Javazon",
+   "Javazon"
+  ],
+  "summary": "Thrown-javelin Lightning Fury for crowds plus melee Charged Strike for bosses; the class's best-known build and top damage dealer, but all lightning, so lightning immunes in Hell need Infinity, Lower Resist or a backup.",
+  "roles": [
+   "leveling",
+   "farm",
+   "boss",
+   "clear",
+   "uber"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "javelin",
+   "ranged",
+   "melee",
+   "throwing",
+   "lightning",
+   "glass-cannon",
+   "mana-hungry",
+   "late-online",
+   "ammo-needed"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Charged Strike is a melee attack-driver row and Lightning Fury a thrown projectile row, both EXPERIMENTAL; no repo respec means the full build arrives only at clvl 35-38; javelin stack and repair rules missing; Hell lightning immunes need skips. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 5,
+    "skills": [
+     "Jab"
+    ],
+    "note": "Icy table: Jab at clvl 2, then save points for clvl 6; 5 Dexterity at clvl 2, Vitality afterwards (Den of Evil points saved too)"
+   },
+   {
+    "clvl_from": 6,
+    "clvl_to": 17,
+    "skills": [
+     "Power Strike",
+     "Poison Javelin",
+     "Lightning Bolt"
+    ],
+    "note": "Power Strike 6-9 as a prerequisite, then Poison Javelin every level to 17 (kite through the cloud); Lightning Bolt one point at Radament"
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 28,
+    "skills": [
+     "Charged Strike"
+    ],
+    "note": "Charged Strike every level 18-28; Strength at 9, 20, 21, all else Vitality"
+   },
+   {
+    "clvl_from": 29,
+    "clvl_to": 34,
+    "skills": [
+     "Plague Javelin",
+     "Lightning Fury"
+    ],
+    "note": "Plague Javelin 1 at clvl 29, Lightning Fury from clvl 30"
+   },
+   {
+    "clvl_from": 35,
+    "clvl_to": 35,
+    "skills": [
+     "Lightning Fury",
+     "Pierce",
+     "Lightning Strike",
+     "Charged Strike"
+    ],
+    "note": "Respec at clvl 35 into 6 Lightning Fury, 4 Pierce, 4 Lightning Strike, 18 Charged Strike (Icy: sooner or later is fine)"
+   },
+   {
+    "clvl_from": 36,
+    "clvl_to": 75,
+    "skills": [
+     "Lightning Fury",
+     "Lightning Strike",
+     "Power Strike"
+    ],
+    "note": "Lightning Fury to about 49, Lightning Strike 50-62, Power Strike to the end"
+   }
+  ],
+  "endgame_allocation": {
+   "Lightning Fury": 20,
+   "Charged Strike": 20,
+   "Lightning Strike": 20,
+   "Lightning Bolt": 20,
+   "Power Strike": 8,
+   "Pierce": 1,
+   "Critical Strike": 1,
+   "Penetrate": 1,
+   "Dodge": 1,
+   "Avoid": 1,
+   "Evade": 1,
+   "Valkyrie": 1,
+   "Decoy": 1,
+   "Slow Missiles": 1,
+   "Inner Sight": 1,
+   "Jab": 1,
+   "Poison Javelin": 1,
+   "Plague Javelin": 1
+  },
+  "stats": {
+   "strength": "enough for gear (Icy: about 150 total with Dexterity)",
+   "dexterity": "enough for gear and the javelin; add Dexterity for 50-75% block only with a shield and one-hand weapon",
+   "vitality": "everything else",
+   "energy": "none (Maxroll and Icy; PureDiablo adds a few only if mana fails)"
+  },
+  "key_gear": [
+   "Titan's Revenge",
+   "Thunderstroke",
+   "Razortail (belt, +Pierce)",
+   "Griffon's Eye",
+   "Stone of Jordan",
+   "Raven Frost",
+   "Thundergod's Vigor",
+   "Sandstorm Trek or Aldur's Advance",
+   "Chains of Honor",
+   "Goblin Toe (classic crushing blow boots)",
+   "Sigon's Guard / 3-Diamond shield (classic)"
+  ],
+  "runewords": [
+   {
+    "name": "Infinity",
+    "ladder_only": true,
+    "note": "merc polearm or own spear: -85% lightning resist aura is the standard answer to lightning immunes"
+   },
+   {
+    "name": "Chains of Honor",
+    "ladder_only": false,
+    "note": "armor"
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": true,
+    "note": "shield or Monarch"
+   },
+   {
+    "name": "Rhyme",
+    "ladder_only": false,
+    "note": "Cannot Be Frozen shield, Maxroll Starter"
+   },
+   {
+    "name": "Call to Arms",
+    "ladder_only": false,
+    "note": "weapon-swap buff"
+   }
+  ],
+  "mercenary": "Act 2 desert merc: Might (offense) or Holy Freeze (defense); Infinity polearm is the endgame answer to lightning immunes but is ladder-only here, so use Insight-class mana help only if buildable, else Defiance/Holy Freeze or an Act 5 Lower Resist (Plague) merc",
+  "strengths": [
+   "Fastest clear and boss kills of the class (Maxroll, Icy)",
+   "Charged Strike single target is among the best in the game"
+  ],
+  "weaknesses": [
+   "Lightning immunes in Hell (Infinity ladder-only offline)",
+   "Glass cannon, little crowd control or mobility",
+   "High mana cost for Lightning Fury",
+   "Javelin stack/repair upkeep"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll Lightning Fury Amazon endgame guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/lightning-fury-amazon-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Lightning Fury/Charged Strike Javazon",
+    "url": "https://www.icy-veins.com/d2/lightning-fury-charged-strike-amazon-javazon-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Amazon fastest leveling build",
+    "url": "https://www.icy-veins.com/d2/amazon-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Fextralife Diablo 2 Resurrected Wiki: Amazon Builds",
+    "url": "https://diablo2.wiki.fextralife.com/Amazon+Builds",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Amazon Furyzon starter guide (PhineasB, 2021)",
+    "url": "https://purediablo.com/?p=10420",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard) Amazon strategy",
+    "url": "https://classic.battle.net/diablo2exp/classes/amazonstrat.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "GamePressure D2R Amazon best builds",
+    "url": "https://www.gamepressure.com/diablo-ii-resurrected/amazon-best-builds/zfee32",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Classic route per Arreat/PureDiablo 1.10: Poison then Plague Javelin, Lightning Fury at clvl 30; modern route (Icy, Maxroll) uses Poison Javelin to 17, Charged Strike 18-28, then respec to Lightning Fury (clvl 35 Icy, 38 Maxroll); DISAGREE on the respec level, both D2R era. Maxroll and Icy gear lists lean on D2R-only items (Sunder charms, Crack of the Heavens, Hellfire Torch variants) and ladder-only runewords: take the skill split and stats, not the gear. Icy online-pacing assumes D2R; Gamepressure says Titan's Revenge wears at clvl 42.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-lightning-strike-charged-strike",
+  "name": "Javazon: Lightning Strike and Charged Strike (melee)",
+  "aliases": [
+   "Lightning Strike Amazon",
+   "LS/CS Javazon",
+   "Melee Javazon",
+   "Lightjab-style melee zon"
+  ],
+  "summary": "All-melee javelin variant: Lightning Strike chains lightning through packs on each javelin stab and Charged Strike drops bosses; no throwing, one-hand weapon plus shield for block, Jab as the physical backup.",
+  "roles": [
+   "farm",
+   "boss",
+   "clear",
+   "uber"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "javelin",
+   "melee",
+   "lightning",
+   "shield",
+   "glass-cannon",
+   "mana-hungry",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Pure melee attack-driver rows, no thrown ammo, so it avoids the javelin-stack rule; still needs the respec and a lightning-immune backup (Jab). Lightning Strike chain has a NextDelay quirk in classic (PureDiablo). no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 17,
+    "skills": [
+     "Jab",
+     "Power Strike",
+     "Poison Javelin"
+    ],
+    "note": "Same leveling shell as the Javazon (Poison Javelin first)"
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 34,
+    "skills": [
+     "Charged Strike",
+     "Lightning Bolt"
+    ],
+    "note": "Charged Strike from clvl 18; Lightning Strike unlocks later (clvl and prerequisites UNVERIFIED here)"
+   },
+   {
+    "clvl_from": 35,
+    "clvl_to": 75,
+    "skills": [
+     "Lightning Strike",
+     "Charged Strike"
+    ],
+    "note": "Respec into Lightning Strike and Charged Strike"
+   }
+  ],
+  "endgame_allocation": {
+   "Lightning Strike": 20,
+   "Charged Strike": 20,
+   "Power Strike": 20,
+   "Lightning Bolt": 20,
+   "Valkyrie": 20,
+   "Jab": 1,
+   "Critical Strike": 1,
+   "Penetrate": 1,
+   "Slow Missiles": 1,
+   "Decoy": 1,
+   "Dodge": 4,
+   "Avoid": 4,
+   "Evade": 4
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear plus max block (75%) with the Maxroll Starter shield variant",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Titan's Revenge",
+   "Thunderstroke",
+   "Infinity spear (D2R/ladder)",
+   "Stormshield",
+   "Thundergod's Vigor",
+   "Raven Frost",
+   "Highlord's Wrath"
+  ],
+  "runewords": [
+   {
+    "name": "Infinity",
+    "ladder_only": true
+   },
+   {
+    "name": "Chains of Honor",
+    "ladder_only": false
+   },
+   {
+    "name": "Faith",
+    "ladder_only": true,
+    "note": "merc"
+   }
+  ],
+  "mercenary": "Starter: Act 2 Holy Freeze with Insight; Standard: Act 1 Cold merc with Faith (ladder-only here); Ubers: Act 5 Frenzy merc with Plague for Lower Resist. Offline: Act 2 Holy Freeze or Might hire.",
+  "strengths": [
+   "Maxroll calls it the fastest boss killer",
+   "No ammo: pure melee",
+   "Block with a shield"
+  ],
+  "weaknesses": [
+   "Repetitive and dangerous in melee",
+   "Slow cast animations",
+   "Lightning only",
+   "Needs top gear for full power"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll Lightning Strike Amazon endgame guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/lightning-strike-amazon",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo 1.10 mini guide: The Lightning Amazon",
+    "url": "https://www.purediablo.com/?p=920",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "Fextralife Diablo 2 Resurrected Wiki: Amazon Builds",
+    "url": "https://diablo2.wiki.fextralife.com/Amazon+Builds",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Maxroll variants: Starter (Titan's Revenge/Thunderstroke, Holy Freeze Insight merc), Standard (Infinity Matriarchal Spear, Faith Act 1 merc), Ubers (Charged Strike, Plague merc). The Icy/Maxroll skill order is Lightning Strike, Charged Strike, Power Strike, Lightning Bolt, Valkyrie. PureDiablo 1.10 rates Charged Strike five stars and Lightning Strike four stars. Allocation counts beyond 'max' are inferred from the maxed list (U).",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-classic-pure-lightning-javazon",
+  "name": "Pure Lightning Javazon (1.10 style, untwinked)",
+  "aliases": [
+   "Lightningzon",
+   "Staticzon",
+   "Pure Lightning Amazon"
+  ],
+  "summary": "Classic 1.10 write-up: max Charged Strike, Lightning Strike and Lightning Fury with Jab as the one-point physical answer to lightning immunes; item-independent enough to play untwinked.",
+  "roles": [
+   "leveling",
+   "boss",
+   "clear",
+   "hardcore"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "javelin",
+   "melee",
+   "throwing",
+   "lightning",
+   "shield",
+   "mana-hungry",
+   "no-respec"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Same driver shape as the modern Javazon; the guide explicitly says it plays without special gear, which fits a no-respec bot, but lightning immunes force skips and the Jab fallback needs its own rule. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "low",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Jab",
+     "Poison Javelin",
+     "Charged Strike"
+    ],
+    "note": "Guide says Power Strike or Lightning Bolt can help early but advises one point only as prerequisite; Charged Strike is the bread-and-butter skill until Lightning Fury"
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Lightning Fury",
+     "Lightning Strike",
+     "Charged Strike"
+    ],
+    "note": "Max CS, LS and LF; end-game damage table 21 bolts LF, 21 hits LS, 7 bolts CS at level 20 skills"
+   }
+  ],
+  "endgame_allocation": {
+   "Charged Strike": 20,
+   "Lightning Strike": 20,
+   "Lightning Fury": 20,
+   "Jab": 1
+  },
+  "stats": {
+   "strength": "enough for items",
+   "dexterity": "enough for items and high block",
+   "vitality": "rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Stormshield",
+   "Titan's Revenge",
+   "Enigma (author's cited example set)"
+  ],
+  "runewords": [
+   {
+    "name": "Enigma",
+    "ladder_only": false,
+    "note": "cited as the stereotype setup, not required"
+   }
+  ],
+  "mercenary": "Act 2 hire (not detailed); see the Javazon entry",
+  "strengths": [
+   "Rated the strongest of the author's three lightning setups",
+   "Item independent"
+  ],
+  "weaknesses": [
+   "Lightning immunes",
+   "Expensive in mana"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo 1.10 mini guide: The Lightning Amazon",
+    "url": "https://www.purediablo.com/?p=920",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "1.10-era single-author mini guide (S: one source); useful as the classic anchor for the skill split. The same page offers a 'balanced lightning' alternative (max CS and LS, one point Guided Arrow or Freezing Arrow to 20) covered in the Fishyzon entry. The author skips the Poison tree and says so.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-fishyzon-lightning-fury-freezing-arrow",
+  "name": "Fishyzon: Lightning Fury plus Freezing Arrow backup",
+  "aliases": [
+   "Fishyzon",
+   "Balanced Lightning Amazon",
+   "LF/CS/FA Javazon"
+  ],
+  "summary": "Javazon core (Lightning Fury and Charged Strike) with extra points into Cold Arrow and Freezing Arrow so a bow swap covers lightning immunes; respec to pure Furyzon after Hell if gear allows.",
+  "roles": [
+   "leveling",
+   "farm",
+   "boss",
+   "hardcore"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "javelin",
+   "bow",
+   "ranged",
+   "lightning",
+   "cold",
+   "mana-hungry",
+   "ammo-needed",
+   "glass-cannon"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Needs a weapon swap and skill switch per monster immunity plus ammo for the bow side; the bot has no per-immunity switching. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 35,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Poison Javelin",
+     "Charged Strike"
+    ],
+    "note": "As Javazon"
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 45,
+    "skills": [
+     "Lightning Fury",
+     "Cold Arrow",
+     "Freezing Arrow"
+    ],
+    "note": "Max Lightning Fury (by Act 2 Nightmare per guide), then Cold Arrow and Freezing Arrow; Charged Strike first if mana is limited"
+   },
+   {
+    "clvl_from": 46,
+    "clvl_to": 99,
+    "skills": [
+     "Freezing Arrow",
+     "Charged Strike"
+    ],
+    "note": "Optional respec to pure Furyzon at Matriarch/Guardian level with Infinity on the merc"
+   }
+  ],
+  "endgame_allocation": {
+   "Lightning Fury": 20,
+   "Charged Strike": 20,
+   "Freezing Arrow": 20,
+   "Cold Arrow": 20,
+   "Pierce": 1,
+   "Decoy": 1
+  },
+  "stats": {
+   "strength": "minimum for gear",
+   "dexterity": "minimum for gear (Matriarchal javelin needs about 151)",
+   "vitality": "rest; skip max block",
+   "energy": "none, fix mana with gear and Insight merc"
+  },
+  "key_gear": [
+   "+3 skills Amazon bow (Melody runeword idea, Wizendraw, Cliffkiller)",
+   "Rhyme shield",
+   "Treachery",
+   "Guillaume's Face",
+   "Vampire Gaze",
+   "Silkweave"
+  ],
+  "runewords": [
+   {
+    "name": "Insight",
+    "ladder_only": true,
+    "note": "merc polearm mana aura"
+   },
+   {
+    "name": "Infinity",
+    "ladder_only": true
+   },
+   {
+    "name": "Rhyme",
+    "ladder_only": false
+   },
+   {
+    "name": "Treachery",
+    "ladder_only": false
+   },
+   {
+    "name": "Melody",
+    "ladder_only": false,
+    "note": "unverified ladder status"
+   }
+  ],
+  "mercenary": "Act 2 Might (Defiance or Holy Freeze acceptable); gets Insight for Meditation mana regen, Infinity at endgame (ladder-only offline)",
+  "strengths": [
+   "Few monsters resist both lightning and cold",
+   "Good Pit, WSK and Baal runner per author"
+  ],
+  "weaknesses": [
+   "Mana hungry both skills",
+   "Two weapon sets",
+   "Respec needed for the pure variant"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo Amazon Furyzon starter guide (PhineasB, 2021)",
+    "url": "https://purediablo.com/?p=10420",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo 1.10 mini guide: The Lightning Amazon",
+    "url": "https://www.purediablo.com/?p=920",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "PureDiablo 2021 guide credits the LF/CS/FA concept to an earlier community author; it also lists alternatives for lightning immunes: Gunslinger (Strafe plus LF), Guided Arrow backup, and Valkyrie plus Jab. D2R-era page (Sept 2021) but the skills and mechanics are the same in 1.14d. Mark: some items in its gear list are D2R-new (U which). The 1.10 mini guide proposes a 'balanced' variant of the same idea.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-gunslinger-strafe-lightning-fury",
+  "name": "Gunslinger: Strafe plus Lightning Fury hybrid",
+  "aliases": [
+   "Lightning Fury Bowazon",
+   "Gunslinger"
+  ],
+  "summary": "Javazon core with Strafe as the physical backup; Strafe doubles as a mana filler through leech but needs extra attack rating the lightning side does not use.",
+  "roles": [
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "javelin",
+   "bow",
+   "ranged",
+   "lightning",
+   "physical",
+   "mana-hungry",
+   "ammo-needed",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Two weapon types, two ammo types and a movement-coupled Strafe; high effort for the bot. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Poison Javelin",
+     "Charged Strike"
+    ],
+    "note": "As Javazon"
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Lightning Fury",
+     "Strafe",
+     "Guided Arrow"
+    ],
+    "note": "PureDiablo 1.09 hybrid: Lightning Fury 20 plus Strafe 20; guide lists Strafe as the physical bow side"
+   }
+  ],
+  "endgame_allocation": {
+   "Lightning Fury": 20,
+   "Strafe": 20,
+   "Charged Strike": 20,
+   "Guided Arrow": 1,
+   "Pierce": 1
+  },
+  "stats": {
+   "strength": "gear",
+   "dexterity": "raise for attack rating and bow damage",
+   "vitality": "rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Buriza-Do Kyanon on weapon swap (classic mention)",
+   "Windforce",
+   "Titan's Revenge"
+  ],
+  "runewords": [],
+  "mercenary": "Act 2 Might; see Javazon",
+  "strengths": [
+   "Physical answer to lightning immunes with a mana leech top-up"
+  ],
+  "weaknesses": [
+   "Strafe needs attack rating the javelin side does not",
+   "Spreads skill points thin",
+   "Extra inventory for arrows"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo Amazon Furyzon starter guide (PhineasB, 2021)",
+    "url": "https://purediablo.com/?p=10420",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Described as a hybrid in the 1.09 subclass guide (Lightning Fury, Bowazon; two schools of thought on stat spread) and named the gunslinger option in the 2021 Furyzon guide. No full leveling table in either; allocations are the guides' headline numbers only (S).",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-poison-plague-javelin",
+  "name": "Poison and Plague Javelin (Plaguezon)",
+  "aliases": [
+   "Infectious Javazon",
+   "Plague Javelin Amazon",
+   "Poison Javazon",
+   "Poison Viper"
+  ],
+  "summary": "Thrown poison clouds: cast Plague Javelin into a pack, kite through the cloud and let poison tick; strong cow-farmer; Lightning Fury as the secondary for poison immunes.",
+  "roles": [
+   "leveling",
+   "farm",
+   "clear",
+   "hardcore"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "javelin",
+   "ranged",
+   "throwing",
+   "poison",
+   "kiting",
+   "ammo-needed",
+   "budget",
+   "early-online"
+  ],
+  "leveling_viability": 4,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Simple ranged projectile row (attack driver, EXPERIMENTAL); damage is best when the player retreats through the cloud, a positioning job the bot lacks; javelin quantity and repairs unhandled. Few poison immunes in classic (U). no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 18,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 5,
+    "skills": [
+     "Jab"
+    ],
+    "note": "Throw javelins until clvl 6"
+   },
+   {
+    "clvl_from": 6,
+    "clvl_to": 17,
+    "skills": [
+     "Poison Javelin"
+    ],
+    "note": "Poison Javelin from clvl 6 (Icy/Fext levelers keep it to 17 or higher)"
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 40,
+    "skills": [
+     "Plague Javelin",
+     "Poison Javelin",
+     "Pierce",
+     "Critical Strike"
+    ],
+    "note": "Plague Javelin from clvl 18; Fextralife level-40 sample: PJ 18, PoisonJ 12, Critical Strike 5, singles of Lightning Bolt, Penetrate, Pierce"
+   }
+  ],
+  "endgame_allocation": {
+   "Plague Javelin": 20,
+   "Poison Javelin": 20,
+   "Pierce": 8,
+   "Penetrate": 1,
+   "Lightning Fury": 1,
+   "Lightning Bolt": 1,
+   "Impale": 1,
+   "Dodge": 1,
+   "Avoid": 1,
+   "Evade": 1
+  },
+  "stats": {
+   "strength": "60 at clvl 40 sample, then enough for gear",
+   "dexterity": "65 at clvl 40 sample; 50% block variant takes Dexterity for block",
+   "vitality": "135 at clvl 40 sample, then the rest",
+   "energy": "15 at clvl 40 sample, none later"
+  },
+  "key_gear": [
+   "Maiden Javelin of Swiftness (vendor)",
+   "Harpoonist's gloves",
+   "Death's Web",
+   "Stormshield / Crown of Ages (Hardcore variant)",
+   "Lancer's Maiden Javelin"
+  ],
+  "runewords": [
+   {
+    "name": "Plague",
+    "ladder_only": false,
+    "note": "merc weapon: Cleansing aura and Lower Resist proc"
+   },
+   {
+    "name": "Insight",
+    "ladder_only": true
+   },
+   {
+    "name": "Lore",
+    "ladder_only": false
+   },
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Ancient's Pledge",
+    "ladder_only": false,
+    "note": "shield"
+   }
+  ],
+  "mercenary": "Act 2 Prayer (Normal) then Holy Freeze (Nightmare) with Insight; Maxroll uses an Act 5 Barbarian merc with Plague for Lower Resist",
+  "strengths": [
+   "Works from clvl 6-18",
+   "Great against bunched packs and cows",
+   "Safe damage over time"
+  ],
+  "weaknesses": [
+   "Poison immunes",
+   "Javelin stacks and repairs",
+   "Needs many +javelin skills for Plague Javelin to shine (PureDiablo)"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll Poison Javelin Amazon endgame guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/poison-javelin-amazon",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Fextralife Diablo 2 Resurrected Wiki: Amazon Builds",
+    "url": "https://diablo2.wiki.fextralife.com/Amazon+Builds",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "GamePressure D2R Amazon best builds",
+    "url": "https://www.gamepressure.com/diablo-ii-resurrected/amazon-best-builds/zfee32",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard) Amazon strategy",
+    "url": "https://classic.battle.net/diablo2exp/classes/amazonstrat.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "Icy Veins Amazon fastest leveling build",
+    "url": "https://www.icy-veins.com/d2/amazon-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Fextralife recommends saving the Den of Evil respec for Nightmare. Arreat orders Poison Javelin 1, Plague Javelin 1-20, then Lightning Fury. Maxroll variants: Starter, Standard, Damage, Hardcore.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-poison-javelin-hardcore",
+  "name": "Poison Javelin Hardcore (survival variant)",
+  "aliases": [
+   "Hardcore Plaguezon",
+   "Poison Javelin HC"
+  ],
+  "summary": "Maxroll's survival tuning of the poison javelin build: shield and block gear, high faster hit recovery, ranged kiting, Dodge/Avoid/Evade split about 50% each.",
+  "roles": [
+   "hardcore",
+   "farm"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "javelin",
+   "ranged",
+   "poison",
+   "shield",
+   "kiting",
+   "ammo-needed",
+   "tanky"
+  ],
+  "leveling_viability": 4,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Same skills as the plain poison build; the extra value is gear and block, which the bot already handles generically; positioning still missing. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 18,
+  "leveling_path": [
+   {
+    "clvl_from": 6,
+    "clvl_to": 29,
+    "skills": [
+     "Poison Javelin",
+     "Plague Javelin"
+    ],
+    "note": "As the poison build"
+   }
+  ],
+  "endgame_allocation": {
+   "Plague Javelin": 20,
+   "Poison Javelin": 20,
+   "Pierce": 1,
+   "Impale": 1
+  },
+  "stats": {
+   "strength": "gear",
+   "dexterity": "for 75% block",
+   "vitality": "rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Crown of Ages",
+   "Stormshield",
+   "86% faster hit recovery target"
+  ],
+  "runewords": [
+   {
+    "name": "Plague",
+    "ladder_only": false,
+    "note": "merc"
+   }
+  ],
+  "mercenary": "Act 5 Barbarian merc with Plague, Vampire Gaze, Shaftstop (D2R tuned); Act 2 Holy Freeze offline",
+  "strengths": [
+   "Defense-first gear",
+   "Ranged"
+  ],
+  "weaknesses": [
+   "Lower damage than the Damage variant"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll Poison Javelin Amazon endgame guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/poison-javelin-amazon",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "A variant of the poison entry from the same page; Crown of Ages and Stormshield names are D2R-era but exist in 1.14d (version of those uniques U). Counted as its own entry because the brief asks for hardcore-safe builds.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-multiple-shot-bowazon",
+  "name": "Multiple Shot Physical Bowazon",
+  "aliases": [
+   "Physical Bowazon",
+   "Multishot Amazon",
+   "Multiple Shot/Guided Arrow"
+  ],
+  "summary": "Fast bow, Multiple Shot spraying up to 24 arrows with Pierce at 69-100%; screen-wide clear, glass cannon, very gear and attack-rating dependent.",
+  "roles": [
+   "farm",
+   "clear"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "bow",
+   "ranged",
+   "physical",
+   "glass-cannon",
+   "ammo-needed",
+   "late-online",
+   "kiting"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Projectile attack row (EXPERIMENTAL); needs an ammo/vendor rule, survival depends on Valkyrie, Decoy and kiting the bot lacks; high gear gate. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 10,
+    "skills": [
+     "Fire Arrow",
+     "Magic Arrow"
+    ],
+    "note": "Icy generic bow leveling: 10 points Fire Arrow, 1 Magic Arrow at 10"
+   },
+   {
+    "clvl_from": 11,
+    "clvl_to": 45,
+    "skills": [
+     "Multiple Shot",
+     "Exploding Arrow"
+    ],
+    "note": "Multiple Shot 1 at 11, all else Exploding Arrow until respec"
+   },
+   {
+    "clvl_from": 46,
+    "clvl_to": 99,
+    "skills": [
+     "Multiple Shot",
+     "Guided Arrow",
+     "Pierce",
+     "Critical Strike"
+    ],
+    "note": "Respec into the physical build"
+   }
+  ],
+  "endgame_allocation": {
+   "Multiple Shot": 20,
+   "Guided Arrow": 20,
+   "Pierce": 8,
+   "Critical Strike": 10,
+   "Penetrate": 10,
+   "Dodge": 1,
+   "Avoid": 1,
+   "Evade": 1,
+   "Valkyrie": 1,
+   "Magic Arrow": 10,
+   "Strafe": 1
+  },
+  "stats": {
+   "strength": "about 100 (Icy), enough for gear",
+   "dexterity": "150-300 (Icy) or the rest after Strength",
+   "vitality": "rest if Dexterity gear is met",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Buriza-Do Kyanon (100% pierce, Starter)",
+   "Windforce",
+   "Faith Grand Matron Bow (ladder-only here)",
+   "Death's Hand and Death's Guard",
+   "Angelic set",
+   "Razortail",
+   "Highlord's Wrath"
+  ],
+  "runewords": [
+   {
+    "name": "Faith",
+    "ladder_only": true
+   },
+   {
+    "name": "Fortitude",
+    "ladder_only": true
+   },
+   {
+    "name": "Treachery",
+    "ladder_only": false
+   },
+   {
+    "name": "Insight",
+    "ladder_only": true,
+    "note": "merc polearm"
+   },
+   {
+    "name": "Pride",
+    "ladder_only": true,
+    "note": "merc"
+   }
+  ],
+  "mercenary": "Act 2 Might (Maxroll Pride/Insight is ladder-only here); Icy: Act 1 Cold merc with Faith if using Windforce, else Act 2 Blessed Aim, Might or Holy Freeze",
+  "strengths": [
+   "Screen-wide clear from far away",
+   "Good in groups (Arreat: pair with a Concentration Paladin)"
+  ],
+  "weaknesses": [
+   "Gear dependent",
+   "No mobility",
+   "Arrows and inventory space",
+   "Attack rating needs"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll Multiple Shot Amazon endgame guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/multiple-shot-amazon",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Multiple Shot/Guided Arrow Physical Bowazon",
+    "url": "https://www.icy-veins.com/d2/multiple-shot-guided-arrow-amazon-physical-bowazon-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard) Amazon strategy",
+    "url": "https://classic.battle.net/diablo2exp/classes/amazonstrat.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "GamePressure D2R Amazon best builds",
+    "url": "https://www.gamepressure.com/diablo-ii-resurrected/amazon-best-builds/zfee32",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Arreat: Multishot 6-10 with Strafe 10-20 as the other classic bow focus; arrow stacks of 350, bolts 250, Cube turns two quivers of one into the other. Maxroll variants: Starter, Standard (Eternity bow, D2R-only), Windforce (budget), Impossible (not buildable). Multiple Shot caps at 24 arrows from total skill levels (Maxroll, D2R number, 1.14d cap U).",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-windforce-multiple-shot-budget",
+  "name": "Windforce Multiple Shot Bowazon (budget)",
+  "aliases": [
+   "Windforce Bowazon",
+   "Budget Bowazon"
+  ],
+  "summary": "Easier-to-get unique/set version of the Multiple Shot bow build, with Windforce as the weapon; still a competitive version per Maxroll.",
+  "roles": [
+   "farm",
+   "clear"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "bow",
+   "ranged",
+   "physical",
+   "budget",
+   "ammo-needed",
+   "glass-cannon"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "As Multiple Shot; Windforce is a normal unique so gear is more reachable than the Eternity line. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 45,
+    "skills": [
+     "Fire Arrow",
+     "Exploding Arrow"
+    ],
+    "note": "Same bow leveling shell"
+   }
+  ],
+  "endgame_allocation": {
+   "Multiple Shot": 20,
+   "Pierce": 8,
+   "Critical Strike": 10,
+   "Penetrate": 10,
+   "Guided Arrow": 1
+  },
+  "stats": {
+   "strength": "gear",
+   "dexterity": "rest (optimal setup needs no Strength points)",
+   "vitality": "as needed",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Windforce",
+   "Death's Hand",
+   "Angelic set"
+  ],
+  "runewords": [],
+  "mercenary": "Act 2 Might (Pride in Maxroll is ladder-only here)",
+  "strengths": [
+   "Windforce knockback and damage",
+   "More attainable gear"
+  ],
+  "weaknesses": [
+   "Same ammo and kiting needs"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll Multiple Shot Amazon endgame guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/multiple-shot-amazon",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Multiple Shot/Guided Arrow Physical Bowazon",
+    "url": "https://www.icy-veins.com/d2/multiple-shot-guided-arrow-amazon-physical-bowazon-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Icy also suggests an Act 1 Cold merc with Faith when using Windforce (Faith ladder-only here). Variant of the Multiple Shot entry.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-strafe-bowazon",
+  "name": "Strafe Bowazon",
+  "aliases": [
+   "Strafe Amazon",
+   "Gunslinger bow",
+   "Dexazon (Strafe)"
+  ],
+  "summary": "Strafe spits up to 24 arrows at nearby targets while she moves: an auto-turret playstyle that gears early, safe at range, lower top-end damage than the elemental bows.",
+  "roles": [
+   "farm",
+   "boss",
+   "mf"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "bow",
+   "ranged",
+   "physical",
+   "ammo-needed",
+   "late-online",
+   "kiting"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Strafe is a movement-coupled attack; the walker and attack must be coupled and Maxroll stresses 'move between each use'; ammo and physical-immune skips. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 23,
+    "skills": [
+     "Fire Arrow",
+     "Exploding Arrow",
+     "Multiple Shot",
+     "Guided Arrow"
+    ],
+    "note": "Strafe needs clvl 24 and Guided Arrow (clvl 18) so use a leveling bow line first"
+   },
+   {
+    "clvl_from": 24,
+    "clvl_to": 99,
+    "skills": [
+     "Strafe",
+     "Guided Arrow",
+     "Pierce"
+    ],
+    "note": "Strafe maxed after respec"
+   }
+  ],
+  "endgame_allocation": {
+   "Strafe": 20,
+   "Guided Arrow": 20,
+   "Multiple Shot": 20,
+   "Critical Strike": 10,
+   "Penetrate": 10,
+   "Pierce": 8,
+   "Valkyrie": 1
+  },
+  "stats": {
+   "strength": "gear",
+   "dexterity": "most of the rest (adds bow damage)",
+   "vitality": "rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Buriza-Do Kyanon",
+   "Windforce",
+   "Death's Hand",
+   "Angelic set",
+   "Harlequin Crest (MF variant)"
+  ],
+  "runewords": [
+   {
+    "name": "Insight",
+    "ladder_only": true
+   },
+   {
+    "name": "Pride",
+    "ladder_only": true
+   },
+   {
+    "name": "Faith",
+    "ladder_only": true
+   },
+   {
+    "name": "Treachery",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 Might (Insight Partizan Starter, Pride Standard; both ladder-only here)",
+  "strengths": [
+   "Easy to play",
+   "Gears early",
+   "Safe ranged"
+  ],
+  "weaknesses": [
+   "Physical only",
+   "Long animations",
+   "Low top-end damage"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll Strafe Amazon endgame guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/strafe-amazon",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard) Amazon strategy",
+    "url": "https://classic.battle.net/diablo2exp/classes/amazonstrat.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Arreat classic: Strafe 10-20; Valkyries and Decoys also cause extra arrows with Strafe. Maxroll variants: Starter (Buriza), Standard (100% pierce, 95% hit chance, max attack speed), Magic Find.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-exploding-arrow-fire-bowazon",
+  "name": "Exploding and Immolation Arrow Fire Bowazon",
+  "aliases": [
+   "Exploding Bowazon",
+   "Fire Bowazon",
+   "Fire Arrow leveling build",
+   "Immozon"
+  ],
+  "summary": "Fire bow: Exploding Arrow area blasts with Immolation Arrow circles; the community leveling line to clvl 38 and a mana-heavy area clear in the endgame, bad against fire immunes.",
+  "roles": [
+   "leveling",
+   "clear",
+   "farm"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "bow",
+   "ranged",
+   "fire",
+   "mana-hungry",
+   "ammo-needed",
+   "early-online",
+   "kiting"
+  ],
+  "leveling_viability": 5,
+  "bot_suitability": {
+   "score": 4,
+   "notes": "One targeted ranged skill with the simplest spend order and no respec need; Fire Arrow and Magic Arrow give a fallback when mana runs out. Needs an ammo rule, a mana belt column and a merc, none built; drivers EXPERIMENTAL. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 12,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 5,
+    "skills": [
+     "Fire Arrow"
+    ],
+    "note": "Fire Arrow 2-5; Magic Arrow with the Den of Evil point; throw a javelin until clvl 6"
+   },
+   {
+    "clvl_from": 6,
+    "clvl_to": 11,
+    "skills": [
+     "Poison Javelin",
+     "Multiple Shot"
+    ],
+    "note": "Poison Javelin 6-10 (kite through the cloud), Multiple Shot at 11 as the Exploding Arrow prerequisite"
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 26,
+    "skills": [
+     "Exploding Arrow",
+     "Fire Arrow"
+    ],
+    "note": "Exploding Arrow every level from 12 with a Ruby-socketed Hunter's Bow; Fire Arrow 1 each at Radament and Izual; Energy at 14-16 then Vitality; Stealth armor at clvl 17"
+   },
+   {
+    "clvl_from": 27,
+    "clvl_to": 38,
+    "skills": [
+     "Exploding Arrow",
+     "Fire Arrow"
+    ],
+    "note": "Exploding Arrow to 31, then Fire Arrow 32-38 through Nightmare Act 3"
+   },
+   {
+    "clvl_from": 38,
+    "clvl_to": 75,
+    "skills": [
+     "Lightning Fury",
+     "Charged Strike",
+     "Pierce"
+    ],
+    "note": "Free respec at clvl 38 into the chosen endgame build (Lightning Fury plan in the guide: Pierce 5, Dodge/Avoid/Evade 1 each, Lightning Fury 9, Charged Strike 19 as the first re-spent points)"
+   }
+  ],
+  "endgame_allocation": {
+   "Exploding Arrow": 20,
+   "Fire Arrow": 20,
+   "Immolation Arrow": 20,
+   "Pierce": 8,
+   "Penetrate": 10,
+   "Strafe": 1,
+   "Valkyrie": 1,
+   "Dodge": 4,
+   "Avoid": 4,
+   "Evade": 4
+  },
+  "stats": {
+   "strength": "gear (about 80 per Icy)",
+   "dexterity": "gear (about 150 per Icy)",
+   "vitality": "rest",
+   "energy": "leveling Energy at clvl 14-16 (Maxroll); endgame 0-50"
+  },
+  "key_gear": [
+   "Hunter's Bow socketed with Rubies (leveling)",
+   "Stealth armor",
+   "Lore helm",
+   "Rhyme Bone Shield",
+   "Hearth (Cannot Be Frozen)",
+   "Razortail",
+   "Faith Matriarchal Bow (D2R/ladder-only)",
+   "Harlequin Crest"
+  ],
+  "runewords": [
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Lore",
+    "ladder_only": false
+   },
+   {
+    "name": "Rhyme",
+    "ladder_only": false
+   },
+   {
+    "name": "Insight",
+    "ladder_only": true,
+    "note": "merc"
+   },
+   {
+    "name": "Faith",
+    "ladder_only": true
+   },
+   {
+    "name": "Infinity",
+    "ladder_only": true,
+    "note": "merc, fire immunes"
+   }
+  ],
+  "mercenary": "Act 2 Prayer/Defiance in Normal, Holy Freeze or Might later; Maxroll uses an Insight merc for mana, Bulwark and Smoke for durability",
+  "strengths": [
+   "Real damage from clvl 1-12",
+   "Few fire immunes before Hell",
+   "Good AoE"
+  ],
+  "weaknesses": [
+   "Heavy mana cost",
+   "Fire immunes in Hell",
+   "Arrows",
+   "Bad single target"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll Exploding Arrow Amazon endgame guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/exploding-arrow-amazon",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll Amazon leveling guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/amazon-leveling-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Frost/Fire Bowazon",
+    "url": "https://www.icy-veins.com/d2/frost-fire-bow-amazon-bowazon-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Amazon fastest leveling build",
+    "url": "https://www.icy-veins.com/d2/amazon-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Fextralife Diablo 2 Resurrected Wiki: Amazon Builds",
+    "url": "https://diablo2.wiki.fextralife.com/Amazon+Builds",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Maxroll Exploding Arrow endgame is gated on Mania/Flame Rift charm/Terror Zones (D2R-only), so only the skill split is usable. The leveling path (Fire Arrow then Exploding Arrow to 31) is the best-attested early line for a no-respec bot (Maxroll leveling + Icy early-leveling list). Levels for Exploding Arrow come from the repo skill table (clvl 12).",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-freezing-arrow-frostmaiden",
+  "name": "Freezing Arrow Frostmaiden",
+  "aliases": [
+   "Frostmaiden",
+   "Freezing Bowazon",
+   "Ice Bowazon",
+   "Fishyzon (cold)"
+  ],
+  "summary": "Cold bow: Freezing Arrow chills and freezes whole screens for safety, elemental damage with less gear dependence than physical bows; trouble with cold immunes needs a physical or fire backup.",
+  "roles": [
+   "farm",
+   "clear",
+   "hardcore"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "bow",
+   "ranged",
+   "cold",
+   "kiting",
+   "mana-hungry",
+   "ammo-needed",
+   "late-online"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Single targeted ranged skill with simple prerequisites and crowd control safety; mana belt, ammo and merc missing; cold immunes force a backup skill. Freezing Arrow is clvl 30 so leveling uses a fire line first. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 10,
+    "skills": [
+     "Fire Arrow"
+    ],
+    "note": "Icy generic bow leveling: all points Fire Arrow to 10, 1 Magic Arrow at 10, 1 Multiple Shot at 11"
+   },
+   {
+    "clvl_from": 11,
+    "clvl_to": 29,
+    "skills": [
+     "Exploding Arrow",
+     "Immolation Arrow",
+     "Cold Arrow",
+     "Ice Arrow"
+    ],
+    "note": "Exploding Arrow to 23, 2 Immolation, 1 Cold Arrow, 1 Ice Arrow"
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Freezing Arrow",
+     "Cold Arrow",
+     "Pierce"
+    ],
+    "note": "Freezing Arrow from clvl 30; respec into the full build at higher level"
+   }
+  ],
+  "endgame_allocation": {
+   "Freezing Arrow": 20,
+   "Cold Arrow": 20,
+   "Immolation Arrow": 20,
+   "Exploding Arrow": 20,
+   "Fire Arrow": 20,
+   "Pierce": 8,
+   "Strafe": 1,
+   "Valkyrie": 1,
+   "Dodge": 1,
+   "Avoid": 1,
+   "Evade": 1
+  },
+  "stats": {
+   "strength": "gear (Maxroll: just enough)",
+   "dexterity": "gear",
+   "vitality": "rest",
+   "energy": "98 or 124 in the Standard and Set variants (Maxroll); Icy: none"
+  },
+  "key_gear": [
+   "Ice Matriarchal Bow +3 Freezing Arrow",
+   "Nightwing's Veil with cold facet",
+   "Chains of Honor",
+   "Raven Frost",
+   "Razortail",
+   "Sandstorm Trek",
+   "Mara's Kaleidoscope",
+   "Stone of Jordan",
+   "Wizendraw / Eye of Etlich"
+  ],
+  "runewords": [
+   {
+    "name": "Faith",
+    "ladder_only": true
+   },
+   {
+    "name": "Harmony",
+    "ladder_only": true,
+    "note": "weapon swap"
+   },
+   {
+    "name": "Hustle",
+    "ladder_only": true,
+    "note": "D2R"
+   },
+   {
+    "name": "Insight",
+    "ladder_only": true
+   },
+   {
+    "name": "Chains of Honor",
+    "ladder_only": false
+   },
+   {
+    "name": "Infinity",
+    "ladder_only": true,
+    "note": "merc, breaks cold immunes"
+   }
+  ],
+  "mercenary": "Act 2 Might offense hire (Nightmare); Maxroll Starter uses Insight on the merc for mana, endgame Infinity thresher, Andariel's Visage, Fortitude",
+  "strengths": [
+   "Strong crowd control",
+   "Beginner friendly",
+   "Multiple damage types (with Immolation)",
+   "Less gear dependent"
+  ],
+  "weaknesses": [
+   "Cold immunes",
+   "Heavy mana dependency",
+   "Bad in open low-density areas",
+   "Squishy"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll Freezing Arrow Amazon endgame guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/freezing-arrow-amazon-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Freezing Arrow Frostmaiden",
+    "url": "https://www.icy-veins.com/d2/freezing-arrow-frostmaiden-amazon-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Fextralife Diablo 2 Resurrected Wiki: Amazon Builds",
+    "url": "https://diablo2.wiki.fextralife.com/Amazon+Builds",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "GamePressure D2R Amazon best builds",
+    "url": "https://www.gamepressure.com/diablo-ii-resurrected/amazon-best-builds/zfee32",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Maxroll variants: Starter, Standard, M'avina's Battle Hymn set variant, Cold Rupture charm for Terror Zones (D2R-only). Arreat: Freezing Arrow 1-10, Immolation 0-10 as supplements. GamePressure says Freezing Arrow performs poorly in Hell because of resistances (DISAGREE with Maxroll/Icy who treat it as endgame viable).",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-frost-fire-bowazon",
+  "name": "Frost/Fire Bowazon (dual element)",
+  "aliases": [
+   "Frost Fire Amazon",
+   "Dual-element Bowazon"
+  ],
+  "summary": "Frostmaiden's cousin that uses Exploding and Immolation Arrow alongside Freezing Arrow so each element covers the other's immunes; slightly less damage, little gear dependence, still completes Hell.",
+  "roles": [
+   "leveling",
+   "farm",
+   "hardcore"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "bow",
+   "ranged",
+   "fire",
+   "cold",
+   "mana-hungry",
+   "ammo-needed",
+   "budget"
+  ],
+  "leveling_viability": 4,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Fire leveling line like the Exploding Arrow build, then Freezing Arrow at clvl 30: needs a second skill switch per immunity; ammo, mana and merc as other bows. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "low",
+  "respec": "none",
+  "online_clvl": 12,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 10,
+    "skills": [
+     "Fire Arrow",
+     "Magic Arrow",
+     "Multiple Shot"
+    ],
+    "note": "All points Fire Arrow to 10, then 1 Magic Arrow, 1 Multiple Shot"
+   },
+   {
+    "clvl_from": 11,
+    "clvl_to": 29,
+    "skills": [
+     "Exploding Arrow",
+     "Immolation Arrow",
+     "Cold Arrow",
+     "Ice Arrow",
+     "Critical Strike",
+     "Penetrate"
+    ],
+    "note": "Exploding Arrow to 23, then 2 Immolation Arrow, 1 Cold Arrow, 1 Ice Arrow, 1 Critical Strike, 1 Penetrate"
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Freezing Arrow",
+     "Pierce",
+     "Exploding Arrow"
+    ],
+    "note": "Freezing Arrow and Pierce 1 each at clvl 30, then spend into Exploding and Freezing Arrow as desired"
+   }
+  ],
+  "endgame_allocation": {
+   "Exploding Arrow": 20,
+   "Freezing Arrow": 20,
+   "Immolation Arrow": 20,
+   "Cold Arrow": 20,
+   "Pierce": 8
+  },
+  "stats": {
+   "strength": "gear, about 80",
+   "dexterity": "gear, about 150",
+   "vitality": "rest",
+   "energy": "very little to none; a few while leveling, respec later"
+  },
+  "key_gear": [
+   "Ice Matriarchal Bow +3 Freezing Arrow or Faith",
+   "Chains of Honor",
+   "Nightwing's Veil or Harlequin Crest",
+   "Razortail",
+   "Raven Frost",
+   "Mara's Kaleidoscope",
+   "Ethereal Sandstorm Trek"
+  ],
+  "runewords": [
+   {
+    "name": "Faith",
+    "ladder_only": true
+   },
+   {
+    "name": "Chains of Honor",
+    "ladder_only": false
+   },
+   {
+    "name": "Call to Arms",
+    "ladder_only": false
+   },
+   {
+    "name": "Infinity",
+    "ladder_only": true,
+    "note": "merc"
+   },
+   {
+    "name": "Fortitude",
+    "ladder_only": true,
+    "note": "merc"
+   }
+  ],
+  "mercenary": "Act 2 Nightmare Might (offense) or Hell Blessed Aim; endgame Infinity weapon, Fortitude, Andariel's Visage",
+  "strengths": [
+   "Handles immunities better than single-element builds",
+   "Not very gear dependent",
+   "Solo self-found friendly"
+  ],
+  "weaknesses": [
+   "Mana intensive",
+   "Lower damage than the pure builds",
+   "Points split"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Icy Veins Frost/Fire Bowazon",
+    "url": "https://www.icy-veins.com/d2/frost-fire-bow-amazon-bowazon-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Amazon fastest leveling build",
+    "url": "https://www.icy-veins.com/d2/amazon-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Icy's own words place it a little below the Frostmaiden; Icy says Energy points while leveling can be respecced away later.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-classic-mageazon",
+  "name": "Mageazon (Freezing and Immolation Arrow, classic)",
+  "aliases": [
+   "Magazon",
+   "Vamp Mageazon",
+   "Immozon"
+  ],
+  "summary": "Classic elemental archer treating her mana pool like a sorceress or leeching it back; Freezing Arrow plus Immolation Arrow with little to no use of the physical bow skills; two takes: Energy-heavy traditional and leech-based Vamp.",
+  "roles": [
+   "farm",
+   "clear"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "bow",
+   "ranged",
+   "cold",
+   "fire",
+   "mana-hungry",
+   "ammo-needed",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Needs heavy mana management (Energy build) or reliable leech; ammo and skill switching. Evidence is a 2006 1.09-era guide so numbers are dated. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Fire Arrow",
+     "Cold Arrow",
+     "Exploding Arrow"
+    ],
+    "note": "Guide lists Fire Arrow and Exploding Arrow low-level skills; Freezing Arrow is clvl 30"
+   }
+  ],
+  "endgame_allocation": {
+   "Freezing Arrow": 20,
+   "Cold Arrow": 20,
+   "Fire Arrow": 20,
+   "Immolation Arrow": 20,
+   "Exploding Arrow": 20,
+   "Valkyrie": 20
+  },
+  "stats": {
+   "strength": "up to 110 (Buriza) or gear",
+   "dexterity": "low in the traditional build",
+   "vitality": "as needed",
+   "energy": "large share in the traditional build; none in Vamp (leech)"
+  },
+  "key_gear": [
+   "Buriza-Do Kyanon",
+   "+skills bows",
+   "mana-leech rings and amulets"
+  ],
+  "runewords": [],
+  "mercenary": "Act 2 hire; not specified in the source",
+  "strengths": [
+   "Elemental damage without bow attack-rating needs",
+   "Mana leech works since the 1.10 era"
+  ],
+  "weaknesses": [
+   "Mana",
+   "Elemental resists",
+   "Dated numbers"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "From the 1.09 subclasses guide (Rush, 2006): the page's own preface says earlier patches could not leech with Freezing and Immolation Arrow; later patches could. The guide's allocation ranges (Cold 0-20, Freezing 0-20, Fire 20) are headline numbers (S). Frostmaiden and Immozon are its names for the modern builds.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-classic-dexazon-multi-strafer",
+  "name": "Dexazon / Multi-Strafer (classic physical bow)",
+  "aliases": [
+   "Dexazon",
+   "Speedazon",
+   "Multi-Strafer"
+  ],
+  "summary": "Classic physical archer lines: Dexazon pours stats into Dexterity for bow damage, Speedazon chases attack speed, Multi-Strafer mixes Multiple Shot and Strafe; one elemental skill covers physical immunes.",
+  "roles": [
+   "farm",
+   "clear"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "bow",
+   "ranged",
+   "physical",
+   "ammo-needed",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Ammo, kiting and attack-rating needs as other physical bows; Strafe/Multishot choice needs a rule. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 23,
+    "skills": [
+     "Fire Arrow",
+     "Magic Arrow",
+     "Multiple Shot"
+    ],
+    "note": "Not specified by the source; generic bow start (U)"
+   }
+  ],
+  "endgame_allocation": {
+   "Multiple Shot": 15,
+   "Strafe": 20,
+   "Guided Arrow": 20,
+   "Freezing Arrow": 20,
+   "Penetrate": 10,
+   "Critical Strike": 3
+  },
+  "stats": {
+   "strength": "gear (Arreat: about 95-125)",
+   "dexterity": "most points (Dexazon: all)",
+   "vitality": "some",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Buriza-Do Kyanon",
+   "Hydra Bow and Grand Matron Bow imbues (Arreat)",
+   "Windforce"
+  ],
+  "runewords": [],
+  "mercenary": "Act 2 Might or Holy Freeze (U)",
+  "strengths": [
+   "High physical damage from Dexterity",
+   "Speed"
+  ],
+  "weaknesses": [
+   "Physical immunes",
+   "Gear dependent"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "Arreat Summit (Blizzard) Amazon strategy",
+    "url": "https://classic.battle.net/diablo2exp/classes/amazonstrat.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Dexazon also lists Multiple Shot 1-15 or Strafe 6-20, Guided Arrow 1-20, Freezing Arrow 20 or another elemental skill; Speedazon key skill is Guided Arrow 20 plus Magic Arrow; Multi-Strafer uses Strafe 20, Guided 10-20, Freezing or Immolation 20. Arreat adds to imbue a Hydra Bow around clvl 34-38 (imbue quest, 1.14d too). Version-of-subclass names are pre-1.10 (no synergies in 1.09, U for 1.14d balance).",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-classic-rebelzon",
+  "name": "Rebelzon (Cold/Magic/Fire Arrow without Buriza)",
+  "aliases": [
+   "Rebel Amazon"
+  ],
+  "summary": "Challenge-flavored classic bow build proving the lesser arrow skills work: Cold Arrow, Magic Arrow and Fire Arrow at 20 without the strongest bow skills or Buriza.",
+  "roles": [
+   "leveling",
+   "hardcore"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "bow",
+   "ranged",
+   "cold",
+   "fire",
+   "magic",
+   "budget",
+   "ammo-needed"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Cold/Magic/Fire Arrow are simple single-target rows with a Magic Arrow fallback; same ammo and mana gaps. Evidence is thin (U beyond the allocation headline). no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "low",
+  "respec": "none",
+  "online_clvl": 6,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Magic Arrow",
+     "Fire Arrow",
+     "Cold Arrow"
+    ],
+    "note": "Source lists Cold Arrow 20, Magic Arrow 20, Fire Arrow 20; ordering not given"
+   }
+  ],
+  "endgame_allocation": {
+   "Cold Arrow": 20,
+   "Magic Arrow": 20,
+   "Fire Arrow": 20
+  },
+  "stats": {
+   "strength": "134 in the author's example",
+   "dexterity": "rest of gear/damage",
+   "vitality": "as needed",
+   "energy": "not stated"
+  },
+  "key_gear": [
+   "no Buriza by design"
+  ],
+  "runewords": [],
+  "mercenary": "not stated (Act 2 default, U)",
+  "strengths": [
+   "Cheap and available from low level",
+   "Shows low-tier skills work"
+  ],
+  "weaknesses": [
+   "Low top-end damage",
+   "Dated"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Single-author idea (Kirsty) in the 2006 PureDiablo guide; possible variants Ice Arrow and Exploding Arrow. One thin source: low confidence in the numbers even though the idea is documented.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-jab-fend-spearazon",
+  "name": "Jab/Fend Physical Spearazon",
+  "aliases": [
+   "Jabazon",
+   "Fendzon",
+   "Spearazon",
+   "Physical Spearzon"
+  ],
+  "summary": "Melee spear or javelin Amazon thrusting with Jab for single targets and Fend for crowds; tanky with a shield, strong boss killer, one damage type; skilled Impale for slowing elites.",
+  "roles": [
+   "boss",
+   "farm",
+   "uber",
+   "clear"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "spear",
+   "javelin",
+   "physical",
+   "shield",
+   "tanky",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Melee attack-driver rows reuse the Paladin loop; Jab and Fend lock animations; no ammo for spears; phys immunes need Decrepify or skips; the repo Spearazon route is not in the plan table (U). no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Jab",
+     "Poison Javelin",
+     "Charged Strike"
+    ],
+    "note": "Not leveled as Spearazon by guides; Arreat says Spearazons have it rough on higher difficulty and use hit-and-run; Maxroll levels via the bow line then respecs"
+   }
+  ],
+  "endgame_allocation": {
+   "Jab": 20,
+   "Fend": 20,
+   "Critical Strike": 15,
+   "Penetrate": 10,
+   "Valkyrie": 10,
+   "Impale": 1,
+   "Inner Sight": 1,
+   "Slow Missiles": 1,
+   "Decoy": 1,
+   "Dodge": 3,
+   "Avoid": 3,
+   "Evade": 3
+  },
+  "stats": {
+   "strength": "gear plus 100-300 extra in the Ubers variant (Maxroll); Icy about 165 total with War Pike",
+   "dexterity": "gear; 75% block variant",
+   "vitality": "rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Obedience Matriarchal Spear (ladder-only here)",
+   "Breath of the Dying War Pike (ladder-only)",
+   "Lance (Arreat)",
+   "Goblin Toe",
+   "Rattlecage",
+   "Stormshield",
+   "Chains of Honor",
+   "Treachery",
+   "Guillaume's Face"
+  ],
+  "runewords": [
+   {
+    "name": "Obedience",
+    "ladder_only": true
+   },
+   {
+    "name": "Breath of the Dying",
+    "ladder_only": true
+   },
+   {
+    "name": "Fortitude",
+    "ladder_only": true
+   },
+   {
+    "name": "Treachery",
+    "ladder_only": false
+   },
+   {
+    "name": "Chains of Honor",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 Might with The Reaper's Toll (Decrepify, D2R-era; in 1.14d unverified) or Act 2 Might/Holy Freeze",
+  "strengths": [
+   "Great survivability and Uber boss kills (Maxroll)",
+   "Impale slows elites"
+  ],
+  "weaknesses": [
+   "Low mobility",
+   "Dangerous playstyle",
+   "Only one damage type",
+   "Physical immunes"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll Jab Fend Amazon endgame guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/jab-fend-amazon",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard) Amazon strategy",
+    "url": "https://classic.battle.net/diablo2exp/classes/amazonstrat.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "Icy Veins Physical Spearzon",
+    "url": "https://www.icy-veins.com/d2/physical-spearzon-amazon-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "GamePressure D2R Amazon best builds",
+    "url": "https://www.gamepressure.com/diablo-ii-resurrected/amazon-best-builds/zfee32",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Arreat classic: Jab ignores weapon speed so a slow Lance hits fast; Impale 1 can be used on lightning enchanted monsters; Strength about 170 for heavy armor. D2R patch 2.4 reworked Impale (uninterruptible slow) and Fend attack speed (Icy), so the D2R builds are not 1.14d-identical (flag D2R). Fend is bugged in classic: being hit during the cycle makes the remaining attacks miss (PureDiablo 1.10 note). Maxroll variants: Starter, Standard, Ubers.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-elemental-spearzon-charged-strike",
+  "name": "Elemental Spearzon (Charged Strike with a spear)",
+  "aliases": [
+   "Charged Strike Spearzon",
+   "Infinity spear Amazon"
+  ],
+  "summary": "Lightning melee on a spear base so the merc is free of Infinity; D2R patch 2.4 made Infinity buildable in spears for the Amazon's own weapon.",
+  "roles": [
+   "boss",
+   "farm"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "spear",
+   "lightning",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Relies on a D2R-only runeword base change plus Infinity (ladder-only offline) so not buildable offline; skill row is the same as Charged Strike. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Poison Javelin",
+     "Charged Strike"
+    ],
+    "note": "As Javazon leveling"
+   }
+  ],
+  "endgame_allocation": {
+   "Charged Strike": 20,
+   "Lightning Strike": 20,
+   "Power Strike": 20,
+   "Lightning Bolt": 20
+  },
+  "stats": {
+   "strength": "about 114 with a Matriarchal Spear",
+   "dexterity": "about 142 with a Matriarchal Spear",
+   "vitality": "rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Infinity Matriarchal Spear",
+   "Chains of Honor",
+   "Griffon's Eye",
+   "Razortail",
+   "Highlord's Wrath",
+   "Sandstorm Trek"
+  ],
+  "runewords": [
+   {
+    "name": "Infinity",
+    "ladder_only": true,
+    "note": "D2R patch 2.4 allows spear bases; classic 1.14d polearm/spear class rules differ (U)"
+   },
+   {
+    "name": "Chains of Honor",
+    "ladder_only": false
+   },
+   {
+    "name": "Call to Arms",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Free merc slot: Act 2 hire with any aura (Holy Freeze, Might)",
+  "strengths": [
+   "Frees the merc from Infinity"
+  ],
+  "weaknesses": [
+   "D2R-only enabler",
+   "Ladder-only runewords offline"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Icy Veins Elemental Spearzon",
+    "url": "https://www.icy-veins.com/d2/elemental-spearzon-amazon-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Flag: D2R-only per Icy (Patch 2.4 'Infinity item bases'); skip for a 1.14d catalog unless confirmed. Kept because the brief asks for every written variant.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-thunderfury-lightjab",
+  "name": "Thunderfury / Lightjab (Jab with lightning plus Lightning Fury)",
+  "aliases": [
+   "Lightjab Amazon",
+   "Thunderfury Amazon"
+  ],
+  "summary": "Spear-leaning variant that uses Jab with an elemental or lightning weapon for fast melee and Lightning Fury for ranged crowds; depends on items, so poor early.",
+  "roles": [
+   "farm"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "spear",
+   "javelin",
+   "lightning",
+   "late-online",
+   "glass-cannon"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Item dependent, mixed melee/thrown, thin source. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Jab"
+    ],
+    "note": "Source says it is hard to play early; base on Jab plus the prerequisites for Lightning Fury"
+   }
+  ],
+  "endgame_allocation": {
+   "Jab": 20,
+   "Lightning Fury": 20,
+   "Charged Strike": 10,
+   "Penetrate": 1,
+   "Dodge": 1,
+   "Avoid": 1,
+   "Evade": 1
+  },
+  "stats": {
+   "strength": "just enough for armor",
+   "dexterity": "crucial (defense, block, weapon requirements)",
+   "vitality": "40-50 per GamePressure with gear",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Elemental or lightning spear/javelin"
+  ],
+  "runewords": [],
+  "mercenary": "Act 2 desert merc with an aura that fills gaps",
+  "strengths": [
+   "Fast Jab",
+   "Lightning Fury crowd clear"
+  ],
+  "weaknesses": [
+   "Early game weakness",
+   "Item dependence"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "GamePressure D2R Amazon best builds",
+    "url": "https://www.gamepressure.com/diablo-ii-resurrected/amazon-best-builds/zfee32",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "UNVERIFIED",
+  "notes": "Single secondary source (GamePressure) with an example level-50 build; numbers not verified. Charged Strike synergy gives Lightning Fury 10% (per the page).",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-impalazon",
+  "name": "Impalazon (Impale as main attack)",
+  "aliases": [
+   "Impale Amazon"
+  ],
+  "summary": "Impale as the primary hit: extremely high damage per strike but slow and with a weapon durability cost in classic; best fit for bosses with high-quality weapons.",
+  "roles": [
+   "boss"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "spear",
+   "javelin",
+   "physical",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Slow attack, weapon durability loss per hit needs a repair loop; thin evidence. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 18,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Jab",
+     "Impale"
+    ],
+    "note": "Not described"
+   }
+  ],
+  "endgame_allocation": {
+   "Impale": 20,
+   "Jab": 1,
+   "Critical Strike": 10,
+   "Penetrate": 10
+  },
+  "stats": {
+   "strength": "gear",
+   "dexterity": "gear",
+   "vitality": "rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "High damage spear or javelin"
+  ],
+  "runewords": [],
+  "mercenary": "not stated",
+  "strengths": [
+   "Huge hits",
+   "Always hits (D2R Maxroll note)"
+  ],
+  "weaknesses": [
+   "Slow",
+   "Weapon durability loss"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "Maxroll Jab Fend Amazon endgame guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/jab-fend-amazon",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "UNVERIFIED",
+  "notes": "1.09 guide dislikes it; Maxroll Jab Fend treats Impale as an optional max-instead-of-Valkyrie choice to snipe elites. Allocation here is inferred (U).",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-tankazon",
+  "name": "Tankazon (passive skills with a one-hand weapon and shield)",
+  "aliases": [
+   "Passive Amazon",
+   "Tankzon"
+  ],
+  "summary": "No bow, javelin or spear skills: she relies on Critical Strike, Dodge/Avoid/Evade, Valkyrie, Decoy and a one-hand weapon with a shield; slow but very durable; unusual and demanding.",
+  "roles": [
+   "hardcore",
+   "farm"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "shield",
+   "physical",
+   "tanky",
+   "summoner",
+   "early-online",
+   "no-respec"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Plain melee swings (no active skill needed) plus Valkyrie and Decoy summons; no ammo; slow kills. No class driver risk but low damage means long fights. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 1,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 99,
+    "skills": [
+     "Critical Strike",
+     "Dodge",
+     "Avoid",
+     "Evade",
+     "Valkyrie"
+    ],
+    "note": "Source: Critical Strike 5-7, Dodge 7-20, Avoid 5-10+, Evade 5-10+, Valkyrie 1-20, dump leftovers in Valkyrie, Penetrate, Dodge or Evade"
+   }
+  ],
+  "endgame_allocation": {
+   "Critical Strike": 7,
+   "Dodge": 20,
+   "Avoid": 10,
+   "Evade": 10,
+   "Valkyrie": 20,
+   "Inner Sight": 1,
+   "Slow Missiles": 1,
+   "Decoy": 1,
+   "Penetrate": 10
+  },
+  "stats": {
+   "strength": "about 103 for Rune Swords, 125 for War Boots, 127 for Ancient Swords",
+   "dexterity": "79 for Rune Swords, 88 for Ancient Swords",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Twitchthroe (74% block with a 3-Diamond shield)",
+   "Sigon's Guard",
+   "Goblin Toe (crushing blow)",
+   "Goldwrap belt",
+   "Rune Sword or Ancient Sword or Battle Hammer"
+  ],
+  "runewords": [],
+  "mercenary": "Act 2 Holy Freeze (slowing) or Might to make up for damage; Valkyrie and Decoy to cut hits",
+  "strengths": [
+   "Very durable",
+   "No ammo",
+   "Crushing Blow"
+  ],
+  "weaknesses": [
+   "Low damage",
+   "Few sources, hard to play"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Arreat Summit (Blizzard) Amazon strategy",
+    "url": "https://classic.battle.net/diablo2exp/classes/amazonstrat.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo Amazon Subclasses v1.09 (Rush, 2006)",
+    "url": "https://www.purediablo.com/?p=695",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Both official Arreat and PureDiablo classify it as a challenge style. Arreat recommends maximum blocking (74%) over defense. Good no-skill-driver baseline for a bot that cannot cast Amazon skills yet.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-valkyrie-decoy-support",
+  "name": "Valkyrie/Decoy support Javazon (summon-tank variant)",
+  "aliases": [
+   "Valkyrie Javazon",
+   "Valkyrie backup"
+  ],
+  "summary": "Not a standalone build in the sources: use a high-level Valkyrie as a meat shield and let the merc and Jab handle lightning immunes, with extra points into Charged Strike synergies; also the hardcore advice in Icy Veins.",
+  "roles": [
+   "hardcore",
+   "leveling"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "summoner",
+   "javelin",
+   "melee",
+   "lightning",
+   "tanky",
+   "no-respec"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Valkyrie and Decoy are summon rows (no positioning loop beyond casting); Jab is a melee row; but Valkyrie upkeep and mana for it are a new rule. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Poison Javelin",
+     "Charged Strike"
+    ],
+    "note": "As Javazon"
+   },
+   {
+    "clvl_from": 45,
+    "clvl_to": 75,
+    "skills": [
+     "Valkyrie"
+    ],
+    "note": "Icy: get Valkyrie around clvl 45-50, especially on Hardcore; she can tank and kill most things with enough skill points"
+   }
+  ],
+  "endgame_allocation": {
+   "Valkyrie": 20,
+   "Charged Strike": 20,
+   "Lightning Fury": 20,
+   "Jab": 1,
+   "Decoy": 1
+  },
+  "stats": {
+   "strength": "enough for gear (Icy: about 150 total with Dexterity)",
+   "dexterity": "enough for gear and the javelin; add Dexterity for 50-75% block only with a shield and one-hand weapon",
+   "vitality": "everything else",
+   "energy": "none (Maxroll and Icy; PureDiablo adds a few only if mana fails)"
+  },
+  "key_gear": [
+   "+skills gear to raise Valkyrie level",
+   "Rhyme (shield)"
+  ],
+  "runewords": [
+   {
+    "name": "Rhyme",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 Might or Holy Freeze",
+  "strengths": [
+   "Safer solo and hardcore",
+   "Level 17 Valkyrie called the weapon-roll sweet spot (PureDiablo)"
+  ],
+  "weaknesses": [
+   "Valkyrie dies and must be recast",
+   "Mana"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Icy Veins Amazon fastest leveling build",
+    "url": "https://www.icy-veins.com/d2/amazon-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Amazon Furyzon starter guide (PhineasB, 2021)",
+    "url": "https://purediablo.com/?p=10420",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard) Amazon strategy",
+    "url": "https://classic.battle.net/diablo2exp/classes/amazonstrat.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Dopplezon-style (Decoy-centred) builds: no source describes one as a full build; Decoy is always 1-point utility. This entry records Valkyrie as the pointed-out support option; flagged because the brief asked for support builds.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-leveling-javazon-poison-to-charged-strike",
+  "name": "Leveling route: Poison Javelin, Charged Strike, then Lightning Fury (Icy table)",
+  "aliases": [
+   "MrLlamaSC Javazon leveling",
+   "Fastest leveling Amazon"
+  ],
+  "summary": "Level-by-level skill and stat table for a fresh Javazon: Poison Javelin to 17, Charged Strike from 18, Lightning Fury from 30 with one respec at 35; very low stat variety, nearly all Vitality.",
+  "roles": [
+   "leveling"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "javelin",
+   "melee",
+   "throwing",
+   "poison",
+   "lightning",
+   "ammo-needed",
+   "early-online"
+  ],
+  "leveling_viability": 4,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Most explicit per-level source in the catalog, so it can be turned into a plan table; needs a respec at 35 (none in plan) or stop at Charged Strike; thrown-ammo rules missing. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 6,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 5,
+    "skills": [
+     "Jab"
+    ],
+    "note": "Icy table: Jab at clvl 2, then save points for clvl 6; 5 Dexterity at clvl 2, Vitality afterwards (Den of Evil points saved too)"
+   },
+   {
+    "clvl_from": 6,
+    "clvl_to": 17,
+    "skills": [
+     "Power Strike",
+     "Poison Javelin",
+     "Lightning Bolt"
+    ],
+    "note": "Power Strike 6-9 as a prerequisite, then Poison Javelin every level to 17 (kite through the cloud); Lightning Bolt one point at Radament"
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 28,
+    "skills": [
+     "Charged Strike"
+    ],
+    "note": "Charged Strike every level 18-28; Strength at 9, 20, 21, all else Vitality"
+   },
+   {
+    "clvl_from": 29,
+    "clvl_to": 34,
+    "skills": [
+     "Plague Javelin",
+     "Lightning Fury"
+    ],
+    "note": "Plague Javelin 1 at clvl 29, Lightning Fury from clvl 30"
+   },
+   {
+    "clvl_from": 35,
+    "clvl_to": 35,
+    "skills": [
+     "Lightning Fury",
+     "Pierce",
+     "Lightning Strike",
+     "Charged Strike"
+    ],
+    "note": "Respec at clvl 35 into 6 Lightning Fury, 4 Pierce, 4 Lightning Strike, 18 Charged Strike (Icy: sooner or later is fine)"
+   },
+   {
+    "clvl_from": 36,
+    "clvl_to": 75,
+    "skills": [
+     "Lightning Fury",
+     "Lightning Strike",
+     "Power Strike"
+    ],
+    "note": "Lightning Fury to about 49, Lightning Strike 50-62, Power Strike to the end"
+   }
+  ],
+  "endgame_allocation": {
+   "Lightning Fury": 20,
+   "Charged Strike": 20,
+   "Lightning Strike": 20,
+   "Power Strike": 20,
+   "Poison Javelin": 15,
+   "Lightning Bolt": 1,
+   "Plague Javelin": 1,
+   "Pierce": 4
+  },
+  "stats": {
+   "strength": "5 at clvl 9, 20 and 21, plus 25 on the respec",
+   "dexterity": "5 at clvl 2, 25 on the respec",
+   "vitality": "all other points",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Lam Esen's Tome stat/skill rewards at Normal, Nightmare, Hell",
+   "Titan's Revenge (clvl 42 per GamePressure)"
+  ],
+  "runewords": [],
+  "mercenary": "Act 2 Prayer in Normal, Holy Freeze in Nightmare (Fextralife)",
+  "strengths": [
+   "Explicit level table with quest rewards"
+  ],
+  "weaknesses": [
+   "One respec",
+   "Early Power Strike points spent only as a prerequisite"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Icy Veins Amazon fastest leveling build",
+    "url": "https://www.icy-veins.com/d2/amazon-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Fextralife Diablo 2 Resurrected Wiki: Amazon Builds",
+    "url": "https://diablo2.wiki.fextralife.com/Amazon+Builds",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "GamePressure D2R Amazon best builds",
+    "url": "https://www.gamepressure.com/diablo-ii-resurrected/amazon-best-builds/zfee32",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Icy numbers are D2R era but the skills and quest rewards (Den of Evil, Radament, Lam Esen, Izual) match 1.14d. Free respecs: one per difficulty in D2R vs one from Den of Evil in 1.14d (U on per-difficulty counts). Stat and skill points per level are in the guide; condensed here.",
+  "class": "amazon"
+ },
+ {
+  "id": "amazon-leveling-fire-bow-to-javazon",
+  "name": "Leveling route: Fire Arrow/Exploding Arrow then respec (Maxroll)",
+  "aliases": [
+   "Maxroll Amazon leveling"
+  ],
+  "summary": "Maxroll's route: Poison Javelin early, Exploding Arrow from clvl 12 on a Ruby-socketed bow, one free respec at clvl 38 into any endgame build; includes shop, runeword and merc timing.",
+  "roles": [
+   "leveling"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare"
+  ],
+  "tags": [
+   "bow",
+   "javelin",
+   "fire",
+   "mana-hungry",
+   "ammo-needed",
+   "early-online",
+   "budget"
+  ],
+  "leveling_viability": 5,
+  "bot_suitability": {
+   "score": 4,
+   "notes": "Fire Arrow/Exploding Arrow are the simplest line to automate; the respec is not planned, but staying fire to Nightmare works; mana potions, ammo and merc missing. no entry in the repo capabilities table has blocked:true for any Amazon skill (only Sorceress Lightning and Chain Lightning, Paladin Charge); the Amazon Lightning Bolt/Strike/Fury/Charged Strike rows are different skills and are not blocked, only EXPERIMENTAL or unproven"
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 12,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 5,
+    "skills": [
+     "Fire Arrow"
+    ],
+    "note": "Fire Arrow 2-5; Magic Arrow with the Den of Evil point; throw a javelin until clvl 6"
+   },
+   {
+    "clvl_from": 6,
+    "clvl_to": 11,
+    "skills": [
+     "Poison Javelin",
+     "Multiple Shot"
+    ],
+    "note": "Poison Javelin 6-10 (kite through the cloud), Multiple Shot at 11 as the Exploding Arrow prerequisite"
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 26,
+    "skills": [
+     "Exploding Arrow",
+     "Fire Arrow"
+    ],
+    "note": "Exploding Arrow every level from 12 with a Ruby-socketed Hunter's Bow; Fire Arrow 1 each at Radament and Izual; Energy at 14-16 then Vitality; Stealth armor at clvl 17"
+   },
+   {
+    "clvl_from": 27,
+    "clvl_to": 38,
+    "skills": [
+     "Exploding Arrow",
+     "Fire Arrow"
+    ],
+    "note": "Exploding Arrow to 31, then Fire Arrow 32-38 through Nightmare Act 3"
+   },
+   {
+    "clvl_from": 38,
+    "clvl_to": 75,
+    "skills": [
+     "Lightning Fury",
+     "Charged Strike",
+     "Pierce"
+    ],
+    "note": "Free respec at clvl 38 into the chosen endgame build (Lightning Fury plan in the guide: Pierce 5, Dodge/Avoid/Evade 1 each, Lightning Fury 9, Charged Strike 19 as the first re-spent points)"
+   }
+  ],
+  "endgame_allocation": {
+   "Exploding Arrow": 20,
+   "Fire Arrow": 15,
+   "Magic Arrow": 1,
+   "Multiple Shot": 1,
+   "Poison Javelin": 5
+  },
+  "stats": {
+   "strength": "13 at clvl 12/13",
+   "dexterity": "3 at clvl 12",
+   "vitality": "clvl 2-11 and 17-26",
+   "energy": "all points at clvl 14-16"
+  },
+  "key_gear": [
+   "Gemmed Hunter's Bow with Rubies",
+   "2-socket Studded Leather -> Stealth",
+   "2-socket helmets -> Lore/Ral/Tir",
+   "Bone Shield Rhyme/Spirit-class",
+   "Battle Staff of Teleportation (clvl 24)"
+  ],
+  "runewords": [
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Lore",
+    "ladder_only": false
+   },
+   {
+    "name": "Rhyme",
+    "ladder_only": false
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": true
+   }
+  ],
+  "mercenary": "Hire an Act 2 merc after entering Act 4, wield a Pike from Halbu",
+  "strengths": [
+   "Fast early progression",
+   "Detailed gear checklist"
+  ],
+  "weaknesses": [
+   "Teleport staff and some timings are D2R-tuned",
+   "Respec at 38"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll Amazon leveling guide (S16)",
+    "url": "https://maxroll.gg/d2/guides/amazon-leveling-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Frost/Fire Bowazon",
+    "url": "https://www.icy-veins.com/d2/frost-fire-bow-amazon-bowazon-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Amazon fastest leveling build",
+    "url": "https://www.icy-veins.com/d2/amazon-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Maxroll leveling is the mirror of the Exploding Arrow entry's path; kept separate because the brief asks for leveling builds and this is a complete guide. Maxroll says the route uses 1 of the 3 respecs D2R provides; the 1.14d free respec count is not covered by any fetched source (U).",
+  "class": "amazon"
+ }
+]
