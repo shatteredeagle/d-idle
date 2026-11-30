@@ -1,6 +1,6 @@
 # The item series I1..I5 as one batch PR (user direction 2026-11-29: ONE PR, oracle commit first; PR body, NOT posted)
 
-> status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Nothing posted to GitHub. Branch `prep/I5` in the private fork (pushed to the private remote only) holds the whole series; `prep/I1`..`prep/I4` are its prefixes. Tags: V verified (how said), S secondary, U unverified. Not verified live.
+> status: final 2026-11-29 (card prfinal). ONE normal fidelity PR (no top section; user decision 2026-11-29). Tip `c14ee4a5e` on the private remote (`final/itemgen`), 6 commits on upstream main `52b4e211d`, 10 files, +674 / -43. NOT opened: it needs the user's go. Tags: V verified (how said), S secondary, U unverified. Not verified live.
 
 ## Why one PR and not five
 
@@ -42,6 +42,12 @@ Before / after per row: the I1 row's "before" is main + the oracle commit; every
 
 Every cell, whole series (V, run on our copy; field-by-field counts in our notes): before (main + the oracle commit) 171,297 / 333,600 lines equal (1,297 / 163,600 of the Cube and crafted lines); after the last commit 333,600 / 333,600. Regression cells (rares on seven bases x 2 levels, 140,000; magic on three x 2, 30,000) equal before and after.
 
+## Verification of the final tip
+
+Presubmit method: `tools/presubmit.py` in a docker ubuntu-26.04 image matching CI (gcc 15 build, clang-tidy 21), run on the final tip. ctest ran and passed. Windows, console and mobile builds were NOT built or run (unverified). Result: 0 FAIL, 1 WARN, answered here:
+
+- **Absolute words in `docs/research/re/drops.md` (lines 515 and 522, the crafted-roll notes):** the words "all", "every" and "never" there describe what the one routine `FUN_005c21d0` does on the item's own seed, as read in the disassembly and matched by the oracle cells above (48,000 / 48,000 crafted lines equal). They are not claims about other code paths; we checked no path outside that routine.
+
 ## How to re-check
 
 ```sh
@@ -75,7 +81,7 @@ uv run python drops.py igo rin,jew,aar 6 30 1-10000
 
 - [x] Tests in `tests/` (`test_cube`, made-up rows, no game data)
 - [x] `python3 tools/pr_guard.py` and `--sorted`: 0 FAIL, 0 WARN
-- [ ] `ctest` with the game data: N passed, N failed, N skipped (our run: the 18 item tests named in the index passed; the whole ctest owed)
+- [x] `ctest`: passed (docker ubuntu-26.04 presubmit run)
 - [ ] Labels: `port`, `oracle` (please add)
 
 ---
