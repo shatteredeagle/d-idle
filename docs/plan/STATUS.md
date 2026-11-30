@@ -223,6 +223,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c1a20ae35 11-30 00:15 `Merge agent/paladinrerun: Merge branch 'main' into paladinrerun` (paladinrerun)
+- c6eb62fc1 11-30 00:13 `Merge branch 'main' into paladinrerun` (-)
 - 38f1d831d 11-30 00:13 `Merge agent/vaultflip4: vaultflip4: canary window clean` (vaultflip4)
 - 299523283 11-29 23:34 `Merge agent/loadoutlanes: loadoutlanes: fixtures and click flows (lanes, lanesopen, lanessorc), stub-DOM test, docs, cards, pictures` (loadoutlanes)
 - d7019f4d5 11-29 23:12 `Merge agent/plateau2: Merge branch 'main' into plateau2` (plateau2)
@@ -231,6 +233,4 @@
 - efd0aad59 11-29 23:09 `Merge branch 'main' into ladderlive` (-)
 - 893d92d2b 11-29 23:09 `Merge agent/prfinal2: Merge branch 'main' into prfinal2` (prfinal2)
 - dec8a37fd 11-29 23:07 `Merge branch 'main' into prfinal2` (-)
-- ce00138e6 11-29 23:01 `Merge agent/loadoutui: Merge branch 'main' into loadoutui` (loadoutui)
-- eb24fb187 11-29 23:00 `Merge branch 'main' into loadoutui` (-)
 <!-- statusgen:end -->
