@@ -105,6 +105,7 @@
 | fam-town | proposed | - | `backlog/` | - |
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
+| revealanim | proposed | - | `internal/unlock/`<br>`internal/watch/web/panels/video/`<br>`internal/watch/revealapi_test.go`<br>`internal/watch/unlock.go`<br>`internal/watch/http_view.go`<br>`internal/watch/web/reveal-fx.css`<br>`internal/watch/testdata/reveal_anim.mjs`<br>`internal/loot/vault.go`<br>`internal/loot/vaulttabs.go`<br>`internal/loot/vaulttabs_test.go`<br>`cmd/d2bot/tabwire.go`<br>`cmd/d2bot/vaultwire.go`<br>`data/unlocks/`<br>`tools/uishots/`<br>`docs/contracts/vault-tabs.md`<br>`docs/unlock-reveal.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -220,9 +221,10 @@
 - contract [soak-gates](../contracts/soak-gates.md): 25 requirements
 - contract [town-basics](../contracts/town-basics.md): 23 requirements
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
-- contract [vault-tabs](../contracts/vault-tabs.md): 12 requirements
+- contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8bb4cb703 11-29 22:37 `Merge agent/revealanim: revealanim: reduced-motion rule in the layer stylesheet` (revealanim)
 - 271a8e2c8 11-29 22:08 `Merge agent/vaultflip3: vaultflip: Questy window closed clean` (vaultflip3)
 - ddc189121 11-29 21:57 `Merge agent/prfinal: prfinal: PR texts match the final tips, WARN answers, presubmit method` (prfinal)
 - 15ed8aa73 11-29 20:13 `Merge agent/flipprobe: flip: _x error keeps stderr tail plus stdout (the refusal text is on stdout)` (flipprobe)
@@ -232,5 +234,4 @@
 - c036fd40d 11-29 19:10 `Merge agent/imgroll4d: Merge branch 'main' into imgroll4d` (imgroll4d)
 - 8091adb3d 11-29 19:10 `Merge agent/modapiissue: Merge branch 'main' into modapiissue` (modapiissue)
 - 095b3716e 11-29 19:08 `Merge branch 'main' into imgroll4d` (-)
-- 32b238ad2 11-29 19:08 `Merge branch 'main' into modapiissue` (-)
 <!-- statusgen:end -->
