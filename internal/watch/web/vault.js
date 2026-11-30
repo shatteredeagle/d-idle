@@ -743,7 +743,7 @@ export function mountVault(d) {
   function drawDetail() {
     const fk = doc.activeElement && aside.contains && aside.contains(doc.activeElement) && doc.activeElement.dataset ? doc.activeElement.dataset.key : ''; // a redraw must not drop the focus (the Compare press loads data and draws again)
     aside.replaceChildren();
-    const it = S.items.find((x) => x.id === S.detailId);
+    const it = S.items.find((x) => x.id === S.detailId) || (S.dimRow && S.dimRow.id === S.detailId ? S.dimRow : null);
     if (gridTab() && (!it || (S.peek && S.peek.id !== S.detailId))) return drawPeek(S.peek);
     aside.hidden = !it; body.dataset.detail = it ? '1' : ''; // docked (wide) or a bottom sheet (phone) only while an item is open; the grid has the width otherwise
     if (!it) return;
@@ -950,13 +950,14 @@ export function mountVault(d) {
   function openDetail(id) {
     S.detailId = id; S.detail = null; S.follow = 3;
     drawList(); drawDetail();
-    d.get('/api/vault/item/' + encodeURIComponent(id)).then((j) => { if (j && j.item && S.detailId === id) { S.detail = j; drawDetail(); } });
+    d.get('/api/vault/item/' + encodeURIComponent(id)).then((j) => { if (j && j.item && S.detailId === id) { S.detail = j; if (!S.items.some((x) => x.id === id)) S.dimRow = j.item; drawDetail(); } });
   }
-  function cellOf(target) { return target && target.closest ? target.closest('.vt-cell') : null; }
+  function cellOf(target) { return target && target.closest ? target.closest('.vt-cell') || target.closest('.vt-dimcell') : null; }
+  const isDim = (c) => (' ' + (c.className || '') + ' ').includes(' vt-dimcell ');
   let lpTimer = null, lpFired = false;
   grid.addEventListener('pointerdown', (e) => {
     const c = cellOf(e.target); lpFired = false;
-    if (!c || (e.pointerType === 'mouse' && e.button !== 0) || !d.later) return;
+    if (!c || isDim(c) || (e.pointerType === 'mouse' && e.button !== 0) || !d.later) return;
     lpTimer = d.later(() => { lpTimer = null; lpFired = true; S.sel.toggle(c.dataset.vid); drawBar(); drawList(); }, LONG_PRESS_MS);
   });
   const endPress = () => { if (lpTimer && d.clear) d.clear(lpTimer); lpTimer = null; };
@@ -974,6 +975,7 @@ export function mountVault(d) {
     if (DR.swallow) { DR.swallow = false; e.preventDefault(); return; } // the click that ends a drag
     if (lpFired) { lpFired = false; e.preventDefault(); return; }
     const id = c.dataset.vid;
+    if (isDim(c)) { openDetail(id); return; } // not in the loaded list, so never selected, only opened
     if (e.shiftKey) S.sel.range(order(), id);
     else if (e.ctrlKey || e.metaKey || S.sel.mode) S.sel.toggle(id);
     else { openDetail(id); return; }
@@ -1556,7 +1558,7 @@ export function mountVault(d) {
       let b;
       if (i === undefined) { // the search or a quick filter left this one out: drawn dim, so the tab still shows what takes its cells
         const face = placeFace(p, TT.noName);
-        b = el('span', 'vt-dimcell'); b.setAttribute('role', 'img'); b.setAttribute('aria-label', face.name + ', ' + TT.dimmed);
+        b = el('button', 'vt-dimcell'); b.type = 'button'; b.dataset.vid = p.ids[0]; b.setAttribute('aria-label', face.name + ', ' + TT.dimmed); // dim is only how it looks: it still opens like any item
         const nm = el('span', 'vt-name', face.name);
         if (face.key) { // the icon fills the footprint; a failed load shows the name
           const im = el('img', 'ico'); im.setAttribute('alt', ''); im.setAttribute('src', '/watch/art/' + face.key + '.png');
