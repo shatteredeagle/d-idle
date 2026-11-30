@@ -4,6 +4,8 @@ import (
 	"sync/atomic"
 
 	"d2lod-bot/internal/appetite"
+	"d2lod-bot/internal/loot"
+	"d2lod-bot/internal/unlock"
 	"d2lod-bot/internal/watch"
 )
 
@@ -19,6 +21,18 @@ func vaultSeen(what string) {
 	if f := vaultSeenSink.Load(); f != nil {
 		(*f)(what)
 	}
+}
+
+// vaultMissSink is the ladder's SeenMiss (the seen event with the drop behind it, card revealanim); without it the
+// plain seen event goes out.
+var vaultMissSink atomic.Pointer[func(string, unlock.Miss)]
+
+func vaultSeenMiss(what string, m loot.SeenMiss) {
+	if f := vaultMissSink.Load(); f != nil {
+		(*f)(what, unlock.Miss{Name: m.Name, Quality: m.Quality, W: m.W, H: m.H, HasPos: m.HasPos, X: m.X, Y: m.Y, HeroX: m.HeroX, HeroY: m.HeroY})
+		return
+	}
+	vaultSeen(what)
 }
 
 // appetiteBand is the process's band. Nothing updates it yet (the Porter cards feed it at town visits), so it shows the
@@ -39,6 +53,8 @@ func bindVaultTabs(f *watch.Fun) {
 	if f.Unlocks != nil {
 		seen := f.Unlocks.Seen
 		vaultSeenSink.Store(&seen)
+		miss := f.Unlocks.SeenMiss
+		vaultMissSink.Store(&miss)
 		if eng := f.Unlocks.Engine; eng != nil {
 			open := func() bool { return eng.Allowed(VaultShopUnlockID) }
 			vaultShopRevealed.Store(&open)

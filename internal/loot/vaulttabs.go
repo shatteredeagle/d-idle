@@ -328,10 +328,26 @@ func (l *Looter) tabNowhere(ts TabStore, u d2.Unit, it vault.Item, why string) {
 	}
 	_ = ts.MissWhy(it, MissNowhere)
 	l.e.Log.Info("vault tabs: nowhere to put a drop, it stays on the ground", "item", it.Name, "why", why)
-	if w := v.w; seen && w != nil && w.Seen != nil {
-		w.Seen(SeenVaultNowhere)
+	if w := v.w; seen && w != nil {
+		if w.SeenMiss != nil {
+			w.SeenMiss(SeenVaultNowhere, l.missInfo(u, it))
+		} else if w.Seen != nil {
+			w.Seen(SeenVaultNowhere)
+		}
 	}
 	l.tabFillNote(ts, "missed", 0)
+}
+
+// missInfo describes the floor unit of a nowhere miss for the reveal animation (the footprint is the base item's).
+func (l *Looter) missInfo(u d2.Unit, it vault.Item) SeenMiss {
+	m := SeenMiss{Name: it.Name, Quality: QualityName(it.Quality), HasPos: true, X: u.X, Y: u.Y}
+	if b := l.base(u.Class); b != nil {
+		m.W, m.H = b.Width, b.Height
+	}
+	if s, err := l.hand.Fresh(); err == nil && s != nil && s.Player != nil {
+		m.HeroX, m.HeroY = s.Player.X, s.Player.Y
+	}
+	return m
 }
 
 // tabFill is the running window of the `vault fill` line.
