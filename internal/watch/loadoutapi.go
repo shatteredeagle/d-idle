@@ -20,7 +20,7 @@ import (
 const LoadoutSchema = "watch.loadout/1"
 
 var (
-	LoadoutRoutes = []string{"/api/loadout", "/watch/loadout", "/watch/loadout.js", "/watch/loadout.css", "/watch/loadoutpanels.js",
+	LoadoutRoutes = []string{"/api/loadout", "/watch/loadout", "/watch/loadout.js", "/watch/loadoutlanes.js", "/watch/loadout.css", "/watch/loadoutpanels.js",
 		LoadoutWordsRoute, LoadoutPreviewRoute, LoadoutAdvisorRoute, LoadoutSurvivalRoute}
 	LoadoutPutRoutes  = []string{"/api/loadout", LoadoutAdvisorRoute, LoadoutSurvivalRoute}
 	LoadoutPostRoutes = []string{"/api/loadout/undo", LoadoutWordsRoute}
@@ -61,6 +61,8 @@ type LoadoutRow struct {
 	When   string   `json:"when"`
 	Sealed []string `json:"sealed,omitempty"`
 	Words  []string `json:"words,omitempty"` // an own slot's words (card wordsreveal; not active yet)
+	// Amounts are the chosen amounts of those words, by word id (card loadoutamounts); a word not here has its default.
+	Amounts map[string]int `json:"amounts,omitempty"`
 }
 
 // LoadoutSkill is one skill of the hero in the tray: usable (can be slotted), unsupported or passive.

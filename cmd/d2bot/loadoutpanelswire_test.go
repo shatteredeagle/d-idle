@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -81,6 +82,9 @@ func (f *fakeUnlocks) Seen(what string) {
 	if what == advisorSavesEvent {
 		f.open[advisorApplyUnlock] = true
 	}
+	if what == amountsSavesEvent {
+		f.open[amountsUnlock] = true
+	}
 }
 func (f *fakeUnlocks) Teaser(string) string { return "Save a loadout of your own three times." }
 
@@ -129,6 +133,52 @@ func TestLoadoutAdvisorEarnedApply(t *testing.T) {
 	var pe *watch.PanelError
 	if _, err := a.SetAdvisor(watch.LoadoutAdvisorChange{}); !errors.As(err, &pe) {
 		t.Errorf("an empty change is refused: %v", err)
+	}
+}
+
+// Choosing a word's amount is its own unlock: the fifth own save opens it, a locked amount is refused with
+// word_amount_locked (the default is always fine), for a Paladin and a Sorceress.
+func TestLoadoutAmountsUnlock(t *testing.T) {
+	for _, tc := range []struct {
+		class       d2.Class
+		skill, name string
+	}{{d2.Paladin, "Zeal", "paladin"}, {d2.Sorceress, "Ice Bolt", "sorceress"}} {
+		t.Run(tc.name, func(t *testing.T) {
+			u := &fakeUnlocks{open: map[string]bool{}}
+			a := &advisorWire{path: filepath.Join(t.TempDir(), "adv.json"), hero: func() string { return "Palli" }, unlocks: u, log: slog.New(slog.NewTextHandler(io.Discard, nil))}
+			w, _ := testLoadoutWire(t, tc.class, 20, tc.skill, "Might")
+			d := countingDesk{LoadoutDesk: w, onOwn: a.ownSaved, amountsOpen: a.amountsOpen}
+			amount := func(n int) []byte {
+				return []byte(`{"schema":"didle.loadout/1","class":"` + tc.name + `","follow":"","slots":[{"skill":"` + tc.skill + `","when":[{"word":"hurt","n":` + strconv.Itoa(n) + `}]}]}`)
+			}
+			var pe *loadout.Error
+			if _, err := d.Put("", amount(25)); !errors.As(err, &pe) || pe.Problems[0].Code != loadout.CodeAmountLocked {
+				t.Fatalf("locked amount: %v", err)
+			}
+			if _, err := d.Put("", amount(50)); errors.As(err, &pe) && pe.Problems[0].Code == loadout.CodeAmountLocked {
+				t.Fatalf("the default amount is not an amount choice: %v", err)
+			}
+			if v, _ := a.Advisor(); v.Amounts || v.AmountsTeaser == "" {
+				t.Fatalf("locked view %+v", v)
+			}
+			rev := ""
+			for i := 0; i < amountsSavesNeeded; i++ {
+				lv, err := d.Put(rev, ownFile(tc.name, tc.skill))
+				if err != nil {
+					t.Fatal(err)
+				}
+				rev = lv.Rev
+				if got := u.Allowed(amountsUnlock); got != (i == amountsSavesNeeded-1) {
+					t.Fatalf("after save %d amounts earned %v", i+1, got)
+				}
+			}
+			if v, _ := a.Advisor(); !v.Amounts || v.AmountsTeaser != "" {
+				t.Fatalf("earned view %+v", v)
+			}
+			if _, err := d.Put(rev, amount(25)); errors.As(err, &pe) && pe.Problems[0].Code == loadout.CodeAmountLocked {
+				t.Fatalf("earned amounts still refused: %v", err)
+			}
+		})
 	}
 }
 

@@ -368,6 +368,11 @@
       "reveal": {"title": "Advisor: Apply", "text": "An advisor note on the Loadout tab can now make its edit for you: press Apply, and Undo change takes it back. The notes stay off until you turn them on.", "teaser": "Save a loadout of your own three times."}
     },
     {
+      "id": "loadout_amounts", "group": "ui",
+      "trigger": {"kind": "seen", "args": {"what": "loadout_saves_5"}},
+      "reveal": {"title": "Choose amounts", "text": "On the Loadout tab a word that has an amount, such as hurt or mana, lets you pick it: a quarter, half or three quarters. Until now each word used its usual amount.", "teaser": "Save a loadout of your own five times."}
+    },
+    {
       "id": "word.tough", "group": "words",
       "trigger": {"kind": "codex_first", "args": {"sub": "champion"}},
       "alt": [{"kind": "codex_first", "args": {"sub": "monster", "ids": ["corpsefire", "bishibosh", "rakanishu", "blood_raven", "treehead", "griswold", "countess"]}}],

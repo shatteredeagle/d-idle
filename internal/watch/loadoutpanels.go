@@ -80,6 +80,10 @@ type LoadoutAdvisorView struct {
 	Apply     bool     `json:"apply"`
 	Caption   string   `json:"caption,omitempty"`
 	Teaser    string   `json:"teaser,omitempty"`
+	// Amounts is whether choosing a word's amount is earned (unlock row loadout_amounts); AmountsTeaser says how while
+	// it is not. An older bot sends neither and the page hides the amount choice (card loadoutamounts).
+	Amounts       bool   `json:"amounts"`
+	AmountsTeaser string `json:"amountsTeaser,omitempty"`
 }
 
 // LoadoutAdvisorChange is one PUT: turn the notes on or off, dismiss a note, or bring every dismissed note back.

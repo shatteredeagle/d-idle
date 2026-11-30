@@ -113,6 +113,7 @@
   // ---- advisor ----
   function renderNotes() {
     if (!adv) return;
+    if (lo && lo.setAmounts) lo.setAmounts(adv.amounts, adv.amountsTeaser);
     var on = $('loadvon'); on.checked = !!adv.show;
     var tag = $('loadvapply'); tag.textContent = adv.apply ? 'Apply: yours' : 'Apply: ' + T.locked.toLowerCase();
     tag.setAttribute('data-sev', adv.apply ? 'good' : 'info');

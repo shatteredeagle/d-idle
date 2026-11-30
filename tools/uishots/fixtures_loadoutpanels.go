@@ -6,6 +6,7 @@ import (
 
 	"d2lod-bot/internal/delivery"
 	"d2lod-bot/internal/loadout"
+	"d2lod-bot/internal/unlock"
 	"d2lod-bot/internal/watch"
 )
 
@@ -139,12 +140,15 @@ func (s *fxSurvival) PutSurvival(rev string, c loadout.SurvivalChoice) (watch.Lo
 }
 
 // bindFxPanels binds the in-memory advisor and survival desks (survival starts on the given dial word).
-func bindFxPanels(a *watch.LoadoutAPI, show, apply bool, dial string) {
+func bindFxPanels(a *watch.LoadoutAPI, show, apply, amounts bool, dial string) {
 	t, err := loadout.ShippedSurvival()
 	if err != nil {
 		panic(err)
 	}
-	adv := &fxAdvisor{v: watch.LoadoutAdvisorView{Schema: watch.LoadoutAdvisorSchema, Show: show, Apply: apply}}
+	adv := &fxAdvisor{v: watch.LoadoutAdvisorView{Schema: watch.LoadoutAdvisorSchema, Show: show, Apply: apply, Amounts: amounts}}
+	if !amounts {
+		adv.v.AmountsTeaser = "Save a loadout of your own five times."
+	}
 	if !apply {
 		adv.v.Caption, adv.v.Teaser = "Not yet earned", "Save a loadout of your own three times."
 	}
@@ -161,7 +165,7 @@ func fxPanelsModes(m map[string]*watch.LoadoutAPI) {
 			tray: map[string]int{"Attack": 1, "Zeal": 6, "Holy Bolt": 4, "Might": 3, "Holy Fire": 4, "Prayer": 2, "Charge": 1, "Smite": 1}}
 		a := watch.NewLoadoutAPI()
 		a.Bind(d)
-		bindFxPanels(a, true, apply, "aggressive")
+		bindFxPanels(a, true, apply, false, "aggressive")
 		return a
 	}
 	m["panels"], m["panelsapply"] = pal(false), pal(true)
@@ -170,6 +174,31 @@ func fxPanelsModes(m map[string]*watch.LoadoutAPI) {
 		tray: map[string]int{"Attack": 1, "Frozen Armor": 3, "Frost Nova": 4, "Ice Bolt": 8, "Lightning": 1, "Chain Lightning": 1}}
 	a := watch.NewLoadoutAPI()
 	a.Bind(sorc)
-	bindFxPanels(a, true, false, "balanced")
+	bindFxPanels(a, true, false, false, "balanced")
 	m["panelssorc"] = a
+}
+
+// fxLanesModes are the lane layout modes (card loadoutlanes): lanes (a Paladin's own list, amounts not yet earned),
+// lanesopen (the same with the amounts earned) and lanessorc (a Sorceress with two blocked skills). Each has the real
+// word account over a stash of 3,000 gold: tough is owned (the first word is free); hurt, groups, mana, close and far
+// are revealed (hurt 1,500 and groups 1,000 are affordable); opening is not yet earned.
+func fxLanesModes(m map[string]*watch.LoadoutAPI) {
+	events := []unlock.Event{{Type: unlock.EvCodexFirst, Sub: "champion", Name: "Bishibosh"}, {Type: unlock.EvLevel, N: 12},
+		{Type: unlock.EvSeen, Name: "near_death_survived"}, {Type: unlock.EvQuestStage, Name: "den_of_evil", N: 2}}
+	pal := func(amounts bool) *watch.LoadoutAPI {
+		d := &fxLoadout{class: "paladin", level: 18, amounts: amounts, example: []fxLoadoutRow{{skill: "Zeal"}, {skill: "Might"}},
+			cur: &loadout.File{Schema: loadout.Schema, Class: "paladin", Slots: []loadout.Slot{
+				{Skill: "Zeal", When: []loadout.Word{{Word: "tough"}}}, {Skill: "Might"}, {Skill: "Holy Bolt"}, {Skill: "Holy Fire"}, {Skill: "Smite"}}},
+			tray: map[string]int{"Attack": 1, "Zeal": 6, "Holy Bolt": 4, "Might": 3, "Holy Fire": 4, "Prayer": 2, "Charge": 1, "Smite": 1}}
+		a := fxWordsAPI(d, events)
+		bindFxPanels(a, true, false, amounts, "balanced")
+		return a
+	}
+	m["lanes"], m["lanesopen"] = pal(false), pal(true)
+	sd := &fxLoadout{class: "sorceress", level: 20, example: []fxLoadoutRow{{skill: "Frozen Armor"}, {skill: "Ice Bolt"}},
+		cur:  &loadout.File{Schema: loadout.Schema, Class: "sorceress", Slots: []loadout.Slot{{Skill: "Frozen Armor"}, {Skill: "Frost Nova"}, {Skill: "Ice Bolt"}, {Skill: "Charged Bolt"}}},
+		tray: map[string]int{"Attack": 1, "Frozen Armor": 3, "Frost Nova": 4, "Ice Bolt": 8, "Charged Bolt": 3, "Lightning": 1, "Chain Lightning": 1}}
+	a := fxWordsAPI(sd, events)
+	bindFxPanels(a, true, false, false, "balanced")
+	m["lanessorc"] = a
 }
