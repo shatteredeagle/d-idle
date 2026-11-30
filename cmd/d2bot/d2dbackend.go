@@ -47,6 +47,7 @@ type d2dOptions struct {
 	extraArgs string
 	nice      int
 	linkWait  time.Duration
+	linkIdle  time.Duration
 	overlay   string // --overlay-dir: d.idle mode table overlay (docs/overlay.md); "" = vanilla
 	attach    bool   // --d2d-attach: the confirmation that a d2d this bot did not start may be driven
 }
@@ -67,6 +68,7 @@ func d2dFlags(fs *flag.FlagSet, d *d2dOptions) {
 	fs.IntVar(&d.nice, "d2d-nice", 10, "d2d backend, --managed: run d2d under nice -n (0 = off)")
 	fs.StringVar(&d.overlay, "overlay-dir", envOr(overlay.Env, ""), "d2d backend: d.idle mode, merge our table fragments from <dir>/excel/*.txt (docs/overlay.md); passed to a --managed d2d and applied to the bot's own data cache; default off = vanilla (env D2_OVERLAY_DIR)")
 	fs.BoolVar(&d.attach, "d2d-attach", envBool("D2D_ATTACH"), "d2d backend, --attach: confirm that the d2d on the socket is yours; --attach alone is refused (one control client per d2d, a stranger's d2d would be driven) (env D2D_ATTACH)")
+	fs.DurationVar(&d.linkIdle, "d2d-linkidle", 0, "d2d backend: [dark-launch] end the arrival link wait when no neighbour linked for this long (0 = off)")
 	fs.DurationVar(&d.linkWait, "d2d-linkwait", 0, "d2d backend: how long arriving in a level waits for d2d to link the neighbour levels (0 = default)")
 }
 
@@ -174,7 +176,7 @@ func d2dConfig(o options, log *slog.Logger, tune *env.Tuning, db *data.DB, home 
 		class = classForStart(class, home, name, log)
 	}
 	cfg := d2denv.Config{
-		ID: env.InstanceID(o.instance), Log: log, Tune: tune, Data: db, Sock: d2dSock(o), Dial: o.d2d.dial, LinkWait: o.d2d.linkWait,
+		ID: env.InstanceID(o.instance), Log: log, Tune: tune, Data: db, Sock: d2dSock(o), Dial: o.d2d.dial, LinkWait: o.d2d.linkWait, LinkIdle: o.d2d.linkIdle,
 		Spec: d2dinput.Spec{Name: name, Class: class, Seed: o.d2d.seed, NoSave: o.d2d.noSave},
 	}
 	if o.managed {
