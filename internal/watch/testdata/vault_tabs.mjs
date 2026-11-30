@@ -183,4 +183,39 @@ eq(posts.filter((p) => p.route === '/api/vault/tabs').pop().body, { ver: 7, orde
   const nc = pg2.grid.children.find((c) => c.dataset && c.dataset.vid === 'n1');
   ok(nc && !/xyz/.test(shownText(nc) + nc.attrs['aria-label']) && /Item/.test(shownText(nc)), 'an unnamed row shows the generic word, not its code');
 }
+// bug fix (vaultdim): a place the active filter leaves out is dimmed, and dim is only how it looks: it stays a tappable cell
+{
+  const pl = (id, x) => ({ at: { tab: 'main', x, y: 0, w: 2, h: 3 }, code: 'hbw', ids: [id], name: 'Bow ' + id });
+  const places = [pl('d1', 0), pl('d2', 2), pl('d3', 4)];
+  const rows = ['d1', 'd2', 'd3'].map((id, i) => row(id, 'hbw', 'Bow ' + id, 2, 3, places[i].at));
+  const fetched = [];
+  const run = async (kept, filters) => {
+    const g = async (p) => {
+      if (p === '/api/ether') return { schema: 'watch.ether/1', enabled: false };
+      if (p.startsWith('/api/vault/item/')) { fetched.push(p); const id = decodeURIComponent(p.split('/').pop()); return { schema: 'watch.vaultitem/1', item: rows.find((r) => r.id === id), lines: [], actions: {} }; }
+      const items = rows.filter((r) => kept.includes(r.id));
+      return { schema: 'watch.vault/1', mode: 'on', hero: 'Pala', total: items.length, offset: 0, limit: 200, items, kinds: [], types: [], marked: null, tabs: { version: 1, shelf: 0, tabs: [tab({ used: 9, places })] },
+        capacity: { count: 3, capacity: 400, pins: 0, pinLimit: 0, percent: 1, level: 'ok' }, upgrade: { available: false, currency: 'Ether', reason: 'x', max: 2400 } };
+    };
+    root.replaceChildren();
+    const pg = mountVault(Object.assign({ toastHost: root, doc, root, get: g, post, later, clear, texts: T, now: () => 0 }, filters ? { filters } : {}));
+    await pg.start(); await tick(); await tick();
+    const dim = (c) => (c.className || '').includes('vt-dimcell');
+    return { pg, dims: pg.grid.children.filter((c) => c.dataset.place !== undefined && dim(c)), live: pg.grid.children.filter((c) => c.dataset.place !== undefined && !dim(c)) };
+  };
+  let r = await run(['d1', 'd2', 'd3']);
+  ok(r.dims.length === 0 && r.live.length === 3, 'filter off: nothing is dimmed: ' + r.dims.length);
+  r = await run(['d2'], Object.assign(L.defaultFilters(), { type: 'weap' }));
+  ok(r.dims.length === 2 && r.live.length === 1 && r.live[0].dataset.vid === 'd2', 'filter on, a mix: only the two left out are dim: ' + r.dims.length);
+  ok(r.dims.every((c) => c.tag === 'button' && c.type === 'button' && c.dataset.vid), 'a dim cell is a real button with its item id');
+  await fire(r.pg.grid, 'click', { target: r.dims[0] });
+  ok(r.pg.state.detailId === 'd1' && fetched.includes('/api/vault/item/d1') && r.pg.state.dimRow && r.pg.state.dimRow.id === 'd1', 'a tap on a dimmed item opens its card: ' + r.pg.state.detailId);
+  ok(r.pg.state.sel.size === 0, 'a dimmed item is never put in the selection');
+  await fire(r.pg.grid, 'click', { target: r.live[0] });
+  ok(r.pg.state.detailId === 'd2', 'a tap on a lit item still opens it');
+  r = await run([], Object.assign(L.defaultFilters(), { type: 'gone' }));
+  ok(r.dims.length === 3 && r.live.length === 0, 'a filter that matches nothing dims all three');
+  await fire(r.pg.grid, 'click', { target: r.dims[2] });
+  ok(r.pg.state.detailId === 'd3', 'even then every dimmed item can be tapped: ' + r.pg.state.detailId);
+}
 console.log(JSON.stringify({ fails }));
