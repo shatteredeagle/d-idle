@@ -1,10 +1,11 @@
 ---
 id: TASK-1406
 title: 'standalone: research one self-contained d.idle app without a container'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T21:34:00Z'
+updated_date: '2026-11-30T21:51:00Z'
 labels:
   - container
   - research
