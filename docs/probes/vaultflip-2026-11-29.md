@@ -1,0 +1,15 @@
+# Vault tabs flip with the vault cleared (2026-11-29)
+
+User decision 2026-11-29: turn `loot.vaultTabs` on for the quest sandbox (alias `questy`) first, then the canary (alias `doofer`); the OLD vault is cleared (moved aside, not migrated) with a safety backup; a 2 h window with auto-revert on a hard breach each; the quest sandbox window must be clean before the canary starts. Times are EST. Release on both: rolling release 000989dc09e8 (has `ops vault clear`, V: the verb text is in the container's `d2bot ops` usage).
+
+Command: `python3 tools/flip/flip.py <alias> loot.vaultTabs=1 --why 'vault tabs graduation' --window 2h --clear-vault --reflip` (`--reflip` because the ledger row is already `enabled` since the pal19 window; the row was not touched).
+
+## Two tool bugs found and fixed on this branch (tools/flip/vault_reset.py)
+
+1. `probe_verb` judged the verb missing although the container had it (V: usage text read from the container). The transport keeps only the first 200 characters of stderr and its own header (it carries the working directory) filled them, so the refusal text never showed. The probe now folds stderr into stdout and swallows the exit code.
+2. The first real run cleared the vault, started the container and then failed at the flip's baseline `ops status` because the bot's operator socket was not open yet (`docker exec true` already worked). The tool did its safety path as designed: `vaults/` restored from the backup, container started, no knob written (V: vault file back, window not opened). It now waits for the operator socket (`wait_operator`, bounded by the same ready limit) after the start. That attempt left `vault.cleared-<ts>` (20261130T010225Z) and the backup `d2play-rescue6-questy-20261130T010211Z` on the host.
+
+## Questy (d2play-20261125q)
+
+Flip: real run 20:03 EST (second attempt), window until 22:03 EST, tuning backup `bak-flip-20261130T010328Z`.
+Backup: `~/d2play-rescue6-questy-20261130T010302Z/vaults/` (and the failed attempt's 20261130T010211Z); archive `/data/vaults/Questy/vault.cleared-20261130T010318Z/` (400 records, 400 live items cleared) in the volume.
