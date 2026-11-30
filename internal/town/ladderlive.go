@@ -5,88 +5,56 @@ import (
 	"fmt"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/input"
+	"d2lod-bot/internal/town/panel"
 )
 
-// InsertRuneForTest picks the pack item with base code rune up and left-clicks the pack item with base code target
-// (the normal socketing move). Live-check helper (docs/probes/ladder-live-2026-11-29.md), not a bot behaviour.
-func (t *Town) InsertRuneForTest(ctx context.Context, rune, target string) error {
+// The ForTest helpers below serve the live check docs/probes/ladder-live-2026-11-29.md (cmd/townlive). They only
+// pick items up or drop them; the final click or mouse move is made by the caller, so no pointer call site is added.
+
+func (t *Town) packItem(ctx context.Context, code string) (d2.Unit, *panel.Layout, error) {
 	h := t.h
 	sn, err := h.OpenInventory(ctx)
 	if err != nil {
-		return err
+		return d2.Unit{}, nil, err
 	}
 	lay, err := h.Layout(sn)
 	if err != nil {
-		return err
+		return d2.Unit{}, nil, err
 	}
-	var r, tg *d2.Unit
 	for _, it := range sn.Inventory.Container(d2.ContInventory) {
-		b := h.Base(it)
-		if b == nil {
-			continue
-		}
-		c := it
-		if b.Code == rune && r == nil {
-			r = &c
-		}
-		if b.Code == target && tg == nil {
-			tg = &c
+		if b := h.Base(it); b != nil && b.Code == code {
+			return it, lay, nil
 		}
 	}
-	if r == nil || tg == nil {
-		return fmt.Errorf("town: rune %s or target %s not in the pack", rune, target)
-	}
-	if err := h.Take(ctx, *r, lay.Inventory); err != nil {
-		return err
-	}
-	w, hh := h.Size(*tg)
-	p := lay.Inventory.ItemCenter(tg.X, tg.Y, w, hh)
-	return t.e.In.Click(input.Left, p.X, p.Y)
+	return d2.Unit{}, nil, fmt.Errorf("town: %s not in the pack", code)
 }
 
-// DropForTest picks the first pack item with base code and drops it on the ground (clears a spot for a live check).
+// PackPointForTest opens the pack and returns the screen centre of the first pack item with that base code.
+func (t *Town) PackPointForTest(ctx context.Context, code string) (panel.Pt, error) {
+	it, lay, err := t.packItem(ctx, code)
+	if err != nil {
+		return panel.Pt{}, err
+	}
+	w, hh := t.h.Size(it)
+	return lay.Inventory.ItemCenter(it.X, it.Y, w, hh), nil
+}
+
+// TakeForTest opens the pack and picks the first pack item with that base code up onto the cursor.
+func (t *Town) TakeForTest(ctx context.Context, code string) error {
+	it, lay, err := t.packItem(ctx, code)
+	if err != nil {
+		return err
+	}
+	return t.h.Take(ctx, it, lay.Inventory)
+}
+
+// DropForTest picks the first pack item with that base code up and drops it on the ground.
 func (t *Town) DropForTest(ctx context.Context, code string) error {
-	h := t.h
-	sn, err := h.OpenInventory(ctx)
-	if err != nil {
+	if err := t.TakeForTest(ctx, code); err != nil {
 		return err
 	}
-	lay, err := h.Layout(sn)
-	if err != nil {
+	if err := t.h.DropCursor(ctx); err != nil {
 		return err
 	}
-	for _, it := range sn.Inventory.Container(d2.ContInventory) {
-		if b := h.Base(it); b != nil && b.Code == code {
-			if err := h.Take(ctx, it, lay.Inventory); err != nil {
-				return err
-			}
-			if err := h.DropCursor(ctx); err != nil {
-				return err
-			}
-			return h.CloseAll(ctx)
-		}
-	}
-	return fmt.Errorf("town: %s not in the pack", code)
-}
-
-// HoverForTest opens the pack and parks the mouse on the first pack item with that base code (for a tooltip shot).
-func (t *Town) HoverForTest(ctx context.Context, code string) error {
-	h := t.h
-	sn, err := h.OpenInventory(ctx)
-	if err != nil {
-		return err
-	}
-	lay, err := h.Layout(sn)
-	if err != nil {
-		return err
-	}
-	for _, it := range sn.Inventory.Container(d2.ContInventory) {
-		if b := h.Base(it); b != nil && b.Code == code {
-			w, hh := h.Size(it)
-			p := lay.Inventory.ItemCenter(it.X, it.Y, w, hh)
-			return t.e.In.MoveMouse(p.X, p.Y)
-		}
-	}
-	return fmt.Errorf("town: %s not in the pack", code)
+	return t.h.CloseAll(ctx)
 }

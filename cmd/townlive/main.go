@@ -27,6 +27,7 @@ import (
 	"d2lod-bot/internal/quest"
 	"d2lod-bot/internal/town"
 	"d2lod-bot/internal/town/hand"
+	"d2lod-bot/internal/town/panel"
 )
 
 func main() {
@@ -465,10 +466,21 @@ func main() {
 		fmt.Println("dropitem:", t.DropForTest(ctx, os.Args[2]))
 		e.state()
 	case "hoveritem": // hoveritem CODE hold=S: open the pack, park the mouse on that pack item, hold for a shot
-		fmt.Println("hoveritem:", t.HoverForTest(ctx, os.Args[2]))
+		p, err := t.PackPointForTest(ctx, os.Args[2])
+		if err == nil {
+			err = game.MoveMouse(p.X, p.Y)
+		}
+		fmt.Println("hoveritem:", err)
 		e.wait(hold)
 	case "rune": // rune RUNECODE TARGETCODE: pick the rune up and click the target in the open pack (socketing); then state
-		fmt.Println("rune:", t.InsertRuneForTest(ctx, os.Args[2], os.Args[3]))
+		err := t.TakeForTest(ctx, os.Args[2])
+		if err == nil {
+			var p panel.Pt
+			if p, err = t.PackPointForTest(ctx, os.Args[3]); err == nil {
+				err = game.Click(input.Left, p.X, p.Y)
+			}
+		}
+		fmt.Println("rune:", err)
 		time.Sleep(time.Second)
 		e.state()
 	case "equip": // equip CODE: equip a pack item by pick-up and slot click

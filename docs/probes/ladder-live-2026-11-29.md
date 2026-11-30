@@ -24,6 +24,8 @@ Reading: the Cube row accepted proves the row test did not fire, so game type (`
 - Item readout: `townlive state` (bot reader: base code, name, flags, item stats map). The runeword evidence is also a game-window shot (tooltip: "Gemmed Long Sword", the name `TalThulOrtAmn`, Adds 1-60 lightning, 3-14 cold, poison, life stolen, Socketed (4); no Spirit name, no skill bonus lines).
 - The save format of the simple items follows the private d2d fork's writer; the game loaded them first time (Cube, runes, gem, long sword all read back with the right base codes and cells).
 
+Note: after the live runs the `townlive rune` and `hoveritem` helpers were refactored (the click moved out of `internal/town` into `cmd/townlive`, for the pointer-call ratchet); the refactored form was not run live (U). The runs above used the first form, same clicks.
+
 ## Ladder unique: what remains (U)
 
 No cube recipe makes a unique of a chosen base (the unique rows of cubemain are the exceptional to elite upgrades, which copy an existing unique and are themselves ladder rows, not a generator). The ladder-only uniques (Tyrael's Might, Griffon's Eye, Seraph's Hymn, Metalgrid, Nature's Peace, ...) come only from drops; the repo has no live drop harness that fits a run of about 30 minutes (rings and amulets need very high item level for their ladder uniques). Not run. What remains: farm the unique pick (Hell, a boss with high magic find) until a row with the ladder flag drops, or test the unique upgrade recipe with an exceptional unique in the pack. The disassembly read says the unique pick tests the same two fields as the Cube row, so the Hel result is indirect evidence only.
