@@ -634,7 +634,7 @@
    "Battle Cry: no driver",
    "Leap Attack: no driver",
    "Leap: no driver",
-   "War Cry: no driver"
+   "War Cry: prerequisite Battle Cry"
   ],
   "sources": [
    {
@@ -794,7 +794,7 @@
    "Battle Cry: no driver",
    "Leap Attack: no driver",
    "Leap: no driver",
-   "War Cry: no driver"
+   "War Cry: prerequisite Battle Cry"
   ],
   "sources": [
    {
@@ -1213,7 +1213,7 @@
    "Frenzy: prerequisite Double Throw",
    "Leap Attack: no driver",
    "Leap: no driver",
-   "War Cry: no driver"
+   "War Cry: prerequisite Battle Cry"
   ],
   "sources": [
    {
@@ -1476,7 +1476,7 @@
   "blocked_skills_needed": [
    "Battle Command: no driver",
    "Battle Cry: no driver",
-   "War Cry: no driver"
+   "War Cry: prerequisite Battle Cry"
   ],
   "sources": [
    {
@@ -1662,7 +1662,7 @@
    "Battle Cry: no driver",
    "Leap Attack: no driver",
    "Leap: no driver",
-   "War Cry: no driver",
+   "War Cry: prerequisite Battle Cry",
    "Whirlwind: no driver"
   ],
   "sources": [
@@ -1765,7 +1765,7 @@
    "Battle Cry: no driver",
    "Leap Attack: no driver",
    "Leap: no driver",
-   "War Cry: no driver"
+   "War Cry: prerequisite Battle Cry"
   ],
   "sources": [
    {

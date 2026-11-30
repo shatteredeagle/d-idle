@@ -48,3 +48,10 @@ Full written guides, official pages and wikis only: no forum posts, no videos. E
 2. Add its pages to `sources-<class>.md`.
 3. Run `python3 -I tools/buildcatalog/check.py`, then `--index`, then `--check-index`, then `python3 -I -m unittest discover -s tools/buildcatalog`.
 4. Look every needed skill up in `data/capabilities/capabilities.json` and fill `blocked_skills_needed`.
+
+## Known gaps
+
+- Skills missing from `data/capabilities/capabilities.json` are not flagged in `blocked_skills_needed`: the Assassin traps (Fire Blast, Shock Web, Wake of Fire, Phoenix Strike, Dragon Flight), Burst of Speed, the free-text skill names with annotations in Assassin `leveling_path` (for example "Fire Blast (10)"), and Weapon Mastery.
+- `necromancer-poison-dagger-melee` carries both `tanky` and `glass-cannon`; left as the researcher wrote it.
+- Druid skill-name aliases used to match the table are secondary knowledge, not verified: Poison Creeper = Plague Poppy, Carrion Vine = Cycle of Life, Solar Creeper = Vines, Summon Dire Wolf = Summon Fenris, Fissure = Eruption, Werewolf/Werebear = Wearwolf/Wearbear, Lycanthropy = Shape Shifting.
+- `blocked_skills_needed` is read from the table only (a skill is flagged when its row is blocked or has driver none, or a prerequisite is); the table itself is partly secondary.
