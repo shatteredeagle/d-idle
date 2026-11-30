@@ -1,10 +1,11 @@
 ---
 id: TASK-1341
 title: 'plateau2: a cleared late field means a fresh game, not a field below the floor'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T03:49:00Z'
+updated_date: '2026-11-30T04:26:00Z'
 labels:
   - bot
   - bot-fix
