@@ -6,7 +6,7 @@
  "selector": "sorceress_normal30",
  "schema": "per-clvl allocation applied on level-up (clvl = new level). skills: skill points spent that level. Quest points (see quest_points) are spent immediately on top; unspent quest points follow 'quest_point_policy'.",
  "respec": null,
- "note": "TASK-267 sorcready2 (user decisions 2026-11-10): rows 2-11 are the approved BUILDV3 rows except clvl 2 spends the point on Warmth (Charged Bolt starts at clvl 3, one point fewer by clvl 11); from clvl 12 the table follows a cold line (Ice Bolt 12, Ice Blast 13-23, Teleport 18, Glacial Spike 24-29, Blizzard 30) because Lightning and Chain Lightning are known broken on d2d (docs/capabilities.md). Row order for clvl 12..30 is the d2-sme consult of 2026-11-10 (EXP), see docs/sorceress-early.md. Combat line: profile sorceress/cold. Rows are a priority list: the leveler spends a point on the next row it may legally take. Selected by name (levelerBuild sorceress_normal30) and, since sorcready2, the default of a fresh Sorceress (leveler.SelectBuild).",
+ "note": "Community-standard order (user decision 2026-11-30, Option A; sources Icy Veins and Maxroll, D2R tables, no classic-only table found so classic differences are U; docs/research/sorc-guides-2026-11-30.md): Charged Bolt clvl 2-4 plus the Den point, Frost Nova at 6, Static Field at 7, Telekinesis 11, Frozen Armor 12, Charged Bolt as the main attack to clvl 20, Teleport 18, Ice Bolt 21, Ice Blast 22, Glacial Spike 23, Blizzard from 24, the two Izual points on Glacial Spike (a Blizzard synergy; Blizzard itself is capped at clvl-23 points), no Warmth, no Energy Shield, Vitality-first stats as before. Nova is NOT bought: no combat profile names it, so combat.Playable is false (the points desk labels it unsupported) and the guides' Nova rows 12-20 are Charged Bolt instead (the doc's fallback); Nova is also unlock-gated until Andariel. Re-point those rows to Nova when a profile band and stance for it exist. Frost Nova is experimental on d2d (docs/capabilities.md); Lightning, Chain Lightning and charges are never bought. The planner cannot hold a point and the buildfile export has no quest-only row, so the clvl 5 point the guides save is spent on Charged Bolt (row 5 has two Charged Bolt points) and Static Field follows Frost Nova at 7; there is no respec (respec null), so Blizzard takes the points the guides spend on Nova before their respec. Rows are a priority list: the leveler spends a point on the next row it may legally take. Combat line: profile sorceress/cold. Selected by name (levelerBuild sorceress_normal30), the default of a fresh Sorceress (leveler.SelectBuild).",
  "rows": [
   {
    "clvl": 2,
@@ -16,7 +16,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Warmth",
+     "skill": "Charged Bolt",
      "points": 1
     }
    ]
@@ -56,12 +56,12 @@
    "skills": [
     {
      "skill": "Charged Bolt",
-     "points": 1,
-     "quest": "den_of_evil"
+     "points": 1
     },
     {
-     "skill": "Frozen Armor",
-     "points": 1
+     "skill": "Charged Bolt",
+     "points": 1,
+     "quest": "den_of_evil"
     }
    ]
   },
@@ -86,7 +86,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Charged Bolt",
+     "skill": "Static Field",
      "points": 1
     }
    ]
@@ -151,7 +151,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Bolt",
+     "skill": "Frozen Armor",
      "points": 1
     }
    ]
@@ -164,7 +164,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Charged Bolt",
      "points": 1
     }
    ]
@@ -177,7 +177,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Charged Bolt",
      "points": 1
     }
    ]
@@ -190,7 +190,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Frost Nova",
+     "skill": "Charged Bolt",
      "points": 1
     }
    ]
@@ -203,7 +203,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Charged Bolt",
      "points": 1
     }
    ]
@@ -216,7 +216,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Charged Bolt",
      "points": 1
     }
    ]
@@ -231,6 +231,11 @@
     {
      "skill": "Teleport",
      "points": 1
+    },
+    {
+     "skill": "Charged Bolt",
+     "points": 1,
+     "quest": "radament"
     }
    ]
   },
@@ -242,7 +247,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Charged Bolt",
      "points": 1
     }
    ]
@@ -255,7 +260,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Charged Bolt",
      "points": 1
     }
    ]
@@ -268,7 +273,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Ice Bolt",
      "points": 1
     }
    ]
@@ -294,7 +299,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Glacial Spike",
      "points": 1
     }
    ]
@@ -307,7 +312,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Glacial Spike",
+     "skill": "Blizzard",
      "points": 1
     }
    ]
@@ -320,7 +325,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Blizzard",
      "points": 1
     }
    ]
@@ -333,7 +338,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Blizzard",
      "points": 1
     }
    ]
@@ -346,7 +351,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Blizzard",
      "points": 1
     }
    ]
@@ -359,7 +364,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Blizzard",
      "points": 1
     }
    ]
@@ -372,7 +377,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Ice Blast",
+     "skill": "Blizzard",
      "points": 1
     }
    ]
@@ -387,9 +392,14 @@
     {
      "skill": "Blizzard",
      "points": 1
+    },
+    {
+     "skill": "Glacial Spike",
+     "points": 2,
+     "quest": "izual"
     }
    ]
   }
  ],
- "tags": " SME review 2026-11-27, confidence medium-high: Glacial Spike 1 at clvl 24 only (Blizzard prerequisite; the cold band casts Ice Blast first so more points were never used), the five points of 25-29 go to Ice Blast. SME review 2026-11-27, confidence medium: mana_heavy true (pool about 80 at clvl 24, 10-25 mana per cast; two mana columns from Nightmare)."
+ "tags": " User decision 2026-11-30 Option A (community-standard order, docs/research/sorc-guides-2026-11-30.md). CONSENSUS Icy Veins and Maxroll for rows 2-11, 18 and 24; the Frozen Armor row (12) follows Maxroll (11), Ice Bolt/Ice Blast/Glacial Spike 21-23 follow Icy Veins. Nova rows replaced by Charged Bolt (not Playable on d2d). U: classic 1.14d differences, one-point Blizzard strength at clvl 24."
 }

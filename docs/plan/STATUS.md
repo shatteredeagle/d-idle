@@ -105,6 +105,7 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
+| sorcstd | proposed | - | `internal/plandata/build-sorceress_normal30.json`<br>`internal/plandata/sorcnormal30_test.go`<br>`internal/plandata/sorcfrost_test.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/sorcready_test.go`<br>`internal/leveler/buildv3_test.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`docs/skill-proof-matrix.md`<br>`docs/sorceress-early.md`<br>`cmd/d2bot/class_test.go`<br>`internal/plandata/skillpoints_test.go`<br>`tools/provingground/golden/setup-played.tsv`<br>`internal/plandata/unlocks_class_test.go`<br>`tools/hero-kit/test_herokit.py`<br>`data/heroes/k2-act2-sorc.json`<br>`internal/agency/testdata/agreement.json` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
 | oq-gear | proposed | - | `docs/research/open-questions-gear-2026-11-30.md` | - |
 | oq-mechanics | proposed | - | `docs/research/open-questions-mechanics-2026-11-30.md` | - |
@@ -225,14 +226,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 19e829254 11-30 14:24 `Merge agent/sorcstd: Merge branch 'main' into sorcstd` (sorcstd)
+- 48a6ca8a9 11-30 14:22 `Merge branch 'main' into sorcstd` (-)
 - d641e5eca 11-30 14:20 `Merge agent/oq-gear: Merge branch 'main' into oq-gear` (oq-gear)
 - 85190f7e7 11-30 14:20 `Merge agent/oq-mechanics: Merge branch 'main' into oq-mechanics` (oq-mechanics)
 - 7fb697db3 11-30 14:18 `Merge branch 'main' into oq-gear` (-)
 - 8baa561fd 11-30 14:18 `Merge branch 'main' into oq-mechanics` (-)
+- 6ca47dde3 11-30 14:17 `Merge remote-tracking branch 'origin/main' into agent/sorcstd` (-)
 - e3145757a 11-30 14:17 `Merge agent/oq-safety: Merge branch 'main' into oq-safety` (oq-safety)
 - 27e732640 11-30 14:15 `Merge branch 'main' into oq-safety` (-)
-- b08903527 11-30 13:51 `Merge agent/guidefix-dru-nec: Merge branch 'main' into guidefix-dru-nec` (guidefix-dru-nec)
-- 8c8c16233 11-30 13:50 `Merge branch 'main' into guidefix-dru-nec` (-)
-- 25de13eca 11-30 13:49 `Merge agent/catalog: Merge branch 'main' into catalog` (catalog)
-- 26976acc1 11-30 13:48 `Merge branch 'main' into catalog` (-)
+- 3d61f0c9e 11-30 13:55 `Merge branch 'main' into sorcstd` (-)
 <!-- statusgen:end -->

@@ -38,8 +38,9 @@ func TestAvoidListIsPerProfile(t *testing.T) {
 	}
 }
 
-// sorcready2: the cold profile leads with Ice Blast once it is learned, never ranks the broken lightning skills, and
-// falls back to Charged Bolt / Ice Bolt before it; the Paladin profile is unchanged.
+// sorcstd (Option A, 2026-11-30): the cold profile leads with Charged Bolt until Blizzard has points and clvl 26, then
+// Blizzard (Charged Bolt and Ice Bolt behind it), never ranks the broken lightning skills and never ranks the one-point
+// Ice Blast and Glacial Spike the table buys as Blizzard prerequisites; the Paladin profile is unchanged.
 func TestColdProfileBands(t *testing.T) {
 	cold := ProfileFor(d2.Sorceress, Build("cold"))
 	learned := func(names ...string) func(string) bool {
@@ -52,19 +53,24 @@ func TestColdProfileBands(t *testing.T) {
 			return false
 		}
 	}
+	have := learned("Charged Bolt", "Ice Bolt", "Ice Blast", "Glacial Spike", "Blizzard", "Lightning", "Chain Lightning")
 	for lvl := 13; lvl <= 30; lvl++ {
-		o := cold.AttackNames(lvl, learned("Charged Bolt", "Ice Bolt", "Ice Blast", "Lightning", "Chain Lightning"))
-		if len(o) == 0 || o[0] != "Ice Blast" {
-			t.Errorf("clvl %d: %v", lvl, o)
+		want := "Charged Bolt"
+		if lvl >= 24 {
+			want = "Blizzard"
+		}
+		o := cold.AttackNames(lvl, have)
+		if len(o) == 0 || o[0] != want {
+			t.Errorf("clvl %d: %v, want %s first", lvl, o, want)
 		}
 		for _, n := range o {
-			if n == "Lightning" || n == "Chain Lightning" {
+			if n == "Lightning" || n == "Chain Lightning" || n == "Ice Blast" || n == "Glacial Spike" {
 				t.Errorf("clvl %d ranks %s", lvl, n)
 			}
 		}
 	}
 	if o := cold.AttackNames(8, learned("Charged Bolt")); len(o) == 0 || o[0] != "Charged Bolt" {
-		t.Errorf("before Ice Blast: %v", o)
+		t.Errorf("before Blizzard: %v", o)
 	}
 	if o := ProfileFor(d2.Paladin, BuildBlizzard).AttackNames(15, learned("Zeal")); o[0] != "Zeal" {
 		t.Errorf("paladin %v", o)
