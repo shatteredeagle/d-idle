@@ -28,9 +28,10 @@ const FRAME = { left: 0, top: 40, width: 800, height: 600 };
 const HELP = { left: 700, top: 8, width: 40, height: 24 };
 const TARGET = { left: 300, top: 4, width: 60, height: 28 };
 
+const memStore = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v), m }; };
 // rig builds one mounted reveal with a fake clock; opts: reduced, hidden, controls (elements findAll returns), pending, seen
 function rig(opts = {}) {
-  const posts = [], went = [], keys = [];
+  const posts = [], seenPosts = [], went = [], keys = [];
   let rafQ = [], rafId = 0, now = 0;
   const raf = (cb) => { rafQ.push([++rafId, cb]); return rafId; };
   const caf = (id) => { rafQ = rafQ.filter(([i]) => i !== id); };
@@ -45,7 +46,7 @@ function rig(opts = {}) {
   const ctx = {
     el: (t, c, x) => { const e = new El(t); e.className = c; if (x) e.textContent = x; return e; },
     get: () => Promise.resolve({ schema: 'watch.reveals/1', pending: opts.pending || [], seen: opts.seen || [] }),
-    post: (p, b) => { posts.push(b.id); return Promise.resolve({ ok: true }); },
+    post: (p, b) => { (b.kind === 'seen' ? seenPosts : posts).push(b.id); return Promise.resolve({ ok: true, kind: b.kind || 'ack' }); },
     later: () => {}, toast: () => {},
   };
   const frame = new El('div'), bar = new El('div'), host = new El('body');
@@ -54,13 +55,14 @@ function rig(opts = {}) {
     host, raf, caf, rect: (e) => e.rect || (e === frame ? FRAME : e.tag === 'button' && e.dataset.key === 'reveals' ? HELP : { left: 0, top: 0, width: 0, height: 0 }),
     find: () => (opts.noTarget ? null : target),
     findAll: () => opts.controls || [],
+    store: opts.store || memStore(), shared: opts.shared || { played: new Set(), live: '' },
     reduced: () => !!opts.reduced, hidden: () => !!opts.hidden, onKey: (f) => keys.push(f),
   };
   const r = mountReveal(ctx, frame, (b) => bar.append(b), (u) => went.push(u), env);
   const flush = async () => { for (let i = 0; i < 5; i++) await Promise.resolve(); };
   const esc = () => keys.forEach((f) => f({ key: 'Escape', target: { tagName: 'BODY' } }));
   const btn = (label) => r.layer.all((e) => e.tag === 'button' && e.textContent === label)[0];
-  return { r, posts, went, advance, flush, esc, btn, host, frame, target, env, ctx };
+  return { r, posts, seenPosts, went, advance, flush, esc, btn, host, frame, target, env, ctx };
 }
 
 const miss = { v: 1, name: 'Plate Mail', quality: 'rare', w: 2, h: 3, hasPos: true, x: 130, y: 110, heroX: 120, heroY: 100 };
@@ -258,6 +260,75 @@ const op = (x) => parseFloat(x.r.layer.style.opacity);
   const ph = x.r.anim.phase();
   x.r.apply({ schema: 'watch.reveals/1', pending: [mk('vaultshop'), mk('lootfilter')], seen: [] });
   check(x.r.anim.active() && x.r.anim.phase() === ph, 'a poll with a changed list keeps the running animation');
+}
+
+// 13. the intro plays at most once per reveal (card revealonce)
+{
+  const store = memStore(), shared = { played: new Set(), live: '' };
+  const a = rig({ pending: [mk('vaultshop')], store, shared });
+  await a.flush(); a.advance(1000);
+  check(a.r.anim.active() && a.seenPosts.join() === 'vaultshop' && a.posts.length === 0, 'the intro starts once and tells the bot (seen, not an ack)');
+  check(store.m.size === 1, 'the browser mark is written as the intro starts');
+  a.advance(T.CARD + 100);
+  // leave the Live screen and come back: a new mount, same page
+  const b = rig({ pending: [mk('vaultshop')], store, shared });
+  await b.flush(); b.advance(500);
+  check(!b.r.anim.active() && !b.r.layer.hidden && b.r.layer.text().includes('Show me') && b.seenPosts.length === 0, 'remount: no intro, the card only, nothing posted');
+  check(!b.r.help.hidden, 'remount: the [?] is there');
+  // page reload: fresh module state, the browser mark still there
+  const c = rig({ pending: [mk('vaultshop')], store });
+  await c.flush(); c.advance(500);
+  check(!c.r.anim.active() && !c.r.layer.hidden && c.seenPosts.length === 0, 'reload with the browser mark: no intro');
+  // another device: storage empty, the bot says intro_seen
+  const d = rig({ pending: [mk('vaultshop', { intro_seen: true })] });
+  await d.flush(); d.advance(500);
+  check(!d.r.anim.active() && !d.r.layer.hidden && d.seenPosts.length === 0 && d.r.layer.text().includes('Later'), 'the bot mark alone: no intro, card shown');
+  // the poll returning the same reveal again, with and without the mark, does not restart anything
+  const e = rig({ pending: [mk('vaultshop', { intro_seen: true })] });
+  await e.flush();
+  e.r.apply({ schema: 'watch.reveals/1', pending: [mk('vaultshop', { intro_seen: true, how: 'x' })], seen: [] });
+  e.r.apply({ schema: 'watch.reveals/1', pending: [mk('vaultshop', { intro_seen: true }), mk('lootfilter')], seen: [] });
+  e.advance(500);
+  check(!e.r.anim.active(), 'the same reveal polled again never replays');
+  // Show me / Later on the card still acknowledge and remove it
+  d.btn('Later').click(); d.advance(100); await d.flush();
+  check(d.posts.join() === 'vaultshop' && d.r.layer.hidden && !d.r.help.hidden, 'Later acknowledges and the [?] keeps it');
+  // replay from the [?] list is explicit and writes nothing
+  d.r.help.click();
+  const rp = d.btn('Replay');
+  check(!!rp, 'Replay is offered after the intro was seen');
+  rp.click(); d.advance(500);
+  check(d.r.anim.active() && d.seenPosts.length === 0, 'an explicit replay plays and records nothing');
+  // one overlay at a time across mounts: a second mount does not start while another intro is on screen
+  const sh = { played: new Set(), live: '' }, st = memStore();
+  const f = rig({ pending: [mk('vaultshop')], store: st, shared: sh });
+  await f.flush(); f.advance(300);
+  const g = rig({ pending: [mk('lootfilter')], store: st, shared: sh });
+  await g.flush(); g.advance(300);
+  check(f.r.anim.active() && !g.r.anim.active(), 'one overlay at a time');
+  // storage that throws is survived; the bot mark still holds
+  const bad = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); } };
+  const h = rig({ pending: [mk('vaultshop')], store: bad });
+  await h.flush(); h.advance(300);
+  check(h.r.anim.active() && h.seenPosts.length === 1, 'blocked storage: still plays once and tells the bot');
+}
+
+// 14. the three ladder rows in sequence: one after another, once each, intro_seen of a played row skips only that row
+{
+  const store = memStore(), shared = { played: new Set(), live: '' };
+  const ids = ['vaultshop', 'vaultaffinity', 'lootfilter'];
+  const x = rig({ pending: ids.map((i) => mk(i)), store, shared });
+  await x.flush(); x.advance(T.CARD + 100);
+  x.btn('Later').click(); x.advance(OUT.later.end + 100); await x.flush();
+  x.advance(300);
+  check(x.r.anim.active() && x.seenPosts.join() === 'vaultshop,vaultaffinity', 'the second row plays after the first was answered');
+  x.advance(T.CARD + 100);
+  x.btn('Later').click(); x.advance(OUT.later.end + 100); await x.flush();
+  x.advance(300);
+  check(x.r.anim.active() && x.seenPosts.join() === 'vaultshop,vaultaffinity,lootfilter', 'the third row plays');
+  x.advance(T.CARD + 100);
+  x.btn('Later').click(); x.advance(OUT.later.end + 100); await x.flush();
+  check(x.posts.join() === ids.join() && x.seenPosts.length === 3 && x.r.layer.hidden, 'each row: one intro, one ack');
 }
 
 if (fails.length) { console.error(JSON.stringify({ fails })); process.exit(1); }

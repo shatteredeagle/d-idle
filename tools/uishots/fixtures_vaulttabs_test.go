@@ -48,3 +48,39 @@ func TestVaultTabsFixtures(t *testing.T) {
 		}
 	}
 }
+
+// tabs-art: every placed record carries an icon name and a name on its place (a dimmed place draws them), and the art route the
+// page asks serves the placeholder picture (never game art) when the page's address names fx=vaultart.
+func TestVaultTabsArtFixture(t *testing.T) {
+	h := vaultFixture()
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest("GET", "/api/vault?vault=tabs-art&limit=1", nil))
+	var v struct {
+		Tabs struct {
+			Tabs []struct {
+				Places []struct{ Code, Name, Art string } `json:"places"`
+			} `json:"tabs"`
+		} `json:"tabs"`
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &v); err != nil || len(v.Tabs.Tabs) == 0 {
+		t.Fatalf("%v: %.200s", err, w.Body)
+	}
+	n := 0
+	for _, tb := range v.Tabs.Tabs {
+		for _, p := range tb.Places {
+			n++
+			if p.Art != "inv"+p.Code || p.Name == "" || p.Name == p.Code {
+				t.Errorf("place %+v", p)
+			}
+		}
+	}
+	if n == 0 {
+		t.Fatal("no places")
+	}
+	r := httptest.NewRequest("GET", "/watch/art/item-invqui.png", nil)
+	r.Header.Set("Referer", "http://x/watch/vault?vault=tabs-art&fx=vaultart")
+	w = httptest.NewRecorder()
+	if !artFor(w, r) || w.Code != 200 || w.Header().Get("Content-Type") != "image/png" {
+		t.Fatalf("art route: %d %s", w.Code, w.Header().Get("Content-Type"))
+	}
+}

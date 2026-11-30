@@ -6,6 +6,9 @@
 // The animation (card revealanim, reveal-anim.js) plays before the card of an overlay that carries `anim`: a layer above the
 // toolbar, never blocking input beyond the card; Esc skips it, Esc on the card is Later; an overlay never plays twice on a
 // page and an acknowledged one never again; a replay from the [?] list saves nothing.
+// The intro plays AT MOST ONCE per reveal (card revealonce): the moment it starts it is recorded in this browser
+// (localStorage) and on the bot (POST /api/reveals/ack kind "seen", shown back as intro_seen), so leaving the Live screen
+// and coming back, a reload, another device or a restart show the still pending card without the animation.
 
 import { createAnim } from './reveal-anim.js';
 
@@ -28,6 +31,17 @@ export function cardParts(ov) {
   };
 }
 
+// introKey is the localStorage key of one reveal's "intro already played" mark.
+const introKey = (ctx, id) => 'd2.reveal.intro:' + ((ctx && ctx.hero) || '') + ':' + id;
+
+// pageShared outlives one mount of the panel (the single page app mounts it again on every visit to the Live screen):
+// the reveals whose intro started on this page, and the one intro on screen (one overlay at a time).
+const pageShared = { played: new Set(), live: '' };
+
+function browserStore() {
+  try { return typeof localStorage !== 'undefined' ? localStorage : null; } catch (e) { return null; }
+}
+
 // browserEnv is the page's side of the animation: the layer goes to document.body, the target is found by selector.
 function browserEnv() {
   const d = typeof document !== 'undefined' ? document : null;
@@ -46,7 +60,10 @@ function browserEnv() {
 // envIn (tests, optional) replaces the page's side of the animation: {host, find, findAll, reduced, hidden, onKey, raf, caf, rect}.
 export function mountReveal(ctx, frame, place, nav, envIn) {
   const go = nav || ((u) => { if (typeof location !== 'undefined') location.assign(u); });
-  const env = Object.assign(browserEnv(), envIn || {});
+  const env = Object.assign(browserEnv(), { store: browserStore(), shared: pageShared }, envIn || {});
+  const shared = env.shared;
+  const marked = (id) => { try { return !!(env.store && env.store.getItem(introKey(ctx, id))); } catch (e) { return false; } };
+  const mark = (id) => { try { if (env.store) env.store.setItem(introKey(ctx, id), '1'); } catch (e) { /* storage blocked: the bot's mark still holds */ } };
   const layer = ctx.el('div', 'reveal');
   layer.hidden = true;
   layer.setAttribute('role', 'region');
@@ -66,7 +83,7 @@ export function mountReveal(ctx, frame, place, nav, envIn) {
   let playing = '';         // the overlay whose animation is on screen ('' none)
   let outGate = null;       // resolves when the flight after a choice has ended
   let replay = null;        // the acknowledged overlay being replayed from the [?] list (saves nothing)
-  const played = new Set(); // overlays whose intro ran or was skipped on this page: it never runs twice
+  const played = shared.played; // overlays whose intro started on this page (any mount): it never runs twice
   let itemShown = false;    // only the first card of a page plays the lift-off of the item; the next ones show the emblem
   let outlined = [];
 
@@ -119,17 +136,22 @@ export function mountReveal(ctx, frame, place, nav, envIn) {
 
   // intro plays the animation of ov before its card; false when there is none to play (no flag, played, hidden tab).
   function intro(ov, isReplay) {
-    if (!anim || !ov.anim || playing || (!isReplay && played.has(ov.id))) return false;
+    if (!anim || !ov.anim || playing || (shared.live && shared.live !== ov.id)) return false;
+    if (!isReplay && (played.has(ov.id) || ov.intro_seen || marked(ov.id))) return false; // seen before: the card only
     played.add(ov.id);
     if (env.hidden()) return false; // a hidden tab skips the intro: the card is simply there when the tab returns
+    if (!isReplay) { // recorded as soon as it starts, never when it ends: a reload mid-intro must not play it again
+      mark(ov.id);
+      if (typeof ctx.post === 'function') ctx.post('/api/reveals/ack', { id: ov.id, kind: 'seen' }).then(() => {}, () => {});
+    }
     const item = ov.via === 'seen' && (isReplay || !itemShown);
     if (item && !isReplay) itemShown = true;
-    playing = ov.id;
+    playing = shared.live = ov.id;
     setLayer({ opacity: '0', pointerEvents: 'none' });
     anim.start({
       kind: item ? 'item' : 'emblem', miss: ov.miss || null, reduced: env.reduced(), targetSel: ov.target || '',
       onFrame: (s) => setLayer({ opacity: String(s.card), pointerEvents: s.card > 0.6 && !anim.chosen() ? '' : 'none' }),
-      done: () => { playing = ''; setLayer({ opacity: '', pointerEvents: '' }); const g = outGate; outGate = null; if (g) g(); },
+      done: () => { playing = shared.live = ''; setLayer({ opacity: '', pointerEvents: '' }); const g = outGate; outGate = null; if (g) g(); },
     });
     return true;
   }
@@ -219,7 +241,7 @@ export function mountReveal(ctx, frame, place, nav, envIn) {
     }, () => { busy = false; wait.then(() => render()); });
   }
 
-  const dropIntro = () => { if (anim && anim.active() && !anim.chosen()) { anim.stop(); playing = ''; setLayer({ opacity: '', pointerEvents: '' }); } };
+  const dropIntro = () => { if (anim && anim.active() && !anim.chosen()) { anim.stop(); playing = shared.live = ''; setLayer({ opacity: '', pointerEvents: '' }); } };
   help.addEventListener('click', () => {
     if (replay) return;
     dropIntro();

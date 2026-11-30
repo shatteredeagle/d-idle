@@ -88,7 +88,7 @@ func init() {
 }
 
 // fxArt are the variants whose pages show fixture art (the page asks /api/art and /watch/art/ with its own address as the Referer).
-var fxArt = map[string]bool{"phone": true}
+var fxArt = map[string]bool{"phone": true, "vaultart": true}
 
 type fixtureArt struct{}
 
