@@ -41,6 +41,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-17 Combat (legacy) | 85 | 56 | 1 | 0 | 10 | 0 | 17 | 66% | 2026-11-30 | 45 | TASK-1249 fightrowdiag, TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions |
 | m-20 Loot and vault (legacy) | 58 | 53 | 0 | 0 | 3 | 0 | 2 | 91% | 2026-11-30 | 3 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-21 Bot core and arbiter | 132 | 86 | 0 | 0 | 33 | 0 | 10 | 65% | 2026-11-30 | 34 | TASK-973 arbmig, TASK-981 ticklog, TASK-1034 arbloop |
+| m-24 Research and reviews | 42 | 34 | 0 | 0 | 4 | 0 | 3 | 81% | 2026-11-30 | 12 | TASK-1119 live1, TASK-1159 decisions, TASK-1378 sorcguides |
 | m-26 Skill proof | 29 | 2 | 0 | 0 | 4 | 0 | 23 | 7% | 2026-11-30 | 67 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1295 skp-amazon-default |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 14 | 0 | 0 | 21 | 0 | 1 | 39% | 2026-11-29 | 4 | TASK-1110 led1 |
@@ -49,7 +50,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-14 Proving Ground and lab | 109 | 91 | 0 | 0 | 6 | 0 | 10 | 83% | 2026-11-28 | 22 | TASK-738 pgtaps, TASK-744 pgpage, TASK-337 campaign1 |
 | m-16 Quests and navigation | 107 | 88 | 0 | 0 | 9 | 0 | 9 | 82% | 2026-11-28 | 17 | TASK-983 bsmdef, TASK-1141 navdodge, TASK-680 cainfix3 |
 | m-22 Agency, ladder and epics | 42 | 18 | 0 | 0 | 1 | 0 | 18 | 43% | 2026-11-28 | 117 | TASK-984 agencyp1b, TASK-1143 replan, TASK-936 epic-act1 |
-| m-24 Research and reviews | 41 | 34 | 0 | 0 | 4 | 0 | 2 | 83% | 2026-11-28 | 11 | TASK-1119 live1, TASK-1159 decisions |
 | m-18 Upstream PRs (decomp) | 100 | 98 | 0 | 0 | 0 | 0 | 2 | 98% | 2026-11-27 | 3 | TASK-683 decomp43, TASK-45 upstream-next |
 | m-23 Lab ops and tooling | 15 | 13 | 0 | 0 | 1 | 0 | 1 | 87% | 2026-11-27 | 4 | TASK-745 mgonejob |
 | m-19 Watch screen and UI | 117 | 113 | 0 | 0 | 1 | 0 | 3 | 97% | 2026-11-23 | 4 | TASK-472 uib9, TASK-424 uis1, TASK-454 uis6 |
