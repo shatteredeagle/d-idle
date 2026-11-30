@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into linkwait <!--sg:agent/linkwait-->
 - Merge branch 'main' into sorcfloor <!--sg:agent/sorcfloor-->
 - Merge branch 'main' into earlydeath13 <!--sg:agent/earlydeath13-->
 - Merge branch 'main' into linkfork <!--sg:agent/linkfork-->
