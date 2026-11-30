@@ -212,7 +212,6 @@ docs/knobs.md  credit-runner  cainfix3
 docs/live1.md  live-agent  live1
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/plan/data/  credit-runner  nolocks
-docs/plan/data/unlocks-paladin.json  credit-runner  hammerunlock
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  credit-runner  sorcstall-rerun
 docs/probes/  live-agent  skp-amazon-default
@@ -259,7 +258,6 @@ docs/quest-givers.md  credit-runner  campaign1
 docs/questboard.md  credit-runner  cainfix3
 docs/questboard.md  credit-runner  ownerdec
 docs/releases/0.1.2.md  credit-runner  cut012
-docs/research/class-early-game.md  credit-runner  hammerunlock
 docs/research/class-early-game.md  credit-runner  nolocks
 docs/research/d2-tooling-landscape-2026-11-28.md  credit-runner  d2tools
 docs/research/decomp43-monster-block-trace.md  credit-runner  decomp43
@@ -274,7 +272,6 @@ docs/research/merc-gear.md  credit-runner  uib9
 docs/research/sorc-guides-2026-11-30.md  credit-runner  sorcguides
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
-docs/skill-unlocks.md  credit-runner  hammerunlock
 docs/skill-unlocks.md  credit-runner  nolocks
 docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
@@ -351,9 +348,7 @@ internal/plandata/  credit-runner  nolocks
 internal/plandata/act2plan.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_leveling_normal30.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_summoner_endgame90.json  live-agent  epic-class-necromancer
-internal/plandata/hammerunlock_test.go  credit-runner  hammerunlock
 internal/plandata/levelplan-normal.json  live-agent  epic-class-necromancer
-internal/plandata/unlocks-paladin.json  credit-runner  hammerunlock
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/objective.go  credit-runner  fix14
 internal/questboard/  credit-runner  boardsidestart
