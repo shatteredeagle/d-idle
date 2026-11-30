@@ -74,11 +74,13 @@ func (h *Hub) ViewHandler() http.Handler {
 			asset("characters.html", "text/html; charset=utf-8")(w, r)
 		case "/watch/nav.json": // the one list of destinations, drawn by nav.js on every page
 			asset("nav.json", "application/json; charset=utf-8")(w, r)
+		case "/watch/onboarding.json": // the tour words (card onboardtour)
+			asset("onboarding.json", "application/json; charset=utf-8")(w, r)
 		case "/watch/characters.json":
 			asset("characters.json", "application/json; charset=utf-8")(w, r)
-		case "/watch/app.css", "/watch/tokens.css", "/watch/reset.css", "/watch/pause.css", "/watch/shell.css", "/watch/components.css", "/watch/utilities.css", "/watch/inventory.css", "/watch/characters.css", "/watch/nav.css", "/watch/reveal-fx.css":
+		case "/watch/app.css", "/watch/tokens.css", "/watch/reset.css", "/watch/pause.css", "/watch/shell.css", "/watch/components.css", "/watch/utilities.css", "/watch/inventory.css", "/watch/characters.css", "/watch/nav.css", "/watch/reveal-fx.css", "/watch/onboarding.css":
 			asset(strings.TrimPrefix(r.URL.Path, "/watch/"), "text/css; charset=utf-8")(w, r)
-		case "/watch/shell.js", "/watch/resetui.js", "/watch/pauseui.js", "/watch/supportui.js", "/watch/lootrulesui.js", "/watch/overlay.js", "/watch/characters.js", "/watch/layout.js", "/watch/layoutedit.js", "/watch/mjpeg.js", "/watch/palfeed.js", "/watch/streamstats.js", "/watch/nav.js", "/watch/sheet.js", "/watch/toast.js", "/watch/settings.js", "/watch/alerts-feed.js":
+		case "/watch/shell.js", "/watch/resetui.js", "/watch/pauseui.js", "/watch/supportui.js", "/watch/lootrulesui.js", "/watch/overlay.js", "/watch/characters.js", "/watch/layout.js", "/watch/layoutedit.js", "/watch/mjpeg.js", "/watch/palfeed.js", "/watch/streamstats.js", "/watch/nav.js", "/watch/sheet.js", "/watch/toast.js", "/watch/settings.js", "/watch/alerts-feed.js", "/watch/onboarding.js":
 			asset(strings.TrimPrefix(r.URL.Path, "/watch/"), "text/javascript; charset=utf-8")(w, r)
 		case "/watch/layouts/stream.json", "/watch/layouts/cockpit.json":
 			// the two layouts left (E11a removed the other presets), for ?layout=<name> and the "..." menu

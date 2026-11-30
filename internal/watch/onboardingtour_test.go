@@ -2,6 +2,8 @@ package watch
 
 import (
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -56,6 +58,23 @@ func TestOnboardingTourTexts(t *testing.T) {
 	for _, w := range []string{"/watch/onboarding.js", "/watch/onboarding.css", `id="btn-tour"`} {
 		if !strings.Contains(page, w) {
 			t.Errorf("watch.html lacks %s", w)
+		}
+	}
+}
+
+// The page loads the tour files from /watch/; the server must answer them (they were 404 and the tour never loaded).
+func TestOnboardingTourAssetsServed(t *testing.T) {
+	h := glanceRig(t, "sorceress", "").sim.Hub
+	srv := httptest.NewServer(h.ViewHandler())
+	defer srv.Close()
+	for _, p := range []string{"/watch/onboarding.js", "/watch/onboarding.css", "/watch/onboarding.json"} {
+		resp, err := http.Get(srv.URL + p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != 200 {
+			t.Errorf("%s: %d", p, resp.StatusCode)
 		}
 	}
 }
