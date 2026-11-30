@@ -258,11 +258,11 @@ docs/releases/0.1.2.md  credit-runner  cut012
 docs/research/d2-tooling-landscape-2026-11-28.md  credit-runner  d2tools
 docs/research/decomp43-monster-block-trace.md  credit-runner  decomp43
 docs/research/design-brief-v1.md  credit-runner  designbrief
+docs/research/dp-store-need-2026-11-30.md  credit-runner  dpneed
 docs/research/earlydeath13.md  pro-runner  earlydeath13
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/merc-gear.md  credit-runner  uib9
-docs/research/sorc-clvl16-plateau.md  credit-runner  sorcplateau
 docs/research/sorc-lightning-line-fate.md  credit-runner  boltline
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
@@ -285,12 +285,16 @@ internal/bot/  credit-runner  fix14
 internal/bot/  credit-runner  ownerdec
 internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
+internal/bot/geargate.go  credit-runner  routeban
+internal/bot/goal.go  credit-runner  routeban
 internal/bot/guided.go  credit-runner  campaign1
 internal/bot/guided_test.go  credit-runner  campaign1
 internal/bot/questboard.go  credit-runner  boardsidestart
+internal/bot/routeban_test.go  credit-runner  routeban
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  campaign1
+internal/bot/staletarget.go  credit-runner  routeban
 internal/bot/stepexec.go  credit-runner  durieltyrael
 internal/bot/stepexec_act2chunks_test.go  credit-runner  durieltyrael
 internal/campaign/  credit-runner  campaign1
@@ -384,6 +388,7 @@ internal/town/portalverb_unit_test.go  credit-runner  inputl4
 internal/town/repairverb.go  credit-runner  inputl4
 internal/town/repairverb_test.go  credit-runner  inputl4
 internal/vaultkeep/  credit-runner  fix14
+internal/vaultkeep/  credit-runner  fix14c
 internal/watch/  credit-runner  vaultart
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/http_view.go  credit-runner  onboardroute
@@ -402,6 +407,8 @@ internal/watch/stance_test.go  live-agent  epic-class-necromancer
 internal/watch/testdata/areamap/  credit-runner  uis6
 internal/watch/testdata/logpanel/  credit-runner  uis6
 internal/watch/testdata/onboarding_tour_test.cjs  credit-runner  onboardtour
+internal/watch/testdata/vault_reveal.mjs  credit-runner  vaultfilterreset
+internal/watch/testdata/vault_tabs.mjs  credit-runner  vaultfilterreset
 internal/watch/unlockrisk_test.go  live-agent  epic-class-necromancer
 internal/watch/web/components.css  credit-runner  uis6
 internal/watch/web/layout.js  credit-runner  uis1
@@ -423,6 +430,9 @@ internal/watch/web/shell.js  credit-runner  uis6
 internal/watch/web/shell.json  credit-runner  uis1
 internal/watch/web/shell.json  credit-runner  uis6
 internal/watch/web/tokens.css  credit-runner  uis1
+internal/watch/web/vault.css  credit-runner  vaultfilterreset
+internal/watch/web/vault.js  credit-runner  vaultfilterreset
+internal/watch/web/vault.json  credit-runner  vaultfilterreset
 internal/watch/web/watch.html  credit-runner  onboardtour
 tools/ci/  credit-runner  dlv-cleanup
 tools/emu/mb_act2.py  credit-runner  decomp43

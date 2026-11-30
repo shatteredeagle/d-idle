@@ -107,7 +107,10 @@
 | onboardroute | proposed | - | `internal/watch/http_view.go`<br>`internal/watch/web/onboarding.js`<br>`internal/watch/onboardingtour_test.go` | - |
 | boltline | proposed | - | `docs/research/sorc-lightning-line-fate.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
-| sorcplateau | proposed | - | `docs/research/sorc-clvl16-plateau.md` | - |
+| fix14c | proposed | - | `internal/vaultkeep/` | - |
+| vaultfilterreset | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_tabs.mjs`<br>`internal/watch/testdata/vault_reveal.mjs` | - |
+| routeban | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/staletarget.go`<br>`internal/bot/geargate.go`<br>`internal/bot/routeban_test.go` | - |
+| dpneed | in-progress | - | `docs/research/dp-store-need-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -225,14 +228,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 2500e8176 11-30 09:02 `Merge agent/sorcplateau: Merge branch 'main' into sorcplateau` (sorcplateau)
-- 5b48c6259 11-30 09:00 `Merge branch 'main' into sorcplateau` (-)
-- b3bbe8be7 11-30 08:56 `Merge agent/boltline: Merge branch 'main' into boltline` (boltline)
-- c9d5dde9f 11-30 08:56 `Merge agent/paladinstall: Merge branch 'main' into paladinstall` (paladinstall)
-- 7def7df07 11-30 08:54 `Merge branch 'main' into boltline` (-)
-- eaa1b022f 11-30 08:54 `Merge branch 'main' into paladinstall` (-)
-- e9d1abcbc 11-30 08:54 `Merge agent/sorcrerun: Merge branch 'main' into sorcrerun` (sorcrerun)
-- c8ba5fde3 11-30 08:52 `Merge branch 'main' into sorcrerun` (-)
-- 4f1cac0b3 11-30 08:47 `Merge agent/onboardroute: onboardroute: serve the tour files and fix children.find` (onboardroute)
-- d5401d023 11-30 08:46 `Merge agent/skb-sorc-lightning-plans: Merge branch 'main' into skb-sorc-lightning-plans` (skb-sorc-lightning-plans)
+- 447a8f2b2 11-30 09:25 `Merge agent/dpneed: Merge branch 'main' into dpneed` (dpneed)
+- 21bfa6d66 11-30 09:23 `Merge branch 'main' into dpneed` (-)
+- 218edcf88 11-30 09:14 `Merge agent/routeban: Merge branch 'main' into routeban` (routeban)
+- 5a2f780d5 11-30 09:12 `Merge branch 'main' into routeban` (-)
+- 5ba42ceb6 11-30 09:10 `Merge agent/groom: Merge branch 'main' into groom` (groom)
+- 08b6f47ea 11-30 09:08 `Merge branch 'main' into groom` (-)
+- 5f120cf86 11-30 09:04 `Merge agent/vaultfilterreset: Merge branch 'main' into vaultfilterreset` (vaultfilterreset)
+- d32644e10 11-30 09:04 `Merge agent/fix14c: Merge branch 'main' into fix14c` (fix14c)
+- f053ff098 11-30 09:02 `Merge branch 'main' into vaultfilterreset` (-)
+- 9fcc15375 11-30 09:02 `Merge branch 'main' into fix14c` (-)
 <!-- statusgen:end -->

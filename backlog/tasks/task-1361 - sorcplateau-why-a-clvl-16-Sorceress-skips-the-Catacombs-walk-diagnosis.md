@@ -1,10 +1,11 @@
 ---
 id: TASK-1361
 title: 'sorcplateau: why a clvl 16 Sorceress skips the Catacombs walk (diagnosis)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:56:00Z'
+updated_date: '2026-11-30T14:08:00Z'
 labels:
   - bot
   - research

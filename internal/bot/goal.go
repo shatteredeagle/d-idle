@@ -955,8 +955,10 @@ func (r *Runner) routeBan(s *d2.Snapshot, target int) (int, time.Time) {
 	if err != nil {
 		return 0, time.Time{}
 	}
-	for _, h := range append(hops, target) {
-		if h == s.Player.Area || r.d.Plan.IsTown(h) || !r.routeBanned(h, target) {
+	// The door graph ignores waypoints: a hop the waypoint trip of travelTo jumps over is no walk (routeAllowed's rule).
+	jumped := r.jumpedHopsLive(s, s.Player.Area, hops)
+	for i, h := range append(hops, target) {
+		if h == s.Player.Area || r.d.Plan.IsTown(h) || !r.routeBanned(h, target) || (i < jumped && !dangerBan(r.avoidWhyOf(h))) {
 			continue
 		}
 		r.obMu.Lock()
