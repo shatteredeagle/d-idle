@@ -109,6 +109,7 @@
 | skb-sorc-lightning-plans | proposed | - | `internal/plandata/`<br>`internal/leveler/sorclightning_test.go` | - |
 | thornsrow | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`docs/probes/paladin-proof-2026-11-29.md`<br>`docs/probes/paladinproof/mkscen.py`<br>`docs/probes/paladinlate/mkscen.py` | - |
 | vaultdim | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_tabs.mjs` | - |
+| cardsweep | proposed | - | `backlog/tasks/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -227,14 +228,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1c908de5c 11-30 08:26 `Merge agent/cardsweep: Merge branch 'main' into cardsweep` (cardsweep)
+- 9a3f19546 11-30 08:25 `Merge branch 'main' into cardsweep` (-)
 - ebaf8d659 11-30 08:23 `Merge agent/skb-sorc-lightning: Merge branch 'main' into skb-sorc-lightning` (skb-sorc-lightning)
+- 6066be6fd 11-30 08:22 `Merge main into cardsweep: take main's 1203 and 1131 cards, add sweep card TASK-1354` (-)
 - ec95dd39e 11-30 08:21 `Merge branch 'main' into skb-sorc-lightning` (-)
 - 71a46144d 11-30 08:21 `Merge agent/zealdiff: Merge branch 'main' into zealdiff` (zealdiff)
 - 38717f69d 11-30 08:20 `Merge branch 'main' into zealdiff` (-)
 - db0a7270d 11-30 08:20 `Merge agent/twinsafe-card: Merge branch 'main' into twinsafe-card` (twinsafe-card)
 - 47a4f2ab9 11-30 08:19 `Merge main into skb-sorc-lightning; matrix regenerated` (-)
-- 4cf076228 11-30 08:18 `Merge branch 'main' into twinsafe-card` (-)
-- 4e6f664e9 11-30 08:14 `Merge agent/vaultdim: Merge branch 'main' into vaultdim` (vaultdim)
-- f443e0ef8 11-30 08:14 `Merge agent/thornsrow: Merge branch 'main' into thornsrow` (thornsrow)
-- da72b2bee 11-30 08:13 `Merge branch 'main' into vaultdim` (-)
+- ce06e502f 11-30 08:18 `Merge branch 'main' into cardsweep` (-)
 <!-- statusgen:end -->
