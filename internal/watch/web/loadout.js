@@ -1,13 +1,13 @@
 // Loadout tab (card loadouteditor; design docs/design/combat-loadout-2026-11-28.md section 5): the hero's skill bar from
 // GET /api/loadout. Following a preset the bar is read-only and the editable parts are greyed with a dotted underline;
-// "Make it mine" copies it into a draft the player orders (drag, Alt+arrow keys, the arrow buttons), Save sends
+// "Make it mine" copies it into a draft the player orders (the lane layout of loadoutlanes.js: grip, Alt+arrow keys, the arrow buttons), Save sends
 // PUT /api/loadout with the revision it was loaded at, Undo steps the draft back or, with no draft, restores the save
 // before (POST /api/loadout/undo). No game-knowledge hint is shown: only "not learned", "not supported yet", "passive"
 // and the notes of the compiled list. Text through textContent only; the only style write is the tooltip transform (CSSOM).
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var base = null, view = null, draft = null, past = [], busy = false, problems = {}, dragFrom = -1, copied = false, words = null, toWords = /[?&]words=1/.test(location.search);
+  var base = null, view = null, draft = null, past = [], busy = false, problems = {}, amts = { open: undefined, teaser: '' }, copied = false, words = null, toWords = /[?&]words=1/.test(location.search);
   var T = {
     off: 'The loadout is not available on this bot.',
     notReady: 'Your hero is not in a game yet. This page fills in once it is.',
@@ -22,7 +22,8 @@
     inactive: 'Not active yet: your hero leaves this slot out until the word is.',
     yours: 'yours',
     free: 'yours: your first word was free',
-    bought: 'Learned: '
+    bought: 'Learned: ',
+    notEarned: 'Not yet earned'
   };
 
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
@@ -70,7 +71,7 @@
   function slottable() { return (view.tray || []).filter(function (s) { return s.state === 'usable'; }); }
   function rowFor(name) {
     var s = trayOf(name);
-    return { skill: name, lane: s ? s.lane : '', label: s ? s.label : '', when: s ? s.when : '', state: s ? 'usable' : 'not-learned', words: [] };
+    return { skill: name, lane: s ? s.lane : '', label: s ? s.label : '', when: s ? s.when : '', state: s ? 'usable' : 'not-learned', words: [], amounts: {} };
   }
   function wordOf(id) { var l = (words && words.words) || []; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
   function gold(n) { return Number(n || 0).toLocaleString('en-US') + ' gold'; }
@@ -83,14 +84,14 @@
 
   function edit(fn) {
     past.push(JSON.stringify(draft)); if (past.length > 50) past.shift();
-    if (!draft) draft = (view.slots || []).map(function (r) { return { skill: r.skill, lane: r.lane, label: r.label, when: r.when, state: r.state, words: (r.words || []).slice() }; });
+    if (!draft) draft = (view.slots || []).map(function (r) { return { skill: r.skill, lane: r.lane, label: r.label, when: r.when, state: r.state, words: (r.words || []).slice(), amounts: Object.assign({}, r.amounts) }; });
     fn(); problems = {}; render();
   }
-  function move(i, d) {
-    var j = i + d; if (j < 0 || j >= slots().length) return;
-    edit(function () { var x = draft.splice(i, 1)[0]; draft.splice(j, 0, x); });
-    var tiles = $('lobar').querySelectorAll('[data-slot]'); if (tiles[j]) tiles[j].focus();
-    $('lonotes').setAttribute('data-moved', String(j + 1));
+  // moveTo puts row i at a position within its own lane (the order across lanes means nothing)
+  function moveTo(i, pos) {
+    if (!window.dLoadoutLanes.moveInLane(slots(), i, pos)) return;
+    edit(function () { draft.splice.apply(draft, [0, draft.length].concat(window.dLoadoutLanes.moveInLane(draft, i, pos).rows)); });
+    $('lonotes').setAttribute('data-moved', String(pos + 1));
   }
 
   // ---- render ----
@@ -104,7 +105,41 @@
     $('loproblem').hidden = !v.problem; $('loproblem').textContent = v.problem || '';
     tools(); bar(); notes(); tray(); saveLine(); wordsCard();
     $('losurv').textContent = v.survival || '';
+    listeners.forEach(function (f) { try { f(); } catch (e) {} });
   }
+
+  // ---- the panels' view of the list (loadoutpanels.js): the list as edited, the saved one, and Apply on the draft ----
+  var listeners = [];
+  function fileOf(rows) {
+    return { schema: 'didle.loadout/1', class: view.class, follow: '', slots: rows.map(function (r) {
+      var s = { skill: r.skill };
+      if (r.words && r.words.length) s.when = r.words.map(function (w) { var n = r.amounts && r.amounts[w]; return n ? { word: w, n: n } : { word: w }; });
+      return s;
+    }) };
+  }
+  function currentFile() {
+    if (!view) return null;
+    if (dirty() || view.follow === '') return fileOf(slots());
+    return { schema: 'didle.loadout/1', class: view.class, follow: view.follow };
+  }
+  // applyEdit makes an advisor note's edit on the draft (never a save): move a row up to a slot, or remove one
+  function applyEdit(op) {
+    if (!view || !editing() || !op) return false;
+    var n = slots().length;
+    if (op.slot < 0 || op.slot >= n || (op.op === 'move' && (op.to < 0 || op.to >= n))) return false;
+    if (op.op !== 'move' && op.op !== 'remove') return false;
+    edit(function () {
+      var x = draft.splice(op.slot, 1)[0];
+      if (op.op === 'move') draft.splice(op.to, 0, x);
+    });
+    return true;
+  }
+  window.dLoadout = {
+    view: function () { return view; }, file: currentFile, editable: function () { return !!view && editing(); },
+    apply: applyEdit, on: function (f) { listeners.push(f); },
+    // the amounts unlock (the advisor view of loadoutpanels.js): true earned, false locked, undefined an older bot
+    setAmounts: function (open, teaser) { if (amts.open === open && amts.teaser === (teaser || '')) return; amts = { open: open, teaser: teaser || '' }; if (view) render(); }
+  };
 
   function tools() {
     var t = $('lotools'); clear(t);
@@ -126,117 +161,52 @@
   }
 
   function bar() {
-    var b = $('lobar'); clear(b);
-    var ed = editing(), s = slots();
+    var b = $('lobar'), ed = editing(), s = slots();
     b.setAttribute('data-mode', ed ? 'edit' : 'read');
-    s.forEach(function (r, i) { b.appendChild(tile(r, i, ed, s.length)); });
-    var last = el('li', 'lo-slot lo-fixed'); last.setAttribute('data-lane', 'cast');
-    last.appendChild(el('span', 'lo-n', '-')); last.appendChild(el('span', 'lo-name', 'Plain attack'));
-    last.appendChild(el('span', 'lo-use', 'always there, last'));
-    b.appendChild(last);
+    window.dLoadoutLanes.render(b, {
+      rows: s, editing: ed, view: view, words: words, amounts: amts, problems: problems, tipped: tipped,
+      slottable: slottable().map(function (k) { return k.skill; }),
+      act: {
+        moveTo: moveTo, redraw: function () { render(); },
+        remove: function (i) { edit(function () { draft.splice(i, 1); }); },
+        setSkill: function (i, name) { edit(function () { draft[i] = rowFor(name); }); },
+        addWord: function (i, id) { edit(function () { if (draft[i].words.indexOf(id) < 0) draft[i].words.push(id); }); },
+        removeWord: function (i, id) { edit(function () { draft[i].words = draft[i].words.filter(function (x) { return x !== id; }); if (draft[i].amounts) delete draft[i].amounts[id]; }); },
+        setAmount: function (i, id, n) { edit(function () { draft[i].amounts = draft[i].amounts || {}; draft[i].amounts[id] = n; }); },
+        buy: buy
+      }
+    });
+    var add = $('loaddbar'); clear(add);
     if (ed && s.length < 16) {
-      var add = el('li', 'lo-slot lo-add'), pick = el('select', 'lo-pick'); pick.id = 'loadd'; pick.setAttribute('aria-label', 'Add a slot');
+      var pick = el('select', 'lo-pick'); pick.id = 'loadd'; pick.setAttribute('aria-label', 'Add a slot');
       pick.appendChild(el('option', '', '+ Add a skill')).value = '';
       slottable().forEach(function (k) { pick.appendChild(el('option', '', k.skill)).value = k.skill; });
+      (view.tray || []).filter(function (k) { return k.state === 'unsupported'; }).forEach(function (k) {
+        var o = pick.appendChild(el('option', '', k.skill + ' - not supported yet')); o.value = k.skill; o.disabled = true;
+      });
       pick.addEventListener('change', function () { if (pick.value) { var n = pick.value; edit(function () { draft.push(rowFor(n)); }); } });
-      add.appendChild(pick); b.appendChild(add);
+      add.appendChild(pick);
     }
-  }
-
-  function tile(r, i, editing, n) {
-    var li = el('li', 'lo-slot'); li.setAttribute('data-slot', String(i)); li.setAttribute('data-state', r.state); li.setAttribute('data-lane', r.lane || '');
-    li.setAttribute('aria-label', 'Slot ' + (i + 1) + ': ' + r.skill + (r.label ? ', ' + r.label : '') + (r.state === 'not-learned' ? ', not learned' : r.state === 'unsupported' ? ', not supported yet' : ''));
-    if (problems[i]) li.setAttribute('data-problem', '1');
-    li.appendChild(el('span', 'lo-n', String(i + 1)));
-    if (editing) {
-      li.tabIndex = 0; li.draggable = true;
-      var pick = el('select', 'lo-pick lo-name'); pick.setAttribute('aria-label', 'Skill of slot ' + (i + 1));
-      var have = slottable().map(function (k) { return k.skill; });
-      if (have.indexOf(r.skill) < 0) have.unshift(r.skill);
-      have.forEach(function (k) { pick.appendChild(el('option', '', k)).value = k; });
-      pick.value = r.skill;
-      pick.addEventListener('change', function () { var nm = pick.value; edit(function () { draft[i] = rowFor(nm); }); });
-      li.appendChild(pick);
-      li.addEventListener('keydown', function (e) {
-        if (e.target !== li) return;
-        if ((e.altKey || e.ctrlKey) && (e.key === 'ArrowLeft' || e.key === 'ArrowUp')) { e.preventDefault(); move(i, -1); }
-        else if ((e.altKey || e.ctrlKey) && (e.key === 'ArrowRight' || e.key === 'ArrowDown')) { e.preventDefault(); move(i, 1); }
-        else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); edit(function () { draft.splice(i, 1); }); }
-      });
-      li.addEventListener('dragstart', function (e) { dragFrom = i; li.setAttribute('data-drag', '1'); if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(i)); } });
-      li.addEventListener('dragend', function () { dragFrom = -1; li.removeAttribute('data-drag'); });
-      li.addEventListener('dragover', function (e) { if (dragFrom >= 0) { e.preventDefault(); li.setAttribute('data-over', '1'); } });
-      li.addEventListener('dragleave', function () { li.removeAttribute('data-over'); });
-      li.addEventListener('drop', function (e) { e.preventDefault(); var from = dragFrom; dragFrom = -1; if (from >= 0 && from !== i) move(from, i - from); });
-    } else {
-      var name = el('span', 'lo-name lo-locked', r.skill);
-      tipped(name, view.editable ? T.lockedSkill : view.ceiling);
-      li.appendChild(name);
-    }
-    var lane = r.lane && r.lane !== 'cast' ? laneLabel(r.lane) : '';
-    li.appendChild(el('span', 'lo-use', (r.label || '') + (lane && lane !== r.label ? ' · ' + lane : '')));
-    var when = el('span', 'lo-when');
-    if (r.sealed && r.sealed.length) {
-      r.sealed.forEach(function (w) {
-        var m = (view.sealed && view.sealed[w]) ? view.sealed[w] + '. ' : '';
-        when.appendChild(tipped(el('span', 'lo-word', w), m + T.sealed));
-      });
-    } else if (r.when) {
-      when.appendChild(tipped(el('span', 'lo-locked', r.when), T.lockedWhen + r.when + '.'));
-    }
-    if (r.state !== 'unsupported') slotWords(when, r, i, editing);
-    li.appendChild(when);
-    if (r.state === 'not-learned') li.appendChild(el('span', 'lo-tag', 'not learned'));
-    if (r.state === 'unsupported') li.appendChild(el('span', 'lo-tag', 'not supported yet'));
-    if (problems[i]) li.appendChild(el('span', 'lo-tag', problems[i])).setAttribute('data-sev', 'bad');
-    if (editing) {
-      var ctl = el('span', 'lo-ctl');
-      var l = btn('◀', function () { move(i, -1); }, 'ghost'); l.setAttribute('aria-label', 'Move slot ' + (i + 1) + ' left'); l.disabled = i === 0;
-      var rr = btn('▶', function () { move(i, 1); }, 'ghost'); rr.setAttribute('aria-label', 'Move slot ' + (i + 1) + ' right'); rr.disabled = i === n - 1;
-      var x = btn('✕', function () { edit(function () { draft.splice(i, 1); }); }, 'ghost'); x.setAttribute('aria-label', 'Remove slot ' + (i + 1));
-      ctl.appendChild(l); ctl.appendChild(rr); ctl.appendChild(x); li.appendChild(ctl);
-    }
-    return li;
-  }
-
-  // the words of an own slot: chips (marked "not active yet" only for a word the hero's play does not read), and in a
-  // draft a picker with the hero's revealed words that fit the slot (owned: selectable; not bought: a locked entry with
-  // its price, bought in the Words card)
-  function slotWords(when, r, i, editing) {
-    (r.words || []).forEach(function (id, k) {
-      var w = wordOf(id), c = el('span', 'lo-myword'); c.setAttribute('data-word', id);
-      var on = !!(w && w.active);
-      c.appendChild(tipped(el('span', '', (w ? w.label : id) + (on ? '' : ' · ' + T.notActive)), (w ? w.meaning : '') + (on ? '' : ' ' + T.inactive)));
-      if (editing) { var x = btn('✕', function () { edit(function () { draft[i].words.splice(k, 1); }); }, 'ghost'); x.setAttribute('aria-label', 'Remove the word ' + id + ' from slot ' + (i + 1)); c.appendChild(x); }
-      when.appendChild(c);
-    });
-    var fit = ((words && words.words) || []).filter(function (w) { return (w.fits || []).indexOf(r.label) >= 0 && (r.words || []).indexOf(w.id) < 0; });
-    if (!editing || !fit.length) return;
-    var p = el('select', 'lo-pick lo-wordpick'); p.setAttribute('aria-label', 'Add a word to slot ' + (i + 1));
-    p.appendChild(el('option', '', '+ word')).value = '';
-    fit.forEach(function (w) {
-      var o = p.appendChild(el('option', '', w.state === 'owned' ? w.label + (w.active ? '' : ' (' + T.notActive + ')') : w.label + ': ' + w.meaning + ' ' + gold(w.price)));
-      o.value = w.id; o.disabled = w.state !== 'owned'; o.title = w.meaning;
-    });
-    p.addEventListener('change', function () { var id = p.value; if (id) edit(function () { draft[i].words.push(id); }); });
-    when.appendChild(p);
   }
 
   function wordsCard() {
     var list = (words && words.words) || [], u = $('lowords'); clear(u);
-    $('lowordsc').hidden = !list.length;
+    $('lowordsc').hidden = !list.some(function (w) { return w.state !== 'hidden'; });
     $('lowordsmeta').textContent = words && words.stash ? 'stash ' + gold(words.stash) : '';
     list.forEach(function (w) {
       var li = el('li', 'lo-wordrow'); li.setAttribute('data-word', w.id); li.setAttribute('data-state', w.state);
       li.appendChild(el('span', 'lo-word-name', w.label));
       li.appendChild(el('span', 'lo-word-mean', w.meaning));
-      var how = tipped(el('span', 'lo-how', '[?]'), w.how); how.setAttribute('role', 'button'); how.setAttribute('aria-label', 'Why ' + w.label + ' showed up'); li.appendChild(how);
+      if (w.state !== 'hidden') { var how = tipped(el('span', 'lo-how', '[?]'), w.how); how.setAttribute('role', 'button'); how.setAttribute('aria-label', 'Why ' + w.label + ' showed up'); li.appendChild(how); }
       if (w.state === 'owned') {
         li.appendChild(el('span', 'lo-tag', w.free ? T.free : T.yours));
         if (!w.active) li.appendChild(el('span', 'lo-tag', T.notActive)).setAttribute('data-sev', 'info');
+      } else if (w.state === 'hidden') {
+        li.appendChild(el('span', 'lo-tag', T.notEarned));
+        if (w.how) li.appendChild(el('span', 'lo-cap', w.how));
       } else {
         li.appendChild(el('span', 'lo-price', gold(w.price)));
-        var b = btn('Buy', function () { buy(w); }, 'primary'); b.setAttribute('aria-label', 'Buy ' + w.label + ' for ' + gold(w.price)); b.disabled = busy || !w.ok;
+        var b = btn('Learn', function () { buy(w); }, 'primary'); b.setAttribute('aria-label', 'Learn ' + w.label + ' for ' + gold(w.price)); b.disabled = busy || !w.ok;
         li.appendChild(b);
         if (!w.ok && w.why) li.appendChild(el('span', 'lo-tag', w.why)).setAttribute('data-sev', 'warn');
       }
@@ -278,7 +248,7 @@
     draft = (view.slots || []).filter(function (r) { return r.state !== 'unsupported'; }).map(function (r) { return rowFor(r.skill); });
     copied = (view.slots || []).some(function (r) { return r.sealed && r.sealed.length; });
     past = []; problems = {}; render();
-    var first = $('lobar').querySelector('[data-slot]'); if (first) first.focus();
+    var first = $('lobar').querySelector('.lo-grip'); if (first) first.focus();
   }
 
   function undo() {
@@ -287,10 +257,7 @@
   }
 
   function save() {
-    var f = { schema: 'didle.loadout/1', class: view.class, follow: '', slots: draft.map(function (r) {
-      var s = { skill: r.skill }; if (r.words && r.words.length) s.when = r.words.map(function (w) { return { word: w }; }); return s;
-    }) };
-    write('PUT', '/api/loadout', { rev: view.rev, loadout: f });
+    write('PUT', '/api/loadout', { rev: view.rev, loadout: fileOf(draft) });
   }
 
   function follow(to) {

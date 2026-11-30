@@ -308,6 +308,7 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		rig.Fun.Skills = l.skills
 		rig.Fun.Loadout = l.loadout
 		bindLoadoutWords(rig.Fun, stateDir, l.storeProfile(), heroName(status), slog.Default())
+		bindLoadoutPanels(rig.Fun, hub, stateDir, l.storeProfile(), heroName(status), heroClass(status), l.knobs, slog.Default())
 		rig.Fun.Art = artAPI(l.art)
 		rig.Fun.Readiness = l.readiness
 		rig.Fun.Danger = l.danger

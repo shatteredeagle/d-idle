@@ -54,4 +54,9 @@
   [data-panel="video"] .reveal-how { margin: 0 0 var(--d-sp-2); color: var(--d-text-2); font-size: var(--d-fs-0); }
   [data-panel="video"] .reveal-btns { flex: none; display: flex; flex-wrap: wrap; gap: var(--d-sp-1); justify-content: flex-end; padding-block-start: var(--d-sp-1); }
   [data-panel="video"] .reveal-btns > .d-btn { min-block-size: 44px; }
+  /* the reveal animation's dim and vignette over the picture (reveal-anim.js, card revealanim); the layer that flies the item
+     above the toolbar is the page's own stylesheet, /watch/reveal-fx.css (an overlay is not a panel's business) */
+  [data-panel="video"] .reveal-fx-scrim, [data-panel="video"] .reveal-fx-vig { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+  [data-panel="video"] .reveal-fx-scrim { background: var(--d-video-bg); }
+  [data-panel="video"] .reveal-fx-vig { box-shadow: inset 0 0 8rem 2rem var(--d-video-bg); }
 }

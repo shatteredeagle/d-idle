@@ -32,6 +32,7 @@ func TestVaultRevealRoutes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	lad.Regroup(true) // the grouped mode: one card "vault"; the default mode is TestVaultRevealSeparateAndMissRoute
 	for _, trig := range []unlock.Event{{Type: unlock.EvSeen, Name: "vault_nowhere"}, {Type: unlock.EvBossKill, Name: "Andariel", Sub: "normal"}} {
 		dir := t.TempDir()
 		s, err := NewSim("paladin", 1)
@@ -120,6 +121,52 @@ func TestVaultRevealRoutes(t *testing.T) {
 	}
 }
 
+// The default mode: three cards, one per ladder row, each acknowledged on its own; the miss payload of the opening
+// event rides on every pending card (card revealanim), and an event without one sends no `miss` key.
+func TestVaultRevealSeparateAndMissRoute(t *testing.T) {
+	for _, withMiss := range []bool{true, false} {
+		lad, err := unlock.Shipped()
+		if err != nil {
+			t.Fatal(err)
+		}
+		s, err := NewSim("paladin", 1)
+		if err != nil {
+			t.Fatal(err)
+		}
+		eng, err := unlock.Open(t.TempDir(), "hero", lad, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		f, err := NewFun(FunConfig{Hub: s.Hub, Unlock: eng})
+		if err != nil {
+			t.Fatal(err)
+		}
+		view := http.NewServeMux()
+		f.mountView(view, s.Hub.ViewHandler())
+		ans := f.wrapAnswer(http.NotFoundHandler(), AnswerOptions{Token: "tok", Origins: []string{"http://ok.test"}})
+		auth := map[string]string{"Authorization": "Bearer tok"}
+		if withMiss {
+			f.Unlocks.SeenMiss("vault_nowhere", unlock.Miss{Name: "Plate Mail", Quality: "rare", W: 2, H: 3, HasPos: true, X: 5, Y: 6})
+		} else {
+			f.Unlocks.Seen("vault_nowhere")
+		}
+		b := artGet(view, "GET", RevealsRoute, nil).Body.String()
+		if strings.Count(b, `"anim":true`) != 3 || strings.Contains(b, `"id":"vault"`) {
+			t.Fatalf("pending cards: %s", b)
+		}
+		if got := strings.Count(b, `"miss":{"v":1,"name":"Plate Mail","quality":"rare","w":2,"h":3,"hasPos":true`); (got == 3) != withMiss || (!withMiss && strings.Contains(b, `"miss"`)) {
+			t.Fatalf("withMiss=%v: %s", withMiss, b)
+		}
+		if w := revealReq(ans, "POST", RevealsAckRoute, `{"id":"vaultshop"}`, auth); w.Code != 200 || !strings.Contains(w.Body.String(), `"marked":1`) {
+			t.Fatalf("ack one card: %d %s", w.Code, w.Body)
+		}
+		b = artGet(view, "GET", RevealsRoute, nil).Body.String()
+		if !strings.Contains(b, `"seen":[{"id":"vaultshop"`) || strings.Count(b, `"acked":false`) != 2 {
+			t.Fatalf("after one ack: %s", b)
+		}
+	}
+}
+
 // The overlay script on a stub DOM (node): it draws the pending card with the stub text and the word-of-mouth sentence,
 // posts only /api/reveals/ack (never a pause or any other route), never calls focus(), and the [?] control shows the
 // acknowledged card again.
@@ -132,13 +179,14 @@ func TestRevealOverlayJS(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	an, _ := webFS.ReadFile("web/panels/video/reveal-anim.js")
+	if strings.Contains(string(an), "/api/") || strings.Contains(string(an), ".focus(") {
+		t.Fatal("reveal-anim.js must not call the bot or take focus")
+	}
 	if strings.Contains(string(js), "/api/pause") || strings.Contains(string(js), ".focus(") {
 		t.Fatal("reveal.js must not pause the bot or take focus")
 	}
-	dir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(dir, "reveal.mjs"), js, 0o600); err != nil {
-		t.Fatal(err)
-	}
+	dir := revealJSDir(t)
 	if err := os.WriteFile(filepath.Join(dir, "run.mjs"), []byte(revealNodeTest), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -202,3 +250,56 @@ if (went[0] !== '/watch/vault?shop=1' || posts.length !== 2) fail('Show me: ' + 
 for (const [p] of posts) if (p !== '/api/reveals/ack') fail('posted ' + p);
 if (splitReveals(null).pending.length || splitReveals({ schema: 'x', pending: [ov] }).pending.length) fail('split accepts junk');
 `
+
+// revealJSDir writes the overlay module and its animation module as node modules into a temp dir (the page imports them
+// as ./reveal-anim.js) and returns it.
+func revealJSDir(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	for src, dst := range map[string]string{"reveal.js": "reveal.mjs", "reveal-anim.js": "reveal-anim.mjs"} {
+		b, err := webFS.ReadFile("web/panels/video/" + src)
+		if err != nil {
+			t.Fatal(err)
+		}
+		b = []byte(strings.Replace(string(b), "'./reveal-anim.js'", "'./reveal-anim.mjs'", 1))
+		if err := os.WriteFile(filepath.Join(dir, dst), b, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir
+}
+
+// The animation under node with a fake clock (card revealanim): each stage, reduced motion, skip with Esc, Later, Show me,
+// the hidden tab, several pending cards in turn, ack once, replay saving nothing, the grouped card and the older payload.
+func TestRevealAnimationJS(t *testing.T) {
+	node, err := exec.LookPath("node")
+	if err != nil {
+		t.Skip("no node")
+	}
+	dir := revealJSDir(t)
+	b, err := os.ReadFile("testdata/reveal_anim.mjs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "run.mjs"), b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	out, err := exec.Command(node, filepath.Join(dir, "run.mjs")).CombinedOutput()
+	if err != nil {
+		t.Fatalf("node: %v\n%s", err, out)
+	}
+}
+
+// The animation layer's stylesheet is served next to the other page stylesheets and the module asks for it by that path.
+func TestRevealFxStylesheetServed(t *testing.T) {
+	r := newRig(t, "sorceress")
+	w := httptest.NewRecorder()
+	r.sim.Hub.ViewHandler().ServeHTTP(w, httptest.NewRequest("GET", "/watch/reveal-fx.css", nil))
+	if w.Code != 200 || !strings.HasPrefix(w.Header().Get("Content-Type"), "text/css") || !strings.Contains(w.Body.String(), ".reveal-fx") {
+		t.Fatalf("GET /watch/reveal-fx.css: %d %q", w.Code, w.Header().Get("Content-Type"))
+	}
+	an, _ := webFS.ReadFile("web/panels/video/reveal-anim.js")
+	if !strings.Contains(string(an), "'/watch/reveal-fx.css'") {
+		t.Fatal("reveal-anim.js does not load its stylesheet")
+	}
+}

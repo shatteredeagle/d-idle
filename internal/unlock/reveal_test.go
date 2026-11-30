@@ -17,6 +17,7 @@ func shipped(t *testing.T) *Ladder {
 	if err != nil {
 		t.Fatal(err)
 	}
+	l.Regroup(true) // the grouped mode: one card "vault" for the three rows (the default mode is in reveal_anim_test.go)
 	return l
 }
 

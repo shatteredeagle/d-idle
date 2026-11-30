@@ -27,11 +27,12 @@ const WordRevealPrefix = "word."
 
 // Word validation codes (design 3.2) beside the file codes of loadout.go.
 const (
-	CodeWordLocked    = "word_locked"      // the hero may not author with this word yet (not revealed, or not bought)
-	CodeWordNotForUse = "word_not_for_use" // the word cannot narrow a slot of this purpose
-	CodeWordNumber    = "word_number"      // a number the word does not offer
-	NoteWordInactive  = "word_inactive"    // compile note: a known word the executor does not read yet
-	CodeNoFallback    = "no_fallback"      // every attack slot of an own list has a word: nothing is left to attack with
+	CodeAmountLocked  = "word_amount_locked" // a word's amount other than its default, before the amounts unlock is earned
+	CodeWordLocked    = "word_locked"        // the hero may not author with this word yet (not revealed, or not bought)
+	CodeWordNotForUse = "word_not_for_use"   // the word cannot narrow a slot of this purpose
+	CodeWordNumber    = "word_number"        // a number the word does not offer
+	NoteWordInactive  = "word_inactive"      // compile note: a known word the executor does not read yet
+	CodeNoFallback    = "no_fallback"        // every attack slot of an own list has a word: nothing is left to attack with
 )
 
 // predicates is the closed set of engine predicates a word may name (design 6.1, appendix B section 4).
@@ -72,6 +73,8 @@ type WordDef struct {
 type WordRange struct {
 	Default int   `json:"default"`
 	Choices []int `json:"choices"`
+	// Words say each choice in words, same order as Choices ("a quarter", "half"): the page never shows the number.
+	Words []string `json:"words,omitempty"`
 }
 
 // Active reports whether the executor reads this word.
@@ -156,6 +159,9 @@ func (d WordDef) validate() error {
 	}
 	if d.N != nil && (len(d.N.Choices) == 0 || !slices.Contains(d.N.Choices, d.N.Default)) {
 		return fmt.Errorf("n: the default %d is not one of the choices %v", d.N.Default, d.N.Choices)
+	}
+	if d.N != nil && len(d.N.Words) != len(d.N.Choices) {
+		return fmt.Errorf("n: %d amount words for %d choices", len(d.N.Words), len(d.N.Choices))
 	}
 	return nil
 }
@@ -283,4 +289,24 @@ func (d WordDef) Labels() []string {
 		}
 	}
 	return out
+}
+
+// CheckAmounts reports word_amount_locked for every word of a non-sealed slot that carries an amount other than the
+// word's default: choosing amounts is its own earned unlock (data/unlocks/ladder.json, loadout_amounts).
+func CheckAmounts(words *Words, f *File) error {
+	var ps []Problem
+	for i, s := range f.Slots {
+		if s.Sealed {
+			continue
+		}
+		for _, w := range s.When {
+			if d, ok := words.Word(w.Word); ok && w.N != 0 && (d.N == nil || w.N != d.N.Default) {
+				ps = append(ps, Problem{CodeAmountLocked, i, fmt.Sprintf("choosing the amount of %q is not yours yet", w.Word)})
+			}
+		}
+	}
+	if len(ps) > 0 {
+		return &Error{Problems: ps}
+	}
+	return nil
 }

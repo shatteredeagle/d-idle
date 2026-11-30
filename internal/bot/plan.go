@@ -612,7 +612,9 @@ func (p *Plan) pickByXP(diff string, level int, o PickOptions) (Step, bool) {
 // earlyGap is how many levels below its entry level a step is refused when a cleared step still covers the character.
 const earlyGap = 2
 
-// windowExcluded reports whether an excluded, reachable-act step still has the level inside its window.
+// windowExcluded reports whether an excluded, reachable-act step still has the level inside its window, or at most
+// Floor levels past it: a cleared field that is itself still worth farming (the Sorceress Catacombs 4 row ends at 18, a clvl
+// 20 to 22 hero still earns there) beats a field below the floor, so the caller starts a fresh game instead (plateau2).
 func (p *Plan) windowExcluded(diff string, level int, o PickOptions) bool {
 	excl := o.Exclude
 	if o.Cleared != nil {
@@ -622,7 +624,7 @@ func (p *Plan) windowExcluded(diff string, level int, o PickOptions) bool {
 		if !excl[s.Area] || p.IsTown(s.Area) || o.Acts != nil && !o.Acts[p.Act(s.Area)] {
 			continue
 		}
-		if s.entry(o)+o.Margin <= level && level <= s.LeaveLvl+o.Slack {
+		if s.entry(o)+o.Margin <= level && level <= s.LeaveLvl+max(o.Slack, o.Floor) {
 			return true
 		}
 	}

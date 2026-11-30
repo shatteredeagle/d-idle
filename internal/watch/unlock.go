@@ -145,6 +145,12 @@ func (u *Unlocks) countKill(ev goals.Event) int {
 // Seen reports a viewer-side moment (trigger kind seen), for example "expedition_card".
 func (u *Unlocks) Seen(what string) { u.Observe(unlock.Event{Type: unlock.EvSeen, Name: what}) }
 
+// SeenMiss is Seen with the drop behind it for the reveal animation (the first miss with nowhere to go).
+func (u *Unlocks) SeenMiss(what string, m unlock.Miss) {
+	m.V = unlock.MissVersion
+	u.Observe(unlock.Event{Type: unlock.EvSeen, Name: what, Miss: &m})
+}
+
 // OnFired maps new Codex entries (decide.Tracker.Observe) to codex_first events.
 func (u *Unlocks) OnFired(fired []decide.Fired) {
 	for _, f := range fired {

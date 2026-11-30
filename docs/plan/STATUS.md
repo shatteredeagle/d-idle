@@ -220,17 +220,17 @@
 - contract [soak-gates](../contracts/soak-gates.md): 25 requirements
 - contract [town-basics](../contracts/town-basics.md): 23 requirements
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
-- contract [vault-tabs](../contracts/vault-tabs.md): 12 requirements
+- contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 271a8e2c8 11-29 22:08 `Merge agent/vaultflip3: vaultflip: Questy window closed clean` (vaultflip3)
-- ddc189121 11-29 21:57 `Merge agent/prfinal: prfinal: PR texts match the final tips, WARN answers, presubmit method` (prfinal)
-- 15ed8aa73 11-29 20:13 `Merge agent/flipprobe: flip: _x error keeps stderr tail plus stdout (the refusal text is on stdout)` (flipprobe)
-- 7de92b8b0 11-29 19:41 `Merge agent/backlogutil: backlogutil: prio_sync after rebase` (backlogutil)
-- a724c3bea 11-29 19:18 `Merge agent/ladderdraft: Merge branch 'main' into ladderdraft` (ladderdraft)
-- a4338f1e5 11-29 19:16 `Merge branch 'main' into ladderdraft` (-)
-- c036fd40d 11-29 19:10 `Merge agent/imgroll4d: Merge branch 'main' into imgroll4d` (imgroll4d)
-- 8091adb3d 11-29 19:10 `Merge agent/modapiissue: Merge branch 'main' into modapiissue` (modapiissue)
-- 095b3716e 11-29 19:08 `Merge branch 'main' into imgroll4d` (-)
-- 32b238ad2 11-29 19:08 `Merge branch 'main' into modapiissue` (-)
+- 38f1d831d 11-30 00:13 `Merge agent/vaultflip4: vaultflip4: canary window clean` (vaultflip4)
+- 299523283 11-29 23:34 `Merge agent/loadoutlanes: loadoutlanes: fixtures and click flows (lanes, lanesopen, lanessorc), stub-DOM test, docs, cards, pictures` (loadoutlanes)
+- d7019f4d5 11-29 23:12 `Merge agent/plateau2: Merge branch 'main' into plateau2` (plateau2)
+- c89032bc6 11-29 23:11 `Merge agent/ladderlive: Merge branch 'main' into ladderlive` (ladderlive)
+- 48a25cdf1 11-29 23:09 `Merge branch 'main' into plateau2` (-)
+- efd0aad59 11-29 23:09 `Merge branch 'main' into ladderlive` (-)
+- 893d92d2b 11-29 23:09 `Merge agent/prfinal2: Merge branch 'main' into prfinal2` (prfinal2)
+- dec8a37fd 11-29 23:07 `Merge branch 'main' into prfinal2` (-)
+- ce00138e6 11-29 23:01 `Merge agent/loadoutui: Merge branch 'main' into loadoutui` (loadoutui)
+- eb24fb187 11-29 23:00 `Merge branch 'main' into loadoutui` (-)
 <!-- statusgen:end -->

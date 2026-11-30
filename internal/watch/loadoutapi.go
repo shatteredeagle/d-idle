@@ -20,8 +20,9 @@ import (
 const LoadoutSchema = "watch.loadout/1"
 
 var (
-	LoadoutRoutes     = []string{"/api/loadout", "/watch/loadout", "/watch/loadout.js", "/watch/loadout.css", LoadoutWordsRoute}
-	LoadoutPutRoutes  = []string{"/api/loadout"}
+	LoadoutRoutes = []string{"/api/loadout", "/watch/loadout", "/watch/loadout.js", "/watch/loadoutlanes.js", "/watch/loadout.css", "/watch/loadoutpanels.js",
+		LoadoutWordsRoute, LoadoutPreviewRoute, LoadoutAdvisorRoute, LoadoutSurvivalRoute}
+	LoadoutPutRoutes  = []string{"/api/loadout", LoadoutAdvisorRoute, LoadoutSurvivalRoute}
 	LoadoutPostRoutes = []string{"/api/loadout/undo", LoadoutWordsRoute}
 	loadoutMaxBody    = int64(16 << 10)
 )
@@ -60,6 +61,8 @@ type LoadoutRow struct {
 	When   string   `json:"when"`
 	Sealed []string `json:"sealed,omitempty"`
 	Words  []string `json:"words,omitempty"` // an own slot's words (card wordsreveal; not active yet)
+	// Amounts are the chosen amounts of those words, by word id (card loadoutamounts); a word not here has its default.
+	Amounts map[string]int `json:"amounts,omitempty"`
 }
 
 // LoadoutSkill is one skill of the hero in the tray: usable (can be slotted), unsupported or passive.
@@ -110,11 +113,17 @@ type LoadoutAPI struct {
 	mu sync.Mutex
 	d  LoadoutDesk
 	w  LoadoutWordsDesk // the account's words (loadoutwordsapi.go); nil answers 503 "off"
+	// the panels (loadoutpanels.go); nil answers 503 "off"
+	adv  LoadoutAdvisorDesk
+	surv LoadoutSurvivalDesk
 }
 
 func NewLoadoutAPI() *LoadoutAPI { return &LoadoutAPI{} }
 
 func (a *LoadoutAPI) Bind(d LoadoutDesk) { a.mu.Lock(); a.d = d; a.mu.Unlock() }
+
+// Desk is the bound desk (nil none), for a wrapper that adds to it.
+func (a *LoadoutAPI) Desk() LoadoutDesk { return a.desk() }
 
 func (a *LoadoutAPI) desk() LoadoutDesk {
 	if a == nil {
@@ -151,8 +160,18 @@ func (a *LoadoutAPI) Handler() http.Handler {
 		writeJSON(w, 200, v)
 	})
 	m.HandleFunc(LoadoutWordsRoute, a.wordsGet)
+	m.HandleFunc(LoadoutPreviewRoute, a.previewGet)
+	m.HandleFunc(LoadoutAdvisorRoute, a.advisorGet)
+	m.HandleFunc(LoadoutSurvivalRoute, a.survivalGet)
 	mountLoadoutPage(m)
-	return readOnly(m)
+	ro := readOnly(m)
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == LoadoutPreviewRoute && r.Method == http.MethodPost { // reads the edited list, changes nothing
+			a.previewPost(w, r)
+			return
+		}
+		ro.ServeHTTP(w, r)
+	})
 }
 
 // PutHandler serves PUT /api/loadout (body {"rev": "...", "loadout": {didle.loadout/1}}).
@@ -160,6 +179,10 @@ func (a *LoadoutAPI) PutHandler(o AnswerOptions) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		b, ok := loadoutGate(o, http.MethodPut, w, r)
 		if !ok {
+			return
+		}
+		if r.URL.Path != "/api/loadout" {
+			a.panelPut(w, r, b)
 			return
 		}
 		var in struct {
@@ -274,14 +297,28 @@ func loadoutGate(o AnswerOptions, method string, w http.ResponseWriter, r *http.
 		fail(http.StatusUnauthorized, "token", "unauthorized")
 		return nil, false
 	}
-	if mt, _, err := mime.ParseMediaType(r.Header.Get("Content-Type")); err != nil || mt != "application/json" {
+	if !jsonContent(r.Header.Get("Content-Type")) {
 		fail(http.StatusUnsupportedMediaType, "content-type", "send application/json")
 		return nil, false
 	}
-	b, err := io.ReadAll(io.LimitReader(r.Body, loadoutMaxBody+1))
-	if err != nil || int64(len(b)) > loadoutMaxBody {
+	b, err := readCapped(r, loadoutMaxBody)
+	if err != nil {
 		fail(http.StatusRequestEntityTooLarge, "body", "the loadout is too large")
 		return nil, false
 	}
 	return b, true
+}
+
+func jsonContent(ct string) bool {
+	mt, _, err := mime.ParseMediaType(ct)
+	return err == nil && mt == "application/json"
+}
+
+// readCapped reads the body; one byte over max is an error.
+func readCapped(r *http.Request, max int64) ([]byte, error) {
+	b, err := io.ReadAll(io.LimitReader(r.Body, max+1))
+	if err == nil && int64(len(b)) > max {
+		err = errors.New("body too large")
+	}
+	return b, err
 }

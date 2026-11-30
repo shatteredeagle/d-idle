@@ -5,7 +5,7 @@ import (
 	"net/http"
 )
 
-// The Loadout tab of the Skills area (card loadouteditor, design section 5): a skill-bar row of slots the player
+// The Loadout tab of the Skills area (card loadouteditor, design section 5): the lanes (Casts, Aura, Move) of rows the player
 // orders, drawn by web/loadout.js from GET /api/loadout. Every text goes through textContent and nothing is inline
 // (CSP style-src 'self'). The page is served even when the loadout is off; the script then says so.
 
@@ -31,8 +31,9 @@ const loadoutPage = `<!DOCTYPE html>
   <p class="d-note" data-sev="info" id="loceiling" hidden></p>
   <p class="d-note" data-sev="warn" id="loproblem" hidden></p>
   <div class="lo-tools" id="lotools" role="group" aria-label="Loadout choices"></div>
-  <p class="d-hint" id="lorule">Your hero reads the bar from left to right and uses the first slot that has something to do.</p>
-  <ol class="lo-bar" id="lobar" aria-label="Skill bar"></ol>
+  <p class="d-hint" id="lorule">Each lane picks the first row that has something to do, top to bottom. Drag the grip, press Alt with the arrow keys, or use the arrow buttons. The order across lanes means nothing.</p>
+  <div class="lo-lanes" id="lobar" role="group" aria-label="Skill lanes"></div>
+  <div class="lo-addbar" id="loaddbar"></div>
   <ul class="lo-notes" id="lonotes" aria-live="polite"></ul>
   <div class="lo-save" id="losave"></div>
  </section>
@@ -45,9 +46,29 @@ const loadoutPage = `<!DOCTYPE html>
   <p class="d-hint">Words are conditions you can put on a slot of your own list. Your hero finds them by playing; your stash gold teaches them once for every hero.</p>
   <ul class="lo-words" id="lowords"></ul>
  </section>
+ <section class="d-card" id="lopreviewc" aria-labelledby="t-pv" hidden>
+  <div class="d-card-head"><h2 id="t-pv">Preview</h2></div>
+  <p class="d-hint" id="lopvintro"></p>
+  <div class="lo-tools" id="lopvpresets" role="group" aria-label="Sample situations"></div>
+  <div class="lo-tweaks" id="lopvtweaks"></div>
+  <div class="lo-pv" id="lopvout" aria-live="polite"></div>
+ </section>
+ <section class="d-card" id="loadvc" aria-labelledby="t-adv" hidden>
+  <div class="d-card-head"><h2 id="t-adv">Advisor notes</h2><span class="lo-tag" id="loadvapply"></span></div>
+  <label class="lo-switch"><input type="checkbox" id="loadvon"> Show advisor notes <span class="d-hint">(account setting, off by default)</span></label>
+  <ul class="lo-advnotes" id="loadvnotes" aria-live="polite"></ul>
+ </section>
  <section class="d-card" aria-labelledby="t-surv">
-  <div class="d-card-head"><h2 id="t-surv">Survival</h2><span class="meta">not part of the loadout yet</span></div>
+  <div class="d-card-head"><h2 id="t-surv">Survival</h2></div>
   <p class="d-hint" id="losurv"></p>
+  <div id="losurvp" hidden>
+   <p class="d-hint" id="losvintro"></p>
+   <div class="lo-tools lo-dial" id="lodial" role="group" aria-label="How boldly the hero looks after itself"></div>
+   <div class="lo-sliders" id="losliders"></div>
+   <div class="lo-compare" id="locompare" aria-live="polite"></div>
+   <p class="d-hint" id="losvalways"></p>
+   <div class="lo-save"><button class="d-btn" data-size="sm" data-variant="primary" id="losvsave" type="button" disabled>Save</button><button class="d-btn" data-size="sm" data-variant="ghost" id="losvrevert" type="button" disabled>Revert</button></div>
+  </div>
  </section>
 </main>
 </div>
@@ -55,7 +76,9 @@ const loadoutPage = `<!DOCTYPE html>
 <div id="toasts" class="d-toasts" role="status" aria-live="polite"></div>
 <script src="/watch/nav.js"></script>
 <script type="module" src="/watch/shell.js"></script>
-<script src="/watch/loadout.js"></script></body></html>`
+<script src="/watch/loadoutlanes.js"></script>
+<script src="/watch/loadout.js"></script>
+<script src="/watch/loadoutpanels.js"></script></body></html>`
 
 // mountLoadoutPage serves the page and its two assets on m.
 func mountLoadoutPage(m *http.ServeMux) {
@@ -64,7 +87,7 @@ func mountLoadoutPage(m *http.ServeMux) {
 		w.Header().Set("Content-Security-Policy", pageCSP)
 		io.WriteString(w, loadoutPage)
 	})
-	for _, f := range []struct{ name, ct string }{{"loadout.js", "text/javascript; charset=utf-8"}, {"loadout.css", "text/css; charset=utf-8"}} {
+	for _, f := range []struct{ name, ct string }{{"loadoutlanes.js", "text/javascript; charset=utf-8"}, {"loadout.js", "text/javascript; charset=utf-8"}, {"loadoutpanels.js", "text/javascript; charset=utf-8"}, {"loadout.css", "text/css; charset=utf-8"}} {
 		m.HandleFunc("/watch/"+f.name, func(w http.ResponseWriter, r *http.Request) {
 			b, _ := webFS.ReadFile("web/" + f.name)
 			w.Header().Set("Content-Type", f.ct)

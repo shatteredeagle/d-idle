@@ -44,12 +44,21 @@ type fxLoadout struct {
 	prev    *loadout.File
 	saves   int
 	usable  func(word string) bool // the words mode's lock check; nil: every word is locked
+	amounts bool                   // choosing a word's amount is earned (card loadoutamounts)
 }
 
 // fxWordsMode is a Paladin with an own list and the real word account over a fake stash (3,000 gold, no reserve): the
 // first champion revealed tough (free: the account's first word), level 12 revealed mana (2,500, affordable), close and
 // far (4,000 each, short). Nothing is written to disk.
 func fxWordsMode() *watch.LoadoutAPI {
+	d := &fxLoadout{class: "paladin", level: 14,
+		cur:  &loadout.File{Schema: loadout.Schema, Class: "paladin", Slots: []loadout.Slot{{Skill: "Zeal"}, {Skill: "Might"}, {Skill: "Holy Fire"}, {Skill: "Attack"}}},
+		tray: map[string]int{"Attack": 1, "Zeal": 6, "Might": 3, "Holy Fire": 4, "Prayer": 1}}
+	return fxWordsAPI(d, []unlock.Event{{Type: unlock.EvCodexFirst, Sub: "champion", Name: "Bishibosh"}, {Type: unlock.EvLevel, N: 12}})
+}
+
+// fxWordsAPI binds the desk d to the real word account over a fake stash of 3,000 gold, after the given reveals.
+func fxWordsAPI(d *fxLoadout, events []unlock.Event) *watch.LoadoutAPI {
 	acct, err := loadoutwords.New(nil, nil)
 	if err != nil {
 		panic(err)
@@ -59,14 +68,12 @@ func fxWordsMode() *watch.LoadoutAPI {
 	acct.Now = func() time.Time { clock = clock.Add(time.Second); return clock }
 	acct.Payer = &fxStash{gold: 3000}
 	acct.Upkeep = func(context.Context) (appetite.Costs, int, error) { return appetite.Costs{}, 0, nil }
-	for _, ev := range []unlock.Event{{Type: unlock.EvCodexFirst, Sub: "champion", Name: "Bishibosh"}, {Type: unlock.EvLevel, N: 12}} {
+	for _, ev := range events {
 		if err := acct.Observe(ev); err != nil {
 			panic(err)
 		}
 	}
-	d := &fxLoadout{class: "paladin", level: 14, usable: acct.Usable,
-		cur:  &loadout.File{Schema: loadout.Schema, Class: "paladin", Slots: []loadout.Slot{{Skill: "Zeal"}, {Skill: "Might"}, {Skill: "Holy Fire"}, {Skill: "Attack"}}},
-		tray: map[string]int{"Attack": 1, "Zeal": 6, "Might": 3, "Holy Fire": 4, "Prayer": 1}}
+	d.usable = acct.Usable
 	a := watch.NewLoadoutAPI()
 	a.Bind(d)
 	a.BindWords(acct)
@@ -131,6 +138,11 @@ func fxLoadouts(reset ...bool) map[string]*watch.LoadoutAPI {
 			"off": watch.NewLoadoutAPI(),
 		}
 		fxLoadoutModes["words"] = fxWordsMode()
+		for _, k := range []string{"paladin", "sorceress", "words"} {
+			bindFxPanels(fxLoadoutModes[k], false, false, false, "balanced")
+		}
+		fxLanesModes(fxLoadoutModes)
+		fxPanelsModes(fxLoadoutModes)
 	}
 	return fxLoadoutModes
 }
@@ -176,7 +188,8 @@ func (d *fxLoadout) view() watch.LoadoutView {
 		Hero: "Fixture", Class: d.class, Level: d.level, Follow: f.Follow, Origin: "example", Editable: !d.ceiling,
 		Survival: "Your hero drinks, steps back, leaves the game and escapes on its own rules, whatever the loadout says.",
 		Sealed:   map[string]string{"groups": "only against a group", "resting": "only while the hero rests and its life is low", "hurt": "in a fight, when life is low and the belt runs short"},
-		Lanes:    []watch.LoadoutLaneLabel{{ID: "cast", Label: "Casts"}, {ID: "aura", Label: "Aura"}, {ID: "move", Label: "Move"}}}
+		Lanes: []watch.LoadoutLaneLabel{{ID: "cast", Label: "Casts", Hint: "the first that has something to do is cast"},
+			{ID: "aura", Label: "Aura", Hint: "the first that applies is on"}, {ID: "move", Label: "Move", Hint: "closes gaps on its own rules"}}}
 	if d.ceiling {
 		v.Ceiling = "Your hero follows its example for now."
 	}
@@ -196,6 +209,12 @@ func (d *fxLoadout) view() watch.LoadoutView {
 			r := d.row(s.Skill, nil, "")
 			for _, w := range s.When {
 				r.Words = append(r.Words, w.Word)
+				if w.N != 0 {
+					if r.Amounts == nil {
+						r.Amounts = map[string]int{}
+					}
+					r.Amounts[w.Word] = w.N
+				}
 			}
 			v.Slots = append(v.Slots, r)
 		}
@@ -214,6 +233,9 @@ func (d *fxLoadout) view() watch.LoadoutView {
 			s.State = "passive"
 		case !ok || (why != "" && u.Lane != loadout.LaneMove):
 			s.State = "unsupported"
+			if ok {
+				s.Lane = u.Lane // the lane page lists a blocked skill under its own lane
+			}
 		default:
 			s.Lane, s.Label, s.When = u.Lane, u.Label, u.Tactic
 		}
@@ -245,6 +267,13 @@ func (d *fxLoadout) Put(rev string, b []byte) (watch.LoadoutView, error) {
 	}
 	if err := loadout.CheckLocked(f, d.usable); err != nil {
 		return watch.LoadoutView{}, err
+	}
+	if !d.amounts {
+		if w, err := loadout.ShippedWords(); err == nil {
+			if err := loadout.CheckAmounts(w, f); err != nil {
+				return watch.LoadoutView{}, err
+			}
+		}
 	}
 	d.prev, d.cur = d.file(), f
 	d.saves++
@@ -287,7 +316,7 @@ func mountLoadout(m *http.ServeMux) {
 		route := p
 		m.HandleFunc(route, func(w http.ResponseWriter, r *http.Request) {
 			api := fxLoadouts()[loadoutModeOf(r)]
-			if route == "/api/loadout" && r.Method != http.MethodGet && r.Method != http.MethodHead {
+			if slices.Contains(watch.LoadoutPutRoutes, route) && r.Method == http.MethodPut || route == "/api/loadout" && r.Method != http.MethodGet && r.Method != http.MethodHead {
 				api.PutHandler(o(r)).ServeHTTP(w, r)
 				return
 			}
@@ -339,6 +368,60 @@ func mountLoadout(m *http.ServeMux) {
 	})
 }
 
+// panelsFlowJS is the panels' part of the click flow (modes panels and panelsapply): preview, reorder, advisor, survival.
+const panelsFlowJS = `
+  const panelsFlow = (earned) => [
+    ['the preview: intro, six situations, the first one picked', async () => {
+      ok(await until(() => !$('#lopreviewc').hidden && /It would use/.test($('#lopvout').textContent)), 'preview drawn');
+      ok($('#lopvintro').textContent === 'This shows which skill your loadout would pick. It does not predict how the fight goes.', 'intro line');
+      ok($$('#lopvpresets [data-preset]').length === 6 && $$('#lopvtweaks select').length === 6, 'six situations and six tweaks');
+      ok(/It would use Zeal/.test($('#lopvhead').textContent) && /Same choice/.test($('#lopvdiff').textContent), 'boss: ' + $('#lopvhead').textContent);
+    }],
+    ['low mana and a caster at range', async () => {
+      $('#lopvpresets [data-preset=lowmana]').click();
+      ok(await until(() => /plain attack/.test($('#lopvhead').textContent)), 'low mana: ' + $('#lopvhead').textContent);
+      $('#lopvpresets [data-preset=caster]').click();
+      ok(await until(() => /after walking up/.test($('#lopvhead').textContent)), 'caster: ' + $('#lopvhead').textContent);
+      change($('#lopv-distance'), 'close');
+      ok(await until(() => !!$('#lopvcustom')), 'a tweak makes it Custom');
+    }],
+    ['a reorder updates the preview and the saved-versus-edited line', async () => {
+      const g0 = laneRows('cast')[0].querySelector('[data-grip]'); g0.focus();
+      key(g0, 'ArrowDown', true);
+      ok(await until(() => /Holy Bolt/.test($('#lopvhead').textContent) && /saved list would use Zeal/.test($('#lopvdiff').textContent)), 'edited: ' + $('#lopvhead').textContent + ' / ' + $('#lopvdiff').textContent);
+      $('#loundo').click();
+      ok(await until(() => /Same choice/.test($('#lopvdiff').textContent)), 'undo: same again');
+    }],
+    ['advisor notes: shown, Apply ' + (earned ? 'earned' : 'not yet earned'), async () => {
+      ok(await until(() => $$('#loadvnotes [data-note]').length >= 2), 'notes: ' + $$('#loadvnotes [data-note]').map((n) => n.dataset.note).join());
+      const a = $('#loadvnotes [data-apply^="melee_first"]');
+      ok(!!a && a.disabled === !earned, 'Apply ' + (earned ? 'enabled' : 'greyed'));
+      ok(earned ? !$('#loadvnotes [data-lockcap]') : /Not yet earned/.test($('#loadvnotes [data-lockcap]').textContent), 'caption');
+      ok(!/[0-9]/.test($('#loadvnotes').textContent.replace(/Show [0-9]+ dismissed/, '')), 'no number in a note');
+      if (earned) {
+        a.click(); await wait(100);
+        ok(names()[0] === 'Holy Bolt' && /Not saved/.test($('#losave').textContent), 'Apply edited the draft: ' + names().join());
+        $('#loundo').click(); await wait(100);
+      }
+      $('#loadvnotes [data-dismiss=all_mana]').click();
+      ok(await until(() => !$('#loadvnotes [data-note=all_mana]') && !!$('#loadvrestore')), 'dismissed, restore offered');
+    }],
+    ['survival: dial words, a slider makes it Custom, the comparison in words', async () => {
+      ok($$('#lodial [data-dial]').map((b) => b.textContent).join() === 'Cautious,Balanced,Aggressive', 'dial words');
+      ok($('#lodial [data-dial=aggressive]').getAttribute('aria-pressed') === 'true', 'Aggressive is on');
+      const s = $('#losl-drink'); s.value = '0'; s.dispatchEvent(new Event('input', { bubbles: true })); await wait(50);
+      ok(!$('#lodialcustom').hidden && /Reads as/.test($('#losvread').textContent), 'custom: ' + $('#losvread').textContent);
+      ok(!/[0-9]/.test($('#losurvp').textContent), 'no number on the survival panel');
+      $('#losvsave').click();
+      ok(await until(() => /Saved/.test($('#msg').textContent) && $('#losvsave').disabled), 'saved');
+      $('#lodial [data-dial=balanced]').click(); await wait(50);
+      ok($('#lodialcustom').hidden && !$('#losvsave').disabled, 'back to Balanced, not saved yet');
+      $('#losvrevert').click(); await wait(50);
+      ok(!$('#lodialcustom').hidden, 'revert');
+    }],
+  ];
+`
+
 // loadoutFlowJS is the click flow: every step acts on the page in the frame the way a player does (clicks, keys, a
 // drag, picker changes) and checks what the page then shows. The frame's mode resets each run (?reset=1 on load).
 const loadoutFlowJS = `(async () => {
@@ -347,12 +430,89 @@ const loadoutFlowJS = `(async () => {
   const ok = (c, m) => R.push((c ? 'PASS ' : 'FAIL ') + m);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const until = async (fn, ms = 4000) => { for (let t = 0; t < ms; t += 50) { try { if (fn()) return true; } catch (e) {} await wait(50); } return false; };
-  f.src = '/watch/loadout?lo=' + mode + '&theme=dark&frame=1';
+  f.src = '/watch/loadout?lo=' + mode + '&theme=' + (q.get('theme') || 'dark') + '&frame=1';
   await new Promise((r) => f.addEventListener('load', r, { once: true }));
   const d = f.contentDocument, $ = (s) => d.querySelector(s), $$ = (s) => [...d.querySelectorAll(s)];
   const names = () => $$('#lobar [data-slot]').map((li) => { const s = li.querySelector('select'); return s ? s.value : li.querySelector('.lo-name').textContent; });
   const change = (el, v) => { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
+  const lane = (l) => $$('#lobar ul[data-lane=' + l + '] [data-slot]').map((li) => { const x = li.querySelector('select'); return x ? x.value : li.querySelector('.lo-name').textContent; });
+  const rowOf = (skill) => $$('#lobar [data-slot]').find((li) => { const x = li.querySelector('select'); return (x ? x.value : li.querySelector('.lo-name').textContent) === skill; });
+  const laneRows = (l) => $$('#lobar ul[data-lane=' + l + '] [data-slot]');
+  const key = (el, k, alt) => el.dispatchEvent(new KeyboardEvent('keydown', { key: k, altKey: !!alt, bubbles: true, cancelable: true }));
+  // a drag by the grip with pointer events: from the row's grip to the row at the target position (0-based, in its lane)
+  const dragTo = async (li, to) => {
+    const g = li.querySelector('[data-grip]'), rows = [...li.parentNode.querySelectorAll('[data-slot]')], tr = rows[to].getBoundingClientRect(), sr = li.getBoundingClientRect();
+    const ev = (t, y) => new PointerEvent(t, { bubbles: true, cancelable: true, pointerId: 7, clientX: sr.left + 8, clientY: y });
+    g.dispatchEvent(ev('pointerdown', sr.top + 4)); g.dispatchEvent(ev('pointermove', tr.top + 4)); g.dispatchEvent(ev('pointerup', tr.top + 4)); await wait(80);
+  };
+  const noNumber = (el) => !/[0-9]/.test(el.textContent);
   await until(() => $('#lofollow').textContent !== '');
+` + panelsFlowJS + `
+  const lanesFlow = (earned) => [
+    ['the lanes: headers, rows by lane, grips, chips, the plain attack, a blocked skill named', async () => {
+      ok(await until(() => $$('#lobar [data-slot]').length === 5), 'five rows: ' + names().join());
+      ok($$('#lobar .lo-lane-h').map((h) => h.childNodes[0].textContent).join() === 'Casts,Aura,Move', 'lane headers');
+      ok(lane('cast').join() === 'Zeal,Holy Bolt,Smite' && lane('aura').join() === 'Might,Holy Fire', 'rows by lane: ' + lane('cast').join() + ' | ' + lane('aura').join());
+      ok(/No rows in this lane\./.test($('#lobar ul[data-lane=move]').textContent), 'an empty Move lane says so');
+      ok($$('#lobar [data-fixed]').length === 1 && /Plain attack/.test($('#lobar [data-fixed]').textContent), 'the plain attack row stays last in Casts');
+      ok($$('#lobar [data-grip]').length === 5 && $$('#lobar [data-up]').length === 5 && $$('#lobar [data-remove]').length === 5, 'a grip, arrows and remove on every row');
+      ok(/^tough/.test($('#lobar [data-slot="0"] .lo-myword[data-word=tough]').textContent) && /always applies/.test($('#lobar [data-slot="1"] [data-addw]').textContent), 'a chip on Zeal, "always applies" on Might');
+      ok(!/weak|better|viab|unplayed|damage/i.test(d.body.textContent), 'no game-knowledge hint on the page');
+    }],
+    ['reorder only inside a lane: grip drag with pointer events, Alt+arrows, buttons; the preview follows', async () => {
+      const aura = lane('aura').join();
+      await dragTo(laneRows('cast')[2], 0);
+      ok(lane('cast').join() === 'Smite,Zeal,Holy Bolt' && lane('aura').join() === aura, 'drag put Smite first, the Aura lane is untouched: ' + lane('cast').join());
+      await dragTo(laneRows('cast')[0], 0);
+      ok(lane('cast')[0] === 'Smite', 'a drop in place changes nothing');
+      ok(await until(() => /saved list would use Zeal/.test($('#lopvdiff').textContent)), 'the preview follows the reorder: ' + $('#lopvhead').textContent + ' / ' + $('#lopvdiff').textContent);
+      const g = laneRows('aura')[0].querySelector('[data-grip]'); g.focus();
+      key(g, 'ArrowUp', true); await wait(50);
+      ok(lane('aura').join() === aura, 'Alt+Up on the top row does nothing');
+      key(g, 'ArrowDown', true); await wait(50);
+      ok(lane('aura').join() === aura.split(',').reverse().join() && d.activeElement.classList.contains('lo-grip'), 'Alt+Down moved the aura, the focus stayed on a grip');
+      laneRows('cast')[1].querySelector('[data-down]').click(); await wait(50);
+      ok(lane('cast').join() === 'Smite,Holy Bolt,Zeal', 'the down button: ' + lane('cast').join());
+      $('#loundo').click(); await wait(50); $('#loundo').click(); await wait(50);
+      ok(lane('cast').join() === 'Smite,Zeal,Holy Bolt', 'Undo change steps back');
+    }],
+    ['the word picker: owned, Learn, not yet earned; a chip says its amount in words', async () => {
+      rowOf('Smite').querySelector('[data-addw]').click(); await wait(80);
+      const pk = rowOf('Smite').querySelector('[data-picker]'), st = (id) => { const o = pk.querySelector('[data-word=' + id + ']'); return o && o.dataset.state; };
+      ok(st('tough') === 'owned' && st('hurt') === 'revealed' && st('mana') === 'revealed' && st('opening') === 'hidden', 'states: ' + [...pk.querySelectorAll('.lo-wopt')].map((o) => o.dataset.word + ':' + o.dataset.state).join());
+      ok(/Not yet earned/.test(pk.querySelector('[data-word=opening]').textContent), 'the earned caption on opening');
+      ok(/1,500 gold/.test(pk.querySelector('[data-word=hurt]').textContent), 'hurt costs 1,500 gold');
+      pk.querySelector('[data-learn=hurt]').click();
+      ok(await until(() => { const o = rowOf('Smite').querySelector('[data-picker] [data-word=hurt]'); return o && o.dataset.state === 'owned'; }), 'hurt learned');
+      rowOf('Smite').querySelector('[data-toggle=hurt]').click(); await wait(80);
+      const chip = rowOf('Smite').querySelector('.lo-myword[data-word=hurt]');
+      ok(!!chip && /^hurt: half/.test(chip.textContent) && !/[0-9]/.test(chip.textContent.replace(/\u2715/, '')), 'the chip reads in words: ' + (chip && chip.textContent));
+      const sel = rowOf('Smite').querySelector('[data-amount=hurt]');
+      if (earned) {
+        ok(sel && !sel.disabled && !rowOf('Smite').querySelector('[data-lockcap=amounts]'), 'amounts earned: the choice is open');
+        ok([...sel.options].map((o) => o.textContent).join() === 'a quarter,half,three quarters', 'the choices are words');
+        change(sel, '25'); await wait(80);
+        ok(/^hurt: a quarter/.test(rowOf('Smite').querySelector('.lo-myword[data-word=hurt]').textContent), 'the chip now says a quarter');
+        $('#losavebtn').click();
+        ok(await until(() => /Saved/.test($('#losave').textContent)), 'saved with a chosen amount');
+        ok(/^hurt: a quarter/.test(rowOf('Smite').querySelector('.lo-myword[data-word=hurt]').textContent), 'the amount came back from the bot');
+      } else {
+        ok(sel && sel.disabled && /not yet earned/.test(rowOf('Smite').querySelector('[data-lockcap=amounts]').textContent), 'amounts locked: the select is disabled with the earned caption');
+        ok(/five times/.test(rowOf('Smite').querySelector('[data-teaser=amounts]').textContent), 'the teaser says how it is earned');
+        $('#losavebtn').click();
+        ok(await until(() => /Saved/.test($('#losave').textContent)), 'saved with the default amount');
+      }
+      rowOf('Smite').querySelector('[data-removeword=hurt]').click(); await wait(80);
+      ok(!rowOf('Smite').querySelector('.lo-myword[data-word=hurt]'), 'the chip is removed with its x');
+    }],
+    ['keyboard: the picker opens with Enter, closes with Escape, Done returns the focus', async () => {
+      const add = rowOf('Zeal').querySelector('[data-addw]'); add.focus(); add.click(); await wait(80);
+      ok(!!rowOf('Zeal').querySelector('[data-picker]'), 'open');
+      rowOf('Zeal').querySelector('[data-picker]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await wait(80);
+      ok(!rowOf('Zeal').querySelector('[data-picker]') && d.activeElement && d.activeElement.hasAttribute('data-addw'), 'Escape closed it and kept the focus on its chip');
+    }],
+  ];
+
   const flows = {
     paladin: [
       ['example is read-only with greyed, unlockable parts', async () => {
@@ -368,7 +528,7 @@ const loadoutFlowJS = `(async () => {
         const w = $$('.lo-word')[1]; w.dispatchEvent(new MouseEvent('mouseenter'));
         await wait(100);
         ok(!$('#lo-tip').hidden && /not yours yet/.test($('#lo-tip').textContent), 'tooltip: ' + $('#lo-tip').textContent);
-        const l = $$('#lobar .lo-when .lo-locked')[0]; l.dispatchEvent(new MouseEvent('mouseenter')); await wait(100);
+        const l = $$('#lobar .lo-chips .lo-locked')[0]; l.dispatchEvent(new MouseEvent('mouseenter')); await wait(100);
         ok(/unlocked later/.test($('#lo-tip').textContent), 'when tooltip: ' + $('#lo-tip').textContent);
         l.dispatchEvent(new MouseEvent('mouseleave'));
       }],
@@ -379,25 +539,31 @@ const loadoutFlowJS = `(async () => {
         const opts = [...$$('#lobar select.lo-name')[0].options].map((o) => o.value);
         ok(!opts.includes('Vengeance') && !opts.includes('Bone Armor') && opts.includes('Smite'), 'picker lists only the hero\'s own usable skills: ' + opts.join());
       }],
-      ['reorder by keyboard and by drag, add, remove, undo a change', async () => {
-        const t0 = $$('#lobar [data-slot]')[0]; t0.focus();
-        t0.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', altKey: true, bubbles: true })); await wait(50);
-        ok(names().slice(0, 2).join() === 'Sacrifice,Zeal', 'Alt+Right moved Zeal: ' + names().join());
-        ok(d.activeElement && d.activeElement.dataset.slot === '1', 'focus follows the moved slot');
-        const dt = new DataTransfer(), a = $$('#lobar [data-slot]')[4];
-        a.dispatchEvent(new DragEvent('dragstart', { bubbles: true, dataTransfer: dt }));
-        const b = $$('#lobar [data-slot]')[0];
-        b.dispatchEvent(new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: dt }));
-        b.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt })); await wait(50);
-        ok(names()[0] === 'Prayer', 'drag put Prayer first: ' + names().join());
+      ['reorder in the lanes by keyboard, grip drag and buttons; add, remove, undo a change', async () => {
+        ok($$('#lobar .lo-lane-h').map((h) => h.childNodes[0].textContent).join() === 'Casts,Aura,Move', 'lane headers');
+        const g0 = laneRows('cast')[0].querySelector('[data-grip]'); g0.focus();
+        key(g0, 'ArrowDown', false); await wait(50);
+        ok(lane('cast')[0] === 'Zeal', 'a plain arrow does not move the row');
+        key(g0, 'ArrowDown', true); await wait(50);
+        ok(lane('cast').slice(0, 2).join() === 'Sacrifice,Zeal', 'Alt+Down moved Zeal: ' + lane('cast').join());
+        ok(d.activeElement && d.activeElement.dataset.grip === '1' && d.activeElement.classList.contains('lo-grip'), 'focus follows the moved grip');
+        const aura0 = lane('aura').join(), last = lane('aura').slice(-1)[0];
+        await dragTo(laneRows('aura').slice(-1)[0], 0);
+        ok(lane('aura')[0] === last && lane('aura').length === aura0.split(',').length, 'the grip drag put ' + last + ' first in its lane: ' + lane('aura').join());
+        ok(lane('cast').slice(0, 2).join() === 'Sacrifice,Zeal', 'the cast lane did not change');
+        await dragTo(laneRows('aura')[0], 0);
+        ok(lane('aura')[0] === last, 'a drop in place changes nothing');
+        const up = laneRows('cast')[1].querySelector('[data-up]'); up.click(); await wait(50);
+        ok(lane('cast').slice(0, 2).join() === 'Zeal,Sacrifice', 'the up button moved Zeal back: ' + lane('cast').join());
+        ok(laneRows('cast')[0].querySelector('[data-up]').disabled && laneRows('cast').slice(-1)[0].querySelector('[data-down]').disabled, 'the ends of a lane have a disabled arrow');
         change($('#loadd'), 'Smite'); await wait(50);
-        ok(names().length === 6 && names()[5] === 'Smite', 'added Smite: ' + names().join());
-        $$('#lobar [data-slot]')[1].querySelector('[aria-label^="Remove"]').click(); await wait(50);
+        ok(names().length === 6 && lane('cast').includes('Smite'), 'added Smite to the cast lane: ' + lane('cast').join());
+        rowOf('Sacrifice').querySelector('[data-remove]').click(); await wait(50);
         ok(names().length === 5 && !names().includes('Sacrifice'), 'removed Sacrifice: ' + names().join());
         $('#loundo').click(); await wait(50);
         ok(names().includes('Sacrifice') && names().length === 6, 'Undo change brought it back: ' + names().join());
-        change($$('#lobar select.lo-name')[0], 'Zeal'); await wait(50);
-        ok(names()[0] === 'Zeal', 'slot 1 picker set Zeal: ' + names().join());
+        change(laneRows('cast').slice(-1)[0].querySelector('select.lo-name'), 'Zeal'); await wait(50);
+        ok(lane('cast').filter((n) => n === 'Zeal').length === 2, 'a slot picker set Zeal: ' + lane('cast').join());
       }],
       ['Save writes the own list', async () => {
         $('#losavebtn').click();
@@ -419,7 +585,7 @@ const loadoutFlowJS = `(async () => {
     words: [
       ['the Words card lists the revealed words with meaning, how and price', async () => {
         ok(await until(() => !$('#lowordsc').hidden), 'Words card shown');
-        const rows = $$('#lowords .lo-wordrow'), st = (id) => { const r = $('#lowords [data-word=' + id + ']'); return r && r.dataset.state; };
+        const rows = $$('#lowords .lo-wordrow:not([data-state=hidden])'), st = (id) => { const r = $('#lowords [data-word=' + id + ']'); return r && r.dataset.state; };
         ok(rows.length === 4 && st('tough') === 'owned' && st('mana') === 'revealed' && st('far') === 'revealed', 'four words: ' + rows.map((r) => r.dataset.word + ':' + r.dataset.state).join());
         ok(/first word was free/.test($('#lowords [data-word=tough]').textContent) && !/not active yet/.test($('#lowords [data-word=tough]').textContent), 'tough: yours, free, active');
         const mana = $('#lowords [data-word=mana]'), far = $('#lowords [data-word=far]');
@@ -431,28 +597,65 @@ const loadoutFlowJS = `(async () => {
         const hint = $('#lo').textContent.match(/.{0,30}(damage|weak|better|viab).{0,30}/i);
         ok(!hint, 'no purpose or viability hint on the page' + (hint ? ': ' + hint[0] : ''));
       }],
-      ['the when field offers owned words, shows bought-later ones locked with their price', async () => {
-        const p = $$('#lobar select.lo-wordpick')[0], o = [...p.options];
-        const tough = o.find((x) => x.value === 'tough'), mana = o.find((x) => x.value === 'mana');
-        ok(tough && !tough.disabled && !/not active yet/.test(tough.textContent), 'tough selectable and active');
-        ok(mana && mana.disabled && /2,500 gold/.test(mana.textContent) && /mana is above/.test(mana.textContent), 'mana locked with meaning and price: ' + (mana && mana.textContent));
-        const far = o.find((x) => x.value === 'far'), aura = [...$$('#lobar select.lo-wordpick')[1].options].map((x) => x.value);
-        ok(far && far.disabled, 'far locked on an Attack slot');
-        ok(aura.includes('tough') && !aura.includes('far'), 'far does not fit the Aura slot: ' + aura.join());
+      ['the word picker offers owned words, a Learn for revealed ones, the earned caption for the rest', async () => {
+        const add = $('#lobar [data-slot="0"] [data-addw]'); add.click(); await wait(80);
+        const pk = $('#lobar [data-slot="0"] [data-picker]');
+        ok(!!pk, 'the picker opened');
+        const st = (id) => { const o = pk.querySelector('[data-word=' + id + ']'); return o && o.dataset.state; };
+        ok(st('tough') === 'owned' && !pk.querySelector('[data-toggle=tough]').disabled, 'tough: owned, can be added');
+        ok(st('mana') === 'revealed' && /2,500 gold/.test(pk.querySelector('[data-word=mana]').textContent) && !pk.querySelector('[data-learn=mana]').disabled, 'mana: revealed, 2,500 gold, Learn enabled');
+        ok(st('far') === 'revealed' && pk.querySelector('[data-learn=far]').disabled, 'far: Learn disabled on an Attack slot');
+        ok(st('opening') === 'hidden' && /Not yet earned/.test(pk.querySelector('[data-word=opening]').textContent) && /Shows up|shows up/.test(pk.querySelector('[data-word=opening]').textContent), 'opening: not yet earned with its caption: ' + pk.querySelector('[data-word=opening]').textContent);
+        pk.querySelector('[data-done]').click(); await wait(50);
+        const aura = $('#lobar [data-slot="2"] [data-addw]'); aura.click(); await wait(80);
+        const pa = $('#lobar [data-slot="2"] [data-picker]');
+        ok(pa && pa.querySelector('[data-word=tough]') && !pa.querySelector('[data-word=far]'), 'far does not fit the Aura slot');
+        pa.querySelector('[data-done]').click(); await wait(50);
       }],
       ['pick tough on slot 1 and save', async () => {
-        change($$('#lobar select.lo-wordpick')[0], 'tough'); await wait(50);
+        $('#lobar [data-slot="0"] [data-addw]').click(); await wait(80);
+        $('#lobar [data-slot="0"] [data-toggle=tough]').click(); await wait(80);
         ok(!!$('#lobar [data-slot="0"] .lo-myword[data-word=tough]'), 'tough chip on slot 1');
         $('#losavebtn').click();
         ok(await until(() => /Saved/.test($('#losave').textContent)), 'saved');
-        ok(!/not active yet/.test($('#lobar [data-slot="0"]').textContent), 'the saved slot plays its word (no not-active note)');
+        ok(!/not active yet/.test($('#lobar [data-slot="0"] .lo-chips').textContent), 'the saved slot plays its word (no not-active note)');
       }],
       ['buy mana with stash gold', async () => {
         $('#lowords [data-word=mana] button').click();
         ok(await until(() => $('#lowords [data-word=mana]').dataset.state === 'owned'), 'mana is owned');
         ok(/Learned: mana/.test($('#msg').textContent) && /500 gold/.test($('#lowordsmeta').textContent), 'note and stash: ' + $('#lowordsmeta').textContent);
-        const o = [...$$('#lobar select.lo-wordpick')[0].options].find((x) => x.value === 'mana');
-        ok(o && !o.disabled, 'mana is now selectable on slot 1');
+        if (!$('#lobar [data-slot="0"] [data-picker]')) $('#lobar [data-slot="0"] [data-addw]').click();
+        await wait(80);
+        const t = $('#lobar [data-slot="0"] [data-toggle=mana]');
+        ok(t && !t.disabled, 'mana is now addable on slot 1');
+      }],
+    ],
+    lanes: lanesFlow(false), lanesopen: lanesFlow(true), lanessorc: [
+      ['Sorceress lanes: reorder in the cast lane, the word picker fits the slot, blocked skills named', async () => {
+        ok(await until(() => $$('#lobar [data-slot]').length === 4), 'four rows: ' + names().join());
+        ok($$('#lobar .lo-lane-h').map((h) => h.childNodes[0].textContent).join() === 'Casts,Aura,Move', 'lane headers');
+        ok(!!$('#lobar [data-blocked=Lightning]') && /Lightning: not supported yet/.test($('#lobar [data-blocked=Lightning]').textContent), 'a blocked skill named in its lane: Lightning');
+        const before = lane('cast').join(), g = laneRows('cast')[0].querySelector('[data-grip]'); g.focus();
+        key(g, 'ArrowDown', true); await wait(50);
+        ok(lane('cast').join() !== before && lane('cast').length === 4, 'Alt+Down reordered: ' + lane('cast').join());
+        ok(await until(() => $$('#lopvout [data-lane]').length >= 1), 'the preview is still drawn');
+        rowOf('Frost Nova').querySelector('[data-addw]').click(); await wait(80);
+        const atk = rowOf('Frost Nova').querySelector('[data-picker]');
+        ok(!!atk && atk.querySelector('[data-word=tough]') && atk.querySelector('[data-word=far]'), 'an Attack slot offers tough and far');
+        rowOf('Frost Nova').querySelector('[data-done]').click(); await wait(50);
+        rowOf('Frozen Armor').querySelector('[data-addw]').click(); await wait(80);
+        const keep = rowOf('Frozen Armor').querySelector('[data-picker]');
+        ok(!!keep && keep.querySelector('[data-word=tough]') && !keep.querySelector('[data-word=far]'), 'a Keep up slot does not offer far');
+      }],
+    ],
+    panelssorc: [
+      ['blocked skills: greyed in the tray and the add picker, the dial words', async () => {
+        ok(await until(() => !$('#lopreviewc').hidden), 'preview shown');
+        const tray = $$('#lotray .lo-chip[data-state=unsupported]').map((c) => c.querySelector('.lo-name').textContent);
+        ok(tray.includes('Lightning') && tray.includes('Chain Lightning'), 'tray greys Lightning and Chain Lightning: ' + tray.join());
+        const dis = [...$('#loadd').options].filter((o) => o.disabled && /not supported yet/.test(o.textContent)).map((o) => o.value);
+        ok(dis.includes('Lightning') && dis.includes('Chain Lightning'), 'add picker lists them disabled: ' + dis.join());
+        ok(await until(() => $$('#lodial [data-dial]').map((b) => b.textContent).join() === 'Cautious,Balanced,Aggressive'), 'dial words');
       }],
     ],
     necro: [['side-loop class is read-only with the ceiling line', async () => {

@@ -38,6 +38,18 @@ type VaultWiring struct {
 	Notice func(text string)             // a Needs-you info line (called once per state change); may be nil
 	// Seen sends a seen event to the unlock ladder (vault tabs: SeenVaultNowhere, the reveal trigger); may be nil.
 	Seen func(what string)
+	// SeenMiss is Seen with the drop behind it (card revealanim): the item, its footprint and its place on the ground.
+	// When set it is used instead of Seen for the first nowhere miss; nil keeps the older payload-free event.
+	SeenMiss func(what string, m SeenMiss)
+}
+
+// SeenMiss is what the reveal animation needs of the first drop with nowhere to go. Version 1; additive.
+type SeenMiss struct {
+	Name, Quality string
+	W, H          int // footprint in inventory cells (0: unknown)
+	HasPos        bool
+	X, Y          int // the item's position on the ground, map subtiles
+	HeroX, HeroY  int // the hero's position, map subtiles
 }
 
 // vaultBlockedFor is how long a full vault stays blocked before one more insert is tried (a discard may have freed room).

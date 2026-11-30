@@ -27,6 +27,7 @@ import (
 	"d2lod-bot/internal/quest"
 	"d2lod-bot/internal/town"
 	"d2lod-bot/internal/town/hand"
+	"d2lod-bot/internal/town/panel"
 )
 
 func main() {
@@ -457,6 +458,31 @@ func main() {
 			e.state()
 		}
 		fmt.Println("closeall:", game.CloseAll())
+	case "cube": // cube CODE...: the bot's own Town.Transmute with those pack items (cube in the pack); prints the output codes
+		out, err := t.Transmute(ctx, os.Args[2:])
+		fmt.Println("transmute outputs:", out, "err:", err)
+		e.state()
+	case "dropitem": // dropitem CODE: pick the first pack item of that base code up and drop it on the ground
+		fmt.Println("dropitem:", t.DropForTest(ctx, os.Args[2]))
+		e.state()
+	case "hoveritem": // hoveritem CODE hold=S: open the pack, park the mouse on that pack item, hold for a shot
+		p, err := t.PackPointForTest(ctx, os.Args[2])
+		if err == nil {
+			err = game.MoveMouse(p.X, p.Y)
+		}
+		fmt.Println("hoveritem:", err)
+		e.wait(hold)
+	case "rune": // rune RUNECODE TARGETCODE: pick the rune up and click the target in the open pack (socketing); then state
+		err := t.TakeForTest(ctx, os.Args[2])
+		if err == nil {
+			var p panel.Pt
+			if p, err = t.PackPointForTest(ctx, os.Args[3]); err == nil {
+				err = game.Click(input.Left, p.X, p.Y)
+			}
+		}
+		fmt.Println("rune:", err)
+		time.Sleep(time.Second)
+		e.state()
 	case "equip": // equip CODE: equip a pack item by pick-up and slot click
 		fmt.Println("equip:", t.EquipForTest(ctx, os.Args[2]))
 		e.state()

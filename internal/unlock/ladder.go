@@ -44,6 +44,9 @@ type Reveal struct {
 	// Overlay names the reveal card (Ladder.Overlays) that presents this entry over the dashboard's game picture and
 	// waits for the viewer's acknowledgement; "" means the Chronicle line alone.
 	Overlay string `json:"overlay,omitempty"`
+	// OverlayGroup is the shared card the entry joins when the ladder's group_reveals flag is on (card revealanim); Overlay
+	// is the entry's own card and stays the default. Both must name an overlay.
+	OverlayGroup string `json:"overlay_group,omitempty"`
 }
 
 // Overlay is one reveal card drawn over the dashboard's game picture (docs/unlock-reveal.md). It presents every entry
@@ -55,6 +58,10 @@ type Overlay struct {
 	Lead  map[string]string `json:"lead"`
 	How   string            `json:"how"`
 	Show  string            `json:"show,omitempty"` // the page "Show me" opens (a /watch path)
+	// Anim plays the reveal animation (card revealanim) before the card; Target is the CSS selector of the control the
+	// "Show me" flight ends at (absent: the flight is skipped and Show me opens the page at once).
+	Anim   bool   `json:"anim,omitempty"`
+	Target string `json:"target,omitempty"`
 }
 
 // Entry is one row of the ladder. Group says who consumes it ("senses": Tier is the senses tier; "ui": a view or
@@ -75,6 +82,13 @@ type Ladder struct {
 	Doc      string    `json:"doc,omitempty"`
 	Entries  []Entry   `json:"entries"`
 	Overlays []Overlay `json:"overlays,omitempty"`
+	// GroupReveals shows the entries that carry an overlay_group as one grouped card instead of one card per row
+	// (default false: one card per ladder row, user decision 2026-11-29, card revealanim).
+	GroupReveals bool `json:"group_reveals,omitempty"`
+
+	pool    []Overlay // every overlay of the file; Overlays is the subset the chosen mode uses
+	perRow  map[string]string
+	grouped map[string]string
 }
 
 var (
@@ -146,10 +160,49 @@ func Parse(b []byte) (*Ladder, error) {
 			return nil, fmt.Errorf("unlock: entry %q: a price without a tally_spend trigger", e.ID)
 		}
 	}
-	if err := l.validateOverlays(); err != nil {
-		return nil, err
+	fileGroup := l.GroupReveals
+	l.pool = l.Overlays
+	l.perRow, l.grouped = map[string]string{}, map[string]string{}
+	for _, e := range l.Entries {
+		if e.Reveal.OverlayGroup != "" {
+			l.perRow[e.ID], l.grouped[e.ID] = e.Reveal.Overlay, e.Reveal.OverlayGroup
+		}
 	}
+	for _, on := range []bool{false, true} { // both modes must be well formed, whichever one the file picks
+		l.Regroup(on)
+		if err := l.validateOverlays(); err != nil {
+			return nil, err
+		}
+	}
+	l.Regroup(fileGroup)
 	return &l, nil
+}
+
+// Regroup switches the ladder between one card per row and the grouped cards (the entries that carry an
+// overlay_group), and keeps only the overlays the chosen mode uses. Tests use it to exercise both modes.
+func (l *Ladder) Regroup(on bool) {
+	l.GroupReveals = on
+	used := map[string]bool{}
+	for i, e := range l.Entries {
+		if g, ok := l.grouped[e.ID]; ok {
+			if on {
+				l.Entries[i].Reveal.Overlay = g
+			} else {
+				l.Entries[i].Reveal.Overlay = l.perRow[e.ID]
+			}
+		}
+		used[l.Entries[i].Reveal.Overlay] = true
+	}
+	switchable := map[string]bool{} // overlays only one of the two modes uses; the others are checked as before
+	for id, g := range l.grouped {
+		switchable[g], switchable[l.perRow[id]] = true, true
+	}
+	l.Overlays = nil
+	for _, o := range l.pool {
+		if used[o.ID] || !switchable[o.ID] {
+			l.Overlays = append(l.Overlays, o)
+		}
+	}
 }
 
 // validateOverlays: unique ids, a title, a one-sentence How, a Show path under /watch, at least one entry, and a lead
@@ -165,6 +218,9 @@ func (l *Ladder) validateOverlays() error {
 	for _, e := range l.Entries {
 		if e.Reveal.Overlay != "" && !ids[e.Reveal.Overlay] {
 			return fmt.Errorf("unlock: entry %q: %w %q", e.ID, ErrUnknownOverlay, e.Reveal.Overlay)
+		}
+		if g := l.grouped[e.ID]; g != "" && !inPool(l.pool, g) {
+			return fmt.Errorf("unlock: entry %q: %w %q", e.ID, ErrUnknownOverlay, g)
 		}
 	}
 	for _, o := range l.Overlays {
@@ -194,6 +250,15 @@ func (l *Ladder) validateOverlays() error {
 		}
 	}
 	return nil
+}
+
+func inPool(pool []Overlay, id string) bool {
+	for _, o := range pool {
+		if o.ID == id {
+			return true
+		}
+	}
+	return false
 }
 
 // oneSentence: not empty, ends with a full stop, no other sentence end inside.

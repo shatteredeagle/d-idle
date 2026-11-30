@@ -1,6 +1,7 @@
 {
   "schema": "unlock.ladder/1",
   "doc": "docs/unlock-ladder.md",
+  "group_reveals": false,
   "entries": [
     {
       "id": "chronicle",
@@ -337,19 +338,19 @@
       "id": "vaultshop", "group": "ui",
       "trigger": {"kind": "seen", "args": {"what": "vault_nowhere"}},
       "alt": [{"kind": "boss_kill", "args": {"boss": "Andariel"}}],
-      "reveal": {"title": "Vault shop", "text": "Buy more vault tabs with your hero's stash gold. A full tab never sells anything by itself.", "teaser": "???", "overlay": "vault"}
+      "reveal": {"title": "Vault shop", "text": "Buy more vault tabs with your hero's stash gold. A full tab never sells anything by itself.", "teaser": "???", "overlay": "vaultshop", "overlay_group": "vault"}
     },
     {
       "id": "vaultaffinity", "group": "ui",
       "trigger": {"kind": "seen", "args": {"what": "vault_nowhere"}},
       "alt": [{"kind": "boss_kill", "args": {"boss": "Andariel"}}],
-      "reveal": {"title": "Tab affinity", "text": "Give a tab an affinity so it collects one kind of item first; the leftmost matching tab gets it.", "teaser": "???", "overlay": "vault"}
+      "reveal": {"title": "Tab affinity", "text": "Give a tab an affinity so it collects one kind of item first; the leftmost matching tab gets it.", "teaser": "???", "overlay": "vaultaffinity", "overlay_group": "vault"}
     },
     {
       "id": "lootfilter", "group": "ui",
       "trigger": {"kind": "seen", "args": {"what": "vault_nowhere"}},
       "alt": [{"kind": "boss_kill", "args": {"boss": "Andariel"}}],
-      "reveal": {"title": "Main tab filter", "text": "Set a filter on your main tab. It starts off; an item it refuses is not kept anywhere.", "teaser": "???", "overlay": "vault"}
+      "reveal": {"title": "Main tab filter", "text": "Set a filter on your main tab. It starts off; an item it refuses is not kept anywhere.", "teaser": "???", "overlay": "lootfilter", "overlay_group": "vault"}
     },
     {
       "id": "uicube", "group": "ui",
@@ -360,6 +361,16 @@
       "id": "cuberecipesnow", "group": "ui",
       "trigger": {"kind": "seen", "args": {"what": "cube_recipes_5"}},
       "reveal": {"title": "Can make now", "text": "In the recipe book, show which recipes your vault and cube could make right now. A recipe you have not worked out yet only says you hold everything it needs. It unlocks once your hero has worked out five different cube recipes.", "teaser": "???"}
+    },
+    {
+      "id": "loadout_apply", "group": "ui",
+      "trigger": {"kind": "seen", "args": {"what": "loadout_saves_3"}},
+      "reveal": {"title": "Advisor: Apply", "text": "An advisor note on the Loadout tab can now make its edit for you: press Apply, and Undo change takes it back. The notes stay off until you turn them on.", "teaser": "Save a loadout of your own three times."}
+    },
+    {
+      "id": "loadout_amounts", "group": "ui",
+      "trigger": {"kind": "seen", "args": {"what": "loadout_saves_5"}},
+      "reveal": {"title": "Choose amounts", "text": "On the Loadout tab a word that has an amount, such as hurt or mana, lets you pick it: a quarter, half or three quarters. Until now each word used its usual amount.", "teaser": "Save a loadout of your own five times."}
     },
     {
       "id": "word.tough", "group": "words",
@@ -400,7 +411,7 @@
   ],
   "overlays": [
     {
-      "id": "vault", "title": "Vault upgrades",
+      "id": "vault", "title": "Vault upgrades", "anim": true, "target": "a[href=\"/watch/vault\"]",
       "lead": {
         "seen": "No room. Your hero found something and your vault had nowhere to put it, so it stayed behind.",
         "boss_kill": "Andariel is dead. From here on you will want more room and more order."
@@ -409,7 +420,34 @@
       "show": "/watch/vault?shop=1"
     },
     {
-      "id": "cube", "title": "Horadric Cube",
+      "id": "vaultshop", "title": "Vault shop", "anim": true, "target": "a[href=\"/watch/vault\"]",
+      "lead": {
+        "seen": "No room. Your hero found something and your vault had nowhere to put it, so it stayed behind.",
+        "boss_kill": "Andariel is dead. From here on you will want more room and more order."
+      },
+      "how": "It unlocks the first time your vault has no room for a drop, or when you kill Andariel.",
+      "show": "/watch/vault?shop=1"
+    },
+    {
+      "id": "vaultaffinity", "title": "Tab affinity", "anim": true, "target": "a[href=\"/watch/vault\"]",
+      "lead": {
+        "seen": "No room. Your hero found something and your vault had nowhere to put it, so it stayed behind.",
+        "boss_kill": "Andariel is dead. From here on you will want more room and more order."
+      },
+      "how": "It unlocks the first time your vault has no room for a drop, or when you kill Andariel.",
+      "show": "/watch/vault?shop=1"
+    },
+    {
+      "id": "lootfilter", "title": "Main tab filter", "anim": true, "target": "a[href=\"/watch/vault\"]",
+      "lead": {
+        "seen": "No room. Your hero found something and your vault had nowhere to put it, so it stayed behind.",
+        "boss_kill": "Andariel is dead. From here on you will want more room and more order."
+      },
+      "how": "It unlocks the first time your vault has no room for a drop, or when you kill Andariel.",
+      "show": "/watch/vault?filter=1"
+    },
+    {
+      "id": "cube", "title": "Horadric Cube", "anim": true, "target": "a[href=\"/watch/vault\"]",
       "lead": {
         "seen": "Your hero holds the Horadric Cube. The vault has a cube of its own now."
       },
