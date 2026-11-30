@@ -21,6 +21,7 @@ owns:
   - "internal/plandata/guidefix_amaass_test.go"
   - "docs/plan/data/build-amazon_bow_normal30.json"
   - "docs/plan/data/build-assassin_fireblast_normal30.json"
+  - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
 evidence: "tests TestAmazonBowNoEnergy, TestAssassinBurstOfSpeedFivePointsBy11 in internal/plandata/guidefix_amaass_test.go"
