@@ -1,10 +1,11 @@
 ---
 id: TASK-1408
 title: 'licchk: GPL and licence checklist for the standalone bundle'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T22:01:00Z'
+updated_date: '2026-11-30T22:14:00Z'
 labels:
   - docs
   - research
