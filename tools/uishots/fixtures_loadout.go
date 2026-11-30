@@ -131,6 +131,10 @@ func fxLoadouts(reset ...bool) map[string]*watch.LoadoutAPI {
 			"off": watch.NewLoadoutAPI(),
 		}
 		fxLoadoutModes["words"] = fxWordsMode()
+		for _, k := range []string{"paladin", "sorceress", "words"} {
+			bindFxPanels(fxLoadoutModes[k], false, false, "balanced")
+		}
+		fxPanelsModes(fxLoadoutModes)
 	}
 	return fxLoadoutModes
 }
@@ -287,7 +291,7 @@ func mountLoadout(m *http.ServeMux) {
 		route := p
 		m.HandleFunc(route, func(w http.ResponseWriter, r *http.Request) {
 			api := fxLoadouts()[loadoutModeOf(r)]
-			if route == "/api/loadout" && r.Method != http.MethodGet && r.Method != http.MethodHead {
+			if slices.Contains(watch.LoadoutPutRoutes, route) && r.Method == http.MethodPut || route == "/api/loadout" && r.Method != http.MethodGet && r.Method != http.MethodHead {
 				api.PutHandler(o(r)).ServeHTTP(w, r)
 				return
 			}
@@ -339,6 +343,60 @@ func mountLoadout(m *http.ServeMux) {
 	})
 }
 
+// panelsFlowJS is the panels' part of the click flow (modes panels and panelsapply): preview, reorder, advisor, survival.
+const panelsFlowJS = `
+  const panelsFlow = (earned) => [
+    ['the preview: intro, six situations, the first one picked', async () => {
+      ok(await until(() => !$('#lopreviewc').hidden && /It would use/.test($('#lopvout').textContent)), 'preview drawn');
+      ok($('#lopvintro').textContent === 'This shows which skill your loadout would pick. It does not predict how the fight goes.', 'intro line');
+      ok($$('#lopvpresets [data-preset]').length === 6 && $$('#lopvtweaks select').length === 6, 'six situations and six tweaks');
+      ok(/It would use Zeal/.test($('#lopvhead').textContent) && /Same choice/.test($('#lopvdiff').textContent), 'boss: ' + $('#lopvhead').textContent);
+    }],
+    ['low mana and a caster at range', async () => {
+      $('#lopvpresets [data-preset=lowmana]').click();
+      ok(await until(() => /plain attack/.test($('#lopvhead').textContent)), 'low mana: ' + $('#lopvhead').textContent);
+      $('#lopvpresets [data-preset=caster]').click();
+      ok(await until(() => /after walking up/.test($('#lopvhead').textContent)), 'caster: ' + $('#lopvhead').textContent);
+      change($('#lopv-distance'), 'close');
+      ok(await until(() => !!$('#lopvcustom')), 'a tweak makes it Custom');
+    }],
+    ['a reorder updates the preview and the saved-versus-edited line', async () => {
+      const t0 = $$('#lobar [data-slot]')[0]; t0.focus();
+      t0.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', altKey: true, bubbles: true }));
+      ok(await until(() => /Holy Bolt/.test($('#lopvhead').textContent) && /saved list would use Zeal/.test($('#lopvdiff').textContent)), 'edited: ' + $('#lopvhead').textContent + ' / ' + $('#lopvdiff').textContent);
+      $('#loundo').click();
+      ok(await until(() => /Same choice/.test($('#lopvdiff').textContent)), 'undo: same again');
+    }],
+    ['advisor notes: shown, Apply ' + (earned ? 'earned' : 'not yet earned'), async () => {
+      ok(await until(() => $$('#loadvnotes [data-note]').length >= 2), 'notes: ' + $$('#loadvnotes [data-note]').map((n) => n.dataset.note).join());
+      const a = $('#loadvnotes [data-apply^="melee_first"]');
+      ok(!!a && a.disabled === !earned, 'Apply ' + (earned ? 'enabled' : 'greyed'));
+      ok(earned ? !$('#loadvnotes [data-lockcap]') : /Not yet earned/.test($('#loadvnotes [data-lockcap]').textContent), 'caption');
+      ok(!/[0-9]/.test($('#loadvnotes').textContent.replace(/Show [0-9]+ dismissed/, '')), 'no number in a note');
+      if (earned) {
+        a.click(); await wait(100);
+        ok(names()[0] === 'Holy Bolt' && /Not saved/.test($('#losave').textContent), 'Apply edited the draft: ' + names().join());
+        $('#loundo').click(); await wait(100);
+      }
+      $('#loadvnotes [data-dismiss=all_mana]').click();
+      ok(await until(() => !$('#loadvnotes [data-note=all_mana]') && !!$('#loadvrestore')), 'dismissed, restore offered');
+    }],
+    ['survival: dial words, a slider makes it Custom, the comparison in words', async () => {
+      ok($$('#lodial [data-dial]').map((b) => b.textContent).join() === 'Cautious,Balanced,Aggressive', 'dial words');
+      ok($('#lodial [data-dial=aggressive]').getAttribute('aria-pressed') === 'true', 'Aggressive is on');
+      const s = $('#losl-drink'); s.value = '0'; s.dispatchEvent(new Event('input', { bubbles: true })); await wait(50);
+      ok(!$('#lodialcustom').hidden && /Reads as/.test($('#losvread').textContent), 'custom: ' + $('#losvread').textContent);
+      ok(!/[0-9]/.test($('#losurvp').textContent), 'no number on the survival panel');
+      $('#losvsave').click();
+      ok(await until(() => /Saved/.test($('#msg').textContent) && $('#losvsave').disabled), 'saved');
+      $('#lodial [data-dial=balanced]').click(); await wait(50);
+      ok($('#lodialcustom').hidden && !$('#losvsave').disabled, 'back to Balanced, not saved yet');
+      $('#losvrevert').click(); await wait(50);
+      ok(!$('#lodialcustom').hidden, 'revert');
+    }],
+  ];
+`
+
 // loadoutFlowJS is the click flow: every step acts on the page in the frame the way a player does (clicks, keys, a
 // drag, picker changes) and checks what the page then shows. The frame's mode resets each run (?reset=1 on load).
 const loadoutFlowJS = `(async () => {
@@ -347,12 +405,13 @@ const loadoutFlowJS = `(async () => {
   const ok = (c, m) => R.push((c ? 'PASS ' : 'FAIL ') + m);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const until = async (fn, ms = 4000) => { for (let t = 0; t < ms; t += 50) { try { if (fn()) return true; } catch (e) {} await wait(50); } return false; };
-  f.src = '/watch/loadout?lo=' + mode + '&theme=dark&frame=1';
+  f.src = '/watch/loadout?lo=' + mode + '&theme=' + (q.get('theme') || 'dark') + '&frame=1';
   await new Promise((r) => f.addEventListener('load', r, { once: true }));
   const d = f.contentDocument, $ = (s) => d.querySelector(s), $$ = (s) => [...d.querySelectorAll(s)];
   const names = () => $$('#lobar [data-slot]').map((li) => { const s = li.querySelector('select'); return s ? s.value : li.querySelector('.lo-name').textContent; });
   const change = (el, v) => { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
   await until(() => $('#lofollow').textContent !== '');
+` + panelsFlowJS + `
   const flows = {
     paladin: [
       ['example is read-only with greyed, unlockable parts', async () => {
@@ -419,7 +478,7 @@ const loadoutFlowJS = `(async () => {
     words: [
       ['the Words card lists the revealed words with meaning, how and price', async () => {
         ok(await until(() => !$('#lowordsc').hidden), 'Words card shown');
-        const rows = $$('#lowords .lo-wordrow'), st = (id) => { const r = $('#lowords [data-word=' + id + ']'); return r && r.dataset.state; };
+        const rows = $$('#lowords .lo-wordrow:not([data-state=hidden])'), st = (id) => { const r = $('#lowords [data-word=' + id + ']'); return r && r.dataset.state; };
         ok(rows.length === 4 && st('tough') === 'owned' && st('mana') === 'revealed' && st('far') === 'revealed', 'four words: ' + rows.map((r) => r.dataset.word + ':' + r.dataset.state).join());
         ok(/first word was free/.test($('#lowords [data-word=tough]').textContent) && !/not active yet/.test($('#lowords [data-word=tough]').textContent), 'tough: yours, free, active');
         const mana = $('#lowords [data-word=mana]'), far = $('#lowords [data-word=far]');
@@ -453,6 +512,16 @@ const loadoutFlowJS = `(async () => {
         ok(/Learned: mana/.test($('#msg').textContent) && /500 gold/.test($('#lowordsmeta').textContent), 'note and stash: ' + $('#lowordsmeta').textContent);
         const o = [...$$('#lobar select.lo-wordpick')[0].options].find((x) => x.value === 'mana');
         ok(o && !o.disabled, 'mana is now selectable on slot 1');
+      }],
+    ],
+    panels: panelsFlow(false), panelsapply: panelsFlow(true), panelssorc: [
+      ['blocked skills: greyed in the tray and the add picker, the dial words', async () => {
+        ok(await until(() => !$('#lopreviewc').hidden), 'preview shown');
+        const tray = $$('#lotray .lo-chip[data-state=unsupported]').map((c) => c.querySelector('.lo-name').textContent);
+        ok(tray.includes('Lightning') && tray.includes('Chain Lightning'), 'tray greys Lightning and Chain Lightning: ' + tray.join());
+        const dis = [...$('#loadd').options].filter((o) => o.disabled && /not supported yet/.test(o.textContent)).map((o) => o.value);
+        ok(dis.includes('Lightning') && dis.includes('Chain Lightning'), 'add picker lists them disabled: ' + dis.join());
+        ok(await until(() => $$('#lodial [data-dial]').map((b) => b.textContent).join() === 'Cautious,Balanced,Aggressive'), 'dial words');
       }],
     ],
     necro: [['side-loop class is read-only with the ceiling line', async () => {
