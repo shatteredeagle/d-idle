@@ -54,6 +54,10 @@ type deps struct {
 	Open           func(url string)
 	Tick           func() <-chan time.Time // dashboard token poll
 	Tables         func() (Tables, error)  // nil: the embedded gamefiles.json; tests pass tiny sizes
+	Stdin          io.Reader               // nil in tests: no wizard
+	Interactive    bool                    // Stdin is a terminal: the wizard may start by itself on a first run
+	Home           string
+	GOOS           string
 }
 
 func realDeps() deps {
@@ -75,8 +79,16 @@ func realDeps() deps {
 				fmt.Fprintln(os.Stderr, "didle: could not open a browser; open the address above yourself")
 			}
 		},
-		Tick: func() <-chan time.Time { return time.After(250 * time.Millisecond) },
+		Tick:  func() <-chan time.Time { return time.After(250 * time.Millisecond) },
+		Stdin: os.Stdin, Interactive: isTerminal(os.Stdin), GOOS: runtime.GOOS, Home: home(),
 	}
+}
+
+func home() string { h, _ := os.UserHomeDir(); return h }
+
+func isTerminal(f *os.File) bool {
+	fi, err := f.Stat()
+	return err == nil && fi.Mode()&os.ModeCharDevice != 0
 }
 
 func main() {
@@ -102,6 +114,9 @@ func run(ctx context.Context, args []string, d deps) int {
 		dry    = fl.Bool("dry-run", false, "print the resolved commands, start nothing")
 		open   = fl.Bool("open", false, "open the dashboard in the default browser")
 		grace  = fl.Duration("grace", DefaultGrace, "how long the bot may take to save the hero on stop")
+		setup  = fl.Bool("setup", false, "run the first-run questions again (change the game folder, hero or class)")
+		offer  = fl.Bool("offer-patch", false, "in the questions, offer to download the official patch when the game folder is not 1.14d (you still have to type the confirmation)")
+		rssMB  = fl.Int("d2d-rss-mb", DefaultRSSLimit>>20, "stop d2d when it stays above this many MB of memory (0 = no limit); the bot then restarts it")
 	)
 	if err := fl.Parse(args); err != nil {
 		return exitSetup
@@ -145,10 +160,6 @@ func run(ctx context.Context, args []string, d deps) int {
 		}
 		set.Class = &c
 	}
-	if set, err = set.Validate(); err != nil {
-		return fail(exitSetup, "%v", err)
-	}
-
 	load := d.Tables
 	if load == nil {
 		load = LoadTables
@@ -156,6 +167,22 @@ func run(ctx context.Context, args []string, d deps) int {
 	tables, err := load()
 	if err != nil {
 		return fail(exitFail, "%v", err)
+	}
+	// First run (or --setup): ask. Only on a terminal; a script that passes no game folder still gets the sentence.
+	if d.Stdin != nil && (*setup || d.Interactive && (set.Game == "" || set.Name == "")) {
+		w, err := newWizard(d, l.Data, tables, *offer)
+		if err != nil {
+			return fail(exitFail, "%v", err)
+		}
+		if set, err = w.Run(ctx, set); err != nil {
+			return fail(exitSetup, "%v", err)
+		}
+		if err := SaveSettings(setFile, set); err != nil {
+			return fail(exitFail, "cannot save the settings: %v", err)
+		}
+	}
+	if set, err = set.Validate(); err != nil {
+		return fail(exitSetup, "%v", err)
 	}
 	rep := CheckGame(os.DirFS(set.Game), tables)
 	fmt.Fprintf(d.Stdout, "game folder: %s (%s)\n", rep.Verdict, rep.Summary)
@@ -181,6 +208,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	if err != nil {
 		return fail(exitSetup, "%v", err)
 	}
+	withLibPath(&plan, filepath.Join(filepath.Dir(l.D2D), "lib"))
 	if *dry {
 		fmt.Fprint(d.Stdout, plan.Masked())
 		return exitOK
@@ -205,7 +233,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	defer os.Remove(stateFile)
 
 	logf := func(f string, a ...any) { fmt.Fprintf(d.Stderr, "didle: "+f+"\n", a...) }
-	if err := Run(ctx, d.NewRunner(filepath.Join(l.Data, "logs")), plan, RunOpts{Grace: *grace, Logf: logf}); err != nil {
+	if err := Run(ctx, d.NewRunner(filepath.Join(l.Data, "logs")), plan, RunOpts{Grace: *grace, Logf: logf, Watch: ProcWatch(uint64(max(*rssMB, 0))<<20, logf)}); err != nil {
 		return fail(exitFail, "%v (logs in %s)", err, filepath.Join(l.Data, "logs"))
 	}
 	return exitOK
@@ -266,4 +294,25 @@ func firstNonEmpty(ss ...string) string {
 		}
 	}
 	return ""
+}
+
+// withLibPath lets d2d find the libraries the bundle ships in d2d/lib (U: the fork's binary has no rpath for them
+// that has been checked; LD_LIBRARY_PATH works either way). The system's own path stays behind it.
+func withLibPath(p *Plan, lib string) {
+	if fi, err := os.Stat(lib); err != nil || !fi.IsDir() {
+		return
+	}
+	env := append([]string(nil), p.Bot.Env...)
+	val := lib
+	for i, e := range env {
+		if strings.HasPrefix(e, "LD_LIBRARY_PATH=") {
+			if rest := strings.TrimPrefix(e, "LD_LIBRARY_PATH="); rest != "" {
+				val += string(os.PathListSeparator) + rest
+			}
+			env = append(env[:i], env[i+1:]...)
+			break
+		}
+	}
+	env = append(env, "LD_LIBRARY_PATH="+val)
+	p.Bot.Env = env
 }
