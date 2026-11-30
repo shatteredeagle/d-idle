@@ -1,10 +1,13 @@
 ---
 id: TASK-1343
-title: 'loadoutlanes: the Loadout editor shows rows by lane with grip, keyboard and button reorder'
-status: Proposed
+title: >-
+  loadoutlanes: the Loadout editor shows rows by lane with grip, keyboard and
+  button reorder
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T04:18:00Z'
+updated_date: '2026-11-30T04:49:00Z'
 labels:
   - watch
   - feature

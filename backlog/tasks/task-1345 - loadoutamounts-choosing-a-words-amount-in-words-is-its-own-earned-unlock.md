@@ -1,10 +1,11 @@
 ---
 id: TASK-1345
 title: 'loadoutamounts: choosing a word''s amount in words is its own earned unlock'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T04:20:00Z'
+updated_date: '2026-11-30T04:49:00Z'
 labels:
   - watch
   - feature

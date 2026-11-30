@@ -1,10 +1,13 @@
 ---
 id: TASK-1344
-title: 'loadoutchips: condition-word chips with a picker showing owned, Learn and not-yet-earned words'
-status: Proposed
+title: >-
+  loadoutchips: condition-word chips with a picker showing owned, Learn and
+  not-yet-earned words
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T04:19:00Z'
+updated_date: '2026-11-30T04:49:00Z'
 labels:
   - watch
   - feature

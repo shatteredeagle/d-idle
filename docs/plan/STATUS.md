@@ -105,9 +105,6 @@
 | fam-town | proposed | - | `backlog/` | - |
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
-| loadoutlanes | proposed | - | `internal/watch/web/`<br>`internal/watch/loadoutui.go`<br>`internal/watch/loadoutapi.go`<br>`internal/watch/loadoutlanesjs_test.go`<br>`cmd/d2bot/loadoutwire.go`<br>`tools/uishots/`<br>`docs/loadout.md`<br>`docs/ui/loadout-lanes/` | - |
-| loadoutchips | proposed | - | `data/loadout/`<br>`internal/loadout/` | - |
-| loadoutamounts | proposed | - | `data/unlocks/`<br>`internal/loadoutwords/`<br>`cmd/d2bot/loadoutpanelswire.go`<br>`cmd/d2bot/loadoutpanelswire_test.go`<br>`internal/watch/loadoutpanels.go` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
