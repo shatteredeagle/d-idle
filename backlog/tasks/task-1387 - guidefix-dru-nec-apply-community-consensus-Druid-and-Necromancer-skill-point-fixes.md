@@ -25,6 +25,7 @@ owns:
   - "internal/leveler/necroapply_test.go"
   - "docs/classes/druid.md"
   - "docs/skill-proof-matrix.md"
+  - "internal/scenario/skillid_test.go"
   - "tools/provingground/scenarios/combatdrills.json"
   - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
