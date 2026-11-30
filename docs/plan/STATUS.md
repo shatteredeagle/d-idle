@@ -105,6 +105,7 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | manakit | proposed | - | `internal/bot/task.go`<br>`internal/bot/loop.go`<br>`internal/bot/beltfill_test.go`<br>`internal/task/route.go` | - |
+| pal12deaths | proposed | - | `docs/research/pal-seed12-deaths-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -222,6 +223,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dad2a1660 11-30 10:19 `Merge agent/pal12deaths: Merge branch 'main' into pal12deaths` (pal12deaths)
+- cc1cf9397 11-30 10:18 `Merge branch 'main' into pal12deaths` (-)
 - d34e947a6 11-30 10:09 `Merge agent/manakit: Merge branch 'main' into manakit` (manakit)
 - a0ef5b77c 11-30 10:07 `Merge branch 'main' into manakit` (-)
 - 99b19bb4f 11-30 09:53 `Merge branch 'main' into manakit` (-)
@@ -230,6 +233,4 @@
 - 1dc733bae 11-30 09:50 `Merge branch 'main' into hammernocast` (-)
 - 434ab6f88 11-30 09:50 `Merge branch 'main' into paladintomefix` (-)
 - 77d02c30e 11-30 09:25 `Merge branch 'main' into manakit` (-)
-- 447a8f2b2 11-30 09:25 `Merge agent/dpneed: Merge branch 'main' into dpneed` (dpneed)
-- 21bfa6d66 11-30 09:23 `Merge branch 'main' into dpneed` (-)
 <!-- statusgen:end -->
