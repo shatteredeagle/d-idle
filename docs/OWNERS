@@ -209,6 +209,7 @@ docs/inventory-actions.md  credit-runner  campaign1
 docs/knobs.md  credit-runner  cainfix3
 docs/live1.md  live-agent  live1
 docs/onboarding-tour.md  credit-runner  onboardtour
+docs/plan/data/  credit-runner  questpoints
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  credit-runner  sorcstall-rerun
 docs/probes/  live-agent  skp-amazon-default
@@ -272,6 +273,7 @@ docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
 internal/admit/  credit-runner  fix14
+internal/agency/testdata/  credit-runner  questpoints
 internal/arbiter/  credit-runner  fix14
 internal/arbiter/  live-agent  live1
 internal/bot  credit-runner  fix15
@@ -336,6 +338,7 @@ internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
 internal/nav/  credit-runner  summonerstall
 internal/plandata/  credit-runner  amazonbow
+internal/plandata/  credit-runner  questpoints
 internal/plandata/act2plan.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_leveling_normal30.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_summoner_endgame90.json  live-agent  epic-class-necromancer
