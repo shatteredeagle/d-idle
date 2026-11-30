@@ -286,7 +286,7 @@ func TestAttackIsOnlyWhatTheBuildHasPaidFor(t *testing.T) {
 		file  string
 		clvl  int
 		skill string
-	}{{"build-paladin-normal30-v2.json", 19, "Zeal"}, {"build-sorceress_normal30.json", 12, "Charged Bolt"}} {
+	}{{"build-paladin-normal30.json", 19, "Zeal"}, {"build-paladin-normal30-v2.json", 19, "Blessed Hammer"}, {"build-sorceress_normal30.json", 12, "Charged Bolt"}} {
 		s, err := SpecFromBuild(plandata.FS, c.file, c.clvl, ca)
 		if err != nil {
 			t.Fatal(err)
