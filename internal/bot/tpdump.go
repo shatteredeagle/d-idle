@@ -73,14 +73,18 @@ func (r *Runner) dumpTP(s *d2.Snapshot, verdict bool, cat combat.ItemClasser, st
 					raw = "no70"
 				}
 			}
-			portals = append(portals, fmt.Sprintf("%s class=%d where=%v addr=%#x counted=%d raw70=%s",
-				kind, u.Class, u.Item.Where, u.Addr, combat.PortalQty(u, cat, st), raw))
+			extra := ""
+			if d, ok := r.e.Read.(interface{ ItemExtraDump(uint32) string }); ok {
+				extra = " extras{" + d.ItemExtraDump(u.Addr) + "}"
+			}
+			portals = append(portals, fmt.Sprintf("%s class=%d where=%v addr=%#x counted=%d raw70=%s%s",
+				kind, u.Class, u.Item.Where, u.Addr, combat.PortalQty(u, cat, st), raw, extra))
 		}
 	}
 	decided := "none: no portal item in ContInventory with a positive count"
 	if src != nil {
 		decided = fmt.Sprintf("class=%d addr=%#x", src.Class, src.Addr)
 	}
-	r.e.Log.Info("inv-tp-dump", "why", reason, "area", s.Player.Area, "hastp", verdict, "decided_by", decided,
+	r.e.Log.Info("inv-tp-dump", "why", reason, "area", s.Player.Area, "hastp", verdict, "player_id", s.Player.ID, "player_addr", fmt.Sprintf("%#x", s.Player.Addr), "decided_by", decided,
 		"statsReader", st != nil, "portal_items", strings.Join(portals, "; "), "items", strings.Join(items, " "))
 }
