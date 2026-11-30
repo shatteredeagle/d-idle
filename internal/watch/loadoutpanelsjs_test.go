@@ -97,13 +97,13 @@ function fire(){L.forEach(function(f){f();});}
 				t.Fatalf("node: %v\n%s", err, b)
 			}
 			var out struct {
-				Intro, Head1, Head2, Presets, AdvOff, Lockcap, Msg, Dial, CautiousPressed, Word, Read, SavedMsg string
+				Intro, Head1, Head2, Presets, AdvOff, Lockcap, Msg, Dial, CautiousPressed, Word, Read, SavedMsg                        string
 				PvShown, Same1, Diff2, Custom, LockedDisabled, UnlockedDisabled, Restore, SurvShown, CustomShown, SaveEnabled, Numbers bool
-				Notes                                                                                                                 int
-				Applied                                                                                                               []map[string]any
-				AfterDismiss                                                                                                          []string
-				LastPost                                                                                                              map[string]any
-				Put                                                                                                                   map[string]any
+				Notes                                                                                                                  int
+				Applied                                                                                                                []map[string]any
+				AfterDismiss                                                                                                           []string
+				LastPost                                                                                                               map[string]any
+				Put                                                                                                                    map[string]any
 			}
 			lines := strings.Split(strings.TrimSpace(string(b)), "\n")
 			if err := json.Unmarshal([]byte(lines[len(lines)-1]), &out); err != nil {
