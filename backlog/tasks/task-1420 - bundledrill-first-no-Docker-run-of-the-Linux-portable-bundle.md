@@ -1,0 +1,48 @@
+---
+id: TASK-1420
+title: 'bundledrill: first no-Docker run of the Linux portable bundle'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-30T23:57:00Z'
+labels:
+  - ops
+  - drill
+dependencies: []
+priority: medium
+ordinal: 662000
+card: "bundledrill"
+no_milestone: "standalone app slice 3 drill"
+branch: agent/bundledrill
+lane: next
+owns:
+  - "docs/probes/bundle-drill-2026-11-30.md"
+exclusive:
+  - "d2d-lab-binary"
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Bundle assembled with didlepack from the fork binary; didle --check, wizard and real start run
+- [ ] #2 Hero in town, 20 minute play, stop, restart restores the save
+- [ ] #3 Open questions answered with V/U tags in the probe doc
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Tests run and named in result: (the exact commands)
+- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
+- [ ] #4 result: line filled
+- [ ] #5 evidence: line names the log line, scenario or drill
+- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+<!-- DOD:END -->
