@@ -332,8 +332,6 @@ internal/invdesk/mercverbs.go  credit-runner  uib9
 internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
-internal/loot/  credit-runner  pickitfix
-internal/lootrules/  credit-runner  pickitfix
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
 internal/nav/  credit-runner  summonerstall

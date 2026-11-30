@@ -1,10 +1,11 @@
 ---
 id: TASK-1403
 title: 'pickitfix: runeword base rows name only usable words'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T19:29:00Z'
+updated_date: '2026-11-30T19:43:00Z'
 labels:
   - bot
   - bot-fix
