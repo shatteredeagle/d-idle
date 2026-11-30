@@ -26,7 +26,7 @@ func TestFindLayout(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if l.Bot != "/opt/didle/bin/d2bot" || l.D2D != "/opt/didle/d2d/d2d" || l.Data != "/opt/didle/data" {
+	if l.Bot != "/opt/didle/bin/d2bot" || l.Daemon != "/opt/didle/d2d/d2d" || l.Data != "/opt/didle/data" {
 		t.Fatalf("layout %+v", l)
 	}
 	cases := map[string]struct {

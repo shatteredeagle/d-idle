@@ -137,7 +137,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		"D2BOT_DATA="+in.L.Data,
 		"XDG_CONFIG_HOME="+filepath.Join(in.L.Data, "config"),
 		"XDG_DATA_HOME="+filepath.Join(in.L.Data, "share"),
-		"D2D_SOCK="+sock, "D2D_BIN="+in.L.D2D, "D2D_DATA="+in.Game, "D2BOT_GAMEDIR="+in.Game,
+		"D2D_SOCK="+sock, "D2D_BIN="+in.L.Daemon, "D2D_DATA="+in.Game, "D2BOT_GAMEDIR="+in.Game,
 		"D2BOT_LADDER=1", "D2BOT_WATCH=1", "D2BOT_WATCH_VIDEO=1", "D2BOT_WATCH_VIDEO_SOURCE=tap",
 		"D2BOT_WATCH_ADDR="+watch, "D2BOT_WATCH_ANSWER_ADDR=127.0.0.1:"+strconv.Itoa(p.Answer),
 		"D2BOT_WATCH_ORIGIN="+origins, "D2BOT_WATCH_TOKEN_FILE="+token, "D2BOT_LADDER_STORE=shared",

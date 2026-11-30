@@ -28,14 +28,14 @@ const (
 
 // Layout holds the absolute paths of the bundled parts.
 type Layout struct {
-	Root, Bot, Tap, D2D, Data string
+	Root, Bot, Tap, Daemon, Data string
 }
 
 // FindLayout checks the bundle in fsys (rooted at the bundle folder; root is its real path) and returns the paths.
 // Every problem is one sentence naming the file; nothing is written.
 func FindLayout(fsys fs.FS, root string) (Layout, error) {
 	at := func(rel string) string { return filepath.Join(root, filepath.FromSlash(rel)) }
-	l := Layout{Root: root, Bot: at(relBot), Tap: at(relTap), D2D: at(relD2D), Data: at(relData)}
+	l := Layout{Root: root, Bot: at(relBot), Tap: at(relTap), Daemon: at(relD2D), Data: at(relData)}
 	for _, rel := range []string{relBot, relTap, relD2D} {
 		fi, err := fs.Stat(fsys, rel)
 		switch {

@@ -14,7 +14,7 @@ import (
 )
 
 func testLayout() Layout {
-	return Layout{Root: "/b", Bot: "/b/bin/d2bot", Tap: "/b/bin/d2dview", D2D: "/b/d2d/d2d", Data: "/b/data"}
+	return Layout{Root: "/b", Bot: "/b/bin/d2bot", Tap: "/b/bin/d2dview", Daemon: "/b/d2d/d2d", Data: "/b/data"}
 }
 
 func testInput(saved bool, class *int) PlanInput {
