@@ -1,10 +1,11 @@
 ---
 id: TASK-1413
 title: 'forkaudit: publication audit of the fork rebase-20261130 line'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T22:55:00Z'
+updated_date: '2026-11-30T23:08:00Z'
 labels:
   - d2d
   - research
