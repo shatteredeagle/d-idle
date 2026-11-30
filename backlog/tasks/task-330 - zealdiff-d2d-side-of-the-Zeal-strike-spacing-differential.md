@@ -16,6 +16,8 @@ priority: medium
 ordinal: 224000
 card: "zealdiff"
 branch: agent/zealdiff
+partial: true
+partial_reason: "AC 3 is fork-side (needs the private d2d fork and a worker-host rerun); superseded by TASK-392 (upstream 276f85c0 carries the fix)"
 owns:
   - "tools/emu/zd_*"
 exclusive: []
