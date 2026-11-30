@@ -1,0 +1,84 @@
+# Stand-alone app on Windows (offline parts)
+
+> status: current (card winport, 2026-11-30). Continues [standalone-bundle.md](standalone-bundle.md) and [standalone-bundle2.md](standalone-bundle2.md); decision D2 of the [research doc](research/standalone-app-2026-11-30.md) (Linux, then Windows, then macOS). Tags: V = verified by a Linux test or a cross-compile named here, S = secondary (a doc or Microsoft documentation, named), U = unverified, needs a Windows machine. Nothing here ran on Windows, started d2d or touched the network. No d2d source or patch is in this repo.
+
+## 1. What is proven
+
+| Claim | Proof |
+|---|---|
+| `didlebundle` and `didlepack` vet and build for Windows (and vet for macOS) | V `GOOS=windows go vet ./cmd/didlebundle ./cmd/didlepack`, `GOOS=windows go build` of both, `GOOS=darwin go vet` of both |
+| Layout check on Windows wants `bin/d2bot.exe`, `bin/d2dview.exe`, `d2d/d2d.exe`, no execute bit needed; the Linux names are refused there and the other way round | V `TestFindLayoutWindows` |
+| `PATH` (any case) is prefixed with the library folder with `;`; `LD_LIBRARY_PATH` stays on Linux | V `TestWithLibPath` |
+| Browser opener, icacls arguments, run folder without a uid, `.exe` suffix | V `TestPlatformHelpers`, `TestAclArgs`, `TestRunDirWithoutUID` |
+| `JOBOBJECT_EXTENDED_LIMIT_INFORMATION` has the x64 size (144 bytes) and offsets | V `TestJobObjectLayout` (S size from winnt.h) |
+| `didlepack --os windows` writes `.exe` names and puts the DLLs next to `d2d.exe`; `--zip` is deterministic (sorted, fixed 1980 time, slash names, folder entries) | V `TestAssembleWindows`, `TestWriteZip`, `TestRunFlagsZipWindows` |
+
+Everything that calls Windows (`proc_windows.go`, `lock_windows.go`) compiles but has never run: U.
+
+## 2. Audit: Linux assumptions and what was done
+
+| Area | Linux today | Windows (this slice) |
+|---|---|---|
+| Single-instance lock | `flock` (`lock_unix.go`) | `CreateFile` with share mode 0, released by the kernel at process end (`lock_windows.go`); a sharing violation gives the same "already running" sentence. U |
+| Orphan control | `Pdeathsig` SIGTERM + `Setpgid` (`proc_linux.go`) | one Job Object with kill-on-close for the launcher; each child is assigned after start (`proc_windows.go`). A grandchild forked before the assignment would escape; d2bot starts d2d late, so the window is closed in practice. U |
+| Graceful stop | SIGTERM to the child | `os.Process.Signal` cannot send Interrupt on Windows. The child gets its own process group and the launcher sends CTRL_BREAK with `GenerateConsoleCtrlEvent`; Go delivers it as `os.Interrupt`, which d2bot and d2dview already handle (S `signal.NotifyContext` in both). Needs the launcher to own a console; without one the child is killed instead and the hero is not saved. U |
+| Signals in the launcher | `SIGINT`, `SIGTERM` | Ctrl+C is SIGINT. Closing the console window sends CTRL_CLOSE and Windows ends the process after about 5 s, far below the 45 s grace: closing the window kills the launcher and the job then kills d2d without a save. Tell users to press Ctrl+C. U |
+| Control channel | AF_UNIX socket (`d2d.sock`, tap `.ctl`) | Windows 10 1803+ has AF_UNIX and upstream d2d merged a Windows control channel (PR #488, S research doc section 5); Go's `net` "unix" works on Windows. The path limit is the same 108 (we keep 96): `%TEMP%` of a long user name can exceed it, then the launcher says so and `XDG_RUNTIME_DIR` can point to a short folder. U |
+| Run folder | `$XDG_RUNTIME_DIR` or `/tmp/didle-<uid>` | `%TEMP%\didle-<hash>` (no uid on Windows) |
+| Libraries | `LD_LIBRARY_PATH` with `d2d/lib` | the loader searches the exe's folder first, so `didlepack --os windows` puts the DLLs in `d2d/`; the launcher also prefixes `PATH` with `d2d/lib` when that folder exists. U |
+| Token and state files | mode 0600, folders 0700 | Windows ignores the mode. After writing, `icacls <path> /inheritance:r /grant:r DOMAIN\USER:F` (folders `(OI)(CI)F`); best effort, failure is silent because profile folders are private already. The portable folder on another drive may inherit wider rights, which is why the data folder is secured too. U |
+| Memory watchdog | reads `/proc` | not available: no sample, no recycle. `--d2d-rss-mb` has no effect on Windows yet (a sampler via `QueryWorkingSetEx` or the job's memory limit is a later slice). |
+| Open browser | `xdg-open` | `rundll32 url.dll,FileProtocolHandler URL` (no shell parses the `&` of the token URL) |
+| Packaging | `.tar.gz` | `.zip` (`--zip`); modes are meaningless on Windows and kept at 0755 / 0644 |
+| Executable bit check | refuses a file without it | skipped; `.exe` names instead |
+| Subsystem | n/a | `didle.exe` is a console program (the wizard reads stdin). Children inherit the console; `d2d.exe` should be a console or GUI build with the SDL dummy video driver, no window of its own. U |
+| Atomic state file | write temp, rename | `os.Rename` replaces on Windows; fails only while another process holds the target open. U |
+
+## 3. Runtime layout (Windows)
+
+```
+didle-0.1.0\
+  didle.exe
+  bin\d2bot.exe  bin\d2dview.exe
+  d2d\d2d.exe
+  d2d\SDL3.dll  d2d\OpenAL32.dll  d2d\zlib1.dll  d2d\bz2.dll   (names and the list: U, see below)
+  licenses\  SOURCE.txt  VERSION
+  data\       (created at first run; --data or DIDLE_DATA moves it)
+```
+
+The DLL list follows the Linux `ldd` of the fork build (SDL3, OpenAL, zlib, bzip2, S standalone-bundle2.md section 1). The real list and file names come from the fork's Windows CI artifact (MSVC builds may link zlib and bzip2 statically and need the VC++ runtime DLLs, or build static): take them from the artifact's own dependency list (`dumpbin /dependents d2d.exe`) and pass each as `--lib`. U until that artifact exists; the fork line has never been built with MSVC (S research doc section 5).
+
+Assemble and pack (host can be Linux; the binaries come from CI):
+
+```
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -o OUT/in/didle.exe ./cmd/didlebundle   # and d2bot, d2dview
+go run ./cmd/didlepack --os windows --out OUT/didle-0.1.0 --version 0.1.0 \
+  --didle OUT/in/didle.exe --d2bot OUT/in/d2bot.exe --d2dview OUT/in/d2dview.exe --d2d OUT/in/d2d.exe \
+  --lib OUT/in/SDL3.dll --lib OUT/in/OpenAL32.dll ... --licenses LICDIR \
+  --d2d-repo https://... --d2d-commit <40 hex> --bot-repo https://... --bot-commit <40 hex> --zip OUT/didle-0.1.0.zip
+```
+
+## 4. SmartScreen and signing
+
+Decision D7: no code signing for now. An unsigned `.exe` downloaded in a browser carries the Mark of the Web and Windows SmartScreen shows "Windows protected your PC"; the user picks "More info", "Run anyway". A zip extracted by Explorer keeps the mark on the files. A process that drives another through a socket and a Job Object looks like malware to heuristics, so antivirus false positives are likely (S research doc risk 3). The release page must say this in one sentence and publish the SHA-256 of the zip. Signing (and whether Smart App Control blocks it outright on a fresh Windows 11) is a later decision. U.
+
+## 5. First-slice drill on a real Windows box
+
+Needs Windows 10 1803 or later (AF_UNIX), a legal Diablo II 1.14d folder, and the fork's Windows `d2d.exe` with its DLLs. Record every step as pass, fail or note.
+
+1. Unzip to a short path without spaces (`C:\didle`), then again under a long path (`C:\Users\<long name>\Downloads\...`) to see the socket path message.
+2. `didle.exe --check`: bundle ok, game folder verdict printed.
+3. `didle.exe --dry-run`: commands use `.exe`, tokens masked (the dry run does not print `PATH`).
+4. First run in a console: wizard, game folder, hero name; start; dashboard opens in the browser (`--open`).
+5. Check the socket exists in `%TEMP%\didle-*` and d2d answers (the dashboard shows frames, or `d2d.log` in `data\logs` shows the channel connected).
+6. Second `didle.exe` against the same data folder is refused with the "already running" sentence; kill the first with Task Manager and the second starts (no stale lock).
+7. Press Ctrl+C: log shows the bot saving first, then the tap; both exit within the grace; the `.d2s` timestamp changed. Repeat from a launcher started WITHOUT a console (Task Scheduler) and note whether the save still happens.
+8. Close the console window with the X: note what happens to d2d and the save (expected: killed, no save).
+9. Kill `didle.exe` from Task Manager: d2d and d2bot must be gone within seconds (Job Object).
+10. `icacls data\watch.token`: only the current user listed.
+11. 20 minutes of play, then quit; note d2d memory (no watchdog on Windows) and any antivirus or SmartScreen prompt, with the exact wording.
+12. Zip check: SHA-256 of two `didlepack --zip` runs of the same folder match.
+
+## 6. Not done
+
+Windows memory sampler, signing, an installer, a console-less launcher mode (GUI subsystem with a tray), the update path (a running exe cannot be overwritten: replace on restart), macOS. Dead end considered: `cmd /c start` for the browser (shell parsing of `&` in the token URL).
