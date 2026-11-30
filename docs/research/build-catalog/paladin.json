@@ -1,0 +1,2405 @@
+[
+ {
+  "id": "paladin-hammerdin-blessed-hammer",
+  "name": "Hammerdin (Blessed Hammer)",
+  "aliases": [
+   "Hammerdin",
+   "Hdin",
+   "Blessed Hammer Paladin"
+  ],
+  "summary": "The standard Paladin endgame build: Blessed Hammer spirals magic damage around the hero with Concentration up, Holy Shield for block, Vigor and Blessed Aim as hammer synergies. Almost no immunes, strong all-round farmer.",
+  "roles": [
+   "farm",
+   "mf",
+   "clear",
+   "boss",
+   "hardcore"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "magic",
+   "kiting",
+   "tanky",
+   "mana-hungry",
+   "early-online",
+   "teleport"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Hammer is a fast-click skill and auras are free, but the spiral needs the hero to stand in the pack and the plan data has no positioning model; Holy Shield needs Charge as a prerequisite point (Charge itself is not needed to fight). Hammer and Concentration were RED in the 2026-11-29 paladin proof only because the run never reached clvl 18."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 18,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 17,
+    "skills": [
+     "Might",
+     "Sacrifice",
+     "Resist Fire",
+     "Holy Fire",
+     "Zeal"
+    ],
+    "note": "generic Holy Fire melee line as in the leveling guides: Might and Sacrifice 1, Resist Fire 3 until clvl 6, Holy Fire 6 to 11, Zeal 1 at clvl 12, rest in Holy Fire"
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 30,
+    "skills": [
+     "Holy Bolt",
+     "Blessed Hammer",
+     "Blessed Aim",
+     "Concentration",
+     "Vigor"
+    ],
+    "note": "respec at clvl 18 when Blessed Hammer unlocks (Holy Bolt prerequisite), then every point into Blessed Hammer with Concentration on while casting; Holy Shield from clvl 24"
+   }
+  ],
+  "endgame_allocation": {
+   "Blessed Hammer": 20,
+   "Vigor": 20,
+   "Blessed Aim": 20,
+   "Concentration": 20,
+   "Holy Shield": 20
+  },
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Heart of the Oak or Void weapon, Call to Arms on the swap",
+   "Herald of Zakarum or Spirit shield",
+   "Enigma",
+   "Harlequin Crest or Hellwarden's Will",
+   "Magefist or Trang-Oul's Claws",
+   "Arachnid Mesh or Gheed's Wager",
+   "Mara's Kaleidoscope",
+   "Stone of Jordan rings",
+   "Paladin combat skill grand charms"
+  ],
+  "runewords": [
+   {
+    "name": "Heart of the Oak",
+    "ladder_only": false
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Enigma",
+    "ladder_only": false
+   },
+   {
+    "name": "Call to Arms",
+    "ladder_only": false
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Desert Guard with Holy Freeze (Nightmare defensive) wielding Insight for Meditation mana; Treachery or Fortitude body armor, Andariel's Visage helm (Maxroll, Icy Veins, D2Runewizard agree).",
+  "strengths": [
+   "hits almost everything because the damage is magic",
+   "no aiming needed, hammers spiral out",
+   "good in group play and Chaos Sanctuary (150 percent vs undead and demons)",
+   "very tanky with max block"
+  ],
+  "weaknesses": [
+   "magic-immune monsters need Smite or the mercenary",
+   "poor in narrow corridors, hammers vanish on walls",
+   "mana hungry until Insight or Spirit",
+   "unplayable as a hammer build before clvl 18"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll, Blessed Hammer Paladin (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/blessed-hammer-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Blessed Hammer Paladin (Hammerdin)",
+    "url": "https://www.icy-veins.com/d2/blessed-hammer-paladin-hammerdin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "D2Runewizard, Hammerdin Paladin Build Guide",
+    "url": "https://d2runewizard.com/guides/hammerdin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Maxroll fine-tunes with 1 point each in Holy Shield, Cleansing, Redemption and Fanaticism and lists Resist Lightning last; Icy Veins puts 20 in Holy Shield. Normal-difficulty gear is not covered by the guides; see the budget entry. D2R only: Hellwarden's Will, Sling (D2R 2.4+ items) and the Renewed Black Cleft sunder charm.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-hammerdin-budget",
+  "name": "Hammerdin, budget and starter gear",
+  "aliases": [
+   "Starter Hammerdin",
+   "Spirit-Stealth-Lore Hammerdin"
+  ],
+  "summary": "The same Blessed Hammer skills on cheap runewords: Spirit sword and shield, Stealth armor, Lore helm, rings with faster cast and mana. Clears Normal and most of Nightmare before real gear arrives.",
+  "roles": [
+   "leveling",
+   "farm"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "magic",
+   "budget",
+   "mana-hungry",
+   "early-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "same skill set as the full Hammerdin; Spirit is ladder-only so an offline single-player run may not have it without a workaround (Almar's)."
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 18,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 17,
+    "skills": [
+     "Might",
+     "Zeal",
+     "Holy Fire"
+    ],
+    "note": "melee Paladin with Might or Holy Fire until the hammer unlocks (D2Runewizard: levels 1 to 17 Might plus Zeal or Holy Fire)"
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 29,
+    "skills": [
+     "Blessed Hammer",
+     "Concentration"
+    ],
+    "note": "switch to Hammer plus Concentration; D2Runewizard says max Hammer and synergies from 30"
+   }
+  ],
+  "endgame_allocation": {
+   "Blessed Hammer": 20,
+   "Vigor": 20,
+   "Blessed Aim": 20,
+   "Concentration": 20
+  },
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Spirit sword and shield (75 percent cast rate)",
+   "Stealth in a body armor",
+   "Lore helm",
+   "Ancient's Pledge shield (budget)",
+   "Skin of the Vipermagi (mid)",
+   "Nightsmoke belt (budget)"
+  ],
+  "runewords": [
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Lore",
+    "ladder_only": false
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Insight on the Act 2 Holy Freeze mercenary as early as possible (D2Runewizard).",
+  "strengths": [
+   "cheap runewords",
+   "reaches 75 percent faster cast rate"
+  ],
+  "weaknesses": [
+   "low damage until the +skills pieces arrive",
+   "mana limited"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "D2Runewizard, Hammerdin Paladin Build Guide",
+    "url": "https://d2runewizard.com/guides/hammerdin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll, Blessed Hammer Paladin (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/blessed-hammer-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Gear tiers are one source (D2Runewizard); Maxroll's Starter variant for Hammerdin was listed but its gear tab was not readable. Ancient's Pledge is a Nightmare-level rune shield; clvl and rune availability in Normal not checked (U).",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-hammerdin-max-damage-leveling",
+  "name": "Max Damage Hammerdin (no-respec leveling, 2005)",
+  "aliases": [
+   "captain_bogus Hammerdin",
+   "Hammerdin without melee"
+  ],
+  "summary": "Classic-era guide: skip melee skills, bank points, then drop everything into Blessed Hammer from clvl 18 so hammer damage is maximal at every level; no respec. Mana is starved early and the guide leans on leech and set gear.",
+  "roles": [
+   "leveling",
+   "farm"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "magic",
+   "no-respec",
+   "mana-hungry",
+   "early-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "no attack skill until clvl 18 beyond plain attack with Might and one Smite point; hard on a bot that needs a working attack loop from clvl 1."
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 18,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 17,
+    "skills": [
+     "Might",
+     "Prayer",
+     "Smite",
+     "Holy Bolt",
+     "Defiance",
+     "Charge",
+     "Blessed Aim",
+     "Cleansing"
+    ],
+    "note": "one point each in Might, Prayer, Smite, Holy Bolt, Defiance, Charge, Blessed Aim and Cleansing, save the rest, add Blessed Aim each level from 13 to 17; plain attack with Might meanwhile"
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 38,
+    "skills": [
+     "Blessed Hammer",
+     "Concentration",
+     "Vigor",
+     "Blessed Aim",
+     "Holy Shield",
+     "Meditation"
+    ],
+    "note": "Hammer, Concentration, Vigor, Blessed Aim at 18 and 19; Hammer every level 20 to 23; Holy Shield and Meditation at 24; max Hammer by about 38, then alternate Concentration and a synergy to about clvl 70"
+   }
+  ],
+  "endgame_allocation": {
+   "Blessed Hammer": 20,
+   "Concentration": 20,
+   "Vigor": 20,
+   "Blessed Aim": 20
+  },
+  "stats": {
+   "strength": "30 by clvl 15, 60 by clvl 29, 89 by clvl 42 (Herald of Zakarum)",
+   "dexterity": "just enough for 75 percent block with Holy Shield (guide table: 30 at clvl 10, 77 at clvl 42)",
+   "vitality": "everything else",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Khalim's Will early",
+   "Death's Hand and Death's Sash set",
+   "Cathan's Seals rings",
+   "Tarnhelm, Eye of Etlich, Treads of Cthon",
+   "Stealth armor at clvl 17",
+   "Rusthandle grand scepter at clvl 18",
+   "Magefist then Frostburn gloves",
+   "Rhyme bone shield",
+   "Herald of Zakarum at clvl 42",
+   "Harlequin Crest, Mara's Kaleidoscope"
+  ],
+  "runewords": [
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Rhyme",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Not covered in the article.",
+  "strengths": [
+   "highest hammer damage per level by the guide's own model",
+   "built from 1.09 era items that need no ladder"
+  ],
+  "weaknesses": [
+   "very weak and mana starved before clvl 18",
+   "formulas come from the author's own approximation (1.09/1.10), not rechecked on 1.14d (U)",
+   "assumes mule-supplied Khalim's Will"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo, Max Damage Hammerdin (Rush, 2005)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-max-damage-hammerdin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "The article dates to February 2005 (1.09/1.10). Synergy and Concentration numbers differ from 1.14d; treat the order as a historical option, not a spec. Explains why the community later preferred a melee line plus an 18 respec.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-zealot-fanaticism",
+  "name": "Zealot (Zeal plus Fanaticism)",
+  "aliases": [
+   "Zealot",
+   "Zealadin",
+   "Physical Zealot"
+  ],
+  "summary": "Zeal's five fast hits with Fanaticism, Sacrifice and Holy Shield; all physical damage with crushing blow and life leech. Strong single-target and Uber killer, weaker in dense areas.",
+  "roles": [
+   "boss",
+   "uber",
+   "farm",
+   "mf"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "physical",
+   "tanky",
+   "late-online"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 4,
+   "notes": "Zeal was GREEN 3 of 3 in the 2026-11-29 paladin proof, melee only, one attack key, auras free. Fanaticism (clvl 30) and Holy Shield (needs Charge prerequisite) arrive late; Charge need not be cast."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Might",
+     "Sacrifice",
+     "Resist Fire",
+     "Holy Fire",
+     "Zeal"
+    ],
+    "note": "Icy Veins: Holy Fire line with Zeal at clvl 12, all remaining points to Holy Fire"
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 40,
+    "skills": [
+     "Zeal",
+     "Sacrifice",
+     "Fanaticism",
+     "Holy Shield"
+    ],
+    "note": "Icy Veins: respec at clvl 30 when Fanaticism unlocks; Maxroll maxes Zeal, Fanaticism, Sacrifice, Holy Shield in that order"
+   }
+  ],
+  "endgame_allocation": {
+   "Zeal": 20,
+   "Sacrifice": 20,
+   "Holy Shield": 20,
+   "Fanaticism": 20
+  },
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Grief Phase Blade (Icy Veins) or other fast weapon with crushing blow",
+   "Exile or Herald of Zakarum shield",
+   "Fortitude body armor",
+   "Guillaume's Face",
+   "Gore Rider boots",
+   "Verdungo's Hearty Cord",
+   "Highlord's Wrath amulet",
+   "Raven Frost ring",
+   "Call to Arms on the swap"
+  ],
+  "runewords": [
+   {
+    "name": "Fortitude",
+    "ladder_only": null
+   },
+   {
+    "name": "Call to Arms",
+    "ladder_only": false
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Might or Holy Freeze Desert Guard with Insight; Maxroll also names an Act 5 Frenzy or Bash mercenary with Lawbringer for Decrepify.",
+  "strengths": [
+   "no real immunity wall (physical only, Decrepify or Bone Break help)",
+   "fast, fun, solid single target",
+   "affordable starter version"
+  ],
+  "weaknesses": [
+   "poor area damage",
+   "dangerous melee play",
+   "weapon dependent"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll, Zeal Paladin (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/zeal-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Zealot Paladin",
+    "url": "https://www.icy-veins.com/d2/zealot-paladin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Charge is named by Maxroll as a mobility skill (starter takes 1 point plus Smite) but the build does not need it to fight. D2R only: Phase Blade speed tooling, Teleport Charge staff trick, Lawbringer merc Decrepify details; Bone Break is a D2R S16 item.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-zealot-starter",
+  "name": "Zealot, starter gear",
+  "aliases": [
+   "Starter Zealer"
+  ],
+  "summary": "Maxroll's low-budget Zealot: an upgraded Butcher's Pupil or Unbending Will in the main hand and cheap Resist and life gear, enough to farm starter areas in Nightmare and Hell at one player.",
+  "roles": [
+   "leveling",
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "physical",
+   "budget",
+   "late-online",
+   "teleport"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 4,
+   "notes": "same attack loop as the standard Zealot, lower gear bar; Teleport on a charge staff is optional."
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Might",
+     "Sacrifice",
+     "Holy Fire",
+     "Zeal"
+    ],
+    "note": "Holy Fire melee line, Maxroll's leveling guide to clvl 75"
+   }
+  ],
+  "endgame_allocation": {
+   "Zeal": 20,
+   "Fanaticism": 20,
+   "Sacrifice": 20,
+   "Holy Shield": 20,
+   "Smite": 1,
+   "Charge": 1,
+   "Cleansing": 1,
+   "Vigor": 1
+  },
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "upgraded Butcher's Pupil or Unbending Will",
+   "Smoke body armor",
+   "Crown of Thieves helm",
+   "Teleport charge staff on the swap"
+  ],
+  "runewords": [
+   {
+    "name": "Oath",
+    "ladder_only": null
+   },
+   {
+    "name": "Treachery",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 5 Frenzy with two 1-handed Lawbringers or Bash with one 2-handed; an Act 2 Might Insight mercenary also works (Maxroll).",
+  "strengths": [
+   "cheap",
+   "reaches Uber-capable damage with upgrades"
+  ],
+  "weaknesses": [
+   "needs resist and life gear to survive Hell",
+   "mercenary must stay alive"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll, Zeal Paladin (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/zeal-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Act 5 mercenaries and Lawbringer-based plans are D2R details; the Lawbringer runeword is ladder in 1.14d (U, not in the Almar's lists read). Unbending Will and Oath ladder flag: Oath is ladder per Almar's, Unbending Will not checked.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-holy-fire-zealot",
+  "name": "Holy Fire Zealot",
+  "aliases": [
+   "Holy Fire Paladin",
+   "Fire Zealot"
+  ],
+  "summary": "Zeal with a Holy Fire aura: fire damage on hit plus a radial burn that hurts everything near the hero. Same line as the leveling build, kept to the end; needs an answer for fire immunes.",
+  "roles": [
+   "farm",
+   "clear",
+   "leveling"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "fire",
+   "physical",
+   "tanky",
+   "early-online"
+  ],
+  "leveling_viability": 4,
+  "bot_suitability": {
+   "score": 4,
+   "notes": "Holy Fire and Zeal are both V live (GREEN 2 of 3 and 3 of 3 in the 2026-11-29 proof). Auto aura swap for fire immunes (Fanaticism) would need a rule."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 6,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 11,
+    "skills": [
+     "Might",
+     "Sacrifice",
+     "Resist Fire",
+     "Holy Fire"
+    ],
+    "note": "Might at 2, Sacrifice 3, Resist Fire 4 to 5, Holy Fire from 6 (all sources)"
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 30,
+    "skills": [
+     "Zeal",
+     "Holy Fire",
+     "Resist Fire"
+    ],
+    "note": "Zeal at clvl 12 as the attack, Holy Fire kept growing (Maxroll Paladin Leveling and Icy Veins)"
+   }
+  ],
+  "endgame_allocation": {
+   "Holy Fire": 20,
+   "Resist Fire": 20,
+   "Salvation": 20,
+   "Zeal": 20,
+   "Sacrifice": 20,
+   "Holy Shield": 1,
+   "Vigor": 1,
+   "Fanaticism": 1,
+   "Cleansing": 1
+  },
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Hexfire or Hand of Justice style fire weapon (Maxroll upgraded Hexfire with Shael)",
+   "Bulwark",
+   "Raven Frost",
+   "Angelic Halo and Wings",
+   "Gore Rider boots",
+   "Exile for life tap"
+  ],
+  "runewords": [
+   {
+    "name": "Treachery",
+    "ladder_only": false
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Budget: Insight plus Treachery with a life-leech helm; keep him close so Conviction applies on the standard version (Maxroll).",
+  "strengths": [
+   "levels fast and works with no respec",
+   "radial damage even when not swinging",
+   "very tanky with fire resist cap"
+  ],
+  "weaknesses": [
+   "fire immunes need Fanaticism and the mercenary",
+   "ranged attackers",
+   "weak on high player counts"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll, Holy Fire Paladin (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/holy-fire-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll, Paladin Leveling (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/paladin-leveling",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Paladin Fastest Leveling Build",
+    "url": "https://www.icy-veins.com/d2/paladin-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Maxroll rates this build lowest of its Paladin endgame builds and says starter gear struggles in Hell. Charge and Teleport are mobility only. D2R only: Flame Rift charm (sets immune fire to 95 percent), Angelic Halo and Wings are classic.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-dragon-hand-of-justice",
+  "name": "Dragon Paladin (Dragon and Hand of Justice)",
+  "aliases": [
+   "Dragadin",
+   "Double Dragon Paladin"
+  ],
+  "summary": "Item-driven Holy Fire: a Hand of Justice weapon and Dragon armor and shield provide very high-level Holy Fire so the hero just walks into packs; Conviction from the aura slot. Expensive, best at low player counts.",
+  "roles": [
+   "farm",
+   "clear"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "fire",
+   "tanky",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "simple walk-in play once geared; requires aura switching to Conviction and rare runewords, and Hell-tier gear no bot run will have."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 60,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 60,
+    "skills": [
+     "Holy Fire",
+     "Zeal"
+    ],
+    "note": "generic Holy Fire leveling; gear carries the build"
+   }
+  ],
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Hand of Justice weapon",
+   "Dragon armor",
+   "Dragon shield",
+   "Conviction aura active"
+  ],
+  "runewords": [
+   {
+    "name": "Dream",
+    "ladder_only": true
+   }
+  ],
+  "mercenary": "Maxroll: a mercenary with two Dragons and a Hand of Justice for static field at higher player counts.",
+  "strengths": [
+   "cows die in a few ticks at /players 1 (Maxroll)",
+   "Conviction on the hero"
+  ],
+  "weaknesses": [
+   "very high currency cost",
+   "low player counts only",
+   "fire immune monsters"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll, Holy Fire Paladin (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/holy-fire-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Diablo Wiki, Paladin (Wayback 2022 of diablo2.diablowiki.net/Paladin)",
+    "url": "https://web.archive.org/web/2022/https://diablo2.diablowiki.net/Paladin",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Dragon and Hand of Justice are ladder runewords in 1.14d (Almar's lists read do not include them, so ladder_only is not set for them above; Dream shown only because the wiki mentions Auradin gear). Treat the gear as U for an offline character. Wiki defines Dragon Paladin as Holy Fire from gear.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-holy-freeze-zealot",
+  "name": "Holy Freeze Zealot (Freezadin)",
+  "aliases": [
+   "Freezadin",
+   "Frost Zealot",
+   "Holy Freeze Paladin"
+  ],
+  "summary": "Zeal build that slows nearly every monster with Holy Freeze (Resist Cold and Salvation as synergies), making melee on groups far safer; optional Fanaticism if the Doom weapon supplies the Holy Freeze aura.",
+  "roles": [
+   "farm",
+   "hardcore",
+   "clear"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "cold",
+   "physical",
+   "tanky",
+   "early-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Zeal loop is proven; Holy Freeze is only an upkeep aura (no driver for slow-aware logic) and the build starts at clvl 18 so needs the same generic leveling first."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 18,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 17,
+    "skills": [
+     "Might",
+     "Sacrifice",
+     "Resist Fire",
+     "Holy Fire",
+     "Zeal"
+    ],
+    "note": "Icy Veins: Might, Sacrifice, 3 Resist Fire, 6 Holy Fire to clvl 11, Zeal at 12"
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 30,
+    "skills": [
+     "Holy Freeze",
+     "Resist Cold",
+     "Salvation",
+     "Zeal",
+     "Sacrifice"
+    ],
+    "note": "respec at clvl 18 or when ready; Holy Freeze needs Holy Fire (reqLevel 18)"
+   }
+  ],
+  "endgame_allocation": {
+   "Sacrifice": 20,
+   "Zeal": 20,
+   "Fanaticism": 20,
+   "Holy Freeze": 20,
+   "Resist Cold": 20,
+   "Salvation": 20,
+   "Holy Shield": 1
+  },
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Doom weapon (Holy Freeze, optional)",
+   "Exile or Herald of Zakarum",
+   "Fortitude",
+   "Crown of Ages with Rainbow Facets",
+   "Laying of Hands",
+   "Gore Rider",
+   "Verdungo's Hearty Cord",
+   "Raven Frost"
+  ],
+  "runewords": [
+   {
+    "name": "Fortitude",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Might Desert Guard with Infinity, or an Act 1 Rogue with a Faith bow if you do not use Fanaticism yourself.",
+  "strengths": [
+   "slows nearly all monsters",
+   "safer than any other melee build (Icy Veins)",
+   "works on a budget or with top gear"
+  ],
+  "weaknesses": [
+   "cannot start before clvl 18",
+   "damage lower than a pure Fanaticism Zealot"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins, Holy Freeze Zealot Paladin (Freezadin)",
+    "url": "https://www.icy-veins.com/d2/holy-freeze-zealot-paladin-freezadin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Paladin Class and Builds",
+    "url": "https://www.icy-veins.com/d2/paladin-class-and-builds",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Diablo Wiki, Paladin (Wayback 2022 of diablo2.diablowiki.net/Paladin)",
+    "url": "https://web.archive.org/web/2022/https://diablo2.diablowiki.net/Paladin",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Maxroll has no Holy Freeze Zealot guide (its Hammerdin and Smiter use a Holy Freeze mercenary instead). Doom and Infinity are ladder runewords in D2R and 1.14d (Almar's lists read confirm Infinity is ladder only; Doom not listed there).",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-dream-zealot-tesladin",
+  "name": "Dream Zealot (Tesladin)",
+  "aliases": [
+   "Tesladin",
+   "Dream Paladin",
+   "Holy Shock Zealot"
+  ],
+  "summary": "Zeal build whose Holy Shock aura comes from a Dream helm and Dream shield (level 30 aura with Resist Lightning and Salvation synergies); passive lightning damage plus physical Zeal, with Conviction or Fanaticism in the free slot.",
+  "roles": [
+   "farm",
+   "mf",
+   "uber",
+   "boss"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "lightning",
+   "physical",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "needs two Jah-tier Dream runewords and a clvl 65 hero; fine to simulate but unrealistic offline."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 65,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 64,
+    "skills": [
+     "Might",
+     "Sacrifice",
+     "Holy Fire",
+     "Zeal"
+    ],
+    "note": "generic Holy Fire leveling; Dream gear requires clvl 65 (Icy Veins)"
+   }
+  ],
+  "endgame_allocation": {
+   "Sacrifice": 20,
+   "Resist Lightning": 20,
+   "Zeal": 20,
+   "Salvation": 20,
+   "Holy Shield": 1,
+   "Fanaticism": 20
+  },
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Dream helm and Dream shield",
+   "Grief Phase Blade",
+   "Fortitude",
+   "Laying of Hands",
+   "Gore Rider",
+   "Verdungo's Hearty Cord",
+   "Highlord's Wrath",
+   "Lightning sunder charm (D2R)"
+  ],
+  "runewords": [
+   {
+    "name": "Dream",
+    "ladder_only": true
+   },
+   {
+    "name": "Fortitude",
+    "ladder_only": null
+   },
+   {
+    "name": "Call to Arms",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 Might Desert Guard with The Reaper's Toll (Maxroll) or Infinity; Act 1 Faith rogue if Conviction is the aura (Icy Veins).",
+  "strengths": [
+   "huge combined lightning and physical output",
+   "any aura can fill the free slot"
+  ],
+  "weaknesses": [
+   "requires 2 Jah runes minimum",
+   "lightning immunes without Conviction",
+   "dangerous playstyle"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll, Dream Paladin (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/dream-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Dream Zealot Paladin",
+    "url": "https://www.icy-veins.com/d2/dream-zealot-paladin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Almar's Guides, The Best Rune Words (ladder flags)",
+    "url": "https://almarsguides.com/computer/games/diablo2/misc/runewords/lists/thebest/",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Dream is ladder-only (Almar's). Charge is used for mobility. Sunder charms and Reaper's Toll details are D2R.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-auradin",
+  "name": "Auradin",
+  "aliases": [
+   "Aura Paladin",
+   "Runeword Aura Paladin"
+  ],
+  "summary": "Wiki name for a gear-driven Paladin that gets most of its power from aura runewords (Dream helm and shield, Dragon armor, Hand of Justice or Grief weapon) instead of skill points. Named in a wiki only; no complete guide describes it.",
+  "roles": [
+   "farm",
+   "mf"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "late-online",
+   "physical"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "no written plan to implement; shares the Dream Zealot and Dragon Paladin gear."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 65,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 64,
+    "skills": [
+     "Might",
+     "Holy Fire",
+     "Zeal"
+    ],
+    "note": "no source gives a skill order; assume the generic melee line (U)"
+   }
+  ],
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Dream helm and shield",
+   "Dragon armor",
+   "Hand of Justice or Grief"
+  ],
+  "runewords": [
+   {
+    "name": "Dream",
+    "ladder_only": true
+   }
+  ],
+  "mercenary": "Not covered.",
+  "strengths": [
+   "several auras from gear at once"
+  ],
+  "weaknesses": [
+   "extreme cost",
+   "no source with a real skill order"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Diablo Wiki, Paladin (Wayback 2022 of diablo2.diablowiki.net/Paladin)",
+    "url": "https://web.archive.org/web/2022/https://diablo2.diablowiki.net/Paladin",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "UNVERIFIED",
+  "notes": "Defined only in a one-paragraph wiki list. In practice the Dream Zealot and Dragon Paladin entries are the written forms of this idea. Keep as a naming alias, not as a build target.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-smiter",
+  "name": "Smiter",
+  "aliases": [
+   "Smite Paladin",
+   "Smitedin",
+   "Uber Smiter"
+  ],
+  "summary": "Smite never misses and stuns; with Holy Shield, Fanaticism, crushing blow and life tap the Smiter melts bosses and Ubers and can tank anything, but has no area attack. A boss-only specialist.",
+  "roles": [
+   "boss",
+   "uber",
+   "hardcore"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "physical",
+   "tanky",
+   "late-online"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "single target button and free auras suit a bot; Smite and Holy Shield have no probe row, Holy Shield needs the blocked Charge as a prerequisite point, and the guide wants Life Tap casting on bosses."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Might",
+     "Smite",
+     "Holy Bolt",
+     "Blessed Hammer",
+     "Charge",
+     "Blessed Aim",
+     "Concentration",
+     "Holy Shield"
+    ],
+    "note": "Icy Veins direct line: 1 Might, 20 Smite, then 1 each Holy Bolt, Blessed Hammer, Charge, Blessed Aim, Concentration (the Fanaticism prerequisite chain), all remaining into Holy Shield until clvl 29"
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 60,
+    "skills": [
+     "Fanaticism",
+     "Holy Shield"
+    ],
+    "note": "Fanaticism at clvl 30, then Holy Shield to 20, then Fanaticism to 20"
+   }
+  ],
+  "endgame_allocation": {
+   "Smite": 20,
+   "Holy Shield": 20,
+   "Fanaticism": 20,
+   "Cleansing": 1,
+   "Vigor": 1,
+   "Salvation": 1,
+   "Resist Lightning": 10
+  },
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Grief or Last Wish Phase Blade",
+   "Exile Vortex Shield or Herald of Zakarum",
+   "Chains of Honor",
+   "Guillaume's Face",
+   "Dracul's Grasp",
+   "Goblin Toe",
+   "Thundergod's Vigor",
+   "Raven Frost",
+   "Mara's Kaleidoscope",
+   "Wand of Life Tap swap (Maxroll)"
+  ],
+  "runewords": [
+   {
+    "name": "Chains of Honor",
+    "ladder_only": false
+   },
+   {
+    "name": "Last Wish",
+    "ladder_only": null
+   },
+   {
+    "name": "Treachery",
+    "ladder_only": false
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Dedicated Smiters often hire none; for general play an Act 2 Might or Holy Freeze Desert Guard with Pride, Breath of the Dying or Reaper's Toll (Icy Veins, Maxroll).",
+  "strengths": [
+   "no attack rating needed",
+   "cheap to start",
+   "best Uber killer by both sources",
+   "very tanky"
+  ],
+  "weaknesses": [
+   "no area damage",
+   "single damage type, physical immunes trap it",
+   "clunky early game (Maxroll)"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll, Smite Paladin (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/smite-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Smiter Paladin",
+    "url": "https://www.icy-veins.com/d2/smiter-paladin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Order differs: Maxroll maxes Holy Shield then Fanaticism then Smite, Icy Veins 20 Smite first; both end at the same three skills. Hearth, Veil of Steel and the Fade-on-Treachery trick are D2R S16 content; Maxroll leads with Resist Lightning for Uber Mephisto's Conviction.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-smiter-starter",
+  "name": "Smiter, starter gear",
+  "aliases": [
+   "Budget Smiter"
+  ],
+  "summary": "Maxroll's cheap Smiter: a Wand of Life Tap, Black Flail, Rhyme Targe and a blood-crafted belt cover life tap, crushing blow, resist and cannot-be-frozen at low cost. Aimed at early Uber attempts.",
+  "roles": [
+   "boss",
+   "uber",
+   "leveling"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "physical",
+   "budget",
+   "tanky",
+   "late-online"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "as the standard Smiter; fewer rare drops needed."
+  },
+  "gear_dependence": "low",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Smite",
+     "Holy Shield"
+    ],
+    "note": "Icy Veins direct Smiter line"
+   }
+  ],
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Wand of Life Tap",
+   "Black Flail",
+   "Rhyme Targe",
+   "blood-crafted belt",
+   "Hearth runeword plus a 4-diamond Paladin shield (D2R)"
+  ],
+  "runewords": [
+   {
+    "name": "Rhyme",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Might Act 2 for basic farming; skip in Ubers (Maxroll).",
+  "strengths": [
+   "cheap boss killer"
+  ],
+  "weaknesses": [
+   "single target only"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll, Smite Paladin (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/smite-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Hearth is a D2R S16 runeword. Rhyme is a classic runeword (N/A for ladder per Almar's beginner list read earlier). Prevent-monster-heal does not work on Uber bosses (Maxroll).",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-foh-smiter",
+  "name": "Fist of the Heavens Smiter",
+  "aliases": [
+   "FoH Smiter",
+   "Smiter with FoH"
+  ],
+  "summary": "A Smiter that adds Fist of the Heavens (and Holy Bolt) as a second main skill, so it also clears packs from range while keeping Smite and Fanaticism for bosses.",
+  "roles": [
+   "boss",
+   "clear",
+   "uber"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "ranged",
+   "aura",
+   "shield",
+   "lightning",
+   "physical",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Fist of the Heavens (reqLevel 30) needs a target-bound ground cast and Conversion plus Blessed Hammer prerequisites in our table; no driver or probe."
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Might",
+     "Smite",
+     "Holy Bolt",
+     "Blessed Hammer",
+     "Charge",
+     "Blessed Aim",
+     "Concentration",
+     "Holy Shield"
+    ],
+    "note": "same direct line as the Smiter, per Icy Veins"
+   }
+  ],
+  "endgame_allocation": {
+   "Smite": 20,
+   "Holy Shield": 20,
+   "Fanaticism": 20,
+   "Fist of the Heavens": 20,
+   "Holy Bolt": 20
+  },
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Grief or Last Wish Phase Blade",
+   "Herald of Zakarum",
+   "Chains of Honor",
+   "Harlequin Crest or Guillaume's Face",
+   "Arachnid Mesh",
+   "Stone of Jordan",
+   "Lightning sunder charm (D2R)"
+  ],
+  "runewords": [
+   {
+    "name": "Chains of Honor",
+    "ladder_only": false
+   },
+   {
+    "name": "Last Wish",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Not described on the page read; the standard Smiter Act 2 Desert Guard is the fit.",
+  "strengths": [
+   "fixes the Smiter's lack of clearing",
+   "ranged elite sniping"
+  ],
+  "weaknesses": [
+   "Fist is lightning (immunes need Conviction or a charm)",
+   "skill split across five maxed skills"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Conversion: no driver",
+   "Fist of the Heavens: no driver",
+   "Holy Shield: prerequisite Charge",
+   "Vengeance: no driver"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins, FoH Smiter Paladin",
+    "url": "https://www.icy-veins.com/d2/foh-smiter-paladin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Fist of the Heavens only hit undead and demons with holy bolts after D2R patch 2.4 (Icy Veins); the 1.14d behavior of the same skill is weaker (U). Holy Shield needs Charge as a prerequisite in the repo table.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-fist-of-the-heavens",
+  "name": "Fist of the Heavens Paladin (FoHdin)",
+  "aliases": [
+   "FoHdin",
+   "FoH Paladin"
+  ],
+  "summary": "Lightning bolt from the sky on a name-locked target at max range with Holy Bolts bursting out against undead and demons; Conviction breaks lightning immunes. High faster cast rate and block, elite sniper with support options.",
+  "roles": [
+   "farm",
+   "boss",
+   "mf"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "ranged",
+   "caster",
+   "aura",
+   "shield",
+   "lightning",
+   "magic",
+   "teleport",
+   "mana-hungry",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Fist of the Heavens has no driver in the plan data, Conversion (clvl 24) and Blessed Hammer are prerequisites, and targeting from max range is not modelled; do not spend design effort before Charge and ground targeting exist."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Might",
+     "Sacrifice",
+     "Holy Fire",
+     "Resist Fire",
+     "Zeal"
+    ],
+    "note": "Icy Veins: generic Holy Fire line; respec to FoH between clvl 30 and 35"
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 60,
+    "skills": [
+     "Fist of the Heavens",
+     "Holy Bolt",
+     "Holy Shock",
+     "Conviction"
+    ],
+    "note": "Maxroll order after one point each in Vigor, Salvation, Fanaticism, Holy Shield: FoH, Holy Bolt, Holy Shock, Conviction to -150 resistance"
+   }
+  ],
+  "endgame_allocation": {
+   "Fist of the Heavens": 20,
+   "Holy Bolt": 20,
+   "Holy Shock": 20,
+   "Conviction": 20,
+   "Holy Shield": 1,
+   "Salvation": 1,
+   "Fanaticism": 1,
+   "Vigor": 1
+  },
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Heart of the Oak",
+   "Herald of Zakarum",
+   "Enigma",
+   "Harlequin Crest or Griffon's Eye",
+   "Trang-Oul's Claws or Magefist",
+   "Sandstorm Trek",
+   "Arachnid Mesh",
+   "Stone of Jordan, Bul-Kathos' Wedding Band",
+   "Mara's Kaleidoscope"
+  ],
+  "runewords": [
+   {
+    "name": "Heart of the Oak",
+    "ladder_only": false
+   },
+   {
+    "name": "Enigma",
+    "ladder_only": false
+   },
+   {
+    "name": "Call to Arms",
+    "ladder_only": false
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Insight Giant Thresher for Meditation, Andariel's Visage, Fortitude armor (Maxroll); Icy Veins: Infinity, Fortitude, Ral-socketed Andariel's.",
+  "strengths": [
+   "max range, name-lock elites",
+   "Holy Bolt beats magic-immune undead",
+   "few immune monsters with Conviction"
+  ],
+  "weaknesses": [
+   "high APM, repetitive",
+   "complicated skill chain",
+   "outclassed before the D2R 2.4 changes"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Conversion: no driver",
+   "Fist of the Heavens: no driver",
+   "Holy Shield: prerequisite Charge",
+   "Vengeance: no driver"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll, Fist of the Heavens Paladin (MacroBioBoi, S16)",
+    "url": "https://maxroll.gg/d2/guides/fist-of-the-heavens-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Fist of the Heavens Paladin",
+    "url": "https://www.icy-veins.com/d2/fist-of-the-heavens-foh-paladin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Prerequisite chain from the repo table: FoH needs Blessed Hammer and Conversion, Conversion needs Vengeance, Vengeance needs Zeal. D2R only: patch 2.4 buff, Tri-Brid variant numbers.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-foh-tri-brid",
+  "name": "Fist of the Heavens Tri-Brid",
+  "aliases": [
+   "FoH Hammer Crushing Blow hybrid"
+  ],
+  "summary": "Maxroll variant of FoHdin that adds a mid-level Blessed Hammer and a crushing blow weapon so it can also hit bosses; Fanaticism for the mercenary, FoH on undead and demon packs without Conviction.",
+  "roles": [
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "ranged",
+   "melee",
+   "aura",
+   "shield",
+   "lightning",
+   "magic",
+   "late-online",
+   "teleport"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "even more skills than FoHdin; no bot support."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Holy Fire",
+     "Zeal"
+    ],
+    "note": "generic leveling, as FoHdin"
+   }
+  ],
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Heaven's Light and Gore Rider for 48 percent crushing blow (D2R item)",
+   "Enigma",
+   "Herald of Zakarum"
+  ],
+  "runewords": [
+   {
+    "name": "Enigma",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Decrepify and Sanctuary mercenary mentioned by Maxroll.",
+  "strengths": [
+   "clears all content incl. bosses (Maxroll)"
+  ],
+  "weaknesses": [
+   "very complicated"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll, Fist of the Heavens Paladin (MacroBioBoi, S16)",
+    "url": "https://maxroll.gg/d2/guides/fist-of-the-heavens-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Heaven's Light is a D2R S16-era item; classic availability U. Listed for completeness.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-holy-bolt-support",
+  "name": "Holy Bolt support Paladin",
+  "aliases": [
+   "Holy Bolt Paladin",
+   "FoH group support"
+  ],
+  "summary": "Maxroll's Holy Bolt variant of the FoHdin: Holy Bolt heals allies and kills undead even when magic immune, with Salvation and Vigor for the party. A group-play support build, weaker alone.",
+  "roles": [
+   "clear"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "ranged",
+   "caster",
+   "aura",
+   "magic",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "party-oriented; the offline single-player bot has no use for group support."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 6,
+    "clvl_to": 30,
+    "skills": [
+     "Holy Bolt"
+    ],
+    "note": "Icy Veins says run Holy Bolt until FoH unlocks at clvl 30 if you do not want the melee line"
+   }
+  ],
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "same as FoHdin"
+  ],
+  "runewords": [
+   {
+    "name": "Heart of the Oak",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "as FoHdin",
+  "strengths": [
+   "heals mercenary and allies",
+   "kills undead immunes"
+  ],
+  "weaknesses": [
+   "low solo output"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll, Fist of the Heavens Paladin (MacroBioBoi, S16)",
+    "url": "https://maxroll.gg/d2/guides/fist-of-the-heavens-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Maxroll's page labels it a support variant; the setup tab was not readable.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-avenger-vengeance",
+  "name": "Avenger (Vengeance)",
+  "aliases": [
+   "Vengadin",
+   "Vengeance Paladin",
+   "Avenger"
+  ],
+  "summary": "Vengeance turns weapon damage into fire, cold, lightning and physical hits, boosted by Conviction and the three resist synergies; hits any immune but one target at a time, slowly.",
+  "roles": [
+   "boss",
+   "farm"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "fire",
+   "cold",
+   "lightning",
+   "physical",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Vengeance (clvl 18) needs Zeal in our table, Conviction needs Sanctuary and reaches clvl 30; both lack bot rows. Unlike most Paladins it must use Conviction to work."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 17,
+    "skills": [
+     "Might",
+     "Sacrifice",
+     "Resist Fire",
+     "Holy Fire",
+     "Zeal"
+    ],
+    "note": "Icy Veins: Might, Sacrifice, all Resist Fire until clvl 6, Holy Fire until clvl 12, Zeal at 12, Holy Fire to 18"
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 30,
+    "skills": [
+     "Vengeance",
+     "Resist Fire",
+     "Resist Cold",
+     "Resist Lightning",
+     "Holy Shield"
+    ],
+    "note": "start Vengeance at 18 after the respec; the build is weak before Conviction at 30"
+   }
+  ],
+  "endgame_allocation": {
+   "Vengeance": 20,
+   "Holy Shield": 1,
+   "Conviction": 20,
+   "Resist Fire": 20,
+   "Resist Cold": 20,
+   "Resist Lightning": 20,
+   "Salvation": 1
+  },
+  "stats": {
+   "strength": "enough for gear (about 138 with a Vortex Shield, 103 with Herald of Zakarum and Archon Plate)",
+   "dexterity": "130 to 170 total for 75 percent block",
+   "vitality": "250+",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Ethereal Breath of the Dying",
+   "Call to Arms and Spirit on the swap",
+   "Dream shield and Dream helm",
+   "Chains of Honor",
+   "Dracul's Grasp",
+   "Gore Rider",
+   "String of Ears",
+   "Raven Frost",
+   "Mara's Kaleidoscope",
+   "Rhyme early for cannot be frozen"
+  ],
+  "runewords": [
+   {
+    "name": "Breath of the Dying",
+    "ladder_only": null
+   },
+   {
+    "name": "Dream",
+    "ladder_only": true
+   },
+   {
+    "name": "Chains of Honor",
+    "ladder_only": false
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Call to Arms",
+    "ladder_only": false
+   },
+   {
+    "name": "Rhyme",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 Nightmare Holy Freeze or Might Desert Guard (Insight) plus an optional Act 1 Cold Rogue with a Faith bow for Fanaticism.",
+  "strengths": [
+   "four damage types, no immunity problem",
+   "Conviction is liked in parties"
+  ],
+  "weaknesses": [
+   "no area damage, slow",
+   "needs a strong high-damage weapon",
+   "not good before clvl 30"
+  ],
+  "blocked_skills_needed": [
+   "Charge: blocked",
+   "Holy Shield: prerequisite Charge",
+   "Vengeance: no driver"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins, Avenger Paladin",
+    "url": "https://www.icy-veins.com/d2/avenger-paladin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Avenger Paladin Build Skills",
+    "url": "https://www.icy-veins.com/d2/avenger-paladin-build-skills",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Diablo Wiki, Paladin (Wayback 2022 of diablo2.diablowiki.net/Paladin)",
+    "url": "https://web.archive.org/web/2022/https://diablo2.diablowiki.net/Paladin",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Not in the Maxroll S16 list. Holy Shield prerequisite is a Charge point in the repo table. Faith and Breath of the Dying: Faith is ladder per Almar's; Breath N/A.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-zealot-vengadin",
+  "name": "Zealot Vengadin",
+  "aliases": [
+   "Zeal Vengeance hybrid"
+  ],
+  "summary": "Wiki name for a hybrid that uses both Zeal and Vengeance with the elemental synergies; no complete written guide with a skill order was found.",
+  "roles": [
+   "farm"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "fire",
+   "cold",
+   "lightning",
+   "physical",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "no source plan."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 29,
+    "skills": [
+     "Might",
+     "Holy Fire",
+     "Zeal"
+    ],
+    "note": "assumed generic melee line (U)"
+   }
+  ],
+  "stats": {
+   "strength": "only enough for gear (about 103 total covers an Archon Plate; far less if gear gives Strength)",
+   "dexterity": "enough for 75 percent block with Holy Shield up (roughly 130 to 170 total)",
+   "vitality": "everything else (250+)",
+   "energy": "none"
+  },
+  "key_gear": [
+   "not documented"
+  ],
+  "runewords": [],
+  "mercenary": "Not documented.",
+  "strengths": [
+   "covers area and elemental immunes in theory"
+  ],
+  "weaknesses": [
+   "skills split across two attacks",
+   "no guide"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Diablo Wiki, Paladin (Wayback 2022 of diablo2.diablowiki.net/Paladin)",
+    "url": "https://web.archive.org/web/2022/https://diablo2.diablowiki.net/Paladin",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "UNVERIFIED",
+  "notes": "Single wiki sentence only. Kept so the naming is recorded; do not build from it.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-leveling-holy-fire-zeal",
+  "name": "Holy Fire and Zeal leveling build",
+  "aliases": [
+   "Generic melee Paladin",
+   "Paladin leveling line",
+   "Zealot leveler"
+  ],
+  "summary": "The community's leveling line for every melee Paladin: Might, Sacrifice, Resist Fire, Holy Fire from 6, Zeal at 12, a quest respec at clvl 18 or 30 into the real build. Fastest and safest way to get a fresh Paladin through Normal.",
+  "roles": [
+   "leveling",
+   "farm"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "shield",
+   "fire",
+   "physical",
+   "early-online",
+   "budget",
+   "teleport"
+  ],
+  "leveling_viability": 5,
+  "bot_suitability": {
+   "score": 5,
+   "notes": "Zeal and Holy Fire are the best-proven Paladin skills (Zeal GREEN 3 of 3, Holy Fire GREEN 2 of 3, 2026-11-29 proof); Charge is optional (Maxroll buys it at clvl 12 for movement only), plan tables already follow this order."
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 6,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 5,
+    "skills": [
+     "Might",
+     "Sacrifice",
+     "Resist Fire"
+    ],
+    "note": "Might at 2, Sacrifice 3, Resist Fire from 4 incl. the Den of Evil point"
+   },
+   {
+    "clvl_from": 6,
+    "clvl_to": 11,
+    "skills": [
+     "Holy Fire"
+    ],
+    "note": "Holy Fire at 6 (Maxroll also buys Smite at 10)"
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 18,
+    "skills": [
+     "Zeal",
+     "Holy Fire"
+    ],
+    "note": "Zeal at 12 as the main attack, Holy Fire kept growing; Maxroll adds Charge at 12 for movement"
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 30,
+    "skills": [
+     "Holy Fire",
+     "Zeal",
+     "Holy Freeze"
+    ],
+    "note": "respec at clvl 18 to the target build (Hammerdin, Holy Freeze, Avenger) or stay until clvl 30 for Fanaticism builds"
+   }
+  ],
+  "stats": {
+   "strength": "Maxroll: 5 Vitality per level, one Dexterity at clvl 6, Energy at clvl 12 and 13 only for Charge mana",
+   "dexterity": "small early, grow later for block",
+   "vitality": "the bulk early",
+   "energy": "none after clvl 13"
+  },
+  "key_gear": [
+   "Scepter from Akara after Den of Evil",
+   "Steel in a 2-socket scimitar (optional)",
+   "Stealth by clvl 17",
+   "Ral runes in a 2-socket helm",
+   "3-socket or all-res shield",
+   "Staff of Teleportation before clvl 24 (D2R era)"
+  ],
+  "runewords": [
+   {
+    "name": "Steel",
+    "ladder_only": false
+   },
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Rhyme",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 Desert Guard (Prayer, Defiance or Blessed Aim in Normal; Holy Freeze, Might or Thorns open in Nightmare) or an Act 1 Rogue early.",
+  "strengths": [
+   "no gear needed",
+   "works in Normal solo",
+   "keeps the Den respec available"
+  ],
+  "weaknesses": [
+   "melee only, no ranged answer",
+   "Zeal needs enough attack rating"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll, Paladin Leveling (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/paladin-leveling",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Paladin Fastest Leveling Build",
+    "url": "https://www.icy-veins.com/d2/paladin-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Blessed Hammer Paladin (Hammerdin)",
+    "url": "https://www.icy-veins.com/d2/blessed-hammer-paladin-hammerdin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Zealot Paladin",
+    "url": "https://www.icy-veins.com/d2/zealot-paladin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Maxroll and Icy Veins agree on Might 2, Sacrifice 3, Resist Fire 4 to 5, Holy Fire 6, Zeal 12; they differ on Smite at clvl 10 and on whether to spend 10 and 11 on Holy Fire. Respec mechanism (D2R free respecs, or the 1.13+ Den of Evil respec) is flagged in docs/research/guides-paladin-barbarian-2026-11-30.md; the pages for Maxroll and Icy Veins leveling were read by that earlier note and cited from it, not re-fetched here.",
+  "class": "paladin"
+ },
+ {
+  "id": "paladin-leveling-zeal-to-hammer",
+  "name": "Zealot leveling, respec to Hammer at 18",
+  "aliases": [
+   "Hammer-at-18 leveling"
+  ],
+  "summary": "Same melee line as the Holy Fire and Zeal leveler until clvl 18, then a respec into Blessed Hammer, Concentration, Vigor and Blessed Aim and hammers from there. The usual practical route to a Hammerdin.",
+  "roles": [
+   "leveling"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare"
+  ],
+  "tags": [
+   "melee",
+   "aura",
+   "magic",
+   "shield",
+   "early-online"
+  ],
+  "leveling_viability": 4,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "melee phase is well proven; the hammer phase relies on a positioning model that does not exist yet and a respec action."
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 18,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 17,
+    "skills": [
+     "Might",
+     "Sacrifice",
+     "Resist Fire",
+     "Holy Fire",
+     "Zeal"
+    ],
+    "note": "generic melee line"
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 37,
+    "skills": [
+     "Holy Bolt",
+     "Blessed Hammer",
+     "Vigor",
+     "Blessed Aim",
+     "Concentration"
+    ],
+    "note": "Icy Veins fastest leveling: after the clvl 18 respec put 1 each in Holy Bolt, Hammer, Vigor, Concentration and 7 in Blessed Aim, then all Hammer until clvl 37; Charge, Smite, Holy Shield come with Nightmare quest points (single source, via the earlier note)"
+   }
+  ],
+  "stats": {
+   "strength": "10 at the respec, extra by clvl 24 and 25 for gear",
+   "dexterity": "later for block",
+   "vitality": "5 per level",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Spirit or Stealth for faster cast",
+   "Insight mercenary weapon"
+  ],
+  "runewords": [
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "As the Holy Fire leveler; Insight for mana from Nightmare.",
+  "strengths": [
+   "standard route with community consensus"
+  ],
+  "weaknesses": [
+   "mana starved after the respec",
+   "single-source order past clvl 18"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Icy Veins, Paladin Fastest Leveling Build",
+    "url": "https://www.icy-veins.com/d2/paladin-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins, Blessed Hammer Paladin (Hammerdin)",
+    "url": "https://www.icy-veins.com/d2/blessed-hammer-paladin-hammerdin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll, Blessed Hammer Paladin (Jymnasium, S16)",
+    "url": "https://maxroll.gg/d2/guides/blessed-hammer-paladin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Detail past clvl 18 is from Icy Veins' per-level table as summarised in docs/research/guides-paladin-barbarian-2026-11-30.md (not re-fetched). Maxroll Paladin Leveling carries the same plan with respec at 18 per its progression tabs.",
+  "class": "paladin"
+ }
+]

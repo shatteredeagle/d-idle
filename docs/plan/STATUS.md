@@ -105,8 +105,16 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
+| guidefix-dru-nec | proposed | - | `internal/plandata/build-druid_fire_normal30.json`<br>`internal/plandata/build-necromancer_leveling_normal30.json`<br>`internal/plandata/build-necromancer_summoner_normal30.json`<br>`internal/plandata/build-necromancer_summoner_ce1.json`<br>`internal/plandata/unlocks-druid.json`<br>`internal/plandata/skillpoints_test.go`<br>`internal/leveler/necroapply_test.go`<br>`docs/classes/druid.md`<br>`docs/skill-proof-matrix.md`<br>`internal/scenario/skillid_test.go`<br>`tools/provingground/scenarios/combatdrills.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
-| guidefix-pal-bar | in-progress | - | `internal/plandata/build-paladin-normal30-v2.json`<br>`internal/plandata/build-barbarian_melee_normal30.json`<br>`docs/plan/data/build-paladin-normal30-v2.json`<br>`docs/plan/data/build-barbarian_melee_normal30.json`<br>`internal/plandata/guidefix_palbar_test.go`<br>`internal/agency/testdata/agreement.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| catalogtool | proposed | - | `docs/research/build-catalog/SCHEMA.md`<br>`tools/buildcatalog/`<br>`tools/ci/check.sh`<br>`docs/research/build-catalog/INDEX.md`<br>`docs/research/build-catalog/README.md` | - |
+| catalog-necromancer | in-progress | - | `docs/research/build-catalog/necromancer.json`<br>`docs/research/build-catalog/sources-necromancer.md` | - |
+| catalog-amazon | proposed | - | `docs/research/build-catalog/amazon.json`<br>`docs/research/build-catalog/sources-amazon.md` | - |
+| catalog-assassin | proposed | - | `docs/research/build-catalog/assassin.json`<br>`docs/research/build-catalog/sources-assassin.md` | - |
+| catalog-barbarian | proposed | - | `docs/research/build-catalog/barbarian.json`<br>`docs/research/build-catalog/sources-barbarian.md` | - |
+| catalogpal | proposed | - | `docs/research/build-catalog/paladin.json`<br>`docs/research/build-catalog/sources-paladin.md` | - |
+| catalog-druid | proposed | - | `docs/research/build-catalog/druid.json`<br>`docs/research/build-catalog/sources-druid.md` | - |
+| catalog-sorceress | proposed | - | `docs/research/build-catalog/sorceress.json`<br>`docs/research/build-catalog/sources-sorceress.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -224,14 +232,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- d5d68bfef 11-30 13:36 `Merge agent/guidefix-pal-bar: Merge branch 'main' into guidefix-pal-bar` (guidefix-pal-bar)
-- 52c137291 11-30 13:34 `Merge branch 'main' into guidefix-pal-bar` (-)
-- 19d5972f9 11-30 13:27 `Merge agent/guidefix-ama-ass: Merge branch 'main' into guidefix-ama-ass` (guidefix-ama-ass)
-- bb36bbbb2 11-30 13:23 `Merge branch 'main' into guidefix-ama-ass` (-)
-- d7deda5d8 11-30 13:23 `Merge agent/buildcatalog: Merge branch 'main' into buildcatalog` (buildcatalog)
-- b481ae5ac 11-30 13:21 `Merge branch 'main' into buildcatalog` (-)
-- 39a26a10a 11-30 13:13 `Merge branch 'main' into guidefix-pal-bar` (-)
-- 94436f429 11-30 13:11 `Merge agent/builds-ama-ass-bar: Merge branch 'main' into builds-ama-ass-bar` (builds-ama-ass-bar)
-- 1e9c118f1 11-30 13:11 `Merge agent/builds-sor-pal: Merge branch 'main' into builds-sor-pal` (builds-sor-pal)
-- ece57e24c 11-30 13:11 `Merge agent/builds-dru-nec: Merge branch 'main' into builds-dru-nec` (builds-dru-nec)
+- b08903527 11-30 13:51 `Merge agent/guidefix-dru-nec: Merge branch 'main' into guidefix-dru-nec` (guidefix-dru-nec)
+- 8c8c16233 11-30 13:50 `Merge branch 'main' into guidefix-dru-nec` (-)
+- 25de13eca 11-30 13:49 `Merge agent/catalog: Merge branch 'main' into catalog` (catalog)
+- 26976acc1 11-30 13:48 `Merge branch 'main' into catalog` (-)
+- e815d1a78 11-30 13:47 `Merge remote-tracking branch 'origin/main' into agent/guidefix-dru-nec` (-)
+- 4d12497db 11-30 13:37 `Merge branch 'agent/catalog-necromancer' into agent/catalog` (catalog-necromancer)
+- 8d516014f 11-30 13:37 `Merge branch 'agent/catalog-druid' into agent/catalog` (catalog-druid)
+- 8cf5488cd 11-30 13:37 `Merge branch 'agent/catalog-barbarian' into agent/catalog` (catalog-barbarian)
+- b86c4fd9b 11-30 13:36 `Merge branch 'agent/catalog-assassin' into agent/catalog` (catalog-assassin)
+- def593754 11-30 13:36 `Merge branch 'agent/catalog-amazon' into agent/catalog` (catalog-amazon)
 <!-- statusgen:end -->

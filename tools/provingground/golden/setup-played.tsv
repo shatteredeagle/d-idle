@@ -9,7 +9,7 @@ combat.corpse-explodes	Necromancer	24	0	0	Corpse Explosion	right	28	f39bacd3bfae
 combat.hammer-in-pack	Paladin	24	0	0	Blessed Hammer	left	28	2a5b25697395
 combat.hammer-in-pack.control	Paladin	24	0	0	Blessed Hammer	left	28	4399c5026eca
 combat.hold-interruptible	Paladin	24	0	0	Blessed Hammer	left	28	4e77de0a2c61
-combat.pets-hold	Druid	24	0	0	Eruption	right	26	ba2b3bbe6462
+combat.pets-hold	Druid	24	0	0	Eruption	right	26	9f940140764e
 combat.point-spell-hits	Sorceress	30	0	0	Blizzard	right	32	e4533985383e
 combat.point-spell-hits.druid	Druid	24	0	0	Eruption	right	26	3c04da738198
 combat.teleport-reposition	Sorceress	24	0	0	Fire Bolt	left	26	e133ec26e848

@@ -1,0 +1,2941 @@
+[
+ {
+  "id": "sorceress-blizzard",
+  "class": "sorceress",
+  "name": "Blizzard Sorceress",
+  "aliases": [
+   "Blizz Sorc",
+   "Blizzard Sorc",
+   "Cold Sorceress"
+  ],
+  "summary": "Pure cold caster: max Blizzard and its synergies (Glacial Spike, Ice Blast, Ice Bolt) plus Cold Mastery, Teleport for movement. The classic cheap starter that farms Mephisto, Andariel, Pindleskin and tunnels; stalls on cold immunes.",
+  "roles": [
+   "farm",
+   "boss",
+   "mf",
+   "clear",
+   "pvp"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "cold",
+   "teleport",
+   "kiting",
+   "glass-cannon",
+   "budget",
+   "early-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Blizzard, Glacial Spike, Ice Blast, Ice Bolt and Teleport all have attack/move drivers in capabilities.json; the guides need a leveling bridge (Charged Bolt/Nova to clvl 24) and kiting, and the d2d plan has no respec, so cold must be bought straight from clvl 12 or via the Nova bridge."
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 11,
+    "skills": [
+     "Charged Bolt",
+     "Static Field",
+     "Frost Nova",
+     "Telekinesis",
+     "Frozen Armor"
+    ],
+    "note": "Charged Bolt gets the points for clvl 2-4 and the Den of Evil point, the clvl 5 point is saved; Static Field and Frost Nova at 6; Icy Veins puts nearly everything in Charged Bolt, Maxroll splits it with Static Field to 3-4."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 23,
+    "skills": [
+     "Nova",
+     "Telekinesis",
+     "Teleport"
+    ],
+    "note": "Nova from 12 or 13 on; Teleport (prerequisite Telekinesis) at exactly clvl 18; Nova is the main attack until the second element takes over at 24."
+   },
+   {
+    "clvl_from": 24,
+    "clvl_to": 30,
+    "skills": [
+     "Ice Bolt",
+     "Ice Blast",
+     "Glacial Spike",
+     "Blizzard"
+    ],
+    "note": "Icy Veins: Ice Bolt 21, Ice Blast 22, Glacial Spike 23, then every point into Blizzard from 24; Maxroll keeps Nova to 26 and respecs. Cold Mastery arrives at clvl 30."
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Blizzard",
+     "Cold Mastery",
+     "Glacial Spike",
+     "Ice Blast",
+     "Ice Bolt"
+    ],
+    "note": "Maxroll order: Blizzard, then Glacial Spike, Ice Blast, Ice Bolt; Cold Mastery only as far as gear pierce needs (about 17 hard points per d2runewizard); remaining points to Static Field."
+   }
+  ],
+  "endgame_allocation": {
+   "Blizzard": 20,
+   "Glacial Spike": 20,
+   "Ice Blast": 20,
+   "Ice Bolt": 20,
+   "Static Field": 1,
+   "Teleport": 1,
+   "Telekinesis": 1,
+   "Frozen Armor": 1,
+   "Warmth": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough for gear, or max block if using a high-block shield (PureDiablo classic)",
+   "vitality": "all the rest",
+   "energy": "none; mana from Warmth, gear and charms"
+  },
+  "key_gear": [
+   "Nightwing's Veil (+cold skills)",
+   "Death's Fathom",
+   "The Oculus",
+   "Skin of the Vipermagi",
+   "Chains of Honor",
+   "Magefist or Trang-Oul's Claws",
+   "Arachnid Mesh",
+   "Stone of Jordan x2",
+   "Mara's Kaleidoscope",
+   "Cold Skiller grand charms",
+   "Sorceress Hellfire Torch, Annihilus",
+   "Spirit Monarch (Maxroll D2R)"
+  ],
+  "runewords": [
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Insight (merc)",
+    "ladder_only": true
+   },
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Lore",
+    "ladder_only": false
+   },
+   {
+    "name": "Ancients' Pledge",
+    "ladder_only": false
+   },
+   {
+    "name": "Chains of Honor",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Act 2 Nightmare Might (damage vs cold immunes) or Holy Freeze (safety); Maxroll arms him with Insight, Fortitude and Andariel's Visage (Insight and Fortitude are ladder-flagged offline).",
+  "strengths": [
+   "Cheapest strong farmer; works with little gear",
+   "Chill and freeze give control",
+   "Fast Teleport routes to bosses"
+  ],
+  "weaknesses": [
+   "Squishy, needs kiting",
+   "Cold immune monsters in Hell (skip or merc kills)",
+   "Nothing before clvl 24; Cold Mastery only at 30"
+  ],
+  "blocked_skills_needed": [
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Blizzard Sorceress",
+    "url": "https://maxroll.gg/d2/guides/blizzard-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "d2runewizard Blizzard Sorceress",
+    "url": "https://d2runewizard.com/guides/blizzard-sorc",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Blizzard Sorceress Guide (d2lover)",
+    "url": "https://www.purediablo.com/strategy/blizzard-sorceress-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo Sorceress v1.10 (Catch223344)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-sorceress-v1-10",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Skill order agrees across four guides; the pure-cold point split (Cold Mastery depth) differs: PureDiablo classic says max it, Maxroll limits it to the gear pierce. D2R items (Sunder charms, Spirit Monarch) not usable the same way in 1.14d single player."
+ },
+ {
+  "id": "sorceress-blizzard-pvp",
+  "class": "sorceress",
+  "name": "PvP Blizzard Sorceress (v1.10)",
+  "aliases": [
+   "Duel Blizzard Sorc"
+  ],
+  "summary": "Duelling variant of the cold Sorceress: Blizzard plus Cold Mastery for damage that pierces resistances, high Vitality, FHR breakpoints 9 or 8 frames; Teleport banned in many duel rules.",
+  "roles": [
+   "pvp",
+   "farm"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "cold",
+   "glass-cannon",
+   "late-online",
+   "teleport"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "PvP only; the bot plays offline PvM."
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 85,
+  "leveling_path": [],
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough for max block if the shield rewards it, else base",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Spirit Monarch (strength 156)",
+   "Cold Mastery, Blizzard and Ice Bolt investment"
+  ],
+  "runewords": [
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Not relevant in duels.",
+  "strengths": [
+   "Opponents seldom stack cold resistance; Cold Mastery cuts through it"
+  ],
+  "weaknesses": [
+   "PvP only"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo PvP Blizzard Sorceress v1.10 (Zhao Yue)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-sorceress-v1-10-pvp",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Only one source; a duel build, kept for completeness. Not a bot candidate."
+ },
+ {
+  "id": "sorceress-blizzard-orb",
+  "class": "sorceress",
+  "name": "Blizzard Frozen Orb Sorceress",
+  "aliases": [
+   "Blizzorb"
+  ],
+  "summary": "All-cold hybrid alternating Blizzard and Frozen Orb; made possible when D2R patch 2.4 removed the shared cast delay, so the classic Blizzard/Orb pairing does not work the same in 1.14d.",
+  "roles": [
+   "farm",
+   "boss",
+   "clear"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "cold",
+   "teleport",
+   "kiting",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Needs Frozen Orb, which has no delivery driver; relies on D2R cooldown rule."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 11,
+    "skills": [
+     "Charged Bolt",
+     "Static Field",
+     "Frost Nova",
+     "Telekinesis",
+     "Frozen Armor"
+    ],
+    "note": "Charged Bolt gets the points for clvl 2-4 and the Den of Evil point, the clvl 5 point is saved; Static Field and Frost Nova at 6; Icy Veins puts nearly everything in Charged Bolt, Maxroll splits it with Static Field to 3-4."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 23,
+    "skills": [
+     "Nova",
+     "Telekinesis",
+     "Teleport"
+    ],
+    "note": "Nova from 12 or 13 on; Teleport (prerequisite Telekinesis) at exactly clvl 18; Nova is the main attack until the second element takes over at 24."
+   },
+   {
+    "clvl_from": 24,
+    "clvl_to": 99,
+    "skills": [
+     "Blizzard",
+     "Frozen Orb",
+     "Cold Mastery",
+     "Ice Bolt",
+     "Glacial Spike",
+     "Ice Blast"
+    ],
+    "note": "Icy Veins: respec at 24; Blizzard first, then Frozen Orb, then Cold Mastery, then the synergies."
+   }
+  ],
+  "endgame_allocation": {
+   "Blizzard": 20,
+   "Frozen Orb": 20,
+   "Ice Bolt": 20,
+   "Glacial Spike": 20,
+   "Static Field": 1,
+   "Teleport": 1,
+   "Frozen Armor": 1,
+   "Warmth": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough to wear gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Death's Fathom",
+   "Nightwing's Veil",
+   "Chains of Honor",
+   "Trang-Oul's Claws",
+   "Mara's Kaleidoscope",
+   "Cold skiller grand charms"
+  ],
+  "runewords": [
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Insight (merc)",
+    "ladder_only": true
+   }
+  ],
+  "mercenary": "Act 2 Might preferred for cold immunes.",
+  "strengths": [
+   "Higher cold damage than plain Blizzard"
+  ],
+  "weaknesses": [
+   "Still stuck on cold immunes",
+   "relies on a D2R-only rule change"
+  ],
+  "blocked_skills_needed": [
+   "Frozen Orb: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins Blizzard Frozen Orb Sorceress",
+    "url": "https://www.icy-veins.com/d2/blizzard-frozen-orb-sorceress-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "D2R patch 2.4 note from the guide; in classic the two delayed spells share a timer (PureDiablo Vega guide, classic)."
+ },
+ {
+  "id": "sorceress-frozen-orb",
+  "class": "sorceress",
+  "name": "Frozen Orb Sorceress",
+  "aliases": [
+   "FO Sorc",
+   "Cold Orb"
+  ],
+  "summary": "Cold Mastery plus Frozen Orb (clvl 30 skill) with Ice Bolt and Ice Blast synergies and a small Fire Wall for cold immunes. Strong boss killer (Andariel, Mephisto, Pindleskin) and top ladder starter; low survivability.",
+  "roles": [
+   "boss",
+   "farm",
+   "mf"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "cold",
+   "teleport",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Frozen Orb has no delivery driver (not castable by the bot) and Fire Wall likewise; needs clvl 30."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 11,
+    "skills": [
+     "Charged Bolt",
+     "Static Field",
+     "Frost Nova",
+     "Telekinesis",
+     "Frozen Armor"
+    ],
+    "note": "Charged Bolt gets the points for clvl 2-4 and the Den of Evil point, the clvl 5 point is saved; Static Field and Frost Nova at 6; Icy Veins puts nearly everything in Charged Bolt, Maxroll splits it with Static Field to 3-4."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 23,
+    "skills": [
+     "Nova",
+     "Telekinesis",
+     "Teleport"
+    ],
+    "note": "Nova from 12 or 13 on; Teleport (prerequisite Telekinesis) at exactly clvl 18; Nova is the main attack until the second element takes over at 24."
+   },
+   {
+    "clvl_from": 30,
+    "clvl_to": 99,
+    "skills": [
+     "Frozen Orb",
+     "Cold Mastery",
+     "Ice Bolt",
+     "Ice Blast",
+     "Fire Wall"
+    ],
+    "note": "Maxroll order: Orb, Cold Mastery, Ice Bolt, Ice Blast, Blizzard with the remainder (or Fire Wall to burn cold immunes)."
+   }
+  ],
+  "endgame_allocation": {
+   "Frozen Orb": 20,
+   "Cold Mastery": 20,
+   "Ice Bolt": 20,
+   "Ice Blast": 20,
+   "Static Field": 10,
+   "Teleport": 1,
+   "Frozen Armor": 1,
+   "Warmth": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Spirit Monarch",
+   "Stealth",
+   "Lore",
+   "Ancients' Pledge",
+   "Arachnid Mesh",
+   "Stone of Jordan"
+  ],
+  "runewords": [
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Lore",
+    "ladder_only": false
+   },
+   {
+    "name": "Ancients' Pledge",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Might Act 2 merc for cold immunes; Insight for mana (ladder-flagged offline).",
+  "strengths": [
+   "Easy to aim",
+   "Great on single bosses",
+   "Little gear"
+  ],
+  "weaknesses": [
+   "Cold immunes",
+   "one-second Orb cooldown"
+  ],
+  "blocked_skills_needed": [
+   "Blaze: no driver",
+   "Fire Wall: no driver",
+   "Frozen Orb: no driver",
+   "Inferno: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Frozen Orb Sorceress",
+    "url": "https://maxroll.gg/d2/guides/frozen-orb-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Vega's MF Sorceress (FO base)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-vegas-mf-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Frozen Orb requires clvl 30 and Blizzard as prerequisite in 1.14d (repo H1 table)."
+ },
+ {
+  "id": "sorceress-meteorb",
+  "class": "sorceress",
+  "name": "Meteor / Frozen Orb Sorceress (Meteorb)",
+  "aliases": [
+   "Meteorb",
+   "FO/Meteor"
+  ],
+  "summary": "Two-element solo-Hell build: Meteor (fire) with Fire Ball/Fire Mastery plus Frozen Orb (cold), so neither immunity stops her. Maxroll and PureDiablo agree on the skeleton, differ on Cold Mastery depth.",
+  "roles": [
+   "farm",
+   "boss",
+   "mf",
+   "clear"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "fire",
+   "cold",
+   "teleport",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Meteor, Fire Ball are attack skills with drivers; Frozen Orb is not castable by the bot, and the plan has no respec."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 11,
+    "skills": [
+     "Fire Bolt",
+     "Static Field",
+     "Meteor"
+    ],
+    "note": "PureDiablo lists Meteor taking the Den and Radament points; Fire Bolt/Fire Ball bridge before Meteor (clvl 24)."
+   },
+   {
+    "clvl_from": 24,
+    "clvl_to": 99,
+    "skills": [
+     "Meteor",
+     "Fire Mastery",
+     "Fire Ball",
+     "Frozen Orb",
+     "Ice Bolt",
+     "Cold Mastery"
+    ],
+    "note": "Maxroll max order: Frozen Orb, Ice Bolt, Meteor, Fire Mastery, Fire Ball; PureDiablo v1.10: FO 20, Meteor 20, Fire Ball 20, Fire Mastery 20, Cold Mastery 8."
+   }
+  ],
+  "endgame_allocation": {
+   "Frozen Orb": 20,
+   "Meteor": 20,
+   "Fire Ball": 20,
+   "Fire Mastery": 20,
+   "Cold Mastery": 8,
+   "Warmth": 1,
+   "Static Field": 1,
+   "Teleport": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Spirit, Stealth, Lore, Ancients' Pledge (Maxroll core set)",
+   "Ormus' Robes",
+   "Eschuta's Temper",
+   "Stone of Jordan",
+   "Arachnid Mesh"
+  ],
+  "runewords": [
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Lore",
+    "ladder_only": false
+   },
+   {
+    "name": "Ancients' Pledge",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Might Act 2 merc to cover immunes; Insight with Meditation for mana (ladder-flagged offline).",
+  "strengths": [
+   "Handles both fire and cold immunes",
+   "Strong on bosses"
+  ],
+  "weaknesses": [
+   "Very squishy",
+   "points tight: damage below a pure element",
+   "needs FCR and FHR breakpoints"
+  ],
+  "blocked_skills_needed": [
+   "Blaze: no driver",
+   "Fire Wall: no driver",
+   "Frozen Orb: no driver",
+   "Inferno: no driver",
+   "Meteor: prerequisite Fire Wall",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Frozen Orb Meteor Sorceress",
+    "url": "https://maxroll.gg/d2/guides/frozen-orb-meteor-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Meteorb Sorceress Guide",
+    "url": "https://www.purediablo.com/strategy/meteorb-sorceress-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo Vega's MF Sorceress (FO/Meteor)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-vegas-mf-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Vega's classic guide: FO 20, Cold Mastery 20, Meteor 20, Fire Mastery 15, Fire Ball 10, Warmth 3, clvl 84, 85 Strength. Skill splits differ across sources (DISAGREE on Cold Mastery 1 vs 8 vs 20)."
+ },
+ {
+  "id": "sorceress-fireball-meteor",
+  "class": "sorceress",
+  "name": "Fire Ball / Meteor Sorceress",
+  "aliases": [
+   "Fire Sorc",
+   "Meteor Sorceress",
+   "Fireballer"
+  ],
+  "summary": "Single-element fire caster: Meteor first, Fire Ball as the fast-cast attack, Fire Bolt and Fire Mastery as boosts. Excellent early (Fire Ball from clvl 12) and in Normal/Nightmare; fire immunes in Hell need a merc or second element.",
+  "roles": [
+   "leveling",
+   "farm",
+   "boss",
+   "mf",
+   "clear"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "fire",
+   "teleport",
+   "glass-cannon",
+   "early-online",
+   "mana-hungry"
+  ],
+  "leveling_viability": 4,
+  "bot_suitability": {
+   "score": 4,
+   "notes": "Fire Bolt, Fire Ball and Meteor have attack drivers; Static Field and Teleport work; Fire Ball is unlock-gated in the repo plan (Cain rescue)."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 11,
+    "skills": [
+     "Fire Bolt",
+     "Static Field",
+     "Frost Nova"
+    ],
+    "note": "Icy Veins: 10 points in Fire Bolt then Static Field; Fire Bolt is the starting attack."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 23,
+    "skills": [
+     "Fire Ball",
+     "Telekinesis",
+     "Teleport"
+    ],
+    "note": "All points to Fire Ball until clvl 17, Telekinesis at 17, Teleport at 18, then Fire Ball again."
+   },
+   {
+    "clvl_from": 24,
+    "clvl_to": 99,
+    "skills": [
+     "Meteor",
+     "Fire Ball",
+     "Fire Bolt",
+     "Fire Mastery"
+    ],
+    "note": "Meteor from clvl 24; max Fire Ball and Meteor with Fire Bolt and Fire Mastery; Fire Mastery 1 point at clvl 30."
+   }
+  ],
+  "endgame_allocation": {
+   "Fire Ball": 20,
+   "Meteor": 20,
+   "Fire Bolt": 20,
+   "Fire Mastery": 20,
+   "Static Field": 1,
+   "Teleport": 1,
+   "Frozen Armor": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough to wear gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Eschuta's Temper",
+   "Heart of the Oak",
+   "Ormus' Robes",
+   "Flickering Flame helm",
+   "Chains of Honor",
+   "Stone of Jordan",
+   "Arachnid Mesh",
+   "Mara's Kaleidoscope"
+  ],
+  "runewords": [
+   {
+    "name": "Heart of the Oak",
+    "ladder_only": false
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Call to Arms (swap)",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Might Act 2 (fire immunes) or Holy Freeze; Infinity weapon (ladder-flagged offline).",
+  "strengths": [
+   "Best leveling attack line without respec",
+   "high single target and AoE",
+   "Fire Ball needs no respec bridge"
+  ],
+  "weaknesses": [
+   "Many fire immunes in Hell",
+   "mana hungry early",
+   "squishy"
+  ],
+  "blocked_skills_needed": [
+   "Blaze: no driver",
+   "Fire Wall: no driver",
+   "Inferno: no driver",
+   "Meteor: prerequisite Fire Wall",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Fire Ball Meteor Sorceress",
+    "url": "https://maxroll.gg/d2/guides/meteor-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Fireball Sorceress",
+    "url": "https://www.icy-veins.com/d2/fireball-sorceress-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Blizzballer v1.10 (fire half)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-blizzballer-v1-10",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Maxroll max order: Meteor, Fire Mastery, Fire Ball, Fire Bolt, Inferno, Enchant; Icy Veins max: Fire Ball, Meteor, Fire Bolt, Fire Mastery. Same set, different priority (DISAGREE on which of Meteor or Fire Ball is first)."
+ },
+ {
+  "id": "sorceress-blizzball",
+  "class": "sorceress",
+  "name": "Blizzard / Fire Ball Sorceress (Blizzballer)",
+  "aliases": [
+   "Blizzball",
+   "Blizzballer"
+  ],
+  "summary": "Cold-fire hybrid for patch 1.10: Blizzard as the delayed slowing spell, Fire Ball as the fast-cast finisher, Glacial Spike and Meteor swap in against fire or cold immunes. Written for solo Hell, one point each in the support skills.",
+  "roles": [
+   "farm",
+   "boss",
+   "clear",
+   "mf"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "fire",
+   "cold",
+   "teleport",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Blizzard, Glacial Spike, Fire Ball and Meteor have attack drivers; the build wants a respec and 92 skill points."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 12,
+    "clvl_to": 30,
+    "skills": [
+     "Fire Ball",
+     "Ice Bolt",
+     "Ice Blast",
+     "Glacial Spike",
+     "Blizzard"
+    ],
+    "note": "Guide gives only the endgame split; level with Fire Ball (clvl 12) then Blizzard from 24 (consistent with the other cold guides)."
+   }
+  ],
+  "endgame_allocation": {
+   "Glacial Spike": 20,
+   "Blizzard": 20,
+   "Fire Ball": 20,
+   "Meteor": 20,
+   "Ice Bolt": 1,
+   "Ice Blast": 1,
+   "Frost Nova": 1,
+   "Cold Mastery": 1,
+   "Fire Bolt": 1,
+   "Fire Mastery": 1,
+   "Warmth": 1,
+   "Telekinesis": 1,
+   "Teleport": 1,
+   "Inferno": 1,
+   "Blaze": 1,
+   "Fire Wall": 1
+  },
+  "stats": {
+   "strength": "just enough (about 88 base in the guide)",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "as many +skills items as possible",
+   "Frostburn gloves, Stone of Jordan"
+  ],
+  "runewords": [],
+  "mercenary": "Merc tanks while she kites and teleports.",
+  "strengths": [
+   "Covers both fire and cold immunes",
+   "flexible"
+  ],
+  "weaknesses": [
+   "Skill points stretched thin",
+   "needs +skills gear"
+  ],
+  "blocked_skills_needed": [
+   "Blaze: no driver",
+   "Fire Wall: no driver",
+   "Inferno: no driver",
+   "Meteor: prerequisite Fire Wall",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo Blizzballer v1.10",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-blizzballer-v1-10",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo Sorceress Starter Guide (Blizzball or Meteorb)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-sorceress-guide-blizzball-meteorb",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Blizzard 20 inferred (it is the named main delay spell but its row was not in the text read). Inferno, Blaze and Fire Wall are single prerequisite points in this guide; their missing driver only matters because the points are spent."
+ },
+ {
+  "id": "sorceress-fire-wall",
+  "class": "sorceress",
+  "name": "Fire Wall Sorceress",
+  "aliases": [
+   "Firewall Sorc"
+  ],
+  "summary": "Fire Wall build with Inferno and Fire Mastery, Enchant and Energy Shield for utility. Maxroll treats it as a cheap Mephisto farmer; classic PlanetDiablo tips call Fire Wall under-rated for stationary targets.",
+  "roles": [
+   "farm",
+   "boss",
+   "mf",
+   "uber"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "fire",
+   "teleport",
+   "glass-cannon",
+   "budget",
+   "mana-hungry",
+   "early-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Fire Wall has no delivery driver (placed ground spell); leveling needs a respec."
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 24,
+    "clvl_to": 99,
+    "skills": [
+     "Fire Wall",
+     "Fire Mastery",
+     "Warmth",
+     "Inferno"
+    ],
+    "note": "Maxroll order: Fire Wall, Fire Mastery, Warmth, Inferno, Telekinesis; one point each in Static Field, Energy Shield, Teleport, Frozen Armor, Enchant."
+   }
+  ],
+  "endgame_allocation": {
+   "Fire Wall": 20,
+   "Fire Mastery": 20,
+   "Warmth": 20,
+   "Inferno": 20,
+   "Static Field": 1,
+   "Energy Shield": 1,
+   "Teleport": 1,
+   "Frozen Armor": 1,
+   "Enchant": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Spirit, Stealth, Lore, Ancients' Pledge (Maxroll core)"
+  ],
+  "runewords": [
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Stealth",
+    "ladder_only": false
+   },
+   {
+    "name": "Lore",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Static Field and merc handle fire immunes.",
+  "strengths": [
+   "Low gear cost",
+   "strong on stationary bosses"
+  ],
+  "weaknesses": [
+   "Repetitive",
+   "poor on moving packs",
+   "limited farm spots"
+  ],
+  "blocked_skills_needed": [
+   "Blaze: no driver",
+   "Chain Lightning: blocked",
+   "Enchant: no driver",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Fire Wall: no driver",
+   "Inferno: no driver",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Fire Wall Sorceress",
+    "url": "https://maxroll.gg/d2/guides/fire-wall-sorceress-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "The Maxroll text also mentions Flame Rift (D2R Warlock-era charm), so the guide is D2R; the skill itself is classic."
+ },
+ {
+  "id": "sorceress-hydra",
+  "class": "sorceress",
+  "name": "Hydra Sorceress",
+  "aliases": [
+   "Hydra Fire Ball"
+  ],
+  "summary": "D2R ladder starter: max Hydra, Fire Ball, Fire Bolt and Fire Mastery, then use Static Field and Frost Nova for crowd control; high FCR and magic find, good Mephisto farmer. Relies on D2R Hydra changes.",
+  "roles": [
+   "boss",
+   "farm",
+   "mf"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "summoner",
+   "fire",
+   "teleport",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Hydra has no delivery driver; D2R cooldown change assumed."
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 24,
+    "clvl_to": 99,
+    "skills": [
+     "Hydra",
+     "Fire Ball",
+     "Fire Bolt",
+     "Fire Mastery",
+     "Telekinesis"
+    ],
+    "note": "Maxroll maxing order; 1 point each in Static Field, Teleport, Frozen Armor, Frost Nova."
+   }
+  ],
+  "endgame_allocation": {
+   "Hydra": 20,
+   "Fire Ball": 20,
+   "Fire Bolt": 20,
+   "Fire Mastery": 20,
+   "Telekinesis": 1,
+   "Static Field": 1,
+   "Teleport": 1,
+   "Frozen Armor": 1,
+   "Frost Nova": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough to wear gear",
+   "vitality": "all the rest",
+   "energy": "remaining points to Energy"
+  },
+  "key_gear": [
+   "Rainbow Facet",
+   "Act 2 Might merc for immunes"
+  ],
+  "runewords": [
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Might with Infinity or Insight.",
+  "strengths": [
+   "Cheap",
+   "easy Mephisto"
+  ],
+  "weaknesses": [
+   "Low AoE speed",
+   "single damage type"
+  ],
+  "blocked_skills_needed": [
+   "Enchant: no driver",
+   "Hydra: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Hydra Sorceress",
+    "url": "https://maxroll.gg/d2/guides/hydra-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "D2R-only guide; Hydra exists in 1.14d but without the patch 2.4 cooldown removal."
+ },
+ {
+  "id": "sorceress-hydra-orb",
+  "class": "sorceress",
+  "name": "Hydra Orb Sorceress",
+  "aliases": [
+   "Hydra/FO"
+  ],
+  "summary": "Frozen Orb (cold) plus Hydra, Fire Ball and Fire Mastery (fire); patch 2.4 removed Hydra's cast cooldown, giving the second element beyond the old Meteor. Needs a respec from a leveling Sorceress.",
+  "roles": [
+   "boss",
+   "farm",
+   "mf"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "cold",
+   "fire",
+   "teleport",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Hydra and Frozen Orb have no delivery driver."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 24,
+    "skills": [
+     "Charged Bolt",
+     "Static Field",
+     "Nova",
+     "Telekinesis",
+     "Teleport"
+    ],
+    "note": "Icy Veins generic bridge: 5 Charged Bolt, Static Field at 6, Nova from 12, Teleport at 18, respec when ready."
+   }
+  ],
+  "endgame_allocation": {
+   "Frozen Orb": 20,
+   "Hydra": 20,
+   "Fire Ball": 20,
+   "Fire Mastery": 20,
+   "Static Field": 1,
+   "Teleport": 1,
+   "Frozen Armor": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough to wear gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Heart of the Oak",
+   "Chains of Honor",
+   "Harlequin Crest",
+   "Magefist",
+   "Arachnid Mesh",
+   "Mara's Kaleidoscope"
+  ],
+  "runewords": [
+   {
+    "name": "Heart of the Oak",
+    "ladder_only": false
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Might or Holy Freeze; Infinity or Insight weapon.",
+  "strengths": [
+   "Two elements"
+  ],
+  "weaknesses": [
+   "Very gear heavy",
+   "needs patch 2.4 Hydra"
+  ],
+  "blocked_skills_needed": [
+   "Enchant: no driver",
+   "Frozen Orb: no driver",
+   "Hydra: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Icy Veins Hydra Orb Sorceress",
+    "url": "https://www.icy-veins.com/d2/hydra-orb-sorceress-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Guide also asks for enough Cold Mastery for -150% enemy cold resist, Ice Bolt and Fire Bolt synergy points (counts not stated in text)."
+ },
+ {
+  "id": "sorceress-lightning",
+  "class": "sorceress",
+  "name": "Lightning / Chain Lightning Sorceress",
+  "aliases": [
+   "Light Sorc",
+   "LB/CL"
+  ],
+  "summary": "Highest-damage Sorceress: Lightning and Chain Lightning with Lightning Mastery, Charged Bolt and Thunder Storm as supports; best at Baal and uber runs. Needs Static-free play and good gear; erratic min damage.",
+  "roles": [
+   "boss",
+   "farm",
+   "mf",
+   "uber",
+   "pvp"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "lightning",
+   "teleport",
+   "glass-cannon",
+   "late-online",
+   "mana-hungry"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Lightning and Chain Lightning are BLOCKED in capabilities.json (broken on the d2d build); only Charged Bolt, Nova and Thunder Storm are usable. Use the Charged Bolt or Nova entries instead."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 11,
+    "skills": [
+     "Charged Bolt",
+     "Static Field",
+     "Frost Nova",
+     "Telekinesis",
+     "Frozen Armor"
+    ],
+    "note": "Charged Bolt gets the points for clvl 2-4 and the Den of Evil point, the clvl 5 point is saved; Static Field and Frost Nova at 6; Icy Veins puts nearly everything in Charged Bolt, Maxroll splits it with Static Field to 3-4."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 23,
+    "skills": [
+     "Nova",
+     "Telekinesis",
+     "Teleport"
+    ],
+    "note": "Nova from 12 or 13 on; Teleport (prerequisite Telekinesis) at exactly clvl 18; Nova is the main attack until the second element takes over at 24."
+   },
+   {
+    "clvl_from": 18,
+    "clvl_to": 99,
+    "skills": [
+     "Lightning",
+     "Lightning Mastery",
+     "Chain Lightning",
+     "Charged Bolt",
+     "Nova",
+     "Thunder Storm"
+    ],
+    "note": "Maxroll max order: Lightning, Lightning Mastery, Chain Lightning, Charged Bolt, Nova; PureDiablo (classic) spends about 105 points."
+   }
+  ],
+  "endgame_allocation": {
+   "Lightning": 20,
+   "Lightning Mastery": 20,
+   "Chain Lightning": 20,
+   "Charged Bolt": 20,
+   "Nova": 1,
+   "Static Field": 1,
+   "Teleport": 1,
+   "Thunder Storm": 1,
+   "Telekinesis": 1,
+   "Frozen Armor": 1,
+   "Warmth": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Skiller lightning charms",
+   "Spirit Monarch",
+   "Crack of the Heavens (D2R Sunder)",
+   "Infinity on the merc"
+  ],
+  "runewords": [
+   {
+    "name": "Infinity (merc)",
+    "ladder_only": true
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Might or Holy Freeze; Infinity weapon breaks lightning immunes.",
+  "strengths": [
+   "Maximum damage",
+   "all Hell areas late"
+  ],
+  "weaknesses": [
+   "Huge damage range",
+   "lightning immune monsters",
+   "no Static Field help vs immunes"
+  ],
+  "blocked_skills_needed": [
+   "Chain Lightning: blocked",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis",
+   "Thunder Storm: prerequisite Chain Lightning"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Lightning Sorceress",
+    "url": "https://maxroll.gg/d2/guides/lightning-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo Lightning Sorceress (Soepgroente)",
+    "url": "https://www.purediablo.com/strategy/lightning-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Not buildable on the current d2d profile."
+ },
+ {
+  "id": "sorceress-charged-boltress",
+  "class": "sorceress",
+  "name": "Charged Boltress",
+  "aliases": [
+   "Charged Bolt Sorc",
+   "CB Sorc"
+  ],
+  "summary": "Charged Bolt, Lightning and Lightning Mastery maxed (60 points) plus Static Field, Thunder Storm, Teleport and Energy Shield, with a delayed second element (Fire Wall, Meteor, Hydra, Frozen Orb or Blizzard). Spams bolts at close range.",
+  "roles": [
+   "leveling",
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "lightning",
+   "teleport",
+   "glass-cannon",
+   "mana-hungry",
+   "early-online"
+  ],
+  "leveling_viability": 4,
+  "bot_suitability": {
+   "score": 4,
+   "notes": "Charged Bolt (kScatteredBolts) is implemented and played in every Sorceress soak; Static Field, Thunder Storm and Energy Shield have drivers; avoid Lightning and Chain Lightning."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 18,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 17,
+    "skills": [
+     "Charged Bolt",
+     "Static Field",
+     "Frost Nova"
+    ],
+    "note": "Charged Bolt maxes by about clvl 20 and has no prerequisite; PlanetDiablo tips say it carries to mid Hell."
+   }
+  ],
+  "endgame_allocation": {
+   "Charged Bolt": 20,
+   "Lightning": 20,
+   "Lightning Mastery": 20,
+   "Static Field": 1,
+   "Thunder Storm": 1,
+   "Teleport": 1,
+   "Energy Shield": 1,
+   "Warmth": 1,
+   "Frozen Armor": 1
+  },
+  "stats": {
+   "strength": "about 85",
+   "dexterity": "base, or max block (CB sorcs fight close)",
+   "vitality": "rest",
+   "energy": "about 75"
+  },
+  "key_gear": [
+   "Tal Rasha's Wrappings or Skin of the Vipermagi",
+   "Wizardspike",
+   "Lidless Wall",
+   "Trang-Oul's Claws"
+  ],
+  "runewords": [],
+  "mercenary": "Act 2 defensive merc.",
+  "strengths": [
+   "Strong early",
+   "Charged Bolt needs no prerequisite",
+   "cheap"
+  ],
+  "weaknesses": [
+   "Must stand near monsters",
+   "bolts miss at range",
+   "Lightning immunes in Hell"
+  ],
+  "blocked_skills_needed": [
+   "Chain Lightning: blocked",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis",
+   "Thunder Storm: prerequisite Chain Lightning"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo Sorceress Charged Boltress",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-sorceress-charged-boltress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Guide spends 20 points on Lightning as a synergy (the skill itself is blocked); a bot variant would drop Lightning and keep Charged Bolt plus synergy-free points."
+ },
+ {
+  "id": "sorceress-charged-bolt-200-fcr",
+  "class": "sorceress",
+  "name": "200% Fast-Cast Charged Boltress (single player)",
+  "aliases": [
+   "Spasm build",
+   "200 FCR CB"
+  ],
+  "summary": "Single-player gear-limited Charged Bolt build that hits the 200% Faster Cast Rate breakpoint with a fixed set (Trang-Oul's Claws, Lidless Wall and friends); needs only 58 Strength and 75 Dexterity, all other points in Vitality.",
+  "roles": [
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "lightning",
+   "teleport",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Charged Bolt works; the build depends on exact SP gear to reach 200% FCR."
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 40,
+  "leveling_path": [],
+  "stats": {
+   "strength": "58",
+   "dexterity": "75",
+   "vitality": "everything else",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Trang-Oul's Claws",
+   "Lidless Wall"
+  ],
+  "runewords": [],
+  "mercenary": "Not specified in the part read.",
+  "strengths": [
+   "Instant casting",
+   "very low attribute needs"
+  ],
+  "weaknesses": [
+   "Only one gear combination reaches 200% in SP"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo 200% Fast-Cast Charged Boltress",
+    "url": "https://www.purediablo.com/strategy/200-fast-cast-charged-boltress-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Skill allocation not read in detail."
+ },
+ {
+  "id": "sorceress-chain-lightning-frozen-orb",
+  "class": "sorceress",
+  "name": "Chain Lightning / Frozen Orb Sorceress (CL/FO)",
+  "aliases": [
+   "CL/FO"
+  ],
+  "summary": "Patch 1.10 dual-element build: Chain Lightning with Lightning Mastery and a few Charged Bolt points plus Frozen Orb; the author rates it close to Meteorb except for peak damage, good for solo MF in areas rather than single bosses.",
+  "roles": [
+   "mf",
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "lightning",
+   "cold",
+   "teleport",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Chain Lightning is BLOCKED and Frozen Orb has no driver."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Chain Lightning": 20,
+   "Lightning Mastery": 20,
+   "Frozen Orb": 20,
+   "Teleport": 1,
+   "Frozen Armor": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough to wear gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "lightning and cold +skills gear"
+  ],
+  "runewords": [],
+  "mercenary": "Not covered in the part read.",
+  "strengths": [
+   "Wide clear"
+  ],
+  "weaknesses": [
+   "4-frame hit penalty on Chain Lightning",
+   "item hungry",
+   "not for new Sorceresses (author)"
+  ],
+  "blocked_skills_needed": [
+   "Chain Lightning: blocked",
+   "Frozen Orb: no driver",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo Chain Lighting/Frozen Orb Sorceress v1.0",
+    "url": "https://www.purediablo.com/strategy/chain-lighting-frozen-orb-sorceress-v1-0",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Guide spends 2-9 points on Charged Bolt (first as prerequisite)."
+ },
+ {
+  "id": "sorceress-nova",
+  "class": "sorceress",
+  "name": "Nova Sorceress",
+  "aliases": [
+   "Nova Sorc",
+   "Pure Nova"
+  ],
+  "summary": "Lightning Nova with Static Field and Lightning Mastery; Energy Shield and Telekinesis for defense; very mana hungry, wants 105% FCR and an Infinity merc/weapon to break lightning immunes. Nova is good from clvl 12-13.",
+  "roles": [
+   "leveling",
+   "farm",
+   "clear",
+   "mf"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "lightning",
+   "teleport",
+   "tanky",
+   "mana-hungry",
+   "early-online"
+  ],
+  "leveling_viability": 4,
+  "bot_suitability": {
+   "score": 4,
+   "notes": "Nova, Static Field, Energy Shield, Thunder Storm and Teleport have drivers; Nova is unlock-gated until Andariel in the repo plan; mana is the weak point."
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 18,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 11,
+    "skills": [
+     "Charged Bolt",
+     "Static Field",
+     "Frost Nova",
+     "Telekinesis",
+     "Frozen Armor"
+    ],
+    "note": "Charged Bolt gets the points for clvl 2-4 and the Den of Evil point, the clvl 5 point is saved; Static Field and Frost Nova at 6; Icy Veins puts nearly everything in Charged Bolt, Maxroll splits it with Static Field to 3-4."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 23,
+    "skills": [
+     "Nova",
+     "Telekinesis",
+     "Teleport"
+    ],
+    "note": "Nova from 12 or 13 on; Teleport (prerequisite Telekinesis) at exactly clvl 18; Nova is the main attack until the second element takes over at 24."
+   }
+  ],
+  "endgame_allocation": {
+   "Nova": 20,
+   "Lightning Mastery": 20,
+   "Static Field": 20,
+   "Telekinesis": 1,
+   "Energy Shield": 1,
+   "Thunder Storm": 1,
+   "Teleport": 1,
+   "Warmth": 1,
+   "Frozen Armor": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough for gear",
+   "vitality": "all (no Energy Shield) or none",
+   "energy": "none, or everything if Energy Shield is the defense"
+  },
+  "key_gear": [
+   "Infinity scythe or low-strength two-hand",
+   "Heart of the Oak",
+   "Chains of Honor",
+   "Griffon's Eye",
+   "Magefist or Trang-Oul's Claws",
+   "Arachnid Mesh",
+   "Skin of the Vipermagi",
+   "Memory staff swap",
+   "Lightning Sunder charm (D2R)"
+  ],
+  "runewords": [
+   {
+    "name": "Infinity",
+    "ladder_only": null
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Call to Arms",
+    "ladder_only": false
+   },
+   {
+    "name": "Memory",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Holy Freeze (Icy Veins) with ethereal Infinity, Fortitude, Andariel's Visage; Maxroll: Insight for mana when self-wielding Infinity.",
+  "strengths": [
+   "Tanky with Energy Shield",
+   "beginner friendly",
+   "no ranged aiming"
+  ],
+  "weaknesses": [
+   "Very high mana cost",
+   "heavy item dependency",
+   "weak on act bosses unless hybrid"
+  ],
+  "blocked_skills_needed": [
+   "Chain Lightning: blocked",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis",
+   "Thunder Storm: prerequisite Chain Lightning"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Nova Sorceress",
+    "url": "https://maxroll.gg/d2/guides/nova-sorceress-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Nova Sorceress",
+    "url": "https://www.icy-veins.com/d2/nova-sorceress-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Spare points go to Telekinesis then Energy Shield (both guides want them maxed with +skills). Both guides send levelers through Charged Bolt then Nova (clvl 12). The Maxroll Hydra hybrid variant adds Hydra with Fire skills. D2R Terror Zone references are D2R only."
+ },
+ {
+  "id": "sorceress-fortitude-nova",
+  "class": "sorceress",
+  "name": "Fortitude Infinity Nova Sorceress",
+  "aliases": [
+   "Fortitude Nova"
+  ],
+  "summary": "Self-wield Infinity Nova with Fortitude armor and Thundergod's Vigor instead of Vipermagi: huge defense, 90% lightning resist and absorb, 105% FCR; written for D2R Terror Zone farming and hardcore safety.",
+  "roles": [
+   "farm",
+   "clear",
+   "hardcore"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "lightning",
+   "teleport",
+   "tanky",
+   "mana-hungry",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Needs ladder-flagged Fortitude and Infinity offline, D2R items and Terror Zones."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 75,
+  "leveling_path": [],
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough to wear gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Fortitude",
+   "Thundergod's Vigor",
+   "Infinity",
+   "Chilling Armor with Defiance merc"
+  ],
+  "runewords": [
+   {
+    "name": "Fortitude",
+    "ladder_only": null
+   },
+   {
+    "name": "Infinity",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Defiance merc; chilling-armor proc.",
+  "strengths": [
+   "Defense about 12,000 per the author",
+   "lightning absorb"
+  ],
+  "weaknesses": [
+   "Mana management",
+   "lower +skills"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "d2runewizard Fortitude Nova Sorceress",
+    "url": "https://d2runewizard.com/guides/fortitude-nova-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "D2R patch 2.4/2.5 mechanics."
+ },
+ {
+  "id": "sorceress-blova",
+  "class": "sorceress",
+  "name": "Blova (Blizzard / Nova hybrid)",
+  "aliases": [
+   "Blizzard Nova"
+  ],
+  "summary": "PvM hybrid: Nova with Lightning Mastery and Blizzard with Ice Blast, one point each in Frost Nova, Glacial Spike and utility, built for 105% FCR and a Spirit shield; flexible MF runner and Baal runner.",
+  "roles": [
+   "mf",
+   "boss",
+   "farm"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "lightning",
+   "cold",
+   "teleport",
+   "late-online",
+   "mana-hungry"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Nova and Blizzard both have drivers; the build needs two full trees and a respec."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 11,
+    "skills": [
+     "Charged Bolt",
+     "Static Field",
+     "Frost Nova",
+     "Telekinesis",
+     "Frozen Armor"
+    ],
+    "note": "Charged Bolt gets the points for clvl 2-4 and the Den of Evil point, the clvl 5 point is saved; Static Field and Frost Nova at 6; Icy Veins puts nearly everything in Charged Bolt, Maxroll splits it with Static Field to 3-4."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 23,
+    "skills": [
+     "Nova",
+     "Telekinesis",
+     "Teleport"
+    ],
+    "note": "Nova from 12 or 13 on; Teleport (prerequisite Telekinesis) at exactly clvl 18; Nova is the main attack until the second element takes over at 24."
+   }
+  ],
+  "endgame_allocation": {
+   "Nova": 20,
+   "Lightning Mastery": 20,
+   "Blizzard": 20,
+   "Ice Blast": 20,
+   "Cold Mastery": 1,
+   "Glacial Spike": 1,
+   "Frost Nova": 1,
+   "Static Field": 1,
+   "Teleport": 1,
+   "Telekinesis": 1,
+   "Warmth": 1
+  },
+  "stats": {
+   "strength": "156 final (Spirit shield)",
+   "dexterity": "no max block emphasis",
+   "vitality": "rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Spirit shield",
+   "105% FCR gear"
+  ],
+  "runewords": [
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Not specified in the part read.",
+  "strengths": [
+   "Flexible",
+   "good Baal runs"
+  ],
+  "weaknesses": [
+   "Needs high-end items for two trees"
+  ],
+  "blocked_skills_needed": [
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo Blova Sorceress",
+    "url": "https://www.purediablo.com/strategy/blova-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Cold Mastery points enough for -125% resist per the guide."
+ },
+ {
+  "id": "sorceress-frost-nova",
+  "class": "sorceress",
+  "name": "Frost Nova Sorceress",
+  "aliases": [
+   "Hula-hoop"
+  ],
+  "summary": "Frost Nova as main attack with Cold Mastery, Frozen Orb for bosses and Blizzard; an elite hunter for Arachnid Lair and tunnels. Depends on D2R Cold Rupture (patch 2.5/2.6), so low relevance for 1.14d.",
+  "roles": [
+   "farm",
+   "mf"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "cold",
+   "teleport",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Needs Frozen Orb; relies on a D2R-only runeword/charm."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 75,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Frost Nova": 20,
+   "Frozen Orb": 20,
+   "Blizzard": 20,
+   "Telekinesis": 1,
+   "Energy Shield": 1,
+   "Cold Mastery": 1,
+   "Teleport": 1,
+   "Static Field": 1,
+   "Frozen Armor": 1,
+   "Warmth": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough to wear gear",
+   "vitality": "all the rest",
+   "energy": "rest to Energy"
+  },
+  "key_gear": [
+   "Infinity merc",
+   "Fortitude merc"
+  ],
+  "runewords": [
+   {
+    "name": "Infinity",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Might with Insight, Fortitude and Andariel's Visage.",
+  "strengths": [
+   "Elite hunter"
+  ],
+  "weaknesses": [
+   "Low damage",
+   "cold immunes without Cold Rupture"
+  ],
+  "blocked_skills_needed": [
+   "Chain Lightning: blocked",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Frozen Orb: no driver",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Frost Nova Sorceress",
+    "url": "https://maxroll.gg/d2/guides/frost-nova-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "D2R-only."
+ },
+ {
+  "id": "sorceress-enchantress-party",
+  "class": "sorceress",
+  "name": "Enchantress (party support)",
+  "aliases": [
+   "Support Enchant Sorc"
+  ],
+  "summary": "1.10 support build: max Enchant, Warmth and Fire Mastery, buff the fighters of the party, then melee. Weak solo in Hell but among the strongest in parties; Leaf staff or Call to Arms on switch to boost Enchant.",
+  "roles": [
+   "leveling",
+   "clear"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "melee",
+   "fire",
+   "teleport",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Enchant has no delivery driver; party-oriented."
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 65,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Enchant": 20,
+   "Warmth": 20,
+   "Fire Mastery": 20,
+   "Telekinesis": 1,
+   "Teleport": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough to wear gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Leaf (Tir Ral)",
+   "Call to Arms on swap",
+   "+fire skills gear"
+  ],
+  "runewords": [
+   {
+    "name": "Leaf",
+    "ladder_only": null
+   },
+   {
+    "name": "Call to Arms",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Not covered.",
+  "strengths": [
+   "Powers parties"
+  ],
+  "weaknesses": [
+   "Poor solo in Hell"
+  ],
+  "blocked_skills_needed": [
+   "Enchant: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo MongoJerry's 1.10 Enchantress Guide",
+    "url": "https://www.purediablo.com/strategy/mongojerrys-1-10-enchantress-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Guide says first 65 skill points are the same for all Enchantresses."
+ },
+ {
+  "id": "sorceress-executress",
+  "class": "sorceress",
+  "name": "Executress (melee two-hand axe Enchantress)",
+  "aliases": [
+   "Melee Enchant Sorc"
+  ],
+  "summary": "Melee Sorceress with a two-hand axe: Enchant, Fire Mastery, Warmth and Lightning Mastery at 20, Static Field and Teleport at 1; the author argues Sorceresses hit fast with axes, mauls and polearms and the best runeword needs an axe or sword.",
+  "roles": [
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "melee",
+   "two-hand",
+   "fire",
+   "lightning",
+   "teleport",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Enchant unavailable; melee Sorceress."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 75,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Enchant": 20,
+   "Fire Mastery": 20,
+   "Warmth": 20,
+   "Lightning Mastery": 20,
+   "Cold Mastery": 1,
+   "Static Field": 1,
+   "Teleport": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough to wear gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "two-handed axe",
+   "Enigma optional (replaces Teleport)"
+  ],
+  "runewords": [
+   {
+    "name": "Enigma",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "Not covered.",
+  "strengths": [
+   "Heavy hit speed"
+  ],
+  "weaknesses": [
+   "Meant for the 75+ endgame"
+  ],
+  "blocked_skills_needed": [
+   "Enchant: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo Executress Sorceress",
+    "url": "https://www.purediablo.com/strategy/executress-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Allocation after the first 75 points is the reader's choice (three paths)."
+ },
+ {
+  "id": "sorceress-enchant-demon-machine",
+  "class": "sorceress",
+  "name": "Enchant Sorceress (Demon Machine, patch 2.6)",
+  "aliases": [
+   "Enchantress"
+  ],
+  "summary": "D2R 2.6 ranged-Enchant build using Demon Machine; also the classic leveling support that boosts fresh characters in public games. Budget, standard and max-enchant gear tiers; Energy Shield, Frozen Armor, Teleport one point each.",
+  "roles": [
+   "farm",
+   "mf",
+   "uber"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "fire",
+   "teleport",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Enchant has no driver; Demon Machine D2R."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 75,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Enchant": 20,
+   "Warmth": 20,
+   "Fire Mastery": 20,
+   "Telekinesis": 1,
+   "Energy Shield": 1,
+   "Static Field": 10,
+   "Teleport": 1,
+   "Frozen Armor": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear",
+   "vitality": "most of the rest",
+   "energy": "at least 100"
+  },
+  "key_gear": [
+   "Demon Machine",
+   "Raven Claw (support leveling)"
+  ],
+  "runewords": [],
+  "mercenary": "Not covered.",
+  "strengths": [
+   "Elite hunter",
+   "support in parties"
+  ],
+  "weaknesses": [
+   "Physical-only attack skills needed",
+   "clunky"
+  ],
+  "blocked_skills_needed": [
+   "Chain Lightning: blocked",
+   "Enchant: no driver",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Enchant Sorceress",
+    "url": "https://maxroll.gg/d2/guides/enchant-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "D2R-only."
+ },
+ {
+  "id": "sorceress-melee-werebear",
+  "class": "sorceress",
+  "name": "Melee Werebear Enchantress (1.10)",
+  "aliases": [
+   "Melee Sorc"
+  ],
+  "summary": "1.10 melee build by Magdelen: Enchant, Warmth, Fire Mastery and Telekinesis at 20, Static Field and Shiver Armor at 1, Werebear and Battle Orders for life; Stormshield with max block, heavy Dexterity.",
+  "roles": [
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "caster",
+   "fire",
+   "shapeshift",
+   "shield",
+   "teleport",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Enchant no driver; shapeshift."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 85,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Enchant": 20,
+   "Warmth": 20,
+   "Fire Mastery": 20,
+   "Telekinesis": 20,
+   "Static Field": 1,
+   "Frozen Armor": 1
+  },
+  "stats": {
+   "strength": "about 133 (Stormshield with a -15% requirement jewel)",
+   "dexterity": "about 240 total for max block and Attack Rating",
+   "vitality": "rest",
+   "energy": "some"
+  },
+  "key_gear": [
+   "Stormshield",
+   "Werebear form item"
+  ],
+  "runewords": [],
+  "mercenary": "Not covered.",
+  "strengths": [
+   "Extremely hard to kill per the author"
+  ],
+  "weaknesses": [
+   "Heavy investment"
+  ],
+  "blocked_skills_needed": [
+   "Enchant: no driver",
+   "Telekinesis: no driver"
+  ],
+  "sources": [
+   {
+    "name": "PureDiablo Melee Sorceress Guide 1.10",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-melee-sorceress-guide-1-10",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "How Werebear is obtained is not given in the part read: UNVERIFIED."
+ },
+ {
+  "id": "sorceress-zeal",
+  "class": "sorceress",
+  "name": "Zeal Sorceress (Passion / Dream)",
+  "aliases": [
+   "Zeal Sorc"
+  ],
+  "summary": "Melee/hybrid using Zeal from the Passion runeword with two Dream items for Holy Shock, boosted by Lightning Mastery, Enchant and Fire Mastery; block-capable, farms everywhere with Infinity on the merc.",
+  "roles": [
+   "farm",
+   "boss",
+   "uber",
+   "hardcore"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "caster",
+   "lightning",
+   "fire",
+   "shield",
+   "teleport",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Needs ladder-flagged runewords and Enchant."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 75,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Lightning Mastery": 20,
+   "Enchant": 20,
+   "Warmth": 20,
+   "Fire Mastery": 20,
+   "Telekinesis": 1,
+   "Static Field": 1,
+   "Teleport": 1,
+   "Energy Shield": 1,
+   "Frozen Armor": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for 75% block",
+   "vitality": "0",
+   "energy": "all rest"
+  },
+  "key_gear": [
+   "Passion",
+   "Dream helmet and shield"
+  ],
+  "runewords": [
+   {
+    "name": "Passion",
+    "ladder_only": null
+   },
+   {
+    "name": "Dream",
+    "ladder_only": true
+   }
+  ],
+  "mercenary": "Infinity merc.",
+  "strengths": [
+   "Very high damage"
+  ],
+  "weaknesses": [
+   "Expensive",
+   "dangerous"
+  ],
+  "blocked_skills_needed": [
+   "Chain Lightning: blocked",
+   "Enchant: no driver",
+   "Energy Shield: prerequisite Chain Lightning",
+   "Lightning: blocked",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Zeal Sorceress",
+    "url": "https://maxroll.gg/d2/guides/zeal-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "D2R-only guide."
+ },
+ {
+  "id": "sorceress-werebear",
+  "class": "sorceress",
+  "name": "Bear Sorceress (Beast / Dream)",
+  "aliases": [
+   "Werebear Sorceress",
+   "Bear Sorc"
+  ],
+  "summary": "Beast runeword lets a non-Druid turn into a Werebear; Enchant plus Dream items give fire and lightning melee damage, a very costly late build. Only Attack works in bear form; respec from a leveler at clvl 63+.",
+  "roles": [
+   "boss",
+   "farm",
+   "uber",
+   "hardcore"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "shapeshift",
+   "fire",
+   "lightning",
+   "teleport",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Shapeshift and Enchant: no drivers."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 63,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Lightning Mastery": 20,
+   "Enchant": 20,
+   "Warmth": 20,
+   "Fire Mastery": 20,
+   "Static Field": 1,
+   "Teleport": 1,
+   "Frozen Armor": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear",
+   "vitality": "everything else",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Beast",
+   "Dream helmet and shield",
+   "Ormus' Robes",
+   "Magefist",
+   "Arachnid Mesh",
+   "Stone of Jordan or Bul-Kathos' Wedding Band"
+  ],
+  "runewords": [
+   {
+    "name": "Beast",
+    "ladder_only": false
+   },
+   {
+    "name": "Dream",
+    "ladder_only": true
+   }
+  ],
+  "mercenary": "Holy Freeze or Might; ethereal Infinity, Fortitude, Andariel's Visage.",
+  "strengths": [
+   "Massive single-target",
+   "tanky in bear form"
+  ],
+  "weaknesses": [
+   "Extremely expensive",
+   "squishy outside bear form"
+  ],
+  "blocked_skills_needed": [
+   "Enchant: no driver",
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis",
+   "Wearbear: no driver"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Werebear Sorceress",
+    "url": "https://maxroll.gg/d2/guides/werebear-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Bear Sorceress",
+    "url": "https://www.icy-veins.com/d2/bear-sorceress-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Icy Veins early leveling: Charged Bolt to 11, Nova 12-16, Teleport 18; Lightning Mastery at clvl 30. Beast needs clvl 63 per Icy Veins."
+ },
+ {
+  "id": "sorceress-hardcore-static-field",
+  "class": "sorceress",
+  "name": "Hardcore Sorceress (Static Field and Energy Shield)",
+  "aliases": [
+   "HC Sorc"
+  ],
+  "summary": "Hardcore guide: Static Field as main damage dealer with Meteor or Fire Wall, Energy Shield sized by EHP formula, 75 Strength for a 3D large shield, no Dexterity; untwinked leveling starts in melee with a Fire Bolt staff.",
+  "roles": [
+   "hardcore",
+   "farm",
+   "leveling"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "ranged",
+   "lightning",
+   "fire",
+   "teleport",
+   "tanky",
+   "no-respec",
+   "early-online"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Static Field, Energy Shield and Teleport have drivers; the guide targets human hardcore play."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 6,
+    "skills": [
+     "Fire Bolt"
+    ],
+    "note": "Melee with the Fire Bolt staff to clvl 6, cast Fire Bolt sparingly."
+   }
+  ],
+  "stats": {
+   "strength": "75 after items (3D large shield)",
+   "dexterity": "base 25",
+   "vitality": "main",
+   "energy": "by Energy Shield sizing formula"
+  },
+  "key_gear": [
+   "Frostburn gloves",
+   "Stone of Jordan",
+   "Twitchthroe",
+   "Diamond large shield",
+   "Nightsmoke belt"
+  ],
+  "runewords": [],
+  "mercenary": "Act 2 defensive merc.",
+  "strengths": [
+   "Safe leveling",
+   "EHP planning"
+  ],
+  "weaknesses": [
+   "Slow"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo Hardcore Sorceress Guide (Rush)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-hardcore-sorceress-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "2009 guide; pages 2, 3 and 5 read. No skill-by-skill table for clvl 1-30 beyond the text."
+ },
+ {
+  "id": "sorceress-leveling-nova-to-cold",
+  "class": "sorceress",
+  "name": "Leveling Sorceress (Lightning, then Blizzard or fire)",
+  "aliases": [
+   "Fastest leveling Sorceress"
+  ],
+  "summary": "Community-standard leveling: Charged Bolt to clvl 11, Static Field and Frost Nova at 6, Nova from 12-13, Teleport at 18, then respec at 24-30 into Blizzard or Meteorb. Source of the leveling_path rows in the endgame builds.",
+  "roles": [
+   "leveling"
+  ],
+  "versions": [
+   "both_same"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare"
+  ],
+  "tags": [
+   "caster",
+   "lightning",
+   "teleport",
+   "early-online",
+   "budget"
+  ],
+  "leveling_viability": 5,
+  "bot_suitability": {
+   "score": 4,
+   "notes": "Charged Bolt, Static Field, Frost Nova, Nova and Teleport have drivers; Nova is unlock-gated (Andariel) and the plan has no respec."
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 11,
+    "skills": [
+     "Charged Bolt",
+     "Static Field",
+     "Frost Nova",
+     "Telekinesis",
+     "Frozen Armor"
+    ],
+    "note": "Charged Bolt gets the points for clvl 2-4 and the Den of Evil point, the clvl 5 point is saved; Static Field and Frost Nova at 6; Icy Veins puts nearly everything in Charged Bolt, Maxroll splits it with Static Field to 3-4."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 23,
+    "skills": [
+     "Nova",
+     "Telekinesis",
+     "Teleport"
+    ],
+    "note": "Nova from 12 or 13 on; Teleport (prerequisite Telekinesis) at exactly clvl 18; Nova is the main attack until the second element takes over at 24."
+   }
+  ],
+  "stats": {
+   "strength": "Vitality until 10, then Strength at 11-13 (Maxroll)",
+   "dexterity": "none",
+   "vitality": "clvl 2-10 all",
+   "energy": "none"
+  },
+  "key_gear": [
+   "+Charged Bolt short staff from Akara (about 3,500 gold for +2)",
+   "Raven Claw (Enchant leveling)"
+  ],
+  "runewords": [],
+  "mercenary": "Act 2 Defiance or Prayer merc in Normal.",
+  "strengths": [
+   "Works without gear"
+  ],
+  "weaknesses": [
+   "Respec needed to finish as cold"
+  ],
+  "blocked_skills_needed": [
+   "Telekinesis: no driver",
+   "Teleport: prerequisite Telekinesis"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll Sorceress Leveling",
+    "url": "https://maxroll.gg/d2/guides/sorceress-leveling",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Early Leveling section (Bear)",
+    "url": "https://www.icy-veins.com/d2/bear-sorceress-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Early Leveling section (Hydra Orb)",
+    "url": "https://www.icy-veins.com/d2/hydra-orb-sorceress-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins Fireball Early Leveling",
+    "url": "https://www.icy-veins.com/d2/fireball-sorceress-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Details in docs/research/sorc-guides-2026-11-30.md section 1. Fire variant: Fire Bolt 10 points, Fire Ball from 12 (Icy Veins)."
+ },
+ {
+  "id": "sorceress-blizzard-lower-kurast-runner",
+  "class": "sorceress",
+  "name": "Lower Kurast runner Blizzard Sorceress",
+  "aliases": [
+   "LK runner"
+  ],
+  "summary": "Magic-find Blizzard Sorceress aimed at Lower Kurast (no cold immunes there) and easy Ber-rune hunting; entire kit from Hell Mephisto drops or perfect gems, Harlequin Crest, Mara's, Vipermagi, Wizardspike, Trang-Oul's.",
+  "roles": [
+   "farm",
+   "mf"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "caster",
+   "cold",
+   "teleport",
+   "budget",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Gear plan; farming spot focus."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 60,
+  "leveling_path": [],
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough to wear gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Harlequin Crest",
+   "Mara's Kaleidoscope",
+   "Skin of the Vipermagi",
+   "Wizardspike",
+   "Trang-Oul's Claws",
+   "Verdungo's Hearty Cord"
+  ],
+  "runewords": [],
+  "mercenary": "Not covered.",
+  "strengths": [
+   "Cheap and safe"
+  ],
+  "weaknesses": [
+   "One zone"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo Lower Kurast running Sorceress",
+    "url": "https://www.purediablo.com/strategy/lower-kurast-running-sorceress",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Skill split not read; refers to a Blizzard guide."
+ }
+]
