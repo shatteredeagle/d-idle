@@ -328,6 +328,11 @@
     {
      "skill": "Concentration",
      "points": 1
+    },
+    {
+     "skill": "Blessed Hammer",
+     "points": 2,
+     "quest": "izual"
     }
    ]
   },
