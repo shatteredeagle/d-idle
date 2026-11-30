@@ -1,10 +1,11 @@
 ---
 id: TASK-1376
 title: 'buildguides: community build answers for 1.14d Normal to clvl 30'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T16:52:00Z'
+updated_date: '2026-11-30T17:02:00Z'
 labels:
   - docs
   - research
