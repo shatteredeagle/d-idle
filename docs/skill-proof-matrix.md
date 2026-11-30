@@ -50,10 +50,10 @@ So the friends' builds are taken as: paladin (default), sorceress/cold. Their sk
 
 | class | build | skills | proven | missing | unsupported | blocked-candidate | friends |
 |---|---|---|---|---|---|---|---|
-| sorceress | blizzard | 10 | 4 | 6 | 0 | 0 |  |
+| sorceress | blizzard | 10 | 4 | 6 | 0 | 2 |  |
 | sorceress | cold | 9 | 4 | 5 | 0 | 2 | yes |
 | sorceress | lightning | 8 | 3 | 5 | 0 | 2 |  |
-| sorceress | fire | 7 | 2 | 5 | 0 | 0 |  |
+| sorceress | fire | 7 | 2 | 5 | 0 | 2 |  |
 | paladin | (default) | 8 | 5 | 3 | 1 | 0 | yes |
 | paladin | hammerdin | 7 | 3 | 4 | 1 | 0 |  |
 | amazon | (default) | 7 | 1 | 6 | 0 | 0 |  |
@@ -88,6 +88,8 @@ Skills on an `avoid` list are not counted in `skills` or `missing` (the bot neve
 | sorceress / blizzard | Shiver Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
 | sorceress / blizzard | Chilling Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
 | sorceress / blizzard | Teleport | move | move/move | experimental | missing | unprovable: a hop that moved logs at debug only; needs an info line in internal/nav (docs/probes/sorceress-proof-2026-11-29.md section 4) | ours |
+| sorceress / blizzard | Chain Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: same as Lightning (docs/capabilities.md, docs/research/sorc-act-gate.md, docs/research/pr-nexthit-proof.md: hit-once fix does not cover it) | ours |
+| sorceress / blizzard | Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: on every Sorceress avoid list; broken on the lab d2d (re-hit and different cast than game.exe: docs/capabilities.md, docs/research/sk-lightning-trace.md); not attempted by docs/probes/sorceress-proof-2026-11-29.md | ours |
 
 ## sorceress / cold
 
@@ -109,8 +111,6 @@ Skills on an `avoid` list are not counted in `skills` or `missing` (the bot neve
 
 | class / build | skill | role | delivery | tier | proven | evidence | matters to |
 |---|---|---|---|---|---|---|---|
-| sorceress / lightning | Chain Lightning | attack (avoid) | damage/unit/tap/none | blocked-candidate | missing | broken: same as Lightning (docs/capabilities.md, docs/research/sorc-act-gate.md, docs/research/pr-nexthit-proof.md: hit-once fix does not cover it) | ours |
-| sorceress / lightning | Lightning | attack (avoid) | damage/unit/tap/none | blocked-candidate | missing | broken: on every Sorceress avoid list; broken on the lab d2d (re-hit and different cast than game.exe: docs/capabilities.md, docs/research/sk-lightning-trace.md); not attempted by docs/probes/sorceress-proof-2026-11-29.md | ours |
 | sorceress / lightning | Charged Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | ours |
 | sorceress / lightning | Fire Bolt | attack | damage/unit/tap/attack | experimental | missing |  | ours |
 | sorceress / lightning | Ice Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | ours |
@@ -119,6 +119,8 @@ Skills on an `avoid` list are not counted in `skills` or `missing` (the bot neve
 | sorceress / lightning | Chilling Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
 | sorceress / lightning | Energy Shield | buff | upkeep/self/tap/buff | experimental | missing | unprovable: never learned by the cold plan table (sorceress-proof section 4) | ours |
 | sorceress / lightning | Teleport | move | move/move | experimental | missing | unprovable: a hop that moved logs at debug only; needs an info line in internal/nav (docs/probes/sorceress-proof-2026-11-29.md section 4) | ours |
+| sorceress / lightning | Chain Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: same as Lightning (docs/capabilities.md, docs/research/sorc-act-gate.md, docs/research/pr-nexthit-proof.md: hit-once fix does not cover it) | ours |
+| sorceress / lightning | Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: on every Sorceress avoid list; broken on the lab d2d (re-hit and different cast than game.exe: docs/capabilities.md, docs/research/sk-lightning-trace.md); not attempted by docs/probes/sorceress-proof-2026-11-29.md | ours |
 
 ## sorceress / fire
 
@@ -131,6 +133,8 @@ Skills on an `avoid` list are not counted in `skills` or `missing` (the bot neve
 | sorceress / fire | Shiver Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
 | sorceress / fire | Chilling Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
 | sorceress / fire | Teleport | move | move/move | experimental | missing | unprovable: a hop that moved logs at debug only; needs an info line in internal/nav (docs/probes/sorceress-proof-2026-11-29.md section 4) | ours |
+| sorceress / fire | Chain Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: same as Lightning (docs/capabilities.md, docs/research/sorc-act-gate.md, docs/research/pr-nexthit-proof.md: hit-once fix does not cover it) | ours |
+| sorceress / fire | Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: on every Sorceress avoid list; broken on the lab d2d (re-hit and different cast than game.exe: docs/capabilities.md, docs/research/sk-lightning-trace.md); not attempted by docs/probes/sorceress-proof-2026-11-29.md | ours |
 
 ## paladin / (default)
 

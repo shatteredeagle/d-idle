@@ -105,6 +105,7 @@ func TestUnitStatsByID(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	s.Player.ID = 76 // the fake numbers an item 1 like the player; items win on a shared id (ItemIDEqualsPlayerID)
 	if _, err := r.UnitStats(s.Player.ID); !errors.Is(err, d2.ErrUnsupported) {
 		t.Fatalf("player stats without a dump must be unknown: %v", err)
 	}
@@ -121,6 +122,34 @@ func TestUnitStatsByID(t *testing.T) {
 	}
 	if _, err := r.Units(d2.TypeItem); !errors.Is(err, d2.ErrUnsupported) {
 		t.Fatalf("item units: %v", err)
+	}
+}
+
+// A carried item whose unit id equals the player's id (d2d numbers units per game, so after a fresh game the tome of
+// town portal can be id 1 like the player) must answer its own quantity; the player's vector has no stat 70.
+func TestUnitStatsItemIDEqualsPlayerID(t *testing.T) {
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		t.Run(class, func(t *testing.T) {
+			_, p := startFake(t)
+			c := d2dctl.New(p, d2dctl.Options{})
+			defer c.Close()
+			r := NewReader(d2dsrc.New(c, d2dsrc.Options{Logf: func(string, ...any) {}}))
+			if _, err := r.Snapshot(); err != nil {
+				t.Fatal(err)
+			}
+			pl := r.last.Snap.Player
+			pl.ID, pl.Addr = 1, 1
+			pl.Stats = d2.Stats{d2.StatLevel: 20, d2.StatVitality: int32(len(class))}
+			r.last.Extras.Items[1] = d2dsrc.ItemExtra{Qty: 4}
+			st, err := r.UnitStats(1)
+			if err != nil || st.Get(statQuantity) != 4 {
+				t.Fatalf("%s: tome with id == player id must read quantity 4: %v %v", class, st, err)
+			}
+			delete(r.last.Extras.Items, 1)
+			if st, err := r.UnitStats(1); err != nil || st.Get(d2.StatLevel) != 20 {
+				t.Fatalf("%s: without an item the id is the player: %v %v", class, st, err)
+			}
+		})
 	}
 }
 
