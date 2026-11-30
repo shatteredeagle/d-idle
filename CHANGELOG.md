@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into bundle2b <!--sg:agent/bundle2b-->
 - forkaudit: reword leak hits to roles, add card with branch key <!--sg:agent/forkauditb-->
 - bundle1b: card branch key follows the branch <!--sg:agent/bundle1b-->
 - patchsrc: where the 1.14d patch comes from (TASK-1412) <!--sg:agent/patchsrc-->
