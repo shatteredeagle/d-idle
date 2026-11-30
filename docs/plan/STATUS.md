@@ -107,6 +107,7 @@
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
 | oqsafety | proposed | - | `docs/research/open-questions-safety-2026-11-30.md` | - |
+| oq-mechanics | proposed | - | `docs/research/open-questions-mechanics-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -224,6 +225,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 85190f7e7 11-30 14:20 `Merge agent/oq-mechanics: Merge branch 'main' into oq-mechanics` (oq-mechanics)
+- 8baa561fd 11-30 14:18 `Merge branch 'main' into oq-mechanics` (-)
 - e3145757a 11-30 14:17 `Merge agent/oq-safety: Merge branch 'main' into oq-safety` (oq-safety)
 - 27e732640 11-30 14:15 `Merge branch 'main' into oq-safety` (-)
 - b08903527 11-30 13:51 `Merge agent/guidefix-dru-nec: Merge branch 'main' into guidefix-dru-nec` (guidefix-dru-nec)
@@ -232,6 +235,4 @@
 - 26976acc1 11-30 13:48 `Merge branch 'main' into catalog` (-)
 - e815d1a78 11-30 13:47 `Merge remote-tracking branch 'origin/main' into agent/guidefix-dru-nec` (-)
 - 4d12497db 11-30 13:37 `Merge branch 'agent/catalog-necromancer' into agent/catalog` (catalog-necromancer)
-- 8d516014f 11-30 13:37 `Merge branch 'agent/catalog-druid' into agent/catalog` (catalog-druid)
-- 8cf5488cd 11-30 13:37 `Merge branch 'agent/catalog-barbarian' into agent/catalog` (catalog-barbarian)
 <!-- statusgen:end -->
