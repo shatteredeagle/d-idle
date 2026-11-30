@@ -107,6 +107,7 @@
 | hammerunlock | proposed | - | `internal/plandata/unlocks-paladin.json`<br>`docs/plan/data/unlocks-paladin.json`<br>`internal/plandata/hammerunlock_test.go`<br>`docs/skill-unlocks.md`<br>`docs/research/class-early-game.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
 | nolocks | proposed | - | `internal/plandata/`<br>`docs/plan/data/`<br>`internal/leveler/`<br>`docs/skill-unlocks.md`<br>`docs/research/class-early-game.md`<br>`docs/adr/0018-fun-loop-expedition-ledger-2026-11-07.md`<br>`docs/decisions.md` | - |
+| druidnecroguides | proposed | - | `docs/research/guides-druid-necromancer-2026-11-30.md` | - |
 | guides-ama-ass | proposed | - | `docs/research/guides-amazon-assassin-2026-11-30.md` | - |
 | guides-pal-bar | proposed | - | `docs/research/guides-paladin-barbarian-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -226,6 +227,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2553fede9 11-30 12:54 `Merge agent/guides-dru-nec: Merge branch 'main' into guides-dru-nec` (guides-dru-nec)
+- 40a1d777f 11-30 12:53 `Merge branch 'main' into guides-dru-nec` (-)
 - b07ecf057 11-30 12:53 `Merge agent/guides-pal-bar: Merge branch 'main' into guides-pal-bar` (guides-pal-bar)
 - 065769acf 11-30 12:51 `Merge branch 'main' into guides-pal-bar` (-)
 - 3e88eceab 11-30 12:51 `Merge agent/guides-ama-ass: Merge branch 'main' into guides-ama-ass` (guides-ama-ass)
@@ -234,6 +237,4 @@
 - 713e3ece0 11-30 12:43 `Merge branch 'main' into nolocks` (-)
 - b6e782c7b 11-30 12:39 `Merge agent/hammerunlock: Merge branch 'main' into hammerunlock` (hammerunlock)
 - b387f332c 11-30 12:37 `Merge branch 'main' into hammerunlock` (-)
-- a911f56b8 11-30 12:28 `Merge agent/sorcguides: sorcguides: community Sorceress leveling guides for 1.14d Normal to clvl 30` (sorcguides)
-- b2a8a0576 11-30 11:58 `Merge agent/buildguides: buildguides: community build answers for 1.14d Normal to clvl 30` (buildguides)
 <!-- statusgen:end -->
