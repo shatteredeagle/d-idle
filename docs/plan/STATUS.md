@@ -224,7 +224,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0da7576f1 11-30 08:39 `Merge agent/dlvmark: Merge branch 'main' into dlvmark` (dlvmark)
 - 6492d4a13 11-30 08:39 `Merge agent/donesweep: Merge branch 'main' into donesweep` (donesweep)
+- a21dfb12b 11-30 08:37 `Merge branch 'main' into dlvmark` (-)
 - 770ce3a5c 11-30 08:37 `Merge branch 'main' into donesweep` (-)
 - f6f3a166d 11-30 08:28 `Merge agent/tomeid: Merge branch 'main' into tomeid` (tomeid)
 - 5c191dd18 11-30 08:27 `Merge branch 'main' into tomeid` (-)
@@ -232,6 +234,4 @@
 - 9a3f19546 11-30 08:25 `Merge branch 'main' into cardsweep` (-)
 - ebaf8d659 11-30 08:23 `Merge agent/skb-sorc-lightning: Merge branch 'main' into skb-sorc-lightning` (skb-sorc-lightning)
 - 6066be6fd 11-30 08:22 `Merge main into cardsweep: take main's 1203 and 1131 cards, add sweep card TASK-1354` (-)
-- ec95dd39e 11-30 08:21 `Merge branch 'main' into skb-sorc-lightning` (-)
-- 71a46144d 11-30 08:21 `Merge agent/zealdiff: Merge branch 'main' into zealdiff` (zealdiff)
 <!-- statusgen:end -->
