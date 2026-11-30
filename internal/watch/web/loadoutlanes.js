@@ -102,11 +102,10 @@
       var nm = el('span', 'lo-nm'); nm.appendChild(el('span', 'lo-name', T.plain)); nm.appendChild(el('span', 'lo-use', T.plainUse));
       fx.appendChild(nm); ul.appendChild(fx);
     }
-    if (!idx.length) {
-      var blocked = (ctx.view.tray || []).filter(function (k) { return k.state === 'unsupported' && (k.lane || 'cast') === l.id; })
-        .map(function (k) { return ' ' + k.skill + T.notSupported; }).join('');
-      if (l.id !== 'cast' || blocked) ul.appendChild(el('li', 'lo-norows', T.noRows + blocked));
-    }
+    if (!idx.length && l.id !== 'cast') ul.appendChild(el('li', 'lo-norows', T.noRows));
+    (ctx.view.tray || []).filter(function (k) { return k.state === 'unsupported' && (k.lane || 'cast') === l.id; }).forEach(function (k) {
+      var b = el('li', 'lo-norows', k.skill + T.notSupported); b.setAttribute('data-blocked', k.skill); ul.appendChild(b);
+    });
     sec.appendChild(ul);
     return sec;
   }

@@ -349,6 +349,9 @@ func (w *loadoutWire) tray(known map[string]combat.SkillSpec) []watch.LoadoutSki
 			s.State = "passive"
 		case !ok || (why != "" && u.Lane != loadout.LaneMove):
 			s.State = "unsupported"
+			if ok {
+				s.Lane = u.Lane // the lane page lists a blocked skill under its own lane
+			}
 		default:
 			s.Lane, s.Label, s.When = u.Lane, u.Label, u.Tactic
 			if u.Lane == loadout.LaneMove {
