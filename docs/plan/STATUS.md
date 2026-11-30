@@ -105,6 +105,7 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | skb-sorc-lightning-plans | proposed | - | `internal/plandata/`<br>`internal/leveler/sorclightning_test.go`<br>`internal/leveler/buildv3_test.go`<br>`internal/leveler/unlocks_test.go` | - |
 | onboardroute | proposed | - | `internal/watch/http_view.go`<br>`internal/watch/web/onboarding.js`<br>`internal/watch/onboardingtour_test.go` | - |
+| boltline | proposed | - | `docs/research/sorc-lightning-line-fate.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -223,7 +224,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b3bbe8be7 11-30 08:56 `Merge agent/boltline: Merge branch 'main' into boltline` (boltline)
 - c9d5dde9f 11-30 08:56 `Merge agent/paladinstall: Merge branch 'main' into paladinstall` (paladinstall)
+- 7def7df07 11-30 08:54 `Merge branch 'main' into boltline` (-)
 - eaa1b022f 11-30 08:54 `Merge branch 'main' into paladinstall` (-)
 - e9d1abcbc 11-30 08:54 `Merge agent/sorcrerun: Merge branch 'main' into sorcrerun` (sorcrerun)
 - c8ba5fde3 11-30 08:52 `Merge branch 'main' into sorcrerun` (-)
@@ -231,6 +234,4 @@
 - d5401d023 11-30 08:46 `Merge agent/skb-sorc-lightning-plans: Merge branch 'main' into skb-sorc-lightning-plans` (skb-sorc-lightning-plans)
 - fa6295540 11-30 08:45 `Merge branch 'main' into skb-sorc-lightning-plans` (-)
 - 0da7576f1 11-30 08:39 `Merge agent/dlvmark: Merge branch 'main' into dlvmark` (dlvmark)
-- 6492d4a13 11-30 08:39 `Merge agent/donesweep: Merge branch 'main' into donesweep` (donesweep)
-- a21dfb12b 11-30 08:37 `Merge branch 'main' into dlvmark` (-)
 <!-- statusgen:end -->
