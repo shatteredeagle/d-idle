@@ -1,10 +1,11 @@
 ---
 id: TASK-1399
 title: 'catalog-sorceress: offline build catalog for the Sorceress'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:27:00Z'
+updated_date: '2026-11-30T19:04:00Z'
 labels:
   - docs
   - research
