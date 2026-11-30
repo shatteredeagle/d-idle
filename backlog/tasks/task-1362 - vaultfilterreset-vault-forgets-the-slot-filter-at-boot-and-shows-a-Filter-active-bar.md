@@ -1,10 +1,13 @@
 ---
 id: TASK-1362
-title: 'vaultfilterreset: vault forgets the slot filter at boot and shows a Filter active bar'
-status: Proposed
+title: >-
+  vaultfilterreset: vault forgets the slot filter at boot and shows a Filter
+  active bar
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:56:00Z'
+updated_date: '2026-11-30T14:49:00Z'
 labels:
   - watch
   - bug

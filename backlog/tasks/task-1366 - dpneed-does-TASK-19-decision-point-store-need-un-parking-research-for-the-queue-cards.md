@@ -1,10 +1,13 @@
 ---
 id: TASK-1366
-title: 'dpneed: does TASK-19 (decision-point store) need un-parking? research for the queue cards'
-status: In Progress
+title: >-
+  dpneed: does TASK-19 (decision-point store) need un-parking? research for the
+  queue cards
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T14:13:00Z'
+updated_date: '2026-11-30T14:49:00Z'
 labels:
   - docs
   - research
