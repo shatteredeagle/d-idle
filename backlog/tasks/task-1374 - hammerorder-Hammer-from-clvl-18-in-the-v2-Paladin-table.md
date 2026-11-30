@@ -1,10 +1,11 @@
 ---
 id: TASK-1374
 title: 'hammerorder: Hammer from clvl 18 in the v2 Paladin table'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T16:29:00Z'
+updated_date: '2026-11-30T16:47:00Z'
 labels:
   - bot
   - bot-fix

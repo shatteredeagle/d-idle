@@ -271,7 +271,6 @@ docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/L1-vs-864.md  credit-runner  l1vs864
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
 internal/admit/  credit-runner  fix14
-internal/agency/testdata/agreement.json  credit-runner  hammerorder
 internal/arbiter/  credit-runner  fix14
 internal/arbiter/  live-agent  live1
 internal/bot  credit-runner  fix15
@@ -331,7 +330,6 @@ internal/input/repairverbs.go  credit-runner  inputl4
 internal/invdesk/mercverbs.go  credit-runner  uib9
 internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
-internal/leveler/hammerorder_test.go  credit-runner  hammerorder
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
@@ -340,10 +338,8 @@ internal/plandata/  credit-runner  amazonbow
 internal/plandata/act2plan.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_leveling_normal30.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_summoner_endgame90.json  live-agent  epic-class-necromancer
-internal/plandata/build-paladin-normal30-v2.json  credit-runner  hammerorder
 internal/plandata/levelplan-normal.json  live-agent  epic-class-necromancer
 internal/power/  credit-runner  dlv-cleanup
-internal/power/skilldamage_test.go  credit-runner  hammerorder
 internal/quest/objective.go  credit-runner  fix14
 internal/questboard/  credit-runner  boardsidestart
 internal/questboard/  credit-runner  bsmnight
