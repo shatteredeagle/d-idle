@@ -18,7 +18,7 @@ lane: next
 ship: on
 evidence: fake-fs and fake-runner tests; new command, no existing default changes
 owns:
-  - "cmd/didlebundle"
+  - "cmd/didlebundle/"
   - "docs/standalone-bundle.md"
 exclusive: []
 contracts: []
