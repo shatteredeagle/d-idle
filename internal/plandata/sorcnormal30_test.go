@@ -103,7 +103,7 @@ func TestPaladinV2TableUnchanged(t *testing.T) {
 	want := map[int]map[string]int{
 		6:  {"Might": 4, "Sacrifice": 1, "Prayer": 1},
 		18: {"Might": 7, "Sacrifice": 1, "Prayer": 1, "Smite": 1, "Holy Bolt": 1, "Zeal": 4, "Holy Fire": 2, "Charge": 1, "Blessed Hammer": 1},
-		30: {"Might": 7, "Sacrifice": 1, "Prayer": 1, "Smite": 1, "Holy Bolt": 1, "Zeal": 4, "Holy Fire": 2, "Charge": 1, "Blessed Hammer": 11, "Blessed Aim": 1, "Concentration": 1},
+		30: {"Might": 7, "Sacrifice": 1, "Prayer": 1, "Smite": 1, "Holy Bolt": 1, "Zeal": 4, "Holy Fire": 2, "Charge": 1, "Blessed Hammer": 13, "Blessed Aim": 1, "Concentration": 1},
 	}
 	have := map[string]int{}
 	for _, r := range b.Rows {

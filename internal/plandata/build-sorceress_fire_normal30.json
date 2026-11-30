@@ -231,6 +231,11 @@
     {
      "skill": "Teleport",
      "points": 1
+    },
+    {
+     "skill": "Fire Bolt",
+     "points": 1,
+     "quest": "radament"
     }
    ]
   },
@@ -387,6 +392,11 @@
     {
      "skill": "Fire Mastery",
      "points": 1
+    },
+    {
+     "skill": "Fire Ball",
+     "points": 2,
+     "quest": "izual"
     }
    ]
   }

@@ -50,18 +50,9 @@ func totals(t *testing.T, file string) (skill map[string]int, level int, quest m
 // Normal quest skill points (quest-points.json, V): Den of Evil +1, Radament +1, Izual +2.
 var normalQuestPoints = map[string]int{"den_of_evil": 1, "radament": 1, "izual": 2}
 
-// Known gaps, not fixed here (2026-11-30 audit): tables that still carry fewer quest points than quest-points.json
-// grants. The Druid and Necromancer Normal tables are fixed and must stay at the full 33.
-var questGaps = map[string]map[string]int{
-	"build-amazon_bow_normal30.json":         {"den_of_evil": 1, "radament": 1, "izual": 2},
-	"build-amazon_javelin_normal30.json":     {"den_of_evil": 1, "radament": 1, "izual": 2},
-	"build-assassin_fireblast_normal30.json": {"izual": 1},
-	"build-barbarian_melee_normal30.json":    {"izual": 1},
-	"build-paladin-normal30-v2.json":         {"izual": 2},
-	"build-paladin-normal30.json":            {"den_of_evil": 1, "radament": 1, "izual": 2},
-	"build-paladin-zealot-lite.json":         {"izual": 2},
-	"build-sorceress_fire_normal30.json":     {"radament": 1, "izual": 2},
-}
+// Known gaps: none. Every Normal table spends the full 33 (Den 1, Radament 1, Izual 2); an entry here is a table
+// that is still short (value = points missing per quest) and must be removed when the table is fixed.
+var questGaps = map[string]map[string]int{}
 
 // Every clvl-30 Normal table buys its 29 level points and the quest points the game pays; a table that leaves one
 // unspent wastes it. questGaps lists the tables not fixed yet (the value is how many points each quest is short).
