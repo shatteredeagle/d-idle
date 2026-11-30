@@ -1,0 +1,2297 @@
+[
+  {
+    "id": "druid-fissure-fire",
+    "name": "Fire Druid (Fissure/Firestorm/Volcano)",
+    "aliases": [
+      "Fissure Druid",
+      "Eruption Druid (repo table name)",
+      "Fire Druid",
+      "Fire Elemental Druid"
+    ],
+    "summary": "Ground-cast fire caster: Fissure for packs, Firestorm up close, Volcano on stationary bosses. The default Druid leveler; weak against fire immunes in Hell. Three skills carry it so it is the simplest Druid line to run.",
+    "roles": [
+      "leveling",
+      "farm",
+      "clear",
+      "mf"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "normal",
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "ranged",
+      "fire",
+      "mana-hungry",
+      "early-online",
+      "no-respec"
+    ],
+    "leveling_viability": 5,
+    "bot_suitability": {
+      "score": 4,
+      "notes": "Fissure and Volcano are ground casts with a 2 s and 4 s delay, Firestorm a short cone; same driver class as the Sorceress ground and bolt skills (UNVERIFIED on d2d, Druid rows are S in the capability table). Fire immunes (Hell) need a fallback: Molten Boulder physical half, Volcano physical half, or skip. No state to manage."
+    },
+    "gear_dependence": "low",
+    "respec": "none",
+    "online_clvl": 12,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 5,
+        "skills": [
+          "Firestorm"
+        ],
+        "note": "Every point into Firestorm from clvl 2; the Den of Evil point also goes here. Kite fast or dangerous monsters."
+      },
+      {
+        "clvl_from": 6,
+        "clvl_to": 11,
+        "skills": [
+          "Molten Boulder",
+          "Firestorm"
+        ],
+        "note": "One point in Molten Boulder at clvl 6 (IV, Maxroll); the rest Firestorm. PureDiablo puts the first 10 in Firestorm and Boulder at 11 (small DISAGREE)."
+      },
+      {
+        "clvl_from": 12,
+        "clvl_to": 30,
+        "skills": [
+          "Fissure"
+        ],
+        "note": "Fissure (Arreat Summit lists it at clvl 12, 2 s cast delay, 15 mana) takes every point; Radament and Izual points to Firestorm."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 60,
+        "skills": [
+          "Fissure",
+          "Firestorm",
+          "Volcano"
+        ],
+        "note": "Max Fissure then Firestorm, then Volcano (clvl 24 gate) as the Fissure synergy and a boss skill."
+      }
+    ],
+    "endgame_allocation": {
+      "Fissure": 20,
+      "Firestorm": 20,
+      "Volcano": 20,
+      "Oak Sage": 20,
+      "Molten Boulder": 1
+    },
+    "stats": {
+      "strength": "enough for gear (about 100 for caster gear; PureDiablo suggests reaching about 65 early for set gear)",
+      "dexterity": "enough for gear",
+      "vitality": "all remaining points",
+      "energy": "none (fire skills have fixed low mana costs)"
+    },
+    "key_gear": [
+      "Heart of the Oak (weapon, +skills, FCR)",
+      "Phoenix shield or Spirit Monarch",
+      "Enigma (teleport)",
+      "Ravenlore or Flickering Flame helm (IV); Lore in a +Fissure pelt untwinked (PureDiablo)",
+      "Magefist or Trang-Oul's Claws",
+      "Arachnid Mesh",
+      "Mara's Kaleidoscope",
+      "Lower Resist wand on switch for fire immunes (PureDiablo)",
+      "Fire Sunder Charm [D2R only]"
+    ],
+    "runewords": [
+      {
+        "name": "Leaf (Tir Ral, +3 fire skills)",
+        "ladder_only": false
+      },
+      {
+        "name": "Stealth (Tal Eth)",
+        "ladder_only": false
+      },
+      {
+        "name": "Lore (Ort Sol)",
+        "ladder_only": false
+      },
+      {
+        "name": "Heart of the Oak (Ko Vex Pul Thul)",
+        "ladder_only": false
+      },
+      {
+        "name": "Enigma (Jah Ith Ber)",
+        "ladder_only": false
+      },
+      {
+        "name": "Phoenix (Vex Vex Lo Jah)",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Desert Guard. Might (offense, helps with fire immunes) or Holy Freeze (defense) from Nightmare; Defiance or Prayer in Normal. IV prefers Might and warns Holy Freeze undercuts Phoenix Redemption; Insight polearm on the merc for mana.",
+    "strengths": [
+      "Strong from clvl 12 with almost no gear",
+      "Simple ground casts, no shapeshifting or pet management",
+      "Area damage for dense areas (Cow level, Stony Tomb)"
+    ],
+    "weaknesses": [
+      "Fire immunes in Hell drop it from S to A or B tier (IV)",
+      "Fissure and Volcano delays leave idle time",
+      "Weak against single bosses without Firestorm or Volcano under them",
+      "Arcane Sanctuary and Maggot Lair tunnels break Fissure and Firestorm (PureDiablo)"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Icy Veins: Fire Druid Build",
+        "url": "https://www.icy-veins.com/d2/fire-druid-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Maxroll: Fissure Druid (S16)",
+        "url": "https://maxroll.gg/d2/guides/fissure-druid",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "PureDiablo: Primal Flame, Fire Druids v2.2 (1.10)",
+        "url": "https://www.purediablo.com/strategy/primal-flame-your-guide-to-1-10-fire-druids-v2-2",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "PureDiablo: Druid Fire to Wind Starter Guide",
+        "url": "https://www.purediablo.com/strategy/diablo-2-druid-fire-to-wind",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Arreat Summit: Druid Elemental Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-elemental.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "1.14d naming: the in-game name is Fissure (Arreat Summit); the repo skills table uses Eruption. Arreat Summit gives Fissure a 2 s casting delay and a fixed 15 mana, so the D2R 'cooldown' is the same mechanic (V). Fire Sunder Charm, Flame Rift and Eternity-era gear are D2R only. PureDiablo and IV agree the fire phase is cheap to gear. Skill points used by the core: 81 of about 102 (98 level-ups plus Den, Radament, Izual quests), the rest is flexible (pets, Armageddon).",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-fastest-leveling",
+    "name": "Druid fastest leveling (Firestorm to Fissure)",
+    "aliases": [
+      "Druid leveling build",
+      "Fire leveler"
+    ],
+    "summary": "The levelling spine every Druid guide shares: Firestorm to clvl 11, Fissure from 12, then respec or continue into the final build after Normal.",
+    "roles": [
+      "leveling"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "normal",
+      "nightmare"
+    ],
+    "tags": [
+      "caster",
+      "ranged",
+      "fire",
+      "early-online",
+      "budget"
+    ],
+    "leveling_viability": 5,
+    "bot_suitability": {
+      "score": 4,
+      "notes": "Same skills as druid-fissure-fire; the early 11 levels are a short-range cone (Firestorm) that fits the existing projectile driver; Fissure arrives at clvl 12."
+    },
+    "gear_dependence": "low",
+    "respec": "one",
+    "online_clvl": 12,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 5,
+        "skills": [
+          "Firestorm"
+        ],
+        "note": "5 points by clvl 5, plus the Den of Evil point (IV, Maxroll)."
+      },
+      {
+        "clvl_from": 6,
+        "clvl_to": 7,
+        "skills": [
+          "Molten Boulder"
+        ],
+        "note": "One point into Molten Boulder at clvl 6 (Maxroll slider, IV)."
+      },
+      {
+        "clvl_from": 8,
+        "clvl_to": 11,
+        "skills": [
+          "Firestorm"
+        ],
+        "note": "Back to Firestorm to about 11 or 12 points."
+      },
+      {
+        "clvl_from": 12,
+        "clvl_to": 99,
+        "skills": [
+          "Fissure"
+        ],
+        "note": "All points into Fissure; Radament and Izual rewards to Firestorm. Respec into Wind, Fire Claws or Fury only after Normal or later (IV: around clvl 35 to 45)."
+      }
+    ],
+    "stats": {
+      "strength": "enough to wear gear (clvl 9-10 or 12-13 per two guides)",
+      "dexterity": "base",
+      "vitality": "everything else",
+      "energy": "none"
+    },
+    "key_gear": [
+      "Tir runes in a weapon for mana per kill (PureDiablo)",
+      "Leaf runeword (Tir Ral) around clvl 19",
+      "Stealth (Tal Eth) from clvl 17",
+      "Ral in helm sockets",
+      "Insight on the merc"
+    ],
+    "runewords": [
+      {
+        "name": "Leaf (Tir Ral)",
+        "ladder_only": false
+      },
+      {
+        "name": "Stealth (Tal Eth)",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Desert Guard; the guides name Might or Holy Freeze for Nightmare. Normal choices are Defiance or Prayer; the Act 1 Rogue with a gem-socketed bow is a backup start (PureDiablo).",
+    "strengths": [
+      "Works untwinked",
+      "Same plan in every guide",
+      "Leaves the end-game choice open"
+    ],
+    "weaknesses": [
+      "Fire immunes from Nightmare Act 4",
+      "Single respec in 1.14d (D2R guides assume several)"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Icy Veins: Druid Fastest Leveling Build",
+        "url": "https://www.icy-veins.com/d2/druid-fastest-leveling-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Maxroll: Druid Leveling (S16)",
+        "url": "https://maxroll.gg/d2/guides/druid-leveling",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "PureDiablo: Druid Fire to Wind Starter Guide",
+        "url": "https://www.purediablo.com/strategy/diablo-2-druid-fire-to-wind",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Icy Veins: Fire Druid Build",
+        "url": "https://www.icy-veins.com/d2/fire-druid-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Arreat Summit: Druid Elemental Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-elemental.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "Maxroll Druid Leveling and the IV Fastest Leveling page were read by an earlier run (doc builds-druid-necromancer-2026-11-30.md); IV Fire, Wind, Summoner pages were re-read in this run and match the early leveling lines. D2R guides assume multiple respecs (Token of Absolution, D2R only); in 1.14d a single free respec exists (UNVERIFIED here beyond the earlier run's W1 snippet).",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-fire-to-wind",
+    "name": "Fire to Wind starter (respec at Act 4 Nightmare)",
+    "aliases": [
+      "Fire to Windy",
+      "Fissure then Tornado"
+    ],
+    "summary": "Play Fissure/Firestorm through Normal and early Nightmare, spend the single respec around clvl 55 (Act 4 Nightmare) into Tornado/Hurricane/Cyclone Armor with a Grizzly; one cheap, untwinked path through all of Hell.",
+    "roles": [
+      "leveling",
+      "farm",
+      "hardcore"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "normal",
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "ranged",
+      "fire",
+      "cold",
+      "physical",
+      "summoner",
+      "budget",
+      "early-online",
+      "late-online",
+      "tanky"
+    ],
+    "leveling_viability": 5,
+    "bot_suitability": {
+      "score": 3,
+      "notes": "Phase 1 is druid-fissure-fire (4/5). Phase 2 needs a respec step, Cyclone Armor recast timers, Hurricane/Tornado close-range play and Grizzly recasts; Tornado path is erratic. Needs a respec action the bot may not have (UNVERIFIED)."
+    },
+    "gear_dependence": "low",
+    "respec": "one",
+    "online_clvl": 55,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 11,
+        "skills": [
+          "Firestorm"
+        ],
+        "note": "First 10 points Firestorm, 1 Molten Boulder at 11 (PureDiablo)."
+      },
+      {
+        "clvl_from": 12,
+        "clvl_to": 30,
+        "skills": [
+          "Fissure"
+        ],
+        "note": "All Fissure, then Firestorm, then Volcano; stay in Act 1 for the Countess to 17 for Leaf/Stealth runes (PureDiablo gameplay notes)."
+      },
+      {
+        "clvl_from": 31,
+        "clvl_to": 55,
+        "skills": [
+          "Fissure",
+          "Firestorm",
+          "Volcano"
+        ],
+        "note": "Fire build until Act 4 Nightmare where fire immunes appear in numbers."
+      },
+      {
+        "clvl_from": 55,
+        "clvl_to": 99,
+        "skills": [
+          "Arctic Blast",
+          "Twister",
+          "Tornado",
+          "Cyclone Armor",
+          "Hurricane",
+          "Summon Grizzly",
+          "Oak Sage"
+        ],
+        "note": "Respec: about 62 points at clvl 55; 7 into Grizzly and its prerequisites, the mandatory Arctic Blast and Twister points, max Tornado, then Cyclone Armor and Hurricane split or Cyclone only, last Oak Sage or Twister."
+      }
+    ],
+    "endgame_allocation": {
+      "Arctic Blast": 1,
+      "Twister": 20,
+      "Tornado": 20,
+      "Cyclone Armor": 20,
+      "Hurricane": 20,
+      "Summon Grizzly": 1
+    },
+    "stats": {
+      "strength": "minimum for gear (156 only if Spirit Monarch)",
+      "dexterity": "minimum for gear, no block",
+      "vitality": "all extra points",
+      "energy": "none"
+    },
+    "key_gear": [
+      "Leaf then Spirit/Tir weapon",
+      "Stealth or Smoke armor",
+      "Lore helm (+Tornado pelt)",
+      "Faster hit recovery 86% breakpoint via Shael armor and charms",
+      "Skin of the Vipermagi",
+      "Harlequin Crest",
+      "Lawbringer on an Act 5 merc or self to break physical immunes",
+      "Heart of the Oak and Call to Arms when twinked"
+    ],
+    "runewords": [
+      {
+        "name": "Leaf",
+        "ladder_only": false
+      },
+      {
+        "name": "Stealth",
+        "ladder_only": false
+      },
+      {
+        "name": "Spirit",
+        "ladder_only": false
+      },
+      {
+        "name": "Lore",
+        "ladder_only": false
+      },
+      {
+        "name": "Smoke",
+        "ladder_only": false
+      },
+      {
+        "name": "Rhyme",
+        "ladder_only": false
+      },
+      {
+        "name": "Splendor",
+        "ladder_only": false
+      },
+      {
+        "name": "Ancient's Pledge",
+        "ladder_only": false
+      },
+      {
+        "name": "Lawbringer",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Nightmare Might or Holy Freeze or Defiance (PureDiablo: Might is useless for the Druid but raises merc damage and leech); an Act 5 Frenzy merc with Lawbringer for Decrepify is an alternative but is fragile.",
+    "strengths": [
+      "Few immunes across both halves: Hurricane cold damage and Tornado physical",
+      "Cheap cube-and-drop gear",
+      "Grizzly tanks"
+    ],
+    "weaknesses": [
+      "Defence (Oak Sage, Cyclone Armor) can vanish instantly and needs attention",
+      "Cyclone Armor does not absorb poison or physical-component projectiles",
+      "Tornado aim is erratic, needs close range",
+      "Physical-immune ghosts with mana burn"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo: Druid Fire to Wind Starter Guide",
+        "url": "https://www.purediablo.com/strategy/diablo-2-druid-fire-to-wind",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Icy Veins: Wind Druid Build",
+        "url": "https://www.icy-veins.com/d2/wind-druid-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Arreat Summit: Druid Elemental Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-elemental.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "Classic-era (1.10 style) guide republished on PureDiablo, still current for 1.14d skills. IV's Wind page gives the same path: Firestorm 5, Boulder at 6, Firestorm 6, rest Fissure, respec at levels 35 to 40 (DISAGREE on respec time: PureDiablo clvl 55 against IV 35-40). Arctic Blast is a mandatory 1-point prerequisite for the whole Wind branch (Arreat Summit: Cyclone Armor requires Arctic Blast), so every Wind plan carries at least one Arctic Blast point.",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-volcano-summoner-hc",
+    "name": "Volcano Fire/Summoner (single player hardcore)",
+    "aliases": [
+      "Fire/Summoner SP/HC",
+      "Volcano Druid with Dire Wolves"
+    ],
+    "summary": "A hardcore-minded caster that leans on three Dire Wolves, a Grizzly, Oak Sage and an Act 2 Holy Freeze merc as a front line while Volcano, Fissure and Molten Boulder kill; no block, high life and resists. Melee/bow until clvl 24.",
+    "roles": [
+      "hardcore",
+      "boss",
+      "farm"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "normal",
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "ranged",
+      "fire",
+      "physical",
+      "summoner",
+      "tanky",
+      "no-respec",
+      "mana-hungry"
+    ],
+    "leveling_viability": 3,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Needs many recasts (3 wolves, Grizzly, Oak Sage, Raven), 4 s Volcano timing under stationary targets and a hardcore retreat discipline; melee/bow levelling phase is slow. UNVERIFIED on d2d."
+    },
+    "gear_dependence": "low",
+    "respec": "none",
+    "online_clvl": 24,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 23,
+        "skills": [
+          "Raven",
+          "Summon Spirit Wolf",
+          "Summon Dire Wolf",
+          "Oak Sage",
+          "Fissure"
+        ],
+        "note": "Standard melee or bow Druid; take wolves, a few Oak Sage and Fissure as the early elemental attack."
+      },
+      {
+        "clvl_from": 24,
+        "clvl_to": 60,
+        "skills": [
+          "Volcano",
+          "Molten Boulder",
+          "Fissure"
+        ],
+        "note": "Volcano gets a point at every chance until maxed; Grizzly is the only clvl 30 skill so its point comes at 30. Then synergies, wolves and Oak Sage in any order."
+      }
+    ],
+    "endgame_allocation": {
+      "Molten Boulder": 20,
+      "Fissure": 20,
+      "Volcano": 20,
+      "Summon Dire Wolf": 10,
+      "Oak Sage": 10,
+      "Firestorm": 1,
+      "Raven": 1,
+      "Summon Spirit Wolf": 1,
+      "Summon Grizzly": 1,
+      "Poison Creeper": 1,
+      "Carrion Vine": 1,
+      "Solar Creeper": 1
+    },
+    "stats": {
+      "strength": "enough for armor (77 for Dusk Shroud); pump early for melee phase",
+      "dexterity": "base, no block",
+      "vitality": "350 or more",
+      "energy": "about 65 for the Ancients and Baal (author calls it instinct)"
+    },
+    "key_gear": [
+      "Rhyme Grim Shield (resists, mana regen, cannot be frozen)",
+      "+Druid skills club or barbed club",
+      "Lore in a +Volcano pelt",
+      "Stealth armor",
+      "Wand with Lower Resist charges on switch",
+      "Faster run/walk boots"
+    ],
+    "runewords": [
+      {
+        "name": "Rhyme (Shael Eth)",
+        "ladder_only": false
+      },
+      {
+        "name": "Stealth (Tal Eth)",
+        "ladder_only": false
+      },
+      {
+        "name": "Lore (Ort Sol)",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Defiance until Nightmare, then Holy Freeze (almost required to hold monsters in the Volcano); elemental damage gems on merc gear for fire/physical immunes, life leech, open wounds; expect to resurrect him often.",
+    "strengths": [
+      "Both fire and physical damage from Volcano",
+      "Summoned front line",
+      "Pump-and-hide approach suits hardcore"
+    ],
+    "weaknesses": [
+      "Slow killer, discipline needed",
+      "Single-player Fire Enchanted boss bug (Ancients) can one-shot",
+      "Needs constant skill switching",
+      "Gloams are dangerous without block"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo: Druid Fire/Summoner SP/HC v1.2",
+        "url": "https://www.purediablo.com/strategy/druid-fire-summoner-sp-hc-v1-2",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "PureDiablo: Primal Flame, Fire Druids v2.2 (1.10)",
+        "url": "https://www.purediablo.com/strategy/primal-flame-your-guide-to-1-10-fire-druids-v2-2",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "One author's experience with one character (the guide says so). Shows a Fire Druid that spends the three synergy skills on Volcano and puts the rest in summons. Carrion Vine is the 1.14d name for the vine called Vines in the repo table.",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-bowler-molten-boulder",
+    "name": "Bowler (Fissure plus Molten Boulder knockback)",
+    "aliases": [
+      "Fire Bowler",
+      "Boulder Druid"
+    ],
+    "summary": "Fire Druid variant that casts Fissure or Volcano in front of an approaching pack then knocks the pack back into the field with Molten Boulder, using the two cast timers; Arctic Blast fills the timer with chill. A tactic variant of the fire builds in Primal Flame.",
+    "roles": [
+      "farm",
+      "clear"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "normal",
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "ranged",
+      "fire",
+      "physical",
+      "mana-hungry"
+    ],
+    "leveling_viability": 4,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Needs two-step tactic (field then knockback angled from the player) and timing across two cast delays; hard to script without a feedback signal. UNVERIFIED."
+    },
+    "gear_dependence": "medium",
+    "respec": "none",
+    "online_clvl": 24,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 5,
+        "skills": [
+          "Firestorm"
+        ],
+        "note": "Every point into Firestorm from clvl 2; the Den of Evil point also goes here. Kite fast or dangerous monsters."
+      },
+      {
+        "clvl_from": 6,
+        "clvl_to": 11,
+        "skills": [
+          "Molten Boulder",
+          "Firestorm"
+        ],
+        "note": "One point in Molten Boulder at clvl 6 (IV, Maxroll); the rest Firestorm. PureDiablo puts the first 10 in Firestorm and Boulder at 11 (small DISAGREE)."
+      },
+      {
+        "clvl_from": 12,
+        "clvl_to": 30,
+        "skills": [
+          "Fissure"
+        ],
+        "note": "Fissure (Arreat Summit lists it at clvl 12, 2 s cast delay, 15 mana) takes every point; Radament and Izual points to Firestorm."
+      }
+    ],
+    "endgame_allocation": {
+      "Fissure": 20,
+      "Molten Boulder": 20,
+      "Firestorm": 20,
+      "Volcano": 20,
+      "Arctic Blast": 1
+    },
+    "stats": {
+      "strength": "about 100 for caster gear",
+      "dexterity": "base or max block",
+      "vitality": "bulk",
+      "energy": "none"
+    },
+    "key_gear": [
+      "Heart of the Oak",
+      "Stormshield or Sigon's Shield",
+      "Magefist",
+      "Ravenlore",
+      "Chains of Honor (suggested in the guide's gear set)"
+    ],
+    "runewords": [
+      {
+        "name": "Heart of the Oak",
+        "ladder_only": false
+      },
+      {
+        "name": "Chains of Honor",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Holy Freeze works with Fissure/Boulder styles; Act 2 Defiance with Armageddon/Firestorm styles (Primal Flame); an Act 1 cold merc can dent immunes.",
+    "strengths": [
+      "Dodges fire-immune issue partly: Boulder has a physical half",
+      "Knockback keeps the player safe from line-of-sight bursts"
+    ],
+    "weaknesses": [
+      "Large monsters (act bosses, many act 5 monsters) ignore knockback",
+      "Requires careful angle and timing",
+      "Boulder synergy is weak (half-damage synergy)"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo: Primal Flame, Fire Druids v2.2 (1.10)",
+        "url": "https://www.purediablo.com/strategy/primal-flame-your-guide-to-1-10-fire-druids-v2-2",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Arreat Summit: Druid Elemental Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-elemental.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "A tactic, not a separate skill plan; the allocation is the three-skill fire core plus the two synergy skills the guide names (Fissure, Molten Boulder, Firestorm, Volcano). 1.10 numbers in the guide; 1.14d skill tables from Arreat Summit give Molten Boulder its Volcano and Firestorm synergies (V).",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-flamerainer-armageddon",
+    "name": "Flamerainer (Firestorm/Fissure plus Armageddon)",
+    "aliases": [
+      "Armageddon Druid",
+      "Firestorm Armageddon Druid"
+    ],
+    "summary": "Fire Druid that lays a Fissure on the pack, spams Firestorm up close and runs circles under Armageddon; strong on paper, needs about 100 points to max all synergies and lots of plus-skills; a high-end fire variant for late levels.",
+    "roles": [
+      "farm",
+      "boss"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "fire",
+      "mana-hungry",
+      "late-online",
+      "glass-cannon"
+    ],
+    "leveling_viability": 2,
+    "bot_suitability": {
+      "score": 1,
+      "notes": "Armageddon is a self-centred follow-me spell that must be cast then kited in circles; random rock positions, positioning needs feedback. Not a good first target."
+    },
+    "gear_dependence": "high",
+    "respec": "none",
+    "online_clvl": 75,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 5,
+        "skills": [
+          "Firestorm"
+        ],
+        "note": "Every point into Firestorm from clvl 2; the Den of Evil point also goes here. Kite fast or dangerous monsters."
+      },
+      {
+        "clvl_from": 6,
+        "clvl_to": 11,
+        "skills": [
+          "Molten Boulder",
+          "Firestorm"
+        ],
+        "note": "One point in Molten Boulder at clvl 6 (IV, Maxroll); the rest Firestorm. PureDiablo puts the first 10 in Firestorm and Boulder at 11 (small DISAGREE)."
+      },
+      {
+        "clvl_from": 12,
+        "clvl_to": 30,
+        "skills": [
+          "Fissure"
+        ],
+        "note": "Fissure (Arreat Summit lists it at clvl 12, 2 s cast delay, 15 mana) takes every point; Radament and Izual points to Firestorm."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 99,
+        "skills": [
+          "Armageddon",
+          "Firestorm",
+          "Fissure",
+          "Volcano",
+          "Molten Boulder"
+        ],
+        "note": "Armageddon needs one point in every earlier fire and wind prerequisite (9); each fire skill synergizes it."
+      }
+    ],
+    "stats": {
+      "strength": "about 100",
+      "dexterity": "base",
+      "vitality": "bulk",
+      "energy": "none"
+    },
+    "key_gear": [
+      "+skills (guide assumes +20 skills in its numbers)",
+      "Heart of the Oak",
+      "Stormshield",
+      "Ravenlore"
+    ],
+    "runewords": [
+      {
+        "name": "Heart of the Oak",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Defiance merc fits Armageddon/Firestorm playstyles (Primal Flame).",
+    "strengths": [
+      "Highest fire burst of the tree",
+      "Armageddon works while shape-shifted, enabling hybrids"
+    ],
+    "weaknesses": [
+      "Needs about 100 skill points to max everything; hard in practice",
+      "Armageddon wastes half its rocks",
+      "Close-range danger"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo: Primal Flame, Fire Druids v2.2 (1.10)",
+        "url": "https://www.purediablo.com/strategy/primal-flame-your-guide-to-1-10-fire-druids-v2-2",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Arreat Summit: Druid Elemental Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-elemental.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Maxroll: Fissure Druid (S16)",
+        "url": "https://maxroll.gg/d2/guides/fissure-druid",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "Maxroll Fissure guide (read by the earlier run) also lists Armageddon among the maxed skills but its numbers assume D2R +skills gear; I could not confirm a 1.14d guide that plays this as a standalone build. Armageddon prerequisites from Arreat Summit are nine skills, including Arctic Blast and Hurricane (V).",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-tornado-hurricane",
+    "name": "Tornado/Hurricane Wind Druid",
+    "aliases": [
+      "Wind Druid",
+      "Windy Druid",
+      "Hurricane Druid",
+      "Tornado Druid"
+    ],
+    "summary": "Physical Tornado plus cold Hurricane aura with Cyclone Armor absorbing elemental hits: a safer clear caster with no fire-immune problem, Enigma teleport for travel. Needs a Fire leveling then a respec; 163 percent FCR is the end breakpoint.",
+    "roles": [
+      "farm",
+      "mf",
+      "clear"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "ranged",
+      "cold",
+      "physical",
+      "aura",
+      "teleport",
+      "tanky",
+      "late-online",
+      "mana-hungry"
+    ],
+    "leveling_viability": 2,
+    "bot_suitability": {
+      "score": 3,
+      "notes": "Hurricane and Cyclone Armor are recast timers like Frozen Armor; Tornado is a close-range, erratic projectile and the build needs the single respec plus teleport gear. UNVERIFIED how d2d moves the Tornado."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 44,
+        "skills": [
+          "Firestorm",
+          "Fissure"
+        ],
+        "note": "Level as druid-fastest-leveling to clvl 44 (IV: Fire to 44, respec at 45; IV Wind page: respec around 35-40)."
+      },
+      {
+        "clvl_from": 45,
+        "clvl_to": 99,
+        "skills": [
+          "Arctic Blast",
+          "Cyclone Armor",
+          "Twister",
+          "Tornado",
+          "Hurricane",
+          "Oak Sage"
+        ],
+        "note": "Respec: 1 point each in the prerequisites, then 20 each in Cyclone Armor, Twister, Tornado, Hurricane, Oak Sage."
+      }
+    ],
+    "endgame_allocation": {
+      "Arctic Blast": 1,
+      "Cyclone Armor": 20,
+      "Twister": 20,
+      "Tornado": 20,
+      "Hurricane": 20,
+      "Oak Sage": 20
+    },
+    "stats": {
+      "strength": "enough for gear",
+      "dexterity": "enough for gear",
+      "vitality": "everything else",
+      "energy": "none"
+    },
+    "key_gear": [
+      "Heart of the Oak or Suicide Branch",
+      "Spirit Monarch 35% FCR",
+      "Enigma",
+      "Druid pelt with Tornado bonus or circlet with FCR",
+      "Trang-Oul's Claws or Magefist",
+      "Arachnid Mesh",
+      "Mara's Kaleidoscope",
+      "163% FCR breakpoint (human)",
+      "Call to Arms on switch"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      },
+      {
+        "name": "Heart of the Oak",
+        "ladder_only": false
+      },
+      {
+        "name": "Spirit",
+        "ladder_only": false
+      },
+      {
+        "name": "Call to Arms",
+        "ladder_only": false
+      },
+      {
+        "name": "Lawbringer",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Nightmare: Holy Freeze (slower, safer) or Might; Insight or Reaper's Toll, Fortitude armor, Andariel's Visage with a Ral rune (IV).",
+    "strengths": [
+      "Physical plus cold means few total immunes",
+      "Good defence from Cyclone Armor",
+      "MF-friendly, Pits are easy (no physical immunes there, PureDiablo)"
+    ],
+    "weaknesses": [
+      "Heavily gear and FCR dependent; weak without +skills",
+      "Tornado is hard to aim; close range",
+      "Ghosts burn mana; pure physical immunes are a challenge",
+      "Cyclone Armor is stripped by poison and physical projectile hits"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Icy Veins: Wind Druid Build",
+        "url": "https://www.icy-veins.com/d2/wind-druid-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Maxroll: Tornado Hurricane Druid (S16)",
+        "url": "https://maxroll.gg/d2/guides/tornado-hurricane-druid",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "PureDiablo: Druid Fire to Wind Starter Guide",
+        "url": "https://www.purediablo.com/strategy/diablo-2-druid-fire-to-wind",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Arreat Summit: Druid Elemental Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-elemental.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "Level gates (Arreat Summit): Cyclone Armor 12, Twister 18, Tornado 24, Hurricane 30. Hurricane duration grows with Cyclone Armor levels; the PureDiablo guide spreads points evenly or maxes Cyclone Armor with 1 Hurricane. Enigma, Call to Arms and Spirit shields are 1.10 runewords, valid in 1.14d. Wind skills cannot be cast in animal form except Armageddon (Arreat Summit).",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-windmaster-block",
+    "name": "Windmaster (max block Stormshield Wind Druid)",
+    "aliases": [
+      "Windmaster",
+      "Blocking Wind Druid"
+    ],
+    "summary": "A Wind Druid that wins by blocking: Stormshield or Lidless Wall, 180 to 200 base dexterity, Oak Sage and a Holy Freeze or Defiance merc; classic-era pit-runner that is very gear dependent.",
+    "roles": [
+      "farm",
+      "mf"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "ranged",
+      "cold",
+      "physical",
+      "shield",
+      "aura",
+      "late-online",
+      "tanky",
+      "mana-hungry"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Same skills as druid-tornado-hurricane but block-dependent gear and stat plan (dexterity 180-200, block-recovery management) that the bot has no model for; not recommended."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 60,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 5,
+        "skills": [
+          "Raven"
+        ],
+        "note": "Save points early (author's table)."
+      },
+      {
+        "clvl_from": 6,
+        "clvl_to": 11,
+        "skills": [
+          "Arctic Blast",
+          "Oak Sage"
+        ],
+        "note": "One Arctic Blast, rest Oak Sage (5 enough for Normal)."
+      },
+      {
+        "clvl_from": 12,
+        "clvl_to": 17,
+        "skills": [
+          "Cyclone Armor"
+        ],
+        "note": "Cyclone Armor first."
+      },
+      {
+        "clvl_from": 18,
+        "clvl_to": 29,
+        "skills": [
+          "Cyclone Armor",
+          "Twister",
+          "Tornado"
+        ],
+        "note": "Max Cyclone Armor, rest Twister then Tornado (Radament and Izual points in)."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 99,
+        "skills": [
+          "Tornado",
+          "Hurricane",
+          "Twister",
+          "Oak Sage"
+        ],
+        "note": "Tornado first for the physical damage, then Hurricane; at 65+ finish Twister and Oak Sage."
+      }
+    ],
+    "endgame_allocation": {
+      "Cyclone Armor": 20,
+      "Twister": 20,
+      "Tornado": 20,
+      "Hurricane": 20,
+      "Oak Sage": 20
+    },
+    "stats": {
+      "strength": "enough for Stormshield (jewel it down for requirement or use a Hel rune)",
+      "dexterity": "180 to 200 for 70 percent block at clvl 80+",
+      "vitality": "160 or more",
+      "energy": "about 60 with gear that raises mana"
+    },
+    "key_gear": [
+      "Heart of the Oak flail",
+      "Stormshield",
+      "Harlequin Crest or Ravenlore",
+      "Chains of Honor armor or Skin of the Vipermagi",
+      "Frostburns gloves",
+      "Stone of Jordan and Ravenfrost rings",
+      "Arachnid Mesh",
+      "Waterwalk or fast boots"
+    ],
+    "runewords": [
+      {
+        "name": "Heart of the Oak",
+        "ladder_only": false
+      },
+      {
+        "name": "Chains of Honor",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Holy Freeze (slows monsters, helps Hurricane) or Defiance; a personal choice per the author.",
+    "strengths": [
+      "Max block plus Cyclone Armor is a layered defence",
+      "Good Pit runner"
+    ],
+    "weaknesses": [
+      "Very gear dependent",
+      "Spends dexterity on block",
+      "Block animation is slow for a Druid"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo: Druid Windmaster (1.10)",
+        "url": "https://www.purediablo.com/strategy/druid-windmaster",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "Single 1.10-era author. Block advice conflicts with PD Fire to Wind, which discourages blocking except in hardcore (DISAGREE on block). Level counts in the author's table use the 1.10 quest points.",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-summoner-zoo",
+    "name": "Summoner Druid (wolves, Grizzly, ravens, Oak Sage)",
+    "aliases": [
+      "Zoo Druid",
+      "Summon Druid",
+      "Pet Druid"
+    ],
+    "summary": "All the pets: Dire Wolves, Grizzly, Spirit Wolves, Ravens and a Sage, with the Druid hanging back; safe and passive but slow, dependent on +skills. IV gives a pet-first leveling path from clvl 1.",
+    "roles": [
+      "boss",
+      "hardcore",
+      "leveling"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "normal",
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "summoner",
+      "ranged",
+      "poison",
+      "tanky",
+      "late-online"
+    ],
+    "leveling_viability": 3,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Pets die and need recasts, in 1.14d only one summon type can be out at a time (Arreat Summit), spirit auras are single; pet-count reads are unproven in the repo. UNVERIFIED."
+    },
+    "gear_dependence": "medium",
+    "respec": "none",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 5,
+        "skills": [
+          "Poison Creeper",
+          "Raven"
+        ],
+        "note": "IV: 4 points in Poison Creeper (respec out later) and 1 in Raven."
+      },
+      {
+        "clvl_from": 6,
+        "clvl_to": 16,
+        "skills": [
+          "Summon Spirit Wolf"
+        ],
+        "note": "10 points in Spirit Wolf at levels 6 to 11 per IV (clvl gate 6, 5 wolves)."
+      },
+      {
+        "clvl_from": 17,
+        "clvl_to": 29,
+        "skills": [
+          "Oak Sage",
+          "Summon Dire Wolf"
+        ],
+        "note": "1 Oak Sage at 17, rest Dire Wolf (clvl 18 gate)."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 99,
+        "skills": [
+          "Summon Grizzly",
+          "Oak Sage",
+          "Summon Dire Wolf",
+          "Summon Spirit Wolf"
+        ],
+        "note": "Max Grizzly (clvl 30) and Sage, then the other synergies; respec out of Poison Creeper when desired."
+      }
+    ],
+    "endgame_allocation": {
+      "Summon Grizzly": 20,
+      "Summon Dire Wolf": 20,
+      "Summon Spirit Wolf": 20,
+      "Oak Sage": 20,
+      "Raven": 1
+    },
+    "stats": {
+      "strength": "enough for gear",
+      "dexterity": "enough for gear",
+      "vitality": "everything else",
+      "energy": "none"
+    },
+    "key_gear": [
+      "Beast (Fanaticism aura, +skills) or weapon with +skills",
+      "Spirit Monarch",
+      "Enigma",
+      "Jalal's Mane or Harlequin Crest",
+      "Trang-Oul's Claws",
+      "Arachnid Mesh",
+      "Mara's Kaleidoscope",
+      "Skiller grand charms with life"
+    ],
+    "runewords": [
+      {
+        "name": "Beast",
+        "ladder_only": false
+      },
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      },
+      {
+        "name": "Spirit",
+        "ladder_only": false
+      },
+      {
+        "name": "Call to Arms",
+        "ladder_only": false
+      },
+      {
+        "name": "Pride (merc)",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Nightmare Might (raises summon damage, IV prefers it) or Holy Freeze; Pride weapon, Fortitude, Andariel's Visage with Ral (IV).",
+    "strengths": [
+      "Safe and passive",
+      "Auras and pets scale with gear",
+      "Can be levelled from clvl 1 along a pet-first path"
+    ],
+    "weaknesses": [
+      "Not the strongest build (IV)",
+      "Low density clear",
+      "Pet AI and pet survival",
+      "Physical immunes need Decrepify (Maxroll)"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Icy Veins: Summoner Druid Build",
+        "url": "https://www.icy-veins.com/d2/summoner-druid-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Maxroll: Summon Druid (S16)",
+        "url": "https://maxroll.gg/d2/guides/summon-druid",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Arreat Summit: Druid Summoning Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-summoning.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "The IV text and Maxroll both say all summons can be out at once after D2R patch 2.4; in 1.14d only one of Spirit Wolf, Dire Wolf or Grizzly is active and Spirits are one at a time (Arreat Summit, V), so this build is weaker in 1.14d than the guides say [D2R only: simultaneous pets]. Spirit of Barbs and Heart of Wolverine are one-aura-at-a-time. Maxroll's version maxes Raven and Heart of Wolverine and uses Teleport charges. Arreat Summit names the vine skill Carrion Vine; the repo table calls it Vines.",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-fury-werewolf",
+    "name": "Fury Werewolf Druid",
+    "aliases": [
+      "Werewolf Druid",
+      "Fury Druid"
+    ],
+    "summary": "Physical melee: Werewolf form, Fury's five hits and Feral Rage leech; huge life, strong against single bosses, bad at crowds and shape-shift limits. Fury unlocks at clvl 30 and needs Rabies as a prerequisite.",
+    "roles": [
+      "boss",
+      "mf",
+      "uber"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "melee",
+      "shapeshift",
+      "physical",
+      "tanky",
+      "late-online"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Melee itself is easy, but the form is a state: no town portal, teleport or buffs in form, must re-shift after each town trip. No such state machine exists in the repo. UNVERIFIED."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 29,
+        "skills": [
+          "Firestorm",
+          "Fissure"
+        ],
+        "note": "Level as druid-fastest-leveling; Maxroll assumes clvl 75 before switching."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 99,
+        "skills": [
+          "Werewolf",
+          "Lycanthropy",
+          "Fury",
+          "Feral Rage",
+          "Heart of Wolverine",
+          "Summon Grizzly",
+          "Werebear",
+          "Maul",
+          "Rabies"
+        ],
+        "note": "Respec after Normal: Werewolf, Lycanthropy, Fury maxed, then Feral Rage and Heart of Wolverine; singles into Grizzly (with its pet prerequisites), Werebear, Maul."
+      }
+    ],
+    "endgame_allocation": {
+      "Werewolf": 20,
+      "Lycanthropy": 20,
+      "Fury": 20,
+      "Feral Rage": 10,
+      "Heart of Wolverine": 10,
+      "Summon Grizzly": 1,
+      "Werebear": 1,
+      "Maul": 1,
+      "Rabies": 1
+    },
+    "stats": {
+      "strength": "about 166 (Maxroll sample)",
+      "dexterity": "about 65",
+      "vitality": "about 234",
+      "energy": "about 30 (base)"
+    },
+    "key_gear": [
+      "Hustle or Unbending Will (starter weapons)",
+      "Grief, Stormshield, Fortitude, Jalal's Mane, Raven Frost (IV list)",
+      "Highlord's Wrath",
+      "Ribcracker",
+      "Harmony on switch for travel speed",
+      "Cannot Be Frozen"
+    ],
+    "runewords": [
+      {
+        "name": "Grief",
+        "ladder_only": false
+      },
+      {
+        "name": "Fortitude",
+        "ladder_only": false
+      },
+      {
+        "name": "Hustle (weapon)",
+        "ladder_only": false
+      },
+      {
+        "name": "Unbending Will",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 5 Frenzy Barbarian with two Lawbringers (Decrepify) or Act 2 Might with Hustle (Maxroll Starter); IV: Act 2 Might or Holy Freeze with Reaper's Toll.",
+    "strengths": [
+      "Enormous single-target damage and life",
+      "Farms most areas with Bone Break (D2R)"
+    ],
+    "weaknesses": [
+      "Cannot teleport or cast in form",
+      "No area damage",
+      "Physical immunes need Decrepify or Bone Break [D2R only skill]",
+      "Not a starter build (IV)"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll: Fury Druid (S16)",
+        "url": "https://maxroll.gg/d2/guides/werewolf-fury-druid",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Icy Veins: Fury Druid Build",
+        "url": "https://www.icy-veins.com/d2/fury-druid-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Arreat Summit: Druid Shape Shifting Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-shapeshifting.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "Maxroll Fury guide re-read in this run: 83 skill points spent in its planner, Starter variant puts 10 into Feral Rage and 10 into Heart of Wolverine. Metamorphosis, Bone Break, Mark of the Wolf/Bear and Eternity are D2R-era items or mechanics; in 1.14d the build runs on the Arreat Summit skills only (Fury 5 hits, Feral Rage life steal up to 88 percent at level 20, Werewolf +attack speed). Fury needs Werewolf, Feral Rage and Rabies (Arreat Summit).",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-rabies-werewolf",
+    "name": "Rabies Werewolf Druid (poison)",
+    "aliases": [
+      "Rabies Druid",
+      "Poison Druid",
+      "Cow farmer Druid"
+    ],
+    "summary": "Poison damage-over-time spreader: bite packs with Rabies and let the poison jump between them; best in the Cow Level, mobile and tanky but bad on poison immunes and very gear-niche.",
+    "roles": [
+      "farm",
+      "mf"
+    ],
+    "versions": [
+      "d2r"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "melee",
+      "shapeshift",
+      "poison",
+      "tanky",
+      "kiting",
+      "late-online"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Needs form handling, a spread-then-run tactic and poison immune avoidance; the Cow-Level specialisation is not a bot goal. UNVERIFIED."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 17,
+        "skills": [
+          "Firestorm",
+          "Fissure"
+        ],
+        "note": "Level as the Fire Druid."
+      },
+      {
+        "clvl_from": 18,
+        "clvl_to": 99,
+        "skills": [
+          "Rabies",
+          "Poison Creeper",
+          "Werewolf",
+          "Lycanthropy",
+          "Feral Rage",
+          "Werebear",
+          "Fury"
+        ],
+        "note": "Respec at clvl 75 per Maxroll; Rabies needs clvl 18, Werewolf and Feral Rage as prerequisites."
+      }
+    ],
+    "endgame_allocation": {
+      "Rabies": 20,
+      "Poison Creeper": 20,
+      "Werewolf": 20,
+      "Lycanthropy": 20,
+      "Feral Rage": 20,
+      "Werebear": 1,
+      "Fury": 1
+    },
+    "stats": {
+      "strength": "enough for gear",
+      "dexterity": "enough for gear",
+      "vitality": "all remaining",
+      "energy": "none"
+    },
+    "key_gear": [
+      "the Plague unique item that boosts Rabies (weapon, +skills)",
+      "Wisdom Totemic Mask",
+      "Rhyme Bone Shield",
+      "Rain light plate (budget)",
+      "Death's Web and a four-facet Monarch on swap (-poison resistance)",
+      "Sundering charm [D2R only]"
+    ],
+    "runewords": [
+      {
+        "name": "the Plague unique item that boosts Rabies (unique)",
+        "ladder_only": false
+      },
+      {
+        "name": "Rain",
+        "ladder_only": false
+      },
+      {
+        "name": "Rhyme",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Maxroll advises no merc because he blocks control of enemy movement; budget fallback an Act 2 Might Insight Poleaxe, Bulwark, Smoke.",
+    "strengths": [
+      "Mobile 'tag you are it' playstyle",
+      "High survivability"
+    ],
+    "weaknesses": [
+      "Skip poison immunes until a Sundering charm setup (D2R only)",
+      "Niche gear, limited farm spots",
+      "Weak outside the endgame"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll: Rabies Druid (S16)",
+        "url": "https://maxroll.gg/d2/guides/rabies-druid-guide",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "PureDiablo: Druid Rabies Wolf v1.10 (Fury/Rabies PvP)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-druid-rabies-wolf-v1-10",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Arreat Summit: Druid Shape Shifting Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-shapeshifting.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "The Maxroll guide relies on D2R-only Poison Sunder charms and Rotting Fissure (D2R feature) to break poison immunes, so the 1.14d version has no way past those monsters. The PureDiablo Rabies guide is a PvP build (see druid-fury-rabies-pvp). Rabies bonuses come from Poison Creeper (+18 percent poison damage per level, Arreat Summit).",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-fury-rabies-pvp",
+    "name": "Fury/Rabies Werewolf (PvP, classic)",
+    "aliases": [
+      "Fury Rabies Wolf",
+      "Dueling Druid"
+    ],
+    "summary": "Classic duel Druid: Fury (physical) plus Rabies (poison) with 75 percent block and wolf faster hit recovery; life-based or attack-rating-based point splits. PvP use; not a PvM plan.",
+    "roles": [
+      "pvp"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "melee",
+      "shapeshift",
+      "physical",
+      "poison",
+      "shield",
+      "tanky",
+      "late-online"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 1,
+      "notes": "PvP duelling; the bot does not duel and offline play has no PvP."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 29,
+        "skills": [
+          "Firestorm",
+          "Fissure"
+        ],
+        "note": "Not described; level as the Fire Druid."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 99,
+        "skills": [
+          "Lycanthropy",
+          "Rabies",
+          "Poison Creeper",
+          "Fury",
+          "Oak Sage",
+          "Werewolf"
+        ],
+        "note": "Life-based split: Oak Sage maxed last; attack-rating split maxes Werewolf last."
+      }
+    ],
+    "endgame_allocation": {
+      "Werewolf": 1,
+      "Lycanthropy": 20,
+      "Rabies": 20,
+      "Poison Creeper": 20,
+      "Fury": 20,
+      "Oak Sage": 20,
+      "Raven": 1,
+      "Summon Spirit Wolf": 1,
+      "Feral Rage": 1
+    },
+    "stats": {
+      "strength": "about 150 hard points",
+      "dexterity": "about 180 for 75 percent block",
+      "vitality": "about 200",
+      "energy": "none"
+    },
+    "key_gear": [
+      "Jalal's Mane (30 percent FHR)",
+      "Stormshield",
+      "Oath cryptic sword or Ribcracker",
+      "Verdungo's Hearty Cord",
+      "Gore Riders",
+      "Ravenfrost",
+      "Trang-Oul's Claws"
+    ],
+    "runewords": [
+      {
+        "name": "Oath",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Not covered (duel build).",
+    "strengths": [
+      "Two damage types",
+      "Best faster hit recovery of any class (guide)"
+    ],
+    "weaknesses": [
+      "PvP only",
+      "Smiters and some whirlwind Barbarians are hard matchups"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo: Druid Rabies Wolf v1.10 (Fury/Rabies PvP)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-druid-rabies-wolf-v1-10",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "1.10-era PvP guide; wolf FHR breakpoints in it match the IV table (9 percent, 20, 42, 86). Included because the brief asks for pvp roles; not suitable for the offline bot.",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-maul-werebear",
+    "name": "Maul Werebear Druid",
+    "aliases": [
+      "Maul Druid",
+      "Werebear Druid"
+    ],
+    "summary": "Physical bear: Maul stacks damage and attack speed, Hunger for leech, Shock Wave for crowd control, Grizzly and Heart of Wolverine support. Highest life pool in the game; strong on bosses.",
+    "roles": [
+      "boss",
+      "mf",
+      "uber"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "melee",
+      "shapeshift",
+      "physical",
+      "tanky",
+      "late-online",
+      "two-hand"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Form-state, charge-stack management (green ball) and a stun skill rotation; no existing support. UNVERIFIED."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 29,
+        "skills": [
+          "Firestorm",
+          "Fissure"
+        ],
+        "note": "Level as the Fire Druid."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 99,
+        "skills": [
+          "Werebear",
+          "Lycanthropy",
+          "Maul",
+          "Heart of Wolverine",
+          "Oak Sage",
+          "Hunger",
+          "Shock Wave",
+          "Summon Grizzly"
+        ],
+        "note": "Respec at clvl 75 (Maxroll); in 1.14d Hunger needs Fire Claws as a prerequisite so its point costs more."
+      }
+    ],
+    "endgame_allocation": {
+      "Werebear": 20,
+      "Lycanthropy": 20,
+      "Maul": 20,
+      "Heart of Wolverine": 20,
+      "Oak Sage": 20,
+      "Hunger": 1,
+      "Shock Wave": 1,
+      "Summon Grizzly": 1,
+      "Werewolf": 1,
+      "Feral Rage": 1
+    },
+    "stats": {
+      "strength": "enough for gear",
+      "dexterity": "enough for gear",
+      "vitality": "all remaining",
+      "energy": "none"
+    },
+    "key_gear": [
+      "Unbending Will, Hustle or Ethereal Edge (starter weapon)",
+      "Brand on weapon swap (Amplify Damage proc)",
+      "Cannot Be Frozen",
+      "Act 5 Frenzy merc with two Lawbringers"
+    ],
+    "runewords": [
+      {
+        "name": "Unbending Will",
+        "ladder_only": false
+      },
+      {
+        "name": "Hustle",
+        "ladder_only": false
+      },
+      {
+        "name": "Brand",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 5 Frenzy with Lawbringers (Decrepify) or Act 2 Might with Hustle.",
+    "strengths": [
+      "Ultra tanky",
+      "Crushes uber bosses",
+      "Shock Wave stuns big groups"
+    ],
+    "weaknesses": [
+      "Severely lacks mobility",
+      "No area damage",
+      "Limited actions in form",
+      "Needs top gear"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll: Maul Druid (S16)",
+        "url": "https://maxroll.gg/d2/guides/maul-druid",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Arreat Summit: Druid Shape Shifting Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-shapeshifting.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "Arreat Summit lists Hunger's prerequisites as Werewolf, Werebear, Feral Rage, Maul and Fire Claws (V), which makes Hunger more expensive in 1.14d than the Maxroll text suggests (UNVERIFIED whether D2R changed it). Maxroll says Maul's Mark of the Wolf/Bear (Metamorphosis) is D2R only. Shock Wave is a Werebear-only stun with a damage bonus from Maul (V, Arreat).",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-fire-claws-werewolf",
+    "name": "Fire Claws Werewolf Druid",
+    "aliases": [
+      "Fire Claws Druid",
+      "Fire Claws Wolf"
+    ],
+    "summary": "Fire melee in wolf form: Fire Claws is the single-target skill, Armageddon adds area, Fury kills fire immunes. Single-target powerhouse that needs high-end gear; weak as a season starter.",
+    "roles": [
+      "boss",
+      "mf",
+      "uber"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "melee",
+      "shapeshift",
+      "fire",
+      "physical",
+      "tanky",
+      "late-online"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Form state again; fire immune monsters need Fury as the switch (an extra skill rotation); teleport only out of form."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 17,
+        "skills": [
+          "Firestorm",
+          "Fissure"
+        ],
+        "note": "Level as the Fire Druid; Molten Boulder is shared."
+      },
+      {
+        "clvl_from": 18,
+        "clvl_to": 99,
+        "skills": [
+          "Fire Claws",
+          "Molten Boulder",
+          "Firestorm",
+          "Armageddon",
+          "Volcano",
+          "Heart of Wolverine",
+          "Lycanthropy",
+          "Fury"
+        ],
+        "note": "Respec at clvl 75: Fire Claws gate is 18, Armageddon 30, Fury 30."
+      }
+    ],
+    "endgame_allocation": {
+      "Fire Claws": 20,
+      "Molten Boulder": 20,
+      "Firestorm": 20,
+      "Armageddon": 20,
+      "Volcano": 20,
+      "Heart of Wolverine": 1,
+      "Lycanthropy": 1,
+      "Fury": 1
+    },
+    "stats": {
+      "strength": "enough for gear",
+      "dexterity": "enough for gear",
+      "vitality": "everything else",
+      "energy": "none"
+    },
+    "key_gear": [
+      "Hexfire with Shael (budget, +3 fire skills)",
+      "Jalal's Mane, Magefist, Spirit Monarch",
+      "Raven Frost and Angelic set for Cannot Be Frozen and attack rating",
+      "Hustle Phase Blade on the switch for Burst of Speed",
+      "Flame Rift [D2R only]",
+      "Phoenix Monarch (Redemption)"
+    ],
+    "runewords": [
+      {
+        "name": "Hexfire (unique)",
+        "ladder_only": false
+      },
+      {
+        "name": "Phoenix",
+        "ladder_only": false
+      },
+      {
+        "name": "Hustle",
+        "ladder_only": false
+      },
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Holy Freeze with Insight, a Bulwark and Treachery plate (Maxroll); Conviction to be used when kept on a leash.",
+    "strengths": [
+      "Very tanky",
+      "High single-target fire damage",
+      "Redemption from Phoenix sustains"
+    ],
+    "weaknesses": [
+      "Fire-immunes: Fury or Flame Rift [D2R only] needed",
+      "Slow mobility, melee",
+      "High-end gear"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll: Fire Claws Druid (S16)",
+        "url": "https://maxroll.gg/d2/guides/fire-claws-druid",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "PureDiablo: Fire Claws Bear v1.10",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-fire-claws-bear-v1-10",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Arreat Summit: Druid Shape Shifting Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-shapeshifting.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "Maxroll builds it on the Werewolf; PureDiablo's 1.10 guide (druid-fire-claws-bear) uses the Werebear; Arreat Summit allows both forms (Fire Claws is wolf or bear). Fire Claws synergies in 1.14d: Firestorm, Molten Boulder, Fissure and Volcano at +22 percent each (V, Arreat). Metamorphosis is D2R only.",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-fire-claws-bear",
+    "name": "Fire Claws Bear (classic untwinked)",
+    "aliases": [
+      "Fire Claws Werebear",
+      "Flamebear"
+    ],
+    "summary": "Classic single-player bear: Fire Claws, Firestorm and Volcano synergies, Oak Sage, 1 to 5 Shock Wave. Attack speed is the key stat (Phase Blade at 4 frames), life and mana leech or an Insight merc keep it going; skill points done at about clvl 84.",
+    "roles": [
+      "boss",
+      "farm",
+      "pvp"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "melee",
+      "shapeshift",
+      "fire",
+      "tanky",
+      "late-online",
+      "budget"
+    ],
+    "leveling_viability": 3,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Form state plus weapon-speed-dependent gear; fire immune packs are walked away from. Fire damage ignores physical gear so gear is simple (UNVERIFIED for the bot)."
+    },
+    "gear_dependence": "medium",
+    "respec": "none",
+    "online_clvl": 40,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 17,
+        "skills": [
+          "Firestorm",
+          "Molten Boulder"
+        ],
+        "note": "No leveling table in the guide; take the standard fire leveling then shapeshift prerequisites."
+      },
+      {
+        "clvl_from": 18,
+        "clvl_to": 84,
+        "skills": [
+          "Fire Claws",
+          "Firestorm",
+          "Volcano",
+          "Oak Sage",
+          "Lycanthropy",
+          "Shock Wave"
+        ],
+        "note": "20 Fire Claws, 20 Firestorm, 20 Volcano (or Molten Boulder/Fissure as synergy), Oak Sage 20, Lycanthropy 10+, Shock Wave 1-5."
+      }
+    ],
+    "endgame_allocation": {
+      "Fire Claws": 20,
+      "Volcano": 20,
+      "Firestorm": 20,
+      "Oak Sage": 20,
+      "Lycanthropy": 10,
+      "Shock Wave": 1,
+      "Maul": 1,
+      "Werewolf": 1,
+      "Werebear": 1,
+      "Molten Boulder": 1
+    },
+    "stats": {
+      "strength": "70 to 150, for gear",
+      "dexterity": "136 for a Phase Blade; about 238 for max block at clvl 85 with Rhyme (optional)",
+      "vitality": "everything else, get to 75-100 first",
+      "energy": "none"
+    },
+    "key_gear": [
+      "Fast one-handed weapon with Shaels (6-Shael Phase Blade hits 4 frames)",
+      "Aldur's set early",
+      "Jalal's Mane",
+      "Rhyme shield when a Shael drops",
+      "Duress or Smoke armor",
+      "Stormshield",
+      "Gore Riders or War Travelers",
+      "Dracul's Grasp for leech"
+    ],
+    "runewords": [
+      {
+        "name": "Rhyme (Shael Eth)",
+        "ladder_only": false
+      },
+      {
+        "name": "Smoke (Nef Lum)",
+        "ladder_only": false
+      },
+      {
+        "name": "Duress",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Prayer or Blessed Aim merc with an Insight polearm; an Act 3 cold or lightning merc for immunes (theoretical).",
+    "strengths": [
+      "Completes the game untwinked",
+      "Good for Pindleskin, Shenk, Eldritch, Baal runs",
+      "Rescue tank"
+    ],
+    "weaknesses": [
+      "Fire immunes and Fire Enchanted bosses",
+      "Poor for Council, Nihlathak, Summoner, Mephisto, Diablo",
+      "Cannot kill large groups fast"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo: Fire Claws Bear v1.10",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-fire-claws-bear-v1-10",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Arreat Summit: Druid Shape Shifting Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-shapeshifting.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "Author states 95 skill points mean done at clvl 84. The stat targets and frame breakpoints come from the guide; the FHR table in it matches the IV bear column. Block advice: optional at 50 percent (author).",
+    "class": "Druid"
+  },
+  {
+    "id": "druid-flaming-mauler",
+    "name": "Flaming Mauler (Fire Claws plus Maul bear hybrid)",
+    "aliases": [
+      "Mauler",
+      "Fire Maul Druid"
+    ],
+    "summary": "A Werebear that charges Maul then swings Fire Claws, getting two damage types at once and big leech; needs a rare fast, heavy two-hander and wide gear support. Shock Wave locks packs. Done at about clvl 86.",
+    "roles": [
+      "boss",
+      "farm"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "melee",
+      "shapeshift",
+      "fire",
+      "physical",
+      "two-hand",
+      "late-online",
+      "glass-cannon"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 1,
+      "notes": "Two-skill melee tactic with weapon-speed breakpoints and a stun lock; too gear and tactic dependent."
+    },
+    "gear_dependence": "high",
+    "respec": "none",
+    "online_clvl": 40,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 17,
+        "skills": [
+          "Firestorm",
+          "Molten Boulder"
+        ],
+        "note": "Not described in the guide; standard fire leveling."
+      },
+      {
+        "clvl_from": 18,
+        "clvl_to": 86,
+        "skills": [
+          "Fire Claws",
+          "Firestorm",
+          "Molten Boulder",
+          "Werebear",
+          "Maul",
+          "Lycanthropy",
+          "Shock Wave",
+          "Summon Grizzly",
+          "Hunger"
+        ],
+        "note": "As the build summary; skills done at clvl 86."
+      }
+    ],
+    "endgame_allocation": {
+      "Fire Claws": 20,
+      "Firestorm": 20,
+      "Molten Boulder": 15,
+      "Werebear": 19,
+      "Maul": 6,
+      "Lycanthropy": 5,
+      "Shock Wave": 3,
+      "Summon Grizzly": 1,
+      "Hunger": 1
+    },
+    "stats": {
+      "strength": "heavy two-hander requirement",
+      "dexterity": "for gear and attack rating",
+      "vitality": "bulk",
+      "energy": "none"
+    },
+    "key_gear": [
+      "Fast 40 percent IAS two-hander: Ribcracker, Feral Axe 'Oath', Beast, Tomb Reaver (clvl 84), Cruel Champion Axe of Quickness",
+      "Jalal's Mane",
+      "Chains of Honor or Fortitude",
+      "Dracul's Grasp",
+      "Mara's Kaleidoscope",
+      "Spirit on switch"
+    ],
+    "runewords": [
+      {
+        "name": "Oath",
+        "ladder_only": false
+      },
+      {
+        "name": "Beast",
+        "ladder_only": false
+      },
+      {
+        "name": "Fortitude",
+        "ladder_only": false
+      },
+      {
+        "name": "Chains of Honor",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Might merc.",
+    "strengths": [
+      "Both damage types at once",
+      "Leech heavy",
+      "Shock Wave stun control"
+    ],
+    "weaknesses": [
+      "Weapon dilemma: speed for Fire Claws, damage for Maul",
+      "PvP not recommended (author)",
+      "Skill points: Maul odd levels are wasted (author tip: keep final Maul level even)"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo: Flaming Mauler Druid",
+        "url": "https://www.purediablo.com/strategy/flaming-mauler-druid",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Arreat Summit: Druid Shape Shifting Skills",
+        "url": "https://classic.battle.net/diablo2exp/skills/druid-shapeshifting.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "1.10 guide by a single author. Maul's damage rises every second level (guide says; Arreat Summit's Maul table shows the same stair-step in damage bonus, V).",
+    "class": "Druid"
+  }
+]
