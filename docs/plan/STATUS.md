@@ -105,9 +105,6 @@
 | fam-town | proposed | - | `backlog/` | - |
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
-| loadoutpreview | proposed | - | `internal/loadout/preview.go`<br>`internal/loadout/preview_test.go`<br>`internal/loadout/caps.go`<br>`internal/loadout/exec.go`<br>`data/loadout/preview.json`<br>`data/loadout/loadout.go`<br>`internal/watch/loadoutpanels.go`<br>`internal/watch/loadoutpanels_test.go`<br>`internal/watch/loadoutpanelsjs_test.go`<br>`internal/watch/loadoutui.go`<br>`internal/watch/loadoutapi.go`<br>`internal/watch/web/loadout.js`<br>`internal/watch/web/loadout.css`<br>`internal/watch/web/loadoutpanels.js`<br>`cmd/d2bot/loadoutpanelswire.go`<br>`cmd/d2bot/loadoutpanelswire_test.go`<br>`cmd/d2bot/ladder.go`<br>`tools/uishots/fixtures_loadout.go`<br>`tools/uishots/fixtures_loadoutpanels.go`<br>`docs/loadout.md` | - |
-| loadoutadvisor | proposed | - | `internal/watch/loadoutwordsapi_test.go`<br>`internal/loadout/advisor.go`<br>`internal/loadout/advisor_test.go`<br>`data/loadout/advisor.json`<br>`data/unlocks/ladder.json`<br>`internal/loadoutwords/buy.go`<br>`internal/loadoutwords/words_test.go` | - |
-| loadoutsurvival | proposed | - | `internal/watch/mapview.go`<br>`internal/loadout/survival.go`<br>`internal/loadout/survival_test.go`<br>`data/loadout/survival.json` | - |
 | plateau2 | proposed | - | `internal/bot/plan.go`<br>`internal/bot/levelplateau_test.go`<br>`docs/levelplan3.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |

@@ -1,10 +1,13 @@
 ---
 id: TASK-1339
-title: 'loadoutadvisor: advisor notes over the list, Apply as an earned unlock, unlock-aware words and blocked skills'
-status: Proposed
+title: >-
+  loadoutadvisor: advisor notes over the list, Apply as an earned unlock,
+  unlock-aware words and blocked skills
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T03:26:00Z'
+updated_date: '2026-11-30T04:26:00Z'
 labels:
   - watch
   - feature

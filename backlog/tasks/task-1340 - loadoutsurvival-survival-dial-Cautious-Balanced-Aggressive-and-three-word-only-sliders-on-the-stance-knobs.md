@@ -1,10 +1,13 @@
 ---
 id: TASK-1340
-title: 'loadoutsurvival: survival dial Cautious, Balanced, Aggressive and three word-only sliders on the stance knobs'
-status: Proposed
+title: >-
+  loadoutsurvival: survival dial Cautious, Balanced, Aggressive and three
+  word-only sliders on the stance knobs
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T03:26:00Z'
+updated_date: '2026-11-30T04:26:00Z'
 labels:
   - watch
   - feature

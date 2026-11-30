@@ -1,10 +1,13 @@
 ---
 id: TASK-1338
-title: 'loadoutpreview: the Loadout tab previews which row each lane would pick in six sample situations'
-status: Proposed
+title: >-
+  loadoutpreview: the Loadout tab previews which row each lane would pick in six
+  sample situations
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T03:25:00Z'
+updated_date: '2026-11-30T04:26:00Z'
 labels:
   - watch
   - feature
