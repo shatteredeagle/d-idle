@@ -104,6 +104,7 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| hammerunlock | proposed | - | `internal/plandata/unlocks-paladin.json`<br>`docs/plan/data/unlocks-paladin.json`<br>`internal/plandata/hammerunlock_test.go`<br>`docs/skill-unlocks.md`<br>`docs/research/class-early-game.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -222,6 +223,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b6e782c7b 11-30 12:39 `Merge agent/hammerunlock: Merge branch 'main' into hammerunlock` (hammerunlock)
+- b387f332c 11-30 12:37 `Merge branch 'main' into hammerunlock` (-)
 - a911f56b8 11-30 12:28 `Merge agent/sorcguides: sorcguides: community Sorceress leveling guides for 1.14d Normal to clvl 30` (sorcguides)
 - b2a8a0576 11-30 11:58 `Merge agent/buildguides: buildguides: community build answers for 1.14d Normal to clvl 30` (buildguides)
 - 74632dd22 11-30 11:43 `Merge agent/l1vs864: l1vs864: L1 versus upstream PR 864 overlap note` (l1vs864)
@@ -230,6 +233,4 @@
 - c8fcfa2cb 11-30 11:12 `Merge agent/linkwait: Merge branch 'main' into linkwait` (linkwait)
 - 07953a859 11-30 11:11 `Merge branch 'main' into pointsbusy` (-)
 - 3e80f2a1a 11-30 11:11 `Merge branch 'main' into linkwait` (-)
-- ca6c955e4 11-30 11:02 `Merge agent/sorcfloor: Merge branch 'main' into sorcfloor` (sorcfloor)
-- ddbe720e1 11-30 11:00 `Merge branch 'main' into sorcfloor` (-)
 <!-- statusgen:end -->
