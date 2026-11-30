@@ -1,10 +1,11 @@
 ---
 id: TASK-1377
 title: 'hammerunlock: Blessed Hammer not gated behind Andariel (Gate A)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:11:00Z'
+updated_date: '2026-11-30T17:58:00Z'
 labels:
   - bot
   - bot-fix
