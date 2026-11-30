@@ -253,5 +253,31 @@ class ClearTest(unittest.TestCase):
         self.assertEqual(self.docker.vault("Sorbox"), ["log.jsonl"])
 
 
+class ProbeBannerTest(unittest.TestCase):
+    """The real Sandbox._x with a fake transport that prints a long banner before the verb's own text."""
+
+    def probe(self, tail, banner=600, to_stdout=False):
+        sb = F.Sandbox("sb1", {"D2_FLIP_RUN": "true"}, names=type("N", (), {"container": lambda s, i: "c"})())
+        err = "labrun banner " * (banner // 14) + "\n" + tail
+        done = subprocess.CompletedProcess([], 2, tail, err[:-len(tail)]) if to_stdout else subprocess.CompletedProcess([], 2, "", err)
+        orig = subprocess.run
+        subprocess.run = lambda *a, **k: done
+        try:
+            vr = VR.VaultReset(sb._x, "c", "sb", BIN, {}, out=lambda *_: None, sleep=lambda s: None)
+            vr.heroes = ["Hero"]
+            vr.probe_verb()
+        finally:
+            subprocess.run = orig
+
+    def test_verb_found_behind_long_banner(self):
+        for banner in (0, 170, 250, 2000):
+            self.probe("d2bot: refusing without --confirm", banner)
+            self.probe("d2bot: refusing without --confirm", banner, to_stdout=True)
+
+    def test_old_release_still_refused_behind_long_banner(self):
+        with self.assertRaises(VR.ResetError):
+            self.probe("d2bot: unknown ops command vault (usage: d2bot ops status)")
+
+
 if __name__ == "__main__":
     unittest.main()
