@@ -77,7 +77,8 @@ func realDeps() deps {
 		},
 		NewRunner: func(dir string) Runner { return ExecRunner{LogDir: dir} },
 		Open: func(u string) {
-			if err := exec.Command("xdg-open", u).Start(); err != nil {
+			name, args := browserCmd(runtime.GOOS, u)
+			if err := exec.Command(name, args...).Start(); err != nil {
 				fmt.Fprintln(os.Stderr, "didle: could not open a browser; open the address above yourself")
 			}
 		},
@@ -130,7 +131,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	}
 
 	root := filepath.Dir(d.Exe)
-	l, err := FindLayout(os.DirFS(root), root)
+	l, err := FindLayoutOS(os.DirFS(root), root, firstNonEmpty(d.GOOS, runtime.GOOS))
 	if err != nil {
 		return fail(exitSetup, "%v", err)
 	}
@@ -142,6 +143,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	if err := os.MkdirAll(l.Data, 0o700); err != nil {
 		return fail(exitSetup, "cannot use the data folder %s: %v (pass --data with a folder you can write to)", l.Data, err)
 	}
+	securePath(l.Data, true) // Windows: owner-only ACL (the 0700 above means nothing there); no-op elsewhere
 
 	setFile := filepath.Join(l.Data, "didle.json")
 	set, err := LoadSettings(setFile)
@@ -220,7 +222,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	if err != nil {
 		return fail(exitSetup, "%v", err)
 	}
-	withLibPath(&plan, filepath.Join(filepath.Dir(l.Daemon), "lib"))
+	withLibPath(&plan, filepath.Join(filepath.Dir(l.Daemon), "lib"), firstNonEmpty(d.GOOS, runtime.GOOS))
 	if *dry {
 		fmt.Fprint(d.Stdout, plan.Masked())
 		return exitOK
@@ -346,21 +348,27 @@ func firstNonEmpty(ss ...string) string {
 
 // withLibPath lets d2d find the libraries the bundle ships in d2d/lib (U: the fork's binary has no rpath for them
 // that has been checked; LD_LIBRARY_PATH works either way). The system's own path stays behind it.
-func withLibPath(p *Plan, lib string) {
+// On Windows the variable is PATH (matched without case) and the separator is ";"; the DLLs sit next to d2d.exe there
+// (didlepack --os windows), which the loader searches first, so this is the second route.
+func withLibPath(p *Plan, lib, goos string) {
 	if fi, err := os.Stat(lib); err != nil || !fi.IsDir() {
 		return
+	}
+	name, sep := libPathVar(goos), ":"
+	if goos == "windows" {
+		sep = ";"
 	}
 	env := append([]string(nil), p.Bot.Env...)
 	val := lib
 	for i, e := range env {
-		if strings.HasPrefix(e, "LD_LIBRARY_PATH=") {
-			if rest := strings.TrimPrefix(e, "LD_LIBRARY_PATH="); rest != "" {
-				val += string(os.PathListSeparator) + rest
+		if k, rest, ok := strings.Cut(e, "="); ok && envKeyEqual(goos, k, name) {
+			if rest != "" {
+				val += sep + rest
 			}
 			env = append(env[:i], env[i+1:]...)
 			break
 		}
 	}
-	env = append(env, "LD_LIBRARY_PATH="+val)
+	env = append(env, name+"="+val)
 	p.Bot.Env = env
 }
