@@ -1,0 +1,2519 @@
+[
+ {
+  "id": "assassin-lightning-sentry-trapsin",
+  "class": "assassin",
+  "name": "Lightning Sentry Trapsin (Lightning/Death Sentry)",
+  "aliases": [
+   "Trapsin",
+   "Lightning Trapper",
+   "LS/DS Trapsin",
+   "Trapper"
+  ],
+  "summary": "Ranged trap build: five Lightning Sentries dropped on a pack plus one Death Sentry for corpse explosions. Safe, forgiving, low gear need. Slow to ramp (Lightning Sentry is a clvl 24 skill) and weak to lightning immunes. The community default Assassin.",
+  "roles": [
+   "farm",
+   "boss",
+   "clear",
+   "hardcore",
+   "leveling"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "trap",
+   "ranged",
+   "lightning",
+   "fire",
+   "physical",
+   "teleport",
+   "tanky",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Sentry rows are ground delivery with attack driver and are EXPERIMENTAL; placement planning (lay at distance, 4 LS plus 1 DS) is a script the bot lacks; needs a respec from the Fire Blast/Wake line; lightning immunes need a second element."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 38,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 11,
+    "skills": [
+     "Fire Blast",
+     "Claw Mastery",
+     "Burst of Speed"
+    ],
+    "note": "Same opener as the Fire Blast / Wake of Fire leveling line."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 34,
+    "skills": [
+     "Wake of Fire"
+    ],
+    "note": "Maxroll and Icy Veins level on Wake of Fire, not on the final traps."
+   },
+   {
+    "clvl_from": 35,
+    "clvl_to": 38,
+    "skills": [
+     "Lightning Sentry",
+     "Death Sentry",
+     "Charged Bolt Sentry"
+    ],
+    "note": "Respec at about clvl 35 to 38 (Act 4 Nightmare); Maxroll lands about Lightning Sentry 15, Death Sentry 9, Charged Bolt Sentry 10 here (reported second-hand)."
+   }
+  ],
+  "endgame_allocation": {
+   "Lightning Sentry": 20,
+   "Death Sentry": 20,
+   "Shock Web": 20,
+   "Charged Bolt Sentry": 20,
+   "Mind Blast": 1,
+   "Burst of Speed": 1,
+   "Fade": 1,
+   "Shadow Master": 1
+  },
+  "stats": {
+   "strength": "enough to wear gear",
+   "dexterity": "enough for gear, or for 75% block on weapon/shield",
+   "vitality": "all remaining points",
+   "energy": "none"
+  },
+  "key_gear": [
+   "claw or staff with +trap skills",
+   "Stealth armor early, Enigma late",
+   "Magefist",
+   "Arachnid Mesh",
+   "Lore helm early",
+   "Infinity on a merc (late)"
+  ],
+  "runewords": [
+   {
+    "name": "Stealth",
+    "ladder_only": null
+   },
+   {
+    "name": "Enigma",
+    "ladder_only": null
+   },
+   {
+    "name": "Infinity",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Desert mercenary (Defiance or Holy Freeze early); Infinity Conviction merc late. Maxroll: place the merc next to targets so the aura applies.",
+  "strengths": [
+   "very durable for a ranged class",
+   "high mobility with Burst of Speed or Teleport",
+   "damage at range, low mechanical complexity",
+   "Arreat Summit: traps are strong in Normal and into Nightmare"
+  ],
+  "weaknesses": [
+   "slow to build, weak early against act bosses",
+   "lightning immunes in Hell",
+   "mana demands",
+   "Arreat Summit warns traps lose ground in Hell against resistance and Life"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll: Lightning Sentry Assassin (Teo1904)",
+    "url": "https://maxroll.gg/d2/guides/lightning-sentry-assassin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins: Lightning/Death Sentry Trapsin, skills page",
+    "url": "https://www.icy-veins.com/d2/lightning-death-sentry-trapsin-build-skills",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard, Wayback): Assassin Trap skills",
+    "url": "https://web.archive.org/web/2/https://classic.battle.net/diablo2exp/skills/assassin-traps.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "Diablo Wiki (Wayback): Lightning Trapasin v1.10 by JRichard",
+    "url": "https://web.archive.org/web/20210224035331/https://diablo2.diablowiki.net/Lightning_Trapasin_by_JRichard",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo: Diablo 2 Assassin Starter Trapsin Build Guide (2021)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-assassin-trapsin-build-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Trap cap of 5 (V, Arreat Summit). A 4 Lightning Sentry to 1 Death Sentry lay ratio is recommended (Icy Veins, PureDiablo). The Death Sentry synergy bonus to Lightning Sentry was removed in D2R 2.4 (PureDiablo, D2R-only), so classic 1.14d keeps the older synergy set; point splits above come from D2R guides and need rechecking for 1.14d. Maxroll rates it high for starters; Icy Veins calls the Trapsin the best beginner Assassin."
+ },
+ {
+  "id": "assassin-ls-cbs-fb-boss-trapsin",
+  "class": "assassin",
+  "name": "LS/CBS/FB Trapsin (classic 1.10 boss killer)",
+  "aliases": [
+   "JRichard Lightning Trapassin",
+   "CBS Trapper"
+  ],
+  "summary": "Classic untwinked solo trapper: 20 Fire Blast, 18 Shock Web, 20 Charged Bolt Sentry as a real boss killer, 20 Lightning Sentry, Shadow Master, one Death Sentry point. Written for 1.10; same core as 1.14d.",
+  "roles": [
+   "boss",
+   "clear",
+   "leveling",
+   "hardcore"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "trap",
+   "ranged",
+   "lightning",
+   "fire",
+   "summoner",
+   "tanky",
+   "budget",
+   "no-respec"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Needs five trap skills in a fixed order; the point plan reaches Lightning Sentry only at clvl 24; same trap placement planning gap. Unlike the Maxroll line it needs no respec (fire first, then CBS, then LS)."
+  },
+  "gear_dependence": "low",
+  "respec": "none",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 11,
+    "skills": [
+     "Fire Blast (5)",
+     "Shock Web (1)",
+     "Claw Mastery",
+     "Psychic Hammer",
+     "Burst of Speed"
+    ],
+    "note": "Includes the Den of Evil point."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 23,
+    "skills": [
+     "Charged Bolt Sentry (8)",
+     "Weapon Block",
+     "Cloak of Shadows",
+     "Fade",
+     "Shadow Warrior"
+    ],
+    "note": "Includes the Radament point."
+   },
+   {
+    "clvl_from": 24,
+    "clvl_to": 30,
+    "skills": [
+     "Lightning Sentry (9)",
+     "Death Sentry (1)",
+     "Mind Blast",
+     "Shadow Master"
+    ],
+    "note": "Includes the Izual point. Beyond 30: max LS, then CBS (reaches the early 50s)."
+   }
+  ],
+  "endgame_allocation": {
+   "Fire Blast": 20,
+   "Shock Web": 18,
+   "Charged Bolt Sentry": 20,
+   "Lightning Sentry": 20,
+   "Shadow Master": 9,
+   "Death Sentry": 1,
+   "Fade": 1,
+   "Weapon Block": 1,
+   "Cloak of Shadows": 1,
+   "Mind Blast": 1
+  },
+  "stats": {
+   "strength": "about 79",
+   "dexterity": "about 79",
+   "vitality": "all the rest",
+   "energy": "to taste; none is possible with potions, about 25 early is fine"
+  },
+  "key_gear": [
+   "shadow claws (+3 shadow skills, shop in Nightmare at clvl 50+) for Shadow Master",
+   "general untwinked gear, guide gives no fixed items"
+  ],
+  "runewords": [],
+  "mercenary": "Guide has a Mercenaries section (not read in full).",
+  "strengths": [
+   "no respec",
+   "plays untwinked",
+   "good first character"
+  ],
+  "weaknesses": [
+   "96 skill points, needs clvl 85 to finish",
+   "Shadow Master needs +shadow skills or hard points to be worth casting"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Diablo Wiki (Wayback): Lightning Trapasin v1.10 by JRichard",
+    "url": "https://web.archive.org/web/20210224035331/https://diablo2.diablowiki.net/Lightning_Trapasin_by_JRichard",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "Arreat Summit (Blizzard, Wayback): Assassin Trap skills",
+    "url": "https://web.archive.org/web/2/https://classic.battle.net/diablo2exp/skills/assassin-traps.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Author prefers this over the LS/DS variant. 1.10 era guide; 1.14d skill data is unchanged for these skills as far as the Arreat tables show, but exact damage numbers in the guide are 1.10 and not rechecked (U)."
+ },
+ {
+  "id": "assassin-ls-ds-fb-corpse-trapsin",
+  "class": "assassin",
+  "name": "LS/DS/FB Trapsin (classic 1.10 corpse-explosion variant)",
+  "aliases": [
+   "Death Sentry Trapper"
+  ],
+  "summary": "Sibling of the CBS trapper: 20 Fire Blast, 20 Lightning Sentry, 20 Death Sentry for a wide corpse explosion, CBS or Shock Web as synergy, Shadow Master. Plays like the main Trapsin but with bigger area clear.",
+  "roles": [
+   "clear",
+   "farm",
+   "hardcore",
+   "leveling"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "trap",
+   "ranged",
+   "lightning",
+   "fire",
+   "physical",
+   "summoner",
+   "tanky",
+   "no-respec"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Same as the CBS trapper; Death Sentry only matters once it has corpses to explode, which asks for pack-aware placement."
+  },
+  "gear_dependence": "low",
+  "respec": "none",
+  "online_clvl": 24,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 23,
+    "skills": [
+     "Fire Blast (10)",
+     "Charged Bolt Sentry (5)",
+     "Shock Web (1)",
+     "Claw Mastery",
+     "Psychic Hammer",
+     "Burst of Speed",
+     "Fade",
+     "Weapon Block",
+     "Cloak of Shadows"
+    ],
+    "note": "Includes Den of Evil and Radament points."
+   },
+   {
+    "clvl_from": 24,
+    "clvl_to": 30,
+    "skills": [
+     "Lightning Sentry (7)",
+     "Death Sentry (1)",
+     "Mind Blast",
+     "Shadow Master"
+    ],
+    "note": "Includes the Izual point. Beyond 30: LS then DS (early 60s)."
+   }
+  ],
+  "endgame_allocation": {
+   "Fire Blast": 20,
+   "Charged Bolt Sentry": 20,
+   "Lightning Sentry": 20,
+   "Death Sentry": 20,
+   "Shadow Master": 9,
+   "Fade": 1,
+   "Weapon Block": 1,
+   "Cloak of Shadows": 1,
+   "Mind Blast": 1
+  },
+  "stats": {
+   "strength": "about 79",
+   "dexterity": "about 79",
+   "vitality": "all the rest",
+   "energy": "to taste"
+  },
+  "key_gear": [
+   "shadow claws for Shadow Master",
+   "general untwinked gear"
+  ],
+  "runewords": [],
+  "mercenary": "see JRichard guide, not read in full",
+  "strengths": [
+   "wide corpse explosion",
+   "no respec"
+  ],
+  "weaknesses": [
+   "98 skill points, clvl 87 to finish",
+   "damage on single bosses below the CBS variant"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Diablo Wiki (Wayback): Lightning Trapasin v1.10 by JRichard",
+    "url": "https://web.archive.org/web/20210224035331/https://diablo2.diablowiki.net/Lightning_Trapasin_by_JRichard",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "The guide quotes Death Sentry radius 12.3 yards and 11 shots at its target setup (1.10 numbers, U for 1.14d)."
+ },
+ {
+  "id": "assassin-fire-to-lightning-starter-trapsin",
+  "class": "assassin",
+  "name": "Starter Trapsin (Wake of Fire, respec to Lightning)",
+  "aliases": [
+   "Fire trapper to lightning trapper",
+   "PureDiablo Starter Trapsin"
+  ],
+  "summary": "Beginner trapper plan: fire trapper in Normal (Fire Blast about 10, Wake of Fire 20), then respec at the start of Nightmare into Lightning Sentry 20, Death Sentry 20, Fire Blast 20 with 14 spare points. Includes a full act-by-act Normal walkthrough.",
+  "roles": [
+   "leveling",
+   "farm",
+   "hardcore"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "trap",
+   "ranged",
+   "fire",
+   "lightning",
+   "physical",
+   "early-online",
+   "budget"
+  ],
+  "leveling_viability": 4,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Normal to clvl 30 is the shipped no-respec Wake of Fire line; the Nightmare respec is a step the bot has no tool for."
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 12,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 11,
+    "skills": [
+     "Claw Mastery",
+     "Psychic Hammer",
+     "Cloak of Shadows",
+     "Burst of Speed (clvl 6)",
+     "Fire Blast (about 10)"
+    ],
+    "note": "Kill with Katar and Fire Blast; save quest rewards (imbue, sockets, respec)."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 35,
+    "skills": [
+     "Wake of Fire (to 20)",
+     "Wake of Inferno (after Izual, optional)"
+    ],
+    "note": "Lay up to five Wake of Fire at once, mana permitting. Respec at Akara in Nightmare, recommended clvl 40 to 45 first."
+   },
+   {
+    "clvl_from": 40,
+    "clvl_to": 75,
+    "skills": [
+     "Lightning Sentry (20)",
+     "Death Sentry (20)",
+     "Fire Blast (20)",
+     "Shock Web",
+     "Charged Bolt Sentry",
+     "Fade",
+     "Weapon Block",
+     "Cloak of Shadows"
+    ],
+    "note": "Core build is 68 points; 14 points left over by clvl 75 for synergies (20 to 38 points suggested)."
+   }
+  ],
+  "endgame_allocation": {
+   "Lightning Sentry": 20,
+   "Death Sentry": 20,
+   "Fire Blast": 20,
+   "Shock Web": 1,
+   "Charged Bolt Sentry": 1,
+   "Fade": 1,
+   "Weapon Block": 1,
+   "Cloak of Shadows": 1,
+   "Burst of Speed": 1
+  },
+  "stats": {
+   "strength": "about 50 for Blade Talons, more for armor",
+   "dexterity": "about 50 for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Leaf staff (+fire skills) in Normal",
+   "three-socket body armor with gems for mana",
+   "+3 trap and shadow claws from Anya in Nightmare (clvl 65+)",
+   "gambled gloves, boots, circlets"
+  ],
+  "runewords": [
+   {
+    "name": "Leaf",
+    "ladder_only": false
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Desert mercenary, swap for better auras in Nightmare; early Act 1 Rogue mercenary with a bow; Antidote potions for Andariel.",
+  "strengths": [
+   "clear, safe leveling plan",
+   "uses the quest respec once"
+  ],
+  "weaknesses": [
+   "needs a respec the bot does not yet drive",
+   "traps cost mana early"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo: Diablo 2 Assassin Starter Trapsin Build Guide (2021)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-assassin-trapsin-build-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Written in 2021 for D2R and mentions patch 2.4 synergy changes (D2R-only, flagged). The Normal plan (Wake of Fire from clvl 12) matches the 1.14d skill table, so the first half applies to classic. Respec advice and 2.4 notes need rechecking for 1.14d."
+ },
+ {
+  "id": "assassin-wake-of-fire-trapper",
+  "class": "assassin",
+  "name": "Wake of Fire / Wake of Inferno Trapper",
+  "aliases": [
+   "Fire Trapper",
+   "WoF Sin"
+  ],
+  "summary": "Fire trap build: Wake of Fire and Wake of Inferno as the main skills, Fire Blast for single targets, Death Sentry for corpse bursts. Usable from clvl 12 and gets through Normal and Nightmare with no respec. Fire immunes are the weakness.",
+  "roles": [
+   "leveling",
+   "clear",
+   "farm",
+   "mf"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "trap",
+   "ranged",
+   "fire",
+   "physical",
+   "no-respec",
+   "early-online",
+   "mana-hungry"
+  ],
+  "leveling_viability": 5,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "The shipped no-respec Assassin plan; Wake of Fire is lay-and-forget, but needs fire immunes skipped or covered by a second damage type, and mana runs short (13 per Wake of Fire, 20 per Inferno, per sibling research)."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 12,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 11,
+    "skills": [
+     "Fire Blast",
+     "Claw Mastery",
+     "Burst of Speed"
+    ],
+    "note": "Maxroll: Fire Blast clvl 2-5 and 8, Burst of Speed 6-11."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 30,
+    "skills": [
+     "Wake of Fire"
+    ],
+    "note": "Wake of Fire is a clvl 12 skill; Wake of Inferno is clvl 24 (Arreat Summit table)."
+   }
+  ],
+  "endgame_allocation": {
+   "Wake of Fire": 20,
+   "Wake of Inferno": 20,
+   "Fire Blast": 20,
+   "Burst of Speed": 20,
+   "Death Sentry": 1,
+   "Cloak of Shadows": 1,
+   "Mind Blast": 1,
+   "Shadow Master": 1,
+   "Fade": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "early Energy then Vitality (Maxroll leveling)"
+  },
+  "key_gear": [
+   "fire-skill claws or staff (Leaf early)",
+   "Plague or Cunning claws (D2R)",
+   "Spirit Monarch (check ladder)"
+  ],
+  "runewords": [
+   {
+    "name": "Leaf",
+    "ladder_only": false
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Insight on an Act 2 or similar merc (Maxroll Fire Blast guide uses an Insight polearm); Defiance or Holy Freeze Desert merc is the standard Normal pick.",
+  "strengths": [
+   "strong from clvl 12 to Nightmare",
+   "ranged and safe"
+  ],
+  "weaknesses": [
+   "fire immunes in Hell, needs a second element",
+   "mana",
+   "needs high-tier items late"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll: Wake of Fire Assassin (Teo1904)",
+    "url": "https://maxroll.gg/d2/guides/wake-of-fire-assassin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Maxroll: Assassin Leveling (Teo1904)",
+    "url": "https://maxroll.gg/d2/guides/assassin-leveling",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins: Assassin Fastest Leveling Build",
+    "url": "https://www.icy-veins.com/d2/assassin-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard, Wayback): Assassin Trap skills",
+    "url": "https://web.archive.org/web/2/https://classic.battle.net/diablo2exp/skills/assassin-traps.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo: Diablo 2 Assassin Starter Trapsin Build Guide (2021)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-assassin-trapsin-build-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Maxroll rates the endgame form lower than the lightning line because of fire immunes and Infinity dependence (reported second-hand). This build and the Fire Blast leveling line share the first 11 levels."
+ },
+ {
+  "id": "assassin-fire-blast-leveling",
+  "class": "assassin",
+  "name": "Fire Blast / Wake of Fire fast leveling to clvl 35+",
+  "aliases": [
+   "Assassin leveling build",
+   "Fastest leveling"
+  ],
+  "summary": "The standard no-gear leveling plan from both big guide sites: Fire Blast until clvl 12, Wake of Fire from 12, a single respec near clvl 35 to 38 into the lightning trap build. Gives per-clvl stat and skill plans plus a Den-of-Evil point on Claw Mastery or Fire Blast.",
+  "roles": [
+   "leveling"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare"
+  ],
+  "tags": [
+   "trap",
+   "ranged",
+   "fire",
+   "early-online",
+   "no-respec",
+   "budget"
+  ],
+  "leveling_viability": 5,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Mirrors plan 'assassin_fireblast_normal30' in the repo (Fire Blast 2-5, Burst of Speed 6, Wake of Fire from 12). Fire Blast is a projectile skill the bot can aim; Wake of Fire needs ground placement. No respec needed to clvl 30."
+  },
+  "gear_dependence": "low",
+  "respec": "one",
+  "online_clvl": 1,
+  "leveling_path": [
+   {
+    "clvl_from": 2,
+    "clvl_to": 5,
+    "skills": [
+     "Fire Blast (4)",
+     "Claw Mastery (Den point)"
+    ],
+    "note": "Icy Veins puts the Den point on Fire Blast and takes Claw Mastery at clvl 5; same total."
+   },
+   {
+    "clvl_from": 6,
+    "clvl_to": 11,
+    "skills": [
+     "Burst of Speed (5)",
+     "Fire Blast"
+    ],
+    "note": "Burst of Speed raises trap laying speed and run speed."
+   },
+   {
+    "clvl_from": 12,
+    "clvl_to": 31,
+    "skills": [
+     "Wake of Fire"
+    ],
+    "note": "Radament and Izual points go to Fire Blast or Wake of Fire."
+   },
+   {
+    "clvl_from": 35,
+    "clvl_to": 38,
+    "skills": [
+     "Lightning Sentry (12 to 15)",
+     "Death Sentry (6 to 9)",
+     "Charged Bolt Sentry (10)"
+    ],
+    "note": "Respec at Act 4 Nightmare if clvl 36 or higher."
+   }
+  ],
+  "stats": {
+   "strength": "Maxroll: 11 then 5 more over clvl 22-25; Icy Veins: 5 each at clvl 9, 20 and 21",
+   "dexterity": "none early",
+   "vitality": "all other points",
+   "energy": "Maxroll: 10 at clvl 2-3; Icy Veins: none (DISAGREE)"
+  },
+  "key_gear": [
+   "dagger from Charsi after the Den",
+   "Strangling Gas Potions (thrown) clvl 6+",
+   "Stealth/Lore/Leaf as found"
+  ],
+  "runewords": [
+   {
+    "name": "Leaf",
+    "ladder_only": false
+   },
+   {
+    "name": "Lore",
+    "ladder_only": false
+   },
+   {
+    "name": "Stealth",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Desert mercenary (Defiance, Prayer, or Blessed Aim in Normal; no Assassin-specific advice).",
+  "strengths": [
+   "fast, safe leveling",
+   "tested by two guide sites"
+  ],
+  "weaknesses": [
+   "respec step is outside our current tooling"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll: Assassin Leveling (Teo1904)",
+    "url": "https://maxroll.gg/d2/guides/assassin-leveling",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins: Assassin Fastest Leveling Build",
+    "url": "https://www.icy-veins.com/d2/assassin-fastest-leveling-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard, Wayback): Assassin Trap skills",
+    "url": "https://web.archive.org/web/2/https://classic.battle.net/diablo2exp/skills/assassin-traps.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Details taken from the sibling research doc guides-amazon-assassin-2026-11-30 (both pages read 2026-11-30). Both guides are D2R; the clvl and skill tables used are shared with 1.14d, but Terror-Zone style tips and D2R item notes are dropped."
+ },
+ {
+  "id": "assassin-fire-blast-sniper",
+  "class": "assassin",
+  "name": "Fire Blast Sniper (Fire Blast / Lightning Sentry)",
+  "aliases": [
+   "Fireblast Sin",
+   "Fire Blast Assassin"
+  ],
+  "summary": "Aimed fire projectile build: Fire Blast as the main attack on elites and bosses, Lightning Sentry and Charged Bolt Sentry for fire immunes, Death Sentry for corpse bursts. Fun magic-find sniper; Maxroll says it gets by with immunities fairly well and shreds the Cow Level.",
+  "roles": [
+   "mf",
+   "farm",
+   "boss"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "trap",
+   "ranged",
+   "fire",
+   "lightning",
+   "teleport",
+   "glass-cannon",
+   "late-online"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Fire Blast is a thrown projectile row the bot can target; the late-game Infinity and teleport dependency is not met, and the level-1 skill scales with synergies from three other traps."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 75,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 75,
+    "skills": [
+     "Fire Blast"
+    ],
+    "note": "Maxroll assumes a clvl 75 character first; Fire Blast is a clvl 1 skill, so the first points are usable at once."
+   }
+  ],
+  "endgame_allocation": {
+   "Fire Blast": 20,
+   "Lightning Sentry": 20,
+   "Charged Bolt Sentry": 20,
+   "Shock Web": 20,
+   "Wake of Fire": 20,
+   "Burst of Speed": 1,
+   "Cloak of Shadows": 1,
+   "Mind Blast": 1,
+   "Death Sentry": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "+skills claws (shop from Anya in Act 5)",
+   "20 IAS gloves for trap speed",
+   "Rhyme (Cannot Be Frozen)",
+   "Smoke",
+   "Lore and Spirit early"
+  ],
+  "runewords": [
+   {
+    "name": "Rhyme",
+    "ladder_only": null
+   },
+   {
+    "name": "Lore",
+    "ladder_only": false
+   },
+   {
+    "name": "Spirit",
+    "ladder_only": null
+   },
+   {
+    "name": "Infinity",
+    "ladder_only": null
+   },
+   {
+    "name": "Bulwark",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Insight Partizan plus resists; Infinity Conviction late.",
+  "strengths": [
+   "flexible synergy picks",
+   "beginner friendly aim skill",
+   "immunities less of a problem"
+  ],
+  "weaknesses": [
+   "not a starter build",
+   "weak against high-Life targets",
+   "poor act boss farmer"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll: Fire Blast Assassin (Teo1904)",
+    "url": "https://maxroll.gg/d2/guides/fire-blast-assassin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard, Wayback): Assassin Trap skills",
+    "url": "https://web.archive.org/web/2/https://classic.battle.net/diablo2exp/skills/assassin-traps.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Maxroll notes Fire Blast gets synergy from both Fire and Lightning trap skills (D2R wording; the Arreat Summit table shows the classic synergy list, with the Death Sentry synergy of Lightning Sentry removed in D2R 2.4 per PureDiablo). Leftover points go to Wake of Fire then Wake of Inferno per the guide; the allocation above shows the maxed skills only."
+ },
+ {
+  "id": "assassin-pvp-lightning-trapper",
+  "class": "assassin",
+  "name": "PvP Lightning Trapper (budget)",
+  "aliases": [
+   "Kabal Lightning Trapper"
+  ],
+  "summary": "Classic 1.10 PvP trapper: max Lightning Sentry plus its three synergies, one point each in Mind Blast, Fade, Burst of Speed, Shadow Master and Weapon Block, stacked FCR/FHR gear. Included for completeness; not a PvM plan.",
+  "roles": [
+   "pvp"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "trap",
+   "ranged",
+   "lightning",
+   "caster",
+   "budget"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "PvP only; the bot plays offline PvM."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Lightning Sentry": 20,
+   "Charged Bolt Sentry": 20,
+   "Shock Web": 20,
+   "Fire Blast": 20,
+   "Mind Blast": 1,
+   "Fade": 1,
+   "Burst of Speed": 1,
+   "Shadow Master": 1,
+   "Weapon Block": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear (claw/claw) or 75% block (weapon/shield)",
+   "vitality": "everything else",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Skin of the Vipermagi or Stealth armor",
+   "Arachnid Mesh",
+   "Magefist or Trang-Oul's Claws (20 FCR)",
+   "Wizardspike or Heart of the Oak with Stormshield"
+  ],
+  "runewords": [
+   {
+    "name": "Stealth",
+    "ladder_only": null
+   },
+   {
+    "name": "Heart of the Oak",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "not covered",
+  "strengths": [
+   "frugal"
+  ],
+  "weaknesses": [
+   "PvP only"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Diablo Wiki (Wayback): Lightning Trapper v1.10 by Kabal (PvP)",
+    "url": "https://web.archive.org/web/20210224035301/https://diablo2.diablowiki.net/Lightning_Trapper_by_Kabal",
+    "type": "wiki",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Gear numbers for PvP: 65 percent FCR dual claw, 102 percent weapon/shield, 48 percent FHR. PvM relevance is low; kept so the catalog covers the written variant."
+ },
+ {
+  "id": "assassin-ghost-trapper",
+  "class": "assassin",
+  "name": "Ghost (stealth trapper)",
+  "aliases": [
+   "Ghost trapsin",
+   "Shadow Disciplines trapper"
+  ],
+  "summary": "Safety-first trapper that spends only 40 to 50 points in traps and the rest in Shadow Disciplines: Cloak of Shadows, Mind Blast, Fade and Weapon Block to blind and convert monsters while traps work. A hardcore-minded claw/claw build.",
+  "roles": [
+   "hardcore",
+   "clear"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "trap",
+   "ranged",
+   "dual-wield",
+   "tanky",
+   "no-respec",
+   "summoner"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Relies on active crowd control (blind, convert) and retreating; not a plan the bot can express."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [],
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear (Weapon Block ignores dexterity with dual claws)",
+   "vitality": "everything else",
+   "energy": "none"
+  },
+  "key_gear": [
+   "dual claws (claw/claw, not claw/shield)"
+  ],
+  "runewords": [],
+  "mercenary": "not read",
+  "strengths": [
+   "very safe if played carefully",
+   "fully described stat plan"
+  ],
+  "weaknesses": [
+   "slower kills",
+   "needs steady retreating"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo: Ghost (Trapper) Assassin",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-ghost-trapper",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Only the introduction and the stat section were read; exact point plan not captured (U). Author names it a good hardcore candidate."
+ },
+ {
+  "id": "assassin-blade-fury-bladesin",
+  "class": "assassin",
+  "name": "Blade Fury / Blade Shield Bladesin",
+  "aliases": [
+   "Bladesin",
+   "Blade Assassin",
+   "Blade Sentinel Sin"
+  ],
+  "summary": "Blade trap build: Blade Fury thrown stars as the main attack, Blade Sentinel and Blade Shield as passive damage, Venom and Death Sentry on top. Fully 20-point in Icy Veins, a tanky dense-pack clearer in Maxroll. Needs very high attack rating and weapon durability care.",
+  "roles": [
+   "clear",
+   "farm"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "trap",
+   "ranged",
+   "dual-wield",
+   "physical",
+   "tanky",
+   "late-online",
+   "mana-hungry"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Blade Fury is a self-buff row, Blade Sentinel and Blade Shield are ground rows (S, no live evidence); the play pattern (cast Blade Fury toward the last monster in a line, Blade Shield at point blank) needs positioning logic and durability handling."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 6,
+    "clvl_to": 18,
+    "skills": [
+     "Blade Sentinel (clvl 6)",
+     "Wake of Fire (prereq)",
+     "Fire Blast"
+    ],
+    "note": "Blade Fury is a clvl 18 skill and needs Blade Sentinel plus Wake of Fire; Blade Shield is clvl 30. Not a leveling line (Arreat tables)."
+   }
+  ],
+  "endgame_allocation": {
+   "Blade Fury": 20,
+   "Blade Sentinel": 20,
+   "Blade Shield": 20,
+   "Venom": 20,
+   "Death Sentry": 20,
+   "Mind Blast": 1,
+   "Cloak of Shadows": 1,
+   "Fade": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "75% block for weapon/shield, plus extra for attack rating",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "claws with high enhanced damage on the main hand (Blade Fury uses 3/4 weapon damage, main hand only)",
+   "Death's Hand and Death's Guard",
+   "Angelic Halo and Wings",
+   "Cannot Be Frozen is a must"
+  ],
+  "runewords": [
+   {
+    "name": "Plague (claws)",
+    "ladder_only": null
+   },
+   {
+    "name": "The Reaper's Toll",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Might Desert mercenary with The Reaper's Toll (Decrepify).",
+  "strengths": [
+   "tanky",
+   "passive blade damage",
+   "does not use weapon durability for Blade Fury (ethereal ok), unlike Blade Shield"
+  ],
+  "weaknesses": [
+   "low magic find",
+   "needs very high attack rating",
+   "Blade Shield radius is small",
+   "fixed 6-frame animation cannot be sped up"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll: Blade Assassin",
+    "url": "https://maxroll.gg/d2/guides/blade-assassin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins: Blade Fury Bladesin, skills page",
+    "url": "https://www.icy-veins.com/d2/blade-fury-assassin-bladesin-build-skills",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard, Wayback): Assassin Trap skills",
+    "url": "https://web.archive.org/web/2/https://classic.battle.net/diablo2exp/skills/assassin-traps.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Icy Veins says Blade Fury improved a lot in D2R 2.4 and now ranks A or B (D2R-only change; classic 1.14d is weaker, U). PureDiablo's Furysin guide notes Blade Fury is weak in PvP. Maxroll stats from the sibling research doc."
+ },
+ {
+  "id": "assassin-furysin-classic",
+  "class": "assassin",
+  "name": "Furysin (classic Blade Fury hybrid)",
+  "aliases": [
+   "Furysin",
+   "Ninja sin variant"
+  ],
+  "summary": "1.10-era Blade Fury build that leans on three-quarters of weapon damage rather than skill points: Blade Fury 1 point, Death Sentry 20 for corpse range, Venom 20, Fade 20, Shadow Master 20, Claw Mastery 1. Gear (Guillaume's Face, crushing blow) carries the build.",
+  "roles": [
+   "farm",
+   "clear"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "trap",
+   "ranged",
+   "dual-wield",
+   "physical",
+   "poison",
+   "summoner",
+   "late-online",
+   "no-respec"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Same Blade Fury positioning issue; the guide calls other blade skills pointless, so skill bookkeeping is light but gear dependent."
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Blade Fury": 1,
+   "Death Sentry": 20,
+   "Venom": 20,
+   "Fade": 20,
+   "Shadow Master": 20,
+   "Cloak of Shadows": 5,
+   "Claw Mastery": 1,
+   "Burst of Speed": 1,
+   "Mind Blast": 1,
+   "Weapon Block": 1,
+   "Shadow Warrior": 1,
+   "Psychic Hammer": 1,
+   "Blade Sentinel": 1,
+   "Wake of Fire": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "about 125 to 150 for the block variant; otherwise gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Guillaume's Face (35% crushing blow, 15% deadly strike)",
+   "claws with crushing blow"
+  ],
+  "runewords": [],
+  "mercenary": "not read",
+  "strengths": [
+   "cheap in skill points"
+  ],
+  "weaknesses": [
+   "gear is what makes or breaks it",
+   "not viable in PvP (author)"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo: The Furysin (Blade Fury)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-the-furysin-blade-fury",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Written for 1.10 to 1.12. The Blade Fury synergy values in 1.14d are U. Included as the older written variant next to the D2R Bladesin."
+ },
+ {
+  "id": "assassin-dragon-talon-kicksin",
+  "class": "assassin",
+  "name": "Dragon Talon Kicksin",
+  "aliases": [
+   "Kicksin",
+   "Kicker",
+   "Taloner",
+   "Mage slayer"
+  ],
+  "summary": "Single-target kicker: Dragon Talon (a clvl 1 skill) delivers rapid kicks using the boots' damage, with Venom for poison. Strong against bosses, weak at clearing. Needs strong boots, crushing blow and attack rating. Maxroll calls it the best Assassin Uber killer.",
+  "roles": [
+   "boss",
+   "uber",
+   "farm"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "martial-arts",
+   "physical",
+   "poison",
+   "tanky",
+   "shield",
+   "dual-wield"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 4,
+   "notes": "The only Assassin line that is one melee attack row (Dragon Talon, `attack` driver) and needs no trap or charge-up bookkeeping; it reuses the Paladin melee loop. Gaps: kick cadence, attack speed (needs Cannot Be Frozen) and Act 3 or 5 merc outside the standing Act 2 flow."
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 1,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 30,
+    "skills": [
+     "Dragon Talon",
+     "Venom (from clvl 30 via prerequisites)",
+     "Burst of Speed"
+    ],
+    "note": "Dragon Talon has no skill prerequisite and a clvl 1 requirement, so it is online from the start. Icy Veins lists it as a one-point wonder for Ubers. Venom needs Venom's own clvl 30 requirement."
+   }
+  ],
+  "endgame_allocation": {
+   "Dragon Talon": 20,
+   "Venom": 20,
+   "Dragon Flight": 1,
+   "Cloak of Shadows": 1,
+   "Mind Blast": 1,
+   "Burst of Speed": 1,
+   "Fade": 1,
+   "Shadow Warrior": 1,
+   "Death Sentry": 20,
+   "Lightning Sentry": 20
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear; 75% block with weapon/shield",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "upgraded Gore Rider boots (Icy Veins best-in-slot for kick damage)",
+   "Mosaic or Strength (crushing blow) claws",
+   "Guillaume's Face",
+   "Duriel's Shell",
+   "Chains of Honor",
+   "Enigma"
+  ],
+  "runewords": [
+   {
+    "name": "Mosaic",
+    "ladder_only": null
+   },
+   {
+    "name": "Strength",
+    "ladder_only": false
+   },
+   {
+    "name": "Enigma",
+    "ladder_only": null
+   },
+   {
+    "name": "Chains of Honor",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 3 Fire Iron Wolf with Enchant Fire (Maxroll); PureDiablo kicksin guides use classic Desert/Holy Freeze options.",
+  "strengths": [
+   "tank",
+   "fast boss and Uber kills",
+   "uses a clvl 1 skill"
+  ],
+  "weaknesses": [
+   "no area clear",
+   "gear-hungry",
+   "low mobility"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll: Dragon Talon Assassin (Teo1904)",
+    "url": "https://maxroll.gg/d2/guides/dragon-talon-assassin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins: Dragon Talon Kicksin, skills page",
+    "url": "https://www.icy-veins.com/d2/dragon-talon-assassin-kicksin-build-skills",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo: Assassin Kicksin v1.10 (ilkori)",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-assassin-kicksin-v1-10",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo: Assassin 1.11 Kicker and K/T Guide",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-assassin-1-11-kicker-and-k-t-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "Arreat Summit (Blizzard, Wayback): Assassin Martial Arts skills",
+    "url": "https://web.archive.org/web/2/https://classic.battle.net/diablo2exp/skills/assassin-martialarts.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Kicks scale with boot damage; 1.14d formula for kick min/max is in the Arreat Summit class page (strength plus dexterity based; V). PureDiablo notes elemental, crushing blow, open wounds and leech transfer to kicks (S). Kick count rises each 6 skill levels (PureDiablo)."
+ },
+ {
+  "id": "assassin-kicker-trapper-hybrid",
+  "class": "assassin",
+  "name": "Kicker / Trapper hybrid (Dragon Talon + Lightning Sentry)",
+  "aliases": [
+   "K/T sin",
+   "Dancer",
+   "Dragon Talon/Trapper"
+  ],
+  "summary": "Hybrid: Dragon Talon with Venom for single targets, Lightning and Death Sentry traps for packs. Icy Veins notes a Kicksin can lean on traps as a hybrid; PureDiablo calls it the Dancer and advises playing a pure trapper and a pure kicker first. 18 or 20 Dragon Talon points.",
+  "roles": [
+   "farm",
+   "boss",
+   "clear"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "trap",
+   "martial-arts",
+   "lightning",
+   "physical",
+   "poison",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Two skill sets and a switching policy; sum of the kicker and trapper gaps."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Dragon Talon": 18,
+   "Venom": 20,
+   "Lightning Sentry": 20,
+   "Death Sentry": 20,
+   "Charged Bolt Sentry": 1,
+   "Shock Web": 1,
+   "Fire Blast": 1,
+   "Shadow Master": 1,
+   "Dragon Flight": 1,
+   "Cloak of Shadows": 1,
+   "Mind Blast": 1,
+   "Burst of Speed": 1,
+   "Fade": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "high kick damage boots",
+   "+trap skills claws on switch"
+  ],
+  "runewords": [],
+  "mercenary": "see Kicksin",
+  "strengths": [
+   "covers single and group targets"
+  ],
+  "weaknesses": [
+   "complicated",
+   "needs better gear than either parent"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Icy Veins: Dragon Talon Kicksin, skills page",
+    "url": "https://www.icy-veins.com/d2/dragon-talon-assassin-kicksin-build-skills",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo: Dragon Talon/Trapper Assassin",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-dragon-talon-trapper",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   },
+   {
+    "name": "PureDiablo: Assassin 1.11 Kicker and K/T Guide",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-assassin-1-11-kicker-and-k-t-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "PureDiablo's Dragon Talon/Trapper guide recommends 18 Dragon Talon points because the kick count rises every 6 levels, so 18 plus gear reaches 24 (V from that guide's text). Icy Veins marks the trap points as optional."
+ },
+ {
+  "id": "assassin-dragon-tail-martial-artist",
+  "class": "assassin",
+  "name": "Dragon Tail Martial Artist (Tiger Strike / Dragon Tail)",
+  "aliases": [
+   "Dragon Tail Assassin",
+   "TS/DT",
+   "Martial Artist"
+  ],
+  "summary": "Charge-up martial artist: Tiger Strike builds three charges, then Dragon Tail kicks for big fire and physical area damage, with Cobra Strike for leech and Death Sentry for corpse bursts. Maxroll rates it one-shot elite hunter; needs charge bookkeeping.",
+  "roles": [
+   "farm",
+   "boss",
+   "mf",
+   "uber"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "martial-arts",
+   "physical",
+   "fire",
+   "dual-wield",
+   "tanky",
+   "late-online"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Charge-up skills are melee rows with a driver but the bot has no charge-up bookkeeping (build charges with Tiger Strike, release with Dragon Tail within a time window)."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 44,
+    "skills": [
+     "Tiger Strike (clvl 1)",
+     "Dragon Talon",
+     "Dragon Claw (clvl 6)",
+     "Dragon Tail (clvl 18)",
+     "Burst of Speed",
+     "Cloak of Shadows"
+    ],
+    "note": "PureDiablo's base build is 47 points and finishes at about clvl 44 with Normal quests done; Dragon Tail needs Dragon Claw at clvl 18. Keep Tiger Strike about 6 levels above Dragon Tail while leveling."
+   }
+  ],
+  "endgame_allocation": {
+   "Dragon Tail": 20,
+   "Tiger Strike": 20,
+   "Cobra Strike": 20,
+   "Blades of Ice": 20,
+   "Claw Mastery": 20,
+   "Death Sentry": 20,
+   "Shadow Warrior": 20,
+   "Dragon Talon": 1,
+   "Dragon Flight": 1,
+   "Burst of Speed": 1,
+   "Fade": 1,
+   "Cloak of Shadows": 1,
+   "Mind Blast": 1,
+   "Weapon Block": 1
+  },
+  "stats": {
+   "strength": "enough for gear (about 156 with Spirit/Phoenix Monarch)",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Mosaic dual claws",
+   "Infinity on merc",
+   "Enigma",
+   "Flickering Flame / Flame Rift for fire immunes (D2R guide)"
+  ],
+  "runewords": [
+   {
+    "name": "Mosaic",
+    "ladder_only": null
+   },
+   {
+    "name": "Enigma",
+    "ladder_only": null
+   },
+   {
+    "name": "Infinity",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 5 Bash or Frenzy merc with Lawbringer (Maxroll; Act 5 merc skill list in 1.14d not checked).",
+  "strengths": [
+   "huge single-hit damage",
+   "works at any player count",
+   "many survival skills"
+  ],
+  "weaknesses": [
+   "hard to master",
+   "dangerous melee",
+   "gear dependent"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll: Dragon Tail Assassin (Teo1904)",
+    "url": "https://maxroll.gg/d2/guides/dragon-tail-assassin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins: Dragon Tail Assassin, skills page",
+    "url": "https://www.icy-veins.com/d2/dragon-tail-assassin-build-skills",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo: Tiger Strike / Dragon Tail Assassin Build Guide (2021)",
+    "url": "https://www.purediablo.com/strategy/tiger-strike-dragon-tail-assassin-build-guide",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard, Wayback): Assassin Martial Arts skills",
+    "url": "https://web.archive.org/web/2/https://classic.battle.net/diablo2exp/skills/assassin-martialarts.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "D2R 2.4+ note (Icy Veins): charge-up skills consume one charge per finisher; classic 1.14d finishers consume all charges (Arreat Summit text) so charge rhythm differs (D2R-only change flagged). Bone Break, Flame Rift and Cold Rupture are D2R-only runewords in Maxroll's immunity notes (availability in 1.14d not checked, U). Maxroll Starter variant uses about 10 Weapon Block points for dual claws."
+ },
+ {
+  "id": "assassin-tiger-strike-death-sentry",
+  "class": "assassin",
+  "name": "Tiger Strike / Death Sentry hybrid",
+  "aliases": [
+   "TS/DS martial arts trapper"
+  ],
+  "summary": "Martial arts and traps hybrid: Tiger Strike (two-handed weapon) for big physical hits, Cobra Strike one point for leech, Death Sentry for corpse explosions and Lightning Sentry on the side. Crowd control from Cloak of Shadows, written with hardcore play in mind.",
+  "roles": [
+   "hardcore",
+   "farm"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "martial-arts",
+   "trap",
+   "physical",
+   "lightning",
+   "two-hand",
+   "no-respec"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Needs the charge-up bookkeeping plus trap placement; key bindings in the guide use many hot keys."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Tiger Strike": 20,
+   "Death Sentry": 20,
+   "Lightning Sentry": 15,
+   "Fire Blast": 3,
+   "Cobra Strike": 1,
+   "Cloak of Shadows": 5,
+   "Burst of Speed": 1,
+   "Shadow Master": 1,
+   "Mind Blast": 1,
+   "Fade": 1,
+   "Venom": 1
+  },
+  "stats": {
+   "strength": "author reached 105",
+   "dexterity": "author reached 120",
+   "vitality": "author reached 250 (rest)",
+   "energy": "25 base"
+  },
+  "key_gear": [
+   "two-handed weapon with Tiger Strike"
+  ],
+  "runewords": [],
+  "mercenary": "not read",
+  "strengths": [
+   "strong physical damage",
+   "crowd control"
+  ],
+  "weaknesses": [
+   "low defense and block"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo: Tiger Strike / Death Sentry Assassin",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-tiger-strike-death-sentry-assassin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Lightning Sentry 15 to 20 is stated as 'does not matter' by the author; Fire Blast 3 points give one extra Death Sentry shot (classic trap rule). Point list rebuilt from the discussion text, so treat as approximate (U)."
+ },
+ {
+  "id": "assassin-phoenix-strike-mosaic",
+  "class": "assassin",
+  "name": "Phoenix Strike (Mosaic)",
+  "aliases": [
+   "PS Sin",
+   "Mosaic Phoenix Striker",
+   "Mosaicsin"
+  ],
+  "summary": "Elemental martial arts: Phoenix Strike plus Claws of Thunder, Blades of Ice and Fists of Fire charges released with Dragon Talon while dual Mosaic claws refresh the timers. Rated S in Maxroll. Needs a charge every 15 seconds and many hot keys.",
+  "roles": [
+   "farm",
+   "boss",
+   "uber",
+   "mf"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "martial-arts",
+   "fire",
+   "cold",
+   "lightning",
+   "physical",
+   "dual-wield",
+   "tanky",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Phoenix Strike (clvl 30) needs Cobra Strike and Blades of Ice; the charge sequence is a multi-skill macro the bot lacks."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 30,
+    "clvl_to": 75,
+    "skills": [
+     "Phoenix Strike",
+     "Claws of Thunder (clvl 18)",
+     "Blades of Ice (clvl 24)",
+     "Fists of Fire",
+     "Dragon Talon"
+    ],
+    "note": "Maxroll assumes clvl 75 first; Phoenix Strike itself is clvl 30."
+   }
+  ],
+  "endgame_allocation": {
+   "Phoenix Strike": 20,
+   "Claws of Thunder": 20,
+   "Tiger Strike": 20,
+   "Blades of Ice": 20,
+   "Dragon Talon": 20,
+   "Cloak of Shadows": 1,
+   "Mind Blast": 1,
+   "Fade": 1,
+   "Weapon Block": 1,
+   "Shadow Warrior": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "dual Mosaic",
+   "Harlequin Crest",
+   "String of Ears",
+   "Raven Frost",
+   "Treachery",
+   "Bulwark",
+   "Insight (merc)",
+   "Infinity"
+  ],
+  "runewords": [
+   {
+    "name": "Mosaic",
+    "ladder_only": null
+   },
+   {
+    "name": "Treachery",
+    "ladder_only": null
+   },
+   {
+    "name": "Insight",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 2 Combat (Prayer) or Might aura merc; focus on resists and life (Maxroll).",
+  "strengths": [
+   "very tanky",
+   "several damage types, no immunity problem",
+   "excellent Uber speed"
+  ],
+  "weaknesses": [
+   "needs build-up",
+   "charges hard to read",
+   "keeping charges alive in long spawns"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll: Phoenix Strike Assassin (Teo1904)",
+    "url": "https://maxroll.gg/d2/guides/phoenix-strike-assassin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins: Mosaic Phoenix Strike Assassin, skills page",
+    "url": "https://www.icy-veins.com/d2/mosaic-phoenix-strike-assassin-build-skills",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Arreat Summit (Blizzard, Wayback): Assassin Martial Arts skills",
+    "url": "https://web.archive.org/web/2/https://classic.battle.net/diablo2exp/skills/assassin-martialarts.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "CONSENSUS",
+  "notes": "Icy Veins and Maxroll agree on skill picks. Charge counts in D2R patch 2.4+ are a one-charge-per-finisher model (flagged D2R-only); Mosaic needs separate 1.14d availability check (U)."
+ },
+ {
+  "id": "assassin-phoenix-strike-natalyas",
+  "class": "assassin",
+  "name": "Phoenix Strike (Natalya's set, claw/claw)",
+  "aliases": [
+   "C/C Natalya's Phoenix Striker",
+   "Natalya's Phoenix Strike"
+  ],
+  "summary": "Classic set-based Phoenix striker: Phoenix Strike, Claws of Thunder and Fists of Fire at 20, Blades of Ice one point, finished by a normal attack, Dragon Claw or Dragon Talon. Guide covers the set build, other gear and untwinked hardcore. Before Mosaic.",
+  "roles": [
+   "farm",
+   "boss",
+   "hardcore"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "martial-arts",
+   "fire",
+   "lightning",
+   "cold",
+   "dual-wield",
+   "tanky"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Same charge bookkeeping; Natalya's set is findable offline, which makes the gear plausible."
+  },
+  "gear_dependence": "medium",
+  "respec": "one",
+  "online_clvl": 30,
+  "leveling_path": [
+   {
+    "clvl_from": 30,
+    "clvl_to": 60,
+    "skills": [
+     "Phoenix Strike",
+     "Claws of Thunder",
+     "Fists of Fire"
+    ],
+    "note": "Phoenix Strike is clvl 30; PureDiablo mentions up to three respec chances if the plan misses."
+   }
+  ],
+  "endgame_allocation": {
+   "Phoenix Strike": 20,
+   "Claws of Thunder": 20,
+   "Fists of Fire": 20,
+   "Blades of Ice": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Natalya's Odium set",
+   "dual claws",
+   "Fade or Burst of Speed choice"
+  ],
+  "runewords": [],
+  "mercenary": "not read",
+  "strengths": [
+   "set-based, no runewords needed",
+   "covers untwinked and hardcore"
+  ],
+  "weaknesses": [
+   "charge management"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo: A Comprehensive Guide to Phoenix Strike (2021)",
+    "url": "https://www.purediablo.com/strategy/comprehensive-guide-to-phoenix-strike",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "both"
+   },
+   {
+    "name": "PureDiablo: Assassin strategy category (3 pages, guide list)",
+    "url": "https://www.purediablo.com/strategycats/assassin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "both"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "PureDiablo's 2021 comprehensive guide; only skill discussion and the overview were read (U for gear). Original 2006 C/C Natalya's guide not read."
+ },
+ {
+  "id": "assassin-aggressin-dragon-claw",
+  "class": "assassin",
+  "name": "Aggressin (Dragon Claw / Death Sentry)",
+  "aliases": [
+   "DC/DS Assassin",
+   "Dragon Claw Sin"
+  ],
+  "summary": "No-charge-up claw build: Claw Mastery and Dragon Claw 20 each, Venom 20, Death Sentry for corpse bursts, 5 frames per attack with dual claws. Written to work around Natalya's set without charge-ups, hardcore capable.",
+  "roles": [
+   "hardcore",
+   "farm",
+   "clear"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "martial-arts",
+   "dual-wield",
+   "physical",
+   "poison",
+   "trap",
+   "tanky"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Dragon Claw is a plain melee attack row (clvl 6) with no charge bookkeeping, plus Death Sentry; closest to the Paladin loop after Dragon Talon."
+  },
+  "gear_dependence": "medium",
+  "respec": "none",
+  "online_clvl": 6,
+  "leveling_path": [
+   {
+    "clvl_from": 6,
+    "clvl_to": 30,
+    "skills": [
+     "Claw Mastery",
+     "Dragon Claw",
+     "Venom"
+    ],
+    "note": "Dragon Claw is available at clvl 6 (Arreat table); Venom is clvl 30."
+   }
+  ],
+  "endgame_allocation": {
+   "Claw Mastery": 20,
+   "Dragon Claw": 20,
+   "Venom": 20,
+   "Death Sentry": 20,
+   "Lightning Sentry": 20,
+   "Cloak of Shadows": 1,
+   "Fire Blast": 3
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Natalya's Odium set version included",
+   "bespoke gear recommended"
+  ],
+  "runewords": [],
+  "mercenary": "not read",
+  "strengths": [
+   "no charge-ups",
+   "hardcore tested",
+   "huge attack rating from Claw Mastery and Dragon Claw"
+  ],
+  "weaknesses": [
+   "no Shadow Master (no Weapon Block)",
+   "needs good attack speed"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo: The Aggressin, DC/DS build",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-the-aggressin-dc-ds-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "both"
+   },
+   {
+    "name": "Arreat Summit (Blizzard, Wayback): Assassin Martial Arts skills",
+    "url": "https://web.archive.org/web/2/https://classic.battle.net/diablo2exp/skills/assassin-martialarts.shtml",
+    "type": "official",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "1.13 changed Claw Mastery to add a synergy to Dragon Claw (+5% per point, per the guide), so the build text covers 1.13 and later, i.e. 1.14d (V from guide text)."
+ },
+ {
+  "id": "assassin-shadow-walker-claw-venom",
+  "class": "assassin",
+  "name": "Shadow Walker (pure claw/venom)",
+  "aliases": [
+   "Shuko-jutsu claw build",
+   "Claw/Venom Dragon Claw Sin"
+  ],
+  "summary": "Pure claw melee: Claw Mastery, Dragon Claw and Venom maxed, a few points in Burst of Speed and Weapon Block, optional Shadow Master and Blade Fury. Needs far more gear than a kicker or trapper but is straightforward.",
+  "roles": [
+   "farm",
+   "pvp"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "normal",
+   "nightmare",
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "martial-arts",
+   "dual-wield",
+   "physical",
+   "poison",
+   "no-respec"
+  ],
+  "leveling_viability": 3,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Pure melee: Dragon Claw attack row and the Venom self-buff; no traps. Needs a well-geared claw set."
+  },
+  "gear_dependence": "high",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [],
+  "endgame_allocation": {
+   "Claw Mastery": 15,
+   "Dragon Claw": 20,
+   "Venom": 20,
+   "Burst of Speed": 5,
+   "Weapon Block": 5,
+   "Shadow Master": 1,
+   "Cloak of Shadows": 1,
+   "Mind Blast": 1
+  },
+  "stats": {
+   "strength": "what gear needs",
+   "dexterity": "about 100 for 75% skill-like enhanced damage",
+   "vitality": "what you want",
+   "energy": "none"
+  },
+  "key_gear": [
+   "crafted or runeword claws",
+   "Mephisto runs in Nightmare for gear"
+  ],
+  "runewords": [],
+  "mercenary": "not read",
+  "strengths": [
+   "simple skill set"
+  ],
+  "weaknesses": [
+   "gear heavy",
+   "life leech dependent"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo: The Shadow Walker (Pure Claw/Venom)",
+    "url": "https://www.purediablo.com/strategy/the-shadow-walker-pure-claw-venom",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Guide says Claw Mastery 15 is enough for crit chance; Venom lasts about one Dragon Claw round at top speed. Early game: SM, Venom and one point each in Cloak and Mind Blast, 5 points in Burst of Speed; Blade Fury optional. Dated 2006, so item choices predate 1.10 runewords (U)."
+ },
+ {
+  "id": "assassin-budget-crushing-blow-phoenix-venom",
+  "class": "assassin",
+  "name": "Budget Crushing Blow Phoenix/Venom (PvM)",
+  "aliases": [
+   "Budget PvM Assassin",
+   "Strength-claw Crushing Blow sin"
+  ],
+  "summary": "Frugal PvM plan: dual Greater or Runic Talons with the Strength runeword (50% crushing blow), Venom for finishing poison, Phoenix Strike for element choice, Fade and Weapon Block for defense. Built for 8-player Hell using findable gear and one Lum rune.",
+  "roles": [
+   "farm",
+   "hardcore",
+   "leveling"
+  ],
+  "versions": [
+   "classic_1_14d"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "martial-arts",
+   "dual-wield",
+   "physical",
+   "poison",
+   "budget"
+  ],
+  "leveling_viability": 2,
+  "bot_suitability": {
+   "score": 3,
+   "notes": "Rapid melee attacks with crushing blow need Greater/Runic Talons for speed; Venom and Fade are buff rows. The one missing piece is Phoenix Strike's charge logic; basic attack alone is already part of the build."
+  },
+  "gear_dependence": "low",
+  "respec": "none",
+  "online_clvl": 30,
+  "leveling_path": [],
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for gear",
+   "vitality": "the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Greater or Runic Talons with Strength (Amn+Tir) in both hands",
+   "Eld rune plus chipped gems for base creation",
+   "Lum rune"
+  ],
+  "runewords": [
+   {
+    "name": "Strength",
+    "ladder_only": false
+   }
+  ],
+  "mercenary": "not read",
+  "strengths": [
+   "inexpensive",
+   "weapon block 50%",
+   "high resists with Fade"
+  ],
+  "weaknesses": [
+   "almost no life leech (crushing blow ignores leech)",
+   "poison damage in Hell is dangerous"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "PureDiablo: Budget PvM Assassin v1.10",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guidebudget-pvm-assassin-v1-10",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "v1.10 guide (2009). The Talons -30 weapon speed modifier is the reason Greater and Runic Talons are mandatory (V from guide text)."
+ },
+ {
+  "id": "assassin-whirlwind-chaos",
+  "class": "assassin",
+  "name": "Whirlwind Assassin (Chaos)",
+  "aliases": [
+   "Whirlwindsin",
+   "Shredsin",
+   "WWsin"
+  ],
+  "summary": "Endgame novelty: the Chaos claw runeword gives the Assassin Whirlwind. Claw Mastery, Weapon Block, Fade, Death Sentry for corpse bursts, Venom for immunes. The classic Shredsin adds Blade Sentinel and Blade Shield support and crushing blow gear.",
+  "roles": [
+   "farm",
+   "clear",
+   "pvp"
+  ],
+  "versions": [
+   "classic_1_14d",
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "dual-wield",
+   "physical",
+   "poison",
+   "trap",
+   "tanky",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 1,
+   "notes": "Whirlwind is a Barbarian skill with no driver in the bot (UNSUPPORTED per the barbarian support doc) and it only exists with Chaos equipped; potions cannot be used while spinning."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 75,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 75,
+    "skills": [
+     "use a generic trap build to level (Icy Veins)"
+    ],
+    "note": "The build does not exist until Chaos is socketed; both Maxroll and Icy Veins say level with another Assassin build first."
+   }
+  ],
+  "endgame_allocation": {
+   "Claw Mastery": 20,
+   "Weapon Block": 20,
+   "Fade": 20,
+   "Death Sentry": 20,
+   "Fire Blast": 18,
+   "Venom": 20,
+   "Cloak of Shadows": 1,
+   "Mind Blast": 1
+  },
+  "stats": {
+   "strength": "about 100 (enough for gear)",
+   "dexterity": "about 100 (enough for gear)",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Chaos claw plus Fury or Fool's Claw offhand",
+   "Fortitude armor",
+   "Guillaume's Face or Visionary helm",
+   "Trang-Oul's Claws",
+   "Gore Riders",
+   "Verdungo's Hearty Cord",
+   "Highlord's Wrath"
+  ],
+  "runewords": [
+   {
+    "name": "Chaos",
+    "ladder_only": null
+   },
+   {
+    "name": "Fortitude",
+    "ladder_only": null
+   },
+   {
+    "name": "Call to Arms",
+    "ladder_only": null
+   },
+   {
+    "name": "Duress",
+    "ladder_only": null
+   },
+   {
+    "name": "The Reaper's Toll",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Ethereal The Reaper's Toll with Fortitude and Andariel's Visage (Maxroll); Holy Freeze Desert merc in the classic Shredsin guide.",
+  "strengths": [
+   "very tanky",
+   "fast paced",
+   "unique playstyle"
+  ],
+  "weaknesses": [
+   "very gear dependent",
+   "dangerous melee",
+   "poor against act bosses"
+  ],
+  "blocked_skills_needed": [
+   "Whirlwind"
+  ],
+  "sources": [
+   {
+    "name": "Maxroll: Whirlwind Assassin (Teo1904)",
+    "url": "https://maxroll.gg/d2/guides/whirlwind-assassin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "Icy Veins: Whirlwind Assassin, build and skills pages",
+    "url": "https://www.icy-veins.com/d2/whirlwind-assassin-whirlwindsin-build",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   },
+   {
+    "name": "PureDiablo: The Shredsin (Whirlwind), Tragics",
+    "url": "https://www.purediablo.com/strategy/diablo-2-guide-the-shredsin-whirlwind",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "classic"
+   }
+  ],
+  "confidence": "DISAGREE",
+  "notes": "Whirlwind (Barbarian) is not an Assassin skill and the capability table lists no Whirlwind row; flag as unsupported-driver, not blocked. In the Shredsin guide Blade Shield should be level 10 and Blade Sentinel level 6 with gear and Chaos goes on the left hand first (claim from that guide, 1.10 era, V). Allocation shown is Maxroll's; Icy Veins takes Weapon Block 1 and adds Lightning Sentry 20 (point splits DISAGREE); the classic Shredsin instead puts points in Claw Mastery 20, Fade 10 or 20, Shadow Master 20 and Venom 20 with Blade Shield 10 and Blade Sentinel 6 from gear."
+ },
+ {
+  "id": "assassin-rift-dragon-talon",
+  "class": "assassin",
+  "name": "Rift Assassin (Dragon Talon + Frozen Orb procs)",
+  "aliases": [
+   "Riftsin",
+   "Voice of Reason Sin"
+  ],
+  "summary": "D2R-oriented: the Rift runeword (or cheaper Voice of Reason) casts Frozen Orb on hit; Dragon Talon kicks and Blade Shield trigger many procs, Death Sentry corpse bursts and Venom add damage. Best at 1 to 3 players. Four damage types, so no real immunities.",
+  "roles": [
+   "mf",
+   "farm"
+  ],
+  "versions": [
+   "d2r"
+  ],
+  "difficulty_focus": [
+   "hell"
+  ],
+  "tags": [
+   "melee",
+   "martial-arts",
+   "cold",
+   "physical",
+   "fire",
+   "poison",
+   "teleport",
+   "late-online"
+  ],
+  "leveling_viability": 1,
+  "bot_suitability": {
+   "score": 2,
+   "notes": "Dragon Talon melee row plus proc weapons; the bot could kick but the skill set (Dragon Flight, Blade Shield, Venom, Burst of Speed) is a buff routine the bot lacks."
+  },
+  "gear_dependence": "high",
+  "respec": "one",
+  "online_clvl": 75,
+  "leveling_path": [
+   {
+    "clvl_from": 1,
+    "clvl_to": 75,
+    "skills": [
+     "use another Assassin leveling build"
+    ],
+    "note": "Maxroll assumes a clvl 75 character; Dragon Talon is usable from clvl 1."
+   }
+  ],
+  "endgame_allocation": {
+   "Dragon Talon": 20,
+   "Venom": 20,
+   "Death Sentry": 20,
+   "Shadow Warrior": 20,
+   "Burst of Speed": 9,
+   "Fire Blast": 9,
+   "Dragon Flight": 1,
+   "Cloak of Shadows": 1,
+   "Mind Blast": 1,
+   "Blade Shield": 1,
+   "Fade": 1
+  },
+  "stats": {
+   "strength": "enough for gear",
+   "dexterity": "enough for 75% block",
+   "vitality": "all the rest",
+   "energy": "none"
+  },
+  "key_gear": [
+   "Rift or Voice of Reason",
+   "elite boots with kick damage",
+   "Dracul's Grasp",
+   "Enigma",
+   "Goblin Toe (starter)"
+  ],
+  "runewords": [
+   {
+    "name": "Rift",
+    "ladder_only": null
+   },
+   {
+    "name": "Voice of Reason",
+    "ladder_only": null
+   }
+  ],
+  "mercenary": "Act 5 Frenzy merc with Lawbringers (starter); Infinity merc for Conviction late.",
+  "strengths": [
+   "multiple damage types",
+   "elite sniping",
+   "no immunities"
+  ],
+  "weaknesses": [
+   "clunky",
+   "only effective at low player counts",
+   "needs very high end gear"
+  ],
+  "blocked_skills_needed": [],
+  "sources": [
+   {
+    "name": "Maxroll: Rift Assassin (Teo1904)",
+    "url": "https://maxroll.gg/d2/guides/rift-assassin",
+    "type": "fullguide",
+    "accessed": "2026-11-30",
+    "version": "d2r"
+   }
+  ],
+  "confidence": "SRC",
+  "notes": "Flag: Rift, Flame Rift and Cold Rupture are described as D2R-era runewords by Maxroll; do not assume they exist in 1.14d (U)."
+ }
+]
