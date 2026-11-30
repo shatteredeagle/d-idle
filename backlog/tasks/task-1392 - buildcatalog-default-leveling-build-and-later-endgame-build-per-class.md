@@ -1,10 +1,11 @@
 ---
 id: TASK-1392
 title: 'buildcatalog2: default leveling build and later endgame build per class'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:15:00Z'
+updated_date: '2026-11-30T18:28:00Z'
 labels:
   - docs
   - research
