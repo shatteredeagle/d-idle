@@ -1,10 +1,13 @@
 ---
 id: TASK-1357
-title: 'onboardroute: serve the tour files (onboarding.js|css|json) and fix children.find'
-status: Proposed
+title: >-
+  onboardroute: serve the tour files (onboarding.js|css|json) and fix
+  children.find
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:34:00Z'
+updated_date: '2026-11-30T14:49:00Z'
 labels:
   - watch
   - bug

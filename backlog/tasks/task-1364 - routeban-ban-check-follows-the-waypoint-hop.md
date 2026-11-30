@@ -1,10 +1,11 @@
 ---
 id: TASK-1364
 title: 'routeban: ban check follows the waypoint hop'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T14:04:00Z'
+updated_date: '2026-11-30T14:49:00Z'
 labels:
   - bot
   - bot-fix

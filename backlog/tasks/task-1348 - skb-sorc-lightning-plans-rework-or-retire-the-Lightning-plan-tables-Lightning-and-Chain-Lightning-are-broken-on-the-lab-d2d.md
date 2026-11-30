@@ -1,10 +1,13 @@
 ---
 id: TASK-1348
-title: 'skb-sorc-lightning-plans: rework or retire the Lightning plan tables (Lightning and Chain Lightning are broken on the lab d2d)'
-status: Proposed
+title: >-
+  skb-sorc-lightning-plans: rework or retire the Lightning plan tables
+  (Lightning and Chain Lightning are broken on the lab d2d)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:07:00Z'
+updated_date: '2026-11-30T14:49:00Z'
 labels:
   - bot
   - bot-fix

@@ -1,10 +1,13 @@
 ---
 id: TASK-1358
-title: 'boltline: what the Sorceress Lightning-line catalog entries become without Lightning, Chain Lightning and early Nova'
-status: Proposed
+title: >-
+  boltline: what the Sorceress Lightning-line catalog entries become without
+  Lightning, Chain Lightning and early Nova
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:36:00Z'
+updated_date: '2026-11-30T14:49:00Z'
 labels:
   - docs
   - research
