@@ -1862,6 +1862,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - guides-general: community-standard Normal leveling answers, class independent (TASK-1384, merged 2026-11-30, acceptance 1 of 1): docs-only web research (not verified live, nothing changed): docs/research/guides-general-2026-11-30.md <!--sg:agent/guides-general-->
 - buildsdn: community Druid and Necromancer build research for 1.14d (TASK-1388, merged 2026-11-30, acceptance 1 of 1): Docs-only research; 4 Druid + 5 Necromancer builds tagged, 1 Druid slot UNVERIFIED; no live run, nothing applied <!--sg:agent/builds-dru-nec-->
 - builds-sor-pal: community builds survey, Sorceress and Paladin (TASK-1386, merged 2026-11-30, acceptance 2 of 2): Doc written, 10 builds with bot suitability; web research only, nothing verified live, no data changed; checks clean <!--sg:agent/builds-sor-pal-->
+- builds-ama-ass-bar: community builds for Amazon, Assassin, Barbarian (1.14d) (TASK-1389, merged 2026-11-30, acceptance 1 of 1) <!--sg:agent/builds-ama-ass-bar-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
