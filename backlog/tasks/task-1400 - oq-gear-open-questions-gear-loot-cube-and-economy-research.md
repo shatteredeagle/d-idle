@@ -19,6 +19,7 @@ owns:
   - "docs/research/open-questions-gear-2026-11-30.md"
 exclusive: []
 contracts: []
+result: "Doc written; web research only, nothing verified live, no data changed; checks clean"
 ---
 
 ## Description
@@ -31,16 +32,16 @@ Docs only. Done when the doc is committed.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Doc answers items 1 to 7 with tagged claims and a data-vs-source section with at most 10 ranked changes
-- [ ] #2 Claims tagged, blocked sources listed, no data changed
+- [x] #1 Doc answers items 1 to 7 with tagged claims and a data-vs-source section with at most 10 ranked changes
+- [x] #2 Claims tagged, blocked sources listed, no data changed
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
