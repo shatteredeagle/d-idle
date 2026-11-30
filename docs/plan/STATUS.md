@@ -86,6 +86,9 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
 | bundle2 | proposed | - | `cmd/didlepack/`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/wizard_test.go`<br>`cmd/didlebundle/classes.json`<br>`cmd/didlebundle/patchdl.go`<br>`cmd/didlebundle/patchdl_test.go`<br>`cmd/didlebundle/watchdog.go`<br>`cmd/didlebundle/watchdog_test.go`<br>`cmd/didlebundle/execpid.go`<br>`cmd/didlebundle/supervise.go`<br>`cmd/didlebundle/main.go`<br>`docs/standalone-bundle2.md`<br>`docs/d2d-deviations.md` | - |
+| patchwire | proposed | - | `cmd/didlebundle/patchwire.go`<br>`cmd/didlebundle/patchwire_test.go`<br>`cmd/didlebundle/patchdl.go`<br>`cmd/didlebundle/patchdl_test.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/main.go`<br>`docs/standalone-bundle2.md` | - |
+| bundleaccess | proposed | - | `cmd/didlebundle/access.go`<br>`cmd/didlebundle/access_test.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/bundle_test.go`<br>`cmd/didlebundle/run_test.go`<br>`docs/standalone-bundle.md` | - |
+| bundlestack | proposed | - | `cmd/didlebundle/*`<br>`docs/standalone-bundle.md`<br>`docs/standalone-bundle2.md`<br>`backlog/tasks/task-1415 - *`<br>`backlog/tasks/task-1416 - *` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -190,6 +193,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1c382b364 11-30 18:42 `Merge agent/bundlestack2: bundlestack: card result` (bundlestack2)
 - ca9c33438 11-30 18:34 `Merge agent/bundle2b: Merge branch 'main' into bundle2b` (bundle2b)
 - 7e76cc31d 11-30 18:32 `Merge branch 'main' into bundle2b` (-)
 - ce7e3f878 11-30 18:32 `Merge agent/dlvmark: Merge branch 'main' into dlvmark` (dlvmark)
@@ -199,5 +203,4 @@
 - 60d619327 11-30 18:05 `Merge agent/forkauditb: forkaudit: reword leak hits to roles, add card with branch key` (forkauditb)
 - a7f19cac0 11-30 18:02 `Merge agent/bundle1b: bundle1b: card branch key follows the branch` (bundle1b)
 - bbecf8910 11-30 17:58 `Merge agent/bundle1b into bundle2b` (bundle1b)
-- af3d0a38d 11-30 17:56 `Merge agent/patchsrc: patchsrc: where the 1.14d patch comes from (TASK-1412)` (patchsrc)
 <!-- statusgen:end -->
