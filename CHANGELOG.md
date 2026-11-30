@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- loadoutlanes: fixtures and click flows (lanes, lanesopen, lanessorc), stub-DOM test, docs, cards, pictures <!--sg:agent/loadoutlanes-->
 - Merge branch 'main' into plateau2 <!--sg:agent/plateau2-->
 - Merge branch 'main' into ladderlive <!--sg:agent/ladderlive-->
 - Merge branch 'main' into prfinal2 <!--sg:agent/prfinal2-->

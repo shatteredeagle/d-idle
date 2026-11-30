@@ -105,6 +105,9 @@
 | fam-town | proposed | - | `backlog/` | - |
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
+| loadoutlanes | proposed | - | `internal/watch/web/`<br>`internal/watch/loadoutui.go`<br>`internal/watch/loadoutapi.go`<br>`internal/watch/loadoutlanesjs_test.go`<br>`cmd/d2bot/loadoutwire.go`<br>`tools/uishots/`<br>`docs/loadout.md`<br>`docs/ui/loadout-lanes/` | - |
+| loadoutchips | proposed | - | `data/loadout/`<br>`internal/loadout/` | - |
+| loadoutamounts | proposed | - | `data/unlocks/`<br>`internal/loadoutwords/`<br>`cmd/d2bot/loadoutpanelswire.go`<br>`cmd/d2bot/loadoutpanelswire_test.go`<br>`internal/watch/loadoutpanels.go` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -223,6 +226,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 299523283 11-29 23:34 `Merge agent/loadoutlanes: loadoutlanes: fixtures and click flows (lanes, lanesopen, lanessorc), stub-DOM test, docs, cards, pictures` (loadoutlanes)
 - d7019f4d5 11-29 23:12 `Merge agent/plateau2: Merge branch 'main' into plateau2` (plateau2)
 - c89032bc6 11-29 23:11 `Merge agent/ladderlive: Merge branch 'main' into ladderlive` (ladderlive)
 - 48a25cdf1 11-29 23:09 `Merge branch 'main' into plateau2` (-)
@@ -232,5 +236,4 @@
 - ce00138e6 11-29 23:01 `Merge agent/loadoutui: Merge branch 'main' into loadoutui` (loadoutui)
 - eb24fb187 11-29 23:00 `Merge branch 'main' into loadoutui` (-)
 - 8bb4cb703 11-29 22:37 `Merge agent/revealanim: revealanim: reduced-motion rule in the layer stylesheet` (revealanim)
-- 271a8e2c8 11-29 22:08 `Merge agent/vaultflip3: vaultflip: Questy window closed clean` (vaultflip3)
 <!-- statusgen:end -->

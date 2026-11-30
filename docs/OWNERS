@@ -143,6 +143,9 @@ cmd/d2bot/invverbs.go  credit-runner  uib9
 cmd/d2bot/invverbs_test.go  credit-runner  uib9
 cmd/d2bot/journeywire.go  credit-runner  campaign1
 cmd/d2bot/live.go  credit-runner  campaign1
+cmd/d2bot/loadoutpanelswire.go  credit-runner  loadoutamounts
+cmd/d2bot/loadoutpanelswire_test.go  credit-runner  loadoutamounts
+cmd/d2bot/loadoutwire.go  credit-runner  loadoutlanes
 cmd/d2bot/necroplay_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/survivalwire.go  live-agent  live1
 cmd/d2scenario/  credit-runner  drillskills
@@ -176,8 +179,10 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
+data/loadout/  credit-runner  loadoutchips
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
+data/unlocks/  credit-runner  loadoutamounts
 docs/away-drill.md  live-agent  awaydrill
 docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
@@ -207,6 +212,7 @@ docs/gear-policy.md  credit-runner  ownerdec
 docs/inventory-actions.md  credit-runner  campaign1
 docs/knobs.md  credit-runner  cainfix3
 docs/live1.md  live-agent  live1
+docs/loadout.md  credit-runner  loadoutlanes
 docs/onboarding-tour.md  credit-runner  onboardtour
 docs/probes/  credit-runner  skb-paladin-dead
 docs/probes/  credit-runner  skb-sorc-lightning
@@ -268,6 +274,7 @@ docs/session-record.md  live-agent  sessions
 docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
+docs/ui/loadout-lanes/  credit-runner  loadoutlanes
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
 internal/admit/  credit-runner  fix14
@@ -334,6 +341,8 @@ internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
 internal/leveler/  credit-runner  skb-sorc-lightning
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
+internal/loadout/  credit-runner  loadoutchips
+internal/loadoutwords/  credit-runner  loadoutamounts
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
 internal/nav/  credit-runner  summonerstall
@@ -393,6 +402,10 @@ internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
 internal/watch/layout_test.go  credit-runner  uis1
+internal/watch/loadoutapi.go  credit-runner  loadoutlanes
+internal/watch/loadoutlanesjs_test.go  credit-runner  loadoutlanes
+internal/watch/loadoutpanels.go  credit-runner  loadoutamounts
+internal/watch/loadoutui.go  credit-runner  loadoutlanes
 internal/watch/logtab.go  credit-runner  uis6
 internal/watch/logtab_test.go  credit-runner  uis6
 internal/watch/onboardingtour_test.go  credit-runner  onboardtour
@@ -405,6 +418,7 @@ internal/watch/testdata/areamap/  credit-runner  uis6
 internal/watch/testdata/logpanel/  credit-runner  uis6
 internal/watch/testdata/onboarding_tour_test.cjs  credit-runner  onboardtour
 internal/watch/unlockrisk_test.go  live-agent  epic-class-necromancer
+internal/watch/web/  credit-runner  loadoutlanes
 internal/watch/web/components.css  credit-runner  uis6
 internal/watch/web/layout.js  credit-runner  uis1
 internal/watch/web/layout.js  credit-runner  uis6
@@ -496,6 +510,7 @@ tools/tester-pack.sh  credit-runner  testerpack
 tools/uilint/  credit-runner  uis1
 tools/uilint/lint.go  credit-runner  uis6
 tools/uishots.sh  credit-runner  uis6
+tools/uishots/  credit-runner  loadoutlanes
 tools/uishots/  credit-runner  uis6
 tools/uishots/genlayouts.js  credit-runner  uis1
 tools/uishots/layout-rows.json  credit-runner  uis1
