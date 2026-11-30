@@ -1,10 +1,11 @@
 ---
 id: TASK-1402
 title: 'oq-mechanics: classic 1.14d open mechanics questions answered from sources'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T19:14:00Z'
+updated_date: '2026-11-30T19:43:00Z'
 labels:
   - docs
   - research

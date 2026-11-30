@@ -1,10 +1,11 @@
 ---
 id: TASK-1400
 title: 'oq-gear: open questions, gear loot cube and economy research'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T19:11:00Z'
+updated_date: '2026-11-30T19:43:00Z'
 labels:
   - docs
   - research

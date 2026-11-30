@@ -50,13 +50,9 @@ func totals(t *testing.T, file string) (skill map[string]int, level int, quest m
 // Normal quest skill points (quest-points.json, V): Den of Evil +1, Radament +1, Izual +2.
 var normalQuestPoints = map[string]int{"den_of_evil": 1, "radament": 1, "izual": 2}
 
-// Known gaps: tables that still carry fewer quest points than quest-points.json grants. Only the two Sorceress
-// tables remain, and only because agent/sorcstd (the Sorceress plan) owns them and fixes them in its own branch; it
-// deletes these two lines. Every other Normal table spends the full 33 (Den 1, Radament 1, Izual 2).
-var questGaps = map[string]map[string]int{
-	"build-sorceress_fire_normal30.json": {"radament": 1, "izual": 2},
-	"build-sorceress_normal30.json":      {"radament": 1, "izual": 2},
-}
+// Known gaps: none. Every Normal table spends the full 33 (Den 1, Radament 1, Izual 2); an entry here is a table
+// that is still short (value = points missing per quest) and must be removed when the table is fixed.
+var questGaps = map[string]map[string]int{}
 
 // Every clvl-30 Normal table buys its 29 level points and the quest points the game pays; a table that leaves one
 // unspent wastes it. questGaps lists the tables not fixed yet (the value is how many points each quest is short).

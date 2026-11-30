@@ -291,16 +291,23 @@ func TestRunewordBasesExactSockets(t *testing.T) {
 		{"cap 2 (Lore)", "cap", 2, loot.Stash, "runeword base 2"},
 		{"short staff 2 (Leaf)", "sst", 2, loot.Stash, "runeword base 2"},
 		{"large shield 3 (Pledge)", "lrg", 3, loot.Stash, "runeword base 3"},
-		{"broad sword 4 (Spirit)", "bsd", 4, loot.Stash, "runeword base 4"},
+		{"broad sword 2 (Steel)", "bsd", 2, loot.Stash, "runeword base 2"},
+		{"broad sword 3 (Malice)", "bsd", 3, loot.Stash, "runeword base 3"},
+		{"quilted 3 (Peace)", "qui", 3, loot.Stash, "runeword base 3"},
+		{"broad sword 4 (Holy Thunder class)", "bsd", 4, loot.Stash, "runeword base 4"},
 		{"broad sword 5 fits nothing early", "bsd", 5, loot.Drop, "junk"},
-		{"broad sword 3 is no sword runeword", "bsd", 3, loot.Drop, "junk"},
+		{"broad sword 1", "bsd", 1, loot.Drop, "junk"},
 		{"quilted 1", "qui", 1, loot.Drop, "junk"},
 	}
-	for _, c := range cases {
-		u, ctx := base(c.code, 2, c.sockets)
-		v := l.EvaluateWith(u, ctx)
-		if v.Action != c.want || v.Rule != c.rule {
-			t.Errorf("%s: got %v %q", c.name, v.Action, v.Rule)
+	// The rules name no class: the same verdicts for a Sorceress and a Barbarian wearer.
+	for _, class := range []string{"sor", "bar"} {
+		for _, c := range cases {
+			u, ctx := base(c.code, 2, c.sockets)
+			ctx.Class = class
+			v := l.EvaluateWith(u, ctx)
+			if v.Action != c.want || v.Rule != c.rule {
+				t.Errorf("%s %s: got %v %q", class, c.name, v.Action, v.Rule)
+			}
 		}
 	}
 	// A magic item can never become a runeword.

@@ -8,6 +8,8 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into pickitfix <!--sg:agent/pickitfix-->
+- Merge branch 'main' into sorcstd <!--sg:agent/sorcstd-->
 - Merge branch 'main' into oq-gear <!--sg:agent/oq-gear-->
 - Merge branch 'main' into oq-mechanics <!--sg:agent/oq-mechanics-->
 - Merge branch 'main' into oq-safety <!--sg:agent/oq-safety-->
