@@ -7,7 +7,6 @@
     {"skill": "Cleansing", "event": "boss:bishibosh", "codex": "bishibosh", "tag": "S", "note": "Veteran: 'Prayer or Cleansing'; Prayer must stay free."},
     {"skill": "Vengeance", "event": "boss:blood_raven", "codex": "blood_raven", "tag": "S"},
     {"skill": "Holy Shield", "event": "boss:blood_raven", "codex": "blood_raven", "tag": "S"},
-    {"skill": "Blessed Hammer", "event": "boss:andariel", "codex": "andariel", "tag": "S"},
     {"skill": "Fist of the Heavens", "event": "boss:andariel", "codex": "andariel", "tag": "S"}
   ]
 }
