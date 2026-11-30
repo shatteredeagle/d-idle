@@ -104,6 +104,7 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| sorcfloor | proposed | - | `internal/plandata/progression-normal.json`<br>`internal/plandata/build-sorceress_normal30.json`<br>`internal/plandata/sorcnormal30_test.go`<br>`internal/plandata/sorcfrost_test.go`<br>`internal/bot/cloisterfloor_test.go`<br>`internal/leveler/early_test.go`<br>`internal/bot/levelplateau_test.go`<br>`internal/bot/plan_test.go`<br>`tools/levelsim/data/areas.csv` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -221,14 +222,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ca6c955e4 11-30 11:02 `Merge agent/sorcfloor: Merge branch 'main' into sorcfloor` (sorcfloor)
+- ddbe720e1 11-30 11:00 `Merge branch 'main' into sorcfloor` (-)
+- f0cc33fc0 11-30 10:42 `Merge remote-tracking branch 'origin/main' into tmp-sorcfloor` (-)
 - c885d6742 11-30 10:32 `Merge agent/earlydeath13: Merge branch 'main' into earlydeath13` (earlydeath13)
 - 57287fa5f 11-30 10:32 `Merge agent/linkfork: Merge branch 'main' into linkfork` (linkfork)
 - 081cce046 11-30 10:30 `Merge branch 'main' into earlydeath13` (-)
 - 5f57d32ee 11-30 10:30 `Merge branch 'main' into linkfork` (-)
+- d2ad0fcc3 11-30 10:19 `Merge branch 'main' into sorcfloor` (-)
 - dad2a1660 11-30 10:19 `Merge agent/pal12deaths: Merge branch 'main' into pal12deaths` (pal12deaths)
 - cc1cf9397 11-30 10:18 `Merge branch 'main' into pal12deaths` (-)
-- d34e947a6 11-30 10:09 `Merge agent/manakit: Merge branch 'main' into manakit` (manakit)
-- a0ef5b77c 11-30 10:07 `Merge branch 'main' into manakit` (-)
-- 99b19bb4f 11-30 09:53 `Merge branch 'main' into manakit` (-)
-- 239edb487 11-30 09:51 `Merge agent/hammernocast: Merge branch 'main' into hammernocast` (hammernocast)
 <!-- statusgen:end -->
