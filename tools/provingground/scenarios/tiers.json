@@ -1486,6 +1486,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "loadout.paladin-hammerdin-clone": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "loadout.sorceress-example-fresh": {
    "tier": "T4",
    "source": "map",
