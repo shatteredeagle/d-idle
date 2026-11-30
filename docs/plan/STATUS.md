@@ -110,6 +110,7 @@
 | fix14c | proposed | - | `internal/vaultkeep/` | - |
 | vaultfilterreset | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_tabs.mjs`<br>`internal/watch/testdata/vault_reveal.mjs` | - |
 | groom | proposed | - | `docs/research/backlog-grooming-2026-11-30.md` | - |
+| routeban | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/staletarget.go`<br>`internal/bot/geargate.go`<br>`internal/bot/routeban_test.go` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -227,6 +228,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 218edcf88 11-30 09:14 `Merge agent/routeban: Merge branch 'main' into routeban` (routeban)
+- 5a2f780d5 11-30 09:12 `Merge branch 'main' into routeban` (-)
 - 5ba42ceb6 11-30 09:10 `Merge agent/groom: Merge branch 'main' into groom` (groom)
 - 08b6f47ea 11-30 09:08 `Merge branch 'main' into groom` (-)
 - 5f120cf86 11-30 09:04 `Merge agent/vaultfilterreset: Merge branch 'main' into vaultfilterreset` (vaultfilterreset)
@@ -235,6 +238,4 @@
 - 9fcc15375 11-30 09:02 `Merge branch 'main' into fix14c` (-)
 - 2500e8176 11-30 09:02 `Merge agent/sorcplateau: Merge branch 'main' into sorcplateau` (sorcplateau)
 - 5b48c6259 11-30 09:00 `Merge branch 'main' into sorcplateau` (-)
-- b3bbe8be7 11-30 08:56 `Merge agent/boltline: Merge branch 'main' into boltline` (boltline)
-- c9d5dde9f 11-30 08:56 `Merge agent/paladinstall: Merge branch 'main' into paladinstall` (paladinstall)
 <!-- statusgen:end -->
