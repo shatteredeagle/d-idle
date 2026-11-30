@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- vaultflip4: canary window clean <!--sg:agent/vaultflip4-->
 - loadoutlanes: fixtures and click flows (lanes, lanesopen, lanessorc), stub-DOM test, docs, cards, pictures <!--sg:agent/loadoutlanes-->
 - Merge branch 'main' into plateau2 <!--sg:agent/plateau2-->
 - Merge branch 'main' into ladderlive <!--sg:agent/ladderlive-->

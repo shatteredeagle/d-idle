@@ -1816,6 +1816,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/ladderlive: Merge branch 'main' into ladderlive (merged 2026-11-29) <!--sg:agent/ladderlive-->
 - plateau2: a cleared late field means a fresh game, not a field below the floor (TASK-1341, merged 2026-11-29, acceptance 1 of 1): windowExcluded counts a cleared field up to Floor levels past its window (plan.go, one rule, no plan data change): Sorceress clvl 22 with Catacombs 2-4 cleared now gets a fresh game instead of Tamoe Highland; Paladin already refused. ... <!--sg:agent/plateau2-->
 - loadoutlanes: the Loadout editor shows rows by lane with grip, keyboard and button reorder (TASK-1343, merged 2026-11-29, acceptance 2 of 2): Built and tested offline (Paladin and Sorceress), not live. Lane layout in web/loadoutlanes.js: grip with pointer events, Alt+Up/Down, buttons, remove, only within a lane; stub-DOM TestLoadoutLanesJS ... <!--sg:agent/loadoutlanes-->
+- agent/vaultflip4: vaultflip4: canary window clean (merged 2026-11-30) <!--sg:agent/vaultflip4-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
