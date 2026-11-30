@@ -20,7 +20,10 @@ evidence: "matrix row reads blocked-candidate; test: no Sorceress band or plan r
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/leveler/"
+  - "internal/combat/castgap_test.go"
+  - "internal/combat/sorcready_test.go"
   - "docs/probes/"
+  - "docs/skill-proof-matrix.md"
 exclusive: []
 contracts: []
 result: "Sorceress bands no longer list Lightning or Chain Lightning (lightning build had them in two bands, both blocked at runtime); blizzard and fire profiles gained the same avoid list; tests internal/leveler/sorclightning_test.go; matrix regenerated. A friend's cold Sorceress cannot reach them (cold plan buys neither, avoid + capability block). Gap: the Lightning-line plan tables (fallback, v2, v3) in internal/plandata still spend points on both; pinned by test, follow-up card needed. Offline only, not verified live."
