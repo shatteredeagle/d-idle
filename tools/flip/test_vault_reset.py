@@ -256,10 +256,10 @@ class ClearTest(unittest.TestCase):
 class ProbeBannerTest(unittest.TestCase):
     """The real Sandbox._x with a fake transport that prints a long banner before the verb's own text."""
 
-    def probe(self, tail, banner=600):
+    def probe(self, tail, banner=600, to_stdout=False):
         sb = F.Sandbox("sb1", {"D2_FLIP_RUN": "true"}, names=type("N", (), {"container": lambda s, i: "c"})())
         err = "labrun banner " * (banner // 14) + "\n" + tail
-        done = subprocess.CompletedProcess([], 2, "", err)
+        done = subprocess.CompletedProcess([], 2, tail, err[:-len(tail)]) if to_stdout else subprocess.CompletedProcess([], 2, "", err)
         orig = subprocess.run
         subprocess.run = lambda *a, **k: done
         try:
@@ -272,6 +272,7 @@ class ProbeBannerTest(unittest.TestCase):
     def test_verb_found_behind_long_banner(self):
         for banner in (0, 170, 250, 2000):
             self.probe("d2bot: refusing without --confirm", banner)
+            self.probe("d2bot: refusing without --confirm", banner, to_stdout=True)
 
     def test_old_release_still_refused_behind_long_banner(self):
         with self.assertRaises(VR.ResetError):

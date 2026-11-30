@@ -178,7 +178,7 @@ class Sandbox:
         except subprocess.TimeoutExpired:
             raise FlipError(f"{' '.join(args[:3])} timed out after {timeout}s: check D2_FLIP_RUN") from None
         if r.returncode != 0:
-            raise FlipError(f"{' '.join(args[:3])} failed: {_tail(r.stderr)}")
+            raise FlipError(f"{' '.join(args[:3])} failed: {_tail(r.stderr + chr(10) + r.stdout)}")
         return r.stdout
 
     def probe(self):
