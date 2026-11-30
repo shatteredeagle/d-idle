@@ -56,7 +56,7 @@
    "key": "F6",
    "skill": "Blessed Hammer",
    "hand": "left",
-   "from_clvl": 21
+   "from_clvl": 18
   },
   {
    "key": "F7",
@@ -202,7 +202,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Might",
+     "skill": "Holy Bolt",
      "points": 1
     }
    ]
@@ -298,7 +298,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Holy Fire",
+     "skill": "Blessed Hammer",
      "points": 1
     }
    ]
@@ -311,7 +311,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Holy Fire",
+     "skill": "Blessed Hammer",
      "points": 1
     }
    ]
@@ -324,7 +324,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Holy Bolt",
+     "skill": "Blessed Hammer",
      "points": 1
     }
    ]
@@ -460,5 +460,5 @@
    ]
   }
  ],
- "note": "BUILDV2 (SME decision, fresh Paladins only; build-paladin-normal30.json stays for existing characters, selected by leveler.SelectBuild). Sacrifice only 1 point at clvl 3 as the Zeal prerequisite (V skills.txt: Zeal needs Sacrifice, req_level 12) and is never cast before Zeal (combat profile); Prayer 1 point at clvl 4 (aura for the low-life early game); Might takes the free points clvl 5-9 and 11 (clvl 1-9 attack is plain Attack with Might on); clvl 10 Smite; clvl 12-15 Zeal 4 points (with Charge at 12 as in the legacy table); Resist Fire and Holy Fire are dropped from clvl 4-9 and 13-15. Stats and rows 16+ are the legacy rows. U: Might 6 vs Holy Fire for the clvl 5-9 points. Row 5 has Might 2 because the Den of Evil reward point (one extra point before clvl 6 in a normal game) lands there, so that Smite (clvl 10) and Zeal (clvl 12-15) come at the SME levels; Charge moved from clvl 12 to 16 for the same count."
+ "note": "BUILDV2 (SME decision, fresh Paladins only; build-paladin-normal30.json stays for existing characters, selected by leveler.SelectBuild). Sacrifice only 1 point at clvl 3 as the Zeal prerequisite (V skills.txt: Zeal needs Sacrifice, req_level 12) and is never cast before Zeal (combat profile); Prayer 1 point at clvl 4 (aura for the low-life early game); Might takes the free points clvl 5-9 and 11 (clvl 1-9 attack is plain Attack with Might on); clvl 10 Smite; clvl 12-15 Zeal 4 points (with Charge at 12 as in the legacy table); Resist Fire and Holy Fire are dropped from clvl 4-9 and 13-15. Stats and rows 16+ are the legacy rows. U: Might 6 vs Holy Fire for the clvl 5-9 points. Row 5 has Might 2 because the Den of Evil reward point (one extra point before clvl 6 in a normal game) lands there, so that Smite (clvl 10) and Zeal (clvl 12-15) come at the SME levels; Charge moved from clvl 12 to 16 for the same count. HAMMERORDER 2026-11-30 (user rule: default to original game behaviour; d2-sme review, EXP + skills.txt, class-paladin.md section 2: Blessed Hammer needs clvl 18 and 1 point in Holy Bolt, Holy Bolt clvl 6): Holy Bolt 1 point moved to clvl 11 (was the 6th Might point), Blessed Hammer from clvl 18 (rows 18-21), Holy Fire only clvl 16-17 (was 16-19), Blessed Aim stays clvl 22; the old clvl 20 Holy Bolt row is gone. Points per level unchanged. Reason: the clone refilled Holy Fire first and never learned Hammer."
 }

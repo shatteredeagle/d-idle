@@ -104,6 +104,7 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| hammerorder | proposed | - | `internal/plandata/build-paladin-normal30-v2.json`<br>`internal/leveler/hammerorder_test.go`<br>`internal/power/skilldamage_test.go`<br>`internal/agency/testdata/agreement.json` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -221,6 +222,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0111f7288 11-30 11:34 `Merge agent/hammerorder: hammerorder: tick card DoD` (hammerorder)
 - 764735437 11-30 11:12 `Merge agent/pointsbusy: Merge branch 'main' into pointsbusy` (pointsbusy)
 - c8fcfa2cb 11-30 11:12 `Merge agent/linkwait: Merge branch 'main' into linkwait` (linkwait)
 - 07953a859 11-30 11:11 `Merge branch 'main' into pointsbusy` (-)
@@ -230,5 +232,4 @@
 - f0cc33fc0 11-30 10:42 `Merge remote-tracking branch 'origin/main' into tmp-sorcfloor` (-)
 - c885d6742 11-30 10:32 `Merge agent/earlydeath13: Merge branch 'main' into earlydeath13` (earlydeath13)
 - 57287fa5f 11-30 10:32 `Merge agent/linkfork: Merge branch 'main' into linkfork` (linkfork)
-- 081cce046 11-30 10:30 `Merge branch 'main' into earlydeath13` (-)
 <!-- statusgen:end -->
