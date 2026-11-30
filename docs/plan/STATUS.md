@@ -109,6 +109,7 @@
 | skb-sorc-lightning-plans | proposed | - | `internal/plandata/`<br>`internal/leveler/sorclightning_test.go` | - |
 | thornsrow | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`docs/probes/paladin-proof-2026-11-29.md`<br>`docs/probes/paladinproof/mkscen.py`<br>`docs/probes/paladinlate/mkscen.py` | - |
 | vaultdim | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_tabs.mjs` | - |
+| tomeid | proposed | - | `internal/d2denv/`<br>`internal/bot/tpdump.go`<br>`internal/bot/observe.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/goal.go` | - |
 | cardsweep | proposed | - | `backlog/tasks/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -228,6 +229,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f6f3a166d 11-30 08:28 `Merge agent/tomeid: Merge branch 'main' into tomeid` (tomeid)
+- 5c191dd18 11-30 08:27 `Merge branch 'main' into tomeid` (-)
 - 1c908de5c 11-30 08:26 `Merge agent/cardsweep: Merge branch 'main' into cardsweep` (cardsweep)
 - 9a3f19546 11-30 08:25 `Merge branch 'main' into cardsweep` (-)
 - ebaf8d659 11-30 08:23 `Merge agent/skb-sorc-lightning: Merge branch 'main' into skb-sorc-lightning` (skb-sorc-lightning)
@@ -236,6 +239,4 @@
 - 71a46144d 11-30 08:21 `Merge agent/zealdiff: Merge branch 'main' into zealdiff` (zealdiff)
 - 38717f69d 11-30 08:20 `Merge branch 'main' into zealdiff` (-)
 - db0a7270d 11-30 08:20 `Merge agent/twinsafe-card: Merge branch 'main' into twinsafe-card` (twinsafe-card)
-- 47a4f2ab9 11-30 08:19 `Merge main into skb-sorc-lightning; matrix regenerated` (-)
-- ce06e502f 11-30 08:18 `Merge branch 'main' into cardsweep` (-)
 <!-- statusgen:end -->
