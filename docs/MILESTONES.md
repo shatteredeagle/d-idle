@@ -33,7 +33,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | m-5 Vault tabs | 29 | 5 | 0 | 0 | 22 | 0 | 2 | 17% | 2026-11-30 | 5 | TASK-1203 twinsafe, TASK-1333 fam-vaulttabs |
 | m-6 Combat loadout | 20 | 9 | 0 | 0 | 8 | 0 | 3 | 45% | 2026-11-30 | 0 | TASK-1338 loadoutpreview, TASK-1339 loadoutadvisor, TASK-1340 loadoutsurvival |
-| m-8 Fork and upstream sync | 13 | 4 | 0 | 0 | 9 | 0 | 0 | 31% | 2026-11-30 | 0 | - |
+| m-8 Fork and upstream sync | 14 | 4 | 0 | 0 | 9 | 0 | 1 | 29% | 2026-11-30 | 0 | TASK-1342 prfinal2 |
 | m-10 Backlog and merge tooling | 20 | 10 | 0 | 0 | 10 | 0 | 0 | 50% | 2026-11-30 | 1 | - |
 | m-12 Sandboxes and autodeploy | 26 | 21 | 0 | 0 | 4 | 0 | 1 | 81% | 2026-11-30 | 3 | TASK-998 flipwave2 |
 | m-15 Town and economy | 57 | 38 | 0 | 0 | 9 | 0 | 6 | 67% | 2026-11-30 | 18 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
