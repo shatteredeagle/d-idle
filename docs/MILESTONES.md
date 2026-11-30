@@ -32,6 +32,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | m-5 Vault tabs | 29 | 5 | 0 | 0 | 22 | 0 | 2 | 17% | 2026-11-30 | 5 | TASK-1203 twinsafe, TASK-1333 fam-vaulttabs |
+| m-6 Combat loadout | 20 | 9 | 0 | 0 | 8 | 0 | 3 | 45% | 2026-11-30 | 0 | TASK-1338 loadoutpreview, TASK-1339 loadoutadvisor, TASK-1340 loadoutsurvival |
 | m-8 Fork and upstream sync | 13 | 4 | 0 | 0 | 9 | 0 | 0 | 31% | 2026-11-30 | 0 | - |
 | m-10 Backlog and merge tooling | 20 | 10 | 0 | 0 | 10 | 0 | 0 | 50% | 2026-11-30 | 1 | - |
 | m-12 Sandboxes and autodeploy | 26 | 21 | 0 | 0 | 4 | 0 | 1 | 81% | 2026-11-30 | 3 | TASK-998 flipwave2 |
@@ -39,7 +40,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-17 Combat (legacy) | 85 | 56 | 1 | 0 | 10 | 0 | 17 | 66% | 2026-11-30 | 45 | TASK-1249 fightrowdiag, TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions |
 | m-20 Loot and vault (legacy) | 57 | 52 | 0 | 0 | 3 | 0 | 2 | 91% | 2026-11-30 | 3 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | (none) no milestone | 3 | 0 | 1 | 1 | 1 | 0 | 0 | 0% | 2026-11-29 | 3 | TASK-1240 paladinlate, TASK-1245 imgroll4 |
-| m-6 Combat loadout | 17 | 9 | 0 | 0 | 8 | 0 | 0 | 53% | 2026-11-29 | 0 | - |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 14 | 0 | 0 | 21 | 0 | 1 | 39% | 2026-11-29 | 4 | TASK-1110 led1 |
 | m-11 Legit hero generator and test heroes | 16 | 10 | 0 | 0 | 5 | 0 | 1 | 62% | 2026-11-29 | 3 | TASK-1151 d2tools |

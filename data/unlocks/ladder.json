@@ -363,6 +363,11 @@
       "reveal": {"title": "Can make now", "text": "In the recipe book, show which recipes your vault and cube could make right now. A recipe you have not worked out yet only says you hold everything it needs. It unlocks once your hero has worked out five different cube recipes.", "teaser": "???"}
     },
     {
+      "id": "loadout_apply", "group": "ui",
+      "trigger": {"kind": "seen", "args": {"what": "loadout_saves_3"}},
+      "reveal": {"title": "Advisor: Apply", "text": "An advisor note on the Loadout tab can now make its edit for you: press Apply, and Undo change takes it back. The notes stay off until you turn them on.", "teaser": "Save a loadout of your own three times."}
+    },
+    {
       "id": "word.tough", "group": "words",
       "trigger": {"kind": "codex_first", "args": {"sub": "champion"}},
       "alt": [{"kind": "codex_first", "args": {"sub": "monster", "ids": ["corpsefire", "bishibosh", "rakanishu", "blood_raven", "treehead", "griswold", "countess"]}}],

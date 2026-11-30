@@ -1,0 +1,26 @@
+{
+  "schema": "didle.survival/1",
+  "note": "The Survival panel of the Loadout tab (card loadoutsurvival; wireframe v2, user 2026-11-29): words only, never a number on the page. The dial is the stance row of the policy sheet (internal/decide/policy_chores.json, row stance: options cautious, default, aggressive). Each slider moves one stance knob over five stops: stop 1, 2 and 3 are the class's Cautious, Balanced and Aggressive values of that knob (Balanced: the knob's default), stops 0 and 4 are the ends below (the knob's own units; inside its range in internal/env, TestSurvivalValuesMonotonicEveryClass). A slider that leaves the dial's stops makes the dial read Custom; the stance row keeps the option the hero had for its other knobs.",
+  "intro": "Not part of the rotation: how your hero looks after itself. Words only, no numbers. These sit on the existing stance and potion settings, inside their own limits.",
+  "always": "Always on, whatever you pick: the hero leaves the game when near death and steps out of a surround.",
+  "dials": [
+    {"id": "cautious", "label": "Cautious", "stance": "cautious", "stop": 1},
+    {"id": "balanced", "label": "Balanced", "stance": "default", "stop": 2},
+    {"id": "aggressive", "label": "Aggressive", "stance": "aggressive", "stop": 3}
+  ],
+  "custom": "Custom",
+  "sliders": [
+    {"id": "drink", "title": "Drinking a potion", "knob": "combat.drinkLifePct", "stops": ["at the first scratch", "early", "at the usual point", "late", "only when badly hurt"], "sooner": "drinks sooner and uses more potions", "later": "drinks later and keeps more potions", "ends": [80, 40]},
+    {"id": "leave", "title": "Leaving the game", "knob": "combat.chickenPct", "stops": ["very early", "early", "at the usual point", "late", "as a last resort"], "sooner": "leaves sooner and risks less", "later": "stays longer and risks more", "ends": [45, 15]},
+    {"id": "crowd", "title": "Backing away from crowds", "knob": "combat.crowdAbandonN", "stops": ["at once", "early", "at the usual point", "late", "stands its ground"], "sooner": "steps back sooner and fights less in a crowd", "later": "holds the line longer in a crowd", "ends": [6, 25]}
+  ],
+  "ends": ["sooner", "later"],
+  "read": {
+    "now": "Now (saved)",
+    "new": "With your change",
+    "careful": "Reads as more careful: the hero",
+    "bolder": "Reads as bolder: the hero",
+    "mixed": "Reads as mixed: the hero",
+    "same": "No change from what is saved."
+  }
+}

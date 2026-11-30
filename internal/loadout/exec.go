@@ -63,12 +63,19 @@ func Holds(c delivery.Cond, s Situation) bool {
 
 // Eligible reports whether a slot applies in s: every condition holds (a slot without conditions always applies).
 func Eligible(sl delivery.Slot, s Situation) bool {
+	_, failed := FirstFailing(sl, s)
+	return !failed
+}
+
+// FirstFailing returns the first condition of the slot that does not hold in s (the executor and the editor's preview
+// share it, so the preview names the word that kept a row out).
+func FirstFailing(sl delivery.Slot, s Situation) (delivery.Cond, bool) {
 	for _, c := range sl.Conds {
 		if !Holds(c, s) {
-			return false
+			return c, true
 		}
 	}
-	return true
+	return delivery.Cond{}, false
 }
 
 // Narrow returns the rotation without the slots whose conditions do not hold in s; the order of the rest is kept, so

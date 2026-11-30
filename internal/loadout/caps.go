@@ -49,6 +49,14 @@ type Row struct {
 	Shape    string             `json:"shape"`
 	Blocked  bool               `json:"blocked"` // known broken or not castable (delivery.Entry.Blocked)
 	Delivery *delivery.Delivery `json:"delivery"`
+	Mana     *struct {
+		Source string `json:"source"`
+	} `json:"mana"` // the skill costs mana (the cost itself is a game table the bot reads; never shown)
+}
+
+// Contact reports whether the skill is used standing next to the target (the hero walks up first).
+func (r Row) Contact() bool {
+	return r.Delivery != nil && r.Delivery.Reach != nil && r.Delivery.Reach.Stance == "contact"
 }
 
 // Use is how a slot of a skill is carried out: lane, rotation role ("" = not slottable), the editor label and the

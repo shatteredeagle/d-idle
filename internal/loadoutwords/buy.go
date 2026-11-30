@@ -259,7 +259,7 @@ type WordView struct {
 	Fits    []string           `json:"fits"` // the editor labels of the slots it may narrow (Attack, Keep up, ...)
 	N       *loadout.WordRange `json:"n,omitempty"`
 	Price   int                `json:"price"`
-	State   string             `json:"state"` // revealed or owned
+	State   string             `json:"state"` // revealed, owned or hidden
 	Free    bool               `json:"free,omitempty"`
 	Active  bool               `json:"active"` // the hero's play reads it (card wordsexec)
 	OK      bool               `json:"ok"`     // Buy would be accepted now
@@ -267,8 +267,12 @@ type WordView struct {
 	Why     string             `json:"why,omitempty"`
 }
 
-// View is GET /api/loadout/words: the words this hero has revealed, in table order. A word it has not revealed is
-// absent (no hint), even when the account bought it on another hero.
+// StateHidden is a word this hero has not revealed: shown as not yet earned with the sentence of how it shows up
+// (wireframe v2, user 2026-11-29: the earned caption replaces the earlier "absent, no hint"); it cannot be bought.
+const StateHidden = "hidden"
+
+// View is GET /api/loadout/words: every word in table order; the ones this hero has not revealed are StateHidden, even
+// when the account bought them on another hero.
 type View struct {
 	Schema string     `json:"schema"`
 	Hero   string     `json:"hero"`
@@ -320,15 +324,17 @@ func (a *Account) View(ctx context.Context) (View, error) {
 		v.Code, v.Why = ge.Code, ge.Text
 	}
 	for _, d := range a.words.List {
-		if !e.Allowed(d.Reveal) {
-			continue
-		}
 		w := WordView{ID: d.ID, Label: d.Label, Phrase: d.Phrase, Meaning: d.Meaning, Fits: d.Labels(), N: d.N,
 			Price: d.Price, State: StateRevealed, Active: d.Active()}
 		if en, err := a.ladder.Entry(d.Reveal); err == nil {
 			if ov, err := a.ladder.Overlay(en.Reveal.Overlay); err == nil {
 				w.How = ov.How
 			}
+		}
+		if !e.Allowed(d.Reveal) { // not yet earned: the word and how it shows up, nothing to buy (wireframe v2)
+			w.State, w.Price, w.Fits = StateHidden, 0, nil
+			v.Words = append(v.Words, w)
+			continue
 		}
 		if i := ownedIndex(l, d.ID); i >= 0 {
 			w.State, w.Free = StateOwned, l.Owned[i].How == ByFree

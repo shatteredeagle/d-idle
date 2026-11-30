@@ -97,9 +97,39 @@ func states(t *testing.T, a *Account) map[string]WordView {
 	}
 	out := map[string]WordView{}
 	for _, w := range v.Words {
-		out[w.ID] = w
+		if w.State != StateHidden {
+			out[w.ID] = w
+		}
 	}
 	return out
+}
+
+// A word the hero has not revealed is listed as not yet earned with its word-of-mouth caption, and nothing to buy
+// (wireframe v2, card loadoutadvisor).
+func TestHiddenWordsShowTheEarnedCaption(t *testing.T) {
+	r := newRig(t, 100_000)
+	a := r.account(t)
+	observe(t, a, champion)
+	v, err := a.View(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	hidden := 0
+	for _, w := range v.Words {
+		if w.State != StateHidden {
+			continue
+		}
+		hidden++
+		if w.How == "" || w.Meaning == "" || w.Price != 0 || w.OK {
+			t.Errorf("hidden %s: caption and meaning, no price, nothing to buy: %+v", w.ID, w)
+		}
+	}
+	if hidden != len(v.Words)-1 {
+		t.Errorf("%d hidden of %d words, want every word but tough", hidden, len(v.Words))
+	}
+	if _, err := a.Buy(context.Background(), Request{Word: "far", Key: "k9"}); code(err) != ErrLocked.Code {
+		t.Errorf("a hidden word cannot be bought: %v", err)
+	}
 }
 
 func code(err error) string {
