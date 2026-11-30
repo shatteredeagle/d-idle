@@ -1,0 +1,194 @@
+package main
+
+import (
+	"errors"
+	"fmt"
+	"net"
+	"path/filepath"
+	"strconv"
+	"strings"
+)
+
+// Cmd is one child process of the bundle.
+type Cmd struct {
+	Name string // "d2dview" or "d2bot"; also the log file name
+	Path string
+	Args []string
+	Env  []string // KEY=VALUE, the whole environment of the child
+}
+
+// Ports are the four loopback ports of one run (picked free at start; fixed 8891/8892 would collide on a desktop).
+type Ports struct{ Watch, Answer, Tap, API int }
+
+// PickPorts reserves four distinct free loopback ports. listen is net.Listen in production.
+func PickPorts(listen func(network, addr string) (net.Listener, error)) (Ports, error) {
+	var ls []net.Listener
+	defer func() {
+		for _, l := range ls {
+			l.Close()
+		}
+	}()
+	var p [4]int
+	for i := range p {
+		l, err := listen("tcp", "127.0.0.1:0")
+		if err != nil {
+			return Ports{}, fmt.Errorf("no free local port: %w", err)
+		}
+		ls = append(ls, l)
+		p[i] = l.Addr().(*net.TCPAddr).Port
+	}
+	return Ports{p[0], p[1], p[2], p[3]}, nil
+}
+
+// Loopback reports whether addr (host:port) can only be reached from this computer. A name other than localhost is
+// not trusted: it could resolve anywhere.
+func Loopback(addr string) bool {
+	host, _, err := net.SplitHostPort(addr)
+	if err != nil {
+		return false
+	}
+	if host == "localhost" {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
+}
+
+// maxSockPath keeps the control socket path below sun_path (108 on Linux, 104 on macOS) with room for the ".ctl"
+// suffix of the tap's socket; d2d and the tap refuse longer paths (V research doc section 5, devctl.cpp size check).
+const maxSockPath = 96
+
+// RunDir is the short private directory for the sockets and the tap's screenshots: $XDG_RUNTIME_DIR when set, else
+// the temp dir, with a per-data-root suffix so two bundles do not share it.
+func RunDir(getenv func(string) string, tmp string, uid int, dataRoot string) string {
+	base := getenv("XDG_RUNTIME_DIR")
+	if base == "" {
+		base = filepath.Join(tmp, "didle-"+strconv.Itoa(uid))
+	}
+	return filepath.Join(base, "didle-"+shortHash(dataRoot))
+}
+
+func shortHash(s string) string { // FNV-1a, enough to tell data roots apart
+	h := uint32(2166136261)
+	for i := 0; i < len(s); i++ {
+		h = (h ^ uint32(s[i])) * 16777619
+	}
+	return fmt.Sprintf("%08x", h)
+}
+
+// PlanInput is everything BuildPlan needs; nothing here touches the machine.
+type PlanInput struct {
+	L        Layout
+	Game     string // resolved game folder (the sub folder when the check found one)
+	Set      Settings
+	Saved    bool // the hero already has a save: load it instead of creating one
+	Ports    Ports
+	RunDir   string
+	Token    string // tap token, new per start
+	BaseEnv  []string
+	Realtime bool // d2d's clock; the product always plays in real time, lockstep is the lab
+}
+
+// Plan is the resolved start: the two children, the sockets and the dashboard address.
+type Plan struct {
+	Tap, Bot  Cmd
+	Sock, Ctl string
+	Dashboard string // base URL on loopback; the token is added by DashboardURL once d2bot has written it
+	TokenFile string
+}
+
+// BuildPlan mirrors the bot mode of deploy/d2d-container/entrypoint.sh without a shell: the tap listens on the
+// control socket the bot dials, and d2bot --managed starts d2d, saves and quits it. Every listen address is checked
+// to be loopback; a later "lan" setting is the only thing that may change that.
+func BuildPlan(in PlanInput) (Plan, error) {
+	s, err := in.Set.Validate()
+	if err != nil {
+		return Plan{}, err
+	}
+	if !in.Saved && s.Class == nil {
+		return Plan{}, errors.New("the hero has no save yet: pass --class with the d2d class index to create one")
+	}
+	p := in.Ports
+	for _, a := range []string{
+		net.JoinHostPort("127.0.0.1", strconv.Itoa(p.Watch)), net.JoinHostPort("127.0.0.1", strconv.Itoa(p.Answer)),
+		net.JoinHostPort("127.0.0.1", strconv.Itoa(p.Tap)), net.JoinHostPort("127.0.0.1", strconv.Itoa(p.API)),
+	} {
+		if !Loopback(a) || strings.HasSuffix(a, ":0") {
+			return Plan{}, fmt.Errorf("internal: %s is not a usable loopback address", a)
+		}
+	}
+	sock := filepath.Join(in.RunDir, "d2d.sock")
+	ctl := sock + ".ctl" // full-access socket of the tap (d2d takes ONE client; the tap multiplexes)
+	if len(ctl) > maxSockPath {
+		return Plan{}, fmt.Errorf("the socket path %q is too long for the system (%d > %d characters); set XDG_RUNTIME_DIR to a shorter folder", ctl, len(ctl), maxSockPath)
+	}
+	watch := "127.0.0.1:" + strconv.Itoa(p.Watch)
+	tapAddr := "127.0.0.1:" + strconv.Itoa(p.Tap)
+	api := "127.0.0.1:" + strconv.Itoa(p.API)
+	token := filepath.Join(in.L.Data, "watch.token")
+	origins := fmt.Sprintf("http://127.0.0.1:%d,http://localhost:%d", p.Watch, p.Watch)
+	class := "-1"
+	if !in.Saved {
+		class = strconv.Itoa(*s.Class)
+	}
+
+	env := append([]string(nil), in.BaseEnv...)
+	env = append(env,
+		"D2BOT_DATA="+in.L.Data,
+		"XDG_CONFIG_HOME="+filepath.Join(in.L.Data, "config"),
+		"XDG_DATA_HOME="+filepath.Join(in.L.Data, "share"),
+		"D2D_SOCK="+sock, "D2D_BIN="+in.L.Daemon, "D2D_DATA="+in.Game, "D2BOT_GAMEDIR="+in.Game,
+		"D2BOT_LADDER=1", "D2BOT_WATCH=1", "D2BOT_WATCH_VIDEO=1", "D2BOT_WATCH_VIDEO_SOURCE=tap",
+		"D2BOT_WATCH_ADDR="+watch, "D2BOT_WATCH_ANSWER_ADDR=127.0.0.1:"+strconv.Itoa(p.Answer),
+		"D2BOT_WATCH_ORIGIN="+origins, "D2BOT_WATCH_TOKEN_FILE="+token, "D2BOT_LADDER_STORE=shared",
+		"D2BOT_SUPERVISE=1", // needed for Character Select switches (docs/charselect.md)
+		"D2DVIEW_ADDR="+tapAddr, "D2BOT_WATCH_TAP_URL=http://"+tapAddr, "D2DVIEW_TOKEN="+in.Token,
+		"SDL_VIDEODRIVER=dummy", "SDL_AUDIODRIVER=dummy", // headless engine; U: not yet run without the container's setup
+	)
+	tapArgs := []string{"-addr", tapAddr, "-upstream", sock, "-bot-sock", ctl, "-shots", filepath.Join(in.RunDir, "shots"), "-jpeg"}
+	botArgs := []string{"--backend", "d2d", "--managed", "--addr", api, "--char", s.Name,
+		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", "autoloot=off,autoparty=off",
+		"--d2d-class", class, "--goals", s.Goals}
+	if !in.Realtime {
+		botArgs = append(botArgs, "--d2d-args", "--lockstep")
+	}
+	return Plan{
+		Tap:       Cmd{Name: "d2dview", Path: in.L.Tap, Args: tapArgs, Env: env},
+		Bot:       Cmd{Name: "d2bot", Path: in.L.Bot, Args: botArgs, Env: env},
+		Sock:      sock,
+		Ctl:       ctl,
+		Dashboard: "http://" + watch,
+		TokenFile: token,
+	}, nil
+}
+
+// DashboardURL is the page the app opens: the loopback address plus the token d2bot created in the token file (the
+// owner is "logged in" by the URL, decision D6; the same /watch?t= form d2bot play prints). Without a token yet it
+// returns the bare address.
+func DashboardURL(base, token string) string {
+	token = strings.TrimSpace(token)
+	if token == "" {
+		return base + "/watch"
+	}
+	return base + "/watch?t=" + token
+}
+
+// Masked is the plan as printable text with the tokens replaced (a dry run, support output).
+func (p Plan) Masked() string {
+	var b strings.Builder
+	for _, c := range []Cmd{p.Tap, p.Bot} {
+		fmt.Fprintf(&b, "%s %s\n", c.Path, strings.Join(c.Args, " "))
+	}
+	b.WriteString("env:\n")
+	for _, e := range p.Bot.Env {
+		k, v, _ := strings.Cut(e, "=")
+		if !strings.HasPrefix(k, "D2") && !strings.HasPrefix(k, "XDG_") && !strings.HasPrefix(k, "SDL_") {
+			continue // the inherited environment is not printed
+		}
+		if strings.Contains(k, "TOKEN") && !strings.HasSuffix(k, "TOKEN_FILE") {
+			v = "***"
+		}
+		fmt.Fprintf(&b, "  %s=%s\n", k, v)
+	}
+	return b.String()
+}
