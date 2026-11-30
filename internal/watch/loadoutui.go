@@ -64,7 +64,7 @@ func mountLoadoutPage(m *http.ServeMux) {
 		w.Header().Set("Content-Security-Policy", pageCSP)
 		io.WriteString(w, loadoutPage)
 	})
-	for _, f := range []struct{ name, ct string }{{"loadout.js", "text/javascript; charset=utf-8"}, {"loadout.css", "text/css; charset=utf-8"}} {
+	for _, f := range []struct{ name, ct string }{{"loadout.js", "text/javascript; charset=utf-8"}, {"loadoutpanels.js", "text/javascript; charset=utf-8"}, {"loadout.css", "text/css; charset=utf-8"}} {
 		m.HandleFunc("/watch/"+f.name, func(w http.ResponseWriter, r *http.Request) {
 			b, _ := webFS.ReadFile("web/" + f.name)
 			w.Header().Set("Content-Type", f.ct)
