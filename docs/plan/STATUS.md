@@ -105,6 +105,7 @@
 | fam-town | proposed | - | `backlog/` | - |
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
+| vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -223,6 +224,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3a5dde66d 11-30 01:11 `Merge agent/vaultart: vaultart: gofmt` (vaultart)
 - c1a20ae35 11-30 00:15 `Merge agent/paladinrerun: Merge branch 'main' into paladinrerun` (paladinrerun)
 - c6eb62fc1 11-30 00:13 `Merge branch 'main' into paladinrerun` (-)
 - 38f1d831d 11-30 00:13 `Merge agent/vaultflip4: vaultflip4: canary window clean` (vaultflip4)
@@ -232,5 +234,4 @@
 - 48a25cdf1 11-29 23:09 `Merge branch 'main' into plateau2` (-)
 - efd0aad59 11-29 23:09 `Merge branch 'main' into ladderlive` (-)
 - 893d92d2b 11-29 23:09 `Merge agent/prfinal2: Merge branch 'main' into prfinal2` (prfinal2)
-- dec8a37fd 11-29 23:07 `Merge branch 'main' into prfinal2` (-)
 <!-- statusgen:end -->

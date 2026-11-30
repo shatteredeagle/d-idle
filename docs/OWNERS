@@ -145,6 +145,7 @@ cmd/d2bot/journeywire.go  credit-runner  campaign1
 cmd/d2bot/live.go  credit-runner  campaign1
 cmd/d2bot/necroplay_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/survivalwire.go  live-agent  live1
+cmd/d2bot/vaultart_test.go  credit-runner  vaultart
 cmd/d2scenario/  credit-runner  drillskills
 cmd/d2scenario/herostage_test.go  live-agent  paladinlate
 cmd/d2scenario/ledger.go  credit-runner  pgearned
@@ -389,6 +390,7 @@ internal/vaultkeep/keep.go  credit-runner  twinsafe
 internal/vaultkeep/sell.go  credit-runner  twinsafe
 internal/vaultkeep/twins.go  credit-runner  twinsafe
 internal/vaultkeep/twins_test.go  credit-runner  twinsafe
+internal/watch/  credit-runner  vaultart
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/layout.go  credit-runner  uis1
 internal/watch/layout.go  credit-runner  uis6
@@ -497,6 +499,7 @@ tools/uilint/  credit-runner  uis1
 tools/uilint/lint.go  credit-runner  uis6
 tools/uishots.sh  credit-runner  uis6
 tools/uishots/  credit-runner  uis6
+tools/uishots/  credit-runner  vaultart
 tools/uishots/genlayouts.js  credit-runner  uis1
 tools/uishots/layout-rows.json  credit-runner  uis1
 # END GENERATED OWNERS
