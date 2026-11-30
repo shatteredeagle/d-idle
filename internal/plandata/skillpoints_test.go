@@ -50,18 +50,12 @@ func totals(t *testing.T, file string) (skill map[string]int, level int, quest m
 // Normal quest skill points (quest-points.json, V): Den of Evil +1, Radament +1, Izual +2.
 var normalQuestPoints = map[string]int{"den_of_evil": 1, "radament": 1, "izual": 2}
 
-// Known gaps, not fixed here (2026-11-30 audit): tables that still carry fewer quest points than quest-points.json
-// grants. The Druid and Necromancer Normal tables are fixed and must stay at the full 33.
+// Known gaps: tables that still carry fewer quest points than quest-points.json grants. Only the two Sorceress
+// tables remain, and only because agent/sorcstd (the Sorceress plan) owns them and fixes them in its own branch; it
+// deletes these two lines. Every other Normal table spends the full 33 (Den 1, Radament 1, Izual 2).
 var questGaps = map[string]map[string]int{
-	"build-amazon_bow_normal30.json":         {"den_of_evil": 1, "radament": 1, "izual": 2},
-	"build-amazon_javelin_normal30.json":     {"den_of_evil": 1, "radament": 1, "izual": 2},
-	"build-assassin_fireblast_normal30.json": {"izual": 1},
-	"build-barbarian_melee_normal30.json":    {"izual": 1},
-	"build-paladin-normal30-v2.json":         {"izual": 2},
-	"build-paladin-normal30.json":            {"den_of_evil": 1, "radament": 1, "izual": 2},
-	"build-paladin-zealot-lite.json":         {"izual": 2},
-	"build-sorceress_fire_normal30.json":     {"radament": 1, "izual": 2},
-	"build-sorceress_normal30.json":          {"radament": 1, "izual": 2},
+	"build-sorceress_fire_normal30.json": {"radament": 1, "izual": 2},
+	"build-sorceress_normal30.json":      {"radament": 1, "izual": 2},
 }
 
 // Every clvl-30 Normal table buys its 29 level points and the quest points the game pays; a table that leaves one

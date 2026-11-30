@@ -26,13 +26,13 @@ func skillsAt(t *testing.T, name string, clvl int) map[string]int {
 }
 
 // guidefix-pal-bar (user decision 2026-11-30): Concentration comes right after the first Hammers (Maxroll and Icy Veins
-// cast Hammers only with it up); the Hammer total at clvl 30 does not change. S, not verified live.
+// cast Hammers only with it up); the Hammer total at clvl 30 is 11 level points plus the 2 Izual points. S, not verified live.
 func TestPaladinV2ConcentrationWithHammer(t *testing.T) {
 	for clvl, want := range map[int]map[string]int{
 		18: {"Blessed Hammer": 1, "Blessed Aim": 0, "Concentration": 0},
 		19: {"Blessed Hammer": 1, "Blessed Aim": 1, "Concentration": 0},
 		20: {"Blessed Hammer": 1, "Blessed Aim": 1, "Concentration": 1},
-		30: {"Blessed Hammer": 11, "Blessed Aim": 1, "Concentration": 1},
+		30: {"Blessed Hammer": 13, "Blessed Aim": 1, "Concentration": 1},
 	} {
 		got := skillsAt(t, leveler.PaladinV2, clvl)
 		for sk, n := range want {
@@ -67,8 +67,8 @@ func TestBarbarianMeleeSingerRoute(t *testing.T) {
 	for _, n := range at30 {
 		total += n
 	}
-	if total != 32 {
-		t.Errorf("clvl 30 holds %d skill points, want 32 (29 level rows + Den, Radament, Izual)", total)
+	if total != 33 {
+		t.Errorf("clvl 30 holds %d skill points, want 33 (29 level rows + Den, Radament, Izual x2)", total)
 	}
 	if at30["Double Swing"] > 20 || at30["Bash"] > 20 {
 		t.Errorf("a skill over 20 base points: %v", at30)
