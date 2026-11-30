@@ -214,6 +214,7 @@ docs/friend-guide.md  credit-runner  cut012
 docs/gear-policy.md  credit-runner  ownerdec
 docs/inventory-actions.md  credit-runner  campaign1
 docs/knobs.md  credit-runner  cainfix3
+docs/levelplan3.md  credit-runner  plateau2
 docs/live1.md  live-agent  live1
 docs/loadout.md  credit-runner  loadoutpreview
 docs/onboarding-tour.md  credit-runner  onboardtour
@@ -296,6 +297,8 @@ internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
 internal/bot/guided.go  credit-runner  campaign1
 internal/bot/guided_test.go  credit-runner  campaign1
+internal/bot/levelplateau_test.go  credit-runner  plateau2
+internal/bot/plan.go  credit-runner  plateau2
 internal/bot/questboard.go  credit-runner  boardsidestart
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard

@@ -108,6 +108,7 @@
 | loadoutpreview | proposed | - | `internal/loadout/preview.go`<br>`internal/loadout/preview_test.go`<br>`internal/loadout/caps.go`<br>`internal/loadout/exec.go`<br>`data/loadout/preview.json`<br>`data/loadout/loadout.go`<br>`internal/watch/loadoutpanels.go`<br>`internal/watch/loadoutpanels_test.go`<br>`internal/watch/loadoutpanelsjs_test.go`<br>`internal/watch/loadoutui.go`<br>`internal/watch/loadoutapi.go`<br>`internal/watch/web/loadout.js`<br>`internal/watch/web/loadout.css`<br>`internal/watch/web/loadoutpanels.js`<br>`cmd/d2bot/loadoutpanelswire.go`<br>`cmd/d2bot/loadoutpanelswire_test.go`<br>`cmd/d2bot/ladder.go`<br>`tools/uishots/fixtures_loadout.go`<br>`tools/uishots/fixtures_loadoutpanels.go`<br>`docs/loadout.md` | - |
 | loadoutadvisor | proposed | - | `internal/watch/loadoutwordsapi_test.go`<br>`internal/loadout/advisor.go`<br>`internal/loadout/advisor_test.go`<br>`data/loadout/advisor.json`<br>`data/unlocks/ladder.json`<br>`internal/loadoutwords/buy.go`<br>`internal/loadoutwords/words_test.go` | - |
 | loadoutsurvival | proposed | - | `internal/watch/mapview.go`<br>`internal/loadout/survival.go`<br>`internal/loadout/survival_test.go`<br>`data/loadout/survival.json` | - |
+| plateau2 | proposed | - | `internal/bot/plan.go`<br>`internal/bot/levelplateau_test.go`<br>`docs/levelplan3.md` | - |
 | prfinal2 | proposed | - | `docs/upstream/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -227,7 +228,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d7019f4d5 11-29 23:12 `Merge agent/plateau2: Merge branch 'main' into plateau2` (plateau2)
 - c89032bc6 11-29 23:11 `Merge agent/ladderlive: Merge branch 'main' into ladderlive` (ladderlive)
+- 48a25cdf1 11-29 23:09 `Merge branch 'main' into plateau2` (-)
 - efd0aad59 11-29 23:09 `Merge branch 'main' into ladderlive` (-)
 - 893d92d2b 11-29 23:09 `Merge agent/prfinal2: Merge branch 'main' into prfinal2` (prfinal2)
 - dec8a37fd 11-29 23:07 `Merge branch 'main' into prfinal2` (-)
@@ -235,6 +238,4 @@
 - eb24fb187 11-29 23:00 `Merge branch 'main' into loadoutui` (-)
 - 8bb4cb703 11-29 22:37 `Merge agent/revealanim: revealanim: reduced-motion rule in the layer stylesheet` (revealanim)
 - 271a8e2c8 11-29 22:08 `Merge agent/vaultflip3: vaultflip: Questy window closed clean` (vaultflip3)
-- ddc189121 11-29 21:57 `Merge agent/prfinal: prfinal: PR texts match the final tips, WARN answers, presubmit method` (prfinal)
-- 15ed8aa73 11-29 20:13 `Merge agent/flipprobe: flip: _x error keeps stderr tail plus stdout (the refusal text is on stdout)` (flipprobe)
 <!-- statusgen:end -->
