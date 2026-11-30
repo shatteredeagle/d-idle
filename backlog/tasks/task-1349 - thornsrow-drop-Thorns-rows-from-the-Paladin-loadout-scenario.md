@@ -18,9 +18,11 @@ lane: next
 owns:
   - "tools/provingground/scenarios/loadout.json"
   - "docs/probes/paladin-proof-2026-11-29.md"
+  - "docs/probes/paladinproof/mkscen.py"
+  - "docs/probes/paladinlate/mkscen.py"
 exclusive: []
 contracts: []
-result: "Thorns assertion rows (2) and expected-RED notes dropped from loadout.json; dated status note in the paladin proof record. Not verified live; go test ./internal/bot -run Scenario ok, JSON parses. docs/probes/paladin*/mkscen.py still emit Thorns (outside owns)."
+result: "Thorns assertion rows (2) and expected-RED notes dropped from loadout.json; dated status note in the paladin proof record. Not verified live; go test ./internal/bot -run Scenario ok, JSON parses. both mkscen.py generators fixed and regenerated rows equal the edited loadout.json."
 evidence: "tools/provingground/scenarios/loadout.json"
 ---
 
