@@ -452,7 +452,7 @@ func TestRunRefusals(t *testing.T) {
 		t.Errorf("missing game: rc %d %s", rc, errb)
 	}
 	errb.Reset()
-	if rc := run(ctx, []string{"--game", game, "--name", "Zapp", "--class", "1", "--access", "lan"}, d); rc != exitSetup || !strings.Contains(errb.String(), "not available") {
+	if rc := run(ctx, []string{"--game", game, "--name", "Zapp", "--class", "1", "--access", "lan"}, withIfaces(d, nil)); rc != exitSetup || !strings.Contains(errb.String(), "no private network address") {
 		t.Errorf("lan: rc %d %s", rc, errb)
 	}
 	errb.Reset()

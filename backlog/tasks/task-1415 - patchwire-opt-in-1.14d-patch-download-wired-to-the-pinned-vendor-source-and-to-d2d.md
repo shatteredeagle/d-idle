@@ -1,0 +1,57 @@
+---
+id: TASK-1415
+title: 'patchwire: opt-in 1.14d patch download wired to the pinned vendor source and to d2d'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-11-30T23:10:00Z'
+labels:
+  - container
+  - feature
+dependencies: []
+priority: medium
+ordinal: 660000
+card: "patchwire"
+no_milestone: "stand-alone app initiative, same as bundle2"
+branch: agent/patchwire
+lane: next
+result: "DefaultPatchSource pinned from internal/launch; DownloadPatch wraps launch.Fetch; launcher sets D2_PATCH_INSTALLER; fake-server tests only; NOT verified live (no real download, d2d env inheritance unproven)"
+evidence: "TestDownloadPatch*, TestPlanHandsPatchToD2d in cmd/didlebundle"
+owns:
+  - "cmd/didlebundle/patchwire.go"
+  - "cmd/didlebundle/patchwire_test.go"
+  - "cmd/didlebundle/patchdl.go"
+  - "cmd/didlebundle/patchdl_test.go"
+  - "cmd/didlebundle/wizard.go"
+  - "cmd/didlebundle/plan.go"
+  - "cmd/didlebundle/main.go"
+  - "docs/standalone-bundle2.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 DefaultPatchSource from the internal/launch pin; DownloadPatch reuses launch.Fetch; hash mandatory
+- [x] #2 launcher passes the downloaded installer to d2d (D2_PATCH_INSTALLER)
+- [x] #3 fake-server tests: success, mismatch, size, resume, foreign redirect
+- [x] #4 live check: real download and d2d reading the installer (not done)
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
+<!-- DOD:END -->

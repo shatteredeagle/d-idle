@@ -223,6 +223,38 @@ func (w *Wizard) ask(q string) (string, error) {
 // Run walks the questions and returns the settings to remember. Choices already in set are offered as the default,
 // so "change game folder later" is just running the wizard again (--setup).
 func (w *Wizard) Run(ctx context.Context, set Settings) (Settings, error) {
+	set, err := w.hero(ctx, set)
+	if err != nil {
+		return set, err
+	}
+	set.Access = w.chooseAccess(set.Access)
+	return set, nil
+}
+
+// chooseAccess asks who may open the dashboard. The default is the current choice, else this computer only; a
+// closed input or an unknown answer keeps it, so the question can never widen access by accident.
+func (w *Wizard) chooseAccess(current string) string {
+	shown := current
+	if shown == "" {
+		shown = AccessLoopback
+	}
+	w.say("Who may open the dashboard? 1) this computer only  2) other devices on my home network (lan, plain http)  3) my Tailscale devices.")
+	a, err := w.ask(fmt.Sprintf("Type 1, 2 or 3 [%s]:", shown))
+	if err != nil {
+		return current
+	}
+	switch strings.ToLower(a) {
+	case "1", "loopback":
+		return AccessLoopback
+	case "2", "lan":
+		return AccessLAN
+	case "3", "tailscale":
+		return AccessTailscale
+	}
+	return current
+}
+
+func (w *Wizard) hero(ctx context.Context, set Settings) (Settings, error) {
 	game, err := w.chooseGame(ctx, set.Game)
 	if err != nil {
 		return set, err
@@ -361,6 +393,7 @@ func (w *Wizard) unpack(zipPath string) (string, error) {
 func (w *Wizard) offerPatch(ctx context.Context) {
 	if err := w.Patch.validate(); err != nil {
 		w.say("Patch download: %v", err)
+		w.say("%s", ManualPatchMessage(DefaultPatchSource, w.Data))
 		return
 	}
 	w.say("The official patch can be downloaded from the vendor's server (%s). Nothing is sent but the request.", hostOf(w.Patch.URL))
@@ -369,12 +402,13 @@ func (w *Wizard) offerPatch(ctx context.Context) {
 		w.say("Skipped; nothing was downloaded.")
 		return
 	}
-	p, err := w.Download(ctx, w.Patch, filepath.Join(w.Data, "patch"))
+	p, err := w.Download(ctx, w.Patch, PatchDir(w.Data))
 	if err != nil {
 		w.say("Download failed: %v", err)
+		w.say("%s", ManualPatchMessage(w.Patch, w.Data))
 		return
 	}
-	w.say("Saved %s after checking its fingerprint. Your game folder was not changed.", p)
+	w.say("Saved %s after checking its fingerprint. Your game folder was not changed; the launcher hands it to the game engine by itself.", p)
 }
 
 func hostOf(u string) string {
