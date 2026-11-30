@@ -284,16 +284,12 @@ internal/bot/  credit-runner  fix14
 internal/bot/  credit-runner  ownerdec
 internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
-internal/bot/geargate.go  credit-runner  routeban
-internal/bot/goal.go  credit-runner  routeban
 internal/bot/guided.go  credit-runner  campaign1
 internal/bot/guided_test.go  credit-runner  campaign1
 internal/bot/questboard.go  credit-runner  boardsidestart
-internal/bot/routeban_test.go  credit-runner  routeban
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  campaign1
-internal/bot/staletarget.go  credit-runner  routeban
 internal/bot/stepexec.go  credit-runner  durieltyrael
 internal/bot/stepexec_act2chunks_test.go  credit-runner  durieltyrael
 internal/campaign/  credit-runner  campaign1
