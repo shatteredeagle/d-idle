@@ -1175,7 +1175,7 @@ func (r *Runner) minuteLine(s *d2.Snapshot, p *d2.Player, now time.Time) {
 	}
 	lifeLost, hitsTaken, hpPolls := o.takeIntake()
 	r.e.Log.Info("minute", append([]any{"area", p.Area, "explored", expPct, "clvl", p.Level, "xp", p.Exp, "kills", r.lifetimeKills(p.Name), "killsGame", o.kills, "deaths", o.deaths,
-		"potions", kit.BeltHP, "mana", kit.BeltMP, "packHP", packHP, "packMP", packMP, "beltBoxes", beltBoxes, "potionsUsed", int(r.drank.Load()), "tp", tp,
+		"potions", kit.BeltHP, "mana", kit.BeltMP, "packHP", packHP, "packMP", packMP, "beltBoxes", beltBoxes, "potionsUsed", int(r.drank.Load()), "tp", tp, "hastp", r.hasTPRaw(s),
 		"gold", p.Gold, "stashGold", p.StashGold, "restarts", restartCount(o.newGames, o.plannedGames, o.recycles, o.lostRestarts), "xpRisk", o.xpAtRiskLocked(r.d.SavedExp), "xpLost", o.xpLost, "rung", rung, "goal", goal, "step", step,
 		"state", group, "rstate", rstate, "life", p.Life, "maxLife", p.MaxLife, "mp", p.Mana, "maxMana", p.MaxMana, "table", r.buildName(p), "invPct", invPct, "dmgTaken", o.hp.dmg, "hpMinPct", o.takeHPMin(), "lifeLost", lifeLost, "hitsTaken", hitsTaken, "hpPolls", hpPolls, "armor", combat.ArmorState(p), "goldPickup", o.goldPickupMin,
 		"arrivals", o.arrivals, "bounces", o.bounces, "bouncesPer100", bouncesPer100(o.bounces, o.arrivals)}, append(r.failsafeKV(o), append(r.runKV(), append(r.inputKV(), append(r.planKV(), append(r.arb.minuteKV(), append(r.inv.minuteKV(), append(r.relaunchKV(), append(r.stallKV(), append(auraKV(p), append(petsKV(p), r.upkeepKV()...)...)...)...)...)...)...)...)...)...)...)...)
@@ -1316,6 +1316,19 @@ func (r *Runner) tpDiag(s *d2.Snapshot) (tp, tpBuy int) {
 	}
 	r.tpBuyMin = tpBuy
 	return tp, tpBuy
+}
+
+// hasTPRaw is the guard's undebounced portal verdict (combat.PortalSource, what hasPortalSource reads) without its
+// side effects, for the minute line: next to "tp" (town's scroll count) it shows when the two readers disagree.
+func (r *Runner) hasTPRaw(s *d2.Snapshot) bool {
+	if r.d.Catalog == nil || s == nil {
+		return false
+	}
+	var st combat.Stats
+	if r.e.Read != nil {
+		st = r.e.Read.UnitStats
+	}
+	return combat.PortalSource(s, portalClasses{r.d.Catalog}, st) != nil
 }
 
 // recentReader is implemented by the d2d reader: the last full snapshot when it is younger than maxAge.

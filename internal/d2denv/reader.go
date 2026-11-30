@@ -2,6 +2,7 @@ package d2denv
 
 import (
 	"context"
+	"fmt"
 	"sync"
 	"time"
 
@@ -194,6 +195,15 @@ func (r *Reader) ItemExtra(id uint32) (d2dsrc.ItemExtra, bool) {
 	}
 	ex, ok := r.last.Extras.Items[id]
 	return ex, ok
+}
+
+// ItemExtraDump renders the raw Extras entry of a unit id for log lines ("absent" when none); diagnosis only.
+func (r *Reader) ItemExtraDump(id uint32) string {
+	ex, ok := r.ItemExtra(id)
+	if !ok {
+		return "absent"
+	}
+	return fmt.Sprintf("qty=%d dur=%d/%d sockets=%d", ex.Qty, ex.Dur, ex.MaxDur, ex.Sockets)
 }
 
 // ItemName is the display name of a carried item incl. affixes ("Sturdy Cap of the Fox") from the dump's name field, ""
