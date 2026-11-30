@@ -1,10 +1,11 @@
 ---
 id: TASK-1352
 title: 'tomeid: UnitStats answers carried items before the player on a shared unit id'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:15:00Z'
+updated_date: '2026-11-30T13:44:00Z'
 labels:
   - bot
   - bug
