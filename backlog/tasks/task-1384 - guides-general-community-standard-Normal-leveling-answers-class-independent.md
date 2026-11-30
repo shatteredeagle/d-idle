@@ -1,10 +1,11 @@
 ---
 id: TASK-1384
 title: 'guides-general: community-standard Normal leveling answers, class independent'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:47:00Z'
+updated_date: '2026-11-30T18:21:00Z'
 labels:
   - docs
   - research

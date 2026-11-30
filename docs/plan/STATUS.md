@@ -105,7 +105,6 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
-| guides-general | proposed | - | `docs/research/guides-general-2026-11-30.md` | - |
 | builds-sor-pal | proposed | - | `docs/research/builds-sorceress-paladin-2026-11-30.md` | - |
 | buildsdn | proposed | - | `docs/research/builds-druid-necromancer-2026-11-30.md` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
