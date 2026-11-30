@@ -106,14 +106,6 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
-| catalogtool | proposed | - | `docs/research/build-catalog/SCHEMA.md`<br>`tools/buildcatalog/`<br>`tools/ci/check.sh`<br>`docs/research/build-catalog/INDEX.md`<br>`docs/research/build-catalog/README.md` | - |
-| catalog-necromancer | in-progress | - | `docs/research/build-catalog/necromancer.json`<br>`docs/research/build-catalog/sources-necromancer.md` | - |
-| catalog-amazon | proposed | - | `docs/research/build-catalog/amazon.json`<br>`docs/research/build-catalog/sources-amazon.md` | - |
-| catalog-assassin | proposed | - | `docs/research/build-catalog/assassin.json`<br>`docs/research/build-catalog/sources-assassin.md` | - |
-| catalog-barbarian | proposed | - | `docs/research/build-catalog/barbarian.json`<br>`docs/research/build-catalog/sources-barbarian.md` | - |
-| catalogpal | proposed | - | `docs/research/build-catalog/paladin.json`<br>`docs/research/build-catalog/sources-paladin.md` | - |
-| catalog-druid | proposed | - | `docs/research/build-catalog/druid.json`<br>`docs/research/build-catalog/sources-druid.md` | - |
-| catalog-sorceress | proposed | - | `docs/research/build-catalog/sorceress.json`<br>`docs/research/build-catalog/sources-sorceress.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |

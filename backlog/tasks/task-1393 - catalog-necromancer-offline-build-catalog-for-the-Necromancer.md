@@ -1,10 +1,11 @@
 ---
 id: TASK-1393
 title: 'catalog-necromancer: offline build catalog for the Necromancer'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:17:00Z'
+updated_date: '2026-11-30T19:04:00Z'
 labels:
   - docs
   - research
