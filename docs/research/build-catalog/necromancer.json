@@ -1,0 +1,2905 @@
+[
+  {
+    "id": "necromancer-bone-spear-prison",
+    "class": "Necromancer",
+    "name": "Bone Spear / Bone Prison Necromancer",
+    "aliases": [
+      "Bonemancer",
+      "Bone Necromancer",
+      "Bone Spear Necro"
+    ],
+    "summary": "Magic-damage caster: Bone Spear pierces lines of monsters, Bone Prison and Bone Wall keep packs boxed in, Teeth and Bone Spirit are synergies, Corpse Explosion handles crowds. Safe and beginner friendly but needs a respec after the leveling Teeth line.",
+    "roles": [
+      "clear",
+      "farm",
+      "boss",
+      "hardcore",
+      "mf"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "ranged",
+      "caster",
+      "magic",
+      "bone",
+      "fire",
+      "physical",
+      "curse",
+      "tanky",
+      "teleport",
+      "mana-hungry",
+      "late-online"
+    ],
+    "leveling_viability": 2,
+    "bot_suitability": {
+      "score": 3,
+      "notes": "Bone Spear is a line projectile like Fire Bolt, easy to drive; Bone Prison and Bone Wall are ground casts that can trap the Necromancer, Corpse Explosion needs a corpse target and Amplify Damage first. Needs the clvl 18 and clvl 24 skill gates and a respec out of Teeth; no live proof for any Necromancer skill (capability rows are S)."
+    },
+    "gear_dependence": "medium",
+    "respec": "one",
+    "online_clvl": 18,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 5,
+        "skills": [
+          "Teeth"
+        ],
+        "note": "Use the starter wand Raise Skeleton at clvl 1, then Teeth from clvl 2 (plus the Den of Evil point); Energy or Vitality for stats (sources differ)."
+      },
+      {
+        "clvl_from": 6,
+        "clvl_to": 12,
+        "skills": [
+          "Clay Golem",
+          "Teeth",
+          "Amplify Damage",
+          "Iron Maiden"
+        ],
+        "note": "Clay Golem 1 at 6, Teeth to 10, Amplify Damage 11, Iron Maiden 12 (the Normal boss trick: Iron Maiden then re-summon the golem beside the boss). Put these into Teeth instead if a +Teeth wand was bought."
+      },
+      {
+        "clvl_from": 13,
+        "clvl_to": 17,
+        "skills": [
+          "Teeth",
+          "Corpse Explosion"
+        ],
+        "note": "Teeth to about 15 plus 1 Corpse Explosion at Radament; Maxroll alternative takes Bone Armor 14, Bone Wall 15-16, Corpse Explosion 17."
+      },
+      {
+        "clvl_from": 18,
+        "clvl_to": 28,
+        "skills": [
+          "Bone Spear"
+        ],
+        "note": "All points into Bone Spear once available; Stealth, Lore and a Teleport staff are the gear targets before Nightmare."
+      },
+      {
+        "clvl_from": 28,
+        "clvl_to": 75,
+        "skills": [
+          "Bone Spear",
+          "Bone Prison",
+          "Bone Wall",
+          "Bone Spirit",
+          "Teeth"
+        ],
+        "note": "Respec point (end of Normal or into Nightmare): spend the Teeth points on Bone Prison (clvl 24 gate), Bone Wall and later Bone Spirit (clvl 30 gate). In the D2R guides this is the first of three respecs; 1.14d has one free respec."
+      }
+    ],
+    "endgame_allocation": {
+      "Bone Spear": 20,
+      "Bone Prison": 20,
+      "Bone Wall": 20,
+      "Bone Spirit": 20,
+      "Teeth": 20,
+      "Clay Golem": 1,
+      "Decrepify": 1,
+      "Life Tap": 1,
+      "Corpse Explosion": 1,
+      "Amplify Damage": 1,
+      "Bone Armor": 1
+    },
+    "stats": {
+      "strength": "Enough to wear gear (about 150 total on the Icy Veins page).",
+      "dexterity": "Gear only; the hardcore variant buys Dexterity for 75% block (Maxroll gives about 171 at clvl 99).",
+      "vitality": "All remaining points.",
+      "energy": "None (mana from gear, Insight mercenary or golem, potions)."
+    },
+    "key_gear": [
+      "+Bone Spear wand (white wand or rare)",
+      "Spirit Monarch or Homunculus with Faster Cast Rate",
+      "Enigma (Teleport)",
+      "Harlequin Crest or Necromancer circlet with Faster Cast Rate",
+      "Call to Arms on weapon swap",
+      "Ancients' Pledge or Rhyme-class resist shield early"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      },
+      {
+        "name": "Spirit",
+        "ladder_only": false
+      },
+      {
+        "name": "Call to Arms",
+        "ladder_only": false
+      },
+      {
+        "name": "Heart of the Oak",
+        "ladder_only": false
+      },
+      {
+        "name": "Insight (mercenary)",
+        "ladder_only": false
+      },
+      {
+        "name": "Treachery (mercenary)",
+        "ladder_only": false
+      },
+      {
+        "name": "Stealth",
+        "ladder_only": false
+      },
+      {
+        "name": "Ancients' Pledge",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Desert Guard (Holy Freeze or Might, Nightmare) with Insight or Reaper's Toll, Fortitude or Treachery, Andariel's Visage; acts as tank and Meditation source.",
+    "strengths": [
+      "Magic damage that most monsters resist little",
+      "Three damage types with Corpse Explosion",
+      "Bone Armor, Prison and block make it very safe",
+      "Single-skill pierce works in corridors"
+    ],
+    "weaknesses": [
+      "Weak damage until clvl 18 and until +skills gear",
+      "High action count per kill",
+      "Few magic immunes still exist",
+      "Prison can box the player in without Teleport"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll Bone Spear Necromancer (S16)",
+        "url": "https://maxroll.gg/d2/guides/bone-spear-necromancer",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Icy Veins Bone Necromancer",
+        "url": "https://www.icy-veins.com/d2/bone-necromancer-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Almar's Guides Bonemancer",
+        "url": "https://almarsguides.com/Computer/Games/Diablo2/Builds/Necromancer/Builds/PoisonandBone/Bonemancer/",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Arreat Summit, Necromancer Strategy (Blizzard)",
+        "url": "https://classic.battle.net/diablo2exp/classes/necromancerstrat.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "Maxroll, Icy Veins and Almar's agree on the skill set (Bone Spear, Prison, Wall, Spirit, Teeth maxed); Almar's calls it the highest-damage Necromancer. Maxroll adds Decrepify and Life Tap singles and Starter/Standard/Hardcore gear sets. D2R-only content in the source (flagged, not part of the 1.14d plan): Sunder Charms, Terror Zones, Rotting Fissure/Flame Rift/Bone Break charm swaps, 3 respecs via Token of Absolution."
+  },
+  {
+    "id": "necromancer-teeth-bone-spear-leveler",
+    "class": "Necromancer",
+    "name": "Teeth to Bone Spear Leveler",
+    "aliases": [
+      "Bone Necromancer leveling",
+      "Teeth Necro",
+      "Necro leveling spine"
+    ],
+    "summary": "The leveling line every guide shares: Teeth from clvl 2, one Clay Golem at 6, single points in Amplify Damage, Iron Maiden and Corpse Explosion, then all into Bone Spear from clvl 18. Reaches Nightmare before any respec.",
+    "roles": [
+      "leveling"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "normal",
+      "nightmare"
+    ],
+    "tags": [
+      "ranged",
+      "caster",
+      "magic",
+      "bone",
+      "summoner",
+      "early-online",
+      "mana-hungry",
+      "budget"
+    ],
+    "leveling_viability": 4,
+    "bot_suitability": {
+      "score": 4,
+      "notes": "Teeth and Bone Spear are projectile casts (same driver shape as Fire Bolt); Clay Golem is a 1-point recast. Maxroll notes Teeth hits one target per tooth (no shotgun re-hit). Mana is the weak point: sources buy no Energy, so potion use matters; Iron Maiden boss trick needs a golem recast loop."
+    },
+    "gear_dependence": "low",
+    "respec": "none",
+    "online_clvl": 2,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 5,
+        "skills": [
+          "Teeth"
+        ],
+        "note": "Use the starter wand Raise Skeleton at clvl 1, then Teeth from clvl 2 (plus the Den of Evil point); Energy or Vitality for stats (sources differ)."
+      },
+      {
+        "clvl_from": 6,
+        "clvl_to": 12,
+        "skills": [
+          "Clay Golem",
+          "Teeth",
+          "Amplify Damage",
+          "Iron Maiden"
+        ],
+        "note": "Clay Golem 1 at 6, Teeth to 10, Amplify Damage 11, Iron Maiden 12 (the Normal boss trick: Iron Maiden then re-summon the golem beside the boss). Put these into Teeth instead if a +Teeth wand was bought."
+      },
+      {
+        "clvl_from": 13,
+        "clvl_to": 17,
+        "skills": [
+          "Teeth",
+          "Corpse Explosion"
+        ],
+        "note": "Teeth to about 15 plus 1 Corpse Explosion at Radament; Maxroll alternative takes Bone Armor 14, Bone Wall 15-16, Corpse Explosion 17."
+      },
+      {
+        "clvl_from": 18,
+        "clvl_to": 28,
+        "skills": [
+          "Bone Spear"
+        ],
+        "note": "All points into Bone Spear once available; Stealth, Lore and a Teleport staff are the gear targets before Nightmare."
+      }
+    ],
+    "endgame_allocation": {
+      "Bone Spear": 11,
+      "Teeth": 15,
+      "Clay Golem": 1,
+      "Amplify Damage": 1,
+      "Iron Maiden": 1,
+      "Corpse Explosion": 1
+    },
+    "stats": {
+      "strength": "5 points at clvl 9-10 and 12-13 (Maxroll), more for Stealth gear at 17-21.",
+      "dexterity": "None.",
+      "vitality": "The rest; Maxroll puts clvl 2-3 into Energy.",
+      "energy": "Energy early only if at all; mana potions carry the build."
+    },
+    "key_gear": [
+      "+2/+3 Teeth wand from Akara (about 3,500 / 5,500 gold on the Maxroll page)",
+      "Stealth in a 2-socket armour",
+      "Gemmed helm or Ral helm",
+      "Ring and Amulet of the Apprentice for Faster Cast Rate",
+      "Staff of Teleportation by clvl 24 (Maxroll)"
+    ],
+    "runewords": [
+      {
+        "name": "Stealth",
+        "ladder_only": false
+      },
+      {
+        "name": "Lore",
+        "ladder_only": false
+      },
+      {
+        "name": "Leaf",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Desert Guard (Normal hire, Defiance or Prayer per the prior repo research, U); the guides give no Normal merc choice and move to Might or Holy Freeze in Nightmare.",
+    "strengths": [
+      "One skill carries Normal",
+      "Needs no respec to reach clvl 26-28",
+      "Clay Golem plus Iron Maiden beats Normal act bosses"
+    ],
+    "weaknesses": [
+      "Mana hungry early",
+      "Slightly low damage before Bone Spear",
+      "Teeth falls off in Acts 4 and 5"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Icy Veins Necromancer Fastest Leveling",
+        "url": "https://www.icy-veins.com/d2/necromancer-fastest-leveling-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Icy Veins Bone Necromancer",
+        "url": "https://www.icy-veins.com/d2/bone-necromancer-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Maxroll Necromancer Leveling (S16)",
+        "url": "https://maxroll.gg/d2/guides/necromancer-leveling",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Almar's Guides Bone Necromancer levels 1-30",
+        "url": "https://almarsguides.com/Computer/Games/Diablo2/Builds/Necromancer/Builds/PoisonandBone/Levels1-30/",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Almar's Guides Bone Necromancer Starting Guide",
+        "url": "https://www.almarsguides.com/Computer/Games/Diablo2/Builds/Necromancer/StartingOut",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "Icy Veins (Teeth to 15, Spear from 18) and Maxroll (Bone Armor 14, Wall 15-16, Spear 18) disagree only on clvl 14-17; Almar's is a lighter variant (3 Raise Skeleton early, 12 Teeth then Bone Spear 8 by clvl 30, Bone Prison 4). Almar's also notes AFK-leveling on Fallen packs with Summoner leveling. Maxroll's Normal plan ends at clvl 26 with one respec in the D2R text."
+  },
+  {
+    "id": "necromancer-summoner-skeleton-ce",
+    "class": "Necromancer",
+    "name": "Summoner Necromancer (Skeleton Army + Corpse Explosion)",
+    "aliases": [
+      "Summon Necro",
+      "Fishymancer (modern)",
+      "Skelemancer"
+    ],
+    "summary": "Raise Skeleton and Skeleton Mastery to 20 with Corpse Explosion, Bone Prison and Bone Wall; Revive, Iron Golem and curses (Amplify Damage, Decrepify, Lower Resist) as 1-point extras. Nearly untouchable behind minions but slow to ramp.",
+    "roles": [
+      "clear",
+      "farm",
+      "boss",
+      "uber",
+      "hardcore"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "summoner",
+      "curse",
+      "tanky",
+      "physical",
+      "fire",
+      "bone",
+      "teleport",
+      "late-online",
+      "mana-hungry"
+    ],
+    "leveling_viability": 3,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Needs corpse targeting, minion counting and recast, curse refresh timers and Teleport positioning; none exists in the repo and no summon capability has run live. Skeletons need fresh corpses, so a wipe in a clean area stalls the bot."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 24,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 12,
+        "skills": [
+          "Raise Skeleton",
+          "Skeleton Mastery",
+          "Clay Golem",
+          "Amplify Damage"
+        ],
+        "note": "Icy Veins early plan: 1 Raise Skeleton, 1 Amplify Damage, 1 Skeleton Mastery, 3 more Raise Skeleton, 1 Clay Golem, then all Raise Skeleton to clvl 12."
+      },
+      {
+        "clvl_from": 12,
+        "clvl_to": 27,
+        "skills": [
+          "Raise Skeleton",
+          "Golem Mastery",
+          "Summon Resist"
+        ],
+        "note": "Golem Mastery 1 at 12, Raise Skeleton until 24, Summon Resist 1 at 24, rest Skeleton Mastery. Maxroll instead levels with Teeth/Bone Spear and respecs at the end of Normal."
+      },
+      {
+        "clvl_from": 28,
+        "clvl_to": 75,
+        "skills": [
+          "Raise Skeleton",
+          "Skeleton Mastery",
+          "Corpse Explosion",
+          "Bone Prison",
+          "Bone Wall",
+          "Revive",
+          "Iron Golem"
+        ],
+        "note": "Respec into the summoner tree (Maxroll flow); Revive and Iron Golem unlock at clvl 30 and 24."
+      }
+    ],
+    "endgame_allocation": {
+      "Raise Skeleton": 20,
+      "Skeleton Mastery": 20,
+      "Corpse Explosion": 20,
+      "Bone Prison": 20,
+      "Bone Wall": 20,
+      "Iron Golem": 1,
+      "Summon Resist": 1,
+      "Decrepify": 1,
+      "Dim Vision": 1,
+      "Lower Resist": 1,
+      "Revive": 1,
+      "Amplify Damage": 1,
+      "Clay Golem": 1
+    },
+    "stats": {
+      "strength": "Enough for gear (Maxroll 25 points; about 150 total on Icy Veins).",
+      "dexterity": "Gear only, or about 128 at clvl 99 for max block in the hardcore variant.",
+      "vitality": "All the rest.",
+      "energy": "None."
+    },
+    "key_gear": [
+      "Enigma (Teleport) or Staff of Teleportation on swap",
+      "Call to Arms on swap",
+      "Harlequin Crest",
+      "Spirit Monarch with 35% Faster Cast Rate",
+      "Mara's Kaleidoscope",
+      "Summoning skiller charms",
+      "Insight on the mercenary or Iron Golem"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      },
+      {
+        "name": "Beast",
+        "ladder_only": false
+      },
+      {
+        "name": "Call to Arms",
+        "ladder_only": false
+      },
+      {
+        "name": "Spirit",
+        "ladder_only": false
+      },
+      {
+        "name": "Insight",
+        "ladder_only": false
+      },
+      {
+        "name": "Infinity (mercenary)",
+        "ladder_only": false
+      },
+      {
+        "name": "Ancients' Pledge",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Nightmare Might (offensive) Desert Guard, not Holy Freeze (cold shatters corpses); Infinity or Pride polearm, Fortitude, Andariel's Visage.",
+    "strengths": [
+      "Safest endgame Necromancer when geared",
+      "Revive tanks bosses",
+      "Wide farming range (uber and act bosses at higher gear)"
+    ],
+    "weaknesses": [
+      "Slow to ramp",
+      "Gear dependent",
+      "Minions get stuck after Teleport and need positioning",
+      "Needs corpses"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll Summoner Necromancer (S16)",
+        "url": "https://maxroll.gg/d2/guides/summoner-necromancer-guide",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Icy Veins Summoner Necromancer",
+        "url": "https://www.icy-veins.com/d2/summoner-necromancer-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Icy Veins Summoner Necromancer skills page",
+        "url": "https://www.icy-veins.com/d2/summoner-necromancer-build-skills",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Arreat Summit, Necromancer Strategy (Blizzard)",
+        "url": "https://classic.battle.net/diablo2exp/classes/necromancerstrat.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "Arreat Summit confirms golems and curses as the core support and that some life and gold-find mods do not trigger on minion kills. Maxroll variants are Starter, Standard, Damage/Ubers, Hardcore. Revive and Iron Golem are D2R-text recommendations but exist in 1.14d. D2R-only content in the source (flagged, not part of the 1.14d plan): Sunder Charms, Terror Zones, Rotting Fissure/Flame Rift/Bone Break charm swaps, 3 respecs via Token of Absolution."
+  },
+  {
+    "id": "necromancer-fishymancer",
+    "class": "Necromancer",
+    "name": "Fishymancer (Skeleton Warriors + Corpse Explosion, no-respec)",
+    "aliases": [
+      "Skelemancer",
+      "Fishy",
+      "Nightfish's summoner"
+    ],
+    "summary": "Skeleton Warriors and Skeleton Mastery to 20 plus Corpse Explosion to 20 with one Amplify Damage, Decrepify, Clay Golem, Golem Mastery and Summon Resist. The early build is the late build, so it needs no respec and little gear.",
+    "roles": [
+      "leveling",
+      "farm",
+      "mf",
+      "hardcore",
+      "clear"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "normal",
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "summoner",
+      "curse",
+      "tanky",
+      "physical",
+      "fire",
+      "no-respec",
+      "budget",
+      "early-online",
+      "teleport"
+    ],
+    "leveling_viability": 4,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Needs fresh corpses to raise the skeletons, a mercenary or the player to make the first corpse, Amplify Damage refresh and Corpse Explosion targeting; none of these patterns exists in the repo. Cheap to level (no respec, no stat dump) but the minion tracking is the hard part."
+    },
+    "gear_dependence": "low",
+    "respec": "none",
+    "online_clvl": 6,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 24,
+        "skills": [
+          "Raise Skeleton",
+          "Skeleton Mastery",
+          "Amplify Damage",
+          "Corpse Explosion"
+        ],
+        "note": "1 Raise Skeleton early in Act 1, 1 Amplify Damage, max Raise Skeleton then Skeleton Mastery then Corpse Explosion (Teeth is its prerequisite); Almar's early advice also opens with 3 Summon Skeleton."
+      },
+      {
+        "clvl_from": 24,
+        "clvl_to": 30,
+        "skills": [
+          "Decrepify",
+          "Clay Golem",
+          "Summon Resist"
+        ],
+        "note": "Decrepify (clvl 24) is the key point for Normal Duriel; Summon Resist before Normal Diablo."
+      }
+    ],
+    "endgame_allocation": {
+      "Raise Skeleton": 20,
+      "Skeleton Mastery": 20,
+      "Corpse Explosion": 20,
+      "Clay Golem": 1,
+      "Golem Mastery": 1,
+      "Summon Resist": 1,
+      "Amplify Damage": 1,
+      "Decrepify": 1
+    },
+    "stats": {
+      "strength": "Minimum to wear gear (first 36 points for ring mail, then only what gear needs).",
+      "dexterity": "Minimum for gear (the original HC guide kept 75% block, about 200 Dex).",
+      "vitality": "All extra points, keep about 30 spare.",
+      "energy": "None."
+    },
+    "key_gear": [
+      "+Raise Skeleton or +Skeleton Mastery wand",
+      "Teleport charge staff on swap",
+      "Faster Hit Recovery to the 56% or 86% breakpoint",
+      "Max resists, especially fire and lightning",
+      "Heart of the Oak, Beast, Arm of King Leoric (twinked)"
+    ],
+    "runewords": [
+      {
+        "name": "Heart of the Oak",
+        "ladder_only": false
+      },
+      {
+        "name": "Beast",
+        "ladder_only": false
+      },
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      },
+      {
+        "name": "Spirit",
+        "ladder_only": false
+      },
+      {
+        "name": "Rhyme",
+        "ladder_only": false
+      },
+      {
+        "name": "Insight (mercenary)",
+        "ladder_only": false
+      },
+      {
+        "name": "Treachery (mercenary)",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Nightmare Offensive (Might) Desert Guard; for Normal any Act 2 hire (the author leans to Combat for Prayer). Insight or Infinity polearm, Treachery, Andariel's Visage.",
+    "strengths": [
+      "Can finish the game with minimal gear",
+      "Amplify Damage breaks physical immunity for the minions",
+      "Strong magic-find runner (Pit, World Stone Keep)"
+    ],
+    "weaknesses": [
+      "Poor act-boss runner",
+      "Mercenary is the first-corpse source",
+      "Skeletons are slow to rebuild after a wipe"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Fishymancer Starter Guide (2021)",
+        "url": "https://www.purediablo.com/strategy/necromancer-fishymancer-build-guide",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Icy Veins Summoner Necromancer",
+        "url": "https://www.icy-veins.com/d2/summoner-necromancer-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Icy Veins Summoner Necromancer skills page",
+        "url": "https://www.icy-veins.com/d2/summoner-necromancer-build-skills",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "PureDiablo guide is written for 1.13/1.14-era play (updates the 1.10 original by Nightfish). Two key sticking points called out by the author: Decrepify before Normal Duriel (clvl 24) and Summon Resist before Normal Diablo. Skill gates for Decrepify and Corpse Explosion come from the repo capability table (S)."
+  },
+  {
+    "id": "necromancer-poison-nova-ce",
+    "class": "Necromancer",
+    "name": "Poison Nova / Corpse Explosion Necromancer",
+    "aliases": [
+      "Poison Necro",
+      "Novamancer",
+      "PN Necro",
+      "King of AoE"
+    ],
+    "summary": "Poison Nova opens, Corpse Explosion finishes; Poison Dagger and Poison Explosion are the synergies, Lower Resist and Amplify Damage the curses. Top-tier density clearer for the Pit but bad on bosses and gear hungry.",
+    "roles": [
+      "farm",
+      "clear",
+      "mf"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "poison",
+      "fire",
+      "physical",
+      "curse",
+      "teleport",
+      "kiting",
+      "mana-hungry",
+      "late-online",
+      "glass-cannon"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 3,
+      "notes": "Poison Nova is a self-centred nova (cast, reposition) with a four-cast rotation (Lower Resist, Poison Nova, Amplify Damage, Corpse Explosion) and two curse timers. d2d may re-hit monsters with nova skills as it does for Frost Nova; unchecked for Poison Nova. Needs clvl 30 and a respec."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 29,
+        "skills": [
+          "Teeth",
+          "Bone Spear",
+          "Corpse Explosion"
+        ],
+        "note": "Level as the Teeth to Bone Spear Necromancer (both Icy Veins and Maxroll)."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 75,
+        "skills": [
+          "Poison Nova",
+          "Poison Explosion",
+          "Poison Dagger",
+          "Corpse Explosion",
+          "Lower Resist"
+        ],
+        "note": "Respec at clvl 30 (Poison Nova gate) into the poison line, then 1-point supports."
+      }
+    ],
+    "endgame_allocation": {
+      "Poison Nova": 20,
+      "Poison Explosion": 20,
+      "Poison Dagger": 20,
+      "Corpse Explosion": 20,
+      "Amplify Damage": 1,
+      "Lower Resist": 1,
+      "Bone Armor": 1,
+      "Skeleton Mastery": 1,
+      "Revive": 1,
+      "Golem Mastery": 1,
+      "Summon Resist": 1,
+      "Iron Golem": 1
+    },
+    "stats": {
+      "strength": "Gear only.",
+      "dexterity": "Gear only.",
+      "vitality": "All remaining.",
+      "energy": "None."
+    },
+    "key_gear": [
+      "Death's Web with a poison facet",
+      "Trang-Oul's Wing or Homunculus",
+      "Bramble (damage) or Enigma (speed)",
+      "Harlequin Crest",
+      "Trang-Oul's Claws",
+      "Mara's Kaleidoscope",
+      "Infinity on the mercenary (-fire resist for Corpse Explosion)"
+    ],
+    "runewords": [
+      {
+        "name": "Bramble",
+        "ladder_only": false
+      },
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      },
+      {
+        "name": "Infinity (mercenary)",
+        "ladder_only": false
+      },
+      {
+        "name": "Insight (Iron Golem)",
+        "ladder_only": false
+      },
+      {
+        "name": "Call to Arms",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Might Desert Guard to make the first corpse fast; Infinity, Fortitude, Andariel's Visage with a Ruby Jewel of Fervor (Starter: Insight, Smoke, Bulwark).",
+    "strengths": [
+      "Three damage types",
+      "No corpse for the first hit",
+      "Pit farmer"
+    ],
+    "weaknesses": [
+      "Weak starter",
+      "Horrible on bosses",
+      "Best-in-slot gear is rare",
+      "Clvl 30 respec needed"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll Poison Nova Necromancer (S16)",
+        "url": "https://maxroll.gg/d2/guides/poison-nova-necromancer",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Icy Veins Poison Necromancer",
+        "url": "https://www.icy-veins.com/d2/poison-necromancer-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Arreat Summit, Necromancer Strategy (Blizzard)",
+        "url": "https://classic.battle.net/diablo2exp/classes/necromancerstrat.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Almar's Guides Bonemancer",
+        "url": "https://almarsguides.com/Computer/Games/Diablo2/Builds/Necromancer/Builds/PoisonandBone/Bonemancer/",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "Maxroll variants: Starter, Standard, Magic Find (Pit); the Damage variant swaps Enigma for Bramble. Immune handling in D2R uses Rotting Fissure/Flame Rift charm swaps. Almar's notes Bramble Thorns boosts poison skill damage (secondary page snippet, S). D2R-only content in the source (flagged, not part of the 1.14d plan): Sunder Charms, Terror Zones, Rotting Fissure/Flame Rift/Bone Break charm swaps, 3 respecs via Token of Absolution."
+  },
+  {
+    "id": "necromancer-poison-nova-pit-mf",
+    "class": "Necromancer",
+    "name": "Poison Nova Pit Magic-Find Necromancer",
+    "aliases": [
+      "Pit runner Necro",
+      "MF Poison Nova"
+    ],
+    "summary": "Poison Nova Necromancer gear tuned for the Pit: low-life monsters allow swapping damage for Magic Find gear, Ist runes and MF charms, while keeping the 125% Faster Cast Rate breakpoint.",
+    "roles": [
+      "mf",
+      "farm"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "poison",
+      "fire",
+      "teleport",
+      "late-online",
+      "glass-cannon"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 3,
+      "notes": "Same skill rotation as Poison Nova CE; the change is gear, so no new driver. Pit-only farming is a route-planner concern, not a skill one."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 29,
+        "skills": [
+          "Teeth",
+          "Bone Spear"
+        ],
+        "note": "As the leveler."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 75,
+        "skills": [
+          "Poison Nova",
+          "Poison Explosion",
+          "Poison Dagger",
+          "Corpse Explosion"
+        ],
+        "note": "Respec at 30 as for the standard Poison Nova."
+      }
+    ],
+    "endgame_allocation": {
+      "Poison Nova": 20,
+      "Poison Explosion": 20,
+      "Poison Dagger": 20,
+      "Corpse Explosion": 20
+    },
+    "stats": {
+      "strength": "Gear only.",
+      "dexterity": "Gear only.",
+      "vitality": "Rest.",
+      "energy": "None."
+    },
+    "key_gear": [
+      "Ist runes in gear sockets",
+      "Small charms with magic find over fungal grand charms",
+      "MF jewelry",
+      "Enigma"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      },
+      {
+        "name": "Infinity (mercenary)",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Same as Poison Nova: Act 2 Might with Infinity, Fortitude, Andariel's Visage.",
+    "strengths": [
+      "Maximum drops per run in the Pit",
+      "Works even at /players 8"
+    ],
+    "weaknesses": [
+      "Pit-only specialist",
+      "Same rare gear need"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll Poison Nova Necromancer (S16)",
+        "url": "https://maxroll.gg/d2/guides/poison-nova-necromancer",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "Maxroll's Magic Find build variant. D2R Pit values are flagged; the area exists in 1.14d."
+  },
+  {
+    "id": "necromancer-corpse-explosion-mercenary-mf",
+    "class": "Necromancer",
+    "name": "Mercenary Corpse Explosion Necromancer (magic find)",
+    "aliases": [
+      "Merc CE Necro",
+      "Corpse Explosion MF Necro"
+    ],
+    "summary": "Damage comes from the mercenary, Amplify Damage and Corpse Explosion; skeletons and Revive only tank, which frees gear slots for Magic Find. Strong Pit and elite-pack hunter, terrible on bosses.",
+    "roles": [
+      "mf",
+      "farm",
+      "clear",
+      "hardcore"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "summoner",
+      "curse",
+      "fire",
+      "physical",
+      "teleport",
+      "late-online",
+      "tanky"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Needs mercenary management (revive, potions, gear), corpse targeting and Amplify Damage refresh; success depends on a well-geared mercenary the bot cannot yet tune. Merc hire and revive are only Experimental in the capability table."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 28,
+        "skills": [
+          "Teeth",
+          "Bone Spear",
+          "Corpse Explosion"
+        ],
+        "note": "Maxroll assumes you arrive at clvl 75 from the leveling guide."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 75,
+        "skills": [
+          "Corpse Explosion",
+          "Raise Skeleton",
+          "Skeleton Mastery",
+          "Bone Prison",
+          "Amplify Damage"
+        ],
+        "note": "Respec into CE, Raise Skeleton, Skeleton Mastery, Bone Prison; Golem Mastery 10-15."
+      }
+    ],
+    "endgame_allocation": {
+      "Corpse Explosion": 20,
+      "Raise Skeleton": 20,
+      "Skeleton Mastery": 20,
+      "Bone Prison": 20,
+      "Golem Mastery": 12,
+      "Amplify Damage": 1,
+      "Bone Armor": 1,
+      "Revive": 1,
+      "Iron Golem": 1,
+      "Summon Resist": 1
+    },
+    "stats": {
+      "strength": "Gear only.",
+      "dexterity": "Gear only.",
+      "vitality": "Rest.",
+      "energy": "None (Insight Iron Golem provides mana regeneration)."
+    },
+    "key_gear": [
+      "Enigma",
+      "Gemmed crystal sword or Spirit Monarch with MF",
+      "Harlequin Crest or Crown of Ages",
+      "Magefist",
+      "Insight Iron Golem"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      },
+      {
+        "name": "Insight",
+        "ladder_only": false
+      },
+      {
+        "name": "Breath of the Dying (mercenary)",
+        "ladder_only": true
+      },
+      {
+        "name": "Spirit",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Might Desert Guard with the highest-damage polearm (Breath of the Dying in the guide, a ladder-only runeword); needs life leech, resists and Cannot Be Frozen.",
+    "strengths": [
+      "Most efficient Necromancer for solo magic finding (source claim)",
+      "No Energy or damage gear needed"
+    ],
+    "weaknesses": [
+      "Horrible boss killer",
+      "Requires Enigma",
+      "Dangerous playstyle",
+      "Bad early starter"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll Mercenary Corpse Explosion Necromancer (S11, archived)",
+        "url": "https://maxroll.gg/d2/guides/corpse-explosion-necromancer",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "Maxroll Season 11 page, archived. Hardcore variant adds Bone Armor points, 39-50% damage reduction, Ber-socketed helms. D2R-only content in the source (flagged, not part of the 1.14d plan): Sunder Charms, Terror Zones, Rotting Fissure/Flame Rift/Bone Break charm swaps, 3 respecs via Token of Absolution."
+  },
+  {
+    "id": "necromancer-hardcore-bone-armor-block",
+    "class": "Necromancer",
+    "name": "Hardcore Necromancer (Bone Armor + block, overcapped resists)",
+    "aliases": [
+      "HC Necro"
+    ],
+    "summary": "Hardcore settings of the Bone Spear and Summoner builds: resists overcapped to survive Conviction, 75% block, fast block and hit recovery, up to 50% damage reduction, Bone Armor and Bone Prison for control.",
+    "roles": [
+      "hardcore",
+      "farm"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "tanky",
+      "shield",
+      "bone",
+      "summoner",
+      "late-online"
+    ],
+    "leveling_viability": 3,
+    "bot_suitability": {
+      "score": 3,
+      "notes": "Same skill drivers as the parent builds; the change is gear and Dexterity, which the plan table handles as data. Hardcore death is permanent, so the bot's risk rules matter more than the skill choice."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 24,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 28,
+        "skills": [
+          "Teeth",
+          "Bone Spear"
+        ],
+        "note": "As the leveler."
+      },
+      {
+        "clvl_from": 28,
+        "clvl_to": 75,
+        "skills": [
+          "Bone Spear",
+          "Bone Prison",
+          "Bone Armor"
+        ],
+        "note": "Parent build allocation with extra Bone Armor points taken from Golem Mastery."
+      }
+    ],
+    "endgame_allocation": {
+      "Bone Spear": 20,
+      "Bone Prison": 20,
+      "Bone Wall": 20,
+      "Bone Armor": 5
+    },
+    "stats": {
+      "strength": "Gear only.",
+      "dexterity": "About 171 (Bone Spear, shield) or 128 (Summoner) at clvl 99 for 75% block; less at lower levels.",
+      "vitality": "Rest.",
+      "energy": "None."
+    },
+    "key_gear": [
+      "Homunculus or Stormshield for block and damage reduction",
+      "Crown of Ages with Ber runes (39% damage reduction)",
+      "Overcapped resists about 120%",
+      "Shimmering vita small charms over luck"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      },
+      {
+        "name": "Ancients' Pledge",
+        "ladder_only": false
+      },
+      {
+        "name": "Spirit",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Holy Freeze or Might with Insight, Treachery, Andariel's Visage; keep him alive with potions.",
+    "strengths": [
+      "Robust against Conviction and physical bursts"
+    ],
+    "weaknesses": [
+      "Lower damage than the standard gear",
+      "Dexterity investment"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll Bone Spear Necromancer (S16)",
+        "url": "https://maxroll.gg/d2/guides/bone-spear-necromancer",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Maxroll Summoner Necromancer (S16)",
+        "url": "https://maxroll.gg/d2/guides/summoner-necromancer-guide",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Maxroll Mercenary Corpse Explosion Necromancer (S11, archived)",
+        "url": "https://maxroll.gg/d2/guides/corpse-explosion-necromancer",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "PureDiablo Fishymancer Starter Guide (2021)",
+        "url": "https://www.purediablo.com/strategy/necromancer-fishymancer-build-guide",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "Maxroll hardcore variants for Bone Spear, Summoner and Merc CE; PureDiablo's Fishymancer author disagrees with the original HC advice to keep 75% block (prefers Faster Hit Recovery to the 86% breakpoint). Treated as DISAGREE on the Dexterity investment; the confidence is CONSENSUS for the damage-reduction and resist ideas."
+  },
+  {
+    "id": "necromancer-starter-bone-spear-budget",
+    "class": "Necromancer",
+    "name": "Starter Bone Spear Necromancer (budget gear)",
+    "aliases": [
+      "Budget Bonemancer",
+      "Starter Necro"
+    ],
+    "summary": "Minimum gear set for the Bone Spear build: about +5 all skills, the 75% Faster Cast Rate breakpoint, Ancients' Pledge for resists, a Teleport staff on the weapon swap, Talrasha-style mercenary gear. Enough for all starter farming areas.",
+    "roles": [
+      "leveling",
+      "farm",
+      "clear"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "ranged",
+      "caster",
+      "bone",
+      "budget",
+      "teleport",
+      "early-online"
+    ],
+    "leveling_viability": 3,
+    "bot_suitability": {
+      "score": 3,
+      "notes": "Same Bone Spear driver; budget gear only changes the plan data."
+    },
+    "gear_dependence": "medium",
+    "respec": "one",
+    "online_clvl": 24,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 5,
+        "skills": [
+          "Teeth"
+        ],
+        "note": "Use the starter wand Raise Skeleton at clvl 1, then Teeth from clvl 2 (plus the Den of Evil point); Energy or Vitality for stats (sources differ)."
+      },
+      {
+        "clvl_from": 6,
+        "clvl_to": 12,
+        "skills": [
+          "Clay Golem",
+          "Teeth",
+          "Amplify Damage",
+          "Iron Maiden"
+        ],
+        "note": "Clay Golem 1 at 6, Teeth to 10, Amplify Damage 11, Iron Maiden 12 (the Normal boss trick: Iron Maiden then re-summon the golem beside the boss). Put these into Teeth instead if a +Teeth wand was bought."
+      },
+      {
+        "clvl_from": 13,
+        "clvl_to": 17,
+        "skills": [
+          "Teeth",
+          "Corpse Explosion"
+        ],
+        "note": "Teeth to about 15 plus 1 Corpse Explosion at Radament; Maxroll alternative takes Bone Armor 14, Bone Wall 15-16, Corpse Explosion 17."
+      },
+      {
+        "clvl_from": 18,
+        "clvl_to": 28,
+        "skills": [
+          "Bone Spear"
+        ],
+        "note": "All points into Bone Spear once available; Stealth, Lore and a Teleport staff are the gear targets before Nightmare."
+      }
+    ],
+    "endgame_allocation": {
+      "Bone Spear": 20,
+      "Bone Prison": 20,
+      "Bone Wall": 20,
+      "Bone Spirit": 20,
+      "Teeth": 20
+    },
+    "stats": {
+      "strength": "Enough for gear.",
+      "dexterity": "Gear only.",
+      "vitality": "Rest.",
+      "energy": "None."
+    },
+    "key_gear": [
+      "Ancients' Pledge shield",
+      "Staff of Teleportation on swap",
+      "Stealth, Lore",
+      "Rare circlet and ring Faster Cast Rate",
+      "Resist charms collected while leveling"
+    ],
+    "runewords": [
+      {
+        "name": "Ancients' Pledge",
+        "ladder_only": false
+      },
+      {
+        "name": "Stealth",
+        "ladder_only": false
+      },
+      {
+        "name": "Lore",
+        "ladder_only": false
+      },
+      {
+        "name": "Treachery (mercenary)",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Desert Guard with Talrasha-style set pieces and Treachery as a tank and Meditation source.",
+    "strengths": [
+      "Affordable",
+      "Resists already overcapped"
+    ],
+    "weaknesses": [
+      "Swapping to Teleport staff drops resists and hit recovery"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll Bone Spear Necromancer (S16)",
+        "url": "https://maxroll.gg/d2/guides/bone-spear-necromancer",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Maxroll Necromancer Leveling (S16)",
+        "url": "https://maxroll.gg/d2/guides/necromancer-leveling",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "Maxroll Starter variant. Gear naming (Talrasha) is a 1.10+ set and exists in 1.14d."
+  },
+  {
+    "id": "necromancer-bone-summon-hybrid-revive",
+    "class": "Necromancer",
+    "name": "Bone / Summon Hybrid (Bone Spear + Revive and golems)",
+    "aliases": [
+      "Bone-Summoner hybrid",
+      "Angst's Bone/Summon"
+    ],
+    "summary": "Maxed bone synergies (Spear or Spirit, Prison, Wall) paired with a modest summon package: 1 point each in Clay Golem, Golem Mastery, Summon Resist, Skeleton Mastery and Revive, or a 20-point Skeleton Mastery plus Revive set. Tanks do the standing, bone does the damage.",
+    "roles": [
+      "clear",
+      "farm",
+      "boss",
+      "hardcore"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "normal",
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "ranged",
+      "caster",
+      "summoner",
+      "magic",
+      "bone",
+      "tanky",
+      "teleport",
+      "mana-hungry"
+    ],
+    "leveling_viability": 3,
+    "bot_suitability": {
+      "score": 3,
+      "notes": "Bone Spear driver plus a handful of summon recasts; Revive is corpse-targeted and mana hungry; the guides stress Teleport to keep revives alive."
+    },
+    "gear_dependence": "medium",
+    "respec": "one",
+    "online_clvl": 24,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 5,
+        "skills": [
+          "Teeth"
+        ],
+        "note": "Use the starter wand Raise Skeleton at clvl 1, then Teeth from clvl 2 (plus the Den of Evil point); Energy or Vitality for stats (sources differ)."
+      },
+      {
+        "clvl_from": 6,
+        "clvl_to": 12,
+        "skills": [
+          "Clay Golem",
+          "Teeth",
+          "Amplify Damage",
+          "Iron Maiden"
+        ],
+        "note": "Clay Golem 1 at 6, Teeth to 10, Amplify Damage 11, Iron Maiden 12 (the Normal boss trick: Iron Maiden then re-summon the golem beside the boss). Put these into Teeth instead if a +Teeth wand was bought."
+      },
+      {
+        "clvl_from": 13,
+        "clvl_to": 17,
+        "skills": [
+          "Teeth",
+          "Corpse Explosion"
+        ],
+        "note": "Teeth to about 15 plus 1 Corpse Explosion at Radament; Maxroll alternative takes Bone Armor 14, Bone Wall 15-16, Corpse Explosion 17."
+      },
+      {
+        "clvl_from": 18,
+        "clvl_to": 28,
+        "skills": [
+          "Bone Spear"
+        ],
+        "note": "All points into Bone Spear once available; Stealth, Lore and a Teleport staff are the gear targets before Nightmare."
+      }
+    ],
+    "endgame_allocation": {
+      "Bone Spear": 20,
+      "Bone Prison": 20,
+      "Bone Wall": 10,
+      "Bone Spirit": 10,
+      "Teeth": 10,
+      "Skeleton Mastery": 20,
+      "Revive": 3,
+      "Raise Skeleton": 3,
+      "Golem Mastery": 5,
+      "Clay Golem": 2,
+      "Summon Resist": 1
+    },
+    "stats": {
+      "strength": "60 to 100 (equip needs).",
+      "dexterity": "Base or enough for gear or block.",
+      "vitality": "All you can spare.",
+      "energy": "Base to 100 depending on gear (1.10-era advice)."
+    },
+    "key_gear": [
+      "Enigma (Teleport)",
+      "+skills wand",
+      "Heart of the Oak or White",
+      "Insight on mercenary",
+      "Lore then Harlequin Crest"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      },
+      {
+        "name": "Heart of the Oak",
+        "ladder_only": false
+      },
+      {
+        "name": "White",
+        "ladder_only": false
+      },
+      {
+        "name": "Insight",
+        "ladder_only": false
+      },
+      {
+        "name": "Spirit",
+        "ladder_only": false
+      },
+      {
+        "name": "Lore",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 offensive Might (Revive/skeleton damage) or a cold Rogue / tank per taste; the 1.10-era text calls the mercenary optional for bone builds.",
+    "strengths": [
+      "Endless tanks plus decent damage",
+      "Less monotonous than pure bone"
+    ],
+    "weaknesses": [
+      "Revive and Spirit are mana hungry",
+      "Lower damage than pure bone"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Bone/Summon Necromancer v2.0 (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/bone-summon-v-2-0",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Almar's Guides Bonemancer",
+        "url": "https://almarsguides.com/Computer/Games/Diablo2/Builds/Necromancer/Builds/PoisonandBone/Bonemancer/",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "PureDiablo's Bone/Summon v2.0 (2006) and the Encyclopedia describe the same shape with different splits; Almar's gives the one-point version (Revive as the 'bread and butter'). Include 'Bone/Confuse/Revives' (Fishgoth) as a related curse-based variant from the Encyclopedia (named only, no detail read, U)."
+  },
+  {
+    "id": "necromancer-poison-revive-skeleton",
+    "class": "Necromancer",
+    "name": "Poison + Revives + Skeletons Necromancer",
+    "aliases": [
+      "Poison summoner hybrid",
+      "Poison / Revive Necro"
+    ],
+    "summary": "Max the poison line (about 60 points), 20 Skeleton Mastery, about 10 Revive, 1-3 Raise Skeleton and Skeletal Mage, 1 point per curse, and small golem points. Revives are the meat shields while poison kills.",
+    "roles": [
+      "clear",
+      "farm"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "poison",
+      "summoner",
+      "curse",
+      "tanky",
+      "teleport",
+      "late-online",
+      "mana-hungry"
+    ],
+    "leveling_viability": 2,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Poison Nova needs clvl 30 and a respec; Revive and curses add corpse targeting and timers."
+    },
+    "gear_dependence": "medium",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 29,
+        "skills": [
+          "Teeth",
+          "Bone Spear",
+          "Corpse Explosion"
+        ],
+        "note": "Standard leveler (UNVERIFIED for this variant; the source gives only the final allocation)."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 75,
+        "skills": [
+          "Poison Nova",
+          "Poison Explosion",
+          "Poison Dagger",
+          "Revive",
+          "Skeleton Mastery"
+        ],
+        "note": "Respec into the poison line plus revives."
+      }
+    ],
+    "endgame_allocation": {
+      "Poison Nova": 20,
+      "Poison Explosion": 20,
+      "Poison Dagger": 20,
+      "Skeleton Mastery": 20,
+      "Revive": 10,
+      "Raise Skeleton": 3,
+      "Skeletal Mage": 3,
+      "Clay Golem": 4,
+      "Golem Mastery": 4,
+      "Summon Resist": 4
+    },
+    "stats": {
+      "strength": "Gear only.",
+      "dexterity": "Gear only; strong tank wanted.",
+      "vitality": "Rest.",
+      "energy": "Base (1.10 text)."
+    },
+    "key_gear": [
+      "Trang-Oul's set pieces (poison and fire skills)",
+      "Bramble (mercenary or self)",
+      "Teleport source for revives"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      },
+      {
+        "name": "Bramble",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Might Desert Guard (1.10 text mentions only the summoner Might merc; poison-specific merc advice UNVERIFIED).",
+    "strengths": [
+      "Strong offense with strong minions",
+      "Many meat shields while poison ticks"
+    ],
+    "weaknesses": [
+      "Revives are unreliable AI",
+      "Skeleton warriors weak in this split"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "Single 1.10-era source (Beatboxer in the Encyclopedia, section 4.1); no 1.14d balance check."
+  },
+  {
+    "id": "necromancer-poison-curse-attract-ce",
+    "class": "Necromancer",
+    "name": "Poison / Curse (Attract + Lower Resist) Necromancer",
+    "aliases": [
+      "Attract Necro"
+    ],
+    "summary": "Poison skills at 41 to 60 points, a few Corpse Explosion points, 10 each in Attract and Lower Resist, and small golem points. Attract pulls monsters onto a cursed target while Lower Resist boosts poison; a challenging low-safety style.",
+    "roles": [
+      "clear"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "poison",
+      "curse",
+      "kiting",
+      "glass-cannon",
+      "late-online"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 1,
+      "notes": "Attract and Lower Resist need curse timing and target choice; the build leaves the player exposed; no Necromancer curse logic exists."
+    },
+    "gear_dependence": "medium",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 30,
+        "clvl_to": 75,
+        "skills": [
+          "Poison Nova",
+          "Poison Explosion",
+          "Lower Resist",
+          "Attract"
+        ],
+        "note": "Standard leveler then respec (UNVERIFIED for this variant)."
+      }
+    ],
+    "endgame_allocation": {
+      "Poison Nova": 20,
+      "Poison Explosion": 20,
+      "Poison Dagger": 10,
+      "Corpse Explosion": 10,
+      "Attract": 10,
+      "Lower Resist": 10,
+      "Clay Golem": 3,
+      "Golem Mastery": 3,
+      "Summon Resist": 3
+    },
+    "stats": {
+      "strength": "Gear only.",
+      "dexterity": "Gear only.",
+      "vitality": "Rest.",
+      "energy": "Base."
+    },
+    "key_gear": [
+      "Trang-Oul's items",
+      "Teleport"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Not specified by the source.",
+    "strengths": [
+      "Curse-driven control"
+    ],
+    "weaknesses": [
+      "Less safe than minion builds",
+      "More hotkeys to manage"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "UNVERIFIED",
+    "notes": "Single 1.10-era description (section 4.2); the author says it is far less safe than minion builds. Kept as a catalog entry for completeness."
+  },
+  {
+    "id": "necromancer-poison-armor-wall-prison",
+    "class": "Necromancer",
+    "name": "Poison + Bone Armor/Wall/Prison Necromancer",
+    "aliases": [
+      "Poison Prison Necro"
+    ],
+    "summary": "50 to 60 poison points, 10-20 each in Bone Wall and Bone Prison, Bone Armor and 1 point in every curse. The original idea was max poison behind strong armor, but secondary damage was lacking, so it needs a good dagger or Bone Spirit.",
+    "roles": [
+      "clear"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "poison",
+      "bone",
+      "tanky",
+      "late-online"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Prison and Wall are self-trapping ground casts; poison alone is slow to kill; needs the clvl 24-30 gates."
+    },
+    "gear_dependence": "medium",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 30,
+        "clvl_to": 75,
+        "skills": [
+          "Poison Nova",
+          "Bone Armor",
+          "Bone Wall",
+          "Bone Prison"
+        ],
+        "note": "Respec after the standard leveler (UNVERIFIED for this variant)."
+      }
+    ],
+    "endgame_allocation": {
+      "Poison Nova": 20,
+      "Poison Explosion": 20,
+      "Poison Dagger": 10,
+      "Bone Wall": 15,
+      "Bone Prison": 15,
+      "Corpse Explosion": 3,
+      "Bone Armor": 1,
+      "Clay Golem": 1,
+      "Golem Mastery": 1,
+      "Summon Resist": 1
+    },
+    "stats": {
+      "strength": "Gear only.",
+      "dexterity": "Gear only.",
+      "vitality": "Rest.",
+      "energy": "Base."
+    },
+    "key_gear": [
+      "High-damage dagger for physical backup",
+      "Marrowwalk (bugged Bone Wall synergy to Bone Armor, 1.10 era)"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Not specified.",
+    "strengths": [
+      "Strong physical shielding"
+    ],
+    "weaknesses": [
+      "Poison as the only attack is slow without top items"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "PureDiablo Necromancer Commandomancer (1.10 era)",
+        "url": "https://www.purediablo.com/?p=1059",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "Encyclopedia section 4.3; the author lists replacing Bone Wall with Bone Spirit as a better caster option. The Commandomancer guide (same site) says the Poison Dagger bug no longer works, so Marrowwalk-style tricks in 1.10 text may be stale for 1.14d (U)."
+  },
+  {
+    "id": "necromancer-poison-dagger-melee",
+    "class": "Necromancer",
+    "name": "Poison Dagger Necromancer (Daggermancer)",
+    "aliases": [
+      "Daggermancer",
+      "Poison dagger Necro"
+    ],
+    "summary": "Poison Dagger enchants a held dagger with poison and uses it for melee or close casting; points go into Poison Dagger, Poison Explosion and Poison Nova plus Bone Armor/Wall/Prison and curses. Challenge style with attack rating and hit-recovery limits.",
+    "roles": [
+      "clear"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "normal",
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "melee",
+      "poison",
+      "physical",
+      "curse",
+      "tanky",
+      "kiting",
+      "glass-cannon"
+    ],
+    "leveling_viability": 2,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "A melee-range poison cast is not a driver in the repo; the build relies on a good dagger and fast hit recovery. UNVERIFIED how Poison Dagger behaves under d2d."
+    },
+    "gear_dependence": "high",
+    "respec": "none",
+    "online_clvl": 1,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 30,
+        "skills": [
+          "Poison Dagger"
+        ],
+        "note": "Poison Dagger is clvl 1 in classic (U, from memory; check the capability row); the source offers only a final allocation."
+      }
+    ],
+    "endgame_allocation": {
+      "Poison Dagger": 20,
+      "Poison Explosion": 15,
+      "Poison Nova": 15,
+      "Bone Wall": 10,
+      "Bone Prison": 10,
+      "Corpse Explosion": 5,
+      "Bone Armor": 1,
+      "Amplify Damage": 5
+    },
+    "stats": {
+      "strength": "Gear.",
+      "dexterity": "Gear.",
+      "vitality": "Rest.",
+      "energy": "Base."
+    },
+    "key_gear": [
+      "Poison-boosting dagger (Death's Web in later guides)",
+      "Fast hit recovery"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Not specified.",
+    "strengths": [
+      "Strong poison scaling with the dagger"
+    ],
+    "weaknesses": [
+      "Attack rating, attack speed and hit recovery issues",
+      "Not practical as the main plan"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Icy Veins Poison Necromancer",
+        "url": "https://www.icy-veins.com/d2/poison-necromancer-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      }
+    ],
+    "confidence": "UNVERIFIED",
+    "notes": "From the Encyclopedia section 4.6 (described as powerful but not the most practical) and the modern Poison Dagger synergy; no full written build page in the sources read."
+  },
+  {
+    "id": "necromancer-poison-skeleton-hybrid",
+    "class": "Necromancer",
+    "name": "Poison Nova + Skeletons Necromancer",
+    "aliases": [
+      "Poison Skeleton"
+    ],
+    "summary": "Poison Dagger, Poison Explosion and Poison Nova plus Raise Skeleton and 10-20 Skeleton Mastery, small golem points and 10 curse points; skeletons tank while physical and poison damage stack.",
+    "roles": [
+      "clear",
+      "farm"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "caster",
+      "poison",
+      "summoner",
+      "curse",
+      "tanky",
+      "late-online"
+    ],
+    "leveling_viability": 2,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Combines nova casting with minion upkeep; Poison Nova gate at 30."
+    },
+    "gear_dependence": "medium",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 29,
+        "skills": [
+          "Raise Skeleton",
+          "Skeleton Mastery",
+          "Corpse Explosion"
+        ],
+        "note": "Skelemancer style leveling is an option (UNVERIFIED for this variant)."
+      },
+      {
+        "clvl_from": 30,
+        "clvl_to": 75,
+        "skills": [
+          "Poison Nova",
+          "Poison Explosion",
+          "Poison Dagger"
+        ],
+        "note": "Poison line after clvl 30."
+      }
+    ],
+    "endgame_allocation": {
+      "Poison Dagger": 15,
+      "Poison Explosion": 12,
+      "Poison Nova": 20,
+      "Raise Skeleton": 17,
+      "Skeleton Mastery": 15,
+      "Corpse Explosion": 3,
+      "Bone Armor": 1,
+      "Skeletal Mage": 2,
+      "Revive": 3,
+      "Clay Golem": 3,
+      "Golem Mastery": 3,
+      "Summon Resist": 3
+    },
+    "stats": {
+      "strength": "Gear only.",
+      "dexterity": "Gear only.",
+      "vitality": "Rest.",
+      "energy": "Base."
+    },
+    "key_gear": [
+      "Trang-Oul's items",
+      "Teleport"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Might Desert Guard (generic).",
+    "strengths": [
+      "Solid tanks with both physical and poison damage"
+    ],
+    "weaknesses": [
+      "Point split dilutes both lines"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "UNVERIFIED",
+    "notes": "Numbers are the mid-points of the ranges in the 1.10-era source (4.4); the author says the ideal split was not found."
+  },
+  {
+    "id": "necromancer-overlord-golem-summoner",
+    "class": "Necromancer",
+    "name": "Overlord / Golem Summoner",
+    "aliases": [
+      "Overlord",
+      "Golemancer",
+      "Golem Necro"
+    ],
+    "summary": "A pure summoner built on golems and curses: Golem Mastery with Iron Golem (made from a good item) or a Fire Golem, Skeleton or Revive support and curses for a first corpse. Strong tanking, no direct damage outside Corpse Explosion.",
+    "roles": [
+      "clear",
+      "boss"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "summoner",
+      "curse",
+      "tanky",
+      "teleport",
+      "late-online"
+    ],
+    "leveling_viability": 2,
+    "bot_suitability": {
+      "score": 1,
+      "notes": "Golems need item sacrifice (Iron Golem) and recast; no direct damage; corpse and curse logic absent; the Fire Golem needs clvl 30."
+    },
+    "gear_dependence": "high",
+    "respec": "none",
+    "online_clvl": 24,
+    "leveling_path": [
+      {
+        "clvl_from": 6,
+        "clvl_to": 30,
+        "skills": [
+          "Clay Golem",
+          "Golem Mastery"
+        ],
+        "note": "Games Finder: Clay Golem is the default early golem; Iron Golem (clvl 24) and Fire Golem (clvl 30) are late. Teams of one golem only."
+      }
+    ],
+    "endgame_allocation": {
+      "Golem Mastery": 20,
+      "Iron Golem": 1,
+      "Fire Golem": 1,
+      "Clay Golem": 1,
+      "Summon Resist": 5,
+      "Corpse Explosion": 5
+    },
+    "stats": {
+      "strength": "Gear only.",
+      "dexterity": "Gear only.",
+      "vitality": "Rest.",
+      "energy": "Base."
+    },
+    "key_gear": [
+      "High-crushing-blow or runeword item for the Iron Golem (Insight, Beast, Faith, Pride)",
+      "Teleport"
+    ],
+    "runewords": [
+      {
+        "name": "Insight",
+        "ladder_only": false
+      },
+      {
+        "name": "Beast",
+        "ladder_only": false
+      },
+      {
+        "name": "Pride",
+        "ladder_only": false
+      },
+      {
+        "name": "Faith",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Might, Insight or Holy Freeze (UNVERIFIED for this build).",
+    "strengths": [
+      "Golem takes punishment (Arreat Summit calls golems the strongest minions)",
+      "Fire Golem useful for poison clean-up"
+    ],
+    "weaknesses": [
+      "One golem at a time",
+      "Item cost for Iron Golem",
+      "Act bosses in Normal are hard (Encyclopedia)"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Arreat Summit, Necromancer Strategy (Blizzard)",
+        "url": "https://classic.battle.net/diablo2exp/classes/necromancerstrat.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Games Finder, best Necromancer golem",
+        "url": "https://gameslikefinder.com/article/diablo-2-best-golem/",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "both"
+      },
+      {
+        "name": "PureDiablo Fishymancer Starter Guide (2021)",
+        "url": "https://www.purediablo.com/strategy/necromancer-fishymancer-build-guide",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "DISAGREE",
+    "notes": "Blizzard's page calls golems the best minions, but Games Finder says extra golem points are rarely worthwhile beyond Golem Mastery and Iron Golem, and PureDiablo's Fishymancer author prefers 1 Iron Golem + maxed Golem Mastery as a late extra. No complete skill-point sheet for a pure Golemancer in 1.14d was read, so the allocation above is a sketch (U). Fire Golem unlock level 30 (Games Finder, S)."
+  },
+  {
+    "id": "necromancer-max-summons-revive-army",
+    "class": "Necromancer",
+    "name": "Maximum Summons Necromancer (Revive army)",
+    "aliases": [
+      "Revive army"
+    ],
+    "summary": "Everything into minions: 20 each in Skeleton Mastery, Raise Skeleton, Skeletal Mage and Revive, plus golem points, curses and a little Corpse Explosion and bone shielding. Keeping 20 revives alive takes attention and Teleport.",
+    "roles": [
+      "clear"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "summoner",
+      "curse",
+      "teleport",
+      "mana-hungry",
+      "late-online"
+    ],
+    "leveling_viability": 2,
+    "bot_suitability": {
+      "score": 1,
+      "notes": "Needs revive upkeep and corpse targeting at scale; Revive unlocks at clvl 30 and is very mana hungry."
+    },
+    "gear_dependence": "high",
+    "respec": "none",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 30,
+        "skills": [
+          "Raise Skeleton",
+          "Skeleton Mastery"
+        ],
+        "note": "UNVERIFIED for this build; follow the Summoner leveling line."
+      }
+    ],
+    "endgame_allocation": {
+      "Skeleton Mastery": 20,
+      "Raise Skeleton": 20,
+      "Skeletal Mage": 20,
+      "Revive": 20,
+      "Golem Mastery": 5,
+      "Clay Golem": 5,
+      "Corpse Explosion": 5,
+      "Bone Armor": 1,
+      "Bone Wall": 1,
+      "Bone Prison": 1
+    },
+    "stats": {
+      "strength": "Gear.",
+      "dexterity": "Gear.",
+      "vitality": "Rest.",
+      "energy": "Mild Energy helps mana (1.10 text)."
+    },
+    "key_gear": [
+      "Enigma (Teleport)",
+      "High mana"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Might.",
+    "strengths": [
+      "Largest army"
+    ],
+    "weaknesses": [
+      "Heavy mana",
+      "Needs fast connection or single player"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "UNVERIFIED",
+    "notes": "From the Encyclopedia section 5.3 (1.10-era); the revive and corpse mechanics may differ in 1.14d patches."
+  },
+  {
+    "id": "necromancer-lord-of-mages",
+    "class": "Necromancer",
+    "name": "Lord of Mages (Skeletal Mage summoner)",
+    "aliases": [
+      "Skeletal Mage Necro"
+    ],
+    "summary": "Load up on Skeletal Mages (20 points) and Skeleton Mastery, with Lower Resist, Dim Vision, Confuse and Attract as curses, plus poison skills for backup; Lower Resist boosts the mages' elemental hits.",
+    "roles": [
+      "clear"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "summoner",
+      "curse",
+      "fire",
+      "cold",
+      "lightning",
+      "poison",
+      "late-online",
+      "glass-cannon"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 1,
+      "notes": "Random-element mages, multiple curse timers and corpse use; hard to automate."
+    },
+    "gear_dependence": "medium",
+    "respec": "none",
+    "online_clvl": 12,
+    "leveling_path": [
+      {
+        "clvl_from": 12,
+        "clvl_to": 30,
+        "skills": [
+          "Skeletal Mage",
+          "Skeleton Mastery"
+        ],
+        "note": "Skeletal Mage gate clvl 12 (S); source gives only a final framework."
+      }
+    ],
+    "endgame_allocation": {
+      "Skeleton Mastery": 20,
+      "Skeletal Mage": 20,
+      "Raise Skeleton": 10,
+      "Golem Mastery": 10,
+      "Iron Golem": 10,
+      "Revive": 5,
+      "Lower Resist": 5,
+      "Dim Vision": 5,
+      "Confuse": 5,
+      "Attract": 5
+    },
+    "stats": {
+      "strength": "Gear.",
+      "dexterity": "Gear.",
+      "vitality": "Rest.",
+      "energy": "Base to some for mana."
+    },
+    "key_gear": [
+      "+Summoning skills",
+      "Teleport"
+    ],
+    "runewords": [
+      {
+        "name": "Enigma",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Might (generic).",
+    "strengths": [
+      "Elemental damage from range"
+    ],
+    "weaknesses": [
+      "Mages are fragile",
+      "Themed rather than mainstream"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Arreat Summit, Necromancer Strategy (Blizzard)",
+        "url": "https://classic.battle.net/diablo2exp/classes/necromancerstrat.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "UNVERIFIED",
+    "notes": "Encyclopedia section 5.5 calls it a themed leftover from pre-1.10; Arreat Summit mentions you can re-summon a Skeletal Mage until you get the element you like."
+  },
+  {
+    "id": "necromancer-commandomancer-melee-aura",
+    "class": "Necromancer",
+    "name": "Commandomancer (melee Necromancer with auras)",
+    "aliases": [
+      "Meleemancer",
+      "Commando Necro"
+    ],
+    "summary": "Melee build that fights beside a skeleton army, boosted by aura runewords (Beast Fanaticism, Bramble, Insight, Pride) on self and mercenary; Raise Skeleton and Skeleton Mastery maxed, Corpse Explosion, Bone Armor and Bone Wall as support.",
+    "roles": [
+      "clear",
+      "mf"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "melee",
+      "summoner",
+      "aura",
+      "shapeshift",
+      "physical",
+      "curse",
+      "tanky",
+      "two-hand",
+      "late-online"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 1,
+      "notes": "Melee, summons, aura gear and a Werebear form together: none supported; the Beast runeword is endgame."
+    },
+    "gear_dependence": "high",
+    "respec": "none",
+    "online_clvl": 24,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 30,
+        "skills": [
+          "Raise Skeleton",
+          "Skeleton Mastery"
+        ],
+        "note": "UNVERIFIED; the source gives only the final skill list."
+      }
+    ],
+    "endgame_allocation": {
+      "Raise Skeleton": 20,
+      "Skeleton Mastery": 20,
+      "Skeletal Mage": 10,
+      "Revive": 1,
+      "Clay Golem": 1,
+      "Golem Mastery": 1,
+      "Summon Resist": 1,
+      "Amplify Damage": 1,
+      "Decrepify": 1,
+      "Lower Resist": 1,
+      "Corpse Explosion": 1,
+      "Bone Armor": 1,
+      "Bone Wall": 10
+    },
+    "stats": {
+      "strength": "Only what the heaviest item needs (minus gear Strength).",
+      "dexterity": "Enough for 75% block with end gear.",
+      "vitality": "Rest.",
+      "energy": "None."
+    },
+    "key_gear": [
+      "Beast runeword weapon (Fanaticism, Werebear)",
+      "Arm of King Leoric to summon, swap to melee weapon",
+      "Enigma",
+      "Bramble or Insight on mercenary",
+      "Marrowwalk (Bone Wall synergy, 1.10 era)"
+    ],
+    "runewords": [
+      {
+        "name": "Beast",
+        "ladder_only": false
+      },
+      {
+        "name": "Bramble",
+        "ladder_only": false
+      },
+      {
+        "name": "Insight",
+        "ladder_only": false
+      },
+      {
+        "name": "Pride",
+        "ladder_only": false
+      },
+      {
+        "name": "Infinity",
+        "ladder_only": false
+      },
+      {
+        "name": "Last Wish",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Might Desert Guard, possibly with Bramble, Pride or Doom.",
+    "strengths": [
+      "Joins the fight, less passive"
+    ],
+    "weaknesses": [
+      "Hard without very good gear",
+      "Attack rating and hit recovery",
+      "Shapeshift form loses Teleport and casting"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Necromancer Commandomancer (1.10 era)",
+        "url": "https://www.purediablo.com/?p=1059",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "PureDiablo 1.10-era guide; the author warns that the Poison Dagger bug no longer works. Aura runeword list in the guide matches the classic game."
+  },
+  {
+    "id": "necromancer-summoner-uber-damage",
+    "class": "Necromancer",
+    "name": "Summoner Necromancer, Damage/Uber variant (Beast and Life Tap)",
+    "aliases": [
+      "Uber Summoner",
+      "Beast Summoner"
+    ],
+    "summary": "Summoner variant that uses a Beast weapon for a level 9 Fanaticism aura on minions and mercenary, keeps the 75% breakpoint, and swaps priority from Amplify Damage to Life Tap for Uber farming; Crushing Blow monsters revived for boss damage.",
+    "roles": [
+      "uber",
+      "boss"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "summoner",
+      "curse",
+      "aura",
+      "physical",
+      "late-online",
+      "tanky"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 1,
+      "notes": "Uber content with minion micromanagement and a specific revive plan; not realistic for the bot."
+    },
+    "gear_dependence": "high",
+    "respec": "one",
+    "online_clvl": 30,
+    "leveling_path": [
+      {
+        "clvl_from": 28,
+        "clvl_to": 75,
+        "skills": [
+          "Raise Skeleton",
+          "Skeleton Mastery",
+          "Corpse Explosion",
+          "Revive"
+        ],
+        "note": "As the Summoner after respec."
+      }
+    ],
+    "endgame_allocation": {
+      "Raise Skeleton": 20,
+      "Skeleton Mastery": 20,
+      "Corpse Explosion": 20,
+      "Bone Prison": 20,
+      "Life Tap": 1,
+      "Revive": 1
+    },
+    "stats": {
+      "strength": "Gear.",
+      "dexterity": "Gear.",
+      "vitality": "Rest.",
+      "energy": "None."
+    },
+    "key_gear": [
+      "Beast runeword (Fanaticism 9)",
+      "Infinity or Pride mercenary",
+      "Revive Crushing Blow monsters for Uber damage"
+    ],
+    "runewords": [
+      {
+        "name": "Beast",
+        "ladder_only": false
+      },
+      {
+        "name": "Infinity",
+        "ladder_only": false
+      }
+    ],
+    "mercenary": "Act 2 Might with Infinity and Fervor jewel.",
+    "strengths": [
+      "Uber and boss damage via revived monsters and Fanaticism"
+    ],
+    "weaknesses": [
+      "Runeword cost",
+      "Uber bosses are D2R-style content"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll Summoner Necromancer (S16)",
+        "url": "https://maxroll.gg/d2/guides/summoner-necromancer-guide",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      }
+    ],
+    "confidence": "SRC",
+    "notes": "Maxroll Summoner 'Damage / Ubers' variant. Ubers in this form are the D2R Terror/Uber set up; classic Pandemonium Event exists in 1.14d. Flag as ladder/endgame."
+  },
+  {
+    "id": "necromancer-bowmancer-themed",
+    "class": "Necromancer",
+    "name": "Bowmancer (crushing blow archer, legacy)",
+    "aliases": [
+      "Bowmancer",
+      "Crossbow Necro"
+    ],
+    "summary": "A 1.09-era theme: exploding-arrow and crushing-blow weapons in a bow or crossbow for a Necromancer, with Bone Armor, Corpse Explosion, Bone Prison and heavy golem points. Nerfed in 1.10; kept as a challenge only.",
+    "roles": [
+      "clear"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "hell"
+    ],
+    "tags": [
+      "ranged",
+      "bow",
+      "ammo-needed",
+      "physical",
+      "glass-cannon"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 1,
+      "notes": "Needs ranged weapon and ammo handling the repo has for Amazons only; hard to justify."
+    },
+    "gear_dependence": "high",
+    "respec": "none",
+    "online_clvl": 24,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 30,
+        "skills": [
+          "Corpse Explosion",
+          "Bone Prison"
+        ],
+        "note": "UNVERIFIED; the source gives only the final points."
+      }
+    ],
+    "endgame_allocation": {
+      "Golem Mastery": 20,
+      "Iron Golem": 20,
+      "Corpse Explosion": 20,
+      "Bone Prison": 20,
+      "Bone Armor": 1
+    },
+    "stats": {
+      "strength": "Gear.",
+      "dexterity": "Gear.",
+      "vitality": "Rest.",
+      "energy": "Base."
+    },
+    "key_gear": [
+      "Exploding-arrow bows or crossbows (Kuko Shakaku, Demon Machine)",
+      "Crushing Blow items"
+    ],
+    "runewords": [],
+    "mercenary": "Not specified.",
+    "strengths": [
+      "Novel challenge"
+    ],
+    "weaknesses": [
+      "Nerfed in 1.10",
+      "Slow kills"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "UNVERIFIED",
+    "notes": "From the Encyclopedia, section 6.2; the author tested it only lightly after 1.10."
+  },
+  {
+    "id": "necromancer-mojomancer-curse",
+    "class": "Necromancer",
+    "name": "Mojomancer (curse support)",
+    "aliases": [
+      "Curse Necro",
+      "Mojomancer"
+    ],
+    "summary": "A curse-heavy support build: points spread through the curse tree for team play and duels, or a themed solo that supports a mercenary with curses, or a hybrid of golem, Iron Maiden, Attract and Corpse Explosion.",
+    "roles": [
+      "pvp",
+      "clear"
+    ],
+    "versions": [
+      "classic_1_14d"
+    ],
+    "difficulty_focus": [
+      "nightmare",
+      "hell"
+    ],
+    "tags": [
+      "curse",
+      "summoner",
+      "kiting",
+      "glass-cannon"
+    ],
+    "leveling_viability": 1,
+    "bot_suitability": {
+      "score": 1,
+      "notes": "Needs curse choice per target; no curse driver; low solo damage."
+    },
+    "gear_dependence": "medium",
+    "respec": "none",
+    "online_clvl": 24,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 30,
+        "skills": [
+          "Amplify Damage",
+          "Iron Maiden"
+        ],
+        "note": "UNVERIFIED; no skill-point list in the source."
+      }
+    ],
+    "endgame_allocation": {
+      "Amplify Damage": 10,
+      "Iron Maiden": 10,
+      "Attract": 10,
+      "Decrepify": 5,
+      "Lower Resist": 5,
+      "Life Tap": 5,
+      "Corpse Explosion": 5,
+      "Clay Golem": 1,
+      "Golem Mastery": 1
+    },
+    "stats": {
+      "strength": "Gear.",
+      "dexterity": "Gear.",
+      "vitality": "Rest.",
+      "energy": "Some for mana."
+    },
+    "key_gear": [
+      "+Curse skills gloves (Chance Guards)",
+      "Teleport"
+    ],
+    "runewords": [],
+    "mercenary": "Offensive Act 2 (Might) merc to be the killer.",
+    "strengths": [
+      "Strong team support"
+    ],
+    "weaknesses": [
+      "Weak solo",
+      "Not practical (author says so)"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "PureDiablo Encyclopedia Necromantica (1.10 era)",
+        "url": "https://www.purediablo.com/strategy/diablo-2-guide-encyclopedia-necromantica",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Arreat Summit, Necromancer Strategy (Blizzard)",
+        "url": "https://classic.battle.net/diablo2exp/classes/necromancerstrat.shtml",
+        "type": "official",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      }
+    ],
+    "confidence": "UNVERIFIED",
+    "notes": "Encyclopedia section 6.3 lists three uses; the point splits above are our sketch of a plausible spread (U). Arreat Summit confirms curses help teams and minions most."
+  },
+  {
+    "id": "necromancer-iron-maiden-boss-leveler",
+    "class": "Necromancer",
+    "name": "Iron Maiden Boss-Killer (Normal leveling trick)",
+    "aliases": [
+      "Quit hitting yourself",
+      "Thorns boss kill"
+    ],
+    "summary": "A Normal-difficulty tactic rather than a build: curse the boss with Iron Maiden and keep re-summoning a Clay Golem next to it so its hits reflect damage. Used inside the Teeth line to beat Duriel, Mephisto, Diablo and Baal early.",
+    "roles": [
+      "leveling",
+      "boss"
+    ],
+    "versions": [
+      "both_same"
+    ],
+    "difficulty_focus": [
+      "normal"
+    ],
+    "tags": [
+      "summoner",
+      "curse",
+      "early-online",
+      "budget",
+      "no-respec"
+    ],
+    "leveling_viability": 4,
+    "bot_suitability": {
+      "score": 2,
+      "notes": "Requires reading boss hits and recasting a golem on a timer; no proof in the repo."
+    },
+    "gear_dependence": "low",
+    "respec": "none",
+    "online_clvl": 12,
+    "leveling_path": [
+      {
+        "clvl_from": 1,
+        "clvl_to": 28,
+        "skills": [
+          "Teeth",
+          "Clay Golem",
+          "Amplify Damage",
+          "Iron Maiden"
+        ],
+        "note": "Same as the leveler."
+      }
+    ],
+    "endgame_allocation": {},
+    "stats": {
+      "strength": "As leveler.",
+      "dexterity": "None.",
+      "vitality": "Rest.",
+      "energy": "Early only if at all."
+    },
+    "key_gear": [
+      "Normal gear only"
+    ],
+    "runewords": [],
+    "mercenary": "Act 2.",
+    "strengths": [
+      "Cheap boss kills in Normal"
+    ],
+    "weaknesses": [
+      "Not useful past Normal"
+    ],
+    "blocked_skills_needed": [],
+    "sources": [
+      {
+        "name": "Maxroll Necromancer Leveling (S16)",
+        "url": "https://maxroll.gg/d2/guides/necromancer-leveling",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      },
+      {
+        "name": "Almar's Guides Bone Necromancer levels 1-30",
+        "url": "https://almarsguides.com/Computer/Games/Diablo2/Builds/Necromancer/Builds/PoisonandBone/Levels1-30/",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "classic"
+      },
+      {
+        "name": "Icy Veins Bone Necromancer",
+        "url": "https://www.icy-veins.com/d2/bone-necromancer-build",
+        "type": "fullguide",
+        "accessed": "2026-11-30",
+        "version": "d2r"
+      }
+    ],
+    "confidence": "CONSENSUS",
+    "notes": "Almar's: Iron Maiden is required for Duriel and other Normal bosses; Maxroll gives the same trick for act bosses. Listed so the planner can track it; it is a technique of the leveler, not a standalone character."
+  }
+]
