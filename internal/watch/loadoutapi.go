@@ -20,7 +20,7 @@ import (
 const LoadoutSchema = "watch.loadout/1"
 
 var (
-	LoadoutRoutes = []string{"/api/loadout", "/watch/loadout", "/watch/loadout.js", "/watch/loadout.css", "/watch/loadoutpanels.js",
+	LoadoutRoutes = []string{"/api/loadout", "/watch/loadout", "/watch/loadout.js", "/watch/loadoutlanes.js", "/watch/loadout.css", "/watch/loadoutpanels.js",
 		LoadoutWordsRoute, LoadoutPreviewRoute, LoadoutAdvisorRoute, LoadoutSurvivalRoute}
 	LoadoutPutRoutes  = []string{"/api/loadout", LoadoutAdvisorRoute, LoadoutSurvivalRoute}
 	LoadoutPostRoutes = []string{"/api/loadout/undo", LoadoutWordsRoute}

@@ -5,7 +5,7 @@ import (
 	"net/http"
 )
 
-// The Loadout tab of the Skills area (card loadouteditor, design section 5): a skill-bar row of slots the player
+// The Loadout tab of the Skills area (card loadouteditor, design section 5): the lanes (Casts, Aura, Move) of rows the player
 // orders, drawn by web/loadout.js from GET /api/loadout. Every text goes through textContent and nothing is inline
 // (CSP style-src 'self'). The page is served even when the loadout is off; the script then says so.
 
@@ -31,8 +31,9 @@ const loadoutPage = `<!DOCTYPE html>
   <p class="d-note" data-sev="info" id="loceiling" hidden></p>
   <p class="d-note" data-sev="warn" id="loproblem" hidden></p>
   <div class="lo-tools" id="lotools" role="group" aria-label="Loadout choices"></div>
-  <p class="d-hint" id="lorule">Your hero reads the bar from left to right and uses the first slot that has something to do.</p>
-  <ol class="lo-bar" id="lobar" aria-label="Skill bar"></ol>
+  <p class="d-hint" id="lorule">Each lane picks the first row that has something to do, top to bottom. Drag the grip, press Alt with the arrow keys, or use the arrow buttons. The order across lanes means nothing.</p>
+  <div class="lo-lanes" id="lobar" role="group" aria-label="Skill lanes"></div>
+  <div class="lo-addbar" id="loaddbar"></div>
   <ul class="lo-notes" id="lonotes" aria-live="polite"></ul>
   <div class="lo-save" id="losave"></div>
  </section>
@@ -75,6 +76,7 @@ const loadoutPage = `<!DOCTYPE html>
 <div id="toasts" class="d-toasts" role="status" aria-live="polite"></div>
 <script src="/watch/nav.js"></script>
 <script type="module" src="/watch/shell.js"></script>
+<script src="/watch/loadoutlanes.js"></script>
 <script src="/watch/loadout.js"></script>
 <script src="/watch/loadoutpanels.js"></script></body></html>`
 
@@ -85,7 +87,7 @@ func mountLoadoutPage(m *http.ServeMux) {
 		w.Header().Set("Content-Security-Policy", pageCSP)
 		io.WriteString(w, loadoutPage)
 	})
-	for _, f := range []struct{ name, ct string }{{"loadout.js", "text/javascript; charset=utf-8"}, {"loadoutpanels.js", "text/javascript; charset=utf-8"}, {"loadout.css", "text/css; charset=utf-8"}} {
+	for _, f := range []struct{ name, ct string }{{"loadoutlanes.js", "text/javascript; charset=utf-8"}, {"loadout.js", "text/javascript; charset=utf-8"}, {"loadoutpanels.js", "text/javascript; charset=utf-8"}, {"loadout.css", "text/css; charset=utf-8"}} {
 		m.HandleFunc("/watch/"+f.name, func(w http.ResponseWriter, r *http.Request) {
 			b, _ := webFS.ReadFile("web/" + f.name)
 			w.Header().Set("Content-Type", f.ct)
