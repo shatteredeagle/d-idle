@@ -31,7 +31,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 3 | 0 | 1 | 1 | 0 | 0 | 1 | 0% | 2026-11-29 | 3 | TASK-1240 paladinlate, TASK-1245 imgroll4, TASK-1233 nav-tele-info |
+| (none) no milestone | 3 | 0 | 2 | 0 | 0 | 0 | 1 | 0% | 2026-11-29 | 3 | TASK-1240 paladinlate, TASK-1245 imgroll4, TASK-1233 nav-tele-info |
 | m-5 Vault tabs | 27 | 5 | 0 | 0 | 21 | 0 | 1 | 19% | 2026-11-29 | 4 | TASK-1203 twinsafe |
 | m-6 Combat loadout | 17 | 8 | 0 | 0 | 8 | 0 | 1 | 47% | 2026-11-29 | 0 | TASK-1232 demo-sorc-promote |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
