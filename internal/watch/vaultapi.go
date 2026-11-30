@@ -448,11 +448,7 @@ const (
 )
 
 func vaultRow(r *vault.Rec, tip VaultTipFunc) VaultItem {
-	name := r.Name
-	if name == "" {
-		name = r.Code
-	}
-	v := VaultItem{ID: r.ID, Code: r.Code, Name: name, Quality: qualityWord(r.Quality), Q: r.Quality, Ilvl: r.Ilvl, Level: r.Ilvl,
+	v := VaultItem{ID: r.ID, Code: r.Code, Name: r.Name, Quality: qualityWord(r.Quality), Q: r.Quality, Ilvl: r.Ilvl, Level: r.Ilvl,
 		Identified: r.Identified, Ethereal: r.Eth, Sockets: r.Sockets, Pin: r.Pin, State: string(r.State), Status: r.Status(),
 		Value: r.Value, Area: r.Found.Area, Reason: r.Reason, Charm: charms.Is(r.Code) && charms.LegalQualityNum(r.Quality)}
 	if !r.Found.Time.IsZero() {
@@ -465,6 +461,9 @@ func vaultRow(r *vault.Rec, tip VaultTipFunc) VaultItem {
 		}
 		t := tip(VaultTipIn{Code: r.Code, Quality: r.Quality, Identified: r.Identified, Ethereal: r.Eth, Props: props, Pic: r.Pic, FileIndex: r.FileIndex, Tint: r.Tint})
 		v.Base, v.Art, v.Tint, v.Kind, v.SellPrice = t.Base, t.Art, t.Tint, t.Kind, t.Sell
+		if v.Name == "" && t.Base != nil { // a record stored without a name shows its base type's name, never its code
+			v.Name = t.Base.Name
+		}
 		if r.Identified {
 			v.Props = t.Props
 		}

@@ -75,6 +75,11 @@ type VaultPlace struct {
 	Code string   `json:"code"`
 	IDs  []string `json:"ids"`           // oldest first
 	Key  string   `json:"key,omitempty"` // a currency slot: what the cap counts it under (its gem type, or its code)
+	// Name, Art and Tint are the first item's, so a place the page left out of its filtered list (drawn dim) still shows the
+	// item picture and its name, never the 3-letter code.
+	Name string `json:"name,omitempty"`
+	Art  string `json:"art,omitempty"`
+	Tint string `json:"tint,omitempty"`
 }
 
 func (d *VaultDesk) tabsView(st *vault.Store) *VaultTabsView {
@@ -89,7 +94,12 @@ func (d *VaultDesk) tabsView(st *vault.Store) *VaultTabsView {
 					tv.Places[n-1].IDs = append(tv.Places[n-1].IDs, u.ID)
 					continue
 				}
-				tv.Places = append(tv.Places, VaultPlace{At: u.At, Code: u.Code, IDs: []string{u.ID}})
+				p := VaultPlace{At: u.At, Code: u.Code, IDs: []string{u.ID}}
+				if r, ok := st.Get(u.ID); ok {
+					row := vaultRow(&r, d.Tip)
+					p.Name, p.Art, p.Tint = row.Name, row.Art, row.Tint
+				}
+				tv.Places = append(tv.Places, p)
 			}
 		}
 		v.Tabs = append(v.Tabs, tv)
