@@ -55,3 +55,24 @@ No row was added to `data/capabilities/proven.json`, so `TestProvenRowsAreEviden
 1. A leveler fix for the clvl 18 to 24 Act 1 plateau (owner of `internal/leveler` level plan v3: a clvl 20 hero should go past Andariel or to the best Act 1 field, not back to Blood Moor). The canary has the same problem, so the canary itself will not reach 21 soon.
 2. Then rerun this row unchanged on a quiet worker host (at the measured 7.5 wall seconds per virtual minute, 1,400 minutes are about 3 hours): `loadout.paladin-example-clone` needs no other change. A seed that ends at clvl 21 or more can also be copied as a `lab-played` set and a short row started from it (EARNED, test-heroes section 3a).
 3. Thorns, Holy Shield, Charge stay a data or ship decision for the example's owner (paladin-proof section 4).
+
+## 7. Rerun after the level-plan fix (agent paladinrerun, 2026-11-29 21:37 to 22:37 EST): stopped, not judged, no rows
+
+> Tags as above. Bot built from main with TASK-1322 (`catacombs_late` row, V: planner lines `level plan v3 catacombs_late`); lab d2d `d2d.rebase-20261130-d7e6d776-linuxbuild` (line `didle/rebase-20261130`, V: its `.txt` next to the binary). Command: section 4 with `PG_DIR=<lab dir>/paladinrerun`, `-parallel 3 -out .../out1`, `tools/agentrun.sh paladinrerun --ttl 46000 -- nice -n 10 tools/provingground/run.sh -id loadout.paladin-example-clone -class Paladin -parallel 3`. Pace 14 to 19 wall seconds per virtual minute (load average 45 to 56).
+
+Result, V from the bot logs after 239 to 275 virtual minutes (I stopped the run with `tools/agentreap.sh`; no result JSON):
+
+| seed | virtual min | clvl | XP gained (start 577,366) | deaths | writes after start |
+|---|---|---|---|---|---|
+| 11 | 242 | 20 | 39,318 (162/min; last hour about 20/min) | 0 | 0 (ledger holds only the `runstart` line) |
+| 12 | 239 | 20 | 6,498 | 4 | 0 |
+| 13 | 275 | 20 | 65,099 (237/min; last hour about 20/min) | 0 | 0 |
+
+The fix works for the first stretch: the plan sends the hero to Catacombs 2/3 and the Tower Cellars (planner lines). But every visit is a one-time clear: all of those fields were cleared in about 90 virtual minutes (about 350 XP/min), and at 21:56 EST the planner fell back to Black Marsh, Stony Field, Cold Plains and the caves at clvl 20 (planner lines `black_marsh`, `stony_field`, `cold_plains`; same plateau as section 4, 15 to 30 XP/min). Seed 13 needs 29k more XP for clvl 21, which is about 1,450 minutes at that rate, so the 1,400 minute row cannot reach clvl 21 and Blessed Hammer (clvl 21) and Concentration (clvl 23) cannot be learned. No Blessed Hammer or Concentration cast exists (the only "Hammer" log hit is a monster name). I stopped after one hour rather than burn about 5 more hours of the shared worker host on a fixed outcome.
+
+| skill | status | why |
+|---|---|---|
+| Blessed Hammer | NOT proven, no row | no seed reached clvl 21 |
+| Concentration | NOT proven, no row | clvl 23 is out of reach |
+
+Next step (owner: `internal/leveler` level plan v3): a cleared late field must be re-farmable (or the plan must continue past the Barracks floor) so a clvl 20 hero keeps about 350 XP/min; then rerun this row unchanged. No `proven.json` change.
