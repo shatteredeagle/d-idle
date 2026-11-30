@@ -284,17 +284,14 @@ internal/bot/  credit-runner  fix14
 internal/bot/  credit-runner  ownerdec
 internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
-internal/bot/beltfill_test.go  credit-runner  manakit
 internal/bot/guided.go  credit-runner  campaign1
 internal/bot/guided_test.go  credit-runner  campaign1
-internal/bot/loop.go  credit-runner  manakit
 internal/bot/questboard.go  credit-runner  boardsidestart
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  campaign1
 internal/bot/stepexec.go  credit-runner  durieltyrael
 internal/bot/stepexec_act2chunks_test.go  credit-runner  durieltyrael
-internal/bot/task.go  credit-runner  manakit
 internal/campaign/  credit-runner  campaign1
 internal/combat/  credit-runner  cainfix3
 internal/combat/  credit-runner  dlv-cleanup
@@ -371,7 +368,6 @@ internal/task/campaign.go  credit-runner  campaign1
 internal/task/gate.go  credit-runner  cainfix3
 internal/task/guided.go  credit-runner  campaign1
 internal/task/guided_test.go  credit-runner  campaign1
-internal/task/route.go  credit-runner  manakit
 internal/task/world.go  credit-runner  cainfix3
 internal/town/  credit-runner  clsfix
 internal/town/  credit-runner  fix14
