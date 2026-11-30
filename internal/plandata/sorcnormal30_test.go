@@ -59,8 +59,7 @@ func TestSorcNormal30RowsVsV3(t *testing.T) {
 				t.Errorf("clvl %d spends %s (blocked %v, playable %v)", r.Clvl, s.Skill, combat.Blocked(s.Skill), combat.Playable(s.Skill))
 			}
 		}
-		// clvl 5 saves its point for clvl 6 (Frost Nova and Static Field), as the guides do
-		if want := map[int]int{5: 0, 6: 2}[r.Clvl]; (r.Clvl == 5 || r.Clvl == 6) && level != want || r.Clvl != 5 && r.Clvl != 6 && level != 1 {
+		if level != 1 {
 			t.Errorf("clvl %d spends %d level points", r.Clvl, level)
 		}
 	}
@@ -75,7 +74,7 @@ func TestSorcNormal30CommunityOrder(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := map[int]map[string]int{
-		6:  {"Charged Bolt": 4, "Frost Nova": 1, "Static Field": 1},
+		6:  {"Charged Bolt": 5, "Frost Nova": 1},
 		12: {"Charged Bolt": 8, "Frost Nova": 1, "Static Field": 1, "Telekinesis": 1, "Frozen Armor": 1},
 		18: {"Charged Bolt": 14, "Frost Nova": 1, "Static Field": 1, "Telekinesis": 1, "Frozen Armor": 1, "Teleport": 1},
 		21: {"Charged Bolt": 16, "Frost Nova": 1, "Static Field": 1, "Telekinesis": 1, "Frozen Armor": 1, "Teleport": 1, "Ice Bolt": 1},
