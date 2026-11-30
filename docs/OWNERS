@@ -255,6 +255,7 @@ docs/quest-givers.md  credit-runner  campaign1
 docs/questboard.md  credit-runner  cainfix3
 docs/questboard.md  credit-runner  ownerdec
 docs/releases/0.1.2.md  credit-runner  cut012
+docs/research/backlog-grooming-2026-11-30.md  credit-runner  groom
 docs/research/d2-tooling-landscape-2026-11-28.md  credit-runner  d2tools
 docs/research/decomp43-monster-block-trace.md  credit-runner  decomp43
 docs/research/design-brief-v1.md  credit-runner  designbrief
@@ -383,6 +384,7 @@ internal/town/portalverb_unit_test.go  credit-runner  inputl4
 internal/town/repairverb.go  credit-runner  inputl4
 internal/town/repairverb_test.go  credit-runner  inputl4
 internal/vaultkeep/  credit-runner  fix14
+internal/vaultkeep/  credit-runner  fix14c
 internal/watch/  credit-runner  vaultart
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/http_view.go  credit-runner  onboardroute
@@ -401,6 +403,8 @@ internal/watch/stance_test.go  live-agent  epic-class-necromancer
 internal/watch/testdata/areamap/  credit-runner  uis6
 internal/watch/testdata/logpanel/  credit-runner  uis6
 internal/watch/testdata/onboarding_tour_test.cjs  credit-runner  onboardtour
+internal/watch/testdata/vault_reveal.mjs  credit-runner  vaultfilterreset
+internal/watch/testdata/vault_tabs.mjs  credit-runner  vaultfilterreset
 internal/watch/unlockrisk_test.go  live-agent  epic-class-necromancer
 internal/watch/web/components.css  credit-runner  uis6
 internal/watch/web/layout.js  credit-runner  uis1
@@ -422,6 +426,9 @@ internal/watch/web/shell.js  credit-runner  uis6
 internal/watch/web/shell.json  credit-runner  uis1
 internal/watch/web/shell.json  credit-runner  uis6
 internal/watch/web/tokens.css  credit-runner  uis1
+internal/watch/web/vault.css  credit-runner  vaultfilterreset
+internal/watch/web/vault.js  credit-runner  vaultfilterreset
+internal/watch/web/vault.json  credit-runner  vaultfilterreset
 internal/watch/web/watch.html  credit-runner  onboardtour
 tools/ci/  credit-runner  dlv-cleanup
 tools/emu/mb_act2.py  credit-runner  decomp43
