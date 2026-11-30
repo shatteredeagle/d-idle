@@ -12,7 +12,7 @@ labels:
   - parked
 milestone: m-4
 dependencies: []
-priority: high
+priority: low
 ordinal: 156000
 card: "amazonammo"
 owns:

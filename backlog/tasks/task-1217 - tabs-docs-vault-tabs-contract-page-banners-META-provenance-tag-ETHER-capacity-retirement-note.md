@@ -15,6 +15,7 @@ milestone: m-5
 dependencies:
   - TASK-1212
 priority: medium
+parent_task_id: TASK-1333
 ordinal: 572000
 card: "tabs-docs"
 branch: agent/tabsdocs

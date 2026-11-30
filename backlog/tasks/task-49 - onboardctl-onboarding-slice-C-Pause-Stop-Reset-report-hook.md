@@ -13,7 +13,7 @@ labels:
   - parked
 milestone: m-1
 dependencies: []
-priority: medium
+priority: low
 ordinal: 49000
 card: "onboardctl"
 owns:

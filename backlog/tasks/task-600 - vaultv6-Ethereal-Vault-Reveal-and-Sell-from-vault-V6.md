@@ -12,6 +12,7 @@ labels:
 milestone: m-20
 dependencies: []
 priority: medium
+parent_task_id: TASK-1334
 ordinal: 305000
 card: "vaultv6"
 result: "Built and tested OFFLINE (VaultFake, Sorceress and Paladin heroes, fake clock, restart at every call); NOT verified live and the fit pages and pictures were NOT run (no browser on the build hosts). POST /api/vault/{reveal,sell,cancel,sellprompt}, Reveal (create into pack, identify, supersede in place, remove copy; free at Cain; no scroll refused with the buy hint; Keep+Reveal one flow), Sell-from-vault (create, sell chore, read back gold and item, pinned never, per-visit cap, mismatch trips), opt-in prompt loot.vaultSellPrompt, poor-mode pickup loot.vaultPoorPickup, page buttons with the cost line. Live drill is a checklist in docs/vault.md."

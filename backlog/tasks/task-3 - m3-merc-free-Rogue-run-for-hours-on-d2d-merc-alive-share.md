@@ -13,7 +13,7 @@ labels:
   - soak
 milestone: m-15
 dependencies: []
-priority: high
+priority: low
 ordinal: 3000
 card: "m3-merc"
 owns:

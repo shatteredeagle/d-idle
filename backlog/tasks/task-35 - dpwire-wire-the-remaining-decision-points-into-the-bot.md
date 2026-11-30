@@ -14,7 +14,7 @@ labels:
   - parked
 milestone: m-22
 dependencies: []
-priority: high
+priority: low
 ordinal: 35000
 card: "dpwire"
 owns:

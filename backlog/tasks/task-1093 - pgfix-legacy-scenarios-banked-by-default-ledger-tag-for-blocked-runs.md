@@ -1,10 +1,11 @@
 ---
 id: TASK-1093
 title: 'pgfix: legacy scenarios banked by default, ledger tag for blocked runs'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T03:00:00Z'
+updated_date: '2026-11-30T00:26:00Z'
 labels:
   - bot
   - bug

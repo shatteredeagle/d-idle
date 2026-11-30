@@ -14,6 +14,7 @@ labels:
 milestone: m-15
 dependencies: []
 priority: medium
+parent_task_id: TASK-1332
 ordinal: 521000
 card: "townapply"
 lane: next

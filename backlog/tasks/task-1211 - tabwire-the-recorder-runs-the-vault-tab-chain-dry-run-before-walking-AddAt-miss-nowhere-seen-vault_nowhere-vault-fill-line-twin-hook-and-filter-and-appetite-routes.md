@@ -19,6 +19,7 @@ dependencies:
   - TASK-1205
   - TASK-1206
 priority: medium
+parent_task_id: TASK-1333
 ordinal: 570000
 card: "tabwire"
 lane: now

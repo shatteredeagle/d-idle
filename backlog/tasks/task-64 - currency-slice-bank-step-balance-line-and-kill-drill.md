@@ -14,7 +14,7 @@ labels:
   - parked
 milestone: m-3
 dependencies: []
-priority: medium
+priority: low
 ordinal: 62000
 card: "currency-slice"
 owns:

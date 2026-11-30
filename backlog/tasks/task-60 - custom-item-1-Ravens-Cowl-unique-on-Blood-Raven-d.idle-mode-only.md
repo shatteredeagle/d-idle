@@ -16,7 +16,7 @@ labels:
   - parked
 milestone: m-3
 dependencies: []
-priority: medium
+priority: low
 ordinal: 58000
 card: "custom-item-1"
 owns:

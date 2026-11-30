@@ -1,0 +1,18 @@
+{
+  "docs": [
+    {"id": 1, "title": "Vault tabs design", "path": "docs/design/vault-tabs-2026-11-28.md", "milestone": "m-5",
+     "summary": "Physical grid tabs, gold tab shop, affinity, currency tabs and the main-tab filter (loot/vault spec v2)."},
+    {"id": 2, "title": "Combat loadout design", "path": "docs/design/combat-loadout-2026-11-28.md", "milestone": "m-6",
+     "summary": "Player-built combat loadout: design spec and the owner decisions it rests on."},
+    {"id": 3, "title": "Item generator fidelity", "path": "docs/research/d2d-item-generator-gaps-2026-11-28.md", "milestone": "m-7",
+     "summary": "Where the d2d item generator differs from game.exe 1.14d (random cube recipes); research only."},
+    {"id": 4, "title": "Upstream PR index", "path": "docs/research/upstream-prs.md", "milestone": "m-8",
+     "summary": "Table of the pull requests sent upstream: topic, number, date, status, verification."},
+    {"id": 5, "title": "Fork rebase routine", "path": "docs/process/fork-rebase.md", "milestone": "m-8",
+     "summary": "How and how often the private engine fork is rebased onto upstream main (steps only; no hosts or paths here)."},
+    {"id": 6, "title": "Dark-launch rule and ledger", "path": "docs/process/dark-launch.md", "milestone": "m-13",
+     "summary": "Sandbox first, graduate fast, the ledger never grows; rows live in data/darklaunch/."},
+    {"id": 7, "title": "Sandboxes and autodeploy (ship lane)", "path": "docs/process/fast-lane.md", "milestone": "m-12",
+     "summary": "New work ships on to the canary by default; autodeploy rolls back on a hard breach; the dark exceptions."}
+  ]
+}

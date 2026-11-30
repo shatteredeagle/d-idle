@@ -16,7 +16,7 @@ labels:
 milestone: m-2
 dependencies:
   - TASK-85
-priority: high
+priority: low
 ordinal: 84000
 card: "fid-boss-skills"
 owns:

@@ -16,7 +16,7 @@ labels:
   - parked
 milestone: m-3
 dependencies: []
-priority: medium
+priority: low
 ordinal: 61000
 card: "currency-rows"
 owns:

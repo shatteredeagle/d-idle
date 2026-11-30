@@ -10,7 +10,7 @@ labels:
   - bot-fix
 milestone: m-4
 dependencies: []
-priority: medium
+priority: low
 ordinal: 189000
 card: "palprofile"
 owns:

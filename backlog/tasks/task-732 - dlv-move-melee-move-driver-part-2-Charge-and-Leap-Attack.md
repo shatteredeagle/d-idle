@@ -11,6 +11,7 @@ labels:
 milestone: m-17
 dependencies: []
 priority: medium
+parent_task_id: TASK-1331
 ordinal: 355000
 card: "dlv-move-melee"
 owns:

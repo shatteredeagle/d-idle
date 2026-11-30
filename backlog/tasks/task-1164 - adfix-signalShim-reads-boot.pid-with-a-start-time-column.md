@@ -1,10 +1,11 @@
 ---
 id: TASK-1164
 title: 'adfix: signalShim reads boot.pid with a start-time column'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T22:26:00Z'
+updated_date: '2026-11-30T00:26:00Z'
 labels:
   - container
   - bug

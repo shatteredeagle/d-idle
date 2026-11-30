@@ -1,10 +1,11 @@
 ---
 id: TASK-1232
 title: 'demo-sorc-promote: promotion rows for the proven Sorceress skills'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T11:02:00Z'
+updated_date: '2026-11-30T00:26:00Z'
 labels:
   - bot
   - feature

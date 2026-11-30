@@ -1,10 +1,11 @@
 ---
 id: TASK-1167
 title: 'cuberetire: retire bot.cubeJobs and the bot''s cube chore'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T23:28:00Z'
+updated_date: '2026-11-30T00:26:00Z'
 labels:
   - bot
   - chore

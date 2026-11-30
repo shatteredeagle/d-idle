@@ -13,7 +13,7 @@ labels:
   - soak
 milestone: m-21
 dependencies: []
-priority: high
+priority: low
 ordinal: 2000
 card: "m3-andariel"
 owns:

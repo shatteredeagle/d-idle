@@ -22,7 +22,7 @@ dependencies:
   - TASK-56
   - TASK-72
   - TASK-92
-priority: high
+priority: low
 ordinal: 95000
 card: "fid-gatea-ab"
 owns:

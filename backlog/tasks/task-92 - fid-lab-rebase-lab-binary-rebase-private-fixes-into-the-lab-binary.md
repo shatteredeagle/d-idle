@@ -15,7 +15,7 @@ labels:
   - parked
 milestone: m-2
 dependencies: []
-priority: high
+priority: low
 ordinal: 90000
 card: "fid-lab-rebase"
 owns:

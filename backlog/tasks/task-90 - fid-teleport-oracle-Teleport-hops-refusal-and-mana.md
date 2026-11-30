@@ -16,7 +16,7 @@ labels:
 milestone: m-2
 dependencies:
   - TASK-92
-priority: medium
+priority: low
 ordinal: 88000
 card: "fid-teleport"
 owns:

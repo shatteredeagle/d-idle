@@ -15,6 +15,7 @@ milestone: m-15
 dependencies:
   - TASK-715
 priority: medium
+parent_task_id: TASK-1332
 ordinal: 341000
 card: "town1"
 owns:

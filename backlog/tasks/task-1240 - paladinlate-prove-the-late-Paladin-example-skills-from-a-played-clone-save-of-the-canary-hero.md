@@ -14,7 +14,7 @@ labels:
 dependencies:
   - TASK-1222
   - TASK-1235
-priority: medium
+priority: high
 ordinal: 586000
 card: "paladinlate"
 lane: now

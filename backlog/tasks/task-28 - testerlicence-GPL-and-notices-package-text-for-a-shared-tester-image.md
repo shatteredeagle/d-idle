@@ -12,7 +12,7 @@ labels:
   - tester
 milestone: m-1
 dependencies: []
-priority: high
+priority: low
 ordinal: 28000
 card: "testerlicence"
 owns:

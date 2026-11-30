@@ -16,7 +16,7 @@ labels:
 milestone: m-2
 dependencies:
   - TASK-55
-priority: medium
+priority: low
 ordinal: 70000
 card: "fid-probe-readers"
 owns:

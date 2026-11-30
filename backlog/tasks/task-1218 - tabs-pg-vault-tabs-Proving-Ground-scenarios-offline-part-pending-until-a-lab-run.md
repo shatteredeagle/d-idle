@@ -15,6 +15,7 @@ milestone: m-5
 dependencies:
   - TASK-1211
 priority: medium
+parent_task_id: TASK-1333
 ordinal: 573000
 card: "tabs-pg"
 lane: next

@@ -18,7 +18,7 @@ milestone: m-2
 dependencies:
   - TASK-55
   - TASK-86
-priority: medium
+priority: low
 ordinal: 92000
 card: "fid-quest-andariel"
 owns:

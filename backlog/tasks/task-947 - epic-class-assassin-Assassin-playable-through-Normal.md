@@ -11,7 +11,7 @@ labels:
   - T4
 milestone: m-22
 dependencies: []
-priority: medium
+priority: low
 ordinal: 448000
 card: "epic-class-assassin"
 owns:

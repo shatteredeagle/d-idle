@@ -19,6 +19,7 @@ dependencies:
   - TASK-1216
   - TASK-1206
 priority: medium
+parent_task_id: TASK-1333
 ordinal: 574000
 card: "shopui"
 lane: now
