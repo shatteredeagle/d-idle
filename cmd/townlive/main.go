@@ -461,6 +461,12 @@ func main() {
 		out, err := t.Transmute(ctx, os.Args[2:])
 		fmt.Println("transmute outputs:", out, "err:", err)
 		e.state()
+	case "dropitem": // dropitem CODE: pick the first pack item of that base code up and drop it on the ground
+		fmt.Println("dropitem:", t.DropForTest(ctx, os.Args[2]))
+		e.state()
+	case "hoveritem": // hoveritem CODE hold=S: open the pack, park the mouse on that pack item, hold for a shot
+		fmt.Println("hoveritem:", t.HoverForTest(ctx, os.Args[2]))
+		e.wait(hold)
 	case "rune": // rune RUNECODE TARGETCODE: pick the rune up and click the target in the open pack (socketing); then state
 		fmt.Println("rune:", t.InsertRuneForTest(ctx, os.Args[2], os.Args[3]))
 		time.Sleep(time.Second)

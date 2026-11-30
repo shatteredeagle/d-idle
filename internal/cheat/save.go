@@ -255,7 +255,7 @@ func (e *Env) applySave(f *d2s.File, req Request) (string, error) {
 		}
 		did = append(did, "skills "+s)
 	}
-	if s := req.Str("items"); s != "" { // "box@0.0,r14@4.0,gcg@5.0:4": CODE@COL.ROW[:PANE] (pane 1 pack, 4 cube, 5 stash)
+	if s := req.Str("items"); s != "" { // "box/0.0,r14/4.0,gcg/5.0:4": CODE/COL.ROW[:PANE] (pane 1 pack, 4 cube, 5 stash)
 		var add []d2s.SimpleItem
 		for _, kv := range strings.Split(s, ",") {
 			var code string
@@ -264,15 +264,15 @@ func (e *Env) applySave(f *d2s.File, req Request) (string, error) {
 			body, p, hasP := strings.Cut(kv, ":")
 			if hasP {
 				if _, err := fmt.Sscanf(p, "%d", &pane); err != nil {
-					return "", fmt.Errorf("cheat: items entry %q (want CODE@COL.ROW[:PANE])", kv)
+					return "", fmt.Errorf("cheat: items entry %q (want CODE/COL.ROW[:PANE])", kv)
 				}
 			}
-			code, pos, ok := strings.Cut(body, "@")
+			code, pos, ok := strings.Cut(body, "/")
 			if _, err := fmt.Sscanf(pos, "%d.%d", &col, &row); !ok || err != nil {
-				return "", fmt.Errorf("cheat: items entry %q (want CODE@COL.ROW[:PANE])", kv)
+				return "", fmt.Errorf("cheat: items entry %q (want CODE/COL.ROW[:PANE])", kv)
 			}
 			sockets := 0
-			if c, n, ok := strings.Cut(code, "#"); ok { // lsd#4: a normal long sword with 4 empty sockets
+			if c, n, ok := strings.Cut(code, "#"); ok { // lsd#4/COL.ROW: a normal long sword with 4 empty sockets
 				code = c
 				if _, err := fmt.Sscanf(n, "%d", &sockets); err != nil || sockets < 1 || sockets > 6 {
 					return "", fmt.Errorf("cheat: items entry %q (sockets 1..6)", kv)

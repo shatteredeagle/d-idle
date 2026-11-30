@@ -94,7 +94,7 @@ func (f *File) AddSimpleItems(items []SimpleItem) error {
 		var b []byte
 		var err error
 		if it.Sockets > 0 {
-			b = EncodeSocketedNormal(it, ver, 10, 44, it.Sockets, 0x4c41444c)
+			b = EncodeSocketedNormal(it, ver, 30, 44, it.Sockets, 0x4c41444c)
 		} else {
 			b, err = EncodeSimple(it, ver)
 		}
