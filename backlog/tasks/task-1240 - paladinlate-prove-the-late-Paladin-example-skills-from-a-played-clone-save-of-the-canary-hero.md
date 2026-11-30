@@ -17,6 +17,7 @@ dependencies:
 priority: high
 ordinal: 586000
 card: "paladinlate"
+branch: agent/paladinrerun
 lane: now
 ship: on
 evidence: per-skill table in docs/probes/paladin-late-proof-2026-11-29.md
@@ -39,7 +40,7 @@ owns:
 exclusive:
   - "instance:pg-slots"
 contracts: []
-result: "Verified live: pre.from_save now loads a staged save on the lab d2d (three runner fixes: save folder, default difficulty, self-check skip; unit tests for two classes) and the played-clone set pal-canary-clvl20 (clvl 20, EARNED) plays with 0 writes. The 3-seed clone row was stopped unjudged after 825 to 887 virtual minutes (worker host too loaded to finish in its wall cap); no seed reached clvl 21 because the level plan sends a clvl 20 hero back to clvl 1-7 fields. Blessed Hammer and Concentration NOT proven, no proven.json rows. Build-specific data: the Paladin plan table and profile, none in Go."
+result: "Rerun 2026-11-29 (agent paladinrerun, lab d2d rebase-20261130, bot with TASK-1322): hero still stays clvl 20 (cleared Catacombs/Cellars are not re-farmed, planner falls back to clvl 1-7 fields after ~90 virtual min, 15-30 XP/min), stopped at 239-275 virtual min, 0 writes after start, not judged; Blessed Hammer and Concentration still NOT proven, no rows. Earlier: Verified live: pre.from_save now loads a staged save on the lab d2d (three runner fixes: save folder, default difficulty, self-check skip; unit tests for two classes) and the played-clone set pal-canary-clvl20 (clvl 20, EARNED) plays with 0 writes. The 3-seed clone row was stopped unjudged after 825 to 887 virtual minutes (worker host too loaded to finish in its wall cap); no seed reached clvl 21 because the level plan sends a clvl 20 hero back to clvl 1-7 fields. Blessed Hammer and Concentration NOT proven, no proven.json rows. Build-specific data: the Paladin plan table and profile, none in Go."
 ---
 
 ## Description
