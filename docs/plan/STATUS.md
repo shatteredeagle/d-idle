@@ -107,6 +107,7 @@
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
 | bundle1 | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| forkaudit | proposed | - | `docs/research/fork-publish-audit-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -224,6 +225,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 60d619327 11-30 18:05 `Merge agent/forkauditb: forkaudit: reword leak hits to roles, add card with branch key` (forkauditb)
 - a7f19cac0 11-30 18:02 `Merge agent/bundle1b: bundle1b: card branch key follows the branch` (bundle1b)
 - af3d0a38d 11-30 17:56 `Merge agent/patchsrc: patchsrc: where the 1.14d patch comes from (TASK-1412)` (patchsrc)
 - bef6b4029 11-30 17:11 `Merge agent/licchk: licchk: licence checklist for the standalone bundle (TASK-1408)` (licchk)
@@ -233,5 +235,4 @@
 - 4f3bca446 11-30 14:35 `Merge agent/pickitfix: Merge branch 'main' into pickitfix` (pickitfix)
 - eb9f22ca0 11-30 14:34 `Merge branch 'main' into pickitfix` (-)
 - 19e829254 11-30 14:24 `Merge agent/sorcstd: Merge branch 'main' into sorcstd` (sorcstd)
-- 48a6ca8a9 11-30 14:22 `Merge branch 'main' into sorcstd` (-)
 <!-- statusgen:end -->
