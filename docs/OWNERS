@@ -384,6 +384,7 @@ internal/town/portalverb_unit_test.go  credit-runner  inputl4
 internal/town/repairverb.go  credit-runner  inputl4
 internal/town/repairverb_test.go  credit-runner  inputl4
 internal/vaultkeep/  credit-runner  fix14
+internal/vaultkeep/  credit-runner  fix14c
 internal/watch/  credit-runner  vaultart
 internal/watch/areamap_test.go  credit-runner  uis6
 internal/watch/http_view.go  credit-runner  onboardroute

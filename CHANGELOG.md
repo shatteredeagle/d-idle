@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into fix14c <!--sg:agent/fix14c-->
 - Merge branch 'main' into sorcplateau <!--sg:agent/sorcplateau-->
 - Merge branch 'main' into boltline <!--sg:agent/boltline-->
 - Merge branch 'main' into paladinstall <!--sg:agent/paladinstall-->
