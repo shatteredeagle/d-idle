@@ -1855,6 +1855,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - buildguides: community build answers for 1.14d Normal to clvl 30 (TASK-1376, merged 2026-11-30, acceptance 1 of 1): Research doc written, offline, nothing verified live; Hammer needs only Holy Bolt plus clvl 18 (A1), no source gates it behind Andariel. <!--sg:agent/buildguides-->
 - sorcguides: community Sorceress leveling guides for 1.14d Normal to clvl 30 (TASK-1378, merged 2026-11-30, acceptance 0 of 1) <!--sg:agent/sorcguides-->
 - hammerunlock: Blessed Hammer not gated behind Andariel (Gate A) (TASK-1377, merged 2026-11-30, acceptance 2 of 2): user decision Gate A, source Arreat Summit; not verified live; verify: Hammer cast in a Paladin clone run at clvl 20. Build-specific: paladin unlock data only (unlocks-paladin.json, copy under docs/plan/data). <!--sg:agent/hammerunlock-->
+- nolocks: skills are never locked; unlock rows gate automation words (TASK-1380, merged 2026-11-30, acceptance 2 of 2): user decision 2026-11-30, not verified live: leveler has no unlock gate; rows kept as automation-word schedule (wiring not built) <!--sg:agent/nolocks-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

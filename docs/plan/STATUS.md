@@ -106,6 +106,7 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | hammerunlock | proposed | - | `internal/plandata/unlocks-paladin.json`<br>`docs/plan/data/unlocks-paladin.json`<br>`internal/plandata/hammerunlock_test.go`<br>`docs/skill-unlocks.md`<br>`docs/research/class-early-game.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
+| nolocks | proposed | - | `internal/plandata/`<br>`docs/plan/data/`<br>`internal/leveler/`<br>`docs/skill-unlocks.md`<br>`docs/research/class-early-game.md`<br>`docs/adr/0018-fun-loop-expedition-ledger-2026-11-07.md`<br>`docs/decisions.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -223,6 +224,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 677374cfe 11-30 12:44 `Merge agent/nolocks: Merge branch 'main' into nolocks` (nolocks)
+- 713e3ece0 11-30 12:43 `Merge branch 'main' into nolocks` (-)
 - b6e782c7b 11-30 12:39 `Merge agent/hammerunlock: Merge branch 'main' into hammerunlock` (hammerunlock)
 - b387f332c 11-30 12:37 `Merge branch 'main' into hammerunlock` (-)
 - a911f56b8 11-30 12:28 `Merge agent/sorcguides: sorcguides: community Sorceress leveling guides for 1.14d Normal to clvl 30` (sorcguides)
@@ -231,6 +234,4 @@
 - 0111f7288 11-30 11:34 `Merge agent/hammerorder: hammerorder: tick card DoD` (hammerorder)
 - 764735437 11-30 11:12 `Merge agent/pointsbusy: Merge branch 'main' into pointsbusy` (pointsbusy)
 - c8fcfa2cb 11-30 11:12 `Merge agent/linkwait: Merge branch 'main' into linkwait` (linkwait)
-- 07953a859 11-30 11:11 `Merge branch 'main' into pointsbusy` (-)
-- 3e80f2a1a 11-30 11:11 `Merge branch 'main' into linkwait` (-)
 <!-- statusgen:end -->
