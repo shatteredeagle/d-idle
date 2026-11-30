@@ -40,8 +40,7 @@ func TestSorceressProfilesNeverBandBrokenLightning(t *testing.T) {
 }
 
 // TASK-1294 AC1: the plan tables a Sorceress follows by default (cold normal30, fire) spend no point on either skill.
-// The Lightning-line fallback tables still do (Chain Lightning needs Lightning as a prerequisite); they are plan data
-// in internal/plandata, outside this card, so the test pins that list: a new table that buys them fails here.
+// The Lightning-line fallback tables bought them until TASK-1348 (they spend Fire Bolt and Ice Bolt in those rows now).
 func TestSorceressPlanTablesSkipBrokenLightning(t *testing.T) {
 	spends := func(name string) (bool, bool) {
 		lb, err := LoadBuild(name, "")
@@ -62,11 +61,19 @@ func TestSorceressPlanTablesSkipBrokenLightning(t *testing.T) {
 			t.Errorf("%s spends points on Lightning or Chain Lightning", name)
 		}
 	}
-	knownGap := []string{"fallback", FallbackV2, FallbackV3} // the Lightning build; follow-up card
+	// every Sorceress table in the catalog, the Lightning-line ones included, spends nothing on either skill
+	sorc := 0
 	for name := range buildFiles {
-		sp, sorc := spends(name)
-		if sorc && sp != slices.Contains(knownGap, name) {
-			t.Errorf("%s: spends=%v, known gap list %v", name, sp, knownGap)
+		sp, isSorc := spends(name)
+		if !isSorc {
+			continue
 		}
+		sorc++
+		if sp {
+			t.Errorf("%s spends points on Lightning or Chain Lightning", name)
+		}
+	}
+	if sorc < 4 {
+		t.Fatalf("only %d sorceress tables found; the guard is not looking", sorc)
 	}
 }

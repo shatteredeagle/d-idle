@@ -1,10 +1,11 @@
 ---
 id: TASK-1354
 title: 'cardsweep: stale card sweep 2026-11-30'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:21:00Z'
+updated_date: '2026-11-30T13:37:00Z'
 labels:
   - docs
   - chore

@@ -1,17 +1,18 @@
 ---
 id: TASK-1203
 title: 'twinsafe: P1 keep mark and twin-safe vault recoveries'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T04:53:00Z'
+updated_date: '2026-11-30T13:24:00Z'
 labels:
   - bot
   - feature
 milestone: m-5
 dependencies: []
-priority: high
 parent_task_id: TASK-1333
+priority: high
 ordinal: 568000
 card: "twinsafe"
 branch: agent/twinsafe-card
