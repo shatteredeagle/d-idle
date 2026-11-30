@@ -179,13 +179,14 @@ func TestRevealOverlayJS(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	an, _ := webFS.ReadFile("web/panels/video/reveal-anim.js")
+	if strings.Contains(string(an), "/api/") || strings.Contains(string(an), ".focus(") {
+		t.Fatal("reveal-anim.js must not call the bot or take focus")
+	}
 	if strings.Contains(string(js), "/api/pause") || strings.Contains(string(js), ".focus(") {
 		t.Fatal("reveal.js must not pause the bot or take focus")
 	}
-	dir := t.TempDir()
-	if err := os.WriteFile(filepath.Join(dir, "reveal.mjs"), js, 0o600); err != nil {
-		t.Fatal(err)
-	}
+	dir := revealJSDir(t)
 	if err := os.WriteFile(filepath.Join(dir, "run.mjs"), []byte(revealNodeTest), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -249,3 +250,42 @@ if (went[0] !== '/watch/vault?shop=1' || posts.length !== 2) fail('Show me: ' + 
 for (const [p] of posts) if (p !== '/api/reveals/ack') fail('posted ' + p);
 if (splitReveals(null).pending.length || splitReveals({ schema: 'x', pending: [ov] }).pending.length) fail('split accepts junk');
 `
+
+// revealJSDir writes the overlay module and its animation module as node modules into a temp dir (the page imports them
+// as ./reveal-anim.js) and returns it.
+func revealJSDir(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	for src, dst := range map[string]string{"reveal.js": "reveal.mjs", "reveal-anim.js": "reveal-anim.mjs"} {
+		b, err := webFS.ReadFile("web/panels/video/" + src)
+		if err != nil {
+			t.Fatal(err)
+		}
+		b = []byte(strings.Replace(string(b), "'./reveal-anim.js'", "'./reveal-anim.mjs'", 1))
+		if err := os.WriteFile(filepath.Join(dir, dst), b, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir
+}
+
+// The animation under node with a fake clock (card revealanim): each stage, reduced motion, skip with Esc, Later, Show me,
+// the hidden tab, several pending cards in turn, ack once, replay saving nothing, the grouped card and the older payload.
+func TestRevealAnimationJS(t *testing.T) {
+	node, err := exec.LookPath("node")
+	if err != nil {
+		t.Skip("no node")
+	}
+	dir := revealJSDir(t)
+	b, err := os.ReadFile("testdata/reveal_anim.mjs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "run.mjs"), b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	out, err := exec.Command(node, filepath.Join(dir, "run.mjs")).CombinedOutput()
+	if err != nil {
+		t.Fatalf("node: %v\n%s", err, out)
+	}
+}
