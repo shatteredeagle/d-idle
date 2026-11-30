@@ -18,8 +18,8 @@ lane: next
 ship: on
 evidence: "bot log line 'd2dworld: link wait over ... ended by <reason>'; no death within a link wait"
 owns:
-  - "internal/d2dworld"
-  - "internal/d2denv"
+  - "internal/d2dworld/"
+  - "internal/d2denv/"
   - "cmd/d2bot/d2dbackend.go"
 exclusive: []
 contracts: []
