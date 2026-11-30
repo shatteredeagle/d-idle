@@ -1,10 +1,11 @@
 ---
 id: TASK-1335
 title: 'flipprobe: vault-clear verb probe survives a long transport banner'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T01:03:00Z'
+updated_date: '2026-11-30T01:22:00Z'
 labels:
   - ops
   - bug
