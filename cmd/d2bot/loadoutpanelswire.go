@@ -31,6 +31,10 @@ const (
 	advisorApplyUnlock = "loadout_apply"
 	advisorSavesEvent  = "loadout_saves_3"
 	advisorSavesNeeded = 3
+	// Choosing a word's amount is its own unlock (card loadoutamounts): the fifth save of an own list.
+	amountsUnlock      = "loadout_amounts"
+	amountsSavesEvent  = "loadout_saves_5"
+	amountsSavesNeeded = 5
 	advisorLocked      = "Not yet earned"
 )
 
@@ -176,7 +180,16 @@ func (a *advisorWire) view(f advisorFile) watch.LoadoutAdvisorView {
 			v.Teaser = a.unlocks.Teaser(advisorApplyUnlock)
 		}
 	}
+	v.Amounts = a.amountsOpen()
+	if !v.Amounts && a.unlocks != nil {
+		v.AmountsTeaser = a.unlocks.Teaser(amountsUnlock)
+	}
 	return v
+}
+
+// amountsOpen reports whether the hero may choose a word's amount (unlock row loadout_amounts).
+func (a *advisorWire) amountsOpen() bool {
+	return a.unlocks != nil && a.unlocks.Allowed(amountsUnlock)
 }
 
 // SetAdvisor is PUT /api/loadout/advisor: the setting is the account's, a dismissal the hero's.
@@ -241,15 +254,28 @@ func (a *advisorWire) ownSaved() {
 	if h.Saves >= advisorSavesNeeded && a.unlocks != nil {
 		a.unlocks.Seen(advisorSavesEvent)
 	}
+	if h.Saves >= amountsSavesNeeded && a.unlocks != nil {
+		a.unlocks.Seen(amountsSavesEvent)
+	}
 }
 
 // countingDesk counts own-list saves for the advisor; everything else is the loadout desk's.
 type countingDesk struct {
 	watch.LoadoutDesk
-	onOwn func()
+	onOwn       func()
+	amountsOpen func() bool // nil: amounts are never earned
 }
 
 func (d countingDesk) Put(rev string, b []byte) (watch.LoadoutView, error) {
+	if d.amountsOpen == nil || !d.amountsOpen() {
+		if f, err := loadout.Decode(b); err == nil {
+			if w, err := loadout.ShippedWords(); err == nil {
+				if err := loadout.CheckAmounts(w, f); err != nil {
+					return watch.LoadoutView{}, err
+				}
+			}
+		}
+	}
 	v, err := d.LoadoutDesk.Put(rev, b)
 	if err == nil && v.Follow == loadout.FollowOwn && d.onOwn != nil {
 		d.onOwn()
@@ -481,7 +507,7 @@ func bindLoadoutPanels(f *watch.Fun, hub *watch.Hub, stateDir, profile string, h
 		adv.unlocks = unlocksOf{f.Unlocks}
 	}
 	if d := f.Loadout.Desk(); d != nil {
-		f.Loadout.Bind(countingDesk{LoadoutDesk: d, onOwn: adv.ownSaved})
+		f.Loadout.Bind(countingDesk{LoadoutDesk: d, onOwn: adv.ownSaved, amountsOpen: adv.amountsOpen})
 	}
 	var surv watch.LoadoutSurvivalDesk
 	if f.Policy != nil && knobs != nil {

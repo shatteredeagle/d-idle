@@ -271,6 +271,12 @@ func (w *loadoutWire) view(p *d2.Player) (watch.LoadoutView, error) {
 			r := w.row(s.Skill, "", delivery.When{}, has, true)
 			for _, wd := range s.When {
 				r.Words = append(r.Words, wd.Word)
+				if wd.N != 0 {
+					if r.Amounts == nil {
+						r.Amounts = map[string]int{}
+					}
+					r.Amounts[wd.Word] = wd.N
+				}
 			}
 			v.Slots = append(v.Slots, r)
 		}
