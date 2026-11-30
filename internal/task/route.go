@@ -200,6 +200,9 @@ const (
 	routeMana    = 2
 )
 
+// RouteKitMana is the mana potions the road guard asks of a caster when no supply plan answers (the shop buys the same).
+const RouteKitMana = routeMana
+
 func routeMercOK(w World) bool { return w.HasMerc || (w.MercKnown && w.MercAlive) }
 
 // routeFloor is the clvl the road needs: 0 when the guard is off or the difficulty is not Normal; with a living merc
