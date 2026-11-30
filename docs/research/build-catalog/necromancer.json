@@ -1,7 +1,7 @@
 [
   {
     "id": "necromancer-bone-spear-prison",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Bone Spear / Bone Prison Necromancer",
     "aliases": [
       "Bonemancer",
@@ -204,7 +204,7 @@
   },
   {
     "id": "necromancer-teeth-bone-spear-leveler",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Teeth to Bone Spear Leveler",
     "aliases": [
       "Bone Necromancer leveling",
@@ -367,7 +367,7 @@
   },
   {
     "id": "necromancer-summoner-skeleton-ce",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Summoner Necromancer (Skeleton Army + Corpse Explosion)",
     "aliases": [
       "Summon Necro",
@@ -560,7 +560,7 @@
   },
   {
     "id": "necromancer-fishymancer",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Fishymancer (Skeleton Warriors + Corpse Explosion, no-respec)",
     "aliases": [
       "Skelemancer",
@@ -725,7 +725,7 @@
   },
   {
     "id": "necromancer-poison-nova-ce",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Poison Nova / Corpse Explosion Necromancer",
     "aliases": [
       "Poison Necro",
@@ -888,7 +888,7 @@
   },
   {
     "id": "necromancer-poison-nova-pit-mf",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Poison Nova Pit Magic-Find Necromancer",
     "aliases": [
       "Pit runner Necro",
@@ -995,7 +995,7 @@
   },
   {
     "id": "necromancer-corpse-explosion-mercenary-mf",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Mercenary Corpse Explosion Necromancer (magic find)",
     "aliases": [
       "Merc CE Necro",
@@ -1124,7 +1124,7 @@
   },
   {
     "id": "necromancer-hardcore-bone-armor-block",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Hardcore Necromancer (Bone Armor + block, overcapped resists)",
     "aliases": [
       "HC Necro"
@@ -1253,7 +1253,7 @@
   },
   {
     "id": "necromancer-starter-bone-spear-budget",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Starter Bone Spear Necromancer (budget gear)",
     "aliases": [
       "Budget Bonemancer",
@@ -1394,7 +1394,7 @@
   },
   {
     "id": "necromancer-bone-summon-hybrid-revive",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Bone / Summon Hybrid (Bone Spear + Revive and golems)",
     "aliases": [
       "Bone-Summoner hybrid",
@@ -1561,7 +1561,7 @@
   },
   {
     "id": "necromancer-poison-revive-skeleton",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Poison + Revives + Skeletons Necromancer",
     "aliases": [
       "Poison summoner hybrid",
@@ -1678,7 +1678,7 @@
   },
   {
     "id": "necromancer-poison-curse-attract-ce",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Poison / Curse (Attract + Lower Resist) Necromancer",
     "aliases": [
       "Attract Necro"
@@ -1773,7 +1773,7 @@
   },
   {
     "id": "necromancer-poison-armor-wall-prison",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Poison + Bone Armor/Wall/Prison Necromancer",
     "aliases": [
       "Poison Prison Necro"
@@ -1874,7 +1874,7 @@
   },
   {
     "id": "necromancer-poison-dagger-melee",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Poison Dagger Necromancer (Daggermancer)",
     "aliases": [
       "Daggermancer",
@@ -1975,7 +1975,7 @@
   },
   {
     "id": "necromancer-poison-skeleton-hybrid",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Poison Nova + Skeletons Necromancer",
     "aliases": [
       "Poison Skeleton"
@@ -2082,7 +2082,7 @@
   },
   {
     "id": "necromancer-overlord-golem-summoner",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Overlord / Golem Summoner",
     "aliases": [
       "Overlord",
@@ -2209,7 +2209,7 @@
   },
   {
     "id": "necromancer-max-summons-revive-army",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Maximum Summons Necromancer (Revive army)",
     "aliases": [
       "Revive army"
@@ -2301,7 +2301,7 @@
   },
   {
     "id": "necromancer-lord-of-mages",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Lord of Mages (Skeletal Mage summoner)",
     "aliases": [
       "Skeletal Mage Necro"
@@ -2404,7 +2404,7 @@
   },
   {
     "id": "necromancer-commandomancer-melee-aura",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Commandomancer (melee Necromancer with auras)",
     "aliases": [
       "Meleemancer",
@@ -2536,7 +2536,7 @@
   },
   {
     "id": "necromancer-summoner-uber-damage",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Summoner Necromancer, Damage/Uber variant (Beast and Life Tap)",
     "aliases": [
       "Uber Summoner",
@@ -2634,7 +2634,7 @@
   },
   {
     "id": "necromancer-bowmancer-themed",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Bowmancer (crushing blow archer, legacy)",
     "aliases": [
       "Bowmancer",
@@ -2717,7 +2717,7 @@
   },
   {
     "id": "necromancer-mojomancer-curse",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Mojomancer (curse support)",
     "aliases": [
       "Curse Necro",
@@ -2812,7 +2812,7 @@
   },
   {
     "id": "necromancer-iron-maiden-boss-leveler",
-    "class": "Necromancer",
+    "class": "necromancer",
     "name": "Iron Maiden Boss-Killer (Normal leveling trick)",
     "aliases": [
       "Quit hitting yourself",

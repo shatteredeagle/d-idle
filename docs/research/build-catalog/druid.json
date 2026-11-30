@@ -178,7 +178,7 @@
     ],
     "confidence": "CONSENSUS",
     "notes": "1.14d naming: the in-game name is Fissure (Arreat Summit); the repo skills table uses Eruption. Arreat Summit gives Fissure a 2 s casting delay and a fixed 15 mana, so the D2R 'cooldown' is the same mechanic (V). Fire Sunder Charm, Flame Rift and Eternity-era gear are D2R only. PureDiablo and IV agree the fire phase is cheap to gear. Skill points used by the core: 81 of about 102 (98 level-ups plus Den, Radament, Izual quests), the rest is flexible (pets, Armageddon).",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-fastest-leveling",
@@ -320,7 +320,7 @@
     ],
     "confidence": "CONSENSUS",
     "notes": "Maxroll Druid Leveling and the IV Fastest Leveling page were read by an earlier run (doc builds-druid-necromancer-2026-11-30.md); IV Fire, Wind, Summoner pages were re-read in this run and match the early leveling lines. D2R guides assume multiple respecs (Token of Absolution, D2R only); in 1.14d a single free respec exists (UNVERIFIED here beyond the earlier run's W1 snippet).",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-fire-to-wind",
@@ -505,7 +505,7 @@
     ],
     "confidence": "CONSENSUS",
     "notes": "Classic-era (1.10 style) guide republished on PureDiablo, still current for 1.14d skills. IV's Wind page gives the same path: Firestorm 5, Boulder at 6, Firestorm 6, rest Fissure, respec at levels 35 to 40 (DISAGREE on respec time: PureDiablo clvl 55 against IV 35-40). Arctic Blast is a mandatory 1-point prerequisite for the whole Wind branch (Arreat Summit: Cyclone Armor requires Arctic Blast), so every Wind plan carries at least one Arctic Blast point.",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-volcano-summoner-hc",
@@ -643,7 +643,7 @@
     ],
     "confidence": "SRC",
     "notes": "One author's experience with one character (the guide says so). Shows a Fire Druid that spends the three synergy skills on Volcano and puts the rest in summons. Carrion Vine is the 1.14d name for the vine called Vines in the repo table.",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-bowler-molten-boulder",
@@ -766,7 +766,7 @@
     ],
     "confidence": "SRC",
     "notes": "A tactic, not a separate skill plan; the allocation is the three-skill fire core plus the two synergy skills the guide names (Fissure, Molten Boulder, Firestorm, Volcano). 1.10 numbers in the guide; 1.14d skill tables from Arreat Summit give Molten Boulder its Volcano and Firestorm synergies (V).",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-flamerainer-armageddon",
@@ -894,7 +894,7 @@
     ],
     "confidence": "SRC",
     "notes": "Maxroll Fissure guide (read by the earlier run) also lists Armageddon among the maxed skills but its numbers assume D2R +skills gear; I could not confirm a 1.14d guide that plays this as a standalone build. Armageddon prerequisites from Arreat Summit are nine skills, including Arctic Blast and Hurricane (V).",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-tornado-hurricane",
@@ -1053,7 +1053,7 @@
     ],
     "confidence": "CONSENSUS",
     "notes": "Level gates (Arreat Summit): Cyclone Armor 12, Twister 18, Tornado 24, Hurricane 30. Hurricane duration grows with Cyclone Armor levels; the PureDiablo guide spreads points evenly or maxes Cyclone Armor with 1 Hurricane. Enigma, Call to Arms and Spirit shields are 1.10 runewords, valid in 1.14d. Wind skills cannot be cast in animal form except Armageddon (Arreat Summit).",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-windmaster-block",
@@ -1195,7 +1195,7 @@
     ],
     "confidence": "SRC",
     "notes": "Single 1.10-era author. Block advice conflicts with PD Fire to Wind, which discourages blocking except in hardcore (DISAGREE on block). Level counts in the author's table use the 1.10 quest points.",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-summoner-zoo",
@@ -1356,7 +1356,7 @@
     ],
     "confidence": "CONSENSUS",
     "notes": "The IV text and Maxroll both say all summons can be out at once after D2R patch 2.4; in 1.14d only one of Spirit Wolf, Dire Wolf or Grizzly is active and Spirits are one at a time (Arreat Summit, V), so this build is weaker in 1.14d than the guides say [D2R only: simultaneous pets]. Spirit of Barbs and Heart of Wolverine are one-aura-at-a-time. Maxroll's version maxes Raven and Heart of Wolverine and uses Teleport charges. Arreat Summit names the vine skill Carrion Vine; the repo table calls it Vines.",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-fury-werewolf",
@@ -1499,7 +1499,7 @@
     ],
     "confidence": "CONSENSUS",
     "notes": "Maxroll Fury guide re-read in this run: 83 skill points spent in its planner, Starter variant puts 10 into Feral Rage and 10 into Heart of Wolverine. Metamorphosis, Bone Break, Mark of the Wolf/Bear and Eternity are D2R-era items or mechanics; in 1.14d the build runs on the Arreat Summit skills only (Fury 5 hits, Feral Rage life steal up to 88 percent at level 20, Werewolf +attack speed). Fury needs Werewolf, Feral Rage and Rabies (Arreat Summit).",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-rabies-werewolf",
@@ -1634,7 +1634,7 @@
     ],
     "confidence": "SRC",
     "notes": "The Maxroll guide relies on D2R-only Poison Sunder charms and Rotting Fissure (D2R feature) to break poison immunes, so the 1.14d version has no way past those monsters. The PureDiablo Rabies guide is a PvP build (see druid-fury-rabies-pvp). Rabies bonuses come from Poison Creeper (+18 percent poison damage per level, Arreat Summit).",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-fury-rabies-pvp",
@@ -1747,7 +1747,7 @@
     ],
     "confidence": "SRC",
     "notes": "1.10-era PvP guide; wolf FHR breakpoints in it match the IV table (9 percent, 20, 42, 86). Included because the brief asks for pvp roles; not suitable for the offline bot.",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-maul-werebear",
@@ -1879,7 +1879,7 @@
     ],
     "confidence": "SRC",
     "notes": "Arreat Summit lists Hunger's prerequisites as Werewolf, Werebear, Feral Rage, Maul and Fire Claws (V), which makes Hunger more expensive in 1.14d than the Maxroll text suggests (UNVERIFIED whether D2R changed it). Maxroll says Maul's Mark of the Wolf/Bear (Metamorphosis) is D2R only. Shock Wave is a Werebear-only stun with a damage bonus from Maul (V, Arreat).",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-fire-claws-werewolf",
@@ -2021,7 +2021,7 @@
     ],
     "confidence": "CONSENSUS",
     "notes": "Maxroll builds it on the Werewolf; PureDiablo's 1.10 guide (druid-fire-claws-bear) uses the Werebear; Arreat Summit allows both forms (Fire Claws is wolf or bear). Fire Claws synergies in 1.14d: Firestorm, Molten Boulder, Fissure and Volcano at +22 percent each (V, Arreat). Metamorphosis is D2R only.",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-fire-claws-bear",
@@ -2155,7 +2155,7 @@
     ],
     "confidence": "SRC",
     "notes": "Author states 95 skill points mean done at clvl 84. The stat targets and frame breakpoints come from the guide; the FHR table in it matches the IV bear column. Block advice: optional at 50 percent (author).",
-    "class": "Druid"
+    "class": "druid"
   },
   {
     "id": "druid-flaming-mauler",
@@ -2292,6 +2292,6 @@
     ],
     "confidence": "SRC",
     "notes": "1.10 guide by a single author. Maul's damage rises every second level (guide says; Arreat Summit's Maul table shows the same stair-step in damage bonus, V).",
-    "class": "Druid"
+    "class": "druid"
   }
 ]
