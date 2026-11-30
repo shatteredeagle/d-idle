@@ -461,6 +461,10 @@ func main() {
 		out, err := t.Transmute(ctx, os.Args[2:])
 		fmt.Println("transmute outputs:", out, "err:", err)
 		e.state()
+	case "rune": // rune RUNECODE TARGETCODE: pick the rune up and click the target in the open pack (socketing); then state
+		fmt.Println("rune:", t.InsertRuneForTest(ctx, os.Args[2], os.Args[3]))
+		time.Sleep(time.Second)
+		e.state()
 	case "equip": // equip CODE: equip a pack item by pick-up and slot click
 		fmt.Println("equip:", t.EquipForTest(ctx, os.Args[2]))
 		e.state()

@@ -271,7 +271,14 @@ func (e *Env) applySave(f *d2s.File, req Request) (string, error) {
 			if _, err := fmt.Sscanf(pos, "%d.%d", &col, &row); !ok || err != nil {
 				return "", fmt.Errorf("cheat: items entry %q (want CODE@COL.ROW[:PANE])", kv)
 			}
-			add = append(add, d2s.SimpleItem{Code: code, Col: col, Row: row, Pane: pane})
+			sockets := 0
+			if c, n, ok := strings.Cut(code, "#"); ok { // lsd#4: a normal long sword with 4 empty sockets
+				code = c
+				if _, err := fmt.Sscanf(n, "%d", &sockets); err != nil || sockets < 1 || sockets > 6 {
+					return "", fmt.Errorf("cheat: items entry %q (sockets 1..6)", kv)
+				}
+			}
+			add = append(add, d2s.SimpleItem{Code: code, Sockets: sockets, Col: col, Row: row, Pane: pane})
 		}
 		if err := f.AddSimpleItems(add); err != nil {
 			return "", err

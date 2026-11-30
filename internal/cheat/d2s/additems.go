@@ -12,6 +12,7 @@ import (
 // in a version 0x60 save. Whether the real game loads it is checked live: docs/probes/ladder-live-2026-11-29.md.
 type SimpleItem struct {
 	Code           string
+	Sockets        int // > 0: a normal quality long sword (durability 44) with that many empty sockets instead of a simple item
 	Col, Row, Pane int
 }
 
@@ -90,7 +91,13 @@ func (f *File) AddSimpleItems(items []SimpleItem) error {
 	ver := int(r.get(10))
 	var add []byte
 	for _, it := range items {
-		b, err := EncodeSimple(it, ver)
+		var b []byte
+		var err error
+		if it.Sockets > 0 {
+			b = EncodeSocketedNormal(it, ver, 10, 44, it.Sockets, 0x4c41444c)
+		} else {
+			b, err = EncodeSimple(it, ver)
+		}
 		if err != nil {
 			return err
 		}
@@ -101,4 +108,44 @@ func (f *File) AddSimpleItems(items []SimpleItem) error {
 	out = append(out, sec[4:]...)
 	f.tail = append(f.tail[:32:32], out...)
 	return nil
+}
+
+// EncodeSocketedNormal builds a normal quality, non-magical weapon (no defence, no quantity) with the given number of
+// empty sockets, the shape the live check needs for a runeword base. Field order follows the fork's writer.
+func EncodeSocketedNormal(it SimpleItem, version, ilvl, maxDur, sockets int, uid uint32) []byte {
+	w := &bitW{}
+	w.put(0x4d4a, 16)
+	flags := uint32(1<<4 | 1<<23) // identified; not simple
+	if sockets > 0 {
+		flags |= 1 << 11
+	}
+	w.put(flags, 32)
+	w.put(uint32(version), 10)
+	w.put(0, 3)
+	w.put(0, 4)
+	w.put(uint32(it.Col), 4)
+	w.put(uint32(it.Row), 4)
+	w.put(uint32(it.Pane), 3)
+	for i := 0; i < 4; i++ {
+		c := byte(' ')
+		if i < len(it.Code) {
+			c = it.Code[i]
+		}
+		w.put(uint32(c), 8)
+	}
+	w.put(0, 3) // socketed items
+	w.put(uid, 32)
+	w.put(uint32(ilvl), 7)
+	w.put(2, 4) // normal
+	w.put(0, 1) // no picture
+	w.put(0, 1) // no class affix
+	w.put(0, 1) // the bit after the quality part
+	w.put(uint32(maxDur), 8)
+	w.put(uint32(maxDur), 8)
+	w.put(0, 1)
+	if sockets > 0 {
+		w.put(uint32(sockets), 4)
+	}
+	w.put(0x1ff, 9) // end of the property list
+	return w.b
 }
