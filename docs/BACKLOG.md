@@ -1809,6 +1809,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - backlogutil: docs sync, parents, prio sync, archive tools (TASK-1330, merged 2026-11-29, acceptance 5 of 5): docs_sync (7 linking docs), parent_sync (4 parents, 68 links), prio_sync (68 priorities), archive_old (1 card archived, TASK-58: the only Done card over 14 days in a milestone with no active card), 6 drift A cards fixed ... <!--sg:agent/backlogutil-->
 - flipprobe: vault-clear verb probe survives a long transport banner (TASK-1335, merged 2026-11-29, acceptance 2 of 2): Fixed: _x keeps the tail of stderr, probe_verb searches for the exact refusal text; tests python3 -I -m unittest discover (tools/flip). Dry-run proof on a sandbox in the report. Not verified live for a real flip. <!--sg:agent/flipprobe-->
 - prfinal: final PR texts for the upstream feature and fidelity PRs (TASK-1336, merged 2026-11-29, acceptance 2 of 2): PR texts for itemgen, F14, F1, L1, L2 match the final tips and carry the WARN answers; not verified live (docs only). <!--sg:agent/prfinal-->
+- agent/vaultflip3: vaultflip: Questy window closed clean (merged 2026-11-29) <!--sg:agent/vaultflip3-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

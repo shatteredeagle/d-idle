@@ -223,6 +223,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 12 requirements
 
 ### Recent merges
+- 271a8e2c8 11-29 22:08 `Merge agent/vaultflip3: vaultflip: Questy window closed clean` (vaultflip3)
 - ddc189121 11-29 21:57 `Merge agent/prfinal: prfinal: PR texts match the final tips, WARN answers, presubmit method` (prfinal)
 - 15ed8aa73 11-29 20:13 `Merge agent/flipprobe: flip: _x error keeps stderr tail plus stdout (the refusal text is on stdout)` (flipprobe)
 - 7de92b8b0 11-29 19:41 `Merge agent/backlogutil: backlogutil: prio_sync after rebase` (backlogutil)
@@ -232,5 +233,4 @@
 - 8091adb3d 11-29 19:10 `Merge agent/modapiissue: Merge branch 'main' into modapiissue` (modapiissue)
 - 095b3716e 11-29 19:08 `Merge branch 'main' into imgroll4d` (-)
 - 32b238ad2 11-29 19:08 `Merge branch 'main' into modapiissue` (-)
-- ed30e3134 11-29 19:06 `Merge agent/guardallow: guardallow: allow generated docs/INDEX.md past the 256 KB game-code guard` (guardallow)
 <!-- statusgen:end -->
