@@ -126,7 +126,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
-backlog/  credit-runner  backlogutil
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -179,7 +178,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
-docs/  credit-runner  backlogutil
 docs/away-drill.md  live-agent  awaydrill
 docs/campaign.md  credit-runner  campaign1
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
@@ -427,7 +425,6 @@ internal/watch/web/shell.json  credit-runner  uis1
 internal/watch/web/shell.json  credit-runner  uis6
 internal/watch/web/tokens.css  credit-runner  uis1
 internal/watch/web/watch.html  credit-runner  onboardtour
-tools/backlog/  credit-runner  backlogutil
 tools/ci/  credit-runner  dlv-cleanup
 tools/emu/mb_act2.py  credit-runner  decomp43
 tools/emu/mb_block.py  credit-runner  decomp43

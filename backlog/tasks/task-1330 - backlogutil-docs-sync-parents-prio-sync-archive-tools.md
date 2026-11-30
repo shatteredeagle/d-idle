@@ -1,10 +1,11 @@
 ---
 id: TASK-1330
 title: 'backlogutil: docs sync, parents, prio sync, archive tools'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T00:16:00Z'
+updated_date: '2026-11-30T00:44:00Z'
 labels:
   - ops
   - chore
