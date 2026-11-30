@@ -19,6 +19,7 @@ owns:
   - "docs/research/guides-druid-necromancer-2026-11-30.md"
 exclusive: []
 contracts: []
+result: "docs/research/guides-druid-necromancer-2026-11-30.md: community Druid and Necromancer Normal 1-30 guides, compare tables, ranked data changes; web research only, not verified in game, no data changed"
 ---
 
 ## Description
@@ -31,7 +32,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Research doc with tagged SRC/CONSENSUS/DISAGREE claims, a compare table against our data and at most 5 ranked data changes per class (not applied)
+- [x] #1 Research doc with tagged SRC/CONSENSUS/DISAGREE claims, a compare table against our data and at most 5 ranked data changes per class (not applied)
 <!-- AC:END -->
 
 ## Definition of Done
