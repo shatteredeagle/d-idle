@@ -1,10 +1,13 @@
 ---
 id: TASK-1337
-title: 'revealanim: reveal animation layer, per-row cards with group_reveals, miss payload'
-status: Proposed
+title: >-
+  revealanim: reveal animation layer, per-row cards with group_reveals, miss
+  payload
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T03:12:00Z'
+updated_date: '2026-11-30T03:51:00Z'
 labels:
   - watch
   - feature

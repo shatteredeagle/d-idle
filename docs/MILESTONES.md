@@ -31,7 +31,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| m-5 Vault tabs | 29 | 5 | 0 | 0 | 21 | 0 | 3 | 17% | 2026-11-30 | 5 | TASK-1203 twinsafe, TASK-1333 fam-vaulttabs, TASK-1337 revealanim |
+| m-5 Vault tabs | 29 | 5 | 0 | 0 | 22 | 0 | 2 | 17% | 2026-11-30 | 5 | TASK-1203 twinsafe, TASK-1333 fam-vaulttabs |
 | m-8 Fork and upstream sync | 13 | 4 | 0 | 0 | 9 | 0 | 0 | 31% | 2026-11-30 | 0 | - |
 | m-10 Backlog and merge tooling | 20 | 10 | 0 | 0 | 10 | 0 | 0 | 50% | 2026-11-30 | 1 | - |
 | m-12 Sandboxes and autodeploy | 26 | 21 | 0 | 0 | 4 | 0 | 1 | 81% | 2026-11-30 | 3 | TASK-998 flipwave2 |
