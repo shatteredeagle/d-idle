@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- buildguides: community build answers for 1.14d Normal to clvl 30 <!--sg:agent/buildguides-->
 - l1vs864: L1 versus upstream PR 864 overlap note <!--sg:agent/l1vs864-->
 - hammerorder: tick card DoD <!--sg:agent/hammerorder-->
 - Merge branch 'main' into pointsbusy <!--sg:agent/pointsbusy-->
