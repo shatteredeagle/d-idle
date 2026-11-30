@@ -1,7 +1,7 @@
 ---
 id: TASK-1135
 title: 'zonek: the Sorceress margin arm earns 0.36 of the legacy XP with the supply cap on; the hero part of k sits at the 3.00 clamp'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T10:55:00Z'
@@ -21,6 +21,9 @@ owns:
 exclusive: []
 contracts: []
 result: "k_hero compared fight seconds (approach, targeting, mana waits) with the paper kill time alone: 6 to 14 times on all eight seeds (V ledgers). It now adds the existing moveSecondsPerKill per kill to the expectation; generic, no build data, no new parameter. Tests fail without it for Sorceress and Paladin. Not verified live: the 8-seed rerun (criterion 3) is open."
+partial: true
+partial_reason: "merged on origin/main (6b1d500c3 Merge agent/zonek: zonek: hero k counts move time ); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 Lab rerun of the zone5 checklist (docs/survival/zonemodel.md section 8"
+merge_hash: "6b1d500c3"
 ---
 
 ## Description

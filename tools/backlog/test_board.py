@@ -152,12 +152,26 @@ class Board(unittest.TestCase):
         subprocess.run(G + ["merge", "-q", "--no-ff", "-m", "Merge agent/slice", "agent/slice"], cwd=self.r, check=True)
         self.assertEqual(reap_stale.main(["--repo", str(self.r), "--ref", "main", "--apply"]), 0)
         got = {n: (self.r / "backlog" / "tasks" / ("task-%d - x.md" % n)).read_text() for n in (1, 2, 3)}
-        self.assertIn("status: To Do", got[1])
-        self.assertIn("remaining: x", got[1])
+        self.assertIn("status: In Progress", got[1])  # its branch is merged: kept for closing, never reset (cardsweep)
+        self.assertNotIn("remaining:", got[1])
         self.assertIn("status: To Do", got[2])
         self.assertIn("remaining: live check", got[2])
         self.assertIn("status: Deferred", got[3])
         self.assertNotIn("remaining:", got[3])
+
+    def test_reap_keeps_card_with_merged_owned_paths(self):
+        # work merged under the card's owns: paths since it was created (no merge commit naming the branch) is not stale
+        self.put("owned", "In Progress", created="2020-01-01T00:00:00Z")
+        f = self.r / "backlog" / "tasks" / "task-1 - x.md"
+        f.write_text(f.read_text().replace("owns: []\n", "owns:\n  - \"pkg/owned/\"\n"))
+        self.commit("base")
+        (self.r / "pkg" / "owned").mkdir(parents=True)
+        (self.r / "pkg" / "owned" / "a.go").write_text("package owned\n")
+        self.commit("owned: code")
+        self.assertEqual(reap_stale.main(["--repo", str(self.r), "--ref", "main", "--apply"]), 0)
+        self.assertIn("status: In Progress", f.read_text())
+        self.assertNotIn("reap_stale.py", f.read_text())
+
 
 if __name__ == "__main__":
     unittest.main()

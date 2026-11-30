@@ -1,7 +1,7 @@
 ---
 id: TASK-988
 title: 'inputl4: Input layer I4: fork verbs buy, sell, repair, take-waypoint, menu-choos'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-26T03:58:00Z'
@@ -29,6 +29,9 @@ owns:
 exclusive: []
 contracts: []
 result: 'Client side of I4 built offline: CmdRepair, MenuChoose, input.Repairer/MenuChooser, town repair chore on the verb behind input.planner (0). Fork differentials not run (fork half is the owner checklist in docs/design/input-i4.md); live U.'
+partial: true
+partial_reason: "merged on origin/main (51d1cdd1a Merge agent/inputl4: inputl4: repair and menu-choo); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #1 Fork verbs with a differential each, pushed to the private remote the "
+merge_hash: "51d1cdd1a"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1143
 title: 'replan: level-up re-plans once on every target path (poverty, gold order, gear gate)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T12:09:00Z'
@@ -21,6 +21,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Not verified live. Cause (V, lab bot logs of run 20261128-052533, all four classes): the guard compared the level with ob.stepLevel, which only the plan step wrote; in poverty mode (also gold order, gear gate) the target bypasses that step, so after a level-up every guard tick cancelled the clearing action until poverty ended. Fix: Runner.target records the level on every reach_level answer. Not build-specific (no class data); test on Druid and Barbarian, both bypass paths, fails without the fix."
+partial: true
+partial_reason: "merged on origin/main (16a74dccf Merge agent/replan: replan: poverty-mode level gua); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 lab level-1-30 rerun shows no cancel burst after a level-up in poverty"
+merge_hash: "16a74dccf"
 ---
 
 ## Description

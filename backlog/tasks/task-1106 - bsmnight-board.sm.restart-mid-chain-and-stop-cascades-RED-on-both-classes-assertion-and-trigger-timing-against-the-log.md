@@ -1,7 +1,7 @@
 ---
 id: TASK-1106
 title: 'bsmnight: board.sm.restart-mid-chain and stop-cascades RED on both classes: assertion and trigger timing against the log'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:19:00Z'
@@ -20,6 +20,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Not live-verified. restart-mid-chain: the step line repeats because a failed pickup retries the step (legit), and the 300 s restart never fired mid-chain (leg ended on its virtual budget at about 150 s wall); now restart_at_s 110 and the assertion is one 'starting chunk search_for_cain/scroll' per run. stop-cascades: after_s 60 wall fired after the chunk was done; now 8. Sorceress 3 never took the scroll in leg 1 (tree gave no scroll 4 times), so it can stay RED on the precondition. No product bug found, so no unit test. AC #3 needs a lab rerun."
+partial: true
+partial_reason: "merged on origin/main (5e6060a73 Merge agent/nf4: nf4: board restart scenario timin); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 Both GREEN for Paladin 11 and Sorceress 3, then the quests.boardSM led"
+merge_hash: "5e6060a73"
 ---
 
 ## Description

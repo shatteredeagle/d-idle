@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- forkaudit: reword leak hits to roles, add card with branch key <!--sg:agent/forkauditb-->
+- bundle1b: card branch key follows the branch <!--sg:agent/bundle1b-->
+- patchsrc: where the 1.14d patch comes from (TASK-1412) <!--sg:agent/patchsrc-->
 - licchk: licence checklist for the standalone bundle (TASK-1408) <!--sg:agent/licchk-->
 - standalone: research doc, one stand-alone d.idle app without a container <!--sg:agent/standalone-->
 - Merge origin/main into agent/questpoints; questGaps empty, Sorceress fire table spends Radament and Izual too <!--sg:agent/questpoints-->

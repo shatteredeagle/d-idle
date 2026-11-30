@@ -1,7 +1,7 @@
 ---
 id: TASK-39
 title: 'earlydeath13: seed 13 dies at clvl 4 to a Gargantuan Beast on Cold Plains'
-status: Proposed
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-11-06T16:02:00Z'
@@ -21,6 +21,7 @@ exclusive: []
 contracts: []
 lane: next
 branch: agent/earlydeath13
+merge_hash: "c885d6742"
 ---
 
 ## Description

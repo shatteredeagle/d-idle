@@ -8,6 +8,8 @@ in the last --days days (default 3) or an open merge-queue entry (~/.cache/d2-me
 A card with neither is moved to
   To Do     when it is a partially merged slice (some box ticked, or its branch is already merged on --ref): one line
             "remaining: <open boxes>" is appended;
+  (a card whose branch is merged on --ref, or whose owns: paths have commits on --ref since created_date, is left as it is and
+            reported "kept": it needs closing, not resetting)
   Deferred  otherwise (nothing merged, nobody on it): one note line says why.
 --apply rewrites the `status:` line and appends the note; nothing else changes and nothing is committed. Standard library only.
 """
@@ -43,6 +45,24 @@ def _branch_merged(repo, ref, br):
     return False
 
 
+def merged_work(repo, ref, t):
+    """Short hash of work of this card already on `ref`, else ''. Either a merge commit naming its branch or card (the drift.py D test), or,
+    for a card with owns: paths, a commit on `ref` touching them since the card was created. Such a card is not stale, it is merged
+    and needs closing (drift.py D), so the reaper leaves it alone instead of resetting it to To Do."""
+    br = drift.branch_of(t)
+    pats = [br] if br else []
+    pats.append(t["id"].replace("TASK-", "task-"))
+    for p in pats:
+        h = drift.git(repo, "log", "-1", "--merges", "--format=%h", "-i", "-E", r"--grep=(Merge .*\b|\b)" + re.escape(p) + r"\b", ref).strip()
+        if h:
+            return h
+    owns = [o for o in t.get("owns", []) if not o.startswith("backlog/")]
+    since = t.get("created", "")
+    if owns and since:
+        return drift.git(repo, "log", "-1", "--format=%h", "--since=" + since, ref, "--", *owns).strip()
+    return ""
+
+
 def apply_one(path, age, days, today, status="Deferred"):
     text = Path(path).read_text()
     new, n = re.subn(r"^status: In Progress[ \t]*$", "status: " + status, text, count=1, flags=re.M)
@@ -71,6 +91,10 @@ def main(argv):
     hits = drift.stale(a.repo, ref, drift.load(a.repo), a.days)
     today = date.fromtimestamp(time.time()).isoformat()
     for t, age, _ in hits:
+        h = merged_work(a.repo, ref, t)
+        if h:
+            print("kept %s %s: merged work on %s (%s), close it (Done or Verify) instead of resetting" % (t["id"], t["card"], ref, h))
+            continue
         st = target(a.repo, ref, t)
         done = apply_one(t["path"], age, a.days, today, st) if a.apply else False
         print("%s %s %s %s: %s%s" % ("moved to" if done else "would move to", st, t["id"], t["card"], "no unmerged branch commit" if age > 3650 else "idle %d days" % age, "" if a.apply else " (dry run)"))
