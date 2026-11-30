@@ -138,7 +138,6 @@ cmd/d2bot/behaviors.go  credit-runner  campaign1
 cmd/d2bot/boss.go  credit-runner  summonerstall
 cmd/d2bot/boss_test.go  credit-runner  summonerstall
 cmd/d2bot/d2dbackend.go  credit-runner  campaign1
-cmd/d2bot/d2dbackend.go  credit-runner  linkwait
 cmd/d2bot/hotkeydrift_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/invverbs.go  credit-runner  uib9
 cmd/d2bot/invverbs_test.go  credit-runner  uib9
@@ -309,9 +308,7 @@ internal/d2dctl/item_verbs_merc.go  credit-runner  uib9
 internal/d2dctl/item_verbs_merc_test.go  credit-runner  uib9
 internal/d2dctl/repair_verb.go  credit-runner  inputl4
 internal/d2dctl/use_verb_test.go  credit-runner  inputl4
-internal/d2denv/  credit-runner  linkwait
 internal/d2dinput/repairverbs.go  credit-runner  inputl4
-internal/d2dworld/  credit-runner  linkwait
 internal/d2dworld/  credit-runner  navbarracks
 internal/data/  credit-runner  clsfix
 internal/decide/build_test.go  live-agent  epic-class-necromancer
