@@ -106,6 +106,7 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
+| oq-gear | proposed | - | `docs/research/open-questions-gear-2026-11-30.md` | - |
 | oqsafety | proposed | - | `docs/research/open-questions-safety-2026-11-30.md` | - |
 | oq-mechanics | proposed | - | `docs/research/open-questions-mechanics-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -225,7 +226,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d641e5eca 11-30 14:20 `Merge agent/oq-gear: Merge branch 'main' into oq-gear` (oq-gear)
 - 85190f7e7 11-30 14:20 `Merge agent/oq-mechanics: Merge branch 'main' into oq-mechanics` (oq-mechanics)
+- 7fb697db3 11-30 14:18 `Merge branch 'main' into oq-gear` (-)
 - 8baa561fd 11-30 14:18 `Merge branch 'main' into oq-mechanics` (-)
 - e3145757a 11-30 14:17 `Merge agent/oq-safety: Merge branch 'main' into oq-safety` (oq-safety)
 - 27e732640 11-30 14:15 `Merge branch 'main' into oq-safety` (-)
@@ -233,6 +236,4 @@
 - 8c8c16233 11-30 13:50 `Merge branch 'main' into guidefix-dru-nec` (-)
 - 25de13eca 11-30 13:49 `Merge agent/catalog: Merge branch 'main' into catalog` (catalog)
 - 26976acc1 11-30 13:48 `Merge branch 'main' into catalog` (-)
-- e815d1a78 11-30 13:47 `Merge remote-tracking branch 'origin/main' into agent/guidefix-dru-nec` (-)
-- 4d12497db 11-30 13:37 `Merge branch 'agent/catalog-necromancer' into agent/catalog` (catalog-necromancer)
 <!-- statusgen:end -->
