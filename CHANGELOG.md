@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- prfinal: PR texts match the final tips, WARN answers, presubmit method <!--sg:agent/prfinal-->
 - flip: _x error keeps stderr tail plus stdout (the refusal text is on stdout) <!--sg:agent/flipprobe-->
 - backlogutil: prio_sync after rebase <!--sg:agent/backlogutil-->
 - Merge branch 'main' into ladderdraft <!--sg:agent/ladderdraft-->

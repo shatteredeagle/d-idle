@@ -931,18 +931,18 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `upstream/prs/`
 
-- [BUNDLE-itemgen.md](upstream/prs/BUNDLE-itemgen.md): The item series I1..I5 as one batch PR (user direction 2026-11-29: ONE PR, oracle commit first; PR body,... (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Nothing posted to GitHub. Branch `prep/I5` in the...)
+- [BUNDLE-itemgen.md](upstream/prs/BUNDLE-itemgen.md): The item series I1..I5 as one batch PR (user direction 2026-11-29: ONE PR, oracle commit first; PR body,... (status: final 2026-11-29 (card prfinal). ONE normal fidelity PR (no top section; user decision 2026-11-29). Tip...)
 - [COVERAGE.md](upstream/prs/COVERAGE.md): Does upstream already cover it? Step 0 for the approved PRs (2026-11-29) (status: current (card upstreamprs, TASK-1316, 2026-11-29). Asked by the user before any PR branch: check each...)
-- [F1.md](upstream/prs/F1.md): F1: a virtual game clock, `--lockstep` and `--time-scale` (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/F1` in the private fork, on upstream main...)
-- [F14.md](upstream/prs/F14.md): F14: a save that can't be written whole keeps the old one (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/F14` in the private fork, on upstream main...)
+- [F1.md](upstream/prs/F1.md): F1: a virtual game clock, `--lockstep` and `--time-scale` (PR text, NOT posted) (status: final 2026-11-29 (card prfinal). Tip `df10c527e` on the private remote (`final/F1`), one commit on...)
+- [F14.md](upstream/prs/F14.md): F14: a save that can't be written whole keeps the old one (PR text, NOT posted) (status: final 2026-11-29 (card prfinal). Tip `daf01dbed` on the private remote (`final/F14`), one commit on...)
 - [I1.md](upstream/prs/I1.md): I1: cube creation flags (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I1` in the private fork, on upstream main...)
 - [I2.md](upstream/prs/I2.md): I2: cube output mods on the item (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I2` (on `prep/I1`) in the private fork,...)
 - [I3.md](upstream/prs/I3.md): I3: cube base upgrade remakes the base (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I3` (on `prep/I2`) in the private fork,...)
 - [I4.md](upstream/prs/I4.md): I4: the crafted roll (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I4` (on `prep/I3`) in the private fork,...)
 - [I5.md](upstream/prs/I5.md): I5: the Cube's forced `pre=` / `suf=` rows (PR text, NOT posted) (status: prepared 2026-11-29 (card upstreamprs, TASK-1316). Branch `prep/I5` (on `prep/I4`) in the private fork,...)
 - [I6.md](upstream/prs/I6.md): I6: class affix filter: DROPPED (no PR) (status: dropped 2026-11-29 (card upstreamprs, TASK-1316). No branch, nothing pushed or posted. Tags: V verified...)
-- [L1.md](upstream/prs/L1.md): L1: ladder Cube recipes and ladder uniques are taken in a single player game (PR text, NOT posted) (status: prepared 2026-11-29 (card ladderdraft, TASK-1318). FIDELITY PR (no top section, like BUNDLE-itemgen.md;...)
-- [L2.md](upstream/prs/L2.md): L2: `--ladder-runewords` (PR text, NOT posted) (status: prepared 2026-11-29 (card ladderdraft, TASK-1318). FEATURE PR (starts with the plain top section of...)
+- [L1.md](upstream/prs/L1.md): L1: ladder Cube recipes and ladder uniques are taken in a single player game (PR text, NOT posted) (status: final 2026-11-29 (card prfinal). FIDELITY PR (no top section). Tip `fb4514ab7` on the private remote...)
+- [L2.md](upstream/prs/L2.md): L2: `--ladder-runewords` (PR text, NOT posted) (status: final 2026-11-29 (card prfinal). FEATURE PR. Tip `7ceca4ac3` on the private remote (`final/L2`), one...)
 - [TEMPLATE.md](upstream/prs/TEMPLATE.md): PR text template for our upstream PRs (user direction 2026-11-29) (status: current (card upstreamprs). FEATURE PRs only (F14, F1, the ladder-content flag; one PR each) start with...)
 
 `upstream/`

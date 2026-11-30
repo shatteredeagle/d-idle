@@ -105,6 +105,7 @@
 | fam-town | proposed | - | `backlog/` | - |
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
+| prfinal | proposed | - | `docs/upstream/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -223,6 +224,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 12 requirements
 
 ### Recent merges
+- ddc189121 11-29 21:57 `Merge agent/prfinal: prfinal: PR texts match the final tips, WARN answers, presubmit method` (prfinal)
 - 15ed8aa73 11-29 20:13 `Merge agent/flipprobe: flip: _x error keeps stderr tail plus stdout (the refusal text is on stdout)` (flipprobe)
 - 7de92b8b0 11-29 19:41 `Merge agent/backlogutil: backlogutil: prio_sync after rebase` (backlogutil)
 - a724c3bea 11-29 19:18 `Merge agent/ladderdraft: Merge branch 'main' into ladderdraft` (ladderdraft)
@@ -232,5 +234,4 @@
 - 095b3716e 11-29 19:08 `Merge branch 'main' into imgroll4d` (-)
 - 32b238ad2 11-29 19:08 `Merge branch 'main' into modapiissue` (-)
 - ed30e3134 11-29 19:06 `Merge agent/guardallow: guardallow: allow generated docs/INDEX.md past the 256 KB game-code guard` (guardallow)
-- c24c67b5a 11-29 18:48 `Merge branch 'main' into imgroll4d` (-)
 <!-- statusgen:end -->
