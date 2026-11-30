@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into zealdiff <!--sg:agent/zealdiff-->
 - Merge branch 'main' into twinsafe-card <!--sg:agent/twinsafe-card-->
 - Merge branch 'main' into vaultdim <!--sg:agent/vaultdim-->
 - Merge branch 'main' into thornsrow <!--sg:agent/thornsrow-->
