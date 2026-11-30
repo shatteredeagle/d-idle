@@ -180,13 +180,10 @@ type PointVerbs interface {
 	SkillPoint(ctx context.Context, skillID int) error
 }
 
-// Spend is the bot.Leveler contract: errors only for real failures.
+// Spend is the bot.Leveler contract: nil, ErrBusy (a fight is on, nothing was tried; the bot retries later and does not
+// count it as a failed attempt) or a real failure.
 func (l *Leveler) Spend(ctx context.Context, snap *d2.Snapshot) error {
-	r := l.Do(ctx, snap)
-	if errors.Is(r.Err, ErrBusy) {
-		return nil
-	}
-	return r.Err
+	return l.Do(ctx, snap).Err
 }
 
 // have builds the planner input from a snapshot and memory (base attributes, so item bonuses do not count as spent points).
