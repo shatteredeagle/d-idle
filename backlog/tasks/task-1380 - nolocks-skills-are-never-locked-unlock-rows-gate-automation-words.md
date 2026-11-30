@@ -1,10 +1,11 @@
 ---
 id: TASK-1380
 title: 'nolocks: skills are never locked; unlock rows gate automation words'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:36:00Z'
+updated_date: '2026-11-30T17:58:00Z'
 labels:
   - bot
   - chore

@@ -105,7 +105,6 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
-| nolocks | proposed | - | `internal/plandata/`<br>`docs/plan/data/`<br>`internal/leveler/`<br>`docs/skill-unlocks.md`<br>`docs/research/class-early-game.md`<br>`docs/adr/0018-fun-loop-expedition-ledger-2026-11-07.md`<br>`docs/decisions.md` | - |
 | druidnecroguides | proposed | - | `docs/research/guides-druid-necromancer-2026-11-30.md` | - |
 | guides-ama-ass | proposed | - | `docs/research/guides-amazon-assassin-2026-11-30.md` | - |
 | guides-pal-bar | proposed | - | `docs/research/guides-paladin-barbarian-2026-11-30.md` | - |
