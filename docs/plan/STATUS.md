@@ -223,6 +223,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e9d1abcbc 11-30 08:54 `Merge agent/sorcrerun: Merge branch 'main' into sorcrerun` (sorcrerun)
+- c8ba5fde3 11-30 08:52 `Merge branch 'main' into sorcrerun` (-)
 - 4f1cac0b3 11-30 08:47 `Merge agent/onboardroute: onboardroute: serve the tour files and fix children.find` (onboardroute)
 - d5401d023 11-30 08:46 `Merge agent/skb-sorc-lightning-plans: Merge branch 'main' into skb-sorc-lightning-plans` (skb-sorc-lightning-plans)
 - fa6295540 11-30 08:45 `Merge branch 'main' into skb-sorc-lightning-plans` (-)
@@ -231,6 +233,4 @@
 - a21dfb12b 11-30 08:37 `Merge branch 'main' into dlvmark` (-)
 - 770ce3a5c 11-30 08:37 `Merge branch 'main' into donesweep` (-)
 - f6f3a166d 11-30 08:28 `Merge agent/tomeid: Merge branch 'main' into tomeid` (tomeid)
-- 5c191dd18 11-30 08:27 `Merge branch 'main' into tomeid` (-)
-- 1c908de5c 11-30 08:26 `Merge agent/cardsweep: Merge branch 'main' into cardsweep` (cardsweep)
 <!-- statusgen:end -->
