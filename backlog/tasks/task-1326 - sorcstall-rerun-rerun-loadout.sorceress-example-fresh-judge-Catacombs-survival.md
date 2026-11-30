@@ -13,7 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 622000
 card: "sorcstall-rerun"
-branch: agent/sorccards
+branch: agent/sorcrerun
 lane: next
 ship: on
 evidence: "sorcstall rerun: 3 zero-write seeds, writes after start 0, clvl and Catacombs 4 death and XP-rate lines"
@@ -24,6 +24,7 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
+result: "Verified live (worker host, 3 seeds, writes after start 0, rebase-20261130 d2d): the stall is fixed, clvl 16 in 1275 to 1650 virtual min with 223k to 253k xp (about 3.5 times the old 44k per 700 min); no hero reached clvl 17 or 18 and none entered Catacombs 4, so Teleport and Catacombs survival are NOT proven; no promotion row. Deaths 0, 8, 0 (all of seed 12 outside the Catacombs). Follow-up: farm-area choice at clvl 16 and the Cloister deaths. docs/probes/sorceress-proof-2026-11-29.md section 9."
 ---
 
 ## Description
@@ -36,10 +37,10 @@ Why: TASK-1325 (sorcstall, route-guard mid-route verdict for field hops) is not 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 (a) 3 seeds on a quiet worker host, writes after start 0 in every run
-- [ ] #2 (b) report whether the heroes reach clvl 18 (Teleport) and whether the 63-mana cold Sorceress survives Catacombs 4 (deaths per hour, XP rate before 44k per 700 min)
+- [x] #1 (a) 3 seeds on a quiet worker host, writes after start 0 in every run
+- [x] #2 (b) report whether the heroes reach clvl 18 (Teleport) and whether the 63-mana cold Sorceress survives Catacombs 4 (deaths per hour, XP rate before 44k per 700 min)
 - [ ] #3 (c) promotion rows for Teleport if proven
-- [ ] #4 (d) if it dies, a follow-up card with the numbers
+- [x] #4 (d) if it dies, a follow-up card with the numbers
 <!-- AC:END -->
 
 ## Definition of Done
