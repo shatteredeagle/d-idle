@@ -13,3 +13,15 @@ Command: `python3 tools/flip/flip.py <alias> loot.vaultTabs=1 --why 'vault tabs 
 
 Flip: real run 20:03 EST (second attempt), window until 22:03 EST, tuning backup `bak-flip-20261130T010328Z`.
 Backup: `~/d2play-rescue6-questy-20261130T010302Z/vaults/` (and the failed attempt's 20261130T010211Z); archive `/data/vaults/Questy/vault.cleared-20261130T010318Z/` (400 records, 400 live items cleared) in the volume.
+
+Window checks (container healthy, 0 restarts since 20:03:37 EST start, 0 ERROR or SAVE FAILED lines since the window start, `ops vault check` on the new vault 0 findings, `/api/vault` answers 401 unauthenticated; the authenticated vault page was not loaded: no credentials used):
+
+| EST | kills since start (xp rising) | result |
+|---|---|---|
+| 20:05 (2 min) | 19 | green |
+| 20:14 (10 min) | 178 | green, new vault has log.jsonl |
+| 20:34 (30 min) | 410 | green |
+| 21:04 (60 min) | 785 | green |
+| 21:21 | 976 | green |
+
+Note: before the first item is stored the new vault dir is empty and `ops vault check` says `stat .../log.jsonl: no such file` (not a finding; it had log.jsonl from 20:14 on).
