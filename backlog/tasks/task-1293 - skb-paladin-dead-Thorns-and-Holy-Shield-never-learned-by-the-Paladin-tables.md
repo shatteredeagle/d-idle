@@ -13,7 +13,7 @@ dependencies: []
 priority: high
 ordinal: 598000
 card: "skb-paladin-dead"
-branch: agent/skillmatrix
+branch: agent/skb-paladin-dead
 lane: next
 ship: on
 result: "Decision (coordinator-delegated, owner may overrule): Thorns dropped from the Paladin default and hammerdin aura ladders (no table learns it; a point would cost the Hammer plan); Holy Shield kept (the endgame tables learn it at the Izual quest point), its matrix evidence moved dead to unprovable. New plandata.TestProfileSkillsAreLearned ties each Paladin profile (default, hammerdin, hammerdin_zeal) to its catalogue plan tables; blocked skills (Charge) and avoid entries are skipped. go test -p 1 ./internal/plandata ./internal/combat; matrix regenerated (also picks up sorceress proven rows). Not verified live."
