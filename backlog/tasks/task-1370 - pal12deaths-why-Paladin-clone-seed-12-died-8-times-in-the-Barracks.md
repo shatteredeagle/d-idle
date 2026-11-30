@@ -1,10 +1,11 @@
 ---
 id: TASK-1370
 title: 'pal12deaths: why Paladin clone seed 12 died 8 times in the Barracks'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T15:07:00Z'
+updated_date: '2026-11-30T15:30:00Z'
 labels:
   - docs
   - research
