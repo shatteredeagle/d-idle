@@ -1,10 +1,11 @@
 ---
 id: TASK-1379
 title: 'sorcstd: Sorceress cold table follows the community-standard order'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:31:00Z'
+updated_date: '2026-11-30T19:39:00Z'
 labels:
   - bot
   - feature

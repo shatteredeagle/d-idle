@@ -105,7 +105,6 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
-| sorcstd | proposed | - | `internal/plandata/build-sorceress_normal30.json`<br>`internal/plandata/sorcnormal30_test.go`<br>`internal/plandata/sorcfrost_test.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/sorcready_test.go`<br>`internal/leveler/buildv3_test.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`docs/skill-proof-matrix.md`<br>`docs/sorceress-early.md`<br>`cmd/d2bot/class_test.go`<br>`internal/plandata/skillpoints_test.go`<br>`tools/provingground/golden/setup-played.tsv`<br>`internal/plandata/unlocks_class_test.go`<br>`tools/hero-kit/test_herokit.py`<br>`data/heroes/k2-act2-sorc.json`<br>`internal/agency/testdata/agreement.json` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
 | oq-gear | proposed | - | `docs/research/open-questions-gear-2026-11-30.md` | - |
 | oq-mechanics | proposed | - | `docs/research/open-questions-mechanics-2026-11-30.md` | - |

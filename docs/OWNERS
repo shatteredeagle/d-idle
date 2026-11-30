@@ -137,7 +137,6 @@ cmd/d2bot/adapters.go  credit-runner  cainfix3
 cmd/d2bot/behaviors.go  credit-runner  campaign1
 cmd/d2bot/boss.go  credit-runner  summonerstall
 cmd/d2bot/boss_test.go  credit-runner  summonerstall
-cmd/d2bot/class_test.go  credit-runner  sorcstd
 cmd/d2bot/d2dbackend.go  credit-runner  campaign1
 cmd/d2bot/hotkeydrift_test.go  live-agent  epic-class-necromancer
 cmd/d2bot/invverbs.go  credit-runner  uib9
@@ -178,7 +177,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/bot.tickLogSec.json  credit-runner  ownerdec
-data/heroes/k2-act2-sorc.json  credit-runner  sorcstd
 data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 docs/away-drill.md  live-agent  awaydrill
@@ -270,15 +268,12 @@ docs/research/open-questions-mechanics-2026-11-30.md  credit-runner  oq-mechanic
 docs/research/sorc-guides-2026-11-30.md  credit-runner  sorcguides
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
-docs/skill-proof-matrix.md  credit-runner  sorcstd
-docs/sorceress-early.md  credit-runner  sorcstd
 docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/bodies/monster-block-body.md  credit-runner  decomp43
 internal/admit/  credit-runner  fix14
-internal/agency/testdata/agreement.json  credit-runner  sorcstd
 internal/arbiter/  credit-runner  fix14
 internal/arbiter/  live-agent  live1
 internal/bot  credit-runner  fix15
@@ -308,9 +303,7 @@ internal/combat/  credit-runner  fix14
 internal/combat/  credit-runner  missilekind
 internal/combat/  credit-runner  navdodge
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
-internal/combat/classdata/profiles.json  credit-runner  sorcstd
 internal/combat/classdata/profiles.json  live-agent  epic-class-necromancer
-internal/combat/sorcready_test.go  credit-runner  sorcstd
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/fake/fake.go  credit-runner  inputl4
 internal/d2dctl/item_verbs_merc.go  credit-runner  uib9
@@ -340,9 +333,6 @@ internal/input/repairverbs.go  credit-runner  inputl4
 internal/invdesk/mercverbs.go  credit-runner  uib9
 internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
-internal/leveler/buildv3_test.go  credit-runner  sorcstd
-internal/leveler/early_test.go  credit-runner  sorcstd
-internal/leveler/palzeal_test.go  credit-runner  sorcstd
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/loot/  credit-runner  pickitfix
 internal/lootrules/  credit-runner  pickitfix
@@ -353,12 +343,7 @@ internal/plandata/  credit-runner  amazonbow
 internal/plandata/act2plan.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_leveling_normal30.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_summoner_endgame90.json  live-agent  epic-class-necromancer
-internal/plandata/build-sorceress_normal30.json  credit-runner  sorcstd
 internal/plandata/levelplan-normal.json  live-agent  epic-class-necromancer
-internal/plandata/skillpoints_test.go  credit-runner  sorcstd
-internal/plandata/sorcfrost_test.go  credit-runner  sorcstd
-internal/plandata/sorcnormal30_test.go  credit-runner  sorcstd
-internal/plandata/unlocks_class_test.go  credit-runner  sorcstd
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/objective.go  credit-runner  fix14
 internal/questboard/  credit-runner  boardsidestart
@@ -451,7 +436,6 @@ tools/friendpack/compose.yml  credit-runner  cut012
 tools/friendpack/didle  credit-runner  cut012
 tools/friendpack/install.sh  credit-runner  cut012
 tools/friendpack/pack_test.go  credit-runner  cut012
-tools/hero-kit/test_herokit.py  credit-runner  sorcstd
 tools/provingground/earned  credit-runner  pgearned
 tools/provingground/golden/  credit-runner  clsfix
 tools/provingground/golden/  credit-runner  navdodge
@@ -459,7 +443,6 @@ tools/provingground/golden/  credit-runner  ownerdec
 tools/provingground/golden/  live-agent  paladinlate
 tools/provingground/golden/setup-played.tsv  credit-runner  drilldrivers
 tools/provingground/golden/setup-played.tsv  credit-runner  drillskills
-tools/provingground/golden/setup-played.tsv  credit-runner  sorcstd
 tools/provingground/pgenv.sh  credit-runner  pgledgeron
 tools/provingground/pgenv_test.sh  credit-runner  pgledgeron
 tools/provingground/run.sh  credit-runner  pgledgeron
