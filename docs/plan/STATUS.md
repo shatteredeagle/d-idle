@@ -223,6 +223,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 60d619327 11-30 18:05 `Merge agent/forkauditb: forkaudit: reword leak hits to roles, add card with branch key` (forkauditb)
+- a7f19cac0 11-30 18:02 `Merge agent/bundle1b: bundle1b: card branch key follows the branch` (bundle1b)
+- af3d0a38d 11-30 17:56 `Merge agent/patchsrc: patchsrc: where the 1.14d patch comes from (TASK-1412)` (patchsrc)
 - bef6b4029 11-30 17:11 `Merge agent/licchk: licchk: licence checklist for the standalone bundle (TASK-1408)` (licchk)
 - 0b020512e 11-30 16:48 `Merge agent/standalone: standalone: research doc, one stand-alone d.idle app without a container` (standalone)
 - 23860be29 11-30 16:00 `Merge agent/questpoints: Merge origin/main into agent/questpoints; questGaps empty, Sorceress fire table spends Radament and Izual too` (questpoints)
@@ -230,7 +233,4 @@
 - 4f3bca446 11-30 14:35 `Merge agent/pickitfix: Merge branch 'main' into pickitfix` (pickitfix)
 - eb9f22ca0 11-30 14:34 `Merge branch 'main' into pickitfix` (-)
 - 19e829254 11-30 14:24 `Merge agent/sorcstd: Merge branch 'main' into sorcstd` (sorcstd)
-- 48a6ca8a9 11-30 14:22 `Merge branch 'main' into sorcstd` (-)
-- d641e5eca 11-30 14:20 `Merge agent/oq-gear: Merge branch 'main' into oq-gear` (oq-gear)
-- 85190f7e7 11-30 14:20 `Merge agent/oq-mechanics: Merge branch 'main' into oq-mechanics` (oq-mechanics)
 <!-- statusgen:end -->

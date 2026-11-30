@@ -1,0 +1,15 @@
+{
+  "source": "copy of the file and hash facts of cmd/d2dsetup/tables.json (the test TestTablesMatchSetup keeps them equal); hashes of game files only, no game file is copied",
+  "files": [
+    {"name": "d2data.mpq", "required": true, "min_size": 100000000, "why": "base game data"},
+    {"name": "d2exp.mpq", "required": true, "min_size": 100000000, "why": "Lord of Destruction data"},
+    {"name": "d2char.mpq", "required": true, "min_size": 100000000, "why": "character graphics"},
+    {"name": "Patch_D2.mpq", "required": true, "min_size": 1000000, "why": "the 1.14 patch (also what makes the data 1.14d)"},
+    {"name": "d2sfx.mpq", "why": "sound effects"},
+    {"name": "d2music.mpq", "why": "music"},
+    {"name": "d2speech.mpq", "why": "speech"},
+    {"name": "d2xmusic.mpq", "why": "expansion music"},
+    {"name": "d2xtalk.mpq", "why": "expansion speech"}
+  ],
+  "patch_sha256": ["531bad76d520eea8cb0601bea5a40e1ec52f51fe7b94a6892dc483d18170c607"]
+}
