@@ -1,10 +1,11 @@
 ---
 id: TASK-1233
 title: 'nav-tele-info: first Teleport hop per level logs at info'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-11-29T12:05:00Z'
+updated_date: '2026-11-30T00:26:00Z'
 labels:
   - bot
   - feature
