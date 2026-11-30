@@ -226,14 +226,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 71a46144d 11-30 08:21 `Merge agent/zealdiff: Merge branch 'main' into zealdiff` (zealdiff)
+- 38717f69d 11-30 08:20 `Merge branch 'main' into zealdiff` (-)
+- db0a7270d 11-30 08:20 `Merge agent/twinsafe-card: Merge branch 'main' into twinsafe-card` (twinsafe-card)
+- 4cf076228 11-30 08:18 `Merge branch 'main' into twinsafe-card` (-)
 - 4e6f664e9 11-30 08:14 `Merge agent/vaultdim: Merge branch 'main' into vaultdim` (vaultdim)
 - f443e0ef8 11-30 08:14 `Merge agent/thornsrow: Merge branch 'main' into thornsrow` (thornsrow)
 - da72b2bee 11-30 08:13 `Merge branch 'main' into vaultdim` (-)
 - ac6854e55 11-30 08:13 `Merge branch 'main' into thornsrow` (-)
 - 9cdef9cb0 11-30 08:10 `Merge agent/skb-paladin-dead: skb-paladin-dead: drop Thorns from Paladin ladders, test profile skills against plan tables` (skb-paladin-dead)
 - 9b16affff 11-30 01:18 `Merge agent/revealonce: Merge branch 'main' into revealonce` (revealonce)
-- a1444632e 11-30 01:16 `Merge branch 'main' into revealonce` (-)
-- 3a5dde66d 11-30 01:11 `Merge agent/vaultart: vaultart: gofmt` (vaultart)
-- c1a20ae35 11-30 00:15 `Merge agent/paladinrerun: Merge branch 'main' into paladinrerun` (paladinrerun)
-- c6eb62fc1 11-30 00:13 `Merge branch 'main' into paladinrerun` (-)
 <!-- statusgen:end -->
