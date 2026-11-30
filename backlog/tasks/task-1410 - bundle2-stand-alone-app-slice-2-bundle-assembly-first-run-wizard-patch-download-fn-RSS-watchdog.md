@@ -1,10 +1,13 @@
 ---
 id: TASK-1410
-title: 'bundle2: stand-alone app slice 2, bundle assembly, first-run wizard, patch download fn, RSS watchdog'
-status: Proposed
+title: >-
+  bundle2: stand-alone app slice 2, bundle assembly, first-run wizard, patch
+  download fn, RSS watchdog
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T22:21:00Z'
+updated_date: '2026-11-30T23:43:00Z'
 labels:
   - container
   - feature

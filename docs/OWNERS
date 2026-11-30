@@ -139,14 +139,9 @@ cmd/didlebundle/*  credit-runner  bundlestack
 cmd/didlebundle/access.go  credit-runner  bundleaccess
 cmd/didlebundle/access_test.go  credit-runner  bundleaccess
 cmd/didlebundle/bundle_test.go  credit-runner  bundleaccess
-cmd/didlebundle/classes.json  credit-runner  bundle2
-cmd/didlebundle/execpid.go  credit-runner  bundle2
-cmd/didlebundle/main.go  credit-runner  bundle2
 cmd/didlebundle/main.go  credit-runner  bundleaccess
 cmd/didlebundle/main.go  credit-runner  patchwire
-cmd/didlebundle/patchdl.go  credit-runner  bundle2
 cmd/didlebundle/patchdl.go  credit-runner  patchwire
-cmd/didlebundle/patchdl_test.go  credit-runner  bundle2
 cmd/didlebundle/patchdl_test.go  credit-runner  patchwire
 cmd/didlebundle/patchwire.go  credit-runner  patchwire
 cmd/didlebundle/patchwire_test.go  credit-runner  patchwire
@@ -154,14 +149,8 @@ cmd/didlebundle/plan.go  credit-runner  bundleaccess
 cmd/didlebundle/plan.go  credit-runner  patchwire
 cmd/didlebundle/run_test.go  credit-runner  bundleaccess
 cmd/didlebundle/settings.go  credit-runner  bundleaccess
-cmd/didlebundle/supervise.go  credit-runner  bundle2
-cmd/didlebundle/watchdog.go  credit-runner  bundle2
-cmd/didlebundle/watchdog_test.go  credit-runner  bundle2
-cmd/didlebundle/wizard.go  credit-runner  bundle2
 cmd/didlebundle/wizard.go  credit-runner  bundleaccess
 cmd/didlebundle/wizard.go  credit-runner  patchwire
-cmd/didlebundle/wizard_test.go  credit-runner  bundle2
-cmd/didlepack/  credit-runner  bundle2
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -186,7 +175,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 docs/away-drill.md  live-agent  awaydrill
 docs/contracts/decision-queue.md  credit-runner  qqueue
-docs/d2d-deviations.md  credit-runner  bundle2
 docs/decisions.md  credit-runner  decisions
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
@@ -246,7 +234,6 @@ docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleaccess
 docs/standalone-bundle.md  credit-runner  bundlestack
-docs/standalone-bundle2.md  credit-runner  bundle2
 docs/standalone-bundle2.md  credit-runner  bundlestack
 docs/standalone-bundle2.md  credit-runner  patchwire
 docs/t0-variants.md  credit-runner  qdensity

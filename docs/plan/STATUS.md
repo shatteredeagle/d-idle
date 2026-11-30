@@ -85,7 +85,6 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
-| bundle2 | proposed | - | `cmd/didlepack/`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/wizard_test.go`<br>`cmd/didlebundle/classes.json`<br>`cmd/didlebundle/patchdl.go`<br>`cmd/didlebundle/patchdl_test.go`<br>`cmd/didlebundle/watchdog.go`<br>`cmd/didlebundle/watchdog_test.go`<br>`cmd/didlebundle/execpid.go`<br>`cmd/didlebundle/supervise.go`<br>`cmd/didlebundle/main.go`<br>`docs/standalone-bundle2.md`<br>`docs/d2d-deviations.md` | - |
 | patchwire | proposed | - | `cmd/didlebundle/patchwire.go`<br>`cmd/didlebundle/patchwire_test.go`<br>`cmd/didlebundle/patchdl.go`<br>`cmd/didlebundle/patchdl_test.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/main.go`<br>`docs/standalone-bundle2.md` | - |
 | bundleaccess | proposed | - | `cmd/didlebundle/access.go`<br>`cmd/didlebundle/access_test.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/bundle_test.go`<br>`cmd/didlebundle/run_test.go`<br>`docs/standalone-bundle.md` | - |
 | bundlestack | proposed | - | `cmd/didlebundle/*`<br>`docs/standalone-bundle.md`<br>`docs/standalone-bundle2.md`<br>`backlog/tasks/task-1415 - *`<br>`backlog/tasks/task-1416 - *` | - |
