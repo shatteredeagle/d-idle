@@ -110,7 +110,6 @@
 | thornsrow | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`docs/probes/paladin-proof-2026-11-29.md`<br>`docs/probes/paladinproof/mkscen.py`<br>`docs/probes/paladinlate/mkscen.py` | - |
 | vaultdim | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_tabs.mjs` | - |
 | tomeid | proposed | - | `internal/d2denv/`<br>`internal/bot/tpdump.go`<br>`internal/bot/observe.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/goal.go` | - |
-| cardsweep | proposed | - | `backlog/tasks/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
