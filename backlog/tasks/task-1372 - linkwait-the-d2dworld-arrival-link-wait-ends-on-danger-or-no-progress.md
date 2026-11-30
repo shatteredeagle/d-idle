@@ -23,7 +23,7 @@ owns:
   - "cmd/d2bot/d2dbackend.go"
 exclusive: []
 contracts: []
-result: "link wait now ends on a fresh-snapshot hostile-near or life-low check (d2denv.linkDanger) and after d2d-linkidle (default 30s) without a new link; offline tests, Sorceress and Paladin; NOT verified live"
+result: "link wait now ends on a fresh-snapshot hostile-near or life-low check (d2denv.linkDanger, ships on); the idle cap (-d2d-linkidle, default off, dark: a CLI flag, not a knob, so no darklaunch row; enable after a live slow-link versus never-link Barracks run, review 2026-12-14) ends a wait with no new link; offline tests, Sorceress and Paladin; NOT verified live"
 ---
 
 ## Description

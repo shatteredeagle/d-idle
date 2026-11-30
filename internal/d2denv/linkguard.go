@@ -14,10 +14,9 @@ import (
 // as a hostile is near or life is low, so the bot's fight, safety and potion loops run with a current life value.
 
 const (
-	// DefaultLinkIdle ends a wait whose neighbour list has not changed for this long (wall time). Half of the 60 s
-	// the lab runs use; a level that links at all does so within the first few seconds of stepped ticks (U: the old
-	// 30 to 100 s on a loaded box was wall time without steps). Negative Config.LinkIdle turns it off.
-	DefaultLinkIdle = 30 * time.Second
+	// Config.LinkIdle > 0 ends a wait whose neighbour list has not changed for that long (wall time). It ships dark
+	// (0 = off): the old comments say a link can take 30 to 100 s on a loaded box, and cutting it could make nav report
+	// "no exit" (U); a live Barracks run must show slow-link versus never-link first.
 	// DefaultLinkHostileDist is how close (subtiles) a living hostile ends the wait.
 	DefaultLinkHostileDist = 20
 	// linkLifePct ends the wait when life is at or below this percent of the maximum.

@@ -68,7 +68,7 @@ func d2dFlags(fs *flag.FlagSet, d *d2dOptions) {
 	fs.IntVar(&d.nice, "d2d-nice", 10, "d2d backend, --managed: run d2d under nice -n (0 = off)")
 	fs.StringVar(&d.overlay, "overlay-dir", envOr(overlay.Env, ""), "d2d backend: d.idle mode, merge our table fragments from <dir>/excel/*.txt (docs/overlay.md); passed to a --managed d2d and applied to the bot's own data cache; default off = vanilla (env D2_OVERLAY_DIR)")
 	fs.BoolVar(&d.attach, "d2d-attach", envBool("D2D_ATTACH"), "d2d backend, --attach: confirm that the d2d on the socket is yours; --attach alone is refused (one control client per d2d, a stranger's d2d would be driven) (env D2D_ATTACH)")
-	fs.DurationVar(&d.linkIdle, "d2d-linkidle", 0, "d2d backend: end the arrival link wait when no neighbour linked for this long (0 = default 30s, negative = off)")
+	fs.DurationVar(&d.linkIdle, "d2d-linkidle", 0, "d2d backend: [dark-launch] end the arrival link wait when no neighbour linked for this long (0 = off)")
 	fs.DurationVar(&d.linkWait, "d2d-linkwait", 0, "d2d backend: how long arriving in a level waits for d2d to link the neighbour levels (0 = default)")
 }
 

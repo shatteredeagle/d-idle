@@ -49,7 +49,7 @@ type Config struct {
 	LogFile            string // d2d stdout/stderr in managed mode ("" discards)
 
 	LinkWait time.Duration // d2dworld neighbour-link wait (0 = DefaultLinkWait)
-	// LinkIdle ends that wait when no neighbour linked for this long (0 = DefaultLinkIdle, negative = off).
+	// LinkIdle ends that wait when no neighbour linked for this long (0 or negative = off, dark launch).
 	LinkIdle time.Duration
 	// LinkHostileDist ends the wait when a living hostile is this close, in subtiles (0 = DefaultLinkHostileDist).
 	LinkHostileDist int
@@ -101,9 +101,6 @@ func Build(ctx context.Context, cfg Config) (*Backend, error) {
 	ctl.Run = d2dinput.RunPolicyFromEnv() // run while stamina lasts; D2D_RUN=off restores the walk-only bot
 	if cfg.LinkWait == 0 {
 		cfg.LinkWait = DefaultLinkWait
-	}
-	if cfg.LinkIdle == 0 {
-		cfg.LinkIdle = DefaultLinkIdle
 	}
 	if cfg.LinkHostileDist == 0 {
 		cfg.LinkHostileDist = DefaultLinkHostileDist
