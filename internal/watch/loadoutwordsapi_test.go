@@ -55,7 +55,13 @@ func TestLoadoutWordsAPI(t *testing.T) {
 		}
 	}
 	code, v := get()
-	if code != 200 || v.Schema != loadoutwords.Schema || len(v.Words) != 2 || v.Stash != 3000 {
+	revealed := 0
+	for _, w := range v.Words {
+		if w.State != loadoutwords.StateHidden {
+			revealed++
+		}
+	}
+	if code != 200 || v.Schema != loadoutwords.Schema || revealed != 2 || len(v.Words) != 7 || v.Stash != 3000 {
 		t.Fatalf("GET: %d %+v", code, v)
 	}
 	post := func(body, token string) (int, LoadoutWordsReply) {

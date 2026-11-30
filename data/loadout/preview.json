@@ -1,0 +1,69 @@
+{
+  "schema": "didle.preview/1",
+  "note": "Loadout preview situations (card loadoutpreview; wireframe v2, user 2026-11-29). A situation is synthetic: no value comes from the game. Each tweak option sets fields of loadout.Situation (life and mana in percent of the hero's pool, crowd in monsters around the hero, dist and nearest in subtiles, casts at the target so far, champion, boss and elite as 0 or 1); the values sit clearly on one side of every word's line so a word either holds or does not (TestPreviewOptionsAreClear). A preset picks one option per tweak. fail is the plain reason a word gives when it does not hold; says are the other row reasons.",
+  "intro": "This shows which skill your loadout would pick. It does not predict how the fight goes.",
+  "tweaks": [
+    {"id": "target", "label": "Target", "options": [
+      {"id": "ordinary", "label": "an ordinary monster", "set": {}},
+      {"id": "champion", "label": "a champion", "set": {"champion": 1, "elite": 1}},
+      {"id": "boss", "label": "a boss", "set": {"boss": 1, "elite": 1}}
+    ]},
+    {"id": "crowd", "label": "Monsters around", "options": [
+      {"id": "one", "label": "one", "set": {"crowd": 1}},
+      {"id": "few", "label": "a few", "set": {"crowd": 4}},
+      {"id": "several", "label": "several", "set": {"crowd": 6}},
+      {"id": "many", "label": "many", "set": {"crowd": 10}}
+    ]},
+    {"id": "life", "label": "Hero life", "options": [
+      {"id": "full", "label": "full", "set": {"life": 90}},
+      {"id": "half", "label": "about half", "set": {"life": 60}},
+      {"id": "low", "label": "low", "set": {"life": 20}}
+    ]},
+    {"id": "mana", "label": "Hero mana", "options": [
+      {"id": "plenty", "label": "plenty", "set": {"mana": 90}},
+      {"id": "half", "label": "about half", "set": {"mana": 60}},
+      {"id": "low", "label": "low", "set": {"mana": 20}},
+      {"id": "empty", "label": "empty", "set": {"mana": 0}}
+    ]},
+    {"id": "distance", "label": "Distance", "options": [
+      {"id": "close", "label": "right next to the hero", "set": {"dist": 2, "nearest": 2}},
+      {"id": "far", "label": "still far away", "set": {"dist": 30, "nearest": 30}}
+    ]},
+    {"id": "fight", "label": "Fight", "options": [
+      {"id": "start", "label": "just started", "set": {"casts": 0}},
+      {"id": "under", "label": "under way", "set": {"casts": 6}}
+    ]}
+  ],
+  "presets": [
+    {"id": "boss", "label": "Boss fight", "tweaks": {"target": "boss", "crowd": "one", "life": "full", "mana": "plenty", "distance": "close", "fight": "start"}},
+    {"id": "pack", "label": "Big pack", "tweaks": {"target": "ordinary", "crowd": "many", "life": "full", "mana": "plenty", "distance": "close", "fight": "under"}},
+    {"id": "lowlife", "label": "Low life", "tweaks": {"target": "ordinary", "crowd": "few", "life": "low", "mana": "plenty", "distance": "close", "fight": "under"}},
+    {"id": "lowmana", "label": "Low mana", "tweaks": {"target": "ordinary", "crowd": "few", "life": "full", "mana": "empty", "distance": "close", "fight": "under"}},
+    {"id": "caster", "label": "Caster at range", "tweaks": {"target": "ordinary", "crowd": "one", "life": "full", "mana": "plenty", "distance": "far", "fight": "start"}},
+    {"id": "melee", "label": "Melee up close", "tweaks": {"target": "ordinary", "crowd": "one", "life": "full", "mana": "plenty", "distance": "close", "fight": "under"}}
+  ],
+  "fail": {
+    "tough": "the target is not a tough monster",
+    "groups": "not enough monsters around",
+    "hurt": "life is not low enough",
+    "opening": "the fight is already under way",
+    "mana": "mana is not high enough",
+    "close": "nothing is right next to the hero",
+    "far": "the target is not far away"
+  },
+  "says": {
+    "picked": "every word on the row holds",
+    "pickedPlain": "no word, so it always applies",
+    "approach": "applies: the hero walks up to the target first",
+    "later": "a row above was picked",
+    "notLearned": "not learned yet",
+    "noMana": "no mana left for it",
+    "kept": "kept up when it runs out; it does not take an attack turn",
+    "blocked": "not supported yet",
+    "moveLane": "the move lane closes gaps by its own rules",
+    "rule": "the example's own rule decides this row",
+    "inactive": "its word is not active yet",
+    "unknownWord": "a word this build does not know",
+    "otherClass": "not a skill of this hero's class"
+  }
+}
