@@ -16,6 +16,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2dctl"
 	"d2lod-bot/internal/d2dinput"
 	"d2lod-bot/internal/d2dsrc"
@@ -48,6 +49,10 @@ type Config struct {
 	LogFile            string // d2d stdout/stderr in managed mode ("" discards)
 
 	LinkWait time.Duration // d2dworld neighbour-link wait (0 = DefaultLinkWait)
+	// LinkIdle ends that wait when no neighbour linked for this long (0 = DefaultLinkIdle, negative = off).
+	LinkIdle time.Duration
+	// LinkHostileDist ends the wait when a living hostile is this close, in subtiles (0 = DefaultLinkHostileDist).
+	LinkHostileDist int
 }
 
 // Backend is the built set. Env is ready to hand to nav, combat, town and the bot; nothing talks to d2d before Start
@@ -97,7 +102,14 @@ func Build(ctx context.Context, cfg Config) (*Backend, error) {
 	if cfg.LinkWait == 0 {
 		cfg.LinkWait = DefaultLinkWait
 	}
+	if cfg.LinkIdle == 0 {
+		cfg.LinkIdle = DefaultLinkIdle
+	}
+	if cfg.LinkHostileDist == 0 {
+		cfg.LinkHostileDist = DefaultLinkHostileDist
+	}
 	w := d2dworld.New(d2dworld.Client{Client: c}, d2dworld.Options{LinkWait: cfg.LinkWait, Sleep: clk.Poll, Now: clk.Now,
+		LinkIdle: max(cfg.LinkIdle, 0), LinkAbort: newLinkAbort(rd, combat.NewCatalog(cfg.Data), float64(cfg.LinkHostileDist)),
 		LayoutRead: func() bool { return true }, // graduated: was knob quests.layoutRead (stock d2d or an error still falls back to exploring)
 		Logf:       func(f string, a ...any) { cfg.Log.Info(sprintf(f, a...)) }})
 	p := &Proc{C: c, Bin: cfg.Bin, Data: cfg.DataDir, Sock: cfg.Sock, Home: cfg.Home, Nice: cfg.Nice, NoSave: cfg.Spec.NoSave, ExtraArgs: cfg.ExtraArgs}
