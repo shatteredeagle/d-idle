@@ -38,6 +38,7 @@ Suggested wording, neutral: "We keep a fork of d2d for an idle-play bot. Part 1 
 | L2 | `--ladder-runewords` | feature beyond game.exe, off by default | S | PREPARED `prep/L2` on upstream `52b4e211d`, tip `658179da7`, independent of L1 ([prs/L2.md](prs/L2.md)) | offer, expect decline |
 | F14 | atomic save | data-loss fix | M | PREPARED `prep/F14-fix` (`5a66df37f`): test fails on upstream main, passes with it; presubmit --quick 0 FAIL; full presubmit pending ([prs/F14.md](prs/F14.md)) | offer first of Part 2 |
 | F15 | `cube make` dry transmute | tooling | S to M | built, not rolled out | offer after I1..I6 |
+| M1 | modding API issue: draft, not posted ([drafts/issue-modding-api.md](drafts/issue-modding-api.md)) | issue | - | draft 2026-11-29 (card modapiissue): options A-F, staged plan built on devctl | post only on the user's go; frames F1..F9 as one direction question |
 
 Sizes: S under about 100 changed lines of code, M a few hundred, L more (from the fork's diffstat, tests excluded, U as an estimate of an upstream PR).
 

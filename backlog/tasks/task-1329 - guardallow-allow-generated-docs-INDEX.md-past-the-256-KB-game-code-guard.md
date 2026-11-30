@@ -1,10 +1,11 @@
 ---
 id: TASK-1329
 title: 'guardallow: allow generated docs/INDEX.md past the 256 KB game-code guard'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T23:55:00Z'
+updated_date: '2026-11-30T00:16:00Z'
 labels:
   - ops
   - chore

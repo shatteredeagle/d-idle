@@ -72,6 +72,7 @@
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
 | nav-tele-info | proposed | - | `internal/nav/teleport.go`<br>`internal/nav/nav.go`<br>`internal/nav/teleport_infolog_test.go` | - |
 | paladinlate | in-progress | - | `cmd/d2scenario/run.go`<br>`cmd/d2scenario/herostage_test.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/fromsavefile_test.go`<br>`tools/provingground/scenarios/loadout.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`docs/probes/paladin-late-proof-2026-11-29.md`<br>`docs/probes/paladinlate/`<br>`docs/probes/paladinproof/attrib.py`<br>`docs/probes/test-characters.md`<br>`docs/process/test-heroes.md` | `instance:pg-slots` |
+| imgroll4 | queued | - | `docs/probes/image-rollout4-2026-11-29.md` | - |
 | fightrowdiag | in-progress | - | `docs/probes/fight-row-rebase-2026-11-29.md` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
@@ -103,9 +104,9 @@
 | skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
+| modapiissue | queued | - | `docs/upstream/` | - |
 | sorcstall-rerun | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | towerguard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go` | - |
-| guardallow | proposed | - | `tools/ci/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -224,14 +225,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 12 requirements
 
 ### Recent merges
+- c036fd40d 11-29 19:10 `Merge agent/imgroll4d: Merge branch 'main' into imgroll4d` (imgroll4d)
+- 8091adb3d 11-29 19:10 `Merge agent/modapiissue: Merge branch 'main' into modapiissue` (modapiissue)
+- 095b3716e 11-29 19:08 `Merge branch 'main' into imgroll4d` (-)
+- 32b238ad2 11-29 19:08 `Merge branch 'main' into modapiissue` (-)
 - ed30e3134 11-29 19:06 `Merge agent/guardallow: guardallow: allow generated docs/INDEX.md past the 256 KB game-code guard` (guardallow)
+- c24c67b5a 11-29 18:48 `Merge branch 'main' into imgroll4d` (-)
+- 5270610ae 11-29 18:45 `Merge branch 'main' into modapiissue` (-)
+- 20af6a9d8 11-29 18:25 `Merge branch 'main' into imgroll4d` (-)
+- 42e4009cc 11-29 18:25 `Merge branch 'main' into modapiissue` (-)
 - f7e61ffee 11-29 18:23 `Merge agent/vaultclear: vaultclear: flip.py --clear-vault (backup, stop, ephemeral clear, start, flip, restore), docs, card result` (vaultclear)
-- b5324e13e 11-29 17:47 `Merge agent/vaultglue: Merge branch 'main' into vaultglue` (vaultglue)
-- 1caee20fa 11-29 17:45 `Merge branch 'main' into vaultglue` (-)
-- 000e8e52f 11-29 17:45 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
-- 87def78f8 11-29 17:43 `Merge branch 'main' into upstreamprs` (-)
-- cb5aa8b52 11-29 17:43 `Merge agent/sorccards: Merge branch 'main' into sorccards` (sorccards)
-- 82a39f27d 11-29 17:41 `Merge branch 'main' into sorccards` (-)
-- 5e13df035 11-29 17:31 `Merge agent/sorcstall: sorcstall: task card TASK-1325 and levelplan3 section 10` (sorcstall)
-- 7227d2ae0 11-29 17:18 `Merge agent/sorcproof2: Merge branch 'main' into sorcproof2` (sorcproof2)
 <!-- statusgen:end -->
