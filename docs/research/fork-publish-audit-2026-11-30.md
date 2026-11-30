@@ -36,12 +36,12 @@ Method: every added line of every commit in `upstream/main..tip` including merge
 | Credentials, tokens, keys, cookies, CD keys | 0 real. Matches were test-mutation names containing "skip"/"password"-like words and one decompile note naming the game's "Password:" UI string | 0 | clean |
 | Lab domain, machine names, forge host, person names | 0 | 0 | clean |
 | RFC1918 addresses, lab paths (`~/d2d-lab` and kin) | 0 | 0 | clean |
-| Home paths | 25 lines naming the upstream maintainer's own `/home/<name>/Projects/...` run hint in `tools/emu/*.py` docstrings and one `/home/someone/...` test string | 0 | not ours: the same strings exist in upstream main (V `git grep` on `upstream/main`: 13 files); ignore |
-| Emails | `chris.kcat@...` in an upstream vcpkg patch header; `a@b.c` in a test | the vendor noreply address only (56 trailer lines) | clean (public vendor address; the 2026-11-07 F1 personal-mailbox commits are not in this line) |
+| Home paths | 25 lines naming the upstream maintainer's own absolute home-directory run hint in `tools/emu/*.py` docstrings and one home-path test string | 0 | not ours: the same strings exist in upstream main (V `git grep` on `upstream/main`: 13 files); ignore |
+| Emails | a vendor author address in an upstream vcpkg patch header; a dummy address in a test | the vendor noreply address only (56 trailer lines) | clean (public vendor address; the 2026-11-07 F1 personal-mailbox commits are not in this line) |
 | Authors and committers | 2 identities: the agent identity and the owner's public GitHub handle, both with the vendor noreply address (V `git log --format`) | | clean |
 | `Claude-Session:` trailers (link to a private claude.ai session) | | 30 commits | low-medium: not a credential, but a link into a private session (decision A, section 4) |
 | `Co-Authored-By: Claude ... <noreply>` / `Agent:` trailers | | 51 / 39 | info, accept |
-| Upstream-owned oddities | `/Users/<maintainer>/...` path in `docs/control_channel.md` line 197 and the Sentry public DSN note | | in upstream main already (V), not ours |
+| Upstream-owned oddities | a maintainer home path in `docs/control_channel.md` line 197 and the Sentry public DSN note | | in upstream main already (V), not ours |
 
 Wording that becomes false or unwanted when public (S, read, not exhaustive): "Private fork addition: NEVER upstream without the user's go" and "private lab fork" in `docs/control_channel.md` (lines 231 to 243), `apps/d2d/devctl/direct_equip.hpp`, `components/game/character/gear_stats.hpp`, `hero_stats.hpp`, and the tests `creditgold_d2d.py`, `devp26_d2d.py`, `devp28_d2d.py`, `labverbs_d2d.py`, `paygold_d2d.py`, `stepverbs_d2d.py`. Reword in one follow-up commit on the new branch; history is not touched. Mentions of the bot's ADR numbers ("ADR 0022 of the bot repo", V in `debug.hpp`) are harmless.
 
@@ -88,7 +88,7 @@ Upstream already ships a mature `ci.yml` and the fork inherits it unchanged (the
 |---|---|---|---|---|---|
 | Linux | apt (`libsdl3-dev` family, see the workflow's package list) | apt `libopenal-dev` | apt | apt | cmake, ninja, pkg-config, libcurl, Qt6 base for the launcher, FFmpeg built by a cached step |
 | macOS | `brew install sdl3` | `brew install openal-soft` | system / brew | system | `qtbase`, `stormlib`, cmake, ninja |
-| Windows x64 | libsdl-org VC dev zip `SDL3_VERSION 3.4.16` | prebuilt `soft_oal.dll` `OPENAL_VERSION 1.25.2` (x64) | vcpkg (with StormLib) | vcpkg | BtbN FFmpeg `ffmpeg-n9.0.1` shared, Qt6 via `jurplel/install-qt-action@v4.3.1`, Ninja, `ilammy/msvc-dev-cmd` |
+| Windows x64 | libsdl-org VC dev zip `SDL3_VERSION 3.4.16` | prebuilt `soft_oal.dll` `OPENAL_VERSION 1.25.2` (x64) | vcpkg (with StormLib) | vcpkg | BtbN FFmpeg `ffmpeg-n9.0.1` shared, Qt6 via the pinned install-qt action (v4.3.1), Ninja, `ilammy/msvc-dev-cmd` |
 | Windows ARM64 | same SDL3 zip | vcpkg `openal-soft` with `tools/vcpkg-ports` overlay for MSVC 14.52 | vcpkg | vcpkg | Qt arm64 |
 
 Steps: change filter (`changes` job skips docs-only pushes), apt/FFmpeg/ccache caches, configure (`cmake -S . -B build -G Ninja`, `D2D_WERROR` default ON), build, `ctest`, package (`cmake --build build --target package`: `.dmg`, `.tar.gz`, `.zip`), Windows package architecture check with `dumpbin`, Sentry debug upload only on tags and only if `SENTRY_AUTH_TOKEN` is set, artifact upload on push (14 days main, 90 days tag), clang-tidy in three shards on pull requests only. Other workflows: `guard.yml` (`pull_request_target`, PR guard), `coverity.yml`, `gaps.yml`, `tools.yml` (Python tests), `cache-cleanup.yml`.
@@ -116,9 +116,9 @@ Dependency gaps to verify at the first run (U): bzip2 comes through StormLib and
 
 ```
 cd ~/d2d-lab/fork/src
-git fetch forgejo
+git fetch <forge-remote>
 # the branch with the reword and README follow-ups (section 4 B, C), built on the audited tip:
-git switch -c didle/line-20261130 forgejo/didle/rebase-20261130
+git switch -c didle/line-20261130 <forge-remote>/didle/rebase-20261130
 #   ... commit README-DIDLE.md update, wording fix, CI trigger patch (5.2 items 1, 2) ...
 git push didlegh didle/line-20261130
 git tag -a didle-line-20261130 -m "d.idle line on upstream 10cc53438" HEAD
@@ -127,7 +127,7 @@ git push didlegh didle-line-20261130
 # (gh repo edit shatteredeagle/d2d-didle --default-branch didle/line-20261130)
 ```
 
-If the first public push is wanted before the follow-up commits, use the audited tip exactly: `git push didlegh forgejo/didle/rebase-20261130:refs/heads/didle/line-20261130` (no force flag; it is a new ref, so it cannot overwrite anything). Same-day rule (private fork, AGENTS.md): the follow-up commits are pushed to the forge remote the same day.
+If the first public push is wanted before the follow-up commits, use the audited tip exactly: `git push didlegh <forge-remote>/didle/rebase-20261130:refs/heads/didle/line-20261130` (no force flag; it is a new ref, so it cannot overwrite anything). Same-day rule (private fork, AGENTS.md): the follow-up commits are pushed to the forge remote the same day.
 
 ## 7. Open items
 
