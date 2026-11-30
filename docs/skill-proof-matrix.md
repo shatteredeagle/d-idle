@@ -25,11 +25,11 @@ So the friends' builds are taken as: paladin (default), sorceress/cold. Their sk
 
 | class / build | skill | role | delivery | tier | proven | evidence | matters to |
 |---|---|---|---|---|---|---|---|
-| sorceress / cold | Ice Blast | attack | damage/unit/tap/attack | experimental | missing |  | friends and ours |
+| sorceress / cold | Ice Blast | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
 | sorceress / cold | Glacial Spike | attack | damage/unit/tap/attack | experimental | missing | unprovable: plan clvl 24, out of reach of a fresh hero in a lab window (sorceress-proof section 4) | friends and ours |
-| sorceress / cold | Ice Bolt | attack | damage/unit/tap/attack | experimental | missing |  | friends and ours |
-| sorceress / cold | Charged Bolt | attack | damage/unit/tap/attack | experimental | missing |  | friends and ours |
-| sorceress / cold | Frozen Armor | buff | upkeep/self/tap/buff | experimental | missing |  | friends and ours |
+| sorceress / cold | Ice Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
+| sorceress / cold | Charged Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
+| sorceress / cold | Frozen Armor | buff | upkeep/self/tap/buff | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
 | sorceress / cold | Shiver Armor | buff | upkeep/self/tap/buff | experimental | missing |  | friends and ours |
 | sorceress / cold | Chilling Armor | buff | upkeep/self/tap/buff | experimental | missing |  | friends and ours |
 | sorceress / cold | Energy Shield | buff | upkeep/self/tap/buff | experimental | missing | unprovable: never learned by the cold plan table (sorceress-proof section 4) | friends and ours |
@@ -51,10 +51,10 @@ So the friends' builds are taken as: paladin (default), sorceress/cold. Their sk
 
 | class | build | skills | proven | missing | unsupported | blocked-candidate | friends |
 |---|---|---|---|---|---|---|---|
-| sorceress | blizzard | 10 | 0 | 10 | 0 | 0 |  |
-| sorceress | cold | 9 | 0 | 9 | 0 | 2 | yes |
-| sorceress | lightning | 8 | 0 | 8 | 0 | 2 |  |
-| sorceress | fire | 7 | 0 | 7 | 0 | 0 |  |
+| sorceress | blizzard | 10 | 4 | 6 | 0 | 2 |  |
+| sorceress | cold | 9 | 4 | 5 | 0 | 2 | yes |
+| sorceress | lightning | 8 | 3 | 5 | 0 | 2 |  |
+| sorceress | fire | 7 | 2 | 5 | 0 | 2 |  |
 | paladin | (default) | 9 | 5 | 4 | 1 | 0 | yes |
 | paladin | hammerdin | 8 | 3 | 5 | 1 | 0 |  |
 | amazon | (default) | 7 | 1 | 6 | 0 | 0 |  |
@@ -81,24 +81,26 @@ Skills on an `avoid` list are not counted in `skills` or `missing` (the bot neve
 |---|---|---|---|---|---|---|---|
 | sorceress / blizzard | Blizzard | attack | damage/point/tap/attack | experimental | missing | unprovable: not in the cold profile; only blizzard, lightning and fire builds use it (sorceress-proof section 4) | ours |
 | sorceress / blizzard | Glacial Spike | attack | damage/unit/tap/attack | experimental | missing | unprovable: plan clvl 24, out of reach of a fresh hero in a lab window (sorceress-proof section 4) | ours |
-| sorceress / blizzard | Ice Blast | attack | damage/unit/tap/attack | experimental | missing |  | ours |
-| sorceress / blizzard | Ice Bolt | attack | damage/unit/tap/attack | experimental | missing |  | ours |
-| sorceress / blizzard | Charged Bolt | attack | damage/unit/tap/attack | experimental | missing |  | ours |
+| sorceress / blizzard | Ice Blast | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | ours |
+| sorceress / blizzard | Ice Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | ours |
+| sorceress / blizzard | Charged Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | ours |
 | sorceress / blizzard | Fire Bolt | attack | damage/unit/tap/attack | experimental | missing |  | ours |
-| sorceress / blizzard | Frozen Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
+| sorceress / blizzard | Frozen Armor | buff | upkeep/self/tap/buff | supported | loadout.sorceress-example-early (2026-11-29) |  | ours |
 | sorceress / blizzard | Shiver Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
 | sorceress / blizzard | Chilling Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
 | sorceress / blizzard | Teleport | move | move/move | experimental | missing | unprovable: a hop that moved logs at debug only; needs an info line in internal/nav (docs/probes/sorceress-proof-2026-11-29.md section 4) | ours |
+| sorceress / blizzard | Chain Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: same as Lightning (docs/capabilities.md, docs/research/sorc-act-gate.md, docs/research/pr-nexthit-proof.md: hit-once fix does not cover it) | ours |
+| sorceress / blizzard | Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: on every Sorceress avoid list; broken on the lab d2d (re-hit and different cast than game.exe: docs/capabilities.md, docs/research/sk-lightning-trace.md); not attempted by docs/probes/sorceress-proof-2026-11-29.md | ours |
 
 ## sorceress / cold
 
 | class / build | skill | role | delivery | tier | proven | evidence | matters to |
 |---|---|---|---|---|---|---|---|
-| sorceress / cold | Ice Blast | attack | damage/unit/tap/attack | experimental | missing |  | friends and ours |
+| sorceress / cold | Ice Blast | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
 | sorceress / cold | Glacial Spike | attack | damage/unit/tap/attack | experimental | missing | unprovable: plan clvl 24, out of reach of a fresh hero in a lab window (sorceress-proof section 4) | friends and ours |
-| sorceress / cold | Ice Bolt | attack | damage/unit/tap/attack | experimental | missing |  | friends and ours |
-| sorceress / cold | Charged Bolt | attack | damage/unit/tap/attack | experimental | missing |  | friends and ours |
-| sorceress / cold | Frozen Armor | buff | upkeep/self/tap/buff | experimental | missing |  | friends and ours |
+| sorceress / cold | Ice Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
+| sorceress / cold | Charged Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
+| sorceress / cold | Frozen Armor | buff | upkeep/self/tap/buff | supported | loadout.sorceress-example-early (2026-11-29) |  | friends and ours |
 | sorceress / cold | Shiver Armor | buff | upkeep/self/tap/buff | experimental | missing |  | friends and ours |
 | sorceress / cold | Chilling Armor | buff | upkeep/self/tap/buff | experimental | missing |  | friends and ours |
 | sorceress / cold | Energy Shield | buff | upkeep/self/tap/buff | experimental | missing | unprovable: never learned by the cold plan table (sorceress-proof section 4) | friends and ours |
@@ -110,16 +112,16 @@ Skills on an `avoid` list are not counted in `skills` or `missing` (the bot neve
 
 | class / build | skill | role | delivery | tier | proven | evidence | matters to |
 |---|---|---|---|---|---|---|---|
-| sorceress / lightning | Chain Lightning | attack (avoid) | damage/unit/tap/none | blocked-candidate | missing | broken: same as Lightning (docs/capabilities.md, docs/research/sorc-act-gate.md, docs/research/pr-nexthit-proof.md: hit-once fix does not cover it) | ours |
-| sorceress / lightning | Lightning | attack (avoid) | damage/unit/tap/none | blocked-candidate | missing | broken: on every Sorceress avoid list; broken on the lab d2d (re-hit and different cast than game.exe: docs/capabilities.md, docs/research/sk-lightning-trace.md); not attempted by docs/probes/sorceress-proof-2026-11-29.md | ours |
-| sorceress / lightning | Charged Bolt | attack | damage/unit/tap/attack | experimental | missing |  | ours |
+| sorceress / lightning | Charged Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | ours |
 | sorceress / lightning | Fire Bolt | attack | damage/unit/tap/attack | experimental | missing |  | ours |
-| sorceress / lightning | Ice Bolt | attack | damage/unit/tap/attack | experimental | missing |  | ours |
-| sorceress / lightning | Frozen Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
+| sorceress / lightning | Ice Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | ours |
+| sorceress / lightning | Frozen Armor | buff | upkeep/self/tap/buff | supported | loadout.sorceress-example-early (2026-11-29) |  | ours |
 | sorceress / lightning | Shiver Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
 | sorceress / lightning | Chilling Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
 | sorceress / lightning | Energy Shield | buff | upkeep/self/tap/buff | experimental | missing | unprovable: never learned by the cold plan table (sorceress-proof section 4) | ours |
 | sorceress / lightning | Teleport | move | move/move | experimental | missing | unprovable: a hop that moved logs at debug only; needs an info line in internal/nav (docs/probes/sorceress-proof-2026-11-29.md section 4) | ours |
+| sorceress / lightning | Chain Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: same as Lightning (docs/capabilities.md, docs/research/sorc-act-gate.md, docs/research/pr-nexthit-proof.md: hit-once fix does not cover it) | ours |
+| sorceress / lightning | Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: on every Sorceress avoid list; broken on the lab d2d (re-hit and different cast than game.exe: docs/capabilities.md, docs/research/sk-lightning-trace.md); not attempted by docs/probes/sorceress-proof-2026-11-29.md | ours |
 
 ## sorceress / fire
 
@@ -127,11 +129,13 @@ Skills on an `avoid` list are not counted in `skills` or `missing` (the bot neve
 |---|---|---|---|---|---|---|---|
 | sorceress / fire | Fire Ball | attack | damage/unit/tap/attack | experimental | missing |  | ours |
 | sorceress / fire | Fire Bolt | attack | damage/unit/tap/attack | experimental | missing |  | ours |
-| sorceress / fire | Charged Bolt | attack | damage/unit/tap/attack | experimental | missing |  | ours |
-| sorceress / fire | Frozen Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
+| sorceress / fire | Charged Bolt | attack | damage/unit/tap/attack | supported | loadout.sorceress-example-early (2026-11-29) |  | ours |
+| sorceress / fire | Frozen Armor | buff | upkeep/self/tap/buff | supported | loadout.sorceress-example-early (2026-11-29) |  | ours |
 | sorceress / fire | Shiver Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
 | sorceress / fire | Chilling Armor | buff | upkeep/self/tap/buff | experimental | missing |  | ours |
 | sorceress / fire | Teleport | move | move/move | experimental | missing | unprovable: a hop that moved logs at debug only; needs an info line in internal/nav (docs/probes/sorceress-proof-2026-11-29.md section 4) | ours |
+| sorceress / fire | Chain Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: same as Lightning (docs/capabilities.md, docs/research/sorc-act-gate.md, docs/research/pr-nexthit-proof.md: hit-once fix does not cover it) | ours |
+| sorceress / fire | Lightning | avoid | damage/unit/tap/none | blocked-candidate | missing | broken: on every Sorceress avoid list; broken on the lab d2d (re-hit and different cast than game.exe: docs/capabilities.md, docs/research/sk-lightning-trace.md); not attempted by docs/probes/sorceress-proof-2026-11-29.md | ours |
 
 ## paladin / (default)
 
