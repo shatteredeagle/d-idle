@@ -21,8 +21,9 @@ func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
 		build   combat.Build
 		lv      string
 	}{
-		{d2.Paladin, "", "paladin", "paladin", "paladin-normal30"}, // the table names the class default profile (review 8 fix 4)
-		{d2.Sorceress, "", "sorceress/lightning", combat.BuildLightning, "fallback"},
+		{d2.Paladin, "", "paladin", "paladin", "paladin-normal30"},                       // the table names the class default profile (review 8 fix 4)
+		{d2.Sorceress, "", "sorceress/cold", combat.Build("cold"), "sorceress_normal30"}, // sorcstd: owning Static Field no longer keeps the legacy table
+		{d2.Sorceress, "fallback", "sorceress/lightning", combat.BuildLightning, "fallback"},
 		{d2.Sorceress, "primary", "sorceress/blizzard", combat.BuildBlizzard, "primary"},
 	}
 	for _, c := range cases {
@@ -48,7 +49,7 @@ func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
 	}{
 		{d2.Sorceress, 1, nil, "sorceress_normal30"},
 		{d2.Sorceress, 4, map[string]int{"Charged Bolt": 3}, "sorceress_normal30"},
-		{d2.Sorceress, 12, map[string]int{"Charged Bolt": 9, "Static Field": 1}, "fallback"},
+		{d2.Sorceress, 12, map[string]int{"Charged Bolt": 9, "Static Field": 1}, "sorceress_normal30"}, // sorcstd: the new table buys Static Field
 		{d2.Paladin, 1, nil, "paladin-normal30-v2"},
 		{d2.Paladin, 9, map[string]int{"Might": 3, "Holy Fire": 3}, "paladin-normal30"},
 	} {

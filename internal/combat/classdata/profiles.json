@@ -71,12 +71,12 @@
    "build": "cold",
    "bands": [
     {
-     "requires": "Ice Blast",
+     "minLevel": 24,
+     "requires": "Blizzard",
      "attack": [
-      "Ice Blast",
-      "Glacial Spike",
-      "Ice Bolt",
-      "Charged Bolt"
+      "Blizzard",
+      "Charged Bolt",
+      "Ice Bolt"
      ]
     },
     {

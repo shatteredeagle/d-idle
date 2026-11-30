@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/leveler"
 )
@@ -27,9 +28,8 @@ func TestSorceressNormal30Loads(t *testing.T) {
 	}
 }
 
-// sorcready2 (user decisions 2026-11-10): the table is v3 with Warmth at clvl 2 (Charged Bolt from clvl 3) and a cold
-// line from clvl 12 instead of Lightning and Chain Lightning (known broken on d2d). Stats are v3's; rows 3..11 and 18
-// (Teleport) are v3's skills.
+// Option A (user decision 2026-11-30): the table follows the community-standard order. Stats stay v3's (Vitality first,
+// no Energy); one skill point per row from clvl 2, and Warmth, Energy Shield and every blocked skill are never bought.
 func TestSorcNormal30RowsVsV3(t *testing.T) {
 	n, err := leveler.LoadBuild(sorcNormal30, "")
 	if err != nil {
@@ -46,23 +46,73 @@ func TestSorcNormal30RowsVsV3(t *testing.T) {
 		if r.Attr != v3.Rows[i].Attr {
 			t.Errorf("clvl %d stats differ from v3: %v vs %v", r.Clvl, r.Attr, v3.Rows[i].Attr)
 		}
-		if (r.Clvl >= 3 && r.Clvl <= 11) || r.Clvl == 18 {
-			if !reflect.DeepEqual(r.Skills, v3.Rows[i].Skills) {
-				t.Errorf("clvl %d skills differ from v3: %+v vs %+v", r.Clvl, r.Skills, v3.Rows[i].Skills)
-			}
-		}
+		level := 0
 		for _, s := range r.Skills {
-			if s.Skill == "Lightning" || s.Skill == "Chain Lightning" {
+			if s.Quest == "" {
+				level += s.Points
+			}
+			switch s.Skill {
+			case "Lightning", "Chain Lightning", "Lightning Mastery", "Charge", "Warmth", "Energy Shield", "Nova":
 				t.Errorf("clvl %d spends %s", r.Clvl, s.Skill)
 			}
+			if combat.Blocked(s.Skill) || (!combat.Playable(s.Skill) && s.Skill != "Telekinesis") { // Telekinesis only opens Teleport
+				t.Errorf("clvl %d spends %s (blocked %v, playable %v)", r.Clvl, s.Skill, combat.Blocked(s.Skill), combat.Playable(s.Skill))
+			}
+		}
+		if level != 1 {
+			t.Errorf("clvl %d spends %d level points", r.Clvl, level)
 		}
 	}
-	if s := n.Rows[0].Skills; len(s) != 1 || s[0].Skill != "Warmth" {
-		t.Errorf("clvl 2: %+v", s)
+}
+
+// The skills after the rows of clvl 6, 12, 18, 21 and 24 (the quest points of Den and Radament counted): the community
+// consensus (Icy Veins, Maxroll) with Nova replaced by Charged Bolt (Nova is not playable on d2d), Teleport at 18 and
+// Blizzard from 24; no respec, so Blizzard takes the points the guides put on Nova.
+func TestSorcNormal30CommunityOrder(t *testing.T) {
+	b, err := leveler.LoadBuild(sorcNormal30, "")
+	if err != nil {
+		t.Fatal(err)
 	}
-	last := n.Rows[len(n.Rows)-1].Skills
-	if len(last) != 1 || last[0].Skill != "Blizzard" {
-		t.Errorf("clvl 30: %+v", last)
+	want := map[int]map[string]int{
+		6:  {"Charged Bolt": 5, "Frost Nova": 1},
+		12: {"Charged Bolt": 8, "Frost Nova": 1, "Static Field": 1, "Telekinesis": 1, "Frozen Armor": 1},
+		18: {"Charged Bolt": 14, "Frost Nova": 1, "Static Field": 1, "Telekinesis": 1, "Frozen Armor": 1, "Teleport": 1},
+		21: {"Charged Bolt": 16, "Frost Nova": 1, "Static Field": 1, "Telekinesis": 1, "Frozen Armor": 1, "Teleport": 1, "Ice Bolt": 1},
+		24: {"Charged Bolt": 16, "Frost Nova": 1, "Static Field": 1, "Telekinesis": 1, "Frozen Armor": 1, "Teleport": 1, "Ice Bolt": 1, "Ice Blast": 1, "Glacial Spike": 1, "Blizzard": 1},
+	}
+	have := map[string]int{}
+	for _, r := range b.Rows {
+		for _, s := range r.Skills {
+			have[s.Skill] += s.Points
+		}
+		if w, ok := want[r.Clvl]; ok && !reflect.DeepEqual(have, w) {
+			t.Errorf("clvl %d: %v, want %v", r.Clvl, have, w)
+		}
+	}
+	if have["Blizzard"] != 7 || have["Frost Nova"] != 1 || have["Glacial Spike"] != 3 {
+		t.Errorf("clvl 30: Blizzard %d (want 7), Frost Nova %d (want 1), Glacial Spike %d (want 3, two from Izual)", have["Blizzard"], have["Frost Nova"], have["Glacial Spike"])
+	}
+}
+
+// Two builds: the Paladin table is not touched by the Sorceress change.
+func TestPaladinV2TableUnchanged(t *testing.T) {
+	b, err := leveler.LoadBuild(leveler.PaladinV2, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[int]map[string]int{
+		6:  {"Might": 4, "Sacrifice": 1, "Prayer": 1},
+		18: {"Might": 7, "Sacrifice": 1, "Prayer": 1, "Smite": 1, "Holy Bolt": 1, "Zeal": 4, "Holy Fire": 2, "Charge": 1, "Blessed Hammer": 1},
+		30: {"Might": 7, "Sacrifice": 1, "Prayer": 1, "Smite": 1, "Holy Bolt": 1, "Zeal": 4, "Holy Fire": 2, "Charge": 1, "Blessed Hammer": 11, "Blessed Aim": 1, "Concentration": 1},
+	}
+	have := map[string]int{}
+	for _, r := range b.Rows {
+		for _, s := range r.Skills {
+			have[s.Skill] += s.Points
+		}
+		if w, ok := want[r.Clvl]; ok && !reflect.DeepEqual(have, w) {
+			t.Errorf("paladin clvl %d: %v, want %v", r.Clvl, have, w)
+		}
 	}
 }
 
@@ -106,39 +156,5 @@ func TestSorceressNormal30AgainstRealTables(t *testing.T) {
 				t.Errorf("clvl %d: %s needs clvl %d", r.Clvl, sp.Skill, s.ReqLevel)
 			}
 		}
-	}
-}
-
-// SME review 2026-11-27, confidence medium-high: the cold band casts Ice Blast ahead of Glacial Spike, so Glacial Spike
-// gets its one Blizzard-prerequisite point at clvl 24 and the points of clvl 25-29 go to Ice Blast (14 by clvl 29: the clvl 15 point
-// went to Frost Nova, d2-sme EXP 2026-11-30, TestSorcNormal30ExtraFrostNova).
-func TestSorcNormal30IceBlastNotGlacialSpike(t *testing.T) {
-	b, err := leveler.LoadBuild(sorcNormal30, "")
-	if err != nil {
-		t.Fatal(err)
-	}
-	have := map[string]int{}
-	for _, r := range b.Rows {
-		for _, s := range r.Skills {
-			have[s.Skill] += s.Points
-		}
-		switch {
-		case r.Clvl == 24 && have["Glacial Spike"] != 1:
-			t.Errorf("clvl 24: Glacial Spike %d, want 1", have["Glacial Spike"])
-		case r.Clvl >= 24 && r.Clvl < 30 && have["Glacial Spike"] != 1:
-			t.Errorf("clvl %d: Glacial Spike %d, want it to stay 1", r.Clvl, have["Glacial Spike"])
-		case r.Clvl == 29 && have["Ice Blast"] != 14:
-			t.Errorf("clvl 29: Ice Blast %d, want 14", have["Ice Blast"])
-		case r.Clvl == 30 && have["Blizzard"] != 1:
-			t.Errorf("clvl 30: Blizzard %d", have["Blizzard"])
-		}
-	}
-	// The other Sorceress table still loads (the edit touched only the normal30 file).
-	e, err := leveler.LoadBuild("sorceress_blizzard_endgame90", "")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if e.Class != "sorceress" {
-		t.Errorf("class %q", e.Class)
 	}
 }

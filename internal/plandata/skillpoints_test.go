@@ -61,7 +61,6 @@ var questGaps = map[string]map[string]int{
 	"build-paladin-normal30.json":            {"den_of_evil": 1, "radament": 1, "izual": 2},
 	"build-paladin-zealot-lite.json":         {"izual": 2},
 	"build-sorceress_fire_normal30.json":     {"radament": 1, "izual": 2},
-	"build-sorceress_normal30.json":          {"radament": 1, "izual": 2},
 }
 
 // Every clvl-30 Normal table buys its 29 level points and the quest points the game pays; a table that leaves one
