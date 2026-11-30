@@ -264,10 +264,11 @@ func TestCandidateDirs(t *testing.T) {
 	if got := CandidateDirs("linux", ""); len(got) == 0 {
 		t.Error("no candidates without a home")
 	}
-	l := CandidateDirs("linux", "/home/u")
+	hm := t.TempDir()
+	l := CandidateDirs("linux", hm)
 	found := false
 	for _, c := range l {
-		if strings.HasPrefix(c, "/home/u/.wine/drive_c/Program Files (x86)") {
+		if strings.HasPrefix(c, hm+"/.wine/drive_c/Program Files (x86)") {
 			found = true
 		}
 	}
@@ -277,7 +278,7 @@ func TestCandidateDirs(t *testing.T) {
 	if w := CandidateDirs("windows", ""); !strings.Contains(strings.Join(w, "|"), `Program Files (x86)\Diablo II`) {
 		t.Errorf("windows: %v", w)
 	}
-	if m := CandidateDirs("darwin", "/Users/u"); m[0] != "/Applications/Diablo II" {
+	if m := CandidateDirs("darwin", hm); m[0] != "/Applications/Diablo II" {
 		t.Errorf("darwin: %v", m)
 	}
 }
