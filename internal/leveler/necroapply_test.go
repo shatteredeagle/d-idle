@@ -46,22 +46,22 @@ func TestBonespearTableNoDeadPoints(t *testing.T) {
 	if got["Teeth"] != 14 {
 		t.Errorf("Teeth %d points, want 14", got["Teeth"])
 	}
-	if got["Bone Spear"] != 9 || got["Corpse Explosion"] != 6 { // SME review 2026-11-27, medium: rows 22-27 follow the main attack
-		t.Errorf("Bone Spear %d Corpse Explosion %d, want 9 and 6", got["Bone Spear"], got["Corpse Explosion"])
+	if got["Bone Spear"] != 10 || got["Corpse Explosion"] != 6 { // SME review 2026-11-27, medium: rows 22-27 follow the main attack
+		t.Errorf("Bone Spear %d Corpse Explosion %d, want 10 and 6", got["Bone Spear"], got["Corpse Explosion"])
 	}
 	sum := 0
 	for _, n := range got {
 		sum += n
 	}
-	if sum != 32 { // 29 level points (clvl 2..30) + Den, Radament, Izual
-		t.Errorf("total points %d, want 32", sum)
+	if sum != 33 { // 29 level points (clvl 2..30) + Den, Radament, Izual x2
+		t.Errorf("total points %d, want 33", sum)
 	}
 	sum = 0
 	for _, n := range walkTable(t, "necromancer_summoner_normal30") {
 		sum += n
 	}
-	if sum != 32 {
-		t.Errorf("summoner total points %d, want 32", sum)
+	if sum != 33 {
+		t.Errorf("summoner total points %d, want 33", sum)
 	}
 }
 

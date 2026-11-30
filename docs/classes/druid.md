@@ -31,7 +31,7 @@ Stealth (2-socket body), Leaf (Short Staff from Akara), Gemmed Helmet (Ral) and 
 
 ## 5. Mercenary
 
-Act 2 Desert Mercenary with a Pike from Halbu (V leveling, needed for Grandvizier of Chaos and Colenzo, V). Might aura and an Insight weapon early, Infinity polearm later for -85% fire resist (V). Same as Sorceress: hire every difficulty.
+Act 2 Desert Mercenary with a Pike from Halbu (V leveling, needed for Grandvizier of Chaos and Colenzo, V). Might aura and an Insight weapon early, Infinity polearm later for -85% fire resist (V). Status note 2026-11-30: Might is a Nightmare aura (Arreat Summit, V); the Normal Act 2 hire offers Prayer, Defiance or Blessed Aim, and the plan data hires Defiance (`internal/plandata/act2plan.json`, merc aura keys), so read Might above as the Nightmare plan. Same as Sorceress: hire every difficulty.
 
 ## 6. Dangers
 
