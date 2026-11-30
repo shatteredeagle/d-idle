@@ -17,6 +17,7 @@ dependencies:
 priority: high
 ordinal: 586000
 card: "paladinlate"
+branch: agent/paladinrerun
 lane: now
 ship: on
 evidence: per-skill table in docs/probes/paladin-late-proof-2026-11-29.md
