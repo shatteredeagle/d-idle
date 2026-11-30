@@ -19,6 +19,7 @@ owns:
   - "docs/research/guides-paladin-barbarian-2026-11-30.md"
 exclusive: []
 contracts: []
+result: "docs-only research, not verified live; community Paladin and Barbarian leveling, compare table, ranked changes, nothing applied; Radament is +1 skill (matches quest-points.json)"
 ---
 
 ## Description
