@@ -329,7 +329,9 @@ internal/input/repairverbs.go  credit-runner  inputl4
 internal/invdesk/mercverbs.go  credit-runner  uib9
 internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
+internal/leveler/buildv3_test.go  credit-runner  skb-sorc-lightning-plans
 internal/leveler/sorclightning_test.go  credit-runner  skb-sorc-lightning-plans
+internal/leveler/unlocks_test.go  credit-runner  skb-sorc-lightning-plans
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
