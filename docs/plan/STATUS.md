@@ -103,7 +103,6 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
-| paladintomefix | proposed | - | `docs/probes/paladin-tomefix-rerun-2026-11-30.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | hammernocast | proposed | - | `docs/research/hammer-nocast-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
