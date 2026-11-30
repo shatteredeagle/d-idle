@@ -223,6 +223,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c9d5dde9f 11-30 08:56 `Merge agent/paladinstall: Merge branch 'main' into paladinstall` (paladinstall)
+- eaa1b022f 11-30 08:54 `Merge branch 'main' into paladinstall` (-)
 - e9d1abcbc 11-30 08:54 `Merge agent/sorcrerun: Merge branch 'main' into sorcrerun` (sorcrerun)
 - c8ba5fde3 11-30 08:52 `Merge branch 'main' into sorcrerun` (-)
 - 4f1cac0b3 11-30 08:47 `Merge agent/onboardroute: onboardroute: serve the tour files and fix children.find` (onboardroute)
@@ -231,6 +233,4 @@
 - 0da7576f1 11-30 08:39 `Merge agent/dlvmark: Merge branch 'main' into dlvmark` (dlvmark)
 - 6492d4a13 11-30 08:39 `Merge agent/donesweep: Merge branch 'main' into donesweep` (donesweep)
 - a21dfb12b 11-30 08:37 `Merge branch 'main' into dlvmark` (-)
-- 770ce3a5c 11-30 08:37 `Merge branch 'main' into donesweep` (-)
-- f6f3a166d 11-30 08:28 `Merge agent/tomeid: Merge branch 'main' into tomeid` (tomeid)
 <!-- statusgen:end -->
