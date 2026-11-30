@@ -1577,7 +1577,7 @@
       "energy": "none"
     },
     "key_gear": [
-      "Plague Bearer (weapon, +skills)",
+      "Plague-Bearer (weapon, +skills)",
       "Wisdom Totemic Mask",
       "Rhyme Bone Shield",
       "Rain light plate (budget)",
@@ -1586,7 +1586,7 @@
     ],
     "runewords": [
       {
-        "name": "Plague Bearer (unique)",
+        "name": "Plague-Bearer (unique)",
         "ladder_only": false
       },
       {
