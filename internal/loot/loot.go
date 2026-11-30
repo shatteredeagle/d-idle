@@ -87,8 +87,8 @@ type Looter struct {
 	hand *hand.Hand
 
 	// NoRunewords turns off the runeword-base rules (pickit "needed": "runeword"). The zero value allows them.
-	// Q1 (docs/items.md section 9): whether ladder-flagged runewords work in offline 1.14d SP is UNVERIFIED, we
-	// assume they do. TODO live probe (P10): try a ladder-flagged recipe offline, and set this from the result.
+	// Ladder-flagged runewords do not work in offline 1.14d SP (V live: docs/probes/ladder-live-2026-11-29.md, Spirit
+	// stayed a plain gemmed sword), so the base rules name only the usable words.
 	NoRunewords bool
 
 	// recovering: the bot's recovery phase (docs/recovery.md) is on. Every gold pile and every sellable magic or rare is

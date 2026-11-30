@@ -136,3 +136,30 @@ func TestStarterGroundSpotChecks(t *testing.T) {
 		t.Errorf("not poor any more: %+v", d)
 	}
 }
+
+// The runeword base rows name only words that work in offline 1.14d (the ladder ones do not: docs/probes/ladder-live-2026-11-29.md).
+func TestStarterRunewordBases(t *testing.T) {
+	for _, class := range []string{"Sorceress", "Barbarian"} {
+		c, err := Compile(Starter(), class, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		cx := &Ctx{Class: class, CLvl: 10, Gold: 5000}
+		cx.Needs = func(k string, _ *Item) bool { return k == "runeword" }
+		for _, tc := range []struct {
+			label, rule string
+			types       []string
+			sockets     int
+		}{
+			{"sword 2 (Steel)", "g-rw2", []string{"swor", "weap"}, 2},
+			{"sword 3 (Malice)", "g-rw3", []string{"swor", "weap"}, 3},
+			{"armor 3 (Peace)", "g-rw3", []string{"tors"}, 3},
+			{"armor 2 (Stealth)", "g-rw2", []string{"tors"}, 2},
+		} {
+			it := Item{Place: PlaceGround, Types: tc.types, Quality: "normal", Sockets: tc.sockets}
+			if d := c.Decide(&it, cx); d.Rule != tc.rule {
+				t.Errorf("%s %s: %+v", class, tc.label, d)
+			}
+		}
+	}
+}
