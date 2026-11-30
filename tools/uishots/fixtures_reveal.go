@@ -34,7 +34,7 @@ func revealPage(w http.ResponseWriter, r *http.Request) {
 
 const revealHTML = `<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><title>reveal</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="/watch/tokens.css"><link rel="stylesheet" href="/watch/reset.css"><link rel="stylesheet" href="/watch/components.css"><link rel="stylesheet" href="/watch/panels/video/panel.css">
+<link rel="stylesheet" href="/watch/tokens.css"><link rel="stylesheet" href="/watch/reset.css"><link rel="stylesheet" href="/watch/components.css"><link rel="stylesheet" href="/watch/panels/video/panel.css"><link rel="stylesheet" href="/watch/reveal-fx.css">
 <style>
 body { margin: 0; background: var(--d-bg, #111); color: var(--d-text, #eee); font: 14px system-ui, sans-serif; }
 .hdr { display: flex; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--d-line, #333); }

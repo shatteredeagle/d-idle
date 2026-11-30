@@ -113,13 +113,14 @@ function put(e, o) { if (e && e.style) for (const k of Object.keys(o)) e.style[k
 const px = (n) => n.toFixed(1) + 'px';
 
 // createAnim draws the two states. env: ctx (ctx.el), host (the element the layer goes into, normally document.body),
-// frame (the picture box), help (the [?] control), find(selector) (the target control or null), rect(el) (default
+// css(href) (adds the layer's stylesheet), frame (the picture box), help (the [?] control), find(selector) (the target control or null), rect(el) (default
 // getBoundingClientRect), raf/caf (default requestAnimationFrame), reduced() and hidden() (the page's media query and
 // visibility). The caller gets the card's opacity through onCard(opacity, live) and the end of the choice through done.
 export function createAnim(env) {
   const el = env.ctx.el;
   const rect = env.rect || ((e) => (e.getBoundingClientRect ? e.getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 }));
   const raf = env.raf || ((f) => requestAnimationFrame(f)), caf = env.caf || ((h) => cancelAnimationFrame(h));
+  if (env.css) env.css('/watch/reveal-fx.css'); // the layer is the page's, not a panel's: its own stylesheet
   const layer = el('div', 'reveal-fx');
   layer.setAttribute('aria-hidden', 'true');
   const tile = el('div', 'reveal-fx-tile'), mark = el('span', 'reveal-fx-nox'), ring = el('div', 'reveal-fx-ring');
@@ -211,6 +212,7 @@ export function createAnim(env) {
     start(spec) {
       api.stop();
       spec.reduced = !!spec.reduced;
+      layer.hidden = false; // shown first: the Skip button is placed against the layer's own box
       const g = geometry(spec);
       tile.dataset.kind = spec.kind;
       tile.dataset.q = (spec.miss && spec.miss.quality) || '';

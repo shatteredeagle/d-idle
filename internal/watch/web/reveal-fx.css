@@ -1,0 +1,23 @@
+/* The reveal animation's layer (reveal-anim.js, card revealanim): fixed on the page, ABOVE the video toolbar, under the sheets
+   and toasts. It takes no pointer events (the toolbar stays clickable) except its own Skip button. Placeholder shapes only. */
+@layer components {
+  .reveal-fx { position: fixed; inset: 0; z-index: calc(var(--d-z-sheet, 40) - 1); pointer-events: none; overflow: hidden; }
+  .reveal-fx[hidden] { display: none; }
+  .reveal-fx-tile { --q: var(--d-q-rare); position: absolute; inset-inline-start: 0; inset-block-start: 0; display: none; box-sizing: border-box; align-items: center; justify-content: center; text-align: center; transform-origin: 50% 50%; border: 2px solid var(--q); border-radius: 3px; background: var(--d-surface-3); box-shadow: 0 0 12px 1px var(--q); color: var(--q); font: 700 .6rem/1 var(--d-font-num, inherit); will-change: transform, opacity; }
+  .reveal-fx-tile[data-q="magic"] { --q: var(--d-q-magic); }
+  .reveal-fx-tile[data-q="set"] { --q: var(--d-q-set, var(--d-q-rare)); }
+  .reveal-fx-tile[data-q="unique"] { --q: var(--d-q-unique, var(--d-q-rare)); }
+  .reveal-fx-tile[data-q="normal"], .reveal-fx-tile[data-q="superior"], .reveal-fx-tile[data-q="low"] { --q: var(--d-text-2); }
+  .reveal-fx-tile[data-kind="emblem"] { border-radius: 50%; --q: var(--d-accent); font-size: 1.1rem; }
+  .reveal-fx-nox { position: absolute; inset-inline-end: -8px; inset-block-start: -8px; inline-size: 16px; block-size: 16px; border-radius: 50%; background: var(--d-bad); opacity: 0; }
+  .reveal-fx-nox::before, .reveal-fx-nox::after { content: ""; position: absolute; inset-inline: 3px; inset-block-start: 7px; block-size: 2px; background: var(--d-text); transform: rotate(45deg); }
+  .reveal-fx-nox::after { transform: rotate(-45deg); }
+  .reveal-fx-tile[data-kind="emblem"] .reveal-fx-nox { display: none; }
+  .reveal-fx-ring { position: absolute; inset-inline-start: 0; inset-block-start: 0; inline-size: 44px; block-size: 44px; box-sizing: border-box; border: 2px solid var(--d-accent); border-radius: 50%; opacity: 0; }
+  .reveal-fx-skip { position: absolute; top: 8px; right: 8px; min-block-size: 36px; pointer-events: auto; }
+  .reveal-fx-skip[hidden] { display: none; }
+  /* the controls Show me points at: outlined until pressed (a pulse unless the viewer asked for less motion: data-still) */
+  .reveal-hl { outline: 2px solid var(--d-accent); outline-offset: 2px; animation: reveal-hl 1.1s ease-in-out infinite; }
+  .reveal-hl[data-still] { animation: none; }
+  @keyframes reveal-hl { 50% { outline-color: var(--d-bg); } }
+}

@@ -38,6 +38,7 @@ function browserEnv() {
     reduced: () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches,
     hidden: () => !!(d && d.hidden),
     onKey: (f) => { if (d) d.addEventListener('keydown', f); },
+    css: (href) => { if (d && d.head && !d.querySelector('link[href="' + href + '"]')) { const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = href; d.head.append(l); } },
   };
 }
 
@@ -59,7 +60,7 @@ export function mountReveal(ctx, frame, place, nav, envIn) {
   help.setAttribute('aria-pressed', 'false');
   help.hidden = true;
   place(help);
-  const anim = env.host ? createAnim({ ctx, host: env.host, frame, help, find: env.find, rect: env.rect, raf: env.raf, caf: env.caf }) : null;
+  const anim = env.host ? createAnim({ ctx, host: env.host, css: env.css, frame, help, find: env.find, rect: env.rect, raf: env.raf, caf: env.caf }) : null;
 
   let state = { pending: [], seen: [] }, mode = '', busy = false;
   let playing = '';         // the overlay whose animation is on screen ('' none)
@@ -106,6 +107,7 @@ export function mountReveal(ctx, frame, place, nav, envIn) {
     for (const en of ov.entries || []) {
       for (const e of env.findAll('[data-reveal-target~="' + en.id + '"]')) {
         if (e.classList) e.classList.add('reveal-hl');
+        if (env.reduced() && e.setAttribute) e.setAttribute('data-still', '');
         if (e.addEventListener) e.addEventListener('pointerdown', () => { if (e.classList) e.classList.remove('reveal-hl'); }, { once: true });
         outlined.push(e);
       }

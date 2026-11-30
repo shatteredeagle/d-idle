@@ -23,6 +23,16 @@ Word of mouth (the overlay's `how`, shown on the card): "It unlocks the first ti
 - `internal/watch/revealapi.go`: `GET /api/reveals` (viewer) `{schema: watch.reveals/1, pending[], seen[]}`; `POST /api/reveals/ack {id}` (answer listener, same gate as `/api/unlocks/buy`): 200 `{ok, id, marked}`, 404 unknown, 409 nothing open.
 - `internal/watch/web/panels/video/reveal.js`: polls every 15 s (60 s while the route is absent), draws the first pending card as a layer of the picture (`role=region`, `aria-live=polite`, below the page's sheets and toasts), buttons "Show me" (ack, then the vault page with `?shop=1`) and "Later" (ack). The `[?]` control in the video toolbar shows every card again afterwards: the explanation stays findable, and the rows stay in the unlocks list (`Unlocks.View`).
 
+## The animation (card revealanim)
+
+`internal/watch/web/panels/video/reveal-anim.js` plays before the card of an overlay with `anim: true`, and `reveal.js` drives it; the contract is `docs/contracts/vault-tabs.md` (requirement "The reveal animation and the miss payload"). Wireframe: https://claude.ai/artifact/D1dQaUmguirRfQnuFzExdS (approved 2026-11-29). Timeline in `T`/`TR`/`OUT` of the module; `introState` and `outState` are pure functions of the elapsed time, so the tests (`internal/watch/testdata/reveal_anim.mjs`, node, fake clock) step them without sleeping. The layer is fixed on the page, above the toolbar, `pointer-events: none` (only its Skip button takes input), below the sheets and toasts.
+
+- Data: `ladder.json` `overlays[].anim` and `.target` (selector of the control Show me flies to); every row has its own overlay (`reveal.overlay`) and may name a grouped one (`reveal.overlay_group`); the top-level `group_reveals` (default false, shipped false) picks the grouped mode. `unlock.Ladder.Regroup(bool)` switches both ways (tests).
+- Miss payload: `unlock.Miss` rides on the seen event (`Event.Miss`, stored in `Opened.Miss`, shown as `miss` on `OverlayView`); `loot.VaultWiring.SeenMiss` sends it from `tabNowhere`, `cmd/d2bot/tabwire.go` connects it to `Unlocks.SeenMiss`.
+- Show me: after the flight the controls marked `data-reveal-target="<entry id>"` on THIS page are outlined; none there (the dashboard), the vault page opens as before. U: no page control carries that attribute yet, so Show me opens the vault page.
+- U: the projection of the ground spot to the picture (16 by 8 pixels per subtile of an 800 by 600 view, hero at the centre) is a guess from the 160 by 80 floor tile; a wrong guess only moves where the lift-off starts. Live check: pick a drop with nowhere to go and watch the item start near where it lay.
+- Pictures: `tools/uishots/revealshots.sh` (stages freeze, hang, card, fly at 1200 and 390 px; the page `/__reveal` of the fixture viewer).
+
 ## Rollback
 
 Code and data only. An older build ignores `acked` and `via` on read and drops them on its next save, so after a rollback and a roll forward an already read card can show once more; nothing else changes.

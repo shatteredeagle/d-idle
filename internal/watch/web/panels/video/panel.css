@@ -54,25 +54,9 @@
   [data-panel="video"] .reveal-how { margin: 0 0 var(--d-sp-2); color: var(--d-text-2); font-size: var(--d-fs-0); }
   [data-panel="video"] .reveal-btns { flex: none; display: flex; flex-wrap: wrap; gap: var(--d-sp-1); justify-content: flex-end; padding-block-start: var(--d-sp-1); }
   [data-panel="video"] .reveal-btns > .d-btn { min-block-size: 44px; }
-  /* the reveal animation (reveal-anim.js, card revealanim): a fixed layer of the page ABOVE the toolbar, under the sheets and
-     toasts; it takes no pointer events (the toolbar stays clickable) except its own Skip button. Placeholder shapes only. */
-  .reveal-fx { position: fixed; inset: 0; z-index: calc(var(--d-z-sheet, 40) - 1); pointer-events: none; overflow: hidden; }
-  .reveal-fx[hidden] { display: none; }
-  .reveal-fx-tile { --q: var(--d-q-rare); position: absolute; inset-inline-start: 0; inset-block-start: 0; display: none; box-sizing: border-box; align-items: center; justify-content: center; text-align: center; transform-origin: 50% 50%; border: 2px solid var(--q); border-radius: 3px; background: linear-gradient(160deg, #3b3320, #1c1710); box-shadow: 0 0 14px 2px color-mix(in srgb, var(--q) 55%, transparent); color: var(--q); font: 700 .6rem/1 var(--d-font-num, inherit); overflow: visible; will-change: transform, opacity; }
-  .reveal-fx-tile[data-q="magic"] { --q: var(--d-q-magic); } .reveal-fx-tile[data-q="set"] { --q: var(--d-q-set, var(--d-q-rare)); } .reveal-fx-tile[data-q="unique"] { --q: var(--d-q-unique, var(--d-q-rare)); } .reveal-fx-tile[data-q="normal"], .reveal-fx-tile[data-q="superior"], .reveal-fx-tile[data-q="low"] { --q: var(--d-text-2); }
-  .reveal-fx-tile[data-kind="emblem"] { border-radius: 50%; --q: var(--d-accent); color: var(--d-accent-text, var(--d-accent)); font-size: 1.1rem; box-shadow: 0 0 18px 4px color-mix(in srgb, var(--d-accent) 60%, transparent); }
-  .reveal-fx-nox { position: absolute; inset-inline-end: -8px; inset-block-start: -8px; inline-size: 16px; block-size: 16px; border-radius: 50%; background: var(--d-bad); opacity: 0; }
-  .reveal-fx-nox::before, .reveal-fx-nox::after { content: ""; position: absolute; inset-inline: 3px; inset-block-start: 7px; block-size: 2px; background: var(--d-on-bad, #1c0806); transform: rotate(45deg); }
-  .reveal-fx-nox::after { transform: rotate(-45deg); }
-  .reveal-fx-tile[data-kind="emblem"] .reveal-fx-nox { display: none; }
-  .reveal-fx-ring { position: absolute; inset-inline-start: 0; inset-block-start: 0; inline-size: 44px; block-size: 44px; box-sizing: border-box; border: 2px solid var(--d-accent); border-radius: 50%; opacity: 0; }
-  .reveal-fx-skip { position: absolute; top: 8px; right: 8px; min-block-size: 36px; pointer-events: auto; }
-  .reveal-fx-skip[hidden] { display: none; }
+  /* the reveal animation's dim and vignette over the picture (reveal-anim.js, card revealanim); the layer that flies the item
+     above the toolbar is the page's own stylesheet, /watch/reveal-fx.css (an overlay is not a panel's business) */
   [data-panel="video"] .reveal-fx-scrim, [data-panel="video"] .reveal-fx-vig { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
-  [data-panel="video"] .reveal-fx-scrim { background: #000; }
-  [data-panel="video"] .reveal-fx-vig { background: radial-gradient(ellipse at 50% 35%, transparent 30%, rgb(0 0 0 / .65) 100%); }
-  /* the controls Show me points at: outlined until pressed (a pulse unless the viewer asked for less motion) */
-  .reveal-hl { outline: 2px solid var(--d-accent); outline-offset: 2px; animation: reveal-hl 1.1s ease-in-out infinite; }
-  @keyframes reveal-hl { 50% { outline-color: transparent; } }
-  @media (prefers-reduced-motion: reduce) { .reveal-hl { animation: none; } }
+  [data-panel="video"] .reveal-fx-scrim { background: var(--d-video-bg); }
+  [data-panel="video"] .reveal-fx-vig { box-shadow: inset 0 0 8rem 2rem var(--d-video-bg); }
 }

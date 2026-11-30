@@ -289,3 +289,17 @@ func TestRevealAnimationJS(t *testing.T) {
 		t.Fatalf("node: %v\n%s", err, out)
 	}
 }
+
+// The animation layer's stylesheet is served next to the other page stylesheets and the module asks for it by that path.
+func TestRevealFxStylesheetServed(t *testing.T) {
+	r := newRig(t, "sorceress")
+	w := httptest.NewRecorder()
+	r.sim.Hub.ViewHandler().ServeHTTP(w, httptest.NewRequest("GET", "/watch/reveal-fx.css", nil))
+	if w.Code != 200 || !strings.HasPrefix(w.Header().Get("Content-Type"), "text/css") || !strings.Contains(w.Body.String(), ".reveal-fx") {
+		t.Fatalf("GET /watch/reveal-fx.css: %d %q", w.Code, w.Header().Get("Content-Type"))
+	}
+	an, _ := webFS.ReadFile("web/panels/video/reveal-anim.js")
+	if !strings.Contains(string(an), "'/watch/reveal-fx.css'") {
+		t.Fatal("reveal-anim.js does not load its stylesheet")
+	}
+}
