@@ -1,10 +1,11 @@
 ---
 id: TASK-1386
 title: 'builds-sor-pal: community builds survey, Sorceress and Paladin'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:56:00Z'
+updated_date: '2026-11-30T18:21:00Z'
 labels:
   - docs
   - research
