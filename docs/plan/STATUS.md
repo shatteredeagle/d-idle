@@ -105,6 +105,7 @@
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
+| guidefix-dru-nec | proposed | - | `internal/plandata/build-druid_fire_normal30.json`<br>`internal/plandata/build-necromancer_leveling_normal30.json`<br>`internal/plandata/build-necromancer_summoner_normal30.json`<br>`internal/plandata/build-necromancer_summoner_ce1.json`<br>`internal/plandata/unlocks-druid.json`<br>`internal/plandata/skillpoints_test.go`<br>`internal/leveler/necroapply_test.go`<br>`docs/classes/druid.md`<br>`docs/skill-proof-matrix.md`<br>`internal/scenario/skillid_test.go`<br>`tools/provingground/scenarios/combatdrills.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
 | catalogtool | proposed | - | `docs/research/build-catalog/SCHEMA.md`<br>`tools/buildcatalog/`<br>`tools/ci/check.sh`<br>`docs/research/build-catalog/INDEX.md`<br>`docs/research/build-catalog/README.md` | - |
 | catalog-necromancer | in-progress | - | `docs/research/build-catalog/necromancer.json`<br>`docs/research/build-catalog/sources-necromancer.md` | - |
@@ -231,14 +232,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b08903527 11-30 13:51 `Merge agent/guidefix-dru-nec: Merge branch 'main' into guidefix-dru-nec` (guidefix-dru-nec)
+- 8c8c16233 11-30 13:50 `Merge branch 'main' into guidefix-dru-nec` (-)
 - 25de13eca 11-30 13:49 `Merge agent/catalog: Merge branch 'main' into catalog` (catalog)
 - 26976acc1 11-30 13:48 `Merge branch 'main' into catalog` (-)
+- e815d1a78 11-30 13:47 `Merge remote-tracking branch 'origin/main' into agent/guidefix-dru-nec` (-)
 - 4d12497db 11-30 13:37 `Merge branch 'agent/catalog-necromancer' into agent/catalog` (catalog-necromancer)
 - 8d516014f 11-30 13:37 `Merge branch 'agent/catalog-druid' into agent/catalog` (catalog-druid)
 - 8cf5488cd 11-30 13:37 `Merge branch 'agent/catalog-barbarian' into agent/catalog` (catalog-barbarian)
 - b86c4fd9b 11-30 13:36 `Merge branch 'agent/catalog-assassin' into agent/catalog` (catalog-assassin)
 - def593754 11-30 13:36 `Merge branch 'agent/catalog-amazon' into agent/catalog` (catalog-amazon)
-- 55d8a5a44 11-30 13:36 `Merge branch 'agent/catalog-paladin' into agent/catalog` (catalog-paladin)
-- 497713704 11-30 13:36 `Merge branch 'agent/catalog-sorceress' into agent/catalog` (catalog-sorceress)
-- 91f2c7eda 11-30 13:36 `Merge branch 'agent/catalogtool' into agent/catalog` (catalogtool)
 <!-- statusgen:end -->

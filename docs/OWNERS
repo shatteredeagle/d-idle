@@ -181,6 +181,7 @@ data/questboard/act1.json  credit-runner  cainfix3
 data/questspec/  credit-runner  ownerdec
 docs/away-drill.md  live-agent  awaydrill
 docs/campaign.md  credit-runner  campaign1
+docs/classes/druid.md  credit-runner  guidefix-dru-nec
 docs/classes/necromancer-gap-2026-11-27.md  live-agent  epic-class-necromancer
 docs/combat.md  credit-runner  cainfix3
 docs/contracts/decision-queue.md  credit-runner  qqueue
@@ -283,6 +284,7 @@ docs/research/merc-gear.md  credit-runner  uib9
 docs/research/sorc-guides-2026-11-30.md  credit-runner  sorcguides
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
+docs/skill-proof-matrix.md  credit-runner  guidefix-dru-nec
 docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
@@ -348,15 +350,22 @@ internal/input/repairverbs.go  credit-runner  inputl4
 internal/invdesk/mercverbs.go  credit-runner  uib9
 internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
+internal/leveler/necroapply_test.go  credit-runner  guidefix-dru-nec
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
 internal/nav/  credit-runner  summonerstall
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/act2plan.json  live-agent  epic-class-necromancer
+internal/plandata/build-druid_fire_normal30.json  credit-runner  guidefix-dru-nec
+internal/plandata/build-necromancer_leveling_normal30.json  credit-runner  guidefix-dru-nec
 internal/plandata/build-necromancer_leveling_normal30.json  live-agent  epic-class-necromancer
+internal/plandata/build-necromancer_summoner_ce1.json  credit-runner  guidefix-dru-nec
 internal/plandata/build-necromancer_summoner_endgame90.json  live-agent  epic-class-necromancer
+internal/plandata/build-necromancer_summoner_normal30.json  credit-runner  guidefix-dru-nec
 internal/plandata/levelplan-normal.json  live-agent  epic-class-necromancer
+internal/plandata/skillpoints_test.go  credit-runner  guidefix-dru-nec
+internal/plandata/unlocks-druid.json  credit-runner  guidefix-dru-nec
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/objective.go  credit-runner  fix14
 internal/questboard/  credit-runner  boardsidestart
@@ -376,6 +385,7 @@ internal/scenario/pgpage.go  credit-runner  pgearned
 internal/scenario/result.go  credit-runner  pgearned
 internal/scenario/scenario.go  credit-runner  pgearned
 internal/scenario/setup.go  credit-runner  pgearned
+internal/scenario/skillid_test.go  credit-runner  guidefix-dru-nec
 internal/skilltree/  credit-runner  clsfix
 internal/supply/  credit-runner  townnight
 internal/survival/  credit-runner  zonek
@@ -458,6 +468,7 @@ tools/provingground/golden/  credit-runner  ownerdec
 tools/provingground/golden/  live-agent  paladinlate
 tools/provingground/golden/setup-played.tsv  credit-runner  drilldrivers
 tools/provingground/golden/setup-played.tsv  credit-runner  drillskills
+tools/provingground/golden/setup-played.tsv  credit-runner  guidefix-dru-nec
 tools/provingground/pgenv.sh  credit-runner  pgledgeron
 tools/provingground/pgenv_test.sh  credit-runner  pgledgeron
 tools/provingground/run.sh  credit-runner  pgledgeron
@@ -469,6 +480,7 @@ tools/provingground/scenarios/cain.json  credit-runner  cainfix3
 tools/provingground/scenarios/cain.json  credit-runner  pgearned
 tools/provingground/scenarios/combatdrills.json  credit-runner  drilldrivers
 tools/provingground/scenarios/combatdrills.json  credit-runner  drillskills
+tools/provingground/scenarios/combatdrills.json  credit-runner  guidefix-dru-nec
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/evidence.json  credit-runner  navdodge
 tools/provingground/scenarios/loadout.json  credit-runner  sorcstall-rerun
