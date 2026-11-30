@@ -48,7 +48,7 @@ type vaultSet struct {
 	tabs           bool   // loot.vaultTabs on: starter tabs, the first `placed` records laid on them (fixtures_vaulttabs.go)
 	placed         int
 	art            bool // the tip names an icon per code, so the grid shows picture cells (the art route serves placeholders, fx=vaultart)
-	cube           int // 0 no cube; 1 owned; n>1 owned with n-1 records of Main inside (fixtures_vaultcube.go)
+	cube           int  // 0 no cube; 1 owned; n>1 owned with n-1 records of Main inside (fixtures_vaultcube.go)
 }
 
 var vaultModes = map[string]vaultSet{
