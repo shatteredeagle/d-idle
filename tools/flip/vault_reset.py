@@ -160,6 +160,23 @@ class VaultReset:
         self.start()
 
 
+def wait_operator(flipper, sb, sleep, limit=None):
+    """`docker exec true` answers before the bot has opened its operator socket; the flip's baseline `ops status` needs it.
+    Polls `sb.status()` every 5 s up to the flipper's ready limit (a sandbox without status, the test fake, is ready)."""
+    st = getattr(sb, "status", None)
+    limit = limit if limit is not None else getattr(flipper, "ready_s", 240)
+    waited = 0
+    while st:
+        try:
+            st()
+            return
+        except Exception as e:
+            if waited >= limit:
+                raise ResetError(f"the bot's operator socket never answered after {waited}s: {e}") from None
+        sleep(5)
+        waited += 5
+
+
 def run(flipper, make_sandbox, instance, knobs, why, window_s, alias, env, force_clear=False, out=print, sleep=time.sleep, lockf=None):
     """The whole sequence. `flipper` is the real Flipper (its wait_ready and flip are reused), `make_sandbox(instance)` the
     sandbox that has `_x`. Returns the flip window. Raises ResetError or FlipError; on a failure after the stop the vault is
@@ -193,6 +210,7 @@ def run(flipper, make_sandbox, instance, knobs, why, window_s, alias, env, force
             vr.clear()
             vr.start()
             flipper.wait_ready(sb)
+            wait_operator(flipper, sb, sleep)
             return flipper.flip(instance, knobs, why, window_s)
         except Exception as e:
             out(f"VAULT CLEAR FAILED {sb.instance}: {e}; " + (f"restoring vaults/ from {vr.dest}" if vr.clearing else "the vault was not touched"))
