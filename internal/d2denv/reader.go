@@ -150,6 +150,10 @@ func (r *Reader) UnitStats(id uint32) (d2.Stats, error) {
 	if last == nil || last.Snap == nil || id == 0 { // 0 is "no unit", never a key
 		return nil, d2.ErrUnsupported
 	}
+	// Items first: unit ids are per game, so a carried item (the tome after a fresh game) can share the player's id.
+	if ex, ok := last.Extras.Items[id]; ok {
+		return itemStats(ex), nil
+	}
 	if p := last.Snap.Player; p != nil && (id == p.ID || id == p.Addr) {
 		if len(p.Stats) == 0 { // stock d2d without the dump verb: the stat vector is unknown
 			return nil, d2.ErrUnsupported
@@ -160,10 +164,10 @@ func (r *Reader) UnitStats(id uint32) (d2.Stats, error) {
 		}
 		return out, nil
 	}
-	ex, ok := last.Extras.Items[id]
-	if !ok {
-		return nil, d2.ErrUnsupported
-	}
+	return nil, d2.ErrUnsupported
+}
+
+func itemStats(ex d2dsrc.ItemExtra) d2.Stats {
 	st := d2.Stats{}
 	if ex.Qty > 0 {
 		st[statQuantity] = int32(ex.Qty)
@@ -174,7 +178,7 @@ func (r *Reader) UnitStats(id uint32) (d2.Stats, error) {
 	if ex.Sockets >= 0 {
 		st[statSockets] = int32(ex.Sockets)
 	}
-	return st, nil
+	return st
 }
 
 // ReadStatList and ReadBaseStatList take a stat list pointer in the memory backend; here the pointer is the unit id.
