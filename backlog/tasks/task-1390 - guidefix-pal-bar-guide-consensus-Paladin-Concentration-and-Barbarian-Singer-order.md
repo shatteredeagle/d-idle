@@ -1,10 +1,13 @@
 ---
 id: TASK-1390
-title: 'guidefix-pal-bar: guide-consensus Paladin Concentration and Barbarian Singer order'
-status: In Progress
+title: >-
+  guidefix-pal-bar: guide-consensus Paladin Concentration and Barbarian Singer
+  order
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:00:00Z'
+updated_date: '2026-11-30T18:50:00Z'
 labels:
   - bot
   - chore

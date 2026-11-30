@@ -106,7 +106,6 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
-| guidefix-pal-bar | in-progress | - | `internal/plandata/build-paladin-normal30-v2.json`<br>`internal/plandata/build-barbarian_melee_normal30.json`<br>`docs/plan/data/build-paladin-normal30-v2.json`<br>`docs/plan/data/build-barbarian_melee_normal30.json`<br>`internal/plandata/guidefix_palbar_test.go`<br>`internal/agency/testdata/agreement.json`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | catalogtool | proposed | - | `docs/research/build-catalog/SCHEMA.md`<br>`tools/buildcatalog/`<br>`tools/ci/check.sh`<br>`docs/research/build-catalog/INDEX.md`<br>`docs/research/build-catalog/README.md` | - |
 | catalog-necromancer | in-progress | - | `docs/research/build-catalog/necromancer.json`<br>`docs/research/build-catalog/sources-necromancer.md` | - |
 | catalog-amazon | proposed | - | `docs/research/build-catalog/amazon.json`<br>`docs/research/build-catalog/sources-amazon.md` | - |
