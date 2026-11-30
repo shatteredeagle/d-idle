@@ -103,14 +103,9 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
-| skb-sorc-lightning-plans | proposed | - | `internal/plandata/`<br>`internal/leveler/sorclightning_test.go`<br>`internal/leveler/buildv3_test.go`<br>`internal/leveler/unlocks_test.go` | - |
-| onboardroute | proposed | - | `internal/watch/http_view.go`<br>`internal/watch/web/onboarding.js`<br>`internal/watch/onboardingtour_test.go` | - |
-| boltline | proposed | - | `docs/research/sorc-lightning-line-fate.md` | - |
+| paladintomefix | proposed | - | `docs/probes/paladin-tomefix-rerun-2026-11-30.md` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
-| fix14c | proposed | - | `internal/vaultkeep/` | - |
-| vaultfilterreset | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_tabs.mjs`<br>`internal/watch/testdata/vault_reveal.mjs` | - |
-| routeban | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/staletarget.go`<br>`internal/bot/geargate.go`<br>`internal/bot/routeban_test.go` | - |
-| dpneed | in-progress | - | `docs/research/dp-store-need-2026-11-30.md` | - |
+| hammernocast | proposed | - | `docs/research/hammer-nocast-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -228,14 +223,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 239edb487 11-30 09:51 `Merge agent/hammernocast: Merge branch 'main' into hammernocast` (hammernocast)
+- 5f96bea4f 11-30 09:51 `Merge agent/paladintomefix: Merge branch 'main' into paladintomefix` (paladintomefix)
+- 1dc733bae 11-30 09:50 `Merge branch 'main' into hammernocast` (-)
+- 434ab6f88 11-30 09:50 `Merge branch 'main' into paladintomefix` (-)
 - 447a8f2b2 11-30 09:25 `Merge agent/dpneed: Merge branch 'main' into dpneed` (dpneed)
 - 21bfa6d66 11-30 09:23 `Merge branch 'main' into dpneed` (-)
 - 218edcf88 11-30 09:14 `Merge agent/routeban: Merge branch 'main' into routeban` (routeban)
 - 5a2f780d5 11-30 09:12 `Merge branch 'main' into routeban` (-)
 - 5ba42ceb6 11-30 09:10 `Merge agent/groom: Merge branch 'main' into groom` (groom)
 - 08b6f47ea 11-30 09:08 `Merge branch 'main' into groom` (-)
-- 5f120cf86 11-30 09:04 `Merge agent/vaultfilterreset: Merge branch 'main' into vaultfilterreset` (vaultfilterreset)
-- d32644e10 11-30 09:04 `Merge agent/fix14c: Merge branch 'main' into fix14c` (fix14c)
-- f053ff098 11-30 09:02 `Merge branch 'main' into vaultfilterreset` (-)
-- 9fcc15375 11-30 09:02 `Merge branch 'main' into fix14c` (-)
 <!-- statusgen:end -->

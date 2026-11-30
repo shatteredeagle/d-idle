@@ -1,10 +1,11 @@
 ---
 id: TASK-1360
 title: 'fix14c: review 14 M2 no-duplicate equip repair'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:53:00Z'
+updated_date: '2026-11-30T14:49:00Z'
 labels:
   - bot
   - bug
