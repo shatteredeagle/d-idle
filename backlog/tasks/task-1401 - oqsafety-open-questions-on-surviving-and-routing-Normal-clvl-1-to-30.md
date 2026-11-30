@@ -1,10 +1,11 @@
 ---
 id: TASK-1401
 title: 'oqsafety: open questions on surviving and routing Normal clvl 1 to 30'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T19:11:00Z'
+updated_date: '2026-11-30T19:22:00Z'
 labels:
   - docs
   - research
