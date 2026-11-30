@@ -222,7 +222,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c885d6742 11-30 10:32 `Merge agent/earlydeath13: Merge branch 'main' into earlydeath13` (earlydeath13)
 - 57287fa5f 11-30 10:32 `Merge agent/linkfork: Merge branch 'main' into linkfork` (linkfork)
+- 081cce046 11-30 10:30 `Merge branch 'main' into earlydeath13` (-)
 - 5f57d32ee 11-30 10:30 `Merge branch 'main' into linkfork` (-)
 - dad2a1660 11-30 10:19 `Merge agent/pal12deaths: Merge branch 'main' into pal12deaths` (pal12deaths)
 - cc1cf9397 11-30 10:18 `Merge branch 'main' into pal12deaths` (-)
@@ -230,6 +232,4 @@
 - a0ef5b77c 11-30 10:07 `Merge branch 'main' into manakit` (-)
 - 99b19bb4f 11-30 09:53 `Merge branch 'main' into manakit` (-)
 - 239edb487 11-30 09:51 `Merge agent/hammernocast: Merge branch 'main' into hammernocast` (hammernocast)
-- 5f96bea4f 11-30 09:51 `Merge agent/paladintomefix: Merge branch 'main' into paladintomefix` (paladintomefix)
-- 1dc733bae 11-30 09:50 `Merge branch 'main' into hammernocast` (-)
 <!-- statusgen:end -->
