@@ -12,6 +12,7 @@ labels:
 milestone: m-17
 dependencies: []
 priority: medium
+parent_task_id: TASK-1331
 ordinal: 346000
 card: "dlv-upkeep-minions"
 owns:

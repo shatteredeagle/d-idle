@@ -14,6 +14,7 @@ labels:
 milestone: m-5
 dependencies: []
 priority: medium
+parent_task_id: TASK-1333
 ordinal: 621000
 card: "vaultrecipes"
 branch: agent/vaultrecipes

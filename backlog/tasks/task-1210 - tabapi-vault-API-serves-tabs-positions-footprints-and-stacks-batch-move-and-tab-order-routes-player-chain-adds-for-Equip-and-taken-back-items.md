@@ -17,6 +17,7 @@ dependencies:
   - TASK-1204
   - TASK-1205
 priority: medium
+parent_task_id: TASK-1333
 ordinal: 570000
 card: "tabapi"
 lane: next

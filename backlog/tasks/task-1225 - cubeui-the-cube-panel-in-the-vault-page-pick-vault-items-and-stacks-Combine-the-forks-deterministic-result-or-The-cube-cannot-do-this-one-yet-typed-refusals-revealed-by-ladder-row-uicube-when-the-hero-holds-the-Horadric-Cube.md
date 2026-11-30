@@ -20,6 +20,7 @@ dependencies:
   - TASK-1212
   - TASK-1223
 priority: medium
+parent_task_id: TASK-1333
 ordinal: 577000
 card: "cubeui"
 lane: now

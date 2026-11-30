@@ -16,6 +16,7 @@ milestone: m-5
 dependencies:
   - TASK-1210
 priority: medium
+parent_task_id: TASK-1333
 ordinal: 570000
 card: "tabui"
 lane: next

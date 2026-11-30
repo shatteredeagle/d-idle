@@ -17,6 +17,7 @@ milestone: m-5
 dependencies:
   - TASK-1223
 priority: medium
+parent_task_id: TASK-1333
 ordinal: 576000
 card: "cubewire"
 lane: now

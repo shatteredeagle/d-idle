@@ -1,0 +1,9 @@
+{
+  "_comment": "parent card key -> regex over the child card keys (full match); read by tools/backlog/parent_sync.py",
+  "families": {
+    "fam-dlv": "dlv-.*",
+    "fam-town": "town(\\d+|flip|wire|apply|guard)",
+    "fam-vaulttabs": "tab(store|place|api|ui|wire|shop|s-pg|s-docs|sscen)|twinsafe|filterscope|appetite|forkcube|shopwire|shopui|revealoverlay|cube(back|wire|ui)|vault(recipes|cubedrawer|filterbase|glue|clear)",
+    "fam-vaultv": "vaultv\\d+[a-z]*"
+  }
+}

@@ -19,6 +19,7 @@ dependencies:
   - TASK-1205
   - TASK-1208
 priority: medium
+parent_task_id: TASK-1333
 ordinal: 575000
 card: "cubeback"
 lane: now

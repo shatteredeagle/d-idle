@@ -12,6 +12,7 @@ labels:
 milestone: m-5
 dependencies: []
 priority: medium
+parent_task_id: TASK-1333
 ordinal: 582000
 card: "tabsscen"
 lane: next
