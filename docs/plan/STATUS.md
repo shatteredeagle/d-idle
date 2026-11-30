@@ -103,7 +103,8 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | vaultart | proposed | - | `internal/watch/`<br>`cmd/d2bot/vaultart_test.go`<br>`tools/uishots/` | - |
-| skb-sorc-lightning-plans | proposed | - | `internal/plandata/`<br>`internal/leveler/sorclightning_test.go` | - |
+| skb-sorc-lightning-plans | proposed | - | `internal/plandata/`<br>`internal/leveler/sorclightning_test.go`<br>`internal/leveler/buildv3_test.go`<br>`internal/leveler/unlocks_test.go` | - |
+| onboardroute | proposed | - | `internal/watch/http_view.go`<br>`internal/watch/web/onboarding.js`<br>`internal/watch/onboardingtour_test.go` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -222,6 +223,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4f1cac0b3 11-30 08:47 `Merge agent/onboardroute: onboardroute: serve the tour files and fix children.find` (onboardroute)
+- d5401d023 11-30 08:46 `Merge agent/skb-sorc-lightning-plans: Merge branch 'main' into skb-sorc-lightning-plans` (skb-sorc-lightning-plans)
+- fa6295540 11-30 08:45 `Merge branch 'main' into skb-sorc-lightning-plans` (-)
 - 0da7576f1 11-30 08:39 `Merge agent/dlvmark: Merge branch 'main' into dlvmark` (dlvmark)
 - 6492d4a13 11-30 08:39 `Merge agent/donesweep: Merge branch 'main' into donesweep` (donesweep)
 - a21dfb12b 11-30 08:37 `Merge branch 'main' into dlvmark` (-)
@@ -229,7 +233,4 @@
 - f6f3a166d 11-30 08:28 `Merge agent/tomeid: Merge branch 'main' into tomeid` (tomeid)
 - 5c191dd18 11-30 08:27 `Merge branch 'main' into tomeid` (-)
 - 1c908de5c 11-30 08:26 `Merge agent/cardsweep: Merge branch 'main' into cardsweep` (cardsweep)
-- 9a3f19546 11-30 08:25 `Merge branch 'main' into cardsweep` (-)
-- ebaf8d659 11-30 08:23 `Merge agent/skb-sorc-lightning: Merge branch 'main' into skb-sorc-lightning` (skb-sorc-lightning)
-- 6066be6fd 11-30 08:22 `Merge main into cardsweep: take main's 1203 and 1131 cards, add sweep card TASK-1354` (-)
 <!-- statusgen:end -->
