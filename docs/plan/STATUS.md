@@ -109,6 +109,7 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | fix14c | proposed | - | `internal/vaultkeep/` | - |
 | sorcplateau | proposed | - | `docs/research/sorc-clvl16-plateau.md` | - |
+| vaultfilterreset | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_tabs.mjs`<br>`internal/watch/testdata/vault_reveal.mjs` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -226,7 +227,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5f120cf86 11-30 09:04 `Merge agent/vaultfilterreset: Merge branch 'main' into vaultfilterreset` (vaultfilterreset)
 - d32644e10 11-30 09:04 `Merge agent/fix14c: Merge branch 'main' into fix14c` (fix14c)
+- f053ff098 11-30 09:02 `Merge branch 'main' into vaultfilterreset` (-)
 - 9fcc15375 11-30 09:02 `Merge branch 'main' into fix14c` (-)
 - 2500e8176 11-30 09:02 `Merge agent/sorcplateau: Merge branch 'main' into sorcplateau` (sorcplateau)
 - 5b48c6259 11-30 09:00 `Merge branch 'main' into sorcplateau` (-)
@@ -234,6 +237,4 @@
 - c9d5dde9f 11-30 08:56 `Merge agent/paladinstall: Merge branch 'main' into paladinstall` (paladinstall)
 - 7def7df07 11-30 08:54 `Merge branch 'main' into boltline` (-)
 - eaa1b022f 11-30 08:54 `Merge branch 'main' into paladinstall` (-)
-- e9d1abcbc 11-30 08:54 `Merge agent/sorcrerun: Merge branch 'main' into sorcrerun` (sorcrerun)
-- c8ba5fde3 11-30 08:52 `Merge branch 'main' into sorcrerun` (-)
 <!-- statusgen:end -->
