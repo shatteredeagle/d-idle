@@ -31,7 +31,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 4 | 0 | 1 | 1 | 1 | 0 | 1 | 0% | 2026-11-30 | 3 | TASK-1240 paladinlate, TASK-1245 imgroll4, TASK-1349 thornsrow |
+| (none) no milestone | 6 | 0 | 1 | 1 | 2 | 0 | 2 | 0% | 2026-11-30 | 4 | TASK-1240 paladinlate, TASK-1245 imgroll4, TASK-1349 thornsrow |
 | m-5 Vault tabs | 32 | 5 | 0 | 0 | 23 | 0 | 4 | 16% | 2026-11-30 | 5 | TASK-1203 twinsafe, TASK-1333 fam-vaulttabs, TASK-1346 vaultart |
 | m-6 Combat loadout | 23 | 15 | 0 | 0 | 8 | 0 | 0 | 65% | 2026-11-30 | 0 | - |
 | m-8 Fork and upstream sync | 14 | 5 | 0 | 0 | 9 | 0 | 0 | 36% | 2026-11-30 | 0 | - |
@@ -41,11 +41,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-17 Combat (legacy) | 85 | 56 | 1 | 0 | 10 | 0 | 17 | 66% | 2026-11-30 | 45 | TASK-1249 fightrowdiag, TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions |
 | m-20 Loot and vault (legacy) | 57 | 52 | 0 | 0 | 3 | 0 | 2 | 91% | 2026-11-30 | 3 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-21 Bot core and arbiter | 131 | 86 | 0 | 0 | 32 | 0 | 10 | 66% | 2026-11-30 | 34 | TASK-973 arbmig, TASK-981 ticklog, TASK-1034 arbloop |
+| m-26 Skill proof | 27 | 0 | 0 | 0 | 1 | 0 | 26 | 0% | 2026-11-30 | 72 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1293 skb-paladin-dead |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 14 | 0 | 0 | 21 | 0 | 1 | 39% | 2026-11-29 | 4 | TASK-1110 led1 |
 | m-11 Legit hero generator and test heroes | 16 | 10 | 0 | 0 | 5 | 0 | 1 | 62% | 2026-11-29 | 3 | TASK-1151 d2tools |
 | m-13 Dark ledger | 25 | 9 | 0 | 0 | 0 | 11 | 0 | 36% | 2026-11-29 | 16 | - |
-| m-26 Skill proof | 26 | 0 | 0 | 0 | 1 | 0 | 25 | 0% | 2026-11-29 | 73 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1293 skb-paladin-dead |
 | m-14 Proving Ground and lab | 109 | 91 | 0 | 0 | 6 | 0 | 10 | 83% | 2026-11-28 | 22 | TASK-738 pgtaps, TASK-744 pgpage, TASK-337 campaign1 |
 | m-16 Quests and navigation | 107 | 88 | 0 | 0 | 9 | 0 | 9 | 82% | 2026-11-28 | 17 | TASK-983 bsmdef, TASK-1141 navdodge, TASK-680 cainfix3 |
 | m-22 Agency, ladder and epics | 42 | 18 | 0 | 0 | 1 | 0 | 18 | 43% | 2026-11-28 | 117 | TASK-984 agencyp1b, TASK-1143 replan, TASK-936 epic-act1 |

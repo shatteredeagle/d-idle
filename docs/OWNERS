@@ -131,6 +131,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/task-1107 - act2night-three-Act-2-stepexec-drill-findings-Duriel-stall-shaft-road-without-a-portal-potion-not-drunk-in-the-cube-drill.md  credit-runner  summonerstall
+backlog/tasks/task-1348 - skb-sorc-lightning-plans-rework-or-retire-the-Lightning-plan-tables-Lightning-and-Chain-Lightning-are-broken-on-the-lab-d2d.md  credit-runner  skb-sorc-lightning
 cmd/d2bot  credit-runner  fix15
 cmd/d2bot/  credit-runner  ownerdec
 cmd/d2bot/adapters.go  credit-runner  cainfix3
@@ -270,6 +271,7 @@ docs/research/merc-gear.md  credit-runner  uib9
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
 docs/skill-proof-matrix.md  credit-runner  skb-paladin-dead
+docs/skill-proof-matrix.md  credit-runner  skb-sorc-lightning
 docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
@@ -289,14 +291,18 @@ internal/bot/  credit-runner  fix14
 internal/bot/  credit-runner  ownerdec
 internal/bot/  credit-runner  summonerstall
 internal/bot/  live-agent  live1
+internal/bot/goal.go  credit-runner  tomeid
 internal/bot/guided.go  credit-runner  campaign1
 internal/bot/guided_test.go  credit-runner  campaign1
+internal/bot/observe.go  credit-runner  tomeid
 internal/bot/questboard.go  credit-runner  boardsidestart
+internal/bot/routeguard.go  credit-runner  tomeid
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  campaign1
 internal/bot/stepexec.go  credit-runner  durieltyrael
 internal/bot/stepexec_act2chunks_test.go  credit-runner  durieltyrael
+internal/bot/tpdump.go  credit-runner  tomeid
 internal/campaign/  credit-runner  campaign1
 internal/combat/  credit-runner  cainfix3
 internal/combat/  credit-runner  dlv-cleanup
@@ -304,16 +310,19 @@ internal/combat/  credit-runner  drilldrivers
 internal/combat/  credit-runner  fix14
 internal/combat/  credit-runner  missilekind
 internal/combat/  credit-runner  navdodge
+internal/combat/castgap_test.go  credit-runner  skb-sorc-lightning
 internal/combat/classdata/profiles.json  credit-runner  skb-paladin-dead
 internal/combat/classdata/profiles.json  credit-runner  skb-sorc-lightning
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  live-agent  epic-class-necromancer
+internal/combat/sorcready_test.go  credit-runner  skb-sorc-lightning
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/fake/fake.go  credit-runner  inputl4
 internal/d2dctl/item_verbs_merc.go  credit-runner  uib9
 internal/d2dctl/item_verbs_merc_test.go  credit-runner  uib9
 internal/d2dctl/repair_verb.go  credit-runner  inputl4
 internal/d2dctl/use_verb_test.go  credit-runner  inputl4
+internal/d2denv/  credit-runner  tomeid
 internal/d2dinput/repairverbs.go  credit-runner  inputl4
 internal/d2dworld/  credit-runner  navbarracks
 internal/data/  credit-runner  clsfix
@@ -338,12 +347,14 @@ internal/invdesk/mercverbs.go  credit-runner  uib9
 internal/invdesk/mercverbs_test.go  credit-runner  uib9
 internal/invdesk/sets.go  credit-runner  uib9
 internal/leveler/  credit-runner  skb-sorc-lightning
+internal/leveler/sorclightning_test.go  credit-runner  skb-sorc-lightning-plans
 internal/levelplan/necro_test.go  live-agent  epic-class-necromancer
 internal/nav/  credit-runner  navbarracks
 internal/nav/  credit-runner  navdodge
 internal/nav/  credit-runner  summonerstall
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  skb-paladin-dead
+internal/plandata/  credit-runner  skb-sorc-lightning-plans
 internal/plandata/act2plan.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_leveling_normal30.json  live-agent  epic-class-necromancer
 internal/plandata/build-necromancer_summoner_endgame90.json  live-agent  epic-class-necromancer
