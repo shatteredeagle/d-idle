@@ -82,6 +82,9 @@ type file struct {
 	// Acked lists the entries whose reveal overlay the viewer acknowledged (additive: an older binary ignores it and
 	// keeps the file at version 1).
 	Acked []string `json:"acked,omitempty"`
+	// IntroSeen lists the entries whose reveal animation already played on some device (card revealonce; additive, an
+	// older binary ignores it). It is not an acknowledgement: the card stays pending.
+	IntroSeen []string `json:"intro_seen,omitempty"`
 }
 
 // Path is the per-profile file, next to the ledger and the Codex.
@@ -106,6 +109,7 @@ type Engine struct {
 	order  []string
 	met    map[string]bool
 	acked  map[string]bool
+	intro  map[string]bool
 }
 
 // Open loads (or starts) the profile's file in dir. dir "" keeps everything in memory (tests, no state dir).
@@ -116,7 +120,7 @@ func Open(dir, profile string, l *Ladder, now func() time.Time) (*Engine, error)
 	if now == nil {
 		now = time.Now
 	}
-	e := &Engine{l: l, profile: profile, now: now, opened: map[string]Opened{}, met: map[string]bool{}, acked: map[string]bool{}}
+	e := &Engine{l: l, profile: profile, now: now, opened: map[string]Opened{}, met: map[string]bool{}, acked: map[string]bool{}, intro: map[string]bool{}}
 	if dir == "" {
 		return e, nil
 	}
@@ -146,6 +150,9 @@ func Open(dir, profile string, l *Ladder, now func() time.Time) (*Engine, error)
 	}
 	for _, id := range f.Acked {
 		e.acked[id] = true
+	}
+	for _, id := range f.IntroSeen {
+		e.intro[id] = true
 	}
 	return e, nil
 }
@@ -177,6 +184,10 @@ func (e *Engine) saveLocked() error {
 		f.Acked = append(f.Acked, id)
 	}
 	sort.Strings(f.Acked)
+	for id := range e.intro {
+		f.IntroSeen = append(f.IntroSeen, id)
+	}
+	sort.Strings(f.IntroSeen)
 	b, err := json.MarshalIndent(f, "", "  ")
 	if err != nil {
 		return err
