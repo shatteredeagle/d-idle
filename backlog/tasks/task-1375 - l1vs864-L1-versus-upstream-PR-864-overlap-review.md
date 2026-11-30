@@ -1,10 +1,11 @@
 ---
 id: TASK-1375
 title: 'l1vs864: L1 versus upstream PR 864 overlap review'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T16:38:00Z'
+updated_date: '2026-11-30T16:47:00Z'
 labels:
   - docs
   - research
