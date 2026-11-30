@@ -43,3 +43,6 @@ Window checks (read-only, through `labrun` docker; the container was never edite
 | 22:37 (30 min) | 9081 | 911 | green |
 | 23:07 (60 min) | 18399 | 1841 | green |
 | 23:37 (90 min) | 27707 | 2869 | green |
+| 00:08 (window end) | 37558 | 3935 | green; the window closed with no open window left and no revert, `loot.vaultTabs` stays 1 in tuning |
+
+Doofer outcome: CLEAN (2 h, 0 restarts, 0 ERROR or SAVE FAILED, vault check 0 findings at every check, `/api/vault` 401, 0 hard breaches, old vault archived beside the new one). Writes after start: none by this tool apart from the flip itself.
