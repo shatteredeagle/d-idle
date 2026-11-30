@@ -35,12 +35,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-5 Vault tabs | 33 | 7 | 0 | 0 | 23 | 0 | 3 | 21% | 2026-11-30 | 5 | TASK-1333 fam-vaulttabs, TASK-1346 vaultart, TASK-1362 vaultfilterreset |
 | m-6 Combat loadout | 23 | 15 | 0 | 0 | 8 | 0 | 0 | 65% | 2026-11-30 | 0 | - |
 | m-8 Fork and upstream sync | 14 | 5 | 0 | 0 | 9 | 0 | 0 | 36% | 2026-11-30 | 0 | - |
-| m-10 Backlog and merge tooling | 21 | 10 | 0 | 0 | 10 | 0 | 1 | 48% | 2026-11-30 | 1 | TASK-1363 groom |
+| m-10 Backlog and merge tooling | 21 | 10 | 0 | 0 | 11 | 0 | 0 | 48% | 2026-11-30 | 1 | - |
 | m-12 Sandboxes and autodeploy | 26 | 21 | 0 | 0 | 4 | 0 | 1 | 81% | 2026-11-30 | 3 | TASK-998 flipwave2 |
 | m-15 Town and economy | 57 | 38 | 0 | 0 | 9 | 0 | 6 | 67% | 2026-11-30 | 18 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 85 | 56 | 1 | 0 | 10 | 0 | 17 | 66% | 2026-11-30 | 45 | TASK-1249 fightrowdiag, TASK-722 dlv-upkeep-state, TASK-723 dlv-upkeep-minions |
 | m-20 Loot and vault (legacy) | 58 | 52 | 0 | 0 | 3 | 0 | 3 | 90% | 2026-11-30 | 3 | TASK-1334 fam-vaultv, TASK-1360 fix14c, TASK-420 stashany |
-| m-21 Bot core and arbiter | 131 | 86 | 0 | 0 | 32 | 0 | 10 | 66% | 2026-11-30 | 34 | TASK-973 arbmig, TASK-981 ticklog, TASK-1034 arbloop |
+| m-21 Bot core and arbiter | 132 | 86 | 1 | 0 | 32 | 0 | 10 | 65% | 2026-11-30 | 34 | TASK-1364 routeban, TASK-973 arbmig, TASK-981 ticklog |
 | m-26 Skill proof | 27 | 1 | 0 | 0 | 2 | 0 | 24 | 4% | 2026-11-30 | 67 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1295 skp-amazon-default |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 14 | 0 | 0 | 21 | 0 | 1 | 39% | 2026-11-29 | 4 | TASK-1110 led1 |
