@@ -1,7 +1,7 @@
 ---
 id: TASK-1103
 title: 'cainspin: cain.chain seed 11 with bot.portalRetryWaitSec 0 spins on ''run finished'' and is cut by the wall'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:19:00Z'
@@ -19,6 +19,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Cause (V, bot log of run 20261127-232846): after the Tristram failsafe ladder a flail hold (bot.flailHoldMin 5) started at 23:30:14; the hero then walked to Tower Cellar 3, cleared it, and flailHold kept calling sweep on the cleared area. Each pass (nav mouth gate holds the click, roam done, area cleared, run finished) takes no virtual time, so lockstep virtual time stood at 1719 s (pace lines, steps 14177) and the hold never ended: class A (the hold and the sweep undo each other, neither waits). The portalRetryWaitSec 0 arm only changed the road into the hold (cancelled portal, chicken, relaunches). Fix: flailHold waits 5 s in a cleared area with nothing hostile; a sweep pass over an area already cleared that kills nothing takes one tick (covers the area-done gap and board hold paths too). Must-fail tests Paladin and Sorceress (TestFlailHoldInClearedAreaLetsTimePass, TestSweepPassOnClearedAreaTakesATick). Not build-specific. NOT verified live: #2 needs a rerun of cain.chain Paladin 11 with the knob."
+partial: true
+partial_reason: "merged on origin/main (a02253d37 Merge agent/nf2: nf2: flail hold and sweep in a cl); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 cain.chain Paladin 11 with bot.portalRetryWaitSec 0 ends inside its vi"
+merge_hash: "a02253d37"
 ---
 
 ## Description

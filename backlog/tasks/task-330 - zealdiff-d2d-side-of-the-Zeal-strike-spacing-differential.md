@@ -1,7 +1,7 @@
 ---
 id: TASK-330
 title: 'zealdiff: d2d side of the Zeal strike spacing differential'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-11T19:21:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 lane: next
 result: "d2d side done earlier (V run, docs/research/pal-zeal-trace.md): d2d strikes Zeal 15 ticks apart at IAS 0 against game.exe 7 (24 of 24 gaps differ, 5-strike cast 75 vs 43). Harness tools/emu/zd_*. AC 3 (fork fix and zero-mismatch rerun) is fork-side work, left as a handoff in this card; TASK-392 later found upstream 276f85c0 already carries the same rule (grid: parent 600 of 600 gaps differ, upstream main 200 of 600 differ by +1 tick, not Zeal-specific), so a separate fork fix here is superseded. Offline only, no game."
+merge_hash: "71a46144d"
 ---
 
 ## Description

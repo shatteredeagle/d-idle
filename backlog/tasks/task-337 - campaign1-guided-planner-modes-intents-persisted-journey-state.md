@@ -1,7 +1,7 @@
 ---
 id: TASK-337
 title: 'campaign1: guided planner, modes, intents, persisted journey state'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-11T20:15:00Z'
@@ -34,6 +34,9 @@ exclusive: []
 result: "Guided planner (task.Campaign.WithGuide), safety walls from the floor planner, level steps name the chapter, Free/Orders modes, campaign.Controller with state/campaign.json, wired in cmd/d2bot (off in named runs). Floor offer is in the API/strip; the return-screen question queue hookup is open (AC3). Build-specific: data only. Not verified live. Remaining: AC 3 level step names the chapter it unlocks, floor offer through the question queue (not checked)."
 contracts: []
 lane: now
+partial: true
+partial_reason: "merged on origin/main (13ecd224c Merge agent/campaign2: TASK-338 campaign2: GET /ap); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 level step names the chapter it unlocks, visible budget, floor offer v"
+merge_hash: "13ecd224c"
 ---
 
 ## Description

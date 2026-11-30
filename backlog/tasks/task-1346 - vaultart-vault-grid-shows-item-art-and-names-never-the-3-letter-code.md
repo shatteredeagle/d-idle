@@ -1,7 +1,7 @@
 ---
 id: TASK-1346
 title: 'vaultart: vault grid shows item art and names, never the 3-letter code'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T05:57:00Z'
@@ -25,6 +25,9 @@ owns:
   - "tools/uishots/"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "merged on origin/main (3a5dde66d Merge agent/vaultart: vaultart: gofmt); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #4 Look at the Vault tab on the phone (390 px) with art on every item; #6 Live-check status stated: verified live (how), or verify: live set"
+merge_hash: "3a5dde66d"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1389
 title: 'builds-ama-ass-bar: community builds for Amazon, Assassin, Barbarian (1.14d)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:00:00Z'
@@ -19,6 +19,7 @@ owns:
   - "docs/research/builds-amazon-assassin-barbarian-2026-11-30.md"
 exclusive: []
 contracts: []
+merge_hash: "94436f429"
 ---
 
 ## Description
