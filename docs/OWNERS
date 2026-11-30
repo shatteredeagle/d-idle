@@ -152,6 +152,7 @@ cmd/d2scenario/ledger.go  credit-runner  pgearned
 cmd/d2scenario/main_test.go  credit-runner  pgearned
 cmd/d2scenario/run.go  live-agent  paladinlate
 cmd/d2scenario/validate.go  credit-runner  pgearned
+cmd/didlebundle/  credit-runner  bundle1
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  credit-runner  sorcstall-rerun
 data/capabilities/proven.json  live-agent  paladinlate
@@ -266,6 +267,7 @@ docs/research/merc-gear.md  credit-runner  uib9
 docs/research/sorc-guides-2026-11-30.md  credit-runner  sorcguides
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
+docs/standalone-bundle.md  credit-runner  bundle1
 docs/survival/zonemodel.md  credit-runner  zonek
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
