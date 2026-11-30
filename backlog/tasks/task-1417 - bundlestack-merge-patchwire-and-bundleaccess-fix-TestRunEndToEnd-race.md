@@ -23,6 +23,7 @@ owns:
   - "backlog/tasks/task-1416 - *"
 exclusive: []
 contracts: []
+result: "patchwire (opt-in patch download) and bundleaccess (loopback default, lan/tailscale with token) merged onto main without the stray binary; TestRunEndToEnd race fixed (run waits for the announce goroutine). Offline only, fakes; NOT verified live."
 ---
 
 ## Description
