@@ -1,7 +1,7 @@
 ---
 id: TASK-1245
 title: 'imgroll4: switch the sandboxes'' d2d to the rebase-20261130 fork line (d2dbot:devp30w)'
-status: In Progress
+status: Queued
 assignee:
   - live-agent
 created_date: '2026-11-29T16:16:00Z'

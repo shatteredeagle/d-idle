@@ -242,7 +242,6 @@ docs/probes/fight-row-rebase-2026-11-29.md  live-agent  fightrowdiag
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
-docs/probes/image-rollout4-2026-11-29.md  live-agent  imgroll4
 docs/probes/paladin-late-proof-2026-11-29.md  live-agent  paladinlate
 docs/probes/paladinlate/  live-agent  paladinlate
 docs/probes/paladinproof/attrib.py  live-agent  paladinlate

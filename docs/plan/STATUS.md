@@ -72,7 +72,7 @@
 | demo-sorc-promote | proposed | - | `data/capabilities/proven.json`<br>`internal/delivery/proven_test.go` | - |
 | nav-tele-info | proposed | - | `internal/nav/teleport.go`<br>`internal/nav/nav.go`<br>`internal/nav/teleport_infolog_test.go` | - |
 | paladinlate | in-progress | - | `cmd/d2scenario/run.go`<br>`cmd/d2scenario/herostage_test.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/fromsavefile_test.go`<br>`tools/provingground/scenarios/loadout.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`data/capabilities/proven.json`<br>`internal/delivery/proven_test.go`<br>`docs/probes/paladin-late-proof-2026-11-29.md`<br>`docs/probes/paladinlate/`<br>`docs/probes/paladinproof/attrib.py`<br>`docs/probes/test-characters.md`<br>`docs/process/test-heroes.md` | `instance:pg-slots` |
-| imgroll4 | in-progress | - | `docs/probes/image-rollout4-2026-11-29.md` | - |
+| imgroll4 | queued | - | `docs/probes/image-rollout4-2026-11-29.md` | - |
 | fightrowdiag | in-progress | - | `docs/probes/fight-row-rebase-2026-11-29.md` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
@@ -104,7 +104,6 @@
 | skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
-| ladderdraft | queued | - | `docs/upstream/` | - |
 | sorcstall-rerun | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | towerguard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
