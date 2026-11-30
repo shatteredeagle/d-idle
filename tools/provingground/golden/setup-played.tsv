@@ -14,8 +14,8 @@ combat.point-spell-hits	Sorceress	30	0	0	Blizzard	right	32	e4533985383e
 combat.point-spell-hits.druid	Druid	24	0	0	Eruption	right	26	3c04da738198
 combat.teleport-reposition	Sorceress	24	0	0	Fire Bolt	left	26	e133ec26e848
 combat.traps-stand	Assassin	30	0	0	Lightning Sentry	right	32	4fecaa1242a3
-combat.whirlwind-clears	Barbarian	30	0	0	Frenzy	left	34	a3c75ac236b4
-combat.whirlwind-clears.control	Barbarian	30	0	0	Frenzy	left	34	4b9fb17aa632
+combat.whirlwind-clears	Barbarian	30	0	0	Double Swing	left	34	0d689ac52463
+combat.whirlwind-clears.control	Barbarian	30	0	0	Double Swing	left	34	70c004b3980b
 drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	925385737dd0
 drill.act2.amulet.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	e50a5aaf9f9e
 drill.act2.cube.stepexec	Paladin	22	0	0	Blessed Hammer	left	25	58022d027655

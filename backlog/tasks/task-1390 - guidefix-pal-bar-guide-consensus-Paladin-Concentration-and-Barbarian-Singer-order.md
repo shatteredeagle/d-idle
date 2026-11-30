@@ -23,6 +23,7 @@ owns:
   - "docs/plan/data/build-barbarian_melee_normal30.json"
   - "internal/plandata/guidefix_palbar_test.go"
   - "internal/agency/testdata/agreement.json"
+  - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
 ---
