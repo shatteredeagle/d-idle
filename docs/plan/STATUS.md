@@ -109,6 +109,7 @@
 | builds-ama-ass-bar | proposed | - | `docs/research/builds-amazon-assassin-barbarian-2026-11-30.md` | - |
 | oq-gear | proposed | - | `docs/research/open-questions-gear-2026-11-30.md` | - |
 | oq-mechanics | proposed | - | `docs/research/open-questions-mechanics-2026-11-30.md` | - |
+| pickitfix | proposed | - | `internal/loot/`<br>`internal/lootrules/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -226,6 +227,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4f3bca446 11-30 14:35 `Merge agent/pickitfix: Merge branch 'main' into pickitfix` (pickitfix)
+- eb9f22ca0 11-30 14:34 `Merge branch 'main' into pickitfix` (-)
 - 19e829254 11-30 14:24 `Merge agent/sorcstd: Merge branch 'main' into sorcstd` (sorcstd)
 - 48a6ca8a9 11-30 14:22 `Merge branch 'main' into sorcstd` (-)
 - d641e5eca 11-30 14:20 `Merge agent/oq-gear: Merge branch 'main' into oq-gear` (oq-gear)
@@ -234,6 +237,4 @@
 - 8baa561fd 11-30 14:18 `Merge branch 'main' into oq-mechanics` (-)
 - 6ca47dde3 11-30 14:17 `Merge remote-tracking branch 'origin/main' into agent/sorcstd` (-)
 - e3145757a 11-30 14:17 `Merge agent/oq-safety: Merge branch 'main' into oq-safety` (oq-safety)
-- 27e732640 11-30 14:15 `Merge branch 'main' into oq-safety` (-)
-- 3d61f0c9e 11-30 13:55 `Merge branch 'main' into sorcstd` (-)
 <!-- statusgen:end -->
