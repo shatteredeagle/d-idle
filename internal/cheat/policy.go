@@ -12,7 +12,7 @@ import (
 
 // Allowed lists the built-in throwaway characters cheats may touch (AGENTS.md). Anything else is refused unless the
 // config allow-list below names it. Palli and Palli2 are the throwaway Paladins (i1 smoke test, i2 leveler run).
-var Allowed = []string{"Testy", "Botty", "Navi", "Combi", "Towni", "Booti", "Multi", "Palli", "Palli2", "Amazi", "Necki", "Druki", "Assi", "Barby"}
+var Allowed = []string{"Testy", "Botty", "Navi", "Combi", "Towni", "Booti", "Multi", "Palli", "Palli2", "Amazi", "Necki", "Druki", "Assi", "Barby", "Ladlive"}
 
 // Config-driven additions, read on every check so a new throwaway character needs no code change or rebuild:
 //
