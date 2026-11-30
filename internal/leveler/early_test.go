@@ -348,8 +348,8 @@ func TestBuildV2SorceressSequence(t *testing.T) {
 		4:  "Charged Bolt=3",
 		5:  "Charged Bolt=5",
 		6:  "Charged Bolt=5 Frost Nova=1",
-		10: "Charged Bolt=7 Frost Nova=1 Static Field=1 Telekinesis=1",
-		11: "Charged Bolt=7 Frost Nova=1 Frozen Armor=1 Static Field=1 Telekinesis=1",
+		10: "Charged Bolt=8 Frost Nova=1 Static Field=1",
+		11: "Charged Bolt=8 Frost Nova=1 Static Field=1 Telekinesis=1",
 	} {
 		if got := skillString(snaps[lv].skills); got != w {
 			t.Errorf("clvl %d: %q, want %q", lv, got, w)

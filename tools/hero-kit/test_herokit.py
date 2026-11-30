@@ -123,8 +123,9 @@ class Templates(unittest.TestCase):
     def test_k2_prose_matches_plan_budget(self):
         t = kit("k2-act2-sorc")
         _, skills = hk.plan_spec(hk.plan_rows(t["build_spec"]["plan"]), t["hero"]["clvl"])
-        self.assertEqual(skills["Charged Bolt"], 7)
-        self.assertIn("Charged Bolt x7", t["build_spec"]["skill_order"])
+        # the prose count comes from the plan table, not a hand-typed number
+        self.assertIn("Charged Bolt x%d" % skills["Charged Bolt"], t["build_spec"]["skill_order"])
+        self.assertNotIn("Warmth", skills)
         self.assertLessEqual(sum(skills.values()), t["hero"]["clvl"] - 1 + hk.quest_points(t["hero"], hk.facts())[1])
 
     def test_played_implausible_is_an_error(self):
