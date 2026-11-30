@@ -103,6 +103,7 @@
 | skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
+| modapiissue | proposed | - | `docs/upstream/` | - |
 | sorcstall-rerun | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | towerguard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go` | - |
 | guardallow | proposed | - | `tools/ci/` | - |
@@ -224,14 +225,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 12 requirements
 
 ### Recent merges
+- 8091adb3d 11-29 19:10 `Merge agent/modapiissue: Merge branch 'main' into modapiissue` (modapiissue)
+- 32b238ad2 11-29 19:08 `Merge branch 'main' into modapiissue` (-)
 - ed30e3134 11-29 19:06 `Merge agent/guardallow: guardallow: allow generated docs/INDEX.md past the 256 KB game-code guard` (guardallow)
+- 5270610ae 11-29 18:45 `Merge branch 'main' into modapiissue` (-)
+- 42e4009cc 11-29 18:25 `Merge branch 'main' into modapiissue` (-)
 - f7e61ffee 11-29 18:23 `Merge agent/vaultclear: vaultclear: flip.py --clear-vault (backup, stop, ephemeral clear, start, flip, restore), docs, card result` (vaultclear)
+- 90a1ad468 11-29 18:13 `Merge branch 'main' into modapiissue` (-)
+- 27b39bd48 11-29 18:00 `Merge branch 'main' into modapiissue` (-)
 - b5324e13e 11-29 17:47 `Merge agent/vaultglue: Merge branch 'main' into vaultglue` (vaultglue)
 - 1caee20fa 11-29 17:45 `Merge branch 'main' into vaultglue` (-)
-- 000e8e52f 11-29 17:45 `Merge agent/upstreamprs: Merge branch 'main' into upstreamprs` (upstreamprs)
-- 87def78f8 11-29 17:43 `Merge branch 'main' into upstreamprs` (-)
-- cb5aa8b52 11-29 17:43 `Merge agent/sorccards: Merge branch 'main' into sorccards` (sorccards)
-- 82a39f27d 11-29 17:41 `Merge branch 'main' into sorccards` (-)
-- 5e13df035 11-29 17:31 `Merge agent/sorcstall: sorcstall: task card TASK-1325 and levelplan3 section 10` (sorcstall)
-- 7227d2ae0 11-29 17:18 `Merge agent/sorcproof2: Merge branch 'main' into sorcproof2` (sorcproof2)
 <!-- statusgen:end -->
