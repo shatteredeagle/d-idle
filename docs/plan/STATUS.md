@@ -223,6 +223,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bef6b4029 11-30 17:11 `Merge agent/licchk: licchk: licence checklist for the standalone bundle (TASK-1408)` (licchk)
 - 0b020512e 11-30 16:48 `Merge agent/standalone: standalone: research doc, one stand-alone d.idle app without a container` (standalone)
 - 23860be29 11-30 16:00 `Merge agent/questpoints: Merge origin/main into agent/questpoints; questGaps empty, Sorceress fire table spends Radament and Izual too` (questpoints)
 - 5b6ae318a 11-30 15:56 `Merge origin/main into agent/questpoints; questGaps empty, Sorceress fire table spends Radament and Izual too` (-)
@@ -232,5 +233,4 @@
 - 48a6ca8a9 11-30 14:22 `Merge branch 'main' into sorcstd` (-)
 - d641e5eca 11-30 14:20 `Merge agent/oq-gear: Merge branch 'main' into oq-gear` (oq-gear)
 - 85190f7e7 11-30 14:20 `Merge agent/oq-mechanics: Merge branch 'main' into oq-mechanics` (oq-mechanics)
-- 7fb697db3 11-30 14:18 `Merge branch 'main' into oq-gear` (-)
 <!-- statusgen:end -->
