@@ -1,10 +1,11 @@
 ---
 id: TASK-1404
 title: 'questpoints: spend Den, Radament and Izual quest points in every Normal table'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T19:31:00Z'
+updated_date: '2026-11-30T21:11:00Z'
 labels:
   - bot
   - bot-fix
