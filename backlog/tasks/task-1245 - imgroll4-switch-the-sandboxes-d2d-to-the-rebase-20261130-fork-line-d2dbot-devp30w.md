@@ -9,7 +9,7 @@ labels:
   - container
   - chore
 dependencies: []
-priority: medium
+priority: high
 ordinal: 588000
 card: "imgroll4"
 branch: agent/imgroll4d
