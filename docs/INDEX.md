@@ -730,6 +730,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [standalone-bundle2.md](standalone-bundle2.md): Stand-alone portable folder, slice 2 (offline parts) (status: current (card bundle2, TASK-1410, 2026-11-30). Continues standalone-bundle.md (slice 1,...)
 - [standalone-container.md](standalone-container.md): Standalone app: the container as a second packaging of the same launcher (status: design note (card ctrlauncher). Nothing here changes the deployed container; the entrypoint is untouched....)
 - [standalone-quickstart.md](standalone-quickstart.md): Quickstart: the portable d.idle folder (Linux) (status: draft for end users (card bundledocs). Written from the code of `cmd/didlebundle` and the slice docs...)
+- [standalone-update.md](standalone-update.md): Updating didle (README block for the portable folder) (status: current (card upd5-launcher). Design: design/standalone-selfupdate-2026-12-01.md. Tags: V = tested offline...)
 - [standalone-windows.md](standalone-windows.md): Stand-alone app on Windows (offline parts) (status: current (card winport, 2026-11-30). Continues standalone-bundle.md and standalone-bundle2.md; decision D2...)
 - [summon.md](summon.md): Necromancer upkeep (internal/combat/necro.go)
 - [support-bundle.md](support-bundle.md): Support bundle: the "Send support bundle" button (status: new (card `support`, task 542). Code: `internal/support` (build, redact, scan, send),...)
