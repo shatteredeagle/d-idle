@@ -24,6 +24,8 @@ owns:
   - "internal/d2/classtraits.json"
   - "internal/bot/routeguard.go"
   - "data/darklaunch/route.manaKitFit.json"
+  - "docs/knobs.md"
+  - "backlog/tasks/task-1448 - dark-route.manaKitFit-ledger-mirror.md"
 exclusive: []
 contracts: []
 result: "Offline only, NOT verified live. go test -p 1 ./internal/task ../env ../d2 green incl. TestManaKitFitsThePool (Sorceress 65/100 mana, Necromancer, Druid unchanged). Ships dark: route.manaKitFit default 0. Build-specific data: internal/d2/classtraits.json manaKitBarPct (Sorceress 40, others 0 = flat)."
