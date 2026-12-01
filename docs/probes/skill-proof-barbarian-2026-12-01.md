@@ -28,3 +28,8 @@ The bot's dual-wield rule (internal/combat/gearcheck.go) casts Frenzy only with 
 
 ## Proposed proven.json rows (NOT written; promotion needs 2 of 3 zero-write seeds)
 barbarian/frenzy: Double Swing, Battle Orders, Shout (1 of 3 seeds so far). Frenzy, Bash, War Cry, Leap Attack, Whirlwind: no row.
+
+## Rerun with the axes worn (card setupequip, 2026-12-01, V: bot log of the run)
+- No new verb was needed: `pre.worn` (give, then `item equip <id> <slot>`, ledgered SETUP, CHEATED) already existed; the row now wears `hax` in rhand and lhand (slots 4 and 5 in the ledger).
+- Seed 11, writes after start 0. Kills by last_skill: Frenzy 1658, Shout 27, Battle Orders 10, Double Swing 0 (Frenzy takes the band). So Frenzy casts and kills; loadout.barbarian-frenzy-cheated asserts it.
+- Open: the bot log has `cast expect failed ... no_effect` for Frenzy (144), Battle Orders (103) and Shout (124), flagged defect:true; not investigated here (the casts still kill / buff).
