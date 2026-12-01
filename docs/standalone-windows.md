@@ -99,3 +99,15 @@ Tags: V = seen on the real PC (Windows 11, ssh session, the launcher started thr
 | `didle --check` needs no hero name | V on main since `bundleargs`, the quickstart and `standalone-bundle.md` agree |
 
 Open: Task Scheduler (no console) launch, closing the console window, the wizard, a 20 minute run, a browser-downloaded zip (SmartScreen), the engine reading `D2D_DATA` patch variable with the downloaded patch. The long-path unzip is still U.
+
+## 8. Fixes after drill 2 (card winfix2)
+
+Tags: V = seen on the real PC, U = unverified. Evidence for the findings is `docs/probes/bundle-windows-drill2-2026-12-01.md` (branch `agent/windrill2`).
+
+| Finding | Fix | Tag |
+|---|---|---|
+| A restart created a NEW level-1 hero over the saved one: `HasSave` looked only in the data folder, d2d saves to `Documents\My Games\d2d\save` | The launcher also looks in the engine's folder: the Documents folder from `SHGetKnownFolderPath` (OneDrive-redirected too), `%USERPROFILE%\Documents`, `%OneDrive%\Documents`; on macOS `~/Library/Preferences/d2d/save` (`cmd/didlebundle/savedir.go`). The name is compared without regard to case. A hero found anywhere is loaded (`--d2d-class -1`); `--class` never creates a hero over a save | bug V (drill 2); fix tested with a fake folder, U on the PC |
+| No environment variable moves d2d's save folder on Windows (fork `components/userdir/userdir.hpp` reads the known folder only; Linux honours `XDG_CONFIG_HOME`, which the launcher points into `data/`) | Request for the fork: honour `XDG_CONFIG_HOME` (or a `D2D_USER_DIR`) on Windows too; then the bundle can hold the hero in `data/` and be self-contained. Not done here | S (source read) |
+| After the patch download the launcher still refused the folder | A folder whose `Patch_D2.mpq` is not 1.14d is launchable when `data/patch/LODPatch_114d.exe` has the pinned SHA-256 (the engine uses it as the patch layer, V drill 2); the wizard accepts the folder right after the download. No `--ignore-version` | V (engine side, drill 2), launcher side tested |
+| d2d.exe died with STATUS_NAME_TOO_LONG at a 245 character bundle folder and was restarted in silence | `didle` (start, `--check`, `--dry-run`) refuses on Windows when folder plus the longest bundled file (the `data/` folder excluded) passes 240 characters. d2bot ends with exit code 6 when d2d dies before it answers; the supervisor gives up after 3 in a row (it used to restart up to 10 times an hour, backoff 5 s to 2 min) and says why (hint for 0xC0000106) | V (drill 2) for the limit; tests only for the rest |
+| Closing the console window killed the children before the hero was saved | Go turns CTRL_CLOSE, CTRL_LOGOFF and CTRL_SHUTDOWN into SIGTERM, so `SetConsoleCtrlHandler` in didle is not needed (V: Go runtime `ctrlHandler`; drill 2 saw "finishing in town"). d2bot sees the same event on the shared console: on Windows a SIGTERM now skips the 10 s walk home and runs Save and Exit at once (`cmd/d2bot/closeevent.go`). Windows allows about 5 s after the event: whether Save and Exit fits is U on the PC. Task Scheduler "End" is a kill and cannot be handled; Ctrl+C stays the clean stop | U |
