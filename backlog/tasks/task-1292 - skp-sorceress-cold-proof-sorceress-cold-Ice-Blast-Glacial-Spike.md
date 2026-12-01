@@ -13,7 +13,7 @@ dependencies: []
 priority: high
 ordinal: 597000
 card: "skp-sorceress-cold"
-branch: agent/sorcproof4
+branch: agent/skp1292
 lane: next
 ship: on
 evidence: "scenario rows for sorceress/cold; GREEN in 2 of 3 zero-write runs"
@@ -22,6 +22,7 @@ owns:
   - "tools/provingground/scenarios/loadout.json"
   - "data/capabilities/proven.json"
   - "docs/probes/"
+  - "tools/provingground/golden/"
 exclusive:
   - "d2d-lab-binary"
 contracts: []
