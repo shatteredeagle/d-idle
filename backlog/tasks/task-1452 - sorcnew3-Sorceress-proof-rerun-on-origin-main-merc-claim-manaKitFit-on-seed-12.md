@@ -19,6 +19,8 @@ owns:
   - "docs/probes/sorceress-rerun3-2026-12-01.md"
 exclusive: []
 contracts: []
+result: "Run finished 09:55 EST, RED (no Ice Bolt/Teleport; clvl 17). Merc claim verified in run, 340 mana blocks vs 444, 1 death vs 2, writes after start 0. manaKitFit effect not isolated (different commits, one seed). Not verified beyond the lab run."
+evidence: "fresh/loadout.sorceress-example-fresh_Sorceress_12.bot.log: merc: claim verified"
 ---
 
 ## Description
@@ -31,8 +33,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Run armed (waiter, 23:00 EST, seed 12, nice 19, D2SCEN_KNOBS route.manaKitFit=1) and the stub written
-- [ ] #2 After the run: the checklist lines grepped and recorded in the doc (writes after start 0)
+- [x] #1 Run armed (waiter, 23:00 EST, seed 12, nice 19, D2SCEN_KNOBS route.manaKitFit=1) and the stub written
+- [x] #2 After the run: the checklist lines grepped and recorded in the doc (writes after start 0)
 <!-- AC:END -->
 
 ## Definition of Done
