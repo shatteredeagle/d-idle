@@ -85,6 +85,7 @@
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | updwire | proposed | - | `cmd/didlebundle/`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`internal/watch/web/update.js` | - |
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
+| castnoeffect | proposed | - | `docs/probes/cast-noeffect-2026-12-01.md`<br>`internal/combat/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -188,6 +189,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f737b6435 12-01 16:36 `Merge agent/castnoeffect: Merge branch 'main' into castnoeffect` (castnoeffect)
+- 820a87881 12-01 16:35 `Merge branch 'main' into castnoeffect` (-)
 - f995def5a 12-01 13:13 `Merge agent/rc1prep: Merge branch 'main' into rc1prep` (rc1prep)
 - 0dfd93169 12-01 13:11 `Merge branch 'main' into rc1prep` (-)
 - 31fc84c57 12-01 13:10 `Merge agent/skpdruid: Merge branch 'main' into skpdruid` (skpdruid)
@@ -196,6 +199,4 @@
 - 7e876df9e 12-01 13:05 `Merge branch 'main' into setupequip` (-)
 - a1a41c3ea 12-01 13:05 `Merge origin/main into skpdruid` (-)
 - e158c73df 12-01 12:58 `Merge agent/skpassa: skpassa: resolve test-characters merge` (skpassa)
-- 12efe9f85 12-01 12:54 `Merge origin/main into skpassa` (-)
-- 9724180e5 12-01 12:45 `Merge origin/main into setupequip` (-)
 <!-- statusgen:end -->
