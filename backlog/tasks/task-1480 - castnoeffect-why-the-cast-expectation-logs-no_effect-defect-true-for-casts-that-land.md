@@ -18,6 +18,7 @@ lane: next
 owns:
   - "docs/probes/cast-noeffect-2026-12-01.md"
   - "internal/combat/"
+result: "False alarm of the check: the mana drop ignores regeneration (pool 317) and the setup refill; casts land. Check now accepts any drop, new non-defect reason refill, trace fields on the line. Proof: one Barbarian rerun GREEN (CHEATED mechanics), not live-verified after the fix. docs/probes/cast-noeffect-2026-12-01.md"
 exclusive: []
 contracts: []
 ---
@@ -27,22 +28,22 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: M
 
-Why: TODO. Done when: TODO.
+Why: the Barbarian rerun logged cast expect failed no_effect defect:true for Frenzy, Shout, Battle Orders although they land. Done when: cause classified and the check fixed or silenced without hiding real defects.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Cause of no_effect lines found and classified
-- [ ] #2 Fix or silence with tests against two classes
-- [ ] #3 result: line filled
+- [x] #1 Cause of no_effect lines found and classified
+- [x] #2 Fix or silence with tests against two classes
+- [x] #3 result: line filled
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->

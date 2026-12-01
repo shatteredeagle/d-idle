@@ -13,15 +13,22 @@ import (
 // is skipped because of failed casts. A skill is proven per class and build (proven.json) or blocked in the
 // capability table instead (docs/loadout.md, "Blocked skills").
 //
-// A failure is classified so the log is readable: a cast sent short of mana, during the skill's own delay, without a
-// clear line or cut by a hit says nothing about the skill (not a defect); only no_effect (none of these, the pool did
-// not move) may point at a broken skill.
+// A cast is met when the pool drops by the cost, or by any amount at all by the end of the window: regeneration runs
+// at the same time (about 2 mana per window on a pool of 300, V: the castnoeffect run, docs/probes/cast-noeffect-2026-12-01.md),
+// so a cheap skill on a big pool never shows its full cost (Frenzy costs 2, Shout 6). A failure is classified so the
+// log is readable: a cast sent short of mana, during the skill's own delay, without a clear line, cut by a hit or
+// hidden by a pool refill says nothing about the skill (not a defect); only no_effect (none of these, the pool did
+// not drop at all) may point at a broken skill.
 const (
 	expectNoMana   = "no_mana"
 	expectCooldown = "cooldown"
 	expectLOS      = "los"
 	expectCut      = "cut"
 	expectNoEffect = "no_effect"
+	expectRefill   = "refill" // the pool jumped up (potion, setup refill): a drop cannot be told apart, not a defect
+
+	// expectRefillJump is the rise in the pool, in mana, that regeneration alone does not make in one cast window.
+	expectRefillJump = 20
 
 	// expectLogEvery limits the failure line to one per (skill, reason) in this window; the line carries the count.
 	expectLogEvery = 30 * time.Second
@@ -35,12 +42,13 @@ type expectation struct {
 	cause    string
 	mana     int
 	cost     int
-	low      int // lowest mana pool seen since the cast (diagnostic: a partial drop says regen or a late charge)
+	low      int // lowest mana pool seen since the cast
+	high     int // highest mana pool seen since the cast
 	deadline time.Time
 }
 
 // ExpectCounters are the telemetry counters of one skill.
-type ExpectCounters struct{ OK, NoMana, Cooldown, LOS, Cut, NoEffect int }
+type ExpectCounters struct{ OK, NoMana, Cooldown, LOS, Cut, NoEffect, Refill int }
 
 type expectLedger struct {
 	pending  []expectation
@@ -92,7 +100,7 @@ func (f *Fighter) expectRecord(p *d2.Player, sp SkillSpec, cause string) {
 		return
 	}
 	f.expect.pending = append(f.expect.pending, expectation{
-		skill: sp.Name, cause: cause, mana: p.Mana, cost: sp.Cost, low: p.Mana, deadline: f.now().Add(f.castWindow(sp.Name)),
+		skill: sp.Name, cause: cause, mana: p.Mana, cost: sp.Cost, low: p.Mana, high: p.Mana, deadline: f.now().Add(f.castWindow(sp.Name)),
 	})
 }
 
@@ -104,7 +112,7 @@ func (f *Fighter) expectTick(p *d2.Player) {
 	now := f.now()
 	keep := f.expect.pending[:0]
 	for _, e := range f.expect.pending {
-		e.low = min(e.low, p.Mana)
+		e.low, e.high = min(e.low, p.Mana), max(e.high, p.Mana)
 		switch {
 		case e.mana-p.Mana >= e.cost:
 			f.expectSettle(e, "", p)
@@ -114,6 +122,10 @@ func (f *Fighter) expectTick(p *d2.Player) {
 			keep = append(keep, e)
 		case e.cause != "":
 			f.expectSettle(e, e.cause, p)
+		case e.mana > e.low:
+			f.expectSettle(e, "", p) // charged, but regeneration ate part of it
+		case e.high-e.mana >= expectRefillJump:
+			f.expectSettle(e, expectRefill, p)
 		default:
 			f.expectSettle(e, expectNoEffect, p)
 		}
@@ -138,6 +150,8 @@ func (f *Fighter) expectSettle(e expectation, reason string, p *d2.Player) {
 		c.LOS++
 	case expectCut:
 		c.Cut++
+	case expectRefill:
+		c.Refill++
 	default:
 		c.NoEffect++
 	}

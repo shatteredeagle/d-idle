@@ -147,3 +147,55 @@ func TestExpectCauseClassifies(t *testing.T) {
 		t.Errorf("mana: %q", got)
 	}
 }
+
+// A cast on a big pool shows less than its cost because the pool regenerates meanwhile (V: the castnoeffect run, a
+// clvl 30 Barbarian, pool 317: Frenzy cost 2 dropped 1, Shout cost 6 dropped 4). Any drop by the end of the window is
+// met; no drop at all stays the defect; a pool that jumped up (potion, setup refill) is not a defect either. Run on
+// the Paladin and the Sorceress harness.
+func TestExpectRegenAndRefillAreNotDefects(t *testing.T) {
+	cases := []struct {
+		name  string
+		pool  []int // the pool at each tick after the cast, cast at 300
+		cost  int
+		reset string
+	}{
+		{"partial drop", []int{299, 299, 300}, 6, ""},
+		{"no drop", []int{300, 300, 300}, 6, expectNoEffect},
+		{"regen only rises", []int{300, 301, 302}, 6, expectNoEffect},
+		{"refill", []int{300, 330, 330}, 6, expectRefill},
+		{"full drop", []int{294, 296, 296}, 6, ""},
+	}
+	run := func(t *testing.T, f *Fighter, step func(time.Duration), p *d2.Player, name string) {
+		for _, c := range cases {
+			sp := SkillSpec{Name: name, Cost: c.cost}
+			f.expect = expectLedger{}
+			p.Mana = 300
+			f.expectRecord(p, sp, "")
+			for _, m := range c.pool {
+				p.Mana = m
+				step(50 * time.Millisecond)
+				f.expectTick(p)
+			}
+			step(5 * time.Second)
+			f.expectTick(p)
+			got := f.ExpectCounters()[name]
+			want := ExpectCounters{}
+			switch c.reset {
+			case "":
+				want.OK = 1
+			case expectNoEffect:
+				want.NoEffect = 1
+			case expectRefill:
+				want.Refill = 1
+			}
+			if got != want {
+				t.Errorf("%s %s: counters %+v, want %+v", name, c.name, got, want)
+			}
+		}
+	}
+	h := novaHarness(t)
+	snap, _ := h.s.snapshot()
+	run(t, h.f, func(d time.Duration) { h.s.t = h.s.t.Add(d) }, snap.Player, "Frost Nova")
+	ph, g := newHandGame(t)
+	run(t, ph.f, func(d time.Duration) { ph.s.t = ph.s.t.Add(d) }, g.p, "Zeal")
+}
