@@ -83,9 +83,8 @@
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
-| sorcenergy | proposed | - | `internal/plandata/build-sorceress_normal30_energy.json`<br>`internal/plandata/build-catalog.json`<br>`internal/plandata/sorcnormal30_test.go`<br>`docs/probes/sorceress-energy-trial-2026-12-01.md`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/plan/data/potions-belt.json`<br>`internal/resource/manaheavy_test.go` | - |
+| sorcenergy | queued | - | `internal/plandata/build-sorceress_normal30_energy.json`<br>`internal/plandata/build-catalog.json`<br>`internal/plandata/sorcnormal30_test.go`<br>`docs/probes/sorceress-energy-trial-2026-12-01.md`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/plan/data/potions-belt.json`<br>`internal/resource/manaheavy_test.go` | - |
 | paladinhammer4 | proposed | - | `docs/probes/paladin-hammer-rerun4-2026-12-01.md`<br>`docs/probes/test-characters.md` | - |
-| teleportnav | proposed | - | `docs/probes/teleport-nav-2026-12-01.md`<br>`cmd/d2bot/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |

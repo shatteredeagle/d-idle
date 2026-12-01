@@ -1,7 +1,7 @@
 ---
 id: TASK-1456
 title: 'sorcenergy: Sorceress energy variant build and one fresh proof'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-01T11:21:00Z'
@@ -29,6 +29,7 @@ result: "Variant build sorceress_normal30_energy + row loadout.sorceress-energy-
 evidence: "docs/probes/sorceress-energy-trial-2026-12-01.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-01 15:31'
 ---
 
 ## Description
