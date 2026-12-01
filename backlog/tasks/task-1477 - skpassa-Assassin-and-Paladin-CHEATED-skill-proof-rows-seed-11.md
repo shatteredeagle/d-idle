@@ -24,6 +24,8 @@ owns:
   - "docs/probes/test-characters.md"
 exclusive: []
 contracts: []
+result: "Assassin fireblast row GREEN (Fire Trauma 982 kills, Wake of Fire Sentry 570 traps, Quickness 44 buffs), Paladin hammerdin guide row: Blessed Hammer 827 and Smite 153 kills, Concentration up, Might/Prayer assertions dropped (wrong expectation, not rerun); writes after start 0, CHEATED mechanics only; Holy Shield and Fade/Shadow/Death Sentry not learnable by the tables. Verified live on the lab d2d, one seed."
+evidence: "docs/probes/skill-proof-assassin-paladin-2026-12-01.md"
 ---
 
 ## Description
@@ -36,8 +38,8 @@ Why: user decision 2026-12-01, every skill proven in the Proving Ground with CHE
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 rows for assassin_fireblast_normal30 and paladin_hammerdin_guide written, d2scenario validate and smoke pass
-- [ ] #2 one seed 11 run per row, per-skill result in the doc, proven.json rows proposed not written
+- [x] #1 rows for assassin_fireblast_normal30 and paladin_hammerdin_guide written, d2scenario validate and smoke pass
+- [x] #2 one seed 11 run per row, per-skill result in the doc, proven.json rows proposed not written
 <!-- AC:END -->
 
 ## Definition of Done

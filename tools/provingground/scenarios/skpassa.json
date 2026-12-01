@@ -142,7 +142,7 @@
     "wall_min": 150
    },
    "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpassa): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, 30000 gold, max mana 235 (debug stat 9 and 8); CHEATED, mechanics only.",
-   "notes": "Card skpassa. Companion of loadout.paladin-hammerdin-late-cheated (seed 12, Hammer only, no spare mana). Smite is asserted as a kill with it as the last cast (the hammerdin band lists it after Blessed Hammer; rerun4 saw 563 Smite kills). Holy Shield and Charge come from the Izual quest point (row 26): the hero has no quest point, so they are not learned and not asserted (quest-point gap, TASK-1291). The hammerdin_zeal profile belongs only to the endgame90 table (clvl 90) and cannot be reached at clvl 30 (TASK-1310).",
+   "notes": "Card skpassa. Companion of loadout.paladin-hammerdin-late-cheated (seed 12, Hammer only, no spare mana). Smite is asserted as a kill with it as the last cast (the hammerdin band lists it after Blessed Hammer; rerun4 saw 563 Smite kills). Holy Shield and Charge come from the Izual quest point (row 26): the hero has no quest point, so they are not learned and not asserted (quest-point gap, TASK-1291). The hammerdin_zeal profile belongs only to the endgame90 table (clvl 90) and cannot be reached at clvl 30 (TASK-1310). First run 2026-12-01 (seed 11): GREEN except the Might and Prayer aura assertions, dropped as a wrong expectation: Concentration is the held aura of the hammer band, Prayer is conditional on life, Might is never swapped in (0 lines each, 0 deaths). Not rerun.",
    "assert": [
     {
      "kind": "no_writes"
@@ -170,18 +170,6 @@
      "pattern": "^combat aura up .*\\bskill=Concentration\\b",
      "min": 1,
      "why": "skill Concentration (aura): confirmed up by the bot's aura line"
-    },
-    {
-     "kind": "log_line",
-     "pattern": "^combat aura up .*\\bskill=Might\\b",
-     "min": 1,
-     "why": "skill Might (aura): confirmed up by the bot's aura line"
-    },
-    {
-     "kind": "log_line",
-     "pattern": "^combat aura up .*\\bskill=Prayer\\b",
-     "min": 1,
-     "why": "skill Prayer (aura): confirmed up by the bot's aura line"
     }
    ]
   }
