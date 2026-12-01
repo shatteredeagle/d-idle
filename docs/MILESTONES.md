@@ -31,8 +31,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 54 | 18 | 0 | 0 | 35 | 0 | 1 | 33% | 2026-12-01 | 1 | TASK-1430 respec1 |
+| (none) no milestone | 54 | 18 | 0 | 0 | 36 | 0 | 0 | 33% | 2026-12-01 | 1 | - |
+| m-1 Friends build | 54 | 46 | 0 | 0 | 1 | 0 | 3 | 85% | 2026-12-01 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack, TASK-1436 winwatchdog |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
+| m-22 Agency, ladder and epics | 44 | 21 | 0 | 0 | 1 | 0 | 17 | 48% | 2026-12-01 | 109 | TASK-1433 respec2, TASK-1435 respec3, TASK-936 epic-act1 |
 | m-24 Research and reviews | 53 | 40 | 0 | 0 | 12 | 0 | 0 | 75% | 2026-12-01 | 6 | - |
 | m-4 Find the fun | 91 | 75 | 0 | 0 | 1 | 0 | 7 | 82% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
 | m-5 Vault tabs | 33 | 8 | 0 | 0 | 24 | 0 | 1 | 24% | 2026-11-30 | 4 | TASK-1333 fam-vaulttabs |
@@ -50,12 +52,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-13 Dark ledger | 25 | 9 | 0 | 0 | 0 | 11 | 0 | 36% | 2026-11-29 | 16 | - |
 | m-14 Proving Ground and lab | 109 | 101 | 0 | 0 | 6 | 0 | 0 | 93% | 2026-11-28 | 7 | - |
 | m-16 Quests and navigation | 107 | 96 | 0 | 0 | 9 | 0 | 1 | 90% | 2026-11-28 | 8 | TASK-983 bsmdef |
-| m-22 Agency, ladder and epics | 42 | 21 | 0 | 0 | 1 | 0 | 15 | 50% | 2026-11-28 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-18 Upstream PRs (decomp) | 100 | 99 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-11-27 | 2 | TASK-45 upstream-next |
 | m-23 Lab ops and tooling | 15 | 13 | 0 | 0 | 1 | 0 | 1 | 87% | 2026-11-27 | 3 | TASK-745 mgonejob |
 | m-19 Watch screen and UI | 117 | 116 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-11-23 | 0 | - |
 | m-25 Fidelity gates | 24 | 16 | 0 | 0 | 0 | 0 | 1 | 67% | 2026-11-22 | 7 | TASK-216 ready-audit |
-| m-1 Friends build | 53 | 46 | 0 | 0 | 1 | 0 | 2 | 87% | 2026-11-16 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |

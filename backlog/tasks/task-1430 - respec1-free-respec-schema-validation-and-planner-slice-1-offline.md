@@ -1,10 +1,11 @@
 ---
 id: TASK-1430
 title: 'respec1: free respec schema, validation and planner (slice 1, offline)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:01:00Z'
+updated_date: '2026-12-01T03:47:00Z'
 labels:
   - bot
   - feature

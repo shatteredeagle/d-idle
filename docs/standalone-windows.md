@@ -27,7 +27,7 @@ Everything that calls Windows (`proc_windows.go`, `lock_windows.go`) compiles bu
 | Run folder | `$XDG_RUNTIME_DIR` or `/tmp/didle-<uid>` | `%TEMP%\didle-<hash>` (no uid on Windows) |
 | Libraries | `LD_LIBRARY_PATH` with `d2d/lib` | the loader searches the exe's folder first, so `didlepack --os windows` puts the DLLs in `d2d/`; the launcher also prefixes `PATH` with `d2d/lib` when that folder exists. U |
 | Token and state files | mode 0600, folders 0700 | Windows ignores the mode. After writing, `icacls <path> /inheritance:r /grant:r DOMAIN\USER:F` (folders `(OI)(CI)F`); best effort, failure is silent because profile folders are private already. The portable folder on another drive may inherit wider rights, which is why the data folder is secured too. U |
-| Memory watchdog | reads `/proc` | not available: no sample, no recycle. `--d2d-rss-mb` has no effect on Windows yet (a sampler via `QueryWorkingSetEx` or the job's memory limit is a later slice). |
+| Memory watchdog | reads `/proc` | a process snapshot (`CreateToolhelp32Snapshot`) finds `d2d.exe` below the bot and `K32GetProcessMemoryInfo` reads its working set; the policy (3 samples above `--d2d-rss-mb`, 3 GiB default) is the shared code in `watchdog.go`. UNVERIFIED on a real Windows machine: it compiles and the policy is tested on Linux with a fake snapshot. The working set is not the Linux RSS number (shared DLL pages count), so the limit may need a different default there. |
 | Open browser | `xdg-open` | `rundll32 url.dll,FileProtocolHandler URL` (no shell parses the `&` of the token URL) |
 | Packaging | `.tar.gz` | `.zip` (`--zip`); modes are meaningless on Windows and kept at 0755 / 0644 |
 | Executable bit check | refuses a file without it | skipped; `.exe` names instead |
