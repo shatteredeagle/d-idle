@@ -133,7 +133,6 @@ backlog/  credit-runner  fam-vaultv
 cmd/d2scenario/ledger.go  credit-runner  pgearned
 cmd/d2scenario/main_test.go  credit-runner  pgearned
 cmd/d2scenario/validate.go  credit-runner  pgearned
-cmd/didlebundle/*  credit-runner  winport
 cmd/didlebundle/access.go  credit-runner  bundleaccess
 cmd/didlebundle/access_test.go  credit-runner  bundleaccess
 cmd/didlebundle/bundle_test.go  credit-runner  bundleaccess
@@ -155,7 +154,6 @@ cmd/didlebundle/wizard.go  credit-runner  bundleaccess
 cmd/didlebundle/wizard.go  credit-runner  bundlefix
 cmd/didlebundle/wizard.go  credit-runner  patchwire
 cmd/didlebundle/wizard_test.go  credit-runner  bundlefix
-cmd/didlepack/*  credit-runner  winport
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -239,7 +237,6 @@ docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleaccess
 docs/standalone-bundle2.md  credit-runner  patchwire
-docs/standalone-windows.md  credit-runner  winport
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany

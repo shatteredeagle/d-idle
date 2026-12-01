@@ -1,10 +1,11 @@
 ---
 id: TASK-1419
 title: 'winport: Windows-ready launcher and packer (build tags, Job Object, zip, docs)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T23:47:00Z'
+updated_date: '2026-12-01T00:19:00Z'
 labels:
   - bot
   - feature

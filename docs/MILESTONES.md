@@ -31,7 +31,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 46 | 12 | 0 | 0 | 30 | 0 | 4 | 26% | 2026-12-01 | 1 | TASK-1419 winport, TASK-1415 patchwire, TASK-1416 bundleaccess |
+| (none) no milestone | 46 | 13 | 0 | 0 | 30 | 0 | 3 | 28% | 2026-12-01 | 1 | TASK-1415 patchwire, TASK-1416 bundleaccess, TASK-1421 bundlefix |
 | m-4 Find the fun | 91 | 75 | 0 | 0 | 1 | 0 | 7 | 82% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
 | m-5 Vault tabs | 33 | 8 | 0 | 0 | 24 | 0 | 1 | 24% | 2026-11-30 | 4 | TASK-1333 fam-vaulttabs |
 | m-6 Combat loadout | 23 | 15 | 0 | 0 | 8 | 0 | 0 | 65% | 2026-11-30 | 0 | - |
