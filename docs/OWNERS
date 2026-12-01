@@ -131,6 +131,9 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/didlebundle/  credit-runner  bundleuserdir
+cmd/didlebundle/main.go  credit-runner  upd5-launcher
+cmd/didlebundle/settings.go  credit-runner  upd5-launcher
+cmd/didlebundle/update*.go  credit-runner  upd5-launcher
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -197,6 +200,7 @@ docs/probes/classorder1.md  user  classorder1
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
+docs/probes/necro-summons-2026-12-01.md  credit-runner  necrosummons
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/sorceress-newbuild-2026-11-30.md  live-agent  sorcnew
 docs/probes/test-characters.md  live-agent  fid-fixtures
@@ -210,6 +214,7 @@ docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standa
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
+docs/standalone-update.md  credit-runner  upd5-launcher
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
@@ -220,6 +225,7 @@ internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
+internal/combat/  credit-runner  necrosummons
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/d2/  credit-runner  missilekind
 internal/decide/queue.go  credit-runner  qqueue

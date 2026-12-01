@@ -29,12 +29,13 @@ func TestCensusDiffNecromancer(t *testing.T) {
 	if n := strings.Count(buf.String(), "combat minion census differs"); n != 1 {
 		t.Fatalf("want one differs line, got %d: %q", n, buf.String())
 	}
-	// A failed read is not a difference: it falls back and says nothing more.
+	// A failed read is not a difference: it falls back, and says so once (a silent fallback hid a blind census).
 	buf.Reset()
 	h.f.MinionRead = func() ([]MinionRow, error) { return nil, errors.New("no flag") }
 	h.f.census(w.snap)
-	if buf.Len() != 0 {
-		t.Fatalf("failed read logged: %q", buf.String())
+	h.f.census(w.snap)
+	if n := strings.Count(buf.String(), "combat minion read failed"); n != 1 || strings.Contains(buf.String(), "differs") {
+		t.Fatalf("failed read: want one failed line, got %q", buf.String())
 	}
 }
 
@@ -57,5 +58,19 @@ func TestCensusDiffAssassinGroups(t *testing.T) {
 	}
 	if !strings.Contains(buf.String(), "combat minion census differs") {
 		t.Fatalf("no differs line: %q", buf.String())
+	}
+}
+
+func TestMinionReadFailLoggedAssassin(t *testing.T) {
+	h, w := newClassWorld(t, d2.Assassin, map[int]int{idShadow: 1}, map[int]string{idShadow: "f5"}, map[string]int{"f5": classShadowWarrior})
+	h.f.SetCatalog(withSummonKeys(classCat()))
+	var buf bytes.Buffer
+	h.f.e.Log = slog.New(slog.NewTextHandler(&buf, nil))
+	groups := h.f.profileFor(w.snap.Player).minionParams().Groups
+	h.f.MinionRead = func() ([]MinionRow, error) { return nil, errors.New("no flag") }
+	h.f.minionCensus(w.snap, groups)
+	h.f.minionCensus(w.snap, groups)
+	if n := strings.Count(buf.String(), "combat minion read failed"); n != 1 {
+		t.Fatalf("want one failed line, got %q", buf.String())
 	}
 }

@@ -130,7 +130,10 @@ func (f *Fighter) minionCensus(snap *d2.Snapshot, groups []MinionGroup) map[stri
 		return out
 	}
 	if f.MinionRead != nil {
-		if rows, err := f.MinionRead(); err == nil {
+		rows, err := f.MinionRead()
+		if err != nil {
+			f.noteReadFail(err)
+		} else {
 			for _, r := range rows {
 				if g, ok := bySkill[r.Skill]; ok {
 					out[g]++
@@ -308,7 +311,7 @@ func (f *Fighter) castMinion(ctx context.Context, snap *d2.Snapshot, pr *Profile
 	if paid && !grew {
 		f.necro.capSeen[pl.group] = now[pl.group]
 	}
-	f.info("minion", "skill", pl.sp.Name, "group", pl.group, "have", now[pl.group], "grew", grew, "paid", paid)
+	f.info("minion", "skill", pl.sp.Name, "group", pl.group, "have", now[pl.group], "grew", grew, "paid", paid, "cost", pl.sp.Cost, "mana", p.Mana, "manaAfter", after.Player.Mana, "corpse", pl.corpse != nil)
 	return true, nil
 }
 

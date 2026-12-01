@@ -320,7 +320,7 @@ func (f *Fighter) castSummon(ctx context.Context, snap *d2.Snapshot, nd *NecroPa
 	if kind != "" && paid && !grew {
 		f.necro.capSeen[kind] = map[string]int{"skeleton": now.Skeletons, "mage": now.Mages, "revive": now.Other}[kind]
 	}
-	f.info("summon", "skill", sp.Name, "minions", now.Total(), "grew", grew, "paid", paid)
+	f.info("summon", "skill", sp.Name, "minions", now.Total(), "grew", grew, "paid", paid, "cost", sp.Cost, "mana", p.Mana, "manaAfter", after.Player.Mana, "corpse", corpse != nil)
 	return true, nil
 }
 
