@@ -83,6 +83,7 @@
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
+| selfupdatedesign | in-progress | - | `docs/design/standalone-selfupdate-2026-12-01.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -186,6 +187,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5f4298e81 12-01 06:34 `Merge agent/selfupdate-design: selfupdate-design: backlog card TASK-1457` (selfupdate-design)
 - ac178964a 12-01 06:23 `Merge agent/bundleuserdir: TASK-1454: card state (DoD ticked, partial for the Windows drill)` (bundleuserdir)
 - 7c6fd4869 12-01 03:24 `Merge agent/didleversion: Merge branch 'main' into didleversion` (didleversion)
 - 3b763d8f1 12-01 03:23 `Merge branch 'main' into didleversion` (-)
@@ -195,5 +197,4 @@
 - 7dd86dd0b 12-01 03:10 `Merge branch 'main' into sorcmerc` (-)
 - b66501117 12-01 03:00 `Merge agent/sorcmana: Merge branch 'main' into sorcmana` (sorcmana)
 - 3d4f23b62 12-01 02:59 `Merge branch 'main' into sorcmana` (-)
-- f490773d5 12-01 02:51 `Merge agent/sorcstall: Merge branch 'main' into sorcstall` (sorcstall)
 <!-- statusgen:end -->
