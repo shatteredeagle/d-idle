@@ -30,6 +30,7 @@ import (
 	"runtime"
 	"strconv"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 )
@@ -62,6 +63,7 @@ type deps struct {
 	GOOS           string
 	SaveDirs       []string    // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
 	PatchSrc       PatchSource // the pinned patch (zero: DefaultPatchSource)
+	Upd            updSeams    // self-update seams (update.go); zero is the real thing
 }
 
 func realDeps() deps {
@@ -108,6 +110,7 @@ func main() {
 func run(ctx context.Context, args []string, d deps) int {
 	fl := flag.NewFlagSet("didle", flag.ContinueOnError)
 	fl.SetOutput(d.Stderr)
+	d.Stdout = &syncWriter{w: d.Stdout} // the dashboard announcement and the update check print from goroutines
 	var (
 		game   = fl.String("game", "", "your classic Diablo II 1.14d folder (read only; remembered)")
 		data   = fl.String("data", firstNonEmpty(d.Getenv("DIDLE_DATA")), "data folder (default <bundle>/data)")
@@ -125,6 +128,11 @@ func run(ctx context.Context, args []string, d deps) int {
 		grace  = fl.Duration("grace", DefaultGrace, "how long the bot may take to save the hero on stop")
 		setup  = fl.Bool("setup", false, "run the first-run questions again (change the game folder, hero or class)")
 		offer  = fl.Bool("offer-patch", false, "in the questions, offer to download the official patch when the game folder is not 1.14d (you still have to type the confirmation)")
+		update = fl.Bool("update", false, "check for a newer release, download it, verify it and stage it (nothing else ever downloads); with --check only say whether one exists")
+		rollbk = fl.Bool("rollback", false, "go back to the version kept before the last update")
+		clean  = fl.Bool("clean-update", false, "delete the kept previous version, data backups and any staged update")
+		selftu = fl.String("selftest-update", "", "internal: the old launcher runs this on a freshly swapped-in version")
+		swapFr = fl.String("swap-from", "", "internal: the update helper process, given the bundle folder")
 		rssMB  = fl.Int("d2d-rss-mb", DefaultRSSLimit>>20, "stop d2d when it stays above this many MB of memory (0 = no limit); the bot then restarts it")
 	)
 	if err := fl.Parse(args); err != nil {
@@ -136,6 +144,17 @@ func run(ctx context.Context, args []string, d deps) int {
 	}
 	if *asJSON && !*dry {
 		fmt.Fprintln(d.Stderr, "didle: --json goes with --dry-run")
+		return exitSetup
+	}
+	if *swapFr != "" {
+		return helperMain(d, *swapFr, firstNonEmpty(d.GOOS, runtime.GOOS), *rollbk)
+	}
+	if *update && (*rollbk || *clean) || *rollbk && *clean {
+		fmt.Fprintln(d.Stderr, "didle: --update, --rollback and --clean-update are separate commands")
+		return exitSetup
+	}
+	if *check && !*update && (*rollbk || *clean) {
+		fmt.Fprintln(d.Stderr, "didle: --check goes with --update")
 		return exitSetup
 	}
 	fail := func(code int, format string, a ...any) int {
@@ -170,6 +189,22 @@ func run(ctx context.Context, args []string, d deps) int {
 	set, err := LoadSettings(setFile)
 	if err != nil {
 		return fail(exitSetup, "%v", err)
+	}
+	upd := newUpdater(d, root, l.Data, set, goos)
+	switch {
+	case *selftu != "":
+		return upd.selfTest(*selftu)
+	case *update:
+		return upd.cmdUpdate(ctx, *check)
+	case *rollbk:
+		return upd.cmdRollback()
+	case *clean:
+		return upd.cmdClean()
+	}
+	if !*check && !*dry {
+		if done, code := upd.startupApply(args); done {
+			return code
+		}
 	}
 	if *game != "" {
 		if set.Game, err = filepath.Abs(*game); err != nil {
@@ -299,6 +334,13 @@ func run(ctx context.Context, args []string, d deps) int {
 		return fail(exitFail, "cannot save the settings: %v", err)
 	}
 
+	if set.UpdateCheck {
+		var wg sync.WaitGroup
+		cctx, stopCheck := context.WithCancel(ctx)
+		wg.Add(1)
+		go func() { defer wg.Done(); newUpdater(d, root, l.Data, set, goos).startupCheck(cctx) }()
+		defer func() { stopCheck(); wg.Wait() }()
+	}
 	// The dashboard address is known now; the token appears once d2bot has created it.
 	// run waits for announce before returning, so nothing writes to d.Stdout after run is done.
 	actx, stopAnnounce := context.WithCancel(ctx)

@@ -21,6 +21,9 @@ type Settings struct {
 	Goals  string `json:"goals,omitempty"`  // goal spec of d2bot
 	Access string `json:"access,omitempty"` // "loopback" (default), "lan" or "tailscale"; see access.go
 	Iface  string `json:"iface,omitempty"`  // access "lan": the interface to listen on when there are several
+
+	UpdateCheck   bool   `json:"update_check,omitempty"`   // opt-in: one startup request that only prints a message; absent means off
+	UpdateChannel string `json:"update_channel,omitempty"` // "rc" shows release candidates; empty or "stable" does not
 }
 
 // SettingsSchema is the didle.json format this binary reads and writes. A newer one is refused rather than
@@ -89,6 +92,11 @@ func (s Settings) ValidateFolder() (Settings, error) {
 	case AccessLoopback, AccessLAN, AccessTailscale:
 	default:
 		return s, fmt.Errorf("access %q is not known; the choices are loopback, lan and tailscale", s.Access)
+	}
+	switch s.UpdateChannel {
+	case "", "stable", "rc":
+	default:
+		return s, fmt.Errorf("update_channel %q is not known; the choices are stable and rc", s.UpdateChannel)
 	}
 	if s.Goals == "" {
 		s.Goals = DefaultGoals
