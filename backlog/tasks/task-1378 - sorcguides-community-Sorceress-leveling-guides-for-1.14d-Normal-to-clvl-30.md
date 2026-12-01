@@ -1,7 +1,7 @@
 ---
 id: TASK-1378
 title: 'sorcguides: community Sorceress leveling guides for 1.14d Normal to clvl 30'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:19:00Z'
@@ -14,6 +14,7 @@ priority: medium
 ordinal: 651000
 card: "sorcguides"
 branch: agent/sorcguides
+result: "merged on origin/main (a911f56b8); docs/research/sorc-guides-2026-11-30.md has the tagged claims and the proposed Sorceress cold table (section 6, NOT applied). Docs only; closed by cardsweep3."
 lane: next
 owns:
   - "docs/research/sorc-guides-2026-11-30.md"
@@ -31,7 +32,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Research doc with tagged SRC/CONSENSUS/DISAGREE claims and a proposed cold table (not applied)
+- [x] #1 Research doc with tagged SRC/CONSENSUS/DISAGREE claims and a proposed cold table (not applied)
 <!-- AC:END -->
 
 ## Definition of Done
