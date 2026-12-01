@@ -1,10 +1,11 @@
 ---
 id: TASK-1431
 title: 'respecgold: gold respec as an earned meta unlock (addendum)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:04:00Z'
+updated_date: '2026-12-01T03:13:00Z'
 labels:
   - docs
   - research
