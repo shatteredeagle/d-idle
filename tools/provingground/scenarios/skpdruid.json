@@ -54,7 +54,7 @@
     "wall_min": 150
    },
    "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpdruid): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, 30000 gold, max mana 235 (debug stat 9 and 8); CHEATED, mechanics only.",
-   "notes": "Card skpdruid. The table at clvl 30 holds Raven, Spirit Wolf, Oak Sage, Arctic Blast, Cyclone Armor, Twister, Tornado (quest points Den, Radament, Izual per the table). Twister and Arctic Blast are fallbacks below the Tornado band (minLevel 24), so they are not asserted; Hurricane (buff) and Summon Grizzly/Fenris/Heart of Wolverine/Spirit of Barbs are in no row to clvl 30 and stay unproven here.",
+   "notes": "Card skpdruid. The table at clvl 30 holds Raven, Spirit Wolf, Oak Sage, Arctic Blast, Cyclone Armor, Twister, Tornado (quest points Den, Radament, Izual per the table). Twister and Arctic Blast are fallbacks below the Tornado band (minLevel 24), so they are not asserted; Hurricane (buff) and Summon Grizzly/Fenris/Heart of Wolverine/Spirit of Barbs are in no row to clvl 30 and stay unproven here. Run 2026-12-01 (seed 11): Tornado 858 kills, Arctic Blast 270, Cyclone Armor buff 45, Twister 0 (fallback never reached); the first version asserted 'combat summon' which the druid never logs (it logs 'combat pet'), fixed here, not rerun.",
    "assert": [
     {
      "kind": "no_writes"
@@ -79,21 +79,27 @@
     },
     {
      "kind": "log_line",
-     "pattern": "^combat summon .*skill=Raven\\b",
+     "pattern": "^combat kill .*\\blast_skill=Arctic Blast\\b",
      "min": 1,
-     "why": "skill Raven: the bot's summon line"
+     "why": "skill Arctic Blast: a kill while it was the last cast"
     },
     {
      "kind": "log_line",
-     "pattern": "^combat summon .*skill=Summon Spirit Wolf\\b",
+     "pattern": "^combat pet .*\\bpaid=true\\b.*\\bskill=Raven\\b",
      "min": 1,
-     "why": "skill Summon Spirit Wolf: the bot's summon line"
+     "why": "skill Raven: the bot's pet line, cast paid (the druid's summon log is 'combat pet')"
     },
     {
      "kind": "log_line",
-     "pattern": "^combat summon .*skill=Oak Sage\\b",
+     "pattern": "^combat pet .*\\bpaid=true\\b.*\\bskill=Summon Spirit Wolf\\b",
      "min": 1,
-     "why": "skill Oak Sage: the bot's summon line"
+     "why": "skill Summon Spirit Wolf: the bot's pet line, cast paid (the druid's summon log is 'combat pet')"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat pet .*\\bpaid=true\\b.*\\bskill=Oak Sage\\b",
+     "min": 1,
+     "why": "skill Oak Sage: the bot's pet line, cast paid (the druid's summon log is 'combat pet')"
     },
     {
      "kind": "minions_at_least",
