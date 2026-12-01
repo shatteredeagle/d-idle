@@ -37,8 +37,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 rows written, d2scenario validate passes
-- [ ] #2 one run each, seed 11, writes after start 0, per-skill casts in doc
+- [x] #1 rows written, d2scenario validate passes
+- [x] #2 one run each, seed 11, writes after start 0, per-skill casts in doc
 <!-- AC:END -->
 
 ## Definition of Done
