@@ -1,0 +1,86 @@
+# Quickstart: the portable d.idle folder (Linux)
+
+> status: draft for end users (card bundledocs). Written from the code of `cmd/didlebundle` and the slice docs ([standalone-bundle.md](standalone-bundle.md), [standalone-bundle2.md](standalone-bundle2.md), [standalone-windows.md](standalone-windows.md)). The clean-machine drill (`docs/probes/bundle-drill-2026-11-30.md`) has not been read into this page yet: anything marked UNVERIFIED depends on it and must be re-checked against that record before release. Windows is not verified at all.
+
+## What you get
+
+One folder you can unpack anywhere. Run `didle` in it and a bot plays a Diablo II hero for you while you watch on a local web page. There is no installer and no Docker. Inside: the launcher (`didle`), the bot, a viewer helper, the game engine the bot drives, the licence texts and `SOURCE.txt`. A folder without the licence files and `SOURCE.txt` is refused on purpose.
+
+## What you must supply
+
+- Your own copy of classic Diablo II Lord of Destruction at version 1.14d (not Diablo II Resurrected, which does not work). A folder or a `.zip` of that folder. We never ship or download game files.
+- The launcher only reads your game folder. A zip is unpacked into a new folder under `data/game`; your zip is not changed.
+- Optional: if your folder is not 1.14d, the setup can offer to download the official 1.14d patch from the game vendor's own server. This happens only if you start with `--offer-patch` and then type the word `download` yourself. The file is checked against a fixed SHA-256 before it is kept, and is saved as `data/patch/LODPatch_114d.exe`. The vendor server has no https, so the hash check is the only protection. If the download fails the launcher prints the address, size and hash so you can fetch it by hand and save it at the path it names. Nothing else is ever downloaded.
+
+## First run
+
+1. Unpack the bundle (for example `tar xzf didle-0.1.0.tar.gz`) and open a terminal in the folder.
+2. Run `./didle --check` for a verdict on the bundle and your game folder; it starts nothing. (Pass `--game "/path/to/Diablo II"` if you already know the folder.)
+3. Run `./didle`. On a terminal the first run asks, in order: your game folder (it lists installs it found, or you type a path or a `.zip`), a hero name (2 to 15 letters, an inner `-` or `_` is fine), the class for a new hero, and who may open the dashboard (default: this computer only). A hero that already has a save is loaded and the class is not asked.
+4. The launcher prints `dashboard (this computer only): http://127.0.0.1:<port>` and then an `open:` link. The link holds your access token: do not share it. `./didle --open` also opens it in your browser.
+5. Your choices are remembered, so later starts need no arguments. `./didle --setup` asks again (change game folder, hero or class). `./didle --dry-run` shows the commands it would run with tokens masked.
+
+UNVERIFIED until the drill: that a real start reaches the hero in town, how long the first start takes, and whether the engine needs a display on your system.
+
+## Where things live
+
+Everything the launcher makes goes in `data/` inside the bundle folder (move it with `--data DIR` or the `DIDLE_DATA` variable):
+
+- `didle.json`: your remembered settings.
+- `instances/...`: the hero save (`<name>.d2s`) and game config under it.
+- `logs/`: one log per helper (`d2bot.log`, `d2dview.log`, engine log).
+- `watch.token`: the dashboard token. `patch/` and `game/`: only if you used the download or a zip.
+- `didle.lock`, `state.json`: present only while running.
+
+Back up `data/` to keep your hero. UNVERIFIED until the drill: that the hero save survives stop and restart, and that nothing is written into your game folder (the launcher itself never writes there; whether the engine does is an open question).
+
+## The dashboard and who can reach it
+
+By default the dashboard listens on this computer only (`127.0.0.1`). Other devices cannot see it.
+
+You can widen it with `--access lan` or `--access tailscale` (or the last setup question). Only the dashboard moves; the video helper and control sockets stay local.
+- `tailscale` binds your Tailscale address and is the recommended way to reach it from a phone: traffic between your own devices is encrypted. It needs Tailscale installed and signed in.
+- `lan` binds your home network address. The page is plain http: anyone on that network who gets the link can read the token and open the dashboard, including the bot's controls. Use it only on a network you trust. Never forward the port through your router. If several private interfaces exist, name one with `--iface NAME`.
+- Because of that, any non-local start needs a token of at least 32 characters. The launcher creates `data/watch.token` for you and refuses a shorter stored one. To cancel a leaked link: stop the app, delete `data/watch.token`, start again.
+
+UNVERIFIED until the drill: a real start with a lan or Tailscale address, and opening the dashboard from a second device.
+
+## Stop and restart
+
+Press Ctrl+C in the terminal. The launcher stops the bot, which saves the hero and quits the engine, then stops the viewer helper. It waits up to 45 seconds (`--grace` changes this) and then ends them. Do not close the terminal window or kill the launcher with SIGKILL: you may lose progress since the last save. Start again with `./didle`; a saved hero is loaded, not recreated. Only one launcher can use a data folder at a time.
+
+If the engine grows past 3 GB it is stopped and the bot restarts it (`--d2d-rss-mb`, 0 turns this off). UNVERIFIED until the drill: that the restart works, and that 3 GB is the right limit.
+
+## Common messages
+
+Real messages from the launcher (prefixed `didle:`). Exit code 64 means your setup needs a change, 1 means a run failed (look in `data/logs/`).
+
+| Message (shortened) | What to do |
+|---|---|
+| `the bundle is incomplete: <file> is missing; unpack the whole folder again` | Unpack again; do not copy parts of the folder. |
+| `<file> is not executable; run chmod +x on it` | Run the `chmod +x` it names. |
+| `no game folder: pass --game with the folder of your classic Diablo II 1.14d install` | Pass `--game`, or run on a terminal for the questions. |
+| `no hero name: pass --name (2 to 15 letters)` | Pass `--name`. |
+| `the hero has no save yet: pass --class with the d2d class index to create one` | Pass `--class N` (the first-run questions show the numbers). |
+| `No Diablo II archive (.mpq) files in the folder...Diablo II Resurrected files do not work.` | Point at the classic install folder, the one with the `.mpq` files. |
+| `Problems with: <file>...` / `... is missing` / `looks incomplete` | Copy the named file again from your classic install. |
+| `Patch_D2.mpq is not a known 1.14d file. Patch the game to 1.14d...` | Patch your own game, or use `--offer-patch`. `--ignore-version` continues at your own risk. |
+| `All required game files are present, but the version cannot be confirmed.` | A warning; you may continue. Quote the fingerprint it prints in a bug report if the hero misbehaves. |
+| `another didle is already running on this data folder` | Stop the other one, or use `--data` for a second. |
+| `access "tailscale": no Tailscale address ... was found` | Install Tailscale and sign in, or use loopback. |
+| `access "lan": several private interfaces found: ...; pick one with --iface NAME` | Add `--iface NAME`. |
+| `the socket path ... is too long ...; set XDG_RUNTIME_DIR to a shorter folder` | Set `XDG_RUNTIME_DIR` to a short folder, or unpack to a shorter path. |
+| `d2bot exited: ... (logs in <data>/logs)` | Read the log; include it in a report. |
+| `d2dview exited unexpectedly` | Same. |
+
+## Reporting a bug
+
+Open an issue on the project's public repository and say: what you did, the exact `didle:` message, your distro and `./didle --check` output. Attach the end of `data/logs/` after you have read it: remove anything personal. Do not post your access link or `watch.token`. The dashboard also has a "Send support bundle" button that shows exactly what would be sent (redacted logs and status, no keys, no tokens) before anything leaves your machine (see [support-bundle.md](support-bundle.md)); UNVERIFIED until the drill: that the button is present and works in the portable bundle.
+
+## GPL and source
+
+The bundle contains GPL-3.0-or-later software, and the game engine in it is built from a public source tree. `SOURCE.txt` in the folder says where the exact source for this build is and which commits it was built from; the `licenses/` folder holds the licence texts, including those of the third-party libraries. This page makes no legal claim. The reasoning and the open questions for a lawyer are in [research/standalone-licence-checklist-2026-11-30.md](research/standalone-licence-checklist-2026-11-30.md). The project is unofficial, not affiliated with Blizzard, and contains no Blizzard files.
+
+## Windows (not verified yet)
+
+A Windows zip is planned and builds in tests, but it has never run on Windows. Expect the same steps with `didle.exe`, and these caveats from [standalone-windows.md](standalone-windows.md), all untested: the unsigned program will trigger SmartScreen ("More info", "Run anyway") and possibly antivirus warnings; stop with Ctrl+C (closing the console window ends the engine without saving); the memory limit does not work yet; unzip to a short path such as `C:\didle`. Do not rely on Windows until a drill record says it works.
