@@ -104,6 +104,7 @@ type Plan struct {
 	Sock, Ctl string
 	Dashboard string // base URL (loopback unless access is lan or tailscale); the token is added by DashboardURL once d2bot has written it
 	TokenFile string
+	Base      []string // the inherited environment; Masked prints only what differs from it
 }
 
 // BuildPlan mirrors the bot mode of deploy/d2d-container/entrypoint.sh without a shell: the tap listens on the
@@ -186,6 +187,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		Ctl:       ctl,
 		Dashboard: "http://" + watch,
 		TokenFile: token,
+		Base:      in.BaseEnv,
 	}, nil
 }
 
@@ -200,18 +202,23 @@ func DashboardURL(base, token string) string {
 	return base + "/watch?t=" + token
 }
 
-// Masked is the plan as printable text with the tokens replaced (a dry run, support output).
+// Masked is the plan as printable text with the tokens replaced (a dry run, support output). Of the environment it
+// lists only the variables the launcher adds or changes, never the inherited ones.
 func (p Plan) Masked() string {
 	var b strings.Builder
 	for _, c := range []Cmd{p.Tap, p.Bot} {
 		fmt.Fprintf(&b, "%s %s\n", c.Path, strings.Join(c.Args, " "))
 	}
-	b.WriteString("env:\n")
+	inherited := map[string]bool{}
+	for _, e := range p.Base {
+		inherited[e] = true
+	}
+	b.WriteString("environment the launcher adds or changes:\n")
 	for _, e := range p.Bot.Env {
-		k, v, _ := strings.Cut(e, "=")
-		if !strings.HasPrefix(k, "D2") && !strings.HasPrefix(k, "XDG_") && !strings.HasPrefix(k, "SDL_") {
-			continue // the inherited environment is not printed
+		if inherited[e] {
+			continue
 		}
+		k, v, _ := strings.Cut(e, "=")
 		if strings.Contains(k, "TOKEN") && !strings.HasSuffix(k, "TOKEN_FILE") {
 			v = "***"
 		}

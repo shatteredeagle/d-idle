@@ -79,6 +79,18 @@ func (s Settings) Validate() (Settings, error) {
 	return s, nil
 }
 
+// Missing lists, one sentence each, what a start cannot do without and the settings lack (game folder, hero name).
+func (s Settings) Missing() []string {
+	var m []string
+	if s.Game == "" {
+		m = append(m, "the game folder; pass --game with the folder of your classic Diablo II 1.14d install, or run didle once without --check to answer the first-run questions")
+	}
+	if s.Name == "" {
+		m = append(m, "the hero name; pass --name (2 to 15 letters), or run didle once without --check to answer the first-run questions")
+	}
+	return m
+}
+
 var heroName = regexp.MustCompile(`^[A-Za-z]([A-Za-z_-]*[A-Za-z])?$`)
 
 // ValidName is Diablo II's rule (2 to 15 letters, an inner - or _), the same the container entrypoint applies.

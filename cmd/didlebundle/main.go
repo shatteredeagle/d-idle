@@ -109,13 +109,13 @@ func run(ctx context.Context, args []string, d deps) int {
 		game   = fl.String("game", "", "your classic Diablo II 1.14d folder (read only; remembered)")
 		data   = fl.String("data", firstNonEmpty(d.Getenv("DIDLE_DATA")), "data folder (default <bundle>/data)")
 		name   = fl.String("name", "", "hero name (remembered)")
-		class  = fl.String("class", "", "d2d class index of a NEW hero (remembered; unused once the hero has a save)")
+		class  = fl.String("class", "", "d2d class INDEX of a NEW hero (Sorceress is 4; the first-run questions show it; remembered; unused once the hero has a save)")
 		goals  = fl.String("goals", "", "goal spec (remembered)")
 		access = fl.String("access", "", "dashboard access: loopback (default, this computer only), lan or tailscale (remembered; needs the access token)")
 		iface  = fl.String("iface", "", "with access lan: the network interface to listen on when there are several (remembered)")
 		ignore = fl.Bool("ignore-version", false, "continue although Patch_D2.mpq is not a known 1.14d file")
-		check  = fl.Bool("check", false, "validate the bundle and the game folder, start nothing")
-		dry    = fl.Bool("dry-run", false, "print the resolved commands, start nothing")
+		check  = fl.Bool("check", false, "validate the bundle and the game folder, start nothing (never asks questions)")
+		dry    = fl.Bool("dry-run", false, "print the resolved commands and the variables the launcher adds, start nothing (never asks questions)")
 		open   = fl.Bool("open", false, "open the dashboard in the default browser")
 		grace  = fl.Duration("grace", DefaultGrace, "how long the bot may take to save the hero on stop")
 		setup  = fl.Bool("setup", false, "run the first-run questions again (change the game folder, hero or class)")
@@ -174,8 +174,17 @@ func run(ctx context.Context, args []string, d deps) int {
 	if err != nil {
 		return fail(exitFail, "%v", err)
 	}
+	// --check and --dry-run never ask: they say what is missing, one sentence per item.
+	if *check || *dry {
+		if m := set.Missing(); len(m) > 0 {
+			for _, s := range m {
+				fmt.Fprintf(d.Stderr, "didle: missing: %s\n", s)
+			}
+			return exitSetup
+		}
+	}
 	// First run (or --setup): ask. Only on a terminal; a script that passes no game folder still gets the sentence.
-	if d.Stdin != nil && (*setup || d.Interactive && (set.Game == "" || set.Name == "")) {
+	if d.Stdin != nil && !*check && !*dry && (*setup || d.Interactive && (set.Game == "" || set.Name == "")) {
 		w, err := newWizard(d, l.Data, tables, *offer)
 		if err != nil {
 			return fail(exitFail, "%v", err)
