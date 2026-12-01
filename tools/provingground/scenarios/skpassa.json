@@ -1,0 +1,189 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "loadout.assassin-fireblast-cheated",
+   "title": "CHEATED clvl 30 Assassin plays assassin_fireblast_normal30: Fire Trauma, Quickness, Wake of Fire Sentry, mechanics only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Assassin"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     }
+    ],
+    "gold": 30000,
+    "stats": [
+     {
+      "stat": 9,
+      "value": 60160
+     },
+     {
+      "stat": 8,
+      "value": 60160
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "campaign",
+    "build": "assassin_fireblast_normal30",
+    "knobs": {
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 150
+   },
+   "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpassa): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, 30000 gold, max mana 235 (debug stat 9 and 8); CHEATED, mechanics only.",
+   "notes": "Card skpassa. The table buys only Fire Trauma 7, Claw Mastery 1, Quickness 5 and Wake of Fire Sentry 20, so Fade, Shadow Master, Shadow Warrior, Death Sentry, Lightning Sentry and Charged Bolt Sentry are never learned by it and cannot be proven by this row (they need assassin_sentry_endgame90, clvl 36+, or a table change outside this card). Traps are laid by the bot's combat trap line (assassin.go), shadows would be combat shadow.",
+   "needs": [
+    "lab-verbs-attach",
+    "read.minions"
+   ],
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=assassin_fireblast_normal30",
+     "min": 1,
+     "why": "the build"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Fire Trauma\\b",
+     "min": 1,
+     "why": "skill Fire Trauma: a kill while it was the last cast (bot's combat kill line)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat trap .*\\bskill=Wake of Fire Sentry\\b",
+     "min": 1,
+     "why": "skill Wake of Fire Sentry: the bot's trap line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Quickness\\b",
+     "min": 1,
+     "why": "skill Quickness: the bot's buff line"
+    }
+   ]
+  },
+  {
+   "id": "loadout.paladin-hammerdin-guide-cheated",
+   "title": "CHEATED clvl 30 Paladin plays paladin_hammerdin_guide with spare mana: Smite, Blessed Hammer, Concentration, Might, Prayer, mechanics only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     }
+    ],
+    "gold": 30000,
+    "stats": [
+     {
+      "stat": 9,
+      "value": 60160
+     },
+     {
+      "stat": 8,
+      "value": 60160
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "campaign",
+    "build": "paladin_hammerdin_guide",
+    "knobs": {
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 150
+   },
+   "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpassa): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, 30000 gold, max mana 235 (debug stat 9 and 8); CHEATED, mechanics only.",
+   "notes": "Card skpassa. Companion of loadout.paladin-hammerdin-late-cheated (seed 12, Hammer only, no spare mana). Smite is asserted as a kill with it as the last cast (the hammerdin band lists it after Blessed Hammer; rerun4 saw 563 Smite kills). Holy Shield and Charge come from the Izual quest point (row 26): the hero has no quest point, so they are not learned and not asserted (quest-point gap, TASK-1291). The hammerdin_zeal profile belongs only to the endgame90 table (clvl 90) and cannot be reached at clvl 30 (TASK-1310).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=paladin_hammerdin_guide",
+     "min": 1,
+     "why": "the build"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Blessed Hammer\\b",
+     "min": 1,
+     "why": "skill Blessed Hammer: a kill while it was the last cast (bot's combat kill line)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Smite\\b",
+     "min": 1,
+     "why": "skill Smite: a kill while it was the last cast (bot's combat kill line)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Concentration\\b",
+     "min": 1,
+     "why": "skill Concentration (aura): confirmed up by the bot's aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Might\\b",
+     "min": 1,
+     "why": "skill Might (aura): confirmed up by the bot's aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Prayer\\b",
+     "min": 1,
+     "why": "skill Prayer (aura): confirmed up by the bot's aura line"
+    }
+   ]
+  }
+ ]
+}
