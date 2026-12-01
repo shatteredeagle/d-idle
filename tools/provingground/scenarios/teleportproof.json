@@ -33,8 +33,12 @@
     ],
     "stats": [
      {
-      "stat": 1,
-      "value": 135
+      "stat": 9,
+      "value": 60160
+     },
+     {
+      "stat": 8,
+      "value": 60160
      }
     ],
     "belt": [
@@ -55,8 +59,8 @@
     "virtual_min": 120,
     "wall_min": 150
    },
-   "provenance": "CHEATED SETUP (user decision 2026-12-01): level 30 set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). A fresh hero does not reach clvl 18 to 24 in a lab window, so this row proves MECHANICS only (does the skill cast, does the hero relocate); it is never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal in the pack. Also given: Energy 135 (debug stat 1) and four mana potions in the belt; CHEATED, mechanics only.",
-   "notes": "Card teleportproof. The first row of this build (loadout.sorceress-blizzard-late-cheated, TASK-1292) never learned Teleport: the hero library dropped Telekinesis (its table point is tagged with the Den quest, the hero has no quest points) and with it Teleport (fixed by hero.Requirer). This row adds spare mana (base Energy raised to 135 by a ledgered debug stat, four mana potions in the belt) because a hop costs 24 of the 35 mana the table leaves. U: that debug stat 1 sets the base Energy and the maximum mana follows.",
+   "provenance": "CHEATED SETUP (user decision 2026-12-01): level 30 set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). A fresh hero does not reach clvl 18 to 24 in a lab window, so this row proves MECHANICS only (does the skill cast, does the hero relocate); it is never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal in the pack. Also given: max mana 235 (debug stat 9 and 8) and four mana potions in the belt; CHEATED, mechanics only.",
+   "notes": "Card teleportproof. The first row of this build (loadout.sorceress-blizzard-late-cheated, TASK-1292) never learned Teleport: the hero library dropped Telekinesis (its table point is tagged with the Den quest, the hero has no quest points) and with it Teleport (fixed by hero.Requirer). This row adds spare mana (max mana and mana set to 235 (fixed point 24.8, debug stat 9 and 8; the earlier Energy write left max mana at 35), four mana potions in the belt) because a hop costs 24 of the 35 mana the table leaves. U: that debug stat 9 holds until the run ends.",
    "assert": [
     {
      "kind": "no_writes"
