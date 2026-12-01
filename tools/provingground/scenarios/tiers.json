@@ -1491,6 +1491,16 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "loadout.assassin-fireblast-cheated": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.paladin-hammerdin-guide-cheated": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "loadout.paladin-hammerdin-late-cheated": {
    "tier": "T4",
    "source": "map",
@@ -1532,6 +1542,11 @@
    "note": "not in the catalogue; tier nightly mapped"
   },
   "loadout.necromancer-summoner-cheated": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.barbarian-frenzy-cheated": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"

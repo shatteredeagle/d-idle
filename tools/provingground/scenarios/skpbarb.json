@@ -1,0 +1,97 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "loadout.barbarian-frenzy-cheated",
+   "title": "CHEATED clvl 30 Barbarian plays barbarian_frenzy_guide: Frenzy, Double Swing, Battle Orders, Shout, mechanics only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Barbarian"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     },
+     {
+      "code": "hax",
+      "where": "pack"
+     },
+     {
+      "code": "hax",
+      "where": "pack"
+     }
+    ],
+    "gold": 30000,
+    "stats": [
+     {
+      "stat": 9,
+      "value": 60160
+     },
+     {
+      "stat": 8,
+      "value": 60160
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "campaign",
+    "build": "barbarian_frenzy_guide",
+    "knobs": {
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 150
+   },
+   "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpbarb): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, two hand axes (Frenzy needs a melee weapon in each hand, the bot's dual-wield rule), 30000 gold, max mana 235 (debug stat 9 and 8; the table buys no Energy); CHEATED, mechanics only.",
+   "notes": "Card skpbarb. Combat profile 'frenzy' bands: clvl 24+ Frenzy, Double Swing, Attack; buffs Battle Orders then Shout. First run 2026-12-01: Frenzy was never cast (0 kills) because the bot never equips and the setup has no equip verb (scenario items go to the pack only, internal/scenario/setup.go), so the dual-wield rule keeps Frenzy off; Double Swing carried 1136 kills. Frenzy is therefore NOT asserted: BLOCKED by a hero-builder gap (a setup verb to equip two one-hand weapons). Not covered by this build: Bash (1 point, never the last cast in these bands), Leap Attack, Whirlwind (unsupported driver); War Cry is the warcry build (TASK-1301).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=barbarian_frenzy_guide",
+     "min": 1,
+     "why": "the build"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Double Swing\\b",
+     "min": 1,
+     "why": "skill Double Swing: a kill while it was the last cast (bot's combat kill line)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Battle Orders\\b",
+     "min": 1,
+     "why": "skill Battle Orders: the bot's buff line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Shout\\b",
+     "min": 1,
+     "why": "skill Shout: the bot's buff line"
+    }
+   ]
+  }
+ ]
+}
