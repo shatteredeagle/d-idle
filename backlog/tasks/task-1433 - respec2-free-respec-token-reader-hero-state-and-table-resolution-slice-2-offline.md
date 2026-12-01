@@ -13,7 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 668000
 card: "respec2"
-branch: agent/respec2
+branch: agent/respec2b
 lane: next
 ship: on
 evidence: "go test -p 1 ./internal/points ./internal/leveler ./internal/d2: TestRespec*, TestAutoAllocFollowsActiveTable"
