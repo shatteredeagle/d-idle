@@ -1,6 +1,6 @@
 # Paladin Hammerdin proof from a fresh hero, 2026-12-01 (TASK-1453, card paladinhammer3)
 
-Author: Claude (agent paladinhammer3). > status: NOT RUN, blocked on a missing scenario row. Follows [paladin-hammer-rerun2-2026-11-30.md](paladin-hammer-rerun2-2026-11-30.md). Tags: V = verified, U = unverified.
+Author: Claude (agent paladinhammer3). > status: FINAL for seed 12, result RED (Blessed Hammer not reached, hero stopped at clvl 15). Follows [paladin-hammer-rerun2-2026-11-30.md](paladin-hammer-rerun2-2026-11-30.md). Tags: V = verified, U = unverified.
 
 ## Finding (V, read of tools/provingground/scenarios/loadout.json and cmd/d2scenario/run.go)
 - A fresh Paladin row exists: `loadout.paladin-example-fresh` (seeds 11, 12, 13, zero setup writes). It sets no `trigger.build`, so it plays the class default `paladin_normal30_v2` and never selects `paladin_hammerdin_guide`.
@@ -9,8 +9,22 @@ Author: Claude (agent paladinhammer3). > status: NOT RUN, blocked on a missing s
 
 So a fresh Hammerdin run needs a new row (a copy of `loadout.paladin-example-fresh` with `trigger.build: paladin_hammerdin_guide`, seed 12, the build line and Blessed Hammer assertions of the clone row). That is scenario plan data in `tools/provingground/scenarios/loadout.json` plus the regenerated golden `setup-banked.tsv`, outside this card's `owns:`. Per the brief nothing was invented and no run was started (no Orion load, no writes, nothing to reap).
 
-## Next
-Card for the row (owner of loadout.json), then run with the recipe of `~/d2d-lab/sorcnew2/runseed-now.sh`: `PG_DIR=... PG_D2D_BIN=<lab d2d> PG_DATA=... D2D_AGENT=<agent> nice -n 19 tools/provingground/run.sh -id loadout.paladin-hammerdin-fresh -class Paladin -seed 12 -parallel 1 -out <dir>`, via `tools/agentrun.sh <agent> --ttl SECS`. Budget guess U: about 1,200 virtual minutes like the example-fresh row.
+## Row added (card paladinhammer3b, TASK-1455)
+`loadout.paladin-hammerdin-fresh` in tools/provingground/scenarios/loadout.json: copy of `loadout.paladin-example-fresh`, seed 12, `trigger.build: paladin_hammerdin_guide`, budget 1,200 virtual min (U), assertions of the clone row. `d2scenario validate` ok (306), golden `setup-banked.tsv` +1 row, `go test ./cmd/d2scenario` ok (V).
 
-## Run results
-None (not run): clvl timeline, Blessed Hammer casts, deaths, stalls, writes after start: n/a.
+## Run (V, bot log and results.json of the run)
+Command: `PG_D2D_BIN=<lab d2d d7e6d776> D2D_AGENT=paladinhammer3 nice -n 19 tools/provingground/run.sh -id loadout.paladin-hammerdin-fresh -class Paladin -seed 12 -parallel 1` via `tools/agentrun.sh paladinhammer3 --ttl 14400`. Start 06:23 EST (load 10.3), end 08:35 EST, rc 0, 2h12m wall, budget reached. Bot commit 325fb6819.
+
+| item | value |
+|---|---|
+| build | `levelerBuild=paladin_hammerdin_guide`, profile `paladin/hammerdin` (V: class-aware start line) |
+| clvl timeline | 2 at 06:24, 8 at 06:31, 9 at 06:37, 15 at 08:17 (last skill block); final level 15 (results.json); no later level in 18 min |
+| skill block at clvl 15 | `Smite=6,Might=1,Prayer=1,Holy Bolt=1,Defiance=1,Blessed Aim=1,Cleansing=1` |
+| Blessed Hammer | learned: NO; cast: 0 kill lines (last_skill Smite 14,513, Attack 222) |
+| deaths | 1 hero (`character died`, Stony Field area, Carver, clvl about 4 to 5), no merc deaths |
+| stalls | `points not spent` 12 lines; levelling slowed from clvl 9 (1h40 for 6 levels); no hard stall recorded, zone choice kept moving to Cave Level 1 (12,641 kills, 187k xp counter) |
+| writes after start | 0 (ledger holds only the `runstart` line) |
+| verdict | RED: `skill block ... Blessed Hammer=[1-9]` got 0 lines |
+
+## Finding
+The Hammerdin table is not at fault yet: its Hammer rows start at clvl 18 (rerun 2) and this fresh hero never got past clvl 15 in the budget, so the Hammer proof is not decided either way (U). Smite carried all damage (6 points). Next: a longer budget or a faster levelling fix before this row can go green; the `points not spent` lines (12) are worth a look by the leveler owner.

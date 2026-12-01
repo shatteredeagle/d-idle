@@ -19,7 +19,7 @@ owns:
   - "docs/probes/paladin-hammer-rerun3-2026-12-01.md"
 exclusive: []
 contracts: []
-result: NOT RUN. No fresh Hammerdin scenario row exists (paladin-example-fresh plays the default table; trigger.build only in the clone row). Needs a loadout.json row, see docs/probes/paladin-hammer-rerun3-2026-12-01.md. Not verified live.
+result: RED for seed 12: fresh Hammerdin reached clvl 15 only, Blessed Hammer never learned or cast, 1 hero death, writes after start 0. Row loadout.paladin-hammerdin-fresh added. Verified live on the lab (bot log), see docs/probes/paladin-hammer-rerun3-2026-12-01.md.
 ---
 
 ## Description
@@ -33,7 +33,7 @@ Why: TODO. Done when: TODO.
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Fresh Hammerdin scenario row exists or the gap is recorded
-- [ ] #2 If run: clvl timeline, Blessed Hammer casts, deaths, stalls, writes after start in the doc
+- [x] #2 If run: clvl timeline, Blessed Hammer casts, deaths, stalls, writes after start in the doc
 <!-- AC:END -->
 
 ## Definition of Done
