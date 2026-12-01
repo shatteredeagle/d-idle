@@ -1405,6 +1405,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [skeleton-speed-2026-11-23.md](probes/skeleton-speed-2026-11-23.md): Skeleton minions: speed and pathing on the lab d2d (2026-11-23) (status: probe record, current. Question (user, 2026-11-22): "skeleton minions seem way too fast and their...)
 - [skill-proof-assassin-paladin-2026-12-01.md](probes/skill-proof-assassin-paladin-2026-12-01.md): Skill proof: Assassin and Paladin builds, 2026-12-01
 - [skill-proof-barbarian-2026-12-01.md](probes/skill-proof-barbarian-2026-12-01.md): Skill proof: Barbarian frenzy build, 2026-12-01
+- [skill-proof-druid-2026-12-01.md](probes/skill-proof-druid-2026-12-01.md): Skill proof: Druid, 2026-12-01
 - [skill-proof-round2-2026-12-01.md](probes/skill-proof-round2-2026-12-01.md): Skill proof round 2 (CHEATED mechanics rows), 2026-12-01
 - [skill-proof-round3-2026-12-01.md](probes/skill-proof-round3-2026-12-01.md): Skill proof round 3: Necromancer summoner with the minion census, 2026-12-01
 - [sme-necromancer-review-2026-11-27.md](probes/sme-necromancer-review-2026-11-27.md): SME review: Necromancer data built by card necroepic (2026-11-27) (status: current. Advice only, no code run, no game. Tags: SRC (read in this repo, path given), EXP (veteran...)
