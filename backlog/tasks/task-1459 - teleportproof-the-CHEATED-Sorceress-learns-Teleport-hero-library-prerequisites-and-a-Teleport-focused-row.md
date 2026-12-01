@@ -1,10 +1,13 @@
 ---
 id: TASK-1459
-title: 'teleportproof: the CHEATED Sorceress learns Teleport (hero library prerequisites) and a Teleport-focused row'
-status: Proposed
+title: >-
+  teleportproof: the CHEATED Sorceress learns Teleport (hero library
+  prerequisites) and a Teleport-focused row
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T12:53:00Z'
+updated_date: '2026-12-01T15:16:00Z'
 labels:
   - bot
   - bot-fix
