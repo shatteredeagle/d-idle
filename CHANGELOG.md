@@ -8,6 +8,8 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into upd3extract <!--sg:agent/upd3extract-->
+- upd2-fetch: didle update fetch client (slice 2) <!--sg:agent/upd2fetch-->
 - upd1-manifest: rename Source.D2D to Engine (shimcheck), merge main <!--sg:agent/upd1manifest-->
 - Merge branch 'main' into paladinhammer4 <!--sg:agent/paladinhammer4-->
 - Merge branch 'main' into sorcenergy <!--sg:agent/sorcenergy-->

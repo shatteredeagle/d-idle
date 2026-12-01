@@ -32,11 +32,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 67 | 22 | 0 | 0 | 43 | 0 | 2 | 33% | 2026-12-01 | 2 | TASK-1411 sorcnew, TASK-1454 bundleuserdir |
+| (none) no milestone | 68 | 22 | 0 | 0 | 44 | 0 | 2 | 32% | 2026-12-01 | 2 | TASK-1411 sorcnew, TASK-1454 bundleuserdir |
 | m-1 Friends build | 54 | 46 | 0 | 0 | 2 | 0 | 2 | 85% | 2026-12-01 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
 | m-12 Sandboxes and autodeploy | 27 | 21 | 0 | 0 | 5 | 0 | 1 | 78% | 2026-12-01 | 3 | TASK-998 flipwave2 |
 | m-13 Dark ledger | 26 | 9 | 0 | 0 | 0 | 12 | 0 | 35% | 2026-12-01 | 17 | - |
+| m-21 Bot core and arbiter | 133 | 93 | 0 | 0 | 34 | 0 | 3 | 70% | 2026-12-01 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-22 Agency, ladder and epics | 46 | 21 | 0 | 0 | 5 | 0 | 15 | 46% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-23 Lab ops and tooling | 17 | 15 | 0 | 0 | 1 | 0 | 1 | 88% | 2026-12-01 | 3 | TASK-745 mgonejob |
 | m-24 Research and reviews | 54 | 40 | 0 | 0 | 12 | 0 | 1 | 74% | 2026-12-01 | 6 | TASK-1450 standaloneupd |
@@ -48,7 +49,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-15 Town and economy | 57 | 40 | 0 | 0 | 9 | 0 | 4 | 70% | 2026-11-30 | 16 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 85 | 63 | 0 | 0 | 10 | 0 | 11 | 74% | 2026-11-30 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 59 | 53 | 0 | 0 | 4 | 0 | 2 | 90% | 2026-11-30 | 3 | TASK-1334 fam-vaultv, TASK-420 stashany |
-| m-21 Bot core and arbiter | 132 | 93 | 0 | 0 | 33 | 0 | 3 | 70% | 2026-11-30 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 15 | 0 | 0 | 21 | 0 | 0 | 42% | 2026-11-29 | 3 | - |
 | m-11 Legit hero generator and test heroes | 16 | 11 | 0 | 0 | 5 | 0 | 0 | 69% | 2026-11-29 | 1 | - |
