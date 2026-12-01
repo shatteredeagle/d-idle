@@ -24,6 +24,9 @@ type Options struct {
 	// "paladin-normal30". Empty: the default of the character's class (DefaultBuildName). A table for another class than
 	// the character's is refused (ErrWrongClass).
 	Build string
+	// ActiveTable names the free-respec target the hero follows after the reset (hero file `activeTable`); "" or nil
+	// means the table chosen above. It is resolved through RespecStep.After (ResolveActive) before any plan.
+	ActiveTable func() string
 	// Pause is called when the leveler hit something that must stop the bot (a skill-panel read-back that does not
 	// match the plan, no build for the class). The bot should pause; Spend also returns the error. Optional.
 	Pause func(reason string)
@@ -133,6 +136,9 @@ func (l *Leveler) buildFor(p *d2.Player) (*Build, error) {
 	}
 	if b.Class != class {
 		return nil, fmt.Errorf("%w: build %q is for %s, character is a %s", ErrWrongClass, b.Name, b.Class, class)
+	}
+	if l.o.ActiveTable != nil {
+		return ResolveActive(b, l.o.ActiveTable(), class, l.loadBuild)
 	}
 	return b, nil
 }

@@ -166,6 +166,48 @@ func TestBuildTablesConsistent(t *testing.T) {
 				}
 			}
 		}
+		// The path the hero walks after an enabled free respec: the pool, then the target's rows after at_clvl. Findings
+		// carry "src->target" so a ratchet entry names the path, not the target table alone.
+		if rs := b.Respec; rs != nil && rs.To != "" && rs.Enabled != nil && *rs.Enabled {
+			var tb buildTable
+			traw, err := plandata.FS.ReadFile("build-" + rs.To + ".json")
+			if err != nil || json.Unmarshal(traw, &tb) != nil {
+				add(&hits, "respec path %s->%s: target table unreadable", name, rs.To)
+				continue
+			}
+			path := name + "->" + rs.To
+			pts := map[string]int{}
+			for _, s := range rs.Pool {
+				pts[s.Skill] = s.Points
+			}
+			for _, r := range tb.Rows {
+				if r.Clvl <= rs.AtClvl {
+					continue
+				}
+				for _, s := range r.Skills {
+					if s.Points > 0 {
+						pts[s.Skill] += s.Points
+					}
+				}
+				for _, s := range r.Skills {
+					c, ok := caps.Skills[s.Skill]
+					if s.Points <= 0 || !ok || c.Class != class || c.ReqLevel == nil {
+						continue
+					}
+					if r.Clvl < *c.ReqLevel {
+						add(&hits, "respec path %s: clvl %d buys %q before its required level %d", path, r.Clvl, s.Skill, *c.ReqLevel)
+					}
+					for _, pre := range c.ReqSkills {
+						if pts[pre] == 0 {
+							add(&hits, "respec path %s: clvl %d buys %q without its prerequisite %q", path, r.Clvl, s.Skill, pre)
+						}
+					}
+					if limit := min(20, r.Clvl-*c.ReqLevel+1); pts[s.Skill] > limit {
+						add(&capHits, "cap respec path %s clvl %d %q", path, r.Clvl, s.Skill)
+					}
+				}
+			}
+		}
 	}
 	if tables < 20 {
 		t.Fatalf("only %d build tables seen", tables)

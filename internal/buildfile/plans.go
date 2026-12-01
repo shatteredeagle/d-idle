@@ -40,9 +40,7 @@ func ExportPlan(name string, rules Rules) (*Build, []string, error) {
 		return nil, nil, fmt.Errorf("buildfile: plan table %q: %w", name, err)
 	}
 	b, notes := FromRows(lb.Rows, lb.Class, rules)
-	for _, st := range lb.RespecSteps {
-		notes = append(notes, fmt.Sprintf("the free respec step to %q at clvl %d (%s) is not exported; the rows after it are the pre-respec path", st.To, st.AtClvl, st.Difficulty))
-	}
+	notes = append(notes, leveler.RespecNotes(lb)...)
 	if b.Name == "" {
 		b.Name = name
 	}

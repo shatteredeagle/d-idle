@@ -80,6 +80,8 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| respec2 | proposed | - | `internal/d2/respectoken.go`<br>`internal/d2/respectoken_test.go`<br>`internal/points/respecstate.go`<br>`internal/points/respecstate_test.go`<br>`internal/points/store.go`<br>`internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go`<br>`internal/points/desk.go`<br>`internal/leveler/respec_active.go`<br>`internal/leveler/respec_active_test.go`<br>`internal/leveler/respec_buildfor_test.go`<br>`internal/leveler/leveler.go`<br>`cmd/d2bot/autoallocwire.go`<br>`docs/design/respec-2026-11-30.md` | - |
+| respec3 | proposed | - | `internal/leveler/respec.go`<br>`internal/leveler/respec_view.go`<br>`internal/leveler/respec_view_test.go`<br>`internal/plandata/respec_test.go`<br>`internal/plandata/consistency_test.go`<br>`data/build-cap-ratchet.json`<br>`internal/buildfile/plans.go`<br>`internal/buildfile/plans_test.go`<br>`docs/quest.md`<br>`internal/quest/dialog.go`<br>`internal/d2/respectoken.go`<br>`docs/design/respec-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -183,6 +185,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ee3ceb48c 11-30 23:00 `Merge agent/respec3b: Merge branch 'main' into respec3b` (respec3b)
+- cb490fd10 11-30 22:59 `Merge branch 'main' into respec3b` (-)
+- 5fc1537cd 11-30 22:53 `Merge agent/respec2b: respec2b: card branch key, design doc section 10` (respec2b)
 - 821d7c941 11-30 22:35 `Merge agent/respec1b: respec1b: review fixes (B1 design 9, H2 paladin step test, M1 rows after respec checked, M2 export note, L1, card Why)` (respec1b)
 - dd7a78894 11-30 22:22 `Merge agent/cardsweep3b: Merge branch 'main' into cardsweep3b` (cardsweep3b)
 - 91a12c06d 11-30 22:20 `Merge branch 'main' into cardsweep3b` (-)
@@ -190,7 +195,4 @@
 - 541385165 11-30 22:09 `Merge agent/respecgold: Merge branch 'main' into respecgold` (respecgold)
 - 4d5f95597 11-30 22:08 `Merge branch 'main' into respecgold` (-)
 - 4ed0a3895 11-30 22:08 `Merge agent/adrindex: Merge branch 'main' into adrindex` (adrindex)
-- cc8a735a5 11-30 22:06 `Merge branch 'main' into adrindex` (-)
-- 8933286d7 11-30 22:03 `Merge agent/lanefilter: Merge branch 'main' into lanefilter` (lanefilter)
-- 298177630 11-30 22:02 `Merge branch 'main' into lanefilter` (-)
 <!-- statusgen:end -->
