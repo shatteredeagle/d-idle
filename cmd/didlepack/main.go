@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"os/exec"
 	"strings"
 )
 
@@ -18,6 +19,16 @@ type listFlag []string
 
 func (l *listFlag) String() string     { return strings.Join(*l, ",") }
 func (l *listFlag) Set(v string) error { *l = append(*l, v); return nil }
+
+// defaultVersion is what --version defaults to: `git describe` of the current folder (so a tagged checkout gives its
+// tag), "dev" when git or a tag history is not there. The result must still pass the same check as an explicit value.
+func defaultVersion() string {
+	out, err := exec.Command("git", "describe", "--tags", "--always", "--dirty").Output()
+	if v := strings.TrimSpace(string(out)); err == nil && versionRE.MatchString(v) {
+		return v
+	}
+	return "dev"
+}
 
 func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
 
@@ -30,7 +41,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	zipOut := fl.String("zip", "", "also write a deterministic .zip of the folder here (the Windows download)")
 	fl.StringVar(&in.OS, "os", "", "target system: linux (default) or windows (.exe names, DLLs next to d2d.exe)")
 	fl.StringVar(&in.Out, "out", "", "folder to create (must not exist)")
-	fl.StringVar(&in.Version, "version", "", "bundle version, e.g. 0.1.0")
+	fl.StringVar(&in.Version, "version", "", "bundle version, e.g. 0.1.0 (default: git describe of the current folder, else dev). Build didle with the same value: -ldflags \"-X main.bundleVersion=V\" so didle --version agrees with SOURCE.txt and VERSION")
 	fl.StringVar(&in.Didle, "didle", "", "the launcher binary")
 	fl.StringVar(&in.D2Bot, "d2bot", "", "the bot binary")
 	fl.StringVar(&in.D2DView, "d2dview", "", "the tap binary")
@@ -47,6 +58,9 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 64
 	}
 	in.Libs = libs
+	if in.Version == "" {
+		in.Version = defaultVersion()
+	}
 	if err := Assemble(in); err != nil {
 		fmt.Fprintf(stderr, "didlepack: %v\n", err)
 		return 64

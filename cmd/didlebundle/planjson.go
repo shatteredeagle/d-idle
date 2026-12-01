@@ -9,6 +9,7 @@ import (
 // carries what Masked prints, nothing more: tokens are masked and inherited variables are left out. Both children
 // get the same environment, so it is listed once.
 type planJSON struct {
+	Version   string            `json:"version"`
 	Tap       cmdJSON           `json:"tap"`
 	Bot       cmdJSON           `json:"bot"`
 	Env       map[string]string `json:"env"`
@@ -30,7 +31,7 @@ func (p Plan) toJSON() planJSON {
 		env[kv[0]] = kv[1]
 	}
 	c := func(c Cmd) cmdJSON { return cmdJSON{c.Name, c.Path, c.Args} }
-	return planJSON{Tap: c(p.Tap), Bot: c(p.Bot), Env: env, Sock: p.Sock, Ctl: p.Ctl, Dashboard: p.Dashboard, TokenFile: p.TokenFile}
+	return planJSON{Version: VersionLine(), Tap: c(p.Tap), Bot: c(p.Bot), Env: env, Sock: p.Sock, Ctl: p.Ctl, Dashboard: p.Dashboard, TokenFile: p.TokenFile}
 }
 
 // WriteJSON writes the masked plan as indented JSON.
