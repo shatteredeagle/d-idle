@@ -200,8 +200,10 @@ docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/ready-audit.md  live-agent  ready-audit
+docs/probes/skill-proof-assassin-paladin-2026-12-01.md  credit-runner  skpassa
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/sorceress-newbuild-2026-11-30.md  live-agent  sorcnew
+docs/probes/test-characters.md  credit-runner  skpassa
 docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
@@ -234,6 +236,7 @@ internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
+tools/provingground/golden/  credit-runner  skpassa
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
@@ -259,7 +262,9 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
+tools/provingground/scenarios/skpassa.json  credit-runner  skpassa
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
+tools/provingground/scenarios/tiers.json  credit-runner  skpassa
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/tester-pack.sh  credit-runner  testerpack
