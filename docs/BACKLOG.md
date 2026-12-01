@@ -1895,6 +1895,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - respecgate2: gold respec has no unlock gate (section 8 update) (TASK-1432, merged 2026-11-30, acceptance 1 of 1): Docs only; section 8 updated (no gate, alternatives rejected). Not verified live (design doc). <!--sg:agent/respecgate2-->
 - agent/cardsweep3b: Merge branch 'main' into cardsweep3b (merged 2026-11-30) <!--sg:agent/cardsweep3b-->
 - respec1: free respec schema, validation and planner (slice 1, offline) (TASK-1430, merged 2026-11-30, acceptance 3 of 3): Slice 1 offline: respec schema (difficulty, to, pool, stats, enabled) in leveler.ParseBuild, Build.NextRespec (token, lock, never-go-back), Sorceress fire to Blizzard at clvl 26 data, Paladin unaffected. ... <!--sg:agent/respec1b-->
+- respec2: free respec token reader, hero state and table resolution (slice 2, offline) (TASK-1433, merged 2026-11-30, acceptance 3 of 3): Slice 2 offline: quest word 41 token reader (d2.ReadRespecToken, fallback probe interface), hero file activeTable/freeRespecs/respecIntent with restart resume, leveler.ResolveActive used by buildFor, the allocator and the Points page. ... <!--sg:agent/respec2b-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
