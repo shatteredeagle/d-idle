@@ -16,7 +16,7 @@ card: "bundleargs"
 branch: agent/bundleargs
 lane: next
 owns:
-  - "cmd/didlebundle"
+  - "cmd/didlebundle/"
   - "docs/standalone-bundle.md"
 exclusive: []
 contracts: []
