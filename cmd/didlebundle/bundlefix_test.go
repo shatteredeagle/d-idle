@@ -50,7 +50,7 @@ func TestFirstRunStillPrompts(t *testing.T) {
 
 func TestDryRunPrintsOnlyWhatIsAdded(t *testing.T) {
 	d, _, out, _, game := setupMachine(t)
-	d.Environ = []string{"PATH=/bin", "HOME=/home/x", "D2_INHERITED=keep", "XDG_RUNTIME_DIR=/run/x", "SECRET_THING=abc"}
+	d.Environ = []string{"PATH=/bin", "HOME=/users/x", "D2_INHERITED=keep", "XDG_RUNTIME_DIR=/run/x", "SECRET_THING=abc"}
 	if rc := run(context.Background(), []string{"--game", game, "--name", "Zapp", "--class", "4", "--dry-run"}, d); rc != exitOK {
 		t.Fatalf("rc %d", rc)
 	}
