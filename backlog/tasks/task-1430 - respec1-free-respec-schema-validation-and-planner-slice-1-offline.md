@@ -17,6 +17,7 @@ branch: agent/respec1
 lane: next
 ship: on
 evidence: "go test ./internal/leveler ./internal/plandata: TestRespec*"
+result: "Slice 1 offline: respec schema (difficulty, to, pool, stats, enabled) in leveler.ParseBuild, Build.NextRespec (token, lock, never-go-back), Sorceress fire to Blizzard at clvl 26 data, Paladin unaffected. Tests: go test -p 1 ./internal/leveler ./internal/plandata. Not verified live; no game driver."
 owns:
   - "internal/leveler/respec.go"
   - "internal/leveler/respec_test.go"
@@ -39,17 +40,17 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Schema parse and validation, narrow (Sorceress fire to Blizzard)
-- [ ] #2 Planner emits the respec step by clvl, token and lock rule
-- [ ] #3 Second build without a respec row is unaffected
+- [x] #1 Schema parse and validation, narrow (Sorceress fire to Blizzard)
+- [x] #2 Planner emits the respec step by clvl, token and lock rule
+- [x] #3 Second build without a respec row is unaffected
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->

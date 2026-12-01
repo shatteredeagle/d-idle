@@ -23,7 +23,7 @@ func TestRespecStepParse(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(b.RespecSteps) != 1 || b.Respec != 3 {
+	if len(b.RespecSteps) != 1 || b.Respec != 0 {
 		t.Fatalf("steps %+v respec %d", b.RespecSteps, b.Respec)
 	}
 	s := b.RespecSteps[0]

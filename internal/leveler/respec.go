@@ -51,7 +51,9 @@ func parseRespec(rb *rawBuild, out *Build) error {
 	if rb.Respec != nil && len(rb.RespecSteps) > 0 {
 		return fmt.Errorf("build %s: %w", rb.Build, ErrRespecBoth)
 	}
-	if rb.Respec != nil {
+	// A step with a target lives only in RespecSteps: Respec/RespecPool describe an in-path respec (one table, rows
+	// after the reset continue the same table), which is not what `to` means (buildfile.CheckTable reads them so).
+	if rb.Respec != nil && rb.Respec.To == "" {
 		out.Respec = rb.Respec.AtClvl
 		for _, s := range rb.Respec.Pool {
 			out.RespecPool = append(out.RespecPool, SkillPts{Skill: s.Skill, Points: s.Points})
@@ -78,9 +80,6 @@ func parseRespec(rb *rawBuild, out *Build) error {
 		}
 		seen[st.Difficulty] = true
 		out.RespecSteps = append(out.RespecSteps, st)
-	}
-	if len(out.RespecSteps) > 0 {
-		out.Respec = out.RespecSteps[0].AtClvl
 	}
 	return nil
 }
