@@ -1892,6 +1892,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - lanefilter: plan.py next lane excludes merged cards (TASK-1429, merged 2026-11-30, acceptance 3 of 3): plan.py next lane drops cards named by a merge commit on the ref; new merged lane; test_plan.py covers it (offline, not live) <!--sg:agent/lanefilter-->
 - adrindex: ADR 0032 index line and respec decision log (TASK-1428, merged 2026-11-30, acceptance 2 of 2): Index line and Decision log added; docs only, not live. <!--sg:agent/adrindex-->
 - respecgold: gold respec as an earned meta unlock (addendum) (TASK-1431, merged 2026-11-30, acceptance 1 of 1): Section 8 added to docs/design/respec-2026-11-30.md: gate, cost curve, counters, D4/D2, alternatives; docs only, not verified live <!--sg:agent/respecgold-->
+- respecgate2: gold respec has no unlock gate (section 8 update) (TASK-1432, merged 2026-11-30, acceptance 1 of 1): Docs only; section 8 updated (no gate, alternatives rejected). Not verified live (design doc). <!--sg:agent/respecgate2-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
