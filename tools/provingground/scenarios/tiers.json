@@ -1535,6 +1535,16 @@
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.druid-tornado-cheated": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.druid-fire-cheated": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
   }
  }
 }

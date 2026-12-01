@@ -1,0 +1,183 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "loadout.druid-tornado-cheated",
+   "title": "CHEATED clvl 30 Druid plays druid_tornado_endgame90: Tornado, Cyclone Armor, Raven, Spirit Wolf, Oak Sage, mechanics only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Druid"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     }
+    ],
+    "gold": 30000,
+    "stats": [
+     {
+      "stat": 9,
+      "value": 60160
+     },
+     {
+      "stat": 8,
+      "value": 60160
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "campaign",
+    "build": "druid_tornado_endgame90",
+    "knobs": {
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 150
+   },
+   "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpdruid): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, 30000 gold, max mana 235 (debug stat 9 and 8); CHEATED, mechanics only.",
+   "notes": "Card skpdruid. The table at clvl 30 holds Raven, Spirit Wolf, Oak Sage, Arctic Blast, Cyclone Armor, Twister, Tornado (quest points Den, Radament, Izual per the table). Twister and Arctic Blast are fallbacks below the Tornado band (minLevel 24), so they are not asserted; Hurricane (buff) and Summon Grizzly/Fenris/Heart of Wolverine/Spirit of Barbs are in no row to clvl 30 and stay unproven here.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=druid_tornado_endgame90",
+     "min": 1,
+     "why": "the build"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Tornado\\b",
+     "min": 1,
+     "why": "skill Tornado: a kill while it was the last cast (bot's combat kill line)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Cyclone Armor\\b",
+     "min": 1,
+     "why": "skill Cyclone Armor: the bot's buff line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat summon .*skill=Raven\\b",
+     "min": 1,
+     "why": "skill Raven: the bot's summon line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat summon .*skill=Summon Spirit Wolf\\b",
+     "min": 1,
+     "why": "skill Summon Spirit Wolf: the bot's summon line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat summon .*skill=Oak Sage\\b",
+     "min": 1,
+     "why": "skill Oak Sage: the bot's summon line"
+    },
+    {
+     "kind": "minions_at_least",
+     "min": 2,
+     "why": "engine census (debug minions): the pack stands at the end"
+    }
+   ],
+   "needs": [
+    "lab-verbs-attach",
+    "read.minions"
+   ]
+  },
+  {
+   "id": "loadout.druid-fire-cheated",
+   "title": "CHEATED clvl 30 Druid plays druid_fire_normal30: Eruption, mechanics only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Druid"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     }
+    ],
+    "gold": 30000,
+    "stats": [
+     {
+      "stat": 9,
+      "value": 60160
+     },
+     {
+      "stat": 8,
+      "value": 60160
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "campaign",
+    "build": "druid_fire_normal30",
+    "knobs": {
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 150
+   },
+   "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpdruid): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, 30000 gold, max mana 235 (debug stat 9 and 8); CHEATED, mechanics only.",
+   "notes": "Card skpdruid. At clvl 30 the band casts Eruption first; Firestorm and Molten Boulder are fallbacks and are not asserted (the log reports them if they land). The table buys no Cyclone Armor and no summons, so those skills are not provable with this row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=druid_fire_normal30",
+     "min": 1,
+     "why": "the build"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Eruption\\b",
+     "min": 1,
+     "why": "skill Eruption: a kill while it was the last cast (bot's combat kill line)"
+    }
+   ],
+   "needs": []
+  }
+ ]
+}
