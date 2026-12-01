@@ -1251,6 +1251,10 @@
   {
    "table": "necromancer_summoner_ce1",
    "reason": "experimental opt-in pair table for the Corpse Explosion points test (card necrocorpse); not a player build"
+  },
+  {
+   "table": "sorceress_normal30_energy",
+   "reason": "experimental opt-in variant of sorceress_normal30 with Energy at clvl 5 to 16 (card sorcenergy, trial of F1); not a player build"
   }
  ]
 }

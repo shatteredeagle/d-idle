@@ -158,3 +158,42 @@ func TestSorceressNormal30AgainstRealTables(t *testing.T) {
 		}
 	}
 }
+
+// The energy variant (trial of F1, 2026-12-01) differs from the default only in stats: same skills, 24 Energy points
+// at clvl 5 to 16, and the stat total per level unchanged. The default stays Energy-free.
+func TestSorcNormal30EnergyVariant(t *testing.T) {
+	d, err := leveler.LoadBuild(sorcNormal30, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	e, err := leveler.LoadBuild("sorceress_normal30_energy", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if e.Class != d.Class || e.Combat != d.Combat || len(e.Rows) != len(d.Rows) {
+		t.Fatalf("variant shape differs: %q %q %d rows", e.Class, e.Combat, len(e.Rows))
+	}
+	energy := 0
+	for i, r := range e.Rows {
+		if !reflect.DeepEqual(r.Skills, d.Rows[i].Skills) {
+			t.Errorf("clvl %d skills differ from the default", r.Clvl)
+		}
+		if sum(r.Attr) != sum(d.Rows[i].Attr) {
+			t.Errorf("clvl %d stat total %d, default %d", r.Clvl, sum(r.Attr), sum(d.Rows[i].Attr))
+		}
+		energy += r.Attr[leveler.Ene]
+		if d.Rows[i].Attr[leveler.Ene] != 0 {
+			t.Errorf("default gained Energy at clvl %d", r.Clvl)
+		}
+	}
+	if energy != 24 {
+		t.Errorf("variant spends %d Energy, want 24", energy)
+	}
+}
+
+func sum(a [4]int) (n int) {
+	for _, v := range a {
+		n += v
+	}
+	return n
+}
