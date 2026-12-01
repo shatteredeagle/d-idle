@@ -1,10 +1,13 @@
 ---
 id: TASK-1461
-title: 'teleportnav: Teleport hop casts by skill id on d2d (key plus pixel click never cast it)'
-status: Proposed
+title: >-
+  teleportnav: Teleport hop casts by skill id on d2d (key plus pixel click never
+  cast it)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T15:09:00Z'
+updated_date: '2026-12-01T15:31:00Z'
 labels:
   - bot
   - bot-fix

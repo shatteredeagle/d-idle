@@ -1,0 +1,103 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "loadout.sorceress-energy-fresh",
+   "title": "Fresh Sorceress plays the energy variant build from clvl 1 (trial of F1), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/nav/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     12
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    },
+    "build": "sorceress_normal30_energy"
+   },
+   "budget": {
+    "virtual_min": 1800,
+    "wall_min": 600
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Sorceress profile the plan table selects (sorceress/cold, the shipped example). Not CHEATED if no_writes holds.",
+   "notes": "Energy variant trial (docs/probes/sorceress-energy-trial-2026-12-01.md): same row as loadout.sorceress-example-fresh but trigger.build selects sorceress_normal30_energy. Compare, do not gate.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*combatProfile=sorceress/cold.*levelerBuild=sorceress[-_]normal30[-_]energy",
+     "min": 1,
+     "why": "the class default table and the profile it selects (the shipped example)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Charged Bolt\\b",
+     "min": 1,
+     "why": "skill Charged Bolt (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Frozen Armor\\b",
+     "min": 1,
+     "why": "skill Frozen Armor (upkeep, self, state): the bot's own buff line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Frost Nova\\b",
+     "min": 1,
+     "why": "skill Frost Nova (damage, self, tap: nova): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Ice Bolt\\b",
+     "min": 1,
+     "why": "skill Ice Bolt (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Ice Blast\\b",
+     "min": 1,
+     "why": "skill Ice Blast (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Glacial Spike\\b",
+     "min": 1,
+     "why": "skill Glacial Spike (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Energy Shield\\b",
+     "min": 1,
+     "why": "skill Energy Shield (upkeep, self, state): the bot's own buff line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^(combat move .*\\bskill=Teleport\\b|nav teleport aimed=)",
+     "min": 1,
+     "why": "skill Teleport (move): the combat move line, or the nav hop line (the first hop that moved in a level logs at info since card nav-tele-info)"
+    }
+   ]
+  }
+ ]
+}
