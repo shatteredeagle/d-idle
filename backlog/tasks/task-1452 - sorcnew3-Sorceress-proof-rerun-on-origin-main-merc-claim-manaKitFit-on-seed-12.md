@@ -1,10 +1,13 @@
 ---
 id: TASK-1452
-title: 'sorcnew3: Sorceress proof rerun on origin/main (merc claim, manaKitFit on, seed 12)'
-status: Proposed
+title: >-
+  sorcnew3: Sorceress proof rerun on origin/main (merc claim, manaKitFit on,
+  seed 12)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T08:32:00Z'
+updated_date: '2026-12-01T15:21:00Z'
 labels:
   - bot
   - probe

@@ -82,7 +82,6 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
-| sorcnew3 | proposed | - | `docs/probes/sorceress-rerun3-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | teleportnav | proposed | - | `docs/probes/teleport-nav-2026-12-01.md`<br>`cmd/d2bot/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
