@@ -27,7 +27,7 @@ UNVERIFIED until the drill: that a real start reaches the hero in town, how long
 Everything the launcher makes goes in `data/` inside the bundle folder (move it with `--data DIR` or the `DIDLE_DATA` variable):
 
 - `didle.json`: your remembered settings.
-- `instances/...`: the hero save (`<name>.d2s`) and game config under it.
+- `instances/...`: the engine's own files and game config under it. On Windows the engine saves heroes (`<name>.d2s`) to `Documents\My Games\d2d\save` of the Windows user, not into the bundle folder (VERIFIED LIVE 2026-12-01, [drill 2](probes/bundle-windows-drill2-2026-12-01.md)): back that folder up too.
 - `logs/`: one log per helper (`d2bot.log`, `d2dview.log`, engine log).
 - `watch.token`: the dashboard token. `patch/` and `game/`: only if you used the download or a zip.
 - `didle.lock`, `state.json`: present only while running.
