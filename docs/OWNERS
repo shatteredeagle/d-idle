@@ -207,6 +207,7 @@ docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/sorceress-merc-2026-12-01.md  credit-runner  sorcmerc
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
 docs/t0-variants.md  credit-runner  qdensity
@@ -214,9 +215,12 @@ docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
+internal/bot/leveling.go  credit-runner  sorcmerc
+internal/bot/roguclaim_test.go  credit-runner  sorcmerc
 internal/bot/routeguard.go  credit-runner  sorcmana
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
+internal/bot/runner.go  credit-runner  sorcmerc
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
