@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- TASK-1454: card state (DoD ticked, partial for the Windows drill) <!--sg:agent/bundleuserdir-->
 - Merge branch 'main' into didleversion <!--sg:agent/didleversion-->
 - Merge branch 'main' into standaloneupd <!--sg:agent/standaloneupd-->
 - Merge branch 'main' into sorcmerc <!--sg:agent/sorcmerc-->
