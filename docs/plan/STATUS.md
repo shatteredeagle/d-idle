@@ -80,6 +80,7 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| respec1 | proposed | - | `internal/leveler/respec.go`<br>`internal/leveler/respec_test.go`<br>`internal/leveler/build.go`<br>`internal/plandata/build-sorceress_fire_normal30.json`<br>`internal/plandata/respec_test.go`<br>`internal/plandata/consistency_test.go`<br>`docs/design/respec-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -183,6 +184,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 821d7c941 11-30 22:35 `Merge agent/respec1b: respec1b: review fixes (B1 design 9, H2 paladin step test, M1 rows after respec checked, M2 export note, L1, card Why)` (respec1b)
 - dd7a78894 11-30 22:22 `Merge agent/cardsweep3b: Merge branch 'main' into cardsweep3b` (cardsweep3b)
 - 91a12c06d 11-30 22:20 `Merge branch 'main' into cardsweep3b` (-)
 - 0ab94fcde 11-30 22:17 `Merge agent/respecgate2: respecgate2: gold respec has no unlock gate (design section 8)` (respecgate2)
@@ -192,5 +194,4 @@
 - cc8a735a5 11-30 22:06 `Merge branch 'main' into adrindex` (-)
 - 8933286d7 11-30 22:03 `Merge agent/lanefilter: Merge branch 'main' into lanefilter` (lanefilter)
 - 298177630 11-30 22:02 `Merge branch 'main' into lanefilter` (-)
-- 153e65401 11-30 22:00 `Merge agent/cardsweep2: cardsweep2: close or park 10 next-lane cards whose work is merged; live-only boxes to docs/live-checks.md` (cardsweep2)
 <!-- statusgen:end -->
