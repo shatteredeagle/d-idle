@@ -1,0 +1,46 @@
+---
+id: TASK-1452
+title: 'sorcnew3: Sorceress proof rerun on origin/main (merc claim, manaKitFit on, seed 12)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-01T08:32:00Z'
+labels:
+  - bot
+  - probe
+milestone: m-26
+dependencies: []
+priority: medium
+ordinal: 679000
+card: "sorcnew3"
+branch: agent/sorcnew3
+lane: next
+owns:
+  - "docs/probes/sorceress-rerun3-2026-12-01.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Run armed (waiter, 23:00 EST, seed 12, nice 19, D2SCEN_KNOBS route.manaKitFit=1) and the stub written
+- [ ] #2 After the run: the checklist lines grepped and recorded in the doc (writes after start 0)
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Tests run and named in result: (the exact commands)
+- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
+- [ ] #4 result: line filled
+- [ ] #5 evidence: line names the log line, scenario or drill
+- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+<!-- DOD:END -->
