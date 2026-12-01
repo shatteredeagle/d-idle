@@ -1,6 +1,6 @@
 ---
 id: TASK-1458
-title: 'windrill3: Windows drill 3 of the bundle (D2D_USER_DIR) on Venus'
+title: 'windrill3: Windows drill 3 of the bundle (D2D_USER_DIR) on the test PC'
 status: Proposed
 assignee:
   - credit-runner
