@@ -32,7 +32,7 @@ Everything the launcher makes goes in `data/` inside the bundle folder (move it 
 - `watch.token`: the dashboard token. `patch/` and `game/`: only if you used the download or a zip.
 - `didle.lock`, `state.json`: present only while running.
 
-Back up `data/` to keep your hero. UNVERIFIED until the drill: that the hero save survives stop and restart, and that nothing is written into your game folder (the launcher itself never writes there; whether the engine does is an open question).
+On Windows the hero save is not in `data/`: d2d writes it to `Documents\My Games\d2d\save` of your Windows user (`<name>.d2s`); back up that folder, and `data/` for the rest. On Linux back up `data/`. UNVERIFIED until the drill: that the hero save survives stop and restart, and that nothing is written into your game folder (the launcher itself never writes there; whether the engine does is an open question).
 
 ## The dashboard and who can reach it
 
@@ -66,6 +66,7 @@ Real messages from the launcher (prefixed `didle:`). Exit code 64 means your set
 | `Problems with: <file>...` / `... is missing` / `looks incomplete` | Copy the named file again from your classic install. |
 | `Patch_D2.mpq is not a known 1.14d file. Patch the game to 1.14d...` | Patch your own game, or use `--offer-patch`. `--ignore-version` continues at your own risk. |
 | `All required game files are present, but the version cannot be confirmed.` | A warning; you may continue. Quote the fingerprint it prints in a bug report if the hero misbehaves. |
+| `the bundle folder path is too long for Windows` | Unpack the bundle in a shorter folder, for example `C:\didle`. The engine cannot start when a file path passes about 259 characters. |
 | `another didle is already running on this data folder` | Stop the other one, or use `--data` for a second. |
 | `access "tailscale": no Tailscale address ... was found` | Install Tailscale and sign in, or use loopback. |
 | `access "lan": several private interfaces found: ...; pick one with --iface NAME` | Add `--iface NAME`. |

@@ -6,6 +6,7 @@ import (
 	"io"
 	"log/slog"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -97,6 +98,27 @@ func TestSuperviseDoesNotRestartDeliberateFatal(t *testing.T) {
 	s, att, _ = testSup([]int{exitStorm, 0}, 10)
 	if c := s.loop(context.Background()); c != 0 || len(*att) != 2 {
 		t.Fatalf("a panic storm must be restarted: code %d attempts %v", c, *att)
+	}
+}
+
+func TestSuperviseGivesUpOnRepeatedStartupExit(t *testing.T) {
+	s, att, _ := testSup([]int{exitStartup}, 10)
+	if c := s.loop(context.Background()); c != exitStartup || len(*att) != maxStartupExits {
+		t.Fatalf("code %d attempts %v", c, *att)
+	}
+	// an unrelated failure in between resets the streak
+	s, att, _ = testSup([]int{exitStartup, exitStartup, 1, exitStartup, exitStartup, 0}, 10)
+	if c := s.loop(context.Background()); c != 0 || len(*att) != 6 {
+		t.Fatalf("code %d attempts %v", c, *att)
+	}
+}
+
+func TestStartupHint(t *testing.T) {
+	if h := startupHint("exit status 3221225734"); !strings.Contains(h, "too long") {
+		t.Errorf("hint %q", h)
+	}
+	if h := startupHint("exit status 1"); !strings.Contains(h, "d2d.out") {
+		t.Errorf("hint %q", h)
 	}
 }
 

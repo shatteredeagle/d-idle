@@ -60,6 +60,8 @@ type deps struct {
 	Interactive    bool                    // Stdin is a terminal: the wizard may start by itself on a first run
 	Home           string
 	GOOS           string
+	SaveDirs       []string    // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
+	PatchSrc       PatchSource // the pinned patch (zero: DefaultPatchSource)
 }
 
 func realDeps() deps {
@@ -84,6 +86,7 @@ func realDeps() deps {
 		},
 		Tick:  func() <-chan time.Time { return time.After(250 * time.Millisecond) },
 		Stdin: os.Stdin, Interactive: isTerminal(os.Stdin), GOOS: runtime.GOOS, Home: home(),
+		SaveDirs: EngineSaveDirs(runtime.GOOS, os.Getenv, documentsFolder()),
 	}
 }
 
@@ -136,9 +139,17 @@ func run(ctx context.Context, args []string, d deps) int {
 	}
 
 	root := filepath.Dir(d.Exe)
-	l, err := FindLayoutOS(os.DirFS(root), root, firstNonEmpty(d.GOOS, runtime.GOOS))
+	goos := firstNonEmpty(d.GOOS, runtime.GOOS)
+	l, err := FindLayoutOS(os.DirFS(root), root, goos)
 	if err != nil {
 		return fail(exitSetup, "%v", err)
+	}
+	if err := CheckBundlePath(os.DirFS(root), root, goos); err != nil {
+		return fail(exitSetup, "%v", err)
+	}
+	patchSrc := d.PatchSrc
+	if patchSrc.SHA256 == "" {
+		patchSrc = DefaultPatchSource
 	}
 	if *data != "" {
 		if l.Data, err = filepath.Abs(*data); err != nil {
@@ -215,10 +226,15 @@ func run(ctx context.Context, args []string, d deps) int {
 		info = d.Stderr // stdout carries the JSON only
 	}
 	fmt.Fprintf(info, "game folder: %s (%s)\n", rep.Verdict, rep.Summary)
-	if !rep.Launchable(*ignore) {
+	// A verified patch installer in the data folder replaces the folder's own Patch_D2.mpq as the version (patchuse.go).
+	patched := rep.Verdict == VerdictWrongVersion && PatchVerified(l.Data, patchSrc)
+	if patched {
+		fmt.Fprintf(info, "the pinned 1.14d patch installer in %s is used as the patch layer\n", PatchDir(l.Data))
+	}
+	if !rep.Launchable(*ignore || patched) {
 		return fail(exitSetup, "%s", rep.Fix)
 	}
-	if rep.Verdict != VerdictOK {
+	if rep.Verdict != VerdictOK && !patched {
 		fmt.Fprintf(info, "warning: %s Patch_D2.mpq fingerprint %s\n", rep.Fix, rep.SHA256)
 	}
 	gameDir := filepath.Join(set.Game, rep.Sub)
@@ -230,7 +246,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	if err != nil {
 		return fail(exitSetup, "%v", err)
 	}
-	saved := HasSave(os.DirFS(l.Data), set.Name)
+	saved := HasSave(os.DirFS(l.Data), set.Name) || HasEngineSave(d.SaveDirs, set.Name)
 	runDir := RunDir(d.Getenv, d.Tmp, d.UID, l.Data)
 	ports, err := PickPorts(d.Listen)
 	if err != nil {

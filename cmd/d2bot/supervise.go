@@ -73,6 +73,7 @@ type supervisor struct {
 func (s *supervisor) loop(ctx context.Context) int {
 	var restarts []time.Time
 	wait := s.base
+	startupExits := 0
 	for attempt := 0; ; attempt++ {
 		t0 := s.now()
 		code := s.run(ctx, attempt)
@@ -90,6 +91,15 @@ func (s *supervisor) loop(ctx context.Context) int {
 		}
 		if s.now().Sub(t0) >= s.minRun {
 			wait = s.base
+		}
+		if code == exitStartup {
+			if startupExits++; startupExits >= maxStartupExits {
+				s.log.Error("supervise: d2d dies before it starts, again and again; giving up (see d2d.out in the logs folder, and the exit message above)", "times", startupExits)
+				fmt.Fprintln(os.Stderr, "d2bot: d2d ended during startup", startupExits, "times in a row; not trying again. Look at d2d.out in the logs folder.")
+				return code
+			}
+		} else {
+			startupExits = 0
 		}
 		keep := restarts[:0]
 		for _, t := range restarts {
@@ -115,7 +125,22 @@ const (
 	exitStorm = 4
 	// exitStalled: the campaign made no progress through a warning and a fresh game (bot.ErrCampaignStalled); restarted like exitStorm.
 	exitStalled = 5
+	// exitStartup: d2d ended before it answered (d2denv.ErrStartupExit). Restarted a few times, then the supervisor gives up.
+	exitStartup = 6
 )
+
+// maxStartupExits is how many children in a row may end with exitStartup before the supervisor stops: the same cause
+// (a bundle path over the Windows limit, a missing DLL) would only repeat, silently, for the hour cap.
+const maxStartupExits = 3
+
+// startupHint names the usual cause of a d2d that dies at once. 3221225734 is 0xC0000106 STATUS_NAME_TOO_LONG, which
+// the Windows drill met (V live, docs/probes/bundle-windows-drill2-2026-12-01.md).
+func startupHint(state string) string {
+	if strings.Contains(state, "3221225734") || strings.Contains(strings.ToLower(state), "c0000106") {
+		return "; a file name is too long for Windows: unpack the bundle in a folder with a shorter path (for example C:\\didle)"
+	}
+	return "; see d2d.out in the logs folder"
+}
 
 // exitError makes main exit with a specific code.
 type exitError struct {

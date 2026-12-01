@@ -300,6 +300,9 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	}
 	e := be.Env
 	if err := be.Start(ctx, 0); err != nil {
+		if errors.Is(err, d2denv.ErrStartupExit) {
+			return &exitError{exitStartup, fmt.Errorf("d2d: %w%s", err, startupHint(err.Error()))}
+		}
 		return fmt.Errorf("d2d: %w", err)
 	}
 	if o.managed {
@@ -593,7 +596,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	sd := shutdownSeq{
 		stopBot:    func() { m.Stop() },
 		settled:    runner.Settled,
-		settleWait: bot.SignalSettleWait,
+		settleWait: settleWait(bot.SignalSettleWait),
 		summary:    func() { logSummary(log, m, runner) },
 		stopRunner: stopRunner,
 		runnerDone: func() { waitClosed(runnerFinished, bot.RunnerDoneWait) },

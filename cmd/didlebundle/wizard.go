@@ -201,6 +201,7 @@ type Wizard struct {
 	Tables     Tables                 // game file rules
 	Classes    []Class                // from LoadClasses
 	DefaultCls string                 // class id
+	SaveDirs   []string               // engine save folders outside Data (EngineSaveDirs)
 	OfferPatch bool                   // --offer-patch: a wrong_version folder may be offered the vendor patch
 	Patch      PatchSource            // where the patch is
 	Download   func(context.Context, PatchSource, string) (string, error)
@@ -260,7 +261,9 @@ func (w *Wizard) hero(ctx context.Context, set Settings) (Settings, error) {
 		return set, err
 	}
 	set.Game = game
-	saved := func(name string) bool { return name != "" && HasSave(os.DirFS(w.Data), name) }
+	saved := func(name string) bool {
+		return name != "" && (HasSave(os.DirFS(w.Data), name) || HasEngineSave(w.SaveDirs, name))
+	}
 	if ValidName(set.Name) == nil && saved(set.Name) {
 		w.say("Hero %s has a saved game and will be loaded.", set.Name)
 		return set, nil
@@ -339,8 +342,10 @@ func (w *Wizard) chooseGame(ctx context.Context, current string) (string, error)
 			return abs, nil
 		}
 		w.say("%s", r.Fix)
-		if r.Verdict == VerdictWrongVersion && w.OfferPatch {
-			w.offerPatch(ctx)
+		if r.Verdict == VerdictWrongVersion && w.OfferPatch && w.offerPatch(ctx) {
+			// The installer is the patch layer now, so the folder's own Patch_D2.mpq no longer decides (patchuse.go).
+			w.say("The folder is accepted with the downloaded patch.")
+			return abs, nil
 		}
 	}
 	return "", errors.New("no usable game folder was chosen; run the setup again with the folder of your classic Diablo II 1.14d install")
@@ -390,25 +395,26 @@ func (w *Wizard) unpack(zipPath string) (string, error) {
 }
 
 // offerPatch is the only caller of the download. It needs --offer-patch and the typed word.
-func (w *Wizard) offerPatch(ctx context.Context) {
+func (w *Wizard) offerPatch(ctx context.Context) bool {
 	if err := w.Patch.validate(); err != nil {
 		w.say("Patch download: %v", err)
 		w.say("%s", ManualPatchMessage(DefaultPatchSource, w.Data))
-		return
+		return false
 	}
 	w.say("The official patch can be downloaded from the vendor's server (%s). Nothing is sent but the request.", hostOf(w.Patch.URL))
 	line, err := w.ask(fmt.Sprintf("Type %q to download it now, or press Enter to skip:", ConfirmWord))
 	if !Confirm(line, err) {
 		w.say("Skipped; nothing was downloaded.")
-		return
+		return false
 	}
 	p, err := w.Download(ctx, w.Patch, PatchDir(w.Data))
 	if err != nil {
 		w.say("Download failed: %v", err)
 		w.say("%s", ManualPatchMessage(w.Patch, w.Data))
-		return
+		return false
 	}
 	w.say("Saved %s after checking its fingerprint. Your game folder was not changed; the launcher hands it to the game engine by itself.", p)
+	return true
 }
 
 func hostOf(u string) string {
@@ -489,7 +495,7 @@ func newWizard(d deps, data string, t Tables, offer bool) (*Wizard, error) {
 		return nil, err
 	}
 	return &Wizard{
-		In: bufio.NewReader(d.Stdin), Out: d.Stdout, Data: data, Candidates: CandidateDirs(d.GOOS, d.Home),
+		In: bufio.NewReader(d.Stdin), Out: d.Stdout, Data: data, SaveDirs: d.SaveDirs, Candidates: CandidateDirs(d.GOOS, d.Home),
 		Open:   func(dir string) fs.FS { return os.DirFS(dir) },
 		IsDir:  func(p string) bool { fi, err := os.Stat(p); return err == nil && fi.IsDir() },
 		IsFile: func(p string) bool { fi, err := os.Stat(p); return err == nil && fi.Mode().IsRegular() },
