@@ -332,6 +332,7 @@ type loopState struct {
 	questTries      map[string]int // sweeps that ended with the quest objective still open
 	hold            areaHold       // hysteresis of the planner's area choice
 	claimSkipUntil  time.Time      // no claim trip before this (the last one failed)
+	rogueClaimUntil time.Time      // no free Rogue claim before this (rogueClaimStep)
 	respec          respecState    // the free Akara respec chore (respec.go)
 	beltFillNext    time.Time      // no belt fill attempt before this
 	diffBan         map[string]time.Time
