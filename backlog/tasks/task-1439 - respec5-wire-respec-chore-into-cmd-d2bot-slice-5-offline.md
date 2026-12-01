@@ -1,10 +1,11 @@
 ---
 id: TASK-1439
 title: 'respec5: wire respec chore into cmd/d2bot (slice 5, offline)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T04:02:00Z'
+updated_date: '2026-12-01T04:40:00Z'
 labels:
   - bot
   - feature
