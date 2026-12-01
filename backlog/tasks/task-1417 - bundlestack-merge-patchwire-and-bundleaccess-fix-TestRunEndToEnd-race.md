@@ -1,10 +1,11 @@
 ---
 id: TASK-1417
 title: 'bundlestack: merge patchwire and bundleaccess, fix TestRunEndToEnd race'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T23:27:00Z'
+updated_date: '2026-11-30T23:46:00Z'
 labels:
   - container
   - bug
