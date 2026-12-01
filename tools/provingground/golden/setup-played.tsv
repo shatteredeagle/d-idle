@@ -33,6 +33,7 @@ evid.missile-dodge	Paladin	30	0	0	Blessed Hammer	left	33	df9950d54805
 evid.missile-dodge	Sorceress	30	0	0	Blizzard	left	32	48ab0ff461a8
 loadout.paladin-hammerdin-late-cheated	Paladin	30	0	0	Blessed Hammer	left	33	ccd43a8dce0d
 loadout.sorceress-blizzard-late-cheated	Sorceress	30	0	0	Blizzard	right	32	42b9dc78f352
+loadout.sorceress-teleport-cheated	Sorceress	30	0	0	Blizzard	right	32	746f50384a0e
 necro.act1-andariel	Necromancer	26	0	0	Attack	left	29	9516ed641a53
 necro.act1-stage1	Necromancer	16	0	0	Attack	left	19	473234c3bf4c
 necro.act1-stage1-nomp	Necromancer	16	0	0	Attack	left	19	aefc1591849e

@@ -30,6 +30,8 @@ func (t dbTables) SkillIndex(class string, id int) (int, bool) {
 	return points.ClassSkillIndex(pt, c.Code, id)
 }
 
+func (t dbTables) Req(name string) []string { return leveler.DBReq(t.db)(name) }
+
 func (t dbTables) Rule(class string) leveler.Rule {
 	return leveler.DBRule(t.db, leveler.ClassCode(t.db, class))
 }

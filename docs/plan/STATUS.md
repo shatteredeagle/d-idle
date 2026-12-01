@@ -82,6 +82,7 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
+| sorcnew3 | proposed | - | `docs/probes/sorceress-rerun3-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -186,14 +187,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5ea09acdc 12-01 10:18 `Merge agent/sorcnew3: Merge branch 'main' into sorcnew3` (sorcnew3)
+- ab9923c95 12-01 10:16 `Merge branch 'main' into sorcnew3` (-)
+- 24c08ead7 12-01 10:08 `Merge origin/main` (-)
+- b041ad3fd 12-01 10:04 `Merge agent/teleportproof: TASK-1459: second run result (mana lifted, cast does not move the hero)` (teleportproof)
+- 8bfd72a1a 12-01 09:42 `Merge origin/main into agent/teleportproof` (-)
 - 8e88a1ffc 12-01 09:21 `Merge agent/paladinhammer3: Merge branch 'main' into paladinhammer3` (paladinhammer3)
 - c25c1eecb 12-01 09:20 `Merge branch 'main' into paladinhammer3` (-)
 - 687ce7f2b 12-01 09:19 `Merge agent/skp1292: Merge branch 'main' into skp1292` (skp1292)
 - 6320bbc94 12-01 08:57 `Merge branch 'main' into paladinhammer3` (-)
 - 2edfa09d3 12-01 08:37 `Merge branch 'main' into skp1292` (-)
-- 158caaa03 12-01 08:11 `Merge agent/windrill3: Merge branch 'main' into windrill3` (windrill3)
-- bfb635b76 12-01 08:09 `Merge branch 'main' into windrill3` (-)
-- 464c51dfd 12-01 08:07 `Merge branch 'main' into skp1292` (-)
-- 5f4298e81 12-01 06:34 `Merge agent/selfupdate-design: selfupdate-design: backlog card TASK-1457` (selfupdate-design)
-- ac178964a 12-01 06:23 `Merge agent/bundleuserdir: TASK-1454: card state (DoD ticked, partial for the Windows drill)` (bundleuserdir)
 <!-- statusgen:end -->
