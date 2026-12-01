@@ -83,6 +83,7 @@
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
+| sorcenergy | proposed | - | `internal/plandata/build-sorceress_normal30_energy.json`<br>`internal/plandata/build-catalog.json`<br>`internal/plandata/sorcnormal30_test.go`<br>`docs/probes/sorceress-energy-trial-2026-12-01.md`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/plan/data/potions-belt.json`<br>`internal/resource/manaheavy_test.go` | - |
 | teleportnav | proposed | - | `docs/probes/teleport-nav-2026-12-01.md`<br>`cmd/d2bot/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -187,14 +188,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cdd9799c2 12-01 10:25 `Merge agent/sorcenergy: Merge branch 'main' into sorcenergy` (sorcenergy)
+- 050629f35 12-01 10:24 `Merge branch 'main' into sorcenergy` (-)
 - 05deed5c2 12-01 10:19 `Merge agent/teleportnav: Merge branch 'main' into teleportnav` (teleportnav)
 - 9d52dfd51 12-01 10:18 `Merge branch 'main' into teleportnav` (-)
 - 5ea09acdc 12-01 10:18 `Merge agent/sorcnew3: Merge branch 'main' into sorcnew3` (sorcnew3)
+- 3c0184e76 12-01 10:17 `Merge remote-tracking branch 'origin/main' into agent/sorcenergy` (-)
 - ab9923c95 12-01 10:16 `Merge branch 'main' into sorcnew3` (-)
 - 24c08ead7 12-01 10:08 `Merge origin/main` (-)
+- e54286cce 12-01 10:08 `Merge remote-tracking branch 'origin/main' into agent/sorcenergy` (-)
 - b041ad3fd 12-01 10:04 `Merge agent/teleportproof: TASK-1459: second run result (mana lifted, cast does not move the hero)` (teleportproof)
-- 8bfd72a1a 12-01 09:42 `Merge origin/main into agent/teleportproof` (-)
-- 8e88a1ffc 12-01 09:21 `Merge agent/paladinhammer3: Merge branch 'main' into paladinhammer3` (paladinhammer3)
-- c25c1eecb 12-01 09:20 `Merge branch 'main' into paladinhammer3` (-)
-- 687ce7f2b 12-01 09:19 `Merge agent/skp1292: Merge branch 'main' into skp1292` (skp1292)
 <!-- statusgen:end -->
