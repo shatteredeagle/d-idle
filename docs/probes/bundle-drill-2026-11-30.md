@@ -1,6 +1,6 @@
 # Bundle drill, 2026-11-30 (card bundledrill, TASK-1420)
 
-> status: PREP DONE, RUN ARMED (waiter starts it at 23:00 EST). Tags: V = seen in this drill (how), S = secondary, U = unverified. Continues [../standalone-bundle.md](../standalone-bundle.md) and [../standalone-bundle2.md](../standalone-bundle2.md). Scratch dir (outside the repo): `bundledrill/` in the lab folder.
+> status: RUN DONE (first drill), second drill added at the end (bundledrill3). Tags: V = seen in this drill (how), S = secondary, U = unverified. Continues [../standalone-bundle.md](../standalone-bundle.md) and [../standalone-bundle2.md](../standalone-bundle2.md). Scratch dir (outside the repo): `bundledrill/` in the lab folder.
 
 ## Prep (done, V)
 
@@ -58,3 +58,29 @@ Evidence is in the scratch dir `bundledrill/run/out/` (outside the repo). Run un
 2. Read `run/out/*.samples` (RSS in kB), `tree1.txt` (process tree), `game.diff` (must be empty), `hero-run*-end.json` (same name and level after restart), `killed.pid` and the "after kill" line of `drill.log`.
 3. Fill the Answers, tick the card, `tools/agentreap.sh bundledrill`.
 4. If the waiter died: `tools/agentrun.sh bundledrill --ttl 7200 -- waiter.sh` (starts immediately after 23:00).
+
+## Second drill (card bundledrill3, TASK-1440, 2026-11-30 23:53 to 00:05 EST)
+
+Same bundle `didle-0.1.0` as above (d2d from `didle/line-ci` `aa6aeed0c`). Scripts and raw output are in the scratch dir (`bundledrill/drill2/`: `drill2.sh`, `libs.sh`, `out/`), run under `tools/agentrun.sh bundledrill3` at nice 19, SDL dummy drivers, no game window, no cheats, no memory writes (`writes after start: 0`). Throwaway heroes `Drilla` and `Lanna` (fresh, level 1).
+
+| Item | Verdict | Evidence | Tag |
+|---|---|---|---|
+| 1. Does d2d need `d2d/lib` | PASS: yes, all four | `bwrap` with the real host files of libSDL3, libopenal, libz and libbz2 (`/usr/lib/lib*.so.N.x.y`) bound to `/dev/null`. A: `ldd d2d` without `LD_LIBRARY_PATH` prints `libSDL3.so.0`, `libopenal.so.1`, `libz.so.1`, `libbz2.so.1.0` all "not found" (libstdc++, libm, libgcc_s, libc still come from the host, as designed). B: with `LD_LIBRARY_PATH=<bundle>/d2d/lib` all four resolve to the bundle's `d2d/lib`. C: `LD_DEBUG=libs d2d --help` exits 0 and "calling init" names only the four bundle paths. Unhidden control: the same `ldd` resolves them to `/usr/lib` | VERIFIED LIVE (`out/libs.txt`) |
+| 2a. Patch hash and landing | PASS | Older folder = hard-linked copy of the 8 big MPQs plus a `Patch_D2.mpq` with one byte changed (stand-in for an older patch level; U that a real 1.13 file behaves the same; `--check` says `wrong_version`). `didle --setup --offer-patch`, typed `download`: "Saved .../data/patch/LODPatch_114d.exe after checking its fingerprint" from the vendor host. File is 6,343,200 bytes and `sha256sum` gives `5ee5b6f09c338324db14ea3ec03a4b8a9b36e4eea249bb12f1fb592558d6434d`, equal to the pinned value (independent check, not the launcher's) | VERIFIED LIVE (`out/wizard.txt`, `out/patch.sha`) |
+| 2b. d2d accepts it | PASS | `--dry-run` lists `D2_PATCH_INSTALLER=<data>/patch/LODPatch_114d.exe`; the running d2d (`/proc/PID/environ`) carries it and holds the file open (two fds on `LODPatch_114d.exe`) while the folder's `Patch_D2.mpq` is NOT open; the hero reached the Rogue Encampment (level 1, 40 life) in 10 s with `--ignore-version` (the cache from the first drill was warm, so this says nothing about cold start) | VERIFIED LIVE (`out/patch-proc.txt`, `out/hero-old.json`) |
+| 2c. Game folder unmodified | PASS | SHA-256 of all 9 files before and after equal (`old.diff` empty); the patch went only to `data/patch/`. The only listing difference is the link count of the parent directory, not the folder | VERIFIED LIVE |
+| 3a. `access=lan` starts, token required | PASS | `didle --access lan` bound the host's own LAN address (not 0.0.0.0) and made `watch.token` itself: 32 characters, mode 600. Requests: no token `/api/hero` 401 and `/` 401; wrong token 401; right token 200; the same port on 127.0.0.1 refused (listener only on the LAN address, `ss`). Launcher prints "this is plain http" | VERIFIED LIVE (`out/lan.txt`) |
+| 3b. `access=lan` without a valid token refuses | PASS (with a note) | The launcher never starts LAN without a token: a missing or empty token file is replaced by a generated 32-character one (3a). A stored token that is too short (11 characters) refuses: "the access token in watch.token is too short for an exposed dashboard (11 characters, need 32)", exit 64, nothing started. The plan with an empty token is refused by `TestBuildPlanExposed` (`go test -run 'TestBuildPlanExposed\|TestEnsureToken' ./cmd/didlebundle` PASS) | VERIFIED LIVE (short token), V unit test (empty token) |
+| 5. Socket table, default mode | PASS | `ss -ltnp` while the hero stood in town, rows of the launcher's own process tree: four TCP listeners, all `127.0.0.1` (d2bot x3: dashboard and two helper ports; d2dview x1), no UDP listener, no `0.0.0.0` or `[::]` row in the tree (`out/ss-ours.txt`). d2d itself listens on a Unix socket only. The full table (80 rows of other programs on the shared host) is not copied | VERIFIED LIVE |
+
+### Item 4: "the vault is inert" message
+
+- Cause (V, d2d `--help` of the bundled binary and `cmd/didlebundle/plan.go`): the bundle's d2d is the `didle/line-ci` build and has `--item-verbs`, `--vault-verbs` and `--vault-pay`, all off by default and described as SPIKE. The bundle plan starts `d2bot --managed` with no `--d2d-args` except `--lockstep` in the non-realtime case, so d2d runs without vault verbs and the bot says so once and keeps looting as before. The sandboxes pass `--item-verbs --vault-verbs --vault-pay` and never `--lab-verbs` (`docs/research/standalone-app-2026-11-30.md`, `docs/process/sandbox-devp10.md`). The fork checkout is not a git work tree on this host, so the fork branch `didle/vault-verbs` was not read; the flag text comes from the binary.
+- Should the bundle's d2d have them: yes, if the product promises the Vault pages (the research doc lists vault verbs as a needed fork feature, F10 to F12). The binary already supports it; the fix is one plan line: `--d2d-args "--item-verbs --vault-verbs --vault-pay"` (one string, as the sandboxes do), never `--lab-verbs`. The `--vault-pay` flag (gold credit) is a decision for the owner. Without it the bundle plays but the Vault page is empty. Not changed here (owner of `cmd/didlebundle` decides); follow-up card suggested.
+- Not verified: that the bundle still reaches town and stays stable with the three flags on (UNVERIFIED, needs one short run).
+
+### Notes for follow-ups
+
+1. `didle --check` without `--name`/`--class` exits 64 "missing" even for a good folder (bug 1 above, the same family); with both it gives the verdict.
+2. A `Patch_D2.mpq` of an older real patch level was not available; the stand-in is a corrupted 1.14d file. The download path itself and d2d's use of the installer are what this drill shows.
+3. Everything of mine is stopped: no `d2d`, `d2bot`, `d2dview` or `didle` of the bundle left (`drill2.log` "no engine left"), `tools/agentreap.sh --list` empty for `bundledrill3`.
