@@ -28,14 +28,16 @@
      {
       "code": "tbk",
       "where": "pack"
+     }
+    ],
+    "worn": [
+     {
+      "code": "hax",
+      "slot": "rhand"
      },
      {
       "code": "hax",
-      "where": "pack"
-     },
-     {
-      "code": "hax",
-      "where": "pack"
+      "slot": "lhand"
      }
     ],
     "gold": 30000,
@@ -61,7 +63,7 @@
     "virtual_min": 120,
     "wall_min": 150
    },
-   "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpbarb): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, two hand axes (Frenzy needs a melee weapon in each hand, the bot's dual-wield rule), 30000 gold, max mana 235 (debug stat 9 and 8; the table buys no Energy); CHEATED, mechanics only.",
+   "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpbarb): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, two hand axes worn through pre.worn, right and left hand (Frenzy needs a melee weapon in each hand, the bot's dual-wield rule), 30000 gold, max mana 235 (debug stat 9 and 8; the table buys no Energy); CHEATED, mechanics only.",
    "notes": "Card skpbarb. Combat profile 'frenzy' bands: clvl 24+ Frenzy, Double Swing, Attack; buffs Battle Orders then Shout. First run 2026-12-01: Frenzy was never cast (0 kills) because the bot never equips and the setup has no equip verb (scenario items go to the pack only, internal/scenario/setup.go), so the dual-wield rule keeps Frenzy off; Double Swing carried 1136 kills. Frenzy is therefore NOT asserted: BLOCKED by a hero-builder gap (a setup verb to equip two one-hand weapons). Not covered by this build: Bash (1 point, never the last cast in these bands), Leap Attack, Whirlwind (unsupported driver); War Cry is the warcry build (TASK-1301).",
    "assert": [
     {
