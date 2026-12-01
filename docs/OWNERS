@@ -131,6 +131,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/d2bot/autoallocwire.go  credit-runner  respec2
+data/build-cap-ratchet.json  credit-runner  respec3
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -156,6 +157,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 docs/away-drill.md  live-agent  awaydrill
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/design/respec-2026-11-30.md  credit-runner  respec2
+docs/design/respec-2026-11-30.md  credit-runner  respec3
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -202,6 +204,7 @@ docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
+docs/quest.md  credit-runner  respec3
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
@@ -214,11 +217,14 @@ internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
+internal/buildfile/plans.go  credit-runner  respec3
+internal/buildfile/plans_test.go  credit-runner  respec3
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/d2/  credit-runner  missilekind
 internal/d2/respectoken.go  credit-runner  respec2
+internal/d2/respectoken.go  credit-runner  respec3
 internal/d2/respectoken_test.go  credit-runner  respec2
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
@@ -226,10 +232,15 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/leveler/leveler.go  credit-runner  respec2
+internal/leveler/respec.go  credit-runner  respec3
 internal/leveler/respec_active.go  credit-runner  respec2
 internal/leveler/respec_active_test.go  credit-runner  respec2
 internal/leveler/respec_buildfor_test.go  credit-runner  respec2
+internal/leveler/respec_view.go  credit-runner  respec3
+internal/leveler/respec_view_test.go  credit-runner  respec3
 internal/plandata/  credit-runner  amazonbow
+internal/plandata/consistency_test.go  credit-runner  respec3
+internal/plandata/respec_test.go  credit-runner  respec3
 internal/points/autoalloc.go  credit-runner  respec2
 internal/points/autoalloc_test.go  credit-runner  respec2
 internal/points/desk.go  credit-runner  respec2
@@ -237,6 +248,7 @@ internal/points/respecstate.go  credit-runner  respec2
 internal/points/respecstate_test.go  credit-runner  respec2
 internal/points/store.go  credit-runner  respec2
 internal/power/  credit-runner  dlv-cleanup
+internal/quest/dialog.go  credit-runner  respec3
 tools/ci/  credit-runner  dlv-cleanup
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
