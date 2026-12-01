@@ -23,6 +23,8 @@ owns:
   - "tools/provingground/scenarios/loadout-energy.json"
   - "tools/provingground/scenarios/tiers.json"
   - "tools/provingground/golden/"
+  - "docs/plan/data/potions-belt.json"
+  - "internal/resource/manaheavy_test.go"
 result: "Variant build sorceress_normal30_energy + row loadout.sorceress-energy-fresh; tests: go test -p 1 ./internal/plandata ./internal/leveler ./internal/scenario ./internal/agency ./internal/points ./internal/power ./internal/bot all ok. One live seed-12 run (offline Proving Ground, 0 writes after start): clvl 17 at minute 1221 vs 1595 baseline (final), max mana 109 at clvl 16 vs 65, mana-potion blocks 370 vs 340, no Teleport, no Catacombs; see docs/probes/sorceress-energy-trial-2026-12-01.md"
 evidence: "docs/probes/sorceress-energy-trial-2026-12-01.md"
 exclusive: []
