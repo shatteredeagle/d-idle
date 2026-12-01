@@ -62,7 +62,11 @@ const maxSockPath = 96
 // the temp dir, with a per-data-root suffix so two bundles do not share it.
 func RunDir(getenv func(string) string, tmp string, uid int, dataRoot string) string {
 	base := getenv("XDG_RUNTIME_DIR")
-	if base == "" {
+	switch {
+	case base != "":
+	case uid < 0: // Windows has no uid; %TEMP% is per user already
+		base = tmp
+	default:
 		base = filepath.Join(tmp, "didle-"+strconv.Itoa(uid))
 	}
 	return filepath.Join(base, "didle-"+shortHash(dataRoot))

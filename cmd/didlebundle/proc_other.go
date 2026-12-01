@@ -1,8 +1,8 @@
-//go:build !linux
+//go:build !linux && !windows
 
 package main
 
 import "os/exec"
 
-// childAttrs: no orphan control outside Linux yet (Job Object on Windows, a watchdog on macOS: later slices).
+// childAttrs: no orphan control on macOS yet (a watchdog is its own slice); Windows has proc_windows.go.
 func childAttrs(*exec.Cmd) {}
