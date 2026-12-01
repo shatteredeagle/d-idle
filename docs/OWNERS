@@ -226,11 +226,13 @@ docs/research/d2-tooling-landscape-2026-11-28.md  credit-runner  d2tools
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/fork-ci-diagnosis2-2026-11-30.md  credit-runner  forkci2
 docs/research/sorc-guides-2026-11-30.md  credit-runner  sorcguides
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleaccess
 docs/standalone-bundle2.md  credit-runner  patchwire
+docs/standalone-quickstart.md  credit-runner  bundledocs
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
