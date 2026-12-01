@@ -1,10 +1,13 @@
 ---
 id: TASK-1433
-title: 'respec2: free respec token reader, hero state and table resolution (slice 2, offline)'
-status: Proposed
+title: >-
+  respec2: free respec token reader, hero state and table resolution (slice 2,
+  offline)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:18:00Z'
+updated_date: '2026-12-01T04:40:00Z'
 labels:
   - bot
   - feature
