@@ -1,10 +1,13 @@
 ---
 id: TASK-1480
-title: 'castnoeffect: why the cast expectation logs no_effect defect:true for casts that land'
-status: Proposed
+title: >-
+  castnoeffect: why the cast expectation logs no_effect defect:true for casts
+  that land
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T18:07:00Z'
+updated_date: '2026-12-01T21:52:00Z'
 labels:
   - bot
   - bug
