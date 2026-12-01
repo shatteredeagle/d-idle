@@ -15,6 +15,9 @@ type Cmd struct {
 	Path string
 	Args []string
 	Env  []string // KEY=VALUE, the whole environment of the child
+	// HardStop ends the child with a kill instead of the graceful signal: the tap holds no state, and on Windows a
+	// console Break reaches every process of the console, so the tap must not take part in the graceful stop.
+	HardStop bool
 }
 
 // Ports are the four loopback ports of one run (picked free at start; fixed 8891/8892 would collide on a desktop).
@@ -185,7 +188,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 	}
 	botArgs = append(botArgs, "--d2d-args", d2dArgs)
 	return Plan{
-		Tap:       Cmd{Name: "d2dview", Path: in.L.Tap, Args: tapArgs, Env: env},
+		Tap:       Cmd{Name: "d2dview", Path: in.L.Tap, Args: tapArgs, Env: append(append([]string(nil), env...), "D2DVIEW_IGNORE_BREAK=1"), HardStop: true},
 		Bot:       Cmd{Name: "d2bot", Path: in.L.Bot, Args: botArgs, Env: env},
 		Sock:      sock,
 		Ctl:       ctl,

@@ -104,3 +104,27 @@ func TestJobObjectLayout(t *testing.T) {
 		t.Errorf("IoInfo at %d, want 64", off)
 	}
 }
+
+func TestACLSDDLProtectedOwnerOnly(t *testing.T) {
+	if got := aclSDDL("S-1-5-21-1", false); got != "D:P(A;;FA;;;S-1-5-21-1)" {
+		t.Fatalf("file: %s", got)
+	}
+	if got := aclSDDL("S-1-5-21-1", true); got != "D:P(A;OICI;FA;;;S-1-5-21-1)" {
+		t.Fatalf("dir: %s", got)
+	}
+}
+
+// The tap must not take part in the graceful stop: a console Break reaches every process of the console on Windows,
+// and a tap that exited first made the bot's Save and Exit fail with "actively refused" (drill 2026-12-01).
+func TestPlanTapIsHardStoppedAndIgnoresBreak(t *testing.T) {
+	p, err := BuildPlan(testInput(true, nil))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !p.Tap.HardStop || p.Bot.HardStop {
+		t.Fatalf("HardStop tap=%v bot=%v, want true/false", p.Tap.HardStop, p.Bot.HardStop)
+	}
+	if !strings.Contains(strings.Join(p.Tap.Env, " "), "D2DVIEW_IGNORE_BREAK=1") {
+		t.Fatalf("tap env lacks D2DVIEW_IGNORE_BREAK: %v", p.Tap.Env)
+	}
+}

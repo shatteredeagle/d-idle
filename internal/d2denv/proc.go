@@ -239,6 +239,7 @@ func (p *Proc) launch(s d2dinput.Spec) error {
 	_ = os.Remove(p.Sock)
 	p.rotateLog()
 	cmd := exec.Command(name, args...)
+	ownGroup(cmd)
 	cmd.Env = os.Environ()
 	if p.Home != "" {
 		for _, d := range []string{"config", "data"} {
