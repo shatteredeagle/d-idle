@@ -1,6 +1,6 @@
 # Sorceress proof on the new build, 2026-11-30 (card sorcnew, TASK-1411)
 
-> status: PREP DONE, RUN ARMED, NOT YET READ. Tags: V = read on the worker host or in the repo, S = other doc, U = unverified. Follows [sorceress-proof-2026-11-29.md](sorceress-proof-2026-11-29.md) (sections 6 to 9 are the old-plan numbers this run is compared with).
+> status: RUN DONE AND READ (one seed, RED judged, see section 4). Tags: V = read on the worker host or in the repo, S = other doc, U = unverified. Follows [sorceress-proof-2026-11-29.md](sorceress-proof-2026-11-29.md) (sections 6 to 9 are the old-plan numbers this run is compared with).
 
 ## 1. What this run is
 
@@ -29,6 +29,35 @@ Output dir `<lab dir>/sorcnew/fresh`; logs `<lab dir>/sorcnew/seeds.log` (start 
 7. Skills with the new table: attribution via `python3 -I docs/probes/sorcproof/attrib.py <lab dir>/sorcnew/fresh loadout.sorceress-example-fresh`; Static Field, Telekinesis, Teleport (clvl 18), Blizzard (clvl 24) now in the table: note which ever cast (U whether attrib.py knows Blizzard and Telekinesis).
 8. Fill section 4 below, tick card AC #2, set `result:` (say verified live), commit.
 
-## 4. Results
+## 4. Results (V from the worker host output, read 2026-12-01; ONE seed (12), one run: do not generalise)
 
-Not read yet (run armed for 23:00 EST 2026-11-30).
+Run: card sorcnew, started 23:16 EST 2026-11-30, ended 02:24 EST 2026-12-01, wall 11236 s, `-parallel 1`, `nice -n 19`, bot commit `348b791b2` (bot_sha256 `534f6cd477e0`), same lab d2d as the old build (d2d_sha256 `6a0e3d85afb0`). Fresh EARNED hero, no setup write. No sorcnew process was left alive when this was read (V `tools/agentreap.sh --list`).
+
+Row result (V `results.json`): status RED (judged, not BLOCKED). Reason: the first failing assertion, `last_skill=Ice Bolt` kills >= 1, got 0.
+
+Assertions: ok = `no_writes` (`writes after start: 0`, V; the ledger holds only the `runstart` line), the class-aware start line (`combatProfile=sorceress/cold`, `levelerBuild=sorceress_normal30`), Charged Bolt kills (500 lines in the runner's capped count, 11155 in the whole log), Frozen Armor buff, Frost Nova kills (237). Failed: Ice Bolt kills (0), Ice Blast kills (0), Glacial Spike kills (0), Energy Shield buff (0), Teleport (`combat move skill=Teleport` or `nav teleport aimed=`: 0), invariant `potion-not-drunk` (2 hits, the only non-skill failure; U cause, not read further).
+
+| measure (seed 12 only) | old build (section 10, 2026-11-30, `79659a19b`) | new build (this run, `348b791b2`) |
+|---|---|---|
+| row status | RED (judged) | RED (judged) |
+| writes after start | 0 | 0 |
+| minute line at clvl 13 / 15 / 16 / 17 | 306 / 873 / 1529 / - | 330 / 661 / 1008 / - |
+| final clvl, xp | 16, 233606 | 16, 269068 |
+| deaths | 0 | 2 (clvl 12 at area 6 killer Carver; clvl 15 at area 28 killer Black Rogue) |
+| `nav teleport` / `skill=Teleport` lines | 0 / 0 | 0 / 0 |
+| Glacial Spike / Blizzard / Ice Bolt / Ice Blast / Energy Shield lines | none | none (0 in the whole log for Blizzard, Ice Bolt, Ice Blast, Energy Shield, Teleport; Glacial only in zone names) |
+| `points not spent` lines | 0 | 0 |
+| Barracks arrivals (`Entered Barracks`) | 39 | 47 |
+| Catacombs arrivals | 0 (seed 12) | 0 (highest area seen 29) |
+| link wait ended by | 82 linked, 27 hostile near, 11 life low | 103 linked, 41 hostile near, 4 life low, 1 timeout (149 lines) |
+| wall s | 17581 | 11236 |
+
+Other facts (V, log):
+- The minute lines reach clvl 16 at line 1008 and stay there until the last line (1643, `Stopped`); the hero never reached clvl 17, 18 (Teleport) or 24 (Glacial Spike, Blizzard). Whether the run was cut by the wall cap or the 1800 virtual minute budget is U (1643 minute lines of 1800, the log shows 13 relaunches).
+- Skill points allocated (V `skills: allocated` lines): Charged Bolt 12, Frost Nova 1, Frozen Armor 1, Static Field 1, Telekinesis 1 (17 spent; `skillpts` 0 in the end state). Kills by `last_skill`: Charged Bolt 11155, Attack 2664, Frost Nova 237, Frozen Armor 65, Static Field 26.
+- `mana potions < 2` route-guard blocks: 444 lines (U the old build's count; not recorded). `combat: watchdog cannot cast` lines: many (about 30 sampled in minute lines up to 1411); sampled list not counted exactly.
+- Seed 12 only: the new build levelled faster to clvl 15 (minute 661 against 873) and 16 (1008 against 1529) and wall was 36 percent shorter, but it died twice and ended at the same clvl 16 with more xp (269068 against 233606; the old seed 13 reached 276852 and clvl 17). Whether the faster pace is the sorcstd table and the mana fixes or the lockstep difference is U (one seed each).
+
+## 5. Verdict (V and U)
+
+The assertion (the full row, including Teleport at clvl 18 and Glacial Spike at clvl 24) is RED on the new build for the same reason as the old build: the hero stops at clvl 16 within the budget, so no skill beyond Charged Bolt, Frost Nova, Frozen Armor and Static Field is cast. Teleport is NOT proven and nothing is promoted; `docs/skill-proof-matrix.md` is not touched. One seed does not say the new build is better or worse than the old: it was faster to clvl 16 and had 2 deaths against 0 on this seed.

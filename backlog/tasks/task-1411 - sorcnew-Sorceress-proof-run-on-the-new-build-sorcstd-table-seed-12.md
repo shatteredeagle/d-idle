@@ -20,6 +20,8 @@ owns:
   - "docs/probes/sorceress-newbuild-2026-11-30.md"
 exclusive: []
 contracts: []
+result: "Seed 12 only, new build (348b791b2), verified live on the worker host: RED judged (Ice Bolt kills 0), writes after start 0, clvl 16 at minute line 1008 (old build 1529), final xp 269068, 2 deaths, 0 Teleport lines, 0 points-not-spent, 47 Barracks arrivals, 0 Catacombs; Teleport not proven. docs/probes/sorceress-newbuild-2026-11-30.md"
+evidence: "results.json assert lines and bot.log counts in docs/probes/sorceress-newbuild-2026-11-30.md section 4"
 ---
 
 ## Description
@@ -32,8 +34,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Run armed (waiter, 23:00 EST, seed 12, nice 19) and the resume checklist written
-- [ ] #2 After the run: writes after start 0, clvl, deaths, points not spent, plateau and Barracks link-wait lines recorded in the doc
+- [x] #1 Run armed (waiter, 23:00 EST, seed 12, nice 19) and the resume checklist written
+- [x] #2 After the run: writes after start 0, clvl, deaths, points not spent, plateau and Barracks link-wait lines recorded in the doc
 <!-- AC:END -->
 
 ## Definition of Done
