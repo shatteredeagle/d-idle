@@ -177,9 +177,13 @@ func BuildPlan(in PlanInput) (Plan, error) {
 	botArgs := []string{"--backend", "d2d", "--managed", "--addr", api, "--char", s.Name,
 		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", "autoloot=off,autoparty=off",
 		"--d2d-class", class, "--goals", s.Goals}
+	// One argv word: d2bot splits it. User decision 2026-12-01: the item and vault verbs are on (without them the bot
+	// logs "vault is inert"); --vault-pay is the sandbox's and --lab-verbs the lab's, neither is shipped.
+	d2dArgs := D2DArgs
 	if !in.Realtime {
-		botArgs = append(botArgs, "--d2d-args", "--lockstep")
+		d2dArgs = "--lockstep " + d2dArgs
 	}
+	botArgs = append(botArgs, "--d2d-args", d2dArgs)
 	return Plan{
 		Tap:       Cmd{Name: "d2dview", Path: in.L.Tap, Args: tapArgs, Env: env},
 		Bot:       Cmd{Name: "d2bot", Path: in.L.Bot, Args: botArgs, Env: env},
@@ -190,6 +194,9 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		Base:      in.BaseEnv,
 	}, nil
 }
+
+// D2DArgs are the flags the bundle starts d2d with (docs/standalone-bundle.md, Engine flags).
+const D2DArgs = "--item-verbs --vault-verbs"
 
 // DashboardURL is the page the app opens: the loopback address plus the token d2bot created in the token file (the
 // owner is "logged in" by the URL, decision D6; the same /watch?t= form d2bot play prints). Without a token yet it

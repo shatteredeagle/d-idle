@@ -50,6 +50,12 @@ Commands: `go vet ./cmd/didlebundle && go test -short -count=1 -p 1 ./cmd/didleb
 - Ports are picked free at each start (not 8891/8892) and written to `data/state.json` (pid, dashboard, ports) for a tray or viewer; removed on a clean stop.
 - Build flexibility: no class literal anywhere. The class is `--class N`, the d2d index of the user's choice, remembered; names and the picker belong to the wizard (`cmd/d2dsetup` tables, `internal/plandata`). Goals default to the tester profile's `campaign:normal_act1` (S entrypoint.sh) and are a setting.
 
+## Engine flags
+
+User decision 2026-12-01: the launcher starts d2d (through `d2bot --d2d-args`, one word) with `--item-verbs --vault-verbs`, so the vault is not inert. Never `--vault-pay` (the sandbox profile keeps it, the bundle does not) and never `--lab-verbs`. `--lockstep` is added in front only for the lab clock. `didle --dry-run --json` shows them in `bot.args`. `TestEntrypointDriftFlags` states the difference from the sandbox explicitly. U: not run live with these flags.
+
+`didle --check` validates the bundle and the game folder only: it needs no `--name` and no `--class` (V `TestRun`, the run test with `--game` alone).
+
 ## Not proven (U) and open
 
 - U: nothing here ran the real `d2bot`, `d2dview` or `d2d`; the argv and environment are copied from `entrypoint.sh` and the flag definitions (`cmd/d2bot/d2dbackend.go`, `cmd/d2dview/main.go`, read, not run). The first real run is the slice 2 drill.
