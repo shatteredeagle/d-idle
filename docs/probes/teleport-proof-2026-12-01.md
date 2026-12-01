@@ -16,3 +16,10 @@ Neither hypothesis of the 1292 report. The hero never learned Teleport.
 
 ## New row
 `loadout.sorceress-teleport-cheated` (`tools/provingground/scenarios/teleportproof.json`): the blizzard hero plus base Energy 135 (`debug stat 1`, U: sets the base Energy and max mana follows) and four mana potions in the belt; asserts no writes and a Teleport hop or move line. CHEATED, mechanics only.
+
+## Run (one seed, 2026-12-01, load 12 to 13, nice 19, lab slot, writes after start 0)
+`PG_DIR=$W/w PG_D2D_BIN=<fork bin>/d2d.rebase-20261130-d7e6d776-linuxbuild PG_DATA=<lab dir>/data D2D_AGENT=teleportproof nice -n 19 tools/provingground/run.sh -id loadout.sorceress-teleport-cheated -class Sorceress -seed 11 -parallel 1 -out $W/out` through `tools/agentrun.sh teleportproof`. Result RED (the Teleport assertion), `writes after start: 0`.
+- V (cheats ledger): the setup now spends `cmd skillpt 7` (Telekinesis) and `cmd skillpt 18` (Teleport): the fix works live.
+- V (bot log): Teleport has a key now: `nav teleport declined, walking why=mana mana=3 max=35` (once). 0 hop lines, 0 `combat move skill=Teleport`.
+- V: max mana stayed 35: `debug stat 1 135` (Energy) did NOT raise it, and the four mana potions did not change the hop decision. So the remaining blocker is (a): 35 mana, hop costs 24, the fight spends it. U: which stat write (or Energy plus a recalculation, or `debug stat 9`) lifts max mana; not tried (one seed only).
+- Verdict: no, the hero does not Teleport yet. Causes in order: (c) never learned (fixed), (a) mana (open: the setup needs a max mana that works; or the bot should not spend the last 24 mana on Ice Bolt while a hop is wanted).
