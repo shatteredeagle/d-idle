@@ -88,6 +88,7 @@
 | patchwire | proposed | - | `cmd/didlebundle/patchwire.go`<br>`cmd/didlebundle/patchwire_test.go`<br>`cmd/didlebundle/patchdl.go`<br>`cmd/didlebundle/patchdl_test.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/main.go`<br>`docs/standalone-bundle2.md` | - |
 | bundleaccess | proposed | - | `cmd/didlebundle/access.go`<br>`cmd/didlebundle/access_test.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/bundle_test.go`<br>`cmd/didlebundle/run_test.go`<br>`docs/standalone-bundle.md` | - |
 | forkci2 | proposed | - | `docs/research/fork-ci-diagnosis2-2026-11-30.md` | - |
+| ctrlauncher | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/planjson.go`<br>`cmd/didlebundle/planjson_test.go`<br>`cmd/didlebundle/drift_test.go`<br>`docs/standalone-container.md` | - |
 | bundledocs | proposed | - | `docs/standalone-quickstart.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -193,6 +194,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2e99bed80 11-30 19:40 `Merge agent/ctrlauncher: Merge branch 'main' into ctrlauncher` (ctrlauncher)
+- 027d7d954 11-30 19:38 `Merge branch 'main' into ctrlauncher` (-)
 - b1f183cdd 11-30 19:38 `Merge agent/bundledocs: Merge branch 'main' into bundledocs` (bundledocs)
 - eab547cca 11-30 19:35 `Merge branch 'main' into bundledocs` (-)
 - d3db2435b 11-30 19:33 `Merge agent/forkci2: forkci2: fork CI diagnosis round 2` (forkci2)
@@ -201,6 +204,4 @@
 - 23a853fc0 11-30 19:04 `Merge agent/winport: Merge branch 'main' into winport` (winport)
 - f4806a6ba 11-30 19:02 `Merge branch 'main' into winport` (-)
 - 1c382b364 11-30 18:42 `Merge agent/bundlestack2: bundlestack: card result` (bundlestack2)
-- ca9c33438 11-30 18:34 `Merge agent/bundle2b: Merge branch 'main' into bundle2b` (bundle2b)
-- 7e76cc31d 11-30 18:32 `Merge branch 'main' into bundle2b` (-)
 <!-- statusgen:end -->

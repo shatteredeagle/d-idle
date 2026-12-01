@@ -1884,6 +1884,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - bundlefix: launcher check/dry-run never prompt, env diff, class labels (TASK-1421, merged 2026-11-30, acceptance 3 of 3): cmd/didlebundle: --check and --dry-run never prompt (missing game folder or hero name is one stderr sentence each, exit 64); --dry-run prints only the variables the launcher adds or changes (tokens masked, inherited ones never) ... <!--sg:agent/bundlefix-->
 - forkci2: fork CI diagnosis round 2 (Android, D2Vita failures) (TASK-1422, merged 2026-11-30, acceptance 0 of 2) <!--sg:agent/forkci2-->
 - bundledocs: end-user quickstart for the portable bundle (TASK-1424, merged 2026-11-30, acceptance 2 of 2): docs/standalone-quickstart.md written from the launcher code; docs only, not verified live, drill-dependent items marked UNVERIFIED <!--sg:agent/bundledocs-->
+- ctrlauncher: container calls didle plan, drift test (TASK-1423, merged 2026-11-30, acceptance 3 of 3): didle --dry-run --json (plan as JSON, tokens masked, one flag only qualifying --dry-run); drift_test.go compares the entrypoint tester profile (env, d2bot flags, d2dview flags) with BuildPlan with a reasoned allowlist ... <!--sg:agent/ctrlauncher-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
