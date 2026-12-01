@@ -16,6 +16,7 @@ no_milestone: "skill proof program m-26"
 branch: agent/skpbarb
 lane: next
 verify: live
+result: "PARTIAL, CHEATED, not a promotion: one run seed 11, writes after start 0, 0 deaths. Double Swing, Battle Orders, Shout cast; Frenzy BLOCKED (setup cannot equip two weapons, bot never equips); Bash, War Cry, Leap Attack, Whirlwind not proven. Build-specific data: barbarian_frenzy_guide, profile barbarian/frenzy. docs/probes/skill-proof-barbarian-2026-12-01.md"
 owns:
   - "tools/provingground/scenarios/skpbarb.json"
   - "tools/provingground/scenarios/tiers.json"
@@ -37,13 +38,13 @@ User decision 2026-12-01: every skill proven, CHEATED allowed (mechanics only). 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 scenario row for the barbarian_frenzy_guide build written, validate passes
+- [x] #1 scenario row for the barbarian_frenzy_guide build written, validate passes
 - [ ] #2 one run, writes after start 0, per-skill result documented
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
+- [x] #1 Tests run and named in result: (the exact commands)
 - [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
 - [ ] #3 Docs of the area updated (or: no doc change needed, say why)
 - [ ] #4 result: line filled
