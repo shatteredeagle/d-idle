@@ -97,20 +97,23 @@ type EarlyBlock struct {
 }
 
 type World struct {
-	Act         int
-	Difficulty  string
-	Area        Area
-	InTown      bool
-	Dead        bool
-	Level       int
-	Gold        int
-	Potions     int // usable healing potions in belt and pack
-	HasTP       bool
-	KitPlan     *KitPlan              // the town planner's view of the guard kit (knob town.plan >= 2); nil = the constants below
-	ManaPotions int                   // mana potions in belt and pack
-	Caster      bool                  // the class lives on mana (Sorceress, Necromancer, Druid); the boss gate checks mana for it
-	WPs         map[Area]bool         // waypoints activated
-	Quests      map[string]QuestState // empty when no quest reader exists (proxies only)
+	Act            int
+	Difficulty     string
+	Area           Area
+	InTown         bool
+	Dead           bool
+	Level          int
+	Gold           int
+	Potions        int // usable healing potions in belt and pack
+	HasTP          bool
+	KitPlan        *KitPlan              // the town planner's view of the guard kit (knob town.plan >= 2); nil = the constants below
+	ManaPotions    int                   // mana potions in belt and pack
+	MaxMana        int                   // the hero's max mana, for ManaKitBarPct
+	ManaKitBarPct  int                   // percent of max mana the road kit must restore (class trait, knob route.manaKitFit); 0 = the flat count
+	ManaPotRestore int                   // mana one potion of the kind the shop sells restores
+	Caster         bool                  // the class lives on mana (Sorceress, Necromancer, Druid); the boss gate checks mana for it
+	WPs            map[Area]bool         // waypoints activated
+	Quests         map[string]QuestState // empty when no quest reader exists (proxies only)
 	// SaveOnly: Quests come from the .d2s alone, which only changes on Save and Exit. A step's effect cannot be confirmed
 	// in the same session, so a clean Do whose Need stays true is assumed (as without a reader), not counted a failure.
 	SaveOnly bool

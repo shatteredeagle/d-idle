@@ -13,6 +13,10 @@ import (
 type ClassTraits struct {
 	Caster   bool `json:"caster"`
 	ManaNeed int  `json:"manaNeed"`
+	// ManaKitBarPct: with knob route.manaKitFit on, the road guard asks a caster for mana potions worth at least this
+	// percent of its max mana (rounded up, at least one, never above the flat count). 0 = the flat count (U: judgment; a
+	// 65 mana Sorceress with 30 mana potions is asked 1, one with 100 mana is asked 2 as before).
+	ManaKitBarPct int `json:"manaKitBarPct"`
 	// MercEarlyRogue: the class takes the Act 1 Rogue (cold arrow, slows) before Blood Raven is done, because its own damage
 	// comes late (summoners; Necromancer SME delta, docs/probes/necro-readiness-2026-11-26.md, S). Default false.
 	MercEarlyRogue bool `json:"mercEarlyRogue"`

@@ -253,6 +253,7 @@ func kitWhyAt(w World, healing, mana int, mid bool) string {
 	if mid {
 		healing, mana = max(1, healing/2), mana/2
 	}
+	mana = fitMana(w, mana)
 	switch {
 	case w.Potions < healing:
 		return fmt.Sprintf("%d healing potions < %d", w.Potions, healing)
@@ -264,6 +265,17 @@ func kitWhyAt(w World, healing, mana int, mid bool) string {
 		return fmt.Sprintf("%d mana potions < %d (caster)", w.ManaPotions, mana)
 	}
 	return ""
+}
+
+// fitMana lowers the mana potion floor to what a small pool can use: potions worth ManaKitBarPct of max mana, rounded up,
+// at least 1, never above the floor given. The flat floor stays when the class has no percent or max mana or the potion
+// size is unknown.
+func fitMana(w World, mana int) int {
+	if mana <= 0 || w.ManaKitBarPct <= 0 || w.MaxMana <= 0 || w.ManaPotRestore <= 0 {
+		return mana
+	}
+	need := (w.MaxMana*w.ManaKitBarPct + 100*w.ManaPotRestore - 1) / (100 * w.ManaPotRestore)
+	return min(mana, max(1, need))
 }
 
 // RouteWhy is the full verdict: "" = the road is open, else the reason (level or kit).

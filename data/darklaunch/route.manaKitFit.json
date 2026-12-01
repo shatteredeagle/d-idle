@@ -1,0 +1,16 @@
+{
+ "name": "route.manaKitFit",
+ "built_by": "sorcmana (TASK sorcmana)",
+ "dark_since": "2026-12-01",
+ "why_off": "Loosens a kit gate (fast-lane item 5): the road and tower mana floor scales to the hero's max mana (classtraits manaKitBarPct) instead of the flat 2 potions.",
+ "enable_criteria": "go test ./internal/task ./internal/bot green; sandbox Sorceress run: no `route guard: blocked monastery (N mana potions` lines at 65 max mana, no new hard invariant breach and no death on a guarded transit in the 2 h window",
+ "owner": "coordinator",
+ "review_by": "2026-12-04",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "route.manaKitFit",
+  "window": "2h"
+ },
+ "note": "Card sorcmana, research docs/research/sorceress-stall-clvl16-2026-12-01.md F3. Graduation: set the code default to 1 and delete the knob."
+}

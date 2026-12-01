@@ -119,8 +119,18 @@ func (r *Runner) guardWorld(s *d2.Snapshot) *task.World {
 	w.HasTP, w.ManaPotions = in.HasTP, in.Belt.MP
 	r.fillKit(&w, s)
 	w.Caster = s.Player.Class.Caster()
+	if r.e.Tune.Route.ManaKitFit != 0 {
+		// An unknown class has no row: the flat count stays (TraitsOf names the class elsewhere).
+		if t, err := d2.TraitsOf(s.Player.Class); err == nil {
+			w.ManaKitBarPct, w.MaxMana, w.ManaPotRestore = t.ManaKitBarPct, s.Player.MaxMana, minorManaRestore
+		}
+	}
 	return &w
 }
+
+// minorManaRestore is the mana a Minor Mana Potion restores, the only mana potion the early shop sells (U: not read from
+// the tables; the research doc F3 uses the same number).
+const minorManaRestore = 30
 
 // routeGuardWhy says why the Monastery road is closed now ("" = open) from the latest snapshot.
 func (r *Runner) routeGuardWhy(s *d2.Snapshot) string {
