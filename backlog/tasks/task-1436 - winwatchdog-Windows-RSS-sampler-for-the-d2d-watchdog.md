@@ -1,10 +1,11 @@
 ---
 id: TASK-1436
 title: 'winwatchdog: Windows RSS sampler for the d2d watchdog'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:53:00Z'
+updated_date: '2026-12-01T04:18:00Z'
 labels:
   - bot
   - feature
