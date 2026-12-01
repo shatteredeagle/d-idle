@@ -1,10 +1,11 @@
 ---
 id: TASK-1429
 title: 'lanefilter: plan.py next lane excludes merged cards'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T02:57:00Z'
+updated_date: '2026-12-01T03:08:00Z'
 labels:
   - ops
   - bug
