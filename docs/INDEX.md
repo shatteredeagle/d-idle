@@ -1403,7 +1403,9 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [shim-deploy-2026-11-28.md](probes/shim-deploy-2026-11-28.md): How the boot-shim fix (boot.pid, TASK-1153) reaches running sandboxes, 2026-11-28 (status: PROBE, read-only. Nothing was restarted, deployed or changed. Tags: V = read in code or by a read-only...)
 - [shortdrills.md](probes/shortdrills.md): Short live drills for the g2e/g2f fixes (card shortdrills) (status: current (2026-11-06). Tags: V = run live on the worker host, S = secondary, U = unverified.)
 - [skeleton-speed-2026-11-23.md](probes/skeleton-speed-2026-11-23.md): Skeleton minions: speed and pathing on the lab d2d (2026-11-23) (status: probe record, current. Question (user, 2026-11-22): "skeleton minions seem way too fast and their...)
+- [skill-proof-assassin-paladin-2026-12-01.md](probes/skill-proof-assassin-paladin-2026-12-01.md): Skill proof: Assassin and Paladin builds, 2026-12-01
 - [skill-proof-barbarian-2026-12-01.md](probes/skill-proof-barbarian-2026-12-01.md): Skill proof: Barbarian frenzy build, 2026-12-01
+- [skill-proof-druid-2026-12-01.md](probes/skill-proof-druid-2026-12-01.md): Skill proof: Druid, 2026-12-01
 - [skill-proof-round2-2026-12-01.md](probes/skill-proof-round2-2026-12-01.md): Skill proof round 2 (CHEATED mechanics rows), 2026-12-01
 - [skill-proof-round3-2026-12-01.md](probes/skill-proof-round3-2026-12-01.md): Skill proof round 3: Necromancer summoner with the minion census, 2026-12-01
 - [sme-necromancer-review-2026-11-27.md](probes/sme-necromancer-review-2026-11-27.md): SME review: Necromancer data built by card necroepic (2026-11-27) (status: current. Advice only, no code run, no game. Tags: SRC (read in this repo, path given), EXP (veteran...)
