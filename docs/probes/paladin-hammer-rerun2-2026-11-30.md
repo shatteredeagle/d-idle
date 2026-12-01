@@ -10,7 +10,7 @@ Author: Claude (agent paladinhammer2). > status: FINAL for seed 11, result RED. 
 ## New logging
 `skill block level=N skills=Name=pts,...` after each point spend (`internal/bot/leveling.go` `skillBlock`, V: unit test `TestSkillBlockListsLearnedSkillsInIDOrder`). The row asserts `skill block ... Blessed Hammer=[1-9]`.
 
-## Run (V, bot log of ~/d2d-lab/paladinhammer2/out1 on the worker host)
+## Run (V, bot log of the paladinhammer2 run output on the worker host)
 Started 23:00 EST, ended 00:36 EST (rc 0, 1,400 virtual minutes, budget reached), nice 19, lab d2d d7e6d776. The bot played `levelerBuild=paladin_hammerdin_guide`, combat profile `paladin/hammerdin` (V: class-aware start line). Writes after start: 0 (the cheats ledger holds only the `runstart` line). Hero set is CHEATED/IMPOSSIBLE per the brief: mechanics evidence only.
 
 | item | value |
