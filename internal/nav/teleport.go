@@ -152,10 +152,7 @@ func (n *Navigator) hopAt(ctx context.Context, o *obs, cell input.Point) (moved 
 	n.markVisited(after.pos)
 	if dist(after.pos, o.pos) < 2 {
 		n.teleBad[[2]int{cell.X, cell.Y}]++
-		// key, positions and mana say whether the cast was sent and paid (TASK-1459: a hero with Teleport and
-		// 235 mana logged 33 of these and no hop, and the line carried nothing to tell why).
-		n.log.Info("nav teleport did not move", "to", cell, "from", o.pos, "now", after.pos, "key", n.teleKey(),
-			"mana", o.snap.Player.Mana, "manaAfter", after.snap.Player.Mana, "level", o.level)
+		n.log.Info("nav teleport did not move", "to", cell)
 		return false, true, nil
 	}
 	// The first hop that moved in a level logs at info, the rest at debug: a log kept at info then shows that
