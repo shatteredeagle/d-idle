@@ -229,6 +229,7 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
 tools/ci/  credit-runner  dlv-cleanup
+tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
@@ -252,5 +253,6 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
+tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/tester-pack.sh  credit-runner  testerpack
 # END GENERATED OWNERS
