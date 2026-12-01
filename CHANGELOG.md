@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into standaloneupd <!--sg:agent/standaloneupd-->
+- Merge branch 'main' into sorcmerc <!--sg:agent/sorcmerc-->
+- Merge branch 'main' into sorcmana <!--sg:agent/sorcmana-->
 - Merge branch 'main' into sorcnew2 <!--sg:agent/sorcnew2-->
 - Merge branch 'main' into winfix2 <!--sg:agent/winfix2-->
 - Merge branch 'main' into windrill2 <!--sg:agent/windrill2-->

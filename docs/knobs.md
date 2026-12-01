@@ -386,7 +386,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | merc.goldFarmCooldownMin | 60 | 0..600 | min | 60 | 3 | Minutes after a budget end before the gold farm may arm again. |
 | merc.goldFarmMaxLevel | 17 | 0..40 | levels | 17 | 3 | While the merc is dead or missing and gold cannot pay for a revive or hire, a Normal Act 1 character below this clvl levels only in Blood Moor, Cold Plains, Stony Field, Den, Caves, Burial Grounds and Crypt. 17 equals boss.andarielMinLevel, the no-merc Andariel floor: at that level farming buys nothing. 0 turns it off. |
 | merc.quoteMaxAgeHours | 4 | 0..48 | h | 4 | 1 | The revive price read from the Kashya menu is used for the gold farm trigger and the revive bar for this many game hours while the merc level is unchanged; after that, or at a new level, the next visit reads it again. The level formula is only the fallback before any quote was read. 0 = never stale. |
-| merc.enabled | 1 | 0..1 | bool | 1 | 2 | 1 runs the mercenary policy in the bot (revive, Act 2 hire, merc state for the route guards, status line); 0 leaves the bot exactly as it was. On by default since the 2026-11-02 merc decision (docs/merc-wire.md). |
+| merc.enabled | 1 | 0..1 | bool | 1 | 3 | 1 runs the mercenary policy in the bot (revive, Act 2 hire, merc state for the route guards, status line); 0 leaves the bot exactly as it was. On by default since the 2026-11-02 merc decision (docs/merc-wire.md). |
 
 ### campaign.*
 
@@ -422,6 +422,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | route.freshMinXP | 200 | 0..1e+05 | xp | 200 | 0 | Experience gained between two fresh-game restarts that resets the no-gain count (log field xpGained). U: a starting number, tune from the Gate logs. |
 | route.freshBlockedSec | 1800 | 0..1.44e+04 | s | 1800 | 0 | Once the no-gain bound is reached the bot waits this long in town between restart probes, so the loop never spins; bans expire and the picker is asked again after each wait. |
 | route.earlyRoute | 1 | 0..1 | bool | 1 | 5 | 1 (default): the Underground Passage level 1 and the Dark Wood, the only way to the Tree of Inifuss, stay closed to a hero under the class level in plandata/earlyroutes.json (melee 7, caster 8, U) or short of 2 healing potions and a town portal source; the board says 'level N needed' and the hero levels in the first fields instead. The owner's try anyway opens it. 0: no guard (a clvl 4 Paladin with no potions died there, Questy bed 2026-11-25). |
+| route.manaKitFit | 0 | 0..1 | bool | 0 | 1 | [dark-launch] 1: the mana floor of the Monastery road and the tower kit is the number of potions worth the class percent of max mana (classtraits manaKitBarPct, Sorceress 40; potion size 30 mana, U), at least 1 and never above the flat count of 2: a 65 mana Charged Bolt Sorceress is asked 1, not 2 (docs/research/sorceress-stall-clvl16-2026-12-01.md F3: 444 refusals closed the road and Tamoe Highland). It loosens a kit gate, so it ships dark (docs/process/fast-lane.md item 5). 0 (default): the flat count. |
 
 ### resource.*
 

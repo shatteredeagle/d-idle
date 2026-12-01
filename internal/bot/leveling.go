@@ -337,8 +337,9 @@ type LevelRun struct {
 // Special areas of the Normal plan. Ids are levels.txt ids (Plan data); the quest and boss names come from
 // quest-points.json and the Act I plan.
 const (
-	areaDenOfEvil    = 8
-	areaBurialGround = 17
+	areaDenOfEvil       = 8
+	areaBurialGround    = 17
+	areaRogueEncampment = 1
 )
 
 func (r *Runner) runFor(diff string, st Step) LevelRun {
@@ -447,6 +448,9 @@ func (r *Runner) runFinished(run *LevelRun) {
 // claimStep claims pending quest rewards in town. Without a Quester the reward is logged as unclaimed (stub).
 func (r *Runner) claimStep(ctx context.Context, snap *d2.Snapshot, c control) bool {
 	l := &r.loop
+	if r.rogueClaimStep(ctx, snap, c) {
+		return true
+	}
 	if len(l.questPending) == 0 || !snap.Player.InTown() {
 		return false
 	}
@@ -485,6 +489,34 @@ func (r *Runner) claimStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 		return true
 	}
 	return false
+}
+
+// rogueClaimStep takes Kashya's free Rogue once Blood Raven is dead (ADR 0006). The leveling loop runs Burial Grounds as
+// a boss run, which has no reward claim of its own, so without this the claim step of the campaign layer was the only
+// way to a merc and a reach-level hero never got one (docs/research/sorceress-merc-2026-12-01.md). One try per backoff;
+// a merc that was ever seen (r.merc.known, also a dead Rogue) ends it for the run, the reward is spent at the first grant.
+func (r *Runner) rogueClaimStep(ctx context.Context, snap *d2.Snapshot, c control) bool {
+	td := r.d.Task
+	if td == nil || td.ClaimMerc == nil || r.e.Tune == nil || r.e.Tune.Merc.Enabled == 0 {
+		return false
+	}
+	p := snap.Player
+	if p == nil || p.Difficulty != 0 || p.Area != areaRogueEncampment || r.e.Clock.Now().Before(r.loop.rogueClaimUntil) {
+		return false
+	}
+	r.merc.mu.Lock()
+	known := r.merc.known
+	r.merc.mu.Unlock()
+	if known || d2.FindMerc(snap).Present {
+		return false
+	}
+	if met, ok := r.questObjectiveMet(task.QBurial); !ok || !met {
+		return false
+	}
+	r.loop.rogueClaimUntil = r.e.Clock.Now().Add(claimBackoff)
+	r.e.Log.Info("merc: claiming the free rogue", "clvl", p.Level, "class", p.Class.String())
+	r.do(ctx, c, StateInTown, "Claiming the free Rogue", sec(r.cfg.TownTimeoutSec), "claim merc", td.ClaimMerc)
+	return true
 }
 
 // ---- difficulty ----------------------------------------------------------------------------------

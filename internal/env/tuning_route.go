@@ -32,6 +32,7 @@ type RouteTuning struct {
 	FreshMaxNoGain         int // fresh-game restarts in a row without FreshMinXP gained before the blocked state; 0 = bound off
 	FreshMinXP             int // experience a cycle must gain to count as progress and reset the no-gain count
 	FreshBlockedSec        int // seconds between restart probes once FreshMaxNoGain was reached (the blocked state waits in town)
+	ManaKitFit             int // [dark-launch] 1: the road and tower kit asks a caster for mana potions worth the class percent of its max mana (classtraits manaKitBarPct) instead of the flat count; 0 = the flat count
 	EarlyRoute             int // 1: the early road (Underground Passage level 1 and the Dark Wood, plandata/earlyroutes.json) is closed below its class level or short of its kit; 0 = off
 }
 
@@ -98,5 +99,7 @@ func routeKnobs() []Knob {
 			Desc: "Once the no-gain bound is reached the bot waits this long in town between restart probes, so the loop never spins; bans expire and the picker is asked again after each wait."},
 		{Key: "route.earlyRoute", Label: "Early road guard", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1 (default): the Underground Passage level 1 and the Dark Wood, the only way to the Tree of Inifuss, stay closed to a hero under the class level in plandata/earlyroutes.json (melee 7, caster 8, U) or short of 2 healing potions and a town portal source; the board says 'level N needed' and the hero levels in the first fields instead. The owner's try anyway opens it. 0: no guard (a clvl 4 Paladin with no potions died there, Questy bed 2026-11-25)."},
+		{Key: "route.manaKitFit", Label: "Mana kit fits the pool", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "[dark-launch] 1: the mana floor of the Monastery road and the tower kit is the number of potions worth the class percent of max mana (classtraits manaKitBarPct, Sorceress 40; potion size 30 mana, U), at least 1 and never above the flat count of 2: a 65 mana Charged Bolt Sorceress is asked 1, not 2 (docs/research/sorceress-stall-clvl16-2026-12-01.md F3: 444 refusals closed the road and Tamoe Highland). It loosens a kit gate, so it ships dark (docs/process/fast-lane.md item 5). 0 (default): the flat count."},
 	}
 }
