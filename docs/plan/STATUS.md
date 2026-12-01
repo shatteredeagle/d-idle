@@ -80,6 +80,7 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| paladinhammer2 | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/leveling_test.go`<br>`cmd/d2scenario/hammerclone_test.go`<br>`tools/provingground/scenarios/loadout.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/probes/paladin-hammer-rerun2-2026-11-30.md` | - |
 | winfix | proposed | - | `cmd/didlebundle/`<br>`cmd/d2dview/`<br>`internal/store/`<br>`internal/d2denv/`<br>`docs/standalone-windows.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -184,6 +185,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- df5d84f39 12-01 01:06 `Merge agent/paladinhammer2: Merge branch 'main' into paladinhammer2` (paladinhammer2)
+- 51a5d3198 12-01 01:04 `Merge branch 'main' into paladinhammer2` (-)
 - f998ef147 12-01 01:00 `Merge agent/winfix: Merge branch 'main' into winfix` (winfix)
 - e5c3c3b23 12-01 00:59 `Merge branch 'main' into winfix` (-)
 - db4f4bae9 12-01 00:35 `Merge agent/windrill: Merge branch 'main' into windrill` (windrill)
@@ -192,6 +195,4 @@
 - 4c539ba87 12-01 00:16 `Merge branch 'main' into snapfix` (-)
 - 9ab151833 12-01 00:14 `Merge agent/bundleargs: bundleargs: card owns the cmd/didlebundle directory (trailing slash for ownscheck)` (bundleargs)
 - 6a7c18a96 12-01 00:10 `Merge branch 'main' into bundleargs` (-)
-- 996f27bb5 12-01 00:01 `Merge agent/bundledrill3: Merge branch 'main' into bundledrill3` (bundledrill3)
-- 7226605fb 12-01 00:00 `Merge branch 'main' into bundledrill3` (-)
 <!-- statusgen:end -->
