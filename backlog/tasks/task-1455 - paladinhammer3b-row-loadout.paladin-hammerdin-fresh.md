@@ -16,6 +16,7 @@ card: "paladinhammer3b"
 branch: agent/paladinhammer3
 lane: next
 result: "Rows loadout.paladin-hammerdin-fresh and loadout.paladin-hammerdin-late-cheated added with tiers and goldens; not verified live for the cheated row yet."
+evidence: "bot log lines in docs/probes/paladin-hammer-rerun3-2026-12-01.md; go test -p 1 ./internal/scenario ./cmd/d2scenario ok"
 owns:
   - "tools/provingground/scenarios/loadout.json"
   - "tools/provingground/golden/"
@@ -40,10 +41,10 @@ Why: TODO. Done when: TODO.
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
