@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into windrill <!--sg:agent/windrill-->
 - Merge branch 'main' into snapfix <!--sg:agent/snapfix-->
 - bundleargs: card owns the cmd/didlebundle directory (trailing slash for ownscheck) <!--sg:agent/bundleargs-->
 - Merge branch 'main' into bundledrill3 <!--sg:agent/bundledrill3-->
