@@ -143,3 +143,22 @@ Bot at main with the route-guard fix (TASK-1325, #1793). Lab d2d: `d2d.rebase-20
 - Catacombs 4 survival is NOT judged: no run ever entered level 37 (the minute lines show areas 1 to 10, 13, 17, 26 to 31 only; Outer Cloister 27 and Barracks 28 are the deepest places, 6 to 28 minutes). Deaths: 0 in seeds 11 and 13, 8 in seed 12 (one at clvl 10 in area 4, two in area 1, four at clvl 15 in area 27, one in area 3). Four deaths in 19 minutes of Outer Cloister is a build finding for a fresh 63-mana cold Sorceress, not a Catacombs result.
 - (b) Teleport: 0 `nav teleport` lines and 0 `skill=Teleport` lines in the three logs (it needs clvl 18, not reached). The assertion for Charged Bolt, Ice Bolt, Ice Blast, Frost Nova and Frozen Armor passes again in 3 of 3 (section 6 stands). Glacial Spike (plan clvl 24), Energy Shield and Teleport are RED. No promotion row: Teleport is not proven.
 - Follow-up needed (leveler/farming owner): why a clvl 16 Sorceress stays in the farm areas 4 to 9 and 13 and never takes the Catacombs walk the route-guard fix unblocked, and the Cloister death cluster (four deaths) in seed 12. This card does not fix it.
+
+## 10. Full row rerun on main with link-wait and points-not-spent fixes (V, worker host, 2026-11-30 11:23 to 23:31 EST, card sorcproof4, TASK-1292)
+
+Author: Claude (live agent sorcproof4). Bot commit `79659a19b` (main with #1841 Sorceress floor, #1845 link-wait danger abort, #1846 points-not-spent; bot_sha256 `474a0be4ebd8`), lab d2d `d2d.rebase-20261130-d7e6d776-linuxbuild` (sha256 `6a0e3d85afb0`). Command, one seed at a time (`-parallel 1`), lockstep clock, `nice -n 19`, under `tools/agentrun.sh sorcproof4`, load checked before each seed (3.8, 10.3, 7.3): `PG_DIR=<lab dir>/sorcproof4/w-fresh PG_D2D_BIN=<that binary> PG_DATA=<lab dir>/data D2D_AGENT=sorcproof4 nice -n 19 tools/provingground/run.sh -id loadout.sorceress-example-fresh -class Sorceress -seed N -parallel 1 -out <lab dir>/sorcproof4/fresh`. Fresh EARNED hero, no setup write. Section numbers below are minute lines of the bot log (about one per virtual minute).
+
+| seed | row status | writes after start | minute line at clvl 13 / 15 / 16 / 17 | final clvl, xp | deaths | wall s |
+|---|---|---|---|---|---|---|
+| 11 | RED (judged) | 0 | 318 / 825 / 1469 / - | 16, 237665 | 1 (clvl 14, Underground Passage 1, boss Dire Spell the Grim) | 17468 |
+| 12 | RED (judged) | 0 | 306 / 873 / 1529 / - | 16, 233606 | 0 | 17581 |
+| 13 | RED (judged) | 0 | 257 / 757 / 1241 / 1586 | 17, 276852 | 0 | 8252 |
+
+`writes after start: 0` is the runner's `no_writes` assertion (ok) for all three; each cheats ledger holds only the `runstart` line (V).
+
+- Teleport NOT proven: no hero reached clvl 18 (best: seed 13, clvl 17 at minute line 1586); 0 `nav teleport` and 0 `skill=Teleport` lines in all three logs. Glacial Spike (plan clvl 24) and Energy Shield stay RED. Nothing is promoted, `docs/skill-proof-matrix.md` is unchanged (`gen.py --check` clean).
+- `points not spent`: 0 lines in all three (U whether the fix is the cause; the earlier runs' counts were not recorded).
+- Link-wait `ended by <reason>` lines: seed 11 190 `linked`; seed 12 82 `linked`, 27 `hostile near`, 11 `life low`; seed 13 43 `linked`. So the danger abort fires (seed 12), V from the log counts.
+- Barracks arrivals (`Entered Barracks`): 8, 39, 7. Catacombs: only seed 13 entered (12 `Entered Catacombs Level 1` lines, areas up to 35 seen), the first Catacombs entries seen in this series; clvl 17 was reached there. Seeds 11 and 12 stayed in areas up to 28. tp scroll at the end: hastp true in all three; minutes without a town portal scroll: 240, 127, 26.
+- Cause of the slow Teleport level remains U: xp per minute at clvl 16 is low in the farm areas; seed 13's Catacombs walk gave the best result (276k xp in 1586 min vs 234k to 238k).
+- Not done: per-skill attribution rows (`docs/probes/sorcproof/attrib.py`) and the tome count were not run; the earlier five promoted skills are unchanged.
