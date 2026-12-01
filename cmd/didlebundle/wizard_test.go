@@ -203,7 +203,7 @@ func TestWizardRemembersAndSkipsSavedHero(t *testing.T) {
 	good := filepath.Join(d, "g")
 	writeGame(t, good, "patch-114d")
 	r := newWiz(t, "\n")
-	save := filepath.Join(r.data, "config", "d2d", "save")
+	save := filepath.Join(r.data, "save")
 	os.MkdirAll(save, 0o755)
 	os.WriteFile(filepath.Join(save, "Zapp.d2s"), []byte("x"), 0o644)
 	c := 4

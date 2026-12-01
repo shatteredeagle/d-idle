@@ -181,8 +181,11 @@ func TestSettings(t *testing.T) {
 }
 
 func TestHasSave(t *testing.T) {
-	d := fstest.MapFS{"instances/i1/d2d/config/d2d/save/Zapp.d2s": plain(), "config/d2d/save/Holy.d2s": plain()}
-	if !HasSave(d, "Zapp") || !HasSave(d, "Holy") || HasSave(d, "Nope") {
-		t.Fatal("HasSave")
+	d := fstest.MapFS{"save/Zapp.d2s": plain(), "instances/i1/d2d/config/d2d/save/Old.d2s": plain(), "config/d2d/save/Holy.d2s": plain()}
+	if !HasSave(d, "Zapp") || HasSave(d, "Holy") || HasSave(d, "Old") || HasSave(d, "Nope") {
+		t.Fatal("HasSave looks only in <data>/save")
+	}
+	if !HasLegacySave(d, "Holy") || !HasLegacySave(d, "Old") || HasLegacySave(d, "Zapp") {
+		t.Fatal("HasLegacySave")
 	}
 }
