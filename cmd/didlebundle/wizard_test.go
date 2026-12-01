@@ -288,11 +288,13 @@ func TestRunFirstRunWizard(t *testing.T) {
 	d.Interactive = true
 	d.GOOS, d.Home = "linux", t.TempDir()
 	d.Stdin = strings.NewReader(game + "\nZapp\nsorceress\n")
-	if rc := run(context.Background(), []string{"--dry-run"}, d); rc != exitOK {
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan int, 1)
+	go func() { done <- run(ctx, nil, d) }()
+	waitFor(t, func() bool { return strings.HasSuffix(fr.events(), "start d2bot") })
+	cancel()
+	if rc := <-done; rc != exitOK {
 		t.Fatalf("rc %d: %s\n%s", rc, errb, out)
-	}
-	if fr.events() != "" {
-		t.Errorf("a dry run started %s", fr.events())
 	}
 	// remembered: the second start asks nothing and has no terminal
 	d.Interactive, d.Stdin = false, nil
@@ -308,7 +310,7 @@ func TestRunFirstRunWizard(t *testing.T) {
 func TestRunNoTerminalNoWizard(t *testing.T) {
 	d, _, _, errb, _ := setupMachine(t)
 	d.Stdin = strings.NewReader("anything\n") // not a terminal: Interactive stays false
-	if rc := run(context.Background(), []string{"--dry-run"}, d); rc != exitSetup || !strings.Contains(errb.String(), "no game folder") {
+	if rc := run(context.Background(), []string{"--dry-run"}, d); rc != exitSetup || !strings.Contains(errb.String(), "missing: the game folder") {
 		t.Errorf("rc %d: %s", rc, errb)
 	}
 }

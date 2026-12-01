@@ -450,29 +450,33 @@ func (w *Wizard) chooseClass(current *int) (int, error) {
 			def = i
 		}
 	}
-	w.say("Classes:")
+	w.say("Classes (the number is only this list's; the d2d class index is what is remembered):")
 	for i, c := range w.Classes {
 		mark := ""
 		if i == def {
 			mark = " (default)"
 		}
-		w.say("  %d) %s%s", i+1, c.Name, mark)
+		w.say("  %d) %s (d2d class index %d)%s", i+1, c.Name, c.D2DIndex, mark)
 	}
 	for try := 0; try < maxTries; try++ {
-		a, err := w.ask("Class number or name:")
+		a, err := w.ask("Class name or list number:")
 		if err != nil {
 			return 0, err
 		}
+		pick := func(c Class) (int, error) {
+			w.say("Class: %s (d2d class index %d)", c.Name, c.D2DIndex)
+			return c.D2DIndex, nil
+		}
 		if a == "" && def >= 0 {
-			return w.Classes[def].D2DIndex, nil
+			return pick(w.Classes[def])
+		}
+		for _, c := range w.Classes { // a name wins over a number
+			if strings.EqualFold(a, c.Name) || strings.EqualFold(a, c.ID) {
+				return pick(c)
+			}
 		}
 		if n, e := strconv.Atoi(a); e == nil && n >= 1 && n <= len(w.Classes) {
-			return w.Classes[n-1].D2DIndex, nil
-		}
-		for _, c := range w.Classes {
-			if strings.EqualFold(a, c.Name) || strings.EqualFold(a, c.ID) {
-				return c.D2DIndex, nil
-			}
+			return pick(w.Classes[n-1])
 		}
 		w.say("%q is not one of the classes above.", a)
 	}
