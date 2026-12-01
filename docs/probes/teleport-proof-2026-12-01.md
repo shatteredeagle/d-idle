@@ -1,0 +1,18 @@
+# Teleport proof diagnosis, 2026-12-01
+
+Author: Claude (agent teleportproof). Card TASK-1459. Input: the three TASK-1292 runs of `loadout.sorceress-blizzard-late-cheated` (seeds 11 to 13, CHEATED clvl 30 hero, writes after start 0) that showed 0 Teleport hop lines and 0 casts.
+
+## Cause (V: bot logs, the run's `cheats.jsonl`, and an offline reproduction with the real extracted tables)
+
+Neither hypothesis of the 1292 report. The hero never learned Teleport.
+- V: the run's setup spent 29 skill points through `cmd skillpt` on class indexes 1, 3, 4, 6, 8, 9, 19, 23 (Warmth, Ice Bolt, Frozen Armor, Static Field, Frost Nova, Ice Blast, Glacial Spike, Blizzard); index 7 (Telekinesis) and 18 (Teleport) never appear.
+- V: `sorceress_blizzard_endgame90` tags its Telekinesis point `den_of_evil` (quest). The hero library (`internal/scenario/hero`) gave the plan 0 quest points and no prerequisite function, so the plan dropped Telekinesis and then refused Teleport (skills.txt: Teleport needs Telekinesis). The leftover point went to Blizzard.
+- V: reproduced offline with the real tables (`~/.local/share/d2bot/cache/tables`): before the fix the plan has no Teleport or Telekinesis; after it has both (Blizzard 2 points instead of 4).
+- (a) mana: real but second. V: the hero has 35 mana at clvl 30 (the table buys no Energy), a hop costs 24 (skills.txt Teleport Mana 24). It would limit hops once Teleport is learned; the new row adds mana.
+- (b) hotkey map: `Book of Townportal not known` is a separate, harmless failure. U: with the tome in the pack d2d's skill list still lacks the town portal skill, so the TP slot (always the last slot) fails; the slots before it were written, and Teleport was not planned anyway. Not fixed here; the unit tests use a fake binder, no live check of the TP slot was made.
+
+## Fix
+`hero.Requirer` (optional half of `hero.Tables`, implemented by `DBTables` from `leveler.DBReq`): `Hero.spend` passes it as `Have.Req`, so the plan buys a missing prerequisite (the leveler's own `buyReqs`). Test `TestPlayedHeroBuysTeleportPrerequisite`, two build tables (blizzard endgame and normal30; Teleport is Sorceress only, the second case is the other table with the same quest-tagged prerequisite). Setup golden regenerated (`setup-played.tsv`).
+
+## New row
+`loadout.sorceress-teleport-cheated` (`tools/provingground/scenarios/teleportproof.json`): the blizzard hero plus base Energy 135 (`debug stat 1`, U: sets the base Energy and max mana follows) and four mana potions in the belt; asserts no writes and a Teleport hop or move line. CHEATED, mechanics only.

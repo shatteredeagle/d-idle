@@ -1,0 +1,73 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "loadout.sorceress-teleport-cheated",
+   "title": "CHEATED clvl 30 Sorceress with spare mana: does Teleport hop, mechanics only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/nav/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     }
+    ],
+    "stats": [
+     {
+      "stat": 1,
+      "value": 135
+     }
+    ],
+    "belt": [
+     "mp3",
+     "mp3",
+     "mp3",
+     "mp3"
+    ]
+   },
+   "trigger": {
+    "goals": "campaign",
+    "build": "sorceress_blizzard_endgame90",
+    "knobs": {
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 150
+   },
+   "provenance": "CHEATED SETUP (user decision 2026-12-01): level 30 set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). A fresh hero does not reach clvl 18 to 24 in a lab window, so this row proves MECHANICS only (does the skill cast, does the hero relocate); it is never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal in the pack. Also given: Energy 135 (debug stat 1) and four mana potions in the belt; CHEATED, mechanics only.",
+   "notes": "Card teleportproof. The first row of this build (loadout.sorceress-blizzard-late-cheated, TASK-1292) never learned Teleport: the hero library dropped Telekinesis (its table point is tagged with the Den quest, the hero has no quest points) and with it Teleport (fixed by hero.Requirer). This row adds spare mana (base Energy raised to 135 by a ledgered debug stat, four mana potions in the belt) because a hop costs 24 of the 35 mana the table leaves. U: that debug stat 1 sets the base Energy and the maximum mana follows.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^(combat move .*\\bskill=Teleport\\b|nav teleport aimed=)",
+     "min": 1,
+     "why": "skill Teleport (move): the combat move line, or the first nav hop that moved in a level (info since nav-tele-info)"
+    }
+   ]
+  }
+ ]
+}

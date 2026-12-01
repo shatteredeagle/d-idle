@@ -155,3 +155,39 @@ func TestReadPointDump(t *testing.T) {
 		t.Fatalf("%+v", o)
 	}
 }
+
+// reqTables adds a learn rule and prerequisites to the fake: Teleport needs Telekinesis, as in skills.txt.
+type reqTables struct{ fakeTables }
+
+func (reqTables) Req(name string) []string {
+	if name == "Teleport" {
+		return []string{"Telekinesis"}
+	}
+	return nil
+}
+
+func (r *reqTables) Rule(string) leveler.Rule {
+	return func(name string, level int, lv map[string]int) bool {
+		for _, q := range r.Req(name) {
+			if lv[q] == 0 {
+				return false
+			}
+		}
+		return true
+	}
+}
+
+// TASK-1292 follow-up: a hero without quest points still gets Teleport. Telekinesis is quest-tagged (Den of Evil) in the
+// tables, so before Requirer the plan dropped it, Teleport was refused for the missing prerequisite and the CHEATED
+// clvl 30 hero never learned it (no hop line, no cast). Two build tables.
+func TestPlayedHeroBuysTeleportPrerequisite(t *testing.T) {
+	for _, build := range []string{"sorceress_blizzard_endgame90", "sorceress_normal30"} {
+		h, err := Resolve(Decl{Profile: Played, Class: "sorceress", Level: 30, Build: build}, &reqTables{})
+		if err != nil {
+			t.Fatalf("%s: %v", build, err)
+		}
+		if h.Skills["Teleport"] != 1 || h.Skills["Telekinesis"] != 1 {
+			t.Errorf("%s: Teleport %d Telekinesis %d, want 1 and 1 (skills %v)", build, h.Skills["Teleport"], h.Skills["Telekinesis"], h.Skills)
+		}
+	}
+}
