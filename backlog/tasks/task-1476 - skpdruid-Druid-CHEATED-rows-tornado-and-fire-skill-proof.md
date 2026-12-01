@@ -1,10 +1,11 @@
 ---
 id: TASK-1476
 title: 'skpdruid: Druid CHEATED rows (tornado and fire), skill proof'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T17:13:00Z'
+updated_date: '2026-12-01T18:21:00Z'
 labels:
   - bot
   - drill
