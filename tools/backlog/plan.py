@@ -5,7 +5,7 @@
   python3 -I tools/backlog/plan.py --write docs/plan/QUEUE.md     # generated page, do not edit by hand
 
 Lane of a card: its `lane:` key (now next later blocked waiting-owner parked); without one an In Progress card is
-`now` (also Queued), a Deferred card `parked` and anything else open `next`. A card in lane next/now whose native `dependencies` are not all Done or Verify is
+`now` (also Queued), a Deferred card `parked` and anything else open `next`. A card in lane next whose branch (or id) is named by a merge commit on --ref is not next: it is listed as MERGED, OPEN BOXES (--lane merged). A card in lane next/now whose native `dependencies` are not all Done or Verify is
 shown as BLOCKED (with the open ids). Done and Verify cards never appear (board.py lists Verify). STALE = In Progress or To Do whose `owns:` paths
 have no commit on --ref in --days days (same test as drift.py code C). Never writes a task. Standard library only.
 """
@@ -42,7 +42,7 @@ def load(repo):
             title=fm.get("title", "").split(":", 1)[-1].strip(), status=fm.get("status", ""), lane=lane,
             explicit="lane" in fm, prio=fm.get("priority", "medium"), owner=",".join(L.get("assignee", [])) or "-",
             due=fm.get("due", ""), epic=fm.get("epic", ""), note=fm.get("lane_note", ""), deps=[d.upper() for d in L.get("dependencies", [])],
-            owns=L.get("owns", []), updated=str(fm.get("updated_date") or fm.get("created_date", ""))[:10]))
+            owns=L.get("owns", []), branch=fm.get("branch", ""), updated=str(fm.get("updated_date") or fm.get("created_date", ""))[:10]))
     return out
 
 
@@ -57,6 +57,21 @@ def done_ids(repo):
 
 def key(t):
     return (PRIO.get(t["prio"], 1), t["due"] or "9999-12-31", tid_num(t))
+
+
+def merge_subjects(repo, ref):
+    """Subjects of the merge commits on `ref` (one git call), lowercased."""
+    return [x.lower() for x in git(repo, "log", "--merges", "--format=%s", ref).splitlines()]
+
+
+def merged_on_ref(t, subjects):
+    """True when a merge commit on the ref names the card's branch (`branch:` key, else agent/<card>) or the card id
+    (same match as reap_stale.merged_work, without its owns-path fallback: that one also fires on cards still being worked)."""
+    pats = [t["branch"] or ("agent/" + t["card"] if t["card"] else ""), t["id"].replace("TASK-", "task-")]
+    for p in pats:
+        if p and re.compile(r"(merge .*\b|\b)" + re.escape(p.lower()) + r"\b").search("\n".join(subjects)):
+            return True
+    return False
 
 
 def build(repo, today, days=14, ref="origin/main", lane=None, epic=None):
@@ -74,8 +89,11 @@ def build(repo, today, days=14, ref="origin/main", lane=None, epic=None):
             eff = "blocked"
         t["eff"] = eff
         t["age"] = max(0, (today - date.fromisoformat(t["updated"])).days) if t["updated"] else None
-    sec = {k: [] for k in ("now", "next", "waiting-owner", "blocked", "later", "parked", "overdue", "stale")}
+    sec = {k: [] for k in ("now", "next", "merged", "waiting-owner", "blocked", "later", "parked", "overdue", "stale")}
+    subjects = merge_subjects(repo, ref)
     for t in sorted(tasks, key=key):
+        if t["eff"] == "next" and t["status"] != "In Progress" and merged_on_ref(t, subjects):
+            t["eff"] = "merged"
         sec[t["eff"]].append(t)
         if t["due"] and t["due"] < today.isoformat():
             sec["overdue"].append(t)
@@ -114,6 +132,7 @@ def render(sec, dark, limit=12):
 
     block("NOW", sec["now"])
     block("NEXT", sec["next"], cap=limit)
+    block("MERGED, OPEN BOXES (live/follow-up)", sec["merged"], lambda t: "  work is on the main ref; close it or tick the live boxes")
     block("WAITING ON OWNER", sec["waiting-owner"], lambda t: f"  {t['note']}"[:60])
     block("BLOCKED", sec["blocked"], lambda t: "  waits for " + (" ".join(t["open_deps"]) or t["note"] or "?"))
     block("OVERDUE", sec["overdue"])
@@ -132,13 +151,13 @@ def main(argv):
     ap.add_argument("--ref", default="origin/main")
     ap.add_argument("--days", type=int, default=14)
     ap.add_argument("--today", default=date.today().isoformat())
-    ap.add_argument("--lane", choices=sorted(LANES) + ["overdue", "stale"], help="show one section in full")
+    ap.add_argument("--lane", choices=sorted(LANES) + ["merged", "overdue", "stale"], help="show one section in full")
     ap.add_argument("--epic")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--write", metavar="FILE", help="write the page (generated, do not edit)")
     a = ap.parse_args(argv)
     sec = build(a.repo, date.fromisoformat(a.today), a.days, a.ref, a.lane if a.lane in LANES else None, a.epic)
-    if a.lane in ("overdue", "stale"):
+    if a.lane in ("merged", "overdue", "stale"):
         sec = {k: (v if k == a.lane else []) for k, v in sec.items()}
     if a.json:
         slim = {k: [{x: t[x] for x in ("id", "card", "status", "lane", "eff", "prio", "owner", "due", "epic", "note", "open_deps", "age")} for t in v] for k, v in sec.items()}

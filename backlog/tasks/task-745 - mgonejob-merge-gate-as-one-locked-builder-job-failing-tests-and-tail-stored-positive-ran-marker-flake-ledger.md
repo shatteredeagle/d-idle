@@ -17,7 +17,8 @@ owns:
   - "docs/process/pg-ops-mgonejob.md"
 exclusive: []
 contracts: []
-lane: next
+lane: parked
+lane_note: repo half merged (9dfa8211f, docs/process/pg-ops-mgonejob.md); boxes 1-3 are ops-repo work, nothing left offline here
 ---
 
 ## Description
@@ -33,5 +34,5 @@ Design 4.6 and 4.7, 7 card 11. Private ops repo work. Design: docs/design/fable-
 - [ ] #1 Ops repo: gate is one locked builder job, stores failing tests and tail
 - [ ] #2 positive marker that tests ran (a result under 20 s did not run)
 - [ ] #3 flake ledger
-- [ ] #4 described by role here; commits live in the ops repo
+- [x] #4 described by role here; commits live in the ops repo
 <!-- AC:END -->

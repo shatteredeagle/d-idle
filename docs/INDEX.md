@@ -42,6 +42,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0029-vault-gold-payment.md](adr/0029-vault-gold-payment.md): 0029: The vault gold reveal is paid at once from the stash gold (amends ADR 0014 for one purpose)
 - [0030-operator-quest-control.md](adr/0030-operator-quest-control.md): 0030: Operator quest control without the viewer passcode (local socket, quest verbs only)
 - [0031-synthetic-proof-over-user-look.md](adr/0031-synthetic-proof-over-user-look.md): 0031: Synthetic proof replaces "the user has seen it work live"
+- [0032-standalone-app.md](adr/0032-standalone-app.md): 0032: d.idle ships as a stand-alone app; free Akara respec from plan data
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -451,6 +452,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [necromancer-sme-answers-2026-11-22.md](design/necromancer-sme-answers-2026-11-22.md): Necromancer build answers for the unattended bot (SME, 2026-11-22) (status: current. Answers the five questions of `docs/probes/necromancer-readiness-2026-11-22.md` section 4 (card...)
 - [proptest-t3.md](design/proptest-t3.md): Property tests on the pure deciders (T3) (status: current (TASK-980, card proptest1). Roadmap row T3, docs/research/fable-logic-review-2026-11-25.md section...)
 - [quest-board-2026-11-16.md](design/quest-board-2026-11-16.md): Quest board: quests as events the player takes part in (status: design proposal (2026-11-16, card questdesign, TASK-575), not built; waits for the user's answers (section...)
+- [respec-2026-11-30.md](design/respec-2026-11-30.md): The free Akara respec at build transitions (design, 2026-11-30) (status: DESIGN only (card respecdesign). No code, no game run. Tags: **V** verified (how said), **S** secondary...)
 - [stepexec-p9.md](design/stepexec-p9.md): P9: the generic step executor (card stepexec1, TASK-976) (status: current (2026-11-27). Source: docs/research/fable-logic-review-2026-11-25.md 2.4 (classes F, H), 7.1 P9;...)
 - [ticklog-t4.md](design/ticklog-t4.md): Recorded sessions: the tick line (T4) (status: current (card ticklog, TASK-981, 2026-11-26; the knob `bot.tickLogSec` graduated 2026-11-28, card grad1:...)
 - [townflip-p5.md](design/townflip-p5.md): townflip: finishing and flipping town.plan (roadmap P5, TASK-972) (status: current (2026-11-26). Runbook and state of the knob `town.plan` stage by stage. Design: town-planner.md;...)
@@ -722,6 +724,11 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sorcnormal30.md](sorcnormal30.md): Sorceress normal30 table (TASK-144, card sorcnormal30) (status: since TASK-267 (sorcready2) the table is no longer v3-identical: Warmth at clvl 2, a cold line from clvl...)
 - [staletarget.md](staletarget.md): Stale target area, border-loop bans and blocked journey steps (TASK-398) (status: fix landed on branch agent/staletarget (not deployed; no live run). Tags: V verified (how is said), S...)
 - [stance.md](stance.md): Fight stance (cards stancefix, stancelever) (status: built and tested offline; NOT run in a live game. Tags: V = proven by a test in this tree or by a log...)
+- [standalone-bundle.md](standalone-bundle.md): Stand-alone portable folder, slice 1 (Linux launcher) (status: current (card bundle1, TASK-1407, 2026-11-30). Offline part of slice 1 of...)
+- [standalone-bundle2.md](standalone-bundle2.md): Stand-alone portable folder, slice 2 (offline parts) (status: current (card bundle2, TASK-1410, 2026-11-30). Continues standalone-bundle.md (slice 1,...)
+- [standalone-container.md](standalone-container.md): Standalone app: the container as a second packaging of the same launcher (status: design note (card ctrlauncher). Nothing here changes the deployed container; the entrypoint is untouched....)
+- [standalone-quickstart.md](standalone-quickstart.md): Quickstart: the portable d.idle folder (Linux) (status: draft for end users (card bundledocs). Written from the code of `cmd/didlebundle` and the slice docs...)
+- [standalone-windows.md](standalone-windows.md): Stand-alone app on Windows (offline parts) (status: current (card winport, 2026-11-30). Continues standalone-bundle.md and standalone-bundle2.md; decision D2...)
 - [summon.md](summon.md): Necromancer upkeep (internal/combat/necro.go)
 - [support-bundle.md](support-bundle.md): Support bundle: the "Send support bundle" button (status: new (card `support`, task 542). Code: `internal/support` (build, redact, scan, send),...)
 
@@ -1199,6 +1206,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [bot-cpu-2026-11-16.md](probes/bot-cpu-2026-11-16.md): Bot CPU bursts in town walks (card botcpu, 2026-11-16) (status: partial. Offline profile only; the live repair-trip profile is a checklist (section 4). Trigger:...)
 - [bot-cpu-fix-2026-11-16.md](probes/bot-cpu-fix-2026-11-16.md): Bot CPU fixes after the live calm-window profile (2026-11-16) (status: current. Follows docs/probes/bot-cpu-live-2026-11-16.md (Ledger.load 30 percent, DB.IsA 14.5 percent). All...)
 - [bot-cpu-live-2026-11-16.md](probes/bot-cpu-live-2026-11-16.md): Bot CPU on the sandbox, live profile (card botcpulive, 2026-11-16) (status: partial. Calm-window profile captured (V); NO profile inside a burst (the built-in profiler is one-shot,...)
+- [bundle-drill-2026-11-30.md](probes/bundle-drill-2026-11-30.md): Bundle drill, 2026-11-30 (card bundledrill, TASK-1420) (status: RUN DONE (first drill), second drill added at the end (bundledrill3). Tags: V = seen in this drill (how),...)
+- [bundle-windows-drill-2026-12-01.md](probes/bundle-windows-drill-2026-12-01.md): Windows bundle drill on a real Windows 11 PC (2026-12-01) (status: current (card windrill, TASK-1438). First real run of the stand-alone bundle on Windows; closes most U...)
 - [cain-chain-flake-2026-11-27.md](probes/cain-chain-flake-2026-11-27.md): cain.chain Paladin seed 11: why it was called flaky (TASK-680 AC 3), diagnosis and a night experiment (status: current, 2026-11-27. Docs only, no run made for this note. Tags: V read in the named file or code, S...)
 - [cain-tree-scroll-2026-11-21.md](probes/cain-tree-scroll-2026-11-21.md): Cain tree stall: record 0x0018 means the scroll is long gone (cainscroll, 2026-11-21) (status: current. Tags: V verified (source named), S secondary (fork source read, not run), U unverified. Setup of...)
 - [cainstart-2026-11-19.md](probes/cainstart-2026-11-19.md): cainstart: why `cain.scroll` stayed RED from the camp (2026-11-19) (status: current (card cainstart). Tags: V verified (run named), U unverified. CHEATED setup (clvl 17, waypoints,...)

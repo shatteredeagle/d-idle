@@ -301,12 +301,7 @@ func writeAtomic(path string, b []byte, perm os.FileMode) error {
 		os.Remove(tmp)
 		return err
 	}
-	d, err := os.Open(dir)
-	if err != nil {
-		return err
-	}
-	defer d.Close()
-	return d.Sync()
+	return syncDir(dir)
 }
 
 func (f *File[T]) quarantine() string { return f.quarantineFile(f.Path) }

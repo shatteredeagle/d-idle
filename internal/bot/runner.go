@@ -47,8 +47,10 @@ type Deps struct {
 	PlayerGear PlayerGear
 	// VaultKeep creates the vault items the player kept (vaultkeep.go); nil: none.
 	VaultKeep VaultKeep
-	Quester   Quester   // nil: quest rewards are not claimed
-	Task      *TaskDeps // nil: campaign goals are refused at Start
+	Quester   Quester // nil: quest rewards are not claimed
+	// Respec is the free Akara respec chore (respec.go); nil: inert (also for every build without an enabled respec row).
+	Respec *RespecDeps
+	Task   *TaskDeps // nil: campaign goals are refused at Start
 	// Prepare runs once, in a game with nothing hostile near, before the first goal action (hotkey binding). A failure is
 	// retried up to three times, then the bot carries on without.
 	Prepare func(ctx context.Context) error
@@ -330,6 +332,7 @@ type loopState struct {
 	questTries      map[string]int // sweeps that ended with the quest objective still open
 	hold            areaHold       // hysteresis of the planner's area choice
 	claimSkipUntil  time.Time      // no claim trip before this (the last one failed)
+	respec          respecState    // the free Akara respec chore (respec.go)
 	beltFillNext    time.Time      // no belt fill attempt before this
 	diffBan         map[string]time.Time
 	forceTrip       bool

@@ -1,7 +1,7 @@
 ---
 id: TASK-1107
 title: 'act2night: three Act 2 stepexec drill findings (Duriel stall, shaft road without a portal, potion not drunk in the cube drill)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:19:00Z'

@@ -188,6 +188,7 @@ func wirePoints(stateDir, hero string, ref *runnerRef, r *bot.Runner, e *env.Env
 	// A locked build with the allocator on owns the points: the leveler's own spending stays closed so they never double-spend.
 	r.SetPointsGate(func() bool { return (res().BotSpendsPoints() || d.Autopilot()) && !d.Locked() })
 	ref.pd = d
+	wireRespec(r, d, e)
 	go runAutoAlloc(context.Background(), d, 3*time.Second)
 	return d
 }

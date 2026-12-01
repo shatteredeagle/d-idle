@@ -8,6 +8,38 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into winfix <!--sg:agent/winfix-->
+- Merge branch 'main' into windrill <!--sg:agent/windrill-->
+- Merge branch 'main' into snapfix <!--sg:agent/snapfix-->
+- bundleargs: card owns the cmd/didlebundle directory (trailing slash for ownscheck) <!--sg:agent/bundleargs-->
+- Merge branch 'main' into bundledrill3 <!--sg:agent/bundledrill3-->
+- bundledrill2: fill drill answers (TASK-1420) <!--sg:agent/bundledrill2-->
+- Merge branch 'main' into sorcproof4 <!--sg:agent/sorcproof4-->
+- Merge branch 'main' into respec5 <!--sg:agent/respec5-->
+- Merge branch 'main' into respec4 <!--sg:agent/respec4-->
+- Merge branch 'main' into winwatchdog <!--sg:agent/winwatchdog-->
+- Merge branch 'main' into respec3b <!--sg:agent/respec3b-->
+- respec2b: card branch key, design doc section 10 <!--sg:agent/respec2b-->
+- respec1b: review fixes (B1 design 9, H2 paladin step test, M1 rows after respec checked, M2 export note, L1, card Why) <!--sg:agent/respec1b-->
+- Merge branch 'main' into cardsweep3b <!--sg:agent/cardsweep3b-->
+- respecgate2: gold respec has no unlock gate (design section 8) <!--sg:agent/respecgate2-->
+- Merge branch 'main' into respecgold <!--sg:agent/respecgold-->
+- Merge branch 'main' into adrindex <!--sg:agent/adrindex-->
+- Merge branch 'main' into lanefilter <!--sg:agent/lanefilter-->
+- cardsweep2: close or park 10 next-lane cards whose work is merged; live-only boxes to docs/live-checks.md <!--sg:agent/cardsweep2-->
+- standaloneadr: ADR 0032 stand-alone app and respec decisions <!--sg:agent/standaloneadr-->
+- forkciwin: card branch key <!--sg:agent/forkciwin-->
+- respecdesign: card result <!--sg:agent/respecdesign-->
+- Merge branch 'main' into ctrlauncher <!--sg:agent/ctrlauncher-->
+- Merge branch 'main' into bundledocs <!--sg:agent/bundledocs-->
+- forkci2: fork CI diagnosis round 2 <!--sg:agent/forkci2-->
+- Merge branch 'main' into bundlefix <!--sg:agent/bundlefix-->
+- Merge branch 'main' into winport <!--sg:agent/winport-->
+- bundlestack: card result <!--sg:agent/bundlestack2-->
+- Merge branch 'main' into bundle2b <!--sg:agent/bundle2b-->
+- forkaudit: reword leak hits to roles, add card with branch key <!--sg:agent/forkauditb-->
+- bundle1b: card branch key follows the branch <!--sg:agent/bundle1b-->
+- patchsrc: where the 1.14d patch comes from (TASK-1412) <!--sg:agent/patchsrc-->
 - licchk: licence checklist for the standalone bundle (TASK-1408) <!--sg:agent/licchk-->
 - standalone: research doc, one stand-alone d.idle app without a container <!--sg:agent/standalone-->
 - Merge origin/main into agent/questpoints; questGaps empty, Sorceress fire table spends Radament and Izual too <!--sg:agent/questpoints-->

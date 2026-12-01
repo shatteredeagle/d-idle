@@ -40,6 +40,7 @@ func ExportPlan(name string, rules Rules) (*Build, []string, error) {
 		return nil, nil, fmt.Errorf("buildfile: plan table %q: %w", name, err)
 	}
 	b, notes := FromRows(lb.Rows, lb.Class, rules)
+	notes = append(notes, leveler.RespecNotes(lb)...)
 	if b.Name == "" {
 		b.Name = name
 	}

@@ -34,6 +34,9 @@ var webFS embed.FS
 func main() {
 	addr := flag.String("addr", envOr("D2DVIEW_ADDR", "127.0.0.1:8893"), "listen address (env D2DVIEW_ADDR; default loopback 8893, 8891/8892 belong to the watch screen of d2bot --watch); a token is required unless it is loopback or -open")
 	upstream := flag.String("upstream", os.Getenv("D2D_SOCK"), "the d2d control socket (default $D2D_SOCK)")
+	// A launcher that supervises the tap ends it itself, after the bot saved through it (Windows delivers a console
+	// Break to every process of the console): env D2DVIEW_IGNORE_BREAK=1 drops Ctrl+C and Ctrl+Break.
+	ignoreBreak := os.Getenv("D2DVIEW_IGNORE_BREAK") == "1"
 	botSock := flag.String("bot-sock", "", "socket to create for the bot (it dials this instead of the d2d); empty: no bot, the viewer attaches alone")
 	tokenFile := flag.String("token-file", "", "file with the access token (or env D2DVIEW_TOKEN); default ~/.config/d2dview/token")
 	open := flag.Bool("open", false, "serve without a token on a non-loopback address (LAN only)")
@@ -80,7 +83,7 @@ func main() {
 	}
 
 	if *upstream == "" { // -watch alone: the screen on the simulated runner, no game
-		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+		ctx, stop := stopContext(ignoreBreak)
 		defer stop()
 		s := &server{token: token}
 		wh, err := startWatch(ctx, wo, *addr, token, *open, false)
@@ -122,7 +125,7 @@ func main() {
 	defer vln.Close()
 	defer os.Remove(viewSock)
 
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	ctx, stop := stopContext(ignoreBreak)
 	defer stop()
 	feed := NewFeed(viewSock, mux, *hz, *botAPI)
 	go feed.Run(ctx)
@@ -366,4 +369,19 @@ func (s *server) setMode(w http.ResponseWriter, r *http.Request) {
 	}
 	s.mux.SetMode(md)
 	json.NewEncoder(w).Encode(md)
+}
+
+// stopContext ends at Ctrl+C, or never when ignore is set (the signal is taken and dropped; the process then ends only
+// when its supervisor kills it).
+func stopContext(ignore bool) (context.Context, context.CancelFunc) {
+	if !ignore {
+		return signal.NotifyContext(context.Background(), os.Interrupt)
+	}
+	ch := make(chan os.Signal, 1)
+	signal.Notify(ch, os.Interrupt)
+	go func() {
+		for range ch {
+		}
+	}()
+	return context.WithCancel(context.Background())
 }

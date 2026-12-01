@@ -1,7 +1,7 @@
 ---
 id: TASK-1100
 title: 'fix4: security fixes from fable review 4 (scrubber, watch token, difficulty go, flip run check, log tail)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T03:55:00Z'
@@ -35,6 +35,9 @@ owns:
 exclusive: []
 contracts: []
 result: "scrubber, watch token redirect and headers, per-hero expiring difficulty go with audit, budget and measured-run refusal, flip container run check, NUL-safe log tail, volume procedure doc; offline tests only, NOT verified live. Build-specific: nothing (the go rule is tested for two classes; GoTTL lives in internal/diffready). Hub link fix is in the ops repo, branch agent/fix4."
+partial: true
+partial_reason: "merged on origin/main (f8daf5458 Merge agent/fix4: fix4: scrubber, watch token redi); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #7 live check: open /watch?t=<token> in a browser on a sandbox and see th"
+merge_hash: "f8daf5458"
 ---
 
 ## Description
