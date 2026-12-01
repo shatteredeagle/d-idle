@@ -187,6 +187,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a39a6df8c 11-30 23:36 `Merge agent/sorcproof4: Merge branch 'main' into sorcproof4` (sorcproof4)
+- bf7014126 11-30 23:34 `Merge branch 'main' into sorcproof4` (-)
 - d22eb5fc7 11-30 23:21 `Merge agent/respec5: Merge branch 'main' into respec5` (respec5)
 - c0e0646c3 11-30 23:19 `Merge branch 'main' into respec5` (-)
 - eacc12498 11-30 23:08 `Merge agent/respec4: Merge branch 'main' into respec4` (respec4)
@@ -195,6 +197,4 @@
 - 064475c24 11-30 23:05 `Merge branch 'main' into winwatchdog` (-)
 - ee3ceb48c 11-30 23:00 `Merge agent/respec3b: Merge branch 'main' into respec3b` (respec3b)
 - cb490fd10 11-30 22:59 `Merge branch 'main' into respec3b` (-)
-- 5fc1537cd 11-30 22:53 `Merge agent/respec2b: respec2b: card branch key, design doc section 10` (respec2b)
-- 821d7c941 11-30 22:35 `Merge agent/respec1b: respec1b: review fixes (B1 design 9, H2 paladin step test, M1 rows after respec checked, M2 export note, L1, card Why)` (respec1b)
 <!-- statusgen:end -->

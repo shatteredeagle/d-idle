@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into sorcproof4 <!--sg:agent/sorcproof4-->
 - Merge branch 'main' into respec5 <!--sg:agent/respec5-->
 - Merge branch 'main' into respec4 <!--sg:agent/respec4-->
 - Merge branch 'main' into winwatchdog <!--sg:agent/winwatchdog-->
