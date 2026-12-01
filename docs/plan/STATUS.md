@@ -88,6 +88,7 @@
 | patchwire | proposed | - | `cmd/didlebundle/patchwire.go`<br>`cmd/didlebundle/patchwire_test.go`<br>`cmd/didlebundle/patchdl.go`<br>`cmd/didlebundle/patchdl_test.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/main.go`<br>`docs/standalone-bundle2.md` | - |
 | bundleaccess | proposed | - | `cmd/didlebundle/access.go`<br>`cmd/didlebundle/access_test.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/bundle_test.go`<br>`cmd/didlebundle/run_test.go`<br>`docs/standalone-bundle.md` | - |
 | forkci2 | proposed | - | `docs/research/fork-ci-diagnosis2-2026-11-30.md` | - |
+| respecdesign | proposed | - | `docs/design/respec-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -192,6 +193,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d47b1cb88 11-30 20:03 `Merge agent/respecdesign: respecdesign: card result` (respecdesign)
 - 2e99bed80 11-30 19:40 `Merge agent/ctrlauncher: Merge branch 'main' into ctrlauncher` (ctrlauncher)
 - 027d7d954 11-30 19:38 `Merge branch 'main' into ctrlauncher` (-)
 - b1f183cdd 11-30 19:38 `Merge agent/bundledocs: Merge branch 'main' into bundledocs` (bundledocs)
@@ -201,5 +203,4 @@
 - cb1637a89 11-30 19:08 `Merge branch 'main' into bundlefix` (-)
 - 23a853fc0 11-30 19:04 `Merge agent/winport: Merge branch 'main' into winport` (winport)
 - f4806a6ba 11-30 19:02 `Merge branch 'main' into winport` (-)
-- 1c382b364 11-30 18:42 `Merge agent/bundlestack2: bundlestack: card result` (bundlestack2)
 <!-- statusgen:end -->
