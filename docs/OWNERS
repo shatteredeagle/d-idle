@@ -200,7 +200,6 @@ docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/ready-audit.md  live-agent  ready-audit
-docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  setupequip
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/skill-proof-druid-2026-12-01.md  credit-runner  skpdruid
 docs/probes/sorceress-newbuild-2026-11-30.md  live-agent  sorcnew
@@ -237,11 +236,9 @@ internal/decide/variants_test.go  credit-runner  qdensity
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
-internal/scenario/  credit-runner  setupequip
 internal/watch/web/update.js  credit-runner  updwire
 release/licenses/  credit-runner  rc1prep
 tools/ci/  credit-runner  dlv-cleanup
-tools/provingground/golden/  credit-runner  setupequip
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  credit-runner  skpdruid
 tools/provingground/golden/  live-agent  skp-sorceress-cold
@@ -268,7 +265,6 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
-tools/provingground/scenarios/skpbarb.json  credit-runner  setupequip
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/skpdruid.json  credit-runner  skpdruid
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
