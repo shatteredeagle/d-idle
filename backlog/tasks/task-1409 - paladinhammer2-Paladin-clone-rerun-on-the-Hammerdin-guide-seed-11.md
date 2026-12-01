@@ -1,10 +1,11 @@
 ---
 id: TASK-1409
 title: 'paladinhammer2: Paladin clone rerun on the Hammerdin guide, seed 11'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T22:17:00Z'
+updated_date: '2026-12-01T06:18:00Z'
 labels:
   - bot
   - probe

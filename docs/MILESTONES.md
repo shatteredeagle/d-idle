@@ -46,7 +46,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-17 Combat (legacy) | 85 | 63 | 0 | 0 | 10 | 0 | 11 | 74% | 2026-11-30 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 59 | 53 | 0 | 0 | 4 | 0 | 2 | 90% | 2026-11-30 | 3 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-21 Bot core and arbiter | 132 | 93 | 0 | 0 | 33 | 0 | 3 | 70% | 2026-11-30 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
-| m-26 Skill proof | 31 | 3 | 0 | 0 | 5 | 0 | 23 | 10% | 2026-11-30 | 66 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1295 skp-amazon-default |
+| m-26 Skill proof | 31 | 4 | 0 | 0 | 5 | 0 | 22 | 13% | 2026-11-30 | 66 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1295 skp-amazon-default |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 15 | 0 | 0 | 21 | 0 | 0 | 42% | 2026-11-29 | 3 | - |
 | m-11 Legit hero generator and test heroes | 16 | 11 | 0 | 0 | 5 | 0 | 0 | 69% | 2026-11-29 | 1 | - |
