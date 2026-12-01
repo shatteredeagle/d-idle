@@ -1,10 +1,11 @@
 ---
 id: TASK-1442
 title: 'snapfix: make TestSnapshotSamplerPolicy deterministic'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T05:08:00Z'
+updated_date: '2026-12-01T05:25:00Z'
 labels:
   - bot
   - bug
