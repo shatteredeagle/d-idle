@@ -80,6 +80,7 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| bundleargs | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -183,6 +184,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9ab151833 12-01 00:14 `Merge agent/bundleargs: bundleargs: card owns the cmd/didlebundle directory (trailing slash for ownscheck)` (bundleargs)
+- 6a7c18a96 12-01 00:10 `Merge branch 'main' into bundleargs` (-)
 - 996f27bb5 12-01 00:01 `Merge agent/bundledrill3: Merge branch 'main' into bundledrill3` (bundledrill3)
 - 7226605fb 12-01 00:00 `Merge branch 'main' into bundledrill3` (-)
 - b9e9cf60e 11-30 23:54 `Merge agent/bundledrill2: bundledrill2: fill drill answers (TASK-1420)` (bundledrill2)
@@ -191,6 +194,4 @@
 - d22eb5fc7 11-30 23:21 `Merge agent/respec5: Merge branch 'main' into respec5` (respec5)
 - c0e0646c3 11-30 23:19 `Merge branch 'main' into respec5` (-)
 - eacc12498 11-30 23:08 `Merge agent/respec4: Merge branch 'main' into respec4` (respec4)
-- ed42be06f 11-30 23:07 `Merge branch 'main' into respec4` (-)
-- 17382032a 11-30 23:07 `Merge agent/winwatchdog: Merge branch 'main' into winwatchdog` (winwatchdog)
 <!-- statusgen:end -->
