@@ -1,10 +1,13 @@
 ---
 id: TASK-1435
-title: 'respec3: free respec effective rows, ratchet, export note, Needs-you text (slice 3, offline)'
-status: Proposed
+title: >-
+  respec3: free respec effective rows, ratchet, export note, Needs-you text
+  (slice 3, offline)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:28:00Z'
+updated_date: '2026-12-01T04:40:00Z'
 labels:
   - bot
   - feature

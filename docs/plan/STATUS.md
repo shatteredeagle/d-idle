@@ -80,7 +80,6 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
-| respec3 | proposed | - | `internal/leveler/respec.go`<br>`internal/leveler/respec_view.go`<br>`internal/leveler/respec_view_test.go`<br>`internal/plandata/respec_test.go`<br>`internal/plandata/consistency_test.go`<br>`data/build-cap-ratchet.json`<br>`internal/buildfile/plans.go`<br>`internal/buildfile/plans_test.go`<br>`docs/quest.md`<br>`internal/quest/dialog.go`<br>`internal/d2/respectoken.go`<br>`docs/design/respec-2026-11-30.md` | - |
 | respec4 | proposed | - | `internal/bot/respec.go`<br>`internal/bot/respec_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/runner.go`<br>`internal/points/respecclear.go`<br>`docs/design/respec-2026-11-30.md` | - |
 | respec5 | proposed | - | `cmd/d2bot/respecwire.go`<br>`cmd/d2bot/respecwire_test.go`<br>`cmd/d2bot/pointswire.go`<br>`internal/bot/respecset.go`<br>`internal/points/deskstore.go`<br>`docs/design/respec-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
