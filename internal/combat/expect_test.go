@@ -111,7 +111,7 @@ func TestExpectSorceressAttackNeverSkipped(t *testing.T) {
 		t.Fatal("no attack")
 	}
 	for range 50 {
-		h.f.expectSettle(before[0].Name, expectNoEffect)
+		h.f.expectSettle(expectation{skill: before[0].Name}, expectNoEffect, snap.Player)
 	}
 	after := h.f.attackSkills(snap.Player)
 	if len(after) != len(before) || after[0].Name != before[0].Name {
