@@ -23,7 +23,7 @@ owns:
   - "tools/provingground/scenarios/tiers.json"
   - "tools/provingground/golden/"
 exclusive: []
-result: "Cause: the hero library never bought Telekinesis (quest-tagged) so Teleport was refused; fixed (hero.Requirer, two-build test). One live seed of loadout.sorceress-teleport-cheated: Teleport learned and keyed, RED: 0 hops, nav declined for mana (max 35, the Energy write did not raise it). Writes after start 0. Verified live: partly."
+result: "Cause: the hero library never bought quest-tagged prerequisites (Telekinesis for Teleport, Holy Bolt for Blessed Hammer, TASK-1127 row now sets up); fixed with hero.Requirer, test on three builds. Live seed 11 twice: Teleport learned and keyed; with max mana 235 it casts but the hero does not move (33 did-not-move lines), RED, writes after start 0. Verified live: partly."
 contracts: []
 ---
 
