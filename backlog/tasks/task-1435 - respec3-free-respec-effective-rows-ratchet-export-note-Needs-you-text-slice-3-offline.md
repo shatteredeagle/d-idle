@@ -13,7 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 669000
 card: "respec3"
-branch: agent/respec3
+branch: agent/respec3b
 lane: next
 ship: on
 evidence: "go test -p 1 ./internal/leveler ./internal/plandata ./internal/buildfile: TestEffectiveRows*, TestRespecAskText, TestExportPlanRespecNote"
