@@ -83,6 +83,7 @@
 | respec2 | proposed | - | `internal/d2/respectoken.go`<br>`internal/d2/respectoken_test.go`<br>`internal/points/respecstate.go`<br>`internal/points/respecstate_test.go`<br>`internal/points/store.go`<br>`internal/points/autoalloc.go`<br>`internal/points/autoalloc_test.go`<br>`internal/points/desk.go`<br>`internal/leveler/respec_active.go`<br>`internal/leveler/respec_active_test.go`<br>`internal/leveler/respec_buildfor_test.go`<br>`internal/leveler/leveler.go`<br>`cmd/d2bot/autoallocwire.go`<br>`docs/design/respec-2026-11-30.md` | - |
 | respec3 | proposed | - | `internal/leveler/respec.go`<br>`internal/leveler/respec_view.go`<br>`internal/leveler/respec_view_test.go`<br>`internal/plandata/respec_test.go`<br>`internal/plandata/consistency_test.go`<br>`data/build-cap-ratchet.json`<br>`internal/buildfile/plans.go`<br>`internal/buildfile/plans_test.go`<br>`docs/quest.md`<br>`internal/quest/dialog.go`<br>`internal/d2/respectoken.go`<br>`docs/design/respec-2026-11-30.md` | - |
 | winwatchdog | proposed | - | `cmd/didlebundle/**`<br>`docs/standalone-windows.md` | - |
+| respec4 | proposed | - | `internal/bot/respec.go`<br>`internal/bot/respec_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/runner.go`<br>`internal/points/respecclear.go`<br>`docs/design/respec-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -186,6 +187,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eacc12498 11-30 23:08 `Merge agent/respec4: Merge branch 'main' into respec4` (respec4)
+- ed42be06f 11-30 23:07 `Merge branch 'main' into respec4` (-)
 - 17382032a 11-30 23:07 `Merge agent/winwatchdog: Merge branch 'main' into winwatchdog` (winwatchdog)
 - 064475c24 11-30 23:05 `Merge branch 'main' into winwatchdog` (-)
 - ee3ceb48c 11-30 23:00 `Merge agent/respec3b: Merge branch 'main' into respec3b` (respec3b)
@@ -194,6 +197,4 @@
 - 821d7c941 11-30 22:35 `Merge agent/respec1b: respec1b: review fixes (B1 design 9, H2 paladin step test, M1 rows after respec checked, M2 export note, L1, card Why)` (respec1b)
 - dd7a78894 11-30 22:22 `Merge agent/cardsweep3b: Merge branch 'main' into cardsweep3b` (cardsweep3b)
 - 91a12c06d 11-30 22:20 `Merge branch 'main' into cardsweep3b` (-)
-- 0ab94fcde 11-30 22:17 `Merge agent/respecgate2: respecgate2: gold respec has no unlock gate (design section 8)` (respecgate2)
-- 541385165 11-30 22:09 `Merge agent/respecgold: Merge branch 'main' into respecgold` (respecgold)
 <!-- statusgen:end -->
