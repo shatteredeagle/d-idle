@@ -17,6 +17,7 @@ branch: agent/bundledocs
 lane: next
 ship: on
 evidence: docs only, no runtime path
+result: "docs/standalone-quickstart.md written from the launcher code; docs only, not verified live, drill-dependent items marked UNVERIFIED"
 owns:
   - "docs/standalone-quickstart.md"
 exclusive: []
