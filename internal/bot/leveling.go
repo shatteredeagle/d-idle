@@ -4,9 +4,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sort"
+	"strings"
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/leveler"
 	"d2lod-bot/internal/resource"
@@ -72,6 +75,9 @@ func (r *Runner) pointsStep(ctx context.Context, snap *d2.Snapshot, c control) b
 	after := before
 	if s := r.poll(); s != nil && s.Player != nil {
 		after = s.Player.StatPoints + s.Player.SkillPoints
+		if r.e.Data != nil {
+			r.e.Log.Info("skill block", "level", s.Player.Level, "skills", skillBlock(s.Player.Skills, r.e.Data.SkillByID))
+		}
 	}
 	switch {
 	case after == 0:
@@ -501,4 +507,25 @@ func (r *Runner) verifyDifficulty(want string) {
 	}
 	r.loop.diffBan[want] = r.e.Clock.Now().Add(time.Duration(r.e.Tune.Bot.DifficultyBanMin) * time.Minute)
 	r.e.Log.Warn("difficulty switch did not happen; staying put", "want", want, "banMin", r.e.Tune.Bot.DifficultyBanMin)
+}
+
+// skillBlock renders the learned base points as "Name=n,..." in skill id order (empty when none), so a run log shows
+// which skills the points went to after each spend (paladinhammer2: was Blessed Hammer learned).
+func skillBlock(sk []d2.Skill, byID func(int) *data.Skill) string {
+	idx := make([]d2.Skill, 0, len(sk))
+	for _, k := range sk {
+		if k.Level > 0 {
+			idx = append(idx, k)
+		}
+	}
+	sort.Slice(idx, func(i, j int) bool { return idx[i].ID < idx[j].ID })
+	parts := make([]string, 0, len(idx))
+	for _, k := range idx {
+		name := fmt.Sprintf("id%d", k.ID)
+		if d := byID(k.ID); d != nil {
+			name = d.Name
+		}
+		parts = append(parts, fmt.Sprintf("%s=%d", name, k.Level))
+	}
+	return strings.Join(parts, ",")
 }
