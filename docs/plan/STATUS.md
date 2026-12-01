@@ -83,6 +83,7 @@
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
+| necrosummons | proposed | - | `docs/probes/necro-summons-2026-12-01.md`<br>`internal/combat/` | - |
 | upd5-launcher | proposed | - | `cmd/didlebundle/update*.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/settings.go`<br>`docs/standalone-update.md` | - |
 | relkey | proposed | - | `internal/didleupdate/pubkeys/`<br>`release/licenses/`<br>`docs/process/leakcheck-allow.txt` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
@@ -188,6 +189,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 12728d8cd 12-01 11:38 `Merge agent/necrosummons: Merge branch 'main' into necrosummons` (necrosummons)
+- 437e8a3d2 12-01 11:37 `Merge branch 'main' into necrosummons` (-)
 - 950fc6716 12-01 11:35 `Merge agent/upd5launcher: Merge branch 'main' into upd5launcher` (upd5launcher)
 - 639e7aad2 12-01 11:34 `Merge branch 'main' into upd5launcher` (-)
 - 747c1ff3c 12-01 11:34 `Merge agent/relkey: Merge branch 'main' into relkey` (relkey)
@@ -196,6 +199,4 @@
 - f749d4297 12-01 11:19 `Merge branch 'main' into skpround2` (-)
 - 3fdd6b5c2 12-01 11:18 `Merge agent/upd4swap: Merge branch 'main' into upd4swap` (upd4swap)
 - 2bb694f93 12-01 11:17 `Merge branch 'main' into upd4swap` (-)
-- 8bc1b0325 12-01 11:16 `Merge agent/upd7ci: Merge branch 'main' into upd7ci` (upd7ci)
-- d4d0ef7a1 12-01 11:15 `Merge branch 'main' into upd7ci` (-)
 <!-- statusgen:end -->
