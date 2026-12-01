@@ -15,7 +15,7 @@ ordinal: 680000
 card: "paladinhammer3b"
 branch: agent/paladinhammer3
 lane: next
-result: "Rows loadout.paladin-hammerdin-fresh and loadout.paladin-hammerdin-late-cheated added with tiers and goldens; not verified live for the cheated row yet."
+result: "Rows loadout.paladin-hammerdin-fresh and loadout.paladin-hammerdin-late-cheated added with tiers and goldens; the cheated row is BLOCKED at setup (runner passes no quest_skill_pts, Holy Bolt prerequisite unbought), not run."
 evidence: "bot log lines in docs/probes/paladin-hammer-rerun3-2026-12-01.md; go test -p 1 ./internal/scenario ./cmd/d2scenario ok"
 owns:
   - "tools/provingground/scenarios/loadout.json"
