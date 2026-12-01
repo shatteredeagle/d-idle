@@ -71,7 +71,7 @@ type Menu struct {
 var Menus = []Menu{
 	// V-04: Talk menu = TALK / TRADE / CANCEL; Talk submenu = Introduction / Gossip / Den of Evil / Cancel.
 	// V (i4, 2026-10-28): once the Den reward is paid the main menu gains "Reset Stat/Skill Points" (quest word 41 = 0x2002,
-	// then 0x8002), so Talk/Trade sit one line higher. RespecRow is the pseudo quest the caller answers for it.
+	// then 0x8002; the 0x8002 is UNVERIFIED against the d2d source, which clears bit 1 on use, see docs/quest.md), so Talk/Trade sit one line higher. RespecRow is the pseudo quest the caller answers for it.
 	{Akara, LevelMain, []Row{
 		{"Talk", "V", LevelTalk, nil, 0},
 		{"Trade", "V", "", nil, 0},
