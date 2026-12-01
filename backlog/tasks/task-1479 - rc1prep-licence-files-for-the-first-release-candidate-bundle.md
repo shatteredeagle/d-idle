@@ -18,6 +18,7 @@ lane: next
 owns:
   - "release/licenses/"
   - "docs/standalone-licences.md"
+  - "docs/process/leakcheck-allow.txt"
 exclusive: []
 contracts: []
 result: "release/licenses: 10 verbatim licence files from local sources plus README.txt; U items listed (OpenAL text stock LGPL-2.0, Windows libz, Linux static FFmpeg/StormLib, Sentry/Crashpad, MSVC runtime). release.json valid (go test ./internal/didleupdate). Not verified live, workflow not run."
