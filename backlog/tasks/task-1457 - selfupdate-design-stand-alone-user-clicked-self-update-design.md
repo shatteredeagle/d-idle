@@ -1,11 +1,11 @@
 ---
 id: TASK-1457
 title: 'selfupdate-design: stand-alone user-clicked self-update design'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T11:28:00Z'
-updated_date: '2026-12-01T11:29:00Z'
+updated_date: '2026-12-01T11:38:00Z'
 labels:
   - docs
   - research
