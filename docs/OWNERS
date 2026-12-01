@@ -126,7 +126,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
-.github/workflows/didle-release.yml  credit-runner  relfix1
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -212,7 +211,6 @@ docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
 docs/research/upstream-next.md  credit-runner  upstream-next
-docs/self-update-didle.md  credit-runner  relfix1
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-windows.md  credit-runner  bundleuserdir
