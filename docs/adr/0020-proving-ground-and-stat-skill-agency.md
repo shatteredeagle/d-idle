@@ -1,5 +1,5 @@
 ---
-status: accepted (Q4, Q5, Q7, Q13 since decided in 0021 to 0024)
+status: accepted (Q4, Q5, Q7, Q13 since decided in 0021 to 0024); item 2 respec line amended by 0032 (auto-respec with a locked build and Auto-spend on)
 date: 2026-11-19
 decision-makers: user (popup answers on the Fable design review, 2026-11-19)
 ---
