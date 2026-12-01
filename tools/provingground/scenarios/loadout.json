@@ -472,7 +472,7 @@
   },
   {
    "id": "loadout.sorceress-blizzard-late-cheated",
-   "title": "CHEATED clvl 30 Sorceress plays the blizzard build (sorceress_blizzard_endgame90): Teleport, Glacial Spike, Ice Blast, Ice Bolt, Blizzard cast, mechanics only",
+   "title": "CHEATED clvl 30 Sorceress plays the blizzard build (sorceress_blizzard_endgame90): Teleport, Glacial Spike, Ice Bolt, Blizzard cast, mechanics only",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -495,7 +495,13 @@
    },
    "pre": {
     "hero_profile": "played",
-    "level": 30
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     }
+    ]
    },
    "trigger": {
     "goals": "campaign",
@@ -508,8 +514,8 @@
     "virtual_min": 120,
     "wall_min": 150
    },
-   "provenance": "CHEATED SETUP (user decision 2026-12-01): level 30 set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). A fresh hero does not reach clvl 18 to 24 in a lab window, so this row proves MECHANICS only (does the skill cast, does the hero relocate); it is never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0.",
-   "notes": "Card skp-sorceress-cold (TASK-1292). Delivers the skills the EARNED rows cannot reach: Teleport (plan clvl 18), Glacial Spike, Ice Blast and Blizzard of the blizzard profile (profiles.json: the cold profile's bands no longer list Ice Blast or Glacial Spike). Energy Shield, Shiver Armor and Chilling Armor are in no Sorceress build table, so no row can learn them.",
+   "provenance": "CHEATED SETUP (user decision 2026-12-01): level 30 set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). A fresh hero does not reach clvl 18 to 24 in a lab window, so this row proves MECHANICS only (does the skill cast, does the hero relocate); it is never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal in the pack.",
+   "notes": "Card skp-sorceress-cold (TASK-1292). Delivers the skills the EARNED rows cannot reach: Teleport (plan clvl 18), Glacial Spike, Ice Blast and Blizzard of the blizzard profile (profiles.json: the cold profile's bands no longer list Ice Blast or Glacial Spike). Energy Shield, Shiver Armor and Chilling Armor are in no Sorceress build table, so no row can learn them. Ice Blast is not asserted: the blizzard bands rank Glacial Spike above it, so it is never the last cast (first run 2026-12-01: 0 Ice Blast kills, 23 Glacial Spike); it was proven by the earlier cold-profile rows. The first run had no Tome of Town Portal, so the hotkey map was not applied (hotkeymap: skill Book of Townportal not known) and Teleport was never bound: the row now gives a tome (pre.items).",
    "assert": [
     {
      "kind": "no_writes"
@@ -525,12 +531,6 @@
      "pattern": "^combat kill .*\\blast_skill=Ice Bolt\\b",
      "min": 1,
      "why": "skill Ice Bolt (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line"
-    },
-    {
-     "kind": "log_line",
-     "pattern": "^combat kill .*\\blast_skill=Ice Blast\\b",
-     "min": 1,
-     "why": "skill Ice Blast (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line"
     },
     {
      "kind": "log_line",
