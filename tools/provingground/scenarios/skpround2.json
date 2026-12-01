@@ -1,0 +1,183 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "loadout.amazon-bow-cheated",
+   "title": "CHEATED clvl 30 Amazon plays amazon_bow_normal30: Magic Arrow, Fire Arrow, Multiple Shot, Exploding Arrow, mechanics only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Amazon"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     },
+     {
+      "code": "lbw",
+      "where": "pack"
+     },
+     {
+      "code": "aqv",
+      "where": "pack"
+     },
+     {
+      "code": "aqv",
+      "where": "pack"
+     }
+    ],
+    "gold": 30000
+   },
+   "trigger": {
+    "goals": "campaign",
+    "build": "amazon_bow_normal30",
+    "knobs": {
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 150
+   },
+   "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpround2): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, a long bow, two quivers of arrows, 30000 gold.",
+   "notes": "Card skpround2. Amazon default profile skills: Jab and Valkyrie are in no row of the amazon_bow_normal30 table, so this row cannot prove them (see docs/probes/skill-proof-round2-2026-12-01.md). Given a long bow and two quivers of arrows (U: the bot equips from the pack). Fire Arrow is learned but never the last cast at clvl 30 (the bands cast Exploding Arrow), so it is not asserted (first run 2026-12-01: 0 Fire Arrow kills, 4 Exploding Arrow).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=amazon_bow_normal30",
+     "min": 1,
+     "why": "the build"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Exploding Arrow\\b",
+     "min": 1,
+     "why": "skill Exploding Arrow: a kill while it was the last cast (bot's combat kill line)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Multiple Shot\\b",
+     "min": 1,
+     "why": "skill Multiple Shot: a kill while it was the last cast (bot's combat kill line)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Magic Arrow\\b",
+     "min": 1,
+     "why": "skill Magic Arrow: a kill while it was the last cast (bot's combat kill line)"
+    }
+   ]
+  },
+  {
+   "id": "loadout.necromancer-summoner-cheated",
+   "title": "CHEATED clvl 30 Necromancer plays necromancer_summoner_normal30: Teeth, Bone Armor, Corpse Explosion, Raise Skeleton, Raise Skeletal Mage, mechanics only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Necromancer"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     }
+    ],
+    "gold": 30000
+   },
+   "trigger": {
+    "goals": "campaign",
+    "build": "necromancer_summoner_normal30",
+    "knobs": {
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 150
+   },
+   "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpround2): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, 30000 gold.",
+   "notes": "Card skpround2. Revive is in no row of the normal30 summoner table (clvl 30 skill, endgame table only), so this row cannot prove it. The summon grew=true and Corpse Explosion assertions are kept RED on purpose: first run 2026-12-01 logged summons with grew=false and 0 corpse-explosion lines (genuine findings).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=necromancer_summoner_normal30",
+     "min": 1,
+     "why": "the build"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Teeth\\b",
+     "min": 1,
+     "why": "skill Teeth: a kill while it was the last cast (bot's combat kill line)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat summon .*skill=Raise Skeleton\\b",
+     "min": 1,
+     "why": "skill Raise Skeleton: the bot's summon line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat summon .*skill=Raise Skeletal Mage\\b",
+     "min": 1,
+     "why": "skill Raise Skeletal Mage: the bot's summon line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Bone Armor\\b",
+     "min": 1,
+     "why": "skill Bone Armor: the bot's buff line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat corpse-explosion ",
+     "min": 1,
+     "why": "skill Corpse Explosion went at a corpse (aimcorpse.go marker)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat summon .*grew=true.*skill=Raise Skeleton",
+     "min": 1,
+     "why": "the skeleton army grows (first run: every summon line grew=false)"
+    }
+   ]
+  }
+ ]
+}
