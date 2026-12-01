@@ -1,0 +1,8 @@
+{
+  "version": "0.1.0",
+  "seq": 1,
+  "channel": "rc",
+  "min_updatable_from": "0.1.0",
+  "data_schema": 1,
+  "notes": "First release of the stand-alone line."
+}

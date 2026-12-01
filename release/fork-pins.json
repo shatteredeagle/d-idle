@@ -1,0 +1,23 @@
+{
+  "repo": "shatteredeagle/d2d-didle",
+  "tag": "didle-line-20261201",
+  "commit": "ecee7dc3bfcd33a6406329e421fb92e7ba82d3a3",
+  "run_id": 46634831605,
+  "artifacts": {
+    "linux": "d2d-Linux",
+    "windows": "d2d-Windows"
+  },
+  "binary": {
+    "linux": "d2d",
+    "windows": "d2d.exe"
+  },
+  "libs": {
+    "linux": ["lib/libSDL3.so.0", "lib/libopenal.so.1", "lib/libbz2.so.1.0", "lib/libz.so.1"],
+    "windows": [
+      "SDL3.dll", "OpenAL32.dll", "avformat-63.dll", "avcodec-63.dll", "avutil-61.dll",
+      "swscale-10.dll", "swresample-7.dll", "StormLib.dll", "libz.dll", "bz2.dll",
+      "msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll"
+    ]
+  },
+  "licenses_dir": "release/licenses"
+}
