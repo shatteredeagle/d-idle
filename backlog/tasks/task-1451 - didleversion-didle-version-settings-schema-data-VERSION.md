@@ -1,10 +1,11 @@
 ---
 id: TASK-1451
 title: 'didleversion: didle --version, settings schema, data/VERSION'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T08:11:00Z'
+updated_date: '2026-12-01T08:33:00Z'
 labels:
   - bot
   - feature
