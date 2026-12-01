@@ -729,6 +729,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [standalone-bundle.md](standalone-bundle.md): Stand-alone portable folder, slice 1 (Linux launcher) (status: current (card bundle1, TASK-1407, 2026-11-30). Offline part of slice 1 of...)
 - [standalone-bundle2.md](standalone-bundle2.md): Stand-alone portable folder, slice 2 (offline parts) (status: current (card bundle2, TASK-1410, 2026-11-30). Continues standalone-bundle.md (slice 1,...)
 - [standalone-container.md](standalone-container.md): Standalone app: the container as a second packaging of the same launcher (status: design note (card ctrlauncher). Nothing here changes the deployed container; the entrypoint is untouched....)
+- [standalone-licences.md](standalone-licences.md): Standalone bundle licence files (release/licenses/) (status: current for the first release candidate (card rc1prep). Not legal advice; open points are in...)
 - [standalone-quickstart.md](standalone-quickstart.md): Quickstart: the portable d.idle folder (Linux) (status: draft for end users (card bundledocs). Written from the code of `cmd/didlebundle` and the slice docs...)
 - [standalone-update.md](standalone-update.md): Updating didle (README block for the portable folder) (status: current (card upd5-launcher). Design: design/standalone-selfupdate-2026-12-01.md. Tags: V = tested offline...)
 - [standalone-windows.md](standalone-windows.md): Stand-alone app on Windows (offline parts) (status: current (card winport, 2026-11-30). Continues standalone-bundle.md and standalone-bundle2.md; decision D2...)
@@ -1405,6 +1406,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [skeleton-speed-2026-11-23.md](probes/skeleton-speed-2026-11-23.md): Skeleton minions: speed and pathing on the lab d2d (2026-11-23) (status: probe record, current. Question (user, 2026-11-22): "skeleton minions seem way too fast and their...)
 - [skill-proof-assassin-paladin-2026-12-01.md](probes/skill-proof-assassin-paladin-2026-12-01.md): Skill proof: Assassin and Paladin builds, 2026-12-01
 - [skill-proof-barbarian-2026-12-01.md](probes/skill-proof-barbarian-2026-12-01.md): Skill proof: Barbarian frenzy build, 2026-12-01
+- [skill-proof-druid-2026-12-01.md](probes/skill-proof-druid-2026-12-01.md): Skill proof: Druid, 2026-12-01
 - [skill-proof-round2-2026-12-01.md](probes/skill-proof-round2-2026-12-01.md): Skill proof round 2 (CHEATED mechanics rows), 2026-12-01
 - [skill-proof-round3-2026-12-01.md](probes/skill-proof-round3-2026-12-01.md): Skill proof round 3: Necromancer summoner with the minion census, 2026-12-01
 - [sme-necromancer-review-2026-11-27.md](probes/sme-necromancer-review-2026-11-27.md): SME review: Necromancer data built by card necroepic (2026-11-27) (status: current. Advice only, no code run, no game. Tags: SRC (read in this repo, path given), EXP (veteran...)

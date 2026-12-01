@@ -1,10 +1,11 @@
 ---
 id: TASK-1478
 title: 'setupequip: the Barbarian Frenzy row wears its two axes through pre.worn'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T17:39:00Z'
+updated_date: '2026-12-01T18:21:00Z'
 labels:
   - bot
   - bot-fix
