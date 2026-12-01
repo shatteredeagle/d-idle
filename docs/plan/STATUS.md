@@ -187,6 +187,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3fdd6b5c2 12-01 11:18 `Merge agent/upd4swap: Merge branch 'main' into upd4swap` (upd4swap)
+- 2bb694f93 12-01 11:17 `Merge branch 'main' into upd4swap` (-)
 - 8bc1b0325 12-01 11:16 `Merge agent/upd7ci: Merge branch 'main' into upd7ci` (upd7ci)
 - d4d0ef7a1 12-01 11:15 `Merge branch 'main' into upd7ci` (-)
 - d1e69e610 12-01 11:08 `Merge agent/upd3extract: Merge branch 'main' into upd3extract` (upd3extract)
@@ -195,6 +197,4 @@
 - 961617d5d 12-01 10:43 `Merge agent/upd1manifest: upd1-manifest: rename Source.D2D to Engine (shimcheck), merge main` (upd1manifest)
 - 6fc65c1a1 12-01 10:28 `Merge agent/paladinhammer4: Merge branch 'main' into paladinhammer4` (paladinhammer4)
 - be07d52eb 12-01 10:27 `Merge branch 'main' into paladinhammer4` (-)
-- cdd9799c2 12-01 10:25 `Merge agent/sorcenergy: Merge branch 'main' into sorcenergy` (sorcenergy)
-- 050629f35 12-01 10:24 `Merge branch 'main' into sorcenergy` (-)
 <!-- statusgen:end -->
