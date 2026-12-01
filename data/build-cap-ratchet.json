@@ -101,7 +101,9 @@
   "cap paladin_hammerdin_guide clvl 34 \"Blessed Hammer\"",
   "cap paladin_hammerdin_guide clvl 35 \"Blessed Hammer\"",
   "cap paladin_hammerdin_guide clvl 36 \"Blessed Hammer\"",
-  "cap paladin_hammerdin_zeal_endgame90 clvl 15 \"Zeal\""
+  "cap paladin_hammerdin_zeal_endgame90 clvl 15 \"Zeal\"",
+  "cap respec path sorceress_fire_normal30-\u003esorceress_blizzard_endgame90 clvl 44 \"Blizzard\"",
+  "cap respec path sorceress_fire_normal30-\u003esorceress_blizzard_endgame90 clvl 45 \"Blizzard\""
  ],
  "known": []
 }

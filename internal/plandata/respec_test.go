@@ -185,6 +185,57 @@ func TestRespecFireToBlizzardReplan(t *testing.T) {
 	}
 }
 
+// The Normal-30 invariants of TestNormalTablesSpendEveryQuestPoint (29 level points, every quest point paid) hold for
+// the path the hero really takes: the allocation after the reset (EffectiveRows) of every table with an enabled
+// Normal step before clvl 30. A table without such a step has no effective path of its own (rows unchanged).
+func TestEffectiveRowsNormalQuestPoints(t *testing.T) {
+	want := map[string]int{"den_of_evil": 1, "radament": 1, "izual": 2}
+	n := 0
+	for name, src := range stepTables(t) {
+		rows, reset, err := leveler.EffectiveRows(src, "normal", func(to string) (*leveler.Build, error) { return leveler.LoadBuild(to, "") })
+		if err != nil {
+			t.Errorf("%s: %v", name, err)
+			continue
+		}
+		if reset < 0 || rows[reset].Clvl >= 30 {
+			continue
+		}
+		n++
+		level, quest := 0, map[string]int{}
+		for _, r := range rows[reset:] {
+			if r.Clvl > 30 {
+				break
+			}
+			for _, s := range r.Skills {
+				if s.Quest == "" {
+					level += s.Points
+				} else {
+					quest[s.Quest] += s.Points
+				}
+			}
+		}
+		if level != 29 {
+			t.Errorf("%s: %d level points by clvl 30 after the respec, want 29", name, level)
+		}
+		for q, w := range want {
+			if quest[q] != w {
+				t.Errorf("%s: quest %s buys %d after the respec, want %d", name, q, quest[q], w)
+			}
+		}
+	}
+	if n == 0 {
+		t.Fatal("no table with an enabled Normal respec step before clvl 30")
+	}
+	// second build: a table with no step keeps its own rows
+	pal, err := leveler.LoadBuild("paladin-normal30", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rows, reset, err := leveler.EffectiveRows(pal, "normal", nil); err != nil || reset != -1 || len(rows) != len(pal.Rows) {
+		t.Errorf("paladin: %d rows reset %d err %v", len(rows), reset, err)
+	}
+}
+
 // The second build: no respec row means nothing changes. The Blizzard endgame table (enabled false) and a Paladin
 // table never act, whatever the state.
 func TestRespecOtherBuildsUnaffected(t *testing.T) {
