@@ -80,6 +80,7 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| windrill2 | proposed | - | `docs/probes/bundle-windows-drill2-2026-12-01.md`<br>`docs/standalone-quickstart.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -183,6 +184,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d4559dac3 12-01 02:00 `Merge agent/windrill2: Merge branch 'main' into windrill2` (windrill2)
+- 0f94a5d33 12-01 01:58 `Merge branch 'main' into windrill2` (-)
 - df5d84f39 12-01 01:06 `Merge agent/paladinhammer2: Merge branch 'main' into paladinhammer2` (paladinhammer2)
 - 51a5d3198 12-01 01:04 `Merge branch 'main' into paladinhammer2` (-)
 - f998ef147 12-01 01:00 `Merge agent/winfix: Merge branch 'main' into winfix` (winfix)
@@ -191,6 +194,4 @@
 - 27f4f5571 12-01 00:33 `Merge branch 'main' into windrill` (-)
 - c02beb447 12-01 00:17 `Merge agent/snapfix: Merge branch 'main' into snapfix` (snapfix)
 - 4c539ba87 12-01 00:16 `Merge branch 'main' into snapfix` (-)
-- 9ab151833 12-01 00:14 `Merge agent/bundleargs: bundleargs: card owns the cmd/didlebundle directory (trailing slash for ownscheck)` (bundleargs)
-- 6a7c18a96 12-01 00:10 `Merge branch 'main' into bundleargs` (-)
 <!-- statusgen:end -->
