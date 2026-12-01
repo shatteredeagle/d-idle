@@ -186,6 +186,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e1c3c8325 12-01 11:06 `Merge agent/upd2fetch: upd2-fetch: didle update fetch client (slice 2)` (upd2fetch)
 - 961617d5d 12-01 10:43 `Merge agent/upd1manifest: upd1-manifest: rename Source.D2D to Engine (shimcheck), merge main` (upd1manifest)
 - 6fc65c1a1 12-01 10:28 `Merge agent/paladinhammer4: Merge branch 'main' into paladinhammer4` (paladinhammer4)
 - be07d52eb 12-01 10:27 `Merge branch 'main' into paladinhammer4` (-)
@@ -195,5 +196,4 @@
 - 9d52dfd51 12-01 10:18 `Merge branch 'main' into teleportnav` (-)
 - 5ea09acdc 12-01 10:18 `Merge agent/sorcnew3: Merge branch 'main' into sorcnew3` (sorcnew3)
 - 3c0184e76 12-01 10:17 `Merge remote-tracking branch 'origin/main' into agent/sorcenergy` (-)
-- ab9923c95 12-01 10:16 `Merge branch 'main' into sorcnew3` (-)
 <!-- statusgen:end -->
