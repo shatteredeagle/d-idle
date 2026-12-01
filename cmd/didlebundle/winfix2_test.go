@@ -11,13 +11,13 @@ import (
 )
 
 func TestEngineSaveDirs(t *testing.T) {
-	env := map[string]string{"USERPROFILE": `C:\Users\u`, "OneDrive": `C:\Users\u\OneDrive`}
+	env := map[string]string{"USERPROFILE": `C:\home\u`, "OneDrive": `C:\home\u\OneDrive`}
 	get := func(k string) string { return env[k] }
 	got := EngineSaveDirs("windows", get, `D:\Docs`)
 	want := []string{
 		filepath.Join(`D:\Docs`, "My Games", "d2d", "save"),
-		filepath.Join(`C:\Users\u`, "Documents", "My Games", "d2d", "save"),
-		filepath.Join(`C:\Users\u\OneDrive`, "Documents", "My Games", "d2d", "save"),
+		filepath.Join(`C:\home\u`, "Documents", "My Games", "d2d", "save"),
+		filepath.Join(`C:\home\u\OneDrive`, "Documents", "My Games", "d2d", "save"),
 	}
 	if strings.Join(got, "|") != strings.Join(want, "|") {
 		t.Errorf("windows dirs %v", got)
@@ -25,7 +25,7 @@ func TestEngineSaveDirs(t *testing.T) {
 	if d := EngineSaveDirs("linux", get, ""); len(d) != 0 {
 		t.Errorf("linux keeps its saves in the data folder, got %v", d)
 	}
-	if d := EngineSaveDirs("darwin", func(string) string { return "/Users/u" }, ""); len(d) != 1 || !strings.HasSuffix(d[0], filepath.Join("Preferences", "d2d", "save")) {
+	if d := EngineSaveDirs("darwin", func(string) string { return "/mac/u" }, ""); len(d) != 1 || !strings.HasSuffix(d[0], filepath.Join("Preferences", "d2d", "save")) {
 		t.Errorf("darwin dirs %v", d)
 	}
 }
@@ -90,7 +90,7 @@ func TestRunAcceptsVerifiedPatch(t *testing.T) {
 
 func TestRunRefusesLongBundlePathOnWindows(t *testing.T) {
 	d, _, _, errb, game := setupMachine(t)
-	root := filepath.Join(t.TempDir(), strings.Repeat("d", 100), strings.Repeat("e", 100))
+	root := filepath.Join(t.TempDir(), strings.Repeat("d", 130), strings.Repeat("e", 130))
 	for _, f := range []string{"bin/d2bot.exe", "bin/d2dview.exe", "d2d/d2d.exe", "didle.exe", "licenses/GPL.txt", "SOURCE.txt"} {
 		writeFile(t, filepath.Join(root, f), "x", 0o755)
 	}

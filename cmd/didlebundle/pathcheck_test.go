@@ -8,14 +8,14 @@ import (
 
 func TestCheckBundlePath(t *testing.T) {
 	fsys := fstest.MapFS{
-		"didle.exe":                        {Data: []byte("x")},
-		"lib/SDL3.dll":                     {Data: []byte("x")},
-		"data/" + strings.Repeat("a", 300): {Data: []byte("x")},
+		"didle.exe":                            {Data: []byte("x")},
+		"d2d/SDL3.dll":                         {Data: []byte("x")},
+		"licenses/" + strings.Repeat("a", 300): {Data: []byte("x")},
 	}
 	if err := CheckBundlePath(fsys, `C:\didle`, "windows"); err != nil {
 		t.Fatalf("short path refused: %v", err)
 	}
-	atLimit := `C:\` + strings.Repeat("d", MaxBundlePath-len(`C:\`)-1-len(`lib/SDL3.dll`))
+	atLimit := `C:\` + strings.Repeat("d", MaxBundlePath-len(`C:\`)-1-len(`d2d/SDL3.dll`))
 	if err := CheckBundlePath(fsys, atLimit, "windows"); err != nil {
 		t.Fatalf("exactly at the limit refused: %v", err)
 	}
