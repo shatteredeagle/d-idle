@@ -314,7 +314,7 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 	sd := shutdownSeq{
 		stopBot:    func() { m.Stop() },
 		settled:    runner.Settled,
-		settleWait: bot.SignalSettleWait,
+		settleWait: settleWait(bot.SignalSettleWait),
 		summary:    func() { logSummary(log, m, runner) },
 		stopRunner: stopRunner,
 		runnerDone: func() { waitClosed(runnerFinished, bot.RunnerDoneWait) },

@@ -14,6 +14,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime"
 	"syscall"
 	"time"
 
@@ -241,6 +242,7 @@ func main() {
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	watchCloseEvent(runtime.GOOS)
 	if os.Getenv(superviseMarker) != "" {
 		o.supervise = false // a supervised child never supervises (D2BOT_SUPERVISE leaking in would fork-bomb)
 	}

@@ -183,7 +183,7 @@ func (p *Proc) Start(ctx context.Context, s d2dinput.Spec) error {
 		case <-ctx.Done():
 			return fmt.Errorf("d2denv: no d2d on %s: %w", p.Sock, ctx.Err())
 		case <-p.exited():
-			return errors.New("d2denv: d2d exited during startup")
+			return fmt.Errorf("%w (%s)", ErrStartupExit, p.ExitState())
 		case <-time.After(250 * time.Millisecond):
 		}
 	}
@@ -193,6 +193,10 @@ func (p *Proc) Start(ctx context.Context, s d2dinput.Spec) error {
 	}
 	return nil
 }
+
+// ErrStartupExit is a d2d that ended before it answered. A supervisor that sees it again and again should stop and say
+// so (a path too long for Windows, a missing DLL), not restart for ever.
+var ErrStartupExit = errors.New("d2denv: d2d exited during startup")
 
 func (p *Proc) exited() <-chan struct{} {
 	p.mu.Lock()
