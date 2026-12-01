@@ -12,7 +12,7 @@ One rerun, `loadout.barbarian-frenzy-cheated` seed 11, `-parallel 1`, nice 19, l
 - 116 lines (Shout, Battle Orders) start with `mana_cast 235`, `mana_now 310 to 317`: the pool jumped up by the setup max-mana write refilling it, so no drop is visible (harness artefact, the first casts after the start).
 - 93 lines show no drop (Frenzy 59): cost 2 on a pool of 317 whose regeneration refills it between two ticks. Frenzy killed 1658 times as the last cast (card setupequip), so the cast lands: these are the same masking.
 
-## Other proof runs (V: counts of `cast expect failed` per skill in `~/d2d-lab/*/out/*.bot.log` of 2026-12-01)
+## Other proof runs (V: counts of `cast expect failed` per skill in the bot logs of the 2026-12-01 proof runs on the worker host)
 no_effect appears for cheap or buff skills of every class and never as defect:true on a skill that did not also show OK casts in the same run, except where noted: Sorceress Ice Bolt, Frozen Armor, Glacial Spike, Blizzard, Static Field, Frost Nova, Charged Bolt (fresh hero too: 10 percent); Paladin Smite, Blessed Hammer; Necromancer Teeth, Amplify Damage, Bone Armor, Clay Golem, Raise Skeleton, Corpse Explosion; Assassin Quickness, Fire Trauma, Wake of Fire Sentry. Skills with ok 0 for the whole run (Amplify Damage, Quickness, Fire Trauma, Bone Armor, Clay Golem, Blessed Hammer in one run) are NOT explained by this finding: U, they may be real (mana charged at another time, or no cast) and need their own trace. The new fields on the line give that trace on the next run.
 
 ## Verdict
