@@ -1,6 +1,7 @@
 # Stand-alone d.idle: user-clicked self-update (design, 2026-12-01)
 
 > status: design (card selfupdate-design). Nothing here is built. Builds on [research/standalone-release-and-update-2026-12-01.md](../research/standalone-release-and-update-2026-12-01.md) (merged), [standalone-bundle.md](../standalone-bundle.md), [standalone-windows.md](../standalone-windows.md), [self-update-release.md](../self-update-release.md) and [self-update-client.md](../self-update-client.md) (the container updater). Tags: V = read in this repo (file named), U = unverified or from memory. Classic 1.14d only; D2R is out of scope.
+> status: key decision of 2026-12-01 applied: the bundle reuses the existing updater key (environment `app-release`, secret `D2SIGN_PRIVATE_KEY`, public key `deploy/d2d-container/pubkeys/current.pub` embedded as `container-current.pub`); older lines about a separate `didle-release` key are superseded.
 > Note: no backlog card with `owns: docs/design/standalone-selfupdate-2026-12-01.md` exists in this worktree; the coordinator creates it at merge (ownership check).
 
 ## 0. User decisions this design follows (2026-12-01, from the brief)
@@ -56,15 +57,15 @@ Archives hold NO `data/` entry (the packer builds a bundle, not user state; the 
 
 ## 4. Verifying: key, signature, hashes
 
-- The public key is EMBEDDED in the binary: `internal/didleupdate/pubkeys/*.pub` through `go:embed`, one file per key, at most two (current and next, for rotation; V the container design keeps two, `docs/self-update-release.md`). It is a different pair from the container's `deploy/d2d-container/pubkeys` (separate compromise domain, U decision for the user).
+- The public key is EMBEDDED in the binary: `internal/didleupdate/pubkeys/*.pub` through `go:embed`, one file per key, at most two (current and next, for rotation; V the container design keeps two, `docs/self-update-release.md`). It is the SAME pair as the container updater (decision 2026-12-01): `deploy/d2d-container/pubkeys/current.pub`, embedded as `container-current.pub`.
 - Order (V pattern from the container engine, `docs/self-update-client.md`): fetch `MANIFEST.json` and `.sig`, size-capped; `Verify(keys, raw, sig)` first, then parse; only then is any field believed, including the asset URL host (only `github.com`, `api.github.com`, `*.githubusercontent.com`, also on redirects, V the container client's allow-list); then compare `seq` and version; then download the one archive for this `os`/`arch` to `data/update/dl/` with the size from the manifest as a hard cap and a streaming SHA-256; mismatch of size or hash deletes the file and fails. Signature failure never writes the ETag or any state.
 - An unsigned or differently signed draft in the Release list is simply a version the updater cannot verify: refused, the old install untouched.
 
 ### Private key custody (never generated or printed by an agent)
 
-1. The user runs, on their own machine: `go run ./cmd/d2sign keygen -dir ~/secure/didle-keys -name didle-release` (V the tool exists: mode 0600, never overwrites, never prints the key, `docs/self-update-release.md`). It writes `didle-release.key` (secret) and `didle-release.pub`.
-2. The user commits ONLY the `.pub` into `internal/didleupdate/pubkeys/` (a slice PR) and keeps the `.key` offline, plus one backup copy (a password manager or an encrypted USB stick). A lost key means no more updates can be signed for installed copies: their embedded key is fixed. Rotation: ship a release signed by the old key that embeds the NEXT public key as the second pubkey file first, then sign with it later.
-3. The key goes into GitHub as an Environment secret (`DIDLE_RELEASE_SIGN_KEY`, environment `didle-release` with the user as required reviewer) only on the bot repo, so a draft-creating job cannot sign without a human approval (same shape as the inert container workflow, V `docs/self-update-release.md` "Turning it on"). Agents and the coordinator never see the value.
+1. No new key pair (decision 2026-12-01): the bundle reuses the container updater's pair, whose private key already exists in the user's custody (V `docs/self-update-release.md`). The public key is `deploy/d2d-container/pubkeys/current.pub`, embedded in the didle binary as `container-current.pub`; no keygen step.
+2. Nothing to commit for the key; keep the existing `.key` offline with its backup. A lost key means no more updates can be signed for installed copies. Rotation: as for the container (a release signed by the old key that embeds the NEXT public key first).
+3. The key is the existing GitHub Environment secret `D2SIGN_PRIVATE_KEY` in environment `app-release` (required reviewer as already set up) on the bot repo, so a draft-creating job cannot sign without a human approval (V `docs/self-update-release.md` "Turning it on"). Agents and the coordinator never see the value.
 4. rc1 is built by hand; to test the whole path it needs a signature, so the user signs the rc1 `MANIFEST.json` on their machine (`d2sign sign -key FILE -in MANIFEST.json`, V) or runs the CI sign job once. rc1 itself must already embed the public key, so key generation comes BEFORE the rc1 build.
 
 ## 5. Layout, what is replaced, what is kept
@@ -143,7 +144,7 @@ Why a self-test from the old process: if the new launcher is broken, it cannot r
 New workflow `.github/workflows/didle-release.yml` (the existing `app-release.yml` stays inert and untouched, V; shaped as a copy of its build/sign split). Trigger: `push` of tag `didle-v*` and `workflow_dispatch` with a tag input. Tag rules protect `didle-v*`.
 
 1. `build` (no secrets): checkout the bot tag; resolve the fork's SAME tag from a pinned file in the repo (`release/fork-pins.json`: tag and commit, U new file) and download the fork's per-OS d2d artifacts for it (needs the fork release job to exist, research doc section 1 option B, not written); verify them against the pinned commit; `go build -trimpath -ldflags "-X main.bundleVersion=<ver> -X main.botCommit=<sha> -X main.version=<ver>"` for `didle`, `d2bot`, `d2dview` for both OS (cross-compile on Linux, `CGO_ENABLED=0`, U); `didlepack --version <ver> --os linux --tar` and `--os windows --zip`; build the manifest from the archives (`didleupdate` subcommand or a `d2sign` mode), emit `SHA256SUMS`, `SOURCE.txt`; upload as a workflow artifact. Check list from the research doc: `didle --check` and `--dry-run` from each unpacked archive on its OS (a Windows runner step; U).
-2. `sign` (environment `didle-release`, required reviewer): downloads the artifact, prints `d2sign summary` of the manifest into the job summary, signs with `d2sign sign -key-env DIDLE_RELEASE_SIGN_KEY`, verifies with the embedded public key and the asset hashes (`d2sign verify`), uploads `MANIFEST.json.sig`. The reviewer reads the summary before approving.
+2. `sign` (environment `app-release`, required reviewer): downloads the artifact, prints `d2sign summary` of the manifest into the job summary, signs with `d2sign sign -key-env D2SIGN_PRIVATE_KEY`, verifies with the embedded public key and the asset hashes (`d2sign verify`), uploads `MANIFEST.json.sig`. The reviewer reads the summary before approving.
 3. `draft`: `gh release create didle-v<ver> --draft --prerelease=<rc?> --notes-file ...` with all assets. NEVER publishes. A person reads the asset list and presses Publish (the user's rule). The `rc` versions are created with `--prerelease`.
 4. Inert until the user sets repository variable `DIDLE_RELEASE_ENABLED=true` (the container workflow's order rule applies: environment and secret first, V `docs/self-update-release.md`).
 - rc1 by hand: the coordinator runs steps 1 locally from the checked-out tags and uploads a draft by hand; the user signs the manifest (section 4.4); one end-to-end drill of the whole update path from rc1 to the first CI-built release is the acceptance test of the line.
@@ -176,7 +177,7 @@ Build flexibility (V `AGENTS.md`): no class or build literal anywhere; the item 
 
 ## Needs the user
 
-1. Generate the signing key pair on your machine (`go run ./cmd/d2sign keygen -dir <private folder> -name didle-release`), keep the `.key` offline with a backup, and commit only the `.pub` (or hand it to the coordinator to commit). Needed BEFORE the rc1 build, because every copy embeds the key. Also decide: a separate key from the container updater (recommended).
-2. Add the GitHub Environment `didle-release` on the bot repo with yourself as required reviewer and the secret `DIDLE_RELEASE_SIGN_KEY` (the `.key` body); set tag protection for `didle-v*`; only then the variable `DIDLE_RELEASE_ENABLED=true`.
+1. Nothing to generate: the bundle signs with the existing updater key (decision 2026-12-01). rc1 must embed `deploy/d2d-container/pubkeys/current.pub` as `container-current.pub` before it is built, because every copy embeds the key.
+2. The GitHub Environment `app-release` and secret `D2SIGN_PRIVATE_KEY` already exist for the container workflow; set tag protection for `didle-v*`; only then the variable `DIDLE_RELEASE_ENABLED=true`.
 3. Sign the rc1 manifest locally (or approve one CI sign run), then run a drill on the real Windows PC for slice 8.
 4. Say whether `rc` versions may appear to users who did not set `update_channel` (recommended: no).
