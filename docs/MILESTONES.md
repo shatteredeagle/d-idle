@@ -31,7 +31,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 54 | 18 | 0 | 0 | 36 | 0 | 0 | 33% | 2026-12-01 | 1 | - |
+| (none) no milestone | 55 | 19 | 0 | 0 | 36 | 0 | 0 | 35% | 2026-12-01 | 1 | - |
 | m-1 Friends build | 54 | 46 | 0 | 0 | 2 | 0 | 2 | 85% | 2026-12-01 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
 | m-22 Agency, ladder and epics | 46 | 21 | 0 | 0 | 5 | 0 | 15 | 46% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
