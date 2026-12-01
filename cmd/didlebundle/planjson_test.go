@@ -41,6 +41,9 @@ func TestRunDryRunJSON(t *testing.T) {
 	if got.Tap.Name != "d2dview" || len(got.Bot.Args) == 0 {
 		t.Errorf("%+v", got)
 	}
+	if args := strings.Join(got.Bot.Args, " "); !strings.Contains(args, "--d2d-args --item-verbs --vault-verbs") || strings.Contains(args, "vault-pay") {
+		t.Errorf("engine flags missing from the dry-run plan: %s", args)
+	}
 	errb.Reset()
 	if rc := run(context.Background(), []string{"--game", game, "--name", "Zapp", "--class", "1", "--json"}, d); rc != exitSetup || !strings.Contains(errb.String(), "--dry-run") {
 		t.Errorf("--json alone: rc %d %s", rc, errb)
