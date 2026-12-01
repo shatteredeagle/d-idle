@@ -81,6 +81,7 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
+| sorcstall2 | proposed | - | `docs/research/sorceress-stall-clvl16-2026-12-01.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -184,6 +185,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f490773d5 12-01 02:51 `Merge agent/sorcstall: Merge branch 'main' into sorcstall` (sorcstall)
+- f16c9e2d1 12-01 02:50 `Merge branch 'main' into sorcstall` (-)
 - 0761533e1 12-01 02:44 `Merge agent/sorcnew2: Merge branch 'main' into sorcnew2` (sorcnew2)
 - 66788b420 12-01 02:43 `Merge branch 'main' into sorcnew2` (-)
 - 1c15b3622 12-01 02:29 `Merge agent/winfix2: Merge branch 'main' into winfix2` (winfix2)
@@ -192,6 +195,4 @@
 - 0f94a5d33 12-01 01:58 `Merge branch 'main' into windrill2` (-)
 - df5d84f39 12-01 01:06 `Merge agent/paladinhammer2: Merge branch 'main' into paladinhammer2` (paladinhammer2)
 - 51a5d3198 12-01 01:04 `Merge branch 'main' into paladinhammer2` (-)
-- f998ef147 12-01 01:00 `Merge agent/winfix: Merge branch 'main' into winfix` (winfix)
-- e5c3c3b23 12-01 00:59 `Merge branch 'main' into winfix` (-)
 <!-- statusgen:end -->
