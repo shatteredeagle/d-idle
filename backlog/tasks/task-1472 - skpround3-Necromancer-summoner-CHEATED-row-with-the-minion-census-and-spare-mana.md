@@ -1,10 +1,13 @@
 ---
 id: TASK-1472
-title: 'skpround3: Necromancer summoner CHEATED row with the minion census and spare mana'
-status: Proposed
+title: >-
+  skpround3: Necromancer summoner CHEATED row with the minion census and spare
+  mana
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:36:00Z'
+updated_date: '2026-12-01T17:12:00Z'
 labels:
   - bot
   - drill
