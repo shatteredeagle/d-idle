@@ -1,10 +1,11 @@
 ---
 id: TASK-1437
 title: 'respec4: free respec town chore against fakes (slice 4, offline)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:54:00Z'
+updated_date: '2026-12-01T04:40:00Z'
 labels:
   - bot
   - feature
