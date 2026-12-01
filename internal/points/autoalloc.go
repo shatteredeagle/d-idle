@@ -235,7 +235,8 @@ func (d *Desk) BuildView() BuildView {
 		v.Unspent = UnspentView{Stat: p.StatPoints, Skill: p.SkillPoints}
 	}
 	if p != nil && s.Locked && d.c.OffBuild != nil {
-		v.OffBuild = d.c.OffBuild(followed(s), p)
+		b, a := tableOf(s)
+		v.OffBuild = d.c.OffBuild(b, a, p)
 	}
 	if p != nil {
 		v.Plan = planLine(s, level, v.Builds)
@@ -329,8 +330,11 @@ func (d *Desk) AutoAllocOnce(ctx context.Context) (did string) {
 		return ""
 	}
 	d.setWaiting("")
-	table := d.handoff(&s, p)
-	steps, err := d.c.Next(table, p)
+	table, active := tableOf(s)
+	if active == "" {
+		table = d.handoff(&s, p)
+	}
+	steps, err := d.c.Next(table, active, p)
 	if err != nil {
 		d.setHeld([]Held{{Clvl: p.Level, Reason: "the build cannot be read: " + err.Error()}})
 		return ""
@@ -418,7 +422,7 @@ func (d *Desk) handoff(s *Settings, p *d2.Player) string {
 	}
 	have := d.buildsOf(p.Class.String())
 	exhausted := false
-	if steps, err := d.c.Next(cur, p); err == nil && len(steps) == 0 {
+	if steps, err := d.c.Next(cur, "", p); err == nil && len(steps) == 0 {
 		exhausted = true
 	}
 	next := nextPlan(cb, cur, p.Level, have, exhausted)
