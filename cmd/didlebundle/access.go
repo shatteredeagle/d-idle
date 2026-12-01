@@ -159,6 +159,7 @@ func EnsureToken(file string, random io.Reader) (string, error) {
 	if err := os.WriteFile(file, []byte(tok+"\n"), 0o600); err != nil {
 		return "", err
 	}
+	securePath(file, false) // Windows ignores 0600: owner-only ACL there
 	return tok, nil
 }
 

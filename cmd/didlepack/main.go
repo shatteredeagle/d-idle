@@ -1,9 +1,9 @@
 // Command didlepack assembles the portable d.idle folder (docs/standalone-bundle.md, docs/standalone-bundle2.md)
-// from binaries somebody already built, and optionally packs it into a deterministic .tar.gz. It copies files and
+// from binaries somebody already built, and optionally packs it into a deterministic .tar.gz or .zip. It copies files and
 // writes SOURCE.txt and VERSION; it builds nothing and contains no engine source or patch.
 //
 //	didlepack --out DIR --version V --didle F --d2bot F --d2dview F --d2d F [--lib F]... --licenses DIR \
-//	    --d2d-repo URL --d2d-commit HASH [--d2d-tag T] --bot-repo URL --bot-commit HASH [--bot-tag T] [--tar FILE.tar.gz]
+//	    --d2d-repo URL --d2d-commit HASH [--d2d-tag T] --bot-repo URL --bot-commit HASH [--bot-tag T] [--os linux|windows] [--tar FILE.tar.gz] [--zip FILE.zip]
 package main
 
 import (
@@ -27,6 +27,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	var in Inputs
 	var libs listFlag
 	tar := fl.String("tar", "", "also write a deterministic .tar.gz of the folder here")
+	zipOut := fl.String("zip", "", "also write a deterministic .zip of the folder here (the Windows download)")
+	fl.StringVar(&in.OS, "os", "", "target system: linux (default) or windows (.exe names, DLLs next to d2d.exe)")
 	fl.StringVar(&in.Out, "out", "", "folder to create (must not exist)")
 	fl.StringVar(&in.Version, "version", "", "bundle version, e.g. 0.1.0")
 	fl.StringVar(&in.Didle, "didle", "", "the launcher binary")
@@ -56,6 +58,13 @@ func run(args []string, stdout, stderr io.Writer) int {
 			return 1
 		}
 		fmt.Fprintf(stdout, "wrote %s\n", *tar)
+	}
+	if *zipOut != "" {
+		if err := WriteZip(in.Out, "didle-"+in.Version, *zipOut); err != nil {
+			fmt.Fprintf(stderr, "didlepack: %v\n", err)
+			return 1
+		}
+		fmt.Fprintf(stdout, "wrote %s\n", *zipOut)
 	}
 	return 0
 }

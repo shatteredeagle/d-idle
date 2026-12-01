@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"syscall"
 )
 
 // ExecRunner starts real processes; each child's output goes to <LogDir>/<name>.log (append, owner only), never to
@@ -32,6 +33,9 @@ func (r ExecRunner) Start(c Cmd) (Proc, error) {
 		lf.Close()
 		return nil, err
 	}
+	if err := afterStart(cmd); err != nil { // Windows: join the kill-on-close job; a failure only loses orphan control
+		fmt.Fprintf(lf, "didle: %s is not in the launcher's job: %v\n", c.Name, err)
+	}
 	return &execProc{cmd: cmd, log: lf}, nil
 }
 
@@ -44,6 +48,9 @@ func (p *execProc) Wait() error {
 func (p *execProc) Signal(s os.Signal) error {
 	if p.cmd.Process == nil {
 		return fmt.Errorf("not started")
+	}
+	if s == syscall.SIGTERM { // the graceful stop; how it is sent depends on the OS (proc_*.go)
+		return terminateProc(p.cmd.Process)
 	}
 	return p.cmd.Process.Signal(s)
 }

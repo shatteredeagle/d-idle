@@ -316,12 +316,17 @@ func TestRunNoTerminalNoWizard(t *testing.T) {
 func TestWithLibPath(t *testing.T) {
 	lib := t.TempDir()
 	p := Plan{Bot: Cmd{Env: []string{"A=1", "LD_LIBRARY_PATH=/usr/x"}}}
-	withLibPath(&p, lib)
+	withLibPath(&p, lib, "linux")
 	if got := strings.Join(p.Bot.Env, ";"); got != "A=1;LD_LIBRARY_PATH="+lib+":/usr/x" {
 		t.Errorf("env %s", got)
 	}
+	w := Plan{Bot: Cmd{Env: []string{"A=1", "Path=C:\\Windows"}}} // Windows spells it Path
+	withLibPath(&w, lib, "windows")
+	if got := strings.Join(w.Bot.Env, "|"); got != "A=1|PATH="+lib+";C:\\Windows" {
+		t.Errorf("windows env %s", got)
+	}
 	q := Plan{Bot: Cmd{Env: []string{"A=1"}}}
-	withLibPath(&q, filepath.Join(lib, "missing"))
+	withLibPath(&q, filepath.Join(lib, "missing"), "linux")
 	if len(q.Bot.Env) != 1 {
 		t.Errorf("a missing lib folder changed the env: %v", q.Bot.Env)
 	}
