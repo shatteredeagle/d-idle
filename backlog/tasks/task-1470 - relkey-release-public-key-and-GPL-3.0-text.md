@@ -18,6 +18,7 @@ lane: next
 owns:
   - "internal/didleupdate/pubkeys/"
   - "release/licenses/"
+  - "docs/process/leakcheck-allow.txt"
 result: "Release public key release.pub (fingerprint f00f1e0dd02f3441) committed; GPL-3.0 text copied verbatim from the fork LICENSE. Private key only in the owner offline folder and the environment secret. Not verified on GitHub: the sign job has never run."
 exclusive: []
 contracts: []
