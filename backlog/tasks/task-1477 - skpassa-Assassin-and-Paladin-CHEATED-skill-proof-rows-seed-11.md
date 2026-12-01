@@ -1,10 +1,11 @@
 ---
 id: TASK-1477
 title: 'skpassa: Assassin and Paladin CHEATED skill-proof rows (seed 11)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T17:14:00Z'
+updated_date: '2026-12-01T18:07:00Z'
 labels:
   - bot
   - drill

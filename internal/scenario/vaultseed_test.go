@@ -274,3 +274,38 @@ func TestVaultSoldExactAgainstTheReply(t *testing.T) {
 		t.Errorf("a plain count: %+v", r)
 	}
 }
+
+// Two one-hand weapons in both hands (the Barbarian Frenzy row) and a different slot: the seeds are data from pre.worn,
+// one per item in order, each with its own body location and a CHEATED worn tag, for two classes.
+func TestBuildSetupWornHands(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		worn []WornItem
+		want []int
+	}{
+		{"both hands", []WornItem{{Code: "hax", Slot: "rhand"}, {Code: "hax", Slot: "lhand"}}, []int{BodySlot["rhand"], BodySlot["lhand"]}},
+		{"helm", []WornItem{{Code: "cap", Slot: "head"}}, []int{BodySlot["head"]}},
+	} {
+		s := vaultScenario(Pre{Level: 30, Worn: tc.worn})
+		if err := s.Validate(); err != nil {
+			t.Fatal(err)
+		}
+		for _, class := range twoClasses {
+			su, err := BuildSetup(s, class, 11)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(su.Seeds) != len(tc.want) || !contains(su.Tags, "worn") || su.Tags[0] != "CHEATED" {
+				t.Fatalf("%s %s: seeds %d tags %v", tc.name, class, len(su.Seeds), su.Tags)
+			}
+			for i, sd := range su.Seeds {
+				if sd.Kind != SeedWorn || sd.Slot != tc.want[i] || sd.Code != tc.worn[i].Code {
+					t.Errorf("%s %s seed %d: %+v", tc.name, class, i, sd)
+				}
+			}
+		}
+	}
+	if BodySlot["rhand"] == BodySlot["lhand"] {
+		t.Fatal("hands share a slot")
+	}
+}
