@@ -130,6 +130,7 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+cmd/d2bot/  credit-runner  teleportnav
 cmd/didlebundle/  credit-runner  bundleuserdir
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
@@ -200,6 +201,7 @@ docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/sorceress-newbuild-2026-11-30.md  live-agent  sorcnew
 docs/probes/sorceress-rerun3-2026-12-01.md  credit-runner  sorcnew3
+docs/probes/teleport-nav-2026-12-01.md  credit-runner  teleportnav
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob

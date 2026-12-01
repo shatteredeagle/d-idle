@@ -84,6 +84,7 @@
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | sorcnew3 | proposed | - | `docs/probes/sorceress-rerun3-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
+| teleportnav | proposed | - | `docs/probes/teleport-nav-2026-12-01.md`<br>`cmd/d2bot/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -187,6 +188,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 05deed5c2 12-01 10:19 `Merge agent/teleportnav: Merge branch 'main' into teleportnav` (teleportnav)
+- 9d52dfd51 12-01 10:18 `Merge branch 'main' into teleportnav` (-)
 - 5ea09acdc 12-01 10:18 `Merge agent/sorcnew3: Merge branch 'main' into sorcnew3` (sorcnew3)
 - ab9923c95 12-01 10:16 `Merge branch 'main' into sorcnew3` (-)
 - 24c08ead7 12-01 10:08 `Merge origin/main` (-)
@@ -195,6 +198,4 @@
 - 8e88a1ffc 12-01 09:21 `Merge agent/paladinhammer3: Merge branch 'main' into paladinhammer3` (paladinhammer3)
 - c25c1eecb 12-01 09:20 `Merge branch 'main' into paladinhammer3` (-)
 - 687ce7f2b 12-01 09:19 `Merge agent/skp1292: Merge branch 'main' into skp1292` (skp1292)
-- 6320bbc94 12-01 08:57 `Merge branch 'main' into paladinhammer3` (-)
-- 2edfa09d3 12-01 08:37 `Merge branch 'main' into skp1292` (-)
 <!-- statusgen:end -->
