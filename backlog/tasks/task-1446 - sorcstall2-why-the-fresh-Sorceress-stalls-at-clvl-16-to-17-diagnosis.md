@@ -1,10 +1,11 @@
 ---
 id: TASK-1446
 title: 'sorcstall2: why the fresh Sorceress stalls at clvl 16 to 17 (diagnosis)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T07:47:00Z'
+updated_date: '2026-12-01T07:55:00Z'
 labels:
   - docs
   - research

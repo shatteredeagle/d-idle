@@ -10,6 +10,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 |---|---|---|---|---|
 | loot.vaultTabs | enabled | 2026-11-28 | 2026-12-01 | go test ./internal/vault green (replay both directions, torn lines, occupancy property test), then scenarios vault.tabs-place and vault.tabs-nowhere green once cards tabwire and tabapi land; no hard invariant breach in the 2 h window and `d2bot ops vault check` clean on the sandbox vault after it |
 | quests.stepExec | enabled | 2026-11-26 | 2026-12-03 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
+| route.manaKitFit | dark | 2026-12-01 | 2026-12-04 | go test ./internal/task ./internal/bot green; sandbox Sorceress run: no `route guard: blocked monastery (N mana potions` lines at 65 max mana, no new hard invariant breach and no death on a guarded transit in the 2 h window |
 | bot.arbiterControl | enabled | 2026-11-26 | 2026-12-09 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-09 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-09 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
@@ -31,10 +32,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 59 | 22 | 0 | 0 | 37 | 0 | 0 | 37% | 2026-12-01 | 1 | - |
+| (none) no milestone | 62 | 22 | 0 | 0 | 38 | 0 | 2 | 35% | 2026-12-01 | 1 | TASK-1411 sorcnew, TASK-1447 sorcmana |
 | m-1 Friends build | 54 | 46 | 0 | 0 | 2 | 0 | 2 | 85% | 2026-12-01 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
 | m-12 Sandboxes and autodeploy | 27 | 21 | 0 | 0 | 5 | 0 | 1 | 78% | 2026-12-01 | 3 | TASK-998 flipwave2 |
+| m-13 Dark ledger | 26 | 9 | 0 | 0 | 0 | 12 | 0 | 35% | 2026-12-01 | 17 | - |
 | m-22 Agency, ladder and epics | 46 | 21 | 0 | 0 | 5 | 0 | 15 | 46% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-23 Lab ops and tooling | 17 | 15 | 0 | 0 | 1 | 0 | 1 | 88% | 2026-12-01 | 3 | TASK-745 mgonejob |
 | m-24 Research and reviews | 53 | 40 | 0 | 0 | 12 | 0 | 0 | 75% | 2026-12-01 | 6 | - |
@@ -50,7 +52,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 15 | 0 | 0 | 21 | 0 | 0 | 42% | 2026-11-29 | 3 | - |
 | m-11 Legit hero generator and test heroes | 16 | 11 | 0 | 0 | 5 | 0 | 0 | 69% | 2026-11-29 | 1 | - |
-| m-13 Dark ledger | 25 | 9 | 0 | 0 | 0 | 11 | 0 | 36% | 2026-11-29 | 16 | - |
 | m-14 Proving Ground and lab | 109 | 101 | 0 | 0 | 6 | 0 | 0 | 93% | 2026-11-28 | 7 | - |
 | m-16 Quests and navigation | 107 | 96 | 0 | 0 | 9 | 0 | 1 | 90% | 2026-11-28 | 8 | TASK-983 bsmdef |
 | m-18 Upstream PRs (decomp) | 100 | 99 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-11-27 | 2 | TASK-45 upstream-next |
