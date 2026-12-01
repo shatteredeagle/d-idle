@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into upd6dashboard <!--sg:agent/upd6dashboard-->
+- Merge branch 'main' into relkey2 <!--sg:agent/relkey2-->
+- Merge branch 'main' into necrosummons <!--sg:agent/necrosummons-->
 - Merge branch 'main' into upd5launcher <!--sg:agent/upd5launcher-->
 - Merge branch 'main' into relkey <!--sg:agent/relkey-->
 - Merge branch 'main' into skpround2 <!--sg:agent/skpround2-->

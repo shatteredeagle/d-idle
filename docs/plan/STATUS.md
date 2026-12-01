@@ -83,8 +83,6 @@
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
-| upd5-launcher | proposed | - | `cmd/didlebundle/update*.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/settings.go`<br>`docs/standalone-update.md` | - |
-| relkey | proposed | - | `internal/didleupdate/pubkeys/`<br>`release/licenses/`<br>`docs/process/leakcheck-allow.txt` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -188,14 +186,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 91361413f 12-01 11:55 `Merge agent/upd6dashboard: Merge branch 'main' into upd6dashboard` (upd6dashboard)
+- 7259f2ea7 12-01 11:54 `Merge branch 'main' into upd6dashboard` (-)
+- 26c7a7bf9 12-01 11:42 `Merge agent/relkey2: Merge branch 'main' into relkey2` (relkey2)
+- 5f2daa77f 12-01 11:40 `Merge branch 'main' into relkey2` (-)
+- 12728d8cd 12-01 11:38 `Merge agent/necrosummons: Merge branch 'main' into necrosummons` (necrosummons)
+- 437e8a3d2 12-01 11:37 `Merge branch 'main' into necrosummons` (-)
 - 950fc6716 12-01 11:35 `Merge agent/upd5launcher: Merge branch 'main' into upd5launcher` (upd5launcher)
 - 639e7aad2 12-01 11:34 `Merge branch 'main' into upd5launcher` (-)
 - 747c1ff3c 12-01 11:34 `Merge agent/relkey: Merge branch 'main' into relkey` (relkey)
 - 5dadee9f8 12-01 11:32 `Merge branch 'main' into relkey` (-)
-- 86c5d634d 12-01 11:21 `Merge agent/skpround2: Merge branch 'main' into skpround2` (skpround2)
-- f749d4297 12-01 11:19 `Merge branch 'main' into skpround2` (-)
-- 3fdd6b5c2 12-01 11:18 `Merge agent/upd4swap: Merge branch 'main' into upd4swap` (upd4swap)
-- 2bb694f93 12-01 11:17 `Merge branch 'main' into upd4swap` (-)
-- 8bc1b0325 12-01 11:16 `Merge agent/upd7ci: Merge branch 'main' into upd7ci` (upd7ci)
-- d4d0ef7a1 12-01 11:15 `Merge branch 'main' into upd7ci` (-)
 <!-- statusgen:end -->

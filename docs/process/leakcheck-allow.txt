@@ -70,5 +70,5 @@ str grant_type=authorization_code
 # change card id of the worker-host tuning job (contains the machine word)
 str oriontune
 
-# release update public key body (public half of the signing key, committed on purpose)
-str VOeXE0a2VhGi4CohIPK6921p6iE4oXkem3HvSROa+0s=
+# release update public key body (public half of the shared updater signing key, committed on purpose)
+str sNsP+MnTQszJT2TXqPQ/X/qUO2aDypHu01eJsU6hWrc=

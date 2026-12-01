@@ -23,6 +23,7 @@ func (f *Fighter) census(snap *d2.Snapshot) Minions {
 	}
 	rows, err := f.MinionRead()
 	if err != nil {
+		f.noteReadFail(err)
 		return fallback
 	}
 	kind := map[int]string{}
@@ -51,4 +52,14 @@ func (f *Fighter) census(snap *d2.Snapshot) Minions {
 	}
 	f.noteCensusDiff(m, fallback)
 	return m
+}
+
+// noteReadFail logs the first failure of the engine read (and each new message), so a census that silently falls back
+// to the snapshot is visible in the log.
+func (f *Fighter) noteReadFail(err error) {
+	if err.Error() == f.readFail {
+		return
+	}
+	f.readFail = err.Error()
+	f.log().Warn("combat minion read failed, snapshot census used", "err", err)
 }

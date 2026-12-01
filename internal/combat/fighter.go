@@ -45,6 +45,7 @@ type Fighter struct {
 	// logged once per distinct pair (noteCensusDiff).
 	MinionRead func() ([]MinionRow, error)
 	censusDiff string
+	readFail   string
 
 	// OnFight, when set, gets one FightEnd per finished fight that took damage or lasted FightMinSec (passive: the
 	// policy preview's feed, card previewfeed). It runs on the fight goroutine and must not block.

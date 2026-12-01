@@ -8,10 +8,12 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
 
+	"d2lod-bot/internal/didleupdate"
 	"d2lod-bot/internal/selfupdate"
 	"d2lod-bot/internal/watch"
 )
@@ -121,6 +123,9 @@ func loadPubKeys(dir string) []ed25519.PublicKey {
 // the process to stop with SIGTERM, the same path `docker stop` takes (hero saved, d2d quit in managed mode); the
 // container's restart policy then brings the new release up.
 func startUpdater(ctx context.Context, idleSafe func() bool) watch.Updater {
+	if u := startPortableUpdater(ctx); u != nil {
+		return u
+	}
 	e := newUpdater(signalSelfTerm, idleSafe)
 	if e == nil {
 		return nil
@@ -129,4 +134,30 @@ func startUpdater(ctx context.Context, idleSafe func() bool) watch.Updater {
 		go e.Run(ctx, 2*time.Minute)
 	}
 	return e
+}
+
+// startPortableUpdater is the stand-alone (portable folder) branch: the launcher sets DIDLE_BUNDLE_DIR for the bot
+// it starts, and only then does the dashboard get the portable updater; otherwise nil and the container path above
+// runs unchanged. Nothing downloads without a dashboard click; the only automatic call is the opt-in update_check
+// setting's single manifest check. Updates are staged only, the launcher installs at the next start (design
+// docs/design/standalone-selfupdate-2026-12-01.md sections 10 and 13).
+func startPortableUpdater(ctx context.Context) watch.Updater {
+	a, check, err := didleupdate.FromEnv(os.Getenv, version, runtime.GOOS, runtime.GOARCH, nil)
+	if err != nil {
+		slog.Warn("update: portable updater off", "err", err)
+		return nil
+	}
+	if a == nil {
+		return nil
+	}
+	if check {
+		go func() {
+			c, cancel := context.WithTimeout(ctx, time.Minute)
+			defer cancel()
+			if err := a.Check(c); err != nil {
+				slog.Info("update: startup check failed", "err", err)
+			}
+		}()
+	}
+	return a
 }

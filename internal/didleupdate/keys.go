@@ -16,9 +16,9 @@ import (
 // MaxKeys is current plus next, for rotation (design 4).
 const MaxKeys = 2
 
-// pubkeys holds the embedded public key files. It is EMPTY until the user
-// generates the release key pair and commits only the .pub (design 4,
-// "Private key custody"); no real key ships with this slice.
+// pubkeys holds the embedded public key files: a byte copy of the shared
+// updater key (deploy/d2d-container/pubkeys/current.pub, user decision
+// 2026-12-01; a test pins the copy).
 //
 //go:embed all:pubkeys
 var pubkeys embed.FS

@@ -5,6 +5,7 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"errors"
+	"os"
 	"strings"
 	"testing"
 
@@ -167,6 +168,25 @@ func TestEmbeddedSetShipsNoRealKey(t *testing.T) {
 	}
 	if len(keys) > MaxKeys {
 		t.Fatalf("%d embedded keys", len(keys))
+	}
+}
+
+// The stand-alone line reuses the updater key (user decision 2026-12-01):
+// the embedded file must stay a byte copy of the container's current key.
+func TestEmbeddedKeyIsContainerCurrent(t *testing.T) {
+	want, err := os.ReadFile("../../deploy/d2d-container/pubkeys/current.pub")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile("pubkeys/container-current.pub")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(got, want) {
+		t.Fatal("pubkeys/container-current.pub differs from deploy/d2d-container/pubkeys/current.pub")
+	}
+	if keys, err := EmbeddedKeys(); err != nil || len(keys) != 1 {
+		t.Fatalf("embedded keys: %d, %v", len(keys), err)
 	}
 }
 
