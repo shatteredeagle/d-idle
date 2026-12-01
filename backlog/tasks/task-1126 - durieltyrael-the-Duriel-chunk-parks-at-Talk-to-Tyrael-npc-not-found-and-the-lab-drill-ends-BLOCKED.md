@@ -39,6 +39,6 @@ drill.act2.duriel.stepexec Paladin 11, 3 of 3 BLOCKED on the lab (bot main 702b6
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The talk_tyrael step finds Tyrael in Duriel's Lair (not through the town NPC road) or reports a coded reason the board can show
-- [ ] #2 Unit test for the step with a recorded Duriel's Lair state, two classes
+- [x] #2 Unit test for the step with a recorded Duriel's Lair state, two classes
 - [ ] #3 drill.act2.duriel.stepexec GREEN 2 of 3 on the lab (Paladin 11), then the quests.stepExec ledger row is re-read
 <!-- AC:END -->
