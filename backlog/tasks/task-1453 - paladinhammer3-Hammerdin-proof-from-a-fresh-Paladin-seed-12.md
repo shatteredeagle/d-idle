@@ -19,7 +19,7 @@ owns:
   - "docs/probes/paladin-hammer-rerun3-2026-12-01.md"
 exclusive: []
 contracts: []
-result: RED for seed 12: fresh Hammerdin reached clvl 15 only, Blessed Hammer never learned or cast, 1 hero death, writes after start 0. Row loadout.paladin-hammerdin-fresh added. Verified live on the lab (bot log), see docs/probes/paladin-hammer-rerun3-2026-12-01.md.
+result: "RED for seed 12: fresh Hammerdin reached clvl 15 only, Blessed Hammer never learned or cast, 1 hero death, writes after start 0. Row loadout.paladin-hammerdin-fresh added. Verified live on the lab (bot log), see docs/probes/paladin-hammer-rerun3-2026-12-01.md."
 ---
 
 ## Description

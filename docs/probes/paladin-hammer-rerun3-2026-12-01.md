@@ -7,7 +7,7 @@ Author: Claude (agent paladinhammer3). > status: FINAL for seed 12, result RED (
 - The only row that selects the Hammerdin table is `loadout.paladin-hammerdin-clone`, which stages the clvl 20 clone `pal-canary-clvl20` (seed 11 only). That is the run that went RED in rerun 2.
 - The leveler build comes only from the scenario row (`trigger.build` is written as `levelerBuild` into the bot config by the runner, `cmd/d2scenario/run.go`); `d2scenario run` has no flag or env to override it (V: no such flag in `cmds.go`).
 
-So a fresh Hammerdin run needs a new row (a copy of `loadout.paladin-example-fresh` with `trigger.build: paladin_hammerdin_guide`, seed 12, the build line and Blessed Hammer assertions of the clone row). That is scenario plan data in `tools/provingground/scenarios/loadout.json` plus the regenerated golden `setup-banked.tsv`, outside this card's `owns:`. Per the brief nothing was invented and no run was started (no Orion load, no writes, nothing to reap).
+So a fresh Hammerdin run needs a new row (a copy of `loadout.paladin-example-fresh` with `trigger.build: paladin_hammerdin_guide`, seed 12, the build line and Blessed Hammer assertions of the clone row). The coordinator then approved adding it (below).
 
 ## Row added (card paladinhammer3b, TASK-1455)
 `loadout.paladin-hammerdin-fresh` in tools/provingground/scenarios/loadout.json: copy of `loadout.paladin-example-fresh`, seed 12, `trigger.build: paladin_hammerdin_guide`, budget 1,200 virtual min (U), assertions of the clone row. `d2scenario validate` ok (306), golden `setup-banked.tsv` +1 row, `go test ./cmd/d2scenario` ok (V).
