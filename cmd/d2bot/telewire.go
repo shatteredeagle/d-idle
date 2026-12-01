@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"math"
 
 	"d2lod-bot/internal/combat"
@@ -38,4 +39,31 @@ func teleCost(db *data.DB, p *d2.Player) int {
 		}
 	}
 	return 0
+}
+
+// wireTeleportByID makes the hop a cast by skill id ("cmd skill 54 x y") on a d2d backend. The hotkey map names
+// the skill's F key, but the d2d input only knows keys listed in its Skills map (rig.BindSkills fills it with "sk<id>",
+// the leveler's rebind); without an entry the cast fell back to the key plus a right click on a pixel, which neither
+// selected nor cast Teleport: 33 "nav teleport did not move" lines, mana unchanged (TASK-1459/teleportnav, V run
+// log). The key and the id come from the Fighter and the tables, nothing is named in code. It runs once at wiring time,
+// before any goroutine reads the map.
+func wireTeleportByID(nv *nav.Navigator, skills map[string]int, db *data.DB) {
+	if db == nil || skills == nil {
+		return
+	}
+	if sk := db.SkillByName("Teleport"); sk != nil {
+		teleportByID(nv, skills, sk)
+	}
+}
+
+func teleportByID(nv *nav.Navigator, skills map[string]int, sk *data.Skill) {
+	key := fmt.Sprintf("sk%d", sk.ID)
+	skills[key] = sk.ID
+	known := nv.TeleportKeyFn
+	nv.TeleportKeyFn = func() string {
+		if known == nil || known() == "" {
+			return ""
+		}
+		return key
+	}
 }

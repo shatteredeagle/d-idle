@@ -8,6 +8,8 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into teleportnav <!--sg:agent/teleportnav-->
+- Merge branch 'main' into sorcnew3 <!--sg:agent/sorcnew3-->
 - TASK-1459: second run result (mana lifted, cast does not move the hero) <!--sg:agent/teleportproof-->
 - Merge branch 'main' into paladinhammer3 <!--sg:agent/paladinhammer3-->
 - Merge branch 'main' into skp1292 <!--sg:agent/skp1292-->
