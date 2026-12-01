@@ -1,10 +1,11 @@
 ---
 id: TASK-1447
 title: 'sorcmana: mana kit floor fits the hero''s pool (F3)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T07:51:00Z'
+updated_date: '2026-12-01T08:20:00Z'
 labels:
   - bot
   - bot-fix

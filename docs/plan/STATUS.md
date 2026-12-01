@@ -81,7 +81,6 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
-| sorcmana | proposed | - | `internal/task/`<br>`internal/env/`<br>`internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/bot/routeguard.go`<br>`data/darklaunch/route.manaKitFit.json`<br>`docs/knobs.md`<br>`backlog/tasks/task-1448 - dark-route.manaKitFit-ledger-mirror.md` | - |
 | sorcmerc | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/runner.go`<br>`internal/bot/roguclaim_test.go`<br>`docs/research/sorceress-merc-2026-12-01.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
