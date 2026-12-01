@@ -1,7 +1,7 @@
 ---
 id: TASK-1159
 title: 'decisions: fast lane, test heroes, hero generator scope, sandboxes'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T18:39:00Z'
@@ -13,6 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 546000
 card: "decisions"
+result: "merged on origin/main; decisions.md entries (fast lane, test heroes, sandboxes) present; clone sentence in docs/process/test-heroes.md and docs/probes/test-characters.md (grep at cardsweep2). Docs only."
 lane: next
 owns:
   - "docs/decisions.md"
@@ -33,6 +34,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 decisions.md entries added
-- [ ] #2 clone sentence in test-heroes and test-characters
+- [x] #1 decisions.md entries added
+- [x] #2 clone sentence in test-heroes and test-characters
 <!-- AC:END -->

@@ -150,3 +150,26 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-1211 tabwire | #7 | Live: 2 h sandbox flip shows the vault fill line and placed records in GET /api/vault | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1287 autoallocgrad | #5 | Live check on a sandbox: pause, level up, points bank; resume spends | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1352 tomeid | #3 | live: Paladin clone rerun keeps the town portal count after fresh games | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-756 pgearned | #2 | Save portability of an earned save (U in the design): an earned save loads on another slot through pre.from_save | live run on a Proving Ground slot, per docs/process/proving-ground.md | open |
+| TASK-1107 act2night | #1 | drill.act2.duriel.stepexec: the bot plays (no 'campaign stalled' exit) in 2 of 3 runs | lab drill, three runs, per the card result | open |
+| TASK-1108 townnight | #1 | town.plan.one-visit logs 'town plan: route stops=' (fix is in internal/town/route.go, tests only) | lab scenario town.plan.one-visit | open |
+| TASK-1415 patchwire | #4 | Real patch download and d2d reading the installer through D2_PATCH_INSTALLER (fake-server tests only so far) | live run of the launcher with the patch option on, on a lab host | open |
+| TASK-1023 act2temple | #3 | drill.act2.amulet repeat 3 on the worker host passes | lab drill on the worker host, per the card result | open |
+| TASK-1034 arbloop | #2 | featuresoak arbiter3 necromancer seed 201 rerun shows Save and Exit near the base count and no mode-no-exit hit | lab soak on the worker host, per the card result | open |
+| TASK-1041 placefix | #4 | drill.act2.duriel.stepexec rerun places the Staff | lab drill on the worker host, per the card result | open |
+| TASK-1084 cellar3gate | #3 | Real Tower Cellar 3 grid captured live | live capture per docs/probes/cellar3-gate-capture.md | open |
+| TASK-1100 fix4 | #7 | Open /watch?t=<token> in a browser on a sandbox and see the clean address; run tester-report.sh in a tester container | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-1102 navbarracks | #1 | nav.barracks-return GREEN for Paladin seeds 11 and 3 with the knobs off and with nav.fullGrid, nav.warpRead, quests.layoutRead on | lab rerun (knobs3way barracks-return), per the card result | open |
+| TASK-1103 cainspin | #2 | cain.chain Paladin 11 with bot.portalRetryWaitSec 0 ends inside its virtual budget | lab drill on the worker host, per the card result | open |
+| TASK-1104 summonerstall | #2 | drill.act2.summoner.stepexec Paladin 11 is judged (GREEN or RED), not BLOCKED | lab drill on the worker host, per the card result | open |
+| TASK-1105 drillskills | #1 | A combat drill log shows the skills of trigger.build learned before the first fight | lab drill on the worker host, per the card result | open |
+| TASK-1105 drillskills | #2 | combat.whirlwind-clears, combat.hold-interruptible, combat.teleport-reposition, combat.corpse-explodes and necro.corpse-ce1/ce5 rerun; each verdict is about the driver | lab drills on the worker host, per the card result | open |
+| TASK-1106 bsmnight | #3 | restart-mid-chain and stop-cascades both GREEN for Paladin 11 and Sorceress 3, then the quests.boardSM ledger row is re-read | lab drills on the worker host, per the card result | open |
+| TASK-1110 led1 | #6 | The watcher is restarted on the new code and the state file is seeded from the main checkout's ledger | coordinator, live on the worker host | open |
+| TASK-1119 live1 | #4 | L3 nav: a different approach cell or an exempt start cell at the exit-trigger gate (needs the recorded Tower Cellar 3 grid) | live capture per docs/probes/cellar3-gate-capture.md | open |
+| TASK-1119 live1 | #11 | Live check of L1 to L6 on a sandbox hero | live drill on the sandbox, fresh hero, per docs/live1.md | open |
+| TASK-1120 boardsidestart | #3 | board.sm.restart-mid-chain GREEN for Paladin 11 after the fix | lab run on the worker host, per the card result | open |
+| TASK-1126 durieltyrael | #3 | drill.act2.duriel.stepexec GREEN 2 of 3 on the lab (Paladin 11), then the quests.stepExec ledger row is re-read | lab drill on the worker host, per the card result | open |
+| TASK-1127 drilldrivers | #2 | combat.whirlwind-clears shows at least one 'combat move ... use=whirl' leg, or the card names the gate that holds it | lab drill on the worker host, per the card result | open |
+| TASK-1127 drilldrivers | #3 | combat.corpse-explodes shows a 'combat corpse-explosion' line and necro.corpse-ce1/ce5 end with at least 2 minions | lab drill on the worker host, per the card result | open |
+| TASK-1127 drilldrivers | #4 | combat.hold-interruptible and combat.teleport-reposition get an encounter that lowers the hero's life | lab drill on the worker host, per the card result | open |

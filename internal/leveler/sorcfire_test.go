@@ -20,7 +20,7 @@ func TestSorceressFireBuildSelectableAndDefaultsUnchanged(t *testing.T) {
 			got[s.Skill] += s.Points
 		}
 	}
-	want := map[string]int{"Fire Bolt": 9, "Frozen Armor": 1, "Warmth": 1, "Telekinesis": 1, "Teleport": 1, "Fire Ball": 16, "Fire Mastery": 1}
+	want := map[string]int{"Fire Bolt": 10, "Frozen Armor": 1, "Warmth": 1, "Telekinesis": 1, "Teleport": 1, "Fire Ball": 18, "Fire Mastery": 1}
 	for k, v := range want {
 		if got[k] != v {
 			t.Errorf("%s: %d points at clvl 30, want %d", k, got[k], v)

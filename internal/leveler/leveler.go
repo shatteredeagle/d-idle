@@ -24,6 +24,9 @@ type Options struct {
 	// "paladin-normal30". Empty: the default of the character's class (DefaultBuildName). A table for another class than
 	// the character's is refused (ErrWrongClass).
 	Build string
+	// ActiveTable names the free-respec target the hero follows after the reset (hero file `activeTable`); "" or nil
+	// means the table chosen above. It is resolved through RespecStep.After (ResolveActive) before any plan.
+	ActiveTable func() string
 	// Pause is called when the leveler hit something that must stop the bot (a skill-panel read-back that does not
 	// match the plan, no build for the class). The bot should pause; Spend also returns the error. Optional.
 	Pause func(reason string)
@@ -34,10 +37,8 @@ type Options struct {
 	DebugHold int // ms to wait before undoing a failed equip, for screenshots
 	// Dry plans and logs but never clicks.
 	Dry bool
-	// Unlocks and Progress gate skill points by quest, waypoint or boss (docs/skill-unlocks.md). Nil Unlocks: nothing is
-	// locked (fidelity and measured runs; a table with AllMetProgress is the equivalent).
-	Unlocks  *Unlocks
-	Progress *Progress
+	// No unlock option: skill points follow Skills.txt (level and prerequisites) only, never a quest or boss event (user
+	// decision 2026-11-30). The Unlocks engine (unlocks.go) stays for the automation-word schedule.
 	// Verbs spends points by a protocol verb (docs/points.md): no panel, no clicks. Nil: clicks. A verb error turns the verbs
 	// off for the rest of the run and the click path carries on, so a build without the verb costs nothing.
 	Verbs PointVerbs
@@ -135,6 +136,9 @@ func (l *Leveler) buildFor(p *d2.Player) (*Build, error) {
 	}
 	if b.Class != class {
 		return nil, fmt.Errorf("%w: build %q is for %s, character is a %s", ErrWrongClass, b.Name, b.Class, class)
+	}
+	if l.o.ActiveTable != nil {
+		return ResolveActive(b, l.o.ActiveTable(), class, l.loadBuild)
 	}
 	return b, nil
 }
@@ -301,9 +305,6 @@ func (l *Leveler) PlanFor(snap *d2.Snapshot) []Action {
 	b, err := l.buildFor(p)
 	if err != nil {
 		return nil
-	}
-	if l.o.Unlocks != nil {
-		return l.o.Unlocks.Plan(b, l.have(p), l.ruleFor(l.classCode(p.Class)), l.skipSet(p.Level), l.o.Progress)
 	}
 	return b.Plan(l.have(p), l.ruleFor(l.classCode(p.Class)), l.skipSet(p.Level))
 }

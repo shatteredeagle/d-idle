@@ -1,0 +1,58 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"syscall"
+)
+
+// ExecRunner starts real processes; each child's output goes to <LogDir>/<name>.log (append, owner only), never to
+// the terminal, so a token in a log line cannot scroll past a shared screen.
+type ExecRunner struct{ LogDir string }
+
+type execProc struct {
+	cmd *exec.Cmd
+	log *os.File
+}
+
+func (r ExecRunner) Start(c Cmd) (Proc, error) {
+	if err := os.MkdirAll(r.LogDir, 0o700); err != nil {
+		return nil, err
+	}
+	lf, err := os.OpenFile(filepath.Join(r.LogDir, c.Name+".log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600)
+	if err != nil {
+		return nil, err
+	}
+	cmd := exec.Command(c.Path, c.Args...)
+	cmd.Env = c.Env
+	cmd.Stdout, cmd.Stderr = lf, lf
+	childAttrs(cmd) // the child ends with the launcher (platform file)
+	if err := cmd.Start(); err != nil {
+		lf.Close()
+		return nil, err
+	}
+	if err := afterStart(cmd); err != nil { // Windows: join the kill-on-close job; a failure only loses orphan control
+		fmt.Fprintf(lf, "didle: %s is not in the launcher's job: %v\n", c.Name, err)
+	}
+	return &execProc{cmd: cmd, log: lf}, nil
+}
+
+func (p *execProc) Wait() error {
+	err := p.cmd.Wait()
+	p.log.Close()
+	return err
+}
+
+func (p *execProc) Signal(s os.Signal) error {
+	if p.cmd.Process == nil {
+		return fmt.Errorf("not started")
+	}
+	if s == syscall.SIGTERM { // the graceful stop; how it is sent depends on the OS (proc_*.go)
+		return terminateProc(p.cmd.Process)
+	}
+	return p.cmd.Process.Signal(s)
+}
+
+func (p *execProc) Kill() error { return p.cmd.Process.Kill() }

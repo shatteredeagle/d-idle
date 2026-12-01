@@ -8,6 +8,56 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into respec5 <!--sg:agent/respec5-->
+- Merge branch 'main' into respec4 <!--sg:agent/respec4-->
+- Merge branch 'main' into winwatchdog <!--sg:agent/winwatchdog-->
+- Merge branch 'main' into respec3b <!--sg:agent/respec3b-->
+- respec2b: card branch key, design doc section 10 <!--sg:agent/respec2b-->
+- respec1b: review fixes (B1 design 9, H2 paladin step test, M1 rows after respec checked, M2 export note, L1, card Why) <!--sg:agent/respec1b-->
+- Merge branch 'main' into cardsweep3b <!--sg:agent/cardsweep3b-->
+- respecgate2: gold respec has no unlock gate (design section 8) <!--sg:agent/respecgate2-->
+- Merge branch 'main' into respecgold <!--sg:agent/respecgold-->
+- Merge branch 'main' into adrindex <!--sg:agent/adrindex-->
+- Merge branch 'main' into lanefilter <!--sg:agent/lanefilter-->
+- cardsweep2: close or park 10 next-lane cards whose work is merged; live-only boxes to docs/live-checks.md <!--sg:agent/cardsweep2-->
+- standaloneadr: ADR 0032 stand-alone app and respec decisions <!--sg:agent/standaloneadr-->
+- forkciwin: card branch key <!--sg:agent/forkciwin-->
+- respecdesign: card result <!--sg:agent/respecdesign-->
+- Merge branch 'main' into ctrlauncher <!--sg:agent/ctrlauncher-->
+- Merge branch 'main' into bundledocs <!--sg:agent/bundledocs-->
+- forkci2: fork CI diagnosis round 2 <!--sg:agent/forkci2-->
+- Merge branch 'main' into bundlefix <!--sg:agent/bundlefix-->
+- Merge branch 'main' into winport <!--sg:agent/winport-->
+- bundlestack: card result <!--sg:agent/bundlestack2-->
+- Merge branch 'main' into bundle2b <!--sg:agent/bundle2b-->
+- forkaudit: reword leak hits to roles, add card with branch key <!--sg:agent/forkauditb-->
+- bundle1b: card branch key follows the branch <!--sg:agent/bundle1b-->
+- patchsrc: where the 1.14d patch comes from (TASK-1412) <!--sg:agent/patchsrc-->
+- licchk: licence checklist for the standalone bundle (TASK-1408) <!--sg:agent/licchk-->
+- standalone: research doc, one stand-alone d.idle app without a container <!--sg:agent/standalone-->
+- Merge origin/main into agent/questpoints; questGaps empty, Sorceress fire table spends Radament and Izual too <!--sg:agent/questpoints-->
+- Merge branch 'main' into pickitfix <!--sg:agent/pickitfix-->
+- Merge branch 'main' into sorcstd <!--sg:agent/sorcstd-->
+- Merge branch 'main' into oq-gear <!--sg:agent/oq-gear-->
+- Merge branch 'main' into oq-mechanics <!--sg:agent/oq-mechanics-->
+- Merge branch 'main' into oq-safety <!--sg:agent/oq-safety-->
+- Merge branch 'main' into guidefix-dru-nec <!--sg:agent/guidefix-dru-nec-->
+- Merge branch 'main' into catalog <!--sg:agent/catalog-->
+- Merge branch 'main' into guidefix-pal-bar <!--sg:agent/guidefix-pal-bar-->
+- Merge branch 'main' into guidefix-ama-ass <!--sg:agent/guidefix-ama-ass-->
+- Merge branch 'main' into builds-ama-ass-bar <!--sg:agent/builds-ama-ass-bar-->
+- Merge branch 'main' into builds-sor-pal <!--sg:agent/builds-sor-pal-->
+- Merge branch 'main' into builds-dru-nec <!--sg:agent/builds-dru-nec-->
+- Merge branch 'main' into guides-general <!--sg:agent/guides-general-->
+- Merge branch 'main' into guides-dru-nec <!--sg:agent/guides-dru-nec-->
+- Merge branch 'main' into guides-pal-bar <!--sg:agent/guides-pal-bar-->
+- Merge branch 'main' into guides-ama-ass <!--sg:agent/guides-ama-ass-->
+- Merge branch 'main' into nolocks <!--sg:agent/nolocks-->
+- Merge branch 'main' into hammerunlock <!--sg:agent/hammerunlock-->
+- sorcguides: community Sorceress leveling guides for 1.14d Normal to clvl 30 <!--sg:agent/sorcguides-->
+- buildguides: community build answers for 1.14d Normal to clvl 30 <!--sg:agent/buildguides-->
+- l1vs864: L1 versus upstream PR 864 overlap note <!--sg:agent/l1vs864-->
+- hammerorder: tick card DoD <!--sg:agent/hammerorder-->
 - Merge branch 'main' into pointsbusy <!--sg:agent/pointsbusy-->
 - Merge branch 'main' into linkwait <!--sg:agent/linkwait-->
 - Merge branch 'main' into sorcfloor <!--sg:agent/sorcfloor-->

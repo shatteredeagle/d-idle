@@ -52,6 +52,9 @@ type Build struct {
 	Respec int
 	// RespecPool is the data's post-respec allocation (documentation for a future respec flow; the planner ignores it).
 	RespecPool []SkillPts
+	// RespecSteps are the free-respec steps the data can act on (at most one per difficulty): only a step with a `to`
+	// table. A documented pool without `to` stays in Respec/RespecPool and never acts (docs/design/respec-2026-11-30.md).
+	RespecSteps []RespecStep
 	// Class is the class this table is for ("sorceress" when the file says nothing, which keeps the old files valid).
 	Class string
 	// Hotkeys is the build's hotkey plan for the combat agent; the leveler never presses it.
@@ -96,13 +99,28 @@ type rawBuild struct {
 			Quest  string `json:"quest"`
 		} `json:"skills"`
 	} `json:"rows"`
-	Respec *struct {
-		AtClvl int `json:"at_clvl"`
-		Pool   []struct {
-			Skill  string `json:"skill"`
-			Points int    `json:"points"`
-		} `json:"respend_pool"`
-	} `json:"respec"`
+	Respec      *rawRespec  `json:"respec"`
+	RespecSteps []rawRespec `json:"respec_steps"`
+}
+
+// rawRespec is the respec object of a build file: the old shape (at_clvl, respend_pool, enabled) plus the free-respec
+// keys of the design (difficulty, to, stats, why). Stats are points above the class base, in the order of the rows.
+type rawRespec struct {
+	Enabled    *bool  `json:"enabled"`
+	Difficulty string `json:"difficulty"`
+	AtClvl     int    `json:"at_clvl"`
+	To         string `json:"to"`
+	Pool       []struct {
+		Skill  string `json:"skill"`
+		Points int    `json:"points"`
+	} `json:"respend_pool"`
+	Stats struct {
+		Strength  int `json:"strength"`
+		Dexterity int `json:"dexterity"`
+		Vitality  int `json:"vitality"`
+		Energy    int `json:"energy"`
+	} `json:"stats"`
+	Why string `json:"why"`
 }
 
 // ParseBuild decodes a build-*.json file.
@@ -118,11 +136,8 @@ func ParseBuild(b []byte) (*Build, error) {
 	if out.Class == "" {
 		out.Class = "sorceress"
 	}
-	if rb.Respec != nil {
-		out.Respec = rb.Respec.AtClvl
-		for _, s := range rb.Respec.Pool {
-			out.RespecPool = append(out.RespecPool, SkillPts{Skill: s.Skill, Points: s.Points})
-		}
+	if err := parseRespec(&rb, out); err != nil {
+		return nil, err
 	}
 	last := 0
 	for _, r := range rb.Rows {

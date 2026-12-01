@@ -1015,7 +1015,12 @@
       "n": 12
      }
     ],
-    "skills": [],
+    "skills": [
+     {
+      "skill": 226,
+      "points": 1
+     }
+    ],
     "summon": [
      {
       "skill": "Oak Sage",

@@ -1,7 +1,7 @@
 ---
 id: TASK-1120
 title: 'boardsidestart: a quest chunk started while the hero stands in a side level parks as gave_up within one second'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T06:19:00Z'
@@ -21,6 +21,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Board side: a failure whose text is nav's 'no exit to that level' (or npc_out_of_reach, or a no-path refusal as before) repeated inside one minute is one try, also when the task layer prefixes its third report; three such tries a minute apart still park gave_up. The town fallback of box 1 is already on main since the lab run (live1 L1/L3: the repeat of a failed quest travel leg leaves by town portal; the lab bot f30206f0d predates it). Not build-specific. Unit test for both board classes, shown to fail without the change. Not verified live or on the lab (box 3)."
+partial: true
+partial_reason: "merged on origin/main (2fe8c0f07 dur2: merge origin/main, cards TASK-1120 and TASK-); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #3 board.sm.restart-mid-chain GREEN for Paladin 11 after the fix (lab run"
+merge_hash: "2fe8c0f07"
 ---
 
 ## Description

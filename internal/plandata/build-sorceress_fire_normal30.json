@@ -5,7 +5,25 @@
  "selector": "sorceress_fire_normal30",
  "tier": "experimental",
  "schema": "per-clvl allocation applied on level-up (clvl = new level). skills: skill points spent that level. Quest points (see quest_points) are spent immediately on top; unspent quest points follow 'quest_point_policy'.",
- "respec": null,
+ "respec": {
+  "enabled": true,
+  "difficulty": "normal",
+  "at_clvl": 26,
+  "to": "sorceress_blizzard_endgame90",
+  "respend_pool": [
+   {"skill": "Ice Bolt", "points": 1},
+   {"skill": "Frozen Armor", "points": 1},
+   {"skill": "Static Field", "points": 1},
+   {"skill": "Frost Nova", "points": 1},
+   {"skill": "Warmth", "points": 1},
+   {"skill": "Teleport", "points": 1},
+   {"skill": "Ice Blast", "points": 11},
+   {"skill": "Glacial Spike", "points": 5},
+   {"skill": "Blizzard", "points": 3}
+  ],
+  "stats": {"strength": 43, "dexterity": 0, "vitality": 82, "energy": 0},
+  "why": "SP S1 and SG: Blizzard from clvl 24, the fire line carries to 25 (docs/design/respec-2026-11-30.md section 4). Pool = level points only (25); the quest-tagged points of the target (Den, Radament, Izual) are bought as granted. Stats = the target table's cumulative attributes to clvl 26 (U)."
+ },
  "note": "SORC2 (Fable roadmap Q8, user decision 2026-11-19): the second Sorceress build, fire line S1 of docs/design/fable-review-2026-11-19/03-classes-plan.md section 3.2 (Fire Bolt then Fire Ball, Fire Mastery, Teleport at 18). Guide-track provenance [S: SoloPlay and Koolo level Fire Bolt then Fire Ball, docs/design/fable-review-2026-11-19/03-classes-plan.md section 3.2; rows 2..30 are this repo's own arrangement, U]. Uses only skills the capability table marks supported (Fire Bolt, Frozen Armor, Warmth, Fire Mastery) or experimental (Fire Ball, Teleport); Telekinesis is a prerequisite point only and is never cast. Tier experimental until Fire Ball has a live verdict: Fire Ball is aimable but in no profile band before this table (profile sorceress/fire adds one), and Teleport hops are not planned by the walker (docs/capabilities.md). Stats copy sorceress_normal30 (5 Vitality per level, Strength at 25/26/30; U whether some Energy is better without Insight). Rows are a priority list (legality checked by buildfile.CheckTable). Opt-in by name (levelerBuild sorceress_fire_normal30); the default of a fresh Sorceress stays sorceress_normal30.",
  "rows": [
   {
@@ -231,6 +249,11 @@
     {
      "skill": "Teleport",
      "points": 1
+    },
+    {
+     "skill": "Fire Bolt",
+     "points": 1,
+     "quest": "radament"
     }
    ]
   },
@@ -387,6 +410,11 @@
     {
      "skill": "Fire Mastery",
      "points": 1
+    },
+    {
+     "skill": "Fire Ball",
+     "points": 2,
+     "quest": "izual"
     }
    ]
   }

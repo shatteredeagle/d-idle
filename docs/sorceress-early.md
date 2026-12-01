@@ -1,6 +1,6 @@
 # Sorceress early game (clvl 1 to 12) and friends readiness (TASK-267, sorcready, 2026-11-10)
 
-> status: sections 1 to 6 are the sorcready findings (superseded where section 7 says so). Section 7 records the user decisions of 2026-11-10 and what sorcready2 applied. Tags: V verified here (file or test named), S the SME's secondary reading, U unverified. Source plan: `agent/sorcplan` `docs/research/sorceress-table-plan.md` (not yet on main when written).
+> status: PARTLY SUPERSEDED 2026-11-30 (sorcstd, user decision Option A): the Sorceress cold table no longer has Warmth at clvl 2 or the Ice Blast line from clvl 12; it follows the community-standard order (internal/plandata/build-sorceress_normal30.json, docs/research/sorc-guides-2026-11-30.md). Older status: sections 1 to 6 are the sorcready findings (superseded where section 7 says so). Section 7 records the user decisions of 2026-11-10 and what sorcready2 applied. Tags: V verified here (file or test named), S the SME's secondary reading, U unverified. Source plan: `agent/sorcplan` `docs/research/sorceress-table-plan.md` (not yet on main when written).
 
 ## 1. Does the wizard's Sorceress pick use sorceress_normal30? No (V)
 - The wizard writes `wizard.env` with `D2D_NAME`, `D2D_CLASS` (d2d index) and `D2BOT_GOALS` only (`cmd/d2dsetup/wizard.go` `finishLocked`; asserted in `cmd/d2dsetup/d2dsetup_test.go`). No leveler table is written, and the bot has no env or flag for `levelerBuild` (only the config key, `internal/bot/config.go`).

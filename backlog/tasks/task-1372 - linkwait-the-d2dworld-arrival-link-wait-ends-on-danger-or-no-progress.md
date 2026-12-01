@@ -1,10 +1,11 @@
 ---
 id: TASK-1372
 title: 'linkwait: the d2dworld arrival link wait ends on danger or no progress'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T15:14:00Z'
+updated_date: '2026-11-30T16:26:00Z'
 labels:
   - bot
   - bot-fix

@@ -1,5 +1,7 @@
 # Quest layer: internal/quest (agent QUESTS, offline)
 
+> UNVERIFIED (2026-11-30): the quest word 41 value after the free respec is used. `internal/quest/dialog.go` says `0x8002` after use (from the 2026-10-28 reading, which saw only `0x2002`); the d2d source says use sets bit 0 and clears bit 1. The respec token reader (`internal/d2/respectoken.go`) keeps the conservative rule: bit 0 or bit 15 reads USED, and any unknown word never opens the token. Settle it with the live checklist of docs/design/respec-2026-11-30.md section 7.
+
 Package `internal/quest`, stdlib plus `internal/saves` only. Nothing here touches the game; every claim that needs it is tagged U and
 listed in "Live checks" below. Tags: V verified live, S secondary source, U unverified.
 

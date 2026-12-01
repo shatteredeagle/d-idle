@@ -1,7 +1,7 @@
 ---
 id: TASK-426
 title: 'cut012: friends release 0.1.2 (installer fix, bot fixes) built, verified, staged'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-14T15:50:00Z'
@@ -26,6 +26,9 @@ owns:
 exclusive: []
 contracts: []
 lane: next
+partial: true
+partial_reason: "merged on origin/main (79fa5b547 Merge agent/cut012: friends 0.1.2: per-archive gam); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 Image, pack, signed set 0.1.2 built and staged; checklist 7/7; drills ; #3 docs/releases/0.1.2.md written"
+merge_hash: "79fa5b547"
 ---
 
 ## Description

@@ -3,7 +3,7 @@
  "class": "druid",
  "combat": "druid",
  "schema": "per-clvl allocation, same shape as build-paladin-normal30.json (leveler.ParseBuild). main_attack: extra, for combat: skill to use as main attack per clvl range, weapon says which equipped weapon type it needs ('any' = none). Quest points (Den, Radament, Izual) are skill entries with a quest key on the row where the guide spends them: rows count level points only, and a tagged point is bought as soon as its quest point is granted.",
- "tags": "Skills 2-15 and the quest points: V Maxroll Druid leveling https://maxroll.gg/d2/guides/druid-leveling (fetched earlier, docs/classes/druid.md): Firestorm 1-5, Molten Boulder 6-7, Firestorm 8-11, Fissure (skills.txt Eruption) 12+, Firestorm from the Radament and Izual points (tagged with a quest key on rows 15 and 21; the Den point on row 5). Skills 16-30: U (Oak Sage 16, Arctic Blast 17 and Cyclone Armor 18 added as cheap survivability for a bot; the rest into Fissure; Maxroll's respec to Tornado/Hurricane at 38 is not used). Stats: V Maxroll (2-11 Vit, 12-13 Str, 14-21 Vit, 22-26 Str); 26 split 4 Str 1 Vit and 27-30 Vit are U. Staff of any kind works: all skills are spells, no weapon swap (V docs/classes/druid.md). Prerequisites and reqlevels checked by gen_builds.py against skills.txt (V Patch_D2.mpq).",
+ "tags": "Skills 2-15 and the quest points: V Maxroll Druid leveling https://maxroll.gg/d2/guides/druid-leveling (fetched earlier, docs/classes/druid.md): Firestorm 1-5, Molten Boulder 6-7, Firestorm 8-11, Fissure (skills.txt Eruption) 12+, Firestorm from the Radament and Izual points (tagged with a quest key on rows 15 and 21; the Den point on row 5). Skills 16-30: V Icy Veins Druid Fastest Leveling (Fissure every level from 12, 19 by clvl 30) and Maxroll, neither buys Oak Sage, Arctic Blast or Cyclone Armor before clvl 30 (guides-druid-necromancer-2026-11-30 section 5a, D2R guides, classic differences U); Fissure on rows 16-30; the Izual quest tag is 2 points (quest-points.json: Izual +2, the table bought one before 2026-11-30); Maxroll's respec to Tornado/Hurricane at 38 is not used). Stats: V Maxroll (2-11 Vit, 12-13 Str, 14-21 Vit, 22-26 Str); 26 split 4 Str 1 Vit and 27-30 Vit are U. Staff of any kind works: all skills are spells, no weapon swap (V docs/classes/druid.md). Prerequisites and reqlevels checked by gen_builds.py against skills.txt (V Patch_D2.mpq).",
  "respec": {
   "enabled": false
  },
@@ -25,18 +25,6 @@
    "skill": "Eruption",
    "hand": "right",
    "from_clvl": 12
-  },
-  {
-   "key": "F4",
-   "skill": "Cyclone Armor",
-   "hand": "right",
-   "from_clvl": 18
-  },
-  {
-   "key": "F5",
-   "skill": "Oak Sage",
-   "hand": "right",
-   "from_clvl": 16
   }
  ],
  "main_attack": [
@@ -256,7 +244,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Oak Sage",
+     "skill": "Eruption",
      "points": 1
     }
    ]
@@ -269,7 +257,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Arctic Blast",
+     "skill": "Eruption",
      "points": 1
     }
    ]
@@ -282,7 +270,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Cyclone Armor",
+     "skill": "Eruption",
      "points": 1
     }
    ]
@@ -326,7 +314,7 @@
     },
     {
      "skill": "Firestorm",
-     "points": 1,
+     "points": 2,
      "quest": "izual"
     }
    ]

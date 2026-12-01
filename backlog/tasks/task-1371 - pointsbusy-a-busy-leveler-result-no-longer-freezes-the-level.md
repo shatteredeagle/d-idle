@@ -1,10 +1,11 @@
 ---
 id: TASK-1371
 title: 'pointsbusy: a busy leveler result no longer freezes the level'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T15:13:00Z'
+updated_date: '2026-11-30T16:27:00Z'
 labels:
   - bot
   - bug

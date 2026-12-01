@@ -3,7 +3,7 @@ id: TASK-981
 title: >-
   ticklog: T4 recorded sessions: one tick line per second with the facts,
   d2arbite
-status: To Do
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-26T03:56:00Z'
@@ -29,6 +29,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Tick line built behind bot.tickLogSec (default 0, dark-launch row), rate-limited by the bot clock, facts of the arbiter view, independent of the shadow; the replay (d2arbiter, -follow) reads tick lines and skips minute lines then. Offline tests only, NOT verified live: no sandbox night recorded yet (procedure in docs/design/ticklog-t4.md). Not build-specific. Remaining (live): the sandbox night recording and replay (AC 2). Remaining (live): AC 2 replay of one real sandbox night. Remaining (live): AC 2 replay of one real sandbox night with -follow documented."
+partial: true
+partial_reason: "merged on origin/main (ee716b023 Merge agent/ticklog: ticklog: tests, ledger row, k); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 Replay of one real sandbox night with -follow documented"
+merge_hash: "ee716b023"
 ---
 
 ## Description

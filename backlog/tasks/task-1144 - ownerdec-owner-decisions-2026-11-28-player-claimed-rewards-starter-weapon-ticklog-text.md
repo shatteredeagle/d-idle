@@ -1,7 +1,7 @@
 ---
 id: TASK-1144
 title: 'ownerdec: owner decisions 2026-11-28 (player-claimed rewards, starter weapon, ticklog text)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T13:53:00Z'
@@ -28,6 +28,9 @@ owns:
   - "docs/questboard.md"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "merged on origin/main (6bffd8966 Merge agent/ownerdec: ownerdec: quest reward claim); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #4 live: Questy passes Akara with the Cain reward pending and does not cl"
+merge_hash: "6bffd8966"
 ---
 
 ## Description

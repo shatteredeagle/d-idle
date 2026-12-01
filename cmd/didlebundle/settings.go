@@ -1,0 +1,121 @@
+package main
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path"
+	"path/filepath"
+	"regexp"
+)
+
+// Settings is what the launcher remembers between starts (<data>/didle.json). Flags override and are saved, so the
+// second start needs no arguments. The first-run wizard of a later slice writes the same file.
+type Settings struct {
+	Game   string `json:"game,omitempty"`   // the user's own game folder, read in place
+	Name   string `json:"name,omitempty"`   // hero name
+	Class  *int   `json:"class,omitempty"`  // d2d class index of a NEW hero; unused once the hero has a save
+	Goals  string `json:"goals,omitempty"`  // goal spec of d2bot
+	Access string `json:"access,omitempty"` // "loopback" (default), "lan" or "tailscale"; see access.go
+	Iface  string `json:"iface,omitempty"`  // access "lan": the interface to listen on when there are several
+}
+
+const (
+	AccessLoopback = "loopback"
+	AccessLAN      = "lan"
+	DefaultGoals   = "campaign:normal_act1" // the tester profile's default (deploy/d2d-container/entrypoint.sh)
+)
+
+func LoadSettings(file string) (Settings, error) {
+	var s Settings
+	b, err := os.ReadFile(file)
+	if errors.Is(err, fs.ErrNotExist) {
+		return s, nil
+	}
+	if err != nil {
+		return s, err
+	}
+	if err := json.Unmarshal(b, &s); err != nil {
+		return s, fmt.Errorf("%s is not valid settings JSON (%v); fix or delete it", filepath.Base(file), err)
+	}
+	return s, nil
+}
+
+// SaveSettings writes atomically (temp file in the same folder, then rename).
+func SaveSettings(file string, s Settings) error {
+	b, err := json.MarshalIndent(s, "", "  ")
+	if err != nil {
+		return err
+	}
+	tmp := file + ".tmp"
+	if err := os.WriteFile(tmp, append(b, '\n'), 0o600); err != nil {
+		return err
+	}
+	return os.Rename(tmp, file)
+}
+
+// Validate normalises the settings and says what is missing. An empty access means loopback: a fresh config never
+// listens beyond this computer.
+func (s Settings) Validate() (Settings, error) {
+	if s.Access == "" {
+		s.Access = AccessLoopback
+	}
+	switch s.Access {
+	case AccessLoopback, AccessLAN, AccessTailscale:
+	default:
+		return s, fmt.Errorf("access %q is not known; the choices are loopback, lan and tailscale", s.Access)
+	}
+	if s.Goals == "" {
+		s.Goals = DefaultGoals
+	}
+	if s.Game == "" {
+		return s, errors.New("no game folder: pass --game with the folder of your classic Diablo II 1.14d install")
+	}
+	if err := ValidName(s.Name); err != nil {
+		return s, err
+	}
+	return s, nil
+}
+
+// Missing lists, one sentence each, what a start cannot do without and the settings lack (game folder, hero name).
+func (s Settings) Missing() []string {
+	var m []string
+	if s.Game == "" {
+		m = append(m, "the game folder; pass --game with the folder of your classic Diablo II 1.14d install, or run didle once without --check to answer the first-run questions")
+	}
+	if s.Name == "" {
+		m = append(m, "the hero name; pass --name (2 to 15 letters), or run didle once without --check to answer the first-run questions")
+	}
+	return m
+}
+
+var heroName = regexp.MustCompile(`^[A-Za-z]([A-Za-z_-]*[A-Za-z])?$`)
+
+// ValidName is Diablo II's rule (2 to 15 letters, an inner - or _), the same the container entrypoint applies.
+func ValidName(n string) error {
+	if n == "" {
+		return errors.New("no hero name: pass --name (2 to 15 letters)")
+	}
+	if len(n) < 2 || len(n) > 15 || !heroName.MatchString(n) {
+		return fmt.Errorf("hero name %q is not allowed: 2 to 15 letters, an inner - or _ is fine", n)
+	}
+	return nil
+}
+
+// HasSave tells whether the hero already has a save under the data root (fsys rooted there): a saved hero is loaded
+// from Character Select, otherwise a new one is created (entrypoint.sh, TASK-25 live defect: checking only one of
+// the two places created a NEW hero over the saved one at every restart).
+func HasSave(data fs.FS, name string) bool {
+	pats := []string{
+		path.Join("instances", "*", "d2d", "config", "d2d", "save", name+".d2s"),
+		path.Join("config", "d2d", "save", name+".d2s"),
+	}
+	for _, p := range pats {
+		if m, _ := fs.Glob(data, p); len(m) > 0 {
+			return true
+		}
+	}
+	return false
+}
