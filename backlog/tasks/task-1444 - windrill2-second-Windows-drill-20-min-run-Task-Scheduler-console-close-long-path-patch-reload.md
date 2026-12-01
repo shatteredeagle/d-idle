@@ -1,10 +1,13 @@
 ---
 id: TASK-1444
-title: 'windrill2: second Windows drill (20 min run, Task Scheduler, console close, long path, patch, reload)'
-status: Proposed
+title: >-
+  windrill2: second Windows drill (20 min run, Task Scheduler, console close,
+  long path, patch, reload)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T06:02:00Z'
+updated_date: '2026-12-01T07:04:00Z'
 labels:
   - docs
   - drill
