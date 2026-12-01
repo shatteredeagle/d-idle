@@ -51,6 +51,28 @@ class T(unittest.TestCase):
         s = self.sec([card(3, "kid", extra="epic: epic-x\n"), card(4, "other")], epic="epic-x")
         self.assertEqual(self.ids(s, "next"), ["kid"])
 
+    def test_merged_work_leaves_next(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as d:
+            def g(*a):
+                subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)
+            t = Path(d) / "backlog" / "tasks"
+            t.mkdir(parents=True)
+            (t / "task-1 - x.md").write_text(card(1, "mergedone", extra="branch: agent/mergedone\n"))
+            (t / "task-2 - x.md").write_text(card(2, "viaid"))
+            (t / "task-3 - x.md").write_text(card(3, "open"))
+            g("init", "-q", "-b", "main")
+            g("add", "."); g("commit", "-q", "-m", "base")
+            g("checkout", "-q", "-b", "agent/mergedone"); g("commit", "-q", "--allow-empty", "-m", "work")
+            g("checkout", "-q", "main"); g("merge", "-q", "--no-ff", "agent/mergedone", "-m", "Merge agent/mergedone: live box open")
+            g("commit", "-q", "--allow-empty", "-m", "x")
+            g("checkout", "-q", "-b", "other"); g("commit", "-q", "--allow-empty", "-m", "w2")
+            g("checkout", "-q", "main"); g("merge", "-q", "--no-ff", "other", "-m", "Merge other: TASK-2 done")
+            s = plan.build(d, TODAY, ref="main")
+            self.assertEqual(self.ids(s, "next"), ["open"])
+            self.assertEqual(sorted(self.ids(s, "merged")), ["mergedone", "viaid"])
+            self.assertIn("MERGED, OPEN BOXES", "\n".join(plan.render(s, [])))
+
 
 if __name__ == "__main__":
     unittest.main()
