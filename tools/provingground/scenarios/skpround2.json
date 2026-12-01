@@ -140,7 +140,7 @@
     "wall_min": 150
    },
    "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpround2): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, 30000 gold. Also given: max mana 235 (debug stat 9 and 8; the table buys no Energy and max mana was 31, a golem costs 15 and a skeleton 13); CHEATED, mechanics only.",
-   "notes": "Card skpround2. Revive is in no row of the normal30 summoner table (clvl 30 skill, endgame table only), so this row cannot prove it. The summon grew=true and Corpse Explosion assertions are kept RED on purpose: first run 2026-12-01 logged summons with grew=false and 0 corpse-explosion lines (genuine findings). Round 3 (skpround3): needs read.minions (round 2 ran without --read-combat, so the census was blind: minions=0 grew=false on every summon) and a minions_at_least assertion.",
+   "notes": "Card skpround2. Revive is in no row of the normal30 summoner table (clvl 30 skill, endgame table only), so this row cannot prove it. The summon grew=true and Corpse Explosion assertions are kept RED on purpose: first run 2026-12-01 logged summons with grew=false and 0 corpse-explosion lines (genuine findings). Round 3 (skpround3): needs read.minions (round 2 ran without --read-combat, so the census was blind: minions=0 grew=false on every summon) and a minions_at_least assertion. Round 3 run: BLOCKED only on the final census (debug minions not observed); the same needs as necro.upkeep-pack (lab-verbs-attach) are added, not rerun.",
    "assert": [
     {
      "kind": "no_writes"
@@ -194,6 +194,7 @@
     }
    ],
    "needs": [
+    "lab-verbs-attach",
     "read.minions"
    ]
   }
