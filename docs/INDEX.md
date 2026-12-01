@@ -704,6 +704,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [safety-latency.md](safety-latency.md): Safety latency and cancellation latency (status: current (card reflex1a, 2026-11-26). Source: docs/research/fable-logic-review-2026-11-25.md sections 3.1...)
 - [scenarios.md](scenarios.md): Scenario corpus
 - [self-update-client.md](self-update-client.md): Self-update client (Tier 2, part 2) (status: CURRENT for the code; nothing here has run against real GitHub or in a real container. Design:...)
+- [self-update-didle.md](self-update-didle.md): Stand-alone release workflow and the user's setup steps (status: DRAFT, inert (card upd7ci). Workflow `.github/workflows/didle-release.yml` has never run on GitHub (U)....)
 - [self-update-drill.md](self-update-drill.md): Self-update boot shim and drills (Tier 2, part 3) (status: CURRENT for the code; the container drills below are a CHECKLIST that has NOT been run (no image was...)
 - [self-update-release.md](self-update-release.md): Self-update release format and signing (Tier 2, part 1) (status: CURRENT for the format and tools; the workflow `.github/workflows/app-release.yml` is a DRAFT and inert...)
 - [sellskip.md](sellskip.md): sellskip: the sell chore that never ran, the Blood Moor recovery, the revive gold (status: current (TASK-399). Source: the hero14 analysis (docs/probes/hero14-analysis-2026-11-14.md, branch...)
