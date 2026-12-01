@@ -23,6 +23,7 @@ owns:
   - "data/capabilities/proven.json"
   - "docs/probes/"
   - "tools/provingground/golden/"
+  - "tools/provingground/scenarios/tiers.json"
 exclusive:
   - "d2d-lab-binary"
 contracts: []
