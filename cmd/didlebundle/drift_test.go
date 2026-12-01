@@ -24,6 +24,7 @@ var entryOnlyEnv = map[string]string{
 // planOnlyEnv: set by the plan, not exported by the entrypoint.
 var planOnlyEnv = map[string]string{
 	"D2BOT_DATA":      "image ENV in Dockerfile.d2d",
+	"D2D_USER_DIR":    "the launcher bundle keeps heroes in <data>/save; the container uses XDG_CONFIG_HOME",
 	"XDG_CONFIG_HOME": "image ENV (the entrypoint only assigns it)",
 	"XDG_DATA_HOME":   "image ENV (the entrypoint only assigns it)",
 	"SDL_VIDEODRIVER": "image ENV",

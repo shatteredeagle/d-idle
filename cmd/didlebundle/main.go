@@ -251,7 +251,13 @@ func run(ctx context.Context, args []string, d deps) int {
 	if err != nil {
 		return fail(exitSetup, "%v", err)
 	}
-	saved := HasSave(os.DirFS(l.Data), set.Name) || HasEngineSave(d.SaveDirs, set.Name)
+	saved := HasSave(os.DirFS(l.Data), set.Name)
+	if !saved && (HasLegacySave(os.DirFS(l.Data), set.Name) || HasEngineSave(d.SaveDirs, set.Name)) {
+		// winfix2 rule: never create a level-1 hero over an existing save.
+		return fail(exitSetup, "hero %s has a saved game outside the bundle (%s), but this launcher keeps heroes in %s. "+
+			"Copy %s.d2s (and its .key/.ma0 files) from that folder into %s, or pick another --name; nothing was started or created.",
+			set.Name, legacyWhere(d.SaveDirs, l.Data), filepath.Join(l.Data, "save"), set.Name, filepath.Join(l.Data, "save"))
+	}
 	runDir := RunDir(d.Getenv, d.Tmp, d.UID, l.Data)
 	ports, err := PickPorts(d.Listen)
 	if err != nil {
@@ -425,4 +431,11 @@ func withLibPath(p *Plan, lib, goos string) {
 	}
 	env = append(env, name+"="+val)
 	p.Bot.Env = env
+}
+
+// legacyWhere names the folders that may hold the old save, for the refusal message.
+func legacyWhere(dirs []string, data string) string {
+	out := append([]string(nil), dirs...)
+	out = append(out, filepath.Join(data, "config", "d2d", "save"))
+	return strings.Join(out, " or ")
 }

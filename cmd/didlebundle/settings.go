@@ -125,18 +125,22 @@ func ValidName(n string) error {
 	return nil
 }
 
-// HasSave tells whether the hero already has a save under the data root (fsys rooted there): a saved hero is loaded
-// from Character Select, otherwise a new one is created (entrypoint.sh, TASK-25 live defect: checking only one of
-// the two places created a NEW hero over the saved one at every restart).
+// HasSave tells whether the hero already has a save where the launcher's d2d keeps it: <data>/save (fsys rooted at
+// the data root), because the plan sets D2D_USER_DIR=<data> on every OS (fork userdir.hpp, tag didle-line-20261201).
+// A saved hero is loaded from Character Select, otherwise a new one is created (TASK-25 live defect: checking only
+// one of the two places created a NEW hero over the saved one at every restart).
 func HasSave(data fs.FS, name string) bool {
-	pats := []string{
-		path.Join("instances", "*", "d2d", "config", "d2d", "save", name+".d2s"),
-		path.Join("config", "d2d", "save", name+".d2s"),
-	}
-	for _, p := range pats {
-		if m, _ := fs.Glob(data, p); len(m) > 0 {
-			return true
-		}
-	}
-	return false
+	return globSave(data, path.Join("save", name+".d2s"))
+}
+
+// HasLegacySave finds a hero in the places d2d used before D2D_USER_DIR was set (XDG folders inside the data folder,
+// the container layout). d2d no longer looks there, so a hit means "move it", never "load it".
+func HasLegacySave(data fs.FS, name string) bool {
+	return globSave(data, path.Join("instances", "*", "d2d", "config", "d2d", "save", name+".d2s")) ||
+		globSave(data, path.Join("config", "d2d", "save", name+".d2s"))
+}
+
+func globSave(data fs.FS, pat string) bool {
+	m, _ := fs.Glob(data, pat)
+	return len(m) > 0
 }
