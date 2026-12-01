@@ -16,7 +16,7 @@ no_milestone: "stand-alone self-update line"
 branch: agent/rc1prep
 lane: next
 owns:
-  - "release/licenses"
+  - "release/licenses/"
   - "docs/standalone-licences.md"
 exclusive: []
 contracts: []
