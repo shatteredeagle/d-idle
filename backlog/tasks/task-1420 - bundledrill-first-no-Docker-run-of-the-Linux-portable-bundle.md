@@ -13,7 +13,8 @@ priority: medium
 ordinal: 662000
 card: "bundledrill"
 no_milestone: "standalone app slice 3 drill"
-branch: agent/bundledrill
+branch: agent/bundledrill2
+result: "Drill ran 2026-11-30 23:00 to 23:33 EST (rc=0), verified live: 20 min play level 1 to 4, restart restores the save, d2bot --managed restarted a killed d2d in 5 s, game folder unchanged (game.diff empty), loopback dashboard, max d2d RSS 669 MB. UNKNOWN: d2d/lib need, LAN token, real patch download (not exercised). See docs/probes/bundle-drill-2026-11-30.md"
 lane: next
 owns:
   - "docs/probes/bundle-drill-2026-11-30.md"
@@ -32,9 +33,9 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Bundle assembled with didlepack from the fork binary; didle --check, wizard and real start run
-- [ ] #2 Hero in town, 20 minute play, stop, restart restores the save
-- [ ] #3 Open questions answered with V/U tags in the probe doc
+- [x] #1 Bundle assembled with didlepack from the fork binary; didle --check, wizard and real start run
+- [x] #2 Hero in town, 20 minute play, stop, restart restores the save
+- [x] #3 Open questions answered with V/U tags in the probe doc
 <!-- AC:END -->
 
 ## Definition of Done
