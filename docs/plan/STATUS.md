@@ -84,7 +84,6 @@
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | necrosummons | proposed | - | `docs/probes/necro-summons-2026-12-01.md`<br>`internal/combat/` | - |
-| upd5-launcher | proposed | - | `cmd/didlebundle/update*.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/settings.go`<br>`docs/standalone-update.md` | - |
 | relkey2 | proposed | - | `internal/didleupdate/pubkeys/`<br>`release/`<br>`.github/workflows/didle-release.yml`<br>`docs/self-update-didle.md`<br>`docs/process/leakcheck-allow.txt`<br>`internal/didleupdate/manifest_test.go`<br>`internal/didleupdate/keys.go` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |

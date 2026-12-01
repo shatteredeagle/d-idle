@@ -132,9 +132,6 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/didlebundle/  credit-runner  bundleuserdir
-cmd/didlebundle/main.go  credit-runner  upd5-launcher
-cmd/didlebundle/settings.go  credit-runner  upd5-launcher
-cmd/didlebundle/update*.go  credit-runner  upd5-launcher
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -216,7 +213,6 @@ docs/research/upstream-next.md  credit-runner  upstream-next
 docs/self-update-didle.md  credit-runner  relkey2
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
-docs/standalone-update.md  credit-runner  upd5-launcher
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
