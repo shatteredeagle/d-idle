@@ -72,3 +72,9 @@ str oriontune
 
 # release update public key body (public half of the shared updater signing key, committed on purpose)
 str sNsP+MnTQszJT2TXqPQ/X/qUO2aDypHu01eJsU6hWrc=
+
+# public upstream author address in a verbatim licence text
+str slouken@libsdl.org
+str jseward@acm.org
+str jloup@gzip.org
+str madler@alumni.caltech.edu
