@@ -325,6 +325,7 @@ func announce(ctx context.Context, d deps, p Plan, set Settings, open bool) {
 	if !ok {
 		return
 	}
+	securePath(p.TokenFile, false) // d2bot wrote it with mode 0600, which Windows ignores
 	u := DashboardURL(p.Dashboard, tok)
 	fmt.Fprintf(d.Stdout, "open: %s\n(the link holds your access token: do not share it)\n", u)
 	if open && d.Open != nil {

@@ -23,14 +23,21 @@ var (
 )
 
 const (
+	detachedProcess       = 0x00000008 // DETACHED_PROCESS: no console, so no console control events
 	createNewProcessGroup = 0x00000200 // CREATE_NEW_PROCESS_GROUP: the child can be sent CTRL_BREAK on its own
 	ctrlBreakEvent        = 1
 	processSetQuota       = 0x0100 // PROCESS_SET_QUOTA, with PROCESS_TERMINATE what AssignProcessToJobObject needs
 )
 
-// childAttrs puts each child in its own process group so a CTRL_BREAK reaches only that child.
-func childAttrs(cmd *exec.Cmd) {
-	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: createNewProcessGroup}
+// childAttrs puts each child in its own process group so a CTRL_BREAK reaches only that child. A child that takes no
+// part in the graceful stop (the tap) gets no console at all: a Break sent to the whole console (a user's Ctrl+Break,
+// a script) then cannot end it before the bot has saved through it (V on Windows 11, drill 2026-12-01 re-run).
+func childAttrs(cmd *exec.Cmd, noConsole bool) {
+	flags := uint32(createNewProcessGroup)
+	if noConsole {
+		flags |= detachedProcess
+	}
+	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: flags}
 }
 
 var (

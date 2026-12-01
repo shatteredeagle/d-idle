@@ -29,7 +29,7 @@ func (r ExecRunner) Start(c Cmd) (Proc, error) {
 	cmd := exec.Command(c.Path, c.Args...)
 	cmd.Env = c.Env
 	cmd.Stdout, cmd.Stderr = lf, lf
-	childAttrs(cmd) // the child ends with the launcher (platform file)
+	childAttrs(cmd, c.HardStop) // the child ends with the launcher (platform file)
 	if err := cmd.Start(); err != nil {
 		lf.Close()
 		return nil, err
