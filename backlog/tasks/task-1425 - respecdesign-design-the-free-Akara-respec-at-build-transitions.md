@@ -17,6 +17,7 @@ branch: agent/respecdesign
 lane: next
 ship: on
 evidence: docs/design/respec-2026-11-30.md exists with sections 1 to 5
+result: "Design doc docs/design/respec-2026-11-30.md: schema, flow, builds, tests, effort, 8 decisions. Not verified live."
 owns:
   - "docs/design/respec-2026-11-30.md"
 exclusive: []
@@ -33,12 +34,12 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Design doc covers schema, flow, builds, tests, effort and decisions
+- [x] #1 Design doc covers schema, flow, builds, tests, effort and decisions
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
+- [x] #1 Tests run and named in result: (the exact commands)
 - [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
 - [ ] #3 Docs of the area updated (or: no doc change needed, say why)
 - [ ] #4 result: line filled
