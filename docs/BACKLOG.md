@@ -1890,6 +1890,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - standaloneadr: ADR 0032 standalone app and respec decisions (TASK-1427, merged 2026-11-30, acceptance 1 of 1) <!--sg:agent/standaloneadr-->
 - cardsweep2: close merged cards, reap_stale keeps merged work (TASK-1414, merged 2026-11-30, acceptance 2 of 2): 49 merged cards (To Do, Proposed, In Progress, Queued with merge commit on origin/main and a filled result or all boxes ticked) set Done, 45 of them partial: true with a reason for the open box; cards with no ticked box and no result left alone. ... <!--sg:agent/cardsweep2-->
 - lanefilter: plan.py next lane excludes merged cards (TASK-1429, merged 2026-11-30, acceptance 3 of 3): plan.py next lane drops cards named by a merge commit on the ref; new merged lane; test_plan.py covers it (offline, not live) <!--sg:agent/lanefilter-->
+- adrindex: ADR 0032 index line and respec decision log (TASK-1428, merged 2026-11-30, acceptance 2 of 2): Index line and Decision log added; docs only, not live. <!--sg:agent/adrindex-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
