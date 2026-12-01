@@ -1,10 +1,13 @@
 ---
 id: TASK-1467
-title: 'skpround2: CHEATED mechanics rows round 2 (Teleport rerun, Amazon bow, Necromancer summoner)'
-status: Proposed
+title: >-
+  skpround2: CHEATED mechanics rows round 2 (Teleport rerun, Amazon bow,
+  Necromancer summoner)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:16:00Z'
+updated_date: '2026-12-01T16:29:00Z'
 labels:
   - bot
   - drill
