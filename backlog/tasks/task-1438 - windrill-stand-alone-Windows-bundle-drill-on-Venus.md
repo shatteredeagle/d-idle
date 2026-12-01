@@ -1,10 +1,11 @@
 ---
 id: TASK-1438
 title: 'windrill: stand-alone Windows bundle drill on a real Windows PC'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T04:00:00Z'
+updated_date: '2026-12-01T05:38:00Z'
 labels:
   - docs
   - drill

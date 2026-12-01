@@ -31,7 +31,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 56 | 19 | 0 | 0 | 36 | 0 | 1 | 34% | 2026-12-01 | 1 | TASK-1438 windrill |
+| (none) no milestone | 56 | 20 | 0 | 0 | 36 | 0 | 0 | 36% | 2026-12-01 | 1 | - |
 | m-1 Friends build | 54 | 46 | 0 | 0 | 2 | 0 | 2 | 85% | 2026-12-01 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
 | m-12 Sandboxes and autodeploy | 27 | 21 | 0 | 0 | 5 | 0 | 1 | 78% | 2026-12-01 | 3 | TASK-998 flipwave2 |
