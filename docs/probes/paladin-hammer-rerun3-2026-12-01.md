@@ -28,3 +28,9 @@ Command: `PG_D2D_BIN=<lab d2d d7e6d776> D2D_AGENT=paladinhammer3 nice -n 19 tool
 
 ## Finding
 The Hammerdin table is not at fault yet: its Hammer rows start at clvl 18 (rerun 2) and this fresh hero never got past clvl 15 in the budget, so the Hammer proof is not decided either way (U). Smite carried all damage (6 points). Next: a longer budget or a faster levelling fix before this row can go green; the `points not spent` lines (12) are worth a look by the leveler owner.
+
+## Finding for the leveler owner: `points not spent` (V, bot log)
+12 lines, `msg` "points not spent" with `attempt`=1..3 and `skill`=1 (stat 0), in four bursts of 3 about 3 s apart: 06:43:58, 07:01:58, 07:18:26 and 08:17:02 EST (the last burst is the clvl 15 spend). Each time one skill point stayed unspent after three attempts; cause not traced (U). Worth a look next to the 1h40 stretch from clvl 9 to 15.
+
+## Row loadout.paladin-hammerdin-late-cheated (TASK-1455)
+Pattern of `loadout.sorceress-blizzard-late-cheated`: `hero_profile played`, `level 30` set by ledgered SETUP before the runstart, points spent by `paladin_hammerdin_guide`, assertions no_writes, the build line and a Blessed Hammer kill. Listed CHEATED in docs/probes/test-characters.md; mechanics only. Run result: see the section below if present.

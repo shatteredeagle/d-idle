@@ -15,9 +15,12 @@ ordinal: 680000
 card: "paladinhammer3b"
 branch: agent/paladinhammer3
 lane: next
+result: "Rows loadout.paladin-hammerdin-fresh and loadout.paladin-hammerdin-late-cheated added with tiers and goldens; not verified live for the cheated row yet."
 owns:
   - "tools/provingground/scenarios/loadout.json"
   - "tools/provingground/golden/"
+  - "tools/provingground/scenarios/tiers.json"
+  - "docs/probes/test-characters.md"
 exclusive: []
 contracts: []
 ---
@@ -32,7 +35,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Row validates and golden regenerated
+- [x] #1 Row validates and golden regenerated
 <!-- AC:END -->
 
 ## Definition of Done

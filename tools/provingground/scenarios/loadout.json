@@ -167,6 +167,67 @@
    ]
   },
   {
+   "id": "loadout.paladin-hammerdin-late-cheated",
+   "title": "CHEATED clvl 30 Paladin plays the Hammerdin guide, zero writes after the start: Blessed Hammer cast from the bot's own lines (mechanics only)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     12
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "campaign",
+    "build": "paladin_hammerdin_guide",
+    "knobs": {
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 150
+   },
+   "provenance": "CHEATED SETUP (user decision 2026-12-01): level 30 set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). A fresh hero does not reach clvl 18 in a lab window (docs/probes/paladin-hammer-rerun3-2026-12-01.md), so this row proves MECHANICS only (does Blessed Hammer cast); it is never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal in the pack.",
+   "notes": "Card paladinhammer3b (TASK-1455). Companion of loadout.paladin-hammerdin-fresh; logged CHEATED in docs/probes/test-characters.md. Budget U.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=paladin_hammerdin_guide",
+     "min": 1,
+     "why": "the bot played the selected Hammerdin table, not the default"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Blessed Hammer\\b",
+     "min": 1,
+     "why": "Blessed Hammer cast: a kill while it was the last cast, from the bot's own combat kill line"
+    }
+   ]
+  },
+  {
    "id": "loadout.sorceress-example-fresh",
    "title": "Fresh Sorceress plays the shipped example from clvl 1, zero setup writes: every example skill attributed from the bot's own lines",
    "kind": "e2e",
