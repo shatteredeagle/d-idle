@@ -84,6 +84,7 @@
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | sorcenergy | proposed | - | `internal/plandata/build-sorceress_normal30_energy.json`<br>`internal/plandata/build-catalog.json`<br>`internal/plandata/sorcnormal30_test.go`<br>`docs/probes/sorceress-energy-trial-2026-12-01.md`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/plan/data/potions-belt.json`<br>`internal/resource/manaheavy_test.go` | - |
+| paladinhammer4 | proposed | - | `docs/probes/paladin-hammer-rerun4-2026-12-01.md`<br>`docs/probes/test-characters.md` | - |
 | teleportnav | proposed | - | `docs/probes/teleport-nav-2026-12-01.md`<br>`cmd/d2bot/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -188,6 +189,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6fc65c1a1 12-01 10:28 `Merge agent/paladinhammer4: Merge branch 'main' into paladinhammer4` (paladinhammer4)
+- be07d52eb 12-01 10:27 `Merge branch 'main' into paladinhammer4` (-)
 - cdd9799c2 12-01 10:25 `Merge agent/sorcenergy: Merge branch 'main' into sorcenergy` (sorcenergy)
 - 050629f35 12-01 10:24 `Merge branch 'main' into sorcenergy` (-)
 - 05deed5c2 12-01 10:19 `Merge agent/teleportnav: Merge branch 'main' into teleportnav` (teleportnav)
@@ -196,6 +199,4 @@
 - 3c0184e76 12-01 10:17 `Merge remote-tracking branch 'origin/main' into agent/sorcenergy` (-)
 - ab9923c95 12-01 10:16 `Merge branch 'main' into sorcnew3` (-)
 - 24c08ead7 12-01 10:08 `Merge origin/main` (-)
-- e54286cce 12-01 10:08 `Merge remote-tracking branch 'origin/main' into agent/sorcenergy` (-)
-- b041ad3fd 12-01 10:04 `Merge agent/teleportproof: TASK-1459: second run result (mana lifted, cast does not move the hero)` (teleportproof)
 <!-- statusgen:end -->

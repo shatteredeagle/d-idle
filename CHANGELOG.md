@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into paladinhammer4 <!--sg:agent/paladinhammer4-->
 - Merge branch 'main' into sorcenergy <!--sg:agent/sorcenergy-->
 - Merge branch 'main' into teleportnav <!--sg:agent/teleportnav-->
 - Merge branch 'main' into sorcnew3 <!--sg:agent/sorcnew3-->
