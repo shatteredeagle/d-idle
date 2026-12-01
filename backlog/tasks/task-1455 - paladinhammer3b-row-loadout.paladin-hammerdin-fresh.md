@@ -1,10 +1,11 @@
 ---
 id: TASK-1455
 title: 'paladinhammer3b: row loadout.paladin-hammerdin-fresh'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T11:20:00Z'
+updated_date: '2026-12-01T14:30:00Z'
 labels:
   - bot
   - feature

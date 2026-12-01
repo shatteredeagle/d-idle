@@ -1,10 +1,11 @@
 ---
 id: TASK-1453
 title: 'paladinhammer3: Hammerdin proof from a fresh Paladin (seed 12)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T11:17:00Z'
+updated_date: '2026-12-01T14:30:00Z'
 labels:
   - docs
   - research
