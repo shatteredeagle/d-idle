@@ -92,3 +92,16 @@ func TestSaveLoadFile(t *testing.T) {
 		t.Error("a missing file must be an error")
 	}
 }
+
+func TestExportPlanNotesDroppedRespecStep(t *testing.T) {
+	_, notes, err := ExportPlan("sorceress_fire_normal30", looseRules{"sorceress"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, n := range notes {
+		if strings.Contains(n, "free respec step") {
+			return
+		}
+	}
+	t.Errorf("no note for the dropped respec step: %v", notes)
+}

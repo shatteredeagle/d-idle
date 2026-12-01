@@ -150,7 +150,7 @@ func TestRespecFireToBlizzardReplan(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	after, err := step.After(to, "sorceress")
+	after, err := step.After(to, src.Class)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -205,3 +205,31 @@ func TestRespecAfter(t *testing.T) {
 		t.Errorf("nil target: %v", err)
 	}
 }
+
+// A second build with a step (synthetic fixture, not shipped data): the planner and After work for a Paladin the same way.
+func TestRespecPaladinStep(t *testing.T) {
+	src, err := ParseBuild(buildJSON("paladin", "pal_src", goodStep))
+	if err != nil {
+		t.Fatal(err)
+	}
+	st := RespecState{Clvl: 3, Difficulty: "normal", TokenOpen: true, Locked: true, AutoSpend: true}
+	d := src.NextRespec(st)
+	if d.Step == nil || d.Step.To != "tgt" || d.Ask {
+		t.Fatalf("paladin step not planned: %+v", d)
+	}
+	to, err := ParseBuild(buildJSON("paladin", "tgt", ""))
+	if err != nil {
+		t.Fatal(err)
+	}
+	to.Rows = append(to.Rows, Row{Clvl: 4})
+	after, err := d.Step.After(to, src.Class)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(after.Rows) != 2 || after.Rows[0].Clvl != 3 || after.Rows[0].Attr != [numAttr]int{4, 0, 6, 0} {
+		t.Fatalf("rows %+v", after.Rows)
+	}
+	if _, err := d.Step.After(to, "sorceress"); !errors.Is(err, ErrWrongClass) {
+		t.Errorf("cross class: %v", err)
+	}
+}

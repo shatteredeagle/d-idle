@@ -129,11 +129,6 @@ func TestBuildTablesConsistent(t *testing.T) {
 		}
 		pts := map[string]int{}
 		for _, r := range b.Rows {
-			// A free-respec step with a target (`to`): the rows after at_clvl are dead (the target's rows follow) and
-			// the pool is checked by TestRespecSteps.
-			if rs := b.Respec; rs != nil && rs.To != "" && rs.AtClvl < r.Clvl && rs.Enabled != nil && *rs.Enabled {
-				break
-			}
 			if rs := b.Respec; rs != nil && rs.To == "" && rs.AtClvl == r.Clvl && (rs.Enabled == nil || *rs.Enabled) {
 				pts = map[string]int{}
 				for _, s := range rs.Pool {

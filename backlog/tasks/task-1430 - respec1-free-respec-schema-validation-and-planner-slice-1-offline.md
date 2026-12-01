@@ -13,7 +13,7 @@ priority: medium
 ordinal: 667000
 card: "respec1"
 no_milestone: "slice of respecdesign TASK-1425"
-branch: agent/respec1
+branch: agent/respec1b
 lane: next
 ship: on
 evidence: "go test ./internal/leveler ./internal/plandata: TestRespec*"
@@ -35,7 +35,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: M
 
-Why: TODO. Done when: TODO.
+Why: first ON free-respec data and an offline planner (slice 1) so the Sorceress fire table can move to the Blizzard endgame build without a driver yet. Done when: schema, NextRespec and tests pass offline; nothing is wired.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
