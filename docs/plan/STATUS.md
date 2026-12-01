@@ -80,6 +80,7 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| winfix | proposed | - | `cmd/didlebundle/`<br>`cmd/d2dview/`<br>`internal/store/`<br>`internal/d2denv/`<br>`docs/standalone-windows.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -183,6 +184,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f998ef147 12-01 01:00 `Merge agent/winfix: Merge branch 'main' into winfix` (winfix)
+- e5c3c3b23 12-01 00:59 `Merge branch 'main' into winfix` (-)
 - db4f4bae9 12-01 00:35 `Merge agent/windrill: Merge branch 'main' into windrill` (windrill)
 - 27f4f5571 12-01 00:33 `Merge branch 'main' into windrill` (-)
 - c02beb447 12-01 00:17 `Merge agent/snapfix: Merge branch 'main' into snapfix` (snapfix)
@@ -191,6 +194,4 @@
 - 6a7c18a96 12-01 00:10 `Merge branch 'main' into bundleargs` (-)
 - 996f27bb5 12-01 00:01 `Merge agent/bundledrill3: Merge branch 'main' into bundledrill3` (bundledrill3)
 - 7226605fb 12-01 00:00 `Merge branch 'main' into bundledrill3` (-)
-- b9e9cf60e 11-30 23:54 `Merge agent/bundledrill2: bundledrill2: fill drill answers (TASK-1420)` (bundledrill2)
-- a39a6df8c 11-30 23:36 `Merge agent/sorcproof4: Merge branch 'main' into sorcproof4` (sorcproof4)
 <!-- statusgen:end -->
