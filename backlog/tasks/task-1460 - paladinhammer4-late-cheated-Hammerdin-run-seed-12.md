@@ -1,10 +1,11 @@
 ---
 id: TASK-1460
 title: 'paladinhammer4: late-cheated Hammerdin run seed 12'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T15:08:00Z'
+updated_date: '2026-12-01T15:32:00Z'
 labels:
   - docs
   - probe
