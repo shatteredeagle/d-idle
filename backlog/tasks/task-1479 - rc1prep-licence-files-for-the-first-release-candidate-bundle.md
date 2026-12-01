@@ -1,10 +1,11 @@
 ---
 id: TASK-1479
 title: 'rc1prep: licence files for the first release candidate bundle'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T18:01:00Z'
+updated_date: '2026-12-01T18:21:00Z'
 labels:
   - docs
   - chore
