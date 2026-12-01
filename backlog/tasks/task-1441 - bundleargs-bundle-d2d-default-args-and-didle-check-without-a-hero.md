@@ -1,10 +1,11 @@
 ---
 id: TASK-1441
 title: 'bundleargs: bundle d2d default args and didle --check without a hero'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T05:05:00Z'
+updated_date: '2026-12-01T05:25:00Z'
 labels:
   - container
   - bug

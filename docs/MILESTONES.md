@@ -34,7 +34,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 55 | 19 | 0 | 0 | 36 | 0 | 0 | 35% | 2026-12-01 | 1 | - |
 | m-1 Friends build | 54 | 46 | 0 | 0 | 2 | 0 | 2 | 85% | 2026-12-01 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
-| m-12 Sandboxes and autodeploy | 27 | 21 | 0 | 0 | 4 | 0 | 2 | 78% | 2026-12-01 | 3 | TASK-998 flipwave2, TASK-1441 bundleargs |
+| m-12 Sandboxes and autodeploy | 27 | 21 | 0 | 0 | 5 | 0 | 1 | 78% | 2026-12-01 | 3 | TASK-998 flipwave2 |
 | m-22 Agency, ladder and epics | 46 | 21 | 0 | 0 | 5 | 0 | 15 | 46% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-23 Lab ops and tooling | 17 | 14 | 0 | 0 | 1 | 0 | 2 | 82% | 2026-12-01 | 3 | TASK-745 mgonejob, TASK-1442 snapfix |
 | m-24 Research and reviews | 53 | 40 | 0 | 0 | 12 | 0 | 0 | 75% | 2026-12-01 | 6 | - |
