@@ -93,15 +93,26 @@ func TestSaveLoadFile(t *testing.T) {
 	}
 }
 
-func TestExportPlanNotesDroppedRespecStep(t *testing.T) {
-	_, notes, err := ExportPlan("sorceress_fire_normal30", looseRules{"sorceress"})
-	if err != nil {
-		t.Fatal(err)
-	}
-	for _, n := range notes {
-		if strings.Contains(n, "free respec step") {
-			return
+// A table with an enabled respec step exports a note naming clvl and target; a table without one exports none.
+func TestExportPlanRespecNote(t *testing.T) {
+	respecNotes := func(name, class string) []string {
+		_, notes, err := ExportPlan(name, looseRules{class})
+		if err != nil {
+			t.Fatal(err)
 		}
+		var got []string
+		for _, n := range notes {
+			if strings.Contains(n, "free respec") {
+				got = append(got, n)
+			}
+		}
+		return got
 	}
-	t.Errorf("no note for the dropped respec step: %v", notes)
+	got := respecNotes("sorceress_fire_normal30", "sorceress")
+	if len(got) != 1 || !strings.Contains(got[0], "clvl 26") || !strings.Contains(got[0], "sorceress_blizzard_endgame90") {
+		t.Errorf("respec notes %q", got)
+	}
+	if got := respecNotes("paladin-normal30", "paladin"); len(got) != 0 {
+		t.Errorf("paladin export carries a respec note: %q", got)
+	}
 }
