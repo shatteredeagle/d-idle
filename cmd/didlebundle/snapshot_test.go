@@ -38,7 +38,12 @@ func TestSnapshotSamplerPolicy(t *testing.T) {
 			return []ProcInfo{{Pid: 5, Ppid: 1, Name: "d2d.exe", RSS: 4 << 30}}, nil
 		}, 1, "d2d"),
 		Kill: func(pid int) error { killed = append(killed, pid); return nil },
+		// Once cancelled, never offer a ready tick: with both channels ready select picks at random and
+		// the watchdog could sample (and kill) again.
 		After: func(time.Duration) <-chan time.Time {
+			if ctx.Err() != nil {
+				return nil
+			}
 			c := make(chan time.Time, 1)
 			c <- time.Time{}
 			return c
