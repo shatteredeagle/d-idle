@@ -1486,6 +1486,16 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "loadout.paladin-hammerdin-fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.paladin-hammerdin-late-cheated": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "loadout.paladin-hammerdin-clone": {
    "tier": "T4",
    "source": "map",
@@ -1497,6 +1507,11 @@
    "note": "not in the catalogue; tier nightly mapped"
   },
   "loadout.sorceress-energy-fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.sorceress-blizzard-late-cheated": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"

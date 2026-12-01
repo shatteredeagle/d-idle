@@ -52,7 +52,7 @@
 | dark-resource.pointsDecisions | deferred | - | `data/darklaunch/resource.pointsDecisions.json` | - |
 | dark-town.identifyTome | deferred | - | `data/darklaunch/town.identifyTome.json` | - |
 | skp-paladin-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
-| skp-sorceress-cold | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
+| skp-sorceress-cold | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/`<br>`tools/provingground/golden/`<br>`tools/provingground/scenarios/tiers.json` | `d2d-lab-binary` |
 | skp-amazon-default | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-amazon-javelin | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-amazon-multishot | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
@@ -82,6 +82,7 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
+| bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -185,14 +186,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 7c6fd4869 12-01 03:24 `Merge agent/didleversion: Merge branch 'main' into didleversion` (didleversion)
-- 3b763d8f1 12-01 03:23 `Merge branch 'main' into didleversion` (-)
-- d46887a75 12-01 03:21 `Merge agent/standaloneupd: Merge branch 'main' into standaloneupd` (standaloneupd)
-- 8f07364bb 12-01 03:20 `Merge branch 'main' into standaloneupd` (-)
-- 9a4711923 12-01 03:11 `Merge agent/sorcmerc: Merge branch 'main' into sorcmerc` (sorcmerc)
-- 7dd86dd0b 12-01 03:10 `Merge branch 'main' into sorcmerc` (-)
-- b66501117 12-01 03:00 `Merge agent/sorcmana: Merge branch 'main' into sorcmana` (sorcmana)
-- 3d4f23b62 12-01 02:59 `Merge branch 'main' into sorcmana` (-)
-- f490773d5 12-01 02:51 `Merge agent/sorcstall: Merge branch 'main' into sorcstall` (sorcstall)
-- f16c9e2d1 12-01 02:50 `Merge branch 'main' into sorcstall` (-)
+- 8e88a1ffc 12-01 09:21 `Merge agent/paladinhammer3: Merge branch 'main' into paladinhammer3` (paladinhammer3)
+- c25c1eecb 12-01 09:20 `Merge branch 'main' into paladinhammer3` (-)
+- 687ce7f2b 12-01 09:19 `Merge agent/skp1292: Merge branch 'main' into skp1292` (skp1292)
+- 6320bbc94 12-01 08:57 `Merge branch 'main' into paladinhammer3` (-)
+- 2edfa09d3 12-01 08:37 `Merge branch 'main' into skp1292` (-)
+- 158caaa03 12-01 08:11 `Merge agent/windrill3: Merge branch 'main' into windrill3` (windrill3)
+- bfb635b76 12-01 08:09 `Merge branch 'main' into windrill3` (-)
+- 464c51dfd 12-01 08:07 `Merge branch 'main' into skp1292` (-)
+- 5f4298e81 12-01 06:34 `Merge agent/selfupdate-design: selfupdate-design: backlog card TASK-1457` (selfupdate-design)
+- ac178964a 12-01 06:23 `Merge agent/bundleuserdir: TASK-1454: card state (DoD ticked, partial for the Windows drill)` (bundleuserdir)
 <!-- statusgen:end -->

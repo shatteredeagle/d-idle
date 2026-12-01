@@ -106,6 +106,128 @@
    ]
   },
   {
+   "id": "loadout.paladin-hammerdin-fresh",
+   "title": "Fresh Paladin plays the opt-in Hammerdin guide from clvl 1, zero setup writes: Blessed Hammer learned and cast, from the bot's own lines",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     12
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    },
+    "build": "paladin_hammerdin_guide"
+   },
+   "budget": {
+    "virtual_min": 1200,
+    "wall_min": 230
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start; the build is selected by trigger.build (levelerBuild file), not by a write. Not CHEATED if no_writes holds.",
+   "notes": "Card paladinhammer3b. The fresh counterpart of loadout.paladin-hammerdin-clone, which was RED because the clone was already past the Hammer rows on the default table (docs/probes/paladin-hammer-rerun2-2026-11-30.md). Seed 12 only; budget U.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=paladin_hammerdin_guide",
+     "min": 1,
+     "why": "the bot played the selected Hammerdin table, not the default"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^skill block .*skills=.*Blessed Hammer=[1-9]",
+     "min": 1,
+     "why": "after a point spend the skill block shows Blessed Hammer learned (the bot's own skill block line)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Blessed Hammer\\b",
+     "min": 1,
+     "why": "Blessed Hammer cast: a kill while it was the last cast, from the bot's own combat kill line"
+    }
+   ]
+  },
+  {
+   "id": "loadout.paladin-hammerdin-late-cheated",
+   "title": "CHEATED clvl 30 Paladin plays the Hammerdin guide, zero writes after the start: Blessed Hammer cast from the bot's own lines (mechanics only)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     12
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "campaign",
+    "build": "paladin_hammerdin_guide",
+    "knobs": {
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 150
+   },
+   "provenance": "CHEATED SETUP (user decision 2026-12-01): level 30 set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). A fresh hero does not reach clvl 18 in a lab window (docs/probes/paladin-hammer-rerun3-2026-12-01.md), so this row proves MECHANICS only (does Blessed Hammer cast); it is never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal in the pack.",
+   "notes": "Card paladinhammer3b (TASK-1455). Companion of loadout.paladin-hammerdin-fresh; logged CHEATED in docs/probes/test-characters.md. Budget U.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=paladin_hammerdin_guide",
+     "min": 1,
+     "why": "the bot played the selected Hammerdin table, not the default"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Blessed Hammer\\b",
+     "min": 1,
+     "why": "Blessed Hammer cast: a kill while it was the last cast, from the bot's own combat kill line"
+    }
+   ]
+  },
+  {
    "id": "loadout.sorceress-example-fresh",
    "title": "Fresh Sorceress plays the shipped example from clvl 1, zero setup writes: every example skill attributed from the bot's own lines",
    "kind": "e2e",
@@ -467,6 +589,88 @@
      "pattern": "^combat kill .*\\blast_skill=Blessed Hammer\\b",
      "min": 1,
      "why": "Blessed Hammer cast: a kill while it was the last cast, from the bot's own combat kill line"
+    }
+   ]
+  },
+  {
+   "id": "loadout.sorceress-blizzard-late-cheated",
+   "title": "CHEATED clvl 30 Sorceress plays the blizzard build (sorceress_blizzard_endgame90): Teleport, Glacial Spike, Ice Bolt, Blizzard cast, mechanics only",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/nav/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "items": [
+     {
+      "code": "tbk",
+      "where": "pack"
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "campaign",
+    "build": "sorceress_blizzard_endgame90",
+    "knobs": {
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 150
+   },
+   "provenance": "CHEATED SETUP (user decision 2026-12-01): level 30 set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). A fresh hero does not reach clvl 18 to 24 in a lab window, so this row proves MECHANICS only (does the skill cast, does the hero relocate); it is never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal in the pack.",
+   "notes": "Card skp-sorceress-cold (TASK-1292). Delivers the skills the EARNED rows cannot reach: Teleport (plan clvl 18), Glacial Spike, Ice Blast and Blizzard of the blizzard profile (profiles.json: the cold profile's bands no longer list Ice Blast or Glacial Spike). Energy Shield, Shiver Armor and Chilling Armor are in no Sorceress build table, so no row can learn them. Ice Blast is not asserted: the blizzard bands rank Glacial Spike above it, so it is never the last cast (first run 2026-12-01: 0 Ice Blast kills, 23 Glacial Spike); it was proven by the earlier cold-profile rows. The first run had no Tome of Town Portal, so the hotkey map was not applied (hotkeymap: skill Book of Townportal not known) and Teleport was never bound: the row now gives a tome (pre.items).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*combatProfile=sorceress/blizzard.*levelerBuild=sorceress_blizzard_endgame90",
+     "min": 1,
+     "why": "the build and the profile it selects"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Ice Bolt\\b",
+     "min": 1,
+     "why": "skill Ice Bolt (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Glacial Spike\\b",
+     "min": 1,
+     "why": "skill Glacial Spike (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Frozen Armor\\b",
+     "min": 1,
+     "why": "skill Frozen Armor: the bot's own buff line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^(combat move .*\\bskill=Teleport\\b|nav teleport aimed=)",
+     "min": 1,
+     "why": "skill Teleport (move): the combat move line, or the first nav hop that moved in a level (info since nav-tele-info)"
     }
    ]
   }

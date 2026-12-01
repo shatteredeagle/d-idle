@@ -13,7 +13,7 @@ dependencies: []
 priority: high
 ordinal: 597000
 card: "skp-sorceress-cold"
-branch: agent/sorcproof4
+branch: agent/skp1292
 lane: next
 ship: on
 evidence: "scenario rows for sorceress/cold; GREEN in 2 of 3 zero-write runs"
@@ -22,6 +22,8 @@ owns:
   - "tools/provingground/scenarios/loadout.json"
   - "data/capabilities/proven.json"
   - "docs/probes/"
+  - "tools/provingground/golden/"
+  - "tools/provingground/scenarios/tiers.json"
 exclusive:
   - "d2d-lab-binary"
 contracts: []
@@ -40,7 +42,7 @@ Done when: every castable skill above is GREEN (2 of 3 zero-write seeds) or has 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 scenario row(s) for the castable skills of sorceress/cold written and `d2scenario validate` passes
+- [x] #1 scenario row(s) for the castable skills of sorceress/cold written and `d2scenario validate` passes
 - [ ] #2 zero-write runs: writes after start 0 in every counted run, skill line present in 2 of 3 seeds
 - [ ] #3 docs/skill-proof-matrix.md regenerated (python3 -I tools/skillmatrix/gen.py --write)
 <!-- AC:END -->

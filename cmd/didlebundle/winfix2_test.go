@@ -45,9 +45,9 @@ func TestHasEngineSave(t *testing.T) {
 	}
 }
 
-// The data-loss bug of drill 2: a hero saved in the engine's own folder was not seen, so a restart passed a class and
-// created a new hero over it.
-func TestRunLoadsHeroSavedOutsideData(t *testing.T) {
+// The data-loss bug of drill 2, now the legacy detector: a hero saved in the old engine folder is not loaded (d2d looks in
+// <data>/save) and must not be overwritten by a new hero; the launcher refuses with exit 64 and starts nothing.
+func TestRunRefusesHeroInLegacyFolder(t *testing.T) {
 	d, _, out, errb, game := setupMachine(t)
 	saves := t.TempDir()
 	d.SaveDirs = []string{saves}
@@ -57,8 +57,34 @@ func TestRunLoadsHeroSavedOutsideData(t *testing.T) {
 	}
 	out.Reset()
 	writeFile(t, filepath.Join(saves, "Zapp.d2s"), "x", 0o644)
+	if rc := run(context.Background(), args, d); rc != exitSetup || strings.Contains(out.String(), "--d2d-class") || !strings.Contains(errb.String(), "saved game outside the bundle") {
+		t.Fatalf("legacy save: must refuse, never create: rc %d\n%s\n%s", rc, out, errb)
+	}
+}
+
+func TestRunLoadsHeroInDataSave(t *testing.T) {
+	d, _, out, errb, game := setupMachine(t)
+	d.SaveDirs = []string{t.TempDir()}
+	root := filepath.Dir(d.Exe)
+	writeFile(t, filepath.Join(root, "data", "save", "Zapp.d2s"), "x", 0o644)
+	args := []string{"--game", game, "--name", "Zapp", "--class", "4", "--dry-run"}
 	if rc := run(context.Background(), args, d); rc != exitOK || !strings.Contains(out.String(), "--d2d-class -1") || strings.Contains(out.String(), "--d2d-class 4") {
-		t.Fatalf("save present: --class must not create a hero over it: rc %d\n%s\n%s", rc, out, errb)
+		t.Fatalf("rc %d\n%s\n%s", rc, out, errb)
+	}
+}
+
+func TestPlanSetsUserDir(t *testing.T) {
+	d, _, out, errb, game := setupMachine(t)
+	args := []string{"--game", game, "--name", "Zapp", "--class", "4", "--dry-run"}
+	if rc := run(context.Background(), args, d); rc != exitOK {
+		t.Fatalf("rc %d %s", rc, errb)
+	}
+	want := "D2D_USER_DIR=" + absPath(filepath.Join(filepath.Dir(d.Exe), "data"))
+	if !strings.Contains(out.String(), want) {
+		t.Errorf("%q missing in\n%s", want, out)
+	}
+	if !filepath.IsAbs(strings.TrimPrefix(want, "D2D_USER_DIR=")) {
+		t.Error("D2D_USER_DIR must be absolute")
 	}
 }
 
