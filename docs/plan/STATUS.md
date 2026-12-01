@@ -186,6 +186,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 91361413f 12-01 11:55 `Merge agent/upd6dashboard: Merge branch 'main' into upd6dashboard` (upd6dashboard)
+- 7259f2ea7 12-01 11:54 `Merge branch 'main' into upd6dashboard` (-)
 - 26c7a7bf9 12-01 11:42 `Merge agent/relkey2: Merge branch 'main' into relkey2` (relkey2)
 - 5f2daa77f 12-01 11:40 `Merge branch 'main' into relkey2` (-)
 - 12728d8cd 12-01 11:38 `Merge agent/necrosummons: Merge branch 'main' into necrosummons` (necrosummons)
@@ -194,6 +196,4 @@
 - 639e7aad2 12-01 11:34 `Merge branch 'main' into upd5launcher` (-)
 - 747c1ff3c 12-01 11:34 `Merge agent/relkey: Merge branch 'main' into relkey` (relkey)
 - 5dadee9f8 12-01 11:32 `Merge branch 'main' into relkey` (-)
-- 86c5d634d 12-01 11:21 `Merge agent/skpround2: Merge branch 'main' into skpround2` (skpround2)
-- f749d4297 12-01 11:19 `Merge branch 'main' into skpround2` (-)
 <!-- statusgen:end -->
