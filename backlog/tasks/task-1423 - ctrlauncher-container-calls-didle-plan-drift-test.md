@@ -1,10 +1,11 @@
 ---
 id: TASK-1423
 title: 'ctrlauncher: container calls didle plan, drift test'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T00:27:00Z'
+updated_date: '2026-12-01T00:48:00Z'
 labels:
   - container
   - feature

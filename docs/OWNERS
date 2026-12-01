@@ -136,19 +136,14 @@ cmd/d2scenario/validate.go  credit-runner  pgearned
 cmd/didlebundle/access.go  credit-runner  bundleaccess
 cmd/didlebundle/access_test.go  credit-runner  bundleaccess
 cmd/didlebundle/bundle_test.go  credit-runner  bundleaccess
-cmd/didlebundle/drift_test.go  credit-runner  ctrlauncher
 cmd/didlebundle/main.go  credit-runner  bundleaccess
-cmd/didlebundle/main.go  credit-runner  ctrlauncher
 cmd/didlebundle/main.go  credit-runner  patchwire
 cmd/didlebundle/patchdl.go  credit-runner  patchwire
 cmd/didlebundle/patchdl_test.go  credit-runner  patchwire
 cmd/didlebundle/patchwire.go  credit-runner  patchwire
 cmd/didlebundle/patchwire_test.go  credit-runner  patchwire
 cmd/didlebundle/plan.go  credit-runner  bundleaccess
-cmd/didlebundle/plan.go  credit-runner  ctrlauncher
 cmd/didlebundle/plan.go  credit-runner  patchwire
-cmd/didlebundle/planjson.go  credit-runner  ctrlauncher
-cmd/didlebundle/planjson_test.go  credit-runner  ctrlauncher
 cmd/didlebundle/run_test.go  credit-runner  bundleaccess
 cmd/didlebundle/settings.go  credit-runner  bundleaccess
 cmd/didlebundle/wizard.go  credit-runner  bundleaccess
@@ -237,7 +232,6 @@ docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleaccess
 docs/standalone-bundle2.md  credit-runner  patchwire
-docs/standalone-container.md  credit-runner  ctrlauncher
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
