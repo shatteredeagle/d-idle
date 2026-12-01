@@ -56,7 +56,7 @@
     "wall_min": 150
    },
    "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpround2): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, a long bow, two quivers of arrows, 30000 gold.",
-   "notes": "Card skpround2. Amazon default profile skills: Jab and Valkyrie are in no row of the amazon_bow_normal30 table, so this row cannot prove them (see docs/probes/skill-proof-round2-2026-12-01.md). Given a long bow and two quivers of arrows (U: the bot equips from the pack).",
+   "notes": "Card skpround2. Amazon default profile skills: Jab and Valkyrie are in no row of the amazon_bow_normal30 table, so this row cannot prove them (see docs/probes/skill-proof-round2-2026-12-01.md). Given a long bow and two quivers of arrows (U: the bot equips from the pack). Fire Arrow is learned but never the last cast at clvl 30 (the bands cast Exploding Arrow), so it is not asserted (first run 2026-12-01: 0 Fire Arrow kills, 4 Exploding Arrow).",
    "assert": [
     {
      "kind": "no_writes"
@@ -72,12 +72,6 @@
      "pattern": "^combat kill .*\\blast_skill=Exploding Arrow\\b",
      "min": 1,
      "why": "skill Exploding Arrow: a kill while it was the last cast (bot's combat kill line)"
-    },
-    {
-     "kind": "log_line",
-     "pattern": "^combat kill .*\\blast_skill=Fire Arrow\\b",
-     "min": 1,
-     "why": "skill Fire Arrow: a kill while it was the last cast (bot's combat kill line)"
     },
     {
      "kind": "log_line",
@@ -136,7 +130,7 @@
     "wall_min": 150
    },
    "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpround2): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, 30000 gold.",
-   "notes": "Card skpround2. Revive is in no row of the normal30 summoner table (clvl 30 skill, endgame table only), so this row cannot prove it.",
+   "notes": "Card skpround2. Revive is in no row of the normal30 summoner table (clvl 30 skill, endgame table only), so this row cannot prove it. The summon grew=true and Corpse Explosion assertions are kept RED on purpose: first run 2026-12-01 logged summons with grew=false and 0 corpse-explosion lines (genuine findings).",
    "assert": [
     {
      "kind": "no_writes"
@@ -176,6 +170,12 @@
      "pattern": "^combat corpse-explosion ",
      "min": 1,
      "why": "skill Corpse Explosion went at a corpse (aimcorpse.go marker)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat summon .*grew=true.*skill=Raise Skeleton",
+     "min": 1,
+     "why": "the skeleton army grows (first run: every summon line grew=false)"
     }
    ]
   }

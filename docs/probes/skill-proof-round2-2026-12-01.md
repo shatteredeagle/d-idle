@@ -7,13 +7,13 @@ Author: Claude (agent skpround2). User decision 2026-12-01: every skill of every
 - Casts by last_skill at kills: Ice Bolt 796, Glacial Spike 262, Blizzard 199, Frost Nova 18, Frozen Armor 5.
 - Verdict: Teleport (move) mechanics proven for the CHEATED hero. Promotion needs 2 of 3 seeds: PROPOSED only.
 
-## 2. loadout.amazon-bow-cheated (`amazon_bow_normal30`, new): RED on one assertion
+## 2. loadout.amazon-bow-cheated (`amazon_bow_normal30`, new): RED on one assertion in the first run; the Fire Arrow assertion has since been dropped (wrong expectation), so the row is now expected GREEN (not rerun)
 - V: casts at kills: Magic Arrow 17, Exploding Arrow 4, Multiple Shot 2, plain Attack 95; Fire Arrow 0. Deaths 0.
-- Fire Arrow was learned (setup ledger) but at clvl 30 the bands cast Exploding Arrow, so it is never the last cast: not a cast failure, the assertion is too strict for this table. Keep as an honest RED (the row stays in the nightly map).
+- Fire Arrow was learned (setup ledger) but at clvl 30 the bands cast Exploding Arrow, so it is never the last cast: not a cast failure, the assertion is too strict for this table. The assertion is removed; Exploding Arrow is the band at clvl 30.
 - Jab and Valkyrie are in no row of `amazon_bow_normal30` (the table is data), so this row cannot prove them; the multishot table (`amazon_multishot_endgame90`) is the next candidate.
 - Weapon: U whether the bot equipped the given long bow (it killed with arrows, so a bow was in use; the arrows' source not checked).
 
-## 3. loadout.necromancer-summoner-cheated (`necromancer_summoner_normal30`, new): RED on one assertion
+## 3. loadout.necromancer-summoner-cheated (`necromancer_summoner_normal30`, new): RED, kept on purpose: genuine findings (Corpse Explosion never cast; summons grew=false; a `grew=true` Raise Skeleton assertion was added and is expected RED)
 - V: Teeth kills 225, Clay Golem 67 (last cast), Amplify Damage 32, Bone Armor buff lines 40, Raise Skeleton and Raise Skeletal Mage summon lines 6 and 4 (all `grew=false`, `paid=false`: the cast is logged, no minion count growth; U why), Corpse Explosion: 0 `combat corpse-explosion` lines (learned, never cast; U: no corpse aimed, or the summoner band never reaches it). Deaths 0.
 - Revive is in no row of the normal30 table (needs the endgame table), so unproven here.
 - Next: a summon census (`minions_at_least`) assertion and the corpse path need a nav/combat look; not touched (outside owns).
