@@ -227,7 +227,6 @@ docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/fork-ci-diagnosis2-2026-11-30.md  credit-runner  forkci2
-docs/research/fork-ci-windows-diagnosis-2026-11-30.md  credit-runner  forkciwin
 docs/research/sorc-guides-2026-11-30.md  credit-runner  sorcguides
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
