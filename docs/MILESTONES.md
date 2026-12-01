@@ -33,7 +33,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 53 | 18 | 0 | 0 | 35 | 0 | 0 | 34% | 2026-12-01 | 1 | - |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
-| m-24 Research and reviews | 53 | 39 | 0 | 0 | 11 | 0 | 2 | 74% | 2026-12-01 | 7 | TASK-1378 sorcguides, TASK-1432 respecgate2 |
+| m-24 Research and reviews | 53 | 40 | 0 | 0 | 11 | 0 | 1 | 75% | 2026-12-01 | 6 | TASK-1432 respecgate2 |
 | m-4 Find the fun | 91 | 75 | 0 | 0 | 1 | 0 | 7 | 82% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
 | m-5 Vault tabs | 33 | 8 | 0 | 0 | 24 | 0 | 1 | 24% | 2026-11-30 | 4 | TASK-1333 fam-vaulttabs |
 | m-6 Combat loadout | 23 | 15 | 0 | 0 | 8 | 0 | 0 | 65% | 2026-11-30 | 0 | - |

@@ -80,7 +80,6 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
-| sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
 | respecgate2 | proposed | - | `docs/design/respec-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -185,6 +184,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dd7a78894 11-30 22:22 `Merge agent/cardsweep3b: Merge branch 'main' into cardsweep3b` (cardsweep3b)
+- 91a12c06d 11-30 22:20 `Merge branch 'main' into cardsweep3b` (-)
 - 0ab94fcde 11-30 22:17 `Merge agent/respecgate2: respecgate2: gold respec has no unlock gate (design section 8)` (respecgate2)
 - 541385165 11-30 22:09 `Merge agent/respecgold: Merge branch 'main' into respecgold` (respecgold)
 - 4d5f95597 11-30 22:08 `Merge branch 'main' into respecgold` (-)
@@ -193,6 +194,4 @@
 - 8933286d7 11-30 22:03 `Merge agent/lanefilter: Merge branch 'main' into lanefilter` (lanefilter)
 - 298177630 11-30 22:02 `Merge branch 'main' into lanefilter` (-)
 - 153e65401 11-30 22:00 `Merge agent/cardsweep2: cardsweep2: close or park 10 next-lane cards whose work is merged; live-only boxes to docs/live-checks.md` (cardsweep2)
-- 751d77a25 11-30 20:30 `Merge agent/standaloneadr: standaloneadr: ADR 0032 stand-alone app and respec decisions` (standaloneadr)
-- b2055cccf 11-30 20:21 `Merge agent/forkciwin: forkciwin: card branch key` (forkciwin)
 <!-- statusgen:end -->
