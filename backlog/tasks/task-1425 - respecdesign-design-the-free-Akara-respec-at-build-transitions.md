@@ -1,10 +1,11 @@
 ---
 id: TASK-1425
 title: 'respecdesign: design the free Akara respec at build transitions'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T00:55:00Z'
+updated_date: '2026-12-01T01:07:00Z'
 labels:
   - docs
   - research
