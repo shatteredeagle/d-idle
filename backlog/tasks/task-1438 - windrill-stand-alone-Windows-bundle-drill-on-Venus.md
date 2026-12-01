@@ -1,6 +1,6 @@
 ---
 id: TASK-1438
-title: 'windrill: stand-alone Windows bundle drill on Venus'
+title: 'windrill: stand-alone Windows bundle drill on a real Windows PC'
 status: Proposed
 assignee:
   - credit-runner
@@ -19,6 +19,8 @@ owns:
   - "docs/probes/bundle-windows-drill-2026-12-01.md"
 exclusive: []
 contracts: []
+result: "Verified live on a real Windows 11 PC (offline, 00:00-00:30 EST): bundle runs, d2d headless plays, loopback-only dashboard with 401 without token, d2bot restarts a killed d2d (5 s), Job Object kills children, Windows memory watchdog fires, game folder unchanged (SHA-256). FAILED: hero never saved on stop (no .d2s, Save and Exit dial refused), directory fsync Access denied. Not done: wizard, 20 min run, patch download, real LAN start. PC cleaned."
+evidence: "docs/probes/bundle-windows-drill-2026-12-01.md"
 ---
 
 ## Description
@@ -26,14 +28,14 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: M
 
-Why: TODO. Done when: TODO.
+Why: the Windows bundle had never run on Windows (docs/standalone-windows.md section 5 all U). Done when: the drill record docs/probes/bundle-windows-drill-2026-12-01.md has a pass/fail per item with evidence and the drill PC is clean.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Bundle built (cross-compiled) and the fork Windows d2d artifact used
-- [ ] #2 Drill checklist run on a real Windows 11 PC, every item pass/fail with evidence
-- [ ] #3 Everything created on the drill PC removed, stated in the doc
+- [x] #1 Bundle built (cross-compiled) and the fork Windows d2d artifact used
+- [x] #2 Drill checklist run on a real Windows 11 PC, every item pass/fail with evidence
+- [x] #3 Everything created on the drill PC removed, stated in the doc
 <!-- AC:END -->
 
 ## Definition of Done
