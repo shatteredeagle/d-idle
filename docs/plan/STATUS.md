@@ -80,6 +80,7 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| bundledrill | proposed | - | `docs/probes/bundle-drill-2026-11-30.md` | `d2d-lab-binary` |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -183,6 +184,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b9e9cf60e 11-30 23:54 `Merge agent/bundledrill2: bundledrill2: fill drill answers (TASK-1420)` (bundledrill2)
 - a39a6df8c 11-30 23:36 `Merge agent/sorcproof4: Merge branch 'main' into sorcproof4` (sorcproof4)
 - bf7014126 11-30 23:34 `Merge branch 'main' into sorcproof4` (-)
 - d22eb5fc7 11-30 23:21 `Merge agent/respec5: Merge branch 'main' into respec5` (respec5)
@@ -192,5 +194,4 @@
 - 17382032a 11-30 23:07 `Merge agent/winwatchdog: Merge branch 'main' into winwatchdog` (winwatchdog)
 - 064475c24 11-30 23:05 `Merge branch 'main' into winwatchdog` (-)
 - ee3ceb48c 11-30 23:00 `Merge agent/respec3b: Merge branch 'main' into respec3b` (respec3b)
-- cb490fd10 11-30 22:59 `Merge branch 'main' into respec3b` (-)
 <!-- statusgen:end -->
