@@ -1,10 +1,11 @@
 ---
 id: TASK-1458
 title: 'windrill3: Windows drill 3 of the bundle (D2D_USER_DIR) on the test PC'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T11:30:00Z'
+updated_date: '2026-12-01T13:14:00Z'
 labels:
   - bot
   - drill
