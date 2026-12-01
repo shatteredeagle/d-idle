@@ -53,6 +53,10 @@ type Tables interface {
 	StarterWeapon(class string) string
 }
 
+// Requirer is the optional half of Tables: the prerequisite skills of a skill (skills.txt reqskill1-3). Without it the
+// plan cannot buy a prerequisite whose own table row is quest-tagged, and drops the skill that needs it.
+type Requirer interface{ Req(name string) []string }
+
 // Verb is one line sent to the prep d2d with the reason written to the ledger first.
 type Verb struct {
 	Line   string `json:"line"`
@@ -208,7 +212,11 @@ func Resolve(d Decl, t Tables) (Hero, error) {
 const WeaponSlot = 4
 
 func (h *Hero) spend(b *leveler.Build, t Tables, statPts, skillPts int, reason func(string) string) error {
-	plan := b.Plan(leveler.Have{Level: h.Level, StatPts: statPts, SkillPts: skillPts, QuestPts: skillPts - (h.Level - 1), Skills: map[string]int{}}, t.Rule(h.Class), nil)
+	have := leveler.Have{Level: h.Level, StatPts: statPts, SkillPts: skillPts, QuestPts: skillPts - (h.Level - 1), Skills: map[string]int{}}
+	if r, ok := t.(Requirer); ok {
+		have.Req = r.Req // Teleport needs Telekinesis, whose point the table tags with the Den quest the hero may not have done
+	}
+	plan := b.Plan(have, t.Rule(h.Class), nil)
 	cmd := func(what, line string) { h.Verbs = append(h.Verbs, Verb{Line: line, Reason: reason(what)}) }
 	var attr [4]int
 	h.Skills = map[string]int{}
