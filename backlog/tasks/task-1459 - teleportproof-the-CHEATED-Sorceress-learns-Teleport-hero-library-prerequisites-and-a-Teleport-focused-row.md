@@ -17,6 +17,7 @@ branch: agent/teleportproof
 lane: next
 owns:
   - "docs/probes/teleport-proof-2026-12-01.md"
+  - "docs/probes/test-characters.md"
   - "internal/scenario/hero/"
   - "tools/provingground/scenarios/teleportproof.json"
   - "tools/provingground/scenarios/tiers.json"
