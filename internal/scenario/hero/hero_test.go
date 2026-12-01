@@ -156,19 +156,16 @@ func TestReadPointDump(t *testing.T) {
 	}
 }
 
-// reqTables adds a learn rule and prerequisites to the fake: Teleport needs Telekinesis, as in skills.txt.
+// reqTables adds a learn rule and prerequisites to the fake (skills.txt: Teleport needs Telekinesis, Blessed Hammer Holy Bolt).
 type reqTables struct{ fakeTables }
 
-func (reqTables) Req(name string) []string {
-	if name == "Teleport" {
-		return []string{"Telekinesis"}
-	}
-	return nil
-}
+var reqs = map[string][]string{"Teleport": {"Telekinesis"}, "Blessed Hammer": {"Holy Bolt"}}
+
+func (reqTables) Req(name string) []string { return reqs[name] }
 
 func (r *reqTables) Rule(string) leveler.Rule {
 	return func(name string, level int, lv map[string]int) bool {
-		for _, q := range r.Req(name) {
+		for _, q := range reqs[name] {
 			if lv[q] == 0 {
 				return false
 			}
@@ -177,17 +174,21 @@ func (r *reqTables) Rule(string) leveler.Rule {
 	}
 }
 
-// TASK-1292 follow-up: a hero without quest points still gets Teleport. Telekinesis is quest-tagged (Den of Evil) in the
-// tables, so before Requirer the plan dropped it, Teleport was refused for the missing prerequisite and the CHEATED
-// clvl 30 hero never learned it (no hop line, no cast). Two build tables.
-func TestPlayedHeroBuysTeleportPrerequisite(t *testing.T) {
-	for _, build := range []string{"sorceress_blizzard_endgame90", "sorceress_normal30"} {
-		h, err := Resolve(Decl{Profile: Played, Class: "sorceress", Level: 30, Build: build}, &reqTables{})
+// TASK-1459 / TASK-1127: a hero without quest points still gets a skill whose prerequisite the table tags with the Den
+// quest (Telekinesis for Teleport, Holy Bolt for Blessed Hammer). Before Requirer the plan dropped the prerequisite and
+// refused the skill: no Teleport hop for the CHEATED Sorceress, "main attack gets no point" for the Hammerdin.
+func TestPlayedHeroBuysQuestTaggedPrerequisite(t *testing.T) {
+	for _, c := range []struct{ class, build, skill, pre string }{
+		{"sorceress", "sorceress_blizzard_endgame90", "Teleport", "Telekinesis"},
+		{"sorceress", "sorceress_normal30", "Teleport", "Telekinesis"},
+		{"paladin", "paladin_hammerdin_guide", "Blessed Hammer", "Holy Bolt"},
+	} {
+		h, err := Resolve(Decl{Profile: Played, Class: c.class, Level: 30, Build: c.build}, &reqTables{})
 		if err != nil {
-			t.Fatalf("%s: %v", build, err)
+			t.Fatalf("%s: %v", c.build, err)
 		}
-		if h.Skills["Teleport"] != 1 || h.Skills["Telekinesis"] != 1 {
-			t.Errorf("%s: Teleport %d Telekinesis %d, want 1 and 1 (skills %v)", build, h.Skills["Teleport"], h.Skills["Telekinesis"], h.Skills)
+		if h.Skills[c.skill] < 1 || h.Skills[c.pre] != 1 {
+			t.Errorf("%s: %s %d, %s %d (skills %v)", c.build, c.skill, h.Skills[c.skill], c.pre, h.Skills[c.pre], h.Skills)
 		}
 	}
 }
