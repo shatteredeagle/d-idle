@@ -262,7 +262,7 @@ func (w *Wizard) hero(ctx context.Context, set Settings) (Settings, error) {
 	}
 	set.Game = game
 	saved := func(name string) bool {
-		return name != "" && (HasSave(os.DirFS(w.Data), name) || HasEngineSave(w.SaveDirs, name))
+		return name != "" && (HasSave(os.DirFS(w.Data), name))
 	}
 	if ValidName(set.Name) == nil && saved(set.Name) {
 		w.say("Hero %s has a saved game and will be loaded.", set.Name)
