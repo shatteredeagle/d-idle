@@ -1,10 +1,13 @@
 ---
 id: TASK-1468
-title: 'necrosummons: why Raise Skeleton and Corpse Explosion do not show in the necromancer CHEATED run'
-status: Proposed
+title: >-
+  necrosummons: why Raise Skeleton and Corpse Explosion do not show in the
+  necromancer CHEATED run
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:19:00Z'
+updated_date: '2026-12-01T16:52:00Z'
 labels:
   - bot
   - probe
