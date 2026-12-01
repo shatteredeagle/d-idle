@@ -82,6 +82,7 @@
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
 | sorcmerc | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/runner.go`<br>`internal/bot/roguclaim_test.go`<br>`docs/research/sorceress-merc-2026-12-01.md` | - |
+| standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -185,6 +186,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d46887a75 12-01 03:21 `Merge agent/standaloneupd: Merge branch 'main' into standaloneupd` (standaloneupd)
+- 8f07364bb 12-01 03:20 `Merge branch 'main' into standaloneupd` (-)
 - 9a4711923 12-01 03:11 `Merge agent/sorcmerc: Merge branch 'main' into sorcmerc` (sorcmerc)
 - 7dd86dd0b 12-01 03:10 `Merge branch 'main' into sorcmerc` (-)
 - b66501117 12-01 03:00 `Merge agent/sorcmana: Merge branch 'main' into sorcmana` (sorcmana)
@@ -193,6 +196,4 @@
 - f16c9e2d1 12-01 02:50 `Merge branch 'main' into sorcstall` (-)
 - 0761533e1 12-01 02:44 `Merge agent/sorcnew2: Merge branch 'main' into sorcnew2` (sorcnew2)
 - 66788b420 12-01 02:43 `Merge branch 'main' into sorcnew2` (-)
-- 1c15b3622 12-01 02:29 `Merge agent/winfix2: Merge branch 'main' into winfix2` (winfix2)
-- 49f9ff8e7 12-01 02:28 `Merge branch 'main' into winfix2` (-)
 <!-- statusgen:end -->
