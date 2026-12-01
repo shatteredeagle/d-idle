@@ -1,7 +1,7 @@
 ---
 id: TASK-1416
 title: 'bundleaccess: stand-alone app, dashboard access setting (loopback default, lan, tailscale)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T23:11:00Z'
