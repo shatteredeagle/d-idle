@@ -83,6 +83,7 @@
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
+| upd1-manifest | proposed | - | `internal/didleupdate/`<br>`cmd/didlemanifest/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -186,6 +187,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 961617d5d 12-01 10:43 `Merge agent/upd1manifest: upd1-manifest: rename Source.D2D to Engine (shimcheck), merge main` (upd1manifest)
 - 6fc65c1a1 12-01 10:28 `Merge agent/paladinhammer4: Merge branch 'main' into paladinhammer4` (paladinhammer4)
 - be07d52eb 12-01 10:27 `Merge branch 'main' into paladinhammer4` (-)
 - cdd9799c2 12-01 10:25 `Merge agent/sorcenergy: Merge branch 'main' into sorcenergy` (sorcenergy)
@@ -195,5 +197,4 @@
 - 5ea09acdc 12-01 10:18 `Merge agent/sorcnew3: Merge branch 'main' into sorcnew3` (sorcnew3)
 - 3c0184e76 12-01 10:17 `Merge remote-tracking branch 'origin/main' into agent/sorcenergy` (-)
 - ab9923c95 12-01 10:16 `Merge branch 'main' into sorcnew3` (-)
-- 24c08ead7 12-01 10:08 `Merge origin/main` (-)
 <!-- statusgen:end -->
