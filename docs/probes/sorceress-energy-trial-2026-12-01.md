@@ -1,6 +1,6 @@
 # Sorceress energy trial (F1), 2026-12-01
 
-> status: run started, result not yet filled. Card sorcenergy (task-1456).
+> status: energy run finished (RED on skill asserts, as expected); baseline sorcnew3 still running when read, so the comparison is at the same minute count, not final. Card sorcenergy (task-1456).
 
 User approved trying F1 of `docs/research/sorceress-stall-clvl16-2026-12-01.md`.
 
@@ -19,4 +19,22 @@ User approved trying F1 of `docs/research/sorceress-stall-clvl16-2026-12-01.md`.
 
 ## 4. Result
 
-Not filled: the run was still going when this was written.
+Energy run done 09:51 EST (rc 0, 3 h 28 min wall). Seed 12, one seed, so do not generalise. Writes after start: 0 (V, results row). Status RED only because the Ice Bolt kill assertion found 0 lines (clvl 17 never reached the Ice Bolt row); the build-name assertion passed (levelerBuild=sorceress_normal30_energy, V).
+
+The baseline (`sorcnew2/fresh`, sorcnew3) had not finished when read: 1645 minute lines vs 1613 for the energy run, so the columns below compare about the same virtual minute, not final results.
+
+| measure | baseline (partial) | energy |
+|---|---|---|
+| first minute at clvl 12 / 13 / 14 / 15 / 16 / 17 | 247 / 330 / 436 / 544 / 985 / 1595 | 203 / 236 / 275 / 471 / 700 / 1221 |
+| max mana at clvl 8 / 12 / 16 | 49 / 57 / 65 | 61 / 85 / 109 |
+| max life at end | 212 | 164 |
+| deaths | 1 | 2 |
+| potions drunk | 1245 | 1221 |
+| "mana potions < 2" blocks | 330 (444 in the earlier run) | 370 |
+| Teleport lines | 0 | 0 |
+| Barracks minutes (area 28) | 44 | 45 |
+| Catacombs (area 37) | not entered | not entered |
+| areas 29 to 33 minutes | 13/16/1/1/1 | 3/3 (29, 30 only) |
+| final clvl | 17 | 17 |
+
+Reading (S, one seed): Energy reached the 100+ mana goal (109 at clvl 16) and levelled about 25 percent faster from clvl 12 to 17 (clvl 17 at minute 1221 vs 1595), at a cost of about 50 max life, but the mana-potion blocks did not fall (370 vs 330) and the hero still never reached Catacombs or Teleport, so F1 alone does not remove the clvl 16 to 18 stall. Deaths 2 vs 1 is within noise for one seed. Re-read the baseline final numbers when sorcnew3 ends.
