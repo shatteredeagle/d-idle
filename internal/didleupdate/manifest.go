@@ -51,9 +51,9 @@ var arches = map[string]bool{"x86_64": true}
 
 // Source names the corresponding source of a release (GPL offer).
 type Source struct {
-	Bot   string `json:"bot"`
-	D2D   string `json:"d2d"`
-	Offer string `json:"offer"`
+	Bot    string `json:"bot"`
+	Engine string `json:"d2d"`
+	Offer  string `json:"offer"`
 }
 
 // Asset is one platform archive.
@@ -164,7 +164,7 @@ func (m Manifest) Validate() error {
 	if m.DataSchema < 1 {
 		return errors.New("manifest: data_schema must be >= 1")
 	}
-	if m.Source.Bot == "" || m.Source.D2D == "" || m.Source.Offer == "" {
+	if m.Source.Bot == "" || m.Source.Engine == "" || m.Source.Offer == "" {
 		return errors.New("manifest: source.bot, source.d2d and source.offer are required")
 	}
 	if len(m.Assets) == 0 {
@@ -256,7 +256,7 @@ func (m Manifest) Summary() string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "didle %s (seq %d, channel %s, issued %s)\n", m.Version, m.Seq, m.Channel, m.Issued)
 	fmt.Fprintf(&b, "updatable from %s, data_schema %d\n", m.MinUpdatableFrom, m.DataSchema)
-	fmt.Fprintf(&b, "source: bot %s, d2d %s, offer %s\n", m.Source.Bot, m.Source.D2D, m.Source.Offer)
+	fmt.Fprintf(&b, "source: bot %s, d2d %s, offer %s\n", m.Source.Bot, m.Source.Engine, m.Source.Offer)
 	for _, a := range m.Assets {
 		fmt.Fprintf(&b, "  %s/%s %s %d bytes (unpacked %d) sha256 %s\n", a.OS, a.Arch, a.Name, a.Size, a.UnpackedSize, a.SHA256)
 	}

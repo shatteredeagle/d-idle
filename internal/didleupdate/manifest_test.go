@@ -18,7 +18,7 @@ func sample() Manifest {
 		Schema: SchemaVersion, Kind: Kind, Version: "0.2.0", Seq: 5,
 		Issued: "2026-12-01T10:00:00Z", Channel: ChannelStable, Notes: "a <b> & c",
 		MinUpdatableFrom: "0.1.0", DataSchema: 1,
-		Source: Source{Bot: "didle-v0.2.0", D2D: "didle-v0.2.0", Offer: "SOURCE.txt"},
+		Source: Source{Bot: "didle-v0.2.0", Engine: "didle-v0.2.0", Offer: "SOURCE.txt"},
 		Assets: []Asset{
 			{OS: "windows", Arch: "x86_64", Name: "didle-0.2.0-windows-x86_64.zip", SHA256: hex64, Size: 10, UnpackedSize: 20},
 			{OS: "linux", Arch: "x86_64", Name: "didle-0.2.0-linux-x86_64.tar.gz", SHA256: hex64, Size: 11, UnpackedSize: 21},

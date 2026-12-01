@@ -60,7 +60,7 @@ func build(args []string, out io.Writer) error {
 	fs.StringVar(&m.MinUpdatableFrom, "min-from", "", "oldest version that may update to this one")
 	fs.IntVar(&m.DataSchema, "data-schema", 0, "data/didle.json schema this release writes")
 	fs.StringVar(&m.Source.Bot, "bot", "", "bot source tag")
-	fs.StringVar(&m.Source.D2D, "d2d", "", "d2d source tag")
+	fs.StringVar(&m.Source.Engine, "d2d", "", "d2d source tag")
 	fs.StringVar(&m.Source.Offer, "offer", "SOURCE.txt", "source offer file")
 	fs.StringVar(&m.Revoke.MinVersion, "revoke-below", "", "revoke every version below this")
 	fs.Var(&assets, "asset", "os/arch=PATH,UNPACKED_BYTES (repeatable)")
