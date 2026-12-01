@@ -1,10 +1,11 @@
 ---
 id: TASK-1462
 title: 'upd1-manifest: schema-2 didle update manifest and verify'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T15:34:00Z'
+updated_date: '2026-12-01T15:52:00Z'
 labels:
   - bot
   - feature
