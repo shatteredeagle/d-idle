@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into winport <!--sg:agent/winport-->
 - bundlestack: card result <!--sg:agent/bundlestack2-->
 - Merge branch 'main' into bundle2b <!--sg:agent/bundle2b-->
 - forkaudit: reword leak hits to roles, add card with branch key <!--sg:agent/forkauditb-->
