@@ -115,8 +115,8 @@ func (w *allocWire) builds() []points.BuildInfo {
 // next is the build's remaining steps for the hero, skills first then stats, each group in table order. Skill points are
 // the scarce ones (a level gives one, a stat batch five) and they bring the army, so a hero with a pile of unspent stats
 // never waits minutes of calm moments for its first skill (user report 2026-11-23, necromancer at clvl 4).
-func (w *allocWire) next(build string, p *d2.Player) ([]points.Step, error) {
-	b, err := leveler.LoadBuild(build, "")
+func (w *allocWire) next(build, active string, p *d2.Player) ([]points.Step, error) {
+	b, err := w.table(build, active, p)
 	if err != nil {
 		return nil, err
 	}
@@ -159,8 +159,18 @@ func (w *allocWire) logBlockers(build string, clvl int, why map[string]string) {
 	}
 }
 
-func (w *allocWire) offBuild(build string, p *d2.Player) []string {
+// table loads the build and resolves the hero's respec target through leveler.ResolveActive, the same call the leveler's
+// own table pick makes.
+func (w *allocWire) table(build, active string, p *d2.Player) (*leveler.Build, error) {
 	b, err := leveler.LoadBuild(build, "")
+	if err != nil {
+		return nil, err
+	}
+	return leveler.ResolveActive(b, active, p.Class.String(), func(n string) (*leveler.Build, error) { return leveler.LoadBuild(n, "") })
+}
+
+func (w *allocWire) offBuild(build, active string, p *d2.Player) []string {
+	b, err := w.table(build, active, p)
 	if err != nil {
 		return nil
 	}

@@ -91,7 +91,7 @@ func (f *allocFake) desk(t *testing.T, dir string) *Desk {
 				{Name: "paladin_hammerdin_endgame90", Class: "paladin", Tier: f.lateTier(BuildSupported)},
 			}
 		},
-		Next: func(build string, p *d2.Player) ([]Step, error) {
+		Next: func(build, active string, p *d2.Player) ([]Step, error) {
 			var out []Step
 			for _, n := range f.builds[build] {
 				if n == "+vit" {
