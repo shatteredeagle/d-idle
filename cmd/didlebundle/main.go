@@ -5,7 +5,7 @@
 //	didle --game DIR --name HERO [--class N] [--goals SPEC]   first start (the choices are remembered in <data>/didle.json)
 //	didle                                                       later starts
 //	didle --check                                               validate the bundle and the game folder, start nothing
-//	didle --dry-run                                             print the resolved commands (tokens masked), start nothing
+//	didle --dry-run [--json]                                    print the resolved commands (tokens masked), start nothing
 //
 // Other flags: --data DIR (default <bundle>/data, env DIDLE_DATA), --ignore-version, --open (open the dashboard in
 // the default browser), --grace DURATION (how long the bot may take to save on stop, default 45s). Exit codes: 0 ok,
@@ -116,6 +116,7 @@ func run(ctx context.Context, args []string, d deps) int {
 		ignore = fl.Bool("ignore-version", false, "continue although Patch_D2.mpq is not a known 1.14d file")
 		check  = fl.Bool("check", false, "validate the bundle and the game folder, start nothing (never asks questions)")
 		dry    = fl.Bool("dry-run", false, "print the resolved commands and the variables the launcher adds, start nothing (never asks questions)")
+		asJSON = fl.Bool("json", false, "with --dry-run: print the plan as JSON (tokens masked) instead of text")
 		open   = fl.Bool("open", false, "open the dashboard in the default browser")
 		grace  = fl.Duration("grace", DefaultGrace, "how long the bot may take to save the hero on stop")
 		setup  = fl.Bool("setup", false, "run the first-run questions again (change the game folder, hero or class)")
@@ -123,6 +124,10 @@ func run(ctx context.Context, args []string, d deps) int {
 		rssMB  = fl.Int("d2d-rss-mb", DefaultRSSLimit>>20, "stop d2d when it stays above this many MB of memory (0 = no limit); the bot then restarts it")
 	)
 	if err := fl.Parse(args); err != nil {
+		return exitSetup
+	}
+	if *asJSON && !*dry {
+		fmt.Fprintln(d.Stderr, "didle: --json goes with --dry-run")
 		return exitSetup
 	}
 	fail := func(code int, format string, a ...any) int {
@@ -200,12 +205,16 @@ func run(ctx context.Context, args []string, d deps) int {
 		return fail(exitSetup, "%v", err)
 	}
 	rep := CheckGame(os.DirFS(set.Game), tables)
-	fmt.Fprintf(d.Stdout, "game folder: %s (%s)\n", rep.Verdict, rep.Summary)
+	info := d.Stdout
+	if *asJSON {
+		info = d.Stderr // stdout carries the JSON only
+	}
+	fmt.Fprintf(info, "game folder: %s (%s)\n", rep.Verdict, rep.Summary)
 	if !rep.Launchable(*ignore) {
 		return fail(exitSetup, "%s", rep.Fix)
 	}
 	if rep.Verdict != VerdictOK {
-		fmt.Fprintf(d.Stdout, "warning: %s Patch_D2.mpq fingerprint %s\n", rep.Fix, rep.SHA256)
+		fmt.Fprintf(info, "warning: %s Patch_D2.mpq fingerprint %s\n", rep.Fix, rep.SHA256)
 	}
 	gameDir := filepath.Join(set.Game, rep.Sub)
 	if *check {
@@ -233,6 +242,12 @@ func run(ctx context.Context, args []string, d deps) int {
 	}
 	withLibPath(&plan, filepath.Join(filepath.Dir(l.Daemon), "lib"), firstNonEmpty(d.GOOS, runtime.GOOS))
 	if *dry {
+		if *asJSON {
+			if err := plan.WriteJSON(d.Stdout); err != nil {
+				return fail(exitFail, "%v", err)
+			}
+			return exitOK
+		}
 		fmt.Fprint(d.Stdout, plan.Masked())
 		return exitOK
 	}

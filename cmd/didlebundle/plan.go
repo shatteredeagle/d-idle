@@ -209,11 +209,20 @@ func (p Plan) Masked() string {
 	for _, c := range []Cmd{p.Tap, p.Bot} {
 		fmt.Fprintf(&b, "%s %s\n", c.Path, strings.Join(c.Args, " "))
 	}
+	b.WriteString("environment the launcher adds or changes:\n")
+	for _, kv := range p.addedEnv() {
+		fmt.Fprintf(&b, "  %s=%s\n", kv[0], kv[1])
+	}
+	return b.String()
+}
+
+// addedEnv is the environment the launcher adds or changes, as {key, value} pairs with the tokens masked.
+func (p Plan) addedEnv() [][2]string {
 	inherited := map[string]bool{}
 	for _, e := range p.Base {
 		inherited[e] = true
 	}
-	b.WriteString("environment the launcher adds or changes:\n")
+	var out [][2]string
 	for _, e := range p.Bot.Env {
 		if inherited[e] {
 			continue
@@ -222,7 +231,7 @@ func (p Plan) Masked() string {
 		if strings.Contains(k, "TOKEN") && !strings.HasSuffix(k, "TOKEN_FILE") {
 			v = "***"
 		}
-		fmt.Fprintf(&b, "  %s=%s\n", k, v)
+		out = append(out, [2]string{k, v})
 	}
-	return b.String()
+	return out
 }
