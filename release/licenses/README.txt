@@ -1,0 +1,1 @@
+Place GPL-3.0.txt and one licence file per shipped library here (owner review pending). Every file in this folder is copied into the bundle's licenses/ folder, so keep only real licence texts here; this note is removed by the workflow.

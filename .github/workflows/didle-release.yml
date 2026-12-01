@@ -1,0 +1,281 @@
+# Stand-alone (portable) release line. Design: docs/design/standalone-selfupdate-2026-12-01.md section 12.
+# User steps and the order they must happen in: docs/self-update-didle.md.
+# Never run yet (U). It is inert on purpose:
+#   - every job needs the repository variable DIDLE_RELEASE_ENABLED=true;
+#   - the signing key is the secret DIDLE_RELEASE_SIGN_KEY of the environment `didle-release` (required reviewer);
+#   - the last job creates a DRAFT release only; a person reads the asset list and presses Publish.
+# Warning: GitHub creates a missing environment on first use WITHOUT reviewers. Set the variable last.
+name: didle-release
+on:
+  push:
+    tags: ["didle-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag didle-vX.Y.Z to build"
+        required: true
+      dry_run:
+        description: "Build and verify only: no signing with the real key, no release"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: didle-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  GO_VERSION: "1.27.3"
+
+jobs:
+  build:
+    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      channel: ${{ steps.meta.outputs.channel }}
+    steps:
+      - name: Resolve the tag
+        id: tag
+        env:
+          RAW_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -eu
+          case "$RAW_TAG" in
+            didle-v[0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "tag must look like didle-vX.Y.Z" >&2; exit 1 ;;
+          esac
+          printf '%s' "$RAW_TAG" | grep -Eq '^didle-v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "bad tag" >&2; exit 1; }
+          echo "tag=$RAW_TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${RAW_TAG#didle-v}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4.2.2
+        with:
+          ref: refs/tags/${{ steps.tag.outputs.tag }}
+          persist-credentials: false
+
+      - uses: actions/setup-go@v5.5.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+
+      - name: Read release.json and fork-pins.json
+        id: meta
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          set -eu
+          [ "$(jq -r .version release/release.json)" = "$VERSION" ] || { echo "release/release.json version differs from the tag" >&2; exit 1; }
+          {
+            echo "version=$VERSION"
+            echo "seq=$(jq -r .seq release/release.json)"
+            echo "channel=$(jq -r .channel release/release.json)"
+            echo "min_from=$(jq -r .min_updatable_from release/release.json)"
+            echo "data_schema=$(jq -r .data_schema release/release.json)"
+            echo "fork_repo=$(jq -r .repo release/fork-pins.json)"
+            echo "fork_tag=$(jq -r .tag release/fork-pins.json)"
+            echo "fork_commit=$(jq -r .commit release/fork-pins.json)"
+            echo "fork_run=$(jq -r .run_id release/fork-pins.json)"
+          } >> "$GITHUB_OUTPUT"
+          jq -r .notes release/release.json > notes.txt
+          echo "bot_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Fetch the fork's per-OS d2d artifacts and check them against the pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORK_REPO: ${{ steps.meta.outputs.fork_repo }}
+          FORK_TAG: ${{ steps.meta.outputs.fork_tag }}
+          FORK_COMMIT: ${{ steps.meta.outputs.fork_commit }}
+          FORK_RUN: ${{ steps.meta.outputs.fork_run }}
+        run: |
+          set -eu
+          run=$(gh api "repos/$FORK_REPO/actions/runs/$FORK_RUN")
+          [ "$(jq -r .head_sha <<<"$run")" = "$FORK_COMMIT" ] || { echo "fork run is not at the pinned commit" >&2; exit 1; }
+          [ "$(jq -r .head_branch <<<"$run")" = "$FORK_TAG" ] || { echo "fork run is not for the pinned tag" >&2; exit 1; }
+          [ "$(jq -r .conclusion <<<"$run")" = "success" ] || { echo "fork run did not succeed" >&2; exit 1; }
+          for os in linux windows; do
+            name=$(jq -r ".artifacts.$os" release/fork-pins.json)
+            mkdir -p "fork/$os"
+            gh run download "$FORK_RUN" -R "$FORK_REPO" -n "$name" -D "fork/$os"
+            ( cd "fork/$os" && for a in *.tar.gz; do [ -e "$a" ] && tar xzf "$a" && rm "$a"; done; for a in *.zip; do [ -e "$a" ] && unzip -q "$a" && rm "$a"; done; true )
+            # each archive holds one folder d2d-...-<OS>-<arch>/ (V for run 46634831605)
+            [ "$(find "fork/$os" -mindepth 1 -maxdepth 1 -type d | wc -l)" = 1 ] || { echo "unexpected layout of $name" >&2; exit 1; }
+            mv "fork/$os"/*/ "fork/$os-root"
+          done
+
+      - name: Build the Go programs for both systems
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          BOT_COMMIT: ${{ steps.meta.outputs.bot_commit }}
+          CGO_ENABLED: "0"
+        run: |
+          set -eu
+          ldflags="-X main.bundleVersion=$VERSION -X main.botCommit=$BOT_COMMIT -X main.version=$VERSION"
+          for target in linux:"" windows:.exe; do
+            goos=${target%%:*}; ext=${target#*:}
+            mkdir -p "out/$goos"
+            for p in didlebundle:didle d2bot:d2bot d2dview:d2dview; do
+              GOOS=$goos GOARCH=amd64 go build -trimpath -ldflags "$ldflags" -o "out/$goos/${p#*:}$ext" "./cmd/${p%%:*}"
+            done
+          done
+          go build -trimpath -o out/tools/didlemanifest ./cmd/didlemanifest
+          go build -trimpath -o out/tools/d2sign ./cmd/d2sign
+          go build -trimpath -o out/tools/didlesign ./release/didlesign
+
+      - name: Assemble the two bundles
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          BOT_COMMIT: ${{ steps.meta.outputs.bot_commit }}
+          FORK_REPO: ${{ steps.meta.outputs.fork_repo }}
+          FORK_TAG: ${{ steps.meta.outputs.fork_tag }}
+          FORK_COMMIT: ${{ steps.meta.outputs.fork_commit }}
+          BOT_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -eu
+          lic=$(jq -r .licenses_dir release/fork-pins.json)
+          rm -rf stage-lic && cp -r "$lic" stage-lic && rm -f stage-lic/README.txt
+          [ -f stage-lic/GPL-3.0.txt ] || { echo "$lic/GPL-3.0.txt is missing: the owner supplies the licence texts (docs/self-update-didle.md)" >&2; exit 1; }
+          mkdir -p assets
+          for os in linux windows; do
+            args=""
+            for l in $(jq -r ".libs.$os[]" release/fork-pins.json); do args="$args --lib fork/$os-root/$l"; done
+            case $os in linux) ext=""; pk="--tar assets/didle-$VERSION-linux-x86_64.tar.gz" ;; windows) ext=".exe"; pk="--zip assets/didle-$VERSION-windows-x86_64.zip" ;; esac
+            # shellcheck disable=SC2086
+            go run ./cmd/didlepack --os "$os" --out "bundle-$os/didle-$VERSION" --version "$VERSION" \
+              --didle "out/$os/didle$ext" --d2bot "out/$os/d2bot$ext" --d2dview "out/$os/d2dview$ext" \
+              --d2d "fork/$os-root/$(jq -r ".binary.$os" release/fork-pins.json)" $args \
+              --licenses stage-lic \
+              --d2d-repo "https://github.com/$FORK_REPO" --d2d-commit "$FORK_COMMIT" --d2d-tag "$FORK_TAG" \
+              --bot-repo "https://github.com/$GITHUB_REPOSITORY" --bot-commit "$BOT_COMMIT" --bot-tag "$BOT_TAG" \
+              $pk
+          done
+          cp "bundle-linux/didle-$VERSION/SOURCE.txt" assets/SOURCE.txt
+
+      - name: Build the manifest and the checksums (unsigned)
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          SEQ: ${{ steps.meta.outputs.seq }}
+          CHANNEL: ${{ steps.meta.outputs.channel }}
+          MIN_FROM: ${{ steps.meta.outputs.min_from }}
+          DATA_SCHEMA: ${{ steps.meta.outputs.data_schema }}
+          BOT_TAG: ${{ steps.tag.outputs.tag }}
+          FORK_TAG: ${{ steps.meta.outputs.fork_tag }}
+        run: |
+          set -eu
+          lin=$(du -sb "bundle-linux/didle-$VERSION" | cut -f1)
+          win=$(du -sb "bundle-windows/didle-$VERSION" | cut -f1)
+          out/tools/didlemanifest build -version "$VERSION" -seq "$SEQ" -channel "$CHANNEL" \
+            -min-from "$MIN_FROM" -data-schema "$DATA_SCHEMA" -notes "$(cat notes.txt)" \
+            -bot "$BOT_TAG" -d2d "$FORK_TAG" -issued "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            -asset "linux/x86_64=assets/didle-$VERSION-linux-x86_64.tar.gz,$lin" \
+            -asset "windows/x86_64=assets/didle-$VERSION-windows-x86_64.zip,$win" \
+            -out assets/MANIFEST.json
+          ( cd assets && sha256sum "didle-$VERSION-linux-x86_64.tar.gz" "didle-$VERSION-windows-x86_64.zip" SOURCE.txt MANIFEST.json > SHA256SUMS )
+
+      - name: Verify what was built (nothing is published here)
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -eu
+          ( cd assets && sha256sum -c SHA256SUMS )
+          out/tools/didlemanifest summary -in assets/MANIFEST.json
+          tar xzf "assets/didle-$VERSION-linux-x86_64.tar.gz" -C "$RUNNER_TEMP"
+          got=$("$RUNNER_TEMP/didle-$VERSION/didle" --version | head -n 1)
+          case "$got" in *"$VERSION"*) ;; *) echo "didle --version says: $got" >&2; exit 1 ;; esac
+          unzip -l "assets/didle-$VERSION-windows-x86_64.zip" | grep -q "didle-$VERSION/didle.exe"
+          # sign and verify with a THROWAWAY key made here, only to prove the tool chain; the real key is never used in this job
+          out/tools/d2sign keygen -dir "$RUNNER_TEMP/throwaway" -name t
+          out/tools/didlesign sign -key "$RUNNER_TEMP/throwaway/t.key" -in assets/MANIFEST.json -sig "$RUNNER_TEMP/throwaway/m.sig"
+          out/tools/didlesign verify -pub "$RUNNER_TEMP/throwaway/t.pub" -in assets/MANIFEST.json -sig "$RUNNER_TEMP/throwaway/m.sig"
+          {
+            echo "### Unsigned assets"
+            echo '```'
+            cat assets/SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: didle-assets
+          path: assets/
+          if-no-files-found: error
+          retention-days: 14
+
+  sign:
+    needs: build
+    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+    runs-on: ubuntu-latest
+    # The required reviewer lives on this environment; the key is an environment secret, never a repository secret.
+    environment: didle-release
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-go@v5.5.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+      - uses: actions/download-artifact@v4.3.0
+        with:
+          name: didle-assets
+          path: assets
+      - name: Review summary (what the approver signed off on)
+        run: |
+          go run ./cmd/didlemanifest summary -in assets/MANIFEST.json | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '--- SHA256SUMS' | tee -a "$GITHUB_STEP_SUMMARY"
+          cat assets/SHA256SUMS | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Require the embedded public key
+        run: |
+          ls internal/didleupdate/pubkeys/*.pub >/dev/null 2>&1 || { echo "no .pub in internal/didleupdate/pubkeys: nothing could verify this signature" >&2; exit 1; }
+      - name: Sign
+        env:
+          DIDLE_RELEASE_SIGN_KEY: ${{ secrets.DIDLE_RELEASE_SIGN_KEY }}
+        run: go run ./release/didlesign sign -key-env DIDLE_RELEASE_SIGN_KEY -in assets/MANIFEST.json
+      - name: Verify against the committed public key(s) and the asset hashes
+        run: |
+          set -eu
+          pubs=$(ls internal/didleupdate/pubkeys/*.pub | paste -sd, -)
+          go run ./release/didlesign verify -pub "$pubs" -in assets/MANIFEST.json
+          ( cd assets && sha256sum -c SHA256SUMS )
+      - uses: actions/upload-artifact@v4.6.2
+        with:
+          name: didle-signed
+          path: assets/
+          if-no-files-found: error
+          retention-days: 14
+
+  draft:
+    needs: [build, sign]
+    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4.3.0
+        with:
+          name: didle-signed
+          path: assets
+      - name: Create the DRAFT release (never published here)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+          CHANNEL: ${{ needs.build.outputs.channel }}
+        run: |
+          set -eu
+          pre=""
+          [ "$CHANNEL" = rc ] && pre="--prerelease"
+          # shellcheck disable=SC2086
+          gh release create "$TAG" assets/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft $pre \
+            --title "d.idle $VERSION" --notes "Draft. Read the asset list and MANIFEST.json before publishing."
