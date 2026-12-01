@@ -167,10 +167,13 @@ func TestWizardOfferPatch(t *testing.T) {
 	writeGame(t, other, "patch-other")
 	src := PatchSource{URL: "https://patch.example.invalid/p.exe", SHA256: strings.Repeat("a", 64), Name: "p.exe"}
 
-	// typed word: one download, into <data>/patch, then the folder is still refused (the wizard does not use it)
-	r := newWiz(t, other+"\ndownload\n\n\n\n\n")
+	// typed word: one download, into <data>/patch, then the folder is accepted (the installer is the patch layer)
+	r := newWiz(t, other+"\ndownload\nZapp\nsorceress\n")
 	r.w.OfferPatch, r.w.Patch = true, src
-	r.w.Run(context.Background(), Settings{})
+	set, err := r.w.Run(context.Background(), Settings{})
+	if err != nil || set.Game != other {
+		t.Fatalf("folder after download: %+v %v\n%s", set, err, r.out)
+	}
 	if len(r.downloads) != 1 || r.downloads[0] != src {
 		t.Fatalf("downloads %v", r.downloads)
 	}
