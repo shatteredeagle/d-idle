@@ -81,6 +81,7 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | bundleargs | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| snapfix | proposed | - | `cmd/didlebundle/snapshot_test.go` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -184,6 +185,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c02beb447 12-01 00:17 `Merge agent/snapfix: Merge branch 'main' into snapfix` (snapfix)
+- 4c539ba87 12-01 00:16 `Merge branch 'main' into snapfix` (-)
 - 9ab151833 12-01 00:14 `Merge agent/bundleargs: bundleargs: card owns the cmd/didlebundle directory (trailing slash for ownscheck)` (bundleargs)
 - 6a7c18a96 12-01 00:10 `Merge branch 'main' into bundleargs` (-)
 - 996f27bb5 12-01 00:01 `Merge agent/bundledrill3: Merge branch 'main' into bundledrill3` (bundledrill3)
@@ -192,6 +195,4 @@
 - a39a6df8c 11-30 23:36 `Merge agent/sorcproof4: Merge branch 'main' into sorcproof4` (sorcproof4)
 - bf7014126 11-30 23:34 `Merge branch 'main' into sorcproof4` (-)
 - d22eb5fc7 11-30 23:21 `Merge agent/respec5: Merge branch 'main' into respec5` (respec5)
-- c0e0646c3 11-30 23:19 `Merge branch 'main' into respec5` (-)
-- eacc12498 11-30 23:08 `Merge agent/respec4: Merge branch 'main' into respec4` (respec4)
 <!-- statusgen:end -->
