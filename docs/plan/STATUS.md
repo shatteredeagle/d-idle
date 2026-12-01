@@ -81,6 +81,7 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
+| adrindex | proposed | - | `docs/adr/README.md`<br>`docs/design/respec-2026-11-30.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -184,14 +185,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4ed0a3895 11-30 22:08 `Merge agent/adrindex: Merge branch 'main' into adrindex` (adrindex)
+- cc8a735a5 11-30 22:06 `Merge branch 'main' into adrindex` (-)
+- 8933286d7 11-30 22:03 `Merge agent/lanefilter: Merge branch 'main' into lanefilter` (lanefilter)
+- 298177630 11-30 22:02 `Merge branch 'main' into lanefilter` (-)
 - 153e65401 11-30 22:00 `Merge agent/cardsweep2: cardsweep2: close or park 10 next-lane cards whose work is merged; live-only boxes to docs/live-checks.md` (cardsweep2)
 - 751d77a25 11-30 20:30 `Merge agent/standaloneadr: standaloneadr: ADR 0032 stand-alone app and respec decisions` (standaloneadr)
 - b2055cccf 11-30 20:21 `Merge agent/forkciwin: forkciwin: card branch key` (forkciwin)
 - d47b1cb88 11-30 20:03 `Merge agent/respecdesign: respecdesign: card result` (respecdesign)
 - 2e99bed80 11-30 19:40 `Merge agent/ctrlauncher: Merge branch 'main' into ctrlauncher` (ctrlauncher)
 - 027d7d954 11-30 19:38 `Merge branch 'main' into ctrlauncher` (-)
-- b1f183cdd 11-30 19:38 `Merge agent/bundledocs: Merge branch 'main' into bundledocs` (bundledocs)
-- eab547cca 11-30 19:35 `Merge branch 'main' into bundledocs` (-)
-- d3db2435b 11-30 19:33 `Merge agent/forkci2: forkci2: fork CI diagnosis round 2` (forkci2)
-- 1ea9be302 11-30 19:10 `Merge agent/bundlefix: Merge branch 'main' into bundlefix` (bundlefix)
 <!-- statusgen:end -->

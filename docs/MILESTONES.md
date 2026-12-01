@@ -31,7 +31,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 50 | 16 | 0 | 0 | 34 | 0 | 0 | 32% | 2026-12-01 | 1 | - |
+| (none) no milestone | 52 | 17 | 0 | 0 | 34 | 0 | 1 | 33% | 2026-12-01 | 1 | TASK-1428 adrindex |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
 | m-24 Research and reviews | 52 | 39 | 0 | 0 | 11 | 0 | 1 | 75% | 2026-12-01 | 7 | TASK-1378 sorcguides |
 | m-4 Find the fun | 91 | 75 | 0 | 0 | 1 | 0 | 7 | 82% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
