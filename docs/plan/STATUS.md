@@ -84,6 +84,7 @@
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | skpround3 | proposed | - | `tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-round3-2026-12-01.md`<br>`docs/probes/test-characters.md` | - |
+| updwire | proposed | - | `cmd/didlebundle/`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`internal/watch/web/update.js` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -187,6 +188,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c3e03e5be 12-01 12:00 `Merge agent/updwire: Merge branch 'main' into updwire` (updwire)
+- a0a6d3e59 12-01 11:59 `Merge branch 'main' into updwire` (-)
 - 42c9254e9 12-01 11:59 `Merge agent/skpround3: Merge branch 'main' into skpround3` (skpround3)
 - d60619989 12-01 11:57 `Merge branch 'main' into skpround3` (-)
 - 91361413f 12-01 11:55 `Merge agent/upd6dashboard: Merge branch 'main' into upd6dashboard` (upd6dashboard)
@@ -195,6 +198,4 @@
 - 5f2daa77f 12-01 11:40 `Merge branch 'main' into relkey2` (-)
 - 12728d8cd 12-01 11:38 `Merge agent/necrosummons: Merge branch 'main' into necrosummons` (necrosummons)
 - 437e8a3d2 12-01 11:37 `Merge branch 'main' into necrosummons` (-)
-- 950fc6716 12-01 11:35 `Merge agent/upd5launcher: Merge branch 'main' into upd5launcher` (upd5launcher)
-- 639e7aad2 12-01 11:34 `Merge branch 'main' into upd5launcher` (-)
 <!-- statusgen:end -->
