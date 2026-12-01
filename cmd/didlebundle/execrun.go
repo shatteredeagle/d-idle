@@ -13,8 +13,9 @@ import (
 type ExecRunner struct{ LogDir string }
 
 type execProc struct {
-	cmd *exec.Cmd
-	log *os.File
+	cmd  *exec.Cmd
+	log  *os.File
+	hard bool // Cmd.HardStop
 }
 
 func (r ExecRunner) Start(c Cmd) (Proc, error) {
@@ -28,7 +29,7 @@ func (r ExecRunner) Start(c Cmd) (Proc, error) {
 	cmd := exec.Command(c.Path, c.Args...)
 	cmd.Env = c.Env
 	cmd.Stdout, cmd.Stderr = lf, lf
-	childAttrs(cmd) // the child ends with the launcher (platform file)
+	childAttrs(cmd, c.HardStop) // the child ends with the launcher (platform file)
 	if err := cmd.Start(); err != nil {
 		lf.Close()
 		return nil, err
@@ -36,7 +37,7 @@ func (r ExecRunner) Start(c Cmd) (Proc, error) {
 	if err := afterStart(cmd); err != nil { // Windows: join the kill-on-close job; a failure only loses orphan control
 		fmt.Fprintf(lf, "didle: %s is not in the launcher's job: %v\n", c.Name, err)
 	}
-	return &execProc{cmd: cmd, log: lf}, nil
+	return &execProc{cmd: cmd, log: lf, hard: c.HardStop}, nil
 }
 
 func (p *execProc) Wait() error {
@@ -48,6 +49,9 @@ func (p *execProc) Wait() error {
 func (p *execProc) Signal(s os.Signal) error {
 	if p.cmd.Process == nil {
 		return fmt.Errorf("not started")
+	}
+	if s == syscall.SIGTERM && p.hard {
+		return p.cmd.Process.Kill()
 	}
 	if s == syscall.SIGTERM { // the graceful stop; how it is sent depends on the OS (proc_*.go)
 		return terminateProc(p.cmd.Process)

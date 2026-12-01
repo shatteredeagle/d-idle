@@ -82,3 +82,20 @@ Needs Windows 10 1803 or later (AF_UNIX), a legal Diablo II 1.14d folder, and th
 ## 6. Not done
 
 Windows memory sampler, signing, an installer, a console-less launcher mode (GUI subsystem with a tray), the update path (a running exe cannot be overwritten: replace on restart), macOS. Dead end considered: `cmd /c start` for the browser (shell parsing of `&` in the token URL).
+
+## 7. Real Windows 11 re-drill (card winfix, 2026-12-01)
+
+Tags: V = seen on the real PC (Windows 11, ssh session, the launcher started through WMI so it has its own hidden console, the drill's own Ctrl events sent by a small helper that attaches to that console). The first drill is in the windrill probe doc.
+
+| Finding | Evidence |
+|---|---|
+| ROOT CAUSE of "no hero save": a console Break sent to the whole console (a user's Ctrl+Break, a script; `GenerateConsoleCtrlEvent(CTRL_BREAK, 0)`) reaches EVERY process on it, including the tap (`d2dview`) and the engine. The tap exited first, so the bot's Save and Exit dialled `d2d.sock.ctl` and got "actively refused" while the engine ran, then the 45 s grace killed the bot. Plain Ctrl+C (CTRL_C, off for the children's own process groups) was never affected | V: the unchanged main build, Break to the console: "didle gone after 44 s", bot log `d2dctl: dial ...d2d.sock.ctl: ... actively refused` while d2d still ran, no save; the same build with CTRL_C: gone after 4 s, `Winfix.d2s` rewritten |
+| Fix: the tap and the engine get no console at all (`DETACHED_PROCESS`), the tap also drops Ctrl events (`D2DVIEW_IGNORE_BREAK=1`) and is ended by the launcher with a kill, after the bot (the tap holds no state) | V: Break to the console and CTRL_C both: "didle gone after 4 s", no refusal in any log, `Winfix.d2s` timestamp equals the stop time, the hero listed ("Characters: 1") and played on after a restart |
+| Before the fix the engine itself died of the console Break (`exit status 0xc000013a`, STATUS_CONTROL_C_EXIT) even in its own process group: only a missing console protects it | V (first partial fix run) |
+| The hero save is NOT in the bundle: d2d writes `Documents\My Games\d2d\save\<hero>.d2s` (and `d2d.cfg`, `d2d.log`) of the Windows user, so a bundle folder holds no hero; the quickstart must say so and backup advice must name that folder | V |
+| `watch.token` kept inherited entries: the launcher's `icacls ... DOMAIN\USER:F` failed silently because over ssh `USERDOMAIN` is `WORKGROUP` (account is `PC\user`): "No mapping between account names and security IDs". Now the ACL is set by SID with `SetNamedSecurityInfo` and a protected DACL, icacls stays the fallback; the launcher also re-secures the token after d2bot wrote it (d2bot creates it, mode 0600 means nothing on Windows) | V: before `(I)(F)` entries, after the current user `(F)` only, data folder `(OI)(CI)(F)` without `(I)` |
+| `store` directory fsync failed ("sync <dir>: Access is denied"); now a no-op on Windows, file fsync kept (`internal/store/syncdir_windows.go`) | V by `GOOS=windows go vet`; U on the PC: the drill logs were not searched for the old "ledger not saved" line after the change |
+| Real `LODPatch_114d.exe` download: 6,343,200 bytes, SHA-256 equals the pinned value, kept only after the check | V: `go test -c` of `cmd/didlebundle` for Windows, run with `D2_REAL_PATCH_DOWNLOAD=1` (`TestRealPatchDownload`, skipped by default): PASS in 0.5 s |
+| `didle --check` needs no hero name | V on main since `bundleargs`, the quickstart and `standalone-bundle.md` agree |
+
+Open: Task Scheduler (no console) launch, closing the console window, the wizard, a 20 minute run, a browser-downloaded zip (SmartScreen), the engine reading `D2D_DATA` patch variable with the downloaded patch. The long-path unzip is still U.

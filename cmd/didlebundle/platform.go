@@ -54,6 +54,17 @@ func aclArgs(path, user string, dir bool) []string {
 	return []string{path, "/inheritance:r", "/grant:r", grant}
 }
 
+// aclSDDL is the security descriptor of a private path: a PROTECTED dacl (no inherited entries) with one allow entry,
+// full access for the SID. A folder entry is inherited by what is created in it. Same effect as aclArgs without
+// depending on icacls or on the user's name (S Windows SDDL documentation; V on Windows 11, see standalone-windows.md).
+func aclSDDL(sid string, dir bool) string {
+	flags := ""
+	if dir {
+		flags = "OICI"
+	}
+	return "D:P(A;" + flags + ";FA;;;" + sid + ")"
+}
+
 // currentUser is DOMAIN\USER from the environment ("" when unknown: the caller then skips the ACL step).
 func currentUser(getenv func(string) string) string {
 	u := getenv("USERNAME")

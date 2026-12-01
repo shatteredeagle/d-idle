@@ -23,14 +23,21 @@ var (
 )
 
 const (
+	detachedProcess       = 0x00000008 // DETACHED_PROCESS: no console, so no console control events
 	createNewProcessGroup = 0x00000200 // CREATE_NEW_PROCESS_GROUP: the child can be sent CTRL_BREAK on its own
 	ctrlBreakEvent        = 1
 	processSetQuota       = 0x0100 // PROCESS_SET_QUOTA, with PROCESS_TERMINATE what AssignProcessToJobObject needs
 )
 
-// childAttrs puts each child in its own process group so a CTRL_BREAK reaches only that child.
-func childAttrs(cmd *exec.Cmd) {
-	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: createNewProcessGroup}
+// childAttrs puts each child in its own process group so a CTRL_BREAK reaches only that child. A child that takes no
+// part in the graceful stop (the tap) gets no console at all: a Break sent to the whole console (a user's Ctrl+Break,
+// a script) then cannot end it before the bot has saved through it (V on Windows 11, drill 2026-12-01 re-run).
+func childAttrs(cmd *exec.Cmd, noConsole bool) {
+	flags := uint32(createNewProcessGroup)
+	if noConsole {
+		flags |= detachedProcess
+	}
+	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: flags}
 }
 
 var (
@@ -90,12 +97,71 @@ func terminateProc(p *os.Process) error {
 	return nil
 }
 
-// securePath makes a file or folder private to the current user with icacls (Windows ignores the 0600 mode). Best
-// effort: a failure is not fatal because the user profile folders are private already.
+// securePath makes a file or folder private to the current user (Windows ignores the 0600 mode). The ACL is set with
+// SetNamedSecurityInfo and a PROTECTED dacl so no inherited entry survives (the icacls-only version left the inherited
+// Administrators entry on watch.token in the 2026-12-01 drill); icacls /inheritance:r is the fallback. Best effort: a
+// failure is not fatal because the user profile folders are private already.
 func securePath(path string, dir bool) {
+	if setPrivateACL(path, dir) == nil {
+		return
+	}
 	user := currentUser(os.Getenv)
 	if user == "" {
 		return
 	}
 	_ = exec.Command("icacls", aclArgs(path, user, dir)...).Run()
+}
+
+var (
+	advapi32                      = syscall.NewLazyDLL("advapi32.dll")
+	procConvertStringSD           = advapi32.NewProc("ConvertStringSecurityDescriptorToSecurityDescriptorW")
+	procGetSecurityDescriptorDacl = advapi32.NewProc("GetSecurityDescriptorDacl")
+	procSetNamedSecurityInfo      = advapi32.NewProc("SetNamedSecurityInfoW")
+)
+
+const (
+	seFileObject              = 1
+	daclSecurityInformation   = 0x4
+	protectedDaclSecurityInfo = 0x80000000
+	sddlRevision1             = 1
+	currentProcess            = syscall.Handle(^uintptr(0)) // the pseudo handle -1
+)
+
+func setPrivateACL(path string, dir bool) error {
+	var tok syscall.Token
+	if err := syscall.OpenProcessToken(currentProcess, syscall.TOKEN_QUERY, &tok); err != nil {
+		return err
+	}
+	defer tok.Close()
+	u, err := tok.GetTokenUser()
+	if err != nil {
+		return err
+	}
+	sid, err := u.User.Sid.String()
+	if err != nil {
+		return err
+	}
+	sddl, err := syscall.UTF16PtrFromString(aclSDDL(sid, dir))
+	if err != nil {
+		return err
+	}
+	var sd uintptr
+	if r, _, e := procConvertStringSD.Call(uintptr(unsafe.Pointer(sddl)), sddlRevision1, uintptr(unsafe.Pointer(&sd)), 0); r == 0 {
+		return fmt.Errorf("ConvertStringSecurityDescriptor: %w", e)
+	}
+	defer syscall.LocalFree(syscall.Handle(sd))
+	var present, defaulted uint32
+	var dacl uintptr
+	if r, _, e := procGetSecurityDescriptorDacl.Call(sd, uintptr(unsafe.Pointer(&present)), uintptr(unsafe.Pointer(&dacl)), uintptr(unsafe.Pointer(&defaulted))); r == 0 || present == 0 {
+		return fmt.Errorf("GetSecurityDescriptorDacl: %v", e)
+	}
+	p, err := syscall.UTF16PtrFromString(path)
+	if err != nil {
+		return err
+	}
+	// SetNamedSecurityInfo returns the Win32 error code itself, not a bool.
+	if r, _, _ := procSetNamedSecurityInfo.Call(uintptr(unsafe.Pointer(p)), seFileObject, daclSecurityInformation|protectedDaclSecurityInfo, 0, 0, dacl, 0); r != 0 {
+		return fmt.Errorf("SetNamedSecurityInfo: error %d", r)
+	}
+	return nil
 }
