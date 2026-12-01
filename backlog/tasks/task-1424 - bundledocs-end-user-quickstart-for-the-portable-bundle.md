@@ -1,10 +1,11 @@
 ---
 id: TASK-1424
 title: 'bundledocs: end-user quickstart for the portable bundle'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T00:28:00Z'
+updated_date: '2026-12-01T00:48:00Z'
 labels:
   - docs
   - chore

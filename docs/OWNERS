@@ -238,7 +238,6 @@ docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleaccess
 docs/standalone-bundle2.md  credit-runner  patchwire
 docs/standalone-container.md  credit-runner  ctrlauncher
-docs/standalone-quickstart.md  credit-runner  bundledocs
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
