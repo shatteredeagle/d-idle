@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/goals"
 )
@@ -393,5 +394,22 @@ func TestPoorHeroInTownLeavesToFarm(t *testing.T) {
 		g.r.Start(reach(14))
 		g.waitFor("left town to farm", func() bool { return g.r.Status().Character.AreaID != 1 && g.w.count("explore") > 0 })
 		g.finish()
+	}
+}
+
+func TestSkillBlockListsLearnedSkillsInIDOrder(t *testing.T) {
+	names := map[int]string{112: "Blessed Hammer", 97: "Smite"}
+	by := func(id int) *data.Skill {
+		if n, ok := names[id]; ok {
+			return &data.Skill{ID: id, Name: n}
+		}
+		return nil
+	}
+	got := skillBlock([]d2.Skill{{ID: 112, Level: 3}, {ID: 5, Level: 0}, {ID: 97, Level: 6}, {ID: 40, Level: 1}}, by)
+	if want := "id40=1,Smite=6,Blessed Hammer=3"; got != want {
+		t.Fatalf("got %q want %q", got, want)
+	}
+	if skillBlock(nil, by) != "" {
+		t.Fatal("empty block must be empty")
 	}
 }

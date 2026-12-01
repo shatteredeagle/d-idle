@@ -407,6 +407,68 @@
      "why": "skill Charge (move): the gap-closer line"
     }
    ]
+  },
+  {
+   "id": "loadout.paladin-hammerdin-clone",
+   "title": "Played-clone Paladin (clvl 20, lab corpus) plays the opt-in Hammerdin guide on, zero writes: Blessed Hammer learned at clvl 21 and cast, from the bot's own lines",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "pal-canary-clvl20"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    },
+    "build": "paladin_hammerdin_guide"
+   },
+   "budget": {
+    "virtual_min": 1400,
+    "wall_min": 720
+   },
+   "provenance": "No setup write: the hero is a byte-identical copy of a played save (lab corpus set pal-canary-clvl20, provenance played-clone), staged by pre.from_save before the d2d starts; the build is selected by trigger.build (levelerBuild file), not by a write. The clone's points were spent by the default table, so this is mechanics evidence about the Hammerdin table on a clone, not a fresh Hammerdin.",
+   "notes": "Card paladinhammer2 (TASK-1405 rerun). The first rerun (docs/probes/paladin-hammer-rerun-2026-11-30.md) never selected this build. The guide table spends a Blessed Hammer point at clvl 21 (8 at clvl 18, already past on the clone). Asserted: the build line, the skill block line after a spend naming Blessed Hammer, a Blessed Hammer kill. The clone gains about 60 to 100 XP per virtual minute; clvl 21 needs about 94k XP, so the run may end below clvl 21 (then the row is not judged on Hammer).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=paladin_hammerdin_guide",
+     "min": 1,
+     "why": "the bot played the selected Hammerdin table, not the default"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^skill block .*skills=.*Blessed Hammer=[1-9]",
+     "min": 1,
+     "why": "after a point spend the skill block shows Blessed Hammer learned (the bot's own skill block line)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Blessed Hammer\\b",
+     "min": 1,
+     "why": "Blessed Hammer cast: a kill while it was the last cast, from the bot's own combat kill line"
+    }
+   ]
   }
  ]
 }

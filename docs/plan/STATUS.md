@@ -183,14 +183,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- df5d84f39 12-01 01:06 `Merge agent/paladinhammer2: Merge branch 'main' into paladinhammer2` (paladinhammer2)
+- 51a5d3198 12-01 01:04 `Merge branch 'main' into paladinhammer2` (-)
+- f998ef147 12-01 01:00 `Merge agent/winfix: Merge branch 'main' into winfix` (winfix)
+- e5c3c3b23 12-01 00:59 `Merge branch 'main' into winfix` (-)
 - db4f4bae9 12-01 00:35 `Merge agent/windrill: Merge branch 'main' into windrill` (windrill)
 - 27f4f5571 12-01 00:33 `Merge branch 'main' into windrill` (-)
 - c02beb447 12-01 00:17 `Merge agent/snapfix: Merge branch 'main' into snapfix` (snapfix)
 - 4c539ba87 12-01 00:16 `Merge branch 'main' into snapfix` (-)
 - 9ab151833 12-01 00:14 `Merge agent/bundleargs: bundleargs: card owns the cmd/didlebundle directory (trailing slash for ownscheck)` (bundleargs)
 - 6a7c18a96 12-01 00:10 `Merge branch 'main' into bundleargs` (-)
-- 996f27bb5 12-01 00:01 `Merge agent/bundledrill3: Merge branch 'main' into bundledrill3` (bundledrill3)
-- 7226605fb 12-01 00:00 `Merge branch 'main' into bundledrill3` (-)
-- b9e9cf60e 11-30 23:54 `Merge agent/bundledrill2: bundledrill2: fill drill answers (TASK-1420)` (bundledrill2)
-- a39a6df8c 11-30 23:36 `Merge agent/sorcproof4: Merge branch 'main' into sorcproof4` (sorcproof4)
 <!-- statusgen:end -->
