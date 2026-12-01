@@ -81,7 +81,6 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcnew | proposed | - | `docs/probes/sorceress-newbuild-2026-11-30.md` | - |
-| sorcmerc | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/runner.go`<br>`internal/bot/roguclaim_test.go`<br>`docs/research/sorceress-merc-2026-12-01.md` | - |
 | standaloneupd | proposed | - | `docs/research/standalone-release-and-update-2026-12-01.md` | - |
 | didleversion | proposed | - | `cmd/didlebundle/`<br>`cmd/didlepack/`<br>`docs/standalone-bundle.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
