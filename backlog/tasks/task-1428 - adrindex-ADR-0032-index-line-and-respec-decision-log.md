@@ -1,10 +1,11 @@
 ---
 id: TASK-1428
 title: 'adrindex: ADR 0032 index line and respec decision log'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T02:56:00Z'
+updated_date: '2026-12-01T03:13:00Z'
 labels:
   - docs
   - chore
