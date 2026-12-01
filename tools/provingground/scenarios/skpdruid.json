@@ -165,7 +165,7 @@
     "wall_min": 150
    },
    "provenance": "CHEATED SETUP (user decision 2026-12-01, card skpdruid): level 30 and gold set by ledgered lab verbs before the run start, the points spent by the build table (hero_profile played, cmd skillpt). Mechanics only (does the skill cast); never evidence of balance, pace or what a played hero reaches. Writes after the start must be 0. Also given: a Tome of Town Portal, 30000 gold, max mana 235 (debug stat 9 and 8); CHEATED, mechanics only.",
-   "notes": "Card skpdruid. At clvl 30 the band casts Eruption first; Firestorm and Molten Boulder are fallbacks and are not asserted (the log reports them if they land). The table buys no Cyclone Armor and no summons, so those skills are not provable with this row.",
+   "notes": "Card skpdruid. At clvl 30 the band casts Eruption first; Firestorm and Molten Boulder are fallbacks and are not asserted (the log reports them if they land). The table buys no Cyclone Armor and no summons, so those skills are not provable with this row. Run 2026-12-01 (seed 11): Firestorm 1117 kills, Eruption 502, Molten Boulder 0 (fallback never reached); GREEN, writes after start 0, deaths 0.",
    "assert": [
     {
      "kind": "no_writes"
@@ -181,6 +181,12 @@
      "pattern": "^combat kill .*\\blast_skill=Eruption\\b",
      "min": 1,
      "why": "skill Eruption: a kill while it was the last cast (bot's combat kill line)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Firestorm\\b",
+     "min": 1,
+     "why": "skill Firestorm: a kill while it was the last cast"
     }
    ],
    "needs": []
