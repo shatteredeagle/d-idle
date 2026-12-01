@@ -80,6 +80,7 @@ func buildD2DStack(ctx context.Context, o options, be *d2denv.Backend, nv *nav.N
 	nv.Escape = tw.ToTown
 	nv.ClearCursor = tw.ClearCursor
 	wireTeleport(nv, cb, db)
+	wireTeleportByID(nv, rig.In.Skills, db)
 	lt := loot.New(rig.Env, nv)
 	tw.SetJudge(lt)
 
