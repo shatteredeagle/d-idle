@@ -1,10 +1,11 @@
 ---
 id: TASK-1440
 title: 'bundledrill3: second Linux bundle drill (libs, patch, LAN, sockets)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T04:55:00Z'
+updated_date: '2026-12-01T05:05:00Z'
 labels:
   - docs
   - probe
