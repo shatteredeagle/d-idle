@@ -163,6 +163,9 @@ func BuildPlan(in PlanInput) (Plan, error) {
 	env := append([]string(nil), in.BaseEnv...)
 	env = append(env,
 		"D2BOT_DATA="+in.L.Data,
+		// d2d honours this on every OS: saves in <data>/save, d2d.cfg and d2d.log beside it. Absolute, so the engine's
+		// working directory does not matter. V (fork components/userdir/userdir.hpp, tag didle-line-20261201).
+		"D2D_USER_DIR="+absPath(in.L.Data),
 		"XDG_CONFIG_HOME="+filepath.Join(in.L.Data, "config"),
 		"XDG_DATA_HOME="+filepath.Join(in.L.Data, "share"),
 		"D2D_SOCK="+sock, "D2D_BIN="+in.L.Daemon, "D2D_DATA="+in.Game, "D2BOT_GAMEDIR="+in.Game,
@@ -244,4 +247,11 @@ func (p Plan) addedEnv() [][2]string {
 		out = append(out, [2]string{k, v})
 	}
 	return out
+}
+
+func absPath(p string) string {
+	if a, err := filepath.Abs(p); err == nil {
+		return a
+	}
+	return p
 }

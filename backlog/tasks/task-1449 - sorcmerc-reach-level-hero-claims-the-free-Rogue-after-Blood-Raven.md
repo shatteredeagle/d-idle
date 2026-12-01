@@ -1,10 +1,11 @@
 ---
 id: TASK-1449
 title: 'sorcmerc: reach-level hero claims the free Rogue after Blood Raven'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T07:52:00Z'
+updated_date: '2026-12-01T08:33:00Z'
 labels:
   - bot
   - bot-fix

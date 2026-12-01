@@ -155,3 +155,40 @@ func TestReadPointDump(t *testing.T) {
 		t.Fatalf("%+v", o)
 	}
 }
+
+// reqTables adds a learn rule and prerequisites to the fake (skills.txt: Teleport needs Telekinesis, Blessed Hammer Holy Bolt).
+type reqTables struct{ fakeTables }
+
+var reqs = map[string][]string{"Teleport": {"Telekinesis"}, "Blessed Hammer": {"Holy Bolt"}}
+
+func (reqTables) Req(name string) []string { return reqs[name] }
+
+func (r *reqTables) Rule(string) leveler.Rule {
+	return func(name string, level int, lv map[string]int) bool {
+		for _, q := range reqs[name] {
+			if lv[q] == 0 {
+				return false
+			}
+		}
+		return true
+	}
+}
+
+// TASK-1459 / TASK-1127: a hero without quest points still gets a skill whose prerequisite the table tags with the Den
+// quest (Telekinesis for Teleport, Holy Bolt for Blessed Hammer). Before Requirer the plan dropped the prerequisite and
+// refused the skill: no Teleport hop for the CHEATED Sorceress, "main attack gets no point" for the Hammerdin.
+func TestPlayedHeroBuysQuestTaggedPrerequisite(t *testing.T) {
+	for _, c := range []struct{ class, build, skill, pre string }{
+		{"sorceress", "sorceress_blizzard_endgame90", "Teleport", "Telekinesis"},
+		{"sorceress", "sorceress_normal30", "Teleport", "Telekinesis"},
+		{"paladin", "paladin_hammerdin_guide", "Blessed Hammer", "Holy Bolt"},
+	} {
+		h, err := Resolve(Decl{Profile: Played, Class: c.class, Level: 30, Build: c.build}, &reqTables{})
+		if err != nil {
+			t.Fatalf("%s: %v", c.build, err)
+		}
+		if h.Skills[c.skill] < 1 || h.Skills[c.pre] != 1 {
+			t.Errorf("%s: %s %d, %s %d (skills %v)", c.build, c.skill, h.Skills[c.skill], c.pre, h.Skills[c.pre], h.Skills)
+		}
+	}
+}
