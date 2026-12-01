@@ -23,12 +23,14 @@ var entryOnlyEnv = map[string]string{
 
 // planOnlyEnv: set by the plan, not exported by the entrypoint.
 var planOnlyEnv = map[string]string{
-	"D2BOT_DATA":      "image ENV in Dockerfile.d2d",
-	"D2D_USER_DIR":    "the launcher bundle keeps heroes in <data>/save; the container uses XDG_CONFIG_HOME",
-	"XDG_CONFIG_HOME": "image ENV (the entrypoint only assigns it)",
-	"XDG_DATA_HOME":   "image ENV (the entrypoint only assigns it)",
-	"SDL_VIDEODRIVER": "image ENV",
-	"SDL_AUDIODRIVER": "U: the image sets ALSOFT_DRIVERS=null, not SDL_AUDIODRIVER",
+	"D2BOT_DATA":       "image ENV in Dockerfile.d2d",
+	"D2D_USER_DIR":     "the launcher bundle keeps heroes in <data>/save; the container uses XDG_CONFIG_HOME",
+	"DIDLE_BUNDLE_DIR": "bundle-only: selects the portable update adapter in d2bot; the container updates by image",
+	"DIDLE_DATA":       "bundle-only: the data folder for the update adapter",
+	"XDG_CONFIG_HOME":  "image ENV (the entrypoint only assigns it)",
+	"XDG_DATA_HOME":    "image ENV (the entrypoint only assigns it)",
+	"SDL_VIDEODRIVER":  "image ENV",
+	"SDL_AUDIODRIVER":  "U: the image sets ALSOFT_DRIVERS=null, not SDL_AUDIODRIVER",
 }
 
 // differentValue: same variable, value differs by design (fixed published ports and the container paths versus

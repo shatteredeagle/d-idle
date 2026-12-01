@@ -88,6 +88,23 @@ func TestPlanSetsUserDir(t *testing.T) {
 	}
 }
 
+func TestPlanSetsBundleUpdateEnv(t *testing.T) {
+	d, _, out, errb, game := setupMachine(t)
+	args := []string{"--game", game, "--name", "Zapp", "--class", "4", "--dry-run"}
+	if rc := run(context.Background(), args, d); rc != exitOK {
+		t.Fatalf("rc %d %s", rc, errb)
+	}
+	root := filepath.Dir(d.Exe)
+	for _, want := range []string{"DIDLE_BUNDLE_DIR=" + absPath(root), "DIDLE_DATA=" + absPath(filepath.Join(root, "data"))} {
+		if !strings.Contains(out.String(), want) {
+			t.Errorf("%q missing in\n%s", want, out)
+		}
+		if !filepath.IsAbs(strings.SplitN(want, "=", 2)[1]) {
+			t.Errorf("%s must be absolute", want)
+		}
+	}
+}
+
 func TestRunAcceptsVerifiedPatch(t *testing.T) {
 	d, _, out, errb, game := setupMachine(t)
 	writeFile(t, filepath.Join(game, "Patch_D2.mpq"), "MPQ\x1apatch-other", 0o644)
