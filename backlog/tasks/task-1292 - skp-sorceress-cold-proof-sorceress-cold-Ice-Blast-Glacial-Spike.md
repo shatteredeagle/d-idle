@@ -40,7 +40,7 @@ Done when: every castable skill above is GREEN (2 of 3 zero-write seeds) or has 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 scenario row(s) for the castable skills of sorceress/cold written and `d2scenario validate` passes
+- [x] #1 scenario row(s) for the castable skills of sorceress/cold written and `d2scenario validate` passes
 - [ ] #2 zero-write runs: writes after start 0 in every counted run, skill line present in 2 of 3 seeds
 - [ ] #3 docs/skill-proof-matrix.md regenerated (python3 -I tools/skillmatrix/gen.py --write)
 <!-- AC:END -->
