@@ -186,6 +186,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 158caaa03 12-01 08:11 `Merge agent/windrill3: Merge branch 'main' into windrill3` (windrill3)
+- bfb635b76 12-01 08:09 `Merge branch 'main' into windrill3` (-)
 - 5f4298e81 12-01 06:34 `Merge agent/selfupdate-design: selfupdate-design: backlog card TASK-1457` (selfupdate-design)
 - ac178964a 12-01 06:23 `Merge agent/bundleuserdir: TASK-1454: card state (DoD ticked, partial for the Windows drill)` (bundleuserdir)
 - 7c6fd4869 12-01 03:24 `Merge agent/didleversion: Merge branch 'main' into didleversion` (didleversion)
@@ -194,6 +196,4 @@
 - 8f07364bb 12-01 03:20 `Merge branch 'main' into standaloneupd` (-)
 - 9a4711923 12-01 03:11 `Merge agent/sorcmerc: Merge branch 'main' into sorcmerc` (sorcmerc)
 - 7dd86dd0b 12-01 03:10 `Merge branch 'main' into sorcmerc` (-)
-- b66501117 12-01 03:00 `Merge agent/sorcmana: Merge branch 'main' into sorcmana` (sorcmana)
-- 3d4f23b62 12-01 02:59 `Merge branch 'main' into sorcmana` (-)
 <!-- statusgen:end -->
