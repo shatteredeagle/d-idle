@@ -1,10 +1,11 @@
 ---
 id: TASK-1420
 title: 'bundledrill: first no-Docker run of the Linux portable bundle'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T23:57:00Z'
+updated_date: '2026-12-01T04:57:00Z'
 labels:
   - ops
   - drill
