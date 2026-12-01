@@ -1,10 +1,11 @@
 ---
 id: TASK-1432
 title: 'respecgate2: gold respec has no unlock gate (section 8 update)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:14:00Z'
+updated_date: '2026-12-01T03:22:00Z'
 labels:
   - docs
   - research
