@@ -1,7 +1,7 @@
 ---
 id: TASK-1427
 title: 'standaloneadr: ADR 0032 standalone app and respec decisions'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T01:25:00Z'
@@ -14,6 +14,7 @@ priority: medium
 ordinal: 666000
 card: "standaloneadr"
 branch: agent/standaloneadr
+result: "merged on origin/main; ADR 0032 written and indexed in docs/decisions.md. Docs only."
 lane: next
 ship: on
 evidence: "docs only: tools/ci/check.sh and ownscheck pass"

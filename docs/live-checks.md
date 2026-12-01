@@ -150,3 +150,7 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-1211 tabwire | #7 | Live: 2 h sandbox flip shows the vault fill line and placed records in GET /api/vault | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1287 autoallocgrad | #5 | Live check on a sandbox: pause, level up, points bank; resume spends | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1352 tomeid | #3 | live: Paladin clone rerun keeps the town portal count after fresh games | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-756 pgearned | #2 | Save portability of an earned save (U in the design): an earned save loads on another slot through pre.from_save | live run on a Proving Ground slot, per docs/process/proving-ground.md | open |
+| TASK-1107 act2night | #1 | drill.act2.duriel.stepexec: the bot plays (no 'campaign stalled' exit) in 2 of 3 runs | lab drill, three runs, per the card result | open |
+| TASK-1108 townnight | #1 | town.plan.one-visit logs 'town plan: route stops=' (fix is in internal/town/route.go, tests only) | lab scenario town.plan.one-visit | open |
+| TASK-1415 patchwire | #4 | Real patch download and d2d reading the installer through D2_PATCH_INSTALLER (fake-server tests only so far) | live run of the launcher with the patch option on, on a lab host | open |

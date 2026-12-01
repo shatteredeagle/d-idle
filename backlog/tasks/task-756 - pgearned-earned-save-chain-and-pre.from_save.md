@@ -1,7 +1,7 @@
 ---
 id: TASK-756
 title: 'pgearned: earned save chain and pre.from_save'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-21T04:51:00Z'
@@ -43,7 +43,7 @@ Design 6.3, 7 card 16. High risk. Design: docs/design/fable-review-2026-11-21/pr
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 pre.from_save loads an earned save
+- [x] #1 pre.from_save loads an earned save
 - [ ] #2 save portability verified (U in the design)
 - [x] #3 release needs at least 1 EARNED act run; CHEATED excluded from release notes (Q8, from the release after this card)
 <!-- AC:END -->

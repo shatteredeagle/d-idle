@@ -1,7 +1,7 @@
 ---
 id: TASK-1415
 title: 'patchwire: opt-in 1.14d patch download wired to the pinned vendor source and to d2d'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T23:10:00Z'
@@ -43,7 +43,7 @@ Why: TODO. Done when: TODO.
 - [x] #1 DefaultPatchSource from the internal/launch pin; DownloadPatch reuses launch.Fetch; hash mandatory
 - [x] #2 launcher passes the downloaded installer to d2d (D2_PATCH_INSTALLER)
 - [x] #3 fake-server tests: success, mismatch, size, resume, foreign redirect
-- [x] #4 live check: real download and d2d reading the installer (not done)
+- [ ] #4 live check: real download and d2d reading the installer (not done)
 <!-- AC:END -->
 
 ## Definition of Done
