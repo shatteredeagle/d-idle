@@ -141,11 +141,11 @@ jobs:
           lic=$(jq -r .licenses_dir release/fork-pins.json)
           rm -rf stage-lic && cp -r "$lic" stage-lic && rm -f stage-lic/README.txt
           [ -f stage-lic/GPL-3.0.txt ] || { echo "$lic/GPL-3.0.txt is missing: the owner supplies the licence texts (docs/self-update-didle.md)" >&2; exit 1; }
-          mkdir -p assets
+          mkdir -p didle-out
           for os in linux windows; do
             args=""
             for l in $(jq -r ".libs.$os[]" release/fork-pins.json); do args="$args --lib fork/$os-root/$l"; done
-            case $os in linux) ext=""; pk="--tar assets/didle-$VERSION-linux-x86_64.tar.gz" ;; windows) ext=".exe"; pk="--zip assets/didle-$VERSION-windows-x86_64.zip" ;; esac
+            case $os in linux) ext=""; pk="--tar didle-out/didle-$VERSION-linux-x86_64.tar.gz" ;; windows) ext=".exe"; pk="--zip didle-out/didle-$VERSION-windows-x86_64.zip" ;; esac
             # shellcheck disable=SC2086
             go run ./cmd/didlepack --os "$os" --out "bundle-$os/didle-$VERSION" --version "$VERSION" \
               --didle "out/$os/didle$ext" --d2bot "out/$os/d2bot$ext" --d2dview "out/$os/d2dview$ext" \
@@ -155,7 +155,7 @@ jobs:
               --bot-repo "https://github.com/$GITHUB_REPOSITORY" --bot-commit "$BOT_COMMIT" --bot-tag "$BOT_TAG" \
               $pk
           done
-          cp "bundle-linux/didle-$VERSION/SOURCE.txt" assets/SOURCE.txt
+          cp "bundle-linux/didle-$VERSION/SOURCE.txt" didle-out/SOURCE.txt
 
       - name: Build the manifest and the checksums (unsigned)
         env:
@@ -173,37 +173,37 @@ jobs:
           out/tools/didlemanifest build -version "$VERSION" -seq "$SEQ" -channel "$CHANNEL" \
             -min-from "$MIN_FROM" -data-schema "$DATA_SCHEMA" -notes "$(cat notes.txt)" \
             -bot "$BOT_TAG" -d2d "$FORK_TAG" -issued "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
-            -asset "linux/x86_64=assets/didle-$VERSION-linux-x86_64.tar.gz,$lin" \
-            -asset "windows/x86_64=assets/didle-$VERSION-windows-x86_64.zip,$win" \
-            -out assets/MANIFEST.json
-          ( cd assets && sha256sum "didle-$VERSION-linux-x86_64.tar.gz" "didle-$VERSION-windows-x86_64.zip" SOURCE.txt MANIFEST.json > SHA256SUMS )
+            -asset "linux/x86_64=didle-out/didle-$VERSION-linux-x86_64.tar.gz,$lin" \
+            -asset "windows/x86_64=didle-out/didle-$VERSION-windows-x86_64.zip,$win" \
+            -out didle-out/MANIFEST.json
+          ( cd didle-out && sha256sum "didle-$VERSION-linux-x86_64.tar.gz" "didle-$VERSION-windows-x86_64.zip" SOURCE.txt MANIFEST.json > SHA256SUMS )
 
       - name: Verify what was built (nothing is published here)
         env:
           VERSION: ${{ steps.meta.outputs.version }}
         run: |
           set -eu
-          ( cd assets && sha256sum -c SHA256SUMS )
-          out/tools/didlemanifest summary -in assets/MANIFEST.json
-          tar xzf "assets/didle-$VERSION-linux-x86_64.tar.gz" -C "$RUNNER_TEMP"
+          ( cd didle-out && sha256sum -c SHA256SUMS )
+          out/tools/didlemanifest summary -in didle-out/MANIFEST.json
+          tar xzf "didle-out/didle-$VERSION-linux-x86_64.tar.gz" -C "$RUNNER_TEMP"
           got=$("$RUNNER_TEMP/didle-$VERSION/didle" --version | head -n 1)
           case "$got" in *"$VERSION"*) ;; *) echo "didle --version says: $got" >&2; exit 1 ;; esac
-          unzip -l "assets/didle-$VERSION-windows-x86_64.zip" | grep -q "didle-$VERSION/didle.exe"
+          unzip -l "didle-out/didle-$VERSION-windows-x86_64.zip" | grep -q "didle-$VERSION/didle.exe"
           # sign and verify with a THROWAWAY key made here, only to prove the tool chain; the real key is never used in this job
           out/tools/d2sign keygen -dir "$RUNNER_TEMP/throwaway" -name t
-          out/tools/didlesign sign -key "$RUNNER_TEMP/throwaway/t.key" -in assets/MANIFEST.json -sig "$RUNNER_TEMP/throwaway/m.sig"
-          out/tools/didlesign verify -pub "$RUNNER_TEMP/throwaway/t.pub" -in assets/MANIFEST.json -sig "$RUNNER_TEMP/throwaway/m.sig"
+          out/tools/didlesign sign -key "$RUNNER_TEMP/throwaway/t.key" -in didle-out/MANIFEST.json -sig "$RUNNER_TEMP/throwaway/m.sig"
+          out/tools/didlesign verify -pub "$RUNNER_TEMP/throwaway/t.pub" -in didle-out/MANIFEST.json -sig "$RUNNER_TEMP/throwaway/m.sig"
           {
             echo "### Unsigned assets"
             echo '```'
-            cat assets/SHA256SUMS
+            cat didle-out/SHA256SUMS
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: didle-assets
-          path: assets/
+          path: didle-out/
           if-no-files-found: error
           retention-days: 14
 
@@ -228,29 +228,29 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
         with:
           name: didle-assets
-          path: assets
+          path: didle-out
       - name: Review summary (what the approver signed off on)
         run: |
-          go run ./cmd/didlemanifest summary -in assets/MANIFEST.json | tee -a "$GITHUB_STEP_SUMMARY"
+          go run ./cmd/didlemanifest summary -in didle-out/MANIFEST.json | tee -a "$GITHUB_STEP_SUMMARY"
           echo '--- SHA256SUMS' | tee -a "$GITHUB_STEP_SUMMARY"
-          cat assets/SHA256SUMS | tee -a "$GITHUB_STEP_SUMMARY"
+          cat didle-out/SHA256SUMS | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Require the embedded public key
         run: |
           ls internal/didleupdate/pubkeys/*.pub >/dev/null 2>&1 || { echo "no .pub in internal/didleupdate/pubkeys: nothing could verify this signature" >&2; exit 1; }
       - name: Sign
         env:
           DIDLE_RELEASE_SIGN_KEY: ${{ secrets.D2SIGN_PRIVATE_KEY }}
-        run: go run ./release/didlesign sign -key-env DIDLE_RELEASE_SIGN_KEY -in assets/MANIFEST.json
+        run: go run ./release/didlesign sign -key-env DIDLE_RELEASE_SIGN_KEY -in didle-out/MANIFEST.json
       - name: Verify against the committed public key(s) and the asset hashes
         run: |
           set -eu
           pubs=$(ls internal/didleupdate/pubkeys/*.pub | paste -sd, -)
-          go run ./release/didlesign verify -pub "$pubs" -in assets/MANIFEST.json
-          ( cd assets && sha256sum -c SHA256SUMS )
+          go run ./release/didlesign verify -pub "$pubs" -in didle-out/MANIFEST.json
+          ( cd didle-out && sha256sum -c SHA256SUMS )
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: didle-signed
-          path: assets/
+          path: didle-out/
           if-no-files-found: error
           retention-days: 14
 
@@ -265,8 +265,8 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
         with:
           name: didle-signed
-          path: assets
-      - name: Create the DRAFT release (never published here)
+          path: didle-out
+      - name: Create or refill the DRAFT release (never published here)
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
@@ -274,8 +274,25 @@ jobs:
           CHANNEL: ${{ needs.build.outputs.channel }}
         run: |
           set -eu
+          # Only the files the build and sign jobs made, at the top level; nothing else is a release asset.
+          files=""
+          for f in "didle-$VERSION-linux-x86_64.tar.gz" "didle-$VERSION-windows-x86_64.zip" SOURCE.txt MANIFEST.json MANIFEST.json.sig SHA256SUMS; do
+            [ -f "didle-out/$f" ] || { echo "missing release file didle-out/$f" >&2; exit 1; }
+            files="$files didle-out/$f"
+          done
+          n=$(find didle-out -maxdepth 1 -type f | wc -l)
+          [ "$n" = 6 ] || { echo "didle-out holds $n top-level files, expected 6" >&2; find didle-out -maxdepth 1 >&2; exit 1; }
           pre=""
           [ "$CHANNEL" = rc ] && pre="--prerelease"
-          # shellcheck disable=SC2086
-          gh release create "$TAG" assets/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft $pre \
-            --title "d.idle $VERSION" --notes "Draft. Read the asset list and MANIFEST.json before publishing."
+          # A release for this tag may exist (drafts are not found by tag lookup, so list): refill a draft, never touch a published one.
+          state=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName,isDraft --jq "map(select(.tagName==\"$TAG\"))[0].isDraft // \"none\"")
+          case "$state" in
+            none)
+              # shellcheck disable=SC2086
+              gh release create "$TAG" $files --repo "$GITHUB_REPOSITORY" --verify-tag --draft $pre \
+                --title "d.idle $VERSION" --notes "Draft. Read the asset list and MANIFEST.json before publishing." ;;
+            true)
+              # shellcheck disable=SC2086
+              gh release upload "$TAG" $files --repo "$GITHUB_REPOSITORY" --clobber ;;
+            *) echo "release $TAG exists and is published: refusing to touch it" >&2; exit 1 ;;
+          esac

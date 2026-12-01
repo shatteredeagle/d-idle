@@ -8,7 +8,7 @@ Trigger: push of a tag `didle-vX.Y.Z`, or manual dispatch with `tag` and `dry_ru
 
 1. `build` (no secrets, read-only token): checks `release/release.json` (`version` equals the tag), reads `release/fork-pins.json`, downloads the fork CI artifacts `d2d-Linux` and `d2d-Windows` of the pinned run, refuses unless that run is at the pinned commit, for the pinned tag and green. Builds `didle`, `d2bot`, `d2dview` for both systems (`-trimpath`, `CGO_ENABLED=0`, `-X main.bundleVersion=<ver> -X main.botCommit=<sha>`), assembles both bundles with `cmd/didlepack`, builds the unsigned `MANIFEST.json` with `cmd/didlemanifest`, writes `SHA256SUMS` and `SOURCE.txt`. Then verifies: `sha256sum -c`, `didlemanifest summary` (strict parse), `didle --version` of the Linux bundle, the Windows zip holds `didle.exe`, and a sign/verify round trip with a THROWAWAY key generated in the job (the real key is not used here).
 2. `sign` (environment `app-release`, required reviewer; skipped on a dry run): prints the manifest summary and checksums into the job summary, refuses when `internal/didleupdate/pubkeys/` holds no `.pub`, signs with `release/didlesign` from the secret `D2SIGN_PRIVATE_KEY` (only that one step sees it), verifies against the committed `.pub` files.
-3. `draft` (skipped on a dry run): `gh release create <tag> --draft` (and `--prerelease` for channel `rc`). It never publishes; a person reads the asset list and presses Publish.
+3. `draft` (skipped on a dry run): uploads exactly six top-level files from `didle-out/` (two bundles, `SOURCE.txt`, `MANIFEST.json`, `MANIFEST.json.sig`, `SHA256SUMS`); `gh release create <tag> --draft` (and `--prerelease` for channel `rc`) when no release exists, `gh release upload --clobber` when a DRAFT exists, a hard failure when the tag's release is already published. It never publishes; a person reads the asset list and presses Publish.
 
 `release/didlesign` exists because `cmd/d2sign sign` only accepts the container's schema-1 manifest and refuses the schema-2 one (V: it answers "neither a valid manifest nor a REVOKED document"). Same key files and signature format; tests in `release/didlesign/main_test.go`. Slice 1 or the coordinator may fold it into `d2sign` later.
 
@@ -25,6 +25,10 @@ Already done (since 2026-11-08): the environment `app-release` has a required re
 ## Fork pins
 
 `release/fork-pins.json` names the fork tag `didle-line-20261201`, commit `ecee7dc3bfcd33a6406329e421fb92e7ba82d3a3`, and the fork CI run 46634831605 whose artifacts are used. V (2026-12-01, `git ls-remote` and `gh api`): the tag points at that commit, the run is for it, artifacts `d2d-Linux` and `d2d-Windows` exist and each holds one archive with one folder. Fork artifacts expire after 90 days: re-run the fork CI on the tag and update `run_id`. To move to a new fork line, change tag, commit and run id together in one commit.
+
+Lesson (run 46749960094, V): the output directory must not be called `assets/`: the repo tracks `assets/branding/`, the `sign` job's checkout put it next to the downloaded artifact, and `gh release create assets/*` then failed on a directory. The jobs now use `didle-out/`, and the draft job names its six files.
+
+Re-run after a failed draft job without moving the tag: Actions, `didle-release`, Run workflow from `main` with `tag=didle-v0.1.0` and `dry_run=false`. It rebuilds, asks for the `sign` approval again, and refills the existing draft. U until run.
 
 ## Not checked without GitHub (U)
 
