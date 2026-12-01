@@ -1887,6 +1887,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - ctrlauncher: container calls didle plan, drift test (TASK-1423, merged 2026-11-30, acceptance 3 of 3): didle --dry-run --json (plan as JSON, tokens masked, one flag only qualifying --dry-run); drift_test.go compares the entrypoint tester profile (env, d2bot flags, d2dview flags) with BuildPlan with a reasoned allowlist ... <!--sg:agent/ctrlauncher-->
 - respecdesign: design the free Akara respec at build transitions (TASK-1425, merged 2026-11-30, acceptance 1 of 1): Design doc docs/design/respec-2026-11-30.md: schema, flow, builds, tests, effort, 8 decisions. Not verified live. <!--sg:agent/respecdesign-->
 - forkciwin: fork CI Windows MSVC failure diagnosis (TASK-1426, merged 2026-11-30, acceptance 1 of 1): Both Windows jobs fail only on tests/test_save_file.cpp (POSIX getpid/setenv/unsetenv, fork-only file); patch in the doc; not verified live, CI logs read only. <!--sg:agent/forkciwin-->
+- standaloneadr: ADR 0032 standalone app and respec decisions (TASK-1427, merged 2026-11-30, acceptance 1 of 1) <!--sg:agent/standaloneadr-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

@@ -170,9 +170,13 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+docs/adr/0001-container-end-goal-native-dev.md  credit-runner  standaloneadr
+docs/adr/0020-proving-ground-and-stat-skill-agency.md  credit-runner  standaloneadr
+docs/adr/0032-standalone-app.md  credit-runner  standaloneadr
 docs/away-drill.md  live-agent  awaydrill
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/decisions.md  credit-runner  decisions
+docs/decisions.md  credit-runner  standaloneadr
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3

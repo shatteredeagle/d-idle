@@ -33,6 +33,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 50 | 13 | 0 | 0 | 34 | 0 | 3 | 26% | 2026-12-01 | 3 | TASK-1415 patchwire, TASK-1416 bundleaccess, TASK-1422 forkci2 |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
+| m-24 Research and reviews | 52 | 37 | 0 | 0 | 11 | 0 | 3 | 71% | 2026-12-01 | 9 | TASK-1159 decisions, TASK-1378 sorcguides, TASK-1427 standaloneadr |
 | m-4 Find the fun | 91 | 75 | 0 | 0 | 1 | 0 | 7 | 82% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
 | m-5 Vault tabs | 33 | 8 | 0 | 0 | 24 | 0 | 1 | 24% | 2026-11-30 | 4 | TASK-1333 fam-vaulttabs |
 | m-6 Combat loadout | 23 | 15 | 0 | 0 | 8 | 0 | 0 | 65% | 2026-11-30 | 0 | - |
@@ -42,7 +43,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-17 Combat (legacy) | 85 | 63 | 0 | 0 | 10 | 0 | 11 | 74% | 2026-11-30 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 59 | 53 | 0 | 0 | 4 | 0 | 2 | 90% | 2026-11-30 | 3 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-21 Bot core and arbiter | 132 | 93 | 0 | 0 | 33 | 0 | 3 | 70% | 2026-11-30 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
-| m-24 Research and reviews | 51 | 37 | 0 | 0 | 11 | 0 | 2 | 73% | 2026-11-30 | 9 | TASK-1159 decisions, TASK-1378 sorcguides |
 | m-26 Skill proof | 30 | 3 | 0 | 0 | 5 | 0 | 22 | 10% | 2026-11-30 | 66 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1295 skp-amazon-default |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 15 | 0 | 0 | 21 | 0 | 0 | 42% | 2026-11-29 | 3 | - |

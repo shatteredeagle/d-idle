@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- standaloneadr: ADR 0032 stand-alone app and respec decisions <!--sg:agent/standaloneadr-->
 - forkciwin: card branch key <!--sg:agent/forkciwin-->
 - respecdesign: card result <!--sg:agent/respecdesign-->
 - Merge branch 'main' into ctrlauncher <!--sg:agent/ctrlauncher-->
