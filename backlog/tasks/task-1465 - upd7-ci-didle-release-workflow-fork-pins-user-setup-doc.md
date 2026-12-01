@@ -1,10 +1,11 @@
 ---
 id: TASK-1465
 title: 'upd7-ci: didle-release workflow, fork pins, user setup doc'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:01:00Z'
+updated_date: '2026-12-01T16:28:00Z'
 labels:
   - ops
   - feature
