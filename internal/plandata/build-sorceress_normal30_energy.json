@@ -1,0 +1,405 @@
+{
+ "build": "sorceress_normal30_energy",
+ "class": "sorceress",
+ "combat": "cold",
+ "mana_heavy": true,
+ "selector": "sorceress_normal30_energy",
+ "schema": "per-clvl allocation applied on level-up (clvl = new level). skills: skill points spent that level. Quest points (see quest_points) are spent immediately on top; unspent quest points follow 'quest_point_policy'.",
+ "respec": null,
+ "note": "VARIANT of sorceress_normal30 (user approved trying F1 of docs/research/sorceress-stall-clvl16-2026-12-01.md, 2026-12-01; trial doc docs/probes/sorceress-energy-trial-2026-12-01.md). Identical skills and rows; only the stats differ: clvl 5 to 16 spend 2 of the 5 stat points on Energy and 3 on Vitality (24 Energy points, base Energy 35, 2 mana per point so mana about 65 to about 115 by clvl 16 [S: kolbot buys energy interleaved with vitality, docs/research/awesome-diablo-mining-2-2026-11-12.md; U that it beats Vitality for this hero]). Opt-in by name (levelerBuild sorceress_normal30_energy); the default stays sorceress_normal30. Parent note: Community-standard order (user decision 2026-11-30, Option A; sources Icy Veins and Maxroll, D2R tables, no classic-only table found so classic differences are U; docs/research/sorc-guides-2026-11-30.md): Charged Bolt clvl 2-4 plus the Den point, Frost Nova at 6, Static Field at 7, Telekinesis 11, Frozen Armor 12, Charged Bolt as the main attack to clvl 20, Teleport 18, Ice Bolt 21, Ice Blast 22, Glacial Spike 23, Blizzard from 24, the two Izual points on Glacial Spike (a Blizzard synergy; Blizzard itself is capped at clvl-23 points), no Warmth, no Energy Shield, Vitality-first stats as before. Nova is NOT bought: no combat profile names it, so combat.Playable is false (the points desk labels it unsupported) and the guides' Nova rows 12-20 are Charged Bolt instead (the doc's fallback); Nova is also unlock-gated until Andariel. Re-point those rows to Nova when a profile band and stance for it exist. Frost Nova is experimental on d2d (docs/capabilities.md); Lightning, Chain Lightning and charges are never bought. The planner cannot hold a point and the buildfile export has no quest-only row, so the clvl 5 point the guides save is spent on Charged Bolt (row 5 has two Charged Bolt points) and Static Field follows Frost Nova at 7; there is no respec (respec null), so Blizzard takes the points the guides spend on Nova before their respec. Rows are a priority list: the leveler spends a point on the next row it may legally take. Combat line: profile sorceress/cold. Selected by name (levelerBuild sorceress_normal30), the default of a fresh Sorceress (leveler.SelectBuild).",
+ "rows": [
+  {
+   "clvl": 2,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 3,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 4,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 5,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    },
+    {
+     "skill": "Charged Bolt",
+     "points": 1,
+     "quest": "den_of_evil"
+    }
+   ]
+  },
+  {
+   "clvl": 6,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Frost Nova",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 7,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Static Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 8,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 9,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 10,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 11,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Telekinesis",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 12,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Frozen Armor",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 13,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 14,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 15,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 16,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 2,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 17,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 18,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Teleport",
+     "points": 1
+    },
+    {
+     "skill": "Charged Bolt",
+     "points": 1,
+     "quest": "radament"
+    }
+   ]
+  },
+  {
+   "clvl": 19,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 20,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 21,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Ice Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 22,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Ice Blast",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 23,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Glacial Spike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 24,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blizzard",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 25,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blizzard",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 26,
+   "strength": 3,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blizzard",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 27,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blizzard",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 28,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blizzard",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 29,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blizzard",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 30,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blizzard",
+     "points": 1
+    },
+    {
+     "skill": "Glacial Spike",
+     "points": 2,
+     "quest": "izual"
+    }
+   ]
+  }
+ ],
+ "tags": " User decision 2026-11-30 Option A (community-standard order, docs/research/sorc-guides-2026-11-30.md). CONSENSUS Icy Veins and Maxroll for rows 2-11, 18 and 24; the Frozen Armor row (12) follows Maxroll (11), Ice Bolt/Ice Blast/Glacial Spike 21-23 follow Icy Veins. Nova rows replaced by Charged Bolt (not Playable on d2d). U: classic 1.14d differences, one-point Blizzard strength at clvl 24. Variant: energy trial."
+}
