@@ -463,6 +463,10 @@ func TestRunRefusals(t *testing.T) {
 	if rc := run(ctx, []string{"--game", game, "--name", "Zapp", "--class", "1", "--ignore-version", "--check"}, d); rc != exitOK {
 		t.Errorf("--ignore-version --check: rc %d", rc)
 	}
+	// checking the folder needs no hero name or class
+	if rc := run(ctx, []string{"--game", game, "--ignore-version", "--check"}, d); rc != exitOK {
+		t.Errorf("--check without --name and --class: rc %d %s", rc, errb)
+	}
 	if fr.events() != "" {
 		t.Errorf("a refused start launched %s", fr.events())
 	}

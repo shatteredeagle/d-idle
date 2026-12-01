@@ -8,6 +8,16 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into snapfix <!--sg:agent/snapfix-->
+- bundleargs: card owns the cmd/didlebundle directory (trailing slash for ownscheck) <!--sg:agent/bundleargs-->
+- Merge branch 'main' into bundledrill3 <!--sg:agent/bundledrill3-->
+- bundledrill2: fill drill answers (TASK-1420) <!--sg:agent/bundledrill2-->
+- Merge branch 'main' into sorcproof4 <!--sg:agent/sorcproof4-->
+- Merge branch 'main' into respec5 <!--sg:agent/respec5-->
+- Merge branch 'main' into respec4 <!--sg:agent/respec4-->
+- Merge branch 'main' into winwatchdog <!--sg:agent/winwatchdog-->
+- Merge branch 'main' into respec3b <!--sg:agent/respec3b-->
+- respec2b: card branch key, design doc section 10 <!--sg:agent/respec2b-->
 - respec1b: review fixes (B1 design 9, H2 paladin step test, M1 rows after respec checked, M2 export note, L1, card Why) <!--sg:agent/respec1b-->
 - Merge branch 'main' into cardsweep3b <!--sg:agent/cardsweep3b-->
 - respecgate2: gold respec has no unlock gate (design section 8) <!--sg:agent/respecgate2-->

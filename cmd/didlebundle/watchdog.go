@@ -165,16 +165,20 @@ func parseStat(s string) (comm string, ppid int, ok bool) {
 }
 
 // ProcWatch builds the production watchdog for a bot process: on Linux it reads /proc, elsewhere there is nothing to
-// sample and Watch returns at once (macOS and Windows get their own sampler with their slices). limit 0 turns it off.
+// sample and Watch returns at once (macOS gets its own sampler with its slice; Windows uses SnapshotSampler). limit 0 turns it off.
 func ProcWatch(limit uint64, logf func(string, ...any)) func(ctx context.Context, bot Proc) {
 	return func(ctx context.Context, bot Proc) {
 		pp, ok := bot.(Pidder)
-		if !ok || limit == 0 || !procAvailable() {
+		if !ok || limit == 0 {
+			return
+		}
+		sample := platformSampler(pp.Pid())
+		if sample == nil {
 			return
 		}
 		Watch(ctx, WatchOpts{
 			Limit: limit, Logf: logf,
-			Sample: EngineSampler(os.DirFS("/proc"), pp.Pid(), "d2d", os.Getpagesize()),
+			Sample: sample,
 			Kill: func(pid int) error {
 				p, err := os.FindProcess(pid)
 				if err != nil {
@@ -186,7 +190,45 @@ func ProcWatch(limit uint64, logf func(string, ...any)) func(ctx context.Context
 	}
 }
 
-func procAvailable() bool {
-	_, err := os.Stat("/proc/self/stat")
-	return err == nil
+// ProcInfo is one row of a process snapshot (Windows: Toolhelp32 plus GetProcessMemoryInfo; tests: a literal).
+type ProcInfo struct {
+	Pid, Ppid int
+	Name      string // image name, ".exe" optional
+	RSS       uint64 // working set in bytes
+}
+
+// SnapshotSampler is EngineSampler for platforms without procfs: the engine is the process named engine (case and
+// ".exe" ignored) that descends from rootPid; the biggest wins. The policy (limit, strikes) stays in Watch.
+func SnapshotSampler(snap func() ([]ProcInfo, error), rootPid int, engine string) func() (uint64, int, bool) {
+	return func() (uint64, int, bool) {
+		list, err := snap()
+		if err != nil {
+			return 0, 0, false
+		}
+		ppid := make(map[int]int, len(list))
+		for _, p := range list {
+			ppid[p.Pid] = p.Ppid
+		}
+		descends := func(pid int) bool {
+			for i := 0; i < 64 && pid > 0; i++ {
+				pid = ppid[pid]
+				if pid == rootPid {
+					return true
+				}
+			}
+			return false
+		}
+		var best uint64
+		bestPid := 0
+		for _, p := range list {
+			name := strings.TrimSuffix(strings.ToLower(p.Name), ".exe")
+			if name != engine || !descends(p.Pid) {
+				continue
+			}
+			if bestPid == 0 || p.RSS > best {
+				best, bestPid = p.RSS, p.Pid
+			}
+		}
+		return best, bestPid, bestPid != 0
+	}
 }

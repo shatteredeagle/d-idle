@@ -183,14 +183,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 821d7c941 11-30 22:35 `Merge agent/respec1b: respec1b: review fixes (B1 design 9, H2 paladin step test, M1 rows after respec checked, M2 export note, L1, card Why)` (respec1b)
-- dd7a78894 11-30 22:22 `Merge agent/cardsweep3b: Merge branch 'main' into cardsweep3b` (cardsweep3b)
-- 91a12c06d 11-30 22:20 `Merge branch 'main' into cardsweep3b` (-)
-- 0ab94fcde 11-30 22:17 `Merge agent/respecgate2: respecgate2: gold respec has no unlock gate (design section 8)` (respecgate2)
-- 541385165 11-30 22:09 `Merge agent/respecgold: Merge branch 'main' into respecgold` (respecgold)
-- 4d5f95597 11-30 22:08 `Merge branch 'main' into respecgold` (-)
-- 4ed0a3895 11-30 22:08 `Merge agent/adrindex: Merge branch 'main' into adrindex` (adrindex)
-- cc8a735a5 11-30 22:06 `Merge branch 'main' into adrindex` (-)
-- 8933286d7 11-30 22:03 `Merge agent/lanefilter: Merge branch 'main' into lanefilter` (lanefilter)
-- 298177630 11-30 22:02 `Merge branch 'main' into lanefilter` (-)
+- c02beb447 12-01 00:17 `Merge agent/snapfix: Merge branch 'main' into snapfix` (snapfix)
+- 4c539ba87 12-01 00:16 `Merge branch 'main' into snapfix` (-)
+- 9ab151833 12-01 00:14 `Merge agent/bundleargs: bundleargs: card owns the cmd/didlebundle directory (trailing slash for ownscheck)` (bundleargs)
+- 6a7c18a96 12-01 00:10 `Merge branch 'main' into bundleargs` (-)
+- 996f27bb5 12-01 00:01 `Merge agent/bundledrill3: Merge branch 'main' into bundledrill3` (bundledrill3)
+- 7226605fb 12-01 00:00 `Merge branch 'main' into bundledrill3` (-)
+- b9e9cf60e 11-30 23:54 `Merge agent/bundledrill2: bundledrill2: fill drill answers (TASK-1420)` (bundledrill2)
+- a39a6df8c 11-30 23:36 `Merge agent/sorcproof4: Merge branch 'main' into sorcproof4` (sorcproof4)
+- bf7014126 11-30 23:34 `Merge branch 'main' into sorcproof4` (-)
+- d22eb5fc7 11-30 23:21 `Merge agent/respec5: Merge branch 'main' into respec5` (respec5)
 <!-- statusgen:end -->

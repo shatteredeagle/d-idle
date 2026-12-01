@@ -25,7 +25,11 @@ func TestCheckDryRunNeverPrompt(t *testing.T) {
 			t.Errorf("%s prompted: reads %d out %q", flag, in.reads, out)
 		}
 		e := errb.String()
-		if !strings.Contains(e, "missing: the game folder") || !strings.Contains(e, "missing: the hero name") || strings.Count(e, "\n") != 2 {
+		wantLines := 2 // --check validates the folder only: no hero sentence
+		if flag == "--check" {
+			wantLines = 1
+		}
+		if !strings.Contains(e, "missing: the game folder") || strings.Contains(e, "missing: the hero name") != (flag != "--check") || strings.Count(e, "\n") != wantLines {
 			t.Errorf("%s: one sentence per missing item expected:\n%s", flag, e)
 		}
 		if fr.events() != "" {

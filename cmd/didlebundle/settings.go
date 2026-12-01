@@ -59,6 +59,18 @@ func SaveSettings(file string, s Settings) error {
 // Validate normalises the settings and says what is missing. An empty access means loopback: a fresh config never
 // listens beyond this computer.
 func (s Settings) Validate() (Settings, error) {
+	s, err := s.ValidateFolder()
+	if err != nil {
+		return s, err
+	}
+	if err := ValidName(s.Name); err != nil {
+		return s, err
+	}
+	return s, nil
+}
+
+// ValidateFolder is Validate without the hero: what checking the game folder needs (--check names no hero or class).
+func (s Settings) ValidateFolder() (Settings, error) {
 	if s.Access == "" {
 		s.Access = AccessLoopback
 	}
@@ -73,19 +85,17 @@ func (s Settings) Validate() (Settings, error) {
 	if s.Game == "" {
 		return s, errors.New("no game folder: pass --game with the folder of your classic Diablo II 1.14d install")
 	}
-	if err := ValidName(s.Name); err != nil {
-		return s, err
-	}
 	return s, nil
 }
 
-// Missing lists, one sentence each, what a start cannot do without and the settings lack (game folder, hero name).
-func (s Settings) Missing() []string {
+// Missing lists, one sentence each, what a start cannot do without and the settings lack (game folder, and the hero
+// name unless only the folder is being checked).
+func (s Settings) Missing(needHero bool) []string {
 	var m []string
 	if s.Game == "" {
 		m = append(m, "the game folder; pass --game with the folder of your classic Diablo II 1.14d install, or run didle once without --check to answer the first-run questions")
 	}
-	if s.Name == "" {
+	if needHero && s.Name == "" {
 		m = append(m, "the hero name; pass --name (2 to 15 letters), or run didle once without --check to answer the first-run questions")
 	}
 	return m

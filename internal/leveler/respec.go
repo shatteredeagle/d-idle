@@ -141,6 +141,8 @@ type RespecDecision struct {
 	// Ask: a step is due and the token is open but the agency rule (locked build, Auto-spend on) is not met; the caller
 	// raises a Needs-you question instead of acting (design 3.5).
 	Ask bool
+	// Due is the step behind Ask (nil otherwise), for the Needs-you text (RespecAskText).
+	Due *RespecStep
 	// Why is a short reason when Step is nil (empty when nothing is configured).
 	Why string
 }
@@ -170,7 +172,7 @@ func (b *Build) NextRespec(st RespecState) RespecDecision {
 		case !st.TokenOpen:
 			d.Why = "token not open"
 		case !st.Locked || !st.AutoSpend:
-			d.Why, d.Ask = "needs a locked build with Auto-spend on", true
+			d.Why, d.Ask, d.Due = "needs a locked build with Auto-spend on", true, &b.RespecSteps[i]
 		default:
 			d.Step = &b.RespecSteps[i]
 			d.Why = ""

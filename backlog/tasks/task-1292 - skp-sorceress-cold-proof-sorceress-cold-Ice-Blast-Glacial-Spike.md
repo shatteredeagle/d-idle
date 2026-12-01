@@ -13,7 +13,7 @@ dependencies: []
 priority: high
 ordinal: 597000
 card: "skp-sorceress-cold"
-branch: agent/skillmatrix
+branch: agent/sorcproof4
 lane: next
 ship: on
 evidence: "scenario rows for sorceress/cold; GREEN in 2 of 3 zero-write runs"
@@ -25,6 +25,7 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
+result: "Rerun of loadout.sorceress-example-fresh seeds 11-13 on main (link-wait, points-not-spent): final clvl 16/16/17, writes after start 0, not GREEN; Teleport not reached (needs clvl 18), nothing new promoted; docs/probes/sorceress-proof-2026-11-29.md section 10. Verified live (lab, zero-write)."
 ---
 
 ## Description

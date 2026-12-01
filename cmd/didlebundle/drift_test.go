@@ -207,7 +207,9 @@ func TestEntrypointDriftFlags(t *testing.T) {
 
 	bot := entryFlags(script, `args="`, `[ -z "$mflag" ] || args`, `|| args=`)
 	pbot := planFlags(lock.Bot.Args)
-	delete(pbot, "--lockstep") // the value of --d2d-args, set from D2D_MODE in the entrypoint
+	// --d2d-args is one word: the entrypoint sets it from D2D_MODE; the bundle's engine flags are checked below.
+	delete(pbot, "--lockstep "+D2DArgs)
+	delete(pbot, D2DArgs)
 	for f, v := range bot {
 		pv, ok := pbot[f]
 		if !ok {
@@ -223,6 +225,17 @@ func TestEntrypointDriftFlags(t *testing.T) {
 	for f := range pbot {
 		if _, ok := bot[f]; !ok {
 			t.Errorf("DRIFT: the launcher passes d2bot %s, the entrypoint does not", f)
+		}
+	}
+
+	// The engine flags differ from the sandbox by decision (2026-12-01): the bundle ships the verbs and never
+	// --vault-pay (the sandbox profile keeps it) or --lab-verbs.
+	if D2DArgs != "--item-verbs --vault-verbs" {
+		t.Errorf("bundle d2d args %q, want the item and vault verbs", D2DArgs)
+	}
+	for _, f := range []string{"--vault-pay", "--lab-verbs"} {
+		if strings.Contains(strings.Join(live.Bot.Args, " "), f) {
+			t.Errorf("the bundle passes %s", f)
 		}
 	}
 

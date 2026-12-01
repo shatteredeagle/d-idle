@@ -128,6 +128,14 @@ type Settings struct {
 	// names the Rev it was made against and a stale one is refused.
 	Paused bool `json:"autoSpendPaused,omitempty"`
 	Rev    int  `json:"rev,omitempty"`
+	// Free Akara respec (docs/design/respec-2026-11-30.md section 3; the game's quest flag is read, never written).
+	// ActiveTable is the respec target table the hero follows after the reset ("" = the locked or configured source);
+	// FreeRespecs maps a difficulty to "done" or "missed" (absent = unused); RespecIntent is written before the first
+	// click and cleared when the spend phase starts, so a crash resumes. Respecs above stays the PAID gold counter and
+	// is never touched by the free respec (D7).
+	ActiveTable  string            `json:"activeTable,omitempty"`
+	FreeRespecs  map[string]string `json:"freeRespecs,omitempty"`
+	RespecIntent *RespecIntent     `json:"respecIntent,omitempty"`
 }
 
 // Store reads and writes Settings; safe for concurrent use.
@@ -253,6 +261,7 @@ func (s *Store) ClearBuild(now time.Time) error {
 	_, err := s.update(func(c *Settings) bool {
 		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt, c.Changed = "", false, 0, time.Time{}, now
 		c.Plan, c.PlanAtLevel = "", 0
+		c.ActiveTable, c.RespecIntent = "", nil // FreeRespecs stays: the game's token of that difficulty is spent
 		c.Respecs++
 		return true
 	})

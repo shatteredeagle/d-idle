@@ -83,6 +83,13 @@ func (r *Runner) runGoal(ctx context.Context, snap *d2.Snapshot, c control) bool
 	if inTown && (r.gearStep(ctx, snap, c) || (c.spec.camp == nil && r.claimStep(ctx, snap, c))) {
 		return true
 	}
+	if inTown {
+		if acted, hold := r.respecStep(ctx, snap, c); acted {
+			return true
+		} else if hold {
+			return false // a respec spend is unfinished: stay in town
+		}
+	}
 	// After the town chores, not before: a save point that fired first re-entered the game with the purse unspent and the
 	// tome empty (Gate 2 seed 13, docs/gate2loop.md).
 	if inTown && r.savePointStep(ctx, snap, c) {

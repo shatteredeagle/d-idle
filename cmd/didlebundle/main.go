@@ -181,7 +181,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	}
 	// --check and --dry-run never ask: they say what is missing, one sentence per item.
 	if *check || *dry {
-		if m := set.Missing(); len(m) > 0 {
+		if m := set.Missing(!*check); len(m) > 0 {
 			for _, s := range m {
 				fmt.Fprintf(d.Stderr, "didle: missing: %s\n", s)
 			}
@@ -201,7 +201,12 @@ func run(ctx context.Context, args []string, d deps) int {
 			return fail(exitFail, "cannot save the settings: %v", err)
 		}
 	}
-	if set, err = set.Validate(); err != nil {
+	if *check {
+		set, err = set.ValidateFolder()
+	} else {
+		set, err = set.Validate()
+	}
+	if err != nil {
 		return fail(exitSetup, "%v", err)
 	}
 	rep := CheckGame(os.DirFS(set.Game), tables)
