@@ -1,10 +1,11 @@
 ---
 id: TASK-1443
 title: 'winfix: Windows hero save on stop, token ACL, dir fsync'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T05:51:00Z'
+updated_date: '2026-12-01T06:15:00Z'
 labels:
   - bot
   - bug
