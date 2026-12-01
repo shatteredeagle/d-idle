@@ -40,16 +40,12 @@
 | fid-fixtures | proposed | - | `docs/probes/test-characters.md` | - |
 | h1baseline | proposed | - | `docs/probes/h1-baseline.md` | - |
 | qdensity | proposed | - | `internal/decide/variants.go`<br>`internal/decide/variants_test.go`<br>`docs/t0-variants.md` | - |
-| act2night | proposed | - | `internal/bot/`<br>`tools/provingground/scenarios/stepexec-act2chunks.json` | - |
-| townnight | proposed | - | `internal/town/`<br>`internal/supply/`<br>`tools/provingground/scenarios/townplan.json` | - |
 | h3verdict | proposed | - | `docs/probes/h3-verdict.md` | - |
 | missilekind | proposed | - | `internal/combat/`<br>`internal/d2/`<br>`tools/provingground/scenarios/evidence.json` | - |
 | amazonbow | proposed | - | `internal/plandata/`<br>`internal/bot/`<br>`tools/provingground/scenarios/amazon-assassin.json` | - |
 | auraoffclass | proposed | - | `internal/bot/` | - |
 | designbrief | proposed | - | `docs/research/design-brief-v1.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
-| d2tools | proposed | - | `docs/research/d2-tooling-landscape-2026-11-28.md` | - |
-| decisions | proposed | - | `docs/decisions.md`<br>`docs/process/test-heroes.md`<br>`docs/probes/test-characters.md` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
@@ -85,10 +81,6 @@
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
 | sorcguides | proposed | - | `docs/research/sorc-guides-2026-11-30.md` | - |
-| patchwire | proposed | - | `cmd/didlebundle/patchwire.go`<br>`cmd/didlebundle/patchwire_test.go`<br>`cmd/didlebundle/patchdl.go`<br>`cmd/didlebundle/patchdl_test.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/main.go`<br>`docs/standalone-bundle2.md` | - |
-| bundleaccess | proposed | - | `cmd/didlebundle/access.go`<br>`cmd/didlebundle/access_test.go`<br>`cmd/didlebundle/settings.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/bundle_test.go`<br>`cmd/didlebundle/run_test.go`<br>`docs/standalone-bundle.md` | - |
-| forkci2 | proposed | - | `docs/research/fork-ci-diagnosis2-2026-11-30.md` | - |
-| standaloneadr | proposed | - | `docs/adr/0032-standalone-app.md`<br>`docs/decisions.md`<br>`docs/adr/0001-container-end-goal-native-dev.md`<br>`docs/adr/0020-proving-ground-and-stat-skill-agency.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -136,7 +128,6 @@
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
 | fid-probe-regen-speed | deferred | - | `docs/probes/fid/fid-probe-regen-speed.md` | - |
 | mgonejob | proposed | - | `docs/process/pg-ops-mgonejob.md` | - |
-| pgearned | proposed | - | `internal/scenario/earned.go`<br>`tools/provingground/earned`<br>`internal/scenario/earned_test.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/ledger.go`<br>`internal/scenario/result.go`<br>`internal/scenario/pgpage.go`<br>`cmd/d2scenario/validate.go`<br>`cmd/d2scenario/ledger.go`<br>`cmd/d2scenario/main_test.go`<br>`tools/provingground/scenarios/cain.json`<br>`docs/process/proving-ground.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -193,6 +184,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 153e65401 11-30 22:00 `Merge agent/cardsweep2: cardsweep2: close or park 10 next-lane cards whose work is merged; live-only boxes to docs/live-checks.md` (cardsweep2)
 - 751d77a25 11-30 20:30 `Merge agent/standaloneadr: standaloneadr: ADR 0032 stand-alone app and respec decisions` (standaloneadr)
 - b2055cccf 11-30 20:21 `Merge agent/forkciwin: forkciwin: card branch key` (forkciwin)
 - d47b1cb88 11-30 20:03 `Merge agent/respecdesign: respecdesign: card result` (respecdesign)
@@ -202,5 +194,4 @@
 - eab547cca 11-30 19:35 `Merge branch 'main' into bundledocs` (-)
 - d3db2435b 11-30 19:33 `Merge agent/forkci2: forkci2: fork CI diagnosis round 2` (forkci2)
 - 1ea9be302 11-30 19:10 `Merge agent/bundlefix: Merge branch 'main' into bundlefix` (bundlefix)
-- cb1637a89 11-30 19:08 `Merge branch 'main' into bundlefix` (-)
 <!-- statusgen:end -->

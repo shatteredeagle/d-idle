@@ -1888,6 +1888,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - respecdesign: design the free Akara respec at build transitions (TASK-1425, merged 2026-11-30, acceptance 1 of 1): Design doc docs/design/respec-2026-11-30.md: schema, flow, builds, tests, effort, 8 decisions. Not verified live. <!--sg:agent/respecdesign-->
 - forkciwin: fork CI Windows MSVC failure diagnosis (TASK-1426, merged 2026-11-30, acceptance 1 of 1): Both Windows jobs fail only on tests/test_save_file.cpp (POSIX getpid/setenv/unsetenv, fork-only file); patch in the doc; not verified live, CI logs read only. <!--sg:agent/forkciwin-->
 - standaloneadr: ADR 0032 standalone app and respec decisions (TASK-1427, merged 2026-11-30, acceptance 1 of 1) <!--sg:agent/standaloneadr-->
+- cardsweep2: close merged cards, reap_stale keeps merged work (TASK-1414, merged 2026-11-30, acceptance 2 of 2): 49 merged cards (To Do, Proposed, In Progress, Queued with merge commit on origin/main and a filled result or all boxes ticked) set Done, 45 of them partial: true with a reason for the open box; cards with no ticked box and no result left alone. ... <!--sg:agent/cardsweep2-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
