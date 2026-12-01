@@ -1,7 +1,7 @@
 ---
 id: TASK-1422
 title: 'forkci2: fork CI diagnosis round 2 (Android, D2Vita failures)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T00:07:00Z'
@@ -14,6 +14,7 @@ ordinal: 663000
 card: "forkci2"
 no_milestone: "follow-up of the fork CI diagnosis"
 branch: agent/forkci2
+result: "merged on origin/main; docs/research/fork-ci-diagnosis2-2026-11-30.md lists failing jobs with class and carries the recommended patch as a diff. Docs only."
 lane: next
 ship: on
 evidence: docs-only research doc, no runtime effect
@@ -33,8 +34,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Doc lists each failing job with first error and class
-- [ ] #2 Doc carries the recommended patch as a diff
+- [x] #1 Doc lists each failing job with first error and class
+- [x] #2 Doc carries the recommended patch as a diff
 <!-- AC:END -->
 
 ## Definition of Done

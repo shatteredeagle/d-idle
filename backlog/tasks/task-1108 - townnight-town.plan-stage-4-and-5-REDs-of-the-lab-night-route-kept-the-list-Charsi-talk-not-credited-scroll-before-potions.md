@@ -1,7 +1,7 @@
 ---
 id: TASK-1108
 title: 'townnight: town.plan stage 4 and 5 REDs of the lab night (route kept the list, Charsi talk not credited, scroll before potions)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:19:00Z'
