@@ -1,10 +1,11 @@
 ---
 id: TASK-1471
 title: 'relkey2: bundle reuses the updater signing key'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:35:00Z'
+updated_date: '2026-12-01T16:52:00Z'
 labels:
   - ops
   - chore

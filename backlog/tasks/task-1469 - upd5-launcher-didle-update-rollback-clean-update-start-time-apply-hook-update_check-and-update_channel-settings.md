@@ -1,10 +1,13 @@
 ---
 id: TASK-1469
-title: 'upd5-launcher: didle --update/--rollback/--clean-update, start-time apply hook, update_check and update_channel settings'
-status: Proposed
+title: >-
+  upd5-launcher: didle --update/--rollback/--clean-update, start-time apply
+  hook, update_check and update_channel settings
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:21:00Z'
+updated_date: '2026-12-01T16:52:00Z'
 labels:
   - bot
   - feature
