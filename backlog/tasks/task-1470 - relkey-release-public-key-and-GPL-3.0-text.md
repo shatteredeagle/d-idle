@@ -1,10 +1,11 @@
 ---
 id: TASK-1470
 title: 'relkey: release public key and GPL-3.0 text'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:23:00Z'
+updated_date: '2026-12-01T16:52:00Z'
 labels:
   - ops
   - chore
