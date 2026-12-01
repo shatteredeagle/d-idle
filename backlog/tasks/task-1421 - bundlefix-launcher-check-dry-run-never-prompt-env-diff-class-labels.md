@@ -1,10 +1,11 @@
 ---
 id: TASK-1421
 title: 'bundlefix: launcher check/dry-run never prompt, env diff, class labels'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T00:00:00Z'
+updated_date: '2026-12-01T00:19:00Z'
 labels:
   - container
   - bug
