@@ -14,6 +14,7 @@ import (
 // Settings is what the launcher remembers between starts (<data>/didle.json). Flags override and are saved, so the
 // second start needs no arguments. The first-run wizard of a later slice writes the same file.
 type Settings struct {
+	Schema int    `json:"schema,omitempty"` // file format, see SettingsSchema; a file without it loads as 1
 	Game   string `json:"game,omitempty"`   // the user's own game folder, read in place
 	Name   string `json:"name,omitempty"`   // hero name
 	Class  *int   `json:"class,omitempty"`  // d2d class index of a NEW hero; unused once the hero has a save
@@ -21,6 +22,10 @@ type Settings struct {
 	Access string `json:"access,omitempty"` // "loopback" (default), "lan" or "tailscale"; see access.go
 	Iface  string `json:"iface,omitempty"`  // access "lan": the interface to listen on when there are several
 }
+
+// SettingsSchema is the didle.json format this binary reads and writes. A newer one is refused rather than
+// half-understood (and then overwritten on the next save).
+const SettingsSchema = 1
 
 const (
 	AccessLoopback = "loopback"
@@ -40,11 +45,17 @@ func LoadSettings(file string) (Settings, error) {
 	if err := json.Unmarshal(b, &s); err != nil {
 		return s, fmt.Errorf("%s is not valid settings JSON (%v); fix or delete it", filepath.Base(file), err)
 	}
+	if s.Schema > SettingsSchema {
+		return Settings{}, fmt.Errorf("%s has schema %d but this didle only knows schema %d (%s): it was written by a newer didle; use the didle version that matches it",
+			file, s.Schema, SettingsSchema, VersionLine())
+	}
+	s.Schema = SettingsSchema
 	return s, nil
 }
 
 // SaveSettings writes atomically (temp file in the same folder, then rename).
 func SaveSettings(file string, s Settings) error {
+	s.Schema = SettingsSchema
 	b, err := json.MarshalIndent(s, "", "  ")
 	if err != nil {
 		return err

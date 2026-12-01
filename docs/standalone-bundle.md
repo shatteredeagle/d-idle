@@ -23,7 +23,10 @@ didle                                                      later starts: game, n
 didle --check                                              bundle + game folder verdict, starts nothing
 didle --dry-run                                            the resolved commands, tokens masked, starts nothing
 didle --open                                               also open the dashboard in the default browser (xdg-open)
+didle --version                                            "didle <bundle version> (bot commit <hash>)"; the same string is `version` in --dry-run --json
 ```
+
+Versioning (V unit tests in `cmd/didlebundle/version_test.go`, `cmd/didlepack`): build didle with `-ldflags "-X main.bundleVersion=V -X main.botCommit=HASH"` (a plain build says `dev` and the commit Go stamped in). `didlepack --version V` (default: `git describe`, else `dev`) writes the same V into SOURCE.txt and VERSION; build with the same value. `data/didle.json` carries `"schema": 1`: a file without it loads as 1, a higher number is refused (exit 64, names the file, says to use the matching didle). On the first start `data/VERSION` records the version line of the bundle that created the data; it is write-once and nothing reads it. Not done (user decisions pending): `--check-update`, any network, self-update, tag naming, release workflow.
 
 Exit codes: 0 ok, 64 the setup is wrong (one sentence says what to do), 1 a run failed (logs under `data/logs/`).
 

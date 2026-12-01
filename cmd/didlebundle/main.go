@@ -120,6 +120,7 @@ func run(ctx context.Context, args []string, d deps) int {
 		check  = fl.Bool("check", false, "validate the bundle and the game folder, start nothing (never asks questions)")
 		dry    = fl.Bool("dry-run", false, "print the resolved commands and the variables the launcher adds, start nothing (never asks questions)")
 		asJSON = fl.Bool("json", false, "with --dry-run: print the plan as JSON (tokens masked) instead of text")
+		ver    = fl.Bool("version", false, "print the bundle version and the bot commit, then exit")
 		open   = fl.Bool("open", false, "open the dashboard in the default browser")
 		grace  = fl.Duration("grace", DefaultGrace, "how long the bot may take to save the hero on stop")
 		setup  = fl.Bool("setup", false, "run the first-run questions again (change the game folder, hero or class)")
@@ -128,6 +129,10 @@ func run(ctx context.Context, args []string, d deps) int {
 	)
 	if err := fl.Parse(args); err != nil {
 		return exitSetup
+	}
+	if *ver {
+		fmt.Fprintln(d.Stdout, VersionLine())
+		return exitOK
 	}
 	if *asJSON && !*dry {
 		fmt.Fprintln(d.Stderr, "didle: --json goes with --dry-run")
@@ -281,6 +286,9 @@ func run(ctx context.Context, args []string, d deps) int {
 		return fail(exitSetup, "%v", err)
 	}
 	defer release()
+	if err := recordDataVersion(l.Data); err != nil {
+		fmt.Fprintf(d.Stderr, "didle: cannot record the bundle version in %s: %v\n", l.Data, err)
+	}
 	if err := SaveSettings(setFile, set); err != nil {
 		return fail(exitFail, "cannot save the settings: %v", err)
 	}

@@ -185,3 +185,9 @@ func TestRunFlags(t *testing.T) {
 		t.Errorf("second run into an existing folder: exit %d", c)
 	}
 }
+
+func TestDefaultVersion(t *testing.T) {
+	if v := defaultVersion(); !versionRE.MatchString(v) {
+		t.Errorf("default version %q would be refused", v)
+	}
+}
