@@ -19,6 +19,7 @@ owns:
   - "internal/resource/"
   - "internal/plandata/build-paladin-normal30-v2.json"
   - "internal/bot/manamatrix_test.go"
+  - "internal/loot/loot_test.go"
 exclusive: []
 contracts: []
 result: "Data+resource code, not verified live. New table key belt_healing_cols 4 (build-paladin-normal30-v2.json): PlanForBuild gives hp hp hp hp (4 healing slots, belt geometry: 4 columns, one potion kind each, rows hold several, Belt.HP counts potions) below belt_mana_from_clvl 23, then hp hp mp mp as before; mana drinks start at 23 (Blessed Hammer opens at 18, U). Sorceress and the legacy Paladin table unchanged (TestBeltManaFromClvl). Expect kitgate-trip near 46 per run to fall (live check pending)."
