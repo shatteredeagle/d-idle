@@ -52,7 +52,14 @@ type Status struct {
 	LastExit        *lastExit `json:"last_exit,omitempty"`
 	LogDir          string    `json:"log_dir,omitempty"`
 	StateSchema     int       `json:"state_schema,omitempty"`
+	Orphans         []Orphan  `json:"orphans,omitempty"` // processes of this data folder that run without a launcher
 	code            int
+}
+
+// Orphan is a leftover process of a launcher that died (orphans.go).
+type Orphan struct {
+	Name string `json:"name"`
+	PID  int    `json:"pid"`
 }
 
 // Code is the exit code of `didle status` for this state (docs/standalone-bundle.md).
@@ -169,6 +176,28 @@ func (s Status) Human() string {
 	return b.String()
 }
 
+// status is loadStatus plus the orphan scan: when no launcher runs but its programs do (a kill -9 leaves d2d and the
+// tap), the state is crashed, whatever the files say, and the pids are named.
+func (d deps) status(dataDir string) Status {
+	s := loadStatus(dataDir, d.clock(), d.alive(), filepath.Join(dataDir, "logs"))
+	if s.Running {
+		return s
+	}
+	ps := d.orphans().list(dataDir)
+	if len(ps) == 0 {
+		return s
+	}
+	for _, p := range ps {
+		s.Orphans = append(s.Orphans, Orphan{Name: p.Name, PID: p.PID})
+	}
+	if s.Reason == "" {
+		s.Reason = "no launcher runs"
+	}
+	s.LogDir = filepath.Join(dataDir, "logs")
+	note := "its processes still run (" + orphanNote(ps) + "); didle stop ends them"
+	return s.finish(lvCrashed, exitCrashed, "crashed: "+s.Reason+"; "+note)
+}
+
 func (d deps) clock() time.Time {
 	if d.Now != nil {
 		return d.Now()
@@ -185,7 +214,7 @@ func (d deps) alive() func(int) bool {
 
 // cmdStatus prints the status of the launcher that owns dataDir. It never creates the folder.
 func cmdStatus(d deps, dataDir string, asJSON bool) int {
-	s := loadStatus(dataDir, d.clock(), d.alive(), filepath.Join(dataDir, "logs"))
+	s := d.status(dataDir)
 	if asJSON {
 		b, _ := json.MarshalIndent(s, "", "  ")
 		fmt.Fprintf(d.Stdout, "%s\n", b)
@@ -204,7 +233,10 @@ const stopRequestFile = "stop.request"
 // tap, then the tap ends) and waits until it is gone. The request is a file in the owner-only data folder, so it works
 // the same on Windows, where no console signal can reach a launcher without a window.
 func cmdStop(ctx context.Context, d deps, dataDir string, grace time.Duration) int {
-	s := loadStatus(dataDir, d.clock(), d.alive(), filepath.Join(dataDir, "logs"))
+	s := d.status(dataDir)
+	if len(s.Orphans) > 0 {
+		return d.stopOrphans(dataDir, s, grace)
+	}
 	switch {
 	case s.Level == lvStopped:
 		fmt.Fprintln(d.Stdout, "didle: not running, nothing to stop")
@@ -253,4 +285,16 @@ func (d deps) beat() <-chan time.Time {
 		return d.Beat()
 	}
 	return time.After(time.Second)
+}
+
+// stopOrphans is `didle stop` when no launcher runs but its processes do: the ordered stop, bot first.
+func (d deps) stopOrphans(dataDir string, s Status, grace time.Duration) int {
+	fmt.Fprintf(d.Stdout, "didle: no launcher runs, but %d of its processes do (%s); ending them, the bot first\n", len(s.Orphans), orphanNote(d.orphans().list(dataDir)))
+	left := d.orphans().sweep(dataDir, grace, func(f string, a ...any) { fmt.Fprintf(d.Stdout, "didle: "+f+"\n", a...) })
+	if len(left) > 0 {
+		fmt.Fprintf(d.Stderr, "didle: still running: %s; end them yourself (kill <pid>) before starting again\n", orphanNote(left))
+		return exitFail
+	}
+	fmt.Fprintln(d.Stdout, "didle: stopped")
+	return exitOK
 }

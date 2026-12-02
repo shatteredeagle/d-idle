@@ -15,6 +15,7 @@ type ExecRunner struct{ LogDir string }
 type execProc struct {
 	cmd  *exec.Cmd
 	log  *os.File
+	red  *redactWriter
 	hard bool // Cmd.HardStop
 }
 
@@ -28,7 +29,8 @@ func (r ExecRunner) Start(c Cmd) (Proc, error) {
 	}
 	cmd := exec.Command(c.Path, c.Args...)
 	cmd.Env = c.Env
-	cmd.Stdout, cmd.Stderr = lf, lf
+	red := &redactWriter{w: lf} // d2bot prints the login link to its output once, when it makes the token file
+	cmd.Stdout, cmd.Stderr = red, red
 	childAttrs(cmd, c.HardStop) // the child ends with the launcher (platform file)
 	if err := cmd.Start(); err != nil {
 		lf.Close()
@@ -37,11 +39,12 @@ func (r ExecRunner) Start(c Cmd) (Proc, error) {
 	if err := afterStart(cmd); err != nil { // Windows: join the kill-on-close job; a failure only loses orphan control
 		fmt.Fprintf(lf, "didle: %s is not in the launcher's job: %v\n", c.Name, err)
 	}
-	return &execProc{cmd: cmd, log: lf, hard: c.HardStop}, nil
+	return &execProc{cmd: cmd, log: lf, red: red, hard: c.HardStop}, nil
 }
 
 func (p *execProc) Wait() error {
 	err := p.cmd.Wait()
+	p.red.Flush()
 	p.log.Close()
 	return err
 }
