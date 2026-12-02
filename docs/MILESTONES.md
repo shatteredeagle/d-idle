@@ -35,7 +35,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 91 | 28 | 0 | 0 | 59 | 0 | 4 | 31% | 2026-12-02 | 4 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
 | m-1 Friends build | 55 | 46 | 0 | 0 | 3 | 0 | 2 | 84% | 2026-12-02 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
-| m-12 Sandboxes and autodeploy | 28 | 21 | 0 | 0 | 6 | 0 | 1 | 75% | 2026-12-02 | 3 | TASK-998 flipwave2 |
+| m-12 Sandboxes and autodeploy | 29 | 21 | 0 | 0 | 6 | 0 | 2 | 72% | 2026-12-02 | 3 | TASK-998 flipwave2, TASK-1498 rc1d |
 | m-13 Dark ledger | 27 | 9 | 0 | 0 | 0 | 13 | 0 | 33% | 2026-12-02 | 18 | - |
 | m-15 Town and economy | 58 | 40 | 0 | 0 | 10 | 0 | 4 | 69% | 2026-12-02 | 16 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-19 Watch screen and UI | 118 | 116 | 0 | 0 | 2 | 0 | 0 | 98% | 2026-12-02 | 0 | - |
