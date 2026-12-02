@@ -1,10 +1,11 @@
 ---
 id: TASK-1497
 title: 'hireactor: dark merc rehire hire actor and wiring'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T06:31:00Z'
+updated_date: '2026-12-02T11:50:00Z'
 labels:
   - bot
   - feature
