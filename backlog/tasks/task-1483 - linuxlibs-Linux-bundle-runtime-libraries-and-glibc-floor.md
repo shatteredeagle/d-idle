@@ -1,10 +1,11 @@
 ---
 id: TASK-1483
 title: 'linuxlibs: Linux bundle runtime libraries and glibc floor'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T02:27:00Z'
+updated_date: '2026-12-02T03:16:00Z'
 labels:
   - d2d
   - bug
