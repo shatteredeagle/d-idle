@@ -799,6 +799,125 @@
      "why": "skill Teleport (move): the combat move line, or the first nav hop that moved in a level (info since nav-tele-info)"
     }
    ]
+  },
+  {
+   "id": "loadout.sorceress-quests-fresh",
+   "title": "Fresh Sorceress plays the quest flow like a player (tap driver: Den of Evil, Blood Raven) from clvl 1, zero setup writes: the free Rogue is claimed early",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/nav/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds"
+   },
+   "budget": {
+    "virtual_min": 1800,
+    "wall_min": 600
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Sorceress profile the plan table selects (sorceress/cold, the shipped example). Not CHEATED if no_writes holds. The tap driver only taps Start like a player; no write.",
+   "notes": "Card sorcboard, mirror of loadout.paladin-quests-fresh (docs/research/paladin-act-progress-2026-12-02.md): the base row has no tap driver, so under quests.board 1 Blood Raven's free Rogue was never claimed (sorceress-rerun3 and seed13 probes: 0 lines). Same hero, plan and asserts as loadout.sorceress-example-fresh plus: quest claimed sisters_burial_grounds, the free-rogue claim, at most 2 deaths. Knobs as the base row; the probes also set route.manaKitFit=1 through D2SCEN_KNOBS in the environment, not in the row. Not run yet: budget U.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*combatProfile=sorceress/cold.*levelerBuild=sorceress[-_]normal30",
+     "min": 1,
+     "why": "the class default table and the profile it selects (the shipped example)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Charged Bolt\\b",
+     "min": 1,
+     "why": "skill Charged Bolt (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Frozen Armor\\b",
+     "min": 1,
+     "why": "skill Frozen Armor (upkeep, self, state): the bot's own buff line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Frost Nova\\b",
+     "min": 1,
+     "why": "skill Frost Nova (damage, self, tap: nova): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Ice Bolt\\b",
+     "min": 1,
+     "why": "skill Ice Bolt (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Ice Blast\\b",
+     "min": 1,
+     "why": "skill Ice Blast (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Glacial Spike\\b",
+     "min": 1,
+     "why": "skill Glacial Spike (damage, unit, tap: projectile): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Energy Shield\\b",
+     "min": 1,
+     "why": "skill Energy Shield (upkeep, self, state): the bot's own buff line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^(combat move .*\\bskill=Teleport\\b|nav teleport aimed=)",
+     "min": 1,
+     "why": "skill Teleport (move): the combat move line, or the nav hop line (the first hop that moved in a level logs at info since card nav-tele-info)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^quest claimed .*\\bquest=sisters_burial_grounds\\b",
+     "min": 1,
+     "why": "Blood Raven done and handed in by the tap flow"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^merc: claiming the free rogue",
+     "min": 1,
+     "why": "the free Rogue is claimed (the Sorceress rows of 2026-12-01/02 had 0 such lines)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 2,
+     "why": "at most 2 deaths"
+    }
+   ]
   }
  ]
 }
