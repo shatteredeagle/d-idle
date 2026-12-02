@@ -466,6 +466,9 @@ func TestPotionWantNormalBuildWithoutManaHeavy(t *testing.T) {
 		{d2.Sorceress, "sorceress_blizzard_endgame90"}, // mana_heavy, class need 2 already
 	} {
 		for lvl := 1; lvl <= 99; lvl++ {
+			if c.build == "paladin_normal30_v2" && lvl < 23 {
+				continue // belt_healing_cols 4: no mana column there by design (TestPotionWantPaladinFourHealingColumns)
+			}
 			w.Player.Class, w.Player.Level = c.class, lvl
 			for _, it := range items {
 				l.SetBuild("")
@@ -517,6 +520,38 @@ func TestPotionWantNormalManaHeavyColumns(t *testing.T) {
 	}
 	if want(mp) {
 		t.Error("Paladin table without mana_heavy: mana potion wanted into a healing column")
+	}
+}
+
+// belt4: the Paladin v2 table keeps all four belt columns for healing below clvl 23 (belt_healing_cols 4), so the
+// mana potion is not wanted into a belt column and a healing potion is; the class plan (hp hp hp mp) wants the mana
+// potion. From clvl 23 the table has its mana columns (hp hp mp mp).
+func TestPotionWantPaladinFourHealingColumns(t *testing.T) {
+	l, r := newLooter(t)
+	w := r.W
+	w.Add("hp1", d2.ContBelt, 0, 0)
+	w.Add("hp1", d2.ContBelt, 1, 0)
+	w.Player.Difficulty, w.Player.Class = d2.Normal, d2.Paladin
+	hp, mp := w.NewItem("hp3", 2), w.NewItem("mp3", 2)
+	want := func(u d2.Unit) bool { return l.EvaluateUnit(u).Rule == "healing and mana" }
+	for _, lvl := range []int{10, 18, 22} {
+		w.Player.Level = lvl
+		l.SetBuild("")
+		if !want(mp) {
+			t.Errorf("clvl %d class plan: mana potion for its mana column skipped", lvl)
+		}
+		l.SetBuild("paladin_normal30_v2")
+		if want(mp) {
+			t.Errorf("clvl %d: mana potion wanted although the belt has no mana column", lvl)
+		}
+		if !want(hp) {
+			t.Errorf("clvl %d: healing potion for the third or fourth column skipped", lvl)
+		}
+	}
+	w.Player.Level = 23
+	l.SetBuild("paladin_normal30_v2")
+	if !want(mp) {
+		t.Error("clvl 23: mana potion for the first mana column skipped")
 	}
 }
 
