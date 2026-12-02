@@ -12,7 +12,7 @@ path tools/publish/tests/**
 # the support bundle tests seed one private string of every class to prove the redaction removes it
 path internal/support/support_test.go
 # npm lockfile of the Electron app: integrity hashes look like secrets to the scanner
-path apps/desktop-electron/package-lock.json
+path docs/archive/desktop-electron/package-lock.json
 
 # public identity: the GitHub handle and the commit identities
 str shatteredeagle

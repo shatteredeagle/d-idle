@@ -460,8 +460,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [townflip-p5.md](design/townflip-p5.md): townflip: finishing and flipping town.plan (roadmap P5, TASK-972) (status: current (2026-11-26). Runbook and state of the knob `town.plan` stage by stage. Design: town-planner.md;...)
 - [ui-build-ratings-sme-2026-11-22.md](design/ui-build-ratings-sme-2026-11-22.md): Build catalogue: ballpark star thresholds and first-draft ratings (SME, 2026-11-22) (status: current. Answers `docs/design/fable-review-2026-11-22/ui-unification.md` sections D3 and D5 (user decision...)
 - [vault-tabs-2026-11-28.md](design/vault-tabs-2026-11-28.md): Vault tabs: physical grid space, a gold tab shop, affinity, currency tabs and the main-tab filter... (status: DESIGN, 2026-11-28 (card lootspec2, TASK-1186). Nothing here is built. Docs only; no game ran; no Go...)
-- [desktop-app.md](desktop-app.md): Desktop app: d2idle-watch (status: the Go launcher is the FALLBACK; the main desktop app is now `apps/desktop-electron`...)
-- [desktop-electron.md](desktop-electron.md): Desktop app on Electron: d2idle-watch (status: built, not yet run on real desktops (TASK-289 skeleton, TASK-290 tray, autostart, hide-to-tray, update...)
+- [desktop-app.md](desktop-app.md): Desktop app: d2idle-watch (status: RETIRED 2026-12-02. The Go launcher is the main desktop app again; the Electron app is archived...)
+- [desktop-electron.md](desktop-electron.md): Desktop app on Electron: d2idle-watch (status: RETIRED 2026-12-02 (user decision). Moved to archive/desktop-electron.md; code in...)
 - [dev-reset.md](dev-reset.md): Reset the play sandbox to a fresh hero (status: CURRENT. Task: TASK-263 (devreset). Dev tooling for a DEV container such as `d2play-20261108`...)
 - [dev-update.md](dev-update.md): Dev-loop update: new bot builds in a running container, no image rebuild (status: CURRENT. Task: TASK-192 (devupdate). Builds on the merged updater (docs/self-update-release.md,...)
 
@@ -1590,6 +1590,15 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [INDEX-20261030.md](archive/INDEX-20261030.md): docs/INDEX.md (hand-written map, 2026-10-30) (status: archived 2026-11-05. Superseded by the generated ../INDEX.md (by area) and ../START-HERE.md. Kept for its...)
 - [archive/README.md](archive/README.md): docs/archive
 - [deathautopsy.md](archive/deathautopsy.md): Death autopsy: G1 attempts 11 to 13 (2026-10-29)
+- [desktop-electron-research.md](archive/desktop-electron-research.md): Desktop launcher on Electron: design and decision (status: RETIRED 2026-12-02 (archived; see docs/research/tray-monitoring-plan-2026-12-02.md). Earlier status:...)
+- [desktop-electron.md](archive/desktop-electron.md): Desktop app on Electron: d2idle-watch (status: RETIRED 2026-12-02 (archived; see docs/research/tray-monitoring-plan-2026-12-02.md). Earlier status:...)
+
+`archive/desktop-electron/`
+
+- [desktop-electron/README.md](archive/desktop-electron/README.md): README
+
+`archive/`
+
 - [goals-catalog.md](archive/goals-catalog.md): Goal catalog: short-term objectives (research, docs only)
 - [liveruns-briefs.md](archive/liveruns-briefs.md): Agent briefs for the live batches (paste as the `prompt` of an Agent call with `subagent_type: "d2-live"`)
 - [merc-farm.md](archive/merc-farm.md): Mercenaries and post-campaign farming (research, MERCRESEARCH, 2026-10-29) (status: ARCHIVED 2026-10-31 (doctrim): moved here from its old path (a stub remains there). The status line below...)
