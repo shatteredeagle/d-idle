@@ -22,6 +22,14 @@ owns:
   - "internal/bot/palroute_test.go"
   - "internal/bot/levelplateau_test.go"
   - "docs/plan/data/potions-belt.json"
+  - "cmd/d2bot/class_test.go"
+  - "cmd/d2bot/hotkeydrift_test.go"
+  - "internal/agency/testdata/agreement.json"
+  - "internal/combat/classdata/profiles.json"
+  - "internal/leveler/"
+  - "internal/power/skilldamage_test.go"
+  - "tools/provingground/golden/"
+  - "backlog/tasks/task-1492 - paldiffs-Paladin-default-plan-data-diffs-from-the-veteran-review.md"
 exclusive: []
 contracts: []
 result: "Data only, not verified live. Paladin catacombs_late areas [36,35,34,33], forgotten_cellars exit 24 to 22 (other classes' rows unchanged, test TestPaladinRouteDiff1); paladin-normal30-v2 belt_mana_from_clvl 18 to 23, potions-belt.json split 13-22 / 23-30. Candidate 2 left out: it needs Andariel without a merc or poison resist and has no Act 2 slice in the paladin list (untested rows), the doc rates it the largest failure variance and it may be stopped by boss.andarielHold. Build-specific: all of it is the Paladin plan row and the v2 table; data lives in levelplan-normal.json and build-paladin-normal30-v2.json. Flip asserts for the re-proof: share of clvl 15+ minutes in areas 4,5,6 at or below 20 percent (baseline 49 / 36), clvl 19 by minute 800 on seed 13 (baseline 1024), deaths at most 2."
