@@ -31,14 +31,14 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1
     },
-    "build": "sorceress_normal30_energy"
+    "build": "sorceress_normal30_vit"
    },
    "budget": {
     "virtual_min": 1800,
     "wall_min": 600
    },
    "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Sorceress profile the plan table selects (sorceress/cold, the shipped example). Not CHEATED if no_writes holds.",
-   "notes": "Energy variant trial (docs/probes/sorceress-energy-trial-2026-12-01.md): same row as loadout.sorceress-example-fresh but trigger.build selects sorceress_normal30_energy. Compare, do not gate.",
+   "notes": "Vitality-first comparison (the energy table became the default 2026-12-02; this row selects the old default sorceress_normal30_vit). Same row as loadout.sorceress-example-fresh otherwise. Compare, do not gate.",
    "assert": [
     {
      "kind": "no_writes"
@@ -131,7 +131,7 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1
     },
-    "build": "sorceress_normal30_energy",
+    "build": "sorceress_normal30_vit",
     "driver": "board-taps",
     "tap_quest": "den_of_evil,sisters_burial_grounds"
    },
