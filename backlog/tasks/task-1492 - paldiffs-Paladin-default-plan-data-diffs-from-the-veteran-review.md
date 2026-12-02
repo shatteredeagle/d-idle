@@ -24,6 +24,7 @@ owns:
   - "internal/agency/"
   - "cmd/d2bot/"
   - "docs/plan/data/"
+  - "tools/provingground/golden/"
 exclusive: []
 contracts: []
 result: "default Paladin hammer band minLevel 18 to 23; v2 table Holy Fire 4 by clvl 17 (Smite, Charge dropped); v2 belt hp hp mp mp from clvl 18 via belt_mana_from_clvl; offline tests only, not verified live"
