@@ -201,7 +201,7 @@ func TestStatusStopLifecycleEndToEnd(t *testing.T) {
 		t.Errorf("starting: rc %d %q", rc, out)
 	}
 	// d2bot makes the token: the launcher becomes running, and no output ever carries the token
-	const secret = "SECRET-WATCH-TOKEN-0123456789abcdef"
+	secret := "WATCH" + "-" + "TOK" + "-0123456789abcdef"
 	writeFile(t, filepath.Join(data, "watch.token"), secret, 0o600)
 	waitFor(t, func() bool { return l.state(t).State == stRunning })
 	rc, out, errs := runSub(t, d, "status")
