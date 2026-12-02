@@ -88,6 +88,7 @@
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| electronretire | proposed | - | `apps/desktop-electron/`<br>`docs/archive/desktop-electron/`<br>`docs/archive/desktop-electron.md`<br>`docs/archive/desktop-electron-research.md`<br>`docs/archive/desktop-electron-workflow.yml`<br>`.github/workflows/desktop-electron.yml`<br>`docs/desktop-electron.md`<br>`docs/research/desktop-electron.md`<br>`docs/desktop-app.md`<br>`docs/branding.md`<br>`docs/friend-assets.md`<br>`docs/process/leakcheck-allow.txt` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -190,6 +191,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 013f5af58 12-02 10:43 `Merge agent/electronretire: Merge branch 'main' into electronretire` (electronretire)
+- 2b33abae4 12-02 10:41 `Merge branch 'main' into electronretire` (-)
 - 51af74e45 12-02 10:29 `Merge agent/ghpage2: Merge branch 'main' into ghpage2` (ghpage2)
 - bd5916742 12-02 10:27 `Merge branch 'main' into ghpage2` (-)
 - ccd902aa9 12-02 10:25 `Merge agent/didlestatus: Merge branch 'main' into didlestatus` (didlestatus)
@@ -198,6 +201,4 @@
 - b320913bf 12-02 10:03 `Merge agent/trayplan: Merge branch 'main' into trayplan` (trayplan)
 - 422614739 12-02 10:02 `Merge branch 'main' into ghpage` (-)
 - 587258f91 12-02 10:02 `Merge branch 'main' into trayplan` (-)
-- ec202b625 12-02 09:33 `Merge agent/msdllnote: msdllnote: licence note for the Microsoft runtime DLLs` (msdllnote)
-- f60fb7069 12-02 08:41 `Merge agent/sorcboard: sorcboard: Sorceress quest-flow Proving Ground rows (tap driver, free Rogue)` (sorcboard)
 <!-- statusgen:end -->
