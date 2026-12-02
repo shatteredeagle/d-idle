@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- rc1b: re-cut the d.idle release candidate as 0.1.1 (fork line 20261202) <!--sg:agent/rc1b-->
 - Merge branch 'main' into linuxlibs <!--sg:agent/linuxlibs-->
 - licfix: leakcheck allow entries for verbatim licence text; owns trailing slash <!--sg:agent/licfix-->
 - Merge branch 'main' into relfix1 <!--sg:agent/relfix1-->
