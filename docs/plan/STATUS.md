@@ -86,6 +86,7 @@
 | updwire | proposed | - | `cmd/didlebundle/`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`internal/watch/web/update.js` | - |
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | hireactor | proposed | - | `internal/d2dmerc/`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/mercrehire_test.go`<br>`docs/merc-rehire.md` | - |
+| palpace2 | proposed | - | `docs/research/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -189,6 +190,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0ad032166 12-02 06:50 `Merge agent/palpace: Merge branch 'main' into palpace2` (palpace)
+- e7a865408 12-02 06:48 `Merge branch 'main' into palpace2` (-)
 - 9d227ed56 12-02 06:39 `Merge agent/hireactor: Merge branch 'main' into hireactor` (hireactor)
 - 697a23ace 12-02 06:38 `Merge branch 'main' into hireactor` (-)
 - e178cb0d7 12-02 05:50 `Merge agent/palproof1: Merge branch 'main' into palproof1` (palproof1)
@@ -197,6 +200,4 @@
 - 19765a2b9 12-02 05:22 `Merge branch 'main' into sorcseed13` (-)
 - 00716c0d9 12-02 01:28 `Merge agent/rehire: rehire: own the dark ledger mirror card` (rehire)
 - e4f1199b8 12-02 01:13 `Merge branch 'main' into rehire` (-)
-- d2cd27d3f 12-02 01:04 `Merge agent/mercecon: mercecon: merc revive economics research, ranked candidates` (mercecon)
-- 5dce3bccc 12-02 00:41 `Merge agent/vfix: Merge branch 'main' into vfix` (vfix)
 <!-- statusgen:end -->
