@@ -5,7 +5,8 @@
   "title": "Combat Pipeline",
   "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/combat.md, docs/digest/combat.md, docs/contracts/combat-loop.md.",
   "output": "didle-combat-pipeline.html",
-  "quality_profile": "showcase"
+  "quality_profile": "showcase",
+  "feedback_links": false
  },
  "lanes": [
   {

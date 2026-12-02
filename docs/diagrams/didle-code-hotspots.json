@@ -1,0 +1,95 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Coupling Hotspots (code analysis)",
+  "subtitle": "Code analysis, Archify 3.3.4, 2026-12-02. Top five reading-order hotspots (loc x log fan-in) and the imports between them; a reading order, not defect severity.",
+  "output": "didle-code-hotspots.html",
+  "quality_profile": "showcase",
+  "feedback_links": false
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "internal-bot",
+   "type": "backend",
+   "label": "internal/bot",
+   "sublabel": "24945 loc, in 7 / out 39",
+   "tag": "weight 99780"
+  },
+  {
+   "id": "internal-watch",
+   "type": "backend",
+   "label": "internal/watch",
+   "sublabel": "27143 loc, in 5 / out 44",
+   "tag": "weight 97306"
+  },
+  {
+   "id": "internal-combat",
+   "type": "security",
+   "label": "internal/combat",
+   "sublabel": "14021 loc, in 16 / out 19",
+   "tag": "weight 71331"
+  },
+  {
+   "id": "internal-town",
+   "type": "backend",
+   "label": "internal/town",
+   "sublabel": "10512 loc, in 10 / out 24",
+   "tag": "weight 46877"
+  },
+  {
+   "id": "internal-d2dctl",
+   "type": "security",
+   "label": "internal/d2dctl",
+   "sublabel": "6598 loc, in 33 / out 1",
+   "tag": "weight 40165"
+  }
+ ],
+ "connections": [
+  {
+   "id": "h0",
+   "from": "internal-bot",
+   "to": "internal-combat",
+   "label": "816",
+   "variant": "emphasis"
+  },
+  {
+   "id": "h1",
+   "from": "internal-bot",
+   "to": "internal-watch",
+   "label": "220",
+   "variant": "emphasis"
+  },
+  {
+   "id": "h2",
+   "from": "internal-bot",
+   "to": "internal-town",
+   "label": "108",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "rose",
+   "title": "Findings by rule",
+   "items": [
+    "complexity/function: 909",
+    "coupling/internal-leak: 91",
+    "coupling/hub: 13",
+    "coupling/concentration: 8"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "Reading it",
+   "items": [
+    "Highlighted nodes have 15 or more dependents",
+    "Edge label = file-level imports between the two packages",
+    "0 errors, 311 warnings, 710 info in this run"
+   ]
+  }
+ ]
+}

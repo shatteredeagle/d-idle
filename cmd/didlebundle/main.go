@@ -6,6 +6,8 @@
 //	didle                                                       later starts
 //	didle --check                                               validate the bundle and the game folder, start nothing
 //	didle --dry-run [--json]                                    print the resolved commands (tokens masked), start nothing
+//	didle status [--json]                                       is it running? exit 0 running, 3 starting/stopping/not answering, 4 not running, 5 crashed
+//	didle stop                                                  ask the running launcher to stop through the normal ordered stop (the bot saves first)
 //
 // Other flags: --data DIR (default <bundle>/data, env DIDLE_DATA), --ignore-version, --open (open the dashboard in
 // the default browser), --grace DURATION (how long the bot may take to save on stop, default 45s). Exit codes: 0 ok,
@@ -18,7 +20,6 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
-	"encoding/json"
 	"flag"
 	"fmt"
 	"io"
@@ -31,6 +32,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"syscall"
 	"time"
 )
@@ -38,7 +40,7 @@ import (
 const (
 	exitOK    = 0
 	exitFail  = 1
-	exitSetup = 64
+	exitSetup = 64 // status and stop add 3, 4 and 5 (status.go)
 )
 
 // deps are the machine seams of run, so the whole start path is testable without a game.
@@ -61,9 +63,13 @@ type deps struct {
 	Interactive    bool                    // Stdin is a terminal: the wizard may start by itself on a first run
 	Home           string
 	GOOS           string
-	SaveDirs       []string    // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
-	PatchSrc       PatchSource // the pinned patch (zero: DefaultPatchSource)
-	Upd            updSeams    // self-update seams (update.go); zero is the real thing
+	SaveDirs       []string                // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
+	PatchSrc       PatchSource             // the pinned patch (zero: DefaultPatchSource)
+	Upd            updSeams                // self-update seams (update.go); zero is the real thing
+	Now            func() time.Time        // nil: time.Now
+	PidAlive       func(int) bool          // nil: pidAlive (the real process check)
+	Beat           func() <-chan time.Time // nil: 1 s; the launcher's heartbeat and stop-request poll
+	Poll           func() <-chan time.Time // nil: 200 ms; `didle stop` waiting for the launcher to go
 }
 
 func realDeps() deps {
@@ -179,6 +185,9 @@ func run(ctx context.Context, args []string, d deps) int {
 		if l.Data, err = filepath.Abs(*data); err != nil {
 			return fail(exitSetup, "%v", err)
 		}
+	}
+	if fl.NArg() > 0 {
+		return subcommand(ctx, d, fl.Args(), l.Data, *grace)
 	}
 	if err := os.MkdirAll(l.Data, 0o700); err != nil {
 		return fail(exitSetup, "cannot use the data folder %s: %v (pass --data with a folder you can write to)", l.Data, err)
@@ -352,15 +361,91 @@ func run(ctx context.Context, args []string, d deps) int {
 	announced := make(chan struct{})
 	go func() { defer close(announced); announce(actx, d, plan, set, *open) }()
 	defer func() { stopAnnounce(); <-announced }()
-	stateFile := filepath.Join(l.Data, "state.json")
-	_ = writeState(stateFile, plan, ports)
-	defer os.Remove(stateFile)
+	logDir := filepath.Join(l.Data, "logs")
+	_ = os.Remove(filepath.Join(l.Data, stopRequestFile)) // a request from before this start is not for us
+	_ = os.Remove(filepath.Join(l.Data, "last-exit.json"))
+	keeper := newStateKeeper(filepath.Join(l.Data, "state.json"), stateDoc{PID: os.Getpid(), Dashboard: plan.Dashboard, Ports: ports,
+		Started: d.clock().UTC().Format(time.RFC3339), Version: bundleVersion, Data: l.Data, Game: rep.Verdict}, d.clock)
+	keeper.write()
+	runCtx, cancelRun := context.WithCancel(ctx)
+	defer cancelRun()
+	var stopAsked atomic.Bool
+	hbDone := make(chan struct{})
+	go func() {
+		defer close(hbDone)
+		heartbeat(runCtx, d, keeper, l.Data, plan.TokenFile, func() { stopAsked.Store(true); cancelRun() })
+	}()
+	// finish records why the launcher ended (last-exit.json), then retires state.json; the order lets a reader that
+	// sees no state file find the reason.
+	finish := func(code int, reason string) int {
+		cancelRun()
+		<-hbDone
+		_ = writeLastExit(l.Data, lastExit{Time: d.clock().UTC().Format(time.RFC3339), Code: code, Reason: reason, PID: os.Getpid(), Version: bundleVersion, Logs: logDir})
+		keeper.close()
+		return code
+	}
 
 	logf := func(f string, a ...any) { fmt.Fprintf(d.Stderr, "didle: "+f+"\n", a...) }
-	if err := Run(ctx, d.NewRunner(filepath.Join(l.Data, "logs")), plan, RunOpts{Grace: *grace, Logf: logf, Watch: ProcWatch(uint64(max(*rssMB, 0))<<20, logf)}); err != nil {
-		return fail(exitFail, "%v (logs in %s)", err, filepath.Join(l.Data, "logs"))
+	if err := Run(runCtx, d.NewRunner(logDir), plan, RunOpts{Grace: *grace, Logf: logf, Watch: ProcWatch(uint64(max(*rssMB, 0))<<20, logf)}); err != nil {
+		code := fail(exitFail, "%v (logs in %s)", err, logDir)
+		return finish(code, err.Error())
 	}
-	return exitOK
+	reason := "the bot exited cleanly"
+	switch {
+	case stopAsked.Load():
+		reason = "stopped by didle stop"
+	case ctx.Err() != nil:
+		reason = "stopped by Ctrl+C or a termination signal"
+	}
+	return finish(exitOK, reason)
+}
+
+// heartbeat rewrites state.json every HeartbeatEvery, marks the launcher running once d2bot has made the dashboard
+// token (existence only; the content is never read here), and turns a stop request into the normal stop.
+func heartbeat(ctx context.Context, d deps, k *stateKeeper, dataDir, tokenFile string, onStop func()) {
+	last := d.clock()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-d.beat():
+		}
+		stopFile := filepath.Join(dataDir, stopRequestFile)
+		if _, err := os.Stat(stopFile); err == nil {
+			_ = os.Remove(stopFile)
+			k.setState(stStopping)
+			onStop()
+			return
+		}
+		if _, err := os.Stat(tokenFile); err == nil {
+			k.setState(stRunning)
+		}
+		if now := d.clock(); now.Sub(last) >= HeartbeatEvery {
+			k.write()
+			last = now
+		}
+	}
+}
+
+// subcommand runs `didle status [--json]` and `didle stop`; both only read or signal through the data folder.
+func subcommand(ctx context.Context, d deps, args []string, dataDir string, grace time.Duration) int {
+	fs := flag.NewFlagSet("didle "+args[0], flag.ContinueOnError)
+	fs.SetOutput(d.Stderr)
+	asJSON := fs.Bool("json", false, "status: print JSON")
+	switch args[0] {
+	case "status", "stop":
+	default:
+		fmt.Fprintf(d.Stderr, "didle: unknown command %q (commands: status [--json], stop)\n", args[0])
+		return exitSetup
+	}
+	if err := fs.Parse(args[1:]); err != nil || fs.NArg() > 0 || *asJSON && args[0] != "status" {
+		fmt.Fprintf(d.Stderr, "didle: usage: didle status [--json] | didle stop\n")
+		return exitSetup
+	}
+	if args[0] == "status" {
+		return cmdStatus(d, dataDir, *asJSON)
+	}
+	return cmdStop(ctx, d, dataDir, grace)
 }
 
 // exposure resolves the listen address and the access token for the access setting. Loopback needs neither (d2bot
@@ -422,26 +507,6 @@ func waitToken(ctx context.Context, read func() string, tick func() <-chan time.
 		case <-tick():
 		}
 	}
-}
-
-// state is what a viewer or tray of a later slice reads to find the running launcher.
-type state struct {
-	PID       int    `json:"pid"`
-	Dashboard string `json:"dashboard"`
-	Ports     Ports  `json:"ports"`
-	Started   string `json:"started"`
-}
-
-func writeState(file string, p Plan, ports Ports) error {
-	b, err := json.Marshal(state{PID: os.Getpid(), Dashboard: p.Dashboard, Ports: ports, Started: time.Now().UTC().Format(time.RFC3339)})
-	if err != nil {
-		return err
-	}
-	tmp := file + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o600); err != nil {
-		return err
-	}
-	return os.Rename(tmp, file)
 }
 
 func firstNonEmpty(ss ...string) string {

@@ -5,7 +5,8 @@
   "title": "d.idle Runner Step Loop",
   "output": "didle-runner-loop.html",
   "quality_profile": "showcase",
-  "subtitle": "Hand-authored from the public docs; not generated from code."
+  "subtitle": "Hand-authored from the public docs; not generated from code.",
+  "feedback_links": false
  },
  "lanes": [
   {

@@ -5,7 +5,8 @@
   "title": "Plan Data into Bot Decisions",
   "subtitle": "Hand-authored from the public docs; not generated from code. Source: AGENTS.md (Build flexibility), docs/digest/bot-loop-goals.md; package roles read from internal/ names.",
   "output": "didle-plandata-flow.html",
-  "quality_profile": "showcase"
+  "quality_profile": "showcase",
+  "feedback_links": false
  },
  "layout": {
   "mode": "auto"
