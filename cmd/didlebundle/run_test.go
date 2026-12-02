@@ -401,6 +401,12 @@ func setupMachine(t *testing.T) (deps, *fakeRunner, *bytes.Buffer, *bytes.Buffer
 		Token:  func() string { return "t0k" }, NewRunner: func(string) Runner { return fr },
 		Tick:   func() <-chan time.Time { return nil },
 		Tables: func() (Tables, error) { return tinyTables("patch-114d"), nil }}
+	// nothing in a test may show a real notification or reach a real dashboard
+	d.GOOS = "linux"
+	d.LookPath = func(string) (string, error) { return "/usr/bin/notify-send", nil }
+	d.NotifyStart = func(string, []string, []string) error { return nil }
+	d.HTTPGet = func(context.Context, string, string) ([]byte, error) { return nil, errors.New("no dashboard in tests") }
+	d.ReadyUpdate = func(string) (string, bool) { return "", false }
 	return d, fr, &out, &errb, game
 }
 
