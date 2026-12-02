@@ -87,6 +87,7 @@
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
+| drill013 | proposed | - | `docs/probes/` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -189,6 +190,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 44fef64e6 12-02 08:13 `Merge agent/drill013: drill013: drill of the draft didle-v0.1.3 bundles` (drill013)
 - bd974fae2 12-02 07:50 `Merge agent/rc1d: Merge origin/main into agent/rc1d` (rc1d)
 - 7a042c644 12-02 07:48 `Merge origin/main into agent/rc1d` (-)
 - 83cacdb50 12-02 07:11 `Merge agent/palroute: palroute: own the carried paldiffs files` (palroute)
@@ -198,5 +200,4 @@
 - e7a865408 12-02 06:48 `Merge branch 'main' into palpace2` (-)
 - b21f86017 12-02 06:42 `Merge branch 'main' into paldiffs` (-)
 - 9d227ed56 12-02 06:39 `Merge agent/hireactor: Merge branch 'main' into hireactor` (hireactor)
-- 0f50b8df7 12-02 06:38 `Merge origin/main into agent/paldiffs` (-)
 <!-- statusgen:end -->
