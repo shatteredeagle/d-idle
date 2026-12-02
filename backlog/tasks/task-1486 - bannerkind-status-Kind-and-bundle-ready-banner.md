@@ -21,6 +21,8 @@ owns:
   - "internal/didleupdate/adapter_test.go"
   - "internal/watch/web/update.js"
 exclusive: []
+result: "selfupdate.Status.Kind (omitted for container, bundle from the didleupdate adapter); update.js hides Install and restart for bundle, copy already Ready: close didle and start it again. Not verified live; unit tests only."
+evidence: "go test -p 1 internal/selfupdate internal/didleupdate internal/watch"
 contracts: []
 ---
 
@@ -29,7 +31,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: M
 
-Why: TODO. Done when: TODO.
+Why: bundle banner must not offer Docker-style Install and restart. Done when: Kind set and banner depends on it.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
