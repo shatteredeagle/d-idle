@@ -1,0 +1,232 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "d.idle Architecture",
+  "output": "didle-architecture.html",
+  "quality_profile": "showcase",
+  "subtitle": "Hand-authored from the public docs; not generated from code.",
+  "feedback_links": false
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "player",
+   "type": "external",
+   "label": "Player",
+   "sublabel": "watch screen, orders"
+  },
+  {
+   "id": "watch",
+   "type": "frontend",
+   "label": "Watch UI",
+   "sublabel": "internal/watch, d2watch, d2dview"
+  },
+  {
+   "id": "server",
+   "type": "backend",
+   "label": "API / Server",
+   "sublabel": "internal/api, internal/server"
+  },
+  {
+   "id": "d2bot",
+   "type": "backend",
+   "label": "d2bot",
+   "sublabel": "cmd/d2bot wiring"
+  },
+  {
+   "id": "runner",
+   "type": "backend",
+   "label": "bot.Runner",
+   "sublabel": "one action per step + guard",
+   "tag": "internal/bot"
+  },
+  {
+   "id": "goals",
+   "type": "backend",
+   "label": "Goal Manager",
+   "sublabel": "internal/goals, campaign"
+  },
+  {
+   "id": "behav",
+   "type": "backend",
+   "label": "Behaviour packages",
+   "sublabel": "combat, nav, town, loot, quest, merc, gear"
+  },
+  {
+   "id": "decide",
+   "type": "backend",
+   "label": "Decision rules",
+   "sublabel": "internal/decide, ladder, unlock"
+  },
+  {
+   "id": "plandata",
+   "type": "database",
+   "label": "Build data",
+   "sublabel": "plandata, classdata, traits tables"
+  },
+  {
+   "id": "env",
+   "type": "messagebus",
+   "label": "env + mem interfaces",
+   "sublabel": "backend-agnostic state reads",
+   "tag": "internal/env"
+  },
+  {
+   "id": "d2d",
+   "type": "cloud",
+   "label": "d2d backend",
+   "sublabel": "d2dsrc, d2dctl, d2dinput, d2denv",
+   "tag": "primary"
+  },
+  {
+   "id": "game",
+   "type": "external",
+   "label": "Game.exe 1.14d",
+   "sublabel": "acceptance reference (Wine)"
+  },
+  {
+   "id": "cheat",
+   "type": "security",
+   "label": "Cheat ledger",
+   "sublabel": "internal/cheat, d2cheat",
+   "tag": "CRUTCH RULE"
+  },
+  {
+   "id": "saves",
+   "type": "database",
+   "label": "Saves + vault",
+   "sublabel": "internal/saves, savesafe, vault"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Decision layer",
+   "wraps": [
+    "runner",
+    "goals",
+    "behav",
+    "decide",
+    "plandata"
+   ]
+  },
+  {
+   "kind": "region",
+   "label": "Game backend",
+   "wraps": [
+    "env",
+    "d2d",
+    "game"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "p-watch",
+   "from": "player",
+   "to": "watch",
+   "label": "views"
+  },
+  {
+   "id": "watch-srv",
+   "from": "watch",
+   "to": "server",
+   "label": "GET / answers"
+  },
+  {
+   "id": "srv-runner",
+   "from": "server",
+   "to": "runner",
+   "label": "pause/resume/status"
+  },
+  {
+   "id": "main-runner",
+   "from": "d2bot",
+   "to": "runner",
+   "label": "wires",
+   "variant": "dashed"
+  },
+  {
+   "id": "runner-goals",
+   "from": "runner",
+   "to": "goals",
+   "label": "current goal"
+  },
+  {
+   "id": "runner-behav",
+   "from": "runner",
+   "to": "behav",
+   "label": "act"
+  },
+  {
+   "id": "runner-decide",
+   "from": "runner",
+   "to": "decide",
+   "label": "choose"
+  },
+  {
+   "id": "behav-plan",
+   "from": "behav",
+   "to": "plandata",
+   "label": "builds are data",
+   "variant": "dashed"
+  },
+  {
+   "id": "behav-env",
+   "from": "behav",
+   "to": "env",
+   "label": "read state, send input",
+   "variant": "emphasis"
+  },
+  {
+   "id": "env-d2d",
+   "from": "env",
+   "to": "d2d",
+   "label": "primary",
+   "variant": "emphasis"
+  },
+  {
+   "id": "env-game",
+   "from": "env",
+   "to": "game",
+   "label": "reference",
+   "variant": "dashed"
+  },
+  {
+   "id": "d2d-cheat",
+   "from": "d2d",
+   "to": "cheat",
+   "label": "logged writes",
+   "variant": "security"
+  },
+  {
+   "id": "runner-saves",
+   "from": "runner",
+   "to": "saves",
+   "label": "character state",
+   "variant": "dashed"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Layers",
+   "items": [
+    "Watch UI is GET-only; writes go to a separate answer listener",
+    "Decision code never imports d2d, it reads state through env",
+    "Standard library only, offline, no Battle.net"
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Source",
+   "items": [
+    "Built from docs/START-HERE.md, docs/digest/*.md and go list imports at commit of 2026-12-02",
+    "Hand-authored view, not generated from code"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Memory Access and Cheat Ledger",
+  "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/cheats.md, ADR 0014, AGENTS.md.",
+  "output": "didle-memory-cheat-ledger.html",
+  "quality_profile": "showcase",
+  "feedback_links": false
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "bot",
+   "type": "backend",
+   "label": "Bot play",
+   "sublabel": "real input channel only"
+  },
+  {
+   "id": "read",
+   "type": "database",
+   "label": "Memory reads",
+   "sublabel": "always allowed, internal/mem"
+  },
+  {
+   "id": "tool",
+   "type": "security",
+   "label": "d2cheat / internal/cheat",
+   "sublabel": "the only way to write"
+  },
+  {
+   "id": "why",
+   "type": "security",
+   "label": "Allowed purposes",
+   "sublabel": "SETUP, INSTRUMENTATION, DIAGNOSIS, FIXTURE, player-paid vault cost"
+  },
+  {
+   "id": "ledger",
+   "type": "database",
+   "label": "Ledger",
+   "sublabel": "reason + entry per write"
+  },
+  {
+   "id": "run",
+   "type": "backend",
+   "label": "Measured run",
+   "sublabel": "gate, soak, baseline"
+  },
+  {
+   "id": "chk",
+   "type": "security",
+   "label": "Crutch check",
+   "sublabel": "d2cheat ledger --since-run"
+  },
+  {
+   "id": "verdict",
+   "type": "external",
+   "label": "Verdict",
+   "sublabel": "writes after start: N; N>0 = CHEATED"
+  }
+ ],
+ "connections": [
+  {
+   "id": "a",
+   "from": "bot",
+   "to": "read",
+   "variant": "emphasis",
+   "label": "observe"
+  },
+  {
+   "id": "b",
+   "from": "tool",
+   "to": "why",
+   "variant": "default",
+   "label": "must name one"
+  },
+  {
+   "id": "c",
+   "from": "tool",
+   "to": "ledger",
+   "variant": "security",
+   "label": "every write"
+  },
+  {
+   "id": "d",
+   "from": "run",
+   "to": "chk",
+   "variant": "default",
+   "label": "at the end"
+  },
+  {
+   "id": "e",
+   "from": "ledger",
+   "to": "chk",
+   "variant": "dashed",
+   "label": "since run start"
+  },
+  {
+   "id": "f",
+   "from": "chk",
+   "to": "verdict",
+   "variant": "security"
+  },
+  {
+   "id": "g",
+   "from": "bot",
+   "to": "run",
+   "variant": "default",
+   "label": "acts"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "rose",
+   "title": "Rules (ADR 0014)",
+   "items": [
+    "Reading memory is always allowed; writing only through the logged tool with a reason",
+    "The bot's play never depends on writes (crutch rule)",
+    "A gameplay write after a measured run starts makes it CHEATED; it never counts toward a gate",
+    "Test cheats are limited to throwaway characters, offline"
+   ]
+  }
+ ]
+}
