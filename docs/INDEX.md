@@ -212,6 +212,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [pace-and-formulas.md](sme/pace-and-formulas.md): D2 LoD 1.14d pace and formula lookup (Normal Act 1 to Act 2 gate; Paladin and Sorceress)
 - [pace-tables.md](sme/pace-tables.md): Pace tables: human and speedrun reference for soak milestones (classic LoD 1.14d, offline single player)
 - [paladin-auras-2026-11-26.md](sme/paladin-auras-2026-11-26.md): Paladin auras: how they work and what the bot does (2026-11-26) (status: current SME answer to the owner question of 2026-11-26. Tags: V verified (repo doc or code, path given), S...)
+- [paladin-default-review-2026-12-02.md](sme/paladin-default-review-2026-12-02.md): Paladin default plan review (Normal to clvl 30), veteran read, 2026-12-02
 - [play-act-route.md](sme/play-act-route.md): Play patterns 1: a human route through all five acts
 - [play-bot-pitfalls.md](sme/play-bot-pitfalls.md): Play patterns 4: what automation gets wrong in Diablo II, and where our bot differs from a human
 - [play-economy.md](sme/play-economy.md): Play patterns 2: gold, shopping, inventory and town chores
@@ -1210,6 +1211,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [bot-cpu-2026-11-16.md](probes/bot-cpu-2026-11-16.md): Bot CPU bursts in town walks (card botcpu, 2026-11-16) (status: partial. Offline profile only; the live repair-trip profile is a checklist (section 4). Trigger:...)
 - [bot-cpu-fix-2026-11-16.md](probes/bot-cpu-fix-2026-11-16.md): Bot CPU fixes after the live calm-window profile (2026-11-16) (status: current. Follows docs/probes/bot-cpu-live-2026-11-16.md (Ledger.load 30 percent, DB.IsA 14.5 percent). All...)
 - [bot-cpu-live-2026-11-16.md](probes/bot-cpu-live-2026-11-16.md): Bot CPU on the sandbox, live profile (card botcpulive, 2026-11-16) (status: partial. Calm-window profile captured (V); NO profile inside a burst (the built-in profiler is one-shot,...)
+- [bundle-drill-0.1.2.md](probes/bundle-drill-0.1.2.md): Drill of the published didle-v0.1.2 bundles (2026-12-02) (status: current (card drill012). Drill of the signed rc release `didle-v0.1.2`, both bundles, offline, no Diablo...)
 - [bundle-drill-2026-11-30.md](probes/bundle-drill-2026-11-30.md): Bundle drill, 2026-11-30 (card bundledrill, TASK-1420) (status: RUN DONE (first drill), second drill added at the end (bundledrill3). Tags: V = seen in this drill (how),...)
 - [bundle-windows-drill-2026-12-01.md](probes/bundle-windows-drill-2026-12-01.md): Windows bundle drill on a real Windows 11 PC (2026-12-01) (status: current (card windrill, TASK-1438). First real run of the stand-alone bundle on Windows; closes most U...)
 - [bundle-windows-drill2-2026-12-01.md](probes/bundle-windows-drill2-2026-12-01.md): Windows bundle drill 2 on a real Windows 11 PC (2026-12-01) (status: current (card windrill2, TASK-1444). Second run of the stand-alone bundle on Windows, after the Windows...)

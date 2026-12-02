@@ -161,7 +161,8 @@ jobs:
       # The Linux d2d must run on a normal distribution: every ELF in d2d/ may import at most the pinned glibc and
       # libstdc++ symbol versions (the fork's AppImage job uses Debian 13, glibc 2.41, as its baseline), and d2d's own
       # NEEDED libraries must be either shipped in d2d/lib or on the short system list (release/fork-pins.json).
-      # The libraries of the bundled .so files (SDL3's X11/audio stack) are the distribution's and not listed.
+      # The NEEDED lists of d2d AND of every shipped .so are checked (v0.1.2: libSDL3 needed libsndio.so.7, shipped by
+      # nobody, d2d died with a loader error, drill 2026-12-02). The system list holds SDL3's X11/Wayland/audio stack.
       # Failing here is the point: v0.1.0's d2d needed glibc 2.43, libstorm.so.9 and shipped no libstorm.
       - name: Check the Linux ABI of the bundle
         env:
@@ -181,11 +182,14 @@ jobs:
               fi
             done
           done
+          # every ELF the bundle ships (d2d and each real .so in lib/; symlinks name the same files)
           allowed=" $(jq -r '.linux_abi.system_libs[]' release/fork-pins.json | tr '\n' ' ') "
-          for n in $(readelf -d "$root/d2d" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
-            [ -e "$root/lib/$n" ] && continue
-            case "$allowed" in *" $n "*) continue ;; esac
-            echo "d2d needs $n, which is neither in d2d/lib nor on the system list" >&2; fail=1
+          for f in "$root/d2d" $(find "$root/lib" -type f -name '*.so*'); do
+            for n in $(readelf -d "$f" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
+              [ -e "$root/lib/$n" ] && continue
+              case "$allowed" in *" $n "*) continue ;; esac
+              echo "$f needs $n, which is neither in d2d/lib nor on the system list" >&2; fail=1
+            done
           done
           exit $fail
 
