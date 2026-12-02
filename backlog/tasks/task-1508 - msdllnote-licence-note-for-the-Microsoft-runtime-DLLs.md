@@ -1,10 +1,11 @@
 ---
 id: TASK-1508
 title: 'msdllnote: licence note for the Microsoft runtime DLLs'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T14:24:00Z'
+updated_date: '2026-12-02T14:50:00Z'
 labels:
   - docs
   - chore
