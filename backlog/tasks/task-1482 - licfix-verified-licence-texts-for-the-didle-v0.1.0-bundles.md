@@ -16,7 +16,8 @@ no_milestone: "follow-up to the standalone release line"
 branch: agent/licfix
 lane: next
 owns:
-  - "release/licenses"
+  - "release/licenses/"
+  - "docs/process/leakcheck-allow.txt"
   - "docs/standalone-licences.md"
 exclusive: []
 contracts: []
