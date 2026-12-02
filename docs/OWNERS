@@ -194,6 +194,7 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/bundle-drill-0.1.2.md  credit-runner  drill012
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/flipwave2.md  live-agent  flipwave2
@@ -206,12 +207,14 @@ docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
+docs/research/  credit-runner  sorcstall3
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
+docs/sme/  credit-runner  palreview
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
@@ -229,9 +232,13 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
+internal/didleupdate/adapter.go  credit-runner  bannerkind
+internal/didleupdate/adapter_test.go  credit-runner  bannerkind
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
+internal/selfupdate/  credit-runner  bannerkind
+internal/watch/web/update.js  credit-runner  bannerkind
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
 tools/provingground/golden/  credit-runner  skpbarb
