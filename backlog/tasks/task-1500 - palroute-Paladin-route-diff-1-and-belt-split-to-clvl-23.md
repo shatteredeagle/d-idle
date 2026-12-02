@@ -1,10 +1,11 @@
 ---
 id: TASK-1500
 title: 'palroute: Paladin route diff 1 and belt split to clvl 23'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T11:56:00Z'
+updated_date: '2026-12-02T12:30:00Z'
 labels:
   - bot
   - bot-fix

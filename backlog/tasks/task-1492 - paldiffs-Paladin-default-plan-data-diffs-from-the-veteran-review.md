@@ -1,7 +1,7 @@
 ---
 id: TASK-1492
 title: 'paldiffs: Paladin default plan data diffs from the veteran review'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:45:00Z'
@@ -28,6 +28,7 @@ owns:
 exclusive: []
 contracts: []
 result: "default Paladin hammer band minLevel 18 to 23; v2 table Holy Fire 4 by clvl 17 (Smite, Charge dropped); v2 belt hp hp mp mp from clvl 18 via belt_mana_from_clvl; offline tests only, not verified live"
+updated_date: '2026-12-02 12:30'
 ---
 
 ## Description
