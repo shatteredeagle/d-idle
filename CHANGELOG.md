@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- palroute: own the carried paldiffs files <!--sg:agent/palroute-->
+- Merge branch 'main' into palpace2 <!--sg:agent/palpace-->
+- Merge branch 'main' into hireactor <!--sg:agent/hireactor-->
 - Merge branch 'main' into palproof1 <!--sg:agent/palproof1-->
 - Merge branch 'main' into sorcseed13 <!--sg:agent/sorcseed13-->
 - rehire: own the dark ledger mirror card <!--sg:agent/rehire-->
