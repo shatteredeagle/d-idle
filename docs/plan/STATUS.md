@@ -85,7 +85,6 @@
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | updwire | proposed | - | `cmd/didlebundle/`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`internal/watch/web/update.js` | - |
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
-| drill012 | proposed | - | `docs/probes/bundle-drill-0.1.2.md` | - |
 | palreview | proposed | - | `docs/sme/` | - |
 | sorcstall3 | proposed | - | `docs/research/` | - |
 | vfix | proposed | - | `cmd/didlebundle/`<br>`cmd/didlepack/`<br>`internal/didleupdate/`<br>`release/`<br>`.github/workflows/didle-release.yml`<br>`docs/self-update-didle.md` | - |
