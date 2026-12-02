@@ -88,6 +88,7 @@
 | bannerkind | proposed | - | `internal/selfupdate/`<br>`internal/didleupdate/adapter.go`<br>`internal/didleupdate/adapter_test.go`<br>`internal/watch/web/update.js` | - |
 | drill012 | proposed | - | `docs/probes/bundle-drill-0.1.2.md` | - |
 | palreview | proposed | - | `docs/sme/` | - |
+| sorcstall3 | proposed | - | `docs/research/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -191,6 +192,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9561dcb78 12-02 00:40 `Merge agent/sorcstall: Merge branch 'main' into sorcstall3` (sorcstall)
+- c41dbd451 12-02 00:38 `Merge branch 'main' into sorcstall3` (-)
 - dac9e21c1 12-02 00:38 `Merge agent/palreview: Merge branch 'main' into palreview` (palreview)
 - 1b15281e7 12-02 00:37 `Merge branch 'main' into palreview` (-)
 - 950e9b433 12-02 00:37 `Merge agent/drill012: Merge branch 'main' into drill012` (drill012)
@@ -199,6 +202,4 @@
 - e518d0404 12-02 00:31 `Merge agent/bannerkind: bannerkind: card result` (bannerkind)
 - 9c4d919d2 12-01 23:54 `Merge agent/rc1c: rc1c: remove duplicate result key` (rc1c)
 - a7a1dd9f9 12-01 22:46 `Merge agent/rc1b: rc1b: re-cut the d.idle release candidate as 0.1.1 (fork line 20261202)` (rc1b)
-- d1c884237 12-01 22:08 `Merge agent/linuxlibs: Merge branch 'main' into linuxlibs` (linuxlibs)
-- 3ab237c6f 12-01 22:07 `Merge branch 'main' into linuxlibs` (-)
 <!-- statusgen:end -->
