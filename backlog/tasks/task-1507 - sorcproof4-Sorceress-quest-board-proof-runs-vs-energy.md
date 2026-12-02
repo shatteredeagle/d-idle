@@ -1,10 +1,11 @@
 ---
 id: TASK-1507
 title: 'sorcproof4: Sorceress quest-board proof runs vs energy'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T13:42:00Z'
+updated_date: '2026-12-02T20:25:00Z'
 labels:
   - docs
   - research
