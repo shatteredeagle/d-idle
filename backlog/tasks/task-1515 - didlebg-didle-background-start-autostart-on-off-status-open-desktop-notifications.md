@@ -1,10 +1,13 @@
 ---
 id: TASK-1515
-title: 'didlebg: didle background start, autostart on/off/status, open, desktop notifications'
-status: Proposed
+title: >-
+  didlebg: didle background start, autostart on/off/status, open, desktop
+  notifications
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T15:31:00Z'
+updated_date: '2026-12-02T15:53:00Z'
 labels:
   - bot
   - feature
