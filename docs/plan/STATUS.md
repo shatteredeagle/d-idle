@@ -89,6 +89,7 @@
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | belt4 | proposed | - | `internal/resource/`<br>`internal/plandata/build-paladin-normal30-v2.json`<br>`internal/bot/manamatrix_test.go`<br>`internal/loot/loot_test.go` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| mondrill | proposed | - | `docs/probes/` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -191,6 +192,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 40b8d38cf 12-02 11:28 `Merge agent/mondrill: Merge branch 'main' into mondrill` (mondrill)
+- 29116ac49 12-02 11:26 `Merge branch 'main' into mondrill` (-)
 - e255888af 12-02 11:10 `Merge agent/belt4: belt4: own the loot test` (belt4)
 - 3a876d390 12-02 10:53 `Merge branch 'main' into belt4` (-)
 - 748d21efa 12-02 10:49 `Merge agent/didlebg: Merge branch 'main' into didlebg` (didlebg)
@@ -199,6 +202,4 @@
 - d7ab7eb5c 12-02 10:46 `Merge origin/main into agent/didlebg` (-)
 - 013f5af58 12-02 10:43 `Merge agent/electronretire: Merge branch 'main' into electronretire` (electronretire)
 - 2b33abae4 12-02 10:41 `Merge branch 'main' into electronretire` (-)
-- 86f560384 12-02 10:29 `Merge branch 'main' into belt4` (-)
-- 51af74e45 12-02 10:29 `Merge agent/ghpage2: Merge branch 'main' into ghpage2` (ghpage2)
 <!-- statusgen:end -->
