@@ -85,6 +85,7 @@
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | updwire | proposed | - | `cmd/didlebundle/`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`internal/watch/web/update.js` | - |
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
+| palproof1 | proposed | - | `docs/probes/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -188,6 +189,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e178cb0d7 12-02 05:50 `Merge agent/palproof1: Merge branch 'main' into palproof1` (palproof1)
+- 48ca3aff8 12-02 05:49 `Merge branch 'main' into palproof1` (-)
 - ecd13a155 12-02 05:23 `Merge agent/sorcseed13: Merge branch 'main' into sorcseed13` (sorcseed13)
 - 19765a2b9 12-02 05:22 `Merge branch 'main' into sorcseed13` (-)
 - 00716c0d9 12-02 01:28 `Merge agent/rehire: rehire: own the dark ledger mirror card` (rehire)
@@ -196,6 +199,4 @@
 - 5dce3bccc 12-02 00:41 `Merge agent/vfix: Merge branch 'main' into vfix` (vfix)
 - eec6db4aa 12-02 00:40 `Merge branch 'main' into vfix` (-)
 - 9561dcb78 12-02 00:40 `Merge agent/sorcstall: Merge branch 'main' into sorcstall3` (sorcstall)
-- c41dbd451 12-02 00:38 `Merge branch 'main' into sorcstall3` (-)
-- dac9e21c1 12-02 00:38 `Merge agent/palreview: Merge branch 'main' into palreview` (palreview)
 <!-- statusgen:end -->
