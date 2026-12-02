@@ -20,7 +20,8 @@ const ManaHeavyDrinkPct = 35
 var (
 	manaHeavyOnce   sync.Once
 	manaHeavyBuilds map[string]bool
-	manaBeltFrom    map[string]int // build -> clvl from which the belt gets the second mana column
+	manaBeltFrom    map[string]int  // build -> clvl from which the belt gets the second mana column
+	beltAllHealing  map[string]bool // build -> all four belt columns hold healing until belt_mana_from_clvl
 )
 
 // loadManaHeavy reads the builds that flag themselves `"mana_heavy": true` in their embedded table, so a new
@@ -29,6 +30,7 @@ func loadManaHeavy() map[string]bool {
 	manaHeavyOnce.Do(func() {
 		manaHeavyBuilds = map[string]bool{}
 		manaBeltFrom = map[string]int{}
+		beltAllHealing = map[string]bool{}
 		ents, _ := plandata.FS.ReadDir(".")
 		for _, e := range ents {
 			if !strings.HasPrefix(e.Name(), "build-") {
@@ -42,12 +44,17 @@ func loadManaHeavy() map[string]bool {
 				Build     string `json:"build"`
 				ManaHeavy bool   `json:"mana_heavy"`
 				BeltFrom  int    `json:"belt_mana_from_clvl"`
+				HealCols  int    `json:"belt_healing_cols"`
 			}
 			if json.Unmarshal(raw, &h) != nil || h.Build == "" {
 				continue
 			}
 			if h.ManaHeavy {
 				manaHeavyBuilds[h.Build] = true
+			}
+			if h.HealCols >= 4 {
+				beltAllHealing[h.Build] = true
+				beltAllHealing[strings.TrimSuffix(strings.TrimPrefix(e.Name(), "build-"), ".json")] = true
 			}
 			if h.BeltFrom > 0 {
 				// Runtime names are the table's selector (the file stem) or its build field.
@@ -104,6 +111,12 @@ func PlanForBuild(c d2.Class, level int, d d2.Difficulty, build string) BeltPlan
 		// Hammer opens at clvl 23) gets the second mana column from there to clvl 30 (from 31 the class plan already
 		// has a mana column and the Hell rejuvenation rows apply), without the kit-gate need of mana_heavy.
 		p.Cols = colsForNeed(2, level)
+	}
+	if beltAllHealing[build] && level < 31 && (manaBeltFrom[build] == 0 || level < manaBeltFrom[build]) && !ManaHeavyBuild(build) {
+		// belt_healing_cols 4: the route guard and the kit gate count 4 healing potions and a 4-slot belt with a mana
+		// column holds 3, so each fill was followed by a second kit trip (docs/research/paladin-act-progress-2026-12-02.md
+		// section 4). Mana comes from belt_mana_from_clvl on.
+		p.Cols = colsForNeed(0, level)
 	}
 	if ManaHeavyBuild(build) {
 		if d != d2.Normal {
