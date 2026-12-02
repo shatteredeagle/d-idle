@@ -1,0 +1,84 @@
+//go:build linux
+
+package main
+
+import (
+	"bytes"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"syscall"
+	"time"
+)
+
+func realOrphanOps() *orphanOps {
+	return &orphanOps{
+		List:   listBundleProcs,
+		Signal: func(pid int, sig syscall.Signal) error { return syscall.Kill(pid, sig) },
+		After:  time.After,
+	}
+}
+
+// listBundleProcs walks /proc for the launcher's own programs whose environment names this data folder. The process
+// environment is readable only for the same user, which is exactly the set we may signal. V /proc/<pid>/environ,
+// exe and stat on Linux (proc(5)).
+func listBundleProcs(dataDir string) []procInfo {
+	want := "DIDLE_DATA=" + filepath.Clean(dataDir)
+	self := os.Getpid()
+	ents, _ := os.ReadDir("/proc")
+	var out []procInfo
+	for _, e := range ents {
+		pid, err := strconv.Atoi(e.Name())
+		if err != nil || pid == self {
+			continue
+		}
+		exe, err := os.Readlink("/proc/" + e.Name() + "/exe")
+		if err != nil {
+			continue
+		}
+		name := filepath.Base(strings.TrimSuffix(exe, " (deleted)")) // an update swaps the files under a running process
+		if name != "d2bot" && name != "d2dview" && name != "d2d" {
+			continue
+		}
+		env, err := os.ReadFile("/proc/" + e.Name() + "/environ")
+		if err != nil {
+			continue
+		}
+		found := false
+		for _, kv := range bytes.Split(env, []byte{0}) {
+			if string(kv) == want {
+				found = true
+				break
+			}
+		}
+		if !found {
+			continue
+		}
+		start, ok := procStart(pid)
+		if !ok {
+			continue
+		}
+		out = append(out, procInfo{PID: pid, Name: name, Start: start})
+	}
+	return out
+}
+
+// procStart is field 22 (starttime) of /proc/<pid>/stat; the command name in field 2 may hold spaces and
+// parentheses, so the fields are counted after the last ")".
+func procStart(pid int) (uint64, bool) {
+	b, err := os.ReadFile("/proc/" + strconv.Itoa(pid) + "/stat")
+	if err != nil {
+		return 0, false
+	}
+	i := bytes.LastIndexByte(b, ')')
+	if i < 0 {
+		return 0, false
+	}
+	f := strings.Fields(string(b[i+1:]))
+	if len(f) < 20 { // field 3 is f[0], so field 22 is f[19]
+		return 0, false
+	}
+	v, err := strconv.ParseUint(f[19], 10, 64)
+	return v, err == nil
+}

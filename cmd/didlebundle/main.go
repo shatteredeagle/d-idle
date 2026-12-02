@@ -74,6 +74,8 @@ type deps struct {
 	PidAlive       func(int) bool          // nil: pidAlive (the real process check)
 	Beat           func() <-chan time.Time // nil: 1 s; the launcher's heartbeat and stop-request poll
 	Poll           func() <-chan time.Time // nil: 200 ms; `didle stop` waiting for the launcher to go
+	Orphan         *orphanOps              // nil: the real process scan (Linux); tests pass a fake
+	HideLink       bool                    // do not print the login link (it holds the token): stdout is not a terminal, so it ends in a log
 
 	Spawn       spawner                                               // nil: realSpawn; starts the hidden copy of --background
 	DoubleClick func() bool                                           // nil: never; Windows: the launcher is the only process on its console
@@ -108,7 +110,7 @@ func realDeps() deps {
 		Tick:  func() <-chan time.Time { return time.After(250 * time.Millisecond) },
 		Stdin: os.Stdin, Interactive: isTerminal(os.Stdin), GOOS: runtime.GOOS, Home: home(),
 		SaveDirs: EngineSaveDirs(runtime.GOOS, os.Getenv, documentsFolder()),
-		Spawn:    realSpawn, DoubleClick: doubleClicked,
+		Spawn:    realSpawn, DoubleClick: doubleClicked, HideLink: !isTerminal(os.Stdout),
 	}
 }
 
@@ -372,6 +374,11 @@ func run(ctx context.Context, args []string, d deps) int {
 		return fail(exitSetup, "%v", err)
 	}
 	defer release()
+	// The lock proves no launcher runs on this data folder, so any program of it that still runs is an orphan of a
+	// crashed one. Two engines on one save corrupt it: end them, or refuse to start.
+	if left := d.orphans().sweep(l.Data, *grace, func(f string, a ...any) { fmt.Fprintf(d.Stderr, "didle: "+f+"\n", a...) }); len(left) > 0 {
+		return fail(exitFail, "a launcher that died left processes of this data folder running (%s) and they would not stop; end them (kill <pid>), then start again", orphanNote(left))
+	}
 	if err := recordDataVersion(l.Data); err != nil {
 		fmt.Fprintf(d.Stderr, "didle: cannot record the bundle version in %s: %v\n", l.Data, err)
 	}
@@ -433,6 +440,9 @@ func run(ctx context.Context, args []string, d deps) int {
 		}
 		_ = writeLastExit(l.Data, lastExit{Time: d.clock().UTC().Format(time.RFC3339), Code: code, Reason: reason, PID: os.Getpid(), Version: bundleVersion, Logs: logDir})
 		keeper.close()
+		if code == exitOK {
+			_ = os.RemoveAll(runDir) // sockets and screenshots of this run; every child is gone by now
+		}
 		return code
 	}
 
@@ -480,6 +490,19 @@ func heartbeat(ctx context.Context, d deps, k *stateKeeper, dataDir, tokenFile s
 
 // subcommand runs `didle status [--json]` and `didle stop`; both only read or signal through the data folder.
 func subcommand(ctx context.Context, d deps, args []string, dataDir string, grace time.Duration, customData bool) int {
+	switch args[0] {
+	case "open", "status", "stop":
+		// --data after the word is accepted like the one before it
+		rest, dd, err := dataAfterWord(args[1:])
+		if err != nil {
+			fmt.Fprintf(d.Stderr, "didle: %v\n", err)
+			return exitSetup
+		}
+		args = append([]string{args[0]}, rest...)
+		if dd != "" {
+			dataDir = dd
+		}
+	}
 	switch args[0] {
 	case "open":
 		if len(args) > 1 {
@@ -558,7 +581,11 @@ func announce(ctx context.Context, d deps, p Plan, set Settings, open bool) {
 	}
 	securePath(p.TokenFile, false) // d2bot wrote it with mode 0600, which Windows ignores
 	u := DashboardURL(p.Dashboard, tok)
-	fmt.Fprintf(d.Stdout, "open: %s\n(the link holds your access token: do not share it)\n", u)
+	if d.HideLink {
+		fmt.Fprintln(d.Stdout, "open: run didle open for the login link (it holds your access token, so it is not written to the log)")
+	} else {
+		fmt.Fprintf(d.Stdout, "open: %s\n(the link holds your access token: do not share it)\n", u)
+	}
 	if open && d.Open != nil {
 		d.Open(u)
 	}
@@ -619,4 +646,27 @@ func legacyWhere(dirs []string, data string) string {
 	out := append([]string(nil), dirs...)
 	out = append(out, filepath.Join(data, "config", "d2d", "save"))
 	return strings.Join(out, " or ")
+}
+
+// dataAfterWord takes `--data DIR` (also -data DIR and --data=DIR) out of the words after a subcommand.
+func dataAfterWord(args []string) (rest []string, data string, err error) {
+	for i := 0; i < len(args); i++ {
+		a := args[i]
+		name, val, hasVal := strings.Cut(strings.TrimLeft(a, "-"), "=")
+		if name != "data" || !strings.HasPrefix(a, "-") {
+			rest = append(rest, a)
+			continue
+		}
+		if !hasVal {
+			if i+1 >= len(args) {
+				return nil, "", fmt.Errorf("--data needs a folder")
+			}
+			i++
+			val = args[i]
+		}
+		if data, err = filepath.Abs(val); err != nil {
+			return nil, "", err
+		}
+	}
+	return rest, data, nil
 }
