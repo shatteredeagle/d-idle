@@ -149,3 +149,15 @@ func writeLastExit(dataDir string, l lastExit) error {
 	l.Schema = lastExitSchema
 	return writeJSONAtomic(filepath.Join(dataDir, "last-exit.json"), l)
 }
+
+// setProbe records what the dashboard probe saw (monitor.go); it writes only when something changed, the heartbeat
+// carries the rest.
+func (k *stateKeeper) setProbe(hero string, attention int, update string) {
+	k.mu.Lock()
+	changed := k.doc.Hero != hero || k.doc.Attention != attention || k.doc.Update != update
+	k.doc.Hero, k.doc.Attention, k.doc.Update = hero, attention, update
+	k.mu.Unlock()
+	if changed {
+		k.write()
+	}
+}

@@ -12,6 +12,10 @@ Trigger: push of a tag `didle-vX.Y.Z`, or manual dispatch with `tag` and `dry_ru
 
 `release/didlesign` exists because `cmd/d2sign sign` only accepts the container's schema-1 manifest and refuses the schema-2 one (V: it answers "neither a valid manifest nor a REVOKED document"). Same key files and signature format; tests in `release/didlesign/main_test.go`. Slice 1 or the coordinator may fold it into `d2sign` later.
 
+## What the launcher does with a staged update
+
+A verified staged update (`ReadReady`) is applied at the next start. While the launcher runs, its dashboard probe notices the staged update, sets `update: ready` in `data/state.json` (so `didle status` shows level `update-ready`) and shows one desktop notification, `update-ready`, on by default (`didle notify`, docs/standalone-bundle.md "Background start, autostart, notifications"). Nothing is downloaded or applied by the probe. A hidden start (`--background`) applies the update the same way as a console start.
+
 ## Your steps (in this order; the variable last)
 
 Already done (since 2026-11-08): the environment `app-release` has a required reviewer and the secret `D2SIGN_PRIVATE_KEY`. This line reuses that updater key (user decision 2026-12-01); its public half is committed as `internal/didleupdate/pubkeys/container-current.pub`, a byte copy of `deploy/d2d-container/pubkeys/current.pub` (a test pins this). No keygen, environment or secret step is needed. Tradeoff: schema 1 and schema 2 manifests differ so a signature of one line is not valid for the other, but a leak of the key affects both lines.

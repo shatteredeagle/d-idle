@@ -8,6 +8,10 @@
 //	didle --dry-run [--json]                                    print the resolved commands (tokens masked), start nothing
 //	didle status [--json]                                       is it running? exit 0 running, 3 starting/stopping/not answering, 4 not running, 5 crashed
 //	didle stop                                                  ask the running launcher to stop through the normal ordered stop (the bot saves first)
+//	didle open                                                  open the running dashboard in the browser (token in the address, never printed)
+//	didle autostart on|off|status                               start at login, per user (Windows HKCU Run, Linux XDG autostart); no admin
+//	didle notify [list|on|off KIND|all|test]                    desktop notifications (docs/standalone-bundle.md)
+//	didle --background | --console                              start with no console window and no browser | stay attached; a Windows double-click hides the console
 //
 // Other flags: --data DIR (default <bundle>/data, env DIDLE_DATA), --ignore-version, --open (open the dashboard in
 // the default browser), --grace DURATION (how long the bot may take to save on stop, default 45s). Exit codes: 0 ok,
@@ -70,6 +74,15 @@ type deps struct {
 	PidAlive       func(int) bool          // nil: pidAlive (the real process check)
 	Beat           func() <-chan time.Time // nil: 1 s; the launcher's heartbeat and stop-request poll
 	Poll           func() <-chan time.Time // nil: 200 ms; `didle stop` waiting for the launcher to go
+
+	Spawn       spawner                                               // nil: realSpawn; starts the hidden copy of --background
+	DoubleClick func() bool                                           // nil: never; Windows: the launcher is the only process on its console
+	NotifyStart notifyStart                                           // nil: realNotifyStart
+	LookPath    func(string) (string, error)                          // nil: exec.LookPath; finds notify-send
+	Reg         runKey                                                // nil: reg.exe
+	MonTick     func() <-chan time.Time                               // nil: 15 s; the dashboard probe
+	HTTPGet     func(context.Context, string, string) ([]byte, error) // nil: real; the probe's GET with the access token
+	ReadyUpdate func(root string) (string, bool)                      // nil: a staged, verified update
 }
 
 func realDeps() deps {
@@ -95,6 +108,7 @@ func realDeps() deps {
 		Tick:  func() <-chan time.Time { return time.After(250 * time.Millisecond) },
 		Stdin: os.Stdin, Interactive: isTerminal(os.Stdin), GOOS: runtime.GOOS, Home: home(),
 		SaveDirs: EngineSaveDirs(runtime.GOOS, os.Getenv, documentsFolder()),
+		Spawn:    realSpawn, DoubleClick: doubleClicked,
 	}
 }
 
@@ -139,6 +153,8 @@ func run(ctx context.Context, args []string, d deps) int {
 		clean  = fl.Bool("clean-update", false, "delete the kept previous version, data backups and any staged update")
 		selftu = fl.String("selftest-update", "", "internal: the old launcher runs this on a freshly swapped-in version")
 		swapFr = fl.String("swap-from", "", "internal: the update helper process, given the bundle folder")
+		bg     = fl.Bool("background", false, "start with no console window and no browser, then return (what autostart runs); --open adds the browser")
+		cons   = fl.Bool("console", false, "stay attached to this console (no hidden start, also for a double-click on Windows)")
 		rssMB  = fl.Int("d2d-rss-mb", DefaultRSSLimit>>20, "stop d2d when it stays above this many MB of memory (0 = no limit); the bot then restarts it")
 	)
 	if err := fl.Parse(args); err != nil {
@@ -187,7 +203,7 @@ func run(ctx context.Context, args []string, d deps) int {
 		}
 	}
 	if fl.NArg() > 0 {
-		return subcommand(ctx, d, fl.Args(), l.Data, *grace)
+		return subcommand(ctx, d, fl.Args(), l.Data, *grace, *data != "")
 	}
 	if err := os.MkdirAll(l.Data, 0o700); err != nil {
 		return fail(exitSetup, "cannot use the data folder %s: %v (pass --data with a folder you can write to)", l.Data, err)
@@ -209,6 +225,17 @@ func run(ctx context.Context, args []string, d deps) int {
 		return upd.cmdRollback()
 	case *clean:
 		return upd.cmdClean()
+	}
+	hasHero := firstNonEmpty(*game, set.Game) != "" && firstNonEmpty(*name, set.Name) != ""
+	if !*check && !*dry && !*cons {
+		// A double-click on Windows hides the console, but only once the first-run questions are answered (they need it).
+		dbl := !*bg && d.DoubleClick != nil && d.DoubleClick() && hasHero
+		if *bg && !hasHero {
+			return fail(exitSetup, "--background needs a game folder and a hero name; start didle once without it to answer the first-run questions")
+		}
+		if *bg || dbl {
+			return startBackground(d, args, l.Data, dbl, dbl || *open)
+		}
 	}
 	if !*check && !*dry {
 		if done, code := upd.startupApply(args); done {
@@ -279,6 +306,10 @@ func run(ctx context.Context, args []string, d deps) int {
 	patched := rep.Verdict == VerdictWrongVersion && PatchVerified(l.Data, patchSrc)
 	if patched {
 		fmt.Fprintf(info, "the pinned 1.14d patch installer in %s is used as the patch layer\n", PatchDir(l.Data))
+	}
+	ntf := newNotifier(d, set)
+	if rep.Verdict != VerdictOK && !*check && !*dry {
+		ntf.Notify("game-files", rep.Verdict, "d.idle: game folder problem", firstNonEmpty(rep.Fix, rep.Summary))
 	}
 	if !rep.Launchable(*ignore || patched) {
 		return fail(exitSetup, "%s", rep.Fix)
@@ -362,6 +393,9 @@ func run(ctx context.Context, args []string, d deps) int {
 	go func() { defer close(announced); announce(actx, d, plan, set, *open) }()
 	defer func() { stopAnnounce(); <-announced }()
 	logDir := filepath.Join(l.Data, "logs")
+	if old, err := readState(filepath.Join(l.Data, "state.json")); err == nil && old.PID != os.Getpid() && !d.alive()(old.PID) {
+		ntf.Notify("crash", fmt.Sprint("stale-", old.PID), "d.idle stopped unexpectedly", "The last run ended without a clean stop (pid "+fmt.Sprint(old.PID)+"). d.idle is starting again; logs are in "+logDir+".")
+	}
 	_ = os.Remove(filepath.Join(l.Data, stopRequestFile)) // a request from before this start is not for us
 	_ = os.Remove(filepath.Join(l.Data, "last-exit.json"))
 	keeper := newStateKeeper(filepath.Join(l.Data, "state.json"), stateDoc{PID: os.Getpid(), Dashboard: plan.Dashboard, Ports: ports,
@@ -377,9 +411,26 @@ func run(ctx context.Context, args []string, d deps) int {
 	}()
 	// finish records why the launcher ended (last-exit.json), then retires state.json; the order lets a reader that
 	// sees no state file find the reason.
+	pr := &probe{Dash: plan.Dashboard, TokenFile: plan.TokenFile, Root: root, Keeper: keeper, N: ntf,
+		Get: httpGet, Ready: readyUpdate, Tick: func() <-chan time.Time { return time.After(probeEvery) }}
+	if d.HTTPGet != nil {
+		pr.Get = d.HTTPGet
+	}
+	if d.ReadyUpdate != nil {
+		pr.Ready = d.ReadyUpdate
+	}
+	if d.MonTick != nil {
+		pr.Tick = d.MonTick
+	}
+	monDone := make(chan struct{})
+	go func() { defer close(monDone); pr.loop(runCtx) }()
 	finish := func(code int, reason string) int {
 		cancelRun()
 		<-hbDone
+		<-monDone
+		if code != exitOK {
+			ntf.Notify("crash", fmt.Sprint(os.Getpid()), "d.idle stopped unexpectedly", clip(reason, 200)+" Logs: "+logDir)
+		}
 		_ = writeLastExit(l.Data, lastExit{Time: d.clock().UTC().Format(time.RFC3339), Code: code, Reason: reason, PID: os.Getpid(), Version: bundleVersion, Logs: logDir})
 		keeper.close()
 		return code
@@ -428,14 +479,32 @@ func heartbeat(ctx context.Context, d deps, k *stateKeeper, dataDir, tokenFile s
 }
 
 // subcommand runs `didle status [--json]` and `didle stop`; both only read or signal through the data folder.
-func subcommand(ctx context.Context, d deps, args []string, dataDir string, grace time.Duration) int {
+func subcommand(ctx context.Context, d deps, args []string, dataDir string, grace time.Duration, customData bool) int {
+	switch args[0] {
+	case "open":
+		if len(args) > 1 {
+			break
+		}
+		return cmdOpen(d, dataDir)
+	case "notify":
+		return cmdNotify(d, dataDir, args[1:])
+	case "autostart":
+		e := autostartEnv{GOOS: firstNonEmpty(d.GOOS, runtime.GOOS), Home: d.Home, Getenv: d.Getenv, Exe: d.Exe, Reg: d.Reg}
+		if customData {
+			e.Data = dataDir
+		}
+		if e.Reg == nil {
+			e.Reg = regExe{Run: realReg}
+		}
+		return cmdAutostart(d, e, args[1:])
+	}
 	fs := flag.NewFlagSet("didle "+args[0], flag.ContinueOnError)
 	fs.SetOutput(d.Stderr)
 	asJSON := fs.Bool("json", false, "status: print JSON")
 	switch args[0] {
 	case "status", "stop":
 	default:
-		fmt.Fprintf(d.Stderr, "didle: unknown command %q (commands: status [--json], stop)\n", args[0])
+		fmt.Fprintf(d.Stderr, "didle: unknown command %q (commands: status [--json], stop, open, autostart on|off|status, notify)\n", args[0])
 		return exitSetup
 	}
 	if err := fs.Parse(args[1:]); err != nil || fs.NArg() > 0 || *asJSON && args[0] != "status" {
