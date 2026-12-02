@@ -1,11 +1,11 @@
 ---
 id: TASK-1494
 title: 'mercecon: merc revive cost, gold budget and merc choice'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:59:00Z'
-updated_date: '2026-12-02T06:00:00Z'
+updated_date: '2026-12-02T06:07:00Z'
 labels:
   - docs
   - research
