@@ -22,6 +22,7 @@ owns:
   - "internal/env/"
   - "data/darklaunch/"
   - "docs/knobs.md"
+  - "backlog/tasks/task-1496 - dark-merc.rehireRatio-ledger-mirror.md"
 exclusive: []
 contracts: []
 knob:
