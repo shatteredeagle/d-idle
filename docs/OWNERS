@@ -237,13 +237,9 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/didleupdate/  credit-runner  vfix
-internal/didleupdate/adapter.go  credit-runner  bannerkind
-internal/didleupdate/adapter_test.go  credit-runner  bannerkind
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
-internal/selfupdate/  credit-runner  bannerkind
-internal/watch/web/update.js  credit-runner  bannerkind
 internal/watch/web/update.js  credit-runner  updwire
 release/  credit-runner  vfix
 tools/ci/  credit-runner  dlv-cleanup

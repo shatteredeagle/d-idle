@@ -1,10 +1,11 @@
 ---
 id: TASK-1486
 title: 'bannerkind: status Kind and bundle ready-banner'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:25:00Z'
+updated_date: '2026-12-02T05:51:00Z'
 labels:
   - watch
   - feature
