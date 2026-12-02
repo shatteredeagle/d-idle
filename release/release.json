@@ -1,8 +1,8 @@
 {
-  "version": "0.1.0",
-  "seq": 1,
+  "version": "0.1.1",
+  "seq": 2,
   "channel": "rc",
   "min_updatable_from": "0.1.0",
   "data_schema": 1,
-  "notes": "First release of the stand-alone line."
+  "notes": "Linux bundle rebuilt for glibc 2.41 (Debian 13) and later, StormLib linked statically; bundled licence texts verified."
 }
