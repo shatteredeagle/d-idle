@@ -1,10 +1,11 @@
 ---
 id: TASK-1482
 title: 'licfix: verified licence texts for the didle-v0.1.0 bundles'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T02:25:00Z'
+updated_date: '2026-12-02T02:38:00Z'
 labels:
   - docs
   - chore
