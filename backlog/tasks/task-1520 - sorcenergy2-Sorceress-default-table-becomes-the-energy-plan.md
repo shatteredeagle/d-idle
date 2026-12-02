@@ -26,7 +26,7 @@ owns:
   - "internal/leveler/early_test.go"
 exclusive: []
 contracts: []
-result: "sorceress_normal30 is now the energy table (clvl 5-16 vit 3 ene 2); the old Vitality-first table is sorceress_normal30_vit (opt-in by name; loadout-energy.json row now selects it); sorceress_normal30_energy is gone. Build-specific: only the Sorceress table data (internal/plandata/build-sorceress_normal30*.json); Paladin plan unchanged (TestPaladinV2TableUnchanged). Setup goldens regenerated. Tests: labrun orion go test -short -p 4 on every package importing plandata/resource/town. Not verified live."
+result: "sorceress_normal30 is now the energy table (clvl 5-16 vit 3 ene 2); the old Vitality-first table is sorceress_normal30_vit (opt-in by name; loadout-energy.json row now selects it); sorceress_normal30_energy is gone. Build-specific: only the Sorceress table data (internal/plandata/build-sorceress_normal30*.json); Paladin plan unchanged (TestPaladinV2TableUnchanged). Setup goldens regenerated. Tests: go test -short -p 4 on the worker host, every package importing plandata/resource/town. Not verified live."
 ---
 
 ## Description
