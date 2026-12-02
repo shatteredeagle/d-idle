@@ -90,6 +90,7 @@
 | belt4 | proposed | - | `internal/resource/`<br>`internal/plandata/build-paladin-normal30-v2.json`<br>`internal/bot/manamatrix_test.go`<br>`internal/loot/loot_test.go` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | mondrill | proposed | - | `docs/probes/` | - |
+| orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -192,6 +193,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bd9a4a69f 12-02 11:38 `Merge agent/orphanfix: Merge branch 'main' into orphanfix` (orphanfix)
+- 8a24eb540 12-02 11:36 `Merge branch 'main' into orphanfix` (-)
 - 40b8d38cf 12-02 11:28 `Merge agent/mondrill: Merge branch 'main' into mondrill` (mondrill)
 - 29116ac49 12-02 11:26 `Merge branch 'main' into mondrill` (-)
 - e255888af 12-02 11:10 `Merge agent/belt4: belt4: own the loot test` (belt4)
@@ -200,6 +203,4 @@
 - 46e908ec4 12-02 10:47 `Merge remote-tracking branch 'origin/main' into agent/belt4` (-)
 - 0d197360a 12-02 10:47 `Merge branch 'main' into didlebg` (-)
 - d7ab7eb5c 12-02 10:46 `Merge origin/main into agent/didlebg` (-)
-- 013f5af58 12-02 10:43 `Merge agent/electronretire: Merge branch 'main' into electronretire` (electronretire)
-- 2b33abae4 12-02 10:41 `Merge branch 'main' into electronretire` (-)
 <!-- statusgen:end -->
