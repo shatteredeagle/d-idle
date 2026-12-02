@@ -1,10 +1,11 @@
 ---
 id: TASK-1505
 title: 'palproof3: Paladin quests+merc uncheated proof seeds 11-13'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T13:26:00Z'
+updated_date: '2026-12-02T19:19:00Z'
 labels:
   - docs
   - research
