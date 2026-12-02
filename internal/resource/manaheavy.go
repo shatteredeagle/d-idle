@@ -20,6 +20,7 @@ const ManaHeavyDrinkPct = 35
 var (
 	manaHeavyOnce   sync.Once
 	manaHeavyBuilds map[string]bool
+	manaBeltFrom    map[string]int // build -> clvl from which the belt gets the second mana column
 )
 
 // loadManaHeavy reads the builds that flag themselves `"mana_heavy": true` in their embedded table, so a new
@@ -27,6 +28,7 @@ var (
 func loadManaHeavy() map[string]bool {
 	manaHeavyOnce.Do(func() {
 		manaHeavyBuilds = map[string]bool{}
+		manaBeltFrom = map[string]int{}
 		ents, _ := plandata.FS.ReadDir(".")
 		for _, e := range ents {
 			if !strings.HasPrefix(e.Name(), "build-") {
@@ -39,9 +41,18 @@ func loadManaHeavy() map[string]bool {
 			var h struct {
 				Build     string `json:"build"`
 				ManaHeavy bool   `json:"mana_heavy"`
+				BeltFrom  int    `json:"belt_mana_from_clvl"`
 			}
-			if json.Unmarshal(raw, &h) == nil && h.ManaHeavy && h.Build != "" {
+			if json.Unmarshal(raw, &h) != nil || h.Build == "" {
+				continue
+			}
+			if h.ManaHeavy {
 				manaHeavyBuilds[h.Build] = true
+			}
+			if h.BeltFrom > 0 {
+				// Runtime names are the table's selector (the file stem) or its build field.
+				manaBeltFrom[h.Build] = h.BeltFrom
+				manaBeltFrom[strings.TrimSuffix(strings.TrimPrefix(e.Name(), "build-"), ".json")] = h.BeltFrom
 			}
 		}
 	})
@@ -87,6 +98,13 @@ func (in Input) manaNeed() int { return ManaNeedFor(in.Class, in.Build) }
 // and the shop ask the same need (ManaNeedFor), so a mana minimum always has a column to sit in (review C B2).
 func PlanForBuild(c d2.Class, level int, d d2.Difficulty, build string) BeltPlan {
 	p := PlanForDiff(c, level, d)
+	loadManaHeavy()
+	if from := manaBeltFrom[build]; from > 0 && level >= from && level < 31 && !ManaHeavyBuild(build) {
+		// A table that starts spending mana at a known level (belt_mana_from_clvl, e.g. a Paladin whose Blessed
+		// Hammer opens at clvl 23) gets the second mana column from there to clvl 30 (from 31 the class plan already
+		// has a mana column and the Hell rejuvenation rows apply), without the kit-gate need of mana_heavy.
+		p.Cols = colsForNeed(2, level)
+	}
 	if ManaHeavyBuild(build) {
 		if d != d2.Normal {
 			p.Cols = manaHeavyCols(level)

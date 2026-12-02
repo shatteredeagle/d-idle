@@ -16,20 +16,20 @@ combat.teleport-reposition	Sorceress	24	0	0	Fire Bolt	left	26	e133ec26e848
 combat.traps-stand	Assassin	30	0	0	Lightning Sentry	right	32	4fecaa1242a3
 combat.whirlwind-clears	Barbarian	30	0	0	Double Swing	left	34	0d689ac52463
 combat.whirlwind-clears.control	Barbarian	30	0	0	Double Swing	left	34	70c004b3980b
-drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	925385737dd0
+drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	1ec41930948a
 drill.act2.amulet.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	181f37b3db62
-drill.act2.cube.stepexec	Paladin	22	0	0	Blessed Hammer	left	25	58022d027655
+drill.act2.cube.stepexec	Paladin	22	0	0	Zeal	left	25	f174657aae42
 drill.act2.cube.stepexec	Sorceress	22	0	0	Charged Bolt	left	23	b74a4b86cb2a
-drill.act2.radament.handin.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	759a8a8854f3
+drill.act2.radament.handin.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	9da4f9e3632f
 drill.act2.radament.handin.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	811d2a2df5f2
-drill.act2.radament.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	68fcd3ad393b
+drill.act2.radament.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	78675171c04d
 drill.act2.radament.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	2cf3830f7a5a
-drill.act2.shaft.stepexec	Paladin	30	0	0	Blessed Hammer	left	33	97fd14ec46d1
+drill.act2.shaft.stepexec	Paladin	30	0	0	Blessed Hammer	left	33	cd8ba5efff3e
 drill.act2.shaft.stepexec	Sorceress	30	0	0	Blizzard	left	32	05f1055577ec
 druid.soak-3h-kit	Druid	14	0	0	Eruption	right	16	a508be1ab407
-evid.checkpoint-cast	Paladin	30	0	0	Blessed Hammer	left	33	ea80f6f1f82c
+evid.checkpoint-cast	Paladin	30	0	0	Blessed Hammer	left	33	ff1dcbc7aeb0
 evid.checkpoint-cast	Sorceress	30	0	0	Blizzard	left	32	004092e94bea
-evid.missile-dodge	Paladin	30	0	0	Blessed Hammer	left	33	df9950d54805
+evid.missile-dodge	Paladin	30	0	0	Blessed Hammer	left	33	291299e6e99f
 evid.missile-dodge	Sorceress	30	0	0	Blizzard	left	32	48ab0ff461a8
 loadout.amazon-bow-cheated	Amazon	30	0	0	Exploding Arrow	right	33	1696875a6600
 loadout.assassin-fireblast-cheated	Assassin	30	0	0	Wake of Fire Sentry	right	33	78050c3d85a2
@@ -72,10 +72,10 @@ necro.drill.act5.siege	Necromancer	60	150	30	Teeth	right	33	549c50d555d3
 necro.mana-budget-10min	Necromancer	30	0	0	Attack	left	33	091aaaa22bca
 necro.nova-immune	Necromancer	40	0	0	Bone Spear	left	43	ad73f37e56d8
 necro.nova-pack	Necromancer	40	0	0	Bone Spear	left	43	675bd6755db9
-necro.paladin-pack	Paladin	24	0	0	Blessed Hammer	left	27	2a576f09e3ad
+necro.paladin-pack	Paladin	24	0	0	Blessed Hammer	left	27	d7e6ff2c00f7
 necro.revive-after-death	Necromancer	36	0	0	Attack	left	39	e87114893d08
 necro.soak-3h-kit	Necromancer	14	0	0	Teeth	right	17	c06342fe63a6
-necro.tools-paladin-control	Paladin	60	150	30	Blessed Hammer	left	33	9e7f7002697d
+necro.tools-paladin-control	Paladin	60	150	30	Blessed Hammer	left	33	6c8ad8649a87
 necro.upkeep-pack	Necromancer	24	0	0	Attack	left	27	871d85a1c57c
 points.amazon-bow-normal30-lands-at-30	Amazon	30	0	0	Exploding Arrow	right	33	a494880fcd9d
 points.amazon-javelin-normal30-lands-at-30	Amazon	30	0	0	Lightning Bolt	right	33	70b9a5277bff
