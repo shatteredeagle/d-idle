@@ -87,6 +87,7 @@
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
+| belt4 | proposed | - | `internal/resource/`<br>`internal/plandata/build-paladin-normal30-v2.json`<br>`internal/bot/manamatrix_test.go`<br>`internal/loot/loot_test.go` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -190,14 +191,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e255888af 12-02 11:10 `Merge agent/belt4: belt4: own the loot test` (belt4)
+- 3a876d390 12-02 10:53 `Merge branch 'main' into belt4` (-)
 - 748d21efa 12-02 10:49 `Merge agent/didlebg: Merge branch 'main' into didlebg` (didlebg)
+- 46e908ec4 12-02 10:47 `Merge remote-tracking branch 'origin/main' into agent/belt4` (-)
 - 0d197360a 12-02 10:47 `Merge branch 'main' into didlebg` (-)
 - d7ab7eb5c 12-02 10:46 `Merge origin/main into agent/didlebg` (-)
 - 013f5af58 12-02 10:43 `Merge agent/electronretire: Merge branch 'main' into electronretire` (electronretire)
 - 2b33abae4 12-02 10:41 `Merge branch 'main' into electronretire` (-)
+- 86f560384 12-02 10:29 `Merge branch 'main' into belt4` (-)
 - 51af74e45 12-02 10:29 `Merge agent/ghpage2: Merge branch 'main' into ghpage2` (ghpage2)
-- bd5916742 12-02 10:27 `Merge branch 'main' into ghpage2` (-)
-- ccd902aa9 12-02 10:25 `Merge agent/didlestatus: Merge branch 'main' into didlestatus` (didlestatus)
-- 03de11eb4 12-02 10:23 `Merge branch 'main' into didlestatus` (-)
-- df3ffbd00 12-02 10:04 `Merge agent/ghpage: Merge branch 'main' into ghpage` (ghpage)
 <!-- statusgen:end -->
