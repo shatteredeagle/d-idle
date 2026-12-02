@@ -1,10 +1,11 @@
 ---
 id: TASK-1488
 title: 'palproof1: Paladin default uncheated Normal30 proof seed'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:29:00Z'
+updated_date: '2026-12-02T10:54:00Z'
 labels:
   - docs
   - probe
