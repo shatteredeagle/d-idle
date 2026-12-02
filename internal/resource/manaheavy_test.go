@@ -127,3 +127,63 @@ func TestManaNeedForHonoursTheFlagInNormal(t *testing.T) {
 		}
 	}
 }
+
+// PALDIFFS: a table with belt_mana_from_clvl gets hp hp mp mp from that level in every difficulty, under both of its
+// names, without being mana-heavy; other tables and other classes keep the class plan. Two builds: Paladin v2 and Sorceress.
+func TestBeltManaFromClvl(t *testing.T) {
+	hp, mp := PotionLife, PotionMana
+	for _, b := range []string{"paladin-normal30-v2", "paladin_normal30_v2"} {
+		if ManaHeavyBuild(b) {
+			t.Errorf("%s must not be mana-heavy", b)
+		}
+		if got := PlanForBuild(d2.Paladin, 17, d2.Normal, b).Cols; got != PlanFor(d2.Paladin, 17).Cols {
+			t.Errorf("%s clvl 17: %v", b, got)
+		}
+		if got := PlanForBuild(d2.Paladin, 18, d2.Normal, b).Cols; got != [4]Potion{hp, hp, mp, mp} {
+			t.Errorf("%s clvl 18: %v", b, got)
+		}
+		if got := PlanForBuild(d2.Paladin, 30, d2.Normal, b).Cols; got != [4]Potion{hp, hp, mp, mp} {
+			t.Errorf("%s clvl 30: %v", b, got)
+		}
+	}
+	// the Sorceress table has no such field: its plan is the class plan (the build is mana-heavy anyway)
+	if got := PlanForBuild(d2.Paladin, 20, d2.Normal, "paladin-normal30").Cols; got != PlanFor(d2.Paladin, 20).Cols {
+		t.Errorf("legacy paladin table: %v", got)
+	}
+	if got := PlanForBuild(d2.Sorceress, 17, d2.Normal, "sorceress_normal30").Cols; got != [4]Potion{hp, hp, mp, mp} {
+		t.Errorf("sorceress clvl 17: %v", got)
+	}
+}
+
+// The data file's by_clvl block agrees with the code for a Paladin on the v2 table at both ends of the split.
+func TestPotionsBeltSplitMatchesCode(t *testing.T) {
+	raw, err := os.ReadFile("../../docs/plan/data/potions-belt.json")
+	if err != nil {
+		t.Skip(err)
+	}
+	var f struct {
+		By []struct {
+			Clvl [2]int   `json:"clvl"`
+			Cols []string `json:"belt_cols"`
+		} `json:"by_clvl"`
+	}
+	if err := json.Unmarshal(raw, &f); err != nil {
+		t.Fatal(err)
+	}
+	name := map[string]Potion{"hp": PotionLife, "mp": PotionMana, "rejuv": PotionRejuv}
+	found := false
+	for _, r := range f.By {
+		if r.Clvl != [2]int{18, 30} {
+			continue
+		}
+		found = true
+		for i, c := range r.Cols {
+			if got := PlanForBuild(d2.Paladin, 18, d2.Normal, "paladin-normal30-v2").Cols[i]; got != name[c] {
+				t.Errorf("col %d: code %v, json %s", i, got, c)
+			}
+		}
+	}
+	if !found {
+		t.Error("by_clvl has no [18,30] row")
+	}
+}

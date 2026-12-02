@@ -21,7 +21,7 @@
   {
    "clvl": [
     13,
-    30
+    17
    ],
    "belt_cols": [
     "hp",
@@ -31,6 +31,21 @@
    ],
    "hp_potion": "healing->greater healing",
    "mp_potion": "mana->greater mana"
+  },
+  {
+   "clvl": [
+    18,
+    30
+   ],
+   "belt_cols": [
+    "hp",
+    "hp",
+    "mp",
+    "mp"
+   ],
+   "hp_potion": "healing->greater healing",
+   "mp_potion": "mana->greater mana",
+   "note": "PALDIFFS: the Blessed Hammer spender (Paladin v2, belt_mana_from_clvl 18 in its table) gets two mana columns. Which source governs: the code. resource.PlanFor/PlanForBuild is what the shop and the belt use; this by_clvl block is documentation and was never read. Classes that need no mana before clvl 31 keep the unsplit hp hp hp mp / hp hp hp hp of PlanFor; the rows here are the default for the 4-column belt, not a per-class override (U: the older text hp hp mp hp disagreed with PlanFor hp hp hp mp for Paladin)."
   },
   {
    "clvl": [
