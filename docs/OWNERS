@@ -131,6 +131,8 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/didlebundle/  credit-runner  bundleuserdir
+cmd/didlebundle/  credit-runner  didlestatus
+cmd/didlebundle/  credit-runner  orphanfix
 cmd/didlebundle/  credit-runner  updwire
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
@@ -213,6 +215,8 @@ docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standa
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
+docs/standalone-bundle.md  credit-runner  didlestatus
+docs/standalone-bundle.md  credit-runner  orphanfix
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
@@ -234,7 +238,6 @@ internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
-tools/provingground/  credit-runner  sorcboard
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow

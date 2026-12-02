@@ -21,7 +21,13 @@ Texts are byte-equal to the upstream files at the tags named below (checked with
 
 Method (2026-12-01): downloaded the draft assets, listed and compared with `unzip -l`, `tar`, `readelf -d`, `objdump -p`, `strings`, `cmp`; never executed. Linux `.so` files carry an Ubuntu package tag (name and version). Fork CI file: `.github/workflows/ci.yml` of the fork.
 
-Microsoft runtime: `msvcp140.dll`, `vcruntime140.dll`, `vcruntime140_1.dll`, 14.52.37029.0, release builds, copied by CMake `InstallRequiredSystemLibraries`. Microsoft's docs allow local deployment of the Redist.txt files; that these three names are on the REDIST list of the build host's Visual Studio terms was not read from the terms (U, the owner confirms once). No text can be bundled.
+Microsoft runtime: `msvcp140.dll`, `vcruntime140.dll`, `vcruntime140_1.dll`, 14.52.37029.0 (14.5x), release builds, copied by CMake `InstallRequiredSystemLibraries` from the Visual Studio redistributable folder (`VC\redist`). Decision (user, 2026-12-02): keep them bundled and document the basis. No text can be bundled. Basis, not a legal conclusion:
+- S: Microsoft's distributable-code pages (https://learn.microsoft.com/en-us/visualstudio/releases/2026/redistribution and https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files) allow redistributing the contents of the Visual Studio `VC\redist` folder unmodified with your program, limited to licensed Visual Studio users.
+- U: the pages do not name these three files individually, so that each is on the list is not confirmed.
+- S: Microsoft prefers the `vc_redist` installer over app-local copies.
+- V: app-local copies load first (bundle drill, `docs/probes/bundle-drill-0.1.2.md`).
+- U: a machine with no system VC redist installed is untested.
+- The UCRT comes from Windows; nothing of it is shipped. `release/licenses/README.txt` carries the same note but is not shipped inside the bundles (the workflow removes it).
 
 Open points:
 - U: attribution texts of the codec libraries linked statically into the BtbN FFmpeg DLLs (Windows).

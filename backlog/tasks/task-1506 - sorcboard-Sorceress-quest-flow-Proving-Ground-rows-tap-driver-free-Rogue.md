@@ -1,10 +1,11 @@
 ---
 id: TASK-1506
 title: 'sorcboard: Sorceress quest-flow Proving Ground rows (tap driver, free Rogue)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T13:36:00Z'
+updated_date: '2026-12-02T13:51:00Z'
 labels:
   - bot
   - drill
