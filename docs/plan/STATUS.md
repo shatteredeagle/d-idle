@@ -89,6 +89,7 @@
 | drill012 | proposed | - | `docs/probes/bundle-drill-0.1.2.md` | - |
 | palreview | proposed | - | `docs/sme/` | - |
 | sorcstall3 | proposed | - | `docs/research/` | - |
+| vfix | proposed | - | `cmd/didlebundle/`<br>`cmd/didlepack/`<br>`internal/didleupdate/`<br>`release/`<br>`.github/workflows/didle-release.yml`<br>`docs/self-update-didle.md` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -192,6 +193,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5dce3bccc 12-02 00:41 `Merge agent/vfix: Merge branch 'main' into vfix` (vfix)
+- eec6db4aa 12-02 00:40 `Merge branch 'main' into vfix` (-)
 - 9561dcb78 12-02 00:40 `Merge agent/sorcstall: Merge branch 'main' into sorcstall3` (sorcstall)
 - c41dbd451 12-02 00:38 `Merge branch 'main' into sorcstall3` (-)
 - dac9e21c1 12-02 00:38 `Merge agent/palreview: Merge branch 'main' into palreview` (palreview)
@@ -200,6 +203,4 @@
 - 79a20b25e 12-02 00:35 `Merge branch 'main' into drill012` (-)
 - 3e417a758 12-02 00:31 `Merge agent/amazonbow: amazonbow: card partial (criterion 3 is a lab rerun)` (amazonbow)
 - e518d0404 12-02 00:31 `Merge agent/bannerkind: bannerkind: card result` (bannerkind)
-- 9c4d919d2 12-01 23:54 `Merge agent/rc1c: rc1c: remove duplicate result key` (rc1c)
-- a7a1dd9f9 12-01 22:46 `Merge agent/rc1b: rc1b: re-cut the d.idle release candidate as 0.1.1 (fork line 20261202)` (rc1b)
 <!-- statusgen:end -->

@@ -33,9 +33,9 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 88 | 27 | 0 | 0 | 54 | 0 | 7 | 31% | 2026-12-02 | 4 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
+| m-1 Friends build | 55 | 46 | 0 | 0 | 2 | 0 | 3 | 84% | 2026-12-02 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack, TASK-1491 vfix |
 | m-12 Sandboxes and autodeploy | 28 | 21 | 0 | 0 | 6 | 0 | 1 | 75% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-19 Watch screen and UI | 118 | 116 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-02 | 0 | TASK-1486 bannerkind |
-| m-1 Friends build | 54 | 46 | 0 | 0 | 2 | 0 | 2 | 85% | 2026-12-01 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
 | m-13 Dark ledger | 26 | 9 | 0 | 0 | 0 | 12 | 0 | 35% | 2026-12-01 | 17 | - |
 | m-21 Bot core and arbiter | 135 | 93 | 0 | 0 | 36 | 0 | 3 | 69% | 2026-12-01 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
