@@ -1,10 +1,11 @@
 ---
 id: TASK-1514
 title: 'electronretire: retire the Electron tray app (archive code, docs, workflow)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T15:29:00Z'
+updated_date: '2026-12-02T15:50:00Z'
 labels:
   - docs
   - chore

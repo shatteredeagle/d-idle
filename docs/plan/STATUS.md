@@ -88,7 +88,6 @@
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
-| electronretire | proposed | - | `apps/desktop-electron/`<br>`docs/archive/desktop-electron/`<br>`docs/archive/desktop-electron.md`<br>`docs/archive/desktop-electron-research.md`<br>`docs/archive/desktop-electron-workflow.yml`<br>`.github/workflows/desktop-electron.yml`<br>`docs/desktop-electron.md`<br>`docs/research/desktop-electron.md`<br>`docs/desktop-app.md`<br>`docs/branding.md`<br>`docs/friend-assets.md`<br>`docs/process/leakcheck-allow.txt` | - |
 | didlebg | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md`<br>`docs/self-update-didle.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
