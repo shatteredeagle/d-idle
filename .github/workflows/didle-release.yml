@@ -157,6 +157,37 @@ jobs:
           done
           cp "bundle-linux/didle-$VERSION/SOURCE.txt" didle-out/SOURCE.txt
 
+      # The Linux d2d must run on a normal distribution: every ELF in d2d/ may import at most the pinned glibc and
+      # libstdc++ symbol versions (the fork's AppImage job uses Debian 13, glibc 2.41, as its baseline), and d2d's own
+      # NEEDED libraries must be either shipped in d2d/lib or on the short system list (release/fork-pins.json).
+      # The libraries of the bundled .so files (SDL3's X11/audio stack) are the distribution's and not listed.
+      # Failing here is the point: v0.1.0's d2d needed glibc 2.43, libstorm.so.9 and shipped no libstorm.
+      - name: Check the Linux ABI of the bundle
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -eu
+          root="bundle-linux/didle-$VERSION/d2d"
+          maxg=$(jq -r .linux_abi.max_glibc release/fork-pins.json)
+          maxx=$(jq -r .linux_abi.max_glibcxx release/fork-pins.json)
+          fail=0
+          for f in "$root/d2d" "$root"/lib/*; do
+            for pair in "GLIBC_:$maxg" "GLIBCXX_:$maxx"; do
+              pre=${pair%%:*}; lim=${pair#*:}
+              top=$(objdump -T "$f" | grep -o "$pre[0-9][0-9.]*" | sed "s/^$pre//" | sort -V | tail -n 1)
+              if [ -n "$top" ] && [ "$(printf '%s\n%s\n' "$top" "$lim" | sort -V | tail -n 1)" != "$lim" ]; then
+                echo "$f needs $pre$top, newer than the pinned $pre$lim" >&2; fail=1
+              fi
+            done
+          done
+          allowed=" $(jq -r '.linux_abi.system_libs[]' release/fork-pins.json | tr '\n' ' ') "
+          for n in $(readelf -d "$root/d2d" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
+            [ -e "$root/lib/$n" ] && continue
+            case "$allowed" in *" $n "*) continue ;; esac
+            echo "d2d needs $n, which is neither in d2d/lib nor on the system list" >&2; fail=1
+          done
+          exit $fail
+
       - name: Build the manifest and the checksums (unsigned)
         env:
           VERSION: ${{ steps.meta.outputs.version }}

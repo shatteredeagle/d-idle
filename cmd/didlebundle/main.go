@@ -278,6 +278,11 @@ func run(ctx context.Context, args []string, d deps) int {
 		fmt.Fprintf(info, "warning: %s Patch_D2.mpq fingerprint %s\n", rep.Fix, rep.SHA256)
 	}
 	gameDir := filepath.Join(set.Game, rep.Sub)
+	if firstNonEmpty(d.GOOS, runtime.GOOS) == "linux" {
+		if lr := CheckLibs(l.Daemon, filepath.Join(filepath.Dir(l.Daemon), "lib"), d.Getenv("LD_LIBRARY_PATH"), systemDirs()); !lr.OK() {
+			return fail(exitSetup, "%s", lr.Message())
+		}
+	}
 	if *check {
 		return exitOK
 	}
