@@ -152,6 +152,9 @@ func newMercWireD2D(e *env.Env) *mercWire {
 		cat = bot.NewDataCatalog(e.Data)
 	}
 	w := newMercWire(e, rd, rev, cat)
+	if c, ok := e.In.(*d2dinput.Controller); ok && c.C != nil && w.knobs.RehireRatio > 0 {
+		w.rehirer = &d2dmerc.Hirer{C: c.C} // no Rows reader: inert until one exists (docs/merc-rehire.md)
+	}
 	task.MercAlive = w.AliveHook()
 	bot.MercGoldFarm = w.GoldFarm
 	bot.MercWait = w.WaitForMerc
@@ -180,11 +183,14 @@ type mercWire struct {
 	rd    merc.Reader
 	rev   Reviver
 	hirer Hirer
-	quote int       // the revive price read from the NPC menu while the merc is dead, 0 = not read (mu)
-	last  readQuote // the newest real quote; outlives the revive and the death so the farm trigger and the next revive never go back to the formula (mu)
-	bank  GoldBank  // nil: the stash cannot be emptied, so only pack gold counts for a revive
-	cat   bot.Catalog
-	now   func() time.Time // the env clock (virtual under lockstep), wall time when the env has none
+	// rehirer buys a new merc for a dead bare one (rehireStep). Separate from hirer so the Act 2 swap never uses it.
+	// nil unless merc.rehireRatio > 0 (newMercWireD2D); d2dmerc.Hirer refuses to act until it has a window row reader.
+	rehirer Hirer
+	quote   int       // the revive price read from the NPC menu while the merc is dead, 0 = not read (mu)
+	last    readQuote // the newest real quote; outlives the revive and the death so the farm trigger and the next revive never go back to the formula (mu)
+	bank    GoldBank  // nil: the stash cannot be emptied, so only pack gold counts for a revive
+	cat     bot.Catalog
+	now     func() time.Time // the env clock (virtual under lockstep), wall time when the env has none
 
 	mu         sync.Mutex
 	hiredClass int // the class and aura window text of the last merc this process hired; memory cannot read a merc's aura (U on d2d) (mu)
@@ -207,6 +213,7 @@ type mercWire struct {
 	farmOn       bool
 	budget       merc.FarmBudget // time budget and cooldown of the gold farm
 	skipLogAt    time.Time       // last revive refusal written (logSkip)
+	rehireFailAt time.Time       // last failed rehire attempt: no new window for mercSkipGap (mu)
 	reviveFailAt time.Time       // last failed revive attempt: no new attempt for mercSkipGap (no loop on an unreachable NPC)
 	quoteLogAt   time.Time       // last unreadable-quote line written (once per town visit)
 	shortFirst   bool            // the pre-shop revive was refused for gold (the chores then sell junk first)
@@ -752,6 +759,9 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 	if backoff {
 		return "merc revive skipped: backoff after a failed attempt"
 	}
+	if what, done := w.rehireStep(ctx, s, st); done {
+		return what
+	}
 	if first {
 		// Survival first: with no healing potion carried the shop runs before the revive (the revive then runs
 		// after it with the optional buys held back, town.mercReserve); the game itself needs gold only.
@@ -825,6 +835,65 @@ func (w *mercWire) reviveStep(ctx context.Context, s *d2.Snapshot, first bool) s
 	}
 	w.log.Info(merc.LogRevived(paid, st.Level, est))
 	return "merc revived"
+}
+
+// rehireStep buys a new merc instead of paying the revive when merc.ShouldHire says so (merc.rehireRatio > 0, the dead
+// merc wears nothing, the revive quote is at least ratio x the hire price, DARK). done=false hands over to the revive
+// path: the rule is off, no row qualifies, or the window could not be read (nothing was paid). done=true: the hire was
+// tried; the next town visit decides again.
+func (w *mercWire) rehireStep(ctx context.Context, s *d2.Snapshot, st merc.MercState) (string, bool) {
+	if w.rehirer == nil || w.knobs.RehireRatio <= 0 || !st.Known || !st.Owned || st.Alive || merc.GearBlocksReplace(st) {
+		return "", false
+	}
+	w.mu.Lock()
+	backoff := !w.rehireFailAt.IsZero() && w.now().Sub(w.rehireFailAt) < mercSkipGap
+	quote := w.quoteFor(st.Level)
+	w.mu.Unlock()
+	if backoff {
+		return "", false
+	}
+	fail := func(why string) {
+		w.mu.Lock()
+		w.rehireFailAt = w.now()
+		w.mu.Unlock()
+		w.log.Warn(merc.Prefix + "rehire " + why)
+	}
+	offers, err := w.rehirer.Window(ctx)
+	if err != nil {
+		fail("window unreadable (" + err.Error() + ")")
+		return "", false
+	}
+	defer w.rehirer.Close(ctx)
+	c := mercCtx(w, s)
+	c.ReviveQuote = quote
+	best := -1
+	for i, o := range offers {
+		if d := merc.ShouldHire(o, st, c); d.Do && (best < 0 || o.Price < offers[best].Price) {
+			best = i
+		}
+	}
+	if best < 0 {
+		return "", false
+	}
+	o := offers[best]
+	w.fundRevive(ctx, s, o.Price)
+	paid, err := w.rehirer.Hire(ctx, o.Row)
+	if paid <= 0 {
+		if err == nil {
+			err = errors.New("nothing paid")
+		}
+		fail("failed (" + err.Error() + ")")
+		return "merc rehire failed", true
+	}
+	if err != nil {
+		w.log.Warn(merc.Prefix + "rehire paid but unconfirmed (" + err.Error() + ")")
+	}
+	w.mu.Lock()
+	w.hiredClass, w.hiredAura = o.Class, o.Aura
+	w.curAt, w.quote = time.Time{}, 0
+	w.mu.Unlock()
+	w.log.Info(merc.LogHired(o.Class, o.Aura, paid, c.Gold, c.Gold-paid))
+	return "merc rehired", true
 }
 
 func (w *mercWire) takeShortFirst() bool {
