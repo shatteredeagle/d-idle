@@ -23,7 +23,8 @@ func TestNoStaleFieldForAHighLevelHero(t *testing.T) {
 		for _, lv := range []int{18, 20, 22} {
 			// nothing excluded: a Catacombs level for both classes
 			s, ok := p.Pick("normal", lv, PickOptions{Acts: map[int]bool{1: true}, Class: class, FullKit: true, Floor: worthFloor, Merc: true})
-			if !ok || s.Area != 35 && s.Area != 36 && s.Area != 37 {
+			// PALROUTE: the Paladin's catacombs_late slice also farms Catacombs 1 (34) and the Cathedral (33)
+			if !ok || s.Area != 35 && s.Area != 36 && s.Area != 37 && !(class == "paladin" && (s.Area == 33 || s.Area == 34)) {
 				t.Errorf("%s clvl %d: nothing excluded picked %d %s ok=%v, want a Catacombs level", class, lv, s.Area, s.Name, ok)
 			}
 			// the Barracks road guarded and the cellars cleared: no stale field (a fresh game starts instead), with and without the XP rank
@@ -55,7 +56,7 @@ func TestNoStaleFieldForAHighLevelHero(t *testing.T) {
 func TestClearedWindowFieldsMeanAFreshGameNotAStaleField(t *testing.T) {
 	p, _ := LoadPlan("")
 	sets := map[string][]int{
-		"paladin":   {35, 36, 21, 22, 23, 24},
+		"paladin":   {33, 34, 35, 36, 21, 22, 23, 24},
 		"sorceress": {35, 36, 37},
 	}
 	for class, cleared := range sets {
@@ -77,7 +78,7 @@ func TestClearedWindowFieldsMeanAFreshGameNotAStaleField(t *testing.T) {
 					t.Errorf("%s clvl %d xp=%v: every window field is cleared, picked %d %s instead of a fresh game", class, lv, withXP, s.Area, s.Name)
 				}
 				// the fresh game refills the best field: nothing cleared, the Catacombs come back
-				if s, ok := p.Pick("normal", lv, PickOptions{Acts: map[int]bool{1: true}, Class: class, FullKit: true, Floor: worthFloor, Merc: true}); !ok || s.Area < 35 || s.Area > 37 {
+				if s, ok := p.Pick("normal", lv, PickOptions{Acts: map[int]bool{1: true}, Class: class, FullKit: true, Floor: worthFloor, Merc: true}); !ok || s.Area < 35 && !(class == "paladin" && s.Area >= 33) || s.Area > 37 {
 					t.Errorf("%s clvl %d after the fresh game: picked %d %s ok=%v, want a Catacombs level", class, lv, s.Area, s.Name, ok)
 				}
 			}
