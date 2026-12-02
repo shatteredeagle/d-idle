@@ -1,10 +1,11 @@
 ---
 id: TASK-1513
 title: 'ghpage2: list all 14 live diagrams in README'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T15:23:00Z'
+updated_date: '2026-12-02T15:41:00Z'
 labels:
   - docs
   - chore

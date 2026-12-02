@@ -126,7 +126,8 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
-README.md  credit-runner  ghpage2
+.github/workflows/desktop-electron.yml  credit-runner  electronretire
+apps/desktop-electron/  credit-runner  electronretire
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -156,10 +157,16 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+docs/archive/desktop-electron-research.md  credit-runner  electronretire
+docs/archive/desktop-electron-workflow.yml  credit-runner  electronretire
+docs/archive/desktop-electron.md  credit-runner  electronretire
+docs/archive/desktop-electron/  credit-runner  electronretire
 docs/away-drill.md  live-agent  awaydrill
+docs/branding.md  credit-runner  electronretire
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
-docs/diagrams/  credit-runner  ghpage2
+docs/desktop-app.md  credit-runner  electronretire
+docs/desktop-electron.md  credit-runner  electronretire
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -175,6 +182,7 @@ docs/epics/epic-hell.md  live-agent  epic-hell
 docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
+docs/friend-assets.md  credit-runner  electronretire
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
@@ -208,8 +216,10 @@ docs/probes/sorceress-newbuild-2026-11-30.md  live-agent  sorcnew
 docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
+docs/process/leakcheck-allow.txt  credit-runner  electronretire
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/research/design-brief-v1.md  credit-runner  designbrief
+docs/research/desktop-electron.md  credit-runner  electronretire
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
