@@ -189,6 +189,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 44fef64e6 12-02 08:13 `Merge agent/drill013: drill013: drill of the draft didle-v0.1.3 bundles` (drill013)
 - bd974fae2 12-02 07:50 `Merge agent/rc1d: Merge origin/main into agent/rc1d` (rc1d)
 - 7a042c644 12-02 07:48 `Merge origin/main into agent/rc1d` (-)
 - 83cacdb50 12-02 07:11 `Merge agent/palroute: palroute: own the carried paldiffs files` (palroute)
@@ -198,5 +199,4 @@
 - e7a865408 12-02 06:48 `Merge branch 'main' into palpace2` (-)
 - b21f86017 12-02 06:42 `Merge branch 'main' into paldiffs` (-)
 - 9d227ed56 12-02 06:39 `Merge agent/hireactor: Merge branch 'main' into hireactor` (hireactor)
-- 0f50b8df7 12-02 06:38 `Merge origin/main into agent/paldiffs` (-)
 <!-- statusgen:end -->
