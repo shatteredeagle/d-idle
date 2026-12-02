@@ -1,10 +1,11 @@
 ---
 id: TASK-1489
 title: 'palreview: Paladin default plan veteran review'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:33:00Z'
+updated_date: '2026-12-02T05:51:00Z'
 labels:
   - docs
   - research
