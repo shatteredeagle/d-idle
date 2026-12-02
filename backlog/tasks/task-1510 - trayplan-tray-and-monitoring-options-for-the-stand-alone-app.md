@@ -1,10 +1,11 @@
 ---
 id: TASK-1510
 title: 'trayplan: tray and monitoring options for the stand-alone app'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T14:46:00Z'
+updated_date: '2026-12-02T15:10:00Z'
 labels:
   - docs
   - research

@@ -1,10 +1,11 @@
 ---
 id: TASK-1511
 title: 'ghpage: refresh the GitHub README and add architecture diagrams'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T14:49:00Z'
+updated_date: '2026-12-02T15:10:00Z'
 labels:
   - docs
   - chore
