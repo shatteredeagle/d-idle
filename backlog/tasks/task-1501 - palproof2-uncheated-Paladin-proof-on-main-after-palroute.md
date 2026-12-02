@@ -1,10 +1,11 @@
 ---
 id: TASK-1501
 title: 'palproof2: uncheated Paladin proof on main after palroute'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T12:37:00Z'
+updated_date: '2026-12-02T19:19:00Z'
 labels:
   - docs
   - probe
