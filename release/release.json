@@ -1,8 +1,8 @@
 {
-  "version": "0.1.2",
-  "seq": 3,
+  "version": "0.1.3",
+  "seq": 4,
   "channel": "rc",
   "min_updatable_from": "0.1.0",
   "data_schema": 1,
-  "notes": "Re-cut of 0.1.1 pinned to the fork tag run (0.1.1 build was refused by the pin check); Linux bundle rebuilt for glibc 2.41 (Debian 13) and later, StormLib linked statically; bundled licence texts verified."
+  "notes": "Fixes self-update (VERSION file) and the Linux libsndio dependency; Linux bundle needs glibc 2.41 or newer."
 }
