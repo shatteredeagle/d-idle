@@ -85,6 +85,7 @@
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | updwire | proposed | - | `cmd/didlebundle/`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`internal/watch/web/update.js` | - |
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
+| mercecon | proposed | - | `docs/research/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -188,6 +189,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d2cd27d3f 12-02 01:04 `Merge agent/mercecon: mercecon: merc revive economics research, ranked candidates` (mercecon)
 - 5dce3bccc 12-02 00:41 `Merge agent/vfix: Merge branch 'main' into vfix` (vfix)
 - eec6db4aa 12-02 00:40 `Merge branch 'main' into vfix` (-)
 - 9561dcb78 12-02 00:40 `Merge agent/sorcstall: Merge branch 'main' into sorcstall3` (sorcstall)
@@ -197,5 +199,4 @@
 - 950e9b433 12-02 00:37 `Merge agent/drill012: Merge branch 'main' into drill012` (drill012)
 - 79a20b25e 12-02 00:35 `Merge branch 'main' into drill012` (-)
 - 3e417a758 12-02 00:31 `Merge agent/amazonbow: amazonbow: card partial (criterion 3 is a lab rerun)` (amazonbow)
-- e518d0404 12-02 00:31 `Merge agent/bannerkind: bannerkind: card result` (bannerkind)
 <!-- statusgen:end -->
