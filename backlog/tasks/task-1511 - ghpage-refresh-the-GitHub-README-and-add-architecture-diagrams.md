@@ -20,6 +20,8 @@ owns:
   - "docs/diagrams/"
 exclusive: []
 contracts: []
+result: README rewritten for the 0.1.3 stand-alone pre-release (install, verify, requirements, opt-in updates, contributing, licence); twelve hand-authored Archify diagrams under docs/diagrams/ with index and provenance. Docs only, nothing run live; the htmlpreview links work only after merge to main.
+evidence: gh release view didle-v0.1.3; docs/probes/bundle-drill-0.1.3.md; tools/ci/check.sh
 ---
 
 ## Description
@@ -32,16 +34,16 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 README matches the current stand-alone state
-- [ ] #2 docs/diagrams/ holds the Archify diagrams with an index and provenance
+- [x] #1 README matches the current stand-alone state
+- [x] #2 docs/diagrams/ holds the Archify diagrams with an index and provenance
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->

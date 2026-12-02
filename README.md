@@ -67,7 +67,96 @@ downloads, verifies signature, size and hash, stages the new version and asks be
 version. Your `data/` folder is never replaced. A once-per-start version check can be switched on in the settings
 (`update_check`, default off), and `DIDLE_UPDATE=off` disables every outbound update call. Details: [docs/standalone-update.md](docs/standalone-update.md).
 
-### Licence
+### Licence and source
+
+The bundle contains GPL code (the d2d fork) and third-party libraries. `licenses/` and `SOURCE.txt` in the bundle say what and where
+(the launcher refuses a folder without them); the repo-side list is [docs/standalone-licences.md](docs/standalone-licences.md). The fork source is
+at [d2d-didle](https://github.com/shatteredeagle/d2d-didle) under the tags `SOURCE.txt` names.
+
+## Other ways to run it
+
+- **Container.** A d2d container profile exists for operators and testers ([docs/container.md](docs/container.md)); it is a second packaging, not the main route any more ([ADR 0032](docs/adr/0032-standalone-app.md)).
+- **From source** (developers; also needs your game files and a d2d build): [docs/running.md](docs/running.md), [docs/quickstart.md](docs/quickstart.md).
+- **Original Game.exe under Wine** is frozen as a fidelity reference and is not the product ([ADR 0009](docs/adr/0009-d2d-primary-backend.md), [ADR 0013](docs/adr/0013-retire-game-exe-gates.md)).
+
+## How we check it
+
+- **Drills (Gate 0):** scripted live checks of each basic primitive on a hidden d2d instance with a throwaway character (`cmd/d2drill`, [docs/primitives.md](docs/primitives.md)).
+- **Proving Ground:** scripted lockstep quest scenarios used as a merge gate, built first by decision ([ADR 0020](docs/adr/0020-proving-ground-and-stat-skill-agency.md), [ADR 0027](docs/adr/0027-proving-ground-gate-and-night-window.md)); the decisions page says how much of it is enforced today.
+- **Soak ladder:** 2 h, 8 h and 24 h unattended runs, judged by the gates in [docs/contracts/soak-gates.md](docs/contracts/soak-gates.md).
+- **Differential proofs:** a change to d2d is checked against the original game's own code running under an emulator (`tools/emu`, [docs/research/](docs/research/README.md)), not against our assumptions.
+
+## Architecture diagrams
+
+Interactive diagrams of how the pieces fit, made with Archify (the "view" links open them as pages through the public htmlpreview service; GitHub itself shows the source). Index, provenance and known gaps: [docs/diagrams/README.md](docs/diagrams/README.md).
+
+- [Architecture](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-architecture.html): the layers (watch UI, runner, behaviours, environment, d2d backend) and what talks to what.
+- [Runner step loop](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-runner-loop.html): the run goroutine against the guard step loop: how one decision step is taken.
+- [Goal manager and behaviours](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-goals-behaviours.html): how the goal manager picks goals and hands work to behaviours.
+- [Combat pipeline](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-combat-pipeline.html): from a skill choice to a cast on d2d: profile, capability table, combat loop.
+- [Town, economy and merc flow](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-town-merc-flow.html): what the hero does in town: supply need, shopping, repair, stash, mercenary revive.
+- [Plan data into decisions](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-plandata-flow.html): how builds and class tables feed the bot, so a build is data and not code.
+- [The d2d backend link](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-d2d-link.html): how the bot talks to the d2d engine: control socket, view tap, lab-only verbs.
+- [Memory access and cheat ledger](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-memory-cheat-ledger.html): reads are free; the few allowed write purposes go through a ledger; measured runs allow none.
+- [Scenario and Proving Ground pipeline](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-proving-ground.html): scripted lockstep scenarios as a merge gate: tiers, verdict, assertions.
+- [Merge queue and release pipeline](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-merge-release.html): how a branch passes the gates and merges, and how a release is built, signed and drafted.
+- [Stand-alone bundle](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-standalone-bundle.html): the folder the user unpacks: launcher, bot, viewer, engine, licences, data (drawn from the slice 1 doc).
+- [Self-update flow](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-selfupdate-flow.html): the opt-in update sequence: check, download, verify, stage, swap, roll back (labelled "design only" in the picture; that label is out of date).
+
+All are hand-authored views (Archify 3.3.4, 2026-12-02), not extracted from code.
+
+## Build and test (developers)
+
+```sh
+go version             # Go 1.27 or newer (go.mod's `go 1.24` is only the language floor)
+go build ./...         # standard library only, no network
+go test ./internal/... # unit tests run against recorded snapshots, no game needed
+```
+
+## Layout
+
+| path | what |
+|---|---|
+| `cmd/` | binaries: `didlebundle` (the stand-alone launcher), `d2bot` (the bot and its dashboard), `d2fleet` (many bots), `d2soak` and `d2dsoak` (long-run verdicts), `d2drill` (live drill suite), `d2dview` (game view), tools |
+| `internal/` | packages: memory reading, input, navigation, combat, town, leveling, gear, merc, API; `internal/drill` holds the drills |
+| `web/` | dashboard front end (embedded) |
+| `deploy/`, `packaging/` | container files and a NAS app template |
+| `backlog/` | the work items (Backlog.md tasks) every piece of work is briefed and tracked with; the contracts are in `docs/contracts/` |
+| `docs/` | design, evidence and research notes; `docs/INDEX.md` is the map; `docs/research/` and `docs/probes/` hold traces, drill and soak reports |
+| `tools/` | developer and maintainer scripts (some assume the maintainer's lab and are documented as such); `tools/emu` is the emulator harness |
+
+## Contributing
+
+This repo is developed mostly by AI coding agents working from written briefs. Every job is a task in `backlog/tasks/` with the paths
+it owns and the gates it must pass; [AGENTS.md](AGENTS.md) holds the rules for agents and humans, [GLOSSARY.md](GLOSSARY.md) the vocabulary.
+
+- Open an issue or a pull request against `main`; describe what you verified and how (live run, unit test, or neither). One topic per pull request.
+- Tag every game fact you rely on as verified (say how), secondary or unverified, like the rest of the docs do.
+- Community contributors commit under their own name and email, not as `Claude`; when an AI agent helped, add the trailer `Agent: <tool name>` (see "Where you work" in AGENTS.md).
+- Do not add game files, extracted game tables beyond what `THIRD_PARTY.md` allows, decompiled code or anything that talks to Battle.net. Keep to the Go standard library.
+- The name is styled **d.idle**, lowercase d.
+- Want to help with decomp traces and independent verification using your own copy of the game and your own agent? See [docs/contributing/agent-work.md](docs/contributing/agent-work.md).
+
+Who has contributed what: [CONTRIBUTORS.md](CONTRIBUTORS.md). Pull requests are merged here directly; the history starts at an initial snapshot.
+CI in one line: every push to `main` and every pull request runs `.github/workflows/ci.yml` (leakcheck, hygiene, gofmt and vet, then the short tests).
+Maintainer-only operations material lives elsewhere and is not needed to build, test or contribute.
+
+## Where things live
+
+Start with [docs/START-HERE.md](docs/START-HERE.md) (one page: what this is, where the direction lives, how work flows, how to run the checks).
+
+| Looking for | Go to |
+|---|---|
+| Every doc, by area | [docs/INDEX.md](docs/INDEX.md) |
+| Where we are now | [docs/plan/STATUS.md](docs/plan/STATUS.md) |
+| Direction (the automation ladder) | [docs/adr/0016-automation-ladder.md](docs/adr/0016-automation-ladder.md), [docs/decisions.md](docs/decisions.md) |
+| Rules for agents and contributors | [AGENTS.md](AGENTS.md), [GLOSSARY.md](GLOSSARY.md) |
+| Contracts and gate numbers | [docs/contracts/README.md](docs/contracts/README.md) |
+| Work items | `backlog/tasks/`, [docs/backlog-howto.md](docs/backlog-howto.md) |
+| Code | `cmd/` (programs), `internal/` (packages), `tools/` (scripts and checks) |
+| Research and probes | [docs/research/README.md](docs/research/README.md), [docs/probes/](docs/probes/), [docs/soaks/](docs/soaks/) |
+
+## Licence
 
 GPL-3.0-or-later, same as d2d ([ADR 0010](docs/adr/0010-licence-same-as-d2d.md)); see `LICENSE`. Third-party code and provenance: `THIRD_PARTY.md`; bundle libraries: [docs/standalone-licences.md](docs/standalone-licences.md).
 Diablo II is a trademark of Blizzard Entertainment. This project is not affiliated with or endorsed by Blizzard Entertainment. No warranty.
