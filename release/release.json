@@ -1,8 +1,8 @@
 {
-  "version": "0.1.1",
-  "seq": 2,
+  "version": "0.1.2",
+  "seq": 3,
   "channel": "rc",
   "min_updatable_from": "0.1.0",
   "data_schema": 1,
-  "notes": "Linux bundle rebuilt for glibc 2.41 (Debian 13) and later, StormLib linked statically; bundled licence texts verified."
+  "notes": "Re-cut of 0.1.1 pinned to the fork tag run (0.1.1 build was refused by the pin check); Linux bundle rebuilt for glibc 2.41 (Debian 13) and later, StormLib linked statically; bundled licence texts verified."
 }
