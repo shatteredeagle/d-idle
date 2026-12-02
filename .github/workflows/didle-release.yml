@@ -97,7 +97,8 @@ jobs:
           set -eu
           run=$(gh api "repos/$FORK_REPO/actions/runs/$FORK_RUN")
           [ "$(jq -r .head_sha <<<"$run")" = "$FORK_COMMIT" ] || { echo "fork run is not at the pinned commit" >&2; exit 1; }
-          [ "$(jq -r .head_branch <<<"$run")" = "$FORK_TAG" ] || { echo "fork run is not for the pinned tag" >&2; exit 1; }
+          got=$(jq -r .head_branch <<<"$run")
+          [ "$got" = "$FORK_TAG" ] || { echo "fork run is not for the pinned tag: run head_branch is '$got', expected '$FORK_TAG' (pin the tag-push run, not a branch run)" >&2; exit 1; }
           [ "$(jq -r .conclusion <<<"$run")" = "success" ] || { echo "fork run did not succeed" >&2; exit 1; }
           for os in linux windows; do
             name=$(jq -r ".artifacts.$os" release/fork-pins.json)
