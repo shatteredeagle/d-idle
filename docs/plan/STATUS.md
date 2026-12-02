@@ -189,6 +189,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3e417a758 12-02 00:31 `Merge agent/amazonbow: amazonbow: card partial (criterion 3 is a lab rerun)` (amazonbow)
 - e518d0404 12-02 00:31 `Merge agent/bannerkind: bannerkind: card result` (bannerkind)
 - 9c4d919d2 12-01 23:54 `Merge agent/rc1c: rc1c: remove duplicate result key` (rc1c)
 - a7a1dd9f9 12-01 22:46 `Merge agent/rc1b: rc1b: re-cut the d.idle release candidate as 0.1.1 (fork line 20261202)` (rc1b)
@@ -198,5 +199,4 @@
 - 34290100c 12-01 21:31 `Merge agent/licfix: licfix: leakcheck allow entries for verbatim licence text; owns trailing slash` (licfix)
 - b379e04d3 12-01 16:42 `Merge agent/relfix1: Merge branch 'main' into relfix1` (relfix1)
 - 401554a5c 12-01 16:41 `Merge branch 'main' into relfix1` (-)
-- f737b6435 12-01 16:36 `Merge agent/castnoeffect: Merge branch 'main' into castnoeffect` (castnoeffect)
 <!-- statusgen:end -->

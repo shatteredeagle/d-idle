@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-6 Combat loadout | 23 | 15 | 0 | 0 | 8 | 0 | 0 | 65% | 2026-11-30 | 0 | - |
 | m-10 Backlog and merge tooling | 22 | 11 | 0 | 0 | 11 | 0 | 0 | 50% | 2026-11-30 | 1 | - |
 | m-15 Town and economy | 57 | 40 | 0 | 0 | 9 | 0 | 4 | 70% | 2026-11-30 | 16 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-17 Combat (legacy) | 85 | 63 | 0 | 0 | 10 | 0 | 11 | 74% | 2026-11-30 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
+| m-17 Combat (legacy) | 85 | 63 | 0 | 0 | 10 | 0 | 11 | 74% | 2026-11-30 | 30 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 59 | 53 | 0 | 0 | 4 | 0 | 2 | 90% | 2026-11-30 | 3 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 15 | 0 | 0 | 21 | 0 | 0 | 42% | 2026-11-29 | 3 | - |
