@@ -1,10 +1,13 @@
 ---
 id: TASK-1516
-title: 'mondrill: real-desktop drill of didle status, stop, background, autostart, notify'
-status: Proposed
+title: >-
+  mondrill: real-desktop drill of didle status, stop, background, autostart,
+  notify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T16:19:00Z'
+updated_date: '2026-12-02T16:59:00Z'
 labels:
   - docs
   - drill

@@ -174,7 +174,6 @@ docs/epics/epic-hell.md  live-agent  epic-hell
 docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
-docs/probes/  credit-runner  mondrill
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
@@ -224,7 +223,6 @@ docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
-internal/bot/manamatrix_test.go  credit-runner  belt4
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/combat/  credit-runner  dlv-cleanup
@@ -236,11 +234,8 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/fidvendor  live-agent  fidprobe-vendor
-internal/loot/loot_test.go  credit-runner  belt4
 internal/plandata/  credit-runner  amazonbow
-internal/plandata/build-paladin-normal30-v2.json  credit-runner  belt4
 internal/power/  credit-runner  dlv-cleanup
-internal/resource/  credit-runner  belt4
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
 tools/provingground/golden/  credit-runner  skpbarb
