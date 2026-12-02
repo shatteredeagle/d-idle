@@ -22,6 +22,20 @@ Already done (since 2026-11-08): the environment `app-release` has a required re
 4. Dry run first: Actions, `didle-release`, Run workflow, an existing tag, `dry_run` ticked. Read the summary and the `didle-assets` artifact.
 5. A real release: bump `release/release.json` (`version`, `seq` up by one, `channel`), commit, tag `didle-vX.Y.Z`, push the tag, approve the `sign` job after reading its summary, then open the draft release and decide whether to publish.
 
+## Linux runtime requirements (found 2026-12-01 in the didle-v0.1.0 draft)
+
+V (readelf, objdump on the draft tarball, nothing run): `d2d` has RPATH `$ORIGIN/lib` and NEEDED `libSDL3`, `libopenal`, `libz` (shipped in `d2d/lib`), `libstorm.so.9` and `libcurl.so.4` (NOT shipped), plus libstdc++, libm, libgcc_s, libc. Highest versions: GLIBC_2.43 (the C23 `sqrtf`, `atan2f`, `remainderf` symbols; `libSDL3.so.0` also 2.43), GLIBCXX_3.4.34, built by GCC 15.2 on Ubuntu 26.04. So v0.1.0 starts only on glibc 2.43 or newer (Ubuntu 26.04, current Arch/Fedora), not on Ubuntu 24.04 (2.39) or Debian 13 (2.41), and nowhere without libstorm9. `libcurl` is a ubiquitous system library and stays a system dependency. `didle`, `d2bot`, `d2dview` are static Go binaries (no dependency).
+
+What this repo now does:
+- The release workflow step "Check the Linux ABI of the bundle" fails the build when any ELF in `d2d/` imports a glibc or libstdc++ version above the pins in `release/fork-pins.json` (`linux_abi`, baseline Debian 13: glibc 2.41, GLIBCXX 3.4.33) or when `d2d` needs a library that is neither in `d2d/lib` nor on `linux_abi.system_libs`. V: the same checks run by hand on the v0.1.0 contents fail with exactly the four findings above.
+- The launcher (`didle`, also with `--check`) reads the ELF files with `debug/elf` (nothing is executed), and before starting says which system library is missing, with the package name, or that the system glibc is older than d2d needs. V: unit tests, and against the real 0.1.0 `d2d` on a current Arch box it reports `libstorm.so.9`.
+
+What the fork must change (not done here; the fork is private and was not touched), then re-run the fork CI on a new tag and update `release/fork-pins.json` (`tag`, `commit`, `run_id`, and `libs` if the library list changes):
+1. Build the Linux package in a `debian:13` container as its AppImage job already does (glibc 2.41, GCC 14), not on `ubuntu-26.04`. SDL3 and OpenAL are then Debian 13's, which is the baseline the gate pins.
+2. Link StormLib statically: configure with `-DD2D_BUNDLED_STORMLIB=ON` (the Flatpak default; `components/mpq/CMakeLists.txt` builds tag v9.30, MIT, `release/licenses/StormLib-MIT.txt` already ships). Then no `libstorm.so.9` is needed and no unpinned system `.so` has to match an ABI. Fallback if the user prefers a shared one: copy Debian 13's `libstorm.so.9` into the package `lib/` and list `lib/libstorm.so.9` in `libs`.
+
+Minimum distribution once both are done: glibc 2.41 (Debian 13, Ubuntu 25.04 and newer, Fedora 41 and newer), libcurl4 and the X11 or Wayland and audio libraries SDL3 uses. U: a Ubuntu 24.04 floor (glibc 2.39) would need SDL3 and the C++ code built there; the `isoc23` scanf symbols already force glibc 2.38.
+
 ## Fork pins
 
 `release/fork-pins.json` names the fork tag `didle-line-20261201`, commit `ecee7dc3bfcd33a6406329e421fb92e7ba82d3a3`, and the fork CI run 46634831605 whose artifacts are used. V (2026-12-01, `git ls-remote` and `gh api`): the tag points at that commit, the run is for it, artifacts `d2d-Linux` and `d2d-Windows` exist and each holds one archive with one folder. Fork artifacts expire after 90 days: re-run the fork CI on the tag and update `run_id`. To move to a new fork line, change tag, commit and run id together in one commit.
