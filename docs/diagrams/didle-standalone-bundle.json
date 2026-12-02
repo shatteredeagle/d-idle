@@ -5,7 +5,8 @@
   "title": "Stand-alone Bundle",
   "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/standalone-bundle.md (slice 1, Linux launcher; parts marked U there are not live-proven).",
   "output": "didle-standalone-bundle.html",
-  "quality_profile": "showcase"
+  "quality_profile": "showcase",
+  "feedback_links": false
  },
  "layout": {
   "mode": "auto"
