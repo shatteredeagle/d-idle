@@ -1,10 +1,11 @@
 ---
 id: TASK-1503
 title: 'palact: Paladin Act 1 quest and Act 2 progress diagnosis'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T13:09:00Z'
+updated_date: '2026-12-02T13:22:00Z'
 labels:
   - docs
   - research
