@@ -1,0 +1,180 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Scenario and Proving Ground Test Pipeline",
+  "subtitle": "Hand-authored from the public docs; not generated from code. Source: ADR 0027, docs/scenarios.md.",
+  "output": "didle-proving-ground.html",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "o",
+   "label": "Offline (no game)"
+  },
+  {
+   "id": "g",
+   "label": "Gate (ADR 0027)"
+  },
+  {
+   "id": "l",
+   "label": "Lab (night window)",
+   "variant": "exception"
+  }
+ ],
+ "mainPath": [
+  "scen",
+  "t0",
+  "dig",
+  "merge",
+  "t2",
+  "t34",
+  "ledger",
+  "rel"
+ ],
+ "nodes": [
+  {
+   "id": "scen",
+   "lane": "o",
+   "col": 0,
+   "type": "database",
+   "label": "Scenario corpus",
+   "sublabel": "TestScenario_* per package",
+   "width": 150
+  },
+  {
+   "id": "t0",
+   "lane": "o",
+   "col": 1,
+   "type": "backend",
+   "label": "T0 / T1",
+   "sublabel": "unit + sim, virtual clock",
+   "width": 150
+  },
+  {
+   "id": "dig",
+   "lane": "g",
+   "col": 2,
+   "type": "security",
+   "label": "Assertion digest",
+   "sublabel": "verdict + asserted facts",
+   "width": 150
+  },
+  {
+   "id": "merge",
+   "lane": "g",
+   "col": 3,
+   "type": "messagebus",
+   "label": "Merge gate",
+   "sublabel": "T0 and T1 block",
+   "width": 150
+  },
+  {
+   "id": "t2",
+   "lane": "l",
+   "col": 3,
+   "type": "backend",
+   "label": "T2 smoke",
+   "sublabel": "report-only, then blocks",
+   "width": 150
+  },
+  {
+   "id": "t34",
+   "lane": "l",
+   "col": 4,
+   "type": "backend",
+   "label": "T3 / T4",
+   "sublabel": "nightly, hidden instances",
+   "width": 150
+  },
+  {
+   "id": "race",
+   "lane": "l",
+   "col": 5,
+   "type": "backend",
+   "label": "Nightly -race",
+   "sublabel": "whole repo",
+   "width": 150
+  },
+  {
+   "id": "ledger",
+   "lane": "g",
+   "col": 4,
+   "type": "database",
+   "label": "Results ledger",
+   "sublabel": "run id, quarantine",
+   "width": 150
+  },
+  {
+   "id": "rel",
+   "lane": "g",
+   "col": 5,
+   "type": "cloud",
+   "label": "Release gate",
+   "sublabel": "needs an earned act run",
+   "width": 150
+  }
+ ],
+ "edges": [
+  {
+   "id": "a",
+   "from": "scen",
+   "to": "t0",
+   "variant": "emphasis"
+  },
+  {
+   "id": "b",
+   "from": "t0",
+   "to": "dig",
+   "variant": "default"
+  },
+  {
+   "id": "c",
+   "from": "dig",
+   "to": "merge",
+   "variant": "emphasis"
+  },
+  {
+   "id": "d",
+   "from": "merge",
+   "to": "t2",
+   "variant": "dashed"
+  },
+  {
+   "id": "e",
+   "from": "t2",
+   "to": "t34",
+   "variant": "default"
+  },
+  {
+   "id": "f",
+   "from": "t34",
+   "to": "ledger",
+   "variant": "dashed",
+   "label": "verdicts"
+  },
+  {
+   "id": "g",
+   "from": "race",
+   "to": "ledger",
+   "variant": "dashed"
+  },
+  {
+   "id": "h",
+   "from": "ledger",
+   "to": "rel",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Rules",
+   "items": [
+    "A verdict flip on unchanged binaries quarantines a scenario; a person releases it",
+    "CHEATED runs never count toward a gate",
+    "Heavy tiers run only in the standing night window"
+   ]
+  }
+ ]
+}

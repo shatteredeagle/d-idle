@@ -1,0 +1,157 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Plan Data into Bot Decisions",
+  "subtitle": "Hand-authored from the public docs; not generated from code. Source: AGENTS.md (Build flexibility), docs/digest/bot-loop-goals.md; package roles read from internal/ names.",
+  "output": "didle-plandata-flow.html",
+  "quality_profile": "showcase"
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "pd",
+   "type": "database",
+   "label": "internal/plandata",
+   "sublabel": "build-*.json, areas, act2plan, admission, boss levels"
+  },
+  {
+   "id": "cp",
+   "type": "database",
+   "label": "combat classdata",
+   "sublabel": "per-class combat profiles"
+  },
+  {
+   "id": "ct",
+   "type": "database",
+   "label": "class traits",
+   "sublabel": "table, no class checks in Go"
+  },
+  {
+   "id": "tun",
+   "type": "database",
+   "label": "Knobs",
+   "sublabel": "internal/env tuning, docs/knobs.md"
+  },
+  {
+   "id": "lv",
+   "type": "backend",
+   "label": "leveler / levelplan",
+   "sublabel": "what to level and where"
+  },
+  {
+   "id": "dec",
+   "type": "backend",
+   "label": "decide",
+   "sublabel": "rules + catalogue"
+  },
+  {
+   "id": "cm",
+   "type": "backend",
+   "label": "combat",
+   "sublabel": "fighter"
+  },
+  {
+   "id": "run",
+   "type": "backend",
+   "label": "bot.Runner",
+   "sublabel": "one action per step"
+  },
+  {
+   "id": "err",
+   "type": "security",
+   "label": "Unknown class or table",
+   "sublabel": "error naming it, never Sorceress fallback"
+  },
+  {
+   "id": "ui",
+   "type": "frontend",
+   "label": "Watch UI",
+   "sublabel": "skill tree, loadout, orders"
+  }
+ ],
+ "connections": [
+  {
+   "id": "a",
+   "from": "pd",
+   "to": "lv",
+   "variant": "emphasis",
+   "label": "builds, areas"
+  },
+  {
+   "id": "b",
+   "from": "pd",
+   "to": "dec",
+   "variant": "default",
+   "label": "admission"
+  },
+  {
+   "id": "c",
+   "from": "cp",
+   "to": "cm",
+   "variant": "emphasis",
+   "label": "profile"
+  },
+  {
+   "id": "d",
+   "from": "ct",
+   "to": "dec",
+   "variant": "default",
+   "label": "traits"
+  },
+  {
+   "id": "e",
+   "from": "tun",
+   "to": "dec",
+   "variant": "dashed",
+   "label": "knob values"
+  },
+  {
+   "id": "f",
+   "from": "lv",
+   "to": "run",
+   "variant": "emphasis",
+   "label": "plan"
+  },
+  {
+   "id": "g",
+   "from": "dec",
+   "to": "run",
+   "variant": "emphasis",
+   "label": "action"
+  },
+  {
+   "id": "h",
+   "from": "cm",
+   "to": "run",
+   "variant": "default"
+  },
+  {
+   "id": "i",
+   "from": "pd",
+   "to": "err",
+   "variant": "security",
+   "label": "missing row"
+  },
+  {
+   "id": "j",
+   "from": "pd",
+   "to": "ui",
+   "variant": "dashed",
+   "label": "skill tree"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Build flexibility",
+   "items": [
+    "Builds are data: no skill id, skill name or class literal in Go",
+    "A new rule that fits one build goes into that build's profile or table",
+    "Tests for a rule run against two builds"
+   ]
+  }
+ ]
+}

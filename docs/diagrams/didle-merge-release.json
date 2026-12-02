@@ -1,0 +1,150 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Merge Queue and Release Pipeline",
+  "subtitle": "Hand-authored from the public docs; not generated from code. Source: AGENTS.md, docs/digest/merge-ci-process.md, docs/ci.md, docs/release.md, design/standalone-selfupdate.",
+  "output": "didle-merge-release.html",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "a",
+   "label": "Agent branch"
+  },
+  {
+   "id": "c",
+   "label": "Coordinator"
+  },
+  {
+   "id": "r",
+   "label": "Release (GitHub)",
+   "variant": "exception"
+  }
+ ],
+ "mainPath": [
+  "task",
+  "work",
+  "pre",
+  "q",
+  "gen",
+  "ci",
+  "tag"
+ ],
+ "nodes": [
+  {
+   "id": "task",
+   "lane": "a",
+   "col": 0,
+   "type": "database",
+   "label": "Backlog task",
+   "sublabel": "owns, exclusive, contracts",
+   "width": 150
+  },
+  {
+   "id": "work",
+   "lane": "a",
+   "col": 1,
+   "type": "backend",
+   "label": "Work + commit",
+   "sublabel": "agent/NAME worktree",
+   "width": 150
+  },
+  {
+   "id": "pre",
+   "lane": "a",
+   "col": 2,
+   "type": "security",
+   "label": "Preflight",
+   "sublabel": "ownscheck, contracts, backlog",
+   "width": 150
+  },
+  {
+   "id": "q",
+   "lane": "c",
+   "col": 3,
+   "type": "messagebus",
+   "label": "Merge queue",
+   "sublabel": "gated merge to main",
+   "width": 150
+  },
+  {
+   "id": "gen",
+   "lane": "c",
+   "col": 4,
+   "type": "backend",
+   "label": "Generated files",
+   "sublabel": "BACKLOG, CHANGELOG, INDEX",
+   "width": 150
+  },
+  {
+   "id": "ci",
+   "lane": "r",
+   "col": 4,
+   "type": "backend",
+   "label": "CI",
+   "sublabel": "leakcheck, vet, test -short",
+   "width": 150
+  },
+  {
+   "id": "tag",
+   "lane": "r",
+   "col": 5,
+   "type": "cloud",
+   "label": "Tag, draft release",
+   "sublabel": "a person publishes",
+   "width": 150
+  }
+ ],
+ "edges": [
+  {
+   "id": "a",
+   "from": "task",
+   "to": "work",
+   "variant": "default"
+  },
+  {
+   "id": "b",
+   "from": "work",
+   "to": "pre",
+   "variant": "default"
+  },
+  {
+   "id": "c",
+   "from": "pre",
+   "to": "q",
+   "variant": "emphasis"
+  },
+  {
+   "id": "d",
+   "from": "q",
+   "to": "gen",
+   "variant": "default"
+  },
+  {
+   "id": "e",
+   "from": "gen",
+   "to": "ci",
+   "variant": "default"
+  },
+  {
+   "id": "f",
+   "from": "ci",
+   "to": "tag",
+   "variant": "emphasis",
+   "label": "green"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Rules",
+   "items": [
+    "Agents never push; the coordinator pushes main",
+    "Shared files are generated at merge from the task card",
+    "Nothing is posted to GitHub without the user's go",
+    "Standalone releases: tag didle-v*, build, sign, DRAFT; a person publishes"
+   ]
+  }
+ ]
+}

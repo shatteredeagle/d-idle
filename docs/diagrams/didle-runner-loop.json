@@ -1,0 +1,145 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "d.idle Runner Step Loop",
+  "output": "didle-runner-loop.html",
+  "quality_profile": "showcase",
+  "subtitle": "Hand-authored from the public docs; not generated from code."
+ },
+ "lanes": [
+  {
+   "id": "run",
+   "label": "Run goroutine (acts)"
+  },
+  {
+   "id": "guard",
+   "label": "Guard goroutine (watches)",
+   "variant": "exception"
+  }
+ ],
+ "mainPath": [
+  "state",
+  "goal",
+  "decide",
+  "act",
+  "result"
+ ],
+ "nodes": [
+  {
+   "id": "state",
+   "lane": "run",
+   "col": 0,
+   "type": "database",
+   "label": "Read state",
+   "sublabel": "via env",
+   "width": 132
+  },
+  {
+   "id": "goal",
+   "lane": "run",
+   "col": 1,
+   "type": "backend",
+   "label": "Current goal",
+   "sublabel": "goals.Manager",
+   "width": 132
+  },
+  {
+   "id": "decide",
+   "lane": "run",
+   "col": 2,
+   "type": "backend",
+   "label": "Decide action",
+   "sublabel": "one per step",
+   "width": 132
+  },
+  {
+   "id": "act",
+   "lane": "run",
+   "col": 3,
+   "type": "messagebus",
+   "label": "Act",
+   "sublabel": "real input channel",
+   "width": 132
+  },
+  {
+   "id": "result",
+   "lane": "run",
+   "col": 4,
+   "type": "backend",
+   "label": "Step result",
+   "sublabel": "events + counters",
+   "width": 132
+  },
+  {
+   "id": "watch",
+   "lane": "guard",
+   "col": 3,
+   "type": "security",
+   "label": "Watch action",
+   "sublabel": "stuck, danger",
+   "width": 132
+  },
+  {
+   "id": "cancel",
+   "lane": "guard",
+   "col": 4,
+   "type": "security",
+   "label": "Cancel (typed cause)",
+   "sublabel": "backoff, escalate",
+   "width": 132
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "state",
+   "to": "goal",
+   "variant": "default"
+  },
+  {
+   "id": "e2",
+   "from": "goal",
+   "to": "decide",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "decide",
+   "to": "act",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "act",
+   "to": "result",
+   "variant": "default"
+  },
+  {
+   "id": "e5",
+   "from": "act",
+   "to": "watch",
+   "label": "running",
+   "variant": "security"
+  },
+  {
+   "id": "e6",
+   "from": "watch",
+   "to": "cancel",
+   "label": "breach",
+   "variant": "security",
+   "role": "error"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Single-threaded input",
+   "items": [
+    "Only the Run goroutine acts; the guard cancels with a typed cause (docs/bot.md)",
+    "Failed actions back off and escalate after maxStepFailures",
+    "Watchdog ladder: close panels, reset in town, visible Error state"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Stand-alone Bundle",
+  "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/standalone-bundle.md (slice 1, Linux launcher; parts marked U there are not live-proven).",
+  "output": "didle-standalone-bundle.html",
+  "quality_profile": "showcase"
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "user",
+   "type": "external",
+   "label": "Player",
+   "sublabel": "browser on loopback"
+  },
+  {
+   "id": "dash",
+   "type": "frontend",
+   "label": "Dashboard",
+   "sublabel": "watch page, token-protected"
+  },
+  {
+   "id": "launch",
+   "type": "backend",
+   "label": "didle launcher",
+   "sublabel": "cmd/didlebundle: lock, plan, supervise"
+  },
+  {
+   "id": "bot",
+   "type": "backend",
+   "label": "bin/d2bot",
+   "sublabel": "--backend d2d --managed"
+  },
+  {
+   "id": "tap",
+   "type": "frontend",
+   "label": "bin/d2dview",
+   "sublabel": "video tap + control socket"
+  },
+  {
+   "id": "d2d",
+   "type": "cloud",
+   "label": "d2d/d2d",
+   "sublabel": "engine, started by d2bot as child"
+  },
+  {
+   "id": "data",
+   "type": "database",
+   "label": "data/",
+   "sublabel": "didle.json, save/, logs/, state.json, watch.token"
+  },
+  {
+   "id": "game",
+   "type": "external",
+   "label": "Player's D2 1.14d folder",
+   "sublabel": "--game, read in place, never written"
+  },
+  {
+   "id": "lic",
+   "type": "security",
+   "label": "licenses/ + SOURCE.txt",
+   "sublabel": "launcher refuses a folder without them"
+  }
+ ],
+ "connections": [
+  {
+   "id": "a",
+   "from": "user",
+   "to": "dash",
+   "variant": "default",
+   "label": "views"
+  },
+  {
+   "id": "b",
+   "from": "dash",
+   "to": "bot",
+   "variant": "emphasis",
+   "label": "GET only"
+  },
+  {
+   "id": "c",
+   "from": "launch",
+   "to": "tap",
+   "variant": "emphasis",
+   "label": "starts first"
+  },
+  {
+   "id": "d",
+   "from": "launch",
+   "to": "bot",
+   "variant": "emphasis",
+   "label": "starts second"
+  },
+  {
+   "id": "e",
+   "from": "bot",
+   "to": "d2d",
+   "variant": "emphasis",
+   "label": "starts headless, saves + quits"
+  },
+  {
+   "id": "f",
+   "from": "tap",
+   "to": "d2d",
+   "variant": "dashed",
+   "label": "control socket"
+  },
+  {
+   "id": "g",
+   "from": "d2d",
+   "to": "game",
+   "variant": "dashed",
+   "label": "reads MPQs"
+  },
+  {
+   "id": "h",
+   "from": "launch",
+   "to": "data",
+   "variant": "dashed",
+   "label": "settings, lock, state"
+  },
+  {
+   "id": "i",
+   "from": "launch",
+   "to": "lic",
+   "variant": "security",
+   "label": "checks layout"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Portable folder",
+   "wraps": [
+    "launch",
+    "bot",
+    "tap",
+    "d2d",
+    "data",
+    "lic"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Start and stop",
+   "items": [
+    "Start: tap first, then bot. Stop: the bot alone (it saves and quits d2d through the tap), then the tap",
+    "A dying bot or tap stops the other; kill after a grace period",
+    "Single instance via a lock on data/didle.lock",
+    "Every listen address is loopback by default; lan or tailscale are opt-in behind the token"
+   ]
+  }
+ ]
+}
