@@ -17,20 +17,20 @@ combat.traps-stand	Assassin	30	0	0	Lightning Sentry	right	32	4fecaa1242a3
 combat.whirlwind-clears	Barbarian	30	0	0	Double Swing	left	34	0d689ac52463
 combat.whirlwind-clears.control	Barbarian	30	0	0	Double Swing	left	34	70c004b3980b
 drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	1ec41930948a
-drill.act2.amulet.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	181f37b3db62
+drill.act2.amulet.stepexec	Sorceress	24	0	0	Charged Bolt	left	26	16582ca86c29
 drill.act2.cube.stepexec	Paladin	22	0	0	Zeal	left	25	f174657aae42
-drill.act2.cube.stepexec	Sorceress	22	0	0	Charged Bolt	left	23	b74a4b86cb2a
+drill.act2.cube.stepexec	Sorceress	22	0	0	Charged Bolt	left	24	41228ed8658e
 drill.act2.radament.handin.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	9da4f9e3632f
-drill.act2.radament.handin.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	811d2a2df5f2
+drill.act2.radament.handin.stepexec	Sorceress	24	0	0	Charged Bolt	left	26	6bf7c35591e9
 drill.act2.radament.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	78675171c04d
-drill.act2.radament.stepexec	Sorceress	24	0	0	Charged Bolt	left	25	2cf3830f7a5a
+drill.act2.radament.stepexec	Sorceress	24	0	0	Charged Bolt	left	26	90b8c8540e78
 drill.act2.shaft.stepexec	Paladin	30	0	0	Blessed Hammer	left	33	cd8ba5efff3e
-drill.act2.shaft.stepexec	Sorceress	30	0	0	Blizzard	left	32	05f1055577ec
+drill.act2.shaft.stepexec	Sorceress	30	0	0	Blizzard	left	33	abec6e75c319
 druid.soak-3h-kit	Druid	14	0	0	Eruption	right	16	a508be1ab407
 evid.checkpoint-cast	Paladin	30	0	0	Blessed Hammer	left	33	ff1dcbc7aeb0
-evid.checkpoint-cast	Sorceress	30	0	0	Blizzard	left	32	004092e94bea
+evid.checkpoint-cast	Sorceress	30	0	0	Blizzard	left	33	c4e592ecfcbf
 evid.missile-dodge	Paladin	30	0	0	Blessed Hammer	left	33	291299e6e99f
-evid.missile-dodge	Sorceress	30	0	0	Blizzard	left	32	48ab0ff461a8
+evid.missile-dodge	Sorceress	30	0	0	Blizzard	left	33	80b996410e2a
 loadout.amazon-bow-cheated	Amazon	30	0	0	Exploding Arrow	right	33	1696875a6600
 loadout.assassin-fireblast-cheated	Assassin	30	0	0	Wake of Fire Sentry	right	33	78050c3d85a2
 loadout.barbarian-frenzy-cheated	Barbarian	30	0	0	Frenzy	left	33	35c434b25e70
