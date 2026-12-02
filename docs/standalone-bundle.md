@@ -50,7 +50,7 @@ Commands: `go vet ./cmd/didlebundle && go test -short -count=1 -p 1 ./cmd/didleb
 
 - D1: bundle with the engine as a child process (through d2bot `--managed`), no embedding. D2: Linux first; `lock_other.go` refuses other systems and `proc_other.go` has no orphan control yet. D4: no download of any kind; a `wrong_version` folder is only explained. D5: the dashboard is the existing local web page; no window shell. D6: `D2BOT_WATCH_ADDR`, the answer route and the tap bind `127.0.0.1` only; superseded by the access setting below: loopback stays the default, `lan` and `tailscale` are opt in behind the token. D7: no signing.
 - The dashboard URL is `http://127.0.0.1:<port>/watch?t=<token>` once d2bot has created `data/watch.token` (the form `d2bot play` prints, S `cmd/d2bot/play.go`); the token is printed to the terminal only, never to a log or `state.json`.
-- Ports are picked free at each start (not 8891/8892) and written to `data/state.json` (pid, dashboard, ports) for a tray or viewer; removed on a clean stop.
+- Ports are picked free at each start (not 8891/8892) and written to `data/state.json` for a tray or viewer; removed on a clean stop (schema 2 below).
 - Build flexibility: no class literal anywhere. The class is `--class N`, the d2d index of the user's choice, remembered; names and the picker belong to the wizard (`cmd/d2dsetup` tables, `internal/plandata`). Goals default to the tester profile's `campaign:normal_act1` (S entrypoint.sh) and are a setting.
 
 ## Engine flags
@@ -87,3 +87,27 @@ Setting `access` in `data/didle.json`: `loopback` (default, also when the key is
 - U: the failure rate limit; the viewer uses `internal/access` limiter code in places but whether the dashboard route applies it was not checked. U: the answer route on the same non-loopback host works from a second device (not run). U: a real start with a tailscale or lan address (no network exposure in tests).
 
 Threat notes. Exposed means anyone who can reach that address and port can try tokens. The page is plain HTTP: on a LAN the token and every request are readable by anyone on the same network segment (shared Wi-Fi, a compromised device), and a link with the token in it that is shared or kept in browser history gives full access, including the bot's controls. `lan` is therefore for a home network you trust; `tailscale` encrypts the path between your own devices and is the advised way to reach the dashboard from a phone. Do not forward the port through a router. To revoke a leaked link, stop the app, delete `data/watch.token`, start again (a new token is made). A reverse proxy with HTTPS is out of scope for this slice.
+
+## Status and stop (card didlestatus, slice 1 of docs/research/tray-monitoring-plan-2026-12-02.md)
+
+No tray, autostart or background mode (those are later slices). Two subcommands read the data folder only; neither needs the dashboard token and neither prints it (a test greps the output of both for the token).
+
+- `didle status [--json]` (also `--data DIR` before the word). One line: `didle: running (pid 123, 0.2.0, up 1h2m0s)`, plus the dashboard address without token and, after a crash, the reason and the log folder. Exit codes: 0 running (also needs-attention, update-ready, game), 3 starting, stopping or not answering, 4 not running, 5 crashed (stale `state.json` with a dead pid, or `last-exit.json` with code other than 0), 64 wrong usage. It never creates the data folder.
+- `didle stop` asks the running launcher for the normal ordered stop (the bot saves and quits d2d through the tap, then the tap ends; kill after `--grace`) and waits for the launcher to go, up to the grace plus 15 s. 0 stopped, 4 nothing was running (a stale file counts as not running), 1 it did not stop in time or the launcher is a schema 1 one (press Ctrl+C there). Mechanism: it writes `data/stop.request` (0600, in the owner-only data folder; on Windows the data folder is owner-only by ACL); the launcher checks for it every second, removes it and cancels its run context, which is the same path as Ctrl+C. A request file left from before a start is deleted at start. This works on Windows without a console, which is the point. Deviation from the plan, which proposed a control socket: a file needs no new listener or server code and is read by the same loop that writes the heartbeat; the socket can still come later for `restart`.
+
+`data/state.json` schema 2 (additive; schema 1 had `pid`, `dashboard`, `ports`, `started`, which keep their names; a file without `schema` is read as 1):
+
+| Key | Meaning |
+|---|---|
+| `schema` | 2 |
+| `state` | `starting` (until d2bot has created `watch.token`; existence only, the file is never read), `running`, `stopping` (a stop request arrived; never goes back) |
+| `pid`, `dashboard`, `ports`, `started` | as before; `dashboard` has no token |
+| `updated` | heartbeat, RFC 3339 UTC, rewritten every 5 s and on each state change |
+| `version`, `data`, `game` | bundle version, absolute data folder, game folder verdict (`ok`, ...) |
+| `hero`, `attention`, `update` | reserved, omitted today: the launcher's dashboard probe (hero progress, stall, recovery, death; needs-you count; `update: ready`) comes with a later slice and status already honours them |
+
+Reader rule: a state file whose pid is dead is a crash (a clean stop removes the file); a live pid with `updated` older than 30 s is `unresponsive`; a schema 1 file has no heartbeat and counts as running while its pid lives. Levels in `status --json` (`level`): `stopped`, `starting`, `running`, `game`, `needs-attention`, `update-ready`, `unresponsive`, `stopping`, `crashed`; other keys: `schema` (1), `running`, `summary`, `pid`, `version`, `dashboard`, `ports`, `started`, `uptime_sec`, `heartbeat_age_sec`, `game`, `reason`, `last_exit`, `log_dir`, `state_schema`.
+
+`data/last-exit.json` (schema 1, 0600): `{schema, time, code, reason, pid, version, logs}`, written on every exit that got past the lock, before `state.json` is removed; deleted at the next start. `reason` is the sentence the launcher prints, or `stopped by didle stop`, `stopped by Ctrl+C or a termination signal`, `the bot exited cleanly`. A kill -9 or a power cut leaves no `last-exit.json`; status then reports the stale state file.
+
+Proof: V `status_test.go` (classify table over every level, schema 1 and future schema readers, round trip, token never in output, stop order bot then tap, crash reason, stale file, schema 1 stop refusal, stop timeout, heartbeat with a fake clock, second start refused and the first one's files untouched, 8 racers for the lock), run with `-race`; `GOOS=windows go vet` and `GOOS=darwin go vet` build. U on a real machine: pid liveness on Windows (`OpenProcess`, never run), `stop` through a launcher started without a console, `kill -9` then `status` on a real Linux box (drill checklist in the card result).

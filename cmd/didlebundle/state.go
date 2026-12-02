@@ -1,0 +1,151 @@
+package main
+
+import (
+	"encoding/json"
+	"errors"
+	"os"
+	"path/filepath"
+	"sync"
+	"time"
+)
+
+// data/state.json and data/last-exit.json: the contract a status command, a tray or a script reads (docs/standalone-bundle.md,
+// "Status and stop"). Neither file ever holds the dashboard token.
+const (
+	stateSchema    = 2
+	lastExitSchema = 1
+	// HeartbeatEvery is how often the running launcher rewrites state.json; a reader calls a launcher whose pid is alive
+	// but whose heartbeat is older than HeartbeatStale unresponsive.
+	HeartbeatEvery = 5 * time.Second
+	HeartbeatStale = 30 * time.Second
+)
+
+// Launcher states written by the launcher itself.
+const (
+	stStarting = "starting"
+	stRunning  = "running"
+	stStopping = "stopping"
+)
+
+// stateDoc is state.json. Schema 1 (no "schema" key) had pid, dashboard, ports and started only; those keys keep
+// their names. Hero, Attention and Update are reserved for the launcher's dashboard probe (a later slice) and are
+// left out until it exists.
+type stateDoc struct {
+	Schema    int    `json:"schema,omitempty"`
+	State     string `json:"state,omitempty"`
+	PID       int    `json:"pid"`
+	Dashboard string `json:"dashboard"`
+	Ports     Ports  `json:"ports"`
+	Started   string `json:"started"`
+	Updated   string `json:"updated,omitempty"` // heartbeat, RFC 3339 UTC
+	Version   string `json:"version,omitempty"`
+	Data      string `json:"data,omitempty"`
+	Game      string `json:"game,omitempty"` // game folder verdict (ok, wrong-version, ...)
+	Hero      string `json:"hero,omitempty"` // progress, stall, recovery, death
+	Attention int    `json:"attention,omitempty"`
+	Update    string `json:"update,omitempty"` // "ready" when a staged update waits
+}
+
+// lastExit is last-exit.json, written by the launcher on every exit that gets as far as the lock.
+type lastExit struct {
+	Schema  int    `json:"schema"`
+	Time    string `json:"time"`
+	Code    int    `json:"code"`
+	Reason  string `json:"reason"`
+	PID     int    `json:"pid"`
+	Version string `json:"version,omitempty"`
+	Logs    string `json:"logs,omitempty"` // folder with the per-process logs (the tail is the reason in most crashes)
+}
+
+func writeJSONAtomic(file string, v any) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	tmp := file + ".tmp"
+	if err := os.WriteFile(tmp, b, 0o600); err != nil {
+		return err
+	}
+	return os.Rename(tmp, file)
+}
+
+// readState returns os.ErrNotExist-wrapping errors for a missing file and a plain error for unreadable JSON.
+func readState(file string) (stateDoc, error) {
+	var s stateDoc
+	b, err := os.ReadFile(file)
+	if err != nil {
+		return s, err
+	}
+	if err := json.Unmarshal(b, &s); err != nil {
+		return s, err
+	}
+	if s.Schema == 0 {
+		s.Schema = 1
+	}
+	return s, nil
+}
+
+func readLastExit(file string) (lastExit, error) {
+	var l lastExit
+	b, err := os.ReadFile(file)
+	if err != nil {
+		return l, err
+	}
+	return l, json.Unmarshal(b, &l)
+}
+
+func missing(err error) bool { return errors.Is(err, os.ErrNotExist) }
+
+// stateKeeper owns state.json while the launcher runs. After close it never writes again, so a late heartbeat cannot
+// bring the file back after the clean stop removed it.
+type stateKeeper struct {
+	mu     sync.Mutex
+	file   string
+	doc    stateDoc
+	now    func() time.Time
+	closed bool
+}
+
+func newStateKeeper(file string, doc stateDoc, now func() time.Time) *stateKeeper {
+	doc.Schema = stateSchema
+	if doc.State == "" {
+		doc.State = stStarting
+	}
+	return &stateKeeper{file: file, doc: doc, now: now}
+}
+
+// write stamps the heartbeat and saves; a failure is not fatal (the next beat retries).
+func (k *stateKeeper) write() {
+	k.mu.Lock()
+	defer k.mu.Unlock()
+	if k.closed {
+		return
+	}
+	k.doc.Updated = k.now().UTC().Format(time.RFC3339)
+	_ = writeJSONAtomic(k.file, k.doc)
+}
+
+// setState changes the launcher state and writes at once. A stopping launcher never goes back.
+func (k *stateKeeper) setState(s string) {
+	k.mu.Lock()
+	if k.doc.State == stStopping || k.doc.State == s {
+		k.mu.Unlock()
+		return
+	}
+	k.doc.State = s
+	k.mu.Unlock()
+	k.write()
+}
+
+// close stops further writes and removes the file.
+func (k *stateKeeper) close() {
+	k.mu.Lock()
+	k.closed = true
+	k.mu.Unlock()
+	_ = os.Remove(k.file)
+}
+
+func writeLastExit(dataDir string, l lastExit) error {
+	l.Schema = lastExitSchema
+	return writeJSONAtomic(filepath.Join(dataDir, "last-exit.json"), l)
+}
