@@ -87,6 +87,7 @@
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
+| sorcboard | proposed | - | `tools/provingground/` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -189,6 +190,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f60fb7069 12-02 08:41 `Merge agent/sorcboard: sorcboard: Sorceress quest-flow Proving Ground rows (tap driver, free Rogue)` (sorcboard)
 - c45983589 12-02 08:24 `Merge agent/palboard: Merge branch 'main' into palboard` (palboard)
 - 482bffe9c 12-02 08:23 `Merge branch 'main' into palboard` (-)
 - 8f42d9e7d 12-02 08:18 `Merge agent/palact: Merge branch 'main' into palact` (palact)
@@ -198,5 +200,4 @@
 - 7a042c644 12-02 07:48 `Merge origin/main into agent/rc1d` (-)
 - 83cacdb50 12-02 07:11 `Merge agent/palroute: palroute: own the carried paldiffs files` (palroute)
 - 4a1387756 12-02 07:02 `Merge agent/paldiffs into palroute` (paldiffs)
-- 59656a724 12-02 06:56 `Merge remote-tracking branch 'origin/main' into agent/paldiffs` (-)
 <!-- statusgen:end -->
