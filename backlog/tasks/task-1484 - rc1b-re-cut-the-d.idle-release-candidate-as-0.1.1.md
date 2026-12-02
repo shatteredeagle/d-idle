@@ -1,10 +1,11 @@
 ---
 id: TASK-1484
 title: 'rc1b: re-cut the d.idle release candidate as 0.1.1'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T03:40:00Z'
+updated_date: '2026-12-02T03:55:00Z'
 labels:
   - ops
   - chore
