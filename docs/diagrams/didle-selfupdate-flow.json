@@ -1,0 +1,174 @@
+{
+ "schema_version": 1,
+ "diagram_type": "sequence",
+ "meta": {
+  "title": "Self-update Flow (design)",
+  "viewBox": [
+   990,
+   630
+  ],
+  "column_fit": "spread",
+  "subtitle": "Design only, nothing built yet. Hand-authored from docs/design/standalone-selfupdate-2026-12-01.md.",
+  "output": "didle-selfupdate-flow.html",
+  "quality_profile": "showcase"
+ },
+ "participants": [
+  {
+   "id": "user",
+   "type": "external",
+   "label": "Player",
+   "sublabel": "clicks"
+  },
+  {
+   "id": "upd",
+   "type": "backend",
+   "label": "didleupdate",
+   "sublabel": "check, verify"
+  },
+  {
+   "id": "gh",
+   "type": "cloud",
+   "label": "GitHub",
+   "sublabel": "manifest + archive"
+  },
+  {
+   "id": "fs",
+   "type": "database",
+   "label": ".upd folder",
+   "sublabel": "staging, journal"
+  },
+  {
+   "id": "key",
+   "type": "security",
+   "label": "Pinned key",
+   "sublabel": "in binary"
+  },
+  {
+   "id": "launch",
+   "type": "backend",
+   "label": "Launcher",
+   "sublabel": "owns apply"
+  },
+  {
+   "id": "newl",
+   "type": "backend",
+   "label": "New launcher",
+   "sublabel": "self-test"
+  }
+ ],
+ "messages": [
+  {
+   "id": "m1",
+   "from": "user",
+   "to": "upd",
+   "y": 162,
+   "label": "click Check in dashboard",
+   "variant": "default"
+  },
+  {
+   "id": "m2",
+   "from": "upd",
+   "to": "gh",
+   "y": 192,
+   "label": "fetch MANIFEST + sig",
+   "variant": "emphasis"
+  },
+  {
+   "id": "m3",
+   "from": "gh",
+   "to": "upd",
+   "y": 222,
+   "label": "manifest bytes",
+   "variant": "return"
+  },
+  {
+   "id": "m4",
+   "from": "upd",
+   "to": "key",
+   "y": 252,
+   "label": "verify Ed25519",
+   "variant": "security"
+  },
+  {
+   "id": "m5",
+   "from": "key",
+   "to": "upd",
+   "y": 282,
+   "label": "ok, then parse",
+   "variant": "return"
+  },
+  {
+   "id": "m6",
+   "from": "upd",
+   "to": "gh",
+   "y": 312,
+   "label": "download archive (host allow-list)",
+   "variant": "emphasis"
+  },
+  {
+   "id": "m7",
+   "from": "upd",
+   "to": "fs",
+   "y": 342,
+   "label": "verify SHA-256, stage new tree",
+   "variant": "default"
+  },
+  {
+   "id": "m8",
+   "from": "upd",
+   "to": "user",
+   "y": 372,
+   "label": "ready: restart didle",
+   "variant": "return"
+  },
+  {
+   "id": "m9",
+   "from": "user",
+   "to": "launch",
+   "y": 402,
+   "label": "stop and start didle",
+   "variant": "default"
+  },
+  {
+   "id": "m10",
+   "from": "launch",
+   "to": "fs",
+   "y": 432,
+   "label": "swap items, journal, data backup",
+   "variant": "emphasis"
+  },
+  {
+   "id": "m11",
+   "from": "launch",
+   "to": "newl",
+   "y": 462,
+   "label": "self-test (30 s limit)",
+   "variant": "default"
+  },
+  {
+   "id": "m12",
+   "from": "newl",
+   "to": "launch",
+   "y": 492,
+   "label": "pass, or fail then roll back",
+   "variant": "return"
+  }
+ ],
+ "segments": [
+  {
+   "from": 146,
+   "to": 295,
+   "label": "Check and verify"
+  },
+  {
+   "from": 295,
+   "to": 385,
+   "label": "Download, stage"
+  },
+  {
+   "from": 385,
+   "to": 530,
+   "label": "Apply at next start"
+  }
+ ]
+}

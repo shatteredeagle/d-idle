@@ -1,0 +1,184 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Combat Pipeline",
+  "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/combat.md, docs/digest/combat.md, docs/contracts/combat-loop.md.",
+  "output": "didle-combat-pipeline.html",
+  "quality_profile": "showcase"
+ },
+ "lanes": [
+  {
+   "id": "in",
+   "label": "Inputs"
+  },
+  {
+   "id": "f",
+   "label": "Fighter (internal/combat)"
+  },
+  {
+   "id": "o",
+   "label": "Outcomes",
+   "variant": "exception"
+  }
+ ],
+ "mainPath": [
+  "snap",
+  "safe",
+  "buff",
+  "clear",
+  "walk"
+ ],
+ "nodes": [
+  {
+   "id": "snap",
+   "lane": "in",
+   "col": 0,
+   "type": "database",
+   "label": "Snapshot",
+   "sublabel": "env reads",
+   "width": 150
+  },
+  {
+   "id": "prof",
+   "lane": "in",
+   "col": 1,
+   "type": "database",
+   "label": "Combat profile",
+   "sublabel": "classdata, per build",
+   "width": 150
+  },
+  {
+   "id": "safe",
+   "lane": "f",
+   "col": 1,
+   "type": "security",
+   "label": "Safety check",
+   "sublabel": "pure on snapshot",
+   "width": 150
+  },
+  {
+   "id": "buff",
+   "lane": "f",
+   "col": 2,
+   "type": "backend",
+   "label": "Buff",
+   "sublabel": "buff skills",
+   "width": 150
+  },
+  {
+   "id": "clear",
+   "lane": "f",
+   "col": 3,
+   "type": "backend",
+   "label": "Clear / Kill",
+   "sublabel": "cast loop, reach",
+   "width": 150
+  },
+  {
+   "id": "walk",
+   "lane": "f",
+   "col": 4,
+   "type": "messagebus",
+   "label": "Mover walk",
+   "sublabel": "GoTo, never owns pathing",
+   "width": 150
+  },
+  {
+   "id": "pot",
+   "lane": "o",
+   "col": 2,
+   "type": "backend",
+   "label": "Drink potion",
+   "sublabel": "life, mana, rejuv",
+   "width": 150
+  },
+  {
+   "id": "tp",
+   "lane": "o",
+   "col": 3,
+   "type": "cloud",
+   "label": "Town portal",
+   "sublabel": "or chicken",
+   "width": 150
+  },
+  {
+   "id": "died",
+   "lane": "o",
+   "col": 4,
+   "type": "security",
+   "label": "Fighter.Died",
+   "sublabel": "single death transition",
+   "width": 150
+  }
+ ],
+ "edges": [
+  {
+   "id": "a",
+   "from": "snap",
+   "to": "safe",
+   "variant": "emphasis"
+  },
+  {
+   "id": "b",
+   "from": "prof",
+   "to": "buff",
+   "variant": "default"
+  },
+  {
+   "id": "c",
+   "from": "safe",
+   "to": "buff",
+   "variant": "emphasis",
+   "label": "safe"
+  },
+  {
+   "id": "d",
+   "from": "buff",
+   "to": "clear",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e",
+   "from": "clear",
+   "to": "walk",
+   "variant": "default",
+   "label": "approach"
+  },
+  {
+   "id": "f",
+   "from": "safe",
+   "to": "pot",
+   "variant": "security",
+   "label": "low life/mana"
+  },
+  {
+   "id": "g",
+   "from": "safe",
+   "to": "tp",
+   "variant": "security",
+   "label": "danger",
+   "role": "branch"
+  },
+  {
+   "id": "h",
+   "from": "tp",
+   "to": "died",
+   "variant": "security",
+   "label": "if dead",
+   "role": "error"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Invariants",
+   "items": [
+    "A failed walk costs at least one poll tick; no spin without the clock moving",
+    "No retreat while pinned",
+    "No-progress watchdog logs one line",
+    "A champion group at low level is avoided"
+   ]
+  }
+ ]
+}

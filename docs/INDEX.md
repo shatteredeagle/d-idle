@@ -464,6 +464,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [desktop-electron.md](desktop-electron.md): Desktop app on Electron: d2idle-watch (status: built, not yet run on real desktops (TASK-289 skeleton, TASK-290 tray, autostart, hide-to-tray, update...)
 - [dev-reset.md](dev-reset.md): Reset the play sandbox to a fresh hero (status: CURRENT. Task: TASK-263 (devreset). Dev tooling for a DEV container such as `d2play-20261108`...)
 - [dev-update.md](dev-update.md): Dev-loop update: new bot builds in a running container, no image rebuild (status: CURRENT. Task: TASK-192 (devupdate). Builds on the merged updater (docs/self-update-release.md,...)
+
+`diagrams/`
+
+- [diagrams/README.md](diagrams/README.md): Architecture diagrams (status: current (card ghpage, 2026-12-02). Twelve diagrams. Provenance below; tags: V = checked (how is said), U =...)
 - [difficulty.md](difficulty.md): Difficulty: Normal -> Nightmare -> Hell (levels, resists, immunities, affixes, detection work list)
 - [diffready.md](diffready.md): Difficulty readiness and the opt-in hop (diffready, diffbaal) (status: current 2026-11-29 (graduated: the knob `bot.diffReadyV2` is gone, the predicate and the opt-in hop are...)
 
@@ -1676,6 +1680,6 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [CONTRIBUTORS.md](../CONTRIBUTORS.md): Contributors
 - [GLOSSARY.md](../GLOSSARY.md): d.idle (d2lod-bot)
 - [PLAN.md](../PLAN.md): d2lod-bot: plan
-- [/README.md](../README.md): d2lod-bot (d.idle)
+- [/README.md](../README.md): d.idle
 
 <!-- END GENERATED INDEX -->
