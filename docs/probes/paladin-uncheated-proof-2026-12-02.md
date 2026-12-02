@@ -23,6 +23,10 @@ Ran to the full budget: 1200 virtual minutes, wall 6210 s (104 min), not cut. St
 
 clvl 30 (the Normal plan target) was not reached; the hero stalled at clvl 16 to 17 from minute 787.
 
+## 2b. Seed 11 (V)
+
+1200 virtual minutes, wall 7555 s, not cut, RED, writes after start 0. (A first launch of seed 11 died at once when my own `timeout` wrapper killed it; it was restarted clean and is the only seed-11 run.) clvl 18 (xp 388,568), 1 death (minute 1160, clvl 18, area 1 after a return to town). First minute at clvl 10: 138, 12: 220, 14: 353, 16: 614, 17: 802, 18: 1023 (about 160 to 220 min per level from clvl 15). Areas include 27 to 36 (Catacombs and deeper, 33 to 36 for about 100 min). Skills: Attack 3829, Zeal 10354 (from clvl 11), Might 125, Prayer 91, Holy Fire 81 (from clvl 16); Blessed Hammer, Concentration, Thorns, Holy Shield, Charge 0.
+
 ## 3. Comparison
 
 - Earlier uncheated Paladin seeds (paladin-proof-2026-11-29, same row, older build): seeds 11/12/13 reached clvl 17/14/18, deaths 0/1/0, all RED on the same skills. This seed (17, 1 death) sits inside that range: no improvement in pace, the plateau at clvl 16 to 18 within 1200 min is unchanged.
