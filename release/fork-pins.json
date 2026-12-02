@@ -1,8 +1,8 @@
 {
   "repo": "shatteredeagle/d2d-didle",
-  "tag": "didle-line-20261202",
-  "commit": "708d121378cabb218ff9e74be9517379af5ca074",
-  "run_id": 46804173999,
+  "tag": "didle-line-20261203",
+  "commit": "cbd04ef7bb9bc14400d8d9b84071ace69a046f6b",
+  "run_id": 46873038160,
   "artifacts": {
     "linux": "d2d-Linux",
     "windows": "d2d-Windows"
@@ -23,10 +23,7 @@
     "max_glibc": "2.41",
     "max_glibcxx": "3.4.33",
     "system_libs": [
-      "libc.so.6", "libm.so.6", "libgcc_s.so.1", "libstdc++.so.6", "ld-linux-x86-64.so.2", "libcurl.so.4",
-      "libasound.so.2", "libX11.so.6", "libXext.so.6", "libXcursor.so.1", "libXi.so.6", "libXfixes.so.3",
-      "libXrandr.so.2", "libXss.so.1", "libpipewire-0.3.so.0", "libpulse.so.0", "libdrm.so.2", "libgbm.so.1",
-      "libwayland-egl.so.1", "libwayland-client.so.0", "libwayland-cursor.so.0", "libxkbcommon.so.0", "libdecor-0.so.0"
+      "libc.so.6", "libm.so.6", "libgcc_s.so.1", "libstdc++.so.6", "ld-linux-x86-64.so.2", "libcurl.so.4"
     ]
   },
   "licenses_dir": "release/licenses"

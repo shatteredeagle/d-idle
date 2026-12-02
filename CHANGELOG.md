@@ -8,6 +8,22 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into palproof3 <!--sg:agent/palproof3-->
+- Merge branch 'main' into orphanfix <!--sg:agent/orphanfix-->
+- Merge branch 'main' into mondrill <!--sg:agent/mondrill-->
+- belt4: own the loot test <!--sg:agent/belt4-->
+- Merge branch 'main' into didlebg <!--sg:agent/didlebg-->
+- Merge branch 'main' into electronretire <!--sg:agent/electronretire-->
+- Merge branch 'main' into ghpage2 <!--sg:agent/ghpage2-->
+- Merge branch 'main' into didlestatus <!--sg:agent/didlestatus-->
+- Merge branch 'main' into ghpage <!--sg:agent/ghpage-->
+- Merge branch 'main' into trayplan <!--sg:agent/trayplan-->
+- msdllnote: licence note for the Microsoft runtime DLLs <!--sg:agent/msdllnote-->
+- sorcboard: Sorceress quest-flow Proving Ground rows (tap driver, free Rogue) <!--sg:agent/sorcboard-->
+- Merge branch 'main' into palboard <!--sg:agent/palboard-->
+- Merge branch 'main' into palact <!--sg:agent/palact-->
+- drill013: drill of the draft didle-v0.1.3 bundles <!--sg:agent/drill013-->
+- Merge origin/main into agent/rc1d <!--sg:agent/rc1d-->
 - palroute: own the carried paldiffs files <!--sg:agent/palroute-->
 - Merge branch 'main' into palpace2 <!--sg:agent/palpace-->
 - Merge branch 'main' into hireactor <!--sg:agent/hireactor-->

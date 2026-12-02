@@ -136,8 +136,11 @@ func TestBeltManaFromClvl(t *testing.T) {
 		if ManaHeavyBuild(b) {
 			t.Errorf("%s must not be mana-heavy", b)
 		}
-		if got := PlanForBuild(d2.Paladin, 22, d2.Normal, b).Cols; got != PlanFor(d2.Paladin, 22).Cols {
-			t.Errorf("%s clvl 22: %v", b, got)
+		// belt4: 4 healing columns until the mana columns start (the route guard and kit gate count 4 healing potions)
+		for _, lv := range []int{1, 12, 18, 22} {
+			if got := PlanForBuild(d2.Paladin, lv, d2.Normal, b).Cols; got != [4]Potion{hp, hp, hp, hp} {
+				t.Errorf("%s clvl %d: %v", b, lv, got)
+			}
 		}
 		if got := PlanForBuild(d2.Paladin, 23, d2.Normal, b).Cols; got != [4]Potion{hp, hp, mp, mp} {
 			t.Errorf("%s clvl 23: %v", b, got)
@@ -146,9 +149,14 @@ func TestBeltManaFromClvl(t *testing.T) {
 			t.Errorf("%s clvl 30: %v", b, got)
 		}
 	}
-	// PALROUTE: the split moved from 18 to 23, so clvl 18 to 22 keeps the class plan (3 healing columns for the route guard)
-	if got := PlanForBuild(d2.Paladin, 18, d2.Normal, "paladin-normal30-v2").Cols; got != PlanFor(d2.Paladin, 18).Cols {
-		t.Errorf("clvl 18 must keep the class plan: %v", got)
+	// the other Paladin table and the Sorceress (class plan, hp hp mp mp) are unchanged by belt_healing_cols
+	if got := PlanForBuild(d2.Sorceress, 10, d2.Normal, "sorceress_normal30").Cols; got != PlanFor(d2.Sorceress, 10).Cols {
+		t.Errorf("sorceress plan changed: %v", got)
+	}
+	for _, lv := range []int{5, 22, 23, 31, 45} {
+		if got, want := PlanForBuild(d2.Sorceress, lv, d2.Normal, "").Cols, PlanFor(d2.Sorceress, lv).Cols; got != want {
+			t.Errorf("sorceress clvl %d: %v want %v", lv, got, want)
+		}
 	}
 	// the Sorceress table has no such field: its plan is the class plan (the build is mana-heavy anyway)
 	if got := PlanForBuild(d2.Paladin, 20, d2.Normal, "paladin-normal30").Cols; got != PlanFor(d2.Paladin, 20).Cols {

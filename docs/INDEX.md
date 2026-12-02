@@ -460,10 +460,14 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [townflip-p5.md](design/townflip-p5.md): townflip: finishing and flipping town.plan (roadmap P5, TASK-972) (status: current (2026-11-26). Runbook and state of the knob `town.plan` stage by stage. Design: town-planner.md;...)
 - [ui-build-ratings-sme-2026-11-22.md](design/ui-build-ratings-sme-2026-11-22.md): Build catalogue: ballpark star thresholds and first-draft ratings (SME, 2026-11-22) (status: current. Answers `docs/design/fable-review-2026-11-22/ui-unification.md` sections D3 and D5 (user decision...)
 - [vault-tabs-2026-11-28.md](design/vault-tabs-2026-11-28.md): Vault tabs: physical grid space, a gold tab shop, affinity, currency tabs and the main-tab filter... (status: DESIGN, 2026-11-28 (card lootspec2, TASK-1186). Nothing here is built. Docs only; no game ran; no Go...)
-- [desktop-app.md](desktop-app.md): Desktop app: d2idle-watch (status: the Go launcher is the FALLBACK; the main desktop app is now `apps/desktop-electron`...)
-- [desktop-electron.md](desktop-electron.md): Desktop app on Electron: d2idle-watch (status: built, not yet run on real desktops (TASK-289 skeleton, TASK-290 tray, autostart, hide-to-tray, update...)
+- [desktop-app.md](desktop-app.md): Desktop app: d2idle-watch (status: RETIRED 2026-12-02. The Go launcher is the main desktop app again; the Electron app is archived...)
+- [desktop-electron.md](desktop-electron.md): Desktop app on Electron: d2idle-watch (status: RETIRED 2026-12-02 (user decision). Moved to archive/desktop-electron.md; code in...)
 - [dev-reset.md](dev-reset.md): Reset the play sandbox to a fresh hero (status: CURRENT. Task: TASK-263 (devreset). Dev tooling for a DEV container such as `d2play-20261108`...)
 - [dev-update.md](dev-update.md): Dev-loop update: new bot builds in a running container, no image rebuild (status: CURRENT. Task: TASK-192 (devupdate). Builds on the merged updater (docs/self-update-release.md,...)
+
+`diagrams/`
+
+- [diagrams/README.md](diagrams/README.md): Architecture diagrams (status: current (card ghpage, 2026-12-02). Fourteen diagrams. Provenance below; tags: V = checked (how is said), U...)
 - [difficulty.md](difficulty.md): Difficulty: Normal -> Nightmare -> Hell (levels, resists, immunities, affixes, detection work list)
 - [diffready.md](diffready.md): Difficulty readiness and the opt-in hop (diffready, diffbaal) (status: current 2026-11-29 (graduated: the knob `bot.diffReadyV2` is gone, the predicate and the opt-in hop are...)
 
@@ -1213,6 +1217,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [bot-cpu-fix-2026-11-16.md](probes/bot-cpu-fix-2026-11-16.md): Bot CPU fixes after the live calm-window profile (2026-11-16) (status: current. Follows docs/probes/bot-cpu-live-2026-11-16.md (Ledger.load 30 percent, DB.IsA 14.5 percent). All...)
 - [bot-cpu-live-2026-11-16.md](probes/bot-cpu-live-2026-11-16.md): Bot CPU on the sandbox, live profile (card botcpulive, 2026-11-16) (status: partial. Calm-window profile captured (V); NO profile inside a burst (the built-in profiler is one-shot,...)
 - [bundle-drill-0.1.2.md](probes/bundle-drill-0.1.2.md): Drill of the published didle-v0.1.2 bundles (2026-12-02) (status: current (card drill012). Drill of the signed rc release `didle-v0.1.2`, both bundles, offline, no Diablo...)
+- [bundle-drill-0.1.3.md](probes/bundle-drill-0.1.3.md): Drill of the draft didle-v0.1.3 bundles (2026-12-02) (status: current (card drill013). Drill of the draft (unpublished) release `didle-v0.1.3`, both bundles, offline,...)
 - [bundle-drill-2026-11-30.md](probes/bundle-drill-2026-11-30.md): Bundle drill, 2026-11-30 (card bundledrill, TASK-1420) (status: RUN DONE (first drill), second drill added at the end (bundledrill3). Tags: V = seen in this drill (how),...)
 - [bundle-windows-drill-2026-12-01.md](probes/bundle-windows-drill-2026-12-01.md): Windows bundle drill on a real Windows 11 PC (2026-12-01) (status: current (card windrill, TASK-1438). First real run of the stand-alone bundle on Windows; closes most U...)
 - [bundle-windows-drill2-2026-12-01.md](probes/bundle-windows-drill2-2026-12-01.md): Windows bundle drill 2 on a real Windows 11 PC (2026-12-01) (status: current (card windrill2, TASK-1444). Second run of the stand-alone bundle on Windows, after the Windows...)
@@ -1324,6 +1329,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [merc-revive-live-checklist.md](probes/merc-revive-live-checklist.md): Merc revive and hire: what is wired, what is not, live checklist (card mercgold) (status: knob `bot.mercReviveUnverified` retired 2026-11-28 (card ledexec): the legacy chore no longer revives and...)
 - [mercbr-2026-11-21.md](probes/mercbr-2026-11-21.md): mercbr: Blood Raven hand-in at Kashya and the free Act 1 merc (2026-11-21) (status: current. Tags: V verified (run named), S secondary, U unverified. Setups are CHEATED (quest word, level,...)
 - [milestone-map-2026-11-29.md](probes/milestone-map-2026-11-29.md): Milestone map 2026-11-29 (TASK-1251) (status: current. The code is the source: `tools/backlog/milestone_map.py` (rules) and...)
+- [monitoring-drill-2026-12-02.md](probes/monitoring-drill-2026-12-02.md): Monitoring drill: `didle status`, `stop`, background start, autostart, notifications (2026-12-02) (status: current (card mondrill, TASK-1516). Real-machine drill of slices 1 and 2 of the tray and monitoring plan...)
 - [morning-briefing-2026-11-28.md](probes/morning-briefing-2026-11-28.md): Morning briefing, 2026-11-28 (status: current at 06:50 EST (card morning, TASK-1138). Docs only: nothing was run against a game or a sandbox....)
 - [nav-pair-proof-2026-11-28.md](probes/nav-pair-proof-2026-11-28.md): Nav pair proof: `nav.warpRead` and `nav.fullGrid` on versus off (2026-11-28) (status: current. Card navproof (TASK-1180). Answers `docs/probes/ledger-review-2026-11-28.md` sections 3.18 and...)
 - [navsoak-compare.md](probes/navsoak-compare.md): navsoak vs navsoak2: paired soak comparison (2026-10-31) (status: analysis of two hidden d2d soaks, read-only. Handoffs: branches agent/navsoak, agent/navsoak2...)
@@ -1364,6 +1370,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [paladin-hammer-rerun4-2026-12-01.md](probes/paladin-hammer-rerun4-2026-12-01.md): Paladin Hammerdin late-cheated run, 2026-12-01 (TASK-1460, card paladinhammer4)
 - [paladin-late-proof-2026-11-29.md](probes/paladin-late-proof-2026-11-29.md): Paladin late skills from a played-clone hero, 2026-11-29 (card paladinlate, TASK-1240) (status: current (agent paladinlate, branch agent/paladinlate). Follows paladin-proof-2026-11-29.md section 4 (five...)
 - [paladin-proof-2026-11-29.md](probes/paladin-proof-2026-11-29.md): Paladin demo build proof, 2026-11-29 (cards P0 demo-harness TASK-1221, P1 demo-paladin-scen TASK-1222) (status: current (agent paladinproof, branch agent/paladinproof). Source: the amendment of...)
+- [paladin-quests-proof-2026-12-02.md](probes/paladin-quests-proof-2026-12-02.md): Paladin with quest taps and the free Rogue, uncheated proof seeds, 2026-12-02 (card palproof3) (status: three seeds (11, 12, 13) finished, all RED; verdict in section 4. Tags: V = read from the run's result...)
 - [paladin-smoke.md](probes/paladin-smoke.md): Paladin smoke (pointer) (status: current. The results of TASK-142 are in `docs/paladinsmoke.md` (the card's owned file); the run scripts,...)
 - [paladin-tomefix-rerun-2026-11-30.md](probes/paladin-tomefix-rerun-2026-11-30.md): Paladin clone rerun after the tome id fix, 2026-11-30 (card paladintomefix, TASK-1359)
 - [paladin-uncheated-proof-2026-12-02.md](probes/paladin-uncheated-proof-2026-12-02.md): Paladin default plan, uncheated proof seeds, 2026-12-02 (card palproof1) (status: three seeds (11, 12, 13) finished, all RED; verdict in section 4. Tags: V = read in the run's result JSON,...)
@@ -1585,6 +1592,15 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [INDEX-20261030.md](archive/INDEX-20261030.md): docs/INDEX.md (hand-written map, 2026-10-30) (status: archived 2026-11-05. Superseded by the generated ../INDEX.md (by area) and ../START-HERE.md. Kept for its...)
 - [archive/README.md](archive/README.md): docs/archive
 - [deathautopsy.md](archive/deathautopsy.md): Death autopsy: G1 attempts 11 to 13 (2026-10-29)
+- [desktop-electron-research.md](archive/desktop-electron-research.md): Desktop launcher on Electron: design and decision (status: RETIRED 2026-12-02 (archived; see docs/research/tray-monitoring-plan-2026-12-02.md). Earlier status:...)
+- [desktop-electron.md](archive/desktop-electron.md): Desktop app on Electron: d2idle-watch (status: RETIRED 2026-12-02 (archived; see docs/research/tray-monitoring-plan-2026-12-02.md). Earlier status:...)
+
+`archive/desktop-electron/`
+
+- [desktop-electron/README.md](archive/desktop-electron/README.md): README
+
+`archive/`
+
 - [goals-catalog.md](archive/goals-catalog.md): Goal catalog: short-term objectives (research, docs only)
 - [liveruns-briefs.md](archive/liveruns-briefs.md): Agent briefs for the live batches (paste as the `prompt` of an Agent call with `subagent_type: "d2-live"`)
 - [merc-farm.md](archive/merc-farm.md): Mercenaries and post-campaign farming (research, MERCRESEARCH, 2026-10-29) (status: ARCHIVED 2026-10-31 (doctrim): moved here from its old path (a stub remains there). The status line below...)
@@ -1675,6 +1691,6 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [CONTRIBUTORS.md](../CONTRIBUTORS.md): Contributors
 - [GLOSSARY.md](../GLOSSARY.md): d.idle (d2lod-bot)
 - [PLAN.md](../PLAN.md): d2lod-bot: plan
-- [/README.md](../README.md): d2lod-bot (d.idle)
+- [/README.md](../README.md): d.idle
 
 <!-- END GENERATED INDEX -->

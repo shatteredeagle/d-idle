@@ -6,6 +6,12 @@
 //	didle                                                       later starts
 //	didle --check                                               validate the bundle and the game folder, start nothing
 //	didle --dry-run [--json]                                    print the resolved commands (tokens masked), start nothing
+//	didle status [--json]                                       is it running? exit 0 running, 3 starting/stopping/not answering, 4 not running, 5 crashed
+//	didle stop                                                  ask the running launcher to stop through the normal ordered stop (the bot saves first)
+//	didle open                                                  open the running dashboard in the browser (token in the address, never printed)
+//	didle autostart on|off|status                               start at login, per user (Windows HKCU Run, Linux XDG autostart); no admin
+//	didle notify [list|on|off KIND|all|test]                    desktop notifications (docs/standalone-bundle.md)
+//	didle --background | --console                              start with no console window and no browser | stay attached; a Windows double-click hides the console
 //
 // Other flags: --data DIR (default <bundle>/data, env DIDLE_DATA), --ignore-version, --open (open the dashboard in
 // the default browser), --grace DURATION (how long the bot may take to save on stop, default 45s). Exit codes: 0 ok,
@@ -18,7 +24,6 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
-	"encoding/json"
 	"flag"
 	"fmt"
 	"io"
@@ -31,6 +36,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"syscall"
 	"time"
 )
@@ -38,7 +44,7 @@ import (
 const (
 	exitOK    = 0
 	exitFail  = 1
-	exitSetup = 64
+	exitSetup = 64 // status and stop add 3, 4 and 5 (status.go)
 )
 
 // deps are the machine seams of run, so the whole start path is testable without a game.
@@ -61,9 +67,24 @@ type deps struct {
 	Interactive    bool                    // Stdin is a terminal: the wizard may start by itself on a first run
 	Home           string
 	GOOS           string
-	SaveDirs       []string    // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
-	PatchSrc       PatchSource // the pinned patch (zero: DefaultPatchSource)
-	Upd            updSeams    // self-update seams (update.go); zero is the real thing
+	SaveDirs       []string                // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
+	PatchSrc       PatchSource             // the pinned patch (zero: DefaultPatchSource)
+	Upd            updSeams                // self-update seams (update.go); zero is the real thing
+	Now            func() time.Time        // nil: time.Now
+	PidAlive       func(int) bool          // nil: pidAlive (the real process check)
+	Beat           func() <-chan time.Time // nil: 1 s; the launcher's heartbeat and stop-request poll
+	Poll           func() <-chan time.Time // nil: 200 ms; `didle stop` waiting for the launcher to go
+	Orphan         *orphanOps              // nil: the real process scan (Linux); tests pass a fake
+	HideLink       bool                    // do not print the login link (it holds the token): stdout is not a terminal, so it ends in a log
+
+	Spawn       spawner                                               // nil: realSpawn; starts the hidden copy of --background
+	DoubleClick func() bool                                           // nil: never; Windows: the launcher is the only process on its console
+	NotifyStart notifyStart                                           // nil: realNotifyStart
+	LookPath    func(string) (string, error)                          // nil: exec.LookPath; finds notify-send
+	Reg         runKey                                                // nil: reg.exe
+	MonTick     func() <-chan time.Time                               // nil: 15 s; the dashboard probe
+	HTTPGet     func(context.Context, string, string) ([]byte, error) // nil: real; the probe's GET with the access token
+	ReadyUpdate func(root string) (string, bool)                      // nil: a staged, verified update
 }
 
 func realDeps() deps {
@@ -89,6 +110,7 @@ func realDeps() deps {
 		Tick:  func() <-chan time.Time { return time.After(250 * time.Millisecond) },
 		Stdin: os.Stdin, Interactive: isTerminal(os.Stdin), GOOS: runtime.GOOS, Home: home(),
 		SaveDirs: EngineSaveDirs(runtime.GOOS, os.Getenv, documentsFolder()),
+		Spawn:    realSpawn, DoubleClick: doubleClicked, HideLink: !isTerminal(os.Stdout),
 	}
 }
 
@@ -133,6 +155,8 @@ func run(ctx context.Context, args []string, d deps) int {
 		clean  = fl.Bool("clean-update", false, "delete the kept previous version, data backups and any staged update")
 		selftu = fl.String("selftest-update", "", "internal: the old launcher runs this on a freshly swapped-in version")
 		swapFr = fl.String("swap-from", "", "internal: the update helper process, given the bundle folder")
+		bg     = fl.Bool("background", false, "start with no console window and no browser, then return (what autostart runs); --open adds the browser")
+		cons   = fl.Bool("console", false, "stay attached to this console (no hidden start, also for a double-click on Windows)")
 		rssMB  = fl.Int("d2d-rss-mb", DefaultRSSLimit>>20, "stop d2d when it stays above this many MB of memory (0 = no limit); the bot then restarts it")
 	)
 	if err := fl.Parse(args); err != nil {
@@ -180,6 +204,9 @@ func run(ctx context.Context, args []string, d deps) int {
 			return fail(exitSetup, "%v", err)
 		}
 	}
+	if fl.NArg() > 0 {
+		return subcommand(ctx, d, fl.Args(), l.Data, *grace, *data != "")
+	}
 	if err := os.MkdirAll(l.Data, 0o700); err != nil {
 		return fail(exitSetup, "cannot use the data folder %s: %v (pass --data with a folder you can write to)", l.Data, err)
 	}
@@ -200,6 +227,17 @@ func run(ctx context.Context, args []string, d deps) int {
 		return upd.cmdRollback()
 	case *clean:
 		return upd.cmdClean()
+	}
+	hasHero := firstNonEmpty(*game, set.Game) != "" && firstNonEmpty(*name, set.Name) != ""
+	if !*check && !*dry && !*cons {
+		// A double-click on Windows hides the console, but only once the first-run questions are answered (they need it).
+		dbl := !*bg && d.DoubleClick != nil && d.DoubleClick() && hasHero
+		if *bg && !hasHero {
+			return fail(exitSetup, "--background needs a game folder and a hero name; start didle once without it to answer the first-run questions")
+		}
+		if *bg || dbl {
+			return startBackground(d, args, l.Data, dbl, dbl || *open)
+		}
 	}
 	if !*check && !*dry {
 		if done, code := upd.startupApply(args); done {
@@ -271,6 +309,10 @@ func run(ctx context.Context, args []string, d deps) int {
 	if patched {
 		fmt.Fprintf(info, "the pinned 1.14d patch installer in %s is used as the patch layer\n", PatchDir(l.Data))
 	}
+	ntf := newNotifier(d, set)
+	if rep.Verdict != VerdictOK && !*check && !*dry {
+		ntf.Notify("game-files", rep.Verdict, "d.idle: game folder problem", firstNonEmpty(rep.Fix, rep.Summary))
+	}
 	if !rep.Launchable(*ignore || patched) {
 		return fail(exitSetup, "%s", rep.Fix)
 	}
@@ -332,6 +374,11 @@ func run(ctx context.Context, args []string, d deps) int {
 		return fail(exitSetup, "%v", err)
 	}
 	defer release()
+	// The lock proves no launcher runs on this data folder, so any program of it that still runs is an orphan of a
+	// crashed one. Two engines on one save corrupt it: end them, or refuse to start.
+	if left := d.orphans().sweep(l.Data, *grace, func(f string, a ...any) { fmt.Fprintf(d.Stderr, "didle: "+f+"\n", a...) }); len(left) > 0 {
+		return fail(exitFail, "a launcher that died left processes of this data folder running (%s) and they would not stop; end them (kill <pid>), then start again", orphanNote(left))
+	}
 	if err := recordDataVersion(l.Data); err != nil {
 		fmt.Fprintf(d.Stderr, "didle: cannot record the bundle version in %s: %v\n", l.Data, err)
 	}
@@ -352,15 +399,145 @@ func run(ctx context.Context, args []string, d deps) int {
 	announced := make(chan struct{})
 	go func() { defer close(announced); announce(actx, d, plan, set, *open) }()
 	defer func() { stopAnnounce(); <-announced }()
-	stateFile := filepath.Join(l.Data, "state.json")
-	_ = writeState(stateFile, plan, ports)
-	defer os.Remove(stateFile)
+	logDir := filepath.Join(l.Data, "logs")
+	if old, err := readState(filepath.Join(l.Data, "state.json")); err == nil && old.PID != os.Getpid() && !d.alive()(old.PID) {
+		ntf.Notify("crash", fmt.Sprint("stale-", old.PID), "d.idle stopped unexpectedly", "The last run ended without a clean stop (pid "+fmt.Sprint(old.PID)+"). d.idle is starting again; logs are in "+logDir+".")
+	}
+	_ = os.Remove(filepath.Join(l.Data, stopRequestFile)) // a request from before this start is not for us
+	_ = os.Remove(filepath.Join(l.Data, "last-exit.json"))
+	keeper := newStateKeeper(filepath.Join(l.Data, "state.json"), stateDoc{PID: os.Getpid(), Dashboard: plan.Dashboard, Ports: ports,
+		Started: d.clock().UTC().Format(time.RFC3339), Version: bundleVersion, Data: l.Data, Game: rep.Verdict}, d.clock)
+	keeper.write()
+	runCtx, cancelRun := context.WithCancel(ctx)
+	defer cancelRun()
+	var stopAsked atomic.Bool
+	hbDone := make(chan struct{})
+	go func() {
+		defer close(hbDone)
+		heartbeat(runCtx, d, keeper, l.Data, plan.TokenFile, func() { stopAsked.Store(true); cancelRun() })
+	}()
+	// finish records why the launcher ended (last-exit.json), then retires state.json; the order lets a reader that
+	// sees no state file find the reason.
+	pr := &probe{Dash: plan.Dashboard, TokenFile: plan.TokenFile, Root: root, Keeper: keeper, N: ntf,
+		Get: httpGet, Ready: readyUpdate, Tick: func() <-chan time.Time { return time.After(probeEvery) }}
+	if d.HTTPGet != nil {
+		pr.Get = d.HTTPGet
+	}
+	if d.ReadyUpdate != nil {
+		pr.Ready = d.ReadyUpdate
+	}
+	if d.MonTick != nil {
+		pr.Tick = d.MonTick
+	}
+	monDone := make(chan struct{})
+	go func() { defer close(monDone); pr.loop(runCtx) }()
+	finish := func(code int, reason string) int {
+		cancelRun()
+		<-hbDone
+		<-monDone
+		if code != exitOK {
+			ntf.Notify("crash", fmt.Sprint(os.Getpid()), "d.idle stopped unexpectedly", clip(reason, 200)+" Logs: "+logDir)
+		}
+		_ = writeLastExit(l.Data, lastExit{Time: d.clock().UTC().Format(time.RFC3339), Code: code, Reason: reason, PID: os.Getpid(), Version: bundleVersion, Logs: logDir})
+		keeper.close()
+		if code == exitOK {
+			_ = os.RemoveAll(runDir) // sockets and screenshots of this run; every child is gone by now
+		}
+		return code
+	}
 
 	logf := func(f string, a ...any) { fmt.Fprintf(d.Stderr, "didle: "+f+"\n", a...) }
-	if err := Run(ctx, d.NewRunner(filepath.Join(l.Data, "logs")), plan, RunOpts{Grace: *grace, Logf: logf, Watch: ProcWatch(uint64(max(*rssMB, 0))<<20, logf)}); err != nil {
-		return fail(exitFail, "%v (logs in %s)", err, filepath.Join(l.Data, "logs"))
+	if err := Run(runCtx, d.NewRunner(logDir), plan, RunOpts{Grace: *grace, Logf: logf, Watch: ProcWatch(uint64(max(*rssMB, 0))<<20, logf)}); err != nil {
+		code := fail(exitFail, "%v (logs in %s)", err, logDir)
+		return finish(code, err.Error())
 	}
-	return exitOK
+	reason := "the bot exited cleanly"
+	switch {
+	case stopAsked.Load():
+		reason = "stopped by didle stop"
+	case ctx.Err() != nil:
+		reason = "stopped by Ctrl+C or a termination signal"
+	}
+	return finish(exitOK, reason)
+}
+
+// heartbeat rewrites state.json every HeartbeatEvery, marks the launcher running once d2bot has made the dashboard
+// token (existence only; the content is never read here), and turns a stop request into the normal stop.
+func heartbeat(ctx context.Context, d deps, k *stateKeeper, dataDir, tokenFile string, onStop func()) {
+	last := d.clock()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-d.beat():
+		}
+		stopFile := filepath.Join(dataDir, stopRequestFile)
+		if _, err := os.Stat(stopFile); err == nil {
+			_ = os.Remove(stopFile)
+			k.setState(stStopping)
+			onStop()
+			return
+		}
+		if _, err := os.Stat(tokenFile); err == nil {
+			k.setState(stRunning)
+		}
+		if now := d.clock(); now.Sub(last) >= HeartbeatEvery {
+			k.write()
+			last = now
+		}
+	}
+}
+
+// subcommand runs `didle status [--json]` and `didle stop`; both only read or signal through the data folder.
+func subcommand(ctx context.Context, d deps, args []string, dataDir string, grace time.Duration, customData bool) int {
+	switch args[0] {
+	case "open", "status", "stop":
+		// --data after the word is accepted like the one before it
+		rest, dd, err := dataAfterWord(args[1:])
+		if err != nil {
+			fmt.Fprintf(d.Stderr, "didle: %v\n", err)
+			return exitSetup
+		}
+		args = append([]string{args[0]}, rest...)
+		if dd != "" {
+			dataDir = dd
+		}
+	}
+	switch args[0] {
+	case "open":
+		if len(args) > 1 {
+			break
+		}
+		return cmdOpen(d, dataDir)
+	case "notify":
+		return cmdNotify(d, dataDir, args[1:])
+	case "autostart":
+		e := autostartEnv{GOOS: firstNonEmpty(d.GOOS, runtime.GOOS), Home: d.Home, Getenv: d.Getenv, Exe: d.Exe, Reg: d.Reg}
+		if customData {
+			e.Data = dataDir
+		}
+		if e.Reg == nil {
+			e.Reg = regExe{Run: realReg}
+		}
+		return cmdAutostart(d, e, args[1:])
+	}
+	fs := flag.NewFlagSet("didle "+args[0], flag.ContinueOnError)
+	fs.SetOutput(d.Stderr)
+	asJSON := fs.Bool("json", false, "status: print JSON")
+	switch args[0] {
+	case "status", "stop":
+	default:
+		fmt.Fprintf(d.Stderr, "didle: unknown command %q (commands: status [--json], stop, open, autostart on|off|status, notify)\n", args[0])
+		return exitSetup
+	}
+	if err := fs.Parse(args[1:]); err != nil || fs.NArg() > 0 || *asJSON && args[0] != "status" {
+		fmt.Fprintf(d.Stderr, "didle: usage: didle status [--json] | didle stop\n")
+		return exitSetup
+	}
+	if args[0] == "status" {
+		return cmdStatus(d, dataDir, *asJSON)
+	}
+	return cmdStop(ctx, d, dataDir, grace)
 }
 
 // exposure resolves the listen address and the access token for the access setting. Loopback needs neither (d2bot
@@ -404,7 +581,11 @@ func announce(ctx context.Context, d deps, p Plan, set Settings, open bool) {
 	}
 	securePath(p.TokenFile, false) // d2bot wrote it with mode 0600, which Windows ignores
 	u := DashboardURL(p.Dashboard, tok)
-	fmt.Fprintf(d.Stdout, "open: %s\n(the link holds your access token: do not share it)\n", u)
+	if d.HideLink {
+		fmt.Fprintln(d.Stdout, "open: run didle open for the login link (it holds your access token, so it is not written to the log)")
+	} else {
+		fmt.Fprintf(d.Stdout, "open: %s\n(the link holds your access token: do not share it)\n", u)
+	}
 	if open && d.Open != nil {
 		d.Open(u)
 	}
@@ -422,26 +603,6 @@ func waitToken(ctx context.Context, read func() string, tick func() <-chan time.
 		case <-tick():
 		}
 	}
-}
-
-// state is what a viewer or tray of a later slice reads to find the running launcher.
-type state struct {
-	PID       int    `json:"pid"`
-	Dashboard string `json:"dashboard"`
-	Ports     Ports  `json:"ports"`
-	Started   string `json:"started"`
-}
-
-func writeState(file string, p Plan, ports Ports) error {
-	b, err := json.Marshal(state{PID: os.Getpid(), Dashboard: p.Dashboard, Ports: ports, Started: time.Now().UTC().Format(time.RFC3339)})
-	if err != nil {
-		return err
-	}
-	tmp := file + ".tmp"
-	if err := os.WriteFile(tmp, b, 0o600); err != nil {
-		return err
-	}
-	return os.Rename(tmp, file)
 }
 
 func firstNonEmpty(ss ...string) string {
@@ -485,4 +646,27 @@ func legacyWhere(dirs []string, data string) string {
 	out := append([]string(nil), dirs...)
 	out = append(out, filepath.Join(data, "config", "d2d", "save"))
 	return strings.Join(out, " or ")
+}
+
+// dataAfterWord takes `--data DIR` (also -data DIR and --data=DIR) out of the words after a subcommand.
+func dataAfterWord(args []string) (rest []string, data string, err error) {
+	for i := 0; i < len(args); i++ {
+		a := args[i]
+		name, val, hasVal := strings.Cut(strings.TrimLeft(a, "-"), "=")
+		if name != "data" || !strings.HasPrefix(a, "-") {
+			rest = append(rest, a)
+			continue
+		}
+		if !hasVal {
+			if i+1 >= len(args) {
+				return nil, "", fmt.Errorf("--data needs a folder")
+			}
+			i++
+			val = args[i]
+		}
+		if data, err = filepath.Abs(val); err != nil {
+			return nil, "", err
+		}
+	}
+	return rest, data, nil
 }
