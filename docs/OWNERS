@@ -130,8 +130,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-cmd/d2bot/mercrehire_test.go  credit-runner  hireactor
-cmd/d2bot/mercwire.go  credit-runner  hireactor
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  updwire
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
@@ -174,7 +172,6 @@ docs/epics/epic-hell.md  live-agent  epic-hell
 docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
-docs/merc-rehire.md  credit-runner  hireactor
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
@@ -229,7 +226,6 @@ internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/d2/  credit-runner  missilekind
-internal/d2dmerc/  credit-runner  hireactor
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
