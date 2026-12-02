@@ -211,10 +211,8 @@ docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
 docs/research/upstream-next.md  credit-runner  upstream-next
-docs/self-update-didle.md  credit-runner  rc1d
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
-docs/standalone-licences.md  credit-runner  rc1d
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
@@ -235,7 +233,6 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
 internal/watch/web/update.js  credit-runner  updwire
-release/  credit-runner  rc1d
 tools/ci/  credit-runner  dlv-cleanup
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
