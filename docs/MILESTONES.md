@@ -41,7 +41,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-15 Town and economy | 58 | 40 | 0 | 0 | 10 | 0 | 4 | 69% | 2026-12-02 | 16 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-19 Watch screen and UI | 118 | 116 | 0 | 0 | 2 | 0 | 0 | 98% | 2026-12-02 | 0 | - |
 | m-24 Research and reviews | 59 | 43 | 0 | 0 | 12 | 0 | 3 | 73% | 2026-12-02 | 7 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1517 orphanfix |
-| m-26 Skill proof | 46 | 11 | 0 | 1 | 11 | 0 | 23 | 24% | 2026-12-02 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
+| m-26 Skill proof | 47 | 11 | 1 | 1 | 11 | 0 | 23 | 23% | 2026-12-02 | 65 | TASK-1492 paldiffs, TASK-1501 palproof2, TASK-1291 skp-paladin-default |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
 | m-21 Bot core and arbiter | 135 | 93 | 0 | 0 | 36 | 0 | 3 | 69% | 2026-12-01 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-22 Agency, ladder and epics | 46 | 21 | 0 | 0 | 5 | 0 | 15 | 46% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |

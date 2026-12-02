@@ -87,6 +87,7 @@
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
+| palproof2 | in-progress | - | `docs/probes/` | - |
 | palproof3 | proposed | - | `docs/probes/` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
@@ -192,6 +193,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8cd881fe5 12-02 14:07 `Merge agent/palproof2: Merge branch 'main' into palproof2` (palproof2)
+- ff55b6c3d 12-02 14:06 `Merge branch 'main' into palproof2` (-)
 - 7f21c9e88 12-02 13:55 `Merge agent/palproof3: Merge branch 'main' into palproof3` (palproof3)
 - 70c0e9dc2 12-02 13:53 `Merge branch 'main' into palproof3` (-)
 - bd9a4a69f 12-02 11:38 `Merge agent/orphanfix: Merge branch 'main' into orphanfix` (orphanfix)
@@ -200,6 +203,4 @@
 - 29116ac49 12-02 11:26 `Merge branch 'main' into mondrill` (-)
 - e255888af 12-02 11:10 `Merge agent/belt4: belt4: own the loot test` (belt4)
 - 3a876d390 12-02 10:53 `Merge branch 'main' into belt4` (-)
-- 748d21efa 12-02 10:49 `Merge agent/didlebg: Merge branch 'main' into didlebg` (didlebg)
-- 46e908ec4 12-02 10:47 `Merge remote-tracking branch 'origin/main' into agent/belt4` (-)
 <!-- statusgen:end -->
