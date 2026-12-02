@@ -51,3 +51,18 @@ The first candidate `didle-v0.1.0` has a broken Linux bundle and its tag is rule
 - The Linux library list in `fork-pins.json` (from the artifact's `lib/` listing, not `ldd`), the pinned Windows list follows the drill.
 - `didlepack` and `didlemanifest` on the real fork archives, archive sizes against `MaxAssetSize`, the Windows runner check of `didle --check`.
 - Environment approval flow, tag ruleset behaviour, draft creation, `--verify-tag`.
+
+
+## VERSION file and the Linux library gate (card vfix, after the 0.1.2 drill)
+
+V (drill `docs/probes/bundle-drill-0.1.2.md`): the 0.1.2 bundles wrote `bundle 0.1.2` on line 1 of `VERSION` while the design (section 7 step 4) and every reader want the bare version, so `didle --update --check` called the release a development build and `--selftest-update` failed on both systems.
+
+- Contract: `VERSION` line 1 is the bare semver, then `d2d-commit` and `bot-commit` lines. One writer, `didleupdate.VersionFileText` (used by `didlepack`), and one reader, `didleupdate.ParseVersionFile` (used by the launcher's `installed()`, the adapter, the swap's `versionOf` and the staged-file check). The reader also strips a leading `bundle ` so the published 0.1.2 bundles are still recognised (they cannot update themselves: their own launcher has the old reader; install the next release by hand once). Round-trip tests: `cmd/didlepack` `TestVersionFileRoundTrip`, `internal/didleupdate` `TestVersionFile`, `cmd/didlebundle` `TestInstalledToleratesBundlePrefix`.
+- A failed update never leaves a broken `VERSION`: the staged `VERSION` is compared with the manifest version before the swap (stage.go) and again in the swap (swap.go); a mismatch aborts before any rename, and a failed self-test rolls the old tree back.
+
+Linux library gate. V (readelf only, fork artifact of run 46804173999, never executed): `d2d` NEEDS libSDL3, libopenal, libz, libbz2, libcurl, libstdc++, libm, libgcc_s, libc. `libSDL3.so.0` NEEDS libasound, libX11, libXext, libXcursor, libXi, libXfixes, libXrandr, libXss, libpipewire-0.3, libpulse, **libsndio.so.7**, libdrm, libgbm, libwayland-egl/client/cursor, libxkbcommon, libdecor-0 and libc, libm. `libopenal`, `libz`, `libbz2` need only libc/libm/libstdc++/libgcc_s. The workflow step now checks the NEEDED list of `d2d` and of every real `.so` in `d2d/lib` against: shipped in `d2d/lib`, or `linux_abi.system_libs` (libc, libm, libgcc_s, libstdc++, ld-linux, libcurl, and the SDL3 X11/Wayland/audio list above WITHOUT libsndio). libsndio is the one that fails, so the release job fails until the fork is fixed. The launcher (`libcheck.go`) already read every shipped `.so`; it now names the package for libsndio and libdecor. S: the allow-list entries other than libsndio are libraries the 0.1.2 drill machine (Arch) had; Debian 13's libsdl3 package depends on most of them (not checked).
+
+Options for the fork (the fork was not touched):
+1. Build SDL3 without sndio (`-DSDL_SNDIO=OFF`, and keep alsa/pulse/pipewire). Smallest change, no new file or licence in the bundle, nothing to track. RECOMMENDED.
+2. Ship `libsndio.so.7`. The fork artifact's `lib/` already holds `libsndio.so.7.3` (Ubuntu build), but it NEEDS `libbsd.so.0` (which needs `libmd.so.0`), so three libraries and their licence texts (sndio ISC, libbsd BSD/ISC mix, libmd BSD/public domain) would join `libs.linux` and `release/licenses/`; the texts are UNVERIFIED here. More bytes, more licence upkeep, and the Ubuntu-built copy ties the bundle to that ABI.
+3. Leave it and rely on the launcher's message (rejected: a distro without sndio, such as Arch, then has to install an audio backend it never uses).
