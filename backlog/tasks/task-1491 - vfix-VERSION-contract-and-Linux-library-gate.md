@@ -1,10 +1,11 @@
 ---
 id: TASK-1491
 title: 'vfix: VERSION contract and Linux library gate'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:35:00Z'
+updated_date: '2026-12-02T05:52:00Z'
 labels:
   - ops
   - bug

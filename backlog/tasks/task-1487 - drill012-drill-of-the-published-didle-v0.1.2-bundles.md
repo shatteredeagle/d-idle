@@ -1,10 +1,11 @@
 ---
 id: TASK-1487
 title: 'drill012: drill of the published didle-v0.1.2 bundles'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:28:00Z'
+updated_date: '2026-12-02T05:51:00Z'
 labels:
   - docs
   - drill
