@@ -415,8 +415,7 @@ func versionOf(fs FS, path string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	first, _, _ := strings.Cut(string(b), "\n")
-	return strings.TrimSpace(first), nil
+	return ParseVersionFile(b), nil
 }
 
 // readReadyFS is ReadReady over the FS (the staging slice reads the real disk).
