@@ -5,7 +5,8 @@
   "title": "Scenario and Proving Ground Test Pipeline",
   "subtitle": "Hand-authored from the public docs; not generated from code. Source: ADR 0027, docs/scenarios.md.",
   "output": "didle-proving-ground.html",
-  "quality_profile": "showcase"
+  "quality_profile": "showcase",
+  "feedback_links": false
  },
  "lanes": [
   {

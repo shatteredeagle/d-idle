@@ -88,7 +88,7 @@ at [d2d-didle](https://github.com/shatteredeagle/d2d-didle) under the tags `SOUR
 
 ## Architecture diagrams
 
-Interactive diagrams of how the pieces fit, made with Archify. The rendered pages are about 0.9 MB each, too big for this repository's file-size checks, so they are meant to live on the project's GitHub Pages site; the links below point there and will not resolve until a maintainer publishes them. The hand-authored specs are in this repository. Index, provenance and known gaps: [docs/diagrams/README.md](docs/diagrams/README.md).
+Interactive diagrams of how the pieces fit, made with Archify 3.3.4 (2026-12-02) and hosted on the project's GitHub Pages site: [all diagrams](https://shatteredeagle.github.io/d-idle/diagrams/index.html). The two marked code analysis are generated from the Go import graph; the rest are hand-authored views. Specs, provenance and known gaps: [docs/diagrams/README.md](docs/diagrams/README.md).
 
 - [Architecture](https://shatteredeagle.github.io/d-idle/diagrams/didle-architecture.html): the layers (watch UI, runner, behaviours, environment, d2d backend) and what talks to what.
 - [Runner step loop](https://shatteredeagle.github.io/d-idle/diagrams/didle-runner-loop.html): the run goroutine against the guard step loop: how one decision step is taken.
@@ -101,9 +101,9 @@ Interactive diagrams of how the pieces fit, made with Archify. The rendered page
 - [Scenario and Proving Ground pipeline](https://shatteredeagle.github.io/d-idle/diagrams/didle-proving-ground.html): scripted lockstep scenarios as a merge gate: tiers, verdict, assertions.
 - [Merge queue and release pipeline](https://shatteredeagle.github.io/d-idle/diagrams/didle-merge-release.html): how a branch passes the gates and merges, and how a release is built, signed and drafted.
 - [Stand-alone bundle](https://shatteredeagle.github.io/d-idle/diagrams/didle-standalone-bundle.html): the folder the user unpacks: launcher, bot, viewer, engine, licences, data (drawn from the slice 1 doc).
-- [Self-update flow](https://shatteredeagle.github.io/d-idle/diagrams/didle-selfupdate-flow.html): the opt-in update sequence: check, download, verify, stage, swap, roll back (labelled "design only" in the picture; that label is out of date).
-
-All are hand-authored views (Archify 3.3.4, 2026-12-02), not extracted from code.
+- [Self-update flow](https://shatteredeagle.github.io/d-idle/diagrams/didle-selfupdate-flow.html): the opt-in, user-clicked update sequence with a signed manifest: check, download, verify, stage, swap, roll back.
+- [Package dependency graph (code analysis)](https://shatteredeagle.github.io/d-idle/diagrams/didle-code-deps.html): generated from the Go import graph; reduced view of the top 15 modules and the 34 strongest edges.
+- [Coupling hotspots (code analysis)](https://shatteredeagle.github.io/d-idle/diagrams/didle-code-hotspots.html): the top five modules by size times fan-in and the imports between them; a reading order, not defect severity.
 
 ## Build and test (developers)
 

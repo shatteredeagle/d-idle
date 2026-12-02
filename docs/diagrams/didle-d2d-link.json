@@ -5,7 +5,8 @@
   "title": "The d2d Backend Link",
   "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/digest/d2d-fork-lab.md, docs/d2d-backend.md, ADR 0009.",
   "output": "didle-d2d-link.html",
-  "quality_profile": "showcase"
+  "quality_profile": "showcase",
+  "feedback_links": false
  },
  "layout": {
   "mode": "auto"

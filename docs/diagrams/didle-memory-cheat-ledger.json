@@ -5,7 +5,8 @@
   "title": "Memory Access and Cheat Ledger",
   "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/cheats.md, ADR 0014, AGENTS.md.",
   "output": "didle-memory-cheat-ledger.html",
-  "quality_profile": "showcase"
+  "quality_profile": "showcase",
+  "feedback_links": false
  },
  "layout": {
   "mode": "auto"
