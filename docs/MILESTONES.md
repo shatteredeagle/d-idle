@@ -37,6 +37,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-1 Friends build | 55 | 46 | 0 | 0 | 3 | 0 | 2 | 84% | 2026-12-02 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-12 Sandboxes and autodeploy | 29 | 21 | 0 | 0 | 7 | 0 | 1 | 72% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-13 Dark ledger | 27 | 9 | 0 | 0 | 0 | 13 | 0 | 33% | 2026-12-02 | 18 | - |
+| m-14 Proving Ground and lab | 110 | 101 | 0 | 0 | 6 | 0 | 1 | 92% | 2026-12-02 | 7 | TASK-1504 palboard |
 | m-15 Town and economy | 58 | 40 | 0 | 0 | 10 | 0 | 4 | 69% | 2026-12-02 | 16 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-19 Watch screen and UI | 118 | 116 | 0 | 0 | 2 | 0 | 0 | 98% | 2026-12-02 | 0 | - |
 | m-26 Skill proof | 44 | 11 | 0 | 1 | 10 | 0 | 22 | 25% | 2026-12-02 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
@@ -54,7 +55,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 15 | 0 | 0 | 21 | 0 | 0 | 42% | 2026-11-29 | 3 | - |
 | m-11 Legit hero generator and test heroes | 16 | 11 | 0 | 0 | 5 | 0 | 0 | 69% | 2026-11-29 | 1 | - |
-| m-14 Proving Ground and lab | 109 | 101 | 0 | 0 | 6 | 0 | 0 | 93% | 2026-11-28 | 7 | - |
 | m-16 Quests and navigation | 107 | 96 | 0 | 0 | 9 | 0 | 1 | 90% | 2026-11-28 | 8 | TASK-983 bsmdef |
 | m-18 Upstream PRs (decomp) | 100 | 99 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-11-27 | 2 | TASK-45 upstream-next |
 | m-25 Fidelity gates | 24 | 16 | 0 | 0 | 0 | 0 | 1 | 67% | 2026-11-22 | 7 | TASK-216 ready-audit |

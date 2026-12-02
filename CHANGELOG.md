@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into palboard <!--sg:agent/palboard-->
 - Merge branch 'main' into palact <!--sg:agent/palact-->
 - drill013: drill of the draft didle-v0.1.3 bundles <!--sg:agent/drill013-->
 - Merge origin/main into agent/rc1d <!--sg:agent/rc1d-->
