@@ -224,7 +224,7 @@
    "class": "paladin",
    "bands": [
     {
-     "minLevel": 18,
+     "minLevel": 23,
      "requires": "Blessed Hammer",
      "attack": [
       "Blessed Hammer",

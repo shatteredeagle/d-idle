@@ -70,20 +70,37 @@ func TestPalProbeLadderAlongBothTables(t *testing.T) {
 	}
 }
 
-// PALBAND (probe F2): the profile's Blessed Hammer band minimum is the skill's own required level (18), so the band
-// is open the moment any table has trained the hammer; before the fix it started at 24 and the points sat idle.
-// Every Paladin plan table is checked, the endgame ones too.
+// PALBAND (probe F2) and PALDIFFS (docs/sme/paladin-default-review-2026-12-02.md diff 1): the hammerdin profile opens
+// its Blessed Hammer band at the skill's own required level (18), so the band is open the moment a hammerdin table has
+// trained the hammer. The default Paladin profile opens it at clvl 23 (Zeal covers 12-22 while Hammer is only level
+// 1-5): before that Zeal stays first, from there Hammer leads whenever it is trained. Every Paladin plan table is
+// checked against the profile it runs with.
 func TestPalProbeHammerBandStartsAtTraining(t *testing.T) {
-	pr, _ := combat.LookupProfile(d2.Paladin, "")
-	for _, table := range []string{"paladin-normal30", "paladin-normal30-v2", "paladin_hammerdin_endgame90", "paladin_hammerdin_zeal_endgame90"} {
-		sk := skillsAt(t, table)
+	const defaultBand = 23
+	for _, tc := range []struct{ table, build string }{
+		{"paladin-normal30", ""}, {"paladin-normal30-v2", ""},
+		{"paladin_hammerdin_endgame90", "hammerdin"}, {"paladin_hammerdin_zeal_endgame90", "hammerdin"},
+	} {
+		pr, _ := combat.LookupProfile(d2.Paladin, combat.Build(tc.build))
+		sk := skillsAt(t, tc.table)
 		for L := 1; L <= 30; L++ {
-			if sk[L]["Blessed Hammer"] > 0 {
-				has := func(n string) bool { return sk[L][n] > 0 }
-				if n := pr.AttackNames(L, has)[0]; n != "Blessed Hammer" {
-					t.Errorf("%s trains Blessed Hammer at clvl %d but the first attack there is %s", table, L, n)
-				}
-				break
+			if sk[L]["Blessed Hammer"] == 0 {
+				continue
+			}
+			has := func(n string) bool { return sk[L][n] > 0 }
+			first := pr.AttackNames(L, has)[0]
+			switch {
+			case tc.build == "hammerdin" && first != "Blessed Hammer":
+				t.Errorf("%s trains Blessed Hammer at clvl %d but the first attack there is %s", tc.table, L, first)
+			case tc.build == "" && L < defaultBand && first == "Blessed Hammer":
+				t.Errorf("%s clvl %d: default profile leads with Blessed Hammer before clvl %d", tc.table, L, defaultBand)
+			}
+			break
+		}
+		if tc.build == "" {
+			has := func(n string) bool { return sk[30][n] > 0 }
+			if first := pr.AttackNames(defaultBand, has)[0]; first != "Blessed Hammer" {
+				t.Errorf("%s clvl %d: first attack %s, want Blessed Hammer", tc.table, defaultBand, first)
 			}
 		}
 	}

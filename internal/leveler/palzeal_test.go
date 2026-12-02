@@ -45,7 +45,7 @@ func TestSelectionUnchangedForAllClasses(t *testing.T) {
 		if got := SelectBuild(c.class, 1, nil); got != c.fresh {
 			t.Errorf("%s fresh %q want %q", c.class, got, c.fresh)
 		}
-		if got := SelectBuild(c.class, 20, map[string]int{"Static Field": 1, "Holy Fire": 1}); got != c.existing {
+		if got := SelectBuild(c.class, 20, map[string]int{"Static Field": 1, "Holy Fire": 1, "Resist Fire": 1}); got != c.existing {
 			t.Errorf("%s existing %q want %q", c.class, got, c.existing)
 		}
 		if _, err := LoadBuild(c.def, ""); err != nil {
