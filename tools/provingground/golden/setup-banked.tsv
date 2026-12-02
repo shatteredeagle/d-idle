@@ -210,6 +210,8 @@ loadout.paladin-quests-fresh	Paladin	1	0	0	-	-	0	44a777a512d7
 loadout.sorceress-energy-fresh	Sorceress	1	0	0	-	-	0	1c1154e4b979
 loadout.sorceress-example-early	Sorceress	1	0	0	-	-	0	44a777a512d7
 loadout.sorceress-example-fresh	Sorceress	1	0	0	-	-	0	44a777a512d7
+loadout.sorceress-quests-energy-fresh	Sorceress	1	0	0	-	-	0	1c1154e4b979
+loadout.sorceress-quests-fresh	Sorceress	1	0	0	-	-	0	44a777a512d7
 loot.copy-and-sell	Paladin	20	95	19	-	-	0	49fede382bc0
 loot.copy-and-sell	Sorceress	20	95	19	-	-	0	1765d455db0c
 loot.filter-reveal	Paladin	20	95	19	-	-	0	84f12382fcc4

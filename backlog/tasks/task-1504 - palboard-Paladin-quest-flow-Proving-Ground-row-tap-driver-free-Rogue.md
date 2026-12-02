@@ -1,10 +1,11 @@
 ---
 id: TASK-1504
 title: 'palboard: Paladin quest-flow Proving Ground row (tap driver, free Rogue)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T13:17:00Z'
+updated_date: '2026-12-02T13:34:00Z'
 labels:
   - bot
   - drill

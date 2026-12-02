@@ -1521,7 +1521,17 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "loadout.sorceress-quests-fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "loadout.sorceress-energy-fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.sorceress-quests-energy-fresh": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"

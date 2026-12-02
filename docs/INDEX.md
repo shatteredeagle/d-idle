@@ -460,10 +460,14 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [townflip-p5.md](design/townflip-p5.md): townflip: finishing and flipping town.plan (roadmap P5, TASK-972) (status: current (2026-11-26). Runbook and state of the knob `town.plan` stage by stage. Design: town-planner.md;...)
 - [ui-build-ratings-sme-2026-11-22.md](design/ui-build-ratings-sme-2026-11-22.md): Build catalogue: ballpark star thresholds and first-draft ratings (SME, 2026-11-22) (status: current. Answers `docs/design/fable-review-2026-11-22/ui-unification.md` sections D3 and D5 (user decision...)
 - [vault-tabs-2026-11-28.md](design/vault-tabs-2026-11-28.md): Vault tabs: physical grid space, a gold tab shop, affinity, currency tabs and the main-tab filter... (status: DESIGN, 2026-11-28 (card lootspec2, TASK-1186). Nothing here is built. Docs only; no game ran; no Go...)
-- [desktop-app.md](desktop-app.md): Desktop app: d2idle-watch (status: the Go launcher is the FALLBACK; the main desktop app is now `apps/desktop-electron`...)
-- [desktop-electron.md](desktop-electron.md): Desktop app on Electron: d2idle-watch (status: built, not yet run on real desktops (TASK-289 skeleton, TASK-290 tray, autostart, hide-to-tray, update...)
+- [desktop-app.md](desktop-app.md): Desktop app: d2idle-watch (status: RETIRED 2026-12-02. The Go launcher is the main desktop app again; the Electron app is archived...)
+- [desktop-electron.md](desktop-electron.md): Desktop app on Electron: d2idle-watch (status: RETIRED 2026-12-02 (user decision). Moved to archive/desktop-electron.md; code in...)
 - [dev-reset.md](dev-reset.md): Reset the play sandbox to a fresh hero (status: CURRENT. Task: TASK-263 (devreset). Dev tooling for a DEV container such as `d2play-20261108`...)
 - [dev-update.md](dev-update.md): Dev-loop update: new bot builds in a running container, no image rebuild (status: CURRENT. Task: TASK-192 (devupdate). Builds on the merged updater (docs/self-update-release.md,...)
+
+`diagrams/`
+
+- [diagrams/README.md](diagrams/README.md): Architecture diagrams (status: current (card ghpage, 2026-12-02). Fourteen diagrams. Provenance below; tags: V = checked (how is said), U...)
 - [difficulty.md](difficulty.md): Difficulty: Normal -> Nightmare -> Hell (levels, resists, immunities, affixes, detection work list)
 - [diffready.md](diffready.md): Difficulty readiness and the opt-in hop (diffready, diffbaal) (status: current 2026-11-29 (graduated: the knob `bot.diffReadyV2` is gone, the predicate and the opt-in hop are...)
 
@@ -1325,6 +1329,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [merc-revive-live-checklist.md](probes/merc-revive-live-checklist.md): Merc revive and hire: what is wired, what is not, live checklist (card mercgold) (status: knob `bot.mercReviveUnverified` retired 2026-11-28 (card ledexec): the legacy chore no longer revives and...)
 - [mercbr-2026-11-21.md](probes/mercbr-2026-11-21.md): mercbr: Blood Raven hand-in at Kashya and the free Act 1 merc (2026-11-21) (status: current. Tags: V verified (run named), S secondary, U unverified. Setups are CHEATED (quest word, level,...)
 - [milestone-map-2026-11-29.md](probes/milestone-map-2026-11-29.md): Milestone map 2026-11-29 (TASK-1251) (status: current. The code is the source: `tools/backlog/milestone_map.py` (rules) and...)
+- [monitoring-drill-2026-12-02.md](probes/monitoring-drill-2026-12-02.md): Monitoring drill: `didle status`, `stop`, background start, autostart, notifications (2026-12-02) (status: current (card mondrill, TASK-1516). Real-machine drill of slices 1 and 2 of the tray and monitoring plan...)
 - [morning-briefing-2026-11-28.md](probes/morning-briefing-2026-11-28.md): Morning briefing, 2026-11-28 (status: current at 06:50 EST (card morning, TASK-1138). Docs only: nothing was run against a game or a sandbox....)
 - [nav-pair-proof-2026-11-28.md](probes/nav-pair-proof-2026-11-28.md): Nav pair proof: `nav.warpRead` and `nav.fullGrid` on versus off (2026-11-28) (status: current. Card navproof (TASK-1180). Answers `docs/probes/ledger-review-2026-11-28.md` sections 3.18 and...)
 - [navsoak-compare.md](probes/navsoak-compare.md): navsoak vs navsoak2: paired soak comparison (2026-10-31) (status: analysis of two hidden d2d soaks, read-only. Handoffs: branches agent/navsoak, agent/navsoak2...)
@@ -1586,6 +1591,15 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [INDEX-20261030.md](archive/INDEX-20261030.md): docs/INDEX.md (hand-written map, 2026-10-30) (status: archived 2026-11-05. Superseded by the generated ../INDEX.md (by area) and ../START-HERE.md. Kept for its...)
 - [archive/README.md](archive/README.md): docs/archive
 - [deathautopsy.md](archive/deathautopsy.md): Death autopsy: G1 attempts 11 to 13 (2026-10-29)
+- [desktop-electron-research.md](archive/desktop-electron-research.md): Desktop launcher on Electron: design and decision (status: RETIRED 2026-12-02 (archived; see docs/research/tray-monitoring-plan-2026-12-02.md). Earlier status:...)
+- [desktop-electron.md](archive/desktop-electron.md): Desktop app on Electron: d2idle-watch (status: RETIRED 2026-12-02 (archived; see docs/research/tray-monitoring-plan-2026-12-02.md). Earlier status:...)
+
+`archive/desktop-electron/`
+
+- [desktop-electron/README.md](archive/desktop-electron/README.md): README
+
+`archive/`
+
 - [goals-catalog.md](archive/goals-catalog.md): Goal catalog: short-term objectives (research, docs only)
 - [liveruns-briefs.md](archive/liveruns-briefs.md): Agent briefs for the live batches (paste as the `prompt` of an Agent call with `subagent_type: "d2-live"`)
 - [merc-farm.md](archive/merc-farm.md): Mercenaries and post-campaign farming (research, MERCRESEARCH, 2026-10-29) (status: ARCHIVED 2026-10-31 (doctrim): moved here from its old path (a stub remains there). The status line below...)
@@ -1676,6 +1690,6 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [CONTRIBUTORS.md](../CONTRIBUTORS.md): Contributors
 - [GLOSSARY.md](../GLOSSARY.md): d.idle (d2lod-bot)
 - [PLAN.md](../PLAN.md): d2lod-bot: plan
-- [/README.md](../README.md): d2lod-bot (d.idle)
+- [/README.md](../README.md): d.idle
 
 <!-- END GENERATED INDEX -->

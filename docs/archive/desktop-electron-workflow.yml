@@ -1,20 +1,21 @@
-# Tests and packages the Electron desktop app (apps/desktop-electron, docs/desktop-electron.md). Separate from ci.yml:
+# RETIRED 2026-12-02 (archived, not run by CI; the workflow trigger is gone). See docs/archive/desktop-electron.md.
+# Tests and packages the Electron desktop app (docs/archive/desktop-electron, docs/desktop-electron.md). Separate from ci.yml:
 # nothing in ci.yml needs it and ci.yml never runs Node. It publishes nothing: no release, no tag, no secret; artifacts
 # stay on the workflow run. Never run on GitHub yet (written 2026-11-10; the same steps pass on the worker host).
 name: desktop-electron
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["apps/desktop-electron/**", ".github/workflows/desktop-electron.yml"]
+    paths: ["docs/archive/desktop-electron/**", ".github/workflows/desktop-electron.yml"]
   push:
     branches: [main]
-    paths: ["apps/desktop-electron/**", ".github/workflows/desktop-electron.yml"]
+    paths: ["docs/archive/desktop-electron/**", ".github/workflows/desktop-electron.yml"]
 permissions:
   contents: read
 defaults:
   run:
     shell: bash
-    working-directory: apps/desktop-electron
+    working-directory: docs/archive/desktop-electron
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -60,9 +61,9 @@ jobs:
         with:
           name: d2idle-watch-macos-universal
           path: |
-            apps/desktop-electron/dist/*.dmg
-            apps/desktop-electron/dist/*.zip
-            apps/desktop-electron/dist/SHA256SUMS
+            docs/archive/desktop-electron/dist/*.dmg
+            docs/archive/desktop-electron/dist/*.zip
+            docs/archive/desktop-electron/dist/SHA256SUMS
           if-no-files-found: error
   package:
     needs: test
@@ -95,8 +96,8 @@ jobs:
         with:
           name: d2idle-watch-${{ matrix.name }}
           path: |
-            apps/desktop-electron/dist/*.AppImage
-            apps/desktop-electron/dist/*.deb
-            apps/desktop-electron/dist/*.exe
-            apps/desktop-electron/dist/SHA256SUMS
+            docs/archive/desktop-electron/dist/*.AppImage
+            docs/archive/desktop-electron/dist/*.deb
+            docs/archive/desktop-electron/dist/*.exe
+            docs/archive/desktop-electron/dist/SHA256SUMS
           if-no-files-found: error
