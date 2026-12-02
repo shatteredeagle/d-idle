@@ -1,10 +1,11 @@
 ---
 id: TASK-1495
 title: 'rehire: bare dead merc rehire rule, knob merc.rehireRatio (dark)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T06:04:00Z'
+updated_date: '2026-12-02T06:41:00Z'
 labels:
   - bot
   - feature

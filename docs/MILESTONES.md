@@ -11,6 +11,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | loot.vaultTabs | enabled | 2026-11-28 | 2026-12-01 | go test ./internal/vault green (replay both directions, torn lines, occupancy property test), then scenarios vault.tabs-place and vault.tabs-nowhere green once cards tabwire and tabapi land; no hard invariant breach in the 2 h window and `d2bot ops vault check` clean on the sandbox vault after it |
 | quests.stepExec | enabled | 2026-11-26 | 2026-12-03 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
 | route.manaKitFit | dark | 2026-12-01 | 2026-12-04 | go test ./internal/task ./internal/bot green; sandbox Sorceress run: no `route guard: blocked monastery (N mana potions` lines at 65 max mana, no new hard invariant breach and no death on a guarded transit in the 2 h window |
+| merc.rehireRatio | dark | 2026-12-02 | 2026-12-05 | go test ./internal/merc ./internal/town green; a hire actor that waits for the hire line (not the Resurrect line) is wired and shown in a sandbox run; sandbox Sorceress run at clvl 14+: fewer merc revive lines, new merc: hired lines priced 285 to 442, no death-spiral, writes after start: 0 |
 | bot.arbiterControl | enabled | 2026-11-26 | 2026-12-09 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-09 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-09 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
@@ -32,17 +33,17 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 89 | 28 | 0 | 0 | 57 | 0 | 4 | 31% | 2026-12-02 | 4 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
+| (none) no milestone | 90 | 28 | 0 | 0 | 58 | 0 | 4 | 31% | 2026-12-02 | 4 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
 | m-1 Friends build | 55 | 46 | 0 | 0 | 3 | 0 | 2 | 84% | 2026-12-02 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-12 Sandboxes and autodeploy | 28 | 21 | 0 | 0 | 6 | 0 | 1 | 75% | 2026-12-02 | 3 | TASK-998 flipwave2 |
+| m-13 Dark ledger | 27 | 9 | 0 | 0 | 0 | 13 | 0 | 33% | 2026-12-02 | 18 | - |
 | m-19 Watch screen and UI | 118 | 116 | 0 | 0 | 2 | 0 | 0 | 98% | 2026-12-02 | 0 | - |
+| m-26 Skill proof | 42 | 11 | 0 | 0 | 9 | 0 | 22 | 26% | 2026-12-02 | 65 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1295 skp-amazon-default |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
-| m-13 Dark ledger | 26 | 9 | 0 | 0 | 0 | 12 | 0 | 35% | 2026-12-01 | 17 | - |
 | m-21 Bot core and arbiter | 135 | 93 | 0 | 0 | 36 | 0 | 3 | 69% | 2026-12-01 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-22 Agency, ladder and epics | 46 | 21 | 0 | 0 | 5 | 0 | 15 | 46% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-23 Lab ops and tooling | 17 | 15 | 0 | 0 | 1 | 0 | 1 | 88% | 2026-12-01 | 3 | TASK-745 mgonejob |
 | m-24 Research and reviews | 54 | 40 | 0 | 0 | 12 | 0 | 1 | 74% | 2026-12-01 | 6 | TASK-1450 standaloneupd |
-| m-26 Skill proof | 40 | 10 | 0 | 0 | 8 | 0 | 22 | 25% | 2026-12-01 | 65 | TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold, TASK-1295 skp-amazon-default |
 | m-4 Find the fun | 91 | 75 | 0 | 0 | 1 | 0 | 7 | 82% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
 | m-5 Vault tabs | 33 | 8 | 0 | 0 | 24 | 0 | 1 | 24% | 2026-11-30 | 4 | TASK-1333 fam-vaulttabs |
 | m-6 Combat loadout | 23 | 15 | 0 | 0 | 8 | 0 | 0 | 65% | 2026-11-30 | 0 | - |

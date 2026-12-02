@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into palproof1 <!--sg:agent/palproof1-->
+- Merge branch 'main' into sorcseed13 <!--sg:agent/sorcseed13-->
+- rehire: own the dark ledger mirror card <!--sg:agent/rehire-->
 - mercecon: merc revive economics research, ranked candidates <!--sg:agent/mercecon-->
 - Merge branch 'main' into vfix <!--sg:agent/vfix-->
 - Merge branch 'main' into palreview <!--sg:agent/palreview-->
