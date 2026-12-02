@@ -136,15 +136,19 @@ func TestBeltManaFromClvl(t *testing.T) {
 		if ManaHeavyBuild(b) {
 			t.Errorf("%s must not be mana-heavy", b)
 		}
-		if got := PlanForBuild(d2.Paladin, 17, d2.Normal, b).Cols; got != PlanFor(d2.Paladin, 17).Cols {
-			t.Errorf("%s clvl 17: %v", b, got)
+		if got := PlanForBuild(d2.Paladin, 22, d2.Normal, b).Cols; got != PlanFor(d2.Paladin, 22).Cols {
+			t.Errorf("%s clvl 22: %v", b, got)
 		}
-		if got := PlanForBuild(d2.Paladin, 18, d2.Normal, b).Cols; got != [4]Potion{hp, hp, mp, mp} {
-			t.Errorf("%s clvl 18: %v", b, got)
+		if got := PlanForBuild(d2.Paladin, 23, d2.Normal, b).Cols; got != [4]Potion{hp, hp, mp, mp} {
+			t.Errorf("%s clvl 23: %v", b, got)
 		}
 		if got := PlanForBuild(d2.Paladin, 30, d2.Normal, b).Cols; got != [4]Potion{hp, hp, mp, mp} {
 			t.Errorf("%s clvl 30: %v", b, got)
 		}
+	}
+	// PALROUTE: the split moved from 18 to 23, so clvl 18 to 22 keeps the class plan (3 healing columns for the route guard)
+	if got := PlanForBuild(d2.Paladin, 18, d2.Normal, "paladin-normal30-v2").Cols; got != PlanFor(d2.Paladin, 18).Cols {
+		t.Errorf("clvl 18 must keep the class plan: %v", got)
 	}
 	// the Sorceress table has no such field: its plan is the class plan (the build is mana-heavy anyway)
 	if got := PlanForBuild(d2.Paladin, 20, d2.Normal, "paladin-normal30").Cols; got != PlanFor(d2.Paladin, 20).Cols {
@@ -173,17 +177,17 @@ func TestPotionsBeltSplitMatchesCode(t *testing.T) {
 	name := map[string]Potion{"hp": PotionLife, "mp": PotionMana, "rejuv": PotionRejuv}
 	found := false
 	for _, r := range f.By {
-		if r.Clvl != [2]int{18, 30} {
+		if r.Clvl != [2]int{23, 30} {
 			continue
 		}
 		found = true
 		for i, c := range r.Cols {
-			if got := PlanForBuild(d2.Paladin, 18, d2.Normal, "paladin-normal30-v2").Cols[i]; got != name[c] {
+			if got := PlanForBuild(d2.Paladin, 23, d2.Normal, "paladin-normal30-v2").Cols[i]; got != name[c] {
 				t.Errorf("col %d: code %v, json %s", i, got, c)
 			}
 		}
 	}
 	if !found {
-		t.Error("by_clvl has no [18,30] row")
+		t.Error("by_clvl has no [23,30] row")
 	}
 }
