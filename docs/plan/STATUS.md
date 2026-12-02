@@ -87,6 +87,7 @@
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
+| sorcproof4 | proposed | - | `docs/probes/` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
@@ -191,6 +192,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 07cf463cd 12-02 15:21 `Merge agent/sorcproof4: Merge branch 'main' into sorcproof4` (sorcproof4)
+- 462932955 12-02 15:20 `Merge branch 'main' into sorcproof4` (-)
 - 8cd881fe5 12-02 14:07 `Merge agent/palproof2: Merge branch 'main' into palproof2` (palproof2)
 - ff55b6c3d 12-02 14:06 `Merge branch 'main' into palproof2` (-)
 - 7f21c9e88 12-02 13:55 `Merge agent/palproof3: Merge branch 'main' into palproof3` (palproof3)
@@ -199,6 +202,4 @@
 - 8a24eb540 12-02 11:36 `Merge branch 'main' into orphanfix` (-)
 - 40b8d38cf 12-02 11:28 `Merge agent/mondrill: Merge branch 'main' into mondrill` (mondrill)
 - 29116ac49 12-02 11:26 `Merge branch 'main' into mondrill` (-)
-- e255888af 12-02 11:10 `Merge agent/belt4: belt4: own the loot test` (belt4)
-- 3a876d390 12-02 10:53 `Merge branch 'main' into belt4` (-)
 <!-- statusgen:end -->
