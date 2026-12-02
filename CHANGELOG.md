@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- licfix: leakcheck allow entries for verbatim licence text; owns trailing slash <!--sg:agent/licfix-->
 - Merge branch 'main' into relfix1 <!--sg:agent/relfix1-->
 - Merge branch 'main' into castnoeffect <!--sg:agent/castnoeffect-->
 - Merge branch 'main' into rc1prep <!--sg:agent/rc1prep-->

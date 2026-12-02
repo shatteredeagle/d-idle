@@ -78,3 +78,7 @@ str slouken@libsdl.org
 str jseward@acm.org
 str jloup@gzip.org
 str madler@alumni.caltech.edu
+
+# verbatim upstream licence text (FFmpeg LGPL-3.0 sentence; PFFFT author address in OpenAL Soft licence)
+str permanent authorization for you to choose that version for the
+str pommier@modartt.com
