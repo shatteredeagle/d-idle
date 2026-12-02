@@ -20,6 +20,8 @@ owns:
   - "internal/bot/"
   - "tools/provingground/scenarios/amazon-assassin.json"
 branch: agent/amazonbow
+partial: true
+partial_reason: "criterion 3 is a lab rerun of amazon.level-1-30 on current main; not run offline"
 exclusive: []
 contracts: []
 result: "Not verified live. #1 cause, U (the lab log dir 20261128-052533 is not on this box, so named from the code and the probe note): the run was on main 88afb1633, which is BEFORE clsfix f6ce98c4b and ownerdec daf6c9f03; under the then default player gear policy equipTodo/ammoPlan refused to buy or wear a first weapon, the Throw row (clvl 1-2) used up the only stack, and the empty hand never got a bow (V by code: those two commits changed exactly that path; they landed after the lab run). #2 the rule is the table's data (ammo key plus main_attack weapon); new internal/plandata/weaponrule_test.go checks the bow table (buys Short Bow then Arrows from start gear) and the javelin table (nothing from a full stack, Javelin when the stack is gone). Build-specific: only the Amazon tables have a weapon-typed main attack (the other fresh classes say any); data lives in build-amazon_*.json. OPEN, outside owns (town/gear): bowTripGold 150 in internal/town/ammo.go is below Short Bow 93-100 plus Arrows 81 (about 174, V smoke-amazon prices), so a trip at 150 gold can wear a bow without a quiver; derive the threshold from gear.StartPurchases costs. #3 needs the lab rerun of amazon.level-1-30 on current main; unticked."
