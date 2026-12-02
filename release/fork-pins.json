@@ -1,8 +1,8 @@
 {
   "repo": "shatteredeagle/d2d-didle",
-  "tag": "didle-line-20261201",
-  "commit": "ecee7dc3bfcd33a6406329e421fb92e7ba82d3a3",
-  "run_id": 46634831605,
+  "tag": "didle-line-20261202",
+  "commit": "708d121378cabb218ff9e74be9517379af5ca074",
+  "run_id": 46795735449,
   "artifacts": {
     "linux": "d2d-Linux",
     "windows": "d2d-Windows"
