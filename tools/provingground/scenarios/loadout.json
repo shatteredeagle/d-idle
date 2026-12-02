@@ -106,6 +106,132 @@
    ]
   },
   {
+   "id": "loadout.paladin-quests-fresh",
+   "title": "Fresh Paladin plays the quest flow like a player (tap driver: Den of Evil, Blood Raven) from clvl 1, zero setup writes: the free Rogue is claimed early",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds"
+   },
+   "budget": {
+    "virtual_min": 1200,
+    "wall_min": 230
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Paladin profile (the shipped example). Not CHEATED if no_writes holds. The tap driver only taps Start like a player; no write.",
+   "notes": "Card palboard, fix 1 of docs/research/paladin-act-progress-2026-12-02.md: the base row (loadout.paladin-example-fresh) has no tap driver, so under quests.board 1 only the Den runs and Blood Raven's free Rogue is never claimed. Same hero, plan and asserts as the base row plus: quest claimed sisters_burial_grounds, the free-rogue claim at clvl 8 to 11, at most 2 deaths. forgotten_tower (Countess) is left out on purpose (closed without a merc below clvl 15, intended; fix 2 of the doc, only after this row shows a living Rogue); Cain stays out (autoStart never). Late-skill lines stay as in the base row and may stay RED. Not run yet: budget U.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "class-aware start.*levelerBuild=paladin[-_]normal30",
+     "min": 1,
+     "why": "the class default table was selected (the shipped example's plan)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Attack\\b",
+     "min": 1,
+     "why": "skill Attack (damage): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Might\\b",
+     "min": 1,
+     "why": "skill Might (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Prayer\\b",
+     "min": 1,
+     "why": "skill Prayer (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Zeal\\b",
+     "min": 1,
+     "why": "skill Zeal (damage): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Holy Fire\\b",
+     "min": 1,
+     "why": "skill Holy Fire (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat kill .*\\blast_skill=Blessed Hammer\\b",
+     "min": 1,
+     "why": "skill Blessed Hammer (damage): a kill while it was the last cast, from the bot's own combat kill line (cast log, not a hit credit)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat aura up .*\\bskill=Concentration\\b",
+     "min": 1,
+     "why": "skill Concentration (upkeep, aura): the aura was confirmed up by the bot's own aura line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff .*\\bskill=Holy Shield\\b",
+     "min": 1,
+     "why": "skill Holy Shield (upkeep, state): the buff cast line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^combat move .*\\bskill=Charge\\b",
+     "min": 1,
+     "why": "skill Charge (move): the gap-closer line"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^quest claimed .*\\bquest=sisters_burial_grounds\\b",
+     "min": 1,
+     "why": "Blood Raven done and handed in by the tap flow"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^merc: claiming the free rogue .*\\bclvl=(8|9|10|11)\\b",
+     "min": 1,
+     "why": "the free Rogue is claimed before clvl 12; a 'merc: none' line after that is a finding to read in the log"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 2,
+     "why": "at most 2 deaths"
+    }
+   ]
+  },
+  {
    "id": "loadout.paladin-hammerdin-fresh",
    "title": "Fresh Paladin plays the opt-in Hammerdin guide from clvl 1, zero setup writes: Blessed Hammer learned and cast, from the bot's own lines",
    "kind": "e2e",
