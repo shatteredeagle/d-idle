@@ -1,10 +1,11 @@
 ---
 id: TASK-1493
 title: 'sorcseed13: Sorceress energy variant second seed (13)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:51:00Z'
+updated_date: '2026-12-02T10:26:00Z'
 labels:
   - docs
   - research
