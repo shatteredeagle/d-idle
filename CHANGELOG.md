@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- belt4: own the loot test <!--sg:agent/belt4-->
 - Merge branch 'main' into didlebg <!--sg:agent/didlebg-->
 - Merge branch 'main' into electronretire <!--sg:agent/electronretire-->
 - Merge branch 'main' into ghpage2 <!--sg:agent/ghpage2-->
