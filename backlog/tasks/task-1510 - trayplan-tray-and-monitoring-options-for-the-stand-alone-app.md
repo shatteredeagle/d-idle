@@ -37,7 +37,7 @@ User question 2026-12-02: is there a tray or any way to monitor the stand-alone 
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [x] #1 Tests run and named in result: (the exact commands)
+- [ ] #1 Tests run and named in result: (the exact commands)
 - [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
 - [ ] #3 Docs of the area updated (or: no doc change needed, say why)
 - [ ] #4 result: line filled
