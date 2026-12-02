@@ -259,3 +259,51 @@ func TestEarlyRogueIsAClassTrait(t *testing.T) {
 		t.Error("an unknown class must not read as early")
 	}
 }
+
+// TestShouldHireRehire covers merc.rehireRatio on two classes: a bare dead merc whose revive costs 3x a hire is
+// replaced; gear, ratio 0, an unknown offer price or an alive merc keep the old behaviour.
+func TestShouldHireRehire(t *testing.T) {
+	desert := HireOffer{Class: ClassDesert, Aura: "Defiance", Level: 12, Price: 350}
+	rogue := HireOffer{Class: ClassRogue, Aura: "Cold Arrow", Level: 12, Price: 352}
+	dead := MercState{Known: true, Owned: true, Level: 12, GearKnown: true} // revive 1080
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		c := ctx()
+		c.PlayerClass = class
+		c.Knobs.RehireRatio = 3
+		geared := dead
+		geared.Gear[SlotHelm] = &Item{Name: "Cap"}
+		unread := dead
+		unread.GearKnown = false
+		alive := dead
+		alive.Alive = true
+		off := c
+		off.Knobs.RehireRatio = 0
+		quote := c
+		quote.ReviveQuote = 900 // dialog quote under 3 x 350
+		for _, tc := range []struct {
+			name string
+			s    MercState
+			o    HireOffer
+			c    Ctx
+			do   bool
+			why  string
+		}{
+			{"bare dead, cheap hire", dead, desert, c, true, ReasonOK},
+			{"bare dead rogue, no free-rogue wait", dead, rogue, c, true, ReasonOK},
+			{"wears gear: revive", geared, desert, c, false, ReasonOwned},
+			{"gear unread: revive", unread, desert, c, false, ReasonOwned},
+			{"ratio 0: old behaviour", dead, desert, off, false, ReasonOwned},
+			{"hire price unknown: revive", dead, HireOffer{Class: ClassDesert, Aura: "Defiance", Level: 12}, c, false, ReasonOwned},
+			{"offer level unknown: revive", dead, HireOffer{Class: ClassDesert, Aura: "Defiance", Price: 350}, c, false, ReasonOwned},
+			{"offer weaker by 2: revive", dead, HireOffer{Class: ClassDesert, Aura: "Defiance", Level: 10, Price: 350}, c, false, ReasonOwned},
+			{"quote below ratio: revive", dead, desert, quote, false, ReasonOwned},
+			{"alive: never", alive, desert, c, false, ReasonOwned},
+			{"merc level unknown, no quote", MercState{Known: true, Owned: true, GearKnown: true}, desert, c, false, ReasonOwned},
+			{"aura still checked", dead, HireOffer{Class: ClassDesert, Aura: "Might", Level: 12, Price: 350}, c, false, ReasonAura},
+		} {
+			if d := ShouldHire(tc.o, tc.s, tc.c); d.Do != tc.do || d.Reason != tc.why {
+				t.Errorf("%s/%s: %+v", class, tc.name, d)
+			}
+		}
+	}
+}
