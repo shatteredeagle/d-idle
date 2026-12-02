@@ -467,7 +467,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `diagrams/`
 
-- [diagrams/README.md](diagrams/README.md): Architecture diagrams (status: current (card ghpage, 2026-12-02). Twelve diagrams. Provenance below; tags: V = checked (how is said), U =...)
+- [diagrams/README.md](diagrams/README.md): Architecture diagrams (status: current (card ghpage, 2026-12-02). Fourteen diagrams. Provenance below; tags: V = checked (how is said), U...)
 - [difficulty.md](difficulty.md): Difficulty: Normal -> Nightmare -> Hell (levels, resists, immunities, affixes, detection work list)
 - [diffready.md](diffready.md): Difficulty readiness and the opt-in hop (diffready, diffbaal) (status: current 2026-11-29 (graduated: the knob `bot.diffReadyV2` is gone, the predicate and the opt-in hop are...)
 

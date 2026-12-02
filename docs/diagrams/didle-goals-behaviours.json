@@ -5,7 +5,8 @@
   "title": "Goal Manager and Behaviours",
   "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/digest/bot-loop-goals.md, combat.md, town-economy-loot.md.",
   "output": "didle-goals-behaviours.html",
-  "quality_profile": "showcase"
+  "quality_profile": "showcase",
+  "feedback_links": false
  },
  "layout": {
   "mode": "auto"

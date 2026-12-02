@@ -2,15 +2,16 @@
  "schema_version": 1,
  "diagram_type": "sequence",
  "meta": {
-  "title": "Self-update Flow (design)",
+  "title": "Self-update Flow",
   "viewBox": [
    990,
    630
   ],
   "column_fit": "spread",
-  "subtitle": "Design only, nothing built yet. Hand-authored from docs/design/standalone-selfupdate-2026-12-01.md.",
+  "subtitle": "Opt-in, user-clicked update with a signed manifest. Built and shipped; release didle-v0.1.3 is a pre-release on the rc channel. Hand-authored from docs/self-update-didle.md and docs/design/standalone-selfupdate-2026-12-01.md.",
   "output": "didle-selfupdate-flow.html",
-  "quality_profile": "showcase"
+  "quality_profile": "showcase",
+  "feedback_links": false
  },
  "participants": [
   {

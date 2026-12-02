@@ -5,7 +5,8 @@
   "title": "Merge Queue and Release Pipeline",
   "subtitle": "Hand-authored from the public docs; not generated from code. Source: AGENTS.md, docs/digest/merge-ci-process.md, docs/ci.md, docs/release.md, design/standalone-selfupdate.",
   "output": "didle-merge-release.html",
-  "quality_profile": "showcase"
+  "quality_profile": "showcase",
+  "feedback_links": false
  },
  "lanes": [
   {
