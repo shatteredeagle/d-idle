@@ -1,10 +1,13 @@
 ---
 id: TASK-1499
-title: 'palpace2: why the default Paladin reaches only clvl 17-19 in 1200 minutes, with 3 data candidates'
-status: Proposed
+title: >-
+  palpace2: why the default Paladin reaches only clvl 17-19 in 1200 minutes,
+  with 3 data candidates
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T11:45:00Z'
+updated_date: '2026-12-02T11:54:00Z'
 labels:
   - docs
   - research
