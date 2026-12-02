@@ -88,20 +88,20 @@ at [d2d-didle](https://github.com/shatteredeagle/d2d-didle) under the tags `SOUR
 
 ## Architecture diagrams
 
-Interactive diagrams of how the pieces fit, made with Archify (the "view" links open them as pages through the public htmlpreview service; GitHub itself shows the source). Index, provenance and known gaps: [docs/diagrams/README.md](docs/diagrams/README.md).
+Interactive diagrams of how the pieces fit, made with Archify. The rendered pages are about 0.9 MB each, too big for this repository's file-size checks, so they are meant to live on the project's GitHub Pages site; the links below point there and will not resolve until a maintainer publishes them. The hand-authored specs are in this repository. Index, provenance and known gaps: [docs/diagrams/README.md](docs/diagrams/README.md).
 
-- [Architecture](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-architecture.html): the layers (watch UI, runner, behaviours, environment, d2d backend) and what talks to what.
-- [Runner step loop](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-runner-loop.html): the run goroutine against the guard step loop: how one decision step is taken.
-- [Goal manager and behaviours](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-goals-behaviours.html): how the goal manager picks goals and hands work to behaviours.
-- [Combat pipeline](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-combat-pipeline.html): from a skill choice to a cast on d2d: profile, capability table, combat loop.
-- [Town, economy and merc flow](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-town-merc-flow.html): what the hero does in town: supply need, shopping, repair, stash, mercenary revive.
-- [Plan data into decisions](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-plandata-flow.html): how builds and class tables feed the bot, so a build is data and not code.
-- [The d2d backend link](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-d2d-link.html): how the bot talks to the d2d engine: control socket, view tap, lab-only verbs.
-- [Memory access and cheat ledger](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-memory-cheat-ledger.html): reads are free; the few allowed write purposes go through a ledger; measured runs allow none.
-- [Scenario and Proving Ground pipeline](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-proving-ground.html): scripted lockstep scenarios as a merge gate: tiers, verdict, assertions.
-- [Merge queue and release pipeline](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-merge-release.html): how a branch passes the gates and merges, and how a release is built, signed and drafted.
-- [Stand-alone bundle](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-standalone-bundle.html): the folder the user unpacks: launcher, bot, viewer, engine, licences, data (drawn from the slice 1 doc).
-- [Self-update flow](https://htmlpreview.github.io/?https://github.com/shatteredeagle/d-idle/blob/main/docs/diagrams/didle-selfupdate-flow.html): the opt-in update sequence: check, download, verify, stage, swap, roll back (labelled "design only" in the picture; that label is out of date).
+- [Architecture](https://shatteredeagle.github.io/d-idle/diagrams/didle-architecture.html): the layers (watch UI, runner, behaviours, environment, d2d backend) and what talks to what.
+- [Runner step loop](https://shatteredeagle.github.io/d-idle/diagrams/didle-runner-loop.html): the run goroutine against the guard step loop: how one decision step is taken.
+- [Goal manager and behaviours](https://shatteredeagle.github.io/d-idle/diagrams/didle-goals-behaviours.html): how the goal manager picks goals and hands work to behaviours.
+- [Combat pipeline](https://shatteredeagle.github.io/d-idle/diagrams/didle-combat-pipeline.html): from a skill choice to a cast on d2d: profile, capability table, combat loop.
+- [Town, economy and merc flow](https://shatteredeagle.github.io/d-idle/diagrams/didle-town-merc-flow.html): what the hero does in town: supply need, shopping, repair, stash, mercenary revive.
+- [Plan data into decisions](https://shatteredeagle.github.io/d-idle/diagrams/didle-plandata-flow.html): how builds and class tables feed the bot, so a build is data and not code.
+- [The d2d backend link](https://shatteredeagle.github.io/d-idle/diagrams/didle-d2d-link.html): how the bot talks to the d2d engine: control socket, view tap, lab-only verbs.
+- [Memory access and cheat ledger](https://shatteredeagle.github.io/d-idle/diagrams/didle-memory-cheat-ledger.html): reads are free; the few allowed write purposes go through a ledger; measured runs allow none.
+- [Scenario and Proving Ground pipeline](https://shatteredeagle.github.io/d-idle/diagrams/didle-proving-ground.html): scripted lockstep scenarios as a merge gate: tiers, verdict, assertions.
+- [Merge queue and release pipeline](https://shatteredeagle.github.io/d-idle/diagrams/didle-merge-release.html): how a branch passes the gates and merges, and how a release is built, signed and drafted.
+- [Stand-alone bundle](https://shatteredeagle.github.io/d-idle/diagrams/didle-standalone-bundle.html): the folder the user unpacks: launcher, bot, viewer, engine, licences, data (drawn from the slice 1 doc).
+- [Self-update flow](https://shatteredeagle.github.io/d-idle/diagrams/didle-selfupdate-flow.html): the opt-in update sequence: check, download, verify, stage, swap, roll back (labelled "design only" in the picture; that label is out of date).
 
 All are hand-authored views (Archify 3.3.4, 2026-12-02), not extracted from code.
 
