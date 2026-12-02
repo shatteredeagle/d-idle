@@ -22,8 +22,10 @@ owns:
   - "docs/plan/data/potions-belt.json"
   - "docs/research/build-catalog-2026-11-30.md"
   - "docs/sorcnormal30.md"
+  - "tools/provingground/golden/"
 exclusive: []
 contracts: []
+result: "sorceress_normal30 is now the energy table (clvl 5-16 vit 3 ene 2); the old Vitality-first table is sorceress_normal30_vit (opt-in by name; loadout-energy.json row now selects it); sorceress_normal30_energy is gone. Build-specific: only the Sorceress table data (internal/plandata/build-sorceress_normal30*.json); Paladin plan unchanged (TestPaladinV2TableUnchanged). Setup goldens regenerated. Tests: labrun orion go test -short -p 4 on every package importing plandata/resource/town. Not verified live."
 ---
 
 ## Description
@@ -31,13 +33,13 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: M
 
-Why: TODO. Done when: TODO.
+Why: user decision 2026-12-02, energy reached clvl 16/17 38-41% earlier (docs/research/sorceress-stall-diagnosis-2026-12-02.md). Done when: the default Sorceress normal30 table is the energy plan and the old one is opt-in sorceress_normal30_vit.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 default sorceress_normal30 is the energy plan, sorceress_normal30_vit the old default, Paladin unchanged (tests)
-- [ ] #2 tests of every package importing plandata, resource or town pass with the game tables
+- [x] #1 default sorceress_normal30 is the energy plan, sorceress_normal30_vit the old default, Paladin unchanged (tests)
+- [x] #2 tests of every package importing plandata, resource or town pass with the game tables
 <!-- AC:END -->
 
 ## Definition of Done
