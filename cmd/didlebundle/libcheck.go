@@ -24,12 +24,14 @@ var systemLibDirs = []string{
 
 // libHints names the package that provides a library, for the message. Debian/Ubuntu first, Fedora second.
 var libHints = map[string]string{
-	"libcurl.so.4":   "libcurl4 (Debian/Ubuntu) or libcurl (Fedora)",
-	"libstorm.so.9":  "libstorm9 (Debian/Ubuntu) or StormLib (Fedora, Arch)",
-	"libSDL3.so.0":   "libsdl3-0 (Debian 13/Ubuntu 25.04+) or SDL3",
-	"libopenal.so.1": "libopenal1 (Debian/Ubuntu) or openal-soft",
-	"libz.so.1":      "zlib1g (Debian/Ubuntu) or zlib",
-	"libbz2.so.1.0":  "libbz2-1.0 (Debian/Ubuntu) or bzip2-libs",
+	"libcurl.so.4":    "libcurl4 (Debian/Ubuntu) or libcurl (Fedora)",
+	"libstorm.so.9":   "libstorm9 (Debian/Ubuntu) or StormLib (Fedora, Arch)",
+	"libSDL3.so.0":    "libsdl3-0 (Debian 13/Ubuntu 25.04+) or SDL3",
+	"libopenal.so.1":  "libopenal1 (Debian/Ubuntu) or openal-soft",
+	"libsndio.so.7":   "libsndio7.0 (Debian/Ubuntu) or sndio",
+	"libdecor-0.so.0": "libdecor-0-0 (Debian/Ubuntu) or libdecor",
+	"libz.so.1":       "zlib1g (Debian/Ubuntu) or zlib",
+	"libbz2.so.1.0":   "libbz2-1.0 (Debian/Ubuntu) or bzip2-libs",
 }
 
 // LibReport is the result of CheckLibs.
