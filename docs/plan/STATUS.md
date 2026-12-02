@@ -190,6 +190,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 51af74e45 12-02 10:29 `Merge agent/ghpage2: Merge branch 'main' into ghpage2` (ghpage2)
+- bd5916742 12-02 10:27 `Merge branch 'main' into ghpage2` (-)
 - ccd902aa9 12-02 10:25 `Merge agent/didlestatus: Merge branch 'main' into didlestatus` (didlestatus)
 - 03de11eb4 12-02 10:23 `Merge branch 'main' into didlestatus` (-)
 - df3ffbd00 12-02 10:04 `Merge agent/ghpage: Merge branch 'main' into ghpage` (ghpage)
@@ -198,6 +200,4 @@
 - 587258f91 12-02 10:02 `Merge branch 'main' into trayplan` (-)
 - ec202b625 12-02 09:33 `Merge agent/msdllnote: msdllnote: licence note for the Microsoft runtime DLLs` (msdllnote)
 - f60fb7069 12-02 08:41 `Merge agent/sorcboard: sorcboard: Sorceress quest-flow Proving Ground rows (tap driver, free Rogue)` (sorcboard)
-- c45983589 12-02 08:24 `Merge agent/palboard: Merge branch 'main' into palboard` (palboard)
-- 482bffe9c 12-02 08:23 `Merge branch 'main' into palboard` (-)
 <!-- statusgen:end -->

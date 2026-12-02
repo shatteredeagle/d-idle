@@ -5,7 +5,8 @@
   "title": "Town, Economy and Merc Flow",
   "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/town.md, docs/merc.md, docs/digest/town-economy-loot.md.",
   "output": "didle-town-merc-flow.html",
-  "quality_profile": "showcase"
+  "quality_profile": "showcase",
+  "feedback_links": false
  },
  "lanes": [
   {
