@@ -1481,6 +1481,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "loadout.paladin-quests-fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "loadout.paladin-example-clone": {
    "tier": "T4",
    "source": "map",
