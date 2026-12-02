@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into drill012 <!--sg:agent/drill012-->
 - amazonbow: card partial (criterion 3 is a lab rerun) <!--sg:agent/amazonbow-->
 - bannerkind: card result <!--sg:agent/bannerkind-->
 - rc1c: remove duplicate result key <!--sg:agent/rc1c-->
