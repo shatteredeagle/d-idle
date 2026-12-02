@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into trayplan <!--sg:agent/trayplan-->
 - msdllnote: licence note for the Microsoft runtime DLLs <!--sg:agent/msdllnote-->
 - sorcboard: Sorceress quest-flow Proving Ground rows (tap driver, free Rogue) <!--sg:agent/sorcboard-->
 - Merge branch 'main' into palboard <!--sg:agent/palboard-->
