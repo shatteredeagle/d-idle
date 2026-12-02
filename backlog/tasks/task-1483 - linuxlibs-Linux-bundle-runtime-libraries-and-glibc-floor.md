@@ -18,8 +18,8 @@ lane: next
 result: "Launcher libcheck.go (debug/elf, nothing run) names missing system libs and a too-old glibc; release workflow gates the Linux ABI (glibc 2.41, GLIBCXX 3.4.33, NEEDED allow-list) and fails on the v0.1.0 contents as it should; fork must build on Debian 13 and link StormLib statically (not done, fork untouched). Not verified live; workflow step bash-tested on the draft contents only."
 evidence: "readelf/objdump of the v0.1.0 linux tarball; go test -p 1 ./cmd/didlebundle"
 owns:
-  - "cmd/didlebundle"
-  - "release"
+  - "cmd/didlebundle/"
+  - "release/"
   - ".github/workflows/didle-release.yml"
   - "docs/self-update-didle.md"
 exclusive: []
