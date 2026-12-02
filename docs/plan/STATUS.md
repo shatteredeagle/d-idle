@@ -188,6 +188,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d2cd27d3f 12-02 01:04 `Merge agent/mercecon: mercecon: merc revive economics research, ranked candidates` (mercecon)
 - 5dce3bccc 12-02 00:41 `Merge agent/vfix: Merge branch 'main' into vfix` (vfix)
 - eec6db4aa 12-02 00:40 `Merge branch 'main' into vfix` (-)
 - 9561dcb78 12-02 00:40 `Merge agent/sorcstall: Merge branch 'main' into sorcstall3` (sorcstall)
@@ -197,5 +198,4 @@
 - 950e9b433 12-02 00:37 `Merge agent/drill012: Merge branch 'main' into drill012` (drill012)
 - 79a20b25e 12-02 00:35 `Merge branch 'main' into drill012` (-)
 - 3e417a758 12-02 00:31 `Merge agent/amazonbow: amazonbow: card partial (criterion 3 is a lab rerun)` (amazonbow)
-- e518d0404 12-02 00:31 `Merge agent/bannerkind: bannerkind: card result` (bannerkind)
 <!-- statusgen:end -->

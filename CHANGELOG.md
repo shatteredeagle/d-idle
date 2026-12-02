@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- mercecon: merc revive economics research, ranked candidates <!--sg:agent/mercecon-->
 - Merge branch 'main' into vfix <!--sg:agent/vfix-->
 - Merge branch 'main' into palreview <!--sg:agent/palreview-->
 - Merge branch 'main' into drill012 <!--sg:agent/drill012-->
