@@ -1,10 +1,13 @@
 ---
 id: TASK-1490
-title: 'sorcstall3: why the default Sorceress stalls at clvl 15-16, with 3 table candidates'
-status: Proposed
+title: >-
+  sorcstall3: why the default Sorceress stalls at clvl 15-16, with 3 table
+  candidates
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:33:00Z'
+updated_date: '2026-12-02T05:52:00Z'
 labels:
   - docs
   - research
