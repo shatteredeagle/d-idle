@@ -133,6 +133,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/didlebundle/  credit-runner  bundleuserdir
+cmd/didlebundle/  credit-runner  didlebg
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
@@ -224,8 +225,10 @@ docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
 docs/research/upstream-next.md  credit-runner  upstream-next
+docs/self-update-didle.md  credit-runner  didlebg
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
+docs/standalone-bundle.md  credit-runner  didlebg
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity

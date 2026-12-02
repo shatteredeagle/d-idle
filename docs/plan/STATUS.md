@@ -89,6 +89,7 @@
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | electronretire | proposed | - | `apps/desktop-electron/`<br>`docs/archive/desktop-electron/`<br>`docs/archive/desktop-electron.md`<br>`docs/archive/desktop-electron-research.md`<br>`docs/archive/desktop-electron-workflow.yml`<br>`.github/workflows/desktop-electron.yml`<br>`docs/desktop-electron.md`<br>`docs/research/desktop-electron.md`<br>`docs/desktop-app.md`<br>`docs/branding.md`<br>`docs/friend-assets.md`<br>`docs/process/leakcheck-allow.txt` | - |
+| didlebg | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md`<br>`docs/self-update-didle.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -191,6 +192,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 748d21efa 12-02 10:49 `Merge agent/didlebg: Merge branch 'main' into didlebg` (didlebg)
+- 0d197360a 12-02 10:47 `Merge branch 'main' into didlebg` (-)
+- d7ab7eb5c 12-02 10:46 `Merge origin/main into agent/didlebg` (-)
 - 013f5af58 12-02 10:43 `Merge agent/electronretire: Merge branch 'main' into electronretire` (electronretire)
 - 2b33abae4 12-02 10:41 `Merge branch 'main' into electronretire` (-)
 - 51af74e45 12-02 10:29 `Merge agent/ghpage2: Merge branch 'main' into ghpage2` (ghpage2)
@@ -198,7 +202,4 @@
 - ccd902aa9 12-02 10:25 `Merge agent/didlestatus: Merge branch 'main' into didlestatus` (didlestatus)
 - 03de11eb4 12-02 10:23 `Merge branch 'main' into didlestatus` (-)
 - df3ffbd00 12-02 10:04 `Merge agent/ghpage: Merge branch 'main' into ghpage` (ghpage)
-- b320913bf 12-02 10:03 `Merge agent/trayplan: Merge branch 'main' into trayplan` (trayplan)
-- 422614739 12-02 10:02 `Merge branch 'main' into ghpage` (-)
-- 587258f91 12-02 10:02 `Merge branch 'main' into trayplan` (-)
 <!-- statusgen:end -->
