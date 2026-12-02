@@ -1,10 +1,11 @@
 ---
 id: TASK-1502
 title: 'drill013: drill of the draft didle-v0.1.3 bundles'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T13:06:00Z'
+updated_date: '2026-12-02T13:16:00Z'
 labels:
   - docs
   - drill
