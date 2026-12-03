@@ -32,6 +32,9 @@ func TestLibReportMessage(t *testing.T) {
 			t.Errorf("message lacks %q: %s", want, m)
 		}
 	}
+	if m := (LibReport{Missing: []string{"libsndio.so.7"}}).Message(); !strings.Contains(m, "libsndio7.0") {
+		t.Errorf("no hint for libsndio.so.7: %s", m)
+	}
 	if !(LibReport{NeedGlibc: "GLIBC_2.35", HaveGlibc: "GLIBC_2.39"}).OK() || !(LibReport{NeedGlibc: "GLIBC_2.35"}).OK() {
 		t.Error("new enough or unknown glibc must be OK")
 	}
