@@ -1,10 +1,11 @@
 ---
 id: TASK-1552
 title: 'sorcdmg: Sorceress damage plan vs Andariel (opt-in atk table)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:30:00Z'
+updated_date: '2026-12-03T05:48:00Z'
 labels:
   - docs
   - research
