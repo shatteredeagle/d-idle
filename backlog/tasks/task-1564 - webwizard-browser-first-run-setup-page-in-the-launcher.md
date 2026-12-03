@@ -1,10 +1,11 @@
 ---
 id: TASK-1564
 title: 'webwizard: browser first-run setup page in the launcher'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T12:20:00Z'
+updated_date: '2026-12-03T13:07:00Z'
 labels:
   - bot
   - feature
