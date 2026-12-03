@@ -1,7 +1,7 @@
 ---
 id: TASK-1507
 title: 'sorcproof4: Sorceress quest-board proof runs vs energy'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T13:42:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Seed 12 pair run uncheated, writes 0, not verified beyond logs (offline lab run). Default quests: clvl 16 at 1118, 17 at 1702, merc alive 25 percent of zone entries; energy quests: 16 at 662, 17 at 1061, 18 at 1357. Energy still clearly ahead, default stall unchanged. Seed 13 pair not run (past 14:00)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

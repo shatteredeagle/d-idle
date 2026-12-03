@@ -3,7 +3,7 @@ id: TASK-1229
 title: >-
   loadoutwire: the hero's loadout plays in d2bot, GET/PUT /api/loadout with
   undo, breaker on for own and Auto lists
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T10:28:00Z'
@@ -39,6 +39,7 @@ owns:
   - "docs/loadout.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

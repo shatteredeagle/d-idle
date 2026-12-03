@@ -1,7 +1,7 @@
 ---
 id: TASK-1361
 title: 'sorcplateau: why a clvl 16 Sorceress skips the Catacombs walk (diagnosis)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:56:00Z'
@@ -22,6 +22,7 @@ exclusive: []
 contracts: []
 result: "Diagnosis, docs only, not verified live (log analysis of sorcproof3): the picker chooses Catacombs 4 first; kit gate (0 mana potions), a 600 s Dark Wood route ban that the waypoint-blind route graph applies to every Catacombs target, and Barracks life loss stop the walk. Tome-id is minor."
 evidence: "docs/research/sorc-clvl16-plateau.md sections 2 and 3 (farm picker, target skipped, area skipped gate lines, seed 11 and 12)"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

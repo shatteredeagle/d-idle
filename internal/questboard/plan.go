@@ -32,6 +32,21 @@ type SkipRecord struct {
 	At    time.Time `json:"at"`
 }
 
+// Try is one attempt the board started by itself at a quest it may start unprompted (autoStart ready), with the state of the
+// hero at the start. The retry rule compares the next attempt with the last one: never the same state twice.
+type Try struct {
+	Quest string    `json:"quest"`
+	Chunk string    `json:"chunk"`
+	Diff  string    `json:"difficulty"`
+	At    time.Time `json:"at"`
+	Level int       `json:"level"`
+	Torso bool      `json:"torso,omitempty"`
+	Merc  bool      `json:"merc,omitempty"`
+}
+
+// triesMax bounds the ledger: far more than any cap lets one chunk use.
+const triesMax = 60
+
 // AutoRecord is the opt-in to auto-start, per quest and difficulty (default off).
 type AutoRecord struct {
 	Quest string    `json:"quest"`
@@ -58,6 +73,8 @@ const (
 	EvAutoHandIn       = "autoHandIn"
 	EvAutoHandInFailed = "autoHandInFailed"
 	EvAutoResume       = "autoResume" // the pause policy lifted a park (resume.go)
+	EvAutoRetry        = "autoRetry"  // the retry rule lifted a boss park after a changed state (auto.go)
+	EvBossFailed       = "bossFailed" // the retry cap is spent: the boss quest stays parked for the player
 )
 
 // autoLogMax bounds the log: enough for the per-day cap and one away stretch.
@@ -71,6 +88,7 @@ type Plan struct {
 	Seen     []string     `json:"seen,omitempty"` // payoff toasts already shown
 	Mode     string       `json:"mode,omitempty"` // the between-chunks mode the player picked (S4 stores it, S6 acts on it)
 	AutoLog  []AutoEvent  `json:"autoLog,omitempty"`
+	Tries    []Try        `json:"tries,omitempty"`    // the attempt ledger of autoStart ready quests (additive in plan file v1)
 	AwaySeen time.Time    `json:"awaySeen,omitempty"` // the player dismissed the "while you were away" card at this time
 	// Based lists the difficulties whose done quests were recorded when the board first saw the hero; Baseline holds
 	// those award keys. A key in Baseline never pays (user decision 2026-11-16: no backfill for old saves).
@@ -418,6 +436,28 @@ func (p *Plan) addEvent(e AutoEvent) {
 	if n := len(p.AutoLog) - autoLogMax; n > 0 {
 		p.AutoLog = append([]AutoEvent(nil), p.AutoLog[n:]...)
 	}
+}
+
+// AddTry appends one attempt to the ledger.
+func (s *Store) AddTry(t Try) error {
+	return s.update(func(p *Plan) error {
+		p.Tries = append(p.Tries, t)
+		if n := len(p.Tries) - triesMax; n > 0 {
+			p.Tries = append([]Try(nil), p.Tries[n:]...)
+		}
+		return nil
+	})
+}
+
+// triesOf lists the attempts of one chunk in one difficulty, oldest first.
+func (p Plan) triesOf(diff, quest, chunk string) []Try {
+	var out []Try
+	for _, t := range p.Tries {
+		if t.Quest == quest && t.Chunk == chunk && t.Diff == diff {
+			out = append(out, t)
+		}
+	}
+	return out
 }
 
 // AddAutoEvent appends one controller event to the log.

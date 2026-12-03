@@ -498,3 +498,56 @@ A Proving Ground scenario gates only when `stable`; a verdict flip on unchanged 
 
 **Results ledger**:
 The append-only JSONL, one record per Proving Ground run, on the board host; a doc cites a run id. ADR 0027.
+
+### Loop, watch and run terms
+
+Added 2026-12-03 (card trueup) from the cited ADRs and docs; the loop terms were glossary candidates in ADR 0018.
+
+**Expedition**:
+one town-to-town trip of the hero, reported as a Report card. ADR 0018.
+
+**Report card**:
+the summary of one Expedition: zone, length, cost, return, closest call, firsts and tally; shown first on the return screen. ADR 0018.
+
+**Charter**:
+a tally price for an order above the zone's range; a price, never a wall. Without `approve` the order is refused with `charter-needed` and the hero's warning (docs/tally-strip.md).
+
+**Policy sheet**:
+the player's standing chore and stance choices, one sheet per hero, set at hero creation and changeable any time; suboptimal choices are allowed, chores are not questions. ADR 0018, ADR 0019.
+
+**Codex**:
+the Act 1 firsts (areas, monsters, champions, uniques) and their discovery questions; a first can unlock a Senses tier. ADR 0018.
+
+**Pact**:
+an opt-in challenge or difficulty rule paid in the meta layer (tally multiplier, Hall titles, cosmetics); never grants vanilla XP or loot, off in measured runs. ADR 0019.
+
+**Senses**:
+the view-only information tiers of the side-panel minimap (map, enemy dots, bars and names, elite markers), unlocked through a data-driven ladder (docs/senses-unlock.md). ADR 0019.
+
+**Proving Ground**:
+scripted lockstep quest scenarios on d2d used as a merge gate; a scenario gates only when stable. ADR 0020, ADR 0027.
+
+**SETUP-EQUIPPED**:
+the fifth ledger setup tag, between EARNED and SETUP: the gear is written from a fixed table (`data/gearTiers/<class>.json`) before `runstart`, everything else is earned, writes after start are 0. Worded "kills X wearing the fixed <class>/T<n> kit (setup-equipped)", never "uncheated". ADR 0033.
+
+**Vault**:
+the per-hero store of items the bot keeps, sells or equips by player order; tabs with physical grid space, a gold shop and affinity (docs/vault.md, docs/contracts/vault-tabs.md); gold payments follow ADR 0029.
+_Avoid_: "Ethereal Vault" (retired name, UX decision 2026-12-03; "ethereal" is an item property); the page and nav say "Vault".
+
+**Identify**:
+the one word for making an unidentified item show its properties (a scroll, gold or Ether pays; the bot does it in town). Replaces Reveal, revealed and recorded in player text (UX decision 2026-12-03). Code names (`/api/vault/reveal`, `reveal*` keys, the unlock engine's "reveal" of ladder entries) are unchanged and are a different thing: the unlock reveal opens a ladder entry, it never identifies an item.
+
+**Ether**:
+the account-level meta currency (survives heroes and runs; not hero gold), earned from quest hand-ins, firsts, boss kills and milestones and spent in the Vault (docs/ether.md). The Vault page shows the balance as a chip with a tooltip. UNVERIFIED how much of the spending side is live: with vault tabs on the capacity steps are retired (docs/ether.md status).
+
+**Pin**:
+a flag on a Vault item that protects it from the automatic trim when the count-capacity Vault is full, and marks a gear slot as the player's choice; the page shows "Pins N of M" (docs/vault.md). With tabs on there is no pin cap (UNVERIFIED in the UI: the page still draws the counter when the server sends a limit).
+
+**Offer**:
+a request the bot makes to the player that waits for a yes, for example `DifficultyOffer` (go to the next difficulty when ready, internal/watch/difficultydesk.go). UNVERIFIED as a project-wide term: other screens use "proposal" or "question" for the same shape.
+
+**Loadout**:
+the hero's combat skill rotation and the lanes that choose it: a per-hero file `loadout-<hero>.json`, no file means the class example (docs/loadout.md, internal/loadout/README.md). Not the Vault or inventory "sets", which are worn gear.
+
+**Act segment**:
+the part of a long Proving Ground run spent in one act, reported with its own metrics and judged against the act boss kill inside the time cap (`budget.virtual_min`); `d2scenario acts` prints the rows (docs/probes/actmetrics.md).

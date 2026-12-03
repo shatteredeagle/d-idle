@@ -45,6 +45,13 @@ Gates 2 and 3 SHALL judge stability and economy (goal G-C); progression to Andar
 - **WHEN** boss.andarielHold is lifted after m3-andariel has won once
 - **THEN** only a boss-run start line and an outcome line at clvl 14 or higher meet the criterion
 
+### Requirement: The Andariel hold under the quest board
+With `quests.board` on, `boss.andarielHold` SHALL have no effect: the board starts the Andariel quest itself when the act gate data (`internal/plandata/actgates.json`) and the readiness word allow it, and the hold remains only on the board-off campaign path. The scenarios above that name `boss: held for andariel (...)` apply to runs with `quests.board` 0. Source: user decision 2026-12-02 (no separate boss gate); card bossquest.
+
+#### Scenario: Board on
+- **WHEN** `quests.board` is 1 and the hero meets the act gate row of its archetype
+- **THEN** the log has `quest auto-started` for `sisters_to_the_slaughter` and no `boss: held for andariel (unattended hold ...)` line
+
 ### Requirement: Soak progress floors
 The m24 profile MUST fail a run whose XP does not change for more than 10 minutes (idle and paused exempt), whose no-gain window (no clvl, quest step or gold gain) exceeds 90 minutes, or whose bot health is down for more than 3 minutes at a time. Source: docs/soak24.md section 3 (U until the first 24 h run calibrates it). XP/h is advisory; the judge reports it without failing a run (ops gate-judge change, 2026-11-04).
 

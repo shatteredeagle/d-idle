@@ -10,6 +10,7 @@
 //	didle stop                                                  ask the running launcher to stop through the normal ordered stop (the bot saves first)
 //	didle open                                                  open the running dashboard in the browser (token in the address, never printed)
 //	didle autostart on|off|status                               start at login, per user (Windows HKCU Run, Linux XDG autostart); no admin
+//	didle tray [status|on|off]                                  the Windows tray icon (on by default; docs/standalone-bundle.md)
 //	didle notify [list|on|off KIND|all|test]                    desktop notifications (docs/standalone-bundle.md)
 //	didle --background | --console                              start with no console window and no browser | stay attached; a Windows double-click hides the console
 //
@@ -21,6 +22,7 @@
 package main
 
 import (
+	"bufio"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -33,7 +35,6 @@ import (
 	"os/signal"
 	"path/filepath"
 	"runtime"
-	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -65,18 +66,21 @@ type deps struct {
 	Tables         func() (Tables, error)  // nil: the embedded gamefiles.json; tests pass tiny sizes
 	Stdin          io.Reader               // nil in tests: no wizard
 	Interactive    bool                    // Stdin is a terminal: the wizard may start by itself on a first run
+	WebSetup       bool                    // the first-run questions are a browser page (--terminal asks in the console instead)
 	Home           string
 	GOOS           string
-	SaveDirs       []string                // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
-	PatchSrc       PatchSource             // the pinned patch (zero: DefaultPatchSource)
-	Upd            updSeams                // self-update seams (update.go); zero is the real thing
-	Now            func() time.Time        // nil: time.Now
-	PidAlive       func(int) bool          // nil: pidAlive (the real process check)
-	Beat           func() <-chan time.Time // nil: 1 s; the launcher's heartbeat and stop-request poll
-	Poll           func() <-chan time.Time // nil: 200 ms; `didle stop` waiting for the launcher to go
-	Orphan         *orphanOps              // nil: the real process scan (Linux); tests pass a fake
-	HideLink       bool                    // do not print the login link (it holds the token): stdout is not a terminal, so it ends in a log
+	SaveDirs       []string                  // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
+	PatchSrc       PatchSource               // the pinned patch (zero: DefaultPatchSource)
+	Upd            updSeams                  // self-update seams (update.go); zero is the real thing
+	Now            func() time.Time          // nil: time.Now
+	PidAlive       func(int) bool            // nil: pidAlive (the real process check)
+	LockHeld       func(dataDir string) bool // nil: lockHeld (a probe of <data>/didle.lock)
+	Beat           func() <-chan time.Time   // nil: 1 s; the launcher's heartbeat and stop-request poll
+	Poll           func() <-chan time.Time   // nil: 200 ms; `didle stop` waiting for the launcher to go
+	Orphan         *orphanOps                // nil: the real process scan (Linux); tests pass a fake
+	HideLink       bool                      // do not print the login link (it holds the token): stdout is not a terminal, so it ends in a log
 
+	StartTray   func(exe, data string)                                // nil: none; Windows: realStartTray, the hidden `didle tray run`
 	Spawn       spawner                                               // nil: realSpawn; starts the hidden copy of --background
 	DoubleClick func() bool                                           // nil: never; Windows: the launcher is the only process on its console
 	NotifyStart notifyStart                                           // nil: realNotifyStart
@@ -108,9 +112,9 @@ func realDeps() deps {
 			}
 		},
 		Tick:  func() <-chan time.Time { return time.After(250 * time.Millisecond) },
-		Stdin: os.Stdin, Interactive: isTerminal(os.Stdin), GOOS: runtime.GOOS, Home: home(),
+		Stdin: os.Stdin, Interactive: isTerminal(os.Stdin), WebSetup: true, GOOS: runtime.GOOS, Home: home(),
 		SaveDirs: EngineSaveDirs(runtime.GOOS, os.Getenv, documentsFolder()),
-		Spawn:    realSpawn, DoubleClick: doubleClicked, HideLink: !isTerminal(os.Stdout),
+		Spawn:    realSpawn, StartTray: realStartTray, DoubleClick: doubleClicked, HideLink: !isTerminal(os.Stdout),
 	}
 }
 
@@ -126,7 +130,27 @@ func main() {
 	runtime.LockOSThread()
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
-	os.Exit(run(ctx, os.Args[1:], realDeps()))
+	d := realDeps()
+	code := run(ctx, os.Args[1:], d)
+	holdConsole(d, os.Args[1:], code)
+	os.Exit(code)
+}
+
+// holdConsole keeps the window of a failed double-click start open until Enter, so the one-line error can be read.
+// The exit code is not touched. Only when Explorer made the console (DoubleClick) and the launcher was not asked to run
+// windowless (--background, --check, --dry-run, --version never have a window to hold).
+func holdConsole(d deps, args []string, code int) {
+	if code == exitOK || d.DoubleClick == nil || !d.DoubleClick() || d.Stdin == nil {
+		return
+	}
+	for _, a := range args {
+		switch strings.TrimLeft(a, "-") {
+		case "background", "check", "dry-run", "version":
+			return
+		}
+	}
+	fmt.Fprintln(d.Stderr, "\nPress Enter to close this window.")
+	_, _ = bufio.NewReader(d.Stdin).ReadString('\n')
 }
 
 func run(ctx context.Context, args []string, d deps) int {
@@ -137,7 +161,7 @@ func run(ctx context.Context, args []string, d deps) int {
 		game   = fl.String("game", "", "your classic Diablo II 1.14d folder (read only; remembered)")
 		data   = fl.String("data", firstNonEmpty(d.Getenv("DIDLE_DATA")), "data folder (default <bundle>/data)")
 		name   = fl.String("name", "", "hero name (remembered)")
-		class  = fl.String("class", "", "d2d class INDEX of a NEW hero (Sorceress is 4; the first-run questions show it; remembered; unused once the hero has a save)")
+		class  = fl.String("class", "", "class of a NEW hero, by name (Sorceress, Paladin, ...); a d2d class number also works (remembered; unused once the hero has a save)")
 		goals  = fl.String("goals", "", "goal spec (remembered)")
 		access = fl.String("access", "", "dashboard access: loopback (default, this computer only), lan or tailscale (remembered; needs the access token)")
 		iface  = fl.String("iface", "", "with access lan: the network interface to listen on when there are several (remembered)")
@@ -148,7 +172,8 @@ func run(ctx context.Context, args []string, d deps) int {
 		ver    = fl.Bool("version", false, "print the bundle version and the bot commit, then exit")
 		open   = fl.Bool("open", false, "open the dashboard in the default browser")
 		grace  = fl.Duration("grace", DefaultGrace, "how long the bot may take to save the hero on stop")
-		setup  = fl.Bool("setup", false, "run the first-run questions again (change the game folder, hero or class)")
+		setup  = fl.Bool("setup", false, "run the first-run questions again in the browser (change the game folder, hero or class)")
+		termQ  = fl.Bool("terminal", false, "ask the first-run questions in this window instead of the browser page")
 		offer  = fl.Bool("offer-patch", false, "in the questions, offer to download the official patch when the game folder is not 1.14d (you still have to type the confirmation)")
 		update = fl.Bool("update", false, "check for a newer release, download it, verify it and stage it (nothing else ever downloads); with --check only say whether one exists")
 		rollbk = fl.Bool("rollback", false, "go back to the version kept before the last update")
@@ -232,6 +257,11 @@ func run(ctx context.Context, args []string, d deps) int {
 	if !*check && !*dry && !*cons {
 		// A double-click on Windows hides the console, but only once the first-run questions are answered (they need it).
 		dbl := !*bg && d.DoubleClick != nil && d.DoubleClick() && hasHero
+		// Windows, user decision 2026-12-03 (ux review I8): once the first-run questions are answered a start from any
+		// console runs hidden too, so closing a console window can no longer kill the bot. --console opts out.
+		if goos == "windows" && hasHero && !*bg && !*setup {
+			dbl = true
+		}
 		if *bg && !hasHero {
 			return fail(exitSetup, "--background needs a game folder and a hero name; start didle once without it to answer the first-run questions")
 		}
@@ -254,9 +284,9 @@ func run(ctx context.Context, args []string, d deps) int {
 	set.Access = firstNonEmpty(*access, set.Access)
 	set.Iface = firstNonEmpty(*iface, set.Iface)
 	if *class != "" {
-		c, err := strconv.Atoi(*class)
-		if err != nil || c < 0 {
-			return fail(exitSetup, "--class must be a d2d class index (0 or more), got %q", *class)
+		c, err := ParseClass(*class)
+		if err != nil {
+			return fail(exitSetup, "%v", err)
 		}
 		set.Class = &c
 	}
@@ -278,16 +308,36 @@ func run(ctx context.Context, args []string, d deps) int {
 		}
 	}
 	// First run (or --setup): ask. Only on a terminal; a script that passes no game folder still gets the sentence.
+	// The browser page and the terminal questions write the same didle.json.
+	var web *WebSetup
 	if d.Stdin != nil && !*check && !*dry && (*setup || d.Interactive && (set.Game == "" || set.Name == "")) {
 		w, err := newWizard(d, l.Data, tables, *offer)
 		if err != nil {
 			return fail(exitFail, "%v", err)
 		}
-		if set, err = w.Run(ctx, set); err != nil {
-			return fail(exitSetup, "%v", err)
+		if d.WebSetup && !*termQ {
+			if web, err = StartWebSetup(d.Listen, w, set, func(s Settings) error { return SaveSettings(setFile, s) }); err != nil {
+				return fail(exitFail, "%v", err)
+			}
+			defer web.Close()
+			fmt.Fprintf(d.Stdout, "Setup is open in your browser: %s\nIf it did not open, copy that link into a browser on this computer. To answer here instead, press Ctrl+C and run: didle --terminal\n", web.URL())
+			if d.Open != nil {
+				d.Open(web.URL())
+			}
+			if set, err = web.Wait(ctx); err != nil {
+				return fail(exitSetup, "%v", err)
+			}
+			*open = false // the setup tab follows the launcher to the dashboard
+		} else {
+			if set, err = w.Run(ctx, set); err != nil {
+				return fail(exitSetup, "%v", err)
+			}
+			if err := SaveSettings(setFile, set); err != nil {
+				return fail(exitFail, "cannot save the settings: %v", err)
+			}
 		}
-		if err := SaveSettings(setFile, set); err != nil {
-			return fail(exitFail, "cannot save the settings: %v", err)
+		if goos == "windows" && !*cons && !*check && !*dry && set.Game != "" && set.Name != "" {
+			return startBackground(d, args, l.Data, true, true) // the answers are saved: carry on hidden (I8)
 		}
 	}
 	if *check {
@@ -303,7 +353,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	if *asJSON {
 		info = d.Stderr // stdout carries the JSON only
 	}
-	fmt.Fprintf(info, "game folder: %s (%s)\n", rep.Verdict, rep.Summary)
+	fmt.Fprintf(info, "game folder: %s (%s)\n", rep.Headline(), rep.Summary)
 	// A verified patch installer in the data folder replaces the folder's own Patch_D2.mpq as the version (patchuse.go).
 	patched := rep.Verdict == VerdictWrongVersion && PatchVerified(l.Data, patchSrc)
 	if patched {
@@ -353,6 +403,9 @@ func run(ctx context.Context, args []string, d deps) int {
 		Token: d.Token(), BaseEnv: d.Environ, Realtime: true, Bind: bind, WatchToken: watchTok})
 	if err != nil {
 		return fail(exitSetup, "%v", err)
+	}
+	if web != nil {
+		web.Ready(plan.Dashboard)
 	}
 	withLibPath(&plan, filepath.Join(filepath.Dir(l.Daemon), "lib"), firstNonEmpty(d.GOOS, runtime.GOOS))
 	if *dry {
@@ -408,6 +461,9 @@ func run(ctx context.Context, args []string, d deps) int {
 	keeper := newStateKeeper(filepath.Join(l.Data, "state.json"), stateDoc{PID: os.Getpid(), Dashboard: plan.Dashboard, Ports: ports,
 		Started: d.clock().UTC().Format(time.RFC3339), Version: bundleVersion, Data: l.Data, Game: rep.Verdict}, d.clock)
 	keeper.write()
+	if goos == "windows" && d.StartTray != nil && trayEnabled(set, d.Getenv) {
+		d.StartTray(d.Exe, l.Data) // the hidden tray helper; it ends by itself when this launcher is gone
+	}
 	runCtx, cancelRun := context.WithCancel(ctx)
 	defer cancelRun()
 	var stopAsked atomic.Bool
@@ -491,7 +547,7 @@ func heartbeat(ctx context.Context, d deps, k *stateKeeper, dataDir, tokenFile s
 // subcommand runs `didle status [--json]` and `didle stop`; both only read or signal through the data folder.
 func subcommand(ctx context.Context, d deps, args []string, dataDir string, grace time.Duration, customData bool) int {
 	switch args[0] {
-	case "open", "status", "stop":
+	case "open", "status", "stop", "tray":
 		// --data after the word is accepted like the one before it
 		rest, dd, err := dataAfterWord(args[1:])
 		if err != nil {
@@ -511,6 +567,8 @@ func subcommand(ctx context.Context, d deps, args []string, dataDir string, grac
 		return cmdOpen(d, dataDir)
 	case "notify":
 		return cmdNotify(d, dataDir, args[1:])
+	case "tray":
+		return cmdTray(ctx, d, dataDir, grace, args[1:])
 	case "autostart":
 		e := autostartEnv{GOOS: firstNonEmpty(d.GOOS, runtime.GOOS), Home: d.Home, Getenv: d.Getenv, Exe: d.Exe, Reg: d.Reg}
 		if customData {
@@ -527,7 +585,7 @@ func subcommand(ctx context.Context, d deps, args []string, dataDir string, grac
 	switch args[0] {
 	case "status", "stop":
 	default:
-		fmt.Fprintf(d.Stderr, "didle: unknown command %q (commands: status [--json], stop, open, autostart on|off|status, notify)\n", args[0])
+		fmt.Fprintf(d.Stderr, "didle: unknown command %q (commands: status [--json], stop, open, autostart on|off|status, notify, tray)\n", args[0])
 		return exitSetup
 	}
 	if err := fs.Parse(args[1:]); err != nil || fs.NArg() > 0 || *asJSON && args[0] != "status" {

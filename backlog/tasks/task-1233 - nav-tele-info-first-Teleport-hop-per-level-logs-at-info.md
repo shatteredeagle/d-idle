@@ -1,7 +1,7 @@
 ---
 id: TASK-1233
 title: 'nav-tele-info: first Teleport hop per level logs at info'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-29T12:05:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Done offline (TestTeleportFirstHopPerLevelLogsAtInfo, nav short tests green): the first Teleport hop that moved in a level logs nav teleport at info with a level attribute, later hops stay debug. Not yet seen in a live log: no Sorceress reached Teleport (clvl 18) in the proof runs."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

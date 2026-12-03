@@ -1,7 +1,7 @@
 ---
 id: TASK-1315
 title: 'skillmatrix: skill proof matrix, generator, Skill proof milestone and cards'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:49:00Z'
@@ -27,6 +27,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Matrix of 21 profiles generated (docs/skill-proof-matrix.md); milestone m-26; 20 proof cards (skp-*, TASK-1291 to 1313) and 3 block cards (skb-*); not verified live (docs and cards only)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

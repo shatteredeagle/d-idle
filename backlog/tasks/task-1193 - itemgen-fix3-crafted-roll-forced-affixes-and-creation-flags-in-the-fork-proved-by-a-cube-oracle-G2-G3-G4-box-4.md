@@ -3,7 +3,7 @@ id: TASK-1193
 title: >-
   itemgen-fix3: crafted roll, forced affixes and creation flags in the fork,
   proved by a cube oracle (G2, G3, G4 box 4)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:28:00Z'
@@ -31,6 +31,7 @@ exclusive:
   - "fork-branch:itemgen-fix3"
 contracts: []
 result: "fork branch itemgen-fix3 3f26aaede (pushed): crafted roll, forced rows and creation flags (ItemRequest) in generate_item; cube passes them; drops.py cube (FUN_00565ab0 in the emulator) vs drop-dump cube equal on socket rows 55000, forced rows 16000, crafted rows 43200 outputs; direct crafted 48000; regression rare/magic/unique/set equal, items 9994/9995 (elixir, unchanged). Found: game.exe re-applies ethereal x1.5 per cube mod (ported, defence only). Build-specific: none. Not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

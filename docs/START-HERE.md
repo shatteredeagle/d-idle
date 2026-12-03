@@ -53,4 +53,4 @@ tools/ci/check.sh                                 # the CI set in one go
 ```
 
 ## For agents: the reading order
-`docs/START-HERE.md`, `docs/plan/STATUS.md`, your backlog task (named in the brief), `docs/contracts/README.md`, `GLOSSARY.md` when a term is unclear, then `docs/d2-1.14d-memory.md` and the doc of your area (find it in [INDEX.md](INDEX.md)). Contacts for people: the repo's Discord (see the [README](../README.md)); for agents, the brief names the coordinator.
+Same as `AGENTS.md` (binding): `docs/START-HERE.md`, your backlog task `backlog/tasks/<file>` (named in the brief), then the doc of your area (find it in [INDEX.md](INDEX.md)). On demand only: `docs/contracts/README.md` when your task names a contract, `GLOSSARY.md` when a term is unclear, `docs/d2-1.14d-memory.md` when you touch memory offsets or game structs, `docs/plan/STATUS.md` (the coordinator's page) only when a brief says so. Contacts for people: the repo's Discord (see the [README](../README.md)); for agents, the brief names the coordinator.

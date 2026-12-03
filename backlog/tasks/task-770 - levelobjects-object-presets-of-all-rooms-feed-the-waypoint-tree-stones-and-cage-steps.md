@@ -3,7 +3,7 @@ id: TASK-770
 title: >-
   levelobjects: object presets of all rooms feed the waypoint, tree, stones and
   cage steps
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-21T06:32:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Done on the builder, NOT verified in the live sandbox. Fork debug levelmonsters gained objpresets (every object preset unit of ALL rooms of the level, built or not; fork branch didle/level-objects-20261121). d2dctl.LevelMonsters.ObjPresets and d2dworld.mergeObjectPresets (knob quests.layoutRead) add them to the level presets; must-fail tests on a Paladin and a Sorceress arrival. act1.wp.dark-wood and .layout are real scenarios and GREEN on the builder (Paladin 11, Sorceress 3, CHEATED setup, mechanics only). Finding: the five Tristram Cairn Stones are not DS1 preset units (none listed); the cage (class 26) and the Dark Wood Tree (class 30) are."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

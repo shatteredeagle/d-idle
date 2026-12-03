@@ -1,7 +1,7 @@
 ---
 id: TASK-43
 title: 'playsession: one command for a LAN play session'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-06T16:02:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 lane: next
 result: "tools/play-session.sh (start, stop, --dry-run; refuses without the ops checkout; prints watch URL and token file path, never the token), tools/play-session-test.sh (dry-run + refusal, passes), docs/play-session.md with stop, cleanup and a ready-to-run live checklist. NOT verified live (offline only). The test is not yet in tools/ci/scripts.sh (not owned)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

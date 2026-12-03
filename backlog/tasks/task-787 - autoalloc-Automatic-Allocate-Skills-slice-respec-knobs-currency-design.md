@@ -1,7 +1,7 @@
 ---
 id: TASK-787
 title: 'autoalloc: Automatic Allocate Skills slice, respec knobs, currency design'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-21T19:18:00Z'
@@ -39,6 +39,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Done offline, NOT verified live. Design doc (feature spec, respec model, currency inventory and gold/rune consolidation, 14 cards, 10 open questions). Built: build lock in <hero>.points.json, GET/POST /api/hero/build, allocator behind agency.autoAlloc (default 0) closing the leveler gate while locked, Points page picker and locked state, respec.* price knobs with a live preview on the Points page (placeholders, deliberately undecided), 3 Proving Ground scenarios written (points.autoalloc-follows-build, -sorc-fire, points.autoalloc-refuses-locked-switch) but NOT run: no lab slot was used. Unit tests on Paladin and Sorceress, -race -count=20 green on points, watch, leveler. Respec pay is disabled until the fork card (cmd respec). The dashboard's generic knob screen shows the respec knobs but has no live price line (card C11)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

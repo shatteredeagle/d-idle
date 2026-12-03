@@ -1,7 +1,7 @@
 ---
 id: TASK-1473
 title: 'upd6-dashboard: Adapter implementing watch.Updater for the portable updater, DIDLE_BUNDLE_DIR wiring in d2bot, banner copy'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:50:00Z'
@@ -21,6 +21,7 @@ owns:
   - "cmd/d2bot/update.go"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

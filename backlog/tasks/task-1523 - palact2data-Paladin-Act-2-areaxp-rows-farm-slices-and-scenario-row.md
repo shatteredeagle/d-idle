@@ -1,10 +1,11 @@
 ---
 id: TASK-1523
 title: 'palact2data: Paladin Act 2 areaxp rows, farm slices and scenario row'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T02:13:00Z'
+updated_date: '2026-12-03T05:11:00Z'
 labels:
   - bot
   - feature

@@ -1,7 +1,7 @@
 ---
 id: TASK-1465
 title: 'upd7-ci: didle-release workflow, fork pins, user setup doc'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:01:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "Workflow didle-release.yml (build, sign behind environment didle-release, draft only, dry run, gated by DIDLE_RELEASE_ENABLED), release/fork-pins.json, release/didlesign (schema-2 signer, since d2sign refuses schema 2), docs/self-update-didle.md. Lint offline only; never run on GitHub, not verified live."
 evidence: "go test ./release/...; yaml.safe_load and bash -n on every run block"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

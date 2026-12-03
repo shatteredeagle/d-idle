@@ -91,13 +91,7 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
-| palact2 | proposed | - | `tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/paladin-act2-diagnosis-2026-12-02.md`<br>`docs/probes/paladin-quests-long-2026-12-02.md`<br>`backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md` | - |
-| palact2data | proposed | - | `internal/levelplan/`<br>`internal/plandata/`<br>`internal/scenario/`<br>`cmd/d2scenario/`<br>`internal/bot/`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/areamon-act2.md` | - |
-| gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
-| actmetrics | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`docs/probes/actmetrics.md` | - |
-| fabledesign | proposed | - | `docs/research/act-progression-design-2026-12-02.md` | - |
-| gearsetup2 | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`data/gearTiers/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md`<br>`docs/process/test-heroes.md`<br>`tools/hero-kit/` | - |
-| updfix | proposed | - | `internal/didleupdate/`<br>`cmd/didlepack/`<br>`docs/self-update-didle.md`<br>`cmd/didlebundle/update_test.go` | - |
+| restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -194,20 +188,20 @@
 - contract [process-hygiene](../contracts/process-hygiene.md): 9 requirements
 - contract [public-split](../contracts/public-split.md): 10 requirements
 - contract [replay](../contracts/replay.md): 7 requirements
-- contract [soak-gates](../contracts/soak-gates.md): 25 requirements
+- contract [soak-gates](../contracts/soak-gates.md): 26 requirements
 - contract [town-basics](../contracts/town-basics.md): 23 requirements
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 1f98bad96 12-02 23:48 `Merge agent/gearsetup2: Merge branch 'main' into gearsetup2` (gearsetup2)
-- a58493446 12-02 23:48 `Merge agent/updfix: Merge branch 'main' into updfix` (updfix)
-- bfeb4e6ab 12-02 23:45 `Merge branch 'main' into gearsetup2` (-)
-- 5e6e3bc4a 12-02 23:45 `Merge branch 'main' into updfix` (-)
-- d9ffb1eb8 12-02 23:43 `Merge agent/weeklyreview: Merge branch 'main' into weeklyreview` (weeklyreview)
-- 3d1703fe8 12-02 23:42 `Merge agent/fablerev3: Merge branch 'main' into fablerev3` (fablerev3)
-- 2e4ac17df 12-02 23:42 `Merge agent/fableboss: Merge branch 'main' into fableboss` (fableboss)
-- 355bd342b 12-02 23:42 `Merge agent/fablerev1: Merge branch 'main' into fablerev1` (fablerev1)
-- 0dca8bb82 12-02 23:39 `Merge branch 'main' into weeklyreview` (-)
-- ececb1484 12-02 23:39 `Merge branch 'main' into fablerev3` (-)
+- 43a8a75bb 12-03 08:35 `Merge agent/winsoak: Merge branch 'main' into winsoak` (winsoak)
+- 50c5516f3 12-03 08:33 `Merge branch 'main' into winsoak` (-)
+- 5dcf4ab6f 12-03 07:54 `Merge agent/uxcopy: Merge branch 'main' into uxcopy` (uxcopy)
+- 911f98d41 12-03 07:53 `Merge agent/notiftray: Merge branch 'main' into notiftray` (notiftray)
+- 37f06bfad 12-03 07:52 `Merge branch 'main' into uxcopy` (-)
+- 1f2a24158 12-03 07:52 `Merge branch 'main' into notiftray` (-)
+- 69c19c8ef 12-03 07:41 `Merge agent/retreatenable: Merge branch 'main' into retreatenable` (retreatenable)
+- 673c99134 12-03 07:41 `Merge agent/webwizard: Merge branch 'main' into webwizard` (webwizard)
+- 973a556b4 12-03 07:39 `Merge branch 'main' into retreatenable` (-)
+- 6f29657da 12-03 07:39 `Merge branch 'main' into webwizard` (-)
 <!-- statusgen:end -->

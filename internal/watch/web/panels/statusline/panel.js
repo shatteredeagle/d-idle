@@ -22,6 +22,12 @@ export function rows(s) {
   ].filter((r) => r[1]);
 }
 
+// nextText is the chip's words: "Next unlock: Title. How it is earned (price)".
+export function nextText(n) {
+  const how = n.teaser ? ': ' + n.teaser : '';
+  return 'Next unlock: ' + (n.title || n.id) + how + (n.price ? ' (' + n.price + ')' : '');
+}
+
 export function mount(root, ctx) {
   const say = ctx.el('button', 'say');
   say.type = 'button';
@@ -39,7 +45,18 @@ export function mount(root, ctx) {
   pop.tabIndex = -1;
   pop.setAttribute('role', 'dialog');
   pop.setAttribute('aria-label', 'Why the hero does this');
-  root.append(say, pop);
+  // The next-unlock chip (review D8, decision Q2): the next locked ladder entry and what earns it, from GET /api/unlocks/next.
+  // Shown only when that route answers with an entry; without unlock data the chip stays hidden.
+  const chip = ctx.el('span', 'next-unlock');
+  chip.dataset.key = 'next-unlock';
+  chip.hidden = true;
+  root.append(say, chip, pop);
+  let nextAt = -Infinity;
+  const readNext = () => {
+    if (typeof ctx.get !== 'function' || Date.now() - nextAt < 30000) return;
+    nextAt = Date.now();
+    Promise.resolve(ctx.get('/api/unlocks/next')).then((r) => { const n = r && r.next; chip.hidden = !n; if (n) { chip.textContent = nextText(n); chip.title = chip.textContent; } }).catch(() => {});
+  };
 
   const open = (on) => { pop.hidden = !on; say.setAttribute('aria-expanded', String(on)); };
   say.addEventListener('click', () => open(pop.hidden));
@@ -80,6 +97,7 @@ export function mount(root, ctx) {
       if (s) good = true;
       if (!s) { show('warn', 'No signal', '', 'the page cannot reach the bot', []); ctx.state('error'); return; }
       show(tone(s.tone), s.word || '', s.place || '', s.reason || '', rows(s));
+      readNext();
       ctx.state('ready');
     },
   };

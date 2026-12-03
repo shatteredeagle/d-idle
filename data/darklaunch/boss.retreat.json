@@ -1,0 +1,12 @@
+{
+ "name": "boss.retreat",
+ "built_by": "arenarun (bossadapter 73dabd409)",
+ "dark_since": "2026-12-03",
+ "why_off": "The staged retreat (staging portal, retreat trips, the row's own chicken line) was never run live; the Boss Testing Ground compares it on and off before the default changes.",
+ "enable_criteria": "arena sweep kill rate with retreat on >= off and no safety cancels while staged",
+ "owner": "coordinator",
+ "review_by": "2026-12-06",
+ "status": "dark",
+ "note": "2026-12-03 user decision (owner-ok): effective ON for the Paladin only through the encounter row (onByDefault, internal/boss/encounters.json); knob 1 forces every enabled row; Sorceress stays off (arena: retreat inert for the caster).",
+ "flip_plan": {"instance": "doofer", "bundle": "boss-retreat", "window": "2h"}
+}

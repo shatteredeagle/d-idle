@@ -1,7 +1,7 @@
 ---
 id: TASK-1097
 title: 'fix8: builds-as-data fixes from fable review 8'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T03:46:00Z'
@@ -35,6 +35,7 @@ owns:
   - "tools/rigs/"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

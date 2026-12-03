@@ -204,6 +204,7 @@ type QuestRow struct {
 	ID     string     `json:"id"`
 	Title  string     `json:"title"`
 	Act    int        `json:"act"`
+	Boss   string     `json:"boss,omitempty"` // the act boss of a quest the board starts by itself behind an act gate (autoStart "ready"): the page words its readiness
 	State  State      `json:"state"`
 	Auto   bool       `json:"auto"`
 	AutoOK bool       `json:"autoOk"` // false: the data says this quest always needs the player (hazard); the toggle is greyed
@@ -426,7 +427,10 @@ func (d *Desk) build() View {
 		if qerr != nil {
 			continue
 		}
-		row := QuestRow{ID: qv.ID, Title: qv.Title, Act: q.Act, State: qv.State, Auto: plan.AutoStart(status.Diff, qv.ID), AutoOK: q.AutoStart == "allowed", Chunks: []ChunkRow{}}
+		row := QuestRow{ID: qv.ID, Title: qv.Title, Act: q.Act, State: qv.State, Auto: plan.AutoStart(status.Diff, qv.ID) || q.AutoStart == "ready", AutoOK: q.AutoStart == "allowed", Chunks: []ChunkRow{}}
+		if q.AutoStart == "ready" {
+			row.Boss = q.Boss
+		}
 		for _, cv := range qv.Chunks {
 			c, cerr := d.b.Chunk(qv.ID, cv.ID)
 			if cerr != nil {
@@ -556,7 +560,7 @@ func (d *Desk) offer(q Quest, c Chunk, cv ChunkView, auto, startable bool, class
 		risk = q.Risk
 	}
 	o := OfferView{Quest: q.ID, QuestTitle: q.Title, Chunk: c.ID, Title: c.Title, Act: q.Act, Risk: risk,
-		Readiness: cv.Reason, Reasons: []Reason{}, Minutes: c.Minutes, Startable: startable && !paused, Auto: auto, AutoOK: q.AutoStart == "allowed"}
+		Readiness: cv.Reason, Reasons: []Reason{}, Minutes: c.Minutes, Startable: startable && !paused, Auto: auto || q.AutoStart == "ready", AutoOK: q.AutoStart == "allowed"}
 	if class != "" {
 		if f, ok, err := d.b.Floor(q, class); err == nil && ok {
 			o.LegacyFloor = f
@@ -730,6 +734,10 @@ func (d *Desk) awayCard(x *Exec) *AwayCard {
 			a.Kind, a.Text = "started", "Started "+t+" by itself"
 		case EvAutoResume:
 			a.Kind, a.Text = "resumed", t+" went on by itself after a pause ("+ev.Note+")"
+		case EvAutoRetry:
+			a.Kind, a.Text = "retried", t+" tried again by itself after a change ("+ev.Note+")"
+		case EvBossFailed:
+			a.Kind, a.Text = "bossFailed", t+" stays for you: "+ev.Note
 		case EvAutoHandIn:
 			a.Kind, a.Text, a.Awarded = "handedIn", "Handed in "+t, ev.Awarded
 			if ev.Note != "" {
@@ -1122,6 +1130,9 @@ func (d *Desk) SetAuto(quest string, on bool) Reply {
 		return refuse(http.StatusNotFound, CodeUnknown, "There is no quest %q.", quest)
 	}
 	base := Reply{Quest: quest}
+	if q.AutoStart == "ready" {
+		return withBase(base, refuse(http.StatusConflict, CodeAutoNever, "%s starts by itself while the quest board is on and the hero is ready; there is no switch for it.", q.Title))
+	}
 	if on && q.AutoStart != "allowed" {
 		return withBase(base, refuse(http.StatusConflict, CodeAutoNever, "%s always needs you; it cannot start by itself.", q.Title))
 	}

@@ -5,7 +5,7 @@
       h3.- "Welcome. Your hero plays by itself."
       ul.lines
         li.- "d.idle plays your Diablo II hero for you: it fights, loots, heals and walks town. You watch, and you decide what matters."
-        li.- "It does not touch your gear or your gold. You equip what you find and you decide what to buy; selling junk is yours to mark."
+        li.- "Your hero starts out needing you. The more you teach it, the more it does alone."
         li.- "Worn gear is repaired with one button, and you can order any area on the map when you want the hero somewhere else."
         li.- "The Quests tile offers the next quest. Nothing starts until you tap Start."
         li.- "Policies are the rules the hero lives by: open the policy sheet and pick how careful it should be."
@@ -145,6 +145,7 @@
           li.- "Gear: the bot never equips or swaps gear for you. Equip upgrades yourself on the Inventory page (it only suggests). If you equip or take off something, the bot leaves it alone."
           li.- "Items: it picks up by its loot rules and sells or stashes only what you marked or the rules say. The Items tab of the log shows what it picked up."
           li.- "What drives it: hand-written rules in Go that read the game state. There is no trained model and no AI service, and it runs offline on your machine."
+      a.help-guide [help-guide] href=https://github.com/shatteredeagle/d-idle/blob/main/docs/standalone-quickstart.md "Player guide: install, first hour, where things live"
       button.d-btn [help-welcome] "Show the welcome card again"
       button.d-btn [help-list] "Show the first 30 minutes list again"
       button.d-btn [help-close] "Close"

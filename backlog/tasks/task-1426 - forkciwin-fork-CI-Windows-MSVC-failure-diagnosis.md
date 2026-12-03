@@ -1,7 +1,7 @@
 ---
 id: TASK-1426
 title: 'forkciwin: fork CI Windows MSVC failure diagnosis'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T01:13:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Both Windows jobs fail only on tests/test_save_file.cpp (POSIX getpid/setenv/unsetenv, fork-only file); patch in the doc; not verified live, CI logs read only."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

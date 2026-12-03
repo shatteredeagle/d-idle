@@ -1,6 +1,6 @@
 # Onboarding tour, Help sheet and Now line (TASK-48)
 
-> status: BUILT offline (card onboardtour, 2026-11-27). Node stub-DOM tests only; not looked at in a browser, not verified against a live bot. The welcome card and first-30-minutes list stay `docs/onboarding.md` (TASK-247). Tags: V = verified by a named test, U = unverified.
+> status: Audience: developers (tour and Help sheet design). Players: read [standalone-quickstart.md](standalone-quickstart.md), the one player guide. BUILT offline (card onboardtour, 2026-11-27). Node stub-DOM tests only; not looked at in a browser, not verified against a live bot. The welcome card and first-30-minutes list stay `docs/onboarding.md` (TASK-247). Tags: V = verified by a named test, U = unverified.
 
 ## What it does
 

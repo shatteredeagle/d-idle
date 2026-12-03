@@ -4,7 +4,7 @@ title: >-
   tabwire: the recorder runs the vault tab chain (dry run before walking, AddAt,
   miss nowhere, seen vault_nowhere, vault fill line), twin hook and filter and
   appetite routes
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:43:00Z'
@@ -45,6 +45,7 @@ knob:
   - "loot.vaultTabs"
 knob_net: "0 owner-ok (no new knob: reuses the dark knob loot.vaultTabs of card tabstore, user 2026-11-28)"
 result: "With loot.vaultTabs on (default 0, dark) the recorder peeks a drop, runs the vaultplace drop chain on the store tabs (affinity and currency claimers, the main-tab filter door from scope vault, main, plain overflow) and walks only to a drop with a place; AddAt with the planned position and store version (one re-plan on a stale version); a drop no tab takes is a miss line with reason nowhere (once per floor unit), the first sends seen vault_nowhere; hourly vault fill log line plus VaultInfo.Fill; items the looter picks up anyway are recorded first (pickup unchanged, potions, gold, supplies and quest items never recorded). Store starting tabs and stackable types come from the embedded data/vault/tabs.json. equipHand.BotOwned is Keeper.BotOwned; /api/lootfilter (locked until the ladder row lootfilter opens) and /api/appetite (band at its start state, not updated yet) are mounted. NOT verified live (offline tests, Sorceress and Amazon, Sorceress and Paladin for BotOwned). Not build-specific."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

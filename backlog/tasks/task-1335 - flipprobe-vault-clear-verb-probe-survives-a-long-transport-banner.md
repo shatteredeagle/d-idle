@@ -1,7 +1,7 @@
 ---
 id: TASK-1335
 title: 'flipprobe: vault-clear verb probe survives a long transport banner'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T01:03:00Z'
@@ -23,6 +23,7 @@ owns:
   - "tools/flip/"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

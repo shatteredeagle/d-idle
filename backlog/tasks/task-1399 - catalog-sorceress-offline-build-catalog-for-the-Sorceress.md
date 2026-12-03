@@ -1,7 +1,7 @@
 ---
 id: TASK-1399
 title: 'catalog-sorceress: offline build catalog for the Sorceress'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:27:00Z'
@@ -22,6 +22,7 @@ owns:
   - "docs/research/build-catalog/sources-sorceress.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,10 +1,13 @@
 ---
 id: TASK-1535
-title: 'gearsetup2: SETUP-EQUIPPED honesty (accepted-write count, tier vs level, worn read, gear-save provenance)'
-status: Proposed
+title: >-
+  gearsetup2: SETUP-EQUIPPED honesty (accepted-write count, tier vs level, worn
+  read, gear-save provenance)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:26:00Z'
+updated_date: '2026-12-03T05:12:00Z'
 labels:
   - bot
   - bug

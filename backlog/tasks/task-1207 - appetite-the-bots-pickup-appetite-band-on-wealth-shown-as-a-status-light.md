@@ -1,7 +1,7 @@
 ---
 id: TASK-1207
 title: 'appetite: the bot''s pickup appetite band on wealth, shown as a status light'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:12:00Z'
@@ -27,6 +27,7 @@ owns:
 exclusive: []
 result: "Appetite band (hungry/sated, hysteresis on stash gold minus upcoming costs and the bot reserve) computed and served at GET /api/appetite as a status light; looter unchanged; not wired in d2bot yet, not verified live."
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

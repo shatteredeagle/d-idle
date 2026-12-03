@@ -75,13 +75,19 @@ func TestProbeHeroDeathAndNeeds(t *testing.T) {
 	p.once(ctx)
 }
 
-func TestProbeDefaultsKeepInGameAlertsOff(t *testing.T) {
+// User decision 2026-12-03: the death and the needs-you notices are on by default; the master switch silences them.
+func TestProbeDefaultsSendDeathAndNeeds(t *testing.T) {
 	body := glanceJSON("Dead", "q")
 	var err error
 	p, rec, k := newProbe(t, &body, &err, nil)
 	p.once(context.Background())
-	if rec.n() != 0 {
-		t.Errorf("opt-in alerts fired by default: %v", rec.calls)
+	if rec.n() != 2 {
+		t.Errorf("default alerts: %v", rec.calls)
+	}
+	off, rec2, _ := newProbe(t, &body, &err, &NotifyPrefs{Off: true})
+	off.once(context.Background())
+	if rec2.n() != 0 {
+		t.Errorf("master switch off still sent: %v", rec2.calls)
 	}
 	if k.doc.Hero != "death" || k.doc.Attention != 1 { // the state file is filled whatever the alerts say
 		t.Errorf("%+v", k.doc)

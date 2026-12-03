@@ -1,7 +1,7 @@
 ---
 id: TASK-1514
 title: 'electronretire: retire the Electron tray app (archive code, docs, workflow)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T15:29:00Z'
@@ -32,6 +32,7 @@ owns:
   - "docs/process/leakcheck-allow.txt"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

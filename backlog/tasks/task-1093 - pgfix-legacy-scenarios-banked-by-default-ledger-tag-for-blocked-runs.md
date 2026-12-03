@@ -1,7 +1,7 @@
 ---
 id: TASK-1093
 title: 'pgfix: legacy scenarios banked by default, ledger tag for blocked runs'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T03:00:00Z'
@@ -22,6 +22,7 @@ owns:
   - "docs/process/proving-ground.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

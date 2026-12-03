@@ -1,0 +1,72 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "loadout.paladin-andariel-board-retreat",
+   "title": "Fresh Paladin, boss.retreat on (staged retreat), quests.board on and no tap for the boss: the board starts Andariel by itself when the act gate holds (act gate data, autoStart ready), 3000 virtual minutes, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/",
+    "internal/plandata/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "boss.retreat": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,act1_done"
+   },
+   "budget": {
+    "virtual_min": 3000,
+    "wall_min": 420
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs (boss.andarielHold stays 1: it has no effect with the board on) and the default Paladin profile. Not CHEATED if no_writes holds. The tap driver only taps Start like a player, and its list has no sisters_to_the_slaughter: the board starts the boss itself.",
+   "notes": "Card bossquest: sibling of loadout.paladin-act1-andariel without the boss tap and without the hold knob. The act gate (internal/plandata/actgates.json: melee clvl 15 or 14 with a merc, 6 potions, torso filled) decides; on a death-park the retry rule waits for 2 more levels, body armour or a living merc, at most 3 attempts. U: not run; the lab must read the log lines 'quest auto-started' sisters_to_the_slaughter/andariel (and 'boss park lifted by the retry rule' or 'boss_failed') and the boss_killed assert. act1_done stays a tap: the sail is the hand-off, not the boss. Card andy2: same row as loadout.paladin-andariel-board with the dark knob boss.retreat=1; the uncheated earned retry of the 2026-12-02 run (12 tries cancelled by the safety portal).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "quest auto-started.*quest=sisters_to_the_slaughter",
+     "min": 1,
+     "why": "the board, not a tap, started the boss quest"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the uncheated bot killed the act boss (agent/actmetrics assert)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "Entered Lut Gholein",
+     "min": 1,
+     "why": "the hero reached Act 2"
+    }
+   ]
+  }
+ ]
+}

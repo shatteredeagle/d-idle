@@ -111,11 +111,11 @@ func TestWizardClassLabelsAndChoices(t *testing.T) {
 		}
 		o := r.out.String()
 		for i, c := range r.w.Classes {
-			if row := fmt.Sprintf("%d) %s (d2d class index %d)", i+1, c.Name, c.D2DIndex); !strings.Contains(o, row) {
+			if row := fmt.Sprintf("%d) %s", i+1, c.Name); !strings.Contains(o, row) {
 				t.Errorf("%q: no row %q in\n%s", tc.in, row, o)
 			}
 		}
-		if !strings.Contains(o, fmt.Sprintf("Class: %s (d2d class index %d)", name, want)) {
+		if !strings.Contains(o, "Class: "+name+"\n") || strings.Contains(o, "d2d") {
 			t.Errorf("%q: no echo in\n%s", tc.in, o)
 		}
 	}

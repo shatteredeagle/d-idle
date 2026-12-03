@@ -60,6 +60,8 @@ type boardRT struct {
 	class    string
 	ready    map[string]questboard.Word
 	explain  map[string]questboard.Readiness // the full answers behind ready, when the margin query ran
+	gateErr  string                          // the last act gate error logged
+	assessN  int                             // recomputes of the readiness words, so the act gate pass knows a fresh set
 	bossArea map[string]int                  // chunk key: the area of the chunk's own boss, from the margin query
 	// parkedBoss is the cached answer of parkedBossAreas, read at parkedAt.
 	parkedBoss []int
@@ -326,6 +328,14 @@ const assessEvery = 30 * time.Second
 // model, read only) each chunk is judged by questboard.Assess against its boss; without it, or where Assess has no data (the
 // word is Unknown), the transitional legacy word stands, as before S4 (a quest without a floor is safe).
 func (rt *boardRT) assess(s *d2.Snapshot) {
+	n := rt.assessN
+	rt.assessBase(s)
+	if rt.assessN != n {
+		rt.applyActGates(s) // on every recompute, so a cached word is never one that skipped the gate
+	}
+}
+
+func (rt *boardRT) assessBase(s *d2.Snapshot) {
 	diff := difficultyName(s.Player.Difficulty)
 	on := fmt.Sprintf("%d/%s/%d", s.Player.Level, diff, int(s.Player.Difficulty))
 	now := rt.r.e.Clock.Now()
@@ -339,6 +349,7 @@ func (rt *boardRT) assess(s *d2.Snapshot) {
 		return
 	}
 	rt.ready, rt.explain, rt.assessOn, rt.assessed = legacy, nil, on, now
+	rt.assessN++
 	hook := rt.r.d.QuestMargin
 	if hook == nil {
 		return
@@ -882,7 +893,7 @@ func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 		return true
 	}
 	// Opt-in auto-start (slice S8, questauto.go): counts a safe offer down and starts it, or hands in what it started.
-	if act, err := rt.exec.AutoTick(questboard.AutoInput{Paused: r.PlayerPauseView().State != PauseRunning, Calm: r.safeToPause(snap)}); err != nil {
+	if act, err := rt.exec.AutoTick(r.autoInput(snap)); err != nil {
 		r.boardNote("auto", "quest board: auto-start: "+err.Error())
 	} else if act.Kind == questboard.AutoStarted {
 		r.boardNote("auto start "+act.Quest+"/"+act.Chunk, fmt.Sprintf("quest board: %s/%s started by itself", act.Quest, act.Chunk))

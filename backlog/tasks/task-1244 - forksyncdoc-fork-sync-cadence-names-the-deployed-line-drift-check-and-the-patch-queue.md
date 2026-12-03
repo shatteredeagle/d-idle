@@ -3,7 +3,7 @@ id: TASK-1244
 title: >-
   forksyncdoc: fork-sync-cadence names the deployed-line drift check and the
   patch queue
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T15:47:00Z'
@@ -22,6 +22,7 @@ owns:
 exclusive: []
 contracts: []
 result: "docs/process/fork-sync-cadence.md: rule 2 now says the drift check watches the deployed line named in the ops repo and writes a one-line fork-sync.json (40 commits or 7 days); the banner points to the patch-queue round script and runbook in the ops repo. Docs only, not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

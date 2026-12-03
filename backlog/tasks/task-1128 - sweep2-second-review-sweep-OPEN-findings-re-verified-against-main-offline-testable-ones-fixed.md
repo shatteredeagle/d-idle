@@ -3,7 +3,7 @@ id: TASK-1128
 title: >-
   sweep2: second review sweep, OPEN findings re-verified against main,
   offline-testable ones fixed
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T08:10:00Z'
@@ -41,6 +41,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline only, NOT verified live. docs/probes/review-sweep2-2026-11-28.md gives every OPEN row of the sweep1 doc a status against main after fix1b, vault2, live1 and fix7b (V re-read, U carried over). Fixed with must-fail tests, one commit each: review 13 L2 (a parked boss chunk takes its boss area out of the leveling picks), review 10 N4 (direct Equip refuses an unwritable journal; an order with an unread reply is settled by the look) and N6 (filed once per order in any record state), review 2 finding 8 and review 10 B3 (hand-in reads the evidence after every attempt and parks with the stored counters), review 11 N8 and review 7 admission (road floors before any kit, the kit is an entry rule in admit as in the old judge, words cell counted), review 11 N1c (a declined arbiter hook backs off at most arbiter.DeclineMax 120 s). Tests on Sorceress and Paladin. Build-specific part: none (road floors stay in internal/plandata/admission.json and earlyroutes.json). No knob. Left with reasons in the doc: N8 twin Keep, B1, B4, N7, the admission equality test, L3 nav (needs live grid), 12 C2 to C4."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

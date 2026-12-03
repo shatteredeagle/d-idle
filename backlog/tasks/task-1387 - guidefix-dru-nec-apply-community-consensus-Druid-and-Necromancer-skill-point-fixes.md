@@ -3,7 +3,7 @@ id: TASK-1387
 title: >-
   guidefix-dru-nec: apply community-consensus Druid and Necromancer skill-point
   fixes
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:58:00Z'
@@ -34,6 +34,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Applied: all Normal Druid/Necro tables now buy 33 points (second Izual point: Druid Firestorm, Bone Spear, Summoner and ce1 Skeleton Mastery); Druid Oak Sage/Arctic Blast/Cyclone Armor rows 16-18 now Fissure (19 at clvl 30), hotkeys F4/F5 dropped; druid.md Might note (merc data already Defiance); totals invariant test lists other off tables (amazon x2, assassin, barbarian, paladin x3, sorceress x2, summoner_ce1 fixed). Skipped: Summoner Corpse Explosion x5 and Skeletal Mage x8 (necrocorpse A/B pair pending, mage only one source), 4th/5th Raise Skeleton swap, Druid Strength cut, Iron Maiden, respecs. Sources: Arreat Summit, Icy Veins, Maxroll (D2R tables, classic differences U); not verified live"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

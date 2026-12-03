@@ -3,7 +3,7 @@ id: TASK-1087
 title: >-
   townapply: SME town profile rows as data, beltSlots condition and tierFloor
   field
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T02:21:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Applied SME review 2026-11-27 rows as data (andariel belt-size kit, blood_raven mana 4, tierFloor, duriel, catacombs, tristram, countess); offline tests only, not verified live. Skipped: antidote and thawing lines, field clvl band, merc_revive reorder."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

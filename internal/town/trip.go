@@ -277,6 +277,16 @@ func (t *Town) openPortal(ctx context.Context) (d2.Unit, error) {
 	return portal, nil
 }
 
+// OpenPortal casts a town portal at the current position and stays in the field (the staging portal of a boss fight).
+// A portal already standing next to the player is reused; ErrNoPortal means no scroll or tome.
+func (t *Town) OpenPortal(ctx context.Context) error {
+	if _, open := t.openNear(ctx); open {
+		return nil
+	}
+	_, err := t.openPortal(ctx)
+	return err
+}
+
 // OpenPortalForTest opens a portal without entering it.
 func (t *Town) OpenPortalForTest(ctx context.Context) error { _, err := t.openPortal(ctx); return err }
 

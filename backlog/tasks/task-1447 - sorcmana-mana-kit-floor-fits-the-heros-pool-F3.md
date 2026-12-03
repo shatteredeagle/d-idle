@@ -1,7 +1,7 @@
 ---
 id: TASK-1447
 title: 'sorcmana: mana kit floor fits the hero''s pool (F3)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T07:51:00Z'
@@ -32,6 +32,7 @@ contracts: []
 result: "Offline only, NOT verified live. go test -p 1 ./internal/task ../env ../d2 green incl. TestManaKitFitsThePool (Sorceress 65/100 mana, Necromancer, Druid unchanged). Ships dark: route.manaKitFit default 0. Build-specific data: internal/d2/classtraits.json manaKitBarPct (Sorceress 40, others 0 = flat)."
 knob:
   - "route.manaKitFit"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

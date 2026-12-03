@@ -1,10 +1,13 @@
 ---
 id: TASK-1536
-title: 'updfix: self-update accepts the workflow''s own release (tag, wrapper, same-version order)'
-status: Proposed
+title: >-
+  updfix: self-update accepts the workflow's own release (tag, wrapper,
+  same-version order)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:27:00Z'
+updated_date: '2026-12-03T05:12:00Z'
 labels:
   - bot
   - bug
