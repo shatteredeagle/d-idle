@@ -91,6 +91,7 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
+| andy2 | proposed | - | `docs/probes/`<br>`tools/provingground/scenarios/loadout-retreat.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/` | `d2d-lab-binary` |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -193,6 +194,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 998b558cf 12-03 07:15 `Merge agent/andy2: Merge branch 'main' into andy2` (andy2)
+- a3ec9377b 12-03 07:13 `Merge branch 'main' into andy2` (-)
 - 0523dd08a 12-03 03:12 `Merge agent/arenarun: arenarun: renumber the dark ledger card (TASK-1552 taken on main)` (arenarun)
 - a7ef7ee85 12-03 03:04 `Merge origin/main into arenarun` (-)
 - 949069886 12-03 02:51 `Merge agent/verifyclose: verifyclose: 255 Verify cards to Done as synthetic proof accepted (ADR 0031)` (verifyclose)
@@ -201,6 +204,4 @@
 - 3625b8a18 12-03 01:25 `Merge agent/loadouts3: Merge branch 'main' into loadouts3` (loadouts3)
 - b5a57cc81 12-03 01:25 `Merge agent/encclass: Merge branch 'main' into encclass` (encclass)
 - b6666b914 12-03 01:23 `Merge branch 'main' into loadouts3` (-)
-- 9a593db0d 12-03 01:23 `Merge branch 'main' into encclass` (-)
-- 907e1fda0 12-03 01:21 `Merge agent/bossarena: Merge branch 'main' into bossarena` (bossarena)
 <!-- statusgen:end -->
