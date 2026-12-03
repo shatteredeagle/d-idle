@@ -195,7 +195,7 @@ func (r *Runner) starveStep(s *d2.Snapshot, diff string) (int, bool) {
 func (r *Runner) starveStepEx(s *d2.Snapshot, diff string, ban map[int]bool) (int, bool) {
 	act := s.Player.Act + 1
 	var first, lowest int
-	for _, st := range r.d.Plan.Steps[diff] {
+	for _, st := range r.d.Plan.stepsFor(diff, planClass(s.Player.Class)) {
 		if r.d.Plan.IsTown(st.Area) {
 			continue
 		}
