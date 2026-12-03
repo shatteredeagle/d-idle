@@ -26,6 +26,7 @@ owns:
   - "internal/bot/observe.go"
 exclusive: []
 contracts: []
+result: "internal/splits table (Act 1: den, cain, blood_raven, countess optional, smith, andariel; acts 2-5 empty); bot logs msg split from the quest reader (ships ON, pure logging); cmd/d2splits compare/snapshot/restore/prune; docs/splits.md. Snapshots reuse the hero corpus (pre.from_save); a clean mid-game save needs the next save point (the .d2s is written only on Save and Exit), lag recorded; forced-save-point knob and fork verb not done. Unit tests only, not verified live."
 ---
 
 ## Description
