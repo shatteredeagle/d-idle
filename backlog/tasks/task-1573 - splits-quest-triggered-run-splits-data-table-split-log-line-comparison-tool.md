@@ -1,0 +1,55 @@
+---
+id: TASK-1573
+title: 'splits: quest-triggered run splits (data table, split log line, comparison tool)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-03T19:35:00Z'
+labels:
+  - bot
+  - feature
+milestone: m-14
+dependencies: []
+priority: medium
+ordinal: 719000
+card: "splits"
+branch: agent/splits
+lane: next
+ship: on
+evidence: bot log line msg=split
+owns:
+  - "internal/splits/"
+  - "cmd/d2splits/"
+  - "docs/splits.md"
+  - "internal/bot/splitlog.go"
+  - "internal/bot/splitlog_test.go"
+  - "internal/bot/observe.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 data table of splits per act (Act 1 populated), quest ids in data, no quest literals in Go
+- [ ] #2 bot logs a split line when a table quest reads done (game minutes, deltas, clvl, kills, deaths, potions, gold, restarts), ships ON
+- [ ] #3 d2splits prints a comparison across runs: median over seeds, delta vs baseline, CHEATED marked
+- [ ] #4 docs/splits.md describes table, log format and tool
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Tests run and named in result: (the exact commands)
+- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
+- [ ] #4 result: line filled
+- [ ] #5 evidence: line names the log line, scenario or drill
+- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+<!-- DOD:END -->
