@@ -35,7 +35,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 111 | 33 | 0 | 0 | 74 | 0 | 4 | 30% | 2026-12-03 | 5 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
 | m-1 Friends build | 56 | 46 | 0 | 0 | 4 | 0 | 2 | 82% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
-| m-6 Combat loadout | 27 | 15 | 0 | 0 | 11 | 0 | 1 | 56% | 2026-12-03 | 0 | TASK-1553 sorcatk |
+| m-6 Combat loadout | 27 | 16 | 0 | 0 | 11 | 0 | 0 | 59% | 2026-12-03 | 0 | - |
 | m-14 Proving Ground and lab | 112 | 101 | 0 | 0 | 9 | 0 | 0 | 90% | 2026-12-03 | 7 | - |
 | m-21 Bot core and arbiter | 136 | 93 | 0 | 0 | 37 | 0 | 3 | 68% | 2026-12-03 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-26 Skill proof | 51 | 13 | 0 | 2 | 13 | 0 | 23 | 25% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |

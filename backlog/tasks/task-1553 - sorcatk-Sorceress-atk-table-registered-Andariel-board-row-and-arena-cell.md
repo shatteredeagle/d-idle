@@ -1,10 +1,11 @@
 ---
 id: TASK-1553
 title: 'sorcatk: Sorceress atk table registered, Andariel board row and arena cell'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:34:00Z'
+updated_date: '2026-12-03T05:52:00Z'
 labels:
   - bot
   - feature
