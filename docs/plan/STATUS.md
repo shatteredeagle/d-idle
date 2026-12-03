@@ -194,6 +194,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 52b165a09 12-03 14:49 `Merge agent/splits: splits: card result` (splits)
 - 47a32728a 12-03 09:39 `Merge agent/rel014: rel014: prepare didle 0.1.4 release metadata and notes (draft, nothing tagged)` (rel014)
 - fd250e374 12-03 09:13 `Merge agent/logfix: Merge branch 'main' into logfix` (logfix)
 - c7fff9f37 12-03 09:12 `Merge branch 'main' into logfix` (-)
@@ -203,5 +204,4 @@
 - 65a48a36a 12-03 08:53 `Merge branch 'main' into linsoak` (-)
 - 41c460a0e 12-03 08:48 `Merge branch 'main' into sorcstr` (-)
 - 43a8a75bb 12-03 08:35 `Merge agent/winsoak: Merge branch 'main' into winsoak` (winsoak)
-- 50c5516f3 12-03 08:33 `Merge branch 'main' into winsoak` (-)
 <!-- statusgen:end -->

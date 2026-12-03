@@ -741,6 +741,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [smoke.md](smoke.md): Smoke: a one-line verdict per bot change (TASK-111) (status: built and unit-tested offline (U live: never run on the game yet). It is the regression floor while Gate 2...)
 - [sorceress-early.md](sorceress-early.md): Sorceress early game (clvl 1 to 12) and friends readiness (TASK-267, sorcready, 2026-11-10) (status: PARTLY SUPERSEDED 2026-11-30 (sorcstd, user decision Option A): the Sorceress cold table no longer has...)
 - [sorcnormal30.md](sorcnormal30.md): Sorceress normal30 table (TASK-144, card sorcnormal30) (status: since 2026-12-02 (user decision, card sorcenergy2) `sorceress_normal30` carries the Energy stats (clvl...)
+- [splits.md](splits.md): Run splits and snapshots (status: current (card splits, 2026-12-03). User directive 2026-12-03: quest-triggered splits so full runs compare...)
 - [staletarget.md](staletarget.md): Stale target area, border-loop bans and blocked journey steps (TASK-398) (status: fix landed on branch agent/staletarget (not deployed; no live run). Tags: V verified (how is said), S...)
 - [stance.md](stance.md): Fight stance (cards stancefix, stancelever) (status: built and tested offline; NOT run in a live game. Tags: V = proven by a test in this tree or by a log...)
 - [standalone-bundle.md](standalone-bundle.md): Stand-alone portable folder, slice 1 (Linux launcher) (status: current (card bundle1, TASK-1407, 2026-11-30). Offline part of slice 1 of...)

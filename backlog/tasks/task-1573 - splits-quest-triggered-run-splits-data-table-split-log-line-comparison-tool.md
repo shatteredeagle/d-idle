@@ -1,10 +1,13 @@
 ---
 id: TASK-1573
-title: 'splits: quest-triggered run splits (data table, split log line, comparison tool)'
-status: Proposed
+title: >-
+  splits: quest-triggered run splits (data table, split log line, comparison
+  tool)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T19:35:00Z'
+updated_date: '2026-12-03T20:06:00Z'
 labels:
   - bot
   - feature
