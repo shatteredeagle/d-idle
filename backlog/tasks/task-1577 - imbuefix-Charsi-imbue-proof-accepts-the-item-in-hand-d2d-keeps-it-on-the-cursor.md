@@ -1,10 +1,13 @@
 ---
 id: TASK-1577
-title: 'imbuefix: Charsi imbue proof accepts the item in hand (d2d keeps it on the cursor)'
-status: Proposed
+title: >-
+  imbuefix: Charsi imbue proof accepts the item in hand (d2d keeps it on the
+  cursor)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T22:25:00Z'
+updated_date: '2026-12-03T22:41:00Z'
 labels:
   - bot
   - bot-fix

@@ -39,7 +39,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-6 Combat loadout | 29 | 27 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-03 | 0 | - |
 | m-13 Dark ledger | 28 | 9 | 0 | 0 | 0 | 14 | 0 | 32% | 2026-12-03 | 19 | - |
 | m-14 Proving Ground and lab | 117 | 111 | 0 | 0 | 4 | 0 | 0 | 95% | 2026-12-03 | 6 | - |
-| m-16 Quests and navigation | 110 | 105 | 0 | 0 | 2 | 0 | 2 | 95% | 2026-12-03 | 6 | TASK-983 bsmdef, TASK-1577 imbuefix |
+| m-16 Quests and navigation | 110 | 105 | 0 | 0 | 3 | 0 | 1 | 95% | 2026-12-03 | 6 | TASK-983 bsmdef |
 | m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-03 | 0 | - |
 | m-21 Bot core and arbiter | 136 | 123 | 0 | 0 | 7 | 0 | 3 | 90% | 2026-12-03 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-23 Lab ops and tooling | 18 | 17 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-03 | 3 | TASK-745 mgonejob |
