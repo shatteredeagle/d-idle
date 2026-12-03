@@ -96,7 +96,6 @@
 | gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
 | actmetrics | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`docs/probes/actmetrics.md` | - |
 | fabledesign | proposed | - | `docs/research/act-progression-design-2026-12-02.md` | - |
-| weeklyreview | proposed | - | `docs/reviews/weekly/` | - |
 | gearsetup2 | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`data/gearTiers/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md`<br>`docs/process/test-heroes.md`<br>`tools/hero-kit/` | - |
 | updfix | proposed | - | `internal/didleupdate/`<br>`cmd/didlepack/`<br>`docs/self-update-didle.md`<br>`cmd/didlebundle/update_test.go` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
