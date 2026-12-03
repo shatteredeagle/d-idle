@@ -1,10 +1,11 @@
 ---
 id: TASK-1548
 title: 'linsoak: Linux packaged-bundle 8 hour soak (didle 0.1.3)'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-03T05:20:00Z'
+updated_date: '2026-12-03T13:59:00Z'
 labels:
   - bot
   - drill
