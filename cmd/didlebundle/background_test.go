@@ -22,6 +22,7 @@ func TestBackgroundArgs(t *testing.T) {
 		{nil, true, []string{"--console", "--open"}},
 		{[]string{"--data", "/d", "--background", "--open"}, true, []string{"--data", "/d", "--console", "--open"}},
 		{[]string{"--console", "--background"}, false, []string{"--console"}},
+		{[]string{"--setup", "--name", "Zapp"}, true, []string{"--name", "Zapp", "--console", "--open"}},
 	}
 	for _, c := range cases {
 		if got := backgroundArgs(c.in, c.open); !reflect.DeepEqual(got, c.want) {
@@ -201,5 +202,42 @@ func TestLockHeldNeverCreatesTheFile(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(dir, "didle.lock")); err == nil {
 		t.Error("the probe created the lock file")
+	}
+}
+
+// User decision 2026-12-03 (ux review I8): on Windows a start from a console, not only a double-click, runs hidden once
+// a hero is remembered; --console stays attached; Linux is unchanged.
+func TestWindowsTerminalStartRunsHidden(t *testing.T) {
+	d, data, sp := bgDeps(t)
+	spawned := 0
+	d.Spawn = func(e string, a []string, l string) (int, error) { spawned++; return sp.spawn(e, a, l) }
+	d.PidAlive = func(p int) bool { return p == 4242 }
+	d.DoubleClick = func() bool { return false } // a shell is on the console
+	d.Now = time.Now
+	game := filepath.Join(t.TempDir(), "g")
+	_ = os.MkdirAll(data, 0o700)
+	writeFile(t, filepath.Join(data, "didle.json"), `{"schema":1,"game":"`+filepath.ToSlash(game)+`","name":"Zapp","class":4}`, 0o600)
+	root := filepath.Dir(d.Exe)
+	for _, f := range []string{"bin/d2bot.exe", "bin/d2dview.exe", "d2d/d2d.exe", "didle.exe"} {
+		writeFile(t, filepath.Join(root, f), "x", 0o755)
+	}
+	d.Exe = filepath.Join(root, "didle.exe")
+	d.GOOS = "windows"
+	d1, _, eb := sub(d)
+	if rc := run(context.Background(), nil, d1); rc != exitOK || spawned != 1 || !reflect.DeepEqual(sp.args, []string{"--console", "--open"}) {
+		t.Errorf("windows terminal start: rc %d spawned %d args %v %s", rc, spawned, sp.args, eb)
+	}
+	_ = os.Remove(filepath.Join(data, "state.json"))
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	run(ctx, []string{"--console"}, d1)
+	if spawned != 1 {
+		t.Error("--console went to the background on Windows")
+	}
+	d.GOOS = "linux"
+	d2, _, _ := sub(d)
+	run(ctx, nil, d2)
+	if spawned != 1 {
+		t.Error("a Linux terminal start went to the background")
 	}
 }

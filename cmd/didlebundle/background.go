@@ -29,6 +29,8 @@ func backgroundArgs(args []string, openBrowser bool) []string {
 		switch a {
 		case "--background", "-background", "--background=true":
 			a = "--console"
+		case "--setup", "-setup", "--setup=true":
+			continue // the answers are saved before the hidden copy starts; it must not ask again
 		}
 		if a == "--console" {
 			if seen {
