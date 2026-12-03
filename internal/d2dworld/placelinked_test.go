@@ -44,7 +44,7 @@ func TestPlaceLinkedGivesAGateToALevelTheLayoutLacks(t *testing.T) {
 		}
 	}
 	// a level the layout does list is never replaced or doubled
-	listed := []Placement{{27, 3000, 960, 56, 40}}
+	listed := []Placement{{Level: 27, X: 3000, Y: 960, W: 56, H: 40}}
 	if got := placeLinked(own, listed, []Near{{27, 0, -40}}); len(got) != 1 || got[0].W != 56 {
 		t.Fatalf("listed level changed: %+v", got)
 	}
@@ -137,6 +137,26 @@ func TestAdjacentDropsTheUnprovenStripOfTheWrongHypothesis(t *testing.T) {
 	for _, a := range adj {
 		if a.Contact.X != 0 || a.Contact.W != 1 {
 			t.Fatalf("contact not on the west edge: %+v", a)
+		}
+	}
+}
+
+// V lab (seed 103, Inner Cloister 32, 18x20, Cathedral 33 at -4,-34 and ABOVE): while d2d has not built the Cathedral's
+// collision nothing is open across, and the guessed LEFT reading must not leave an unproven strip: the post-fix run sent the
+// hero to the west wall and the step failed five times ("unwanted exit"). Only the primary (above) reading is unproven.
+func TestAdjacentAlternateReadingLeavesNoUnprovenStrip(t *testing.T) {
+	own := Placement{Level: 32, X: 4000, Y: 1000, W: 18, H: 20}
+	places := placeLinked(own, nil, []Near{{33, -4, -34}})
+	self := d2map.Rect{X: 0, Y: 0, W: 90, H: 100}
+	g := d2map.NewGrid()
+	g.SetBlock(self, make([]uint16, self.W*self.H))
+	_, unproven, pending, _, _ := adjacent(own, self, places, map[int]bool{33: true}, g, func(int, int, int) bool { return false })
+	if pending != 1 || len(unproven) == 0 {
+		t.Fatalf("pending %d unproven %d", pending, len(unproven))
+	}
+	for _, u := range unproven {
+		if u.Contact.W == 1 { // a vertical (west) strip
+			t.Fatalf("unproven strip on the guessed west edge: %+v", u)
 		}
 	}
 }

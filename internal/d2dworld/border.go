@@ -11,7 +11,10 @@ import (
 
 // Placement is one line of the fork verb "debug layout": where a level of the player's act sits, in act tiles (the
 // units of Levels.txt Offset and of the wx wy of "debug level"; 5 subtiles per tile).
-type Placement struct{ Level, X, Y, W, H int }
+type Placement struct {
+	Level, X, Y, W, H int
+	Alt               bool // a guessed second reading of a neighbour's offset: counts only when its edge is proven open
+}
 
 // Near is one line of the fork verb "debug nearby": a level linked past the current level's edge so far (d2d builds
 // neighbours on a worker thread, so the list grows after arrival). DX, DY are its origin minus ours, in tiles.
@@ -39,7 +42,7 @@ func (c Client) Layout(ctx context.Context) ([]Placement, error) {
 	if err != nil {
 		return nil, err
 	}
-	return parseInts(r.Lines, 5, func(v []int) Placement { return Placement{v[0], v[1], v[2], v[3], v[4]} })
+	return parseInts(r.Lines, 5, func(v []int) Placement { return Placement{Level: v[0], X: v[1], Y: v[2], W: v[3], H: v[4]} })
 }
 
 func (c Client) Nearby(ctx context.Context) ([]Near, error) {
@@ -138,23 +141,32 @@ func linkedHypotheses(own Placement, n Near) []Placement {
 	at := func(w, h int) Placement {
 		return Placement{Level: n.Level, X: own.X + n.DX, Y: own.Y + n.DY, W: w, H: h}
 	}
+	var out []Placement
 	switch {
-	case n.DX < 0 && n.DY < 0:
-		return []Placement{at(-n.DX, own.H-n.DY), at(own.W-n.DX, -n.DY)} // left or above
-	case n.DX == own.W && n.DY < 0:
-		return []Placement{at(own.W, own.H-n.DY)} // right
-	case n.DY == own.H && n.DX < 0:
-		return []Placement{at(own.W-n.DX, own.H)} // below
 	case n.DY < 0 && n.DX > -own.W && n.DX < own.W: // above
-		return []Placement{at(own.W, -n.DY)}
+		out = append(out, at(own.W, -n.DY))
 	case n.DY == own.H && n.DX > -own.W && n.DX < own.W: // below
-		return []Placement{at(own.W, own.H)}
+		out = append(out, at(own.W, own.H))
 	case n.DX < 0 && n.DY > -own.H && n.DY < own.H: // left
-		return []Placement{at(-n.DX, own.H)}
+		out = append(out, at(-n.DX, own.H))
 	case n.DX == own.W && n.DY > -own.H && n.DY < own.H: // right
-		return []Placement{at(own.W, own.H)}
+		out = append(out, at(own.W, own.H))
+	case n.DX == own.W && n.DY <= -own.H: // right, taller than we are
+		out = append(out, at(own.W, own.H-n.DY))
+	case n.DY == own.H && n.DX <= -own.W: // below, wider than we are
+		out = append(out, at(own.W-n.DX, own.H))
+	case n.DX < 0 && n.DY <= -own.H: // left, taller than we are (offset beyond our origin on both axes)
+		out = append(out, at(-n.DX, own.H-n.DY))
 	}
-	return nil
+	if n.DX < 0 && n.DY < 0 && len(out) == 1 && out[0].Y < own.Y && out[0].X+out[0].W > own.X {
+		// the offset read as ABOVE could as well be LEFT of a neighbour that is taller than we are. The second reading is an
+		// alternative: it only counts when its edge is proven open (an unproven strip on it sent the bot to the wrong edge
+		// of the Inner Cloister in the same seed, where the neighbour is above: V lab, card navfix post-fix run).
+		alt := at(-n.DX, own.H-n.DY)
+		alt.Alt = true
+		out = append(out, alt)
+	}
+	return out
 }
 
 // adjacent builds the d2map.Adjacent entries of one level. own and all are layout placements in act tiles; self is the
@@ -333,7 +345,7 @@ func adjacent(own Placement, self d2map.Rect, all []Placement, linked map[int]bo
 			flush(n)
 			notes = append(notes, fmt.Sprintf("level %d side %d: %d of %d columns walkable within %d rows (depth %d..%d), %d segments", a.p.Level, a.side, cols, n, borderDepth, max(minD, 0), maxD, segs))
 		}
-		if unlinkedNb {
+		if unlinkedNb && !a.p.Alt {
 			// d2d links a neighbour only when the character is near its edge (V live 2026-11-24: Inner Cloister to the Cathedral,
 			// 34 tiles north of the arrival, the nearby list stayed empty, "no exit to that level" three times). The strip's
 			// walkable cells are kept as unproven so the exit walks there and the link appears on the way.
@@ -344,7 +356,7 @@ func adjacent(own Placement, self d2map.Rect, all []Placement, linked map[int]bo
 		}
 		before := len(adj)
 		scan(&adj, true)
-		if linked != nil && across != nil && len(adj) == before {
+		if linked != nil && across != nil && len(adj) == before && !a.p.Alt {
 			// listed as linked but no cell is open across yet: d2d may not have its collision built (V live: the
 			// level list showed Cold Plains before the first probe could see it), so keep looking, like a pending link.
 			// The strip's own walkable cells are kept as unproven: d2d builds the neighbour's collision near the
