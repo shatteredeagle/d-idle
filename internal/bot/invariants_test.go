@@ -421,3 +421,41 @@ func TestAuraWatchOnlyToggledAuras(t *testing.T) {
 		}
 	}
 }
+
+// The kit is judged at the departure edge: potions drunk after the hero left town must not fire field-entry-no-kit.
+func TestInvariantFieldEntryKitAtDeparture(t *testing.T) {
+	for _, h := range invHeroes {
+		m := &invMon{}
+		f := h.facts(t0)
+		f.inTown, f.kitKnown, f.kitMissing = true, true, nil // full kit while in town
+		runInv(m, f, 3, nil)
+		f.inTown, f.kitKnown, f.kitMissing = false, true, h.kitMissing // late first field tick sees a drained belt
+		f.now = f.now.Add(10 * time.Second)
+		for _, x := range m.tick(f) {
+			if x.Name == "field-entry-no-kit" {
+				t.Errorf("%s: fired on a kit read after departure", h.name)
+			}
+		}
+		// and a kit that was short in town still fires
+		m = &invMon{}
+		f.inTown, f.kitKnown, f.kitMissing = true, true, h.kitMissing
+		runInv(m, f, 3, nil)
+		f.inTown, f.kitKnown, f.kitMissing = false, true, nil
+		fired := false
+		for _, x := range m.tick(f) {
+			fired = fired || x.Name == "field-entry-no-kit"
+		}
+		if !fired {
+			t.Errorf("%s: short kit at departure did not fire", h.name)
+		}
+	}
+}
+
+func TestInvariantTownThrashGap(t *testing.T) {
+	m := &invMon{}
+	f := invHeroes[1].facts(t0)
+	got := runInv(m, f, 120*60, func(f *invFacts, i int) { f.inTown = i%120 < 60 })
+	if n := got["town-thrash"]; n < 1 || n > 13 { // 7200 s over a 600 s gap
+		t.Fatalf("town-thrash lines = %d, want 1..13", n)
+	}
+}

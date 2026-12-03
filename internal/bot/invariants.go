@@ -46,7 +46,7 @@ var invRows = []invRow{
 	{Name: "xp-frozen", Hard: true, Secs: 1800, Why: "in the field, not paused, no xp change for Secs"},
 	{Name: "mode-no-exit", Hard: true, Secs: 1200, Why: "the same state and step for Secs with none of the mode's progress signals moving (invModes), not paused or parked"},
 	{Name: "corpse-unresolved", Hard: true, Secs: 900, Why: "a corpse waits in town for Secs, neither retrieved nor abandoned"},
-	{Name: "town-thrash", Count: 17, Secs: 3600, Why: "Count or more field entries within Secs"},
+	{Name: "town-thrash", Count: 17, Secs: 3600, GapSec: 600, Why: "Count or more field entries within Secs"},
 	{Name: "arbiter-starved", GapSec: 600, Why: "an arbiter intent was outranked for 600 s or more (docs/arbiter.md); only with the arbiter knobs on"},
 	{Name: "aura-off", Secs: 10, Why: "in the field with an aura skill learned and the state line reading no active aura (aura=0) for Secs; only where the backend reports the aura (d2d)"},
 	{Name: "summon-missing", Secs: 10, Why: "in the field with hostiles near, a summon skill learned and its mana in hand, and the state line reading no own minion (pets=0) for Secs; only where the backend reports the count (d2d); soft: the count rule is unverified live"},
@@ -141,6 +141,8 @@ type invMon struct {
 	incidents   incidentGate         // rate limit of the pre-state files a hit writes (incident.go)
 
 	seen, prevTown        bool
+	townKitKnown          bool     // the kit as read on the latest in-town tick: what the hero carried out of town
+	townKitMissing        []string // (the first field tick comes late, after potions were drunk: 2026-12-03 analysis)
 	lowSince              time.Time
 	lowDrank              int64
 	tpSince               time.Time
@@ -315,7 +317,14 @@ func (m *invMon) tick(f invFacts) []invHit {
 		f.leaving = true
 	}
 	m.seen, m.prevTown = true, f.inTown
+	if f.inTown {
+		m.townKitKnown, m.townKitMissing = f.kitKnown, f.kitMissing
+	}
 	if f.leaving {
+		if m.townKitKnown { // the departure edge's kit wins over a field-tick read
+			f.kitKnown, f.kitMissing = true, m.townKitMissing
+		}
+		m.townKitKnown, m.townKitMissing = false, nil
 		m.trips = append(m.trips, f.now)
 		if r = invRowOf("field-entry-hurt"); f.maxLife > 0 && f.lifePct < r.Pct {
 			hit(r.Name, "life=%d%% min=%d%% area=%d", f.lifePct, r.Pct, f.area)
@@ -506,13 +515,19 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 	r.corpseTown.mu.Unlock()
 	f.auraWatch, f.aura = r.auraFacts(p)
 	f.summonWatch, f.minions = r.summonFacts(p)
+	if f.inTown && !f.dead {
+		// read on every town tick so the departure edge uses the kit the hero left with
+		if k, known := r.kitRead(snap); known {
+			f.kitKnown, f.kitMissing = true, k.missing()
+		}
+	}
 	if !f.inTown && !f.dead {
 		f.hostiles = r.hostileNear(snap, t.Combat.FightRadius)
 		if f.lifePct < f.drinkPct || f.lifePct <= f.chickenPct {
 			k := r.kitOf(snap)
 			f.beltHP, f.tp = k.BeltHP, k.TownPortals
 		}
-		if r.inv.wasInTown() { // the kit is read once per departure, kitRead can log
+		if r.inv.wasInTown() { // no town tick saw the kit (first tick after a restart): read it now
 			if k, known := r.kitRead(snap); known {
 				f.kitKnown, f.kitMissing = true, k.missing()
 			}
