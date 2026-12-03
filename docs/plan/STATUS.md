@@ -91,7 +91,6 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
-| gearresearch | queued | - | `docs/research/`<br>`data/research/` | - |
 | loadouts3 | queued | - | `docs/research/`<br>`data/gearTiers/`<br>`data/research/` | - |
 | bossarena | queued | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go`<br>`tools/provingground/bossarena/`<br>`tools/provingground/bossarena.sh`<br>`docs/process/boss-arena.md`<br>`docs/probes/bossarena-2026-12-03.md`<br>`cmd/d2scenario/main.go` | - |
 | encclass | proposed | - | `internal/boss/`<br>`cmd/d2bot/boss.go`<br>`internal/combat/fighter.go`<br>`cmd/d2scenario/`<br>`docs/process/boss-arena.md`<br>`docs/boss-staging.md` | - |
