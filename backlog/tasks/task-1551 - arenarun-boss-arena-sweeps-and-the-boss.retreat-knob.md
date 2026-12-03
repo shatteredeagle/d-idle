@@ -26,7 +26,7 @@ owns:
   - "docs/probes/bossarena-sweep-2026-12-03.md"
   - "docs/process/boss-arena.md"
 exclusive:
-  - "instance:i5"
+  - "d2d-lab-binary"
 contracts: []
 knob:
   - "boss.retreat"
