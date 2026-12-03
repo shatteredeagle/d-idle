@@ -93,6 +93,7 @@
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
+| splitsave2 | proposed | - | `internal/gclock/gclock_test.go` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -195,6 +196,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8837c69f7 12-03 16:16 `Merge agent/splitsave2: splitsave2: allow-list the split save RPC deadline in the gclock test (TASK-1576)` (splitsave2)
 - 5b6e1efd1 12-03 15:55 `Merge agent/earnedandy: Merge branch 'main' into earnedandy` (earnedandy)
 - 208081ea3 12-03 15:54 `Merge branch 'main' into earnedandy` (-)
 - 3c8274bdd 12-03 15:49 `Merge agent/winsoak4: Merge branch 'main' into winsoak4` (winsoak4)
@@ -204,5 +206,4 @@
 - 52b165a09 12-03 14:49 `Merge agent/splits: splits: card result` (splits)
 - 47a32728a 12-03 09:39 `Merge agent/rel014: rel014: prepare didle 0.1.4 release metadata and notes (draft, nothing tagged)` (rel014)
 - fd250e374 12-03 09:13 `Merge agent/logfix: Merge branch 'main' into logfix` (logfix)
-- c7fff9f37 12-03 09:12 `Merge branch 'main' into logfix` (-)
 <!-- statusgen:end -->
