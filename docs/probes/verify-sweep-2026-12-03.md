@@ -8,7 +8,7 @@ User decision 2026-12-02: of 265 cards in Verify (merged, never checked live) sw
 3. The top 10 were then picked by hand from the highest-risk classes (U = unverified claim about the ranking itself; the regex score is a heuristic, V for the test runs below).
 
 ## Top 10 and proof
-All commands run on the worker host at nice 19: `labrun orion -- nice -n 19 go test -short -count=1 -p 2 <pkgs>`; all passed (V). Packages run: `./internal/didleupdate/... ./internal/savesafe/... ./internal/vaultkeep/... ./internal/store/... ./internal/merc/... ./cmd/didlebundle/...`, then `-run 'VaultClear|Merc' ./cmd/d2bot/`, then `./cmd/didleboot/... ./internal/questboard/... ./internal/bot/ -run 'Boot|Pid|Death|Revive|Park|Refusal|Recovery'`.
+All commands run on the worker host at nice 19: `labrun the worker host -- nice -n 19 go test -short -count=1 -p 2 <pkgs>`; all passed (V). Packages run: `./internal/didleupdate/... ./internal/savesafe/... ./internal/vaultkeep/... ./internal/store/... ./internal/merc/... ./cmd/didlebundle/...`, then `-run 'VaultClear|Merc' ./cmd/d2bot/`, then `./cmd/didleboot/... ./internal/questboard/... ./internal/bot/ -run 'Boot|Pid|Death|Revive|Park|Refusal|Recovery'`.
 
 | # | Card | Why risky | Offline proof | Tag |
 |---|---|---|---|---|
