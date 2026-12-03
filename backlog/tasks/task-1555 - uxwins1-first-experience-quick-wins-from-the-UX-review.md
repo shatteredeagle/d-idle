@@ -1,10 +1,11 @@
 ---
 id: TASK-1555
 title: 'uxwins1: first-experience quick wins from the UX review'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:52:00Z'
+updated_date: '2026-12-03T06:40:00Z'
 labels:
   - watch
   - feature

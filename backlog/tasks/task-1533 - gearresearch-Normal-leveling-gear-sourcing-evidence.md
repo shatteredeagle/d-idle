@@ -1,7 +1,7 @@
 ---
 id: TASK-1533
 title: 'gearresearch: Normal leveling gear sourcing evidence'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:20:00Z'
@@ -22,6 +22,7 @@ owns:
   - "data/research/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-03 06:40'
 ---
 
 ## Description
