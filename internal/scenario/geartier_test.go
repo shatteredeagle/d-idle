@@ -44,10 +44,14 @@ func TestGearTierAloneIsSetupEquipped(t *testing.T) {
 			t.Errorf("%s: tags %v", c, su.Tags)
 		}
 		f, _ := LoadGearTierFile(c)
-		if len(su.Verbs) != 0 || len(su.Seeds) != len(f.Tiers["T18"].Items) {
+		if len(su.Verbs) != 0 || len(su.Seeds) != len(f.Tiers["T18"].Items)+1 {
 			t.Errorf("%s: %d verbs, %d seeds", c, len(su.Verbs), len(su.Seeds))
 		}
-		for _, s := range su.Seeds {
+		// the first seed empties the pack (a clone's pack is full), ledgered before the start, before any give
+		if len(su.Seeds) == 0 || su.Seeds[0].Kind != SeedClear || su.Seeds[0].Give != "debug clearinv" {
+			t.Fatalf("%s: first seed %+v", c, su.Seeds)
+		}
+		for _, s := range su.Seeds[1:] {
 			if s.Kind != SeedWorn || !strings.Contains(s.Reason, "gear tier "+c+"/T18") {
 				t.Errorf("%s: seed %+v", c, s)
 			}
