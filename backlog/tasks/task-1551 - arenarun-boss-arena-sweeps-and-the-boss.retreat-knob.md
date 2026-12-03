@@ -8,6 +8,7 @@ created_date: '2026-12-03T05:28:00Z'
 labels:
   - bot
   - probe
+  - dark
 milestone: m-14
 dependencies: []
 priority: medium
