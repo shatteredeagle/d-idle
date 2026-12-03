@@ -1,0 +1,62 @@
+---
+id: TASK-1578
+title: 'andyfix: antidote kit in gear-tier staging, gate chores step, board auto-start under level goals'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-03T22:28:00Z'
+labels:
+  - bot
+  - bot-fix
+dependencies: []
+priority: medium
+ordinal: 722000
+card: "andyfix"
+no_milestone: "follow-up of andysetup"
+branch: agent/andyfix
+lane: next
+owns:
+  - "data/gearTiers/"
+  - "internal/scenario/geartier.go"
+  - "internal/scenario/geartier_test.go"
+  - "internal/scenario/setup.go"
+  - "cmd/d2scenario/seed.go"
+  - "internal/task/gate.go"
+  - "internal/task/gatechores_test.go"
+  - "internal/bot/loop.go"
+  - "internal/bot/questboard.go"
+  - "internal/bot/questboard_goal_test.go"
+  - "internal/bot/hellrules_test.go"
+  - "tools/provingground/golden/setup-played.tsv"
+  - "docs/probes/andariel-setup-equipped-2026-12-03.md"
+  - "docs/probes/test-characters.md"
+  - "docs/splits.md"
+exclusive:
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Size: M
+
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Gear-tier kit data (antidotes, portal scroll) for both classes
+- [ ] #2 Town visits and the gate chores step buy antidotes the Andariel gate needs
+- [ ] #3 Level goals start the act boss by the board AutoTick
+- [ ] #4 Accelerated SETUP-EQUIPPED Paladin re-run reported
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 Tests run and named in result: (the exact commands)
+- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
+- [ ] #4 result: line filled
+- [ ] #5 evidence: line names the log line, scenario or drill
+- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+<!-- DOD:END -->
