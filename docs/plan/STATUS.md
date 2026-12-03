@@ -94,6 +94,7 @@
 | bossretry | proposed | - | `internal/questboard/`<br>`internal/bot/questauto.go`<br>`data/questboard/resume.json` | - |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
 | webwizard | proposed | - | `cmd/didlebundle/webwizard.go`<br>`cmd/didlebundle/webwizard.html`<br>`cmd/didlebundle/webwizard_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/wizard_test.go`<br>`docs/webwizard.md`<br>`cmd/didlebundle/patchdl_test.go`<br>`cmd/didlebundle/access_test.go` | - |
+| retreatenable | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/plandata/actgates.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/actgate.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/bossstage_test.go`<br>`internal/env/tuning_boss.go`<br>`data/darklaunch/boss.retreat.json` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -196,7 +197,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 69c19c8ef 12-03 07:41 `Merge agent/retreatenable: Merge branch 'main' into retreatenable` (retreatenable)
 - 673c99134 12-03 07:41 `Merge agent/webwizard: Merge branch 'main' into webwizard` (webwizard)
+- 973a556b4 12-03 07:39 `Merge branch 'main' into retreatenable` (-)
 - 6f29657da 12-03 07:39 `Merge branch 'main' into webwizard` (-)
 - 1e2807a99 12-03 07:30 `Merge agent/bossretry: Merge branch 'main' into bossretry` (bossretry)
 - d3e9ca239 12-03 07:28 `Merge branch 'main' into bossretry` (-)
@@ -204,6 +207,4 @@
 - eb729e4fd 12-03 07:25 `Merge branch 'main' into restartdesign` (-)
 - 998b558cf 12-03 07:15 `Merge agent/andy2: Merge branch 'main' into andy2` (andy2)
 - a3ec9377b 12-03 07:13 `Merge branch 'main' into andy2` (-)
-- 0523dd08a 12-03 03:12 `Merge agent/arenarun: arenarun: renumber the dark ledger card (TASK-1552 taken on main)` (arenarun)
-- a7ef7ee85 12-03 03:04 `Merge origin/main into arenarun` (-)
 <!-- statusgen:end -->
