@@ -775,12 +775,19 @@ func runBot(ctx context.Context, s scenario.Scenario, r scenario.Run, bot, d2dBi
 }
 
 // writeBotConfig writes the bot's config file (<data>/config.json, the default of d2bot --config, S cmd/d2bot/main.go) with
-// the leveler build the scenario selects (trigger.build). No build: no file, the bot keeps its defaults.
+// the leveler build (trigger.build) and the acts (trigger.acts) the scenario selects. Neither: no file, the bot keeps its defaults.
 func writeBotConfig(data string, su scenario.Setup) error {
-	if su.Build == "" {
+	if su.Build == "" && len(su.Acts) == 0 {
 		return nil
 	}
-	b, _ := json.Marshal(map[string]any{"levelerBuild": su.Build})
+	cfg := map[string]any{}
+	if su.Build != "" {
+		cfg["levelerBuild"] = su.Build
+	}
+	if len(su.Acts) > 0 {
+		cfg["acts"] = su.Acts
+	}
+	b, _ := json.Marshal(cfg)
 	return os.WriteFile(filepath.Join(data, "config.json"), b, 0o644)
 }
 

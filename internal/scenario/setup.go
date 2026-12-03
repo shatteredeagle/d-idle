@@ -27,6 +27,8 @@ type Setup struct {
 	Tuning map[string]any `json:"tuning,omitempty"`
 	// Build is trigger.build: the runner writes it as levelerBuild into the bot's config.json.
 	Build string `json:"build,omitempty"`
+	// Acts is trigger.acts: the runner writes it as acts into config.json.
+	Acts []int `json:"acts,omitempty"`
 	// HeroProfile is the profile the hero is prepared with ("played" or "banked", Scenario.HeroProfile). For "played" the
 	// runner spends the points after Verbs with the hero library (cmd/d2scenario), which needs the game tables.
 	HeroProfile string `json:"hero_profile"`
@@ -284,6 +286,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	su.Board = p.Board
 	su.BoardAlso = p.BoardAlso
 	su.Build = s.Trigger.Build
+	su.Acts = s.Trigger.Acts
 	if p.Board != nil {
 		su.Tuning = map[string]any{"quests.board": 1}
 	}
