@@ -17,10 +17,12 @@ branch: agent/orphanfix
 lane: next
 owns:
   - "cmd/didlebundle/"
+  - "cmd/d2dview/"
+  - "internal/d2denv/"
   - "docs/standalone-bundle.md"
 exclusive: []
 contracts: []
-result: "Fixes the monitoring drill bugs (docs/probes/monitoring-drill-2026-12-02.md): (1) Linux orphans: bot keeps Pdeathsig SIGTERM (V real kill -9 test), tap gets none on purpose (the bot saves through it); orphans.go finds leftovers of this data folder by program name + DIDLE_DATA env + start time, status lists them (exit 5, JSON orphans), stop and the next start end them bot first then d2d then tap, start refused naming pids if they survive; (2) per-run socket folder removed at a clean exit; (3) login link not written to didle.log (HideLink when stdout is not a terminal) and ?t= tokens redacted from child logs; (4) --data accepted after status/stop/open. Verified offline: fakes, real subprocess tests on Linux, -race, vet linux/windows/darwin. Not verified live: a real d2d/d2bot after kill -9 (does the bot finish its save on Pdeathsig SIGTERM; does d2d autosave survive a sweep SIGKILL), Windows unchanged."
+result: "Fixes the monitoring drill bugs (docs/probes/monitoring-drill-2026-12-02.md): (1) Linux orphans: bot keeps Pdeathsig SIGTERM (V real kill -9 test), tap gets none on purpose (the bot saves through it); orphans.go finds leftovers of this data folder by program name + DIDLE_DATA env + start time, status lists them (exit 5, JSON orphans), stop and the next start end them bot first then d2d then tap, start refused naming pids if they survive; (2) per-run socket folder removed at a clean exit; (3) login link not written to didle.log (HideLink when stdout is not a terminal) and ?t= tokens redacted from child logs; (4) --data accepted after status/stop/open. Verified offline: fakes, real subprocess tests on Linux, -race, vet linux/windows/darwin. Follow-up 2026-12-03 (Linux soak 0.1.4): d2d gets Pdeathsig from a pinned thread (internal/d2denv/spawn.go, V real kill -9 test), the tap exits itself 150 s after its launcher died (cmd/d2dview/parentwatch.go, V fake clock); next-start sweep stays. Not verified live: a real d2d/d2bot after kill -9 (does the bot finish its save on Pdeathsig SIGTERM; does d2d autosave survive a sweep SIGKILL), Windows unchanged."
 evidence: "go test -race -p 1 ./cmd/didlebundle: TestPdeathsigKill9, TestRealScanAndSweep, TestStatusAndStopWithOrphans, TestStartEndsOrphansOrRefuses, TestCleanStopRemovesRunDirAndLeaksNoToken, TestRedactWriter"
 ---
 

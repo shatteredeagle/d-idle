@@ -34,14 +34,14 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 127 | 102 | 1 | 0 | 19 | 0 | 5 | 80% | 2026-12-03 | 6 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1411 sorcnew |
+| (none) no milestone | 129 | 103 | 1 | 0 | 19 | 0 | 6 | 80% | 2026-12-03 | 6 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1580 pallheld |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-6 Combat loadout | 29 | 27 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-03 | 0 | - |
 | m-13 Dark ledger | 28 | 9 | 0 | 0 | 0 | 14 | 0 | 32% | 2026-12-03 | 19 | - |
 | m-14 Proving Ground and lab | 117 | 111 | 0 | 0 | 4 | 0 | 0 | 95% | 2026-12-03 | 6 | - |
 | m-16 Quests and navigation | 110 | 105 | 0 | 0 | 3 | 0 | 1 | 95% | 2026-12-03 | 6 | TASK-983 bsmdef |
 | m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-03 | 0 | - |
-| m-21 Bot core and arbiter | 136 | 123 | 0 | 0 | 7 | 0 | 3 | 90% | 2026-12-03 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
+| m-21 Bot core and arbiter | 137 | 123 | 0 | 0 | 7 | 0 | 4 | 90% | 2026-12-03 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-23 Lab ops and tooling | 18 | 17 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-03 | 3 | TASK-745 mgonejob |
 | m-24 Research and reviews | 60 | 55 | 0 | 0 | 1 | 0 | 3 | 92% | 2026-12-03 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1517 orphanfix |
 | m-26 Skill proof | 52 | 25 | 0 | 2 | 2 | 0 | 23 | 48% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |

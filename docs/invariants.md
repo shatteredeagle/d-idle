@@ -18,7 +18,7 @@
 | `stuck-in-pack` | in the field with 5 or more hostiles near and life under 60% for 8 s (a crowd fight that neither kills nor leaves) |
 | `portal-not-cast` | in the field at or under the chicken line, hostiles near, a town portal scroll, same area after 6 s |
 | `field-entry-hurt` | first tick outside town with life under 50 percent |
-| `field-entry-no-kit` | first tick outside town while `kit.missing()` (portal, healing, mana minimum) is not empty |
+| `field-entry-no-kit` | departure edge (the kit as read on the last in-town tick) while `kit.missing()` (portal, healing, mana minimum) is not empty |
 | `resupply-in-field` | state `resupplying` outside town for 10 s |
 | `refusal-as-failure` | a refusal (`not ready`, `errAreaGated`) reached `fail` |
 | `refusal-storm` | 10 refusals (`noteStepRefused`) with no kill, xp or area change |
@@ -26,7 +26,7 @@
 | `xp-frozen` | in the field, not paused or parked, no xp change for 30 min |
 | `mode-no-exit` | the same state and step for 20 min with none of xp, kills, gold or area moving (a levelling or farming mode with rising xp never fires; a town chore run, state resupplying, is capped at 10 min), not paused, parked or idle. Per-state rules: `invModes` in `internal/bot/invariants.go` |
 | `corpse-unresolved` | `corpseTown` pending for 15 min |
-| `town-thrash` | 17 field entries within an hour |
+| `town-thrash` | 17 field entries within an hour (log gap 600 s, not 60 s) |
 | `arbiter-starved` | an arbiter intent outranked for 600 s or more (soft; only with the arbiter knobs on) |
 | `aura-off` | soft: in the field with an aura skill learned and the d2d state line reading `aura=0` for 10 s (V live: a pick sets it at once, docs/probes/paladin-aura-live-2026-11-26.md) |
 | `summon-missing` | soft: in the field, hostiles near, a summon skill learned (skills.txt `summon` column, any class) with its mana in hand, and the d2d state line reading `pets=0` for 10 s. The minute line carries `minions=N` (S: `pets=` documented in docs/d2d-backend.md, never read on a live line, so the row stays soft: U whether the count includes the mercenary) |
