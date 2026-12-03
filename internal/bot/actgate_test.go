@@ -1,6 +1,9 @@
 package bot
 
 import (
+	"bytes"
+	"log/slog"
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/d2"
@@ -56,4 +59,34 @@ func sistersAndariel(t *testing.T, r *Runner) (questboard.Quest, questboard.Chun
 		t.Fatal(err)
 	}
 	return q, c
+}
+
+// A gate that stays unmet logs again whenever the set of short items changes (torso, level, ...) and once more when it is met.
+func TestActGateLogsEachChange(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		t.Run(class.String(), func(t *testing.T) {
+			g, _, _ := smBoardRig(t, class, nil)
+			buf := &bytes.Buffer{}
+			g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
+			rt := &boardRT{r: g.r}
+			sh := func(codes ...string) []questboard.Reason {
+				var out []questboard.Reason
+				for _, c := range codes {
+					out = append(out, questboard.Reason{Code: c, Text: "x " + c})
+				}
+				return out
+			}
+			rt.logGate("q", sh("gate_level", "gate_torso"))
+			rt.logGate("q", sh("gate_level", "gate_torso")) // same set: silent
+			rt.logGate("q", sh("gate_torso"))
+			rt.logGate("q", nil)
+			rt.logGate("q", nil)
+			if n := strings.Count(buf.String(), "act gate"); n != 3 {
+				t.Fatalf("%d lines, want 3:\n%s", n, buf)
+			}
+			if !strings.Contains(buf.String(), "gate_torso: x gate_torso") || !strings.Contains(buf.String(), "act gate met") {
+				t.Fatalf("lines:\n%s", buf)
+			}
+		})
+	}
 }
