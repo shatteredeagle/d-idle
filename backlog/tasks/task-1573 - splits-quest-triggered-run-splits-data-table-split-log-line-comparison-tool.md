@@ -38,18 +38,18 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 data table of splits per act (Act 1 populated), quest ids in data, no quest literals in Go
-- [ ] #2 bot logs a split line when a table quest reads done (game minutes, deltas, clvl, kills, deaths, potions, gold, restarts), ships ON
-- [ ] #3 d2splits prints a comparison across runs: median over seeds, delta vs baseline, CHEATED marked
-- [ ] #4 docs/splits.md describes table, log format and tool
+- [x] #1 data table of splits per act (Act 1 populated), quest ids in data, no quest literals in Go
+- [x] #2 bot logs a split line when a table quest reads done (game minutes, deltas, clvl, kills, deaths, potions, gold, restarts), ships ON
+- [x] #3 d2splits prints a comparison across runs: median over seeds, delta vs baseline, CHEATED marked
+- [x] #4 docs/splits.md describes table, log format and tool
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
