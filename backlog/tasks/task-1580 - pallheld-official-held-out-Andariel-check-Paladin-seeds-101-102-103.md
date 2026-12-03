@@ -22,6 +22,8 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
+result: "PASS 2 of 3 (SETUP-EQUIPPED, T18 kit, lab d2d, verified in the lab runs, no live game): seeds 101 and 102 killed Andariel with 0 deaths and entered Lut Gholein, writes after start 0; seed 103 never reached her (nav: no exit Outer Cloister to Barracks, board parked). No code change; docs/probes/andariel-heldout-paladin-2026-12-03.md"
+evidence: "bot log lines boss run killed=true and split id=andariel, seeds 101, 102"
 ---
 
 ## Description
@@ -29,14 +31,14 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: M
 
-Why: TODO. Done when: TODO.
+Why: the user's official held-out Andariel check for the Paladin (2026-12-03). Done when: the verdict is in the probe doc.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Seeds 101, 102, 103 run unchanged (no code or data change between seeds), SETUP-EQUIPPED, writes after start 0 each
-- [ ] #2 Per seed pass/fail, split table, deaths, potions, time to kill, retreat triggers; fail causes diagnosed from logs
-- [ ] #3 Verdict 2 of 3 recorded in docs/probes/andariel-heldout-paladin-2026-12-03.md; characters registered
+- [x] #1 Seeds 101, 102, 103 run unchanged (no code or data change between seeds), SETUP-EQUIPPED, writes after start 0 each
+- [x] #2 Per seed pass/fail, split table, deaths, potions, time to kill, retreat triggers; fail causes diagnosed from logs
+- [x] #3 Verdict 2 of 3 recorded in docs/probes/andariel-heldout-paladin-2026-12-03.md; characters registered
 <!-- AC:END -->
 
 ## Definition of Done

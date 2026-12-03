@@ -1,6 +1,6 @@
 # Official held-out Andariel check, Paladin, seeds 101 / 102 / 103 (card pallheld, 2026-12-03)
 
-> status: current. Tags: V = read this run from the bot logs, cheats files and taps logs of the run (`<lab dir>/pallheld/out` on the worker host), S = derived, U = not shown. Seeds fixed by the user on 2026-12-03 (popup); never run before this check; nothing was tuned on them. Label SETUP-EQUIPPED (fixed tier kit written before the start through the ledger, zero writes after the start, levels, quests and the kill earned by the bot), accelerated lockstep lab d2d, Proving Ground slots, hidden/lab only. Pass rule: Andariel killed on 2 of 3.
+> status: current. Tags: V = read this run from the bot logs, cheats files and taps logs of the run (the lab out dir on the worker host), S = derived, U = not shown. Seeds fixed by the user on 2026-12-03 (popup); never run before this check; nothing was tuned on them. Label SETUP-EQUIPPED (fixed tier kit written before the start through the ledger, zero writes after the start, levels, quests and the kill earned by the bot), accelerated lockstep lab d2d, Proving Ground slots, hidden/lab only. Pass rule: Andariel killed on 2 of 3.
 
 ## 1. Verdict: PASS, 2 of 3 (V)
 | seed | Andariel | hero | Act 2 | writes after start |
@@ -14,7 +14,7 @@
 ## 2. Setup (identical to the exploratory seed-13 run of andyfix2, only the id and the seeds differ)
 - Scratch row `loadout.pallheld-t18` (copy of `loadout.andyfix2-t18`, repo rows unchanged): `pre.from_save pal-canary-clvl20` (played clone, clvl 20: Den, Cain, Blood Raven, Countess done) + `pre.gear_tier Paladin/T18` (3 antidotes and 1 portal scroll from the tier kit), `hero_profile banked`, `goals reach:30`, `quests.board 1`, taps den, burial, act1_done (NO boss tap: the board starts Andariel), `boss.retreat` at its default, budget 3000 virtual minutes, 240 wall.
 - Code: branch `agent/pallheld` = tip of `agent/andyfix2` (7773941c9; andyfix2 was not on origin/main yet). No code or data change between the seeds or after the first start. Lab d2d `rebase-20261130-d7e6d776` (same as seed 13).
-- Command (worker host, one process group, three slots in parallel): `tools/agentrun.sh pallheld --ttl 15000 -- ~/d2d-lab/pallheld/run.sh`, which runs `nice -n 19 tools/provingground/run.sh -dir <scratch> -id loadout.pallheld-t18 -class Paladin -parallel 3 -out <dir>` (seeds 101, 102, 103 from the row matrix). Capacity check beforehand: about 50 percent idle at load 9 on 16 cores.
+- Command (worker host, one process group, three slots in parallel): `tools/agentrun.sh pallheld --ttl 15000 -- <wrapper script>`, which runs `nice -n 19 tools/provingground/run.sh -dir <scratch> -id loadout.pallheld-t18 -class Paladin -parallel 3 -out <dir>` (seeds 101, 102, 103 from the row matrix). Capacity check beforehand: about 50 percent idle at load 9 on 16 cores.
 - `bot.saveAtSplit` default ON: `saved=true` on every non-pre split (V).
 
 ## 3. Per-seed results (V from the `split`, `boss run` and `minute` lines)
