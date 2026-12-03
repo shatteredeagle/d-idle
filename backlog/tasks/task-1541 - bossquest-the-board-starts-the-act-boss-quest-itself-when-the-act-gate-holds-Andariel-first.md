@@ -27,6 +27,8 @@ owns:
   - "internal/bot/loop.go"
   - "internal/bot/kitplan_test.go"
   - "internal/task/andariel_board_test.go"
+  - "internal/watch/questsapi_test.go"
+  - "internal/watch/testdata/quests/"
   - "internal/task/gate.go"
   - "internal/env/tuning_boss.go"
   - "data/questboard/act1.json"

@@ -426,7 +426,7 @@ func (d *Desk) build() View {
 		if qerr != nil {
 			continue
 		}
-		row := QuestRow{ID: qv.ID, Title: qv.Title, Act: q.Act, State: qv.State, Auto: plan.AutoStart(status.Diff, qv.ID) || q.AutoStart == "ready", AutoOK: q.AutoStart == "allowed" || q.AutoStart == "ready", Chunks: []ChunkRow{}}
+		row := QuestRow{ID: qv.ID, Title: qv.Title, Act: q.Act, State: qv.State, Auto: plan.AutoStart(status.Diff, qv.ID) || q.AutoStart == "ready", AutoOK: q.AutoStart == "allowed", Chunks: []ChunkRow{}}
 		for _, cv := range qv.Chunks {
 			c, cerr := d.b.Chunk(qv.ID, cv.ID)
 			if cerr != nil {
@@ -556,7 +556,7 @@ func (d *Desk) offer(q Quest, c Chunk, cv ChunkView, auto, startable bool, class
 		risk = q.Risk
 	}
 	o := OfferView{Quest: q.ID, QuestTitle: q.Title, Chunk: c.ID, Title: c.Title, Act: q.Act, Risk: risk,
-		Readiness: cv.Reason, Reasons: []Reason{}, Minutes: c.Minutes, Startable: startable && !paused, Auto: auto || q.AutoStart == "ready", AutoOK: q.AutoStart == "allowed" || q.AutoStart == "ready"}
+		Readiness: cv.Reason, Reasons: []Reason{}, Minutes: c.Minutes, Startable: startable && !paused, Auto: auto || q.AutoStart == "ready", AutoOK: q.AutoStart == "allowed"}
 	if class != "" {
 		if f, ok, err := d.b.Floor(q, class); err == nil && ok {
 			o.LegacyFloor = f
@@ -1126,6 +1126,9 @@ func (d *Desk) SetAuto(quest string, on bool) Reply {
 		return refuse(http.StatusNotFound, CodeUnknown, "There is no quest %q.", quest)
 	}
 	base := Reply{Quest: quest}
+	if q.AutoStart == "ready" {
+		return withBase(base, refuse(http.StatusConflict, CodeAutoNever, "%s starts by itself while the quest board is on and the hero is ready; there is no switch for it.", q.Title))
+	}
 	if on && q.AutoStart != "allowed" {
 		return withBase(base, refuse(http.StatusConflict, CodeAutoNever, "%s always needs you; it cannot start by itself.", q.Title))
 	}
