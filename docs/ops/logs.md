@@ -10,10 +10,11 @@ Read the bot's log without `docker logs`:
 
 | log | where | what |
 |---|---|---|
-| bot operational log (JSON lines: `tick`, `inv=`, `quest board`, `task step`, `combat`, `nav.trace`) | stdout of `d2bot` AND `<data>/instances/<inst>/logs/bot.log` (+ `.1` to `.5`, 20 MiB each) | written by `newLogger` through `logx.Tee`; `D2BOT_LOG_FILE=0` turns the file off |
+| bot operational log (JSON lines: `tick`, `inv=`, `quest board`, `task step`, `combat`, `nav.trace`) | stdout of `d2bot` AND `<data>/instances/<inst>/logs/bot.log` (0600, rotated by size: 10 MiB, live file plus `.1` and `.2`; the login link `?t=<token>` is redacted before it reaches either sink, card logfix) | written by `newLogger` through `logx.Tee`; `D2BOT_LOG_FILE=0` turns the file off |
 | game process (d2d) | `<data>/instances/<inst>/d2d/d2d.out` (rotated by the launcher) and `d2d/config/d2d/d2d.log` | V read in the running sandbox |
 | picture tap | `/tmp/d2dview.log` in the container (lost on restart) | listen address and errors |
 | invariant monitor and deaths | `<inst>/incidents/*.json`, `deaths.jsonl` | one file per incident |
+| bundle launcher child logs (`<data>/logs/d2bot.log`, `d2dview.log`; fleet `instances/<inst>/logs/d2bot.log`) | the launcher / fleet runner | same cap (10 MiB, two rotations) and the same token redaction; the support bundle includes the rotated files (up to 12 MiB of one log) |
 | launcher (`/opt/didle/boot`) | container stdout/stderr, same pipes as `d2bot` | release start lines |
 | `docker logs` | docker's json-file copy of container stdout | NOT reliable, see below |
 
