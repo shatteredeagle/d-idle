@@ -230,7 +230,6 @@ func TestAdmit(t *testing.T) {
 		{"rc to its stable", mut(func(m *Manifest) { m.Seq = 6 }), rcIn, Floor{Seq: 5, Version: "0.2.0"}, nil},
 		{"stable user takes the stable of the same version", mut(func(m *Manifest) { m.Seq = 6 }), Install{Version: "0.2.0", DataSchema: 1}, Floor{Seq: 5, Version: "0.2.0"}, nil},
 		{"rc2 back to rc1 (downgrade)", mut(func(m *Manifest) { m.Channel = ChannelRC; m.Seq = 5 }), rcIn, Floor{Seq: 6, Version: "0.2.0"}, ErrDowngrade},
-		{"stable back to rc (downgrade)", mut(func(m *Manifest) { m.Channel = ChannelRC; m.Seq = 5 }), rcIn, Floor{Seq: 6, Version: "0.2.0"}, ErrDowngrade},
 		{"same release replayed", mut(func(m *Manifest) { m.Channel = ChannelRC }), rcIn, Floor{Seq: 5, Version: "0.2.0"}, ErrNotNewer},
 		{"same version, no floor recorded", mut(func(m *Manifest) { m.Channel = ChannelRC; m.Seq = 6 }), rcIn, Floor{}, ErrNotNewer},
 		{"same version, floor of another version", mut(func(m *Manifest) { m.Channel = ChannelRC; m.Seq = 6 }), rcIn, Floor{Seq: 3, Version: "0.1.9"}, ErrNotNewer},

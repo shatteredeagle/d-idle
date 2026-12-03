@@ -60,7 +60,9 @@ func TestStageFailuresLeaveNoReady(t *testing.T) {
 			return Stage(bundle, m, sha64, ar, a, StageOptions{Validate: func(string) error { return errors.New("no didle") }})
 		},
 		"unknown-type": func() error { b := a; b.Name = "x.rar"; return Stage(bundle, m, sha64, ar, b, StageOptions{}) },
-		"caps":         func() error { return Stage(bundle, m, sha64, ar, a, StageOptions{Limits: Limits{MaxEntries: 1, MaxFile: 1, MaxTotal: 1, MaxPath: 10}}) },
+		"caps": func() error {
+			return Stage(bundle, m, sha64, ar, a, StageOptions{Limits: Limits{MaxEntries: 1, MaxFile: 1, MaxTotal: 1, MaxPath: 10}})
+		},
 	} {
 		if err := run(); err == nil {
 			t.Errorf("%s: no error", name)
