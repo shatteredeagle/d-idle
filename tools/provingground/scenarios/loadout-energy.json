@@ -201,7 +201,7 @@
     },
     {
      "kind": "log_line",
-     "pattern": "^quest claimed .*\\bquest=sisters_burial_grounds\\b",
+     "pattern": "^quest board: (handed in|auto-finish) sisters_burial_grounds/blood_raven\\b",
      "min": 1,
      "why": "Blood Raven done and handed in by the tap flow"
     },
