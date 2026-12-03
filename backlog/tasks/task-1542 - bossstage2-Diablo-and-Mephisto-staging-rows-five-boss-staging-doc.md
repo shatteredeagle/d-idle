@@ -1,10 +1,11 @@
 ---
 id: TASK-1542
 title: 'bossstage2: Diablo and Mephisto staging rows, five-boss staging doc'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:47:00Z'
+updated_date: '2026-12-03T05:27:00Z'
 labels:
   - bot
   - feature
