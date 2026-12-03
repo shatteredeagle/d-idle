@@ -22,7 +22,7 @@ func TestActGateRowsAboveBossFloor(t *testing.T) {
 func TestActGateTwoBuilds(t *testing.T) {
 	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
 	sor, _ := ActGateFor(GateAndariel, "normal", "caster", "sorceress")
-	full := ActHero{Level: 15, MercAlive: false, Potions: 6, Torso: true}
+	full := ActHero{Level: 15, MercAlive: false, Potions: 6, Torso: true, RetreatOn: true}
 	if s := pal.Short(full); len(s) != 0 {
 		t.Errorf("paladin at 15 with a kit: %v", s)
 	}
@@ -39,7 +39,7 @@ func TestActGateTwoBuilds(t *testing.T) {
 	if s := pal.Short(unread); len(s) != 1 {
 		t.Errorf("unread belt must fail closed: %v", s)
 	}
-	merc := ActHero{Level: 14, MercAlive: true, Potions: 6, Torso: true}
+	merc := ActHero{Level: 14, MercAlive: true, Potions: 6, Torso: true, RetreatOn: true}
 	if s := pal.Short(merc); len(s) != 0 {
 		t.Errorf("paladin at 14 with a merc: %v", s)
 	}
@@ -52,5 +52,41 @@ func TestActGateUnknownNamesIt(t *testing.T) {
 		if _, err := ActGateFor(c.g, c.d, c.a, "x"); err == nil || !strings.Contains(err.Error(), c.want) {
 			t.Errorf("%+v: %v", c, err)
 		}
+	}
+}
+
+// Paladin 15/14 needs the retreat on; off, the gate falls to the safe number of the arena sweep. The Sorceress row (20 with
+// a merc, 21 without) does not read the retreat.
+func TestActGateRetreatAndSorceressLevels(t *testing.T) {
+	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
+	sor, _ := ActGateFor(GateAndariel, "normal", "caster", "sorceress")
+	kit := ActHero{Potions: 6, Torso: true}
+	for _, c := range []struct {
+		name  string
+		g     ActGate
+		lvl   int
+		merc  bool
+		retr  bool
+		ready bool
+	}{
+		{"paladin 15 retreat on", pal, 15, false, true, true},
+		{"paladin 14 merc retreat on", pal, 14, true, true, true},
+		{"paladin 15 retreat off", pal, 15, false, false, false},
+		{"paladin 20 merc retreat off", pal, 20, true, false, false},
+		{"paladin 21 retreat off", pal, 21, false, false, true},
+		{"sorceress 19 merc", sor, 19, true, false, false},
+		{"sorceress 20 merc", sor, 20, true, false, true},
+		{"sorceress 20 no merc", sor, 20, false, true, false},
+		{"sorceress 21 no merc", sor, 21, false, false, true},
+	} {
+		h := kit
+		h.Level, h.MercAlive, h.RetreatOn = c.lvl, c.merc, c.retr
+		if got := len(c.g.Short(h)) == 0; got != c.ready {
+			t.Errorf("%s: ready %v want %v (%v)", c.name, got, c.ready, c.g.Short(h))
+		}
+	}
+	bad := ActGate{Level: 15, LevelMerc: 14, RequiresRetreat: true, NoRetreatLevel: 10, NoRetreatLevelMerc: 10}
+	if bad.check("g", "x") == nil {
+		t.Error("a retreat row whose no-retreat level is below the retreat level must be rejected")
 	}
 }

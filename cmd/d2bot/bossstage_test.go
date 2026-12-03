@@ -126,17 +126,17 @@ func TestBossSurvivalRestoresChickenLine(t *testing.T) {
 	}
 }
 
-// Knob boss.retreat 0 (the default) keeps the encounter rows inert even with a full kit; 1 turns them on.
-func TestStageKitFollowsRetreatKnob(t *testing.T) {
+// The stage kit no longer follows the knob: boss.retreat 0 keeps the kit and the rows decide (onByDefault, Paladin only),
+// 1 forces every enabled row on (internal/boss TestRetreatOnByDefaultPaladinOnly).
+func TestStageKitIndependentOfRetreatKnob(t *testing.T) {
 	tw := &fakeStageTown{}
 	n := 0
 	e := newE()
 	g := &bossGame{e: e, stage: newKit(tw, 37, 2, &n, nil)}
-	if g.stageKitOf() != nil {
-		t.Fatal("boss.retreat 0: no stage kit")
-	}
-	e.Tune.Boss.Retreat = 1
-	if g.stageKitOf() == nil {
-		t.Fatal("boss.retreat 1: the stage kit must be there")
+	for _, v := range []int{0, 1} {
+		e.Tune.Boss.Retreat = v
+		if g.stageKitOf() == nil {
+			t.Fatalf("boss.retreat %d: the stage kit must be there", v)
+		}
 	}
 }

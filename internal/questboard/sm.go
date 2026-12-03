@@ -69,6 +69,8 @@ type Run struct {
 	// row; a player's Try again clears the count. Additive in plan file v1: old files read both as zero.
 	ParkedAt    time.Time `json:"parked_at,omitempty"`
 	AutoResumes int       `json:"auto_resumes,omitempty"`
+	// ParkLevel is the hero's character level when the park was first seen (resume.go stamps it; additive, old files read 0).
+	ParkLevel int `json:"park_level,omitempty"`
 	// Release is the bot release that stored a gave_up park; RetriesAfterRelease counts the one automatic retry a new
 	// release gets (additive in plan file v1: old files read both as zero).
 	Release             string `json:"release,omitempty"`
@@ -435,7 +437,7 @@ func (m *SM) Retry(b *Board, diff, quest, chunk string, again bool, at time.Time
 	}
 	tr, _ := Step(r.Status, EvRetry, "")
 	r.Status, r.Code, r.Failures, r.Deaths = tr.To, tr.Code, 0, 0
-	r.ParkedAt, r.AutoResumes = time.Time{}, 0
+	r.ParkedAt, r.AutoResumes, r.ParkLevel = time.Time{}, 0, 0
 	changed = append(changed, Ref{quest, chunk})
 	m.Promote(b, diff)
 	return changed, false, nil
