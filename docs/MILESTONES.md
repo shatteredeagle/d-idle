@@ -35,7 +35,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 108 | 33 | 0 | 0 | 66 | 0 | 9 | 31% | 2026-12-03 | 4 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
 | m-1 Friends build | 56 | 46 | 0 | 0 | 3 | 0 | 3 | 82% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack, TASK-1536 updfix |
-| m-6 Combat loadout | 26 | 15 | 0 | 0 | 10 | 0 | 1 | 58% | 2026-12-03 | 0 | TASK-1525 gearsetup |
+| m-6 Combat loadout | 26 | 15 | 0 | 0 | 11 | 0 | 0 | 58% | 2026-12-03 | 0 | - |
 | m-14 Proving Ground and lab | 112 | 101 | 0 | 0 | 8 | 0 | 1 | 90% | 2026-12-03 | 7 | TASK-1526 actmetrics |
 | m-12 Sandboxes and autodeploy | 29 | 21 | 0 | 0 | 7 | 0 | 1 | 72% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-13 Dark ledger | 27 | 9 | 0 | 0 | 0 | 13 | 0 | 33% | 2026-12-02 | 18 | - |
