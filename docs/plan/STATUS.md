@@ -98,7 +98,6 @@
 | fableboss | proposed | - | `docs/reviews/` | - |
 | fabledesign | proposed | - | `docs/research/act-progression-design-2026-12-02.md` | - |
 | weeklyreview | proposed | - | `docs/reviews/weekly/` | - |
-| fablerev1 | proposed | - | `docs/reviews/` | - |
 | fablerev3 | proposed | - | `docs/reviews/` | - |
 | gearsetup2 | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`data/gearTiers/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md`<br>`docs/process/test-heroes.md`<br>`tools/hero-kit/` | - |
 | updfix | proposed | - | `internal/didleupdate/`<br>`cmd/didlepack/`<br>`docs/self-update-didle.md`<br>`cmd/didlebundle/update_test.go` | - |
