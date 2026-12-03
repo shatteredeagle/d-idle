@@ -46,6 +46,8 @@ func main() {
 		err = cmdIncident(args, os.Stdout)
 	case "arbiter-replay":
 		err = cmdArbiterReplay(args, os.Stdout)
+	case "acts":
+		err = cmdActs(args, os.Stdout)
 	case "report":
 		err = cmdReport(args, os.Stdout)
 	case "determinism":
@@ -101,6 +103,7 @@ func usage(w io.Writer) {
   eval        ID -state state.json              evaluate a scenario's assertions on a state file (offline)
   coverage    [-dir D] [-board B] [-json]       behaviour to scenario map, UNCOVERED list
   provenance  [-dir D]                          rows for docs/probes/test-characters.md (every scenario's CHEATED/SETUP tags)
+  acts        [-json] results.json [bot.log]   per-act segment rows of a finished run (entry/exit minute, clvl, deaths, potions, gold, kills, boss, end reason)
   report      results.json                      one-screen report
   arbiter-replay [-strict] [-follow] [-session LOG] FILE.json..  score the arbiter against the chain by outcome: the recorded cases, or every tick of a session log (tools/provingground/arbiter-outcomes, report-only)
   incident    [-class C] [-seed N] [-out DIR] FILE.json..   build replay rows from incident files the bot wrote at a death (report-only tier)

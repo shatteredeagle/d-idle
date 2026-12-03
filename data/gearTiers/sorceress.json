@@ -1,0 +1,161 @@
+{
+ "version": "didle.geartiers/1",
+ "class": "Sorceress",
+ "source": "V: docs/research/fixed-loadouts-2026-12-02.md (read from the 1.14d tables there, not re-read in this card)",
+ "note": "Fixed Normal gear tiers. quality 0 is the code's normal quality. Only items whose code the research doc tags V; named finds, runewords and rings that no give verb can fix by base code are listed in gaps, not worn.",
+ "tiers": {
+  "T10": {
+   "clvl": 10,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "sst",
+     "name": "Short Staff"
+    },
+    {
+     "slot": "torso",
+     "code": "lea",
+     "name": "Leather Armor"
+    },
+    {
+     "slot": "head",
+     "code": "cap",
+     "name": "Cap"
+    },
+    {
+     "slot": "gloves",
+     "code": "lgl",
+     "name": "Gloves (L)"
+    },
+    {
+     "slot": "feet",
+     "code": "lbt",
+     "name": "Leather Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "lbl",
+     "name": "Sash"
+    }
+   ],
+   "gaps": []
+  },
+  "T18": {
+   "clvl": 18,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "cst",
+     "name": "Gnarled Staff"
+    },
+    {
+     "slot": "torso",
+     "code": "hla",
+     "name": "Hard Leather"
+    },
+    {
+     "slot": "head",
+     "code": "skp",
+     "name": "Skull Cap"
+    },
+    {
+     "slot": "gloves",
+     "code": "lgl",
+     "name": "Gloves (L)"
+    },
+    {
+     "slot": "feet",
+     "code": "lbt",
+     "name": "Leather Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "vbl",
+     "name": "Light Belt"
+    }
+   ],
+   "gaps": [
+    "Tarnhelm (unique skp) and Eye of Etlich amulet: not shown deterministic by base code, white skp worn, no amulet"
+   ]
+  },
+  "T24": {
+   "clvl": 24,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "bst",
+     "name": "Battle Staff"
+    },
+    {
+     "slot": "torso",
+     "code": "hla",
+     "name": "Hard Leather"
+    },
+    {
+     "slot": "head",
+     "code": "skp",
+     "name": "Skull Cap"
+    },
+    {
+     "slot": "gloves",
+     "code": "vgl",
+     "name": "Heavy Gloves"
+    },
+    {
+     "slot": "feet",
+     "code": "lbt",
+     "name": "Leather Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "vbl",
+     "name": "Light Belt"
+    }
+   ],
+   "gaps": [
+    "Stealth runeword in the hard leather (fork gap)",
+    "Tarnhelm, Eye of Etlich, Manald Heal ring: left out"
+   ]
+  },
+  "T30": {
+   "clvl": 30,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "wst",
+     "name": "War Staff"
+    },
+    {
+     "slot": "torso",
+     "code": "hla",
+     "name": "Hard Leather"
+    },
+    {
+     "slot": "head",
+     "code": "skp",
+     "name": "Skull Cap"
+    },
+    {
+     "slot": "gloves",
+     "code": "vgl",
+     "name": "Heavy Gloves"
+    },
+    {
+     "slot": "feet",
+     "code": "vbt",
+     "name": "Heavy Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "vbl",
+     "name": "Light Belt"
+    }
+   ],
+   "gaps": [
+    "Stealth runeword in the hard leather (fork gap)",
+    "Tarnhelm, Eye of Etlich, Manald Heal ring: left out",
+    "Merc gear: no verb (fork gap)"
+   ]
+  }
+ }
+}

@@ -43,6 +43,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0030-operator-quest-control.md](adr/0030-operator-quest-control.md): 0030: Operator quest control without the viewer passcode (local socket, quest verbs only)
 - [0031-synthetic-proof-over-user-look.md](adr/0031-synthetic-proof-over-user-look.md): 0031: Synthetic proof replaces "the user has seen it work live"
 - [0032-standalone-app.md](adr/0032-standalone-app.md): 0032: d.idle ships as a stand-alone app; free Akara respec from plan data
+- [0033-setup-equipped.md](adr/0033-setup-equipped.md): 0033: SETUP-EQUIPPED, a run label for fixed gear tiers
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -1193,6 +1194,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [act2-stepexec-drill-2026-11-27.md](probes/act2-stepexec-drill-2026-11-27.md): Act 2 step executor drill (card stepexec1, 2026-11-27) (status: current (lab drill of TASK-976 AC #4; docs/design/stepexec-p9.md is the design).)
+- [actmetrics.md](probes/actmetrics.md): Per-act segment metrics for Proving Ground runs (card actmetrics, 2026-12-02) (status: tool and assert merged with the card; numbers below are from the finished Paladin quests proof...)
 - [admission-differential-2026-11-28.md](probes/admission-differential-2026-11-28.md): Admission differential, 2026-11-28 (card admissiondiff) (status: current. Offline only: no game, no soak, no live run. Tags: V = run today in this worktree, U = not verified.)
 - [akara-handin-click-2026-11-27.md](probes/akara-handin-click-2026-11-27.md): Hand in to Akara (Search for Cain): why a click can be a silent no-op (2026-11-27) (status: read-only code diagnosis, nothing run, sandbox untouched. Tags: V = read in the code at main 388dcc3da...)
 - [andariel-gate-recalibration-2026-11-24.md](probes/andariel-gate-recalibration-2026-11-24.md): Andariel gate recalibration: a proposal, nothing applied (2026-11-24)
@@ -1370,6 +1372,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [paladin-hammer-rerun4-2026-12-01.md](probes/paladin-hammer-rerun4-2026-12-01.md): Paladin Hammerdin late-cheated run, 2026-12-01 (TASK-1460, card paladinhammer4)
 - [paladin-late-proof-2026-11-29.md](probes/paladin-late-proof-2026-11-29.md): Paladin late skills from a played-clone hero, 2026-11-29 (card paladinlate, TASK-1240) (status: current (agent paladinlate, branch agent/paladinlate). Follows paladin-proof-2026-11-29.md section 4 (five...)
 - [paladin-proof-2026-11-29.md](probes/paladin-proof-2026-11-29.md): Paladin demo build proof, 2026-11-29 (cards P0 demo-harness TASK-1221, P1 demo-paladin-scen TASK-1222) (status: current (agent paladinproof, branch agent/paladinproof). Source: the amendment of...)
+- [paladin-quests-long-2026-12-02.md](probes/paladin-quests-long-2026-12-02.md): Paladin quests, long budget (3000 virtual minutes), seeds 13 and 11, 2026-12-02 (card palproof5) (status: two seeds finished, both full 3000 virtual minutes (not cut by wall time). Tags: V = read from the run's...)
 - [paladin-quests-proof-2026-12-02.md](probes/paladin-quests-proof-2026-12-02.md): Paladin with quest taps and the free Rogue, uncheated proof seeds, 2026-12-02 (card palproof3) (status: three seeds (11, 12, 13) finished, all RED; verdict in section 4. Tags: V = read from the run's result...)
 - [paladin-smoke.md](probes/paladin-smoke.md): Paladin smoke (pointer) (status: current. The results of TASK-142 are in `docs/paladinsmoke.md` (the card's owned file); the run scripts,...)
 - [paladin-tomefix-rerun-2026-11-30.md](probes/paladin-tomefix-rerun-2026-11-30.md): Paladin clone rerun after the tome id fix, 2026-11-30 (card paladintomefix, TASK-1359)

@@ -27,6 +27,8 @@ type Setup struct {
 	Tuning map[string]any `json:"tuning,omitempty"`
 	// Build is trigger.build: the runner writes it as levelerBuild into the bot's config.json.
 	Build string `json:"build,omitempty"`
+	// Acts is trigger.acts: the runner writes it as acts into config.json.
+	Acts []int `json:"acts,omitempty"`
 	// HeroProfile is the profile the hero is prepared with ("played" or "banked", Scenario.HeroProfile). For "played" the
 	// runner spends the points after Verbs with the hero library (cmd/d2scenario), which needs the game tables.
 	HeroProfile string `json:"hero_profile"`
@@ -236,7 +238,30 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		add(fmt.Sprintf("object class %d", o.Class), line)
 		tags["object"] = true
 	}
+	var gearN int
+	gearLabel := ""
+	if p.GearTier != "" {
+		if p.FromSave != "" {
+			return Setup{}, fmt.Errorf("scenario %s: pre.gear_tier with pre.from_save: a resumed stage keeps its gear (a setup-equipped save), a new tier starts a new hero", s.ID)
+		}
+		t, label, err := ResolveGearTier(p.GearTier, class)
+		if err != nil {
+			return Setup{}, fmt.Errorf("scenario %s: %w", s.ID, err)
+		}
+		for _, w := range p.Worn { // the table is the only source of worn gear: nothing else may be smuggled in beside it
+			if !t.inTier(w) {
+				return Setup{}, fmt.Errorf("scenario %s: pre.worn %s q%d in %s is not in gear tier %s", s.ID, w.Code, w.Quality, w.Slot, label)
+			}
+		}
+		gs := t.gearSeeds(label, reason)
+		su.Seeds = append(su.Seeds, gs...)
+		gearN, gearLabel = len(gs), label
+		tags[gearTierTag] = true
+	}
 	for _, w := range p.Worn {
+		if p.GearTier != "" {
+			continue // checked above, already worn by the tier
+		}
 		su.Seeds = append(su.Seeds, Seed{Kind: SeedWorn, Code: w.Code, Slot: BodySlot[w.Slot], SlotName: w.Slot,
 			Give: GiveLine(w.Code, w.Quality, w.Unid), Reason: reason("worn " + w.Code + " in " + w.Slot)})
 		tags["worn"] = true
@@ -261,6 +286,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	su.Board = p.Board
 	su.BoardAlso = p.BoardAlso
 	su.Build = s.Trigger.Build
+	su.Acts = s.Trigger.Acts
 	if p.Board != nil {
 		su.Tuning = map[string]any{"quests.board": 1}
 	}
@@ -284,12 +310,21 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		tags["summon"] = true
 	}
 	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"]
-	if cheated {
+	// the gear tier is the one setup write that keeps the hero short of CHEATED: when it is ALL the run writes before the start
+	// the label is SETUP-EQUIPPED, any other pre write (level, gold, items, position ...) is CHEATED as before.
+	otherWrites := len(su.Verbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 ||
+		su.LifePct > 0 || su.Field || len(su.Unsupported) > 0
+	switch {
+	case gearLabel != "" && !cheated && !otherWrites:
+		su.Tags = append(su.Tags, SetupEquipped, GearTierTagPrefix+gearLabel)
+	case gearLabel != "":
+		su.Tags = append(su.Tags, "CHEATED", GearTierTagPrefix+gearLabel)
+	case cheated:
 		su.Tags = append(su.Tags, "CHEATED")
-	} else if p.FromSave != "" || (len(su.Verbs) == 0 && len(su.Seeds) == 0 && su.Ether == 0 && !su.VaultVerbs && p.Start == StartTown && len(tags) == 0) {
+	case p.FromSave != "" || (len(su.Verbs) == 0 && len(su.Seeds) == 0 && su.Ether == 0 && !su.VaultVerbs && p.Start == StartTown && len(tags) == 0):
 		// a fresh hero with no setup write at all, or an earned save with none: the hero is the bot's own work
 		su.Tags = append(su.Tags, SetupEarned)
-	} else {
+	default:
 		su.Tags = append(su.Tags, "SETUP-only")
 	}
 	var names []string
