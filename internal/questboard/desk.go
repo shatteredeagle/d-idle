@@ -204,6 +204,7 @@ type QuestRow struct {
 	ID     string     `json:"id"`
 	Title  string     `json:"title"`
 	Act    int        `json:"act"`
+	Boss   string     `json:"boss,omitempty"` // the act boss of a quest the board starts by itself behind an act gate (autoStart "ready"): the page words its readiness
 	State  State      `json:"state"`
 	Auto   bool       `json:"auto"`
 	AutoOK bool       `json:"autoOk"` // false: the data says this quest always needs the player (hazard); the toggle is greyed
@@ -427,6 +428,9 @@ func (d *Desk) build() View {
 			continue
 		}
 		row := QuestRow{ID: qv.ID, Title: qv.Title, Act: q.Act, State: qv.State, Auto: plan.AutoStart(status.Diff, qv.ID) || q.AutoStart == "ready", AutoOK: q.AutoStart == "allowed", Chunks: []ChunkRow{}}
+		if q.AutoStart == "ready" {
+			row.Boss = q.Boss
+		}
 		for _, cv := range qv.Chunks {
 			c, cerr := d.b.Chunk(qv.ID, cv.ID)
 			if cerr != nil {

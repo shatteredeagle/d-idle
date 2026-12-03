@@ -18,7 +18,7 @@ data/                 created on first run: settings, saves, logs, watch token (
 The user supplies a classic Diablo II 1.14d folder with `--game`; it is read in place, never written, never copied. The launcher does what the bot mode of `deploy/d2d-container/entrypoint.sh` does, without a shell and without a container: start `d2dview`, then `d2bot --backend d2d --managed` (which starts d2d headless as its child, saves and quits it), and serve the dashboard on loopback only.
 
 ```
-didle --game "/path/to/Diablo II" --name Zapp --class 4    first start (a new hero needs the d2d class index)
+didle --game "/path/to/Diablo II" --name Zapp --class Sorceress    first start (a new hero needs a class name; a d2d class number also works)
 didle                                                      later starts: game, name, class, goals come from data/didle.json
 didle --check                                              bundle + game folder verdict, starts nothing
 didle --dry-run                                            the resolved commands, tokens masked, starts nothing

@@ -21,6 +21,7 @@
 package main
 
 import (
+	"bufio"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -33,7 +34,6 @@ import (
 	"os/signal"
 	"path/filepath"
 	"runtime"
-	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -126,7 +126,27 @@ func main() {
 	runtime.LockOSThread()
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
-	os.Exit(run(ctx, os.Args[1:], realDeps()))
+	d := realDeps()
+	code := run(ctx, os.Args[1:], d)
+	holdConsole(d, os.Args[1:], code)
+	os.Exit(code)
+}
+
+// holdConsole keeps the window of a failed double-click start open until Enter, so the one-line error can be read.
+// The exit code is not touched. Only when Explorer made the console (DoubleClick) and the launcher was not asked to run
+// windowless (--background, --check, --dry-run, --version never have a window to hold).
+func holdConsole(d deps, args []string, code int) {
+	if code == exitOK || d.DoubleClick == nil || !d.DoubleClick() || d.Stdin == nil {
+		return
+	}
+	for _, a := range args {
+		switch strings.TrimLeft(a, "-") {
+		case "background", "check", "dry-run", "version":
+			return
+		}
+	}
+	fmt.Fprintln(d.Stderr, "\nPress Enter to close this window.")
+	_, _ = bufio.NewReader(d.Stdin).ReadString('\n')
 }
 
 func run(ctx context.Context, args []string, d deps) int {
@@ -137,7 +157,7 @@ func run(ctx context.Context, args []string, d deps) int {
 		game   = fl.String("game", "", "your classic Diablo II 1.14d folder (read only; remembered)")
 		data   = fl.String("data", firstNonEmpty(d.Getenv("DIDLE_DATA")), "data folder (default <bundle>/data)")
 		name   = fl.String("name", "", "hero name (remembered)")
-		class  = fl.String("class", "", "d2d class INDEX of a NEW hero (Sorceress is 4; the first-run questions show it; remembered; unused once the hero has a save)")
+		class  = fl.String("class", "", "class of a NEW hero, by name (Sorceress, Paladin, ...); a d2d class number also works (remembered; unused once the hero has a save)")
 		goals  = fl.String("goals", "", "goal spec (remembered)")
 		access = fl.String("access", "", "dashboard access: loopback (default, this computer only), lan or tailscale (remembered; needs the access token)")
 		iface  = fl.String("iface", "", "with access lan: the network interface to listen on when there are several (remembered)")
@@ -254,9 +274,9 @@ func run(ctx context.Context, args []string, d deps) int {
 	set.Access = firstNonEmpty(*access, set.Access)
 	set.Iface = firstNonEmpty(*iface, set.Iface)
 	if *class != "" {
-		c, err := strconv.Atoi(*class)
-		if err != nil || c < 0 {
-			return fail(exitSetup, "--class must be a d2d class index (0 or more), got %q", *class)
+		c, err := ParseClass(*class)
+		if err != nil {
+			return fail(exitSetup, "%v", err)
 		}
 		set.Class = &c
 	}
@@ -303,7 +323,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	if *asJSON {
 		info = d.Stderr // stdout carries the JSON only
 	}
-	fmt.Fprintf(info, "game folder: %s (%s)\n", rep.Verdict, rep.Summary)
+	fmt.Fprintf(info, "game folder: %s (%s)\n", rep.Headline(), rep.Summary)
 	// A verified patch installer in the data folder replaces the folder's own Patch_D2.mpq as the version (patchuse.go).
 	patched := rep.Verdict == VerdictWrongVersion && PatchVerified(l.Data, patchSrc)
 	if patched {

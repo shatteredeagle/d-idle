@@ -22,6 +22,8 @@
    finger, so the tab grows to its content and the page scrolls, the band stays on top. Its own layer, after panels (they set the scrollers). */
 @layer utilities {
   .d-shell[data-template="cockpit"][data-cmode="phone"] { block-size: auto; min-block-size: calc(100dvh - var(--d-banner-h, 0px) - var(--d-nav-h, 0px)); overflow: visible; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--c-band) auto; }
+  .d-shell[data-template="cockpit"][data-cmode="phone"][data-who="1"] { grid-template-rows: var(--c-band) max-content auto; align-content: start; }
+  .d-shell[data-template="cockpit"][data-cmode="phone"] > .d-herostrip .who { white-space: normal; }
   .d-shell[data-template="cockpit"][data-cmode="phone"] > .d-band-status { position: sticky; inset-block-start: 0; z-index: var(--d-z-band); }
   .d-main[data-template="cockpit"][data-cmode="phone"] { grid-template-rows: minmax(auto, 1fr); align-content: stretch; min-block-size: 0; }
   .d-main[data-template="cockpit"][data-cmode="phone"][data-has="sp"] { grid-template-rows: auto minmax(auto, 1fr); align-content: stretch; }
