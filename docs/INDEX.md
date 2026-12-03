@@ -708,6 +708,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [palact2data-review-2026-12-03.md](reviews/palact2data-review-2026-12-03.md): Review of agent/palact2data (Act 2 areaxp rows, Paladin Act 2 slices, trigger.acts, plan-step rules)
 - [standalone-security-review-2026-12-03.md](reviews/standalone-security-review-2026-12-03.md): Stand-alone bundle: adversarial security review (2026-12-03) (status: current. Review of `origin/main` at `4df5b675a`. Read-only: no product code was changed, no game was run....)
 - [support-bundle-security-2026-11-15.md](reviews/support-bundle-security-2026-11-15.md): Security review: support bundle upload (branch agent/support, tip 88eecae7b) (status: review of task 542 / card `support` before merge (mergeq #811). Reviewer: Opus, single, offline. Nothing...)
+- [ux-review-2026-12-03.md](reviews/ux-review-2026-12-03.md): UI/UX and first-experience review, as a stranger meets d.idle (2026-12-03) (status: current (card uxreview, TASK-1549). Review only; no code changed. Consumer: the coordinator and the user's...)
 
 `reviews/weekly/`
 
@@ -1437,6 +1438,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sme-necromancer-review-2026-11-27.md](probes/sme-necromancer-review-2026-11-27.md): SME review: Necromancer data built by card necroepic (2026-11-27) (status: current. Advice only, no code run, no game. Tags: SRC (read in this repo, path given), EXP (veteran...)
 - [sme-other-classes-review-2026-11-27.md](probes/sme-other-classes-review-2026-11-27.md): SME review: Druid, Barbarian, Amazon, Assassin (2026-11-27) (status: advice only, no code or data changed. Tags: SRC = read in this checkout this turn (path given), EXP =...)
 - [sme-paladin-sorceress-review-2026-11-27.md](probes/sme-paladin-sorceress-review-2026-11-27.md): SME review: Sorceress (cold default) and Paladin (hammerdin, hammerdin_zeal), 2026-11-27 (status: advice only, no code or data changed. Tags: SRC = read in this checkout this turn (path given), EXP =...)
+- [sorceress-atk-2026-12-03.md](probes/sorceress-atk-2026-12-03.md): Sorceress atk table vs Andariel (card sorcatk) (status: offline only; nothing here ran live. Table and plan:...)
 - [sorceress-energy-trial-2026-12-01.md](probes/sorceress-energy-trial-2026-12-01.md): Sorceress energy trial (F1), 2026-12-01 (status: energy run finished (RED on skill asserts, as expected); baseline sorcnew3 finished, numbers final. Card...)
 - [sorceress-newbuild-2026-11-30.md](probes/sorceress-newbuild-2026-11-30.md): Sorceress proof on the new build, 2026-11-30 (card sorcnew, TASK-1411) (status: RUN DONE AND READ (one seed, RED judged, see section 4). Tags: V = read on the worker host or in the repo,...)
 - [sorceress-proof-2026-11-29.md](probes/sorceress-proof-2026-11-29.md): Sorceress example proof, 2026-11-29 (card P3, demo-sorc-scen TASK-1231, demo-sorc-promote TASK-1232) (status: current (agents sorcproof and sorcproof2, branches agent/sorcproof and agent/sorcproof2; the judged runs...)
