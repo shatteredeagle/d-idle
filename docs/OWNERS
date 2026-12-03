@@ -197,7 +197,6 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
-docs/probes/andariel-setup-equipped-2026-12-03.md  credit-runner  andyfix2
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
@@ -207,7 +206,6 @@ docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/sorceress-newbuild-2026-11-30.md  live-agent  sorcnew
-docs/probes/test-characters.md  credit-runner  andyfix2
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
@@ -229,8 +227,6 @@ docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
-internal/bot/questboard.go  credit-runner  andyfix2
-internal/bot/questboard_goal_test.go  credit-runner  andyfix2
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/combat/  credit-runner  dlv-cleanup
@@ -244,8 +240,6 @@ internal/decide/variants_test.go  credit-runner  qdensity
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
-internal/questboard/state.go  credit-runner  andyfix2
-internal/questboard/state_test.go  credit-runner  andyfix2
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
 tools/provingground/  credit-runner  palproof5

@@ -1,10 +1,13 @@
 ---
 id: TASK-1579
-title: 'andyfix2: settle window for the quest-finished read, SETUP-EQUIPPED Paladin run to completion'
-status: Proposed
+title: >-
+  andyfix2: settle window for the quest-finished read, SETUP-EQUIPPED Paladin
+  run to completion
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T22:43:00Z'
+updated_date: '2026-12-03T23:08:00Z'
 labels:
   - bot
   - bot-fix
