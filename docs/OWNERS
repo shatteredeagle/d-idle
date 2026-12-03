@@ -134,6 +134,14 @@ cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  orphanfix
 cmd/didlebundle/  credit-runner  updwire
+cmd/didlebundle/access_test.go  credit-runner  webwizard
+cmd/didlebundle/main.go  credit-runner  webwizard
+cmd/didlebundle/patchdl_test.go  credit-runner  webwizard
+cmd/didlebundle/webwizard.go  credit-runner  webwizard
+cmd/didlebundle/webwizard.html  credit-runner  webwizard
+cmd/didlebundle/webwizard_test.go  credit-runner  webwizard
+cmd/didlebundle/wizard.go  credit-runner  webwizard
+cmd/didlebundle/wizard_test.go  credit-runner  webwizard
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -224,6 +232,7 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/webwizard.md  credit-runner  webwizard
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
 internal/bot/questauto.go  credit-runner  bossretry

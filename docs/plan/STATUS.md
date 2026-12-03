@@ -93,6 +93,7 @@
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | bossretry | proposed | - | `internal/questboard/`<br>`internal/bot/questauto.go`<br>`data/questboard/resume.json` | - |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
+| webwizard | proposed | - | `cmd/didlebundle/webwizard.go`<br>`cmd/didlebundle/webwizard.html`<br>`cmd/didlebundle/webwizard_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/wizard_test.go`<br>`docs/webwizard.md`<br>`cmd/didlebundle/patchdl_test.go`<br>`cmd/didlebundle/access_test.go` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -195,6 +196,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 673c99134 12-03 07:41 `Merge agent/webwizard: Merge branch 'main' into webwizard` (webwizard)
+- 6f29657da 12-03 07:39 `Merge branch 'main' into webwizard` (-)
 - 1e2807a99 12-03 07:30 `Merge agent/bossretry: Merge branch 'main' into bossretry` (bossretry)
 - d3e9ca239 12-03 07:28 `Merge branch 'main' into bossretry` (-)
 - 215a040e5 12-03 07:27 `Merge agent/restartdesign: Merge branch 'main' into restartdesign` (restartdesign)
@@ -203,6 +206,4 @@
 - a3ec9377b 12-03 07:13 `Merge branch 'main' into andy2` (-)
 - 0523dd08a 12-03 03:12 `Merge agent/arenarun: arenarun: renumber the dark ledger card (TASK-1552 taken on main)` (arenarun)
 - a7ef7ee85 12-03 03:04 `Merge origin/main into arenarun` (-)
-- 949069886 12-03 02:51 `Merge agent/verifyclose: verifyclose: 255 Verify cards to Done as synthetic proof accepted (ADR 0031)` (verifyclose)
-- 2845e1507 12-03 02:19 `Merge agent/verifysweep: verifysweep: remove private host name from probe doc` (verifysweep)
 <!-- statusgen:end -->
