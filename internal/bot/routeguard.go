@@ -522,8 +522,10 @@ func (r *Runner) fillKit(w *task.World, s *d2.Snapshot) {
 func (r *Runner) andarielKitOn(s *d2.Snapshot) bool {
 	// While the campaign holds Andariel back (boss.andarielHold, no owner try) the hero levels: the boss floor of 8 closed the Forgotten Tower
 	// Cellars and the road and shuttled it between town and the field (V live 2026-11-25).
-	held := r.e.Tune.Boss.AndarielHold != 0 && !task.TryActive()
-	return s != nil && s.Player != nil && !held && s.Player.Difficulty == d2.Normal && s.Player.Level >= r.andarielLow(s.Player.Class)-2 && !r.killedBoss(task.BossAndy)
+	// With the quest board on the hold does not apply (the board starts her above the act gate level, user decision 2026-12-02),
+	// so the kit is shopped from two levels below that level instead (andarielKitFrom).
+	held := r.e.Tune.Boss.AndarielHold != 0 && !r.questBoardOn() && !task.TryActive()
+	return s != nil && s.Player != nil && !held && s.Player.Difficulty == d2.Normal && s.Player.Level >= r.andarielKitFrom(s.Player.Class)-2 && !r.killedBoss(task.BossAndy)
 }
 
 // bossPurse is the gold a town visit leaves with when the stash has it: the boss profile's gold_carry, 0 outside the boss kit.
