@@ -1,10 +1,13 @@
 ---
 id: TASK-1561
-title: 'andy2: Sorceress atk-table arena sweep and earned Paladin Andariel with boss.retreat'
-status: Proposed
+title: >-
+  andy2: Sorceress atk-table arena sweep and earned Paladin Andariel with
+  boss.retreat
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-03T08:12:00Z'
+updated_date: '2026-12-03T12:25:00Z'
 labels:
   - docs
   - research
