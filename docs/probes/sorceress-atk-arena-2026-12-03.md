@@ -15,7 +15,7 @@
 | 20 | KKK | K | K | 3 | 2 |
 | 22 | KKK | K | K | 3 | 1 |
 
-Kill times (virtual seconds, V `report`): clvl 16: 90 (s11), 40 (s12); 18: 48, 48, 38; 20: 49, 52, 81 (the merc died in s13); 22: 41, 53, 73. Lowest life percent (minute resolution): 40 to 90 at every kill. Retreat on: 0 town trips and 0 tries cancelled by the safety portal in all 12 cells (the kills are fast, life never fell to the 45 percent line for long enough): the on and off rows are the same fight. Deaths: only seed 13 at clvl 16 (both modes).
+Lowest life percent of the cell (minute resolution, V `report`): clvl 16: 90 (s11), 40 (s12), 0 (s13 died); 18: 48, 48, 38; 20: 49, 52, 81; 22: 41, 53, 73. The report's median kill time column is empty for these cells (U: the boss-run elapsed was not parsed). Retreat on: 0 town trips and 0 tries cancelled by the safety portal in all 12 cells (the kills are fast, life never fell to the 45 percent line for long enough): the on and off rows are the same fight. Deaths: only seed 13 at clvl 16 (both modes).
 
 ## 3. Reading
 - The Fire Ball table turns the Sorceress arena from 0 of 3 seeds at 16 and 18 into 2 of 3 and 3 of 3, and 20 and 22 from 2 and 1 to 3 and 3: 11 of 12 seed-cells clean per retreat mode against 3 of 12 (off) with the default table. Same kit, same seeds, only the leveler table differs (V, the two docs).
