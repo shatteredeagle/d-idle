@@ -25,7 +25,7 @@ owns:
   - "tools/provingground/golden/"
   - "docs/research/areamon-act2.md"
 exclusive: []
-result: "Act 2 areaxp rows (V emulator population, 12 seeds), 6 Paladin Act 2 farm slices in levelplan-normal.json, trigger.acts in scenarios, row loadout.paladin-act2-slices plus golden; picker test over Paladin and Sorceress; 120 Act 1 picks identical to before. Not run live (U)."
+result: "Act 2 areaxp rows (V emulator population, 12 seeds), 6 Paladin Act 2 farm slices in levelplan-normal.json, trigger.acts in scenarios, row loadout.paladin-act2-slices plus golden; picker test over Paladin and Sorceress; 120 Act 1 picks identical to before. Poverty and home-reach rules now also read class plan steps (internal/bot, the no-potion floor test needed it). Whole repo vet and short tests on the worker host: green after the tier row. Not run live (U)."
 evidence: "internal/bot TestLevelPlanAct2Pick; docs/research/areamon-act2.md"
 contracts: []
 ---
