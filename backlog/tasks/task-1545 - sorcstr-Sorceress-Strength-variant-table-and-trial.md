@@ -1,10 +1,11 @@
 ---
 id: TASK-1545
 title: 'sorcstr: Sorceress Strength variant table and trial'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:02:00Z'
+updated_date: '2026-12-03T14:28:00Z'
 labels:
   - bot
   - feature

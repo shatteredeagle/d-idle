@@ -44,7 +44,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-21 Bot core and arbiter | 136 | 123 | 0 | 0 | 7 | 0 | 3 | 90% | 2026-12-03 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-23 Lab ops and tooling | 18 | 17 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-03 | 3 | TASK-745 mgonejob |
 | m-24 Research and reviews | 60 | 55 | 0 | 0 | 1 | 0 | 3 | 92% | 2026-12-03 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1517 orphanfix |
-| m-26 Skill proof | 52 | 25 | 0 | 2 | 1 | 0 | 24 | 48% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
+| m-26 Skill proof | 52 | 25 | 0 | 2 | 2 | 0 | 23 | 48% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
 | m-12 Sandboxes and autodeploy | 29 | 28 | 0 | 0 | 0 | 0 | 1 | 97% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-15 Town and economy | 58 | 49 | 0 | 0 | 1 | 0 | 4 | 84% | 2026-12-02 | 15 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-22 Agency, ladder and epics | 46 | 26 | 0 | 0 | 0 | 0 | 15 | 57% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
