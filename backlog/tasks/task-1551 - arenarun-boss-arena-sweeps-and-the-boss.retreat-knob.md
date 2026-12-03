@@ -17,6 +17,8 @@ card: "arenarun"
 branch: agent/arenarun
 lane: next
 ship: dark
+result: "boss.retreat knob (default 0, dark row) added; arena row rebuilt (quest board chunk, full life, duel, try-anyway tapper, scrolls); bug fixed: monster with the player id dropped from targets; 16 cells x 3 seeds run on the lab d2d (not the live game): Paladin clean kills with retreat on 12/12 seed-cells vs 7/12 off; Sorceress no kill at 16/18, retreat on not better than off. Proposal: caster gate not supported at 16, see docs/probes/bossarena-sweep-2026-12-03.md. Not verified in the live game; all rows CHEATED mechanics only."
+evidence: "docs/probes/bossarena-sweep-2026-12-03.md; go test -p 1 ./cmd/d2scenario ./cmd/d2bot ./internal/env ./internal/scenario ./internal/combat"
 owns:
   - "cmd/d2bot/bossstage.go"
   - "cmd/d2bot/bossstage_test.go"
@@ -32,6 +34,7 @@ owns:
   - "internal/scenario/setup.go"
   - "internal/combat/target.go"
   - "internal/combat/affix_test.go"
+  - "cmd/d2scenario/tap.go"
 exclusive:
   - "d2d-lab-binary"
 contracts: []
@@ -49,9 +52,9 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 boss.retreat knob (default 0, dark-launch row, knobs.md) switches the staged retreat
-- [ ] #2 Paladin and Sorceress arena sweeps run, table in docs/probes/bossarena-sweep-2026-12-03.md
-- [ ] #3 readiness level proposal for actgates
+- [x] #1 boss.retreat knob (default 0, dark-launch row, knobs.md) switches the staged retreat
+- [x] #2 Paladin and Sorceress arena sweeps run, table in docs/probes/bossarena-sweep-2026-12-03.md
+- [x] #3 readiness level proposal for actgates
 <!-- AC:END -->
 
 ## Definition of Done
