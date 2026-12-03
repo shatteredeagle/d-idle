@@ -93,6 +93,7 @@
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
+| imbuefix | proposed | - | `internal/town/imbue.go`<br>`internal/town/socket.go`<br>`internal/town/imbue_test.go`<br>`internal/town/sim/`<br>`docs/town.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -195,6 +196,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 56b589aee 12-03 17:30 `Merge agent/imbuefix: imbuefix: imbue and socket proof accept the item on the cursor (d2d keeps it in hand)` (imbuefix)
 - af64920e7 12-03 16:21 `Merge agent/stagefix: Merge branch 'main' into stagefix` (stagefix)
 - 8bea96706 12-03 16:20 `Merge branch 'main' into stagefix` (-)
 - 8837c69f7 12-03 16:16 `Merge agent/splitsave2: splitsave2: allow-list the split save RPC deadline in the gclock test (TASK-1576)` (splitsave2)
@@ -204,5 +206,4 @@
 - 3c8274bdd 12-03 15:49 `Merge agent/winsoak4: Merge branch 'main' into winsoak4` (winsoak4)
 - 2383d5cb9 12-03 15:48 `Merge branch 'main' into winsoak4` (-)
 - 76774ef2d 12-03 15:38 `Merge agent/splitsave: splitsave: owns cmd/d2splits files, card result and evidence` (splitsave)
-- d335a26d3 12-03 15:10 `Merge branch 'main' into splitsave` (-)
 <!-- statusgen:end -->
