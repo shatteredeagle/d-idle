@@ -123,7 +123,24 @@ func TestRealScanAndSweep(t *testing.T) {
 	var reaped = make(chan struct{})
 	go func() { _ = mine.Wait(); close(reaped) }()
 
-	ps := listBundleProcs(data)
+	// The scan reads /proc, which can lag the fork on a loaded runner: poll with a bounded timeout, and say why
+	// when it never shows (the child died, or /proc hides it).
+	var ps []procInfo
+	for deadline := time.Now().Add(10 * time.Second); time.Now().Before(deadline); time.Sleep(20 * time.Millisecond) {
+		if ps = listBundleProcs(data); len(ps) > 0 {
+			break
+		}
+	}
+	if len(ps) == 0 {
+		select {
+		case <-reaped:
+			t.Fatalf("scan: child %d exited early: %v", mine.Process.Pid, mine.ProcessState)
+		default:
+		}
+		exe, e1 := os.Readlink("/proc/" + strconv.Itoa(mine.Process.Pid) + "/exe")
+		_, e2 := os.ReadFile("/proc/" + strconv.Itoa(mine.Process.Pid) + "/environ")
+		t.Fatalf("scan: [] with child %d alive (exe=%q err=%v, environ err=%v)", mine.Process.Pid, exe, e1, e2)
+	}
 	if len(ps) != 1 || ps[0].PID != mine.Process.Pid || ps[0].Name != "d2bot" || ps[0].Start == 0 {
 		t.Fatalf("scan: %+v", ps)
 	}
