@@ -24,7 +24,7 @@ owns:
   - "docs/probes/sorceress-strength-2026-12-03.md"
 exclusive: []
 contracts: []
-result: "see probe doc"
+result: "Opt-in sorceress_normal30_str (5 Vitality to Strength at clvl 11-13, Str 15 by clvl 13) registered with tests and row loadout.sorceress-quests-str-fresh; default unchanged. Three uncheated runs (seeds 13, 12, 11) read: final clvl 20/17/20, deaths 1/6/0; the bot never equips armor (gear advice only) so the table has no effect to measure; no_writes RED on a read-only debug quest show at run end. Recommendation: keep the energy default. Build-specific: Sorceress table data only. Not verified beyond these runs."
 ---
 
 ## Description
