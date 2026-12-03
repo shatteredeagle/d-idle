@@ -21,6 +21,8 @@ owns:
   - "docs/probes/actmetrics.md"
 exclusive: []
 contracts: []
+result: "d2scenario acts prints per-act segment rows from results.json plus bot log; boss_killed assert kind. Checked on the 3 palproof3 logs (single act 1, time_cap, deaths and clvl match the proof doc) and synthetic Paladin-like and Sorceress-like fixtures; not verified live (no real act-change or boss-kill log exists yet). vet and go test -short -p 1 of internal/scenario and cmd/d2scenario, tools/ci/check.sh ok."
+evidence: "docs/probes/actmetrics.md"
 ---
 
 ## Description
