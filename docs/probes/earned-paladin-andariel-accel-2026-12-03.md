@@ -1,6 +1,6 @@
 # Earned Paladin to Andariel, accelerated lockstep, seed 13, 2026-12-03 (card earnedandy)
 
-> status: current, ONE seed, run stopped by me at game minute 1127 of 3000 (about 72 min wall) because the hero had plateaued with the Andariel gate failing for a data-visible reason (section 4). Tags: V = read this run from the bot log, board snapshots and cheats file (`~/d2d-lab/earnedandy/out-loadout.earnedandy-fresh` on the worker host), S = derived, U = not shown. Follows [andariel-earned-retreat-2026-12-03.md](andariel-earned-retreat-2026-12-03.md).
+> status: current, ONE seed, run stopped by me at game minute 1127 of 3000 (about 72 min wall) because the hero had plateaued with the Andariel gate failing for a data-visible reason (section 4). Tags: V = read this run from the bot log, board snapshots and cheats file (`<lab dir>/earnedandy/out-loadout.earnedandy-fresh` on the worker host), S = derived, U = not shown. Follows [andariel-earned-retreat-2026-12-03.md](andariel-earned-retreat-2026-12-03.md).
 
 ## 1. Setup (V)
 - Acceleration: the Proving Ground lockstep d2d (one tick = 40 ms game time, docs/d2d-tick-rate.md); no extra knob. Measured 1127 game minutes in 72 min wall = about 15.6x (early minutes slower, about 4x; later 13 to 20x) at load 6 to 8, nice 19.
@@ -20,7 +20,7 @@ Derived, not emitted: the bot has no split emitter. Method: a split is the first
 | Countess | skipped (`ready`, never started) | | | | | | | | | |
 | Andariel | not attempted (`available`, never started) | | | | | | | | | |
 
-Hard to derive: no per-quest done event in the bot log, only board snapshots; kills "since" are differences of one cumulative counter; "restarts" is the d2d's restart counter, not boss parks. Snapshots of the save at each split were copied by hand while the run was live (the d2d rewrites its save about every minute, so the copy can lag the split by that): `~/d2d-lab/earnedandy/snap/den_of_evil` (taken at game minute about 59, late) and `.../sisters_burial_grounds` (about 185), files `Pgloadoutep13.{d2s,key,ma0,map}`; label EARNED. The cold dir of tools/env.sh is not mounted on this host, so nothing is in it (the splits tooling should copy them).
+Hard to derive: no per-quest done event in the bot log, only board snapshots; kills "since" are differences of one cumulative counter; "restarts" is the d2d's restart counter, not boss parks. Snapshots of the save at each split were copied by hand while the run was live (the d2d rewrites its save about every minute, so the copy can lag the split by that): `<lab dir>/earnedandy/snap/den_of_evil` (taken at game minute about 59, late) and `.../sisters_burial_grounds` (about 185), files `Pgloadoutep13.{d2s,key,ma0,map}`; label EARNED. The cold dir of tools/env.sh is not mounted on this host, so nothing is in it (the splits tooling should copy them).
 
 ## 3. Per-act segments (V)
 Act 1 only (area trail max 35, Tower Cellar, never Act 2). Game minute: clvl / deaths total / potions used / gold: 60: 6 / 0 / 37 / 480; 186: 11 / 1 / 118 / 921; 301: 13 / 1 / 159 / 2750; 501: 17 / 1 / 401 / 2780; 701: 19 / 1 / 591 / 3332; 901: 20 / 1 / 775 / 3602; 1127: 20 / 1 / 931 / 3231. One death (before minute 186), 16 d2d restarts. Entry minute 0, no exit.

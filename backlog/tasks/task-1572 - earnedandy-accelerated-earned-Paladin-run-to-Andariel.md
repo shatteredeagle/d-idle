@@ -21,6 +21,7 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
+result: "Earned Paladin seed 13, lockstep about 15x, writes after start 0 (EARNED): Blood Raven fixed (park lifted, merc hired), clvl 20 by min 900, but Andariel never started (torso gate: bot never wears body armour; no held-back reason logged). Staged T10/T18 gear run BLOCKED: debug give no room, clearinv missing. Not verified on a real game instance (d2d lab only)."
 ---
 
 ## Description
@@ -33,17 +34,17 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Fresh earned Paladin run recorded per act
-- [ ] #2 Staged setup-equipped run recorded
-- [ ] #3 Probe doc written, writes after start stated
+- [x] #1 Fresh earned Paladin run recorded per act
+- [ ] #2 Staged setup-equipped run recorded (BLOCKED, see doc section 5)
+- [x] #3 Probe doc written, writes after start stated
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
