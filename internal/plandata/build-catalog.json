@@ -1255,6 +1255,10 @@
   {
    "table": "sorceress_normal30_vit",
    "reason": "opt-in Vitality-first stats variant of sorceress_normal30 (the default until 2026-12-02; card sorcenergy2); not a player build"
+  },
+  {
+   "table": "sorceress_normal30_atk",
+   "reason": "opt-in Fire Ball attack table for the Andariel window (Fire Bolt to clvl 11, then Fire Ball, no Static Field, all Vitality; card sorcatk, docs/research/sorceress-andariel-damage-plan-2026-12-04.md); not a player build"
   }
  ]
 }
