@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"sync"
 	"time"
 )
@@ -34,7 +35,10 @@ type Encounter struct {
 	Class   string `json:"class,omitempty"`
 	Style   string `json:"style,omitempty"`
 	Enabled bool   `json:"enabled"`
-	Stage   Stage  `json:"stage"`
+	// OnByDefault makes the row effective with knob boss.retreat at 0; with the knob at 1 every enabled row is. The class
+	// default lives here, as data, not in Go (user decision 2026-12-03: retreat on for the Paladin only).
+	OnByDefault bool  `json:"onByDefault,omitempty"`
+	Stage       Stage `json:"stage"`
 	// PortalBeforePull: open a town portal at the staging point before the boss is looked for.
 	PortalBeforePull bool `json:"portalBeforePull"`
 	// Retreat is what a hurt hero does: "portal" walks back to the stage and takes the portal (town heal, potion refill,
@@ -184,7 +188,7 @@ func pickEncounter(boss string, h Hero) (Encounter, bool, error) {
 	}
 	best, bestN := Encounter{}, -1
 	for _, e := range encAll {
-		if e.Boss != boss {
+		if !strings.EqualFold(e.Boss, boss) {
 			continue
 		}
 		if n := e.specificity(h); n > bestN {
@@ -194,6 +198,13 @@ func pickEncounter(boss string, h Hero) (Encounter, bool, error) {
 	return best, bestN >= 0, nil
 }
 
+// RetreatOn reports whether the staged retreat runs for the boss and hero: the picked row is enabled and either the knob
+// forces every row on (force) or the row is on by default.
+func RetreatOn(boss string, h Hero, force bool) bool {
+	e, ok, err := pickEncounter(boss, h)
+	return err == nil && ok && e.Enabled && (force || e.OnByDefault)
+}
+
 // encounter picks the enabled row for the script and hero, nil when none; a broken data file is noted and ignored.
 func (r *runner) encounter(h Hero) *Encounter {
 	e, ok, err := pickEncounter(r.s.Name, h)
@@ -201,7 +212,7 @@ func (r *runner) encounter(h Hero) *Encounter {
 		r.note("encounter data: %v", err)
 		return nil
 	}
-	if !ok || !e.Enabled {
+	if !ok || !e.Enabled || !(r.o.RetreatForce || e.OnByDefault) {
 		return nil
 	}
 	if e.Stage.Area != 0 && e.Stage.Area != r.s.Arena {
