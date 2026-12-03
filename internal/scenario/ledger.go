@@ -19,9 +19,10 @@ const LedgerVersion = 1
 // could not reach in this run (warped, given, hand-set); IMPOSSIBLE a state the game cannot hold. CHEATED and IMPOSSIBLE
 // results are mechanics evidence only (docs/probes/test-characters.md rules).
 const (
-	SetupEarned     = "EARNED"
-	SetupSetup      = "SETUP"
-	SetupCheated    = "CHEATED"
+	SetupEarned  = "EARNED"
+	SetupSetup   = "SETUP"
+	SetupCheated = "CHEATED"
+	// SetupEquipped (SETUP-EQUIPPED) is declared in geartier.go: the fixed gear tier written before the start, nothing else.
 	SetupImpossible = "IMPOSSIBLE"
 	// SetupUnbuilt is the tag of a BLOCKED run whose setup could not even be built (no tags to reduce), and
 	// ProvMissing stands for a binary that was not there to hash. Both are valid on a BLOCKED line only: the
@@ -93,6 +94,8 @@ func SetupTag(tags []string) string {
 		return SetupImpossible
 	case has[SetupCheated]:
 		return SetupCheated
+	case has[SetupEquipped]:
+		return SetupEquipped
 	case has[SetupEarned]:
 		return SetupEarned
 	case has["SETUP-ONLY"], has[SetupSetup]:
@@ -136,6 +139,9 @@ func NewLedgerRecord(r Result, c LedgerCtx) (LedgerRecord, error) {
 	rec.FromSave, rec.SaveRun, rec.SavePort = r.FromSave, r.SaveRun, r.SavePort
 	rec.SaveSHA, rec.SaveProv = r.SaveSHA256, r.SaveProv
 	rec.Cut = strings.Contains(r.Reason, "cut before its virtual budget")
+	if rec.Setup == SetupEquipped && r.State != nil && r.State.Source != "none" && r.State.WritesAfterStart > 0 {
+		rec.Setup = SetupCheated // a write after the start ends the claim: gear before runstart, nothing after
+	}
 	rec.Run = fmt.Sprintf("%s/%s", c.Job, r.Key())
 	return rec, rec.Validate()
 }
@@ -158,6 +164,14 @@ func (l LedgerRecord) Validate() error {
 	}
 	if l.Setup == SetupEarned && l.WritesN != nil && *l.WritesN > 0 {
 		return fmt.Errorf("ledger line refused: EARNED with %d writes after the start (a written hero is CHEATED)", *l.WritesN)
+	}
+	if l.Setup == SetupEquipped {
+		switch {
+		case l.Verdict != Blocked && (l.WritesN == nil || *l.WritesN != 0):
+			return fmt.Errorf("ledger line refused: SETUP-EQUIPPED needs writes_after_start recorded and 0 (gear before the start, nothing after)")
+		case GearTierOf(l.SetupTags) == "" && l.FromSave == "":
+			return fmt.Errorf("ledger line refused: SETUP-EQUIPPED without a %s tag or a setup-equipped from_save", GearTierTagPrefix+"<class>/T<n>")
+		}
 	}
 	if l.FromSave != "" {
 		switch {
@@ -250,7 +264,7 @@ func StatusDoc(recs []LedgerRecord, branch string) string {
 	} else {
 		fmt.Fprintf(&b, "Branch filter: `%s`.\n\n", branch)
 	}
-	b.WriteString("CHEATED and IMPOSSIBLE rows are mechanics evidence only. `flips` counts same-binary verdict or assertion-digest changes (flake events).\n\n")
+	b.WriteString("CHEATED and IMPOSSIBLE rows are mechanics evidence only. SETUP-EQUIPPED rows (the fixed gear tier of ADR 0033, `gear_tier=` in the setup tags) are reported as \"kills X wearing the fixed <class>/T<n> kit (setup-equipped)\", never as uncheated, and never speak for a release. `flips` counts same-binary verdict or assertion-digest changes (flake events).\n\n")
 	b.WriteString("| scenario | class | verdict | setup | runs | flips | D1 | bot | host | latest run |\n|---|---|---|---|---|---|---|---|---|---|\n")
 	for _, k := range keys {
 		r := last[k]

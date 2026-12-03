@@ -66,8 +66,8 @@ func FromEnv(getenv func(string) string, fallbackVersion, goos, goarch string, v
 	}
 	running := fallbackVersion
 	if b, err := os.ReadFile(filepath.Join(bundle, "VERSION")); err == nil {
-		if first, _, _ := strings.Cut(string(b), "\n"); strings.TrimSpace(first) != "" {
-			running = strings.TrimSpace(first)
+		if v := ParseVersionFile(b); v != "" {
+			running = v
 		}
 	}
 	if goarch == "amd64" {

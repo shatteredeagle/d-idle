@@ -1,0 +1,357 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Package Dependency Graph (code analysis)",
+  "subtitle": "Code analysis, Archify 3.3.4, 2026-12-02. Generated from the Go import graph of the public repository (3,317 files, 241 modules); reduced view: top modules by fan-in plus fan-out, strongest edges only.",
+  "output": "didle-code-deps.html",
+  "quality_profile": "showcase",
+  "feedback_links": false
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "internal_env",
+   "type": "messagebus",
+   "label": "internal/env",
+   "sublabel": "31 files, 1799 loc"
+  },
+  {
+   "id": "internal_combat",
+   "type": "backend",
+   "label": "internal/combat",
+   "sublabel": "68 files, 14021 loc"
+  },
+  {
+   "id": "internal_d2dctl",
+   "type": "messagebus",
+   "label": "internal/d2dctl",
+   "sublabel": "28 files, 6598 loc"
+  },
+  {
+   "id": "internal_leveler",
+   "type": "backend",
+   "label": "internal/leveler",
+   "sublabel": "20 files, 4159 loc"
+  },
+  {
+   "id": "internal_town",
+   "type": "backend",
+   "label": "internal/town",
+   "sublabel": "36 files, 10512 loc"
+  },
+  {
+   "id": "internal_nav",
+   "type": "backend",
+   "label": "internal/nav",
+   "sublabel": "29 files, 7802 loc"
+  },
+  {
+   "id": "internal_data",
+   "type": "database",
+   "label": "internal/data",
+   "sublabel": "20 files, 3690 loc"
+  },
+  {
+   "id": "internal_watch",
+   "type": "frontend",
+   "label": "internal/watch",
+   "sublabel": "110 files, 27143 loc"
+  },
+  {
+   "id": "cmd_d2bot",
+   "type": "external",
+   "label": "cmd/d2bot",
+   "sublabel": "103 files, 18885 loc"
+  },
+  {
+   "id": "internal_d2",
+   "type": "database",
+   "label": "internal/d2",
+   "sublabel": "24 files, 2485 loc"
+  },
+  {
+   "id": "internal_input",
+   "type": "messagebus",
+   "label": "internal/input",
+   "sublabel": "15 files, 1918 loc"
+  },
+  {
+   "id": "internal_bot",
+   "type": "backend",
+   "label": "internal/bot",
+   "sublabel": "102 files, 24945 loc"
+  },
+  {
+   "id": "internal_loot",
+   "type": "backend",
+   "label": "internal/loot",
+   "sublabel": "18 files, 4513 loc"
+  },
+  {
+   "id": "internal_goals",
+   "type": "backend",
+   "label": "internal/goals",
+   "sublabel": "11 files, 2696 loc"
+  },
+  {
+   "id": "internal_launch",
+   "type": "backend",
+   "label": "internal/launch",
+   "sublabel": "29 files, 5147 loc"
+  }
+ ],
+ "connections": [
+  {
+   "id": "e0",
+   "from": "cmd_d2bot",
+   "to": "internal_watch",
+   "label": "4730",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e1",
+   "from": "cmd_d2bot",
+   "to": "internal_bot",
+   "label": "3570",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "internal_bot",
+   "to": "internal_d2",
+   "label": "1704",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "internal_combat",
+   "to": "internal_d2",
+   "label": "1392",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "cmd_d2bot",
+   "to": "internal_combat",
+   "label": "1292",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "cmd_d2bot",
+   "to": "internal_d2",
+   "label": "1032",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e6",
+   "from": "cmd_d2bot",
+   "to": "internal_env",
+   "label": "930",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e7",
+   "from": "internal_bot",
+   "to": "internal_combat",
+   "label": "816",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e8",
+   "from": "internal_town",
+   "to": "internal_d2",
+   "label": "792",
+   "variant": "default"
+  },
+  {
+   "id": "e9",
+   "from": "cmd_d2bot",
+   "to": "internal_data",
+   "label": "660",
+   "variant": "default"
+  },
+  {
+   "id": "e10",
+   "from": "internal_combat",
+   "to": "internal_input",
+   "label": "510",
+   "variant": "default"
+  },
+  {
+   "id": "e11",
+   "from": "cmd_d2bot",
+   "to": "internal_town",
+   "label": "468",
+   "variant": "default"
+  },
+  {
+   "id": "e12",
+   "from": "internal_loot",
+   "to": "internal_d2",
+   "label": "360",
+   "variant": "default"
+  },
+  {
+   "id": "e13",
+   "from": "internal_combat",
+   "to": "internal_data",
+   "label": "320",
+   "variant": "default"
+  },
+  {
+   "id": "e14",
+   "from": "internal_nav",
+   "to": "internal_input",
+   "label": "315",
+   "variant": "default"
+  },
+  {
+   "id": "e15",
+   "from": "cmd_d2bot",
+   "to": "internal_nav",
+   "label": "290",
+   "variant": "default"
+  },
+  {
+   "id": "e16",
+   "from": "internal_leveler",
+   "to": "internal_d2",
+   "label": "288",
+   "variant": "default"
+  },
+  {
+   "id": "e17",
+   "from": "cmd_d2bot",
+   "to": "internal_d2dctl",
+   "label": "280",
+   "variant": "default"
+  },
+  {
+   "id": "e18",
+   "from": "cmd_d2bot",
+   "to": "internal_leveler",
+   "label": "260",
+   "variant": "default"
+  },
+  {
+   "id": "e19",
+   "from": "internal_town",
+   "to": "internal_data",
+   "label": "260",
+   "variant": "default"
+  },
+  {
+   "id": "e20",
+   "from": "internal_town",
+   "to": "internal_input",
+   "label": "255",
+   "variant": "default"
+  },
+  {
+   "id": "e21",
+   "from": "cmd_d2bot",
+   "to": "internal_loot",
+   "label": "252",
+   "variant": "default"
+  },
+  {
+   "id": "e22",
+   "from": "internal_bot",
+   "to": "internal_watch",
+   "label": "220",
+   "variant": "default"
+  },
+  {
+   "id": "e23",
+   "from": "internal_bot",
+   "to": "internal_env",
+   "label": "217",
+   "variant": "default"
+  },
+  {
+   "id": "e24",
+   "from": "internal_nav",
+   "to": "internal_d2",
+   "label": "216",
+   "variant": "default"
+  },
+  {
+   "id": "e25",
+   "from": "cmd_d2bot",
+   "to": "internal_launch",
+   "label": "203",
+   "variant": "default"
+  },
+  {
+   "id": "e26",
+   "from": "cmd_d2bot",
+   "to": "internal_goals",
+   "label": "198",
+   "variant": "default"
+  },
+  {
+   "id": "e27",
+   "from": "internal_bot",
+   "to": "internal_input",
+   "label": "180",
+   "variant": "default"
+  },
+  {
+   "id": "e28",
+   "from": "internal_town",
+   "to": "internal_loot",
+   "label": "180",
+   "variant": "default"
+  },
+  {
+   "id": "e29",
+   "from": "internal_watch",
+   "to": "internal_goals",
+   "label": "176",
+   "variant": "default"
+  },
+  {
+   "id": "e30",
+   "from": "internal_bot",
+   "to": "internal_goals",
+   "label": "165",
+   "variant": "default"
+  },
+  {
+   "id": "e31",
+   "from": "internal_leveler",
+   "to": "internal_data",
+   "label": "160",
+   "variant": "default"
+  },
+  {
+   "id": "e32",
+   "from": "internal_loot",
+   "to": "internal_data",
+   "label": "140",
+   "variant": "default"
+  },
+  {
+   "id": "e33",
+   "from": "internal_nav",
+   "to": "internal_env",
+   "label": "124",
+   "variant": "default"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Reading it",
+   "items": [
+    "Edge label = number of file-level imports between two packages",
+    "Only the strongest edges among the top modules are drawn",
+    "Full graph: 241 modules, 899 edges (not drawn)"
+   ]
+  }
+ ]
+}

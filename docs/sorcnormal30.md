@@ -1,5 +1,6 @@
 # Sorceress normal30 table (TASK-144, card sorcnormal30)
 
+> status: since 2026-12-02 (user decision, card sorcenergy2) `sorceress_normal30` carries the Energy stats (clvl 5-16: vitality 3, energy 2); the Vitality-first table below is the opt-in `sorceress_normal30_vit`. Evidence: docs/research/sorceress-stall-diagnosis-2026-12-02.md.
 > status: since TASK-267 (sorcready2) the table is no longer v3-identical: Warmth at clvl 2, a cold line from clvl 12 (profile `sorceress/cold`), and it is the default of a fresh Sorceress. Current rows and reasons: [sorceress-early.md](sorceress-early.md) section 7. The text below describes the TASK-144 state.
 
 Status: BUILT, offline-tested. NOT verified live.

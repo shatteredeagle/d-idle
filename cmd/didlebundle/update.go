@@ -89,8 +89,7 @@ func (u *updater) client() *didleupdate.Client {
 func (u *updater) installed() string {
 	b, err := os.ReadFile(filepath.Join(u.root, "VERSION"))
 	if err == nil {
-		first, _, _ := strings.Cut(string(b), "\n")
-		if v := strings.TrimSpace(first); v != "" {
+		if v := didleupdate.ParseVersionFile(b); v != "" {
 			return v
 		}
 	}

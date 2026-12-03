@@ -43,6 +43,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0030-operator-quest-control.md](adr/0030-operator-quest-control.md): 0030: Operator quest control without the viewer passcode (local socket, quest verbs only)
 - [0031-synthetic-proof-over-user-look.md](adr/0031-synthetic-proof-over-user-look.md): 0031: Synthetic proof replaces "the user has seen it work live"
 - [0032-standalone-app.md](adr/0032-standalone-app.md): 0032: d.idle ships as a stand-alone app; free Akara respec from plan data
+- [0033-setup-equipped.md](adr/0033-setup-equipped.md): 0033: SETUP-EQUIPPED, a run label for fixed gear tiers
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -212,6 +213,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [pace-and-formulas.md](sme/pace-and-formulas.md): D2 LoD 1.14d pace and formula lookup (Normal Act 1 to Act 2 gate; Paladin and Sorceress)
 - [pace-tables.md](sme/pace-tables.md): Pace tables: human and speedrun reference for soak milestones (classic LoD 1.14d, offline single player)
 - [paladin-auras-2026-11-26.md](sme/paladin-auras-2026-11-26.md): Paladin auras: how they work and what the bot does (2026-11-26) (status: current SME answer to the owner question of 2026-11-26. Tags: V verified (repo doc or code, path given), S...)
+- [paladin-default-review-2026-12-02.md](sme/paladin-default-review-2026-12-02.md): Paladin default plan review (Normal to clvl 30), veteran read, 2026-12-02
 - [play-act-route.md](sme/play-act-route.md): Play patterns 1: a human route through all five acts
 - [play-bot-pitfalls.md](sme/play-bot-pitfalls.md): Play patterns 4: what automation gets wrong in Diablo II, and where our bot differs from a human
 - [play-economy.md](sme/play-economy.md): Play patterns 2: gold, shopping, inventory and town chores
@@ -459,10 +461,14 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [townflip-p5.md](design/townflip-p5.md): townflip: finishing and flipping town.plan (roadmap P5, TASK-972) (status: current (2026-11-26). Runbook and state of the knob `town.plan` stage by stage. Design: town-planner.md;...)
 - [ui-build-ratings-sme-2026-11-22.md](design/ui-build-ratings-sme-2026-11-22.md): Build catalogue: ballpark star thresholds and first-draft ratings (SME, 2026-11-22) (status: current. Answers `docs/design/fable-review-2026-11-22/ui-unification.md` sections D3 and D5 (user decision...)
 - [vault-tabs-2026-11-28.md](design/vault-tabs-2026-11-28.md): Vault tabs: physical grid space, a gold tab shop, affinity, currency tabs and the main-tab filter... (status: DESIGN, 2026-11-28 (card lootspec2, TASK-1186). Nothing here is built. Docs only; no game ran; no Go...)
-- [desktop-app.md](desktop-app.md): Desktop app: d2idle-watch (status: the Go launcher is the FALLBACK; the main desktop app is now `apps/desktop-electron`...)
-- [desktop-electron.md](desktop-electron.md): Desktop app on Electron: d2idle-watch (status: built, not yet run on real desktops (TASK-289 skeleton, TASK-290 tray, autostart, hide-to-tray, update...)
+- [desktop-app.md](desktop-app.md): Desktop app: d2idle-watch (status: RETIRED 2026-12-02. The Go launcher is the main desktop app again; the Electron app is archived...)
+- [desktop-electron.md](desktop-electron.md): Desktop app on Electron: d2idle-watch (status: RETIRED 2026-12-02 (user decision). Moved to archive/desktop-electron.md; code in...)
 - [dev-reset.md](dev-reset.md): Reset the play sandbox to a fresh hero (status: CURRENT. Task: TASK-263 (devreset). Dev tooling for a DEV container such as `d2play-20261108`...)
 - [dev-update.md](dev-update.md): Dev-loop update: new bot builds in a running container, no image rebuild (status: CURRENT. Task: TASK-192 (devupdate). Builds on the merged updater (docs/self-update-release.md,...)
+
+`diagrams/`
+
+- [diagrams/README.md](diagrams/README.md): Architecture diagrams (status: current (card ghpage, 2026-12-02). Fourteen diagrams. Provenance below; tags: V = checked (how is said), U...)
 - [difficulty.md](difficulty.md): Difficulty: Normal -> Nightmare -> Hell (levels, resists, immunities, affixes, detection work list)
 - [diffready.md](diffready.md): Difficulty readiness and the opt-in hop (diffready, diffbaal) (status: current 2026-11-29 (graduated: the knob `bot.diffReadyV2` is gone, the predicate and the opt-in hop are...)
 
@@ -600,6 +606,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [lootrules.md](lootrules.md): Loot rules: one engine for every item decision (TASK-421) (status: design plus the PROTOTYPE (`internal/lootrules/`) WIRED IN SHADOW since wave 1 (cards lootwire-L2 to L4,...)
 - [lootskip.md](lootskip.md): LOOTSKIP: why ground potions were left (card lootskip) (status: current. Source: container log of the sandbox soak (Paladin clvl 10 to 14, build 0.0.261110171517),...)
 - [merc-farm.md](merc-farm.md): Mercenaries and post-campaign farming (research, MERCRESEARCH, 2026-10-29) (status: ARCHIVED 2026-10-31 (doctrim): superseded by docs/merc.md, docs/merc-wire.md, docs/sme/mercenary.md and...)
+- [merc-rehire.md](merc-rehire.md): Merc rehire actor (dark, card hireactor) (status: offline code, ships dark. Policy: `merc.ShouldHire` + knob `merc.rehireRatio` (default 0, docs/knobs.md)....)
 - [merc-revive.md](merc-revive.md): Revive mercenary as a player command (card botmerc, API watch.merc/1) (status: built offline, NOT verified live (2026-11-14). Design: `docs/ui/redesign-2026-11-14/C-orders.md`...)
 - [merc-wire.md](merc-wire.md): Merc wiring (agent MERCWIRE)
 - [merc.md](merc.md): Mercenary policy (internal/merc)
@@ -696,7 +703,14 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `reviews/`
 
+- [boss-fight-review-2026-12-03.md](reviews/boss-fight-review-2026-12-03.md): Boss fight review: Andariel, Paladin and Sorceress, bot versus a veteran Normal player (2026-12-03) (status: review, docs only, nothing applied. Card fableboss (TASK-1528). Read at `origin/main` 4df5b675a. No game...)
+- [palact2data-review-2026-12-03.md](reviews/palact2data-review-2026-12-03.md): Review of agent/palact2data (Act 2 areaxp rows, Paladin Act 2 slices, trigger.acts, plan-step rules)
+- [standalone-security-review-2026-12-03.md](reviews/standalone-security-review-2026-12-03.md): Stand-alone bundle: adversarial security review (2026-12-03) (status: current. Review of `origin/main` at `4df5b675a`. Read-only: no product code was changed, no game was run....)
 - [support-bundle-security-2026-11-15.md](reviews/support-bundle-security-2026-11-15.md): Security review: support bundle upload (branch agent/support, tip 88eecae7b) (status: review of task 542 / card `support` before merge (mergeq #811). Reviewer: Opus, single, offline. Nothing...)
+
+`reviews/weekly/`
+
+- [2026-12-03.md](reviews/weekly/2026-12-03.md): Weekly project review 1: 2026-12-03 (status: current (card weeklyreview, TASK-1531). First of a weekly series. Read-only review: no product code...)
 - [roadmap-fable.md](roadmap-fable.md): Fable roadmap: every recommendation, its state, and what flips it (status: current (card fableroadmap, 2026-11-26; refreshed by card roadmap2 the same day and by card roadmap3 on...)
 - [roamleg.md](roamleg.md): ROAMLEG: a mouth-gate hold is not a failed roam target (status: offline fix, tests pass, verified live in DRILLS23 (docs/probes/drills/README.md): 0 failed legs (was 50),...)
 - [roamspacing.md](roamspacing.md): Roam coverage spacing (TASK-301) (status: CURRENT. Tags: V = measured (log read-only, or the simulator run in this worktree on the worker host), S =...)
@@ -723,7 +737,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sksmoke-tools.md](sksmoke-tools.md): SK drill tools (card sksmoke-a1)
 - [smoke.md](smoke.md): Smoke: a one-line verdict per bot change (TASK-111) (status: built and unit-tested offline (U live: never run on the game yet). It is the regression floor while Gate 2...)
 - [sorceress-early.md](sorceress-early.md): Sorceress early game (clvl 1 to 12) and friends readiness (TASK-267, sorcready, 2026-11-10) (status: PARTLY SUPERSEDED 2026-11-30 (sorcstd, user decision Option A): the Sorceress cold table no longer has...)
-- [sorcnormal30.md](sorcnormal30.md): Sorceress normal30 table (TASK-144, card sorcnormal30) (status: since TASK-267 (sorcready2) the table is no longer v3-identical: Warmth at clvl 2, a cold line from clvl...)
+- [sorcnormal30.md](sorcnormal30.md): Sorceress normal30 table (TASK-144, card sorcnormal30) (status: since 2026-12-02 (user decision, card sorcenergy2) `sorceress_normal30` carries the Energy stats (clvl...)
 - [staletarget.md](staletarget.md): Stale target area, border-loop bans and blocked journey steps (TASK-398) (status: fix landed on branch agent/staletarget (not deployed; no live run). Tags: V verified (how is said), S...)
 - [stance.md](stance.md): Fight stance (cards stancefix, stancelever) (status: built and tested offline; NOT run in a live game. Tags: V = proven by a test in this tree or by a log...)
 - [standalone-bundle.md](standalone-bundle.md): Stand-alone portable folder, slice 1 (Linux launcher) (status: current (card bundle1, TASK-1407, 2026-11-30). Offline part of slice 1 of...)
@@ -1187,6 +1201,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [act2-stepexec-drill-2026-11-27.md](probes/act2-stepexec-drill-2026-11-27.md): Act 2 step executor drill (card stepexec1, 2026-11-27) (status: current (lab drill of TASK-976 AC #4; docs/design/stepexec-p9.md is the design).)
+- [actmetrics.md](probes/actmetrics.md): Per-act segment metrics for Proving Ground runs (card actmetrics, 2026-12-02) (status: tool and assert merged with the card; numbers below are from the finished Paladin quests proof...)
 - [admission-differential-2026-11-28.md](probes/admission-differential-2026-11-28.md): Admission differential, 2026-11-28 (card admissiondiff) (status: current. Offline only: no game, no soak, no live run. Tags: V = run today in this worktree, U = not verified.)
 - [akara-handin-click-2026-11-27.md](probes/akara-handin-click-2026-11-27.md): Hand in to Akara (Search for Cain): why a click can be a silent no-op (2026-11-27) (status: read-only code diagnosis, nothing run, sandbox untouched. Tags: V = read in the code at main 388dcc3da...)
 - [andariel-gate-recalibration-2026-11-24.md](probes/andariel-gate-recalibration-2026-11-24.md): Andariel gate recalibration: a proposal, nothing applied (2026-11-24)
@@ -1210,6 +1225,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [bot-cpu-2026-11-16.md](probes/bot-cpu-2026-11-16.md): Bot CPU bursts in town walks (card botcpu, 2026-11-16) (status: partial. Offline profile only; the live repair-trip profile is a checklist (section 4). Trigger:...)
 - [bot-cpu-fix-2026-11-16.md](probes/bot-cpu-fix-2026-11-16.md): Bot CPU fixes after the live calm-window profile (2026-11-16) (status: current. Follows docs/probes/bot-cpu-live-2026-11-16.md (Ledger.load 30 percent, DB.IsA 14.5 percent). All...)
 - [bot-cpu-live-2026-11-16.md](probes/bot-cpu-live-2026-11-16.md): Bot CPU on the sandbox, live profile (card botcpulive, 2026-11-16) (status: partial. Calm-window profile captured (V); NO profile inside a burst (the built-in profiler is one-shot,...)
+- [bundle-drill-0.1.2.md](probes/bundle-drill-0.1.2.md): Drill of the published didle-v0.1.2 bundles (2026-12-02) (status: current (card drill012). Drill of the signed rc release `didle-v0.1.2`, both bundles, offline, no Diablo...)
+- [bundle-drill-0.1.3.md](probes/bundle-drill-0.1.3.md): Drill of the draft didle-v0.1.3 bundles (2026-12-02) (status: current (card drill013). Drill of the draft (unpublished) release `didle-v0.1.3`, both bundles, offline,...)
 - [bundle-drill-2026-11-30.md](probes/bundle-drill-2026-11-30.md): Bundle drill, 2026-11-30 (card bundledrill, TASK-1420) (status: RUN DONE (first drill), second drill added at the end (bundledrill3). Tags: V = seen in this drill (how),...)
 - [bundle-windows-drill-2026-12-01.md](probes/bundle-windows-drill-2026-12-01.md): Windows bundle drill on a real Windows 11 PC (2026-12-01) (status: current (card windrill, TASK-1438). First real run of the stand-alone bundle on Windows; closes most U...)
 - [bundle-windows-drill2-2026-12-01.md](probes/bundle-windows-drill2-2026-12-01.md): Windows bundle drill 2 on a real Windows 11 PC (2026-12-01) (status: current (card windrill2, TASK-1444). Second run of the stand-alone bundle on Windows, after the Windows...)
@@ -1321,6 +1338,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [merc-revive-live-checklist.md](probes/merc-revive-live-checklist.md): Merc revive and hire: what is wired, what is not, live checklist (card mercgold) (status: knob `bot.mercReviveUnverified` retired 2026-11-28 (card ledexec): the legacy chore no longer revives and...)
 - [mercbr-2026-11-21.md](probes/mercbr-2026-11-21.md): mercbr: Blood Raven hand-in at Kashya and the free Act 1 merc (2026-11-21) (status: current. Tags: V verified (run named), S secondary, U unverified. Setups are CHEATED (quest word, level,...)
 - [milestone-map-2026-11-29.md](probes/milestone-map-2026-11-29.md): Milestone map 2026-11-29 (TASK-1251) (status: current. The code is the source: `tools/backlog/milestone_map.py` (rules) and...)
+- [monitoring-drill-2026-12-02.md](probes/monitoring-drill-2026-12-02.md): Monitoring drill: `didle status`, `stop`, background start, autostart, notifications (2026-12-02) (status: current (card mondrill, TASK-1516). Real-machine drill of slices 1 and 2 of the tray and monitoring plan...)
 - [morning-briefing-2026-11-28.md](probes/morning-briefing-2026-11-28.md): Morning briefing, 2026-11-28 (status: current at 06:50 EST (card morning, TASK-1138). Docs only: nothing was run against a game or a sandbox....)
 - [nav-pair-proof-2026-11-28.md](probes/nav-pair-proof-2026-11-28.md): Nav pair proof: `nav.warpRead` and `nav.fullGrid` on versus off (2026-11-28) (status: current. Card navproof (TASK-1180). Answers `docs/probes/ledger-review-2026-11-28.md` sections 3.18 and...)
 - [navsoak-compare.md](probes/navsoak-compare.md): navsoak vs navsoak2: paired soak comparison (2026-10-31) (status: analysis of two hidden d2d soaks, read-only. Handoffs: branches agent/navsoak, agent/navsoak2...)
@@ -1361,8 +1379,12 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [paladin-hammer-rerun4-2026-12-01.md](probes/paladin-hammer-rerun4-2026-12-01.md): Paladin Hammerdin late-cheated run, 2026-12-01 (TASK-1460, card paladinhammer4)
 - [paladin-late-proof-2026-11-29.md](probes/paladin-late-proof-2026-11-29.md): Paladin late skills from a played-clone hero, 2026-11-29 (card paladinlate, TASK-1240) (status: current (agent paladinlate, branch agent/paladinlate). Follows paladin-proof-2026-11-29.md section 4 (five...)
 - [paladin-proof-2026-11-29.md](probes/paladin-proof-2026-11-29.md): Paladin demo build proof, 2026-11-29 (cards P0 demo-harness TASK-1221, P1 demo-paladin-scen TASK-1222) (status: current (agent paladinproof, branch agent/paladinproof). Source: the amendment of...)
+- [paladin-quests-long-2026-12-02.md](probes/paladin-quests-long-2026-12-02.md): Paladin quests, long budget (3000 virtual minutes), seeds 13 and 11, 2026-12-02 (card palproof5) (status: two seeds finished, both full 3000 virtual minutes (not cut by wall time). Tags: V = read from the run's...)
+- [paladin-quests-proof-2026-12-02.md](probes/paladin-quests-proof-2026-12-02.md): Paladin with quest taps and the free Rogue, uncheated proof seeds, 2026-12-02 (card palproof3) (status: three seeds (11, 12, 13) finished, all RED; verdict in section 4. Tags: V = read from the run's result...)
 - [paladin-smoke.md](probes/paladin-smoke.md): Paladin smoke (pointer) (status: current. The results of TASK-142 are in `docs/paladinsmoke.md` (the card's owned file); the run scripts,...)
 - [paladin-tomefix-rerun-2026-11-30.md](probes/paladin-tomefix-rerun-2026-11-30.md): Paladin clone rerun after the tome id fix, 2026-11-30 (card paladintomefix, TASK-1359)
+- [paladin-uncheated-proof-2026-12-02.md](probes/paladin-uncheated-proof-2026-12-02.md): Paladin default plan, uncheated proof seeds, 2026-12-02 (card palproof1) (status: three seeds (11, 12, 13) finished, all RED; verdict in section 4. Tags: V = read in the run's result JSON,...)
+- [paladin-uncheated-proof2-2026-12-02.md](probes/paladin-uncheated-proof2-2026-12-02.md): Paladin default plan, uncheated proof 2 on main after palroute, 2026-12-02 (card palproof2) (status: three seeds (11, 12, 13) finished, all RED on the row's asserts; verdict in section 4. Tags: V = read from...)
 - [panels-live.md](probes/panels-live.md): Live check of the watch panels against real lockstep runs (panelslive) (status: measured 2026-11-08 (EST). Tags: V verified live (how stated), S code reading, U unverified. Evidence is a...)
 - [park-retry-after-release-2026-11-21.md](probes/park-retry-after-release-2026-11-21.md): Park retry after a new release (2026-11-21)
 - [pg-gate-group1-2026-11-21.md](probes/pg-gate-group1-2026-11-21.md): Proving Ground gate, first group (2026-11-21) (status: record of the first rollout group of docs/design/fable-review-2026-11-21/proving-ground-gate.md (owner...)
@@ -1416,7 +1438,9 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sorceress-energy-trial-2026-12-01.md](probes/sorceress-energy-trial-2026-12-01.md): Sorceress energy trial (F1), 2026-12-01 (status: energy run finished (RED on skill asserts, as expected); baseline sorcnew3 finished, numbers final. Card...)
 - [sorceress-newbuild-2026-11-30.md](probes/sorceress-newbuild-2026-11-30.md): Sorceress proof on the new build, 2026-11-30 (card sorcnew, TASK-1411) (status: RUN DONE AND READ (one seed, RED judged, see section 4). Tags: V = read on the worker host or in the repo,...)
 - [sorceress-proof-2026-11-29.md](probes/sorceress-proof-2026-11-29.md): Sorceress example proof, 2026-11-29 (card P3, demo-sorc-scen TASK-1231, demo-sorc-promote TASK-1232) (status: current (agents sorcproof and sorcproof2, branches agent/sorcproof and agent/sorcproof2; the judged runs...)
+- [sorceress-quests-proof-2026-12-02.md](probes/sorceress-quests-proof-2026-12-02.md): Sorceress with quest-board taps and the live mercenary, 2026-12-02 (card sorcproof4) (status: seed 12 pair finished and judged; seed 13 pair NOT run (the first pair ended 15:17 EST, past the 14:00...)
 - [sorceress-rerun3-2026-12-01.md](probes/sorceress-rerun3-2026-12-01.md): Sorceress proof rerun 3, 2026-12-01 (card sorcnew3) (status: RUN FINISHED 09:55 EST (rc 0, RED on skill asserts); results in section 4. Tags: V = read on the worker...)
+- [sorceress-seed13-2026-12-02.md](probes/sorceress-seed13-2026-12-02.md): Sorceress energy variant, second seed (13), 2026-12-02 (card sorcseed13) (status: both runs finished, judged. Tags: V = read from the result JSON or the bot log of the run, S = reading of...)
 - [stepgrounds-fork-request.md](probes/stepgrounds-fork-request.md): Fork request card: verbs the step proving grounds are missing (card stepgrounds, 2026-11-23) (status: F1 and F2 DONE in devp25 stepverbs (2026-11-23, V proofs in the devp25 doc and docs/probes/stepgrounds.md...)
 - [stepgrounds-stand.md](probes/stepgrounds-stand.md): Smith stand click, why the scenario was RED (toolstrade38, 2026-11-23)
 - [stepgrounds.md](probes/stepgrounds.md): Step-level proving grounds (card stepgrounds, 2026-11-23) (status: current. Tags: V verified by a named run or probe, U unverified. Every setup is CHEATED (lab verbs,...)
@@ -1580,6 +1604,15 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [INDEX-20261030.md](archive/INDEX-20261030.md): docs/INDEX.md (hand-written map, 2026-10-30) (status: archived 2026-11-05. Superseded by the generated ../INDEX.md (by area) and ../START-HERE.md. Kept for its...)
 - [archive/README.md](archive/README.md): docs/archive
 - [deathautopsy.md](archive/deathautopsy.md): Death autopsy: G1 attempts 11 to 13 (2026-10-29)
+- [desktop-electron-research.md](archive/desktop-electron-research.md): Desktop launcher on Electron: design and decision (status: RETIRED 2026-12-02 (archived; see docs/research/tray-monitoring-plan-2026-12-02.md). Earlier status:...)
+- [desktop-electron.md](archive/desktop-electron.md): Desktop app on Electron: d2idle-watch (status: RETIRED 2026-12-02 (archived; see docs/research/tray-monitoring-plan-2026-12-02.md). Earlier status:...)
+
+`archive/desktop-electron/`
+
+- [desktop-electron/README.md](archive/desktop-electron/README.md): README
+
+`archive/`
+
 - [goals-catalog.md](archive/goals-catalog.md): Goal catalog: short-term objectives (research, docs only)
 - [liveruns-briefs.md](archive/liveruns-briefs.md): Agent briefs for the live batches (paste as the `prompt` of an Agent call with `subagent_type: "d2-live"`)
 - [merc-farm.md](archive/merc-farm.md): Mercenaries and post-campaign farming (research, MERCRESEARCH, 2026-10-29) (status: ARCHIVED 2026-10-31 (doctrim): moved here from its old path (a stub remains there). The status line below...)
@@ -1670,6 +1703,6 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [CONTRIBUTORS.md](../CONTRIBUTORS.md): Contributors
 - [GLOSSARY.md](../GLOSSARY.md): d.idle (d2lod-bot)
 - [PLAN.md](../PLAN.md): d2lod-bot: plan
-- [/README.md](../README.md): d2lod-bot (d.idle)
+- [/README.md](../README.md): d.idle
 
 <!-- END GENERATED INDEX -->

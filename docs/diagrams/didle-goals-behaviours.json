@@ -1,0 +1,224 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "Goal Manager and Behaviours",
+  "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/digest/bot-loop-goals.md, combat.md, town-economy-loot.md.",
+  "output": "didle-goals-behaviours.html",
+  "quality_profile": "showcase",
+  "feedback_links": false
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "camp",
+   "type": "backend",
+   "label": "Campaign",
+   "sublabel": "internal/campaign"
+  },
+  {
+   "id": "gm",
+   "type": "backend",
+   "label": "goals.Manager",
+   "sublabel": "goal chain + events"
+  },
+  {
+   "id": "goal",
+   "type": "backend",
+   "label": "Goals",
+   "sublabel": "reach level, boss runs"
+  },
+  {
+   "id": "runner",
+   "type": "backend",
+   "label": "bot.Runner",
+   "sublabel": "one action per step"
+  },
+  {
+   "id": "decide",
+   "type": "backend",
+   "label": "decide",
+   "sublabel": "rules + catalogue"
+  },
+  {
+   "id": "leveler",
+   "type": "backend",
+   "label": "leveler",
+   "sublabel": "area choice, levelplan"
+  },
+  {
+   "id": "nav",
+   "type": "backend",
+   "label": "nav",
+   "sublabel": "routes, waypoints"
+  },
+  {
+   "id": "combat",
+   "type": "backend",
+   "label": "combat",
+   "sublabel": "fighter, cast loop"
+  },
+  {
+   "id": "town",
+   "type": "backend",
+   "label": "town",
+   "sublabel": "chores, trips, rebuy"
+  },
+  {
+   "id": "loot",
+   "type": "backend",
+   "label": "loot",
+   "sublabel": "pickit, pickup"
+  },
+  {
+   "id": "quest",
+   "type": "backend",
+   "label": "quest + questboard",
+   "sublabel": "stored runs, accept chain"
+  },
+  {
+   "id": "merc",
+   "type": "backend",
+   "label": "merc",
+   "sublabel": "hire policy, auras"
+  },
+  {
+   "id": "env",
+   "type": "messagebus",
+   "label": "env",
+   "sublabel": "backend-agnostic reads/acts"
+  }
+ ],
+ "connections": [
+  {
+   "id": "a",
+   "from": "camp",
+   "to": "gm",
+   "variant": "default",
+   "label": "feeds goals"
+  },
+  {
+   "id": "b",
+   "from": "goal",
+   "to": "gm",
+   "variant": "default",
+   "label": "registers"
+  },
+  {
+   "id": "c",
+   "from": "gm",
+   "to": "runner",
+   "variant": "emphasis",
+   "label": "current goal"
+  },
+  {
+   "id": "d",
+   "from": "runner",
+   "to": "decide",
+   "variant": "default",
+   "label": "choose action"
+  },
+  {
+   "id": "e",
+   "from": "decide",
+   "to": "leveler",
+   "variant": "default",
+   "label": "where to level"
+  },
+  {
+   "id": "f",
+   "from": "runner",
+   "to": "nav",
+   "variant": "default",
+   "label": "walk"
+  },
+  {
+   "id": "g",
+   "from": "runner",
+   "to": "combat",
+   "variant": "default",
+   "label": "fight"
+  },
+  {
+   "id": "h",
+   "from": "runner",
+   "to": "town",
+   "variant": "default",
+   "label": "chores"
+  },
+  {
+   "id": "i",
+   "from": "runner",
+   "to": "loot",
+   "variant": "default",
+   "label": "pick up"
+  },
+  {
+   "id": "j",
+   "from": "runner",
+   "to": "quest",
+   "variant": "default",
+   "label": "quest verbs"
+  },
+  {
+   "id": "k",
+   "from": "town",
+   "to": "merc",
+   "variant": "default",
+   "label": "hire / revive"
+  },
+  {
+   "id": "l",
+   "from": "combat",
+   "to": "env",
+   "variant": "dashed",
+   "label": "state + input"
+  },
+  {
+   "id": "m",
+   "from": "nav",
+   "to": "env",
+   "variant": "dashed"
+  },
+  {
+   "id": "n",
+   "from": "town",
+   "to": "env",
+   "variant": "dashed"
+  },
+  {
+   "id": "o",
+   "from": "runner",
+   "to": "gm",
+   "variant": "security",
+   "label": "Death goal event"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Behaviour packages",
+   "wraps": [
+    "nav",
+    "combat",
+    "town",
+    "loot",
+    "quest",
+    "merc"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Rules",
+   "items": [
+    "Run goroutine acts; goal chain decides what",
+    "Fighter.Died is the one death transition; the bot emits the Death goal",
+    "Class and build specifics are data, never Go literals"
+   ]
+  }
+ ]
+}
