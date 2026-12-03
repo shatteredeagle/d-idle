@@ -30,4 +30,23 @@ The published 0.1.3 Linux launcher has NO `--background`, `status`, `stop`, `ope
 
 ## F4, reused or stale pid (V, nearest equivalent)
 
-See the section below (filled from the F4 script run in a copy of the drill folder).
+0.1.3 has no `status`, no heartbeat and no background start, so the F4 trigger (a stale `state.json` with a reused pid blocking `--background`) cannot occur in this release; what was run is the same situation by hand, in a copy of the drill folder (own data copy, same hero):
+
+| Step | Result | Tag |
+|---|---|---|
+| A. `state.json` with pid 1 and an old date, no launcher, plain `didle` start | starts normally; the file is rewritten with the new launcher's pid; no "already running" (0.1.3 decides by the data-folder lock only) | V (`f4.log`) |
+| B. `kill -9` of the launcher after 60 s of play | at +20 s: d2dview and d2d gone, both d2bot processes (the bot and its helper) still alive; `state.json` still names the dead launcher pid; at +60 s a NEW d2d (new pid) is running under the surviving d2bot, i.e. the orphaned bot keeps playing and restarts its engine. The bot does not get the "Pdeathsig, save and quit" the docs describe, or it did not act on it within 60 s | V (`ps` by exe path), U which part of the orphan handling differs from main |
+| C. start again (no arguments) with the orphan bot still alive | the new launcher starts (lock was free), 40 s later the process list shows only the new launcher's own four processes: the orphans are gone, the sweep or the old bot's exit ended them; no second engine on the save | V |
+| After a normal stop | process list of the copy empty | V |
+
+So on 0.1.3 the stale-state symptom of F4 does not exist, but a kill -9 leaves a playing orphan bot for at least a minute (U how long without a restart). On main the `didle status` and `stop` commands cover this; not run here.
+
+## Follow-ups (for owners, nothing changed here)
+
+1. Token in `d2bot.log` line 9 and in the launcher console when stdout is a file: the redaction filter missed the "watch: token created in ...; open ...?t=" line (0.1.3). The fix is in main per the docs (launcher hides the link when stdout is not a terminal); check that `d2bot.log` is also clean in the next release.
+2. d2bot logs 15k times "combat no bound attack skill, swinging the basic attack" and 11k "last line repeated" in 8 h; the log grows about 1.8 MB/h with no rotation, so a month is about 1.3 GB (U, not run).
+3. The next soak should run the release that has `--background`, `status` and `stop`, and sample `didle status --json`.
+
+## Cleanup (V)
+
+Scratch folder deleted (it held the token); `tools/agentreap.sh linsoak` and `--list`: nothing left; no didle, d2bot, d2dview or d2d of the bundle running; no instance i0 or other instance touched.
