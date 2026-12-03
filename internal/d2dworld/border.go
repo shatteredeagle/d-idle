@@ -120,22 +120,41 @@ func placeLinked(own Placement, places []Placement, near []Near) []Placement {
 		if have[n.Level] || n.Level == own.Level {
 			continue
 		}
-		p := Placement{Level: n.Level, X: own.X + n.DX, Y: own.Y + n.DY}
-		switch {
-		case n.DY < 0 && n.DX > -own.W && n.DX < own.W: // above
-			p.W, p.H = own.W, -n.DY
-		case n.DY == own.H && n.DX > -own.W && n.DX < own.W: // below
-			p.W, p.H = own.W, own.H
-		case n.DX < 0 && n.DY > -own.H && n.DY < own.H: // left
-			p.W, p.H = -n.DX, own.H
-		case n.DX == own.W && n.DY > -own.H && n.DY < own.H: // right
-			p.W, p.H = own.W, own.H
-		default:
-			continue
-		}
-		out = append(out[:len(out):len(out)], p)
+		out = append(out[:len(out):len(out)], linkedHypotheses(own, n)...)
 	}
 	return out
+}
+
+// linkedHypotheses places one linked level against own. Only its origin offset is known, not its size, so the size
+// across the edge is taken from the offset (the DRLG puts linked levels edge to edge) and the extent along the edge is
+// taken from our own. That is wrong when the neighbour is larger than we are and starts beyond our origin: V lab (seed
+// 103, Outer Cloister 27, 56x40, with the Barracks 28 at offset -50,-50 and 50x98) the Barracks lies WEST and covers
+// the whole height, but the offset was read as ABOVE, the real west edge was never scanned and nav answered "no usable
+// gate" (Paladin held-out seed 103, docs/probes/navfix-2026-12-03.md). An offset beyond our origin on both axes (or
+// beyond the far edge on one) can touch either edge, so every possible edge gets a placement reaching over our whole
+// extent. The strip scan keeps only edges whose far side `across` finds open, and adjacent() drops the unproven strips
+// of a level that has a proven one.
+func linkedHypotheses(own Placement, n Near) []Placement {
+	at := func(w, h int) Placement {
+		return Placement{Level: n.Level, X: own.X + n.DX, Y: own.Y + n.DY, W: w, H: h}
+	}
+	switch {
+	case n.DX < 0 && n.DY < 0:
+		return []Placement{at(-n.DX, own.H-n.DY), at(own.W-n.DX, -n.DY)} // left or above
+	case n.DX == own.W && n.DY < 0:
+		return []Placement{at(own.W, own.H-n.DY)} // right
+	case n.DY == own.H && n.DX < 0:
+		return []Placement{at(own.W-n.DX, own.H)} // below
+	case n.DY < 0 && n.DX > -own.W && n.DX < own.W: // above
+		return []Placement{at(own.W, -n.DY)}
+	case n.DY == own.H && n.DX > -own.W && n.DX < own.W: // below
+		return []Placement{at(own.W, own.H)}
+	case n.DX < 0 && n.DY > -own.H && n.DY < own.H: // left
+		return []Placement{at(-n.DX, own.H)}
+	case n.DX == own.W && n.DY > -own.H && n.DY < own.H: // right
+		return []Placement{at(own.W, own.H)}
+	}
+	return nil
 }
 
 // adjacent builds the d2map.Adjacent entries of one level. own and all are layout placements in act tiles; self is the
@@ -145,6 +164,38 @@ func placeLinked(own Placement, places []Placement, near []Near) []Placement {
 // not linked yet. isOpen decides per subtile position inside the level at the shared edge whether the cell across
 // can be walked (nil: trust the inside cell only).
 func adjacent(own Placement, self d2map.Rect, all []Placement, linked map[int]bool, grid *d2map.Grid, across func(side, sx, sy int) bool) (adj, unproven []d2map.Adjacent, pending, unlinked int, notes []string) {
+	// fallback marks the unproven strips (and the pending count) a linked level got only because nothing is open across
+	// one of its hypothesised edges; they are dropped when another edge of the same level has a proven contact.
+	type span struct{ from, to int }
+	fallback := map[int][]span{}
+	defer func() {
+		proven := map[int]bool{}
+		for _, a := range adj {
+			proven[a.LevelNo] = true
+		}
+		if len(proven) == 0 {
+			return
+		}
+		var keep []d2map.Adjacent
+		drop := map[int]bool{}
+		for lvl, spans := range fallback {
+			if !proven[lvl] {
+				continue
+			}
+			pending -= len(spans)
+			for _, sp := range spans {
+				for i := sp.from; i < sp.to; i++ {
+					drop[i] = true
+				}
+			}
+		}
+		for i, u := range unproven {
+			if !drop[i] {
+				keep = append(keep, u)
+			}
+		}
+		unproven = keep
+	}()
 	for _, a := range abut(own, all) {
 		unlinkedNb := linked != nil && !linked[a.p.Level]
 		nb := d2map.Rect{X: self.X + 5*(a.p.X-own.X), Y: self.Y + 5*(a.p.Y-own.Y), W: 5 * a.p.W, H: 5 * a.p.H}
@@ -300,7 +351,9 @@ func adjacent(own Placement, self d2map.Rect, all []Placement, linked map[int]bo
 			// player, so walking there is how the border becomes readable (andariel1: Monastery Gate to Outer Cloister,
 			// log 20261120-230516-0e0d: linked, nothing open across from the arrival point).
 			pending++
+			from := len(unproven)
 			scanInward(&unproven)
+			fallback[a.p.Level] = append(fallback[a.p.Level], span{from, len(unproven)})
 		}
 	}
 	return adj, unproven, pending, unlinked, notes
