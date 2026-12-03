@@ -1,9 +1,11 @@
 package watch
 
 import (
+	"d2lod-bot/internal/plandata"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -43,6 +45,24 @@ console.log(JSON.stringify(out));`
 	} {
 		if !strings.Contains(string(b), strings.ReplaceAll(want, `·`, "·")) {
 			t.Errorf("missing %s in\n%s", want, b)
+		}
+	}
+}
+
+// The quest board's Andariel line (panels/quest-board bossLine) reads the level out of the act gate's own reason text and keys the other
+// needs on the gate codes; this pins the producer to that reading, for a melee and a caster archetype.
+func TestActGateReasonsMatchTheBossLine(t *testing.T) {
+	for _, c := range []struct{ arch, class string }{{"melee", "paladin"}, {"caster", "sorceress"}} {
+		g, err := plandata.ActGateFor(plandata.GateAndariel, "normal", c.arch, c.class)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got := map[string]string{}
+		for _, s := range g.Short(plandata.ActHero{Level: 1, Potions: 0, ResistKnown: false}) {
+			got[s.Code] = s.Text
+		}
+		if !regexp.MustCompile(`level \d+`).MatchString(got["gate_level"]) || got["gate_torso"] == "" || got["gate_potions"] == "" {
+			t.Errorf("%s: gate reasons %v no longer fit the page's reading", c.arch, got)
 		}
 	}
 }
