@@ -90,9 +90,8 @@
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
-| sorcenergy2 | proposed | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
+| sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | palact2 | proposed | - | `tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/paladin-act2-diagnosis-2026-12-02.md`<br>`docs/probes/paladin-quests-long-2026-12-02.md`<br>`backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md` | - |
-| loadouts | proposed | - | `docs/research/` | - |
 | gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
 | actmetrics | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`docs/probes/actmetrics.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
