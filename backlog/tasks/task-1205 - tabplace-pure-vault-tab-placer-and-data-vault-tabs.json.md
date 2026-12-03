@@ -1,7 +1,7 @@
 ---
 id: TASK-1205
 title: 'tabplace: pure vault tab placer and data/vault/tabs.json'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T04:53:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Pure vault tab placer internal/vaultplace (drop chain: affinity and currency claimers in tab order, main-tab filter door, main, plain overflow, nowhere; player chain ends on the shelf; affinity tiers, per-type currency caps, gem and rune stacks of 5 in grid tabs, dry run) and data/vault/tabs.json with its loader; all numbers placeholders (U). Not wired yet (card tabwire). Not verified live: unit and property tests only. Build-specific: nothing; item types come from the caller."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

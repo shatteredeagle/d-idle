@@ -866,6 +866,7 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 	}
 	if f.Unlocks != nil {
 		m.Handle(RevealsRoute, f.Unlocks.RevealsHandler())
+		m.Handle(UnlocksNextRoute, f.Unlocks.NextHandler())
 	}
 	if f.Merc != nil {
 		for _, p := range MercRoutes {
@@ -1062,7 +1063,7 @@ func (h *Hub) heroNow() HeroInfo {
 // TallySection is the return screen's tally section (replaces the placeholder). nil strip: it keeps the placeholder text.
 func TallySection(s *TallyStrip) ReturnSection {
 	return SectionFunc(func(*ReturnData) *SectionView {
-		v := &SectionView{ID: "tally", Title: "Tally", After: true, Placeholder: "Tally is not switched on."}
+		v := &SectionView{ID: "tally", Title: "Tally", After: true, Off: true}
 		if s == nil {
 			return v
 		}

@@ -1,7 +1,7 @@
 ---
 id: TASK-1364
 title: 'routeban: ban check follows the waypoint hop'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T14:04:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "routeBan now skips a non-danger ban (crowd route ban, gate) on a hop the waypoint trip of travelTo jumps over (active waypoint, worth trying), as routeAllowed already did; a walk that really crosses the area, a ban after the jump and a death ban still block. Unit-tested for Sorceress and Paladin (TestRouteBanFollowsTheWaypointHop); not verified live."
 evidence: "docs/research/sorc-clvl16-plateau.md finding 2 (branch agent/sorcplateau): 43 target skipped: the route crosses a banned area lines"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

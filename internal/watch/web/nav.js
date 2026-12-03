@@ -196,6 +196,8 @@
   function startFeed(doc) {
     const load = (name, have) => have ? Promise.resolve() : new Promise((res, rej) => { const s = doc.createElement('script'); s.src = '/watch/' + name; s.onload = res; s.onerror = rej; doc.head.appendChild(s); });
     load('toast.js', g.dToast).then(() => load('alerts-feed.js', false)).catch(() => {});
+    // browser notifications for a death and a new question (notify-tab.js, card notiftray); its one-time ask uses the sheet
+    load('sheet.js', g.dSheet).then(() => load('notify-tab.js', false)).catch(() => {});
   }
 
   // ---- boot (a browser only) ----

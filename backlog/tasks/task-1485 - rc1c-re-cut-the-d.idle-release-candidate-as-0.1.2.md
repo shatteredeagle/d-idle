@@ -1,7 +1,7 @@
 ---
 id: TASK-1485
 title: 'rc1c: re-cut the d.idle release candidate as 0.1.2'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T04:31:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 evidence: "gh api runs/46804173999 head_branch=didle-line-20261202 conclusion=success, artifacts d2d-Linux d2d-Windows d2d-macOS"
 result: "Re-cut as 0.1.2 (seq 3, rc), pinned to fork tag-push run 46804173999 (708d1213, didle-line-20261202, success; artifacts d2d-Linux and d2d-Windows exist, V by gh api); pin-check message now names found vs expected branch. go test -p 1 ./release/... ./internal/didleupdate/ ok. Not verified live (release workflow not run)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

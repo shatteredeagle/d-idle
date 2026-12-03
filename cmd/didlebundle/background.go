@@ -29,6 +29,8 @@ func backgroundArgs(args []string, openBrowser bool) []string {
 		switch a {
 		case "--background", "-background", "--background=true":
 			a = "--console"
+		case "--setup", "-setup", "--setup=true":
+			continue // the answers are saved before the hidden copy starts; it must not ask again
 		}
 		if a == "--console" {
 			if seen {
@@ -50,7 +52,7 @@ func backgroundArgs(args []string, openBrowser bool) []string {
 // startBackground is the starting process's side: if a launcher already runs it only opens the dashboard (a second
 // double-click), else it spawns the hidden child and waits until that child has written state.json.
 func startBackground(d deps, args []string, dataDir string, addOpen, openBrowser bool) int {
-	st := loadStatus(dataDir, d.clock(), d.alive(), filepath.Join(dataDir, "logs"))
+	st := loadStatus(dataDir, d.clock(), d.alive(), d.lockHeld(), filepath.Join(dataDir, "logs"))
 	if st.Running {
 		fmt.Fprintf(d.Stdout, "didle: already running (pid %d)\n", st.PID)
 		if openBrowser {
@@ -93,7 +95,7 @@ func startBackground(d deps, args []string, dataDir string, addOpen, openBrowser
 // cmdOpen is `didle open`: the dashboard in the default browser, with the access token in the address (the way
 // --open does; the token is not printed). It needs a running launcher.
 func cmdOpen(d deps, dataDir string) int {
-	st := loadStatus(dataDir, d.clock(), d.alive(), filepath.Join(dataDir, "logs"))
+	st := loadStatus(dataDir, d.clock(), d.alive(), d.lockHeld(), filepath.Join(dataDir, "logs"))
 	if !st.Running || st.Dashboard == "" {
 		fmt.Fprintf(d.Stderr, "didle: not running (%s); start it first\n", st.Summary)
 		return exitStopped

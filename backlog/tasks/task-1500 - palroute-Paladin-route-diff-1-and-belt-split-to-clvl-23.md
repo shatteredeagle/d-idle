@@ -1,7 +1,7 @@
 ---
 id: TASK-1500
 title: 'palroute: Paladin route diff 1 and belt split to clvl 23'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T11:56:00Z'
@@ -34,6 +34,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Data only, not verified live. Paladin catacombs_late areas [36,35,34,33], forgotten_cellars exit 24 to 22 (other classes' rows unchanged, test TestPaladinRouteDiff1); paladin-normal30-v2 belt_mana_from_clvl 18 to 23, potions-belt.json split 13-22 / 23-30. Candidate 2 left out: it needs Andariel without a merc or poison resist and has no Act 2 slice in the paladin list (untested rows), the doc rates it the largest failure variance and it may be stopped by boss.andarielHold. Build-specific: all of it is the Paladin plan row and the v2 table; data lives in levelplan-normal.json and build-paladin-normal30-v2.json. Flip asserts for the re-proof: share of clvl 15+ minutes in areas 4,5,6 at or below 20 percent (baseline 49 / 36), clvl 19 by minute 800 on seed 13 (baseline 1024), deaths at most 2."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -204,6 +204,8 @@ input.cast-point-lands	Sorceress	18	85	17	-	-	0	7082f744b4fb
 input.skill-select-verb	Paladin	12	55	11	-	-	0	0fa212339796
 loadout.paladin-act1-andariel	Paladin	1	0	0	-	-	0	a2e279945ecc
 loadout.paladin-act2-slices	Paladin	1	0	0	-	-	0	875377db334d
+loadout.paladin-andariel-board	Paladin	1	0	0	-	-	0	44a777a512d7
+loadout.paladin-andariel-board-retreat	Paladin	1	0	0	-	-	0	193b3bc656ea
 loadout.paladin-example-clone	Paladin	1	0	0	-	-	0	c49a698fd11d
 loadout.paladin-example-fresh	Paladin	1	0	0	-	-	0	44a777a512d7
 loadout.paladin-hammerdin-clone	Paladin	1	0	0	-	-	0	9eb311613fcb
@@ -211,6 +213,7 @@ loadout.paladin-hammerdin-fresh	Paladin	1	0	0	-	-	0	ad89b61d7530
 loadout.paladin-quests-fresh	Paladin	1	0	0	-	-	0	44a777a512d7
 loadout.paladin-quests-gear-fresh	Paladin	1	0	0	-	-	0	c03ea3102667
 loadout.paladin-quests-long-fresh	Paladin	1	0	0	-	-	0	44a777a512d7
+loadout.sorceress-atk-andariel-board	Sorceress	1	0	0	-	-	0	847436673f4c
 loadout.sorceress-energy-fresh	Sorceress	1	0	0	-	-	0	b1e3ec4eb216
 loadout.sorceress-example-early	Sorceress	1	0	0	-	-	0	44a777a512d7
 loadout.sorceress-example-fresh	Sorceress	1	0	0	-	-	0	44a777a512d7

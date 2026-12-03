@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"sync"
 	"time"
 )
@@ -27,9 +28,17 @@ type Stage struct {
 // Encounter is the per-boss tactic as data (review boss-fight-review-2026-12-03 G1, G2, G10): no boss or class literal
 // in Go reads it, the runner matches rows to scripts by Script.Name.
 type Encounter struct {
-	Boss    string `json:"boss"`
+	Boss string `json:"boss"`
+	// Class and Style scope a row to a hero: Class is the combat profile's class key (data, internal/combat/classdata),
+	// Style is "melee" (the profile has a melee block) or "caster" (it has none). Empty means any hero. Several rows may
+	// share a boss when they differ in scope; the most specific matching row wins (pickEncounter).
+	Class   string `json:"class,omitempty"`
+	Style   string `json:"style,omitempty"`
 	Enabled bool   `json:"enabled"`
-	Stage   Stage  `json:"stage"`
+	// OnByDefault makes the row effective with knob boss.retreat at 0; with the knob at 1 every enabled row is. The class
+	// default lives here, as data, not in Go (user decision 2026-12-03: retreat on for the Paladin only).
+	OnByDefault bool  `json:"onByDefault,omitempty"`
+	Stage       Stage `json:"stage"`
 	// PortalBeforePull: open a town portal at the staging point before the boss is looked for.
 	PortalBeforePull bool `json:"portalBeforePull"`
 	// Retreat is what a hurt hero does: "portal" walks back to the stage and takes the portal (town heal, potion refill,
@@ -44,6 +53,41 @@ type Encounter struct {
 	// SliceMs shortens the Attack slice so the retreat line is read often enough (one Andariel hit is 17 to 28 percent
 	// of a clvl 11 to 20 hero's life, V review G1 arithmetic).
 	SliceMs int `json:"sliceMs"`
+	// Kite "none" turns the script's kite step off for this fight (a caster without Teleport cannot outrun the boss and
+	// every walk is a lost cast, review G4); empty keeps the script's own kite.
+	Kite string `json:"kite,omitempty"`
+}
+
+// Hero is what a row is matched against: the combat profile's class key and whether it has a melee block.
+type Hero struct {
+	Class string
+	Melee bool
+}
+
+func (h Hero) style() string {
+	if h.Melee {
+		return "melee"
+	}
+	return "caster"
+}
+
+// specificity is 0 for an unscoped row, 1 for a style row, 2 for a class row, -1 when the row does not fit the hero.
+// A row naming both fits only when both match and ranks highest (3).
+func (e Encounter) specificity(h Hero) int {
+	n := 0
+	if e.Style != "" {
+		if e.Style != h.style() {
+			return -1
+		}
+		n++
+	}
+	if e.Class != "" {
+		if e.Class != h.Class {
+			return -1
+		}
+		n += 2
+	}
+	return n
 }
 
 // Validate checks an enabled row; stubs may be partial.
@@ -53,6 +97,16 @@ func (e Encounter) Validate() error {
 	}
 	if e.Stage.At != "arrival" && e.Stage.At != "point" {
 		return fmt.Errorf("encounter %s: stage.at %q (want arrival or point)", e.Boss, e.Stage.At)
+	}
+	switch e.Style {
+	case "", "melee", "caster":
+	default:
+		return fmt.Errorf("encounter %s: style %q (want melee, caster or empty)", e.Boss, e.Style)
+	}
+	switch e.Kite {
+	case "", "none":
+	default:
+		return fmt.Errorf("encounter %s: kite %q (want none or empty)", e.Boss, e.Kite)
 	}
 	if !e.Enabled {
 		return nil
@@ -77,11 +131,12 @@ func (e Encounter) Validate() error {
 
 var (
 	encOnce sync.Once
+	encAll  []Encounter
 	encRows map[string]Encounter
 	encErr  error
 )
 
-// Encounters returns the rows by boss name.
+// Encounters returns the unscoped rows (no class, no style) by boss name.
 func Encounters() (map[string]Encounter, error) {
 	encOnce.Do(func() {
 		var f struct {
@@ -91,11 +146,21 @@ func Encounters() (map[string]Encounter, error) {
 			return
 		}
 		encRows = map[string]Encounter{}
+		seen := map[[3]string]bool{}
 		for _, e := range f.Encounters {
 			if encErr = e.Validate(); encErr != nil {
 				return
 			}
-			encRows[e.Boss] = e
+			k := [3]string{e.Boss, e.Class, e.Style}
+			if seen[k] {
+				encErr = fmt.Errorf("encounter %s: two rows with class %q style %q", e.Boss, e.Class, e.Style)
+				return
+			}
+			seen[k] = true
+			encAll = append(encAll, e)
+			if e.Class == "" && e.Style == "" {
+				encRows[e.Boss] = e
+			}
 		}
 	})
 	return encRows, encErr
@@ -115,15 +180,39 @@ type FightTuner interface {
 	BossSurvival(chickenPct int) (restore func())
 }
 
-// encounter picks the enabled row for the script, nil when none; a broken data file is noted and ignored.
-func (r *runner) encounter() *Encounter {
-	rows, err := Encounters()
+// pickEncounter returns the row of the boss that fits the hero best (class over style over unscoped). The winner decides
+// even when it is disabled: a disabled scoped row switches the tactic off for that hero instead of falling through.
+func pickEncounter(boss string, h Hero) (Encounter, bool, error) {
+	if _, err := Encounters(); err != nil {
+		return Encounter{}, false, err
+	}
+	best, bestN := Encounter{}, -1
+	for _, e := range encAll {
+		if !strings.EqualFold(e.Boss, boss) {
+			continue
+		}
+		if n := e.specificity(h); n > bestN {
+			best, bestN = e, n
+		}
+	}
+	return best, bestN >= 0, nil
+}
+
+// RetreatOn reports whether the staged retreat runs for the boss and hero: the picked row is enabled and either the knob
+// forces every row on (force) or the row is on by default.
+func RetreatOn(boss string, h Hero, force bool) bool {
+	e, ok, err := pickEncounter(boss, h)
+	return err == nil && ok && e.Enabled && (force || e.OnByDefault)
+}
+
+// encounter picks the enabled row for the script and hero, nil when none; a broken data file is noted and ignored.
+func (r *runner) encounter(h Hero) *Encounter {
+	e, ok, err := pickEncounter(r.s.Name, h)
 	if err != nil {
 		r.note("encounter data: %v", err)
 		return nil
 	}
-	e, ok := rows[r.s.Name]
-	if !ok || !e.Enabled {
+	if !ok || !e.Enabled || !(r.o.RetreatForce || e.OnByDefault) {
 		return nil
 	}
 	if e.Stage.Area != 0 && e.Stage.Area != r.s.Arena {
@@ -142,15 +231,15 @@ func (r *runner) stagePoint() Pt {
 
 // stageUp opens the staging portal before the pull.
 func (r *runner) stageUp(ctx context.Context) error {
-	r.enc = r.encounter()
-	if r.enc == nil || !r.enc.PortalBeforePull {
-		return nil
-	}
-	sg, ok := r.a.(Stager)
 	v, err := r.w.View(ctx)
 	if err != nil {
 		return err
 	}
+	r.enc = r.encounter(Hero{Class: v.Class, Melee: v.Melee})
+	if r.enc == nil || !r.enc.PortalBeforePull {
+		return nil
+	}
+	sg, ok := r.a.(Stager)
 	if !ok || !v.HasTP || r.s.NoTP {
 		r.note("staging portal skipped (stager %v, portal %v)", ok, v.HasTP)
 		return nil
@@ -232,3 +321,6 @@ func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
 	}
 	return false, nil
 }
+
+// noKite reports that the encounter row turns the script kite off.
+func (r *runner) noKite() bool { return r.enc != nil && r.enc.Kite == "none" }

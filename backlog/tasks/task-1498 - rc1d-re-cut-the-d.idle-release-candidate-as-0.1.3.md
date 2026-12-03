@@ -1,7 +1,7 @@
 ---
 id: TASK-1498
 title: 'rc1d: re-cut the d.idle release candidate as 0.1.3'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T11:39:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Re-cut as 0.1.3 (seq 4, rc, min_updatable_from 0.1.0) pinned to fork tag-push run 46873038160 (cbd04ef7, didle-line-20261203). V readelf on d2d-Linux: libSDL3 3.4.16 NEEDs only libm and libc, so linux_abi.system_libs cut to six libs; libs list unchanged. SDL3.txt byte-equal to release-3.4.16. 0.1.2 installs cannot self-update (old VERSION reader), documented. Not verified live (release workflow not run)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

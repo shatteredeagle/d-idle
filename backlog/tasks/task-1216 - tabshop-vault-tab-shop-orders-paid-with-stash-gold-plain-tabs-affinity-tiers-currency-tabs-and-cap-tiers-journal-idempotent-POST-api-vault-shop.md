@@ -3,7 +3,7 @@ id: TASK-1216
 title: >-
   tabshop: vault tab shop orders paid with stash gold (plain tabs, affinity
   tiers, currency tabs and cap tiers), journal, idempotent POST /api/vault/shop
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T06:52:00Z'
@@ -33,6 +33,7 @@ contracts: []
 result: "Built, offline only (not verified live): vaultkeep.Shop sells a plain tab, the next affinity tier, a currency tab and its next cap tier from data/vault/tabs.json prices (U placeholders, no number in Go), paid once through ShopPayer.PayGold (d2dctl.Pay, stash only) after the knob, the vaultshop reveal, measured-run and reserve guards (appetite.Wealth over one upkeep round plus the bot reserve); journal shop.json fsynced per step, order key idempotent; tests kill the order after every step for a grid and a currency tab (go test ./internal/vaultkeep -run TestShop, ./internal/watch -run TestVaultShop). Build-specific: none. Not wired yet: cmd/d2bot must build the Shop (Store, Payer, Upkeep from town.CycleCosts plus BotReserve, Revealed from the ladder row vaultshop, Measured, Confirm, Journal, Log), call Resume at the bot step, and register VaultShopRoute (GET Handler, POST PostHandler); d2dctl.Pay still ledgers the reveal reason for every paygold."
 knob:
   - "loot.vaultTabs"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

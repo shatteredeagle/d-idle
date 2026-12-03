@@ -1,7 +1,7 @@
 ---
 id: TASK-1395
 title: 'catalog-assassin: offline Assassin build catalog'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:21:00Z'
@@ -22,6 +22,7 @@ owns:
 exclusive: []
 contracts: []
 result: "assassin.json: 22 builds, validated with tools/buildcatalog/check.py from agent/catalogtool (ok); sources-assassin.md lists 38 pages read and the blocked or unread pages. Docs only, not verified live. Most sources are D2R and flagged."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

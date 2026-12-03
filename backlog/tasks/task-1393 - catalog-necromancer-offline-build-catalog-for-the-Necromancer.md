@@ -1,7 +1,7 @@
 ---
 id: TASK-1393
 title: 'catalog-necromancer: offline build catalog for the Necromancer'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:17:00Z'
@@ -22,6 +22,7 @@ owns:
 exclusive: []
 contracts: []
 result: "23 Necromancer builds in necromancer.json from Maxroll, Icy Veins, Arreat Summit, PureDiablo, Almar and Games Finder; docs only, not verified live (no game involved); no SCHEMA.md existed so the brief field list was followed."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1079
 title: 'relaunches: reason line per relaunch, refusal-storm top reasons'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T23:25:00Z'
@@ -22,6 +22,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Logging only, knob-free: relaunch reason=<code> cause=<..> Info line at all 7 relaunch sites, minute keys relaunches/relaunchBy, refusal-storm detail top=[..]. Offline, not verified live. Behaviour change (coded park reason for repeated refusals) is a proposal in the report."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1363
 title: 'groom: backlog ranking audit and stage-field proposal'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T14:00:00Z'
@@ -21,6 +21,7 @@ owns:
   - "docs/research/backlog-grooming-2026-11-30.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -30,7 +30,8 @@ func TestBossViewReadsPoisonMonstersDangersAndAntidotes(t *testing.T) {
 		State:  d2.StateInGame,
 		Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 17, Level: 12, Life: 50, MaxLife: 100, States: states, Resist: d2.Resists{Poison: 30}, Mode: 1},
 		Inventory: &d2.Inventory{Items: []d2.Unit{pot(587, 0), pot(9100, 1), pot(9100, 1),
-			{Type: d2.TypeItem, Class: 529, Item: &d2.Item{Where: d2.ContInventory}}}},
+			{Type: d2.TypeItem, Class: 529, Item: &d2.Item{Where: d2.ContInventory}},
+			{Type: d2.TypeItem, Class: 9100, Item: &d2.Item{Where: d2.ContInventory}}}}, // a pack antidote counts (G3)
 		Monsters: []d2.Unit{
 			{ID: 10, Class: 267, X: 120, Y: 100, Mode: 1, Monster: &d2.MonsterInfo{Flags: 1 << 3, UniqueNo: 7, LifePct: 80}},
 			{ID: 11, Class: 1, X: 105, Y: 100, Mode: 1, Monster: &d2.MonsterInfo{Flags: 1 << 4}},
@@ -38,7 +39,7 @@ func TestBossViewReadsPoisonMonstersDangersAndAntidotes(t *testing.T) {
 		Missiles: []d2.Unit{{Class: 217, X: 103, Y: 100}, {Class: 5, X: 1, Y: 1}},
 	}
 	v := g.viewOf(s)
-	if !v.Poisoned || v.PoisonRes != 30 || v.Antidotes != 2 || v.Potions != 1 || !v.HasTP || v.Area != 17 {
+	if !v.Poisoned || v.PoisonRes != 30 || v.Antidotes != 3 || v.Potions != 1 || !v.HasTP || v.Area != 17 {
 		t.Fatalf("view %+v", v)
 	}
 	if len(v.Dangers) != 1 || v.Dangers[0].Kind != "poison-cloud" || v.Dangers[0].Pos != (boss.Pt{X: 103, Y: 100}) {

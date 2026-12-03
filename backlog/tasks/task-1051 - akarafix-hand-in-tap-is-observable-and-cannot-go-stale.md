@@ -1,7 +1,7 @@
 ---
 id: TASK-1051
 title: 'akarafix: hand-in tap is observable and cannot go stale'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T18:31:00Z'
@@ -28,6 +28,7 @@ owns:
 result: "Tap logs queued/served/dropped; stale or timed-out requests leave the mailbox; handin_waiting reason in the API; idle goal serves the tap in town. Offline tests only, not verified live; live drill open. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here."
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

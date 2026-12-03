@@ -3,7 +3,7 @@ id: TASK-314
 title: >-
   uifix: watch panels stuck in the loading state (hero polls starved the
   browser's connections)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-11T18:31:00Z'
@@ -30,6 +30,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Likely cause: connection starvation (video and two event streams hold three of six connections; five panels polled /api/hero, each request built the whole inventory view). Fixed on both sides and tested (blocking-desk Go test, node scheduler test, console smoke in uishots). Not verified on the live sandbox: the browser console and network tab were not available, so the diagnosis is from code and tests."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

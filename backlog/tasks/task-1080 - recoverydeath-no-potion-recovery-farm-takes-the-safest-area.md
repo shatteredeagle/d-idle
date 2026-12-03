@@ -1,7 +1,7 @@
 ---
 id: TASK-1080
 title: 'recoverydeath: no-potion recovery farm takes the safest area'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T23:27:00Z'
@@ -25,6 +25,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Recovery farm with no healing potion limited to monster level <= clvl-3 (admission.json poverty.recoveryFromLevel, data, default-changing); field-entry-no-kit detail carries gold. Offline only, not verified live. Problem 5 cause not reproduced."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

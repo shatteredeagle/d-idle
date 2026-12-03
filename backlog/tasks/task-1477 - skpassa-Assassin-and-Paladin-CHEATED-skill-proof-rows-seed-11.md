@@ -1,7 +1,7 @@
 ---
 id: TASK-1477
 title: 'skpassa: Assassin and Paladin CHEATED skill-proof rows (seed 11)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T17:14:00Z'
@@ -27,6 +27,7 @@ exclusive: []
 contracts: []
 result: "Assassin fireblast row GREEN (Fire Trauma 982 kills, Wake of Fire Sentry 570 traps, Quickness 44 buffs), Paladin hammerdin guide row: Blessed Hammer 827 and Smite 153 kills, Concentration up, Might/Prayer assertions dropped (wrong expectation, not rerun); writes after start 0, CHEATED mechanics only; Holy Shield and Fade/Shadow/Death Sentry not learnable by the tables. Verified live on the lab d2d, one seed."
 evidence: "docs/probes/skill-proof-assassin-paladin-2026-12-01.md"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

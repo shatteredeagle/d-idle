@@ -1,7 +1,7 @@
 ---
 id: TASK-1022
 title: 'necroaudit: Necromancer audit and default table fix'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-26T19:15:00Z'
@@ -25,6 +25,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Audit of the Necromancer written; the default summoner table now names its combat profile (the main attack Corpse Explosion had no key before); not verified live, lab drill rows not rerun in this branch (lab on the worker host was busy)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-985
 title: >-
   agencyp3: Agency P3 and importer: share and import build files, kolbot list
   and
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-26T03:57:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Done offline, not verified live. ReadShared, ImportKolbotBuild, export/import identity test over all shipped plan tables, Paladin+Sorceress kolbot import tests; NIP importer and /api/hero/track not built."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

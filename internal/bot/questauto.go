@@ -61,5 +61,6 @@ func (r *Runner) questResumeInput(snap *d2.Snapshot) questboard.ResumeInput {
 		Recovery:  r.recoveryActive(),
 		LifePct:   snap.Player.Life * 100 / max(snap.Player.MaxLife, 1),
 		LastDeath: died,
+		Level:     r.QuestLevel(),
 	}
 }

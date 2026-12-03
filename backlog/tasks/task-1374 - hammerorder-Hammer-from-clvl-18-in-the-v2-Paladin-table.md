@@ -1,7 +1,7 @@
 ---
 id: TASK-1374
 title: 'hammerorder: Hammer from clvl 18 in the v2 Paladin table'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T16:29:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "EXP + skills.txt, not verified live; verify: Hammer cast in logs and skill block at clvl 20 shows Hammer > 0. Build-specific: only paladin-normal30-v2 data changed (Holy Bolt moved clvl 20 -> 11, Hammer rows 18-21, Holy Fire 16-17 only); power and agency fixtures follow it."
 evidence: "TestPaladinV2HammerFromClvl18 (internal/leveler)"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

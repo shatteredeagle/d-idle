@@ -1,0 +1,213 @@
+{
+ "version": "didle.geartiers/1",
+ "class": "Paladin",
+ "source": "docs/research/fixed-loadouts-rev3-2026-12-04.md (rev 3; items read from the 1.14d tables, determinism by base code checked in that doc)",
+ "note": "Rev 3 proposal for data/gearTiers/paladin.json. Only items a give by base code and quality makes deterministically (one enabled unique, or one set item, on that base). Quality 5 = set, 7 = unique; quality 0 = white. Quality 5 is not yet proven in the fork: see the verify list in the doc.",
+ "tiers": {
+  "T10": {
+   "clvl": 10,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "scp",
+     "name": "Knell Striker",
+     "quality": 7
+    },
+    {
+     "slot": "lhand",
+     "code": "buc",
+     "name": "Hsarus' Iron Fist",
+     "quality": 5
+    },
+    {
+     "slot": "torso",
+     "code": "qui",
+     "name": "Arctic Furs",
+     "quality": 5
+    },
+    {
+     "slot": "head",
+     "code": "skp",
+     "name": "Skull Cap"
+    },
+    {
+     "slot": "gloves",
+     "code": "lgl",
+     "name": "The Hand of Broc",
+     "quality": 7
+    },
+    {
+     "slot": "feet",
+     "code": "lbt",
+     "name": "Hotspur",
+     "quality": 7
+    },
+    {
+     "slot": "belt",
+     "code": "lbl",
+     "name": "Lenyms Cord",
+     "quality": 7
+    }
+   ],
+   "gaps": [
+    "Rings and amulet (Nagelring, Manald Heal, Angelic Halo/Wings, Nokozan Relic, Eye of Etlich): several uniques/sets share the base code, a give by code is not deterministic; wait for a fork verb that gives a named unique/set item (index).",
+    "Merc hire (Id 6 Prayer from Act 2) and merc gear: no verb gives or equips merc gear; whites only, later"
+   ]
+  },
+  "T18": {
+   "clvl": 18,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "mac",
+     "name": "Crushflange",
+     "quality": 7
+    },
+    {
+     "slot": "lhand",
+     "code": "buc",
+     "name": "Hsarus' Iron Fist",
+     "quality": 5
+    },
+    {
+     "slot": "torso",
+     "code": "qui",
+     "name": "Arctic Furs",
+     "quality": 5
+    },
+    {
+     "slot": "head",
+     "code": "fhl",
+     "name": "Full Helm"
+    },
+    {
+     "slot": "gloves",
+     "code": "lgl",
+     "name": "Death's Hand",
+     "quality": 5
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Hsarus' Iron Heel",
+     "quality": 5
+    },
+    {
+     "slot": "belt",
+     "code": "mbl",
+     "name": "Belt(M)"
+    }
+   ],
+   "gaps": [
+    "Hsarus' Iron Stay (mbl q5 shares the base with Hwanin's Seal): upgrade for the white Belt(M) once a named give exists",
+    "Stealth runeword (Tal+Eth) in a 2-socket body armor: later, no verb makes a runeword",
+    "Rings and amulet (Nagelring, Manald Heal, Angelic Halo/Wings, Nokozan Relic, Eye of Etlich): several uniques/sets share the base code, a give by code is not deterministic; wait for a fork verb that gives a named unique/set item (index).",
+    "Merc hire (Id 6 Prayer from Act 2) and merc gear: no verb gives or equips merc gear; whites only, later"
+   ]
+  },
+  "T24": {
+   "clvl": 24,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "mac",
+     "name": "Crushflange",
+     "quality": 7
+    },
+    {
+     "slot": "lhand",
+     "code": "kit",
+     "name": "Steelclash",
+     "quality": 7
+    },
+    {
+     "slot": "torso",
+     "code": "qui",
+     "name": "Arctic Furs",
+     "quality": 5
+    },
+    {
+     "slot": "head",
+     "code": "fhl",
+     "name": "Duskdeep",
+     "quality": 7
+    },
+    {
+     "slot": "gloves",
+     "code": "lgl",
+     "name": "Death's Hand",
+     "quality": 5
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Hsarus' Iron Heel",
+     "quality": 5
+    },
+    {
+     "slot": "belt",
+     "code": "mbl",
+     "name": "Belt(M)"
+    }
+   ],
+   "gaps": [
+    "Hsarus' Iron Stay: see T18",
+    "Stealth runeword (Tal+Eth) in a 2-socket body armor: later, no verb makes a runeword",
+    "Rings and amulet (Nagelring, Manald Heal, Angelic Halo/Wings, Nokozan Relic, Eye of Etlich): several uniques/sets share the base code, a give by code is not deterministic; wait for a fork verb that gives a named unique/set item (index).",
+    "Merc hire (Id 6 Prayer from Act 2) and merc gear: no verb gives or equips merc gear; whites only, later"
+   ]
+  },
+  "T30": {
+   "clvl": 30,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "mac",
+     "name": "Crushflange",
+     "quality": 7
+    },
+    {
+     "slot": "lhand",
+     "code": "kit",
+     "name": "Steelclash",
+     "quality": 7
+    },
+    {
+     "slot": "torso",
+     "code": "qui",
+     "name": "Arctic Furs",
+     "quality": 5
+    },
+    {
+     "slot": "head",
+     "code": "fhl",
+     "name": "Duskdeep",
+     "quality": 7
+    },
+    {
+     "slot": "gloves",
+     "code": "tgl",
+     "name": "Magefist",
+     "quality": 7
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Hsarus' Iron Heel",
+     "quality": 5
+    },
+    {
+     "slot": "belt",
+     "code": "mbl",
+     "name": "Nightsmoke",
+     "quality": 7
+    }
+   ],
+   "gaps": [
+    "Stealth runeword (Tal+Eth) in a 2-socket body armor: later, no verb makes a runeword",
+    "Rings and amulet (Nagelring, Manald Heal, Angelic Halo/Wings, Nokozan Relic, Eye of Etlich): several uniques/sets share the base code, a give by code is not deterministic; wait for a fork verb that gives a named unique/set item (index).",
+    "Merc hire (Id 6 Prayer from Act 2) and merc gear: no verb gives or equips merc gear; whites only, later"
+   ]
+  }
+ }
+}

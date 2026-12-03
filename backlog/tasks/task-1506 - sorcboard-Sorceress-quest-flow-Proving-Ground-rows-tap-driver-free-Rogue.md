@@ -1,7 +1,7 @@
 ---
 id: TASK-1506
 title: 'sorcboard: Sorceress quest-flow Proving Ground rows (tap driver, free Rogue)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T13:36:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Rows loadout.sorceress-quests-fresh and loadout.sorceress-quests-energy-fresh (T4 nightly, seeds 11-13, driver board-taps) added; golden regenerated; d2scenario smoke clean. Not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

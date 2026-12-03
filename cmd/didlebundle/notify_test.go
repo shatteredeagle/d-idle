@@ -35,7 +35,7 @@ func testNotifier(goos string, p *NotifyPrefs) (*Notifier, *noteRec, *fclock) {
 
 func TestNoticeDefaults(t *testing.T) {
 	var nilPrefs *NotifyPrefs
-	for kind, want := range map[string]bool{"crash": true, "update-ready": true, "hero-died": false, "needs-attention": false, "vault-full": false, "game-files": false, "nope": false} {
+	for kind, want := range map[string]bool{"crash": true, "update-ready": true, "hero-died": true, "needs-attention": true, "vault-full": false, "game-files": false, "nope": false} {
 		if got := nilPrefs.Enabled(kind); got != want {
 			t.Errorf("default %s = %v", kind, got)
 		}
@@ -55,12 +55,12 @@ func TestNoticeDefaults(t *testing.T) {
 
 func TestSettingsNotifyRoundTrip(t *testing.T) {
 	f := filepath.Join(t.TempDir(), "didle.json")
-	in := Settings{Game: "/g", Name: "Zapp", Notify: &NotifyPrefs{Off: false, Events: map[string]bool{"hero-died": true, "vault-full": true}}}
+	in := Settings{Game: "/g", Name: "Zapp", Notify: &NotifyPrefs{Off: false, Events: map[string]bool{"hero-died": false}}}
 	if err := SaveSettings(f, in); err != nil {
 		t.Fatal(err)
 	}
 	out, err := LoadSettings(f)
-	if err != nil || !reflect.DeepEqual(out.Notify, in.Notify) || !out.Notify.Enabled("hero-died") {
+	if err != nil || !reflect.DeepEqual(out.Notify, in.Notify) || out.Notify.Enabled("hero-died") {
 		t.Fatalf("%+v %v", out.Notify, err)
 	}
 	// a file without the key keeps today's defaults
@@ -69,6 +69,10 @@ func TestSettingsNotifyRoundTrip(t *testing.T) {
 	}
 	if b, _ := os.ReadFile(f); strings.Contains(string(b), "notify") {
 		t.Errorf("an unset notify is written: %s", b)
+	}
+	old := Settings{Game: "/g", Name: "Zapp", Notify: &NotifyPrefs{Events: map[string]bool{"vault-full": true}}}
+	if _, err := old.Validate(); err != nil {
+		t.Errorf("a retired kind in an old didle.json is refused: %v", err)
 	}
 	bad := Settings{Game: "/g", Name: "Zapp", Notify: &NotifyPrefs{Events: map[string]bool{"x": true}}}
 	if _, err := bad.Validate(); err == nil {
@@ -120,7 +124,7 @@ func TestNotifierDedupeAndRateLimit(t *testing.T) {
 	if !n.Notify("crash", "2", "t", "b") {
 		t.Error("another key is another event")
 	}
-	if n.Notify("hero-died", "x", "t", "b") {
+	if n.Notify("game-files", "x", "t", "b") {
 		t.Error("an opt-in kind that is off was shown")
 	}
 	clk.Add(7 * time.Hour)
@@ -236,9 +240,6 @@ func TestNotifyCommand(t *testing.T) {
 	}
 	if rc, _, _ := run1("on", "hero-died"); rc != exitOK {
 		t.Fatal(rc)
-	}
-	if rc, _, e := run1("on", "vault-full"); rc != exitOK || !strings.Contains(e, "nothing sends") {
-		t.Errorf("unwired kind: %d %s", rc, e)
 	}
 	set, _ := LoadSettings(filepath.Join(data, "didle.json"))
 	if !set.Notify.Enabled("hero-died") || !set.Notify.Enabled("crash") {

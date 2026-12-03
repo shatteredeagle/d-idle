@@ -1,7 +1,7 @@
 ---
 id: TASK-1413
 title: 'forkaudit: publication audit of the fork rebase-20261130 line'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T22:55:00Z'
@@ -21,6 +21,7 @@ owns:
   - "docs/research/fork-publish-audit-2026-11-30.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

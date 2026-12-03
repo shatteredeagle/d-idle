@@ -1,7 +1,7 @@
 ---
 id: TASK-1430
 title: 'respec1: free respec schema, validation and planner (slice 1, offline)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:01:00Z'
@@ -29,6 +29,7 @@ owns:
   - "docs/design/respec-2026-11-30.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

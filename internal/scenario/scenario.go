@@ -128,6 +128,12 @@ type Pre struct {
 	// Alkor) and a level's objects exist only once their room is up. Needs start field.
 	RoomsUp bool `json:"rooms_up,omitempty"`
 	LifePct int  `json:"life_pct,omitempty"`
+	// ClearSpare kills every monster of the level except those of this MonStats id, after the goto (`debug kill spare <id>`,
+	// V fork source debug_fight.cpp): the boss arena's duel (card arenarun). Needs start field; the run is CHEATED.
+	ClearSpare string `json:"clear_spare,omitempty"`
+	// FullLife refills life to the maximum after the verbs (`debug stat 6`, 24.8 fixed point; U until a live read): a level
+	// or gear setup write leaves the life of the old level (card arenarun: clvl 15 started at 57 of 187).
+	FullLife bool `json:"full_life,omitempty"`
 	// Pack is the pack seed: items given to the backpack (the same as Items with where pack, for scenarios that read
 	// better with the two lists apart).
 	Pack []Item `json:"pack,omitempty"`
@@ -295,6 +301,9 @@ type Trigger struct {
 	// TapQuest names the quest whose board is tapped; empty means the scenario's own quest (a behaviour scenario names it). A comma
 	// list taps those quests in board order, "*" every quest of the board (a campaign stage; the budget bounds the stage).
 	TapQuest string `json:"tap_quest,omitempty"`
+	// TapTry makes the tapper also press the owner's "Try anyway" (verb try, confirmed) on a chunk the board refuses by readiness
+	// (the boss arena tests the fight, not the readiness gate; a measured run never takes the override, V questsapi.go). HTTP tapper only.
+	TapTry bool `json:"tap_try,omitempty"`
 	// TapChunks limits the taps to these chunks of the scenario's quest (empty: every chunk, a whole chain).
 	TapChunks []string `json:"tap_chunks,omitempty"`
 	// API are calls the runner makes on the bot's answer listener, with a scenario-local token, as the viewer would

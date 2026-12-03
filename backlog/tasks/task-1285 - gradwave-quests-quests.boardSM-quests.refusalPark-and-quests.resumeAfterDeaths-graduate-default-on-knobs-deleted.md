@@ -3,7 +3,7 @@ id: TASK-1285
 title: >-
   gradwave-quests: quests.boardSM, quests.refusalPark and
   quests.resumeAfterDeaths graduate default-on, knobs deleted
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:07:00Z'
@@ -57,6 +57,7 @@ knob:
   - "quests.boardSM"
   - "quests.refusalPark"
   - "quests.resumeAfterDeaths"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

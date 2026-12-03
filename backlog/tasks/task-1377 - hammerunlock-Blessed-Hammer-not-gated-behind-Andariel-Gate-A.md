@@ -1,7 +1,7 @@
 ---
 id: TASK-1377
 title: 'hammerunlock: Blessed Hammer not gated behind Andariel (Gate A)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:11:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/research/class-early-game.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

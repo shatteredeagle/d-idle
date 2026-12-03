@@ -39,6 +39,10 @@ One folder, no installer, no Docker. Download from the [release page](https://gi
 | `MANIFEST.json`, `MANIFEST.json.sig` | the release manifest and its signature (checked by the updater) |
 | `SOURCE.txt` | where the source of each shipped binary is |
 
+> **Windows: you will see "Windows protected your PC".** That is expected. The Windows program is not signed yet (signing is a later
+> decision), so Windows SmartScreen does not know it. If you trust the download (check the hash in step 1 first if you want to be sure),
+> click **More info**, then **Run anyway**. The warning appears the first time only. Nothing is installed; delete the folder to remove d.idle.
+
 1. Verify the download: put the files in one folder and run `sha256sum -c SHA256SUMS` (Linux) or compare `Get-FileHash` output with it (Windows).
    The manifest is signed with an Ed25519 release key; `didle --update` verifies that signature before it trusts anything
    (design: [docs/design/standalone-selfupdate-2026-12-01.md](docs/design/standalone-selfupdate-2026-12-01.md), section 4). A separate
@@ -48,7 +52,7 @@ One folder, no installer, no Docker. Download from the [release page](https://gi
 4. `./didle` asks for your game folder, a hero name, a class and who may open the dashboard (default: this computer only),
    remembers the answers, and prints a local dashboard link that contains your access token. Do not share that link.
 
-Full guide, with where files and saves live and the launcher's messages: [docs/standalone-quickstart.md](docs/standalone-quickstart.md)
+Player guide (first hour, where files and saves live, the launcher's messages): [docs/standalone-quickstart.md](docs/standalone-quickstart.md)
 (Windows notes: [docs/standalone-windows.md](docs/standalone-windows.md)). Hero saves on Windows go to `Documents\My Games\d2d`; back them up.
 
 ### Requirements
@@ -76,7 +80,7 @@ at [d2d-didle](https://github.com/shatteredeagle/d2d-didle) under the tags `SOUR
 ## Other ways to run it
 
 - **Container.** A d2d container profile exists for operators and testers ([docs/container.md](docs/container.md)); it is a second packaging, not the main route any more ([ADR 0032](docs/adr/0032-standalone-app.md)).
-- **From source** (developers; also needs your game files and a d2d build): [docs/running.md](docs/running.md), [docs/quickstart.md](docs/quickstart.md).
+- **From source** (developers; also needs your game files and a d2d build): [docs/running.md](docs/running.md), [docs/quickstart.md](docs/quickstart.md) (the player guide is [docs/standalone-quickstart.md](docs/standalone-quickstart.md)).
 - **Original Game.exe under Wine** is frozen as a fidelity reference and is not the product ([ADR 0009](docs/adr/0009-d2d-primary-backend.md), [ADR 0013](docs/adr/0013-retire-game-exe-gates.md)).
 
 ## How we check it
