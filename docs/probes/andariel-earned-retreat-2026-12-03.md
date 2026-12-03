@@ -8,13 +8,13 @@ Row `loadout.paladin-andariel-board-retreat` (new, `tools/provingground/scenario
 ## 2. Result (V)
 | field | value |
 |---|---|
-| clvl at minute 500 / 1000 / 1500 / 2000 / 2291 | about 15 / 19 / 21 / 22 / 22 (the per-minute line, S: line N is minute N within 0.5 %) |
+| clvl over time | read at minute-line counts: clvl 16 at about 470, 19 at about 880, 20 at about 1130, 22 at about 2220 (S: line N is minute N within 0.5 %) |
 | Andariel attempted / killed | no / no: 0 `boss run` lines for Andariel and 0 "quest auto-started"; tries 0, end reasons none |
 | deaths | 2 (Act 1, low level) |
 | the board readiness (actgates 15 / 14 melee) let it start by itself | NO. At clvl 22 `sisters_to_the_slaughter/andariel` stayed `available`; the only "auto-start held back" line is the first one (minute 5: no merc, clvl 6 < 10) and no later reason was logged (U why: the dedupe logs once per change; not found in this run) |
 | Blood Raven | the tap started it at clvl 6 (minute 5); two `boss run` lines, `killed:false`; at minute ~65 (clvl 10) the board parked it "Still waiting after 60 minutes: Too hard for now: not ready: clvl 10 < 11" and never retried (state `blocked hold_timeout` to the end) |
 | merc | none at clvl 22: `merc: none at clvl 22 (Paladin): act 1 rogue hire free rogue pending; no hire window reader wired, so no paid hire can happen`. The free Rogue is the Blood Raven reward, so the parked Blood Raven means no merc for the whole run |
-| belt at the end | 6 healing potions (the gate needs 6, the route guard blocked monastery and tower at 4) |
+| belt at the end | 6 healing potions (the gate needs 6, the route guard blocked two optional routes at 4) |
 
 ## 3. Reading
 - This earned row never reaches the boss: the board parks Blood Raven too early, the Paladin therefore has no merc, and the Andariel readiness never holds (V: merc none at clvl 22; U whether the merc or another condition is the last blocker, the board does not log the reason after the first one). The earlier run (palandy, 2026-12-02) only reached Andariel because its tap forced the start at clvl 21.
