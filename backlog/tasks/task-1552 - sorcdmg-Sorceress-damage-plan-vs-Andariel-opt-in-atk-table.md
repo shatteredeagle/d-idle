@@ -19,6 +19,7 @@ owns:
   - "docs/research/"
 exclusive: []
 contracts: []
+result: "research proposal, not applied, not verified live; Fire Ball plan and opt-in table written, buildfile.CheckTable passes on a scratch copy"
 ---
 
 ## Description
@@ -37,9 +38,9 @@ Done when the doc docs/research/sorceress-andariel-damage-plan-2026-12-04.md and
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [x] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
