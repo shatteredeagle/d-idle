@@ -150,6 +150,7 @@ func buildBehaviors(ctx context.Context, e *env.Env, o options, gameDir string, 
 	bh.Task = newTaskDeps(ctx, o, tw, nv, e, charName)
 	ta := townAdapter{t: tw, e: e, mv: nv}
 	bg := newBossGame(e, db, cb, nv, lt, ta.ToTown)
+	bg.stage = &stageKit{cast: tw.OpenPortal, town: ta}
 	br := newBossRunner(bg)
 	bh.Task.Boss = bossKill(br, e.Log.Info)
 	bh.Task.Farm = farmLoop(bg, br, e.Log.Info)
