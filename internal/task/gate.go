@@ -271,14 +271,15 @@ func gateReady(q string) func(World) *Fault {
 	}
 }
 
-// choresStep is StepChores that also runs while the gate's own kit is short: StepChores alone only needs healing
-// potions, so a gate that failed on antidotes or mana inserted a step that skipped itself and the quest parked after
+// choresStep is StepChores that also runs while the gate's antidotes are short (only those: a missing potion or scroll
+// the purse cannot buy must not loop the chores, TestFreshCharacterStartsWithTheDen...). StepChores alone only needs
+// healing potions, so a gate that failed on antidotes inserted a step that skipped itself and the quest parked after
 // three tries ("0 antidotes < 2" with 7 town visits that bought none, probe andariel-setup-equipped-2026-12-03).
 func (g BossGate) choresStep(stepID string) Step {
 	s := StepChores(stepID)
 	base := s.Need
 	s.Need = func(w World) (bool, Evidence) {
-		if g.kitShort(w) != "" {
+		if g.Antidotes > 0 && w.Antidotes < g.Antidotes && w.Gold >= antidoteGold {
 			return true, EvMemory
 		}
 		return base(w)
