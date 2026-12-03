@@ -51,7 +51,10 @@ type arenaParams struct {
 	Retreat bool   `json:"retreat"`
 	Chicken int    `json:"chicken,omitempty"` // combat.chickenPct, 0 = the bot's default
 	Belt    string `json:"belt"`
-	Build   string `json:"build,omitempty"` // leveler table by name (trigger.build), "" = the class default
+	// Strength is a SETUP write of the strength stat (0 = leave it): the T10 leather armor needs 15 and a Sorceress starts
+	// at 10 (V smoke: `item equip: requirements level, strength or dexterity too low`). The value is data of the sweep, not a class check.
+	Strength int    `json:"strength,omitempty"`
+	Build    string `json:"build,omitempty"` // leveler table by name (trigger.build), "" = the class default
 }
 
 // arenaCell is one scenario of a sweep.
@@ -97,6 +100,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	retreat := fs.String("retreat", "off", "staging retreat on or off unless the axis is retreat")
 	chicken := fs.Int("chicken", 0, "combat.chickenPct unless the axis is chicken (0 keeps the default)")
 	belt := fs.String("belt", "hp1,hp1,hp1,hp1", "belt potion codes in order (a caster: hp1,hp1,mp1,mp1)")
+	strength := fs.Int("strength", 0, "strength stat written by SETUP so the gear tier can be worn (0 leaves it; a Sorceress needs 15 for leather armor)")
 	build := fs.String("build", "", "leveler build (skill and stat table) by name, e.g. an opt-in table such as sorceress_normal30_atk; empty keeps the class default")
 	seed := fs.Int64("seed", 11, "seed")
 	attempts := fs.Int("attempts", 3, "attempts (runs) per cell")
@@ -109,7 +113,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	if !ok {
 		return fmt.Errorf("bossarena: no arena row for boss %q", *boss)
 	}
-	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Build: *build}
+	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, Build: *build}
 	var err error
 	if base.Merc, err = onOff(*merc, "merc"); err != nil {
 		return err
@@ -204,7 +208,7 @@ func arenaBuild(b arenaBoss, class string, seed int64, attempts int, axis string
 			return arenaPlan{}, nil, fmt.Errorf("bossarena: axis %s value %q: %w", axis, v, err)
 		}
 		if p.Retreat && !hasRetreat {
-			return arenaPlan{}, nil, fmt.Errorf("bossarena: retreat on needs the knob %s in docs/knobs.md (the staging adapter, agent/bossadapter, is not merged): cell %s=%s refused", arenaRetreatKnob, axis, v)
+			return arenaPlan{}, nil, fmt.Errorf("bossarena: retreat on needs the knob %s in docs/knobs.md: cell %s=%s refused", arenaRetreatKnob, axis, v)
 		}
 		id := arenaID(b, class, axis, v)
 		s := arenaScenario(b, class, seed, id, p, hasRetreat)
@@ -232,7 +236,7 @@ func arenaID(b arenaBoss, class, axis, v string) string {
 // arenaScenario is the row: a field start in the boss's area, the declared state, the goal `boss:<name>`. The level floors
 // of the campaign (boss.andarielMinLevel*) are set to 1 so the row tests the fight, not the readiness gate.
 func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaParams, hasRetreat bool) scenario.Scenario {
-	knobs := map[string]any{"quests.board": 0, "resource.pointsDecisions": 1, "boss.andarielHold": 0, "boss.andarielMinLevel": 1, "boss.andarielMinLevelMerc": 1}
+	knobs := map[string]any{"quests.board": 1, "town.bankFirst": 0, "town.plan": 1, "resource.pointsDecisions": 1, "boss.andarielHold": 0, "boss.andarielMinLevel": 1, "boss.andarielMinLevelMerc": 1}
 	if p.Chicken > 0 {
 		knobs["combat.chickenPct"] = p.Chicken
 	}
@@ -241,9 +245,16 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 	}
 	pre := scenario.Pre{
 		HeroProfile: scenario.HeroPlayed, Difficulty: "normal", Start: scenario.StartField, Area: b.Area, Level: p.Level,
-		GearTier: class + "/" + p.Gear, Gold: 5000,
+		GearTier: class + "/" + p.Gear, Gold: 5000, FullLife: true, ClearSpare: strings.ToLower(b.Name),
 		Belt:  splitList(p.Belt),
-		Items: []scenario.Item{{Code: "hp1", Count: 8}, {Code: "mp1", Count: 6}, {Code: "yps", Count: 2}},
+		Items: []scenario.Item{{Code: "hp1", Count: 8}, {Code: "mp1", Count: 6}, {Code: "yps", Count: 4}, {Code: "tsc", Count: 3}},
+		// The Act 1 board state the drills of questdrill.json use (Andariel's chunk is offered, Den and Blood Raven done) and
+		// every waypoint, so the boss script runs the way a played hero reaches it (goal `boss:` only farms the area, V smoke run).
+		Quests:    []scenario.QWord{{Record: 4, Word: 8209}, {Record: 1, Word: 1}, {Record: 2, Word: 1}},
+		Waypoints: []int{-1},
+	}
+	if p.Strength > 0 {
+		pre.Stats = append(pre.Stats, scenario.StatSet{Stat: 0, Value: p.Strength})
 	}
 	if p.Merc {
 		m := 0
@@ -257,7 +268,7 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		ID: id, Title: fmt.Sprintf("Boss arena: %s %s clvl %d, gear %s, %s, retreat %v", b.Name, class, p.Level, p.Gear, merc, p.Retreat),
 		Kind: scenario.KindBehaviour, Tier: scenario.TierNightly, Build: "lab",
 		Pre:     pre,
-		Trigger: scenario.Trigger{Goals: "boss:" + b.Name, Knobs: knobs, Build: p.Build},
+		Trigger: scenario.Trigger{Goals: "reach:45", Driver: scenario.DriverBoardTaps, TapQuest: "sisters_to_the_slaughter", TapTry: true, TapChunks: []string{strings.ToLower(b.Name)}, Knobs: knobs, Build: p.Build},
 		Budget:  scenario.Budget{VirtualMin: 20},
 		Matrix:  scenario.Matrix{Classes: []string{class}, Seeds: []int64{seed}},
 		Provenance: fmt.Sprintf("CHEATED/IMPOSSIBLE-setup: start at %s (area %d), level %d, fixed gear tier %s, potions and %s are SETUP writes (ledgered verbs). "+
@@ -331,7 +342,10 @@ func ParseAttempt(r io.Reader, area int, boss string, merc bool) (Attempt, error
 	sc.Buffer(make([]byte, 1<<20), 16<<20)
 	var firstPot, lastPot int
 	seenPot, mercDied := false, false
-	for sc.Scan() {
+	// The bot keeps playing after the boss dies (the quest chunk walks on, V arena run: deaths in the Cathedral minutes
+	// after the kill), so the attempt ends at the first killed `boss run` line.
+	ended := false
+	for sc.Scan() && !ended {
 		l := sc.Bytes()
 		if len(l) == 0 || l[0] != '{' {
 			continue
@@ -373,7 +387,7 @@ func ParseAttempt(r io.Reader, area int, boss string, merc bool) (Attempt, error
 			kv, _ := m["killed"].(bool)
 			a.Tries = append(a.Tries, tryEnd(kv, str("err")))
 			if kv {
-				a.Killed = true
+				a.Killed, ended = true, true
 				if d, err := time.ParseDuration(str("elapsed")); err == nil {
 					a.TTKSec = d.Seconds()
 				}

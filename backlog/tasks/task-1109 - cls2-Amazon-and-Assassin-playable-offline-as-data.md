@@ -1,7 +1,7 @@
 ---
 id: TASK-1109
 title: 'cls2: Amazon and Assassin playable offline as data'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:30:00Z'
@@ -29,6 +29,7 @@ owns:
   - "docs/sme/capability-gaps.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

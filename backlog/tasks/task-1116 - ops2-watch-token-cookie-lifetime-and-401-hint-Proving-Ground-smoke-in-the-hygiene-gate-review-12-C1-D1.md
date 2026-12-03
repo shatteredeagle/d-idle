@@ -3,7 +3,7 @@ id: TASK-1116
 title: >-
   ops2: watch token cookie lifetime and 401 hint, Proving Ground smoke in the
   hygiene gate (review 12 C1, D1)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:53:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/process/proving-ground.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

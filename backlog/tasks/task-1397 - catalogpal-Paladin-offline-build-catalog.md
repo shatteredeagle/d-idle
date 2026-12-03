@@ -1,7 +1,7 @@
 ---
 id: TASK-1397
 title: 'catalogpal: Paladin offline build catalog'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:24:00Z'
@@ -22,6 +22,7 @@ owns:
 exclusive: []
 result: "paladin.json: 20 Paladin builds from Maxroll, Icy Veins, D2Runewizard, PureDiablo, Diablo Wiki, validated with tools/buildcatalog/check.py (from agent/catalogtool); sources-paladin.md lists pages read and unreadable. Docs only, not verified live."
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

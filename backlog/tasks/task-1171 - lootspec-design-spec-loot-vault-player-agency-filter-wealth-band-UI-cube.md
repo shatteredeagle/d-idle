@@ -1,7 +1,7 @@
 ---
 id: TASK-1171
 title: 'lootspec: design spec, loot vault player agency (filter, wealth band, UI cube)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:10:00Z'
@@ -22,6 +22,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Design spec written (docs only, nothing built, not verified live): docs/design/loot-vault-player-agency-2026-11-28.md. Finding: the vault already is a read-only copy (ground take is never called). Seven open questions for the user in section 14; 12 follow-up cards in section 11. Build-specific parts: none (costs come from the hero's own gear, belt and merc)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

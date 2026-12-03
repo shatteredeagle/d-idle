@@ -1,7 +1,7 @@
 ---
 id: TASK-1070
 title: 'fieldstate: hand the return leg to the fighter when hostiles are near'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T21:55:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Not verified live (offline). Cause (V code read, incident files not in tree): the return leg (Returning to the field, StateResupplying) runs travel/walk fallbacks with no fighter and without the walking flag; the guard only reacts to drink/chicken verdicts there. Fix: a choreWatch on the leg, guard cancels with errFieldCrowd after choreGrace (2 s, existing const) when a hostile is within combat.fightRadius, do() ends the trip and the next step fights. Build-independent (place rule); test runs Sorceress and Paladin. None of hostilespin, admit2, arbloop, akarafix touch this state."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

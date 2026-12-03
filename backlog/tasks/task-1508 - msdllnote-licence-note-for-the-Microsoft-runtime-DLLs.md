@@ -1,7 +1,7 @@
 ---
 id: TASK-1508
 title: 'msdllnote: licence note for the Microsoft runtime DLLs'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T14:24:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "Licence note added to release/licenses/README.txt and docs/standalone-licences.md with V/S/U tags; docs only, not verified live; checks: check.sh, leakcheck, contracts, backlog."
 evidence: "docs/probes/bundle-drill-0.1.2.md (app-local DLLs load first)"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

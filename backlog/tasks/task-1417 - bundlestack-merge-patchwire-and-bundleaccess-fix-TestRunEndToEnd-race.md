@@ -1,7 +1,7 @@
 ---
 id: TASK-1417
 title: 'bundlestack: merge patchwire and bundleaccess, fix TestRunEndToEnd race'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T23:27:00Z'
@@ -25,6 +25,7 @@ owns:
 exclusive: []
 contracts: []
 result: "patchwire (opt-in patch download) and bundleaccess (loopback default, lan/tailscale with token) merged onto main without the stray binary; TestRunEndToEnd race fixed (run waits for the announce goroutine). Offline only, fakes; NOT verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

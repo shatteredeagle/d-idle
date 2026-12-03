@@ -1,7 +1,7 @@
 ---
 id: TASK-1241
 title: 'upstreamsync2: d2d upstream sync status and item generator PR drafts'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T14:39:00Z'
@@ -24,6 +24,7 @@ exclusive:
   - "upstream-pr:itemgen"
 contracts: []
 result: "Not in sync: our line (integrate-20261129 on rebase-20261128, base 28a6c6491 of 2026-11-27) is 194 upstream commits behind main 10cc53438 (v0.15.0 contained); drift timer says rebase due; merge-tree 5 small conflicts; recommend rebase now, before the integrate rollout. No itemgen PR was opened; upstream ported the rare roll itself (#730); 6 real gaps drafted in docs/upstream/drafts/itemgen-*.md (cube flags, cube mods, base upgrade, crafted, forced affix, class affix); before counts on upstream owed. Read-only, nothing posted, not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

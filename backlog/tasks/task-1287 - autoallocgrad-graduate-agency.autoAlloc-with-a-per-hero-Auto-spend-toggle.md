@@ -1,7 +1,7 @@
 ---
 id: TASK-1287
 title: 'autoallocgrad: graduate agency.autoAlloc with a per-hero Auto-spend toggle'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:33:00Z'
@@ -35,6 +35,7 @@ owns:
   - "tools/provingground/golden/"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-1179
 title: >-
   itemgen-gaps: d2d fork item generator vs game.exe 1.14d for random cube
   recipes (gap list, equality test, fix cards)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:09:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "docs/research/d2d-item-generator-gaps-2026-11-28.md: fork rare roll (all rares, not only cube), crafted, forced affixes, base upgrades, socket recipes and cube creation flags differ from game.exe; emulator oracle (bit-exact, else chi-square N=20000 per cell) and 9 fix cards (G0a, G5, G1, G4 can start now). Docs only, not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

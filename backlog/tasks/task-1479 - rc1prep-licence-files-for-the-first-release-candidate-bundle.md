@@ -1,7 +1,7 @@
 ---
 id: TASK-1479
 title: 'rc1prep: licence files for the first release candidate bundle'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T18:01:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "release/licenses: 10 verbatim licence files from local sources plus README.txt; U items listed (OpenAL text stock LGPL-2.0, Windows libz, Linux static FFmpeg/StormLib, Sentry/Crashpad, MSVC runtime). release.json valid (go test ./internal/didleupdate). Not verified live, workflow not run."
 evidence: "go test -p 1 ./internal/didleupdate ./release/... ok"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

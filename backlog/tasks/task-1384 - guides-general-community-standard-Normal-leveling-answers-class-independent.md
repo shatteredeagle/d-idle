@@ -1,7 +1,7 @@
 ---
 id: TASK-1384
 title: 'guides-general: community-standard Normal leveling answers, class independent'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:47:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "docs-only web research (not verified live, nothing changed): docs/research/guides-general-2026-11-30.md"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

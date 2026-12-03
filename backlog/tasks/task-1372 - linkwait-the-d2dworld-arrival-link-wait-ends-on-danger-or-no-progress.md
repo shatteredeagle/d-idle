@@ -1,7 +1,7 @@
 ---
 id: TASK-1372
 title: 'linkwait: the d2dworld arrival link wait ends on danger or no progress'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T15:14:00Z'
@@ -25,6 +25,7 @@ owns:
 exclusive: []
 contracts: []
 result: "link wait now ends on a fresh-snapshot hostile-near or life-low check (d2denv.linkDanger, ships on); the idle cap (-d2d-linkidle, default off, dark: a CLI flag, not a knob, so no darklaunch row; enable after a live slow-link versus never-link Barracks run, review 2026-12-14) ends a wait with no new link; offline tests, Sorceress and Paladin; NOT verified live"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1365
 title: 'manakit: shop buys the mana the road guard demands'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T14:10:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "Offline only, not verified live. The guard (supply profile monastery_road, mana min 2) and the shop share the plan data, but the shop bought mana only to that exact minimum (no buffer, unlike healing +2) and, when no plan answered, nothing beyond the belt plan while the guard still asked 2 of a caster. kitManaFor now buys the demand plus 1, with a caster fallback of task.RouteKitMana. Sorceress and Paladin tests. If the hero is simply gold-starved the fix does not help (stash held 4000+ gold in the logs, so S: not the cause)."
 evidence: "docs/research/sorc-clvl16-plateau.md section 6; internal/bot/beltfill_test.go TestKitManaFor"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

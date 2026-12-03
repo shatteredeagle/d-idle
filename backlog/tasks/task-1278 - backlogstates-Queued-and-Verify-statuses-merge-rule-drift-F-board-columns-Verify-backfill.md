@@ -3,7 +3,7 @@ id: TASK-1278
 title: >-
   backlogstates: Queued and Verify statuses, merge rule, drift F, board columns,
   Verify backfill
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:45:00Z'
@@ -29,6 +29,7 @@ owns:
 result: "Queued and Verify in config.yml, check.py validates status and verify: live, new_task.py --verify live, drift F, board QUEUED and VERIFY with age; ops branch agent/backlogstates-ops: Queued at mergeq add, Verify at merge (verify: live or a result saying not verified), Queued back to In Progress when a merge leaves a card open, Proposed on drop; 127 cards backfilled to Verify (docs/probes/backlog-verify-2026-11-29.md). Tests: python3 -I tools/backlog/test_check.py, test_new_task.py, test_drift.py, test_board.py, test_plan.py, test_status.py; ops tools/tests/test_cardsync.py, test_auto_done.py, test_backlog_drift_report.py, tools/test_ops3.py, test_ops4.py. Offline only; the merge worker was not restarted (not verified live on the worker). Build-specific: none (tooling)."
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

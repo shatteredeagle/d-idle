@@ -1,7 +1,7 @@
 ---
 id: TASK-1322
 title: 'levelplateau: Paladin clvl 15-24 plan keeps the Catacombs to clvl 24'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T21:08:00Z'
@@ -26,6 +26,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Paladin plan row catacombs_late (clvl 15-24) (data only; the avoided-area fallback is a deliberate rule, left for the owner); offline Pick tests at clvl 18/20/22 for Paladin and Sorceress pass. Not verified live (lab clone rerun pending)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

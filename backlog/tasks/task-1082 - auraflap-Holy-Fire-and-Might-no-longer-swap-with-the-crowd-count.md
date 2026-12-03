@@ -1,7 +1,7 @@
 ---
 id: TASK-1082
 title: 'auraflap: Holy Fire and Might no longer swap with the crowd count'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T00:15:00Z'
@@ -27,6 +27,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Root cause S: not two deciders (Drive answers empty at mode 1) but the profile ladder itself: Holy Fire needs a crowd count that moves with every kill and the no-target upkeep calls fell back to Might. Holy Fire is now held through the fight and 30 s after it (aura.go auraHold, no knob); the shadow agree flag includes the aura (the planner says Might, the profile Concentration or Holy Fire). Offline only, not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

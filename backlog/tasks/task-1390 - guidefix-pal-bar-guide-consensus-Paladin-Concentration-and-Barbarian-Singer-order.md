@@ -3,7 +3,7 @@ id: TASK-1390
 title: >-
   guidefix-pal-bar: guide-consensus Paladin Concentration and Barbarian Singer
   order
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:00:00Z'
@@ -29,6 +29,7 @@ owns:
   - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

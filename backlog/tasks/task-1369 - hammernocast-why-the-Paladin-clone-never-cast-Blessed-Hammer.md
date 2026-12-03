@@ -1,7 +1,7 @@
 ---
 id: TASK-1369
 title: 'hammernocast: why the Paladin clone never cast Blessed Hammer'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T14:42:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Cause: no Hammer learned; the clone owns Might 11, Smite 2, Zeal 5 and none of Holy Fire, Charge, Holy Bolt, so the v2 plan table refills those first (Hammer about clvl 28). Not a bug or block. Not verified live (log and save read only); no tests, docs only."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

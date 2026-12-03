@@ -3,7 +3,7 @@ id: TASK-1348
 title: >-
   skb-sorc-lightning-plans: rework or retire the Lightning plan tables
   (Lightning and Chain Lightning are broken on the lab d2d)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:07:00Z'
@@ -27,6 +27,7 @@ exclusive: []
 contracts: []
 evidence: "TestSorceressPlanTablesSkipBrokenLightning: every Sorceress table spends 0 points on Lightning and Chain Lightning (knownGap list removed)"
 result: "build-fallback-lightning, -v2, -v3 now spend the old Lightning rows on Fire Bolt and the old Chain Lightning rows on Ice Bolt (same row order, both free skills, 20 points each, no unlock needed, bands of the lightning profile use them); no table keeps a Chain Lightning prerequisite chain. knownGap list emptied and the test now covers every Sorceress table. v3/unlock test pins moved to the new skills. Build-specific: only the three Lightning-line tables (data in internal/plandata). Offline tests only, not verified live; the Lightning-line build is a weaker damage line without the two skills (SME review of the three tables advisable)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

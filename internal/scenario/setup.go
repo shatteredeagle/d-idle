@@ -39,6 +39,8 @@ type Setup struct {
 	// the real hurt path), the damage computed from the live life: 0 means leave it alone. It is a gameplay write before the
 	// start, a declared SETUP.
 	LifePct int `json:"life_pct,omitempty"`
+	// FullLife: refill life to the maximum after the verbs and before LifePct.
+	FullLife bool `json:"full_life,omitempty"`
 	// Field is true when the hero is warped and the live d2d is handed to the bot (pre.start field).
 	Field bool `json:"field"`
 	// Seeds are the steps that need a read of the game between verbs (a unit id): worn items and vault records, in order.
@@ -177,6 +179,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		}
 		tags["merc"] = true
 	}
+	su.FullLife = p.FullLife
 	if p.LifePct > 0 && p.LifePct < 100 {
 		su.LifePct = p.LifePct
 	}
@@ -184,6 +187,13 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		add("position (the save cannot hold a field position)", fmt.Sprintf("debug goto %d", p.Area))
 		su.Field = true
 		tags["position"] = true
+	}
+	if p.ClearSpare != "" {
+		if p.Start != StartField {
+			return Setup{}, fmt.Errorf("scenario %s: pre.clear_spare needs start field", s.ID)
+		}
+		add("every monster of the level but "+p.ClearSpare+" killed (the arena is a duel)", "debug kill spare "+p.ClearSpare)
+		tags["monsters-cleared"] = true
 	}
 	if p.RoomsUp {
 		if p.Start != StartField {

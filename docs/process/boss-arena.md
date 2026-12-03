@@ -1,6 +1,6 @@
 # Boss Testing Ground (card bossarena)
 
-> status: current for the offline tool; nothing here ran live (see docs/probes/bossarena-2026-12-03.md). Idea: user, 2026-12-03 (iterate boss tactics in minutes instead of 3-hour levelling runs). Built on the Proving Ground (docs/process/proving-ground.md), the gear tiers (ADR 0033) and the `boss_killed` assert of agent/actmetrics.
+> status: current; first sweeps ran 2026-12-03 on the lab d2d (docs/probes/bossarena-sweep-2026-12-03.md). Setup and driver changed by card arenarun (section "Row shape since arenarun"). Idea: user, 2026-12-03 (iterate boss tactics in minutes instead of 3-hour levelling runs). Built on the Proving Ground (docs/process/proving-ground.md), the gear tiers (ADR 0033) and the `boss_killed` assert of agent/actmetrics.
 
 Tags: V = checked offline by a test or a command run in this card, S = another doc, U = unverified until a live run.
 
@@ -38,3 +38,12 @@ Rules for running: one cell at a time, hidden instance, nice 19, `agentrun.sh --
 - The chicken axis is `combat.chickenPct` (range 15 to 45, V docs/knobs.md); the boss row's own chicken line (`encounters.json` chickenPct) is read by the runner only with the adapter.
 - U until a live run: that `goal boss:<name>` from a field start at the landing fights the boss without a walk (the bot may first explore), that the setup verbs (`debug goto 37`, merc level) work for this row, and the 20 virtual minute budget.
 - Not wired: Duriel, Mephisto, Diablo (their staging rows are stubs, positions U); add a row to `arenaBosses` when their area and staging are read live. Class and build stay data (gear tier files, belt flag), no class check in Go.
+
+## Row shape since arenarun (V: smoke runs 2026-12-03, docs/probes/bossarena-sweep-2026-12-03.md)
+
+The first lab runs found the original row (`goal boss:<name>` from a field start) could not fight: the goal only farms the boss's area and never calls the boss script. The row now is:
+- the quest board path: goal `reach:45`, driver `board-taps` on `sisters_to_the_slaughter` chunk `andariel`, board on, the Act 1 quest records of the questdrill rows, every waypoint, 4 antidotes; the tapper also presses the owner's "Try anyway" (`trigger.tap_try`) because the board refuses a clvl 15 to 21 hero as too hard (the sweep tests the fight, not the readiness gate);
+- `pre.full_life` (life written to the maximum, `debug stat 6`): the level and gear verbs leave the old level's life, the hero started at 30 percent;
+- `pre.clear_spare` (`debug kill spare andariel`): the rest of the level is killed so the row is a duel; without it the hero died in seconds at the landing;
+- bug found and fixed in `internal/combat/target.go`: a monster whose unit id equals the player's id (ids are per unit type; Andariel was id 1 and so was the hero) was dropped from the targets, so every attack ended "combat: target not found".
+- `boss.retreat` (knob, default 0, dark-launch) switches the staged retreat of agent/bossadapter; `bossarena plan` accepts `retreat on` now that the knob exists in docs/knobs.md.

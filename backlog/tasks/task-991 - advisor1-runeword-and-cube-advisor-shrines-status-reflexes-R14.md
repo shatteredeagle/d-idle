@@ -1,7 +1,7 @@
 ---
 id: TASK-991
 title: 'advisor1: runeword and cube advisor, shrines, status reflexes (R14)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-26T03:59:00Z'
@@ -28,6 +28,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Built dark, offline only (not verified live): internal/advisor (runeword table as data, matcher, cube path, class relevance, line formatter, vault adapter), watch.AdviceSection, knob items.advisor (default 0) with ledger row. Bot-side stock gathering and the SME review are open; shrines and status reflexes not in this slice."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-1294
 title: >-
   skb-sorc-lightning: block Lightning and Chain Lightning (broken on the lab
   d2d)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:50:00Z'
@@ -31,6 +31,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Sorceress bands no longer list Lightning or Chain Lightning (lightning build had them in two bands, both blocked at runtime); blizzard and fire profiles gained the same avoid list; tests internal/leveler/sorclightning_test.go; matrix regenerated. A friend's cold Sorceress cannot reach them (cold plan buys neither, avoid + capability block). Gap: the Lightning-line plan tables (fallback, v2, v3) in internal/plandata still spend points on both; pinned by test, follow-up card needed. Offline only, not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

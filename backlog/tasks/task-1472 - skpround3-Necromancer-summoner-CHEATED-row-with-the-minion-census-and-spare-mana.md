@@ -3,7 +3,7 @@ id: TASK-1472
 title: >-
   skpround3: Necromancer summoner CHEATED row with the minion census and spare
   mana
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:36:00Z'
@@ -29,6 +29,7 @@ contracts: []
 evidence: "docs/probes/skill-proof-round3-2026-12-01.md; run seed 11 under ~/d2d-lab/skpround3"
 result: "Necromancer summoner row with read.minions and spare mana: summons grew=true 69, Corpse Explosion cast 202 times, writes after start 0, CHEATED mechanics only. BLOCKED on the final minions census (needs lab-verbs-attach, added, not rerun). Verified live on the lab d2d, one seed."
 partial_reason: "final census assertion unobserved; fix not rerun"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

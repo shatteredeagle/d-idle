@@ -1,7 +1,7 @@
 ---
 id: TASK-1336
 title: 'prfinal: final PR texts for the upstream feature and fidelity PRs'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-30T02:49:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "PR texts for itemgen, F14, F1, L1, L2 match the final tips and carry the WARN answers; not verified live (docs only)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

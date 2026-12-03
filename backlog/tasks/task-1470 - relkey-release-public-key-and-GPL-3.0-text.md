@@ -1,7 +1,7 @@
 ---
 id: TASK-1470
 title: 'relkey: release public key and GPL-3.0 text'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:23:00Z'
@@ -23,6 +23,7 @@ owns:
 result: "Release public key release.pub (fingerprint f00f1e0dd02f3441) committed; GPL-3.0 text copied verbatim from the fork LICENSE. Private key only in the owner offline folder and the environment secret. Not verified on GitHub: the sign job has never run."
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1373
 title: 'linkfork: private questions for the fork owner on the Barracks link wait'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T15:21:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/research/d2d-link-wait-questions-2026-11-30.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description
