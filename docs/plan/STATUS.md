@@ -91,7 +91,6 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
-| gearsetup2 | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`data/gearTiers/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md`<br>`docs/process/test-heroes.md`<br>`tools/hero-kit/` | - |
 | bossstage | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`cmd/d2bot/boss.go`<br>`internal/combat/bossrow_test.go`<br>`docs/boss-staging.md` | - |
 | act2fix | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_acts_test.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/resource.go`<br>`internal/bot/levelplanact2_test.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/areamon-act2.md` | - |
 | trueup | proposed | - | `docs/decisions.md`<br>`GLOSSARY.md`<br>`docs/START-HERE.md`<br>`docs/adr/` | - |

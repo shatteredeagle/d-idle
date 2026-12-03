@@ -132,7 +132,6 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/d2bot/boss.go  credit-runner  bossstage
-cmd/d2scenario/  credit-runner  gearsetup2
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  orphanfix
@@ -159,13 +158,10 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
-data/gearTiers/  credit-runner  gearsetup2
 docs/START-HERE.md  credit-runner  trueup
 docs/adr/  credit-runner  trueup
-docs/adr/0033-setup-equipped.md  credit-runner  gearsetup2
 docs/away-drill.md  live-agent  awaydrill
 docs/boss-staging.md  credit-runner  bossstage
-docs/cheats.md  credit-runner  gearsetup2
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/decisions.md  credit-runner  trueup
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
@@ -219,7 +215,6 @@ docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
-docs/process/test-heroes.md  credit-runner  gearsetup2
 docs/research/areamon-act2.md  credit-runner  act2fix
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -260,10 +255,8 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/levelplan-normal.json  credit-runner  act2fix
 internal/power/  credit-runner  dlv-cleanup
-internal/scenario/  credit-runner  gearsetup2
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
-tools/hero-kit/  credit-runner  gearsetup2
 tools/provingground/  credit-runner  palproof5
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
