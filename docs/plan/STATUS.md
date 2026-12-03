@@ -194,6 +194,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f72b80672 12-03 08:55 `Merge agent/linsoak: Merge branch 'main' into linsoak` (linsoak)
+- 65a48a36a 12-03 08:53 `Merge branch 'main' into linsoak` (-)
 - 43a8a75bb 12-03 08:35 `Merge agent/winsoak: Merge branch 'main' into winsoak` (winsoak)
 - 50c5516f3 12-03 08:33 `Merge branch 'main' into winsoak` (-)
 - 5dcf4ab6f 12-03 07:54 `Merge agent/uxcopy: Merge branch 'main' into uxcopy` (uxcopy)
@@ -202,6 +204,4 @@
 - 1f2a24158 12-03 07:52 `Merge branch 'main' into notiftray` (-)
 - 69c19c8ef 12-03 07:41 `Merge agent/retreatenable: Merge branch 'main' into retreatenable` (retreatenable)
 - 673c99134 12-03 07:41 `Merge agent/webwizard: Merge branch 'main' into webwizard` (webwizard)
-- 973a556b4 12-03 07:39 `Merge branch 'main' into retreatenable` (-)
-- 6f29657da 12-03 07:39 `Merge branch 'main' into webwizard` (-)
 <!-- statusgen:end -->
