@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- splitsave: owns cmd/d2splits files, card result and evidence <!--sg:agent/splitsave-->
 - splits: card result <!--sg:agent/splits-->
 - rel014: prepare didle 0.1.4 release metadata and notes (draft, nothing tagged) <!--sg:agent/rel014-->
 - Merge branch 'main' into logfix <!--sg:agent/logfix-->
