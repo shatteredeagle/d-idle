@@ -3,7 +3,7 @@ id: TASK-1230
 title: >-
   loadouteditor: the Loadout tab, a skill bar of slots the player orders, Auto
   and Make it mine
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T10:28:00Z'
@@ -33,6 +33,7 @@ owns:
   - "tools/uishots/serve.go"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

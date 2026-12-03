@@ -1,7 +1,7 @@
 ---
 id: TASK-1367
 title: 'sorcfloor: Sorceress cloister/jail entry 18 and one more Frost Nova'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T14:33:00Z'
@@ -31,6 +31,7 @@ owns:
 exclusive: []
 result: "EXP (also tools/levelsim/data/areas.csv plan rows for areas 27 and 29 re-derived from plandata), not verified live; confirm with the next Sorceress cold run: life lost per second and potion count at each flee. Data: progression-normal.json Outer Cloister (27) and Jail 1 (29) enter 18 for casters, melee_enter_clvl keeps 12/13, leave 18; sorceress_normal30 clvl 15 point Ice Blast -> Frost Nova. Left alone: Catacombs rows (enter 13-14), Paladin levelplan jail row (11-14) and inactive Sorceress levelplan jail row (monotone check), Barracks has no row."
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

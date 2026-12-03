@@ -3,7 +3,7 @@ id: TASK-970
 title: >-
   admit1: P4 admission function MayEnter(area, purpose) and
   MayLeaveTown(purpose)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-26T03:53:00Z'
@@ -38,6 +38,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Step 1: package internal/admit (MayEnter, MayLeaveTown, Refused with need and wake), floors as rows in admission.json, old judges read their numbers from it, table tests for two classes. Not verified live. Step 2: wiring in shadow (internal/bot/admission.go) for early road, poverty, kit floor, lean and the quest-walk kit; knob bot.admission (default 0 = old judges decide, 1 = function decides), dark-launch row, ops status --why admission line, property test. Offline only, not verified live; other providers not wired."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

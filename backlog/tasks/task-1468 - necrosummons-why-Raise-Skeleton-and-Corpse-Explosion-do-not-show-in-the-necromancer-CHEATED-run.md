@@ -3,7 +3,7 @@ id: TASK-1468
 title: >-
   necrosummons: why Raise Skeleton and Corpse Explosion do not show in the
   necromancer CHEATED run
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:19:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "Not verified live beyond one rerun (RED as before, writes after start 0). Summons never grow because the census is blind: the row starts d2d without --read-combat and the snapshot cannot see owned minions; Corpse Explosion is never reached because a summon stays wanted. Row fix (needs read.minions) belongs to skpround2. Added summon log fields and a once-only census read failure line; go test internal/combat green."
 evidence: "log line combat minion read failed in the rerun; docs/probes/necro-summons-2026-12-01.md"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

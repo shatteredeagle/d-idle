@@ -1,7 +1,7 @@
 ---
 id: TASK-1316
 title: 'upstreamprs: prepare upstream PRs I1-I6, F14, F1 (prep branches, proof, text)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T19:26:00Z'
@@ -23,6 +23,7 @@ exclusive:
 contracts: []
 result: "Step 0: none of I1..I6, F14, F1 is covered upstream (code read, gh search, differential); I6 dropped (before-count 0 on 170,000, AutoMagic data makes its filters no-ops). prep/I1..I5 (one stack, oracle first), prep/F14, prep/F1 on upstream main 3fb9ed7c0, pushed to the private remote only. Emulator differential on the worker host: 171,297 / 333,600 equal on upstream main + oracle, 333,600 / 333,600 at prep/I5; F14 test fails on main, passes with it; F1 test_lockstep passes; pr_guard 0 FAIL each; 18 item unit tests pass. Texts in docs/upstream/prs/. Not verified live; nothing posted."
 evidence: "docs/upstream/prs/COVERAGE.md count table (compare.py over 203 cells)"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1504
 title: 'palboard: Paladin quest-flow Proving Ground row (tap driver, free Rogue)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T13:17:00Z'
@@ -22,6 +22,7 @@ exclusive: []
 contracts: []
 result: "Row loadout.paladin-quests-fresh (T4 nightly, seeds 11-13) added; golden regenerated; d2scenario smoke clean. Not verified live."
 evidence: "tools/provingground/scenarios/loadout.json"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

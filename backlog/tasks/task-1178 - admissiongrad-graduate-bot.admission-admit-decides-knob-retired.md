@@ -1,7 +1,7 @@
 ---
 id: TASK-1178
 title: 'admissiongrad: graduate bot.admission, admit decides, knob retired'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:53:00Z'
@@ -34,6 +34,7 @@ owns:
 exclusive: []
 result: "offline, not verified live: internal/admit decides the entry rows and the quest-walk kit, knob bot.admission deleted (RetiredKnobs), ledger default-on; differential green (5.8M cases, only the intended lean exit line differs, never acted on); the admission shadow log line and agree/differ counters are gone; Barracks, tower, boss floors untouched"
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

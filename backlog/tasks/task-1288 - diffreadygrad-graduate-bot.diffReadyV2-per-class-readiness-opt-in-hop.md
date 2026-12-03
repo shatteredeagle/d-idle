@@ -1,7 +1,7 @@
 ---
 id: TASK-1288
 title: 'diffreadygrad: graduate bot.diffReadyV2 (per-class readiness, opt-in hop)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:40:00Z'
@@ -35,6 +35,7 @@ exclusive: []
 contracts: []
 knob:
   - "bot.diffReadyV2"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1424
 title: 'bundledocs: end-user quickstart for the portable bundle'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T00:28:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/standalone-quickstart.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

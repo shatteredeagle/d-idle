@@ -1,7 +1,7 @@
 ---
 id: TASK-1060
 title: 'advisorwire: bot-side stock and Return screen advice (text only)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T19:55:00Z'
@@ -25,6 +25,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline only, not verified live: cmd/d2bot/advisewire.go builds advisor.Stock from hero pack, cube, stash and vault, reads items.advisor, sets FunConfig.Advice, cached by stock fingerprint, text only. Tests: Necromancer, Paladin, knob 0, cache. Vault page strip skipped (no advice plumbing there). Filled sockets not read (U)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

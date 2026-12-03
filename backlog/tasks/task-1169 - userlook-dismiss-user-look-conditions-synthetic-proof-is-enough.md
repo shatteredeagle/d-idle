@@ -1,7 +1,7 @@
 ---
 id: TASK-1169
 title: 'userlook: dismiss user-look conditions, synthetic proof is enough'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:05:00Z'
@@ -28,6 +28,7 @@ allow-adr: true
 exclusive: []
 contracts: []
 result: "Sweep of all 43 ledger rows; 6 open dark rows rewritten (no owner go or user look), closed rows listed only; ADR 0031 plus decisions and dark-launch lines. Not verified live (docs only)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

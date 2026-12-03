@@ -3,7 +3,7 @@ id: TASK-982
 title: >-
   bsmchk: boardsm checker: questspec rules 12 to 14 in the merge gate (card 8 of
   t
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-26T03:57:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Rules 12 (CheckOrder), 13 (CheckLatched, chain field latched), 14 (CheckGuardCodes, task/gate.go scan) with positive and negative tests; 12 and 13 in TestShippedChains, shipped data clean, no allow entries. Offline, not verified live. closecards3: status set to Done, merged on main and every acceptance box ticked."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

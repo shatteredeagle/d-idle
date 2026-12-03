@@ -3,7 +3,7 @@ id: TASK-1433
 title: >-
   respec2: free respec token reader, hero state and table resolution (slice 2,
   offline)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:18:00Z'
@@ -38,6 +38,7 @@ owns:
   - "docs/design/respec-2026-11-30.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

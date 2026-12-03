@@ -1,7 +1,7 @@
 ---
 id: TASK-1170
 title: 'loadoutspec: design spec for the player-built combat loadout'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:08:00Z'
@@ -22,6 +22,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Design spec written (docs only, nothing built, nothing run against a game): docs/design/combat-loadout-2026-11-28.md. Loadout = a second writer of delivery.Rotation; v1 slice is four cards for Sorceress, Paladin, Barbarian, Amazon; 11 open questions for the user with defaults (section 12); not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

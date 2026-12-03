@@ -3,7 +3,7 @@ id: TASK-1118
 title: >-
   evid1: evidence log lines and Proving Ground scenarios for the NOT YET
   dark-launch knobs; arbiter-starved false positive
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T06:03:00Z'
@@ -27,6 +27,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Evidence lines (combat evidence rule=..., checkpoint idle) and seven evid.* scenarios added; arbiter-starved no longer fires for the standing leveling filler (32 of 32 sandbox WARNs); zoneModel matrix, tick count proposal in docs/probes/evidence-logs-2026-11-28.md. Nothing build-specific (shared fight and loop code). Not verified live: no scenario has run in the lab."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

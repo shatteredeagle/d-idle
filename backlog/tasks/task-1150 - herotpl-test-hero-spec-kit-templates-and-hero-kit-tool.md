@@ -1,7 +1,7 @@
 ---
 id: TASK-1150
 title: 'herotpl: test hero spec, kit templates and hero-kit tool'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T16:25:00Z'
@@ -23,6 +23,7 @@ owns:
   - "tools/ci/check.sh"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

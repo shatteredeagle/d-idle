@@ -1,7 +1,7 @@
 ---
 id: TASK-1235
 title: 'fromsave: pre.from_save stages a hero save set from a lab corpus'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T12:41:00Z'
@@ -25,6 +25,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline: corpus set staged as a verified copy, provenance and sha in result and ledger, created is CHEATED; unit tests only, NOT verified live (d2d load of a staged save is U)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

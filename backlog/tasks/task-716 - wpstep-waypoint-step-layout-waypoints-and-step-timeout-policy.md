@@ -1,7 +1,7 @@
 ---
 id: TASK-716
 title: 'wpstep: waypoint step layout waypoints and step timeout policy'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-21T04:38:00Z'
@@ -27,6 +27,7 @@ exclusive: []
 contracts: []
 result: "Done on the builder, NOT verified live in the sandbox. Layout objects of Kind waypoint count as waypoint presets whatever their class (must-fail test, d2dworld); step timeouts extend once only while exploration progresses, then skip or park with the reason 'step timeout N (explored X%)' (task executor tests). The RED of act1.wp.dark-wood(.layout) (debug levelmap lists only built rooms) was fixed by TASK-770 levelobjects: fork levelmonsters objpresets (all rooms, built or not) merged by d2dworld.mergeObjectPresets; the scenarios are GREEN on the builder (Paladin 11, Sorceress 3, CHEATED setup, mechanics only); offline regression d2dworld TestObjectPresetsGiveTheWaypointAtArrival and TestLayoutReadWaypointKindCountsWithoutTableClass pass. Earlier RED reading (levelmap alone) is superseded."
 lane: next
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

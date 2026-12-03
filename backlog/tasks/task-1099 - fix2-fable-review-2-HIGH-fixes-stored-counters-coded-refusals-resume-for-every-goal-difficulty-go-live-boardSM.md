@@ -3,7 +3,7 @@ id: TASK-1099
 title: >-
   fix2: fable review 2 HIGH fixes (stored counters, coded refusals, resume for
   every goal, difficulty go, live boardSM)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T03:54:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Review 2 findings 1 to 7 and 10 fixed with must-fail tests on fakes (Paladin and Sorceress); not verified live. Build-specific part: none (board, loop and consent rules are class-free)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

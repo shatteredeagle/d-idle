@@ -3,7 +3,7 @@ id: TASK-1071
 title: >-
   questresume: pause policy for death parks, campaign counter under the board,
   arbiter-starved cause
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T22:00:00Z'
@@ -41,6 +41,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Built and tested offline only, not verified live: pause policy (data/questboard/resume.json, knob quests.resumeAfterDeaths default 0, ledger row), paused_after_deaths reason with since and clears in /api/quests plus a Return section, campaign progress now counts board-finished quests (must-fail test), arbiter-starved names winner, area and parked runs."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

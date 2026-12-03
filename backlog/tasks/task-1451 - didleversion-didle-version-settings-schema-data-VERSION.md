@@ -1,7 +1,7 @@
 ---
 id: TASK-1451
 title: 'didleversion: didle --version, settings schema, data/VERSION'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T08:11:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "didle --version, version in dry-run json, didle.json schema (newer refused exit 64), data/VERSION write-once, didlepack --version default; unit-tested, not verified live"
 evidence: "cmd/didlebundle/version_test.go"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-1227
 title: >-
   loadoutexec: one seam where a loadout writes the Fighter's rotation,
   delivery-type tactics as data
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T10:10:00Z'
@@ -31,6 +31,7 @@ owns:
   - "internal/loadout/"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

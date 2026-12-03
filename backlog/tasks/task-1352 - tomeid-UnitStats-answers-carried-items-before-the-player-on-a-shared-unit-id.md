@@ -1,7 +1,7 @@
 ---
 id: TASK-1352
 title: 'tomeid: UnitStats answers carried items before the player on a shared unit id'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:15:00Z'
@@ -26,6 +26,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline: TestUnitStatsItemIDEqualsPlayerID failed before (player vector won on a shared id, no stat 70), passes after; UnitStats now checks carried items first. Log-only: inv-tp-dump player_id/player_addr/extras, minute hastp, farm picker guards. NOT verified live: whether the lab tome really has id 1 needs the Paladin rerun."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

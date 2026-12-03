@@ -1,7 +1,7 @@
 ---
 id: TASK-1371
 title: 'pointsbusy: a busy leveler result no longer freezes the level'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T15:13:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "Leveler.Spend now returns ErrBusy; pointsStep treats it as not-a-failure (retry gap kept, no level freeze). go test -p 1 -run Points ./internal/bot, two classes; not verified live."
 evidence: "TestPointsBusyDoesNotFreezeTheLevel (fails before the fix: busy counted as 3 failures)"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

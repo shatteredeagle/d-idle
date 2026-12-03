@@ -1,7 +1,7 @@
 ---
 id: TASK-1167
 title: 'cuberetire: retire bot.cubeJobs and the bot''s cube chore'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T23:28:00Z'
@@ -27,6 +27,7 @@ owns:
   - "docs/items.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1380
 title: 'nolocks: skills are never locked; unlock rows gate automation words'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:36:00Z'
@@ -28,6 +28,7 @@ exclusive: []
 allow-adr: true
 result: 'user decision 2026-11-30, not verified live: leveler has no unlock gate; rows kept as automation-word schedule (wiring not built)'
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

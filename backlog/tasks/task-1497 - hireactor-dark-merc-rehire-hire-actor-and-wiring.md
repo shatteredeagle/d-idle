@@ -1,7 +1,7 @@
 ---
 id: TASK-1497
 title: 'hireactor: dark merc rehire hire actor and wiring'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T06:31:00Z'
@@ -29,6 +29,7 @@ knob:
   - "merc.rehireRatio"
 result: "d2dmerc.Hirer (text-matched hire line, never resurrect, price re-read, gold and merc proof) and mercwire rehireStep behind merc.rehireRatio (default 0, dark). Production Rows reader is nil so it is inert until a window reader exists. Tests: go test -p 1 ./internal/d2dmerc ./cmd/d2bot. Not verified live; checklist in docs/merc-rehire.md."
 evidence: "TestHireClicksHireNotResurrect, TestRehireStep (Sorceress and Paladin); log line merc: hired"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description
