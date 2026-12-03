@@ -241,7 +241,7 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		HeroProfile: scenario.HeroPlayed, Difficulty: "normal", Start: scenario.StartField, Area: b.Area, Level: p.Level,
 		GearTier: class + "/" + p.Gear, Gold: 5000, FullLife: true, ClearSpare: strings.ToLower(b.Name),
 		Belt:  splitList(p.Belt),
-		Items: []scenario.Item{{Code: "hp1", Count: 8}, {Code: "mp1", Count: 6}, {Code: "yps", Count: 4}},
+		Items: []scenario.Item{{Code: "hp1", Count: 8}, {Code: "mp1", Count: 6}, {Code: "yps", Count: 4}, {Code: "tsc", Count: 5}},
 		// The Act 1 board state the drills of questdrill.json use (Andariel's chunk is offered, Den and Blood Raven done) and
 		// every waypoint, so the boss script runs the way a played hero reaches it (goal `boss:` only farms the area, V smoke run).
 		Quests:    []scenario.QWord{{Record: 4, Word: 8209}, {Record: 1, Word: 1}, {Record: 2, Word: 1}},
