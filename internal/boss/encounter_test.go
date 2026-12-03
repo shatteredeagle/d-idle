@@ -16,14 +16,20 @@ func TestEncounterRows(t *testing.T) {
 	if !a.Enabled || a.Stage.Area != AreaCatacombs4 || !a.PortalBeforePull || a.Retreat != "portal" {
 		t.Fatalf("andariel row: %+v", a)
 	}
-	for _, n := range []string{NameDuriel, NameMephisto} {
+	for _, n := range []string{NameDuriel, NameMephisto, NameDiablo} {
 		if r, ok := rows[n]; !ok || r.Enabled || r.Stage.Note == "" {
 			t.Errorf("%s should be a documented stub: %+v", n, r)
 		}
 	}
+	if m := rows[NameMephisto]; m.Stage.Area != AreaDurance3 || m.Stage.Alt == "" {
+		t.Errorf("mephisto stub wants area %d and an alt spot: %+v", AreaDurance3, m.Stage)
+	}
+	if d := rows[NameDiablo]; d.Stage.Area != AreaChaosSanctuary {
+		t.Errorf("diablo stub area: %+v", d.Stage)
+	}
 	// every enabled row must belong to a script of this package
 	all := map[string]bool{}
-	for _, m := range []map[string]*Script{Act1(), Act2(), Act3()} {
+	for _, m := range []map[string]*Script{Act1(), Act2(), Act3(), Act4()} {
 		for n := range m {
 			all[n] = true
 		}
@@ -32,14 +38,30 @@ func TestEncounterRows(t *testing.T) {
 		if !all[n] {
 			t.Errorf("row %q matches no script", n)
 		}
-		if r.Enabled && r.Stage.Area != 0 && !scriptHasArena(n, r.Stage.Area) {
+		if r.Stage.Area != 0 && !scriptHasArena(n, r.Stage.Area) {
 			t.Errorf("row %q stage area %d is not the arena", n, r.Stage.Area)
 		}
 	}
 }
 
+// A stub may be partial but still needs a boss and a stage.at; a malformed file is an error, not a silent skip.
+func TestEncounterStubValidation(t *testing.T) {
+	if err := (Encounter{Boss: "Diablo", Stage: Stage{At: "point", Area: 108}}).Validate(); err != nil {
+		t.Fatalf("stub rejected: %v", err)
+	}
+	for name, e := range map[string]Encounter{
+		"no boss":   {Stage: Stage{At: "point"}},
+		"bad at":    {Boss: "Diablo", Stage: Stage{At: "centre"}},
+		"empty row": {},
+	} {
+		if e.Validate() == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+}
+
 func scriptHasArena(name string, area int) bool {
-	for _, m := range []map[string]*Script{Act1(), Act2(), Act3()} {
+	for _, m := range []map[string]*Script{Act1(), Act2(), Act3(), Act4()} {
 		if s, ok := m[name]; ok {
 			return s.Arena == area
 		}
@@ -58,6 +80,8 @@ func TestEncounterValidate(t *testing.T) {
 		"no portal opened":      func(e *Encounter) { e.PortalBeforePull = false },
 		"unknown retreat":       func(e *Encounter) { e.Retreat = "run" },
 		"bad anchor":            func(e *Encounter) { e.Stage.At = "" },
+		"no boss":               func(e *Encounter) { e.Boss = "" },
+		"zero retreat":          func(e *Encounter) { e.RetreatPct = 0 },
 	} {
 		e := good
 		mod(&e)
