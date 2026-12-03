@@ -157,7 +157,10 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/gearTiers/  credit-runner  gearsetup
+docs/adr/0033-setup-equipped.md  credit-runner  gearsetup
 docs/away-drill.md  live-agent  awaydrill
+docs/cheats.md  credit-runner  gearsetup
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -247,6 +250,7 @@ internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  sorcenergy2
 internal/power/  credit-runner  dlv-cleanup
 internal/resource/manaheavy_test.go  credit-runner  sorcenergy2
+internal/scenario/  credit-runner  gearsetup
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
 tools/provingground/  credit-runner  palproof5
