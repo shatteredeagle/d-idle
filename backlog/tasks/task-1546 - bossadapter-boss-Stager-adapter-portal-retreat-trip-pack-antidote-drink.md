@@ -1,10 +1,11 @@
 ---
 id: TASK-1546
 title: 'bossadapter: boss Stager adapter, portal retreat trip, pack antidote drink'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:17:00Z'
+updated_date: '2026-12-03T06:40:00Z'
 labels:
   - bot
   - feature
@@ -32,7 +33,6 @@ contracts: []
 result: "Stager adapter (town.OpenPortal, stagedActs OpenPortal/PortalTrip), pack antidote drink and boss view count (G3); offline tests only, NOT verified live; G9 left to internal/task."
 evidence: "cmd/d2bot/bossstage_test.go, internal/combat/packdrink_test.go TestAntidoteDrunkFromPack"
 verify: live
-updated_date: '2026-12-03 06:40'
 ---
 
 ## Description
