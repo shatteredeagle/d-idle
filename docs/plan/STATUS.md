@@ -91,6 +91,7 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
+| linsoak | proposed | - | `docs/probes/` | `instance:none` |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -194,6 +195,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f72b80672 12-03 08:55 `Merge agent/linsoak: Merge branch 'main' into linsoak` (linsoak)
+- 65a48a36a 12-03 08:53 `Merge branch 'main' into linsoak` (-)
 - 43a8a75bb 12-03 08:35 `Merge agent/winsoak: Merge branch 'main' into winsoak` (winsoak)
 - 50c5516f3 12-03 08:33 `Merge branch 'main' into winsoak` (-)
 - 5dcf4ab6f 12-03 07:54 `Merge agent/uxcopy: Merge branch 'main' into uxcopy` (uxcopy)
@@ -202,6 +205,4 @@
 - 1f2a24158 12-03 07:52 `Merge branch 'main' into notiftray` (-)
 - 69c19c8ef 12-03 07:41 `Merge agent/retreatenable: Merge branch 'main' into retreatenable` (retreatenable)
 - 673c99134 12-03 07:41 `Merge agent/webwizard: Merge branch 'main' into webwizard` (webwizard)
-- 973a556b4 12-03 07:39 `Merge branch 'main' into retreatenable` (-)
-- 6f29657da 12-03 07:39 `Merge branch 'main' into webwizard` (-)
 <!-- statusgen:end -->

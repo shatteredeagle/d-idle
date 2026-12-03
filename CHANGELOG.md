@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into linsoak <!--sg:agent/linsoak-->
 - Merge branch 'main' into winsoak <!--sg:agent/winsoak-->
 - Merge branch 'main' into uxcopy <!--sg:agent/uxcopy-->
 - Merge branch 'main' into notiftray <!--sg:agent/notiftray-->
