@@ -94,6 +94,9 @@ func PickSocket(db *data.DB, p *d2.Player, inv *d2.Inventory, stats StatsFn, wan
 
 // socketedProof: the item (same id: sockets do not recreate it, U) carries the socketed flag or a socket count.
 func (t *Town) socketedProof(before d2.Unit, s *d2.Snapshot) bool {
+	if c := s.Inventory.Cursor; c != nil && c.Item != nil && c.ID == before.ID && (c.Item.Socketed() || t.statsOf(*c).Get(statSockets) > 0) {
+		return true // d2d keeps the served item in hand (V d2d source, commands.cpp)
+	}
 	for _, u := range s.Inventory.Container(d2.ContInventory) {
 		if u.ID == before.ID && (u.Item.Socketed() || t.statsOf(u).Get(statSockets) > 0) {
 			return true

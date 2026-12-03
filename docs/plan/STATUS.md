@@ -195,6 +195,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 56b589aee 12-03 17:30 `Merge agent/imbuefix: imbuefix: imbue and socket proof accept the item on the cursor (d2d keeps it in hand)` (imbuefix)
 - af64920e7 12-03 16:21 `Merge agent/stagefix: Merge branch 'main' into stagefix` (stagefix)
 - 8bea96706 12-03 16:20 `Merge branch 'main' into stagefix` (-)
 - 8837c69f7 12-03 16:16 `Merge agent/splitsave2: splitsave2: allow-list the split save RPC deadline in the gclock test (TASK-1576)` (splitsave2)
@@ -204,5 +205,4 @@
 - 3c8274bdd 12-03 15:49 `Merge agent/winsoak4: Merge branch 'main' into winsoak4` (winsoak4)
 - 2383d5cb9 12-03 15:48 `Merge branch 'main' into winsoak4` (-)
 - 76774ef2d 12-03 15:38 `Merge agent/splitsave: splitsave: owns cmd/d2splits files, card result and evidence` (splitsave)
-- d335a26d3 12-03 15:10 `Merge branch 'main' into splitsave` (-)
 <!-- statusgen:end -->
