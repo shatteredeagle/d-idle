@@ -2,6 +2,7 @@ package bot
 
 import (
 	"strings"
+	"sync"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/plandata"
@@ -76,4 +77,39 @@ func (r *Runner) autoInput(snap *d2.Snapshot) questboard.AutoInput {
 		in.Merc = d2.FindMerc(snap).Alive
 	}
 	return in
+}
+
+var (
+	famOnce sync.Once
+	fams    questboard.Families
+	famErr  error
+)
+
+// andarielKitFrom is the level the Andariel kit is shopped from (two levels below it): the class floor, or with the quest
+// board on the act gate level of the board's own start when that is higher, so the hero does not carry the boss purse and
+// shuttle to town from the first day it passes the floor.
+func (r *Runner) andarielKitFrom(class d2.Class) int {
+	low := r.andarielLow(class)
+	if !r.questBoardOn() {
+		return low
+	}
+	famOnce.Do(func() {
+		var b *questboard.Board
+		if b, famErr = questboard.Load(); famErr == nil {
+			fams = b.Families
+		}
+	})
+	if famErr != nil {
+		return low
+	}
+	name := strings.ToLower(class.String())
+	fam, err := fams.Family(name)
+	if err != nil {
+		return low
+	}
+	g, err := plandata.ActGateFor(plandata.GateAndariel, "normal", fam, name)
+	if err != nil {
+		return low
+	}
+	return max(low, min(g.Level, g.LevelMerc))
 }
