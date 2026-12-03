@@ -704,6 +704,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `reviews/`
 
 - [boss-fight-review-2026-12-03.md](reviews/boss-fight-review-2026-12-03.md): Boss fight review: Andariel, Paladin and Sorceress, bot versus a veteran Normal player (2026-12-03) (status: review, docs only, nothing applied. Card fableboss (TASK-1528). Read at `origin/main` 4df5b675a. No game...)
+- [palact2data-review-2026-12-03.md](reviews/palact2data-review-2026-12-03.md): Review of agent/palact2data (Act 2 areaxp rows, Paladin Act 2 slices, trigger.acts, plan-step rules)
 - [standalone-security-review-2026-12-03.md](reviews/standalone-security-review-2026-12-03.md): Stand-alone bundle: adversarial security review (2026-12-03) (status: current. Review of `origin/main` at `4df5b675a`. Read-only: no product code was changed, no game was run....)
 - [support-bundle-security-2026-11-15.md](reviews/support-bundle-security-2026-11-15.md): Security review: support bundle upload (branch agent/support, tip 88eecae7b) (status: review of task 542 / card `support` before merge (mergeq #811). Reviewer: Opus, single, offline. Nothing...)
 - [roadmap-fable.md](roadmap-fable.md): Fable roadmap: every recommendation, its state, and what flips it (status: current (card fableroadmap, 2026-11-26; refreshed by card roadmap2 the same day and by card roadmap3 on...)

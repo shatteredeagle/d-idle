@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into fablerev3 <!--sg:agent/fablerev3-->
 - Merge branch 'main' into fableboss <!--sg:agent/fableboss-->
 - Merge branch 'main' into fablerev1 <!--sg:agent/fablerev1-->
 - Merge branch 'main' into palact2data <!--sg:agent/palact2data-->
