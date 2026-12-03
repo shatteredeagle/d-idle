@@ -111,6 +111,9 @@
   .d-shell[data-template="cockpit"] { --c-band: 44px; --c-gap: 8px; --c-strip: 112px; --c-railmin: 400px; display: grid; grid-template-rows: var(--c-band) minmax(0, 1fr);
     gap: 0; padding: 0; block-size: calc(100dvh - var(--d-banner-h, 0px)); min-block-size: 0; overflow: hidden; }
   .d-shell[data-template="cockpit"][data-cmode="phone"] { --c-band: 104px; }
+  .d-herostrip { display: none; align-items: center; min-inline-size: 0; padding-inline: var(--d-sp-3); border-block-end: 1px solid var(--d-line); background: var(--d-surface-1); }
+  .d-shell[data-who="1"] > .d-herostrip { display: flex; }
+  .d-herostrip .who { min-inline-size: 0; color: var(--d-text); font-size: var(--d-fs-1); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* the hero strip (panels/hero-meters) is a row between the band and the page; the page's height gives it its share */
   .d-shell[data-template="cockpit"][data-who="1"] { --c-who: 30px; grid-template-rows: var(--c-band) var(--c-who) minmax(0, 1fr); }
   .d-shell[data-template="cockpit"] > .d-band-status { grid-template-rows: 100%; }
