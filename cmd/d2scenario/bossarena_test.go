@@ -32,7 +32,7 @@ func TestArenaBuildTwoClasses(t *testing.T) {
 		if s.Pre.Start != "field" || s.Pre.Area != 37 || s.Pre.Level != 18 || s.Pre.GearTier != class+"/T10" || s.Pre.Merc == nil {
 			t.Errorf("%s: pre %+v", class, s.Pre)
 		}
-		if s.Trigger.Goals != "boss:Andariel" || !strings.Contains(s.Provenance, "CHEATED/IMPOSSIBLE-setup") {
+		if s.Trigger.Driver != scenario.DriverBoardTaps || len(s.Trigger.TapChunks) != 1 || s.Trigger.TapChunks[0] != "andariel" || !strings.Contains(s.Provenance, "CHEATED/IMPOSSIBLE-setup") {
 			t.Errorf("%s: trigger %q provenance %q", class, s.Trigger.Goals, s.Provenance)
 		}
 		if got := strings.Join(s.Pre.Belt, ","); got != baseParams(class).Belt {

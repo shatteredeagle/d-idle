@@ -230,7 +230,7 @@ func arenaID(b arenaBoss, class, axis, v string) string {
 // arenaScenario is the row: a field start in the boss's area, the declared state, the goal `boss:<name>`. The level floors
 // of the campaign (boss.andarielMinLevel*) are set to 1 so the row tests the fight, not the readiness gate.
 func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaParams, hasRetreat bool) scenario.Scenario {
-	knobs := map[string]any{"quests.board": 0, "resource.pointsDecisions": 1, "boss.andarielHold": 0, "boss.andarielMinLevel": 1, "boss.andarielMinLevelMerc": 1}
+	knobs := map[string]any{"quests.board": 1, "town.bankFirst": 0, "town.plan": 1, "resource.pointsDecisions": 1, "boss.andarielHold": 0, "boss.andarielMinLevel": 1, "boss.andarielMinLevelMerc": 1}
 	if p.Chicken > 0 {
 		knobs["combat.chickenPct"] = p.Chicken
 	}
@@ -241,7 +241,11 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		HeroProfile: scenario.HeroPlayed, Difficulty: "normal", Start: scenario.StartField, Area: b.Area, Level: p.Level,
 		GearTier: class + "/" + p.Gear, Gold: 5000, FullLife: true, ClearSpare: strings.ToLower(b.Name),
 		Belt:  splitList(p.Belt),
-		Items: []scenario.Item{{Code: "hp1", Count: 8}, {Code: "mp1", Count: 6}, {Code: "yps", Count: 2}},
+		Items: []scenario.Item{{Code: "hp1", Count: 8}, {Code: "mp1", Count: 6}, {Code: "yps", Count: 4}},
+		// The Act 1 board state the drills of questdrill.json use (Andariel's chunk is offered, Den and Blood Raven done) and
+		// every waypoint, so the boss script runs the way a played hero reaches it (goal `boss:` only farms the area, V smoke run).
+		Quests:    []scenario.QWord{{Record: 4, Word: 8209}, {Record: 1, Word: 1}, {Record: 2, Word: 1}},
+		Waypoints: []int{-1},
 	}
 	if p.Merc {
 		m := 0
@@ -255,7 +259,7 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		ID: id, Title: fmt.Sprintf("Boss arena: %s %s clvl %d, gear %s, %s, retreat %v", b.Name, class, p.Level, p.Gear, merc, p.Retreat),
 		Kind: scenario.KindBehaviour, Tier: scenario.TierNightly, Build: "lab",
 		Pre:     pre,
-		Trigger: scenario.Trigger{Goals: "boss:" + b.Name, Knobs: knobs},
+		Trigger: scenario.Trigger{Goals: "reach:45", Driver: scenario.DriverBoardTaps, TapQuest: "sisters_to_the_slaughter", TapChunks: []string{strings.ToLower(b.Name)}, Knobs: knobs},
 		Budget:  scenario.Budget{VirtualMin: 20},
 		Matrix:  scenario.Matrix{Classes: []string{class}, Seeds: []int64{seed}},
 		Provenance: fmt.Sprintf("CHEATED/IMPOSSIBLE-setup: start at %s (area %d), level %d, fixed gear tier %s, potions and %s are SETUP writes (ledgered verbs). "+
