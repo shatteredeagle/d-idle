@@ -132,7 +132,6 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/d2bot/boss.go  credit-runner  bossstage
-cmd/d2scenario/  credit-runner  actmetrics
 cmd/d2scenario/  credit-runner  gearsetup2
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
@@ -210,7 +209,6 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
-docs/probes/actmetrics.md  credit-runner  actmetrics
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/flipwave2.md  live-agent  flipwave2
@@ -267,7 +265,6 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/levelplan-normal.json  credit-runner  act2fix
 internal/power/  credit-runner  dlv-cleanup
-internal/scenario/  credit-runner  actmetrics
 internal/scenario/  credit-runner  gearsetup2
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
