@@ -85,7 +85,16 @@
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | updwire | proposed | - | `cmd/didlebundle/`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`internal/watch/web/update.js` | - |
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
+| paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
+| didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
+| sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
+| palact2 | proposed | - | `tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/paladin-act2-diagnosis-2026-12-02.md`<br>`docs/probes/paladin-quests-long-2026-12-02.md`<br>`backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md` | - |
+| gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
+| actmetrics | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`docs/probes/actmetrics.md` | - |
+| loadouts2 | proposed | - | `docs/research/` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -188,14 +197,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 9c4d919d2 12-01 23:54 `Merge agent/rc1c: rc1c: remove duplicate result key` (rc1c)
-- a7a1dd9f9 12-01 22:46 `Merge agent/rc1b: rc1b: re-cut the d.idle release candidate as 0.1.1 (fork line 20261202)` (rc1b)
-- d1c884237 12-01 22:08 `Merge agent/linuxlibs: Merge branch 'main' into linuxlibs` (linuxlibs)
-- 3ab237c6f 12-01 22:07 `Merge branch 'main' into linuxlibs` (-)
-- ed2e1ee10 12-01 21:31 `Merge branch 'main' into linuxlibs` (-)
-- 34290100c 12-01 21:31 `Merge agent/licfix: licfix: leakcheck allow entries for verbatim licence text; owns trailing slash` (licfix)
-- b379e04d3 12-01 16:42 `Merge agent/relfix1: Merge branch 'main' into relfix1` (relfix1)
-- 401554a5c 12-01 16:41 `Merge branch 'main' into relfix1` (-)
-- f737b6435 12-01 16:36 `Merge agent/castnoeffect: Merge branch 'main' into castnoeffect` (castnoeffect)
-- 820a87881 12-01 16:35 `Merge branch 'main' into castnoeffect` (-)
+- b4d29a24f 12-02 23:22 `Merge agent/loadouts2: Merge branch 'main' into loadouts2` (loadouts2)
+- f13ddbc6a 12-02 23:20 `Merge branch 'main' into loadouts2` (-)
+- f8ffaf281 12-02 23:17 `Merge agent/actmetrics: Merge branch 'main' into actmetrics` (actmetrics)
+- 6a1a85f92 12-02 23:17 `Merge agent/gearsetup: Merge branch 'main' into gearsetup` (gearsetup)
+- 445a03356 12-02 23:17 `Merge agent/palact2rows: Merge branch 'main' into palact2` (palact2rows)
+- 76d8cfb90 12-02 23:12 `Merge branch 'main' into actmetrics` (-)
+- aae7dcbac 12-02 23:12 `Merge branch 'main' into gearsetup` (-)
+- 43b780d69 12-02 23:12 `Merge branch 'main' into palact2` (-)
+- db9b1b99d 12-02 23:12 `Merge agent/loadouts: Merge branch 'main' into loadouts` (loadouts)
+- 02e841fe0 12-02 23:10 `Merge branch 'main' into loadouts` (-)
 <!-- statusgen:end -->

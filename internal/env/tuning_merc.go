@@ -21,6 +21,7 @@ type MercTuning struct {
 	ReviveReserveLow     int // gold a revive keeps back below ReviveReserveClvl (the hire keeps merc.kitReservePct)
 	ReviveReserveHigh    int // gold a revive keeps back from ReviveReserveClvl on
 	ReviveReserveClvl    int // clvl band edge between the two
+	RehireRatio          int // [dark-launch] rehire a bare dead merc when the revive quote is at least this x the hire quote; 0 = off
 	QuoteMaxAgeHours     int // a read revive quote is reused for this many game hours while the merc level is unchanged; 0 = no age limit
 	Enabled              int // 1: the bot runs the merc policy (revive, guard input, status); 0: Game.exe and d2d behave as before
 }
@@ -28,7 +29,7 @@ type MercTuning struct {
 func DefaultMercTuning() MercTuning {
 	return MercTuning{ReviveMaxPerHour: 2, ReviveGoldMult: 1, StopDeathsPerHour: 3, StopGoldMult: 5, HireGoldMult: 1,
 		FreeRogueOnly: 0, ReplaceAtAct2: 1, SwapGainPct: 10, ReqStrDex: 1, PotionLifePct: 50, KitReservePct: 100, GoldFarmMaxLevel: 17,
-		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, Enabled: 1}
+		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, Enabled: 1}
 }
 
 func mercKnobs() []Knob {
@@ -69,6 +70,8 @@ func mercKnobs() []Knob {
 			Desc: "Minutes after a budget end before the gold farm may arm again."},
 		{Key: "merc.goldFarmMaxLevel", Label: "Merc gold farm up to clvl", Unit: "levels", Default: 17, Min: 0, Max: 40, NoHandicap: true,
 			Desc: "While the merc is dead or missing and gold cannot pay for a revive or hire, a Normal Act 1 character below this clvl levels only in Blood Moor, Cold Plains, Stony Field, Den, Caves, Burial Grounds and Crypt. 17 equals boss.andarielMinLevel, the no-merc Andariel floor: at that level farming buys nothing. 0 turns it off."},
+		{Key: "merc.rehireRatio", Label: "Rehire instead of revive, price ratio", Unit: "x", Default: 0, Min: 0, Max: 20, NoHandicap: true,
+			Desc: "[dark-launch] A dead merc that wears no gear is replaced by a new hire when the revive quote is at least this many times the hire quote and the offered level is within 1 of his; unknown quote, level or gear means revive. 0 (default) = revive only. Ships dark because no hire-window reader is wired in production and town.Hire picks the menu line by a fixed index, so with a dead merc it could click Resurrect (docs/research/merc-revive-economics-2026-12-02.md section 6); the proposed on value is 3."},
 		{Key: "merc.quoteMaxAgeHours", Label: "Merc quote max age", Unit: "h", Default: 4, Min: 0, Max: 48, NoHandicap: true,
 			Desc: "The revive price read from the Kashya menu is used for the gold farm trigger and the revive bar for this many game hours while the merc level is unchanged; after that, or at a new level, the next visit reads it again. The level formula is only the fallback before any quote was read. 0 = never stale."},
 		{Key: "merc.enabled", Label: "Merc policy on", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,

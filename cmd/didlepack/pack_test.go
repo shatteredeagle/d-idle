@@ -10,6 +10,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"d2lod-bot/internal/didleupdate"
 )
 
 const hash40 = "0123456789abcdef0123456789abcdef01234567"
@@ -189,5 +191,25 @@ func TestRunFlags(t *testing.T) {
 func TestDefaultVersion(t *testing.T) {
 	if v := defaultVersion(); !versionRE.MatchString(v) {
 		t.Errorf("default version %q would be refused", v)
+	}
+}
+
+// The VERSION file didlepack writes must read back as the bare version through the reader the updater uses
+// (drill 0.1.2 B1: line 1 was "bundle 0.1.2").
+func TestVersionFileRoundTrip(t *testing.T) {
+	in := fake(t)
+	if err := Assemble(in); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.Join(in.Out, "VERSION"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	first, _, _ := strings.Cut(string(b), "\n")
+	if first != in.Version {
+		t.Fatalf("VERSION line 1 = %q, want %q", first, in.Version)
+	}
+	if got := didleupdate.ParseVersionFile(b); got != in.Version {
+		t.Fatalf("ParseVersionFile = %q, want %q", got, in.Version)
 	}
 }

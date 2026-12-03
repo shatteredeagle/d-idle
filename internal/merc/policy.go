@@ -49,7 +49,9 @@ type Ctx struct {
 	HaveTP        bool
 	KitFull       bool // the kit is already at its minimum (just bought): KitReservePctFullKit applies
 	HavePotions   bool
-	Level         int // player clvl; picks the revive reserve band (0 = unknown, the high band applies)
+	// ReviveQuote is the revive price read from the dialog, 0 when not read (ShouldHire's rehire rule then uses the formula).
+	ReviveQuote int
+	Level       int // player clvl; picks the revive reserve band (0 = unknown, the high band applies)
 	// Revives and merc deaths in the last 60 minutes.
 	RevivesLastHour, DeathsLastHour int
 	Knobs                           Knobs
@@ -155,18 +157,37 @@ func offerOK(o HireOffer, c Ctx) Decision {
 // free Rogue is the price of having a merc before Blood Raven); the Act 2 Desert Mercenary by class aura. Price must stay
 // within (gold - kit) / hireGoldMult.
 func ShouldHire(o HireOffer, s MercState, c Ctx) Decision {
-	if s.Known && s.Owned {
+	rehire := s.Known && s.Owned && rehireOK(s, o, c)
+	if s.Known && s.Owned && !rehire {
 		return no(ReasonOwned)
 	}
 	if o.Class == ClassRogue {
 		if c.Knobs.FreeRogueOnly {
 			return no(ReasonFreeOnly)
 		}
-		if !c.BloodRavenSkipped && !c.EarlyRogue {
+		if !rehire && !c.BloodRavenSkipped && !c.EarlyRogue { // a rehire means the free Rogue was already taken
 			return no(ReasonFreePending)
 		}
 	}
 	return offerOK(o, c)
+}
+
+// rehireOK: the merc is known dead, his gear was read and is empty (a hire destroys it), the offered level is within
+// one of his (an unknown offer level never rehires), and the revive quote is at least RehireRatio x the hire quote.
+// The revive quote is Ctx.ReviveQuote (the dialog), else the formula from his level; neither known means revive.
+func rehireOK(s MercState, o HireOffer, c Ctx) bool {
+	r := c.Knobs.RehireRatio
+	if r <= 0 || s.Alive || !s.GearKnown || hasGear(s) || o.Price <= 0 || o.Level < 1 || o.Level < s.Level-1 {
+		return false
+	}
+	q := c.ReviveQuote
+	if q <= 0 {
+		if s.Level < 1 {
+			return false
+		}
+		q = ReviveCost(s.Level)
+	}
+	return q >= r*o.Price
 }
 
 // ShouldReplace swaps the current merc for offer: only at Act 2, on the first Lut Gholein visit per difficulty,
