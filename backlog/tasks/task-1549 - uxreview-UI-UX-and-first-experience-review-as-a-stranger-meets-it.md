@@ -19,6 +19,8 @@ owns:
   - "docs/reviews/"
 exclusive: []
 contracts: []
+result: "Review doc docs/reviews/ux-review-2026-12-03.md: findings ranked important or nit, tagged CONFIRMED or OPINION, with effort; top 10 quick wins; 8 open decisions. Docs only, no code. NOT verified live: pages were served on loopback from the simulated runner and the watch package test rigs, the launcher ran in a scratch folder with fake helpers, headless browser only; no real game picture, art, inventory, skills or policy page was seen. Not build-specific. Tests: none (docs); checks: backlog check.py, contracts check.py, leakcheck -mode fail."
+evidence: "docs/reviews/ux-review-2026-12-03.md section 0 (what was run)"
 ---
 
 ## Description
@@ -31,16 +33,16 @@ Stranger's-eye review of install, wizard, dashboard, idle loop, vault, onboardin
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/reviews/ux-review-2026-12-03.md: ranked findings tagged CONFIRMED or OPINION with suggestions and effort
-- [ ] #2 top 10 quick wins and open design decisions for the user
+- [x] #1 docs/reviews/ux-review-2026-12-03.md: ranked findings tagged CONFIRMED or OPINION with suggestions and effort
+- [x] #2 top 10 quick wins and open design decisions for the user
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
