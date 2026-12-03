@@ -99,6 +99,8 @@ type World struct {
 	Services map[int]map[int]string
 	Lines    map[int]int
 	pick     string
+	// ServiceInHand models d2d (V d2d source): the picked item is taken up, served, and stays on the cursor.
+	ServiceInHand bool
 	// MenuInert is the number of dialog-line left clicks the game ignores while the menu flag stays set (V live i5/G2
 	// 2026-10-30: 18 visits where every click from -30 to +15 px did nothing); 1<<30 is "forever".
 	MenuInert int

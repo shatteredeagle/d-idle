@@ -169,7 +169,14 @@ func PickImbue(db *data.DB, p *d2.Player, inv *d2.Inventory, stats StatsFn) (Pic
 
 // imbuedProof: the imbued item is magic or better (Charsi: rare, S) in the same pack cell; the id may change (U), so
 // the cell is the key.
+//
+// V (d2d source, the lab binary's town client: the item click takes the item up and sends the imbue; "the new item stays in
+// hand"): the imbued item is on the CURSOR, not in its pack cell, so a cursor item of the same base that is magic or better
+// is proof too (the bug of the first live run: Chain Boots imbued, cell empty, "did not change" three times).
 func imbuedProof(before d2.Unit, s *d2.Snapshot) bool {
+	if c := s.Inventory.Cursor; c != nil && c.Item != nil && c.Class == before.Class && c.Item.Quality >= d2.QualityMagic {
+		return true
+	}
 	for _, u := range s.Inventory.Container(d2.ContInventory) {
 		if u.X == before.X && u.Y == before.Y && u.Class == before.Class && u.Item.Quality >= d2.QualityMagic {
 			return true
@@ -281,10 +288,17 @@ func (t *Town) itemService(ctx context.Context, f ServiceFlow, choose func(*d2.S
 		return rep, err
 	}
 	if !done {
+		_ = t.h.ClearCursor(ctx) // a refused pick leaves the item held
 		_ = t.h.CloseAll(ctx)
 		return rep, fmt.Errorf("%w: %s", ErrNotApplied, pk.Name)
 	}
 	rep.Item = cur
 	rep.Steps = append(rep.Steps, "applied")
+	// The served item may be held (d2d): put it back into the pack, never leave a held item behind or drop it.
+	if err := t.h.ClearCursor(ctx); err != nil {
+		_ = t.h.CloseAll(ctx)
+		return rep, fmt.Errorf("applied, but the item stays on the cursor: %w", err)
+	}
+	rep.Steps = append(rep.Steps, "back in the pack")
 	return rep, t.h.CloseAll(ctx)
 }
