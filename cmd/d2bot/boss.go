@@ -305,6 +305,15 @@ func (a bossActs) logGround(spec boss.LootSpec) {
 }
 
 func (a bossActs) ToTown(ctx context.Context) error { return a.g.toTown(ctx) }
+
+// BossSurvival replaces the fighter's leave-game line for the fight of an encounter row that has its staging portal
+// open (boss.FightTuner, review G1): the shared line is a field line and one boss hit is 17 to 28 percent of the bar.
+func (a bossActs) BossSurvival(chickenPct int) func() {
+	tn := &a.g.e.Tune.Combat
+	save := tn.ChickenPct
+	tn.ChickenPct = chickenPct
+	return func() { tn.ChickenPct = save }
+}
 func (a bossActs) Chicken(ctx context.Context) error {
 	return a.g.f.Act(ctx, combat.Chicken)
 }
@@ -394,8 +403,9 @@ func mapBossErr(err error) error {
 }
 
 var (
-	_ boss.World   = (*bossGame)(nil)
-	_ boss.Actions = bossActs{}
+	_ boss.World      = (*bossGame)(nil)
+	_ boss.Actions    = bossActs{}
+	_ boss.FightTuner = bossActs{}
 )
 
 // pinState tracks where consecutive unpinned calls ended.

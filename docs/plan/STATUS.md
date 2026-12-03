@@ -90,10 +90,8 @@
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
-| sorcenergy2 | proposed | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
-| palact2 | proposed | - | `tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/paladin-act2-diagnosis-2026-12-02.md`<br>`docs/probes/paladin-quests-long-2026-12-02.md`<br>`backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md` | - |
-| loadouts | proposed | - | `docs/research/` | - |
-| gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
+| sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
+| bossstage2 | proposed | - | `internal/boss/`<br>`docs/boss-staging.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -196,14 +194,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 6a1a85f92 12-02 23:17 `Merge agent/gearsetup: Merge branch 'main' into gearsetup` (gearsetup)
-- 445a03356 12-02 23:17 `Merge agent/palact2rows: Merge branch 'main' into palact2` (palact2rows)
-- aae7dcbac 12-02 23:12 `Merge branch 'main' into gearsetup` (-)
-- 43b780d69 12-02 23:12 `Merge branch 'main' into palact2` (-)
-- db9b1b99d 12-02 23:12 `Merge agent/loadouts: Merge branch 'main' into loadouts` (loadouts)
-- 02e841fe0 12-02 23:10 `Merge branch 'main' into loadouts` (-)
-- 1590f1bdc 12-02 19:48 `Merge agent/palproof5 (golden to regen)` (palproof5)
-- 527e1c47e 12-02 19:48 `Merge branch 'agent/palact2' into agent/palact2rows` (palact2)
-- 4bd36c72a 12-02 15:40 `Merge agent/sorcenergy: Merge branch 'main' into sorcenergy2` (sorcenergy)
-- 32d939605 12-02 15:39 `Merge branch 'main' into sorcenergy2` (-)
+- a5d8141ae 12-03 00:14 `Merge agent/bossstage2: Merge branch 'main' into bossstage2` (bossstage2)
+- 55aab48d3 12-03 00:12 `Merge branch 'main' into bossstage2` (-)
+- ed22d175d 12-03 00:08 `Merge agent/trueup: Merge branch 'main' into trueup` (trueup)
+- 600a3315b 12-03 00:06 `Merge branch 'main' into trueup` (-)
+- 60fce6d95 12-02 23:57 `Merge agent/act2fix: Merge branch 'main' into act2fix` (act2fix)
+- bb3e9204b 12-02 23:57 `Merge agent/bossstage: Merge branch 'main' into bossstage` (bossstage)
+- 2c8225faf 12-02 23:52 `Merge branch 'main' into act2fix` (-)
+- c931e6d8d 12-02 23:52 `Merge branch 'main' into bossstage` (-)
+- 1f98bad96 12-02 23:48 `Merge agent/gearsetup2: Merge branch 'main' into gearsetup2` (gearsetup2)
+- a58493446 12-02 23:48 `Merge agent/updfix: Merge branch 'main' into updfix` (updfix)
 <!-- statusgen:end -->

@@ -11,9 +11,20 @@ import (
 // portals, states, missiles, level, objects, presets, blocked, warps, grid, layout: V the journal of a live run), which are
 // not writes. U: a new write verb of the fork must be added here.
 var debugWrites = map[string]bool{"act": true, "hit": true, "merc": true, "give": true, "durability": true, "belt": true,
-	"unequip": true, "spawn": true, "pin": true}
+	"unequip": true, "spawn": true, "pin": true, "paygold": true}
+
+// itemWrites are the `item <sub>` verbs that write the hero beyond what a player's own action does: a created unit and the
+// direct body-slot writes (V internal/d2dctl: item create, equipdirect, unequipdirect; the plain `item equip|unequip|move|drop`
+// are the game's own item actions and are not counted). U: a new write verb of the fork must be added here.
+var itemWrites = map[string]bool{"create": true, "equipdirect": true, "unequipdirect": true}
 
 func isWriteVerb(w []string) bool {
+	if len(w) >= 2 && w[0] == "item" {
+		return itemWrites[w[1]]
+	}
+	if len(w) >= 2 && w[0] == "vault" {
+		return w[1] == "creditgold" || w[1] == "paygold" // U: the names of the capabilities; the live verb is `debug paygold`
+	}
 	if len(w) < 2 || w[0] != "debug" {
 		return false
 	}
@@ -27,12 +38,32 @@ func isWriteVerb(w []string) bool {
 // (">\t<tick>\t<command>\t<reply>\t<site>"). A field start has no refused-write counter (the verbs are on), so this is
 // its writes-after-start line. ok is false when the journal cannot be read: the assertion stays unobserved.
 func journalWrites(path string) (int, bool) {
+	v, ok := journalWriteVerbs(path)
+	return len(v), ok
+}
+
+// refusedReply tells a refusal from an answer (the journal keeps "err:<why>" and the d2d's own "err <code> <why>").
+func refusedReply(r string) bool {
+	return strings.HasPrefix(r, "err:") || strings.HasPrefix(r, "err ") || strings.HasPrefix(r, "fail:")
+}
+
+// journalWriteVerbs lists the accepted mutating commands themselves, in order (journalWrites is its length).
+func journalWriteVerbs(path string) ([]string, bool) {
+	var out []string
+	if v, ok := journalFileWrites(path + ".leg1"); ok { // the first leg of a restart row (d2dctl truncates the journal at start)
+		out = v
+	}
+	v, ok := journalFileWrites(path)
+	return append(out, v...), ok
+}
+
+func journalFileWrites(path string) ([]string, bool) {
 	f, err := os.Open(path)
 	if err != nil {
-		return 0, false
+		return nil, false
 	}
 	defer f.Close()
-	n := 0
+	var out []string
 	sc := bufio.NewScanner(f)
 	sc.Buffer(make([]byte, 1<<20), 1<<20)
 	for sc.Scan() {
@@ -41,9 +72,9 @@ func journalWrites(path string) (int, bool) {
 			continue
 		}
 		w := strings.Fields(p[2])
-		if isWriteVerb(w) && !strings.HasPrefix(p[3], "err:") && !strings.HasPrefix(p[3], "fail:") {
-			n++
+		if isWriteVerb(w) && !refusedReply(p[3]) {
+			out = append(out, p[2])
 		}
 	}
-	return n, true
+	return out, true
 }

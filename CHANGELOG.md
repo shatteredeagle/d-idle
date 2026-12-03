@@ -8,6 +8,20 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into bossstage2 <!--sg:agent/bossstage2-->
+- Merge branch 'main' into trueup <!--sg:agent/trueup-->
+- Merge branch 'main' into act2fix <!--sg:agent/act2fix-->
+- Merge branch 'main' into bossstage <!--sg:agent/bossstage-->
+- Merge branch 'main' into gearsetup2 <!--sg:agent/gearsetup2-->
+- Merge branch 'main' into updfix <!--sg:agent/updfix-->
+- Merge branch 'main' into weeklyreview <!--sg:agent/weeklyreview-->
+- Merge branch 'main' into fablerev3 <!--sg:agent/fablerev3-->
+- Merge branch 'main' into fableboss <!--sg:agent/fableboss-->
+- Merge branch 'main' into fablerev1 <!--sg:agent/fablerev1-->
+- Merge branch 'main' into palact2data <!--sg:agent/palact2data-->
+- Merge branch 'main' into fabledesign <!--sg:agent/fabledesign-->
+- Merge branch 'main' into loadouts2 <!--sg:agent/loadouts2-->
+- Merge branch 'main' into actmetrics <!--sg:agent/actmetrics-->
 - Merge branch 'main' into gearsetup <!--sg:agent/gearsetup-->
 - Merge branch 'main' into palact2 <!--sg:agent/palact2rows-->
 - Merge branch 'main' into loadouts <!--sg:agent/loadouts-->

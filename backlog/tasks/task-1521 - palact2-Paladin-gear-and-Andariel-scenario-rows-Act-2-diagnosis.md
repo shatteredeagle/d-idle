@@ -1,10 +1,11 @@
 ---
 id: TASK-1521
 title: 'palact2: Paladin gear and Andariel scenario rows, Act 2 diagnosis'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T00:49:00Z'
+updated_date: '2026-12-03T05:11:00Z'
 labels:
   - bot
   - probe

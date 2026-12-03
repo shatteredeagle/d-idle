@@ -1,0 +1,234 @@
+package boss
+
+import (
+	"context"
+	_ "embed"
+	"encoding/json"
+	"fmt"
+	"sync"
+	"time"
+)
+
+//go:embed encounters.json
+var encountersJSON []byte
+
+// Stage is the staging point of a boss fight: where the hero opens its town portal before the pull and where it walks
+// back to when hurt. At "arrival" the point is where the hero stood when the arena was reached (after the door sweep);
+// At "point" it is Pos. Area is informational for the run (0 = decided at run time) and checked against the script arena.
+type Stage struct {
+	Area int    `json:"area"`
+	At   string `json:"at"`
+	Pos  Pt     `json:"pos"`
+	Note string `json:"note"`
+	// Alt names a second candidate spot in words (not used by the runner; the lab picks one and moves it to Pos).
+	Alt string `json:"alt,omitempty"`
+}
+
+// Encounter is the per-boss tactic as data (review boss-fight-review-2026-12-03 G1, G2, G10): no boss or class literal
+// in Go reads it, the runner matches rows to scripts by Script.Name.
+type Encounter struct {
+	Boss    string `json:"boss"`
+	Enabled bool   `json:"enabled"`
+	Stage   Stage  `json:"stage"`
+	// PortalBeforePull: open a town portal at the staging point before the boss is looked for.
+	PortalBeforePull bool `json:"portalBeforePull"`
+	// Retreat is what a hurt hero does: "portal" walks back to the stage and takes the portal (town heal, potion refill,
+	// return, re-engage); "walk-drink" walks back to the stage and drinks. RetreatPct is the life percent under which it
+	// fires; MaxTrips caps the portal round trips of one run (the next one falls to the script's own lines).
+	Retreat    string `json:"retreat"`
+	RetreatPct int    `json:"retreatPct"`
+	MaxTrips   int    `json:"maxTrips"`
+	// ChickenPct is the fighter's leave-game line for this fight, distinct from combat.chickenPct. It applies only while
+	// a staging portal is open, so leaving the game stays the last resort.
+	ChickenPct int `json:"chickenPct"`
+	// SliceMs shortens the Attack slice so the retreat line is read often enough (one Andariel hit is 17 to 28 percent
+	// of a clvl 11 to 20 hero's life, V review G1 arithmetic).
+	SliceMs int `json:"sliceMs"`
+}
+
+// Validate checks an enabled row; stubs may be partial.
+func (e Encounter) Validate() error {
+	if e.Boss == "" {
+		return fmt.Errorf("encounter: row without a boss name")
+	}
+	if e.Stage.At != "arrival" && e.Stage.At != "point" {
+		return fmt.Errorf("encounter %s: stage.at %q (want arrival or point)", e.Boss, e.Stage.At)
+	}
+	if !e.Enabled {
+		return nil
+	}
+	switch e.Retreat {
+	case "portal":
+		if e.MaxTrips < 1 {
+			return fmt.Errorf("encounter %s: retreat portal needs maxTrips >= 1", e.Boss)
+		}
+		if !e.PortalBeforePull {
+			return fmt.Errorf("encounter %s: retreat portal needs portalBeforePull", e.Boss)
+		}
+	case "walk-drink":
+	default:
+		return fmt.Errorf("encounter %s: retreat %q (want portal or walk-drink)", e.Boss, e.Retreat)
+	}
+	if e.RetreatPct <= 0 || e.ChickenPct <= 0 || e.ChickenPct >= e.RetreatPct {
+		return fmt.Errorf("encounter %s: want 0 < chickenPct < retreatPct, have %d, %d", e.Boss, e.ChickenPct, e.RetreatPct)
+	}
+	return nil
+}
+
+var (
+	encOnce sync.Once
+	encRows map[string]Encounter
+	encErr  error
+)
+
+// Encounters returns the rows by boss name.
+func Encounters() (map[string]Encounter, error) {
+	encOnce.Do(func() {
+		var f struct {
+			Encounters []Encounter `json:"encounters"`
+		}
+		if encErr = json.Unmarshal(encountersJSON, &f); encErr != nil {
+			return
+		}
+		encRows = map[string]Encounter{}
+		for _, e := range f.Encounters {
+			if encErr = e.Validate(); encErr != nil {
+				return
+			}
+			encRows[e.Boss] = e
+		}
+	})
+	return encRows, encErr
+}
+
+// Stager is the optional Actions extension for a staging portal. OpenPortal casts a town portal at the current position
+// and stays; PortalTrip enters it, heals and refills in town and returns through it to the same spot. A script run
+// whose Actions lacks it ignores the encounter row (today's behaviour). Adapter owner: the town and task layers (U).
+type Stager interface {
+	OpenPortal(ctx context.Context) error
+	PortalTrip(ctx context.Context) error
+}
+
+// FightTuner is the optional Actions extension that lets a row replace the fighter's own leave-game line for the
+// duration of the fight (G1). The returned func restores it.
+type FightTuner interface {
+	BossSurvival(chickenPct int) (restore func())
+}
+
+// encounter picks the enabled row for the script, nil when none; a broken data file is noted and ignored.
+func (r *runner) encounter() *Encounter {
+	rows, err := Encounters()
+	if err != nil {
+		r.note("encounter data: %v", err)
+		return nil
+	}
+	e, ok := rows[r.s.Name]
+	if !ok || !e.Enabled {
+		return nil
+	}
+	if e.Stage.Area != 0 && e.Stage.Area != r.s.Arena {
+		r.note("encounter %s: stage area %d is not the arena %d, ignored", e.Boss, e.Stage.Area, r.s.Arena)
+		return nil
+	}
+	return &e
+}
+
+func (r *runner) stagePoint() Pt {
+	if r.enc.Stage.At == "point" {
+		return r.enc.Stage.Pos
+	}
+	return r.st.Arrival
+}
+
+// stageUp opens the staging portal before the pull.
+func (r *runner) stageUp(ctx context.Context) error {
+	r.enc = r.encounter()
+	if r.enc == nil || !r.enc.PortalBeforePull {
+		return nil
+	}
+	sg, ok := r.a.(Stager)
+	v, err := r.w.View(ctx)
+	if err != nil {
+		return err
+	}
+	if !ok || !v.HasTP || r.s.NoTP {
+		r.note("staging portal skipped (stager %v, portal %v)", ok, v.HasTP)
+		return nil
+	}
+	r.phase("stage")
+	if p := r.stagePoint(); v.Pos.Dist(p) > 6 {
+		if err := r.a.GoTo(ctx, p); err != nil {
+			r.note("stage goto: %v", err)
+		}
+	}
+	if err := sg.OpenPortal(ctx); err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		r.note("staging portal: %v", err)
+		return passFatal(err)
+	}
+	r.portal = true
+	return nil
+}
+
+// tune applies the row's fighter line for this fight; the caller defers the returned restore.
+func (r *runner) tune() func() {
+	if r.enc == nil || !r.portal || r.enc.ChickenPct <= 0 {
+		return func() {}
+	}
+	if t, ok := r.a.(FightTuner); ok {
+		return t.BossSurvival(r.enc.ChickenPct)
+	}
+	return func() {}
+}
+
+func (r *runner) slice() time.Duration {
+	if r.enc != nil && r.portal && r.enc.SliceMs > 0 {
+		if d := time.Duration(r.enc.SliceMs) * time.Millisecond; d < r.o.Slice {
+			return d
+		}
+	}
+	return r.o.Slice
+}
+
+// stageRetreat is the retreat line of the row. It reports whether it acted; a false return leaves the decision to the
+// script's own lines (escape, drink, chicken), which stay as the last resort once the trips are used up.
+func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
+	e := r.enc
+	if e == nil || e.RetreatPct <= 0 || v.LifePct() >= e.RetreatPct {
+		return false, nil
+	}
+	switch e.Retreat {
+	case "portal":
+		sg, ok := r.a.(Stager)
+		if !ok || !r.portal || r.trips >= e.MaxTrips {
+			return false, nil
+		}
+		r.trips++
+		r.phase("stage-retreat")
+		r.note("retreat %d/%d at %d%% life: back to the staging portal", r.trips, e.MaxTrips, v.LifePct())
+		if err := r.a.GoTo(ctx, r.stagePoint()); err != nil {
+			r.note("stage goto: %v", err)
+		}
+		if err := sg.PortalTrip(ctx); err != nil {
+			if ctx.Err() != nil {
+				return true, ctx.Err()
+			}
+			r.note("portal trip: %v", err)
+			return true, passFatal(err)
+		}
+		return true, nil
+	case "walk-drink":
+		if v.Potions == 0 || r.trips >= e.MaxTrips || !r.cool("stage-drink", 20*time.Second) {
+			return false, nil
+		}
+		r.trips++
+		r.phase("stage-retreat")
+		if err := r.a.GoTo(ctx, r.stagePoint()); err != nil {
+			r.note("stage goto: %v", err)
+		}
+		return true, r.drink(ctx, v)
+	}
+	return false, nil
+}

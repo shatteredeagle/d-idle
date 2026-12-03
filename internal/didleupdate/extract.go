@@ -22,6 +22,10 @@ type Limits struct {
 	MaxFile    int64
 	MaxTotal   int64 // real bytes written, not the sizes the headers claim
 	MaxPath    int   // longest relative path (the launcher's 255 rule minus room for the bundle path)
+	// Wrapper, when set, is the one top-level folder every entry must sit in
+	// (didlepack writes didle-<version>/). It is stripped before the program
+	// item allow-list applies; an entry outside it refuses the archive.
+	Wrapper string
 }
 
 // DefaultLimits are U until a real bundle exists (design 14): generous for the
@@ -91,6 +95,16 @@ func cleanName(name string, lim Limits) (string, error) {
 		case isReserved(seg):
 			return "", refuse(name, "reserved device name")
 		}
+	}
+	if lim.Wrapper != "" {
+		if name == lim.Wrapper {
+			return "", nil // the wrapper folder itself; callers accept only a directory entry here
+		}
+		rest, ok := strings.CutPrefix(name, lim.Wrapper+"/")
+		if !ok {
+			return "", refuse(name, "entry outside the "+lim.Wrapper+" folder")
+		}
+		name = rest
 	}
 	top, _, _ := strings.Cut(name, "/")
 	if !programItems[top] {
@@ -245,6 +259,12 @@ func ExtractTarGz(r io.Reader, dst string, lim Limits) (err error) {
 		if err != nil {
 			return err
 		}
+		if name == "" {
+			if h.Typeflag != tar.TypeDir {
+				return refuse(h.Name, "the wrapper folder must be a directory")
+			}
+			continue
+		}
 		switch h.Typeflag {
 		case tar.TypeDir:
 			err = t.mkdir(name)
@@ -300,6 +320,12 @@ func ExtractZip(ra io.ReaderAt, size int64, dst string, lim Limits) (err error) 
 		name, err := cleanName(f.Name, lim)
 		if err != nil {
 			return err
+		}
+		if name == "" {
+			if !f.Mode().IsDir() {
+				return refuse(f.Name, "the wrapper folder must be a directory")
+			}
+			continue
 		}
 		m := f.Mode()
 		switch {
