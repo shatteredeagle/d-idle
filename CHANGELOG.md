@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into loadouts <!--sg:agent/loadouts-->
 - Merge branch 'main' into palproof2 <!--sg:agent/palproof2-->
 - Merge branch 'main' into palproof3 <!--sg:agent/palproof3-->
 - Merge branch 'main' into orphanfix <!--sg:agent/orphanfix-->
