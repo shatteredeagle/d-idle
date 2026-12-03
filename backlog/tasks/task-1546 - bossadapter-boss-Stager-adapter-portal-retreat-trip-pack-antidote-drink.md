@@ -26,6 +26,7 @@ owns:
   - "internal/combat/packdrink_test.go"
   - "internal/combat/crowd_test.go"
   - "docs/boss-staging.md"
+  - "cmd/d2bot/boss_test.go"
 exclusive: []
 contracts: []
 result: "Stager adapter (town.OpenPortal, stagedActs OpenPortal/PortalTrip), pack antidote drink and boss view count (G3); offline tests only, NOT verified live; G9 left to internal/task."

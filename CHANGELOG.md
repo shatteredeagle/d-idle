@@ -8,6 +8,14 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into bossarena <!--sg:agent/bossarena-->
+- Merge branch 'main' into gearresearch <!--sg:agent/gearresearch-->
+- Merge branch 'main' into bossadapter <!--sg:agent/bossadapter-->
+- Merge branch 'main' into supfix <!--sg:agent/supfix-->
+- Merge branch 'main' into uxwins1 <!--sg:agent/uxwins1-->
+- Merge branch 'main' into sorcatk <!--sg:agent/sorcatk-->
+- Merge branch 'main' into sorcdmg <!--sg:agent/sorcdmg-->
+- Merge branch 'main' into uxreview <!--sg:agent/uxreview-->
 - Merge branch 'main' into palandy <!--sg:agent/palandy-->
 - Merge branch 'main' into bossquest <!--sg:agent/bossquest-->
 - Merge branch 'main' into bossstage2 <!--sg:agent/bossstage2-->

@@ -91,6 +91,11 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
+| gearresearch | proposed | - | `docs/research/`<br>`data/research/` | - |
+| supfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| bossadapter | proposed | - | `cmd/d2bot/bossstage.go`<br>`cmd/d2bot/bossstage_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/behaviors.go`<br>`cmd/d2bot/d2dwire.go`<br>`internal/town/trip.go`<br>`internal/combat/fighter.go`<br>`internal/combat/packdrink_test.go`<br>`internal/combat/crowd_test.go`<br>`docs/boss-staging.md`<br>`cmd/d2bot/boss_test.go` | - |
+| bossarena | proposed | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go`<br>`tools/provingground/bossarena/`<br>`tools/provingground/bossarena.sh`<br>`docs/process/boss-arena.md`<br>`docs/probes/bossarena-2026-12-03.md`<br>`cmd/d2scenario/main.go` | - |
+| uxwins1 | proposed | - | `README.md`<br>`cmd/didlebundle/`<br>`cmd/d2bot/vaultkeep.go`<br>`docs/reset.md`<br>`docs/standalone-bundle.md`<br>`docs/standalone-quickstart.md`<br>`internal/questboard/desk.go`<br>`internal/watch/funwire.go`<br>`internal/watch/herostrip_test.go`<br>`internal/watch/resetui_test.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/returnscreen_test.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/vaultapi_test.go`<br>`internal/watch/testdata/quests/`<br>`internal/watch/testdata/questui/`<br>`internal/watch/testdata/returnscreen/`<br>`internal/watch/web/panels/hero-meters/`<br>`internal/watch/web/panels/quest-board/`<br>`internal/watch/web/panels/quest-list/`<br>`internal/watch/web/resetui.js`<br>`internal/watch/web/shell.css`<br>`internal/watch/web/shell.js`<br>`internal/watch/web/utilities.css` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -193,14 +198,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 89b96da17 12-03 00:28 `Merge agent/palandy: Merge branch 'main' into palandy` (palandy)
-- aae4148f5 12-03 00:27 `Merge branch 'main' into palandy` (-)
-- 64a267792 12-03 00:22 `Merge remote-tracking branch 'origin/main' into agent/palandy` (-)
-- ae22871b6 12-03 00:17 `Merge agent/bossquest: Merge branch 'main' into bossquest` (bossquest)
-- 6a4e4938d 12-03 00:15 `Merge branch 'main' into bossquest` (-)
-- a5d8141ae 12-03 00:14 `Merge agent/bossstage2: Merge branch 'main' into bossstage2` (bossstage2)
-- 55aab48d3 12-03 00:12 `Merge branch 'main' into bossstage2` (-)
-- ed22d175d 12-03 00:08 `Merge agent/trueup: Merge branch 'main' into trueup` (trueup)
-- 600a3315b 12-03 00:06 `Merge branch 'main' into trueup` (-)
-- 60fce6d95 12-02 23:57 `Merge agent/act2fix: Merge branch 'main' into act2fix` (act2fix)
+- 907e1fda0 12-03 01:21 `Merge agent/bossarena: Merge branch 'main' into bossarena` (bossarena)
+- 2c4292014 12-03 01:20 `Merge agent/gearresearch: Merge branch 'main' into gearresearch` (gearresearch)
+- 1d68e2a5c 12-03 01:20 `Merge agent/bossadapter: Merge branch 'main' into bossadapter` (bossadapter)
+- b629bd8f8 12-03 01:20 `Merge agent/supfix: Merge branch 'main' into supfix` (supfix)
+- e5c13cfc1 12-03 01:17 `Merge branch 'main' into bossarena` (-)
+- 19149ed77 12-03 01:17 `Merge branch 'main' into gearresearch` (-)
+- aeb46d138 12-03 01:17 `Merge branch 'main' into bossadapter` (-)
+- a8ea5c947 12-03 01:17 `Merge branch 'main' into supfix` (-)
+- 742c4d6c4 12-03 01:11 `Merge remote-tracking branch 'origin/main' into agent/bossarena` (-)
+- 0fe4f2fb3 12-03 01:11 `Merge remote-tracking branch 'origin/main' into agent/bossadapter` (-)
 <!-- statusgen:end -->

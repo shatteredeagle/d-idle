@@ -22,6 +22,8 @@ owns:
   - "tools/provingground/bossarena.sh"
   - "docs/process/boss-arena.md"
   - "docs/probes/bossarena-2026-12-03.md"
+  - "cmd/d2scenario/main.go"
+result: "Boss arena tool (d2scenario bossarena plan/report, tools/provingground/bossarena.sh) built and unit-tested offline; NOT run live, no sweep yet."
 exclusive: []
 contracts: []
 ---

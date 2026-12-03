@@ -201,7 +201,7 @@ func (f keepFace) k() *vaultkeep.Keeper {
 func (f keepFace) Gate(ctx context.Context) (bool, string, string) {
 	k := f.k()
 	if k == nil {
-		return false, "off", "this bot has no Keep queue"
+		return false, "off", "Keeping items from the vault is not available on this hero yet"
 	}
 	ok, why := k.Gate(ctx)
 	if ok {
@@ -234,7 +234,7 @@ func (f keepFace) Enqueue(ctx context.Context, ids []string, target string, now 
 func (f keepFace) Progress() watch.VaultKeepView {
 	k := f.k()
 	if k == nil {
-		return watch.VaultKeepView{Why: "this bot has no Keep queue"}
+		return watch.VaultKeepView{Why: "Keeping items from the vault is not available on this hero yet"}
 	}
 	in := k.Info()
 	ok, why := k.Peek()
