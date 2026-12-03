@@ -1,10 +1,11 @@
 ---
 id: TASK-1556
 title: 'verifyclose: close 255 Verify cards as synthetic proof accepted'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T07:46:00Z'
+updated_date: '2026-12-03T07:54:00Z'
 labels:
   - docs
   - chore

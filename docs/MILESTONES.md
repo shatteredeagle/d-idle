@@ -36,7 +36,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 114 | 94 | 0 | 0 | 16 | 0 | 4 | 82% | 2026-12-03 | 4 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-6 Combat loadout | 29 | 27 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-03 | 0 | - |
-| m-10 Backlog and merge tooling | 23 | 22 | 0 | 0 | 0 | 0 | 1 | 96% | 2026-12-03 | 0 | TASK-1556 verifyclose |
 | m-14 Proving Ground and lab | 112 | 109 | 0 | 0 | 1 | 0 | 0 | 97% | 2026-12-03 | 6 | - |
 | m-16 Quests and navigation | 108 | 105 | 0 | 0 | 1 | 0 | 1 | 97% | 2026-12-03 | 6 | TASK-983 bsmdef |
 | m-21 Bot core and arbiter | 136 | 123 | 0 | 0 | 7 | 0 | 3 | 90% | 2026-12-03 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
@@ -56,6 +55,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |
+| m-10 Backlog and merge tooling | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-03 | 0 | - |
 | m-19 Watch screen and UI | 118 | 118 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-02 | 0 | - |
 | m-8 Fork and upstream sync | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-01 | 0 | - |
 | m-7 Item generator fidelity | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |
