@@ -1,10 +1,11 @@
 ---
 id: TASK-1569
 title: 'rel014: prepare didle 0.1.4 release metadata and notes (signed draft only)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T14:33:00Z'
+updated_date: '2026-12-03T14:49:00Z'
 labels:
   - docs
   - chore
