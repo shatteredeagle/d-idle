@@ -92,6 +92,7 @@
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
+| splits | proposed | - | `internal/splits/`<br>`cmd/d2splits/`<br>`docs/splits.md`<br>`internal/bot/splitlog.go`<br>`internal/bot/splitlog_test.go`<br>`internal/bot/observe.go` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -194,6 +195,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 52b165a09 12-03 14:49 `Merge agent/splits: splits: card result` (splits)
 - 47a32728a 12-03 09:39 `Merge agent/rel014: rel014: prepare didle 0.1.4 release metadata and notes (draft, nothing tagged)` (rel014)
 - fd250e374 12-03 09:13 `Merge agent/logfix: Merge branch 'main' into logfix` (logfix)
 - c7fff9f37 12-03 09:12 `Merge branch 'main' into logfix` (-)
@@ -203,5 +205,4 @@
 - 65a48a36a 12-03 08:53 `Merge branch 'main' into linsoak` (-)
 - 41c460a0e 12-03 08:48 `Merge branch 'main' into sorcstr` (-)
 - 43a8a75bb 12-03 08:35 `Merge agent/winsoak: Merge branch 'main' into winsoak` (winsoak)
-- 50c5516f3 12-03 08:33 `Merge branch 'main' into winsoak` (-)
 <!-- statusgen:end -->
