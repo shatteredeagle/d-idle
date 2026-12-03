@@ -283,13 +283,13 @@ func (p NightlyPlan) Expand(scs []Scenario, tiers TierFile, quarantined map[stri
 	return out, notes
 }
 
-// preferEarned keeps only the scenarios whose first class and seed need no CHEATED setup (all of them when none qualifies,
+// preferEarned keeps only the scenarios whose first class and seed build an EARNED setup (all of them when none qualifies,
 // so the night still runs one T4 item).
 func preferEarned(in []Scenario) []Scenario {
 	var good []Scenario
 	for _, s := range in {
 		su, err := BuildSetup(s, s.Matrix.Classes[0], s.Matrix.Seeds[0])
-		if err == nil && SetupTag(su.Tags) != SetupCheated && SetupTag(su.Tags) != SetupImpossible {
+		if err == nil && SetupTag(su.Tags) == SetupEarned { // an allow list: SETUP-EQUIPPED and SETUP-only are not the bot's own hero
 			good = append(good, s)
 		}
 	}

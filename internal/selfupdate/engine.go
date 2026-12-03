@@ -70,7 +70,16 @@ type Status struct {
 	LastError    string          `json:"last_error,omitempty"`
 	CheckEnabled bool            `json:"check_enabled"`
 	Rollback     *RollbackMarker `json:"rollback,omitempty"`
+	// Kind names the updater behind the banner: "" or KindContainer (the image updater, Docker wording) or KindBundle
+	// (the stand-alone folder, installed by the launcher at the next start). Empty keeps old consumers unchanged.
+	Kind string `json:"kind,omitempty"`
 }
+
+// Status.Kind values.
+const (
+	KindContainer = "container"
+	KindBundle    = "bundle"
+)
 
 // Engine is the updater state machine. All methods are safe for concurrent use.
 type Engine struct {

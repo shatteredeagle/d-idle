@@ -134,7 +134,7 @@ func (m SaveManifest) Validate(ms MilestoneFile) error {
 		return fmt.Errorf("%s: %w", at, err)
 	}
 	for _, t := range m.SetupTags {
-		if u := strings.ToUpper(t); u == SetupCheated || u == SetupImpossible {
+		if u := strings.ToUpper(t); u == SetupCheated || u == SetupImpossible || IsGearTag(t) {
 			return fmt.Errorf("%s: setup tag %s in an earned chain", at, t)
 		}
 	}
@@ -274,7 +274,10 @@ func (s Scenario) CheckProvenance() error {
 		if tag == SetupCheated && !strings.Contains(s.Provenance, "CHEATED") {
 			return fmt.Errorf("scenario %s (%s): the setup is CHEATED (%s) but provenance does not say CHEATED: a cheated hero must be tagged (docs/probes/test-characters.md)", s.ID, c, strings.Join(su.Tags[1:], ", "))
 		}
-		if s.Pre.FromSave != "" && tag != SetupEarned {
+		if tag == SetupEquipped && !strings.Contains(s.Provenance, SetupEquipped) {
+			return fmt.Errorf("scenario %s (%s): the setup is SETUP-EQUIPPED (gear tier %s) but provenance does not say SETUP-EQUIPPED", s.ID, c, s.Pre.GearTier)
+		}
+		if s.Pre.FromSave != "" && tag != SetupEarned && !(tag == SetupEquipped && s.Pre.GearTier != "") {
 			return fmt.Errorf("scenario %s (%s): from_save but the setup is %s", s.ID, c, tag)
 		}
 	}

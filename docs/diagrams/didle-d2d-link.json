@@ -1,0 +1,150 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "The d2d Backend Link",
+  "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/digest/d2d-fork-lab.md, docs/d2d-backend.md, ADR 0009.",
+  "output": "didle-d2d-link.html",
+  "quality_profile": "showcase",
+  "feedback_links": false
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "beh",
+   "type": "backend",
+   "label": "Behaviour packages",
+   "sublabel": "combat, nav, town, loot"
+  },
+  {
+   "id": "env",
+   "type": "messagebus",
+   "label": "env interfaces",
+   "sublabel": "Reader / Actor, mem"
+  },
+  {
+   "id": "ad",
+   "type": "backend",
+   "label": "d2d adapters",
+   "sublabel": "d2dsrc, d2dcombat, d2dtown, d2dloot, d2dinput"
+  },
+  {
+   "id": "ctl",
+   "type": "messagebus",
+   "label": "d2dctl client",
+   "sublabel": "verbs over one control socket"
+  },
+  {
+   "id": "d2d",
+   "type": "cloud",
+   "label": "d2d engine",
+   "sublabel": "headless 1.14d reimplementation, GPL, separate source",
+   "tag": "primary"
+  },
+  {
+   "id": "tap",
+   "type": "frontend",
+   "label": "d2dview tap",
+   "sublabel": "video + the one control socket"
+  },
+  {
+   "id": "game",
+   "type": "external",
+   "label": "Game.exe 1.14d",
+   "sublabel": "frozen acceptance reference"
+  },
+  {
+   "id": "lab",
+   "type": "security",
+   "label": "Lab build",
+   "sublabel": "additive patches, lockstep clock; not in this repo"
+  },
+  {
+   "id": "cheat",
+   "type": "security",
+   "label": "Cheat ledger",
+   "sublabel": "logged writes only"
+  }
+ ],
+ "connections": [
+  {
+   "id": "a",
+   "from": "beh",
+   "to": "env",
+   "variant": "emphasis"
+  },
+  {
+   "id": "b",
+   "from": "env",
+   "to": "ad",
+   "variant": "emphasis",
+   "label": "implemented by"
+  },
+  {
+   "id": "c",
+   "from": "ad",
+   "to": "ctl",
+   "variant": "default"
+  },
+  {
+   "id": "d",
+   "from": "ctl",
+   "to": "d2d",
+   "variant": "emphasis",
+   "label": "verbs"
+  },
+  {
+   "id": "e",
+   "from": "tap",
+   "to": "d2d",
+   "variant": "dashed",
+   "label": "owns the socket"
+  },
+  {
+   "id": "f",
+   "from": "env",
+   "to": "game",
+   "variant": "dashed",
+   "label": "oracle, differentials"
+  },
+  {
+   "id": "g",
+   "from": "lab",
+   "to": "d2d",
+   "variant": "dashed",
+   "label": "patched build"
+  },
+  {
+   "id": "h",
+   "from": "ctl",
+   "to": "cheat",
+   "variant": "security",
+   "label": "debug verbs"
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "Go bot (standard library only)",
+   "wraps": [
+    "beh",
+    "env",
+    "ad",
+    "ctl"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Facts",
+   "items": [
+    "d2d is the primary backend (ADR 0009); Game.exe is the frozen oracle",
+    "The bot talks to d2d over a local socket only, so the bot stays a separate program from the GPL engine",
+    "Decision code never imports d2d"
+   ]
+  }
+ ]
+}

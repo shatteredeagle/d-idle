@@ -219,7 +219,7 @@ func PGStatusDoc(p PGPage) string {
 		}
 	}
 	fmt.Fprintf(&b, "BLOCKED now: %d of %d rows (%d `broken`: GREEN before, now not even started).\n\n", nBlocked, len(p.Cells), nBroken)
-	b.WriteString("Only a `stable` scenario with a tier other than `none` may gate. `state` is the stability, or `blocked` when the latest run is BLOCKED (not judged), or `broken` when that run follows a GREEN one of the same seed. BLOCKED runs are counted in `blocked` and are never stability evidence. The streak of the stability rule keys on the bot binary hash and the d2d hash, not on the commit. CHEATED and IMPOSSIBLE rows are mechanics evidence only. `flips` counts same-binary verdict or assertion-digest changes of one seed (flake events).\n\n")
+	b.WriteString("Only a `stable` scenario with a tier other than `none` may gate. `state` is the stability, or `blocked` when the latest run is BLOCKED (not judged), or `broken` when that run follows a GREEN one of the same seed. BLOCKED runs are counted in `blocked` and are never stability evidence. The streak of the stability rule keys on the bot binary hash and the d2d hash, not on the commit. CHEATED and IMPOSSIBLE rows are mechanics evidence only. SETUP-EQUIPPED rows (the fixed gear tier of ADR 0033, `gear_tier=` in the setup tags) are reported as \"kills X wearing the fixed <class>/T<n> kit (setup-equipped)\", never as uncheated, and never speak for a release. `flips` counts same-binary verdict or assertion-digest changes of one seed (flake events).\n\n")
 	b.WriteString("| scenario | class | tier | state | stability | verdict | setup | runs | blocked | flips | D1 | bot | branch | host | latest run |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
 	for _, c := range p.Cells {
 		r := c.Latest

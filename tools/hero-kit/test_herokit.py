@@ -65,6 +65,16 @@ class Templates(unittest.TestCase):
         t["writes"] = [{"verb": "gold", "value": 1, "reason": "x"}]
         self.assertTrue(any("zero writes" in e for e in hk.validate(t)[0]))
 
+    def test_labplayed_never_from_a_gear_run(self):
+        t = kit("k2l-act2-sorc-labplayed")
+        t["source"]["run"] = "job/sorceress.earned-act2/Sorceress/11"
+        t["source"]["run_setup"] = "EARNED"
+        self.assertFalse(any("gear" in e or "run_setup" in e for e in hk.validate(t)[0]))
+        for setup, tags in (("SETUP-EQUIPPED", []), ("EARNED", ["gear_tier=Sorceress/T18"]), ("EARNED", ["GEAR-TIER"]), ("", [])):
+            u = copy.deepcopy(t)
+            u["source"]["run_setup"], u["source"]["run_setup_tags"] = setup, tags
+            self.assertTrue(any("run_setup" in e or "gear" in e for e in hk.validate(u)[0]), (setup, tags))
+
     def test_clone_needs_backup_and_no_vault(self):
         t = kit("k1-doofer-clone")
         t["source"]["backup"] = "live"

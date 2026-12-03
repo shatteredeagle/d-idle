@@ -104,6 +104,9 @@ type Pre struct {
 	Level int    `json:"level,omitempty"`
 	// FromSave starts the hero from an earned save of this milestone instead of setup verbs (earned.go; the run is EARNED).
 	FromSave string `json:"from_save,omitempty"`
+	// GearTier is "<class>/T<n>": the hero wears the fixed gear tier of data/gearTiers before the start (card gearsetup, ADR 0033).
+	// With no other pre write the setup is SETUP-EQUIPPED, with any other it is CHEATED; items outside the table are refused.
+	GearTier string `json:"gear_tier,omitempty"`
 	// HeroProfile is the hero library profile of the prepared hero (internal/scenario/hero): "played" (opt-in: the points
 	// are spent as the build table spends them and the main attack is bound, so the hero fights with its class skills) or
 	// "banked" (every point left unspent, as before the profile existed). Mandatory: Validate refuses a scenario without it.
@@ -283,6 +286,9 @@ type Trigger struct {
 	// runner writes it as levelerBuild into the bot's config file. Empty keeps the class default. It must be a table of
 	// the class of every matrix class (Validate).
 	Build string `json:"build,omitempty"`
+	// Acts are the acts the bot may travel in (1-based), written as acts into the bot's config file. Empty keeps the bot's
+	// default ([1] plus the act the hero stands in, internal/bot allowedActs).
+	Acts []int `json:"acts,omitempty"`
 	// Driver plays the part of the person: "" (none) or "board-taps", which runs the bot like the friend sandbox does
 	// (--ladder --watch, the quest board is built) and taps Start and Hand in on the board of Quest (V docs/probes/cainl3/poll.py).
 	Driver string `json:"driver,omitempty"`
@@ -479,6 +485,11 @@ func (s Scenario) Validate() error {
 	}
 	if s.Trigger.RestartAtS < 0 {
 		return fmt.Errorf("%s: trigger.restart_at_s must be >= 0", at)
+	}
+	for _, a := range s.Trigger.Acts {
+		if a < 1 || a > 5 {
+			return fmt.Errorf("%s: trigger.acts %d is not an act (1 to 5)", at, a)
+		}
 	}
 	if s.Trigger.Build != "" {
 		lb, err := leveler.LoadBuild(s.Trigger.Build, "")

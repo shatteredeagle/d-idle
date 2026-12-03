@@ -21,13 +21,16 @@ type Knobs struct {
 
 	// The revive reserve in gold by player clvl band (see ReviveReserve); the hire keeps KitReservePct.
 	ReviveReserveLow, ReviveReserveHigh, ReviveReserveClvl int
+
+	// RehireRatio: see ShouldHire; 0 = never rehire.
+	RehireRatio int
 }
 
 // KnobsFrom converts the env tuning group.
 func KnobsFrom(t env.MercTuning) Knobs {
 	return Knobs{t.ReviveMaxPerHour, t.ReviveGoldMult, t.StopDeathsPerHour, t.StopGoldMult, t.HireGoldMult,
 		t.FreeRogueOnly != 0, t.ReplaceAtAct2 != 0, t.SwapGainPct, t.ReqStrDex != 0, t.PotionLifePct, t.KitReservePct, t.GoldFarmMaxLevel,
-		t.KitReservePctFullKit, t.GoldFarmBudgetMin, t.GoldFarmCooldownMin, t.ReviveReserveLow, t.ReviveReserveHigh, t.ReviveReserveClvl}
+		t.KitReservePctFullKit, t.GoldFarmBudgetMin, t.GoldFarmCooldownMin, t.ReviveReserveLow, t.ReviveReserveHigh, t.ReviveReserveClvl, t.RehireRatio}
 }
 
 // DefaultKnobs are the defaults of env.DefaultMercTuning.

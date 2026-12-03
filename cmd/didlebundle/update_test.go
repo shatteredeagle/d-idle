@@ -56,11 +56,14 @@ func tarGz(t *testing.T, files map[string]string) []byte {
 	var buf bytes.Buffer
 	zw := gzip.NewWriter(&buf)
 	tw := tar.NewWriter(zw)
+	// The layout didlepack writes: everything under didle-<version>/.
+	const top = "didle-0.2.0/"
+	tw.WriteHeader(&tar.Header{Name: top, Typeflag: tar.TypeDir, Mode: 0o755})
 	for _, dir := range []string{"bin/", "d2d/", "licenses/"} {
-		tw.WriteHeader(&tar.Header{Name: dir, Typeflag: tar.TypeDir, Mode: 0o755})
+		tw.WriteHeader(&tar.Header{Name: top + dir, Typeflag: tar.TypeDir, Mode: 0o755})
 	}
 	for name, body := range files {
-		tw.WriteHeader(&tar.Header{Name: name, Typeflag: tar.TypeReg, Mode: 0o755, Size: int64(len(body))})
+		tw.WriteHeader(&tar.Header{Name: top + name, Typeflag: tar.TypeReg, Mode: 0o755, Size: int64(len(body))})
 		tw.Write([]byte(body))
 	}
 	tw.Close()
@@ -408,5 +411,14 @@ func TestSwapHelperAppliesAndRollsBack(t *testing.T) {
 	}
 	if rc := helperMain(e.d, e.root, "linux", true); rc != exitOK || e.version() != "0.1.0" {
 		t.Fatalf("rollback rc %d version %s: %s", rc, e.version(), e.errb)
+	}
+}
+
+// The published 0.1.2 bundles carry "bundle 0.1.2" on line 1 of VERSION; the launcher must still read 0.1.2.
+func TestInstalledToleratesBundlePrefix(t *testing.T) {
+	e := newUpdEnv(t, okScript)
+	writeFile(t, filepath.Join(e.root, "VERSION"), "bundle 0.1.0\nd2d-commit x\nbot-commit y\n", 0o644)
+	if rc := e.run("--selftest-update", "0.1.0"); rc != exitOK {
+		t.Errorf("rc %d out %q err %q", rc, e.out, e.errb)
 	}
 }

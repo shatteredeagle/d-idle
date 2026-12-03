@@ -257,3 +257,59 @@ func TestExtractENOSPCCleansUp(t *testing.T) {
 		t.Error("dst left behind")
 	}
 }
+
+func TestExtractWrapper(t *testing.T) {
+	lim := DefaultLimits
+	lim.Wrapper = "didle-0.2.0"
+	good := []ent{
+		{name: "didle-0.2.0/", typ: tar.TypeDir},
+		{name: "didle-0.2.0/VERSION", body: "0.2.0\n"},
+		{name: "didle-0.2.0/bin/", typ: tar.TypeDir},
+		{name: "didle-0.2.0/bin/d2bot", body: "x", mode: 0o755},
+	}
+	for kind, extract := range map[string]func([]ent, string) error{
+		"tar": func(es []ent, dst string) error {
+			return ExtractTarGz(bytes.NewReader(mkTar(t, es)), dst, lim)
+		},
+		"zip": func(es []ent, dst string) error {
+			b := mkZip(t, es)
+			return ExtractZip(bytes.NewReader(b), int64(len(b)), dst, lim)
+		},
+	} {
+		dst := filepath.Join(t.TempDir(), "new")
+		if err := extract(good, dst); err != nil {
+			t.Fatalf("%s: %v", kind, err)
+		}
+		if _, err := os.Stat(filepath.Join(dst, "bin", "d2bot")); err != nil {
+			t.Errorf("%s: wrapper not stripped: %v", kind, err)
+		}
+		if _, err := os.Stat(filepath.Join(dst, "didle-0.2.0")); err == nil {
+			t.Errorf("%s: wrapper folder was created", kind)
+		}
+		bad := map[string][]ent{
+			"no wrapper":          {{name: "VERSION", body: "x"}},
+			"other wrapper":       {{name: "didle-0.9.9/VERSION", body: "x"}},
+			"wrapper prefix only": {{name: "didle-0.2.0x/VERSION", body: "x"}},
+			"wrapper is a file":   {{name: "didle-0.2.0", body: "x"}},
+			"traversal":           {{name: "didle-0.2.0/../evil", body: "x"}},
+			"traversal inside":    {{name: "didle-0.2.0/bin/../../evil", body: "x"}},
+			"absolute":            {{name: "/didle-0.2.0/VERSION", body: "x"}},
+			"double wrapper":      {{name: "didle-0.2.0/didle-0.2.0/VERSION", body: "x"}},
+			"data folder":         {{name: "didle-0.2.0/data/didle.json", body: "x"}},
+			"non-program item":    {{name: "didle-0.2.0/evil.sh", body: "x"}},
+			"symlink":             {{name: "didle-0.2.0/bin", typ: tar.TypeSymlink, link: "/etc"}},
+			"symlink wrapper":     {{name: "didle-0.2.0", typ: tar.TypeSymlink, link: "/etc"}},
+			"mixed sibling":       {{name: "didle-0.2.0/VERSION", body: "x"}, {name: "SOURCE.txt", body: "x"}},
+		}
+		for name, es := range bad {
+			dst := filepath.Join(t.TempDir(), "new")
+			err := extract(es, dst)
+			if !errors.Is(err, ErrArchive) {
+				t.Errorf("%s %s: err = %v, want ErrArchive", kind, name, err)
+			}
+			if _, serr := os.Stat(dst); serr == nil {
+				t.Errorf("%s %s: destination left behind", kind, name)
+			}
+		}
+	}
+}
