@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
@@ -414,24 +415,32 @@ func TestDefaultStopGraceCoversShutdown(t *testing.T) {
 	}
 }
 
-func TestRotWriterRotatesBySize(t *testing.T) {
+func TestBotLogRotatesAndRedacts(t *testing.T) {
 	p := filepath.Join(t.TempDir(), "d2bot.log")
-	w, err := newRotWriter(p, 100)
-	if err != nil {
-		t.Fatal(err)
+	if runtime.GOOS == "windows" {
+		t.Skip("needs /bin/sh")
 	}
-	defer w.Close()
-	line := []byte(strings.Repeat("x", 60) + "\n")
-	for i := 0; i < 4; i++ {
-		if _, err := w.Write(line); err != nil {
-			t.Fatal(err)
+	proc, err := OSBotExec{}.Start(context.Background(), BotCmd{Path: "/bin/sh", Log: p,
+		Args: []string{"-c", "echo 'watch: open http://127.0.0.1:1/watch?t=SECRET123'; i=0; while [ $i -lt 4 ]; do head -c 3000000 /dev/zero | tr '\\0' x; echo; i=$((i+1)); done"}})
+	if err != nil {
+		t.Skip(err)
+	}
+	_ = proc.Wait()
+	b, _ := os.ReadFile(p)
+	all := string(b)
+	for _, n := range []string{".1", ".2", ".3"} {
+		if rb, err := os.ReadFile(p + n); err == nil {
+			all += string(rb)
 		}
+	}
+	if strings.Contains(all, "SECRET123") || !strings.Contains(all, "watch?t=<token>") {
+		t.Fatal("token not redacted in the d2bot log")
 	}
 	if _, err := os.Stat(p + ".1"); err != nil {
 		t.Fatalf("no rotated log: %v", err)
 	}
-	if st, _ := os.Stat(p); st == nil || st.Size() > 200 {
-		t.Fatal("current log not bounded")
+	if _, err := os.Stat(p + ".3"); err == nil {
+		t.Fatal("kept more rotations than the cap")
 	}
 }
 

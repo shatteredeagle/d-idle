@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"d2lod-bot/internal/logx"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -218,7 +219,7 @@ func TestDataFlagAfterTheWord(t *testing.T) {
 
 func TestRedactWriter(t *testing.T) {
 	var b bytes.Buffer
-	w := &redactWriter{w: &b}
+	w := logx.NewRedactWriter(&b)
 	// the link arrives in two writes, as a pipe may deliver it
 	w.Write([]byte("watch: token created; open http://127.0.0.1:1/watch?t=SECRET-"))
 	w.Write([]byte("abc_123\nsecond line ?t=X&a=1\ntail ?t=Y"))

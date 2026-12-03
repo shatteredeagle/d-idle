@@ -23,10 +23,17 @@ type Rotating struct {
 	keep int
 	f    *os.File
 	size int64
+	perm os.FileMode
 }
 
 // OpenRotating opens (appending) the file at path, creating its directory. max<=0 or keep<=0 select 20 MiB and 5.
 func OpenRotating(path string, max int64, keep int) (*Rotating, error) {
+	return OpenRotatingPerm(path, max, keep, 0o644)
+}
+
+// OpenRotatingPerm is OpenRotating with the file mode of every file the log creates (0600 for a log that may hold
+// a name or an address).
+func OpenRotatingPerm(path string, max int64, keep int, perm os.FileMode) (*Rotating, error) {
 	if max <= 0 {
 		max = 20 << 20
 	}
@@ -36,7 +43,7 @@ func OpenRotating(path string, max int64, keep int) (*Rotating, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return nil, err
 	}
-	r := &Rotating{path: path, max: max, keep: keep}
+	r := &Rotating{path: path, max: max, keep: keep, perm: perm}
 	if err := r.open(); err != nil {
 		return nil, err
 	}
@@ -44,7 +51,7 @@ func OpenRotating(path string, max int64, keep int) (*Rotating, error) {
 }
 
 func (r *Rotating) open() error {
-	f, err := os.OpenFile(r.path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	f, err := os.OpenFile(r.path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, r.perm)
 	if err != nil {
 		return err
 	}
@@ -143,7 +150,7 @@ func eachLine(r io.Reader, fn func(string)) error {
 // Tail returns the last n lines (0 = all) of the log at path and its rotations (oldest first) whose text matches re
 // (nil = all). Read only.
 func Tail(path string, n int, re *regexp.Regexp) ([]string, error) {
-	files := append(rotations(path), path)
+	files := append(Rotations(path), path)
 	var out []string
 	found := false
 	for _, f := range files {
@@ -178,9 +185,9 @@ func Tail(path string, n int, re *regexp.Regexp) ([]string, error) {
 	return out, nil
 }
 
-// rotations lists path.N (N a number) oldest first. Only that shape counts: a sibling such as bot.log.bak or
+// Rotations lists path.N (N a number) oldest first. Only that shape counts: a sibling such as bot.log.bak or
 // bot.log.tmp is not a rotation, and a glob character in path is a plain character.
-func rotations(path string) []string {
+func Rotations(path string) []string {
 	ents, _ := os.ReadDir(filepath.Dir(path))
 	pfx := filepath.Base(path) + "."
 	var m []string
