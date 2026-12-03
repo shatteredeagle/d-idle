@@ -1,6 +1,6 @@
 # Onboarding slice A: setup stepper, go-ahead and access
 
-> status: BUILT offline (task TASK-44, card onboardA, 2026-11-06). Design and mock: [research/onboarding-ux-design.md](research/onboarding-ux-design.md), [research/mocks/onboarding.html](research/mocks/onboarding.html); the user approved the mock and its five recommendations on 2026-11-06. Slices B and C: TASK-48 (tour, Help, banners), TASK-49 (Pause, Stop, Reset, report hook).
+> status: Audience: developers (setup stepper design). Players: read [standalone-quickstart.md](standalone-quickstart.md), the one player guide. BUILT offline (task TASK-44, card onboardA, 2026-11-06). Design and mock: [research/onboarding-ux-design.md](research/onboarding-ux-design.md), [research/mocks/onboarding.html](research/mocks/onboarding.html); the user approved the mock and its five recommendations on 2026-11-06. Slices B and C: TASK-48 (tour, Help, banners), TASK-49 (Pause, Stop, Reset, report hook).
 > Tags: V = verified in this job (test or run named), S = secondary, U = unverified.
 
 ## What was built

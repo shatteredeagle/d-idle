@@ -1,6 +1,6 @@
 # Quickstart: run d.idle on your own machine (agent USERDOC, 2026-10-29)
 
-> status: STALE for the Wine path: user docs written before the container/d2d decision; steps unproven on a stranger machine. Wine container work is PAUSED (docs/decisions.md); d2d is the primary backend (ADR 0009, 2026-10-30), see docs/d2d-container/ and docs/d2d-backend.md.
+> status: Audience: developers running from source. Players: read [standalone-quickstart.md](standalone-quickstart.md), the one player guide. STALE for the Wine path: user docs written before the container/d2d decision; steps unproven on a stranger machine. Wine container work is PAUSED (docs/decisions.md); d2d is the primary backend (ADR 0009, 2026-10-30), see docs/d2d-container/ and docs/d2d-backend.md.
 
 For a user, not a developer. Target: classic Diablo II Lord of Destruction **1.14d** (file version 1.14.3.71), offline single player, softcore,
 Linux. Not D2R. Tags: V = verified (a doc records a dated live run, named below), S = secondary, U = unverified (read in code or

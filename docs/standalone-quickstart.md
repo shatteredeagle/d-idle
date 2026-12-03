@@ -1,6 +1,26 @@
-# Quickstart: the portable d.idle folder (Linux)
+# d.idle player guide
 
-> status: draft for end users (card bundledocs). Written from the code of `cmd/didlebundle` and the slice docs ([standalone-bundle.md](standalone-bundle.md), [standalone-bundle2.md](standalone-bundle2.md), [standalone-windows.md](standalone-windows.md)). The clean-machine drill (`docs/probes/bundle-drill-2026-11-30.md`) has not been read into this page yet: anything marked UNVERIFIED depends on it and must be re-checked against that record before release. Windows is not verified at all.
+> status: THE player guide (UX decision 2026-12-03, Q8): the one page for someone who wants to run d.idle and play along. Audience: players. Developers read [running.md](running.md); the other first-run pages are banner-marked with their audience (quickstart.md, first-session.md, first-hour.md, onboarding*.md). Written from the code of `cmd/didlebundle` and the slice docs ([standalone-bundle.md](standalone-bundle.md), [standalone-bundle2.md](standalone-bundle2.md), [standalone-windows.md](standalone-windows.md)). The clean-machine drill (`docs/probes/bundle-drill-2026-11-30.md`) has not been read into this page yet: anything marked UNVERIFIED depends on it and must be re-checked against that record before release. Windows is partly verified (see its section).
+
+Your hero starts out needing you. The more you teach it, the more it does alone.
+
+## How it plays
+
+d.idle plays a classic Diablo II hero for you while you watch on a local web page. At the start the hero fights, loots and walks town by itself, but you make the choices: what to wear, what to sell, which quest to start next. As you progress, the dashboard shows the next unlock in a chip on the live screen, with what earns it. Unlocks are how the hero learns to do more on its own. If you do not see a chip, no unlock data reached the page yet.
+
+## Your first hour
+
+The dashboard opens with a welcome card and a short "first 30 minutes" list. In order:
+
+1. Equip your starter gear on the Inventory page. It suggests; you decide. The bot leaves gear you equipped alone.
+2. Look at the Policy sheet. Each row is a rule the hero follows; the defaults are safe.
+3. Watch the first fight on the video, or read the Thoughts feed.
+4. Open the Quests tile and start the next quest when you want it done. Nothing starts until you tap Start.
+5. Mark junk in the inventory; the hero sells it on its next town visit.
+
+Good drops are kept in the **Vault** (its own page), so nothing is lost when the pack is full. Open an item to see it, equip it or discard it. **Identify** shows an unidentified item's properties (a scroll, gold or Ether pays). **Pins** protect items you want to keep; **Ether** is the account currency the Vault spends. Deaths happen: the bot recovers its body and carries on; if they repeat, make the Policy safer. The Help button on the dashboard brings back the welcome card and the list, and links to this guide.
+
+A hero that plays 60 minutes from scratch is around character level 7 (UNVERIFIED for your machine; the project's own measure is in [first-hour.md](first-hour.md), a developer page).
 
 ## What you get
 

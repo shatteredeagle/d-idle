@@ -20,6 +20,7 @@
     "label": "Help",
     "showWelcome": "Show the welcome card again",
     "showChecklist": "Show the first 30 minutes list again",
+    "guide": "Player guide: install, first hour, where things live",
     "whatLabel": "What does the bot do for me?",
     "what": {
       "title": "What does the bot do for me?",

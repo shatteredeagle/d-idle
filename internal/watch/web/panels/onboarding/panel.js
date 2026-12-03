@@ -34,6 +34,8 @@ export function banners(texts, st) {
   return out;
 }
 
+const GUIDE_URL = 'https://github.com/shatteredeagle/d-idle/blob/main/docs/standalone-quickstart.md';
+
 export function mount(root, ctx) {
   const el = ctx.el;
   const bannerBox = el('div', 'banners');
@@ -157,6 +159,11 @@ export function mount(root, ctx) {
         (h.what.lines || []).forEach((l) => ul.append(el('li', '', l)));
         w.append(el('h3', '', h.what.title), ul);
         box.append(w);
+      }
+      if (h.guide) { // the one player guide (docs/standalone-quickstart.md); the address is not in the texts file (a test keeps links out of it)
+        const a = el('a', 'help-guide', h.guide);
+        a.href = GUIDE_URL; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.dataset.key = 'help-guide';
+        box.append(a);
       }
       box.append(btn(h.showWelcome, 'help-welcome', () => { view.showWelcome = true; helpOpen = false; paint(); act('show_welcome'); }));
       box.append(btn(h.showChecklist, 'help-list', () => { view.showList = true; view.collapsed = false; helpOpen = false; paint(); act('show_list'); }));

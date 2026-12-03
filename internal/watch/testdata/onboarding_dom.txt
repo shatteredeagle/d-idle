@@ -145,6 +145,7 @@
           li.- "Gear: the bot never equips or swaps gear for you. Equip upgrades yourself on the Inventory page (it only suggests). If you equip or take off something, the bot leaves it alone."
           li.- "Items: it picks up by its loot rules and sells or stashes only what you marked or the rules say. The Items tab of the log shows what it picked up."
           li.- "What drives it: hand-written rules in Go that read the game state. There is no trained model and no AI service, and it runs offline on your machine."
+      a.help-guide [help-guide] href=https://github.com/shatteredeagle/d-idle/blob/main/docs/standalone-quickstart.md "Player guide: install, first hour, where things live"
       button.d-btn [help-welcome] "Show the welcome card again"
       button.d-btn [help-list] "Show the first 30 minutes list again"
       button.d-btn [help-close] "Close"
