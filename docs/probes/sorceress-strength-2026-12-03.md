@@ -8,7 +8,7 @@
 
 ## 2. Launch (V: runner script and log)
 
-`D2SCEN_KNOBS=route.manaKitFit=1 PG_DIR=~/d2d-lab/sorcstr/w PG_D2D_BIN=<fork bin> PG_DATA=<lab data> nice -n 19 tools/provingground/run.sh -id loadout.sorceress-quests-str-fresh -class Sorceress -seed S -parallel 1 -out ~/d2d-lab/sorcstr/sS`, seeds 13, 12, 11 one after another by `~/d2d-lab/sorcstr/runseeds.sh` under `tools/agentrun.sh sorcstr --ttl 57600` (waits for 1-minute load <= 18 before each seed); progress in `~/d2d-lab/sorcstr/seeds.log`, per-seed log `run-S.log`.
+`D2SCEN_KNOBS=route.manaKitFit=1 PG_DIR=<lab dir>/sorcstr/w PG_D2D_BIN=<fork bin> PG_DATA=<lab data> nice -n 19 tools/provingground/run.sh -id loadout.sorceress-quests-str-fresh -class Sorceress -seed S -parallel 1 -out <lab dir>/sorcstr/sS`, seeds 13, 12, 11 one after another by `<lab dir>/sorcstr/runseeds.sh` under `tools/agentrun.sh sorcstr --ttl 57600` (waits for 1-minute load <= 18 before each seed); progress in `<lab dir>/sorcstr/seeds.log`, per-seed log `run-S.log`.
 
 ## 3. Results (V from the bot logs `minute` lines; runs of bot 6f50f9b04 plus the card, 1800 virtual min each, not cut)
 
@@ -36,4 +36,4 @@ Writes after start: the harness reports 2 on every run (RED on `no_writes`), bot
 
 Keep the energy default. Do not make `_str` the default: it only pays once the bot (or the fixed-loadout equip step of rev 3) actually equips Quilted/Leather. Revisit after that step exists; then rerun this row against the energy default on the same bot commit and seeds, with the armor equipped (one row per seed, about 2.8 h each). Also worth a look by whoever owns the harness: the `debug quest 2 show` line that makes `no_writes` fail.
 
-Raw logs and results stay in `~/d2d-lab/sorcstr/s11 s12 s13` on the worker host; not committed.
+Raw logs and results stay in `<lab dir>/sorcstr/s11 s12 s13` on the worker host; not committed.
