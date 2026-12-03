@@ -174,8 +174,15 @@ func cmdSnapshot(args []string, w io.Writer) error {
 	fs.StringVar(&m.ForkPin, "fork", "", "d2d build hash")
 	fs.StringVar(&m.BotCommit, "commit", "", "bot commit")
 	fs.StringVar(&m.ResumedFrom, "resumed", "", "run/split the source run resumed from")
+	logf := fs.String("log", "", "bot log of the run: a split line with saved=true (d2d save verb) means the files are the split state, lag 0")
+	diff := fs.Int("diff", 0, "difficulty of the split line in -log")
 	if err := fs.Parse(args); err != nil {
 		return err
+	}
+	if *logf != "" {
+		if err := fromSplitLog(&m, *logf, *diff); err != nil {
+			return err
+		}
 	}
 	if *root == "" || *save == "" {
 		return fmt.Errorf("snapshot needs -save and a root (-root or D2_COLD_DIR)")
@@ -185,6 +192,34 @@ func cmdSnapshot(args []string, w io.Writer) error {
 		return err
 	}
 	fmt.Fprintf(w, "snapshot %s: %d file(s), clvl %d, game minute %d, label %s\n", man.Key, len(man.Files), man.Clvl, man.GameMin, man.Label)
+	return nil
+}
+
+// fromSplitLog reads the split line of m.Split from the bot log. When it says saved=true the snapshot is exact: lag 0,
+// and clvl and the game minute come from the line unless given.
+func fromSplitLog(m *snap.Meta, path string, diff int) error {
+	f, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	rl, err := splits.ParseLog(f, diff)
+	if err != nil {
+		return err
+	}
+	s, ok := rl.Splits[m.Split]
+	if !ok {
+		return fmt.Errorf("no split %q (difficulty %d) in %s", m.Split, diff, path)
+	}
+	if s.Saved {
+		m.LagMin = 0
+		if m.Clvl == 0 {
+			m.Clvl = s.Clvl
+		}
+		if m.GameMin == 0 {
+			m.GameMin = s.Min
+		}
+	}
 	return nil
 }
 

@@ -38,7 +38,9 @@ type Deps struct {
 	Plan    *Plan
 	Health  Health // nil: game loss is inferred from unreadable memory
 	Cycler  Cycler // nil: no fresh games, no re-entry after a chicken exit
-	Corpse  Corpse // nil: click-the-spot default
+	// Saver writes the character file on demand (d2d control verb save); nil: no save at a split (game.exe, --no-save).
+	Saver  Saver
+	Corpse Corpse // nil: click-the-spot default
 	// CorpseTake clicks the player's corpse (optional; nil: the walk onto the spot is all the bot does).
 	CorpseTake CorpseTaker
 	Leveler    Leveler // nil: points are not spent

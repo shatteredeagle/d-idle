@@ -101,6 +101,9 @@ type Split struct {
 	// Pre: the quest was already done when the quest reader was first polled (an earned save or a restart), so the time is
 	// not this run's; deltas are zero and it never moves the previous-split mark.
 	Pre bool `json:"pre"`
+	// Saved: the bot had d2d write the character file right after the split (control verb save), so the files hold the
+	// split state and a snapshot needs no lag. False when the verb was off, unavailable or failed.
+	Saved bool `json:"saved"`
 	Counters
 	DMin, DKills, DDeaths, DPotions, DRestarts int
 }
@@ -148,7 +151,7 @@ func (k *Tracker) Poll(diff int, done map[string]bool, c Counters, pre bool) []S
 
 // KV is the log attributes of a split line (msg "split"); docs/splits.md is the format.
 func (s Split) KV() []any {
-	return []any{"id", s.ID, "quest", s.Quest, "act", s.Act, "diff", s.Diff, "pre", s.Pre, "min", s.Min, "dmin", s.DMin,
+	return []any{"id", s.ID, "quest", s.Quest, "act", s.Act, "diff", s.Diff, "pre", s.Pre, "saved", s.Saved, "min", s.Min, "dmin", s.DMin,
 		"clvl", s.Clvl, "kills", s.Kills, "killsGame", s.KillsGame, "dkills", s.DKills, "deaths", s.Deaths, "ddeaths", s.DDeaths,
 		"potionsUsed", s.Potions, "dpotions", s.DPotions, "gold", s.Gold, "restarts", s.Restarts, "drestarts", s.DRestarts}
 }
