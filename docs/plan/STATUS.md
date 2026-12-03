@@ -96,6 +96,7 @@
 | gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
 | actmetrics | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`docs/probes/actmetrics.md` | - |
 | fabledesign | proposed | - | `docs/research/act-progression-design-2026-12-02.md` | - |
+| fablerev1 | proposed | - | `docs/reviews/` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -198,6 +199,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 355bd342b 12-02 23:42 `Merge agent/fablerev1: Merge branch 'main' into fablerev1` (fablerev1)
+- 950ad9cb6 12-02 23:39 `Merge branch 'main' into fablerev1` (-)
 - 7ab00de48 12-02 23:29 `Merge agent/palact2data: Merge branch 'main' into palact2data` (palact2data)
 - 61b876603 12-02 23:27 `Merge branch 'main' into palact2data` (-)
 - 2fe59d368 12-02 23:27 `Merge agent/fabledesign: Merge branch 'main' into fabledesign` (fabledesign)
@@ -206,6 +209,4 @@
 - f13ddbc6a 12-02 23:20 `Merge branch 'main' into loadouts2` (-)
 - f8ffaf281 12-02 23:17 `Merge agent/actmetrics: Merge branch 'main' into actmetrics` (actmetrics)
 - 6a1a85f92 12-02 23:17 `Merge agent/gearsetup: Merge branch 'main' into gearsetup` (gearsetup)
-- 445a03356 12-02 23:17 `Merge agent/palact2rows: Merge branch 'main' into palact2` (palact2rows)
-- 76d8cfb90 12-02 23:12 `Merge branch 'main' into actmetrics` (-)
 <!-- statusgen:end -->
