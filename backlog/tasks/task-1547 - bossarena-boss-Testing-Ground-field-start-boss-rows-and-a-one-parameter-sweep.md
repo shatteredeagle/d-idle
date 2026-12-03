@@ -36,19 +36,19 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Andariel field-start arena row template and sweep generator (one axis per sweep)
-- [ ] #2 Attempt report parser: kill/death, time to kill, lowest life, potions, trips, merc, hits
-- [ ] #3 Unit tests for generator and parser, two classes
-- [ ] #4 docs/process/boss-arena.md and probe record; every run labelled CHEATED/IMPOSSIBLE-setup, mechanics only
+- [x] #1 Andariel field-start arena row template and sweep generator (one axis per sweep)
+- [x] #2 Attempt report parser: kill/death, time to kill, lowest life, potions, trips, merc, hits
+- [x] #3 Unit tests for generator and parser, two classes
+- [x] #4 docs/process/boss-arena.md and probe record; every run labelled CHEATED/IMPOSSIBLE-setup, mechanics only
 - [ ] #5 One small sweep run on the worker host, or the exact command (live check)
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
