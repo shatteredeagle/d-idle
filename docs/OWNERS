@@ -137,6 +137,8 @@ cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  orphanfix
 cmd/didlebundle/  credit-runner  updwire
+cmd/didlebundle/update_test.go  credit-runner  updfix
+cmd/didlepack/  credit-runner  updfix
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -229,6 +231,7 @@ docs/reviews/  credit-runner  fableboss
 docs/reviews/  credit-runner  fablerev1
 docs/reviews/  credit-runner  fablerev3
 docs/reviews/weekly/  credit-runner  weeklyreview
+docs/self-update-didle.md  credit-runner  updfix
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
@@ -250,6 +253,7 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
+internal/didleupdate/  credit-runner  updfix
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/levelplan/  credit-runner  palact2data
 internal/plandata/  credit-runner  amazonbow
