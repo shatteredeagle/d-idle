@@ -267,8 +267,23 @@ func gateReady(q string) func(World) *Fault {
 			// only gold is short: a chores trip buys nothing, the planner levels and farms first (recovery)
 			return refusal(w, "needs_gold_farm", "not ready: "+why)
 		}
-		return &Fault{Kind: KindResource, Why: "not ready: " + why, Insert: []Step{StepChores(id(q, "chores"))}}
+		return &Fault{Kind: KindResource, Why: "not ready: " + why, Insert: []Step{g.choresStep(id(q, "chores"))}}
 	}
+}
+
+// choresStep is StepChores that also runs while the gate's own kit is short: StepChores alone only needs healing
+// potions, so a gate that failed on antidotes or mana inserted a step that skipped itself and the quest parked after
+// three tries ("0 antidotes < 2" with 7 town visits that bought none, probe andariel-setup-equipped-2026-12-03).
+func (g BossGate) choresStep(stepID string) Step {
+	s := StepChores(stepID)
+	base := s.Need
+	s.Need = func(w World) (bool, Evidence) {
+		if g.kitShort(w) != "" {
+			return true, EvMemory
+		}
+		return base(w)
+	}
+	return s
 }
 
 // isTown reports the five act towns (levels.txt ids, V: world.go constants).
