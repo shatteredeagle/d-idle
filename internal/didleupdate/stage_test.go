@@ -13,7 +13,8 @@ func stageFixture(t *testing.T, version string) (bundle, archive string, m Manif
 	t.Helper()
 	bundle = t.TempDir()
 	archive = filepath.Join(t.TempDir(), "didle-"+version+"-linux-x86_64.tar.gz")
-	es := []ent{{name: "VERSION", body: version + "\n"}, {name: "bin/", typ: tar.TypeDir}, {name: "bin/d2bot", body: "x", mode: 0o755}}
+	w := "didle-" + version + "/"
+	es := []ent{{name: w, typ: tar.TypeDir}, {name: w + "VERSION", body: version + "\n"}, {name: w + "bin/", typ: tar.TypeDir}, {name: w + "bin/d2bot", body: "x", mode: 0o755}}
 	if err := os.WriteFile(archive, mkTar(t, es), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -59,7 +60,7 @@ func TestStageFailuresLeaveNoReady(t *testing.T) {
 			return Stage(bundle, m, sha64, ar, a, StageOptions{Validate: func(string) error { return errors.New("no didle") }})
 		},
 		"unknown-type": func() error { b := a; b.Name = "x.rar"; return Stage(bundle, m, sha64, ar, b, StageOptions{}) },
-		"caps":         func() error { return Stage(bundle, m, sha64, ar, a, StageOptions{Limits: Limits{1, 1, 1, 10}}) },
+		"caps":         func() error { return Stage(bundle, m, sha64, ar, a, StageOptions{Limits: Limits{MaxEntries: 1, MaxFile: 1, MaxTotal: 1, MaxPath: 10}}) },
 	} {
 		if err := run(); err == nil {
 			t.Errorf("%s: no error", name)
@@ -163,7 +164,7 @@ func TestReadReadyStrict(t *testing.T) {
 func TestStageZip(t *testing.T) {
 	bundle := t.TempDir()
 	ar := filepath.Join(t.TempDir(), "didle-0.2.0-windows-x86_64.zip")
-	os.WriteFile(ar, mkZip(t, []ent{{name: "VERSION", body: "0.2.0\r\n"}, {name: "didle.exe", body: "MZ"}}), 0o644)
+	os.WriteFile(ar, mkZip(t, []ent{{name: "didle-0.2.0/VERSION", body: "0.2.0\r\n"}, {name: "didle-0.2.0/didle.exe", body: "MZ"}}), 0o644)
 	a := Asset{Name: filepath.Base(ar), Size: 10, UnpackedSize: 10}
 	if err := Stage(bundle, Manifest{Version: "0.2.0", Seq: 1}, sha64, ar, a, StageOptions{}); err != nil {
 		t.Fatal(err)
