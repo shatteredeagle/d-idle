@@ -140,6 +140,10 @@ func applySeeds(ctx context.Context, c seedGame, su scenario.Setup, ledger, data
 			if it, ok := worn[id]; !ok || it.Loc() != 1 {
 				return out, fmt.Errorf("worn %s in %s: the item is not worn after the equip verb", sd.Code, sd.SlotName)
 			}
+		case scenario.SeedClear:
+			if err := do(sd.Give, sd.Reason); err != nil {
+				return out, err
+			}
 		case scenario.SeedVault:
 			if st == nil {
 				if st, err = vault.OpenHero(filepath.Join(dataDir, "vaults"), hero, vault.Options{}); err != nil {
