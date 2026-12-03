@@ -1,10 +1,11 @@
 ---
 id: TASK-1551
 title: 'arenarun: boss arena sweeps and the boss.retreat knob'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:28:00Z'
+updated_date: '2026-12-03T08:28:00Z'
 labels:
   - bot
   - probe
