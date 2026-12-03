@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into supfix <!--sg:agent/supfix-->
 - Merge branch 'main' into uxwins1 <!--sg:agent/uxwins1-->
 - Merge branch 'main' into sorcatk <!--sg:agent/sorcatk-->
 - Merge branch 'main' into sorcdmg <!--sg:agent/sorcdmg-->

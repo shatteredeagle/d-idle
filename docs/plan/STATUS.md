@@ -91,6 +91,7 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
+| supfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | uxwins1 | proposed | - | `README.md`<br>`cmd/didlebundle/`<br>`cmd/d2bot/vaultkeep.go`<br>`docs/reset.md`<br>`docs/standalone-bundle.md`<br>`docs/standalone-quickstart.md`<br>`internal/questboard/desk.go`<br>`internal/watch/funwire.go`<br>`internal/watch/herostrip_test.go`<br>`internal/watch/resetui_test.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/returnscreen_test.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/vaultapi_test.go`<br>`internal/watch/testdata/quests/`<br>`internal/watch/testdata/questui/`<br>`internal/watch/testdata/returnscreen/`<br>`internal/watch/web/panels/hero-meters/`<br>`internal/watch/web/panels/quest-board/`<br>`internal/watch/web/panels/quest-list/`<br>`internal/watch/web/resetui.js`<br>`internal/watch/web/shell.css`<br>`internal/watch/web/shell.js`<br>`internal/watch/web/utilities.css` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -194,6 +195,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b629bd8f8 12-03 01:20 `Merge agent/supfix: Merge branch 'main' into supfix` (supfix)
+- a8ea5c947 12-03 01:17 `Merge branch 'main' into supfix` (-)
 - 4af2c3b6b 12-03 01:11 `Merge agent/uxwins1: Merge branch 'main' into uxwins1` (uxwins1)
 - 3d8ea52f1 12-03 01:09 `Merge branch 'main' into uxwins1` (-)
 - fd1f4894a 12-03 00:43 `Merge agent/sorcatk: Merge branch 'main' into sorcatk` (sorcatk)
@@ -202,6 +205,4 @@
 - 09a5edf17 12-03 00:40 `Merge branch 'main' into sorcdmg` (-)
 - 7092219bf 12-03 00:39 `Merge agent/uxreview: Merge branch 'main' into uxreview` (uxreview)
 - dfed5a13e 12-03 00:38 `Merge branch 'main' into uxreview` (-)
-- c8ea85f9c 12-03 00:37 `Merge branch 'agent/uxreview' into agent/uxwins1` (uxreview)
-- 6154a6120 12-03 00:32 `Merge branch 'agent/sorcdmg' into agent/sorcatk` (sorcdmg)
 <!-- statusgen:end -->
