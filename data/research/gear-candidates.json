@@ -593,31 +593,6 @@
   },
   {
    "band": 24,
-   "slot": "shield",
-   "item": "Steelclash",
-   "kind": "unique",
-   "props": "block()25-25 pal()1-1 red-dmg()3-3 light()3-3 ac%()60-100 block2()20-20 res-all()15-15 ac()20-20 dur()15-20",
-   "table_row": "uniqueitems.txt:Steelclash",
-   "base": "Kite Shield str47 dex0 qlvl15 maxsock3",
-   "req_str": 47,
-   "req_dex": 0,
-   "code": "kit",
-   "unique_ilvl": 23,
-   "req_clvl": 17,
-   "first_normal_area": "Upper Kurast (mlvl 23)",
-   "first_area_champ_unique_plus3": "Spider Forest (mlvl 21)",
-   "source_urls": [
-    "https://www.reddit.com/r/diablo2/comments/1ddpftz/ (via Arctic Shift)",
-    "table (cmd/mpqcat on /tmp/d2mpq, Patch_D2.mpq 1.14d)"
-   ],
-   "drop_source": "see 18",
-   "realism": "L",
-   "tag": "V/S/V",
-   "note": "carried to T24",
-   "class": "paladin"
-  },
-  {
-   "band": 24,
    "slot": "body",
    "item": "Stealth (runeword)",
    "kind": "runeword-base",
@@ -1146,8 +1121,8 @@
   },
   {
    "band": 24,
-   "slot": "weapon",
-   "item": "Stealth is not wearable",
+   "slot": "body",
+   "item": "Stealth (not wearable at str 10)",
    "kind": "gap",
    "code": null,
    "source_urls": [
@@ -1297,7 +1272,7 @@
     "https://maxroll.gg/d2/resources/bosses",
     "table (cmd/mpqcat on /tmp/d2mpq, Patch_D2.mpq 1.14d)"
    ],
-   "drop_source": "set glove ilvl 8; Reddit: \"worst to find\"; Normal Cow King farms set pieces",
+   "drop_source": "set glove ilvl 8: Act 1-2 monsters; Reddit: \"worst to find\"; Cow King farm is post-Baal (Maxroll)",
    "realism": "L",
    "tag": "V/S/U",
    "note": "poison res 50 + 75% poison length reduction: the one cheap fixed answer to Andariel poison; Andariel poison spray/sting figures in Maxroll boss page (D2R)",
@@ -1396,7 +1371,7 @@
     "https://maxroll.gg/d2/resources/bosses",
     "table (cmd/mpqcat on /tmp/d2mpq, Patch_D2.mpq 1.14d)"
    ],
-   "drop_source": "set glove ilvl 8; Reddit: \"worst to find\"; Normal Cow King farms set pieces",
+   "drop_source": "set glove ilvl 8: Act 1-2 monsters; Reddit: \"worst to find\"; Cow King farm is post-Baal (Maxroll)",
    "realism": "L",
    "tag": "V/S/U",
    "note": "poison res 50 + 75% poison length reduction: the one cheap fixed answer to Andariel poison; Andariel poison spray/sting figures in Maxroll boss page (D2R)",
