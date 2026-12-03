@@ -15,7 +15,7 @@ Row `loadout.paladin-act1-andariel` (the brief's `loadout.paladin-andariel`), ti
 | Andariel killed | no (`killed:false` every time; 11 of 12 cancelled by `bot: safety town-portal`, 1 `left the game to survive`) |
 | Entered Lut Gholein | no (0 lines; area trail max 37, never Act 2) |
 | deaths | 2 (minutes 166 and 283, both clvl under 10, Act 1), none at Andariel |
-| end state | clvl 22, area 23 (Tower), gold 2670 |
+| end state | clvl 22, area 23 (a tower cellar level), gold 2670 |
 | asserts | RED: Andariel hand-in (0 lines), Entered Lut Gholein (0 lines), invariant potion-not-drunk (1 hit); `no_writes` ok |
 
 ## 3. Reading
