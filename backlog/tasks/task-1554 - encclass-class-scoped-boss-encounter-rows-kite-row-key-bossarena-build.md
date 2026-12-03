@@ -1,10 +1,11 @@
 ---
 id: TASK-1554
 title: 'encclass: class-scoped boss encounter rows, kite row key, bossarena -build'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:40:00Z'
+updated_date: '2026-12-03T06:41:00Z'
 labels:
   - bot
   - feature
