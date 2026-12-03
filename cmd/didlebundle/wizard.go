@@ -229,14 +229,13 @@ func (w *Wizard) Run(ctx context.Context, set Settings) (Settings, error) {
 	if err != nil {
 		return set, err
 	}
-	set.Access = w.chooseAccess(set.Access)
 	return set, nil
 }
 
 // preamble says what the setup is before the first question (the review's I3: the first words were an error-like line).
 func (w *Wizard) preamble() {
 	w.say("d.idle plays classic Diablo II (1.14d) for you while you watch from a browser, and you can step in when you like.")
-	w.say("Setup asks four short questions: where your game files are, a name for your hero, its class, and who may open the dashboard.")
+	w.say("Setup asks three short questions: where your game files are, a name for your hero, and its class. The dashboard opens on this computer only (change that later with --access).")
 	w.say("Your game folder is only read, never changed. Your hero's saves and d.idle's own files stay in this program's data folder: %s", w.Data)
 	w.say("Nothing is uploaded; this program makes no internet call unless you turn on update checks or ask for the patch download.")
 	w.say("You need your own copy of classic Diablo II: Lord of Destruction (not Diablo II: Resurrected).")
@@ -263,29 +262,6 @@ func ParseClass(v string) (int, error) {
 		}
 	}
 	return 0, fmt.Errorf("--class %q is not a class this build can play; use one of: %s", v, strings.Join(names, ", "))
-}
-
-// chooseAccess asks who may open the dashboard. The default is the current choice, else this computer only; a
-// closed input or an unknown answer keeps it, so the question can never widen access by accident.
-func (w *Wizard) chooseAccess(current string) string {
-	shown := current
-	if shown == "" {
-		shown = AccessLoopback
-	}
-	w.say("Who may open the dashboard? 1) this computer only  2) other devices on my home network (lan, plain http)  3) my Tailscale devices.")
-	a, err := w.ask(fmt.Sprintf("Type 1, 2 or 3 [%s]:", shown))
-	if err != nil {
-		return current
-	}
-	switch strings.ToLower(a) {
-	case "1", "loopback":
-		return AccessLoopback
-	case "2", "lan":
-		return AccessLAN
-	case "3", "tailscale":
-		return AccessTailscale
-	}
-	return current
 }
 
 func (w *Wizard) hero(ctx context.Context, set Settings) (Settings, error) {

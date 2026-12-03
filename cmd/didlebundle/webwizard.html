@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>d.idle setup</title>
+<style>
+:root{--bg:#14110f;--fg:#e9e2d6;--mut:#a39a8a;--card:#1f1a17;--line:#3a312b;--acc:#c8a24a;--bad:#e08070;--ok:#8bc17a}
+@media (prefers-color-scheme:light){:root{--bg:#f6f1e8;--fg:#221c16;--mut:#6b6254;--card:#fffdf8;--line:#d8cfbf;--acc:#8a5a00;--bad:#a53a2a;--ok:#2f7a2a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.5rem;margin:0 0 4px}
+p{margin:.4em 0}.mut{color:var(--mut)}.bad{color:var(--bad)}.ok{color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:16px 0}
+.steps{display:flex;gap:8px;margin:16px 0;padding:0;list-style:none;font-size:.9rem;color:var(--mut)}
+.steps li{flex:1;border-bottom:3px solid var(--line);padding-bottom:4px}.steps li.on{border-color:var(--acc);color:var(--fg)}
+label.row{display:block;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0;cursor:pointer;overflow-wrap:anywhere}
+label.row:has(input:checked){border-color:var(--acc)}
+input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+.classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.classes label{border:1px solid var(--line);border-radius:6px;padding:12px;text-align:center;cursor:pointer}
+.classes label:has(input:checked){border-color:var(--acc);outline:2px solid var(--acc)}
+.classes input,label.row input{margin-right:6px}.classes input{display:none}
+button{font:inherit;padding:10px 18px;border-radius:6px;border:1px solid var(--acc);background:var(--acc);color:#14110f;cursor:pointer}
+button.alt{background:none;color:var(--fg);border-color:var(--line)}button:disabled{opacity:.5;cursor:default}
+.nav{display:flex;gap:8px;justify-content:space-between;margin-top:16px}
+details{margin-top:16px}summary{cursor:pointer;color:var(--mut)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Set up d.idle</h1>
+<p class="mut">d.idle plays your own copy of classic Diablo II (Lord of Destruction, 1.14d) while you watch from the browser. Your game folder is only read, never changed. Nothing is uploaded; this page works only on this computer.</p>
+<ol class="steps" id="steps"><li>1 Game folder</li><li>2 Your hero</li><li>3 Start</li></ol>
+
+<section id="s1" class="card">
+  <h2>Where is your game?</h2>
+  <div id="found"></div>
+  <p class="mut" id="nofound" hidden>No Diablo II install was found in the usual places. Type the folder below (or a .zip of it).</p>
+  <p><label for="dir" class="mut">Or type the folder (or .zip) path. You can skip the list above.</label></p>
+  <input type="text" id="dir" autocomplete="off" spellcheck="false" placeholder="for example C:\Games\Diablo II">
+  <p id="gmsg" role="status"></p>
+  <div class="nav"><span></span><button id="n1">Next</button></div>
+</section>
+
+<section id="s2" class="card" hidden>
+  <h2>Your hero</h2>
+  <p><label for="name">Name (2 to 15 letters)</label></p>
+  <input type="text" id="name" maxlength="15" autocomplete="off" spellcheck="false">
+  <p style="margin-top:16px">Class</p>
+  <div class="classes" id="classes"></div>
+  <p class="mut">If this name already has a saved game, it is loaded and the class is ignored.</p>
+  <details>
+    <summary>Open the dashboard from a phone or another device (advanced)</summary>
+    <p class="bad">Off by default. Other devices on your network can then open the dashboard, over plain http. Anyone who gets the link can open it. Prefer Tailscale. You can change this later by starting didle with --access.</p>
+    <label class="row"><input type="radio" name="access" value="loopback" checked>This computer only (recommended)</label>
+    <label class="row"><input type="radio" name="access" value="tailscale">My Tailscale devices</label>
+    <label class="row"><input type="radio" name="access" value="lan">My home network (plain http)</label>
+  </details>
+  <p id="emsg" class="bad" role="alert"></p>
+  <div class="nav"><button class="alt" id="b2">Back</button><button id="n2">Start d.idle</button></div>
+</section>
+
+<section id="s3" class="card" hidden>
+  <h2 id="t3">Starting d.idle...</h2>
+  <p id="m3" class="mut">This tab turns into the dashboard in a moment. If the game folder is large this can take a little while.</p>
+  <p><a id="link" href="#" hidden>Open the dashboard</a></p>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+var st=null,pick='';
+function show(n){['s1','s2','s3'].forEach(function(s,i){$(s).hidden=(i+1!==n)});
+  [].forEach.call($('steps').children,function(li,i){li.className=(i+1===n)?'on':''})}
+function post(u,b){return fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function msg(el,text,cls){el.textContent=text||'';el.className=cls||''}
+function load(){fetch('/api/state').then(function(r){return r.json()}).then(function(s){
+  st=s;
+  if(s.done){show(3);follow();return}
+  var f=$('found');f.textContent='';
+  $('nofound').hidden=s.found.length>0;
+  s.found.forEach(function(g,i){
+    var l=document.createElement('label');l.className='row';
+    var r=document.createElement('input');r.type='radio';r.name='game';r.value=g.dir;
+    r.onchange=function(){pick=g.dir;$('dir').value='';msg($('gmsg'),g.ok?g.summary:g.message,g.ok?'ok':'bad')};
+    l.appendChild(r);
+    l.appendChild(document.createTextNode(g.dir+' ('+(g.ok?'ready':'cannot be used')+')'));
+    f.appendChild(l);
+    if(i===0&&g.ok&&!s.game){r.checked=true;r.onchange()}
+  });
+  if(s.game){$('dir').value=s.game}
+  $('name').value=s.name||'';
+  var c=$('classes');c.textContent='';
+  s.classes.forEach(function(k){
+    var l=document.createElement('label');var r=document.createElement('input');
+    r.type='radio';r.name='class';r.value=k.id;r.checked=(k.id===s.class);
+    l.appendChild(r);l.appendChild(document.createTextNode(k.name));
+    r.onchange=function(){[].forEach.call(c.children,function(x){x.style.outline=''})};
+    c.appendChild(l)});
+  [].forEach.call(document.getElementsByName('access'),function(r){r.checked=(r.value===s.access)});
+  show(1)})}
+function chosen(){return $('dir').value.trim()||pick}
+$('dir').oninput=function(){[].forEach.call(document.getElementsByName('game'),function(r){r.checked=false});pick=''};
+$('n1').onclick=function(){
+  var d=chosen();msg($('gmsg'),'Checking...','mut');
+  post('/api/check',{dir:d}).then(function(v){
+    if(v.ok){msg($('gmsg'),v.summary,'ok');show(2)}else{msg($('gmsg'),v.message||'That folder cannot be used.','bad')}})};
+$('b2').onclick=function(){show(1)};
+$('n2').onclick=function(){
+  var cl='';[].forEach.call(document.getElementsByName('class'),function(r){if(r.checked)cl=r.value});
+  var ac='';[].forEach.call(document.getElementsByName('access'),function(r){if(r.checked)ac=r.value});
+  $('n2').disabled=true;msg($('emsg'),'');
+  post('/api/save',{game:chosen(),name:$('name').value.trim(),class:cl,access:ac}).then(function(v){
+    $('n2').disabled=false;
+    if(v.error){msg($('emsg'),v.error,'bad');return}
+    show(3);follow()}).catch(function(){$('n2').disabled=false;msg($('emsg'),'The setup program is not answering.','bad')})};
+function follow(){
+  var fails=0,t0=Date.now();
+  (function poll(){
+    fetch('/api/state').then(function(r){return r.json()}).then(function(s){
+      fails=0;
+      if(!s.ready){return again()}
+      var a=$('link');a.href=s.ready;a.hidden=false;
+      // no-cors: only "the connection worked" matters, the dashboard is another origin
+      fetch(s.ready,{mode:'no-cors',cache:'no-store'}).then(function(){location.href=s.ready}).catch(again)
+    }).catch(function(){if(++fails>3){$('t3').textContent='d.idle stopped';msg($('m3'),'The setup program is no longer running. Look at its window for the reason.','bad')}else{again()}});
+    function again(){if(Date.now()-t0>120000){msg($('m3'),'It is taking long. Look at the setup program window; the link below works once it is ready.','mut');return}setTimeout(poll,700)}
+  })()}
+load();
+})();
+</script>
+</body>
+</html>
