@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into bossstage <!--sg:agent/bossstage-->
 - Merge branch 'main' into gearsetup2 <!--sg:agent/gearsetup2-->
 - Merge branch 'main' into updfix <!--sg:agent/updfix-->
 - Merge branch 'main' into weeklyreview <!--sg:agent/weeklyreview-->
