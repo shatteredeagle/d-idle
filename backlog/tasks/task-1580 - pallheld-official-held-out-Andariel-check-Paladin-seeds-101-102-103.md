@@ -1,10 +1,11 @@
 ---
 id: TASK-1580
 title: 'pallheld: official held-out Andariel check, Paladin, seeds 101/102/103'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T22:54:00Z'
+updated_date: '2026-12-03T23:39:00Z'
 labels:
   - d2d
   - probe
