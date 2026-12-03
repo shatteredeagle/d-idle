@@ -225,3 +225,27 @@ func TestImbueStopsWhenTheDialogHasNoImbueLine(t *testing.T) {
 		t.Fatalf("err %v", err)
 	}
 }
+
+// d2d keeps the served item on the cursor (V d2d source). Before the fix the proof looked at the pack cell only: "the item
+// did not change after the pick: Chain Boots" three times in the first earned run. Two builds: a Sorceress (default rig)
+// and a Paladin, because the pick reads each class's worn gear.
+func TestImbueProofAcceptsTheItemInHand(t *testing.T) {
+	geartest.Need(t)
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		r := charsiRig(t)
+		r.W.Player.Class = class
+		r.W.ServiceInHand = true
+		u := packItem(r, "lbt", d2.QualityNormal, 0, 0)
+		rep, err := r.T.Imbue(context.Background(), town.ImbueWant{})
+		if err != nil {
+			t.Fatalf("class %v: %v %+v", class, err, rep)
+		}
+		if r.W.Cursor != nil {
+			t.Fatalf("class %v: the imbued item is still held", class)
+		}
+		got := packBy(r, u.ID)
+		if got == nil || got.Item.Where != d2.ContInventory || got.Item.Quality != d2.QualityRare {
+			t.Fatalf("class %v: %+v", class, got)
+		}
+	}
+}

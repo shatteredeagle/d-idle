@@ -317,6 +317,11 @@ func (c *Input) left(p panel.Pt) error {
 	if w.pick != "" {
 		if _, i := w.hitPack(p); i >= 0 && w.applyService(&w.Items[i]) {
 			w.pick = ""
+			if w.ServiceInHand {
+				cu := w.Items[i]
+				w.Cursor = &cu
+				w.Items = append(w.Items[:i], w.Items[i+1:]...)
+			}
 		}
 		return nil
 	}
