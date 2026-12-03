@@ -89,7 +89,9 @@
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | proposed | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
+| palact2 | proposed | - | `tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/paladin-act2-diagnosis-2026-12-02.md`<br>`docs/probes/paladin-quests-long-2026-12-02.md`<br>`backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md` | - |
 | loadouts | proposed | - | `docs/research/` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -193,14 +195,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 445a03356 12-02 23:17 `Merge agent/palact2rows: Merge branch 'main' into palact2` (palact2rows)
+- 43b780d69 12-02 23:12 `Merge branch 'main' into palact2` (-)
 - db9b1b99d 12-02 23:12 `Merge agent/loadouts: Merge branch 'main' into loadouts` (loadouts)
 - 02e841fe0 12-02 23:10 `Merge branch 'main' into loadouts` (-)
+- 1590f1bdc 12-02 19:48 `Merge agent/palproof5 (golden to regen)` (palproof5)
+- 527e1c47e 12-02 19:48 `Merge branch 'agent/palact2' into agent/palact2rows` (palact2)
 - 4bd36c72a 12-02 15:40 `Merge agent/sorcenergy: Merge branch 'main' into sorcenergy2` (sorcenergy)
 - 32d939605 12-02 15:39 `Merge branch 'main' into sorcenergy2` (-)
 - 07cf463cd 12-02 15:21 `Merge agent/sorcproof4: Merge branch 'main' into sorcproof4` (sorcproof4)
 - 462932955 12-02 15:20 `Merge branch 'main' into sorcproof4` (-)
-- 8cd881fe5 12-02 14:07 `Merge agent/palproof2: Merge branch 'main' into palproof2` (palproof2)
-- ff55b6c3d 12-02 14:06 `Merge branch 'main' into palproof2` (-)
-- 7f21c9e88 12-02 13:55 `Merge agent/palproof3: Merge branch 'main' into palproof3` (palproof3)
-- 70c0e9dc2 12-02 13:53 `Merge branch 'main' into palproof3` (-)
 <!-- statusgen:end -->
