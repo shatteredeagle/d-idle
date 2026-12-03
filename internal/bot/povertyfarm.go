@@ -199,10 +199,20 @@ func (r *Runner) recoveryPoorExclude(s *d2.Snapshot, diff string, ex map[int]boo
 	if d.NoPotionGap <= 0 || d.RecoveryFromLevel <= 0 || diff != "normal" || s.Player.Level < d.RecoveryFromLevel || !r.noPotions(s) {
 		return false
 	}
-	for _, st := range r.d.Plan.Steps[diff] {
+	for _, st := range r.allPlanSteps(diff) {
 		if ml := r.recoveryMLvl(st.Area, s.Player.Difficulty); ml > s.Player.Level-d.NoPotionGap {
 			ex[st.Area] = true
 		}
 	}
 	return true
+}
+
+// allPlanSteps are the progression rows and every class plan's steps of diff: a class plan (the Paladin's Act 2 slices)
+// has areas the progression rows lack, and the poverty and home-reach rules must see them too.
+func (r *Runner) allPlanSteps(diff string) []Step {
+	steps := append([]Step(nil), r.d.Plan.Steps[diff]...)
+	for _, cs := range r.d.Plan.ClassSteps[diff] {
+		steps = append(steps, cs...)
+	}
+	return steps
 }
