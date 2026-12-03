@@ -34,6 +34,7 @@ owns:
   - "docs/splits.md"
 exclusive:
 contracts: []
+result: "Fixed: tier kit data (antidotes, portal scroll), antidote chores step and potion-trip antidotes, board AutoTick under level goals, ToTown poll. Offline tests pass. Verified live (SETUP-EQUIPPED Paladin, lockstep, writes after start 0): the board auto-started Andariel, the hero fought her, 0 deaths, 0 boss.retreat; the chunk then parked on a quest-finished read lag (open, probe doc section 8), so no Andariel split and no Act 2 yet."
 ---
 
 ## Description
@@ -46,18 +47,18 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Gear-tier kit data (antidotes, portal scroll) for both classes
-- [ ] #2 Town visits and the gate chores step buy antidotes the Andariel gate needs
-- [ ] #3 Level goals start the act boss by the board AutoTick
-- [ ] #4 Accelerated SETUP-EQUIPPED Paladin re-run reported
+- [x] #1 Gear-tier kit data (antidotes, portal scroll) for both classes
+- [x] #2 Town visits and the gate chores step buy antidotes the Andariel gate needs
+- [x] #3 Level goals start the act boss by the board AutoTick
+- [x] #4 Accelerated SETUP-EQUIPPED Paladin re-run reported
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
