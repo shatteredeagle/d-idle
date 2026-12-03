@@ -1,10 +1,11 @@
 ---
 id: TASK-1550
 title: 'winsoak: Windows bundle 8h soak and drill on the test PC'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:24:00Z'
+updated_date: '2026-12-03T13:39:00Z'
 labels:
   - ops
   - drill
