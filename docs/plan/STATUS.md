@@ -92,6 +92,7 @@
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
+| winsoak4 | proposed | - | `docs/probes/bundle-windows-soak-0.1.4-2026-12-03.md` | - |
 | splitsave | proposed | - | `internal/bot/splitlog.go`<br>`internal/bot/splitlog_test.go`<br>`internal/bot/runner.go`<br>`internal/splits/splits.go`<br>`internal/env/tuning_bot.go`<br>`cmd/d2splits/main.go`<br>`cmd/d2splits/main_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`docs/splits.md`<br>`docs/research/fork-save-verb-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -195,6 +196,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3c8274bdd 12-03 15:49 `Merge agent/winsoak4: Merge branch 'main' into winsoak4` (winsoak4)
+- 2383d5cb9 12-03 15:48 `Merge branch 'main' into winsoak4` (-)
 - 76774ef2d 12-03 15:38 `Merge agent/splitsave: splitsave: owns cmd/d2splits files, card result and evidence` (splitsave)
 - d335a26d3 12-03 15:10 `Merge branch 'main' into splitsave` (-)
 - 52b165a09 12-03 14:49 `Merge agent/splits: splits: card result` (splits)
@@ -203,6 +206,4 @@
 - c7fff9f37 12-03 09:12 `Merge branch 'main' into logfix` (-)
 - 477205196 12-03 09:10 `Merge agent/sorcstr: sorcstr: tiers.json entry for the str row, merge main` (sorcstr)
 - 0b0115ce3 12-03 09:07 `Merge origin/main into sorcstr` (-)
-- f72b80672 12-03 08:55 `Merge agent/linsoak: Merge branch 'main' into linsoak` (linsoak)
-- 65a48a36a 12-03 08:53 `Merge branch 'main' into linsoak` (-)
 <!-- statusgen:end -->
