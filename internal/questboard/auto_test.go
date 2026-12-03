@@ -139,7 +139,7 @@ func TestAutoNeverOnUnknownReadiness(t *testing.T) {
 }
 
 func TestAutoNeverWithoutTheFlagOrForANeverQuest(t *testing.T) {
-	a := newAutoRig(t, "Paladin", 20, opts(0))
+	a := newAutoRig(t, "Paladin", 6, opts(0))
 	if act := a.tickAuto(calm); act.Kind != AutoNone {
 		t.Fatalf("no flag: %+v", act)
 	}

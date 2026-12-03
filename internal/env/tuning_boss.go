@@ -42,11 +42,11 @@ func DefaultBossTuning() BossTuning {
 func bossKnobs() []Knob {
 	return []Knob{
 		{Key: "boss.andarielMinLevel", Label: "Andariel level floor (no merc)", Unit: "levels", Default: 0, Min: 0, Max: 22, HigherIsBetter: true, NoHandicap: true,
-			Desc: "Override of the per-class Andariel level floor without a living merc (a dead or unknown merc counts as none); 0 = the class row (internal/plandata/boss_levels.go; Paladin 16, recommended 17, and a warning below the recommended level instead of a wall). The kit gate (potions, town portal, at least 2 antidotes) applies on top. 22 is the old hold."},
+			Desc: "Override of the per-class Andariel level floor without a living merc (a dead or unknown merc counts as none); 0 = the class row (internal/plandata/boss_levels.go; every class 11, recommended 14, and a warning below the recommended level instead of a wall). The kit gate (potions, town portal, at least 2 antidotes) applies on top. 22 is the old hold."},
 		{Key: "boss.andarielMinLevelMerc", Label: "Andariel level floor (living merc)", Unit: "levels", Default: 0, Min: 0, Max: 22, HigherIsBetter: true, NoHandicap: true,
-			Desc: "The same override with a living merc; 0 = the class row (Paladin 14, recommended 15)."},
+			Desc: "The same override with a living merc; 0 = the class row (every class 10, recommended 13). The quest board starts her by itself only above the act gate level (internal/plandata/actgates.json), never below these floors."},
 		{Key: "boss.andarielHold", Label: "Andariel: no unattended attempt yet", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "1: the campaign does not enter Andariel unattended (log: boss: held for andariel (unattended hold ...)) until the throwaway fight of card m3-andariel has won once; the level farms instead. Set 0 after that win. Attended runs (bossrun) are not affected. ADR 0011 gate 3."},
+			Desc: "1: the board-off campaign (quests.board 0) does not enter Andariel unattended (log: boss: held for andariel (unattended hold ...)) until the throwaway fight of card m3-andariel has won once; the level farms instead. With quests.board on (the default) it has no effect: the board starts her itself when the act gate holds. Attended runs (bossrun) are not affected. ADR 0011 gate 3."},
 		{Key: "boss.brCasterLevel", Label: "Blood Raven floor (Sorc/Druid/Ama)", Unit: "levels", Default: 9, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,
 			Desc: "Character level a Sorceress, Druid or Amazon needs before the campaign attempts Blood Raven (the free Rogue). SME: below 8 it is a death trap, 9 with the kit is the first clean try."},
 		{Key: "boss.brMeleeLevel", Label: "Blood Raven floor (Necro/melee)", Unit: "levels", Default: 8, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,

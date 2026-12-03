@@ -139,23 +139,29 @@ func TestKitPlanUsesTheBossProfileNearAndariel(t *testing.T) {
 	}
 }
 
-// While boss.andarielHold holds Andariel back (and no owner try is on), the boss kit floor is not asked of a hero that only levels
-// (V live 2026-11-25: 815 refusals "route guard (4 healing potions < 5)"). Two classes.
-func TestBossKitIsNotAskedWhileAndarielIsHeld(t *testing.T) {
-	for _, class := range []d2.Class{d2.Paladin, d2.Necromancer} {
-		g := newRig(t)
-		g.r.e.Tune.Quests.Board = 1
-		g.r.e.Tune.Boss.AndarielHold = 1
-		var got string
-		g.r.d.Town = profilePlanner{Townsman: g.r.d.Town, got: &got}
-		g.w.set(func(w *world) { w.class = class; w.level = 20 })
-		g.r.poll()
-		g.r.kitPlanOf(g.r.latest())
-		if got != kitProfile {
-			t.Errorf("%v: profile %q while Andariel is held, want %q", class, got, kitProfile)
-		}
-		if g.r.bossPurse() != 0 {
-			t.Errorf("%v: boss purse while held", class)
+// With the quest board on boss.andarielHold has no effect (card bossquest): the board starts Andariel above the act gate level
+// (plandata actgates.json, melee 14 with a merc, caster 15), so the boss kit floor is asked from two levels below that, not from
+// the class floor (V live 2026-11-25: 815 refusals "route guard (4 healing potions < 5)" came from asking it at the floor). Two classes.
+func TestBossKitIsAskedFromTheActGateLevelWithTheBoardOn(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, tc := range []struct {
+			level int
+			want  string
+		}{{10, kitProfile}, {20, "andariel"}} {
+			g := newRig(t)
+			g.r.e.Tune.Quests.Board = 1
+			g.r.e.Tune.Boss.AndarielHold = 1
+			var got string
+			g.r.d.Town = profilePlanner{Townsman: g.r.d.Town, got: &got}
+			g.w.set(func(w *world) { w.class = class; w.level = tc.level })
+			g.r.poll()
+			g.r.kitPlanOf(g.r.latest())
+			if got != tc.want {
+				t.Errorf("%v level %d: profile %q, want %q", class, tc.level, got, tc.want)
+			}
+			if (g.r.bossPurse() != 0) != (tc.want == "andariel") {
+				t.Errorf("%v level %d: boss purse %d with profile %q", class, tc.level, g.r.bossPurse(), tc.want)
+			}
 		}
 	}
 }

@@ -117,9 +117,11 @@ func AndarielWarn(w World) string {
 }
 
 // andarielHeld reports the unattended hold: the campaign may not enter Andariel while the knob is on, the fight has not
-// been won once (ADR 0011 gate 3) and she is not dead.
+// been won once (ADR 0011 gate 3) and she is not dead. With the quest board on (World.BoardSM) the hold does not apply: the
+// act boss is a board quest whose start follows its readiness (act gate data, autoStart ready; user decision 2026-12-02: no
+// separate boss gate), and a player's tap is attended. The hold stays the guard of the board-off campaign path.
 func andarielHeld(w World) bool {
-	return !TryActive() && w.AndarielHold && normalDiff(w) && !w.Killed[BossAndy] && !QuestDone(w, QAndariel)
+	return !TryActive() && w.AndarielHold && !w.BoardSM && normalDiff(w) && !w.Killed[BossAndy] && !QuestDone(w, QAndariel)
 }
 
 const andarielHeldWhy = "unattended hold: the throwaway fight has not won yet (boss.andarielHold)"
