@@ -69,11 +69,15 @@ type LedgerRecord struct {
 	WallS      int     `json:"wall_s"`
 	Cut        bool    `json:"cut,omitempty"`
 	WritesN    *int    `json:"writes_after_start,omitempty"`
-	Event      string  `json:"event"` // nightly, merge, manual
-	Branch     string  `json:"branch,omitempty"`
-	Card       string  `json:"card,omitempty"`
-	Job        string  `json:"job,omitempty"`
-	Started    string  `json:"started"`
+	// WornStartOK and WornEndOK are the worn-set checks of a gear-tier run: the table against the game's own worn read at the run
+	// start and at the end (nil: not read). Wording "wearing the fixed kit" needs WornEndOK true (EquippedSentence).
+	WornStartOK *bool  `json:"worn_start_ok,omitempty"`
+	WornEndOK   *bool  `json:"worn_end_ok,omitempty"`
+	Event       string `json:"event"` // nightly, merge, manual
+	Branch      string `json:"branch,omitempty"`
+	Card        string `json:"card,omitempty"`
+	Job         string `json:"job,omitempty"`
+	Started     string `json:"started"`
 }
 
 // LedgerCtx is what the result itself does not know: which job and event the run belongs to.
@@ -136,6 +140,7 @@ func NewLedgerRecord(r Result, c LedgerCtx) (LedgerRecord, error) {
 		n := r.State.WritesAfterStart
 		rec.WritesN = &n
 	}
+	rec.WornStartOK, rec.WornEndOK = r.WornStartOK, r.WornEndOK
 	rec.FromSave, rec.SaveRun, rec.SavePort = r.FromSave, r.SaveRun, r.SavePort
 	rec.SaveSHA, rec.SaveProv = r.SaveSHA256, r.SaveProv
 	rec.Cut = strings.Contains(r.Reason, "cut before its virtual budget")
@@ -169,6 +174,8 @@ func (l LedgerRecord) Validate() error {
 		switch {
 		case l.Verdict != Blocked && (l.WritesN == nil || *l.WritesN != 0):
 			return fmt.Errorf("ledger line refused: SETUP-EQUIPPED needs writes_after_start recorded and 0 (gear before the start, nothing after)")
+		case l.Verdict != Blocked && GearTierOf(l.SetupTags) != "" && (l.WornStartOK == nil || !*l.WornStartOK):
+			return fmt.Errorf("ledger line refused: SETUP-EQUIPPED needs the worn set read at the run start to match the tier table (worn_start_ok)")
 		case GearTierOf(l.SetupTags) == "" && l.FromSave == "":
 			return fmt.Errorf("ledger line refused: SETUP-EQUIPPED without a %s tag or a setup-equipped from_save", GearTierTagPrefix+"<class>/T<n>")
 		}
@@ -181,6 +188,8 @@ func (l LedgerRecord) Validate() error {
 			switch {
 			case err != nil:
 				return fmt.Errorf("ledger line refused: from_save %s: %v", l.FromSave, err)
+			case l.Setup == SetupEquipped && want == SetupEarned && GearTierOf(l.SetupTags) != "":
+				// a staged gear run: an EARNED save re-kitted with a whole tier (docs/cheats.md "Staged runs")
 			case l.Setup != want:
 				return fmt.Errorf("ledger line refused: from_save %s is %s but the line says %s", l.FromSave, l.SaveProv, l.Setup)
 			case l.SaveSHA == "" || l.SaveRun == "" || l.SavePort != PortCorpus:

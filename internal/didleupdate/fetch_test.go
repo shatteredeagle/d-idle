@@ -232,6 +232,28 @@ func TestTagManifestMismatch(t *testing.T) {
 	}
 }
 
+// The workflow only makes plain didle-vX.Y.Z tags; an rc manifest on one (the
+// real 0.1.3 release) must be found by an rc client and stay hidden from stable.
+func TestPlainTagCarriesRCManifest(t *testing.T) {
+	f, c := newFake(t)
+	f.rel("didle-v0.1.3", "0.1.3", ChannelRC, []byte("a")).pre = true
+	r, _, err := c.Check(context.Background(), "", ChannelRC)
+	if err != nil || r.Manifest.Channel != ChannelRC || r.Tag != "didle-v0.1.3" {
+		t.Fatalf("rc client: %v %+v", err, r.Tag)
+	}
+	if _, _, err := c.Check(context.Background(), "", ""); !errors.Is(err, ErrNoRelease) {
+		t.Fatalf("stable client: %v", err)
+	}
+	f.rels[0].pre = false // a mislabeled release still stops at Admit
+	r, _, err = c.Check(context.Background(), "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := r.Manifest.Admit(Install{Version: "0.1.0", DataSchema: 1}, Floor{}); !errors.Is(err, ErrChannel) {
+		t.Fatalf("admit: %v", err)
+	}
+}
+
 func TestStatusMessages(t *testing.T) {
 	cases := []struct {
 		status int

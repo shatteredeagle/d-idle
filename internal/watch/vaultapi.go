@@ -760,7 +760,7 @@ func intersect(a, b []int) []int {
 func (d *VaultDesk) keepAction(ctx context.Context, r *vault.Rec) VaultAction {
 	switch {
 	case d.Keep == nil:
-		return VaultAction{Reason: "this bot has no Keep queue"}
+		return VaultAction{Reason: "Keeping items from the vault is not available on this hero yet"}
 	case !d.on():
 		return VaultAction{Reason: "the vault is read only while loot.vault is 0"}
 	case r.State == vault.KeepQ:
@@ -1456,7 +1456,7 @@ func (a *VaultAPI) act(w http.ResponseWriter, r *http.Request, d *VaultDesk, rou
 // failure; the page reads the state back from GET, so a toast never says more than what the store holds.
 func (a *VaultAPI) keep(w http.ResponseWriter, r *http.Request, d *VaultDesk, b *vaultBody) {
 	if d.Keep == nil {
-		writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "this bot has no Keep queue"})
+		writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "Keeping items from the vault is not available on this hero yet"})
 		return
 	}
 	if b.Target != "" && b.Target != vault.WhereStash && b.Target != vault.WhereInv {

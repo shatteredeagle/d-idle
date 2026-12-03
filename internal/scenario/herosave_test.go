@@ -25,6 +25,7 @@ func fakeCorpus(t *testing.T, key, prov string) (corpus string, body []byte) {
 	}
 	sum := sha256.Sum256(body)
 	set := HeroSet{Version: HeroSetVersion, Key: key, Class: "Paladin", Hero: "Hero", Provenance: prov,
+		Run: "job/pg.run/Paladin/1", RunSetup: SetupEarned,
 		Files: []HeroSetFile{{Name: "save/Hero.bin", SHA256: hex.EncodeToString(sum[:])}}}
 	b, _ := json.Marshal(set)
 	if err := os.WriteFile(filepath.Join(dir, "set.json"), b, 0o600); err != nil {
@@ -133,4 +134,64 @@ func TestNoSaveFilesInRepoTree(t *testing.T) {
 		}
 		return nil
 	})
+}
+
+// A save that went through a gear verb cannot be declared lab-played or played-clone, whatever the typed word says (review F5).
+func TestLabPlayedNeedsAnEarnedProducingRun(t *testing.T) {
+	cases := []struct {
+		name, prov, run, setup string
+		tags                   []string
+		ok                     bool
+	}{
+		{"earned run", ProvLabPlayed, "r1", "EARNED", nil, true},
+		{"no run line", ProvLabPlayed, "", "", nil, false},
+		{"setup-equipped run", ProvLabPlayed, "r1", "SETUP-EQUIPPED", nil, false},
+		{"earned word, gear tag", ProvLabPlayed, "r1", "EARNED", []string{"gear_tier=Paladin/T18"}, false},
+		{"lower-case gear tag", ProvLabPlayed, "r1", "earned", []string{"Gear-Tier"}, false},
+		{"upper-case gear tier tag", ProvPlayedClone, "", "", []string{"GEAR_TIER=Paladin/T18"}, false},
+		{"played clone, no run", ProvPlayedClone, "", "", nil, true},
+		{"setup-equipped save", ProvSetupEquipped, "r1", "SETUP-EQUIPPED", []string{"gear_tier=Paladin/T18"}, true},
+	}
+	for _, c := range cases {
+		corpus, _ := fakeCorpus(t, "k1", c.prov)
+		p := filepath.Join(corpus, "k1", "set.json")
+		b, _ := os.ReadFile(p)
+		var set HeroSet
+		_ = json.Unmarshal(b, &set)
+		set.Run, set.RunSetup, set.RunSetupTags = c.run, c.setup, c.tags
+		b, _ = json.Marshal(set)
+		_ = os.WriteFile(p, b, 0o600)
+		_, err := LoadHeroSet(corpus, "k1")
+		if (err == nil) != c.ok {
+			t.Errorf("%s: ok=%v err=%v", c.name, c.ok, err)
+		}
+	}
+}
+
+// IsGearTag is case-insensitive: the earned-chain guard once compared an upper-cased tag with a lower-case constant.
+func TestIsGearTagAnyCase(t *testing.T) {
+	for _, tag := range []string{"SETUP-EQUIPPED", "setup-equipped", "gear-tier", "GEAR-TIER", "gear_tier=Paladin/T18", "GEAR_TIER=Paladin/T18"} {
+		if !IsGearTag(tag) {
+			t.Errorf("%q not a gear tag", tag)
+		}
+	}
+	for _, tag := range []string{"EARNED", "CHEATED", "worn", ""} {
+		if IsGearTag(tag) {
+			t.Errorf("%q is a gear tag", tag)
+		}
+	}
+}
+
+// A staged gear run keeps SETUP-EQUIPPED over an EARNED source save; a CHEATED source stays CHEATED.
+func TestStagedGearRunStaysSetupEquipped(t *testing.T) {
+	res := Result{Tags: []string{SetupEquipped, GearTierTagPrefix + "Paladin/T18"}}
+	ApplyStaged(&res, StagedSave{Setup: SetupEarned, Key: "k", SHA256: strings.Repeat("a", 64), Provenance: ProvLabPlayed})
+	if SetupTag(res.Tags) != SetupEquipped || GearTierOf(res.Tags) != "Paladin/T18" {
+		t.Errorf("tags %v", res.Tags)
+	}
+	res = Result{Tags: []string{SetupEquipped, GearTierTagPrefix + "Paladin/T18"}}
+	ApplyStaged(&res, StagedSave{Setup: SetupCheated, Key: "k", SHA256: strings.Repeat("a", 64), Provenance: ProvCreated})
+	if SetupTag(res.Tags) != SetupCheated {
+		t.Errorf("a created source must stay CHEATED: %v", res.Tags)
+	}
 }

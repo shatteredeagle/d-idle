@@ -243,7 +243,7 @@ func TestVaultItemDetailAndUnidentified(t *testing.T) {
 	if d.Item.Identified || !strings.Contains(strings.Join(d.Lines, "|"), "Unidentified") || d.Where["area"] != "Burial Grounds" {
 		t.Errorf("detail %+v", d)
 	}
-	if !d.Actions["pin"].OK || !d.Actions["discard"].OK || d.Actions["keep"].OK || !strings.Contains(d.Actions["keep"].Reason, "no Keep queue") || d.Actions["reveal"].OK {
+	if !d.Actions["pin"].OK || !d.Actions["discard"].OK || d.Actions["keep"].OK || !strings.Contains(d.Actions["keep"].Reason, "not available on this hero yet") || d.Actions["reveal"].OK {
 		t.Errorf("actions %+v", d.Actions)
 	}
 	// the row is what the tooltip script reads: quality as a word, level, no property text for an unidentified record

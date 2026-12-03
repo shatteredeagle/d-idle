@@ -20,3 +20,4 @@ MADR-style, one file per decision the user made or the project depends on; `docs
 - [0030](0030-operator-quest-control.md): accepted 2026-11-23 (user: operator quest control over a local socket, quest verbs only, off by default, audited, rate limited). Amended 2026-11-24: agents may use the owner try-anyway start in the sandbox.
 - [0031](0031-synthetic-proof-over-user-look.md): accepted 2026-11-28 (user policy: synthetic proof replaces user-look and owner-go conditions; taste and product owner decisions stay)
 - [0032](0032-standalone-app.md): accepted 2026-11-30 (user popups: d.idle ships as a stand-alone app; free Akara respec from plan data)
+- [0033](0033-setup-equipped.md): accepted 2026-12-02 (user: SETUP-EQUIPPED run label for fixed gear tiers; amended 2026-12-03: accepted writes counted, tier tied to level, worn set read back)

@@ -67,6 +67,8 @@ func Stage(bundle string, m Manifest, manifestSHA256, archivePath string, a Asse
 	if opt.Limits == (Limits{}) {
 		opt.Limits = DefaultLimits
 	}
+	// didlepack puts everything under didle-<version>/ (V: cmd/didlepack main.go).
+	opt.Limits.Wrapper = "didle-" + m.Version
 	if _, jerr := os.Stat(StagePath(bundle, journalName)); jerr == nil {
 		return errors.New("a swap journal exists; finish or roll back the previous update first")
 	}
