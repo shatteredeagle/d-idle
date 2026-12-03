@@ -614,6 +614,7 @@ func (a taskActs) ToTown(ctx context.Context) error {
 		}
 		return task.Wrap(task.KindResource, err)
 	}
+	a.r.poll() // the executor confirms the step on the latest snapshot: it must see the town (V lockstep run 2026-12-03: "home ran but is still needed" three times in 0.3 s parked Andariel)
 	return nil
 }
 

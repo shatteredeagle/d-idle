@@ -879,6 +879,18 @@ func (r *Runner) boardResumeTick(snap *d2.Snapshot) {
 	}
 }
 
+// boardAutoTick is the opt-in auto-start (slice S8, questauto.go): it counts a safe offer down and starts it, or hands in
+// what it started. It runs from the campaign tick and from the level goals' start gate (boardPreemptsWhy), so a hero that only
+// levels (reach:N) still starts the act boss quest once the act gate holds (andyfix: AutoTick had one caller, the campaign
+// tick, and a Paladin at clvl 20 with the gate met never started Andariel).
+func (r *Runner) boardAutoTick(rt *boardRT, snap *d2.Snapshot) {
+	if act, err := rt.exec.AutoTick(r.autoInput(snap)); err != nil {
+		r.boardNote("auto", "quest board: auto-start: "+err.Error())
+	} else if act.Kind == questboard.AutoStarted {
+		r.boardNote("auto start "+act.Quest+"/"+act.Chunk, fmt.Sprintf("quest board: %s/%s started by itself", act.Quest, act.Chunk))
+	}
+}
+
 // boardStep is one loop tick of a campaign goal with the board on.
 func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bool {
 	rt := r.qbRT()
@@ -893,12 +905,7 @@ func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 	if r.boardServeHandIn(ctx, snap, c) {
 		return true
 	}
-	// Opt-in auto-start (slice S8, questauto.go): counts a safe offer down and starts it, or hands in what it started.
-	if act, err := rt.exec.AutoTick(r.autoInput(snap)); err != nil {
-		r.boardNote("auto", "quest board: auto-start: "+err.Error())
-	} else if act.Kind == questboard.AutoStarted {
-		r.boardNote("auto start "+act.Quest+"/"+act.Chunk, fmt.Sprintf("quest board: %s/%s started by itself", act.Quest, act.Chunk))
-	}
+	r.boardAutoTick(rt, snap)
 	d, err := rt.exec.Next()
 	r.syncTry(rt)
 	if err != nil {
@@ -1342,6 +1349,7 @@ func (r *Runner) boardPreemptsWhy(snap *d2.Snapshot, c control) (bool, string) {
 	rt.mu.Lock()
 	rt.holdFight = false
 	rt.mu.Unlock()
+	r.boardAutoTick(rt, snap)
 	d, err := rt.exec.Next()
 	r.syncTry(rt)
 	if err != nil {

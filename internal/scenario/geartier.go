@@ -38,12 +38,22 @@ type GearItem struct {
 	Quality int    `json:"quality,omitempty"`
 }
 
+// KitItem is Count of the item Code given into the pack after the tier's gear.
+type KitItem struct {
+	Code  string `json:"code"`
+	Name  string `json:"name,omitempty"`
+	Count int    `json:"count"`
+}
+
 // GearTier is one tier of one class.
 type GearTier struct {
 	Clvl  int        `json:"clvl"`
 	Items []GearItem `json:"items"`
 	// Gaps are what the tier names but no verb can set (runewords, rings, merc gear): documented, never worn.
 	Gaps []string `json:"gaps,omitempty"`
+	// Kit is the consumables the tier is staged with after the gear (the staging clear removed the clone's own): what the
+	// Andariel kit gate checks (antidotes, a portal scroll). Data, never a Go literal.
+	Kit []KitItem `json:"kit,omitempty"`
 }
 
 // GearTierFile is data/gearTiers/<class>.json.
@@ -79,6 +89,11 @@ func LoadGearTierFile(class string) (GearTierFile, error) {
 				return GearTierFile{}, fmt.Errorf("gear tiers %s/%s: bad item %+v (slot, 3-character code, quality, one item per slot)", class, name, it)
 			}
 			seen[it.Slot] = true
+		}
+		for _, k := range t.Kit {
+			if !itemCode.MatchString(k.Code) || k.Count < 1 || k.Count > 10 {
+				return GearTierFile{}, fmt.Errorf("gear tiers %s/%s: bad kit item %+v (3-character code, count 1 to 10)", class, name, k)
+			}
 		}
 	}
 	return f, nil
@@ -122,6 +137,12 @@ func (t GearTier) gearSeeds(label string, reason func(string) string) []Seed {
 	for _, it := range t.Items {
 		out = append(out, Seed{Kind: SeedWorn, Code: it.Code, Slot: BodySlot[it.Slot], SlotName: it.Slot, Give: GiveLine(it.Code, it.Quality, false),
 			Reason: reason(fmt.Sprintf("gear tier %s: %s in %s", label, it.Code, it.Slot))})
+	}
+	for _, k := range t.Kit {
+		for i := 0; i < k.Count; i++ {
+			out = append(out, Seed{Kind: SeedKit, Code: k.Code, Give: GiveLine(k.Code, 0, false),
+				Reason: reason(fmt.Sprintf("gear tier %s: kit %s (%d of %d)", label, k.Code, i+1, k.Count))})
+		}
 	}
 	return out
 }

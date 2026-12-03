@@ -406,6 +406,7 @@ func HeroName(scenarioID, class string, seed int64) string {
 const (
 	SeedWorn  = "worn"
 	SeedVault = "vault"
+	SeedKit   = "kit"   // a consumable of the tier's kit, given into the pack and not worn
 	SeedClear = "clear" // `debug clearinv` before the gear gives (Give holds the line)
 )
 

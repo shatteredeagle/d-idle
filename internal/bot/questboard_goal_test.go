@@ -488,3 +488,40 @@ func TestQuestBoardHandInServedUnderIdleAndRunsGoal(t *testing.T) {
 		}
 	}
 }
+
+// andyfix: AutoTick had one caller (the campaign tick), so a hero under a level goal never started an opted-in or self-start
+// chunk (the act boss under reach:30). The level goal's start gate now runs it too: the opted-in Den starts with no tap.
+func TestQuestBoardAutoStartUnderLevelGoal(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(class.String(), func(t *testing.T) {
+			q := &fakeQuests{}
+			g := campaignRig(t, q, 3)
+			g.r.e.Tune.Quests.Board = 1
+			g.r.e.Tune.Quests.AutoDelaySec = 0
+			b, err := questboard.Load()
+			if err != nil {
+				t.Fatal(err)
+			}
+			st, err := questboard.Open(b, t.TempDir(), "Testy")
+			if err != nil {
+				t.Fatal(err)
+			}
+			x := g.r.NewQuestBoard(b, st)
+			g.w.set(func(w *world) { w.class = class; w.area = 2 })
+			snap, _ := g.w.snapshot()
+			g.r.obMu.Lock()
+			g.r.ob.lastSnap = snap
+			g.r.obMu.Unlock()
+			if err := st.SetAutoStart("den_of_evil", 0, true); err != nil {
+				t.Fatal(err)
+			}
+			_ = x
+			ctl := control{spec: goalSpec{kind: goals.ReachLevel}}
+			for i := 0; i < 5 && !g.r.boardPreempts(snap, ctl); i++ {
+			}
+			if !g.r.boardPreempts(snap, ctl) {
+				t.Fatalf("an opted-in Den was not started under a level goal: %s", g.r.QuestQueued())
+			}
+		})
+	}
+}
