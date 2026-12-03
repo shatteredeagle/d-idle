@@ -4,6 +4,7 @@ import (
 	"strings"
 	"sync"
 
+	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/questboard"
@@ -35,7 +36,7 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 				rt.r.e.Log.Warn("act gate row missing: the board will not start the boss by itself", "quest", q.ID, "err", why)
 			}
 		} else {
-			for _, g := range row.Short(rt.actHero(s)) {
+			for _, g := range row.Short(rt.actHero(s, q.Boss)) {
 				short = append(short, questboard.Reason{Code: g.Code, Text: g.Text})
 			}
 		}
@@ -59,11 +60,12 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 }
 
 // actHero reads the hero as the act gate needs it, from the world the board just built (belt and pack potions, merc).
-func (rt *boardRT) actHero(s *d2.Snapshot) plandata.ActHero {
+func (rt *boardRT) actHero(s *d2.Snapshot, bossName string) plandata.ActHero {
 	p := s.Player
 	return plandata.ActHero{
 		Level: p.Level, MercAlive: rt.w.HasMerc, Potions: rt.w.Potions, Torso: s.Inventory.Equipped(d2.BodyTorso) != nil,
 		LowestResist: min(p.Resist.Fire, p.Resist.Cold, p.Resist.Lightning, p.Resist.Poison), ResistKnown: true,
+		RetreatOn: boss.RetreatOn(bossName, boss.Hero{Class: strings.ToLower(p.Class.String()), Melee: MeleeTank(p.Class)}, rt.r.e.Tune.Boss.Retreat != 0),
 	}
 }
 

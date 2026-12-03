@@ -16,6 +16,12 @@ type ActGate struct {
 	Potions   int  `json:"potions"`   // healing potions (belt and pack)
 	Torso     bool `json:"torso"`     // the body-armour slot must not be empty
 	MinResist int  `json:"minResist"` // lowest of the four resists; 0 passes in Normal
+	// RequiresRetreat marks a row whose Level and LevelMerc are only safe with the staged boss retreat on (knob boss.retreat
+	// or the class row's onByDefault in internal/boss/encounters.json). With it off the gate wants NoRetreatLevel and
+	// NoRetreatLevelMerc instead.
+	RequiresRetreat    bool `json:"requiresRetreat,omitempty"`
+	NoRetreatLevel     int  `json:"noRetreatLevel,omitempty"`
+	NoRetreatLevelMerc int  `json:"noRetreatLevelMerc,omitempty"`
 }
 
 type actGateDiff struct {
@@ -77,6 +83,9 @@ func (r ActGate) check(gate, who string) error {
 	if r.Level <= 0 || r.LevelMerc <= 0 || r.LevelMerc > r.Level || r.Potions < 0 {
 		return fmt.Errorf("plandata: act gate %q row %q is inconsistent: %+v", gate, who, r)
 	}
+	if r.RequiresRetreat && (r.NoRetreatLevelMerc < r.LevelMerc || r.NoRetreatLevel < r.Level || r.NoRetreatLevelMerc > r.NoRetreatLevel) {
+		return fmt.Errorf("plandata: act gate %q row %q needs the retreat but has no consistent no-retreat levels: %+v", gate, who, r)
+	}
 	return nil
 }
 
@@ -88,6 +97,7 @@ type ActHero struct {
 	Torso        bool
 	LowestResist int
 	ResistKnown  bool
+	RetreatOn    bool // the staged boss retreat runs for this hero (a row with RequiresRetreat reads it)
 }
 
 // ActShort is one reason the hero is not ready: a closed code and words.
@@ -108,14 +118,22 @@ func (g ActGate) Short(h ActHero) []ActShort {
 	if h.ResistKnown && h.LowestResist < g.MinResist {
 		out = append(out, ActShort{"gate_resist", "have a resist under the boss line"})
 	}
-	if want := g.LevelFor(h.MercAlive); h.Level < want {
+	if want := g.levelFor(h.MercAlive, h.RetreatOn); h.Level < want {
 		out = append(out, ActShort{"gate_level", fmt.Sprintf("are %d under the level %d the bot wants to attempt the boss alone", want-h.Level, want)})
 	}
 	return out
 }
 
-// LevelFor is the level the gate wants with or without a living merc.
-func (g ActGate) LevelFor(mercAlive bool) int {
+// LevelFor is the level the gate wants with or without a living merc, with the retreat on.
+func (g ActGate) LevelFor(mercAlive bool) int { return g.levelFor(mercAlive, true) }
+
+func (g ActGate) levelFor(mercAlive, retreat bool) int {
+	if g.RequiresRetreat && !retreat {
+		if mercAlive {
+			return g.NoRetreatLevelMerc
+		}
+		return g.NoRetreatLevel
+	}
 	if mercAlive {
 		return g.LevelMerc
 	}

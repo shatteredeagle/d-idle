@@ -29,9 +29,6 @@ type stageKit struct {
 }
 
 func (g *bossGame) stageKitOf() *stageKit {
-	if g.e != nil && g.e.Tune.Boss.Retreat == 0 { // knob boss.retreat off: plain bossActs, the encounter rows stay inert
-		return nil
-	}
 	if g.stage == nil || g.stage.cast == nil || g.stage.town == nil {
 		return nil
 	}
