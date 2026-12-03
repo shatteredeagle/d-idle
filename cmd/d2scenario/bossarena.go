@@ -21,7 +21,7 @@ import (
 // gear tier, potions and merc, so a boss tactic is iterated in minutes. Every setup write is a ledgered Proving Ground
 // verb; the runs are CHEATED/IMPOSSIBLE-setup and prove MECHANICS only (docs/process/boss-arena.md).
 //
-//	d2scenario bossarena plan   -class Paladin -axis level -values 15,17,19 -out DIR   writes DIR/scenarios, DIR/cells.json
+//	d2scenario bossarena plan   -class Paladin -axis level -values 15,17,19 [-build NAME] -out DIR   writes DIR/scenarios, DIR/cells.json
 //	d2scenario bossarena report DIR                                                    table (and -json) from the run output
 //
 // One attempt is one run (a fresh game at the boss); N attempts per cell are `run -repeat N` (tools/provingground/bossarena.sh).
@@ -51,6 +51,7 @@ type arenaParams struct {
 	Retreat bool   `json:"retreat"`
 	Chicken int    `json:"chicken,omitempty"` // combat.chickenPct, 0 = the bot's default
 	Belt    string `json:"belt"`
+	Build   string `json:"build,omitempty"` // leveler table by name (trigger.build), "" = the class default
 }
 
 // arenaCell is one scenario of a sweep.
@@ -96,6 +97,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	retreat := fs.String("retreat", "off", "staging retreat on or off unless the axis is retreat")
 	chicken := fs.Int("chicken", 0, "combat.chickenPct unless the axis is chicken (0 keeps the default)")
 	belt := fs.String("belt", "hp1,hp1,hp1,hp1", "belt potion codes in order (a caster: hp1,hp1,mp1,mp1)")
+	build := fs.String("build", "", "leveler build (skill and stat table) by name, e.g. an opt-in table such as sorceress_normal30_atk; empty keeps the class default")
 	seed := fs.Int64("seed", 11, "seed")
 	attempts := fs.Int("attempts", 3, "attempts (runs) per cell")
 	out := fs.String("out", "provingground-out/bossarena", "output directory")
@@ -107,7 +109,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	if !ok {
 		return fmt.Errorf("bossarena: no arena row for boss %q", *boss)
 	}
-	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken}
+	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Build: *build}
 	var err error
 	if base.Merc, err = onOff(*merc, "merc"); err != nil {
 		return err
@@ -255,7 +257,7 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		ID: id, Title: fmt.Sprintf("Boss arena: %s %s clvl %d, gear %s, %s, retreat %v", b.Name, class, p.Level, p.Gear, merc, p.Retreat),
 		Kind: scenario.KindBehaviour, Tier: scenario.TierNightly, Build: "lab",
 		Pre:     pre,
-		Trigger: scenario.Trigger{Goals: "boss:" + b.Name, Knobs: knobs},
+		Trigger: scenario.Trigger{Goals: "boss:" + b.Name, Knobs: knobs, Build: p.Build},
 		Budget:  scenario.Budget{VirtualMin: 20},
 		Matrix:  scenario.Matrix{Classes: []string{class}, Seeds: []int64{seed}},
 		Provenance: fmt.Sprintf("CHEATED/IMPOSSIBLE-setup: start at %s (area %d), level %d, fixed gear tier %s, potions and %s are SETUP writes (ledgered verbs). "+

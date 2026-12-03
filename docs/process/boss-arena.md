@@ -12,7 +12,7 @@ A row starts the hero AT the boss: `pre.start: field`, `pre.area` = the boss's a
 
 ## Parts
 
-- `d2scenario bossarena plan` (cmd/d2scenario/bossarena.go): builds the cells of ONE sweep, validates each scenario and each gear tier against the class and the level (a tier above the hero's level is refused, the same check as the runner, V), writes `DIR/scenarios/arena.json` (plus the cross-file `behaviours.json`, `tiers.json`), `DIR/cells.json`. Axes (one per sweep): `level`, `gear`, `merc`, `retreat`, `chicken`; the others come from `-level -gear -merc -retreat -chicken -belt`.
+- `d2scenario bossarena plan` (cmd/d2scenario/bossarena.go): builds the cells of ONE sweep, validates each scenario and each gear tier against the class and the level (a tier above the hero's level is refused, the same check as the runner, V), writes `DIR/scenarios/arena.json` (plus the cross-file `behaviours.json`, `tiers.json`), `DIR/cells.json`. Axes (one per sweep): `level`, `gear`, `merc`, `retreat`, `chicken`; the others come from `-level -gear -merc -retreat -chicken -belt`. `-build NAME` puts a leveler table into `trigger.build` of every cell (for example the opt-in `sorceress_normal30_atk`; empty keeps the class default; a table of another class is refused by the scenario check).
 - `tools/provingground/bossarena.sh`: plan, then one cell at a time `run.sh ... -repeat N` (one attempt = one fresh game at the boss, so a kill or a death restarts at the boss by construction; the budget-restart mechanism of `restart.go` is not needed), then the report.
 - `d2scenario bossarena report [-json] DIR`: reads the bot log of every attempt.
 
