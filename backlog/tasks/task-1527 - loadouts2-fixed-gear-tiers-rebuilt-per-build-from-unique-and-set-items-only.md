@@ -1,10 +1,11 @@
 ---
 id: TASK-1527
 title: 'loadouts2: fixed gear tiers rebuilt per build from unique and set items only'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:09:00Z'
+updated_date: '2026-12-03T04:27:00Z'
 labels:
   - docs
   - research

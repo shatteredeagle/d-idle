@@ -243,7 +243,7 @@ func (r *Runner) homeBandArea(s *d2.Snapshot, diff string, first int, ban map[in
 	}
 	reach := r.homeReach(s, first)
 	ex := map[int]bool{}
-	for _, st := range r.d.Plan.Steps[diff] {
+	for _, st := range r.allPlanSteps(diff) {
 		if !reach[st.Area] || ban[st.Area] || r.loop.cleared[st.Area] || r.banned(st.Area) {
 			ex[st.Area] = true
 		}
