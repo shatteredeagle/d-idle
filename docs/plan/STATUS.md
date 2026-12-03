@@ -91,7 +91,6 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
-| act2fix | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_acts_test.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/resource.go`<br>`internal/bot/levelplanact2_test.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/areamon-act2.md` | - |
 | trueup | proposed | - | `docs/decisions.md`<br>`GLOSSARY.md`<br>`docs/START-HERE.md`<br>`docs/adr/` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |

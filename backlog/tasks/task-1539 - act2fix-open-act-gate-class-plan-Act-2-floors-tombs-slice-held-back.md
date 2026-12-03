@@ -1,10 +1,11 @@
 ---
 id: TASK-1539
 title: 'act2fix: open-act gate, class-plan Act 2 floors, tombs slice held back'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:33:00Z'
+updated_date: '2026-12-03T05:12:00Z'
 labels:
   - bot
   - bot-fix
