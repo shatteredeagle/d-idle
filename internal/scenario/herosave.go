@@ -59,12 +59,15 @@ func ProvenanceSetup(prov string) (string, error) {
 	switch prov {
 	case ProvPlayedClone, ProvLabPlayed:
 		return SetupEarned, nil
+	case ProvSetupEquipped, SetupEquipped:
+		// a save that went through a gear verb: never EARNED, never in the earned chain (earned.go)
+		return SetupEquipped, nil
 	case ProvCreated, SetupCheated:
 		return SetupCheated, nil
 	case SetupImpossible:
 		return SetupImpossible, nil
 	}
-	return "", fmt.Errorf("unknown provenance class %q (played-clone, lab-played, created, CHEATED, IMPOSSIBLE)", prov)
+	return "", fmt.Errorf("unknown provenance class %q (played-clone, lab-played, created, setup-equipped, CHEATED, IMPOSSIBLE)", prov)
 }
 
 // HeroSetDir is where the key sits under the corpus.
@@ -204,7 +207,7 @@ func copyFile(src, dst string) error {
 func ApplyStaged(res *Result, st StagedSave) {
 	tags := []string{st.Setup}
 	for _, t := range res.Tags {
-		if t != SetupEarned && t != SetupCheated && t != SetupImpossible && t != "SETUP-only" {
+		if t != SetupEarned && t != SetupEquipped && t != SetupCheated && t != SetupImpossible && t != "SETUP-only" {
 			tags = append(tags, t)
 		}
 	}
