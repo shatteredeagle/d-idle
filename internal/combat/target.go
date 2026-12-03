@@ -177,8 +177,9 @@ func Hostiles(snap *d2.Snapshot, hc HostileCtx) []Target {
 		}
 	}
 	var out []Target
+	// A monster id is per unit type: the first monster of a d2d level can carry the id of the player (V arena smoke, Andariel id 1, player id 1), so only a non-monster unit with the player id is the player itself.
 	for _, u := range snap.Monsters {
-		if _, ok := friendly[u.ID]; ok || !u.Alive() || u.ID == p.ID {
+		if _, ok := friendly[u.ID]; ok || !u.Alive() || (u.ID == p.ID && u.Type != d2.TypeMonster) {
 			continue
 		}
 		mon := hc.Cat.Monster(u.Class)

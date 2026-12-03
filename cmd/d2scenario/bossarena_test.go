@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"d2lod-bot/internal/scenario"
 )
 
 var andy = arenaBosses["andariel"]
@@ -32,7 +34,7 @@ func TestArenaBuildTwoClasses(t *testing.T) {
 		if s.Pre.Start != "field" || s.Pre.Area != 37 || s.Pre.Level != 18 || s.Pre.GearTier != class+"/T10" || s.Pre.Merc == nil {
 			t.Errorf("%s: pre %+v", class, s.Pre)
 		}
-		if s.Trigger.Goals != "boss:Andariel" || !strings.Contains(s.Provenance, "CHEATED/IMPOSSIBLE-setup") {
+		if s.Trigger.Driver != scenario.DriverBoardTaps || len(s.Trigger.TapChunks) != 1 || s.Trigger.TapChunks[0] != "andariel" || !strings.Contains(s.Provenance, "CHEATED/IMPOSSIBLE-setup") {
 			t.Errorf("%s: trigger %q provenance %q", class, s.Trigger.Goals, s.Provenance)
 		}
 		if got := strings.Join(s.Pre.Belt, ","); got != baseParams(class).Belt {
@@ -163,6 +165,17 @@ func TestReadArenaAndText(t *testing.T) {
 		if !strings.Contains(b.String(), w) {
 			t.Errorf("table lacks %q:\n%s", w, b.String())
 		}
+	}
+}
+
+// The bot plays on after the boss died: a later death or low minute is not part of the attempt.
+func TestParseAttemptStopsAtTheKill(t *testing.T) {
+	log := logKill + `{"msg":"character died","area":37}
+{"msg":"minute","area":37,"potionsUsed":9,"hitsTaken":50,"hpMinPct":0}
+`
+	a, _ := ParseAttempt(strings.NewReader(log), 37, "Andariel", true)
+	if !a.Killed || a.Died || a.LowestLife != 38 || a.Potions != 4 {
+		t.Errorf("attempt %+v", a)
 	}
 }
 

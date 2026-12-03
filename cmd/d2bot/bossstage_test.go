@@ -125,3 +125,18 @@ func TestBossSurvivalRestoresChickenLine(t *testing.T) {
 		t.Fatalf("restored %d want %d", e.Tune.Combat.ChickenPct, base)
 	}
 }
+
+// Knob boss.retreat 0 (the default) keeps the encounter rows inert even with a full kit; 1 turns them on.
+func TestStageKitFollowsRetreatKnob(t *testing.T) {
+	tw := &fakeStageTown{}
+	n := 0
+	e := newE()
+	g := &bossGame{e: e, stage: newKit(tw, 37, 2, &n, nil)}
+	if g.stageKitOf() != nil {
+		t.Fatal("boss.retreat 0: no stage kit")
+	}
+	e.Tune.Boss.Retreat = 1
+	if g.stageKitOf() == nil {
+		t.Fatal("boss.retreat 1: the stage kit must be there")
+	}
+}

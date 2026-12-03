@@ -28,6 +28,7 @@ type tapper struct {
 	TapsAt                     []float64 // the bot's virtual second of each tap (RunVirtual); 0 for a wall-clock run
 	vnow                       float64
 	handing                    string            // "quest/chunk" of a hand-in tap whose button the board still shows: no Start tap meanwhile
+	try                        bool              // also press the board's "try" (anyway) button, confirmed
 	lastWhy                    map[string]string // per chunk, the last "not startable" line written: a long wait logs each change once
 }
 
@@ -100,7 +101,11 @@ func (t *tapper) get(ctx context.Context) (boardView, error) {
 }
 
 func (t *tapper) post(ctx context.Context, path, chunk string) string {
-	body, _ := json.Marshal(map[string]string{"chunk": chunk})
+	b := map[string]any{"chunk": chunk}
+	if strings.HasSuffix(path, "/try") {
+		b["confirm"] = true
+	}
+	body, _ := json.Marshal(b)
 	req, _ := http.NewRequestWithContext(ctx, "POST", t.answer+path, bytes.NewReader(body))
 	req.Header.Set("Authorization", "Bearer "+t.token)
 	req.Header.Set("Content-Type", "application/json")
@@ -109,8 +114,8 @@ func (t *tapper) post(ctx context.Context, path, chunk string) string {
 		return "error " + err.Error()
 	}
 	defer resp.Body.Close()
-	b, _ := io.ReadAll(io.LimitReader(resp.Body, 300))
-	return fmt.Sprintf("HTTP %d %s", resp.StatusCode, strings.TrimSpace(string(b)))
+	rb, _ := io.ReadAll(io.LimitReader(resp.Body, 300))
+	return fmt.Sprintf("HTTP %d %s", resp.StatusCode, strings.TrimSpace(string(rb)))
 }
 
 // Step does one poll: it returns the tap it made ("" for none) and whether the board is blocked on the quest (a parked chunk
@@ -135,10 +140,10 @@ func (t *tapper) Step(ctx context.Context) (tap string, blocked bool, err error)
 			}
 			for _, c := range q.Chunks {
 				a := c.Action
-				if a == nil || a.Disabled || !t.allowed(c.ID) || a.Verb != "start" && a.Verb != "handin" {
+				if a == nil || a.Disabled || !t.allowed(c.ID) || a.Verb != "start" && a.Verb != "handin" && !(t.try && a.Verb == "try") {
 					continue
 				}
-				if a.Verb == "handin" && v.HandIn != nil || a.Verb == "start" && v.Running != nil {
+				if a.Verb == "handin" && v.HandIn != nil || (a.Verb == "start" || a.Verb == "try") && v.Running != nil {
 					continue
 				}
 				tap = a.Verb + " " + c.ID
