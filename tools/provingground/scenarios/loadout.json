@@ -346,6 +346,122 @@
    ]
   },
   {
+   "id": "loadout.paladin-quests-gear-fresh",
+   "title": "Fresh Paladin plays the quest flow with the bot buying gear (resource.gearDecisions 1), 1200 virtual minutes, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds"
+   },
+   "budget": {
+    "virtual_min": 1200,
+    "wall_min": 240
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Paladin profile (the shipped example). Not CHEATED if no_writes holds. The tap driver only taps Start like a player; no write.",
+   "notes": "Card palact2: sibling of loadout.paladin-quests-long-fresh with the gear policy on. The Proving Ground sets no D2BOT_RUN, so cmd/d2bot/gearpolicy.go leaves gear to the player and the hero stayed naked with 99k-161k gold (docs/research/paladin-act2-diagnosis-2026-12-02.md); the knob is set in the row. Green when gear shop lines appear, no empty body slot at clvl 15, deaths <= 1, clvl 20 by about minute 910.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "gear shop",
+     "min": 1,
+     "why": "the bot bought gear (gear policy on)"
+    }
+   ]
+  },
+  {
+   "id": "loadout.paladin-act1-andariel",
+   "title": "Fresh Paladin plays the quest flow to Andariel and the sail (boss.andarielHold 0, tap list to act1_done), 3000 virtual minutes, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     11,
+     12,
+     13
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "boss.andarielHold": 0
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,sisters_to_the_slaughter,act1_done"
+   },
+   "budget": {
+    "virtual_min": 3000,
+    "wall_min": 420
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Paladin profile (the shipped example). Not CHEATED if no_writes holds. The tap driver only taps Start like a player; no write.",
+   "notes": "Card palact2: sibling of loadout.paladin-quests-long-fresh with the Andariel hold lifted and the player taps for Andariel and the sail, so the hero can leave Act 1 (docs/research/paladin-act2-diagnosis-2026-12-02.md section 3 item 2). The gear policy stays at the player default as in the base row. Evidence row for the throwaway-fight gate (ADR 0011 gate 3): not run yet, U.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^quest board: (handed in|auto-finish) sisters_to_the_slaughter/andariel\\b",
+     "min": 1,
+     "why": "Andariel done and handed in by the tap flow"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "Entered Lut Gholein",
+     "min": 1,
+     "why": "the hero reached Act 2"
+    }
+   ]
+  },
+  {
    "id": "loadout.paladin-hammerdin-fresh",
    "title": "Fresh Paladin plays the opt-in Hammerdin guide from clvl 1, zero setup writes: Blessed Hammer learned and cast, from the bot's own lines",
    "kind": "e2e",
