@@ -49,9 +49,15 @@ type HeroSet struct {
 	Class   string `json:"class"`
 	Hero    string `json:"hero"` // the character name inside the save
 	// Provenance is played-clone, lab-played or created (a created or edited save is CHEATED, mechanics only).
-	Provenance string        `json:"provenance"`
-	Source     string        `json:"source,omitempty"` // free text: which backup, run or recipe made it
-	Files      []HeroSetFile `json:"files"`
+	Provenance string `json:"provenance"`
+	Source     string `json:"source,omitempty"` // free text: which backup, run or recipe made it
+	// Run, RunSetup and RunSetupTags are the ledger line of the run that produced a lab-played set (its id, setup tag and setup
+	// tags). A typed word cannot make a save EARNED: lab-played needs the producing run's line, and a run that went through a
+	// gear verb (SETUP-EQUIPPED, any gear_tier tag) can never be the source (review 2026-12-03 F5).
+	Run          string        `json:"run,omitempty"`
+	RunSetup     string        `json:"run_setup,omitempty"`
+	RunSetupTags []string      `json:"run_setup_tags,omitempty"`
+	Files        []HeroSetFile `json:"files"`
 }
 
 // ProvenanceSetup maps a provenance class to the setup tag of the run: a played hero is not cheated, a created one is.
@@ -107,12 +113,31 @@ func LoadHeroSet(corpus, key string) (HeroSet, error) {
 	if _, err := ProvenanceSetup(s.Provenance); err != nil {
 		return HeroSet{}, fmt.Errorf("hero save set %q: %w", key, err)
 	}
+	if err := s.checkLabPlayed(); err != nil {
+		return HeroSet{}, fmt.Errorf("hero save set %q: %w", key, err)
+	}
 	for _, f := range s.Files {
 		if f.Name == "" || filepath.IsAbs(f.Name) || strings.Contains(f.Name, "..") || len(f.SHA256) != 64 {
 			return HeroSet{}, fmt.Errorf("hero save set %q: file %+v: a relative name without .. and a sha256 are required", key, f)
 		}
 	}
 	return s, nil
+}
+
+// checkLabPlayed refuses a lab-played set that cannot show an EARNED producing run, or whose run or tags name a gear verb.
+func (s HeroSet) checkLabPlayed() error {
+	if s.Provenance == ProvLabPlayed && (s.Run == "" || !strings.EqualFold(s.RunSetup, SetupEarned)) {
+		return fmt.Errorf("lab-played needs run and run_setup EARNED (the ledger line of the producing run), got run %q setup %q", s.Run, s.RunSetup)
+	}
+	if s.Provenance != ProvLabPlayed && s.Provenance != ProvPlayedClone {
+		return nil
+	}
+	for _, t := range append([]string{s.RunSetup}, s.RunSetupTags...) {
+		if IsGearTag(t) {
+			return fmt.Errorf("provenance %s but the producing run carries %q: a save that went through a gear verb is setup-equipped, never EARNED", s.Provenance, t)
+		}
+	}
+	return nil
 }
 
 // SetSHA256 is one hash over the set (sorted names and file hashes), recorded in the result and the ledger.
@@ -206,6 +231,10 @@ func copyFile(src, dst string) error {
 // portability.
 func ApplyStaged(res *Result, st StagedSave) {
 	tags := []string{st.Setup}
+	if st.Setup == SetupEarned && SetupTag(res.Tags) == SetupEquipped {
+		// a staged gear run: an EARNED save that BuildSetup re-kitted with a whole tier keeps SETUP-EQUIPPED (never EARNED)
+		tags = []string{SetupEquipped}
+	}
 	for _, t := range res.Tags {
 		if t != SetupEarned && t != SetupEquipped && t != SetupCheated && t != SetupImpossible && t != "SETUP-only" {
 			tags = append(tags, t)

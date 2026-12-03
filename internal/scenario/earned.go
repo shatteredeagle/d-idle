@@ -134,7 +134,7 @@ func (m SaveManifest) Validate(ms MilestoneFile) error {
 		return fmt.Errorf("%s: %w", at, err)
 	}
 	for _, t := range m.SetupTags {
-		if u := strings.ToUpper(t); u == SetupCheated || u == SetupImpossible || u == SetupEquipped || u == gearTierTag || strings.HasPrefix(t, GearTierTagPrefix) {
+		if u := strings.ToUpper(t); u == SetupCheated || u == SetupImpossible || IsGearTag(t) {
 			return fmt.Errorf("%s: setup tag %s in an earned chain", at, t)
 		}
 	}
@@ -242,7 +242,7 @@ func (s Scenario) validateFromSave() error {
 		"level": p.Level > 0, "gold": p.Gold > 0, "stash": p.Stash > 0, "difficulty": p.Difficulty != "" && p.Difficulty != "normal", "waypoints": len(p.Waypoints) > 0,
 		"quests": len(p.Quests) > 0, "items": len(p.Items) > 0, "belt": len(p.Belt) > 0, "merc": p.Merc != nil, "merc_level": p.MercLevel > 0,
 		"rooms_up": p.RoomsUp, "life_pct": p.LifePct > 0, "pack": len(p.Pack) > 0, "worn": len(p.Worn) > 0, "vault_records": p.Vault != nil,
-		"gear_tier": p.GearTier != "", "spawn": len(p.Spawn) > 0, "warp": p.Warp != nil, "objects": len(p.Objects) > 0, "stats": len(p.Stats) > 0, "ether": p.Ether > 0,
+		"spawn": len(p.Spawn) > 0, "warp": p.Warp != nil, "objects": len(p.Objects) > 0, "stats": len(p.Stats) > 0, "ether": p.Ether > 0,
 	} {
 		if set {
 			writes = append(writes, name)
@@ -277,7 +277,7 @@ func (s Scenario) CheckProvenance() error {
 		if tag == SetupEquipped && !strings.Contains(s.Provenance, SetupEquipped) {
 			return fmt.Errorf("scenario %s (%s): the setup is SETUP-EQUIPPED (gear tier %s) but provenance does not say SETUP-EQUIPPED", s.ID, c, s.Pre.GearTier)
 		}
-		if s.Pre.FromSave != "" && tag != SetupEarned {
+		if s.Pre.FromSave != "" && tag != SetupEarned && !(tag == SetupEquipped && s.Pre.GearTier != "") {
 			return fmt.Errorf("scenario %s (%s): from_save but the setup is %s", s.ID, c, tag)
 		}
 	}

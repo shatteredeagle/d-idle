@@ -1,6 +1,9 @@
 # Act 1 Normal XP by area: a column subset of docs/research/areamon-table.csv (TASK-408, agent decomp18, 2026-11-14).
 # units_mean and xp_kill_cN: V run (game.exe room population, 12 seeds; level-gap award at clvl N). clear_min: I (time model).
 # Regenerate the source with tools/emu/am_model.py POP.txt csv and copy these columns; do not hand-edit numbers.
+# Act 2 Normal rows (lids 41-44, 46-49, 55-72, 74; card palact2data, 2026-12-02): same method, V run: tools/emu/ms_spawn.py under the emulator, 12 seeds (1-12),
+# then tools/emu/am_model.py POP.txt csv with LIDS=41,..,74 (docs/research/areamon-act2.md). Left out: Valley of Snakes 45 (the run populated 1.1 units, no usable row) and
+# Duriel's Lair 73 (one boss, a quest). clear_min for Act 2 is the same I model: overworld 41-44 rate clamp; other levels T0 1.5 min (U: Act 2 cave sizes were not added to BIG).
 lid,area,units_mean,clear_min,xp_kill_c1,xp_kill_c3,xp_kill_c5,xp_kill_c8,xp_kill_c12,xp_kill_c16
 2,Blood Moor,96.9,13.6,22.0,22.0,22.0,13.4,0.4,0.4
 3,Cold Plains,198.1,13.6,29.9,29.9,29.9,23.2,3.5,0.8
@@ -38,3 +41,30 @@ lid,area,units_mean,clear_min,xp_kill_c1,xp_kill_c3,xp_kill_c5,xp_kill_c8,xp_kil
 36,Catacombs 3,69.3,11.3,4.7,18.1,73.9,216.0,265.5,265.3
 37,Catacombs 4,49.9,6.8,7.0,40.6,94.7,127.3,132.5,124.9
 38,Tristram,55.6,7.4,89.0,122.6,126.9,126.9,115.0,44.4
+41,Rocky Waste,136.7,14.0,3.6,3.6,22.4,137.4,198.3,198.3
+42,Dry Hills,135.9,14.0,3.2,3.2,3.2,96.6,176.4,180.7
+43,Far Oasis,194.4,14.0,3.4,3.4,3.4,56.9,173.7,188.7
+44,Lost City,152.0,14.0,7.8,7.8,7.8,32.4,231.7,289.9
+46,Canyon of the Magi,171.3,19.5,4.7,4.7,4.7,4.7,182.3,269.2
+47,Sewers 1,86.6,10.6,2.5,2.5,48.4,144.1,158.2,158.2
+48,Sewers 2,82.8,10.2,2.5,2.5,47.9,143.5,159.3,159.3
+49,Sewers 3,111.8,13.3,2.5,2.5,33.5,119.6,150.4,156.8
+55,Stony Tomb 1,40.4,5.8,3.1,3.1,21.1,129.2,188.7,188.7
+56,Halls of the Dead 1,113.3,13.4,37.0,39.7,40.4,95.4,128.4,103.0
+57,Halls of the Dead 2,130.4,15.2,41.2,44.0,44.7,95.7,122.8,93.8
+58,Claw Viper Temple 1,215.8,24.2,21.6,24.9,25.2,47.0,158.6,160.7
+59,Stony Tomb 2,64.1,8.2,4.8,4.8,19.9,116.5,267.7,276.9
+60,Halls of the Dead 3,132.8,15.5,36.7,37.7,38.0,92.3,136.8,110.9
+61,Claw Viper Temple 2,27.2,4.4,18.9,22.7,23.8,43.1,158.5,332.7
+62,Maggot Lair 1,117.8,13.9,4.7,4.7,4.7,40.6,227.0,265.6
+63,Maggot Lair 2,98.2,11.8,5.1,5.1,5.1,47.6,240.4,282.8
+64,Maggot Lair 3,78.7,9.8,4.8,4.8,6.2,67.0,249.0,262.7
+65,Ancient Tunnels,102.2,12.3,5.2,5.2,5.2,19.8,211.8,292.1
+66,Tal Rasha Tomb 1,214.2,24.0,6.0,6.0,16.9,44.1,141.3,292.5
+67,Tal Rasha Tomb 2,160.8,18.4,6.1,6.1,23.3,60.7,150.0,291.7
+68,Tal Rasha Tomb 3,189.8,21.5,5.5,5.5,19.4,49.6,132.2,275.4
+69,Tal Rasha Tomb 4,186.6,21.1,5.7,5.7,23.0,62.1,138.4,280.2
+70,Tal Rasha Tomb 5,142.8,16.5,5.6,5.6,20.4,56.1,144.3,281.6
+71,Tal Rasha Tomb 6,190.9,21.6,6.0,6.0,21.5,54.8,134.8,285.0
+72,Tal Rasha Tomb 7,123.8,14.5,7.0,7.0,13.2,30.8,146.2,342.5
+74,Arcane Sanctuary,520.1,56.2,8.4,8.4,8.4,6.8,171.6,262.6

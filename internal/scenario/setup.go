@@ -27,6 +27,8 @@ type Setup struct {
 	Tuning map[string]any `json:"tuning,omitempty"`
 	// Build is trigger.build: the runner writes it as levelerBuild into the bot's config.json.
 	Build string `json:"build,omitempty"`
+	// Acts is trigger.acts: the runner writes it as acts into config.json.
+	Acts []int `json:"acts,omitempty"`
 	// HeroProfile is the profile the hero is prepared with ("played" or "banked", Scenario.HeroProfile). For "played" the
 	// runner spends the points after Verbs with the hero library (cmd/d2scenario), which needs the game tables.
 	HeroProfile string `json:"hero_profile"`
@@ -42,6 +44,8 @@ type Setup struct {
 	// Seeds are the steps that need a read of the game between verbs (a unit id): worn items and vault records, in order.
 	// The runner does them after Verbs (cmd/d2scenario/seed.go).
 	Seeds []Seed `json:"seeds,omitempty"`
+	// Gear is the fixed tier of a pre.gear_tier run (nil otherwise); see GearPlan.
+	Gear *GearPlan `json:"gear,omitempty"`
 	// Ether is the wallet balance to credit before the start.
 	Ether int `json:"ether,omitempty"`
 	// VaultVerbs is true when the d2d of the run needs --vault-verbs (a vault seed, or the scenario's needs list an item verb).
@@ -239,13 +243,18 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	var gearN int
 	gearLabel := ""
 	if p.GearTier != "" {
-		if p.FromSave != "" {
-			return Setup{}, fmt.Errorf("scenario %s: pre.gear_tier with pre.from_save: a resumed stage keeps its gear (a setup-equipped save), a new tier starts a new hero", s.ID)
-		}
 		t, label, err := ResolveGearTier(p.GearTier, class)
 		if err != nil {
 			return Setup{}, fmt.Errorf("scenario %s: %w", s.ID, err)
 		}
+		if p.FromSave == "" {
+			// a fresh hero is clvl 1 (or the level the setup writes, which makes the run CHEATED anyway)
+			if err := CheckGearLevel(t, label, max(p.Level, 1)); err != nil {
+				return Setup{}, fmt.Errorf("scenario %s: %w (a staged run: pre.from_save an earned save of that level, docs/cheats.md)", s.ID, err)
+			}
+		}
+		// with pre.from_save the save's level is only known at the staging: the runner reads it before the gear is written
+		su.Gear = &GearPlan{Label: label, Tier: t}
 		for _, w := range p.Worn { // the table is the only source of worn gear: nothing else may be smuggled in beside it
 			if !t.inTier(w) {
 				return Setup{}, fmt.Errorf("scenario %s: pre.worn %s q%d in %s is not in gear tier %s", s.ID, w.Code, w.Quality, w.Slot, label)
@@ -284,6 +293,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	su.Board = p.Board
 	su.BoardAlso = p.BoardAlso
 	su.Build = s.Trigger.Build
+	su.Acts = s.Trigger.Acts
 	if p.Board != nil {
 		su.Tuning = map[string]any{"quests.board": 1}
 	}
@@ -309,7 +319,8 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"]
 	// the gear tier is the one setup write that keeps the hero short of CHEATED: when it is ALL the run writes before the start
 	// the label is SETUP-EQUIPPED, any other pre write (level, gold, items, position ...) is CHEATED as before.
-	otherWrites := len(su.Verbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 ||
+	writeNeeds := needsWrites(s.Needs)
+	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 ||
 		su.LifePct > 0 || su.Field || len(su.Unsupported) > 0
 	switch {
 	case gearLabel != "" && !cheated && !otherWrites:
@@ -318,6 +329,10 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		su.Tags = append(su.Tags, "CHEATED", GearTierTagPrefix+gearLabel)
 	case cheated:
 		su.Tags = append(su.Tags, "CHEATED")
+	case writeNeeds:
+		// the row asks for a verb that writes the game after the start (item create, direct equip, a gold payment, the item verbs
+		// flag): the bot phase can write, so the hero is not the bot's own work
+		su.Tags = append(su.Tags, "SETUP-only")
 	case p.FromSave != "" || (len(su.Verbs) == 0 && len(su.Seeds) == 0 && su.Ether == 0 && !su.VaultVerbs && p.Start == StartTown && len(tags) == 0):
 		// a fresh hero with no setup write at all, or an earned save with none: the hero is the bot's own work
 		su.Tags = append(su.Tags, SetupEarned)
@@ -331,6 +346,27 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	sort.Strings(names)
 	su.Tags = append(su.Tags, names...)
 	return su, nil
+}
+
+// needsWrites reports whether a row's capability needs include a verb that can write the game after the run start. The
+// runner then counts accepted writes too (cmd/d2scenario journalWrites), but the label is refused up front: SETUP-EQUIPPED
+// and EARNED both promise "nothing written after the start" and a row that asks for such a verb cannot promise it.
+func needsWrites(needs []string) bool {
+	for _, n := range needs {
+		switch {
+		case n == "item.equip" || n == "item.identify":
+		case strings.HasPrefix(n, "item."), n == "vault.paygold", n == "vault.creditgold", n == "flag.item-verbs":
+			return true
+		}
+	}
+	return false
+}
+
+// GearPlan is the fixed tier of a SETUP-EQUIPPED run: the runner reads the hero's level before the gear is written (a
+// staged hero), and the worn set after the seeds and at the end of the run, and compares both with Tier.
+type GearPlan struct {
+	Label string   `json:"label"` // <class>/T<n>
+	Tier  GearTier `json:"tier"`
 }
 
 // HeroName is the throwaway character name of one run: stable per scenario, class and seed, valid for the board store
