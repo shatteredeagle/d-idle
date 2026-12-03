@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into loadouts2 <!--sg:agent/loadouts2-->
 - Merge branch 'main' into actmetrics <!--sg:agent/actmetrics-->
 - Merge branch 'main' into gearsetup <!--sg:agent/gearsetup-->
 - Merge branch 'main' into palact2 <!--sg:agent/palact2rows-->
