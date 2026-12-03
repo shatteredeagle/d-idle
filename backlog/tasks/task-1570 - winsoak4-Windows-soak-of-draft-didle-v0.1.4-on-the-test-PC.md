@@ -1,10 +1,11 @@
 ---
 id: TASK-1570
 title: 'winsoak4: Windows soak of draft didle-v0.1.4 on the test PC'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T15:02:00Z'
+updated_date: '2026-12-03T20:54:00Z'
 labels:
   - ops
   - drill

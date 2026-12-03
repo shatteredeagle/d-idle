@@ -92,7 +92,6 @@
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
-| winsoak4 | proposed | - | `docs/probes/bundle-windows-soak-0.1.4-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
