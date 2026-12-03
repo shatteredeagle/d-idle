@@ -1,10 +1,13 @@
 ---
 id: TASK-1578
-title: 'andyfix: antidote kit in gear-tier staging, gate chores step, board auto-start under level goals'
-status: Proposed
+title: >-
+  andyfix: antidote kit in gear-tier staging, gate chores step, board auto-start
+  under level goals
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T22:28:00Z'
+updated_date: '2026-12-03T23:04:00Z'
 labels:
   - bot
   - bot-fix
