@@ -132,9 +132,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-cmd/d2bot/boss.go  credit-runner  retreatenable
-cmd/d2bot/bossstage.go  credit-runner  retreatenable
-cmd/d2bot/bossstage_test.go  credit-runner  retreatenable
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  notiftray
@@ -162,7 +159,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
-data/darklaunch/boss.retreat.json  credit-runner  retreatenable
 data/onboarding/en.json  credit-runner  uxcopy
 docs/away-drill.md  live-agent  awaydrill
 docs/contracts/decision-queue.md  credit-runner  qqueue
@@ -239,14 +235,8 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
-internal/boss/encclass_test.go  credit-runner  retreatenable
-internal/boss/encounter.go  credit-runner  retreatenable
-internal/boss/encounter_test.go  credit-runner  retreatenable
-internal/boss/encounters.json  credit-runner  retreatenable
-internal/boss/run.go  credit-runner  retreatenable
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
-internal/bot/actgate.go  credit-runner  retreatenable
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/combat/  credit-runner  dlv-cleanup
@@ -257,12 +247,8 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
-internal/env/tuning_boss.go  credit-runner  retreatenable
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
-internal/plandata/actgates.go  credit-runner  retreatenable
-internal/plandata/actgates.json  credit-runner  retreatenable
-internal/plandata/actgates_test.go  credit-runner  retreatenable
 internal/power/  credit-runner  dlv-cleanup
 internal/watch/funwire.go  credit-runner  uxcopy
 internal/watch/http_view.go  credit-runner  notiftray

@@ -1,10 +1,13 @@
 ---
 id: TASK-1565
-title: 'retreatenable: boss.retreat on for the Paladin by data, retreat-aware Andariel gates, Sorceress gate 20/21'
-status: Proposed
+title: >-
+  retreatenable: boss.retreat on for the Paladin by data, retreat-aware Andariel
+  gates, Sorceress gate 20/21
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T12:21:00Z'
+updated_date: '2026-12-03T13:08:00Z'
 labels:
   - bot
   - feature
