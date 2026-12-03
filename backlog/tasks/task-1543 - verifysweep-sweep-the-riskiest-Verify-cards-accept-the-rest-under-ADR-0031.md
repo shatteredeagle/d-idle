@@ -1,10 +1,11 @@
 ---
 id: TASK-1543
 title: 'verifysweep: sweep the riskiest Verify cards, accept the rest under ADR 0031'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:54:00Z'
+updated_date: '2026-12-03T07:22:00Z'
 labels:
   - docs
   - probe

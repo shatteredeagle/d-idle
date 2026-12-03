@@ -39,7 +39,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-14 Proving Ground and lab | 112 | 101 | 0 | 0 | 9 | 0 | 0 | 90% | 2026-12-03 | 7 | - |
 | m-16 Quests and navigation | 108 | 96 | 0 | 0 | 10 | 0 | 1 | 89% | 2026-12-03 | 9 | TASK-983 bsmdef |
 | m-21 Bot core and arbiter | 136 | 93 | 0 | 0 | 37 | 0 | 3 | 68% | 2026-12-03 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
-| m-23 Lab ops and tooling | 18 | 15 | 0 | 0 | 1 | 0 | 2 | 83% | 2026-12-03 | 3 | TASK-745 mgonejob, TASK-1543 verifysweep |
+| m-23 Lab ops and tooling | 18 | 16 | 0 | 0 | 1 | 0 | 1 | 89% | 2026-12-03 | 3 | TASK-745 mgonejob |
 | m-24 Research and reviews | 60 | 43 | 0 | 0 | 13 | 0 | 3 | 72% | 2026-12-03 | 7 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1517 orphanfix |
 | m-26 Skill proof | 51 | 13 | 0 | 2 | 13 | 0 | 23 | 25% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
 | m-12 Sandboxes and autodeploy | 29 | 21 | 0 | 0 | 7 | 0 | 1 | 72% | 2026-12-02 | 3 | TASK-998 flipwave2 |
