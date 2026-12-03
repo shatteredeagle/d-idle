@@ -280,6 +280,11 @@ func cmdStop(ctx context.Context, d deps, dataDir string, grace time.Duration) i
 	deadline := d.clock().Add(grace + stopSlack)
 	for {
 		if !d.alive()(s.PID) {
+			// "stopped" means the programs are gone too, not only the launcher (F6).
+			if left := d.orphans().list(dataDir); len(left) > 0 {
+				fmt.Fprintf(d.Stderr, "didle: the launcher ended but its processes still run: %s; run didle stop again\n", orphanNote(left))
+				return exitFail
+			}
 			fmt.Fprintln(d.Stdout, "didle: stopped")
 			return exitOK
 		}

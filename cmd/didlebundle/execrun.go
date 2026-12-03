@@ -62,4 +62,4 @@ func (p *execProc) Signal(s os.Signal) error {
 	return p.cmd.Process.Signal(s)
 }
 
-func (p *execProc) Kill() error { return p.cmd.Process.Kill() }
+func (p *execProc) Kill() error { return killTree(p.cmd.Process) }

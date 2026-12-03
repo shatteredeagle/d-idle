@@ -47,7 +47,9 @@ func TestMain(m *testing.M) {
 	if os.Getenv("DIDLE_TEST_PARENT") != "" {
 		runtime.LockOSThread()
 		cmd := exec.Command("/bin/sleep", "300")
-		childAttrs(cmd, os.Getenv("DIDLE_TEST_PARENT") == "hard")
+		if mode := os.Getenv("DIDLE_TEST_PARENT"); mode != "plain" { // plain: stays in the parent's group, no Pdeathsig
+			childAttrs(cmd, mode == "hard")
+		}
 		if err := cmd.Start(); err != nil {
 			os.Exit(2)
 		}
@@ -61,6 +63,7 @@ func TestMain(m *testing.M) {
 func startParent(t *testing.T, mode string) (parent *exec.Cmd, child int) {
 	t.Helper()
 	parent = exec.Command(os.Args[0])
+	parent.SysProcAttr = &syscall.SysProcAttr{Setpgid: true} // the parent leads a group, as every launcher child does
 	parent.Env = append(os.Environ(), "DIDLE_TEST_PARENT="+mode)
 	out, err := parent.StdoutPipe()
 	if err != nil {
@@ -209,5 +212,20 @@ func TestInsideRoot(t *testing.T) {
 				t.Errorf("insideRoot(%s, %s) = %v", exe, r, got)
 			}
 		}
+	}
+}
+
+// F6: killing a child kills its whole process group (the d2bot supervisor's worker and d2d would outlive a kill of the
+// supervisor alone). The test binary stands in for both: DIDLE_TEST_PARENT=plain makes a parent that starts a sleeping
+// child in its own group and prints its pid; without the group kill that child would survive.
+func TestKillTreeEndsGroup(t *testing.T) {
+	parent, child := startParent(t, "plain")
+	defer func() { _ = syscall.Kill(child, syscall.SIGKILL) }()
+	if err := killTree(parent.Process); err != nil {
+		t.Fatal(err)
+	}
+	_ = parent.Wait()
+	if !waitGone(t, child) {
+		t.Fatal("the grandchild survived killTree of its parent")
 	}
 }

@@ -409,3 +409,24 @@ func TestConcurrentStarts(t *testing.T) {
 	}
 	rels.Range(func(_, v any) bool { v.(func())(); return true })
 }
+
+// F6: the launcher is gone but its worker is not (it was killed after the grace): `didle stop` must not say
+// "stopped".
+func TestStopDoesNotClaimStoppedWithSurvivors(t *testing.T) {
+	d, _, _, _, _ := setupMachine(t)
+	data := filepath.Join(filepath.Dir(d.Exe), "data")
+	writeFile(t, filepath.Join(data, "state.json"), string(mustJSON(t, stateDoc{Schema: 2, State: stRunning, PID: 5, Started: ts(-time.Hour), Updated: ts(0)})), 0o600)
+	d.Now = time.Now
+	polls := 0
+	d.PidAlive = func(int) bool { return polls == 0 } // alive until the first poll
+	d.Poll = func() <-chan time.Time { polls++; return time.After(0) }
+	d.Orphan = &orphanOps{List: func(string) []procInfo {
+		return []procInfo{{PID: 77, Name: "d2d", Start: 1}}
+	}}
+	d, o, e := sub(d)
+	rc := run(context.Background(), []string{"stop"}, d)
+	out, errs := o.String(), e.String()
+	if rc != exitFail || strings.Contains(out, "didle: stopped") || !strings.Contains(errs, "d2d 77") {
+		t.Errorf("rc %d out %q err %q", rc, out, errs)
+	}
+}
