@@ -21,6 +21,7 @@
 package main
 
 import (
+	"bufio"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -126,7 +127,27 @@ func main() {
 	runtime.LockOSThread()
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
-	os.Exit(run(ctx, os.Args[1:], realDeps()))
+	d := realDeps()
+	code := run(ctx, os.Args[1:], d)
+	holdConsole(d, os.Args[1:], code)
+	os.Exit(code)
+}
+
+// holdConsole keeps the window of a failed double-click start open until Enter, so the one-line error can be read.
+// The exit code is not touched. Only when Explorer made the console (DoubleClick) and the launcher was not asked to run
+// windowless (--background, --check, --dry-run, --version never have a window to hold).
+func holdConsole(d deps, args []string, code int) {
+	if code == exitOK || d.DoubleClick == nil || !d.DoubleClick() || d.Stdin == nil {
+		return
+	}
+	for _, a := range args {
+		switch strings.TrimLeft(a, "-") {
+		case "background", "check", "dry-run", "version":
+			return
+		}
+	}
+	fmt.Fprintln(d.Stderr, "\nPress Enter to close this window.")
+	_, _ = bufio.NewReader(d.Stdin).ReadString('\n')
 }
 
 func run(ctx context.Context, args []string, d deps) int {
