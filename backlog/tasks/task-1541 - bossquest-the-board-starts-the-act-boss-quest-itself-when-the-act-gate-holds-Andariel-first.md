@@ -1,10 +1,13 @@
 ---
 id: TASK-1541
-title: 'bossquest: the board starts the act boss quest itself when the act gate holds (Andariel first)'
-status: Proposed
+title: >-
+  bossquest: the board starts the act boss quest itself when the act gate holds
+  (Andariel first)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:37:00Z'
+updated_date: '2026-12-03T05:32:00Z'
 labels:
   - bot
   - feature
