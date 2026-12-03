@@ -70,7 +70,7 @@ func TestEncounterScopeValidation(t *testing.T) {
 // that turns the kite off and portals out at 40 percent.
 func TestShippedAndarielRowsPaladinAndSorceress(t *testing.T) {
 	pal, ok, err := pickEncounter(NameAndariel, Hero{Class: "paladin", Melee: true})
-	if err != nil || !ok || pal.Class != "" || pal.Kite != "" || pal.RetreatPct != 45 {
+	if err != nil || !ok || pal.Class != "paladin" || !pal.OnByDefault || pal.Kite != "" || pal.RetreatPct != 45 {
 		t.Fatalf("paladin row: %+v ok=%v err=%v", pal, ok, err)
 	}
 	sor, ok, err := pickEncounter(NameAndariel, Hero{Class: "sorceress"})
@@ -86,7 +86,7 @@ func TestKiteRowControlsScriptKite(t *testing.T) {
 		d := newDuel(170, 10, 3, false)
 		d.class = class
 		d.mons[0].Pos = Pt{d.pos.X + 3, d.pos.Y}
-		res, err := Run(context.Background(), andariel(), d.fake, d, Opts{})
+		res, err := Run(context.Background(), andariel(), d.fake, d, Opts{RetreatForce: true})
 		if err != nil {
 			t.Fatalf("%s: %v", class, err)
 		}
@@ -97,5 +97,36 @@ func TestKiteRowControlsScriptKite(t *testing.T) {
 	}
 	if kites("sorceress") {
 		t.Error("sorceress row: kite none, but the script kited")
+	}
+}
+
+// Knob boss.retreat 0: only the Paladin row is on (data, onByDefault); the Sorceress and an unscoped hero stay off. Knob 1
+// (force) turns every enabled row on.
+func TestRetreatOnByDefaultPaladinOnly(t *testing.T) {
+	for _, c := range []struct {
+		h           Hero
+		def, forced bool
+	}{
+		{Hero{Class: "paladin", Melee: true}, true, true},
+		{Hero{Class: "sorceress"}, false, true},
+		{Hero{Class: "necromancer"}, false, true},
+	} {
+		if got := RetreatOn(NameAndariel, c.h, false); got != c.def {
+			t.Errorf("%s default: %v want %v", c.h.Class, got, c.def)
+		}
+		if got := RetreatOn(NameAndariel, c.h, true); got != c.forced {
+			t.Errorf("%s forced: %v want %v", c.h.Class, got, c.forced)
+		}
+	}
+	// the runner agrees: with the knob at 0 a paladin portals out, a sorceress does not
+	for class, want := range map[string]int{"paladin": 1, "sorceress": 0} {
+		d := newDuel(250, 45, 5, class == "paladin")
+		d.class = class
+		s := andariel()
+		s.Kite = nil
+		Run(context.Background(), s, d.fake, d, Opts{})
+		if got := d.did("open-portal"); got != want {
+			t.Errorf("%s: portal opened %d, want %d", class, got, want)
+		}
 	}
 }

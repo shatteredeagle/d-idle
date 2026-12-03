@@ -66,6 +66,7 @@ type deps struct {
 	Tables         func() (Tables, error)  // nil: the embedded gamefiles.json; tests pass tiny sizes
 	Stdin          io.Reader               // nil in tests: no wizard
 	Interactive    bool                    // Stdin is a terminal: the wizard may start by itself on a first run
+	WebSetup       bool                    // the first-run questions are a browser page (--terminal asks in the console instead)
 	Home           string
 	GOOS           string
 	SaveDirs       []string                  // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
@@ -111,7 +112,7 @@ func realDeps() deps {
 			}
 		},
 		Tick:  func() <-chan time.Time { return time.After(250 * time.Millisecond) },
-		Stdin: os.Stdin, Interactive: isTerminal(os.Stdin), GOOS: runtime.GOOS, Home: home(),
+		Stdin: os.Stdin, Interactive: isTerminal(os.Stdin), WebSetup: true, GOOS: runtime.GOOS, Home: home(),
 		SaveDirs: EngineSaveDirs(runtime.GOOS, os.Getenv, documentsFolder()),
 		Spawn:    realSpawn, StartTray: realStartTray, DoubleClick: doubleClicked, HideLink: !isTerminal(os.Stdout),
 	}
@@ -171,7 +172,8 @@ func run(ctx context.Context, args []string, d deps) int {
 		ver    = fl.Bool("version", false, "print the bundle version and the bot commit, then exit")
 		open   = fl.Bool("open", false, "open the dashboard in the default browser")
 		grace  = fl.Duration("grace", DefaultGrace, "how long the bot may take to save the hero on stop")
-		setup  = fl.Bool("setup", false, "run the first-run questions again (change the game folder, hero or class)")
+		setup  = fl.Bool("setup", false, "run the first-run questions again in the browser (change the game folder, hero or class)")
+		termQ  = fl.Bool("terminal", false, "ask the first-run questions in this window instead of the browser page")
 		offer  = fl.Bool("offer-patch", false, "in the questions, offer to download the official patch when the game folder is not 1.14d (you still have to type the confirmation)")
 		update = fl.Bool("update", false, "check for a newer release, download it, verify it and stage it (nothing else ever downloads); with --check only say whether one exists")
 		rollbk = fl.Bool("rollback", false, "go back to the version kept before the last update")
@@ -306,16 +308,33 @@ func run(ctx context.Context, args []string, d deps) int {
 		}
 	}
 	// First run (or --setup): ask. Only on a terminal; a script that passes no game folder still gets the sentence.
+	// The browser page and the terminal questions write the same didle.json.
+	var web *WebSetup
 	if d.Stdin != nil && !*check && !*dry && (*setup || d.Interactive && (set.Game == "" || set.Name == "")) {
 		w, err := newWizard(d, l.Data, tables, *offer)
 		if err != nil {
 			return fail(exitFail, "%v", err)
 		}
-		if set, err = w.Run(ctx, set); err != nil {
-			return fail(exitSetup, "%v", err)
-		}
-		if err := SaveSettings(setFile, set); err != nil {
-			return fail(exitFail, "cannot save the settings: %v", err)
+		if d.WebSetup && !*termQ {
+			if web, err = StartWebSetup(d.Listen, w, set, func(s Settings) error { return SaveSettings(setFile, s) }); err != nil {
+				return fail(exitFail, "%v", err)
+			}
+			defer web.Close()
+			fmt.Fprintf(d.Stdout, "Setup is open in your browser: %s\nIf it did not open, copy that link into a browser on this computer. To answer here instead, press Ctrl+C and run: didle --terminal\n", web.URL())
+			if d.Open != nil {
+				d.Open(web.URL())
+			}
+			if set, err = web.Wait(ctx); err != nil {
+				return fail(exitSetup, "%v", err)
+			}
+			*open = false // the setup tab follows the launcher to the dashboard
+		} else {
+			if set, err = w.Run(ctx, set); err != nil {
+				return fail(exitSetup, "%v", err)
+			}
+			if err := SaveSettings(setFile, set); err != nil {
+				return fail(exitFail, "cannot save the settings: %v", err)
+			}
 		}
 		if goos == "windows" && !*cons && !*check && !*dry && set.Game != "" && set.Name != "" {
 			return startBackground(d, args, l.Data, true, true) // the answers are saved: carry on hidden (I8)
@@ -384,6 +403,9 @@ func run(ctx context.Context, args []string, d deps) int {
 		Token: d.Token(), BaseEnv: d.Environ, Realtime: true, Bind: bind, WatchToken: watchTok})
 	if err != nil {
 		return fail(exitSetup, "%v", err)
+	}
+	if web != nil {
+		web.Ready(plan.Dashboard)
 	}
 	withLibPath(&plan, filepath.Join(filepath.Dir(l.Daemon), "lib"), firstNonEmpty(d.GOOS, runtime.GOOS))
 	if *dry {

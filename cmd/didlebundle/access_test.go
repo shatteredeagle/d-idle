@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bufio"
 	"bytes"
 	"context"
 	"net"
@@ -244,21 +243,6 @@ func TestRunExposedRefusals(t *testing.T) {
 	}
 	if fr.events() != "" {
 		t.Errorf("a refused start launched %s", fr.events())
-	}
-}
-
-func TestWizardAccessQuestion(t *testing.T) {
-	for in, want := range map[string]string{"2\n": AccessLAN, "tailscale\n": AccessTailscale, "1\n": AccessLoopback, "\n": "", "huh\n": "", "": ""} {
-		var out bytes.Buffer
-		w := &Wizard{In: bufio.NewReader(strings.NewReader(in)), Out: &out}
-		if got := w.chooseAccess(""); got != want {
-			t.Errorf("%q: %q want %q", in, got, want)
-		}
-	}
-	// an existing choice survives an empty answer
-	w := &Wizard{In: bufio.NewReader(strings.NewReader("\n")), Out: &bytes.Buffer{}}
-	if got := w.chooseAccess(AccessTailscale); got != AccessTailscale {
-		t.Errorf("kept: %q", got)
 	}
 }
 

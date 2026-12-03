@@ -289,6 +289,21 @@ func (e *Exec) autoCandidate(vs []QuestView, plan Plan, diff int, in AutoInput) 
 	return Ref{}, "", held
 }
 
+// openWhy is the held-back reason while a chunk is open: which one, and its stored status or park code.
+func openWhy(plan Plan, diff int, o []Ref) string {
+	r := o[0]
+	d := Difficulties[diff]
+	for _, run := range plan.Runs {
+		if run.Quest == r.Quest && run.Chunk == r.Chunk && run.Diff == d && run.Status.Live() {
+			if run.Code != "" {
+				return fmt.Sprintf("%s is open (%s: %s)", ChunkKey(r.Quest, r.Chunk), run.Status, run.Code)
+			}
+			return fmt.Sprintf("%s is open (%s)", ChunkKey(r.Quest, r.Chunk), run.Status)
+		}
+	}
+	return ChunkKey(r.Quest, r.Chunk) + " is open"
+}
+
 // AutoTick is one tick of the controller: it counts a start down, starts the chunk, or hands in a chunk the board
 // started while the player is away. It never blocks (the hand-in dialogue runs on its own goroutine, like the desk's) and
 // does nothing while the knob is off.
@@ -319,8 +334,10 @@ func (e *Exec) AutoTick(in AutoInput) (AutoAct, error) {
 	if len(o) > 0 {
 		e.ax.am.Lock()
 		e.dropPendingLocked("a quest dialogue or hand-in is open")
-		if e.ax.pending == nil && e.ax.why == "" {
-			e.ax.logged = ""
+		if e.ax.pending == nil {
+			// say what the controller waits for, and log it again whenever it changes (an open or parked chunk used to leave the
+			// first held-back reason on the page for the whole run)
+			e.setWhyLocked(openWhy(plan, diff, o))
 		}
 		e.ax.am.Unlock()
 		return e.autoHandInLocked(vs, plan, diff, o, in, away), nil

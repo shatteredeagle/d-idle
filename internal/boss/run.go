@@ -25,6 +25,8 @@ type Opts struct {
 	MaxRetreats int
 	// FloorOff, if set and true, skips the clvl floor of the script: the owner's one-shot try anyway (ADR 0030 amended 2026-11-24).
 	FloorOff func() bool
+	// RetreatForce (knob boss.retreat 1) turns every enabled encounter row on; without it only rows with onByDefault run.
+	RetreatForce bool
 }
 
 func (o Opts) canTeleport() bool {

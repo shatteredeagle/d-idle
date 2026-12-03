@@ -14,6 +14,19 @@
     },
     {
       "boss": "Andariel",
+      "class": "paladin",
+      "enabled": true,
+      "onByDefault": true,
+      "stage": {"area": 37, "at": "arrival", "note": "Same stage as the unscoped row. ON by default for the Paladin only (user decision 2026-12-03, evidence V docs/probes/bossarena-sweep-2026-12-03.md section 4: retreat on 19 of 20 attempts and 12 of 12 clean seed-cells, off 12 of 20 and 7 of 12; CHEATED arena kit, mechanics only)."},
+      "portalBeforePull": true,
+      "retreat": "portal",
+      "retreatPct": 45,
+      "maxTrips": 3,
+      "chickenPct": 10,
+      "sliceMs": 1000
+    },
+    {
+      "boss": "Andariel",
       "class": "sorceress",
       "enabled": true,
       "stage": {"area": 37, "at": "arrival", "note": "Sorceress row (docs/research/sorceress-andariel-damage-plan-2026-12-04.md section 6, EXP, U until the arena measures it): stand at the door, in the cleared antechamber next to an open town portal, cast the moment she is visible. No script kite (she runs at 8, faster than the walk, V monstats in that doc), no melee back-off (a caster profile has no melee block, V internal/combat MeleeClass). Portal out at about 40 percent life, heal in town, return."},

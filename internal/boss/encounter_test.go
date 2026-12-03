@@ -170,7 +170,7 @@ func andarielRun(t *testing.T, d *duel) (Result, error) {
 	t.Helper()
 	s := andariel()
 	s.Kite = nil // the walk-kite is review G4, a different card
-	return Run(context.Background(), s, d.fake, d, Opts{})
+	return Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true})
 }
 
 // Two builds: a Paladin-shaped hero (250 life, hits hard) and a Sorceress-shaped one (170 life, slower kill). The boss
@@ -221,7 +221,7 @@ func TestEncounterIgnoredWithoutStager(t *testing.T) {
 	d := newDuel(250, 45, 5, true)
 	s := andariel()
 	s.Kite = nil
-	if _, err := Run(context.Background(), s, d.fake, actionsOnly{d}, Opts{}); err != nil && !errors.Is(err, ErrDead) && !errors.Is(err, ErrEscaped) {
+	if _, err := Run(context.Background(), s, d.fake, actionsOnly{d}, Opts{RetreatForce: true}); err != nil && !errors.Is(err, ErrDead) && !errors.Is(err, ErrEscaped) {
 		t.Fatalf("%v", err)
 	}
 	if d.did("open-portal") != 0 || d.trips != 0 {
