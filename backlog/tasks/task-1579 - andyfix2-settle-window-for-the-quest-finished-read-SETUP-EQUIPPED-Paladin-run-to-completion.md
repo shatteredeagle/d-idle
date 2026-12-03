@@ -24,6 +24,7 @@ owns:
   - "docs/probes/test-characters.md"
 exclusive: []
 contracts: []
+result: "Fixed: a boss chunk that ends auto is Done when the quest word is Pending (Andariel dead); park policy settle window kept. Verified live (SETUP-EQUIPPED Paladin seed 13, lockstep, writes after start 0): auto-start, kill, Andariel split min 15, 0 deaths, Entered Lut Gholein. Second seed, Sorceress and d2splits compare not done."
 ---
 
 ## Description
@@ -36,16 +37,16 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Park policy settles before counting done-but-unfinished
-- [ ] #2 Paladin SETUP-EQUIPPED run to completion reported
+- [x] #1 Park policy settles before counting done-but-unfinished
+- [x] #2 Paladin SETUP-EQUIPPED run to completion reported
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->

@@ -55,3 +55,16 @@ Row `loadout.andyfix-t18` (scratch dir, repo rows unchanged): clone `pal-canary-
 | `boss.retreat` | 0 lines (never needed) |
 | splits | the four pre-splits only (`pre=true`); NO Andariel split line and no `Entered Lut Gholein` |
 Open (not fixed here): after the kill the board parked the chunk with `gave up after 3 tries: all steps done but the quest does not read as finished (waiting for the save or memory)` (3 passes inside 0.3 s wall, `questboard.go` idle branch), the Act 1 tap showed `act1_done/sail_east` ready afterwards, but the hero kept levelling in Act 1 and never sailed. U whether the kill line is the real Andariel kill (the quest flip was never seen) or a clone. `d2splits compare` was not run: I stopped the run after about 4 wall minutes (no `results.json`). A fix candidate: count the "does not read as finished" failure only after a wall or virtual gap longer than the save write, or re-read the quest flag before parking.
+
+## 9. andyfix2: the park explained and fixed, Paladin run through Act 2 (V from `out4`, seed 13, EXPLORATORY, SETUP-EQUIPPED)
+Cause of the park (V): Andariel WAS dead. `boss run killed=true`, `boss view lifePct 0 mode 12`, loot 15, memory quest word `sisters_to_the_slaughter=0x201a`. That word is the objective-met state (the Warriv talk, not the kill, sets the done bit; docs/d2d-probes.md: dead is 0x200a, talk makes it 0x2009). The chunk `sisters_to_the_slaughter/andariel` has `ends: auto`, so it waited for a Done read that only the hop produces; `act1_done/sail_east` already read ready. The first guess (a save-write lag) was wrong: a 90 s virtual settle window (kept, harmless, `boardDoneSettle`) did not change the park. Fix: `questboard/state.go deriveChunk`: a boss chunk with `ends: auto` is Done when the quest word is Pending at an exact tier; `smAutoFinish` then closes the stale run and the tapper starts Sail east. Tests: `TestBossChunkDoneWhenObjectiveMet` (data driven), `TestQuestBoardDoneButUnfinishedSettles` (two classes).
+Run (same row as section 8, bot at the andyfix2 tip, stopped by me once Act 2 was entered, so no `results.json` and `d2splits compare` was not run; the split lines are read from the bot log):
+| item | value (V) |
+|---|---|
+| writes after start | 0 (last cheats line is `runstart`) |
+| auto start | `quest auto-started` sisters_to_the_slaughter/andariel, no tap |
+| Andariel split | `id=andariel pre=false saved=true min=15 clvl=20 kills=115 deaths=0 potionsUsed=9 gold=290290` (EARNED levels, gear SETUP-EQUIPPED T18) |
+| deaths | 0 |
+| `boss.retreat` | 0 lines |
+| after the kill | `auto-finish ... the stale run was closed`, taps `sail_east` start and hand-in HTTP 200/202, `Entered Lut Gholein` 3 s after the split |
+Not done: a second seed and the Sorceress run (the box was busy and the fix cycle took the time); a full run to the 3000 minute budget; `d2splits compare`. The gear is not earned, so this says the board and boss logic reach Act 2 from clvl 20 with the T18 kit, not that the earned Paladin can.
