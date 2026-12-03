@@ -1,0 +1,24 @@
+{
+  "schema": "actgates/1",
+  "note": "Readiness the board needs before it starts an act boss quest by itself (quests.board on, autoStart ready). It is advice with reasons, never a wall: a player's Start tap is not held by it. Rows are keyed by archetype (the board's class family, data/questboard/families.json); a class row overrides its archetype. The game's own boss floor stays internal/plandata/boss_levels.go.",
+  "gates": {
+    "andariel": {
+      "normal": {
+        "archetypes": {
+          "melee":    {"level": 15, "levelMerc": 14, "potions": 6, "torso": true, "minResist": 0},
+          "caster":   {"level": 16, "levelMerc": 15, "potions": 6, "torso": true, "minResist": 0},
+          "summoner": {"level": 15, "levelMerc": 14, "potions": 6, "torso": true, "minResist": 0}
+        },
+        "classes": {}
+      }
+    }
+  },
+  "tags": {
+    "level": "S docs/sme/class-paladin.md and class-sorceress.md readiness rows: Andariel clvl 15-17 (Paladin) and 16-18 (Sorceress); the auto-start takes the low end of that range, one above the recommended 14/13 of boss_levels.go (user recalibration 2026-11-24: a human kills her at clvl 9 to 10, so this is the unattended margin, not the game's floor)",
+    "levelMerc": "I: one below, as boss_levels.go does for a living merc",
+    "potions": "S class-paladin.md: 6 health potions; the quest gate (task.BossGate) keeps its own minimum and the town trip refills first",
+    "torso": "I from the proof hero that stood at clvl 23 with an empty torso slot (docs/research/act-progression-design-2026-12-02.md F3); geargate.go treats an empty body slot as naked",
+    "minResist": "I: Normal has no resist penalty, the data has no calibrated poison line (readiness.json kit.minResist normal 0); 0 means the check passes. Raise per row when calibrated",
+    "retry": "the retry rule is the quest's autoRetry in data/questboard/act1.json, not here"
+  }
+}
