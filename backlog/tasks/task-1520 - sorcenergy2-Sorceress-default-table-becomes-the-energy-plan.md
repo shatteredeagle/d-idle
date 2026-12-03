@@ -1,7 +1,7 @@
 ---
 id: TASK-1520
 title: 'sorcenergy2: Sorceress default table becomes the energy plan'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-02T20:21:00Z'
@@ -27,6 +27,7 @@ owns:
 exclusive: []
 contracts: []
 result: "sorceress_normal30 is now the energy table (clvl 5-16 vit 3 ene 2); the old Vitality-first table is sorceress_normal30_vit (opt-in by name; loadout-energy.json row now selects it); sorceress_normal30_energy is gone. Build-specific: only the Sorceress table data (internal/plandata/build-sorceress_normal30*.json); Paladin plan unchanged (TestPaladinV2TableUnchanged). Setup goldens regenerated. Tests: go test -short -p 4 on the worker host, every package importing plandata/resource/town. Not verified live."
+updated_date: '2026-12-03 04:20'
 ---
 
 ## Description
