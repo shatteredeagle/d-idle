@@ -1506,6 +1506,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "loadout.sorceress-atk-andariel-board": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "loadout.paladin-example-clone": {
    "tier": "T4",
    "source": "map",
