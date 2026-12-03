@@ -21,6 +21,7 @@ owns:
   - "tools/provingground/scenarios/loadout-strength.json"
   - "tools/provingground/golden/"
   - "tools/provingground/scenarios/loadout-energy.json"
+  - "tools/provingground/scenarios/tiers.json"
   - "docs/plan/data/potions-belt.json"
   - "docs/probes/sorceress-strength-2026-12-03.md"
 exclusive: []
