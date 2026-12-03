@@ -128,6 +128,9 @@ type Pre struct {
 	// Alkor) and a level's objects exist only once their room is up. Needs start field.
 	RoomsUp bool `json:"rooms_up,omitempty"`
 	LifePct int  `json:"life_pct,omitempty"`
+	// ClearSpare kills every monster of the level except those of this MonStats id, after the goto (`debug kill spare <id>`,
+	// V fork source debug_fight.cpp): the boss arena's duel (card arenarun). Needs start field; the run is CHEATED.
+	ClearSpare string `json:"clear_spare,omitempty"`
 	// FullLife refills life to the maximum after the verbs (`debug stat 6`, 24.8 fixed point; U until a live read): a level
 	// or gear setup write leaves the life of the old level (card arenarun: clvl 15 started at 57 of 187).
 	FullLife bool `json:"full_life,omitempty"`

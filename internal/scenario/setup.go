@@ -188,6 +188,13 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		su.Field = true
 		tags["position"] = true
 	}
+	if p.ClearSpare != "" {
+		if p.Start != StartField {
+			return Setup{}, fmt.Errorf("scenario %s: pre.clear_spare needs start field", s.ID)
+		}
+		add("every monster of the level but "+p.ClearSpare+" killed (the arena is a duel)", "debug kill spare "+p.ClearSpare)
+		tags["monsters-cleared"] = true
+	}
 	if p.RoomsUp {
 		if p.Start != StartField {
 			return Setup{}, fmt.Errorf("scenario %s: pre.rooms_up needs start field", s.ID)
