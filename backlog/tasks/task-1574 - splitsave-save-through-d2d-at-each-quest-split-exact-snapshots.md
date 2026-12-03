@@ -21,13 +21,15 @@ owns:
   - "internal/bot/runner.go"
   - "internal/splits/splits.go"
   - "internal/env/tuning_bot.go"
-  - "cmd/d2splits"
+  - "cmd/d2splits/main.go"
+  - "cmd/d2splits/main_test.go"
   - "cmd/d2bot/d2dbackend.go"
   - "docs/splits.md"
   - "docs/research/fork-save-verb-2026-12-03.md"
 exclusive: []
 contracts: []
 result: "bot.saveAtSplit (default 1) calls d2d save at a non-pre split; split line saved=; d2splits snapshot -log lag 0. Offline tests only, not verified live (U). Ships ON: the verb writes the file Save and Exit would write, no state change, only with a d2d control channel and without --no-save; no dark launch needed."
+evidence: "split log line saved=; internal/bot TestSplitSave (fake saver, two classes); cmd/d2splits TestSnapshotLagFromLog. verify: live pending, checklist in report"
 ---
 
 ## Description
@@ -40,7 +42,7 @@ Why: a split snapshot lagged up to one save interval behind the split (the .d2s 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Split line carries saved after the d2d save verb (knob bot.saveAtSplit); d2splits snapshot -log uses lag 0 when saved; offline tests with a fake saver, two classes
+- [x] #1 Split line carries saved after the d2d save verb (knob bot.saveAtSplit); d2splits snapshot -log uses lag 0 when saved; offline tests with a fake saver, two classes
 <!-- AC:END -->
 
 ## Definition of Done
@@ -48,7 +50,7 @@ Why: a split snapshot lagged up to one save interval behind the split (the .d2s 
 - [ ] #1 Tests run and named in result: (the exact commands)
 - [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
 - [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
