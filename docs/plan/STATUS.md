@@ -91,7 +91,6 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
-| bossretry | proposed | - | `internal/questboard/`<br>`internal/bot/questauto.go`<br>`data/questboard/resume.json` | - |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
 | webwizard | proposed | - | `cmd/didlebundle/webwizard.go`<br>`cmd/didlebundle/webwizard.html`<br>`cmd/didlebundle/webwizard_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/wizard_test.go`<br>`docs/webwizard.md`<br>`cmd/didlebundle/patchdl_test.go`<br>`cmd/didlebundle/access_test.go` | - |
 | retreatenable | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/plandata/actgates.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/actgate.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/bossstage_test.go`<br>`internal/env/tuning_boss.go`<br>`data/darklaunch/boss.retreat.json` | - |

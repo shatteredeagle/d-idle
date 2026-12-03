@@ -1,10 +1,13 @@
 ---
 id: TASK-1562
-title: 'bossretry: retry a too-hard parked boss chunk when the hero levels, re-log the held-back reason'
-status: Proposed
+title: >-
+  bossretry: retry a too-hard parked boss chunk when the hero levels, re-log the
+  held-back reason
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T12:17:00Z'
+updated_date: '2026-12-03T12:52:00Z'
 labels:
   - bot
   - bot-fix
