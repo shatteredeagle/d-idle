@@ -126,6 +126,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
+GLOSSARY.md  credit-runner  trueup
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -165,6 +166,8 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/gearTiers/  credit-runner  gearsetup
 data/gearTiers/  credit-runner  gearsetup2
+docs/START-HERE.md  credit-runner  trueup
+docs/adr/  credit-runner  trueup
 docs/adr/0033-setup-equipped.md  credit-runner  gearsetup
 docs/adr/0033-setup-equipped.md  credit-runner  gearsetup2
 docs/away-drill.md  live-agent  awaydrill
@@ -172,6 +175,7 @@ docs/boss-staging.md  credit-runner  bossstage
 docs/cheats.md  credit-runner  gearsetup
 docs/cheats.md  credit-runner  gearsetup2
 docs/contracts/decision-queue.md  credit-runner  qqueue
+docs/decisions.md  credit-runner  trueup
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2

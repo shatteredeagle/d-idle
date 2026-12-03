@@ -100,6 +100,7 @@
 | updfix | proposed | - | `internal/didleupdate/`<br>`cmd/didlepack/`<br>`docs/self-update-didle.md`<br>`cmd/didlebundle/update_test.go` | - |
 | bossstage | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encounter_test.go`<br>`internal/boss/run.go`<br>`cmd/d2bot/boss.go`<br>`internal/combat/bossrow_test.go`<br>`docs/boss-staging.md` | - |
 | act2fix | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_acts_test.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/resource.go`<br>`internal/bot/levelplanact2_test.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/areamon-act2.md` | - |
+| trueup | proposed | - | `docs/decisions.md`<br>`GLOSSARY.md`<br>`docs/START-HERE.md`<br>`docs/adr/` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -202,6 +203,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ed22d175d 12-03 00:08 `Merge agent/trueup: Merge branch 'main' into trueup` (trueup)
+- 600a3315b 12-03 00:06 `Merge branch 'main' into trueup` (-)
 - 60fce6d95 12-02 23:57 `Merge agent/act2fix: Merge branch 'main' into act2fix` (act2fix)
 - bb3e9204b 12-02 23:57 `Merge agent/bossstage: Merge branch 'main' into bossstage` (bossstage)
 - 2c8225faf 12-02 23:52 `Merge branch 'main' into act2fix` (-)
@@ -210,6 +213,4 @@
 - a58493446 12-02 23:48 `Merge agent/updfix: Merge branch 'main' into updfix` (updfix)
 - bfeb4e6ab 12-02 23:45 `Merge branch 'main' into gearsetup2` (-)
 - 5e6e3bc4a 12-02 23:45 `Merge branch 'main' into updfix` (-)
-- d9ffb1eb8 12-02 23:43 `Merge agent/weeklyreview: Merge branch 'main' into weeklyreview` (weeklyreview)
-- 3d1703fe8 12-02 23:42 `Merge agent/fablerev3: Merge branch 'main' into fablerev3` (fablerev3)
 <!-- statusgen:end -->
