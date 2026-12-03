@@ -1,10 +1,13 @@
 ---
 id: TASK-1568
-title: 'logfix: redact login-link tokens in every log sink, size-capped logs, bundle includes rotations'
-status: Proposed
+title: >-
+  logfix: redact login-link tokens in every log sink, size-capped logs, bundle
+  includes rotations
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T13:52:00Z'
+updated_date: '2026-12-03T14:28:00Z'
 labels:
   - bot
   - bug
