@@ -253,6 +253,11 @@ func run(ctx context.Context, args []string, d deps) int {
 	if !*check && !*dry && !*cons {
 		// A double-click on Windows hides the console, but only once the first-run questions are answered (they need it).
 		dbl := !*bg && d.DoubleClick != nil && d.DoubleClick() && hasHero
+		// Windows, user decision 2026-12-03 (ux review I8): once the first-run questions are answered a start from any
+		// console runs hidden too, so closing a console window can no longer kill the bot. --console opts out.
+		if goos == "windows" && hasHero && !*bg && !*setup {
+			dbl = true
+		}
 		if *bg && !hasHero {
 			return fail(exitSetup, "--background needs a game folder and a hero name; start didle once without it to answer the first-run questions")
 		}
@@ -309,6 +314,9 @@ func run(ctx context.Context, args []string, d deps) int {
 		}
 		if err := SaveSettings(setFile, set); err != nil {
 			return fail(exitFail, "cannot save the settings: %v", err)
+		}
+		if goos == "windows" && !*cons && !*check && !*dry && set.Game != "" && set.Name != "" {
+			return startBackground(d, args, l.Data, true, true) // the answers are saved: carry on hidden (I8)
 		}
 	}
 	if *check {
