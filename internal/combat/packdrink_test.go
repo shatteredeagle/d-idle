@@ -1,6 +1,7 @@
 package combat
 
 import (
+	"errors"
 	"testing"
 
 	"d2lod-bot/internal/d2"
@@ -164,5 +165,37 @@ func TestPackDrinkBeforePortalCast(t *testing.T) {
 	_ = h.f.openPortal(t.Context())
 	if !g.gone {
 		t.Errorf("pack potion not drunk before the cast: clicks %v", g.clicks)
+	}
+}
+
+// Review G3: a bought antidote has no belt column and sits in the pack; Antidote drinks it from there and AntidotesHeld
+// counts it (Antidotes stays the belt count). Amazon (the harness default) and Sorceress.
+func TestAntidoteDrunkFromPack(t *testing.T) {
+	const itAnti = 9100
+	for _, class := range []d2.Class{d2.Amazon, d2.Sorceress} {
+		h, g := newPackHarness(t, class)
+		h.f.cat.(MapCatalog).Items[itAnti] = ItemClass{Potion: PotionAntidote, Tier: 1}
+		h.f.snapFn = func() (*d2.Snapshot, error) {
+			s, err := g.snap()
+			for i := range s.Inventory.Items {
+				if s.Inventory.Items[i].ID == 88 {
+					s.Inventory.Items[i].Class = itAnti
+				}
+			}
+			return s, err
+		}
+		snap, _ := h.f.snapFn()
+		if h.f.Antidotes(snap) != 0 || h.f.AntidotesHeld(snap) != 1 {
+			t.Fatalf("class %v: belt %d held %d", class, h.f.Antidotes(snap), h.f.AntidotesHeld(snap))
+		}
+		if err := h.f.Antidote(t.Context()); err != nil {
+			t.Fatalf("class %v: %v", class, err)
+		}
+		if !g.gone || len(g.clicks) != 1 || g.open {
+			t.Errorf("class %v: gone %v clicks %v open %v", class, g.gone, g.clicks, g.open)
+		}
+		if err := h.f.Antidote(t.Context()); !errors.Is(err, ErrNoPotion) {
+			t.Errorf("class %v: second drink %v, want ErrNoPotion", class, err)
+		}
 	}
 }

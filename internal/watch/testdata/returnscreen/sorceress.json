@@ -156,7 +156,7 @@
   {
    "id": "tally",
    "title": "Tally",
-   "placeholder": "Tally is not switched on yet.",
+   "off": true,
    "after": true
   }
  ],

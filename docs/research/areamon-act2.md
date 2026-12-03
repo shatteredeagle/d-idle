@@ -25,8 +25,8 @@ Act 1 best for comparison: Catacombs 3 about 1,620 at clvl 16. Act 2 fields are 
 
 ## The slices (data, internal/plandata/levelplan-normal.json, Paladin only)
 
-`rocky_dry_hills` 16-24, `far_oasis` 17-25, `lost_city` 19-26, `claw_viper_temple` 21-27, `ancient_tunnels` 22-28,
-`tal_rasha_tombs` 24-30. Bands are monotone (the loader checks it), so exits are not the SME exits of act2plan.json
+`rocky_dry_hills` 16-24, `far_oasis` 17-25, `lost_city` 19-26, `claw_viper_temple` 21-27, `ancient_tunnels` 22-28.
+`tal_rasha_tombs` 24-30 is HELD BACK (act2fix): its waypoint (Canyon of the Magi) needs the Summoner and `via_wp` is not carried into `Step`, so reach cannot be expressed; re-add with a quest-need key. Bands are monotone (the loader checks it), so exits are not the SME exits of act2plan.json
 (those were 20-29 and break monotony after `catacombs_late` 15-24); the picker takes the last slice whose window holds
 the level, so entry decides. Entries follow act2plan.json (S/U, SME) and the floors of the Andariel and Seven Tombs
 quests (V questboard); not changed from live. Halls of the Dead, Sewers and Arcane Sanctuary are left out (XP or danger).
@@ -36,3 +36,8 @@ Sorceress and the other classes have no active plan and keep the progression row
 
 `trigger.acts` (new, scenario field) is written as `acts` into the bot's config.json by `cmd/d2scenario`; the bot's
 `Config.Acts` default [1] stays. Row `loadout.paladin-act2-slices` uses `[1,2]`; not run (U live).
+
+
+## Act gate (act2fix 2026-12-03)
+
+`allowedActs` offers an act after the hero's own only when its town waypoint is active (V by test, S that the town waypoint turns on at first arrival). With the default `Acts` a hero standing in Act 2 still gets the Act 2 slices (ships on, never run live, U). `fieldsOfAct` and `starveStepEx` read the hero's own class steps, so a Paladin's Act 2 floor is Rocky Waste, not Sewers Level 2.

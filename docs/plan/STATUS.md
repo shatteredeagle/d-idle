@@ -91,13 +91,11 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
-| palact2 | proposed | - | `tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/paladin-act2-diagnosis-2026-12-02.md`<br>`docs/probes/paladin-quests-long-2026-12-02.md`<br>`backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md` | - |
-| palact2data | proposed | - | `internal/levelplan/`<br>`internal/plandata/`<br>`internal/scenario/`<br>`cmd/d2scenario/`<br>`internal/bot/`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/areamon-act2.md` | - |
-| gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
-| actmetrics | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`docs/probes/actmetrics.md` | - |
-| fabledesign | proposed | - | `docs/research/act-progression-design-2026-12-02.md` | - |
-| gearsetup2 | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`data/gearTiers/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md`<br>`docs/process/test-heroes.md`<br>`tools/hero-kit/` | - |
-| updfix | proposed | - | `internal/didleupdate/`<br>`cmd/didlepack/`<br>`docs/self-update-didle.md`<br>`cmd/didlebundle/update_test.go` | - |
+| gearresearch | proposed | - | `docs/research/`<br>`data/research/` | - |
+| supfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| bossadapter | proposed | - | `cmd/d2bot/bossstage.go`<br>`cmd/d2bot/bossstage_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/behaviors.go`<br>`cmd/d2bot/d2dwire.go`<br>`internal/town/trip.go`<br>`internal/combat/fighter.go`<br>`internal/combat/packdrink_test.go`<br>`internal/combat/crowd_test.go`<br>`docs/boss-staging.md`<br>`cmd/d2bot/boss_test.go` | - |
+| bossarena | proposed | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go`<br>`tools/provingground/bossarena/`<br>`tools/provingground/bossarena.sh`<br>`docs/process/boss-arena.md`<br>`docs/probes/bossarena-2026-12-03.md`<br>`cmd/d2scenario/main.go` | - |
+| uxwins1 | proposed | - | `README.md`<br>`cmd/didlebundle/`<br>`cmd/d2bot/vaultkeep.go`<br>`docs/reset.md`<br>`docs/standalone-bundle.md`<br>`docs/standalone-quickstart.md`<br>`internal/questboard/desk.go`<br>`internal/watch/funwire.go`<br>`internal/watch/herostrip_test.go`<br>`internal/watch/resetui_test.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/returnscreen_test.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/vaultapi_test.go`<br>`internal/watch/testdata/quests/`<br>`internal/watch/testdata/questui/`<br>`internal/watch/testdata/returnscreen/`<br>`internal/watch/web/panels/hero-meters/`<br>`internal/watch/web/panels/quest-board/`<br>`internal/watch/web/panels/quest-list/`<br>`internal/watch/web/resetui.js`<br>`internal/watch/web/shell.css`<br>`internal/watch/web/shell.js`<br>`internal/watch/web/utilities.css` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -194,20 +192,20 @@
 - contract [process-hygiene](../contracts/process-hygiene.md): 9 requirements
 - contract [public-split](../contracts/public-split.md): 10 requirements
 - contract [replay](../contracts/replay.md): 7 requirements
-- contract [soak-gates](../contracts/soak-gates.md): 25 requirements
+- contract [soak-gates](../contracts/soak-gates.md): 26 requirements
 - contract [town-basics](../contracts/town-basics.md): 23 requirements
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 1f98bad96 12-02 23:48 `Merge agent/gearsetup2: Merge branch 'main' into gearsetup2` (gearsetup2)
-- a58493446 12-02 23:48 `Merge agent/updfix: Merge branch 'main' into updfix` (updfix)
-- bfeb4e6ab 12-02 23:45 `Merge branch 'main' into gearsetup2` (-)
-- 5e6e3bc4a 12-02 23:45 `Merge branch 'main' into updfix` (-)
-- d9ffb1eb8 12-02 23:43 `Merge agent/weeklyreview: Merge branch 'main' into weeklyreview` (weeklyreview)
-- 3d1703fe8 12-02 23:42 `Merge agent/fablerev3: Merge branch 'main' into fablerev3` (fablerev3)
-- 2e4ac17df 12-02 23:42 `Merge agent/fableboss: Merge branch 'main' into fableboss` (fableboss)
-- 355bd342b 12-02 23:42 `Merge agent/fablerev1: Merge branch 'main' into fablerev1` (fablerev1)
-- 0dca8bb82 12-02 23:39 `Merge branch 'main' into weeklyreview` (-)
-- ececb1484 12-02 23:39 `Merge branch 'main' into fablerev3` (-)
+- 907e1fda0 12-03 01:21 `Merge agent/bossarena: Merge branch 'main' into bossarena` (bossarena)
+- 2c4292014 12-03 01:20 `Merge agent/gearresearch: Merge branch 'main' into gearresearch` (gearresearch)
+- 1d68e2a5c 12-03 01:20 `Merge agent/bossadapter: Merge branch 'main' into bossadapter` (bossadapter)
+- b629bd8f8 12-03 01:20 `Merge agent/supfix: Merge branch 'main' into supfix` (supfix)
+- e5c13cfc1 12-03 01:17 `Merge branch 'main' into bossarena` (-)
+- 19149ed77 12-03 01:17 `Merge branch 'main' into gearresearch` (-)
+- aeb46d138 12-03 01:17 `Merge branch 'main' into bossadapter` (-)
+- a8ea5c947 12-03 01:17 `Merge branch 'main' into supfix` (-)
+- 742c4d6c4 12-03 01:11 `Merge remote-tracking branch 'origin/main' into agent/bossarena` (-)
+- 0fe4f2fb3 12-03 01:11 `Merge remote-tracking branch 'origin/main' into agent/bossadapter` (-)
 <!-- statusgen:end -->

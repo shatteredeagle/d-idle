@@ -120,13 +120,13 @@ func (r *Runner) leanEntryWhy(s *d2.Snapshot, a int) string {
 	return ""
 }
 
-// fieldsOfAct lists the non-town areas of the hero's own act in plan order (Blood Moor, Cold Plains, ... in act 1).
+// fieldsOfAct lists the non-town areas of the hero's own act in the hero's own plan order (class steps when it has an active plan) (Blood Moor, Cold Plains, ... in act 1).
 func (r *Runner) fieldsOfAct(s *d2.Snapshot) []int {
 	diff := difficultyName(s.Player.Difficulty)
 	act := s.Player.Act + 1
 	var out, other []int
 	seen := map[int]bool{}
-	for _, st := range r.d.Plan.Steps[diff] {
+	for _, st := range r.d.Plan.stepsFor(diff, planClass(s.Player.Class)) {
 		if r.d.Plan.IsTown(st.Area) || seen[st.Area] {
 			continue
 		}

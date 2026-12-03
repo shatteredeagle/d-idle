@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"path/filepath"
 	"slices"
 	"strings"
 	"syscall"
@@ -127,5 +128,5 @@ func (d deps) orphans() *orphanOps {
 	if d.Orphan != nil {
 		return d.Orphan
 	}
-	return realOrphanOps()
+	return realOrphanOps(filepath.Dir(d.Exe))
 }

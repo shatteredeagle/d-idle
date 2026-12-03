@@ -270,6 +270,21 @@ func (t *Thresholds) reasons(in AssessInput, r Readiness, worst *Encounter, unre
 	return out
 }
 
+// WithShort returns r read under extra reasons that cap the word at risky (a gate outside the margin model, such as the act
+// gate data): the reasons are appended and the sentence is written again. A word already worse than risky stays.
+func (r Readiness) WithShort(add []Reason) Readiness {
+	if len(add) == 0 {
+		return r
+	}
+	if r.Word == ReadySafe {
+		r.Word = ReadyRisky
+	}
+	r.Unknown = false
+	r.Reasons = append(append([]Reason(nil), r.Reasons...), add...)
+	r.Sentence = sentence(r, AssessInput{}, nil)
+	return r
+}
+
 func levels(n int) string {
 	switch n {
 	case 1:

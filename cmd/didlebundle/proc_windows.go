@@ -165,3 +165,7 @@ func setPrivateACL(path string, dir bool) error {
 	}
 	return nil
 }
+
+// killTree: the kill-on-close job object ends the whole tree when the launcher exits; killing the child itself is
+// the most a single stop can do here.
+func killTree(p *os.Process) error { return p.Kill() }

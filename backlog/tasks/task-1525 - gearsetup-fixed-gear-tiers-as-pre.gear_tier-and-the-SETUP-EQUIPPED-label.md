@@ -1,10 +1,11 @@
 ---
 id: TASK-1525
 title: 'gearsetup: fixed gear tiers as pre.gear_tier and the SETUP-EQUIPPED label'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T03:56:00Z'
+updated_date: '2026-12-03T05:11:00Z'
 labels:
   - bot
   - feature
