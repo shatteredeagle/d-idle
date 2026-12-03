@@ -239,7 +239,7 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 	}
 	pre := scenario.Pre{
 		HeroProfile: scenario.HeroPlayed, Difficulty: "normal", Start: scenario.StartField, Area: b.Area, Level: p.Level,
-		GearTier: class + "/" + p.Gear, Gold: 5000,
+		GearTier: class + "/" + p.Gear, Gold: 5000, FullLife: true,
 		Belt:  splitList(p.Belt),
 		Items: []scenario.Item{{Code: "hp1", Count: 8}, {Code: "mp1", Count: 6}, {Code: "yps", Count: 2}},
 	}

@@ -39,6 +39,8 @@ type Setup struct {
 	// the real hurt path), the damage computed from the live life: 0 means leave it alone. It is a gameplay write before the
 	// start, a declared SETUP.
 	LifePct int `json:"life_pct,omitempty"`
+	// FullLife: refill life to the maximum after the verbs and before LifePct.
+	FullLife bool `json:"full_life,omitempty"`
 	// Field is true when the hero is warped and the live d2d is handed to the bot (pre.start field).
 	Field bool `json:"field"`
 	// Seeds are the steps that need a read of the game between verbs (a unit id): worn items and vault records, in order.
@@ -177,6 +179,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		}
 		tags["merc"] = true
 	}
+	su.FullLife = p.FullLife
 	if p.LifePct > 0 && p.LifePct < 100 {
 		su.LifePct = p.LifePct
 	}

@@ -128,6 +128,9 @@ type Pre struct {
 	// Alkor) and a level's objects exist only once their room is up. Needs start field.
 	RoomsUp bool `json:"rooms_up,omitempty"`
 	LifePct int  `json:"life_pct,omitempty"`
+	// FullLife refills life to the maximum after the verbs (`debug stat 6`, 24.8 fixed point; U until a live read): a level
+	// or gear setup write leaves the life of the old level (card arenarun: clvl 15 started at 57 of 187).
+	FullLife bool `json:"full_life,omitempty"`
 	// Pack is the pack seed: items given to the backpack (the same as Items with where pack, for scenarios that read
 	// better with the two lists apart).
 	Pack []Item `json:"pack,omitempty"`
