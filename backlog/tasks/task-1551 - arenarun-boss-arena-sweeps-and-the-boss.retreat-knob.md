@@ -35,6 +35,7 @@ owns:
   - "internal/combat/target.go"
   - "internal/combat/affix_test.go"
   - "cmd/d2scenario/tap.go"
+  - "backlog/tasks/task-1552 - dark-boss.retreat-ledger-mirror.md"
 exclusive:
   - "d2d-lab-binary"
 contracts: []
