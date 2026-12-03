@@ -22,6 +22,7 @@ owns:
   - "tools/provingground/bossarena.sh"
   - "docs/process/boss-arena.md"
   - "docs/probes/bossarena-2026-12-03.md"
+  - "cmd/d2scenario/main.go"
 exclusive: []
 contracts: []
 ---
