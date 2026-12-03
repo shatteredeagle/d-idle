@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into palact2data <!--sg:agent/palact2data-->
 - Merge branch 'main' into fabledesign <!--sg:agent/fabledesign-->
 - Merge branch 'main' into loadouts2 <!--sg:agent/loadouts2-->
 - Merge branch 'main' into actmetrics <!--sg:agent/actmetrics-->

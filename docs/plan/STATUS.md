@@ -92,6 +92,7 @@
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | palact2 | proposed | - | `tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/paladin-act2-diagnosis-2026-12-02.md`<br>`docs/probes/paladin-quests-long-2026-12-02.md`<br>`backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md` | - |
+| palact2data | proposed | - | `internal/levelplan/`<br>`internal/plandata/`<br>`internal/scenario/`<br>`cmd/d2scenario/`<br>`internal/bot/`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/areamon-act2.md` | - |
 | gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
 | actmetrics | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`docs/probes/actmetrics.md` | - |
 | fabledesign | proposed | - | `docs/research/act-progression-design-2026-12-02.md` | - |
@@ -197,6 +198,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7ab00de48 12-02 23:29 `Merge agent/palact2data: Merge branch 'main' into palact2data` (palact2data)
+- 61b876603 12-02 23:27 `Merge branch 'main' into palact2data` (-)
 - 2fe59d368 12-02 23:27 `Merge agent/fabledesign: Merge branch 'main' into fabledesign` (fabledesign)
 - 9f9c44f54 12-02 23:23 `Merge branch 'main' into fabledesign` (-)
 - b4d29a24f 12-02 23:22 `Merge agent/loadouts2: Merge branch 'main' into loadouts2` (loadouts2)
@@ -205,6 +208,4 @@
 - 6a1a85f92 12-02 23:17 `Merge agent/gearsetup: Merge branch 'main' into gearsetup` (gearsetup)
 - 445a03356 12-02 23:17 `Merge agent/palact2rows: Merge branch 'main' into palact2` (palact2rows)
 - 76d8cfb90 12-02 23:12 `Merge branch 'main' into actmetrics` (-)
-- aae7dcbac 12-02 23:12 `Merge branch 'main' into gearsetup` (-)
-- 43b780d69 12-02 23:12 `Merge branch 'main' into palact2` (-)
 <!-- statusgen:end -->
