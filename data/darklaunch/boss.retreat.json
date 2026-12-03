@@ -7,5 +7,6 @@
  "owner": "coordinator",
  "review_by": "2026-12-06",
  "status": "dark",
+ "note": "2026-12-03 user decision (owner-ok): effective ON for the Paladin only through the encounter row (onByDefault, internal/boss/encounters.json); knob 1 forces every enabled row; Sorceress stays off (arena: retreat inert for the caster).",
  "flip_plan": {"instance": "doofer", "bundle": "boss-retreat", "window": "2h"}
 }
