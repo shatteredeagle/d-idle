@@ -37,6 +37,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-1 Friends build | 56 | 46 | 0 | 0 | 4 | 0 | 2 | 82% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-6 Combat loadout | 26 | 15 | 0 | 0 | 11 | 0 | 0 | 58% | 2026-12-03 | 0 | - |
 | m-14 Proving Ground and lab | 112 | 101 | 0 | 0 | 9 | 0 | 0 | 90% | 2026-12-03 | 7 | - |
+| m-21 Bot core and arbiter | 136 | 93 | 0 | 0 | 36 | 0 | 4 | 68% | 2026-12-03 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-12 Sandboxes and autodeploy | 29 | 21 | 0 | 0 | 7 | 0 | 1 | 72% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-13 Dark ledger | 27 | 9 | 0 | 0 | 0 | 13 | 0 | 33% | 2026-12-02 | 18 | - |
 | m-15 Town and economy | 58 | 40 | 0 | 0 | 10 | 0 | 4 | 69% | 2026-12-02 | 16 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
@@ -44,7 +45,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-24 Research and reviews | 59 | 43 | 0 | 0 | 12 | 0 | 3 | 73% | 2026-12-02 | 7 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1517 orphanfix |
 | m-26 Skill proof | 50 | 13 | 0 | 2 | 12 | 0 | 23 | 26% | 2026-12-02 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
-| m-21 Bot core and arbiter | 135 | 93 | 0 | 0 | 36 | 0 | 3 | 69% | 2026-12-01 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-22 Agency, ladder and epics | 46 | 21 | 0 | 0 | 5 | 0 | 15 | 46% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-23 Lab ops and tooling | 17 | 15 | 0 | 0 | 1 | 0 | 1 | 88% | 2026-12-01 | 3 | TASK-745 mgonejob |
 | m-4 Find the fun | 91 | 75 | 0 | 0 | 1 | 0 | 7 | 82% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
