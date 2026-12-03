@@ -15,7 +15,7 @@ ordinal: 715000
 card: "andy2"
 branch: agent/andy2
 lane: next
-owns:
+owns: docs/probes/ tools/provingground/scenarios/loadout-retreat.json tools/provingground/scenarios/tiers.json tools/provingground/golden/
   - "docs/probes/"
 exclusive:
   - "d2d-lab-binary"
