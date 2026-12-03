@@ -95,7 +95,6 @@
 | palact2data | proposed | - | `internal/levelplan/`<br>`internal/plandata/`<br>`internal/scenario/`<br>`cmd/d2scenario/`<br>`internal/bot/`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/areamon-act2.md` | - |
 | gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
 | actmetrics | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`docs/probes/actmetrics.md` | - |
-| fableboss | proposed | - | `docs/reviews/` | - |
 | fabledesign | proposed | - | `docs/research/act-progression-design-2026-12-02.md` | - |
 | weeklyreview | proposed | - | `docs/reviews/weekly/` | - |
 | fablerev3 | proposed | - | `docs/reviews/` | - |
