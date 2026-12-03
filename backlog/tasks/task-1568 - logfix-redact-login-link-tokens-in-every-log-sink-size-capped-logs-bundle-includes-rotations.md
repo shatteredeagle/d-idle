@@ -18,7 +18,7 @@ lane: next
 result: "Not verified live (offline). Token redaction now shared in internal/logx (RedactWriter) and applied to launcher child logs, fleet d2bot.log, bot.log and stdout; d2bot prints the login link only to a terminal; child and bot logs rotate at 10 MiB x 3 files (0600); support bundle reads the rotated files too. Tests: go test -p 1 ./internal/logx ./internal/fleet ./cmd/didlebundle ./cmd/d2bot."
 evidence: "docs/probes/bundle-linux-soak-2026-12-03.md: d2bot.log line 9 token, 1.8 MB/h growth"
 owns:
-  - "internal/logx"
+  - "internal/logx/"
   - "internal/fleet/bot.go"
   - "internal/fleet/bot_test.go"
   - "cmd/didlebundle/execrun.go"
