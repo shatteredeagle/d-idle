@@ -311,3 +311,30 @@ func TestBotD2dArgsReadCombat(t *testing.T) {
 		t.Errorf("no read need, no flag: %q", got)
 	}
 }
+
+// A staged gear-tier run empties the pack first, ledgered, so the tier's gives find room (V: the first clone run was BLOCKED
+// on `debug give ... pack: no room`).
+func TestApplySeedsGearTierClearsThePackFirst(t *testing.T) {
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		t.Run(class, func(t *testing.T) {
+			dir := t.TempDir()
+			g := &fakeGame{}
+			s := seedScenario(class, scenario.Pre{GearTier: class + "/T10", FromSave: "clvl-24"})
+			su, err := scenario.BuildSetup(s, class, 11)
+			if err != nil {
+				t.Fatal(err)
+			}
+			ledger := filepath.Join(dir, "ledger.jsonl")
+			if _, err := applySeeds(context.Background(), g, su, ledger, dir, chainStub, "h"); err != nil {
+				t.Fatal(err)
+			}
+			if len(g.lines) == 0 || g.lines[0] != "debug clearinv" {
+				t.Fatalf("first verb %v, want debug clearinv", g.lines)
+			}
+			lf, _ := os.ReadFile(ledger)
+			if !strings.Contains(string(lf), "empty the pack") {
+				t.Errorf("ledger lacks the clear reason:\n%s", lf)
+			}
+		})
+	}
+}

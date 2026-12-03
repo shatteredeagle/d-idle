@@ -60,6 +60,7 @@ type boardRT struct {
 	class    string
 	ready    map[string]questboard.Word
 	explain  map[string]questboard.Readiness // the full answers behind ready, when the margin query ran
+	gateSeen map[string]string               // quest id -> the gate items found short at the last log line (act gate stall made visible)
 	gateErr  string                          // the last act gate error logged
 	assessN  int                             // recomputes of the readiness words, so the act gate pass knows a fresh set
 	bossArea map[string]int                  // chunk key: the area of the chunk's own boss, from the margin query
@@ -73,6 +74,7 @@ type boardRT struct {
 	reached    map[string]bool      // an auto or item chunk read done once this process (its evidence can vanish: key used, Tristram left)
 	near       map[string]bool      // walked to the giver once this process
 	lastFail   map[string]time.Time // chunk key: last failure that was counted
+	doneSince  map[string]time.Time // chunk key: when "all steps done, quest not read as finished" was first seen
 	noted      map[string]string    // visible-reason log lines already written
 	unpark     map[string]bool      // task groups the executor must lift the block of (Retry, knob quests.boardSM): the loop goroutine applies it
 	applied    string               // the between-chunks mode the hero acts on (boardmode.go); "" before the first tick
@@ -96,7 +98,7 @@ func (r *Runner) NewQuestBoard(b *questboard.Board, st *questboard.Store) *quest
 
 func (r *Runner) newQuestBoard(b *questboard.Board, st *questboard.Store, hero string) *questboard.Exec {
 	rt := &boardRT{r: r, board: b, st: st, hero: hero, reqs: make(chan boardHandInReq, 1), handed: map[string]bool{}, reached: map[string]bool{}, near: map[string]bool{},
-		lastFail: map[string]time.Time{}, noted: map[string]string{}, unpark: map[string]bool{}}
+		lastFail: map[string]time.Time{}, doneSince: map[string]time.Time{}, noted: map[string]string{}, unpark: map[string]bool{}}
 	rt.exec = questboard.NewExec(b, st, boardEnv{rt}, boardActions{rt}, questboard.Options{
 		Enabled:          r.questBoardOn(),
 		SM:               true, // the run machine (quests.boardSM graduated 2026-11-29)
@@ -878,6 +880,18 @@ func (r *Runner) boardResumeTick(snap *d2.Snapshot) {
 	}
 }
 
+// boardAutoTick is the opt-in auto-start (slice S8, questauto.go): it counts a safe offer down and starts it, or hands in
+// what it started. It runs from the campaign tick and from the level goals' start gate (boardPreemptsWhy), so a hero that only
+// levels (reach:N) still starts the act boss quest once the act gate holds (andyfix: AutoTick had one caller, the campaign
+// tick, and a Paladin at clvl 20 with the gate met never started Andariel).
+func (r *Runner) boardAutoTick(rt *boardRT, snap *d2.Snapshot) {
+	if act, err := rt.exec.AutoTick(r.autoInput(snap)); err != nil {
+		r.boardNote("auto", "quest board: auto-start: "+err.Error())
+	} else if act.Kind == questboard.AutoStarted {
+		r.boardNote("auto start "+act.Quest+"/"+act.Chunk, fmt.Sprintf("quest board: %s/%s started by itself", act.Quest, act.Chunk))
+	}
+}
+
 // boardStep is one loop tick of a campaign goal with the board on.
 func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bool {
 	rt := r.qbRT()
@@ -892,12 +906,7 @@ func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 	if r.boardServeHandIn(ctx, snap, c) {
 		return true
 	}
-	// Opt-in auto-start (slice S8, questauto.go): counts a safe offer down and starts it, or hands in what it started.
-	if act, err := rt.exec.AutoTick(r.autoInput(snap)); err != nil {
-		r.boardNote("auto", "quest board: auto-start: "+err.Error())
-	} else if act.Kind == questboard.AutoStarted {
-		r.boardNote("auto start "+act.Quest+"/"+act.Chunk, fmt.Sprintf("quest board: %s/%s started by itself", act.Quest, act.Chunk))
-	}
+	r.boardAutoTick(rt, snap)
 	d, err := rt.exec.Next()
 	r.syncTry(rt)
 	if err != nil {
@@ -951,6 +960,23 @@ func (r *Runner) boardTrain(ctx context.Context, snap *d2.Snapshot, c control) b
 }
 
 // boardRun runs one slice of the accepted chunk and reports it.
+// boardDoneSettle is how long "all steps done, quest not finished" may last before it counts as a failure (U: judgment,
+// several save writes; the lockstep clock advances it through the idle sleeps below).
+const boardDoneSettle = 90 * time.Second
+
+// doneSettled records the first sighting of the done-but-unfinished state of chunk k and reports whether it has outlasted
+// boardDoneSettle at now.
+func (rt *boardRT) doneSettled(k string, now time.Time) bool {
+	rt.mu.Lock()
+	defer rt.mu.Unlock()
+	first, seen := rt.doneSince[k]
+	if !seen {
+		rt.doneSince[k] = now
+		return false
+	}
+	return now.Sub(first) >= boardDoneSettle
+}
+
 func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d questboard.Decision) bool {
 	rt := r.qbRT()
 	q, err := rt.board.Quest(d.Quest)
@@ -1006,7 +1032,13 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		idle = res.Kind == task.KindDanger
 	case res.Outcome == task.OutRan && res.StepID == "":
 		// Nothing left to run, yet the quest does not read as finished: never spin on it silently.
-		out = questboard.StepResult{Outcome: questboard.StepFailed, Why: "all steps done but the quest does not read as finished (waiting for the save or memory)"}
+		// The quest word lags the kill by the save write (V andyfix lockstep run 2026-12-03: Andariel died, the board read the
+		// quest finished one second later, but three passes inside 0.3 s wall had already parked the chunk). Only a state that
+		// outlasts boardDoneSettle counts as a failure.
+		out = questboard.StepResult{Outcome: questboard.StepWaiting}
+		if rt.doneSettled(questboard.ChunkKey(d.Quest, d.Chunk), r.e.Clock.Now()) {
+			out = questboard.StepResult{Outcome: questboard.StepFailed, Why: "all steps done but the quest does not read as finished (waiting for the save or memory)"}
+		}
 		idle = true
 	case !ok:
 		out.Outcome = questboard.StepWaiting
@@ -1016,6 +1048,11 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		// the hold for the trip; nothing is counted, and the next slice clears it when the guard lets the step through.
 		out = questboard.StepResult{Outcome: questboard.StepHeld, Code: res.Via, Why: nonEmptyStr(res.ViaWhy, "a town trip fixes it")}
 		r.boardNote("hold "+questboard.ChunkKey(d.Quest, d.Chunk)+" "+res.Via, "quest board: hold "+res.Via+": "+out.Why)
+	}
+	if !(res.Outcome == task.OutRan && res.StepID == "") {
+		rt.mu.Lock()
+		delete(rt.doneSince, questboard.ChunkKey(d.Quest, d.Chunk))
+		rt.mu.Unlock()
 	}
 	failed := out.Outcome == questboard.StepFailed
 	if out.Outcome == questboard.StepFailed {
@@ -1341,6 +1378,7 @@ func (r *Runner) boardPreemptsWhy(snap *d2.Snapshot, c control) (bool, string) {
 	rt.mu.Lock()
 	rt.holdFight = false
 	rt.mu.Unlock()
+	r.boardAutoTick(rt, snap)
 	d, err := rt.exec.Next()
 	r.syncTry(rt)
 	if err != nil {

@@ -43,7 +43,19 @@
      "name": "Light Belt"
     }
    ],
-   "gaps": []
+   "gaps": [],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
   },
   "T18": {
    "clvl": 18,
@@ -85,7 +97,19 @@
      "name": "Belt (M)"
     }
    ],
-   "gaps": []
+   "gaps": [],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
   },
   "T24": {
    "clvl": 24,
@@ -130,6 +154,18 @@
    "gaps": [
     "Stealth runeword (Tal+Eth) in the chain mail: no verb makes a runeword (fork gap)",
     "Manald Heal ring: ring unique not deterministic by base code, left out"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
    ]
   },
   "T30": {
@@ -177,6 +213,18 @@
     "Duskdeep on the full helm: unique not shown deterministic by base code, white fhl worn instead",
     "Manald Heal ring and Nokozan Relic amulet: left out (unique by base not deterministic)",
     "Merc gear: no verb gives or equips merc gear (fork gap)"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
    ]
   }
  }

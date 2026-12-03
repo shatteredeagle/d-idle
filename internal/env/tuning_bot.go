@@ -69,6 +69,10 @@ type BotTuning struct {
 	// SavePointMin: the game writes the .d2s only on Save and Exit (V: docs/soak-analysis.md 6c), so a crash loses all
 	// progress since. In town, idle, the bot leaves and re-enters the game after this many minutes. 0 = off.
 	SavePointMin int
+	// SaveAtSplit: 1 = on a quest split (docs/splits.md) the bot asks d2d to write the character file now (control verb
+	// save, same code as Save and Exit, no game state change), so the split snapshot is exact. Only with a d2d control
+	// channel; game.exe has no such verb and keeps the save point.
+	SaveAtSplit int
 
 	// HeapLimitMB: d2bot's heap guard (cmd/d2bot/heapguard.go) writes a heap profile and exits for a supervisor restart
 	// when the Go heap in use passes this many MB (G1 attempt 16: a runaway took 28 GB in 30 s and the OOM killer ended
@@ -158,7 +162,7 @@ func DefaultBotTuning() BotTuning {
 		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, ReflexDrink: 1, ReflexDeadlineMs: 1000,
 		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 1, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseMinValue: 50, NavSkipSec: 150, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
 		PointsRetrySec: 30, GearCheckSec: 60, GearMinGold: 150, GearBudgetPct: 70, GearReserve: 100,
-		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, HeapLimitMB: 4096, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
+		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SaveAtSplit: 1, HeapLimitMB: 4096, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
 		Invariants: 1, TypedOutcome: 1, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3,
 		Rung3WindowMax: 3, Rung3WindowMin: 20, DroughtMin: 8, EmptyFieldSec: 150, ClearIdleMin: 3, NoPortalWaitSec: 20, PortalRetryWaitSec: 3, CheckpointEnable: 0, CheckpointMinLifePct: 80, CheckpointRetreatPct: 40, CheckpointGapSec: 60, CheckpointMinScrolls: 2, CheckpointSafeRadius: 30, CheckpointEntryDist: 40, CheckpointReach: 60, CheckpointArrivalHostiles: 4, DroughtStage2Min: 2, DroughtSlowMin: 10, DroughtSlowKills: 3, DroughtSlowMaxLevel: 10, FreshAfterRecoverySec: 180, RecoveryDryMin: 5, RecoveryDryKills: 5, RecoveryDrySkipMin: 15,
 		ZoneDial: 1, PortalCastMs: 3000, PortalWalkMs: 3000, PortalHitMs: 700, PortalLifePct: 50,
@@ -282,6 +286,8 @@ func botKnobs() []Knob {
 			Desc: "Minutes the bot stays in its difficulty after a switch to the next one did not happen."},
 		{Key: "bot.savePointMin", Label: "Save point interval", Unit: "min", Default: 20, Min: 0, Max: 120, NoHandicap: true,
 			Desc: "Minutes in one game before the bot, in town and idle, saves and re-enters it (a crash loses what came after the last save); 0 is off."},
+		{Key: "bot.saveAtSplit", Label: "Save at split", Unit: "switch", Default: 1, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "1 writes the character file through d2d's save verb when a quest split fires (no restart, no state change), so a split snapshot is exact; 0 is off. Needs a d2d control channel."},
 		{Key: "bot.heapLimitMB", Label: "Heap guard limit", Unit: "MB", Default: 4096, Min: 0, Max: 8192, NoHandicap: true,
 			Desc: "Go heap in use above which d2bot writes a heap profile and exits for a supervisor restart (a runaway allocation would otherwise end in the OOM killer); the GC gets a soft limit 25 percent above it. 0 is off. Normal runs use under 100 MB."},
 		{Key: "bot.failsafeRung3Max", Label: "Failsafe re-entry cap", Unit: "count", Default: 6, Min: 0, Max: 50, NoHandicap: true,

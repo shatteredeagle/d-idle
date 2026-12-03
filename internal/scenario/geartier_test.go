@@ -44,11 +44,15 @@ func TestGearTierAloneIsSetupEquipped(t *testing.T) {
 			t.Errorf("%s: tags %v", c, su.Tags)
 		}
 		f, _ := LoadGearTierFile(c)
-		if len(su.Verbs) != 0 || len(su.Seeds) != len(f.Tiers["T18"].Items) {
+		if len(su.Verbs) != 0 || len(su.Seeds) != len(f.Tiers["T18"].Items)+1+kitCount(f.Tiers["T18"]) {
 			t.Errorf("%s: %d verbs, %d seeds", c, len(su.Verbs), len(su.Seeds))
 		}
-		for _, s := range su.Seeds {
-			if s.Kind != SeedWorn || !strings.Contains(s.Reason, "gear tier "+c+"/T18") {
+		// the first seed empties the pack (a clone's pack is full), ledgered before the start, before any give
+		if len(su.Seeds) == 0 || su.Seeds[0].Kind != SeedClear || su.Seeds[0].Give != "debug clearinv" {
+			t.Fatalf("%s: first seed %+v", c, su.Seeds)
+		}
+		for _, s := range su.Seeds[1:] {
+			if (s.Kind != SeedWorn && s.Kind != SeedKit) || !strings.Contains(s.Reason, "gear tier "+c+"/T18") {
 				t.Errorf("%s: seed %+v", c, s)
 			}
 		}
@@ -270,6 +274,35 @@ func TestSetupEquippedSaveNeverJoinsEarnedChain(t *testing.T) {
 		r.Setup = SetupEarned // even a mislabelled line with the gear tags is refused
 		if _, err := NewManifest(r, ms, "clvl-12", "Hero", 12, files, "", time.Now()); err == nil {
 			t.Errorf("%s: gear tags in an earned chain accepted", c)
+		}
+	}
+}
+
+func kitCount(t GearTier) int {
+	n := 0
+	for _, k := range t.Kit {
+		n += k.Count
+	}
+	return n
+}
+
+// Every tier of both classes carries the antidotes the Andariel kit gate needs, as data (andyfix).
+func TestGearTierKitHasAntidotes(t *testing.T) {
+	for _, c := range gearClasses {
+		f, err := LoadGearTierFile(c)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for name, tier := range f.Tiers {
+			n := 0
+			for _, k := range tier.Kit {
+				if k.Code == "yps" {
+					n += k.Count
+				}
+			}
+			if n < 2 {
+				t.Errorf("%s/%s: kit has %d antidotes, the Andariel gate wants 2", c, name, n)
+			}
 		}
 	}
 }

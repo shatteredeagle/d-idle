@@ -176,3 +176,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-1541 bossquest | #4 | Live check: the row run in the lab (not done offline) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1546 bossadapter | #3 | Lab verifies staging portal and retreat trip on Andariel (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1547 bossarena | #5 | One small sweep run on the worker host, or the exact command (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-1575 stagefix | #3 | live staged seed proves give succeeds after clearinv (live) | live drill on the sandbox, fresh hero, per the card result | open |

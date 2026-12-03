@@ -38,7 +38,19 @@
      "name": "Sash"
     }
    ],
-   "gaps": []
+   "gaps": [],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
   },
   "T18": {
    "clvl": 18,
@@ -76,6 +88,18 @@
    ],
    "gaps": [
     "Tarnhelm (unique skp) and Eye of Etlich amulet: not shown deterministic by base code, white skp worn, no amulet"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
    ]
   },
   "T24": {
@@ -115,6 +139,18 @@
    "gaps": [
     "Stealth runeword in the hard leather (fork gap)",
     "Tarnhelm, Eye of Etlich, Manald Heal ring: left out"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
    ]
   },
   "T30": {
@@ -155,6 +191,18 @@
     "Stealth runeword in the hard leather (fork gap)",
     "Tarnhelm, Eye of Etlich, Manald Heal ring: left out",
     "Merc gear: no verb (fork gap)"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
    ]
   }
  }

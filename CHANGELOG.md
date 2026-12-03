@@ -8,6 +8,16 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into pallheld <!--sg:agent/pallheld-->
+- Merge branch 'main' into andyfix2 <!--sg:agent/andyfix2-->
+- Merge branch 'main' into andyfix <!--sg:agent/andyfix-->
+- imbuefix: imbue and socket proof accept the item on the cursor (d2d keeps it in hand) <!--sg:agent/imbuefix-->
+- Merge branch 'main' into stagefix <!--sg:agent/stagefix-->
+- splitsave2: allow-list the split save RPC deadline in the gclock test (TASK-1576) <!--sg:agent/splitsave2-->
+- Merge branch 'main' into earnedandy <!--sg:agent/earnedandy-->
+- Merge branch 'main' into winsoak4 <!--sg:agent/winsoak4-->
+- splitsave: owns cmd/d2splits files, card result and evidence <!--sg:agent/splitsave-->
+- splits: card result <!--sg:agent/splits-->
 - rel014: prepare didle 0.1.4 release metadata and notes (draft, nothing tagged) <!--sg:agent/rel014-->
 - Merge branch 'main' into logfix <!--sg:agent/logfix-->
 - sorcstr: tiers.json entry for the str row, merge main <!--sg:agent/sorcstr-->

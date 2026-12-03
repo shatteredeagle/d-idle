@@ -40,6 +40,7 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 				short = append(short, questboard.Reason{Code: g.Code, Text: g.Text})
 			}
 		}
+		rt.logGate(q.ID, short)
 		if len(short) == 0 {
 			continue
 		}
@@ -57,6 +58,30 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 			rt.explain[k] = rd.WithShort(short)
 		}
 	}
+}
+
+// logGate writes one log line whenever the set of unmet gate items of a boss quest changes (torso, potions, resist, level),
+// including back to met, so a gate that stays unmet for hours says which item holds it. Callers hold rt.mu.
+func (rt *boardRT) logGate(quest string, short []questboard.Reason) {
+	codes := make([]string, 0, len(short))
+	texts := make([]string, 0, len(short))
+	for _, r := range short {
+		codes = append(codes, r.Code)
+		texts = append(texts, r.Code+": "+r.Text)
+	}
+	key := strings.Join(codes, ",")
+	if rt.gateSeen == nil {
+		rt.gateSeen = map[string]string{}
+	}
+	if old, seen := rt.gateSeen[quest]; seen && old == key || !seen && key == "" {
+		return
+	}
+	rt.gateSeen[quest] = key
+	if key == "" {
+		rt.r.e.Log.Info("act gate met: the board may start the boss", "quest", quest)
+		return
+	}
+	rt.r.e.Log.Info("act gate unmet: the board holds the boss back", "quest", quest, "short", strings.Join(texts, "; "))
 }
 
 // actHero reads the hero as the act gate needs it, from the world the board just built (belt and pack potions, merc).

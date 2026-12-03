@@ -270,7 +270,9 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 				return Setup{}, fmt.Errorf("scenario %s: pre.worn %s q%d in %s is not in gear tier %s", s.ID, w.Code, w.Quality, w.Slot, label)
 			}
 		}
-		gs := t.gearSeeds(label, reason)
+		// an earned clone arrives with a full pack: without room `debug give ... pack` fails (V earnedandy probe 2026-12-03). The
+		// clear is a ledgered SETUP write before the run start and part of the tier, so it keeps the label SETUP-EQUIPPED.
+		gs := append([]Seed{{Kind: SeedClear, Give: "debug clearinv", Reason: reason("gear tier " + label + ": empty the pack so the tier's items fit")}}, t.gearSeeds(label, reason)...)
 		su.Seeds = append(su.Seeds, gs...)
 		gearN, gearLabel = len(gs), label
 		tags[gearTierTag] = true
@@ -404,6 +406,8 @@ func HeroName(scenarioID, class string, seed int64) string {
 const (
 	SeedWorn  = "worn"
 	SeedVault = "vault"
+	SeedKit   = "kit"   // a consumable of the tier's kit, given into the pack and not worn
+	SeedClear = "clear" // `debug clearinv` before the gear gives (Give holds the line)
 )
 
 // Seed is one ordered step of the seeding: give the item, find its unit id, then wear it (worn) or take it into the vault.

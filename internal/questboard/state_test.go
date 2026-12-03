@@ -483,3 +483,19 @@ func TestBarracksFloorMatchesTheGateKnobs(t *testing.T) {
 		}
 	}
 }
+
+// andyfix2: a boss chunk that ends "auto" is Done once the boss is dead (quest word Pending at an exact tier), so the board
+// closes it instead of parking it and the Sail east hop (kind unlock) opens.
+func TestBossChunkDoneWhenObjectiveMet(t *testing.T) {
+	b := mustBoard(t)
+	in := Input{Facts: facts{0: {"sisters_burial_grounds": done(TierSave), "sisters_to_the_slaughter": {Known: true, Pending: true, Tier: TierSave}}}}
+	v := view(t, b, in)
+	if c := chunk(v["sisters_to_the_slaughter"], "andariel"); c.State != Done {
+		t.Fatalf("Andariel chunk with the objective met = %s, want done", c.State)
+	}
+	// not exact (a proxy read) or not pending: unchanged
+	in.Facts = facts{0: {"sisters_to_the_slaughter": {Known: true, Pending: true, Tier: TierProxy}}}
+	if c := chunk(view(t, b, in)["sisters_to_the_slaughter"], "andariel"); c.State == Done {
+		t.Fatalf("a proxy read must not close the boss chunk: %s", c.State)
+	}
+}
