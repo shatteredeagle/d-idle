@@ -1478,6 +1478,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [vault-rings-2026-11-24.md](probes/vault-rings-2026-11-24.md): Why the Vault never holds a ring (2026-11-24)
 - [vault-spike-2026-11-16.md](probes/vault-spike-2026-11-16.md): Ethereal Vault V0 spike: capture and create on the d2d fork (result) (status: RESULT, 2026-11-16 (task TASK-578). Design: `docs/design/loot-vault-2026-11-16.md` section 1.7. Tags: V =...)
 - [vaultflip-2026-11-29.md](probes/vaultflip-2026-11-29.md): Vault tabs flip with the vault cleared (2026-11-29)
+- [verify-sweep-2026-12-03.md](probes/verify-sweep-2026-12-03.md): Verify sweep, 2026-12-03
 - [video-feed-2026-11-15.md](probes/video-feed-2026-11-15.md): Probe: lossless delta feed on real d2d frames (card videofeed, 2026-11-15)
 - [viewer-brightness-2026-11-17.md](probes/viewer-brightness-2026-11-17.md): Probe: why the watch viewer looks "a bit too bright" (card brightness, 2026-11-17)
 - [viewer-fps-2026-11-15.md](probes/viewer-fps-2026-11-15.md): Viewer game picture, fps report (2026-11-15)

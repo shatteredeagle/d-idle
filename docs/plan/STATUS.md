@@ -91,6 +91,7 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
+| verifysweep | proposed | - | `docs/probes/` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -193,6 +194,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2845e1507 12-03 02:19 `Merge agent/verifysweep: verifysweep: remove private host name from probe doc` (verifysweep)
+- 9aa5251ee 12-03 01:43 `Merge remote-tracking branch 'origin/main' into agent/verifysweep` (-)
 - 3625b8a18 12-03 01:25 `Merge agent/loadouts3: Merge branch 'main' into loadouts3` (loadouts3)
 - b5a57cc81 12-03 01:25 `Merge agent/encclass: Merge branch 'main' into encclass` (encclass)
 - b6666b914 12-03 01:23 `Merge branch 'main' into loadouts3` (-)
@@ -201,6 +204,4 @@
 - 2c4292014 12-03 01:20 `Merge agent/gearresearch: Merge branch 'main' into gearresearch` (gearresearch)
 - 1d68e2a5c 12-03 01:20 `Merge agent/bossadapter: Merge branch 'main' into bossadapter` (bossadapter)
 - b629bd8f8 12-03 01:20 `Merge agent/supfix: Merge branch 'main' into supfix` (supfix)
-- e5c13cfc1 12-03 01:17 `Merge branch 'main' into bossarena` (-)
-- 19149ed77 12-03 01:17 `Merge branch 'main' into gearresearch` (-)
 <!-- statusgen:end -->
