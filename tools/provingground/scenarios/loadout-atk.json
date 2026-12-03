@@ -79,6 +79,80 @@
      "why": "Fire Ball is the damage skill of the atk table"
     }
    ]
+  },
+  {
+   "id": "arena.andariel.sorceress-atk.l18-t10-merc",
+   "title": "Boss arena: Andariel Sorceress on the atk table, clvl 18, gear T10, Rogue merc, retreat false (hand-written twin of the `d2scenario bossarena plan` cell, plus trigger.build)",
+   "kind": "behaviour",
+   "tier": "nightly",
+   "build": "lab",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/boss/",
+    "internal/combat/",
+    "internal/plandata/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "pre": {
+    "hero_profile": "played",
+    "difficulty": "normal",
+    "start": "field",
+    "area": 37,
+    "level": 18,
+    "gear_tier": "Sorceress/T10",
+    "gold": 5000,
+    "items": [
+     {
+      "code": "hp1",
+      "count": 8
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     },
+     {
+      "code": "yps",
+      "count": 2
+     }
+    ],
+    "merc": 0,
+    "merc_level": 18
+   },
+   "trigger": {
+    "goals": "boss:Andariel",
+    "build": "sorceress_normal30_atk",
+    "knobs": {
+     "quests.board": 0,
+     "resource.pointsDecisions": 1,
+     "boss.andarielHold": 0,
+     "boss.andarielMinLevel": 1,
+     "boss.andarielMinLevelMerc": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 20
+   },
+   "provenance": "CHEATED/IMPOSSIBLE-setup: start at Andariel (area 37), level 18, fixed gear tier Sorceress/T10, potions and Rogue merc are SETUP writes (ledgered verbs). Mechanics only: never evidence for what a played hero survives, for balance or for tuning (boss arena, docs/process/boss-arena.md).",
+   "notes": "Card sorcatk. Same shape as a cell of `d2scenario bossarena plan` (agent/bossarena, agent/arenarun) with the opt-in table sorceress_normal30_atk named in trigger.build, because the plan command has no build flag. U: whether the arena start applies the table's skill rows for level 18 (the setup verbs may leave the skills as the default table would); read the `class-aware start ... levelerBuild=` line and the hero's Fire Ball level before trusting a cell.",
+   "assert": [
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the attempt's verdict: the boss died"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
   }
  ]
 }
