@@ -193,6 +193,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0523dd08a 12-03 03:12 `Merge agent/arenarun: arenarun: renumber the dark ledger card (TASK-1552 taken on main)` (arenarun)
+- a7ef7ee85 12-03 03:04 `Merge origin/main into arenarun` (-)
 - 949069886 12-03 02:51 `Merge agent/verifyclose: verifyclose: 255 Verify cards to Done as synthetic proof accepted (ADR 0031)` (verifyclose)
 - 2845e1507 12-03 02:19 `Merge agent/verifysweep: verifysweep: remove private host name from probe doc` (verifysweep)
 - 9aa5251ee 12-03 01:43 `Merge remote-tracking branch 'origin/main' into agent/verifysweep` (-)
@@ -201,6 +203,4 @@
 - b6666b914 12-03 01:23 `Merge branch 'main' into loadouts3` (-)
 - 9a593db0d 12-03 01:23 `Merge branch 'main' into encclass` (-)
 - 907e1fda0 12-03 01:21 `Merge agent/bossarena: Merge branch 'main' into bossarena` (bossarena)
-- 2c4292014 12-03 01:20 `Merge agent/gearresearch: Merge branch 'main' into gearresearch` (gearresearch)
-- 1d68e2a5c 12-03 01:20 `Merge agent/bossadapter: Merge branch 'main' into bossadapter` (bossadapter)
 <!-- statusgen:end -->

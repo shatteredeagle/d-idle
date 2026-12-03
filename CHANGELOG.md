@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- arenarun: renumber the dark ledger card (TASK-1552 taken on main) <!--sg:agent/arenarun-->
 - verifyclose: 255 Verify cards to Done as synthetic proof accepted (ADR 0031) <!--sg:agent/verifyclose-->
 - verifysweep: remove private host name from probe doc <!--sg:agent/verifysweep-->
 - Merge branch 'main' into loadouts3 <!--sg:agent/loadouts3-->
