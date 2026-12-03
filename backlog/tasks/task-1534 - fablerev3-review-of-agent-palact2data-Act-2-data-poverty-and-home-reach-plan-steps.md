@@ -1,10 +1,13 @@
 ---
 id: TASK-1534
-title: 'fablerev3: review of agent/palact2data (Act 2 data, poverty and home-reach plan steps)'
-status: Proposed
+title: >-
+  fablerev3: review of agent/palact2data (Act 2 data, poverty and home-reach
+  plan steps)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:23:00Z'
+updated_date: '2026-12-03T04:51:00Z'
 labels:
   - docs
   - readonly

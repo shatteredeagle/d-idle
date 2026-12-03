@@ -1,0 +1,578 @@
+package main
+
+import (
+	"bufio"
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"sort"
+	"strconv"
+	"strings"
+	"text/tabwriter"
+	"time"
+
+	"d2lod-bot/internal/scenario"
+)
+
+// The boss Testing Ground (card bossarena, user idea 2026-12-03): rows that start the hero AT a boss with a declared level,
+// gear tier, potions and merc, so a boss tactic is iterated in minutes. Every setup write is a ledgered Proving Ground
+// verb; the runs are CHEATED/IMPOSSIBLE-setup and prove MECHANICS only (docs/process/boss-arena.md).
+//
+//	d2scenario bossarena plan   -class Paladin -axis level -values 15,17,19 [-build NAME] -out DIR   writes DIR/scenarios, DIR/cells.json
+//	d2scenario bossarena report DIR                                                    table (and -json) from the run output
+//
+// One attempt is one run (a fresh game at the boss); N attempts per cell are `run -repeat N` (tools/provingground/bossarena.sh).
+
+// arenaAxes are the parameters a sweep may vary, one per sweep.
+var arenaAxes = []string{"level", "gear", "merc", "retreat", "chicken"}
+
+// arenaRetreatKnob is the knob the staging-retreat adapter must provide (U: agent/bossadapter is not merged). Without it
+// in docs/knobs.md a sweep cell with retreat on is refused, and retreat off writes nothing (the encounter row is inert).
+const arenaRetreatKnob = "boss.retreat"
+
+// arenaBoss is what the arena needs to know about a boss.
+type arenaBoss struct {
+	Name string
+	Area int
+}
+
+// arenaBosses: Andariel is the first row. Area 37 is the Catacombs Level 4 of internal/boss/encounters.json (V, the
+// staging row); the others are stubs there until their staging points are read live (U).
+var arenaBosses = map[string]arenaBoss{"andariel": {"Andariel", 37}}
+
+// arenaParams is one cell's full parameter set.
+type arenaParams struct {
+	Level   int    `json:"level"`
+	Gear    string `json:"gear"` // "T18"
+	Merc    bool   `json:"merc"`
+	Retreat bool   `json:"retreat"`
+	Chicken int    `json:"chicken,omitempty"` // combat.chickenPct, 0 = the bot's default
+	Belt    string `json:"belt"`
+	Build   string `json:"build,omitempty"` // leveler table by name (trigger.build), "" = the class default
+}
+
+// arenaCell is one scenario of a sweep.
+type arenaCell struct {
+	ID     string      `json:"id"`
+	Value  string      `json:"value"`
+	Params arenaParams `json:"params"`
+}
+
+// arenaPlan is DIR/cells.json: what the report needs to find and read the runs.
+type arenaPlan struct {
+	Boss     string      `json:"boss"`
+	Area     int         `json:"area"`
+	Class    string      `json:"class"`
+	Seed     int64       `json:"seed"`
+	Axis     string      `json:"axis"`
+	Attempts int         `json:"attempts"`
+	Cells    []arenaCell `json:"cells"`
+}
+
+func cmdBossArena(args []string, w io.Writer) error {
+	if len(args) < 1 {
+		return fmt.Errorf("usage: bossarena plan|report ...")
+	}
+	switch args[0] {
+	case "plan":
+		return arenaPlanCmd(args[1:], w)
+	case "report":
+		return arenaReportCmd(args[1:], w)
+	}
+	return fmt.Errorf("bossarena: unknown subcommand %q (plan, report)", args[0])
+}
+
+func arenaPlanCmd(args []string, w io.Writer) error {
+	fs := newFlags("bossarena plan")
+	boss := fs.String("boss", "andariel", "boss row (andariel)")
+	class := fs.String("class", "Paladin", "class")
+	axis := fs.String("axis", "level", "the one parameter the sweep varies: "+strings.Join(arenaAxes, ", "))
+	values := fs.String("values", "", "comma list of the axis values (level 15,17,19; gear T10,T18; merc on,off; retreat on,off; chicken 10,25)")
+	level := fs.Int("level", 17, "hero level unless the axis is level")
+	gear := fs.String("gear", "T10", "gear tier unless the axis is gear")
+	merc := fs.String("merc", "on", "merc on or off unless the axis is merc")
+	retreat := fs.String("retreat", "off", "staging retreat on or off unless the axis is retreat")
+	chicken := fs.Int("chicken", 0, "combat.chickenPct unless the axis is chicken (0 keeps the default)")
+	belt := fs.String("belt", "hp1,hp1,hp1,hp1", "belt potion codes in order (a caster: hp1,hp1,mp1,mp1)")
+	build := fs.String("build", "", "leveler build (skill and stat table) by name, e.g. an opt-in table such as sorceress_normal30_atk; empty keeps the class default")
+	seed := fs.Int64("seed", 11, "seed")
+	attempts := fs.Int("attempts", 3, "attempts (runs) per cell")
+	out := fs.String("out", "provingground-out/bossarena", "output directory")
+	knobsDoc := fs.String("knobs", "docs/knobs.md", "knob list the retreat knob is looked up in")
+	if _, err := parseArgs(fs, args); err != nil {
+		return err
+	}
+	b, ok := arenaBosses[strings.ToLower(*boss)]
+	if !ok {
+		return fmt.Errorf("bossarena: no arena row for boss %q", *boss)
+	}
+	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Build: *build}
+	var err error
+	if base.Merc, err = onOff(*merc, "merc"); err != nil {
+		return err
+	}
+	if base.Retreat, err = onOff(*retreat, "retreat"); err != nil {
+		return err
+	}
+	var known []byte
+	if bs, err := os.ReadFile(*knobsDoc); err == nil {
+		known = bs
+	}
+	plan, scs, err := arenaBuild(b, *class, *seed, *attempts, *axis, splitList(*values), base, known)
+	if err != nil {
+		return err
+	}
+	dir := filepath.Join(*out, "scenarios")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	if err := writeJSONFile(filepath.Join(dir, "arena.json"), scenario.File{Version: scenario.Version, Scenarios: scs}); err != nil {
+		return err
+	}
+	if err := writeJSONFile(filepath.Join(*out, "cells.json"), plan); err != nil {
+		return err
+	}
+	for _, n := range []string{"behaviours.json", "tiers.json"} { // the cross-file checks and the tier map read them from the scenario dir
+		if b, err := os.ReadFile(filepath.Join(defaultDir, n)); err == nil {
+			if err := os.WriteFile(filepath.Join(dir, n), b, 0o644); err != nil {
+				return err
+			}
+		}
+	}
+	for _, c := range plan.Cells {
+		fmt.Fprintf(w, "%s\t%s=%s\n", c.ID, plan.Axis, c.Value)
+	}
+	return nil
+}
+
+func writeJSONFile(path string, v any) error {
+	b, err := json.MarshalIndent(v, "", " ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(path, append(b, '\n'), 0o644)
+}
+
+func onOff(s, what string) (bool, error) {
+	switch strings.ToLower(s) {
+	case "on", "1", "true":
+		return true, nil
+	case "off", "0", "false":
+		return false, nil
+	}
+	return false, fmt.Errorf("bossarena: %s %q: want on or off", what, s)
+}
+
+// arenaBuild makes the cells of one sweep and validates each one (gear tier against the class and level, the scenario itself).
+// knobsMD is docs/knobs.md, used only to see whether the retreat knob exists.
+func arenaBuild(b arenaBoss, class string, seed int64, attempts int, axis string, vals []string, base arenaParams, knobsMD []byte) (arenaPlan, []scenario.Scenario, error) {
+	if attempts < 1 {
+		return arenaPlan{}, nil, fmt.Errorf("bossarena: attempts %d", attempts)
+	}
+	known := false
+	for _, a := range arenaAxes {
+		known = known || a == axis
+	}
+	if !known {
+		return arenaPlan{}, nil, fmt.Errorf("bossarena: axis %q: want one of %s (one parameter per sweep)", axis, strings.Join(arenaAxes, ", "))
+	}
+	if len(vals) == 0 {
+		return arenaPlan{}, nil, fmt.Errorf("bossarena: -values is empty")
+	}
+	hasRetreat := bytes.Contains(knobsMD, []byte("| "+arenaRetreatKnob+" |"))
+	plan := arenaPlan{Boss: b.Name, Area: b.Area, Class: class, Seed: seed, Axis: axis, Attempts: attempts}
+	var scs []scenario.Scenario
+	for _, v := range vals {
+		p := base
+		var err error
+		switch axis {
+		case "level":
+			p.Level, err = strconv.Atoi(v)
+		case "gear":
+			p.Gear = strings.ToUpper(v)
+		case "merc":
+			p.Merc, err = onOff(v, "merc")
+		case "retreat":
+			p.Retreat, err = onOff(v, "retreat")
+		case "chicken":
+			p.Chicken, err = strconv.Atoi(v)
+		}
+		if err != nil {
+			return arenaPlan{}, nil, fmt.Errorf("bossarena: axis %s value %q: %w", axis, v, err)
+		}
+		if p.Retreat && !hasRetreat {
+			return arenaPlan{}, nil, fmt.Errorf("bossarena: retreat on needs the knob %s in docs/knobs.md (the staging adapter, agent/bossadapter, is not merged): cell %s=%s refused", arenaRetreatKnob, axis, v)
+		}
+		id := arenaID(b, class, axis, v)
+		s := arenaScenario(b, class, seed, id, p, hasRetreat)
+		if err := s.Validate(); err != nil {
+			return arenaPlan{}, nil, fmt.Errorf("bossarena: cell %s: %w", id, err)
+		}
+		tier, label, err := scenario.ResolveGearTier(s.Pre.GearTier, class)
+		if err != nil {
+			return arenaPlan{}, nil, fmt.Errorf("bossarena: cell %s: %w", id, err)
+		}
+		if err := scenario.CheckGearLevel(tier, label, p.Level); err != nil {
+			return arenaPlan{}, nil, fmt.Errorf("bossarena: cell %s: %w (use a lower tier, or a level of at least the tier's)", id, err)
+		}
+		plan.Cells = append(plan.Cells, arenaCell{ID: id, Value: v, Params: p})
+		scs = append(scs, s)
+	}
+	return plan, scs, nil
+}
+
+func arenaID(b arenaBoss, class, axis, v string) string {
+	r := strings.NewReplacer(" ", "-", "/", "-")
+	return strings.ToLower(r.Replace(fmt.Sprintf("boss.arena.%s.%s.%s.%s", b.Name, class, axis, v)))
+}
+
+// arenaScenario is the row: a field start in the boss's area, the declared state, the goal `boss:<name>`. The level floors
+// of the campaign (boss.andarielMinLevel*) are set to 1 so the row tests the fight, not the readiness gate.
+func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaParams, hasRetreat bool) scenario.Scenario {
+	knobs := map[string]any{"quests.board": 0, "resource.pointsDecisions": 1, "boss.andarielHold": 0, "boss.andarielMinLevel": 1, "boss.andarielMinLevelMerc": 1}
+	if p.Chicken > 0 {
+		knobs["combat.chickenPct"] = p.Chicken
+	}
+	if hasRetreat {
+		knobs[arenaRetreatKnob] = boolInt(p.Retreat)
+	}
+	pre := scenario.Pre{
+		HeroProfile: scenario.HeroPlayed, Difficulty: "normal", Start: scenario.StartField, Area: b.Area, Level: p.Level,
+		GearTier: class + "/" + p.Gear, Gold: 5000,
+		Belt:  splitList(p.Belt),
+		Items: []scenario.Item{{Code: "hp1", Count: 8}, {Code: "mp1", Count: 6}, {Code: "yps", Count: 2}},
+	}
+	if p.Merc {
+		m := 0
+		pre.Merc, pre.MercLevel = &m, p.Level
+	}
+	merc := "no merc"
+	if p.Merc {
+		merc = "Rogue merc"
+	}
+	return scenario.Scenario{
+		ID: id, Title: fmt.Sprintf("Boss arena: %s %s clvl %d, gear %s, %s, retreat %v", b.Name, class, p.Level, p.Gear, merc, p.Retreat),
+		Kind: scenario.KindBehaviour, Tier: scenario.TierNightly, Build: "lab",
+		Pre:     pre,
+		Trigger: scenario.Trigger{Goals: "boss:" + b.Name, Knobs: knobs, Build: p.Build},
+		Budget:  scenario.Budget{VirtualMin: 20},
+		Matrix:  scenario.Matrix{Classes: []string{class}, Seeds: []int64{seed}},
+		Provenance: fmt.Sprintf("CHEATED/IMPOSSIBLE-setup: start at %s (area %d), level %d, fixed gear tier %s, potions and %s are SETUP writes (ledgered verbs). "+
+			"Mechanics only: never evidence for what a played hero survives, for balance or for tuning (boss arena, docs/process/boss-arena.md).", b.Name, b.Area, p.Level, p.Gear, merc),
+		Notes: "Boss Testing Ground row (card bossarena). Generated by `d2scenario bossarena plan`; one attempt is one run.",
+		Assert: []scenario.Assert{
+			{Kind: scenario.ABossKilled, Code: b.Name, Why: "the attempt's verdict: the boss died"},
+			{Kind: scenario.ANoWrites},
+		},
+	}
+}
+
+func boolInt(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+// End reasons of a boss try and of an attempt. SafetyPortal is the bot's own bail-out (the safety town portal cancels the
+// fight: boss.ErrEscaped), LeaveGame its chicken exit (boss.ErrChicken); both are the bot losing, not the boss (docs/probes/paladin-andariel-2026-12-02.md).
+const (
+	EndKilled       = "killed"
+	EndDied         = "died"
+	EndSafetyPortal = "safety-portal"
+	EndLeaveGame    = "leave-game"
+	EndTimeout      = "timeout"
+	EndOther        = "other"
+)
+
+// tryEnd maps a `boss run` line (killed flag and the err text of internal/boss/types.go) to an end reason.
+func tryEnd(killed bool, err string) string {
+	switch {
+	case killed:
+		return EndKilled
+	case strings.Contains(err, "escaped to town"):
+		return EndSafetyPortal
+	case strings.Contains(err, "left the game"):
+		return EndLeaveGame
+	case strings.Contains(err, "character died"):
+		return EndDied
+	case strings.Contains(err, "timed out"):
+		return EndTimeout
+	}
+	return EndOther
+}
+
+// Attempt is what one run at the boss reports. Minute resolution applies to Potions, Hits and LowestLife (the bot's
+// `minute` line), the kill and the trips are exact log lines.
+type Attempt struct {
+	Log        string  `json:"log,omitempty"`
+	Killed     bool    `json:"killed"`
+	Died       bool    `json:"died"`
+	TTKSec     float64 `json:"ttk_s"`       // virtual seconds from the boss run's start to the kill; -1 when not killed or not logged
+	LowestLife int     `json:"lowest_life"` // percent; 0 on a death, -1 when no fight minute was logged
+	Potions    int     `json:"potions"`     // drunk in the arena area (difference of the `potionsUsed` counter)
+	Antidotes  int     `json:"antidotes"`   // -1: the bot does not log antidote use as its own event (U)
+	Trips      int     `json:"trips"`       // `retreat` and `stage-retreat` phases of the boss run
+	MercAlive  *bool   `json:"merc_alive"`  // nil: the log has no merc line either way (no merc hired)
+	// Tries are the end reasons of every `boss run` line of the log, in order: one game run can make several boss tries
+	// (the 2026-12-02 Paladin run made 12). End is the attempt's own verdict: killed, died, else the last try's reason, else timeout.
+	Tries []string `json:"tries,omitempty"`
+	End   string   `json:"end"`
+	Hits  int      `json:"hits_taken"` // all hits the hero took in the arena area, not the boss alone (U: no per-attacker log)
+}
+
+// ParseAttempt reads one bot log (slog JSON lines). area is the arena's area id, boss the monster name, merc whether a merc was hired.
+func ParseAttempt(r io.Reader, area int, boss string, merc bool) (Attempt, error) {
+	a := Attempt{TTKSec: -1, LowestLife: -1, Antidotes: -1}
+	sc := bufio.NewScanner(r)
+	sc.Buffer(make([]byte, 1<<20), 16<<20)
+	var firstPot, lastPot int
+	seenPot, mercDied := false, false
+	for sc.Scan() {
+		l := sc.Bytes()
+		if len(l) == 0 || l[0] != '{' {
+			continue
+		}
+		var m map[string]any
+		if json.Unmarshal(l, &m) != nil {
+			continue
+		}
+		msg, _ := m["msg"].(string)
+		num := func(k string) int { f, _ := m[k].(float64); return int(f) }
+		str := func(k string) string { s, _ := m[k].(string); return s }
+		switch msg {
+		case "minute":
+			if num("area") != area {
+				continue
+			}
+			if p := num("potionsUsed"); !seenPot {
+				firstPot, seenPot = p, true
+				lastPot = p
+			} else {
+				lastPot = p
+			}
+			a.Hits += num("hitsTaken")
+			if h := num("hpMinPct"); h < 100 && (a.LowestLife < 0 || h < a.LowestLife) {
+				a.LowestLife = h
+			}
+		case "combat kill":
+			if strings.EqualFold(str("monster"), boss) {
+				a.Killed = true
+			}
+		case "character died":
+			a.Died = true
+		case "merc: died":
+			mercDied = true
+		case "boss run":
+			if !strings.EqualFold(str("boss"), boss) {
+				continue
+			}
+			kv, _ := m["killed"].(bool)
+			a.Tries = append(a.Tries, tryEnd(kv, str("err")))
+			if kv {
+				a.Killed = true
+				if d, err := time.ParseDuration(str("elapsed")); err == nil {
+					a.TTKSec = d.Seconds()
+				}
+			}
+			for _, ph := range strings.Split(str("phases"), ",") {
+				if ph == "retreat" || ph == "stage-retreat" {
+					a.Trips++
+				}
+			}
+		}
+	}
+	if err := sc.Err(); err != nil {
+		return a, err
+	}
+	a.Potions = lastPot - firstPot
+	if a.Died {
+		a.LowestLife = 0
+	}
+	switch {
+	case a.Killed:
+		a.End = EndKilled
+	case a.Died:
+		a.End = EndDied
+	case len(a.Tries) > 0:
+		a.End = a.Tries[len(a.Tries)-1]
+	default:
+		a.End = EndTimeout
+	}
+	if merc {
+		alive := !mercDied
+		a.MercAlive = &alive
+	}
+	return a, nil
+}
+
+// ArenaCell is one cell of the sweep with its attempts.
+type ArenaCell struct {
+	ID         string         `json:"id"`
+	Axis       string         `json:"axis"`
+	Value      string         `json:"value"`
+	Attempts   []Attempt      `json:"attempts"`
+	N          int            `json:"n"`
+	Kills      int            `json:"kills"`
+	Deaths     int            `json:"deaths"`
+	KillRate   float64        `json:"kill_rate"`
+	MedTTK     float64        `json:"median_ttk_s"` // over the killing attempts, -1 when none
+	MinLife    int            `json:"lowest_life"`  // lowest over the attempts, -1 when none was logged
+	Potions    float64        `json:"mean_potions"`
+	Trips      float64        `json:"mean_trips"`
+	Tries      int            `json:"boss_tries"`          // `boss run` lines over the attempts
+	Ends       map[string]int `json:"ends"`                // attempts by End
+	Cancels    int            `json:"safety_portal_tries"` // tries the bot's own safety town portal cancelled
+	CancelRate float64        `json:"safety_cancel_rate"`  // Cancels / Tries: how much of the loss is the bot's bail-out, not the boss
+	MercLive   int            `json:"merc_alive"`          // attempts with the merc alive at the end (merc cells only)
+}
+
+// ArenaReport is the JSON of `bossarena report`.
+type ArenaReport struct {
+	Header string      `json:"header"`
+	Boss   string      `json:"boss"`
+	Class  string      `json:"class"`
+	Seed   int64       `json:"seed"`
+	Axis   string      `json:"axis"`
+	Cells  []ArenaCell `json:"cells"`
+}
+
+// arenaHeader is printed above every table and kept in the JSON: the runs are never solid evidence.
+const arenaHeader = "BOSS ARENA: CHEATED/IMPOSSIBLE-setup (position, level, gear tier, potions and merc are SETUP writes). MECHANICS ONLY: never evidence for survival, balance or tuning."
+
+// summarize folds the attempts of one cell.
+func summarize(c arenaCell, axis string, at []Attempt) ArenaCell {
+	o := ArenaCell{ID: c.ID, Axis: axis, Value: c.Value, Attempts: at, N: len(at), MedTTK: -1, MinLife: -1, Ends: map[string]int{}}
+	var ttk []float64
+	var pot, trips int
+	for _, a := range at {
+		if a.Killed {
+			o.Kills++
+			if a.TTKSec >= 0 {
+				ttk = append(ttk, a.TTKSec)
+			}
+		}
+		if a.Died {
+			o.Deaths++
+		}
+		if a.LowestLife >= 0 && (o.MinLife < 0 || a.LowestLife < o.MinLife) {
+			o.MinLife = a.LowestLife
+		}
+		if a.MercAlive != nil && *a.MercAlive {
+			o.MercLive++
+		}
+		o.Ends[a.End]++
+		o.Tries += len(a.Tries)
+		for _, t := range a.Tries {
+			if t == EndSafetyPortal {
+				o.Cancels++
+			}
+		}
+		pot += a.Potions
+		trips += a.Trips
+	}
+	if o.Tries > 0 {
+		o.CancelRate = float64(o.Cancels) / float64(o.Tries)
+	}
+	if o.N > 0 {
+		o.KillRate = float64(o.Kills) / float64(o.N)
+		o.Potions = float64(pot) / float64(o.N)
+		o.Trips = float64(trips) / float64(o.N)
+	}
+	if len(ttk) > 0 {
+		sort.Float64s(ttk)
+		o.MedTTK = ttk[len(ttk)/2]
+		if len(ttk)%2 == 0 {
+			o.MedTTK = (ttk[len(ttk)/2-1] + ttk[len(ttk)/2]) / 2
+		}
+	}
+	return o
+}
+
+// ReadArena reads a sweep directory made by `plan` and run by bossarena.sh: DIR/cells.json and the bot logs under DIR/<cell id>/
+// (one directory per attempt for `run -repeat N`, or the cell directory itself for one).
+func ReadArena(dir string) (ArenaReport, error) {
+	var plan arenaPlan
+	if err := readJSON(filepath.Join(dir, "cells.json"), &plan); err != nil {
+		return ArenaReport{}, err
+	}
+	rep := ArenaReport{Header: arenaHeader, Boss: plan.Boss, Class: plan.Class, Seed: plan.Seed, Axis: plan.Axis}
+	for _, c := range plan.Cells {
+		logs, _ := filepath.Glob(filepath.Join(dir, c.ID, "rep*", "*.bot.log"))
+		if more, _ := filepath.Glob(filepath.Join(dir, c.ID, "*.bot.log")); len(more) > 0 {
+			logs = append(logs, more...)
+		}
+		sort.Strings(logs)
+		var at []Attempt
+		for _, p := range logs {
+			f, err := os.Open(p)
+			if err != nil {
+				return rep, err
+			}
+			a, err := ParseAttempt(f, plan.Area, plan.Boss, c.Params.Merc)
+			f.Close()
+			if err != nil {
+				return rep, fmt.Errorf("%s: %w", p, err)
+			}
+			a.Log, _ = filepath.Rel(dir, p)
+			at = append(at, a)
+		}
+		rep.Cells = append(rep.Cells, summarize(c, plan.Axis, at))
+	}
+	return rep, nil
+}
+
+// Text prints the table.
+func (r ArenaReport) Text(w io.Writer) {
+	fmt.Fprintln(w, r.Header)
+	fmt.Fprintf(w, "boss %s, %s, seed %d, sweep over %s\n", r.Boss, r.Class, r.Seed, r.Axis)
+	tw := tabwriter.NewWriter(w, 0, 4, 2, ' ', 0)
+	fmt.Fprintf(tw, "%s\tn\tkills\tkill rate\tdeaths\tmedian ttk s\tlowest life %%\tpotions\ttrips\ttries\tsafety cancel\tends\tmerc alive\n", r.Axis)
+	for _, c := range r.Cells {
+		ttk, low := "-", "-"
+		if c.MedTTK >= 0 {
+			ttk = fmt.Sprintf("%.0f", c.MedTTK)
+		}
+		if c.MinLife >= 0 {
+			low = strconv.Itoa(c.MinLife)
+		}
+		fmt.Fprintf(tw, "%s\t%d\t%d\t%.0f%%\t%d\t%s\t%s\t%.1f\t%.1f\t%d\t%.0f%%\t%s\t%d/%d\n", c.Value, c.N, c.Kills, c.KillRate*100, c.Deaths, ttk, low, c.Potions, c.Trips, c.Tries, c.CancelRate*100, endsText(c.Ends), c.MercLive, c.N)
+	}
+	tw.Flush()
+}
+
+func arenaReportCmd(args []string, w io.Writer) error {
+	fs := newFlags("bossarena report")
+	asJSON := fs.Bool("json", false, "print the JSON instead of the table")
+	pos, err := parseArgs(fs, args)
+	if err != nil {
+		return err
+	}
+	if pos == "" {
+		pos = fs.Arg(0)
+	}
+	if pos == "" || fs.NArg() > 1 {
+		return fmt.Errorf("usage: bossarena report [-json] DIR")
+	}
+	rep, err := ReadArena(pos)
+	if err != nil {
+		return err
+	}
+	if *asJSON {
+		return json.NewEncoder(w).Encode(rep)
+	}
+	rep.Text(w)
+	return nil
+}
+
+func endsText(m map[string]int) string {
+	var k []string
+	for e, n := range m {
+		k = append(k, fmt.Sprintf("%s:%d", e, n))
+	}
+	sort.Strings(k)
+	return strings.Join(k, " ")
+}

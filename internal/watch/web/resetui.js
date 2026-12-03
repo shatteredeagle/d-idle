@@ -1,6 +1,6 @@
-// The Reset control (docs/reset.md): a break-glass, so ONE TAP. The always-visible header button, the "..." menu entry, the
-// Orders More entry and the Needs you chip (the last three dispatch d2:reset-ask) all send the soft reset at once: no
-// confirm, feedback within 100 ms (the button says Resetting..., the strip says Reset sent and then shows the bot's reason), a 3 s cooldown against a double press. A confirm sheet exists only for the hard variant (restart the process),
+// The Reset control (docs/reset.md): a break-glass, so ONE TAP from the Orders More entry and the Needs you chip (they dispatch
+// d2:reset-ask). The "..." menu entry (Restart the bot) dispatches it with detail.confirm and asks first; the header has no Reset button.
+// Pressing sends the soft reset at once: no further confirm, feedback within 100 ms (the button says Resetting..., the strip says Reset sent and then shows the bot's reason), a 3 s cooldown against a double press. A confirm sheet exists only for the hard variant (restart the process),
 // reached from the strip after a failed reset. textContent only.
 export const ROUTE = '/api/reset';
 export const ASK = 'd2:reset-ask';
@@ -71,7 +71,9 @@ export function mountReset(d) {
 
   let opener = null, timer = null, watching = false, since = 0, lastState = 'idle', lastPress = -Infinity, sending = false;
   const close = () => { wrap.hidden = true; if (opener && opener.focus) opener.focus({ preventScroll: true }); opener = null; };
-  const openHard = (from) => {
+  let soft = false; // the sheet was opened by the menu entry: Restart sends the soft reset, not the process restart
+  const openHard = (from, asSoft) => {
+    soft = !!asSoft;
     opener = from || (doc.activeElement && doc.activeElement !== doc.body ? doc.activeElement : null);
     err.hidden = true;
     wrap.hidden = false;
@@ -130,6 +132,7 @@ export function mountReset(d) {
     });
   }
   function pressHard() {
+    if (soft) { close(); press(); return; }
     go.disabled = true;
     d.post(ROUTE, { hard: true }).then((j) => {
       go.disabled = false;
@@ -153,7 +156,8 @@ export function mountReset(d) {
       f[n].focus();
     }
   });
-  doc.addEventListener(ASK, () => press());
+  // the menu entry asks first (detail.confirm); the Orders entry and the Needs you chip stay one tap (docs/reset.md)
+  doc.addEventListener(ASK, (e) => { if (e && e.detail && e.detail.confirm) openHard(e.detail.from, true); else press(); });
   poll(); // a reload during a reset shows the strip at once; an idle hero answers once and stops
   return { press, openHard, close, draw };
 }

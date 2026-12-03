@@ -1,0 +1,59 @@
+{
+  "_note": "Per-boss encounter rows (task bossstage). Boss names match Script.Name; a row with enabled=false is a stub the runner ignores. Numbers are U until the lab ran them (docs/boss-staging.md). Source of the staging idea: user input 2026-12-02 (veteran practice: open a town portal at a staging point away from the boss before the pull).",
+  "encounters": [
+    {
+      "boss": "Andariel",
+      "enabled": true,
+      "stage": {"area": 37, "at": "arrival", "note": "Catacombs Level 4 (area 37, V internal/plandata/areas.json): the stairs landing and the room before her throne room; the door crowd is cleared first (OuterClear). Exact world coordinate U, the landing is read at run time."},
+      "portalBeforePull": true,
+      "retreat": "portal",
+      "retreatPct": 45,
+      "maxTrips": 3,
+      "chickenPct": 10,
+      "sliceMs": 1000
+    },
+    {
+      "boss": "Andariel",
+      "class": "sorceress",
+      "enabled": true,
+      "stage": {"area": 37, "at": "arrival", "note": "Sorceress row (docs/research/sorceress-andariel-damage-plan-2026-12-04.md section 6, EXP, U until the arena measures it): stand at the door, in the cleared antechamber next to an open town portal, cast the moment she is visible. No script kite (she runs at 8, faster than the walk, V monstats in that doc), no melee back-off (a caster profile has no melee block, V internal/combat MeleeClass). Portal out at about 40 percent life, heal in town, return."},
+      "portalBeforePull": true,
+      "retreat": "portal",
+      "retreatPct": 40,
+      "maxTrips": 3,
+      "chickenPct": 10,
+      "sliceMs": 1000,
+      "kite": "none"
+    },
+    {
+      "boss": "Duriel",
+      "enabled": false,
+      "stage": {"area": 0, "at": "arrival", "note": "STUB. User 2026-12-02: the room where the Horadric Staff is used (the Tal Rasha tomb chamber with the orifice; the tomb is one of areas 66 to 72, picked per game, so area stays 0 until the run reads it). Lair is area 73 (V internal/boss/act2.go)."},
+      "portalBeforePull": true,
+      "retreat": "portal"
+    },
+    {
+      "boss": "Mephisto",
+      "enabled": false,
+      "stage": {
+        "area": 102,
+        "at": "point",
+        "note": "STUB. User 2026-12-02: players drop the portal either in the room where the waves of enemies before him are fought, or just inside the Mephisto room (Durance of Hate 3 = area 102, V internal/plandata/areas.json and internal/boss/act3.go). PRIMARY is the wave room: it is cleared by then, he has not noticed the hero and has no line of sight, so the cast (a short channel) cannot be interrupted by his lightning or hydra (S Kolbot notes, U), and the hero still takes the free town heal one room from him. Positions U, the lab reads them.",
+        "alt": "Just inside the Mephisto room: the retreat walk is shorter, but the cast happens in his sight line and next to his adds (U)."
+      },
+      "portalBeforePull": true,
+      "retreat": "portal"
+    },
+    {
+      "boss": "Diablo",
+      "enabled": false,
+      "stage": {
+        "area": 108,
+        "at": "point",
+        "note": "STUB. User 2026-12-02: players drop the portal on the way between breaking the last seal and the centre of his arena, the star (Chaos Sanctuary = area 108, V internal/plandata/areas.json, internal/boss/act4.go AreaChaosSanctuary; star hint in code is S Kolbot). Position along that path U; the seal bosses are dead by then, so the stretch is quiet (U)."
+      },
+      "portalBeforePull": true,
+      "retreat": "portal"
+    }
+  ]
+}

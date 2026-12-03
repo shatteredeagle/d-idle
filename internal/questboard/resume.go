@@ -184,6 +184,9 @@ func (e *Exec) ResumeTick(in ResumeInput) (Ref, bool) {
 		if r.Status != RunParked {
 			continue
 		}
+		if q, err := e.b.Quest(r.Quest); err == nil && q.AutoStart == "ready" {
+			continue // a boss the board starts itself: the retry rule (a changed state, capped) owns its parks, not a quiet timer
+		}
 		if r.ParkedAt.IsZero() {
 			e.stampPark(r.Quest, r.Chunk, d, now) // a park stored before the policy: its quiet stretch starts now
 			continue

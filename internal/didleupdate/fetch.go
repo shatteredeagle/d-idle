@@ -307,13 +307,17 @@ func (c *Client) Check(ctx context.Context, etag, channel string) (Release, stri
 }
 
 // matchesTag stops a validly signed old manifest being attached to a newer
-// tag (or an rc manifest to a stable tag).
+// tag. The release workflow only makes plain didle-vX.Y.Z tags and takes the
+// channel from release.json, so a plain tag carries either channel (the
+// GitHub prerelease flag, applied in pick, keeps rc away from stable clients,
+// and Admit refuses an rc manifest for a stable install). A -rcN tag can only
+// hold an rc manifest.
 func (m Manifest) matchesTag(tag string) error {
 	base, _, isRC, _ := tagInfo(tag)
 	if m.Version != base {
 		return fmt.Errorf("manifest version %s does not match release tag %s", m.Version, tag)
 	}
-	if isRC != (m.Channel == ChannelRC) {
+	if isRC && m.Channel != ChannelRC {
 		return fmt.Errorf("manifest channel %q does not match release tag %s", m.Channel, tag)
 	}
 	return nil

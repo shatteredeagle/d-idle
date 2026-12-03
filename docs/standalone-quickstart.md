@@ -61,7 +61,7 @@ Real messages from the launcher (prefixed `didle:`). Exit code 64 means your set
 | `<file> is not executable; run chmod +x on it` | Run the `chmod +x` it names. |
 | `no game folder: pass --game with the folder of your classic Diablo II 1.14d install` | Pass `--game`, or run on a terminal for the questions. |
 | `no hero name: pass --name (2 to 15 letters)` | Pass `--name`. |
-| `the hero has no save yet: pass --class with the d2d class index to create one` | Pass `--class N` (the first-run questions show the numbers). |
+| `the hero has no save yet: pass --class with a class name such as Sorceress to create one` | Pass `--class Sorceress` (or another class name; the first-run questions list them). |
 | `No Diablo II archive (.mpq) files in the folder...Diablo II Resurrected files do not work.` | Point at the classic install folder, the one with the `.mpq` files. |
 | `Problems with: <file>...` / `... is missing` / `looks incomplete` | Copy the named file again from your classic install. |
 | `Patch_D2.mpq is not a known 1.14d file. Patch the game to 1.14d...` | Patch your own game, or use `--offer-patch`. `--ignore-version` continues at your own risk. |

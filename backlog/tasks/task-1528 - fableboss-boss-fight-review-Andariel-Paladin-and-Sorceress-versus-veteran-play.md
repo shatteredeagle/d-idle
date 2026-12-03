@@ -1,10 +1,13 @@
 ---
 id: TASK-1528
-title: 'fableboss: boss fight review, Andariel, Paladin and Sorceress versus veteran play'
-status: Proposed
+title: >-
+  fableboss: boss fight review, Andariel, Paladin and Sorceress versus veteran
+  play
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:10:00Z'
+updated_date: '2026-12-03T04:51:00Z'
 labels:
   - docs
   - research

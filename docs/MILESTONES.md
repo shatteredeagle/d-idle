@@ -33,18 +33,19 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 104 | 31 | 0 | 0 | 62 | 0 | 11 | 30% | 2026-12-03 | 4 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
-| m-6 Combat loadout | 26 | 15 | 0 | 0 | 10 | 0 | 1 | 58% | 2026-12-03 | 0 | TASK-1525 gearsetup |
-| m-14 Proving Ground and lab | 112 | 101 | 0 | 0 | 8 | 0 | 1 | 90% | 2026-12-03 | 7 | TASK-1526 actmetrics |
-| m-1 Friends build | 55 | 46 | 0 | 0 | 3 | 0 | 2 | 84% | 2026-12-02 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
+| (none) no milestone | 114 | 34 | 0 | 0 | 76 | 0 | 4 | 30% | 2026-12-03 | 5 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
+| m-1 Friends build | 56 | 46 | 0 | 0 | 4 | 0 | 2 | 82% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
+| m-6 Combat loadout | 29 | 17 | 0 | 0 | 12 | 0 | 0 | 59% | 2026-12-03 | 0 | - |
+| m-14 Proving Ground and lab | 112 | 101 | 0 | 0 | 9 | 0 | 0 | 90% | 2026-12-03 | 7 | - |
+| m-16 Quests and navigation | 108 | 96 | 0 | 0 | 10 | 0 | 1 | 89% | 2026-12-03 | 9 | TASK-983 bsmdef |
+| m-21 Bot core and arbiter | 136 | 93 | 0 | 0 | 37 | 0 | 3 | 68% | 2026-12-03 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
+| m-24 Research and reviews | 60 | 43 | 0 | 0 | 13 | 0 | 3 | 72% | 2026-12-03 | 7 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1517 orphanfix |
+| m-26 Skill proof | 51 | 13 | 0 | 2 | 13 | 0 | 23 | 25% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
 | m-12 Sandboxes and autodeploy | 29 | 21 | 0 | 0 | 7 | 0 | 1 | 72% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-13 Dark ledger | 27 | 9 | 0 | 0 | 0 | 13 | 0 | 33% | 2026-12-02 | 18 | - |
 | m-15 Town and economy | 58 | 40 | 0 | 0 | 10 | 0 | 4 | 69% | 2026-12-02 | 16 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-19 Watch screen and UI | 118 | 116 | 0 | 0 | 2 | 0 | 0 | 98% | 2026-12-02 | 0 | - |
-| m-24 Research and reviews | 59 | 43 | 0 | 0 | 12 | 0 | 3 | 73% | 2026-12-02 | 7 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1517 orphanfix |
-| m-26 Skill proof | 50 | 13 | 0 | 2 | 12 | 0 | 23 | 26% | 2026-12-02 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
 | m-8 Fork and upstream sync | 15 | 5 | 0 | 0 | 10 | 0 | 0 | 33% | 2026-12-01 | 0 | - |
-| m-21 Bot core and arbiter | 135 | 93 | 0 | 0 | 36 | 0 | 3 | 69% | 2026-12-01 | 26 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-22 Agency, ladder and epics | 46 | 21 | 0 | 0 | 5 | 0 | 15 | 46% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-23 Lab ops and tooling | 17 | 15 | 0 | 0 | 1 | 0 | 1 | 88% | 2026-12-01 | 3 | TASK-745 mgonejob |
 | m-4 Find the fun | 91 | 75 | 0 | 0 | 1 | 0 | 7 | 82% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
@@ -55,7 +56,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-7 Item generator fidelity | 9 | 7 | 0 | 0 | 2 | 0 | 0 | 78% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 15 | 0 | 0 | 21 | 0 | 0 | 42% | 2026-11-29 | 3 | - |
 | m-11 Legit hero generator and test heroes | 16 | 11 | 0 | 0 | 5 | 0 | 0 | 69% | 2026-11-29 | 1 | - |
-| m-16 Quests and navigation | 107 | 96 | 0 | 0 | 9 | 0 | 1 | 90% | 2026-11-28 | 8 | TASK-983 bsmdef |
 | m-18 Upstream PRs (decomp) | 100 | 99 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-11-27 | 2 | TASK-45 upstream-next |
 | m-25 Fidelity gates | 24 | 16 | 0 | 0 | 0 | 0 | 1 | 67% | 2026-11-22 | 7 | TASK-216 ready-audit |
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |

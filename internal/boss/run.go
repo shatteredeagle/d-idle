@@ -83,6 +83,10 @@ type runner struct {
 	res Result
 	t0  time.Time
 	cur string
+
+	enc    *Encounter // the boss's encounter row, nil = none (encounter.go)
+	portal bool       // the staging portal is open
+	trips  int        // portal trips of this run
 }
 
 // Run executes the script from wherever the character is: in town, on the route, or already in the arena.
@@ -127,6 +131,9 @@ func (r *runner) run(ctx context.Context) error {
 	}
 	r.st.Arrival = v.Pos
 	if err := r.clearOuter(ctx); err != nil {
+		return err
+	}
+	if err := r.stageUp(ctx); err != nil {
 		return err
 	}
 	boss, err := r.locate(ctx)
@@ -548,6 +555,7 @@ func (r *runner) fight(ctx context.Context) error {
 		lureEnd = r.w.Now().Add(s.Lure.Wait)
 	}
 	missed, fails, buffed, chases := 0, 0, false, 0
+	defer r.tune()()
 	lured := s.Lure == nil
 	for {
 		if err := ctx.Err(); err != nil {
@@ -596,6 +604,12 @@ func (r *runner) fight(ctx context.Context) error {
 			return nil
 		}
 		life := v.LifePct()
+		if acted, err := r.stageRetreat(ctx, v); acted {
+			if err != nil {
+				return err
+			}
+			continue
+		}
 		if s.ChickenPct > 0 && life < s.ChickenPct {
 			r.phase("chicken")
 			if err := r.a.Chicken(ctx); err != nil {
@@ -651,7 +665,7 @@ func (r *runner) fight(ctx context.Context) error {
 			}
 			continue
 		}
-		if k := s.Kite; k != nil && !v.Melee && boss.Pos.Dist(v.Pos) < k.Range && r.w.Now().Sub(r.st.lastKite) >= k.Every {
+		if k := s.Kite; k != nil && !v.Melee && !r.noKite() && boss.Pos.Dist(v.Pos) < k.Range && r.w.Now().Sub(r.st.lastKite) >= k.Every {
 			r.phase("kite")
 			r.st.lastKite = r.w.Now()
 			if err := r.kite(ctx, v, boss); err != nil {
@@ -674,7 +688,7 @@ func (r *runner) fight(ctx context.Context) error {
 			}
 		}
 		t := r.w.Now()
-		err = r.a.Attack(ctx, boss.ID, r.o.Slice)
+		err = r.a.Attack(ctx, boss.ID, r.slice())
 		switch {
 		case err == nil:
 			fails = 0

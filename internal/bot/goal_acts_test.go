@@ -18,7 +18,7 @@ func TestAllowedActsDropsEarlierActs(t *testing.T) {
 			{[]int{1}, 0, map[int]bool{1: true}},
 			{[]int{1}, 1, map[int]bool{2: true}},
 			{[]int{1, 2}, 1, map[int]bool{2: true}},
-			{[]int{1, 2, 3}, 1, map[int]bool{2: true, 3: true}},
+			{[]int{1, 2, 3}, 1, map[int]bool{2: true}}, // Act 3 is not open (no town waypoint known): only the hero act
 		} {
 			r := &Runner{cfg: Config{Acts: c.cfg}}
 			got := r.allowedActs(&d2.Snapshot{Player: &d2.Player{Class: class, Act: c.act}})

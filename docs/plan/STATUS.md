@@ -91,15 +91,6 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
-| palact2 | proposed | - | `tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/paladin-act2-diagnosis-2026-12-02.md`<br>`docs/probes/paladin-quests-long-2026-12-02.md`<br>`backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md` | - |
-| palact2data | proposed | - | `internal/levelplan/`<br>`internal/plandata/`<br>`internal/scenario/`<br>`cmd/d2scenario/`<br>`internal/bot/`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/areamon-act2.md` | - |
-| gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
-| actmetrics | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`docs/probes/actmetrics.md` | - |
-| fableboss | proposed | - | `docs/reviews/` | - |
-| fabledesign | proposed | - | `docs/research/act-progression-design-2026-12-02.md` | - |
-| weeklyreview | proposed | - | `docs/reviews/weekly/` | - |
-| fablerev1 | proposed | - | `docs/reviews/` | - |
-| fablerev3 | proposed | - | `docs/reviews/` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -196,20 +187,20 @@
 - contract [process-hygiene](../contracts/process-hygiene.md): 9 requirements
 - contract [public-split](../contracts/public-split.md): 10 requirements
 - contract [replay](../contracts/replay.md): 7 requirements
-- contract [soak-gates](../contracts/soak-gates.md): 25 requirements
+- contract [soak-gates](../contracts/soak-gates.md): 26 requirements
 - contract [town-basics](../contracts/town-basics.md): 23 requirements
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- d9ffb1eb8 12-02 23:43 `Merge agent/weeklyreview: Merge branch 'main' into weeklyreview` (weeklyreview)
-- 3d1703fe8 12-02 23:42 `Merge agent/fablerev3: Merge branch 'main' into fablerev3` (fablerev3)
-- 2e4ac17df 12-02 23:42 `Merge agent/fableboss: Merge branch 'main' into fableboss` (fableboss)
-- 355bd342b 12-02 23:42 `Merge agent/fablerev1: Merge branch 'main' into fablerev1` (fablerev1)
-- 0dca8bb82 12-02 23:39 `Merge branch 'main' into weeklyreview` (-)
-- ececb1484 12-02 23:39 `Merge branch 'main' into fablerev3` (-)
-- 99a3d4b82 12-02 23:39 `Merge branch 'main' into fableboss` (-)
-- 950ad9cb6 12-02 23:39 `Merge branch 'main' into fablerev1` (-)
-- 7ab00de48 12-02 23:29 `Merge agent/palact2data: Merge branch 'main' into palact2data` (palact2data)
-- 61b876603 12-02 23:27 `Merge branch 'main' into palact2data` (-)
+- 3625b8a18 12-03 01:25 `Merge agent/loadouts3: Merge branch 'main' into loadouts3` (loadouts3)
+- b5a57cc81 12-03 01:25 `Merge agent/encclass: Merge branch 'main' into encclass` (encclass)
+- b6666b914 12-03 01:23 `Merge branch 'main' into loadouts3` (-)
+- 9a593db0d 12-03 01:23 `Merge branch 'main' into encclass` (-)
+- 907e1fda0 12-03 01:21 `Merge agent/bossarena: Merge branch 'main' into bossarena` (bossarena)
+- 2c4292014 12-03 01:20 `Merge agent/gearresearch: Merge branch 'main' into gearresearch` (gearresearch)
+- 1d68e2a5c 12-03 01:20 `Merge agent/bossadapter: Merge branch 'main' into bossadapter` (bossadapter)
+- b629bd8f8 12-03 01:20 `Merge agent/supfix: Merge branch 'main' into supfix` (supfix)
+- e5c13cfc1 12-03 01:17 `Merge branch 'main' into bossarena` (-)
+- 19149ed77 12-03 01:17 `Merge branch 'main' into gearresearch` (-)
 <!-- statusgen:end -->

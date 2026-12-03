@@ -76,6 +76,7 @@ type Fighter struct {
 
 	keys          map[int]string // skill id -> verified F-key
 	dmu           sync.Mutex     // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
+	staged        atomic.Bool    // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
 	sendMu        sync.Mutex     // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
 	lastDrink     map[PotionKind]time.Time
 	heal          healEffect // the healing potion still working (potioneffect.go)
@@ -313,7 +314,7 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 			in.CanRetreat = f.canRetreat(snap, hs)
 		}
 	}
-	if snap.Inventory != nil && !f.portalBackedOff() {
+	if snap.Inventory != nil && !f.portalBackedOff() && !f.staged.Load() {
 		in.HasPortal = f.portalItem(snap) != nil
 	}
 	a := Decide(in)
@@ -433,12 +434,33 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 	return nil
 }
 
+// SetStaged says a boss staging portal is open: while set, Safety offers no town portal (or crowd abandon) of its own, so a
+// boss fight is not ended by the escape portal; the encounter row's retreat and its chicken line decide (review G1, G2).
+func (f *Fighter) SetStaged(on bool) { f.staged.Store(on) }
+
+// Staged reports SetStaged.
+func (f *Fighter) Staged() bool { return f.staged.Load() }
+
 // Antidotes is the number of antidote potions in the belt.
 func (f *Fighter) Antidotes(snap *d2.Snapshot) int {
 	return BeltOf(snap.Inventory, f.cat).Count(PotionAntidote)
 }
 
-// Antidote drinks one antidote potion from the belt (ErrNoPotion when there is none). Poison is cured by the state
+// AntidotesHeld is Antidotes plus the pack: what Antidote can drink (the boss view reads it, review G3).
+func (f *Fighter) AntidotesHeld(snap *d2.Snapshot) int {
+	n := f.Antidotes(snap)
+	if snap.Inventory == nil {
+		return n
+	}
+	for i := range snap.Inventory.Items {
+		if u := &snap.Inventory.Items[i]; u.Item != nil && u.Item.Where == d2.ContInventory && f.cat.Item(u.Class).Potion == PotionAntidote {
+			n++
+		}
+	}
+	return n
+}
+
+// Antidote drinks one antidote potion from the belt, else from the pack (ErrNoPotion when there is none). Poison is cured by the state
 // ending, so the caller checks Player.Poisoned afterwards.
 func (f *Fighter) Antidote(ctx context.Context) error {
 	snap, err := f.read(ctx)
@@ -447,7 +469,13 @@ func (f *Fighter) Antidote(ctx context.Context) error {
 	}
 	col, ok := BeltOf(snap.Inventory, f.cat).ColumnFor(PotionAntidote, false)
 	if !ok {
-		return ErrNoPotion
+		// the belt planner has no antidote column, so a bought antidote lands in the pack (review G3)
+		if f.packPotion(snap, PotionAntidote) == nil {
+			return ErrNoPotion
+		}
+		f.sendMu.Lock()
+		defer f.sendMu.Unlock()
+		return f.drinkFromPack(ctx, snap, PotionAntidote)
 	}
 	if err := f.e.In.Key(strconv.Itoa(col + 1)); err != nil {
 		return err
@@ -995,6 +1023,17 @@ func (f *Fighter) refuseNoProfile() error {
 // MeleeClass reports whether p fights with a melee profile (the profile's melee block, data, not a class check).
 func (f *Fighter) MeleeClass(p *d2.Player) bool {
 	return f != nil && p != nil && f.profileFor(p).MeleeClass()
+}
+
+// ProfileClass is the class key of the combat profile p fights with ("" without one); boss encounter rows match on it.
+func (f *Fighter) ProfileClass(p *d2.Player) string {
+	if f == nil || p == nil {
+		return ""
+	}
+	if pr := f.profileFor(p); pr != noProfile {
+		return pr.Class
+	}
+	return ""
 }
 
 // attackSkills lists the usable attack skills in preference order. A right-hand skill must be bound to a key or

@@ -39,7 +39,8 @@ type bossGame struct {
 	// toTown is the Townsman's ToTown (reuses an open portal); loot walks use the navigator.
 	toTown func(ctx context.Context) error
 
-	pinned     pinState // consecutive Attack slices that ended near one spot
+	stage      *stageKit // nil: no staging portal (bossActs has no Stager, the encounter rows stay inert)
+	pinned     pinState  // consecutive Attack slices that ended near one spot
 	cloudIDs   map[int]bool
 	logPresets map[int]int
 	seenLog    map[uint32]time.Time // unique units already logged (rate limit), docs/boss.md live checks 2, 3, 5, 6
@@ -113,6 +114,20 @@ func (g *bossGame) stats() combat.Stats {
 	return g.e.Read.UnitStats
 }
 
+// packAntidotes counts antidotes in the pack: Fighter.Antidote drinks them from there (review G3).
+func (g *bossGame) packAntidotes(s *d2.Snapshot) int {
+	n := 0
+	if s.Inventory == nil {
+		return 0
+	}
+	for i := range s.Inventory.Items {
+		if u := &s.Inventory.Items[i]; u.Item != nil && u.Item.Where == d2.ContInventory && g.cat.Item(u.Class).Potion == combat.PotionAntidote {
+			n++
+		}
+	}
+	return n
+}
+
 func (g *bossGame) viewOf(s *d2.Snapshot) boss.View {
 	p := s.Player
 	belt := combat.BeltOf(s.Inventory, g.cat)
@@ -120,12 +135,13 @@ func (g *bossGame) viewOf(s *d2.Snapshot) boss.View {
 		Area: p.Area, Difficulty: int(p.Difficulty), Level: p.Level, Pos: boss.Pt{X: p.X, Y: p.Y},
 		Life: p.Life, Max: p.MaxLife, Mana: p.Mana, MaxMana: p.MaxMana, Dead: combat.IsDead(p),
 		Poisoned: p.Poisoned(), PoisonRes: p.Resist.Poison,
-		Antidotes: belt.Count(combat.PotionAntidote), Potions: belt.Count(combat.PotionHealing) + belt.Count(combat.PotionRejuv),
+		Antidotes: belt.Count(combat.PotionAntidote) + g.packAntidotes(s), Potions: belt.Count(combat.PotionHealing) + belt.Count(combat.PotionRejuv),
 	}
 	if g.e != nil {
 		v.BeltSlots = combat.BeltCapacity(s.Inventory, g.e.Data)
 	}
 	v.Melee = g.f.MeleeClass(p)
+	v.Class = g.f.ProfileClass(p)
 	v.HasTP = combat.PortalSource(s, g.cat, g.stats()) != nil
 	hostile := map[uint32]bool{}
 	for _, t := range combat.Hostiles(s, combat.HostileCtx{Cat: g.cat, Diff: p.Difficulty, ClassLvl: p.Level}) {
@@ -224,7 +240,22 @@ func (a bossActs) Attack(ctx context.Context, id uint32, slice time.Duration) er
 	// V live (i2, Combi, 2026-10-29): pinned in the escort crowd, combat's kite and missile dodge moved nowhere for 10 minutes
 	// and never cast (Countess stayed at 75%); with both off she died in 10 s. See unpinned.
 	err := unpinned(a.g.e, &a.g.pinned, func() error { return a.g.f.Kill(sctx, id) })
+	if errors.Is(err, combat.ErrTownPortal) || errors.Is(err, combat.ErrChicken) || errors.Is(err, combat.ErrDead) {
+		a.logFightEnd(err) // one line per ended attempt: why the safety ladder ended the fight (probe paladin-andariel-2026-12-02)
+	}
 	return mapKillErr(ctx, sctx, err)
+}
+
+// logFightEnd names the reason a boss fight ended by the safety ladder, with the life and whether a staging portal was open.
+func (a bossActs) logFightEnd(err error) {
+	if a.g.e == nil || a.g.e.Log == nil {
+		return
+	}
+	args := []any{"reason", err.Error(), "staged", a.g.f != nil && a.g.f.Staged()}
+	if s, e := a.g.e.Snapshot(); e == nil && s != nil && s.Player != nil {
+		args = append(args, "lifePct", s.Player.Life*100/max(s.Player.MaxLife, 1), "area", s.Player.Area)
+	}
+	a.g.e.Log.Info("boss fight ended by safety", args...)
 }
 
 func mapKillErr(parent, slice context.Context, err error) error {
@@ -305,6 +336,23 @@ func (a bossActs) logGround(spec boss.LootSpec) {
 }
 
 func (a bossActs) ToTown(ctx context.Context) error { return a.g.toTown(ctx) }
+
+// BossSurvival replaces the fighter's leave-game line for the fight of an encounter row that has its staging portal
+// open (boss.FightTuner, review G1): the shared line is a field line and one boss hit is 17 to 28 percent of the bar.
+func (a bossActs) BossSurvival(chickenPct int) func() {
+	tn := &a.g.e.Tune.Combat
+	save := tn.ChickenPct
+	tn.ChickenPct = chickenPct
+	if a.g.f != nil {
+		a.g.f.SetStaged(true)
+	}
+	return func() {
+		tn.ChickenPct = save
+		if a.g.f != nil {
+			a.g.f.SetStaged(false)
+		}
+	}
+}
 func (a bossActs) Chicken(ctx context.Context) error {
 	return a.g.f.Act(ctx, combat.Chicken)
 }
@@ -328,8 +376,12 @@ func newBossRunner(g *bossGame) *actRunner {
 			}
 		}
 	}
+	var acts boss.Actions = bossActs{g}
+	if k := g.stageKitOf(); k != nil {
+		acts = stagedActs{bossActs{g}, k}
+	}
 	return &actRunner{FarmRunner: boss.FarmRunner{Act45Runner: boss.Act45Runner{
-		Runner: boss.Runner{W: g, A: bossActs{g}, Scripts: sc, Opts: boss.Opts{CanTeleportFn: func() bool { return g.nv != nil && g.nv.HasTeleport() }, AndarielMinLevel: andarielFloor(g.e), FloorOff: task.TryActive, MaxRetreats: brMaxRetreats(g.e), Hooks: boss.Hooks{
+		Runner: boss.Runner{W: g, A: acts, Scripts: sc, Opts: boss.Opts{CanTeleportFn: func() bool { return g.nv != nil && g.nv.HasTeleport() }, AndarielMinLevel: andarielFloor(g.e), FloorOff: task.TryActive, MaxRetreats: brMaxRetreats(g.e), Hooks: boss.Hooks{
 			BeforeAttack: func(ctx context.Context, _ boss.View, _ boss.Mon) error { return g.f.Buff(ctx) },
 		}}},
 		Ops: objectAdapter{e: g.e, nv: g.nv},
@@ -394,8 +446,9 @@ func mapBossErr(err error) error {
 }
 
 var (
-	_ boss.World   = (*bossGame)(nil)
-	_ boss.Actions = bossActs{}
+	_ boss.World      = (*bossGame)(nil)
+	_ boss.Actions    = bossActs{}
+	_ boss.FightTuner = bossActs{}
 )
 
 // pinState tracks where consecutive unpinned calls ended.
