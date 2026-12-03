@@ -1,10 +1,13 @@
 ---
 id: TASK-1517
-title: 'orphanfix: didle orphans after kill -9, token out of logs, run dir cleanup, --data after the word'
-status: Proposed
+title: >-
+  orphanfix: didle orphans after kill -9, token out of logs, run dir cleanup,
+  --data after the word
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T16:31:00Z'
+updated_date: '2026-12-03T23:39:00Z'
 labels:
   - bot
   - bug
