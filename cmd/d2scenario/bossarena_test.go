@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"d2lod-bot/internal/scenario"
 )
 
 var andy = arenaBosses["andariel"]

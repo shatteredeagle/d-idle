@@ -25,6 +25,12 @@ owns:
   - "docs/knobs.md"
   - "docs/probes/bossarena-sweep-2026-12-03.md"
   - "docs/process/boss-arena.md"
+  - "cmd/d2scenario/bossarena_test.go"
+  - "cmd/d2scenario/run.go"
+  - "internal/scenario/scenario.go"
+  - "internal/scenario/setup.go"
+  - "internal/combat/target.go"
+  - "internal/combat/affix_test.go"
 exclusive:
   - "d2d-lab-binary"
 contracts: []
