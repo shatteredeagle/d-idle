@@ -334,6 +334,9 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		if !strings.EqualFold(st.Class, r.Class) {
 			return blocked("hero save set %q holds a %s hero, the run is %s", st.Key, st.Class, r.Class)
 		}
+		if su.Gear != nil && st.Setup != scenario.SetupEarned {
+			return blocked("a staged gear run starts from an EARNED save; set %q is %s (%s): re-kitting a hero that was already written would hide its writes", st.Key, st.Setup, st.Provenance)
+		}
 		*staged = st
 		hero = st.Hero
 		spec = d2dinput.Spec{Name: hero, Class: -1} // load the existing hero, like the observer
@@ -378,6 +381,10 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		return blocked("bot config: %v", err)
 	}
 	res := scenario.Result{Tags: su.Tags, Trace: trace}
+	if su.Gear != nil {
+		yes := true
+		res.WornStart, res.WornStartOK = seeded.Worn, &yes
+	}
 
 	if su.Field {
 		return runField(ctx, s, r, res, prep, c, bot, data, sock, inst, trace, seeded, su.VaultVerbs)
@@ -400,11 +407,27 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	if lerr != nil {
 		return blocked("run ledger %s: %v", cpath, lerr)
 	}
+	// The command journal says what the bot sent and the d2d accepted: a refusal text is not the only way to a write.
+	jnl := os.Getenv(journalEnv)
+	if jnl == "" {
+		jnl = strings.TrimSuffix(trace, ".bot.log") + ".jnl"
+		os.Setenv(journalEnv, jnl) // exec-one runs one scenario per process; runBot inherits it
+	}
+	_ = os.Remove(jnl) // one run, one journal (a -repeat run overwrites its trace too)
 	refused, taps, tapsAt, berr := runBot(ctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
 	res.Taps, res.TapsAt = taps, tapsAt
 	nref := refused
-	if refused, lerr = endRunLedger(cl, runID, inst, hero, nref, time.Now()); lerr != nil {
+	accepted, jok := journalWriteVerbs(jnl)
+	if jok {
+		lerr = recordAccepted(cl, runID, inst, hero, accepted, time.Now())
+	}
+	if lerr != nil {
+		refused = -1
+	} else if refused, lerr = endRunLedger(cl, runID, inst, hero, nref, time.Now()); lerr != nil {
 		refused = -1 // a count the ledger cannot back is unknown, never 0
+	}
+	if !jok {
+		refused = -1 // no journal, no proof that nothing was accepted: unknown, never 0
 	}
 	if tf, err := os.OpenFile(trace, os.O_WRONLY|os.O_APPEND, 0o644); err == nil {
 		_, _ = fmt.Fprintln(tf, runLedgerLine(cpath, runID, refused, nref))
@@ -434,12 +457,30 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	}
 	st := observe(ctx, obs.Controller().C, refused, false)
 	st.Source = "d2d-observer-reload"
+	checkWornEnd(&res, su, st)
 	addTrail(&st, trace)
 	addRunFacts(&st, s, r, trace)
 	addBoardFacts(&st, s, trace)
 	addVaultFacts(&st, s, data, hero, trace, seeded)
 	res.State = &st
 	return withVerdict(res, scenario.Result{})
+}
+
+// readWornAgainst reads the worn set of an `items` answer and says how it differs from the tier table.
+func readWornAgainst(g *scenario.GearPlan, items []d2dctl.Item) ([]scenario.WornRead, []string) {
+	w := wornRead(items)
+	return w, g.Tier.CompareWorn(w)
+}
+
+// checkWornEnd compares the worn set read at the end of a gear-tier run (the observer reload) with the table and records
+// whether it still matches, with the differences. Not read: nothing is claimed (WornEndOK stays nil).
+func checkWornEnd(res *scenario.Result, su scenario.Setup, st scenario.State) {
+	if su.Gear == nil || !slices.Contains(st.Has, "items") {
+		return
+	}
+	d := su.Gear.Tier.CompareWorn(st.Worn)
+	ok := len(d) == 0
+	res.WornEnd, res.WornEndOK, res.WornDiff = st.Worn, &ok, d
 }
 
 // prepPaths are the files and names the prep half writes to.
@@ -463,6 +504,15 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if err := summonMinions(ctx, c, s, r.Class, su, tabs, p.ledger); err != nil {
 		return seedOut{}, fmt.Sprintf("summon: %v", err)
 	}
+	if su.Gear != nil { // the tier is only for a hero at or above its level: a staged hero's level is known only now
+		sv, _, err := c.State(ctx)
+		if err != nil {
+			return seedOut{}, fmt.Sprintf("gear tier %s: hero level unreadable: %v", su.Gear.Label, err)
+		}
+		if err := scenario.CheckGearLevel(su.Gear.Tier, su.Gear.Label, sv.Level); err != nil {
+			return seedOut{}, err.Error()
+		}
+	}
 	seeded, err := applySeeds(ctx, c, su, p.ledger, p.data, gameChain(p.data, p.gamedata), p.hero)
 	if err != nil {
 		return seedOut{}, fmt.Sprintf("seeding: %v", err)
@@ -472,6 +522,16 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	}
 	if _, err := c.Step(ctx, 50); err != nil {
 		return seedOut{}, fmt.Sprintf("settle: %v", err)
+	}
+	if su.Gear != nil { // the worn set read back from the game must be the table, not only what the equip verb said
+		items, _, err := c.Items(ctx)
+		if err != nil {
+			return seedOut{}, fmt.Sprintf("gear tier %s: worn read: %v", su.Gear.Label, err)
+		}
+		var d []string
+		if seeded.Worn, d = readWornAgainst(su.Gear, items); len(d) > 0 {
+			return seeded, fmt.Sprintf("gear tier %s: the worn set differs from the table at the run start: %s", su.Gear.Label, strings.Join(d, "; "))
+		}
 	}
 	if su.FromSave != "" {
 		// The hero is whatever the staged save holds (its level, points and gear; the class was checked at staging):
@@ -750,6 +810,9 @@ func runBot(ctx context.Context, s scenario.Scenario, r scenario.Run, bot, d2dBi
 		}
 		err = runLeg(leg, hours, rel1)
 		stopLeg()
+		if j := os.Getenv(journalEnv); j != "" {
+			_ = os.Rename(j, j+".leg1") // the second leg's journal starts empty: keep the first leg's for the write count
+		}
 		if ctx.Err() == nil {
 			b, _ := os.ReadFile(trace)
 			rest := restHours(s.Budget.VirtualMin, lastVirtualMin(b))
@@ -910,6 +973,7 @@ func observe(ctx context.Context, c *d2dctl.Client, writes int, live bool) scena
 			}
 			st.Items = append(st.Items, scenario.StateItem{Code: it.Code, Where: where})
 		}
+		st.Worn = wornRead(items)
 	}
 	if ps, err := c.Portals(ctx); err == nil {
 		st.Has = append(st.Has, "portals")
