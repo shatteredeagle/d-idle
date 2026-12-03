@@ -17,6 +17,8 @@ branch: agent/andyfix2
 lane: next
 owns:
   - "internal/bot/questboard.go"
+  - "internal/questboard/state.go"
+  - "internal/questboard/state_test.go"
   - "internal/bot/questboard_goal_test.go"
   - "docs/probes/andariel-setup-equipped-2026-12-03.md"
   - "docs/probes/test-characters.md"
