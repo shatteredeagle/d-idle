@@ -2,6 +2,7 @@ package bot
 
 import (
 	"context"
+	"d2lod-bot/internal/splits"
 	"fmt"
 	"math"
 	"path/filepath"
@@ -82,8 +83,10 @@ type observer struct {
 	belt    map[uint32]itemTrack
 	invInit bool
 
-	questAt   time.Time
-	questSeen map[string]task.Stage // "diff/quest" -> last stage emitted
+	questAt     time.Time
+	questSeen   map[string]task.Stage // "diff/quest" -> last stage emitted
+	splits      *splits.Tracker       // quest-triggered run splits (splitlog.go)
+	splitPolled map[int]bool          // difficulty -> the quest reader was polled once already
 
 	lastProgress  time.Time
 	campaignAt    time.Time // last campaign progress (stall.go): kill or xp, non-town area entered, purchase, quest step
@@ -1145,6 +1148,7 @@ func (r *Runner) pollQuests(p *d2.Player, now time.Time) {
 		}
 		r.emit(ev)
 	}
+	r.logSplits(p, diff, v)
 }
 
 // minuteLine writes the once-a-minute structured summary that cmd/d2soak ParseMinuteLines reads (msg "minute"; keep the
@@ -1152,6 +1156,9 @@ func (r *Runner) pollQuests(p *d2.Player, now time.Time) {
 // ladder step reached since the last real progress.
 func (r *Runner) minuteLine(s *d2.Snapshot, p *d2.Player, now time.Time) {
 	o := &r.ob
+	if o.splits != nil {
+		o.splits.Tick()
+	}
 	r.mu.Lock()
 	goal, step, rstate := "", r.activity, string(r.st)
 	if r.goal != nil {

@@ -38,7 +38,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-6 Combat loadout | 29 | 27 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-03 | 0 | - |
 | m-13 Dark ledger | 28 | 9 | 0 | 0 | 0 | 14 | 0 | 32% | 2026-12-03 | 19 | - |
-| m-14 Proving Ground and lab | 114 | 110 | 0 | 0 | 2 | 0 | 0 | 96% | 2026-12-03 | 6 | - |
+| m-14 Proving Ground and lab | 116 | 110 | 0 | 0 | 3 | 0 | 1 | 95% | 2026-12-03 | 6 | TASK-1574 splitsave |
 | m-16 Quests and navigation | 109 | 105 | 0 | 0 | 2 | 0 | 1 | 96% | 2026-12-03 | 6 | TASK-983 bsmdef |
 | m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-03 | 0 | - |
 | m-21 Bot core and arbiter | 136 | 123 | 0 | 0 | 7 | 0 | 3 | 90% | 2026-12-03 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
