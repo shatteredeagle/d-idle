@@ -24,6 +24,7 @@ owns:
   - "internal/town/trip.go"
   - "internal/combat/fighter.go"
   - "internal/combat/packdrink_test.go"
+  - "internal/combat/crowd_test.go"
   - "docs/boss-staging.md"
 exclusive: []
 contracts: []

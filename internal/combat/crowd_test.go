@@ -209,3 +209,30 @@ func TestPortalActionIsInFlightAndDrinksFirst(t *testing.T) {
 		}
 	}
 }
+
+// A staged boss fight (SetStaged): the safety ladder offers no town portal of its own, for the Amazon harness and a
+// Sorceress; the line returns when the fight is over.
+func TestStagedFightHasNoSafetyPortal(t *testing.T) {
+	for _, class := range []d2.Class{d2.Amazon, d2.Sorceress} {
+		h := newHarness(t)
+		h.s.class = class
+		h.f.e.Tune.Combat.CrowdAdjacent = 3
+		h.s.stock(itHP1, 0, 3)
+		for i := 0; i < 9; i++ {
+			h.s.addMon(uint32(10+i), clsFallen, 105+float64(i%3), 98+float64(i%5), 30, 5, 5)
+		}
+		snap, _ := h.s.snapshot()
+		snap.Player.Life = 60
+		if a := h.f.Safety(snap); a != TownPortal {
+			t.Fatalf("class %v: unstaged %v", class, a)
+		}
+		h.f.SetStaged(true)
+		if a := h.f.Safety(snap); a == TownPortal || a == CrowdAbandon {
+			t.Fatalf("class %v: staged still %v", class, a)
+		}
+		h.f.SetStaged(false)
+		if a := h.f.Safety(snap); a != TownPortal {
+			t.Fatalf("class %v: after %v", class, a)
+		}
+	}
+}

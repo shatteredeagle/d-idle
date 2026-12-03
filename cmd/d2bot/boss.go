@@ -239,7 +239,22 @@ func (a bossActs) Attack(ctx context.Context, id uint32, slice time.Duration) er
 	// V live (i2, Combi, 2026-10-29): pinned in the escort crowd, combat's kite and missile dodge moved nowhere for 10 minutes
 	// and never cast (Countess stayed at 75%); with both off she died in 10 s. See unpinned.
 	err := unpinned(a.g.e, &a.g.pinned, func() error { return a.g.f.Kill(sctx, id) })
+	if errors.Is(err, combat.ErrTownPortal) || errors.Is(err, combat.ErrChicken) || errors.Is(err, combat.ErrDead) {
+		a.logFightEnd(err) // one line per ended attempt: why the safety ladder ended the fight (probe paladin-andariel-2026-12-02)
+	}
 	return mapKillErr(ctx, sctx, err)
+}
+
+// logFightEnd names the reason a boss fight ended by the safety ladder, with the life and whether a staging portal was open.
+func (a bossActs) logFightEnd(err error) {
+	if a.g.e == nil || a.g.e.Log == nil {
+		return
+	}
+	args := []any{"reason", err.Error(), "staged", a.g.f != nil && a.g.f.Staged()}
+	if s, e := a.g.e.Snapshot(); e == nil && s != nil && s.Player != nil {
+		args = append(args, "lifePct", s.Player.Life*100/max(s.Player.MaxLife, 1), "area", s.Player.Area)
+	}
+	a.g.e.Log.Info("boss fight ended by safety", args...)
 }
 
 func mapKillErr(parent, slice context.Context, err error) error {
@@ -327,7 +342,15 @@ func (a bossActs) BossSurvival(chickenPct int) func() {
 	tn := &a.g.e.Tune.Combat
 	save := tn.ChickenPct
 	tn.ChickenPct = chickenPct
-	return func() { tn.ChickenPct = save }
+	if a.g.f != nil {
+		a.g.f.SetStaged(true)
+	}
+	return func() {
+		tn.ChickenPct = save
+		if a.g.f != nil {
+			a.g.f.SetStaged(false)
+		}
+	}
 }
 func (a bossActs) Chicken(ctx context.Context) error {
 	return a.g.f.Act(ctx, combat.Chicken)

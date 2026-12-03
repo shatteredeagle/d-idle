@@ -76,6 +76,7 @@ type Fighter struct {
 
 	keys          map[int]string // skill id -> verified F-key
 	dmu           sync.Mutex     // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
+	staged        atomic.Bool    // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
 	sendMu        sync.Mutex     // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
 	lastDrink     map[PotionKind]time.Time
 	heal          healEffect // the healing potion still working (potioneffect.go)
@@ -313,7 +314,7 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 			in.CanRetreat = f.canRetreat(snap, hs)
 		}
 	}
-	if snap.Inventory != nil && !f.portalBackedOff() {
+	if snap.Inventory != nil && !f.portalBackedOff() && !f.staged.Load() {
 		in.HasPortal = f.portalItem(snap) != nil
 	}
 	a := Decide(in)
@@ -432,6 +433,13 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 		Message: "Drank a " + kind.String() + " potion at " + strconv.Itoa(pct(snap.Player.Life, snap.Player.MaxLife)) + "% life"})
 	return nil
 }
+
+// SetStaged says a boss staging portal is open: while set, Safety offers no town portal (or crowd abandon) of its own, so a
+// boss fight is not ended by the escape portal; the encounter row's retreat and its chicken line decide (review G1, G2).
+func (f *Fighter) SetStaged(on bool) { f.staged.Store(on) }
+
+// Staged reports SetStaged.
+func (f *Fighter) Staged() bool { return f.staged.Load() }
 
 // Antidotes is the number of antidote potions in the belt.
 func (f *Fighter) Antidotes(snap *d2.Snapshot) int {
