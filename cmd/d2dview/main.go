@@ -60,6 +60,7 @@ func main() {
 	flag.StringVar(&wo.class, "watch-class", "sorceress", "watch: simulated build, sorceress or paladin")
 	flag.Float64Var(&wo.speed, "watch-sim-speed", 1, "watch: simulated runner, virtual seconds per wall second")
 	flag.Parse()
+	startParentWatch()
 	badge = safeText(*badgeFlag, 40)
 	if badge == "" {
 		badge = Backend

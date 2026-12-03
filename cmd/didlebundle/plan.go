@@ -193,7 +193,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 	}
 	botArgs = append(botArgs, "--d2d-args", d2dArgs)
 	return Plan{
-		Tap:       Cmd{Name: "d2dview", Path: in.L.Tap, Args: tapArgs, Env: append(append([]string(nil), env...), "D2DVIEW_IGNORE_BREAK=1"), HardStop: true},
+		Tap:       Cmd{Name: "d2dview", Path: in.L.Tap, Args: tapArgs, Env: append(append([]string(nil), env...), "D2DVIEW_IGNORE_BREAK=1", "D2DVIEW_PARENT_GRACE="+TapParentGrace), HardStop: true},
 		Bot:       Cmd{Name: "d2bot", Path: in.L.Bot, Args: botArgs, Env: env},
 		Sock:      sock,
 		Ctl:       ctl,
@@ -257,3 +257,7 @@ func absPath(p string) string {
 	}
 	return p
 }
+
+// TapParentGrace is how long a tap whose launcher died waits before it ends itself (Linux only, d2dview parentwatch.go):
+// above the bot's worst-case save-and-quit (the 110 s default grace), which goes through the tap.
+const TapParentGrace = "150s"

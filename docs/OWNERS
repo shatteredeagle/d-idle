@@ -130,6 +130,7 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+cmd/d2dview/  credit-runner  orphanfix
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  orphanfix
@@ -198,7 +199,6 @@ docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/andariel-heldout-paladin-2026-12-03.md  credit-runner  pallheld
-docs/probes/bundle-linux-soak-0.1.4-2026-12-03.md  credit-runner  linsoak4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
@@ -236,6 +236,7 @@ internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/d2/  credit-runner  missilekind
+internal/d2denv/  credit-runner  orphanfix
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity

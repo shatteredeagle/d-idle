@@ -1,10 +1,11 @@
 ---
 id: TASK-1571
 title: 'linsoak4: Linux packaged-bundle 8 hour soak (didle 0.1.4 draft)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T15:05:00Z'
+updated_date: '2026-12-03T23:17:00Z'
 labels:
   - bot
   - drill

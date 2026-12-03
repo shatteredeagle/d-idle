@@ -256,7 +256,7 @@ func (p *Proc) launch(s d2dinput.Spec) error {
 	if p.Log != nil {
 		cmd.Stdout, cmd.Stderr = p.Log, p.Log
 	}
-	if err := cmd.Start(); err != nil {
+	if err := startPinned(cmd); err != nil {
 		return fmt.Errorf("d2denv: start d2d: %w", err)
 	}
 	done := make(chan struct{})
