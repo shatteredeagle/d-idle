@@ -24,11 +24,14 @@ type NoticeKind struct {
 var NoticeKinds = []NoticeKind{
 	{"crash", true, true, "d.idle crashed or stopped unexpectedly"},
 	{"update-ready", true, true, "an update is downloaded and waits to be applied"},
-	{"hero-died", false, true, "the hero died"},
-	{"needs-attention", false, true, "the hero has a question or a task for you"},
+	{"hero-died", true, true, "the hero died"},
+	{"needs-attention", true, true, "the hero has a question or a task for you"},
 	{"game-files", false, true, "the Diablo II folder is missing files or is not 1.14d"},
-	{"vault-full", false, false, "the vault (stash) is full; the dashboard API has no such event yet, nothing sends this"},
 }
+
+// retiredKinds are kinds an older didle.json may still name; they are ignored, not an error. vault-full was listed
+// but never sent (the dashboard API has no stash-full event); dropped 2026-12-03.
+var retiredKinds = map[string]bool{"vault-full": true}
 
 func noticeKind(id string) (NoticeKind, bool) {
 	for _, k := range NoticeKinds {
@@ -78,7 +81,7 @@ func (p *NotifyPrefs) Validate() error {
 	}
 	var bad []string
 	for id := range p.Events {
-		if _, ok := noticeKind(id); !ok {
+		if _, ok := noticeKind(id); !ok && !retiredKinds[id] {
 			bad = append(bad, id)
 		}
 	}
