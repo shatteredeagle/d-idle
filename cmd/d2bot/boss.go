@@ -114,6 +114,20 @@ func (g *bossGame) stats() combat.Stats {
 	return g.e.Read.UnitStats
 }
 
+// packAntidotes counts antidotes in the pack: Fighter.Antidote drinks them from there (review G3).
+func (g *bossGame) packAntidotes(s *d2.Snapshot) int {
+	n := 0
+	if s.Inventory == nil {
+		return 0
+	}
+	for i := range s.Inventory.Items {
+		if u := &s.Inventory.Items[i]; u.Item != nil && u.Item.Where == d2.ContInventory && g.cat.Item(u.Class).Potion == combat.PotionAntidote {
+			n++
+		}
+	}
+	return n
+}
+
 func (g *bossGame) viewOf(s *d2.Snapshot) boss.View {
 	p := s.Player
 	belt := combat.BeltOf(s.Inventory, g.cat)
@@ -121,7 +135,7 @@ func (g *bossGame) viewOf(s *d2.Snapshot) boss.View {
 		Area: p.Area, Difficulty: int(p.Difficulty), Level: p.Level, Pos: boss.Pt{X: p.X, Y: p.Y},
 		Life: p.Life, Max: p.MaxLife, Mana: p.Mana, MaxMana: p.MaxMana, Dead: combat.IsDead(p),
 		Poisoned: p.Poisoned(), PoisonRes: p.Resist.Poison,
-		Antidotes: g.f.AntidotesHeld(s), Potions: belt.Count(combat.PotionHealing) + belt.Count(combat.PotionRejuv),
+		Antidotes: belt.Count(combat.PotionAntidote) + g.packAntidotes(s), Potions: belt.Count(combat.PotionHealing) + belt.Count(combat.PotionRejuv),
 	}
 	if g.e != nil {
 		v.BeltSlots = combat.BeltCapacity(s.Inventory, g.e.Data)
