@@ -38,6 +38,12 @@ func waitGone(t *testing.T, pid int) bool {
 
 // The helper process of TestPdeathsigKill9: starts a sleeper the way the launcher starts its children and prints its pid.
 func TestMain(m *testing.M) {
+	if os.Getenv("DIDLE_TEST_SLEEP") != "" {
+		// A renamed copy of this test binary stands in for d2bot/d2d: /bin/sleep may be a multi-call binary that
+		// refuses an unknown name (it does on the CI runner).
+		time.Sleep(time.Hour)
+		os.Exit(0)
+	}
 	if os.Getenv("DIDLE_TEST_PARENT") != "" {
 		runtime.LockOSThread()
 		cmd := exec.Command("/bin/sleep", "300")
@@ -98,9 +104,13 @@ func TestPdeathsigKill9(t *testing.T) {
 func TestRealScanAndSweep(t *testing.T) {
 	dir := t.TempDir()
 	data := filepath.Join(dir, "data")
-	sleep, err := os.ReadFile("/bin/sleep")
+	self, err := os.Executable()
 	if err != nil {
-		t.Skip("no /bin/sleep")
+		t.Skip("no test binary path")
+	}
+	sleep, err := os.ReadFile(self)
+	if err != nil {
+		t.Skip("cannot read the test binary")
 	}
 	start := func(name, dataDir string) *exec.Cmd {
 		exe := filepath.Join(dir, name)
@@ -109,8 +119,8 @@ func TestRealScanAndSweep(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
-		c := exec.Command(exe, "300")
-		c.Env = append(os.Environ(), "DIDLE_DATA="+dataDir)
+		c := exec.Command(exe)
+		c.Env = append(os.Environ(), "DIDLE_DATA="+dataDir, "DIDLE_TEST_SLEEP=1")
 		if err := c.Start(); err != nil {
 			t.Fatal(err)
 		}
