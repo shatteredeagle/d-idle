@@ -24,7 +24,7 @@ func seed103World(t *testing.T) (*Navigator, *d2dworld.World) {
 	return n, w
 }
 
-func TestSeed103OuterCloisterHasAGateWestToTheBarracks(t *testing.T) {
+func TestSeed103BarracksGateWest(t *testing.T) {
 	n, w := seed103World(t)
 	lm := w.Current()
 	if len(lm.BorderCells(28)) == 0 {
