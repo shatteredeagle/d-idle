@@ -1,10 +1,11 @@
 ---
 id: TASK-1574
 title: 'splitsave: save through d2d at each quest split, exact snapshots'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T19:53:00Z'
+updated_date: '2026-12-03T20:54:00Z'
 labels:
   - bot
   - feature
