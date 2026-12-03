@@ -88,7 +88,7 @@ func (a *Adapter) Status() selfupdate.Status {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	s := selfupdate.Status{State: a.state, Progress: a.progr, Running: a.cfg.Running, Available: a.avail,
-		LastCheck: a.last, LastError: a.lastErr, CheckEnabled: a.cfg.Disabled == ""}
+		LastCheck: a.last, LastError: a.lastErr, CheckEnabled: a.cfg.Disabled == "", Kind: selfupdate.KindBundle}
 	if a.state == selfupdate.StateDownloading {
 		s.Step = "download"
 	}

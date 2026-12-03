@@ -85,7 +85,11 @@
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | updwire | proposed | - | `cmd/didlebundle/`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`internal/watch/web/update.js` | - |
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
+| paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
+| didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| sorcenergy2 | proposed | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -188,14 +192,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 9c4d919d2 12-01 23:54 `Merge agent/rc1c: rc1c: remove duplicate result key` (rc1c)
-- a7a1dd9f9 12-01 22:46 `Merge agent/rc1b: rc1b: re-cut the d.idle release candidate as 0.1.1 (fork line 20261202)` (rc1b)
-- d1c884237 12-01 22:08 `Merge agent/linuxlibs: Merge branch 'main' into linuxlibs` (linuxlibs)
-- 3ab237c6f 12-01 22:07 `Merge branch 'main' into linuxlibs` (-)
-- ed2e1ee10 12-01 21:31 `Merge branch 'main' into linuxlibs` (-)
-- 34290100c 12-01 21:31 `Merge agent/licfix: licfix: leakcheck allow entries for verbatim licence text; owns trailing slash` (licfix)
-- b379e04d3 12-01 16:42 `Merge agent/relfix1: Merge branch 'main' into relfix1` (relfix1)
-- 401554a5c 12-01 16:41 `Merge branch 'main' into relfix1` (-)
-- f737b6435 12-01 16:36 `Merge agent/castnoeffect: Merge branch 'main' into castnoeffect` (castnoeffect)
-- 820a87881 12-01 16:35 `Merge branch 'main' into castnoeffect` (-)
+- 4bd36c72a 12-02 15:40 `Merge agent/sorcenergy: Merge branch 'main' into sorcenergy2` (sorcenergy)
+- 32d939605 12-02 15:39 `Merge branch 'main' into sorcenergy2` (-)
+- 07cf463cd 12-02 15:21 `Merge agent/sorcproof4: Merge branch 'main' into sorcproof4` (sorcproof4)
+- 462932955 12-02 15:20 `Merge branch 'main' into sorcproof4` (-)
+- 8cd881fe5 12-02 14:07 `Merge agent/palproof2: Merge branch 'main' into palproof2` (palproof2)
+- ff55b6c3d 12-02 14:06 `Merge branch 'main' into palproof2` (-)
+- 7f21c9e88 12-02 13:55 `Merge agent/palproof3: Merge branch 'main' into palproof3` (palproof3)
+- 70c0e9dc2 12-02 13:53 `Merge branch 'main' into palproof3` (-)
+- bd9a4a69f 12-02 11:38 `Merge agent/orphanfix: Merge branch 'main' into orphanfix` (orphanfix)
+- 8a24eb540 12-02 11:36 `Merge branch 'main' into orphanfix` (-)
 <!-- statusgen:end -->
