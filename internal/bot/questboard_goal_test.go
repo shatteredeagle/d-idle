@@ -525,3 +525,22 @@ func TestQuestBoardAutoStartUnderLevelGoal(t *testing.T) {
 		})
 	}
 }
+
+// andyfix2: "all steps done, quest not read as finished" is a save-write lag, not a failure, until it outlasts the settle window.
+func TestQuestBoardDoneButUnfinishedSettles(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		t.Run(class.String(), func(t *testing.T) {
+			g, _ := boardRig(t, true)
+			g.w.set(func(w *world) { w.class = class })
+			rt := g.r.qbRT()
+			t0 := time.Unix(1000, 0)
+			k := "sisters_to_the_slaughter/andariel"
+			if rt.doneSettled(k, t0) || rt.doneSettled(k, t0.Add(boardDoneSettle-time.Second)) {
+				t.Fatal("counted before the settle window")
+			}
+			if !rt.doneSettled(k, t0.Add(boardDoneSettle)) {
+				t.Fatal("not counted after the settle window")
+			}
+		})
+	}
+}
