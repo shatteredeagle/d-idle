@@ -93,6 +93,7 @@
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | gearresearch | proposed | - | `docs/research/`<br>`data/research/` | - |
 | supfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| loadouts3 | proposed | - | `docs/research/`<br>`data/gearTiers/`<br>`data/research/` | - |
 | bossadapter | proposed | - | `cmd/d2bot/bossstage.go`<br>`cmd/d2bot/bossstage_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/behaviors.go`<br>`cmd/d2bot/d2dwire.go`<br>`internal/town/trip.go`<br>`internal/combat/fighter.go`<br>`internal/combat/packdrink_test.go`<br>`internal/combat/crowd_test.go`<br>`docs/boss-staging.md`<br>`cmd/d2bot/boss_test.go` | - |
 | bossarena | proposed | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go`<br>`tools/provingground/bossarena/`<br>`tools/provingground/bossarena.sh`<br>`docs/process/boss-arena.md`<br>`docs/probes/bossarena-2026-12-03.md`<br>`cmd/d2scenario/main.go` | - |
 | encclass | proposed | - | `internal/boss/`<br>`cmd/d2bot/boss.go`<br>`internal/combat/fighter.go`<br>`cmd/d2scenario/`<br>`docs/process/boss-arena.md`<br>`docs/boss-staging.md` | - |
@@ -199,7 +200,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3625b8a18 12-03 01:25 `Merge agent/loadouts3: Merge branch 'main' into loadouts3` (loadouts3)
 - b5a57cc81 12-03 01:25 `Merge agent/encclass: Merge branch 'main' into encclass` (encclass)
+- b6666b914 12-03 01:23 `Merge branch 'main' into loadouts3` (-)
 - 9a593db0d 12-03 01:23 `Merge branch 'main' into encclass` (-)
 - 907e1fda0 12-03 01:21 `Merge agent/bossarena: Merge branch 'main' into bossarena` (bossarena)
 - 2c4292014 12-03 01:20 `Merge agent/gearresearch: Merge branch 'main' into gearresearch` (gearresearch)
@@ -207,6 +210,4 @@
 - b629bd8f8 12-03 01:20 `Merge agent/supfix: Merge branch 'main' into supfix` (supfix)
 - e5c13cfc1 12-03 01:17 `Merge branch 'main' into bossarena` (-)
 - 19149ed77 12-03 01:17 `Merge branch 'main' into gearresearch` (-)
-- aeb46d138 12-03 01:17 `Merge branch 'main' into bossadapter` (-)
-- a8ea5c947 12-03 01:17 `Merge branch 'main' into supfix` (-)
 <!-- statusgen:end -->

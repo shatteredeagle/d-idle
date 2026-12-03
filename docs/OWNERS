@@ -171,7 +171,9 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/gearTiers/  credit-runner  loadouts3
 data/research/  credit-runner  gearresearch
+data/research/  credit-runner  loadouts3
 docs/away-drill.md  live-agent  awaydrill
 docs/boss-staging.md  credit-runner  bossadapter
 docs/boss-staging.md  credit-runner  encclass
@@ -231,6 +233,7 @@ docs/process/boss-arena.md  credit-runner  bossarena
 docs/process/boss-arena.md  credit-runner  encclass
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/research/  credit-runner  gearresearch
+docs/research/  credit-runner  loadouts3
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
