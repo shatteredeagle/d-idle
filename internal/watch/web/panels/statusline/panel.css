@@ -20,3 +20,4 @@
   [data-panel="statusline"]:is([data-cmode="phone"] *) .line { align-items: flex-start; }
   [data-panel="statusline"]:is([data-cmode="phone"] *) .txt { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 }
+.next-unlock { display: block; color: var(--d-text-2); font-size: var(--d-fs-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

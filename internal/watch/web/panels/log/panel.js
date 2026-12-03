@@ -34,7 +34,7 @@ export function mount(root, ctx) {
   bar.append(...btns);
   wrap.append(bar, list, note);
   // the Drops feed's way to the vault: the Items tab lists what was picked up, the vault page holds every recorded drop (docs/vault.md)
-  const vlink = el('a', 'd-btn', 'Ethereal Vault: every recorded drop');
+  const vlink = el('a', 'd-btn', 'Vault: every drop kept');
   vlink.href = '/watch/vault'; vlink.dataset.size = 'sm'; vlink.dataset.variant = 'ghost'; vlink.dataset.key = 'vault-link';
   wrap.append(vlink);
   ctx.body.append(wrap);

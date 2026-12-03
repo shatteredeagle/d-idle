@@ -74,7 +74,7 @@ export function mount(root, ctx) {
         wallet = ctx.el('a', 'd-chip ether'); wallet.dataset.key = 'ether'; wallet.href = '/watch/vault';
         ctx.body.append(wallet);
       }
-      if (wallet) { wallet.hidden = !h.ether; wallet.textContent = h.ether || ''; wallet.setAttribute('aria-label', h.ether ? h.ether + ' (open the Ethereal Vault)' : 'Ether'); }
+      if (wallet) { wallet.hidden = !h.ether; wallet.textContent = h.ether || ''; wallet.setAttribute('aria-label', h.ether ? h.ether + ' (open the Vault)' : 'Ether'); }
       const s = h.stats;
       res.hidden = !s;
       if (s) for (const k in chips) { chips[k].b.textContent = s.resists[k] + '%'; const l = resistLevel(s.resists[k]); if (l) chips[k].c.dataset.level = l; else delete chips[k].c.dataset.level; }

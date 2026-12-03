@@ -80,6 +80,9 @@ export function mountVault(d) {
   downgrade.setAttribute('aria-describedby', 'vt-down-why');
   const downWhy = el('span', 'vt-down-why'); downWhy.id = 'vt-down-why';
   meterBox.append(meterLabel, meter, meterText, pinsText, wallet, upgrade, downgrade, upgradeWhy, downWhy);
+  pinsText.title = T.pinsHelp || ''; wallet.title = T.etherHelp || ''; // what Pins and Ether mean (review V3)
+  const legend = el('p', 'vt-legend'); legend.dataset.key = 'legend'; // the badge letters on the grid (review V5)
+  (T.legend || []).forEach(([k, label]) => { const w = el('span', 'vt-legend-i'); w.append(el('b', 'vt-tag', k), ' ' + label); legend.appendChild(w); });
   head.append(h1, heroName, meterBox); // the way to other pages is the shared navigation (web/nav.js)
 
   const banner = el('p', 'vt-banner'); banner.hidden = true; banner.setAttribute('role', 'status');
@@ -238,7 +241,7 @@ export function mountVault(d) {
   const tabCtl = el('div', 'vt-tabctl'); tabCtl.dataset.key = 'tab-ctl';
   tabBar.append(tabStrip, tabCtl);
   const floatG = el('div', 'vt-float'); floatG.hidden = true; floatG.setAttribute('aria-hidden', 'true'); // follows the pointer during a drag
-  page.append(head, banner, tabBar, tools, fbar, identWhys, saChip, filters, bar, body, floatG);
+  page.append(head, legend, banner, tabBar, tools, fbar, identWhys, saChip, filters, bar, body, floatG);
   root.replaceChildren ? root.replaceChildren(page, sheetWrap) : (root.appendChild(page), root.appendChild(sheetWrap));
 
   // ---- loading ----
@@ -628,11 +631,11 @@ export function mountVault(d) {
     }
     b.appendChild(el('span', 'vt-name', it.name || TT.noName));
     const tags = el('span', 'vt-tags');
-    if (it.pin) { const t = el('b', 'vt-tag', 'P'); t.dataset.tag = 'pin'; tags.appendChild(t); }
-    if (it.ethereal) { const t = el('b', 'vt-tag', 'E'); t.dataset.tag = 'eth'; tags.appendChild(t); }
+    if (it.pin) { const t = el('b', 'vt-tag', 'P'); t.title = T.pinTag; t.dataset.tag = 'pin'; tags.appendChild(t); }
+    if (it.ethereal) { const t = el('b', 'vt-tag', 'E'); t.title = T.ethTag; t.dataset.tag = 'eth'; tags.appendChild(t); }
     if (it.keep) { const t = el('b', 'vt-tag', { queued: 'Q', creating: '...', kept: 'K', failed: '!' }[it.keep] || 'K'); t.dataset.tag = 'keep-' + it.keep; tags.appendChild(t); }
     else if (it.state !== 'recorded' && !it.sell) { const t = el('b', 'vt-tag', it.state.slice(0, 1).toUpperCase()); t.dataset.tag = 'state'; tags.appendChild(t); }
-    if (it.reveal) { const t = el('b', 'vt-tag', { queued: 'R', working: '...', failed: '!' }[it.reveal] || 'R'); t.dataset.tag = 'reveal-' + it.reveal; tags.appendChild(t); }
+    if (it.reveal) { const t = el('b', 'vt-tag', { queued: 'I', working: '...', failed: '!' }[it.reveal] || 'I'); t.title = T.revealStates[it.reveal]; t.dataset.tag = 'reveal-' + it.reveal; tags.appendChild(t); }
     if (it.sell) { const t = el('b', 'vt-tag', { queued: '$', selling: '...', sold: '$', failed: '!' }[it.sell] || '$'); t.dataset.tag = 'sell-' + it.sell; tags.appendChild(t); }
     b.appendChild(tags);
     if (!it.identified) { b.classList.add('unid'); const u = el('b', 'vt-unid', '?'); u.dataset.tag = 'unid'; u.setAttribute('aria-hidden', 'true'); b.appendChild(u); } // the only identified/unidentified mark: a revealed item carries none
@@ -747,9 +750,10 @@ export function mountVault(d) {
 
   function lines(it, det) {
     const out = [];
-    if (!it.identified) out.push(T.unidTag);
+    // The detail's own lines carry the long Unidentified hint; the short tag would repeat it (review V4).
+    if (!it.identified && !(det && det.lines && det.lines.some((l) => l.startsWith(T.unidTag)))) out.push(T.unidTag);
     out.push(fmt(T.ilvl, { n: it.ilvl }));
-    if (it.sockets) out.push(fmt(T.socketsN, { n: it.sockets }));
+    if (it.sockets) out.push(it.sockets === 1 ? T.socketsOne : fmt(T.socketsN, { n: it.sockets }));
     if (it.ethereal) out.push(T.ethTag);
     if (det && det.lines) det.lines.forEach((l) => { if (!out.includes(l)) out.push(l); });
     return out;
@@ -1860,7 +1864,7 @@ async function boot() {
   const base = cfg.answerBase || (cfg.answerPort ? location.protocol + '//' + location.hostname + ':' + cfg.answerPort : '');
   const post = (p, b) => fetch(base + p, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) }).then(json).catch(() => null);
   const root = doc.getElementById('vt-root');
-  if (!texts || !root) { if (root) root.textContent = 'The Ethereal Vault page could not load its texts.'; return; }
+  if (!texts || !root) { if (root) root.textContent = 'The Vault page could not load its texts.'; return; }
   const overlays = ov;
   const vt = mountVault({ doc, root, overlays, win: window, get, post, texts, now: Date.now, filters: f, IntersectionObserver: window.IntersectionObserver, ResizeObserver: window.ResizeObserver,
     later: (fn, ms) => setTimeout(fn, ms), clear: (t) => clearTimeout(t) });
