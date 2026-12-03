@@ -17,6 +17,7 @@ branch: agent/gearsetup2
 lane: next
 allow-adr: true
 ship: on
+evidence: go test ./internal/scenario -run GearTier|WornEnd|LabPlayed|WriteNeeds; go test ./cmd/d2scenario -run Journal|Accepted|Worn
 owns:
   - "cmd/d2scenario/"
   - "internal/scenario/"
