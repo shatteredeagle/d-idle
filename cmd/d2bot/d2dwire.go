@@ -102,6 +102,7 @@ func buildD2DStack(ctx context.Context, o options, be *d2denv.Backend, nv *nav.N
 		func() merc.Difficulty { return merc.Normal }, log) // d2d starts Normal only (Spec.Difficulty)
 	ta := s.town
 	bg := newBossGame(e, db, cb, nv, lt, ta.ToTown)
+	bg.stage = &stageKit{cast: cb.Portal, town: d2dTown{townAdapter: ta, portal: cb.Portal}}
 	br := newBossRunner(bg)
 	s.task.Boss = bossKill(br, log.Info)
 	s.task.Farm = farmLoop(bg, br, log.Info)

@@ -438,7 +438,21 @@ func (f *Fighter) Antidotes(snap *d2.Snapshot) int {
 	return BeltOf(snap.Inventory, f.cat).Count(PotionAntidote)
 }
 
-// Antidote drinks one antidote potion from the belt (ErrNoPotion when there is none). Poison is cured by the state
+// AntidotesHeld is Antidotes plus the pack: what Antidote can drink (the boss view reads it, review G3).
+func (f *Fighter) AntidotesHeld(snap *d2.Snapshot) int {
+	n := f.Antidotes(snap)
+	if snap.Inventory == nil {
+		return n
+	}
+	for i := range snap.Inventory.Items {
+		if u := &snap.Inventory.Items[i]; u.Item != nil && u.Item.Where == d2.ContInventory && f.cat.Item(u.Class).Potion == PotionAntidote {
+			n++
+		}
+	}
+	return n
+}
+
+// Antidote drinks one antidote potion from the belt, else from the pack (ErrNoPotion when there is none). Poison is cured by the state
 // ending, so the caller checks Player.Poisoned afterwards.
 func (f *Fighter) Antidote(ctx context.Context) error {
 	snap, err := f.read(ctx)
@@ -447,7 +461,13 @@ func (f *Fighter) Antidote(ctx context.Context) error {
 	}
 	col, ok := BeltOf(snap.Inventory, f.cat).ColumnFor(PotionAntidote, false)
 	if !ok {
-		return ErrNoPotion
+		// the belt planner has no antidote column, so a bought antidote lands in the pack (review G3)
+		if f.packPotion(snap, PotionAntidote) == nil {
+			return ErrNoPotion
+		}
+		f.sendMu.Lock()
+		defer f.sendMu.Unlock()
+		return f.drinkFromPack(ctx, snap, PotionAntidote)
 	}
 	if err := f.e.In.Key(strconv.Itoa(col + 1)); err != nil {
 		return err

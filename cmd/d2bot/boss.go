@@ -39,7 +39,8 @@ type bossGame struct {
 	// toTown is the Townsman's ToTown (reuses an open portal); loot walks use the navigator.
 	toTown func(ctx context.Context) error
 
-	pinned     pinState // consecutive Attack slices that ended near one spot
+	stage      *stageKit // nil: no staging portal (bossActs has no Stager, the encounter rows stay inert)
+	pinned     pinState  // consecutive Attack slices that ended near one spot
 	cloudIDs   map[int]bool
 	logPresets map[int]int
 	seenLog    map[uint32]time.Time // unique units already logged (rate limit), docs/boss.md live checks 2, 3, 5, 6
@@ -120,7 +121,7 @@ func (g *bossGame) viewOf(s *d2.Snapshot) boss.View {
 		Area: p.Area, Difficulty: int(p.Difficulty), Level: p.Level, Pos: boss.Pt{X: p.X, Y: p.Y},
 		Life: p.Life, Max: p.MaxLife, Mana: p.Mana, MaxMana: p.MaxMana, Dead: combat.IsDead(p),
 		Poisoned: p.Poisoned(), PoisonRes: p.Resist.Poison,
-		Antidotes: belt.Count(combat.PotionAntidote), Potions: belt.Count(combat.PotionHealing) + belt.Count(combat.PotionRejuv),
+		Antidotes: g.f.AntidotesHeld(s), Potions: belt.Count(combat.PotionHealing) + belt.Count(combat.PotionRejuv),
 	}
 	if g.e != nil {
 		v.BeltSlots = combat.BeltCapacity(s.Inventory, g.e.Data)
@@ -337,8 +338,12 @@ func newBossRunner(g *bossGame) *actRunner {
 			}
 		}
 	}
+	var acts boss.Actions = bossActs{g}
+	if k := g.stageKitOf(); k != nil {
+		acts = stagedActs{bossActs{g}, k}
+	}
 	return &actRunner{FarmRunner: boss.FarmRunner{Act45Runner: boss.Act45Runner{
-		Runner: boss.Runner{W: g, A: bossActs{g}, Scripts: sc, Opts: boss.Opts{CanTeleportFn: func() bool { return g.nv != nil && g.nv.HasTeleport() }, AndarielMinLevel: andarielFloor(g.e), FloorOff: task.TryActive, MaxRetreats: brMaxRetreats(g.e), Hooks: boss.Hooks{
+		Runner: boss.Runner{W: g, A: acts, Scripts: sc, Opts: boss.Opts{CanTeleportFn: func() bool { return g.nv != nil && g.nv.HasTeleport() }, AndarielMinLevel: andarielFloor(g.e), FloorOff: task.TryActive, MaxRetreats: brMaxRetreats(g.e), Hooks: boss.Hooks{
 			BeforeAttack: func(ctx context.Context, _ boss.View, _ boss.Mon) error { return g.f.Buff(ctx) },
 		}}},
 		Ops: objectAdapter{e: g.e, nv: g.nv},
