@@ -39,6 +39,10 @@ One folder, no installer, no Docker. Download from the [release page](https://gi
 | `MANIFEST.json`, `MANIFEST.json.sig` | the release manifest and its signature (checked by the updater) |
 | `SOURCE.txt` | where the source of each shipped binary is |
 
+> **Windows: you will see "Windows protected your PC".** That is expected. The Windows program is not signed yet (signing is a later
+> decision), so Windows SmartScreen does not know it. If you trust the download (check the hash in step 1 first if you want to be sure),
+> click **More info**, then **Run anyway**. The warning appears the first time only. Nothing is installed; delete the folder to remove d.idle.
+
 1. Verify the download: put the files in one folder and run `sha256sum -c SHA256SUMS` (Linux) or compare `Get-FileHash` output with it (Windows).
    The manifest is signed with an Ed25519 release key; `didle --update` verifies that signature before it trusts anything
    (design: [docs/design/standalone-selfupdate-2026-12-01.md](docs/design/standalone-selfupdate-2026-12-01.md), section 4). A separate

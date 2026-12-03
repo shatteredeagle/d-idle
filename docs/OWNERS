@@ -126,14 +126,17 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
+README.md  credit-runner  uxwins1
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+cmd/d2bot/vaultkeep.go  credit-runner  uxwins1
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  orphanfix
 cmd/didlebundle/  credit-runner  updwire
+cmd/didlebundle/  credit-runner  uxwins1
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -214,10 +217,13 @@ docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
 docs/research/upstream-next.md  credit-runner  upstream-next
+docs/reset.md  credit-runner  uxwins1
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  orphanfix
+docs/standalone-bundle.md  credit-runner  uxwins1
+docs/standalone-quickstart.md  credit-runner  uxwins1
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
@@ -237,7 +243,25 @@ internal/decide/variants_test.go  credit-runner  qdensity
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
+internal/questboard/desk.go  credit-runner  uxwins1
+internal/watch/funwire.go  credit-runner  uxwins1
+internal/watch/herostrip_test.go  credit-runner  uxwins1
+internal/watch/resetui_test.go  credit-runner  uxwins1
+internal/watch/returnscreen.go  credit-runner  uxwins1
+internal/watch/returnscreen_test.go  credit-runner  uxwins1
+internal/watch/testdata/quests/  credit-runner  uxwins1
+internal/watch/testdata/questui/  credit-runner  uxwins1
+internal/watch/testdata/returnscreen/  credit-runner  uxwins1
+internal/watch/vaultapi.go  credit-runner  uxwins1
+internal/watch/vaultapi_test.go  credit-runner  uxwins1
+internal/watch/web/panels/hero-meters/  credit-runner  uxwins1
+internal/watch/web/panels/quest-board/  credit-runner  uxwins1
+internal/watch/web/panels/quest-list/  credit-runner  uxwins1
+internal/watch/web/resetui.js  credit-runner  uxwins1
+internal/watch/web/shell.css  credit-runner  uxwins1
+internal/watch/web/shell.js  credit-runner  uxwins1
 internal/watch/web/update.js  credit-runner  updwire
+internal/watch/web/utilities.css  credit-runner  uxwins1
 tools/ci/  credit-runner  dlv-cleanup
 tools/provingground/  credit-runner  palproof5
 tools/provingground/golden/  credit-runner  skpbarb

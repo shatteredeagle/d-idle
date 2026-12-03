@@ -83,6 +83,16 @@ out.hardSheet = !sheet.hidden && doc.activeElement === go;
 reply = { schema: 'watch.reset/1', state: 'resetting', hard: true, reason: 'restarting the bot' };
 go.listeners.click[0](); await tick();
 out.hardPosted = posts[posts.length - 1]; out.hardClosed = sheet.hidden;
+// the menu entry asks first: nothing is sent until Restart is pressed, Cancel sends nothing, and the sent reset is the soft one
+const before = posts.length;
+clock += COOLDOWN_MS + 1; view = { schema: 'watch.reset/1', state: 'idle' }; reply = { schema: 'watch.reset/1', state: 'resetting' };
+doc.listeners['d2:reset-ask']({ detail: { confirm: true } });
+out.menuAsks = !sheet.hidden && posts.length === before;
+nodes.find((n) => n.dataset.key === 'reset-cancel').listeners.click[0]();
+out.menuCancel = sheet.hidden && posts.length === before;
+doc.listeners['d2:reset-ask']({ detail: { confirm: true } });
+go.listeners.click[0](); await tick();
+out.menuConfirm = sheet.hidden && posts.length === before + 1 && posts[posts.length - 1] === '/api/reset {}';
 console.log(JSON.stringify(out));
 `
 	f := filepath.Join(dir, "h.mjs")
@@ -97,7 +107,7 @@ console.log(JSON.stringify(out));
 		`"instant":{"sheetHidden":true,"label":"Resetting...","strip":"Reset sent. Resetting... leaving the game","toast":[],"posted":["/api/reset {}"]}`,
 		`"cooldownPosts":1`, `"busyLabel":"Resetting..."`, `"stripGone":true`, `"labelBack":"Reset"`, "good:Reset done",
 		`"afterCooldown":2`, `"refused":{"label":"Reset","toast":"warn:A measured run is never reset","strip":true}`, `"retryAfterRefusal":4`,
-		`"failedStrip":"Reset failed: the game did not come back"`, `"hardSheet":true`, `"hardPosted":"/api/reset {\"hard\":true}"`, `"hardClosed":true`,
+		`"failedStrip":"Reset failed: the game did not come back"`, `"hardSheet":true`, `"hardPosted":"/api/reset {\"hard\":true}"`, `"hardClosed":true`, `"menuAsks":true`, `"menuCancel":true`, `"menuConfirm":true`,
 		`"phaseStuck":{"active":true,"text":"Resetting... the bot was stuck, restarting it"`, `"text":"Restarting the bot..."`, `"refOff":"Reset is not available on this hero yet"`,
 	} {
 		if !strings.Contains(got, want) {
