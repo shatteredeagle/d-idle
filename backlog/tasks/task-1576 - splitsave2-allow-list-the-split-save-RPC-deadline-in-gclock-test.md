@@ -1,10 +1,11 @@
 ---
 id: TASK-1576
 title: 'splitsave2: allow-list the split save RPC deadline in gclock test'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T21:12:00Z'
+updated_date: '2026-12-03T21:30:00Z'
 labels:
   - bot
   - bug

@@ -1,7 +1,7 @@
 ---
 id: TASK-1575
 title: 'stagefix: clearinv before staged gear tier, act gate stall log'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-03T20:54:00Z'
@@ -28,6 +28,7 @@ owns:
   - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
+updated_date: '2026-12-03 21:30'
 ---
 
 ## Description
