@@ -356,10 +356,22 @@ func TestBuildV2SorceressSequence(t *testing.T) {
 		}
 	}
 	ci, _ := gear.ClassStart("sorceress")
+	tbl, err := LoadBuild(SorceressNormal30, "")
+	if err != nil {
+		t.Fatal(err)
+	}
 	for lv := 2; lv <= 15; lv++ {
 		a := snaps[lv].attr
-		if a[Ene] != ci.Ene || a[Dex] != ci.Dex {
-			t.Errorf("clvl %d: energy/dexterity moved (%v), v2 spends everything on Vitality after the Str floor", lv, a)
+		// the default table is the Energy table since 2026-12-02: Energy follows its rows (the snapshot of clvl lv holds
+		// the rows below lv: V by the failing run), Dexterity never moves
+		ene := ci.Ene
+		for _, r := range tbl.Rows {
+			if r.Clvl < lv {
+				ene += r.Attr[Ene]
+			}
+		}
+		if a[Ene] != ene || a[Dex] != ci.Dex {
+			t.Errorf("clvl %d: energy %d (want %d) or dexterity moved (%v)", lv, a[Ene], ene, a)
 		}
 		if a[Str] != 12 {
 			t.Errorf("clvl %d: Str %d, want the floor of 12 and no more", lv, a[Str])
@@ -411,8 +423,9 @@ func TestBuildV2PaladinSequence(t *testing.T) {
 	if skillAt(snaps, 5, "Prayer") != 1 {
 		t.Errorf("Prayer by clvl 5: %v", snaps[5].skills)
 	}
-	if skillAt(snaps, 9, "Smite") != 0 || skillAt(snaps, 10, "Smite") != 1 {
-		t.Errorf("Smite must arrive at clvl 10")
+	// PALDIFFS: the clvl 10 point is a Holy Fire point (Smite no longer bought).
+	if skillAt(snaps, 10, "Smite") != 0 || skillAt(snaps, 9, "Holy Fire") != 0 || skillAt(snaps, 10, "Holy Fire") != 1 {
+		t.Errorf("clvl 10 must buy Holy Fire, not Smite: %v", snaps[10].skills)
 	}
 	if skillAt(snaps, 11, "Zeal") != 0 || skillAt(snaps, 15, "Zeal") != 4 {
 		t.Errorf("Zeal 0 at 11 and 4 at 15, got %d / %d", skillAt(snaps, 11, "Zeal"), skillAt(snaps, 15, "Zeal"))

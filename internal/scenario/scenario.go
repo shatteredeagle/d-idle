@@ -104,6 +104,9 @@ type Pre struct {
 	Level int    `json:"level,omitempty"`
 	// FromSave starts the hero from an earned save of this milestone instead of setup verbs (earned.go; the run is EARNED).
 	FromSave string `json:"from_save,omitempty"`
+	// GearTier is "<class>/T<n>": the hero wears the fixed gear tier of data/gearTiers before the start (card gearsetup, ADR 0033).
+	// With no other pre write the setup is SETUP-EQUIPPED, with any other it is CHEATED; items outside the table are refused.
+	GearTier string `json:"gear_tier,omitempty"`
 	// HeroProfile is the hero library profile of the prepared hero (internal/scenario/hero): "played" (opt-in: the points
 	// are spent as the build table spends them and the main attack is bound, so the hero fights with its class skills) or
 	// "banked" (every point left unspent, as before the profile existed). Mandatory: Validate refuses a scenario without it.

@@ -1,0 +1,183 @@
+{
+ "version": "didle.geartiers/1",
+ "class": "Paladin",
+ "source": "V: docs/research/fixed-loadouts-2026-12-02.md (read from the 1.14d tables there, not re-read in this card)",
+ "note": "Fixed Normal gear tiers. quality 0 is the code's normal quality. Only items whose code the research doc tags V; named finds, runewords and rings that no give verb can fix by base code are listed in gaps, not worn.",
+ "tiers": {
+  "T10": {
+   "clvl": 10,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "scp",
+     "name": "Scepter"
+    },
+    {
+     "slot": "lhand",
+     "code": "pa2",
+     "name": "Rondache"
+    },
+    {
+     "slot": "torso",
+     "code": "hla",
+     "name": "Hard Leather"
+    },
+    {
+     "slot": "head",
+     "code": "skp",
+     "name": "Skull Cap"
+    },
+    {
+     "slot": "gloves",
+     "code": "vgl",
+     "name": "Heavy Gloves"
+    },
+    {
+     "slot": "feet",
+     "code": "vbt",
+     "name": "Heavy Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "vbl",
+     "name": "Light Belt"
+    }
+   ],
+   "gaps": []
+  },
+  "T18": {
+   "clvl": 18,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "gsc",
+     "name": "Grand Scepter"
+    },
+    {
+     "slot": "lhand",
+     "code": "kit",
+     "name": "Steelclash",
+     "quality": 7
+    },
+    {
+     "slot": "torso",
+     "code": "chn",
+     "name": "Chain Mail"
+    },
+    {
+     "slot": "head",
+     "code": "fhl",
+     "name": "Full Helm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl",
+     "name": "Bracers (M)"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Chain Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "mbl",
+     "name": "Belt (M)"
+    }
+   ],
+   "gaps": []
+  },
+  "T24": {
+   "clvl": 24,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "wsp",
+     "name": "War Scepter"
+    },
+    {
+     "slot": "lhand",
+     "code": "kit",
+     "name": "Steelclash",
+     "quality": 7
+    },
+    {
+     "slot": "torso",
+     "code": "chn",
+     "name": "Chain Mail"
+    },
+    {
+     "slot": "head",
+     "code": "fhl",
+     "name": "Full Helm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl",
+     "name": "Bracers (M)"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Chain Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "tbl",
+     "name": "Heavy Belt"
+    }
+   ],
+   "gaps": [
+    "Stealth runeword (Tal+Eth) in the chain mail: no verb makes a runeword (fork gap)",
+    "Manald Heal ring: ring unique not deterministic by base code, left out"
+   ]
+  },
+  "T30": {
+   "clvl": 30,
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "wsp",
+     "name": "War Scepter"
+    },
+    {
+     "slot": "lhand",
+     "code": "kit",
+     "name": "Steelclash",
+     "quality": 7
+    },
+    {
+     "slot": "torso",
+     "code": "chn",
+     "name": "Chain Mail"
+    },
+    {
+     "slot": "head",
+     "code": "fhl",
+     "name": "Full Helm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl",
+     "name": "Bracers (M)"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Chain Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "tbl",
+     "name": "Heavy Belt"
+    }
+   ],
+   "gaps": [
+    "Stealth runeword in the chain mail (fork gap)",
+    "Duskdeep on the full helm: unique not shown deterministic by base code, white fhl worn instead",
+    "Manald Heal ring and Nokozan Relic amulet: left out (unique by base not deterministic)",
+    "Merc gear: no verb gives or equips merc gear (fork gap)"
+   ]
+  }
+ }
+}
