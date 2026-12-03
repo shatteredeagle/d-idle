@@ -126,6 +126,13 @@ func (t GearTier) gearSeeds(label string, reason func(string) string) []Seed {
 	return out
 }
 
+// IsGearTag reports whether a setup tag says the hero went through a gear verb: SETUP-EQUIPPED, the gear-tier marker or a
+// gear_tier=<class>/T<n> tag, in any letter case (the earned-chain guards compare cases, which once never matched).
+func IsGearTag(t string) bool {
+	u := strings.ToLower(strings.TrimSpace(t))
+	return u == strings.ToLower(SetupEquipped) || u == gearTierTag || u == ProvSetupEquipped || strings.HasPrefix(u, GearTierTagPrefix)
+}
+
 // GearTierOf returns the tier a ledger record's tags name ("" when none).
 func GearTierOf(tags []string) string {
 	for _, t := range tags {
@@ -136,7 +143,55 @@ func GearTierOf(tags []string) string {
 	return ""
 }
 
-// EquippedSentence is the only honest wording of a SETUP-EQUIPPED result.
-func EquippedSentence(what string, tags []string) string {
-	return fmt.Sprintf("%s wearing the fixed %s kit (setup-equipped)", what, GearTierOf(tags))
+// CheckGearLevel refuses a tier the hero is too low for: a hero below the tier's clvl cannot wear it by the game's own
+// requirements, so the label would describe a state play cannot reach (review 2026-12-03 F2). level is the hero's level at
+// the moment the gear is written.
+func CheckGearLevel(t GearTier, label string, level int) error {
+	if level < t.Clvl {
+		return fmt.Errorf("gear tier %s is for clvl %d, the hero is clvl %d: a hero below the tier's level cannot carry its tag", label, t.Clvl, level)
+	}
+	return nil
+}
+
+// WornRead is one worn item as the game reports it (`items` with loc=1: slot, code, quality), read by the runner at
+// the run start and again at the end. Quality 0 is "not reported".
+type WornRead struct {
+	Slot    int    `json:"slot"`
+	Code    string `json:"code"`
+	Quality int    `json:"quality,omitempty"`
+}
+
+// CompareWorn lists what differs between the tier table and a worn read: every table item must be worn in its body slot
+// with its code and, when the table names a quality and the read reports one, that quality. Items worn beside the table
+// are not a difference (the hero keeps whatever the tier does not name). An empty answer is a match.
+func (t GearTier) CompareWorn(read []WornRead) []string {
+	var diffs []string
+	for _, it := range t.Items {
+		slot := BodySlot[it.Slot]
+		var got *WornRead
+		for i := range read {
+			if read[i].Slot == slot {
+				got = &read[i]
+				break
+			}
+		}
+		switch {
+		case got == nil:
+			diffs = append(diffs, fmt.Sprintf("%s: %s expected, nothing worn", it.Slot, it.Code))
+		case got.Code != it.Code:
+			diffs = append(diffs, fmt.Sprintf("%s: %s expected, %s worn", it.Slot, it.Code, got.Code))
+		case it.Quality > 0 && got.Quality > 0 && got.Quality != it.Quality:
+			diffs = append(diffs, fmt.Sprintf("%s: %s quality %d expected, %d worn", it.Slot, it.Code, it.Quality, got.Quality))
+		}
+	}
+	return diffs
+}
+
+// EquippedSentence is the only honest wording of a SETUP-EQUIPPED result. "wearing the fixed kit" needs the worn read at
+// the end of the run to match the table too; otherwise (mismatch, or not read) the run only "started in" the kit.
+func EquippedSentence(what string, tags []string, wornAtEndOK *bool) string {
+	if wornAtEndOK != nil && *wornAtEndOK {
+		return fmt.Sprintf("%s wearing the fixed %s kit (setup-equipped)", what, GearTierOf(tags))
+	}
+	return fmt.Sprintf("%s having started in the fixed %s kit (setup-equipped; the worn set at the end was not confirmed)", what, GearTierOf(tags))
 }

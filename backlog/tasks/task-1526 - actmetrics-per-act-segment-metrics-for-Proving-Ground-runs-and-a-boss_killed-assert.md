@@ -1,10 +1,13 @@
 ---
 id: TASK-1526
-title: 'actmetrics: per-act segment metrics for Proving Ground runs and a boss_killed assert'
-status: Proposed
+title: >-
+  actmetrics: per-act segment metrics for Proving Ground runs and a boss_killed
+  assert
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:03:00Z'
+updated_date: '2026-12-03T05:11:00Z'
 labels:
   - bot
   - feature

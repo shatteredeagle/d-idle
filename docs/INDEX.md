@@ -286,6 +286,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [belt-plan.md](belt-plan.md): Belt plan knob (TASK-164) (status: built and tested offline; the live drill is below. Tags: V = proven by a test in this tree, S = from a...)
 - [beltfill.md](beltfill.md): Belt fill (BELTFILL)
 - [beltfix.md](beltfix.md): beltfix: healing columns, belt repair, pack drink (SURVIVAL bug) (status: built and tested offline; nothing ran live. Tags: V = verified (how is said), S = secondary, U =...)
+- [boss-staging.md](boss-staging.md): Boss staging portal and encounter rows (card bossstage) (status: current for the offline part; nothing here ran live. Source: user input 2026-12-02 (veteran practice) and...)
 - [boss.md](boss.md): Boss scripts: internal/boss (agent BOSSRUNS) (status: partly stale (2026-10-30). Andariel's level floor is the knob `boss.andarielMinLevel` (docs/knobs.md,...)
 - [bot-small.md](bot-small.md): Bot small fixes (change botsmall) (status: notes of one small change card; offline only, nothing here is verified live.)
 - [bot.md](bot.md): bot: the core that ties the layers together (agent BOT)
@@ -707,6 +708,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [palact2data-review-2026-12-03.md](reviews/palact2data-review-2026-12-03.md): Review of agent/palact2data (Act 2 areaxp rows, Paladin Act 2 slices, trigger.acts, plan-step rules)
 - [standalone-security-review-2026-12-03.md](reviews/standalone-security-review-2026-12-03.md): Stand-alone bundle: adversarial security review (2026-12-03) (status: current. Review of `origin/main` at `4df5b675a`. Read-only: no product code was changed, no game was run....)
 - [support-bundle-security-2026-11-15.md](reviews/support-bundle-security-2026-11-15.md): Security review: support bundle upload (branch agent/support, tip 88eecae7b) (status: review of task 542 / card `support` before merge (mergeq #811). Reviewer: Opus, single, offline. Nothing...)
+- [ux-review-2026-12-03.md](reviews/ux-review-2026-12-03.md): UI/UX and first-experience review, as a stranger meets d.idle (2026-12-03) (status: current (card uxreview, TASK-1549). Review only; no code changed. Consumer: the coordinator and the user's...)
 
 `reviews/weekly/`
 
@@ -1371,6 +1373,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [needs-owner-2026-11-28.md](probes/needs-owner-2026-11-28.md): Needs owner (2026-11-28 night)
 - [night-log-2026-11-28.md](probes/night-log-2026-11-28.md): Night log 2026-11-28 (coordinator, unattended) (status: living. One line per coordinator tick. Rules: memory 'OVERNIGHT RULES' of 2026-11-28 00:30 (model:...)
 - [pactnative.md](probes/pactnative.md): pactnative: do the native difficulty levers work offline on 1.14d? (TASK-170) (status: probe result of 2026-11-08 (overnight, one hidden instance). Facts for the Pact design note...)
+- [paladin-andariel-2026-12-02.md](probes/paladin-andariel-2026-12-02.md): Paladin to Andariel, seed 13, 3000 virtual minutes, 2026-12-02 (card palandy) (status: one seed, full 3000 virtual minutes, RED. Tags: V = read from the run's result JSON, bot log and taps log...)
 - [paladin-aura-audit-2026-11-26.md](probes/paladin-aura-audit-2026-11-26.md): Paladin aura audit (2026-11-26) (status: audit, read-only; no fix made. Question (owner): auras only work when selected on an active skill slot...)
 - [paladin-aura-live-2026-11-26.md](probes/paladin-aura-live-2026-11-26.md): Paladin aura state on d2d, measured live (2026-11-26) (status: probe result, read-only on the bot; no fix needed for the pick path. Follows...)
 - [paladin-default-proof-2026-11-29.md](probes/paladin-default-proof-2026-11-29.md): Paladin default build: Blessed Hammer, Holy Shield (card skp-paladin-default, TASK-1291) (status: current (agent skp-paladin, branch agent/skp-paladin). No live run was made by this card (see section 1)....)
@@ -1435,6 +1438,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sme-necromancer-review-2026-11-27.md](probes/sme-necromancer-review-2026-11-27.md): SME review: Necromancer data built by card necroepic (2026-11-27) (status: current. Advice only, no code run, no game. Tags: SRC (read in this repo, path given), EXP (veteran...)
 - [sme-other-classes-review-2026-11-27.md](probes/sme-other-classes-review-2026-11-27.md): SME review: Druid, Barbarian, Amazon, Assassin (2026-11-27) (status: advice only, no code or data changed. Tags: SRC = read in this checkout this turn (path given), EXP =...)
 - [sme-paladin-sorceress-review-2026-11-27.md](probes/sme-paladin-sorceress-review-2026-11-27.md): SME review: Sorceress (cold default) and Paladin (hammerdin, hammerdin_zeal), 2026-11-27 (status: advice only, no code or data changed. Tags: SRC = read in this checkout this turn (path given), EXP =...)
+- [sorceress-atk-2026-12-03.md](probes/sorceress-atk-2026-12-03.md): Sorceress atk table vs Andariel (card sorcatk) (status: offline only; nothing here ran live. Table and plan:...)
 - [sorceress-energy-trial-2026-12-01.md](probes/sorceress-energy-trial-2026-12-01.md): Sorceress energy trial (F1), 2026-12-01 (status: energy run finished (RED on skill asserts, as expected); baseline sorcnew3 finished, numbers final. Card...)
 - [sorceress-newbuild-2026-11-30.md](probes/sorceress-newbuild-2026-11-30.md): Sorceress proof on the new build, 2026-11-30 (card sorcnew, TASK-1411) (status: RUN DONE AND READ (one seed, RED judged, see section 4). Tags: V = read on the worker host or in the repo,...)
 - [sorceress-proof-2026-11-29.md](probes/sorceress-proof-2026-11-29.md): Sorceress example proof, 2026-11-29 (card P3, demo-sorc-scen TASK-1231, demo-sorc-promote TASK-1232) (status: current (agents sorcproof and sorcproof2, branches agent/sorcproof and agent/sorcproof2; the judged runs...)

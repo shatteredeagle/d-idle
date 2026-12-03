@@ -9,7 +9,7 @@ import (
 var gearClasses = []string{"Paladin", "Sorceress"}
 
 func gearScenario(class string, mut func(*Pre)) Scenario {
-	p := Pre{GearTier: class + "/T18"}
+	p := Pre{GearTier: class + "/T18", FromSave: "clvl-24"} // a staged hero: a fresh clvl 1 hero cannot carry any tier
 	if mut != nil {
 		mut(&p)
 	}
@@ -52,8 +52,101 @@ func TestGearTierAloneIsSetupEquipped(t *testing.T) {
 				t.Errorf("%s: seed %+v", c, s)
 			}
 		}
+		if su.Gear == nil || su.Gear.Label != c+"/T18" || su.FromSave != "clvl-24" {
+			t.Errorf("%s: gear plan %+v from_save %q", c, su.Gear, su.FromSave)
+		}
 		if err := gearScenario(c, nil).CheckProvenance(); err != nil {
 			t.Error(err)
+		}
+	}
+}
+
+// The tier is tied to the hero's level: a fresh clvl 1 hero cannot be tagged with any tier (review F2).
+func TestGearTierNeedsTheHeroLevel(t *testing.T) {
+	for _, c := range gearClasses {
+		for _, tier := range []string{"T10", "T18", "T30"} {
+			fresh := gearScenario(c, func(p *Pre) { p.FromSave, p.GearTier = "", c+"/"+tier })
+			if _, err := BuildSetup(fresh, c, 1); err == nil || !strings.Contains(err.Error(), "clvl") {
+				t.Errorf("%s/%s on a fresh clvl 1 hero: %v", c, tier, err)
+			}
+		}
+		// a written level is CHEATED anyway, but the tier still has to fit it
+		low := gearScenario(c, func(p *Pre) { p.FromSave, p.Level = "", 17 })
+		if _, err := BuildSetup(low, c, 1); err == nil {
+			t.Errorf("%s: clvl 17 with the T18 kit accepted", c)
+		}
+		ok := gearScenario(c, func(p *Pre) { p.FromSave, p.Level = "", 18 })
+		if su, err := BuildSetup(ok, c, 1); err != nil || SetupTag(su.Tags) != SetupCheated {
+			t.Errorf("%s: clvl 18 with T18: %v %v", c, su.Tags, err)
+		}
+		f, _ := LoadGearTierFile(c)
+		tr := f.Tiers["T24"]
+		if err := CheckGearLevel(tr, c+"/T24", 23); err == nil {
+			t.Errorf("%s: level 23 for T24 accepted", c)
+		}
+		if err := CheckGearLevel(tr, c+"/T24", 24); err != nil {
+			t.Error(err)
+		}
+	}
+}
+
+// A row that asks for a verb that can write after the start is neither SETUP-EQUIPPED nor EARNED.
+func TestWriteNeedsRefuseTheLabels(t *testing.T) {
+	for _, c := range gearClasses {
+		for _, need := range []string{"item.equipdirect", "item.create", "vault.paygold", "vault.creditgold", "flag.item-verbs"} {
+			g := gearScenario(c, func(p *Pre) {})
+			g.Needs = []string{need}
+			su, err := BuildSetup(g, c, 1)
+			if err != nil || SetupTag(su.Tags) != SetupCheated || GearTierOf(su.Tags) != c+"/T18" {
+				t.Errorf("%s %s: gear row tags %v %v", c, need, su.Tags, err)
+			}
+			e := Scenario{ID: "x.earned", Kind: KindBehaviour, Pre: Pre{FromSave: "clvl-24"}, Needs: []string{need},
+				Matrix: Matrix{Classes: []string{c}, Seeds: []int64{1}}}
+			su, err = BuildSetup(e, c, 1)
+			if err != nil || SetupTag(su.Tags) == SetupEarned {
+				t.Errorf("%s %s: an earned row with a write need is still EARNED: %v %v", c, need, su.Tags, err)
+			}
+		}
+		g := gearScenario(c, nil)
+		g.Needs = []string{"item.equip", "item.identify"} // the normal item verbs are not writes
+		if su, _ := BuildSetup(g, c, 1); SetupTag(su.Tags) != SetupEquipped {
+			t.Errorf("%s: plain item verbs demoted the run: %v", c, su.Tags)
+		}
+	}
+}
+
+// The worn read is compared with the table by slot and code (and the quality when both name one).
+func TestCompareWorn(t *testing.T) {
+	for _, c := range gearClasses {
+		f, _ := LoadGearTierFile(c)
+		tier := f.Tiers["T18"]
+		var read []WornRead
+		for _, it := range tier.Items {
+			read = append(read, WornRead{Slot: BodySlot[it.Slot], Code: it.Code, Quality: it.Quality})
+		}
+		if d := tier.CompareWorn(read); len(d) != 0 {
+			t.Fatalf("%s: a faithful read differs: %v", c, d)
+		}
+		if d := tier.CompareWorn(append(read, WornRead{Slot: 99, Code: "zzz"})); len(d) != 0 {
+			t.Errorf("%s: an item beside the table is not a difference: %v", c, d)
+		}
+		if d := tier.CompareWorn(read[1:]); len(d) != 1 || !strings.Contains(d[0], "nothing worn") {
+			t.Errorf("%s: a missing item: %v", c, d)
+		}
+		wrong := append([]WornRead(nil), read...)
+		wrong[0].Code = "zzz"
+		if d := tier.CompareWorn(wrong); len(d) != 1 || !strings.Contains(d[0], "zzz worn") {
+			t.Errorf("%s: a wrong code: %v", c, d)
+		}
+		for i, it := range tier.Items {
+			if it.Quality > 0 {
+				wq := append([]WornRead(nil), read...)
+				wq[i].Quality = it.Quality%9 + 1
+				if d := tier.CompareWorn(wq); len(d) != 1 || !strings.Contains(d[0], "quality") {
+					t.Errorf("%s: a wrong quality: %v", c, d)
+				}
+				break
+			}
 		}
 	}
 }
@@ -101,9 +194,6 @@ func TestGearTierRefusesOutsiders(t *testing.T) {
 		if _, err := BuildSetup(gearScenario(c, func(p *Pre) { p.GearTier = c + "/T99" }), c, 1); err == nil {
 			t.Errorf("%s: unknown tier accepted", c)
 		}
-		if _, err := BuildSetup(gearScenario(c, func(p *Pre) { p.FromSave = "clvl-12" }), c, 1); err == nil {
-			t.Errorf("%s: gear tier with from_save accepted", c)
-		}
 	}
 }
 
@@ -112,6 +202,8 @@ func equippedRec(c string, writes int) Result {
 	r.Run.Class = c
 	r.Tags = []string{SetupEquipped, GearTierTagPrefix + c + "/T18"}
 	r.State = &State{Source: "d2d-observer-reload", WritesAfterStart: writes}
+	yes := true
+	r.WornStartOK, r.WornEndOK = &yes, &yes
 	return r
 }
 
@@ -141,8 +233,19 @@ func TestLedgerSetupEquippedNeedsZeroWrites(t *testing.T) {
 	if got := ReleaseView([]LedgerRecord{rec}, "abc1234"); len(got) != 0 {
 		t.Errorf("release view took a SETUP-EQUIPPED run: %v", got)
 	}
-	if s := EquippedSentence("kills Andariel", rec.SetupTags); s != "kills Andariel wearing the fixed Paladin/T18 kit (setup-equipped)" {
+	if s := EquippedSentence("kills Andariel", rec.SetupTags, rec.WornEndOK); s != "kills Andariel wearing the fixed Paladin/T18 kit (setup-equipped)" {
 		t.Error(s)
+	}
+	no := false
+	for _, end := range []*bool{nil, &no} {
+		if s := EquippedSentence("kills Andariel", rec.SetupTags, end); strings.Contains(s, "wearing") {
+			t.Errorf("an unconfirmed worn set at the end must not say wearing: %s", s)
+		}
+	}
+	noStart := rec
+	noStart.WornStartOK = nil
+	if noStart.Validate() == nil {
+		t.Error("SETUP-EQUIPPED without a matching worn read at the start accepted")
 	}
 }
 

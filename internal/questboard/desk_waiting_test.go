@@ -45,7 +45,10 @@ func TestWaitingForNever(t *testing.T) {
 	if got := waitingFor(false, false, ReadySafe); got != WaitNeverAuto {
 		t.Fatal(got)
 	}
-	if got := autoWord(true, false); got != AutoNever {
+	if got := autoWord(false, false); got != AutoNever {
+		t.Fatal(got)
+	}
+	if got := autoWord(true, false); got != AutoOn { // an act boss quest (autoStart ready) starts itself
 		t.Fatal(got)
 	}
 	if got := waitingFor(true, true, ReadyTooHard); got != WaitStartTap {

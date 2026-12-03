@@ -1,10 +1,13 @@
 ---
 id: TASK-1532
-title: 'fablerev1: adversarial security review of the standalone self-update, orphan sweep and token handling'
-status: Proposed
+title: >-
+  fablerev1: adversarial security review of the standalone self-update, orphan
+  sweep and token handling
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:19:00Z'
+updated_date: '2026-12-03T04:51:00Z'
 labels:
   - docs
   - readonly

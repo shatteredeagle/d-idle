@@ -72,6 +72,8 @@ type State struct {
 	// Merc is the `merc=` value of the state verb ("x,y:RG", "-" none); nil: not observed. The hand-in scenario reads it
 	// (a merc that stands beside the hero), the dump's merc.present is the same fact.
 	Merc *string `json:"merc,omitempty"`
+	// Worn is the body set read from the game (`items`, loc=1); nil: not read. The runner compares it with the gear tier at the end.
+	Worn []WornRead `json:"worn,omitempty"`
 }
 
 // StateItem is one carried item.

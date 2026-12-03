@@ -8,6 +8,18 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into uxwins1 <!--sg:agent/uxwins1-->
+- Merge branch 'main' into sorcatk <!--sg:agent/sorcatk-->
+- Merge branch 'main' into sorcdmg <!--sg:agent/sorcdmg-->
+- Merge branch 'main' into uxreview <!--sg:agent/uxreview-->
+- Merge branch 'main' into palandy <!--sg:agent/palandy-->
+- Merge branch 'main' into bossquest <!--sg:agent/bossquest-->
+- Merge branch 'main' into bossstage2 <!--sg:agent/bossstage2-->
+- Merge branch 'main' into trueup <!--sg:agent/trueup-->
+- Merge branch 'main' into act2fix <!--sg:agent/act2fix-->
+- Merge branch 'main' into bossstage <!--sg:agent/bossstage-->
+- Merge branch 'main' into gearsetup2 <!--sg:agent/gearsetup2-->
+- Merge branch 'main' into updfix <!--sg:agent/updfix-->
 - Merge branch 'main' into weeklyreview <!--sg:agent/weeklyreview-->
 - Merge branch 'main' into fablerev3 <!--sg:agent/fablerev3-->
 - Merge branch 'main' into fableboss <!--sg:agent/fableboss-->

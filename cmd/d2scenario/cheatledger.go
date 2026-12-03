@@ -55,6 +55,19 @@ func startRunLedger(path, setupLedger, run, inst, hero string, now time.Time) (*
 	return l, l.MarkRun(run, runLedgerActor, inst, "scenario bot start: SETUP above, nothing may write after this line", now)
 }
 
+// recordAccepted appends one successful entry per mutating command the bot's d2d accepted after the start (from its command
+// journal): the d2cheat count of the run then includes them. A town start runs on a d2d without lab verbs, so a refusal was
+// the only thing counted before (review 2026-12-03 F1); an accepted `item create`, direct equip or payment slipped through.
+func recordAccepted(l *cheat.Ledger, run, inst, hero string, verbs []string, now time.Time) error {
+	for _, v := range verbs {
+		if err := l.Append(cheat.Entry{Time: now.UTC(), Actor: runLedgerActor, Instance: inst, Character: hero, Kind: "d2d-debug",
+			Params: map[string]any{"verb": v}, Reason: "a write the bot's d2d accepted after the start (command journal)", Success: true, Run: run}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // endRunLedger records the refused attempts (failed entries: a refused verb changed nothing) and returns the run's
 // writes after start: the refusals (the bot tried; the Proving Ground's CRUTCH line counts them) plus every successful
 // entry after the marker.

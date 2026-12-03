@@ -498,3 +498,40 @@ A Proving Ground scenario gates only when `stable`; a verdict flip on unchanged 
 
 **Results ledger**:
 The append-only JSONL, one record per Proving Ground run, on the board host; a doc cites a run id. ADR 0027.
+
+### Loop, watch and run terms
+
+Added 2026-12-03 (card trueup) from the cited ADRs and docs; the loop terms were glossary candidates in ADR 0018.
+
+**Expedition**:
+one town-to-town trip of the hero, reported as a Report card. ADR 0018.
+
+**Report card**:
+the summary of one Expedition: zone, length, cost, return, closest call, firsts and tally; shown first on the return screen. ADR 0018.
+
+**Charter**:
+a tally price for an order above the zone's range; a price, never a wall. Without `approve` the order is refused with `charter-needed` and the hero's warning (docs/tally-strip.md).
+
+**Policy sheet**:
+the player's standing chore and stance choices, one sheet per hero, set at hero creation and changeable any time; suboptimal choices are allowed, chores are not questions. ADR 0018, ADR 0019.
+
+**Codex**:
+the Act 1 firsts (areas, monsters, champions, uniques) and their discovery questions; a first can unlock a Senses tier. ADR 0018.
+
+**Pact**:
+an opt-in challenge or difficulty rule paid in the meta layer (tally multiplier, Hall titles, cosmetics); never grants vanilla XP or loot, off in measured runs. ADR 0019.
+
+**Senses**:
+the view-only information tiers of the side-panel minimap (map, enemy dots, bars and names, elite markers), unlocked through a data-driven ladder (docs/senses-unlock.md). ADR 0019.
+
+**Proving Ground**:
+scripted lockstep quest scenarios on d2d used as a merge gate; a scenario gates only when stable. ADR 0020, ADR 0027.
+
+**SETUP-EQUIPPED**:
+the fifth ledger setup tag, between EARNED and SETUP: the gear is written from a fixed table (`data/gearTiers/<class>.json`) before `runstart`, everything else is earned, writes after start are 0. Worded "kills X wearing the fixed <class>/T<n> kit (setup-equipped)", never "uncheated". ADR 0033.
+
+**Vault**:
+the per-hero store of items the bot keeps, sells or equips by player order; tabs with physical grid space, a gold shop and affinity (docs/vault.md, docs/contracts/vault-tabs.md); gold payments follow ADR 0029.
+
+**Act segment**:
+the part of a long Proving Ground run spent in one act, reported with its own metrics and judged against the act boss kill inside the time cap (`budget.virtual_min`); `d2scenario acts` prints the rows (docs/probes/actmetrics.md).

@@ -1,10 +1,13 @@
 ---
 id: TASK-1530
-title: 'fabledesign: act-by-act progression design (readiness, advance, failure, earned automation, staged plan)'
-status: Proposed
+title: >-
+  fabledesign: act-by-act progression design (readiness, advance, failure,
+  earned automation, staged plan)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:14:00Z'
+updated_date: '2026-12-03T05:12:00Z'
 labels:
   - docs
   - research
