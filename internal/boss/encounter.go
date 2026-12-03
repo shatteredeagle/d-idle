@@ -20,6 +20,8 @@ type Stage struct {
 	At   string `json:"at"`
 	Pos  Pt     `json:"pos"`
 	Note string `json:"note"`
+	// Alt names a second candidate spot in words (not used by the runner; the lab picks one and moves it to Pos).
+	Alt string `json:"alt,omitempty"`
 }
 
 // Encounter is the per-boss tactic as data (review boss-fight-review-2026-12-03 G1, G2, G10): no boss or class literal

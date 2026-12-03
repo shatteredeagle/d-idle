@@ -22,7 +22,23 @@
     {
       "boss": "Mephisto",
       "enabled": false,
-      "stage": {"area": 102, "at": "arrival", "note": "STUB. User 2026-12-02: one room away from Mephisto in Durance of Hate 3 (area 102, V internal/boss/act3.go). Position U."},
+      "stage": {
+        "area": 102,
+        "at": "point",
+        "note": "STUB. User 2026-12-02: players drop the portal either in the room where the waves of enemies before him are fought, or just inside the Mephisto room (Durance of Hate 3 = area 102, V internal/plandata/areas.json and internal/boss/act3.go). PRIMARY is the wave room: it is cleared by then, he has not noticed the hero and has no line of sight, so the cast (a short channel) cannot be interrupted by his lightning or hydra (S Kolbot notes, U), and the hero still takes the free town heal one room from him. Positions U, the lab reads them.",
+        "alt": "Just inside the Mephisto room: the retreat walk is shorter, but the cast happens in his sight line and next to his adds (U)."
+      },
+      "portalBeforePull": true,
+      "retreat": "portal"
+    },
+    {
+      "boss": "Diablo",
+      "enabled": false,
+      "stage": {
+        "area": 108,
+        "at": "point",
+        "note": "STUB. User 2026-12-02: players drop the portal on the way between breaking the last seal and the centre of his arena, the star (Chaos Sanctuary = area 108, V internal/plandata/areas.json, internal/boss/act4.go AreaChaosSanctuary; star hint in code is S Kolbot). Position along that path U; the seal bosses are dead by then, so the stretch is quiet (U)."
+      },
       "portalBeforePull": true,
       "retreat": "portal"
     }
