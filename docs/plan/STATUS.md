@@ -89,7 +89,13 @@
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
-| sorcenergy2 | proposed | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
+| palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
+| sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
+| palact2 | proposed | - | `tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/paladin-act2-diagnosis-2026-12-02.md`<br>`docs/probes/paladin-quests-long-2026-12-02.md`<br>`backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md` | - |
+| palact2data | proposed | - | `internal/levelplan/`<br>`internal/plandata/`<br>`internal/scenario/`<br>`cmd/d2scenario/`<br>`internal/bot/`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/areamon-act2.md` | - |
+| gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
+| actmetrics | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`docs/probes/actmetrics.md` | - |
+| fabledesign | proposed | - | `docs/research/act-progression-design-2026-12-02.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -192,14 +198,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 4bd36c72a 12-02 15:40 `Merge agent/sorcenergy: Merge branch 'main' into sorcenergy2` (sorcenergy)
-- 32d939605 12-02 15:39 `Merge branch 'main' into sorcenergy2` (-)
-- 07cf463cd 12-02 15:21 `Merge agent/sorcproof4: Merge branch 'main' into sorcproof4` (sorcproof4)
-- 462932955 12-02 15:20 `Merge branch 'main' into sorcproof4` (-)
-- 8cd881fe5 12-02 14:07 `Merge agent/palproof2: Merge branch 'main' into palproof2` (palproof2)
-- ff55b6c3d 12-02 14:06 `Merge branch 'main' into palproof2` (-)
-- 7f21c9e88 12-02 13:55 `Merge agent/palproof3: Merge branch 'main' into palproof3` (palproof3)
-- 70c0e9dc2 12-02 13:53 `Merge branch 'main' into palproof3` (-)
-- bd9a4a69f 12-02 11:38 `Merge agent/orphanfix: Merge branch 'main' into orphanfix` (orphanfix)
-- 8a24eb540 12-02 11:36 `Merge branch 'main' into orphanfix` (-)
+- 7ab00de48 12-02 23:29 `Merge agent/palact2data: Merge branch 'main' into palact2data` (palact2data)
+- 61b876603 12-02 23:27 `Merge branch 'main' into palact2data` (-)
+- 2fe59d368 12-02 23:27 `Merge agent/fabledesign: Merge branch 'main' into fabledesign` (fabledesign)
+- 9f9c44f54 12-02 23:23 `Merge branch 'main' into fabledesign` (-)
+- b4d29a24f 12-02 23:22 `Merge agent/loadouts2: Merge branch 'main' into loadouts2` (loadouts2)
+- f13ddbc6a 12-02 23:20 `Merge branch 'main' into loadouts2` (-)
+- f8ffaf281 12-02 23:17 `Merge agent/actmetrics: Merge branch 'main' into actmetrics` (actmetrics)
+- 6a1a85f92 12-02 23:17 `Merge agent/gearsetup: Merge branch 'main' into gearsetup` (gearsetup)
+- 445a03356 12-02 23:17 `Merge agent/palact2rows: Merge branch 'main' into palact2` (palact2rows)
+- 76d8cfb90 12-02 23:12 `Merge branch 'main' into actmetrics` (-)
 <!-- statusgen:end -->
