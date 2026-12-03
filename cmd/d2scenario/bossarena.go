@@ -333,7 +333,10 @@ func ParseAttempt(r io.Reader, area int, boss string, merc bool) (Attempt, error
 	sc.Buffer(make([]byte, 1<<20), 16<<20)
 	var firstPot, lastPot int
 	seenPot, mercDied := false, false
-	for sc.Scan() {
+	// The bot keeps playing after the boss dies (the quest chunk walks on, V arena run: deaths in the Cathedral minutes
+	// after the kill), so the attempt ends at the first killed `boss run` line.
+	ended := false
+	for sc.Scan() && !ended {
 		l := sc.Bytes()
 		if len(l) == 0 || l[0] != '{' {
 			continue
@@ -375,7 +378,7 @@ func ParseAttempt(r io.Reader, area int, boss string, merc bool) (Attempt, error
 			kv, _ := m["killed"].(bool)
 			a.Tries = append(a.Tries, tryEnd(kv, str("err")))
 			if kv {
-				a.Killed = true
+				a.Killed, ended = true, true
 				if d, err := time.ParseDuration(str("elapsed")); err == nil {
 					a.TTKSec = d.Seconds()
 				}

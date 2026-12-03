@@ -167,3 +167,14 @@ func TestReadArenaAndText(t *testing.T) {
 		}
 	}
 }
+
+// The bot plays on after the boss died: a later death or low minute is not part of the attempt.
+func TestParseAttemptStopsAtTheKill(t *testing.T) {
+	log := logKill + `{"msg":"character died","area":37}
+{"msg":"minute","area":37,"potionsUsed":9,"hitsTaken":50,"hpMinPct":0}
+`
+	a, _ := ParseAttempt(strings.NewReader(log), 37, "Andariel", true)
+	if !a.Killed || a.Died || a.LowestLife != 38 || a.Potions != 4 {
+		t.Errorf("attempt %+v", a)
+	}
+}
