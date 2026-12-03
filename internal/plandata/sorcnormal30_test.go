@@ -13,6 +13,7 @@ import (
 const (
 	sorcNormal30    = "sorceress_normal30"
 	sorcNormal30Vit = "sorceress_normal30_vit"
+	sorcNormal30Str = "sorceress_normal30_str"
 )
 
 func TestSorceressNormal30Loads(t *testing.T) {
@@ -203,4 +204,55 @@ func sum(a [4]int) (n int) {
 		n += v
 	}
 	return n
+}
+
+// Card sorcstr (user decision 2026-12-02): the opt-in _str table is the default plus 5 Strength points at clvl 11 to 13
+// taken from Vitality: same skills, Energy and per-level stat total, Strength 15 (Leather Armor) by clvl 13, and the
+// Paladin plan untouched by it.
+func TestSorcNormal30StrOptIn(t *testing.T) {
+	d, err := leveler.LoadBuild(sorcNormal30, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, err := leveler.LoadBuild(sorcNormal30Str, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s.Class != d.Class || s.Combat != d.Combat || len(s.Rows) != len(d.Rows) {
+		t.Fatalf("shape differs: %q %q %d rows", s.Class, s.Combat, len(s.Rows))
+	}
+	str, vit := 0, 0
+	for i, r := range s.Rows {
+		o := d.Rows[i]
+		if !reflect.DeepEqual(r.Skills, o.Skills) || sum(r.Attr) != sum(o.Attr) || r.Attr[leveler.Ene] != o.Attr[leveler.Ene] {
+			t.Errorf("clvl %d differs from the default beyond Strength/Vitality", r.Clvl)
+		}
+		if (r.Clvl < 11 || r.Clvl > 13) && r.Attr != o.Attr {
+			t.Errorf("clvl %d stats %v differ from default %v outside 11-13", r.Clvl, r.Attr, o.Attr)
+		}
+		str += r.Attr[leveler.Str] - o.Attr[leveler.Str]
+		vit += o.Attr[leveler.Vit] - r.Attr[leveler.Vit]
+		if r.Clvl <= 13 && 10+str > 15 {
+			t.Errorf("clvl %d strength %d, want at most 15", r.Clvl, 10+str)
+		}
+	}
+	if str != 5 || vit != 5 {
+		t.Errorf("moved %d Strength from %d Vitality, want 5 from 5", str, vit)
+	}
+}
+
+// Second build for the rule: the default and the _vit table keep Strength 10 until clvl 25, so the Strength rows are
+// specific to the _str table.
+func TestSorcStrRowsOnlyInStrTable(t *testing.T) {
+	for _, name := range []string{sorcNormal30, sorcNormal30Vit} {
+		b, err := leveler.LoadBuild(name, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, r := range b.Rows {
+			if r.Clvl < 25 && r.Attr[leveler.Str] != 0 {
+				t.Errorf("%s clvl %d spends Strength %d", name, r.Clvl, r.Attr[leveler.Str])
+			}
+		}
+	}
 }
