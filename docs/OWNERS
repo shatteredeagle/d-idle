@@ -131,6 +131,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md  credit-runner  palact2
+cmd/d2bot/boss.go  credit-runner  bossstage
 cmd/d2scenario/  credit-runner  actmetrics
 cmd/d2scenario/  credit-runner  gearsetup2
 cmd/d2scenario/  credit-runner  palact2data
@@ -167,6 +168,7 @@ data/gearTiers/  credit-runner  gearsetup2
 docs/adr/0033-setup-equipped.md  credit-runner  gearsetup
 docs/adr/0033-setup-equipped.md  credit-runner  gearsetup2
 docs/away-drill.md  live-agent  awaydrill
+docs/boss-staging.md  credit-runner  bossstage
 docs/cheats.md  credit-runner  gearsetup
 docs/cheats.md  credit-runner  gearsetup2
 docs/contracts/decision-queue.md  credit-runner  qqueue
@@ -225,6 +227,7 @@ docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/test-heroes.md  credit-runner  gearsetup2
 docs/research/act-progression-design-2026-12-02.md  credit-runner  fabledesign
+docs/research/areamon-act2.md  credit-runner  act2fix
 docs/research/areamon-act2.md  credit-runner  palact2data
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -241,13 +244,23 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+internal/boss/encounter.go  credit-runner  bossstage
+internal/boss/encounter_test.go  credit-runner  bossstage
+internal/boss/encounters.json  credit-runner  bossstage
+internal/boss/run.go  credit-runner  bossstage
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
 internal/bot/  credit-runner  palact2data
+internal/bot/goal.go  credit-runner  act2fix
+internal/bot/goal_acts_test.go  credit-runner  act2fix
+internal/bot/levelplanact2_test.go  credit-runner  act2fix
+internal/bot/povertyfarm.go  credit-runner  act2fix
+internal/bot/resource.go  credit-runner  act2fix
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
+internal/combat/bossrow_test.go  credit-runner  bossstage
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/d2/  credit-runner  missilekind
 internal/decide/queue.go  credit-runner  qqueue
@@ -259,6 +272,7 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/levelplan/  credit-runner  palact2data
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  palact2data
+internal/plandata/levelplan-normal.json  credit-runner  act2fix
 internal/power/  credit-runner  dlv-cleanup
 internal/scenario/  credit-runner  actmetrics
 internal/scenario/  credit-runner  gearsetup
