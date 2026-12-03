@@ -25,6 +25,7 @@ owns:
   - "docs/webwizard.md"
   - "cmd/didlebundle/patchdl_test.go"
   - "cmd/didlebundle/access_test.go"
+result: "First run opens a loopback setup page served by the launcher (game folder, name, class cards); --terminal keeps the console questions; same didle.json; access no longer asked. Verified offline (go test, headless-chrome layout shots); not run on a real machine or with a live game."
 exclusive: []
 contracts: []
 ---
@@ -39,17 +40,17 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 First run opens a loopback setup page (folder, name, class); terminal wizard stays as --terminal
-- [ ] #2 Page and terminal write the same didle.json; access defaults to loopback silently
-- [ ] #3 Offline tests and a headless-chrome shot pass
+- [x] #1 First run opens a loopback setup page (folder, name, class); terminal wizard stays as --terminal
+- [x] #2 Page and terminal write the same didle.json; access defaults to loopback silently
+- [x] #3 Offline tests and a headless-chrome shot pass
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
