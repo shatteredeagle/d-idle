@@ -1,10 +1,13 @@
 ---
 id: TASK-1538
-title: 'bossstage: boss encounter rows as data, staging portal before the pull and a boss chicken line'
-status: Proposed
+title: >-
+  bossstage: boss encounter rows as data, staging portal before the pull and a
+  boss chicken line
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:32:00Z'
+updated_date: '2026-12-03T05:12:00Z'
 labels:
   - bot
   - feature
