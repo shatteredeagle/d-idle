@@ -131,6 +131,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md  credit-runner  palact2
+cmd/d2scenario/  credit-runner  actmetrics
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  orphanfix
@@ -202,6 +203,7 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/actmetrics.md  credit-runner  actmetrics
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/flipwave2.md  live-agent  flipwave2
@@ -250,6 +252,7 @@ internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  sorcenergy2
 internal/power/  credit-runner  dlv-cleanup
 internal/resource/manaheavy_test.go  credit-runner  sorcenergy2
+internal/scenario/  credit-runner  actmetrics
 internal/scenario/  credit-runner  gearsetup
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup

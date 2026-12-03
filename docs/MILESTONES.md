@@ -35,10 +35,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 98 | 31 | 0 | 0 | 62 | 0 | 5 | 32% | 2026-12-03 | 4 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
 | m-6 Combat loadout | 25 | 15 | 0 | 0 | 8 | 0 | 2 | 60% | 2026-12-03 | 0 | TASK-1524 loadouts, TASK-1525 gearsetup |
+| m-14 Proving Ground and lab | 112 | 101 | 0 | 0 | 8 | 0 | 1 | 90% | 2026-12-03 | 7 | TASK-1526 actmetrics |
 | m-1 Friends build | 55 | 46 | 0 | 0 | 3 | 0 | 2 | 84% | 2026-12-02 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-12 Sandboxes and autodeploy | 29 | 21 | 0 | 0 | 7 | 0 | 1 | 72% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-13 Dark ledger | 27 | 9 | 0 | 0 | 0 | 13 | 0 | 33% | 2026-12-02 | 18 | - |
-| m-14 Proving Ground and lab | 111 | 101 | 0 | 0 | 8 | 0 | 0 | 91% | 2026-12-02 | 7 | - |
 | m-15 Town and economy | 58 | 40 | 0 | 0 | 10 | 0 | 4 | 69% | 2026-12-02 | 16 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-19 Watch screen and UI | 118 | 116 | 0 | 0 | 2 | 0 | 0 | 98% | 2026-12-02 | 0 | - |
 | m-24 Research and reviews | 59 | 43 | 0 | 0 | 12 | 0 | 3 | 73% | 2026-12-02 | 7 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1517 orphanfix |
