@@ -175,3 +175,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-1127 drilldrivers | #4 | combat.hold-interruptible and combat.teleport-reposition get an encounter that lowers the hero's life | lab drill on the worker host, per the card result | open |
 | TASK-1541 bossquest | #4 | Live check: the row run in the lab (not done offline) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1546 bossadapter | #3 | Lab verifies staging portal and retreat trip on Andariel (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-1547 bossarena | #5 | One small sweep run on the worker host, or the exact command (live check) | live drill on the sandbox, fresh hero, per the card result | open |
