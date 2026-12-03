@@ -33,7 +33,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 108 | 33 | 0 | 0 | 66 | 0 | 9 | 31% | 2026-12-03 | 4 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
+| (none) no milestone | 108 | 33 | 0 | 0 | 67 | 0 | 8 | 31% | 2026-12-03 | 4 | TASK-1411 sorcnew, TASK-1454 bundleuserdir, TASK-1474 updwire |
 | m-1 Friends build | 56 | 46 | 0 | 0 | 3 | 0 | 3 | 82% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack, TASK-1536 updfix |
 | m-6 Combat loadout | 26 | 15 | 0 | 0 | 11 | 0 | 0 | 58% | 2026-12-03 | 0 | - |
 | m-14 Proving Ground and lab | 112 | 101 | 0 | 0 | 9 | 0 | 0 | 90% | 2026-12-03 | 7 | - |
