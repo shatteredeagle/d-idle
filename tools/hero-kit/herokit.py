@@ -300,6 +300,13 @@ def validate(t, root=ROOT):
             e.append("lab-played needs writes_after_start 0 (d2cheat ledger --since-run)")
         if t["status"] == "ready" and not src.get("run"):
             e.append("a ready lab-played kit names its run id")
+        # a save that went through a gear verb is setup-equipped, never lab-played (card gearsetup2, review F5)
+        if src.get("run") and str(src.get("run_setup", "")).upper() != "EARNED":
+            e.append("lab-played needs source.run_setup EARNED (the setup tag of the producing run's ledger line)")
+        for tg in [src.get("run_setup", "")] + list(src.get("run_setup_tags", [])):
+            lt = str(tg).strip().lower()
+            if lt in ("setup-equipped", "gear-tier") or lt.startswith("gear_tier="):
+                e.append(f"lab-played but the producing run carries {tg}: a gear-verb save is setup-equipped")
     else:
         tags.append("CHEATED")
         if not w:
@@ -456,7 +463,7 @@ def plan_lines(t, date="<YYYYMMDD>", port="<port>"):
         ]
     elif p == "lab-played":
         out += [
-            f"1. lab slot: run scenario {src['scenario']} (zero setup writes; GREEN with the no_writes assert); run id {src.get('run') or '<run>'}",
+            f"1. lab slot: run scenario {src['scenario']} (zero setup writes, no gear tier; GREEN with the no_writes assert); run id {src.get('run') or '<run>'}",
             f"2. d2cheat ledger --since-run <run> must print 0 writes; keep the line 'writes after start: 0'",
             f"3. take the exported earned save of milestone {src.get('milestone', '<milestone>')} with its manifest (didle.pg-earned/1)",
             f"4. d2bot ops save check on the export, then new.sh {common} --seed-save <export dir>",
