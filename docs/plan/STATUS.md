@@ -91,7 +91,6 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
-| palact2data | proposed | - | `internal/levelplan/`<br>`internal/plandata/`<br>`internal/scenario/`<br>`cmd/d2scenario/`<br>`internal/bot/`<br>`tools/provingground/scenarios/`<br>`tools/provingground/golden/`<br>`docs/research/areamon-act2.md` | - |
 | gearsetup | proposed | - | `data/gearTiers/`<br>`internal/scenario/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md` | - |
 | actmetrics | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`docs/probes/actmetrics.md` | - |
 | fabledesign | proposed | - | `docs/research/act-progression-design-2026-12-02.md` | - |

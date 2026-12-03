@@ -134,7 +134,6 @@ backlog/  credit-runner  fam-vaultv
 cmd/d2bot/boss.go  credit-runner  bossstage
 cmd/d2scenario/  credit-runner  actmetrics
 cmd/d2scenario/  credit-runner  gearsetup2
-cmd/d2scenario/  credit-runner  palact2data
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  orphanfix
@@ -230,7 +229,6 @@ docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/test-heroes.md  credit-runner  gearsetup2
 docs/research/act-progression-design-2026-12-02.md  credit-runner  fabledesign
 docs/research/areamon-act2.md  credit-runner  act2fix
-docs/research/areamon-act2.md  credit-runner  palact2data
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
@@ -251,7 +249,6 @@ internal/boss/encounters.json  credit-runner  bossstage
 internal/boss/run.go  credit-runner  bossstage
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
-internal/bot/  credit-runner  palact2data
 internal/bot/goal.go  credit-runner  act2fix
 internal/bot/goal_acts_test.go  credit-runner  act2fix
 internal/bot/levelplanact2_test.go  credit-runner  act2fix
@@ -270,23 +267,18 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/didleupdate/  credit-runner  updfix
 internal/fidvendor  live-agent  fidprobe-vendor
-internal/levelplan/  credit-runner  palact2data
 internal/plandata/  credit-runner  amazonbow
-internal/plandata/  credit-runner  palact2data
 internal/plandata/levelplan-normal.json  credit-runner  act2fix
 internal/power/  credit-runner  dlv-cleanup
 internal/scenario/  credit-runner  actmetrics
 internal/scenario/  credit-runner  gearsetup
 internal/scenario/  credit-runner  gearsetup2
-internal/scenario/  credit-runner  palact2data
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
 tools/hero-kit/  credit-runner  gearsetup2
 tools/provingground/  credit-runner  palproof5
-tools/provingground/golden/  credit-runner  palact2data
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
-tools/provingground/scenarios/  credit-runner  palact2data
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
