@@ -88,7 +88,7 @@
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
-| orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
+| orphanfix | proposed | - | `cmd/didlebundle/`<br>`cmd/d2dview/`<br>`internal/d2denv/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
@@ -197,6 +197,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2341d25da 12-03 18:15 `Merge agent/orphanfix: Merge branch 'main' into orphanfix` (orphanfix)
+- 1e2f5604a 12-03 18:13 `Merge branch 'main' into orphanfix` (-)
 - d22b9c111 12-03 18:13 `Merge agent/linsoak4: Merge branch 'main' into linsoak4` (linsoak4)
 - 41cbc01fd 12-03 18:11 `Merge branch 'main' into linsoak4` (-)
 - 2f180c738 12-03 18:11 `Merge agent/pallheld: Merge branch 'main' into pallheld` (pallheld)
@@ -205,6 +207,4 @@
 - 7773941c9 12-03 17:53 `Merge branch 'main' into andyfix2` (-)
 - b710ea88f 12-03 17:51 `Merge origin/main into andyfix2` (-)
 - 19aba05d2 12-03 17:44 `Merge agent/andyfix: Merge branch 'main' into andyfix` (andyfix)
-- 2c8d13e61 12-03 17:42 `Merge branch 'main' into andyfix` (-)
-- 56b589aee 12-03 17:30 `Merge agent/imbuefix: imbuefix: imbue and socket proof accept the item on the cursor (d2d keeps it in hand)` (imbuefix)
 <!-- statusgen:end -->
