@@ -338,6 +338,9 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	ref.aw = wireAgency(db, e, func() string { return charName }, be.Clock.Now, log)
 	deps := bot.Deps{SavedExp: savedExp, Mover: moverAdapter{nv}, Cycler: be.Cycler, CorpseTake: d2dCorpse{be.Client}, Catalog: cat, Health: d2dHealth(be.Proc, be.Beat, func() bool { return be.Clock.Lockstep() || ref.frozen() }, be.Clock.LastStep, log),
 		OnSnapshot: chainSnap(disp.OnSnapshot, ref.aw.OnSnapshot, cubeSnap(db, activeCube.Load)), Bus: bus, Restart: func(ctx context.Context) error { return be.Cycler.NewGame(ctx, "") }}
+	if !o.d2d.noSave { // --no-save answers err no character store; game.exe has no control channel at all
+		deps.Saver = be.Client
+	}
 	if o.managed {
 		deps.DiskLow = saveDiskGuard(filepath.Join(ip.Dir(), "d2d"), ip.State(), log)
 	}

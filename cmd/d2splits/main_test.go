@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"d2lod-bot/internal/splits/snap"
 )
 
 func writeRun(t *testing.T, dir, id string, seed int, tags string, smithMin int) string {
@@ -31,5 +33,22 @@ func TestCompareCLI(t *testing.T) {
 	}
 	if err := run([]string{"compare", "-baseline", "nope", "base=" + pa}, &out); err == nil {
 		t.Fatal("unknown baseline accepted")
+	}
+}
+
+func TestSnapshotLagFromLog(t *testing.T) {
+	log := filepath.Join(t.TempDir(), "x.bot.log")
+	os.WriteFile(log, []byte(`{"msg":"split","id":"den","diff":0,"saved":true,"min":10,"clvl":4}`+"\n"+
+		`{"msg":"split","id":"smith","diff":0,"saved":false,"min":30,"clvl":9}`+"\n"), 0o644)
+	m := snap.Meta{Split: "den", LagMin: 12}
+	if err := fromSplitLog(&m, log, 0); err != nil || m.LagMin != 0 || m.Clvl != 4 || m.GameMin != 10 {
+		t.Fatalf("saved split: %+v %v", m, err)
+	}
+	m = snap.Meta{Split: "smith", LagMin: 12}
+	if err := fromSplitLog(&m, log, 0); err != nil || m.LagMin != 12 || m.Clvl != 0 {
+		t.Fatalf("unsaved split must keep its lag: %+v %v", m, err)
+	}
+	if err := fromSplitLog(&snap.Meta{Split: "cain"}, log, 0); err == nil {
+		t.Fatal("missing split accepted")
 	}
 }
