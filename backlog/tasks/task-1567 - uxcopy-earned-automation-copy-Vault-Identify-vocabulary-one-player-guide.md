@@ -1,10 +1,11 @@
 ---
 id: TASK-1567
 title: 'uxcopy: earned-automation copy, Vault/Identify vocabulary, one player guide'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T12:31:00Z'
+updated_date: '2026-12-03T13:08:00Z'
 labels:
   - watch
   - feature
