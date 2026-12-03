@@ -1,10 +1,11 @@
 ---
 id: TASK-1537
 title: 'supfix: stale-pid liveness, stop grace chain, sweep exe identity'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:29:00Z'
+updated_date: '2026-12-03T06:40:00Z'
 labels:
   - bot
   - bug
@@ -22,7 +23,6 @@ owns:
   - "docs/standalone-bundle.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-03 06:40'
 ---
 
 ## Description
