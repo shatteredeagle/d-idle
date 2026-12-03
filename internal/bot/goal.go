@@ -882,7 +882,7 @@ func (r *Runner) allowedActs(s *d2.Snapshot) map[int]bool {
 	for _, a := range r.cfg.Acts {
 		// The boat only goes east: a hero in Act 2 cannot walk to an Act 1 zone (V drill.act2.* runs: "no route from Lut
 		// Gholein (40) to Catacombs Level 3", then the failsafe ladder), so an earlier act is not reachable.
-		if a >= cur {
+		if a == cur || a > cur && r.actOpen(s, a) {
 			m[a] = true
 		}
 	}
@@ -890,6 +890,21 @@ func (r *Runner) allowedActs(s *d2.Snapshot) map[int]bool {
 		m[cur] = true
 	}
 	return m
+}
+
+// actOpen says whether the hero has opened act a: its town waypoint is active (a town waypoint turns on at the first
+// arrival, S; it is the only act state the runner reads cheaply). Not known counts as closed, so Acts [1,2] with the hero
+// in Act 1 never picks an area the boat has not reached (review fablerev3 finding 1).
+func (r *Runner) actOpen(s *d2.Snapshot, a int) bool {
+	if r.d.Plan == nil || s == nil || s.Player == nil {
+		return false
+	}
+	town, ok := r.d.Plan.Towns[a]
+	if !ok {
+		return false
+	}
+	wps, _ := r.activeWaypoints(s)
+	return wps[town]
 }
 
 // banned reports whether the death-spiral breaker currently keeps the bot out of area.
