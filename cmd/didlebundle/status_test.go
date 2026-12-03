@@ -122,10 +122,10 @@ func TestStateRoundTripAndSchema1(t *testing.T) {
 func TestLoadStatusUnreadable(t *testing.T) {
 	dir := t.TempDir()
 	writeFile(t, filepath.Join(dir, "state.json"), "{not json", 0o600)
-	if s := loadStatus(dir, t0, yes, "L"); s.Level != lvCrashed || s.Code() != exitCrashed {
+	if s := loadStatus(dir, t0, yes, func(string) bool { return true }, "L"); s.Level != lvCrashed || s.Code() != exitCrashed {
 		t.Errorf("%+v", s)
 	}
-	if s := loadStatus(filepath.Join(dir, "nope"), t0, yes, "L"); s.Level != lvStopped {
+	if s := loadStatus(filepath.Join(dir, "nope"), t0, yes, func(string) bool { return true }, "L"); s.Level != lvStopped {
 		t.Errorf("missing folder: %+v", s)
 	}
 }

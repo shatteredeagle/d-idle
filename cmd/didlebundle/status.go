@@ -125,7 +125,11 @@ func (s Status) finish(level string, code int, summary string) Status {
 
 // load reads the files of one data folder. A missing folder or file is "never ran"; an unreadable state file counts as
 // stale (nil state with a reason is not enough to call it running).
-func loadStatus(dataDir string, now time.Time, alive func(int) bool, logDir string) Status {
+//
+// The single-instance lock decides whether a launcher exists at all (the kernel drops it with the process), the pid
+// check only then. A pid alone is not an identity: after a reboot the old pid belongs to some other program, and a
+// state.json pointing at it must not block a start (security review F4).
+func loadStatus(dataDir string, now time.Time, alive func(int) bool, held func(string) bool, logDir string) Status {
 	var stp *stateDoc
 	st, err := readState(filepath.Join(dataDir, "state.json"))
 	badState := err != nil && !missing(err)
@@ -140,6 +144,13 @@ func loadStatus(dataDir string, now time.Time, alive func(int) bool, logDir stri
 	if badState {
 		s = Status{Schema: 1, LastExit: lep}.finish(lvCrashed, exitCrashed, "crashed: state.json is unreadable ("+err.Error()+")")
 		s.Reason = "state.json is unreadable"
+	} else if stp != nil && !held(dataDir) {
+		reused := alive(stp.PID)
+		s = classify(now, stp, lep, func(int) bool { return false })
+		if reused {
+			s.Reason = fmt.Sprintf("no launcher holds the data lock (pid %d belongs to another program)", stp.PID)
+			s.Summary = "crashed: " + s.Reason
+		}
 	} else {
 		s = classify(now, stp, lep, alive)
 	}
@@ -179,7 +190,7 @@ func (s Status) Human() string {
 // status is loadStatus plus the orphan scan: when no launcher runs but its programs do (a kill -9 leaves d2d and the
 // tap), the state is crashed, whatever the files say, and the pids are named.
 func (d deps) status(dataDir string) Status {
-	s := loadStatus(dataDir, d.clock(), d.alive(), filepath.Join(dataDir, "logs"))
+	s := loadStatus(dataDir, d.clock(), d.alive(), d.lockHeld(), filepath.Join(dataDir, "logs"))
 	if s.Running {
 		return s
 	}
@@ -203,6 +214,18 @@ func (d deps) clock() time.Time {
 		return d.Now()
 	}
 	return time.Now()
+}
+
+// lockHeld reports whether a launcher holds the data lock. A test that fakes the pid check without the lock means
+// "a launcher runs", so the lock is not asked then.
+func (d deps) lockHeld() func(string) bool {
+	switch {
+	case d.LockHeld != nil:
+		return d.LockHeld
+	case d.PidAlive != nil:
+		return func(string) bool { return true }
+	}
+	return lockHeld
 }
 
 func (d deps) alive() func(int) bool {
