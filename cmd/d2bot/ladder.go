@@ -482,6 +482,17 @@ func newWallet(l ladderOptions) (*currency.Wallet, error) {
 // watchTokenOut receives the one-time viewer URL when a token file is created (the only place a token is ever printed).
 var watchTokenOut io.Writer = os.Stderr
 
+// hideTokenLink reports whether the login link must not be written to w: w is a real file that is not a terminal
+// (a log file or a pipe into one), where the token would be kept. Other writers (tests, buffers) get the link.
+func hideTokenLink(w io.Writer) bool {
+	f, ok := w.(*os.File)
+	if !ok {
+		return false
+	}
+	st, err := f.Stat()
+	return err != nil || st.Mode()&os.ModeCharDevice == 0
+}
+
 // minWatchToken is the shortest token accepted from a flag, env or file; generated ones are 32 characters.
 const minWatchToken = 16
 
@@ -513,7 +524,11 @@ func (l ladderOptions) resolveWatchToken(apiToken string) (string, error) {
 		if o, _, _ := strings.Cut(l.origins, ","); o != "" {
 			base = strings.TrimRight(o, "/") // the page origin is the viewer's public URL
 		}
-		fmt.Fprintf(watchTokenOut, "watch: token created in %s; open %s/watch?t=%s\n", l.watchTokenFile, base, tok)
+		if hideTokenLink(watchTokenOut) {
+			fmt.Fprintf(watchTokenOut, "watch: token created in %s; open %s/watch (the login link is not printed to a file or pipe: run didle open, or read the token file)\n", l.watchTokenFile, base)
+		} else {
+			fmt.Fprintf(watchTokenOut, "watch: token created in %s; open %s/watch?t=%s\n", l.watchTokenFile, base, tok)
+		}
 	}
 	return tok, nil
 }

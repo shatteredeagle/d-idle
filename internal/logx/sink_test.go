@@ -88,3 +88,30 @@ func TestTailSkipsLongNulRun(t *testing.T) {
 		t.Fatalf("%d lines: %.40q", len(got), got)
 	}
 }
+
+func TestRedactWriterAndRotatingTwoSinks(t *testing.T) {
+	dir := t.TempDir()
+	rf, err := OpenRotatingPerm(filepath.Join(dir, "a.log"), 64, 2, 0o600)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var side bytes.Buffer
+	w := NewRedactWriter(Tee(rf, &side))
+	for i := 0; i < 5; i++ {
+		w.Write([]byte("open http://h:1/watch?t=SECRET" + string(rune('a'+i)) + "&k=1\n"))
+	}
+	w.Write([]byte("split ?token=ZZ"))
+	w.Write([]byte("ZZ\n"))
+	rf.Close()
+	all := side.String()
+	for _, n := range []string{"", ".1", ".2"} {
+		b, _ := os.ReadFile(filepath.Join(dir, "a.log"+n))
+		all += string(b)
+	}
+	if strings.Contains(all, "SECRET") || strings.Contains(all, "ZZ") || !strings.Contains(all, "watch?t=<token>&k=1") {
+		t.Fatalf("%q", all)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "a.log.1")); err != nil {
+		t.Fatal("no rotation")
+	}
+}

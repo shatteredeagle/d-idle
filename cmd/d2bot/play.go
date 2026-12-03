@@ -89,8 +89,12 @@ func playArgs(args []string) ([]string, error) {
 	if tok != "" {
 		addr := os.Getenv("D2BOT_WATCH_ADDR")
 		_, port, _ := net.SplitHostPort(addr)
-		fmt.Fprintf(playOut, "play: open on your phone (same network): http://%s:%s/watch?t=%s\n", lan, port, tok)
-		fmt.Fprintln(playOut, "play: this link is printed once per start; it is not written to the session record or the log")
+		if hideTokenLink(playOut) {
+			fmt.Fprintf(playOut, "play: open on your phone (same network): http://%s:%s/watch (the login link is not printed to a file or pipe: run didle open, or read %s)\n", lan, port, tf)
+		} else {
+			fmt.Fprintf(playOut, "play: open on your phone (same network): http://%s:%s/watch?t=%s\n", lan, port, tok)
+			fmt.Fprintln(playOut, "play: this link is printed once per start; it is not written to the session record or the log")
+		}
 	}
 	return args, nil
 }

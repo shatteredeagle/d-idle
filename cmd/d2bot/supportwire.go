@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/buildinfo"
+	"d2lod-bot/internal/logx"
 	"d2lod-bot/internal/support"
 	"d2lod-bot/internal/watch"
 )
@@ -23,7 +24,7 @@ import (
 
 const (
 	supportLogHours = 6
-	supportLogMax   = 4 << 20 // read at most the end of the log
+	supportLogMax   = 12 << 20 // read at most this much of a log and its rotated files (the live file and two of 10 MB)
 	supportTailJSON = 200
 )
 
@@ -153,7 +154,19 @@ func (d *supportDesk) logTail() []byte {
 	}
 	var out []byte
 	for _, p := range logs {
-		out = append(out, readEnd(p, supportLogMax)...)
+		out = append(out, readWithRotations(p, supportLogMax)...)
+	}
+	return out
+}
+
+// readWithRotations returns the end of the log at path joined with its rotated files (path.N), oldest text first,
+// at most max bytes in all: the newest bytes win, so a rotation just before the bundle does not empty it.
+func readWithRotations(path string, max int64) []byte {
+	files := append(logx.Rotations(path), path) // oldest first
+	var out []byte
+	for i := len(files) - 1; i >= 0 && int64(len(out)) < max; i-- {
+		part := readEnd(files[i], max-int64(len(out)))
+		out = append(append([]byte(nil), part...), out...)
 	}
 	return out
 }

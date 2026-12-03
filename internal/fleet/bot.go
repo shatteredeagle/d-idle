@@ -15,6 +15,7 @@ import (
 	"syscall"
 	"time"
 
+	"d2lod-bot/internal/logx"
 	"d2lod-bot/internal/paths"
 )
 
@@ -272,7 +273,6 @@ func (p *ProcBots) Run(ctx context.Context, a Alloc, s Spec, report func(BotStat
 	}
 	logPath := filepath.Join(in.Logs(), "d2bot.log")
 	bs.update(BotStarting, func(st *BotStatus) { st.Log = logPath })
-	rotate(logPath)
 	stopped := func() {
 		bs.update(BotStopped, func(st *BotStatus) { st.Pid, st.Addr, st.GamePid = 0, "", 0 })
 	}
@@ -419,62 +419,19 @@ func goalsEnqueued(line string) bool {
 	return json.Unmarshal([]byte(line), &m) == nil && m.Msg == "goals enqueued"
 }
 
-// rotate keeps one old log when the current one is over 5 MB.
-func rotate(path string) {
-	if st, err := os.Stat(path); err == nil && st.Size() > 5<<20 {
-		_ = os.Rename(path, path+".1")
-	}
+// botLogMax and botLogKeep cap a d2bot log: 3 files of 10 MB (the live one and two rotated).
+const (
+	botLogMax  = 10 << 20
+	botLogKeep = 2
+)
+
+// redactCloser is the d2bot log: login-link tokens redacted, rotated by size.
+type redactCloser struct {
+	*logx.RedactWriter
+	rl *logx.Rotating
 }
 
-// rotWriter appends to a log and rotates it (one old copy) when it passes max
-// bytes, so a long-running d2bot cannot grow its log without bound.
-type rotWriter struct {
-	mu   sync.Mutex
-	path string
-	max  int64
-	f    *os.File
-	size int64
-}
-
-func newRotWriter(path string, max int64) (*rotWriter, error) {
-	w := &rotWriter{path: path, max: max}
-	return w, w.open()
-}
-
-func (w *rotWriter) open() error {
-	f, err := os.OpenFile(w.path, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
-	if err != nil {
-		return err
-	}
-	st, err := f.Stat()
-	if err != nil {
-		f.Close()
-		return err
-	}
-	w.f, w.size = f, st.Size()
-	return nil
-}
-
-func (w *rotWriter) Write(b []byte) (int, error) {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	if w.size > w.max {
-		w.f.Close()
-		_ = os.Rename(w.path, w.path+".1")
-		if err := w.open(); err != nil {
-			return 0, err
-		}
-	}
-	n, err := w.f.Write(b)
-	w.size += int64(n)
-	return n, err
-}
-
-func (w *rotWriter) Close() error {
-	w.mu.Lock()
-	defer w.mu.Unlock()
-	return w.f.Close()
-}
+func (c *redactCloser) Close() error { c.RedactWriter.Flush(); return c.rl.Close() }
 
 // OSBotExec starts real processes.
 type OSBotExec struct{}
@@ -490,10 +447,11 @@ func (OSBotExec) Start(_ context.Context, c BotCmd) (BotProc, error) {
 	if err := os.MkdirAll(filepath.Dir(c.Log), 0o755); err != nil {
 		return nil, err
 	}
-	lf, err := newRotWriter(c.Log, 5<<20)
+	rl, err := logx.OpenRotatingPerm(c.Log, botLogMax, botLogKeep, 0o600)
 	if err != nil {
 		return nil, err
 	}
+	lf := &redactCloser{logx.NewRedactWriter(rl), rl} // the login link must not reach the log
 	// Not CommandContext: ProcBots.Run decides when and how the process stops.
 	cmd := exec.Command(c.Path, c.Args...)
 	cmd.Env = append(os.Environ(), c.Env...)

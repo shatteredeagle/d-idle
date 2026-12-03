@@ -147,6 +147,12 @@ func parseFlags(args []string) (options, error) {
 	return o, nil
 }
 
+// botLogMax and botLogKeep cap bot.log: 3 files of 10 MB (the live one and two rotated).
+const (
+	botLogMax  = 10 << 20
+	botLogKeep = 2
+)
+
 // logFlush writes the pending "last line repeated" line; set by newLogger.
 var logFlush = func() {}
 
@@ -163,6 +169,7 @@ func newLogger(level, instance string, file io.Writer) (*slog.Logger, error) {
 	if file != nil {
 		w = logx.Tee(os.Stdout, file)
 	}
+	w = logx.NewRedactWriter(w) // a login link (?t=token) in any message must reach neither stdout nor the file
 	h := logx.NewDedup(slog.NewJSONHandler(w, &slog.HandlerOptions{Level: l}), 0)
 	logFlush = h.Flush
 	return slog.New(h).With("inst", instance), nil
@@ -219,7 +226,7 @@ func main() {
 	o.ladder.play = playMode
 	var logFile io.Writer
 	if inst, ierr := o.layout.Instance(o.instance); ierr == nil && os.Getenv("D2BOT_LOG_FILE") != "0" {
-		if rf, ferr := logx.OpenRotating(filepath.Join(inst.Logs(), botLogName), 0, 0); ferr == nil {
+		if rf, ferr := logx.OpenRotatingPerm(filepath.Join(inst.Logs(), botLogName), botLogMax, botLogKeep, 0o600); ferr == nil {
 			logFile = rf
 		} else {
 			fmt.Fprintln(os.Stderr, "d2bot: log file:", ferr)
