@@ -1,10 +1,13 @@
 ---
 id: TASK-1566
-title: 'notiftray: notifications on by default, browser notices, Windows tray, hidden start'
-status: Proposed
+title: >-
+  notiftray: notifications on by default, browser notices, Windows tray, hidden
+  start
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T12:29:00Z'
+updated_date: '2026-12-03T13:08:00Z'
 labels:
   - bot
   - feature

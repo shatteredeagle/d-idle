@@ -134,7 +134,6 @@ backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
-cmd/didlebundle/  credit-runner  notiftray
 cmd/didlebundle/  credit-runner  orphanfix
 cmd/didlebundle/  credit-runner  updwire
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
@@ -228,7 +227,6 @@ docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
-docs/standalone-bundle.md  credit-runner  notiftray
 docs/standalone-bundle.md  credit-runner  orphanfix
 docs/standalone-quickstart.md  credit-runner  uxcopy
 docs/standalone-windows.md  credit-runner  bundleuserdir
@@ -251,8 +249,6 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
 internal/watch/funwire.go  credit-runner  uxcopy
-internal/watch/http_view.go  credit-runner  notiftray
-internal/watch/settingsjs_test.go  credit-runner  notiftray
 internal/watch/testdata/glance_dom_statusline_danger.txt  credit-runner  uxcopy
 internal/watch/testdata/glance_dom_statusline_error.txt  credit-runner  uxcopy
 internal/watch/testdata/glance_dom_statusline_info.txt  credit-runner  uxcopy
@@ -267,7 +263,6 @@ internal/watch/testdata/logpanel/logpanel_items.txt  credit-runner  uxcopy
 internal/watch/testdata/logpanel/logpanel_journal.txt  credit-runner  uxcopy
 internal/watch/testdata/logpanel/logpanel_now.txt  credit-runner  uxcopy
 internal/watch/testdata/logpanel/logpanel_story.txt  credit-runner  uxcopy
-internal/watch/testdata/notifytab_test.cjs  credit-runner  notiftray
 internal/watch/testdata/onboarding_dom.txt  credit-runner  uxcopy
 internal/watch/testdata/vault_clean.mjs  credit-runner  uxcopy
 internal/watch/testdata/vault_logic.mjs  credit-runner  uxcopy
@@ -276,7 +271,6 @@ internal/watch/unlock.go  credit-runner  uxcopy
 internal/watch/unlock_test.go  credit-runner  uxcopy
 internal/watch/vaultapi.go  credit-runner  uxcopy
 internal/watch/vaultapi_gold.go  credit-runner  uxcopy
-internal/watch/web/  credit-runner  notiftray
 internal/watch/web/onboarding.json  credit-runner  uxcopy
 internal/watch/web/panels/hero-vitals/panel.js  credit-runner  uxcopy
 internal/watch/web/panels/log/panel.js  credit-runner  uxcopy
