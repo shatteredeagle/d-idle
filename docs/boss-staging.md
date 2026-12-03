@@ -20,10 +20,20 @@ Veterans open a town portal at a staging point away from the boss before the pul
 2. Fight: `FightTuner.BossSurvival(chickenPct)` replaces the fighter's leave line while the staging portal is open (G1); the Attack slice shrinks to `sliceMs`.
 3. Under `retreatPct`: walk to the stage, `Stager.PortalTrip` (enter, town heal, refill, return), at most `maxTrips` per run. After that the script's own lines (escape, drink, chicken 12) are the last resort.
 
-## Interfaces others must provide (not done here, U)
+## The adapter (card bossadapter, offline only)
 
-- `boss.Stager` (OpenPortal, PortalTrip) on the d2bot adapter: needs a cast-without-entering verb in `internal/town` (today `Town.openPortal` is unexported) and the heal/refill/return chores of `internal/bot`, which this card does not own. Until then the adapter lacks it and the encounter row is inert live. `bossActs.BossSurvival` (cmd/d2bot/boss.go) is done.
-- Cap of leave-game resets per level (review G9) stays with `internal/bot`.
+- `town.Town.OpenPortal` (internal/town/trip.go): cast without entering, reuses a portal already next to the player.
+- `cmd/d2bot/bossstage.go`: `stagedActs` = `bossActs` plus `boss.Stager`. `OpenPortal` records the level and the antidotes held (belt and pack) and casts (non-d2d `Town.OpenPortal`, d2d the fighter's own cast). `PortalTrip` = `ToTown` (enters the standing portal) then `Chores{Heal, Potions, Antidotes: held at the pull}` then `BackToField(level)`. No sell, repair or stash. A failed chore still returns; a failed way back is an error the runner notes. A game whose kit has no cast gets plain `bossActs`, so the rows stay inert.
+- Trips are capped by the runner (`maxTrips`), the chicken line by `FightTuner.BossSurvival` (sets `combat.chickenPct` for the fight while the portal is open, restored after; Hell's `chickenHellPct` is not touched). V by code reading, tests in `cmd/d2bot/bossstage_test.go`.
+- G3: `Fighter.Antidote` falls back to the pack drink (`drinkFromPack`) and `boss.View.Antidotes` counts belt plus pack (`AntidotesHeld`); the belt-only `Antidotes` that the Hell policy reads is unchanged.
+- Not done: G9 (cap of leave-game resets per level) lives in `internal/task` (executor strikes), not here.
+
+## Lab must verify (U, nothing here ran live)
+
+1. `OpenPortal` at the arrival landing of area 37 makes a portal object within 25 subtiles (d2d: `Fighter.Portal`, non-d2d: the pack right click) and the scroll count drops by one.
+2. `PortalTrip` from the stage: `ToTown` enters it, the heal NPC and shop run, `BackToField(37)` comes back through the same portal to the landing with Andariel's life kept (the portal pair outlives the trip).
+3. The pack antidote right click works on d2d (U like the pack potion drink).
+4. Proving Ground asserts (below), plus `stage-retreat` phases at most `maxTrips`.
 
 ## Tests
 
