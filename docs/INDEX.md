@@ -508,8 +508,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [farm.md](farm.md): Farm runs (FARMRUNS, 2026-10-29)
 - [farmfallback.md](farmfallback.md): farmfallback: the gold farm as data, with a fallback
 - [farmloop.md](farmloop.md): The farm loop: reset a mostly cleared leveling zone with a fresh game (status: current (2026-11-27, farmresetretire). The loop is ALWAYS ON: the knob `bot.farmReset` was removed...)
-- [first-hour.md](first-hour.md): First hour: the daily table tool
-- [first-session.md](first-session.md): First play session guide (TASK-134) (status: written 2026-11-08 from docs on main only; sections D, H and I brought up to date 2026-11-27 (TASK-27)...)
+- [first-hour.md](first-hour.md): First hour: the daily table tool (status: Audience: maintainers (the daily first-hour metric table). Players: read standalone-quickstart.md, the one...)
+- [first-session.md](first-session.md): First play session guide (TASK-134) (status: Audience: agents and testers running a measured first session. Players: read standalone-quickstart.md, the...)
 - [fixbank.md](fixbank.md): FIXBANK: gold deposit and repair gold (card fix-bank) (status: current. Findings of the D3 drills (docs/probes/drills/2026-10-31-d3.txt); live proof is a drill rerun.)
 - [fixbelt.md](fixbelt.md): fixbelt: the Gate 1 rerun belt window
 - [fixbelt2.md](fixbelt2.md): fixbelt2: why potions stayed in the pack (post-fix soak 1) (status: code on branch agent/fixbelt2; live proof pending (drill variants below).)
@@ -624,9 +624,9 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [noareameasure.md](noareameasure.md): noareameasure: XP per area, the picker's excluded set and the kit at the Gate 2 seed 13 block (status: corrected 2026-11-04 per the SME review (docs/noareacards2.md): section 5 band 5.08% (not 1.95%), Cave 2...)
 - [npc-skip.md](npc-skip.md): NPC greeting skip (internal/town/skip.go, cmd/npcprobe)
 - [npc.md](npc.md): NPC interaction (town/npc.go, cmd/d2bot/task.go)
-- [onboarding-slice-a.md](onboarding-slice-a.md): Onboarding slice A: setup stepper, go-ahead and access (status: BUILT offline (task TASK-44, card onboardA, 2026-11-06). Design and mock:...)
-- [onboarding-tour.md](onboarding-tour.md): Onboarding tour, Help sheet and Now line (TASK-48) (status: BUILT offline (card onboardtour, 2026-11-27). Node stub-DOM tests only; not looked at in a browser, not...)
-- [onboarding.md](onboarding.md): Onboarding on /watch: welcome card, first 30 minutes, reconnect banners (status: BUILT offline (TASK-247 firstminutes, TASK-249 reconnectux, 2026-11-11). Node DOM goldens and Go tests...)
+- [onboarding-slice-a.md](onboarding-slice-a.md): Onboarding slice A: setup stepper, go-ahead and access (status: Audience: developers (setup stepper design). Players: read standalone-quickstart.md, the one player guide....)
+- [onboarding-tour.md](onboarding-tour.md): Onboarding tour, Help sheet and Now line (TASK-48) (status: Audience: developers (tour and Help sheet design). Players: read standalone-quickstart.md, the one player...)
+- [onboarding.md](onboarding.md): Onboarding on /watch: welcome card, first 30 minutes, reconnect banners (status: Audience: developers of the first-minutes screen. Players: read standalone-quickstart.md, the one player...)
 - [operator.md](operator.md): Operator quest control (status: current (card opsquest). Code: `internal/ops`, `cmd/d2bot/ops*.go`, `tools/questloop.sh`.)
 
 `ops/`
@@ -746,7 +746,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [standalone-bundle2.md](standalone-bundle2.md): Stand-alone portable folder, slice 2 (offline parts) (status: current (card bundle2, TASK-1410, 2026-11-30). Continues standalone-bundle.md (slice 1,...)
 - [standalone-container.md](standalone-container.md): Standalone app: the container as a second packaging of the same launcher (status: design note (card ctrlauncher). Nothing here changes the deployed container; the entrypoint is untouched....)
 - [standalone-licences.md](standalone-licences.md): Standalone bundle licence files (release/licenses/) (status: verified against the draft didle-v0.1.0 assets (card licfix, 2026-12-01; rc1prep first drafted it); the...)
-- [standalone-quickstart.md](standalone-quickstart.md): Quickstart: the portable d.idle folder (Linux) (status: draft for end users (card bundledocs). Written from the code of `cmd/didlebundle` and the slice docs...)
+- [standalone-quickstart.md](standalone-quickstart.md): d.idle player guide (status: THE player guide (UX decision 2026-12-03, Q8): the one page for someone who wants to run d.idle and play...)
 - [standalone-update.md](standalone-update.md): Updating didle (README block for the portable folder) (status: current (card upd5-launcher). Design: design/standalone-selfupdate-2026-12-01.md. Tags: V = tested offline...)
 - [standalone-windows.md](standalone-windows.md): Stand-alone app on Windows (offline parts) (status: current (card winport, 2026-11-30). Continues standalone-bundle.md and standalone-bundle2.md; decision D2...)
 - [summon.md](summon.md): Necromancer upkeep (internal/combat/necro.go)
@@ -1156,7 +1156,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [worker-iowait.md](process/worker-iowait.md): Worker iowait (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-iowait.md`). Not part of the public tree.)
 - [worker-ops-2026-10-30.md](process/worker-ops-2026-10-30.md): Worker ops 2026-10-30 (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-ops-2026-10-30.md`). Not part of the public...)
 - [publish.md](publish.md): Public status page (tools/publish)
-- [quickstart.md](quickstart.md): Quickstart: run d.idle on your own machine (agent USERDOC, 2026-10-29) (status: STALE for the Wine path: user docs written before the container/d2d decision; steps unproven on a stranger...)
+- [quickstart.md](quickstart.md): Quickstart: run d.idle on your own machine (agent USERDOC, 2026-10-29) (status: Audience: developers running from source. Players: read standalone-quickstart.md, the one player guide....)
 - [release.md](release.md): Release packaging
 - [review-strategy.md](review-strategy.md): Strategic review: plan, risk, verification debt, process (agent STRATEGY, 2026-10-29) (status: SUPERSEDED by docs/plan/plan-v2.md (sections 5, 10, 11) and docs/contracts/soak-gates.md; the freeze text...)
 - [sandbox.md](sandbox.md): Wine mount sandbox (agent SANDBOX) (status: ARCHIVED 2026-10-31 (doctrim): Wine mount sandbox; Wine container work is paused (docs/decisions.md, ADR...)

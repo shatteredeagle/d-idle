@@ -95,6 +95,7 @@
 | webwizard | proposed | - | `cmd/didlebundle/webwizard.go`<br>`cmd/didlebundle/webwizard.html`<br>`cmd/didlebundle/webwizard_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/wizard_test.go`<br>`docs/webwizard.md`<br>`cmd/didlebundle/patchdl_test.go`<br>`cmd/didlebundle/access_test.go` | - |
 | retreatenable | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/encounter_test.go`<br>`internal/boss/encclass_test.go`<br>`internal/plandata/actgates.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/actgate.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/bossstage_test.go`<br>`internal/env/tuning_boss.go`<br>`data/darklaunch/boss.retreat.json` | - |
 | notiftray | proposed | - | `cmd/didlebundle/`<br>`internal/watch/web/`<br>`internal/watch/http_view.go`<br>`internal/watch/settingsjs_test.go`<br>`internal/watch/testdata/notifytab_test.cjs`<br>`docs/standalone-bundle.md` | - |
+| uxcopy | proposed | - | `GLOSSARY.md`<br>`README.md`<br>`data/onboarding/en.json`<br>`docs/first-hour.md`<br>`docs/first-session.md`<br>`docs/onboarding-slice-a.md`<br>`docs/onboarding-tour.md`<br>`docs/onboarding.md`<br>`docs/quickstart.md`<br>`docs/standalone-quickstart.md`<br>`internal/watch/funwire.go`<br>`internal/watch/testdata/glance_dom_statusline_danger.txt`<br>`internal/watch/testdata/glance_dom_statusline_error.txt`<br>`internal/watch/testdata/glance_dom_statusline_info.txt`<br>`internal/watch/testdata/glance_dom_statusline_loading.txt`<br>`internal/watch/testdata/glance_dom_statusline_longreason.txt`<br>`internal/watch/testdata/glance_dom_statusline_ok.txt`<br>`internal/watch/testdata/glance_dom_statusline_warn.txt`<br>`internal/watch/testdata/logpanel/logpanel_alerts.txt`<br>`internal/watch/testdata/logpanel/logpanel_empty.txt`<br>`internal/watch/testdata/logpanel/logpanel_error.txt`<br>`internal/watch/testdata/logpanel/logpanel_items.txt`<br>`internal/watch/testdata/logpanel/logpanel_journal.txt`<br>`internal/watch/testdata/logpanel/logpanel_now.txt`<br>`internal/watch/testdata/logpanel/logpanel_story.txt`<br>`internal/watch/testdata/onboarding_dom.txt`<br>`internal/watch/testdata/vault_clean.mjs`<br>`internal/watch/testdata/vault_logic.mjs`<br>`internal/watch/testdata/vault_reveal.mjs`<br>`internal/watch/unlock.go`<br>`internal/watch/unlock_test.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/web/onboarding.json`<br>`internal/watch/web/panels/hero-vitals/panel.js`<br>`internal/watch/web/panels/log/panel.js`<br>`internal/watch/web/panels/onboarding/panel.js`<br>`internal/watch/web/panels/orders/panel.js`<br>`internal/watch/web/panels/statusline/panel.css`<br>`internal/watch/web/panels/statusline/panel.js`<br>`internal/watch/web/vault.css`<br>`internal/watch/web/vault.html`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault.json` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -197,7 +198,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5dcf4ab6f 12-03 07:54 `Merge agent/uxcopy: Merge branch 'main' into uxcopy` (uxcopy)
 - 911f98d41 12-03 07:53 `Merge agent/notiftray: Merge branch 'main' into notiftray` (notiftray)
+- 37f06bfad 12-03 07:52 `Merge branch 'main' into uxcopy` (-)
 - 1f2a24158 12-03 07:52 `Merge branch 'main' into notiftray` (-)
 - 69c19c8ef 12-03 07:41 `Merge agent/retreatenable: Merge branch 'main' into retreatenable` (retreatenable)
 - 673c99134 12-03 07:41 `Merge agent/webwizard: Merge branch 'main' into webwizard` (webwizard)
@@ -205,6 +208,4 @@
 - 6f29657da 12-03 07:39 `Merge branch 'main' into webwizard` (-)
 - 1e2807a99 12-03 07:30 `Merge agent/bossretry: Merge branch 'main' into bossretry` (bossretry)
 - d3e9ca239 12-03 07:28 `Merge branch 'main' into bossretry` (-)
-- 215a040e5 12-03 07:27 `Merge agent/restartdesign: Merge branch 'main' into restartdesign` (restartdesign)
-- eb729e4fd 12-03 07:25 `Merge branch 'main' into restartdesign` (-)
 <!-- statusgen:end -->
