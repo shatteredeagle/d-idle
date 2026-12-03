@@ -1,7 +1,7 @@
 ---
 id: TASK-1441
 title: 'bundleargs: bundle d2d default args and didle --check without a hero'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T05:05:00Z'
@@ -23,6 +23,7 @@ exclusive: []
 contracts: []
 result: "d2d args --item-verbs --vault-verbs (one --d2d-args word, --lockstep in front for lab clock), drift test states the sandbox difference, --check validates the folder only (new test). go test -p 1 ./cmd/didlebundle ./cmd/didlepack ok, GOOS=windows build ok. NOT verified live with the flags."
 evidence: "TestEntrypointDriftFlags, TestRunDryRunJSON, TestRun --check without --name"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

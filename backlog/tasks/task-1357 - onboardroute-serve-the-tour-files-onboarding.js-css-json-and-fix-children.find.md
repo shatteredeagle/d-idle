@@ -3,7 +3,7 @@ id: TASK-1357
 title: >-
   onboardroute: serve the tour files (onboarding.js|css|json) and fix
   children.find
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:34:00Z'
@@ -25,6 +25,7 @@ owns:
 exclusive: []
 contracts: []
 result: "The watch server now serves /watch/onboarding.js, .css and .json (they were 404, so the tour never loaded on the real server; found in a headless-Chrome look) and the focus call uses Array.from(row.children).find (a real HTMLCollection has no find). Test TestOnboardingTourAssetsServed; node tests green. Not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

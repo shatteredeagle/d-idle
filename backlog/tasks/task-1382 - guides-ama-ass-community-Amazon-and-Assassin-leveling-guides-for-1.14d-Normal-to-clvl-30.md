@@ -3,7 +3,7 @@ id: TASK-1382
 title: >-
   guides-ama-ass: community Amazon and Assassin leveling guides for 1.14d Normal
   to clvl 30
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:45:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Docs-only research, not verified live: Amazon and Assassin community tables (Maxroll, Icy Veins, Arreat Summit), compare table and ranked data changes, nothing applied."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

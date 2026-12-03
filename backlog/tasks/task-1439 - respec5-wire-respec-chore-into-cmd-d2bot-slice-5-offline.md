@@ -1,7 +1,7 @@
 ---
 id: TASK-1439
 title: 'respec5: wire respec chore into cmd/d2bot (slice 5, offline)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T04:02:00Z'
@@ -28,6 +28,7 @@ owns:
   - "docs/design/respec-2026-11-30.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

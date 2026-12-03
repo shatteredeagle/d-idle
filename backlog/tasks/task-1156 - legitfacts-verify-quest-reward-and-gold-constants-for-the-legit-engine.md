@@ -1,7 +1,7 @@
 ---
 id: TASK-1156
 title: 'legitfacts: verify quest-reward and gold constants for the legit engine'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-28T18:37:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "data/legit/facts.json: quest rewards (Den +1 skill, Radament +1 skill via the book, Lam Esen +5 stat, Izual +2 skill, Golden Bird +20 life) once per difficulty, purse cap 10000 x level, stash cap 2,500,000, Rite gate 20/40/60, all V from the d2d fork source with own summaries; Anya scroll S; reward-bit meaning U. quest-points.json said normal-only for Den, Lam Esen, Golden Bird: fixed to all (both copies). Offline, not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

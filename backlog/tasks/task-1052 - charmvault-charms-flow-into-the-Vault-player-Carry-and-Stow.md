@@ -1,7 +1,7 @@
 ---
 id: TASK-1052
 title: 'charmvault: charms flow into the Vault, player Carry and Stow'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T18:34:00Z'
@@ -27,6 +27,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline only, not verified live. Charms already reach the Vault under loot.vault (test added). Player Carry and Stow (keeper, routes, vault page), keep-marked charms skip the stash chore, charm sizes and legality are data (internal/charms). Live checklist in docs/charms.md. closecards3: status set to Done, merged on main and every acceptance box ticked."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

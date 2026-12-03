@@ -1,7 +1,7 @@
 ---
 id: TASK-1524
 title: 'loadouts: fixed gear tiers per class for build tests'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T03:49:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Research doc docs/research/fixed-loadouts-2026-12-02.md: Normal gear tiers clvl 10/18/24/30 for Paladin and Sorceress (codes V from the 1.14d tables, rolls U) and the SETUP-EQUIPPED label with staged tier-up. Docs only; not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

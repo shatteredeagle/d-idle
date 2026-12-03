@@ -3,7 +3,7 @@ id: TASK-1121
 title: >-
   road4: d2shadow, offline digest of the shadow log lines (admission, planner,
   upkeep, loot) as dark-ledger evidence
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T06:27:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "internal/shadowlog and cmd/d2shadow: one digest and verdict per shadow family (admission, planner, upkeep, loot) from recorded bot logs, -strict and -json; offline tests only (planner on Paladin and Necromancer, upkeep on a Sorceress and a Barbarian skill), not verified live and not yet run on a sandbox log. Nothing build-specific: classes and skills are read from the lines. Knob-free. docs/shadowlog.md."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

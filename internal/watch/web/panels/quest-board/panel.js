@@ -237,6 +237,27 @@ export async function act(ctx, verb, quest, chunk, local = shared, redraw = null
 const GROUPS = [['ready', 'Ready'], ['available', 'Not yet'], ['locked', 'Locked'], ['done', 'Done'], ['skipped', 'Skipped']];
 const GROUP_OF = (s) => (NOW[s] ? 'now' : s === 'ready' || s === 'available' || s === 'locked' || s === 'done' || s === 'skipped' ? s : 'locked');
 
+// bossLine is the readiness line of an act boss quest in player words: "Andariel: not ready yet, needs level 15 and a body armour".
+// It reads only what the board already says (the offer's word and reasons; the act gate rows of internal/plandata/actgates.json arrive
+// there as gate_* reasons), so no number here is the page's own. A reason of another kind is quoted as the board wrote it.
+export function bossLine(boss, offers) {
+  if (!boss || !offers || !offers.length) return '';
+  const name = humanize(boss);
+  const o = offers.find((x) => x.readiness !== 'safe') || offers[0];
+  if (o.readiness === 'safe') return name + ': ready';
+  const NEED = {
+    gate_level: (t) => { const m = /level (\d+)/.exec(t || ''); return m ? 'level ' + m[1] : 'more levels'; },
+    gate_torso: () => 'a body armour',
+    gate_potions: () => 'more healing potions',
+    gate_resist: () => 'better resists',
+  };
+  const reasons = o.reasons || [];
+  const needs = reasons.filter((r) => NEED[r.code]).map((r) => NEED[r.code](r.text));
+  const list = needs.length === 1 ? needs[0] : needs.length ? needs.slice(0, -1).join(', ') + ' and ' + needs[needs.length - 1] : '';
+  const other = !list && (o.sentence || (reasons[0] || {}).text);
+  return name + ': not ready yet' + (list ? ', needs ' + list : other ? ', ' + other : '');
+}
+
 // boardModel: the quests grouped by act, each with its state group and chunk rows, plus the Now line, the history and the mode.
 export function boardModel(v, local = shared, now = Date.now()) {
   if (!v) return { empty: 'The quest board did not answer. Trying again.' };
@@ -260,7 +281,8 @@ export function boardModel(v, local = shared, now = Date.now()) {
     });
     const g = GROUP_OF(q.state);
     if (!acts.has(q.act)) acts.set(q.act, []);
-    acts.get(q.act).push({ id: q.id, title: q.title, act: q.act, state: q.state, group: g, auto: !!q.auto, autoOk: q.autoOk !== false, paid: awardText(q.paid), chunks });
+    acts.get(q.act).push({ id: q.id, title: q.title, act: q.act, state: q.state, group: g, auto: !!q.auto, autoOk: q.autoOk !== false, paid: awardText(q.paid), chunks,
+      boss: g === 'done' || g === 'skipped' ? '' : bossLine(q.boss, (v.offers || []).filter((o) => o.quest === q.id)) });
   }
   const order = (g) => (g === 'now' ? -1 : GROUPS.findIndex((x) => x[0] === g));
   const list = [...acts.keys()].sort((a, b) => a - b).map((n) => ({ act: n, name: actName(n), rows: acts.get(n).sort((a, b) => order(a.group) - order(b.group)) }));
@@ -455,6 +477,7 @@ export function mountBoard(root, ctx, tab) {
         // a quest of one part shows its line once; a quest of several lists every part with its own word and Start
         const rows = done ? [] : multi ? row.chunks : row.chunks.slice(0, 1);
         rows.forEach((c, i) => inner.append(chunkLine(m, row, c, multi, i)));
+        if (row.boss) { const bl = ctx.el('span', 'qb-boss', row.boss); bl.dataset.boss = '1'; li.append(bl); }
         if (inner.children.length) li.append(inner);
         if (row.paid && done) { const pd = ctx.el('span', 'qb-m qb-paid', row.paid); pd.title = 'Ether this quest paid'; li.append(pd); }
         ul.append(li);

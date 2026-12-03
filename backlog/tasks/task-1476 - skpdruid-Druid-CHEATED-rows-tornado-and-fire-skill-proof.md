@@ -1,7 +1,7 @@
 ---
 id: TASK-1476
 title: 'skpdruid: Druid CHEATED rows (tornado and fire), skill proof'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T17:13:00Z'
@@ -27,6 +27,7 @@ exclusive:
   - "d2d-lab-binary"
 contracts: []
 result: "Fire row GREEN (Firestorm 1117, Eruption 502 kills); tornado row RED (Tornado 858, Arctic Blast 270, Cyclone Armor 45 ok; druid summons log combat pet with no_effect, minion census unobserved). Seed 11, writes after start 0, deaths 0, CHEATED, verified live. docs/probes/skill-proof-druid-2026-12-01.md"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

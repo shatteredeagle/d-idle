@@ -1,7 +1,7 @@
 ---
 id: TASK-1055
 title: 'skillcapretire: retire resource.skillCapPerLevel'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T19:07:00Z'
@@ -28,6 +28,7 @@ owns:
 exclusive: []
 contracts: []
 result: "resource.skillCapPerLevel (default 0), its level-cap check, CodeLevelCap and tests removed; ledger row retired; knobs.md regenerated. Offline tests only, not verified live; default behaviour unchanged. closecards3: status set to Done, merged on main and every acceptance box ticked."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

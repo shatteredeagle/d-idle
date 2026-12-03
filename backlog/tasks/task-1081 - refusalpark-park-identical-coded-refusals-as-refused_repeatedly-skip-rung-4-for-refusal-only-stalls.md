@@ -3,7 +3,7 @@ id: TASK-1081
 title: >-
   refusalpark: park identical coded refusals as refused_repeatedly, skip rung 4
   for refusal-only stalls
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T00:05:00Z'
@@ -33,6 +33,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline only, not verified live. quests.refusalPark (default 0): refusal.json parkAfter 3 identical coded refusals park as refused_repeatedly (code and text in reason and Return screen); rung 4 skipped for refusal-only stalls. Tests: internal/questboard refusal_test.go (two classes), internal/bot failsafe_test.go."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

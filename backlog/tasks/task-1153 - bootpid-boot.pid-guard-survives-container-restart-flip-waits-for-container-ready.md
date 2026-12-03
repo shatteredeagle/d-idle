@@ -3,7 +3,7 @@ id: TASK-1153
 title: >-
   bootpid: boot.pid guard survives container restart; flip waits for container
   ready
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T16:46:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "boot.pid holds pid+start time, own ancestors and stale files ignored, removed on clean exit; flip waits for the container (240 s) before verify, write and restart, pending write retry idempotent. Offline tests only, not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -224,12 +224,45 @@ func (w *Wizard) ask(q string) (string, error) {
 // Run walks the questions and returns the settings to remember. Choices already in set are offered as the default,
 // so "change game folder later" is just running the wizard again (--setup).
 func (w *Wizard) Run(ctx context.Context, set Settings) (Settings, error) {
+	w.preamble()
 	set, err := w.hero(ctx, set)
 	if err != nil {
 		return set, err
 	}
 	set.Access = w.chooseAccess(set.Access)
 	return set, nil
+}
+
+// preamble says what the setup is before the first question (the review's I3: the first words were an error-like line).
+func (w *Wizard) preamble() {
+	w.say("d.idle plays classic Diablo II (1.14d) for you while you watch from a browser, and you can step in when you like.")
+	w.say("Setup asks four short questions: where your game files are, a name for your hero, its class, and who may open the dashboard.")
+	w.say("Your game folder is only read, never changed. Your hero's saves and d.idle's own files stay in this program's data folder: %s", w.Data)
+	w.say("Nothing is uploaded; this program makes no internet call unless you turn on update checks or ask for the patch download.")
+	w.say("You need your own copy of classic Diablo II: Lord of Destruction (not Diablo II: Resurrected).")
+	w.say("")
+}
+
+// ParseClass reads the --class flag: a class name (any case) or a d2d class number. The number stays accepted for scripts.
+func ParseClass(v string) (int, error) {
+	if n, err := strconv.Atoi(v); err == nil {
+		if n < 0 {
+			return 0, fmt.Errorf("--class %q: a class number is 0 or more; use a class name such as Sorceress", v)
+		}
+		return n, nil
+	}
+	cls, _, err := LoadClasses(plandata.FS)
+	if err != nil {
+		return 0, err
+	}
+	names := make([]string, len(cls))
+	for i, c := range cls {
+		names[i] = c.Name
+		if strings.EqualFold(v, c.Name) || strings.EqualFold(v, c.ID) {
+			return c.D2DIndex, nil
+		}
+	}
+	return 0, fmt.Errorf("--class %q is not a class this build can play; use one of: %s", v, strings.Join(names, ", "))
 }
 
 // chooseAccess asks who may open the dashboard. The default is the current choice, else this computer only; a
@@ -456,13 +489,13 @@ func (w *Wizard) chooseClass(current *int) (int, error) {
 			def = i
 		}
 	}
-	w.say("Classes (the number is only this list's; the d2d class index is what is remembered):")
+	w.say("Classes (type the name, or the number in this list):")
 	for i, c := range w.Classes {
 		mark := ""
 		if i == def {
 			mark = " (default)"
 		}
-		w.say("  %d) %s (d2d class index %d)%s", i+1, c.Name, c.D2DIndex, mark)
+		w.say("  %d) %s%s", i+1, c.Name, mark)
 	}
 	for try := 0; try < maxTries; try++ {
 		a, err := w.ask("Class name or list number:")
@@ -470,7 +503,7 @@ func (w *Wizard) chooseClass(current *int) (int, error) {
 			return 0, err
 		}
 		pick := func(c Class) (int, error) {
-			w.say("Class: %s (d2d class index %d)", c.Name, c.D2DIndex)
+			w.say("Class: %s", c.Name)
 			return c.D2DIndex, nil
 		}
 		if a == "" && def >= 0 {

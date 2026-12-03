@@ -1,10 +1,13 @@
 ---
 id: TASK-1547
-title: 'bossarena: boss Testing Ground, field-start boss rows and a one-parameter sweep'
-status: Proposed
+title: >-
+  bossarena: boss Testing Ground, field-start boss rows and a one-parameter
+  sweep
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:18:00Z'
+updated_date: '2026-12-03T06:41:00Z'
 labels:
   - bot
   - feature
@@ -22,6 +25,8 @@ owns:
   - "tools/provingground/bossarena.sh"
   - "docs/process/boss-arena.md"
   - "docs/probes/bossarena-2026-12-03.md"
+  - "cmd/d2scenario/main.go"
+result: "Boss arena tool (d2scenario bossarena plan/report, tools/provingground/bossarena.sh) built and unit-tested offline; NOT run live, no sweep yet."
 exclusive: []
 contracts: []
 ---

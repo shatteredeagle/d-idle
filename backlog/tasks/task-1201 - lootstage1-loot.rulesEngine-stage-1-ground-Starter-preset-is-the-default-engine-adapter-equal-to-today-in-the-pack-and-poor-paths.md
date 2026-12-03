@@ -3,7 +3,7 @@ id: TASK-1201
 title: >-
   lootstage1: loot.rulesEngine stage 1 (ground, Starter preset) is the default,
   engine adapter equal to today in the pack and poor paths
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T04:22:00Z'
@@ -31,6 +31,7 @@ exclusive: []
 contracts: []
 knob:
   - "loot.rulesEngine"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

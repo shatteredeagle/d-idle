@@ -1,7 +1,7 @@
 ---
 id: TASK-1482
 title: 'licfix: verified licence texts for the didle-v0.1.0 bundles'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T02:25:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Windows OpenAL Soft 1.25.2, zlib 1.4, FFmpeg LGPL-3.0, StormLib v9.40 and Linux zlib 1.3.1, FFmpeg 9.0.2 static LGPL-2.1 resolved with upstream texts; MS runtime redist terms and BtbN codec attributions stay U; Linux d2d needs libstorm.so.9 and libcurl.so.4 the tarball lacks. Not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-1381
 title: >-
   druidnecroguides: community Druid and Necromancer leveling guides for 1.14d
   Normal to clvl 30
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:45:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "docs/research/guides-druid-necromancer-2026-11-30.md: community Druid and Necromancer Normal 1-30 guides, compare tables, ranked data changes; web research only, not verified in game, no data changed"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

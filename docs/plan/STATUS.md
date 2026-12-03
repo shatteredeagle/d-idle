@@ -91,7 +91,6 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
-| bossquest | proposed | - | `internal/plandata/actgates.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/questboard/`<br>`internal/bot/actgate.go`<br>`internal/bot/actgate_test.go`<br>`internal/bot/questboard.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/loop.go`<br>`internal/bot/kitplan_test.go`<br>`internal/task/andariel_board_test.go`<br>`internal/watch/questsapi_test.go`<br>`internal/watch/testdata/quests/`<br>`internal/task/gate.go`<br>`internal/env/tuning_boss.go`<br>`data/questboard/act1.json`<br>`tools/provingground/scenarios/loadout.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/questboard.md`<br>`docs/knobs.md`<br>`docs/contracts/soak-gates.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -194,14 +193,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- ae22871b6 12-03 00:17 `Merge agent/bossquest: Merge branch 'main' into bossquest` (bossquest)
-- 6a4e4938d 12-03 00:15 `Merge branch 'main' into bossquest` (-)
-- a5d8141ae 12-03 00:14 `Merge agent/bossstage2: Merge branch 'main' into bossstage2` (bossstage2)
-- 55aab48d3 12-03 00:12 `Merge branch 'main' into bossstage2` (-)
-- ed22d175d 12-03 00:08 `Merge agent/trueup: Merge branch 'main' into trueup` (trueup)
-- 600a3315b 12-03 00:06 `Merge branch 'main' into trueup` (-)
-- 60fce6d95 12-02 23:57 `Merge agent/act2fix: Merge branch 'main' into act2fix` (act2fix)
-- bb3e9204b 12-02 23:57 `Merge agent/bossstage: Merge branch 'main' into bossstage` (bossstage)
-- 2c8225faf 12-02 23:52 `Merge branch 'main' into act2fix` (-)
-- c931e6d8d 12-02 23:52 `Merge branch 'main' into bossstage` (-)
+- 949069886 12-03 02:51 `Merge agent/verifyclose: verifyclose: 255 Verify cards to Done as synthetic proof accepted (ADR 0031)` (verifyclose)
+- 2845e1507 12-03 02:19 `Merge agent/verifysweep: verifysweep: remove private host name from probe doc` (verifysweep)
+- 9aa5251ee 12-03 01:43 `Merge remote-tracking branch 'origin/main' into agent/verifysweep` (-)
+- 3625b8a18 12-03 01:25 `Merge agent/loadouts3: Merge branch 'main' into loadouts3` (loadouts3)
+- b5a57cc81 12-03 01:25 `Merge agent/encclass: Merge branch 'main' into encclass` (encclass)
+- b6666b914 12-03 01:23 `Merge branch 'main' into loadouts3` (-)
+- 9a593db0d 12-03 01:23 `Merge branch 'main' into encclass` (-)
+- 907e1fda0 12-03 01:21 `Merge agent/bossarena: Merge branch 'main' into bossarena` (bossarena)
+- 2c4292014 12-03 01:20 `Merge agent/gearresearch: Merge branch 'main' into gearresearch` (gearresearch)
+- 1d68e2a5c 12-03 01:20 `Merge agent/bossadapter: Merge branch 'main' into bossadapter` (bossadapter)
 <!-- statusgen:end -->

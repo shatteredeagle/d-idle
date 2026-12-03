@@ -1,7 +1,7 @@
 ---
 id: TASK-1069
 title: 'logsink: bot operational log to stdout and a rotating file, d2bot ops log'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T21:54:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 result: "root cause V: docker json-file log of both sandboxes is NUL-damaged (dockerd: Error decoding log file, invalid character x00), so docker logs stops at an old line while the bot still writes to the shared stdout pipe. Fix: the bot also writes <inst>/logs/bot.log (rotating) and d2bot ops log reads it. Offline tests only, not verified live."
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

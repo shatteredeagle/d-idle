@@ -1,7 +1,7 @@
 ---
 id: TASK-1187
 title: 'loadoutspec2: amend the combat loadout spec with the 2026-11-28 user decisions'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:53:00Z'
@@ -22,6 +22,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Spec amended (docs only, not verified live): amendment section, Q1 Q2 Q3 Q6 answered, Paladin demo build first with a proven-completely definition, cards P0-P3 and A0 added, v1 slice shrunk to the Paladin."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

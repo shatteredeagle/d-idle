@@ -3,7 +3,7 @@ id: TASK-1452
 title: >-
   sorcnew3: Sorceress proof rerun on origin/main (merc claim, manaKitFit on,
   seed 12)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T08:32:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "Run finished 09:55 EST, RED (no Ice Bolt/Teleport; clvl 17). Merc claim verified in run, 340 mana blocks vs 444, 1 death vs 2, writes after start 0. manaKitFit effect not isolated (different commits, one seed). Not verified beyond the lab run."
 evidence: "fresh/loadout.sorceress-example-fresh_Sorceress_12.bot.log: merc: claim verified"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

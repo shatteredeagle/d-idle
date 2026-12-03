@@ -3,7 +3,7 @@ id: TASK-1243
 title: >-
   upstreamindex: maintainer index of fidelity PRs and fork-only features, with
   draft PRs
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T15:28:00Z'
@@ -25,6 +25,7 @@ exclusive:
   - "upstream-pr:index"
 contracts: []
 result: "docs/upstream/MAINTAINER-INDEX.md: summary table, Part 1 = itemgen I1..I6 (after side equal V, before-counts and verifier owed) plus W1 warp click whole pixels (fork 6e1556ee2, no differential yet); Part 2 = 15 fork-only features F1..F15 with a draft each (docs/upstream/drafts/fork-*.md), pushed commits by hash, completeness; --ladder-runewords built fork side (runewords only, cube ladder rows still refused) and bot side (knob items.ladderRunewords), enabled nowhere today; fork defect found: 554cff0ee renamed the Town strings in load.cpp and skillpad portal_name. Docs only, read-only on the fork, nothing posted; not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

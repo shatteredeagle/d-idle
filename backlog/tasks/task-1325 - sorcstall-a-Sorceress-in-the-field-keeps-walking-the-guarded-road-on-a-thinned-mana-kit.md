@@ -3,7 +3,7 @@ id: TASK-1325
 title: >-
   sorcstall: a Sorceress in the field keeps walking the guarded road on a
   thinned mana kit
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T22:18:00Z'
@@ -29,6 +29,7 @@ owns:
 exclusive: []
 result: "Cause: the guarded-hop check used the strict departure kit, so a caster at 1 of 2 mana potions was refused at Black Marsh 11 times and never entered the Catacombs (V lab logs); fix: hopGuardWhy uses the mid-route verdict in a field; offline test for two casters passes; not verified live (lab rerun pending)."
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

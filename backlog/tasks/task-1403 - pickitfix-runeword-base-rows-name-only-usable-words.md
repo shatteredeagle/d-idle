@@ -1,7 +1,7 @@
 ---
 id: TASK-1403
 title: 'pickitfix: runeword base rows name only usable words'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T19:29:00Z'
@@ -23,6 +23,7 @@ exclusive: []
 contracts: []
 result: "Both rule files (internal/loot/pickit_starter.json, internal/lootrules/starter.json): rw2 and rw3 gain type weap (Steel, Zephyr, Malice, King's Grace; Peace was already covered by tors 3), rw4 reason re-pointed to Holy Thunder and Chains of Honor, loot.go comment updated. Tests: loot TestRunewordBasesExactSockets (Sorceress and Barbarian), lootrules TestStarterRunewordBases. Listed for decision: Grief and Voice of Reason ladder status (P1 table says not flagged, A4 says flagged); 4-socket helm and shield rows have no usable word at rlvl 30 or less; plandata ladderRunewords stays knob-gated. Not verified live."
 evidence: "go test internal/loot internal/lootrules"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

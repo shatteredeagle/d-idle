@@ -1,7 +1,7 @@
 ---
 id: TASK-1407
 title: 'bundle1: stand-alone app slice 1, portable folder launcher'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T21:59:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "New command cmd/didlebundle (the didle launcher) with doc docs/standalone-bundle.md: bundle layout check, 1.14d game-folder check over fs.FS, loopback-only plan for d2dview and d2bot --managed, supervisor with bot-first stop order, single-instance lock. 25 unit tests with fake fs and fake runner pass (also -race); NOT verified live: no real d2bot, d2dview or d2d was started, no game run."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

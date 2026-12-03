@@ -161,3 +161,45 @@ func TestRunBackgroundSelection(t *testing.T) {
 		t.Error("--console still went to the background")
 	}
 }
+
+// F4: a state.json from before a reboot names a pid that now belongs to another program. With a real lock probe (no
+// launcher holds the lock) --background starts anyway; with a launcher holding the lock it does not.
+func TestStartBackgroundReusedPidStartsAnyway(t *testing.T) {
+	d, data, sp := bgDeps(t)
+	d.Spawn = sp.spawn
+	d.PidAlive = func(p int) bool { return true } // pid 1 style: alive, but not ours
+	d.LockHeld = lockHeld                         // the real probe
+	d.Now = time.Now
+	_ = os.MkdirAll(data, 0o700)
+	b, _ := json.Marshal(stateDoc{Schema: 2, State: stRunning, PID: 1, Dashboard: "http://127.0.0.1:9", Started: ts(-48 * time.Hour), Updated: ts(-48 * time.Hour)})
+	writeFile(t, filepath.Join(data, "state.json"), string(b), 0o600)
+	writeFile(t, filepath.Join(data, "didle.lock"), "", 0o600)
+	if s := loadStatus(data, time.Now(), d.PidAlive, lockHeld, "L"); s.Running || s.Level != lvCrashed || !strings.Contains(s.Reason, "data lock") {
+		t.Fatalf("free lock, live foreign pid: %+v", s)
+	}
+	d2, out, _ := sub(d)
+	sp.data = "" // the fake child writes nothing; only the decision to spawn matters
+	_ = startBackground(d2, nil, data, false, false)
+	if strings.Contains(out.String(), "already running") || sp.exe == "" {
+		t.Fatalf("a stale state blocked the start: exe %q out %s", sp.exe, out)
+	}
+	// a launcher that really holds the lock: still running
+	release, err := AcquireLock(filepath.Join(data, "didle.lock"))
+	if err != nil {
+		t.Skip("no lock support here")
+	}
+	defer release()
+	if s := loadStatus(data, time.Now(), d.PidAlive, lockHeld, "L"); !s.Running {
+		t.Errorf("a held lock must count as running: %+v", s)
+	}
+}
+
+func TestLockHeldNeverCreatesTheFile(t *testing.T) {
+	dir := t.TempDir()
+	if lockHeld(dir) {
+		t.Error("no lock file, yet held")
+	}
+	if _, err := os.Stat(filepath.Join(dir, "didle.lock")); err == nil {
+		t.Error("the probe created the lock file")
+	}
+}

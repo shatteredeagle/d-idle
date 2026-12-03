@@ -1,7 +1,7 @@
 ---
 id: TASK-1489
 title: 'palreview: Paladin default plan veteran review'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:33:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "docs/sme/paladin-default-review-2026-12-02.md: v2 stays default; 3 data diffs (hammer band minLevel 23, Smite+Charge to Holy Fire, belt hp hp mp mp from 18); not verified live"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

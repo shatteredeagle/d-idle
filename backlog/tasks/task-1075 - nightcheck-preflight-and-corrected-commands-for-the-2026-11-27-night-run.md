@@ -1,7 +1,7 @@
 ---
 id: TASK-1075
 title: 'nightcheck: preflight and corrected commands for the 2026-11-27 night run'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T22:49:00Z'
@@ -22,6 +22,7 @@ owns:
 exclusive: []
 result: "Offline only, no game: nightcheck.sh (ids, run flags, d2scenario plan, knob keys, no_writes assertion, ledger env, lab paths) and its test pass; commands doc lists three jobs. Finding: the long lane runs one job at a time with a 150 min limit. Not verified live."
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

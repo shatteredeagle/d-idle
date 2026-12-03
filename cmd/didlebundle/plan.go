@@ -119,7 +119,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		return Plan{}, err
 	}
 	if !in.Saved && s.Class == nil {
-		return Plan{}, errors.New("the hero has no save yet: pass --class with the d2d class index to create one")
+		return Plan{}, errors.New("the hero has no save yet: pass --class with a class name such as Sorceress to create one")
 	}
 	p := in.Ports
 	bind := "127.0.0.1"

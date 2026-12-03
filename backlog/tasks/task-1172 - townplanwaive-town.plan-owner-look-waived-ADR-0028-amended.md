@@ -1,7 +1,7 @@
 ---
 id: TASK-1172
 title: 'townplanwaive: town.plan owner look waived (ADR 0028 amended)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:13:00Z'
@@ -24,6 +24,7 @@ allow-adr: true
 ship: on
 evidence: "docs and ledger JSON only; no behaviour change"
 result: "ADR 0028 delivery line and the town.plan ledger criteria no longer require an owner look (user decision 2026-11-28, ADR 0031). Docs and ledger JSON only; not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

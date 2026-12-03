@@ -1025,6 +1025,17 @@ func (f *Fighter) MeleeClass(p *d2.Player) bool {
 	return f != nil && p != nil && f.profileFor(p).MeleeClass()
 }
 
+// ProfileClass is the class key of the combat profile p fights with ("" without one); boss encounter rows match on it.
+func (f *Fighter) ProfileClass(p *d2.Player) string {
+	if f == nil || p == nil {
+		return ""
+	}
+	if pr := f.profileFor(p); pr != noProfile {
+		return pr.Class
+	}
+	return ""
+}
+
 // attackSkills lists the usable attack skills in preference order. A right-hand skill must be bound to a key or
 // already selected; a left-hand skill needs the left popup (SetListRows) or to be selected already, and a left skill
 // that is not selected costs the profile's mana reserve on top, so the choice does not flip at the cost line.

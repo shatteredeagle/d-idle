@@ -178,3 +178,24 @@ func TestParseAttemptStopsAtTheKill(t *testing.T) {
 		t.Errorf("attempt %+v", a)
 	}
 }
+
+// -build puts an opt-in leveler table into trigger.build; a table of another class is refused by the scenario check.
+func TestArenaBuildFlag(t *testing.T) {
+	p := baseParams("Sorceress")
+	p.Build = "sorceress_normal30_atk"
+	plan, scs, err := arenaBuild(andy, "Sorceress", 11, 1, "level", []string{"18"}, p, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if scs[0].Trigger.Build != "sorceress_normal30_atk" || plan.Cells[0].Params.Build != p.Build {
+		t.Errorf("build not carried: %q %+v", scs[0].Trigger.Build, plan.Cells[0].Params)
+	}
+	q := baseParams("Paladin")
+	if _, scs, err = arenaBuild(andy, "Paladin", 11, 1, "level", []string{"18"}, q, nil); err != nil || scs[0].Trigger.Build != "" {
+		t.Errorf("no build must stay empty: %v %q", err, scs[0].Trigger.Build)
+	}
+	q.Build = "sorceress_normal30_atk"
+	if _, _, err = arenaBuild(andy, "Paladin", 11, 1, "level", []string{"18"}, q, nil); err == nil {
+		t.Error("a Sorceress table for a Paladin cell was accepted")
+	}
+}

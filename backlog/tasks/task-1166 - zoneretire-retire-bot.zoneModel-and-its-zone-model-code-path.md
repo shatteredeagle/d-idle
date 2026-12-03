@@ -1,7 +1,7 @@
 ---
 id: TASK-1166
 title: 'zoneretire: retire bot.zoneModel and its zone-model code path'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T22:51:00Z'
@@ -30,6 +30,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Retired bot.zoneModel, bot.mercReviveLoopN/Min, the zone-model pick/recover/reask/boss-floor/merc-leave code, PickOptions.Model, survival.ReviveLoop. Kept bot.zoneDial (quest board), shadow ledger and glance. Offline only, not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

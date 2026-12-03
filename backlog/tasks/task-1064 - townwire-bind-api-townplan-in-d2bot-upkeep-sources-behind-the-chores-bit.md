@@ -1,7 +1,7 @@
 ---
 id: TASK-1064
 title: 'townwire: bind /api/townplan in d2bot, upkeep sources behind the chores bit'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T21:12:00Z'
@@ -34,6 +34,7 @@ owns:
 exclusive: []
 contracts: []
 result: "route mounted in both backends (503 until bound, NoView until a visit solved a plan), PlanFacts and UpkeepSources behind bot.arbiterControl plus the chores bit (defaults byte-identical; a town without a planner keeps the old sources; V tests for a Sorceress and a Paladin); old trip deciders NOT collapsed (follow-up); Town plan card stays opt-in; not verified live"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

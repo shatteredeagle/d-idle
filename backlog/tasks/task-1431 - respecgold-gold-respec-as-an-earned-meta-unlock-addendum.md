@@ -1,7 +1,7 @@
 ---
 id: TASK-1431
 title: 'respecgold: gold respec as an earned meta unlock (addendum)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:04:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Section 8 added to docs/design/respec-2026-11-30.md: gate, cost curve, counters, D4/D2, alternatives; docs only, not verified live"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description
