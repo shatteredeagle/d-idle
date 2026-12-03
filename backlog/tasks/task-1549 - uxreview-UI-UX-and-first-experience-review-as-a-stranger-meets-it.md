@@ -1,10 +1,11 @@
 ---
 id: TASK-1549
 title: 'uxreview: UI/UX and first-experience review as a stranger meets it'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T05:23:00Z'
+updated_date: '2026-12-03T05:52:00Z'
 labels:
   - docs
   - research

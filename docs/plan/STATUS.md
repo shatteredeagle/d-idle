@@ -193,14 +193,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fd1f4894a 12-03 00:43 `Merge agent/sorcatk: Merge branch 'main' into sorcatk` (sorcatk)
+- 961d41ae0 12-03 00:42 `Merge branch 'main' into sorcatk` (-)
+- 2598a56e0 12-03 00:42 `Merge agent/sorcdmg: Merge branch 'main' into sorcdmg` (sorcdmg)
+- 09a5edf17 12-03 00:40 `Merge branch 'main' into sorcdmg` (-)
+- 7092219bf 12-03 00:39 `Merge agent/uxreview: Merge branch 'main' into uxreview` (uxreview)
+- dfed5a13e 12-03 00:38 `Merge branch 'main' into uxreview` (-)
+- 6154a6120 12-03 00:32 `Merge branch 'agent/sorcdmg' into agent/sorcatk` (sorcdmg)
 - 89b96da17 12-03 00:28 `Merge agent/palandy: Merge branch 'main' into palandy` (palandy)
 - aae4148f5 12-03 00:27 `Merge branch 'main' into palandy` (-)
 - 64a267792 12-03 00:22 `Merge remote-tracking branch 'origin/main' into agent/palandy` (-)
-- ae22871b6 12-03 00:17 `Merge agent/bossquest: Merge branch 'main' into bossquest` (bossquest)
-- 6a4e4938d 12-03 00:15 `Merge branch 'main' into bossquest` (-)
-- a5d8141ae 12-03 00:14 `Merge agent/bossstage2: Merge branch 'main' into bossstage2` (bossstage2)
-- 55aab48d3 12-03 00:12 `Merge branch 'main' into bossstage2` (-)
-- ed22d175d 12-03 00:08 `Merge agent/trueup: Merge branch 'main' into trueup` (trueup)
-- 600a3315b 12-03 00:06 `Merge branch 'main' into trueup` (-)
-- 60fce6d95 12-02 23:57 `Merge agent/act2fix: Merge branch 'main' into act2fix` (act2fix)
 <!-- statusgen:end -->
