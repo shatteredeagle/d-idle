@@ -14,6 +14,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"d2lod-bot/internal/didleupdate"
 )
 
 // Inputs are the things somebody already built or wrote. Nothing here is read from the repository except by path.
@@ -166,7 +168,7 @@ long as we offer this bundle and for at least three years after we last distribu
 }
 
 func VersionText(in Inputs) string {
-	return fmt.Sprintf("bundle %s\nd2d-commit %s\nbot-commit %s\n", in.Version, in.D2DCommit, in.BotCommit)
+	return didleupdate.VersionFileText(in.Version, in.D2DCommit, in.BotCommit)
 }
 
 func copyFile(src, dst string, mode os.FileMode) error {

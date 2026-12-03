@@ -37,9 +37,11 @@
       b.appendChild(el('span', 'Applying the update (' + (s.step || '') + '). The page reconnects when the bot is back.'));
     } else if (s.state === 'ready' && a) {
       b.appendChild(el('span', 'Update ' + a.version + ' is downloaded and verified. ' + (a.notes || '')));
-      b.appendChild(button('Install and restart', function () {
-        return post('/api/update/apply', { confirm: a.version }).then(function (j) { if (j && j.error && window.dSheet) { window.dSheet.notice(document, { title: 'The update did not start', lines: [j.error] }); } });
-      }));
+      if (s.kind !== 'bundle') { // a stand-alone bundle installs at the next start: nothing to click but Cancel
+        b.appendChild(button('Install and restart', function () {
+          return post('/api/update/apply', { confirm: a.version }).then(function (j) { if (j && j.error && window.dSheet) { window.dSheet.notice(document, { title: 'The update did not start', lines: [j.error] }); } });
+        }));
+      }
       b.appendChild(button('Cancel', function () { return post('/api/update/cancel'); }));
     } else if (a && a.needs_image) {
       b.appendChild(el('span', 'Update ' + a.version + ' needs a new image: run docker compose pull, then docker compose up -d.'));

@@ -8,6 +8,39 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into actmetrics <!--sg:agent/actmetrics-->
+- Merge branch 'main' into gearsetup <!--sg:agent/gearsetup-->
+- Merge branch 'main' into palact2 <!--sg:agent/palact2rows-->
+- Merge branch 'main' into loadouts <!--sg:agent/loadouts-->
+- Merge branch 'main' into palproof2 <!--sg:agent/palproof2-->
+- Merge branch 'main' into palproof3 <!--sg:agent/palproof3-->
+- Merge branch 'main' into orphanfix <!--sg:agent/orphanfix-->
+- Merge branch 'main' into mondrill <!--sg:agent/mondrill-->
+- belt4: own the loot test <!--sg:agent/belt4-->
+- Merge branch 'main' into didlebg <!--sg:agent/didlebg-->
+- Merge branch 'main' into electronretire <!--sg:agent/electronretire-->
+- Merge branch 'main' into ghpage2 <!--sg:agent/ghpage2-->
+- Merge branch 'main' into didlestatus <!--sg:agent/didlestatus-->
+- Merge branch 'main' into ghpage <!--sg:agent/ghpage-->
+- Merge branch 'main' into trayplan <!--sg:agent/trayplan-->
+- msdllnote: licence note for the Microsoft runtime DLLs <!--sg:agent/msdllnote-->
+- sorcboard: Sorceress quest-flow Proving Ground rows (tap driver, free Rogue) <!--sg:agent/sorcboard-->
+- Merge branch 'main' into palboard <!--sg:agent/palboard-->
+- Merge branch 'main' into palact <!--sg:agent/palact-->
+- drill013: drill of the draft didle-v0.1.3 bundles <!--sg:agent/drill013-->
+- Merge origin/main into agent/rc1d <!--sg:agent/rc1d-->
+- palroute: own the carried paldiffs files <!--sg:agent/palroute-->
+- Merge branch 'main' into palpace2 <!--sg:agent/palpace-->
+- Merge branch 'main' into hireactor <!--sg:agent/hireactor-->
+- Merge branch 'main' into palproof1 <!--sg:agent/palproof1-->
+- Merge branch 'main' into sorcseed13 <!--sg:agent/sorcseed13-->
+- rehire: own the dark ledger mirror card <!--sg:agent/rehire-->
+- mercecon: merc revive economics research, ranked candidates <!--sg:agent/mercecon-->
+- Merge branch 'main' into vfix <!--sg:agent/vfix-->
+- Merge branch 'main' into palreview <!--sg:agent/palreview-->
+- Merge branch 'main' into drill012 <!--sg:agent/drill012-->
+- amazonbow: card partial (criterion 3 is a lab rerun) <!--sg:agent/amazonbow-->
+- bannerkind: card result <!--sg:agent/bannerkind-->
 - rc1c: remove duplicate result key <!--sg:agent/rc1c-->
 - rc1b: re-cut the d.idle release candidate as 0.1.1 (fork line 20261202) <!--sg:agent/rc1b-->
 - Merge branch 'main' into linuxlibs <!--sg:agent/linuxlibs-->

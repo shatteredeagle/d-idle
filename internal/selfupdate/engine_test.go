@@ -620,3 +620,21 @@ func mustRead(t *testing.T, p string) []byte {
 	}
 	return b
 }
+
+// The container engine leaves Kind empty, so its JSON is unchanged for existing consumers (the banner keeps the
+// Docker wording); the bundle adapter sets KindBundle (internal/didleupdate).
+func TestStatusKindOmittedForContainer(t *testing.T) {
+	f := newFake(t)
+	e, _ := f.engine(t, "0.3.0", nil)
+	b, err := json.Marshal(e.Status())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if e.Status().Kind != "" || strings.Contains(string(b), `"kind"`) {
+		t.Fatalf("container status carries a kind: %s", b)
+	}
+	b, _ = json.Marshal(Status{Kind: KindBundle})
+	if !strings.Contains(string(b), `"kind":"bundle"`) {
+		t.Fatalf("bundle kind not serialised: %s", b)
+	}
+}

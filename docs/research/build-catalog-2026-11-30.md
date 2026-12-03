@@ -1,5 +1,6 @@
 # Build catalog: default LEVELING build per class, and the later endgame build
 
+> status: update 2026-12-02: the default Sorceress table `sorceress_normal30` now has the Energy stats; the old Vitality-first table is `sorceress_normal30_vit` (opt-in). See docs/sorcnormal30.md.
 > status: research synthesis, 2026-11-30. Docs only; no data, code or contract changed. Author: Claude (internal agent run, card `buildcatalog`). Nothing here was run in a game.
 
 User decision 2026-11-30: the default build per class is the top-rated LEVELING build (one that works from clvl 1 to about 30 in Normal), NOT the top-rated build overall. Endgame or farming builds do not work at low levels, so the endgame build is a separate later stage (respec or plan switch). This page ranks the builds the other docs already compare and names that default and that later stage for each of the 7 classes.

@@ -1,0 +1,181 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Town, Economy and Merc Flow",
+  "subtitle": "Hand-authored from the public docs; not generated from code. Source: docs/town.md, docs/merc.md, docs/digest/town-economy-loot.md.",
+  "output": "didle-town-merc-flow.html",
+  "quality_profile": "showcase",
+  "feedback_links": false
+ },
+ "lanes": [
+  {
+   "id": "d",
+   "label": "Decision"
+  },
+  {
+   "id": "t",
+   "label": "Town chores (internal/town)"
+  },
+  {
+   "id": "m",
+   "label": "Merc and loot"
+  }
+ ],
+ "mainPath": [
+  "trip",
+  "tp",
+  "heal",
+  "sell",
+  "shop",
+  "rep",
+  "back"
+ ],
+ "nodes": [
+  {
+   "id": "trip",
+   "lane": "d",
+   "col": 0,
+   "type": "backend",
+   "label": "NeedsTrip",
+   "sublabel": "potions, scrolls, pack",
+   "width": 150
+  },
+  {
+   "id": "tp",
+   "lane": "d",
+   "col": 1,
+   "type": "cloud",
+   "label": "ToTown",
+   "sublabel": "portal scroll",
+   "width": 150
+  },
+  {
+   "id": "heal",
+   "lane": "t",
+   "col": 2,
+   "type": "backend",
+   "label": "Heal, identify",
+   "sublabel": "need checks",
+   "width": 150
+  },
+  {
+   "id": "sell",
+   "lane": "t",
+   "col": 3,
+   "type": "backend",
+   "label": "Sell",
+   "sublabel": "junk, poverty mode",
+   "width": 150
+  },
+  {
+   "id": "shop",
+   "lane": "t",
+   "col": 4,
+   "type": "backend",
+   "label": "Shop",
+   "sublabel": "potions + scrolls",
+   "width": 150
+  },
+  {
+   "id": "rep",
+   "lane": "t",
+   "col": 5,
+   "type": "database",
+   "label": "Repair, stash",
+   "sublabel": "bank, currency ledger",
+   "width": 150
+  },
+  {
+   "id": "back",
+   "lane": "d",
+   "col": 5,
+   "type": "cloud",
+   "label": "BackToField",
+   "sublabel": "portal or waypoint",
+   "width": 150
+  },
+  {
+   "id": "merc",
+   "lane": "m",
+   "col": 3,
+   "type": "external",
+   "label": "Merc policy",
+   "sublabel": "free Rogue, hire, revive",
+   "width": 150
+  },
+  {
+   "id": "pick",
+   "lane": "m",
+   "col": 5,
+   "type": "backend",
+   "label": "Pickit",
+   "sublabel": "loot.Evaluate",
+   "width": 150
+  }
+ ],
+ "edges": [
+  {
+   "id": "a",
+   "from": "trip",
+   "to": "tp",
+   "variant": "emphasis"
+  },
+  {
+   "id": "b",
+   "from": "tp",
+   "to": "heal",
+   "variant": "default"
+  },
+  {
+   "id": "e",
+   "from": "sell",
+   "to": "shop",
+   "variant": "default"
+  },
+  {
+   "id": "f",
+   "from": "shop",
+   "to": "rep",
+   "variant": "default"
+  },
+  {
+   "id": "i",
+   "from": "sell",
+   "to": "merc",
+   "variant": "dashed",
+   "label": "gear for merc"
+  },
+  {
+   "id": "j",
+   "from": "pick",
+   "to": "sell",
+   "variant": "dashed",
+   "label": "items to judge"
+  },
+  {
+   "id": "c2",
+   "from": "heal",
+   "to": "sell",
+   "variant": "default"
+  },
+  {
+   "id": "g2",
+   "from": "rep",
+   "to": "back",
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Rules",
+   "items": [
+    "Each chore has a need check; a failure does not stop later chores",
+    "Order: heal, identify, sell, shop, repair, stash/gold",
+    "After a death: Rebuy poverty mode, potions first",
+    "Free Rogue merc is taken; never pay Kashya first (ADR 0006)"
+   ]
+  }
+ ]
+}
