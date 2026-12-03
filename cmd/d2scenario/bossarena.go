@@ -51,6 +51,9 @@ type arenaParams struct {
 	Retreat bool   `json:"retreat"`
 	Chicken int    `json:"chicken,omitempty"` // combat.chickenPct, 0 = the bot's default
 	Belt    string `json:"belt"`
+	// Strength is a SETUP write of the strength stat (0 = leave it): the T10 leather armor needs 15 and a Sorceress starts
+	// at 10 (V smoke: `item equip: requirements level, strength or dexterity too low`). The value is data of the sweep, not a class check.
+	Strength int `json:"strength,omitempty"`
 }
 
 // arenaCell is one scenario of a sweep.
@@ -96,6 +99,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	retreat := fs.String("retreat", "off", "staging retreat on or off unless the axis is retreat")
 	chicken := fs.Int("chicken", 0, "combat.chickenPct unless the axis is chicken (0 keeps the default)")
 	belt := fs.String("belt", "hp1,hp1,hp1,hp1", "belt potion codes in order (a caster: hp1,hp1,mp1,mp1)")
+	strength := fs.Int("strength", 0, "strength stat written by SETUP so the gear tier can be worn (0 leaves it; a Sorceress needs 15 for leather armor)")
 	seed := fs.Int64("seed", 11, "seed")
 	attempts := fs.Int("attempts", 3, "attempts (runs) per cell")
 	out := fs.String("out", "provingground-out/bossarena", "output directory")
@@ -107,7 +111,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	if !ok {
 		return fmt.Errorf("bossarena: no arena row for boss %q", *boss)
 	}
-	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken}
+	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength}
 	var err error
 	if base.Merc, err = onOff(*merc, "merc"); err != nil {
 		return err
@@ -246,6 +250,9 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		// every waypoint, so the boss script runs the way a played hero reaches it (goal `boss:` only farms the area, V smoke run).
 		Quests:    []scenario.QWord{{Record: 4, Word: 8209}, {Record: 1, Word: 1}, {Record: 2, Word: 1}},
 		Waypoints: []int{-1},
+	}
+	if p.Strength > 0 {
+		pre.Stats = append(pre.Stats, scenario.StatSet{Stat: 0, Value: p.Strength})
 	}
 	if p.Merc {
 		m := 0
