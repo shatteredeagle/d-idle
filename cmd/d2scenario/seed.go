@@ -24,6 +24,8 @@ import (
 type seedOut struct {
 	VaultIDs []string
 	Seq      int64
+	// Worn is the worn set read back after the seeding of a gear-tier run (nil: no tier).
+	Worn []scenario.WornRead
 }
 
 // seedGame is the part of the d2d control client the seeding uses (a test double stands in for it).
@@ -283,4 +285,19 @@ func lastSeq(path string) int64 {
 		}
 	}
 	return n
+}
+
+// wornRead is the body set of an `items` read: every item at loc=1 with its slot, code and quality (`slot=` and `q=` of the
+// item line; V the shape in internal/d2dctl/fake, U on the live fork).
+func wornRead(items []d2dctl.Item) []scenario.WornRead {
+	var out []scenario.WornRead
+	for _, it := range items {
+		if it.Loc() != 1 {
+			continue
+		}
+		slot, _ := strconv.Atoi(it.Attrs["slot"])
+		q, _ := strconv.Atoi(it.Attrs["q"])
+		out = append(out, scenario.WornRead{Slot: slot, Code: it.Code, Quality: q})
+	}
+	return out
 }
