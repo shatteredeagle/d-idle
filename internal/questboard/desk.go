@@ -426,7 +426,7 @@ func (d *Desk) build() View {
 		if qerr != nil {
 			continue
 		}
-		row := QuestRow{ID: qv.ID, Title: qv.Title, Act: q.Act, State: qv.State, Auto: plan.AutoStart(status.Diff, qv.ID), AutoOK: q.AutoStart == "allowed", Chunks: []ChunkRow{}}
+		row := QuestRow{ID: qv.ID, Title: qv.Title, Act: q.Act, State: qv.State, Auto: plan.AutoStart(status.Diff, qv.ID) || q.AutoStart == "ready", AutoOK: q.AutoStart == "allowed" || q.AutoStart == "ready", Chunks: []ChunkRow{}}
 		for _, cv := range qv.Chunks {
 			c, cerr := d.b.Chunk(qv.ID, cv.ID)
 			if cerr != nil {
@@ -556,7 +556,7 @@ func (d *Desk) offer(q Quest, c Chunk, cv ChunkView, auto, startable bool, class
 		risk = q.Risk
 	}
 	o := OfferView{Quest: q.ID, QuestTitle: q.Title, Chunk: c.ID, Title: c.Title, Act: q.Act, Risk: risk,
-		Readiness: cv.Reason, Reasons: []Reason{}, Minutes: c.Minutes, Startable: startable && !paused, Auto: auto, AutoOK: q.AutoStart == "allowed"}
+		Readiness: cv.Reason, Reasons: []Reason{}, Minutes: c.Minutes, Startable: startable && !paused, Auto: auto || q.AutoStart == "ready", AutoOK: q.AutoStart == "allowed" || q.AutoStart == "ready"}
 	if class != "" {
 		if f, ok, err := d.b.Floor(q, class); err == nil && ok {
 			o.LegacyFloor = f
@@ -730,6 +730,10 @@ func (d *Desk) awayCard(x *Exec) *AwayCard {
 			a.Kind, a.Text = "started", "Started "+t+" by itself"
 		case EvAutoResume:
 			a.Kind, a.Text = "resumed", t+" went on by itself after a pause ("+ev.Note+")"
+		case EvAutoRetry:
+			a.Kind, a.Text = "retried", t+" tried again by itself after a change ("+ev.Note+")"
+		case EvBossFailed:
+			a.Kind, a.Text = "bossFailed", t+" stays for you: "+ev.Note
 		case EvAutoHandIn:
 			a.Kind, a.Text, a.Awarded = "handedIn", "Handed in "+t, ev.Awarded
 			if ev.Note != "" {
