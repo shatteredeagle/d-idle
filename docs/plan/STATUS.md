@@ -100,6 +100,7 @@
 | weeklyreview | proposed | - | `docs/reviews/weekly/` | - |
 | fablerev1 | proposed | - | `docs/reviews/` | - |
 | fablerev3 | proposed | - | `docs/reviews/` | - |
+| gearsetup2 | proposed | - | `cmd/d2scenario/`<br>`internal/scenario/`<br>`data/gearTiers/`<br>`docs/cheats.md`<br>`docs/adr/0033-setup-equipped.md`<br>`docs/process/test-heroes.md`<br>`tools/hero-kit/` | - |
 | updfix | proposed | - | `internal/didleupdate/`<br>`cmd/didlepack/`<br>`docs/self-update-didle.md`<br>`cmd/didlebundle/update_test.go` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -203,7 +204,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1f98bad96 12-02 23:48 `Merge agent/gearsetup2: Merge branch 'main' into gearsetup2` (gearsetup2)
 - a58493446 12-02 23:48 `Merge agent/updfix: Merge branch 'main' into updfix` (updfix)
+- bfeb4e6ab 12-02 23:45 `Merge branch 'main' into gearsetup2` (-)
 - 5e6e3bc4a 12-02 23:45 `Merge branch 'main' into updfix` (-)
 - d9ffb1eb8 12-02 23:43 `Merge agent/weeklyreview: Merge branch 'main' into weeklyreview` (weeklyreview)
 - 3d1703fe8 12-02 23:42 `Merge agent/fablerev3: Merge branch 'main' into fablerev3` (fablerev3)
@@ -211,6 +214,4 @@
 - 355bd342b 12-02 23:42 `Merge agent/fablerev1: Merge branch 'main' into fablerev1` (fablerev1)
 - 0dca8bb82 12-02 23:39 `Merge branch 'main' into weeklyreview` (-)
 - ececb1484 12-02 23:39 `Merge branch 'main' into fablerev3` (-)
-- 99a3d4b82 12-02 23:39 `Merge branch 'main' into fableboss` (-)
-- 950ad9cb6 12-02 23:39 `Merge branch 'main' into fablerev1` (-)
 <!-- statusgen:end -->

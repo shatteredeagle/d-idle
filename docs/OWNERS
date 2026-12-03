@@ -132,6 +132,7 @@ backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md  credit-runner  palact2
 cmd/d2scenario/  credit-runner  actmetrics
+cmd/d2scenario/  credit-runner  gearsetup2
 cmd/d2scenario/  credit-runner  palact2data
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
@@ -162,9 +163,12 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/gearTiers/  credit-runner  gearsetup
+data/gearTiers/  credit-runner  gearsetup2
 docs/adr/0033-setup-equipped.md  credit-runner  gearsetup
+docs/adr/0033-setup-equipped.md  credit-runner  gearsetup2
 docs/away-drill.md  live-agent  awaydrill
 docs/cheats.md  credit-runner  gearsetup
+docs/cheats.md  credit-runner  gearsetup2
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -219,6 +223,7 @@ docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
+docs/process/test-heroes.md  credit-runner  gearsetup2
 docs/research/act-progression-design-2026-12-02.md  credit-runner  fabledesign
 docs/research/areamon-act2.md  credit-runner  palact2data
 docs/research/design-brief-v1.md  credit-runner  designbrief
@@ -261,9 +266,11 @@ internal/plandata/  credit-runner  palact2data
 internal/power/  credit-runner  dlv-cleanup
 internal/scenario/  credit-runner  actmetrics
 internal/scenario/  credit-runner  gearsetup
+internal/scenario/  credit-runner  gearsetup2
 internal/scenario/  credit-runner  palact2data
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
+tools/hero-kit/  credit-runner  gearsetup2
 tools/provingground/  credit-runner  palproof5
 tools/provingground/golden/  credit-runner  palact2
 tools/provingground/golden/  credit-runner  palact2data
