@@ -1,7 +1,7 @@
 ---
 id: TASK-1058
 title: 'diffready: per-class ready-for-next-difficulty predicate (opt-in hop)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T19:46:00Z'
@@ -33,6 +33,7 @@ owns:
 exclusive: []
 result: "Built and tested offline, not verified live: per-class Nightmare rows (S) and Hell rows (U, no resist field), pure predicate with missing/unread lists, knob bot.diffReadyV2 (default 0) replaces the clvl rule in wantedDifficulty and the goal chain, hop waits for Runner.GrantDifficultyGo; no operator verb calls the go yet."
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

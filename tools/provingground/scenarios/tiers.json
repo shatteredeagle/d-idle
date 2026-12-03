@@ -1501,7 +1501,22 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
-  "loadout.paladin-act2-slices": {
+  "loadout.paladin-andariel-board-retreat": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.paladin-andariel-board": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.sorceress-atk-andariel-board": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "arena.andariel.sorceress-atk.l18-t10-merc": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
@@ -1592,6 +1607,11 @@
    "note": "not in the catalogue; tier nightly mapped"
   },
   "loadout.druid-fire-cheated": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.paladin-act2-slices": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"

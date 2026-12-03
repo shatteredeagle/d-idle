@@ -1,7 +1,7 @@
 ---
 id: TASK-1242
 title: 'forkrebase3: fork line rebase-20261130 on upstream 10cc53438'
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-11-29T14:51:00Z'
@@ -24,6 +24,7 @@ exclusive:
   - "fork-branch:didle/rebase-20261130"
   - "d2d-lab-binary"
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

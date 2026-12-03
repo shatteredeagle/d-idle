@@ -3,7 +3,7 @@ id: TASK-1061
 title: >-
   diffgo: player-facing go for the difficulty hop (ops verb, persisted go,
   Return button)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T20:00:00Z'
@@ -35,6 +35,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Built and tested offline, not verified live: verb go-difficulty, persisted go, Return screen button, explain difficultyOffer."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

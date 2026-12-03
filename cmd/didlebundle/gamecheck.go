@@ -174,6 +174,25 @@ func checkDir(fsys fs.FS, t Tables) GameReport {
 	return r
 }
 
+// Headline is the verdict in words for a player; the enum value stays for scripts (--json, tests).
+func (r GameReport) Headline() string {
+	switch r.Verdict {
+	case VerdictOK:
+		return "ok"
+	case VerdictNoFolder:
+		return "no folder"
+	case VerdictResurrected:
+		return "not a classic Diablo II folder"
+	case VerdictMissing, VerdictTooSmall, VerdictNotMPQ, VerdictUnreadable, VerdictProblems:
+		return "files missing or damaged"
+	case VerdictWrongVersion:
+		return "not version 1.14d"
+	case VerdictUnconfirmed:
+		return "version not confirmed"
+	}
+	return r.Verdict
+}
+
 func problemVerdict(issue string) (string, string) {
 	switch issue {
 	case "missing":

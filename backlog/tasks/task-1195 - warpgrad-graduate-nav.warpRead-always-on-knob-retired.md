@@ -1,7 +1,7 @@
 ---
 id: TASK-1195
 title: 'warpgrad: graduate nav.warpRead (always on, knob retired)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T02:49:00Z'
@@ -31,6 +31,7 @@ owns:
 exclusive: []
 contracts: []
 result: "nav.warpRead graduated (always on, knob retired, ledger default-on) on synthetic proof (ADR 0031): 15 area-seed pairs equal to off, Countess GREEN 3 of 3, 72 runs, writes after start 0; Paladin only, no caster arm. nav.barracks-return RED is pre-existing and also RED with the knob off (TASK-1102). Not verified live. nav.fullGrid untouched (stays dark)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

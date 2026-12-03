@@ -1,7 +1,7 @@
 ---
 id: TASK-1458
 title: 'windrill3: Windows drill 3 of the bundle (D2D_USER_DIR) on the test PC'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T11:30:00Z'
@@ -22,6 +22,7 @@ owns:
   - "docs/probes/bundle-windows-drill3-2026-12-01.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

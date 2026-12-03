@@ -6,7 +6,7 @@ Veterans open a town portal at a staging point away from the boss before the pul
 
 ## The data
 
-`internal/boss/encounters.json`, one row per boss, matched to `Script.Name` (no boss or class name in Go). Fields: `stage` (area, `at` arrival or point, pos, note), `portalBeforePull`, `retreat` (`portal` or `walk-drink`), `retreatPct`, `maxTrips`, `chickenPct` (the fighter's leave line for this fight), `sliceMs` (Attack slice, so the retreat line is read often). `enabled: false` rows are stubs the runner ignores. Validation: `Encounter.Validate` (0 < chickenPct < retreatPct).
+`internal/boss/encounters.json`, one row per boss, matched to `Script.Name` (no boss or class name in Go). Fields: `stage` (area, `at` arrival or point, pos, note), `portalBeforePull`, `retreat` (`portal` or `walk-drink`), `retreatPct`, `maxTrips`, `chickenPct` (the fighter's leave line for this fight), `sliceMs` (Attack slice, so the retreat line is read often). `enabled: false` rows are stubs the runner ignores. Optional scope keys (card encclass): `class` (the combat profile's class key, data) and `style` (`melee` when the profile has a melee block, else `caster`); a boss may have several rows and the most specific row that fits the hero wins (class + style, then class, then style, then unscoped); a disabled winner switches the tactic off for that hero. `kite: "none"` turns the script's kite step off for the fight (default empty keeps it). The shipped Andariel rows: the unscoped row is the Paladin's and unchanged; the `sorceress` row has kite none, portal out at 40 percent (U until the arena measures it; docs/research/sorceress-andariel-damage-plan-2026-12-04.md). A melee back-off switch is not a row key: the back-off is the profile's melee block, a caster profile has none (V `MeleeClass`); turning it off for a Paladin is review G6, not done here. Validation: `Encounter.Validate` (0 < chickenPct < retreatPct).
 
 | Boss | State | Tag |
 |---|---|---|
@@ -31,10 +31,21 @@ Mephisto: primary is the wave room (chosen by us, not stated by the user; reason
 2. Fight: `FightTuner.BossSurvival(chickenPct)` replaces the fighter's leave line while the staging portal is open (G1); the Attack slice shrinks to `sliceMs`.
 3. Under `retreatPct`: walk to the stage, `Stager.PortalTrip` (enter, town heal, refill, return), at most `maxTrips` per run. After that the script's own lines (escape, drink, chicken 12) are the last resort.
 
-## Interfaces others must provide (not done here, U)
+## The adapter (card bossadapter, offline only)
 
-- `boss.Stager` (OpenPortal, PortalTrip) on the d2bot adapter: needs a cast-without-entering verb in `internal/town` (today `Town.openPortal` is unexported) and the heal/refill/return chores of `internal/bot`, which this card does not own. Until then the adapter lacks it and the encounter row is inert live. `bossActs.BossSurvival` (cmd/d2bot/boss.go) is done.
-- Cap of leave-game resets per level (review G9) stays with `internal/bot`.
+- `town.Town.OpenPortal` (internal/town/trip.go): cast without entering, reuses a portal already next to the player.
+- `cmd/d2bot/bossstage.go`: `stagedActs` = `bossActs` plus `boss.Stager`. `OpenPortal` records the level and the antidotes held (belt and pack) and casts (non-d2d `Town.OpenPortal`, d2d the fighter's own cast). `PortalTrip` = `ToTown` (enters the standing portal) then `Chores{Heal, Potions, Antidotes: held at the pull}` then `BackToField(level)`. No sell, repair or stash. A failed chore still returns; a failed way back is an error the runner notes. A game whose kit has no cast gets plain `bossActs`, so the rows stay inert.
+- Trips are capped by the runner (`maxTrips`), the chicken line by `FightTuner.BossSurvival` (sets `combat.chickenPct` for the fight while the portal is open, restored after; Hell's `chickenHellPct` is not touched). V by code reading, tests in `cmd/d2bot/bossstage_test.go`.
+- Safety portal (probe paladin-andariel-2026-12-02: 11 of 12 attempts ended by the escape portal): `BossSurvival` also calls `Fighter.SetStaged(true)`, so `Fighter.Safety` offers no town portal or crowd abandon of its own while the staging portal is open; the row's retreat and chicken line decide. Every fight ended by the ladder logs `boss fight ended by safety` (reason, staged, lifePct, area). Offline test only (`TestStagedFightHasNoSafetyPortal`); U live.
+- G3: `Fighter.Antidote` falls back to the pack drink (`drinkFromPack`) and `boss.View.Antidotes` counts belt plus pack (`AntidotesHeld`); the belt-only `Antidotes` that the Hell policy reads is unchanged.
+- Not done: G9 (cap of leave-game resets per level) lives in `internal/task` (executor strikes), not here.
+
+## Lab must verify (U, nothing here ran live)
+
+1. `OpenPortal` at the arrival landing of area 37 makes a portal object within 25 subtiles (d2d: `Fighter.Portal`, non-d2d: the pack right click) and the scroll count drops by one.
+2. `PortalTrip` from the stage: `ToTown` enters it, the heal NPC and shop run, `BackToField(37)` comes back through the same portal to the landing with Andariel's life kept (the portal pair outlives the trip).
+3. The pack antidote right click works on d2d (U like the pack potion drink).
+4. Proving Ground asserts (below), plus `stage-retreat` phases at most `maxTrips`.
 
 ## Tests
 

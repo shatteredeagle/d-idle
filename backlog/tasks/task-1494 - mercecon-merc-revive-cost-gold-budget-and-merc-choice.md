@@ -1,7 +1,7 @@
 ---
 id: TASK-1494
 title: 'mercecon: merc revive cost, gold budget and merc choice'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:59:00Z'
@@ -22,6 +22,7 @@ exclusive: []
 contracts: []
 result: "docs only, not verified live (no game, no log pass): revive price (L^2/2)x15 V; rehire 3x cheaper than revive at merc level 12 (I); no rehire rule in ShouldHire; 3 ranked candidates, none applied; no change to the Act 2 Desert default"
 evidence: "docs/research/merc-revive-economics-2026-12-02.md sections 2, 4, 5, 6"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

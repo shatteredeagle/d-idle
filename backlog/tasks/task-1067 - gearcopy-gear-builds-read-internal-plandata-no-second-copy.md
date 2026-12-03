@@ -1,7 +1,7 @@
 ---
 id: TASK-1067
 title: 'gearcopy: gear builds read internal/plandata, no second copy'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T21:30:00Z'
@@ -21,6 +21,7 @@ owns:
 result: "Offline only, not verified live. Gear scoring now reads the plan tables from internal/plandata; the 15 copies under internal/gear/builds (which had drifted from the SME-reviewed tables) are deleted."
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

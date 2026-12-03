@@ -3,7 +3,7 @@ id: TASK-1467
 title: >-
   skpround2: CHEATED mechanics rows round 2 (Teleport rerun, Amazon bow,
   Necromancer summoner)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:16:00Z'
@@ -29,6 +29,7 @@ contracts: []
 evidence: "docs/probes/skill-proof-round2-2026-12-01.md; runs seed 11 under ~/d2d-lab/skpround2 (bot logs, results.json)"
 result: "Teleport judged row GREEN (CHEATED, mechanics only, 8 hop lines, writes after start 0). Amazon bow row RED in the first run on a wrong Fire Arrow expectation (assertion since dropped, not rerun); Necromancer summoner row RED on genuine findings (summons grew=false, Corpse Explosion never cast), kept RED. Verified live on the lab d2d, one seed each; no proven.json rows written."
 partial_reason: "one seed per row; Amazon fix not rerun; promotion needs 2 of 3 seeds"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

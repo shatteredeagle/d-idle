@@ -22,6 +22,7 @@ func TestBackgroundArgs(t *testing.T) {
 		{nil, true, []string{"--console", "--open"}},
 		{[]string{"--data", "/d", "--background", "--open"}, true, []string{"--data", "/d", "--console", "--open"}},
 		{[]string{"--console", "--background"}, false, []string{"--console"}},
+		{[]string{"--setup", "--name", "Zapp"}, true, []string{"--name", "Zapp", "--console", "--open"}},
 	}
 	for _, c := range cases {
 		if got := backgroundArgs(c.in, c.open); !reflect.DeepEqual(got, c.want) {
@@ -159,5 +160,84 @@ func TestRunBackgroundSelection(t *testing.T) {
 	run(ctx, []string{"--console"}, d4)
 	if spawned != 0 {
 		t.Error("--console still went to the background")
+	}
+}
+
+// F4: a state.json from before a reboot names a pid that now belongs to another program. With a real lock probe (no
+// launcher holds the lock) --background starts anyway; with a launcher holding the lock it does not.
+func TestStartBackgroundReusedPidStartsAnyway(t *testing.T) {
+	d, data, sp := bgDeps(t)
+	d.Spawn = sp.spawn
+	d.PidAlive = func(p int) bool { return true } // pid 1 style: alive, but not ours
+	d.LockHeld = lockHeld                         // the real probe
+	d.Now = time.Now
+	_ = os.MkdirAll(data, 0o700)
+	b, _ := json.Marshal(stateDoc{Schema: 2, State: stRunning, PID: 1, Dashboard: "http://127.0.0.1:9", Started: ts(-48 * time.Hour), Updated: ts(-48 * time.Hour)})
+	writeFile(t, filepath.Join(data, "state.json"), string(b), 0o600)
+	writeFile(t, filepath.Join(data, "didle.lock"), "", 0o600)
+	if s := loadStatus(data, time.Now(), d.PidAlive, lockHeld, "L"); s.Running || s.Level != lvCrashed || !strings.Contains(s.Reason, "data lock") {
+		t.Fatalf("free lock, live foreign pid: %+v", s)
+	}
+	d2, out, _ := sub(d)
+	sp.data = "" // the fake child writes nothing; only the decision to spawn matters
+	_ = startBackground(d2, nil, data, false, false)
+	if strings.Contains(out.String(), "already running") || sp.exe == "" {
+		t.Fatalf("a stale state blocked the start: exe %q out %s", sp.exe, out)
+	}
+	// a launcher that really holds the lock: still running
+	release, err := AcquireLock(filepath.Join(data, "didle.lock"))
+	if err != nil {
+		t.Skip("no lock support here")
+	}
+	defer release()
+	if s := loadStatus(data, time.Now(), d.PidAlive, lockHeld, "L"); !s.Running {
+		t.Errorf("a held lock must count as running: %+v", s)
+	}
+}
+
+func TestLockHeldNeverCreatesTheFile(t *testing.T) {
+	dir := t.TempDir()
+	if lockHeld(dir) {
+		t.Error("no lock file, yet held")
+	}
+	if _, err := os.Stat(filepath.Join(dir, "didle.lock")); err == nil {
+		t.Error("the probe created the lock file")
+	}
+}
+
+// User decision 2026-12-03 (ux review I8): on Windows a start from a console, not only a double-click, runs hidden once
+// a hero is remembered; --console stays attached; Linux is unchanged.
+func TestWindowsTerminalStartRunsHidden(t *testing.T) {
+	d, data, sp := bgDeps(t)
+	spawned := 0
+	d.Spawn = func(e string, a []string, l string) (int, error) { spawned++; return sp.spawn(e, a, l) }
+	d.PidAlive = func(p int) bool { return p == 4242 }
+	d.DoubleClick = func() bool { return false } // a shell is on the console
+	d.Now = time.Now
+	game := filepath.Join(t.TempDir(), "g")
+	_ = os.MkdirAll(data, 0o700)
+	writeFile(t, filepath.Join(data, "didle.json"), `{"schema":1,"game":"`+filepath.ToSlash(game)+`","name":"Zapp","class":4}`, 0o600)
+	root := filepath.Dir(d.Exe)
+	for _, f := range []string{"bin/d2bot.exe", "bin/d2dview.exe", "d2d/d2d.exe", "didle.exe"} {
+		writeFile(t, filepath.Join(root, f), "x", 0o755)
+	}
+	d.Exe = filepath.Join(root, "didle.exe")
+	d.GOOS = "windows"
+	d1, _, eb := sub(d)
+	if rc := run(context.Background(), nil, d1); rc != exitOK || spawned != 1 || !reflect.DeepEqual(sp.args, []string{"--console", "--open"}) {
+		t.Errorf("windows terminal start: rc %d spawned %d args %v %s", rc, spawned, sp.args, eb)
+	}
+	_ = os.Remove(filepath.Join(data, "state.json"))
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	run(ctx, []string{"--console"}, d1)
+	if spawned != 1 {
+		t.Error("--console went to the background on Windows")
+	}
+	d.GOOS = "linux"
+	d2, _, _ := sub(d)
+	run(ctx, nil, d2)
+	if spawned != 1 {
+		t.Error("a Linux terminal start went to the background")
 	}
 }

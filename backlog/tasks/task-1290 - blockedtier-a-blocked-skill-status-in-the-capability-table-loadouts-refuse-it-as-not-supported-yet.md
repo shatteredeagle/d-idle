@@ -3,7 +3,7 @@ id: TASK-1290
 title: >-
   blockedtier: a blocked skill status in the capability table; loadouts refuse
   it as not supported yet
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:44:00Z'
@@ -34,6 +34,7 @@ owns:
 exclusive: []
 contracts: []
 result: "blocked + blocked_reason in capabilities.json (loader refuses one without the other), seeded Lightning, Chain Lightning (d2d deviation), Charge (driver none, RED in the Paladin proof); own lists refused with skill_blocked '<skill>: not supported yet', editor and tray greyed as unsupported; followed lists, profile lists drop it silently, move rows refuse it (MoveBlocked), Playable no. Tests (Sorceress and Paladin): go test -short ./internal/delivery ./internal/loadout ./internal/combat -run Blocked, ./cmd/d2bot TestLoadoutDeskBlocked; tools/ci/check.sh, d2scenario smoke, whole repo on the worker host. Build-specific data lives in capabilities.json. Not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

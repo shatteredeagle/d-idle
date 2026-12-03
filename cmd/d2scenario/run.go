@@ -623,10 +623,32 @@ func applySetup(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger
 			return fmt.Errorf("%s: %w", v.Line, err)
 		}
 	}
+	if su.FullLife {
+		if err := fillLife(ctx, c, enc); err != nil {
+			return err
+		}
+	}
 	if su.LifePct > 0 {
 		return hurtTo(ctx, c, su.LifePct, enc)
 	}
 	return nil
+}
+
+// fillLife writes the current life to the maximum (`debug stat 6`, 24.8 fixed point), a ledgered SETUP verb: the level
+// and gear verbs leave the life of the old level.
+func fillLife(ctx context.Context, c *d2dctl.Client, enc *json.Encoder) error {
+	sv, _, err := c.State(ctx)
+	if err != nil || sv.Life.Max <= 0 {
+		return fmt.Errorf("life setup: no life read (%v)", err)
+	}
+	line := fmt.Sprintf("debug stat 6 %d", sv.Life.Max*256)
+	l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: line, Reason: fmt.Sprintf("SETUP: life to full (%d of %d)", sv.Life.Max, sv.Life.Max)}
+	rep, err := c.Do(ctx, line)
+	if rep != nil {
+		l.Reply = rep.Rest
+	}
+	_ = enc.Encode(l)
+	return err
 }
 
 // hurtTo brings the hero to pct percent of maximum life with `debug hit` (the game's own hurt path, V docs/forkcheats.md),
@@ -741,6 +763,7 @@ func runBot(ctx context.Context, s scenario.Scenario, r scenario.Run, bot, d2dBi
 				args = append(args, "--scripted-taps", scriptedTaps)
 			} else {
 				tap = newTapper("http://"+view, "http://"+ans, tok, s.TappedQuest(), s.Trigger.TapChunks, tlog)
+				tap.try = s.Trigger.TapTry
 			}
 		}
 		sp, rp := boardFiles(trace)

@@ -1,7 +1,7 @@
 ---
 id: TASK-1457
 title: 'selfupdate-design: stand-alone user-clicked self-update design'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T11:28:00Z'
@@ -22,6 +22,7 @@ exclusive: []
 contracts: []
 result: "Design doc docs/design/standalone-selfupdate-2026-12-01.md: signed manifest, staged swap at next start, rollback, 8 slices. Docs only, not verified live."
 evidence: "docs/design/standalone-selfupdate-2026-12-01.md"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

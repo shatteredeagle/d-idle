@@ -1,6 +1,6 @@
 # Onboarding on /watch: welcome card, first 30 minutes, reconnect banners
 
-> status: BUILT offline (TASK-247 firstminutes, TASK-249 reconnectux, 2026-11-11). Node DOM goldens and Go tests only; not looked at in a real browser, not verified against a live bot. Beta exit criteria: docs/research/project-review-2026-11-10.md section 5. The in-app tour and state banners of docs/research/onboarding-ux-design.md stay TASK-48; setup is docs/onboarding-slice-a.md.
+> status: Audience: developers of the first-minutes screen. Players: read [standalone-quickstart.md](standalone-quickstart.md), the one player guide. BUILT offline (TASK-247 firstminutes, TASK-249 reconnectux, 2026-11-11). Node DOM goldens and Go tests only; not looked at in a real browser, not verified against a live bot. Beta exit criteria: docs/research/project-review-2026-11-10.md section 5. The in-app tour and state banners of docs/research/onboarding-ux-design.md stay TASK-48; setup is docs/onboarding-slice-a.md.
 > Tags: V = verified in this job (test named), S = secondary, U = unverified.
 
 ## What a friend sees

@@ -28,6 +28,9 @@ type Settings struct {
 	// Notify chooses the desktop notifications (notify.go). Absent: crash and update-ready only. Additive to schema 1;
 	// an older didle ignores it (and drops it when it saves the file).
 	Notify *NotifyPrefs `json:"notify,omitempty"`
+
+	// Tray: false turns the Windows tray icon off (tray.go). Absent means on.
+	Tray *bool `json:"tray,omitempty"`
 }
 
 // SettingsSchema is the didle.json format this binary reads and writes. A newer one is refused rather than

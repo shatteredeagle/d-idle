@@ -408,3 +408,27 @@ func TestAdviceSection(t *testing.T) {
 		t.Errorf("%+v", v)
 	}
 }
+
+// The player page carries no workshop text: no raw quest ids, no "not reported" rows, no developer section, no switched-off sections.
+func TestReturnPageHasNoWorkshopText(t *testing.T) {
+	for _, c := range []struct{ id, want string }{{"den_of_evil", "Den of Evil"}, {"no_such_quest", "No such quest"}} {
+		if got := questTitle(c.id); got != c.want {
+			t.Errorf("questTitle(%q) = %q, want %q", c.id, got, c.want)
+		}
+	}
+	for _, cls := range []string{"Sorceress", "Paladin"} { // two builds: the wording is class-free
+		for _, ev := range []string{evSorc, ""} {
+			d := BuildReturn(input(t, cls, ev))
+			h := string(RenderReturn(d, false))
+			for _, bad := range []string{"AwayLog", "OnGoalEvent", "shown as not reported", ">not reported<", "cannot see yet", "not switched on", "No session record", "Waypoints lit", "den_of_evil", "Supplies cost"} {
+				if strings.Contains(h, bad) {
+					t.Errorf("%s: page shows %q", cls, bad)
+				}
+			}
+		}
+	}
+	d := BuildReturn(input(t, "Sorceress", ""))
+	if len(d.Gaps) == 0 {
+		t.Error("the JSON keeps the gaps for developers")
+	}
+}

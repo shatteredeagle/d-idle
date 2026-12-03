@@ -3,7 +3,7 @@ id: TASK-1435
 title: >-
   respec3: free respec effective rows, ratchet, export note, Needs-you text
   (slice 3, offline)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:28:00Z'
@@ -36,6 +36,7 @@ owns:
   - "docs/design/respec-2026-11-30.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

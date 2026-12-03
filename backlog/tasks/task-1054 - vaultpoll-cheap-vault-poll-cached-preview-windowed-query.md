@@ -1,7 +1,7 @@
 ---
 id: TASK-1054
 title: 'vaultpoll: cheap vault poll (cached preview, windowed query)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T18:52:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Poll at 20k records 5.8 ms to 0.54 ms (3.2 MB to 163 KB alloc), page 6.6 to 1.0 ms; preview and facets cached by store version, Query windowed, no Dump copies on the poll path. Offline benchmark only, not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

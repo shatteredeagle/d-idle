@@ -25,6 +25,8 @@ type Opts struct {
 	MaxRetreats int
 	// FloorOff, if set and true, skips the clvl floor of the script: the owner's one-shot try anyway (ADR 0030 amended 2026-11-24).
 	FloorOff func() bool
+	// RetreatForce (knob boss.retreat 1) turns every enabled encounter row on; without it only rows with onByDefault run.
+	RetreatForce bool
 }
 
 func (o Opts) canTeleport() bool {
@@ -665,7 +667,7 @@ func (r *runner) fight(ctx context.Context) error {
 			}
 			continue
 		}
-		if k := s.Kite; k != nil && !v.Melee && boss.Pos.Dist(v.Pos) < k.Range && r.w.Now().Sub(r.st.lastKite) >= k.Every {
+		if k := s.Kite; k != nil && !v.Melee && !r.noKite() && boss.Pos.Dist(v.Pos) < k.Range && r.w.Now().Sub(r.st.lastKite) >= k.Every {
 			r.phase("kite")
 			r.st.lastKite = r.w.Now()
 			if err := r.kite(ctx, v, boss); err != nil {

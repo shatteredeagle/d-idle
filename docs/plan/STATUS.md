@@ -91,7 +91,7 @@
 | orphanfix | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
-| bossstage2 | proposed | - | `internal/boss/`<br>`docs/boss-staging.md` | - |
+| restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -188,20 +188,20 @@
 - contract [process-hygiene](../contracts/process-hygiene.md): 9 requirements
 - contract [public-split](../contracts/public-split.md): 10 requirements
 - contract [replay](../contracts/replay.md): 7 requirements
-- contract [soak-gates](../contracts/soak-gates.md): 25 requirements
+- contract [soak-gates](../contracts/soak-gates.md): 26 requirements
 - contract [town-basics](../contracts/town-basics.md): 23 requirements
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- a5d8141ae 12-03 00:14 `Merge agent/bossstage2: Merge branch 'main' into bossstage2` (bossstage2)
-- 55aab48d3 12-03 00:12 `Merge branch 'main' into bossstage2` (-)
-- ed22d175d 12-03 00:08 `Merge agent/trueup: Merge branch 'main' into trueup` (trueup)
-- 600a3315b 12-03 00:06 `Merge branch 'main' into trueup` (-)
-- 60fce6d95 12-02 23:57 `Merge agent/act2fix: Merge branch 'main' into act2fix` (act2fix)
-- bb3e9204b 12-02 23:57 `Merge agent/bossstage: Merge branch 'main' into bossstage` (bossstage)
-- 2c8225faf 12-02 23:52 `Merge branch 'main' into act2fix` (-)
-- c931e6d8d 12-02 23:52 `Merge branch 'main' into bossstage` (-)
-- 1f98bad96 12-02 23:48 `Merge agent/gearsetup2: Merge branch 'main' into gearsetup2` (gearsetup2)
-- a58493446 12-02 23:48 `Merge agent/updfix: Merge branch 'main' into updfix` (updfix)
+- 43a8a75bb 12-03 08:35 `Merge agent/winsoak: Merge branch 'main' into winsoak` (winsoak)
+- 50c5516f3 12-03 08:33 `Merge branch 'main' into winsoak` (-)
+- 5dcf4ab6f 12-03 07:54 `Merge agent/uxcopy: Merge branch 'main' into uxcopy` (uxcopy)
+- 911f98d41 12-03 07:53 `Merge agent/notiftray: Merge branch 'main' into notiftray` (notiftray)
+- 37f06bfad 12-03 07:52 `Merge branch 'main' into uxcopy` (-)
+- 1f2a24158 12-03 07:52 `Merge branch 'main' into notiftray` (-)
+- 69c19c8ef 12-03 07:41 `Merge agent/retreatenable: Merge branch 'main' into retreatenable` (retreatenable)
+- 673c99134 12-03 07:41 `Merge agent/webwizard: Merge branch 'main' into webwizard` (webwizard)
+- 973a556b4 12-03 07:39 `Merge branch 'main' into retreatenable` (-)
+- 6f29657da 12-03 07:39 `Merge branch 'main' into webwizard` (-)
 <!-- statusgen:end -->

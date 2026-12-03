@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"syscall"
@@ -20,9 +21,15 @@ type Runner interface {
 	Start(c Cmd) (Proc, error)
 }
 
-// DefaultGrace is how long the bot gets to save and quit d2d after SIGTERM (S: 45 s from the container README;
-// U for a slow disk).
-const DefaultGrace = 45 * time.Second
+// The stop chain, innermost first (security review F6; the same rule as internal/fleet/bot.go): the bot's own
+// shutdown worst case (bot.ShutdownWorstCase, 50 s) is below the d2bot supervisor's wait for its worker
+// (SupervisorWait, 100 s, mirrored from cmd/d2bot/supervise.go and pinned by TestStopChain), which is below the
+// launcher's grace. Only then is "stopped" true when the launcher is gone: the supervisor has either seen the worker
+// end or killed it before the launcher gives up on the supervisor.
+const (
+	SupervisorWait = 100 * time.Second
+	DefaultGrace   = SupervisorWait + 10*time.Second
+)
 
 type RunOpts struct {
 	Grace time.Duration
@@ -80,8 +87,11 @@ func Run(ctx context.Context, r Runner, p Plan, o RunOpts) error {
 	select {
 	case <-ctx.Done():
 		o.Logf("stopping: the bot saves the hero first")
-		o.stop(bot)
+		killed := o.stop(bot)
 		o.stop(tap)
+		if killed {
+			return errNotStopped
+		}
 		return nil
 	case err := <-bot.done:
 		o.stop(tap)
@@ -96,9 +106,14 @@ func Run(ctx context.Context, r Runner, p Plan, o RunOpts) error {
 	}
 }
 
-// stop asks a child to end and kills it when Grace runs out. A child that already exited is a no-op: its result was
-// consumed by the select above or is waiting in done.
-func (o RunOpts) stop(c *child) {
+// errNotStopped is Run's result when the bot had to be killed after the grace: the hero may not be saved and the
+// bot's own children may have outlived it, so the launcher must not record a clean stop or remove the run folder.
+var errNotStopped = errors.New("the bot did not stop in time and was killed; its processes may still run (didle status, didle stop)")
+
+// stop asks a child to end and kills it (with its whole process group, Proc.Kill) when Grace runs out; it reports
+// whether it had to kill. A child that already exited is a no-op: its result was consumed by the select above or is
+// waiting in done.
+func (o RunOpts) stop(c *child) (killed bool) {
 	_ = c.p.Signal(syscall.SIGTERM)
 	select {
 	case <-c.done:
@@ -106,5 +121,7 @@ func (o RunOpts) stop(c *child) {
 		o.Logf("%s did not stop in time; killing it", c.name)
 		_ = c.p.Kill()
 		<-c.done
+		killed = true
 	}
+	return killed
 }

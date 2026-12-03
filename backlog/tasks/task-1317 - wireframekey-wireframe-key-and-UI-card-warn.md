@@ -1,7 +1,7 @@
 ---
 id: TASK-1317
 title: 'wireframekey: wireframe key and UI card warn'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T19:27:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/backlog-howto.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

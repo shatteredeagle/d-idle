@@ -502,4 +502,20 @@ for (const cls of ['paladin', 'sorceress']) {
   }
 }
 
+// ---- the act boss readiness line (card uxwins1): words from the board's own offer, nothing invented ----
+{
+  const gate = [{ code: 'gate_level', text: 'are 9 under the level 15 the bot wants to attempt the boss alone' }, { code: 'gate_torso', text: 'have no body armour on' }];
+  assert.equal(B.bossLine('andariel', [{ readiness: 'too_hard', reasons: gate }]), 'Andariel: not ready yet, needs level 15 and a body armour');
+  assert.equal(B.bossLine('andariel', [{ readiness: 'risky', reasons: [gate[1]] }]), 'Andariel: not ready yet, needs a body armour');
+  assert.equal(B.bossLine('andariel', [{ readiness: 'safe', reasons: [] }]), 'Andariel: ready');
+  assert.equal(B.bossLine('andariel', [{ readiness: 'too_hard', reasons: [{ code: 'margin', text: 'her damage outruns your life' }] }]), 'Andariel: not ready yet, her damage outruns your life');
+  assert.equal(B.bossLine('', [{ readiness: 'safe' }]), '');
+  assert.equal(B.bossLine('andariel', []), '');
+  const m = B.boardModel({ enabled: true, difficulty: 'normal', mode: 'train', quests: [{ id: 'sisters_to_the_slaughter', title: 'Sisters to the Slaughter', act: 1, boss: 'andariel', state: 'available', chunks: [{ id: 'c', title: 'Kill Andariel', state: 'available', readiness: 'too_hard' }] }, { id: 'den_of_evil', title: 'Den of Evil', act: 1, state: 'available', chunks: [] }],
+    offers: [{ quest: 'sisters_to_the_slaughter', chunk: 'c', readiness: 'too_hard', reasons: gate }] });
+  const rows = m.acts[0].rows;
+  assert.equal(rows.find((r) => r.id === 'sisters_to_the_slaughter').boss, 'Andariel: not ready yet, needs level 15 and a body armour');
+  assert.equal(rows.find((r) => r.id === 'den_of_evil').boss, '');
+}
+
 console.log('quest ui ok');

@@ -336,3 +336,52 @@ func TestWithLibPath(t *testing.T) {
 		t.Errorf("a missing lib folder changed the env: %v", q.Bot.Env)
 	}
 }
+
+func TestParseClass(t *testing.T) {
+	for in, want := range map[string]int{"Sorceress": 4, "paladin": 2, "4": 4, "AMAZON": 3} {
+		if got, err := ParseClass(in); err != nil || got != want {
+			t.Errorf("ParseClass(%q) = %d, %v; want %d", in, got, err, want)
+		}
+	}
+	if _, err := ParseClass("wizard"); err == nil || !strings.Contains(err.Error(), "Sorceress") {
+		t.Errorf("unknown class error should list the names: %v", err)
+	}
+	if _, err := ParseClass("-1"); err == nil {
+		t.Error("a negative class number must be refused")
+	}
+}
+
+func TestWizardSaysWhatItIsAndHidesEngineWords(t *testing.T) {
+	d := t.TempDir()
+	good := filepath.Join(d, "Diablo II")
+	writeGame(t, good, "patch-114d")
+	r := newWiz(t, "1\nZapp\nPaladin\n\n", good)
+	set, err := r.w.Run(context.Background(), Settings{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if set.Class == nil || *set.Class != 2 {
+		t.Fatalf("the class name Paladin should be remembered as its index: %+v", set.Class)
+	}
+	out := r.out.String()
+	for _, want := range []string{"d.idle plays classic Diablo II", "only read, never changed", "Nothing is uploaded", "your own copy", "1) Sorceress"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("missing %q:\n%s", want, out)
+		}
+	}
+	if strings.Index(out, "d.idle plays") > strings.Index(out, "Found on this computer") {
+		t.Error("the preamble must come before the first question")
+	}
+	for _, bad := range []string{"d2d class index", "d2d"} {
+		if strings.Contains(out, bad) {
+			t.Errorf("engine wording %q shown to the player:\n%s", bad, out)
+		}
+	}
+}
+
+func TestHeadlineIsPlainForAnEmptyFolder(t *testing.T) {
+	r := CheckGame(fstest.MapFS{}, tinyTables("x"))
+	if h := r.Headline(); strings.Contains(h, "resurrected") || h == "" {
+		t.Errorf("headline %q", h)
+	}
+}

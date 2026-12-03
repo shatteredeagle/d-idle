@@ -479,7 +479,11 @@
     20
    ],
    "risk": "hazard",
-   "autoStart": "never",
+   "autoStart": "ready",
+   "autoRetry": {
+    "levels": 2,
+    "max": 3
+   },
    "tags": {
     "giver": "SRC docs/quest-hints.md (Warriv, auto_on_kill)",
     "requires": "U docs/quest-hints.md says Kashya's quest done; kept soft",

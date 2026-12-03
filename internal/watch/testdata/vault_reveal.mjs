@@ -47,7 +47,7 @@ ok(rbx && !rbx.hidden, 'the bar shows');
 ok(all(root).filter((n) => n.className === 'vt-actionbar').length === 1, 'exactly one action bar');
 ok(!all(root).some((n) => /\bvt-fold\b/.test(n.className || '')), 'no fold element');
 ok(find('pay-gold').attrs['aria-checked'] === 'true' && find('pay-ether').attrs['aria-checked'] === 'false', 'default is gold');
-ok(bt(find('reveal-bar-go')) === 'Reveal 4 items with gold cost 320, stash 700', 'press words: ' + bt(find('reveal-bar-go')));
+ok(bt(find('reveal-bar-go')) === 'Identify 4 items with gold cost 320, stash 700', 'press words: ' + bt(find('reveal-bar-go')));
 ok(!has('Cain is not rescued'), 'no notice paragraph');
 
 // the hidden payments (user decision 2026-11-21): with methods ['gold'] the page draws only the gold option; the Free and Ether
@@ -57,7 +57,7 @@ posts = [];
 act = { reveal: Object.assign(rev(bar([o('gold', { cost: 320, line: 'Gold: 320 (stash 700)' })], 'gold', 4), { on: true, order: null, stash: 700 }), { methods: ['gold'], etherPer: 1, charges: 3, note: 'Cain is not rescued: scrolls', line: 'scrolls: 3' }), sell };
 await page.reload(false);
 ok(find('pay-gold') && !find('pay-free') && !find('pay-ether'), 'only the gold option is in the DOM');
-ok(bt(find('reveal-bar-go')) === 'Reveal 4 items with gold cost 320, stash 700', 'gold press words: ' + bt(find('reveal-bar-go')));
+ok(bt(find('reveal-bar-go')) === 'Identify 4 items with gold cost 320, stash 700', 'gold press words: ' + bt(find('reveal-bar-go')));
 ok(find('reveal').hidden && find('reveal-ether').hidden && find('buy-scrolls').hidden, 'the scroll, Ether and Buy buttons are hidden');
 ok(!has('Cain is not rescued') && !has('scrolls: 3') && !has('no scroll or tome charge'), 'no scroll or Cain text: ' + texts().join(' | '));
 ok(has('Gold: 320 (stash 700)'), 'the gold line reads Gold: <total> (stash <S>)');
@@ -67,9 +67,9 @@ act = { reveal: Object.assign(rev(bar([o('gold', { cost: 160, count: 2, line: 'G
 await page.reload(false);
 await find('select-toggle').click(); await find('select-all').click();
 ok(find('select-done') && !find('select-done').hidden && find('select-toggle').hidden, 'Done replaces Select while selecting');
-ok(find('reveal-gold') && !find('reveal-gold').hidden && bt(find('reveal-gold')).startsWith('Reveal with gold (3)'), 'the one gold button: ' + bt(find('reveal-gold')));
+ok(find('reveal-gold') && !find('reveal-gold').hidden && bt(find('reveal-gold')).startsWith('Identify with gold (3)'), 'the one gold button: ' + bt(find('reveal-gold')));
 ok(find('reveal').hidden && find('reveal-ether').hidden && find('buy-scrolls').hidden, 'Reveal (charges), Reveal with Ether and Buy are hidden');
-ok(bt(find('reveal-gold')) === 'Reveal with gold (3) cost 160, stash 200; the stash pays for 2', 'the cost is the muted subtitle of the one gold button: ' + bt(find('reveal-gold')));
+ok(bt(find('reveal-gold')) === 'Identify with gold (3) cost 160, stash 200; the stash pays for 2', 'the cost is the muted subtitle of the one gold button: ' + bt(find('reveal-gold')));
 ok(!texts().some((t) => /\bether\b|charge|scroll|cain/i.test(t)), 'no Ether, charges, scroll or Cain text while gold-only: ' + texts().filter((t) => /\bether\b|charge|scroll|cain/i.test(t)).join(' | '));
 posts = []; reply = { ok: true, done: ['v1', 'v2'] };
 await find('reveal-gold').click();
@@ -84,7 +84,7 @@ await page.reload(false);
 
 // the Ether pick and its press go to the ordinary route
 await find('pay-ether').click();
-ok(bt(find('reveal-bar-go')) === 'Reveal 2 with 2 Ether' && has('2 skipped') && has('the vault holds no affixes'), 'ether words and the skipped line: ' + bt(find('reveal-bar-go')));
+ok(bt(find('reveal-bar-go')) === 'Identify 2 with 2 Ether' && has('2 skipped') && has('the vault holds no affixes'), 'ether words and the skipped line: ' + bt(find('reveal-bar-go')));
 reply = { ok: true, done: ['v1', 'v2'] };
 await find('reveal-bar-go').click();
 ok(posts[0] === '/api/vault/reveal {"ids":["v1","v2"],"ether":true}', 'ether post ' + posts[0]);
@@ -112,15 +112,15 @@ ok(posts[0] === '/api/vault/revealgold {"ids":["v1","v2","v3","v4"],"maxGold":58
 posts = []; reply = { ok: true };
 act = { reveal: rev(bar([o('gold', { ok: false, why: 'a gold reveal is already running', count: 0, ids: [] })], '', 4), { on: true, order: { id: 'g-1', state: 'queued', total: 4, want: 4, done: 0, paid: 0, line: 'x' } }), sell };
 await page.reload(false);
-ok(has('Queued') && has('Paid') && has('Revealed') && has('0 of 4 revealed'), 'chain and progress');
+ok(has('Queued') && has('Paid') && has('Identified') && has('0 of 4 identified'), 'chain and progress');
 ok(find('reveal-bar-go').disabled, 'no second order');
 await find('reveal-bar-cancel').click();
-ok(posts[0] === '/api/vault/revealgold/cancel {}' && has('Gold reveal cancelled.'), 'cancel ' + posts[0]);
+ok(posts[0] === '/api/vault/revealgold/cancel {}' && has('Gold identify cancelled.'), 'cancel ' + posts[0]);
 
 // a paid and revealed order: the stash gold after the payment, no cancel
 act = { reveal: rev(bar([], '', 0), { on: true, order: { id: 'g-1', state: 'revealed', total: 4, want: 4, done: 4, paid: 5800, stashAfter: 1400, line: 'x' } }), sell };
 await page.reload(false);
-ok(find('reveal-bar-cancel').hidden && has('4 of 4 revealed') && has('5,800 gold paid') && has('Stash gold: 1,400'), 'revealed order shows the payment and the stash gold: ' + texts().join(' | '));
+ok(find('reveal-bar-cancel').hidden && has('4 of 4 identified') && has('5,800 gold paid') && has('Stash gold: 1,400'), 'revealed order shows the payment and the stash gold: ' + texts().join(' | '));
 
 // a failed order shows why
 act = { reveal: rev(bar([], '', 0), { on: true, order: { id: 'g-2', state: 'failed', total: 2, want: 2, done: 0, paid: 0, note: 'the gold was refused: short of gold', line: 'x' } }), sell };

@@ -1,7 +1,7 @@
 ---
 id: TASK-1379
 title: 'sorcstd: Sorceress cold table follows the community-standard order'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:31:00Z'
@@ -38,6 +38,7 @@ result: "user decision Option A; sources Icy Veins/Maxroll (D2R tables, no class
 evidence: "go test -p 1 ./internal/plandata ./internal/leveler ./internal/combat (TestSorcNormal30CommunityOrder, TestSorcNormal30RowsVsV3, TestPaladinV2TableUnchanged, TestColdProfileBands)"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

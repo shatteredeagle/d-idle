@@ -7,6 +7,7 @@
 (function (g) {
   'use strict';
   const SOUND_KEY = 'd2lod.alerts.sound'; // the key alerts-feed.js reads
+  const DIED_KEY = 'd2lod.notify.died', NEEDS_KEY = 'd2lod.notify.needs'; // the keys notify-tab.js reads
 
   function mk(doc, tag, cls, text) {
     const e = doc.createElement(tag);
@@ -134,7 +135,18 @@
       Promise.resolve(p).then(paintNote, paintNote);
     });
     paintNote();
-    alerts.append(at, mk(doc, 'p', 'd-set-hint', 'Kept on this device. They apply to the alert feed while this tab is open.'), soundLab, noteRow.row);
+    // the two notices of notify-tab.js: on unless stored '0' (the keys are shared with it)
+    const mkSwitch = (key, dataKey, label) => {
+      const c = mk(doc, 'input'); c.type = 'checkbox'; c.id = id + '-' + dataKey; c.dataset.key = dataKey;
+      c.checked = env.store.get(key) !== '0';
+      c.addEventListener('change', () => env.store.set(key, c.checked ? '1' : '0'));
+      const l = mk(doc, 'label', 'd-set-check'); l.setAttribute('for', c.id);
+      l.append(c, mk(doc, 'span', '', label));
+      return l;
+    };
+    const diedSw = mkSwitch(DIED_KEY, 'notify-died', 'Tell me when the hero dies');
+    const needsSw = mkSwitch(NEEDS_KEY, 'notify-needs', 'Tell me when the hero needs me (a question or a task)');
+    alerts.append(at, mk(doc, 'p', 'd-set-hint', 'Kept on this device. They apply while this tab is open. The desktop launcher has its own switches (didle notify).'), soundLab, diedSw, needsSw, noteRow.row);
 
     const h = env.sheet.open(doc, { title: 'Settings', panel: true, nodes: [stack, rules, alerts], confirmText: 'Close', opener: env.opener, parent: env.parent });
     h.sheet.className += ' d-set';

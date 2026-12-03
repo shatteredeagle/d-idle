@@ -3,7 +3,7 @@ id: TASK-1133
 title: >-
   road5: offline halves of the three open roadmap rows (R13 chain coverage, PG11
   gate marker, DLVc literal ratchet)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T10:12:00Z'
@@ -29,6 +29,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline only, NOT verified live and nothing installed in the ops repo. DLVc: tools/ci/literalcount.py ratchet in check.sh (fails on a rise; class and skill names read from the class table and the capability table, none in the tool). PG11: cmd/gatemark (ran-marker by package count, failure record with tail, flake ledger, quarantine rows); wiring list docs/process/pg-ops-mgonejob.md. R13: data/questspec/pending.json plus TestShippedCoverage; no chain written for Acts 3 to 5 (lab verdicts RED or BLOCKED, a chain is live behaviour). No knob. Build-specific: nothing; the literal names live in internal/d2 classNames and data/capabilities."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

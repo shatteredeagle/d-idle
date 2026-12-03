@@ -1,7 +1,7 @@
 ---
 id: TASK-1385
 title: 'guidefix-ama-ass: apply consensus Amazon and Assassin guide changes'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:55:00Z'
@@ -27,6 +27,7 @@ exclusive: []
 contracts: []
 evidence: "tests TestAmazonBowNoEnergy, TestAssassinBurstOfSpeedFivePointsBy11 in internal/plandata/guidefix_amaass_test.go"
 result: "APPLIED: (A2) amazon_bow_normal30 clvl 14-16 Energy 5 -> Vitality 5 (15 Energy removed; Arreat Summit, Icy Veins, Maxroll show none); (S1) assassin_fireblast_normal30 Burst of Speed (Quickness) 5 points by clvl 10 (rows 7-10 Fire Blast -> Quickness; Fire Blast stays 5 by clvl 11, Wake of Fire 20). SKIPPED: A1 javelin Lightning Bolt to Poison Javelin 17 + Charged Strike (single source IA1, Charged Strike is melee, profile has no melee path; A5 depends on it), A3 bow Dexterity (no clvl 30 split, UNVERIFIED), A4 gear, S2 (D2R only), S3 Strangling Gas/Dagger (bot lacks throw-potion action), S4 Teleport staff, S5 respec (outside clvl 30), weapon-choice and Kicksin DISAGREE/UNVERIFIED. Sources: Arreat Summit, Icy Veins, Maxroll (D2R tables, classic differences U); not verified live; verify: next runs of these classes. Tests: go test -p 1 -short -run Plan|Level|Plateau on plandata leveler combat power agency bot; TestPlanRowsMatchPlandata; skillmatrix gen.py --check. docs/classes/amazon.md line 31 still says 14-16 Energy (not owned; update with the next docs task)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

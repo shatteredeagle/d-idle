@@ -3,7 +3,7 @@ id: TASK-1226
 title: >-
   loadoutmodel: the didle.loadout/1 data model, validation, store and presets
   from today's profiles
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T10:10:00Z'
@@ -28,6 +28,7 @@ owns:
   - "internal/combat/preset_test.go"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

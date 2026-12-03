@@ -3,7 +3,7 @@ id: TASK-1209
 title: >-
   forkintegrate: one fork integration branch didle/integrate-20261129 (rebase
   line + atomic save + item generator fixes + cube make)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:33:00Z'
@@ -28,6 +28,7 @@ exclusive:
   - "fork-branch:didle/integrate-20261129"
   - "d2d-lab-binary"
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1078
 title: 'zonepace: zone picker forgets old hardness, drops zones far below the hero'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T23:24:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "lockHoldMinutes (480) and bandDrop (normal 6, nightmare 8, hell 8) in survival params.json; no new knob (acts only under dark bot.zoneModel 1); offline tests, both builds; NOT verified live. Hardness decay and xp/min-ranked pick with the unvisited discount already existed."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description
