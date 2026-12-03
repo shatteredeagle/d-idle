@@ -40,6 +40,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-13 Dark ledger | 28 | 9 | 0 | 0 | 0 | 14 | 0 | 32% | 2026-12-03 | 19 | - |
 | m-14 Proving Ground and lab | 114 | 110 | 0 | 0 | 2 | 0 | 0 | 96% | 2026-12-03 | 6 | - |
 | m-16 Quests and navigation | 109 | 105 | 0 | 0 | 2 | 0 | 1 | 96% | 2026-12-03 | 6 | TASK-983 bsmdef |
+| m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-12-03 | 0 | TASK-1566 notiftray |
 | m-21 Bot core and arbiter | 136 | 123 | 0 | 0 | 7 | 0 | 3 | 90% | 2026-12-03 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-23 Lab ops and tooling | 18 | 17 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-03 | 3 | TASK-745 mgonejob |
 | m-24 Research and reviews | 60 | 55 | 0 | 0 | 1 | 0 | 3 | 92% | 2026-12-03 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1517 orphanfix |
@@ -57,7 +58,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |
 | m-10 Backlog and merge tooling | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-03 | 0 | - |
-| m-19 Watch screen and UI | 118 | 118 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-02 | 0 | - |
 | m-8 Fork and upstream sync | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-01 | 0 | - |
 | m-7 Item generator fidelity | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |

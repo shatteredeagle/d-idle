@@ -135,6 +135,7 @@ cmd/d2bot/bossstage.go  credit-runner  retreatenable
 cmd/d2bot/bossstage_test.go  credit-runner  retreatenable
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
+cmd/didlebundle/  credit-runner  notiftray
 cmd/didlebundle/  credit-runner  orphanfix
 cmd/didlebundle/  credit-runner  updwire
 cmd/didlebundle/access_test.go  credit-runner  webwizard
@@ -230,6 +231,7 @@ docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
+docs/standalone-bundle.md  credit-runner  notiftray
 docs/standalone-bundle.md  credit-runner  orphanfix
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
@@ -261,6 +263,10 @@ internal/plandata/actgates.go  credit-runner  retreatenable
 internal/plandata/actgates.json  credit-runner  retreatenable
 internal/plandata/actgates_test.go  credit-runner  retreatenable
 internal/power/  credit-runner  dlv-cleanup
+internal/watch/http_view.go  credit-runner  notiftray
+internal/watch/settingsjs_test.go  credit-runner  notiftray
+internal/watch/testdata/notifytab_test.cjs  credit-runner  notiftray
+internal/watch/web/  credit-runner  notiftray
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
 tools/provingground/  credit-runner  palproof5
