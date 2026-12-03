@@ -202,7 +202,7 @@ func arenaBuild(b arenaBoss, class string, seed int64, attempts int, axis string
 			return arenaPlan{}, nil, fmt.Errorf("bossarena: axis %s value %q: %w", axis, v, err)
 		}
 		if p.Retreat && !hasRetreat {
-			return arenaPlan{}, nil, fmt.Errorf("bossarena: retreat on needs the knob %s in docs/knobs.md (the staging adapter, agent/bossadapter, is not merged): cell %s=%s refused", arenaRetreatKnob, axis, v)
+			return arenaPlan{}, nil, fmt.Errorf("bossarena: retreat on needs the knob %s in docs/knobs.md: cell %s=%s refused", arenaRetreatKnob, axis, v)
 		}
 		id := arenaID(b, class, axis, v)
 		s := arenaScenario(b, class, seed, id, p, hasRetreat)
