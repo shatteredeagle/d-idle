@@ -111,6 +111,8 @@
   .d-shell[data-template="cockpit"] { --c-band: 44px; --c-gap: 8px; --c-strip: 112px; --c-railmin: 400px; display: grid; grid-template-rows: var(--c-band) minmax(0, 1fr);
     gap: 0; padding: 0; block-size: calc(100dvh - var(--d-banner-h, 0px)); min-block-size: 0; overflow: hidden; }
   .d-shell[data-template="cockpit"][data-cmode="phone"] { --c-band: 104px; }
+  /* the hero strip (panels/hero-meters) is a row between the band and the page; the page's height gives it its share */
+  .d-shell[data-template="cockpit"][data-who="1"] { --c-who: 30px; grid-template-rows: var(--c-band) var(--c-who) minmax(0, 1fr); }
   .d-shell[data-template="cockpit"] > .d-band-status { grid-template-rows: 100%; }
   .d-shell[data-template="cockpit"] > .d-band-status .d-links { flex-wrap: nowrap; }
   .d-shell[data-template="cockpit"][data-cmode="phone"] > .d-band-status { grid-template-rows: 36px minmax(0, 1fr); align-content: start; row-gap: 0; }
@@ -120,7 +122,7 @@
   .d-shell[data-template="cockpit"] > .d-editbar { position: fixed; inset-block-end: var(--c-gap); inset-inline-start: 50%; transform: translateX(-50%); max-inline-size: calc(100% - 2 * var(--c-gap)); margin: 0; flex-wrap: nowrap; z-index: var(--d-z-sheet); }
   .d-shell[data-template="cockpit"] > .d-editbar :is(.what, .d-btn) { white-space: nowrap; }
   .d-shell[data-template="cockpit"] > .d-editbar .keys { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }
-  .d-main[data-template="cockpit"] { --c-fh: calc(100dvh - var(--d-banner-h, 0px) - var(--d-nav-h, 0px) - var(--c-band) - 2 * var(--c-gap)); --c-stageh: var(--c-fh);
+  .d-main[data-template="cockpit"] { --c-fh: calc(100dvh - var(--d-banner-h, 0px) - var(--d-nav-h, 0px) - var(--c-band) - var(--c-who, 0px) - 2 * var(--c-gap)); --c-stageh: var(--c-fh);
     --c-left: minmax(0, min(calc(var(--c-stageh) * 4 / 3), calc(100% - var(--c-railmin) - var(--c-gap))));
     display: grid; gap: var(--c-gap); padding: var(--c-gap); min-block-size: 0; min-inline-size: 0; align-items: stretch; position: relative;
     grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-template-areas: "s"; }

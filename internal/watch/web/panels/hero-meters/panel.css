@@ -3,6 +3,10 @@
   [data-panel="hero-meters"] .where { flex: 0 1 auto; color: var(--d-text-2); font-size: var(--d-fs-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }
   [data-panel="hero-meters"] .d-meter { flex: 1 1 9rem; min-inline-size: 9rem; max-inline-size: 15rem; --w: 7ch; }
   [data-panel="hero-meters"] .d-meter.thin .track { block-size: 6px; }
+  /* the hero strip is a row of its own under the cockpit band (the panel creates it; shell.css gives it its grid row) */
+  .d-herostrip { display: none; align-items: center; min-inline-size: 0; padding-inline: var(--d-sp-3); border-block-end: 1px solid var(--d-line); background: var(--d-surface-1); }
+  .d-shell[data-who="1"] > .d-herostrip { display: flex; }
+  .d-herostrip .who { min-inline-size: 0; color: var(--d-text); font-size: var(--d-fs-1); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @container panel (width < 44rem) { [data-panel="hero-meters"] .where { display: none; } }
   /* slim, in the cockpit band: label, a 5 px bar of 86 px and one number, side by side; the band's 44 px holds two of them stacked */
   [data-panel="hero-meters"][data-slim] { display: grid; grid-template-columns: auto; grid-auto-flow: var(--c-meterflow, row); column-gap: var(--c-metergap, var(--d-sp-3)); gap: 3px; align-items: center; flex: var(--c-meterflex, 0 0 11.5rem); }
