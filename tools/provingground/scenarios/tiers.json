@@ -1486,6 +1486,21 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "loadout.paladin-quests-long-fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.paladin-quests-gear-fresh": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "loadout.paladin-act1-andariel": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "loadout.paladin-example-clone": {
    "tier": "T4",
    "source": "map",
