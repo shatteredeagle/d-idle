@@ -10,6 +10,7 @@
 //	didle stop                                                  ask the running launcher to stop through the normal ordered stop (the bot saves first)
 //	didle open                                                  open the running dashboard in the browser (token in the address, never printed)
 //	didle autostart on|off|status                               start at login, per user (Windows HKCU Run, Linux XDG autostart); no admin
+//	didle tray [status|on|off]                                  the Windows tray icon (on by default; docs/standalone-bundle.md)
 //	didle notify [list|on|off KIND|all|test]                    desktop notifications (docs/standalone-bundle.md)
 //	didle --background | --console                              start with no console window and no browser | stay attached; a Windows double-click hides the console
 //
@@ -78,6 +79,7 @@ type deps struct {
 	Orphan         *orphanOps                // nil: the real process scan (Linux); tests pass a fake
 	HideLink       bool                      // do not print the login link (it holds the token): stdout is not a terminal, so it ends in a log
 
+	StartTray   func(exe, data string)                                // nil: none; Windows: realStartTray, the hidden `didle tray run`
 	Spawn       spawner                                               // nil: realSpawn; starts the hidden copy of --background
 	DoubleClick func() bool                                           // nil: never; Windows: the launcher is the only process on its console
 	NotifyStart notifyStart                                           // nil: realNotifyStart
@@ -111,7 +113,7 @@ func realDeps() deps {
 		Tick:  func() <-chan time.Time { return time.After(250 * time.Millisecond) },
 		Stdin: os.Stdin, Interactive: isTerminal(os.Stdin), GOOS: runtime.GOOS, Home: home(),
 		SaveDirs: EngineSaveDirs(runtime.GOOS, os.Getenv, documentsFolder()),
-		Spawn:    realSpawn, DoubleClick: doubleClicked, HideLink: !isTerminal(os.Stdout),
+		Spawn:    realSpawn, StartTray: realStartTray, DoubleClick: doubleClicked, HideLink: !isTerminal(os.Stdout),
 	}
 }
 
@@ -437,6 +439,9 @@ func run(ctx context.Context, args []string, d deps) int {
 	keeper := newStateKeeper(filepath.Join(l.Data, "state.json"), stateDoc{PID: os.Getpid(), Dashboard: plan.Dashboard, Ports: ports,
 		Started: d.clock().UTC().Format(time.RFC3339), Version: bundleVersion, Data: l.Data, Game: rep.Verdict}, d.clock)
 	keeper.write()
+	if goos == "windows" && d.StartTray != nil && trayEnabled(set, d.Getenv) {
+		d.StartTray(d.Exe, l.Data) // the hidden tray helper; it ends by itself when this launcher is gone
+	}
 	runCtx, cancelRun := context.WithCancel(ctx)
 	defer cancelRun()
 	var stopAsked atomic.Bool
@@ -520,7 +525,7 @@ func heartbeat(ctx context.Context, d deps, k *stateKeeper, dataDir, tokenFile s
 // subcommand runs `didle status [--json]` and `didle stop`; both only read or signal through the data folder.
 func subcommand(ctx context.Context, d deps, args []string, dataDir string, grace time.Duration, customData bool) int {
 	switch args[0] {
-	case "open", "status", "stop":
+	case "open", "status", "stop", "tray":
 		// --data after the word is accepted like the one before it
 		rest, dd, err := dataAfterWord(args[1:])
 		if err != nil {
@@ -540,6 +545,8 @@ func subcommand(ctx context.Context, d deps, args []string, dataDir string, grac
 		return cmdOpen(d, dataDir)
 	case "notify":
 		return cmdNotify(d, dataDir, args[1:])
+	case "tray":
+		return cmdTray(ctx, d, dataDir, grace, args[1:])
 	case "autostart":
 		e := autostartEnv{GOOS: firstNonEmpty(d.GOOS, runtime.GOOS), Home: d.Home, Getenv: d.Getenv, Exe: d.Exe, Reg: d.Reg}
 		if customData {
@@ -556,7 +563,7 @@ func subcommand(ctx context.Context, d deps, args []string, dataDir string, grac
 	switch args[0] {
 	case "status", "stop":
 	default:
-		fmt.Fprintf(d.Stderr, "didle: unknown command %q (commands: status [--json], stop, open, autostart on|off|status, notify)\n", args[0])
+		fmt.Fprintf(d.Stderr, "didle: unknown command %q (commands: status [--json], stop, open, autostart on|off|status, notify, tray)\n", args[0])
 		return exitSetup
 	}
 	if err := fs.Parse(args[1:]); err != nil || fs.NArg() > 0 || *asJSON && args[0] != "status" {
