@@ -19,22 +19,24 @@ const (
 
 func autoWord(on, ok bool) string {
 	switch {
+	case on: // the opt-in, or an act boss quest (autoStart ready) that starts itself: `on` without `ok`
+		return AutoOn
 	case !ok:
 		return AutoNever
-	case on:
-		return AutoOn
 	}
 	return AutoOff
 }
 
 func waitingFor(on, ok bool, word Word) string {
 	switch {
+	case on && word != ReadySafe:
+		return WaitStartTap // an opted-in part that is not safe is never started by itself either
+	case on:
+		return ""
 	case !ok:
 		return WaitNeverAuto
-	case !on || word != ReadySafe:
-		return WaitStartTap // an opted-in part that is not safe is never started by itself either
 	}
-	return ""
+	return WaitStartTap
 }
 
 // WaitingLines is the Return screen's "Waiting for you to start" list: ready parts nothing will start, while the board

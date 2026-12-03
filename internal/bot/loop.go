@@ -1087,7 +1087,7 @@ func (r *Runner) antidotesWanted() int {
 		pr := combat.ResistsOf(p)
 		return resource.AntidotesToCarry(p.Difficulty, pr.Effective(p.Difficulty).Poison)
 	}
-	if s.Player.Difficulty != d2.Normal || s.Player.Level < r.andarielLow(s.Player.Class)-2 || r.killedBoss(task.BossAndy) {
+	if s.Player.Difficulty != d2.Normal || s.Player.Level < r.andarielKitFrom(s.Player.Class)-2 || r.killedBoss(task.BossAndy) {
 		return 0
 	}
 	return 2
