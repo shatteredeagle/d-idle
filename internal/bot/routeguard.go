@@ -522,7 +522,7 @@ func (r *Runner) fillKit(w *task.World, s *d2.Snapshot) {
 func (r *Runner) andarielKitOn(s *d2.Snapshot) bool {
 	// While the campaign holds Andariel back (boss.andarielHold, no owner try) the hero levels: the boss floor of 8 closed the Forgotten Tower
 	// Cellars and the road and shuttled it between town and the field (V live 2026-11-25).
-	held := r.e.Tune.Boss.AndarielHold != 0 && !task.TryActive()
+	held := r.e.Tune.Boss.AndarielHold != 0 && !r.questBoardOn() && !task.TryActive()
 	return s != nil && s.Player != nil && !held && s.Player.Difficulty == d2.Normal && s.Player.Level >= r.andarielLow(s.Player.Class)-2 && !r.killedBoss(task.BossAndy)
 }
 
