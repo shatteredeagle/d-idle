@@ -20,6 +20,7 @@ owns:
   - "tools/provingground/scenarios/"
 exclusive: []
 contracts: []
+result: "Not verified live (no game instance; scenario run on the worker host). Seed 13, 3000 min, 0 writes after start: RED. Andariel attempted 12 times at clvl 21 (minute about 1480), never killed, 2 deaths in total (none at Andariel), never entered Lut Gholein; clvl 17/20/21/22/22/22 at min 500..3000. Asserts left as they are (the bot missed, not the assert)."
 ---
 
 ## Description
@@ -27,12 +28,12 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: M
 
-Why: TODO. Done when: TODO.
+Why: the evidence row for Paladin Andariel (card palact2) had not run. Done when: one uncheated seed-13 run of loadout.paladin-act1-andariel is recorded in docs/probes/paladin-andariel-2026-12-02.md.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Row run uncheated, result recorded in the probe doc
+- [x] #1 Row run uncheated, result recorded in the probe doc
 <!-- AC:END -->
 
 ## Definition of Done
