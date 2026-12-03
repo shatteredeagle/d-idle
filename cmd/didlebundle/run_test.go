@@ -497,3 +497,31 @@ func TestRunDryRun(t *testing.T) {
 		t.Error("a dry run took the lock")
 	}
 }
+
+func TestHoldConsoleOnFailedDoubleClick(t *testing.T) {
+	dbl := func() bool { return true }
+	for _, c := range []struct {
+		name string
+		d    func() bool
+		args []string
+		code int
+		hold bool
+	}{
+		{"failed double-click", dbl, nil, exitSetup, true},
+		{"success", dbl, nil, exitOK, false},
+		{"run from a terminal", func() bool { return false }, nil, exitSetup, false},
+		{"no double-click hook", nil, nil, exitSetup, false},
+		{"background has no window", dbl, []string{"--background"}, exitSetup, false},
+		{"check never holds", dbl, []string{"--check"}, exitSetup, false},
+	} {
+		var errb bytes.Buffer
+		in := strings.NewReader("\nleft over")
+		holdConsole(deps{Stderr: &errb, Stdin: in, DoubleClick: c.d}, c.args, c.code)
+		if got := strings.Contains(errb.String(), "Press Enter"); got != c.hold {
+			t.Errorf("%s: prompt shown %v, want %v", c.name, got, c.hold)
+		}
+		if c.hold && in.Len() == len("\nleft over") {
+			t.Errorf("%s: did not wait for Enter", c.name)
+		}
+	}
+}
