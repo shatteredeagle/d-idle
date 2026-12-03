@@ -5,6 +5,7 @@
       <span class="txt">
         <b class="place"> "Cold Plains"
         <span class="reason"> " · you ordered it, 12 min left"
+  <span class="next-unlock" data-key="next-unlock" hidden>
   <div class="pop d-bandpop" aria-label="Why the hero does this" role="dialog" hidden>
     <dl class="rows">
       <dt> "Now"

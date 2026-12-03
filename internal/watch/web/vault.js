@@ -82,7 +82,7 @@ export function mountVault(d) {
   meterBox.append(meterLabel, meter, meterText, pinsText, wallet, upgrade, downgrade, upgradeWhy, downWhy);
   pinsText.title = T.pinsHelp || ''; wallet.title = T.etherHelp || ''; // what Pins and Ether mean (review V3)
   const legend = el('p', 'vt-legend'); legend.dataset.key = 'legend'; // the badge letters on the grid (review V5)
-  (T.legend || []).forEach(([k, label]) => { const w = el('span', 'vt-legend-i'); w.append(el('b', 'vt-tag', k), ' ' + label); legend.appendChild(w); });
+  (T.legend || []).forEach(([k, label]) => { const w = el('span', 'vt-legend-i'); w.append(el('b', 'vt-tag', k), el('span', '', ' ' + label)); legend.appendChild(w); });
   head.append(h1, heroName, meterBox); // the way to other pages is the shared navigation (web/nav.js)
 
   const banner = el('p', 'vt-banner'); banner.hidden = true; banner.setAttribute('role', 'status');

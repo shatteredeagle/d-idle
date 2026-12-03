@@ -5,7 +5,7 @@
       h3.- "Welcome. Your hero plays by itself."
       ul.lines
         li.- "d.idle plays your Diablo II hero for you: it fights, loots, heals and walks town. You watch, and you decide what matters."
-        li.- "It does not touch your gear or your gold. You equip what you find and you decide what to buy; selling junk is yours to mark."
+        li.- "Your hero starts out needing you. The more you teach it, the more it does alone."
         li.- "Worn gear is repaired with one button, and you can order any area on the map when you want the hero somewhere else."
         li.- "The Quests tile offers the next quest. Nothing starts until you tap Start."
         li.- "Policies are the rules the hero lives by: open the policy sheet and pick how careful it should be."

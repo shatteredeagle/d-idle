@@ -4,6 +4,7 @@
       <span class="word"> "Paused"
       <span class="txt">
         <span class="reason"> "walking home first"
+  <span class="next-unlock" data-key="next-unlock" hidden>
   <div class="pop d-bandpop" aria-label="Why the hero does this" role="dialog" hidden>
     <dl class="rows">
       <dt> "Now"
