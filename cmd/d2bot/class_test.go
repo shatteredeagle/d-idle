@@ -27,7 +27,7 @@ func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
 		{d2.Sorceress, "primary", "sorceress/blizzard", combat.BuildBlizzard, "primary"},
 	}
 	for _, c := range cases {
-		p := planForClass(c.class, c.cfg, 12, map[string]int{"Static Field": 1, "Holy Fire": 2})
+		p := planForClass(c.class, c.cfg, 12, map[string]int{"Static Field": 1, "Holy Fire": 2, "Resist Fire": 2})
 		if p.Profile != c.profile || p.CombatBuild != c.build || p.LevelerBuild != c.lv {
 			t.Errorf("%s/%q: %+v", c.class, c.cfg, p)
 		}
@@ -51,7 +51,7 @@ func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
 		{d2.Sorceress, 4, map[string]int{"Charged Bolt": 3}, "sorceress_normal30"},
 		{d2.Sorceress, 12, map[string]int{"Charged Bolt": 9, "Static Field": 1}, "sorceress_normal30"}, // sorcstd: the new table buys Static Field
 		{d2.Paladin, 1, nil, "paladin-normal30-v2"},
-		{d2.Paladin, 9, map[string]int{"Might": 3, "Holy Fire": 3}, "paladin-normal30"},
+		{d2.Paladin, 9, map[string]int{"Might": 3, "Holy Fire": 3, "Resist Fire": 2}, "paladin-normal30"},
 	} {
 		p := planForClass(c.class, "", c.lvl, c.owned)
 		if p.LevelerBuild != c.lv {

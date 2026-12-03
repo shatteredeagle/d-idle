@@ -410,3 +410,12 @@ func TestSwapHelperAppliesAndRollsBack(t *testing.T) {
 		t.Fatalf("rollback rc %d version %s: %s", rc, e.version(), e.errb)
 	}
 }
+
+// The published 0.1.2 bundles carry "bundle 0.1.2" on line 1 of VERSION; the launcher must still read 0.1.2.
+func TestInstalledToleratesBundlePrefix(t *testing.T) {
+	e := newUpdEnv(t, okScript)
+	writeFile(t, filepath.Join(e.root, "VERSION"), "bundle 0.1.0\nd2d-commit x\nbot-commit y\n", 0o644)
+	if rc := e.run("--selftest-update", "0.1.0"); rc != exitOK {
+		t.Errorf("rc %d out %q err %q", rc, e.out, e.errb)
+	}
+}

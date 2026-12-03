@@ -218,3 +218,10 @@ func TestFromEnv(t *testing.T) {
 		t.Error("damaged didle.json accepted")
 	}
 }
+
+func TestAdapterStatusKindIsBundle(t *testing.T) {
+	ad, _, _ := adapterFixture(t)
+	if k := ad.Status().Kind; k != selfupdate.KindBundle {
+		t.Fatalf("kind %q, want %q", k, selfupdate.KindBundle)
+	}
+}
