@@ -131,6 +131,12 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+cmd/d2bot/behaviors.go  credit-runner  bossadapter
+cmd/d2bot/boss.go  credit-runner  bossadapter
+cmd/d2bot/boss_test.go  credit-runner  bossadapter
+cmd/d2bot/bossstage.go  credit-runner  bossadapter
+cmd/d2bot/bossstage_test.go  credit-runner  bossadapter
+cmd/d2bot/d2dwire.go  credit-runner  bossadapter
 cmd/d2bot/vaultkeep.go  credit-runner  uxwins1
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
@@ -161,6 +167,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 docs/away-drill.md  live-agent  awaydrill
+docs/boss-staging.md  credit-runner  bossadapter
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -237,6 +244,9 @@ internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/crowd_test.go  credit-runner  bossadapter
+internal/combat/fighter.go  credit-runner  bossadapter
+internal/combat/packdrink_test.go  credit-runner  bossadapter
 internal/d2/  credit-runner  missilekind
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
@@ -246,6 +256,7 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
 internal/questboard/desk.go  credit-runner  uxwins1
+internal/town/trip.go  credit-runner  bossadapter
 internal/watch/funwire.go  credit-runner  uxwins1
 internal/watch/herostrip_test.go  credit-runner  uxwins1
 internal/watch/resetui_test.go  credit-runner  uxwins1
