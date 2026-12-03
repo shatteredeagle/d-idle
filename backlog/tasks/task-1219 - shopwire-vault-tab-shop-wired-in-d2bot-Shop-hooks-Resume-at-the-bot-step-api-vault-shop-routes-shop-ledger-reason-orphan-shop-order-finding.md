@@ -3,7 +3,7 @@ id: TASK-1219
 title: >-
   shopwire: vault tab shop wired in d2bot (Shop hooks, Resume at the bot step,
   /api/vault/shop routes), shop ledger reason, orphan-shop-order finding
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T07:03:00Z'
@@ -40,6 +40,7 @@ contracts: []
 result: "Built, offline only (not verified live): cmd/d2bot builds the hero's vaultkeep.Shop next to the Keep queue (upkeep town.CycleCosts plus BotReserve of a fresh snapshot, revealed = ladder row vaultshop, measured D2BOT_RUN, confirm loot.vaultRevealGoldConfirm, journal <vault dir>/shop.json, log 'vault shop:'); bot.Deps.VaultKeep resumes an open order at the vault step; watch.Fun.VaultShop mounts GET (viewer) and POST (answer) /api/vault/shop; d2dctl.Pay.ReasonPrefix makes the ledger say 'player vault shop order vs-<key>' (reveals unchanged); ops vault check reports orphan-shop-order. Tests: go test ./cmd/d2bot -run 'TestShop|TestOpsVault', ./internal/watch -run VaultShop, ./internal/d2dctl -run PayGold, ./internal/vaultkeep -run CheckShop. Build-specific: none (two heroes in TestShopWire). Flip: with the loot.vaultTabs bundle (row data/darklaunch/loot.vaultTabs.json)."
 knob:
   - "loot.vaultTabs"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

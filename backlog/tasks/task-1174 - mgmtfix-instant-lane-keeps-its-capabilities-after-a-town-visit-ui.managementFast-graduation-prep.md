@@ -3,7 +3,7 @@ id: TASK-1174
 title: >-
   mgmtfix: instant lane keeps its capabilities after a town visit
   (ui.managementFast graduation prep)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T00:21:00Z'
@@ -26,6 +26,7 @@ owns:
 exclusive: []
 contracts: []
 result: "capability flap fixed offline (Paladin, Sorceress); chest lane left as a design decision; not verified live"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

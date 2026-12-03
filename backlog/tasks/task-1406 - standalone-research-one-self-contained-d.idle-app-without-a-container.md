@@ -1,7 +1,7 @@
 ---
 id: TASK-1406
 title: 'standalone: research one self-contained d.idle app without a container'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T21:34:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Research doc written (docs only, no Go change, not verified live: no game was run). Recommends one bundle per OS with a Go launcher and the fork d2d binary as a child process; ten user decisions listed. Checks: go run ./cmd/leakcheck -mode fail (0 hits), python3 -I tools/backlog/check.py, python3 -I tools/contracts/check.py, python3 tools/ci/doclinks.py (no link of this doc broken). Evidence run: CGO-free cross-compile of d2bot, d2dview, d2dsetup, didleboot, d2watch for linux, windows, darwin."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

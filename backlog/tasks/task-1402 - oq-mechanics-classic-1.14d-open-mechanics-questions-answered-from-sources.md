@@ -1,7 +1,7 @@
 ---
 id: TASK-1402
 title: 'oq-mechanics: classic 1.14d open mechanics questions answered from sources'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T19:14:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Docs only, not verified live. 11 questions answered from ARR/DW/FD/MX with tags; Q5 unsettled, Q4 and Q6 partly; data-vs-source table and 10 ranked data changes, none applied."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

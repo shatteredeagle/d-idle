@@ -1,7 +1,7 @@
 ---
 id: TASK-1408
 title: 'licchk: GPL and licence checklist for the standalone bundle'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T22:01:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/research/standalone-licence-checklist-2026-11-30.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

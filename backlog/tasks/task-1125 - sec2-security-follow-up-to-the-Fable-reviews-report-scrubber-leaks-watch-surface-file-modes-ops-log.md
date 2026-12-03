@@ -3,7 +3,7 @@ id: TASK-1125
 title: >-
   sec2: security follow-up to the Fable reviews: report scrubber leaks, watch
   surface, file modes, ops log
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T06:46:00Z'
@@ -32,6 +32,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline only, NOT verified live (box 8 is the live check). Report scrubber (tester-report.sh): the review 12 C4 leak rows are hidden, JSON lines stay JSON, labelled build ids and version numbers stay, control and NUL bytes are dropped, a leftover scan with its own patterns refuses the tarball (exit 3), umask 077. Go support redactor: passcode, pin, user and hostname labels, bare passcode phrases, loose keys; scan knows passcode. Watch: /api/log is GET only; surface test over real sockets and an AST walk that every AnswerOptions door judges the token. access.json and diffgo.json ignore a leftover or linked temp file. ops log: credentials hidden (support.RedactCredentials), control characters shown as hex, rotations are name.N only. Nothing is build-specific. Not done: rate-limit changes (limits already exist; review 4 finding 9 limiter key is open), review 4 findings 6, 10, 11 and 12 C2, low 7 (two-word home rule eats prose)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

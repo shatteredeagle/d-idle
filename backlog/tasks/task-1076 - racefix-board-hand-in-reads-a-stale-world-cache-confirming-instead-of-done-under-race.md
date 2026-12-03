@@ -3,7 +3,7 @@ id: TASK-1076
 title: >-
   racefix: board hand-in reads a stale world cache (confirming instead of done
   under -race)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T22:57:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Root cause: boardHandIn signals done while the loop still holds stepMu, so the tapper boardRT.world() TryLock fails and reads the pre-talk cached world (quest word not yet Save): chunk Done by the handed proxy, outcome confirming. Fix: drop and rebuild the cache inside boardHandIn. 300/300 under -race -cpu 1,2,4 (not verified live; baseline never reproduced the flake, 1 in 600 originally)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

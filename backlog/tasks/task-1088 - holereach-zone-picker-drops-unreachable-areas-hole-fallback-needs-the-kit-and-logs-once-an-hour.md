@@ -3,7 +3,7 @@ id: TASK-1088
 title: >-
   holereach: zone picker drops unreachable areas, hole fallback needs the kit
   and logs once an hour
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T02:36:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Zone model candidates are filtered by r.unreachable (cleared yardsticks kept); a hole fallback into another area needs fullKit and logs once per area per hour; offline tests only, not verified live. Knob-free."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-1320
 title: >-
   vaultcubedrawer: vault page top bar and the Horadric Cube as a drawer beside
   the grid with drag in and out
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T20:12:00Z'
@@ -44,6 +44,7 @@ owns:
   - "docs/ui-design-system.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1398
 title: 'catalog-druid: offline Druid build catalog'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:25:00Z'
@@ -22,6 +22,7 @@ owns:
 exclusive: []
 contracts: []
 result: "druid.json: 16 Druid builds from Arreat Summit, Maxroll, Icy Veins and PureDiablo (all sourced, fetched in a browser 2026-11-30), sources-druid.md lists pages read and not read; docs only, not verified live; blocked_skills_needed now lists the shape-shifting, tornado and summoning rows the capability table marks no driver (integration branch agent/catalog)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

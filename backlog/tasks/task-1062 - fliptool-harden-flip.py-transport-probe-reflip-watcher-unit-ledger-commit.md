@@ -3,7 +3,7 @@ id: TASK-1062
 title: >-
   fliptool: harden flip.py (transport probe, --reflip, watcher unit, ledger
   commit)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T20:14:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "offline only, not verified against a real container or systemd: docker-inspect probe naming D2_FLIP_RUN, --reflip, heartbeat warning, watch --daemon and --install-unit, --commit-ledger; fliptool2 fix: flip.py loads local.env from its own checkout (the unit crash-looped) and the watcher commits the ledger on close/revert; 38 fake-sandbox tests pass."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

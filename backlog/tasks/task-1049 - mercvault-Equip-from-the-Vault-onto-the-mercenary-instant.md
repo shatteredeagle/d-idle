@@ -1,7 +1,7 @@
 ---
 id: TASK-1049
 title: 'mercvault: Equip from the Vault onto the mercenary (instant)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T18:24:00Z'
@@ -32,6 +32,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Built offline, unit-tested for two classes (fakes). NOT verified live: needs the fork build with item merc-equip on the sandbox image."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

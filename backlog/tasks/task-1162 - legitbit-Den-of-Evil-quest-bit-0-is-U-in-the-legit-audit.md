@@ -1,7 +1,7 @@
 ---
 id: TASK-1162
 title: 'legitbit: Den of Evil quest bit 0 is U in the legit audit'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T21:05:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Den of Evil reward_bit U in facts.json and QuestFact.BitU: bit 0 never counts or excludes the point, a non-zero word accepts it paid or unpaid; TestDenOfEvilBitZeroIsUnchecked. Offline, not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

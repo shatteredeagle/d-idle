@@ -1,7 +1,7 @@
 ---
 id: TASK-1495
 title: 'rehire: bare dead merc rehire rule, knob merc.rehireRatio (dark)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T06:04:00Z'
@@ -30,6 +30,7 @@ knob:
   - "merc.rehireRatio"
 result: "ShouldHire rehires a bare dead merc when the revive quote is at least merc.rehireRatio x the hire quote (new knob, default 0, DARK: no hire-window reader is wired in production and town.Hire picks the menu line by fixed index, so with a dead merc it could click Resurrect). Policy only; actor and wiring are a follow-up. Tests: go test -p 1 ./internal/merc ./internal/env ./tools/knobdump. Not verified live."
 evidence: "TestShouldHireRehire (Sorceress and Paladin)"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

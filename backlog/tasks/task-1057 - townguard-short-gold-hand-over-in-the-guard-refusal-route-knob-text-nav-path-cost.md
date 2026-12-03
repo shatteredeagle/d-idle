@@ -3,7 +3,7 @@ id: TASK-1057
 title: >-
   townguard: short-gold hand-over in the guard refusal, route knob text, nav
   path cost
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T19:22:00Z'
@@ -29,6 +29,7 @@ owns:
 exclusive: []
 contracts: []
 result: "offline only, not verified live: the guard needs_gold_farm hold says the supply Handover text (needs N more gold for X: sell, then recovery) via KitPlan.Hand, typed outcome and one log line per change unchanged; knob text and docs/knobs.md fixed; route.go prices legs with Navigator.PathCost (all legs or straight line), stop penalty is routeCosts.StopPenalty (U: value is a judgment). Build-neutral."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

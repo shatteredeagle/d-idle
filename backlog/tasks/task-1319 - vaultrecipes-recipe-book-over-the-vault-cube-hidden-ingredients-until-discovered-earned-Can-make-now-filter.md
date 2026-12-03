@@ -3,7 +3,7 @@ id: TASK-1319
 title: >-
   vaultrecipes: recipe book over the vault cube (hidden ingredients until
   discovered, earned Can make now filter)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T20:10:00Z'
@@ -47,6 +47,7 @@ contracts: []
 result: "Built, proven synthetically (ADR 0031), NOT verified live, no picture taken. internal/cuberecipes lists the loaded cubemain (data.DB.Cube) grouped by data/vault/recipebook.json, stable ids, per-hero recipes.json (atomic); vaultcube.Desk.OnDone (small seam, wired in cmd/d2bot/recipewire.go) files a recipe when a Combine finishes (matched by output and inputs); hidden ingredients (the server sends none; hide_name data flag false); Can make now is ladder row cuberecipesnow (seen cube_recipes_5 after 5 worked-out recipes), locked shows a lock and earned unlock, open marks makeable recipes and a hidden one says only You hold everything it needs; GET /api/vault/recipes with typed errors; web/vault-recipes.js window.VaultRecipes.open(ctx), stub-DOM test; uishots fixture and preview page. Tests: go test ./internal/cuberecipes ./internal/vaultcube ./internal/watch -run Recipes ./cmd/d2bot -run RecipeWire ./tools/uishots -run VaultRecipes. Not loaded by vault.html yet: the cube drawer owner adds the Recipes button and imports the module (asset budget). Build-specific: none (recipes are class-agnostic; two heroes tested)."
 knob:
   - "loot.vaultTabs"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

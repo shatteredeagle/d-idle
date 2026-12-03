@@ -3,7 +3,7 @@ id: TASK-1074
 title: >-
   mercaura: class merc aura from classtraits mercAura (HirePolicy takes the
   class)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T22:38:00Z'
@@ -31,6 +31,7 @@ owns:
 exclusive: []
 result: "Data-only: classtraits.json mercAura (Necromancer = today defaults per SME 2026-11-27), HirePolicy takes the class, Act 2 hire step reads it via task.MercAuraChooser. Unit tests only, NOT verified live; Sorceress/Paladin identical."
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

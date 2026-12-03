@@ -4,7 +4,7 @@ title: >-
   cubeback: player-driven vault cube backend, POST /api/vault/cube consumes
   chosen vault inputs and records the fork's deterministic output through the
   player chain, journal, cubeOwned gate
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T08:52:00Z'
@@ -36,6 +36,7 @@ contracts: []
 result: "Built, offline only (not verified live): vaultcube.Desk.Combine holds the chosen vault records (store Reserve), asks the fork's read-only cube make (d2dctl.CubeMaker), and on a deterministic row archives the consumed inputs (Discard, reason cubed: order vc-<key>) and records each output as a new vault record through the player chain (vaulttabs.AddPlayer: claimers, main, plain, any grid tab, then the shelf), Found.Zone cube, prov empty (vanilla); a random row answers CubeCannotYet, no row Nothing happens, both consume nothing. Gated by loot.vaultTabs, the sticky cubeOwned flag (Desk.Observe fed by loot.HasCube, the test town.sellLowGems uses; kept in cube.json), measured runs. Journal cube.json fsynced per step, idempotent key; tests kill the order after every step (go test ./internal/vaultcube, ./internal/watch -run TestVaultCube, ./internal/loot -run TestHasCube). Build-specific: none. Not wired yet: cmd/d2bot must build the Desk, feed Observe(loot.HasCube) from Deps.OnSnapshot, call Resume at the vault step and mount VaultCubeRoute in funwire.go."
 knob:
   - "loot.vaultTabs"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

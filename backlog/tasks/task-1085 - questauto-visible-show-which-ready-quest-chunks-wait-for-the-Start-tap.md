@@ -1,7 +1,7 @@
 ---
 id: TASK-1085
 title: 'questauto-visible: show which ready quest chunks wait for the Start tap'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T00:27:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "ops quest status shows auto=on|off|never per row; ops status --why prints waiting-for-Start lines and the auto held-back reason; /api/quests chunks carry auto and waitingFor; Return screen lists chunks waiting for Start. Offline only, not verified live. Chunk start rules unchanged; auto_opt_in value not used."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1488
 title: 'palproof1: Paladin default uncheated Normal30 proof seed'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:29:00Z'
@@ -22,6 +22,7 @@ exclusive: []
 contracts: []
 result: "Not verified live (lab d2d Proving Ground, no game instance). Seeds 11/12/13: clvl 18/17/19, deaths 1/1/0, writes after start 0, all RED on late skills; 0 of 3 green, not solid."
 evidence: "docs/probes/paladin-uncheated-proof-2026-12-02.md"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

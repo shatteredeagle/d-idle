@@ -3,7 +3,7 @@ id: TASK-1337
 title: >-
   revealanim: reveal animation layer, per-row cards with group_reveals, miss
   payload
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T03:12:00Z'
@@ -42,6 +42,7 @@ exclusive: []
 contracts:
   - "vault-tabs"
 result: "Reveal animation built, not verified live (stub-DOM tests with a fake clock and headless pictures only). New layer above the toolbar (reveal-anim.js, reveal-fx.css): freeze, lift on an arc, hang with bob, shake and red mark, card at 3.6 s; Show me flies to the target and outlines the controls (the vault page opens when none are on the page), Later shrinks into the [?], emblem variant for other rows; reduced motion crossfade 0.65 s, hidden tab skips, Esc skips and Esc on the card is Later, several cards in turn, ack once, replay saves nothing. Data: one overlay per ladder row, group_reveals false (grouped mode built and tested). Miss payload v1 (name, quality, w x h, ground and hero position) rides on the seen event, loot.VaultWiring.SeenMiss, contract vault-tabs updated. U: the ground-spot projection and the page controls carrying data-reveal-target. Build-specific: none (item data comes from the drop). Tests: go test -p 1 ./internal/unlock ./internal/watch ./internal/loot ./cmd/d2bot ./tools/uishots, whole repo via labrun; pictures tools/uishots/revealshots.sh."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

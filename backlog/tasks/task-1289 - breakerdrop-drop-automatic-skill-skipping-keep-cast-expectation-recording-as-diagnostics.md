@@ -3,7 +3,7 @@ id: TASK-1289
 title: >-
   breakerdrop: drop automatic skill skipping; keep cast expectation recording as
   diagnostics
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T18:43:00Z'
@@ -38,6 +38,7 @@ exclusive: []
 contracts: []
 allow-adr: true
 result: "mode-2 demotion, back-off, own/Auto always-mode-2 rule, DemotedSkills and the editor demotion note deleted; recorder always on, line 'cast expect failed' with reason no_mana|cooldown|los|cut|no_effect and defect=, 30 s rate limit; knob combat.deliveryExpect retired (retired_combat_deliveryExpect.go, ledger default-on, knobs.md; setup golden unchanged). Tests: go test -short ./internal/combat -run TestExpect (Paladin Zeal short of mana on example and own list, Sorceress nova rotation, cause classes), ./cmd/d2bot TestLoadoutDesk, uishots flow; tools/ci/check.sh, d2scenario smoke, whole repo on the worker host. Build-specific: none (no skill in Go). Not verified live."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description
