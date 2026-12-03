@@ -21,6 +21,7 @@ import (
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/decide"
 	"d2lod-bot/internal/goals"
+	"d2lod-bot/internal/quest"
 )
 
 const returnSchema = "watch.return/1"
@@ -272,6 +273,7 @@ type SectionView struct {
 	Title       string   `json:"title"`
 	Lines       []string `json:"lines,omitempty"`
 	Placeholder string   `json:"placeholder,omitempty"` // shown when Lines is empty
+	Off         bool     `json:"off,omitempty"`         // the feature is switched off: the page leaves the section out
 	After       bool     `json:"after,omitempty"`       // after the missed questions instead of before
 	// Buttons post a policy change to /api/policy (the sheet's 'change it back'); none for the other sections.
 	Buttons []SectionButton `json:"buttons,omitempty"`
@@ -322,7 +324,7 @@ func DefaultSections() *SectionRegistry {
 		return &SectionView{ID: "proposals", Title: "Waiting for your yes", Placeholder: "Nothing is waiting. The hero keeps farming where it is."}
 	}))
 	r.Register("tally", SectionFunc(func(*ReturnData) *SectionView {
-		return &SectionView{ID: "tally", Title: "Tally", After: true, Placeholder: "Tally is not switched on yet."}
+		return &SectionView{ID: "tally", Title: "Tally", After: true, Off: true}
 	}))
 	return r
 }
@@ -578,7 +580,11 @@ func BuildReturn(in ReturnInput) ReturnData {
 	if d.Levels > 0 {
 		txt := fmt.Sprintf("Level %d to %d.", startLvl, endLvl)
 		if len(d.Quests) > 0 {
-			txt += " Quests done: " + strings.Join(d.Quests, ", ") + "."
+			names := make([]string, len(d.Quests))
+			for i, q := range d.Quests {
+				names[i] = questTitle(q)
+			}
+			txt += " Quests done: " + strings.Join(names, ", ") + "."
 		}
 		d.Moments = append(d.Moments, Moment{"level", "Level up", txt})
 	}
@@ -589,7 +595,7 @@ func BuildReturn(in ReturnInput) ReturnData {
 
 	// Gaps: what no event provides today. U items are listed in docs/return-screen.md.
 	if len(in.Events) == 0 {
-		d.Gaps = append(d.Gaps, "No event stream was recorded: expeditions, drops, levels and kills are empty. Feed AwayLog.OnGoalEvent.")
+		d.Gaps = append(d.Gaps, "No event stream was recorded: expeditions, drops, levels and kills are empty.")
 	}
 	d.Gaps = append(d.Gaps, "Gold, waypoints lit and supply cost per trip have no event yet (shown as not reported).")
 
@@ -1047,14 +1053,13 @@ var returnTmpl = template.Must(template.New("return").Funcs(template.FuncMap{"du
 {{range .Moments}}<li class="moment {{.Kind}}"><b>{{.Title}}</b> <span>{{.Text}}</span></li>{{end}}</ul></section>{{end}}
 {{if .Deaths}}<section class="d-card" aria-labelledby="r-deaths"><h2 id="r-deaths">Deaths</h2><ul>{{range .Deaths}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
 {{if .Drops}}<section class="d-card" aria-labelledby="r-drops"><h2 id="r-drops">Drops worth noting</h2><ul>{{range .Drops}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
-{{if .Areas}}<section class="d-card" aria-labelledby="r-areas"><h2 id="r-areas">Areas entered</h2><p>{{range $i, $a := .Areas}}{{if $i}}, {{end}}{{$a}}{{end}}</p>
-<p class="d-hint">Waypoints lit: not reported yet (no event).</p></section>{{end}}
+{{if .Areas}}<section class="d-card" aria-labelledby="r-areas"><h2 id="r-areas">Areas entered</h2><p>{{range $i, $a := .Areas}}{{if $i}}, {{end}}{{$a}}{{end}}</p></section>{{end}}
 <section class="d-card" aria-labelledby="r-trips"><h2 id="r-trips">Expeditions</h2>
 {{if .Trips}}<div class="trips">{{range .Trips}}<article class="trip" aria-label="Expedition {{.N}}">
 <h3>#{{.N}} {{.Headline}}{{if .Open}} <span class="d-badge">still out</span>{{end}}{{if .Unsure}} <span class="d-badge">start not seen</span>{{end}}</h3>
-<p class="d-hint">{{clock .Start}} to {{clock .End}}</p>
-<dl><dt>Kills</dt><dd>{{.Kills}}</dd><dt>XP</dt><dd>{{.XP}}</dd><dt>Gold</dt><dd>{{if .Gold}}{{.Gold}}{{else}}not reported{{end}}</dd>
-<dt>Potions drunk</dt><dd>{{.Potions}}</dd><dt>Supplies cost</dt><dd>not reported</dd></dl>
+{{if .End}}<p class="d-hint">{{clock .Start}} to {{clock .End}}</p>{{end}}
+<dl><dt>Kills</dt><dd>{{.Kills}}</dd><dt>XP</dt><dd>{{.XP}}</dd>{{if .Gold}}<dt>Gold</dt><dd>{{.Gold}}</dd>{{end}}
+<dt>Potions drunk</dt><dd>{{.Potions}}</dd></dl>
 {{if .Bosses}}<p>Bosses: {{range $i, $b := .Bosses}}{{if $i}}, {{end}}{{$b}}{{end}}</p>{{end}}
 {{if .Drops}}<p>Kept: {{range $i, $b := .Drops}}{{if $i}}, {{end}}{{$b}}{{end}}</p>{{end}}
 {{range .Deaths}}<p class="bad">Died: {{.}}</p>{{end}}
@@ -1068,27 +1073,28 @@ var returnTmpl = template.Must(template.New("return").Funcs(template.FuncMap{"du
 {{if .OpenRule}}<p>Make this a rule ({{.OpenRule}} waiting):</p><div class="row"><button type="button" class="d-btn" data-size="sm" data-variant="primary" data-act="rule" data-point="{{.Point}}" data-yes="1">Yes, make it a rule</button><button type="button" class="d-btn" data-size="sm" data-variant="ghost" data-act="rule" data-point="{{.Point}}" data-yes="0">No</button></div>{{end}}
 </article>{{end}}{{else}}<p class="d-empty">Nothing was missed.</p>{{end}}</section>
 {{range .Sections}}{{if .After}}{{template "sec" .}}{{end}}{{end}}
-<section class="d-card" aria-labelledby="r-notes"><h2 id="r-notes">Three sentences about this session</h2>
+{{if .Notes}}<section class="d-card" aria-labelledby="r-notes"><h2 id="r-notes">Three sentences about this session</h2>
 <textarea id="notes" rows="4" maxlength="900" aria-label="Three sentences about this session"></textarea>
-<div class="row"><button type="button" class="d-btn" data-size="sm" data-variant="ghost" id="notes-save" data-act="notes" {{if not .Notes}}disabled{{end}}>Save</button><span class="d-hint" id="notes-state">{{if not .Notes}}No session record is connected yet.{{end}}</span></div></section>
-{{if .Gaps}}<section class="d-card" aria-labelledby="r-gaps"><h2 id="r-gaps">What this page cannot see yet</h2><ul class="d-hint">{{range .Gaps}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
+<div class="row"><button type="button" class="d-btn" data-size="sm" data-variant="ghost" id="notes-save" data-act="notes">Save</button><span class="d-hint" id="notes-state"></span></div></section>{{end}}
+{{if .Debug}}{{if .Gaps}}<section class="d-card" aria-labelledby="r-gaps"><h2 id="r-gaps">What this page cannot see yet</h2><ul class="d-hint">{{range .Gaps}}<li>{{.}}</li>{{end}}</ul></section>{{end}}{{end}}
 </main>
 <p id="msg" class="d-hint" role="status"></p>
 <script src="/watch/return.js"></script>
 <script src="/watch/nav.js"></script>
 </body></html>
-{{define "sec"}}<section class="d-card" data-section="{{.ID}}" aria-label="{{.Title}}"><h2>{{.Title}}</h2>
-{{if .Lines}}<ul>{{range .Lines}}<li>{{.}}</li>{{end}}</ul>{{else}}<p class="d-empty">{{.Placeholder}}</p>{{end}}{{if .Buttons}}<div class="row">{{range .Buttons}}<button type="button" class="d-btn" data-size="sm" data-variant="ghost" data-act="{{if .Act}}{{.Act}}{{else}}policy{{end}}" data-row="{{.Row}}" data-option="{{.Option}}">{{.Label}}</button>{{end}}</div>{{end}}</section>{{end}}`))
+{{define "sec"}}{{if not .Off}}<section class="d-card" data-section="{{.ID}}" aria-label="{{.Title}}"><h2>{{.Title}}</h2>
+{{if .Lines}}<ul>{{range .Lines}}<li>{{.}}</li>{{end}}</ul>{{else}}<p class="d-empty">{{.Placeholder}}</p>{{end}}{{if .Buttons}}<div class="row">{{range .Buttons}}<button type="button" class="d-btn" data-size="sm" data-variant="ghost" data-act="{{if .Act}}{{.Act}}{{else}}policy{{end}}" data-row="{{.Row}}" data-option="{{.Option}}">{{.Label}}</button>{{end}}</div>{{end}}</section>{{end}}{{end}}`))
 
 type returnPage struct {
 	ReturnData
 	Notes bool
+	Debug bool // the developer sections (what no event provides yet); the player page leaves them out
 }
 
 // RenderReturn is the page as server-rendered HTML; notes says whether the three-sentence box can save.
 func RenderReturn(d ReturnData, notes bool) []byte {
 	var b strings.Builder
-	if err := returnTmpl.Execute(&b, returnPage{d, notes}); err != nil {
+	if err := returnTmpl.Execute(&b, returnPage{ReturnData: d, Notes: notes}); err != nil {
 		return []byte("render error")
 	}
 	return []byte(b.String())
@@ -1122,3 +1128,16 @@ document.addEventListener('click',function(e){var b=e.target.closest('button[dat
  else if(a==='proposal')post('/api/proposals/answer',{id:parseInt(b.dataset.row,10),answer:b.dataset.option});
  else if(a==='notes')post('/api/return/notes',{text:document.getElementById('notes').value});});
 })();`
+
+// questTitle is the player's name of a quest id from the quest handler table; an id it does not know is spelled out
+// ("den_of_evil" becomes "Den of evil") so a raw id never reaches the page.
+func questTitle(id string) string {
+	if h, ok := quest.Handler1(id); ok && h.Name != "" {
+		return h.Name
+	}
+	w := strings.ReplaceAll(strings.TrimSpace(id), "_", " ")
+	if w == "" {
+		return id
+	}
+	return strings.ToUpper(w[:1]) + w[1:]
+}
