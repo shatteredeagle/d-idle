@@ -1,17 +1,18 @@
 ---
 id: TASK-1544
 title: 'trueup: docs true-up (decisions, START-HERE, GLOSSARY, ADR index)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:56:00Z'
-allow-adr: true
+updated_date: '2026-12-03T05:12:00Z'
 labels:
   - docs
   - chore
 dependencies: []
 priority: medium
 ordinal: 710000
+allow-adr: true
 card: "trueup"
 no_milestone: "docs-only true-up"
 branch: agent/trueup
