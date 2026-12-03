@@ -25,6 +25,8 @@ owns:
   - "tools/provingground/golden/"
   - "docs/research/areamon-act2.md"
 exclusive: []
+result: "Act 2 areaxp rows (V emulator population, 12 seeds), 6 Paladin Act 2 farm slices in levelplan-normal.json, trigger.acts in scenarios, row loadout.paladin-act2-slices plus golden; picker test over Paladin and Sorceress; 120 Act 1 picks identical to before. Not run live (U)."
+evidence: "internal/bot TestLevelPlanAct2Pick; docs/research/areamon-act2.md"
 contracts: []
 ---
 
@@ -33,15 +35,15 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: M
 
-Why: TODO. Done when: TODO.
+Why: the Paladin plan had no Act 2 step to pick (docs/research/paladin-act2-diagnosis-2026-12-02.md). Done when: Act 2 XP rows and Paladin Act 2 slices exist as data, Acts [1,2] can be set from a scenario, and the picker ranks Act 2 with Act 1 unchanged.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 areaxp.csv has Act 2 rows from the emulator population
-- [ ] #2 Paladin Act 2 farm slices in levelplan-normal.json as data
-- [ ] #3 scenario row loadout.paladin-act2-slices plus golden
-- [ ] #4 tests: picker ranks Act 2 for Paladin and Sorceress, Act 1 unchanged
+- [x] #1 areaxp.csv has Act 2 rows from the emulator population
+- [x] #2 Paladin Act 2 farm slices in levelplan-normal.json as data
+- [x] #3 scenario row loadout.paladin-act2-slices plus golden
+- [x] #4 tests: picker ranks Act 2 for Paladin and Sorceress, Act 1 unchanged
 <!-- AC:END -->
 
 ## Definition of Done
