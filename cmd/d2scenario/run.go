@@ -763,6 +763,7 @@ func runBot(ctx context.Context, s scenario.Scenario, r scenario.Run, bot, d2dBi
 				args = append(args, "--scripted-taps", scriptedTaps)
 			} else {
 				tap = newTapper("http://"+view, "http://"+ans, tok, s.TappedQuest(), s.Trigger.TapChunks, tlog)
+				tap.try = s.Trigger.TapTry
 			}
 		}
 		sp, rp := boardFiles(trace)

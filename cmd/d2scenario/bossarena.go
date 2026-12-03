@@ -259,7 +259,7 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		ID: id, Title: fmt.Sprintf("Boss arena: %s %s clvl %d, gear %s, %s, retreat %v", b.Name, class, p.Level, p.Gear, merc, p.Retreat),
 		Kind: scenario.KindBehaviour, Tier: scenario.TierNightly, Build: "lab",
 		Pre:     pre,
-		Trigger: scenario.Trigger{Goals: "reach:45", Driver: scenario.DriverBoardTaps, TapQuest: "sisters_to_the_slaughter", TapChunks: []string{strings.ToLower(b.Name)}, Knobs: knobs},
+		Trigger: scenario.Trigger{Goals: "reach:45", Driver: scenario.DriverBoardTaps, TapQuest: "sisters_to_the_slaughter", TapTry: true, TapChunks: []string{strings.ToLower(b.Name)}, Knobs: knobs},
 		Budget:  scenario.Budget{VirtualMin: 20},
 		Matrix:  scenario.Matrix{Classes: []string{class}, Seeds: []int64{seed}},
 		Provenance: fmt.Sprintf("CHEATED/IMPOSSIBLE-setup: start at %s (area %d), level %d, fixed gear tier %s, potions and %s are SETUP writes (ledgered verbs). "+

@@ -301,6 +301,9 @@ type Trigger struct {
 	// TapQuest names the quest whose board is tapped; empty means the scenario's own quest (a behaviour scenario names it). A comma
 	// list taps those quests in board order, "*" every quest of the board (a campaign stage; the budget bounds the stage).
 	TapQuest string `json:"tap_quest,omitempty"`
+	// TapTry makes the tapper also press the owner's "Try anyway" (verb try, confirmed) on a chunk the board refuses by readiness
+	// (the boss arena tests the fight, not the readiness gate; a measured run never takes the override, V questsapi.go). HTTP tapper only.
+	TapTry bool `json:"tap_try,omitempty"`
 	// TapChunks limits the taps to these chunks of the scenario's quest (empty: every chunk, a whole chain).
 	TapChunks []string `json:"tap_chunks,omitempty"`
 	// API are calls the runner makes on the bot's answer listener, with a scenario-local token, as the viewer would
