@@ -175,6 +175,7 @@ docs/epics/epic-hell.md  live-agent  epic-hell
 docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
+docs/invariants.md  credit-runner  thrashfix
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
@@ -219,6 +220,7 @@ docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
+docs/research/town-thrash-analysis-2026-12-03.md  credit-runner  thrashfix
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
@@ -230,6 +232,8 @@ docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
+internal/bot/invariants.go  credit-runner  thrashfix
+internal/bot/invariants_test.go  credit-runner  thrashfix
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/combat/  credit-runner  dlv-cleanup
