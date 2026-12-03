@@ -43,7 +43,7 @@ func (m Manifest) Admit(in Install, f Floor) error {
 	if m.Channel == ChannelRC && in.Channel != ChannelRC {
 		return fmt.Errorf("%w: %s is a %s release", ErrChannel, m.Version, m.Channel)
 	}
-	if selfupdate.CompareVersions(m.Version, in.Version) <= 0 {
+	if c := selfupdate.CompareVersions(m.Version, in.Version); c < 0 || (c == 0 && !m.sameVersionNewer(in, f)) {
 		return fmt.Errorf("%w: %s, installed %s", ErrNotNewer, m.Version, in.Version)
 	}
 	if selfupdate.CompareVersions(in.Version, m.MinUpdatableFrom) < 0 {
@@ -53,6 +53,15 @@ func (m Manifest) Admit(in Install, f Floor) error {
 		return fmt.Errorf("%w: data schema %d, release writes %d", ErrDataSchema, in.DataSchema, m.DataSchema)
 	}
 	return nil
+}
+
+// sameVersionNewer orders releases of one version (rc1 to rc2, rc to its own
+// stable release): they share x.y.z, so the signed seq decides. It needs a
+// recorded floor for exactly the installed version, because a manual install
+// leaves no seq to compare; without one the offer is "not newer", and a seq at
+// or below the floor (the same release again, or an older one) never passes.
+func (m Manifest) sameVersionNewer(in Install, f Floor) bool {
+	return f.Version == in.Version && m.Seq > f.Seq
 }
 
 // InstalledRevoked reports whether an accepted manifest revokes the version
