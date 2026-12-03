@@ -1,10 +1,11 @@
 ---
 id: TASK-1522
 title: 'palandy: Paladin Andariel row run (seed 13, 3000 min)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-03T02:13:00Z'
+updated_date: '2026-12-03T05:32:00Z'
 labels:
   - bot
   - probe
