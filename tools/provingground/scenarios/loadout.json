@@ -462,6 +462,75 @@
    ]
   },
   {
+   "id": "loadout.paladin-act2-slices",
+   "title": "Fresh Paladin plays through Andariel into Act 2 with Acts [1,2] and the Act 2 farm slices of levelplan-normal.json, 3000 virtual minutes, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     13
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "boss.andarielHold": 0
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,sisters_to_the_slaughter,act1_done",
+    "acts": [
+     1,
+     2
+    ]
+   },
+   "budget": {
+    "virtual_min": 3000,
+    "wall_min": 420
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs and the default Paladin profile (the shipped example). Not CHEATED if no_writes holds. The tap driver only taps Start like a player; no write.",
+   "notes": "Card palact2data, sibling of loadout.paladin-act1-andariel (docs/research/paladin-act2-diagnosis-2026-12-02.md section 4, row 3): same hero, knobs and tap list, plus trigger.acts [1,2] and the Paladin Act 2 farm slices (areas 41-44, 58, 61, 65-72; internal/plandata/levelplan-normal.json, XP rows in internal/levelplan/areaxp.csv from the Act 2 population run, docs/research/areamon-act2.md). Green when the hero enters Lut Gholein and the level plan picks an Act 2 area after it. Offline proof only: the picker choice is a unit test (internal/bot TestLevelPlanAct2Pick); this row is not run, U live. The Andariel fight is the throwaway-fight gate (ADR 0011 gate 3), untested.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^quest board: (handed in|auto-finish) sisters_to_the_slaughter/andariel\\b",
+     "min": 1,
+     "why": "Andariel done and handed in by the tap flow"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "Entered Lut Gholein",
+     "min": 1,
+     "why": "the hero reached Act 2"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^level plan: clvl \\d+ -> area (4[1-4]|58|61|65|6[6-9]|7[0-2]) ",
+     "min": 1,
+     "why": "the picker chose an Act 2 farm area once the hero stood in Act 2"
+    }
+   ]
+  },
+  {
    "id": "loadout.paladin-hammerdin-fresh",
    "title": "Fresh Paladin plays the opt-in Hammerdin guide from clvl 1, zero setup writes: Blessed Hammer learned and cast, from the bot's own lines",
    "kind": "e2e",

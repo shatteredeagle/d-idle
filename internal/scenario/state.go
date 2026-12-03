@@ -72,6 +72,8 @@ type State struct {
 	// Merc is the `merc=` value of the state verb ("x,y:RG", "-" none); nil: not observed. The hand-in scenario reads it
 	// (a merc that stands beside the hero), the dump's merc.present is the same fact.
 	Merc *string `json:"merc,omitempty"`
+	// Worn is the body set read from the game (`items`, loc=1); nil: not read. The runner compares it with the gear tier at the end.
+	Worn []WornRead `json:"worn,omitempty"`
 }
 
 // StateItem is one carried item.
@@ -116,6 +118,7 @@ const (
 	ABeltAtLeast    = "belt_at_least"       // code (potion family prefix: hp, mp, rv), min: potions of that family in the BELT alone (item_in_pack cannot tell belt from pack when where is unset)
 	AMinionsAtLeast = "minions_at_least"    // min: the hero's summons standing at the end (debug minions, fork flag --read-combat)
 	AHeroCasts      = "hero_casts_at_least" // code (the skill name), min (default 1): casts of that skill by the hero in the combat journal
+	ABossKilled     = "boss_killed"         // code (monster name, any case), from_min, to_min: the bot log has a `combat kill` of that monster (logline.go)
 	ALogLine        = "log_line"            // pattern, min (default 1), max, from_min, to_min: lines of the bot log (logline.go)
 )
 
@@ -237,6 +240,10 @@ func (a Assert) Validate() error {
 	case ALogLine:
 		if err := a.validateLogLine(); err != nil {
 			return err
+		}
+	case ABossKilled:
+		if a.Code == "" {
+			return fmt.Errorf("boss_killed needs code (the boss name, e.g. andariel)")
 		}
 	case ABoard, ABoardHeadsLE, ABoardReasons, AAPIReply:
 		return a.validateBoard()
@@ -434,6 +441,8 @@ func evalOne(a Assert, st State) AssertResult {
 		return AssertResult{OK: st.HeroCasts[a.Code] >= want, Want: fmt.Sprintf("casts of %s >= %d", a.Code, want), Got: fmt.Sprintf("casts %d", st.HeroCasts[a.Code])}
 	case ALogLine:
 		return evalLogLine(a, st)
+	case ABossKilled:
+		return evalBossKilled(a, st)
 	case ABoard:
 		return evalBoard(a, st)
 	case ABoardHeadsLE:

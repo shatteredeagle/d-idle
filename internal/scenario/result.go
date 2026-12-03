@@ -56,6 +56,13 @@ type Result struct {
 	// SaveSHA256 and SaveProv are the hash of the staged corpus set and its provenance class (herosave.go).
 	SaveSHA256 string `json:"save_sha256,omitempty"`
 	SaveProv   string `json:"save_provenance,omitempty"`
+	// Gear tier runs: the worn set the runner read at the run start and at the end (slot, code, quality), what each differs from
+	// the table by, and whether it matched (nil: not read). Kept in the result so the sentence "wearing the fixed kit" can be checked.
+	WornStart   []WornRead `json:"worn_start,omitempty"`
+	WornEnd     []WornRead `json:"worn_end,omitempty"`
+	WornDiff    []string   `json:"worn_diff,omitempty"`
+	WornStartOK *bool      `json:"worn_start_ok,omitempty"`
+	WornEndOK   *bool      `json:"worn_end_ok,omitempty"`
 	// Faults says which fault set ran and what it injected (nil: no fault proxy).
 	Faults *FaultReport `json:"faults,omitempty"`
 }

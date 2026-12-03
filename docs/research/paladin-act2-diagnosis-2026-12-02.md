@@ -46,7 +46,7 @@ Ordered by what can be done without Go. Each is a scenario or data row; nothing 
 
 ## 4. Test plan
 
-Offline (herdr, `-p 1`): extend `internal/plandata` tests with a paladin Act 2 slice consistency check next to `act2plan_test.go`; a table test over two classes (Paladin and one other) that `eligible` returns an Act 2 step once `Acts[2]` is true and the player stands in Act 2 (pattern in `internal/bot/planner_test.go`; expect `plan.go:567` to be the filter under test). A scenario-validation test over the new rows via `go run ./cmd/d2scenario` (command in `docs/` UNVERIFIED).
+Offline (the small host, `-p 1`): extend `internal/plandata` tests with a paladin Act 2 slice consistency check next to `act2plan_test.go`; a table test over two classes (Paladin and one other) that `eligible` returns an Act 2 step once `Acts[2]` is true and the player stands in Act 2 (pattern in `internal/bot/planner_test.go`; expect `plan.go:567` to be the filter under test). A scenario-validation test over the new rows via `go run ./cmd/d2scenario` (command in `docs/` UNVERIFIED).
 
 Live (Proving Ground, nightly window only, hidden instance, `writes after start: 0`):
 
