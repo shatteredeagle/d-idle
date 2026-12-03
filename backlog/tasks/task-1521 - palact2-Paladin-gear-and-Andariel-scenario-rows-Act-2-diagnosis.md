@@ -20,6 +20,7 @@ owns:
   - "tools/provingground/golden/"
   - "docs/research/paladin-act2-diagnosis-2026-12-02.md"
   - "docs/probes/paladin-quests-long-2026-12-02.md"
+  - "backlog/tasks/task-1518 - palproof5-Paladin-quests-long-budget-row-3000-min-seeds-13-and-11.md"
 exclusive: []
 contracts: []
 ---
