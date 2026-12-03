@@ -67,15 +67,16 @@ type deps struct {
 	Interactive    bool                    // Stdin is a terminal: the wizard may start by itself on a first run
 	Home           string
 	GOOS           string
-	SaveDirs       []string                // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
-	PatchSrc       PatchSource             // the pinned patch (zero: DefaultPatchSource)
-	Upd            updSeams                // self-update seams (update.go); zero is the real thing
-	Now            func() time.Time        // nil: time.Now
-	PidAlive       func(int) bool          // nil: pidAlive (the real process check)
-	Beat           func() <-chan time.Time // nil: 1 s; the launcher's heartbeat and stop-request poll
-	Poll           func() <-chan time.Time // nil: 200 ms; `didle stop` waiting for the launcher to go
-	Orphan         *orphanOps              // nil: the real process scan (Linux); tests pass a fake
-	HideLink       bool                    // do not print the login link (it holds the token): stdout is not a terminal, so it ends in a log
+	SaveDirs       []string                  // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
+	PatchSrc       PatchSource               // the pinned patch (zero: DefaultPatchSource)
+	Upd            updSeams                  // self-update seams (update.go); zero is the real thing
+	Now            func() time.Time          // nil: time.Now
+	PidAlive       func(int) bool            // nil: pidAlive (the real process check)
+	LockHeld       func(dataDir string) bool // nil: lockHeld (a probe of <data>/didle.lock)
+	Beat           func() <-chan time.Time   // nil: 1 s; the launcher's heartbeat and stop-request poll
+	Poll           func() <-chan time.Time   // nil: 200 ms; `didle stop` waiting for the launcher to go
+	Orphan         *orphanOps                // nil: the real process scan (Linux); tests pass a fake
+	HideLink       bool                      // do not print the login link (it holds the token): stdout is not a terminal, so it ends in a log
 
 	Spawn       spawner                                               // nil: realSpawn; starts the hidden copy of --background
 	DoubleClick func() bool                                           // nil: never; Windows: the launcher is the only process on its console

@@ -122,10 +122,10 @@ func TestStateRoundTripAndSchema1(t *testing.T) {
 func TestLoadStatusUnreadable(t *testing.T) {
 	dir := t.TempDir()
 	writeFile(t, filepath.Join(dir, "state.json"), "{not json", 0o600)
-	if s := loadStatus(dir, t0, yes, "L"); s.Level != lvCrashed || s.Code() != exitCrashed {
+	if s := loadStatus(dir, t0, yes, func(string) bool { return true }, "L"); s.Level != lvCrashed || s.Code() != exitCrashed {
 		t.Errorf("%+v", s)
 	}
-	if s := loadStatus(filepath.Join(dir, "nope"), t0, yes, "L"); s.Level != lvStopped {
+	if s := loadStatus(filepath.Join(dir, "nope"), t0, yes, func(string) bool { return true }, "L"); s.Level != lvStopped {
 		t.Errorf("missing folder: %+v", s)
 	}
 }
@@ -408,4 +408,25 @@ func TestConcurrentStarts(t *testing.T) {
 		t.Errorf("%d racers got the lock", won.Load())
 	}
 	rels.Range(func(_, v any) bool { v.(func())(); return true })
+}
+
+// F6: the launcher is gone but its worker is not (it was killed after the grace): `didle stop` must not say
+// "stopped".
+func TestStopDoesNotClaimStoppedWithSurvivors(t *testing.T) {
+	d, _, _, _, _ := setupMachine(t)
+	data := filepath.Join(filepath.Dir(d.Exe), "data")
+	writeFile(t, filepath.Join(data, "state.json"), string(mustJSON(t, stateDoc{Schema: 2, State: stRunning, PID: 5, Started: ts(-time.Hour), Updated: ts(0)})), 0o600)
+	d.Now = time.Now
+	polls := 0
+	d.PidAlive = func(int) bool { return polls == 0 } // alive until the first poll
+	d.Poll = func() <-chan time.Time { polls++; return time.After(0) }
+	d.Orphan = &orphanOps{List: func(string) []procInfo {
+		return []procInfo{{PID: 77, Name: "d2d", Start: 1}}
+	}}
+	d, o, e := sub(d)
+	rc := run(context.Background(), []string{"stop"}, d)
+	out, errs := o.String(), e.String()
+	if rc != exitFail || strings.Contains(out, "didle: stopped") || !strings.Contains(errs, "d2d 77") {
+		t.Errorf("rc %d out %q err %q", rc, out, errs)
+	}
 }

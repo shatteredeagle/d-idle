@@ -251,9 +251,9 @@ func TestRunKillsAfterGrace(t *testing.T) {
 	if strings.Contains(r.events(), "kill") {
 		t.Fatal("killed before the grace ran out")
 	}
-	tick <- time.Now() // the fake clock: grace is over
-	if err := <-done; err != nil {
-		t.Fatal(err)
+	tick <- time.Now()                                 // the fake clock: grace is over
+	if err := <-done; !errors.Is(err, errNotStopped) { // a killed bot is not a clean stop
+		t.Fatalf("err %v", err)
 	}
 	if got := r.events(); got != "start d2dview,start d2bot,term d2bot,kill d2bot,term d2dview" {
 		t.Fatalf("events %s", got)
