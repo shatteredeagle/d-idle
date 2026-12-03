@@ -24,6 +24,7 @@ owns:
   - "internal/task/gate.go"
   - "internal/task/gatechores_test.go"
   - "internal/bot/loop.go"
+  - "internal/bot/task.go"
   - "internal/bot/questboard.go"
   - "internal/bot/questboard_goal_test.go"
   - "internal/bot/hellrules_test.go"
