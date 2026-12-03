@@ -20,6 +20,10 @@ type ResumeRow struct {
 	MinLifePct     int    `json:"minLifePct"`     // life percent the hero needs at that moment
 	MaxAutoResumes int    `json:"maxAutoResumes"` // automatic resumes in a row; a park after the last one stays for the player
 	DayCap         int    `json:"dayCap"`         // automatic resumes of the whole board in 24 hours
+	// LevelGain, when above 0, makes the park wait for the hero to gain that many character levels since the park (Run.ParkLevel)
+	// on top of the quiet stretch: a hold that parked because the hero was too weak lifts when the hero is stronger. 0 (the
+	// default) keeps the timer-only rule.
+	LevelGain int `json:"levelGain,omitempty"`
 }
 
 // ResumePolicy is the parsed resume.json.
@@ -80,6 +84,7 @@ type ResumeInput struct {
 	Recovery  bool      // the purse recovery (broke, kit short) is running
 	LifePct   int       // current life, percent of the maximum
 	LastDeath time.Time // the hero's last death (zero: none this process)
+	Level     int       // the hero's character level (0: unknown; a LevelGain row then waits)
 }
 
 // resumeVerdict is the answer of decideResume: Go says the park lifts now; Wait says what it waits for, in words.
@@ -114,6 +119,11 @@ func decideResume(o ResumeOptions, run Run, in ResumeInput, now time.Time, dayUs
 	}
 	due := since.Add(mins(row.AfterMin))
 	switch {
+	case row.LevelGain > 0 && (run.ParkLevel == 0 || in.Level < run.ParkLevel+row.LevelGain):
+		if run.ParkLevel == 0 {
+			return resumeVerdict{Wait: "Resumes by itself after the hero gains a level (the park level is being recorded), or tap Try again now."}
+		}
+		return resumeVerdict{Wait: fmt.Sprintf("Resumes by itself at level %d (now %d) if the hero is at full life, or tap Try again now.", run.ParkLevel+row.LevelGain, in.Level)}
 	case now.Before(due):
 		return resumeVerdict{Wait: fmt.Sprintf("Resumes by itself in about %d min if the hero does not die and is at full life, or tap Try again now.", int(due.Sub(now).Minutes())+1)}
 	case dayUsed >= row.DayCap:
@@ -187,9 +197,12 @@ func (e *Exec) ResumeTick(in ResumeInput) (Ref, bool) {
 		if q, err := e.b.Quest(r.Quest); err == nil && q.AutoStart == "ready" {
 			continue // a boss the board starts itself: the retry rule (a changed state, capped) owns its parks, not a quiet timer
 		}
-		if r.ParkedAt.IsZero() {
-			e.stampPark(r.Quest, r.Chunk, d, now) // a park stored before the policy: its quiet stretch starts now
-			continue
+		if r.ParkedAt.IsZero() || (r.ParkLevel == 0 && in.Level > 0) {
+			e.stampPark(r.Quest, r.Chunk, d, now, in.Level) // a park stored before the policy: its quiet stretch and level start now
+			if r.ParkedAt.IsZero() {
+				continue
+			}
+			r.ParkLevel = in.Level
 		}
 		if decideResume(e.o.Resume, r, in, now, used).Go {
 			pick = &r
@@ -230,10 +243,15 @@ func (e *Exec) ResumeTick(in ResumeInput) (Ref, bool) {
 	return Ref{pick.Quest, pick.Chunk}, true
 }
 
-func (e *Exec) stampPark(quest, chunk, diff string, at time.Time) {
+func (e *Exec) stampPark(quest, chunk, diff string, at time.Time, level int) {
 	_ = e.st.UpdateSM(e.smDone(), func(m *SM) error {
-		if r := m.find(quest, chunk, diff); r != nil && r.ParkedAt.IsZero() {
-			r.ParkedAt = at.UTC()
+		if r := m.find(quest, chunk, diff); r != nil {
+			if r.ParkedAt.IsZero() {
+				r.ParkedAt = at.UTC()
+			}
+			if r.ParkLevel == 0 {
+				r.ParkLevel = level
+			}
 		}
 		return nil
 	})
