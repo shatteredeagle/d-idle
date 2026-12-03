@@ -780,7 +780,7 @@ func (d *VaultDesk) keepAction(ctx context.Context, r *vault.Rec) VaultAction {
 func (d *VaultDesk) revealAction(ctx context.Context, r *vault.Rec) VaultAction {
 	switch {
 	case d.Act == nil:
-		return VaultAction{Reason: "this bot has no Reveal"}
+		return VaultAction{Reason: "this bot has no Identify"}
 	case !d.on():
 		return VaultAction{Reason: "the vault is read only while loot.vault is 0"}
 	case r.Identified:
@@ -965,7 +965,7 @@ func sortFacets(l []vaultFacet) {
 }
 
 // VaultDetail is the reply of GET /api/vault/item/<id>: the row plus where it was found, the card's lines and what the
-// buttons may do. Keep and Reveal are listed as unavailable with their slice, so the page words them from here.
+// buttons may do. Keep and Identify are listed as unavailable with their slice, so the page words them from here.
 type VaultDetail struct {
 	Schema  string                 `json:"schema"`
 	Item    VaultItem              `json:"item"`
@@ -983,15 +983,9 @@ func detailOf(r *vault.Rec, tip VaultTipFunc, readOnly bool, keep, reveal, sell 
 	it := vaultRow(r, tip)
 	var lines []string
 	if !it.Identified {
-		lines = append(lines, "Unidentified: the properties are hidden until it is revealed")
+		lines = append(lines, "Unidentified: the properties are hidden until it is identified")
 	}
 	lines = append(lines, "Item level "+strconv.Itoa(r.Ilvl))
-	if r.Sockets > 0 {
-		lines = append(lines, "Sockets: "+strconv.Itoa(r.Sockets))
-	}
-	if r.Eth {
-		lines = append(lines, "Ethereal")
-	}
 	w := map[string]string{}
 	if !r.Found.Time.IsZero() {
 		w["time"] = r.Found.Time.UTC().Format(time.RFC3339)
@@ -1403,7 +1397,7 @@ func (a *VaultAPI) sellNow(w http.ResponseWriter, r *http.Request, d *VaultDesk,
 // of every refusal; the page reads the state back from GET. Sell needs confirm (it turns an item into gold).
 func (a *VaultAPI) act(w http.ResponseWriter, r *http.Request, d *VaultDesk, route string, b *vaultBody) {
 	if d.Act == nil {
-		writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "this bot has no Reveal or Sell"})
+		writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "this bot has no Identify or Sell"})
 		return
 	}
 	var res []VaultKeepResult

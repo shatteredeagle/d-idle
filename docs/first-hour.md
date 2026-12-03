@@ -1,5 +1,7 @@
 # First hour: the daily table tool
 
+> status: Audience: maintainers (the daily first-hour metric table). Players: read [standalone-quickstart.md](standalone-quickstart.md), the one player guide.
+
 Why: the headline metric of the project review (docs/research/project-review-2026-11-10.md, R2, sections 3 and 5): a fresh hero, 60 realtime minutes at 1x, one row a day in [probes/firsthour.md](probes/firsthour.md). TASK-245.
 
 ## Targets (user decision 2026-11-13, "recalibrate the headline target")

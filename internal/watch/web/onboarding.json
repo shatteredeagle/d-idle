@@ -7,7 +7,7 @@
   "steps": [
     {"id": "launch", "title": "Your hero plays by itself", "body": "d.idle runs the hero for you. Watch the picture, read what it is doing in the line under the header, and step in only when you want to. Questions can take a while to come; a quiet screen does not mean something is broken."},
     {"id": "town", "title": "First time in town", "body": "Your hero is in town. This is where it heals, repairs and sells. The bot does this on its own; Inventory and Policy are where you change how."},
-    {"id": "vault", "title": "Your first Vault item", "body": "A worthwhile drop was kept in the Ethereal Vault, so nothing is lost when the pack is full. Open the Vault to look at it, equip it or discard it."},
+    {"id": "vault", "title": "Your first Vault item", "body": "A worthwhile drop was kept in the Vault, so nothing is lost when the pack is full. Open the Vault to look at it, equip it or discard it."},
     {"id": "quest", "title": "First quest handed in", "body": "A quest was handed in and its reward paid out. The Quests tile shows what is next and lets you order the next one."},
     {"id": "death", "title": "Your hero died", "body": "Deaths happen. The bot recovers its body and carries on; the header counts them. If they repeat, open Policy and make the rules safer, or ask for help from Help."}
   ],

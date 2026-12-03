@@ -68,7 +68,7 @@ func (d *VaultDesk) bar(ctx context.Context, recs []vault.Rec, r VaultRevealView
 func (a *VaultAPI) goldRoute(w http.ResponseWriter, r *http.Request, d *VaultDesk, route string, b *vaultBody) {
 	ga, ok := d.Act.(VaultGoldActor)
 	if d.Act == nil || !ok {
-		writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "this bot cannot pay a reveal in gold"})
+		writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "this bot cannot pay an identify in gold"})
 		return
 	}
 	type reply struct {

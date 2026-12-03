@@ -866,6 +866,7 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 	}
 	if f.Unlocks != nil {
 		m.Handle(RevealsRoute, f.Unlocks.RevealsHandler())
+		m.Handle(UnlocksNextRoute, f.Unlocks.NextHandler())
 	}
 	if f.Merc != nil {
 		for _, p := range MercRoutes {
