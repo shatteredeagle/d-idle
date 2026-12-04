@@ -8,11 +8,11 @@ import (
 	"d2lod-bot/internal/d2"
 )
 
-// sorcready2 (user decision 2026-11-10): a fresh Sorceress defaults to sorceress_normal30, whose table names the cold
-// combat profile; a fresh Paladin keeps paladin-normal30-v2 (sorcready had pinned the old v2 default).
-func TestFreshSorceressDefaultsToNormal30(t *testing.T) {
+// A fresh Sorceress defaults to the Fire Ball table (owner decision 2026-12-04, card sorcfireball; the cold
+// sorceress_normal30 was the default from sorcready2, 2026-11-10 to then), whose table names the fire combat profile; a fresh Paladin keeps paladin-normal30-v2 (sorcready had pinned the old v2 default).
+func TestFreshSorceressDefaultsToFireBall(t *testing.T) {
 	p := planForClass(d2.Sorceress, "", 1, nil)
-	if p.Err != nil || p.LevelerBuild != "sorceress_normal30" || p.CombatBuild != combat.Build("cold") || p.Profile != "sorceress/cold" {
+	if p.Err != nil || p.LevelerBuild != "sorceress_normal30_atk" || p.CombatBuild != combat.Build("fire") || p.Profile != "sorceress/fire" {
 		t.Errorf("fresh sorceress %+v", p)
 	}
 	if p := planForClass(d2.Paladin, "", 1, nil); p.LevelerBuild != "paladin-normal30-v2" || p.Err != nil || p.Profile != "paladin" {

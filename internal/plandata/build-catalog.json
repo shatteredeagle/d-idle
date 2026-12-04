@@ -1262,7 +1262,7 @@
   },
   {
    "table": "sorceress_normal30_atk",
-   "reason": "opt-in Fire Ball attack table for the Andariel window (Fire Bolt to clvl 11, then Fire Ball, no Static Field, all Vitality; card sorcatk, docs/research/sorceress-andariel-damage-plan-2026-12-04.md); not a player build"
+   "reason": "the DEFAULT Sorceress table since 2026-12-04 (card sorcfireball; Fire Ball attack table for the Andariel window (Fire Bolt to clvl 11, then Fire Ball, no Static Field, all Vitality; card sorcatk, docs/research/sorceress-andariel-damage-plan-2026-12-04.md)); no catalog build page yet"
   }
  ]
 }

@@ -58,7 +58,7 @@
   },
   "sorceress": {
    "active": false,
-   "build": "sorceress_normal30",
+   "build": "sorceress_normal30_atk",
    "fresh_xp_ratio": 0.5,
    "fresh_xp_min_clvl": 15,
    "tag": "U: entries are today's caster rows of progression-normal.json (the caster survival model is not traced); only the XP-table changes are applied.",
