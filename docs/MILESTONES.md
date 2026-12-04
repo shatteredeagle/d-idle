@@ -34,7 +34,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 135 | 105 | 1 | 0 | 23 | 0 | 6 | 78% | 2026-12-04 | 6 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1411 sorcnew |
+| (none) no milestone | 136 | 105 | 1 | 0 | 23 | 0 | 7 | 77% | 2026-12-04 | 6 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1411 sorcnew |
 | m-10 Backlog and merge tooling | 25 | 24 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-24 Research and reviews | 62 | 55 | 0 | 0 | 3 | 0 | 3 | 89% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
