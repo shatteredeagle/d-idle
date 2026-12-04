@@ -98,6 +98,7 @@
 | navsweep | proposed | - | `internal/nav/gatedoor.go`<br>`internal/nav/navdump.go`<br>`internal/nav/exit.go`<br>`internal/nav/seed104_test.go`<br>`internal/nav/seed208_test.go`<br>`internal/d2dworld/border.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/placelinked_test.go`<br>`internal/d2dworld/testdata/seed207/`<br>`internal/d2dworld/testdata/seed208/`<br>`internal/d2dworld/testdata/seed219/`<br>`internal/d2dworld/testdata/seed224/`<br>`internal/d2dworld/testdata/seed104/`<br>`internal/questboard/resume.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_ready_test.go`<br>`data/questboard/resume.json`<br>`docs/probes/nav-sweep-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
+| sorcfireball | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/buildv3_test.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`internal/leveler/sorcfire_test.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/plandata/act2plan.json`<br>`internal/plandata/levelplan-normal.json`<br>`internal/plandata/build-sorceress_normal30.json`<br>`internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/plandata/build-catalog.json`<br>`internal/plandata/sorcnormal30_test.go`<br>`internal/buildfile/sorcatk_test.go`<br>`cmd/d2bot/class_test.go`<br>`cmd/d2bot/sorcready_test.go`<br>`docs/probes/sorceress-atk-arena-2026-12-03.md`<br>`docs/process/boss-arena.md`<br>`docs/decisions.md`<br>`tools/provingground/golden/setup-played.tsv` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -199,6 +200,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 91e73a905 12-04 09:07 `Merge agent/sorcfireball: Merge branch 'main' into sorcfireball` (sorcfireball)
+- f8667bc0f 12-04 09:05 `Merge branch 'main' into sorcfireball` (-)
 - 503a1a730 12-04 09:01 `Merge agent/macdeploy: Merge branch 'main' into macdeploy` (macdeploy)
 - de9889c8d 12-04 08:58 `Merge branch 'main' into macdeploy` (-)
 - 28641ff3b 12-04 08:47 `Merge agent/act1curve: act1curve: Act 1 Normal leveling curve and Andariel gate levels (research)` (act1curve)
@@ -207,6 +210,4 @@
 - c3754bd11 12-04 05:00 `Merge agent/readytown: Merge branch 'main' into readytown` (readytown)
 - 76f861819 12-04 04:58 `Merge branch 'main' into readytown` (-)
 - 716859d70 12-04 02:57 `Merge agent/navsweep2: Merge branch 'main' into navsweep2` (navsweep2)
-- 8bf73887c 12-04 02:56 `Merge branch 'main' into navsweep2` (-)
-- 293a19e27 12-04 02:23 `Merge agent/ckptfix: Merge branch 'main' into ckptfix` (ckptfix)
 <!-- statusgen:end -->

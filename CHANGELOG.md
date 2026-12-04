@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into sorcfireball <!--sg:agent/sorcfireball-->
 - Merge branch 'main' into macdeploy <!--sg:agent/macdeploy-->
 - act1curve: Act 1 Normal leveling curve and Andariel gate levels (research) <!--sg:agent/act1curve-->
 - Merge remote-tracking branch 'origin/main' into agent/sorcheld <!--sg:agent/sorcheld-->
