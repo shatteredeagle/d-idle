@@ -136,7 +136,7 @@ func (t *Town) approach(ctx context.Context, u d2.Unit, have bool, fallback inpu
 		return nil
 	}
 	if fallback == (input.Point{}) {
-		return ErrNoNPC
+		return ErrNoNPCPreset
 	}
 	return t.mv.GoTo(ctx, fallback)
 }

@@ -258,6 +258,7 @@ func TestCurseTargetAndChoice(t *testing.T) {
 
 func TestCurseOncePerPackByState(t *testing.T) {
 	h, w := newNecro(t)
+	h.f.e.Tune.Combat.DeliveryUpkeep = 0 // the old pass; mode 2 is the default since 2026-12-04
 	w.cost, w.curseSt = 4, stateAmplify
 	w.snap.Monsters = []d2.Unit{mon(2, 1, 112, 100), mon(3, 1, 113, 101)}
 	ctx := context.Background()
@@ -288,6 +289,7 @@ func TestCurseOncePerPackByState(t *testing.T) {
 
 func TestCurseGivesUpWhenNothingRegisters(t *testing.T) {
 	h, w := newNecro(t)
+	h.f.e.Tune.Combat.DeliveryUpkeep = 0 // the old pass; mode 2 is the default since 2026-12-04
 	w.snap.Monsters = []d2.Unit{mon(2, 1, 112, 100), mon(3, 1, 113, 101)}
 	for i := 0; i < 10; i++ {
 		h.s.Sleep(40e9)
