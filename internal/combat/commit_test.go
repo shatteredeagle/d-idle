@@ -101,3 +101,33 @@ func TestDemoteRequeuesThenFallsBackToIgnore(t *testing.T) {
 		}
 	}
 }
+
+// Card engagetune: a ranged caster only chases the kill-first monster (a shaman) while it is within reach of its spells.
+// Measured on the arena pack (docs/probes/engagement-tune-2026-12-04.md): without the reach the Sorceress started the
+// fight on a shaman 26 subtiles behind the pack, with it the 10th kill came as early as before the commit block.
+func TestSorceressKillFirstHasAReach(t *testing.T) {
+	cm, melee := commitOf(t, d2.Sorceress)
+	if cm.KillFirstReach <= 0 {
+		t.Fatalf("the Sorceress profile has no killFirstReach: %+v", cm)
+	}
+	now := time.Unix(1000, 0)
+	far := float64(cm.KillFirstReach) + 6
+	ts := []Target{tgt(1, far, true), tgt(2, 9, false)}
+	got := RankWith(ts, 100, 0, RankOpts{Melee: melee, Commit: cm, Now: now})
+	if got[0].Unit.ID != 2 {
+		t.Errorf("a shaman %.0f subtiles away outranked the nearer pack (first %d)", far, got[0].Unit.ID)
+	}
+	ts = []Target{tgt(1, float64(cm.KillFirstReach)-3, true), tgt(2, 9, false)}
+	got = RankWith(ts, 100, 0, RankOpts{Melee: melee, Commit: cm, Now: now})
+	if got[0].Unit.ID != 1 {
+		t.Errorf("a shaman within reach lost the kill-first bonus (first %d)", got[0].Unit.ID)
+	}
+}
+
+// The Paladin rows are unchanged by the tuning: melee kill-first reach stays short.
+func TestPaladinKillFirstReachUnchanged(t *testing.T) {
+	cm, _ := commitOf(t, d2.Paladin)
+	if cm.KillFirstReach != 4 || cm.StickBonus != 800 || cm.MinCommitMs != 1500 {
+		t.Errorf("Paladin commit block moved: %+v", cm)
+	}
+}
