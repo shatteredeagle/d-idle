@@ -27,6 +27,7 @@ owns:
   - "tools/backlog/new_task.py"
   - "tools/backlog/test_check.py"
   - "tools/backlog/test_status_frontmatter.py"
+  - "tools/backlog/test_new_task.py"
   - "backlog/config.yml"
   - "docs/backlog-howto.md"
 exclusive: []
