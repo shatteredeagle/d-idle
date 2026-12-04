@@ -225,6 +225,7 @@ docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
+docs/town.md  credit-runner  imbueslot
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
@@ -242,7 +243,12 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
+internal/plandata/chores_defaults_test.go  credit-runner  imbueslot
+internal/plandata/imbue-slots.json  credit-runner  imbueslot
+internal/plandata/imbue_slots.go  credit-runner  imbueslot
 internal/power/  credit-runner  dlv-cleanup
+internal/town/imbue.go  credit-runner  imbueslot
+internal/town/imbue_test.go  credit-runner  imbueslot
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
 tools/provingground/  credit-runner  palproof5

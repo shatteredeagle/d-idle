@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- imbueslot: weigh the Smith imbue slot choice by class <!--sg:agent/imbueslot-->
 - Merge origin/main into macengine <!--sg:agent/macengine-->
 - Merge branch 'main' into govleft <!--sg:agent/govleft-->
 - Merge branch 'main' into adaptsave <!--sg:agent/adaptsave-->
