@@ -529,3 +529,26 @@ func TestStageAtValidation(t *testing.T) {
 		}
 	}
 }
+
+// The ring clear does not wait for five visible hostiles: the next room's crowd is not in the unit list from the arrival room.
+func TestHoldRingsRunWithFewVisibleHostiles(t *testing.T) {
+	for _, h := range []struct {
+		class string
+		melee bool
+		rings bool
+		want  bool
+	}{{"paladin", true, true, true}, {"paladin", true, false, false}, {"sorceress", false, true, false}} {
+		d := newDuel(250, 20, 12, h.melee)
+		d.class, d.pos = h.class, Pt{181, 342}
+		d.addBoss(Mon{Class: 60, Pos: Pt{175, 340}, UniqueNo: -1}, AreaCatacombs4, 5)
+		s := andariel()
+		s.Kite = nil
+		res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, Rings: h.rings})
+		if err != nil {
+			t.Fatalf("%v", err)
+		}
+		if got := has(res, "hold-ring"); got != h.want {
+			t.Errorf("%s rings %v: hold-ring %v, want %v (%v)", h.class, h.rings, got, h.want, res.Phases)
+		}
+	}
+}

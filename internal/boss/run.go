@@ -189,7 +189,10 @@ func (r *runner) clearOuter(ctx context.Context) error {
 	if budget <= 0 {
 		budget = 40 * time.Second
 	}
-	if oc.MinHostiles > 0 || oc.MinLifePct > 0 {
+	ringsOn := r.o.Rings && r.o.Behaviour && r.enc != nil && r.portal && len(r.enc.HoldRings) > 0
+	if (oc.MinHostiles > 0 || oc.MinLifePct > 0) && !ringsOn {
+		// with the ring clear the gate is off: the crowd of the next room is not in the unit list from the arrival room (V clips of
+		// card bossbehaviour round 2: "stage,stage-heal,locate" with no outer clear at all), and the top-up already holds the life line
 		v, err := r.w.View(ctx)
 		if err != nil {
 			return err
