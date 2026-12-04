@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- cardparse: status.py frontmatter skips dash lines of scalar keys <!--sg:agent/cardparse-->
 - Merge branch 'main' into thrashfix <!--sg:agent/thrashfix-->
 - Merge branch 'main' into linsoak4 <!--sg:agent/linsoak4-->
 - Merge branch 'main' into pallheld <!--sg:agent/pallheld-->
