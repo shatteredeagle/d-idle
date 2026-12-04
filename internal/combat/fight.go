@@ -770,7 +770,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 			// and no firing position (dist 32)" with the doors still shut): the navigator's walk plans through doors and opens
 			// them, the fight's own assessment does not. Walk toward the target once or twice before writing it off.
 			tr.doorGoTos++
-			f.info("door-augmented approach", "to", input.Point{X: target.X, Y: target.Y}, "dist", int(tg.Dist), "try", tr.doorGoTos)
+			f.info("door-augmented approach", "to", input.Point{X: target.X, Y: target.Y}, "dist", int(tg.Dist), "try", tr.doorGoTos, "geom", f.targetGeom(target))
 			if err := f.mv.GoTo(ctx, input.Point{X: target.X, Y: target.Y}); err == nil || ctx.Err() != nil {
 				return err
 			}

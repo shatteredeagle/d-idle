@@ -417,3 +417,48 @@ func TestReadScriptedTaps(t *testing.T) {
 		t.Fatalf("%v %v", taps, at)
 	}
 }
+
+// A parked chunk ends the tapper unless the scenario says the player tries again: tap_retry_min virtual minutes after the
+// park the retry button is pressed, at most tapRetryMax times (card smithfix: a hero too weak for the Smith parks the
+// chunk; the player levels and taps Try again).
+func TestTapperTapsTryAgainAfterThePark(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	parked := `{"blocked":{"quest":"tools_of_the_trade","chunk":"malus","why":"gave up"},"quests":[]}`
+	var log strings.Builder
+	ctx := context.Background()
+
+	tp := newTapper(srv.URL, srv.URL, "tok", "tools_of_the_trade", nil, &log)
+	b.set(parked)
+	if _, blocked, _ := tp.Step(ctx); !blocked {
+		t.Fatal("without tap_retry_min a park ends the tapper")
+	}
+
+	tp = newTapper(srv.URL, srv.URL, "tok", "tools_of_the_trade", nil, &log)
+	tp.retryEvery = 600
+	tp.vnow = 100
+	if tap, blocked, _ := tp.Step(ctx); tap != "" || blocked {
+		t.Fatalf("first sight of the park: tap %q blocked %v, want a wait", tap, blocked)
+	}
+	tp.vnow = 600
+	if tap, blocked, _ := tp.Step(ctx); tap != "" || blocked {
+		t.Fatalf("before the wait is over: tap %q blocked %v", tap, blocked)
+	}
+	tp.vnow = 700
+	if tap, blocked, _ := tp.Step(ctx); tap != "retry malus" || blocked {
+		t.Fatalf("after the wait: tap %q blocked %v, want retry malus", tap, blocked)
+	}
+	if got := fmt.Sprint(b.got); got != "[/api/quests/tools_of_the_trade/retry]" {
+		t.Fatalf("posted %s", got)
+	}
+	for i := 0; i < tapRetryMax; i++ {
+		tp.vnow += 10000
+		tp.Step(ctx)
+		tp.vnow += 10000
+		tp.Step(ctx)
+	}
+	if _, blocked, _ := tp.Step(ctx); !blocked {
+		t.Fatal("after tapRetryMax retries the park stands")
+	}
+}
