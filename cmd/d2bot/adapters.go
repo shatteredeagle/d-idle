@@ -108,6 +108,9 @@ func (a fighterAdapter) SetDeathWeights(w combat.DeathWeights) { a.f.SetDeathWei
 // SetWalking tells the fighter the bot is on a travel or quest walk (the crowd-abandon rule applies to walks).
 func (a fighterAdapter) SetWalking(on bool) { a.f.SetWalking(on) }
 
+// Staged reports a boss staging portal open (combat.Fighter.SetStaged): the potion burst rule stays a drink then (internal/bot/earlyexit.go bossStaged).
+func (a fighterAdapter) Staged() bool { return a.f.Staged() }
+
 // ArmyFacts passes the army facts to the arbiter view (card dlv-stance-army).
 func (a fighterAdapter) ArmyFacts(s *d2.Snapshot) map[string]int { return a.f.ArmyFacts(s) }
 
