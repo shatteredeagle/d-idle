@@ -94,6 +94,7 @@
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
+| cainfix4 | proposed | - | `internal/bot/rewardhold.go`<br>`internal/bot/rewardhold_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`docs/probes/cainfix4-2026-12-03.md`<br>`internal/bot/goal.go`<br>`internal/town/rewardhold.go`<br>`internal/town/rewardhold_test.go`<br>`internal/town/chores.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | imbueslot | proposed | - | `internal/town/imbue.go`<br>`internal/town/imbue_test.go`<br>`internal/plandata/imbue_slots.go`<br>`internal/plandata/imbue-slots.json`<br>`internal/plandata/chores_defaults_test.go`<br>`docs/town.md` | - |
 | runresults | in-progress | - | `cmd/d2scenario/run.go`<br>`cmd/d2scenario/stop.go`<br>`cmd/d2scenario/stop_test.go`<br>`docs/splits.md`<br>`data/seeds/check.py`<br>`data/seeds/test_check.py`<br>`tools/ci/check.sh` | - |
@@ -198,6 +199,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8b2154d10 12-04 00:09 `Merge agent/cainfix: Merge branch 'main' into cainfix4` (cainfix)
+- 0fa4c75dc 12-04 00:06 `Merge branch 'main' into cainfix4` (-)
 - d2d1f9320 12-03 23:58 `Merge agent/macrelease: Merge branch 'main' into macrelease` (macrelease)
 - cd0557c5f 12-03 23:58 `Merge agent/runresults: Merge branch 'main' into runresults` (runresults)
 - 21a1233eb 12-03 23:56 `Merge branch 'main' into macrelease` (-)
@@ -206,6 +209,4 @@
 - d3ffcf793 12-03 23:52 `Merge agent/potionstock: Merge branch 'main' into potionstock` (potionstock)
 - 5aaca3f0f 12-03 23:49 `Merge branch 'main' into sorcstats` (-)
 - a1b1eb759 12-03 23:49 `Merge branch 'main' into potionstock` (-)
-- 282d414b7 12-03 23:35 `Merge agent/imbueslot: imbueslot: weigh the Smith imbue slot choice by class` (imbueslot)
-- cb80d77cf 12-03 23:24 `Merge remote-tracking branch 'origin/main' into agent/sorcstats` (-)
 <!-- statusgen:end -->

@@ -130,6 +130,8 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+cmd/d2bot/adapters.go  credit-runner  cainfix4
+cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2scenario/run.go  credit-runner  runresults
 cmd/d2scenario/stop.go  credit-runner  runresults
 cmd/d2scenario/stop_test.go  credit-runner  runresults
@@ -202,6 +204,7 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
@@ -235,10 +238,15 @@ docs/town.md  credit-runner  imbueslot
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
+internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/invariants.go  credit-runner  thrashfix
 internal/bot/invariants_test.go  credit-runner  thrashfix
+internal/bot/questboard.go  credit-runner  cainfix4
+internal/bot/rewardhold.go  credit-runner  cainfix4
+internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
+internal/bot/runner.go  credit-runner  cainfix4
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
@@ -253,8 +261,11 @@ internal/plandata/chores_defaults_test.go  credit-runner  imbueslot
 internal/plandata/imbue-slots.json  credit-runner  imbueslot
 internal/plandata/imbue_slots.go  credit-runner  imbueslot
 internal/power/  credit-runner  dlv-cleanup
+internal/town/chores.go  credit-runner  cainfix4
 internal/town/imbue.go  credit-runner  imbueslot
 internal/town/imbue_test.go  credit-runner  imbueslot
+internal/town/rewardhold.go  credit-runner  cainfix4
+internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  runresults

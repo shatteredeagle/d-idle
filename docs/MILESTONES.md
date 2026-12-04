@@ -42,12 +42,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 31 | 9 | 0 | 0 | 0 | 17 | 0 | 29% | 2026-12-04 | 22 | - |
 | m-15 Town and economy | 60 | 49 | 0 | 0 | 2 | 0 | 5 | 82% | 2026-12-04 | 15 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-16 Quests and navigation | 112 | 106 | 0 | 0 | 3 | 0 | 2 | 95% | 2026-12-04 | 7 | TASK-983 bsmdef, TASK-1594 cainfix4 |
 | m-21 Bot core and arbiter | 138 | 123 | 0 | 0 | 8 | 0 | 4 | 89% | 2026-12-04 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-24 Research and reviews | 63 | 55 | 0 | 0 | 4 | 0 | 3 | 87% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-6 Combat loadout | 29 | 27 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-03 | 0 | - |
 | m-14 Proving Ground and lab | 117 | 111 | 0 | 0 | 4 | 0 | 0 | 95% | 2026-12-03 | 6 | - |
-| m-16 Quests and navigation | 111 | 106 | 0 | 0 | 3 | 0 | 1 | 95% | 2026-12-03 | 6 | TASK-983 bsmdef |
 | m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-03 | 0 | - |
 | m-23 Lab ops and tooling | 18 | 17 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-03 | 3 | TASK-745 mgonejob |
 | m-26 Skill proof | 52 | 25 | 0 | 2 | 2 | 0 | 23 | 48% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
