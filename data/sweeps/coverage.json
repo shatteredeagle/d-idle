@@ -128,7 +128,7 @@
     27,
     28
    ],
-   "start": "player_tap",
+   "start": "board_or_tap",
    "steps": [
     "accept_charsi",
     "travel_barracks",
@@ -183,7 +183,7 @@
     1,
     40
    ],
-   "start": "player_tap",
+   "start": "board_or_tap",
    "steps": [
     "travel_town",
     "talk_warriv"
@@ -366,7 +366,7 @@
    "areas": [
     40
    ],
-   "start": "player_tap",
+   "start": "board_or_tap",
    "steps": [
     "travel_harbor",
     "talk_meshif"
