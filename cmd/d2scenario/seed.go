@@ -34,6 +34,7 @@ type seedGame interface {
 	Step(ctx context.Context, n int) (d2dctl.ClockInfo, error)
 	Items(ctx context.Context) ([]d2dctl.Item, *d2dctl.Reply, error)
 	ItemFull(ctx context.Context, id int) ([]d2dctl.VaultRecord, error)
+	BaseAttrs(ctx context.Context) ([4]int, bool, error)
 }
 
 // chainFunc gives the item type chain and display name of a base code (the vault record fields the bot's recorder fills).
@@ -154,6 +155,10 @@ func applySeeds(ctx context.Context, c seedGame, su scenario.Setup, ledger, data
 			}
 			if _, ok := newOf(before, after, sd.Code); !ok {
 				return out, fmt.Errorf("kit %s: the give left no new %s in the pack", sd.Code, sd.Code)
+			}
+		case scenario.SeedStat:
+			if err := moveStat(ctx, c, do, sd); err != nil {
+				return out, err
 			}
 		case scenario.SeedClear:
 			if err := do(sd.Give, sd.Reason); err != nil {
@@ -319,4 +324,40 @@ func wornRead(items []d2dctl.Item) []scenario.WornRead {
 		out = append(out, scenario.WornRead{Slot: slot, Code: it.Code, Quality: q})
 	}
 	return out
+}
+
+// moveStat raises the base attribute sd.StatTo to at least sd.Points (the tier's Min) by moving the shortfall from sd.StatFrom,
+// with two ledgered `debug stat` writes (none when the hero already has it), reading the base attributes (`dump stats`)
+// before and after: the pair keeps the stat total, so it stays inside the per-level budget (5 points per level). The values
+// are as the game stores them (V gate probe 2026-12-03: `debug stat 0 14` made the base strength read 14); the check below
+// fails the seeding when a verb did not give the expected base attribute.
+func moveStat(ctx context.Context, c seedGame, do func(line, reason string) error, sd scenario.Seed) error {
+	// BaseAttrs order is str, dex, vit, ene; the stat ids are str 0, ene 1, dex 2, vit 3.
+	idx := map[int]int{0: 0, 2: 1, 3: 2, 1: 3}
+	a, ok, err := c.BaseAttrs(ctx)
+	if err != nil || !ok {
+		return fmt.Errorf("stat move: no base attributes read (%v, fork dump verb %v)", err, ok)
+	}
+	from, to := a[idx[sd.StatFrom]], a[idx[sd.StatTo]]
+	short := sd.Points - to
+	if short <= 0 {
+		return nil // the hero has it already: no write
+	}
+	if from-short < 1 {
+		return fmt.Errorf("stat move: stat %d is %d, cannot give %d points", sd.StatFrom, from, short)
+	}
+	if err := do(fmt.Sprintf("debug stat %d %d", sd.StatTo, sd.Points), sd.Reason+" (to)"); err != nil {
+		return err
+	}
+	if err := do(fmt.Sprintf("debug stat %d %d", sd.StatFrom, from-short), sd.Reason+" (from)"); err != nil {
+		return err
+	}
+	b, ok, err := c.BaseAttrs(ctx)
+	if err != nil || !ok {
+		return fmt.Errorf("stat move: no base attributes read after (%v)", err)
+	}
+	if b[idx[sd.StatTo]] != sd.Points || b[idx[sd.StatFrom]] != from-short {
+		return fmt.Errorf("stat move: base attributes %v after, wanted stat %d %d and stat %d %d (before %v)", b, sd.StatTo, sd.Points, sd.StatFrom, from-short, a)
+	}
+	return nil
 }
