@@ -876,6 +876,11 @@
      "Shout"
     ]
    ],
+   "upkeep": {
+    "vital": [
+     "Battle Orders"
+    ]
+   },
    "layout": {
     "Battle Orders": "f1",
     "Shout": "f2",

@@ -76,3 +76,22 @@ func TestDefaultTableBuysWhatItsProfileNames(t *testing.T) {
 		}
 	}
 }
+
+// barbshouts: the default Barbarian marks Battle Orders vital (it ignores the in-fight share and the reserve); a second
+// class's default profile is untouched.
+func TestBarbarianVitalUpkeep(t *testing.T) {
+	p, err := LookupProfile(d2.Barbarian, "barbarian")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if u := p.upkeepParams(); len(u.Vital) != 1 || u.Vital[0] != "Battle Orders" {
+		t.Errorf("barbarian vital %v", u.Vital)
+	}
+	q, err := LookupProfile(d2.Paladin, "paladin")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if u := q.upkeepParams(); len(u.Vital) != 0 {
+		t.Errorf("paladin vital %v, want none", u.Vital)
+	}
+}
