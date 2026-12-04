@@ -572,6 +572,11 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if err := seedEther(p.state, su.Ether); err != nil {
 		return seedOut{}, fmt.Sprintf("ether seed: %v", err)
 	}
+	if su.FullLife { // the points and the gear raise the maximum after the first fill: fill again, or the hero starts at 30 percent (card arenagates, V ledger order)
+		if err := fillAgain(ctx, c, p.ledger); err != nil {
+			return seedOut{}, fmt.Sprintf("life after the points and gear: %v", err)
+		}
+	}
 	if _, err := c.Step(ctx, 50); err != nil {
 		return seedOut{}, fmt.Sprintf("settle: %v", err)
 	}
@@ -684,6 +689,32 @@ func applySetup(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger
 		return hurtTo(ctx, c, su.LifePct, enc)
 	}
 	return nil
+}
+
+// fillAgain is the second full-life write, after the points and the gear (ledgered like the first).
+func fillAgain(ctx context.Context, c *d2dctl.Client, ledger string) error {
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	defer lf.Close()
+	enc := json.NewEncoder(lf)
+	if err := fillLife(ctx, c, enc); err != nil {
+		return err
+	}
+	// mana too: the energy points and the gear raise the maximum after the level verbs (U until a live read of the reply)
+	sv, _, err := c.State(ctx)
+	if err != nil || sv.Mana.Max <= 0 || sv.Mana.Cur >= sv.Mana.Max {
+		return nil
+	}
+	line := fmt.Sprintf("debug stat 8 %d", sv.Mana.Max*256)
+	l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: line, Reason: fmt.Sprintf("SETUP: mana to full (%d of %d)", sv.Mana.Max, sv.Mana.Max)}
+	rep, err := c.Do(ctx, line)
+	if rep != nil {
+		l.Reply = rep.Rest
+	}
+	_ = enc.Encode(l)
+	return err
 }
 
 // fillLife writes the current life to the maximum (`debug stat 6`, 24.8 fixed point), a ledgered SETUP verb: the level

@@ -34,6 +34,7 @@ owns:
   - "docs/process/boss-arena.md"
   - "tools/provingground/golden/setup-played.tsv"
   - "cmd/d2scenario/seed_test.go"
+  - "cmd/d2scenario/run.go"
   - "tools/provingground/scenarios/loadout-atk.json"
 exclusive: []
 contracts: []

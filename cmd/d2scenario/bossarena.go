@@ -62,6 +62,9 @@ type arenaParams struct {
 	Seeds []int64 `json:"-"`
 	// KitHP1 is the number of healing potions the tier kit and the belt do not already give (pre.kit_extra, after the pack clear).
 	KitHP1 int `json:"kit_hp1,omitempty"`
+	// Budget is the virtual minutes of one run (0: 20). The boss is decided in the first minutes; a shorter budget saves wall time
+	// (the bot plays on after the kill until the budget ends); a run that reaches no boss decision in it is VOID.
+	Budget float64 `json:"budget_min,omitempty"`
 	// Tag names the arm in the scenario id (ids, hero names and ledger lines of two arms must differ): `-tag pal-on-merc`.
 	Tag string `json:"tag,omitempty"`
 }
@@ -125,6 +128,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	seed := fs.Int64("seed", 11, "seed")
 	attempts := fs.Int("attempts", 3, "attempts (runs) per cell; the same seed again is a replay under lockstep, not a new sample")
 	seeds := fs.String("seeds", "", "comma list of independent seeds, one run each per cell (overrides -seed and -attempts; card arenagates)")
+	budget := fs.Float64("budget", 0, "virtual minutes per run (0: 20)")
 	tag := fs.String("tag", "", "arm name appended to every cell id, so two sweeps of one class never share ids, hero names or ledger keys")
 	gold := fs.Int("gold", 0, "purse written at the start (0: the faithful default, "+strconv.Itoa(arenaGold)+")")
 	out := fs.String("out", "provingground-out/bossarena", "output directory")
@@ -136,7 +140,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	if !ok {
 		return fmt.Errorf("bossarena: no arena row for boss %q", *boss)
 	}
-	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, Build: *build, Gold: *gold, Tag: *tag}
+	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, Build: *build, Gold: *gold, Tag: *tag, Budget: *budget}
 	var err error
 	if *seeds != "" {
 		for _, f := range splitList(*seeds) {
@@ -316,7 +320,7 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		Kind: scenario.KindBehaviour, Tier: scenario.TierNightly, Build: "lab",
 		Pre:     pre,
 		Trigger: scenario.Trigger{Goals: "reach:45", Driver: scenario.DriverBoardTaps, TapQuest: "sisters_to_the_slaughter", TapTry: true, TapChunks: []string{strings.ToLower(b.Name)}, Knobs: knobs, Build: p.Build},
-		Budget:  scenario.Budget{VirtualMin: 20},
+		Budget:  scenario.Budget{VirtualMin: float64(cmpOr(int(p.Budget), 20))},
 		Matrix:  scenario.Matrix{Classes: []string{class}, Seeds: seedsOr(p.Seeds, seed)},
 		Provenance: fmt.Sprintf("CHEATED/IMPOSSIBLE-setup: start at %s (area %d), level %d, fixed gear tier %s, potions and %s are SETUP writes (ledgered verbs). "+
 			"Mechanics only: never evidence for what a played hero survives, for balance or for tuning (boss arena, docs/process/boss-arena.md).", b.Name, b.Area, p.Level, p.Gear, merc),
