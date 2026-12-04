@@ -16,6 +16,8 @@ no_milestone: "one-off held-out check"
 branch: agent/sorcheld
 lane: next
 verify: live
+result: "IN PROGRESS, no verdict: official seeds 101-103 NOT run. Kit staging verified in a lab slot (GREEN) after the T18 torso failed on strength; body armour empty conflicts with actgates torso:true (owner choice pending, see probe doc). Not verified live for the verdict."
+evidence: "docs/probes/andariel-heldout-sorceress-2026-12-03.md"
 verified: U
 owns:
   - "docs/probes/andariel-heldout-sorceress-2026-12-03.md"
@@ -39,7 +41,7 @@ Why: TODO. Done when: TODO.
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 Clone clvl 21 earned and stored in the hero corpus
-- [ ] #2 Kit staging verified on a throwaway slot before the official seeds
+- [x] #2 Kit staging verified on a throwaway slot before the official seeds
 - [ ] #3 Seeds 101, 102, 103 run on identical data, writes after start 0 each
 - [ ] #4 Probe doc, characters register and heldout.json updated
 <!-- AC:END -->
