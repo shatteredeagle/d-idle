@@ -43,7 +43,7 @@ owns:
   - "docs/contracts/combat-loop.md"
 exclusive: []
 contracts:
-  - "docs/contracts/combat-loop.md"
+  - "combat-loop"
 ---
 
 ## Description
