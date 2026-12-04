@@ -15,9 +15,11 @@ card: "maclab"
 no_milestone: "owner priority 2026-12-04, follow-up of macfleet"
 branch: agent/maclab
 lane: next
-result: "Verified live on the M4 and M1: pallheld T18 Andariel seeds 560-562 killed with 0 deaths on the M4 in 101 s wall (3 slots) and on the worker host (933 s, busy); M1 one seed killed in 91 s; dispatcher labmac run/status/tail/cancel/fetch, capacity by memory pressure, D2D_USER_DIR fix in d2dinput and d2denv. Arena cell blocked identically on both hosts by a tree defect (potions given before clearinv), so AC 4 is partial: no arena numbers. Six staged chains stay on the worker host; new work routes to the Mac. Nightly on a Mac and the CI engine diagnosis not done (U)."
+result: "Verified live on the M4 and M1: pallheld T18 Andariel seeds 560-562 killed with 0 deaths on the M4 in 101 s wall (3 slots) and on the worker host (933 s, busy); M1 one seed killed in 91 s; dispatcher labmac run/status/tail/cancel/fetch, capacity by memory pressure, D2D_USER_DIR fix in d2dinput and d2denv. Arena cell blocked identically on both hosts by a tree defect (potions given before clearinv), so AC 4 is partial: no arena numbers. Six staged chains stay on the worker host; new work routes to the Mac. Nightly on a Mac and the CI engine diagnosis not done (U). Also fixed: tools/mac/pg-mac.sh shared ONE d2bot build dir (PG_DIR) between jobs so a job could swap the binary under another; PG_DIR is now keyed by job id, checked in tools/mac/capacity-mac-test.sh (offline, ok)."
 evidence: "docs/probes/mac-lab-prove-2026-12-04.md"
 verify: live
+partial: true
+partial_reason: "criterion 4: the arena cell has no numbers (blocked by the kit-order defect, potions given before clearinv, since fixed on agent/arenagates/bossbehaviour); the pallheld T18 Andariel 3-seed part was proved live on the M4"
 verified: U
 owns:
   - "internal/d2denv/proc.go"
