@@ -46,6 +46,6 @@ Why: TODO. Done when: TODO.
 - [ ] #1 d2denv sets D2D_USER_DIR on darwin, tested
 - [ ] #2 Mac Proving Ground path: capacity, agentreap, bash 3.2 scripts
 - [ ] #3 Dispatcher tools/labmac.sh run/status/tail/cancel/fetch
-- [ ] #4 Proved on the M4: pallheld T18 Andariel 3 seeds and one arena cell vs Orion
+- [ ] #4 Proved on the M4: pallheld T18 Andariel 3 seeds and one arena cell vs the worker host
 - [ ] #5 Runbook docs/process/mac-lab.md and ops patch branch
 <!-- AC:END -->
