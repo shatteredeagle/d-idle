@@ -39,6 +39,8 @@ type tap struct {
 	jl                   *os.File
 	monEvery             int
 	nextMon              int
+	tail                 int // fine frames still to take after the hero or the watched monster reached zero life (-1: not yet)
+	done                 bool
 }
 
 func (t *tap) conn() (*d2dreplay.Conn, error) {
@@ -75,7 +77,7 @@ func (t *tap) exec(line string) ([]string, string) {
 
 // sample takes the frames due at the current tick; read verbs only.
 func (t *tap) sample(up *d2dreplay.Conn) {
-	if t.watch != "" && t.tick >= t.nextMon {
+	if t.watch != "" && !t.done && t.tick >= t.nextMon {
 		t.nextMon = t.tick + t.monEvery
 		ml, st, err := up.Do("monsters")
 		if err == nil && !d2dreplay.IsErr(st) {
@@ -93,7 +95,7 @@ func (t *tap) sample(up *d2dreplay.Conn) {
 		}
 	}
 	stride := t.coarse
-	if t.fineMode {
+	if t.fineMode && !t.done {
 		stride = t.fine
 	}
 	if t.tick < t.next {
@@ -116,8 +118,36 @@ func (t *tap) sample(up *d2dreplay.Conn) {
 			}
 		}
 	}
+	if t.fineMode && !t.done && endSeen(sl, keep) {
+		if t.tail < 0 {
+			t.tail = 40
+		}
+	}
+	if t.tail > 0 {
+		t.tail--
+		if t.tail == 0 {
+			t.done, t.fineMode = true, false
+			log.Printf("clipstap: tick %d fight end, back to the coarse stride for good", t.tick)
+		}
+	}
 	b, _ := json.Marshal(map[string]any{"f": t.frames, "tick": t.tick, "fine": t.fineMode, "state": sl, "mon": keep})
 	t.jl.Write(append(b, '\n'))
+}
+
+// endSeen: the hero's life is 0 in the state line, or the watched monster's life field reads 0/N.
+func endSeen(state, mon []string) bool {
+	for _, l := range state {
+		if strings.Contains(l, " life=0/") {
+			return true
+		}
+	}
+	for _, l := range mon {
+		f := strings.Split(l, "\t")
+		if len(f) > 5 && strings.HasPrefix(f[5], "0/") {
+			return true
+		}
+	}
+	return false
 }
 
 func (t *tap) serve(c net.Conn) {
@@ -170,7 +200,7 @@ func main() {
 		log.Fatal(err)
 	}
 	defer jl.Close()
-	t := &tap{upstream: *up, out: *out, watch: strings.ToLower(*watch), coarse: *coarse, fine: *fine, jl: jl, monEvery: 25}
+	t := &tap{upstream: *up, out: *out, watch: strings.ToLower(*watch), coarse: *coarse, fine: *fine, jl: jl, monEvery: 25, tail: -1}
 	os.Remove(*listen)
 	ln, err := net.Listen("unix", *listen)
 	if err != nil {
