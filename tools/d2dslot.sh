@@ -19,6 +19,9 @@ case $SLOTS in ''|*[!0-9]*) echo "d2dslot: bad D2D_SLOTS $SLOTS" >&2; exit 2 ;; 
 [ "$SLOTS" -ge 1 ] || SLOTS=1
 [ "$SLOTS" -le "$MAXSLOTS" ] || SLOTS=$MAXSLOTS
 FREE_SLOTS=4
+# macOS (card maclab): bash 3.2, no /proc, no flock/setsid binaries (tools/macshims, put on PATH by tools/mac/pg-mac.sh). Every slot is admitted
+# by tools/mac/capacity-mac.sh (memory pressure first), the pool size is the host's slot cap.
+DARWIN=; [ "$(uname -s)" != Darwin ] || { DARWIN=1; FREE_SLOTS=0; }
 BOT_BASE=9100 VIEW_BASE=9200
 # Ports taken by other services on the worker (ss -ltn, 2026-10-30 + docs): the slot ranges must stay clear of these.
 OCCUPIED="8420 8431 8433 8445 8471 8475 8476 8477 8478 8890 8891 8895 8897 8899 4000"
@@ -34,6 +37,10 @@ pooljson() {
 # D2D_ADMIT=ok|busy forces the answer (tests). Window D2D_ADMIT_WINDOW seconds (default 10).
 admit() {
 	case ${D2D_ADMIT:-} in ok) return 0 ;; busy) echo "forced busy" ; return 1 ;; esac
+	if [ -n "$DARWIN" ]; then
+		_m=$("$(dirname "$0")/mac/capacity-mac.sh" --add 1 --quiet 2>&1) || { echo " $_m;"; return 1; }
+		return 0
+	fi
 	load1=${D2D_LOAD1:-$(cut -d' ' -f1 /proc/loadavg)}
 	w=${D2D_ADMIT_WINDOW:-10}
 	a=$(grep '^cpu ' /proc/stat); sleep "$w"; b=$(grep '^cpu ' /proc/stat)
@@ -87,7 +94,7 @@ case $want in ''|[0-9]*) ;; *) echo "d2dslot: bad slot $want" >&2; exit 2 ;; esa
 # group under agentrun.sh (next to this script, ship both), so killing it, a TTL (-t SECS) or an agentreap leaves no child
 # and no held lock behind. Registry agent name: $D2D_AGENT (default "slot").
 if [ -z "${D2D_UNDER_AGENTRUN:-}" ]; then
-	ar=$(dirname "$0")/agentrun.sh
+	ar=$(dirname "$0")/agentrun.sh; [ -z "$DARWIN" ] || ar=$(dirname "$0")/macshims/agentrun-mac.sh
 	if [ -x "$ar" ]; then
 		exec "$ar" "${D2D_AGENT:-slot}" ${ttl:+--ttl "$ttl"} -- env D2D_UNDER_AGENTRUN=1 "$0" run ${want:+-n "$want"} -w "$wait" -- "$@"
 	fi
@@ -117,7 +124,7 @@ while :; do
 		[ $rc = 99 ] || exit $rc
 	done
 	if [ "$(date +%s)" -ge "$deadline" ]; then
-		[ -z "$busy" ] || echo "d2dslot: host busy$(case $busy in *"(load)"*) echo " (load)";; esac), slot >= $FREE_SLOTS refused:$busy" >&2
+		if [ -n "$busy" ]; then lt=; case $busy in *"(load)"*) lt=" (load)" ;; esac; echo "d2dslot: host busy$lt, slot >= $FREE_SLOTS refused:$busy" >&2; fi
 		echo "d2dslot: no free slot within ${wait}s" >&2; exit 75
 	fi
 	sleep 2
