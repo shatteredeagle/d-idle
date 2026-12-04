@@ -252,6 +252,7 @@ func (p *Proc) launch(s d2dinput.Spec) error {
 			}
 		}
 		cmd.Env = append(cmd.Env, "XDG_CONFIG_HOME="+p.Home+"/config", "XDG_DATA_HOME="+p.Home+"/data")
+		cmd.Env = append(cmd.Env, platformUserDirEnv(p.Home)...)
 	}
 	if p.Log != nil {
 		cmd.Stdout, cmd.Stderr = p.Log, p.Log
