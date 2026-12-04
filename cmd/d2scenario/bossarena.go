@@ -758,13 +758,13 @@ func applyRunner(a *Attempt, path string, wantWorn bool) {
 			Kind string `json:"kind"`
 			OK   bool   `json:"ok"`
 		} `json:"asserts"`
-		WornStartOK *bool    `json:"worn_start_ok"`
+		WornStartOK *bool `json:"worn_start_ok"`
 		WornStart   []struct {
 			Slot int    `json:"slot"`
 			Code string `json:"code"`
 		} `json:"worn_start"`
-		Tags        []string `json:"tags"`
-		Prov        struct {
+		Tags []string `json:"tags"`
+		Prov struct {
 			BotSHA string  `json:"bot_sha256"`
 			D2DSHA string  `json:"d2d_sha256"`
 			Load1  float64 `json:"load1"`
