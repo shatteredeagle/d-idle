@@ -126,6 +126,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
+GLOSSARY.md  credit-runner  govlabels
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -155,9 +156,13 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch-cap.json  credit-runner  govlabels
+data/darklaunch/  credit-runner  govlabels
+data/seeds/  credit-runner  govlabels
 docs/away-drill.md  live-agent  awaydrill
 docs/backlog-howto.md  credit-runner  knobrule
 docs/contracts/decision-queue.md  credit-runner  qqueue
+docs/decisions.md  credit-runner  govlabels
 docs/decisions.md  credit-runner  knobrule
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -212,7 +217,9 @@ docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
+docs/process/dark-launch.md  credit-runner  govlabels
 docs/process/fast-lane.md  credit-runner  knobrule
+docs/process/labels-and-claims.md  credit-runner  govlabels
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/threshold-governance.md  credit-runner  knobrule
 docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesign
