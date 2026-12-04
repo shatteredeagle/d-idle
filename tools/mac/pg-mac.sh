@@ -1,7 +1,7 @@
 #!/bin/bash
 # Proving Ground entry on a Mac mini (card maclab, docs/process/mac-lab.md). Runs ON the Mac (bash 3.2, BSD tools), normally started
 # by tools/labmac.sh through labrun from the mirrored tree; can also be run by hand from a checkout on the Mac.
-#   tools/mac/pg-mac.sh [--ttl SECS] [--sc NAME] KIND [flags of the runner]
+#   tools/mac/pg-mac.sh [--ttl SECS] [--sc NAME] [--env K=V]... KIND [flags of the runner]
 #   KIND run        tools/provingground/run.sh (d2scenario run); -dir is set from --sc NAME (rows in ~/maclab/sc/NAME) unless given
 #        bossarena  tools/provingground/bossarena.sh (cells one after the other)
 #        staged     tools/provingground/staged.sh CLASS SEED (chain dir ~/maclab/chains/chain-<class>-<seed>, resumes)
@@ -46,6 +46,7 @@ while [ $# -gt 0 ]; do
 	case $1 in
 	--ttl) ttl=${2:-}; shift 2 ;;
 	--sc) sc=${2:-}; shift 2 ;;
+	--env) export "${2:?--env K=V}"; shift 2 ;; # e.g. D2SCEN_STOP_AFTER_SPLIT=andariel (the run then ends and writes results.json)
 	*) break ;;
 	esac
 done

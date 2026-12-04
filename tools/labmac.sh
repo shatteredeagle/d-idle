@@ -1,6 +1,6 @@
 #!/bin/bash
 # Remote dispatch of Proving Ground lab jobs to the Mac minis (card maclab, docs/process/mac-lab.md). Runs on the dev host / any agent box.
-#   tools/labmac.sh run [--host m4|m1] [--ttl SECS] [--sc DIR] KIND [runner flags]    one detached job; prints the job id
+#   tools/labmac.sh run [--host m4|m1] [--ttl SECS] [--sc DIR] [--env K=V]... KIND [runner flags]    one detached job; prints the job id
 #        KIND run | bossarena | staged   (tools/provingground/{run,bossarena,staged}.sh on the Mac, flags as there)
 #        --sc DIR   a local scenario dir (rows) copied to the Mac and passed as -dir
 #   tools/labmac.sh status [--host H]    capacity line, running lab processes, recent jobs
@@ -22,12 +22,13 @@ mirror() { echo "labrun/$(hostname -s)/${repo#$HOME/}"; }
 cmd=${1:-}; [ $# -gt 0 ] && shift
 case $cmd in
 run)
-	ttl= sc=
+	ttl= sc= envs=
 	while [ $# -gt 0 ]; do
 		case $1 in
 		--host) host=${2:-}; shift 2 ;;
 		--ttl) ttl=${2:-}; shift 2 ;;
 		--sc) sc=${2:-}; shift 2 ;;
+		--env) envs="$envs --env $(printf '%q' "${2:-}")"; shift 2 ;;
 		*) break ;;
 		esac
 	done
@@ -41,7 +42,7 @@ run)
 		scname=$(basename "$sc")
 		rssh "mkdir -p maclab/sc/$scname" && rsync -a --delete "$sc/" "$ssh:maclab/sc/$scname/" || { echo "labmac: copying $sc failed" >&2; exit 4; }
 	fi
-	inner="tools/mac/pg-mac.sh"; [ -z "$ttl" ] || inner="$inner --ttl $ttl"; [ -z "$scname" ] || inner="$inner --sc $scname"
+	inner="tools/mac/pg-mac.sh"; [ -z "$ttl" ] || inner="$inner --ttl $ttl"; [ -z "$scname" ] || inner="$inner --sc $scname"; inner="$inner$envs"
 	for a in "$@"; do inner="$inner $(printf '%q' "$a")"; done
 	jid=$(labrun "$lh" --detach --no-pull -- "$inner" | tail -1) || exit 4
 	case $jid in 20*) ;; *) echo "labmac: labrun did not give a job id: $jid" >&2; exit 4 ;; esac
