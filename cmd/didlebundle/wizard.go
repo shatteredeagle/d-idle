@@ -98,6 +98,30 @@ func planClassIDs(plan fs.FS) (map[string]bool, error) {
 	return have, nil
 }
 
+// macOS has no standard install of 1.14d: the user brings a copied folder or a Wine wrapper's prefix (S, U: no Mac
+// checked). Desktop, Documents and Downloads are not probed on purpose: reading them raises a privacy prompt before the
+// user chose anything (docs/standalone-macos.md).
+var (
+	darwinInstallDirs = []string{"/Applications/Diablo II", "/Applications/Games/Diablo II"}
+	darwinHomeDirs    = [][]string{{"Applications", "Diablo II"}, {"Games", "Diablo II"}, {"Diablo II"}}
+)
+
+// darwinGlobDirs are patterns (a bottle or a mounted drive has a variable name); matches that exist are candidates.
+func darwinGlobDirs(home string) []string {
+	g := []string{"/Volumes/*/Diablo II"}
+	if home != "" {
+		for _, bottles := range []string{
+			"Library/Containers/com.isaacmarovitz.Whisky/Bottles", // Whisky
+			"Library/Application Support/CrossOver/Bottles",       // CrossOver
+		} {
+			for _, pf := range []string{"Program Files (x86)", "Program Files"} {
+				g = append(g, filepath.Join(home, bottles, "*", "drive_c", pf, "Diablo II"))
+			}
+		}
+	}
+	return g
+}
+
 // CandidateDirs are the places a classic Diablo II install usually is (S: the installer's default folders and the
 // usual Wine and Lutris prefixes; U: not checked on a clean machine of each kind). Only existing folders are used.
 func CandidateDirs(goos, home string) []string {
@@ -109,9 +133,15 @@ func CandidateDirs(goos, home string) []string {
 			c = append(c, b+`\Diablo II`)
 		}
 	case "darwin":
-		c = append(c, "/Applications/Diablo II")
+		c = append(c, darwinInstallDirs...)
 		if home != "" {
-			add(home, "Applications", "Diablo II")
+			for _, p := range darwinHomeDirs {
+				add(append([]string{home}, p...)...)
+			}
+		}
+		for _, g := range darwinGlobDirs(home) {
+			m, _ := filepath.Glob(g)
+			c = append(c, m...)
 		}
 	default:
 		if home != "" {

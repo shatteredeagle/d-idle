@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "heldout.json")
+p = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "heldout.json")
 d = json.load(open(p))
 bad = []
 seeds = d.get("seeds")

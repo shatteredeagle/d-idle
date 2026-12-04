@@ -99,8 +99,8 @@ func TestNotifyCommandPerPlatform(t *testing.T) {
 	if len(env) != 2 || !strings.HasPrefix(env[0], "DIDLE_NOTE_TITLE=") || !strings.Contains(env[0], "$(Get-Date)") {
 		t.Errorf("windows env %v", env)
 	}
-	if _, _, _, ok := notifyCommand("darwin", look, "t", "b"); ok {
-		t.Error("darwin sends")
+	if _, _, _, ok := notifyCommand("freebsd", look, "t", "b"); ok {
+		t.Error("freebsd sends")
 	}
 	if got := clip(strings.Repeat("é", 100), 10); len([]rune(got)) != 10 {
 		t.Errorf("clip %q", got)

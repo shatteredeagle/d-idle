@@ -23,6 +23,8 @@ owns:
   - "tools/provingground/scenarios/readycombat.json"
   - "tools/provingground/readycombat_stats.py"
   - "tools/provingground/readycombat.sh"
+  - "tools/provingground/scenarios/tiers.json"
+  - "internal/scenario/skillid_test.go"
   - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []

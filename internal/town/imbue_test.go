@@ -249,3 +249,53 @@ func TestImbueProofAcceptsTheItemInHand(t *testing.T) {
 		}
 	}
 }
+
+// pickedCode runs Imbue for a class with the given worn weapon and pack items, and returns the base of the imbued one.
+func imbuePicks(t *testing.T, class d2.Class, wornWeapon string, pack ...string) string {
+	t.Helper()
+	r := charsiRig(t)
+	r.W.Player.Class = class
+	if wornWeapon != "" {
+		r.W.Add(wornWeapon, d2.ContEquipment, 0, 0).Item.Body = d2.BodyRHand
+	}
+	ids := map[uint32]string{}
+	for i, code := range pack {
+		ids[packItem(r, code, d2.QualityNormal, i*2, 0).ID] = code
+	}
+	rep, err := r.T.Imbue(context.Background(), town.ImbueWant{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("%s: %s", rep.Name, rep.Why)
+	for id, code := range ids {
+		if packBy(r, id).Item.Quality == d2.QualityRare {
+			return code
+		}
+	}
+	t.Fatal("nothing imbued")
+	return ""
+}
+
+// The weakest worn slot used to win (Chain Boots in the first earned Smith run): the slot weights of
+// plandata imbue-slots.json now put the weapon (attack classes) and body armor first.
+func TestImbueFavoursWeaponOrBodyArmorNotBoots(t *testing.T) {
+	geartest.Need(t)
+	if got := imbuePicks(t, d2.Paladin, "dgr", "lbt", "ssd"); got != "ssd" {
+		t.Errorf("paladin imbued %s, want the sword", got)
+	}
+	if got := imbuePicks(t, d2.Sorceress, "", "lbt", "wnd"); got != "wnd" {
+		t.Errorf("sorceress imbued %s, want the wand", got)
+	}
+}
+
+func TestImbueSlotWeightsTable(t *testing.T) {
+	for _, class := range []string{"sorceress", "paladin"} {
+		w, err := plandata.ImbueSlotWeights(class)
+		if err != nil || w["boots"] >= w["torso"] || w["boots"] >= w["weapon"] {
+			t.Errorf("%s: %v %v", class, w, err)
+		}
+	}
+	if w, err := plandata.ImbueSlotWeights("monk"); err != nil || w != nil {
+		t.Errorf("a class without a row weighs every slot 1: %v %v", w, err)
+	}
+}

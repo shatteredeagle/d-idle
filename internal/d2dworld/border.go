@@ -142,15 +142,25 @@ func linkedHypotheses(own Placement, n Near) []Placement {
 		return Placement{Level: n.Level, X: own.X + n.DX, Y: own.Y + n.DY, W: w, H: h}
 	}
 	var out []Placement
+	// along: a neighbour that starts before our origin on the other axis may reach past our far edge too (its size is not
+	// known), so the placement covers our whole extent on that axis: seed 208 (V lab, Outer Cloister 27 with the Barracks 28 at
+	// offset 56,-21, size 60x56) lies EAST and covers rows 0..35 of 40, the real gate is on row 28, but the "equal height"
+	// reading ended at row 19 and the east strip scan saw no cell (card navsweep).
+	along := func(own, off int) int {
+		if off < 0 {
+			return own - off
+		}
+		return own
+	}
 	switch {
 	case n.DY < 0 && n.DX > -own.W && n.DX < own.W: // above
-		out = append(out, at(own.W, -n.DY))
+		out = append(out, at(along(own.W, n.DX), -n.DY))
 	case n.DY == own.H && n.DX > -own.W && n.DX < own.W: // below
-		out = append(out, at(own.W, own.H))
+		out = append(out, at(along(own.W, n.DX), own.H))
 	case n.DX < 0 && n.DY > -own.H && n.DY < own.H: // left
-		out = append(out, at(-n.DX, own.H))
+		out = append(out, at(-n.DX, along(own.H, n.DY)))
 	case n.DX == own.W && n.DY > -own.H && n.DY < own.H: // right
-		out = append(out, at(own.W, own.H))
+		out = append(out, at(own.W, along(own.H, n.DY)))
 	case n.DX == own.W && n.DY <= -own.H: // right, taller than we are
 		out = append(out, at(own.W, own.H-n.DY))
 	case n.DY == own.H && n.DX <= -own.W: // below, wider than we are

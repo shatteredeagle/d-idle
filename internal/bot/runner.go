@@ -234,6 +234,7 @@ type Runner struct {
 	questTravel    atomic.Bool                  // a quest step is walking: a border-loop ban does not stop it (staletarget.go)
 	inTown         atomic.Bool                  // the hero stands in a town area (observe.go): the roam coverage is not read there
 	farmOff        string                       // why the farm loop is off for this session (mu)
+	playerHandIn   atomic.Bool                  // the player's own hand-in tap is being served (boardHandIn): the reward hold is lifted for it
 	bossRun        atomic.Bool                  // a boss script is running (Deps.Task.Boss): routine town trips wait, the guard's re-plan cancels are off
 	chores         choreWatch                   // a town chore is running (townguard.go)
 	backField      choreWatch                   // the leg back to the field is running (townguard.go)

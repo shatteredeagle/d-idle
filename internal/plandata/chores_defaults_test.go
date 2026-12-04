@@ -53,3 +53,15 @@ func TestChoresErrorsNameTheCause(t *testing.T) {
 		}
 	}
 }
+
+func TestImbueSlotsAllClassesParse(t *testing.T) {
+	for _, c := range sevenClasses {
+		w, err := ImbueSlotWeights(c)
+		if err != nil || len(w) != len(SlotNames) {
+			t.Errorf("%s: %d weights, %v", c, len(w), err)
+		}
+	}
+	if _, err := ParseImbueSlots([]byte(`{"version":1,"classes":{"x":{"feet":1}}}`)); err == nil {
+		t.Error("an unknown slot must be an error")
+	}
+}

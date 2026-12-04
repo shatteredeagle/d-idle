@@ -8,6 +8,18 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- readycombat: tiers rows, Barbarian skill ids in the class check, merge main <!--sg:agent/readycombat-->
+- Merge origin/main into readyarb <!--sg:agent/readyarb-->
+- Merge branch 'main' into navsweep <!--sg:agent/navsweep-->
+- Merge branch 'main' into macrelease <!--sg:agent/macrelease-->
+- Merge branch 'main' into runresults <!--sg:agent/runresults-->
+- Merge branch 'main' into sorcstats <!--sg:agent/sorcstats-->
+- Merge branch 'main' into potionstock <!--sg:agent/potionstock-->
+- imbueslot: weigh the Smith imbue slot choice by class <!--sg:agent/imbueslot-->
+- Merge origin/main into macengine <!--sg:agent/macengine-->
+- Merge branch 'main' into govleft <!--sg:agent/govleft-->
+- Merge branch 'main' into adaptsave <!--sg:agent/adaptsave-->
+- Merge branch 'main' into macgo <!--sg:agent/macgo-->
 - Merge origin/main into govtools <!--sg:agent/govtools-->
 - Merge branch 'main' into recert <!--sg:agent/recert-->
 - Merge branch 'main' into splitrestore <!--sg:agent/splitrestore-->

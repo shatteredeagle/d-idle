@@ -23,6 +23,23 @@ func (t *Town) SetRewardHold(held map[int]string, note func(what, need string)) 
 	t.rh.mu.Unlock()
 }
 
+// HealHeld says whether the healer of the town act at level (a town level id) holds a quest reward for the player, so
+// a heal visit is impossible (the game pays the reward on first contact). Quiet: no log line, no status note.
+func (t *Town) HealHeld(level int) bool {
+	a := ActOfLevel(level)
+	if a == nil || len(a.Heal) == 0 {
+		return false
+	}
+	t.rh.mu.Lock()
+	defer t.rh.mu.Unlock()
+	for _, c := range a.Heal {
+		if _, h := t.rh.held[c]; !h {
+			return false
+		}
+	}
+	return true
+}
+
 // heldOut is nil when one of classes may be visited, else ErrRewardHold naming what is skipped. A vendor with a second
 // class in the list (an act with two sellers) is still used through that class.
 func (t *Town) heldOut(classes []int) error {
