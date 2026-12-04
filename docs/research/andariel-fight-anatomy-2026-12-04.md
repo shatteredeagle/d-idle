@@ -54,3 +54,10 @@ Her side (V): max life 1024 in all cells (the level 12 monster, matches the dama
 ## 7. Limits
 
 One seed, one attempt per cell (replays differ little but it is ONE sample; S bossarena-sweep section 3). The kit is the defective one of section 3. Window and dps are frame based (a frame is 5 to 6 ticks, 0.2 s), life steps of one frame can hide a potion and a hit in the same frame. `boss.retreat` was left at the default. No data or Go outside `cmd/clipstap` and `tools/clips` changed.
+
+## 8. v2 clips: overlay, graph, slow motion (re-encode only)
+
+- Tool: `python3 tools/clips/encode2.py FRAMEDIR OUTBASE LABEL [--equip TEXT] [--lead 15] [--tail 25] [--scale 0.8]` writes OUTBASE.mp4 (starts 3 s before her first lost life, 5 fps = 1x), OUTBASE-slow.mp4 (last 10 s before the death at half speed) and OUTBASE-full.mp4 (15 s lead). Output is `clips/out2/<cell>-v2*.mp4` plus its index.md, about 0.3 to 1.8 MB each.
+- Overlay: her screen position is columns 3 and 4 of the `monsters` row; valid only inside 800x600 and within 120 px of the last valid one, gaps up to 15 frames are interpolated (orange "est."), otherwise a red bar "BOSS HERE: off screen / behind pillar". Strip: label (CHEATED/IMPOSSIBLE kept), fight time, both lives, equipment line from the bot's "worn at zone entry" log, and a graph of hero and boss life percent with a cursor.
+- Finding (V): in all 8 cells the first frames show the character stat panel in the PICTURE while the state line says closed from frame 3 on (`character_panel=0`; frames 1 and 2 show `inventory=1 panel_tab=3`, the setup's self-check point dump). In Sorceress 14 the pull is at frame 9, so the whole fight sits under a stale panel whose numbers (life 144, damage 1-2) do not match the live state (130, 1-5): the picture lags. The ring is switched off in frames that still show it. The tap does not open the panel (it sends screenshot, state, monsters only).
+- The Sorceress 18 and 20 cells are VOID (boss never attempted; gate_torso, gate_potions, gate_level held the board back; the arena row sets goal `boss:` with no start tap, so the board gate decides; the earlier sweeps passed the gate and logged `boss run` lines).
