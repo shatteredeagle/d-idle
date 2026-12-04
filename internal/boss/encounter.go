@@ -225,6 +225,28 @@ func CorpseRetrieveOn(bossName string, h Hero) bool {
 	return err == nil && ok && e.Enabled && e.CorpseRetrieve
 }
 
+// CorpseRetrieveAt is CorpseRetrieveOn for a death inside the arena of a boss row (any killer: the crowd at the lair door
+// kills as often as the boss does, V clips of card bossbehaviour): the hero's row for the boss whose stage area is area.
+func CorpseRetrieveAt(area int, h Hero) bool {
+	if area <= 0 {
+		return false
+	}
+	if _, err := Encounters(); err != nil {
+		return false
+	}
+	seen := map[string]bool{}
+	for _, e := range encAll {
+		if e.Stage.Area != area || seen[e.Boss] {
+			continue
+		}
+		seen[e.Boss] = true
+		if r, ok, err := pickEncounter(e.Boss, h); err == nil && ok && r.Enabled && r.CorpseRetrieve {
+			return true
+		}
+	}
+	return false
+}
+
 // encounter picks the enabled row for the script and hero, nil when none; a broken data file is noted and ignored.
 func (r *runner) encounter(h Hero) *Encounter {
 	e, ok, err := pickEncounter(r.s.Name, h)

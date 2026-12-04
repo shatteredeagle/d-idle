@@ -279,6 +279,7 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 		r.e.Log.Info("corpse: skipped (nothing on it)", "area", rec.area)
 		return false, "corpse skipped (nothing on it)"
 	}
+	bossRow := r.bossCorpseWanted(src.Killer, rec.area, snap)
 	switch {
 	case r.cfg.Hardcore:
 		return false, "hardcore: no corpse policy yet"
@@ -290,11 +291,11 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 		return false, "no corpse in the field"
 	case worth <= 0:
 		return false, "corpse holds nothing"
-	case src.KillerBoss && !r.bossCorpseWanted(src.Killer, snap):
+	case src.KillerBoss && !bossRow:
 		return false, "killed by a boss"
 	case r.banned(rec.area):
 		return false, "area avoided after a death spiral"
-	case r.areaGuardWhy(snap, rec.area) != "":
+	case !bossRow && r.areaGuardWhy(snap, rec.area) != "": // a boss row's corpse run follows the restock chores, which fill the kit the guard reads
 		r.e.Log.Info(fmt.Sprintf("corpse: skipped (guarded area %d)", rec.area), "area", rec.area, "why", r.areaGuardWhy(snap, rec.area))
 		return false, "route guard closed (" + r.areaGuardWhy(snap, rec.area) + ")"
 	case r.crowdSpotAgain(src, rec.rec.Time):
@@ -318,12 +319,12 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 
 // bossCorpseWanted: the encounter row of the boss that killed the hero says to go back for the corpse (data, card
 // bossbehaviour; knob boss.behaviour 0 keeps the old "killed by a boss: leave it" rule).
-func (r *Runner) bossCorpseWanted(killer string, snap *d2.Snapshot) bool {
+func (r *Runner) bossCorpseWanted(killer string, area int, snap *d2.Snapshot) bool {
 	if r.e.Tune.Boss.Behaviour == 0 || snap == nil || snap.Player == nil {
 		return false
 	}
 	h := boss.Hero{Class: strings.ToLower(snap.Player.Class.String()), Melee: MeleeTank(snap.Player.Class)}
-	return boss.CorpseRetrieveOn(killer, h)
+	return boss.CorpseRetrieveOn(killer, h) || boss.CorpseRetrieveAt(area, h)
 }
 
 // finishRecovery runs once the character is alive again: decide on the corpse, restock (poverty mode when the gear
