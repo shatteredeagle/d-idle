@@ -1,10 +1,11 @@
 ---
 id: TASK-1612
 title: 'navsweep2: Outer Cloister west gap door, Andariel route sweep 2'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T05:52:00Z'
+updated_date: '2026-12-04T08:13:00Z'
 labels:
   - bot
   - bot-fix
