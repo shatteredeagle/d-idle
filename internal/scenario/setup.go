@@ -278,7 +278,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		gearN, gearLabel = len(gs), label
 		tags[gearTierTag] = true
 		for _, m := range t.Stats {
-			statTags = append(statTags, fmt.Sprintf("%s%d%s>%s", StatMoveTagPrefix, m.Points, m.From, m.To))
+			statTags = append(statTags, fmt.Sprintf("%s%s>=%d", StatMoveTagPrefix, m.To, m.Min))
 		}
 	}
 	for _, w := range p.Worn {

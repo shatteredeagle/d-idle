@@ -45,13 +45,14 @@ type KitItem struct {
 	Count int    `json:"count"`
 }
 
-// StatMove moves Points attribute points From one attribute To another (str, dex, vit, ene), the per-level stat total
-// unchanged: a tier whose body armour needs more Strength than the plan has says so as data (owner decision 2026-12-03).
-// It is a ledgered SETUP stat write before the run start and keeps the label SETUP-EQUIPPED, with the move in the tag.
+// StatMove raises the base attribute To to at least Min by moving the shortfall from the attribute From (str, dex, vit,
+// ene), the per-level stat total unchanged: a tier whose body armour needs more Strength than the hero has says so as data
+// (owner decision 2026-12-03). It is a ledgered SETUP stat write before the run start, none when the hero already has Min,
+// and keeps the label SETUP-EQUIPPED; the tag records the need and the points actually moved.
 type StatMove struct {
-	From   string `json:"from"`
-	To     string `json:"to"`
-	Points int    `json:"points"`
+	From string `json:"from"`
+	To   string `json:"to"`
+	Min  int    `json:"min"`
 }
 
 // StatIDs maps the attribute names of a StatMove to the stat ids of stats.txt (str 0, ene 1, dex 2, vit 3).
@@ -107,8 +108,8 @@ func LoadGearTierFile(class string) (GearTierFile, error) {
 		for _, m := range t.Stats {
 			_, okF := StatIDs[m.From]
 			_, okT := StatIDs[m.To]
-			if !okF || !okT || m.From == m.To || m.Points < 1 || m.Points > 10 {
-				return GearTierFile{}, fmt.Errorf("gear tiers %s/%s: bad stat move %+v (from and to one of str, dex, vit, ene, different, 1 to 10 points)", class, name, m)
+			if !okF || !okT || m.From == m.To || m.Min < 1 || m.Min > 200 {
+				return GearTierFile{}, fmt.Errorf("gear tiers %s/%s: bad stat move %+v (from and to one of str, dex, vit, ene, different, a minimum of 1 to 200)", class, name, m)
 			}
 		}
 		for _, k := range t.Kit {
@@ -156,8 +157,8 @@ func (t GearTier) inTier(w WornItem) bool {
 func (t GearTier) gearSeeds(label string, reason func(string) string) []Seed {
 	var out []Seed
 	for _, m := range t.Stats {
-		out = append(out, Seed{Kind: SeedStat, StatFrom: StatIDs[m.From], StatTo: StatIDs[m.To], Points: m.Points,
-			Reason: reason(fmt.Sprintf("gear tier %s: move %d attribute points from %s to %s (stat total unchanged, within the per-level budget)", label, m.Points, m.From, m.To))})
+		out = append(out, Seed{Kind: SeedStat, StatFrom: StatIDs[m.From], StatTo: StatIDs[m.To], Points: m.Min,
+			Reason: reason(fmt.Sprintf("gear tier %s: %s at least %d, the shortfall moved from %s (stat total unchanged, within the 5 points per level budget)", label, m.To, m.Min, m.From))})
 	}
 	for _, it := range t.Items {
 		out = append(out, Seed{Kind: SeedWorn, Code: it.Code, Slot: BodySlot[it.Slot], SlotName: it.Slot, Give: GiveLine(it.Code, it.Quality, false),
@@ -237,7 +238,7 @@ func (t GearTier) CompareWorn(read []WornRead) []string {
 // the end of the run to match the table too; otherwise (mismatch, or not read) the run only "started in" the kit.
 func EquippedSentence(what string, tags []string, wornAtEndOK *bool) string {
 	if mv := StatMoveOf(tags); mv != "" {
-		what += " (setup stat move " + mv + ")"
+		what += " (setup stat: " + mv + ")"
 	}
 	if wornAtEndOK != nil && *wornAtEndOK {
 		return fmt.Sprintf("%s wearing the fixed %s kit (setup-equipped)", what, GearTierOf(tags))
@@ -245,18 +246,15 @@ func EquippedSentence(what string, tags []string, wornAtEndOK *bool) string {
 	return fmt.Sprintf("%s having started in the fixed %s kit (setup-equipped; the worn set at the end was not confirmed)", what, GearTierOf(tags))
 }
 
-// StatMoveTagPrefix starts the setup tag that records a tier's stat move: gear_stat=<n><from>><to>, for example 2ene>str.
+// StatMoveTagPrefix starts the setup tag that records a tier's stat need: gear_stat=<to>>=<min>, for example str>=12.
 const StatMoveTagPrefix = "gear_stat="
 
-// StatMoveOf returns the readable stat moves of the tags ("2 ene to str"), "" when the tier moved none.
+// StatMoveOf returns the stat needs of the tags ("str>=12"), "" when the tier has none.
 func StatMoveOf(tags []string) string {
 	var out []string
 	for _, t := range tags {
 		if v, ok := strings.CutPrefix(t, StatMoveTagPrefix); ok {
-			n := strings.TrimRight(v, "abcdefghijklmnopqrstuvwxyz>")
-			rest := strings.TrimPrefix(v, n)
-			from, to, _ := strings.Cut(rest, ">")
-			out = append(out, fmt.Sprintf("%s %s to %s", n, from, to))
+			out = append(out, v)
 		}
 	}
 	return strings.Join(out, ", ")

@@ -310,18 +310,18 @@ func TestGearTierKitHasAntidotes(t *testing.T) {
 // The Sorceress T18 tier carries the stat move and the tag; a bad move is refused.
 func TestGearTierStatMove(t *testing.T) {
 	tr, label, err := ResolveGearTier("Sorceress/T18", "Sorceress")
-	if err != nil || len(tr.Stats) != 1 || tr.Stats[0].From != "ene" || tr.Stats[0].To != "str" || tr.Stats[0].Points != 2 {
+	if err != nil || len(tr.Stats) != 1 || tr.Stats[0].From != "ene" || tr.Stats[0].To != "str" || tr.Stats[0].Min != 12 {
 		t.Fatalf("tier %v %v", tr.Stats, err)
 	}
 	seeds := tr.gearSeeds(label, func(s string) string { return s })
-	if seeds[0].Kind != SeedStat || seeds[0].StatTo != 0 || seeds[0].StatFrom != 1 {
+	if seeds[0].Kind != SeedStat || seeds[0].StatTo != 0 || seeds[0].StatFrom != 1 || seeds[0].Points != 12 {
 		t.Fatalf("the stat move must come first: %+v", seeds[0])
 	}
-	if got := StatMoveOf([]string{"SETUP-EQUIPPED", "gear_stat=2ene>str"}); got != "2 ene to str" {
+	if got := StatMoveOf([]string{"SETUP-EQUIPPED", "gear_stat=str>=12"}); got != "str>=12" {
 		t.Fatalf("StatMoveOf %q", got)
 	}
-	s := EquippedSentence("kills Andariel", []string{"gear_tier=Sorceress/T18", "gear_stat=2ene>str"}, nil)
-	if !strings.Contains(s, "2 ene to str") {
+	s := EquippedSentence("kills Andariel", []string{"gear_tier=Sorceress/T18", "gear_stat=str>=12"}, nil)
+	if !strings.Contains(s, "str>=12") {
 		t.Fatal(s)
 	}
 }

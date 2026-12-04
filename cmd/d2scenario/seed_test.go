@@ -350,19 +350,25 @@ func TestMoveStatKeepsTotal(t *testing.T) {
 	for _, tc := range []struct {
 		class string
 		attrs [4]int
-	}{{"Sorceress", [4]int{10, 25, 71, 59}}, {"Paladin", [4]int{30, 20, 60, 15}}} {
-		t.Run(tc.class, func(t *testing.T) {
+	}{{"Sorceress", [4]int{10, 25, 71, 59}}, {"Paladin", [4]int{30, 20, 60, 15}}, {"Sorceress", [4]int{12, 25, 71, 59}}} {
+		t.Run(fmt.Sprint(tc.class, tc.attrs[0]), func(t *testing.T) {
 			g := &fakeGame{attrs: tc.attrs}
-			sd := scenario.Seed{Kind: scenario.SeedStat, StatFrom: 1, StatTo: 0, Points: 2, Reason: "r"}
+			sd := scenario.Seed{Kind: scenario.SeedStat, StatFrom: 1, StatTo: 0, Points: 12, Reason: "r"}
 			do := func(line, _ string) error { _, err := g.Do(context.Background(), line); return err }
 			if err := moveStat(context.Background(), g, do, sd); err != nil {
 				t.Fatal(err)
 			}
 			want := tc.attrs
-			want[0] += 2
-			want[3] -= 2
+			if want[0] < 12 {
+				want[3] -= 12 - want[0]
+				want[0] = 12
+			}
 			if g.attrs != want {
 				t.Fatalf("attrs %v want %v", g.attrs, want)
+			}
+			before := len(g.lines)
+			if err := moveStat(context.Background(), g, do, sd); err != nil || len(g.lines) != before {
+				t.Fatalf("a hero that has the minimum gets no write: %v, %d new lines", err, len(g.lines)-before)
 			}
 			sd.Points = 99
 			if err := moveStat(context.Background(), g, do, sd); err == nil {
