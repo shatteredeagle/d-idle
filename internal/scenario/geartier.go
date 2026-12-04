@@ -45,6 +45,18 @@ type KitItem struct {
 	Count int    `json:"count"`
 }
 
+// StatMove moves Points attribute points From one attribute To another (str, dex, vit, ene), the per-level stat total
+// unchanged: a tier whose body armour needs more Strength than the plan has says so as data (owner decision 2026-12-03).
+// It is a ledgered SETUP stat write before the run start and keeps the label SETUP-EQUIPPED, with the move in the tag.
+type StatMove struct {
+	From   string `json:"from"`
+	To     string `json:"to"`
+	Points int    `json:"points"`
+}
+
+// StatIDs maps the attribute names of a StatMove to the stat ids of stats.txt (str 0, ene 1, dex 2, vit 3).
+var StatIDs = map[string]int{"str": 0, "ene": 1, "dex": 2, "vit": 3}
+
 // GearTier is one tier of one class.
 type GearTier struct {
 	Clvl  int        `json:"clvl"`
@@ -54,6 +66,8 @@ type GearTier struct {
 	// Kit is the consumables the tier is staged with after the gear (the staging clear removed the clone's own): what the
 	// Andariel kit gate checks (antidotes, a portal scroll). Data, never a Go literal.
 	Kit []KitItem `json:"kit,omitempty"`
+	// Stats are attribute moves staged before the gear (so an item that needs the moved attribute can be worn).
+	Stats []StatMove `json:"stats,omitempty"`
 }
 
 // GearTierFile is data/gearTiers/<class>.json.
@@ -89,6 +103,13 @@ func LoadGearTierFile(class string) (GearTierFile, error) {
 				return GearTierFile{}, fmt.Errorf("gear tiers %s/%s: bad item %+v (slot, 3-character code, quality, one item per slot)", class, name, it)
 			}
 			seen[it.Slot] = true
+		}
+		for _, m := range t.Stats {
+			_, okF := StatIDs[m.From]
+			_, okT := StatIDs[m.To]
+			if !okF || !okT || m.From == m.To || m.Points < 1 || m.Points > 10 {
+				return GearTierFile{}, fmt.Errorf("gear tiers %s/%s: bad stat move %+v (from and to one of str, dex, vit, ene, different, 1 to 10 points)", class, name, m)
+			}
 		}
 		for _, k := range t.Kit {
 			if !itemCode.MatchString(k.Code) || k.Count < 1 || k.Count > 10 {
@@ -134,6 +155,10 @@ func (t GearTier) inTier(w WornItem) bool {
 // wear), so a tier never needs a verb of its own.
 func (t GearTier) gearSeeds(label string, reason func(string) string) []Seed {
 	var out []Seed
+	for _, m := range t.Stats {
+		out = append(out, Seed{Kind: SeedStat, StatFrom: StatIDs[m.From], StatTo: StatIDs[m.To], Points: m.Points,
+			Reason: reason(fmt.Sprintf("gear tier %s: move %d attribute points from %s to %s (stat total unchanged, within the per-level budget)", label, m.Points, m.From, m.To))})
+	}
 	for _, it := range t.Items {
 		out = append(out, Seed{Kind: SeedWorn, Code: it.Code, Slot: BodySlot[it.Slot], SlotName: it.Slot, Give: GiveLine(it.Code, it.Quality, false),
 			Reason: reason(fmt.Sprintf("gear tier %s: %s in %s", label, it.Code, it.Slot))})
@@ -211,8 +236,28 @@ func (t GearTier) CompareWorn(read []WornRead) []string {
 // EquippedSentence is the only honest wording of a SETUP-EQUIPPED result. "wearing the fixed kit" needs the worn read at
 // the end of the run to match the table too; otherwise (mismatch, or not read) the run only "started in" the kit.
 func EquippedSentence(what string, tags []string, wornAtEndOK *bool) string {
+	if mv := StatMoveOf(tags); mv != "" {
+		what += " (setup stat move " + mv + ")"
+	}
 	if wornAtEndOK != nil && *wornAtEndOK {
 		return fmt.Sprintf("%s wearing the fixed %s kit (setup-equipped)", what, GearTierOf(tags))
 	}
 	return fmt.Sprintf("%s having started in the fixed %s kit (setup-equipped; the worn set at the end was not confirmed)", what, GearTierOf(tags))
+}
+
+// StatMoveTagPrefix starts the setup tag that records a tier's stat move: gear_stat=<n><from>><to>, for example 2ene>str.
+const StatMoveTagPrefix = "gear_stat="
+
+// StatMoveOf returns the readable stat moves of the tags ("2 ene to str"), "" when the tier moved none.
+func StatMoveOf(tags []string) string {
+	var out []string
+	for _, t := range tags {
+		if v, ok := strings.CutPrefix(t, StatMoveTagPrefix); ok {
+			n := strings.TrimRight(v, "abcdefghijklmnopqrstuvwxyz>")
+			rest := strings.TrimPrefix(v, n)
+			from, to, _ := strings.Cut(rest, ">")
+			out = append(out, fmt.Sprintf("%s %s to %s", n, from, to))
+		}
+	}
+	return strings.Join(out, ", ")
 }

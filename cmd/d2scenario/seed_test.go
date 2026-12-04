@@ -26,9 +26,10 @@ type fakeGame struct {
 	next    int
 	items   []*fakeItem
 	lines   []string
-	dupes   bool // every give of a code rolls the same bytes
-	noEquip bool // the equip verb answers ok and does nothing
-	noGive  bool // the give verb answers ok and creates nothing
+	dupes   bool   // every give of a code rolls the same bytes
+	noEquip bool   // the equip verb answers ok and does nothing
+	noGive  bool   // the give verb answers ok and creates nothing
+	attrs   [4]int // base str, dex, vit, ene (`dump stats`); debug stat 0..3 writes them
 }
 
 type fakeItem struct {
@@ -66,6 +67,9 @@ func (g *fakeGame) Do(_ context.Context, line string) (*d2dctl.Reply, error) {
 			}
 		}
 		g.items = append(g.items, it)
+	case len(f) == 4 && f[0] == "debug" && f[1] == "stat" && f[2] >= "0" && f[2] <= "3":
+		v, _ := strconv.Atoi(f[3])
+		g.attrs[map[string]int{"0": 0, "2": 1, "3": 2, "1": 3}[f[2]]] = v
 	case len(f) == 3 && f[0] == "item" && f[1] == "vault":
 		id, _ := strconv.Atoi(f[2])
 		for i, it := range g.items {
@@ -84,6 +88,8 @@ func (g *fakeGame) Do(_ context.Context, line string) (*d2dctl.Reply, error) {
 	}
 	return &d2dctl.Reply{Rest: "ok"}, nil
 }
+
+func (g *fakeGame) BaseAttrs(context.Context) ([4]int, bool, error) { return g.attrs, true, nil }
 
 func (g *fakeGame) Step(context.Context, int) (d2dctl.ClockInfo, error) {
 	return d2dctl.ClockInfo{}, nil
@@ -334,6 +340,33 @@ func TestApplySeedsGearTierClearsThePackFirst(t *testing.T) {
 			lf, _ := os.ReadFile(ledger)
 			if !strings.Contains(string(lf), "empty the pack") {
 				t.Errorf("ledger lacks the clear reason:\n%s", lf)
+			}
+		})
+	}
+}
+
+// A tier stat move writes the two attributes (ledgered verbs) and keeps the stat total, for two classes.
+func TestMoveStatKeepsTotal(t *testing.T) {
+	for _, tc := range []struct {
+		class string
+		attrs [4]int
+	}{{"Sorceress", [4]int{10, 25, 71, 59}}, {"Paladin", [4]int{30, 20, 60, 15}}} {
+		t.Run(tc.class, func(t *testing.T) {
+			g := &fakeGame{attrs: tc.attrs}
+			sd := scenario.Seed{Kind: scenario.SeedStat, StatFrom: 1, StatTo: 0, Points: 2, Reason: "r"}
+			do := func(line, _ string) error { _, err := g.Do(context.Background(), line); return err }
+			if err := moveStat(context.Background(), g, do, sd); err != nil {
+				t.Fatal(err)
+			}
+			want := tc.attrs
+			want[0] += 2
+			want[3] -= 2
+			if g.attrs != want {
+				t.Fatalf("attrs %v want %v", g.attrs, want)
+			}
+			sd.Points = 99
+			if err := moveStat(context.Background(), g, do, sd); err == nil {
+				t.Fatal("moving more points than the stat holds must fail")
 			}
 		})
 	}

@@ -251,6 +251,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		tags["object"] = true
 	}
 	var gearN int
+	var statTags []string
 	gearLabel := ""
 	if p.GearTier != "" {
 		t, label, err := ResolveGearTier(p.GearTier, class)
@@ -276,6 +277,9 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		su.Seeds = append(su.Seeds, gs...)
 		gearN, gearLabel = len(gs), label
 		tags[gearTierTag] = true
+		for _, m := range t.Stats {
+			statTags = append(statTags, fmt.Sprintf("%s%d%s>%s", StatMoveTagPrefix, m.Points, m.From, m.To))
+		}
 	}
 	for _, w := range p.Worn {
 		if p.GearTier != "" {
@@ -357,6 +361,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	}
 	sort.Strings(names)
 	su.Tags = append(su.Tags, names...)
+	su.Tags = append(su.Tags, statTags...)
 	return su, nil
 }
 
@@ -408,6 +413,7 @@ const (
 	SeedVault = "vault"
 	SeedKit   = "kit"   // a consumable of the tier's kit, given into the pack and not worn
 	SeedClear = "clear" // `debug clearinv` before the gear gives (Give holds the line)
+	SeedStat  = "stat"  // an attribute move of the tier (StatFrom, StatTo, Points), read from the live base attributes
 )
 
 // Seed is one ordered step of the seeding: give the item, find its unit id, then wear it (worn) or take it into the vault.
@@ -418,6 +424,9 @@ type Seed struct {
 	Slot     int    `json:"slot,omitempty"`
 	SlotName string `json:"slot_name,omitempty"`
 	Pin      bool   `json:"pin,omitempty"`
+	StatFrom int    `json:"stat_from,omitempty"`
+	StatTo   int    `json:"stat_to,omitempty"`
+	Points   int    `json:"points,omitempty"`
 	Unid     bool   `json:"unid,omitempty"`
 	Bare     bool   `json:"bare,omitempty"` // vault seed: store the record without held affixes
 	Sealed   string `json:"sealed,omitempty"`
