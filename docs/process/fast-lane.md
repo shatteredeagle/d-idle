@@ -22,7 +22,7 @@ Owner goal: when the owner asks for a feature or a bug is found, it is built and
 
 When unsure, ask in the report; the coordinator picks. A fix for a bug found live ships on unless one of the dark reasons applies.
 
-A change with no new knob needs no ledger row, no flip and no cap budget (V: grep of `tools/ci/check.sh`, `tools/ci/ownscheck.py`, `tools/ci/knobbudget.py`, `tools/backlog/check.py` and the ops merge tools on 2026-11-28: the ledger is required only for a default-0 knob marked `[dark-launch]`). A NEW knob still counts against the knob budget (`knob_net`, [threshold-governance.md](threshold-governance.md)); a ship-on change that needs a tunable gives it a working non-zero default, without the marker.
+A change with no new knob needs no ledger row, no flip and no cap budget (V: grep of `tools/ci/check.sh`, `tools/ci/ownscheck.py`, `tools/ci/knobbudget.py`, `tools/backlog/check.py` and the ops merge tools on 2026-11-28: the ledger is required only for a default-0 knob marked `[dark-launch]`). A NEW knob is reported by the knob budget (information only, [threshold-governance.md](threshold-governance.md)) and needs a default, a test and a graduation plan; a ship-on change that needs a tunable gives it a working non-zero default, without the marker.
 
 ## Ship-on checklist (the card and PR)
 

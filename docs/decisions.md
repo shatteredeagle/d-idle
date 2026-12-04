@@ -167,3 +167,4 @@ Source: [research/direction-review.md](research/direction-review.md) section 9; 
 - 2026-12-02 (user, no ADR): the Electron tray app is retired (`apps/desktop-electron`, TASK-265, TASK-289, TASK-290; [desktop-electron](desktop-electron.md)); the stand-alone bundle ([ADR 0032](adr/0032-standalone-app.md)) replaces Docker as the main install, and a Go tray companion is planned ([tray plan](research/tray-monitoring-plan-2026-12-02.md)).
 - 2026-12-02 (user, no ADR): the nightly alarm uses the status page and needs-you only, no phone webhook.
 - 2026-12-02 (user, no ADR): Paladin and Sorceress are developed in parallel.
+- 2026-12-03 (user, no ADR): the `knob_net: owner-ok` requirement is dropped; the knob budget is a report only, a new knob still needs a default, a test and a graduation plan, and knob count is reviewed in the weekly review ([threshold-governance](process/threshold-governance.md)).
