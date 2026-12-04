@@ -55,6 +55,12 @@ type arenaParams struct {
 	// at 10 (V smoke: `item equip: requirements level, strength or dexterity too low`). The value is data of the sweep, not a class check.
 	Strength int    `json:"strength,omitempty"`
 	Build    string `json:"build,omitempty"` // leveler table by name (trigger.build), "" = the class default
+	// FromTown starts the hero in town with the board's Start tap on the boss chunk: the boss run itself walks to the boss, clears
+	// the door crowd, stages the portal and pulls (card bossbehaviour: a field start in the lair ends in ordinary combat before
+	// the board can start the chunk, 0 `boss run` lines). No clear_spare then: the crowd of the level is part of the fight.
+	FromTown bool `json:"from_town,omitempty"`
+	// Behaviour is "" (knob untouched), "on" or "off": knob boss.behaviour (the arms of the behaviour measurement).
+	Behaviour string `json:"behaviour,omitempty"`
 }
 
 // arenaCell is one scenario of a sweep.
@@ -102,6 +108,8 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	belt := fs.String("belt", "hp1,hp1,hp1,hp1", "belt potion codes in order (a caster: hp1,hp1,mp1,mp1)")
 	strength := fs.Int("strength", 0, "strength stat written by SETUP so the gear tier can be worn (0 leaves it; a Sorceress needs 15 for leather armor)")
 	build := fs.String("build", "", "leveler build (skill and stat table) by name, e.g. an opt-in table such as sorceress_normal30_atk; empty keeps the class default")
+	fromTown := fs.Bool("from-town", false, "start in town and let the board's Start tap run the boss (the boss run), instead of a field start at the boss")
+	behaviour := fs.String("behaviour", "", "knob boss.behaviour on or off (empty leaves it): the arms of card bossbehaviour")
 	seed := fs.Int64("seed", 11, "seed")
 	attempts := fs.Int("attempts", 3, "attempts (runs) per cell")
 	out := fs.String("out", "provingground-out/bossarena", "output directory")
@@ -113,7 +121,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	if !ok {
 		return fmt.Errorf("bossarena: no arena row for boss %q", *boss)
 	}
-	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, Build: *build}
+	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, Build: *build, FromTown: *fromTown, Behaviour: *behaviour}
 	var err error
 	if base.Merc, err = onOff(*merc, "merc"); err != nil {
 		return err
@@ -243,6 +251,12 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 	if hasRetreat {
 		knobs[arenaRetreatKnob] = boolInt(p.Retreat)
 	}
+	switch p.Behaviour {
+	case "on":
+		knobs["boss.behaviour"] = 1
+	case "off":
+		knobs["boss.behaviour"] = 0
+	}
 	pre := scenario.Pre{
 		HeroProfile: scenario.HeroPlayed, Difficulty: "normal", Start: scenario.StartField, Area: b.Area, Level: p.Level,
 		GearTier: class + "/" + p.Gear, Gold: 5000, FullLife: true, ClearSpare: strings.ToLower(b.Name),
@@ -252,6 +266,9 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		// every waypoint, so the boss script runs the way a played hero reaches it (goal `boss:` only farms the area, V smoke run).
 		Quests:    []scenario.QWord{{Record: 4, Word: 8209}, {Record: 1, Word: 1}, {Record: 2, Word: 1}},
 		Waypoints: []int{-1},
+	}
+	if p.FromTown {
+		pre.Start, pre.Area, pre.ClearSpare = scenario.StartTown, 0, ""
 	}
 	if p.Strength > 0 {
 		pre.Stats = append(pre.Stats, scenario.StatSet{Stat: 0, Value: p.Strength})

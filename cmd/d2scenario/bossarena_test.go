@@ -199,3 +199,26 @@ func TestArenaBuildFlag(t *testing.T) {
 		t.Error("a Sorceress table for a Paladin cell was accepted")
 	}
 }
+
+// -from-town starts in town (the board's Start tap runs the boss run) and -behaviour sets the knob of the arms; both classes.
+func TestArenaFromTownAndBehaviourArm(t *testing.T) {
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		for _, arm := range []string{"on", "off", ""} {
+			p := baseParams(class)
+			p.FromTown, p.Behaviour = true, arm
+			_, scs, err := arenaBuild(andy, class, 600, 1, "level", []string{"14"}, p, nil)
+			if err != nil {
+				t.Fatalf("%s: %v", class, err)
+			}
+			s := scs[0]
+			if s.Pre.Start != "town" || s.Pre.Area != 0 || s.Pre.ClearSpare != "" {
+				t.Errorf("%s: pre start %q area %d spare %q", class, s.Pre.Start, s.Pre.Area, s.Pre.ClearSpare)
+			}
+			v, has := s.Trigger.Knobs["boss.behaviour"]
+			want := map[string]any{"on": 1, "off": 0}[arm]
+			if arm == "" && has || arm != "" && v != want {
+				t.Errorf("%s arm %q: knob %v (set %v)", class, arm, v, has)
+			}
+		}
+	}
+}
