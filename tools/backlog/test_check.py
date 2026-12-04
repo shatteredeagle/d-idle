@@ -37,6 +37,18 @@ class T(unittest.TestCase):
         self.assertEqual(len(w), 1)
         self.assertIn("task-2", w[0])
 
+    def test_closing_fields_since_2026_12_04(self):
+        old = task(1, "a", "Done", extra="created_date: '2026-12-03 01:00'\nupdated_date: '2026-12-06 23:00'\n")
+        self.assertEqual(self.run_dir([old]), [])
+        new = task(1, "a", "Done", extra="created_date: '2026-12-05 00:00'\nupdated_date: '2026-12-05 01:00'\n")
+        got = self.run_dir([new])
+        self.assertEqual(len(got), 3, got)
+        ok = task(1, "a", "Verify", extra="created_date: '2026-12-05 00:00'\nupdated_date: '2026-12-06 01:00'\nresult: pytest ran\nevidence: drill x\nverified: offline\n")
+        self.assertEqual(self.run_dir([ok]), [])
+        bad = ok.replace("verified: offline", "verified: maybe")
+        self.assertTrue(any("needs verified" in x for x in self.run_dir([bad])))
+        self.assertEqual(self.run_dir([task(1, "a", "In Progress", extra="updated_date: '2026-12-05 01:00'\n")]), [])
+
     def test_lane_due_epic(self):
         ok = task(1, "a", extra="lane: next\ndue: 2026-12-01\nepic: epic-act1\n")
         self.assertEqual(self.run_dir([ok]), [])

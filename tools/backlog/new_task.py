@@ -112,6 +112,7 @@ def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None
     for k, v in (("lane", lane), ("due", due), ("epic", epic), ("ship", ship), ("evidence", evidence), ("verify", verify), ("wireframe", wireframe)):
         if v:
             out.append(f"{k}: {yaml_value(v)}")
+    out.append("verified: U")  # live|offline|U; set when the card closes (check.py needs it with result: and evidence: in Verify/Done)
     for key, vals in (("owns", owns), ("exclusive", exclusive), ("contracts", contracts)):
         out.append(f"{key}: []" if not vals else f"{key}:\n" + "\n".join(f"  - {dq(v)}" for v in vals))
     if knob:
