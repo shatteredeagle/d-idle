@@ -691,7 +691,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0.1.2.md](releases/0.1.2.md): d.idle friends release 0.1.2 (status: BUILT AND STAGED 2026-11-14, NOT PUBLISHED, and the live drills have NOT run (they need docker with real...)
 - [0.1.3-drills.md](releases/0.1.3-drills.md): friends 0.1.3 pre-release drills (2026-11-15) (status: RUN, all drills PASS. Tags: V = run and seen, U = not run. Run on the worker host in its own docker...)
 - [0.1.3.md](releases/0.1.3.md): d.idle friends release 0.1.3 (status: BUILT, DRILLED AND STAGED 2026-11-15 (card cut013), NOT PUBLISHED. It supersedes 0.1.2, which was built...)
-- [0.1.4.md](releases/0.1.4.md): d.idle 0.1.4 (pre-release, release candidate) (status: DRAFT prepared 2026-12-03 (card rel014). Not tagged, not built, not signed. Changes below are read from...)
+- [0.1.4.md](releases/0.1.4.md): d.idle 0.1.4 (pre-release, release candidate)
 - [next-draft.md](releases/next-draft.md): Friends release notes: draft for the next cut (status: DRAFT. The version number is not chosen (the owner picks it at cut time). Covers what merged on main after...)
 - [repair.md](repair.md): Manual repair (TASK-226, repairmanual) and the repair trip (TASK-303, repairtrip) (status: since 2026-11-11 "Repair now" is a TRIP, not a wait for the next town visit (user decision, section "The...)
 - [reset.md](reset.md): Reset: leave the game and rejoin (status: current (botreset + resetinstant, 2026-11-15). Offline tested only; not verified live (checklist at the end).)
@@ -1357,6 +1357,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [monitoring-drill-2026-12-02.md](probes/monitoring-drill-2026-12-02.md): Monitoring drill: `didle status`, `stop`, background start, autostart, notifications (2026-12-02) (status: current (card mondrill, TASK-1516). Real-machine drill of slices 1 and 2 of the tray and monitoring plan...)
 - [morning-briefing-2026-11-28.md](probes/morning-briefing-2026-11-28.md): Morning briefing, 2026-11-28 (status: current at 06:50 EST (card morning, TASK-1138). Docs only: nothing was run against a game or a sandbox....)
 - [nav-pair-proof-2026-11-28.md](probes/nav-pair-proof-2026-11-28.md): Nav pair proof: `nav.warpRead` and `nav.fullGrid` on versus off (2026-11-28) (status: current. Card navproof (TASK-1180). Answers `docs/probes/ledger-review-2026-11-28.md` sections 3.18 and...)
+- [navfix-2026-12-03.md](probes/navfix-2026-12-03.md): navfix: Outer Cloister to Barracks "no exit to that level" (Paladin held-out seed 103, 2026-12-03) (status: current. Tags: V = read this run (logs, recorded d2d replies, tests), S = derived, U = not shown. Card...)
 - [navsoak-compare.md](probes/navsoak-compare.md): navsoak vs navsoak2: paired soak comparison (2026-10-31) (status: analysis of two hidden d2d soaks, read-only. Handoffs: branches agent/navsoak, agent/navsoak2...)
 
 `probes/navsoak/`
