@@ -94,3 +94,24 @@ func TestRefusesRepoRootAndPrune(t *testing.T) {
 		t.Fatalf("age: %v left %d", gone, len(List(root)))
 	}
 }
+
+func TestRestoreLabTarget(t *testing.T) {
+	root := t.TempDir()
+	man, err := Capture(fakeSave(t, "Pgloadoutep13"), root, meta("Pgloadoutep13", "EARNED"), time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	dest := t.TempDir()
+	if _, err := Restore(root, man.Key, "lab", dest, "", time.Now()); err != nil {
+		t.Fatalf("a runner-named hero restores into a lab dir: %v", err)
+	}
+	if _, err := Restore(root, man.Key, "i2", t.TempDir(), "", time.Now()); err == nil {
+		t.Fatal("a runner-named hero restored on a live instance")
+	}
+	if _, err := Restore(root, man.Key, "lab", fakeSave(t, "Realhero"), "", time.Now()); err == nil {
+		t.Fatal("lab target overwrote a real hero")
+	}
+	if rm, err := ReadManifest(root, man.Key); err != nil || rm.Hero != "Pgloadoutep13" {
+		t.Fatalf("%+v %v", rm, err)
+	}
+}

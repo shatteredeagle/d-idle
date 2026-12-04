@@ -18,6 +18,10 @@ var throwawayJSON []byte
 type allowed struct {
 	Characters []string `json:"characters"`
 	Instances  []string `json:"instances"`
+	// Prefixes are hero-name prefixes of runner-named throwaways (the Proving Ground names its heroes Pg<scenario>...).
+	Prefixes []string `json:"prefixes"`
+	// LabTarget is the instance word for a lab directory (a Proving Ground slot or a scratch dir), never a live instance.
+	LabTarget string `json:"lab_target"`
 }
 
 func allow() allowed {
@@ -39,15 +43,30 @@ func has(list []string, s string) bool {
 // hero names already saved in the target folder (they would be overwritten).
 func CheckRestore(m Manifest, instance string, existing []string) error {
 	a := allow()
-	if !has(a.Instances, instance) {
-		return fmt.Errorf("restore: instance %q is not a hidden instance (%s)", instance, strings.Join(a.Instances, ", "))
+	lab := a.LabTarget != "" && instance == a.LabTarget
+	if !lab && !has(a.Instances, instance) {
+		return fmt.Errorf("restore: instance %q is not a hidden instance (%s) or the lab target %q", instance, strings.Join(a.Instances, ", "), a.LabTarget)
 	}
 	for _, h := range append([]string{m.Hero}, existing...) {
-		if !has(a.Characters, h) {
-			return fmt.Errorf("restore: %q is not a throwaway test character (%s): a snapshot is never restored over a real hero", h, strings.Join(a.Characters, ", "))
+		if has(a.Characters, h) {
+			continue
 		}
+		// a lab directory takes a runner-named hero (Pg...); a live instance never does
+		if lab && hasPrefix(a.Prefixes, h) {
+			continue
+		}
+		return fmt.Errorf("restore: %q is not a throwaway test character (%s): a snapshot is never restored over a real hero", h, strings.Join(a.Characters, ", "))
 	}
 	return nil
+}
+
+func hasPrefix(list []string, s string) bool {
+	for _, p := range list {
+		if p != "" && strings.HasPrefix(s, p) {
+			return true
+		}
+	}
+	return false
 }
 
 // Restore stages snapshot key of root into destDir (the instance's d2d save folder) through the corpus loader, which

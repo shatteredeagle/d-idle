@@ -165,10 +165,11 @@ func Capture(saveDir, root string, m Meta, now time.Time) (Manifest, error) {
 			return err
 		}
 		rel, _ := filepath.Rel(saveDir, p)
-		if err := copyTo(p, filepath.Join(dir, rel)); err != nil {
+		dst := filepath.Join(dir, rel)
+		if err := copyTo(p, dst); err != nil {
 			return err
 		}
-		h, err := sha(p)
+		h, err := sha(dst) // the hash of the copy: restore verifies the copy, and the d2d may rewrite the source meanwhile
 		files = append(files, File{filepath.ToSlash(rel), h})
 		return err
 	})
@@ -198,6 +199,19 @@ func Capture(saveDir, root string, m Meta, now time.Time) (Manifest, error) {
 		}
 	}
 	return man, nil
+}
+
+// ReadManifest reads <root>/<key>/manifest.json.
+func ReadManifest(root, key string) (Manifest, error) {
+	var m Manifest
+	b, err := os.ReadFile(filepath.Join(root, key, "manifest.json"))
+	if err != nil {
+		return m, err
+	}
+	if err := json.Unmarshal(b, &m); err != nil || m.Version != ManifestVersion {
+		return Manifest{}, fmt.Errorf("%s/manifest.json is not a %s manifest", key, ManifestVersion)
+	}
+	return m, nil
 }
 
 // List returns the manifests under root, oldest first. An unreadable entry is skipped.

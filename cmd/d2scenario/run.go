@@ -24,6 +24,7 @@ import (
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/scenario"
 	"d2lod-bot/internal/scenario/hero"
+	"d2lod-bot/internal/splits/snap"
 )
 
 // cmdRun plans, then runs every run in its own lab slot (tools/d2dslot.sh), at most -parallel at once, and aggregates the
@@ -414,7 +415,34 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		os.Setenv(journalEnv, jnl) // exec-one runs one scenario per process; runBot inherits it
 	}
 	_ = os.Remove(jnl) // one run, one journal (a -repeat run overwrites its trace too)
-	refused, taps, tapsAt, berr := runBot(ctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
+	// Automatic split capture and the optional stop after a split (splitwatch.go); the bot runs under bctx so the watcher can stop it.
+	bctx, stopBot := context.WithCancel(ctx)
+	defer stopBot()
+	var sw *splitWatch
+	if staged.Key != "" {
+		if corpus, err := scenario.CorpusFromEnv(); err == nil {
+			res.ResumedFrom = strings.TrimSuffix(resumedFrom(corpus, staged.Key), "/")
+		}
+	}
+	if os.Getenv(envSplitCapture) != "0" {
+		label := runLabel(su.Tags, *staged)
+		root, why := snapRoot()
+		if label == "unlabelled" || label == "" {
+			fmt.Fprintf(os.Stderr, "d2scenario: split capture off: the run has no setup label\n")
+		} else {
+			fmt.Fprintf(os.Stderr, "d2scenario: split capture on, label %s, root %s (%s)\n", label, root, why)
+			m := snap.Meta{Run: runID, Class: r.Class, Hero: hero, Label: label, Seed: r.Seed, ForkPin: filepath.Base(bin),
+				BotCommit: os.Getenv("D2LOD_BOT_COMMIT"), ResumedFrom: res.ResumedFrom}
+			sw = newSplitWatch(trace, d2dSaveDir(home), root, m, os.Getenv(envStopSplit), stopBot, os.Stderr)
+			sw.Start()
+		}
+	}
+	refused, taps, tapsAt, berr := runBot(bctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
+	stoppedAt := ""
+	if sw != nil {
+		sw.Finish()
+		stoppedAt = sw.Stopped
+	}
 	res.Taps, res.TapsAt = taps, tapsAt
 	nref := refused
 	accepted, jok := journalWriteVerbs(jnl)
@@ -435,6 +463,11 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	}
 	if why := botFailure(trace); why != "" {
 		return withVerdict(res, blocked("the bot exited with an error, it did not play: %s", why))
+	}
+	if stoppedAt != "" { // stopped on purpose after a captured split: a result is still written (results.json, splits compare)
+		lb, _ := os.ReadFile(trace)
+		res.VirtualMin = lastVirtualMin(lb)
+		return withVerdict(res, blocked("stopped by request after split %s (%s): not judged", stoppedAt, envStopSplit))
 	}
 	if why := cutReason(trace); why != "" && !needsPay(s.Needs) { // a real-time run (no lockstep clock) is bounded by its wall minutes, not a virtual length
 		return withVerdict(res, blocked("%s", why))
