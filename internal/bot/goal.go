@@ -1627,7 +1627,9 @@ func (r *Runner) sweepPass(ctx context.Context, area int) error {
 	if !hostile() {
 		r.touchWaypointHere(ctx)
 	}
+	cleared := false // a Clear ran this pass
 	if hostile() {
+		cleared = true
 		res, err := r.d.Fighter.Clear(ctx, ClearOpts{Radius: radius, Interlude: r.goldGrab})
 		if err != nil {
 			return err
@@ -1652,7 +1654,13 @@ func (r *Runner) sweepPass(ctx context.Context, area int) error {
 			l.futile = false
 		}
 	}
-	if r.d.Loot != nil {
+	// Loot waits for the fight: a Clear that returned with hostiles still in reach (round cap, a pack that kept coming)
+	// is followed by another Clear on the next pass, not by a walk to the drops (engagefix, review P6/Y16).
+	deferLoot := cleared && r.e.Tune.Bot.HoldEngaged != 0 && hostile()
+	if deferLoot {
+		r.e.Log.Info("loot deferred: hostiles still in reach after the clear")
+	}
+	if r.d.Loot != nil && !deferLoot {
 		if _, err := r.d.Loot.PickUp(ctx, PickOpts{Radius: radius}); err != nil {
 			return fmt.Errorf("pick up: %w", err)
 		}

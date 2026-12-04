@@ -1,6 +1,7 @@
 package bot
 
 import (
+	"context"
 	"testing"
 	"time"
 
@@ -66,4 +67,29 @@ func TestEngagedHoldIsBounded(t *testing.T) {
 
 func time120s(r *Runner) time.Duration {
 	return time.Duration(r.e.Tune.Bot.EngageHoldMaxSec+1) * time.Second
+}
+
+// A Clear that killed something but left a hostile in reach is followed by another Clear, not by the walk to the drops
+// (review P6/Y16). The knob off restores the old order. Paladin and Sorceress.
+func TestSweepDefersLootWhileHostilesRemain(t *testing.T) {
+	for _, cl := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, hold := range []int{1, 0} {
+			g := newRig(t)
+			g.w.set(func(w *world) { w.area, w.class, w.bossImmune = 5, cl, true })
+			g.w.addMonster(70, 1, 5, 0)  // dies to the fake Clear
+			g.w.addMonster(71, 12, 8, 0) // an immune one survives it
+			g.r.poll()
+			g.r.e.Tune.Bot.HoldEngaged = hold
+			if err := g.r.sweepPass(context.Background(), 5); err != nil {
+				t.Fatal(err)
+			}
+			want := 1
+			if hold == 1 {
+				want = 0
+			}
+			if got := g.w.count("pickup"); got != want {
+				t.Errorf("%v hold=%d: pickups %d, want %d", cl, hold, got, want)
+			}
+		}
+	}
 }
