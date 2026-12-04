@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/boss"
+	"d2lod-bot/internal/d2"
 )
 
 // pickAreas lists every area the plan offers a hero of class at levels 1..30 with ex excluded.
@@ -65,5 +66,43 @@ func TestBossGuardNoAreaLiteral(t *testing.T) {
 	steps := []Step{{Area: 37, BossGuard: "Nobody"}, {Area: 5}}
 	if got := bossGuardAreas(steps, func(string) int { return 0 }, func(string) bool { return true }); len(got) != 0 {
 		t.Errorf("%v", got)
+	}
+}
+
+// The wiring: with the board on, an unmet act gate of Andariel's quest and her alive, the exclusion every picker starts from
+// holds her level, for a Paladin and for a Sorceress; a met gate gives it back. The area is read from encounters.json.
+func TestBossGuardRunnerExcludesWhileGateUnmet(t *testing.T) {
+	enc, err := boss.Encounters()
+	if err != nil {
+		t.Fatal(err)
+	}
+	area := enc["Andariel"].Stage.Area
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		t.Run(class.String(), func(t *testing.T) {
+			g, _, _ := smBoardRig(t, class, nil)
+			g.r.d.Plan, err = LoadPlan("")
+			if err != nil {
+				t.Fatal(err)
+			}
+			g.run()
+			defer g.finish()
+			g.waitFor("snapshot", func() bool { return g.r.QuestClass() != "" })
+			rt := g.r.qbRT()
+			set := func(k string) {
+				rt.mu.Lock()
+				rt.gateSeen = map[string]string{"sisters_to_the_slaughter": k}
+				rt.mu.Unlock()
+			}
+			set("gate_torso")
+			ex := map[int]bool{}
+			if w := g.r.bossGuardExclude(ex, g.r.latest()); !ex[area] || w == "" {
+				t.Fatalf("gate unmet: area %d not excluded: %v %q", area, ex, w)
+			}
+			set("")
+			ex = map[int]bool{}
+			if g.r.bossGuardExclude(ex, g.r.latest()); ex[area] {
+				t.Fatalf("gate met: the level is open again, got %v", ex)
+			}
+		})
 	}
 }
