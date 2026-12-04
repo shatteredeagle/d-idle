@@ -20,7 +20,17 @@ All new behaviour is behind one knob, `boss.behaviour` (default 1, ships on): 0 
 
 ## 3. Controls (docs/process/variable-control.md)
 
-(filled with the measurement below)
+The ten lines of docs/process/variable-control.md:
+1. Claim: "from this CHEATED clvl 14 T10 Paladin state with a Rogue merc, boss.behaviour 1 kills Andariel on k of 8 seeds against j of 8 with it off"; label CHEATED/IMPOSSIBLE, direction only. Never a readiness gate and never a statement about a played hero.
+2. Measured event: the boss run starts (a `boss run` line) from the board's Start tap and ends in a kill, a death, a cancel or the 20 virtual minute budget; a cell without a single `boss run` line is VOID (the old clip cells would have been).
+3. Hero entry state: Paladin, clvl 14, default build table, fresh hero from town, gold 5000, Rogue merc level 14 (SETUP), quests and waypoints by SETUP words, full life and mana after the points and the gear; source: setup writes, ledgered.
+4. Gear and supply: `Paladin/T10` (data/gearTiers/paladin.json, 7 worn slots read back from the game before the start, BLOCKED otherwise), belt 4 healing, pack 8 healing and 6 mana potions given after the tier's pack clear, 4 antidotes, 3 portal scrolls; nothing from drops or shops is needed for the first fight.
+5. Seeds: 600 to 607 registered in `data/seeds/heldout.json` key `boss_behaviour` before any measured run; fresh, never used; one attempt per seed per arm; n = 8 independent seeds per arm.
+6. Code and engine: one bot binary (the branch tip named below), one lab engine (the Mac lab native build, commit d7e6d7769 of the `rebase-20261130-d7e6d776` line, `~/maclab/engine/ENGINE.txt`); the arms differ only in knob `boss.behaviour` (0 or 1).
+7. Clock and host: 20 virtual minutes per cell (`budget.virtual_min`), wall time only a VOID cap, lockstep accelerated lab slots on the Mac lab (the Orion lab refused admission at load 60 all day), 2 cells at a time, nice 19.
+8. Judge: the runner (`boss_killed` assert from the bot log's `combat kill ... Andariel` line, `no_writes` assert); the report line comes from `d2scenario bossarena report`; I only counted.
+9. Can fail: the same row went RED on the arms that did not kill (before arm and the first smokes), and the old clip cells (potions wiped, ordinary combat) died; the assert reads the real kill line.
+10. Decision rule (written before the runs, brief and `heldout.json`): kills reported per seed per arm; the pass is a kill; deaths and potions do not count against it (owner rule); a fix after this measurement makes the next run exploratory.
 
 ## 4. Measurement
 

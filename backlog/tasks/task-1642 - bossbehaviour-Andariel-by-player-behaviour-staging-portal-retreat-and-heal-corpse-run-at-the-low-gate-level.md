@@ -33,6 +33,12 @@ owns:
   - "internal/env/tuning_boss.go"
   - "data/seeds/heldout.json"
   - "docs/probes/boss-behaviour-2026-12-04.md"
+  - "internal/boss/run.go"
+  - "internal/boss/encounter_test.go"
+  - "internal/combat/crowd.go"
+  - "internal/bot/geargate.go"
+  - "internal/bot/tryban_test.go"
+  - "cmd/d2bot/boss.go"
 exclusive: []
 contracts: []
 ---
