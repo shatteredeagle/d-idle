@@ -180,3 +180,15 @@ Disk: M4 at 91 percent: keep the build tree and Go caches under 5 GB (`~/lab-tri
 - Fork branch `didle/mac-lab` (private remote), tip recorded in the card result; CI runs 47373170680 (not acquired) and 47376068223.
 - Trial output on the M4: `~/lab-trial/out-trial` (bot log, cheats file, taps, journal); build logs in `~/lab-trial/build`.
 - Probes and rules read: docs/standalone-macos.md, docs/research/macos-m1-engine-2026-12-03.md, docs/probes/andariel-heldout-paladin-2026-12-03.md, tools/provingground/run.sh, tools/d2dslot.sh, tools/agentrun.sh, cmd/d2scenario/run.go.
+
+## 14. Status of P2 and P3 (card maclab, 2026-12-04; runbook: docs/process/mac-lab.md)
+
+> Tags as above. Coordinator correction the same day (V, `memory_pressure` over ssh): the M4 soak is small (d2d 642 MB, bot 120 MB); the 6 to 7 GB of swap is stale swap macOS keeps until a reboot, not pressure. So section 1 line 5 and section 7 ("2 slots until memory is freed") are superseded: admit by memory-free percentage (at least 25 percent, growing swap refused), at most 4 slots on the M4 and 1 on the M1.
+
+Done (V = ran on the minis through the dispatcher):
+- Code: `D2D_USER_DIR` for macOS in `internal/d2dinput` (the scenario runner's launcher) and `internal/d2denv` (the bot's launcher); same path on Linux, nothing set there (unit test over darwin/linux/windows). Before the fix every Mac slot ended `BLOCKED prep d2d not in game` after 3 minutes (V, first dispatcher run); after it the same row ran.
+- Scripts (bash 3.2, BSD tools): `tools/mac/capacity-mac.sh` (+ offline test), `tools/mac/pg-mac.sh` (on-Mac entry: shims, engine record, slot cap, per-job run dir and snapshot root, agentrun, results outside the mirror), `tools/labmac.sh` (dispatcher over labrun), `tools/d2dslot.sh` (macOS branch: no admission-free slots, capacity check per slot, agentrun-mac, bash 3.2 fix; pool size file `~/.config/d2lab/slots`), `tools/agentreap.sh` (macOS start time and `etime`), `tools/provingground/run.sh` (memory from `vm_stat`).
+- Engines: M4 native lab build (commit d7e6d7769, sha256 prefix 1b55cc76); M1 cannot run it (built with minos 27), it uses the macOS CI engine of the installed bundle (lab flags present, copied read-only, sha256 prefix 1a224f62).
+- Proof: docs/probes/mac-lab-prove-2026-12-04.md.
+- Queue decision: the six staged-tier chains stay on Orion (they are mid stage s2, hold the frozen tree and slots, and a chain must not change host in the middle: its pass rule is pre-registered per chain). New work (arena sweeps, nightly, new chains, explorations) goes to the Mac: `tools/labmac.sh run ...`. The lab-share switch of Orion and the ops patch (labrun lab role lines, auto route, `PG_NIGHTLY_HOST=macmini`) are in the ops branch `agent/maclab-ops`.
+- Still U: a nightly on a Mac; `featuresoak-row.sh` (bash 4); the CI engine job on `didle/mac-lab`; a day of unattended running (sleep settings of the M1: owner steps in the runbook).
