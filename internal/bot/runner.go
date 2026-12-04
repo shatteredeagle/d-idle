@@ -222,6 +222,7 @@ type Runner struct {
 	noProfileWhat  string                       // the park line last logged; loop goroutine only
 	boardTraining  atomic.Bool                  // the board's last slice was its training slice: the leveling filler's own work (starvedcause.go)
 	parkedBoard    atomic.Bool                  // quest board Idle mode: standing in town on purpose, the stall watchdog stays quiet (boardmode.go)
+	cpCasting      atomic.Bool                  // checkpointStep's own portal cast is running: the guard must not cancel it
 	noTP           atomic.Bool                  // the running task step has Constraints.NoTownPortal: no safety portal, no trip
 	farmMu         sync.Mutex                   // guards farm
 	farm           farmProgress                 // runs goal progress across farmStep restarts (farm.go)

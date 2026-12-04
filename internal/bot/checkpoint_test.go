@@ -3,6 +3,7 @@ package bot
 import (
 	"bytes"
 	"context"
+	"errors"
 	"log/slog"
 	"strings"
 	"testing"
@@ -257,6 +258,48 @@ func TestCheckpointIdleEvidence(t *testing.T) {
 		g.r.checkpointDue(g.r.poll(), g.clock.Now())
 		if buf.Len() != 0 {
 			t.Fatalf("%v: knob 0 wrote %s", c, buf.String())
+		}
+	}
+}
+
+// castProbe is a Fighter whose town-portal Act looks at the guard, as the real guard goroutine does while the cast runs.
+type castProbe struct {
+	Fighter
+	guard func()
+}
+
+func (f castProbe) Act(ctx context.Context, a SafetyAction) error {
+	if a == SafetyTownPortal && f.guard != nil {
+		f.guard()
+	}
+	return f.Fighter.Act(ctx, a)
+}
+
+// Lab 2026-12-03 (readycombat): the checkpoint cast runs under StateClearing, and the guard saw the same "cast is due"
+// until the record was written, so it cancelled the cast before the click in 9 of 9 runs. While the checkpoint's own cast
+// runs the guard leaves it alone; once it is over the guard asks again as before. Two classes.
+func TestGuardLeavesTheCheckpointCastAlone(t *testing.T) {
+	for _, c := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		g := cpRig(t, c, 4)
+		cancelled := false
+		g.r.d.Fighter = castProbe{Fighter: g.r.d.Fighter, guard: func() {
+			g.r.guardOnce(context.Background(), func(e error) { cancelled = cancelled || errors.Is(e, errCheckpoint) }, StateClearing)
+		}}
+		if !g.r.checkpointStep(context.Background(), g.r.poll(), g.r.control()) {
+			t.Fatalf("%v: the step did not act", c)
+		}
+		if cancelled {
+			t.Errorf("%v: the guard cancelled the checkpoint cast", c)
+		}
+		if g.r.cp.st != cpSet {
+			t.Errorf("%v: state %v, want set", c, g.r.cp.st)
+		}
+		// outside a cast the guard still asks for it
+		cancelled = false
+		g2 := cpRig(t, c, 4)
+		g2.r.guardOnce(context.Background(), func(e error) { cancelled = errors.Is(e, errCheckpoint) }, StateClearing)
+		if !cancelled {
+			t.Errorf("%v: a due checkpoint no longer reaches the guard", c)
 		}
 	}
 }
