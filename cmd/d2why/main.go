@@ -5,6 +5,7 @@
 //
 //	d2why run.log
 //	d2why -why Andariel run.log
+//	d2why -attempts run.log     # boss attempts per class and cause
 //	d2why -f run.log            # follow: reprint when new lines arrived
 //	tail -f run.log | d2why -   # the same through a pipe
 //	d2why -fights run.log       # per-fight symptom metrics (idle with hostiles, thrash, interruptions)
@@ -33,6 +34,7 @@ func run(args []string, out, errw io.Writer) int {
 	fs := flag.NewFlagSet("d2why", flag.ContinueOnError)
 	fs.SetOutput(errw)
 	why := fs.String("why", "", "answer `why is NAME (a boss or quest) not starting`")
+	attempts := fs.Bool("attempts", false, "print the boss attempts: counts per class and cause (kill, behaviour, power, void)")
 	asJSON := fs.Bool("json", false, "print the model as JSON")
 	follow := fs.Bool("f", false, "follow the file and reprint every -every when it grew")
 	every := fs.Duration("every", 5*time.Second, "with -f: the least time between two prints")
@@ -46,7 +48,7 @@ func run(args []string, out, errw io.Writer) int {
 		return 2
 	}
 	if fs.NArg() != 1 {
-		fmt.Fprintln(errw, "usage: d2why [-why NAME] [-json] [-f] [-n N] FILE|-")
+		fmt.Fprintln(errw, "usage: d2why [-why NAME] [-attempts] [-json] [-f] [-n N] FILE|-")
 		return 2
 	}
 	path := fs.Arg(0)
@@ -77,6 +79,8 @@ func run(args []string, out, errw io.Writer) int {
 				Model *journal.Model
 				Why   *journal.Answer `json:",omitempty"`
 			}{m, answer(m, *why)})
+		case *attempts:
+			m.RenderAttempts(out)
 		case *why != "":
 			journal.RenderAnswer(out, *answer(m, *why))
 		default:

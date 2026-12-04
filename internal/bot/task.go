@@ -746,9 +746,9 @@ func (a taskActs) KillBoss(ctx context.Context, name string) (ret error) {
 		}
 		r.bossStart[name] = r.e.Clock.Now()
 		r.setTargetArea(0) // the leveling target of an earlier slice must not look like a border crossing
-		r.bossRun.Store(true)
+		r.setBossRun(true)
 		err := td.Boss(ctx, name)
-		r.bossRun.Store(false)
+		r.setBossRun(false)
 		if err != nil {
 			if errors.Is(err, boss.ErrBossNotFound) && a.bossDead(name) {
 				// the general fight killed him while the boss run looked for him (V drill act2drill5: Duriel)

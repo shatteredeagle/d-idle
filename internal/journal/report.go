@@ -1,6 +1,7 @@
 package journal
 
 import (
+	"d2lod-bot/internal/attempt"
 	"fmt"
 	"io"
 	"sort"
@@ -41,8 +42,12 @@ func (m *Model) Anomalies() []string {
 			out = append(out, fmt.Sprintf("gate flapping: %s toggled %d times inside %d s", q, n, FlapSecs))
 		}
 	}
+	for b, n := range m.LevelerKills() {
+		out = append(out, fmt.Sprintf("LEVELER-KILL: %s died %d time(s) to the leveler's plain clear (path=leveler); labelled, never counts for official or gate results", b, n))
+	}
 	for b, n := range m.bossKills {
-		if br := m.bosses[b]; br == nil || br.killed == 0 {
+		n -= m.pathKills[b][attempt.PathLeveler] + m.pathKills[b][attempt.PathBoard] // the labelled kills are said above or inside a run
+		if br := m.bosses[b]; n > 0 && (br == nil || br.killed == 0) {
 			out = append(out, fmt.Sprintf("boss killed outside its chunk: %s died %d time(s) to the general fight, no boss run killed it", b, n))
 		}
 	}
@@ -202,8 +207,9 @@ func (m *Model) WhyNot(target string, aliases []string) Answer {
 	ev := func(f string, x ...any) { a.Evidence = append(a.Evidence, fmt.Sprintf(f, x...)) }
 	base := m.First
 
-	var killedBy, ranBoss, kills int
+	var killedBy, ranBoss, kills, lev int
 	for n := range names {
+		lev += m.pathKills[n][attempt.PathLeveler]
 		kills += m.kills[n]
 		if br := m.bosses[n]; br != nil {
 			ranBoss += br.runs
@@ -234,6 +240,9 @@ func (m *Model) WhyNot(target string, aliases []string) Answer {
 	case killedBy > 0:
 		a.Verdict = "it did start and the boss run killed it"
 		ev("boss run killed=true for %d run(s)", killedBy)
+	case lev > 0:
+		a.Verdict = "killed by the leveler's plain clear (path=leveler), outside a board run: labelled, and it does not count for official or gate results"
+		ev("%d combat kill line(s) with path=leveler, %d boss run line(s)", lev, ranBoss)
 	case kills > 0 && ranBoss == 0:
 		a.Verdict = "already dead: the general fight killed it outside its chunk, so the chunk reads done or never gets its run"
 		ev("%d combat kill line(s) of this monster and no boss run line for it", kills)

@@ -19,6 +19,9 @@ const (
 	journalRunsEvery  = 5 * time.Second  // how often the run statuses are compared
 	journalReadyEvery = 30 * time.Second // how often the ready list of the watchdog is recomputed
 	journalKillMax    = 16
+	// journalStall is how long a run stays "running" with no status change and no kill before `journal ev=stall` is written
+	// once (docs/journal.md). U: 20 game minutes is a guess from the chunk lengths of the earned runs, not measured.
+	journalStall = 20 * time.Minute
 )
 
 type journalRT struct {
@@ -27,14 +30,27 @@ type journalRT struct {
 	runs      map[string]questboard.Run // chunk key -> the live run at the last comparison; nil before the first
 	readyAt   time.Time
 	ready     []string
-	eng       *journal.Limiter // engagePreempt: one line per family per EngageGap
-	bossKills []string         // boss names that died since the last tick (observe), resolved by invTick
+	since     map[string]time.Time // chunk key -> when its status last changed (stall watch)
+	eng       *journal.Limiter     // engagePreempt: one line per family per EngageGap
+	stalled   map[string]bool      // chunk key -> ev=stall already written for this status
+	killAt    time.Time            // the last kill of any monster seen by observe: the run's only progress signal
+	bossKills []string             // boss names that died since the last tick (observe), resolved by invTick
+}
+
+// setBossRun marks a board boss script running or over (bossRun) and tells the fighter, so a boss kill line says path=board
+// while a script runs and path=leveler otherwise (docs/journal.md). A fighter without the setter is left alone.
+func (r *Runner) setBossRun(on bool) {
+	r.bossRun.Store(on)
+	if f, ok := r.d.Fighter.(interface{ SetBoard(bool) }); ok {
+		f.SetBoard(on)
+	}
 }
 
 // noteBossKill queues a killed monster's name; invTick keeps the ones that are a board quest's boss. Own lock: observe holds obMu.
 func (r *Runner) noteBossKill(name string) {
 	j := &r.jr
 	j.mu.Lock()
+	j.killAt = r.e.Clock.Now()
 	if len(j.bossKills) < journalKillMax {
 		j.bossKills = append(j.bossKills, name)
 	}
@@ -67,9 +83,56 @@ func (r *Runner) boardJournal() {
 	prev := j.runs
 	j.runs = cur
 	j.mu.Unlock()
-	for _, c := range runChanges(prev, cur) {
+	changes := runChanges(prev, cur)
+	for _, c := range changes {
 		r.e.Log.Info(journal.Msg, journal.KV(journal.EvRun, "quest", c.Quest, "chunk", c.Chunk, "from", c.From, "to", c.To, "code", c.Code, "vtMs", now.UnixMilli())...)
 	}
+	j.mu.Lock()
+	st := stallWatch(j, cur, changes, now, journalStall)
+	j.mu.Unlock()
+	for _, s := range st {
+		r.e.Log.Info(journal.Msg, journal.KV(journal.EvStall, "quest", s.Quest, "chunk", s.Chunk, "mins", int(s.Idle.Minutes()), "vtMs", now.UnixMilli())...)
+	}
+}
+
+type stallRun struct {
+	Quest, Chunk string
+	Idle         time.Duration
+}
+
+// stallWatch lists the runs that are running and have shown no status change and no kill for at least limit, once per
+// status. Caller holds j.mu. A kill anywhere counts as progress (killAt), so a long clear is not a stall.
+func stallWatch(j *journalRT, cur map[string]questboard.Run, changes []runChange, now time.Time, limit time.Duration) []stallRun {
+	if j.since == nil {
+		j.since, j.stalled = map[string]time.Time{}, map[string]bool{}
+	}
+	for _, c := range changes {
+		k := c.Quest + "/" + c.Chunk
+		j.since[k] = now
+		delete(j.stalled, k)
+	}
+	var out []stallRun
+	for _, run := range cur {
+		if run.Status != questboard.RunRunning {
+			continue
+		}
+		k := run.Quest + "/" + run.Chunk
+		last, ok := j.since[k]
+		if !ok {
+			j.since[k], last = now, now
+		}
+		if j.killAt.After(last) {
+			last = j.killAt
+			j.since[k] = last
+			delete(j.stalled, k)
+		}
+		if idle := now.Sub(last); idle >= limit && !j.stalled[k] {
+			j.stalled[k] = true
+			out = append(out, stallRun{run.Quest, run.Chunk, idle})
+		}
+	}
+	sort.Slice(out, func(a, b int) bool { return out[a].Quest+out[a].Chunk < out[b].Quest+out[b].Chunk })
+	return out
 }
 
 type runChange struct{ Quest, Chunk, From, To, Code string }
