@@ -73,7 +73,7 @@ const exitMaxDoors = 24
 // UNVERIFIED on this client. If no way out is known yet, the level is explored until one shows up.
 func (n *Navigator) ExitTo(ctx context.Context, levelNo int) (err error) {
 	defer func() {
-		if err != nil && errors.Is(err, ErrNoPath) {
+		if err != nil && (errors.Is(err, ErrNoPath) || errors.Is(err, ErrNoExit)) {
 			n.dumpFailure(levelNo, err)
 		}
 	}()
