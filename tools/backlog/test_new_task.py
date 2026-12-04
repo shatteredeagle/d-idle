@@ -17,6 +17,10 @@ class T(unittest.TestCase):
         k = new_task.render_keys("c", ["a/b"], [], ["docs/contracts/x.md"])
         self.assertEqual(k, 'card: "c"\nverified: U\nowns:\n  - "a/b"\nexclusive: []\ncontracts:\n  - "docs/contracts/x.md"')
 
+    def test_controls_skeleton(self):
+        self.assertIn("\ncontrols: TODO\n", new_task.render_keys("c", ["a"], [], [], controls=True) + "\n")
+        self.assertNotIn("controls", new_task.render_keys("c", ["a"], [], []))
+
     def test_values_with_colon_space_are_quoted(self):
         k = new_task.render_keys('c "x"', ["a: b"], [], [], epic="epic: one", due="2026-12-01")
         self.assertIn('card: "c \\"x\\""', k)

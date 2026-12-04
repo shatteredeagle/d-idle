@@ -1,6 +1,7 @@
 # Andariel re-certification, Paladin, fresh held-out seeds 104 / 105 / 106 (card recert, 2026-12-03)
 
 > status: current. Tags: V = read this run from the bot logs, cheats files and taps logs (`<lab dir>/recert/out` on the worker host), S = derived, U = not shown. Seeds 104-106 were committed to `data/seeds/heldout.json` (`paladin_recert`) BEFORE the first run (commit b7c9044ed); 101-103 are retired for the Paladin after navfix (103 was used for tuning). Label SETUP-EQUIPPED (kit-solid Paladin/T18 per docs/process/labels-and-claims.md: fixed tier kit written before the start through the ledger, zero writes after the start, levels, quests and kill earned by the bot), accelerated lockstep lab d2d, Proving Ground slots, hidden/lab only, nice 19. Pass rule: Andariel killed on 2 of 3.
+> status (2026-12-04, testing methodology review, owner decisions in [variable-control](../process/variable-control.md)): hand-judged, same clone and engine caveats as the first Paladin check, `d2splits compare` was not run, code on another commit; exploratory, not a pass of the release rule (findings 2, 3, 5). Review: [testing-methodology-review-2026-12-04](../research/testing-methodology-review-2026-12-04.md).
 
 ## 1. Verdict: PASS, 2 of 3 (V)
 | seed | Andariel | deaths | writes after start | cause of failure |

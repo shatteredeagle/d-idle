@@ -1,6 +1,7 @@
 # Official held-out Andariel check, Paladin, seeds 101 / 102 / 103 (card pallheld, 2026-12-03)
 
 > status: current. Tags: V = read this run from the bot logs, cheats files and taps logs of the run (the lab out dir on the worker host), S = derived, U = not shown. Seeds fixed by the user on 2026-12-03 (popup); never run before this check; nothing was tuned on them. Label SETUP-EQUIPPED (fixed tier kit written before the start through the ledger, zero writes after the start, levels, quests and the kill earned by the bot), accelerated lockstep lab d2d, Proving Ground slots, hidden/lab only. Pass rule: Andariel killed on 2 of 3.
+> status (2026-12-04, testing methodology review, owner decisions in [variable-control](../process/variable-control.md)): hand-judged on a clvl 20 clone with 294 k gold (the gate is clvl 15), agent-branch code and the lab engine, no runner verdict; it supports only that the board and the fight work from that state, not a pass of the release rule (findings 2, 3). Review: [testing-methodology-review-2026-12-04](../research/testing-methodology-review-2026-12-04.md).
 
 ## 1. Verdict: PASS, 2 of 3 (V)
 | seed | Andariel | hero | Act 2 | writes after start |

@@ -294,7 +294,7 @@ The rule of ADR 0011. Power is a character's survival (life, resists, potions, p
 ADR 0011: a keeper is a merc that is a build's target merc or wears its target gear (always revived, never replaced to save gold); any other merc is a throwaway (re-hired when the hire price is below the revive price).
 
 **SOLID**:
-A build is solid for an act when the bot kills that act's boss on the held-out seeds (2 of 3; `data/seeds/heldout.json`). Two named forms, never mixed: **solid (earned)** = the run is EARNED (no setup writes beyond a played clone's save); **kit-solid <class>/T<n> (setup-equipped)** = the run is SETUP-EQUIPPED in the fixed gear tier. Labels and claim wording: `docs/process/labels-and-claims.md`.
+A build is solid for an act when the bot kills that act's boss on the held-out seeds: for the first release 8 of 10 fresh seeds per class, one attempt per code version, runner-judged (`release_rule` in `data/seeds/heldout.json`; the older 2 of 3 is a smoke bar, never "solid"). Two named forms, never mixed: **solid (earned)** = the run is EARNED (no setup writes beyond a played clone's save); **kit-solid <class>/T<n> (setup-equipped)** = the run is SETUP-EQUIPPED in the fixed gear tier at the gate's own level, and it may speak for the first release through a runner-judged `official.*` row. Labels and claim wording: `docs/process/labels-and-claims.md`.
 
 ### Agents and process
 
