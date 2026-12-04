@@ -21,6 +21,7 @@ evidence: "go test ./internal/attempt ./internal/journal ./cmd/d2why ./internal/
 controls: "free: offline code and fixtures only, no measured run. Claim: the logs and results classify boss kills and attempts as the design doc says; nothing here measures a hero. Can fail: the two-build guard test asserts first that the Paladin v3 and Sorceress fallback plans differ on area 37 without the guard."
 result: "Done offline, not verified live. path=board|leveler on boss kill lines and the boss run line (Fighter.SetBoard set by Runner.setBossRun); official rows void a GREEN whose boss kill was only path=leveler (scenario.BossKillPath); boss run gains class/cause/detail from internal/attempt, journal ev=attempt and ev=stall, d2why -attempts; leveler guard is data (boss_guard on the progression row, area from encounters.json stage.area, no knob, ships on); stale purpose text of area 37 corrected, numbers unchanged. Build-specific: none in Go; the guard row is in progression-normal.json (Sorceress fallback plan), the Paladin v3 plan has no area 37 slice."
 owns:
+  - "cmd/d2bot/adapters.go"
   - "cmd/d2bot/boss.go"
   - "cmd/d2why/main.go"
   - "cmd/d2why/main_test.go"
