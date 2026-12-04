@@ -1,18 +1,19 @@
 ---
 id: TASK-1675
 title: 'engagemeasure: engagement fix before/after on the Mac lab (card engagefix)'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-04T22:00:00Z'
+updated_date: '2026-12-04T21:23:00Z'
 labels:
   - bot
   - probe
+milestone: m-17
 dependencies: []
 priority: high
 ordinal: 745000
 card: "engagemeasure"
-milestone: m-17
 branch: agent/engagemeasure
 lane: now
 evidence: docs/probes/engagement-measure-2026-12-04.md

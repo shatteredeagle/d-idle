@@ -3,7 +3,7 @@
 // Protocol (our summary; facts from docs/d2d-spike.md, observed live, and the upstream channel notes):
 // one command per LF-terminated line, a reply is zero or more payload lines then a final "ok[ rest]" or
 // "err <message>" line. Only one client may be connected: a second one gets "err busy" and is dropped.
-// Lines longer than 64 KiB drop the client with "err line too long".
+// Request lines longer than 64 KiB drop the client with "err line too long"; replies may be longer (MaxReplyLine).
 //
 // The channel has no authentication and can write files (screenshot), so this package only ever dials
 // "unix" sockets.
@@ -21,8 +21,14 @@ import (
 	"time"
 )
 
-// MaxLine is the channel's line limit in bytes (V: documented upstream, not stress-tested by us).
+// MaxLine is the channel's limit for a line WE send, in bytes (V: documented upstream, not stress-tested by us).
 const MaxLine = 64 << 10
+
+// MaxReplyLine is the longest reply line the client reads. It is higher than MaxLine on purpose: the engine limits what it
+// receives, not what it answers, and "debug levelmonsters" is ONE JSON line that outgrew 64 KiB on a big level (V lab: seed
+// 204 Kurast Docktown, "d2dctl: line too long", which dropped the door presets, the key objects and the town NPC presets
+// together; card doorsverb). A reply past this still fails with ErrLineTooLong.
+const MaxReplyLine = 1 << 20
 
 // DefaultTimeout bounds one command when neither the context nor Options.Timeout says otherwise.
 const DefaultTimeout = 5 * time.Second
@@ -118,7 +124,7 @@ func (c *Client) connect(ctx context.Context) error {
 		return fmt.Errorf("d2dctl: dial %s: %w", c.path, err)
 	}
 	c.conn = conn
-	c.rd = bufio.NewReaderSize(conn, MaxLine+2)
+	c.rd = bufio.NewReaderSize(conn, MaxReplyLine+2)
 	return nil
 }
 

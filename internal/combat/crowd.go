@@ -50,6 +50,15 @@ func crowdDecide(in SafetyInput, lp int, heal, rejuv bool) (SafetyAction, bool) 
 		}
 		return SafetyNone, false
 	}
+	if in.Staged {
+		// A boss staging portal is open (card bossbehaviour, V clips: "chose crowd-retreat first" at 23 to 49 percent with 6 potions
+		// in the belt): the row's retreat line is the escape and the encounter's own leave line the last resort; the crowd's step
+		// away or portal would cancel the boss run from outside. A ready potion under the crowd drink line comes first.
+		if lp < t.CrowdDrinkPct {
+			return drink()
+		}
+		return SafetyNone, false
+	}
 	if t.CrowdAbandonN > 0 && in.Crowd >= t.AbandonN(in.Quest) && (in.Walking || lp <= t.CrowdPortalPct) {
 		if surrounded && lp < t.CrowdDrinkPct {
 			if a, ok := drink(); ok {
