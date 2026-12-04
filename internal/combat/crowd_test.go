@@ -236,3 +236,30 @@ func TestStagedFightHasNoSafetyPortal(t *testing.T) {
 		}
 	}
 }
+
+// A boss fight with the staging portal open drinks a ready potion before it leaves the game (card bossbehaviour); without
+// the staging portal the old rule stands (a healing potion does not save a character that low: leave).
+func TestStagedDrinksBeforeChicken(t *testing.T) {
+	for _, hell := range []bool{false, true} {
+		for _, staged := range []bool{false, true} {
+			in := crowdIn(8, 1, 1, func(i *SafetyInput) {
+				i.InFight, i.Staged, i.HasPortal = true, staged, false
+				i.Tune.ChickenPct, i.Tune.ChickenHellPct = 10, 10
+				if hell {
+					i.Diff = d2.Hell
+				}
+			})
+			want := Chicken
+			if staged {
+				want = DrinkLife
+			}
+			if got := Decide(in); got != want {
+				t.Errorf("hell %v staged %v: %v, want %v", hell, staged, got, want)
+			}
+			in.HealReady = false
+			if got := Decide(in); got != Chicken {
+				t.Errorf("hell %v staged %v, no potion ready: %v, want chicken", hell, staged, got)
+			}
+		}
+	}
+}
