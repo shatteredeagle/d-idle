@@ -16,7 +16,8 @@ no_milestone: "one-off owner-requested review"
 branch: agent/testreview
 lane: next
 evidence: docs/research/testing-methodology-review-2026-12-04.md
-verified: U
+verified: offline
+result: "Review doc written (matrix, 15 ranked findings, 10-line variable control checklist, banner list, pass-rule statistics, 5 owner decisions). Docs only, verified offline from the committed records; no run, nothing live. Not build-specific."
 owns:
   - "docs/research/testing-methodology-review-2026-12-04.md"
 exclusive: []
@@ -31,7 +32,7 @@ Owner asked 2026-12-04 for an independent review of testing docs and practice fo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Matrix of test classes by controlled, partial and uncontrolled variables with evidence
-- [ ] #2 Top 15 findings ranked, each with incident, correct control and exact change
-- [ ] #3 Variable control checklist, banner list, statistical guidance, 5 owner decisions
+- [x] #1 Matrix of test classes by controlled, partial and uncontrolled variables with evidence
+- [x] #2 Top 15 findings ranked, each with incident, correct control and exact change
+- [x] #3 Variable control checklist, banner list, statistical guidance, 5 owner decisions
 <!-- AC:END -->
