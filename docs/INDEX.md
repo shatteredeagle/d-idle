@@ -582,6 +582,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [input.md](input.md): Input: helper, client, transform (agent INPUT)
 - [invariants.md](invariants.md): Invariant monitor (knob `bot.invariants`) (status: current (card invmon, 2026-11-25). Logging only. Source: P1 of...)
 - [items.md](items.md): Items, economy and runewords for the offline bot (agent ITEMRESEARCH)
+- [journal.md](journal.md): Decision journal and `d2why` (status: current (card whymvp1, 2026-12-04). Log only: nothing here changes what the hero does. Source:...)
 - [killcredit.md](killcredit.md): Kill credit and hits per cast (change killcredit)
 - [killfix.md](killfix.md): KILLFIX: removing the two top kill-gap causes on d2d (2026-10-30) (status: current. Tags: V = measured on hidden d2d (fresh uncheated Sorceress, 2 virtual hours per run, parallel...)
 - [killloop.md](killloop.md): killloop: where the seconds per kill go on the sandbox Paladin (2026-11-09 log) (status: analysis, no code change. Tags: V = measured from the sandbox log (11.7 h, 2201 `killtime` lines,...)
