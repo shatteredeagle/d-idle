@@ -21,6 +21,12 @@ import (
 // Difficulty names used by the plan files.
 var difficulties = []string{"normal", "nightmare", "hell"}
 
+// FreshRule is the fresh_xp_ratio and fresh_xp_min_clvl of a class row (see Plan.freshBeatsFallback).
+type FreshRule struct {
+	Ratio   float64
+	MinClvl int
+}
+
 // Step is one progression entry: farm Area while the character level is in [EnterLvl, LeaveLvl].
 type Step struct {
 	Area     int
@@ -124,7 +130,7 @@ type Plan struct {
 	ClassSteps map[string]map[string][]Step
 	// FreshXP is the fresh_xp_ratio of each class row of levelplan-<difficulty>.json (even a review-only one), by
 	// difficulty and lowercased class; see Pick.
-	FreshXP   map[string]map[string]float64
+	FreshXP   map[string]map[string]FreshRule
 	Runs      map[string]Run // by normalised key
 	Waypoints map[int]bool   // area ids with a waypoint
 	Towns     map[int]int    // act (1-based) -> town area id
@@ -137,7 +143,7 @@ type Plan struct {
 // aliases are accepted and malformed entries are skipped with a warning rather than failing the load.
 func LoadPlan(dir string) (*Plan, error) {
 	p := &Plan{
-		Areas: map[int]AreaInfo{}, Steps: map[string][]Step{}, ClassSteps: map[string]map[string][]Step{}, FreshXP: map[string]map[string]float64{}, Runs: map[string]Run{},
+		Areas: map[int]AreaInfo{}, Steps: map[string][]Step{}, ClassSteps: map[string]map[string][]Step{}, FreshXP: map[string]map[string]FreshRule{}, Runs: map[string]Run{},
 		Waypoints: map[int]bool{}, Towns: map[int]int{}, byName: map[string]int{},
 	}
 	read := func(name string) ([]byte, error) {
@@ -344,10 +350,10 @@ func (p *Plan) parseLevelPlan(diff string, b []byte) error {
 		return err
 	}
 	byClass := map[string][]Step{}
-	fresh := map[string]float64{}
+	fresh := map[string]FreshRule{}
 	for name, c := range lp.Classes {
 		if c.FreshXPRatio > 0 {
-			fresh[name] = c.FreshXPRatio
+			fresh[name] = FreshRule{Ratio: c.FreshXPRatio, MinClvl: c.FreshXPMinClvl}
 		}
 		if !c.Active {
 			continue
@@ -629,8 +635,8 @@ func (p *Plan) pickByXP(diff string, level int, o PickOptions) (st Step, ok, ref
 // still in its window (a fresh game refills it). Only cleared fields count, never guarded or avoided ones: a fresh
 // game does not open a closed road. Without an estimate for a cleared field the plan order stands.
 func (p *Plan) freshBeatsFallback(diff string, level int, o PickOptions, bestXP float64) bool {
-	ratio := p.FreshXP[diff][o.Class]
-	if ratio <= 0 || o.Cleared == nil {
+	rule := p.FreshXP[diff][o.Class]
+	if rule.Ratio <= 0 || level < rule.MinClvl || o.Cleared == nil {
 		return false
 	}
 	ref := 0.0
@@ -641,7 +647,7 @@ func (p *Plan) freshBeatsFallback(diff string, level int, o PickOptions, bestXP 
 		}
 		ref = max(ref, o.XP(s))
 	}
-	return ref > 0 && bestXP < ratio*ref
+	return ref > 0 && bestXP < rule.Ratio*ref
 }
 
 // earlyGap is how many levels below its entry level a step is refused when a cleared step still covers the character.

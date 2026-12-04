@@ -60,7 +60,7 @@ func TestFreshRatioIsPlanData(t *testing.T) {
 	if _, ok := p.Pick("normal", 16, o); !ok {
 		t.Fatal("setup: the Paladin falls back to an open field")
 	}
-	p.FreshXP = map[string]map[string]float64{"normal": {"paladin": 0.5}}
+	p.FreshXP = map[string]map[string]FreshRule{"normal": {"paladin": {Ratio: 0.5}}}
 	if s, ok := p.Pick("normal", 16, o); ok {
 		t.Errorf("ratio 0.5 on the Paladin row: picked %d %s", s.Area, s.Name)
 	}

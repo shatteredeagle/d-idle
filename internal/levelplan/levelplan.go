@@ -60,7 +60,9 @@ type ClassPlan struct {
 	// FreshXPRatio (0 = off) is the share of the best cleared in-window field's XP per kill below which the picker starts
 	// a fresh game (which refills the cleared fields) instead of farming a poorer open one. Read for review-only plans too.
 	FreshXPRatio float64 `json:"fresh_xp_ratio,omitempty"`
-	Slices       []Slice `json:"slices"`
+	// FreshXPMinClvl is the character level from which the ratio applies (0 = from level 1).
+	FreshXPMinClvl int     `json:"fresh_xp_min_clvl,omitempty"`
+	Slices         []Slice `json:"slices"`
 }
 
 // Farms are the farm slices in plan order.
@@ -193,8 +195,8 @@ func (c *ClassPlan) validate(r Refs) error {
 	if c.Build == "" {
 		return fmt.Errorf("no build")
 	}
-	if c.FreshXPRatio < 0 || c.FreshXPRatio > 1 {
-		return fmt.Errorf("fresh_xp_ratio %v outside 0..1", c.FreshXPRatio)
+	if c.FreshXPRatio < 0 || c.FreshXPRatio > 1 || c.FreshXPMinClvl < 0 {
+		return fmt.Errorf("fresh_xp_ratio %v outside 0..1 or fresh_xp_min_clvl %d negative", c.FreshXPRatio, c.FreshXPMinClvl)
 	}
 	ids := map[string]bool{}
 	var farms []Slice
