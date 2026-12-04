@@ -123,6 +123,30 @@ func TestParseAttempt(t *testing.T) {
 	}
 }
 
+// runnerJSON is the part of a runner result file the report reads.
+func runnerJSON(status string, killed, noWrites bool, worn string) string {
+	return fmt.Sprintf(`{"status":%q,"asserts":[{"kind":"boss_killed","ok":%v},{"kind":"no_writes","ok":%v}],%s"prov":{"bot_sha256":"b","d2d_sha256":"d","load1":3,"pace":20},"state":{"level":18,"stats":{"str":30}}}`, status, killed, noWrites, worn)
+}
+
+const wornOK = `"worn_start_ok":true,`
+
+func putRun(t *testing.T, dir, cell, rep string, seed int, log, runner string) {
+	t.Helper()
+	d := filepath.Join(dir, cell, rep)
+	if err := os.MkdirAll(d, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	base := filepath.Join(d, fmt.Sprintf("x_Paladin_%d", seed))
+	if err := os.WriteFile(base+".bot.log", []byte(log), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if runner != "" {
+		if err := os.WriteFile(base+".json", []byte(runner), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
 func TestReadArenaAndText(t *testing.T) {
 	dir := t.TempDir()
 	plan, _, err := arenaBuild(andy, "Paladin", 11, 2, "level", []string{"16", "18"}, baseParams("Paladin"), nil)
@@ -132,19 +156,11 @@ func TestReadArenaAndText(t *testing.T) {
 	if err := writeJSONFile(filepath.Join(dir, "cells.json"), plan); err != nil {
 		t.Fatal(err)
 	}
-	put := func(cell, rep, body string) {
-		d := filepath.Join(dir, cell, rep)
-		if err := os.MkdirAll(d, 0o755); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(filepath.Join(d, "x_Paladin_11.bot.log"), []byte(body), 0o644); err != nil {
-			t.Fatal(err)
-		}
-	}
-	put(plan.Cells[0].ID, "rep1", logKill)
-	put(plan.Cells[0].ID, "rep2", logDeath)
-	put(plan.Cells[1].ID, "rep1", logKill)
-	put(plan.Cells[1].ID, "rep2", logKill)
+	kill, lose := runnerJSON("GREEN", true, true, wornOK), runnerJSON("RED", false, true, wornOK)
+	putRun(t, dir, plan.Cells[0].ID, "", 501, logKill, kill)
+	putRun(t, dir, plan.Cells[0].ID, "", 502, logDeath, lose)
+	putRun(t, dir, plan.Cells[1].ID, "", 501, logKill, kill)
+	putRun(t, dir, plan.Cells[1].ID, "", 502, logKill, kill)
 	rep, err := ReadArena(dir)
 	if err != nil {
 		t.Fatal(err)
@@ -159,11 +175,51 @@ func TestReadArenaAndText(t *testing.T) {
 	if c0.Tries != 3 || c0.Cancels != 1 || c0.Ends[EndDied] != 1 || c0.Ends[EndKilled] != 1 {
 		t.Errorf("tries %d cancels %d ends %v", c0.Tries, c0.Cancels, c0.Ends)
 	}
+	if rep.Gate == nil || rep.Gate.Valid {
+		t.Errorf("two seeds per cell must make the gate invalid: %+v", rep.Gate)
+	}
 	var b bytes.Buffer
 	rep.Text(&b)
-	for _, w := range []string{"CHEATED/IMPOSSIBLE-setup", "MECHANICS ONLY", "50%", "100%", "safety cancel", "died:1"} {
+	for _, w := range []string{"CHEATED/IMPOSSIBLE-setup", "MECHANICS ONLY", "50%", "100%", "safety cancel", "died:1", "95% CI", "NOT VALID"} {
 		if !strings.Contains(b.String(), w) {
 			t.Errorf("table lacks %q:\n%s", w, b.String())
+		}
+	}
+}
+
+// A run that did not measure the cell is VOID (never a kill, never a fail); a replay of a counted seed is listed, not counted.
+func TestReadArenaVoidAndReplay(t *testing.T) {
+	dir := t.TempDir()
+	plan, _, err := arenaBuild(andy, "Paladin", 11, 2, "level", []string{"16"}, baseParams("Paladin"), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := writeJSONFile(filepath.Join(dir, "cells.json"), plan); err != nil {
+		t.Fatal(err)
+	}
+	id := plan.Cells[0].ID
+	kill := runnerJSON("GREEN", true, true, wornOK)
+	idle := `{"msg":"minute","area":37,"potionsUsed":0,"hitsTaken":0,"hpMinPct":100}` + "\n"
+	putRun(t, dir, id, "", 501, logKill, kill)
+	putRun(t, dir, id, "rep2", 501, logKill, kill)                                   // replay of 501
+	putRun(t, dir, id, "", 502, idle, runnerJSON("RED", false, true, wornOK))        // no boss decision
+	putRun(t, dir, id, "", 503, logKill, runnerJSON("BLOCKED", false, true, wornOK)) // runner blocked
+	putRun(t, dir, id, "", 504, logKill, runnerJSON("GREEN", true, true, ""))        // worn set not confirmed
+	putRun(t, dir, id, "", 505, logKill, runnerJSON("GREEN", true, false, wornOK))   // a write after the start
+	putRun(t, dir, id, "", 506, logKill, runnerJSON("RED", false, true, wornOK))     // runner and log disagree
+	putRun(t, dir, id, "", 507, logKill, "")                                         // no result file
+	putRun(t, dir, id, "", 508, logDeath, runnerJSON("RED", false, true, wornOK))    // a real loss
+	rep, err := ReadArena(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := rep.Cells[0]
+	if c.N != 2 || c.Kills != 1 || c.Deaths != 1 || c.Voids != 6 || c.Replays != 1 {
+		t.Errorf("cell %+v", c)
+	}
+	for _, a := range c.Attempts {
+		if a.Seed == 501 && !a.Replay && a.Void != "" {
+			t.Errorf("first run of 501 void: %s", a.Void)
 		}
 	}
 }
@@ -197,5 +253,62 @@ func TestArenaBuildFlag(t *testing.T) {
 	q.Build = "sorceress_normal30_atk"
 	if _, _, err = arenaBuild(andy, "Paladin", 11, 1, "level", []string{"18"}, q, nil); err == nil {
 		t.Error("a Sorceress table for a Paladin cell was accepted")
+	}
+}
+
+// The faithful row (card arenagates): gear auto picks the tier by level, the healing count the gate wants comes after the
+// tier's pack clear (pre.kit_extra, the tier kit and belt counted), the purse is the earned one, no raw strength write, and one
+// run per independent seed. Two classes.
+func TestArenaFaithfulRow(t *testing.T) {
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		p := baseParams(class)
+		p.Gear = "auto"
+		p.Seeds = []int64{501, 502, 503}
+		plan, scs, err := arenaBuild(andy, class, 11, 3, "level", []string{"14", "20"}, p, nil)
+		if err != nil {
+			t.Fatalf("%s: %v", class, err)
+		}
+		if plan.Judge != "runner" || len(plan.Seeds) != 3 || plan.Attempts != 3 {
+			t.Errorf("%s: plan %+v", class, plan)
+		}
+		for i, want := range []string{"T10", "T18"} {
+			if plan.Cells[i].Params.Gear != want || scs[i].Pre.GearTier != class+"/"+want {
+				t.Errorf("%s: cell %d tier %s / %s want %s", class, i, plan.Cells[i].Params.Gear, scs[i].Pre.GearTier, want)
+			}
+			pre := scs[i].Pre
+			if len(pre.Items) != 0 || len(pre.Stats) != 0 || pre.Gold != arenaGold {
+				t.Errorf("%s: items %v stats %v gold %d: items would be wiped by the tier's clearinv, strength is the tier's own move", class, pre.Items, pre.Stats, pre.Gold)
+			}
+			tier, _, _ := scenario.ResolveGearTier(pre.GearTier, class)
+			have := countCode(pre.Belt, "hp1") + kitCount(tier, "hp1")
+			for _, k := range pre.KitExtra {
+				if k.Code == "hp1" {
+					have += k.Count
+				}
+			}
+			if have != arenaHealing && have < arenaHealing {
+				t.Errorf("%s %s: %d healing potions, the gate wants %d", class, want, have, arenaHealing)
+			}
+			if len(scs[i].Matrix.Seeds) != 3 || scs[i].Matrix.Seeds[0] != 501 {
+				t.Errorf("%s: matrix seeds %v", class, scs[i].Matrix.Seeds)
+			}
+		}
+	}
+	// the Sorceress is dressed like the staged one at clvl 14: the Greyform torso and the Strength move come from the tier data
+	tier, _, err := scenario.ResolveGearTier("Sorceress/T10", "Sorceress")
+	if err != nil || len(tier.Stats) != 1 || tier.Stats[0].To != "str" {
+		t.Fatalf("Sorceress T10: %v %+v", err, tier)
+	}
+	var torso string
+	for _, it := range tier.Items {
+		if it.Slot == "torso" {
+			torso = it.Code
+		}
+	}
+	if torso != "qui" {
+		t.Errorf("Sorceress T10 torso %q, want Greyform's base qui", torso)
+	}
+	if _, err := autoTier("Sorceress", 5); err == nil {
+		t.Error("auto tier below the lowest tier must be an error that names the level")
 	}
 }
