@@ -1,0 +1,5 @@
+ok | record 17 set 0x0001 clear 0x0000 | 0x2001
+ok | log lines /^Entered Kurast Docktown/ >= 1 | 18 lines, first: Entered Kurast Docktown area=Kurast Docktown goal=g1 inst=pg-8a154d694a3f type=area_change
+ok | writes after start: 0 | writes after start: 0
+ok | log lines /npc: menu open/ >= 1 | 17 lines, first: npc: menu open class=255 inst=pg-8a154d694a3f ms=11400 try=1
+FAIL | log lines /npc: not in the unit table after the walk/ >= 1 and <= 6 | 0 lines

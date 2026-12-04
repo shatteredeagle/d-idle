@@ -1,0 +1,8 @@
+job: 20261204-152825-ac255-7f2958
+kind: run -id townnpc.act3.uncheated -class Sorceress -seed 11 -parallel 1
+host_role: mac-m4
+bot_tree: mirror
+source: native build of the lab line rebase-20261130-d7e6d776 (commit d7e6d7769aeffc95b19458974d806ed6bf8f3f60), D2D_GAME_ONLY, Release, macOS arm64
+sha256: 1b55cc76b8b5dd2937ded1587d8bec8d9095d2d6456334e6b91c251a10c889c4
+installed: 2026-12-04T18:02:24Z
+rc 3
