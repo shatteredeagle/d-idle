@@ -101,6 +101,7 @@
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
 | clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
+| maclab | proposed | - | `internal/d2denv/proc.go`<br>`internal/d2dinput/userdir.go`<br>`internal/d2dinput/userdir_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`tools/mac`<br>`tools/labmac.sh`<br>`tools/macshims`<br>`tools/d2dslot.sh`<br>`tools/agentreap.sh`<br>`tools/provingground/run.sh`<br>`docs/process/mac-lab.md`<br>`docs/research/mac-lab-fleet-2026-12-04.md`<br>`docs/probes/mac-lab-prove-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | engagemeasure | in-progress | - | `docs/probes/engagement-measure-2026-12-04.md` | - |
@@ -204,14 +205,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c8dbd89e1 12-04 16:22 `Merge agent/maclab: Merge branch 'main' into maclab` (maclab)
+- 988db0944 12-04 16:20 `Merge branch 'main' into maclab` (-)
 - 9388d6d13 12-04 16:17 `Merge agent/engagemeasure: Merge branch 'main' into engagemeasure` (engagemeasure)
 - 2794ab34a 12-04 16:14 `Merge branch 'main' into engagemeasure` (-)
+- c729fb01d 12-04 16:14 `Merge remote-tracking branch 'origin/main' into agent/maclab` (-)
 - d3c5d9576 12-04 16:00 `Merge agent/townnpc2: Merge branch 'main' into townnpcpreset` (townnpc2)
 - d6427a2d6 12-04 16:00 `Merge agent/paladinrow: Merge branch 'main' into paladinrow` (paladinrow)
 - c7a74e64b 12-04 15:58 `Merge branch 'main' into townnpcpreset` (-)
 - 61725fd4f 12-04 15:58 `Merge branch 'main' into paladinrow` (-)
 - d1f17901f 12-04 15:52 `Merge agent/dlgrad1: Merge branch 'main' into dlgrad1` (dlgrad1)
-- b5c664c98 12-04 15:45 `Merge branch 'main' into dlgrad1` (-)
-- d7f9d67b9 12-04 15:31 `Merge agent/townnpc: merge origin/main` (townnpc)
-- 00ac04798 12-04 15:15 `merge origin/main` (-)
 <!-- statusgen:end -->
