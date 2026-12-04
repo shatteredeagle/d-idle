@@ -85,6 +85,8 @@ type RespecVerb struct {
 	Character string
 	Reason    string
 	Measured  func() bool
+	// LastReply is the raw JSON line of the last accepted reply (recorded as a test fixture).
+	LastReply string
 }
 
 // Respec runs the reset in the given scope ("" is both).
@@ -114,6 +116,11 @@ func (v *RespecVerb) Respec(ctx context.Context, scope string) (RespecResult, er
 	var res RespecResult
 	if err == nil {
 		res, err = parseRespec(r)
+		for _, l := range r.Lines {
+			if strings.HasPrefix(strings.TrimSpace(l), "{") {
+				v.LastReply = l
+			}
+		}
 	} else {
 		err = mapRespecErr(err)
 	}

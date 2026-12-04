@@ -58,6 +58,10 @@ func TestLiveRespecD2D(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: %v", verb, err)
 		}
+		e.Time, e.Success = time.Now().UTC(), true
+		if err := ledger.Append(e); err != nil {
+			t.Fatal(err)
+		}
 		t.Logf("%s -> %q", verb, r.Rest)
 	}
 	for _, kv := range strings.Split(envOr("D2BOT_RESPEC_SKILLS", "36:6,38:3"), ",") { // skill id:level, class skills of the hero's class
@@ -129,6 +133,7 @@ func TestLiveRespecD2D(t *testing.T) {
 			t.Fatal(err)
 		}
 		rec["verbReply"] = res
+		rec["verbRawReply"] = v.LastReply
 		after := read("after")
 		if after.SkillsZero || res.TokenAfter != "used" || res.After.SkillLevels != res.Before.SkillLevels || res.After.StatPts <= res.Before.StatPts {
 			t.Fatalf("stats scope: skills must be kept, stats refunded, token used: %+v", res)
