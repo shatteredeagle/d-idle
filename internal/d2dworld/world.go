@@ -429,10 +429,10 @@ func (w *World) borders(ctx context.Context, l *lvl) {
 	if l.raw != nil {
 		rawGrid = l.raw // the stamps of unbuilt doors must not hide a contact d2d proved
 	}
-	adj, unproven, pending, unlinked, notes := adjacent(own, lr, places, linked, rawGrid, across)
+	adj, unproven, pending, unlinked, notes, closed := adjacentClosed(own, lr, places, linked, rawGrid, across)
 	l.m.BorderNote = strings.Join(notes, "; ")
 	l.m.Adjacent, l.pending, l.unlinked = keepBorders(l.m.Adjacent, adj), pending, unlinked
-	l.m.Pending, l.m.Unproven = pending, unproven
+	l.m.Pending, l.m.Unproven, l.m.ClosedAcross = pending, unproven, closed
 	if l.pending == 0 {
 		l.tries = 0
 	}

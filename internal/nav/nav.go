@@ -112,6 +112,8 @@ type Navigator struct {
 	mouthSteps     map[mouthKey][]time.Time // recent step-aways per exit (mouthLoopMax)
 	borderSoftOnce bool                     // plan with the soft border cost only (planSearch retry)
 	doorFn         func(class int) bool     // test hook: is this object class a door (default: objects.txt IsDoor)
+	farSide        int                      // level whose far-side door lingerAtBorder found (ExitTo returns ErrFarSideDoor)
+	breakFn        func(class int) bool     // test hook: is this object class breakable (default: objects.txt name "Barrel")
 	doorLogged     map[[2]int]bool
 	doorMapLogged  bool // the grid around a gate door was logged once (smithfix diagnosis)
 	doorApproach   map[[2]int]int

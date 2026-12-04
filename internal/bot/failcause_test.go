@@ -29,6 +29,8 @@ func TestFailCauseFollowsTheTypeNotTheText(t *testing.T) {
 		{"reworded", reworded{fmt.Errorf("x: %w", nav.ErrNoExit)}, causeNoExit},
 		{"joined", errors.Join(errors.New("a"), nav.ErrNoExit), causeNoExit},
 		{"same words, no sentinel", errors.New("nav: no exit to that level"), causeOther},
+		{"blocked", fmt.Errorf("exit: %w", nav.ErrBlockedByObjects), causeBlocked},
+		{"far side", fmt.Errorf("exit: %w", nav.ErrFarSideDoor), causeFarSide},
 		{"no path", fmt.Errorf("walk: %w", nav.ErrNoPath), causeNoPath},
 		{"other", errors.New("something else"), causeOther},
 		{"nil", nil, causeNone},

@@ -18,6 +18,8 @@ const (
 	causeNoExit           // nav.ErrNoExit: no known way out of the level toward the wanted one
 	causeNoPath           // nav.ErrNoPath: a goal on this level cannot be reached (not an empty path)
 	causeStuck            // nav.ErrStuck: the walk made no progress
+	causeBlocked          // nav.ErrBlockedByObjects: barrels or the like seal the way and could not be broken
+	causeFarSide          // nav.ErrFarSideDoor: the gap is a door that belongs to the neighbour level and is shut
 )
 
 func (c failCause) String() string {
@@ -30,6 +32,10 @@ func (c failCause) String() string {
 		return "no_path"
 	case causeStuck:
 		return "stuck"
+	case causeBlocked:
+		return "blocked_by_objects"
+	case causeFarSide:
+		return "door_far_side"
 	}
 	return "other"
 }
@@ -40,6 +46,10 @@ func causeOf(err error) failCause {
 	switch {
 	case err == nil:
 		return causeNone
+	case errors.Is(err, nav.ErrFarSideDoor):
+		return causeFarSide
+	case errors.Is(err, nav.ErrBlockedByObjects):
+		return causeBlocked
 	case errors.Is(err, nav.ErrNoExit):
 		return causeNoExit
 	case errors.Is(err, nav.ErrStuck):
