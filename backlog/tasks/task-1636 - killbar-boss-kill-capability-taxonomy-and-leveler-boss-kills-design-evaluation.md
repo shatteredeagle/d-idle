@@ -1,10 +1,13 @@
 ---
 id: TASK-1636
-title: 'killbar: boss kill capability taxonomy and leveler boss kills (design evaluation)'
-status: Proposed
+title: >-
+  killbar: boss kill capability taxonomy and leveler boss kills (design
+  evaluation)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:29:00Z'
+updated_date: '2026-12-04T19:19:00Z'
 labels:
   - docs
   - research

@@ -102,10 +102,7 @@
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
 | clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
-| officialrows | proposed | - | `cmd/d2scenario/official.go`<br>`cmd/d2scenario/official_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/seed.go`<br>`cmd/d2scenario/stop.go`<br>`cmd/d2scenario/main.go`<br>`internal/scenario/official.go`<br>`internal/scenario/officialguard.go`<br>`internal/scenario/official_test.go`<br>`internal/scenario/bossquests.json`<br>`internal/scenario/result.go`<br>`internal/scenario/geartier.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`data/gearTiers/paladin.json`<br>`data/gearTiers/sorceress.json`<br>`tools/provingground/scenarios/official.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/official-rows.md` | - |
-| combatreview | proposed | - | `docs/research/combat-flow-review-2026-12-04.md` | - |
-| killbar | proposed | - | `docs/research/boss-kill-quality-and-leveler-2026-12-04.md` | - |
-| skillreview | in-progress | - | `docs/research/skill-usage-review-2026-12-04.md` | - |
+| townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
@@ -206,14 +203,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d3c5d9576 12-04 16:00 `Merge agent/townnpc2: Merge branch 'main' into townnpcpreset` (townnpc2)
+- d6427a2d6 12-04 16:00 `Merge agent/paladinrow: Merge branch 'main' into paladinrow` (paladinrow)
+- c7a74e64b 12-04 15:58 `Merge branch 'main' into townnpcpreset` (-)
+- 61725fd4f 12-04 15:58 `Merge branch 'main' into paladinrow` (-)
+- d1f17901f 12-04 15:52 `Merge agent/dlgrad1: Merge branch 'main' into dlgrad1` (dlgrad1)
+- b5c664c98 12-04 15:45 `Merge branch 'main' into dlgrad1` (-)
+- d7f9d67b9 12-04 15:31 `Merge agent/townnpc: merge origin/main` (townnpc)
+- 00ac04798 12-04 15:15 `merge origin/main` (-)
+- ea8bb8e55 12-04 15:14 `Merge agent/skillcards: skillcards: backlog cards from the skill-usage review (castlen, slotwhen, barbshouts, tablecover, immuneanswer, sorcstatic, tables5, respecdriver, necroready2)` (skillcards)
 - da8c602f1 12-04 13:59 `Merge agent/combatreview: Merge branch 'main' into combatreview` (combatreview)
-- cfbd92878 12-04 13:59 `Merge agent/skillreview: Merge branch 'main' into skillreview` (skillreview)
-- 273aacf90 12-04 13:59 `Merge agent/killbar: Merge branch 'main' into killbar` (killbar)
-- ba96088fc 12-04 13:51 `Merge branch 'main' into combatreview` (-)
-- 4031c5041 12-04 13:51 `Merge branch 'main' into skillreview` (-)
-- 0dde61ba9 12-04 13:51 `Merge branch 'main' into killbar` (-)
-- f9f10779c 12-04 13:41 `Merge agent/pacing: Merge branch 'main' into pacing` (pacing)
-- 8ae94c949 12-04 13:41 `Merge agent/bossfidelity: Merge branch 'main' into bossfidelity` (bossfidelity)
-- 9f729a4f2 12-04 13:35 `Merge branch 'main' into pacing` (-)
-- 6cd3062a0 12-04 13:35 `Merge branch 'main' into bossfidelity` (-)
 <!-- statusgen:end -->
