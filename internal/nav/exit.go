@@ -83,9 +83,13 @@ const farSideLinger = 12 * time.Second
 var ErrFarSideDoor = fmt.Errorf("%w: cause=door_far_side", ErrNoExit)
 
 // farSideShut reports whether lm says toward levelNo that the neighbour is linked, every cell across is closed, and the
-// character has stood there long enough.
+// character has stood there long enough. When the engine itself names a shut door of that neighbour against this level
+// (LevelMap.FarSideDoor, "debug doors") no wait is needed: the door cannot be operated from this side (card doorsverb).
 func farSideShut(lm *d2map.LevelMap, levelNo int, stood time.Duration) bool {
-	return lm != nil && lm.ClosedAcross[levelNo] && stood >= farSideLinger
+	if lm == nil || !lm.ClosedAcross[levelNo] {
+		return false
+	}
+	return lm.FarSideDoor[levelNo] || stood >= farSideLinger
 }
 
 // exitMaxDoors bounds the doors one ExitTo call opens without counting them as attempts.

@@ -65,3 +65,23 @@ func TestFarSideNeedsTheLinkAndTheWait(t *testing.T) {
 		t.Fatal("reported for a level that is not marked closed")
 	}
 }
+
+// With the engine's own "debug doors" naming a shut door of the neighbour against this level (LevelMap.FarSideDoor, card
+// doorsverb) the far-side verdict needs no wait; without it the 12 s remain, and the door alone (no closed edge) is no proof.
+func TestFarSideDoorFromTheVerbNeedsNoWait(t *testing.T) {
+	lm := &d2map.LevelMap{ClosedAcross: map[int]bool{32: true}, FarSideDoor: map[int]bool{32: true}}
+	if !farSideShut(lm, 32, 0) {
+		t.Fatal("a door the engine names did not end the wait")
+	}
+	if farSideShut(lm, 28, 0) {
+		t.Fatal("reported for a level the engine named nothing for")
+	}
+	lm.ClosedAcross = nil
+	if farSideShut(lm, 32, time.Hour) {
+		t.Fatal("a named door without a closed edge counted: the gap may be open (the door is elsewhere)")
+	}
+	lm = &d2map.LevelMap{ClosedAcross: map[int]bool{32: true}}
+	if farSideShut(lm, 32, 0) || !farSideShut(lm, 32, farSideLinger) {
+		t.Fatal("the fallback wait changed")
+	}
+}
