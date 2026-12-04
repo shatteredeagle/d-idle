@@ -1,7 +1,7 @@
 ---
 id: TASK-1627
 title: 'maclab: Proving Ground on the Mac minis, remote dispatch'
-status: In Progress
+status: Queued
 assignee:
   - live-agent
 created_date: '2026-12-04T17:57:00Z'
@@ -37,7 +37,7 @@ owns:
   - "docs/probes/mac-lab-prove-2026-12-04.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-04 21:41'
+updated_date: '2026-12-04 22:07'
 ---
 
 ## Description
