@@ -1,10 +1,11 @@
 ---
 id: TASK-1605
 title: 'sorcheld: official held-out Andariel check, Sorceress, seeds 101/102/103'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T03:14:00Z'
+updated_date: '2026-12-04T13:12:00Z'
 labels:
   - d2d
   - probe
