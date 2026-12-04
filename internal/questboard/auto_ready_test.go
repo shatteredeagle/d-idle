@@ -163,7 +163,17 @@ func TestReadyQuestNeedsRetryData(t *testing.T) {
 // boss retry rule (+2 levels) must not be the only way back. The pause policy lifts it on a timer (resume.json row
 // no_exit), a bounded number of times, in two builds. A death park of the same boss still waits for the retry rule.
 func TestReadyBossNoExitParkRetriesOnATimer(t *testing.T) {
-	const why = "exit to Barracks: nav: no exit to that level: level 28 from 27"
+	for _, tc := range []struct{ code, why string }{
+		{CodeNoExit, "exit to Barracks: nav: no exit to that level: level 28 from 27"},
+		// card navsweep: seed 104, Jail Level 2 to Jail Level 3 parked the Andariel chunk as no_path (cause=cut_off)
+		{CodeNoPath, "exit to Jail Level 3: nav: no path: gate to level 31 is on the map but not reachable from {115 75} (cause=cut_off, no way out found)"},
+	} {
+		tc := tc
+		t.Run(tc.code, func(t *testing.T) { readyBossWorldPark(t, tc.code, tc.why) })
+	}
+}
+
+func readyBossWorldPark(t *testing.T, code, why string) {
 	for _, bd := range builds {
 		t.Run(bd.class, func(t *testing.T) {
 			a := newReadyRig(t, bd.class, 20)
@@ -190,8 +200,8 @@ func TestReadyBossNoExitParkRetriesOnATimer(t *testing.T) {
 				if d := a.next(); d.Kind != DecBlocked {
 					t.Fatalf("not parked: %+v", d)
 				}
-				if run := a.x.runOf(t, sisters, andy); run.Code != CodeNoExit {
-					t.Fatalf("park code %q, want no_exit", run.Code)
+				if run := a.x.runOf(t, sisters, andy); run.Code != code {
+					t.Fatalf("park code %q, want %s", run.Code, code)
 				}
 			}
 			fit := ResumeInput{Calm: true, LifePct: 100, Level: 20}
