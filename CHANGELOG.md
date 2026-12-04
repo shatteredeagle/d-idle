@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into recert <!--sg:agent/recert-->
+- Merge branch 'main' into splitrestore <!--sg:agent/splitrestore-->
+- Merge branch 'main' into govdocs <!--sg:agent/govdocs-->
 - govlabels: card owns and result <!--sg:agent/govlabels-->
 - Merge branch 'main' into knobrule <!--sg:agent/knobrule-->
 - Merge branch 'main' into governrev <!--sg:agent/governrev-->

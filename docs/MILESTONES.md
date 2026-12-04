@@ -34,13 +34,14 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 132 | 104 | 1 | 0 | 20 | 0 | 7 | 79% | 2026-12-04 | 6 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1411 sorcnew |
-| m-24 Research and reviews | 62 | 55 | 0 | 0 | 2 | 0 | 4 | 89% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
+| (none) no milestone | 134 | 105 | 1 | 0 | 23 | 0 | 5 | 78% | 2026-12-04 | 6 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1411 sorcnew |
+| m-10 Backlog and merge tooling | 25 | 24 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
+| m-24 Research and reviews | 62 | 55 | 0 | 0 | 3 | 0 | 3 | 89% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-6 Combat loadout | 29 | 27 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-03 | 0 | - |
 | m-13 Dark ledger | 28 | 9 | 0 | 0 | 0 | 14 | 0 | 32% | 2026-12-03 | 19 | - |
 | m-14 Proving Ground and lab | 117 | 111 | 0 | 0 | 4 | 0 | 0 | 95% | 2026-12-03 | 6 | - |
-| m-16 Quests and navigation | 111 | 105 | 0 | 1 | 3 | 0 | 1 | 95% | 2026-12-03 | 6 | TASK-1582 navfix, TASK-983 bsmdef |
+| m-16 Quests and navigation | 111 | 106 | 0 | 0 | 3 | 0 | 1 | 95% | 2026-12-03 | 6 | TASK-983 bsmdef |
 | m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-03 | 0 | - |
 | m-21 Bot core and arbiter | 137 | 123 | 0 | 0 | 7 | 0 | 4 | 90% | 2026-12-03 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-23 Lab ops and tooling | 18 | 17 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-03 | 3 | TASK-745 mgonejob |
@@ -57,7 +58,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |
-| m-10 Backlog and merge tooling | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-04 | 0 | - |
 | m-8 Fork and upstream sync | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-01 | 0 | - |
 | m-7 Item generator fidelity | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |
