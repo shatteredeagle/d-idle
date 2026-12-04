@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Entitlements for the hardened runtime of the d.idle macOS bundle (tools/macsign.sh passes this file to the executables,
+  and only when it holds an active <key>).
+
+  Today NONE is active, and that is deliberate (U until the signed d2d has been started once on the Mac, see
+  docs/research/macos-signing-2026-12-04.md):
+  - Go programs (didle, d2bot, d2dview): no JIT, no unsigned memory, no DYLD variables, no dlopen of foreign code.
+  - d2d (C++ with SDL3, OpenAL Soft, StormLib): the dylibs in d2d/lib are signed by the same script with the same
+    identity, so library validation (which only demands "Apple or same team") passes; no disable-library-validation.
+  - No sandbox, no network server entitlement (sandbox is off, so none is needed), no camera, microphone or files.
+
+  If the signed d2d dies at start, try in this order, one at a time, and keep only what fixes it (read the reason with
+  `log show --last 2m --predicate 'process == "d2d"'` and the crash report in ~/Library/Logs/DiagnosticReports):
+    1. com.apple.security.cs.disable-library-validation   (a dylib is loaded that is NOT signed with our identity)
+    2. com.apple.security.cs.allow-dyld-environment-variables (a launcher sets DYLD_* or @rpath tricks)
+    3. com.apple.security.cs.allow-jit / allow-unsigned-executable-memory (the engine generates code at run time; U that it does)
+  Move the chosen key out of this comment into the dict; do not enable all of them "to be safe".
+-->
+<plist version="1.0">
+<dict>
+</dict>
+</plist>

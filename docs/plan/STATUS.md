@@ -200,6 +200,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d0cbb784b 12-04 11:23 `Merge agent/macsign: macsign: macOS signing and notarization tooling, mac-sign CI job (off), owner steps` (macsign)
 - f7410f244 12-04 09:51 `Merge agent/sorcfields: Merge branch 'main' into sorcfields` (sorcfields)
 - 29d10bf9e 12-04 09:51 `Merge agent/whymvp1: Merge branch 'main' into whymvp1` (whymvp1)
 - 13402715f 12-04 09:49 `Merge branch 'main' into sorcfields` (-)
@@ -209,5 +210,4 @@
 - f92b48a6e 12-04 09:15 `Merge agent/whyreview: Merge branch 'main' into whyreview` (whyreview)
 - 5614b3c51 12-04 09:13 `Merge branch 'main' into whyreview` (-)
 - 91e73a905 12-04 09:07 `Merge agent/sorcfireball: Merge branch 'main' into sorcfireball` (sorcfireball)
-- f8667bc0f 12-04 09:05 `Merge branch 'main' into sorcfireball` (-)
 <!-- statusgen:end -->
