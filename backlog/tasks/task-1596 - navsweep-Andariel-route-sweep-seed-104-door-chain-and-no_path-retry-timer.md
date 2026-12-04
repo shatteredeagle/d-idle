@@ -22,6 +22,7 @@ owns:
   - "internal/nav/seed104_test.go"
   - "internal/nav/seed208_test.go"
   - "internal/d2dworld/border.go"
+  - "internal/d2dworld/world.go"
   - "internal/d2dworld/placelinked_test.go"
   - "internal/d2dworld/testdata/seed207/"
   - "internal/d2dworld/testdata/seed208/"
