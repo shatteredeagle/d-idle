@@ -1,0 +1,31 @@
+d2why: 166 lines, game time span 2m29s
+mode: DEGRADED (no journal lines: read the older act gate, park, split, tick and minute lines; decision codes, refusals and run status changes are not available)
+
+FINAL STATE
+  area=Rogue Encampment family=town goal=level step=clear clvl=21
+  last decision: -
+  board run sisters_to_the_slaughter/andariel: parked
+
+HELD BACK NOW
+  [gate] sisters_to_the_slaughter since +00:01:39 age 50s: gate_potions: carry 4 healing potions of the 6 the boss wants
+  [park] sisters_to_the_slaughter/andariel since +00:01:39 age 50s: 0 antidotes < 2
+
+ANOMALIES
+  ! boss killed outside its chunk: andariel died 1 time(s) to the general fight, no boss run killed it
+  ! gate flapping: sisters_to_the_slaughter toggled 9 times inside 600 s
+
+HELD-BACK TIMELINE (last 30)
+  +00:00:19 .. +00:01:39 gate sisters_to_the_slaughter changed 9 times, last: unmet: sisters_to_the_slaughter: gate_potions: carry 4 healing potions of the 6 the boss wants
+  +00:01:39 park      sisters_to_the_slaughter/andariel parked: 0 antidotes < 2
+  +00:02:09 death     death in Catacombs Level 4
+  +00:02:29 split     split andariel
+
+PROFILE (source: tick)
+  parks=1 town trips=1 deaths=1 splits=1
+  area Cold Plains              1m20s
+  area Catacombs Level 4        0m30s
+  area Rogue Encampment         0m20s
+  area Blood Moor               0m19s
+  family level                  1m39s
+  family fight                  0m30s
+  family town                   0m20s

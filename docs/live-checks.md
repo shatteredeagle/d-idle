@@ -178,3 +178,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-1547 bossarena | #5 | One small sweep run on the worker host, or the exact command (live check) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1575 stagefix | #3 | live staged seed proves give succeeds after clearinv (live) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-1611 smithfix | #3 | Resume from the Cain snapshot reaches the Smith split, EARNED, writes after start 0 (verified live) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-1622 whymvp1 | #5 | One short accelerated lab run shown through d2why (live check, may stay open) | live drill on the sandbox, fresh hero, per the card result | open |

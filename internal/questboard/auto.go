@@ -150,6 +150,7 @@ func (e *Exec) setWhyLocked(why string) {
 	e.ax.why = why
 	if why != e.ax.logged {
 		e.ax.logged = why
+		e.journalHold(why)
 		if why != "" {
 			e.o.Log("quest auto-start held back", "why", why)
 		}
