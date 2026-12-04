@@ -1,10 +1,13 @@
 ---
 id: TASK-1602
-title: 'readytown: dark-launch readiness test of town.plan, quests.stepExec, loot.vaultTabs, items.advisor'
-status: Proposed
+title: >-
+  readytown: dark-launch readiness test of town.plan, quests.stepExec,
+  loot.vaultTabs, items.advisor
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-04T02:41:00Z'
+updated_date: '2026-12-04T10:03:00Z'
 labels:
   - docs
   - probe
