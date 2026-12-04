@@ -52,8 +52,36 @@ def load_log(path):
     return rows
 
 
-def journal_states(path):
-    """(ticks, uptime) from the debug states replies of the journal; uptime is None when none were read."""
+def wall(r):
+    """epoch seconds of a log line (RFC 3339 with nanoseconds)."""
+    import calendar
+    m = re.match(r"(\d+)-(\d+)-(\d+)T(\d+):(\d+):(\d+)(\.\d+)?", r.get("time", ""))
+    if not m:
+        return 0.0
+    y, mo, d, h, mi, se = map(int, m.groups()[:6])
+    return calendar.timegm((y, mo, d, h, mi, se)) + float(m.group(7) or 0)
+
+
+def vt_of(ticklines):
+    """wall time -> virtual seconds, linear between the bot's `tick` lines (they carry vtMs)."""
+    pts = sorted((wall(r), r["vtMs"] / 1000.0) for r in ticklines if "vtMs" in r)
+
+    def f(w):
+        if not pts:
+            return 0.0
+        if w <= pts[0][0]:
+            return pts[0][1]
+        for (w0, v0), (w1, v1) in zip(pts, pts[1:]):
+            if w0 <= w <= w1:
+                return v0 + (v1 - v0) * ((w - w0) / (w1 - w0) if w1 > w0 else 0)
+        return pts[-1][1]
+    return f
+
+
+def journal_states(path, end_s=None, win=None):
+    """(ticks, uptime) from the debug states replies of the journal; uptime is None when none were read.
+    end_s: virtual seconds of the bot run (last `tick` line vtMs); the journal of a field start can run on after the
+    bot stopped (V: a Barbarian run kept 700 s of ticks after the bot's last tick), so the window ends there."""
     last_tick, series = 0, []
     try:
         with open(path, errors="replace") as f:
@@ -76,6 +104,17 @@ def journal_states(path):
         return last_tick, None
     base = series[0][1]
     on, total = 0, 0
+    t_first = series[0][0]
+    if win:  # (from_s, to_s) of the bot run: only the ticks in it count
+        lo, hi = t_first + int(win[0] * 25), t_first + int(win[1] * 25)
+        last_tick = min(last_tick, hi)
+        series = [(max(t, lo), h) for i, (t, h) in enumerate(series) if (series[i + 1][0] if i + 1 < len(series) else last_tick) > lo]
+        series = [x for x in series if x[0] < last_tick]
+        if not series:
+            return last_tick, None
+    elif end_s:
+        last_tick = min(last_tick, series[0][0] + int(end_s * 25))
+        series = [x for x in series if x[0] < last_tick]
     for (t0, h0), (t1, _) in zip(series, series[1:] + [(last_tick, "")]):
         d = max(0, t1 - t0)
         total += d
@@ -92,8 +131,17 @@ def run_metrics(base):
         res = {}
     m = {"id": res.get("id", os.path.basename(base)), "class": res.get("class", ""), "seed": res.get("seed", ""),
          "status": res.get("status", "?"), "wall_s": res.get("wall_sec", 0)}
-    ticks, up = journal_states(base + ".jnl")
+    vt = [r.get("vtMs", 0) for r in log if r.get("msg") == "tick" and "vtMs" in r]
+    ticks, up = journal_states(base + ".jnl", (max(vt) / 1000.0) if vt else None)
     m["ticks"], m["state_uptime"] = ticks, up
+    # the fighting window: first buff cast to the end of the last fight (a hero standing in a cleared field needs no buff)
+    f2v = vt_of([r for r in log if r.get("msg") == "tick"])
+    bc = [wall(r) for r in log if r.get("msg") == "combat buff"]
+    fe = [wall(r) for r in log if str(r.get("msg", "")).startswith("combat fight area=")]
+    m["uptime_fighting"] = None
+    if bc and fe and f2v(max(fe)) > f2v(min(bc)) + 30:
+        m["uptime_fighting"] = journal_states(base + ".jnl", None, (f2v(min(bc)), f2v(max(fe))))[1]
+    m["virtual_s"] = round(max(vt) / 1000.0) if vt else 0
     minute = [r for r in log if r.get("msg") == "minute"]
     m["minutes"] = len(minute)
     m["deaths"] = max([r.get("deaths", 0) for r in minute] or [0])
@@ -139,12 +187,14 @@ def run_metrics(base):
 
 
 def runs(d):
-    for p in sorted(glob.glob(os.path.join(d, "*.bot.log"))):
-        yield run_metrics(p[: -len(".bot.log")])
+    """d is a directory or a glob of directories (one per seed)."""
+    for dd in sorted(glob.glob(d)):
+        for p in sorted(glob.glob(os.path.join(dd, "*.bot.log"))):
+            yield run_metrics(p[: -len(".bot.log")])
 
 
-COLS = ["id", "class", "seed", "status", "wall_s", "ticks", "deaths", "potions", "kills", "fights", "damage", "minlife",
-        "buff_casts", "state_uptime", "sidesteps", "reversals", "fight_moves", "fight_attacks", "never_in_range", "nav_stuck"]
+COLS = ["id", "class", "seed", "status", "wall_s", "virtual_s", "deaths", "potions", "kills", "fights", "damage", "minlife",
+        "buff_casts", "state_uptime", "uptime_fighting", "sidesteps", "reversals", "fight_moves", "fight_attacks", "never_in_range", "nav_stuck"]
 
 
 def fmt(v):
@@ -170,8 +220,8 @@ def main(argv):
         label, _, d = a.partition("=")
         for m in runs(d):
             groups.setdefault((m["id"], m["class"], label), []).append(m)
-    num = ["deaths", "potions", "kills", "damage", "minlife", "buff_casts", "state_uptime", "sidesteps", "reversals",
-           "fight_moves", "fight_attacks", "never_in_range", "nav_stuck", "ticks"]
+    num = ["deaths", "potions", "kills", "damage", "minlife", "buff_casts", "state_uptime", "uptime_fighting", "sidesteps", "reversals",
+           "fight_moves", "fight_attacks", "never_in_range", "nav_stuck", "virtual_s"]
     print("scenario\tclass\tarm\tn\tgreen\t" + "\t".join(num) + "\tevid\tckpt")
     for (sid, cls, label), ms in groups.items():
         row = [sid, cls, label, str(len(ms)), str(sum(1 for m in ms if m["status"] == "GREEN"))]

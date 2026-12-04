@@ -128,6 +128,16 @@
       "monster": "fallen1",
       "n": 10
      }
+    ],
+    "skills": [
+     {
+      "skill": 138,
+      "points": 1
+     },
+     {
+      "skill": 149,
+      "points": 1
+     }
     ]
    },
    "trigger": {
@@ -135,7 +145,7 @@
     "knobs": {
      "combat.deliveryUpkeep": 2
     },
-    "build": "barbarian_melee_normal30"
+    "build": "barbarian_frenzy_guide"
    },
    "budget": {
     "virtual_min": 12
@@ -152,7 +162,7 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
-   "notes": "Card readycombat (TASK-1603). Mirrors the offline TestBuffsStayUp (internal/combat/upkeep_uptime_test.go) in the lab: same buff, 12 virtual min, a pack kept alive by respawn-free Blood Moor clearing. Arms by env D2SCEN_KNOBS (0 old pass, 1 shadow, 2 driver). The verdict numbers (state uptime from the debug states reply hashes of the journal, casts per minute, deaths, potions) come from tools/provingground/readycombat_stats.py, not from these asserts.",
+   "notes": "Card readycombat (TASK-1603). Mirrors the offline TestBuffsStayUp (internal/combat/upkeep_uptime_test.go) in the lab: same buff, 12 virtual min, a pack kept alive by respawn-free Blood Moor clearing. Arms by env D2SCEN_KNOBS (0 old pass, 1 shadow, 2 driver). The verdict numbers (state uptime from the debug states reply hashes of the journal, casts per minute, deaths, potions) come from tools/provingground/readycombat_stats.py, not from these asserts. Barbarian: the default table barbarian_melee_normal30 learns no shout (pilot 2026-12-03: 0 combat buff lines), so the build is barbarian_frenzy_guide plus one SETUP point each in Shout (138) and Battle Orders (149).",
    "assert": [
     {
      "kind": "log_line",
@@ -218,6 +228,10 @@
      {
       "skill": 112,
       "points": 1
+     },
+     {
+      "skill": 117,
+      "points": 1
      }
     ],
     "bind": [
@@ -249,7 +263,7 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
-   "notes": "Card readycombat (TASK-1603). Mirrors the offline TestBuffsStayUp (internal/combat/upkeep_uptime_test.go) in the lab: same buff, 12 virtual min, a pack kept alive by respawn-free Blood Moor clearing. Arms by env D2SCEN_KNOBS (0 old pass, 1 shadow, 2 driver). The verdict numbers (state uptime from the debug states reply hashes of the journal, casts per minute, deaths, potions) come from tools/provingground/readycombat_stats.py, not from these asserts.",
+   "notes": "Card readycombat (TASK-1603). Mirrors the offline TestBuffsStayUp (internal/combat/upkeep_uptime_test.go) in the lab: same buff, 12 virtual min, a pack kept alive by respawn-free Blood Moor clearing. Arms by env D2SCEN_KNOBS (0 old pass, 1 shadow, 2 driver). The verdict numbers (state uptime from the debug states reply hashes of the journal, casts per minute, deaths, potions) come from tools/provingground/readycombat_stats.py, not from these asserts. Paladin: pilot 2026-12-03 with Blessed Hammer only had no upkeep buff (0 combat buff lines, aura Concentration only), so one SETUP point goes into Holy Shield (117, skills.txt aurastate holyshield).",
    "assert": [
     {
      "kind": "log_line",
