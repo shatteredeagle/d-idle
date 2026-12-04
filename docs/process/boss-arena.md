@@ -47,3 +47,6 @@ The first lab runs found the original row (`goal boss:<name>` from a field start
 - `pre.clear_spare` (`debug kill spare andariel`): the rest of the level is killed so the row is a duel; without it the hero died in seconds at the landing;
 - bug found and fixed in `internal/combat/target.go`: a monster whose unit id equals the player's id (ids are per unit type; Andariel was id 1 and so was the hero) was dropped from the targets, so every attack ended "combat: target not found".
 - `boss.retreat` (knob, default 0, dark-launch) switches the staged retreat of agent/bossadapter; `bossarena plan` accepts `retreat on` now that the knob exists in docs/knobs.md.
+
+## Default Sorceress table (2026-12-04)
+- The fresh Sorceress now plays `sorceress_normal30_atk` (Fire Ball); the cold table is `-build sorceress_normal30`. Arena cells with no `-build` use the Fire Ball table from this date; earlier cells with no `-build` used the cold one. The earned Sorceress track runs (agent/earnedsorc, seeds 401-403) used the old default: re-run on new seeds.

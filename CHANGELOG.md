@@ -8,6 +8,15 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- macfleet: leakcheck fix (host names in the plan doc) <!--sg:agent/macfleet-->
+- macsign: macOS signing and notarization tooling, mac-sign CI job (off), owner steps <!--sg:agent/macsign-->
+- Merge branch 'main' into sorcfields <!--sg:agent/sorcfields-->
+- Merge branch 'main' into whymvp1 <!--sg:agent/whymvp1-->
+- Merge branch 'main' into whyreview <!--sg:agent/whyreview-->
+- Merge branch 'main' into sorcfireball <!--sg:agent/sorcfireball-->
+- Merge branch 'main' into macdeploy <!--sg:agent/macdeploy-->
+- act1curve: Act 1 Normal leveling curve and Andariel gate levels (research) <!--sg:agent/act1curve-->
+- Merge remote-tracking branch 'origin/main' into agent/sorcheld <!--sg:agent/sorcheld-->
 - Merge branch 'main' into readytown <!--sg:agent/readytown-->
 - Merge branch 'main' into navsweep2 <!--sg:agent/navsweep2-->
 - Merge branch 'main' into ckptfix <!--sg:agent/ckptfix-->

@@ -296,7 +296,7 @@
   },
   "sorceress": {
    "archetype": "caster",
-   "build": "sorceress_normal30",
+   "build": "sorceress_normal30_atk",
    "tag": "S/U: entries from SME, caster archetype; dungeon rows follow the caster legacyFloor (+2), SME alone suggested one level less",
    "slices": [
     {
