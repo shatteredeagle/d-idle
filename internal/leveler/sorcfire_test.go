@@ -33,8 +33,8 @@ func TestSorceressFireBuildSelectableAndDefaultsUnchanged(t *testing.T) {
 	if n := DefaultBuildName("sorceress"); n != "fallback" {
 		t.Errorf("default sorceress build %q, want fallback", n)
 	}
-	if n := SelectBuild("sorceress", 1, nil); n != SorceressNormal30 {
-		t.Errorf("fresh sorceress build %q, want %s", n, SorceressNormal30)
+	if n := SelectBuild("sorceress", 1, nil); n != SorceressFireBall {
+		t.Errorf("fresh sorceress build %q, want %s", n, SorceressFireBall)
 	}
 	// Paladin: the selector registration changed nothing for a second class.
 	if n := DefaultBuildName("paladin"); n != "paladin-normal30" {
