@@ -2,6 +2,7 @@ package sweep
 
 import (
 	"regexp"
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/scenario"
@@ -146,5 +147,61 @@ func TestSelect(t *testing.T) {
 	}
 	if n := len(s.Select(nil, 2)); n < 5 {
 		t.Errorf("act 2 selected %d", n)
+	}
+}
+
+func TestSummarizeTrendAndAlarms(t *testing.T) {
+	outs := []Outcome{
+		{Segment: "a1.den", Class: "Paladin", Seed: 700, Result: ClsDone},
+		{Segment: "a1.den", Class: "Paladin", Seed: 701, Result: ClsNav, Detail: "no exit to that level: level 28 from 27", Dumps: []string{"d/x.gz"}},
+		{Segment: "a1.den", Class: "Paladin", Seed: 702, Result: ClsHarness},
+		{Segment: "a1.den", Class: "Sorceress", Seed: 700, Result: ClsDone},
+	}
+	rows := Summarize("2026-12-05", "abc", outs)
+	if len(rows) != 2 || rows[0].Class != "Paladin" || rows[0].N != 2 || rows[0].Done != 1 || rows[0].Void != 1 || rows[0].Rate != 0.5 || rows[0].Failed["nav"] != 1 {
+		t.Fatalf("%+v", rows)
+	}
+	if rows[0].Seeds != [2]int64{700, 702} {
+		t.Errorf("seeds %v", rows[0].Seeds)
+	}
+	var buf strings.Builder
+	if err := WriteTrend(&buf, rows); err != nil {
+		t.Fatal(err)
+	}
+	back, err := ReadTrend(strings.NewReader(buf.String()))
+	if err != nil || len(back) != 2 || back[0].Segment != "a1.den" {
+		t.Fatalf("round trip %v %+v", err, back)
+	}
+	if _, err := ReadTrend(strings.NewReader("{\n")); err == nil {
+		t.Error("a damaged trend line was accepted")
+	}
+	prev := []TrendLine{{Date: "2026-12-04", Commit: "old", Segment: "a1.den", Class: "Paladin", N: 20, Done: 19, Rate: 0.95}}
+	al := Alarms(prev, rows)
+	if len(al) != 1 || !strings.Contains(al[0], "a1.den Paladin") {
+		t.Errorf("alarms %v", al)
+	}
+	if al := Alarms(prev, []TrendLine{{Segment: "a1.den", Class: "Paladin", N: 20, Done: 18, Rate: 0.9}}); len(al) != 0 {
+		t.Errorf("a 5 point dip alarmed: %v", al)
+	}
+	rep := RenderReport("2026-12-05", "abc", rows, prev, outs)
+	for _, want := range []string{"| a1.den | Paladin | 1 / 2 | 50% |", "REGRESSION", "**nav** `a1.den`", "Pal/701", "d/x.gz"} {
+		if !strings.Contains(rep, want) {
+			t.Errorf("report lacks %q:\n%s", want, rep)
+		}
+	}
+}
+
+func TestRenderCoverageMentionsEveryQuestAndSegment(t *testing.T) {
+	c, s := load(t)
+	md := RenderCoverage(c, s)
+	for _, q := range c.Quests {
+		if !strings.Contains(md, "`"+q.ID+"`") {
+			t.Errorf("quest %s missing", q.ID)
+		}
+	}
+	for _, g := range s.Segments {
+		if !strings.Contains(md, "`"+g.ID+"`") {
+			t.Errorf("segment %s missing", g.ID)
+		}
 	}
 }

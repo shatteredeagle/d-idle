@@ -57,7 +57,7 @@ func TestClassifyTable(t *testing.T) {
 		{"finished-read park is a quest bug", red(120), jl("quest board: x/y parked: gave up after 3 tries: all steps done but the quest does not read as finished (waiting for the save or memory)"), nil, ClsQuest},
 		{"hand-in failure is a quest bug", red(200), jl("action failed", "what", "hand in", "err", "town: the item did not change after the pick: Chain Boots"), nil, ClsQuest},
 		{"death loop", red(200), strings.Repeat(jl("death overlay: pressed Esc to continue"), DeathLoopMin), nil, ClsDeathLoop},
-		{"a few deaths are not a failure", red(360), jl("quest board: starting chunk a/b")+strings.Repeat(jl("death overlay: pressed Esc to continue"), DeathLoopMin-1), nil, ClsTimeout},
+		{"a few deaths are not a failure", red(360), jl("quest board: starting chunk a/b") + strings.Repeat(jl("death overlay: pressed Esc to continue"), DeathLoopMin-1), nil, ClsTimeout},
 		{"auto start never happened", red(360), jl("quest auto-start held back"), nil, ClsQuest},
 		{"auto start happened, ran out", red(350), jl("quest board: starting chunk sisters_to_the_slaughter/andariel"), nil, ClsTimeout},
 		{"tap never made", red(90), "", func(i *Input) { i.StartBy = "tap"; i.Result.Taps = nil }, ClsQuest},
