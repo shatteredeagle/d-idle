@@ -1,0 +1,21 @@
+# Certification rows (`official.*`)
+
+> status: current (card officialrows, 2026-12-04). Code: `internal/scenario/official*.go`, `cmd/d2scenario/official.go`. Why: `docs/research/testing-methodology-review-2026-12-04.md` findings 2, 3, 4, 6, 9.
+
+A certification is the runner's verdict on a committed row at a commit on main. Nothing here is judged by hand.
+
+## What the runner enforces
+- **Where the row lives.** Ids starting `official.` exist only in `tools/provingground/scenarios/official.json` (load error elsewhere). A row needs `budget.stop_on: boss_killed`, `pre.from_save`, `pre.gear_tier`, a `no_writes` and a `boss_killed` assert, and a boss with a quest word in `internal/scenario/bossquests.json`.
+- **Guards** (`run` and `exec-one`): `-dir` inside the repo, a clean tree (untracked files count), HEAD an ancestor of `origin/main` (run `git fetch` first), the seed not already spent in `data/seeds/heldout.json`. Load above 0.75 per CPU (`D2SCEN_LOAD_LIMIT`) refuses the batch, which always runs `-parallel 1`. `-exploratory-override` lifts them and the result is labelled EXPLORATORY (`official.label`), never a certification.
+- **Labels.** OFFICIAL (guards hold, fresh seed from the held-out range, 1000 upward or listed in heldout.json), DRYRUN (guards hold, exploratory seed: the mandatory dry run of the exact row), EXPLORATORY. A result that cannot name its build (`D2D_ENGINE_COMMIT`, `D2D_DATA_VERSION`, the bot and d2d hashes) is relabelled EXPLORATORY; the lab wrapper exports the two env values.
+- **Stop.** The run ends itself `budget.stop_grace_s` (default 90) virtual seconds after the `combat kill` line of the row's boss (`vtMs` of the bot's journal lines; wall fallback 3 times the grace), then the observer reads the state and the assertions judge.
+- **Verdicts.** GREEN, RED, or VOID. VOID: no measured event (wall cap, SIGTERM, harness stop such as `D2SCEN_STOP_AFTER_SPLIT`, an aborted start, a boss kill assert failing with no `boss run` or kill line in the log). A failed `no_writes` is RED. A preflight refusal stays BLOCKED. Only GREEN and RED spend the seed (`official.seed_spent`). `Gate` treats VOID as not passing: rerun the same seed with the same code.
+- **Target-reachable preflight** (rows with `pre.from_save`, and every official row), before the run start: every `boss_killed` and `quest_bits` (set) target is read against the staged hero's quest words; already met gives BLOCKED `target already done in the clone`.
+- **Corpus recipe.** `set.json` may record `for_boss`, `quest_words` (record to word), `clvl`, `gold`, `stats`, `merc` (0 for none), `waypoints`, `source_run`. The loader refuses a clone whose `for_boss` quest is done; an official run needs all of them.
+- **Entry state.** `data/gearTiers/<class>.json` per tier `entry {clvl, clvl_margin, gold_max, merc, potions}`. An official row BLOCKS a clone above `clvl + clvl_margin` or with the wrong merc state, and writes its purse down to `gold_max` (`debug stat 14`, ledgered, inside SETUP-EQUIPPED). Values are S/U: gate rows of `actgates.json` (provisional until the arena re-derivation) and about 160 gold per level.
+
+## Result fields
+`results.json` rows carry `status`, `cause`, and `official`: `label`, `why`, `verdict`, `seed_spent`, `seed_register`, `code_commit`, `code_on_main`, `bot_sha256`, `bot_commit`, `d2d_sha256`, `engine_commit`, `game_data`, `row_sha256`, `kit` (tier plus hash), `load_start`, `load_end`, `speedup` (virtual seconds per wall second), `parallel`, `stopped_on`, `entry {clvl, gold_before, gold_after, merc, tier}`.
+
+## Witness (finding 9)
+A row may carry `witness: {commit|arm, note}`: the known-bad commit or arm it was seen RED on. `d2scenario witness [-list]` reports the rows without one; report-only, no CI failure yet.
