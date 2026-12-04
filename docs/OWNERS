@@ -126,12 +126,10 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-minutes.jsonl.gz  gaterun  gat
 docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate2multi-20261107-1811-g2h
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
-.github/workflows/ci.yml  credit-runner  govtools
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/config.yml  credit-runner  govtools
 cmd/d2bot/main.go  credit-runner  macgo
 cmd/d2bot/parentwatch.go  credit-runner  macgo
 cmd/d2bot/parentwatch_test.go  credit-runner  macgo
@@ -184,7 +182,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 docs/away-drill.md  live-agent  awaydrill
-docs/backlog-howto.md  credit-runner  govtools
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -279,15 +276,7 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
 internal/watch/web/update.js  credit-runner  updwire
-tools/backlog/check.py  credit-runner  govtools
-tools/backlog/new_task.py  credit-runner  govtools
-tools/backlog/status.py  credit-runner  govtools
-tools/backlog/test_check.py  credit-runner  govtools
-tools/backlog/test_new_task.py  credit-runner  govtools
-tools/backlog/test_status_frontmatter.py  credit-runner  govtools
 tools/ci/  credit-runner  dlv-cleanup
-tools/ci/ownscheck.py  credit-runner  govtools
-tools/ci/test_ownscheck.py  credit-runner  govtools
 tools/provingground/  credit-runner  palproof5
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
