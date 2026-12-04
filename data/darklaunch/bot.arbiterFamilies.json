@@ -6,5 +6,6 @@
  "enable_criteria": "Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip)",
  "owner": "coordinator",
  "review_by": "2026-12-09",
- "status": "enabled"
+ "status": "enabled",
+ "graduate_by": "2026-12-10"
 }

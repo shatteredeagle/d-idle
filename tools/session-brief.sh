@@ -1,6 +1,6 @@
 #!/bin/sh
 # SessionStart brief, at most 5 lines, no network, no go run. Reads docs/needs-you.md
-# (written by the pre-push hook and the dispatcher).
+# (written by the dispatcher).
 root=$(cd "$(dirname "$0")/.." && pwd)
 f=$root/docs/needs-you.md
 if [ -f "$f" ]; then

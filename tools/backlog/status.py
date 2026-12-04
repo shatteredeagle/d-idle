@@ -21,18 +21,31 @@ def p(*a):
 
 
 def frontmatter(text):
+    """-> (dict, body). A key with no value or `[]` holds a list (its `- item` lines); a folded block scalar (`>-`) is joined onto
+    one line; `_folded` names those keys. tools/backlog/check.py reads cards through this same parser."""
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
-    d, key = {}, None
+    d, key, fold, folded = {}, None, None, []
     for line in (m.group(1) if m else "").splitlines():
+        if fold and line.startswith("  "):
+            d[fold] = (d[fold] + " " + line.strip()).strip()
+            continue
+        fold = None
         li = re.match(r"^\s+-\s*(.*)$", line)
         if li and key:
-            d.setdefault(key, []).append(li.group(1).strip().strip("\"'"))
-            continue
+            if isinstance(d.get(key), list):
+                d[key].append(li.group(1).strip().strip("\"'"))
+            continue  # else: a plain scalar continuation line
         k = re.match(r"^([A-Za-z_]+):\s*(.*)$", line)
         if k:
             key = k.group(1)
             v = k.group(2).strip()
-            d[key] = v.strip("\"'") if v not in ("", "[]") else []
+            if v in (">-", ">", "|", "|-"):
+                folded.append(key)
+                fold = key
+                d[key] = ""
+            else:
+                d[key] = v.strip("\"'") if v not in ("", "[]") else []
+    d["_folded"] = folded
     return d, text[m.end():] if m else text
 
 

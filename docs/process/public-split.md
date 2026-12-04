@@ -58,7 +58,7 @@
 ## 5. One-time cut procedure (go-live day; checklist, nothing run yet)
 1. Quiet master: no active agent branches; every branch merged or abandoned (record the list in `docs/needs-you.md`).
 2. Mass scrub merged (section 6); `go run ./cmd/leakcheck -mode fail` exits 0; `sh tools/ci/check.sh --hygiene-only`, `go build ./...` ok.
-3. Flip the gate: pre-push hook `-mode warn` -> `-mode fail`, CI step "leakcheck (warn)" -> "leakcheck" without `|| true`.
+3. Flip the gate (done; the pre-push hook is no longer documented): CI step "leakcheck (warn)" -> "leakcheck" without `|| true`.
 4. Create `jesse/d2lod-ops` on Forgejo (private); `git mv` the private-class files there, keeping their history (`git filter-repo --paths-from-file`
    on a clone); push. Check out at `~/code/d2lod-ops`; run `tools/ops.sh link` in every long-lived worktree.
 5. Fresh history: from the scrubbed master tip, `git checkout --orphan public-main`, one commit "Initial public snapshot" (maintainer
@@ -88,7 +88,7 @@ files (1095 hits), mostly prose; a mechanical role-word replace needs a human sk
 ## 7. Keeping it clean afterwards
 `cmd/leakcheck` (rules: domain `birbhub`; `orion herdr forgejo unraid omlette macmini` anywhere, `venus jade onyx tower` with a
 letters-only boundary, game phrases Forgotten Tower, Tower Cellar, Tamoe blanked; `jesse desmond`; private IPv4; `/home/<user>`, `/Users/`;
-emails; Authorization, UUID, random 32+ char tokens, private-key and GitHub token prefixes) runs in the pre-push hook (`-staged -range`) and
+emails; Authorization, UUID, random 32+ char tokens, private-key and GitHub token prefixes) runs in the merge preflight and CI (`-mode fail`) and
 the CI checks job. Exceptions only in `docs/process/leakcheck-allow.txt` (`path` globs, `str` texts: the GitHub handle and the noreply
 identities). New private material goes to d2lod-ops, never "temporarily" into the public repo.
 

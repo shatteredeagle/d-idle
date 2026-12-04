@@ -20,16 +20,6 @@ func realOrphanOps(root string) *orphanOps {
 	}
 }
 
-// insideRoot reports whether exe lies below the bundle folder. root is resolved through symlinks (the launcher may
-// have been started through one); /proc/<pid>/exe already is.
-func insideRoot(exe, root string) bool {
-	if r, err := filepath.EvalSymlinks(root); err == nil {
-		root = r
-	}
-	rel, err := filepath.Rel(filepath.Clean(root), filepath.Clean(exe))
-	return err == nil && rel != "." && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator))
-}
-
 // listBundleProcs walks /proc for the launcher's own programs: named d2bot, d2dview or d2d, running a file inside
 // the bundle folder root, whose environment names this data folder. DIDLE_DATA alone is not enough: it is also the
 // user-facing setting, so a foreign program of that name in a shell that exports it must be left alone (security

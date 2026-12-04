@@ -88,12 +88,12 @@
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
-| orphanfix | proposed | - | `cmd/didlebundle/`<br>`cmd/d2dview/`<br>`internal/d2denv/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
+| macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -196,14 +196,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 47c2a4091 12-03 18:21 `Merge agent/thrashfix: Merge branch 'main' into thrashfix` (thrashfix)
-- db813b6ef 12-03 18:20 `Merge branch 'main' into thrashfix` (-)
-- 2341d25da 12-03 18:15 `Merge agent/orphanfix: Merge branch 'main' into orphanfix` (orphanfix)
-- 1e2f5604a 12-03 18:13 `Merge branch 'main' into orphanfix` (-)
-- d22b9c111 12-03 18:13 `Merge agent/linsoak4: Merge branch 'main' into linsoak4` (linsoak4)
-- 41cbc01fd 12-03 18:11 `Merge branch 'main' into linsoak4` (-)
-- 2f180c738 12-03 18:11 `Merge agent/pallheld: Merge branch 'main' into pallheld` (pallheld)
-- a5bd11f2b 12-03 18:10 `Merge branch 'main' into pallheld` (-)
-- f24400d1d 12-03 17:55 `Merge agent/andyfix2: Merge branch 'main' into andyfix2` (andyfix2)
-- 7773941c9 12-03 17:53 `Merge branch 'main' into andyfix2` (-)
+- 0f6ee8d86 12-03 22:22 `Merge agent/govleft: Merge branch 'main' into govleft` (govleft)
+- bb6fdeb6b 12-03 22:20 `Merge branch 'main' into govleft` (-)
+- 05924dcc1 12-03 21:51 `Merge agent/adaptsave: Merge branch 'main' into adaptsave` (adaptsave)
+- 98f669166 12-03 21:49 `Merge branch 'main' into adaptsave` (-)
+- 3d0275296 12-03 21:46 `Merge agent/macgo: Merge branch 'main' into macgo` (macgo)
+- ccf2da5fb 12-03 21:43 `Merge branch 'main' into macgo` (-)
+- 0a364d525 12-03 21:38 `Merge agent/govtools: Merge origin/main into govtools` (govtools)
+- 91a6d544c 12-03 21:38 `Merge origin/main into macgo` (-)
+- 11c81fcdd 12-03 21:34 `Merge origin/main into govtools` (-)
+- 962a9abf0 12-03 20:44 `Merge agent/recert: Merge branch 'main' into recert` (recert)
 <!-- statusgen:end -->
