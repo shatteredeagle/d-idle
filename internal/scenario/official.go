@@ -262,11 +262,11 @@ func ClassifyMeasured(res Result, s Scenario, botLog []byte) Result {
 	return res
 }
 
-// EntryCheck is the entry-state rule of a tier (finding 2): the clone's level against the tier's entry level plus margin.
+// EntryCheck is the entry-state rule of a tier plan (finding 2): the clone's level against the tier's entry level plus margin.
 // An empty answer means the clone may enter. Gold above gold_max is not a refusal here: the runner writes it down and reads
 // it back (a purse still above the cap after the write is a refusal).
-func (t GearTier) EntryCheck(label string, clvl int, merc bool) []string {
-	e := t.Entry
+func (p GearPlan) EntryCheck(clvl int, merc bool) []string {
+	e, label := p.Entry, p.Label
 	if e == nil {
 		return []string{fmt.Sprintf("gear tier %s has no entry state in data/gearTiers (an official run needs one)", label)}
 	}

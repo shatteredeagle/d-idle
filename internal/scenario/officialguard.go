@@ -78,7 +78,8 @@ func SeedRegisterOf(heldout []byte, seed int64) string {
 			if k == "seeds" || strings.HasSuffix(k, "_recert") {
 				var l []int64
 				var o struct {
-					Seeds []int64 `json:"seeds"`
+					Seeds   []int64           `json:"seeds"`
+					PerSeed map[string]string `json:"per_seed"`
 				}
 				if k == "seeds" && json.Unmarshal(raw, &l) == nil {
 					o.Seeds = l
@@ -87,6 +88,12 @@ func SeedRegisterOf(heldout []byte, seed int64) string {
 				}
 				for _, s := range o.Seeds {
 					held = held || s == seed
+				}
+				for k := range o.PerSeed {
+					var n int64
+					if _, err := fmt.Sscan(k, &n); err == nil {
+						spent[n] = true
+					}
 				}
 			}
 		}

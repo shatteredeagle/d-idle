@@ -325,10 +325,10 @@ type entryGame interface {
 func applyEntryState(ctx context.Context, g entryGame, plan *scenario.GearPlan, sv d2dctl.State, ledger string) (*scenario.EntryRecord, string) {
 	m := sv.M["merc"]
 	merc := m != "" && m != "-"
-	if why := plan.Tier.EntryCheck(plan.Label, sv.Level, merc); len(why) > 0 {
+	if why := plan.EntryCheck(sv.Level, merc); len(why) > 0 {
 		return nil, "entry state: " + strings.Join(why, "; ")
 	}
-	e := plan.Tier.Entry
+	e := plan.Entry
 	rec := &scenario.EntryRecord{Clvl: sv.Level, GoldBefore: sv.Gold, GoldAfter: sv.Gold, Merc: merc, Tier: plan.Label}
 	if want := e.GoldTarget(sv.Gold); want < sv.Gold {
 		line := fmt.Sprintf("debug stat 14 %d", want)

@@ -127,7 +127,10 @@ func Report(w io.Writer, rs []Result) {
 		}
 		fmt.Fprintf(w, "%-8s %-34s %-10s %5.1f  %s\n", r.Status, r.ID, cs, r.VirtualMin, strings.TrimSpace(detail))
 	}
-	fmt.Fprintf(w, "\nGREEN %d  RED %d  BLOCKED %d  VOID %d  PENDING %d\n", counts[Green], counts[Red], counts[Blocked], counts[Void], counts[Pending])
+	fmt.Fprintf(w, "\nGREEN %d  RED %d  BLOCKED %d  PENDING %d\n", counts[Green], counts[Red], counts[Blocked], counts[Pending])
+	if counts[Void] > 0 {
+		fmt.Fprintf(w, "VOID %d (no measured event: rerun the same seed, same code)\n", counts[Void])
+	}
 }
 
 func short(c string) string {
