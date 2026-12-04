@@ -1,6 +1,6 @@
 // d2splits compares quest-triggered run splits across runs and manages character snapshots (docs/splits.md).
 //
-//	d2splits compare [-baseline NAME] [-diff N] [-json] NAME=results.json[,results.json...] ...
+//	d2splits compare [-baseline NAME] [-diff N] [-json] [-label L] NAME=results.json|RUN.bot.log[,...] ...
 //	d2splits snapshot -run R -split S -class C -hero H -label L -save DIR [-root DIR] [-clvl N -min N -lag N -seed N -fork H -commit H -resumed R/S]
 //	d2splits restore [-root DIR] [-log FILE] KEY INSTANCE SAVEDIR
 //	d2splits prune [-root DIR] [-keep N] [-days N] [-n]
@@ -62,14 +62,24 @@ type resultFile struct {
 		Tags     []string `json:"tags"`
 		FromSave string   `json:"from_save"`
 		SaveRun  string   `json:"save_run"`
+		Resumed  string   `json:"resumed_from"`
+		Reason   string   `json:"reason"`
 	} `json:"results"`
 }
 
 // loadSet reads results.json files; the bot log of a result is <id>_<class>_<seed>.bot.log next to the file (the
 // convention of `d2scenario acts`). A result without a log is skipped with a note.
-func loadSet(name string, files []string, diff int, note io.Writer) (splits.Set, error) {
+func loadSet(name string, files []string, diff int, label string, note io.Writer) (splits.Set, error) {
 	set := splits.Set{Name: name}
 	for _, f := range files {
+		if strings.HasSuffix(f, ".bot.log") { // a run that never wrote a result (stopped by hand): the log alone, label from -label
+			r, err := loadLogRun(f, diff, label)
+			if err != nil {
+				return set, err
+			}
+			set.Runs = append(set.Runs, r)
+			continue
+		}
 		b, err := os.ReadFile(f)
 		if err != nil {
 			return set, err
@@ -93,7 +103,11 @@ func loadSet(name string, files []string, diff int, note io.Writer) (splits.Set,
 			if err != nil {
 				return set, fmt.Errorf("%s: %w", lp, err)
 			}
-			set.Runs = append(set.Runs, splits.Run{Seed: r.Seed, Label: splits.LabelOf(r.Tags), Status: r.Status, Resume: r.SaveRun, Log: l})
+			resume := r.SaveRun
+			if r.Resumed != "" {
+				resume = r.Resumed + " (" + r.SaveRun + ")"
+			}
+			set.Runs = append(set.Runs, splits.Run{Seed: r.Seed, Label: splits.LabelOf(r.Tags), Status: r.Status, Resume: resume, Log: l})
 		}
 	}
 	if len(set.Runs) == 0 {
@@ -102,11 +116,31 @@ func loadSet(name string, files []string, diff int, note io.Writer) (splits.Set,
 	return set, nil
 }
 
+// loadLogRun reads a bare bot log named <id>_<class>_<seed>.bot.log; the seed comes from the name, the label from -label.
+func loadLogRun(path string, diff int, label string) (splits.Run, error) {
+	var seed int64
+	base := strings.TrimSuffix(filepath.Base(path), ".bot.log")
+	if i := strings.LastIndex(base, "_"); i >= 0 {
+		fmt.Sscan(base[i+1:], &seed)
+	}
+	lf, err := os.Open(path)
+	if err != nil {
+		return splits.Run{}, err
+	}
+	defer lf.Close()
+	l, err := splits.ParseLog(lf, diff)
+	if err != nil {
+		return splits.Run{}, fmt.Errorf("%s: %w", path, err)
+	}
+	return splits.Run{Seed: seed, Label: label, Status: "(no result file)", Log: l}, nil
+}
+
 func cmdCompare(args []string, w io.Writer) error {
 	fs := flag.NewFlagSet("compare", flag.ContinueOnError)
 	base := fs.String("baseline", "", "name of the baseline set (default: the first)")
 	diff := fs.Int("diff", 0, "difficulty: 0 normal, 1 nightmare, 2 hell")
 	asJSON := fs.Bool("json", false, "print the rows as JSON")
+	label := fs.String("label", "unlabelled", "run label of bare .bot.log arguments (EARNED, SETUP-EQUIPPED, CHEATED, IMPOSSIBLE); results.json carries its own")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -123,7 +157,7 @@ func cmdCompare(args []string, w io.Writer) error {
 		if !ok {
 			name, list = fmt.Sprintf("set%d", i+1), a
 		}
-		s, err := loadSet(name, strings.Split(list, ","), *diff, os.Stderr)
+		s, err := loadSet(name, strings.Split(list, ","), *diff, *label, os.Stderr)
 		if err != nil {
 			return err
 		}

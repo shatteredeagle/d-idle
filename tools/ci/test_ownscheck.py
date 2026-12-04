@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 
+sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ownscheck  # noqa: E402
@@ -102,6 +103,26 @@ class T(unittest.TestCase):
         # the other branch's card file is not part of the group either
         self.assertEqual(sorted(x.split(":")[0] for x in f), ["backlog/tasks/task-3 - g.md", "internal/c/z.go"])
         self.assertIn("g1+g2", f[0])
+
+    def test_dir_without_slash_and_sibling_test(self):
+        f, _ = self.branch("a", ["cmd/d2splits", "internal/a/x.go"], ["cmd/d2splits/main.go", "cmd/d2splits/sub/z.go", "internal/a/x_test.go"])
+        self.assertEqual(f, [])
+        f, _ = self.branch("b", ["cmd/d2splits"], ["cmd/d2splitsx/main.go", "internal/a/y_test.go"])
+        self.assertEqual(sorted(x.split(":")[0] for x in f), ["cmd/d2splitsx/main.go", "internal/a/y_test.go"])
+
+    def test_new_card_file_of_own_card(self):
+        self.g("checkout", "-q", "-b", "agent/n", "main")
+        self.put("backlog/tasks/task-1 - n.md", card(1, "n", ["internal/n/"], "branch: agent/n\n"))
+        self.put("backlog/tasks/task-9 - n.md", card(9, "n", ["internal/n/"], "branch: agent/other\n"))
+        self.put("backlog/tasks/task-8 - m.md", card(8, "m", ["internal/m/"], "branch: agent/other\n"))
+        self.g("add", "-A")
+        self.g("commit", "-qm", "work")
+        f, _ = ownscheck.check(self.d, "main", "HEAD", "agent/n")
+        self.assertEqual([x.split(":")[0] for x in f], ["backlog/tasks/task-8 - m.md"])
+
+    def test_guard_unchanged_for_dir_without_slash(self):
+        f, _ = self.branch("a", ["docs/adr", "docs"], ["docs/adr/0031-x.md"])
+        self.assertEqual(len([x for x in f if "guarded path" in x]), 1)
 
     def test_main_is_skipped(self):
         self.assertEqual(ownscheck.main(["--root", self.d, "--base", "main", "--branch", "main"]), 0)

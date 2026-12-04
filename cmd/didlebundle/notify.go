@@ -9,7 +9,7 @@ import (
 )
 
 // Desktop notifications from the launcher (slice didlebg of docs/research/tray-monitoring-plan-2026-12-02.md). No
-// library: Linux runs notify-send when it is installed, Windows a hidden PowerShell that shows a balloon tip. The
+// library: Linux runs notify-send when it is installed, macOS osascript, Windows a hidden PowerShell that shows a balloon tip. The
 // launcher never waits for one (the process is started and reaped in the background), the same event is shown once
 // (dedupe) and a burst is cut off (rate limit).
 
@@ -155,8 +155,7 @@ func (n *Notifier) Notify(kind, key, title, body string) bool {
 	return true
 }
 
-// notifyCommand is the command line that shows a notice. ok is false when this system has no way (no notify-send,
-// macOS): the notice is then skipped without a message. Text goes in as arguments or environment variables, never
+// notifyCommand is the command line that shows a notice. ok is false when this system has no way (no notify-send): the notice is then skipped without a message. Text goes in as arguments or environment variables, never
 // through a shell string.
 func notifyCommand(goos string, look func(string) (string, error), title, body string) (name string, args, env []string, ok bool) {
 	switch goos {
@@ -169,8 +168,33 @@ func notifyCommand(goos string, look func(string) (string, error), title, body s
 	case "windows":
 		return "powershell.exe", []string{"-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-Command", balloonScript},
 			[]string{"DIDLE_NOTE_TITLE=" + clip(title, 60), "DIDLE_NOTE_BODY=" + clip(body, 250)}, true
+	case "darwin":
+		p, err := look("osascript")
+		if err != nil || p == "" {
+			return "", nil, nil, false
+		}
+		return p, osascriptArgs(title, body), nil, true
 	}
 	return "", nil, nil, false
+}
+
+// osascriptArgs shows a notification through AppleScript. The text is passed as the script's own arguments (argv),
+// never spliced into the script, so quotes and backslashes in it cannot break out. A word that starts with "-" could
+// be read as an option, so it gets a leading space. U: not run on a Mac; no tray on macOS, notices and the dashboard
+// are the controls (docs/standalone-macos.md).
+func osascriptArgs(title, body string) []string {
+	safe := func(s string) string {
+		if strings.HasPrefix(s, "-") {
+			s = " " + s
+		}
+		return s
+	}
+	return []string{
+		"-e", "on run argv",
+		"-e", "display notification (item 2 of argv) with title (item 1 of argv)",
+		"-e", "end run",
+		safe(clip(title, 80)), safe(clip(body, 300)),
+	}
 }
 
 // balloonScript shows a balloon tip from a notification-area icon that lives for the balloon's time (U: not run on

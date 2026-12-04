@@ -521,3 +521,44 @@ func (n *Navigator) hardNear(p input.Point, r float64) bool {
 	}
 	return false
 }
+
+// TargetGeom describes p against the current level for a log line (diagnosis of walks that end in an exit): level,
+// rectangle, grid flags at p, the exits with their distance to p and whether their read trigger takes a click at p,
+// and the state of the mouth gate.
+func (n *Navigator) TargetGeom(p input.Point) string {
+	if n.w == nil {
+		return "no world"
+	}
+	lm := n.w.Current()
+	if lm == nil {
+		return "no level"
+	}
+	s := fmt.Sprintf("level %d rect %+v inRect %t arrival %t stay %t wantExit %d", lm.No, lm.Rect, lm.Rect.Contains(p.X, p.Y), n.arrival, n.stayLevel == lm.No, n.wantExit)
+	if lm.Grid != nil {
+		fl, ok := lm.Grid.Flags(p.X, p.Y)
+		s += fmt.Sprintf(" known %t flags %#x walkable %t", ok, fl, lm.Grid.Walkable(p.X, p.Y))
+	}
+	for _, e := range lm.Exits {
+		s += fmt.Sprintf(" exit->%d@%d,%d d%.0f trigger %t", e.Dest, e.Pos.X, e.Pos.Y, dist(exitPoint(e.Pos), p), e.Trigger != nil)
+		if e.Trigger != nil {
+			s += fmt.Sprintf(" takes %t", e.Trigger.ClickNear(p.X, p.Y, readTriggerMargin))
+		}
+	}
+	return s
+}
+
+// OffLevel reports whether p lies outside the current level: the grid is whole (every cell of the level's rectangle
+// is known) and p is not one of its cells. d2d lists the monsters of a neighbouring level that stands across the
+// shared border (V lab 2026-12-04, Barracks arrival from the Outer Cloister: "Devilkin" targets 13 to 25 subtiles
+// away beyond the arrival warp; a walk toward one clamps to the grid edge, which is the exit, and the exit fires).
+// False on any doubt (no map, partial grid, town).
+func (n *Navigator) OffLevel(p input.Point) bool {
+	if n.w == nil {
+		return false
+	}
+	lm := n.w.Current()
+	if lm == nil || data.IsTown(lm.No) || !gridWhole(lm) {
+		return false
+	}
+	return !lm.Grid.Known(p.X, p.Y)
+}

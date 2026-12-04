@@ -1,10 +1,13 @@
 ---
 id: TASK-1590
-title: 'govlabels: labels and claims page, SOLID glossary forms, held-out seeds, dark-launch cap and graduation dates'
-status: Proposed
+title: >-
+  govlabels: labels and claims page, SOLID glossary forms, held-out seeds,
+  dark-launch cap and graduation dates
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T01:11:00Z'
+updated_date: '2026-12-04T01:38:00Z'
 labels:
   - docs
   - chore

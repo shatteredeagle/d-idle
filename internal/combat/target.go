@@ -127,6 +127,9 @@ type HostileCtx struct {
 	ThreatReactSec float64
 	// ShooterKillMin > 0: ranged monsters whose peak hit (ShooterPeak) is at least this, unblockable, are fought first.
 	ShooterKillMin int
+	// OffLevel, when set, reports a subtile the current level does not contain: a unit standing there belongs to the
+	// neighbouring level (d2d lists it across a shared border) and is no target (card smithfix).
+	OffLevel func(x, y int) bool
 }
 
 func dist(ax, ay, bx, by int) float64 { return math.Hypot(float64(ax-bx), float64(ay-by)) }
@@ -184,6 +187,9 @@ func Hostiles(snap *d2.Snapshot, hc HostileCtx) []Target {
 		}
 		mon := hc.Cat.Monster(u.Class)
 		if mon != nil && (mon.NPC || !mon.Killable) {
+			continue
+		}
+		if hc.OffLevel != nil && hc.OffLevel(u.X, u.Y) {
 			continue
 		}
 		t := Target{Unit: u, Mon: mon, Dist: dist(p.X, p.Y, u.X, u.Y), LifePct: 100}

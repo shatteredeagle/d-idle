@@ -21,7 +21,7 @@ import (
 // Inputs are the things somebody already built or wrote. Nothing here is read from the repository except by path.
 type Inputs struct {
 	Out, Version               string
-	OS                         string // "linux" (default) or "windows": file names and where the libraries go
+	OS                         string // "linux" (default), "windows" or "darwin": file names and where the libraries go
 	Didle, D2Bot, D2DView, D2D string
 	Libs                       []string
 	Licenses                   string
@@ -54,8 +54,8 @@ func (in Inputs) names() (didle, bot, tap, d2d, libs string) {
 }
 
 func (in Inputs) validate() error {
-	if in.OS != "" && in.OS != "linux" && in.OS != "windows" {
-		return fmt.Errorf("--os %q must be linux or windows", in.OS)
+	if in.OS != "" && in.OS != "linux" && in.OS != "windows" && in.OS != "darwin" {
+		return fmt.Errorf("--os %q must be linux, windows or darwin", in.OS)
 	}
 	if in.Out == "" {
 		return errors.New("--out is required")

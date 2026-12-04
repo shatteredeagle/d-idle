@@ -249,6 +249,11 @@ func (w *World) update(ctx context.Context, force bool) (d2map.State, error) {
 		st.NewRooms = w.fetch(ctx, l, rect, pos)
 		if st.LevelChanged {
 			w.logf("d2dworld: arrived in level %d: %s (pending %d, linkwait %v, known %d of %d cells)", li.ID, w.LastBorderNote, l.pending, w.o.LinkWait, l.m.Grid.KnownCount(), rect.W*rect.H)
+			var ex []string
+			for _, e := range l.m.Exits {
+				ex = append(ex, fmt.Sprintf("->%d@%d,%d", e.Dest, e.Pos.X, e.Pos.Y))
+			}
+			w.logf("d2dworld: level %d rect %+v exits %v", li.ID, rect, ex)
 		}
 		if st.LevelChanged && l.pending > 0 && w.o.LinkWait > 0 {
 			t0 := time.Now()

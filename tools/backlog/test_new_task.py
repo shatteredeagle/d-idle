@@ -15,7 +15,7 @@ FM = "---\nid: TASK-9\ntitle: x\nstatus: Proposed\nordinal: 9000\n---\n\nbody\n"
 class T(unittest.TestCase):
     def test_render(self):
         k = new_task.render_keys("c", ["a/b"], [], ["docs/contracts/x.md"])
-        self.assertEqual(k, 'card: "c"\nowns:\n  - "a/b"\nexclusive: []\ncontracts:\n  - "docs/contracts/x.md"')
+        self.assertEqual(k, 'card: "c"\nverified: U\nowns:\n  - "a/b"\nexclusive: []\ncontracts:\n  - "docs/contracts/x.md"')
 
     def test_values_with_colon_space_are_quoted(self):
         k = new_task.render_keys('c "x"', ["a: b"], [], [], epic="epic: one", due="2026-12-01")
@@ -88,7 +88,7 @@ class T(unittest.TestCase):
             self.assertIn("medium", calls[0])
             self.assertIn("credit-runner", calls[0])
             self.assertEqual([calls[0][i + 1] for i, x in enumerate(calls[0]) if x == "-l"], ["bot", "bug", "T0"])
-            self.assertTrue(calls[0][calls[0].index("-d") + 1].startswith("Size: M\n\n"))
+            self.assertNotIn("Size:", calls[0][calls[0].index("-d") + 1])
             self.assertIn('owns:\n  - "a"', f.read_text())
             self.assertIn('card: "c"\nbranch: agent/c\n', f.read_text())
 
