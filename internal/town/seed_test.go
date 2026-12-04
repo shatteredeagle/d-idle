@@ -3,10 +3,13 @@ package town_test
 import (
 	"context"
 	"d2lod-bot/internal/gear/geartest"
+	"os"
+	"strings"
 	"testing"
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/d2dctl"
 	"d2lod-bot/internal/d2map"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/town"
@@ -170,5 +173,78 @@ func TestGoldBankedAtClvl11(t *testing.T) {
 	rep, err := r.T.Chores(context.Background(), town.ChorePlan{Gold: true})
 	if err != nil || rep.Errors != 0 || r.W.Player.StashGold != 275 || r.W.Player.Gold != 850 {
 		t.Fatalf("%v %+v gold %d bank %d", err, rep.Steps, r.W.Player.Gold, r.W.Player.StashGold)
+	}
+}
+
+// Act 3 town on a recorded reply: Ormus is a monster preset of a room that is not up (the unit table lists nobody),
+// so the heal chore walks to the preset position the reply gave, and Ormus exists once the walker arrives.
+func TestAct3NPCFoundFromTheRecordedReply(t *testing.T) {
+	geartest.Need(t)
+	const dx, dy = 1500, -300
+	b, err := os.ReadFile("testdata/townnpc/act3-kurast.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	lm, err := d2dctl.ParseLevelMonsters(&d2dctl.Reply{Lines: []string{string(b)}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	sub := func(x, y float64) d2map.Point {
+		return d2map.Point{X: dx + d2dctl.SubTile(x), Y: dy + d2dctl.SubTile(y)}
+	}
+	presets := town.NPCPresets(75, lm.Presets, sub)
+	var ormus input.Point
+	for _, p := range presets {
+		if p.ID == 255 {
+			ormus = input.Point{X: p.Pos.X, Y: p.Pos.Y}
+		}
+	}
+	if ormus == (input.Point{}) {
+		t.Fatal("no preset for Ormus in the recorded reply")
+	}
+	r := newRigAt(t, dx, dy)
+	w := r.W
+	w.Player.Area = 75
+	w.Heal[255] = true
+	w.Mons = nil // his room is not up: nobody is listed
+	w.Player.Life = 10
+	mv := lazyMover{Mover: r.Mv, t: t, spawn: map[input.Point]func(){ormus: func() {
+		o := w.AddNPC(255, ormus.X, ormus.Y)
+		w.Stock(o, "hp1")
+	}}}
+	tw := town.New(r.Env, mv)
+	tw.UseSource(town.Source{Snapshot: w.Snapshot, Items: w.AllItems, Owner: w.Owner, Stats: w.UnitStats,
+		Presets: func() []d2map.Preset { return presets }})
+	rep, err := tw.Chores(context.Background(), town.ChorePlan{Heal: true})
+	if err != nil || rep.Errors != 0 || !rep.Healed {
+		t.Fatalf("%v %+v", err, rep.Steps)
+	}
+}
+
+// The same town WITHOUT the preset (the state before the fix: d2dworld kept only superunique presets) parks the heal
+// chore with the typed cause instead of walking to a made-up place.
+func TestAct3NPCWithoutPresetParksWithTypedCause(t *testing.T) {
+	geartest.Need(t)
+	r := newRigAt(t, 0, 0)
+	w := r.W
+	w.Player.Area = 75
+	w.Heal[255] = true
+	w.Mons = nil
+	w.Player.Life = 10
+	tw := town.New(r.Env, r.Mv)
+	tw.UseSource(town.Source{Snapshot: w.Snapshot, Items: w.AllItems, Owner: w.Owner, Stats: w.UnitStats,
+		Presets: func() []d2map.Preset { return nil }})
+	rep, _ := tw.Chores(context.Background(), town.ChorePlan{Heal: true})
+	if rep.Healed || rep.Errors == 0 {
+		t.Fatalf("healed without an NPC: %+v", rep.Steps)
+	}
+	var found bool
+	for _, s := range rep.Steps {
+		if strings.Contains(s.Err, town.ErrNoNPCPreset.Error()) {
+			found = true
+		}
+	}
+	if !found {
+		t.Errorf("no step carries the typed cause %q: %+v", town.ErrNoNPCPreset, rep.Steps)
 	}
 }
