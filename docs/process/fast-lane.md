@@ -49,6 +49,6 @@ Limits (say them, do not hide them): the watch is liveness only. A death is not 
 2. By hand, same effect: `tools/dev-update.sh --rollback --to <canary>` on the head box.
 3. Then main is fixed: either a fix-forward branch, or `git revert <merge commit>` on a new `agent/revert-<card>` branch, through the merge queue like any branch (`mergeq add agent/revert-<card> --card <card>`). Never a push to main by hand. The card gets a line in `result:` naming the revert.
 
-## Proposed decision (for the coordinator; not in decisions.md yet)
+## Decision (recorded in docs/decisions.md, 2026-11-28; the line below is the original proposal text)
 
 "2026-11-28 (user, pre-approved plan): new work ships on by default to the canary with automatic rollback on a hard breach; a default-0 dark knob with a ledger row is reserved for risky changes (data or save mutation, irreversible hero effects, owner-gated rows, safety floors, nothing observable). Policy: docs/process/fast-lane.md."
