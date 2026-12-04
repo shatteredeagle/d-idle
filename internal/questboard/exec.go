@@ -860,10 +860,15 @@ func (e *Exec) Report(d Decision, res StepResult) {
 const samePathWindow = time.Minute
 
 // parkCode is the code of a failure park: "no_path" when the step failed with a navigation refusal that names its cause
-// (nav ErrNoPath text "no path: ... (cause=...)": the exit and the cause stay in the why), else "gave_up" (card cellar3gate).
+// (nav ErrNoPath text "no path: ... (cause=...)": the exit and the cause stay in the why), "no_exit" when the level has no known
+// way to the next one (nav.ErrNoExit; card navfix: the pause policy retries it on a timer, data/questboard/resume.json), else
+// "gave_up" (card cellar3gate).
 func parkCode(why string) string {
 	if strings.Contains(why, "nav: no path") && strings.Contains(why, "cause=") {
 		return "no_path"
+	}
+	if strings.Contains(why, "nav: no exit to that level") {
+		return "no_exit"
 	}
 	return "gave_up"
 }

@@ -504,7 +504,7 @@ func (e *Exec) autoRetryTick(plan Plan, diff int, in AutoInput, now time.Time) {
 		return
 	}
 	for _, r := range m.Live(e.b, d) {
-		if r.Status != RunParked || closureExempt(r) || r.Code == "game_failed" {
+		if r.Status != RunParked || closureExempt(r) || r.Code == "game_failed" || r.Code == CodeNoExit { // no_exit: the pause policy's timer (ResumeTick)
 			continue
 		}
 		q, err := e.b.Quest(r.Quest)

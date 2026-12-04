@@ -211,11 +211,12 @@ docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
-docs/releases/0.1.4.md  credit-runner  relsync
 docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesign
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/governance-review-2026-12-03.md  credit-runner  governrev
+docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
 docs/research/town-thrash-analysis-2026-12-03.md  credit-runner  thrashfix
 docs/research/upstream-next.md  credit-runner  upstream-next

@@ -420,7 +420,7 @@ func newBorderStub() *borderStub {
 	}
 	s.rows = rows
 	return &borderStub{stub: s,
-		places:  []Placement{{1, 10, 20, 3, 2}, {2, 13, 20, 3, 2}, {3, 10, 22, 3, 2}, {4, 40, 40, 3, 2}},
+		places:  []Placement{{Level: 1, X: 10, Y: 20, W: 3, H: 2}, {Level: 2, X: 13, Y: 20, W: 3, H: 2}, {Level: 3, X: 10, Y: 22, W: 3, H: 2}, {Level: 4, X: 40, Y: 40, W: 3, H: 2}},
 		near:    []Near{{2, 3, 0}},
 		openRow: func(cy float64) bool { return cy >= 1.0 }} // rows 5..9 open across
 }
@@ -471,8 +471,8 @@ func TestAdjacentNeedsLayoutVerb(t *testing.T) {
 }
 
 func TestAbutGeometry(t *testing.T) {
-	own := Placement{1, 100, 100, 10, 10}
-	all := []Placement{own, {2, 110, 105, 10, 10}, {3, 90, 95, 10, 10}, {4, 95, 110, 10, 10}, {5, 100, 85, 10, 15}, {6, 110, 110, 5, 5}, {7, 111, 100, 5, 5}}
+	own := Placement{Level: 1, X: 100, Y: 100, W: 10, H: 10}
+	all := []Placement{own, {Level: 2, X: 110, Y: 105, W: 10, H: 10}, {Level: 3, X: 90, Y: 95, W: 10, H: 10}, {Level: 4, X: 95, Y: 110, W: 10, H: 10}, {Level: 5, X: 100, Y: 85, W: 10, H: 15}, {Level: 6, X: 110, Y: 110, W: 5, H: 5}, {Level: 7, X: 111, Y: 100, W: 5, H: 5}}
 	got := map[int]abutting{}
 	for _, a := range abut(own, all) {
 		got[a.p.Level] = a

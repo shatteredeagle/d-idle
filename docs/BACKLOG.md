@@ -2036,6 +2036,9 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - thrashfix: kit read at departure edge, town-thrash gap 600 s (TASK-1581, merged 2026-12-03, acceptance 2 of 2) <!--sg:agent/thrashfix-->
 - cardparse: harden status.py frontmatter against folded scalars (TASK-1583, merged 2026-12-03, acceptance 1 of 1): frontmatter() skips dash continuation lines of scalar keys; unit test added; not live (offline tool). <!--sg:agent/cardparse-->
 - relsync: sync 0.1.4 release notes with published body (TASK-1584, merged 2026-12-03, acceptance 1 of 1): docs/releases/0.1.4.md replaced with the published didle-v0.1.4 body; docs only, not live <!--sg:agent/relsync-->
+- navfix: nav no exit Outer Cloister to Barracks (link placement) plus no_exit retry timer and cool-down (TASK-1582, merged 2026-12-03, acceptance 3 of 3): Fixed: d2dworld.placeLinked read a link offset as ABOVE when the Barracks (50x98) lies WEST of the Outer Cloister; the west edge was never scanned. Guessed second readings count only when proven open. ... <!--sg:agent/navfix-->
+- macresearch: macOS bundle feasibility study (TASK-1585, merged 2026-12-03, acceptance 1 of 1) <!--sg:agent/macresearch-->
+- governrev: governance and process review 2026-12-03 (TASK-1587, merged 2026-12-03, acceptance 1 of 1): Docs only, read-only review written to docs/research/governance-review-2026-12-03.md (36 rule verdicts, top 10 friction costs, 11 contradictions, 8 gaps, 14 approvable changes). ... <!--sg:agent/governrev-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
