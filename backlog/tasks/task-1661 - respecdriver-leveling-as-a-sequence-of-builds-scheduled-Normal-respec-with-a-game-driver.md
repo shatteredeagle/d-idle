@@ -1,7 +1,7 @@
 ---
 id: TASK-1661
 title: 'respecdriver: leveling as a sequence of builds, scheduled Normal respec with a game driver'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-04T20:02:00Z'
@@ -13,13 +13,35 @@ dependencies: []
 priority: low
 ordinal: 746000
 card: "respecdriver"
-branch: agent/skillcards
-lane: waiting-owner
-lane_note: "owner decision needed, recorded as a question in the card"
+branch: agent/respecdriver
+lane: owner-approved
+lane_note: "owner decision 2026-12-04: plans may depend on the free Akara respec; verb with a refund scope, live adapter, ships dark"
 evidence: docs/research/skill-usage-review-2026-12-04.md
-verified: U
+verified: V live for the verb replies and the dialog path as far as the probe doc says; the rest S (offline tests)
+controls: "free: no measured gate; setup writes on a throwaway lab hero (CHEATED), ledgered, mechanics only"
+ship: dark
+result: "see the end of this file"
 owns:
   - "docs/research/respec-driver-2026-12.md"
+  - "docs/respec-driver.md"
+  - "docs/probes/respec-verb-2026-12-04.md"
+  - "docs/probes/test-characters.md"
+  - "internal/leveler/build.go"
+  - "internal/leveler/respec.go"
+  - "internal/leveler/respec_test.go"
+  - "internal/bot/respec.go"
+  - "internal/bot/respec_test.go"
+  - "internal/bot/respecdriver_test.go"
+  - "internal/d2dctl/respec.go"
+  - "internal/d2dctl/respec_test.go"
+  - "internal/d2dctl/testdata/respec_stats_reply.txt"
+  - "internal/env/tuning_respec.go"
+  - "cmd/d2bot/respecd2d.go"
+  - "cmd/d2bot/respecd2d_test.go"
+  - "cmd/d2bot/respeclive_test.go"
+  - "cmd/d2bot/respecwire.go"
+  - "cmd/d2bot/d2dbackend.go"
+  - "data/darklaunch/respec.driver.json"
 exclusive: []
 contracts: []
 ---
