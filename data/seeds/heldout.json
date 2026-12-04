@@ -5,9 +5,18 @@
     102,
     103
   ],
-  "pass_rule": "boss killed on 2 of 3 held-out seeds",
+  "pass_rule": "smoke only: boss killed on 2 of 3 held-out seeds (the release rule is release_rule)",
   "exploratory": "seed 13 and every seed before the decision are exploratory: tuning may use them, a pass on them never counts",
   "rule": "Nothing is tuned on a held-out seed; a rerun after a fix is exploratory only.",
+  "release_rule": {
+    "decided": "2026-12-04 (owner, testing methodology review)",
+    "pass_rule": "8 kills of 10 fresh held-out seeds per class",
+    "seeds_per_class": 10,
+    "min_kills": 8,
+    "attempts": "one attempt per code version",
+    "judge": "runner (committed official.* row at a commit on main)",
+    "note": "The 2-of-3 pass_rule and the results marked smoke below are smoke bars: they never support the word solid. A fail spends the seeds; list every set ever drawn for the claim."
+  },
   "paladin_recert": {
     "decided": "2026-12-03 (owner approval)",
     "seeds": [
@@ -16,7 +25,7 @@
       106
     ],
     "build": "Paladin",
-    "pass_rule": "Andariel killed on 2 of 3, setup-equipped kit-solid Paladin/T18, accelerated lockstep lab d2d, writes after start 0",
+    "pass_rule": "smoke only: Andariel killed on 2 of 3, setup-equipped kit-solid Paladin/T18, accelerated lockstep lab d2d, writes after start 0",
     "note": "Seeds 101-103 are retired for the Paladin after navfix (103 was used for tuning). Fixed in the repo before the first run; nothing is tuned on them and a rerun after a fix is exploratory only.",
     "status": "done",
     "per_seed": {
@@ -26,11 +35,16 @@
     },
     "outcome": "2 of 3",
     "label": "kit-solid Paladin/T18 (setup-equipped)",
-    "evidence": "docs/probes/andariel-recert-paladin-2026-12-03.md"
+    "evidence": "docs/probes/andariel-recert-paladin-2026-12-03.md",
+    "tier": "smoke"
   },
   "earned_paladin": {
     "decided": "2026-12-04 (coordinator brief, card earnedpal)",
-    "seeds": [411, 412, 413],
+    "seeds": [
+      411,
+      412,
+      413
+    ],
     "track": "earned",
     "build": "Paladin",
     "pass_rule": "EARNED track: a fresh uncheated Paladin (no kit, no clone, no setup writes, default build, boss.retreat default, quests.board 1) kills Andariel in Normal; reported per seed, no pass count",
@@ -51,7 +65,8 @@
       },
       "outcome": "2 of 3",
       "note": "103 failed on a navigation defect fixed afterwards by agent/navfix; the post-fix rerun is exploratory only.",
-      "evidence": "docs/probes/andariel-heldout-paladin-2026-12-03.md"
+      "evidence": "docs/probes/andariel-heldout-paladin-2026-12-03.md",
+      "tier": "smoke"
     },
     {
       "date": "2026-12-04",
@@ -63,9 +78,10 @@
         "102": "not attempted",
         "103": "not attempted"
       },
-      "outcome": "0 of 3",
-      "note": "Andariel never attempted by the board: the earned clone had already killed her at clvl 18 (quest done, board: no ready chunk (already done)); the check does not measure the Sorceress. Seeds 101-103 are spent; rerun on new seeds with a clone that has not killed her. Secondary: gate_potions flaps (belt 4-5 of 6).",
-      "evidence": "docs/probes/andariel-heldout-sorceress-2026-12-03.md"
+      "outcome": "void",
+      "note": "VOID (testing review finding 10), not a failed gate: Andariel never attempted by the board: the earned clone had already killed her at clvl 18 (quest done, board: no ready chunk (already done)); the check does not measure the Sorceress. Seeds 101-103 are spent; rerun on new seeds with a clone that has not killed her. Secondary: gate_potions flaps (belt 4-5 of 6).",
+      "evidence": "docs/probes/andariel-heldout-sorceress-2026-12-03.md",
+      "tier": "void"
     }
   ]
 }
