@@ -4,8 +4,8 @@
   knobbudget.py [--base origin/main] [--head HEAD] [--branch agent/x] [--root .] [--report]
 
 Two rules, both against the merge base with --base:
-  1. Knob budget: the knob keys of docs/knobs.md (generated, between the knobdump markers) must not grow
-     (added minus removed > 0) unless the branch's task card has `knob_net: owner-ok` in its front matter.
+  1. Knob budget (information only): the knob keys of docs/knobs.md (generated, between the knobdump markers); a net
+     rise prints a REPORT line and never fails. Count is reviewed in the weekly review (owner decision 2026-12-03).
   2. Evidence rows: in the files listed in tools/ci/knobbudget-baseline.json ("governed_files") a row (a JSON object
      with a numeric value of its own) whose numbers changed or that is new must carry `evidence` (n) and `evidence_ref`,
      here or on an ancestor object, with n >= 2 or an evidence_ref that starts with `margin-model:`.
@@ -43,15 +43,13 @@ def knob_keys(text):
     return {KNOB_ROW.match(l).group(1) for l in body.splitlines() if KNOB_ROW.match(l)}
 
 
-def knob_findings(base_text, head_text, card_fm):
+def knob_findings(base_text, head_text, card_fm=""):
     added = knob_keys(head_text) - knob_keys(base_text)
     removed = knob_keys(base_text) - knob_keys(head_text)
     net = len(added) - len(removed)
     if net <= 0:
         return []
-    if re.search(r"^knob_net:\s*.*owner-ok", card_fm or "", re.M):
-        return []
-    return ["knob budget: +%d net (added %s; removed %s) and the card has no `knob_net: owner-ok`; remove a knob or get the owner's word"
+    return ["REPORT: +%d net knobs (informational; each needs a default, a test and a graduation plan) (added %s; removed %s)"
             % (net, ", ".join(sorted(added)) or "none", ", ".join(sorted(removed)) or "none")]
 
 
@@ -148,9 +146,13 @@ def main(argv=None):
     except RuntimeError as e:
         print("knobbudget: skipped (%s)" % e)
         return 0
+    info = [f for f in findings if f.startswith("REPORT: ")]
+    findings = [f for f in findings if f not in info]
+    for f in info:
+        print("knobbudget: %s" % f)
     for f in findings:
         print("%s knobbudget: %s" % ("REPORT" if a.report else "FAIL", f))
-    if not findings:
+    if not findings and not info:
         print("knobbudget ok (%s)" % branch)
     return 1 if findings and not a.report else 0
 
