@@ -238,3 +238,24 @@ func (f *Fighter) IgnoreFor(id uint32, d time.Duration) {
 	rec.until = f.now().Add(d)
 	f.ignores[id] = rec
 }
+
+// targetGeom describes where a target lies against the current level (log text for the door-augmented approach:
+// level number, rectangle, whether the cell is inside, known, walkable, and the exits with their distance to it).
+func (f *Fighter) targetGeom(p input.Point) string {
+	if f.e == nil || f.e.World == nil {
+		return "no world"
+	}
+	lm := f.e.World.Current()
+	if lm == nil {
+		return "no level"
+	}
+	s := fmt.Sprintf("level %d rect %+v inRect %t", lm.No, lm.Rect, lm.Rect.Contains(p.X, p.Y))
+	if lm.Grid != nil {
+		fl, ok := lm.Grid.Flags(p.X, p.Y)
+		s += fmt.Sprintf(" known %t flags %#x walkable %t", ok, fl, lm.Grid.Walkable(p.X, p.Y))
+	}
+	for _, e := range lm.Exits {
+		s += fmt.Sprintf(" exit->%d@%d,%d d%.0f", e.Dest, e.Pos.X, e.Pos.Y, math.Hypot(float64(e.Pos.X-p.X), float64(e.Pos.Y-p.Y)))
+	}
+	return s
+}
