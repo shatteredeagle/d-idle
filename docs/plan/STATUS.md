@@ -202,6 +202,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ea8bb8e55 12-04 15:14 `Merge agent/skillcards: skillcards: backlog cards from the skill-usage review (castlen, slotwhen, barbshouts, tablecover, immuneanswer, sorcstatic, tables5, respecdriver, necroready2)` (skillcards)
 - da8c602f1 12-04 13:59 `Merge agent/combatreview: Merge branch 'main' into combatreview` (combatreview)
 - cfbd92878 12-04 13:59 `Merge agent/skillreview: Merge branch 'main' into skillreview` (skillreview)
 - 273aacf90 12-04 13:59 `Merge agent/killbar: Merge branch 'main' into killbar` (killbar)
@@ -211,5 +212,4 @@
 - f9f10779c 12-04 13:41 `Merge agent/pacing: Merge branch 'main' into pacing` (pacing)
 - 8ae94c949 12-04 13:41 `Merge agent/bossfidelity: Merge branch 'main' into bossfidelity` (bossfidelity)
 - 9f729a4f2 12-04 13:35 `Merge branch 'main' into pacing` (-)
-- 6cd3062a0 12-04 13:35 `Merge branch 'main' into bossfidelity` (-)
 <!-- statusgen:end -->
