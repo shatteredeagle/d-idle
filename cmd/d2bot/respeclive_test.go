@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -54,8 +55,10 @@ func TestLiveRespecD2D(t *testing.T) {
 		t.Logf("%s -> %q", verb, r.Rest)
 	}
 	setup("debug level 20", "SETUP: a clvl 20 throwaway hero so skills and stats have been spent")
-	setup("debug points 36 6", "SETUP: Fire Bolt 6 (base skill level)")
-	setup("debug points 41 4", "SETUP: Inferno or the class skill with id 41, 4 points")
+	for _, kv := range strings.Split(envOr("D2BOT_RESPEC_SKILLS", "36:6,38:3"), ",") { // skill id:level, class skills of the hero's class
+		id, lvl, _ := strings.Cut(kv, ":")
+		setup("debug points "+id+" "+lvl, "SETUP: class skill "+id+" to base level "+lvl+" so there is something to refund")
+	}
 	setup("debug stat 3 40", "SETUP: vitality 40 so the stat refund is visible")
 	setup("debug stat 4 0", "SETUP: no unspent stat points before the reset")
 	setup("debug stat 5 0", "SETUP: no unspent skill points before the reset")
