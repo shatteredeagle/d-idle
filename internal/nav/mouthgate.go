@@ -546,3 +546,19 @@ func (n *Navigator) TargetGeom(p input.Point) string {
 	}
 	return s
 }
+
+// OffLevel reports whether p lies outside the current level: the grid is whole (every cell of the level's rectangle
+// is known) and p is not one of its cells. d2d lists the monsters of a neighbouring level that stands across the
+// shared border (V lab 2026-12-04, Barracks arrival from the Outer Cloister: "Devilkin" targets 13 to 25 subtiles
+// away beyond the arrival warp; a walk toward one clamps to the grid edge, which is the exit, and the exit fires).
+// False on any doubt (no map, partial grid, town).
+func (n *Navigator) OffLevel(p input.Point) bool {
+	if n.w == nil {
+		return false
+	}
+	lm := n.w.Current()
+	if lm == nil || data.IsTown(lm.No) || !gridWhole(lm) {
+		return false
+	}
+	return !lm.Grid.Known(p.X, p.Y)
+}
