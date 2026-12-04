@@ -24,6 +24,7 @@ owns:
   - "internal/town/testdata/townnpc/"
   - "internal/town/acts.go"
   - "internal/town/npc.go"
+  - "internal/town/seed_test.go"
 exclusive: []
 contracts: []
 result: "OPEN"
