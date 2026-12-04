@@ -99,7 +99,6 @@
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
-| testreview | proposed | - | `docs/research/testing-methodology-review-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
