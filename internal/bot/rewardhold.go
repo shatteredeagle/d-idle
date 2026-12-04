@@ -44,6 +44,19 @@ func (r *Runner) rewardHeld(s *d2.Snapshot) map[int][]string {
 	return out
 }
 
+// rewardOfQuestHeld says the reward of this quest waits for the player (the quest reads cleared and its reward step is a
+// player claim): no bot walk to the giver.
+func (r *Runner) rewardOfQuestHeld(s *d2.Snapshot, quest string) bool {
+	for _, qs := range r.rewardHeld(s) {
+		for _, q := range qs {
+			if q == quest {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // townRewardHolder is what the town adds to Townsman for the hold (an optional interface: a fake Town may not have it).
 type townRewardHolder interface {
 	SetRewardHold(held map[int]string, note func(what, need string))

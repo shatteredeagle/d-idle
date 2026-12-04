@@ -99,3 +99,20 @@ func TestHandInLiftsTheHold(t *testing.T) {
 		}
 	}
 }
+
+func TestRewardOfQuestHeld(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		g := newRig(t)
+		q := &fakeQuests{}
+		g.r.d.Task = &TaskDeps{Quests: q, QuestsLive: true}
+		s, _ := g.w.snapshot()
+		s.Player.Class = class
+		if g.r.rewardOfQuestHeld(s, task.QCain) {
+			t.Fatalf("%v: held before the quest is cleared", class)
+		}
+		q.set(task.QCain, task.QuestState{Stage: task.StageCleared, Ev: task.EvMemory})
+		if !g.r.rewardOfQuestHeld(s, task.QCain) || g.r.rewardOfQuestHeld(s, task.QDen) {
+			t.Fatalf("%v: wrong held set", class)
+		}
+	}
+}

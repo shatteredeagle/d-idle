@@ -1174,6 +1174,15 @@ func (r *Runner) boardAwait(ctx context.Context, snap *d2.Snapshot, c control, d
 	rt.mu.Lock()
 	seen := rt.near[k]
 	rt.mu.Unlock()
+	if !seen && snap.Player.InTown() && r.rewardOfQuestHeld(snap, d.Quest) {
+		// The walk to the giver is a first contact and would pay the reward the player claims with his own tap (the hold
+		// refused it and the failed action stalled the tap, V: Proving Ground resume 2026-12-03). Stand and wait.
+		rt.mu.Lock()
+		rt.near[k] = true
+		rt.mu.Unlock()
+		r.boardNote("await "+k, "quest board: "+k+" waits for your hand-in tap (its reward is yours; the hero does not walk to the giver)")
+		return r.rest(ctx, snap, c)
+	}
 	if !seen && snap.Player.InTown() {
 		if ch, err := rt.board.Chunk(d.Quest, d.Chunk); err == nil && ch.Giver != nil && r.d.Task != nil && r.d.Task.Dialog != nil {
 			rt.mu.Lock()
