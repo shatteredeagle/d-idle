@@ -1,10 +1,11 @@
 ---
 id: TASK-1608
 title: 'imbueslot: weigh the Smith imbue slot choice by class'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T04:25:00Z'
+updated_date: '2026-12-04T05:45:00Z'
 labels:
   - bot
   - bot-fix

@@ -230,7 +230,6 @@ docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
-docs/town.md  credit-runner  imbueslot
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
@@ -266,16 +265,11 @@ internal/nav/navdump.go  credit-runner  navsweep
 internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/plandata/  credit-runner  amazonbow
-internal/plandata/chores_defaults_test.go  credit-runner  imbueslot
-internal/plandata/imbue-slots.json  credit-runner  imbueslot
-internal/plandata/imbue_slots.go  credit-runner  imbueslot
 internal/power/  credit-runner  dlv-cleanup
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
 internal/questboard/resume.go  credit-runner  navsweep
 internal/town/chores.go  credit-runner  cainfix4
-internal/town/imbue.go  credit-runner  imbueslot
-internal/town/imbue_test.go  credit-runner  imbueslot
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/watch/web/update.js  credit-runner  updwire
