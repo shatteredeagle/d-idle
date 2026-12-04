@@ -6,6 +6,7 @@ import (
 	"sync"
 	"time"
 
+	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/journal"
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/task"
@@ -30,6 +31,7 @@ type journalRT struct {
 	readyAt   time.Time
 	ready     []string
 	since     map[string]time.Time // chunk key -> when its status last changed (stall watch)
+	eng       *journal.Limiter     // engagePreempt: one line per family per EngageGap
 	stalled   map[string]bool      // chunk key -> ev=stall already written for this status
 	killAt    time.Time            // the last kill of any monster seen by observe: the run's only progress signal
 	bossKills []string             // boss names that died since the last tick (observe), resolved by invTick
@@ -243,4 +245,55 @@ func (r *Runner) readyBossQuests(rt *boardRT) []string {
 		}
 	}
 	return out
+}
+
+// engageNear is how close a hostile must be for a non-fight decision to count as a pre-emption of the attack loop.
+const engageNear = 20
+
+// engagePreempt writes `journal ev=engage code=preempted_by` when the hero starts an activity other than fighting while
+// a hostile monster is near (docs/journal.md, card fighttrace). The fight loop itself writes its own pre-emptions
+// (survival, upkeep, resource policy); this is the part outside it: the goal chain doing something else with hostiles
+// around. Log only, rate limited per family.
+func (r *Runner) engagePreempt(snap *d2.Snapshot, code, chain string, now time.Time) {
+	if snap == nil || snap.Player == nil || snap.Player.InTown() || code == WhyFight {
+		return
+	}
+	hc, ok := r.d.Fighter.(interface {
+		HostilesNear(*d2.Snapshot, int) int
+	})
+	if !ok {
+		return
+	}
+	fam := engageFamily(code, chain)
+	n := hc.HostilesNear(snap, engageNear)
+	if n == 0 {
+		return
+	}
+	j := &r.jr
+	j.mu.Lock()
+	if j.eng == nil {
+		j.eng = journal.NewLimiter(journal.EngageGap, 0)
+	}
+	ok = j.eng.Allow(now, fam)
+	j.mu.Unlock()
+	if !ok {
+		return
+	}
+	p := snap.Player
+	r.e.Log.Info(journal.Msg, journal.KV(journal.EvEngage, "code", journal.CodePreemptedBy, "family", fam, "by", code, "hostiles", n,
+		"hp", 100*p.Life/max(p.MaxLife, 1), "vtMs", now.UnixMilli())...)
+}
+
+// engageFamily maps a decision to the pre-emption family of the closed set.
+func engageFamily(code, chain string) string {
+	if code == WhyWalk {
+		return journal.FamWalk
+	}
+	switch chain {
+	case "chores", "claim", "player", "survive":
+		return chain
+	case "quest", "goldfarm", "recovery", "level":
+		return journal.FamGoalHook
+	}
+	return journal.FamGoalHook
 }

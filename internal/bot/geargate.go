@@ -7,6 +7,7 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/resource"
+	"d2lod-bot/internal/task"
 )
 
 // errAreaGated is a refusal to walk into an area the character must not enter now (naked, destitute or banned after
@@ -109,10 +110,17 @@ func (r *Runner) areaAllowed(s *d2.Snapshot, area int) string {
 	if area == 0 || r.d.Plan.IsTown(area) {
 		return ""
 	}
-	if r.banned(area) {
+	if r.banned(area) && !r.tryLiftsBan(area) {
 		return r.banReason(area)
 	}
 	return r.areaRulesWhy(s, area)
+}
+
+// tryLiftsBan: the owner's explicit start of a chunk (task.TryActive) is not stopped by a skip the bot's own walking put on
+// an area (gate, nav-stuck, route ...), only by a danger ban (deaths). Card bossbehaviour, V smoke: the level planner's first
+// refused walks banned Catacombs 2 as "gate" and the Andariel chunk the owner had just started was parked as too_weak.
+func (r *Runner) tryLiftsBan(area int) bool {
+	return task.TryActive() && !dangerBan(r.avoidWhyOf(area))
 }
 
 // areaRulesWhy is areaAllowed without the ban check (routeAllowed judges bans per hop with routeBanned).
@@ -149,7 +157,7 @@ func (r *Runner) routeAllowed(s *d2.Snapshot, cur, target int, hops []int) error
 		if err := r.routeGuardHop(s, h, cur); err != nil {
 			return err
 		}
-		if r.routeBanned(h, target) && !(i < jumped && !dangerBan(r.avoidWhyOf(h))) {
+		if r.routeBanned(h, target) && !(i < jumped && !dangerBan(r.avoidWhyOf(h))) && !r.tryLiftsBan(h) {
 			why = r.banReason(h) // a hop the waypoint trip jumps over is only a danger when deaths banned it
 		} else if !safe {
 			why = r.areaRulesWhyFrom(s, h, cur)

@@ -2,6 +2,7 @@ package combat
 
 import (
 	"context"
+	"d2lod-bot/internal/journal"
 	"errors"
 	"fmt"
 	"math"
@@ -105,6 +106,8 @@ type fightState struct {
 	mb   resource.ManaBurnTracker
 	book resource.ManaBook // our own casts, booked when the mana leaves the pool (resource/manamodel.go)
 	t0   time.Time
+
+	eg *engageRT // engagement journal (engagelog.go)
 }
 
 func newFightState() *fightState {
@@ -201,6 +204,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 	defer func() {           // runs after the Elapsed defer below
 		if ft.Area != 0 && st != nil {
 			f.noteEnd(&ft, st, sp, endSnap, err)
+			f.egEnd(st, res, ft.End)
 			ft.Dodges = st.dodges + st.mdodges
 			ft.Casts, ft.Kites, ft.Approaches = st.casts, st.kitesAll, st.approach
 			ft.Novas, ft.Forced = st.novas, st.forced
@@ -215,6 +219,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 	}()
 	defer func() { res.Elapsed = f.now().Sub(start) }()
 	st = newFightState()
+	f.egStart(st, snap)
 	st.tel.begin(f)
 	st.t0, st.lastCastAt = start, start
 	st.book.Model = f.manaBooking()
@@ -268,9 +273,11 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		f.castLogTick(p)
 		f.expectTick(p)
 		f.noteKills(snap, hs, st, &res)
+		f.egTick(st, snap, hs)
 
 		// 1. survival
 		if a := f.Safety(snap); a != SafetyNone {
+			f.eng(st, journal.CodePreemptedBy, safetyFamily(a), nil, "act", a.String())
 			// Reaction time is a handicap for routine potions; a character about to die reacts at once.
 			if a != Chicken && pct(p.Life, p.MaxLife) > t.ChickenPct+10 {
 				if err = f.sleep(ctx, ms(t.ReactionMs)); err != nil {
@@ -303,6 +310,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 
 		// 1.5 a healing potion for a hurt merc (after survival: the player's own potions come first)
 		if f.mercPotion(snap, hs) {
+			f.eng(st, journal.CodePreemptedBy, journal.FamPotion, nil, "act", "merc_potion")
 			snap = nil
 			continue
 		}
@@ -310,6 +318,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		// 1a. Nightmare/Hell rules (antidote, mana burn); after survival so a flee never skips a potion
 		if herr := f.hardTick(ctx, snap, hs, st); herr != nil {
 			if herr == errHardActed {
+				f.eng(st, journal.CodePreemptedBy, journal.FamSurvive, nil, "act", "hard_rule")
 				snap = nil
 				continue
 			}
@@ -318,6 +327,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 
 		// 1b. a lost fight (no potion, no mana, no way to attack, dead merc): portal or leave
 		if handled, aerr := f.abortFight(ctx, snap, hs, st); handled {
+			f.eng(st, journal.CodePreemptedBy, journal.FamTown, nil, "act", "abort_fight")
 			if aerr != nil {
 				return res, aerr
 			}
@@ -329,6 +339,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		if cast, berr := f.fightBuff(ctx, snap, hs); berr != nil {
 			f.info("fight buff failed", "err", berr)
 		} else if cast {
+			f.eng(st, journal.CodePreemptedBy, journal.FamUpkeep, nil, "act", "fight_buff")
 			snap = nil
 			continue
 		}
@@ -340,6 +351,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 				nearest = min(nearest, h.Dist)
 			}
 			if sp.interlude(ctx, snap, nearest, ft.Danger) {
+				f.eng(st, journal.CodePreemptedBy, journal.FamLoot, nil, "act", "interlude")
 				snap = nil
 				continue
 			}
@@ -395,6 +407,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 			continue
 		}
 		if handled, perr := f.preEngage(ctx, snap, hs, cand, st, sp.only != 0); handled || perr != nil {
+			f.eng(st, journal.CodePreemptedBy, journal.FamRest, nil, "act", "pre_engage")
 			if perr != nil {
 				return res, perr
 			}
@@ -429,6 +442,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		f.refineResists(&tg, p.Difficulty)
 		st.aimPool = cand
 		f.attacking.Store(tg.Unit.ID)
+		f.egTarget(st, tg)
 		if err = f.engage(ctx, snap, tg, sp, st); err != nil {
 			return
 		}
@@ -623,9 +637,11 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		return err
 	}
 	if acted, err := f.stanceTick(ctx, snap, st); acted || err != nil {
+		f.eng(st, journal.CodePreemptedBy, journal.FamReposition, &tg, "act", "stance")
 		return err
 	}
 	if acted, err := f.moveTick(snap, st); acted || err != nil {
+		f.eng(st, journal.CodePreemptedBy, journal.FamReposition, &tg, "act", "move_driver")
 		return err
 	}
 	if acted, err := f.whirlTick(snap, st); acted || err != nil {
@@ -672,6 +688,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	if why == PickNeedMana || (!pr.MeleeClass() && pct(p.Mana, p.MaxMana) < f.rtune().EconomyManaPct) {
 		use, ok, lerr := f.lowMana(ctx, snap, tg, order, Hostiles(snap, f.hostileCtx(p)), tr, st)
 		if !ok {
+			f.eng(st, journal.CodeCastFailed, "no_mana", &tg, "reason", "no_mana", "mana", pct(p.Mana, p.MaxMana))
 			return lerr
 		}
 		spec = use
@@ -697,6 +714,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 
 	if pr.MeleeClass() && spec.Kind == KindMelee && f.mv != nil {
 		if handled, err := f.meleeGuard(ctx, snap, pr.Melee, st); handled || err != nil {
+			f.eng(st, journal.CodePreemptedBy, journal.FamReposition, &tg, "act", "melee_guard")
 			return err
 		}
 	}
@@ -831,6 +849,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		tr.statics++
 		tr.casts++
 		st.noteCast(now)
+		f.egAttack(st, sf.Name)
 		tr.noDrop += tr.dt
 		return f.cast(snap, sf, target)
 	}
@@ -850,10 +869,15 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	}
 	tr.casts++
 	st.noteCast(now)
+	f.egAttack(st, spec.Name)
 	tr.noDrop += tr.dt
 	st.book.Add(f.now().Sub(st.t0).Seconds(), spec.Cost)
 	f.log().Debug("combat decision", "act", "cast", "skill", spec.Name, "target", tg.Name, "dist", int(tg.Dist), "hostiles", len(snap.Monsters))
-	return f.cast(snap, spec, at)
+	cerr := f.cast(snap, spec, at)
+	if cerr != nil {
+		f.eng(st, journal.CodeCastFailed, "error", &tg, "reason", "error", "err", shortDetail(cerr.Error()))
+	}
+	return cerr
 }
 
 // castReady keeps the minimum gap between two casts without blocking: the fight loop ticks in between, so

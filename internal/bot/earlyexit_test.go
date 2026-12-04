@@ -116,3 +116,34 @@ func TestStalePackDoesNotRedirectABoardChunk(t *testing.T) {
 		}
 	}
 }
+
+type stagedFighter struct {
+	Fighter
+	on bool
+}
+
+func (s stagedFighter) Staged() bool { return s.on }
+
+// In a staged boss fight a potion burst stays a drink (the row's retreat line is the escape); off the stage, or with
+// boss.behaviour 0, the burst still becomes a portal. Two classes.
+func TestPotionBurstStaysADrinkWhileStaged(t *testing.T) {
+	for _, c := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, tc := range []struct {
+			staged    bool
+			behaviour int
+			want      SafetyAction
+		}{{true, 1, SafetyDrinkLife}, {false, 1, SafetyTownPortal}, {true, 0, SafetyTownPortal}} {
+			g, s := earlyRig(t, c, 6)
+			g.r.d.Fighter = stagedFighter{g.r.d.Fighter, tc.staged}
+			g.r.e.Tune.Boss.Behaviour = tc.behaviour
+			last := SafetyDrinkLife
+			for i := 0; i < 6; i++ {
+				last = g.r.earlyExit(s, SafetyDrinkLife)
+				g.clock.Sleep(time.Second)
+			}
+			if last != tc.want {
+				t.Errorf("%v staged %v behaviour %d: 6th drink %v, want %v", c, tc.staged, tc.behaviour, last, tc.want)
+			}
+		}
+	}
+}

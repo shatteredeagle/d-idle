@@ -8,6 +8,8 @@
 //	d2why -attempts run.log     # boss attempts per class and cause
 //	d2why -f run.log            # follow: reprint when new lines arrived
 //	tail -f run.log | d2why -   # the same through a pipe
+//	d2why -fights run.log       # per-fight symptom metrics (idle with hostiles, thrash, interruptions)
+//	d2why -fights -html fights.html run.log   # a scrubbable fight timeline page (rewritten every few seconds with -f)
 package main
 
 import (
@@ -36,7 +38,12 @@ func run(args []string, out, errw io.Writer) int {
 	asJSON := fs.Bool("json", false, "print the model as JSON")
 	follow := fs.Bool("f", false, "follow the file and reprint every -every when it grew")
 	every := fs.Duration("every", 5*time.Second, "with -f: the least time between two prints")
-	n := fs.Int("n", 30, "timeline entries to print")
+	n := fs.Int("n", 30, "timeline entries to print (with -fights: fights to list)")
+	fights := fs.Bool("fights", false, "the fight trace: per-fight symptom metrics from the engage journal lines")
+	htmlOut := fs.String("html", "", "with -fights: write the timeline page to `FILE` (self-contained; rewritten on every -f reprint)")
+	clip := fs.String("clip", "", "with -fights -html: name of a video clip of the run; the page shows the time to seek to (no video processing)")
+	clipOff := fs.Float64("clip-offset", 0, "with -clip: seconds to add to the time since the first log line to get the time in the clip")
+	hero := fs.String("hero", "", "with -fights: the hero class of a log that predates the engage lines (default: guessed from the file name)")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
@@ -54,6 +61,12 @@ func run(args []string, out, errw io.Writer) int {
 		}
 		defer f.Close()
 		in = f
+	}
+	if *fights {
+		if *hero == "" {
+			*hero = guessHero(path)
+		}
+		return runFights(fights2{in: in, path: path, follow: *follow, every: *every, n: *n, json: *asJSON, html: *htmlOut, clip: *clip, clipOff: *clipOff, hero: *hero}, out, errw)
 	}
 	m := journal.NewModel()
 	show := func() {
@@ -152,4 +165,106 @@ func aliases(target string) []string {
 		}
 	}
 	return out
+}
+
+type fights2 struct {
+	in         io.Reader
+	path, html string
+	follow     bool
+	every      time.Duration
+	n          int
+	json       bool
+	clip, hero string
+	clipOff    float64
+}
+
+// guessHero names the class a lab log belongs to from its file name (the loadout runs name it); "" when none is there.
+func guessHero(path string) string {
+	l := strings.ToLower(path)
+	for _, c := range []string{"amazon", "sorceress", "necromancer", "paladin", "barbarian", "druid", "assassin"} {
+		if strings.Contains(l, c) {
+			return strings.ToUpper(c[:1]) + c[1:]
+		}
+	}
+	return ""
+}
+
+func runFights(o fights2, out, errw io.Writer) int {
+	fm := journal.NewFightModel()
+	fm.Hero = o.hero
+	show := func() int {
+		fm.Finish()
+		switch {
+		case o.html != "":
+			ref := 0
+			if o.follow {
+				ref = int((o.every + time.Second - 1) / time.Second)
+			}
+			var b strings.Builder
+			if err := fm.HTML(&b, journal.HTMLOpts{Title: "Fight trace", RefreshSec: ref, Clip: o.clip, ClipOffset: o.clipOff}); err != nil {
+				fmt.Fprintln(errw, "d2why:", err)
+				return 1
+			}
+			tmp := o.html + ".tmp"
+			if err := os.WriteFile(tmp, []byte(b.String()), 0o644); err != nil {
+				fmt.Fprintln(errw, "d2why:", err)
+				return 1
+			}
+			if err := os.Rename(tmp, o.html); err != nil {
+				fmt.Fprintln(errw, "d2why:", err)
+				return 1
+			}
+			fmt.Fprintf(out, "wrote %s (%d fights)\n", o.html, len(fm.Fights))
+		case o.json:
+			e := json.NewEncoder(out)
+			e.SetIndent("", "  ")
+			_ = e.Encode(fm)
+		default:
+			fm.RenderFights(out, o.n)
+		}
+		return 0
+	}
+	if !o.follow {
+		sc := bufio.NewScanner(o.in)
+		sc.Buffer(make([]byte, 1<<20), 16<<20)
+		for sc.Scan() {
+			if l, ok := journal.Parse(sc.Bytes()); ok {
+				fm.Feed(l)
+			}
+		}
+		if err := sc.Err(); err != nil {
+			fmt.Fprintln(errw, "d2why:", err)
+			return 1
+		}
+		return show()
+	}
+	br := bufio.NewReaderSize(o.in, 1<<20)
+	var pend string
+	var last time.Time
+	dirty := false
+	for {
+		s, err := br.ReadString('\n')
+		pend += s
+		if err == nil {
+			if l, ok := journal.Parse([]byte(pend)); ok {
+				fm.Feed(l)
+				dirty = true
+			}
+			pend = ""
+			continue
+		}
+		if dirty && time.Since(last) >= o.every {
+			if o.html == "" {
+				fmt.Fprintf(out, "\n---- %s ----\n", time.Now().Format("15:04:05"))
+			}
+			if rc := show(); rc != 0 {
+				return rc
+			}
+			last, dirty = time.Now(), false
+		}
+		if o.path == "-" {
+			return show()
+		}
+		time.Sleep(time.Second)
+	}
 }

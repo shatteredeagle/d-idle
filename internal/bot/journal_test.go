@@ -214,3 +214,14 @@ func TestStallWatch(t *testing.T) {
 		t.Errorf("a held run is not a stall: %v", held)
 	}
 }
+
+func TestEngageFamily(t *testing.T) {
+	for _, c := range []struct{ code, chain, want string }{
+		{WhyWalk, "level", "walk"}, {WhyTownChores, "chores", "chores"}, {WhyClaimTrip, "claim", "claim"},
+		{WhyQuestStep, "quest", "goal_hook"}, {WhyGuardExit, "survive", "survive"}, {WhyPlayerItems, "player", "player"},
+	} {
+		if got := engageFamily(c.code, c.chain); got != c.want {
+			t.Errorf("%s/%s: %s, want %s", c.code, c.chain, got, c.want)
+		}
+	}
+}

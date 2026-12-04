@@ -33,6 +33,7 @@ type Fixtures struct {
 	Level         string // rest of "debug level"
 	LevelMap      string // the JSON line of "debug levelmap" (empty: the verb is missing, answers err)
 	LevelMonsters string // the JSON line of "debug levelmonsters" (empty: the verb is missing, answers err)
+	Doors         string // the raw reply of "debug doors" (rows, then the "ok doors=..." line; empty: the verb is missing, answers err)
 	WarpTriggers  string // the JSON line of "debug warptriggers" (empty: the verb is missing, answers err)
 	// Minions, SkillState and CombatLog are the JSON lines of the combat read verbs (dlv-reads; empty: the verb answers
 	// "err read combat off", like a fork started without --read-combat).
@@ -475,6 +476,11 @@ func (s *Server) debug(f []string) (string, bool, bool) {
 			return "err unknown debug verb\n", false, false
 		}
 		return s.Fix.WarpTriggers + "\nok\n", false, false
+	case "doors":
+		if s.Fix.Doors == "" {
+			return "err unknown debug verb\n", false, false
+		}
+		return strings.TrimRight(s.Fix.Doors, "\n") + "\n", false, false
 	case "levelmonsters":
 		if s.Fix.LevelMonsters == "" {
 			return "err unknown debug verb\n", false, false
