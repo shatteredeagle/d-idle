@@ -103,6 +103,7 @@
 | clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
 | maclab | queued | - | `internal/d2denv/proc.go`<br>`internal/d2dinput/userdir.go`<br>`internal/d2dinput/userdir_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`tools/mac`<br>`tools/labmac.sh`<br>`tools/macshims`<br>`tools/d2dslot.sh`<br>`tools/agentreap.sh`<br>`tools/provingground/run.sh`<br>`docs/process/mac-lab.md`<br>`docs/research/mac-lab-fleet-2026-12-04.md`<br>`docs/probes/mac-lab-prove-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
+| seedtwin | in-progress | - | `docs/research/seed-determinism-and-twin-2026-12-04.md`<br>`tools/seedtwin_summ.py` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -204,6 +205,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0b5d691c0 12-04 17:17 `Merge agent/seedtwin: Merge remote-tracking branch 'origin/main' into agent/seedtwin` (seedtwin)
+- 2182be14a 12-04 17:13 `Merge remote-tracking branch 'origin/main' into agent/seedtwin` (-)
 - 467d05cd3 12-04 16:49 `Merge agent/fighttrace: Merge remote-tracking branch 'origin/main' into agent/fighttrace` (fighttrace)
 - 9f6aa3e1d 12-04 16:43 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
 - c4ef572be 12-04 16:29 `Merge branch 'main' into fighttrace` (-)
@@ -212,6 +215,4 @@
 - c8dbd89e1 12-04 16:22 `Merge agent/maclab: Merge branch 'main' into maclab` (maclab)
 - 988db0944 12-04 16:20 `Merge branch 'main' into maclab` (-)
 - 9388d6d13 12-04 16:17 `Merge agent/engagemeasure: Merge branch 'main' into engagemeasure` (engagemeasure)
-- 2794ab34a 12-04 16:14 `Merge branch 'main' into engagemeasure` (-)
-- c729fb01d 12-04 16:14 `Merge remote-tracking branch 'origin/main' into agent/maclab` (-)
 <!-- statusgen:end -->
