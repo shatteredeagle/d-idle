@@ -82,6 +82,17 @@ type Scenario struct {
 	// (field start only; lab soak, never a gate row; docs/probes/faultsoak-design-2026-11-26.md). The soak driver may override it.
 	Faults string `json:"faults,omitempty"`
 	Notes  string `json:"notes,omitempty"`
+	// Witness names the known-bad state this row was seen RED on (a commit or an arm), so the row is known to be able to
+	// fail (review 2026-12-04 finding 9; `d2scenario witness` lists the rows without one, report-only).
+	Witness *Witness `json:"witness,omitempty"`
+}
+
+// Witness is the proof that a row can go RED: Commit is a known-bad commit (or a tag) the row was run against, Arm the id of
+// a sibling row or knob arm that is the known-bad variant. Exactly one is set; Note says where the RED result is recorded.
+type Witness struct {
+	Commit string `json:"commit,omitempty"`
+	Arm    string `json:"arm,omitempty"`
+	Note   string `json:"note,omitempty"`
 }
 
 // QuestRef names a chunk of data/questboard.
@@ -353,6 +364,11 @@ const DriverBoardTaps = "board-taps"
 type Budget struct {
 	VirtualMin float64 `json:"virtual_min"`
 	WallMin    int     `json:"wall_min,omitempty"`
+	// StopOn ends the run by itself on an event instead of at the virtual budget: "boss_killed" stops the bot StopGraceS
+	// virtual seconds (default 90) after the boss_killed assert's kill line and the run is judged (official.go). The virtual
+	// budget stays the cap; the wall minutes only the VOID cap.
+	StopOn     string `json:"stop_on,omitempty"`
+	StopGraceS int    `json:"stop_grace_s,omitempty"`
 }
 
 // Matrix is the class and seed set of the full tier; the fast tier uses the first class and first seed unless the
@@ -420,6 +436,9 @@ func LoadDir(dir string) ([]Scenario, error) {
 			return nil, err
 		}
 		for _, s := range f.Scenarios {
+			if err := CheckOfficialFile(s.ID, n); err != nil {
+				return nil, err
+			}
 			if prev, dup := seen[s.ID]; dup {
 				return nil, fmt.Errorf("scenario id %q in %s and %s", s.ID, prev, n)
 			}
@@ -543,6 +562,9 @@ func (s Scenario) Validate() error {
 	}
 	if !s.Pending() && len(s.Assert) == 0 {
 		return fmt.Errorf("%s: no assertions", at)
+	}
+	if err := s.validateOfficial(); err != nil {
+		return err
 	}
 	for i, a := range s.Assert {
 		if err := a.Validate(); err != nil {

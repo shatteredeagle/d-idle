@@ -1,6 +1,7 @@
 # Act 1 Normal leveling curve and the Andariel gate levels (card act1curve, 2026-12-04)
 
 > status: current, docs only, recommendations for the owner (no code, no data changes). Tags: V = read this run (file and function named), S = derived from V numbers, U = unverified or assumed. Target classic 1.14d; nothing here is D2R. Verified: offline (tables and lab bot logs read, no live game).
+> status (2026-12-04, testing methodology review, owner decisions in [variable-control](../process/variable-control.md)): section 5 mixes replays and seeds and rests on a CHEATED arena kit; not a source for gate levels, which are PROVISIONAL until re-derived from staged-tier runs (findings 1, 11). Review: [testing-methodology-review-2026-12-04](testing-methodology-review-2026-12-04.md).
 
 ## 0. Answer in eight lines
 1. The experience penalty is real and steep: a kill is worth 100 % while the hero is at most 5 levels above the monster, then 81 / 62 / 43 / 24 / 5 % at 6 / 7 / 8 / 9 / 10+ levels above (section 1, V).

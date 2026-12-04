@@ -1,10 +1,11 @@
 ---
 id: TASK-1614
 title: 'earnedpal: earned Paladin vs Andariel, held-out seeds 411-413'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T12:57:00Z'
+updated_date: '2026-12-04T18:01:00Z'
 labels:
   - docs
   - probe

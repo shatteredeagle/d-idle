@@ -17,7 +17,12 @@ A CHEATED run counts toward nothing (gate, baseline, verdict). It may still test
 - SETUP-EQUIPPED pass: "kills <boss> wearing the fixed <class>/T<n> kit (setup-equipped)". Only when the worn set read at the end matches the table; otherwise "having started in the fixed kit".
 - EARNED pass: "kills <boss> uncheated". Never use it for a setup-equipped run.
 - Never: "uncheated", "earned gear" or "solid" for a SETUP-EQUIPPED run without the qualifier. Use the glossary forms: "solid (earned)" and "kit-solid <class>/T<n> (setup-equipped)".
-- A SETUP-EQUIPPED result never speaks for a release.
+- kit-solid certifies a hero at the gate's own level with the tier for that level, a capped purse, the gate's potions and the merc as the gate says (owner decision 2026-12-04). A kit-solid result MAY speak for the first release, only through the certification rule: a runner verdict on a committed `official.*` row at a commit on main, stop condition in the row, launched by a mechanical agent that fixes nothing. A hand-judged result is exploratory by definition.
+- First-release pass rule: 8 kills of 10 fresh held-out seeds per class, one attempt per code version, runner-judged. 2 of 3 is a smoke bar and never supports the word "solid" (`release_rule` in `data/seeds/heldout.json`).
+- Clock: budgets are in virtual minutes; wall time is only a VOID cap. The release claim also needs one real-time twin run per class on the shipping engine.
+- Arena results are direction only (which of two arms is better) unless the arena hero is faithful (kit, stats, skills as in the staged runs) and n is at least 8 per cell, runner-judged; only then may one set a readiness level. The gate rows Paladin 15/14 (+retreat) and Sorceress 18 are PROVISIONAL until re-derived (evidence and rules: [boss-arena](boss-arena.md), card arenagates).
+- "Boss kill" means the quest boss run ending `killed=true` with the quest word changing; a `combat kill` log line is not a boss kill.
+- The checklist of what else a run must hold equal is [variable-control](variable-control.md).
 - Every record carries `writes after start: N`; N above 0 means CHEATED.
 
 ## 3. Evidence tags
@@ -25,6 +30,6 @@ V = verified (say how: log lines, ledger, test), S = secondary (derived or read 
 
 ## 4. When a run counts toward a gate
 - Label is EARNED, or SETUP-EQUIPPED where the gate names kit-solid.
-- Seeds are the held-out seeds of `data/seeds/heldout.json` (101, 102, 103); the rule is the boss killed on 2 of 3. Seed 13 and every earlier seed are exploratory: tune on them, never count them.
+- Seeds are the held-out seeds of `data/seeds/heldout.json`; the release rule is `release_rule` there (8 of 10 fresh seeds per class). The 2-of-3 sets (101 to 103, 104 to 106) are smoke results. Seed 13 and every earlier seed are exploratory: tune on them, never count them.
 - Nothing was tuned on a held-out seed. A rerun after a fix, even on 101 to 103, is exploratory only.
 - The character is not in the cheat ledger as a CHEATED or IMPOSSIBLE hero (`docs/probes/test-characters.md`).

@@ -45,6 +45,7 @@ func cmdRun(args []string, w io.Writer) error {
 	bot := fs.String("bot", os.Getenv("D2BOT_BIN"), "d2bot binary (env D2BOT_BIN)")
 	repeat := fs.Int("repeat", 1, "runs per scenario; GREEN needs two thirds of them (3 runs: 2 green), see repeat.go")
 	journal := fs.Bool("journal", false, "write the d2dctl command journal of each bot run next to its trace (determinism finder, cmd/d2ddet)")
+	override := fs.Bool("exploratory-override", false, "run official.* rows although a guard fails (scratch dir, dirty tree, commit not on origin/main, spent seed, load): the result is relabelled EXPLORATORY and never certifies")
 	if _, err := parseArgs(fs, args); err != nil {
 		return err
 	}
@@ -66,6 +67,18 @@ func cmdRun(args []string, w io.Writer) error {
 	runs, err := scenario.Expand(picked, sel)
 	if err != nil {
 		return err
+	}
+	if off := officialRuns(runs); len(off) > 0 { // certification rows: the guards, one slot, a quiet host (card officialrows)
+		if _, err := officialGate(*dir, runs, *override); err != nil {
+			return err
+		}
+		*parallel = 1
+		if lim := loadLimit(); !*override && !*dry && load1() > lim {
+			return fmt.Errorf("official run refused: host load %.1f is above the limit %.1f (%s overrides it; -exploratory-override relabels the run)", load1(), lim, envLoadLimit)
+		}
+		if *override {
+			os.Setenv(envOverride, "1")
+		}
 	}
 	by := map[string]scenario.Scenario{}
 	var results []scenario.Result
@@ -248,6 +261,7 @@ func cmdExecOne(args []string) error {
 	out := fs.String("out", "", "output directory")
 	bot := fs.String("bot", "", "d2bot binary")
 	journal := fs.Bool("journal", false, "write the d2dctl journal of the bot run")
+	override := fs.Bool("exploratory-override", false, "official.* rows only: run although a guard fails; the result is relabelled EXPLORATORY")
 	if _, err := parseArgs(fs, args); err != nil {
 		return err
 	}
@@ -260,6 +274,15 @@ func cmdExecOne(args []string) error {
 		return err
 	}
 	r := scenario.Run{ID: s.ID, Class: *class, Seed: *seed}
+	var ol officialLabel
+	if scenario.IsOfficial(s.ID) {
+		gates, err := officialGate(*dir, []scenario.Run{r}, *override || os.Getenv(envOverride) == "1")
+		if err != nil {
+			return err
+		}
+		ol = gates[r.Key()]
+	}
+	loadStart := load1()
 	var stopSig context.CancelFunc
 	stopCtx, stopSig = signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
 	defer stopSig()
@@ -296,6 +319,13 @@ func cmdExecOne(args []string) error {
 	res.Prov = collectProv(*bot)
 	res.Prov.Pace = scenario.PaceOf(res.VirtualMin, res.WallSec)
 	res.Prov.Parallel = slotParallel()
+	if s.Budget.StopOn != "" { // VOID against FAIL, then the official record (card officialrows)
+		lb, _ := os.ReadFile(res.Trace)
+		res = scenario.ClassifyMeasured(res, s, lb)
+	}
+	if res.Official != nil || scenario.IsOfficial(s.ID) {
+		finishOfficial(&res, s, ol, loadStart)
+	}
 	if res.State != nil {
 		res.Digest = scenario.DigestState(*res.State)
 	}
@@ -306,6 +336,17 @@ func cmdExecOne(args []string) error {
 	}
 	shipLedger(res, s.Tier, *out, start) // a refusal is counted by `run` (results against ledger lines)
 	return nil
+}
+
+// blockedCause is blocked for a prep reason; a preflight refusal carries the cause that keeps it BLOCKED (never VOID, the
+// seed is not spent).
+func blockedCause(why string) scenario.Result {
+	if rest, ok := strings.CutPrefix(why, preflightPrefix); ok {
+		r := blocked("%s", rest)
+		r.Cause = scenario.CausePreflight
+		return r
+	}
+	return blocked("%s", why)
 }
 
 func blocked(why string, a ...any) scenario.Result {
@@ -387,7 +428,13 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	seeded, why := prepHero(ctx, c, s, r, su, tabs, prepPaths{ledger: ledger, data: data, state: state, gamedata: gamedata, hero: hero})
 	if why != "" {
 		_ = prep.Stop()
-		return blocked("%s", why)
+		return blockedCause(why)
+	}
+	if scenario.IsOfficial(s.ID) || su.FromSave != "" { // target-reachable preflight, before the run start (finding 4)
+		if why := preflightTargets(ctx, c, s, su.FromSave); why != "" {
+			_ = prep.Stop()
+			return blockedCause(why)
+		}
 	}
 	if err := writeBoardAndTuning(state, hero, su); err != nil {
 		_ = prep.Stop()
@@ -453,11 +500,22 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 			sw.Start()
 		}
 	}
+	var kw *killWatch
+	if s.Budget.StopOn == scenario.StopOnBossKilled {
+		boss, _ := s.BossAssert()
+		kw = newKillWatch(trace, newKillStop(boss.Code, s.Budget.StopGrace()), stopBot)
+		kw.Start()
+	}
 	refused, taps, tapsAt, berr := runBot(bctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
 	stoppedAt := ""
 	if sw != nil {
 		sw.Finish()
 		stoppedAt = sw.Stopped
+	}
+	bossStopped := false
+	if kw != nil {
+		kw.Finish()
+		bossStopped = kw.Fired()
 	}
 	res.Taps, res.TapsAt = taps, tapsAt
 	nref := refused
@@ -486,9 +544,10 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	if stoppedAt != "" { // stopped on purpose after a captured split: a result is still written (results.json, splits compare)
 		lb, _ := os.ReadFile(trace)
 		res.VirtualMin = lastVirtualMin(lb)
+		res.Cause = scenario.CauseHarness
 		return withVerdict(res, blocked("stopped by request after split %s (%s): not judged", stoppedAt, envStopSplit))
 	}
-	if why := cutReason(trace); why != "" && !needsPay(s.Needs) { // a real-time run (no lockstep clock) is bounded by its wall minutes, not a virtual length
+	if why := cutReason(trace); why != "" && !needsPay(s.Needs) && !bossStopped { // a real-time run (no lockstep clock) is bounded by its wall minutes, not a virtual length
 		return withVerdict(res, blocked("%s", why))
 	}
 	if !after(newestSave(home), before) {
@@ -496,6 +555,16 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		return withVerdict(res, blocked("the bot run left no newer save (bot exit: %v): nothing to observe", berr))
 	}
 	res.VirtualMin = s.Budget.VirtualMin // the bot stops on the virtual clock (D2DSOAK_HOURS), so a normal exit is the full budget
+	if bossStopped {                     // the run ended itself on the boss kill (budget.stop_on): the minutes it played, from its pace lines
+		lb, _ := os.ReadFile(trace)
+		res.VirtualMin = lastVirtualMin(lb)
+	}
+	if s.Budget.StopOn != "" || seeded.Entry != nil {
+		res.Official = &scenario.OfficialRecord{Entry: seeded.Entry}
+		if bossStopped {
+			res.Official.StoppedOn = fmt.Sprintf("%s + %d s", s.Budget.StopOn, s.Budget.StopGrace())
+		}
+	}
 
 	// 3. Observe: a read-only d2d loads the saved hero; the facts are read from the game, not from logs.
 	obs := &d2dinput.Process{Bin: bin, Data: gamedata, Sock: sock, ConfigDir: filepath.Join(home, "config"), DataDir: filepath.Join(home, "data"),
@@ -556,6 +625,7 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if err := summonMinions(ctx, c, s, r.Class, su, tabs, p.ledger); err != nil {
 		return seedOut{}, fmt.Sprintf("summon: %v", err)
 	}
+	var entry *scenario.EntryRecord
 	if su.Gear != nil { // the tier is only for a hero at or above its level: a staged hero's level is known only now
 		sv, _, err := c.State(ctx)
 		if err != nil {
@@ -564,11 +634,18 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 		if err := scenario.CheckGearLevel(su.Gear.Tier, su.Gear.Label, sv.Level); err != nil {
 			return seedOut{}, err.Error()
 		}
+		if scenario.IsOfficial(s.ID) { // a certification enters the boss segment at the gate's own level and purse (finding 2)
+			var why string
+			if entry, why = applyEntryState(ctx, c, su.Gear, sv, p.ledger); why != "" {
+				return seedOut{}, preflightPrefix + why
+			}
+		}
 	}
 	seeded, err := applySeeds(ctx, c, su, p.ledger, p.data, gameChain(p.data, p.gamedata), p.hero)
 	if err != nil {
 		return seedOut{}, fmt.Sprintf("seeding: %v", err)
 	}
+	seeded.Entry = entry
 	if err := seedEther(p.state, su.Ether); err != nil {
 		return seedOut{}, fmt.Sprintf("ether seed: %v", err)
 	}
@@ -1047,6 +1124,35 @@ func runField(ctx context.Context, s scenario.Scenario, r scenario.Run, res scen
 
 // observe reads the facts of a loaded hero. Item places: loc 1 body, loc 2 belt, panel "stash" the stash, the rest the
 // pack (U: the "panel" attribute value for the stash was not seen live).
+// readQuestWords reads the hero's quest words from the game (`debug quest list`, records 0 to 15, and `debug quest words`,
+// records 16 to 47); nil when neither verb answered.
+func readQuestWords(ctx context.Context, c *d2dctl.Client) map[int]uint16 {
+	var q map[int]uint16
+	if rep, err := c.Do(ctx, "debug quest list"); err == nil {
+		q = map[int]uint16{}
+		for _, l := range rep.Lines {
+			f := strings.Fields(l)
+			if len(f) < 2 {
+				continue
+			}
+			rec, e1 := strconv.Atoi(f[0])
+			w, e2 := strconv.ParseUint(strings.TrimPrefix(f[1], "0x"), 16, 16)
+			if e1 == nil && e2 == nil {
+				q[rec] = uint16(w)
+			}
+		}
+	}
+	if rep, err := c.Do(ctx, "debug quest words"); err == nil { // records 16 to 47 (devp23 labverbs; see questWords)
+		if w := questWords(rep.Lines, rep.Rest); w != nil {
+			if q == nil {
+				q = map[int]uint16{}
+			}
+			mergeQuestWords(q, w)
+		}
+	}
+	return q
+}
+
 func observe(ctx context.Context, c *d2dctl.Client, writes int, live bool) scenario.State {
 	st := scenario.State{Version: scenario.StateVersion, WritesAfterStart: writes}
 	if sv, _, err := c.State(ctx); err == nil {
@@ -1107,27 +1213,8 @@ func observe(ctx context.Context, c *d2dctl.Client, writes int, live bool) scena
 		st.Stats = pointStats(rep.Lines, rep.Rest)
 		st.SkillLevels = skillLevels(rep.Lines, rep.Rest)
 	}
-	if rep, err := c.Do(ctx, "debug quest list"); err == nil {
-		st.Quests = map[int]uint16{}
-		for _, l := range rep.Lines {
-			f := strings.Fields(l)
-			if len(f) < 2 {
-				continue
-			}
-			rec, e1 := strconv.Atoi(f[0])
-			w, e2 := strconv.ParseUint(strings.TrimPrefix(f[1], "0x"), 16, 16)
-			if e1 == nil && e2 == nil {
-				st.Quests[rec] = uint16(w)
-			}
-		}
-	}
-	if rep, err := c.Do(ctx, "debug quest words"); err == nil { // records 16 to 47 (devp23 labverbs; see questWords)
-		if w := questWords(rep.Lines, rep.Rest); w != nil {
-			if st.Quests == nil {
-				st.Quests = map[int]uint16{}
-			}
-			mergeQuestWords(st.Quests, w)
-		}
+	if q := readQuestWords(ctx, c); q != nil {
+		st.Quests = q
 	}
 	if m, err := c.Minions(ctx); err == nil {
 		n := 0

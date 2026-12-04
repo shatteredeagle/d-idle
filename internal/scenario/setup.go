@@ -268,7 +268,9 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 			}
 		}
 		// with pre.from_save the save's level is only known at the staging: the runner reads it before the gear is written
-		su.Gear = &GearPlan{Label: label, Tier: t}
+		entry := t.Entry
+		t.Entry = nil // the entry state is the runner's (official.go); it stays out of the setup, so the golden hashes of existing rows hold
+		su.Gear = &GearPlan{Label: label, Tier: t, Entry: entry}
 		for _, w := range p.Worn { // the table is the only source of worn gear: nothing else may be smuggled in beside it
 			if !t.inTier(w) {
 				return Setup{}, fmt.Errorf("scenario %s: pre.worn %s q%d in %s is not in gear tier %s", s.ID, w.Code, w.Quality, w.Slot, label)
@@ -393,6 +395,8 @@ func needsWrites(needs []string) bool {
 type GearPlan struct {
 	Label string   `json:"label"` // <class>/T<n>
 	Tier  GearTier `json:"tier"`
+	// Entry is the tier's entry state (nil: none); not part of the setup JSON.
+	Entry *GearEntry `json:"-"`
 }
 
 // HeroName is the throwaway character name of one run: stable per scenario, class and seed, valid for the board store
