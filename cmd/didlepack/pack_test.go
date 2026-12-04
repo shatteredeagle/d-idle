@@ -213,3 +213,21 @@ func TestVersionFileRoundTrip(t *testing.T) {
 		t.Fatalf("ParseVersionFile = %q, want %q", got, in.Version)
 	}
 }
+
+func TestAssembleDarwin(t *testing.T) {
+	in := fake(t)
+	in.OS = "darwin"
+	in.Libs = []string{write(t, filepath.Dir(in.D2D)+"/libSDL3.0.dylib", "sdl"), write(t, filepath.Dir(in.D2D)+"/libstorm.9.30.0.dylib", "st")}
+	if err := Assemble(in); err != nil {
+		t.Fatal(err)
+	}
+	// Same layout as Linux, no .exe names; d2d finds its dylibs through @executable_path/lib (V: macos-m1-engine doc, otool).
+	for _, rel := range []string{"didle", "bin/d2bot", "bin/d2dview", "d2d/d2d", "d2d/lib/libSDL3.0.dylib", "d2d/lib/libstorm.9.30.0.dylib", "licenses/GPL-3.0.txt", "VERSION"} {
+		if _, err := os.Stat(filepath.Join(in.Out, rel)); err != nil {
+			t.Errorf("%s: %v", rel, err)
+		}
+	}
+	if _, err := os.Stat(filepath.Join(in.Out, "didle.exe")); err == nil {
+		t.Error("darwin bundle has a .exe")
+	}
+}
