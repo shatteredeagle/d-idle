@@ -136,8 +136,8 @@ func TestAutostartWindowsFakeRegistry(t *testing.T) {
 
 func TestAutostartOtherSystemsAndUsage(t *testing.T) {
 	d, _, errb := autoDeps()
-	if rc := cmdAutostart(d, autostartEnv{GOOS: "darwin"}, []string{"on"}); rc != exitSetup || !strings.Contains(errb.String(), "not available") {
-		t.Errorf("darwin: %d %s", rc, errb)
+	if rc := cmdAutostart(d, autostartEnv{GOOS: "freebsd"}, []string{"on"}); rc != exitSetup || !strings.Contains(errb.String(), "not available") {
+		t.Errorf("freebsd: %d %s", rc, errb)
 	}
 	if rc := cmdAutostart(d, autostartEnv{GOOS: "linux"}, []string{"maybe"}); rc != exitSetup {
 		t.Errorf("usage rc %d", rc)

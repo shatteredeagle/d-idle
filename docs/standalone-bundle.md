@@ -47,7 +47,7 @@ Exit codes: 0 ok, 64 the setup is wrong (one sentence says what to do), 1 a run 
 | Real processes (`execrun.go`) | children log to `data/logs/<name>.log` (0600), not the terminal, with any `?t=<token>` link replaced by `?t=<token>` placeholder text (`redact.go`); on Linux the BOT gets SIGTERM if the launcher dies (`Pdeathsig`), the tap does not | V start/signal/wait with `/bin/sh` (`TestExecRunner`); V `TestPdeathsigKill9` (real kill -9 of a parent), `TestRedactWriter` |
 | End to end | temp bundle + a tiny fake game folder (path with a space and a non-ASCII letter) + fake runner: settings saved, second start needs no arguments, game folder untouched, state file removed on a clean stop | V `TestRunEndToEnd`, `TestRunDryRun` |
 
-Commands: `go vet ./cmd/didlebundle && go test -short -count=1 -p 1 ./cmd/didlebundle`; cross-vet: `GOOS=windows go vet ./cmd/didlebundle`, `GOOS=darwin ...` (they build; the launcher refuses to run there, see below).
+Commands: `go vet ./cmd/didlebundle && go test -short -count=1 -p 1 ./cmd/didlebundle`; cross-vet: `GOOS=windows go vet ./cmd/didlebundle`, `GOOS=darwin GOARCH=arm64 go vet ./cmd/didlebundle ./cmd/d2bot ./cmd/d2dview ./internal/d2denv` (they build; macOS Go-side status and the cross-vet list: [standalone-macos.md](standalone-macos.md)).
 
 ## Decisions this slice follows
 
