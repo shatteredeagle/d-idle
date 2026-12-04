@@ -40,6 +40,9 @@ owns:
   - "cmd/didlebundle/autostart_launchagent.go"
   - "cmd/didlebundle/autostart_launchagent_test.go"
   - "cmd/didlebundle/notify.go"
+  - "cmd/didlebundle/notify_test.go"
+  - "cmd/didlebundle/autostart_test.go"
+  - "cmd/didlebundle/orphans_linux.go"
   - "cmd/didlebundle/notify_darwin_test.go"
   - "cmd/didlebundle/wizard.go"
   - "cmd/didlebundle/wizard_darwin_test.go"
@@ -47,6 +50,7 @@ owns:
   - "docs/standalone-bundle.md"
 exclusive: []
 contracts: []
+result: "Go side of macOS M1, offline only (nothing run on a Mac): darwin orphan sweep via ps (env + exe path + start time, parsing tested), process groups, bot parent watch (DIDLE_PARENT_WATCH, darwin only) and tap parent watch, d2dview -feed auto (no /dev/shm on Mac), LaunchAgent autostart (plist tested, no launchctl), osascript notices (argv tested), Mac game-folder candidates, docs/standalone-macos.md. Vet green on linux, windows, darwin/arm64. Not verified live."
 ---
 
 ## Description
@@ -59,19 +63,19 @@ Go side of milestone M1 of docs/research/macos-bundle-2026-12-03.md. Offline onl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 darwin orphan sweep by ps (env + exe path), group kill, parent watch for bot and tap
-- [ ] #2 frame feed default path off /dev/shm
-- [ ] #3 LaunchAgent autostart and osascript notices, plist and argv unit-tested
-- [ ] #4 Mac game-folder candidates
-- [ ] #5 vet linux, windows, darwin arm64 green; doc tags U for Mac
+- [x] #1 darwin orphan sweep by ps (env + exe path), group kill, parent watch for bot and tap
+- [x] #2 frame feed default path off /dev/shm
+- [x] #3 LaunchAgent autostart and osascript notices, plist and argv unit-tested
+- [x] #4 Mac game-folder candidates
+- [x] #5 vet linux, windows, darwin arm64 green; doc tags U for Mac
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->

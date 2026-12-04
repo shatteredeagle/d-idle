@@ -10,7 +10,7 @@ import (
 )
 
 // didle autostart on|off|status: opt-in, per user, no admin and no service (user decision 2026-12-02). Windows keeps
-// one value in HKCU\Software\Microsoft\Windows\CurrentVersion\Run, Linux one XDG autostart file. The entry runs
+// one value in HKCU\Software\Microsoft\Windows\CurrentVersion\Run, Linux one XDG autostart file, macOS one LaunchAgent plist (autostart_launchagent.go). The entry runs
 // `didle --background`: no console window, no browser.
 
 const (
@@ -130,6 +130,18 @@ func (e autostartEnv) status() (AutostartState, error) {
 		}
 		st.Stale = !strings.Contains(st.Command, desktopQuote(e.Exe))
 		return st, nil
+	case "darwin":
+		b, err := os.ReadFile(e.launchAgentFile())
+		if errors.Is(err, fs.ErrNotExist) {
+			return AutostartState{}, nil
+		}
+		if err != nil {
+			return AutostartState{}, err
+		}
+		args := launchAgentArgs(string(b))
+		st := AutostartState{On: true, Command: strings.Join(args, " ")}
+		st.Stale = len(args) == 0 || args[0] != e.Exe
+		return st, nil
 	case "windows":
 		v, found, err := e.Reg.Get()
 		if err != nil || !found {
@@ -147,7 +159,7 @@ func (e autostartEnv) status() (AutostartState, error) {
 }
 
 func errAutostartOS(goos string) error {
-	return fmt.Errorf("autostart is not available on %s yet (Windows and Linux only)", goos)
+	return fmt.Errorf("autostart is not available on %s yet (Windows, Linux and macOS only)", goos)
 }
 
 func (e autostartEnv) set(on bool) error {
@@ -165,6 +177,22 @@ func (e autostartEnv) set(on bool) error {
 		}
 		tmp := f + ".tmp"
 		if err := os.WriteFile(tmp, []byte(e.desktopText()), 0o644); err != nil {
+			return err
+		}
+		return os.Rename(tmp, f)
+	case "darwin":
+		f := e.launchAgentFile()
+		if !on {
+			if err := os.Remove(f); err != nil && !errors.Is(err, fs.ErrNotExist) {
+				return err
+			}
+			return nil
+		}
+		if err := os.MkdirAll(filepath.Dir(f), 0o755); err != nil {
+			return err
+		}
+		tmp := f + ".tmp"
+		if err := os.WriteFile(tmp, []byte(e.launchAgentText()), 0o644); err != nil {
 			return err
 		}
 		return os.Rename(tmp, f)
