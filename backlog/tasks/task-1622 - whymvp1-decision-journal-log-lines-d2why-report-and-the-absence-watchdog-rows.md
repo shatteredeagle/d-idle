@@ -1,7 +1,7 @@
 ---
 id: TASK-1622
 title: 'whymvp1: decision journal log lines, d2why report and the absence watchdog rows'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-04T14:21:00Z'
@@ -17,7 +17,8 @@ branch: agent/whymvp1
 lane: next
 ship: on
 evidence: journal log lines in the bot log; d2why output on a lab log; invariant boss-gate-unevaluated|boss-killed-outside-chunk|gate-flapping lines
-verified: U
+verified: offline
+result: "Journal lines (msg journal, ev decision|refusal|run|hold) on changes only; internal/journal reducer + cmd/d2why (file, pipe or -f tail, -why NAME, -json; degraded mode for pre-journal logs says so); invariant rows boss-gate-unevaluated, boss-killed-outside-chunk, gate-flapping (soft, GapSec 1800/120/600). Log only, default behaviour unchanged, ships ON. Verified offline: package tests with two heroes/bosses, golden d2why outputs, whole-repo vet and short tests on the worker host. NOT verified live: no lab run (no free instance owned by this card); testdata are reconstructions that follow the real line shapes, not a raw lab log."
 owns:
   - "cmd/d2why/main.go"
   - "cmd/d2why/main_test.go"
@@ -50,14 +51,14 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: most of the week's 30 defects were found by grepping logs after the run; the reason was often never written down (docs/research/bot-troubleshooting-tools-2026-12-04.md). Done when: the journal lines, the d2why reducer and the three absence-watchdog rows exist, are tested offline and documented (docs/journal.md). Ships ON: log lines and soft invariant rows only, no behaviour change.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Journal log lines at the four events (decision, refusal, board run, auto-start hold), changes only, schema in docs/journal.md
-- [ ] #2 cmd/d2why reduces a file or a live tail: final state, held-back timeline, game-time profile, why-not answer; degraded mode on pre-journal logs says so
-- [ ] #3 Watchdog invariant rows boss-gate-unevaluated, boss-killed-outside-chunk, gate-flapping with GapSec and rows in docs/invariants.md
-- [ ] #4 Tests for two heroes/bosses, golden d2why outputs, go vet and package tests pass
+- [x] #1 Journal log lines at the four events (decision, refusal, board run, auto-start hold), changes only, schema in docs/journal.md
+- [x] #2 cmd/d2why reduces a file or a live tail: final state, held-back timeline, game-time profile, why-not answer; degraded mode on pre-journal logs says so
+- [x] #3 Watchdog invariant rows boss-gate-unevaluated, boss-killed-outside-chunk, gate-flapping with GapSec and rows in docs/invariants.md
+- [x] #4 Tests for two heroes/bosses, golden d2why outputs, go vet and package tests pass
 - [ ] #5 One short accelerated lab run shown through d2why (live check, may stay open)
 <!-- AC:END -->
