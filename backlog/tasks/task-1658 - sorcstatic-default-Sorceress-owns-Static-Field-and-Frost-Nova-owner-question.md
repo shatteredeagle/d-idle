@@ -1,7 +1,7 @@
 ---
 id: TASK-1658
 title: 'sorcstatic: default Sorceress owns Static Field and Frost Nova? (owner question)'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:56:00Z'
@@ -13,14 +13,18 @@ dependencies: []
 priority: low
 ordinal: 743000
 card: "sorcstatic"
-branch: agent/skillcards
-lane: waiting-owner
-lane_note: "owner decision needed, recorded as a question in the card"
+branch: agent/sorcstatic
 evidence: docs/research/skill-usage-review-2026-12-04.md
-verified: U
+verified: offline
+result: "Owner decision 2026-12-04: default Sorceress (sorceress_normal30_atk) buys one Static Field point at clvl 6 (replaces the clvl 6 Fire Bolt point; Warmth at clvl 26 becomes Fire Bolt, so Fire Bolt is 10 from clvl 11 to 25, 11 from 26). Static opener and immune fallback are now live for her; the crowd cast and Frost Nova stay dead (Frost Nova not bought). Offline only (not verified live); Duriel/Mephisto arena cells with and without combat.staticCasts not run. Build-specific data: internal/plandata/build-sorceress_normal30_atk.json."
+controls: "table rows only; stats, gear tiers and knobs unchanged; the cold table sorceress_normal30 untouched (docs/process/variable-control.md)"
 owns:
   - "internal/plandata/build-sorceress_normal30_atk.json"
-  - "docs/classes/sorceress.md"
+  - "internal/leveler/build.go"
+  - "internal/leveler/early_test.go"
+  - "internal/leveler/palzeal_test.go"
+  - "internal/buildfile/sorcatk_test.go"
+  - "internal/combat/sim_test.go"
 exclusive: []
 contracts: []
 ---
@@ -33,6 +37,6 @@ OWNER QUESTION, not decided here. Review section 7 point 2 and gap 3 in docs/res
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Owner decision recorded: one Static Field point after Andariel (reviewer recommendation) or stay two-button until a measured boss needs it
+- [x] #1 Owner decision recorded: one Static Field point after Andariel (reviewer recommendation) or stay two-button until a measured boss needs it
 - [ ] #2 If yes: table row plus Duriel and Mephisto arena cells with and without combat.staticCasts, n >= 8 per cell (variable-control rules)
 <!-- AC:END -->

@@ -313,7 +313,7 @@ func OwnedSkills(db *data.DB, p *d2.Player) map[string]int {
 
 // SelectBuild is the table of a class when the config names none: the BUILDV2 table for a fresh character (level 1, or
 // every owned skill also in the new table), else the class default (DefaultBuildName). A character that already owns a
-// skill the new table dropped (Soaky: Static Field, Paladin: Holy Fire or Resist Fire) keeps its old table, so a table
+// skill the new table dropped (Sorceress: Charged Bolt, since the Fire Ball table buys Static Field; Paladin: Holy Fire or Resist Fire) keeps its old table, so a table
 // switch never spends points differently from what the character has already bought. The check uses the embedded tables.
 func SelectBuild(class string, level int, owned map[string]int) string {
 	class = strings.ToLower(class)
