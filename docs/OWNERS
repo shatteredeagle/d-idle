@@ -127,6 +127,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
+.github/workflows/didle-release.yml  credit-runner  macsign
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -222,6 +223,7 @@ docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
+docs/research/macos-signing-2026-12-04.md  credit-runner  macsign
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
 docs/research/town-thrash-analysis-2026-12-03.md  credit-runner  thrashfix
@@ -280,9 +282,12 @@ internal/town/chores.go  credit-runner  cainfix4
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/watch/web/update.js  credit-runner  updwire
+release/macos/entitlements.plist  credit-runner  macsign
 tools/ci/  credit-runner  dlv-cleanup
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
+tools/macsign.sh  credit-runner  macsign
+tools/macsign_test.sh  credit-runner  macsign
 tools/macsoak.sh  credit-runner  macdeploy
 tools/provingground/  credit-runner  palproof5
 tools/provingground/golden/  credit-runner  skpbarb

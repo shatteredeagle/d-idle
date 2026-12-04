@@ -99,6 +99,7 @@
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
+| macsign | proposed | - | `tools/macsign.sh`<br>`tools/macsign_test.sh`<br>`release/macos/entitlements.plist`<br>`docs/research/macos-signing-2026-12-04.md`<br>`.github/workflows/didle-release.yml` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -200,6 +201,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d0cbb784b 12-04 11:23 `Merge agent/macsign: macsign: macOS signing and notarization tooling, mac-sign CI job (off), owner steps` (macsign)
 - f7410f244 12-04 09:51 `Merge agent/sorcfields: Merge branch 'main' into sorcfields` (sorcfields)
 - 29d10bf9e 12-04 09:51 `Merge agent/whymvp1: Merge branch 'main' into whymvp1` (whymvp1)
 - 13402715f 12-04 09:49 `Merge branch 'main' into sorcfields` (-)
@@ -209,5 +211,4 @@
 - f92b48a6e 12-04 09:15 `Merge agent/whyreview: Merge branch 'main' into whyreview` (whyreview)
 - 5614b3c51 12-04 09:13 `Merge branch 'main' into whyreview` (-)
 - 91e73a905 12-04 09:07 `Merge agent/sorcfireball: Merge branch 'main' into sorcfireball` (sorcfireball)
-- f8667bc0f 12-04 09:05 `Merge branch 'main' into sorcfireball` (-)
 <!-- statusgen:end -->
