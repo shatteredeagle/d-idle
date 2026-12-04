@@ -32,6 +32,7 @@ type Act struct {
 	Cain      []int
 	Sell      []int // vendors tried in order when selling junk
 	Waypoint  int   // object class
+	Quest     []int // NPC classes the quests talk to that no chore uses (U until the town probe names them, docs/probes/town-npc-presets-2026-12-04.md)
 }
 
 var cain = []int{146, 244, 245, 246, 265, 520}
@@ -80,3 +81,19 @@ func hasClass(list []int, c int) bool {
 
 // IsTown reports whether the table's level id is a town in the data package's list.
 func (a Act) IsTown() bool { return data.IsTown(a.TownLevel) }
+
+// NPCClasses is every NPC class of this act's town the table names (chore roles, Cain and quest NPCs), once each. It is
+// the filter that turns the monster presets of the town level into NPC presets (NPCPresets).
+func (a *Act) NPCClasses() []int {
+	var out []int
+	seen := map[int]bool{}
+	for _, l := range [][]int{a.Heal, a.Shop, a.Repair, a.Gamble, a.Merc, a.Keys, a.Cain, a.Sell, a.Quest} {
+		for _, c := range l {
+			if !seen[c] {
+				seen[c] = true
+				out = append(out, c)
+			}
+		}
+	}
+	return out
+}

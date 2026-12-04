@@ -23,6 +23,7 @@ owns:
   - "internal/town/npcpreset_test.go"
   - "internal/town/testdata/townnpc/"
   - "internal/town/acts.go"
+  - "internal/town/npc.go"
 exclusive: []
 contracts: []
 result: "OPEN"
