@@ -9,7 +9,7 @@ the new file, then runs check.py. Stdlib only; run from the repo root.
       --component bot --kind bug \
       [--owns more] [--exclusive instance:i2] [--contracts docs/contracts/x.md] \
       [-l T0|tester|d2d-skills|..] [-s Proposed] [--priority medium] [--assignee credit-runner] \
-      [--size M] (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-5] [--verify live] [--lane next] [--due 2026-12-01] [--epic epic-act1] [--ac "step"]... [-d "why, then Done when"]
+      (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-5] [--verify live] [--lane next] [--due 2026-12-01] [--epic epic-act1] [--ac "step"]... [-d "why, then Done when"]
       [--branch agent/x]
 
 `branch:` is written from the current git branch when it is agent/*, or from --branch. A harness worktree branch
@@ -22,8 +22,8 @@ milestone_map.BRANCH_PREFIX, else the call stops with the list. --no-milestone R
 
 The closed label scheme (component, kind, d2d area, track, tier, modifier) is in
 docs/backlog-howto.md and enforced by check.py. --component and --kind are required;
---priority defaults to medium, --assignee to credit-runner, --size to M. The
-description always starts with the `Size:` line.
+--priority defaults to medium, --assignee to credit-runner. The
+description no longer carries a `Size:` line (owner decision 2026-12-03).
 """
 import argparse
 import re
@@ -176,7 +176,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     ap.add_argument("-s", "--status", default="Proposed")
     ap.add_argument("--priority", default="medium", choices=sorted(scheme.PRIORITIES))
     ap.add_argument("--assignee", default="credit-runner", choices=sorted(scheme.ASSIGNEES))
-    ap.add_argument("--size", default="M", choices=["S", "M", "L"])
+    ap.add_argument("--size", default="M", choices=["S", "M", "L"], help=argparse.SUPPRESS)  # accepted and ignored: no Size line since 2026-12-03
     ms = ap.add_mutually_exclusive_group()
     ms.add_argument("--milestone", help="id (m-5) or title; default from the branch name (milestone_map.BRANCH_PREFIX)")
     ms.add_argument("--no-milestone", metavar="REASON", help="no milestone fits: say why (written as no_milestone:)")
@@ -233,7 +233,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     for x in a.ac:
         cmd += ["--ac", x]
     cmd += ["--priority", a.priority]
-    cmd += ["-d", f"Size: {a.size}\n\n" + (a.description or "Why: TODO. Done when: TODO.")]
+    cmd += ["-d", a.description or "Why: TODO. Done when: TODO."]
     r = run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         sys.stderr.write(r.stdout + r.stderr)
