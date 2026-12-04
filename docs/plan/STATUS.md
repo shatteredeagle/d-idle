@@ -104,6 +104,7 @@
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | officialrows | proposed | - | `cmd/d2scenario/official.go`<br>`cmd/d2scenario/official_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/seed.go`<br>`cmd/d2scenario/stop.go`<br>`cmd/d2scenario/main.go`<br>`internal/scenario/official.go`<br>`internal/scenario/officialguard.go`<br>`internal/scenario/official_test.go`<br>`internal/scenario/bossquests.json`<br>`internal/scenario/result.go`<br>`internal/scenario/geartier.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`data/gearTiers/paladin.json`<br>`data/gearTiers/sorceress.json`<br>`tools/provingground/scenarios/official.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/official-rows.md` | - |
 | bossfidelity | proposed | - | `docs/research/boss-fidelity-2026-12-04.md` | - |
+| pacing | proposed | - | `docs/research/realtime-pacing-2026-12-04.md` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
@@ -204,7 +205,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f9f10779c 12-04 13:41 `Merge agent/pacing: Merge branch 'main' into pacing` (pacing)
 - 8ae94c949 12-04 13:41 `Merge agent/bossfidelity: Merge branch 'main' into bossfidelity` (bossfidelity)
+- 9f729a4f2 12-04 13:35 `Merge branch 'main' into pacing` (-)
 - 6cd3062a0 12-04 13:35 `Merge branch 'main' into bossfidelity` (-)
 - 9327afef5 12-04 13:34 `Merge agent/clips: Merge branch 'main' into clips` (clips)
 - c3ac4582c 12-04 13:29 `Merge branch 'main' into clips` (-)
@@ -212,6 +215,4 @@
 - 999854946 12-04 13:27 `Merge agent/officialrows: Merge remote-tracking branch 'origin/main' into agent/officialrows` (officialrows)
 - fc0b35775 12-04 13:20 `Merge remote-tracking branch 'origin/main' into agent/officialrows` (-)
 - 2983ff2e4 12-04 13:15 `Merge agent/testrules: Merge branch 'main' into testrules` (testrules)
-- 1e8a1f6b8 12-04 13:12 `Merge branch 'main' into testrules` (-)
-- 9fbd83183 12-04 13:09 `Merge agent/earnedsorc: Merge branch 'main' into earnedsorc` (earnedsorc)
 <!-- statusgen:end -->

@@ -234,6 +234,7 @@ docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
+docs/research/realtime-pacing-2026-12-04.md  credit-runner  pacing
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
 docs/research/town-thrash-analysis-2026-12-03.md  credit-runner  thrashfix
