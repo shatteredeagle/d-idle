@@ -94,7 +94,6 @@
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
-| knobrule | proposed | - | `docs/process/threshold-governance.md`<br>`docs/backlog-howto.md`<br>`docs/process/fast-lane.md`<br>`tools/ci/knobbudget.py`<br>`tools/ci/test_knobbudget.py`<br>`docs/decisions.md` | - |
 | governrev | proposed | - | `docs/research/governance-review-2026-12-03.md` | - |
 | govlabels | proposed | - | `docs/process/labels-and-claims.md`<br>`GLOSSARY.md`<br>`docs/decisions.md`<br>`data/seeds/`<br>`data/darklaunch/`<br>`data/darklaunch-cap.json`<br>`docs/process/dark-launch.md` | - |
 | govdocs | proposed | - | `AGENTS.md`<br>`docs/agents/rules-short.md`<br>`docs/cheats.md`<br>`docs/START-HERE.md`<br>`docs/backlog-howto.md`<br>`docs/process/`<br>`docs/archive/`<br>`docs/roadmap.md`<br>`tools/ci/check.sh` | - |
