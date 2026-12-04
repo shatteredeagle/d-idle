@@ -52,14 +52,14 @@ Public code and scripts SHALL read lab values from environment variables (proces
 - **THEN** leakcheck reports it
 
 ### Requirement: Leakcheck warns before go-live
-Until go-live, `go run ./cmd/leakcheck -mode warn` SHALL run in the pre-push hook and CI, report every hit and exit 0. Source: docs/process/public-split.md section 7.
+Until go-live, `go run ./cmd/leakcheck -mode warn` SHALL run in CI (the pre-push hook was deleted 2026-12-03), report every hit and exit 0. Source: docs/process/public-split.md section 7.
 
 #### Scenario: Before go-live
 - **WHEN** a push contains a hit
 - **THEN** the hook prints it and the push goes through
 
 ### Requirement: Leakcheck fails from go-live
-From the go-live step, leakcheck SHALL run with `-mode fail` in the pre-push hook and CI and exit 1 on any hit. Source: docs/process/public-split.md section 5 step 3.
+From the go-live step, leakcheck SHALL run with `-mode fail` in CI and `tools/preflight-local.sh` and exit 1 on any hit. Source: docs/process/public-split.md section 5 step 3.
 
 #### Scenario: After the flip
 - **WHEN** a push contains a hit

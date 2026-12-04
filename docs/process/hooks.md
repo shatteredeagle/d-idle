@@ -1,6 +1,6 @@
 # Hooks (change card `hooks`)
 
-> status: current since OpenSpec removal stage 5 (2026-11-04): changecheck and `openspec/` are gone; the pre-push hook is no longer documented (see below). Current truth: docs/decisions.md.
+> status: current since OpenSpec removal stage 5 (2026-11-04): changecheck and `openspec/` are gone; the pre-push hook and `tools/install-hooks.sh` were deleted 2026-12-03 (see below). Current truth: docs/decisions.md.
 
 Tags: V = run in the hooks branch (hook fed sample stdin, fake `go` shim for the failing case, `jq empty`, timing), S = Claude Code docs knowledge, U = not tested.
 
@@ -10,7 +10,7 @@ Tags: V = run in the hooks branch (hook fed sample stdin, fake `go` shim for the
 - Remove: `tools/install-hooks.sh --remove` (unsets `core.hooksPath`).
 
 ## pre-push (dropped from the docs 2026-12-03)
-The pre-push hook was warn-only and ran on a path agents never use (agents do not push). The merge queue runs the failing form of every check; agents run `tools/preflight-local.sh` (AGENTS.md). The hook file and `tools/install-hooks.sh` may still exist in the tree; nothing here relies on them.
+The pre-push hook was warn-only and ran on a path agents never use (agents do not push). The merge queue runs the failing form of every check; agents run `tools/preflight-local.sh` (AGENTS.md). The hook files and `tools/install-hooks.sh` were deleted 2026-12-03 (owner decision); the install/bypass/remove notes above are historical.
 
 ## Session brief (`tools/session-brief.sh`)
 POSIX sh, about 7 ms (V, `time`), no network, no go. Prints `needs you: N (now: ids)` from `docs/needs-you.md`. Wired in `.claude/settings.json` (private overlay, `tools/ops.sh link` links it from the ops repo) as the `SessionStart` command hook (`$CLAUDE_PROJECT_DIR`). SessionStart stdout is added to the session context (S); whether the user also sees it in the UI is U. Remove the hook by deleting the `hooks` key of `.claude/settings.json`.
