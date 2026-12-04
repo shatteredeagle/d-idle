@@ -53,6 +53,11 @@ type fighterAdapter struct{ f *combat.Fighter }
 
 func (a fighterAdapter) IsIgnored(id uint32, dist float64) bool { return a.f.IsIgnored(id, dist) }
 
+// HostilesNear feeds the engage journal (journal.go engagePreempt asserts it; without it the pre-emption log is silently off).
+func (a fighterAdapter) HostilesNear(snap *d2.Snapshot, dist int) int {
+	return a.f.HostilesNear(snap, dist)
+}
+
 // ProfileErr feeds the invariant monitor (no-combat-profile).
 func (a fighterAdapter) ProfileErr() error { return a.f.ProfileErr() }
 

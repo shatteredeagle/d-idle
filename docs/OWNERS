@@ -158,7 +158,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
-data/darklaunch/combat.deliveryUpkeep.json  credit-runner  dlgrad1
 data/questboard/resume.json  credit-runner  navsweep
 docs/away-drill.md  live-agent  awaydrill
 docs/contracts/decision-queue.md  credit-runner  qqueue
@@ -179,7 +178,6 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/invariants.md  credit-runner  thrashfix
-docs/knobs.md  credit-runner  dlgrad1
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
@@ -226,6 +224,7 @@ docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
+docs/research/seed-determinism-and-twin-2026-12-04.md  credit-runner  seedtwin
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
 docs/research/town-thrash-analysis-2026-12-03.md  credit-runner  thrashfix
@@ -254,9 +253,6 @@ internal/bot/runner.go  credit-runner  cainfix4
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
-internal/combat/fixbuff_test.go  credit-runner  dlgrad1
-internal/combat/necro_test.go  credit-runner  dlgrad1
-internal/combat/upkeep_test.go  credit-runner  dlgrad1
 internal/d2/  credit-runner  missilekind
 internal/d2dworld/border.go  credit-runner  navsweep
 internal/d2dworld/placelinked_test.go  credit-runner  navsweep
@@ -270,7 +266,6 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
-internal/env/tuning_combat.go  credit-runner  dlgrad1
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/levelplan/levelplan.go  live-agent  sorcfields
 internal/nav/exit.go  credit-runner  navsweep
@@ -327,5 +322,6 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
+tools/seedtwin_summ.py  credit-runner  seedtwin
 tools/tester-pack.sh  credit-runner  testerpack
 # END GENERATED OWNERS
