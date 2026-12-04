@@ -34,7 +34,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| m-10 Backlog and merge tooling | 24 | 23 | 0 | 0 | 0 | 0 | 1 | 96% | 2026-12-04 | 0 | TASK-1583 cardparse |
 | (none) no milestone | 129 | 103 | 1 | 0 | 20 | 0 | 5 | 80% | 2026-12-03 | 6 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1411 sorcnew |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-6 Combat loadout | 29 | 27 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-03 | 0 | - |
@@ -58,6 +57,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |
+| m-10 Backlog and merge tooling | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-04 | 0 | - |
 | m-8 Fork and upstream sync | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-01 | 0 | - |
 | m-7 Item generator fidelity | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |

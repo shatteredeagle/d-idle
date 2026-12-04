@@ -1,10 +1,11 @@
 ---
 id: TASK-1583
 title: 'cardparse: harden status.py frontmatter against folded scalars'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T00:00:00Z'
+updated_date: '2026-12-04T00:09:00Z'
 labels:
   - ops
   - bug

@@ -243,8 +243,6 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
 internal/watch/web/update.js  credit-runner  updwire
-tools/backlog/status.py  credit-runner  cardparse
-tools/backlog/test_status_frontmatter.py  credit-runner  cardparse
 tools/ci/  credit-runner  dlv-cleanup
 tools/provingground/  credit-runner  palproof5
 tools/provingground/golden/  credit-runner  skpbarb
