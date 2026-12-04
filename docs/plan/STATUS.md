@@ -100,8 +100,12 @@
 | earnedsorc | queued | - | `data/seeds/heldout.json`<br>`docs/probes/earned-sorceress-andariel-2026-12-04.md`<br>`docs/probes/test-characters.md` | - |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
+| clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | officialrows | proposed | - | `cmd/d2scenario/official.go`<br>`cmd/d2scenario/official_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/seed.go`<br>`cmd/d2scenario/stop.go`<br>`cmd/d2scenario/main.go`<br>`internal/scenario/official.go`<br>`internal/scenario/officialguard.go`<br>`internal/scenario/official_test.go`<br>`internal/scenario/bossquests.json`<br>`internal/scenario/result.go`<br>`internal/scenario/geartier.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`data/gearTiers/paladin.json`<br>`data/gearTiers/sorceress.json`<br>`tools/provingground/scenarios/official.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/official-rows.md` | - |
+| combatreview | proposed | - | `docs/research/combat-flow-review-2026-12-04.md` | - |
+| killbar | proposed | - | `docs/research/boss-kill-quality-and-leveler-2026-12-04.md` | - |
+| skillreview | in-progress | - | `docs/research/skill-usage-review-2026-12-04.md` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
@@ -202,14 +206,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 999854946 12-04 13:27 `Merge agent/officialrows: Merge remote-tracking branch 'origin/main' into agent/officialrows` (officialrows)
-- fc0b35775 12-04 13:20 `Merge remote-tracking branch 'origin/main' into agent/officialrows` (-)
-- 2983ff2e4 12-04 13:15 `Merge agent/testrules: Merge branch 'main' into testrules` (testrules)
-- 1e8a1f6b8 12-04 13:12 `Merge branch 'main' into testrules` (-)
-- 9fbd83183 12-04 13:09 `Merge agent/earnedsorc: Merge branch 'main' into earnedsorc` (earnedsorc)
-- ee8aa92d3 12-04 13:05 `Merge branch 'main' into earnedsorc` (-)
-- c53f3a052 12-04 13:04 `Merge remote-tracking branch 'origin/main' into agent/testrules` (-)
-- ed4bca11d 12-04 12:58 `Merge origin/main into earnedsorc (heldout.json: keep both entries)` (earnedsorc)
-- f804b6a26 12-04 12:55 `Merge agent/testreview: Merge branch 'main' into testreview` (testreview)
-- 82f482ff3 12-04 12:53 `Merge branch 'main' into testreview` (-)
+- da8c602f1 12-04 13:59 `Merge agent/combatreview: Merge branch 'main' into combatreview` (combatreview)
+- cfbd92878 12-04 13:59 `Merge agent/skillreview: Merge branch 'main' into skillreview` (skillreview)
+- 273aacf90 12-04 13:59 `Merge agent/killbar: Merge branch 'main' into killbar` (killbar)
+- ba96088fc 12-04 13:51 `Merge branch 'main' into combatreview` (-)
+- 4031c5041 12-04 13:51 `Merge branch 'main' into skillreview` (-)
+- 0dde61ba9 12-04 13:51 `Merge branch 'main' into killbar` (-)
+- f9f10779c 12-04 13:41 `Merge agent/pacing: Merge branch 'main' into pacing` (pacing)
+- 8ae94c949 12-04 13:41 `Merge agent/bossfidelity: Merge branch 'main' into bossfidelity` (bossfidelity)
+- 9f729a4f2 12-04 13:35 `Merge branch 'main' into pacing` (-)
+- 6cd3062a0 12-04 13:35 `Merge branch 'main' into bossfidelity` (-)
 <!-- statusgen:end -->

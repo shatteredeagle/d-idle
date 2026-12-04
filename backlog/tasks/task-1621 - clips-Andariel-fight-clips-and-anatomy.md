@@ -1,7 +1,7 @@
 ---
 id: TASK-1621
 title: 'clips: Andariel fight clips and anatomy'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-04T14:01:00Z'
@@ -23,6 +23,7 @@ owns:
   - "tools/clips/series.py"
   - "tools/clips/encode.py"
 contracts: []
+updated_date: '2026-12-04 18:51'
 ---
 
 ## Description
