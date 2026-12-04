@@ -106,6 +106,7 @@
 | bossfidelity | proposed | - | `docs/research/boss-fidelity-2026-12-04.md` | - |
 | pacing | proposed | - | `docs/research/realtime-pacing-2026-12-04.md` | - |
 | killbar | proposed | - | `docs/research/boss-kill-quality-and-leveler-2026-12-04.md` | - |
+| skillreview | in-progress | - | `docs/research/skill-usage-review-2026-12-04.md` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
@@ -206,7 +207,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cfbd92878 12-04 13:59 `Merge agent/skillreview: Merge branch 'main' into skillreview` (skillreview)
 - 273aacf90 12-04 13:59 `Merge agent/killbar: Merge branch 'main' into killbar` (killbar)
+- 4031c5041 12-04 13:51 `Merge branch 'main' into skillreview` (-)
 - 0dde61ba9 12-04 13:51 `Merge branch 'main' into killbar` (-)
 - f9f10779c 12-04 13:41 `Merge agent/pacing: Merge branch 'main' into pacing` (pacing)
 - 8ae94c949 12-04 13:41 `Merge agent/bossfidelity: Merge branch 'main' into bossfidelity` (bossfidelity)
@@ -214,6 +217,4 @@
 - 6cd3062a0 12-04 13:35 `Merge branch 'main' into bossfidelity` (-)
 - 9327afef5 12-04 13:34 `Merge agent/clips: Merge branch 'main' into clips` (clips)
 - c3ac4582c 12-04 13:29 `Merge branch 'main' into clips` (-)
-- 096bd0a4e 12-04 13:28 `Merge remote-tracking branch 'origin/main' into agent/clips` (-)
-- 999854946 12-04 13:27 `Merge agent/officialrows: Merge remote-tracking branch 'origin/main' into agent/officialrows` (officialrows)
 <!-- statusgen:end -->
