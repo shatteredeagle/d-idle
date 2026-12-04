@@ -190,6 +190,8 @@ def runs(d):
     """d is a directory or a glob of directories (one per seed)."""
     for dd in sorted(glob.glob(d)):
         for p in sorted(glob.glob(os.path.join(dd, "*.bot.log"))):
+            if not os.path.exists(p[: -len(".bot.log")] + ".json"):
+                continue  # still running (or BLOCKED before a result): not a finished run
             yield run_metrics(p[: -len(".bot.log")])
 
 
