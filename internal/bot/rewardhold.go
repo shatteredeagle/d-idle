@@ -49,6 +49,14 @@ type townRewardHolder interface {
 	SetRewardHold(held map[int]string, note func(what, need string))
 }
 
+// healHeld says the healer of this town is the NPC whose reward waits for the player: a heal trip cannot succeed there,
+// so the below-the-resume-line trip is not started (it ran every tick and starved the player's hand-in tap, V: Proving
+// Ground resume, 2026-12-03). The hero heals by regeneration and potions meanwhile.
+func (r *Runner) healHeld(area int) bool {
+	h, ok := r.d.Town.(interface{ HealHeld(int) bool })
+	return ok && h.HealHeld(area)
+}
+
 // syncRewardHold hands the held NPCs to the town once per tick, and clears them when nothing waits.
 func (r *Runner) syncRewardHold(s *d2.Snapshot) {
 	th, ok := r.d.Town.(townRewardHolder)

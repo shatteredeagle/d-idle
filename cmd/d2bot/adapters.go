@@ -415,6 +415,9 @@ func (a townAdapter) SupplyPlan(s *d2.Snapshot, profile string, reserve int) (su
 	return a.t.SupplyPlan(s, profile, reserve)
 }
 
+// HealHeld forwards to the town (bot/rewardhold.go).
+func (a townAdapter) HealHeld(level int) bool { return a.t.HealHeld(level) }
+
 // SetRewardHold forwards the quest-reward hold to the town (bot/rewardhold.go).
 func (a townAdapter) SetRewardHold(held map[int]string, note func(what, need string)) {
 	a.t.SetRewardHold(held, note)
