@@ -797,6 +797,7 @@ func runBot(ctx context.Context, s scenario.Scenario, r scenario.Run, bot, d2dBi
 			} else {
 				tap = newTapper("http://"+view, "http://"+ans, tok, s.TappedQuest(), s.Trigger.TapChunks, tlog)
 				tap.try = s.Trigger.TapTry
+				tap.retryEvery = float64(s.Trigger.TapRetryMin) * 60
 			}
 		}
 		sp, rp := boardFiles(trace)

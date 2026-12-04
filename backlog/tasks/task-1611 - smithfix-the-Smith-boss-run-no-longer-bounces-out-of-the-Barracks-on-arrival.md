@@ -23,6 +23,10 @@ owns:
   - "internal/combat/fighter.go"
   - "internal/combat/offlevel_test.go"
   - "internal/combat/fight.go"
+  - "cmd/d2scenario/tap.go"
+  - "cmd/d2scenario/tap_test.go"
+  - "cmd/d2scenario/run.go"
+  - "internal/scenario/scenario.go"
   - "internal/combat/reach.go"
   - "docs/probes/smithfix-2026-12-03.md"
 exclusive: []
