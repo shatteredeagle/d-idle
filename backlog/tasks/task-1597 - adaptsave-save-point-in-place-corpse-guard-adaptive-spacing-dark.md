@@ -28,6 +28,9 @@ owns:
   - "data/darklaunch/bot.savePointInPlace.json"
   - "data/darklaunch/bot.savePointCapMin.json"
   - "data/darklaunch/bot.savePointRiskPct.json"
+  - "backlog/tasks/task-1598 - dark-bot.savePointCapMin-ledger-mirror.md"
+  - "backlog/tasks/task-1599 - dark-bot.savePointInPlace-ledger-mirror.md"
+  - "backlog/tasks/task-1600 - dark-bot.savePointRiskPct-ledger-mirror.md"
 exclusive: []
 contracts: []
 knob:
@@ -59,5 +62,5 @@ Why: save points cost a restart and a cut video feed; d2d can save in place (doc
 - [x] #3 Docs of the area updated (or: no doc change needed, say why)
 - [x] #4 result: line filled
 - [x] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #6 Live-check status stated: not verified live (offline tests only); live checklist in docs/adaptive-save.md
 <!-- DOD:END -->
