@@ -17,8 +17,8 @@ branch: agent/engagefix
 lane: now
 evidence: docs/probes/engagement-fix-2026-12-04.md
 verified: offline
-result: "TODO"
-controls: "TODO"
+result: "Code and offline tests done for all four gaps (fight completion, no mid-fight cancels, target commitment with requeue, melee back-off held in contact), failing-first for Paladin and Sorceress. Measured on seeds 800-807 by card engagemeasure (Mac lab, direction only, CHEATED/IMPOSSIBLE setup, 32 runs, 0 deaths): the commit profile block cut target switches 23.5 to 7 (Paladin) and 21.5 to 8.5 (Sorceress) and Sorceress fights ending with hostiles left 16.8 to 4.3 percent, but kills did NOT get faster: time to 10th kill Paladin +4.6 s (within noise), Sorceress +15 s, Sorceress targets dropped 0 to 2.5 per run because requeue counts as a drop. By the decision rule no speed improvement is claimed: less thrashing, no change in speed. Yield hand-over knobs and the back-off were not exercised by the arena (backoffs=0 in all ticks); their evidence is the offline tests only (U in the arena)."
+controls: "see docs/probes/engagement-measure-2026-12-04.md section 2 (ten controls: direction only, seeds 800-807, same engine, one factor, decision rule written before the run)"
 owns:
   - "internal/bot/yield.go"
   - "internal/bot/yield_test.go"
@@ -59,9 +59,9 @@ Owner observation 2026-12-04 (confirmed by docs/research/combat-flow-review-2026
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A walking fight ends on kill, unreachable or threat-cleared, bounded by stale rounds and a hard cap (knobs)
-- [ ] #2 Non-emergency re-plans and routine trips do not cancel an engagement (allow-list as data)
-- [ ] #3 Target stickiness: commit, adjacent first for melee, blocked swings requeue, unreachable requeued
-- [ ] #4 Melee back-off breaks contact or is not issued
+- [x] #1 A walking fight ends on kill, unreachable or threat-cleared, bounded by stale rounds and a hard cap (knobs)
+- [x] #2 Non-emergency re-plans and routine trips do not cancel an engagement (allow-list as data)
+- [x] #3 Target stickiness: commit, adjacent first for melee, blocked swings requeue, unreachable requeued
+- [x] #4 Melee back-off breaks contact or is not issued
 - [ ] #5 Before/after arena metrics on seeds 800-807
 <!-- AC:END -->
