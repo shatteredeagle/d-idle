@@ -25,7 +25,7 @@ func seed242(t *testing.T) (*Navigator, *d2map.LevelMap) {
 	return n, lm
 }
 
-func TestSeed242BarrelsSealTheDoorway(t *testing.T) {
+func TestSeed242Barrels(t *testing.T) {
 	for _, build := range []string{"Paladin", "Sorceress"} {
 		t.Run(build, func(t *testing.T) {
 			n, lm := seed242(t)
@@ -52,7 +52,7 @@ func TestSeed242BarrelsSealTheDoorway(t *testing.T) {
 }
 
 // Once every sealing barrel has been tried the typed error names them.
-func TestSeed242BlockedErrorIsTyped(t *testing.T) {
+func TestSeed242TypedError(t *testing.T) {
 	n, lm := seed242(t)
 	n.breakFn = func(class int) bool { return class == 7 || class == 11 }
 	o := &obs{lm: lm, pos: input.Point{X: 268, Y: 173}, level: 31, snap: &d2.Snapshot{}}
