@@ -559,7 +559,11 @@
     "spawn": [
      {
       "monster": "fallen1",
-      "n": 30
+      "n": 20
+     },
+     {
+      "monster": "fallen1",
+      "n": 10
      }
     ]
    },
@@ -586,7 +590,7 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
-   "notes": "Card readycombat. 30 Fallen scatter wider than the aware distance, so some stand. Counts: `combat evidence rule=standOK outcome=kept` against `never in range with a clear line` ignores, from readycombat_stats.py.",
+   "notes": "Card readycombat. 30 Fallen (two spawns, the verb takes 1..20) scatter wider than the aware distance, so some stand. Counts: `combat evidence rule=standOK outcome=kept` against `never in range with a clear line` ignores, from readycombat_stats.py.",
    "assert": [
     {
      "kind": "log_line",
