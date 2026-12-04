@@ -4,11 +4,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/leveler"
+	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/town/panel"
 )
 
@@ -136,12 +138,28 @@ func candidates(db *data.DB, p *d2.Player, inv *d2.Inventory, stats StatsFn) (ca
 	return cands, worn
 }
 
+// slotNames maps the slot keys of plandata.SlotNames to body locations; a ring or amulet slot is shared by both ring slots.
+var slotNames = map[int]string{
+	d2.BodyRHand: "weapon", d2.BodyTorso: "torso", d2.BodyHead: "head", d2.BodyLHand: "shield", d2.BodyGloves: "gloves",
+	d2.BodyFeet: "boots", d2.BodyBelt: "belt", d2.BodyRRing: "ring", d2.BodyLRing: "ring", d2.BodyNeck: "amulet",
+}
+
+// slotWeight is the class's weight of a body slot; no row or no entry weighs 1 (the unweighted gain of before).
+func slotWeight(w map[string]float64, body int) float64 {
+	if v, ok := w[slotNames[body]]; ok {
+		return v
+	}
+	return 1
+}
+
 // PickImbue chooses the item Charsi should imbue: the plain base whose imbued (rare, unidentified: the leveler's flat
 // rare expectation) score gains most over what is worn in its slot. Pure over the snapshot; never chooses a base that
 // a runeword wants (a socketed-to-be white base is worth more than a random rare, docs/items.md 3.2) unless it is
-// all there is. The imbue level of the result is not known (U), so only the base's own usability is checked.
+// all there is. The gain is multiplied by the class's slot weight (plandata imbue-slots.json: weapon and body armor
+// first, boots, belt and jewellery last). The imbue level of the result is not known (U), so only the base's own usability is checked.
 func PickImbue(db *data.DB, p *d2.Player, inv *d2.Inventory, stats StatsFn) (Pick, bool) {
 	cands, worn := candidates(db, p, inv, stats)
+	weights, _ := plandata.ImbueSlotWeights(strings.ToLower(p.Class.String())) // a broken table or a class without a row weighs every slot 1
 	var best Pick
 	found, bestRW := false, false
 	for _, c := range cands {
@@ -153,7 +171,7 @@ func PickImbue(db *data.DB, p *d2.Player, inv *d2.Inventory, stats StatsFn) (Pic
 		it.Quality, it.Flags = d2.QualityRare, it.Flags&^d2.FlagIdentified
 		rare.Item = &it
 		after := leveler.Candidate(db, p, rare, nil).Score
-		gain := after - worn[c.Slots[0]]
+		gain := (after - worn[c.Slots[0]]) * slotWeight(weights, c.Slots[0])
 		rw, _ := bestRuneword(db, c.Unit, nil)
 		isRW := rw > 0
 		// A base no runeword wants beats one a runeword wants; then the larger gain.

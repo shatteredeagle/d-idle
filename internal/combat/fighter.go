@@ -255,6 +255,9 @@ func (f *Fighter) hostileCtx(p *d2.Player) HostileCtx {
 	t := f.tune()
 	hc.ThreatReactSec = float64(t.DodgeReactMs) / 1000
 	hc.ShooterKillMin = t.ShooterKillMin
+	if ol, ok := f.mv.(interface{ OffLevel(input.Point) bool }); ok {
+		hc.OffLevel = func(x, y int) bool { return ol.OffLevel(input.Point{X: x, Y: y}) }
+	}
 	return hc
 }
 

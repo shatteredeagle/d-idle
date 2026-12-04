@@ -1232,7 +1232,7 @@ func (r *Runner) guardOnce(ctx context.Context, cancel context.CancelCauseFunc, 
 			cancel(errPlayer)
 			return true
 		}
-		if (st == StateClearing || st == StateTraveling) && !snap.Player.InTown() && r.checkpointDue(snap, now) != cpNothing {
+		if (st == StateClearing || st == StateTraveling) && !snap.Player.InTown() && !r.cpCasting.Load() && r.checkpointDue(snap, now) != cpNothing {
 			cancel(errCheckpoint) // a healthy calm moment at a danger area (cast), or low life near the portal (retreat)
 			return true
 		}

@@ -238,3 +238,11 @@ func (f *Fighter) IgnoreFor(id uint32, d time.Duration) {
 	rec.until = f.now().Add(d)
 	f.ignores[id] = rec
 }
+
+// targetGeom is the log text of the optional TargetGeom of the mover (the navigator describes the target against its map).
+func (f *Fighter) targetGeom(p input.Point) string {
+	if g, ok := f.mv.(interface{ TargetGeom(input.Point) string }); ok {
+		return g.TargetGeom(p)
+	}
+	return "mover has no TargetGeom"
+}

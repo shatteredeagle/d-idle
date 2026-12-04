@@ -10,6 +10,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"os/signal"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -129,6 +130,8 @@ func cmdRun(args []string, w io.Writer) error {
 			fmt.Fprintf(os.Stderr, "d2scenario: slot log: %v\n", err)
 		}
 	}
+	runCtx, stopRun := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
+	defer stopRun()
 	sem := make(chan struct{}, *parallel)
 	var wg sync.WaitGroup
 	for _, r := range todo {
@@ -146,7 +149,17 @@ func cmdRun(args []string, w io.Writer) error {
 					_ = os.MkdirAll(o, 0o755)
 				}
 				a := cmdFor(r, o)
-				c := exec.Command(a[0], a[1:]...)
+				if runCtx.Err() != nil { // the runner was stopped: the runs not yet started get a BLOCKED row, not a hole
+					res := scenario.Result{Version: scenario.ResultVersion, Run: r, Status: scenario.Blocked, Reason: "stopped by request before start (signal to the runner)", BudgetMin: by[r.ID].Budget.VirtualMin}
+					shipUnrun(res, by[r.ID], *bot, o, began)
+					mu.Lock()
+					expect++
+					mu.Unlock()
+					reps = append(reps, res)
+					continue
+				}
+				c := exec.CommandContext(runCtx, a[0], a[1:]...)
+				c.Cancel = func() error { return c.Process.Signal(syscall.SIGTERM) } // the child writes its own stop result
 				c.Stdout, c.Stderr = os.Stderr, os.Stderr
 				sid := filepath.Join(o, resultName(r))
 				c.Env = append(os.Environ(), slotLogEnv+"="+slotLog, slotIDEnv+"="+sid)
@@ -247,6 +260,9 @@ func cmdExecOne(args []string) error {
 		return err
 	}
 	r := scenario.Run{ID: s.ID, Class: *class, Seed: *seed}
+	var stopSig context.CancelFunc
+	stopCtx, stopSig = signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
+	defer stopSig()
 	start := time.Now()
 	logSlotStart(start)
 	if *journal {
@@ -353,7 +369,7 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	bin, gamedata := os.Getenv("D2D_BIN"), os.Getenv("D2D_DATA")
 	prep := &d2dinput.Process{Bin: bin, Data: gamedata, Sock: sock, ConfigDir: filepath.Join(home, "config"), DataDir: filepath.Join(home, "data"),
 		Nice: 10, ExtraArgs: withItemVerbs(withPay(withVault([]string{"--lockstep", "--lab-verbs", "--toggle", "autoloot=off,autoparty=off"}, su.VaultVerbs), s.Needs), s.Needs)}
-	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(s.Budget.WallMin+15)*time.Minute)
+	ctx, cancel := context.WithTimeout(stopCtx, time.Duration(s.Budget.WallMin+15)*time.Minute)
 	defer cancel()
 	if err := prep.Start(ctx, spec); err != nil {
 		return blocked("prep d2d start: %v", err)
@@ -460,6 +476,9 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	if tf, err := os.OpenFile(trace, os.O_WRONLY|os.O_APPEND, 0o644); err == nil {
 		_, _ = fmt.Fprintln(tf, runLedgerLine(cpath, runID, refused, nref))
 		tf.Close()
+	}
+	if ctx.Err() != nil && stoppedAt == "" { // an external stop (SIGTERM, SIGINT or the wall cap): a result is still written (stop.go)
+		return stopResult(ctx, stopCtx, trace, refused, res)
 	}
 	if why := botFailure(trace); why != "" {
 		return withVerdict(res, blocked("the bot exited with an error, it did not play: %s", why))
@@ -797,6 +816,7 @@ func runBot(ctx context.Context, s scenario.Scenario, r scenario.Run, bot, d2dBi
 			} else {
 				tap = newTapper("http://"+view, "http://"+ans, tok, s.TappedQuest(), s.Trigger.TapChunks, tlog)
 				tap.try = s.Trigger.TapTry
+				tap.retryEvery = float64(s.Trigger.TapRetryMin) * 60
 			}
 		}
 		sp, rp := boardFiles(trace)

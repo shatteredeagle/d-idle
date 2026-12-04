@@ -284,6 +284,8 @@ func (r *Runner) checkpointStep(ctx context.Context, snap *d2.Snapshot, c contro
 	switch r.checkpointDue(snap, now) {
 	case cpCast:
 		p := snap.Player
+		r.cpCasting.Store(true) // the guard would see the same "due" until the record is written and cancel the cast
+		defer r.cpCasting.Store(false)
 		ok := r.do(ctx, c, StateClearing, "Dropping a checkpoint portal", sec(r.cfg.TownTimeoutSec), "checkpoint", func(ctx context.Context) error {
 			return r.d.Fighter.Act(ctx, SafetyTownPortal)
 		})
