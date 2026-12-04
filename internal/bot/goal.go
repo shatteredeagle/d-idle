@@ -1899,26 +1899,32 @@ func (r *Runner) packFullQuiet() bool {
 
 // tripDue reports whether a town trip is due now, cooldown included.
 func (r *Runner) tripDue(s *d2.Snapshot) bool {
+	due, _ := r.tripState(s)
+	return due
+}
+
+// tripState is tripDue that also says whether the trip is an emergency one (engaged.go holds routine trips only).
+func (r *Runner) tripState(s *d2.Snapshot) (due, emergency bool) {
 	plan, emergency, ok := r.choresDue(s)
 	if !ok {
-		return false
+		return false, false
 	}
 	if !emergency && r.holdForReward(s, plan) { // the same hold as needChores: no cancel for a trip that will not start
-		return false
+		return false, emergency
 	}
 	// A routine trip (full pack, worn gear) waits until the boss run is over: it cancels the fight and the boss heals while
 	// the character shops (V live: Blood Raven went back to 100 percent three times). The boss script has its own escape.
 	if r.bossRun.Load() && !emergency {
-		return false
+		return false, emergency
 	}
 	if r.noTP.Load() { // Constraints.NoTownPortal (Ancients): the step must not be interrupted by a trip
-		return false
+		return false, emergency
 	}
 	gap := sec(r.cfg.ResupplyCooldownSec)
 	if emergency {
 		gap /= 4
 	}
-	return r.e.Clock.Now().Sub(r.getLastTrip()) >= gap
+	return r.e.Clock.Now().Sub(r.getLastTrip()) >= gap, emergency
 }
 
 // ---- low life gate -------------------------------------------------------------------------------
