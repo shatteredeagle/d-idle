@@ -102,6 +102,7 @@
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
 | clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
+| townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
@@ -202,6 +203,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d7f9d67b9 12-04 15:31 `Merge agent/townnpc: merge origin/main` (townnpc)
+- 00ac04798 12-04 15:15 `merge origin/main` (-)
+- ea8bb8e55 12-04 15:14 `Merge agent/skillcards: skillcards: backlog cards from the skill-usage review (castlen, slotwhen, barbshouts, tablecover, immuneanswer, sorcstatic, tables5, respecdriver, necroready2)` (skillcards)
 - da8c602f1 12-04 13:59 `Merge agent/combatreview: Merge branch 'main' into combatreview` (combatreview)
 - cfbd92878 12-04 13:59 `Merge agent/skillreview: Merge branch 'main' into skillreview` (skillreview)
 - 273aacf90 12-04 13:59 `Merge agent/killbar: Merge branch 'main' into killbar` (killbar)
@@ -209,7 +213,4 @@
 - 4031c5041 12-04 13:51 `Merge branch 'main' into skillreview` (-)
 - 0dde61ba9 12-04 13:51 `Merge branch 'main' into killbar` (-)
 - f9f10779c 12-04 13:41 `Merge agent/pacing: Merge branch 'main' into pacing` (pacing)
-- 8ae94c949 12-04 13:41 `Merge agent/bossfidelity: Merge branch 'main' into bossfidelity` (bossfidelity)
-- 9f729a4f2 12-04 13:35 `Merge branch 'main' into pacing` (-)
-- 6cd3062a0 12-04 13:35 `Merge branch 'main' into bossfidelity` (-)
 <!-- statusgen:end -->
