@@ -93,7 +93,6 @@
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
-| navfix | queued | - | `internal/d2dworld/`<br>`internal/nav/seed103_test.go`<br>`internal/questboard/`<br>`data/questboard/resume.json`<br>`internal/bot/loop.go`<br>`internal/bot/failhazard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`docs/probes/navfix-2026-12-03.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
 | knobrule | proposed | - | `docs/process/threshold-governance.md`<br>`docs/backlog-howto.md`<br>`docs/process/fast-lane.md`<br>`tools/ci/knobbudget.py`<br>`tools/ci/test_knobbudget.py`<br>`docs/decisions.md` | - |
 | governrev | proposed | - | `docs/research/governance-review-2026-12-03.md` | - |
