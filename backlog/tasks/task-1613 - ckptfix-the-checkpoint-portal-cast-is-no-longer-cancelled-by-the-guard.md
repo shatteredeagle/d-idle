@@ -1,10 +1,11 @@
 ---
 id: TASK-1613
 title: 'ckptfix: the checkpoint portal cast is no longer cancelled by the guard'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T06:38:00Z'
+updated_date: '2026-12-04T07:49:00Z'
 labels:
   - bot
   - bug
