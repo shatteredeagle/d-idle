@@ -19,6 +19,9 @@ import (
 	"time"
 )
 
+// nearRadius is the distance in subtiles inside which another monster makes the window VOID (she has no minions).
+const nearRadius = 40
+
 // Monster and missile identities (V ids from internal/boss/act1.go: Andariel monstats id 156).
 const andarielClass = 156
 
@@ -67,6 +70,7 @@ type Sample struct {
 	HMode int              `json:"hmode"`
 	Poi   int              `json:"ps"`           // poison state on the hero: 1/0, -1 unknown
 	Stats map[string]int32 `json:"st,omitempty"` // raw values of the stats of interest (game.exe only)
+	NB    int              `json:"nb"`           // alive monsters other than her within nearRadius subtiles of the hero
 	Andy  *Andy            `json:"a"`
 	Miss  []Missile        `json:"ms,omitempty"`
 }
@@ -105,6 +109,7 @@ type Footer struct {
 	Samples    int     `json:"samples"`
 	Missed     int     `json:"missed"`    // frame numbers skipped between consecutive samples
 	AndyLost   int     `json:"andy_lost"` // samples where she was not found
+	NearMax    int     `json:"near_max"`  // most other monsters near the hero in one sample
 	HeroDied   bool    `json:"hero_died"`
 	Void       bool    `json:"void"`
 	VoidReason string  `json:"void_reason,omitempty"`

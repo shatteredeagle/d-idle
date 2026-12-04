@@ -39,7 +39,7 @@ type recActor struct{ got []string }
 
 func (r *recActor) Do(_ context.Context, w string) error { r.got = append(r.got, w); return nil }
 
-func run(t *testing.T, fs *fakeSampler, c Cfg) (Footer, []string, *recActor) {
+func runWin(t *testing.T, fs *fakeSampler, c Cfg) (Footer, []string, *recActor) {
 	t.Helper()
 	fs.clock = &fakeClock{t: time.Unix(1000, 0)}
 	var buf bytes.Buffer
@@ -55,7 +55,7 @@ func run(t *testing.T, fs *fakeSampler, c Cfg) (Footer, []string, *recActor) {
 func TestRunWindowOK(t *testing.T) {
 	fs := &fakeSampler{step: 1, perS: 40 * time.Millisecond}
 	acts, _ := ParseActs("10:1,20:2")
-	f, lines, act := run(t, fs, Cfg{Frames: 30, MinFPS: 24, Acts: acts})
+	f, lines, act := runWin(t, fs, Cfg{Frames: 30, MinFPS: 24, Acts: acts})
 	if f.Void || f.Frames != 29 && f.Frames != 30 {
 		t.Fatalf("footer %+v", f)
 	}
@@ -70,26 +70,26 @@ func TestRunWindowOK(t *testing.T) {
 
 func TestRunWindowVoids(t *testing.T) {
 	// 100 ms per frame is 10 fps: below 24 -> VOID
-	f, _, _ := run(t, &fakeSampler{step: 1, perS: 100 * time.Millisecond}, Cfg{Frames: 30, MinFPS: 24})
+	f, _, _ := runWin(t, &fakeSampler{step: 1, perS: 100 * time.Millisecond}, Cfg{Frames: 30, MinFPS: 24})
 	if !f.Void || !strings.Contains(f.VoidReason, "fps") {
 		t.Fatalf("want fps void, got %+v", f)
 	}
-	f, _, _ = run(t, &fakeSampler{step: 1, perS: 40 * time.Millisecond, andyAt: 1 << 40}, Cfg{Frames: 30})
+	f, _, _ = runWin(t, &fakeSampler{step: 1, perS: 40 * time.Millisecond, andyAt: 1 << 40}, Cfg{Frames: 30})
 	if !f.Void || f.VoidReason != "Andariel never seen" {
 		t.Fatalf("want andy void, got %+v", f)
 	}
-	f, _, _ = run(t, &fakeSampler{step: 1, perS: 40 * time.Millisecond, dieAt: 10}, Cfg{Frames: 30})
+	f, _, _ = runWin(t, &fakeSampler{step: 1, perS: 40 * time.Millisecond, dieAt: 10}, Cfg{Frames: 30})
 	if !f.Void || !f.HeroDied {
 		t.Fatalf("want died void, got %+v", f)
 	}
-	f, _, _ = run(t, &fakeSampler{step: -1, perS: 40 * time.Millisecond}, Cfg{Frames: 30})
+	f, _, _ = runWin(t, &fakeSampler{step: -1, perS: 40 * time.Millisecond}, Cfg{Frames: 30})
 	if !f.Void {
 		t.Fatalf("a counter that goes back must void: %+v", f)
 	}
 }
 
 func TestMissedFramesCounted(t *testing.T) {
-	f, _, _ := run(t, &fakeSampler{step: 2, perS: 40 * time.Millisecond}, Cfg{Frames: 20})
+	f, _, _ := runWin(t, &fakeSampler{step: 2, perS: 40 * time.Millisecond}, Cfg{Frames: 20})
 	if f.Missed < 8 {
 		t.Fatalf("missed %d, want about 10 (one frame skipped per sample)", f.Missed)
 	}

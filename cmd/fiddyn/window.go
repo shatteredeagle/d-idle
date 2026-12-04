@@ -100,6 +100,7 @@ func RunWindow(ctx context.Context, s Sampler, a Actor, c Cfg, w *Writer, now fu
 			}
 			last = sm.Frame
 		}
+		f.NearMax = max(f.NearMax, sm.NB)
 		if sm.Andy != nil {
 			andySeen = true
 		} else {
@@ -146,6 +147,8 @@ func RunWindow(ctx context.Context, s Sampler, a Actor, c Cfg, w *Writer, now fu
 		f.VoidReason = "no frame counter"
 	case f.HeroDied:
 		f.VoidReason = "hero died"
+	case f.NearMax > 0:
+		f.VoidReason = fmt.Sprintf("%d other monster(s) within %d subtiles", f.NearMax, nearRadius)
 	case !andySeen:
 		f.VoidReason = "Andariel never seen"
 	case f.Frames < int64(c.Frames):

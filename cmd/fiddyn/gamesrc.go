@@ -75,6 +75,11 @@ func (g *GameSampler) Next(ctx context.Context) (Sample, error) {
 		return s, fmt.Errorf("monsters: %w", err)
 	}
 	for _, u := range mons {
+		if u.Class != andarielClass && u.Alive() && u.Class != 0 && dist2(u.X-p.X, u.Y-p.Y) <= nearRadius*nearRadius {
+			s.NB++
+		}
+	}
+	for _, u := range mons {
 		if u.Class == andarielClass && u.Alive() {
 			a := &Andy{ID: u.ID, Mode: ModeName(u.Mode), X: u.X, Y: u.Y}
 			if u.Monster != nil {
@@ -108,3 +113,5 @@ func FrameAt(src mem.Source, addr uint32) func() (int64, error) {
 		return int64(v), err
 	}
 }
+
+func dist2(dx, dy int) int { return dx*dx + dy*dy }
