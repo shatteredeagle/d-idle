@@ -38,6 +38,7 @@ owns:
   - "internal/journal/testdata/fights_degraded.jsonl"
   - "internal/journal/testdata/fights.report.golden"
   - "cmd/d2why/main.go"
+  - "cmd/d2bot/adapters.go"
   - "docs/journal.md"
   - "docs/probes/fight-trace-2026-12-04.md"
 exclusive: []
