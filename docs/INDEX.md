@@ -270,6 +270,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [act4.md](act4.md): Normal Act 4 plan (agent ACT3PLAN, docs only) (status: OFFLINE PLAN: never run live; 400+ code commits since this was last touched (doc audit 2026-10-30). Treat...)
 - [act5.md](act5.md): Normal Act 5 plan (agent ACT3PLAN, docs only) (status: OFFLINE PLAN: never run live; 460+ code commits since this was last touched (doc audit 2026-10-30). Treat...)
 - [actbot.md](actbot.md): ACTBOT and ACT45BOT: Acts 2-5 wiring in cmd/d2bot (offline, nothing run live)
+- [adaptive-save.md](adaptive-save.md): Adaptive save point: what is built and how to enable it (card adaptsave) (status: current (2026-12-03). Design and numbers: adaptive-restart-design-2026-12-03.md. Save verb:...)
 - [agency.md](agency.md): Agency P1a: the capability table, the shadow skill planner, build files (status: current (card agencyp1a, 2026-11-19; roadmap R7, first slice). Decision: ADR 0020, path D (the player...)
 - [aggression.md](aggression.md): Paladin aggression in big packs (2026-11-11)
 - [andarielgate.md](andarielgate.md): Gate 2 seed 11: why Andariel was never attempted (status: analysis, no code change. Tags: V = counted from the run log on the worker host (read-only), S = from code...)
@@ -748,6 +749,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [standalone-bundle2.md](standalone-bundle2.md): Stand-alone portable folder, slice 2 (offline parts) (status: current (card bundle2, TASK-1410, 2026-11-30). Continues standalone-bundle.md (slice 1,...)
 - [standalone-container.md](standalone-container.md): Standalone app: the container as a second packaging of the same launcher (status: design note (card ctrlauncher). Nothing here changes the deployed container; the entrypoint is untouched....)
 - [standalone-licences.md](standalone-licences.md): Standalone bundle licence files (release/licenses/) (status: verified against the draft didle-v0.1.0 assets (card licfix, 2026-12-01; rc1prep first drafted it); the...)
+- [standalone-macos.md](standalone-macos.md): macOS: the Go side of the stand-alone bundle (milestone M1) (status: current (card macgo, TASK-1588, 2026-12-03). Offline work only: NOTHING here has run on a Mac. Tags: V =...)
 - [standalone-quickstart.md](standalone-quickstart.md): d.idle player guide (status: THE player guide (UX decision 2026-12-03, Q8): the one page for someone who wants to run d.idle and play...)
 - [standalone-update.md](standalone-update.md): Updating didle (README block for the portable folder) (status: current (card upd5-launcher). Design: design/standalone-selfupdate-2026-12-01.md. Tags: V = tested offline...)
 - [standalone-windows.md](standalone-windows.md): Stand-alone app on Windows (offline parts) (status: current (card winport, 2026-11-30). Continues standalone-bundle.md and standalone-bundle2.md; decision D2...)
@@ -1250,6 +1252,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [bundle-windows-soak-2026-12-03.md](probes/bundle-windows-soak-2026-12-03.md): Windows bundle soak and drill, published 0.1.3 (2026-12-03) (status: current (card winsoak). 8 hour soak of the published pre-release `didle-0.1.3-windows-x86_64.zip` on the...)
 - [cain-chain-flake-2026-11-27.md](probes/cain-chain-flake-2026-11-27.md): cain.chain Paladin seed 11: why it was called flaky (TASK-680 AC 3), diagnosis and a night experiment (status: current, 2026-11-27. Docs only, no run made for this note. Tags: V read in the named file or code, S...)
 - [cain-tree-scroll-2026-11-21.md](probes/cain-tree-scroll-2026-11-21.md): Cain tree stall: record 0x0018 means the scroll is long gone (cainscroll, 2026-11-21) (status: current. Tags: V verified (source named), S secondary (fork source read, not run), U unverified. Setup of...)
+- [cainfix4-2026-12-03.md](probes/cainfix4-2026-12-03.md): cainfix4: the Cain report hand-in against the reward hold, 2026-12-03 (status: current. Tags: V = read this run (bot log, taps log, split lines in the lab dir on the worker host), S =...)
 - [cainstart-2026-11-19.md](probes/cainstart-2026-11-19.md): cainstart: why `cain.scroll` stayed RED from the camp (2026-11-19) (status: current (card cainstart). Tags: V verified (run named), U unverified. CHEATED setup (clvl 17, waypoints,...)
 - [cast-noeffect-2026-12-01.md](probes/cast-noeffect-2026-12-01.md): Cast expectation no_effect lines, 2026-12-01
 - [cellar3-gate-capture.md](probes/cellar3-gate-capture.md): Tower Cellar 3: the cut-off gate (card cellar3gate)
@@ -1359,6 +1362,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [monitoring-drill-2026-12-02.md](probes/monitoring-drill-2026-12-02.md): Monitoring drill: `didle status`, `stop`, background start, autostart, notifications (2026-12-02) (status: current (card mondrill, TASK-1516). Real-machine drill of slices 1 and 2 of the tray and monitoring plan...)
 - [morning-briefing-2026-11-28.md](probes/morning-briefing-2026-11-28.md): Morning briefing, 2026-11-28 (status: current at 06:50 EST (card morning, TASK-1138). Docs only: nothing was run against a game or a sandbox....)
 - [nav-pair-proof-2026-11-28.md](probes/nav-pair-proof-2026-11-28.md): Nav pair proof: `nav.warpRead` and `nav.fullGrid` on versus off (2026-11-28) (status: current. Card navproof (TASK-1180). Answers `docs/probes/ledger-review-2026-11-28.md` sections 3.18 and...)
+- [nav-sweep-2026-12-03.md](probes/nav-sweep-2026-12-03.md): navsweep: Paladin Act 1 route, seed 104 cut_off and an exploratory sweep (2026-12-03) (status: current. Tags: V = read this run (bot logs, recorded d2d replies, tests), S = derived, U = not shown. Card...)
 - [navfix-2026-12-03.md](probes/navfix-2026-12-03.md): navfix: Outer Cloister to Barracks "no exit to that level" (Paladin held-out seed 103, 2026-12-03) (status: current. Tags: V = read this run (logs, recorded d2d replies, tests), S = derived, U = not shown. Card...)
 - [navsoak-compare.md](probes/navsoak-compare.md): navsoak vs navsoak2: paired soak comparison (2026-10-31) (status: analysis of two hidden d2d soaks, read-only. Handoffs: branches agent/navsoak, agent/navsoak2...)
 

@@ -1,0 +1,56 @@
+0	24	28.3	16.5	0	Closed Door
+1	7	34.9	27.3	0	Barrel
+2	11	35.3	27.7	0	Barrel
+3	7	34.9	28.1	0	Barrel
+4	7	34.5	28.5	0	Barrel
+5	7	34.9	28.9	0	Barrel
+6	11	34.9	29.3	0	Barrel
+7	7	35.3	29.7	0	Barrel
+8	11	35.7	30.1	0	Barrel
+9	119	25.9	30.9	0	Waypoint
+10	12	27.7	27.7	0	
+11	23	16.1	28.1	0	Closed Door
+12	11	18.7	27.7	0	Barrel
+13	7	18.3	27.3	0	Barrel
+14	7	18.7	26.9	0	Barrel
+15	7	18.3	26.5	0	Barrel
+16	7	20.5	24.9	0	Barrel
+17	7	20.5	25.3	0	Barrel
+18	7	20.9	25.7	0	Barrel
+19	11	21.3	25.3	0	Barrel
+room	166	4	4
+room	166	12	4
+room	166	20	4
+room	166	28	4
+room	166	36	4
+room	166	44	4
+room	166	52	4
+room	166	4	12
+room	166	12	12
+room	166	20	12
+room	166	28	12
+room	166	36	12
+room	166	44	12
+room	166	52	12
+room	166	4	20
+room	166	12	20
+room	166	20	20
+room	166	28	20
+room	166	36	20
+room	166	44	20
+room	166	52	20
+room	166	4	28
+room	166	12	28
+room	166	20	28
+room	166	28	28
+room	166	36	28
+room	166	44	28
+room	166	52	28
+room	166	4	36
+room	166	12	36
+room	166	20	36
+room	166	28	36
+room	166	36	36
+room	166	44	36
+room	166	52	36
+ok

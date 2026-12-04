@@ -55,6 +55,10 @@ python3 -I tools/darklaunch/test_check.py >/dev/null 2>&1 || bad "tools/darklaun
 python3 -I tools/contracts/check.py || fail=1
 python3 -I tools/contracts/test_check.py >/dev/null 2>&1 || bad "tools/contracts/test_check.py"
 
+# --- held-out seed register (data/seeds/heldout.json): a malformed register fails ---
+python3 -I data/seeds/check.py || fail=1
+python3 -I data/seeds/test_check.py >/dev/null 2>&1 || bad "data/seeds/test_check.py"
+
 # --- branch ownership: changed files inside the card's owns:, ADR/decisions/GLOSSARY only with allow-adr (tools/ci/ownscheck.py) ---
 # Owns findings and the ADR guard both fail (the 2026-12-01 rollout window has ended; the flag below is a no-op). main and non-agent branches are skipped.
 python3 -I tools/ci/ownscheck.py --warn-owns-until 2026-12-01 || fail=1

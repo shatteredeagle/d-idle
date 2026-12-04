@@ -181,6 +181,10 @@ func BuildPlan(in PlanInput) (Plan, error) {
 	if in.Patch != "" {
 		env = append(env, PatchEnv+"="+in.Patch)
 	}
+	botEnv := env
+	if botParentWatch != "" { // systems with no parent-death signal: the bot watches its parent (macOS)
+		botEnv = append(append([]string(nil), env...), "DIDLE_PARENT_WATCH="+botParentWatch)
+	}
 	tapArgs := []string{"-addr", tapAddr, "-upstream", sock, "-bot-sock", ctl, "-shots", filepath.Join(in.RunDir, "shots"), "-jpeg"}
 	botArgs := []string{"--backend", "d2d", "--managed", "--addr", api, "--char", s.Name,
 		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", "autoloot=off,autoparty=off",
@@ -194,7 +198,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 	botArgs = append(botArgs, "--d2d-args", d2dArgs)
 	return Plan{
 		Tap:       Cmd{Name: "d2dview", Path: in.L.Tap, Args: tapArgs, Env: append(append([]string(nil), env...), "D2DVIEW_IGNORE_BREAK=1", "D2DVIEW_PARENT_GRACE="+TapParentGrace), HardStop: true},
-		Bot:       Cmd{Name: "d2bot", Path: in.L.Bot, Args: botArgs, Env: env},
+		Bot:       Cmd{Name: "d2bot", Path: in.L.Bot, Args: botArgs, Env: botEnv},
 		Sock:      sock,
 		Ctl:       ctl,
 		Dashboard: "http://" + watch,

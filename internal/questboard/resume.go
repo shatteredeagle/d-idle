@@ -74,6 +74,13 @@ func (p ResumePolicy) row(code string) (ResumeRow, bool) {
 // CodeNoExit is the park code of a step that failed because nav knew no way out of the level (nav.ErrNoExit).
 const CodeNoExit = "no_exit"
 
+// CodeNoPath is the park code of a step that failed because nav refused a path with a named cause (nav.ErrNoPath, "cause=").
+const CodeNoPath = "no_path"
+
+// worldPark reports whether a park code says the MAP refused, not the hero (nothing was fought): the pause policy retries these
+// on a timer also for a boss the board starts itself, because no state needs to change, only the level link or the doors.
+func worldPark(code string) bool { return code == CodeNoExit || code == CodeNoPath }
+
 // ResumeOptions switch the policy on (the knob) and carry its table. The zero value resumes nothing.
 type ResumeOptions struct {
 	Enabled bool
@@ -197,7 +204,7 @@ func (e *Exec) ResumeTick(in ResumeInput) (Ref, bool) {
 		if r.Status != RunParked {
 			continue
 		}
-		if q, err := e.b.Quest(r.Quest); err == nil && q.AutoStart == "ready" && r.Code != CodeNoExit {
+		if q, err := e.b.Quest(r.Quest); err == nil && q.AutoStart == "ready" && !worldPark(r.Code) {
 			continue // a boss the board starts itself: the retry rule (a changed state, capped) owns its parks, not a quiet timer
 			// (except a park for a level with no known exit: no fight happened, so no state needs to change, only the map link may
 			// have appeared; held-out Paladin seed 103 parked the Andariel chunk for ever behind the +2 levels rule, card navfix)

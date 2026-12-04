@@ -45,9 +45,11 @@ const (
 var platforms = map[string][]string{
 	"linux":   {".tar.gz"},
 	"windows": {".zip"},
+	"darwin":  {".tar.gz"},
 }
 
-var arches = map[string]bool{"x86_64": true}
+// arches are the manifest's arch names (Go's amd64 is x86_64 here; arm64 is Go's own name). Only darwin ships arm64.
+var arches = map[string]bool{"x86_64": true, "arm64": true}
 
 // Source names the corresponding source of a release (GPL offer).
 type Source struct {
@@ -205,6 +207,9 @@ func (a Asset) validate() error {
 	}
 	if !arches[a.Arch] {
 		return fmt.Errorf("unknown arch %q", a.Arch)
+	}
+	if (a.OS == "darwin") != (a.Arch == "arm64") {
+		return fmt.Errorf("unsupported platform %s/%s (shipped: linux/x86_64, windows/x86_64, darwin/arm64)", a.OS, a.Arch)
 	}
 	if a.Name == "" || a.Name != path.Base(a.Name) || strings.ContainsAny(a.Name, `\/:`) || a.Name == "." || a.Name == ".." {
 		return errors.New("name must be a plain file name")

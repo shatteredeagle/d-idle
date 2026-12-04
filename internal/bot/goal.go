@@ -169,7 +169,7 @@ func (r *Runner) choresStep(ctx context.Context, snap *d2.Snapshot, c control) b
 			r.e.Log.Info("town trip", "reason", plan.Reason, "emergency", emergency)
 			return r.advanceTrip(ctx, snap, c)
 		}
-		if inTown && plan.Heal && r.belowResume(p) {
+		if inTown && plan.Heal && r.belowResume(p) && !r.healHeld(p.Area) {
 			// The cooldown paces the shopping trips, it must not keep a wounded character walking back out: the heal
 			// is free and takes seconds (found live 2026-10-29: Booti re-entered at 25% life, the cooldown from the
 			// failed field trip blocked the heal, she walked out and chickened again, about every 20 s).

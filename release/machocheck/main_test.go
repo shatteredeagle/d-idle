@@ -1,0 +1,96 @@
+package main
+
+import (
+	"bytes"
+	"encoding/binary"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+// fixture writes a minimal 64-bit Mach-O (header and load commands only, enough for debug/macho) and returns its path.
+func fixture(t *testing.T, dir, name string, cpu uint32, minos uint32, libs ...string) string {
+	t.Helper()
+	le := binary.LittleEndian
+	var cmds bytes.Buffer
+	for _, l := range libs {
+		sz := (24 + len(l) + 1 + 7) &^ 7
+		b := make([]byte, sz)
+		le.PutUint32(b[0:], 0xc) // LC_LOAD_DYLIB
+		le.PutUint32(b[4:], uint32(sz))
+		le.PutUint32(b[8:], 24)
+		copy(b[24:], l)
+		cmds.Write(b)
+	}
+	if minos != 0 {
+		b := make([]byte, 24)
+		le.PutUint32(b[0:], lcBuildVersion)
+		le.PutUint32(b[4:], 24)
+		le.PutUint32(b[8:], 1) // macOS
+		le.PutUint32(b[12:], minos)
+		cmds.Write(b)
+	}
+	h := make([]byte, 32)
+	le.PutUint32(h[0:], 0xfeedfacf)
+	le.PutUint32(h[4:], cpu)
+	le.PutUint32(h[12:], 2) // executable
+	le.PutUint32(h[16:], uint32(len(libs)+btoi(minos != 0)))
+	le.PutUint32(h[20:], uint32(cmds.Len()))
+	p := filepath.Join(dir, name)
+	if err := os.WriteFile(p, append(h, cmds.Bytes()...), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	return p
+}
+
+func btoi(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+const arm64, amd64 = 0x0100000c, 0x01000007
+
+func TestCheck(t *testing.T) {
+	good := t.TempDir()
+	fixture(t, good, "d2d", arm64, 15<<16, "@executable_path/lib/libSDL3.0.dylib", "/usr/lib/libc++.1.dylib", "/System/Library/Frameworks/Cocoa.framework/Cocoa")
+	fixture(t, good, "libsdl.dylib", arm64, 15<<16, "@loader_path/libx.dylib")
+	os.WriteFile(filepath.Join(good, "VERSION"), []byte("0.1.0\n"), 0o644)
+	n, probs, err := check([]string{good}, "15.0", &bytes.Buffer{})
+	if err != nil || n != 2 || len(probs) != 0 {
+		t.Fatalf("good bundle: n=%d probs=%v err=%v", n, probs, err)
+	}
+
+	for name, c := range map[string]struct {
+		cpu, minos uint32
+		libs       []string
+		want       string
+	}{
+		"homebrew path": {arm64, 15 << 16, []string{"/opt/homebrew/opt/sdl3/lib/libSDL3.0.dylib"}, "not a system library"},
+		"intel":         {amd64, 15 << 16, nil, "want arm64"},
+		"too new":       {arm64, 26 << 16, nil, "newer than 15.0.0"},
+		"no version":    {arm64, 0, nil, "no minimum macOS version"},
+		"rpath":         {arm64, 15 << 16, []string{"@rpath/libx.dylib"}, "not a system library"},
+	} {
+		d := t.TempDir()
+		fixture(t, d, "d2d", c.cpu, c.minos, c.libs...)
+		_, probs, err := check([]string{d}, "15.0", &bytes.Buffer{})
+		if err != nil || len(probs) == 0 || !strings.Contains(strings.Join(probs, "\n"), c.want) {
+			t.Errorf("%s: probs %v err %v, want %q", name, probs, err, c.want)
+		}
+	}
+	// a lower ceiling than the file's minimum is caught by the flag
+	d := t.TempDir()
+	fixture(t, d, "d2d", arm64, 15<<16)
+	if _, probs, _ := check([]string{d}, "14.0", &bytes.Buffer{}); len(probs) != 1 {
+		t.Errorf("ceiling 14.0: %v", probs)
+	}
+	if n, _, _ := check([]string{t.TempDir()}, "15.0", &bytes.Buffer{}); n != 0 {
+		t.Error("empty folder counted files")
+	}
+	if _, err := parseVersion("15.x"); err == nil {
+		t.Error("bad version accepted")
+	}
+}
