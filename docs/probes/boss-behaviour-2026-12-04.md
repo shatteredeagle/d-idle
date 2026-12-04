@@ -27,14 +27,14 @@ The ten lines of docs/process/variable-control.md:
 4. Gear and supply: `Paladin/T10` (data/gearTiers/paladin.json, 7 worn slots read back from the game before the start, BLOCKED otherwise), belt 4 healing, pack 8 healing and 6 mana potions given after the tier's pack clear, 4 antidotes, 3 portal scrolls; nothing from drops or shops is needed for the first fight.
 5. Seeds: 600 to 607 registered in `data/seeds/heldout.json` key `boss_behaviour` before any measured run; fresh, never used; one attempt per seed per arm; n = 8 independent seeds per arm.
 6. Code and engine: one bot binary (the branch tip named below), one lab engine (the Mac lab native build, commit d7e6d7769 of the `rebase-20261130-d7e6d776` line, `~/maclab/engine/ENGINE.txt`); the arms differ only in knob `boss.behaviour` (0 or 1).
-7. Clock and host: 20 virtual minutes per cell (`budget.virtual_min`), wall time only a VOID cap, lockstep accelerated lab slots on the Mac lab (the Orion lab refused admission at load 60 all day), 2 cells at a time, nice 19.
+7. Clock and host: 20 virtual minutes per cell (`budget.virtual_min`), wall time only a VOID cap, lockstep accelerated lab slots on the Mac lab (the other lab host refused admission at high load all day), 2 cells at a time, nice 19.
 8. Judge: the runner (`boss_killed` assert from the bot log's `combat kill ... Andariel` line, `no_writes` assert); the report line comes from `d2scenario bossarena report`; I only counted.
 9. Can fail: the same row went RED on the arms that did not kill (before arm and the first smokes), and the old clip cells (potions wiped, ordinary combat) died; the assert reads the real kill line.
 10. Decision rule (written before the runs, brief and `heldout.json`): kills reported per seed per arm; the pass is a kill; deaths and potions do not count against it (owner rule); a fix after this measurement makes the next run exploratory.
 
 ## 4. Measurement
 
-**PARTIAL: 4 of the 16 registered cells finished when this was written (tip 39fd5540c; the Mac lab refused admission most of the time, load above 2 per core from other jobs, and the Orion lab had no free admission-checked slot at load 60 to 80). The queue is resumable (`~/d2d-lab/bossbehaviour/HANDOFF.md`); the table below is everything measured, none of it is a result about the claim.**
+**PARTIAL: 4 of the 16 registered cells finished when this was written (tip 39fd5540c; the Mac lab refused admission most of the time, load above 2 per core from other jobs, and the other lab host had no free admission-checked slot at high load). The queue is resumable (the HANDOFF file of the lab work dir); the table below is everything measured, none of it is a result about the claim.**
 
 Command per cell (Mac lab, `tools/labmac.sh run bossarena -class Paladin -axis level -values 14 -gear T10 -merc on -retreat off -from-town -behaviour ARM -attempts 1 -seed SEED`, lab tree = this branch plus agent/maclab, merged only in the scratch tree): `writes after start: 0`, status from the runner.
 
