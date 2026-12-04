@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- PROPOSAL (card sweepnight). A USER launchd agent for the Mac mini lab, never a system service. Nothing here is installed by the repo.
+     Install on the lab Mac by hand, as the lab user:
+       1. copy the repo (a clean checkout of main, NOT ~/didle-0.1.4, which holds the soaks) to ~/didle-sweeps/repo and build there
+          (docs/process/mac-lab.md of the maclab card, once merged, says how the lab d2d and the shims are set up);
+       2. copy this file to ~/Library/LaunchAgents/com.didle.sweepnight.plist and replace the two HOME-RELATIVE paths below;
+       3. launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.didle.sweepnight.plist
+       4. one trial now: launchctl kickstart gui/$(id -u)/com.didle.sweepnight
+     Remove: launchctl bootout gui/$(id -u)/com.didle.sweepnight and delete the file.
+     02:30 local time is inside the 23:00 to 07:00 EST window. The run itself checks capacity (tools/d2dslot.sh admission) and exits 75 when the host is busy. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.didle.sweepnight</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>-lc</string>
+    <string>cd "$HOME/didle-sweeps/repo" &amp;&amp; tools/agentrun.sh sweepnight --ttl 25200 -- tools/sweeps/nightly.sh -n 20 -parallel 2</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>SWEEP_ROOT</key>
+    <string>/Users/REPLACE_ME/didle-sweeps/out</string>
+    <key>SWEEP_NICE</key>
+    <string>19</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>2</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>Nice</key>
+  <integer>19</integer>
+  <key>LowPriorityIO</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>StandardOutPath</key>
+  <string>/Users/REPLACE_ME/didle-sweeps/nightly.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/REPLACE_ME/didle-sweeps/nightly.log</string>
+</dict>
+</plist>
