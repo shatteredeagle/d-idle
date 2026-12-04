@@ -100,7 +100,7 @@
 | earnedsorc | queued | - | `data/seeds/heldout.json`<br>`docs/probes/earned-sorceress-andariel-2026-12-04.md`<br>`docs/probes/test-characters.md` | - |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
-| clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
+| clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py`<br>`tools/clips/encode2.py` | - |
 | maclab | queued | - | `internal/d2denv/proc.go`<br>`internal/d2dinput/userdir.go`<br>`internal/d2dinput/userdir_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`tools/mac`<br>`tools/labmac.sh`<br>`tools/macshims`<br>`tools/d2dslot.sh`<br>`tools/agentreap.sh`<br>`tools/provingground/run.sh`<br>`docs/process/mac-lab.md`<br>`docs/research/mac-lab-fleet-2026-12-04.md`<br>`docs/probes/mac-lab-prove-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | bosslog | queued | - | `cmd/d2bot/adapters.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2why/main.go`<br>`cmd/d2why/main_test.go`<br>`docs/journal.md`<br>`docs/official-rows.md`<br>`internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`internal/bot/bossguard.go`<br>`internal/bot/bossguard_test.go`<br>`internal/bot/farm.go`<br>`internal/bot/journal.go`<br>`internal/bot/journal_test.go`<br>`internal/bot/plan.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/task.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/killpath_test.go`<br>`internal/journal/attempts.go`<br>`internal/journal/journal.go`<br>`internal/journal/journal_test.go`<br>`internal/journal/reduce.go`<br>`internal/journal/report.go`<br>`internal/plandata/progression-normal.json`<br>`internal/scenario/official.go`<br>`internal/scenario/official_test.go`<br>`internal/journal/testdata/attempts-paladin.jsonl`<br>`internal/journal/testdata/attempts-paladin.attempts.golden`<br>`internal/journal/testdata/attempts-sorceress.jsonl`<br>`internal/journal/testdata/attempts-sorceress.attempts.golden` | - |
@@ -206,6 +206,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 03ab89307 12-04 18:24 `Merge agent/clips: Merge remote-tracking branch 'origin/main' into agent/clips` (clips)
+- af80fc175 12-04 18:19 `Merge remote-tracking branch 'origin/main' into agent/clips` (-)
 - 0e9d73509 12-04 18:08 `Merge agent/bosslog: Merge origin/main into bosslog (journal conflicts: keep both sides)` (bosslog)
 - 69866b367 12-04 18:00 `Merge origin/main into bosslog (journal conflicts: keep both sides)` (-)
 - 12102965e 12-04 17:50 `Merge agent/doorsverb: Merge branch 'main' into doorsverb` (doorsverb)
@@ -214,6 +216,4 @@
 - b51669d31 12-04 17:36 `Merge agent/navbot: Merge remote-tracking branch 'origin/main' into agent/navbot` (navbot)
 - f1a2d89e6 12-04 17:32 `Merge remote-tracking branch 'origin/main' into agent/navbot` (-)
 - f78877beb 12-04 17:22 `Merge agent/bossbehaviour: Merge remote-tracking branch 'origin/main' into agent/bossbehaviour` (bossbehaviour)
-- a00b6377b 12-04 17:18 `Merge remote-tracking branch 'origin/main' into agent/bossbehaviour` (-)
-- 0b5d691c0 12-04 17:17 `Merge agent/seedtwin: Merge remote-tracking branch 'origin/main' into agent/seedtwin` (seedtwin)
 <!-- statusgen:end -->
