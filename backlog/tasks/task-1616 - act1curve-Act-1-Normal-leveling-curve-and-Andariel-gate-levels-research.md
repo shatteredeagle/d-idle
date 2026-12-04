@@ -1,10 +1,11 @@
 ---
 id: TASK-1616
 title: 'act1curve: Act 1 Normal leveling curve and Andariel gate levels (research)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T13:38:00Z'
+updated_date: '2026-12-04T13:51:00Z'
 labels:
   - docs
   - research
