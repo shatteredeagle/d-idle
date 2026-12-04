@@ -4,11 +4,11 @@ set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
-o=$("$here/macdeploy.sh" --dry-run --host me@mac.example didle-1.2.3-darwin-arm64.tar.gz) || fail "deploy dry-run"
-case $o in *"scp -p didle-1.2.3-darwin-arm64.tar.gz me@mac.example:/tmp/"*) ;; *) fail "no scp line: $o" ;; esac
+o=$("$here/macdeploy.sh" --dry-run --host tester@testhost didle-1.2.3-darwin-arm64.tar.gz) || fail "deploy dry-run"
+case $o in *"scp -p didle-1.2.3-darwin-arm64.tar.gz tester@testhost:/tmp/"*) ;; *) fail "no scp line: $o" ;; esac
 case $o in *"com.apple.quarantine"*"didle-1.2.3"*) ;; *) fail "no xattr line" ;; esac
 case $o in *"didle status"*) ;; *) fail "no next steps" ;; esac
-DEPLOY_HOST=me@mac.example "$here/macdeploy.sh" --dry-run didle-1.2.3-darwin-arm64.tar.gz >/dev/null || fail "env host"
+DEPLOY_HOST=tester@testhost "$here/macdeploy.sh" --dry-run didle-1.2.3-darwin-arm64.tar.gz >/dev/null || fail "env host"
 "$here/macdeploy.sh" --dry-run didle-1.2.3-darwin-arm64.tar.gz 2>/dev/null && fail "missing host accepted"
 "$here/macdeploy.sh" --dry-run --host 'a;b' x-darwin-arm64.tar.gz 2>/dev/null && fail "bad host accepted"
 "$here/macdeploy.sh" --dry-run --host me@mac foo.tar.gz 2>/dev/null && fail "bad file name accepted"
