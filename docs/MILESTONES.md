@@ -43,6 +43,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-13 Dark ledger | 33 | 11 | 0 | 0 | 0 | 17 | 0 | 33% | 2026-12-04 | 22 | - |
 | m-15 Town and economy | 60 | 49 | 0 | 0 | 3 | 0 | 4 | 82% | 2026-12-04 | 15 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 113 | 107 | 0 | 0 | 3 | 0 | 2 | 95% | 2026-12-04 | 7 | TASK-983 bsmdef, TASK-1594 cainfix4 |
+| m-17 Combat (legacy) | 86 | 73 | 1 | 0 | 0 | 0 | 11 | 85% | 2026-12-04 | 25 | TASK-1675 engagemeasure, TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point |
 | m-21 Bot core and arbiter | 138 | 123 | 0 | 0 | 8 | 0 | 4 | 89% | 2026-12-04 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-24 Research and reviews | 66 | 58 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
@@ -54,7 +55,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-22 Agency, ladder and epics | 46 | 26 | 0 | 0 | 0 | 0 | 15 | 57% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-4 Find the fun | 91 | 76 | 0 | 0 | 0 | 0 | 7 | 84% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
 | m-5 Vault tabs | 33 | 31 | 0 | 0 | 1 | 0 | 1 | 94% | 2026-11-30 | 1 | TASK-1333 fam-vaulttabs |
-| m-17 Combat (legacy) | 85 | 73 | 0 | 0 | 0 | 0 | 11 | 86% | 2026-11-30 | 25 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 59 | 57 | 0 | 0 | 0 | 0 | 2 | 97% | 2026-11-30 | 2 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-18 Upstream PRs (decomp) | 100 | 99 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-11-27 | 2 | TASK-45 upstream-next |
 | m-25 Fidelity gates | 24 | 16 | 0 | 0 | 0 | 0 | 1 | 67% | 2026-11-22 | 7 | TASK-216 ready-audit |

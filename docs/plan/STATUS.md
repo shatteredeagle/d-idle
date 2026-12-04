@@ -103,6 +103,7 @@
 | clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
+| engagemeasure | in-progress | - | `docs/probes/engagement-measure-2026-12-04.md` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
@@ -203,6 +204,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9388d6d13 12-04 16:17 `Merge agent/engagemeasure: Merge branch 'main' into engagemeasure` (engagemeasure)
+- 2794ab34a 12-04 16:14 `Merge branch 'main' into engagemeasure` (-)
 - d3c5d9576 12-04 16:00 `Merge agent/townnpc2: Merge branch 'main' into townnpcpreset` (townnpc2)
 - d6427a2d6 12-04 16:00 `Merge agent/paladinrow: Merge branch 'main' into paladinrow` (paladinrow)
 - c7a74e64b 12-04 15:58 `Merge branch 'main' into townnpcpreset` (-)
@@ -211,6 +214,4 @@
 - b5c664c98 12-04 15:45 `Merge branch 'main' into dlgrad1` (-)
 - d7f9d67b9 12-04 15:31 `Merge agent/townnpc: merge origin/main` (townnpc)
 - 00ac04798 12-04 15:15 `merge origin/main` (-)
-- ea8bb8e55 12-04 15:14 `Merge agent/skillcards: skillcards: backlog cards from the skill-usage review (castlen, slotwhen, barbshouts, tablecover, immuneanswer, sorcstatic, tables5, respecdriver, necroready2)` (skillcards)
-- da8c602f1 12-04 13:59 `Merge agent/combatreview: Merge branch 'main' into combatreview` (combatreview)
 <!-- statusgen:end -->
