@@ -35,3 +35,22 @@ func TestHeldOutSkipsRewardNPC(t *testing.T) {
 		t.Fatalf("hold cleared: %v", err)
 	}
 }
+
+// A held healer means no heal visit; another act's healer is not affected (two towns).
+func TestHealHeld(t *testing.T) {
+	tw := &Town{e: &env.Env{Log: slog.New(slog.NewTextHandler(io.Discard, nil))}}
+	if tw.HealHeld(1) {
+		t.Fatal("no hold, healer reported held")
+	}
+	a1, a2 := ActOfLevel(1), ActOfLevel(40)
+	tw.SetRewardHold(map[int]string{a1.Heal[0]: "search_for_cain"}, nil)
+	if !tw.HealHeld(1) {
+		t.Fatal("act 1 healer holds the reward but is reported free")
+	}
+	if tw.HealHeld(40) {
+		t.Fatalf("act 2 healer %v is not held", a2.Heal)
+	}
+	if tw.HealHeld(999) {
+		t.Fatal("unknown town level")
+	}
+}

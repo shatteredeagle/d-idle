@@ -636,6 +636,9 @@ func (t *Town) heal(ctx context.Context, a *Act, rep *ChoreReport) error {
 			return err
 		}
 		_, err := t.openNPC(ctx, a.Heal, t.npcPreset(a.Heal...))
+		if errors.Is(err, ErrRewardHold) {
+			return nil // no heal from an NPC whose reward waits for the player: life regenerates, the chore is skipped
+		}
 		if err != nil {
 			last = err
 			_ = t.h.CloseAll(ctx)
