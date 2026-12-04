@@ -1,0 +1,11 @@
+# Official held-out Andariel check, Sorceress, seeds 101 / 102 / 103 (card sorcheld, 2026-12-03)
+
+> status: IN PROGRESS, no verdict yet. Tags: V = read this run from lab logs on the worker host, S = derived, U = not shown. Label SETUP-EQUIPPED (fixed tier kit written before the start, zero writes after the start), accelerated lockstep lab d2d, Proving Ground slots. Pass rule: Andariel killed on 2 of 3 (seeds fixed by the owner on 2026-12-03, see `data/seeds/heldout.json`).
+
+## 1. State at handoff
+- Clone: no played Sorceress at clvl 21 existed, so one is earned in the lab (default energy build, seed 7, quest taps den and burial, no setup write). Run 1 stopped at its wall cap at clvl 20 (xp 581313). Run 2 resumes from corpus entry `sorc-earned-clvl20` and needs xp 671891 for clvl 21; measured pace about 330 xp per wall minute on the loaded host (V, bot log `minute` lines), so about 4 wall hours. U whether run 2's 240 wall minute cap (the clone2 row) is enough; if the run ends at clvl 20, resume the same way (promote the newest slot save backup, new row).
+- Kit staging (V, throwaway probe `loadout.sorcheld-stage`, seed 7, 6 virtual minutes, GREEN, `worn_start_ok` and `worn_end_ok` true): the rev 1 tier T18 could not be staged: `item equip 29 3` (torso, Hard Leather, str 20) failed with `d2d: requirements level, strength or dexterity too low` (Sorceress strength is 10). Fix in the tier data: `data/gearTiers/sorceress.json` now carries the rev 3 items (`docs/research/fixed-loadouts-rev3-2026-12-04.md`: Bane Ash q7, Cap, Death's Hand q5, Hotspur q7, Lenyms Cord q7, body armor empty by design, no strength item exists before Act 4 in Normal) with the rev 1 kit (3 antidotes, 1 portal scroll). Same file for all three official seeds.
+- Official row `loadout.sorcheld-t18` (copy of the Paladin row, class Sorceress, `pre.from_save sorc-earned-clvl21`, `pre.gear_tier Sorceress/T18`, taps den, burial, act1_done, goals reach:30, default build, `boss.retreat` default) is prepared in the lab dir and starts automatically when the clone reaches clvl 21 (lab script `chain.sh`, see the lab `HANDOFF.md`).
+
+## 2. Verdict
+Pending. Fill sections: per-seed table (Andariel killed, hero state, writes after start), split table from `d2splits compare`, deaths, potions, time to kill, mana and kite problems, cause of any failure.
