@@ -41,7 +41,7 @@ func unusedDoors(lm *d2map.LevelMap) []input.Point {
 	return out
 }
 
-func TestSeed104DoorChainOpensTheWallBetweenThePockets(t *testing.T) {
+func TestSeed104NextDoorIsTheWall(t *testing.T) {
 	n, lm, d := seed104(t)
 	o := &obs{lm: lm, pos: input.Point{X: 112, Y: 148}, level: 30, snap: &d2.Snapshot{}}
 	cands := n.gateCands(o, 31)
@@ -56,7 +56,7 @@ func TestSeed104DoorChainOpensTheWallBetweenThePockets(t *testing.T) {
 
 // The whole chain: each pick is reachable from where the character stands once the earlier doors are open, and the gate is
 // reachable at the end.
-func TestSeed104DoorChainReachesTheGate(t *testing.T) {
+func TestSeed104ChainReachesGate(t *testing.T) {
 	_, lm, _ := seed104(t)
 	var n *Navigator
 	pos := input.Point{X: 112, Y: 148}
@@ -84,7 +84,7 @@ func TestSeed104DoorChainReachesTheGate(t *testing.T) {
 }
 
 // The old rule (doorBetween alone) picked the unreachable door: kept as the regression's witness.
-func TestSeed104LooseRuleAloneWouldPickTheWrongDoor(t *testing.T) {
+func TestSeed104LooseRuleWitness(t *testing.T) {
 	n, lm, _ := seed104(t)
 	o := &obs{lm: lm, pos: input.Point{X: 112, Y: 148}, level: 30, snap: &d2.Snapshot{}}
 	at, ok := n.doorBetween(o, n.gateCands(o, 31), unusedDoors(lm))

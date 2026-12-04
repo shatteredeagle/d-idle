@@ -36,6 +36,8 @@ owns:
   - "docs/probes/nav-sweep-2026-12-03.md"
 exclusive: []
 contracts: []
+result: "Seed 104 cut_off was a door-choice bug (doorBetween took the unreachable door (115,160), never (85,150)); pickDoor fixes it, verified live (exploratory seed 104 killed Andariel, writes after start 0) with replay tests. Second map cause fixed: a linked neighbour taller than assumed on the east side (seeds 208, 219; placement covers our whole extent along the edge), verified live on 208 and 219. no_path park now retries on a timer like no_exit. Sweep of exploratory seeds 200-239 (SETUP-EQUIPPED Paladin, lockstep): 29 of 40 measured (slots contended), 22 of 28 reached Andariel before the extent fix, 24 of 29 after; 11 unmeasured. Open: west gap of the Outer Cloister reads closed (204, 207, 216, 224), tried GateCells and reverted; see docs/probes/nav-sweep-2026-12-03.md. Tests: go test -p 1 ./internal/nav ./internal/d2dworld ./internal/questboard ./internal/gclock; whole repo vet+test -short on the worker host rc 0."
+evidence: "docs/probes/nav-sweep-2026-12-03.md; tests TestSeed104NextDoorIsTheWall, TestSweepSeedsBarracksGate, TestPlaceLinkedCoversOurWholeExtentAlongTheEdge, TestReadyBossNoExitParkRetriesOnATimer"
 ---
 
 ## Description
@@ -48,18 +50,18 @@ Why: Paladin held-out seed 104 parked at Jail Level 2 to 3 (cut_off). Done when:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Seed 104 cut_off root-caused with a replay test that fails on the old door pick
+- [x] #1 Seed 104 cut_off root-caused with a replay test that fails on the old door pick
 - [ ] #2 Sweep of exploratory seeds 200-239 recorded with first failing step per seed
-- [ ] #3 no_path park retries on a timer like no_exit
-- [ ] #4 Top sweep failure causes fixed with tests or listed with replay data
+- [x] #3 no_path park retries on a timer like no_exit
+- [x] #4 Top sweep failure causes fixed with tests or listed with replay data
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
