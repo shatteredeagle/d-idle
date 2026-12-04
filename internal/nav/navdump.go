@@ -8,7 +8,6 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"time"
 
 	"d2lod-bot/internal/d2map"
 )
@@ -95,9 +94,8 @@ func (n *Navigator) dumpFailure(levelNo int, cause error) {
 	if rp, ok := n.w.(interface {
 		RawProbe(ctx context.Context, px, py float64, span float64) map[string]string
 	}); ok {
-		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
-		d.Raw = rp.RawProbe(ctx, float64(d.Pos.X-lm.Rect.X)/5, float64(d.Pos.Y-lm.Rect.Y)/5, 1.5)
-		cancel()
+		// each verb has the client's own timeout; the probe is diagnostics and at most 12 dumps per process
+		d.Raw = rp.RawProbe(context.Background(), float64(d.Pos.X-lm.Rect.X)/5, float64(d.Pos.Y-lm.Rect.Y)/5, 1.5)
 	}
 	for p, c := range n.doorTried {
 		d.DoorTried[fmt.Sprintf("%d,%d", p.X, p.Y)] = c
