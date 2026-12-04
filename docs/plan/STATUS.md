@@ -198,6 +198,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 28641ff3b 12-04 08:47 `Merge agent/act1curve: act1curve: Act 1 Normal leveling curve and Andariel gate levels (research)` (act1curve)
 - c4e284363 12-04 07:59 `Merge agent/sorcheld: Merge remote-tracking branch 'origin/main' into agent/sorcheld` (sorcheld)
 - 7950726e8 12-04 07:53 `Merge remote-tracking branch 'origin/main' into agent/sorcheld` (-)
 - c3754bd11 12-04 05:00 `Merge agent/readytown: Merge branch 'main' into readytown` (readytown)
@@ -207,5 +208,4 @@
 - 293a19e27 12-04 02:23 `Merge agent/ckptfix: Merge branch 'main' into ckptfix` (ckptfix)
 - 9a7e324e4 12-04 02:22 `Merge branch 'main' into ckptfix` (-)
 - f867d596b 12-04 02:15 `Merge origin/main into ckptfix` (-)
-- 957ce6a0f 12-04 02:07 `Merge agent/smithfix: Merge branch 'main' into smithfix` (smithfix)
 <!-- statusgen:end -->
