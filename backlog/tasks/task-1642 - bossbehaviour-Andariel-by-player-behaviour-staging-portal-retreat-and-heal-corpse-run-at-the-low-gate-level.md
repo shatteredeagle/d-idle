@@ -15,8 +15,10 @@ card: "bossbehaviour"
 no_milestone: "follow-up of arenagates and clips (boss arena family)"
 branch: agent/bossbehaviour
 lane: next
-verified: U
-controls: TODO
+evidence: docs/probes/boss-behaviour-2026-12-04.md
+verified: offline
+result: "PARTIAL (measurement still running at hand-over, see the probe doc section 4). Fixed offline with tests: arena kit order (potions after the tier clear), arena cells run the board boss run (-from-town), an owner Start is not stopped by the planner's gate skips, staging portal before the door crowd + pre-pull top-up + retreat line during the outer clear (encounters.json stageFirst, pullMinPct), a ready potion before the chicken line and no crowd retreat, merc-down leave or potion-burst portal while staged, corpse run after a death in the boss arena. All behind knob boss.behaviour (default 1). Lab runs are CHEATED setup, mechanics only; not verified in the live game."
+controls: "see docs/probes/boss-behaviour-2026-12-04.md section 3 (ten lines filled)"
 owns:
   - "cmd/d2scenario/bossarena.go"
   - "cmd/d2scenario/bossarena_test.go"
@@ -55,7 +57,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Arena cells run the board boss run (boss run lines) from a town start
-- [ ] #2 Potion before chicken in a staged fight; corpse recovery after a boss death from the encounter row; tests fail first
+- [x] #1 Arena cells run the board boss run (boss run lines) from a town start
+- [x] #2 Potion before chicken in a staged fight; corpse recovery after a boss death from the encounter row; tests fail first
 - [ ] #3 8 seeds 600-607 per arm measured (before/after), result in the probe doc
 <!-- AC:END -->
