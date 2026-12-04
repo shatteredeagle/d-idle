@@ -43,13 +43,9 @@ A measured run uses the real input channel only; a gameplay-affecting memory wri
 
 ## How to run the checks
 ```sh
-gofmt -l .                                        # must print nothing
-go vet ./pkg/... && go test -p 1 ./pkg/...        # per package on a small box; whole repo on the worker host
-python3 tools/contracts/check.py                  # contracts: enforced_by paths and links
-python3 tools/backlog/check.py                    # backlog tasks
-python3 tools/ci/doclinks.py                      # relative markdown links
-go run ./cmd/leakcheck -mode fail                 # no hosts, paths, secrets
-tools/ci/check.sh                                 # the CI set in one go
+tools/preflight-local.sh                          # the ONE command before you report (the merge queue's own preflight set)
+go vet ./pkg/... && go test -p 1 ./pkg/...        # per package of what you changed; whole repo only on the worker host
+python3 tools/ci/doclinks.py                      # relative markdown links (docs changes)
 ```
 
 ## For agents: the reading order

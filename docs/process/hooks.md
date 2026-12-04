@@ -6,7 +6,7 @@ Tags: V = run in the hooks branch (hook fed sample stdin, fake `go` shim for the
 
 ## Install, bypass, remove
 - Install: `tools/install-hooks.sh` sets `core.hooksPath=tools/hooks` in the shared `.git/config`, so the main clone and every worktree use it (relative path: each worktree runs its own checkout of the hooks). It does not touch `~/.gitconfig`.
-- Bypass one push: `D2_SKIP_HOOKS=1 git push forge master` (or `origin main`) (prints a loud note). There is no other bypass; do not use `--no-verify`.
+- Bypass one push: `D2_SKIP_HOOKS=1` before the push command (prints a loud note). Agents never push; the merge queue worker pushes main (ops repo docs/merging.md). Do not use `--no-verify`.
 - Remove: `tools/install-hooks.sh --remove` (unsets `core.hooksPath`).
 
 ## pre-push (`tools/hooks/pre-push`)

@@ -25,7 +25,7 @@
 
 ## Always (details in AGENTS.md)
 8. Own worktree and branch `agent/<name>`; commit often; never push, never `git stash`, never pkill, never edit docs/adr, GLOSSARY.md, docs/decisions.md unless named.
-9. Commit trailers: Co-Authored-By, Claude-Session, Change. Shared-file lines go in `backlog/merge-lines/<branch>.txt`.
-10. Processes only through `tools/agentrun.sh`; reap before the report. Whole-repo go test/vet only via `labrun` on the worker host.
+9. Commit trailers: Co-Authored-By (the model that ran the work), Claude-Session, Change. Shared files (BACKLOG, CHANGELOG, INDEX, OWNERS, STATUS) are generated at merge from your card; write no lines for them (a `backlog/merge-lines/<branch>.txt` is optional and legacy).
+10. Processes only through `tools/agentrun.sh`; reap before the report. Whole-repo go test/vet only via `labrun` on the worker host. Before the report run `tools/preflight-local.sh` (one command, the queue's own preflight set) and paste its last line.
 11. Tag claims V (say how), S or U. No live game unless the brief names the instance.
-12. Cap: at most 6 agents run at once (docs/process/coordinator-efficiency.md).
+12. No agent cap; keep at least 3 running; the real limits are Orion capacity checks (`tools/capacity.sh`) and merge queue depth.
