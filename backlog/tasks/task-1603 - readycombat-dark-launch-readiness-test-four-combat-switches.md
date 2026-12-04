@@ -20,6 +20,7 @@ owns:
   - "docs/probes/darklaunch-ready-combat-2026-12-03.md"
   - "tools/provingground/scenarios/readycombat.json"
   - "tools/provingground/readycombat_stats.py"
+  - "tools/provingground/readycombat.sh"
 exclusive: []
 contracts: []
 ---
