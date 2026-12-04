@@ -48,3 +48,24 @@ func TestSweepSeedsBarracksGate(t *testing.T) {
 		})
 	}
 }
+
+// Live sweep seed 207 (docs/probes/nav-sweep-2026-12-03.md): the failure map of "no exit to that level" shows the Outer Cloister's
+// west gap (contact x=0, rows 140..141, proven by d2d's probes across the edge) with the two edge columns read as wall in the
+// grid we held. The gate must still be offered: the walkable cells just inside it are the way to it.
+func TestClosedEdgeOfAProvenContactStillOffersAGate(t *testing.T) {
+	d, lm, err := LoadNavDump(filepath.Join("..", "d2dworld", "testdata", "seed207", "nav-27-to28-edge-closed.json.gz"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(lm.BorderCells(28)) != 0 {
+		t.Fatalf("the dump should show a closed edge: %v (err %q)", lm.BorderCells(28), d.Err)
+	}
+	n, _ := seedCloister(t, "seed207") // a navigator on the same level's world; the map under test is the dump
+	gates := n.borderGates(lm, 28)
+	if len(gates) == 0 {
+		t.Fatal("no gate although the contact is proven")
+	}
+	if g := gates[0]; g.at.X > 5 || g.at.Y < 138 || g.at.Y > 143 {
+		t.Fatalf("gate %+v is not just inside the west gap", g)
+	}
+}

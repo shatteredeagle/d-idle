@@ -479,7 +479,7 @@ func hasGate(lm *d2map.LevelMap, levelNo int) bool {
 			return true
 		}
 	}
-	return len(lm.BorderCells(levelNo)) > 0
+	return len(lm.GateCells(levelNo)) > 0
 }
 
 // findGate picks the nearest reachable gate to levelNo.
@@ -530,7 +530,7 @@ func (n *Navigator) gateCands(o *obs, levelNo int) []gate {
 
 // borderGates groups the border cells toward levelNo into gaps and returns the middle of each.
 func (n *Navigator) borderGates(lm *d2map.LevelMap, levelNo int) []gate {
-	return n.gatesFromCells(lm, levelNo, lm.BorderCells(levelNo), lm.Adjacent)
+	return n.gatesFromCells(lm, levelNo, lm.GateCells(levelNo), lm.Adjacent)
 }
 
 // gatesFromCells is borderGates for any set of strip cells; adjacent says where the neighbour lies (the proven list, or the
