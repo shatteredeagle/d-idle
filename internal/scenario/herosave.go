@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -58,6 +59,73 @@ type HeroSet struct {
 	RunSetup     string        `json:"run_setup,omitempty"`
 	RunSetupTags []string      `json:"run_setup_tags,omitempty"`
 	Files        []HeroSetFile `json:"files"`
+	// The recipe facts of the saved hero (card officialrows, review 2026-12-04 finding 4), recorded when the set is made so a
+	// run can be checked against them: QuestWords maps a quest record ("6") to its 16-bit word, Clvl, Gold (purse), Stats the base
+	// attributes (str, dex, vit, ene), Merc the hireling id (0: none, recorded explicitly), Waypoints the waypoint bits, SourceRun the run the
+	// save was taken from. ForBoss names the boss the clone was built for: that boss's quest must not be done in it.
+	ForBoss    string            `json:"for_boss,omitempty"`
+	QuestWords map[string]uint16 `json:"quest_words,omitempty"`
+	Clvl       int               `json:"clvl,omitempty"`
+	Gold       *int              `json:"gold,omitempty"`
+	Stats      map[string]int    `json:"stats,omitempty"`
+	Merc       *int              `json:"merc,omitempty"`
+	Waypoints  []int             `json:"waypoints,omitempty"`
+	SourceRun  string            `json:"source_run,omitempty"`
+}
+
+// QuestWordMap returns QuestWords keyed by record number.
+func (s HeroSet) QuestWordMap() (map[int]uint16, error) {
+	out := map[int]uint16{}
+	for k, w := range s.QuestWords {
+		n, err := strconv.Atoi(k)
+		if err != nil || n < 0 || n > 47 {
+			return nil, fmt.Errorf("quest_words key %q: a quest record 0 to 47", k)
+		}
+		out[n] = w
+	}
+	return out, nil
+}
+
+// checkRecipe refuses a clone built for a boss whose quest is already done in it: the held-out boss would never be alive as a
+// quest boss (review finding 4, the Sorceress clone that had already killed Andariel).
+func (s HeroSet) checkRecipe() error {
+	q, err := s.QuestWordMap()
+	if err != nil {
+		return err
+	}
+	if s.ForBoss == "" {
+		return nil
+	}
+	b, ok := BossQuests()[strings.ToLower(s.ForBoss)]
+	if !ok {
+		return fmt.Errorf("for_boss %q has no quest word in internal/scenario/bossquests.json", s.ForBoss)
+	}
+	w, known := q[b.Record]
+	if !known {
+		return fmt.Errorf("for_boss %s needs quest_words for record %d (a clone for a boss records the boss's quest word)", s.ForBoss, b.Record)
+	}
+	if w&b.DoneMask == b.DoneMask {
+		return fmt.Errorf("the clone was built for %s but its quest record %d is already done (0x%x): the boss is not alive as a quest boss", s.ForBoss, b.Record, w)
+	}
+	return nil
+}
+
+// CheckOfficialRecipe says what an official run still needs recorded in the set (empty: complete).
+func (s HeroSet) CheckOfficialRecipe() []string {
+	var miss []string
+	add := func(ok bool, what string) {
+		if !ok {
+			miss = append(miss, what)
+		}
+	}
+	add(s.ForBoss != "", "for_boss")
+	add(len(s.QuestWords) > 0, "quest_words")
+	add(s.Clvl > 0, "clvl")
+	add(s.Gold != nil, "gold")
+	add(len(s.Stats) > 0, "stats")
+	add(s.Merc != nil, "merc (the hireling id, 0 for none)")
+	add(s.SourceRun != "", "source_run")
+	return miss
 }
 
 // ProvenanceSetup maps a provenance class to the setup tag of the run: a played hero is not cheated, a created one is.
@@ -114,6 +182,9 @@ func LoadHeroSet(corpus, key string) (HeroSet, error) {
 		return HeroSet{}, fmt.Errorf("hero save set %q: %w", key, err)
 	}
 	if err := s.checkLabPlayed(); err != nil {
+		return HeroSet{}, fmt.Errorf("hero save set %q: %w", key, err)
+	}
+	if err := s.checkRecipe(); err != nil {
 		return HeroSet{}, fmt.Errorf("hero save set %q: %w", key, err)
 	}
 	for _, f := range s.Files {
