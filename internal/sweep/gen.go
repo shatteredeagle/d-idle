@@ -13,6 +13,7 @@ import (
 	"d2lod-bot/internal/plandata"
 	"d2lod-bot/internal/saves"
 	"d2lod-bot/internal/scenario"
+	"d2lod-bot/internal/splits"
 )
 
 // Goal kinds.
@@ -266,6 +267,12 @@ func Check(cov *Coverage, sg *Segments) []string {
 
 func checkSegments(cov *Coverage, sg *Segments, board map[string]boardQuest) []string {
 	var bad []string
+	splitIDs := map[string]bool{}
+	if tb, err := splits.Default(); err == nil {
+		for _, d := range tb.Defs {
+			splitIDs[d.ID] = true
+		}
+	}
 	add := func(f string, a ...any) { bad = append(bad, fmt.Sprintf(f, a...)) }
 	if len(sg.Classes) < 2 {
 		add("segments: at least two classes (a rule that passes for one build is not done)")
@@ -283,6 +290,9 @@ func checkSegments(cov *Coverage, sg *Segments, board map[string]boardQuest) []s
 				add("%s: quest %s is not in the coverage matrix", at, g.Quest)
 			}
 			covered[g.Quest] = true
+		}
+		if g.StopSplit != "" && !splitIDs[g.StopSplit] {
+			add("%s: stop_split %q is not a split of internal/splits/splits.json", at, g.StopSplit)
 		}
 		if g.Status != "supported" && g.Status != "unsupported" {
 			add("%s: status %q", at, g.Status)

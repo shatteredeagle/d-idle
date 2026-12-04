@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -161,5 +162,30 @@ func TestSweepRunRefusesUnregisteredSeedsAndUnsupported(t *testing.T) {
 	}
 	if !strings.Contains(b.String(), "a2.duriel is UNSUPPORTED") || !strings.Contains(b.String(), "DRY RUN: 1 runs") {
 		t.Errorf("%s", b.String())
+	}
+}
+
+// ingest classifies the results of a plain `d2scenario run` (the Mac lab path): a run stopped after its split is done.
+func TestSweepIngest(t *testing.T) {
+	from, root := t.TempDir(), t.TempDir()
+	put := func(seed int64, status, reason, log string) {
+		r := scenario.Result{Version: scenario.ResultVersion, Run: scenario.Run{ID: "sweep.a1.den.paladin", Class: "Paladin", Seed: seed}, Status: status, Reason: reason, VirtualMin: 40, BudgetMin: 90}
+		b, _ := json.Marshal(r)
+		base := filepath.Join(from, "sweep.a1.den.paladin_Paladin_"+strconv.FormatInt(seed, 10))
+		os.WriteFile(base+".json", b, 0o644)
+		os.WriteFile(base+".bot.log", []byte(log), 0o644)
+	}
+	put(700, scenario.Blocked, "stopped by request after split den (D2SCEN_STOP_AFTER_SPLIT): not judged", "")
+	put(701, scenario.Red, "log_line", `{"time":"2026-12-04T02:33:18.3Z","level":"WARN","msg":"action failed","what":"x","err":"nav: no exit to that level"}`+"\n")
+	put(702, scenario.Blocked, "setup not buildable", "")
+	var b bytes.Buffer
+	if err := cmdSweep([]string{"ingest", "-root", root, "-from", from, "-date", "2026-12-05"}, &b); err != nil {
+		t.Fatalf("%v\n%s", err, b.String())
+	}
+	for seed, want := range map[string]string{"700": "done", "701": "nav", "702": "harness"} {
+		var o sweep.Outcome
+		if err := readJSON(filepath.Join(root, "2026-12-05", "a1.den", "Paladin", "s"+seed, "outcome.json"), &o); err != nil || o.Result != want {
+			t.Errorf("seed %s: %+v %v, want %s", seed, o, err, want)
+		}
 	}
 }

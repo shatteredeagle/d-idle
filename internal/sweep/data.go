@@ -157,7 +157,8 @@ type Segment struct {
 	Status         string   `json:"status"` // supported or unsupported
 	Reason         string   `json:"reason,omitempty"`
 	Note           string   `json:"note,omitempty"`
-	Tier           bool     `json:"tier"` // wear the fixed gear tier of the hero level (data/gearTiers)
+	StopSplit      string   `json:"stop_split,omitempty"` // the split (internal/splits) whose line ends the run: D2SCEN_STOP_AFTER_SPLIT for a runner that has no goal watcher
+	Tier           bool     `json:"tier"`                 // wear the fixed gear tier of the hero level (data/gearTiers)
 }
 
 // Segments is segments.json.

@@ -32,6 +32,7 @@ const sweepUsage = `usage: d2scenario sweep COMMAND [flags]
   gen -out DIR [-id ..] [-class ..] [-seeds ..]   write the scenario rows (one file) the run uses
   run -root DIR [-id a1.,a2.den] [-act N] [-class Paladin|Sorceress|all] [-n 20] [-window K] [-seeds 700,701] [-parallel 2]
       [-date D] [-dry-run] [-runner CMD]  run N seeds per segment, resume what a night already did, classify, trend, report
+  ingest -root DIR -from OUTDIR [-date D]  classify the results of a plain d2scenario run over generated rows (the Mac lab path: labmac run --sc ROWS run ...)
   classify -segment S -class C -seed N -result R.json -log BOT.log   classify one finished run offline
   report -root DIR [-date D]             re-render the report and the trend of a night from its outcome files
   trend -root DIR                        print the trend file as a table
@@ -54,6 +55,8 @@ func cmdSweep(args []string, w io.Writer) error {
 		return sweepRun(rest, w)
 	case "classify":
 		return sweepClassify(rest, w)
+	case "ingest":
+		return sweepIngest(rest, w)
 	case "report":
 		return sweepReport(rest, w)
 	case "trend":
@@ -709,4 +712,70 @@ func sweepTrend(args []string, w io.Writer) error {
 		fmt.Fprintf(w, "%-10s %-8s %-18s %-9s %4d/%-4d %5.0f%% %v\n", r.Date, r.Commit, r.Segment, r.Class, r.Done, r.N, 100*r.Rate, r.Failed)
 	}
 	return nil
+}
+
+// sweepIngest classifies what a plain `d2scenario run` wrote for the generated rows (results `sweep.<segment>.<class>_<class>_<seed>.json`
+// with their `.bot.log` beside them), so a lab that runs the rows its own way (the Mac minis through tools/labmac.sh) feeds the same
+// outcomes, trend and report. A run the runner stopped after the segment's stop split counts as done (its BLOCKED reason names it).
+func sweepIngest(args []string, w io.Writer) error {
+	fs := newFlags("sweep ingest")
+	root := fs.String("root", "", "sweep root")
+	from := fs.String("from", "", "the output dir of the plain run (searched recursively)")
+	date := fs.String("date", time.Now().Format("2006-01-02"), "the night's label")
+	if _, err := parseArgs(fs, args); err != nil {
+		return err
+	}
+	if *root == "" || *from == "" {
+		return fmt.Errorf("sweep ingest: -root and -from are required")
+	}
+	c, sg, err := sweep.Load()
+	if err != nil {
+		return err
+	}
+	n := 0
+	err = filepath.WalkDir(*from, func(p string, d os.DirEntry, err error) error {
+		if err != nil || d.IsDir() || !strings.HasPrefix(d.Name(), "sweep.") || !strings.HasSuffix(d.Name(), ".json") {
+			return err
+		}
+		r, rerr := readResult(p)
+		if rerr != nil || r.Version != scenario.ResultVersion {
+			return nil
+		}
+		for _, g := range sg.Segments {
+			if r.ID != sweep.ScenarioID(g, r.Class) {
+				continue
+			}
+			pat, _ := c.GoalPattern(g)
+			in := sweep.Input{Segment: g.ID, Class: r.Class, Seed: r.Seed, GoalPattern: pat, StartBy: g.StartBy, BudgetMin: g.Budget.VirtualMin, Result: &r}
+			if g.StopSplit != "" && r.Status == scenario.Blocked && strings.Contains(r.Reason, "stopped by request after split "+g.StopSplit) {
+				in.GoalStop = true
+			}
+			logPath := strings.TrimSuffix(p, ".json") + ".bot.log"
+			if f, err := os.Open(logPath); err == nil {
+				in.Log = f
+				defer f.Close()
+			}
+			o := sweep.Classify(in)
+			o.Log = logPath
+			dir := filepath.Join(*root, *date, g.ID, r.Class, fmt.Sprintf("s%d", r.Seed))
+			if err := os.MkdirAll(dir, 0o755); err != nil {
+				return err
+			}
+			if err := writeJSONAtomic(filepath.Join(dir, "outcome.json"), o); err != nil {
+				return err
+			}
+			n++
+			fmt.Fprintf(w, "sweep: ingest %s %s %d -> %s %s\n", g.ID, r.Class, r.Seed, o.Result, o.Detail)
+			return nil
+		}
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	if n == 0 {
+		return fmt.Errorf("sweep ingest: no sweep.* result under %s", *from)
+	}
+	_, err = finishNight(*root, *date, w)
+	return err
 }

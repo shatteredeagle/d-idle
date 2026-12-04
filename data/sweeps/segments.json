@@ -55,7 +55,8 @@
     "harness"
    ],
    "status": "supported",
-   "note": "campaign recommended level 4 (Sorceress 6). Player taps Start. Fresh hero, no gear tier."
+   "note": "campaign recommended level 4 (Sorceress 6). Player taps Start. Fresh hero, no gear tier.",
+   "stop_split": "den"
   },
   {
    "id": "a1.den_auto",
@@ -98,7 +99,8 @@
     "harness"
    ],
    "status": "supported",
-   "note": "probe of the auto-start rule (autoStart allowed): a segment that never starts is a finding, class `quest`"
+   "note": "probe of the auto-start rule (autoStart allowed): a segment that never starts is a finding, class `quest`",
+   "stop_split": "den"
   },
   {
    "id": "a1.blood_raven",
@@ -146,7 +148,8 @@
     "harness"
    ],
    "status": "supported",
-   "tier": true
+   "tier": true,
+   "stop_split": "blood_raven"
   },
   {
    "id": "a1.cain",
@@ -194,7 +197,8 @@
    ],
    "status": "supported",
    "tier": true,
-   "note": "five chunks, the board never auto-starts it (autoStart never)"
+   "note": "five chunks, the board never auto-starts it (autoStart never)",
+   "stop_split": "cain"
   },
   {
    "id": "a1.countess",
@@ -244,7 +248,8 @@
     "harness"
    ],
    "status": "supported",
-   "tier": true
+   "tier": true,
+   "stop_split": "countess"
   },
   {
    "id": "a1.smith",
@@ -295,7 +300,8 @@
    ],
    "status": "supported",
    "tier": true,
-   "note": "the Charsi hand-in (imbue pick) failed on a worn Chain Boots in andysetup 2026-12-03: expect class `quest` until fixed"
+   "note": "the Charsi hand-in (imbue pick) failed on a worn Chain Boots in andysetup 2026-12-03: expect class `quest` until fixed",
+   "stop_split": "smith"
   },
   {
    "id": "a1.andariel",
@@ -345,7 +351,8 @@
    ],
    "status": "supported",
    "tier": true,
-   "note": "the nav-sweep route (docs/probes/nav-sweep-2-2026-12-04.md); the boss kill is the goal, deaths and potions do not matter (memory d2-solid-build-definition)"
+   "note": "the nav-sweep route (docs/probes/nav-sweep-2-2026-12-04.md); the boss kill is the goal, deaths and potions do not matter (memory d2-solid-build-definition)",
+   "stop_split": "andariel"
   },
   {
    "id": "a1.sail_east",
@@ -500,7 +507,8 @@
     "harness"
    ],
    "status": "supported",
-   "tier": true
+   "tier": true,
+   "stop_split": "radament"
   },
   {
    "id": "a2.amulet",
@@ -720,7 +728,8 @@
    ],
    "status": "unsupported",
    "tier": true,
-   "reason": "the start needs three quest items (Cube, Staff of Kings, Amulet) in the pack: the setup builder refuses pre.items together with a gear tier (a changed hero is CHEATED) and a CHEATED item start is no route evidence; covered by drill.act2.assemble.stepexec (S). Becomes supported when the staged-tier snapshots land (agent/stagedtier) or the three chunks run in one segment"
+   "reason": "the start needs three quest items (Cube, Staff of Kings, Amulet) in the pack: the setup builder refuses pre.items together with a gear tier (a changed hero is CHEATED) and a CHEATED item start is no route evidence; covered by drill.act2.assemble.stepexec (S). Becomes supported when the staged-tier snapshots land (agent/stagedtier) or the three chunks run in one segment",
+   "stop_split": "staff"
   },
   {
    "id": "a2.arcane",
@@ -776,7 +785,8 @@
    ],
    "status": "supported",
    "tier": true,
-   "note": "the board has a `portal` chunk but questspec lists it pending (no chain written): expect the first run to show what is missing"
+   "note": "the board has a `portal` chunk but questspec lists it pending (no chain written): expect the first run to show what is missing",
+   "stop_split": "arcane"
   },
   {
    "id": "a2.summoner",
@@ -834,7 +844,8 @@
    ],
    "status": "supported",
    "tier": true,
-   "note": "waypoint 74 is pre-activated (a player gets it on the first visit): this segment tests the fight and the hunt, a2.arcane the way in"
+   "note": "waypoint 74 is pre-activated (a player gets it on the first visit): this segment tests the fight and the hunt, a2.arcane the way in",
+   "stop_split": "summoner"
   },
   {
    "id": "a2.duriel",
@@ -893,7 +904,8 @@
    ],
    "status": "unsupported",
    "tier": true,
-   "reason": "place_staff needs a hover-scan verb the backend lacks (drill.act2.duriel RED, docs/epics/epic-act2.md); the start also needs the assembled Staff (an item) which a gear-tier start cannot hold; the boss itself is exercised by the arena (docs/process/boss-arena.md)"
+   "reason": "place_staff needs a hover-scan verb the backend lacks (drill.act2.duriel RED, docs/epics/epic-act2.md); the start also needs the assembled Staff (an item) which a gear-tier start cannot hold; the boss itself is exercised by the arena (docs/process/boss-arena.md)",
+   "stop_split": "duriel"
   },
   {
    "id": "a2.sail_east",
