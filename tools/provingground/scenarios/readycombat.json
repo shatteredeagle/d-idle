@@ -605,7 +605,7 @@
   },
   {
    "id": "rc.checkpoint.cast",
-   "title": "bot.checkpointEnable: healthy hero in the Barracks (checkpoint table area), five scrolls",
+   "title": "bot.checkpointEnable: healthy hero in the Den of Evil (checkpoint table area), five scrolls",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -619,7 +619,7 @@
     "level": 30,
     "gold": 3000,
     "start": "field",
-    "area": 28,
+    "area": 8,
     "items": [
      {
       "code": "hp2",
@@ -642,7 +642,7 @@
     ]
    },
    "trigger": {
-    "goals": "farm:Barracks",
+    "goals": "farm:Den of Evil",
     "knobs": {
      "bot.checkpointEnable": 1
     }
@@ -663,7 +663,7 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
-   "notes": "Card readycombat. Arm by env bot.checkpointEnable=0|1. Expect `checkpoint from=none to=set` after the first fight.",
+   "notes": "Card readycombat. Arm by env bot.checkpointEnable=0|1. Expect `checkpoint from=none to=set` after the first fight. Area changed from the Barracks (28) to the Den of Evil (8, also in plandata.checkpointAreas) on 2026-12-04: in the Barracks warp cell the hero met nothing for 6 to 16 virtual minutes (0 kills in both arms, V pilot), so no cast, retreat or death could arise.",
    "assert": [
     {
      "kind": "log_line",
@@ -678,7 +678,7 @@
   },
   {
    "id": "rc.checkpoint.lowlife",
-   "title": "bot.checkpointEnable: weak hero (max life 150) in the Barracks: cast, retreat at low life, return after a death",
+   "title": "bot.checkpointEnable: weak hero (max life 150) in the Den of Evil: cast, retreat at low life, return after a death",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -692,7 +692,7 @@
     "level": 30,
     "gold": 3000,
     "start": "field",
-    "area": 28,
+    "area": 8,
     "items": [
      {
       "code": "hp2",
@@ -725,7 +725,7 @@
     ]
    },
    "trigger": {
-    "goals": "farm:Barracks",
+    "goals": "farm:Den of Evil",
     "knobs": {
      "bot.checkpointEnable": 1
     }
@@ -746,7 +746,7 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
-   "notes": "Card readycombat. SETUP writes max life and life to 150 (stat 6 and 7, value x 256) so the retreat line and deaths arise. Arm by env bot.checkpointEnable=0|1.",
+   "notes": "Card readycombat. SETUP writes max life and life to 150 (stat 6 and 7, value x 256) so the retreat line and deaths arise. Arm by env bot.checkpointEnable=0|1. Area changed from the Barracks (28) to the Den of Evil (8, also in plandata.checkpointAreas) on 2026-12-04: in the Barracks warp cell the hero met nothing for 6 to 16 virtual minutes (0 kills in both arms, V pilot), so no cast, retreat or death could arise.",
    "assert": [
     {
      "kind": "no_writes"
