@@ -1,6 +1,7 @@
 # Official held-out Andariel check, Sorceress, seeds 101 / 102 / 103 (card sorcheld, 2026-12-03)
 
 > status: IN PROGRESS, no verdict yet. Tags: V = read this run from lab logs on the worker host, S = derived, U = not shown. Label SETUP-EQUIPPED (fixed tier kit written before the start, zero writes after the start), accelerated lockstep lab d2d, Proving Ground slots. Pass rule: Andariel killed on 2 of 3 (seeds fixed by the owner on 2026-12-03, see `data/seeds/heldout.json`).
+> status (2026-12-04, testing methodology review, owner decisions in [variable-control](../process/variable-control.md)): the check measured nothing (the clone had already killed Andariel); the result is void, not `0 of 3`, and the 2-of-3 rule is smoke only (findings 4, 5, 10). Review: [testing-methodology-review-2026-12-04](../research/testing-methodology-review-2026-12-04.md).
 
 ## 1. State at handoff
 - Clone: no played Sorceress at clvl 21 existed, so one is earned in the lab (default energy build, seed 7, quest taps den and burial, no setup write). Run 1 stopped at its wall cap at clvl 20 (xp 581313). Run 2 resumes from corpus entry `sorc-earned-clvl20` and needs xp 671891 for clvl 21; measured pace about 330 xp per wall minute on the loaded host (V, bot log `minute` lines), so about 4 wall hours. U whether run 2's 240 wall minute cap (the clone2 row) is enough; if the run ends at clvl 20, resume the same way (promote the newest slot save backup, new row).

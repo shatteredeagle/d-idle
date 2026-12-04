@@ -1,0 +1,138 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "official.paladin-andariel-t10",
+   "title": "CERTIFICATION: Paladin kills Andariel at the T10 gate level wearing the fixed T10 kit (setup-equipped), the run ends itself 90 game seconds after the kill",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/",
+    "internal/plandata/",
+    "data/gearTiers/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "official-paladin-andariel",
+    "gear_tier": "Paladin/T10"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "boss.retreat": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "act1_done"
+   },
+   "budget": {
+    "virtual_min": 900,
+    "wall_min": 360,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "SETUP-EQUIPPED: the hero is a byte-identical copy of the corpus set official-paladin-andariel (played-clone, built for Andariel: its quest is not done), staged by pre.from_save; the only setup writes are the fixed Paladin/T10 kit and the purse written down to the tier's entry gold_max (data/gearTiers, ledgered). The run refuses a clone above the tier's entry level plus margin. Zero writes after the start.",
+   "notes": "Card officialrows (review 2026-12-04 findings 2, 3, 4, 6). A certification: run only through `d2scenario run -id official.<row> -seed N` from a clean tree at a commit on origin/main; the runner judges GREEN, RED or VOID (no boss decision, aborted start, harness stop, wall cap are VOID and the seed stays fresh). Seeds 1001 to 1010 are the held-out register range, drawn in order. The corpus set official-paladin-andariel must record for_boss, quest_words, clvl, gold, stats, merc, source_run. First run the exact row on an exploratory seed (label DRYRUN). No witness yet: U, no known-bad commit has been run against this row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the quest boss run ends killed; the run ends itself on this line (budget.stop_on)"
+    }
+   ]
+  },
+  {
+   "id": "official.sorceress-andariel-t18",
+   "title": "CERTIFICATION: Sorceress kills Andariel at the T18 gate level wearing the fixed T18 kit (setup-equipped), the run ends itself 90 game seconds after the kill",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/",
+    "internal/plandata/",
+    "data/gearTiers/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     1001,
+     1002,
+     1003,
+     1004,
+     1005,
+     1006,
+     1007,
+     1008,
+     1009,
+     1010
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "official-sorceress-andariel",
+    "gear_tier": "Sorceress/T18"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "act1_done"
+   },
+   "budget": {
+    "virtual_min": 900,
+    "wall_min": 360,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "SETUP-EQUIPPED: the hero is a byte-identical copy of the corpus set official-sorceress-andariel (played-clone, built for Andariel: its quest is not done), staged by pre.from_save; the only setup writes are the fixed Sorceress/T18 kit and the purse written down to the tier's entry gold_max (data/gearTiers, ledgered). The run refuses a clone above the tier's entry level plus margin. Zero writes after the start.",
+   "notes": "Card officialrows (review 2026-12-04 findings 2, 3, 4, 6). A certification: run only through `d2scenario run -id official.<row> -seed N` from a clean tree at a commit on origin/main; the runner judges GREEN, RED or VOID (no boss decision, aborted start, harness stop, wall cap are VOID and the seed stays fresh). Seeds 1001 to 1010 are the held-out register range, drawn in order. The corpus set official-sorceress-andariel must record for_boss, quest_words, clvl, gold, stats, merc, source_run. First run the exact row on an exploratory seed (label DRYRUN). No witness yet: U, no known-bad commit has been run against this row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the quest boss run ends killed; the run ends itself on this line (budget.stop_on)"
+    }
+   ]
+  }
+ ]
+}

@@ -103,7 +103,7 @@ def resolve_after(tasks_dir, refs):
 
 
 def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None, branch=None,
-                no_milestone=None, verify=None, wireframe=None):
+                no_milestone=None, verify=None, wireframe=None, controls=False):
     out = [f"card: {dq(card)}"]
     if no_milestone:
         out.append(f"no_milestone: {dq(no_milestone)}")
@@ -113,6 +113,8 @@ def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None
         if v:
             out.append(f"{k}: {yaml_value(v)}")
     out.append("verified: U")  # live|offline|U; set when the card closes (check.py needs it with result: and evidence: in Verify/Done)
+    if controls:
+        out.append("controls: TODO")  # skeleton: fill the 10 lines of docs/process/variable-control.md before the card closes
     for key, vals in (("owns", owns), ("exclusive", exclusive), ("contracts", contracts)):
         out.append(f"{key}: []" if not vals else f"{key}:\n" + "\n".join(f"  - {dq(v)}" for v in vals))
     if knob:
@@ -240,7 +242,8 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         return 1
     path = created_path(r.stdout)
     path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob, branch,
-                                                                       a.no_milestone, a.verify, a.wireframe))))
+                                                                       a.no_milestone, a.verify, a.wireframe,
+                                                                       controls=bool(({a.kind} | set(a.label)) & (scheme.CONTROL_KINDS | {"gate"}))))))
     bad = scheme.yaml_findings(scheme.front_matter(path) or "")
     if bad:
         sys.stderr.write(f"{path}: front matter is not valid YAML: {bad}\n")

@@ -20,13 +20,19 @@ const (
 	Blocked = "BLOCKED"
 )
 
+// Void (official.go) is a fourth non-pass word: a run of a row with a measured event that never reached it.
+
 // Result is the outcome of one run.
 type Result struct {
 	Version string `json:"version"`
 	Run
-	Status  string         `json:"status"`
-	Reason  string         `json:"reason,omitempty"` // why PENDING or BLOCKED, or the first failed assertion
-	Asserts []AssertResult `json:"asserts,omitempty"`
+	Status string `json:"status"`
+	Reason string `json:"reason,omitempty"` // why PENDING or BLOCKED, or the first failed assertion
+	// Cause says why a run ended without judging (wall_cap, signal, harness_stop, preflight; official.go); empty otherwise.
+	Cause string `json:"cause,omitempty"`
+	// Official is set for a certification row (official.go): label, runner verdict, hashes, seed register, host and clock.
+	Official *OfficialRecord `json:"official,omitempty"`
+	Asserts  []AssertResult  `json:"asserts,omitempty"`
 	// VirtualMin is how many virtual minutes the bot played; BudgetMin the scenario's budget.
 	VirtualMin float64 `json:"virtual_min"`
 	BudgetMin  float64 `json:"budget_min"`
@@ -122,6 +128,9 @@ func Report(w io.Writer, rs []Result) {
 		fmt.Fprintf(w, "%-8s %-34s %-10s %5.1f  %s\n", r.Status, r.ID, cs, r.VirtualMin, strings.TrimSpace(detail))
 	}
 	fmt.Fprintf(w, "\nGREEN %d  RED %d  BLOCKED %d  PENDING %d\n", counts[Green], counts[Red], counts[Blocked], counts[Pending])
+	if counts[Void] > 0 {
+		fmt.Fprintf(w, "VOID %d (no measured event: rerun the same seed, same code)\n", counts[Void])
+	}
 }
 
 func short(c string) string {
@@ -131,11 +140,11 @@ func short(c string) string {
 	return c
 }
 
-// Gate says whether a result set passes the merge gate: no RED and no BLOCKED, and at least one result. PENDING does not
+// Gate says whether a result set passes the merge gate: no RED, no BLOCKED and no VOID, and at least one result. PENDING does not
 // fail a gate (a skeleton is not yet a promise) but is reported.
 func Gate(rs []Result) bool {
 	for _, r := range rs {
-		if r.Status == Red || r.Status == Blocked {
+		if r.Status == Red || r.Status == Blocked || r.Status == Void {
 			return false
 		}
 	}
