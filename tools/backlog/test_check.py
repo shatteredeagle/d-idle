@@ -49,6 +49,19 @@ class T(unittest.TestCase):
         self.assertTrue(any("needs verified" in x for x in self.run_dir([bad])))
         self.assertEqual(self.run_dir([task(1, "a", "In Progress", extra="updated_date: '2026-12-05 01:00'\n")]), [])
 
+    def test_controls_for_measuring_cards(self):
+        dates = "created_date: '2026-12-05 00:00'\nupdated_date: '2026-12-06 01:00'\nresult: ran\nevidence: row x\nverified: offline\n"
+        probe = ("bot", "probe")
+        bad = task(1, "a", "Verify", labels=probe, extra=dates + "controls: TODO\n")
+        self.assertTrue(any("empty controls" in x for x in self.run_dir([bad])))
+        self.assertTrue(any("empty controls" in x for x in self.run_dir([task(1, "a", "Done", labels=("bot", "feature", "gate"), extra=dates)])))
+        self.assertEqual(self.run_dir([task(1, "a", "Verify", labels=probe, extra=dates + "controls: free, docs-only probe\n")]), [])
+        # other kinds, open cards and grandfathered cards are not held to it
+        self.assertEqual(self.run_dir([task(1, "a", "Verify", extra=dates)]), [])
+        self.assertEqual(self.run_dir([task(1, "a", "In Progress", labels=probe, extra=dates)]), [])
+        old = dates.replace("created_date: '2026-12-05", "created_date: '2026-12-04")
+        self.assertEqual(self.run_dir([task(1, "a", "Verify", labels=probe, extra=old)]), [])
+
     def test_lane_due_epic(self):
         ok = task(1, "a", extra="lane: next\ndue: 2026-12-01\nepic: epic-act1\n")
         self.assertEqual(self.run_dir([ok]), [])
