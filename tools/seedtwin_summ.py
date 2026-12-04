@@ -125,5 +125,25 @@ def allpairs(runs):
             def oc(r):
                 s = r.get("split") or {}
                 return (r.get("boss_killed"), s.get("min"), s.get("kills"), s.get("deaths"), s.get("potionsUsed"))
-            rows.append((runs[i]["name"], runs[j]["name"], t, cp, oc(runs[i]) == oc(runs[j]), runs[i].get("sig") == runs[j].get("sig")))
+            # approximate tick limit of the compared span: one game minute before the earlier split (1500 ticks a minute); the tail
+            # after a split is the stop request (a wall-timed watcher), not bot behaviour
+            mi, mj = (runs[i].get("split") or {}).get("min"), (runs[j].get("split") or {}).get("min")
+            lim = (min(mi, mj) - 1) * 1500 if mi and mj else None
+            same_to_split = lim is not None and (t is None or t >= lim) and (cp is None or cp >= lim)
+            rows.append((runs[i]["name"], runs[j]["name"], t, cp, oc(runs[i]) == oc(runs[j]), runs[i].get("sig") == runs[j].get("sig"), same_to_split))
     return rows
+
+def stats(runs):
+    """One line of repeat statistics for a group of runs of the same row and seed."""
+    import statistics as st
+    ok = [r for r in runs if r.get("split")]
+    mins = [r["split"]["min"] for r in ok]
+    rows = allpairs(runs)
+    n = len(rows)
+    ts = sorted((x[2] if x[2] is not None else 10**9) for x in rows)
+    cs = sorted((x[3] if x[3] is not None else 10**9) for x in rows)
+    q = lambda a, f: a[min(len(a) - 1, int(f * len(a)))] if a else None
+    return {"runs": len(runs), "done": len(ok), "min_mean": round(st.mean(mins), 1) if mins else None, "min_sd": round(st.pstdev(mins), 1) if len(mins) > 1 else None,
+            "pairs": n, "outcome_same": sum(x[4] for x in rows), "sig_same": sum(x[5] for x in rows),
+            "act_first_diff_min": ts[0] if ts else None, "act_first_diff_med": q(ts, .5), "act_first_diff_max": ts[-1] if ts else None,
+            "ckpt_first_diff_med": q(cs, .5), "act_identical_pairs": sum(1 for x in rows if x[2] is None), "identical_to_split": sum(1 for x in rows if x[6])}
