@@ -94,7 +94,8 @@
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
-| govtools | proposed | - | `tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py`<br>`.github/workflows/ci.yml`<br>`tools/backlog/check.py`<br>`tools/backlog/status.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_status_frontmatter.py`<br>`tools/backlog/test_new_task.py`<br>`backlog/config.yml`<br>`docs/backlog-howto.md` | - |
+| cainfix4 | proposed | - | `internal/bot/rewardhold.go`<br>`internal/bot/rewardhold_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`docs/probes/cainfix4-2026-12-03.md`<br>`internal/bot/goal.go`<br>`internal/town/rewardhold.go`<br>`internal/town/rewardhold_test.go`<br>`internal/town/chores.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go` | - |
+| navsweep | proposed | - | `internal/nav/gatedoor.go`<br>`internal/nav/navdump.go`<br>`internal/nav/exit.go`<br>`internal/nav/seed104_test.go`<br>`internal/nav/seed208_test.go`<br>`internal/d2dworld/border.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/placelinked_test.go`<br>`internal/d2dworld/testdata/seed207/`<br>`internal/d2dworld/testdata/seed208/`<br>`internal/d2dworld/testdata/seed219/`<br>`internal/d2dworld/testdata/seed224/`<br>`internal/d2dworld/testdata/seed104/`<br>`internal/questboard/resume.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_ready_test.go`<br>`data/questboard/resume.json`<br>`docs/probes/nav-sweep-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -197,14 +198,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 0a364d525 12-03 21:38 `Merge agent/govtools: Merge origin/main into govtools` (govtools)
-- 11c81fcdd 12-03 21:34 `Merge origin/main into govtools` (-)
-- 962a9abf0 12-03 20:44 `Merge agent/recert: Merge branch 'main' into recert` (recert)
-- 7cc448753 12-03 20:43 `Merge branch 'main' into recert` (-)
-- 264076ff7 12-03 20:41 `Merge agent/splitrestore: Merge branch 'main' into splitrestore` (splitrestore)
-- bdca7fdde 12-03 20:39 `Merge branch 'main' into splitrestore` (-)
-- 18712bae9 12-03 20:33 `Merge remote-tracking branch 'origin/main' into agent/splitrestore` (-)
-- 5648e9c0e 12-03 20:29 `Merge agent/govdocs: Merge branch 'main' into govdocs` (govdocs)
-- 190edbc6e 12-03 20:27 `Merge branch 'main' into govdocs` (-)
-- 0f86ee994 12-03 20:23 `Merge branch 'main' into govtools` (-)
+- ccf7b7ebf 12-04 01:26 `Merge agent/readyarb: Merge origin/main into readyarb` (readyarb)
+- 9e461e1f6 12-04 01:16 `Merge origin/main into readyarb` (-)
+- 2e950be43 12-04 00:27 `Merge agent/navsweep: Merge branch 'main' into navsweep` (navsweep)
+- 3878136bc 12-04 00:25 `Merge branch 'main' into navsweep` (-)
+- 8b2154d10 12-04 00:09 `Merge agent/cainfix: Merge branch 'main' into cainfix4` (cainfix)
+- 0fa4c75dc 12-04 00:06 `Merge branch 'main' into cainfix4` (-)
+- d2d1f9320 12-03 23:58 `Merge agent/macrelease: Merge branch 'main' into macrelease` (macrelease)
+- cd0557c5f 12-03 23:58 `Merge agent/runresults: Merge branch 'main' into runresults` (runresults)
+- 21a1233eb 12-03 23:56 `Merge branch 'main' into macrelease` (-)
+- 2ee98efa0 12-03 23:56 `Merge branch 'main' into runresults` (-)
 <!-- statusgen:end -->

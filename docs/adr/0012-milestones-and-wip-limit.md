@@ -1,5 +1,5 @@
 ---
-status: accepted, partly superseded by 0015 (milestones replaced by goals G-A to G-F; WIP limit of 3 stands)
+status: accepted, partly superseded by 0015 (milestones replaced by goals G-A to G-F; WIP limit of 3 dropped 2026-12-03: no agent cap, keep at least 3 running, real limits are worker-host capacity checks and merge queue depth, owner decision)
 date: 2026-10-31
 decision-makers: user
 ---

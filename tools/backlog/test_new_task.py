@@ -88,7 +88,7 @@ class T(unittest.TestCase):
             self.assertIn("medium", calls[0])
             self.assertIn("credit-runner", calls[0])
             self.assertEqual([calls[0][i + 1] for i, x in enumerate(calls[0]) if x == "-l"], ["bot", "bug", "T0"])
-            self.assertTrue(calls[0][calls[0].index("-d") + 1].startswith("Size: M\n\n"))
+            self.assertNotIn("Size:", calls[0][calls[0].index("-d") + 1])
             self.assertIn('owns:\n  - "a"', f.read_text())
             self.assertIn('card: "c"\nbranch: agent/c\n', f.read_text())
 
