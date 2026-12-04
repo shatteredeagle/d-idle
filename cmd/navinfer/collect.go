@@ -59,20 +59,21 @@ type Edge struct {
 
 // Rec is one visit of a level.
 type Rec struct {
-	Seed      int
-	Level     int
-	Err       string
-	L         Lvl
-	NearbyRaw string
-	LayoutRaw string
-	WarpsRaw  string
-	Bot       BotView
-	Edges     []Edge
-	DoorsPre  []d2dctl.ObjectPreset // objpresets at arrival
-	DoorsPost []d2dctl.ObjectPreset // after rooms up
-	ObjList   []string              // debug objectlist, raw, after rooms up
-	NearbyUp  string                // nearby after the rooms were up
-	Secs      float64
+	Seed       int
+	Level      int
+	Err        string
+	L          Lvl
+	NearbyRaw  string
+	LayoutRaw  string
+	WarpsRaw   string
+	Bot        BotView
+	Edges      []Edge
+	MonPresets []d2dctl.MonsterPreset // monster-type preset units at arrival (town NPCs among them)
+	DoorsPre   []d2dctl.ObjectPreset  // objpresets at arrival
+	DoorsPost  []d2dctl.ObjectPreset  // after rooms up
+	ObjList    []string               // debug objectlist, raw, after rooms up
+	NearbyUp   string                 // nearby after the rooms were up
+	Secs       float64
 }
 
 func collect(args []string) error {
@@ -82,7 +83,7 @@ func collect(args []string) error {
 	out := fs.String("out", "", "output dir")
 	seed := fs.Int("seed", 0, "map seed")
 	from := fs.Int("from", 1, "first level")
-	to := fs.Int("to", 74, "last level")
+	to := fs.Int("to", 132, "last level")
 	linkWait := fs.Duration("linkwait", 20*time.Second, "bot link wait at arrival")
 	fs.Parse(args)
 	if *d2d == "" || *data == "" || *out == "" || *seed == 0 {
@@ -149,6 +150,9 @@ func collect(args []string) error {
 	for n := *from; n <= *to; n++ {
 		if _, ok := truth[n]; !ok {
 			continue
+		}
+		if _, err := os.Stat(filepath.Join(dir, fmt.Sprintf("L%d.json.gz", n))); err == nil {
+			continue // a resumed run
 		}
 		t0 := time.Now()
 		rec := visit(ctx, c, *seed, n, truth, *linkWait, dir)
@@ -221,7 +225,7 @@ func visit(ctx context.Context, c *d2dctl.Client, seed, n int, truth map[int]Lvl
 		writeRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-arrival.txt.gz", n)), rows)
 	}
 	if lm, err := c.LevelMonsters(ctx); err == nil {
-		rec.DoorsPre = lm.ObjPresets
+		rec.DoorsPre, rec.MonPresets = lm.ObjPresets, lm.Presets
 	}
 	linked := func() map[int]bool {
 		m := map[int]bool{}
