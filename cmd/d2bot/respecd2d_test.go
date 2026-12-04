@@ -67,3 +67,30 @@ func TestAkaraVerbMapping(t *testing.T) {
 		t.Fatalf("no verb: %v", err)
 	}
 }
+
+// The confirm menu of the lab d2d (V live, docs/probes/respec-verb-2026-12-04.md): header, "ok", "cancel". Only the ok line is
+// ever pressed, never cancel, and not the Akara menu's own lines.
+func TestConfirmLine(t *testing.T) {
+	menu := func(texts ...string) []d2dctl.MenuLine {
+		var out []d2dctl.MenuLine
+		for i, s := range texts {
+			out = append(out, d2dctl.MenuLine{Text: s, X: 508, Y: 146 + 15*i})
+		}
+		return out
+	}
+	if l, ok := confirmLine(menu("Reset Stat/Skill Points", "ok", "cancel")); !ok || l.Text != "ok" {
+		t.Fatalf("the recorded confirm menu: %+v %v", l, ok)
+	}
+	if l, ok := confirmLine(menu("Reset Stat/Skill Points", "Yes", "No")); !ok || l.Text != "Yes" {
+		t.Fatalf("a localized confirm menu: %+v %v", l, ok)
+	}
+	for _, m := range [][]d2dctl.MenuLine{
+		menu("Akara", "talk", "trade", "Reset Stat/Skill Points", "cancel"), // Akara's own menu: the pick did not take, nothing to confirm
+		menu("ok", "cancel"),                                              // the header is never a line
+		nil,
+	} {
+		if l, ok := confirmLine(m); ok {
+			t.Errorf("pressed %+v in %+v", l, m)
+		}
+	}
+}

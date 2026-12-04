@@ -21,7 +21,7 @@ import (
 // the control socket of a fork started with --lab-verbs and D2BOT_LIVE_RESPEC is "dialog" or "verb". It runs on a THROWAWAY lab hero
 // only: every setup write is a ledgered debug verb, so the hero is CHEATED and the numbers test mechanics, never game balance.
 //
-//	dialog: level 20, spend points by setup writes, open the token (quest 41), run the real Akara dialog (GoToAkara, the respec line,
+//	dialog: spend points by setup writes, open the token (quest 41), run the real Akara dialog (GoToAkara, the respec line,
 //	        the confirm menu, Yes), read back from the game.
 //	verb:   the same hero state, `debug respec stats` through the verb client; the read-back must show skills kept, stats refunded,
 //	        token consumed; a second call must be refused with the typed no-token error.
@@ -41,6 +41,12 @@ func TestLiveRespecD2D(t *testing.T) {
 		ledger = cheat.NewLedger(p)
 	}
 	rec := map[string]any{"mode": mode, "hero": "throwaway lab hero (CHEATED setup)"}
+	defer func() { // the record is written even when a step fails: the menu lines are the evidence
+		if p := os.Getenv("D2BOT_RESPEC_OUT"); p != "" {
+			b, _ := json.MarshalIndent(rec, "", " ")
+			_ = os.WriteFile(p, b, 0o644)
+		}
+	}()
 	setup := func(verb, reason string) {
 		t.Helper()
 		e := cheat.Entry{Time: time.Now().UTC(), Actor: "agent:respecdriver", Instance: "d2d", Character: "lab", Kind: d2dctl.KindD2DDebug,
@@ -54,7 +60,6 @@ func TestLiveRespecD2D(t *testing.T) {
 		}
 		t.Logf("%s -> %q", verb, r.Rest)
 	}
-	setup("debug level 20", "SETUP: a clvl 20 throwaway hero so skills and stats have been spent")
 	for _, kv := range strings.Split(envOr("D2BOT_RESPEC_SKILLS", "36:6,38:3"), ",") { // skill id:level, class skills of the hero's class
 		id, lvl, _ := strings.Cut(kv, ":")
 		setup("debug points "+id+" "+lvl, "SETUP: class skill "+id+" to base level "+lvl+" so there is something to refund")
@@ -96,9 +101,11 @@ func TestLiveRespecD2D(t *testing.T) {
 		if err := ak.PickRespecLine(ctx); err != nil {
 			t.Fatal(err)
 		}
-		time.Sleep(700 * time.Millisecond)
-		cm, _ := c.Menu(ctx)
-		rec["confirmMenu"] = cm.Items
+		for i := range 8 { // what the menu shows over the next seconds (the confirm menu must come up)
+			time.Sleep(500 * time.Millisecond)
+			cm, _ := c.Menu(ctx)
+			rec[fmt.Sprintf("menuAfterPick%d", i)] = cm.Items
+		}
 		if err := ak.Confirm(ctx); err != nil {
 			t.Fatal(err)
 		}
@@ -131,9 +138,5 @@ func TestLiveRespecD2D(t *testing.T) {
 		if err == nil {
 			t.Fatal("the second call must be refused")
 		}
-	}
-	if p := os.Getenv("D2BOT_RESPEC_OUT"); p != "" {
-		b, _ := json.MarshalIndent(rec, "", " ")
-		_ = os.WriteFile(p, b, 0o644)
 	}
 }

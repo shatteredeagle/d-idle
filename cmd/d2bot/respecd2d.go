@@ -27,8 +27,9 @@ import (
 // V live (lab d2d, hidden slot, 2026-12-04): see docs/probes/respec-verb-2026-12-04.md for what ran; the lines marked there U did not.
 
 const (
-	respecLineText   = "reset" // "Reset Stat/Skill Points", Akara's fourth line while the token is open
-	respecYesText    = "yes"   // the confirm menu (string 0xd49)
+	respecLineText = "reset" // "Reset Stat/Skill Points", Akara's fourth line while the token is open
+	// The confirm menu (V live, probe doc): header "Reset Stat/Skill Points" (string 0x2ba0), the confirm line "ok" (0xd49) and
+	// "cancel" (0xd48). The English text is "ok", not "Yes"; "yes" is kept for a localized build. Exact match, never contains.
 	respecMenuWait   = 4 * time.Second
 	respecSpendCap   = 400 // design 3.2 step 5: about 400 actions or 8 minutes, whichever comes first
 	respecSpendLimit = 8 * time.Minute
@@ -125,28 +126,62 @@ func (a *akaraD2D) PickRespecLine(ctx context.Context) error {
 	if !ok {
 		return bot.ErrNoRespecLine
 	}
+	return a.choose(ctx, l)
+}
+
+// choose presses a dialog line the way the game does for a click on it. `menu choose` is the d2d verb for that (the same branch
+// the click takes, no pointer, V live: a hover click at the Akara lines did not take on the lab build, see the probe doc); the
+// pointer click is the fallback when the verb is missing.
+func (a *akaraD2D) choose(ctx context.Context, l d2dctl.MenuLine) error {
+	err := a.C.MenuChoose(ctx, l.Text)
+	if err == nil {
+		return nil
+	}
 	return a.C.HoverClick(ctx, l.X, l.Y, false)
 }
 
-// Confirm picks Yes in the confirm menu (title 0x2ba0, Yes 0xd49, No 0xd48). It never clicks anything but a line that reads
-// Yes; a menu that does not show one within the wait is an error and nothing is clicked.
+// Confirm picks the confirm line ("ok", string 0xd49) of the confirm menu (title 0x2ba0, cancel 0xd48). It never presses anything but a
+// line that reads exactly ok or yes; a menu that does not show one within the wait is an error and nothing is clicked.
 func (a *akaraD2D) Confirm(ctx context.Context) error {
 	deadline := a.now().Add(respecMenuWait)
+	var seen []string
 	for {
 		m, err := a.C.Menu(ctx)
 		if err == nil {
-			if l, ok := d2dctl.FindLine(m.Items, respecYesText); ok {
-				return a.C.HoverClick(ctx, l.X, l.Y, false)
+			if l, ok := confirmLine(m.Items); ok {
+				return a.choose(ctx, l)
 			}
+			seen = menuTexts(m.Items)
 		}
 		if !a.now().Before(deadline) {
 			if err == nil {
-				err = errors.New("respec: the confirm menu shows no Yes line")
+				err = fmt.Errorf("respec: the confirm menu shows no ok line (lines: %q)", seen)
 			}
 			return err
 		}
 		a.sleep(300 * time.Millisecond)
 	}
+}
+
+// confirmLine finds the confirm line of the respec menu: a non-header line that reads exactly "ok" or "yes". Never "cancel".
+func confirmLine(lines []d2dctl.MenuLine) (d2dctl.MenuLine, bool) {
+	for i, l := range lines {
+		if i == 0 {
+			continue
+		}
+		if t := strings.ToLower(strings.TrimSpace(l.Text)); t == "ok" || t == "yes" {
+			return l, true
+		}
+	}
+	return d2dctl.MenuLine{}, false
+}
+
+func menuTexts(lines []d2dctl.MenuLine) []string {
+	out := make([]string, len(lines))
+	for i, l := range lines {
+		out[i] = l.Text
+	}
+	return out
 }
 
 // ReadBack reads the game: unspent points, base skill levels and quest word 41.
