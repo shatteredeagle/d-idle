@@ -4,6 +4,14 @@
   "pass_rule": "boss killed on 2 of 3 held-out seeds",
   "exploratory": "seed 13 and every seed before the decision are exploratory: tuning may use them, a pass on them never counts",
   "rule": "Nothing is tuned on a held-out seed; a rerun after a fix is exploratory only.",
+  "paladin_recert": {
+    "decided": "2026-12-03 (owner approval)",
+    "seeds": [104, 105, 106],
+    "build": "Paladin",
+    "pass_rule": "Andariel killed on 2 of 3, setup-equipped kit-solid Paladin/T18, accelerated lockstep lab d2d, writes after start 0",
+    "note": "Seeds 101-103 are retired for the Paladin after navfix (103 was used for tuning). Fixed in the repo before the first run; nothing is tuned on them and a rerun after a fix is exploratory only.",
+    "status": "pending"
+  },
   "results": [
     {
       "date": "2026-12-03",
