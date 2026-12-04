@@ -12,7 +12,7 @@ the union of their owns, contracts and own files is allowed, and allow-adr on an
 card is found like the merge step does (tools/sharedgen resolve: card key). A branch with no card has no owns to check (a WARN)
 but the guard paths still fail. Branches that are not agent/* and `main` itself are skipped.
 
-Allowed without being in `owns:`: the card's own file, generated shared files (BACKLOG, CHANGELOG, INDEX, OWNERS, STATUS,
+Allowed without being in `owns:`: the card's own file, a card file this branch adds for one of its own cards, generated shared files (BACKLOG, CHANGELOG, INDEX, OWNERS, STATUS,
 cards.md, live-checks.md, knobs.md) and the branch's backlog/merge-lines file, and every path of the card's `contracts:` list.
 --warn-owns-until DATE turns the owns finding into a WARN before that day (rollout); the ADR guard never softens.
 Stdlib only.
@@ -70,17 +70,32 @@ def list_key(fm, key):
 
 
 def owned(path, patterns):
+    """True when `path` is under one of the owns patterns: an exact file, a directory (with or without the trailing slash),
+    a `dir/**` or glob pattern, or the sibling _test.go of an owned .go file."""
+    if path.endswith("_test.go") and owned(path[: -len("_test.go")] + ".go", patterns):
+        return True
     for p in patterns:
         p = p.strip()
         if not p:
             continue
         if p in (path, path + "/") or (p.endswith("/") and path.startswith(p)):
             return True
+        if not any(c in p for c in "*?[") and path.startswith(p.rstrip("/") + "/"):
+            return True
         if p.endswith("/**") and path.startswith(p[:-2]):
             return True
         if fnmatch.fnmatchcase(path, p.replace("**", "*")):
             return True
     return False
+
+
+def own_new_card(root, f, added, cards):
+    """A card file added by this branch whose `card:` key (or title prefix) is one of the branch's own cards."""
+    if f not in added or not f.startswith("backlog/tasks/") or not os.path.isfile(os.path.join(root, f)):
+        return False
+    fm = front_matter(os.path.join(root, f))
+    m = re.search(r"^card:\s*[\"']?([^\"'\n]+?)[\"']?\s*$", fm, re.M) or re.search(r"^title:\s*[\"']?([^:\"'\n]+):", fm, re.M)
+    return bool(m) and m.group(1).strip() in cards
 
 
 def check(root, base, head, branch, warn_until=None, today=None):
@@ -108,8 +123,10 @@ def check(root, base, head, branch, warn_until=None, today=None):
     names = "+".join(t["card"] or os.path.relpath(t["path"], root) for t in group)
     name = branch.split("/", 1)[-1]
     soft = bool(warn_until) and (today or datetime.date.today()) < datetime.date.fromisoformat(warn_until)
+    added = set(git(root, "diff", "--name-only", "--diff-filter=A", mb, head).splitlines())
+    cards = {t["card"] for t in group if t["card"]}
     for f in changed:
-        if f in GENERATED or f in rels or f == "backlog/merge-lines/%s.txt" % name or owned(f, allowed):
+        if f in GENERATED or f in rels or f == "backlog/merge-lines/%s.txt" % name or owned(f, allowed) or own_new_card(root, f, added, cards):
             continue
         (warns if soft else fails).append("%s: not under owns of %s (%s)" % (f, names, ", ".join(owns) or "no owns"))
     return fails, warns
