@@ -27,7 +27,7 @@ owns:
   - "internal/town/seed_test.go"
 exclusive: []
 contracts: []
-result: "Probe done (V, fork lab d2d, throwaway hero, goto only): town NPCs are monster presets of debug levelmonsters with positions even when their room is not up (acts 2 to 5; Hratli, Jerhyn, Nihlathak are named presets rows of rooms that are up; Larzuk and Anya are in no reply, U). Fix: town.NPCPresets + Act.NPCClasses/Quest data + typed ErrNoNPCPreset, tests on recorded replies of 4 acts; d2dworld call site NOT applied (navbot owns it), patch in docs/probes/townnpc/d2dworld-npc-presets.patch. Uncheated live verify NOT done (no lab slot for 2 hours, patch not applied). Not verified live."
+result: "Probe V; fix NPCPresets (merged); navbot landed the d2dworld call. Uncheated live row on the Mac M4: 0 writes after start, Ormus 255 and Alkor 254 dialogs opened and shop chores done from the preset with an empty unit table, tome quest word done by play; the runner verdict was RED only from a wrong assert of mine (fixed in the row), the green rerun was refused by the Mac capacity guard. Repair and Act 2 not run. Larzuk and Anya (Act 5) park with ErrNoNPCPreset (fork read needed)."
 evidence: "docs/probes/town-npc-presets-2026-12-04.md"
 controls: "claim: town NPC positions are in the level preset reply before rooms are up (label S until read); measured event: debug levelmonsters reply per act town, no rooms-up verb; entry: fresh throwaway hero, debug goto <town> only (position setup, CHEATED position: mechanics only); seeds: 11; judge: runner verdict on the uncheated drill row; can fail: test red on the recorded reply before the fix; rule: pass = NPC found and chore done with writes after start 0"
 ---
