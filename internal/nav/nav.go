@@ -102,30 +102,31 @@ type Navigator struct {
 	Escape func(ctx context.Context) error
 
 	// Hint biases informed exploration toward a point (zero value: none). Set with ExploreToward.
-	hint         *input.Point
-	caution      float64 // multiplier on monster avoidance (1, or 2 during CorpseApproach)
-	wpMu         sync.Mutex
-	wpNew        []int
-	mouthFails   map[mouthKey]mouthFail
-	doorIntent   doorIntent               // the door of the last cut-short door walk (gatedoor.go)
-	doorGoal     input.Point              // the goal of the GoTo in progress, for doorIntent
-	mouthSteps   map[mouthKey][]time.Time // recent step-aways per exit (mouthLoopMax)
-	doorFn       func(class int) bool     // test hook: is this object class a door (default: objects.txt IsDoor)
-	doorLogged   map[[2]int]bool
-	doorApproach map[[2]int]int
-	cm           cellMover           // the controller's fractional move, when it has one (exit.go pushThrough)
-	padsUsed     map[padKey]bool     // teleport pads taken in this game (pads.go)
-	seamsOnce    bool                // the plan in progress may cross diagonal seams (nav.plan)
-	padHops      int                 // pad hops of the walk in progress
-	doorTried    map[d2map.Point]int // gate doors the current ExitTo already opened, by map position (gatedoor.go)
-	mouthLast    mouthKey
-	mouthLastOK  bool
-	goal         input.Point // fixed goal of the GoTo in progress (goalSet): the mouth gate treats exits around it as pockets
-	goalSet      bool
-	wantExit     int // level whose exit tiles ExitTo is deliberately walking onto (0: none)
-	wpLevel      int // level of the last observation and when it was first seen: the waypoint cooldown (waypoint.go)
-	wpSince      time.Time
-	wpClicks     int // interactions and row clicks of the current TakeWaypoint
+	hint          *input.Point
+	caution       float64 // multiplier on monster avoidance (1, or 2 during CorpseApproach)
+	wpMu          sync.Mutex
+	wpNew         []int
+	mouthFails    map[mouthKey]mouthFail
+	doorIntent    doorIntent               // the door of the last cut-short door walk (gatedoor.go)
+	doorGoal      input.Point              // the goal of the GoTo in progress, for doorIntent
+	mouthSteps    map[mouthKey][]time.Time // recent step-aways per exit (mouthLoopMax)
+	doorFn        func(class int) bool     // test hook: is this object class a door (default: objects.txt IsDoor)
+	doorLogged    map[[2]int]bool
+	doorMapLogged bool // the grid around a gate door was logged once (smithfix diagnosis)
+	doorApproach  map[[2]int]int
+	cm            cellMover           // the controller's fractional move, when it has one (exit.go pushThrough)
+	padsUsed      map[padKey]bool     // teleport pads taken in this game (pads.go)
+	seamsOnce     bool                // the plan in progress may cross diagonal seams (nav.plan)
+	padHops       int                 // pad hops of the walk in progress
+	doorTried     map[d2map.Point]int // gate doors the current ExitTo already opened, by map position (gatedoor.go)
+	mouthLast     mouthKey
+	mouthLastOK   bool
+	goal          input.Point // fixed goal of the GoTo in progress (goalSet): the mouth gate treats exits around it as pockets
+	goalSet       bool
+	wantExit      int // level whose exit tiles ExitTo is deliberately walking onto (0: none)
+	wpLevel       int // level of the last observation and when it was first seen: the waypoint cooldown (waypoint.go)
+	wpSince       time.Time
+	wpClicks      int // interactions and row clicks of the current TakeWaypoint
 
 	e          *env.Env
 	w          worldSource

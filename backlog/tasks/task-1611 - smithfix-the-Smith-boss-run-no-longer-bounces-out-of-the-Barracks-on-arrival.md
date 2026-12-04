@@ -23,6 +23,7 @@ owns:
   - "internal/combat/fighter.go"
   - "internal/combat/offlevel_test.go"
   - "internal/combat/fight.go"
+  - "internal/d2dworld/world.go"
   - "cmd/d2scenario/tap.go"
   - "cmd/d2scenario/tap_test.go"
   - "cmd/d2scenario/run.go"

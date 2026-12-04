@@ -100,6 +100,14 @@ func (n *Navigator) useDoorAt(ctx context.Context, o *obs, at input.Point, level
 	if err != nil && !errors.Is(err, ErrAlreadyThere) && (oerr != nil || dist(cur.pos, at) > 8) {
 		// a walk onto the door's own blocked cell ends stuck beside it, which is close enough to use it
 		n.log.Info("nav: could not reach the gate door", "err", err)
+		if cur != nil && cur.lm != nil && cur.lm.Grid != nil && !n.doorMapLogged {
+			// diagnosis (card smithfix): the grid around the door, the walk's start and its end, once per game; the Gate
+			// crossing bounce had no map to read the corridor from
+			n.doorMapLogged = true
+			r := d2map.Rect{X: max(at.X-30, cur.lm.Rect.X), Y: max(at.Y-15, cur.lm.Rect.Y), W: 70, H: 30}
+			n.log.Info("nav: grid around the gate door", "level", cur.level, "rect", r, "door", at, "end", cur.pos, "start", o.pos, "rectOfLevel", cur.lm.Rect,
+				"ascii", "\n"+cur.lm.Grid.ASCII(r, map[d2map.Point]rune{{X: at.X, Y: at.Y}: 'D', {X: cur.pos.X, Y: cur.pos.Y}: 'E', {X: o.pos.X, Y: o.pos.Y}: 'S'}))
+		}
 		return true // tried: the counter above bounds the retries, the caller observes again
 	}
 	n.doorIntent = doorIntent{} // arrived: the door is used now
