@@ -20,12 +20,13 @@ owns:
   - "docs/process/labels-and-claims.md"
   - "GLOSSARY.md"
   - "docs/decisions.md"
-  - "data/seeds"
-  - "data/darklaunch"
+  - "data/seeds/"
+  - "data/darklaunch/"
   - "data/darklaunch-cap.json"
   - "docs/process/dark-launch.md"
 exclusive: []
 contracts: []
+result: "Labels page, SOLID glossary forms, held-out seed register with check.py, decisions line, dark-launch cap 6 (4 dark rows plus 2), graduate_by 2026-12-10 on the 10 enabled rows. Docs and data only, not verified live."
 ---
 
 ## Description
