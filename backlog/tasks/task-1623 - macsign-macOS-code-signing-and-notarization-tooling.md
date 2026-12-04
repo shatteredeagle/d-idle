@@ -1,10 +1,11 @@
 ---
 id: TASK-1623
 title: 'macsign: macOS code signing and notarization tooling'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T16:08:00Z'
+updated_date: '2026-12-04T16:33:00Z'
 labels:
   - ops
   - chore
