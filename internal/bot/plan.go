@@ -122,11 +122,14 @@ type Plan struct {
 	// ClassSteps are the farm steps of the active level plan v3 classes (levelplan-<difficulty>.json), by difficulty
 	// and lowercased class; Pick uses them for PickOptions.Class instead of Steps (docs/levelplan3.md).
 	ClassSteps map[string]map[string][]Step
-	Runs       map[string]Run // by normalised key
-	Waypoints  map[int]bool   // area ids with a waypoint
-	Towns      map[int]int    // act (1-based) -> town area id
-	Warnings   []string       // entries that were skipped or odd
-	byName     map[string]int
+	// FreshXP is the fresh_xp_ratio of each class row of levelplan-<difficulty>.json (even a review-only one), by
+	// difficulty and lowercased class; see Pick.
+	FreshXP   map[string]map[string]float64
+	Runs      map[string]Run // by normalised key
+	Waypoints map[int]bool   // area ids with a waypoint
+	Towns     map[int]int    // act (1-based) -> town area id
+	Warnings  []string       // entries that were skipped or odd
+	byName    map[string]int
 }
 
 // LoadPlan reads areas.json, runs.json and progression-<difficulty>.json from dir, falling back per file to the
@@ -134,7 +137,7 @@ type Plan struct {
 // aliases are accepted and malformed entries are skipped with a warning rather than failing the load.
 func LoadPlan(dir string) (*Plan, error) {
 	p := &Plan{
-		Areas: map[int]AreaInfo{}, Steps: map[string][]Step{}, ClassSteps: map[string]map[string][]Step{}, Runs: map[string]Run{},
+		Areas: map[int]AreaInfo{}, Steps: map[string][]Step{}, ClassSteps: map[string]map[string][]Step{}, FreshXP: map[string]map[string]float64{}, Runs: map[string]Run{},
 		Waypoints: map[int]bool{}, Towns: map[int]int{}, byName: map[string]int{},
 	}
 	read := func(name string) ([]byte, error) {
@@ -341,7 +344,11 @@ func (p *Plan) parseLevelPlan(diff string, b []byte) error {
 		return err
 	}
 	byClass := map[string][]Step{}
+	fresh := map[string]float64{}
 	for name, c := range lp.Classes {
+		if c.FreshXPRatio > 0 {
+			fresh[name] = c.FreshXPRatio
+		}
 		if !c.Active {
 			continue
 		}
@@ -353,6 +360,7 @@ func (p *Plan) parseLevelPlan(diff string, b []byte) error {
 		}
 	}
 	p.ClassSteps[diff] = byClass
+	p.FreshXP[diff] = fresh
 	return nil
 }
 
@@ -509,8 +517,12 @@ func (p *Plan) Pick(diff string, level int, o PickOptions) (Step, bool) {
 		free.Exclude, free.Cleared, free.Floor, free.XP = nil, nil, 0, nil
 		if pref, ok := p.Pick(diff, level, free); ok && o.Exclude[pref.Area] {
 			xpFallback = true
-			if st, ok := p.pickByXP(diff, level, o); ok {
+			st, ok, refused := p.pickByXP(diff, level, o)
+			if ok {
 				return st, true
+			}
+			if refused {
+				return Step{}, false
 			}
 		}
 	}
@@ -576,7 +588,7 @@ func (p *Plan) eligible(diff string, level int, o PickOptions, xpFallback bool) 
 // pickByXP is the fallback of Pick: among the eligible steps whose window holds the level (else all that the level may
 // enter) the one with the best XP per kill; ties go to the later step. ok is false when nothing is eligible; the
 // Floor rule of Pick still applies to a step past its window.
-func (p *Plan) pickByXP(diff string, level int, o PickOptions) (Step, bool) {
+func (p *Plan) pickByXP(diff string, level int, o PickOptions) (st Step, ok, refused bool) {
 	var inWin, entered []Step
 	for _, s := range p.stepsFor(diff, o.Class) {
 		if p.IsTown(s.Area) || o.Exclude[s.Area] || (s.KitLvl > level && !o.FullKit) || (s.FallbackKit && !o.FullKit) || (o.Acts != nil && !o.Acts[p.Act(s.Area)]) || s.entry(o)+o.Margin > level {
@@ -592,7 +604,7 @@ func (p *Plan) pickByXP(diff string, level int, o PickOptions) (Step, bool) {
 		pool = entered
 	}
 	if len(pool) == 0 {
-		return Step{}, false
+		return Step{}, false, false
 	}
 	best, bestXP := Step{}, -1.0
 	for _, s := range pool {
@@ -601,12 +613,35 @@ func (p *Plan) pickByXP(diff string, level int, o PickOptions) (Step, bool) {
 		}
 	}
 	if bestXP < 0 {
-		return Step{}, false // no estimate for any step: the caller keeps the plan order
+		return Step{}, false, false // no estimate for any step: the caller keeps the plan order
 	}
 	if len(inWin) == 0 && o.Floor > 0 && level-best.LeaveLvl > o.Floor && p.windowExcluded(diff, level, o) {
-		return Step{}, false
+		return Step{}, false, false
 	}
-	return best, true
+	if p.freshBeatsFallback(diff, level, o, bestXP) {
+		return Step{}, false, true
+	}
+	return best, true, false
+}
+
+// freshBeatsFallback reports whether a fresh game is worth more than the best open field (XP per kill bestXP): the
+// class row's fresh_xp_ratio is set and bestXP is under that share of the best field that is cleared in this game and
+// still in its window (a fresh game refills it). Only cleared fields count, never guarded or avoided ones: a fresh
+// game does not open a closed road. Without an estimate for a cleared field the plan order stands.
+func (p *Plan) freshBeatsFallback(diff string, level int, o PickOptions, bestXP float64) bool {
+	ratio := p.FreshXP[diff][o.Class]
+	if ratio <= 0 || o.Cleared == nil {
+		return false
+	}
+	ref := 0.0
+	for _, s := range p.stepsFor(diff, o.Class) {
+		if !o.Cleared[s.Area] || p.IsTown(s.Area) || o.Acts != nil && !o.Acts[p.Act(s.Area)] ||
+			s.entry(o)+o.Margin > level || level > s.LeaveLvl+max(o.Slack, o.Floor) {
+			continue
+		}
+		ref = max(ref, o.XP(s))
+	}
+	return ref > 0 && bestXP < ratio*ref
 }
 
 // earlyGap is how many levels below its entry level a step is refused when a cleared step still covers the character.

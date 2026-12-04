@@ -59,6 +59,7 @@
   "sorceress": {
    "active": false,
    "build": "sorceress_normal30",
+   "fresh_xp_ratio": 0.5,
    "tag": "U: entries are today's caster rows of progression-normal.json (the caster survival model is not traced); only the XP-table changes are applied.",
    "slices": [
     {"id": "blood_moor", "kind": "farm", "areas": [2], "entry": 1, "exit": 4, "way_in": "walk", "why": "today's row"},

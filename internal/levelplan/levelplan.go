@@ -53,11 +53,14 @@ func (s Slice) EntryFor(merc bool) int {
 
 // ClassPlan is the plan of one class.
 type ClassPlan struct {
-	Class  string  `json:"-"`
-	Active bool    `json:"active"`
-	Build  string  `json:"build"`
-	Tag    string  `json:"tag"`
-	Slices []Slice `json:"slices"`
+	Class  string `json:"-"`
+	Active bool   `json:"active"`
+	Build  string `json:"build"`
+	Tag    string `json:"tag"`
+	// FreshXPRatio (0 = off) is the share of the best cleared in-window field's XP per kill below which the picker starts
+	// a fresh game (which refills the cleared fields) instead of farming a poorer open one. Read for review-only plans too.
+	FreshXPRatio float64 `json:"fresh_xp_ratio,omitempty"`
+	Slices       []Slice `json:"slices"`
 }
 
 // Farms are the farm slices in plan order.
@@ -189,6 +192,9 @@ func Parse(b []byte, r Refs) (*Plan, error) {
 func (c *ClassPlan) validate(r Refs) error {
 	if c.Build == "" {
 		return fmt.Errorf("no build")
+	}
+	if c.FreshXPRatio < 0 || c.FreshXPRatio > 1 {
+		return fmt.Errorf("fresh_xp_ratio %v outside 0..1", c.FreshXPRatio)
 	}
 	ids := map[string]bool{}
 	var farms []Slice
