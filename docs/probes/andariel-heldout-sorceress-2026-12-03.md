@@ -16,5 +16,8 @@
   - (c) Drop `torso` from the Sorceress caster row in `actgates.json`: a gate-policy change that needs the owner's approval; the F3 note in the file says the torso entry came from a proof hero that stood at clvl 23 with an empty torso slot. Not done; one-line change (`"torso": false` on the `sorceress` row), and the Paladin row is untouched.
 - Also check before any option: the gate wants `potions: 6`. The tier kit gives 3 antidotes; healing potions come from the hero's own belt (U whether 6 are present at the start of the official run).
 
+## 1c. Gate probe result (V, throwaway row `loadout.sorcheld-gate`, seed 330, 12 virtual minutes, clvl 20 clone, rev 3 kit, writes after start 0)
+Bot log: `act gate unmet: the board holds the boss back quest=sisters_to_the_slaughter short="gate_torso: have no body armour on; gate_potions: carry 3 healing potions of the 6 the boss wants; gate_level: are 1 under the level 21 the bot wants to attempt the boss alone"`, then (potions met later) `gate_torso` and `gate_level` remained. `quest auto-started ... sisters_to_the_slaughter` count 0, `boss run` count 0, `act gate met` never. Confirmed: with an empty torso the Andariel quest never starts, whatever the level. The level gate (21 without a merc) also holds at clvl 20, so the clvl 21 clone stays necessary under every option.
+
 ## 2. Verdict
 Pending. Fill sections: per-seed table (Andariel killed, hero state, writes after start), split table from `d2splits compare`, deaths, potions, time to kill, mana and kite problems, cause of any failure.
