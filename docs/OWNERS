@@ -155,13 +155,8 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
-docs/adr/0012-milestones-and-wip-limit.md  credit-runner  govleft
 docs/away-drill.md  live-agent  awaydrill
-docs/backlog-howto.md  credit-runner  govleft
-docs/ci.md  credit-runner  govleft
 docs/contracts/decision-queue.md  credit-runner  qqueue
-docs/contracts/public-split.md  credit-runner  govleft
-docs/decisions.md  credit-runner  govleft
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
@@ -215,8 +210,6 @@ docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
-docs/process/hooks.md  credit-runner  govleft
-docs/process/outside-prs.md  credit-runner  govleft
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesign
 docs/research/design-brief-v1.md  credit-runner  designbrief
@@ -251,13 +244,7 @@ internal/fidvendor  live-agent  fidprobe-vendor
 internal/plandata/  credit-runner  amazonbow
 internal/power/  credit-runner  dlv-cleanup
 internal/watch/web/update.js  credit-runner  updwire
-tools/backlog/check.py  credit-runner  govleft
-tools/backlog/new_task.py  credit-runner  govleft
-tools/backlog/test_check.py  credit-runner  govleft
-tools/backlog/test_new_task.py  credit-runner  govleft
 tools/ci/  credit-runner  dlv-cleanup
-tools/hooks  credit-runner  govleft
-tools/install-hooks.sh  credit-runner  govleft
 tools/provingground/  credit-runner  palproof5
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
@@ -287,6 +274,5 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
-tools/session-brief.sh  credit-runner  govleft
 tools/tester-pack.sh  credit-runner  testerpack
 # END GENERATED OWNERS

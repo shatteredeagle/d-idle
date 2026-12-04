@@ -1,10 +1,13 @@
 ---
 id: TASK-1604
-title: 'govleft: governance leftovers (WIP cap note, drop pre-push hook, drop Size and d2d-area enforcement)'
-status: Proposed
+title: >-
+  govleft: governance leftovers (WIP cap note, drop pre-push hook, drop Size and
+  d2d-area enforcement)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T02:50:00Z'
+updated_date: '2026-12-04T03:42:00Z'
 labels:
   - ops
   - chore
