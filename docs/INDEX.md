@@ -1277,6 +1277,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [darklaunch-ready-town-quests-vault-2026-12-03.md](probes/darklaunch-ready-town-quests-vault-2026-12-03.md): Dark-launch readiness test: town.plan, quests.stepExec, loot.vaultTabs, items.advisor (card readytown,... (status: current (TASK-1602). Test and report only: no default, knob row or data file was changed. Owner approved...)
 - [deploy-cockpit-2026-11-15.md](probes/deploy-cockpit-2026-11-15.md): Deploy record: cockpit UI to the sandbox, 2026-11-15 (status: record. Task TASK-490. Tags: V = verified in this run (command named), U = not verified.)
 - [devp8-2026-11-15.md](probes/devp8-2026-11-15.md): Sandbox image devp8: hero stats and merc item verbs (2026-11-15) (status: result record, deployed. Tags: V = run and seen (command named), S = read, U = unverified. Task: TASK-516....)
+- [doors-verb-2026-12-04.md](probes/doors-verb-2026-12-04.md): The fork verb `debug doors`, and what it answered about the Cathedral door (2026-12-04) (status: current (card doorsverb, TASK-1702). Tags: V = seen live or by a test this session (how is named), S =...)
 - [drill-zip-2026-11-14.md](probes/drill-zip-2026-11-14.md): Friend pack 0.1.1 drilled on the user's original install zip (2026-11-14) (status: RUN 2026-11-14 on the worker host. Tags: V = run and output seen, S = read in the source or docs, U = not...)
 
 `probes/drills/`

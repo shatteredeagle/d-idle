@@ -205,14 +205,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 12102965e 12-04 17:50 `Merge agent/doorsverb: Merge branch 'main' into doorsverb` (doorsverb)
+- cf8c7bd9e 12-04 17:48 `Merge branch 'main' into doorsverb` (-)
+- b794cd679 12-04 17:46 `Merge remote-tracking branch 'origin/main' into agent/doorsverb` (-)
 - b51669d31 12-04 17:36 `Merge agent/navbot: Merge remote-tracking branch 'origin/main' into agent/navbot` (navbot)
 - f1a2d89e6 12-04 17:32 `Merge remote-tracking branch 'origin/main' into agent/navbot` (-)
 - f78877beb 12-04 17:22 `Merge agent/bossbehaviour: Merge remote-tracking branch 'origin/main' into agent/bossbehaviour` (bossbehaviour)
 - a00b6377b 12-04 17:18 `Merge remote-tracking branch 'origin/main' into agent/bossbehaviour` (-)
 - 0b5d691c0 12-04 17:17 `Merge agent/seedtwin: Merge remote-tracking branch 'origin/main' into agent/seedtwin` (seedtwin)
 - 2182be14a 12-04 17:13 `Merge remote-tracking branch 'origin/main' into agent/seedtwin` (-)
-- 467d05cd3 12-04 16:49 `Merge agent/fighttrace: Merge remote-tracking branch 'origin/main' into agent/fighttrace` (fighttrace)
-- 9f6aa3e1d 12-04 16:43 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
-- c4ef572be 12-04 16:29 `Merge branch 'main' into fighttrace` (-)
-- f9dfaaaa8 12-04 16:23 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
+- 533b255dc 12-04 17:05 `Merge origin/main into agent/doorsverb` (-)
 <!-- statusgen:end -->
