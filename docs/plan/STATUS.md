@@ -100,6 +100,7 @@
 | earnedsorc | queued | - | `data/seeds/heldout.json`<br>`docs/probes/earned-sorceress-andariel-2026-12-04.md`<br>`docs/probes/test-characters.md` | - |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
+| clips | proposed | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | officialrows | proposed | - | `cmd/d2scenario/official.go`<br>`cmd/d2scenario/official_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/seed.go`<br>`cmd/d2scenario/stop.go`<br>`cmd/d2scenario/main.go`<br>`internal/scenario/official.go`<br>`internal/scenario/officialguard.go`<br>`internal/scenario/official_test.go`<br>`internal/scenario/bossquests.json`<br>`internal/scenario/result.go`<br>`internal/scenario/geartier.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`data/gearTiers/paladin.json`<br>`data/gearTiers/sorceress.json`<br>`tools/provingground/scenarios/official.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/official-rows.md` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -202,6 +203,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9327afef5 12-04 13:34 `Merge agent/clips: Merge branch 'main' into clips` (clips)
+- c3ac4582c 12-04 13:29 `Merge branch 'main' into clips` (-)
+- 096bd0a4e 12-04 13:28 `Merge remote-tracking branch 'origin/main' into agent/clips` (-)
 - 999854946 12-04 13:27 `Merge agent/officialrows: Merge remote-tracking branch 'origin/main' into agent/officialrows` (officialrows)
 - fc0b35775 12-04 13:20 `Merge remote-tracking branch 'origin/main' into agent/officialrows` (-)
 - 2983ff2e4 12-04 13:15 `Merge agent/testrules: Merge branch 'main' into testrules` (testrules)
@@ -209,7 +213,4 @@
 - 9fbd83183 12-04 13:09 `Merge agent/earnedsorc: Merge branch 'main' into earnedsorc` (earnedsorc)
 - ee8aa92d3 12-04 13:05 `Merge branch 'main' into earnedsorc` (-)
 - c53f3a052 12-04 13:04 `Merge remote-tracking branch 'origin/main' into agent/testrules` (-)
-- ed4bca11d 12-04 12:58 `Merge origin/main into earnedsorc (heldout.json: keep both entries)` (earnedsorc)
-- f804b6a26 12-04 12:55 `Merge agent/testreview: Merge branch 'main' into testreview` (testreview)
-- 82f482ff3 12-04 12:53 `Merge branch 'main' into testreview` (-)
 <!-- statusgen:end -->
