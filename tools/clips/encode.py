@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Encode one clipstap frame directory into an mp4 with a text strip (card clips).
 
-usage: encode.py FRAMEDIR OUT.mp4 LABEL [--fps 10] [--lead 75]
+usage: encode.py FRAMEDIR OUT.mp4 LABEL [--fps 5] [--lead 75]
 Window: LEAD frames before the boss first loses life up to 35 frames after the hero or the boss reaches 0 life (stride 5 ticks =
-0.2 s virtual; at 10 fps it plays at 2x). The strip shows LABEL, the virtual fight time and the raw hero state.
+0.2 s virtual; at 5 fps it plays at 1x). The strip shows LABEL, the virtual fight time and the raw hero state.
 Needs Pillow and ffmpeg (both on the worker host). Deletes nothing.
 """
 import json, os, re, subprocess, sys, tempfile
@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 def main():
     a = sys.argv[1:]
-    fps = 10
+    fps = 5
     lead, tail = 75, 35
     if "--fps" in a:
         i = a.index("--fps"); fps = int(a[i + 1]); del a[i:i + 2]
