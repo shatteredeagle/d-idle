@@ -19,14 +19,13 @@ verified: U
 owns:
   - "cmd/clipstap/main.go"
   - "docs/research/andariel-fight-anatomy-2026-12-04.md"
-  - "instance:i0"
 contracts: []
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: the owner asked why clvl about 20 seems needed for Andariel (monster level 12) and wants watchable clips. Done when: 8 clips (Paladin and Sorceress, clvl 14/16/18/20) plus the anatomy doc with numbers.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
