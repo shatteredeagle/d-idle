@@ -22,7 +22,7 @@
   <key>EnvironmentVariables</key>
   <dict>
     <key>SWEEP_ROOT</key>
-    <string>/Users/REPLACE_ME/didle-sweeps/out</string>
+    <string>REPLACE_WITH_THE_LAB_USER_HOME/didle-sweeps/out</string>
     <key>SWEEP_NICE</key>
     <string>19</string>
   </dict>
@@ -40,8 +40,8 @@
   <key>ProcessType</key>
   <string>Background</string>
   <key>StandardOutPath</key>
-  <string>/Users/REPLACE_ME/didle-sweeps/nightly.log</string>
+  <string>REPLACE_WITH_THE_LAB_USER_HOME/didle-sweeps/nightly.log</string>
   <key>StandardErrorPath</key>
-  <string>/Users/REPLACE_ME/didle-sweeps/nightly.log</string>
+  <string>REPLACE_WITH_THE_LAB_USER_HOME/didle-sweeps/nightly.log</string>
 </dict>
 </plist>
