@@ -190,7 +190,7 @@ Run the binary by absolute path or from PATH once the user installs it; never fr
 backlog task create "<card-id>: <what>" -s Proposed -l bot -l bug -a credit-runner --priority medium --ac "first step" --ac "second step"
 backlog task edit 12 -s "In Progress"            # status (must be one of config.yml)
 backlog task edit 12 --check-ac 2                # tick criterion 2
-backlog task edit 12 --add-label d2d-skills
+backlog task edit 12 --add-label soak
 backlog task edit 12 --dep 3                     # on create: --dep TASK-3
 backlog task list --plain                        # grouped by status
 backlog task list -s "In Progress" -l d2d --plain

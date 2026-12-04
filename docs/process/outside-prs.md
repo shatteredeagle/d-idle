@@ -7,7 +7,7 @@ Contributors are friends and their AI agents, working from forks, on docs and sm
 ## 1. What already protects the repo (V)
 - `.github/workflows/ci.yml` runs on `pull_request`. For a PR from a fork GitHub gives that run a read-only token and NO repository secrets (S), so a hostile PR cannot read `ANTHROPIC_API_KEY` or the Discord webhook through CI. The `checks` job runs changecheck, leakcheck, the hygiene check and the gamecode guard; `test` is skipped for docs-only changes.
 - `.github/workflows/pr-review.yml` (API review) runs only when the PR head repo is this repo AND the actor is the owner (V, in its `if:`). Outside PRs never spend the credit. Keep it that way ([api-credits.md](api-credits.md)).
-- `tools/hooks` (pre-push, install with `tools/install-hooks.sh`) only run on the maintainer's machines; they do not protect against a PR.
+- Local git hooks only run on the maintainer's machines; they do not protect against a PR.
 
 ## 2. Proposed gate
 1. **Branch protection on `main`** (maintainer, Settings, Branches; S): require status checks `checks` and `test` before merging a pull request, require branches to be up to date, require conversation resolution, no force pushes. Do NOT enable "include administrators" and do not require reviews: the owner keeps direct pushes and merges as today (admins bypass), while a merge button on an outside PR stays red until the checks are green. A PR from a fork still needs the maintainer to approve the first workflow run for a first-time contributor (S, Settings, Actions, "Approval for running fork pull request workflows": choose "Require approval for first-time contributors" or stricter).

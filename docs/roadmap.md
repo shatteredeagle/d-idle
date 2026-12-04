@@ -88,7 +88,7 @@ Launch order; one agent, <= 2 h each. `proposed` = launchable now (OWNERS lines 
 
 ## 5. Operating rhythm (proposal; text in docs/process/dispatcher-brief-proposed.md)
 
-- **WIP limit 3 implementation agents** (2 on the current milestone's critical path, 1 side lane: upstream replies, stream, process), plus read-only agents (SME, observer, reviewer) as needed. Why 3: the merge checklist is the throughput limit (one coordinator, whole-repo test per merge); 4 d2d slots give each live agent one slot and keep one for the livestream soak.
+- **WIP limit 3 implementation agents** (SUPERSEDED 2026-12-03: no agent cap, keep at least 3 running; limits are Orion capacity checks and merge queue depth, docs/process/coordinator-efficiency.md) (2 on the current milestone's critical path, 1 side lane: upstream replies, stream, process), plus read-only agents (SME, observer, reviewer) as needed. Why 3: the merge checklist is the throughput limit (one coordinator, whole-repo test per merge); 4 d2d slots give each live agent one slot and keep one for the livestream soak.
 - **Every job maps to a milestone card or is a bug fix with a finding** (a log line, a failing test or a soak anomaly cited in the proposal, and a scenario test that asserts the end state). No card, no agent.
 - **Tick** (every 2 hours or at a merge): read the current milestone's exit criterion and its number, pick the next card in the launch order, promote deferred cards whose dependency merged, janitor duty (process-hygiene spec), `changecheck status -write`, nothing else.
 - **Weekly review** (the user, 20 minutes): the milestone table with the current number per exit criterion; cards archived per milestone; the decisions list; what to stop.

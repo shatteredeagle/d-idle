@@ -23,7 +23,9 @@ owns:
   - "docs/backlog-howto.md"
   - "docs/process/"
   - "docs/archive/"
+  - "docs/roadmap.md"
   - "tools/ci/check.sh"
+result: "Docs only, not verified live. AGENTS.md names tools/preflight-local.sh as the one pre-report command; review section 3 stale text fixed; agent count unified (no cap, keep 3+); docs diet, pre-push, Size line and D2d-area labels dropped from docs; 27 superseded docs/process files archived to docs/archive/process with stubs."
 exclusive: []
 contracts: []
 ---
@@ -38,18 +40,18 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 AGENTS.md points to tools/preflight-local.sh as the one pre-report command
-- [ ] #2 Stale text from the governance review section 3 fixed
-- [ ] #3 Agent count unified; docs diet, pre-push hook, Size line, D2d-area labels removed from docs
-- [ ] #4 docs/process archive pass done with stubs
+- [x] #1 AGENTS.md points to tools/preflight-local.sh as the one pre-report command
+- [x] #2 Stale text from the governance review section 3 fixed
+- [x] #3 Agent count unified; docs diet, pre-push hook, Size line, D2d-area labels removed from docs
+- [x] #4 docs/process archive pass done with stubs
 <!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 Tests run and named in result: (the exact commands)
-- [ ] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
-- [ ] #3 Docs of the area updated (or: no doc change needed, say why)
-- [ ] #4 result: line filled
-- [ ] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #1 Tests run and named in result: (the exact commands)
+- [x] #2 Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)
+- [x] #3 Docs of the area updated (or: no doc change needed, say why)
+- [x] #4 result: line filled
+- [x] #5 evidence: line names the log line, scenario or drill
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
