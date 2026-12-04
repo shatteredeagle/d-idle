@@ -73,6 +73,7 @@ type Rec struct {
 	DoorsPost  []d2dctl.ObjectPreset  // after rooms up
 	ObjList    []string               // debug objectlist, raw, after rooms up
 	NearbyUp   string                 // nearby after the rooms were up
+	UpLevel    int                    // the level debug level named when the grid after rooms up was read (must be Level)
 	Secs       float64
 }
 
@@ -154,7 +155,9 @@ func collect(args []string) error {
 		if _, err := os.Stat(filepath.Join(dir, fmt.Sprintf("L%d.json.gz", n))); err == nil {
 			a := len(readRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-arrival.txt.gz", n))))
 			u := len(readRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-up.txt.gz", n))))
-			if a > 0 && a == u {
+			var old Rec
+			readGz(filepath.Join(dir, fmt.Sprintf("L%d.json.gz", n)), &old)
+			if a > 0 && a == u && (len(old.Edges) == 0 || old.UpLevel == n) {
 				continue // a resumed run; a record whose grid after rooms up was cut short is taken again
 			}
 		}
@@ -268,9 +271,15 @@ func visit(ctx context.Context, c *d2dctl.Client, seed, n int, truth map[int]Lvl
 		probe(ctx, c, &e)
 		rec.Edges = append(rec.Edges, e)
 	}
-	// rooms up: the cells that change when every room is built (SETUP verb, a writer)
+	// rooms up: the cells that change when every room is built (SETUP verb, a writer). The warps beside the edges may have
+	// carried the hero into the neighbour: stand in this level again first, and say which level the grids are of.
+	c.Do(ctx, fmt.Sprintf("debug goto %d", n))
+	time.Sleep(time.Second)
 	c.Do(ctx, "debug rooms up")
 	time.Sleep(2 * time.Second)
+	if li, err := c.Level(ctx); err == nil {
+		rec.UpLevel = li.ID
+	}
 	nArr := len(readRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-arrival.txt.gz", n))))
 	for try := 0; try < 6; try++ {
 		rows, err := c.Grid(ctx, 5)

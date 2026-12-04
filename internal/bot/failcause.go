@@ -13,13 +13,13 @@ import (
 type failCause int
 
 const (
-	causeNone   failCause = iota
-	causeOther            // anything not listed below
-	causeNoExit           // nav.ErrNoExit: no known way out of the level toward the wanted one
-	causeNoPath           // nav.ErrNoPath: a goal on this level cannot be reached (not an empty path)
-	causeStuck            // nav.ErrStuck: the walk made no progress
-	causeBlocked          // nav.ErrBlockedByObjects: barrels or the like seal the way and could not be broken
-	causeFarSide          // nav.ErrFarSideDoor: the gap is a door that belongs to the neighbour level and is shut
+	causeNone    failCause = iota
+	causeOther             // anything not listed below
+	causeNoExit            // nav.ErrNoExit: no known way out of the level toward the wanted one
+	causeNoPath            // nav.ErrNoPath: a goal on this level cannot be reached (not an empty path)
+	causeStuck             // nav.ErrStuck: the walk made no progress
+	causeBlocked           // nav.ErrBlockedByObjects: barrels or the like seal the way and could not be broken
+	causeFarSide           // nav.ErrFarSideDoor: the gap is a door that belongs to the neighbour level and is shut
 )
 
 func (c failCause) String() string {

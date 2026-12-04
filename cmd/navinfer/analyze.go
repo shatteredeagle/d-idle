@@ -293,7 +293,7 @@ func analyzeRec(rec *Rec, truth map[int]Lvl, dir string) *Tally {
 	}
 	arr := readRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-arrival.txt.gz", rec.Level)))
 	up := readRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-up.txt.gz", rec.Level)))
-	if len(arr) == 0 || len(up) != len(arr) {
+	if len(arr) == 0 || len(up) != len(arr) || rec.UpLevel != rec.Level && len(rec.Edges) > 0 {
 		return t // the grid after rooms up was cut short (the collector retries; an old record may still have it)
 	}
 	for y := range arr {
