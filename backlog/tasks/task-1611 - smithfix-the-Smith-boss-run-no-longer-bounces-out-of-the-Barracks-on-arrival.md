@@ -18,6 +18,10 @@ lane: next
 verify: live
 owns:
   - "internal/nav/mouthgate.go"
+  - "internal/nav/offlevel_test.go"
+  - "internal/combat/target.go"
+  - "internal/combat/fighter.go"
+  - "internal/combat/offlevel_test.go"
   - "internal/combat/fight.go"
   - "internal/combat/reach.go"
   - "docs/probes/smithfix-2026-12-03.md"
