@@ -55,11 +55,13 @@ func TestActGateUnknownNamesIt(t *testing.T) {
 	}
 }
 
-// Paladin 15/14 needs the retreat on; off, the gate falls to the safe number of the arena sweep. The Sorceress row (20 with
-// a merc, 21 without) does not read the retreat.
+// Paladin 15/14 needs the retreat on; off, the gate falls to the safe number of the arena sweep. The Sorceress row (18 with
+// or without a merc since 2026-12-04, owner decision, card sorcfireball) does not read the retreat; the caster archetype
+// row (any other caster) carries the same 18.
 func TestActGateRetreatAndSorceressLevels(t *testing.T) {
 	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
 	sor, _ := ActGateFor(GateAndariel, "normal", "caster", "sorceress")
+	oth, _ := ActGateFor(GateAndariel, "normal", "caster", "necromancer")
 	kit := ActHero{Potions: 6, Torso: true}
 	for _, c := range []struct {
 		name  string
@@ -74,10 +76,12 @@ func TestActGateRetreatAndSorceressLevels(t *testing.T) {
 		{"paladin 15 retreat off", pal, 15, false, false, false},
 		{"paladin 20 merc retreat off", pal, 20, true, false, false},
 		{"paladin 21 retreat off", pal, 21, false, false, true},
-		{"sorceress 19 merc", sor, 19, true, false, false},
-		{"sorceress 20 merc", sor, 20, true, false, true},
-		{"sorceress 20 no merc", sor, 20, false, true, false},
-		{"sorceress 21 no merc", sor, 21, false, false, true},
+		{"sorceress 17 merc", sor, 17, true, false, false},
+		{"sorceress 18 merc", sor, 18, true, false, true},
+		{"sorceress 17 no merc", sor, 17, false, true, false},
+		{"sorceress 18 no merc retreat off", sor, 18, false, false, true},
+		{"other caster 17", oth, 17, false, false, false},
+		{"other caster 18 merc", oth, 18, true, false, true},
 	} {
 		h := kit
 		h.Level, h.MercAlive, h.RetreatOn = c.lvl, c.merc, c.retr
