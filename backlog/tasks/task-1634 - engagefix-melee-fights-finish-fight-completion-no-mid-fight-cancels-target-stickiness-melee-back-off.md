@@ -30,6 +30,7 @@ owns:
   - "internal/combat/fight.go"
   - "internal/combat/commit.go"
   - "internal/combat/commit_test.go"
+  - "internal/combat/palprobe_test.go"
   - "internal/combat/classdata.go"
   - "internal/combat/classdata/profiles.json"
   - "internal/env/tuning_bot.go"

@@ -99,7 +99,7 @@ func (f *Fighter) IgnoredTargets() []Ignored {
 }
 
 // ForgetIgnored clears the memory (the bot calls it when it changes area).
-func (f *Fighter) ForgetIgnored() { f.ignores = nil }
+func (f *Fighter) ForgetIgnored() { f.ignores, f.commit = nil, commitState{} }
 
 // ---- line of sight and firing positions ---------------------------------------------------------------
 

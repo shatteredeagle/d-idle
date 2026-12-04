@@ -121,7 +121,10 @@ func Attach(ctx context.Context, e *env.Env, nv *nav.Navigator, ctl *d2dinput.Co
 // (without its pinned-evade guard, which needs d2bot internals).
 func (r *Rig) yield() func(context.Context, []d2.Unit) error {
 	cat := combat.NewCatalog(r.Env.Data)
-	bt := r.Env.Tune.Bot
+	bt := env.DefaultBotTuning()
+	if r.Env.Tune != nil {
+		bt = r.Env.Tune.Bot
+	}
 	return bot.PackYield(bot.YieldDeps{
 		Timeout:     time.Duration(bt.YieldRoundSec) * time.Second,
 		StaleRounds: bt.YieldStaleRounds,

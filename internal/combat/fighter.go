@@ -72,6 +72,7 @@ type Fighter struct {
 	gridFn  func(*d2.Snapshot) (panel.Grid, error) // tests; nil = the data tables
 	sight   func(a, b input.Point) bool            // tests; nil = Sighter or the collision grid
 	ignores map[uint32]ignoreRec
+	commit  commitState // target commitment and requeues (commit.go)
 	rng     *rand.Rand
 
 	keys          map[int]string // skill id -> verified F-key
