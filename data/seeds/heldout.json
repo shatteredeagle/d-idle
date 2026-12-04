@@ -39,6 +39,17 @@
     "outcome": "INFORMATIONAL, stopped by the owner at game minute about 1200 (clvl 18), no Andariel kill, not a gate",
     "evidence": "docs/probes/earned-sorceress-andariel-2026-12-04.md"
   },
+  "earned_paladin": {
+    "decided": "2026-12-04 (coordinator brief, card earnedpal)",
+    "seeds": [411, 412, 413],
+    "track": "earned",
+    "build": "Paladin",
+    "pass_rule": "EARNED track: a fresh uncheated Paladin (no kit, no clone, no setup writes, default build, boss.retreat default, quests.board 1) kills Andariel in Normal; reported per seed, no pass count",
+    "note": "Registered before any run. Nothing is tuned on these seeds; a rerun after a fix is exploratory only.",
+    "status": "stopped by the owner, informational (not a gate)",
+    "evidence": "docs/probes/earned-paladin-andariel-2-2026-12-04.md"
+
+  },
   "results": [
     {
       "date": "2026-12-03",
