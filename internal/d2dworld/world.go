@@ -112,9 +112,12 @@ type lvl struct {
 	ox, oy    int      // origin in subtiles added to cell positions
 	names     []string // preset names, parallel to m.Presets
 	own       Placement
-	unlinked  int // abutting levels missing from the neighbour list (subset of pending)
-	pending   int // abutting levels d2d had not linked at the last fetch
-	tries     int // refetches spent waiting for them
+	unlinked  int           // abutting levels missing from the neighbour list (subset of pending)
+	pending   int           // abutting levels d2d had not linked at the last fetch
+	tries     int           // refetches spent waiting for them
+	stamped   []d2map.Point // cells of unbuilt doors closed in the grid (stampUnbuiltDoors)
+	raw       *d2map.Grid   // the engine's grid as it came, without the stamps; borders are read from it
+	gridNew   bool          // raw changed at this fetch
 }
 
 // New wraps a verb source (usually *d2dctl.Client).
@@ -337,8 +340,9 @@ func (w *World) fetch(ctx context.Context, l *lvl, rect d2map.Rect, pos d2map.Po
 		w.LastGridNote = mergeRows(ng, rect, rows, w.o.MaxCells)
 		// nav keys its cached planner field on the Grid pointer and KnownCount only (nav.go fieldFor), so a
 		// refetch that changes cells (a door, a relaid room) must hand out a new Grid; an identical one keeps the old.
-		if ng.KnownCount() > 0 && !sameGrid(l.m.Grid, ng) {
-			l.m.Grid = ng
+		if ng.KnownCount() > 0 && (l.raw == nil || !sameGrid(l.raw, ng)) {
+			l.raw, l.m.Grid, l.gridNew = ng, ng, true
+			l.stamped = nil
 		}
 	}
 	w.borders(ctx, l)
@@ -369,6 +373,7 @@ func (w *World) fetch(ctx context.Context, l *lvl, rect d2map.Rect, pos d2map.Po
 	}
 	w.mergeLayout(ctx, l, sub)
 	w.mergeMonsterPresets(ctx, l, sub)
+	w.stampUnbuiltDoors(l)
 	return max(0, l.m.Grid.KnownCount()-before)
 }
 
@@ -420,7 +425,11 @@ func (w *World) borders(ctx context.Context, l *lvl) {
 	}
 	places = placeLinked(own, places, near)
 	lr := d2map.Rect{X: l.m.Rect.X, Y: l.m.Rect.Y, W: 5 * own.W, H: 5 * own.H}
-	adj, unproven, pending, unlinked, notes := adjacent(own, lr, places, linked, l.m.Grid, across)
+	rawGrid := l.m.Grid
+	if l.raw != nil {
+		rawGrid = l.raw // the stamps of unbuilt doors must not hide a contact d2d proved
+	}
+	adj, unproven, pending, unlinked, notes := adjacent(own, lr, places, linked, rawGrid, across)
 	l.m.BorderNote = strings.Join(notes, "; ")
 	l.m.Adjacent, l.pending, l.unlinked = keepBorders(l.m.Adjacent, adj), pending, unlinked
 	l.m.Pending, l.m.Unproven = pending, unproven
@@ -759,13 +768,19 @@ const maxObjectClass = 573
 // mergeObjectPresets adds the level's object presets of rooms not built yet ("debug levelmonsters" objpresets, the DS1
 // data of ALL rooms: a waypoint, the Tree, the Stones, the cage) as object presets, so the nav walks straight there
 // instead of exploring until the room is built. An object the level already lists (same class within layoutNear) is
-// not doubled; a random shrine or chest (class above objects.txt) is skipped.
+// not doubled; a random shrine or chest (class above objects.txt) is skipped. A door keeps the engine's room index and
+// built flag (card navbot): the planner needs to know which doors will appear on approach, and the engine sends them
+// for every room, up or not.
 func (w *World) mergeObjectPresets(l *lvl, objs []d2dctl.ObjectPreset, sub func(x, y float64) d2map.Point) {
+	l.m.Doors = l.m.Doors[:0]
 	for _, o := range objs {
 		if o.Class <= 0 || o.Class > maxObjectClass {
 			continue
 		}
 		at := sub(o.X, o.Y)
+		if o.Kind == "door" {
+			l.m.Doors = append(l.m.Doors, d2map.Door{Class: o.Class, Pos: at, Room: o.Room, Built: o.Built})
+		}
 		known := false
 		for _, p := range l.m.Presets {
 			if p.Kind == d2map.PresetObject && p.ID == o.Class && at.X-p.Pos.X <= layoutNear && p.Pos.X-at.X <= layoutNear && at.Y-p.Pos.Y <= layoutNear && p.Pos.Y-at.Y <= layoutNear {
@@ -776,6 +791,60 @@ func (w *World) mergeObjectPresets(l *lvl, objs []d2dctl.ObjectPreset, sub func(
 		if !known {
 			l.m.Presets = append(l.m.Presets, d2map.Preset{Kind: d2map.PresetObject, ID: o.Class, Pos: at, Waypoint: o.Kind == "waypoint"})
 			l.names = append(l.names, o.Name)
+		}
+	}
+}
+
+// doorHalf is the half extent, in subtiles, of the cells a closed door stamps at its position: 3 x 3, the width of the
+// gaps in the recorded walls (V: the doors of seed 207 level 27 at (0,140), (80,140) and (200,140) stand in gaps of
+// rows 139..141). The engine's own footprint is the object's size, centred (fork source, U for the exact rectangle).
+const doorHalf = 1
+
+// stampUnbuiltDoors closes, in the grid the planner gets, the cells of every door whose room is not up. The engine stamps
+// a door's footprint only when its room comes into play, so until the hero is near the gap reads open and the plan walks
+// straight through a door that will be shut on approach (V: seed 207, the Outer Cloister's west door). The engine's own
+// grid stays in raw (the borders read it, so a contact d2d proved stays proven); the planner's Grid is replaced only when
+// the raw grid or the set of stamped cells changes (nav keys its planner field on the pointer).
+func (w *World) stampUnbuiltDoors(l *lvl) {
+	if l.raw == nil {
+		return
+	}
+	var cells []d2map.Point
+	for _, p := range l.m.Doors {
+		if p.Built {
+			continue
+		}
+		for dy := -doorHalf; dy <= doorHalf; dy++ {
+			for dx := -doorHalf; dx <= doorHalf; dx++ {
+				if c := (d2map.Point{X: p.Pos.X + dx, Y: p.Pos.Y + dy}); l.raw.Walkable(c.X, c.Y) {
+					cells = append(cells, c)
+				}
+			}
+		}
+	}
+	changed := l.gridNew || len(cells) != len(l.stamped)
+	for i := 0; !changed && i < len(cells); i++ {
+		changed = cells[i] != l.stamped[i]
+	}
+	l.gridNew = false
+	if !changed {
+		return
+	}
+	l.stamped = cells
+	if len(cells) == 0 {
+		l.m.Grid = l.raw
+		return
+	}
+	g := l.raw.Clone()
+	applyStamps(g, cells)
+	l.m.Grid = g
+}
+
+// applyStamps marks cells blocked (cells the grid does not know stay unknown).
+func applyStamps(g *d2map.Grid, cells []d2map.Point) {
+	for _, c := range cells {
+		if f, ok := g.Flags(c.X, c.Y); ok {
+			g.SetBlock(d2map.Rect{X: c.X, Y: c.Y, W: 1, H: 1}, []uint16{f | d2map.BlockWalk})
 		}
 	}
 }

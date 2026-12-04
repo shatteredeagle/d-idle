@@ -25,6 +25,8 @@ type LevelMap struct {
 	// Pending counts abutting levels whose border is not readable yet (not linked, or linked with no open cell across):
 	// a missing gate may only be late (d2dworld keeps probing). Zero on backends without a layout.
 	Pending int
+	// Doors are the level's door presets with the engine's room and built flag (empty without the levelmonsters verb).
+	Doors []Door
 	// Unproven are the strips toward linked neighbours whose collision is not readable across yet: the inside cells are
 	// walkable, nothing proves the way through. Route and BorderCells ignore them; ExitTo walks there to make the border readable.
 	Unproven []Adjacent

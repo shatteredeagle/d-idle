@@ -196,7 +196,7 @@ func visit(ctx context.Context, c *d2dctl.Client, seed, n int, truth map[int]Lvl
 		return rec
 	}
 	time.Sleep(500 * time.Millisecond)
-	w := d2dworld.New(d2dworld.Client{Client: c}, d2dworld.Options{LinkWait: linkWait, LinkIdle: 8 * time.Second, Timeout: 30 * time.Second,
+	w := d2dworld.New(d2dworld.Client{Client: c}, d2dworld.Options{LinkWait: linkWait, LinkIdle: 4 * time.Second, Timeout: 30 * time.Second,
 		LayoutRead: func() bool { return true }})
 	if _, err := w.Update(); err != nil {
 		rec.Bot.Err = err.Error()
