@@ -34,4 +34,29 @@ The ten lines of docs/process/variable-control.md:
 
 ## 4. Measurement
 
-(filled below)
+**PARTIAL: 4 of the 16 registered cells finished when this was written (tip 39fd5540c; the Mac lab refused admission most of the time, load above 2 per core from other jobs, and the Orion lab had no free admission-checked slot at load 60 to 80). The queue is resumable (`~/d2d-lab/bossbehaviour/HANDOFF.md`); the table below is everything measured, none of it is a result about the claim.**
+
+Command per cell (Mac lab, `tools/labmac.sh run bossarena -class Paladin -axis level -values 14 -gear T10 -merc on -retreat off -from-town -behaviour ARM -attempts 1 -seed SEED`, lab tree = this branch plus agent/maclab, merged only in the scratch tree): `writes after start: 0`, status from the runner.
+
+| seed | arm | runner | kill | `boss run` lines | staging portals | retreat trips | deaths | corpse runs | potions drunk |
+|---|---|---|---|---|---|---|---|---|---|
+| 600 | off | RED | no | 9 | 0 | 0 | 0 | 0 | 35 |
+| 601 | off | RED | no | 9 | 3 | 3 | 0 | 0 | 38 |
+| 602 | off | RED | no | 6 | 2 | 2 | 0 | 0 | 36 |
+| 601 | on | RED | no | 8 | 2 | 2 | 1 (Dark Shaman at the lair door) | 3 tries after a corpse decision `retrieve true` | 25 |
+
+Kills of 8: off 0 of 3 run, on 0 of 1 run; seeds 603 to 607 and on-600, on-602 not run. n is far below the registered 8 per arm: no before/after statement is possible. The cells before the final tip (prelim runs, other code: not counted) showed the same picture.
+
+What the runs do show (V, bot logs of these cells):
+- The boss run now runs in every cell (6 to 9 `boss run` lines each; the clip cells had 0), so the encounter row is exercised: staging portal, retreat trips through it, top-up before the pull ("top-up before the pull at 63% life (row line 80%)"), staged outer clear.
+- The fight is lost to the door crowd, not to her: the hero (175 life at clvl 14, T10) meets about 20 Dark Ones and Dark Shamans at the Catacombs 4 landing, the merc dies in it (`merc: died` in every cell), life goes 100 to 20 percent in 20 to 40 s, and she is reached with 40 to 60 percent life at best. In the 'off' arm the hero fights the crowd with no portal open and the safety ladder cancels the run ("boss run cancelled from outside: bot: safety chicken / town-portal / town trip due", "chose crowd-retreat first life=29%" with 5 potions in the belt).
+- Deaths: one (on, seed 601). The corpse decision came out `retrieve true` (before: "route guard closed (4 healing potions < 6)" or "killed by a boss"), the corpse run started three times; the first try failed (`BackToField called outside town`), the result of the recovery is not read (U).
+- Retreats fire late: "retreat 1/5 at 21 percent life ... stage goto: context canceled" (on, 601): the crowd takes 25 points of life between two slices of the outer clear (4 s) and the walk back to the portal is cancelled by the fighter's own chicken at 10 percent. A higher retreat line for the outer clear or a shorter slice is the next lever (U).
+- Capability is there when the crowd is out of the picture: a field-start duel (Andariel alone, `debug kill spare`, the corrected kit, seed 600, merc on, ordinary combat, 0 boss run lines) killed her at clvl 14 in about 43 virtual seconds without a death (V, `mac-smoke1`, exploratory, one sample).
+
+## 5. Reading and next steps (I)
+
+1. The owner's reading holds for the duel: the low-level hero can kill her; the clip failure was the kit (no potions) plus ordinary combat. 
+2. From town the real obstacle at clvl 14 is the antechamber crowd, which the arena's `clear_spare` hid in all earlier cells. Before any claim about the staged retreat, measure it against that crowd, with the 8 registered seeds (resume the queue).
+3. Not done: kite-away for a corpse next to her; a retreat line tuned for the crowd; the before/after numbers.
+4. The potion burst rule, the merc-down leave and the crowd retreat were turning staged fights into outside cancels; they are quiet while the staging portal is open (tests in `internal/combat`, `internal/bot`). A silently-off wiring (`Staged()` hidden by the adapter) was caught by `TestProductionTypesSatisfyTheRunnersOptionalInterfaces` and fixed.
