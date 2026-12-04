@@ -13,7 +13,7 @@ dependencies: []
 priority: high
 ordinal: 745000
 card: "necroready2"
-branch: agent/skillcards
+branch: agent/necroready
 lane: next
 evidence: docs/research/necromancer-readiness-2026-12.md (offline read of data, code and install tables; public pages fetched), docs/classes/necromancer-gap-2026-11-27.md, docs/research/skill-usage-review-2026-12-04.md
 verified: offline
