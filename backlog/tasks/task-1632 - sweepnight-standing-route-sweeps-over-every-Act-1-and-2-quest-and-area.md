@@ -1,7 +1,7 @@
 ---
 id: TASK-1632
 title: 'sweepnight: standing route sweeps over every Act 1 and 2 quest and area'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:21:00Z'
@@ -17,7 +17,7 @@ branch: agent/sweepnight
 lane: next
 verify: live
 verified: U
-controls: TODO
+controls: "1 claim: ROUTE evidence only (a segment reaches its goal on a seed, or fails with a class); EXPLORATORY, SETUP before the run, never a claim about a solid build or a release | 2 measured event: the goal log line (Quest done, Entered, boss run killed=true) or the final assertion; no result or wall cap = harness VOID | 3 hero: Paladin (Sorceress via -class all), level per segment from the campaign levels, gold capped, quest and waypoint words written before the start, fresh hero (no clone), source data/sweeps/segments.json | 4 gear: fixed gear tier of the level (data/gearTiers), nothing from drops or shops | 5 seeds: 700-799 registered as sweeps in data/seeds/heldout.json before the first run, a window of 20 per night, state fresh per run | 6 code: bot commit of the branch (recorded per night in trend.jsonl), lab d2d rebase-20261130-d7e6d776, game data of the lab | 7 clock: virtual minutes (segments.json), wall minutes VOID cap only, parallel 2, nice 19, slot admission of the lab host | 8 judge: d2scenario sweep classify (the runner), no hand stop | 9 can fail: Classify tests build every failure class from real log shapes (TestClassifyTable) and the first run shows real RED rows | 10 decision rule: no pass threshold; a regression of 15 points or more against the last night alarms; every failure class becomes a card, seeds are reusable"
 owns:
   - "data/sweeps/coverage.json"
   - "data/sweeps/segments.json"
