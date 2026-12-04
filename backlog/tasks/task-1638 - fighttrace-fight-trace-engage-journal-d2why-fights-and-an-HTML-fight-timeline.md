@@ -1,10 +1,13 @@
 ---
 id: TASK-1638
-title: 'fighttrace: fight trace, engage journal, d2why -fights and an HTML fight timeline'
-status: Proposed
+title: >-
+  fighttrace: fight trace, engage journal, d2why -fights and an HTML fight
+  timeline
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:34:00Z'
+updated_date: '2026-12-04T22:07:00Z'
 labels:
   - bot
   - feature

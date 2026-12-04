@@ -101,9 +101,10 @@
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
 | clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
-| maclab | in-progress | - | `internal/d2denv/proc.go`<br>`internal/d2dinput/userdir.go`<br>`internal/d2dinput/userdir_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`tools/mac`<br>`tools/labmac.sh`<br>`tools/macshims`<br>`tools/d2dslot.sh`<br>`tools/agentreap.sh`<br>`tools/provingground/run.sh`<br>`docs/process/mac-lab.md`<br>`docs/research/mac-lab-fleet-2026-12-04.md`<br>`docs/probes/mac-lab-prove-2026-12-04.md` | - |
+| maclab | queued | - | `internal/d2denv/proc.go`<br>`internal/d2dinput/userdir.go`<br>`internal/d2dinput/userdir_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`tools/mac`<br>`tools/labmac.sh`<br>`tools/macshims`<br>`tools/d2dslot.sh`<br>`tools/agentreap.sh`<br>`tools/provingground/run.sh`<br>`docs/process/mac-lab.md`<br>`docs/research/mac-lab-fleet-2026-12-04.md`<br>`docs/probes/mac-lab-prove-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
-| fighttrace | proposed | - | `internal/combat/engagelog.go`<br>`internal/combat/engagelog_test.go`<br>`internal/combat/fight.go`<br>`internal/combat/castfirst.go`<br>`internal/combat/reach.go`<br>`internal/bot/journal.go`<br>`internal/bot/journal_test.go`<br>`internal/bot/explain.go`<br>`internal/journal/engage.go`<br>`internal/journal/fights.go`<br>`internal/journal/fightshtml.go`<br>`internal/journal/fights_test.go`<br>`internal/journal/reduce.go`<br>`internal/journal/testdata/fights.jsonl`<br>`internal/journal/testdata/fights_degraded.jsonl`<br>`internal/journal/testdata/fights.report.golden`<br>`cmd/d2why/main.go`<br>`cmd/d2bot/adapters.go`<br>`docs/journal.md`<br>`docs/probes/fight-trace-2026-12-04.md` | - |
+| bossbehaviour | proposed | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/kitorder_test.go`<br>`tools/provingground/golden/setup-played.tsv`<br>`internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/crowd_test.go`<br>`internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/bot/death.go`<br>`internal/bot/bosscorpse_test.go`<br>`internal/env/tuning_boss.go`<br>`data/seeds/heldout.json`<br>`docs/probes/boss-behaviour-2026-12-04.md`<br>`internal/boss/run.go`<br>`internal/boss/encounter_test.go`<br>`internal/combat/crowd.go`<br>`internal/bot/geargate.go`<br>`internal/bot/tryban_test.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/adapters.go`<br>`docs/knobs.md`<br>`internal/combat/mercfield.go`<br>`internal/bot/earlyexit.go`<br>`internal/bot/earlyexit_test.go` | - |
+| navbot | proposed | - | `cmd/navinfer/main.go`<br>`cmd/navinfer/collect.go`<br>`cmd/navinfer/analyze.go`<br>`docs/probes/nav-inference-measurement-2026-12-04.md`<br>`internal/bot/failcause.go`<br>`internal/bot/failcause_test.go`<br>`internal/bot/failhazard_test.go`<br>`internal/bot/loop.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/doors_test.go`<br>`internal/d2map/static.go`<br>`internal/d2map/tracker.go`<br>`internal/nav/nav.go`<br>`internal/nav/borderhard_test.go`<br>`internal/d2dworld/testdata/inference`<br>`internal/d2dworld/npcpreset_test.go`<br>`cmd/navinfer/analyze_test.go`<br>`internal/d2dworld/border.go`<br>`internal/nav/exit.go`<br>`internal/nav/breakers.go`<br>`internal/nav/farside_test.go`<br>`internal/nav/seed242_test.go` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -205,14 +206,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b51669d31 12-04 17:36 `Merge agent/navbot: Merge remote-tracking branch 'origin/main' into agent/navbot` (navbot)
+- f1a2d89e6 12-04 17:32 `Merge remote-tracking branch 'origin/main' into agent/navbot` (-)
+- f78877beb 12-04 17:22 `Merge agent/bossbehaviour: Merge remote-tracking branch 'origin/main' into agent/bossbehaviour` (bossbehaviour)
+- a00b6377b 12-04 17:18 `Merge remote-tracking branch 'origin/main' into agent/bossbehaviour` (-)
+- 0b5d691c0 12-04 17:17 `Merge agent/seedtwin: Merge remote-tracking branch 'origin/main' into agent/seedtwin` (seedtwin)
+- 2182be14a 12-04 17:13 `Merge remote-tracking branch 'origin/main' into agent/seedtwin` (-)
 - 467d05cd3 12-04 16:49 `Merge agent/fighttrace: Merge remote-tracking branch 'origin/main' into agent/fighttrace` (fighttrace)
 - 9f6aa3e1d 12-04 16:43 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
 - c4ef572be 12-04 16:29 `Merge branch 'main' into fighttrace` (-)
 - f9dfaaaa8 12-04 16:23 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
-- 6774d714b 12-04 16:23 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
-- c8dbd89e1 12-04 16:22 `Merge agent/maclab: Merge branch 'main' into maclab` (maclab)
-- 988db0944 12-04 16:20 `Merge branch 'main' into maclab` (-)
-- 9388d6d13 12-04 16:17 `Merge agent/engagemeasure: Merge branch 'main' into engagemeasure` (engagemeasure)
-- 2794ab34a 12-04 16:14 `Merge branch 'main' into engagemeasure` (-)
-- c729fb01d 12-04 16:14 `Merge remote-tracking branch 'origin/main' into agent/maclab` (-)
 <!-- statusgen:end -->
