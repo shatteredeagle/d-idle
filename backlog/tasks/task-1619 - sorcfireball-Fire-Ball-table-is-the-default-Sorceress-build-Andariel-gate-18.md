@@ -1,10 +1,11 @@
 ---
 id: TASK-1619
 title: 'sorcfireball: Fire Ball table is the default Sorceress build, Andariel gate 18'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T13:52:00Z'
+updated_date: '2026-12-04T14:21:00Z'
 labels:
   - bot
   - bot-fix

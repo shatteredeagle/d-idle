@@ -38,7 +38,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 145 | 107 | 1 | 0 | 29 | 0 | 8 | 74% | 2026-12-04 | 9 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1596 navsweep |
-| m-6 Combat loadout | 30 | 27 | 0 | 0 | 2 | 0 | 1 | 90% | 2026-12-04 | 0 | TASK-1619 sorcfireball |
+| m-6 Combat loadout | 30 | 28 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-04 | 0 | - |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 33 | 11 | 0 | 0 | 0 | 17 | 0 | 33% | 2026-12-04 | 22 | - |
