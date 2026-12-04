@@ -95,6 +95,7 @@
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | navfix | queued | - | `internal/d2dworld/`<br>`internal/nav/seed103_test.go`<br>`internal/questboard/`<br>`data/questboard/resume.json`<br>`internal/bot/loop.go`<br>`internal/bot/failhazard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`docs/probes/navfix-2026-12-03.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
+| knobrule | proposed | - | `docs/process/threshold-governance.md`<br>`docs/backlog-howto.md`<br>`docs/process/fast-lane.md`<br>`tools/ci/knobbudget.py`<br>`tools/ci/test_knobbudget.py`<br>`docs/decisions.md` | - |
 | governrev | proposed | - | `docs/research/governance-review-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -198,14 +199,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 10cbd4825 12-03 20:06 `Merge agent/knobrule: Merge branch 'main' into knobrule` (knobrule)
+- a255dd1ce 12-03 20:04 `Merge branch 'main' into knobrule` (-)
 - 63ed97089 12-03 20:01 `Merge agent/governrev: Merge branch 'main' into governrev` (governrev)
 - b94e47751 12-03 20:01 `Merge agent/macresearch: Merge branch 'main' into macresearch` (macresearch)
 - 1e5bf4c39 12-03 19:58 `Merge branch 'main' into governrev` (-)
 - c1f757892 12-03 19:58 `Merge branch 'main' into macresearch` (-)
 - 9fc02158f 12-03 19:49 `Merge agent/navfix: Merge branch 'main' into navfix` (navfix)
+- 611e46279 12-03 19:48 `Merge origin/main into knobrule` (-)
 - 3158330bb 12-03 19:47 `Merge branch 'main' into navfix` (-)
 - 8cc4a7636 12-03 19:47 `Merge agent/relsync: relsync: fill result` (relsync)
-- 9c1087142 12-03 19:44 `Merge remote-tracking branch 'origin/main' into agent/navfix` (-)
-- 85759d28a 12-03 19:05 `Merge agent/cardparse: cardparse: status.py frontmatter skips dash lines of scalar keys` (cardparse)
-- ec5d1a11b 12-03 18:40 `Merge branch 'main' into navfix` (-)
 <!-- statusgen:end -->
