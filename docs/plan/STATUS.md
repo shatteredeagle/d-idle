@@ -97,6 +97,7 @@
 | cainfix4 | proposed | - | `internal/bot/rewardhold.go`<br>`internal/bot/rewardhold_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`docs/probes/cainfix4-2026-12-03.md`<br>`internal/bot/goal.go`<br>`internal/town/rewardhold.go`<br>`internal/town/rewardhold_test.go`<br>`internal/town/chores.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go` | - |
 | navsweep | proposed | - | `internal/nav/gatedoor.go`<br>`internal/nav/navdump.go`<br>`internal/nav/exit.go`<br>`internal/nav/seed104_test.go`<br>`internal/nav/seed208_test.go`<br>`internal/d2dworld/border.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/placelinked_test.go`<br>`internal/d2dworld/testdata/seed207/`<br>`internal/d2dworld/testdata/seed208/`<br>`internal/d2dworld/testdata/seed219/`<br>`internal/d2dworld/testdata/seed224/`<br>`internal/d2dworld/testdata/seed104/`<br>`internal/questboard/resume.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_ready_test.go`<br>`data/questboard/resume.json`<br>`docs/probes/nav-sweep-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
+| sorcheld | proposed | - | `docs/probes/andariel-heldout-sorceress-2026-12-03.md`<br>`docs/probes/test-characters.md`<br>`data/seeds/heldout.json`<br>`data/gearTiers/sorceress.json`<br>`cmd/d2scenario/seed.go`<br>`cmd/d2scenario/seed_test.go`<br>`internal/scenario/geartier.go`<br>`internal/scenario/geartier_test.go`<br>`internal/scenario/setup.go` | `d2d-lab-binary` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -198,6 +199,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c4e284363 12-04 07:59 `Merge agent/sorcheld: Merge remote-tracking branch 'origin/main' into agent/sorcheld` (sorcheld)
+- 7950726e8 12-04 07:53 `Merge remote-tracking branch 'origin/main' into agent/sorcheld` (-)
 - c3754bd11 12-04 05:00 `Merge agent/readytown: Merge branch 'main' into readytown` (readytown)
 - 76f861819 12-04 04:58 `Merge branch 'main' into readytown` (-)
 - 716859d70 12-04 02:57 `Merge agent/navsweep2: Merge branch 'main' into navsweep2` (navsweep2)
@@ -206,6 +209,4 @@
 - 9a7e324e4 12-04 02:22 `Merge branch 'main' into ckptfix` (-)
 - f867d596b 12-04 02:15 `Merge origin/main into ckptfix` (-)
 - 957ce6a0f 12-04 02:07 `Merge agent/smithfix: Merge branch 'main' into smithfix` (smithfix)
-- 049d0f6a7 12-04 02:05 `Merge branch 'main' into smithfix` (-)
-- b66ef4fae 12-04 01:56 `Merge agent/readycombat: readycombat: tiers rows, Barbarian skill ids in the class check, merge main` (readycombat)
 <!-- statusgen:end -->
