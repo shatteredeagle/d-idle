@@ -18,20 +18,20 @@ combat.traps-stand	Assassin	30	0	0	Lightning Sentry	right	32	4fecaa1242a3
 combat.whirlwind-clears	Barbarian	30	0	0	Double Swing	left	34	0d689ac52463
 combat.whirlwind-clears.control	Barbarian	30	0	0	Double Swing	left	34	70c004b3980b
 drill.act2.amulet.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	1ec41930948a
-drill.act2.amulet.stepexec	Sorceress	24	0	0	Charged Bolt	left	26	16582ca86c29
+drill.act2.amulet.stepexec	Sorceress	24	0	0	Fire Bolt	left	25	181f37b3db62
 drill.act2.cube.stepexec	Paladin	22	0	0	Zeal	left	25	f174657aae42
-drill.act2.cube.stepexec	Sorceress	22	0	0	Charged Bolt	left	24	41228ed8658e
+drill.act2.cube.stepexec	Sorceress	22	0	0	Fire Bolt	left	23	b74a4b86cb2a
 drill.act2.radament.handin.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	9da4f9e3632f
-drill.act2.radament.handin.stepexec	Sorceress	24	0	0	Charged Bolt	left	26	6bf7c35591e9
+drill.act2.radament.handin.stepexec	Sorceress	24	0	0	Fire Bolt	left	25	811d2a2df5f2
 drill.act2.radament.stepexec	Paladin	24	0	0	Blessed Hammer	left	27	78675171c04d
-drill.act2.radament.stepexec	Sorceress	24	0	0	Charged Bolt	left	26	90b8c8540e78
+drill.act2.radament.stepexec	Sorceress	24	0	0	Fire Bolt	left	25	2cf3830f7a5a
 drill.act2.shaft.stepexec	Paladin	30	0	0	Blessed Hammer	left	33	cd8ba5efff3e
-drill.act2.shaft.stepexec	Sorceress	30	0	0	Blizzard	left	33	abec6e75c319
+drill.act2.shaft.stepexec	Sorceress	30	0	0	Fire Bolt	left	31	ecae5d12c354
 druid.soak-3h-kit	Druid	14	0	0	Eruption	right	16	a508be1ab407
 evid.checkpoint-cast	Paladin	30	0	0	Blessed Hammer	left	33	ff1dcbc7aeb0
-evid.checkpoint-cast	Sorceress	30	0	0	Blizzard	left	33	c4e592ecfcbf
+evid.checkpoint-cast	Sorceress	30	0	0	Fire Bolt	left	31	77e6613897b7
 evid.missile-dodge	Paladin	30	0	0	Blessed Hammer	left	33	291299e6e99f
-evid.missile-dodge	Sorceress	30	0	0	Blizzard	left	33	80b996410e2a
+evid.missile-dodge	Sorceress	30	0	0	Fire Bolt	left	31	6ca7b89269ff
 loadout.amazon-bow-cheated	Amazon	30	0	0	Exploding Arrow	right	33	1696875a6600
 loadout.assassin-fireblast-cheated	Assassin	30	0	0	Wake of Fire Sentry	right	33	78050c3d85a2
 loadout.barbarian-frenzy-cheated	Barbarian	30	0	0	Frenzy	left	33	35c434b25e70
@@ -91,18 +91,18 @@ rc.buffs-stay-up.barbarian	Barbarian	30	0	0	Frenzy	left	33	4a547c6ba099
 rc.buffs-stay-up.paladin	Paladin	30	0	0	Blessed Hammer	left	34	22c041876960
 rc.buffs-stay-up.sorceress	Sorceress	30	0	0	Blizzard	left	33	1db7fad51d34
 rc.checkpoint.cast	Paladin	30	0	0	Blessed Hammer	left	33	f346e899ff50
-rc.checkpoint.cast	Sorceress	30	0	0	Blizzard	left	33	0adb3f977664
+rc.checkpoint.cast	Sorceress	30	0	0	Fire Bolt	left	31	fe4fe0b4e2ac
 rc.checkpoint.lowlife	Paladin	30	0	0	Blessed Hammer	left	33	1ff283cd3a6e
-rc.checkpoint.lowlife	Sorceress	30	0	0	Blizzard	left	33	fccf2a37ed05
+rc.checkpoint.lowlife	Sorceress	30	0	0	Fire Bolt	left	31	265d76d88c13
 rc.missile.council	Paladin	30	0	0	Blessed Hammer	left	33	64032c697042
-rc.missile.council	Sorceress	30	0	0	Blizzard	left	33	a3c450eb83e7
+rc.missile.council	Sorceress	30	0	0	Fire Bolt	left	31	560f1b6ed4f5
 rc.missile.firewall	Paladin	30	0	0	Blessed Hammer	left	33	10c9e0b80ff7
-rc.missile.firewall	Sorceress	30	0	0	Blizzard	left	33	097e7b40ffe3
+rc.missile.firewall	Sorceress	30	0	0	Fire Bolt	left	31	ec8b21b1bc31
 rc.missile.hydra	Paladin	30	0	0	Blessed Hammer	left	33	919c03b89756
-rc.missile.hydra	Sorceress	30	0	0	Blizzard	left	33	d097b2506c3e
+rc.missile.hydra	Sorceress	30	0	0	Fire Bolt	left	31	f6580429a6ea
 rc.missile.lightning	Paladin	30	0	0	Blessed Hammer	left	33	c1e41fa5a052
-rc.missile.lightning	Sorceress	30	0	0	Blizzard	left	33	3c4106d18556
+rc.missile.lightning	Sorceress	30	0	0	Fire Bolt	left	31	383eb329a454
 rc.missile.vampire	Paladin	30	0	0	Blessed Hammer	left	33	147df6f89194
-rc.missile.vampire	Sorceress	30	0	0	Blizzard	left	33	c21aa48fec7d
+rc.missile.vampire	Sorceress	30	0	0	Fire Bolt	left	31	ed46b5f05e9f
 rc.stand-ok.fallen	Barbarian	30	0	0	Double Swing	left	33	a6438feac980
-rc.stand-ok.fallen	Sorceress	30	0	0	Blizzard	left	33	a8a31af8d2d6
+rc.stand-ok.fallen	Sorceress	30	0	0	Fire Bolt	left	31	ffa90f766805

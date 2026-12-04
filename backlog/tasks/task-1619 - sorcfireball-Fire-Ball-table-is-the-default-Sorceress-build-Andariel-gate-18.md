@@ -19,7 +19,7 @@ ship: on
 evidence: docs/probes/sorceress-atk-arena-2026-12-03.md
 verified: offline
 allow-adr: true
-result: "The Fire Ball table sorceress_normal30_atk is the fresh Sorceress default (leveler.SorceressFireBall, the freshBuild registry; no skill-id literal in Go); the cold table sorceress_normal30 is opt-in by name. Andariel gate rows sorceress and caster: 18 with or without a merc (torso, potions, retreat unchanged). Stat rows unchanged (all Vitality). Verified offline (unit tests, two builds); NOT live. The earned Sorceress track runs (agent/earnedsorc, seeds 401-403) used the OLD default and must be re-run on new seeds. A hero above clvl 1 that owns Charged Bolt or Static Field now falls to the class default table (fallback) unless the cold table is named."
+result: "The Fire Ball table sorceress_normal30_atk is the fresh Sorceress default (leveler.SorceressFireBall, the freshBuild registry; no skill-id literal in Go); the cold table sorceress_normal30 is opt-in by name. Andariel gate rows sorceress and caster: 18 with or without a merc (torso, potions, retreat unchanged). Stat rows unchanged (all Vitality). Played-hero setup golden rows of the Sorceress regenerated (15 rows: skills left now Fire Bolt). Verified offline (unit tests, two builds); NOT live. The earned Sorceress track runs (agent/earnedsorc, seeds 401-403) used the OLD default and must be re-run on new seeds. A hero above clvl 1 that owns Charged Bolt or Static Field now falls to the class default table (fallback) unless the cold table is named."
 owns:
   - "internal/leveler/build.go"
   - "internal/leveler/buildv3_test.go"
@@ -40,6 +40,7 @@ owns:
   - "docs/probes/sorceress-atk-arena-2026-12-03.md"
   - "docs/process/boss-arena.md"
   - "docs/decisions.md"
+  - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
 ---
