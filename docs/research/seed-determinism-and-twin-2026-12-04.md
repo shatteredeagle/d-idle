@@ -1,21 +1,21 @@
 # Seed determinism and the real-time twin (2026-12-04)
 
-> status: current (card seedtwin, TASK-1641). Owner question of 2026-12-04: is a seed a control, and does acceleration change the bot's decisions? Tags: V = measured in this run (the table or command is named), S = derived from V rows or read in code, U = not checked. Label of every run: SETUP-EQUIPPED, `writes after start: 0` (the last line of each of the 64 cheats files is `runstart`; V `tail` over all of them). Exploratory seeds only (600, 601, 610 to 612); no held-out seed was spent. Nothing here changes a gate, a pin or a rule. Hosts are roles: "Orion" is the loaded worker host (load 38 to 83 during the runs), "M4" the Apple M4 mini (load 4 to 21; the owner's soak runs beside it, untouched).
+> status: current (card seedtwin, TASK-1641). Owner question of 2026-12-04: is a seed a control, and does acceleration change the bot's decisions? Tags: V = measured in this run (the table or command is named), S = derived from V rows or read in code, U = not checked. Label of every run: SETUP-EQUIPPED, `writes after start: 0` (the last line of each of the 64 cheats files is `runstart`; V `tail` over all of them). Exploratory seeds only (600, 601, 610 to 612); no held-out seed was spent. Nothing here changes a gate, a pin or a rule. Hosts are roles: "worker" is the loaded worker host, a Linux x86_64 box shared with other agents (load 38 to 83 during the runs), "M4" the Apple M4 mini (load 4 to 21; the owner's soak runs beside it, untouched).
 
 ## 1. Answer
 
-1. **A seed fixes the world, not the run.** With the same seed, the same bot binary and the same engine commit, no two runs were ever identical through the Andariel split on Orion (0 of 36 pairs) and almost none on the M4 (2 of 55 pairs, 3.6 percent; 0 of 15 with one Go thread). Every pair of runs sends the same commands for a while and then leaves the common path: after about 13 virtual minutes on the quiet M4 (median tick 20,033; V `pal-m4`), after about 53 virtual seconds on loaded Orion (median tick 1,327, minimum 100; V `pal-orion`). A seed is a control for the map, the monster layout and the first minutes, not for the trajectory.
-2. **The outcome class mostly repeats; the number never does.** Row A (Paladin T18, Andariel, seed 600): the boss died in 11 of 11 M4 runs and 9 of 9 valid Orion runs; kill minute 18.1 (sd 2.5) on the M4, 17.9 (sd 3.2) on Orion, kills 163 to 269, potions 7 to 23, deaths 0. Row B (Sorceress, fixed 15 virtual minute window): the same 92 kills, 0 deaths, 16 potions and the same xp in 22 of 22 runs (11 on each host, x86_64 and arm64), 21 of 22 with the same decision signature.
+1. **A seed fixes the world, not the run.** With the same seed, the same bot binary and the same engine commit, no two runs were ever identical through the Andariel split on worker (0 of 36 pairs) and almost none on the M4 (2 of 55 pairs, 3.6 percent; 0 of 15 with one Go thread). Every pair of runs sends the same commands for a while and then leaves the common path: after about 13 virtual minutes on the quiet M4 (median tick 20,033; V `pal-m4`), after about 53 virtual seconds on loaded worker (median tick 1,327, minimum 100; V `pal-wk`). A seed is a control for the map, the monster layout and the first minutes, not for the trajectory.
+2. **The outcome class mostly repeats; the number never does.** Row A (Paladin T18, Andariel, seed 600): the boss died in 11 of 11 M4 runs and 9 of 9 valid worker runs; kill minute 18.1 (sd 2.5) on the M4, 17.9 (sd 3.2) on worker, kills 163 to 269, potions 7 to 23, deaths 0. Row B (Sorceress, fixed 15 virtual minute window): the same 92 kills, 0 deaths, 16 potions and the same xp in 22 of 22 runs (11 on each host, x86_64 and arm64), 21 of 22 with the same decision signature.
 3. **But a row near the middle flips under one seed.** Seeds 610 and 611 of row A (4 runs each on the M4): Andariel dead in 3 of 4 and 2 of 4 runs, with kill minutes 16, 34, 35 and 25, 39; seeds 600 and 612 gave 11 of 11 and 4 of 4. Same seed, same code: success, failure and a 2 times slower success. That is the nav-sweep flip the owner saw, reproduced with no host change.
-4. **Acceleration changes decisions, not only speed.** Real time on the M4 (lab engine without lockstep): the Paladin reaches Andariel in 2 of 3 runs (minute 21 and 22, inside the accelerated range 15 to 23) and loops on the Countess tower in the third; the Sorceress hangs in the Act 2 town ("npc not found", 3 of 4 runs, 0 of 11 accelerated). Per game minute the real-time bot sends 25 to 30 percent fewer moves, casts and kills (67 against 90 moves, 8 against 12 casts, 8.5 against 12.2 kills a minute): in lockstep the bot's own thinking time costs no game time, in real time it does (S: a read cycle is about 100 ms). This is a latency effect, not a clock read, so a virtual clock does not remove it.
+4. **Acceleration changes decisions, not only speed.** Real time on the M4 (lab engine without lockstep): the Paladin reaches Andariel in 2 of 3 runs (minute 21 and 22, inside the accelerated range 15 to 23) and loops on the Countess cellar trip in the third; the Sorceress hangs in the Act 2 town ("npc not found", 3 of 4 runs, 0 of 11 accelerated). Per game minute the real-time bot sends 25 to 30 percent fewer moves, casts and kills (67 against 90 moves, 8 against 12 casts, 8.5 against 12.2 kills a minute): in lockstep the bot's own thinking time costs no game time, in real time it does (S: a read cycle is about 100 ms). This is a latency effect, not a clock read, so a virtual clock does not remove it.
 5. **What the rules should assume.** Treat one run as one draw from the seed's own outcome distribution. For the 8-of-10 rule on fresh seeds with one attempt each the binomial math is correct as it stands (seed heterogeneity and run noise are both inside the draw). Re-running a seed is not a replay and not an independent sample either: n_eff lies between 1 and n. A paired A/B on the same seeds pairs only the map: two runs of the same arm disagree on 0 to 67 percent of seeds (S, rows above; mean 0.29 over the four seeds), so 8 paired seeds need 7 discordant ones in one direction to mean anything, and an A/A run on the same seeds should be part of every A/B.
 6. **Changes needed** (section 6): a first-divergence tool in the runner (the journal exists), `-parallel 1` and a load gate for any certifying batch, wall time only as a VOID cap (already decided), five wall-clock reads moved to the env clock, `heldout` replays marked as pseudo-replication, and the real-time twin kept as a per-release check with the confound below named.
 
 ## 2. What was run (V)
 
-- Bot: d2lod-bot at `92a4445e1` (origin/main at 12:00 EST), `d2bot` built with `-trimpath -buildvcs=false` on each host (sha256 in each `results.json`: Orion `8db77c16...`, M4 `a1acb57b...`; different architecture, same source). Engine: the Proving Ground lab commit `d7e6d7769` ("rebase-20261130"), the Linux x86_64 build on Orion and the native arm64 build of the macfleet card on the M4. `d2scenario run -journal`, `D2SCEN_STOP_AFTER_SPLIT=andariel` for row A.
+- Bot: d2lod-bot at `92a4445e1` (origin/main at 12:00 EST), `d2bot` built with `-trimpath -buildvcs=false` on each host (sha256 in each `results.json`: worker `8db77c16...`, M4 `a1acb57b...`; different architecture, same source). Engine: the Proving Ground lab commit `d7e6d7769` ("rebase-20261130"), the Linux x86_64 build on worker and the native arm64 build of the macfleet card on the M4. `d2scenario run -journal`, `D2SCEN_STOP_AFTER_SPLIT=andariel` for row A.
 - Row A `loadout.seedtwin-pal` (scratch copy of `loadout.pallheld-t18`: clone `pal-canary-clvl20`, gear tier Paladin/T18, board taps den, burial, act1_done, budget 45 virtual minutes), seed 600; row B `loadout.seedtwin-sorc`: Sorceress, clone `sorc-earned-clvl20`, Sorceress/T18, seed 601. Row B is not a boss row: the only Sorceress clones that exist had already killed Andariel (the quest word is done in both; the first dry run split at game minute 1), so row B is a fixed 15 virtual minute window and its outcome is the `minute` line of age 15. Seeds 610 to 612 reuse row A.
-- Orion: `nice -n 19`, lab slot pool shared with other agents (slots 0 to 3 all held by others for most of the afternoon), up to 3 of my runs at a time, load 38 to 83. 15 attempts for row A: 9 valid runs, 4 voided by the slot-wait TTL (a run that waited more than 35 minutes for a slot was cut at 2,100 s, `BLOCKED ... exit status 124`) and 2 BLOCKED by `seeding: context deadline exceeded (read unix ... d2d.sock: i/o timeout)` at load 69 (the setup itself fails under that load). Voided runs were rerun with a larger wall cap; they are listed in the raw table section.
+- worker: `nice -n 19`, lab slot pool shared with other agents (slots 0 to 3 all held by others for most of the afternoon), up to 3 of my runs at a time, load 38 to 83. 15 attempts for row A: 9 valid runs, 4 voided by the slot-wait TTL (a run that waited more than 35 minutes for a slot was cut at 2,100 s, `BLOCKED ... exit status 124`) and 2 BLOCKED by `seeding: context deadline exceeded (read unix ... d2d.sock: i/o timeout)` at load 69 (the setup itself fails under that load). Voided runs were rerun with a larger wall cap; they are listed in the raw table section.
 - M4: `nice -n 19`, 2 slots at most, lab-engine and shims of card macfleet (`tools/macshims`), own working directory, own process registry; the soak under `~/didle-0.1.4` was not touched.
 - Divergence finder: `tools/seedtwin_summ.py` (this card; wraps the journal `internal/d2dctl/journal.go`: every command with its lockstep tick plus a state checkpoint every 250 ticks). "Action stream" = every journal command that is not a read verb (`state`, `debug *`, `dump *`, `monsters`, `npcs`, `ground`, `items`, ...). A pair is "identical through the split" when its action streams and checkpoints agree up to one game minute before the earlier split (the tail after a split is the stop request of a wall-timed watcher, not the bot).
 - Repeat commands: `~/d2d-lab/seedtwin/one.sh ROW CLASS SEED LABEL` (one run) and `batch.sh` (xargs, 2 or 3 at a time); summary `python3 tools/seedtwin_summ.py --ddet <d2ddet> [--age 15] OUTDIR...`.
@@ -27,14 +27,14 @@
 | host | valid runs | Andariel dead | kill minute (mean, sd, range) | kills | potions | deaths | pairs identical through split | median first action divergence | first checkpoint divergence (median) |
 |---|---|---|---|---|---|---|---|---|---|
 | M4, quiet, 2 slots, load 4 to 8 | 11 | 11 of 11 (`boss run killed=true` in 10; one quest done with no `killed` line) | 18.1, 2.5, 15 to 23 | 188 to 267 | 9 to 21 | 0 | 2 of 55 | tick 20,033 (13.4 min); 20,030 to 27,519 | 20,251 |
-| Orion, loaded, 1 to 3 slots, load 38 to 61 | 9 | 9 of 9 | 17.9, 3.2, 13 to 26 | 163 to 269 | 7 to 23 | 0 | 0 of 36 | tick 1,327 (53 s); 100 to 3,244 | 1,751 |
+| worker, loaded, 1 to 3 slots, load 38 to 61 | 9 | 9 of 9 | 17.9, 3.2, 13 to 26 | 163 to 269 | 7 to 23 | 0 | 0 of 36 | tick 1,327 (53 s); 100 to 3,244 | 1,751 |
 | M4, one Go thread (`GOMAXPROCS=1`) | 6 | 6 of 6 | 16.8, 0.4, 16 to 17 | 187 to 222 | not tabled | 0 | 0 of 15 | tick 19,432; 19,426 to 20,112 | 19,476 |
 | M4, journal checkpoint every 25 ticks (probe density x10) | 6 | 4 of 6 (2 RED: potions ran out, budget) | 22, 8.3, 15 to 36 | 190 to 464 | 10 to 38 | 0 | 0 of 15 | tick 20,170 | 31 |
 
 Reading (S):
 - The pairs share a long identical prefix and then each run leaves it at its own tick. On the M4 ten of eleven runs (all but the lone first run, which left at tick 19,488) agree until tick 20,030 and then depart one after the other at 20,030, 20,033, 20,036, 20,039, ... in steps of one 3-tick step: a command lands one step earlier or later, or a move target differs (V, journal at tick 20,030 of two runs: `cmd move 11.9 25.1` against `cmd move 9.9 23.5` with identical state checkpoints up to tick 20,000). The state then drifts (first differing checkpoint 20,251).
-- The first run of a batch is not special by chance: the lone M4 run (nothing beside it) and the lone Orion run (first, 26 game minutes against 16 to 18) both sit apart from the rest, which ran 2 or 3 at a time. That points at timing (host speed seen by the bot), not at a random draw, as a trigger (S, n=1 each).
-- Loaded Orion departs from the common path 15 times earlier than the quiet M4: at tick 100 (one run's arrival position differs from the others at tick 0: `cmd move 32.7` against `32.3`), 189, 1,327, 3,101. Load changes how soon the paths part, not the outcome class (both hosts: 20 of 20 valid runs reached the split).
+- The first run of a batch is not special by chance: the lone M4 run (nothing beside it) and the lone worker run (first, 26 game minutes against 16 to 18) both sit apart from the rest, which ran 2 or 3 at a time. That points at timing (host speed seen by the bot), not at a random draw, as a trigger (S, n=1 each).
+- Loaded worker departs from the common path 15 times earlier than the quiet M4: at tick 100 (one run's arrival position differs from the others at tick 0: `cmd move 32.7` against `32.3`), 189, 1,327, 3,101. Load changes how soon the paths part, not the outcome class (both hosts: 20 of 20 valid runs reached the split).
 - One Go thread did not make the runs identical. The goroutine race of docs/d2d-determinism.md (a second stepper) is therefore not the cause of what remains; the common prefix is shorter (19,430) with one thread, i.e. the timing regime shifts it (S).
 - Denser journaling (a checkpoint dump every 25 ticks) is not neutral: 2 of 6 runs ran out of potions inside the budget, none of 11 did without it (U whether chance: p about 0.1). Keep the 250-tick default for evidence runs.
 
@@ -54,16 +54,16 @@ Two of four seeds are mixed, so a seed does not decide the verdict. S: mean same
 | host | runs | at age 15: kills / deaths / potions / xp | identical decision signature | first action divergence (median) |
 |---|---|---|---|---|
 | M4 | 11 | 92 / 0 / 16 / 596,804 in 11 of 11 | 10 of 11 (one run has one extra event) | tick 1,534 to 1,654, one 3-tick step |
-| Orion (load 36 to 76) | 11 | 92 / 0 / 16 / 596,804 in 11 of 11 | 11 of 11 | tick 1,510 (1,380 to 22,540; one pair of Orion runs agrees to the end of the window) |
+| worker (load 36 to 76) | 11 | 92 / 0 / 16 / 596,804 in 11 of 11 | 11 of 11 | tick 1,510 (1,380 to 22,540; one pair of worker runs agrees to the end of the window) |
 
-The macro result of this window is exactly reproducible (V: 22 of 22 runs, also across x86_64 Linux and arm64 macOS), while the command stream is not: pairs differ by one 3-tick step or one move at tick 1,380 to 1,654 (an Orion run against an M4 run: tick 1,318) and by nothing that reaches the minute totals. Only 1 of 55 Orion pairs and 0 of 55 M4 pairs agree through the whole window. A window whose outcome is dominated by the map reproduces; row A, whose result depends on a long fight sequence with retreats and potion draws, does not.
+The macro result of this window is exactly reproducible (V: 22 of 22 runs, also across x86_64 Linux and arm64 macOS), while the command stream is not: pairs differ by one 3-tick step or one move at tick 1,380 to 1,654 (an worker run against an M4 run: tick 1,318) and by nothing that reaches the minute totals. Only 1 of 55 worker pairs and 0 of 55 M4 pairs agree through the whole window. A window whose outcome is dominated by the map reproduces; row A, whose result depends on a long fight sequence with retreats and potion draws, does not.
 
 ### 3.4 Where the divergence starts (S; U for the line)
 
 The first differing journal records are bot-side commands on identical state (`d2ddet` classifies them BOT-SIDE): different move targets or a one-step offset after a cast hold ends (`d2dinput.(*Controller).waitHold` then `Move`). Candidate causes, not shown by a test:
 1. the combat target pick draws `f.rng` (seed 1, `internal/combat/fight.go:405,421`); an evaluation that happens a different number of times (a poll that is cached for a wall interval) shifts every later draw;
 2. a decision that reads a wall-aged cache: `cmd/d2bot/invwire.go:159` (Cain quest read cached for a 5 s wall interval), `internal/d2dsrc/tooltips.go:48` (30 s), `internal/d2denv/linkguard.go:49` (1 s check throttle);
-3. d2d's own wall-time threads (level building; docs/d2d-determinism.md section 4.1, still the open fork request): the world differs first in 19 of 55 M4 pairs (two runs, 07 and 09, differ from the rest at the checkpoint of tick 1,500 while their commands stay identical until tick 20,030: an engine-side difference the bot did not see), in 0 of 36 Orion pairs (there the commands always part first, V `allpairs`).
+3. d2d's own wall-time threads (level building; docs/d2d-determinism.md section 4.1, still the open fork request): the world differs first in 19 of 55 M4 pairs (two runs, 07 and 09, differ from the rest at the checkpoint of tick 1,500 while their commands stay identical until tick 20,030: an engine-side difference the bot did not see), in 0 of 36 worker pairs (there the commands always part first, V `allpairs`).
 A direct test is cheap and not done here: log the rng draw count and the wall-cache hits in the journal and compare the first diverging pair.
 
 ## 4. B. Accelerated against real time (V unless marked)
@@ -113,11 +113,11 @@ Not found in code and therefore the weakest part of the table: what makes two ru
 
 **Changes** (none made here; each is a card for its owner):
 1. `d2scenario`: a `first-divergence` report on `-repeat N` and `determinism-run` (the journal and `d2ddet` exist; they ignore the `state` verb only with `-ignore state`, and treat read-order differences as divergence: compare action verbs only, as `tools/seedtwin_summ.py` does). Print it in every ledger row of an official batch.
-2. Certifying batches: `-parallel 1` (a lone run differed from the paired ones on both hosts), a load limit before start (Orion at load 69 failed 2 of 5 setups and cut 4 of 10 runs on slot-wait TTL; the wall cap must exclude the slot wait), the budget in virtual minutes, wall only as VOID (already the owner rule 5 of docs/process/variable-control.md section 2).
+2. Certifying batches: `-parallel 1` (a lone run differed from the paired ones on both hosts), a load limit before start (worker at load 69 failed 2 of 5 setups and cut 4 of 10 runs on slot-wait TTL; the wall cap must exclude the slot wait), the budget in virtual minutes, wall only as VOID (already the owner rule 5 of docs/process/variable-control.md section 2).
 3. Move the decision-affecting wall reads of section 5 to the env clock or make them knobs in virtual time: `invwire.go:159`, `tooltips.go:48`, `linkguard.go:49`, `d2dworld waitLinked`; and give the town and hand-in contexts a virtual-time budget. This removes host speed from the decision, not the divergence of section 3.4.
 4. Seed use: replays of one seed are labelled pseudo-replication in the seed register; the register's `spent` state is per attempt, not per seed.
 5. Real-time twin: keep one per class and release, run on the shipping engine, and list the divergence classes of section 4; the Sorceress NPC walk is a bot finding to fix before any real-time claim; Paladin real-time kill minutes are 21 and 22 against an accelerated median of 18, so a gate level set from accelerated runs is optimistic by about 3 game minutes and about 25 percent in action rate.
-6. Pin host load for evidence runs: the same row finished in 145 to 2,325 wall seconds on Orion; the M4 (load 4 to 21) and Orion (38 to 83) gave the same outcome class, so load costs time and early-path stability, not the verdict (S, 20 of 20).
+6. Pin host load for evidence runs: the same row finished in 145 to 2,325 wall seconds on worker; the M4 (load 4 to 21) and worker (38 to 83) gave the same outcome class, so load costs time and early-path stability, not the verdict (S, 20 of 20).
 
 ## 7. Not done, dead ends
 
@@ -125,7 +125,7 @@ Not found in code and therefore the weakest part of the table: what makes two ru
 - No fully bit-identical pair was ever produced, so "same seed gives the same outcome" was never reproduced to the byte even on the quiet host; a replay mode of d2d that removes wall threads (docs/d2d-replay.md) is the only route to that and was not tried.
 - The root cause of the first divergence was not isolated (section 3.4).
 - Three real-time Sorceress runs were cut by me at 25 to 30 wall minutes (stuck loop already proven); real-time Paladin run 1 hit the 50 wall minute cap. The `virtual_min` budget is not enforced on a real-time run (a run with `age` 31 was still going): V from the Sorceress runs.
-- Orion could take only 1 to 3 of its 7 slots for most of the afternoon (the other agents held slots 0 to 3), so the Orion batches ran 1 to 3 at a time with load 36 to 83; both classes still reached 9 (Paladin) and 11 (Sorceress) valid runs.
+- worker could take only 1 to 3 of its 7 slots for most of the afternoon (the other agents held slots 0 to 3), so the worker batches ran 1 to 3 at a time with load 36 to 83; both classes still reached 9 (Paladin) and 11 (Sorceress) valid runs.
 - The first M4 Sorceress batch (11 runs) started from the clone that had already killed Andariel and was discarded; it is not in the table.
 - A twin on the shipping bundle engine was not run (it is the owner's soak binary).
 - The hosts differ in architecture and engine build; the Sorceress result being equal across them (92 kills, 16 potions) is the one cross-host V; for row A only the outcome class is comparable.
@@ -148,30 +148,30 @@ Not found in code and therefore the weakest part of the table: what makes two ru
 | pal-m4-09 | dead (`boss run killed`) | 23 | 266 | 0 | 21 | 20 | 57 | 4.04 | 236 | 4583350190 |
 | pal-m4-10 | dead (`boss run killed`) | 17 | 207 | 0 | 11 | 20 | 42 | 4.50 | 167 | 10aba0d65a |
 
-**Row A, Paladin seed 600, Orion (accelerated, loaded); valid runs**
+**Row A, Paladin seed 600, worker (accelerated, loaded); valid runs**
 
 | run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
 |---|---|---|---|---|---|---|---|---|---|---|
-| pal-orion-00 | dead (`boss run killed`) | 26 | 269 | 0 | 23 | 20 | 431 | 54.83 | 250 | 4785277cff |
-| pal-orion-01 | dead (`boss run killed`) | 17 | 184 | 0 | 7 | 20 | 226 | 53.80 | 142 | 576c3e3831 |
-| pal-orion-02 | dead (`boss run killed`) | 18 | 203 | 0 | 19 | 20 | 322 | 57.31 | 168 | fdd7c0b69d |
-| pal-orion-04 | dead (`boss run killed`) | 17 | 188 | 0 | 9 | 20 | 330 | 60.54 | 147 | 37dafb8d38 |
-| pal-orion-05 | dead (`boss run killed`) | 18 | 202 | 0 | 11 | 20 | 310 | 58.66 | 160 | e957828e8b |
-| pal-orion-07 | dead (`boss run killed`) | 18 | 178 | 0 | 9 | 20 | 144 | 38.48 | 152 | ed92d13a92 |
-| pal-orion-08 | dead (`boss run killed`) | 18 | 163 | 0 | 7 | 20 | 134 | 38.60 | 156 | 16ef287244 |
-| pal-orion-09 | dead (`boss run killed`) | 13 | 178 | 0 | 9 | 20 | 159 | 45.91 | 137 | 4a9539f3a4 |
-| pal-orion-10 | dead (`boss run killed`) | 16 | 177 | 0 | 7 | 20 | 326 | 37.75 | 140 | 4476a335e2 |
+| pal-wk-00 | dead (`boss run killed`) | 26 | 269 | 0 | 23 | 20 | 431 | 54.83 | 250 | 4785277cff |
+| pal-wk-01 | dead (`boss run killed`) | 17 | 184 | 0 | 7 | 20 | 226 | 53.80 | 142 | 576c3e3831 |
+| pal-wk-02 | dead (`boss run killed`) | 18 | 203 | 0 | 19 | 20 | 322 | 57.31 | 168 | fdd7c0b69d |
+| pal-wk-04 | dead (`boss run killed`) | 17 | 188 | 0 | 9 | 20 | 330 | 60.54 | 147 | 37dafb8d38 |
+| pal-wk-05 | dead (`boss run killed`) | 18 | 202 | 0 | 11 | 20 | 310 | 58.66 | 160 | e957828e8b |
+| pal-wk-07 | dead (`boss run killed`) | 18 | 178 | 0 | 9 | 20 | 144 | 38.48 | 152 | ed92d13a92 |
+| pal-wk-08 | dead (`boss run killed`) | 18 | 163 | 0 | 7 | 20 | 134 | 38.60 | 156 | 16ef287244 |
+| pal-wk-09 | dead (`boss run killed`) | 13 | 178 | 0 | 9 | 20 | 159 | 45.91 | 137 | 4a9539f3a4 |
+| pal-wk-10 | dead (`boss run killed`) | 16 | 177 | 0 | 7 | 20 | 326 | 37.75 | 140 | 4476a335e2 |
 
-**Orion voids (not counted)**
+**worker voids (not counted)**
 
 | run | status | reason |
 |---|---|---|
-| pal-orion-03 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
-| pal-orion-06 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
-| pal-orion-08 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
-| pal-orion-09 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
-| pal-orion-03 (rerun) | BLOCKED | seeding: context deadline exceeded (read unix @->/home/jesse/d2d-lab/slots/1/d2d.sock: i/o timeout) |
-| pal-orion-06 (rerun) | BLOCKED | seeding: context deadline exceeded (read unix @->/home/jesse/d2d-lab/slots/1/d2d.sock: i/o timeout) |
+| pal-wk-03 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
+| pal-wk-06 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
+| pal-wk-08 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
+| pal-wk-09 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
+| pal-wk-03 (rerun) | BLOCKED | seeding: context deadline exceeded (read on the slot socket: i/o timeout) |
+| pal-wk-06 (rerun) | BLOCKED | seeding: context deadline exceeded (read on the slot socket: i/o timeout) |
 
 **Row A, M4, one Go thread (`GOMAXPROCS=1`)**
 
@@ -246,21 +246,21 @@ Not found in code and therefore the weakest part of the table: what makes two ru
 | sorc-m4-09 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 53 | 6.99 | 92 | 12c0585920 |
 | sorc-m4-10 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 48 | 4.88 | 92 | 12c0585920 |
 
-**Row B, Sorceress seed 601, 15 virtual minute window, Orion**
+**Row B, Sorceress seed 601, 15 virtual minute window, worker**
 
 | run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
 |---|---|---|---|---|---|---|---|---|---|---|
-| sorc-orion-00 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 188 | 36.56 | 92 | 12c0585920 |
-| sorc-orion-01 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 187 | 38.28 | 92 | 12c0585920 |
-| sorc-orion-02 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 788 | 75.58 | 92 | 12c0585920 |
-| sorc-orion-03 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 460 | 38.85 | 92 | 12c0585920 |
-| sorc-orion-04 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 174 | 37.54 | 92 | 12c0585920 |
-| sorc-orion-05 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 208 | 38.99 | 92 | 12c0585920 |
-| sorc-orion-06 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 250 | 39.48 | 92 | 12c0585920 |
-| sorc-orion-07 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 175 | 36.60 | 92 | 12c0585920 |
-| sorc-orion-08 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 235 | 50.19 | 92 | 12c0585920 |
-| sorc-orion-09 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 194 | 36.88 | 92 | 12c0585920 |
-| sorc-orion-10 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 184 | 39.71 | 92 | 12c0585920 |
+| sorc-wk-00 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 188 | 36.56 | 92 | 12c0585920 |
+| sorc-wk-01 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 187 | 38.28 | 92 | 12c0585920 |
+| sorc-wk-02 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 788 | 75.58 | 92 | 12c0585920 |
+| sorc-wk-03 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 460 | 38.85 | 92 | 12c0585920 |
+| sorc-wk-04 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 174 | 37.54 | 92 | 12c0585920 |
+| sorc-wk-05 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 208 | 38.99 | 92 | 12c0585920 |
+| sorc-wk-06 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 250 | 39.48 | 92 | 12c0585920 |
+| sorc-wk-07 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 175 | 36.60 | 92 | 12c0585920 |
+| sorc-wk-08 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 235 | 50.19 | 92 | 12c0585920 |
+| sorc-wk-09 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 194 | 36.88 | 92 | 12c0585920 |
+| sorc-wk-10 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 184 | 39.71 | 92 | 12c0585920 |
 
 **Row B, Sorceress seed 601, M4, REAL TIME (runs 1, 2, 4 stuck in the Act 2 town: no age-15 minute line; 1, 2, 4 cut by me at 25 to 30 wall minutes)**
 
