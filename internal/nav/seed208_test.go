@@ -8,7 +8,7 @@ import (
 	"d2lod-bot/internal/env"
 )
 
-// Exploratory sweep seeds 207 and 208 (card navsweep, docs/probes/nav-sweep-2026-12-03.md): the Outer Cloister (27, 56x40) with
+// Exploratory sweep seeds 207, 208 and 219 (offset 56,-35) (card navsweep, docs/probes/nav-sweep-2026-12-03.md): the Outer Cloister (27, 56x40) with
 // the Barracks 28 at offsets (-50,-8) (207, west, 50x70) and (56,-21) (208, east, 60x56, covers rows 0..35). The gap to the
 // Barracks is the 3 rows around row 28 on the edge. The second offset was read as an equal-height neighbour above-right, so
 // the east strip stopped at row 19 and nav answered "no usable gate" (Replay of recorded d2d replies, FIXTURE capture on a
@@ -25,11 +25,11 @@ func seedCloister(t *testing.T, seed string) (*Navigator, *d2dworld.World) {
 	return n, w
 }
 
-func TestSeed207And208BarracksGate(t *testing.T) {
+func TestSweepSeedsBarracksGate(t *testing.T) {
 	for _, tc := range []struct {
 		seed  string
 		wantX int // the gap is on the west edge (0) or the east edge (279)
-	}{{"seed207", 0}, {"seed208", 279}} {
+	}{{"seed207", 0}, {"seed208", 279}, {"seed219", 279}} {
 		t.Run(tc.seed, func(t *testing.T) {
 			n, w := seedCloister(t, tc.seed)
 			lm := w.Current()

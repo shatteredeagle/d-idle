@@ -25,6 +25,8 @@ owns:
   - "internal/d2dworld/placelinked_test.go"
   - "internal/d2dworld/testdata/seed207/"
   - "internal/d2dworld/testdata/seed208/"
+  - "internal/d2dworld/testdata/seed219/"
+  - "internal/d2dworld/testdata/seed224/"
   - "internal/d2dworld/testdata/seed104/"
   - "internal/questboard/resume.go"
   - "internal/questboard/auto.go"

@@ -104,7 +104,7 @@ func (n *Navigator) dumpFailure(levelNo int, cause error) {
 		return
 	}
 	navDumps++
-	p := filepath.Join(dir, fmt.Sprintf("nav-%d-to%d-%02d.json.gz", d.Level, levelNo, navDumps))
+	p := filepath.Join(dir, fmt.Sprintf("nav-%d-to%d-%d-%02d.json.gz", d.Level, levelNo, os.Getpid(), navDumps))
 	f, err := os.Create(p)
 	if err != nil {
 		return
