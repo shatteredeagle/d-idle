@@ -28,4 +28,4 @@
 9. Commit trailers: Co-Authored-By (the model that ran the work), Claude-Session, Change. Shared files (BACKLOG, CHANGELOG, INDEX, OWNERS, STATUS) are generated at merge from your card; write no lines for them (a `backlog/merge-lines/<branch>.txt` is optional and legacy).
 10. Processes only through `tools/agentrun.sh`; reap before the report. Whole-repo go test/vet only via `labrun` on the worker host. Before the report run `tools/preflight-local.sh` (one command, the queue's own preflight set) and paste its last line.
 11. Tag claims V (say how), S or U. No live game unless the brief names the instance.
-12. No agent cap; keep at least 3 running; the real limits are Orion capacity checks (`tools/capacity.sh`) and merge queue depth.
+12. No agent cap; keep at least 3 running; the real limits are worker-host capacity checks (`tools/capacity.sh`) and merge queue depth.
