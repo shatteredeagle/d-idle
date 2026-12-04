@@ -132,6 +132,9 @@ backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2scenario/run.go  credit-runner  smithfix
+cmd/d2scenario/tap.go  credit-runner  smithfix
+cmd/d2scenario/tap_test.go  credit-runner  smithfix
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
@@ -211,6 +214,7 @@ docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
+docs/probes/smithfix-2026-12-03.md  credit-runner  smithfix
 docs/probes/sorceress-newbuild-2026-11-30.md  live-agent  sorcnew
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  skpbarb
@@ -246,6 +250,11 @@ internal/bot/runner.go  credit-runner  cainfix4
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/fight.go  credit-runner  smithfix
+internal/combat/fighter.go  credit-runner  smithfix
+internal/combat/offlevel_test.go  credit-runner  smithfix
+internal/combat/reach.go  credit-runner  smithfix
+internal/combat/target.go  credit-runner  smithfix
 internal/d2/  credit-runner  missilekind
 internal/d2dworld/border.go  credit-runner  navsweep
 internal/d2dworld/placelinked_test.go  credit-runner  navsweep
@@ -255,6 +264,7 @@ internal/d2dworld/testdata/seed208/  credit-runner  navsweep
 internal/d2dworld/testdata/seed219/  credit-runner  navsweep
 internal/d2dworld/testdata/seed224/  credit-runner  navsweep
 internal/d2dworld/world.go  credit-runner  navsweep
+internal/d2dworld/world.go  credit-runner  smithfix
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
@@ -262,7 +272,11 @@ internal/decide/variants_test.go  credit-runner  qdensity
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/gatedoor.go  credit-runner  navsweep
+internal/nav/gatedoor.go  credit-runner  smithfix
+internal/nav/mouthgate.go  credit-runner  smithfix
+internal/nav/nav.go  credit-runner  smithfix
 internal/nav/navdump.go  credit-runner  navsweep
+internal/nav/offlevel_test.go  credit-runner  smithfix
 internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/plandata/  credit-runner  amazonbow
@@ -270,6 +284,7 @@ internal/power/  credit-runner  dlv-cleanup
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
 internal/questboard/resume.go  credit-runner  navsweep
+internal/scenario/scenario.go  credit-runner  smithfix
 internal/scenario/skillid_test.go  live-agent  readycombat
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/rewardhold.go  credit-runner  cainfix4
