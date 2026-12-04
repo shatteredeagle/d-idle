@@ -1,0 +1,5 @@
+d2dslot.sh line (host busy message): bash 3.2 (macOS /bin/bash) cannot parse a case with unbalanced parens inside $( ).
+Replace:
+		[ -z "$busy" ] || echo "d2dslot: host busy$(case $busy in *"(load)"*) echo " (load)";; esac), slot >= $FREE_SLOTS refused:$busy" >&2
+with:
+		if [ -n "$busy" ]; then lt=; case $busy in *"(load)"*) lt=" (load)" ;; esac; echo "d2dslot: host busy$lt, slot >= $FREE_SLOTS refused:$busy" >&2; fi
