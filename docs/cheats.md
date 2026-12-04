@@ -21,7 +21,7 @@ Reading is always allowed. Writing is allowed for SETUP, INSTRUMENTATION, DIAGNO
   without one is refused and still written to the ledger (reason `(none)`).
 - Actor = `Request.Actor`, else `$D2BOT_AGENT`, else `unknown`. `tools/live.sh` does not forward env to the remote run, so pass
   `--actor NAME` to d2cheat.
-- Character allowlist (Testy, Botty, Navi, Combi, Towni, Booti, Multi; case-insensitive). Memory cheats read the name from the
+- Character allowlist (`internal/cheat/policy.go` `Allowed`, the source of truth; case-insensitive; V: read from the file 2026-12-03: Testy, Botty, Navi, Combi, Towni, Booti, Multi, Palli, Palli2, Amazi, Necki, Druki, Assi, Barby, Ladlive). Memory cheats read the name from the
   running game, save cheats from the file header (and the file name must match it). Anything else is refused.
 - Offline only: memory cheats read `GameInfo` (RVA 0x3A0438: server ip +0x37, account +0x8D, realm +0xD5) and refuse if any is
   non-empty. VERIFIED LIVE that all three are empty in single player; what Battle.net fills in is UNVERIFIED (we never go online).
@@ -42,10 +42,10 @@ Fork gaps (U, nothing patched here): no verb makes a runeword (Stealth), a uniqu
 Applies to characters made by `tools/soak/fresh.sh` (names in `tools/soak/fresh-names.txt`, see [fresh-character.md](fresh-character.md)).
 - Those names are NOT on the built-in allow-list (`internal/cheat.Allowed`), deliberately unchanged: no cheat can touch them unless someone
   names them with `D2CHEAT_ALLOW=Freshb` (or the allow file) for one task. Adding a name there is a decision to note in the report.
-- Baseline for any gate soak (G1, G2, 24 h): NO cheats at all, ever, on that character. Not before the run, not during.
+- Baseline for any gate soak (Gate 1 to 3; G1 and G2 are retired names, decisions.md "Gate names"): NO cheats at all, ever, on that character. Not before the run, not during.
 - The only planned exception is the merc probe (plan-v2 M4): gold only (`d2cheat gold`), with a reason, on a character that is then
   retired from gates. Level, XP, stats, god and save edits on a fresh character make it a debugging character, not a gate character.
-- Rule: a character that appears in the ledger (any kind, also refused or failed lines) never counts toward a gate. `soak24.sh preflight <iN> NAME`
+- Rule: a fresh character that appears in the ledger (any kind, also refused or failed lines) never counts toward a gate as an EARNED run. The one exception is the SETUP-EQUIPPED held-out check (section "SETUP-EQUIPPED" above): its gear writes are ledgered before the start and it is labelled SETUP-EQUIPPED, never EARNED. `soak24.sh preflight <iN> NAME`
   and `soak24.sh start ... --char NAME` WARN when the ledger on the worker host has an entry for NAME (`tools/soak/ledgercheck.sh`); the warning is
   advisory, the verdict is made by whoever reads the soak report: write "cheated, not a gate run" into it.
 

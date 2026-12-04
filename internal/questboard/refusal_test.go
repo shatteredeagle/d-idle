@@ -155,8 +155,12 @@ func TestWorldRefusalsInOneSecondAreOneTry(t *testing.T) {
 					now = now.Add(samePathWindow + time.Second)
 					r.tick(1)
 				}
-				if run := r.x.runOf(t, den, clr); run.Code != "gave_up" {
-					t.Fatalf("three tries a minute apart did not park: %+v", run)
+				want := "gave_up"
+				if strings.Contains(base, "nav: no exit to that level") {
+					want = CodeNoExit // card navfix: the pause policy retries it on a timer
+				}
+				if run := r.x.runOf(t, den, clr); run.Code != want {
+					t.Fatalf("three tries a minute apart did not park as %s: %+v", want, run)
 				}
 			})
 		}

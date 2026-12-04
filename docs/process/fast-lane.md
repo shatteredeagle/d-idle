@@ -22,7 +22,7 @@ Owner goal: when the owner asks for a feature or a bug is found, it is built and
 
 When unsure, ask in the report; the coordinator picks. A fix for a bug found live ships on unless one of the dark reasons applies.
 
-A change with no new knob needs no ledger row, no flip and no cap budget (V: grep of `tools/ci/check.sh`, `tools/ci/ownscheck.py`, `tools/ci/knobbudget.py`, `tools/backlog/check.py` and the ops merge tools on 2026-11-28: the ledger is required only for a default-0 knob marked `[dark-launch]`). A NEW knob still counts against the knob budget (`knob_net`, [threshold-governance.md](threshold-governance.md)); a ship-on change that needs a tunable gives it a working non-zero default, without the marker.
+A change with no new knob needs no ledger row, no flip and no cap budget (V: grep of `tools/ci/check.sh`, `tools/ci/ownscheck.py`, `tools/ci/knobbudget.py`, `tools/backlog/check.py` and the ops merge tools on 2026-11-28: the ledger is required only for a default-0 knob marked `[dark-launch]`). A NEW knob is reported by the knob budget (information only, [threshold-governance.md](threshold-governance.md)) and needs a default, a test and a graduation plan; a ship-on change that needs a tunable gives it a working non-zero default, without the marker.
 
 ## Ship-on checklist (the card and PR)
 
@@ -49,6 +49,6 @@ Limits (say them, do not hide them): the watch is liveness only. A death is not 
 2. By hand, same effect: `tools/dev-update.sh --rollback --to <canary>` on the head box.
 3. Then main is fixed: either a fix-forward branch, or `git revert <merge commit>` on a new `agent/revert-<card>` branch, through the merge queue like any branch (`mergeq add agent/revert-<card> --card <card>`). Never a push to main by hand. The card gets a line in `result:` naming the revert.
 
-## Proposed decision (for the coordinator; not in decisions.md yet)
+## Decision (recorded in docs/decisions.md, 2026-11-28; the line below is the original proposal text)
 
 "2026-11-28 (user, pre-approved plan): new work ships on by default to the canary with automatic rollback on a hard breach; a default-0 dark knob with a ledger row is reserved for risky changes (data or save mutation, irreversible hero effects, owner-gated rows, safety floors, nothing observable). Policy: docs/process/fast-lane.md."

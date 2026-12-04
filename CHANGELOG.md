@@ -8,6 +8,13 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into govdocs <!--sg:agent/govdocs-->
+- govlabels: card owns and result <!--sg:agent/govlabels-->
+- Merge branch 'main' into knobrule <!--sg:agent/knobrule-->
+- Merge branch 'main' into governrev <!--sg:agent/governrev-->
+- Merge branch 'main' into macresearch <!--sg:agent/macresearch-->
+- Merge branch 'main' into navfix <!--sg:agent/navfix-->
+- relsync: fill result <!--sg:agent/relsync-->
 - cardparse: status.py frontmatter skips dash lines of scalar keys <!--sg:agent/cardparse-->
 - Merge branch 'main' into thrashfix <!--sg:agent/thrashfix-->
 - Merge branch 'main' into linsoak4 <!--sg:agent/linsoak4-->

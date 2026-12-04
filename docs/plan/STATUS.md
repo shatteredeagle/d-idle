@@ -93,6 +93,12 @@
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
+| navfix | queued | - | `internal/d2dworld/`<br>`internal/nav/seed103_test.go`<br>`internal/questboard/`<br>`data/questboard/resume.json`<br>`internal/bot/loop.go`<br>`internal/bot/failhazard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`docs/probes/navfix-2026-12-03.md` | - |
+| macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
+| knobrule | proposed | - | `docs/process/threshold-governance.md`<br>`docs/backlog-howto.md`<br>`docs/process/fast-lane.md`<br>`tools/ci/knobbudget.py`<br>`tools/ci/test_knobbudget.py`<br>`docs/decisions.md` | - |
+| governrev | proposed | - | `docs/research/governance-review-2026-12-03.md` | - |
+| govlabels | proposed | - | `docs/process/labels-and-claims.md`<br>`GLOSSARY.md`<br>`docs/decisions.md`<br>`data/seeds/`<br>`data/darklaunch/`<br>`data/darklaunch-cap.json`<br>`docs/process/dark-launch.md` | - |
+| govdocs | proposed | - | `AGENTS.md`<br>`docs/agents/rules-short.md`<br>`docs/cheats.md`<br>`docs/START-HERE.md`<br>`docs/backlog-howto.md`<br>`docs/process/`<br>`docs/archive/`<br>`docs/roadmap.md`<br>`tools/ci/check.sh` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -195,14 +201,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 85759d28a 12-03 19:05 `Merge agent/cardparse: cardparse: status.py frontmatter skips dash lines of scalar keys` (cardparse)
-- 47c2a4091 12-03 18:21 `Merge agent/thrashfix: Merge branch 'main' into thrashfix` (thrashfix)
-- db813b6ef 12-03 18:20 `Merge branch 'main' into thrashfix` (-)
-- 2341d25da 12-03 18:15 `Merge agent/orphanfix: Merge branch 'main' into orphanfix` (orphanfix)
-- 1e2f5604a 12-03 18:13 `Merge branch 'main' into orphanfix` (-)
-- d22b9c111 12-03 18:13 `Merge agent/linsoak4: Merge branch 'main' into linsoak4` (linsoak4)
-- 41cbc01fd 12-03 18:11 `Merge branch 'main' into linsoak4` (-)
-- 2f180c738 12-03 18:11 `Merge agent/pallheld: Merge branch 'main' into pallheld` (pallheld)
-- a5bd11f2b 12-03 18:10 `Merge branch 'main' into pallheld` (-)
-- f24400d1d 12-03 17:55 `Merge agent/andyfix2: Merge branch 'main' into andyfix2` (andyfix2)
+- 5648e9c0e 12-03 20:29 `Merge agent/govdocs: Merge branch 'main' into govdocs` (govdocs)
+- 190edbc6e 12-03 20:27 `Merge branch 'main' into govdocs` (-)
+- 57a866b1f 12-03 20:21 `Merge agent/govlabels: govlabels: card owns and result` (govlabels)
+- 10cbd4825 12-03 20:06 `Merge agent/knobrule: Merge branch 'main' into knobrule` (knobrule)
+- a255dd1ce 12-03 20:04 `Merge branch 'main' into knobrule` (-)
+- 63ed97089 12-03 20:01 `Merge agent/governrev: Merge branch 'main' into governrev` (governrev)
+- b94e47751 12-03 20:01 `Merge agent/macresearch: Merge branch 'main' into macresearch` (macresearch)
+- 1e5bf4c39 12-03 19:58 `Merge branch 'main' into governrev` (-)
+- c1f757892 12-03 19:58 `Merge branch 'main' into macresearch` (-)
+- 9fc02158f 12-03 19:49 `Merge agent/navfix: Merge branch 'main' into navfix` (navfix)
 <!-- statusgen:end -->
