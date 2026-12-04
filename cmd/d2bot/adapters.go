@@ -51,7 +51,15 @@ func (m moverAdapter) TeleportToArea(ctx context.Context, levelNo int) error {
 
 type fighterAdapter struct{ f *combat.Fighter }
 
+// SetBoard tells the fighter a board boss script runs (the path field of a boss kill line, docs/journal.md).
+func (a fighterAdapter) SetBoard(on bool) { a.f.SetBoard(on) }
+
 func (a fighterAdapter) IsIgnored(id uint32, dist float64) bool { return a.f.IsIgnored(id, dist) }
+
+// HostilesNear feeds the engage journal (journal.go engagePreempt asserts it; without it the pre-emption log is silently off).
+func (a fighterAdapter) HostilesNear(snap *d2.Snapshot, dist int) int {
+	return a.f.HostilesNear(snap, dist)
+}
 
 // ProfileErr feeds the invariant monitor (no-combat-profile).
 func (a fighterAdapter) ProfileErr() error { return a.f.ProfileErr() }
@@ -107,6 +115,9 @@ func (a fighterAdapter) SetDeathWeights(w combat.DeathWeights) { a.f.SetDeathWei
 
 // SetWalking tells the fighter the bot is on a travel or quest walk (the crowd-abandon rule applies to walks).
 func (a fighterAdapter) SetWalking(on bool) { a.f.SetWalking(on) }
+
+// Staged reports a boss staging portal open (combat.Fighter.SetStaged): the potion burst rule stays a drink then (internal/bot/earlyexit.go bossStaged).
+func (a fighterAdapter) Staged() bool { return a.f.Staged() }
 
 // ArmyFacts passes the army facts to the arbiter view (card dlv-stance-army).
 func (a fighterAdapter) ArmyFacts(s *d2.Snapshot) map[string]int { return a.f.ArmyFacts(s) }

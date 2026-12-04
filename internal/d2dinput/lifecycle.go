@@ -135,6 +135,7 @@ func (p *Process) Start(ctx context.Context, s Spec) error {
 	cmd.Env = os.Environ()
 	if p.ConfigDir != "" {
 		cmd.Env = append(cmd.Env, "XDG_CONFIG_HOME="+p.ConfigDir)
+		cmd.Env = append(cmd.Env, PlatformUserDirEnv(p.ConfigDir)...)
 	}
 	if p.DataDir != "" {
 		cmd.Env = append(cmd.Env, "XDG_DATA_HOME="+p.DataDir)

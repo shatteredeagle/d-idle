@@ -26,7 +26,9 @@ func (r *Runner) earlyExit(snap *d2.Snapshot, a SafetyAction) SafetyAction {
 	host := r.hostileNear(snap, r.e.Tune.Combat.FightRadius)
 	switch a {
 	case SafetyDrinkLife:
-		if t.PotionBurstN <= 0 {
+		if t.PotionBurstN <= 0 || r.bossStaged() {
+			// a staged boss fight: the row's retreat line and its own portal are the escape; a fresh scroll portal would cancel the
+			// boss run and walk back from the waypoint (V clips of card bossbehaviour: "potion burst ... town portal" at 51 percent)
 			return a
 		}
 		r.obMu.Lock()
@@ -52,6 +54,15 @@ func (r *Runner) earlyExit(snap *d2.Snapshot, a SafetyAction) SafetyAction {
 		r.notePack(snap, host, now)
 	}
 	return a
+}
+
+// bossStaged: the fighter is in a boss fight with its staging portal open (combat.Fighter.SetStaged) and boss.behaviour is on.
+func (r *Runner) bossStaged() bool {
+	if r.e.Tune.Boss.Behaviour == 0 {
+		return false
+	}
+	st, ok := r.d.Fighter.(interface{ Staged() bool })
+	return ok && st.Staged()
 }
 
 func (r *Runner) notePack(snap *d2.Snapshot, host int, now time.Time) {

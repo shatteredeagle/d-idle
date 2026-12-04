@@ -101,7 +101,10 @@
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
 | clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
+| maclab | queued | - | `internal/d2denv/proc.go`<br>`internal/d2dinput/userdir.go`<br>`internal/d2dinput/userdir_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`tools/mac`<br>`tools/labmac.sh`<br>`tools/macshims`<br>`tools/d2dslot.sh`<br>`tools/agentreap.sh`<br>`tools/provingground/run.sh`<br>`docs/process/mac-lab.md`<br>`docs/research/mac-lab-fleet-2026-12-04.md`<br>`docs/probes/mac-lab-prove-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
+| bosslog | queued | - | `cmd/d2bot/adapters.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2why/main.go`<br>`cmd/d2why/main_test.go`<br>`docs/journal.md`<br>`docs/official-rows.md`<br>`internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`internal/bot/bossguard.go`<br>`internal/bot/bossguard_test.go`<br>`internal/bot/farm.go`<br>`internal/bot/journal.go`<br>`internal/bot/journal_test.go`<br>`internal/bot/plan.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/task.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/killpath_test.go`<br>`internal/journal/attempts.go`<br>`internal/journal/journal.go`<br>`internal/journal/journal_test.go`<br>`internal/journal/reduce.go`<br>`internal/journal/report.go`<br>`internal/plandata/progression-normal.json`<br>`internal/scenario/official.go`<br>`internal/scenario/official_test.go`<br>`internal/journal/testdata/attempts-paladin.jsonl`<br>`internal/journal/testdata/attempts-paladin.attempts.golden`<br>`internal/journal/testdata/attempts-sorceress.jsonl`<br>`internal/journal/testdata/attempts-sorceress.attempts.golden` | - |
+| navbot | proposed | - | `cmd/navinfer/main.go`<br>`cmd/navinfer/collect.go`<br>`cmd/navinfer/analyze.go`<br>`docs/probes/nav-inference-measurement-2026-12-04.md`<br>`internal/bot/failcause.go`<br>`internal/bot/failcause_test.go`<br>`internal/bot/failhazard_test.go`<br>`internal/bot/loop.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/doors_test.go`<br>`internal/d2map/static.go`<br>`internal/d2map/tracker.go`<br>`internal/nav/nav.go`<br>`internal/nav/borderhard_test.go`<br>`internal/d2dworld/testdata/inference`<br>`internal/d2dworld/npcpreset_test.go`<br>`cmd/navinfer/analyze_test.go`<br>`internal/d2dworld/border.go`<br>`internal/nav/exit.go`<br>`internal/nav/breakers.go`<br>`internal/nav/farside_test.go`<br>`internal/nav/seed242_test.go` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -203,14 +206,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- d3c5d9576 12-04 16:00 `Merge agent/townnpc2: Merge branch 'main' into townnpcpreset` (townnpc2)
-- d6427a2d6 12-04 16:00 `Merge agent/paladinrow: Merge branch 'main' into paladinrow` (paladinrow)
-- c7a74e64b 12-04 15:58 `Merge branch 'main' into townnpcpreset` (-)
-- 61725fd4f 12-04 15:58 `Merge branch 'main' into paladinrow` (-)
-- d1f17901f 12-04 15:52 `Merge agent/dlgrad1: Merge branch 'main' into dlgrad1` (dlgrad1)
-- b5c664c98 12-04 15:45 `Merge branch 'main' into dlgrad1` (-)
-- d7f9d67b9 12-04 15:31 `Merge agent/townnpc: merge origin/main` (townnpc)
-- 00ac04798 12-04 15:15 `merge origin/main` (-)
-- ea8bb8e55 12-04 15:14 `Merge agent/skillcards: skillcards: backlog cards from the skill-usage review (castlen, slotwhen, barbshouts, tablecover, immuneanswer, sorcstatic, tables5, respecdriver, necroready2)` (skillcards)
-- da8c602f1 12-04 13:59 `Merge agent/combatreview: Merge branch 'main' into combatreview` (combatreview)
+- 0e9d73509 12-04 18:08 `Merge agent/bosslog: Merge origin/main into bosslog (journal conflicts: keep both sides)` (bosslog)
+- 69866b367 12-04 18:00 `Merge origin/main into bosslog (journal conflicts: keep both sides)` (-)
+- 12102965e 12-04 17:50 `Merge agent/doorsverb: Merge branch 'main' into doorsverb` (doorsverb)
+- cf8c7bd9e 12-04 17:48 `Merge branch 'main' into doorsverb` (-)
+- b794cd679 12-04 17:46 `Merge remote-tracking branch 'origin/main' into agent/doorsverb` (-)
+- b51669d31 12-04 17:36 `Merge agent/navbot: Merge remote-tracking branch 'origin/main' into agent/navbot` (navbot)
+- f1a2d89e6 12-04 17:32 `Merge remote-tracking branch 'origin/main' into agent/navbot` (-)
+- f78877beb 12-04 17:22 `Merge agent/bossbehaviour: Merge remote-tracking branch 'origin/main' into agent/bossbehaviour` (bossbehaviour)
+- a00b6377b 12-04 17:18 `Merge remote-tracking branch 'origin/main' into agent/bossbehaviour` (-)
+- 0b5d691c0 12-04 17:17 `Merge agent/seedtwin: Merge remote-tracking branch 'origin/main' into agent/seedtwin` (seedtwin)
 <!-- statusgen:end -->

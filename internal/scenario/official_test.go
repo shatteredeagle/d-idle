@@ -328,3 +328,41 @@ func TestHeroSetRecipe(t *testing.T) {
 		t.Errorf("empty recipe lists everything: %v", m)
 	}
 }
+
+func TestBossKillPath(t *testing.T) {
+	const lev = `{"msg":"combat kill","monster":"Andariel","boss":true,"path":"leveler"}` + "\n"
+	const brd = `{"msg":"combat kill","monster":"Andariel","boss":true,"path":"board"}` + "\n"
+	const run = `{"msg":"boss run","boss":"Andariel","killed":true,"path":"board"}` + "\n"
+	for name, c := range map[string]struct{ log, want string }{
+		"leveler only":       {lev, KillPathLeveler},
+		"board kill line":    {brd, KillPathBoard},
+		"board run wins":     {lev + run, KillPathBoard},
+		"unlabelled old log": {`{"msg":"combat kill","monster":"Andariel","boss":true}` + "\n", ""},
+		"other monster":      {`{"msg":"combat kill","monster":"Duriel","boss":true,"path":"leveler"}` + "\n", ""},
+		"run not killed":     {`{"msg":"boss run","boss":"Andariel","killed":false}` + "\n", ""},
+		"empty":              {"", ""},
+	} {
+		if got := BossKillPath([]byte(c.log), "Andariel"); got != c.want {
+			t.Errorf("%s: %q, want %q", name, got, c.want)
+		}
+	}
+}
+
+// A GREEN that came from the leveler's kill is VOID for a Paladin row and for a Sorceress row (the rule reads the log, not the class).
+func TestLevelerKillIsVoid(t *testing.T) {
+	for _, cls := range []string{"Paladin", "Sorceress"} {
+		row := officialRow(cls, "T10")
+		lev := []byte(`{"msg":"combat kill","monster":"Andariel","boss":true,"path":"leveler"}` + "\n")
+		got := ClassifyMeasured(resultWith(Green, "", 30), row, lev)
+		if got.Status != Void || !strings.Contains(got.Reason, "path=leveler") {
+			t.Errorf("%s: %s %q", cls, got.Status, got.Reason)
+		}
+		board := append(lev, []byte(`{"msg":"boss run","boss":"Andariel","killed":true}`+"\n")...)
+		if got := ClassifyMeasured(resultWith(Green, "", 30), row, board); got.Status != Green {
+			t.Errorf("%s: a board kill stays green: %s", cls, got.Status)
+		}
+		if got := ClassifyMeasured(resultWith(Green, "", 30), row, []byte(`{"msg":"combat kill","monster":"Andariel","boss":true}`+"\n")); got.Status != Green {
+			t.Errorf("%s: an unlabelled old log keeps its reading: %s", cls, got.Status)
+		}
+	}
+}

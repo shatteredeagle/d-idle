@@ -2,6 +2,9 @@ package d2dctl
 
 import (
 	"context"
+	"errors"
+	"fmt"
+	"strings"
 	"testing"
 	"time"
 
@@ -56,5 +59,48 @@ func TestLevelMonstersVerbMissing(t *testing.T) {
 	defer c.Close()
 	if lm, err := c.LevelMonsters(context.Background()); err == nil || lm != nil {
 		t.Fatalf("want an error, got %+v %v", lm, err)
+	}
+}
+
+// A "debug levelmonsters" reply is one JSON line and outgrew 64 KiB on a big level (V lab: seed 204 Kurast Docktown,
+// "d2dctl: line too long"); the reply limit is higher than the request limit (card doorsverb). The line here is the
+// recorded Kurast reply with its monsters repeated until it is over 100 KiB.
+func TestLevelMonstersLongReply(t *testing.T) {
+	var b strings.Builder
+	b.WriteString(`{"level":75,"unit":"cell","rooms_up":[0],"presets":[],"monsters":[`)
+	for i := 0; b.Len() < 100<<10; i++ {
+		if i > 0 {
+			b.WriteString(",")
+		}
+		fmt.Fprintf(&b, `{"id":%d,"type":3,"name":"zombie1","display":"Zombie","x":10.5,"y":11.5,"boss":"none","super":-1,"mode":"NU","life":50,"alive":true}`, i)
+	}
+	b.WriteString(`],"objpresets":[{"index":1,"class":23,"name":"Door","kind":"door","x":10.5,"y":11.5,"room":3,"built":false,"npc":-1}]}`)
+	if b.Len() <= MaxLine {
+		t.Fatalf("fixture too short: %d", b.Len())
+	}
+	path, cleanup, err := fake.TempSocket()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cleanup()
+	fix := fake.Sample()
+	fix.LevelMonsters = b.String()
+	srv, err := fake.New(path, fix, fake.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer srv.Close()
+	c := New(path, Options{Timeout: 5 * time.Second})
+	defer c.Close()
+	lm, err := c.LevelMonsters(context.Background())
+	if err != nil {
+		t.Fatalf("a %d byte reply must be read: %v", b.Len(), err)
+	}
+	if len(lm.Monsters) < 500 || len(lm.ObjPresets) != 1 || lm.ObjPresets[0].Kind != "door" {
+		t.Fatalf("%d monsters, %d objpresets", len(lm.Monsters), len(lm.ObjPresets))
+	}
+	// a request over MaxLine is still refused on our side
+	if _, err := c.Do(context.Background(), strings.Repeat("x", MaxLine)); !errors.Is(err, ErrLineTooLong) {
+		t.Fatal(err)
 	}
 }
