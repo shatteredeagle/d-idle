@@ -33,20 +33,6 @@
    "xp": 36372
   },
   {
-   "area": "Rogue Encampment",
-   "backend": "d2d",
-   "clvl": 4,
-   "deaths": 0,
-   "doing": "Playing through the early game",
-   "kills": 334,
-   "name": "Loopy",
-   "potionsUsed": 13,
-   "running": false,
-   "updated": "2026-10-31T00:10Z",
-   "uptime_seconds": 321,
-   "xp": 7700
-  },
-  {
    "area": "Stony Field",
    "backend": "d2lod (original game)",
    "clvl": 15,
@@ -70,8 +56,8 @@
   "live": false
  },
  "tagline": "say it: die dull",
- "ts": 1796400624,
- "updated": "2026-12-04T16:10Z",
+ "ts": 1796401519,
+ "updated": "2026-12-04T16:25Z",
  "work": [
   {
    "state": "working",

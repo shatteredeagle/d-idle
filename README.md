@@ -12,7 +12,6 @@ _Streams when the bot is running._
 No bot is running right now. The last run of each:
 
 - **Freshc**, Sorceress, d2lod (original game): level 8, 36,372 XP, 3,910 kills, 0 deaths, 89 potions drunk, run time 3h 04m. Now: recovering after trouble in Cold Plains, ended. Last update 2026-11-03 00:16 UTC.
-- **Loopy**, Sorceress, d2d: level 4, 7,700 XP, 334 kills, 0 deaths, 13 potions drunk, run time 0h 05m. Now: playing through the early game in Rogue Encampment, ended. Last update 2026-10-31 00:10 UTC.
 - **Soaky**, Sorceress, d2lod (original game): level 15, 195,140 XP, 7,100 kills, 4 deaths, 203 potions drunk, run time 8h 05m. Now: levelling up toward level 22 in Stony Field, ended. Last update 2026-10-30 20:26 UTC.
 
 ## Now building on d2d
@@ -113,7 +112,7 @@ Nothing merged in this window.
 
 [Chat and help: the d.idle Discord](https://discord.gg/U2v9q4h5UH)
 
-Last updated: 2026-12-04 16:10 UTC
+Last updated: 2026-12-04 16:25 UTC
 
 _Numbers are conservative._  
 _A check only counts as done once it has been verified for real: a live run in the game, or automated tests when that is what the check asks for._  
