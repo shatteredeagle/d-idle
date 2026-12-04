@@ -1,10 +1,11 @@
 ---
 id: TASK-1637
 title: 'skillreview: independent review of skill usage, other bots, gap analysis'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:31:00Z'
+updated_date: '2026-12-04T19:19:00Z'
 labels:
   - docs
   - research

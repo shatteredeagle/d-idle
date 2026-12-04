@@ -1,10 +1,13 @@
 ---
 id: TASK-1633
-title: 'combatreview: independent combat flow review, other-bot research and gap analysis'
-status: Proposed
+title: >-
+  combatreview: independent combat flow review, other-bot research and gap
+  analysis
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:23:00Z'
+updated_date: '2026-12-04T19:20:00Z'
 labels:
   - docs
   - research
