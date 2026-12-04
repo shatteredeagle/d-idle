@@ -28,6 +28,11 @@ setup() {
 	[ -e "$ML/data" ] || ln -s "$HOME/Games/Diablo II" "$ML/data"
 	if [ ! -x "$ML/engine/d2d.lab" ]; then
 		src=$HOME/lab-trial/build/eng-b/apps/d2d/d2d
+		if [ ! -x "$src" ] && [ -x "$HOME/didle-0.1.4/d2d/d2d" ]; then # M1: no native build, the macOS CI engine of the installed bundle (read-only copy, it targets macOS 15)
+			cp -R "$HOME/didle-0.1.4/d2d/lib" "$ML/engine/lib" && cp "$HOME/didle-0.1.4/d2d/d2d" "$ML/engine/d2d.lab" || return 1
+			{ echo "source: macOS CI engine of the installed didle bundle (fork pin line cbd04ef7b = lab line d7e6d7769 + CI/test commits), copied read-only"
+			  echo "sha256: $(shasum -a 256 "$ML/engine/d2d.lab" | cut -d' ' -f1)"; echo "installed: $(date -u +%Y-%m-%dT%H:%M:%SZ)"; } > "$ML/engine/ENGINE.txt"; return 0
+		fi
 		[ -x "$src" ] || { echo "pg-mac: no lab engine: put d2d.lab and ENGINE.txt in $ML/engine (docs/process/mac-lab.md)" >&2; return 1; }
 		cp "$src" "$ML/engine/d2d.lab"
 		{ echo "source: native build of the lab line rebase-20261130-d7e6d776 (commit d7e6d7769aeffc95b19458974d806ed6bf8f3f60), D2D_GAME_ONLY, Release, macOS arm64"
