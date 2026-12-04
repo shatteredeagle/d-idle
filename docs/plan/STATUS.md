@@ -94,6 +94,7 @@
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
+| govtools | proposed | - | `tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py`<br>`.github/workflows/ci.yml`<br>`tools/backlog/check.py`<br>`tools/backlog/status.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_status_frontmatter.py`<br>`tools/backlog/test_new_task.py`<br>`backlog/config.yml`<br>`docs/backlog-howto.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -196,6 +197,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0a364d525 12-03 21:38 `Merge agent/govtools: Merge origin/main into govtools` (govtools)
+- 11c81fcdd 12-03 21:34 `Merge origin/main into govtools` (-)
 - 962a9abf0 12-03 20:44 `Merge agent/recert: Merge branch 'main' into recert` (recert)
 - 7cc448753 12-03 20:43 `Merge branch 'main' into recert` (-)
 - 264076ff7 12-03 20:41 `Merge agent/splitrestore: Merge branch 'main' into splitrestore` (splitrestore)
@@ -203,7 +206,5 @@
 - 18712bae9 12-03 20:33 `Merge remote-tracking branch 'origin/main' into agent/splitrestore` (-)
 - 5648e9c0e 12-03 20:29 `Merge agent/govdocs: Merge branch 'main' into govdocs` (govdocs)
 - 190edbc6e 12-03 20:27 `Merge branch 'main' into govdocs` (-)
-- 57a866b1f 12-03 20:21 `Merge agent/govlabels: govlabels: card owns and result` (govlabels)
-- 10cbd4825 12-03 20:06 `Merge agent/knobrule: Merge branch 'main' into knobrule` (knobrule)
-- a255dd1ce 12-03 20:04 `Merge branch 'main' into knobrule` (-)
+- 0f86ee994 12-03 20:23 `Merge branch 'main' into govtools` (-)
 <!-- statusgen:end -->
