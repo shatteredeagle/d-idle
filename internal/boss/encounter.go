@@ -60,6 +60,11 @@ type Encounter struct {
 	// leads to the arena) instead of writing it off as "killed by a boss" (owner finding 2026-12-04: a real player recovers
 	// the body and finishes the kill). Empty or false keeps the old rule.
 	CorpseRetrieve bool `json:"corpseRetrieve,omitempty"`
+	// StageFirst opens the staging portal at the arrival point BEFORE the door crowd is cleared (default: after it), and runs
+	// the outer clear with the retreat line live. PullMinPct is the life percent under which the hero takes one top-up trip
+	// through the portal before the pull (0 = none). Both apply only with knob boss.behaviour on (card bossbehaviour).
+	StageFirst bool `json:"stageFirst,omitempty"`
+	PullMinPct int  `json:"pullMinPct,omitempty"`
 }
 
 // Hero is what a row is matched against: the combat profile's class key and whether it has a melee block.
@@ -126,6 +131,9 @@ func (e Encounter) Validate() error {
 	case "walk-drink":
 	default:
 		return fmt.Errorf("encounter %s: retreat %q (want portal or walk-drink)", e.Boss, e.Retreat)
+	}
+	if e.PullMinPct < 0 || e.PullMinPct > 100 {
+		return fmt.Errorf("encounter %s: pullMinPct %d (want 0 to 100)", e.Boss, e.PullMinPct)
 	}
 	if e.RetreatPct <= 0 || e.ChickenPct <= 0 || e.ChickenPct >= e.RetreatPct {
 		return fmt.Errorf("encounter %s: want 0 < chickenPct < retreatPct, have %d, %d", e.Boss, e.ChickenPct, e.RetreatPct)
@@ -234,6 +242,17 @@ func (r *runner) encounter(h Hero) *Encounter {
 	return &e
 }
 
+// pickEncounter reads the row once, before the order of the staging steps is decided.
+func (r *runner) pickEncounter(ctx context.Context) error {
+	v, err := r.w.View(ctx)
+	if err != nil {
+		return err
+	}
+	r.enc = r.encounter(Hero{Class: v.Class, Melee: v.Melee})
+	r.encPicked = true
+	return nil
+}
+
 func (r *runner) stagePoint() Pt {
 	if r.enc.Stage.At == "point" {
 		return r.enc.Stage.Pos
@@ -247,7 +266,9 @@ func (r *runner) stageUp(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	r.enc = r.encounter(Hero{Class: v.Class, Melee: v.Melee})
+	if !r.encPicked {
+		r.enc = r.encounter(Hero{Class: v.Class, Melee: v.Melee})
+	}
 	if r.enc == nil || !r.enc.PortalBeforePull {
 		return nil
 	}

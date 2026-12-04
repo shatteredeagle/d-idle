@@ -27,6 +27,10 @@ type Opts struct {
 	FloorOff func() bool
 	// RetreatForce (knob boss.retreat 1) turns every enabled encounter row on; without it only rows with onByDefault run.
 	RetreatForce bool
+	// Behaviour (knob boss.behaviour, default on) turns on the player-like order of card bossbehaviour for rows that ask for it:
+	// the staging portal before the door crowd (Encounter.StageFirst), the top-up trip before the pull (PullMinPct) and the
+	// retreat line during the outer clear. Off is the order of before that card (outer clear, then the portal).
+	Behaviour bool
 }
 
 func (o Opts) canTeleport() bool {
@@ -86,9 +90,10 @@ type runner struct {
 	t0  time.Time
 	cur string
 
-	enc    *Encounter // the boss's encounter row, nil = none (encounter.go)
-	portal bool       // the staging portal is open
-	trips  int        // portal trips of this run
+	encPicked bool       // enc was read before the staging order was decided
+	enc       *Encounter // the boss's encounter row, nil = none (encounter.go)
+	portal    bool       // the staging portal is open
+	trips     int        // portal trips of this run
 }
 
 // Run executes the script from wherever the character is: in town, on the route, or already in the arena.
@@ -132,11 +137,29 @@ func (r *runner) run(ctx context.Context) error {
 		return err
 	}
 	r.st.Arrival = v.Pos
-	if err := r.clearOuter(ctx); err != nil {
-		return err
+	if r.o.Behaviour {
+		if err := r.pickEncounter(ctx); err != nil {
+			return err
+		}
 	}
-	if err := r.stageUp(ctx); err != nil {
-		return err
+	if r.stageFirst() {
+		// the portal before the door crowd, a top-up trip when the walk down hurt, the crowd fought with the retreat line live
+		if err := r.stageUp(ctx); err != nil {
+			return err
+		}
+		if err := r.topUp(ctx); err != nil {
+			return err
+		}
+		if err := r.clearOuter(ctx); err != nil {
+			return err
+		}
+	} else {
+		if err := r.clearOuter(ctx); err != nil {
+			return err
+		}
+		if err := r.stageUp(ctx); err != nil {
+			return err
+		}
 	}
 	boss, err := r.locate(ctx)
 	if err != nil {
@@ -184,10 +207,98 @@ func (r *runner) clearOuter(ctx context.Context) error {
 		r.note("outer clear: %d hostiles within %d of the arrival", n, oc.Radius)
 	}
 	r.phase("outer-clear")
+	if r.enc != nil && r.portal && r.o.Behaviour {
+		return r.clearOuterStaged(ctx, oc, budget)
+	}
 	if err := r.a.ClearAround(ctx, r.st.Arrival, oc.Radius, budget); err != nil {
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
+		return passFatal(err)
+	}
+	return nil
+}
+
+// clearOuterStaged is the outer clear with the staging portal open: the fighter runs in staged mode (no escape of its own, the
+// row's leave line) and the clear is cut into slices so the retreat line of the row is read between them (a trip through the
+// portal heals and returns, then the sweep goes on). A slice that ends early means nothing is left to clear.
+func (r *runner) clearOuterStaged(ctx context.Context, oc OuterClear, budget time.Duration) error {
+	defer r.tune()()
+	end := r.w.Now().Add(budget)
+	step := 4 * r.slice()
+	for r.w.Now().Before(end) {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		v, err := r.w.View(ctx)
+		if err != nil {
+			return err
+		}
+		if v.Dead {
+			return ErrDead
+		}
+		if acted, err := r.stageRetreat(ctx, v); err != nil {
+			return err
+		} else if acted {
+			continue
+		}
+		t0 := r.w.Now()
+		if err := r.a.ClearAround(ctx, r.st.Arrival, oc.Radius, step); err != nil {
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			return passFatal(err)
+		}
+		if r.w.Now().Sub(t0) < step*3/4 {
+			// nothing left to clear: one last look at the life line, the crowd may have taken the hero under it
+			v, err := r.w.View(ctx)
+			if err != nil {
+				return err
+			}
+			if v.Dead {
+				return ErrDead
+			}
+			if acted, err := r.stageRetreat(ctx, v); err != nil {
+				return err
+			} else if acted {
+				continue
+			}
+			return nil
+		}
+	}
+	return nil
+}
+
+// stageFirst: the row asks for the portal before the door crowd and the behaviour switch is on.
+func (r *runner) stageFirst() bool {
+	return r.o.Behaviour && r.enc != nil && r.enc.StageFirst
+}
+
+// topUp is the pre-pull heal: with the portal open and the life under the row's PullMinPct, one trip through the portal
+// (town heal, potion refill, return) before the door crowd or the boss is touched. It does not use up a retreat trip.
+func (r *runner) topUp(ctx context.Context) error {
+	e := r.enc
+	if e == nil || !r.portal || e.PullMinPct <= 0 {
+		return nil
+	}
+	sg, ok := r.a.(Stager)
+	if !ok {
+		return nil
+	}
+	v, err := r.w.View(ctx)
+	if err != nil {
+		return err
+	}
+	if v.LifePct() >= e.PullMinPct {
+		return nil
+	}
+	r.phase("stage-heal")
+	r.note("top-up before the pull at %d%% life (row line %d%%)", v.LifePct(), e.PullMinPct)
+	if err := sg.PortalTrip(ctx); err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		r.note("top-up trip: %v", err)
 		return passFatal(err)
 	}
 	return nil

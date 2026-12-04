@@ -11,7 +11,9 @@
       "maxTrips": 3,
       "chickenPct": 10,
       "sliceMs": 1000,
-      "corpseRetrieve": true
+      "corpseRetrieve": true,
+      "stageFirst": true,
+      "pullMinPct": 80
     },
     {
       "boss": "Andariel",
@@ -25,7 +27,9 @@
       "maxTrips": 3,
       "chickenPct": 10,
       "sliceMs": 1000,
-      "corpseRetrieve": true
+      "corpseRetrieve": true,
+      "stageFirst": true,
+      "pullMinPct": 80
     },
     {
       "boss": "Andariel",
