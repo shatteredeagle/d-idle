@@ -38,7 +38,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 136 | 105 | 1 | 0 | 25 | 0 | 5 | 77% | 2026-12-04 | 6 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1411 sorcnew |
-| m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-04 | 0 | TASK-1589 macengine |
+| m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 31 | 9 | 0 | 0 | 0 | 17 | 0 | 29% | 2026-12-04 | 22 | - |
 | m-21 Bot core and arbiter | 138 | 123 | 0 | 0 | 8 | 0 | 4 | 89% | 2026-12-04 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
