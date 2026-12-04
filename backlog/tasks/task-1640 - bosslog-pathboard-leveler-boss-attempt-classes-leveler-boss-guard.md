@@ -1,7 +1,7 @@
 ---
 id: TASK-1640
 title: 'bosslog: path=board|leveler, boss attempt classes, leveler boss guard'
-status: In Progress
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:43:00Z'
@@ -54,6 +54,7 @@ owns:
   - "internal/journal/testdata/attempts-sorceress.attempts.golden"
 exclusive: []
 contracts: []
+updated_date: '2026-12-04 23:19'
 ---
 
 ## Description
