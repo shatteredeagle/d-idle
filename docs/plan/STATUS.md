@@ -97,6 +97,7 @@
 | cainfix4 | proposed | - | `internal/bot/rewardhold.go`<br>`internal/bot/rewardhold_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`docs/probes/cainfix4-2026-12-03.md`<br>`internal/bot/goal.go`<br>`internal/town/rewardhold.go`<br>`internal/town/rewardhold_test.go`<br>`internal/town/chores.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go` | - |
 | navsweep | proposed | - | `internal/nav/gatedoor.go`<br>`internal/nav/navdump.go`<br>`internal/nav/exit.go`<br>`internal/nav/seed104_test.go`<br>`internal/nav/seed208_test.go`<br>`internal/d2dworld/border.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/placelinked_test.go`<br>`internal/d2dworld/testdata/seed207/`<br>`internal/d2dworld/testdata/seed208/`<br>`internal/d2dworld/testdata/seed219/`<br>`internal/d2dworld/testdata/seed224/`<br>`internal/d2dworld/testdata/seed104/`<br>`internal/questboard/resume.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_ready_test.go`<br>`data/questboard/resume.json`<br>`docs/probes/nav-sweep-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
+| earnedpal | proposed | - | `docs/probes/earned-paladin-andariel-2-2026-12-04.md`<br>`data/seeds/heldout.json`<br>`docs/probes/test-characters.md` | - |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -200,6 +201,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- faad758b2 12-04 12:52 `Merge agent/earnedpal: earnedpal: informational probe doc, card result, test characters` (earnedpal)
+- d379e148e 12-04 12:46 `Merge remote-tracking branch 'origin/main' into agent/earnedpal` (-)
 - 8d7642ccc 12-04 12:18 `Merge agent/macfleet: macfleet: leakcheck fix (host names in the plan doc)` (macfleet)
 - 669ebc533 12-04 12:03 `Merge origin/main into macfleet` (-)
 - d0cbb784b 12-04 11:23 `Merge agent/macsign: macsign: macOS signing and notarization tooling, mac-sign CI job (off), owner steps` (macsign)
@@ -208,6 +211,4 @@
 - 13402715f 12-04 09:49 `Merge branch 'main' into sorcfields` (-)
 - cc1e05bf3 12-04 09:32 `Merge branch 'main' into whymvp1` (-)
 - c586113db 12-04 09:24 `Merge origin/main into whymvp1` (-)
-- 81d9a9e6c 12-04 09:22 `Merge origin/main into sorcfields` (-)
-- f92b48a6e 12-04 09:15 `Merge agent/whyreview: Merge branch 'main' into whyreview` (whyreview)
 <!-- statusgen:end -->
