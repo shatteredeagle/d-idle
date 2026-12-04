@@ -71,7 +71,12 @@ const exitMaxDoors = 24
 // this level that touch the neighbour (d2map LevelMap.BorderCells; the Rogue Encampment's 15-cell gap to the
 // Blood Moor at x=5960, y=4945..4959 is VERIFIED LIVE by MAP). Tile exits (LevelMap.Exits: caves, stairs) are
 // UNVERIFIED on this client. If no way out is known yet, the level is explored until one shows up.
-func (n *Navigator) ExitTo(ctx context.Context, levelNo int) error {
+func (n *Navigator) ExitTo(ctx context.Context, levelNo int) (err error) {
+	defer func() {
+		if err != nil && errors.Is(err, ErrNoPath) {
+			n.dumpFailure(levelNo, err)
+		}
+	}()
 	prev := n.wantExit
 	n.wantExit = levelNo
 	defer func() { n.wantExit = prev }()
