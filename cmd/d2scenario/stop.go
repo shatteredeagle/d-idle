@@ -19,8 +19,10 @@ var stopCtx = context.Background()
 // every run. The run is never judged.
 func stopResult(runCtx, sigCtx context.Context, trace string, refused int, res scenario.Result) scenario.Result {
 	cause := "wall cap reached"
+	res.Cause = scenario.CauseWallCap
 	if sigCtx.Err() != nil {
 		cause = "stopped by request (SIGTERM or SIGINT to the runner)"
+		res.Cause = scenario.CauseSignal
 	} else if runCtx.Err() != context.DeadlineExceeded {
 		cause = "stopped: " + runCtx.Err().Error()
 	}

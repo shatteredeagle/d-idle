@@ -6,6 +6,7 @@
  "tiers": {
   "T10": {
    "clvl": 10,
+   "entry": {"clvl": 18, "clvl_margin": 1, "gold_max": 2900, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
    "items": [
     {
      "slot": "rhand",
@@ -54,6 +55,7 @@
   },
   "T18": {
    "clvl": 18,
+   "entry": {"clvl": 18, "clvl_margin": 1, "gold_max": 2900, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
    "items": [
     {
      "slot": "rhand",
@@ -123,6 +125,7 @@
   },
   "T24": {
    "clvl": 24,
+   "entry": {"clvl": 24, "clvl_margin": 1, "gold_max": 3900, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
    "items": [
     {
      "slot": "rhand",
@@ -174,6 +177,7 @@
   },
   "T30": {
    "clvl": 30,
+   "entry": {"clvl": 30, "clvl_margin": 1, "gold_max": 4900, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
    "items": [
     {
      "slot": "rhand",

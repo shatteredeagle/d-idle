@@ -100,8 +100,8 @@
 | earnedsorc | queued | - | `data/seeds/heldout.json`<br>`docs/probes/earned-sorceress-andariel-2026-12-04.md`<br>`docs/probes/test-characters.md` | - |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
-| testrules | in-progress | - | `docs/process/variable-control.md`<br>`docs/process/labels-and-claims.md`<br>`docs/process/proving-ground.md`<br>`docs/backlog-howto.md`<br>`docs/agents/brief-template.md`<br>`tools/backlog/check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_new_task.py`<br>`data/seeds/heldout.json`<br>`data/seeds/check.py`<br>`data/seeds/test_check.py`<br>`GLOSSARY.md`<br>`docs/decisions.md`<br>`docs/probes/andariel-heldout-paladin-2026-12-03.md`<br>`docs/probes/andariel-recert-paladin-2026-12-03.md`<br>`docs/probes/andariel-heldout-sorceress-2026-12-03.md`<br>`docs/probes/sorceress-strength-2026-12-03.md`<br>`docs/probes/nav-sweep-2-2026-12-04.md`<br>`docs/probes/bossarena-sweep-2026-12-03.md`<br>`docs/probes/sorceress-atk-arena-2026-12-03.md`<br>`docs/research/act1-leveling-curve-2026-12-04.md`<br>`docs/probes/dark-queue-final-2026-11-27.md`<br>`docs/soaks/gate2-multiseed-20261107-1811-g2h.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
+| officialrows | proposed | - | `cmd/d2scenario/official.go`<br>`cmd/d2scenario/official_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/seed.go`<br>`cmd/d2scenario/stop.go`<br>`cmd/d2scenario/main.go`<br>`internal/scenario/official.go`<br>`internal/scenario/officialguard.go`<br>`internal/scenario/official_test.go`<br>`internal/scenario/bossquests.json`<br>`internal/scenario/result.go`<br>`internal/scenario/geartier.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`data/gearTiers/paladin.json`<br>`data/gearTiers/sorceress.json`<br>`tools/provingground/scenarios/official.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/official-rows.md` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
@@ -202,6 +202,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 999854946 12-04 13:27 `Merge agent/officialrows: Merge remote-tracking branch 'origin/main' into agent/officialrows` (officialrows)
+- fc0b35775 12-04 13:20 `Merge remote-tracking branch 'origin/main' into agent/officialrows` (-)
 - 2983ff2e4 12-04 13:15 `Merge agent/testrules: Merge branch 'main' into testrules` (testrules)
 - 1e8a1f6b8 12-04 13:12 `Merge branch 'main' into testrules` (-)
 - 9fbd83183 12-04 13:09 `Merge agent/earnedsorc: Merge branch 'main' into earnedsorc` (earnedsorc)
@@ -210,6 +212,4 @@
 - ed4bca11d 12-04 12:58 `Merge origin/main into earnedsorc (heldout.json: keep both entries)` (earnedsorc)
 - f804b6a26 12-04 12:55 `Merge agent/testreview: Merge branch 'main' into testreview` (testreview)
 - 82f482ff3 12-04 12:53 `Merge branch 'main' into testreview` (-)
-- faad758b2 12-04 12:52 `Merge agent/earnedpal: earnedpal: informational probe doc, card result, test characters` (earnedpal)
-- d379e148e 12-04 12:46 `Merge remote-tracking branch 'origin/main' into agent/earnedpal` (-)
 <!-- statusgen:end -->
