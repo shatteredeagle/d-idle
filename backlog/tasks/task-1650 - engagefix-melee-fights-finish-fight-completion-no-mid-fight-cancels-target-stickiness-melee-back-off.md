@@ -1,5 +1,5 @@
 ---
-id: TASK-1634
+id: TASK-1650
 title: 'engagefix: melee fights finish: fight completion, no mid-fight cancels, target stickiness, melee back-off'
 status: In Progress
 assignee:
@@ -36,6 +36,10 @@ owns:
   - "internal/env/tuning_bot.go"
   - "cmd/d2bot/behaviors.go"
   - "internal/d2dcombat/rig.go"
+  - "internal/bot/runner.go"
+  - "internal/combat/fighter.go"
+  - "internal/combat/reach.go"
+  - "tools/provingground/golden/setup-played.tsv"
   - "data/seeds/heldout.json"
   - "tools/provingground/scenarios/engagement.json"
   - "tools/provingground/engagement_stats.py"

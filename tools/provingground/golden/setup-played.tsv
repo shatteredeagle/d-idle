@@ -28,6 +28,8 @@ drill.act2.radament.stepexec	Sorceress	24	0	0	Fire Bolt	left	25	2cf3830f7a5a
 drill.act2.shaft.stepexec	Paladin	30	0	0	Blessed Hammer	left	33	cd8ba5efff3e
 drill.act2.shaft.stepexec	Sorceress	30	0	0	Fire Bolt	left	31	ecae5d12c354
 druid.soak-3h-kit	Druid	14	0	0	Eruption	right	16	a508be1ab407
+engage.pack.paladin	Paladin	10	0	0	Attack	left	13	2dac73bd05b6
+engage.pack.sorceress	Sorceress	10	0	0	Fire Bolt	left	11	d0ab3c496e1c
 evid.checkpoint-cast	Paladin	30	0	0	Blessed Hammer	left	33	ff1dcbc7aeb0
 evid.checkpoint-cast	Sorceress	30	0	0	Fire Bolt	left	31	77e6613897b7
 evid.missile-dodge	Paladin	30	0	0	Blessed Hammer	left	33	291299e6e99f
