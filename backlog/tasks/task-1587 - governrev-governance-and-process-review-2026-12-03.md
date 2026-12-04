@@ -1,10 +1,11 @@
 ---
 id: TASK-1587
 title: 'governrev: governance and process review 2026-12-03'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T00:48:00Z'
+updated_date: '2026-12-04T01:38:00Z'
 labels:
   - docs
   - research

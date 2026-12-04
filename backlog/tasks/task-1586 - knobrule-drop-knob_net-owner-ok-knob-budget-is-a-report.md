@@ -1,10 +1,11 @@
 ---
 id: TASK-1586
 title: 'knobrule: drop knob_net owner-ok, knob budget is a report'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T00:45:00Z'
+updated_date: '2026-12-04T01:38:00Z'
 labels:
   - ops
   - chore

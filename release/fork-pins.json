@@ -26,5 +26,12 @@
       "libc.so.6", "libm.so.6", "libgcc_s.so.1", "libstdc++.so.6", "ld-linux-x86-64.so.2", "libcurl.so.4"
     ]
   },
-  "licenses_dir": "release/licenses"
+  "licenses_dir": "release/licenses",
+  "mac": {
+    "branch": "didle/mac-artifact",
+    "commit_prefix": "85da5254ec",
+    "run_id": 47254441117,
+    "artifact": "d2d-macOS-arm64-macos-15",
+    "max_minos": "15.0"
+  }
 }
