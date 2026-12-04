@@ -28,6 +28,7 @@ type Tally struct {
 	TargetsSealed, TargetsChecked                                           int
 	DoorsUnbuilt, DoorsClosedByRoomsUp, DoorsStillOpen, DoorsAlreadyShut    int
 	NeverLinked                                                             int
+	StampCells, StampStayOpen, Shut5x5                                      int // 3x3 cells the stamp closes, how many of them the engine leaves open, doors shut within 5x5
 	Examples                                                                []string
 }
 
@@ -58,6 +59,9 @@ func (t *Tally) add(o *Tally) {
 	t.DoorsStillOpen += o.DoorsStillOpen
 	t.DoorsAlreadyShut += o.DoorsAlreadyShut
 	t.NeverLinked += o.NeverLinked
+	t.StampCells += o.StampCells
+	t.StampStayOpen += o.StampStayOpen
+	t.Shut5x5 += o.Shut5x5
 	for _, e := range o.Examples {
 		if len(t.Examples) < 6 {
 			t.Examples = append(t.Examples, e)
@@ -354,9 +358,20 @@ func analyzeRec(rec *Rec, truth map[int]Lvl, dir string) *Tally {
 			for dx := -1; dx <= 1; dx++ {
 				if open(arr, x+dx, y+dy) {
 					wasOpen = true
+					t.StampCells++
 					if !open(up, x+dx, y+dy) {
 						nowShut = true
+					} else {
+						t.StampStayOpen++
 					}
+				}
+			}
+		}
+		for dy := -2; dy <= 2; dy++ {
+			for dx := -2; dx <= 2; dx++ {
+				if open(arr, x+dx, y+dy) && !open(up, x+dx, y+dy) {
+					t.Shut5x5++
+					dy, dx = 3, 3
 				}
 			}
 		}
@@ -453,6 +468,7 @@ func analyze(args []string) error {
 		r2(k, byClass[k])
 	}
 	r2("TOTAL", total)
+	fmt.Printf("\nDoor stamp (3x3 around an unbuilt door): %d cells would be closed, %d of them stay open in the engine's grid after rooms up (%.1f%%); doors that shut something within 5x5: %d of %d\n", total.StampCells, total.StampStayOpen, 100*float64(total.StampStayOpen)/float64(max(total.StampCells, 1)), total.Shut5x5, total.DoorsUnbuilt)
 	fmt.Println("\nExamples:")
 	for _, k := range names {
 		for _, e := range byClass[k].Examples {

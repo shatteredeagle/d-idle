@@ -73,6 +73,7 @@ type Rec struct {
 	DoorsPost  []d2dctl.ObjectPreset  // after rooms up
 	ObjList    []string               // debug objectlist, raw, after rooms up
 	NearbyUp   string                 // nearby after the rooms were up
+	LMErr      string                 // why debug levelmonsters gave nothing at arrival
 	UpLevel    int                    // the level debug level named when the grid after rooms up was read (must be Level)
 	Secs       float64
 }
@@ -233,6 +234,8 @@ func visit(ctx context.Context, c *d2dctl.Client, seed, n int, truth map[int]Lvl
 	}
 	if lm, err := c.LevelMonsters(ctx); err == nil {
 		rec.DoorsPre, rec.MonPresets = lm.ObjPresets, lm.Presets
+	} else {
+		rec.LMErr = err.Error()
 	}
 	linked := func() map[int]bool {
 		m := map[int]bool{}

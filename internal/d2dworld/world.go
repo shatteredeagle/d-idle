@@ -85,12 +85,13 @@ const maxLinkTries = 20
 
 // World is a nav.worldSource over one d2d socket. Not safe for concurrent use, like d2map.Tracker.
 type World struct {
-	layoutLogged     string // signature of the last levelmap diagnostic line
-	objPresetsLogged string // signature of the last levelmonsters objpresets diagnostic line
-	v                Verbs
-	o                Options
-	levs             map[int]*lvl
-	cur              *lvl
+	layoutLogged        string // signature of the last levelmap diagnostic line
+	objPresetsLogged    string // signature of the last levelmonsters objpresets diagnostic line
+	objPresetsErrLogged string // signature of the last levelmonsters failure line
+	v                   Verbs
+	o                   Options
+	levs                map[int]*lvl
+	cur                 *lvl
 
 	resetNext atomic.Bool // ResetNext: forget the levels at the start of the next update, on the reader's goroutine
 
@@ -730,7 +731,16 @@ func (w *World) mergeMonsterPresets(ctx context.Context, l *lvl, sub func(x, y f
 		return
 	}
 	doc, err := lm.LevelMonsters(ctx)
-	if err != nil || doc == nil || doc.Level != l.own.Level {
+	if err != nil {
+		// not silent: a reply over the channel's line limit (V lab, Kurast Docktown at arrival after a walk through the level
+		// list: "d2dctl: line too long") drops the door presets, the key objects and the town NPC presets at once
+		if sig := fmt.Sprint(l.own.Level, err); sig != w.objPresetsErrLogged {
+			w.objPresetsErrLogged = sig
+			w.logf("d2dworld: levelmonsters level %d unusable: %v", l.own.Level, err)
+		}
+		return
+	}
+	if doc == nil || doc.Level != l.own.Level {
 		return
 	}
 	if sig := fmt.Sprint(doc.Level, len(doc.ObjPresets)); sig != w.objPresetsLogged {
