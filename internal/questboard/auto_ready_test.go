@@ -158,3 +158,76 @@ func TestReadyQuestNeedsRetryData(t *testing.T) {
 		t.Errorf("a rule without ready: %v", err)
 	}
 }
+
+// Card navfix: three identical "no exit to that level" tries park the boss chunk as no_exit; nothing was fought, so the
+// boss retry rule (+2 levels) must not be the only way back. The pause policy lifts it on a timer (resume.json row
+// no_exit), a bounded number of times, in two builds. A death park of the same boss still waits for the retry rule.
+func TestReadyBossNoExitParkRetriesOnATimer(t *testing.T) {
+	const why = "exit to Barracks: nav: no exit to that level: level 28 from 27"
+	for _, bd := range builds {
+		t.Run(bd.class, func(t *testing.T) {
+			a := newReadyRig(t, bd.class, 20)
+			p, err := LoadResume()
+			if err != nil {
+				t.Fatal(err)
+			}
+			a.x.SetResume(ResumeOptions{Enabled: true, Policy: p})
+			a.c.add(2 * time.Hour)
+			in := AutoInput{Calm: true, Level: 20, Torso: true}
+			if act := a.tickAuto(in); act.Kind != AutoStarted {
+				t.Fatalf("not started: %+v", act)
+			}
+			parkNoExit := func() {
+				t.Helper()
+				for i := 0; i < 3; i++ {
+					d := a.next()
+					if d.Kind != DecRun {
+						t.Fatalf("try %d: not running: %+v", i, d)
+					}
+					a.x.Report(d, StepResult{Outcome: StepFailed, Why: why})
+					a.c.add(samePathWindow + time.Second) // a distinct try each time
+				}
+				if d := a.next(); d.Kind != DecBlocked {
+					t.Fatalf("not parked: %+v", d)
+				}
+				if run := a.x.runOf(t, sisters, andy); run.Code != CodeNoExit {
+					t.Fatalf("park code %q, want no_exit", run.Code)
+				}
+			}
+			fit := ResumeInput{Calm: true, LifePct: 100, Level: 20}
+			parkNoExit()
+			a.tickAuto(in) // the boss retry rule alone would wait for 2 more levels
+			if d := a.next(); d.Kind != DecBlocked {
+				t.Fatalf("lifted by the level rule at the same level: %+v", d)
+			}
+			a.x.ResumeTick(fit) // stamps the park time
+			a.c.add(5 * time.Minute)
+			if _, ok := a.x.ResumeTick(fit); ok {
+				t.Fatal("lifted before the wait")
+			}
+			a.c.add(6 * time.Minute)
+			if ref, ok := a.x.ResumeTick(fit); !ok || ref.Chunk != andy {
+				t.Fatalf("not lifted after the wait: %v %v", ref, ok)
+			}
+			if d := a.next(); d.Kind != DecRun {
+				t.Fatalf("does not run after the lift: %+v", d)
+			}
+			// it fails again, twice more, then only the player lifts it
+			for n := 2; n <= 3; n++ {
+				parkNoExit()
+				a.c.add(12 * time.Minute)
+				if _, ok := a.x.ResumeTick(fit); !ok {
+					t.Fatalf("lift %d missing", n)
+				}
+				if d := a.next(); d.Kind != DecRun {
+					t.Fatalf("lift %d: %+v", n, d)
+				}
+			}
+			parkNoExit()
+			a.c.add(24 * time.Hour)
+			if _, ok := a.x.ResumeTick(fit); ok {
+				t.Fatal("a fourth automatic lift: the cap is 3")
+			}
+		})
+	}
+}

@@ -71,6 +71,9 @@ func (p ResumePolicy) row(code string) (ResumeRow, bool) {
 	return ResumeRow{}, false
 }
 
+// CodeNoExit is the park code of a step that failed because nav knew no way out of the level (nav.ErrNoExit).
+const CodeNoExit = "no_exit"
+
 // ResumeOptions switch the policy on (the knob) and carry its table. The zero value resumes nothing.
 type ResumeOptions struct {
 	Enabled bool
@@ -194,8 +197,10 @@ func (e *Exec) ResumeTick(in ResumeInput) (Ref, bool) {
 		if r.Status != RunParked {
 			continue
 		}
-		if q, err := e.b.Quest(r.Quest); err == nil && q.AutoStart == "ready" {
+		if q, err := e.b.Quest(r.Quest); err == nil && q.AutoStart == "ready" && r.Code != CodeNoExit {
 			continue // a boss the board starts itself: the retry rule (a changed state, capped) owns its parks, not a quiet timer
+			// (except a park for a level with no known exit: no fight happened, so no state needs to change, only the map link may
+			// have appeared; held-out Paladin seed 103 parked the Andariel chunk for ever behind the +2 levels rule, card navfix)
 		}
 		if r.ParkedAt.IsZero() || (r.ParkLevel == 0 && in.Level > 0) {
 			e.stampPark(r.Quest, r.Chunk, d, now, in.Level) // a park stored before the policy: its quiet stretch and level start now
