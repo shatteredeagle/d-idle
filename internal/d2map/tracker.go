@@ -365,47 +365,6 @@ func (l *LevelMap) BorderCells(levelNo int) []Point {
 	return out
 }
 
-// GateCells is BorderCells, and when the strip of a PROVEN contact reads blocked in the grid we hold (the grid was read while the
-// neighbour's edge was not built: live sweep seed 207, the two edge columns of the Outer Cloister gap read '#' although
-// d2d answered the probes across the edge as open and the hero had pushed through it before) the walkable cells up to
-// gateInward cells inside it, so the way to the gap is still planned and the push goes through. Card navsweep.
-func (l *LevelMap) GateCells(levelNo int) []Point {
-	if out := l.BorderCells(levelNo); len(out) > 0 {
-		return out
-	}
-	const gateInward = 4
-	var out []Point
-	for _, a := range l.Adjacent {
-		if a.LevelNo != levelNo {
-			continue
-		}
-		dx, dy := 0, 0
-		switch {
-		case a.Contact.W == 1 && a.Contact.X == l.Rect.X:
-			dx = 1
-		case a.Contact.W == 1 && a.Contact.Right() == l.Rect.Right():
-			dx = -1
-		case a.Contact.H == 1 && a.Contact.Y == l.Rect.Y:
-			dy = 1
-		case a.Contact.H == 1 && a.Contact.Bottom() == l.Rect.Bottom():
-			dy = -1
-		default:
-			continue
-		}
-		for y := a.Contact.Y; y < a.Contact.Bottom(); y++ {
-			for x := a.Contact.X; x < a.Contact.Right(); x++ {
-				for d := 1; d <= gateInward; d++ {
-					if px, py := x+dx*d, y+dy*d; l.Rect.Contains(px, py) && l.Grid.Walkable(px, py) {
-						out = append(out, Point{px, py})
-						break
-					}
-				}
-			}
-		}
-	}
-	return out
-}
-
 // UnprovenCells are the walkable cells of the strips in Unproven that lead to levelNo.
 func (l *LevelMap) UnprovenCells(levelNo int) []Point {
 	var out []Point
