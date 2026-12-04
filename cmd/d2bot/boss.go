@@ -381,7 +381,7 @@ func newBossRunner(g *bossGame) *actRunner {
 		acts = stagedActs{bossActs{g}, k}
 	}
 	return &actRunner{FarmRunner: boss.FarmRunner{Act45Runner: boss.Act45Runner{
-		Runner: boss.Runner{W: g, A: acts, Scripts: sc, Opts: boss.Opts{CanTeleportFn: func() bool { return g.nv != nil && g.nv.HasTeleport() }, AndarielMinLevel: andarielFloor(g.e), FloorOff: task.TryActive, RetreatForce: g.e != nil && g.e.Tune.Boss.Retreat != 0, Behaviour: g.e != nil && g.e.Tune.Boss.Behaviour != 0, MaxRetreats: brMaxRetreats(g.e), Hooks: boss.Hooks{
+		Runner: boss.Runner{W: g, A: acts, Scripts: sc, Opts: boss.Opts{CanTeleportFn: func() bool { return g.nv != nil && g.nv.HasTeleport() }, AndarielMinLevel: andarielFloor(g.e), FloorOff: task.TryActive, RetreatForce: g.e != nil && g.e.Tune.Boss.Retreat != 0, Behaviour: g.e != nil && g.e.Tune.Boss.Behaviour != 0, Rings: g.e != nil && g.e.Tune.Boss.Behaviour != 0 && g.e.Tune.Boss.HoldRings != 0, MaxRetreats: brMaxRetreats(g.e), Hooks: boss.Hooks{
 			BeforeAttack: func(ctx context.Context, _ boss.View, _ boss.Mon) error { return g.f.Buff(ctx) },
 		}}},
 		Ops: objectAdapter{e: g.e, nv: g.nv},

@@ -12,7 +12,8 @@
       "chickenPct": 10,
       "sliceMs": 1000,
       "corpseRetrieve": true,
-      "stageFirst": true,
+      "stageAt": "arrival",
+      "holdRings": [14, 24, 34],
       "pullMinPct": 80,
       "crowdN": 5,
       "crowdRadius": 12,
@@ -33,7 +34,8 @@
       "chickenPct": 10,
       "sliceMs": 1000,
       "corpseRetrieve": true,
-      "stageFirst": true,
+      "stageAt": "arrival",
+      "holdRings": [14, 24, 34],
       "pullMinPct": 80,
       "crowdN": 5,
       "crowdRadius": 12,
@@ -53,6 +55,7 @@
       "chickenPct": 10,
       "sliceMs": 1000,
       "kite": "none",
+      "stageAt": "lair_door",
       "corpseRetrieve": true
     },
     {
