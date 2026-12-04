@@ -1,0 +1,959 @@
+{
+ "schema": "didle.sweeps.segments/1",
+ "note": "Route-sweep segments (card sweepnight, owner decision 2026-12-04). One segment = start state (a fixed kit: gear tier by hero level, capped purse, quest and waypoint words written BEFORE the run through the setup ledger) + goal + virtual-minute budget. Wall minutes are only a VOID cap. A segment the bot cannot do yet is `unsupported` with the reason (that is a finding, not a skip). Seeds come from data/seeds/heldout.json key `sweeps` (regression seeds, reusable, not held out for any claim). Every run is EXPLORATORY and SETUP-EQUIPPED (Act 2 segments also CHEATED position: a field start in town), `writes after start: 0`.",
+ "classes": [
+  "Paladin",
+  "Sorceress"
+ ],
+ "tiers": {
+  "T10": 10,
+  "T18": 18,
+  "T24": 24,
+  "T30": 30
+ },
+ "segments": [
+  {
+   "id": "a1.den",
+   "act": 1,
+   "title": "Den of Evil: Akara, the Den, report back",
+   "quest": "den_of_evil",
+   "goal": {
+    "kind": "quest_done",
+    "quest": "den_of_evil"
+   },
+   "start": {
+    "mode": "town",
+    "area": 0,
+    "level": {
+     "default": 4,
+     "sorceress": 6
+    },
+    "gold": 500,
+    "quests_done": [],
+    "waypoints": [
+     1
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "den_of_evil"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 90,
+    "wall_min": 25
+   },
+   "acts": [
+    1
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "note": "campaign recommended level 4 (Sorceress 6). Player taps Start. Fresh hero, no gear tier."
+  },
+  {
+   "id": "a1.den_auto",
+   "act": 1,
+   "title": "Den of Evil started by the board itself (no tap)",
+   "quest": "den_of_evil",
+   "goal": {
+    "kind": "quest_done",
+    "quest": "den_of_evil"
+   },
+   "start": {
+    "mode": "town",
+    "area": 0,
+    "level": {
+     "default": 4,
+     "sorceress": 6
+    },
+    "gold": 500,
+    "quests_done": [],
+    "waypoints": [
+     1
+    ]
+   },
+   "start_by": "auto",
+   "taps": [],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 90,
+    "wall_min": 25
+   },
+   "acts": [
+    1
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "note": "probe of the auto-start rule (autoStart allowed): a segment that never starts is a finding, class `quest`"
+  },
+  {
+   "id": "a1.blood_raven",
+   "act": 1,
+   "title": "Blood Raven: Kashya, the Burial Grounds, report, Rogue",
+   "quest": "sisters_burial_grounds",
+   "goal": {
+    "kind": "quest_done",
+    "quest": "sisters_burial_grounds"
+   },
+   "start": {
+    "mode": "town",
+    "area": 0,
+    "level": {
+     "default": 9,
+     "sorceress": 10
+    },
+    "gold": 1500,
+    "quests_done": [
+     "den_of_evil"
+    ],
+    "waypoints": [
+     1,
+     3
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "sisters_burial_grounds"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 150,
+    "wall_min": 30
+   },
+   "acts": [
+    1
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true
+  },
+  {
+   "id": "a1.cain",
+   "act": 1,
+   "title": "Search for Cain: scroll, stones, Tristram, rescue, report",
+   "quest": "search_for_cain",
+   "goal": {
+    "kind": "quest_done",
+    "quest": "search_for_cain"
+   },
+   "start": {
+    "mode": "town",
+    "area": 0,
+    "level": 11,
+    "gold": 2000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds"
+    ],
+    "waypoints": [
+     1,
+     3,
+     4
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "search_for_cain"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 300,
+    "wall_min": 40
+   },
+   "acts": [
+    1
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true,
+   "note": "five chunks, the board never auto-starts it (autoStart never)"
+  },
+  {
+   "id": "a1.countess",
+   "act": 1,
+   "title": "Countess: Black Marsh, Forgotten Tower, Cellar 5",
+   "quest": "forgotten_tower",
+   "goal": {
+    "kind": "quest_done",
+    "quest": "forgotten_tower"
+   },
+   "start": {
+    "mode": "town",
+    "area": 0,
+    "level": 14,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain"
+    ],
+    "waypoints": [
+     1,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "forgotten_tower"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 240,
+    "wall_min": 35
+   },
+   "acts": [
+    1
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true
+  },
+  {
+   "id": "a1.smith",
+   "act": 1,
+   "title": "Tools of the Trade: Charsi, the Barracks, the Smith, Malus, imbue",
+   "quest": "tools_of_the_trade",
+   "goal": {
+    "kind": "quest_done",
+    "quest": "tools_of_the_trade"
+   },
+   "start": {
+    "mode": "town",
+    "area": 0,
+    "level": 16,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain"
+    ],
+    "waypoints": [
+     1,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "tools_of_the_trade"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 300,
+    "wall_min": 40
+   },
+   "acts": [
+    1
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true,
+   "note": "the Charsi hand-in (imbue pick) failed on a worn Chain Boots in andysetup 2026-12-03: expect class `quest` until fixed"
+  },
+  {
+   "id": "a1.andariel",
+   "act": 1,
+   "title": "Andariel: the board starts her, the hero walks Black Marsh to Catacombs 4 and kills her",
+   "quest": "sisters_to_the_slaughter",
+   "goal": {
+    "kind": "boss_killed",
+    "boss": "Andariel"
+   },
+   "start": {
+    "mode": "town",
+    "area": 0,
+    "level": 20,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower"
+    ],
+    "waypoints": [
+     1,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "start_by": "board_auto",
+   "taps": [],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 360,
+    "wall_min": 20
+   },
+   "acts": [
+    1
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true,
+   "note": "the nav-sweep route (docs/probes/nav-sweep-2-2026-12-04.md); the boss kill is the goal, deaths and potions do not matter (memory d2-solid-build-definition)"
+  },
+  {
+   "id": "a1.sail_east",
+   "act": 1,
+   "title": "Act 1 done: Warriv, Go East, arrive in Lut Gholein",
+   "quest": "act1_done",
+   "goal": {
+    "kind": "area_reached",
+    "area": 40
+   },
+   "start": {
+    "mode": "town",
+    "area": 0,
+    "level": 22,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower",
+     "sisters_to_the_slaughter"
+    ],
+    "waypoints": [
+     1,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "act1_done"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 60,
+    "wall_min": 15
+   },
+   "acts": [
+    1,
+    2
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true,
+   "note": "the Andariel word is set to plain done (0x0001); the real game leaves 0x201a until the Warriv talk (U whether the board then taps)"
+  },
+  {
+   "id": "a2.arrival",
+   "act": 2,
+   "title": "Lut Gholein arrival: merc, town chores, leave through the east gate",
+   "quest": "",
+   "goal": {
+    "kind": "area_reached",
+    "area": 41
+   },
+   "start": {
+    "mode": "field",
+    "area": 40,
+    "level": 20,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower",
+     "tools_of_the_trade",
+     "sisters_to_the_slaughter",
+     "act1_done"
+    ],
+    "waypoints": [
+     40
+    ]
+   },
+   "start_by": "auto",
+   "taps": [],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 90,
+    "wall_min": 20
+   },
+   "acts": [
+    1,
+    2
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true,
+   "note": "field start in town 40 with rooms up (the arrival point of a walked hero is not the lab goto point, docs/probes/nav-sweep-2026-12-03.md); position CHEATED, route from the east gate on is walked"
+  },
+  {
+   "id": "a2.radament",
+   "act": 2,
+   "title": "Radament: Atma, Sewers 1 to 3, the book, hand-in",
+   "quest": "radament",
+   "goal": {
+    "kind": "quest_done",
+    "quest": "radament"
+   },
+   "start": {
+    "mode": "field",
+    "area": 40,
+    "level": 24,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower",
+     "tools_of_the_trade",
+     "sisters_to_the_slaughter",
+     "act1_done"
+    ],
+    "waypoints": [
+     40
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "radament"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 300,
+    "wall_min": 40
+   },
+   "acts": [
+    1,
+    2
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true
+  },
+  {
+   "id": "a2.amulet",
+   "act": 2,
+   "title": "The Tainted Sun: Lost City, Claw Viper Temple, Fangskin, the amulet",
+   "quest": "tainted_sun",
+   "goal": {
+    "kind": "quest_done",
+    "quest": "tainted_sun"
+   },
+   "start": {
+    "mode": "field",
+    "area": 40,
+    "level": 24,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower",
+     "tools_of_the_trade",
+     "sisters_to_the_slaughter",
+     "act1_done"
+    ],
+    "waypoints": [
+     40,
+     42,
+     43
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "tainted_sun"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 300,
+    "wall_min": 40
+   },
+   "acts": [
+    1,
+    2
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true
+  },
+  {
+   "id": "a2.cube",
+   "act": 2,
+   "title": "Horadric Staff 1: Halls of the Dead 3, the Cube",
+   "quest": "horadric_staff",
+   "goal": {
+    "kind": "item_held",
+    "code": "box"
+   },
+   "start": {
+    "mode": "field",
+    "area": 40,
+    "level": 24,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower",
+     "tools_of_the_trade",
+     "sisters_to_the_slaughter",
+     "act1_done"
+    ],
+    "waypoints": [
+     40,
+     42,
+     43
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "horadric_staff"
+   ],
+   "chunks": [
+    "cube"
+   ],
+   "budget": {
+    "virtual_min": 300,
+    "wall_min": 40
+   },
+   "acts": [
+    1,
+    2
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true,
+   "note": "item chunk: the goal is the Cube in the pack (setup writes no item)"
+  },
+  {
+   "id": "a2.shaft",
+   "act": 2,
+   "title": "Horadric Staff 2: Far Oasis, Maggot Lair 3, the Staff of Kings",
+   "quest": "horadric_staff",
+   "goal": {
+    "kind": "item_held",
+    "code": "msf"
+   },
+   "start": {
+    "mode": "field",
+    "area": 40,
+    "level": 24,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower",
+     "tools_of_the_trade",
+     "sisters_to_the_slaughter",
+     "act1_done"
+    ],
+    "waypoints": [
+     40,
+     42,
+     43
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "horadric_staff"
+   ],
+   "chunks": [
+    "shaft"
+   ],
+   "budget": {
+    "virtual_min": 360,
+    "wall_min": 40
+   },
+   "acts": [
+    1,
+    2
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true
+  },
+  {
+   "id": "a2.assemble",
+   "act": 2,
+   "title": "Horadric Staff 3: transmute and Cain",
+   "quest": "horadric_staff",
+   "goal": {
+    "kind": "quest_done",
+    "quest": "horadric_staff"
+   },
+   "start": {
+    "mode": "field",
+    "area": 40,
+    "level": 24,
+    "gold": 1500,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower",
+     "tools_of_the_trade",
+     "sisters_to_the_slaughter",
+     "act1_done"
+    ],
+    "waypoints": [
+     40,
+     42,
+     43
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "horadric_staff"
+   ],
+   "chunks": [
+    "assemble"
+   ],
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 25
+   },
+   "acts": [
+    1,
+    2
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "unsupported",
+   "tier": true,
+   "reason": "the start needs three quest items (Cube, Staff of Kings, Amulet) in the pack: the setup builder refuses pre.items together with a gear tier (a changed hero is CHEATED) and a CHEATED item start is no route evidence; covered by drill.act2.assemble.stepexec (S). Becomes supported when the staged-tier snapshots land (agent/stagedtier) or the three chunks run in one segment"
+  },
+  {
+   "id": "a2.arcane",
+   "act": 2,
+   "title": "Arcane Sanctuary: Jerhyn, Harem, Palace Cellars, the portal",
+   "quest": "arcane_sanctuary",
+   "goal": {
+    "kind": "area_reached",
+    "area": 74
+   },
+   "start": {
+    "mode": "field",
+    "area": 40,
+    "level": 26,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower",
+     "tools_of_the_trade",
+     "sisters_to_the_slaughter",
+     "act1_done",
+     "radament"
+    ],
+    "waypoints": [
+     40,
+     42,
+     43,
+     44
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "arcane_sanctuary"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 360,
+    "wall_min": 40
+   },
+   "acts": [
+    1,
+    2
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true,
+   "note": "the board has a `portal` chunk but questspec lists it pending (no chain written): expect the first run to show what is missing"
+  },
+  {
+   "id": "a2.summoner",
+   "act": 2,
+   "title": "The Summoner: Arcane Sanctuary, find and kill him, the Journal",
+   "quest": "summoner",
+   "goal": {
+    "kind": "quest_done",
+    "quest": "summoner"
+   },
+   "start": {
+    "mode": "field",
+    "area": 40,
+    "level": 26,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower",
+     "tools_of_the_trade",
+     "sisters_to_the_slaughter",
+     "act1_done",
+     "radament"
+    ],
+    "waypoints": [
+     40,
+     42,
+     43,
+     44,
+     74
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "arcane_sanctuary",
+    "summoner"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 360,
+    "wall_min": 40
+   },
+   "acts": [
+    1,
+    2
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true,
+   "note": "waypoint 74 is pre-activated (a player gets it on the first visit): this segment tests the fight and the hunt, a2.arcane the way in"
+  },
+  {
+   "id": "a2.duriel",
+   "act": 2,
+   "title": "Seven Tombs: find the tomb, place the Staff, kill Duriel",
+   "quest": "seven_tombs",
+   "goal": {
+    "kind": "boss_killed",
+    "boss": "Duriel"
+   },
+   "start": {
+    "mode": "field",
+    "area": 40,
+    "level": 26,
+    "gold": 1500,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower",
+     "tools_of_the_trade",
+     "sisters_to_the_slaughter",
+     "act1_done",
+     "radament",
+     "summoner"
+    ],
+    "waypoints": [
+     40,
+     42,
+     43,
+     44,
+     46,
+     74
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "seven_tombs"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 240,
+    "wall_min": 30
+   },
+   "acts": [
+    1,
+    2
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "unsupported",
+   "tier": true,
+   "reason": "place_staff needs a hover-scan verb the backend lacks (drill.act2.duriel RED, docs/epics/epic-act2.md); the start also needs the assembled Staff (an item) which a gear-tier start cannot hold; the boss itself is exercised by the arena (docs/process/boss-arena.md)"
+  },
+  {
+   "id": "a2.sail_east",
+   "act": 2,
+   "title": "Act 2 done: Meshif, Sail East, arrive in Kurast Docks",
+   "quest": "act2_done",
+   "goal": {
+    "kind": "area_reached",
+    "area": 75
+   },
+   "start": {
+    "mode": "field",
+    "area": 40,
+    "level": 28,
+    "gold": 3000,
+    "quests_done": [
+     "den_of_evil",
+     "sisters_burial_grounds",
+     "search_for_cain",
+     "forgotten_tower",
+     "tools_of_the_trade",
+     "sisters_to_the_slaughter",
+     "act1_done",
+     "radament",
+     "summoner",
+     "seven_tombs"
+    ],
+    "waypoints": [
+     40,
+     42,
+     43,
+     44,
+     46,
+     74
+    ]
+   },
+   "start_by": "tap",
+   "taps": [
+    "act2_done"
+   ],
+   "chunks": [],
+   "budget": {
+    "virtual_min": 60,
+    "wall_min": 15
+   },
+   "acts": [
+    2,
+    3
+   ],
+   "failure_classes": [
+    "nav",
+    "quest",
+    "park",
+    "death_loop",
+    "timeout",
+    "harness"
+   ],
+   "status": "supported",
+   "tier": true,
+   "note": "U: the Duriel quest word is set plain done (0x0001); Act 3 travel is allowed for this segment only"
+  }
+ ]
+}
