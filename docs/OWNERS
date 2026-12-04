@@ -131,8 +131,12 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+cmd/d2bot/adapters.go  credit-runner  bossbehaviour
 cmd/d2bot/adapters.go  credit-runner  cainfix4
+cmd/d2bot/boss.go  credit-runner  bossbehaviour
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2scenario/bossarena.go  credit-runner  bossbehaviour
+cmd/d2scenario/bossarena_test.go  credit-runner  bossbehaviour
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
@@ -159,6 +163,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/questboard/resume.json  credit-runner  navsweep
+data/seeds/heldout.json  credit-runner  bossbehaviour
 docs/away-drill.md  live-agent  awaydrill
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
@@ -178,6 +183,7 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/invariants.md  credit-runner  thrashfix
+docs/knobs.md  credit-runner  bossbehaviour
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
@@ -201,6 +207,7 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/boss-behaviour-2026-12-04.md  credit-runner  bossbehaviour
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
@@ -237,9 +244,18 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+internal/boss/encounter.go  credit-runner  bossbehaviour
+internal/boss/encounter_test.go  credit-runner  bossbehaviour
+internal/boss/encounters.json  credit-runner  bossbehaviour
+internal/boss/run.go  credit-runner  bossbehaviour
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
+internal/bot/bosscorpse_test.go  credit-runner  bossbehaviour
+internal/bot/death.go  credit-runner  bossbehaviour
+internal/bot/earlyexit.go  credit-runner  bossbehaviour
+internal/bot/earlyexit_test.go  credit-runner  bossbehaviour
 internal/bot/freshratio_test.go  live-agent  sorcfields
+internal/bot/geargate.go  credit-runner  bossbehaviour
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/invariants.go  credit-runner  thrashfix
 internal/bot/invariants_test.go  credit-runner  thrashfix
@@ -250,9 +266,15 @@ internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  cainfix4
+internal/bot/tryban_test.go  credit-runner  bossbehaviour
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/crowd.go  credit-runner  bossbehaviour
+internal/combat/crowd_test.go  credit-runner  bossbehaviour
+internal/combat/fighter.go  credit-runner  bossbehaviour
+internal/combat/mercfield.go  credit-runner  bossbehaviour
+internal/combat/safety.go  credit-runner  bossbehaviour
 internal/d2/  credit-runner  missilekind
 internal/d2dworld/border.go  credit-runner  navsweep
 internal/d2dworld/placelinked_test.go  credit-runner  navsweep
@@ -266,6 +288,7 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
+internal/env/tuning_boss.go  credit-runner  bossbehaviour
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/levelplan/levelplan.go  live-agent  sorcfields
 internal/nav/exit.go  credit-runner  navsweep
@@ -279,6 +302,8 @@ internal/power/  credit-runner  dlv-cleanup
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
 internal/questboard/resume.go  credit-runner  navsweep
+internal/scenario/kitorder_test.go  credit-runner  bossbehaviour
+internal/scenario/setup.go  credit-runner  bossbehaviour
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/npc.go  credit-runner  townnpcpreset
@@ -296,6 +321,7 @@ tools/macsoak.sh  credit-runner  macdeploy
 tools/provingground/  credit-runner  palproof5
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/golden/setup-played.tsv  credit-runner  bossbehaviour
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
