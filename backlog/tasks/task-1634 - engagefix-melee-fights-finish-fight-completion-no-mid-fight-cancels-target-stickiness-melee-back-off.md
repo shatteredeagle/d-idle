@@ -39,6 +39,7 @@ owns:
   - "data/seeds/heldout.json"
   - "tools/provingground/scenarios/engagement.json"
   - "tools/provingground/engagement_stats.py"
+  - "tools/provingground/scenarios/tiers.json"
   - "docs/probes/engagement-fix-2026-12-04.md"
   - "docs/contracts/combat-loop.md"
 exclusive: []
