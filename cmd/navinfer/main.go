@@ -1,7 +1,7 @@
 // Command navinfer measures how often the bot's border inference differs from the engine's own answer (card navbot,
 // docs/probes/nav-inference-measurement-2026-12-04.md).
 //
-//	navinfer collect -d2d BIN -data DIR -out DIR -seed N [-levels 1-74]
+//	navinfer collect -engine BIN -data DIR -out DIR -seed N [-levels 1-74]
 //	navinfer analyze -in DIR [-json]
 //
 // collect starts a headless lab d2d (the same flags as tools/probes/gridwhole.py), visits every level with `debug goto`

@@ -80,7 +80,7 @@ type Rec struct {
 
 func collect(args []string) error {
 	fs := flag.NewFlagSet("collect", flag.ExitOnError)
-	d2d := fs.String("d2d", "", "lab d2d binary")
+	engine := fs.String("engine", "", "lab engine binary")
 	data := fs.String("data", "", "d2d data dir")
 	out := fs.String("out", "", "output dir")
 	seed := fs.Int("seed", 0, "map seed")
@@ -88,8 +88,8 @@ func collect(args []string) error {
 	to := fs.Int("to", 132, "last level")
 	linkWait := fs.Duration("linkwait", 20*time.Second, "bot link wait at arrival")
 	fs.Parse(args)
-	if *d2d == "" || *data == "" || *out == "" || *seed == 0 {
-		return fmt.Errorf("need -d2d -data -out -seed")
+	if *engine == "" || *data == "" || *out == "" || *seed == 0 {
+		return fmt.Errorf("need -engine -data -out -seed")
 	}
 	dir := filepath.Join(*out, strconv.Itoa(*seed))
 	if err := os.MkdirAll(dir, 0o755); err != nil {
@@ -102,7 +102,7 @@ func collect(args []string) error {
 	defer os.RemoveAll(home)
 	os.MkdirAll(home+"/.config/d2d/save", 0o755)
 	sock := home + "/d.sock"
-	cmd := exec.Command("nice", "-n", "19", *d2d, "--headless", "--seed", strconv.Itoa(*seed), "--data", *data, "--devctl", sock,
+	cmd := exec.Command("nice", "-n", "19", *engine, "--headless", "--seed", strconv.Itoa(*seed), "--data", *data, "--devctl", sock,
 		"--start-name", "Ni", "--start-screen", "ingame", "--start-class", "3", "--lab-verbs")
 	cmd.Env = append(os.Environ(), "HOME="+home)
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
