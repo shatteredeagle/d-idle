@@ -1,6 +1,6 @@
 # Decision journal and `d2why`
 
-> status: current (card whymvp1, 2026-12-04). Log only: nothing here changes what the hero does. Source: `docs/research/bot-troubleshooting-tools-2026-12-04.md` sections 3 to 5 (owner approved the MVP order 2026-12-04).
+> status: current (cards whymvp1 and fighttrace, 2026-12-04). Log only: nothing here changes what the hero does. Source: `docs/research/bot-troubleshooting-tools-2026-12-04.md` sections 3 to 5 (owner approved the MVP order 2026-12-04).
 
 ## Why
 Most of the week's defects were found by grepping a log after the run, and in several the reason was never written down. The journal makes the decision ring, the refusals, the board run status and the auto-start hold durable log lines, with reason CODES and params; `d2why` reads them.
@@ -39,3 +39,49 @@ Reducer: `internal/journal` (stdlib only, no bot import). Golden outputs: `inter
 
 ## Watchdog rows
 In `docs/invariants.md` (`boss-gate-unevaluated`, `boss-killed-outside-chunk`, `gate-flapping`); they log the usual `invariant <name>` line and count on the minute line.
+
+## Engagement journal and the fight trace (card fighttrace, 2026-12-04)
+Owner use case: he watches the Paladin get distracted mid-combat, ignore enemies and not be aggressive enough. At sub-second timescale a lit-up flowchart is a blur, so the answer is a RECORD you slow down and scrub: the fight loop writes why it yielded, switched or declined, `d2why -fights` measures the symptoms and `-html` draws the timeline. Log only (ship ON, no behaviour change): the lines read structs the loop already holds. The code names were derived from the loop itself (V: read `internal/combat/fight.go`, `castfirst.go`, `reach.go`); the sibling combat-flow review doc was not on main when this card ran, so align the names when it lands.
+
+Two more `ev` values of the `journal` message (the table above has the first four):
+
+| ev | written when | fields |
+|---|---|---|
+| `fight` | `phase=start` when a Clear or Kill begins; `phase=end` when it returns | start: `fight` (vtMs of the start, the key of its lines), `vtMs`, `hero` (class), `level`, `area`, `hp`. end: `dur` ms, `kills`, `attacks`, `switches`, `idleMs` (time with a hostile in cast range and no attack), `idleBy` (`cause=ms,...`), `maxHostiles`, `lines` (engage lines written), `suppressed` (lines the rate limit or the cap dropped), `end` (the fight's end reason), `hp` |
+| `engage` | one yield point of the attack loop, on change only | `code`, `fight`, `vtMs`, `hostiles` (in cast range), `hp` (hero life %), plus `id`, `mon`, `cls`, `tier` (normal/champion/elite/boss), `mods`, `dist`, `skill` when a target is known, plus per-code detail |
+
+Volume bound (V `journal.Limiter`, tested): identical codes for one target (and one family or reason) are written at most once per 500 ms of bot clock, a fight writes at most 400 engage lines, and the end line counts what was dropped. Attacks are one line per 500 ms per target with `n` = attacks since the last attack line.
+
+### Reason codes (`code`, a closed set; `internal/journal/engage.go`)
+| code | meaning | wired at |
+|---|---|---|
+| `target_acquired` | the loop picked its first target (or the first after a death or loss) | `egTarget` in `fight` |
+| `target_switch` | it changed to another target while the old one was alive; `from`, `from_mon` | `egTarget` |
+| `target_dead` / `target_lost` | the current target died / left the hostile list without dying (out of sight, ignored, off level) | `egTick` (reads the snapshot) |
+| `attack` | attacks issued (`n`, `skill`); the timeline's ticks | the four cast sites of the loop |
+| `idle` | an idle-with-hostiles stretch of 1 s or more ended: `ms`, `cause` = the latest yield code since the last attack | `egTick` |
+| `no_los`, `out_of_range`, `never_in_range_filter` | the target was dropped: no path or firing position / `MaxApproaches` walks did not bring it in range / `ReachSec` passed without a shot. `no_los` also carries `aim refused` (sub `aim`) | `ignore()` and `decision()` |
+| `immune_skip`, `danger_skip` | dropped as immune to every attack skill / by the danger table or hard-difficulty plan | `ignore()` |
+| `no_progress`, `time_cap`, `no_skill` | dropped: casts landed but its life did not fall for `NoProgressSec` / `MaxTargetSec` engaged / no usable attack skill (extra codes of the fight loop) | `ignore()` |
+| `no_target` | reserved (the loop's `no target in scope` log line is not yet mirrored) | not emitted |
+| `preempted_by` + `family` | the tick went to something else. Families: `potion` (drink, merc potion), `survive` (chicken, hard-difficulty rules), `town` (portal, abort), `kite` (dodge, sidestep, keep range, curse retreat), `reposition` (approach, stance, move driver, melee guard), `upkeep` (curse, buff, summon, aura), `rest` (resource policy), `loot` (gold-grab interlude); and, from the bot outside the loop, `chores`, `claim`, `player`, `goal_hook`, `walk` (the goal chain started something else with a hostile within 20 subtiles; `by` = the decision code, no `fight` field) | `fight`, `decision()`, `engagePreempt` |
+| `kite` | the single-melee step back | `decision()` |
+| `wait_cooldown`, `anim_lock` | attack skills cooling down / the minimum gap between two casts (`cast gap`) | `decision()` |
+| `cast_failed` + `reason` | `no_mana` (the low-mana ladder found nothing to cast) or `error` (the cast call failed). `no_effect` and `out_of_range` as reasons are not wired: the cast-effect check lives in `expect.go` and does not reach the loop (U) | `engage` |
+| `stand`, `merc_engaged_skip` | reserved, not emitted: the loop has no explicit stand decision and no merc-engaged filter in the structs it holds (U) | not emitted |
+
+## `d2why -fights`
+```
+d2why -fights run.log                         per fight and per hero class (-n N: list the N longest fights)
+d2why -fights -json run.log                   the same as JSON
+d2why -fights -html fights.html run.log       ONE self-contained page (no network, no external asset, light and dark)
+d2why -fights -html fights.html -f run.log    rewrite the page every -every (5 s) while the log grows; the page reloads itself
+d2why -fights -hero Paladin old.log           label a log that predates the engage lines (default: guessed from the file name)
+d2why -fights -html f.html -clip run.mp4 -clip-offset 12.5 run.log   add the clip time to the page (a note only)
+```
+Per fight: duration, kills, attacks per second, time with hostiles in cast range and no attack (`idle`, `idle%`), target switches, thrash (A to B to A, counted when the target before the previous one comes back), first-attack latency (fight start to the first attack line), interruptions by cause (lines are a floor because of the rate limit; idle per cause is exact), adjacent (within 3 subtiles) monsters seen in a line that were never the target (a lower bound: only monsters named in a line count). The summary groups by hero.
+DEGRADED mode (a log without engage lines): fights come from the existing `combat fight.tick` lines (`sec`, `kills`, `attacks`, `moves`, `ticks`, `firstAttackSec`, `lastNoCast`, `end`). The header says so; there is no idle time, no switch data and no timeline. `no-attack-no-move ticks` is NOT an idle measure (V, the lab logs: 80 to 87 percent for both classes because the poll is shorter than the cast gap); read atk/s, first attack and the last non-cast reason.
+
+The page: a summary, a fight list, and per fight lanes (hostiles in range, current target, attack ticks, yield and pre-emption markers coloured by code, idle stretches, hero life %), hover text on markers, a cursor you scrub or play from 0.1x to 4x that highlights the active row of the decision sequence, the worst idle moments with a jump button, and the interruption causes. The selected fight and cursor live in the URL hash.
+
+Lining a clip up (V `~/d2d-lab/clips/index.md` for what a clip index holds, U for the exact offset): every engage line has `vtMs` (bot clock) and the page shows each fight's start as m:ss since the FIRST line of the log. Find one event visible in both (the pull, a boss's first lost life, a death), read its time in the clip and its `+t` in the timeline, and pass `-clip-offset` = clip seconds of that event minus the log seconds since the first line. The page then prints `clip FILE at m:ss` next to the cursor. No video is touched. The frame feed (`docs/video-feed.md`) carries its own frame clock: use the same one-event method, not the wall time.

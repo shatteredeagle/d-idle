@@ -40,8 +40,8 @@ func (f *Fighter) mercSnapshot() (merc.MercState, bool) {
 // the ordinary crowd rule decides). SafetyNone: the rule has nothing to say.
 func (f *Fighter) mercDownLeave(snap *d2.Snapshot, in SafetyInput) SafetyAction {
 	t := in.Tune
-	if in.InTown || !in.InFight || t.CrowdN <= 0 {
-		return SafetyNone
+	if in.InTown || !in.InFight || t.CrowdN <= 0 || in.Staged {
+		return SafetyNone // staged boss fight (card bossbehaviour): the row's retreat line decides, a step away would cancel the run
 	}
 	st, ok := f.mercSnapshot()
 	if !ok || !merc.LeaveWithMercDown(st, in.Crowd >= t.CrowdN) {
