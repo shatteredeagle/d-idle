@@ -41,7 +41,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 31 | 9 | 0 | 0 | 0 | 17 | 0 | 29% | 2026-12-04 | 22 | - |
-| m-15 Town and economy | 59 | 49 | 0 | 0 | 1 | 0 | 5 | 83% | 2026-12-04 | 15 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-15 Town and economy | 60 | 49 | 0 | 0 | 1 | 0 | 6 | 82% | 2026-12-04 | 15 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-21 Bot core and arbiter | 138 | 123 | 0 | 0 | 8 | 0 | 4 | 89% | 2026-12-04 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-24 Research and reviews | 62 | 55 | 0 | 0 | 3 | 0 | 3 | 89% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
