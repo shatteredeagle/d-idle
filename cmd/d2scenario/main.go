@@ -64,6 +64,8 @@ func main() {
 		err = cmdGateCheck(args, os.Stdout)
 	case "run":
 		err = cmdRun(args, os.Stdout)
+	case "witness":
+		err = cmdWitness(args, os.Stdout)
 	case "soak":
 		err = cmdSoak(args, os.Stdout)
 	case "exec-one":
@@ -117,6 +119,7 @@ func usage(w io.Writer) {
   nightly     check|plan [-day D] [-format text|json|cmds]   the night's run set from tools/provingground/nightly.json (starts nothing)
   determinism a.json b.json                     same seed twice: same verdict (and state digest)
   gate-check  results.json                      exit 3 unless GREEN (no RED, no BLOCKED)
+  witness     [-dir D] [-list]                  rows without a witness (a known-bad commit or arm they were seen RED on); report-only
   soak        -faults SET -duration D [-id ID,..] [-class C] [-seed N] [-dry-run] [-strict]   run rows under injected faults, report invariant hits and survival (lab only)
   run         [plan flags] [-out DIR] [-parallel N] [-dry-run]   run on the builder (long lane), see docs/process/proving-ground.md
   sweep       check|coverage-md|gen|run|classify|report|trend   standing route sweeps over every Act 1 and 2 quest and area (docs/process/route-sweeps.md)

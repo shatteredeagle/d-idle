@@ -26,6 +26,8 @@ type seedOut struct {
 	Seq      int64
 	// Worn is the worn set read back after the seeding of a gear-tier run (nil: no tier).
 	Worn []scenario.WornRead
+	// Entry is the entry state of an official gear-tier run (nil otherwise): the level, purse before and after the write.
+	Entry *scenario.EntryRecord
 }
 
 // seedGame is the part of the d2d control client the seeding uses (a test double stands in for it).

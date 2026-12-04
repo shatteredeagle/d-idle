@@ -1,0 +1,7 @@
+{
+ "version": "didle.bossquests/1",
+ "note": "The quest record and done mask of each act boss, for the target-reachable preflight and the corpus loader (card officialrows). A boss with no row here cannot be used by an official row: add it, with how it was verified.",
+ "bosses": {
+  "andariel": {"record": 6, "done_mask": 1, "source": "V docs/forkcheats.md quest word layout: act 1 words 0..6, record 6 Andariel, bit 0 done"}
+ }
+}

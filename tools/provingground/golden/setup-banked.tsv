@@ -256,6 +256,8 @@ nav.inner-cloister-cathedral	Paladin	30	145	29	-	-	0	b35a9a414e8e
 necro.act1-earned	Necromancer	1	0	0	-	-	0	783c3e21469e
 necro.earned-act2	Necromancer	1	0	0	-	-	0	e34465da493a
 necro.level-1-30	Necromancer	1	0	0	-	-	0	e34465da493a
+official.paladin-andariel-t10	Paladin	1	0	0	-	-	0	e42c8b9e14c4
+official.sorceress-andariel-t18	Sorceress	1	0	0	-	-	0	a494cf7c06ba
 points.api-skill-legal-and-illegal	Paladin	6	25	5	-	-	0	838209f05016
 points.api-skill-legal-and-illegal	Sorceress	6	25	5	-	-	0	92c46fd28923
 points.autoalloc-follows-build	Paladin	11	50	10	-	-	0	9094068d32ff
