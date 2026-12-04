@@ -43,10 +43,38 @@ def firstdiff(a, b):
         if a[i] != b[i]: return i
     return None if len(a) == len(b) else n
 
+READ = ("state", "debug ", "dump ", "monsters", "npcs", "ground", "items", "ping", "info", "clock", "screenshot", "caps", "version")
+
+def jload(r):
+    """(actions, checkpoints, last_tick) of a run's journal: actions = (tick, command) of every non-read verb."""
+    if "_j" in r: return r["_j"]
+    f = glob.glob(r["dir"] + "/*.jnl")
+    acts, cps, last = [], {}, 0
+    if f:
+        for l in open(f[0], errors="replace"):
+            p = l.rstrip("\n").split("\t")
+            if p[0] == ">" and len(p) >= 4:
+                t = int(p[1]); last = max(last, t); c = p[2]
+                if not c.startswith(READ): acts.append((t, c))
+            elif p[0] == "C" and len(p) >= 3:
+                cps[int(p[1])] = p[2]
+    r["_j"] = (acts, cps, last)
+    return r["_j"]
+
+def actdiv(a, b):
+    """First difference of the ACTION streams (what the bot sent to the game) and of the state checkpoints."""
+    A, CA, LA = jload(a); B, CB, LB = jload(b)
+    i = firstdiff(A, B)
+    ad = "same" if i is None else ("tick %d (%s | %s)" % (A[i][0] if i < len(A) else -1, A[i][1] if i < len(A) else "end", B[i][1] if i < len(B) else "end"))
+    cp = "same"
+    for t in sorted(set(CA) & set(CB)):
+        if CA[t] != CB[t]: cp = "tick %d" % t; break
+    return ad, cp
+
 def jdiv(ddet, a, b):
     ja = glob.glob(a["dir"] + "/*.jnl"); jb = glob.glob(b["dir"] + "/*.jnl")
     if not ja or not jb: return "n/a"
-    p = subprocess.run([ddet, "compare", ja[0], jb[0], "-context", "0"], capture_output=True, text=True)
+    p = subprocess.run([ddet, "compare", ja[0], jb[0], "-context", "0", "-ignore", "state"], capture_output=True, text=True)
     out = p.stdout + p.stderr
     if p.returncode == 0: return "identical"
     m = re.search(r"tick\s+(\d+)", out)
@@ -62,8 +90,25 @@ if __name__ == "__main__":
         s = r.get("split")
         if s is None: print(f"{r['name']}\tNO-SPLIT\t-\t-\t-\t-\t-\t{r.get('wall','-')}\t{r.get('load','-')}\t{len(r.get('events',[]))}\t{r.get('sig','-')}"); continue
         print(f"{r['name']}\t{'KILL' if r['boss_killed'] else 'split-no-boss-kill'}\t{s.get('min')}\t{s.get('kills')}\t{s.get('deaths')}\t{s.get('potionsUsed')}\t{s.get('clvl')}\t{r.get('wall','-')}\t{r.get('load','-')}\t{len(r['events'])}\t{r['sig']}")
-    print("\npair\tdecision_first_diff_idx\tjournal_first_divergence")
+    print("\npair\tdecision_first_diff_idx\tjournal_first_divergence\taction_first_diff\tcheckpoint_first_diff\tlast_tick_A\tlast_tick_B")
     base = runs[0]
     for r in runs[1:]:
         fd = firstdiff(base.get("events", []), r.get("events", []))
-        print(f"{base['name']}~{r['name']}\t{'same' if fd is None else fd}\t{jdiv(ddet, base, r)}")
+        ad, cp = actdiv(base, r)
+        print(f"{base['name']}~{r['name']}\t{'same' if fd is None else fd}\t{jdiv(ddet, base, r)}\t{ad}\t{cp}\t{jload(base)[2]}\t{jload(r)[2]}")
+
+def allpairs(runs):
+    """All-pairs table: first action-stream difference tick, first checkpoint difference tick, identical outcome tuple."""
+    rows = []
+    for i in range(len(runs)):
+        for j in range(i + 1, len(runs)):
+            A, _, _ = jload(runs[i]); B, _, _ = jload(runs[j])
+            k = firstdiff(A, B)
+            t = None if k is None else (A[k][0] if k < len(A) else B[k][0])
+            _, CA, _ = jload(runs[i]); _, CB, _ = jload(runs[j])
+            cp = next((x for x in sorted(set(CA) & set(CB)) if CA[x] != CB[x]), None)
+            def oc(r):
+                s = r.get("split") or {}
+                return (r.get("boss_killed"), s.get("min"), s.get("kills"), s.get("deaths"), s.get("potionsUsed"))
+            rows.append((runs[i]["name"], runs[j]["name"], t, cp, oc(runs[i]) == oc(runs[j]), runs[i].get("sig") == runs[j].get("sig")))
+    return rows
