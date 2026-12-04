@@ -1,7 +1,7 @@
 ---
 id: TASK-1628
 title: 'arenagates: faithful Andariel arena, 8 seeds per cell, re-derive the Paladin and Sorceress readiness levels'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:01:00Z'
@@ -32,6 +32,8 @@ owns:
   - "internal/scenario/setup_test.go"
   - "docs/probes/arena-gates-2026-12-04.md"
   - "docs/process/boss-arena.md"
+  - "tools/provingground/golden/setup-played.tsv"
+  - "cmd/d2scenario/seed_test.go"
   - "tools/provingground/scenarios/loadout-atk.json"
 exclusive: []
 contracts: []
