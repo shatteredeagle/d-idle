@@ -197,6 +197,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 05924dcc1 12-03 21:51 `Merge agent/adaptsave: Merge branch 'main' into adaptsave` (adaptsave)
+- 98f669166 12-03 21:49 `Merge branch 'main' into adaptsave` (-)
 - 3d0275296 12-03 21:46 `Merge agent/macgo: Merge branch 'main' into macgo` (macgo)
 - ccf2da5fb 12-03 21:43 `Merge branch 'main' into macgo` (-)
 - 0a364d525 12-03 21:38 `Merge agent/govtools: Merge origin/main into govtools` (govtools)
@@ -205,6 +207,4 @@
 - 962a9abf0 12-03 20:44 `Merge agent/recert: Merge branch 'main' into recert` (recert)
 - 7cc448753 12-03 20:43 `Merge branch 'main' into recert` (-)
 - 264076ff7 12-03 20:41 `Merge agent/splitrestore: Merge branch 'main' into splitrestore` (splitrestore)
-- bdca7fdde 12-03 20:39 `Merge branch 'main' into splitrestore` (-)
-- 18712bae9 12-03 20:33 `Merge remote-tracking branch 'origin/main' into agent/splitrestore` (-)
 <!-- statusgen:end -->

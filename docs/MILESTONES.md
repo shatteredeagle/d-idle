@@ -13,6 +13,9 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | route.manaKitFit | dark | 2026-12-01 | 2026-12-04 | go test ./internal/task ./internal/bot green; sandbox Sorceress run: no `route guard: blocked monastery (N mana potions` lines at 65 max mana, no new hard invariant breach and no death on a guarded transit in the 2 h window |
 | merc.rehireRatio | dark | 2026-12-02 | 2026-12-05 | go test ./internal/merc ./internal/town green; a hire actor that waits for the hire line (not the Resurrect line) is wired and shown in a sandbox run; sandbox Sorceress run at clvl 14+: fewer merc revive lines, new merc: hired lines priced 285 to 442, no death-spiral, writes after start: 0 |
 | boss.retreat | dark | 2026-12-03 | 2026-12-06 | arena sweep kill rate with retreat on >= off and no safety cancels while staged |
+| bot.savePointCapMin | dark | 2026-12-03 | 2026-12-06 | Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0. |
+| bot.savePointInPlace | dark | 2026-12-03 | 2026-12-06 | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
+| bot.savePointRiskPct | dark | 2026-12-03 | 2026-12-06 | Same arm as bot.savePointCapMin. |
 | bot.arbiterControl | enabled | 2026-11-26 | 2026-12-09 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-09 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-09 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
@@ -36,14 +39,14 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 136 | 105 | 1 | 0 | 24 | 0 | 6 | 77% | 2026-12-04 | 6 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1411 sorcnew |
 | m-10 Backlog and merge tooling | 25 | 24 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
+| m-13 Dark ledger | 31 | 9 | 0 | 0 | 0 | 17 | 0 | 29% | 2026-12-04 | 22 | - |
+| m-21 Bot core and arbiter | 138 | 123 | 0 | 0 | 8 | 0 | 4 | 89% | 2026-12-04 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-24 Research and reviews | 62 | 55 | 0 | 0 | 3 | 0 | 3 | 89% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-6 Combat loadout | 29 | 27 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-03 | 0 | - |
-| m-13 Dark ledger | 28 | 9 | 0 | 0 | 0 | 14 | 0 | 32% | 2026-12-03 | 19 | - |
 | m-14 Proving Ground and lab | 117 | 111 | 0 | 0 | 4 | 0 | 0 | 95% | 2026-12-03 | 6 | - |
 | m-16 Quests and navigation | 111 | 106 | 0 | 0 | 3 | 0 | 1 | 95% | 2026-12-03 | 6 | TASK-983 bsmdef |
 | m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-03 | 0 | - |
-| m-21 Bot core and arbiter | 137 | 123 | 0 | 0 | 7 | 0 | 4 | 90% | 2026-12-03 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-23 Lab ops and tooling | 18 | 17 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-03 | 3 | TASK-745 mgonejob |
 | m-26 Skill proof | 52 | 25 | 0 | 2 | 2 | 0 | 23 | 48% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
 | m-12 Sandboxes and autodeploy | 29 | 28 | 0 | 0 | 0 | 0 | 1 | 97% | 2026-12-02 | 3 | TASK-998 flipwave2 |
