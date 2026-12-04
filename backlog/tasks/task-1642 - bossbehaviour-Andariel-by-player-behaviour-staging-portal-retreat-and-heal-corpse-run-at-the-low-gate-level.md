@@ -42,6 +42,7 @@ owns:
   - "internal/bot/tryban_test.go"
   - "cmd/d2bot/boss.go"
   - "cmd/d2bot/adapters.go"
+  - "docs/knobs.md"
   - "internal/combat/mercfield.go"
   - "internal/bot/earlyexit.go"
   - "internal/bot/earlyexit_test.go"
