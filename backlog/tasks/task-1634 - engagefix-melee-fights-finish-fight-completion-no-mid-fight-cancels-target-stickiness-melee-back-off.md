@@ -37,6 +37,8 @@ owns:
   - "cmd/d2bot/behaviors.go"
   - "internal/d2dcombat/rig.go"
   - "data/seeds/heldout.json"
+  - "tools/provingground/scenarios/engagement.json"
+  - "tools/provingground/engagement_stats.py"
   - "docs/probes/engagement-fix-2026-12-04.md"
   - "docs/contracts/combat-loop.md"
 exclusive: []

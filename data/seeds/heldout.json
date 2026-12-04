@@ -64,6 +64,16 @@
     "evidence": "docs/probes/earned-paladin-andariel-2-2026-12-04.md"
 
   },
+  "engagement": {
+    "decided": "2026-12-04 (coordinator brief, card engagefix)",
+    "track": "engagement-arena",
+    "seeds": [800, 801, 802, 803, 804, 805, 806, 807],
+    "build": "Paladin and Sorceress",
+    "pass_rule": "NOT a pass/fail gate: direction evidence. Before and after arms of card engagefix on the same seeds, one factor (the bot commit); metrics: time to clear, kills per minute, fights ended with hostiles left, targets dropped, idle with hostiles.",
+    "note": "Registered before any run. Arena rows are CHEATED/IMPOSSIBLE-setup (mechanics only, docs/process/boss-arena.md); nothing is tuned on these seeds; a rerun after a change is exploratory only.",
+    "status": "pending",
+    "evidence": "docs/probes/engagement-fix-2026-12-04.md"
+  },
   "results": [
     {
       "date": "2026-12-03",
