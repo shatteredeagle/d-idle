@@ -196,6 +196,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8b9cd729c 12-03 23:10 `Merge agent/macengine: Merge origin/main into macengine` (macengine)
+- b08918913 12-03 22:58 `Merge origin/main into macengine` (-)
 - 0f6ee8d86 12-03 22:22 `Merge agent/govleft: Merge branch 'main' into govleft` (govleft)
 - bb6fdeb6b 12-03 22:20 `Merge branch 'main' into govleft` (-)
 - 05924dcc1 12-03 21:51 `Merge agent/adaptsave: Merge branch 'main' into adaptsave` (adaptsave)
@@ -204,6 +206,4 @@
 - ccf2da5fb 12-03 21:43 `Merge branch 'main' into macgo` (-)
 - 0a364d525 12-03 21:38 `Merge agent/govtools: Merge origin/main into govtools` (govtools)
 - 91a6d544c 12-03 21:38 `Merge origin/main into macgo` (-)
-- 11c81fcdd 12-03 21:34 `Merge origin/main into govtools` (-)
-- 962a9abf0 12-03 20:44 `Merge agent/recert: Merge branch 'main' into recert` (recert)
 <!-- statusgen:end -->
