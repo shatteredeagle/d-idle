@@ -9,7 +9,7 @@ import (
 
 func macEnv(home string) autostartEnv {
 	return autostartEnv{GOOS: "darwin", Home: home, Getenv: func(string) string { return "" },
-		Exe: "/Users/me/Library/Application Support/didle/didle", Data: "/Volumes/D&D <x>/data"}
+		Exe: "/Volumes/Mac/me/Library/Application Support/didle/didle", Data: "/Volumes/D&D <x>/data"}
 }
 
 func TestLaunchAgentText(t *testing.T) {
@@ -17,7 +17,7 @@ func TestLaunchAgentText(t *testing.T) {
 	txt := e.launchAgentText()
 	for _, want := range []string{
 		"<string>app.didle.launcher</string>",
-		"<string>/Users/me/Library/Application Support/didle/didle</string>",
+		"<string>/Volumes/Mac/me/Library/Application Support/didle/didle</string>",
 		"<string>--background</string>",
 		"<string>/Volumes/D&amp;D &lt;x&gt;/data</string>",
 		"<key>RunAtLoad</key>\n\t<true/>",
