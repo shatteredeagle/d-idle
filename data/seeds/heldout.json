@@ -35,7 +35,8 @@
     "build": "Paladin",
     "pass_rule": "EARNED track: a fresh uncheated Paladin (no kit, no clone, no setup writes, default build, boss.retreat default, quests.board 1) kills Andariel in Normal; reported per seed, no pass count",
     "note": "Registered before any run. Nothing is tuned on these seeds; a rerun after a fix is exploratory only.",
-    "status": "pending"
+    "status": "stopped by the owner, informational (not a gate)",
+    "evidence": "docs/probes/earned-paladin-andariel-2-2026-12-04.md"
   },
   "results": [
     {
