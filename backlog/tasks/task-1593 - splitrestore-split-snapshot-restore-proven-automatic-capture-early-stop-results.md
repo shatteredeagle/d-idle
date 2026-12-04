@@ -1,10 +1,13 @@
 ---
 id: TASK-1593
-title: 'splitrestore: split snapshot restore proven, automatic capture, early-stop results'
-status: Proposed
+title: >-
+  splitrestore: split snapshot restore proven, automatic capture, early-stop
+  results
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T01:33:00Z'
+updated_date: '2026-12-04T01:54:00Z'
 labels:
   - bot
   - feature

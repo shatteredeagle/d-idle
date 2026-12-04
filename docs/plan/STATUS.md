@@ -94,7 +94,6 @@
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
-| splitrestore | proposed | - | `cmd/d2scenario/splitwatch.go`<br>`cmd/d2scenario/splitwatch_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/fieldledger.go`<br>`cmd/d2scenario/fieldledger_test.go`<br>`cmd/d2splits/main.go`<br>`cmd/d2splits/main_test.go`<br>`internal/splits/snap/restore.go`<br>`internal/splits/snap/snap.go`<br>`internal/splits/snap/snap_test.go`<br>`internal/splits/snap/throwaway.json`<br>`internal/scenario/result.go`<br>`docs/splits.md`<br>`docs/probes/split-restore-2026-12-03.md`<br>`docs/probes/test-characters.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
