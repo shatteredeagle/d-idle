@@ -16,7 +16,7 @@ no_milestone: "one-off owner-requested review"
 branch: agent/navreview
 lane: next
 verified: offline
-result: "docs/research/pathfinding-review-2026-12-04.md written: architecture as-is with file:line, defect-class table, 6-verb ground-truth spec with fork locations, ranked plan with kill lists, 3 owner decisions. Docs only; read the bot repo and the fork source, fetched d2bs ActMap.cpp and kolbot Pather.js; nothing run against a game; docs only, no live check applies. No build-specific part (geometry only)."
+result: "docs/research/pathfinding-review-2026-12-04.md written: architecture as-is with file:line, defect-class table, 6-verb ground-truth spec with fork locations, ranked plan with kill lists, 3 owner decisions. Docs only; read the bot repo and the fork source, fetched d2bs ActMap.cpp and kolbot Pather.js; nothing run against a game; docs only, no live check applies. No build-specific part (geometry only). Extension (same day): sections 10 to 15 add root causes for the Cathedral exit (a door owned by the neighbour level, read from the navsweep2 logs and failure maps) and seed 242 (barrels behind an open door, read from the committed failure map), and reviews of town navigation, Teleport and waypoints with four draft cards (navfarside, navbreak, townnpcpreset, wptables)."
 evidence: "docs/research/pathfinding-review-2026-12-04.md sections 1.4, 3.2, 6, 8; go run ./cmd/leakcheck -mode fail and python3 -I tools/backlog/check.py pass"
 owns:
   - "docs/research/pathfinding-review-2026-12-04.md"
