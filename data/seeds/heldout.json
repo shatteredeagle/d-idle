@@ -64,6 +64,15 @@
     "evidence": "docs/probes/earned-paladin-andariel-2-2026-12-04.md"
 
   },
+  "boss_behaviour": {
+    "decided": "2026-12-04 (coordinator brief, card bossbehaviour, committed before any measured run)",
+    "seeds": [600, 601, 602, 603, 604, 605, 606, 607],
+    "track": "boss behaviour (arena, CHEATED setup, direction only)",
+    "build": "Paladin clvl 14, T10 faithful kit (pack potions after the tier clear), merc on, Normal",
+    "arms": "before: boss.behaviour 0; after: boss.behaviour 1; same binary, same seeds, boss.retreat default (the Paladin Andariel row is onByDefault), start in town with the board Start tap so the boss run runs",
+    "pass_rule": "kills reported per seed per arm; the pass is a kill; deaths and potions do not count against it (owner rule); judged by the runner (VOID versus FAIL per docs/official-rows.md)",
+    "note": "Seeds 600-607 were never used before. A rerun after a fix is exploratory only."
+  },
   "results": [
     {
       "date": "2026-12-03",
