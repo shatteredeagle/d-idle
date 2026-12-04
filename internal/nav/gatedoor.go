@@ -519,3 +519,66 @@ func (n *Navigator) pendingDoor(p input.Point, level int) (input.Point, bool) {
 	}
 	return d.at, true
 }
+
+// contactDoor is the closed door that shuts a proven border contact: d2d knows the neighbour touches here (the contact
+// rectangle), the grid cells of the contact read blocked, and a door object stands beside them. V live (card navsweep2,
+// seed 207, Outer Cloister to Barracks): the opening in the west wall is a "Door" object at the edge (objects.txt class 23,
+// `debug levelmonsters` objpresets: x 0.1 y 28.1, room not built until the hero is near); while its room is not built the
+// grid reads the gap open, once the hero stands by it the door's collision closes the two edge columns, no gate is left
+// and the old rules opened a door in another wall. Using that door opens the gap. False when the contact is open or no
+// untried door stands within gateDoorNear of it.
+func (n *Navigator) contactDoor(o *obs, levelNo int) (input.Point, bool) {
+	var best input.Point
+	bestD, found := gateDoorNear+1, false
+	for _, a := range o.lm.Adjacent {
+		c := a.Contact
+		if a.LevelNo != levelNo || c.W <= 0 || c.H <= 0 {
+			continue
+		}
+		closed := true
+		for y := c.Y; y < c.Y+c.H && closed; y++ {
+			for x := c.X; x < c.X+c.W; x++ {
+				if f, ok := o.lm.Grid.Flags(x, y); !ok || f&d2map.BlockWalk == 0 {
+					closed = false
+					break
+				}
+			}
+		}
+		if !closed {
+			continue
+		}
+		mid := input.Point{X: c.X + c.W/2, Y: c.Y + c.H/2}
+		consider := func(x, y, class int) {
+			p := d2map.Point{X: x, Y: y}
+			if !n.isDoorClass(class) || n.doorTried[p] >= maxDoorTries || doorAlreadyOpen(o.lm, x, y) {
+				return
+			}
+			if d := dist(input.Point{X: x, Y: y}, mid); d < bestD {
+				best, bestD, found = input.Point{X: x, Y: y}, d, true
+			}
+		}
+		for _, p := range o.lm.Presets {
+			if p.Kind == d2map.PresetObject {
+				consider(p.Pos.X, p.Pos.Y, p.ID)
+			}
+		}
+		for i := range o.snap.Objects {
+			consider(o.snap.Objects[i].X, o.snap.Objects[i].Y, o.snap.Objects[i].Class)
+		}
+	}
+	return best, found
+}
+
+// openContactDoor uses the door contactDoor names and reports whether it acted (the caller observes again).
+func (n *Navigator) openContactDoor(ctx context.Context, o *obs, levelNo int) bool {
+	at, ok := n.contactDoor(o, levelNo)
+	if !ok {
+		return false
+	}
+	if n.doorTried == nil {
+		n.doorTried = map[d2map.Point]int{}
+	}
+	n.doorTried[d2map.Point{X: at.X, Y: at.Y}]++
+	n.log.Info("nav: a door shuts the border contact, opening it", "to", levelNo, "door", at, "from", o.pos)
+	return n.useDoorAt(ctx, o, at, levelNo)
+}

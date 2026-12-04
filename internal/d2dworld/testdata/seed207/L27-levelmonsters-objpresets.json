@@ -1,0 +1,72 @@
+{
+"level": 27,
+"unit": "cell",
+"objpresets": [
+{
+"index": 0,
+"class": 23,
+"name": "Door",
+"kind": "door",
+"x": 40.1,
+"y": 28.1,
+"room": 26,
+"built": false,
+"npc": -1
+},
+{
+"index": 1,
+"class": 12,
+"name": "Dummy",
+"kind": "object",
+"x": 27.7,
+"y": 27.7,
+"room": 24,
+"built": true,
+"npc": 18
+},
+{
+"index": 2,
+"class": 119,
+"name": "Waypoint",
+"kind": "waypoint",
+"x": 31.9,
+"y": 26.9,
+"room": 24,
+"built": true,
+"npc": 19
+},
+{
+"index": 3,
+"class": 23,
+"name": "Door",
+"kind": "door",
+"x": 16.1,
+"y": 28.1,
+"room": 23,
+"built": true,
+"npc": 20
+},
+{
+"index": 4,
+"class": 23,
+"name": "Door",
+"kind": "door",
+"x": 0.1,
+"y": 28.1,
+"room": 21,
+"built": false,
+"npc": -1
+},
+{
+"index": 5,
+"class": 24,
+"name": "Door",
+"kind": "door",
+"x": 28.3,
+"y": 16.5,
+"room": 17,
+"built": true,
+"npc": 0
+}
+]
+}
