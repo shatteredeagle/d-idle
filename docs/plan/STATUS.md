@@ -100,6 +100,7 @@
 | earnedpal | proposed | - | `docs/probes/earned-paladin-andariel-2-2026-12-04.md`<br>`data/seeds/heldout.json`<br>`docs/probes/test-characters.md` | - |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
+| testreview | proposed | - | `docs/research/testing-methodology-review-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -201,6 +202,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f804b6a26 12-04 12:55 `Merge agent/testreview: Merge branch 'main' into testreview` (testreview)
+- 82f482ff3 12-04 12:53 `Merge branch 'main' into testreview` (-)
 - faad758b2 12-04 12:52 `Merge agent/earnedpal: earnedpal: informational probe doc, card result, test characters` (earnedpal)
 - d379e148e 12-04 12:46 `Merge remote-tracking branch 'origin/main' into agent/earnedpal` (-)
 - 8d7642ccc 12-04 12:18 `Merge agent/macfleet: macfleet: leakcheck fix (host names in the plan doc)` (macfleet)
@@ -209,6 +212,4 @@
 - f7410f244 12-04 09:51 `Merge agent/sorcfields: Merge branch 'main' into sorcfields` (sorcfields)
 - 29d10bf9e 12-04 09:51 `Merge agent/whymvp1: Merge branch 'main' into whymvp1` (whymvp1)
 - 13402715f 12-04 09:49 `Merge branch 'main' into sorcfields` (-)
-- cc1e05bf3 12-04 09:32 `Merge branch 'main' into whymvp1` (-)
-- c586113db 12-04 09:24 `Merge origin/main into whymvp1` (-)
 <!-- statusgen:end -->
