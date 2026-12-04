@@ -22,6 +22,9 @@ owns:
   - "tools/macshims/setsid/main.go"
   - "tools/macshims/agentrun-mac.sh"
   - "tools/macshims/d2dslot-bash32.patch.txt"
+  - "tools/macshims/mac-engine-deps.sh"
+  - "tools/macshims/mac-engine-build.sh"
+  - "tools/macshims/mac-pg-slot-trial.sh"
 exclusive: []
 contracts: []
 ---
