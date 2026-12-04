@@ -265,6 +265,13 @@ func arenaBuild(b arenaBoss, class string, seed int64, attempts int, axis string
 		if err := scenario.CheckGearLevel(tier, label, p.Level); err != nil {
 			return arenaPlan{}, nil, fmt.Errorf("bossarena: cell %s: %w (use a lower tier, or a level of at least the tier's)", id, err)
 		}
+		// every arena hero is dressed: weapon, torso, head, gloves, boots and belt come from the tier, read back from the engine's
+		// equipment before the start by the runner (BLOCKED otherwise, run.go readWornAgainst)
+		for _, slot := range []string{"rhand", "torso", "head", "gloves", "feet", "belt"} {
+			if !tierHasSlot(tier, slot) {
+				return arenaPlan{}, nil, fmt.Errorf("bossarena: cell %s: gear tier %s has no %s item: the arena hero must be dressed", id, label, slot)
+			}
+		}
 		p.KitHP1 = max(0, arenaHealing-countCode(splitList(p.Belt), "hp1")-kitCount(tier, "hp1"))
 		s := arenaScenario(b, class, seed, id, p, hasRetreat)
 		if err := s.Validate(); err != nil {
@@ -330,6 +337,15 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 			{Kind: scenario.ANoWrites},
 		},
 	}
+}
+
+func tierHasSlot(t scenario.GearTier, slot string) bool {
+	for _, it := range t.Items {
+		if it.Slot == slot {
+			return true
+		}
+	}
+	return false
 }
 
 func cmpOr(v, def int) int {
@@ -459,6 +475,7 @@ type RunnerFacts struct {
 	BossKilled  *bool          `json:"boss_killed"` // the boss_killed assert: nil when the file has none
 	NoWrites    *bool          `json:"no_writes"`
 	WornStartOK *bool          `json:"worn_start_ok"`
+	WornEndOK   *bool          `json:"worn_end_ok"` // the engine's worn set at the end still equals the tier (nil: not read)
 	Tags        []string       `json:"tags,omitempty"`
 	BotSHA256   string         `json:"bot_sha256,omitempty"`
 	D2DSHA256   string         `json:"d2d_sha256,omitempty"`
@@ -577,6 +594,7 @@ type ArenaCell struct {
 	Cancels    int            `json:"safety_portal_tries"` // tries the bot's own safety town portal cancelled
 	CancelRate float64        `json:"safety_cancel_rate"`  // Cancels / Tries: how much of the loss is the bot's bail-out, not the boss
 	MercLive   int            `json:"merc_alive"`          // attempts with the merc alive at the end (merc cells only)
+	Undressed  int            `json:"undressed_end"`       // counted runs whose worn set at the end no longer equals the tier (the bot sold or lost gear)
 	Voids      int            `json:"void"`                // runs that do not count (no boss decision, BLOCKED, worn set or writes): rerun unchanged
 	Replays    int            `json:"replays"`             // repeat runs of an already counted seed: listed, never counted
 	Lo         float64        `json:"ci95_lo"`             // Clopper-Pearson interval of Kills of N
@@ -611,6 +629,9 @@ func summarize(c arenaCell, axis string, all []Attempt) ArenaCell {
 			o.Voids++
 		default:
 			at = append(at, a)
+			if a.Runner != nil && a.Runner.WornEndOK != nil && !*a.Runner.WornEndOK {
+				o.Undressed++
+			}
 			if o.Build == "" {
 				o.Build = a.Build
 			}
@@ -738,6 +759,10 @@ func applyRunner(a *Attempt, path string, wantWorn bool) {
 			OK   bool   `json:"ok"`
 		} `json:"asserts"`
 		WornStartOK *bool    `json:"worn_start_ok"`
+		WornStart   []struct {
+			Slot int    `json:"slot"`
+			Code string `json:"code"`
+		} `json:"worn_start"`
 		Tags        []string `json:"tags"`
 		Prov        struct {
 			BotSHA string  `json:"bot_sha256"`
@@ -748,6 +773,10 @@ func applyRunner(a *Attempt, path string, wantWorn bool) {
 		State *struct {
 			Level int            `json:"level"`
 			Stats map[string]int `json:"stats"`
+			Worn  []struct {
+				Slot int    `json:"slot"`
+				Code string `json:"code"`
+			} `json:"worn"`
 		} `json:"state"`
 	}
 	if err := readJSON(path, &r); err != nil {
@@ -767,6 +796,18 @@ func applyRunner(a *Attempt, path string, wantWorn bool) {
 	}
 	if r.State != nil {
 		f.Clvl, f.Stats = r.State.Level, r.State.Stats
+		// the engine's equipment at the end (the observer's `items` read) against the start: dressed still means every start item worn
+		if len(r.WornStart) > 0 {
+			ok := true
+			for _, w := range r.WornStart {
+				found := false
+				for _, e := range r.State.Worn {
+					found = found || (e.Slot == w.Slot && e.Code == w.Code)
+				}
+				ok = ok && found
+			}
+			f.WornEndOK = &ok
+		}
 	}
 	a.Runner = f
 	switch {
@@ -797,7 +838,7 @@ func (r ArenaReport) Text(w io.Writer) {
 	fmt.Fprintln(w, r.Header)
 	fmt.Fprintf(w, "boss %s, %s, seed %d, sweep over %s, judge %s\n", r.Boss, r.Class, r.Seed, r.Axis, cmpStr(r.Judge, "bot log"))
 	tw := tabwriter.NewWriter(w, 0, 4, 2, ' ', 0)
-	fmt.Fprintf(tw, "%s\tn\tkills\tkill rate\t95%% CI\tdeaths\tvoid\tmedian ttk s\tlowest life %%\tpotions\ttrips\ttries\tsafety cancel\tends\tmerc alive\tbuild\n", r.Axis)
+	fmt.Fprintf(tw, "%s\tn\tkills\tkill rate\t95%% CI\tdeaths\tvoid\tmedian ttk s\tlowest life %%\tpotions\ttrips\ttries\tsafety cancel\tends\tmerc alive\tundressed end\tbuild\n", r.Axis)
 	for _, c := range r.Cells {
 		ttk, low := "-", "-"
 		if c.MedTTK >= 0 {
@@ -806,7 +847,7 @@ func (r ArenaReport) Text(w io.Writer) {
 		if c.MinLife >= 0 {
 			low = strconv.Itoa(c.MinLife)
 		}
-		fmt.Fprintf(tw, "%s\t%d\t%d\t%.0f%%\t%.0f-%.0f%%\t%d\t%d\t%s\t%s\t%.1f\t%.1f\t%d\t%.0f%%\t%s\t%d/%d\t%s\n", c.Value, c.N, c.Kills, c.KillRate*100, c.Lo*100, c.Hi*100, c.Deaths, c.Voids, ttk, low, c.Potions, c.Trips, c.Tries, c.CancelRate*100, endsText(c.Ends), c.MercLive, c.N, c.Build)
+		fmt.Fprintf(tw, "%s\t%d\t%d\t%.0f%%\t%.0f-%.0f%%\t%d\t%d\t%s\t%s\t%.1f\t%.1f\t%d\t%.0f%%\t%s\t%d/%d\t%d\t%s\n", c.Value, c.N, c.Kills, c.KillRate*100, c.Lo*100, c.Hi*100, c.Deaths, c.Voids, ttk, low, c.Potions, c.Trips, c.Tries, c.CancelRate*100, endsText(c.Ends), c.MercLive, c.N, c.Undressed, c.Build)
 	}
 	tw.Flush()
 	if g := r.Gate; g != nil {
