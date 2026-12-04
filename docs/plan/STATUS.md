@@ -103,7 +103,6 @@
 | clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
-| dlgrad1 | proposed | - | `internal/env/tuning_combat.go`<br>`internal/combat/upkeep_test.go`<br>`internal/combat/fixbuff_test.go`<br>`internal/combat/necro_test.go`<br>`docs/knobs.md`<br>`data/darklaunch/combat.deliveryUpkeep.json` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |

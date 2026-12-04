@@ -1,10 +1,13 @@
 ---
 id: TASK-1657
-title: 'dlgrad1: combat.deliveryUpkeep graduates to default ON (mode 2, the upkeep driver acts)'
-status: Proposed
+title: >-
+  dlgrad1: combat.deliveryUpkeep graduates to default ON (mode 2, the upkeep
+  driver acts)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:53:00Z'
+updated_date: '2026-12-04T21:08:00Z'
 labels:
   - bot
   - feature
