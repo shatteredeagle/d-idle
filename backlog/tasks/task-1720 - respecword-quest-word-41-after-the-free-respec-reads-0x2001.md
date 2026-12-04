@@ -1,5 +1,5 @@
 ---
-id: TASK-1703
+id: TASK-1720
 title: 'respecword: quest word 41 after the free respec reads 0x2001, confirm menu is ok/cancel'
 status: Verify
 assignee:
