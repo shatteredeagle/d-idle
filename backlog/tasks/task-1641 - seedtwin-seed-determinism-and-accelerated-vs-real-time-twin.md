@@ -1,10 +1,11 @@
 ---
 id: TASK-1641
 title: 'seedtwin: seed determinism and accelerated vs real-time twin'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:45:00Z'
+updated_date: '2026-12-04T22:32:00Z'
 labels:
   - docs
   - d2d-measure
