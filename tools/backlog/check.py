@@ -54,6 +54,8 @@ SHIP = {"on", "dark"}  # docs/process/fast-lane.md
 MILESTONE_FROM = 1252  # first card number after the milestone backfill of 2026-11-29 (TASK-1251)
 VERIFIED = {"live", "offline", "U"}  # the `verified:` key of a closing card
 DONE_FIELDS_FROM = "2026-12-05"  # cards in Verify/Done need result/evidence/verified only when created and updated on or after this day
+CONTROLS_FROM = "2026-12-05"  # cards of a measuring kind need `controls:` only when created and updated on or after this day
+CONTROL_KINDS = {"probe", "drill", "model-check", "d2d-measure"}  # plus any card with the `gate` track label (docs/process/variable-control.md)
 EMPTY_EVIDENCE = {"", "u", "none", "tbd", "todo", "-", "n/a"}
 
 
@@ -174,6 +176,18 @@ def closing_findings(fname, card, fm):
     if v not in VERIFIED:
         out.append(f"{fname}: {card} ({fm.get('status')}) needs verified: live|offline|U, has {v!r}")
     return out
+
+
+def controls_findings(fname, card, fm, labels):
+    """A probe, drill, model-check, d2d-measure or gate card in Verify/Done needs a filled `controls:` (the variable-control checklist,
+    docs/process/variable-control.md). Grandfathered exactly like the closing fields: both dates must be CONTROLS_FROM or later."""
+    if fm.get("status") not in CLOSED or not (labels & (CONTROL_KINDS | {"gate"})):
+        return []
+    if min(str(fm.get(k, ""))[:10] or "0" for k in ("updated_date", "created_date")) < CONTROLS_FROM:
+        return []
+    if str(fm.get("controls", "")).strip().lower() in EMPTY_EVIDENCE:
+        return [f"{fname}: {card} ({fm.get('status')}) has an empty controls: (the 10-line variable-control checklist, docs/process/variable-control.md)"]
+    return []
 
 
 def lane_findings(fname, card, fm):
@@ -319,6 +333,7 @@ def check(tasks_dir, ledger_dir=None):
         if fm.get("status") not in statuses:
             findings.append(f"{f.name}: {card} has status {fm.get('status')!r}, allowed: {', '.join(statuses)}")
         findings += closing_findings(f.name, card, fm)
+        findings += controls_findings(f.name, card, fm, labels)
         if "verify" in fm and fm["verify"] not in VERIFY:
             findings.append(f"{f.name}: {card} has verify {fm['verify']!r}, allowed: live")
         wf = fm.get("wireframe")  # optional; a UI card without one is only a cardstate WARN
