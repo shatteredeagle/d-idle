@@ -263,3 +263,22 @@ func TestStagedDrinksBeforeChicken(t *testing.T) {
 		}
 	}
 }
+
+// In a staged boss fight a crowd does not step away or leave by portal (the row's retreat line is the escape): it drinks under
+// the crowd drink line and otherwise leaves the decision to the normal rules. Without the stage the old crowd rules stand.
+func TestStagedCrowdDrinksInsteadOfRetreating(t *testing.T) {
+	for _, staged := range []bool{false, true} {
+		low := crowdIn(30, 12, 1, func(i *SafetyInput) { i.Staged, i.HasPortal, i.CanRetreat = staged, false, true })
+		if got := Decide(low); got != DrinkLife {
+			t.Errorf("staged %v crowd at 30 percent: %v, want a drink", staged, got)
+		}
+		walking := crowdIn(100, 16, 0, func(i *SafetyInput) { i.Staged, i.HasPortal, i.CanRetreat, i.Walking = staged, false, true, true })
+		want := CrowdRetreat
+		if staged {
+			want = SafetyNone
+		}
+		if got := Decide(walking); got != want {
+			t.Errorf("staged %v walking crowd of 16: %v, want %v", staged, got, want)
+		}
+	}
+}
