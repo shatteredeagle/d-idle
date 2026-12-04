@@ -168,6 +168,8 @@ func (m *Model) Feed(l Line) {
 		m.Last = t
 	}
 	switch {
+	case l.Msg == Msg && (l.Get("ev") == EvEngage || l.Get("ev") == EvFight):
+		// the fight trace (fights.go) reads these; they do not make the log "journal" for this report
 	case l.Msg == Msg:
 		m.Journal++
 		m.journal(l, t)
