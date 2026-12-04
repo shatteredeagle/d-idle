@@ -16,7 +16,7 @@ no_milestone: "one-off held-out check"
 branch: agent/sorcheld
 lane: next
 verify: live
-result: "IN PROGRESS, no verdict: official seeds 101-103 NOT run. Kit staging verified in a lab slot (GREEN) after the T18 torso failed on strength; body armour empty conflicts with actgates torso:true (owner choice pending, see probe doc). Not verified live for the verdict."
+result: "IN PROGRESS, no verdict: official seeds 101-103 wait for the earned clvl 21 clone (chain on the worker host). Done: T18 kit fixed as data (Greyform torso, 6 healing potions, Strength-at-least-12 stat need moved from Energy, none written when the hero has it), stat-move seed kind with tests for two classes; kit staging and the act gate checked in lab slots on throwaway seed 330 (torso and potions met, only the level gate left). Lab slots, not a driven live instance."
 evidence: "docs/probes/andariel-heldout-sorceress-2026-12-03.md"
 verified: U
 owns:
@@ -24,7 +24,11 @@ owns:
   - "docs/probes/test-characters.md"
   - "data/seeds/heldout.json"
   - "data/gearTiers/sorceress.json"
-  - "data/research/geartiers-rev3/sorceress.json"
+  - "cmd/d2scenario/seed.go"
+  - "cmd/d2scenario/seed_test.go"
+  - "internal/scenario/geartier.go"
+  - "internal/scenario/geartier_test.go"
+  - "internal/scenario/setup.go"
 exclusive:
   - "d2d-lab-binary"
 contracts: []
