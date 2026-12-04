@@ -205,6 +205,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 897d1f9dd 12-04 18:35 `Merge agent/respecword: Merge remote-tracking branch 'origin/main' into agent/respecword` (respecword)
+- 68df22f6b 12-04 18:31 `Merge remote-tracking branch 'origin/main' into agent/respecword` (-)
 - 03ab89307 12-04 18:24 `Merge agent/clips: Merge remote-tracking branch 'origin/main' into agent/clips` (clips)
 - af80fc175 12-04 18:19 `Merge remote-tracking branch 'origin/main' into agent/clips` (-)
 - 0e9d73509 12-04 18:08 `Merge agent/bosslog: Merge origin/main into bosslog (journal conflicts: keep both sides)` (bosslog)
@@ -213,6 +215,4 @@
 - cf8c7bd9e 12-04 17:48 `Merge branch 'main' into doorsverb` (-)
 - b794cd679 12-04 17:46 `Merge remote-tracking branch 'origin/main' into agent/doorsverb` (-)
 - b51669d31 12-04 17:36 `Merge agent/navbot: Merge remote-tracking branch 'origin/main' into agent/navbot` (navbot)
-- f1a2d89e6 12-04 17:32 `Merge remote-tracking branch 'origin/main' into agent/navbot` (-)
-- f78877beb 12-04 17:22 `Merge agent/bossbehaviour: Merge remote-tracking branch 'origin/main' into agent/bossbehaviour` (bossbehaviour)
 <!-- statusgen:end -->
