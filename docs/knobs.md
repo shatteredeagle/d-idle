@@ -565,6 +565,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 
 | key | default | range | unit | worst (rookie) | readers | what it changes |
 |---|---|---|---|---|---|---|
+| respec.driver | 0 | 0..1 | bool | 0 | 1 | [dark-launch] 1: the free Akara respec (docs/design/respec-2026-11-30.md, docs/respec-driver.md) runs on the d2d backend for a hero with a locked build whose plan data has an enabled respec row: it walks to Akara, picks Reset Stat/Skill Points, confirms Yes, reads the points back, and re-spends toward the target table; the fork verb `debug respec` is only the typed fallback. Irreversible (one token per difficulty). 0 (default): the chore is not wired and nothing is clicked. Card respecdriver, ledger row data/darklaunch/respec.driver.json. |
 | respec.baseGold | 500 | 0..1e+06 | gold | 500 | 0 | Fixed part of the price of a respec (all skill and stat points refunded). price = clamp(minGold, maxGold, baseGold + perLevel x level) x (1 + perRespecPct/100 x paid respecs). PLACEHOLDER number: the model matters, the value is not decided (docs/autoalloc.md). |
 | respec.perLevel | 250 | 0..1e+05 | gold | 250 | 0 | Gold added per character level before the escalation. PLACEHOLDER number: the model matters, the value is not decided (docs/autoalloc.md). |
 | respec.perRespecPct | 50 | 0..1000 | % | 50 | 0 | Percent added to the price for every respec this hero already paid for. PLACEHOLDER number: the model matters, the value is not decided (docs/autoalloc.md). |

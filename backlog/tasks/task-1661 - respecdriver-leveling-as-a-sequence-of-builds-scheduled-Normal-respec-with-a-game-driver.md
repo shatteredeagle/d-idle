@@ -43,6 +43,7 @@ owns:
   - "cmd/d2bot/respecwire.go"
   - "cmd/d2bot/d2dbackend.go"
   - "data/darklaunch/respec.driver.json"
+  - "docs/knobs.md"
 exclusive: []
 contracts: []
 ---
