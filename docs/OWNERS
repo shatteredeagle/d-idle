@@ -132,7 +132,9 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/d2bot/adapters.go  credit-runner  cainfix4
+cmd/d2bot/adapters.go  credit-runner  fighttrace
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2why/main.go  credit-runner  fighttrace
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
@@ -178,6 +180,7 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/invariants.md  credit-runner  thrashfix
+docs/journal.md  credit-runner  fighttrace
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
@@ -205,6 +208,7 @@ docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
+docs/probes/fight-trace-2026-12-04.md  credit-runner  fighttrace
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
@@ -241,10 +245,13 @@ docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
+internal/bot/explain.go  credit-runner  fighttrace
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/invariants.go  credit-runner  thrashfix
 internal/bot/invariants_test.go  credit-runner  thrashfix
+internal/bot/journal.go  credit-runner  fighttrace
+internal/bot/journal_test.go  credit-runner  fighttrace
 internal/bot/plan.go  live-agent  sorcfields
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/rewardhold.go  credit-runner  cainfix4
@@ -254,7 +261,12 @@ internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  cainfix4
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
+internal/combat/castfirst.go  credit-runner  fighttrace
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/engagelog.go  credit-runner  fighttrace
+internal/combat/engagelog_test.go  credit-runner  fighttrace
+internal/combat/fight.go  credit-runner  fighttrace
+internal/combat/reach.go  credit-runner  fighttrace
 internal/d2/  credit-runner  missilekind
 internal/d2denv/proc.go  live-agent  maclab
 internal/d2dinput/lifecycle.go  live-agent  maclab
@@ -273,6 +285,14 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/fidvendor  live-agent  fidprobe-vendor
+internal/journal/engage.go  credit-runner  fighttrace
+internal/journal/fights.go  credit-runner  fighttrace
+internal/journal/fights_test.go  credit-runner  fighttrace
+internal/journal/fightshtml.go  credit-runner  fighttrace
+internal/journal/reduce.go  credit-runner  fighttrace
+internal/journal/testdata/fights.jsonl  credit-runner  fighttrace
+internal/journal/testdata/fights.report.golden  credit-runner  fighttrace
+internal/journal/testdata/fights_degraded.jsonl  credit-runner  fighttrace
 internal/levelplan/levelplan.go  live-agent  sorcfields
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/gatedoor.go  credit-runner  navsweep

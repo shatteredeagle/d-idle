@@ -582,7 +582,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [input.md](input.md): Input: helper, client, transform (agent INPUT)
 - [invariants.md](invariants.md): Invariant monitor (knob `bot.invariants`) (status: current (card invmon, 2026-11-25). Logging only. Source: P1 of...)
 - [items.md](items.md): Items, economy and runewords for the offline bot (agent ITEMRESEARCH)
-- [journal.md](journal.md): Decision journal and `d2why` (status: current (card whymvp1, 2026-12-04). Log only: nothing here changes what the hero does. Source:...)
+- [journal.md](journal.md): Decision journal and `d2why` (status: current (cards whymvp1 and fighttrace, 2026-12-04). Log only: nothing here changes what the hero does....)
 - [killcredit.md](killcredit.md): Kill credit and hits per cast (change killcredit)
 - [killfix.md](killfix.md): KILLFIX: removing the two top kill-gap causes on d2d (2026-10-30) (status: current. Tags: V = measured on hidden d2d (fresh uncheated Sorceress, 2 virtual hours per run, parallel...)
 - [killloop.md](killloop.md): killloop: where the seconds per kill go on the sandbox Paladin (2026-11-09 log) (status: analysis, no code change. Tags: V = measured from the sandbox log (11.7 h, 2201 `killtime` lines,...)
@@ -1336,6 +1336,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [fidprobe.md](probes/fidprobe.md): d2fidprobe run recipe (same-save probe, slice 1) (status: first live run done 2026-11-07 (scenarios 1 to 4, see the last section); the recipe below is VERIFIED LIVE...)
 - [fight-row-rebase-2026-11-29.md](probes/fight-row-rebase-2026-11-29.md): Fight row RED on the rebase-20261130 d2d: diagnosis, 2026-11-29 (status: current (card fightrowdiag, TASK-1249, branch agent/fightrowdiag). Why Proving Ground row...)
+- [fight-trace-2026-12-04.md](probes/fight-trace-2026-12-04.md): Fight trace: first measured symptoms, Paladin vs Sorceress (card fighttrace, 2026-12-04)
 - [firsthour.md](probes/firsthour.md): First hour: fresh hero, 60 realtime minutes at 1x
 - [fork-atomic-save-2026-11-28.md](probes/fork-atomic-save-2026-11-28.md): Fork atomic save (A1), cherry-picked onto the lab round, 2026-11-28 (status: current (2026-11-28, request A1 of fork-requests-2026-11-28.md, owner's go for the cherry-pick onto the...)
 - [fork-integration-2026-11-29.md](probes/fork-integration-2026-11-29.md): Fork integration branch 2026-11-29 (built, tested; nothing switched) (status: current (card forkintegrate, TASK-1209, 2026-11-29). One private fork branch carries the rebased line, the...)

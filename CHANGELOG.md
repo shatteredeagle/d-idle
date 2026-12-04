@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/fighttrace <!--sg:agent/fighttrace-->
 - Merge branch 'main' into maclab <!--sg:agent/maclab-->
 - Merge branch 'main' into engagemeasure <!--sg:agent/engagemeasure-->
 - Merge branch 'main' into townnpcpreset <!--sg:agent/townnpc2-->
