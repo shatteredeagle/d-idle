@@ -37,7 +37,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 158 | 111 | 1 | 2 | 34 | 0 | 10 | 70% | 2026-12-04 | 12 | TASK-1563 restartdesign, TASK-1615 earnedsorc, TASK-1621 clips |
+| (none) no milestone | 158 | 112 | 1 | 2 | 34 | 0 | 9 | 71% | 2026-12-04 | 12 | TASK-1563 restartdesign, TASK-1615 earnedsorc, TASK-1621 clips |
 | m-6 Combat loadout | 30 | 28 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-04 | 0 | - |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
