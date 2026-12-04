@@ -95,7 +95,6 @@
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
-| potionstock | proposed | - | `docs/research/akara-potion-stock-2026-12-03.md` | - |
 | imbueslot | proposed | - | `internal/town/imbue.go`<br>`internal/town/imbue_test.go`<br>`internal/plandata/imbue_slots.go`<br>`internal/plandata/imbue-slots.json`<br>`internal/plandata/chores_defaults_test.go`<br>`docs/town.md` | - |
 | runresults | in-progress | - | `cmd/d2scenario/run.go`<br>`cmd/d2scenario/stop.go`<br>`cmd/d2scenario/stop_test.go`<br>`docs/splits.md`<br>`data/seeds/check.py`<br>`data/seeds/test_check.py`<br>`tools/ci/check.sh` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |

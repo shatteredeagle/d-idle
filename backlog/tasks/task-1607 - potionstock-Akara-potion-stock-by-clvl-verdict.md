@@ -1,10 +1,11 @@
 ---
 id: TASK-1607
 title: 'potionstock: Akara potion stock by clvl, verdict'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T04:24:00Z'
+updated_date: '2026-12-04T05:06:00Z'
 labels:
   - docs
   - research
