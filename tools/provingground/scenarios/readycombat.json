@@ -639,6 +639,12 @@
      "hp2",
      "hp2",
      "mp2"
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 6
+     }
     ]
    },
    "trigger": {
@@ -663,7 +669,7 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
-   "notes": "Card readycombat. Arm by env bot.checkpointEnable=0|1. Expect `checkpoint from=none to=set` after the first fight. Area changed from the Barracks (28) to the Den of Evil (8, also in plandata.checkpointAreas) on 2026-12-04: in the Barracks warp cell the hero met nothing for 6 to 16 virtual minutes (0 kills in both arms, V pilot), so no cast, retreat or death could arise.",
+   "notes": "Card readycombat. Arm by env bot.checkpointEnable=0|1. Expect `checkpoint from=none to=set` after the first fight. Area changed from the Barracks (28) to the Den of Evil (8, also in plandata.checkpointAreas) on 2026-12-04: in the Barracks warp cell the hero met nothing for 6 to 16 virtual minutes (0 kills in both arms, V pilot), so no cast, retreat or death could arise. Six Fallen are spawned so a first fight happens before the cast: with an empty Den of Evil start the cast was tried on the first tick (cancelled before the click while the hotkeys were still being bound, V pilot) and the hero then went home as 'area done' (0 kills, no `to=set`, both arms).",
    "assert": [
     {
      "kind": "log_line",
@@ -722,6 +728,12 @@
       "stat": 6,
       "value": 38400
      }
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 12
+     }
     ]
    },
    "trigger": {
@@ -746,7 +758,7 @@
     "lab-verbs-attach"
    ],
    "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
-   "notes": "Card readycombat. SETUP writes max life and life to 150 (stat 6 and 7, value x 256) so the retreat line and deaths arise. Arm by env bot.checkpointEnable=0|1. Area changed from the Barracks (28) to the Den of Evil (8, also in plandata.checkpointAreas) on 2026-12-04: in the Barracks warp cell the hero met nothing for 6 to 16 virtual minutes (0 kills in both arms, V pilot), so no cast, retreat or death could arise.",
+   "notes": "Card readycombat. SETUP writes max life and life to 150 (stat 6 and 7, value x 256) so the retreat line and deaths arise. Arm by env bot.checkpointEnable=0|1. Area changed from the Barracks (28) to the Den of Evil (8, also in plandata.checkpointAreas) on 2026-12-04: in the Barracks warp cell the hero met nothing for 6 to 16 virtual minutes (0 kills in both arms, V pilot), so no cast, retreat or death could arise. Twelve Fallen are spawned (empty start: see rc.checkpoint.cast).",
    "assert": [
     {
      "kind": "no_writes"
