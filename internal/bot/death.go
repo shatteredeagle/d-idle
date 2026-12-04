@@ -3,8 +3,10 @@ package bot
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 
+	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/goals"
@@ -288,7 +290,7 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 		return false, "no corpse in the field"
 	case worth <= 0:
 		return false, "corpse holds nothing"
-	case src.KillerBoss:
+	case src.KillerBoss && !r.bossCorpseWanted(src.Killer, snap):
 		return false, "killed by a boss"
 	case r.banned(rec.area):
 		return false, "area avoided after a death spiral"
@@ -312,6 +314,16 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 		return false, fmt.Sprintf("%d recent deaths in this area", recent)
 	}
 	return true, fmt.Sprintf("corpse worth about %d gold, area survivable", worth)
+}
+
+// bossCorpseWanted: the encounter row of the boss that killed the hero says to go back for the corpse (data, card
+// bossbehaviour; knob boss.behaviour 0 keeps the old "killed by a boss: leave it" rule).
+func (r *Runner) bossCorpseWanted(killer string, snap *d2.Snapshot) bool {
+	if r.e.Tune.Boss.Behaviour == 0 || snap == nil || snap.Player == nil {
+		return false
+	}
+	h := boss.Hero{Class: strings.ToLower(snap.Player.Class.String()), Melee: MeleeTank(snap.Player.Class)}
+	return boss.CorpseRetrieveOn(killer, h)
 }
 
 // finishRecovery runs once the character is alive again: decide on the corpse, restock (poverty mode when the gear

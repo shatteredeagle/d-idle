@@ -10,7 +10,8 @@
       "retreatPct": 45,
       "maxTrips": 3,
       "chickenPct": 10,
-      "sliceMs": 1000
+      "sliceMs": 1000,
+      "corpseRetrieve": true
     },
     {
       "boss": "Andariel",
@@ -23,7 +24,8 @@
       "retreatPct": 45,
       "maxTrips": 3,
       "chickenPct": 10,
-      "sliceMs": 1000
+      "sliceMs": 1000,
+      "corpseRetrieve": true
     },
     {
       "boss": "Andariel",
@@ -36,7 +38,8 @@
       "maxTrips": 3,
       "chickenPct": 10,
       "sliceMs": 1000,
-      "kite": "none"
+      "kite": "none",
+      "corpseRetrieve": true
     },
     {
       "boss": "Duriel",

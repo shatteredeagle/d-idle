@@ -56,6 +56,10 @@ type Encounter struct {
 	// Kite "none" turns the script's kite step off for this fight (a caster without Teleport cannot outrun the boss and
 	// every walk is a lost cast, review G4); empty keeps the script's own kite.
 	Kite string `json:"kite,omitempty"`
+	// CorpseRetrieve: after a death to this boss the hero goes back for its corpse (through the staging portal when it still
+	// leads to the arena) instead of writing it off as "killed by a boss" (owner finding 2026-12-04: a real player recovers
+	// the body and finishes the kill). Empty or false keeps the old rule.
+	CorpseRetrieve bool `json:"corpseRetrieve,omitempty"`
 }
 
 // Hero is what a row is matched against: the combat profile's class key and whether it has a melee block.
@@ -203,6 +207,14 @@ func pickEncounter(boss string, h Hero) (Encounter, bool, error) {
 func RetreatOn(boss string, h Hero, force bool) bool {
 	e, ok, err := pickEncounter(boss, h)
 	return err == nil && ok && e.Enabled && (force || e.OnByDefault)
+}
+
+// CorpseRetrieveOn reports whether the picked row of the boss (killer name, matched case-insensitively) asks the hero to
+// recover its corpse after dying to it. The row must be enabled; it does not depend on the retreat being on (a hero that
+// died with the retreat off still wants its body back).
+func CorpseRetrieveOn(bossName string, h Hero) bool {
+	e, ok, err := pickEncounter(bossName, h)
+	return err == nil && ok && e.Enabled && e.CorpseRetrieve
 }
 
 // encounter picks the enabled row for the script and hero, nil when none; a broken data file is noted and ignored.
