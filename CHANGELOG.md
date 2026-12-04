@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into govleft <!--sg:agent/govleft-->
 - Merge branch 'main' into adaptsave <!--sg:agent/adaptsave-->
 - Merge branch 'main' into macgo <!--sg:agent/macgo-->
 - Merge origin/main into govtools <!--sg:agent/govtools-->

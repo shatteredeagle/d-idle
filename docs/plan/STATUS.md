@@ -95,6 +95,7 @@
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
+| govleft | proposed | - | `docs/decisions.md`<br>`docs/adr/0012-milestones-and-wip-limit.md`<br>`tools/hooks`<br>`tools/install-hooks.sh`<br>`tools/session-brief.sh`<br>`tools/backlog/check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_new_task.py`<br>`docs/backlog-howto.md`<br>`docs/ci.md`<br>`docs/process/hooks.md`<br>`docs/process/outside-prs.md`<br>`docs/contracts/public-split.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -196,6 +197,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0f6ee8d86 12-03 22:22 `Merge agent/govleft: Merge branch 'main' into govleft` (govleft)
+- bb6fdeb6b 12-03 22:20 `Merge branch 'main' into govleft` (-)
 - 05924dcc1 12-03 21:51 `Merge agent/adaptsave: Merge branch 'main' into adaptsave` (adaptsave)
 - 98f669166 12-03 21:49 `Merge branch 'main' into adaptsave` (-)
 - 3d0275296 12-03 21:46 `Merge agent/macgo: Merge branch 'main' into macgo` (macgo)
@@ -204,6 +207,4 @@
 - 91a6d544c 12-03 21:38 `Merge origin/main into macgo` (-)
 - 11c81fcdd 12-03 21:34 `Merge origin/main into govtools` (-)
 - 962a9abf0 12-03 20:44 `Merge agent/recert: Merge branch 'main' into recert` (recert)
-- 7cc448753 12-03 20:43 `Merge branch 'main' into recert` (-)
-- 264076ff7 12-03 20:41 `Merge agent/splitrestore: Merge branch 'main' into splitrestore` (splitrestore)
 <!-- statusgen:end -->
