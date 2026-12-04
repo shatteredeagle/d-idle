@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into paladinrow <!--sg:agent/paladinrow-->
 - Merge branch 'main' into dlgrad1 <!--sg:agent/dlgrad1-->
 - merge origin/main <!--sg:agent/townnpc-->
 - skillcards: backlog cards from the skill-usage review (castlen, slotwhen, barbshouts, tablecover, immuneanswer, sorcstatic, tables5, respecdriver, necroready2) <!--sg:agent/skillcards-->

@@ -204,6 +204,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d6427a2d6 12-04 16:00 `Merge agent/paladinrow: Merge branch 'main' into paladinrow` (paladinrow)
+- 61725fd4f 12-04 15:58 `Merge branch 'main' into paladinrow` (-)
 - d1f17901f 12-04 15:52 `Merge agent/dlgrad1: Merge branch 'main' into dlgrad1` (dlgrad1)
 - b5c664c98 12-04 15:45 `Merge branch 'main' into dlgrad1` (-)
 - d7f9d67b9 12-04 15:31 `Merge agent/townnpc: merge origin/main` (townnpc)
@@ -212,6 +214,4 @@
 - da8c602f1 12-04 13:59 `Merge agent/combatreview: Merge branch 'main' into combatreview` (combatreview)
 - cfbd92878 12-04 13:59 `Merge agent/skillreview: Merge branch 'main' into skillreview` (skillreview)
 - 273aacf90 12-04 13:59 `Merge agent/killbar: Merge branch 'main' into killbar` (killbar)
-- ba96088fc 12-04 13:51 `Merge branch 'main' into combatreview` (-)
-- 4031c5041 12-04 13:51 `Merge branch 'main' into skillreview` (-)
 <!-- statusgen:end -->

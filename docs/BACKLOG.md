@@ -2084,6 +2084,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - castlen: per-class cast length from tables, hero FCR (Necromancer first) (TASK-1652, merged 2026-12-04, acceptance 0 of 5) <!--sg:agent/skillcards-->
 - townnpcpreset: town NPCs found from the level''s preset reply, uncheated hero in towns of acts 2 to 5 (TASK-1651, merged 2026-12-04, acceptance 2 of 3): Probe done (V, fork lab d2d, throwaway hero, goto only): town NPCs are monster presets of debug levelmonsters with positions even when their room is not up (acts 2 to 5; Hratli, Jerhyn, Nihlathak are named presets rows of rooms that are up ... <!--sg:agent/townnpc-->
 - dlgrad1: combat.deliveryUpkeep graduates to default ON (mode 2, the upkeep driver acts) (TASK-1657, merged 2026-12-04, acceptance 2 of 2): combat.deliveryUpkeep now defaults to 2: the state-observed upkeep driver acts for every class (ships ON, owner approval 2026-12-04); 0 (old pass) and 1 (shadow) stay as rollback modes; [dark-launch] removed, ledger row default-on. ... <!--sg:agent/dlgrad1-->
+- paladinrow: fix the Paladin deliveryUpkeep scenario row (TASK-1677, merged 2026-12-04, acceptance 0 of 3) <!--sg:agent/paladinrow-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
