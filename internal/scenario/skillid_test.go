@@ -13,7 +13,7 @@ var classCode = map[string]string{"amazon": "ama", "sorceress": "sor", "necroman
 
 // skillIDExtra are skills the damage table does not list (no damage row). V: docs/coverage/ledger.tsv row skills.sor 54
 // (SKTELE trace: "the Sorceress skill 54"); 226 is Oak Sage (V: skills.txt id from the MPQ gear table, class dru).
-var skillIDExtra = map[int]string{54: "sor", 226: "dru"}
+var skillIDExtra = map[int]string{54: "sor", 226: "dru", 138: "bar", 149: "bar"} // 138 Shout, 149 Battle Orders: V mpqcat skills.txt (card readycombat)
 
 // Every pre.skills id of a scenario names a skill of the scenario's class (V: skills.txt id and charclass columns as
 // read into internal/power/skilldamage.json). A hand-typed id that is wrong would put points into another skill or fail
