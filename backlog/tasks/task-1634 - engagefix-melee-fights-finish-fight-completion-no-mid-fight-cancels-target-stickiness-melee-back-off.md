@@ -34,6 +34,7 @@ owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/env/tuning_bot.go"
   - "cmd/d2bot/behaviors.go"
+  - "internal/d2dcombat/rig.go"
   - "data/seeds/heldout.json"
   - "docs/probes/engagement-fix-2026-12-04.md"
   - "docs/contracts/combat-loop.md"
