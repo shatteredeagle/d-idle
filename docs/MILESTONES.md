@@ -27,7 +27,6 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | resource.pointsDecisions | by_design | 2026-11-19 | 2026-12-09 | Owner go only (product decision, not a defect); stays 0 by design |
 | town.identifyTome | by_design | 2026-11-15 | 2026-12-09 | None: permanent player option |
 | town.plan | enabled | 2026-11-20 | 2026-12-09 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
-| combat.deliveryUpkeep | enabled | 2026-11-27 | 2026-12-11 | Mode 1 shadow on a sandbox night shows no disagreement beyond the state learning lines; scenario combat.buffs-stay-up green for Sorceress and Barbarian at mode 2; then 24 h watch with automatic revert on a hard breach |
 | items.advisor | enabled | 2026-11-27 | 2026-12-11 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
 | loot.rulesEngine | dark | 2026-11-14 | 2026-12-12 | stage 2: tidy stash/drop decisions replay differential then a 2 h flip window |
 
@@ -37,13 +36,14 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 159 | 113 | 1 | 2 | 34 | 0 | 9 | 71% | 2026-12-04 | 13 | TASK-1563 restartdesign, TASK-1615 earnedsorc, TASK-1621 clips |
-| m-6 Combat loadout | 39 | 28 | 0 | 0 | 2 | 0 | 9 | 72% | 2026-12-04 | 31 | TASK-1652 castlen, TASK-1653 slotwhen, TASK-1656 immuneanswer |
+| (none) no milestone | 160 | 113 | 1 | 2 | 35 | 0 | 9 | 71% | 2026-12-04 | 13 | TASK-1563 restartdesign, TASK-1615 earnedsorc, TASK-1621 clips |
+| m-6 Combat loadout | 40 | 28 | 0 | 0 | 2 | 0 | 10 | 70% | 2026-12-04 | 34 | TASK-1652 castlen, TASK-1653 slotwhen, TASK-1656 immuneanswer |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 33 | 11 | 0 | 0 | 0 | 17 | 0 | 33% | 2026-12-04 | 22 | - |
 | m-15 Town and economy | 60 | 49 | 0 | 0 | 3 | 0 | 4 | 82% | 2026-12-04 | 15 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 113 | 107 | 0 | 0 | 3 | 0 | 2 | 95% | 2026-12-04 | 7 | TASK-983 bsmdef, TASK-1594 cainfix4 |
+| m-17 Combat (legacy) | 86 | 73 | 1 | 0 | 0 | 0 | 11 | 85% | 2026-12-04 | 25 | TASK-1675 engagemeasure, TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point |
 | m-21 Bot core and arbiter | 138 | 123 | 0 | 0 | 8 | 0 | 4 | 89% | 2026-12-04 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-24 Research and reviews | 66 | 58 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
@@ -55,7 +55,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-22 Agency, ladder and epics | 46 | 26 | 0 | 0 | 0 | 0 | 15 | 57% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-4 Find the fun | 91 | 76 | 0 | 0 | 0 | 0 | 7 | 84% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
 | m-5 Vault tabs | 33 | 31 | 0 | 0 | 1 | 0 | 1 | 94% | 2026-11-30 | 1 | TASK-1333 fam-vaulttabs |
-| m-17 Combat (legacy) | 85 | 73 | 0 | 0 | 0 | 0 | 11 | 86% | 2026-11-30 | 25 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 59 | 57 | 0 | 0 | 0 | 0 | 2 | 97% | 2026-11-30 | 2 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-18 Upstream PRs (decomp) | 100 | 99 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-11-27 | 2 | TASK-45 upstream-next |
 | m-25 Fidelity gates | 24 | 16 | 0 | 0 | 0 | 0 | 1 | 67% | 2026-11-22 | 7 | TASK-216 ready-audit |
