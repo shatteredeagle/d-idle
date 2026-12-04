@@ -37,3 +37,29 @@ GOOS=darwin GOARCH=arm64 go vet ./cmd/didlebundle ./cmd/d2bot ./cmd/d2dview ./in
 2. `didle notify test`: a banner appears; the first time macOS may ask to allow notifications.
 3. Start the bundle, `kill -9` the launcher: within seconds the bot should stop (parent watch) and the tap after its grace; `ps -axwwE | grep DIDLE_DATA` must list nothing of ours afterwards, else `didle status` shows the orphans and `didle stop` ends them.
 4. `d2dview -feed auto`: the ring file appears under the temp folder.
+
+## Deploy to a Mac mini (card macdeploy, 2026-12-04)
+
+> Tags: V = done on the worker host this run, U = unverified (needs a Mac). Nothing below has run on a Mac yet.
+
+The bundle is `didle-<version>-darwin-arm64.tar.gz`: arm64 only, minimum macOS 15.0, every binary and dylib carries an ad hoc code signature, nothing is Developer-ID signed or notarized.
+
+**Get the tarball.** Run the workflow `didle-mac-bundle.yml` (workflow_dispatch, no tag, no release; it needs the workflow on the default branch): `gh workflow run didle-mac-bundle.yml -R <owner>/<repo>`, then `gh run download <run id> -n didle-mac -D <dir>`. The same steps as the release workflow's `mac` job, so the release path later yields the same archive.
+
+**Copy and unpack** (from the worker host or any machine with ssh access; the Mac needs System Settings, General, Sharing, Remote Login on):
+
+```
+DEPLOY_HOST=user@host tools/macdeploy.sh --dry-run didle-X.Y.Z-darwin-arm64.tar.gz   # prints the plan
+DEPLOY_HOST=user@host tools/macdeploy.sh didle-X.Y.Z-darwin-arm64.tar.gz             # scp, unpack to ~/didle-X.Y.Z, xattr -dr com.apple.quarantine
+```
+
+**On the Mac, by hand.** Put the Diablo II 1.14d game folder on the Mac (it is never in the bundle), then `~/didle-X.Y.Z/didle --terminal` for the first run (or `--setup`), `~/didle-X.Y.Z/didle --background`, `~/didle-X.Y.Z/didle status`, `didle stop`. For an overnight soak run `tools/macsoak.sh --bundle ~/didle-X.Y.Z --game <folder> --name <hero> --class <class> --hours 8` (samples `status --json` every 10 minutes; `--dry-run` shows the plan).
+
+**Check by hand:**
+1. Gatekeeper: a first launch from Finder may say the developer cannot be verified. The `xattr -dr com.apple.quarantine` the script runs avoids it; otherwise right-click, Open, or System Settings, Privacy and Security, Open Anyway.
+2. Remote Login is on, and the ssh user can write to its home folder.
+3. Firewall: macOS may ask whether `d2d` or `didle` may accept incoming connections (the dashboard listens on loopback by default, U); answer Allow only if you want other machines to reach it.
+4. Notifications: the first `didle notify test` may ask for permission.
+5. Screen recording or accessibility prompts do not apply (the bot reads the engine, not the screen, U).
+
+**Unsigned or unverified (U):** Developer ID signing and notarization (none; ad hoc only); that d2d and the three dylibs start on a real Mac (the fork's own CI ran `d2d --help` only); the M1 and M4 machines; the whole list in "Test steps for a Mac" above; `didle autostart`; the soak itself; the 0.1.x updater offering this archive (the shared manifest may carry a darwin asset, old clients ignore it).

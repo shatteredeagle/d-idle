@@ -120,10 +120,10 @@ func TestPaladinV2TableUnchanged(t *testing.T) {
 	}
 }
 
-// A fresh Sorceress gets sorceress_normal30 (the Energy table since 2026-12-02).
+// A fresh Sorceress gets the Fire Ball table since 2026-12-04 (card sorcfireball); sorceress_normal30 is opt-in.
 func TestDefaultSorceressTableUnchanged(t *testing.T) {
-	if got := leveler.SelectBuild("sorceress", 1, nil); got != sorcNormal30 {
-		t.Errorf("fresh sorceress table %q, want %q", got, sorcNormal30)
+	if got := leveler.SelectBuild("sorceress", 1, nil); got != leveler.SorceressFireBall {
+		t.Errorf("fresh sorceress table %q, want %q", got, leveler.SorceressFireBall)
 	}
 	if got := leveler.DefaultBuildName("sorceress"); got != "fallback" {
 		t.Errorf("sorceress default %q", got)
