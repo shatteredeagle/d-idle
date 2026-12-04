@@ -103,6 +103,7 @@
 | clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | officialrows | proposed | - | `cmd/d2scenario/official.go`<br>`cmd/d2scenario/official_test.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/seed.go`<br>`cmd/d2scenario/stop.go`<br>`cmd/d2scenario/main.go`<br>`internal/scenario/official.go`<br>`internal/scenario/officialguard.go`<br>`internal/scenario/official_test.go`<br>`internal/scenario/bossquests.json`<br>`internal/scenario/result.go`<br>`internal/scenario/geartier.go`<br>`internal/scenario/herosave.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`data/gearTiers/paladin.json`<br>`data/gearTiers/sorceress.json`<br>`tools/provingground/scenarios/official.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/official-rows.md` | - |
+| combatreview | proposed | - | `docs/research/combat-flow-review-2026-12-04.md` | - |
 | bossfidelity | proposed | - | `docs/research/boss-fidelity-2026-12-04.md` | - |
 | pacing | proposed | - | `docs/research/realtime-pacing-2026-12-04.md` | - |
 | killbar | proposed | - | `docs/research/boss-kill-quality-and-leveler-2026-12-04.md` | - |
@@ -207,14 +208,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- da8c602f1 12-04 13:59 `Merge agent/combatreview: Merge branch 'main' into combatreview` (combatreview)
 - cfbd92878 12-04 13:59 `Merge agent/skillreview: Merge branch 'main' into skillreview` (skillreview)
 - 273aacf90 12-04 13:59 `Merge agent/killbar: Merge branch 'main' into killbar` (killbar)
+- ba96088fc 12-04 13:51 `Merge branch 'main' into combatreview` (-)
 - 4031c5041 12-04 13:51 `Merge branch 'main' into skillreview` (-)
 - 0dde61ba9 12-04 13:51 `Merge branch 'main' into killbar` (-)
 - f9f10779c 12-04 13:41 `Merge agent/pacing: Merge branch 'main' into pacing` (pacing)
 - 8ae94c949 12-04 13:41 `Merge agent/bossfidelity: Merge branch 'main' into bossfidelity` (bossfidelity)
 - 9f729a4f2 12-04 13:35 `Merge branch 'main' into pacing` (-)
 - 6cd3062a0 12-04 13:35 `Merge branch 'main' into bossfidelity` (-)
-- 9327afef5 12-04 13:34 `Merge agent/clips: Merge branch 'main' into clips` (clips)
-- c3ac4582c 12-04 13:29 `Merge branch 'main' into clips` (-)
 <!-- statusgen:end -->

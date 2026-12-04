@@ -229,6 +229,7 @@ docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesign
 docs/research/boss-fidelity-2026-12-04.md  credit-runner  bossfidelity
 docs/research/boss-kill-quality-and-leveler-2026-12-04.md  credit-runner  killbar
+docs/research/combat-flow-review-2026-12-04.md  credit-runner  combatreview
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
