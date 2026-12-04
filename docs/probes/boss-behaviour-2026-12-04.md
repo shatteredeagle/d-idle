@@ -34,18 +34,16 @@ The ten lines of docs/process/variable-control.md:
 
 ## 4. Measurement
 
-**PARTIAL: 4 of the 16 registered cells finished when this was written (tip 39fd5540c; the Mac lab refused admission most of the time, load above 2 per core from other jobs, and the other lab host had no free admission-checked slot at high load). The queue is resumable (the HANDOFF file of the lab work dir); the table below is everything measured, none of it is a result about the claim.**
+**Kills of 8 (plain words): before arm (`boss.behaviour 0`) 0 of 8, after arm (`boss.behaviour 1`) 0 of 8. No before/after difference in the kill.** Seeds 600 to 607 (registered), Paladin clvl 14, T10, Rogue merc, 20 virtual minutes, tip e9d520d34 (all 16 cells ran on this one tip; earlier cells on older tips are exploratory and not counted). clvl 16 was not run. The pass is a kill (owner rule); deaths and potions do not count against it.
 
-Command per cell (Mac lab, `tools/labmac.sh run bossarena -class Paladin -axis level -values 14 -gear T10 -merc on -retreat off -from-town -behaviour ARM -attempts 1 -seed SEED`, lab tree = this branch plus agent/maclab, merged only in the scratch tree): `writes after start: 0`, status from the runner.
+Command per cell (Mac lab, scratch tree = this branch plus agent/maclab; `labmac.sh run bossarena -class Paladin -axis level -values 14 -gear T10 -merc on -retreat off -from-town -behaviour ARM -attempts 1 -seed SEED`), `writes after start: 0`, judge: the runner (all 16 RED, `boss_killed` read from the log's kill line).
 
-| seed | arm | runner | kill | `boss run` lines | staging portals | retreat trips | deaths | corpse runs | potions drunk |
-|---|---|---|---|---|---|---|---|---|---|
-| 600 | off | RED | no | 9 | 0 | 0 | 0 | 0 | 35 |
-| 601 | off | RED | no | 9 | 3 | 3 | 0 | 0 | 38 |
-| 602 | off | RED | no | 6 | 2 | 2 | 0 | 0 | 36 |
-| 601 | on | RED | no | 8 | 2 | 2 | 1 (Dark Shaman at the lair door) | 3 tries after a corpse decision `retrieve true` | 25 |
+| arm | cells | kills | cells with a `boss run` | deaths (cells) | retreat trips through the staging portal | Andariel's lowest life seen | merc died (cells) |
+|---|---|---|---|---|---|---|---|
+| off | 8 | 0 | 8 of 8 (2 to 10 lines) | 5 deaths in 4 cells | 5 in 4 cells | 86 to 100 percent | 7 of 8 |
+| on | 8 | 0 | 8 of 8 (2 to 8 lines) | 1 death in 1 cell | 28 in 8 cells | 76 to 100, one cell at 23 (seed 606) | 8 of 8 |
 
-Kills of 8: off 0 of 3 run, on 0 of 1 run; seeds 603 to 607 and on-600, on-602 not run. n is far below the registered 8 per arm: no before/after statement is possible. The cells before the final tip (prelim runs, other code: not counted) showed the same picture.
+Per cell (kill, boss run lines, retreat trips, deaths, Andariel's lowest life percent): off 600 no 4/1/2/87, 601 no 2/0/1/100, 602 no 6/0/0/90, 603 no 9/2/0/86, 604 no 8/0/1/86, 605 no 5/1/1/95, 606 no 10/1/0/99, 607 no 2/0/0/99; on 600 no 6/3/0/76, 601 no 8/5/0/96, 602 no 4/1/0/97, 603 no 5/3/0/77, 604 no 6/7/1/76, 605 no 2/2/0/100, 606 no 6/6/0/23, 607 no 8/1/0/89. Cause per cell (by hand from the logs, the bosslog `class` fields are not on this tree): every cell is a power or crowd shortfall, not a bot fault: the merc dies in the antechamber crowd, the run is cancelled or retreats, and the hero never gets a sustained duel (she is hurt below 77 percent in 3 of the 16 cells).
 
 What the runs do show (V, bot logs of these cells):
 - The boss run now runs in every cell (6 to 9 `boss run` lines each; the clip cells had 0), so the encounter row is exercised: staging portal, retreat trips through it, top-up before the pull ("top-up before the pull at 63% life (row line 80%)"), staged outer clear.
@@ -57,6 +55,6 @@ What the runs do show (V, bot logs of these cells):
 ## 5. Reading and next steps (I)
 
 1. The owner's reading holds for the duel: the low-level hero can kill her; the clip failure was the kit (no potions) plus ordinary combat. 
-2. From town the real obstacle at clvl 14 is the antechamber crowd, which the arena's `clear_spare` hid in all earlier cells. Before any claim about the staged retreat, measure it against that crowd, with the 8 registered seeds (resume the queue).
-3. Not done: kite-away for a corpse next to her; a retreat line tuned for the crowd; the before/after numbers.
+2. From town the real obstacle at clvl 14 is the antechamber crowd, which the arena's `clear_spare` hid in all earlier cells. With the behaviours on, the hero survives (1 death against 5) and uses the portal (28 trips against 5), but the kill stays 0 of 8: the behaviours keep the hero alive, they do not remove the crowd. The owner's claim "the bot is capable at clvl 14" holds for the duel (field start, one kill), not for the town start with the crowd.
+3. Done in this card since the first draft, as row data (`encounters.json`, Paladin and unscoped Andariel rows): crowd retreat line (65 percent with 5 or more hostiles within 12), outer-clear slices of 2 s, up to 3 heal trips between waves. Gaps, not built: (a) merc revive/rehire during the staged trip (`ChorePlan` has no merc field; the revive runs only in the bot's own town trips, `merc: revived` lines), so the merc is dead for the rest of the run in 8 of 8 cells; (b) a kite-away for a corpse next to her (the hero cannot see her from town, the decision would need a read after the portal return); (c) clvl 16 and the Sorceress arms. The crowd needs either clearing with the merc alive (a) or a stronger kit; both are a different card.
 4. The potion burst rule, the merc-down leave and the crowd retreat were turning staged fights into outside cancels; they are quiet while the staging portal is open (tests in `internal/combat`, `internal/bot`). A silently-off wiring (`Staged()` hidden by the adapter) was caught by `TestProductionTypesSatisfyTheRunnersOptionalInterfaces` and fixed.
