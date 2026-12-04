@@ -748,6 +748,164 @@
      "kind": "no_writes"
     }
    ]
+  },
+  {
+   "id": "rc.missile.council",
+   "title": "combat.missileDodge, hydra and lightning: two Council Members (Hydra, highpriestlightning)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "gold": 3000,
+    "start": "field",
+    "area": 2,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 5
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ],
+    "spawn": [
+     {
+      "monster": "councilmember1",
+      "n": 2
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "combat.missileDodge": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 6
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress",
+     "Paladin"
+    ],
+    "seeds": [
+     300
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card readycombat. Arm by env combat.missileDodge=0|1. Council members cast Hydra (monstats Skill1) and highpriestlightning (MissS1). Pilot 2026-12-03: rc.missile.firewall (vampire5 = The Banished) and rc.missile.hydra (hydra1) produced no fire wall or hydra missile in 6 virtual min.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "rc.missile.vampire",
+   "title": "combat.missileDodge, fire wall: three level-19 Vampires (VampireFirewall)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "gold": 3000,
+    "start": "field",
+    "area": 2,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 5
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ],
+    "spawn": [
+     {
+      "monster": "vampire1",
+      "n": 3
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "combat.missileDodge": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 6
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress",
+     "Paladin"
+    ],
+    "seeds": [
+     300
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card readycombat. Arm by env combat.missileDodge=0|1. vampire1 casts VampireFireball, VampireFirewall, VampireMeteor. Pilot 2026-12-03: rc.missile.firewall (vampire5 = The Banished) and rc.missile.hydra (hydra1) produced no fire wall or hydra missile in 6 virtual min.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
   }
  ]
 }
