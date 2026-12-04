@@ -39,6 +39,9 @@ owns:
   - "internal/bot/geargate.go"
   - "internal/bot/tryban_test.go"
   - "cmd/d2bot/boss.go"
+  - "internal/combat/mercfield.go"
+  - "internal/bot/earlyexit.go"
+  - "internal/bot/earlyexit_test.go"
 exclusive: []
 contracts: []
 ---
