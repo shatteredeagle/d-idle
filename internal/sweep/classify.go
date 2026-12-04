@@ -67,36 +67,47 @@ type logRec struct {
 	kv               map[string]any
 }
 
+// LineText turns one bot log line (slog JSON) into the `<msg> k=v ...` text the log_line assertions match (attributes sorted).
+func LineText(l []byte) (text string, ok bool) {
+	rec, ok := parseLine(l)
+	return rec.text, ok
+}
+
+func parseLine(l []byte) (logRec, bool) {
+	if len(l) == 0 || l[0] != '{' {
+		return logRec{}, false
+	}
+	var m map[string]any
+	if json.Unmarshal(l, &m) != nil {
+		return logRec{}, false
+	}
+	msg, _ := m["msg"].(string)
+	if msg == "" {
+		return logRec{}, false
+	}
+	lv, _ := m["level"].(string)
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		if k != "msg" && k != "time" && k != "level" {
+			keys = append(keys, k)
+		}
+	}
+	sort.Strings(keys)
+	text := msg
+	for _, k := range keys {
+		text += fmt.Sprintf(" %s=%v", k, m[k])
+	}
+	return logRec{msg: msg, level: lv, text: text, kv: m}, true
+}
+
 func readLog(r io.Reader) []logRec {
 	var out []logRec
 	sc := bufio.NewScanner(r)
 	sc.Buffer(make([]byte, 1<<20), 8<<20)
 	for sc.Scan() {
-		l := sc.Bytes()
-		if len(l) == 0 || l[0] != '{' {
-			continue
+		if rec, ok := parseLine(sc.Bytes()); ok {
+			out = append(out, rec)
 		}
-		var m map[string]any
-		if json.Unmarshal(l, &m) != nil {
-			continue
-		}
-		msg, _ := m["msg"].(string)
-		if msg == "" {
-			continue
-		}
-		lv, _ := m["level"].(string)
-		keys := make([]string, 0, len(m))
-		for k := range m {
-			if k != "msg" && k != "time" && k != "level" {
-				keys = append(keys, k)
-			}
-		}
-		sort.Strings(keys)
-		text := msg
-		for _, k := range keys {
-			text += fmt.Sprintf(" %s=%v", k, m[k])
-		}
-		out = append(out, logRec{msg: msg, level: lv, text: text, kv: m})
 	}
 	return out
 }

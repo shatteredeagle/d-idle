@@ -68,6 +68,8 @@ func main() {
 		err = cmdSoak(args, os.Stdout)
 	case "exec-one":
 		err = cmdExecOne(args)
+	case "sweep":
+		err = cmdSweep(args, os.Stdout)
 	case "-h", "--help", "help":
 		usage(os.Stdout)
 		return
@@ -117,6 +119,7 @@ func usage(w io.Writer) {
   gate-check  results.json                      exit 3 unless GREEN (no RED, no BLOCKED)
   soak        -faults SET -duration D [-id ID,..] [-class C] [-seed N] [-dry-run] [-strict]   run rows under injected faults, report invariant hits and survival (lab only)
   run         [plan flags] [-out DIR] [-parallel N] [-dry-run]   run on the builder (long lane), see docs/process/proving-ground.md
+  sweep       check|coverage-md|gen|run|classify|report|trend   standing route sweeps over every Act 1 and 2 quest and area (docs/process/route-sweeps.md)
 `)
 }
 

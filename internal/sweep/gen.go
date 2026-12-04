@@ -417,7 +417,9 @@ func (c *Coverage) GoalPattern(g Segment) (pattern string, ok bool) {
 }
 
 // ScenarioID is the Proving Ground id of a segment's row.
-func ScenarioID(g Segment) string { return "sweep." + g.ID }
+func ScenarioID(g Segment, class string) string {
+	return "sweep." + g.ID + "." + strings.ToLower(class)
+}
 
 // Scenario builds the Proving Ground row of a segment for one class and its seeds. The row is an EXPLORATORY route run: the
 // hero is written before the start (level, gold, quest and waypoint words, the gear tier of its level) through the setup
@@ -477,7 +479,7 @@ func (g Segment) Scenario(c *Coverage, sg *Segments, class string, seeds []int64
 		asserts = append(asserts, scenario.Assert{Kind: scenario.ALogLine, Pattern: pat, Min: 1, Why: "goal: " + g.Title})
 	}
 	s = scenario.Scenario{
-		ID: ScenarioID(g), Title: "Route sweep: " + g.Title, Kind: scenario.KindE2E, Tier: scenario.TierNightly,
+		ID: ScenarioID(g, class), Title: "Route sweep: " + g.Title, Kind: scenario.KindE2E, Tier: scenario.TierNightly,
 		Covers: []string{"combat.fight"}, Touches: []string{"internal/nav/", "internal/questboard/", "internal/task/"},
 		Pre: pre, Trigger: trig, Budget: scenario.Budget{VirtualMin: g.Budget.VirtualMin, WallMin: g.Budget.WallMin},
 		Assert: asserts, Matrix: scenario.Matrix{Classes: []string{class}, Seeds: seeds}, Build: "lab",
