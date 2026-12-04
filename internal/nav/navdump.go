@@ -2,6 +2,7 @@ package nav
 
 import (
 	"compress/gzip"
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -28,6 +29,9 @@ type NavDump struct {
 	Adjacent  []d2map.Adjacent
 	DoorTried map[string]int
 	Notes     string // the world's last border read, when it can say
+	// Raw is d2d's own answer to read-only debug verbs at the moment of the failure (debug level, nearby, warps,
+	// players, layout, a full grid, and blocked probes around the hero), when the world can ask (card navsweep2).
+	Raw map[string]string `json:",omitempty"`
 }
 
 // LoadNavDump reads a dump (plain or .gz) and rebuilds the level map.
@@ -86,6 +90,12 @@ func (n *Navigator) dumpFailure(levelNo int, cause error) {
 	}
 	if nw, ok := n.w.(interface{ Notes() string }); ok {
 		d.Notes = nw.Notes()
+	}
+	if rp, ok := n.w.(interface {
+		RawProbe(ctx context.Context, px, py float64, span float64) map[string]string
+	}); ok {
+		// each verb has the client's own timeout; the probe is diagnostics and at most 12 dumps per process
+		d.Raw = rp.RawProbe(context.Background(), float64(d.Pos.X-lm.Rect.X)/5, float64(d.Pos.Y-lm.Rect.Y)/5, 1.5)
 	}
 	for p, c := range n.doorTried {
 		d.DoorTried[fmt.Sprintf("%d,%d", p.X, p.Y)] = c

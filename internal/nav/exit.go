@@ -119,6 +119,12 @@ func (n *Navigator) ExitTo(ctx context.Context, levelNo int) (err error) {
 			return fmt.Errorf("%w: left level %d for %d but ended in %d", ErrLevelChanged, start, levelNo, o.level)
 		}
 		g, ok := n.findGate(o, levelNo)
+		if !ok && n.openContactDoor(ctx, o, levelNo) { // the gap itself is a closed door (card navsweep2)
+			if doorOpened() {
+				attempt--
+			}
+			continue
+		}
 		if !ok && n.openGateDoor(ctx, o, levelNo) {
 			if doorOpened() {
 				attempt--
@@ -243,6 +249,16 @@ func (n *Navigator) ExitTo(ctx context.Context, levelNo int) (err error) {
 		// The gate is the walk's goal: a corridor that passes the stairs of the level we came by (Sewers Level 2, 11
 		// subtiles from the arrival stairs) must not be refused for good by the unwanted-exit gate (mouthgate.go).
 		err = n.walk(ctx, func(*obs) (input.Point, float64, error) { return g.at, 2, nil }, exitWalkOpts(g))
+		if g.border && (err == nil || errors.Is(err, ErrNoPath) || errors.Is(err, ErrAlreadyThere)) {
+			// The walk to a border gate ended beside it: the hero's arrival may have built the room of a door in the gap, which
+			// closes its cells (the gate is gone from the grid now): open that door before the old rules look at others.
+			if cur, oerr := n.observeWait(ctx); oerr == nil && cur.level == o.level && n.openContactDoor(ctx, cur, levelNo) {
+				if doorOpened() {
+					attempt--
+				}
+				continue
+			}
+		}
 		// Standing next to a tile exit (the return tile of the level we arrived by) the planner has nothing to walk: that
 		// is "arrived", the push and step-off below take it from here (D2DLOOP r4, V live: Den of Evil, "no path: empty
 		// path" five times in a row, then the failsafe ladder).
