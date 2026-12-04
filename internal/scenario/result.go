@@ -52,7 +52,10 @@ type Result struct {
 	// FromSave, SaveRun and SavePort record the earned save the hero started from (pre.from_save), see LedgerRecord.
 	FromSave string `json:"from_save,omitempty"`
 	SaveRun  string `json:"save_run,omitempty"`
-	SavePort string `json:"save_portability,omitempty"`
+	// ResumedFrom is `<run>/<split>` of the snapshot the hero resumed from (a corpus entry made by d2splits snapshot or the
+	// runner's split capture); empty for a hand-made corpus entry or a fresh hero.
+	ResumedFrom string `json:"resumed_from,omitempty"`
+	SavePort    string `json:"save_portability,omitempty"`
 	// SaveSHA256 and SaveProv are the hash of the staged corpus set and its provenance class (herosave.go).
 	SaveSHA256 string `json:"save_sha256,omitempty"`
 	SaveProv   string `json:"save_provenance,omitempty"`

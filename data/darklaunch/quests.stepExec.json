@@ -6,5 +6,6 @@
  "enable_criteria": "Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch.",
  "owner": "coordinator",
  "review_by": "2026-12-03",
- "status": "enabled"
+ "status": "enabled",
+ "graduate_by": "2026-12-10"
 }

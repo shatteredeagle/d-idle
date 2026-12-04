@@ -52,3 +52,15 @@ func TestSnapshotLagFromLog(t *testing.T) {
 		t.Fatal("missing split accepted")
 	}
 }
+
+func TestCompareBareBotLog(t *testing.T) {
+	a := t.TempDir()
+	writeRun(t, a, "x", 7, `"EARNED"`, 100)
+	var out bytes.Buffer
+	if err := run([]string{"compare", "-label", "SETUP-EQUIPPED", "held=" + filepath.Join(a, "x_Paladin_7.bot.log")}, &out); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(out.String(), "SETUP-EQUIPPED") || !strings.Contains(out.String(), "100") {
+		t.Fatalf("%s", out.String())
+	}
+}

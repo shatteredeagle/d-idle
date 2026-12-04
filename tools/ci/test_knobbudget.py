@@ -17,17 +17,14 @@ class Knobs(unittest.TestCase):
         self.assertEqual(K.knob_keys(knobs("a.b", "c.d")), {"a.b", "c.d"})
         self.assertEqual(K.knob_keys(None), set())
 
-    def test_net_rise_fails(self):
-        self.assertEqual(len(K.knob_findings(knobs("a.b"), knobs("a.b", "c.d"), "")), 1)
+    def test_net_rise_is_report_only(self):
+        f = K.knob_findings(knobs("a.b"), knobs("a.b", "c.d"), "")
+        self.assertEqual(len(f), 1)
+        self.assertTrue(f[0].startswith("REPORT: +1 net knobs (informational; each needs a default, a test and a graduation plan)"))
+        self.assertNotIn("owner-ok", f[0])
 
     def test_add_with_removal_passes(self):
         self.assertEqual(K.knob_findings(knobs("a.b"), knobs("c.d"), ""), [])
-
-    def test_owner_ok_passes(self):
-        self.assertEqual(K.knob_findings(knobs("a.b"), knobs("a.b", "c.d"), "knob_net: +1 owner-ok\n"), [])
-
-    def test_net_zero_text_is_not_owner_ok(self):
-        self.assertEqual(len(K.knob_findings(knobs("a.b"), knobs("a.b", "c.d"), "knob_net: 0\n")), 1)
 
 
 class Rows(unittest.TestCase):

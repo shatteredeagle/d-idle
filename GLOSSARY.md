@@ -293,6 +293,9 @@ The rule of ADR 0011. Power is a character's survival (life, resists, potions, p
 **keeper merc / throwaway merc**:
 ADR 0011: a keeper is a merc that is a build's target merc or wears its target gear (always revived, never replaced to save gold); any other merc is a throwaway (re-hired when the hire price is below the revive price).
 
+**SOLID**:
+A build is solid for an act when the bot kills that act's boss on the held-out seeds (2 of 3; `data/seeds/heldout.json`). Two named forms, never mixed: **solid (earned)** = the run is EARNED (no setup writes beyond a played clone's save); **kit-solid <class>/T<n> (setup-equipped)** = the run is SETUP-EQUIPPED in the fixed gear tier. Labels and claim wording: `docs/process/labels-and-claims.md`.
+
 ### Agents and process
 
 **SME**:

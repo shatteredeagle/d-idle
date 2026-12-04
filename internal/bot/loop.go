@@ -559,7 +559,11 @@ func (r *Runner) fail(ctx context.Context, c control, what string, err error) {
 	// refused steps ("area banned", "no eligible reachable leveling area") for about 100 s of game time, life fell from
 	// 99 to 18 percent with four healing potions in the belt and the first drink came when an action ran again.
 	r.hazard(ctx, r.latest())
-	r.pause(ctx, min(time.Duration(l.failures)*500*time.Millisecond, 5*time.Second))
+	wait := min(time.Duration(l.failures)*500*time.Millisecond, 5*time.Second)
+	if strings.Contains(err.Error(), "nav: no exit to that level") { // card navfix: immediate retries cannot find a new link
+		wait = max(wait, time.Duration(r.e.Tune.Bot.NoExitCoolSec)*time.Second)
+	}
+	r.pause(ctx, wait)
 }
 
 // gameLost handles a game process that vanished, crashed or hung without the bot restarting it (for example the

@@ -29,7 +29,9 @@ func isWriteVerb(w []string) bool {
 		return false
 	}
 	if w[1] == "quest" {
-		return len(w) > 2 && w[2] != "list"
+		// `debug quest list` and `debug quest <q> show` only read (V: the bot's ClaimRogue sends `debug quest 2 show`, journal of
+		// the splitrestore run, and it was counted as a write after the start); `debug quest set ...` writes
+		return len(w) > 2 && w[2] != "list" && w[len(w)-1] != "show"
 	}
 	return debugWrites[w[1]]
 }

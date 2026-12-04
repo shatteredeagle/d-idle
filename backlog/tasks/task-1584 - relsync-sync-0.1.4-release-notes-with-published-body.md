@@ -1,10 +1,11 @@
 ---
 id: TASK-1584
 title: 'relsync: sync 0.1.4 release notes with published body'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T00:41:00Z'
+updated_date: '2026-12-04T01:04:00Z'
 labels:
   - docs
   - chore
