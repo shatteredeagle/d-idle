@@ -1,10 +1,13 @@
 ---
 id: TASK-1609
-title: 'runresults: results.json for externally stopped Proving Ground runs, seed register check in CI'
-status: In Progress
+title: >-
+  runresults: results.json for externally stopped Proving Ground runs, seed
+  register check in CI
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T04:26:00Z'
+updated_date: '2026-12-04T05:25:00Z'
 labels:
   - bot
   - chore
