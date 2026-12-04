@@ -30,7 +30,13 @@ type tapper struct {
 	handing                    string            // "quest/chunk" of a hand-in tap whose button the board still shows: no Start tap meanwhile
 	try                        bool              // also press the board's "try" (anyway) button, confirmed
 	lastWhy                    map[string]string // per chunk, the last "not startable" line written: a long wait logs each change once
+	retryEvery                 float64           // virtual seconds after a park before the player taps "Try again"; 0: a park ends the tapper
+	retries                    int               // "Try again" taps made
+	parkedAt                   float64           // virtual second the current park was first seen (0: none)
 }
+
+// tapRetryMax bounds the "Try again" taps of one run: a chunk the hero cannot do stays parked in the end.
+const tapRetryMax = 8
 
 func newTapper(view, answer, token, quest string, chunks []string, log io.Writer) *tapper {
 	t := &tapper{view: view, answer: answer, token: token, quest: quest, chunks: map[string]bool{}, client: &http.Client{Timeout: 10 * time.Second}, log: log}
@@ -126,7 +132,23 @@ func (t *tapper) Step(ctx context.Context) (tap string, blocked bool, err error)
 		return "", false, err
 	}
 	if v.Blocked != nil && t.quest != "*" && !strings.Contains(t.quest, ",") && v.Blocked.Quest == t.quest {
-		return "", true, nil
+		if t.retryEvery <= 0 || t.retries >= tapRetryMax || t.vnow <= 0 || !t.allowed(v.Blocked.Chunk) {
+			return "", true, nil
+		}
+		if t.parkedAt == 0 {
+			t.parkedAt = t.vnow
+			fmt.Fprintf(t.log, "%s board parked %s/%s (virtual %.0f s): the player taps Try again after %.0f s: %s\n", time.Now().Format("15:04:05"), v.Blocked.Quest, v.Blocked.Chunk, t.vnow, t.retryEvery, v.Blocked.Why)
+		}
+		if t.vnow-t.parkedAt < t.retryEvery {
+			return "", false, nil
+		}
+		t.parkedAt = 0
+		t.retries++
+		tap = "retry " + v.Blocked.Chunk
+		fmt.Fprintf(t.log, "%s tap %s: %s\n", time.Now().Format("15:04:05"), tap, t.post(ctx, "/api/quests/"+v.Blocked.Quest+"/retry", v.Blocked.Chunk))
+		t.Taps = append(t.Taps, tap)
+		t.TapsAt = append(t.TapsAt, t.vnow)
+		return tap, false, nil
 	}
 	// The tap is the button the row renders: the server's `action` of the part (internal/questboard/desk_action.go), the same
 	// one the web panel draws, so a part that shows no button is never tapped and a missing button fails the scenario.

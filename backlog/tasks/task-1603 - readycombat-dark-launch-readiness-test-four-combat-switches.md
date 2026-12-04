@@ -1,10 +1,11 @@
 ---
 id: TASK-1603
 title: 'readycombat: dark-launch readiness test, four combat switches'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-04T02:43:00Z'
+updated_date: '2026-12-04T07:16:00Z'
 labels:
   - ops
   - probe

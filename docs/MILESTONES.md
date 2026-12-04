@@ -37,10 +37,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 140 | 106 | 1 | 0 | 27 | 0 | 6 | 76% | 2026-12-04 | 7 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1596 navsweep |
+| (none) no milestone | 141 | 106 | 1 | 0 | 27 | 0 | 7 | 75% | 2026-12-04 | 8 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1596 navsweep |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
-| m-13 Dark ledger | 32 | 9 | 0 | 0 | 0 | 17 | 1 | 28% | 2026-12-04 | 22 | TASK-1603 readycombat |
+| m-13 Dark ledger | 32 | 10 | 0 | 0 | 0 | 17 | 0 | 31% | 2026-12-04 | 22 | - |
 | m-15 Town and economy | 60 | 49 | 0 | 0 | 3 | 0 | 4 | 82% | 2026-12-04 | 15 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 112 | 106 | 0 | 0 | 3 | 0 | 2 | 95% | 2026-12-04 | 7 | TASK-983 bsmdef, TASK-1594 cainfix4 |
 | m-21 Bot core and arbiter | 138 | 123 | 0 | 0 | 8 | 0 | 4 | 89% | 2026-12-04 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
