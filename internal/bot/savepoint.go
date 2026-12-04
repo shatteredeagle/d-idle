@@ -169,9 +169,7 @@ func (r *Runner) savePointStep(ctx context.Context, s *d2.Snapshot, c control) b
 // savePointSaveInPlace writes the character file through the d2d save verb and moves the save baseline to now, as a game
 // entry would: no restart, no per-game state lost. A failure only backs off (saveNext is already set).
 func (r *Runner) savePointSaveInPlace(s *d2.Snapshot, now time.Time) {
-	ctx, cancel := context.WithTimeout(context.Background(), splitSaveTimeout)
-	defer cancel()
-	if err := r.d.Saver.Save(ctx); err != nil {
+	if err := r.saveVerb(); err != nil {
 		r.e.Log.Warn("save point: in-place save failed; trying again later", "err", err, "retry", savePointRetry)
 		return
 	}

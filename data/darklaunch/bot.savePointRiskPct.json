@@ -1,0 +1,10 @@
+{
+ "name": "bot.savePointRiskPct",
+ "built_by": "adaptsave (branch agent/adaptsave)",
+ "dark_since": "2026-12-03",
+ "why_off": "Same as bot.savePointCapMin (the pair works together; either 0 keeps today's behaviour).",
+ "enable_criteria": "Same arm as bot.savePointCapMin.",
+ "owner": "coordinator",
+ "review_by": "2026-12-17",
+ "status": "dark"
+}

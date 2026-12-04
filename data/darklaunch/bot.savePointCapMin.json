@@ -1,0 +1,10 @@
+{
+ "name": "bot.savePointCapMin",
+ "built_by": "adaptsave (branch agent/adaptsave)",
+ "dark_since": "2026-12-03",
+ "why_off": "Adaptive spacing (design 2026-12-03): lengthens the save interval while little xp is at risk; changes crash-loss exposure, so it needs a measured arm first. Offline tests only.",
+ "enable_criteria": "Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0.",
+ "owner": "coordinator",
+ "review_by": "2026-12-17",
+ "status": "dark"
+}
