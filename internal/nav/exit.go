@@ -42,7 +42,8 @@ const borderLinger = 75 * time.Second
 // lingerAtBorder pushes at g again and again, reading the level afresh each round, until the level changes, the border
 // becomes readable (the caller then plans with the proven gate) or borderLinger passes. Each round logs what d2d shows.
 func (n *Navigator) lingerAtBorder(ctx context.Context, g gate, levelNo int) bool {
-	end := n.clk.Now().Add(borderLinger)
+	start := n.clk.Now()
+	end := start.Add(borderLinger)
 	for round := 1; n.clk.Now().Before(end) && ctx.Err() == nil; round++ {
 		if r, ok := n.w.(interface{ Refetch() }); ok {
 			r.Refetch()
@@ -60,8 +61,31 @@ func (n *Navigator) lingerAtBorder(ctx context.Context, g gate, levelNo int) boo
 		if n.pushThrough(ctx, g, levelNo) {
 			return true
 		}
+		if lm := n.w.Current(); farSideShut(lm, levelNo, n.clk.Now().Sub(start)) {
+			n.farSide = levelNo
+			n.log.Info("nav: the neighbour is linked and its cells across the edge stay closed, the gap is a door of the other level", "to", levelNo, "at", g.at, "lingered", n.clk.Now().Sub(start).Round(time.Second))
+			return false
+		}
 	}
 	return false
+}
+
+// farSideLinger is how long the character stands at an unproven strip of a linked neighbour whose cells across read closed
+// before the gap counts as a door of the neighbour (card navfarside; review 2026-12-04 section 10: Cathedral to the Inner
+// Cloister, the door is an object of the Inner Cloister, shut from this side, and the bot pushed at the wall for 75 s). d2d
+// builds the neighbour's collision near the character, so a few seconds beside the strip separate "not built yet" from
+// "built and shut" (S; the transient is the 15 s of lab devp27 for the LINK, not for a linked level's cells).
+const farSideLinger = 12 * time.Second
+
+// ErrFarSideDoor: the way to the level is a gap that is shut by a door belonging to the neighbour level, which this level
+// does not list. It wraps ErrNoExit (an exit exists but cannot be used from here), so the travel layer takes a waypoint
+// or a town portal at once instead of retrying on a timer.
+var ErrFarSideDoor = fmt.Errorf("%w: cause=door_far_side", ErrNoExit)
+
+// farSideShut reports whether lm says toward levelNo that the neighbour is linked, every cell across is closed, and the
+// character has stood there long enough.
+func farSideShut(lm *d2map.LevelMap, levelNo int, stood time.Duration) bool {
+	return lm != nil && lm.ClosedAcross[levelNo] && stood >= farSideLinger
 }
 
 // exitMaxDoors bounds the doors one ExitTo call opens without counting them as attempts.
@@ -130,6 +154,16 @@ func (n *Navigator) ExitTo(ctx context.Context, levelNo int) (err error) {
 				attempt--
 			}
 			continue
+		}
+		if !ok {
+			// breakable objects (barrels) seal a doorway the doors alone do not explain (card navbreak, seed 242)
+			acted, berr := n.breakBlockers(ctx, o, levelNo)
+			if berr != nil {
+				return berr
+			}
+			if acted {
+				continue
+			}
 		}
 		if !ok && n.badTTL() > 0 && n.fullyKnown() {
 			// The map shows a way to levelNo (d2dworld hands out the whole level and its neighbours) but no plan reaches it
@@ -307,6 +341,10 @@ func (n *Navigator) ExitTo(ctx context.Context, levelNo int) (err error) {
 			n.learn(o.level, levelNo)
 			n.clk.Sleep(500 * time.Millisecond) // let the new level's rooms load before anything acts
 			return nil
+		}
+		if n.farSide == levelNo {
+			n.farSide = 0
+			return fmt.Errorf("%w: level %d from %d", ErrFarSideDoor, levelNo, o.level)
 		}
 		if !g.border {
 			// Arriving by a tile puts the character ON the return tile, and standing on it triggers nothing:

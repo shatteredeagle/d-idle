@@ -186,6 +186,13 @@ func linkedHypotheses(own Placement, n Near) []Placement {
 // not linked yet. isOpen decides per subtile position inside the level at the shared edge whether the cell across
 // can be walked (nil: trust the inside cell only).
 func adjacent(own Placement, self d2map.Rect, all []Placement, linked map[int]bool, grid *d2map.Grid, across func(side, sx, sy int) bool) (adj, unproven []d2map.Adjacent, pending, unlinked int, notes []string) {
+	adj, unproven, pending, unlinked, notes, _ = adjacentClosed(own, self, all, linked, grid, across)
+	return
+}
+
+// adjacentClosed is adjacent plus the linked levels none of whose strips has an open cell across (closed).
+func adjacentClosed(own Placement, self d2map.Rect, all []Placement, linked map[int]bool, grid *d2map.Grid, across func(side, sx, sy int) bool) (adj, unproven []d2map.Adjacent, pending, unlinked int, notes []string, closed map[int]bool) {
+	closed = map[int]bool{}
 	// fallback marks the unproven strips (and the pending count) a linked level got only because nothing is open across
 	// one of its hypothesised edges; they are dropped when another edge of the same level has a proven contact.
 	type span struct{ from, to int }
@@ -373,12 +380,16 @@ func adjacent(own Placement, self d2map.Rect, all []Placement, linked map[int]bo
 			// player, so walking there is how the border becomes readable (andariel1: Monastery Gate to Outer Cloister,
 			// log 20261120-230516-0e0d: linked, nothing open across from the arrival point).
 			pending++
+			closed[a.p.Level] = true
 			from := len(unproven)
 			scanInward(&unproven)
 			fallback[a.p.Level] = append(fallback[a.p.Level], span{from, len(unproven)})
 		}
 	}
-	return adj, unproven, pending, unlinked, notes
+	for _, a := range adj {
+		delete(closed, a.LevelNo) // some other edge of that level is open: not closed
+	}
+	return adj, unproven, pending, unlinked, notes, closed
 }
 
 // borderDepth is how far inside the level the unproven strip looks for the way to a neighbour (cells), maxBorderSegments bounds the list.

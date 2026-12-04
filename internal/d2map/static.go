@@ -21,6 +21,16 @@ type Preset struct {
 	Waypoint bool
 }
 
+// Door is a door object preset of the level with what the fork's "debug levelmonsters" says about it (card navbot): the
+// room it stands in and whether a made object stands there, that is whether the room is up. A door of a room that is not
+// up has no collision yet.
+type Door struct {
+	Class int
+	Pos   Point
+	Room  int
+	Built bool
+}
+
 // RoomTile links a tile number to the Room2 on the other side of a level transition.
 type RoomTile struct {
 	Dest uint32 // Room2 address across the transition
