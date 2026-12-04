@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/scenario"
+	"d2lod-bot/internal/splits"
 )
 
 func load(t *testing.T) (*Coverage, *Segments) {
@@ -203,5 +204,31 @@ func TestRenderCoverageMentionsEveryQuestAndSegment(t *testing.T) {
 		if !strings.Contains(md, "`"+g.ID+"`") {
 			t.Errorf("segment %s missing", g.ID)
 		}
+	}
+}
+
+// Every split of the table (Acts 1 and 2) names a quest of the matrix, so a swept quest done shows as a split line.
+func TestSplitsNameMatrixQuests(t *testing.T) {
+	c, _ := load(t)
+	tb, err := splits.Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids := map[string]bool{}
+	for _, q := range c.Quests {
+		ids[q.ID] = true
+		if q.Task != "" {
+			ids[q.Task] = true
+		}
+	}
+	acts := map[int]int{}
+	for _, d := range tb.Defs {
+		if !ids[d.Quest] {
+			t.Errorf("split %s names quest %q, not a quest or task id of the matrix", d.ID, d.Quest)
+		}
+		acts[d.Act]++
+	}
+	if acts[1] == 0 || acts[2] == 0 {
+		t.Errorf("splits per act %v: Acts 1 and 2 must both have rows", acts)
 	}
 }
