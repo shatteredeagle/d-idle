@@ -1,10 +1,11 @@
 ---
 id: TASK-1635
 title: 'pacing: real-time pacing of d.idle (hours at 1x per class)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:26:00Z'
+updated_date: '2026-12-04T19:02:00Z'
 labels:
   - docs
   - research
