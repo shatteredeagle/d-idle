@@ -33,6 +33,8 @@ owns:
   - "internal/nav/nav.go"
   - "internal/nav/borderhard_test.go"
   - "internal/d2dworld/testdata/inference"
+  - "internal/d2dworld/npcpreset_test.go"
+  - "cmd/navinfer/analyze_test.go"
   - "internal/d2dworld/border.go"
   - "internal/nav/exit.go"
   - "internal/nav/breakers.go"

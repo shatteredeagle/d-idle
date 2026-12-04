@@ -9,6 +9,7 @@ package d2dworld
 
 import (
 	"context"
+	"d2lod-bot/internal/town"
 	"errors"
 	"fmt"
 	"math"
@@ -743,6 +744,14 @@ func (w *World) mergeMonsterPresets(ctx context.Context, l *lvl, sub func(x, y f
 		w.logf("d2dworld: levelmonsters level %d: %d object presets, key objects %v", doc.Level, len(doc.ObjPresets), wps)
 	}
 	w.mergeObjectPresets(l, doc.ObjPresets, sub)
+	// A town's NPCs are monster presets too; their rooms are not up on arrival (Kurast Docktown: 9 of 48), so the unit
+	// table lacks them while the preset position is known (docs/probes/town-npc-presets-2026-12-04.md).
+	for _, np := range town.NPCPresets(doc.Level, doc.Presets, sub) {
+		if !w.hasNPCPreset(l, np) {
+			l.m.Presets = append(l.m.Presets, np)
+			l.names = append(l.names, np.Name)
+		}
+	}
 	for _, p := range doc.Presets {
 		if p.Kind != "superunique" {
 			continue
@@ -918,4 +927,14 @@ func (w *World) RawProbe(ctx context.Context, px, py float64, span float64) map[
 		}
 	}
 	return out
+}
+
+// hasNPCPreset reports whether the level already lists an NPC preset of that class within layoutNear.
+func (w *World) hasNPCPreset(l *lvl, np d2map.Preset) bool {
+	for _, q := range l.m.Presets {
+		if q.Kind == d2map.PresetNPC && q.ID == np.ID && np.Pos.X-q.Pos.X <= layoutNear && q.Pos.X-np.Pos.X <= layoutNear && np.Pos.Y-q.Pos.Y <= layoutNear && q.Pos.Y-np.Pos.Y <= layoutNear {
+			return true
+		}
+	}
+	return false
 }
