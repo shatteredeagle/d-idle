@@ -37,7 +37,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 141 | 106 | 1 | 0 | 27 | 0 | 7 | 75% | 2026-12-04 | 8 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1596 navsweep |
+| (none) no milestone | 141 | 106 | 1 | 0 | 28 | 0 | 6 | 75% | 2026-12-04 | 8 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1596 navsweep |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 33 | 10 | 0 | 0 | 0 | 17 | 1 | 30% | 2026-12-04 | 22 | TASK-1613 ckptfix |

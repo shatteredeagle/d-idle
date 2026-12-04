@@ -1,10 +1,11 @@
 ---
 id: TASK-1611
 title: 'smithfix: the Smith boss run no longer bounces out of the Barracks on arrival'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T05:04:00Z'
+updated_date: '2026-12-04T07:39:00Z'
 labels:
   - bot
   - bot-fix
