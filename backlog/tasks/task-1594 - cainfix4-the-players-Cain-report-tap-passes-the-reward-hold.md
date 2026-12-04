@@ -21,8 +21,15 @@ owns:
   - "internal/bot/runner.go"
   - "internal/bot/questboard.go"
   - "docs/probes/cainfix4-2026-12-03.md"
+  - "internal/bot/goal.go"
+  - "internal/town/rewardhold.go"
+  - "internal/town/rewardhold_test.go"
+  - "internal/town/chores.go"
+  - "cmd/d2bot/adapters.go"
+  - "cmd/d2bot/mercwire.go"
 exclusive: []
 contracts: []
+result: "Cause: the reward hold (ErrRewardHold) refused the player hand-in tap at Akara, a heal-trip loop at the held healer starved the tap, and the board approach walk deadlocked it. Fixed (tap lifts the hold, no heal trip or walk at a held NPC); verified in the Proving Ground: Blood Raven snapshot resumed, Cain report handed in, cain split captured (EARNED, writes after start 0). Smith split NOT reached: the Malus boss run parks (boss left the route or arena), a separate bug."
 ---
 
 ## Description
@@ -35,8 +42,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Hand-in tap lifts the reward hold; test with two classes
-- [ ] #2 Resume from Blood Raven snapshot passes Cain
+- [x] #1 Hand-in tap lifts the reward hold; test with two classes
+- [x] #2 Resume from Blood Raven snapshot passes Cain
 - [ ] #3 Smith split reached (live PG)
 <!-- AC:END -->
 
