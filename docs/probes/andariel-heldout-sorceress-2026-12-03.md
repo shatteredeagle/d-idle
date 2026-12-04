@@ -30,5 +30,26 @@ Bot log: `act gate unmet: the board holds the boss back quest=sisters_to_the_sla
 - Clone: resumed run 2 reached clvl 21 (xp 672407) and ended GREEN with `writes after start: 0` (EARNED); the final save (level byte 21) is corpus entry `sorc-earned-clvl21` (lab-played; the resumed run came from `sorc-earned-clvl20`, itself earned by run 1; no setup write anywhere in the clone). The first unattended chain missed it because the run's last save is not one of the periodic save backups (those stop at level 20), then burned four resume attempts on a script bug and a build-cache error; the chain was fixed (argument count, retry only for seeds without a bot result, reasons logged).
 - One aborted start of the three official seeds (03:49 EST 2026-12-04): a wrapper setting `D2SCEN_STOP_AFTER_SPLIT=andariel` stopped each seed about 20 seconds after the start, at game minute 1, because the Andariel split fires there on a quest-word change (0x201a to 0x2019) with 0 kills; no boss decision was made, same data. It was discarded and the three seeds restarted from scratch with identical code and data and no stop variable. This is disclosed, not hidden; U whether a reviewer wants it counted as a run (it contains no outcome).
 
-## 2. Verdict
-Pending. Fill sections: per-seed table (Andariel killed, hero state, writes after start), split table from `d2splits compare`, deaths, potions, time to kill, mana and kite problems, cause of any failure.
+## 2. Verdict: 0 of 3, Andariel never attempted by the board (cause: the clone had already killed her); the check does not measure the Sorceress
+Tags: V = read from the bot logs, cheats files and `offchain.log` of the official run (lab dir `sorcheld/out-official`, worker host), S = derived. Rows: seeds 101, 102, 103 (`loadout.sorcheld-t18`, clone `sorc-earned-clvl21`, `pre.gear_tier Sorceress/T18`, one start, identical code and data), 240 wall minutes each, no rerun. Pass rule (kill on 2 of 3 through the board): NOT met, and not tested.
+
+| item | 101 | 102 | 103 |
+|---|---|---|---|
+| writes after start | 0 (cheats file: 24 lines, last is `runstart`) | 0 | 0 |
+| `act gate met` / `unmet` lines | 127 / 144 | 149 / 149 | 48 / 48 |
+| `quest auto-started` for the Andariel quest | 0 | 0 | 0 |
+| board `boss run` lines | 0 | 0 | 0 |
+| quest board refusal | `Sisters to the Slaughter has no ready chunk (already done)` | same | same |
+| hero at the end | clvl 23, xp 1.05M, 0 deaths, 15.7k kills, 1829 potions used | clvl 22, 0 deaths, 1834 potions | clvl 22, 0 deaths, 1098 potions |
+| `combat kill` of the monster Andariel (not a boss run) | 2 (03:53, 06:41) | 1 (05:58) | 0 |
+| `Entered Lut Gholein` | once, 3 s after the start (the board sailed east at once, `act1_done/sail_east`) | same | same |
+| runner status | BLOCKED "cut before its virtual budget" (wall cap, no judgement) | same | same |
+
+### Cause (V)
+1. The clone had already killed Andariel. In clone run 1 the leveler cleared Catacombs 4 as a leveling area and logged `combat kill monster=Andariel boss=true xp=1036` at clvl 18 (2026-12-03 20:09 EST); the quest word of `sisters_to_the_slaughter` went 0x0018 to 0x201a there (and to 0x2019 six seconds into every official start, with `act1_done=0x2001`). The board therefore answers `no ready chunk (already done)` for the boss quest, auto-start never fires, and the first thing the board does is `act1_done/sail_east`. The held-out boss was never alive as a quest boss, so seeds 101 to 103 test nothing about the Sorceress; the Paladin clone `pal-canary-clvl20` had not killed her. A Sorceress clone must be built with the Andariel step held back (a fresh-clone rule: no clear of Catacombs 4 / no Andariel kill before the clone is saved), or the clone's quest bytes must say "not done" (a setup write, not allowed under the label). U: whether a 1.14d quest bit can legitimately be reset.
+2. The act gate flaps but is secondary: every `unmet` line in 102 and 103 is `gate_potions: carry N healing potions of the 6 the boss wants` (N is 0 to 5, mostly 4 to 5; the 6 Light Healing of the kit are used at once and the town shopping keeps the belt below 6), 101 also had 16 lines `gate_torso: have no body armour on` (the hero lost or sold the Greyform at some point; U which). `met` follows within seconds when the belt refills. Because the board had no ready chunk, none of this mattered here; it would have mattered for a live Andariel (a flapping gate delays the start until a `met` tick lands in a town visit).
+3. After `met` the hero stayed on its `reach_level` goal (V: step `Fighting in Dark Wood`, `Black Marsh`, `Cave Level 1`), levelling in Act 1 areas it already knew. This is the already-recorded behaviour that a `reach:N` goal does not start a boss by itself (section 8 of `andariel-setup-equipped-2026-12-03.md`); the board start never ran for lack of a chunk, not because it refused.
+
+### What stands and what does not
+- Recorded result for the register: 0 of 3, "Andariel never attempted by the board", label kit-solid Sorceress/T18 (setup-equipped), cause = clone defect (above). It is not evidence that the Sorceress cannot kill Andariel and not evidence that she can: the monster was killed 3 times by the leveler as a plain monster at clvl 21 to 23 with the T18 kit (V, `combat kill` lines), but outside a quest, so it does not count for the pass rule.
+- Proposed fix (minimal, not done): rebuild the Sorceress clone with the Andariel clear held back, or add a data guard so the leveler never clears Catacombs 4 (the area where the quest boss stands) while `sisters_to_the_slaughter` is not done; then rerun the check on NEW held-out seeds (101 to 103 are spent). Potions: set the Sorceress kit to 8 Light Healing (belt 8 slots) or lower the gate to what Akara stocks.

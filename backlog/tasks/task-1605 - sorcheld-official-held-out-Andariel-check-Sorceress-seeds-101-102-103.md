@@ -16,8 +16,8 @@ no_milestone: "one-off held-out check"
 branch: agent/sorcheld
 lane: next
 verify: live
-result: "IN PROGRESS, no verdict: official seeds 101-103 wait for the earned clvl 21 clone (chain on the worker host). Done: T18 kit fixed as data (Greyform torso, 6 healing potions, Strength-at-least-12 stat need moved from Energy, none written when the hero has it), stat-move seed kind with tests for two classes; kit staging and the act gate checked in lab slots on throwaway seed 330 (torso and potions met, only the level gate left). Lab slots, not a driven live instance."
-evidence: "docs/probes/andariel-heldout-sorceress-2026-12-03.md"
+result: "DONE, official result 0 of 3 (kit-solid Sorceress/T18, setup-equipped; Andariel never attempted by the board): the earned clone had already killed Andariel at clvl 18 (quest done, board: no ready chunk (already done)), so seeds 101-103 do not measure the Sorceress; writes after start 0 each, 0 deaths, hero clvl 22-23 after 240 wall min. Also: T18 tier data fixed (Greyform, 6 Light Healing, Strength-at-least-12 stat need with a stat-move seed kind), gate_potions flaps (belt 4-5 of 6). Verified in lab slots (lockstep lab d2d, Proving Ground), not a driven live instance. Rerun on new seeds with a clone that has not killed Andariel."
+evidence: "docs/probes/andariel-heldout-sorceress-2026-12-03.md; bot logs lab dir sorcheld/out-official (seeds 101 102 103): no quest auto-started, no boss run, board no ready chunk (already done)"
 verified: U
 owns:
   - "docs/probes/andariel-heldout-sorceress-2026-12-03.md"
@@ -44,8 +44,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Clone clvl 21 earned and stored in the hero corpus
+- [x] #1 Clone clvl 21 earned and stored in the hero corpus
 - [x] #2 Kit staging verified on a throwaway slot before the official seeds
-- [ ] #3 Seeds 101, 102, 103 run on identical data, writes after start 0 each
-- [ ] #4 Probe doc, characters register and heldout.json updated
+- [x] #3 Seeds 101, 102, 103 run on identical data, writes after start 0 each
+- [x] #4 Probe doc, characters register and heldout.json updated
 <!-- AC:END -->

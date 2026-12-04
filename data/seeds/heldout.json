@@ -44,16 +44,17 @@
       "evidence": "docs/probes/andariel-heldout-paladin-2026-12-03.md"
     },
     {
+      "date": "2026-12-04",
       "build": "Sorceress",
-      "status": "pending",
       "label": "kit-solid Sorceress/T18 (setup-equipped)",
-      "claim": "kills Andariel wearing the fixed T18 kit and 12 Strength (setup-equipped; the stat is written only when the clone has less, see the evidence)",
-      "owner_decision": "2026-12-03 (popup): a SETUP stat move from Energy to Strength to reach Strength 12, default plan unchanged",
-      "seeds": [
-        101,
-        102,
-        103
-      ],
+      "boss": "Andariel",
+      "per_seed": {
+        "101": "not attempted",
+        "102": "not attempted",
+        "103": "not attempted"
+      },
+      "outcome": "0 of 3",
+      "note": "Andariel never attempted by the board: the earned clone had already killed her at clvl 18 (quest done, board: no ready chunk (already done)); the check does not measure the Sorceress. Seeds 101-103 are spent; rerun on new seeds with a clone that has not killed her. Secondary: gate_potions flaps (belt 4-5 of 6).",
       "evidence": "docs/probes/andariel-heldout-sorceress-2026-12-03.md"
     }
   ]
