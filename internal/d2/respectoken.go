@@ -6,10 +6,10 @@ import "errors"
 // section 1). The bot reads it and never writes it (D8): the game sets and clears the bits.
 //
 // Bits (from the d2d reimplementation source, traced from game.exe, not run against it: S): claiming the Den of Evil
-// reward sets 0x2002 (bits 13 and 1); using the respec sets bit 0 and clears bit 1. The one live reading (card TOWNFIX,
-// docs/quest.md) saw 0x2002 with the reward paid. The "then 0x8002" after use in internal/quest/dialog.go is not
-// re-measured and disagrees with the source (use clears bit 1, sets bit 0); a word with bit 0 or bit 15 set reads USED
-// here, so an unclear word never opens the token (docs/quest.md, banner under the title). UNVERIFIED live: the word after use, and the Hell case of a pre-1.13 Den.
+// reward sets 0x2002 (bits 13 and 1); using the respec sets bit 0 and clears bit 1. V live (lab d2d, 2026-12-04,
+// docs/probes/respec-verb-2026-12-04.md): open reads 0x2002, used reads 0x2001. The older "0x8002 after use" note was
+// wrong; a word with bit 0 or bit 15 set still reads USED here, so an unclear word never opens the token.
+// UNVERIFIED live: the Hell case of a pre-1.13 Den, and game.exe (the probe ran on the lab d2d only).
 const (
 	// QuestWordRespec is the index of the token in a difficulty's 48 quest words.
 	QuestWordRespec = 41

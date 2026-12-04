@@ -103,7 +103,6 @@
 | clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py`<br>`tools/clips/encode2.py` | - |
 | maclab | queued | - | `internal/d2denv/proc.go`<br>`internal/d2dinput/userdir.go`<br>`internal/d2dinput/userdir_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`tools/mac`<br>`tools/labmac.sh`<br>`tools/macshims`<br>`tools/d2dslot.sh`<br>`tools/agentreap.sh`<br>`tools/provingground/run.sh`<br>`docs/process/mac-lab.md`<br>`docs/research/mac-lab-fleet-2026-12-04.md`<br>`docs/probes/mac-lab-prove-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
-| bosslog | queued | - | `cmd/d2bot/adapters.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2why/main.go`<br>`cmd/d2why/main_test.go`<br>`docs/journal.md`<br>`docs/official-rows.md`<br>`internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`internal/bot/bossguard.go`<br>`internal/bot/bossguard_test.go`<br>`internal/bot/farm.go`<br>`internal/bot/journal.go`<br>`internal/bot/journal_test.go`<br>`internal/bot/plan.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/task.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/killpath_test.go`<br>`internal/journal/attempts.go`<br>`internal/journal/journal.go`<br>`internal/journal/journal_test.go`<br>`internal/journal/reduce.go`<br>`internal/journal/report.go`<br>`internal/plandata/progression-normal.json`<br>`internal/scenario/official.go`<br>`internal/scenario/official_test.go`<br>`internal/journal/testdata/attempts-paladin.jsonl`<br>`internal/journal/testdata/attempts-paladin.attempts.golden`<br>`internal/journal/testdata/attempts-sorceress.jsonl`<br>`internal/journal/testdata/attempts-sorceress.attempts.golden` | - |
 | navbot | proposed | - | `cmd/navinfer/main.go`<br>`cmd/navinfer/collect.go`<br>`cmd/navinfer/analyze.go`<br>`docs/probes/nav-inference-measurement-2026-12-04.md`<br>`internal/bot/failcause.go`<br>`internal/bot/failcause_test.go`<br>`internal/bot/failhazard_test.go`<br>`internal/bot/loop.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/doors_test.go`<br>`internal/d2map/static.go`<br>`internal/d2map/tracker.go`<br>`internal/nav/nav.go`<br>`internal/nav/borderhard_test.go`<br>`internal/d2dworld/testdata/inference`<br>`internal/d2dworld/npcpreset_test.go`<br>`cmd/navinfer/analyze_test.go`<br>`internal/d2dworld/border.go`<br>`internal/nav/exit.go`<br>`internal/nav/breakers.go`<br>`internal/nav/farside_test.go`<br>`internal/nav/seed242_test.go` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -206,6 +205,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 897d1f9dd 12-04 18:35 `Merge agent/respecword: Merge remote-tracking branch 'origin/main' into agent/respecword` (respecword)
+- 68df22f6b 12-04 18:31 `Merge remote-tracking branch 'origin/main' into agent/respecword` (-)
 - 03ab89307 12-04 18:24 `Merge agent/clips: Merge remote-tracking branch 'origin/main' into agent/clips` (clips)
 - af80fc175 12-04 18:19 `Merge remote-tracking branch 'origin/main' into agent/clips` (-)
 - 0e9d73509 12-04 18:08 `Merge agent/bosslog: Merge origin/main into bosslog (journal conflicts: keep both sides)` (bosslog)
@@ -214,6 +215,4 @@
 - cf8c7bd9e 12-04 17:48 `Merge branch 'main' into doorsverb` (-)
 - b794cd679 12-04 17:46 `Merge remote-tracking branch 'origin/main' into agent/doorsverb` (-)
 - b51669d31 12-04 17:36 `Merge agent/navbot: Merge remote-tracking branch 'origin/main' into agent/navbot` (navbot)
-- f1a2d89e6 12-04 17:32 `Merge remote-tracking branch 'origin/main' into agent/navbot` (-)
-- f78877beb 12-04 17:22 `Merge agent/bossbehaviour: Merge remote-tracking branch 'origin/main' into agent/bossbehaviour` (bossbehaviour)
 <!-- statusgen:end -->
