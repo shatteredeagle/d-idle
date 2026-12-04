@@ -1157,6 +1157,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [timing-tests.md](process/timing-tests.md): Timing tests: no wall-clock assertions in unit tests under `-race` (status: current (card pipefix2, 2026-11-24, user-approved audit fix 3). Source: pipeline audit row 3...)
 - [trial-notes.md](process/trial-notes.md): Trial notes: change cards, specs and the checker (SPECBUILD, 2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [upstream-pr-standard.md](process/upstream-pr-standard.md): Upstream PR standard: what a d2decomped PR of ours must prove first (status: current (agent PRPROOF, 2026-10-30; bundling allowed 2026-10-31, card upstream-bundle). User rule...)
+- [variable-control.md](process/variable-control.md): Variable control: the checklist for tests, probes and gates (status: current (card testrules, owner decisions 2026-12-04 on the testing methodology review, sections C, E and...)
 - [worker-capacity.md](process/worker-capacity.md): Worker capacity (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-capacity.md`). Not part of the public tree.)
 - [worker-compute.md](process/worker-compute.md): Worker compute (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-compute.md`). Not part of the public tree.)
 - [worker-iowait.md](process/worker-iowait.md): Worker iowait (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-iowait.md`). Not part of the public tree.)

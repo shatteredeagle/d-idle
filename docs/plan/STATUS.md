@@ -100,6 +100,7 @@
 | earnedsorc | proposed | - | `data/seeds/heldout.json`<br>`docs/probes/earned-sorceress-andariel-2026-12-04.md`<br>`docs/probes/test-characters.md` | - |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
+| testrules | in-progress | - | `docs/process/variable-control.md`<br>`docs/process/labels-and-claims.md`<br>`docs/process/proving-ground.md`<br>`docs/backlog-howto.md`<br>`docs/agents/brief-template.md`<br>`tools/backlog/check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_new_task.py`<br>`data/seeds/heldout.json`<br>`data/seeds/check.py`<br>`data/seeds/test_check.py`<br>`GLOSSARY.md`<br>`docs/decisions.md`<br>`docs/probes/andariel-heldout-paladin-2026-12-03.md`<br>`docs/probes/andariel-recert-paladin-2026-12-03.md`<br>`docs/probes/andariel-heldout-sorceress-2026-12-03.md`<br>`docs/probes/sorceress-strength-2026-12-03.md`<br>`docs/probes/nav-sweep-2-2026-12-04.md`<br>`docs/probes/bossarena-sweep-2026-12-03.md`<br>`docs/probes/sorceress-atk-arena-2026-12-03.md`<br>`docs/research/act1-leveling-curve-2026-12-04.md`<br>`docs/probes/dark-queue-final-2026-11-27.md`<br>`docs/soaks/gate2-multiseed-20261107-1811-g2h.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -201,14 +202,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2983ff2e4 12-04 13:15 `Merge agent/testrules: Merge branch 'main' into testrules` (testrules)
+- 1e8a1f6b8 12-04 13:12 `Merge branch 'main' into testrules` (-)
 - 9fbd83183 12-04 13:09 `Merge agent/earnedsorc: Merge branch 'main' into earnedsorc` (earnedsorc)
 - ee8aa92d3 12-04 13:05 `Merge branch 'main' into earnedsorc` (-)
+- c53f3a052 12-04 13:04 `Merge remote-tracking branch 'origin/main' into agent/testrules` (-)
 - ed4bca11d 12-04 12:58 `Merge origin/main into earnedsorc (heldout.json: keep both entries)` (earnedsorc)
 - f804b6a26 12-04 12:55 `Merge agent/testreview: Merge branch 'main' into testreview` (testreview)
 - 82f482ff3 12-04 12:53 `Merge branch 'main' into testreview` (-)
 - faad758b2 12-04 12:52 `Merge agent/earnedpal: earnedpal: informational probe doc, card result, test characters` (earnedpal)
 - d379e148e 12-04 12:46 `Merge remote-tracking branch 'origin/main' into agent/earnedpal` (-)
-- c9d9adeef 12-04 12:38 `Merge origin/main into earnedsorc` (earnedsorc)
-- 8d7642ccc 12-04 12:18 `Merge agent/macfleet: macfleet: leakcheck fix (host names in the plan doc)` (macfleet)
-- 669ebc533 12-04 12:03 `Merge origin/main into macfleet` (-)
 <!-- statusgen:end -->
