@@ -25,6 +25,7 @@ owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/plandata/guidefix_palbar_test.go"
   - "docs/classes/barbarian.md"
+  - "docs/probes/barbshouts-buff-uptime-2026-12-04.md"
   - "internal/combat/barbshouts_test.go"
   - "internal/buildfile/barbshouts_test.go"
   - "internal/agency/testdata/agreement.json"
