@@ -7,22 +7,29 @@ import (
 )
 
 func TestWatchParentFiresOnceOnChange(t *testing.T) {
-	ppid := 500
+	var ppid, fired atomic.Int32
+	ppid.Store(500)
 	tick := make(chan time.Time)
-	var fired atomic.Int32
 	done := make(chan struct{})
 	go func() {
-		WatchParent(func() int { return ppid }, tick, func() { fired.Add(1) })
+		WatchParent(func() int { return int(ppid.Load()) }, tick, func() { fired.Add(1) })
 		close(done)
 	}()
 	tick <- time.Time{}
 	tick <- time.Time{}
+	tick <- time.Time{} // returns only after the previous tick's body ended
 	if fired.Load() != 0 {
 		t.Fatal("fired while the parent is unchanged")
 	}
-	ppid = 1 // launchd adopted the orphan
-	tick <- time.Time{}
-	<-done
+	ppid.Store(1) // launchd adopted the orphan
+	for {
+		select {
+		case tick <- time.Time{}:
+			continue
+		case <-done:
+		}
+		break
+	}
 	if fired.Load() != 1 {
 		t.Fatalf("fired %d times", fired.Load())
 	}
