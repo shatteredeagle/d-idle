@@ -94,7 +94,6 @@
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
-| macgo | proposed | - | `internal/d2denv/procattr_darwin.go`<br>`internal/d2denv/procattr_other.go`<br>`internal/d2denv/parentwatch.go`<br>`internal/d2denv/parentwatch_test.go`<br>`cmd/d2bot/parentwatch.go`<br>`cmd/d2bot/parentwatch_test.go`<br>`cmd/d2bot/main.go`<br>`cmd/d2dview/parentwatch_darwin.go`<br>`cmd/d2dview/parentwatch_other.go`<br>`cmd/d2dview/feedpath.go`<br>`cmd/d2dview/feedpath_test.go`<br>`cmd/d2dview/main.go`<br>`cmd/didlebundle/orphans_darwin.go`<br>`cmd/didlebundle/orphans_ps.go`<br>`cmd/didlebundle/orphans_ps_test.go`<br>`cmd/didlebundle/orphans_other.go`<br>`cmd/didlebundle/proc_other.go`<br>`cmd/didlebundle/parentenv_darwin.go`<br>`cmd/didlebundle/parentenv_other.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/autostart.go`<br>`cmd/didlebundle/autostart_launchagent.go`<br>`cmd/didlebundle/autostart_launchagent_test.go`<br>`cmd/didlebundle/notify.go`<br>`cmd/didlebundle/notify_test.go`<br>`cmd/didlebundle/autostart_test.go`<br>`cmd/didlebundle/orphans_linux.go`<br>`cmd/didlebundle/notify_darwin_test.go`<br>`cmd/didlebundle/wizard.go`<br>`cmd/didlebundle/wizard_darwin_test.go`<br>`docs/standalone-macos.md`<br>`docs/standalone-bundle.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -197,6 +196,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 05924dcc1 12-03 21:51 `Merge agent/adaptsave: Merge branch 'main' into adaptsave` (adaptsave)
+- 98f669166 12-03 21:49 `Merge branch 'main' into adaptsave` (-)
 - 3d0275296 12-03 21:46 `Merge agent/macgo: Merge branch 'main' into macgo` (macgo)
 - ccf2da5fb 12-03 21:43 `Merge branch 'main' into macgo` (-)
 - 0a364d525 12-03 21:38 `Merge agent/govtools: Merge origin/main into govtools` (govtools)
@@ -205,6 +206,4 @@
 - 962a9abf0 12-03 20:44 `Merge agent/recert: Merge branch 'main' into recert` (recert)
 - 7cc448753 12-03 20:43 `Merge branch 'main' into recert` (-)
 - 264076ff7 12-03 20:41 `Merge agent/splitrestore: Merge branch 'main' into splitrestore` (splitrestore)
-- bdca7fdde 12-03 20:39 `Merge branch 'main' into splitrestore` (-)
-- 18712bae9 12-03 20:33 `Merge remote-tracking branch 'origin/main' into agent/splitrestore` (-)
 <!-- statusgen:end -->

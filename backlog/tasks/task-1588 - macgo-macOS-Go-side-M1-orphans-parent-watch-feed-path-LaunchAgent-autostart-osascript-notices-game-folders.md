@@ -1,10 +1,13 @@
 ---
 id: TASK-1588
-title: 'macgo: macOS Go side (M1): orphans, parent watch, feed path, LaunchAgent autostart, osascript notices, game folders'
-status: Proposed
+title: >-
+  macgo: macOS Go side (M1): orphans, parent watch, feed path, LaunchAgent
+  autostart, osascript notices, game folders
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T00:49:00Z'
+updated_date: '2026-12-04T03:19:00Z'
 labels:
   - bot
   - feature
