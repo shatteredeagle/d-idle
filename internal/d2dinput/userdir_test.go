@@ -1,4 +1,4 @@
-package d2denv
+package d2dinput
 
 import (
 	"reflect"
@@ -7,7 +7,7 @@ import (
 
 func TestUserDirEnv(t *testing.T) {
 	want := []string{"D2D_USER_DIR=/h/config/d2d"}
-	if got := userDirEnv("darwin", "/h"); !reflect.DeepEqual(got, want) {
+	if got := userDirEnv("darwin", "/h/config"); !reflect.DeepEqual(got, want) {
 		t.Fatalf("darwin: %v", got)
 	}
 	for _, os := range []string{"linux", "windows"} {

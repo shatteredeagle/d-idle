@@ -19,8 +19,9 @@ verify: live
 verified: U
 owns:
   - "internal/d2denv/proc.go"
-  - "internal/d2denv/userdir.go"
-  - "internal/d2denv/userdir_test.go"
+  - "internal/d2dinput/userdir.go"
+  - "internal/d2dinput/userdir_test.go"
+  - "internal/d2dinput/lifecycle.go"
   - "tools/mac"
   - "tools/labmac.sh"
   - "tools/macshims"

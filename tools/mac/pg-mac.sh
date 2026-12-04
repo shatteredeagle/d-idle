@@ -5,6 +5,7 @@
 #   KIND run        tools/provingground/run.sh (d2scenario run); -dir is set from --sc NAME (rows in ~/maclab/sc/NAME) unless given
 #        bossarena  tools/provingground/bossarena.sh (cells one after the other)
 #        staged     tools/provingground/staged.sh CLASS SEED (chain dir ~/maclab/chains/chain-<class>-<seed>, resumes)
+#        nightly    tools/provingground/nightly.sh --exec (the scheduled night; U on a Mac)
 #        capacity   one line, exit 75 when busy       setup   shims, engine, dirs       clean   remove old runs
 # Results: ~/maclab/runs/<job>/ (out/, log); the labrun mirror is never the result store (a re-sync would delete it).
 # Env: MACLAB_HOME (~/maclab), MACLAB_KEEP_DAYS (7), PG_D2D_BIN, plus the MAC_* knobs of capacity-mac.sh.
@@ -53,7 +54,7 @@ case $kind in
 capacity) exec "$here/capacity-mac.sh" --add "${1:-1}" ;;
 setup) setup && echo "pg-mac: setup ok ($ML, cap $cap, role $role)"; exit $? ;;
 clean) clean; echo "pg-mac: cleaned runs older than ${MACLAB_KEEP_DAYS:-7} days"; exit 0 ;;
-run|bossarena|staged) ;;
+run|bossarena|staged|nightly) ;;
 *) sed -n 2,9p "$0" >&2; exit 2 ;;
 esac
 setup || exit 1
@@ -81,6 +82,7 @@ cd "$repo" || exit 2
 case $kind in
 run) cmd=("$repo/tools/provingground/run.sh" ${args[@]+"${args[@]}"} -out "$RUN/out") ;;
 bossarena) mkdir -p "$RUN/out"; cmd=("$repo/tools/provingground/bossarena.sh" ${args[@]+"${args[@]}"} -out "$RUN/out") ;;
+nightly) cmd=("$repo/tools/provingground/nightly.sh" "$@") ;; # U: not run on a Mac yet (docs/process/mac-lab.md)
 staged)
 	[ -x "$repo/tools/provingground/staged.sh" ] || { echo "pg-mac: tools/provingground/staged.sh is not in this tree (card stagedtier not merged)" >&2; exit 2; }
 	[ ${#args[@]} -ge 2 ] || { echo "pg-mac: staged needs CLASS SEED" >&2; exit 2; }
