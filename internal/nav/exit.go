@@ -83,9 +83,13 @@ const farSideLinger = 12 * time.Second
 var ErrFarSideDoor = fmt.Errorf("%w: cause=door_far_side", ErrNoExit)
 
 // farSideShut reports whether lm says toward levelNo that the neighbour is linked, every cell across is closed, and the
-// character has stood there long enough.
+// character has stood there long enough. When the engine itself names a shut door of that neighbour against this level
+// (LevelMap.FarSideDoor, "debug doors") no wait is needed: the door cannot be operated from this side (card doorsverb).
 func farSideShut(lm *d2map.LevelMap, levelNo int, stood time.Duration) bool {
-	return lm != nil && lm.ClosedAcross[levelNo] && stood >= farSideLinger
+	if lm == nil || !lm.ClosedAcross[levelNo] {
+		return false
+	}
+	return lm.FarSideDoor[levelNo] || stood >= farSideLinger
 }
 
 // exitMaxDoors bounds the doors one ExitTo call opens without counting them as attempts.
@@ -181,6 +185,14 @@ func (n *Navigator) ExitTo(ctx context.Context, levelNo int) (err error) {
 				}
 				return fmt.Errorf("%w: gate to level %d is on the map but not reachable from %v (cause=cut_off, no way out found)", ErrNoPath, levelNo, o.pos)
 			}
+		}
+		if !ok && o.lm.FarSideDoor[levelNo] && len(o.lm.UnprovenCells(levelNo)) == 0 {
+			// No gate is usable and the engine itself names a shut door of the neighbour standing against this level ("debug
+			// doors", card doorsverb): that door is in the neighbour's object list, so it cannot be hovered or operated from
+			// here (V live: Cathedral to Inner Cloister). Waiting or exploring finds nothing; the travel layer takes a waypoint
+			// or a town portal instead.
+			n.log.Info("nav: a shut door of the neighbour stands against this level, no gate is usable", "to", levelNo, "from", o.level, "at", o.pos)
+			return fmt.Errorf("%w: level %d from %d", ErrFarSideDoor, levelNo, o.level)
 		}
 		if !ok && approached < 3 {
 			// The map lists the neighbour as linked but cannot read across the edge from here (its collision is built near

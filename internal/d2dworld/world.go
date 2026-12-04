@@ -88,6 +88,8 @@ type World struct {
 	layoutLogged        string // signature of the last levelmap diagnostic line
 	objPresetsLogged    string // signature of the last levelmonsters objpresets diagnostic line
 	objPresetsErrLogged string // signature of the last levelmonsters failure line
+	doorsLogged         string // signature of the last debug doors diagnostic line
+	doorsMissing        bool   // the engine answered "err" to debug doors: an older fork, not asked again
 	v                   Verbs
 	o                   Options
 	levs                map[int]*lvl
@@ -375,6 +377,7 @@ func (w *World) fetch(ctx context.Context, l *lvl, rect d2map.Rect, pos d2map.Po
 	}
 	w.mergeLayout(ctx, l, sub)
 	w.mergeMonsterPresets(ctx, l, sub)
+	w.mergeDoors(ctx, l, sub)
 	w.stampUnbuiltDoors(l)
 	return max(0, l.m.Grid.KnownCount()-before)
 }
@@ -830,16 +833,14 @@ func (w *World) stampUnbuiltDoors(l *lvl) {
 	}
 	var cells []d2map.Point
 	for _, p := range l.m.Doors {
-		if p.Built {
+		if p.Built || (p.Verb && !p.Shut()) {
 			continue
 		}
-		for dy := -doorHalf; dy <= doorHalf; dy++ {
-			for dx := -doorHalf; dx <= doorHalf; dx++ {
-				if c := (d2map.Point{X: p.Pos.X + dx, Y: p.Pos.Y + dy}); l.raw.Walkable(c.X, c.Y) {
-					cells = append(cells, c)
-				}
+		doorCells(p, func(x, y int) {
+			if l.raw.Walkable(x, y) {
+				cells = append(cells, d2map.Point{X: x, Y: y})
 			}
-		}
+		})
 	}
 	changed := l.gridNew || len(cells) != len(l.stamped)
 	for i := 0; !changed && i < len(cells); i++ {
