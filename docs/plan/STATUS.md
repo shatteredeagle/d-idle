@@ -199,7 +199,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d2d1f9320 12-03 23:58 `Merge agent/macrelease: Merge branch 'main' into macrelease` (macrelease)
 - cd0557c5f 12-03 23:58 `Merge agent/runresults: Merge branch 'main' into runresults` (runresults)
+- 21a1233eb 12-03 23:56 `Merge branch 'main' into macrelease` (-)
 - 2ee98efa0 12-03 23:56 `Merge branch 'main' into runresults` (-)
 - 7a485a227 12-03 23:52 `Merge agent/sorcstats: Merge branch 'main' into sorcstats` (sorcstats)
 - d3ffcf793 12-03 23:52 `Merge agent/potionstock: Merge branch 'main' into potionstock` (potionstock)
@@ -207,6 +209,4 @@
 - a1b1eb759 12-03 23:49 `Merge branch 'main' into potionstock` (-)
 - 282d414b7 12-03 23:35 `Merge agent/imbueslot: imbueslot: weigh the Smith imbue slot choice by class` (imbueslot)
 - cb80d77cf 12-03 23:24 `Merge remote-tracking branch 'origin/main' into agent/sorcstats` (-)
-- 8b9cd729c 12-03 23:10 `Merge agent/macengine: Merge origin/main into macengine` (macengine)
-- b08918913 12-03 22:58 `Merge origin/main into macengine` (-)
 <!-- statusgen:end -->

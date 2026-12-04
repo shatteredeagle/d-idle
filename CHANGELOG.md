@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into macrelease <!--sg:agent/macrelease-->
 - Merge branch 'main' into runresults <!--sg:agent/runresults-->
 - Merge branch 'main' into sorcstats <!--sg:agent/sorcstats-->
 - Merge branch 'main' into potionstock <!--sg:agent/potionstock-->
