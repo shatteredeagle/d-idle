@@ -157,7 +157,7 @@
     },
     {
      "kind": "log_line",
-     "pattern": "npc: menu open",
+     "pattern": "npc: menu open class=25[245]",
      "min": 1,
      "why": "a town NPC dialog opened without rooms-up"
     },
@@ -165,7 +165,8 @@
      "kind": "log_line",
      "pattern": "npc: not in the unit table after the walk",
      "max": 6,
-     "why": "the walk to the preset let the room build"
+     "why": "the walk to the preset found the NPC in the unit table at most a few times short (0 is best)",
+     "min": 0
     }
    ]
   }
