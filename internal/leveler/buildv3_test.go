@@ -137,12 +137,13 @@ func TestBuildV3SpentInTableOrder(t *testing.T) {
 // The legacy and v2 tables are not touched by BUILDV3: v2 stays the default of a fresh Sorceress and Soaky's table
 // (Static Field at clvl 6) stays loadable; since sorcstd a Static Field owner is no longer kept on it (see below).
 func TestBuildV3IsOptIn(t *testing.T) {
-	if got := SelectBuild("sorceress", 1, nil); got != SorceressNormal30 {
-		t.Errorf("fresh sorceress default %q, want %q (sorcready2, user decision 2026-11-10)", got, SorceressNormal30)
+	if got := SelectBuild("sorceress", 1, nil); got != SorceressFireBall {
+		t.Errorf("fresh sorceress default %q, want %q (owner decision 2026-12-04, card sorcfireball)", got, SorceressFireBall)
 	}
-	// sorcstd: the new table buys Static Field too, so no skill of the legacy rows 2-15 is missing from it any more and
-	// an existing Static Field owner continues on the fresh table (its points are counted against the rows).
-	if got := SelectBuild("sorceress", 12, map[string]int{"Charged Bolt": 9, "Static Field": 1}); got != SorceressNormal30 {
+	// Since 2026-12-04 the fresh table drops Charged Bolt and Static Field, so an existing hero that owns them keeps the
+	// class default table (never re-spends points differently from what it bought); a hero started on the cold table
+	// by name keeps it through the config, not through this selection.
+	if got := SelectBuild("sorceress", 12, map[string]int{"Charged Bolt": 9, "Static Field": 1}); got != "fallback" {
 		t.Errorf("Static Field owner: %q", got)
 	}
 	legacy, err := LoadBuild("fallback", "")

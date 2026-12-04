@@ -582,6 +582,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [input.md](input.md): Input: helper, client, transform (agent INPUT)
 - [invariants.md](invariants.md): Invariant monitor (knob `bot.invariants`) (status: current (card invmon, 2026-11-25). Logging only. Source: P1 of...)
 - [items.md](items.md): Items, economy and runewords for the offline bot (agent ITEMRESEARCH)
+- [journal.md](journal.md): Decision journal and `d2why` (status: current (card whymvp1, 2026-12-04). Log only: nothing here changes what the hero does. Source:...)
 - [killcredit.md](killcredit.md): Kill credit and hits per cast (change killcredit)
 - [killfix.md](killfix.md): KILLFIX: removing the two top kill-gap causes on d2d (2026-10-30) (status: current. Tags: V = measured on hidden d2d (fresh uncheated Sorceress, 2 virtual hours per run, parallel...)
 - [killloop.md](killloop.md): killloop: where the seconds per kill go on the sandbox Paladin (2026-11-09 log) (status: analysis, no code change. Tags: V = measured from the sandbox log (11.7 h, 2201 `killtime` lines,...)
@@ -1156,6 +1157,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [timing-tests.md](process/timing-tests.md): Timing tests: no wall-clock assertions in unit tests under `-race` (status: current (card pipefix2, 2026-11-24, user-approved audit fix 3). Source: pipeline audit row 3...)
 - [trial-notes.md](process/trial-notes.md): Trial notes: change cards, specs and the checker (SPECBUILD, 2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [upstream-pr-standard.md](process/upstream-pr-standard.md): Upstream PR standard: what a d2decomped PR of ours must prove first (status: current (agent PRPROOF, 2026-10-30; bundling allowed 2026-10-31, card upstream-bundle). User rule...)
+- [variable-control.md](process/variable-control.md): Variable control: the checklist for tests, probes and gates (status: current (card testrules, owner decisions 2026-12-04 on the testing methodology review, sections C, E and...)
 - [worker-capacity.md](process/worker-capacity.md): Worker capacity (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-capacity.md`). Not part of the public tree.)
 - [worker-compute.md](process/worker-compute.md): Worker compute (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-compute.md`). Not part of the public tree.)
 - [worker-iowait.md](process/worker-iowait.md): Worker iowait (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-iowait.md`). Not part of the public tree.)
@@ -1281,7 +1283,9 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [earned-paladin-andariel-2-2026-12-04.md](probes/earned-paladin-andariel-2-2026-12-04.md): Earned Paladin to Andariel, held-out seeds 411-413, 2026-12-04 (card earnedpal) (status: INFORMATIONAL. Stopped early by the owner (decision 2026-12-04: unkitted earned runs are never quality...)
 - [earned-paladin-andariel-accel-2026-12-03.md](probes/earned-paladin-andariel-accel-2026-12-03.md): Earned Paladin to Andariel, accelerated lockstep, seed 13, 2026-12-03 (card earnedandy) (status: current, ONE seed, run stopped by me at game minute 1127 of 3000 (about 72 min wall) because the hero had...)
+- [earned-sorceress-andariel-2026-12-04.md](probes/earned-sorceress-andariel-2026-12-04.md): Earned Sorceress to Andariel (card earnedsorc, 2026-12-04) (status: INFORMATIONAL, runs STOPPED BY THE OWNER (2026-12-04, slots needed for staged-tier chains; unkitted earned...)
 - [evidence-logs-2026-11-28.md](probes/evidence-logs-2026-11-28.md): Evidence lines for the NOT YET knobs, 2026-11-28 (card evid1) (status: current. Follows docs/probes/graduations-2026-11-28.md section 3. Tags: V = read or run today (how is...)
 - [exitsread-2026-11-22.md](probes/exitsread-2026-11-22.md): exitsread: the engine's link table against the bot's exit data (card exitsread, 2026-11-22) (status: current. Card `exitsread` (map-knowledge review card 4). Tags: V = measured in a named run, S = source or...)
 - [farmloop-live-20261116.md](probes/farmloop-live-20261116.md): Farm loop live check in the sandbox, 2026-11-16 (status: record. Task farmlive (TASK-553). Tags: V = verified in this run (container logs, read only), U = not...)

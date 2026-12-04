@@ -63,6 +63,10 @@ The board shows these columns in this order; `tools/backlog/check.py` fails any 
 
 `new_task.py` writes `verified: U`; change it when the card closes. `tools/backlog/check.py` reports a finding for a card in Verify or Done with an empty `result:` or `evidence:` (also `u`, `none`, `tbd`, `todo`, `-`, `n/a`) or a `verified:` outside `live|offline|U`. Grandfathered: only cards whose `created_date` AND `updated_date` are 2026-12-05 or later are held to it (the merge step touches `updated_date` of old cards, so it alone would flag them all). Cards that still have a `## Definition of Done` block keep parsing; `cardstate.py` keeps its warn-only DoD line for them.
 
+### `controls:` (variable control, owner decision 2026-12-04)
+
+A card of kind `probe`, `drill`, `model-check` or `d2d-measure`, or with the `gate` label, carries a `controls:` key: the ten lines of the checklist in [variable-control](process/variable-control.md) (a value for each, or `free: <reason>`). `new_task.py` writes `controls: TODO` for those cards; fill it before the card starts measuring, and `check.py` reports a finding for such a card in Verify or Done whose `controls:` is empty or `TODO`. Grandfathered like the closing fields: only cards whose `created_date` AND `updated_date` are 2026-12-05 or later are held to it. Tests: `python3 -I tools/backlog/test_check.py`.
+
 ## Labels and fields (closed scheme of 2026-11-07)
 
 User go 2026-11-07. The label set is CLOSED: `backlog/config.yml` lists it and `tools/backlog/check.py` fails any card (not archived) that breaks the rules below. The CLI and MCP do not validate labels; the checker does (V). Cards are tracked by area: filter the board by component, kind, track or milestone.

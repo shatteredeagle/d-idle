@@ -70,6 +70,7 @@ func (rt *boardRT) logGate(quest string, short []questboard.Reason) {
 		texts = append(texts, r.Code+": "+r.Text)
 	}
 	key := strings.Join(codes, ",")
+	rt.r.inv.noteGateEval(quest, key == "", rt.r.e.Clock.Now())
 	if rt.gateSeen == nil {
 		rt.gateSeen = map[string]string{}
 	}

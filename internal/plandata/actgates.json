@@ -6,12 +6,12 @@
       "normal": {
         "archetypes": {
           "melee":    {"level": 15, "levelMerc": 14, "potions": 6, "torso": true, "minResist": 0},
-          "caster":   {"level": 16, "levelMerc": 15, "potions": 6, "torso": true, "minResist": 0},
+          "caster":   {"level": 18, "levelMerc": 18, "potions": 6, "torso": true, "minResist": 0},
           "summoner": {"level": 15, "levelMerc": 14, "potions": 6, "torso": true, "minResist": 0}
         },
         "classes": {
           "paladin":   {"level": 15, "levelMerc": 14, "potions": 6, "torso": true, "minResist": 0, "requiresRetreat": true, "noRetreatLevel": 21, "noRetreatLevelMerc": 21},
-          "sorceress": {"level": 21, "levelMerc": 20, "potions": 6, "torso": true, "minResist": 0}
+          "sorceress": {"level": 18, "levelMerc": 18, "potions": 6, "torso": true, "minResist": 0}
         }
       }
     }
@@ -23,7 +23,7 @@
     "torso": "I from the proof hero that stood at clvl 23 with an empty torso slot (docs/research/act-progression-design-2026-12-02.md F3); geargate.go treats an empty body slot as naked",
     "minResist": "I: Normal has no resist penalty, the data has no calibrated poison line (readiness.json kit.minResist normal 0); 0 means the check passes. Raise per row when calibrated",
     "requiresRetreat": "V docs/probes/bossarena-sweep-2026-12-03.md section 4.3: Paladin with the staged retreat on killed clean at clvl 15 (merc on) in 5 of 5; with it off the hero died at 15, 17 and 19 and only clvl 21 was clean (4 of 5). noRetreatLevel and noRetreatLevelMerc 21 are the lowest level tested clean with it off (no levelNoMerc cell was run: U, taken equal). CHEATED arena kit, mechanics only",
-    "sorceress": "V docs/probes/sorceress-atk-arena-2026-12-03.md (branch andy2, now main): with the Fire Ball atk table the first level with clean kills in 3 of 3 seeds is 20 with a merc (arena merc on); the no-merc number 21 is I (one above, as the other rows), U: no no-merc cell was run. Retreat is inert for the caster, so the row does not require it. Before: caster 16/15 (default table sweep, 0 of 3 seeds at 16 and 18)",
+    "sorceress": "OWNER DECISION 2026-12-04 (card sorcfireball): 18 with or without a merc, for the default Fire Ball table (sorceress_normal30_atk); evidence docs/research/act1-leveling-curve-2026-12-04.md section 5 (clean kills 3 of 3 at clvl 18, 20, 22 and 2 of 3 at 16; CHEATED arena kit, mechanics only; merc value 17 untested, so 18 for both). Retreat stays off for the caster (inert, boss.retreat rules unchanged). Earlier: V docs/probes/sorceress-atk-arena-2026-12-03.md (branch andy2, now main): with the Fire Ball atk table the first level with clean kills in 3 of 3 seeds is 20 with a merc (arena merc on); the no-merc number 21 is I (one above, as the other rows), U: no no-merc cell was run. Retreat is inert for the caster, so the row does not require it. Before: caster 16/15 (default table sweep, 0 of 3 seeds at 16 and 18)",
     "retry": "the retry rule is the quest's autoRetry in data/questboard/act1.json, not here"
   }
 }

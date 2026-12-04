@@ -13,6 +13,7 @@ Fill one line each; leave out a line that does not apply.
 7. Evidence to start from (paths, commits, logs).
 8. Acceptance: "as in the task" or the one extra check.
 9. Scope: "offline only" or the instance (`iN`) and character.
+9b. Controls (probe, drill, model-check, d2d-measure, gate cards): the task's `controls:` is filled (docs/process/variable-control.md).
 10. Size: one PR, one package family, about 400 lines of Go plus tests, one doc, 60 to 90 minutes (one agent = one PR family).
 11. Report length: under 250 words unless stated.
 12. Trailers: `Claude-Session: <url>`, `Change: <card>`. Rules: `~/code/d2lod-bot/docs/agents/rules-short.md`.

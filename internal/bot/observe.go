@@ -814,6 +814,7 @@ func (r *Runner) observeKills(s *d2.Snapshot, now time.Time) {
 	st := r.st
 	r.mu.Unlock()
 	for i := range kills {
+		r.noteBossKill(kills[i].Monster)
 		sp := o.kt.Kill(now)
 		r.e.Log.Info("killtime", "monster", kills[i].Monster, "area", p.Area, "total", secs(sp.Total), "walk", secs(sp.Walk),
 			"cast", secs(sp.Cast), "wait", secs(sp.Wait), "gap_since_last_kill", secs(sp.Gap), "state", st)

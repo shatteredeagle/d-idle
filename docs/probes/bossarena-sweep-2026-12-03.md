@@ -1,6 +1,7 @@
 # Boss arena sweeps, Andariel, 2026-12-03 (card arenarun)
 
 > status: current. First arena sweeps (the lab d2d, not the live game). Tool: docs/process/boss-arena.md. EVERY row is CHEATED/IMPOSSIBLE-setup (level, position, fixed gear tier T10, potions, scrolls, merc, strength for the Sorceress and the dead level are SETUP writes): MECHANICS ONLY, never evidence for balance, pace or what a played hero survives. `writes after start: 0` in all 80 runs (the `no_writes` assert of every result file). Tags: V = read from the run files named here, U = not shown.
+> status (2026-12-04, testing methodology review, owner decisions in [variable-control](../process/variable-control.md)): the section 4.1 pooled table counts replays of one seed as samples; use section 4.2 only, and arena results are direction only, never a gate level (findings 1, 11). Review: [testing-methodology-review-2026-12-04](../research/testing-methodology-review-2026-12-04.md).
 
 ## 1. What ran
 

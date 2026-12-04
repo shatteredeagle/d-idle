@@ -1,6 +1,9 @@
 # Sorceress atk table in the Andariel arena, 2026-12-03 (card andy2)
 
 > status: current. CHEATED/IMPOSSIBLE-setup rows (level, position, gear tier T10, potions, scrolls, merc, strength 20 are SETUP writes): MECHANICS ONLY, never evidence for balance, pace or what a played hero survives. `writes after start: 0` in all 24 cells (the `no_writes` assert of every result file, V). Tags: V = read from the run files, U = not shown. Compares with [bossarena-sweep-2026-12-03.md](bossarena-sweep-2026-12-03.md) section 4.2 (default table).
+> status (2026-12-04, testing methodology review, owner decisions in [variable-control](../process/variable-control.md)): CHEATED arena, 3 independent seeds per cell: direction only, no number for a gate or a tier; the arena hero must be faithful and n >= 8 per cell to set a readiness level (findings 1, 11). Review: [testing-methodology-review-2026-12-04](../research/testing-methodology-review-2026-12-04.md).
+
+> update 2026-12-04 (card sorcfireball, owner decision): the Fire Ball table `sorceress_normal30_atk` is now the DEFAULT Sorceress build and the cold table is `sorceress_normal30` (opt-in); the Andariel gate rows are 18. Runs in this doc that say "default table" mean the cold table.
 
 ## 1. Method (V)
 - Same arena, lab d2d `rebase-20261130-d7e6d776`, T10 gear, Rogue merc on at the hero's level, belt `hp1,hp1,mp1,mp1`, strength 20, one cell at a time, `nice -n 19`, `tools/agentrun.sh`, 1-minute load at most 18 before each cell (start loads 9 to 14).

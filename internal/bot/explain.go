@@ -8,6 +8,7 @@ import (
 
 	"d2lod-bot/internal/arbiter"
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/journal"
 	"d2lod-bot/internal/questboard"
 )
 
@@ -89,20 +90,33 @@ func (r *Runner) noteStandingRef(what, need, code, wake string) {
 		x.refs = map[string]*ExplainRefusal{}
 	}
 	now := r.e.Clock.Now()
-	if e := x.refs[what]; e != nil && e.Need == shorten(need, 200) && e.Code == code {
-		e.Seen, e.Count = now, e.Count+1
-		return
+	act := journal.ActSet
+	if e := x.refs[what]; e != nil {
+		if e.Need == shorten(need, 200) && e.Code == code {
+			e.Seen, e.Count = now, e.Count+1
+			return
+		}
+		act = journal.ActChange
 	}
 	if len(x.refs) >= 4*explainRefMax {
-		x.pruneLocked(now)
+		x.pruneLocked(now, r)
 	}
 	x.refs[what] = &ExplainRefusal{What: what, Need: shorten(need, 200), Code: code, Wake: wake, Seen: now, Count: 1}
+	r.journalRefusal(act, x.refs[what], now)
 }
 
-func (x *explainState) pruneLocked(now time.Time) {
+// journalRefusal writes the journal line of a refusal change (docs/journal.md): new, changed, or aged out.
+func (r *Runner) journalRefusal(act string, e *ExplainRefusal, now time.Time) {
+	r.e.Log.Info(journal.Msg, journal.KV(journal.EvRefusal, "act", act, "what", e.What, "need", e.Need, "code", e.Code, "wake", e.Wake,
+		"count", e.Count, "vtMs", now.UnixMilli())...)
+}
+
+// pruneLocked drops the refusals older than explainRefLife and journals each as cleared.
+func (x *explainState) pruneLocked(now time.Time, r *Runner) {
 	for k, e := range x.refs {
 		if now.Sub(e.Seen) > explainRefLife {
 			delete(x.refs, k)
+			r.journalRefusal(journal.ActClear, e, now)
 		}
 	}
 }
@@ -139,6 +153,7 @@ func (r *Runner) explainTick(snap *d2.Snapshot, acted bool) {
 	x.mu.Lock()
 	defer x.mu.Unlock()
 	x.tick++
+	x.pruneLocked(r.e.Clock.Now(), r)
 	if n := len(x.ring); n > 0 {
 		last := &x.ring[n-1]
 		if last.Code == w.Code && last.Family == fam && last.Area == area && sameParams(last.Params, w.Params) {
@@ -153,7 +168,13 @@ func (r *Runner) explainTick(snap *d2.Snapshot, acted bool) {
 	for k, v := range w.Params {
 		p[k] = shorten(v, 120)
 	}
-	x.ring = append(x.ring, ExplainDecision{T: r.e.Clock.Now(), Tick: x.tick, Family: fam, Code: w.Code, Params: p, Area: area, Ticks: 1})
+	held := 0
+	if n := len(x.ring); n > 0 {
+		held = x.ring[n-1].Ticks
+	}
+	now := r.e.Clock.Now()
+	x.ring = append(x.ring, ExplainDecision{T: now, Tick: x.tick, Family: fam, Code: w.Code, Params: p, Area: area, Ticks: 1})
+	r.e.Log.Info(journal.Msg, journal.KV(journal.EvDecision, append([]any{"code", w.Code, "family", fam, "area", area, "held", held, "vtMs", now.UnixMilli()}, journal.ParamKV(p)...)...)...)
 }
 
 func sameParams(a, b map[string]string) bool {

@@ -1,6 +1,7 @@
 # Sorceress Strength variant trial, 2026-12-03 (card sorcstr)
 
 > status: all three runs finished (seed 13 00:03 to 02:49 EST, seed 12 to 05:50, seed 11 to 08:39) and are read. Tags: V = read from a file or test, S = reading of numbers, U = not checked.
+> status (2026-12-04, testing methodology review, owner decisions in [variable-control](../process/variable-control.md)): no same-commit control arm and seed 11 has no control at all; no conclusion on pace or deaths (finding 7). Review: [testing-methodology-review-2026-12-04](../research/testing-methodology-review-2026-12-04.md).
 
 ## 1. The table (V: tests pass)
 
