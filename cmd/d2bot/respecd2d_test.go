@@ -86,7 +86,7 @@ func TestConfirmLine(t *testing.T) {
 	}
 	for _, m := range [][]d2dctl.MenuLine{
 		menu("Akara", "talk", "trade", "Reset Stat/Skill Points", "cancel"), // Akara's own menu: the pick did not take, nothing to confirm
-		menu("ok", "cancel"),                                              // the header is never a line
+		menu("ok", "cancel"), // the header is never a line
 		nil,
 	} {
 		if l, ok := confirmLine(m); ok {
