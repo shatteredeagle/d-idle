@@ -8,7 +8,7 @@ failed or were cancelled (see "Why it failed" below), reworked 2026-10-30 by CIF
 
 ## When it runs
 - push to the default branch (`main` on GitHub, `master` on the private archive), tags `v*`, every pull request, and manually (`workflow_dispatch`). NOT on other branch pushes (agent branches get
-  their checks locally, `tools/hooks`, and at the PR/merge).
+  their checks locally (`tools/preflight-local.sh`) and at the PR/merge).
 - `concurrency: ci-<ref>` with cancel-in-progress: a newer push cancels the older run of the same ref.
 
 ## Jobs

@@ -1,0 +1,215 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "ready.off",
+   "title": "readyarb A/B arm off: fresh hero to clvl 20, board taps for act 1 only, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/",
+    "internal/plandata/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     320,
+     321,
+     322,
+     323
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:20",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,act1_done"
+   },
+   "budget": {
+    "virtual_min": 200,
+    "wall_min": 120
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs (boss.andarielHold stays 1: it has no effect with the board on) and the default Paladin profile. Not CHEATED if no_writes holds. The tap driver only taps Start like a player, and its list has no sisters_to_the_slaughter: the board starts the boss itself.",
+   "notes": "Card bossquest: sibling of loadout.paladin-act1-andariel without the boss tap and without the hold knob. The act gate (internal/plandata/actgates.json: melee clvl 15 or 14 with a merc, 6 potions, torso filled) decides; on a death-park the retry rule waits for 2 more levels, body armour or a living merc, at most 3 attempts. U: not run; the lab must read the log lines 'quest auto-started' sisters_to_the_slaughter/andariel (and 'boss park lifted by the retry rule' or 'boss_failed') and the boss_killed assert. act1_done stays a tap: the sail is the hand-off, not the boss.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "ready.m3",
+   "title": "readyarb A/B arm m3: fresh hero to clvl 20, board taps for act 1 only, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/",
+    "internal/plandata/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     320,
+     321,
+     322,
+     323
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:20",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "bot.arbiterControl": 1,
+     "bot.arbiterFamilies": 3
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,act1_done"
+   },
+   "budget": {
+    "virtual_min": 200,
+    "wall_min": 120
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs (boss.andarielHold stays 1: it has no effect with the board on) and the default Paladin profile. Not CHEATED if no_writes holds. The tap driver only taps Start like a player, and its list has no sisters_to_the_slaughter: the board starts the boss itself.",
+   "notes": "Card bossquest: sibling of loadout.paladin-act1-andariel without the boss tap and without the hold knob. The act gate (internal/plandata/actgates.json: melee clvl 15 or 14 with a merc, 6 potions, torso filled) decides; on a death-park the retry rule waits for 2 more levels, body armour or a living merc, at most 3 attempts. U: not run; the lab must read the log lines 'quest auto-started' sisters_to_the_slaughter/andariel (and 'boss park lifted by the retry rule' or 'boss_failed') and the boss_killed assert. act1_done stays a tap: the sail is the hand-off, not the boss.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "ready.m15",
+   "title": "readyarb A/B arm m15: fresh hero to clvl 20, board taps for act 1 only, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/",
+    "internal/plandata/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     320,
+     321,
+     322,
+     323
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:20",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "bot.arbiterControl": 1,
+     "bot.arbiterFamilies": 15
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,act1_done"
+   },
+   "budget": {
+    "virtual_min": 200,
+    "wall_min": 120
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs (boss.andarielHold stays 1: it has no effect with the board on) and the default Paladin profile. Not CHEATED if no_writes holds. The tap driver only taps Start like a player, and its list has no sisters_to_the_slaughter: the board starts the boss itself.",
+   "notes": "Card bossquest: sibling of loadout.paladin-act1-andariel without the boss tap and without the hold knob. The act gate (internal/plandata/actgates.json: melee clvl 15 or 14 with a merc, 6 potions, torso filled) decides; on a death-park the retry rule waits for 2 more levels, body armour or a living merc, at most 3 attempts. U: not run; the lab must read the log lines 'quest auto-started' sisters_to_the_slaughter/andariel (and 'boss park lifted by the retry rule' or 'boss_failed') and the boss_killed assert. act1_done stays a tap: the sail is the hand-off, not the boss.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "ready.m255",
+   "title": "readyarb A/B arm m255: fresh hero to clvl 20, board taps for act 1 only, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/",
+    "internal/plandata/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     320,
+     321,
+     322,
+     323
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:20",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "bot.arbiterControl": 1,
+     "bot.arbiterFamilies": 255
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,act1_done"
+   },
+   "budget": {
+    "virtual_min": 200,
+    "wall_min": 120
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d (--d2d-class), town start, default knobs (boss.andarielHold stays 1: it has no effect with the board on) and the default Paladin profile. Not CHEATED if no_writes holds. The tap driver only taps Start like a player, and its list has no sisters_to_the_slaughter: the board starts the boss itself.",
+   "notes": "Card bossquest: sibling of loadout.paladin-act1-andariel without the boss tap and without the hold knob. The act gate (internal/plandata/actgates.json: melee clvl 15 or 14 with a merc, 6 potions, torso filled) decides; on a death-park the retry rule waits for 2 more levels, body armour or a living merc, at most 3 attempts. U: not run; the lab must read the log lines 'quest auto-started' sisters_to_the_slaughter/andariel (and 'boss park lifted by the retry rule' or 'boss_failed') and the boss_killed assert. act1_done stays a tap: the sail is the hand-off, not the boss.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}

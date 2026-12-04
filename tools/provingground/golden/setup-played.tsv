@@ -87,3 +87,22 @@ points.necro-poison-nova-sme-lands-at-30	Necromancer	30	0	0	Bone Spear	left	33	0
 points.necro-summoner-endgame90-lands-at-30	Necromancer	30	0	0	Corpse Explosion	right	32	10c156d6c051
 points.necro-summoner-normal30-lands-at-30	Necromancer	30	0	0	Corpse Explosion	right	33	969494821323
 points.necro-summoner-sme-lands-at-30	Necromancer	30	0	0	Attack	left	33	83b69b7db8f9
+rc.buffs-stay-up.barbarian	Barbarian	30	0	0	Frenzy	left	33	4a547c6ba099
+rc.buffs-stay-up.paladin	Paladin	30	0	0	Blessed Hammer	left	34	22c041876960
+rc.buffs-stay-up.sorceress	Sorceress	30	0	0	Blizzard	left	33	1db7fad51d34
+rc.checkpoint.cast	Paladin	30	0	0	Blessed Hammer	left	33	f346e899ff50
+rc.checkpoint.cast	Sorceress	30	0	0	Blizzard	left	33	0adb3f977664
+rc.checkpoint.lowlife	Paladin	30	0	0	Blessed Hammer	left	33	1ff283cd3a6e
+rc.checkpoint.lowlife	Sorceress	30	0	0	Blizzard	left	33	fccf2a37ed05
+rc.missile.council	Paladin	30	0	0	Blessed Hammer	left	33	64032c697042
+rc.missile.council	Sorceress	30	0	0	Blizzard	left	33	a3c450eb83e7
+rc.missile.firewall	Paladin	30	0	0	Blessed Hammer	left	33	10c9e0b80ff7
+rc.missile.firewall	Sorceress	30	0	0	Blizzard	left	33	097e7b40ffe3
+rc.missile.hydra	Paladin	30	0	0	Blessed Hammer	left	33	919c03b89756
+rc.missile.hydra	Sorceress	30	0	0	Blizzard	left	33	d097b2506c3e
+rc.missile.lightning	Paladin	30	0	0	Blessed Hammer	left	33	c1e41fa5a052
+rc.missile.lightning	Sorceress	30	0	0	Blizzard	left	33	3c4106d18556
+rc.missile.vampire	Paladin	30	0	0	Blessed Hammer	left	33	147df6f89194
+rc.missile.vampire	Sorceress	30	0	0	Blizzard	left	33	c21aa48fec7d
+rc.stand-ok.fallen	Barbarian	30	0	0	Double Swing	left	33	a6438feac980
+rc.stand-ok.fallen	Sorceress	30	0	0	Blizzard	left	33	a8a31af8d2d6

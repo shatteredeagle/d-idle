@@ -511,6 +511,11 @@ func mergeRows(g *d2map.Grid, rect d2map.Rect, rows []string, maxCells int) stri
 	return note
 }
 
+// Notes is a one-line account of what the last border read saw (for the nav failure dump, card navsweep).
+func (w *World) Notes() string {
+	return fmt.Sprintf("border %q grid %q linked %v link-end %q", w.LastBorderNote, w.LastGridNote, w.LastLinked, w.LinkEnd)
+}
+
 // Doors lists the preset positions of the level whose name says door (U: d2d names; a closed door is probably
 // blocked in the grid until it is opened).
 func (w *World) Doors(no int) []d2map.Point { return w.byName(no, "door") }

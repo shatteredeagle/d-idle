@@ -70,7 +70,7 @@ func (n *Navigator) openDoorToward(ctx context.Context, o *obs, cands []gate, le
 			doors = append(doors, input.Point{X: u.X, Y: u.Y})
 		}
 	}
-	at, found := n.doorBetween(o, cands, doors)
+	at, found := n.pickDoor(o, cands, doors)
 	if !found { // a goal behind several doors: the first closed door on the way is the next step (gates too: Claw Viper Temple 1)
 		if at, found = n.doorOnPath(o, cands[0].at, doors); !found {
 			at, found = n.doorOnTheWay(o, cands[0].at, doors)
@@ -205,6 +205,30 @@ func (n *Navigator) approachGate(ctx context.Context, o *obs, levelNo int, g gat
 // nearest cell on each side is closest (both within gateDoorReach). False when the gate is reachable after all or no
 // door fits.
 func (n *Navigator) doorBetween(o *obs, cands []gate, doors []input.Point) (input.Point, bool) {
+	return n.doorBetweenWithin(o, cands, doors, gateDoorReach)
+}
+
+// gateDoorTouch is how near a door must stand to the character's own side to be the next one to open when it also
+// touches the gate's side: a door 12 subtiles from where the character can walk belongs to another pocket behind a
+// door of its own (V lab, seed 104 Jail Level 2: the door at (115,160) scored 12.6 on the character's side, the walk to
+// it failed twice and the step parked, while the door at (85,150) in the wall between the pockets was never tried).
+const gateDoorTouch = 6.0
+
+// pickDoor is the next door toward the cands: a door that touches both sides tightly; else the first closed door on a path
+// through every unused door (a chain of doors); only then the loose rule of gateDoorReach.
+func (n *Navigator) pickDoor(o *obs, cands []gate, doors []input.Point) (input.Point, bool) {
+	if at, ok := n.doorBetweenWithin(o, cands, doors, gateDoorTouch); ok {
+		return at, true
+	}
+	if len(cands) > 0 {
+		if at, ok := n.doorOnPath(o, cands[0].at, doors); ok {
+			return at, true
+		}
+	}
+	return n.doorBetweenWithin(o, cands, doors, gateDoorReach)
+}
+
+func (n *Navigator) doorBetweenWithin(o *obs, cands []gate, doors []input.Point, reach float64) (input.Point, bool) {
 	if len(doors) == 0 {
 		return input.Point{}, false
 	}
@@ -243,7 +267,7 @@ func (n *Navigator) doorBetween(o *obs, cands []gate, doors []input.Point) (inpu
 		return best
 	}
 	var best input.Point
-	bestScore, found := gateDoorReach, false
+	bestScore, found := reach, false
 	for _, d := range doors {
 		dh := near(here, d)
 		for _, t := range there {
