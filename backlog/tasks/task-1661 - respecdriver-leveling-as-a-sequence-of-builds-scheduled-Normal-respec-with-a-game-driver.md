@@ -14,12 +14,13 @@ priority: low
 ordinal: 746000
 card: "respecdriver"
 branch: agent/respecdriver
-lane: owner-approved
+lane: now
 lane_note: "owner decision 2026-12-04: plans may depend on the free Akara respec; verb with a refund scope, live adapter, ships dark"
 evidence: docs/research/skill-usage-review-2026-12-04.md
 verified: V live for the verb replies and the dialog path as far as the probe doc says; the rest S (offline tests)
 controls: "free: no measured gate; setup writes on a throwaway lab hero (CHEATED), ledgered, mechanics only"
 ship: dark
+knob: respec.driver
 result: "see the end of this file"
 owns:
   - "docs/research/respec-driver-2026-12.md"
