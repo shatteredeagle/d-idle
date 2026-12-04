@@ -45,18 +45,19 @@ type itemTrack struct {
 
 // observer turns the stream of snapshots into events and progress marks. All fields are guarded by Runner.obMu.
 type observer struct {
-	init      bool
-	worn      string // wornWord of the last look (logging only: a worn item that leaves the body is named in the log)
-	init2     bool
-	state     d2.State
-	menuSince time.Time
-	inGameAt  time.Time // when the current game was entered
-	area      int
-	level     int
-	exp       uint32
-	savedExp  uint32 // experience the character had when this game was entered = what its .d2s held (U: area changes may save too, then this overstates the risk)
-	savedNew  bool   // a game was entered and savedExp is not yet taken
-	xpDrop    struct {
+	init         bool
+	worn         string // wornWord of the last look (logging only: a worn item that leaves the body is named in the log)
+	init2        bool
+	state        d2.State
+	menuSince    time.Time
+	inGameAt     time.Time // when the current game was entered
+	area         int
+	level        int
+	exp          uint32
+	savedExp     uint32 // experience the character had when this game was entered = what its .d2s held (U: area changes may save too, then this overstates the risk)
+	savesInPlace int    // save points written through the d2d save verb (no restart)
+	savedNew     bool   // a game was entered and savedExp is not yet taken
+	xpDrop       struct {
 		set   bool
 		after uint32
 	} // a fall of the xp read, waiting for a second consistent read
@@ -1183,7 +1184,7 @@ func (r *Runner) minuteLine(s *d2.Snapshot, p *d2.Player, now time.Time) {
 	lifeLost, hitsTaken, hpPolls := o.takeIntake()
 	r.e.Log.Info("minute", append([]any{"area", p.Area, "explored", expPct, "clvl", p.Level, "xp", p.Exp, "kills", r.lifetimeKills(p.Name), "killsGame", o.kills, "deaths", o.deaths,
 		"potions", kit.BeltHP, "mana", kit.BeltMP, "packHP", packHP, "packMP", packMP, "beltBoxes", beltBoxes, "potionsUsed", int(r.drank.Load()), "tp", tp, "hastp", r.hasTPRaw(s),
-		"gold", p.Gold, "stashGold", p.StashGold, "restarts", restartCount(o.newGames, o.plannedGames, o.recycles, o.lostRestarts), "xpRisk", o.xpAtRiskLocked(r.d.SavedExp), "xpLost", o.xpLost, "rung", rung, "goal", goal, "step", step,
+		"gold", p.Gold, "stashGold", p.StashGold, "restarts", restartCount(o.newGames, o.plannedGames, o.recycles, o.lostRestarts), "xpRisk", o.xpAtRiskLocked(r.d.SavedExp), "age", gameAgeMin(now, o.inGameAt), "riskXP", o.xpAtRiskLocked(r.d.SavedExp), "savesInPlace", o.savesInPlace, "xpLost", o.xpLost, "rung", rung, "goal", goal, "step", step,
 		"state", group, "rstate", rstate, "life", p.Life, "maxLife", p.MaxLife, "mp", p.Mana, "maxMana", p.MaxMana, "table", r.buildName(p), "invPct", invPct, "dmgTaken", o.hp.dmg, "hpMinPct", o.takeHPMin(), "lifeLost", lifeLost, "hitsTaken", hitsTaken, "hpPolls", hpPolls, "armor", combat.ArmorState(p), "goldPickup", o.goldPickupMin,
 		"arrivals", o.arrivals, "bounces", o.bounces, "bouncesPer100", bouncesPer100(o.bounces, o.arrivals)}, append(r.failsafeKV(o), append(r.runKV(), append(r.inputKV(), append(r.planKV(), append(r.arb.minuteKV(), append(r.inv.minuteKV(), append(r.relaunchKV(), append(r.stallKV(), append(auraKV(p), append(petsKV(p), r.upkeepKV()...)...)...)...)...)...)...)...)...)...)...)...)
 	o.goldPickupMin = 0
@@ -1364,4 +1365,12 @@ func auraKV(p *d2.Player) []any {
 		return []any{"aura", p.Aura}
 	}
 	return nil
+}
+
+// gameAgeMin is the minutes since the last save baseline (game entry or in-place save); 0 before the first entry.
+func gameAgeMin(now, entered time.Time) int {
+	if entered.IsZero() {
+		return 0
+	}
+	return int(now.Sub(entered).Minutes())
 }

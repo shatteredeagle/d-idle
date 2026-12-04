@@ -69,12 +69,17 @@ func (r *Runner) saveAtSplit(id string) bool {
 		r.e.Log.Info("split save skipped: no d2d control channel", "id", id)
 		return false
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), splitSaveTimeout)
-	defer cancel()
-	if err := r.d.Saver.Save(ctx); err != nil {
+	if err := r.saveVerb(); err != nil {
 		r.e.Log.Warn("split save failed", "id", id, "err", err)
 		return false
 	}
 	r.e.Log.Info("split save ok", "id", id)
 	return true
+}
+
+// saveVerb calls the d2d save verb under splitSaveTimeout (shared by the split save and the in-place save point).
+func (r *Runner) saveVerb() error {
+	ctx, cancel := context.WithTimeout(context.Background(), splitSaveTimeout)
+	defer cancel()
+	return r.d.Saver.Save(ctx)
 }

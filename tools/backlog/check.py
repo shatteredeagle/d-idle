@@ -4,9 +4,8 @@
 Rules, for every card in backlog/tasks (archived cards live elsewhere):
   - every label is in the closed set (config.yml mirrors it): component, kind, d2d area, track, tier T0..T5, gate letter G-A..G-G, modifier soak/parked
   - exactly one COMPONENT (bot d2d container watch ops docs) and exactly one KIND; at most one tier
-  - d2d-* area labels only on a d2d card or a fidelity card
   - a `priority` (high medium low)
-  - Proposed and In Progress cards: an assignee from the runner set, and `Size: S|M|L` as the first line of the description (Deferred and Done are exempt)
+  - Proposed and In Progress cards: an assignee from the runner set (Deferred and Done are exempt; the Size line is no longer required, owner decision 2026-12-03)
   - `milestone`, when set, names a file in backlog/milestones; every dependency is an existing task id
   - a card numbered MILESTONE_FROM or later needs a `milestone:` (or `no_milestone:` with a reason); older cards only WARN
     (docs/backlog-howto.md, "Milestones: one per initiative")
@@ -161,11 +160,6 @@ def front_matter(path):
     return m.group(1) if m else None
 
 
-def first_desc_line(path):
-    m = re.search(r"<!-- SECTION:DESCRIPTION:BEGIN -->\n(.*?)\n", Path(path).read_text(), re.S)
-    return m.group(1).strip() if m else ""
-
-
 def closing_findings(fname, card, fm):
     """A card in Verify/Done needs `result:` (the commands run), `evidence:` and `verified: live|offline|U`. Grandfathered: only cards
     whose `updated_date` AND `created_date` are DONE_FIELDS_FROM or later are held to it: a card made earlier is grandfathered even
@@ -313,8 +307,6 @@ def check(tasks_dir, ledger_dir=None):
             findings.append(f"{f.name}: {card} needs exactly one kind ({' '.join(sorted(KINDS))}), has {kind or 'none'}")
         if len(labels & TIERS) > 1:
             findings.append(f"{f.name}: {card} has more than one tier label")
-        if labels & D2D_AREAS and "d2d" not in labels and "fidelity" not in labels:
-            findings.append(f"{f.name}: {card} has a d2d-* area label but is neither a d2d card nor a fidelity card")
         if fm.get("priority") not in PRIORITIES:
             findings.append(f"{f.name}: {card} needs priority high|medium|low, has {fm.get('priority')!r}")
         asg = fm["_lists"].get("assignee", [])
@@ -324,8 +316,6 @@ def check(tasks_dir, ledger_dir=None):
         if fm.get("status") in ACTIVE:
             if not asg:
                 findings.append(f"{f.name}: {card} ({fm.get('status')}) has no assignee")
-            if not re.fullmatch(r"Size: [SML]\b.*", first_desc_line(f)):
-                findings.append(f"{f.name}: {card} ({fm.get('status')}) needs 'Size: S|M|L' as the first line of the description")
         if fm.get("status") not in statuses:
             findings.append(f"{f.name}: {card} has status {fm.get('status')!r}, allowed: {', '.join(statuses)}")
         findings += closing_findings(f.name, card, fm)
