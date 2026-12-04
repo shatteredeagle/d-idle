@@ -55,5 +55,5 @@ Owner use case: see why the Paladin is distracted mid-combat. Record then scrub,
 - [x] #1 engage and fight journal lines in the fight loop and the bot, rate limited, tests for two heroes
 - [x] #2 d2why -fights metrics, -json, degraded mode on older logs
 - [x] #3 d2why -fights -html: self-contained scrubbable timeline, -f rewrite, -clip note
-- [ ] #4 measured on real lab logs, Paladin vs Sorceress, in the probe doc
+- [x] #4 measured on real lab logs, Paladin vs Sorceress, in the probe doc
 <!-- AC:END -->
