@@ -186,6 +186,14 @@ func (n *Navigator) ExitTo(ctx context.Context, levelNo int) (err error) {
 				return fmt.Errorf("%w: gate to level %d is on the map but not reachable from %v (cause=cut_off, no way out found)", ErrNoPath, levelNo, o.pos)
 			}
 		}
+		if !ok && o.lm.FarSideDoor[levelNo] && len(o.lm.UnprovenCells(levelNo)) == 0 {
+			// No gate is usable and the engine itself names a shut door of the neighbour standing against this level ("debug
+			// doors", card doorsverb): that door is in the neighbour's object list, so it cannot be hovered or operated from
+			// here (V live: Cathedral to Inner Cloister). Waiting or exploring finds nothing; the travel layer takes a waypoint
+			// or a town portal instead.
+			n.log.Info("nav: a shut door of the neighbour stands against this level, no gate is usable", "to", levelNo, "from", o.level, "at", o.pos)
+			return fmt.Errorf("%w: level %d from %d", ErrFarSideDoor, levelNo, o.level)
+		}
 		if !ok && approached < 3 {
 			// The map lists the neighbour as linked but cannot read across the edge from here (its collision is built near
 			// the player): walk to its strip, the border shows up on the way. The map is fully known, so exploring finds nothing.

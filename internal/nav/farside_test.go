@@ -85,3 +85,41 @@ func TestFarSideDoorFromTheVerbNeedsNoWait(t *testing.T) {
 		t.Fatal("the fallback wait changed")
 	}
 }
+
+// No usable gate and the engine names a shut door of the neighbour against this level: the call ends at once with
+// door_far_side, with no linger and no exploring (the contact the bot proved was a stray cell next to the door).
+func TestExitToFarSideDoorFromTheVerbWithoutAGate(t *testing.T) {
+	g := openField(3000, 3000, 200, 100)
+	blockRect(g, d2map.Rect{X: 3000, Y: 3058, W: 200, H: 4})
+	l1 := &simLevel{no: 1, rect: d2map.Rect{X: 3000, Y: 3000, W: 200, H: 60}}
+	l2 := &simLevel{no: 2, rect: d2map.Rect{X: 3000, Y: 3060, W: 200, H: 40}}
+	s := newSim(g, input.Point{X: 3100, Y: 3050}, l1, l2)
+	s.reveal = 300
+	s.revealRooms()
+	l := s.levels[0]
+	apply := func(*sim) {
+		l.lm.Adjacent, l.lm.Unproven, l.lm.Pending = nil, nil, 0
+		l.lm.FarSideDoor = map[int]bool{2: true}
+	}
+	apply(s)
+	s.onStep = apply
+	n := s.navigator()
+	explored := false
+	n.exploreFn = func(context.Context, func() bool, *input.Point) error { explored = true; return ErrExplored }
+	t0 := s.Now()
+	err := n.ExitTo(ctxT(t), 2)
+	if !errors.Is(err, ErrFarSideDoor) || !errors.Is(err, ErrNoExit) {
+		t.Fatalf("error %v, want door_far_side wrapping no exit", err)
+	}
+	if explored || s.Now().Sub(t0) > 5*time.Second {
+		t.Fatalf("explored %v, took %v of game time", explored, s.Now().Sub(t0))
+	}
+	// without the engine's word the old path stands: no gate, explore, no exit
+	l.lm.FarSideDoor = nil
+	s.onStep = func(*sim) { l.lm.Adjacent, l.lm.Unproven, l.lm.Pending = nil, nil, 0 }
+	n2 := s.navigator()
+	n2.exploreFn = func(context.Context, func() bool, *input.Point) error { return ErrExplored }
+	if err := n2.ExitTo(ctxT(t), 2); errors.Is(err, ErrFarSideDoor) || !errors.Is(err, ErrNoExit) {
+		t.Fatalf("without the verb: %v", err)
+	}
+}
