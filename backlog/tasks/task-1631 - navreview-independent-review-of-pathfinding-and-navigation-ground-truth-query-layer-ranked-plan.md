@@ -15,7 +15,9 @@ card: "navreview"
 no_milestone: "one-off owner-requested review"
 branch: agent/navreview
 lane: next
-verified: U
+verified: offline
+result: "docs/research/pathfinding-review-2026-12-04.md written: architecture as-is with file:line, defect-class table, 6-verb ground-truth spec with fork locations, ranked plan with kill lists, 3 owner decisions. Docs only; read the bot repo and the fork source, fetched d2bs ActMap.cpp and kolbot Pather.js; nothing run against a game, not verified live. No build-specific part (geometry only)."
+evidence: "docs/research/pathfinding-review-2026-12-04.md sections 1.4, 3.2, 6, 8; go run ./cmd/leakcheck -mode fail and python3 -I tools/backlog/check.py pass"
 owns:
   - "docs/research/pathfinding-review-2026-12-04.md"
 exclusive: []
@@ -30,6 +32,6 @@ Owner asked 2026-12-04 for an independent review of navigation. Done when the do
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Review doc with defect-class table, ground-truth verb spec, ranked plan, 3 owner decisions
+- [x] #1 Review doc with defect-class table, ground-truth verb spec, ranked plan, 3 owner decisions
 - [ ] #2 leakcheck and backlog check pass
 <!-- AC:END -->
