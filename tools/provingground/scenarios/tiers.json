@@ -463,6 +463,16 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "engage.pack.paladin": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
+  "engage.pack.sorceress": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
   "flail.areachanges": {
    "tier": "T3",
    "source": "catalogue"
