@@ -98,6 +98,7 @@
 | navsweep | proposed | - | `internal/nav/gatedoor.go`<br>`internal/nav/navdump.go`<br>`internal/nav/exit.go`<br>`internal/nav/seed104_test.go`<br>`internal/nav/seed208_test.go`<br>`internal/d2dworld/border.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/placelinked_test.go`<br>`internal/d2dworld/testdata/seed207/`<br>`internal/d2dworld/testdata/seed208/`<br>`internal/d2dworld/testdata/seed219/`<br>`internal/d2dworld/testdata/seed224/`<br>`internal/d2dworld/testdata/seed104/`<br>`internal/questboard/resume.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_ready_test.go`<br>`data/questboard/resume.json`<br>`docs/probes/nav-sweep-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
+| sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
 | whymvp1 | in-progress | - | `cmd/d2why/main.go`<br>`cmd/d2why/main_test.go`<br>`internal/journal/journal.go`<br>`internal/journal/reduce.go`<br>`internal/journal/report.go`<br>`internal/journal/journal_test.go`<br>`internal/journal/testdata/degraded.jsonl`<br>`internal/journal/testdata/journal.jsonl`<br>`internal/journal/testdata/degraded.report.golden`<br>`internal/journal/testdata/degraded.whynot.golden`<br>`internal/journal/testdata/journal.report.golden`<br>`internal/bot/journal.go`<br>`internal/bot/journal_test.go`<br>`internal/bot/invwatchdog.go`<br>`internal/bot/explain.go`<br>`internal/bot/invariants.go`<br>`internal/bot/runner.go`<br>`internal/bot/observe.go`<br>`internal/bot/actgate.go`<br>`internal/questboard/journal.go`<br>`internal/questboard/journal_test.go`<br>`internal/questboard/auto.go`<br>`docs/journal.md`<br>`docs/invariants.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -200,14 +201,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f7410f244 12-04 09:51 `Merge agent/sorcfields: Merge branch 'main' into sorcfields` (sorcfields)
 - 29d10bf9e 12-04 09:51 `Merge agent/whymvp1: Merge branch 'main' into whymvp1` (whymvp1)
+- 13402715f 12-04 09:49 `Merge branch 'main' into sorcfields` (-)
 - cc1e05bf3 12-04 09:32 `Merge branch 'main' into whymvp1` (-)
 - c586113db 12-04 09:24 `Merge origin/main into whymvp1` (-)
+- 81d9a9e6c 12-04 09:22 `Merge origin/main into sorcfields` (-)
 - f92b48a6e 12-04 09:15 `Merge agent/whyreview: Merge branch 'main' into whyreview` (whyreview)
 - 5614b3c51 12-04 09:13 `Merge branch 'main' into whyreview` (-)
 - 91e73a905 12-04 09:07 `Merge agent/sorcfireball: Merge branch 'main' into sorcfireball` (sorcfireball)
 - f8667bc0f 12-04 09:05 `Merge branch 'main' into sorcfireball` (-)
-- 503a1a730 12-04 09:01 `Merge agent/macdeploy: Merge branch 'main' into macdeploy` (macdeploy)
-- de9889c8d 12-04 08:58 `Merge branch 'main' into macdeploy` (-)
-- 28641ff3b 12-04 08:47 `Merge agent/act1curve: act1curve: Act 1 Normal leveling curve and Andariel gate levels (research)` (act1curve)
 <!-- statusgen:end -->

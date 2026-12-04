@@ -226,6 +226,7 @@ docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
+docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
 docs/research/town-thrash-analysis-2026-12-03.md  credit-runner  thrashfix
 docs/research/upstream-next.md  credit-runner  upstream-next
@@ -241,6 +242,7 @@ internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
 internal/bot/actgate.go  credit-runner  whymvp1
 internal/bot/explain.go  credit-runner  whymvp1
+internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/invariants.go  credit-runner  thrashfix
 internal/bot/invariants.go  credit-runner  whymvp1
@@ -249,6 +251,7 @@ internal/bot/invwatchdog.go  credit-runner  whymvp1
 internal/bot/journal.go  credit-runner  whymvp1
 internal/bot/journal_test.go  credit-runner  whymvp1
 internal/bot/observe.go  credit-runner  whymvp1
+internal/bot/plan.go  live-agent  sorcfields
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
@@ -282,12 +285,14 @@ internal/journal/testdata/degraded.report.golden  credit-runner  whymvp1
 internal/journal/testdata/degraded.whynot.golden  credit-runner  whymvp1
 internal/journal/testdata/journal.jsonl  credit-runner  whymvp1
 internal/journal/testdata/journal.report.golden  credit-runner  whymvp1
+internal/levelplan/levelplan.go  live-agent  sorcfields
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/gatedoor.go  credit-runner  navsweep
 internal/nav/navdump.go  credit-runner  navsweep
 internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/plandata/  credit-runner  amazonbow
+internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/power/  credit-runner  dlv-cleanup
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto.go  credit-runner  whymvp1
