@@ -72,3 +72,30 @@ func TestPlayerClaimRowsMatchBoardAutoStart(t *testing.T) {
 		}
 	}
 }
+
+// The player's own hand-in tap is the claim: while it is served the hold is lifted (town and executor), then it returns.
+// Two classes (the hold is data, not class code).
+func TestHandInLiftsTheHold(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		g := newRig(t)
+		q := &fakeQuests{}
+		g.r.d.Task = &TaskDeps{Quests: q, QuestsLive: true}
+		q.set(task.QCain, task.QuestState{Stage: task.StageCleared, Ev: task.EvMemory})
+		s, _ := g.w.snapshot()
+		s.Player.Class = class
+		if len(g.r.rewardHeld(s)[148]) != 1 {
+			t.Fatalf("%v: not held before", class)
+		}
+		g.r.playerHandIn.Store(true)
+		if h := g.r.rewardHeld(s); len(h) != 0 {
+			t.Fatalf("%v: held during the player's tap: %v", class, h)
+		}
+		if _, held := g.r.rewardLeftToPlayer(148); held {
+			t.Fatalf("%v: executor refuses the player's tap", class)
+		}
+		g.r.playerHandIn.Store(false)
+		if len(g.r.rewardHeld(s)[148]) != 1 {
+			t.Fatalf("%v: hold did not return", class)
+		}
+	}
+}

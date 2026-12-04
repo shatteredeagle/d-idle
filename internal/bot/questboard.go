@@ -1228,6 +1228,12 @@ func (r *Runner) boardHandIn(ctx context.Context, snap *d2.Snapshot, c control, 
 	if !snap.Player.InTown() {
 		return errors.New("not in town")
 	}
+	// The player's tap IS the claim the hold keeps for him (the hold only stops the bot's own chores and steps): lift it
+	// in the town for this dialogue (V: Proving Ground resume runs 2026-12-03, the tap failed 3 times with
+	// ErrRewardHold at Akara). The loop holds this step, so no chore runs meanwhile; the next tick syncs the hold again.
+	r.playerHandIn.Store(true)
+	r.syncRewardHold(snap)
+	defer func() { r.playerHandIn.Store(false) }()
 	var derr error
 	okDo := r.do(ctx, c, StateResupplying, "Quest: handing in "+req.q.Title, 3*time.Minute, "quest hand-in", func(ctx context.Context) error {
 		derr = n.Step.Do(ctx, taskActs{r, c})

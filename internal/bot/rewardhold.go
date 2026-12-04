@@ -17,6 +17,9 @@ import (
 
 // rewardHeld lists the NPC classes whose reward is waiting for the player, with the quests, from the live quest reader.
 func (r *Runner) rewardHeld(s *d2.Snapshot) map[int][]string {
+	if r.playerHandIn.Load() {
+		return nil // the player claims this reward himself (his tap): nothing is held from him
+	}
 	td := r.d.Task
 	if td == nil || td.Quests == nil || !td.QuestsLive || s == nil || s.Player == nil {
 		return nil
