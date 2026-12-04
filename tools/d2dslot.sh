@@ -14,9 +14,13 @@
 # The lock is held only while CMD runs. Exit codes: CMD's own (99 is reserved: "slot busy"), 75 no slot free within the wait (default 600 s), 2 usage.
 # Default pool size: see docs/process/worker-compute.md (measured knee minus 1); never above MAXSLOTS.
 MAXSLOTS=12
+# Lab share switch (card maclab): ~/.config/d2lab/slots holds the pool size of THIS host (0 = lab off: Proving Ground work goes to the Macs,
+# tools/labmac.sh); the env D2D_SLOTS wins over the file. Slots already held keep running; `status`/`ports` still answer.
+cfg=${D2D_SLOTS_FILE:-$HOME/.config/d2lab/slots}
+[ -n "${D2D_SLOTS:-}" ] || { [ -r "$cfg" ] && D2D_SLOTS=$(head -1 "$cfg" | tr -d ' \t'); }
 SLOTS=${D2D_SLOTS:-7}
 case $SLOTS in ''|*[!0-9]*) echo "d2dslot: bad D2D_SLOTS $SLOTS" >&2; exit 2 ;; esac
-[ "$SLOTS" -ge 1 ] || SLOTS=1
+LABOFF=; [ "$SLOTS" -ge 1 ] || { LABOFF=1; SLOTS=1; }
 [ "$SLOTS" -le "$MAXSLOTS" ] || SLOTS=$MAXSLOTS
 FREE_SLOTS=4
 # macOS (card maclab): bash 3.2, no /proc, no flock/setsid binaries (tools/macshims, put on PATH by tools/mac/pg-mac.sh). Every slot is admitted
@@ -72,7 +76,7 @@ ports)
 	for n in $(seq 0 $((SLOTS - 1))); do echo "$n $((BOT_BASE + n)) $((VIEW_BASE + n))"; done
 	exit 0 ;;
 pool) cat "$HOME/d2d-lab/slots/pool.json"; exit 0 ;;
-run) ;;
+run) [ -z "$LABOFF" ] || { echo "d2dslot: the lab share of this host is off ($cfg = 0); run it on a Mac: tools/labmac.sh run ... (docs/process/mac-lab.md)" >&2; exit 75; } ;;
 *) sed -n 2,4p "$0"; exit 2 ;;
 esac
 
