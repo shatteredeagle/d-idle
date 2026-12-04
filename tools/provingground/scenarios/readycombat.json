@@ -1,0 +1,739 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "rc.buffs-stay-up.sorceress",
+   "title": "combat.buffs-stay-up, Sorceress: buffs kept up over 12 virtual minutes of Blood Moor clearing (arm chosen by D2SCEN_KNOBS combat.deliveryUpkeep=0|1|2)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "gold": 3000,
+    "start": "field",
+    "area": 2,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 5
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 10
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "combat.deliveryUpkeep": 2
+    },
+    "build": "sorceress_normal30"
+   },
+   "budget": {
+    "virtual_min": 12
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     300
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card readycombat (TASK-1603). Mirrors the offline TestBuffsStayUp (internal/combat/upkeep_uptime_test.go) in the lab: same buff, 12 virtual min, a pack kept alive by respawn-free Blood Moor clearing. Arms by env D2SCEN_KNOBS (0 old pass, 1 shadow, 2 driver). The verdict numbers (state uptime from the debug states reply hashes of the journal, casts per minute, deaths, potions) come from tools/provingground/readycombat_stats.py, not from these asserts.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff ",
+     "min": 1,
+     "why": "at least one buff cast (V marker: fighter.go `combat buff skill=`)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "rc.buffs-stay-up.barbarian",
+   "title": "combat.buffs-stay-up, Barbarian: buffs kept up over 12 virtual minutes of Blood Moor clearing (arm chosen by D2SCEN_KNOBS combat.deliveryUpkeep=0|1|2)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "gold": 3000,
+    "start": "field",
+    "area": 2,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 5
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 10
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "combat.deliveryUpkeep": 2
+    },
+    "build": "barbarian_melee_normal30"
+   },
+   "budget": {
+    "virtual_min": 12
+   },
+   "matrix": {
+    "classes": [
+     "Barbarian"
+    ],
+    "seeds": [
+     300
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card readycombat (TASK-1603). Mirrors the offline TestBuffsStayUp (internal/combat/upkeep_uptime_test.go) in the lab: same buff, 12 virtual min, a pack kept alive by respawn-free Blood Moor clearing. Arms by env D2SCEN_KNOBS (0 old pass, 1 shadow, 2 driver). The verdict numbers (state uptime from the debug states reply hashes of the journal, casts per minute, deaths, potions) come from tools/provingground/readycombat_stats.py, not from these asserts.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff ",
+     "min": 1,
+     "why": "at least one buff cast (V marker: fighter.go `combat buff skill=`)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "rc.buffs-stay-up.paladin",
+   "title": "combat.buffs-stay-up, Paladin: buffs kept up over 12 virtual minutes of Blood Moor clearing (arm chosen by D2SCEN_KNOBS combat.deliveryUpkeep=0|1|2)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "gold": 3000,
+    "start": "field",
+    "area": 2,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 5
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 10
+     }
+    ],
+    "skills": [
+     {
+      "skill": 112,
+      "points": 1
+     }
+    ],
+    "bind": [
+     {
+      "skill": "Blessed Hammer",
+      "hand": "left"
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "combat.deliveryUpkeep": 2
+    },
+    "build": "paladin_hammerdin_guide"
+   },
+   "budget": {
+    "virtual_min": 12
+   },
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     300
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card readycombat (TASK-1603). Mirrors the offline TestBuffsStayUp (internal/combat/upkeep_uptime_test.go) in the lab: same buff, 12 virtual min, a pack kept alive by respawn-free Blood Moor clearing. Arms by env D2SCEN_KNOBS (0 old pass, 1 shadow, 2 driver). The verdict numbers (state uptime from the debug states reply hashes of the journal, casts per minute, deaths, potions) come from tools/provingground/readycombat_stats.py, not from these asserts.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat buff ",
+     "min": 1,
+     "why": "at least one buff cast (V marker: fighter.go `combat buff skill=`)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "rc.missile.lightning",
+   "title": "combat.missileDodge, lightning: four Gloams (willowisplightningbolt, Chain Lightning)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "gold": 3000,
+    "start": "field",
+    "area": 2,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 5
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ],
+    "spawn": [
+     {
+      "monster": "willowisp1",
+      "n": 4
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "combat.missileDodge": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 6
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress",
+     "Paladin"
+    ],
+    "seeds": [
+     300
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card readycombat. Arm by D2SCEN_KNOBS combat.missileDodge=0|1. Counts come from readycombat_stats.py (the evid.missile-dodge assert pattern lists outcome before rule in the wrong order: the logger sorts attributes, so `outcome=` precedes `rule=`).",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "rc.missile.firewall",
+   "title": "combat.missileDodge, fire wall: three Vampires (VampireFirewall, Act 3 monsters in the Blood Moor, mechanics only)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "gold": 3000,
+    "start": "field",
+    "area": 2,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 5
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ],
+    "spawn": [
+     {
+      "monster": "vampire5",
+      "n": 3
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "combat.missileDodge": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 6
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress",
+     "Paladin"
+    ],
+    "seeds": [
+     300
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card readycombat. Arm by env combat.missileDodge=0|1. vampire5 has level 12 in monstats and casts VampireFireball, VampireFirewall, VampireMeteor.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "rc.missile.hydra",
+   "title": "combat.missileDodge, hydra: two Hydra monsters (HydraMissile) beside the hero",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "gold": 3000,
+    "start": "field",
+    "area": 2,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 5
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ],
+    "spawn": [
+     {
+      "monster": "hydra1",
+      "n": 2
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "combat.missileDodge": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 6
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress",
+     "Paladin"
+    ],
+    "seeds": [
+     300
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card readycombat. Arm by env combat.missileDodge=0|1.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "rc.stand-ok.fallen",
+   "title": "combat.standOK: a large Fallen pack, reachSec 6 (arm by env combat.standOK=0|1)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "gold": 3000,
+    "start": "field",
+    "area": 2,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 5
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 30
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor",
+    "knobs": {
+     "combat.standOK": 1,
+     "combat.reachSec": 6
+    }
+   },
+   "budget": {
+    "virtual_min": 8
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress",
+     "Barbarian"
+    ],
+    "seeds": [
+     300
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card readycombat. 30 Fallen scatter wider than the aware distance, so some stand. Counts: `combat evidence rule=standOK outcome=kept` against `never in range with a clear line` ignores, from readycombat_stats.py.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "rc.checkpoint.cast",
+   "title": "bot.checkpointEnable: healthy hero in the Barracks (checkpoint table area), five scrolls",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "gold": 3000,
+    "start": "field",
+    "area": 28,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 5
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Barracks",
+    "knobs": {
+     "bot.checkpointEnable": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 10
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress",
+     "Paladin"
+    ],
+    "seeds": [
+     300
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card readycombat. Arm by env bot.checkpointEnable=0|1. Expect `checkpoint from=none to=set` after the first fight.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "rc.checkpoint.lowlife",
+   "title": "bot.checkpointEnable: weak hero (max life 150) in the Barracks: cast, retreat at low life, return after a death",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "level": 30,
+    "gold": 3000,
+    "start": "field",
+    "area": 28,
+    "items": [
+     {
+      "code": "hp2",
+      "count": 8
+     },
+     {
+      "code": "mp2",
+      "count": 6
+     },
+     {
+      "code": "tsc",
+      "count": 5
+     }
+    ],
+    "belt": [
+     "hp2",
+     "hp2",
+     "hp2",
+     "mp2"
+    ],
+    "stats": [
+     {
+      "stat": 7,
+      "value": 38400
+     },
+     {
+      "stat": 6,
+      "value": 38400
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Barracks",
+    "knobs": {
+     "bot.checkpointEnable": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 14
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress",
+     "Paladin"
+    ],
+    "seeds": [
+     300
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED, mechanics only, never evidence about balance or play): level and gold by debug verbs, potions and scrolls given, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card readycombat. SETUP writes max life and life to 150 (stat 6 and 7, value x 256) so the retreat line and deaths arise. Arm by env bot.checkpointEnable=0|1.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}
