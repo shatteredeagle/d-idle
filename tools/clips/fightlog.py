@@ -14,10 +14,10 @@ def lines(path):
         except ValueError:
             pass
 
-def main(d):
+def analyze(d):
     logs = sorted(glob.glob(os.path.join(d, "**", "*.bot.log"), recursive=True))
     if not logs:
-        sys.exit("no bot.log under " + d)
+        return None
     out = {"log": logs[0], "runs": [], "potions": [], "backoffs": 0, "merc_died": 0, "deaths": [], "fights": [], "kills": {}}
     zone = None
     pull = None
@@ -50,6 +50,7 @@ def main(d):
             out.setdefault("minutes", []).append({k: r.get(k) for k in ("life", "maxLife", "hpMinPct", "dmgTaken", "hitsTaken", "potionsUsed", "mp", "maxMana")})
         if m == "boss run" and r.get("killed"):
             break
-    print(json.dumps(out, indent=1))
+    return out
 
-main(sys.argv[1])
+if __name__ == "__main__":
+    print(json.dumps(analyze(sys.argv[1]), indent=1))
