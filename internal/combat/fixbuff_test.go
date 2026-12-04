@@ -70,6 +70,7 @@ func TestFightBuffRecastsInLongFight(t *testing.T) {
 func TestFightBuffStateLostRecastsAtOnce(t *testing.T) {
 	// Energy Shield style: the state vanishes long before the clock; learned state + 4 s grace recasts.
 	h, w := newNecro(t)
+	h.f.e.Tune.Combat.DeliveryUpkeep = 0 // the old pass; mode 2 is the default since 2026-12-04
 	cat := necroCat()
 	cat.Skills[40] = frozenArmorRow(true)
 	h.f.SetCatalog(cat)
