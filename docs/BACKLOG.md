@@ -2087,6 +2087,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - paladinrow: fix the Paladin deliveryUpkeep scenario row (TASK-1677, merged 2026-12-04, acceptance 0 of 3) <!--sg:agent/paladinrow-->
 - agent/townnpc2: Merge branch 'main' into townnpcpreset (merged 2026-12-04) <!--sg:agent/townnpc2-->
 - engagemeasure: engagement fix before/after on the Mac lab (card engagefix) (TASK-1675, merged 2026-12-04, acceptance 4 of 4): Verified live on the Mac lab (32 main runs plus 56 knob-off runs, all GREEN, writes after start 0, tier kit read back as worn): by the written rule no improvement is claimed. ... <!--sg:agent/engagemeasure-->
+- maclab: Proving Ground on the Mac minis, remote dispatch (TASK-1627, merged 2026-12-04, acceptance 4 of 5): Verified live on the M4 and M1: pallheld T18 Andariel seeds 560-562 killed with 0 deaths on the M4 in 101 s wall (3 slots) and on the worker host (933 s, busy); M1 one seed killed in 91 s ... <!--sg:agent/maclab-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
