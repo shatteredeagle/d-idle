@@ -95,6 +95,7 @@
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
+| imbueslot | proposed | - | `internal/town/imbue.go`<br>`internal/town/imbue_test.go`<br>`internal/plandata/imbue_slots.go`<br>`internal/plandata/imbue-slots.json`<br>`internal/plandata/chores_defaults_test.go`<br>`docs/town.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -196,6 +197,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 282d414b7 12-03 23:35 `Merge agent/imbueslot: imbueslot: weigh the Smith imbue slot choice by class` (imbueslot)
 - 8b9cd729c 12-03 23:10 `Merge agent/macengine: Merge origin/main into macengine` (macengine)
 - b08918913 12-03 22:58 `Merge origin/main into macengine` (-)
 - 0f6ee8d86 12-03 22:22 `Merge agent/govleft: Merge branch 'main' into govleft` (govleft)
@@ -205,5 +207,4 @@
 - 3d0275296 12-03 21:46 `Merge agent/macgo: Merge branch 'main' into macgo` (macgo)
 - ccf2da5fb 12-03 21:43 `Merge branch 'main' into macgo` (-)
 - 0a364d525 12-03 21:38 `Merge agent/govtools: Merge origin/main into govtools` (govtools)
-- 91a6d544c 12-03 21:38 `Merge origin/main into macgo` (-)
 <!-- statusgen:end -->
