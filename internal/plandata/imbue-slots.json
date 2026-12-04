@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "source": "judgement (U): a player imbues the weapon or the body armor; the leveler's rare expectation is flat per slot, so the weight carries the slot's value (task imbueslot)",
+  "classes": {
+    "amazon":      {"weapon": 1.5, "torso": 1.3, "head": 0.9, "shield": 0.6, "gloves": 0.4, "boots": 0.3, "belt": 0.3, "ring": 0.2, "amulet": 0.2},
+    "assassin":    {"weapon": 1.5, "torso": 1.3, "head": 0.9, "shield": 0.6, "gloves": 0.4, "boots": 0.3, "belt": 0.3, "ring": 0.2, "amulet": 0.2},
+    "barbarian":   {"weapon": 1.5, "torso": 1.3, "head": 0.9, "shield": 0.6, "gloves": 0.4, "boots": 0.3, "belt": 0.3, "ring": 0.2, "amulet": 0.2},
+    "paladin":     {"weapon": 1.5, "torso": 1.3, "head": 0.9, "shield": 0.9, "gloves": 0.4, "boots": 0.3, "belt": 0.3, "ring": 0.2, "amulet": 0.2},
+    "sorceress":   {"torso": 1.5, "weapon": 1.2, "head": 1.0, "shield": 0.6, "gloves": 0.4, "boots": 0.3, "belt": 0.3, "ring": 0.2, "amulet": 0.2},
+    "necromancer": {"torso": 1.5, "weapon": 1.2, "head": 1.0, "shield": 0.8, "gloves": 0.4, "boots": 0.3, "belt": 0.3, "ring": 0.2, "amulet": 0.2},
+    "druid":       {"torso": 1.5, "weapon": 1.2, "head": 1.0, "shield": 0.6, "gloves": 0.4, "boots": 0.3, "belt": 0.3, "ring": 0.2, "amulet": 0.2}
+  }
+}

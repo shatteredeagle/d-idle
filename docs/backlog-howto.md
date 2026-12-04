@@ -6,7 +6,7 @@
 
 - Your task is `backlog/tasks/task-<n> - <slug>.md` (the brief names it; `backlog task <n> --plain` also works). Read its keys `owns:`, `exclusive:`, `contracts:` and the acceptance criteria. Edit only paths under `owns:`; use only resources under `exclusive:`; change a contract only if `contracts:` names it. Need more: say so in your report.
 - Create a task only when the brief says so: `python3 -I tools/backlog/new_task.py "<card>: <what>" --card <card> --owns <path> --component <c> --kind <k> --milestone <m-N|title> [--after <card>|TASK-N] [--verify live] --ac ".."` (closed label set below; keep the title under 80 characters; every card names its milestone, see "Milestones: one per initiative"; `python3 -I tools/backlog/milestones.py` shows where each stands).
-- Statuses: Proposed, To Do, Deferred, In Progress (active branch), Queued (in the merge queue), Dark (merged behind a knob, needs testing), Verify (merged, live check open), Done (section "Statuses"). Your merged card lands in Verify when it carries `verify: live` or its `result:` says "not verified"; set `verify: live` (`new_task.py --verify live`) when only a live run proves the change. New cards carry a Definition of Done block: tick it with `--check-dod <k>` (warn-only).
+- Statuses: Proposed, To Do, Deferred, In Progress (active branch), Queued (in the merge queue), Dark (merged behind a knob, needs testing), Verify (merged, live check open), Done (section "Statuses"). Your merged card lands in Verify when it carries `verify: live` or its `result:` says "not verified"; set `verify: live` (`new_task.py --verify live`) when only a live run proves the change. A card closes with three required fields (section "Closing fields"): `result:`, `evidence:`, `verified:`.
 - Tick criteria with `backlog task edit <n> --check-ac <k>` (or the checkbox by hand), fill `result:` by hand (say verified live or not). After ANY CLI edit run `git diff` (expect quote-style noise) and `python3 -I tools/backlog/check.py`; a folded `title: >-` breaks the checker, rewrite it as one quoted line.
 - Never run `backlog init`, `archive` or `delete`; never edit another task's file or the status; the coordinator closes tasks at merge.
 - Shared files (BACKLOG.md, INDEX.md, CHANGELOG.md, OWNERS, STATUS.md) are not yours and need no lines from you: the merge step generates them from your card (`title`, `result:`, ticked boxes, `owns:`), the queue summary and the branch name (`tools/sharedgen/sharedgen.py`). Keep the card true instead. A `backlog/merge-lines/<branch>.txt` (`BACKLOG: ..`, `CHANGELOG: ..`) is still accepted and then replaces the generated line; `INDEX:` lines are ignored (INDEX.md is built from the docs' own titles). Boxes that only ask for a live check may stay unticked: at merge they move to `docs/live-checks.md` and the card still closes; any other unticked box keeps it open.
@@ -21,7 +21,7 @@
 
 ## What is where
 
-- `backlog/config.yml`: project `d.idle`, statuses Proposed, To Do, Deferred, In Progress, Queued, Dark, Verify, Done (meanings in "Statuses" below; a To Do or Queued card needs an assignee like Proposed), `definition_of_done` (the project's Definition of Done defaults, section "Definition of Done"); labels: see "Labels and fields" below; `auto_commit: false`. V
+- `backlog/config.yml`: project `d.idle`, statuses Proposed, To Do, Deferred, In Progress, Queued, Dark, Verify, Done (meanings in "Statuses" below; a To Do or Queued card needs an assignee like Proposed), labels: see "Labels and fields" below; `auto_commit: false`. V
 - `backlog/tasks/task-N - <slug>.md`: one file per card, markdown with YAML frontmatter. V
 - `tools/backlog/openspec_to_backlog.py`: the one-shot copier (dry run by default, `--apply`, `--force`; idempotent, keeps a card's TASK number). Re-running without `--force` skips cards that already have a file, so CLI edits are not overwritten.
 - `tools/backlog/check.py` (+ `test_check.py`, run `python3 -I tools/backlog/test_check.py`): read-only checker. It checks the closed label scheme and fields (section "Labels and fields"), an `owns` key on every task, unique card and task ids, no folded `title: >-` block. V
@@ -53,18 +53,15 @@ The board shows these columns in this order; `tools/backlog/check.py` fails any 
 - A dependency on a Verify card counts as met (the code is on main); `drift.py` code F lists Verify cards older than 14 days so unverified work does not rot.
 - Backfill of 2026-11-29: docs/probes/backlog-verify-2026-11-29.md (127 cards merged in the 48 hours before, result "not verified live").
 
-## Definition of Done (project defaults)
+## Closing fields (replaces the Definition of Done block, 2026-12-03)
 
-`backlog/config.yml` `definition_of_done` is the native Backlog.md mechanism (1.55.3; V: `backlog config get definitionOfDone` lists it and a new card gets a `## Definition of Done` block between `<!-- DOD:BEGIN -->` and `<!-- DOD:END -->`). `new_task.py` creates through the CLI, so every new card carries:
+`backlog/config.yml` no longer has `definition_of_done` and new cards get no DoD block (governance review 2026-12-03). A card that reaches Verify or Done carries three fields instead, all in the front matter:
 
-1. Tests run and named in `result:` (the exact commands)
-2. Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (`tools/ci/check.sh`)
-3. Docs of the area updated (or: no doc change needed, say why)
-4. `result:` line filled
-5. `evidence:` line names the log line, scenario or drill
-6. Live-check status stated: verified live (how), or `verify: live` set
+1. `result:` the commands run and what they showed (say "not verified live" when it was not)
+2. `evidence:` the log line, scenario or drill that shows it works
+3. `verified:` `live`, `offline` or `U` (unverified)
 
-Tick them with `backlog task edit <n> --check-dod <k>` (or the checkbox by hand). `tools/backlog/cardstate.py` prints one `WARN cardstate: TASK-N card: DoD #k unticked` line per open item of the branch's cards; it never fails, also not under `CARDSTATE_STRICT=1`, and auto-done ignores the DoD block (only acceptance boxes gate a merge). Change the defaults by editing `definition_of_done` in config.yml (or `backlog config set`); a card opts out with `backlog task create --no-dod-defaults`. Older cards have no DoD block and get no warning.
+`new_task.py` writes `verified: U`; change it when the card closes. `tools/backlog/check.py` reports a finding for a card in Verify or Done with an empty `result:` or `evidence:` (also `u`, `none`, `tbd`, `todo`, `-`, `n/a`) or a `verified:` outside `live|offline|U`. Grandfathered: only cards whose `created_date` AND `updated_date` are 2026-12-05 or later are held to it (the merge step touches `updated_date` of old cards, so it alone would flag them all). Cards that still have a `## Definition of Done` block keep parsing; `cardstate.py` keeps its warn-only DoD line for them.
 
 ## Labels and fields (closed scheme of 2026-11-07)
 
@@ -85,13 +82,13 @@ Fields on every card (the checker enforces the first three for all cards, the re
 - `dependencies`: real task ids (`backlog task edit N --dep M`, or `new_task.py --after <card key or TASK-N>`, which resolves a card key to its id), never a label or a card name in the file. `check.py` fails an id that is not a task and any cycle. A dependency is met when its card is Done or Verify; `board.py` shows `blocked by <cards>` and a READY list (open cards whose dependencies are all met).
 - `assignee`: the runner or agent type that does the work: `pro-runner` (bot defects only), `credit-runner` (docs, tooling, offline Go), `live-agent` (needs a live game instance), `user` (a user decision). Required on Proposed and In Progress; Deferred and Done cards may stay empty (a Done card keeps the runner when its result line says so).
 - `milestone`: the native Backlog.md mechanism, one per initiative: section "Milestones: one per initiative" below. `check.py` fails a `milestone:` that has no file, and a new card without one. V
-- Description: a one-sentence why (no Size line any more, owner decision 2026-12-03; `tools/backlog/check.py` still demands one until its rule is dropped, so keep it on new cards for now), and a `Done when:` line derived from the acceptance criteria. Do not invent facts.
+- Description: a one-sentence why (no Size line, owner decision 2026-12-03; `check.py` no longer demands one), and a `Done when:` line derived from the acceptance criteria. Do not invent facts.
 
 Cutting merge conflicts (2026-11-24): queue only a clean worktree (`mergeq add` refuses uncommitted tracked changes before its preflight). Stepground verdicts live in `data/stepgrounds/verdicts/<group>.json`: add your results to a file of your own (any name; a scenario id must live in exactly one file) instead of one shared file. Scenario files are already a directory (`tools/provingground/scenarios/*.json`): put new scenarios in a new file. At merge time the queue union-merges those two data sets key by key (a real clash of the same key or id still fails and names the file and the other branch); code files such as `internal/scenario/setup.go` are never auto-merged, so merge `origin/main` into your branch yourself when you see another branch touched your file.
 
 `docs/cards.md` is generated and gitignored (TASK-116): it is not committed and nothing regenerates it for you. Run `python3 -I tools/backlog/cards_md.py --write` locally if you want to read it; CI only checks `cards_md.py --check` (the generator runs). If a merge of main reports a conflict in `docs/cards.md` (your branch still edits it), take the deletion: `git rm --cached docs/cards.md` and keep the file out of your commit.
 
-Creating a card: `python3 -I tools/backlog/new_task.py "<card>: <what>" --card <card> --owns <path> --component <c> --kind <k> [-l <track|tier|modifier>] [--priority medium] [--assignee credit-runner] [--size M] (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-N] [--verify live]`. `--component` and `--kind` are required (an old call without them stops with the allowed values); an unknown or retired label is refused. Fidelity cards: map docs/research/fidelity-cards.md. Dependencies are the `dependencies:` key, never a label.
+Creating a card: `python3 -I tools/backlog/new_task.py "<card>: <what>" --card <card> --owns <path> --component <c> --kind <k> [-l <track|tier|modifier>] [--priority medium] [--assignee credit-runner] (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-N] [--verify live]`. `--component` and `--kind` are required (an old call without them stops with the allowed values); an unknown or retired label is refused. Fidelity cards: map docs/research/fidelity-cards.md. Dependencies are the `dependencies:` key, never a label.
 
 ## Milestones: one per initiative
 
@@ -281,7 +278,7 @@ MCP does nothing the CLI cannot do (same code, same file edits, same churn) and 
 
 ### The create wrapper
 
-`python3 -I tools/backlog/new_task.py "<card>: <what>" --card <card> --owns <path> --component <c> --kind <k> [--owns ..] [--exclusive ..] [--contracts ..] [-l <label>] [-s Proposed] [--priority medium] [--assignee ..] [--size M] [--ac ".."] [-d ".."]` runs `backlog task create`, inserts `card`, `owns`, `exclusive`, `contracts` before the closing `---` of the new file and runs `check.py`. `--card` and `--owns` are required. Tests: `python3 -I tools/backlog/test_new_task.py` (a fake CLI) and one live run against a scratch repo (V: the new file passed check.py with 0 findings).
+`python3 -I tools/backlog/new_task.py "<card>: <what>" --card <card> --owns <path> --component <c> --kind <k> [--owns ..] [--exclusive ..] [--contracts ..] [-l <label>] [-s Proposed] [--priority medium] [--assignee ..] [--ac ".."] [-d ".."]` runs `backlog task create`, inserts `card`, `owns`, `exclusive`, `contracts` before the closing `---` of the new file and runs `check.py`. `--card` and `--owns` are required. Tests: `python3 -I tools/backlog/test_new_task.py` (a fake CLI) and one live run against a scratch repo (V: the new file passed check.py with 0 findings).
 
 ## Agent instructions
 

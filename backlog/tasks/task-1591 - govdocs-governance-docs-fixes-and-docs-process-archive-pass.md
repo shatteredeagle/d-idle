@@ -1,10 +1,11 @@
 ---
 id: TASK-1591
 title: 'govdocs: governance docs fixes and docs/process archive pass'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T01:11:00Z'
+updated_date: '2026-12-04T01:39:00Z'
 labels:
   - docs
   - chore
