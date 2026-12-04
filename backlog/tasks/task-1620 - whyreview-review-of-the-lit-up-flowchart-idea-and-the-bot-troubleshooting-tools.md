@@ -1,10 +1,13 @@
 ---
 id: TASK-1620
-title: 'whyreview: review of the lit-up flowchart idea and the bot troubleshooting tools'
-status: Proposed
+title: >-
+  whyreview: review of the lit-up flowchart idea and the bot troubleshooting
+  tools
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T13:55:00Z'
+updated_date: '2026-12-04T14:25:00Z'
 labels:
   - docs
   - research
