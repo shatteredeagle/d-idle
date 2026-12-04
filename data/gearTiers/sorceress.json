@@ -1,8 +1,8 @@
 {
  "version": "didle.geartiers/1",
  "class": "Sorceress",
- "source": "V: docs/research/fixed-loadouts-2026-12-02.md (read from the 1.14d tables there, not re-read in this card)",
- "note": "Fixed Normal gear tiers. quality 0 is the code's normal quality. Only items whose code the research doc tags V; named finds, runewords and rings that no give verb can fix by base code are listed in gaps, not worn.",
+ "source": "V: docs/research/fixed-loadouts-rev3-2026-12-04.md (rev 3 items) with the kit of rev 1 kept; card sorcheld",
+ "note": "Rev 3 proposal for data/gearTiers/sorceress.json. Strength is 10 until clvl 30 (23 at 30), so body armor, Skull Cap, Heavy Boots and Belt(M) are empty or white-free by design until T30. Only deterministic-by-base items; quality 7 = unique, 5 = set.",
  "tiers": {
   "T10": {
    "clvl": 10,
@@ -10,12 +10,8 @@
     {
      "slot": "rhand",
      "code": "sst",
-     "name": "Short Staff"
-    },
-    {
-     "slot": "torso",
-     "code": "lea",
-     "name": "Leather Armor"
+     "name": "Bane Ash",
+     "quality": 7
     },
     {
      "slot": "head",
@@ -25,20 +21,27 @@
     {
      "slot": "gloves",
      "code": "lgl",
-     "name": "Gloves (L)"
+     "name": "The Hand of Broc",
+     "quality": 7
     },
     {
      "slot": "feet",
      "code": "lbt",
-     "name": "Leather Boots"
+     "name": "Hotspur",
+     "quality": 7
     },
     {
      "slot": "belt",
      "code": "lbl",
-     "name": "Sash"
+     "name": "Lenyms Cord",
+     "quality": 7
     }
    ],
-   "gaps": [],
+   "gaps": [
+    "Body armor: empty, strength 10 (Quilted needs 12)",
+    "Rings and amulet (Nagelring, Manald Heal, Angelic Halo/Wings, Nokozan Relic, Eye of Etlich): several uniques/sets share the base code, a give by code is not deterministic; wait for a fork verb that gives a named unique/set item (index).",
+    "Merc hire (Id 6 Prayer from Act 2) and merc gear: no verb gives or equips merc gear; whites only, later"
+   ],
    "kit": [
     {
      "code": "yps",
@@ -57,37 +60,38 @@
    "items": [
     {
      "slot": "rhand",
-     "code": "cst",
-     "name": "Gnarled Staff"
-    },
-    {
-     "slot": "torso",
-     "code": "hla",
-     "name": "Hard Leather"
+     "code": "sst",
+     "name": "Bane Ash",
+     "quality": 7
     },
     {
      "slot": "head",
-     "code": "skp",
-     "name": "Skull Cap"
+     "code": "cap",
+     "name": "Cap"
     },
     {
      "slot": "gloves",
      "code": "lgl",
-     "name": "Gloves (L)"
+     "name": "Death's Hand",
+     "quality": 5
     },
     {
      "slot": "feet",
      "code": "lbt",
-     "name": "Leather Boots"
+     "name": "Hotspur",
+     "quality": 7
     },
     {
      "slot": "belt",
-     "code": "vbl",
-     "name": "Light Belt"
+     "code": "lbl",
+     "name": "Lenyms Cord",
+     "quality": 7
     }
    ],
    "gaps": [
-    "Tarnhelm (unique skp) and Eye of Etlich amulet: not shown deterministic by base code, white skp worn, no amulet"
+    "Body armor: empty, strength 10",
+    "Rings and amulet (Nagelring, Manald Heal, Angelic Halo/Wings, Nokozan Relic, Eye of Etlich): several uniques/sets share the base code, a give by code is not deterministic; wait for a fork verb that gives a named unique/set item (index).",
+    "Merc hire (Id 6 Prayer from Act 2) and merc gear: no verb gives or equips merc gear; whites only, later"
    ],
    "kit": [
     {
@@ -107,38 +111,38 @@
    "items": [
     {
      "slot": "rhand",
-     "code": "bst",
-     "name": "Battle Staff"
-    },
-    {
-     "slot": "torso",
-     "code": "hla",
-     "name": "Hard Leather"
+     "code": "cst",
+     "name": "Lazarus Spire",
+     "quality": 7
     },
     {
      "slot": "head",
-     "code": "skp",
-     "name": "Skull Cap"
+     "code": "cap",
+     "name": "Cap"
     },
     {
      "slot": "gloves",
      "code": "vgl",
-     "name": "Heavy Gloves"
+     "name": "Bloodfist",
+     "quality": 7
     },
     {
      "slot": "feet",
      "code": "lbt",
-     "name": "Leather Boots"
+     "name": "Hotspur",
+     "quality": 7
     },
     {
      "slot": "belt",
-     "code": "vbl",
-     "name": "Light Belt"
+     "code": "lbl",
+     "name": "Lenyms Cord",
+     "quality": 7
     }
    ],
    "gaps": [
-    "Stealth runeword in the hard leather (fork gap)",
-    "Tarnhelm, Eye of Etlich, Manald Heal ring: left out"
+    "Body armor: empty, strength 10",
+    "Rings and amulet (Nagelring, Manald Heal, Angelic Halo/Wings, Nokozan Relic, Eye of Etlich): several uniques/sets share the base code, a give by code is not deterministic; wait for a fork verb that gives a named unique/set item (index).",
+    "Merc hire (Id 6 Prayer from Act 2) and merc gear: no verb gives or equips merc gear; whites only, later"
    ],
    "kit": [
     {
@@ -158,39 +162,46 @@
    "items": [
     {
      "slot": "rhand",
-     "code": "wst",
-     "name": "War Staff"
-    },
-    {
-     "slot": "torso",
-     "code": "hla",
-     "name": "Hard Leather"
+     "code": "cst",
+     "name": "Lazarus Spire",
+     "quality": 7
     },
     {
      "slot": "head",
      "code": "skp",
-     "name": "Skull Cap"
+     "name": "Tarnhelm",
+     "quality": 7
+    },
+    {
+     "slot": "torso",
+     "code": "lea",
+     "name": "Blinkbats Form",
+     "quality": 7
     },
     {
      "slot": "gloves",
      "code": "vgl",
-     "name": "Heavy Gloves"
+     "name": "Bloodfist",
+     "quality": 7
     },
     {
      "slot": "feet",
-     "code": "vbt",
-     "name": "Heavy Boots"
+     "code": "lbt",
+     "name": "Hotspur",
+     "quality": 7
     },
     {
      "slot": "belt",
-     "code": "vbl",
-     "name": "Light Belt"
+     "code": "lbl",
+     "name": "Lenyms Cord",
+     "quality": 7
     }
    ],
    "gaps": [
-    "Stealth runeword in the hard leather (fork gap)",
-    "Tarnhelm, Eye of Etlich, Manald Heal ring: left out",
-    "Merc gear: no verb (fork gap)"
+    "Belt(M) 12 slots needs strength 25 (plan has 23): 8-slot Sash kept",
+    "Stealth runeword (Tal+Eth) in a 2-socket body armor: later, no verb makes a runeword (Blinkbats Form is worn instead; Stealth needs str 20 and a 2-socket hla)",
+    "Rings and amulet (Nagelring, Manald Heal, Angelic Halo/Wings, Nokozan Relic, Eye of Etlich): several uniques/sets share the base code, a give by code is not deterministic; wait for a fork verb that gives a named unique/set item (index).",
+    "Merc hire (Id 6 Prayer from Act 2) and merc gear: no verb gives or equips merc gear; whites only, later"
    ],
    "kit": [
     {
