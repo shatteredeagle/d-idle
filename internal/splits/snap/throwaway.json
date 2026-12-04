@@ -1,5 +1,7 @@
 {
  "note": "Restore is allowed only for these throwaway test characters (the private agent rules list) on these hidden instances. i0 opens a window on the owner's desktop and is never allowed.",
  "characters": ["Testy", "Botty", "Navi", "Combi", "Towni", "Booti", "Multi", "Palli", "Palli2", "Necki", "Amazi", "Druki", "Assi", "Barby"],
- "instances": ["i1", "i2", "i3", "i4", "i5"]
+ "instances": ["i1", "i2", "i3", "i4", "i5"],
+ "prefixes": ["Pg"],
+ "lab_target": "lab"
 }
