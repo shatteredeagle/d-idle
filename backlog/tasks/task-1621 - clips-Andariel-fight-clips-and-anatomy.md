@@ -1,10 +1,11 @@
 ---
 id: TASK-1621
 title: 'clips: Andariel fight clips and anatomy'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T14:01:00Z'
+updated_date: '2026-12-04T23:46:00Z'
 labels:
   - d2d
   - d2d-measure
@@ -28,7 +29,6 @@ owns:
   - "tools/clips/encode.py"
   - "tools/clips/encode2.py"
 contracts: []
-updated_date: '2026-12-04 18:51'
 ---
 
 ## Description
@@ -42,4 +42,3 @@ Why: the owner asked why clvl about 20 seems needed for Andariel (monster level 
 - [x] #1 Eight Andariel fight clips (Paladin and Sorceress, clvl 14/16/18/20) exist under the lab clips dir with index.md
 - [x] #2 docs/research/andariel-fight-anatomy-2026-12-04.md answers squishy vs damage vs other with numbers, V/S/U tagged
 <!-- AC:END -->
-
