@@ -626,6 +626,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [noareameasure.md](noareameasure.md): noareameasure: XP per area, the picker's excluded set and the kit at the Gate 2 seed 13 block (status: corrected 2026-11-04 per the SME review (docs/noareacards2.md): section 5 band 5.08% (not 1.95%), Cave 2...)
 - [npc-skip.md](npc-skip.md): NPC greeting skip (internal/town/skip.go, cmd/npcprobe)
 - [npc.md](npc.md): NPC interaction (town/npc.go, cmd/d2bot/task.go)
+- [official-rows.md](official-rows.md): Certification rows (`official.*`) (status: current (card officialrows, 2026-12-04). Code: `internal/scenario/official*.go`,...)
 - [onboarding-slice-a.md](onboarding-slice-a.md): Onboarding slice A: setup stepper, go-ahead and access (status: Audience: developers (setup stepper design). Players: read standalone-quickstart.md, the one player guide....)
 - [onboarding-tour.md](onboarding-tour.md): Onboarding tour, Help sheet and Now line (TASK-48) (status: Audience: developers (tour and Help sheet design). Players: read standalone-quickstart.md, the one player...)
 - [onboarding.md](onboarding.md): Onboarding on /watch: welcome card, first 30 minutes, reconnect banners (status: Audience: developers of the first-minutes screen. Players: read standalone-quickstart.md, the one player...)
