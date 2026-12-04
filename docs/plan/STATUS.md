@@ -88,7 +88,6 @@
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
-| orphanfix | proposed | - | `cmd/didlebundle/`<br>`cmd/d2dview/`<br>`internal/d2denv/`<br>`docs/standalone-bundle.md` | - |
 | palproof5 | proposed | - | `tools/provingground/`<br>`docs/probes/` | - |
 | sorcenergy2 | queued | - | `internal/plandata/`<br>`internal/resource/manaheavy_test.go`<br>`tools/provingground/scenarios/loadout-energy.json`<br>`docs/plan/data/potions-belt.json`<br>`docs/research/build-catalog-2026-11-30.md`<br>`docs/sorcnormal30.md`<br>`tools/provingground/golden/`<br>`internal/leveler/early_test.go` | - |
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
@@ -196,6 +195,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 85759d28a 12-03 19:05 `Merge agent/cardparse: cardparse: status.py frontmatter skips dash lines of scalar keys` (cardparse)
 - 47c2a4091 12-03 18:21 `Merge agent/thrashfix: Merge branch 'main' into thrashfix` (thrashfix)
 - db813b6ef 12-03 18:20 `Merge branch 'main' into thrashfix` (-)
 - 2341d25da 12-03 18:15 `Merge agent/orphanfix: Merge branch 'main' into orphanfix` (orphanfix)
@@ -205,5 +205,4 @@
 - 2f180c738 12-03 18:11 `Merge agent/pallheld: Merge branch 'main' into pallheld` (pallheld)
 - a5bd11f2b 12-03 18:10 `Merge branch 'main' into pallheld` (-)
 - f24400d1d 12-03 17:55 `Merge agent/andyfix2: Merge branch 'main' into andyfix2` (andyfix2)
-- 7773941c9 12-03 17:53 `Merge branch 'main' into andyfix2` (-)
 <!-- statusgen:end -->

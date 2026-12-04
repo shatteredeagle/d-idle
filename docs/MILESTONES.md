@@ -43,7 +43,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-03 | 0 | - |
 | m-21 Bot core and arbiter | 137 | 123 | 0 | 0 | 7 | 0 | 4 | 90% | 2026-12-03 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-23 Lab ops and tooling | 18 | 17 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-03 | 3 | TASK-745 mgonejob |
-| m-24 Research and reviews | 60 | 55 | 0 | 0 | 1 | 0 | 3 | 92% | 2026-12-03 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1517 orphanfix |
+| m-24 Research and reviews | 60 | 55 | 0 | 0 | 2 | 0 | 2 | 92% | 2026-12-03 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus |
 | m-26 Skill proof | 52 | 25 | 0 | 2 | 2 | 0 | 23 | 48% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
 | m-12 Sandboxes and autodeploy | 29 | 28 | 0 | 0 | 0 | 0 | 1 | 97% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-15 Town and economy | 58 | 49 | 0 | 0 | 1 | 0 | 4 | 84% | 2026-12-02 | 15 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
@@ -57,7 +57,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |
-| m-10 Backlog and merge tooling | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-03 | 0 | - |
+| m-10 Backlog and merge tooling | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-04 | 0 | - |
 | m-8 Fork and upstream sync | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-01 | 0 | - |
 | m-7 Item generator fidelity | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |
 | m-9 Dark ledger closeout | 36 | 36 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |
