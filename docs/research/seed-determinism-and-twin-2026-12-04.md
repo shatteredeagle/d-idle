@@ -5,7 +5,7 @@
 ## 1. Answer
 
 1. **A seed fixes the world, not the run.** With the same seed, the same bot binary and the same engine commit, no two runs were ever identical through the Andariel split on Orion (0 of 36 pairs) and almost none on the M4 (2 of 55 pairs, 3.6 percent; 0 of 15 with one Go thread). Every pair of runs sends the same commands for a while and then leaves the common path: after about 13 virtual minutes on the quiet M4 (median tick 20,033; V `pal-m4`), after about 53 virtual seconds on loaded Orion (median tick 1,327, minimum 100; V `pal-orion`). A seed is a control for the map, the monster layout and the first minutes, not for the trajectory.
-2. **The outcome class mostly repeats; the number never does.** Row A (Paladin T18, Andariel, seed 600): the boss died in 11 of 11 M4 runs and 9 of 9 valid Orion runs; kill minute 18.1 (sd 2.5) on the M4, 17.9 (sd 3.2) on Orion, kills 163 to 269, potions 7 to 23, deaths 0. Row B (Sorceress, fixed 15 virtual minute window): the same 92 kills, 16 potions and xp in 11 of 11 M4 runs, and the first Orion run gives the same numbers.
+2. **The outcome class mostly repeats; the number never does.** Row A (Paladin T18, Andariel, seed 600): the boss died in 11 of 11 M4 runs and 9 of 9 valid Orion runs; kill minute 18.1 (sd 2.5) on the M4, 17.9 (sd 3.2) on Orion, kills 163 to 269, potions 7 to 23, deaths 0. Row B (Sorceress, fixed 15 virtual minute window): the same 92 kills, 0 deaths, 16 potions and the same xp in 22 of 22 runs (11 on each host, x86_64 and arm64), 21 of 22 with the same decision signature.
 3. **But a row near the middle flips under one seed.** Seeds 610 and 611 of row A (4 runs each on the M4): Andariel dead in 3 of 4 and 2 of 4 runs, with kill minutes 16, 34, 35 and 25, 39; seeds 600 and 612 gave 11 of 11 and 4 of 4. Same seed, same code: success, failure and a 2 times slower success. That is the nav-sweep flip the owner saw, reproduced with no host change.
 4. **Acceleration changes decisions, not only speed.** Real time on the M4 (lab engine without lockstep): the Paladin reaches Andariel in 2 of 3 runs (minute 21 and 22, inside the accelerated range 15 to 23) and loops on the Countess tower in the third; the Sorceress hangs in the Act 2 town ("npc not found", 3 of 4 runs, 0 of 11 accelerated). Per game minute the real-time bot sends 25 to 30 percent fewer moves, casts and kills (67 against 90 moves, 8 against 12 casts, 8.5 against 12.2 kills a minute): in lockstep the bot's own thinking time costs no game time, in real time it does (S: a read cycle is about 100 ms). This is a latency effect, not a clock read, so a virtual clock does not remove it.
 5. **What the rules should assume.** Treat one run as one draw from the seed's own outcome distribution. For the 8-of-10 rule on fresh seeds with one attempt each the binomial math is correct as it stands (seed heterogeneity and run noise are both inside the draw). Re-running a seed is not a replay and not an independent sample either: n_eff lies between 1 and n. A paired A/B on the same seeds pairs only the map: two runs of the same arm disagree on 0 to 67 percent of seeds (S, rows above; mean 0.29 over the four seeds), so 8 paired seeds need 7 discordant ones in one direction to mean anything, and an A/A run on the same seeds should be part of every A/B.
@@ -54,9 +54,9 @@ Two of four seeds are mixed, so a seed does not decide the verdict. S: mean same
 | host | runs | at age 15: kills / deaths / potions / xp | identical decision signature | first action divergence (median) |
 |---|---|---|---|---|
 | M4 | 11 | 92 / 0 / 16 / 596,804 in 11 of 11 | 10 of 11 (one run has one extra event) | tick 1,534 to 1,654, one 3-tick step |
-| Orion | ORIONSORC | ORIONSORCNUM | ORIONSORCSIG | ORIONSORCDIV |
+| Orion (load 36 to 76) | 11 | 92 / 0 / 16 / 596,804 in 11 of 11 | 11 of 11 | tick 1,510 (1,380 to 22,540; one pair of Orion runs agrees to the end of the window) |
 
-The macro result of this window is exactly reproducible (also across x86_64 Linux and arm64 macOS: S, the first Orion run equals the M4 numbers), while the command stream is not: the runs differ by one 3-tick step at tick 1,534 to 1,654 and by nothing that reaches the minute totals. A window whose outcome is dominated by the map reproduces; row A, whose result depends on a long fight sequence with retreats and potion draws, does not.
+The macro result of this window is exactly reproducible (V: 22 of 22 runs, also across x86_64 Linux and arm64 macOS), while the command stream is not: pairs differ by one 3-tick step or one move at tick 1,380 to 1,654 (an Orion run against an M4 run: tick 1,318) and by nothing that reaches the minute totals. Only 1 of 55 Orion pairs and 0 of 55 M4 pairs agree through the whole window. A window whose outcome is dominated by the map reproduces; row A, whose result depends on a long fight sequence with retreats and potion draws, does not.
 
 ### 3.4 Where the divergence starts (S; U for the line)
 
@@ -125,10 +125,149 @@ Not found in code and therefore the weakest part of the table: what makes two ru
 - No fully bit-identical pair was ever produced, so "same seed gives the same outcome" was never reproduced to the byte even on the quiet host; a replay mode of d2d that removes wall threads (docs/d2d-replay.md) is the only route to that and was not tried.
 - The root cause of the first divergence was not isolated (section 3.4).
 - Three real-time Sorceress runs were cut by me at 25 to 30 wall minutes (stuck loop already proven); real-time Paladin run 1 hit the 50 wall minute cap. The `virtual_min` budget is not enforced on a real-time run (a run with `age` 31 was still going): V from the Sorceress runs.
-- Orion could take only 1 to 3 of its 7 slots; the second class has fewer Orion runs than the brief asked (see table).
+- Orion could take only 1 to 3 of its 7 slots for most of the afternoon (the other agents held slots 0 to 3), so the Orion batches ran 1 to 3 at a time with load 36 to 83; both classes still reached 9 (Paladin) and 11 (Sorceress) valid runs.
+- The first M4 Sorceress batch (11 runs) started from the clone that had already killed Andariel and was discarded; it is not in the table.
 - A twin on the shipping bundle engine was not run (it is the owner's soak binary).
 - The hosts differ in architecture and engine build; the Sorceress result being equal across them (92 kills, 16 potions) is the one cross-host V; for row A only the outcome class is comparable.
 
 ## 8. Raw table (V; one row per run; `wall_s` is the run's own seconds, `load` the host load1 at its end)
 
-RAWTABLE
+**Row A, Paladin seed 600, M4 (accelerated, quiet)**
+
+| run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pal-m4-00 | dead (`boss run killed`) | 15 | 188 | 0 | 13 | 20 | 34 | 7.37 | 161 | ccdf96f418 |
+| pal-m4-01 | dead (`boss run killed`) | 17 | 207 | 0 | 11 | 20 | 42 | 6.70 | 167 | 10aba0d65a |
+| pal-m4-02 | dead (`boss run killed`) | 18 | 220 | 0 | 11 | 20 | 45 | 6.40 | 167 | b4bb8dd576 |
+| pal-m4-03 | dead (`boss run killed`) | 16 | 206 | 0 | 12 | 20 | 40 | 6.14 | 152 | 823e4cde38 |
+| pal-m4-04 | dead (`boss run killed`) | 18 | 211 | 0 | 9 | 20 | 43 | 6.37 | 163 | cba5196470 |
+| pal-m4-05 | dead (`boss run killed`) | 18 | 215 | 0 | 13 | 20 | 43 | 5.99 | 175 | 65e275af0f |
+| pal-m4-06 | dead (quest done, no `killed` line) | 16 | 199 | 0 | 13 | 20 | 45 | 6.71 | 150 | c4c13cb42f |
+| pal-m4-07 | dead (`boss run killed`) | 23 | 267 | 0 | 21 | 20 | 58 | 5.70 | 235 | 5e55664cd5 |
+| pal-m4-08 | dead (`boss run killed`) | 18 | 220 | 0 | 11 | 20 | 46 | 5.68 | 167 | b4bb8dd576 |
+| pal-m4-09 | dead (`boss run killed`) | 23 | 266 | 0 | 21 | 20 | 57 | 4.04 | 236 | 4583350190 |
+| pal-m4-10 | dead (`boss run killed`) | 17 | 207 | 0 | 11 | 20 | 42 | 4.50 | 167 | 10aba0d65a |
+
+**Row A, Paladin seed 600, Orion (accelerated, loaded); valid runs**
+
+| run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pal-orion-00 | dead (`boss run killed`) | 26 | 269 | 0 | 23 | 20 | 431 | 54.83 | 250 | 4785277cff |
+| pal-orion-01 | dead (`boss run killed`) | 17 | 184 | 0 | 7 | 20 | 226 | 53.80 | 142 | 576c3e3831 |
+| pal-orion-02 | dead (`boss run killed`) | 18 | 203 | 0 | 19 | 20 | 322 | 57.31 | 168 | fdd7c0b69d |
+| pal-orion-04 | dead (`boss run killed`) | 17 | 188 | 0 | 9 | 20 | 330 | 60.54 | 147 | 37dafb8d38 |
+| pal-orion-05 | dead (`boss run killed`) | 18 | 202 | 0 | 11 | 20 | 310 | 58.66 | 160 | e957828e8b |
+| pal-orion-07 | dead (`boss run killed`) | 18 | 178 | 0 | 9 | 20 | 144 | 38.48 | 152 | ed92d13a92 |
+| pal-orion-08 | dead (`boss run killed`) | 18 | 163 | 0 | 7 | 20 | 134 | 38.60 | 156 | 16ef287244 |
+| pal-orion-09 | dead (`boss run killed`) | 13 | 178 | 0 | 9 | 20 | 159 | 45.91 | 137 | 4a9539f3a4 |
+| pal-orion-10 | dead (`boss run killed`) | 16 | 177 | 0 | 7 | 20 | 326 | 37.75 | 140 | 4476a335e2 |
+
+**Orion voids (not counted)**
+
+| run | status | reason |
+|---|---|---|
+| pal-orion-03 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
+| pal-orion-06 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
+| pal-orion-08 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
+| pal-orion-09 (first pass) | BLOCKED | no result written (slot or runner failed: exit status 124) |
+| pal-orion-03 (rerun) | BLOCKED | seeding: context deadline exceeded (read unix @->/home/jesse/d2d-lab/slots/1/d2d.sock: i/o timeout) |
+| pal-orion-06 (rerun) | BLOCKED | seeding: context deadline exceeded (read unix @->/home/jesse/d2d-lab/slots/1/d2d.sock: i/o timeout) |
+
+**Row A, M4, one Go thread (`GOMAXPROCS=1`)**
+
+| run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pal-m4g-01 | dead (`boss run killed`) | 17 | 204 | 0 | 12 | 20 | 52 | 9.89 | 169 | 008caa5190 |
+| pal-m4g-02 | dead (`boss run killed`) | 16 | 187 | 0 | 13 | 20 | 48 | 10.15 | 162 | 75a7cb2b66 |
+| pal-m4g-03 | dead (`boss run killed`) | 17 | 220 | 0 | 10 | 20 | 52 | 10.65 | 165 | 15d2261193 |
+| pal-m4g-04 | dead (`boss run killed`) | 17 | 202 | 0 | 11 | 20 | 53 | 11.48 | 169 | 53e16b0e42 |
+| pal-m4g-05 | dead (`boss run killed`) | 17 | 204 | 0 | 9 | 20 | 59 | 14.91 | 165 | 4097b2e28d |
+| pal-m4g-06 | dead (`boss run killed`) | 17 | 222 | 0 | 8 | 20 | 59 | 13.96 | 159 | ee70e23c25 |
+
+**Row A, M4, journal checkpoint every 25 ticks**
+
+| run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pal-m4f-01 | dead (`boss run killed`) | 17 | 207 | 0 | 10 | 20 | 47 | 15.51 | 166 | 9e9839539c |
+| pal-m4f-02 | no split (RED) | - | - | - | - | - | 129 | 10.61 | 440 | b31a5e38fc |
+| pal-m4f-03 | dead (`boss run killed`) | 20 | 251 | 0 | 16 | 20 | 58 | 11.51 | 192 | 68760b9fab |
+| pal-m4f-04 | dead (`boss run killed`) | 15 | 190 | 0 | 13 | 20 | 45 | 9.93 | 154 | 65fc6e6dbe |
+| pal-m4f-05 | no split (RED) | - | - | - | - | - | 130 | 10.35 | 499 | b58caa4460 |
+| pal-m4f-06 | dead (`boss run killed`) | 36 | 464 | 0 | 38 | 20 | 106 | 10.35 | 375 | b3228ea505 |
+
+**Row A, M4, seed 610**
+
+| run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pal-m4s610-01 | dead (quest done, no `killed` line) | 16 | 172 | 0 | 12 | 20 | 45 | 12.03 | 151 | fe6c17465c |
+| pal-m4s610-02 | dead (`boss run killed`) | 34 | 404 | 0 | 32 | 20 | 95 | 9.62 | 346 | 68dd40e117 |
+| pal-m4s610-03 | dead (`boss run killed`) | 35 | 360 | 0 | 32 | 20 | 98 | 8.42 | 354 | 29a416f8e9 |
+| pal-m4s610-04 | no split (RED) | - | - | - | - | - | 150 | 21.03 | 443 | dbe9083f73 |
+
+**Row A, M4, seed 611**
+
+| run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pal-m4s611-01 | no split (RED) | - | - | - | - | - | 170 | 13.45 | 248 | 4768aa4d21 |
+| pal-m4s611-02 | dead (`boss run killed`) | 25 | 211 | 0 | 12 | 20 | 161 | 13.45 | 163 | 7d1cad481a |
+| pal-m4s611-03 | dead (quest done, no `killed` line) | 39 | 389 | 0 | 44 | 20 | 164 | 10.42 | 423 | 3236e6f205 |
+| pal-m4s611-04 | no split (RED) | - | - | - | - | - | 182 | 10.54 | 224 | bf35401d88 |
+
+**Row A, M4, seed 612**
+
+| run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pal-m4s612-01 | dead (`boss run killed`) | 25 | 282 | 0 | 16 | 20 | 70 | 9.33 | 243 | 4c345dca03 |
+| pal-m4s612-02 | dead (`boss run killed`) | 25 | 282 | 0 | 16 | 20 | 70 | 9.33 | 243 | 4c345dca03 |
+| pal-m4s612-03 | dead (`boss run killed`) | 16 | 196 | 0 | 5 | 20 | 48 | 8.86 | 160 | 0b63b123a1 |
+| pal-m4s612-04 | dead (`boss run killed`) | 16 | 216 | 0 | 5 | 20 | 49 | 8.86 | 157 | c1daeab903 |
+
+**Row A, M4, REAL TIME (no lockstep), seed 600**
+
+| run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pal-m4rt-01 | no split (RED) | - | - | - | - | - | 3008 | 22.41 | 310 | 75f4c33284 |
+| pal-m4rt-02 | dead (`boss run killed`) | 21 | 161 | 0 | 12 | 20 | 1293 | 5.02 | 199 | 5fb49a59be |
+| pal-m4rt-03 | dead (`boss run killed`) | 22 | 203 | 0 | 14 | 20 | 1362 | 27.34 | 209 | b884b1305a |
+
+**Row B, Sorceress seed 601, 15 virtual minute window, M4**
+
+| run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
+|---|---|---|---|---|---|---|---|---|---|---|
+| sorc-m4-00 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 53 | 4.96 | 92 | 12c0585920 |
+| sorc-m4-01 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 53 | 4.96 | 92 | 12c0585920 |
+| sorc-m4-02 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 53 | 5.01 | 93 | d4d3b657be |
+| sorc-m4-03 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 54 | 5.01 | 92 | 12c0585920 |
+| sorc-m4-04 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 53 | 8.13 | 92 | 12c0585920 |
+| sorc-m4-05 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 53 | 8.13 | 92 | 12c0585920 |
+| sorc-m4-06 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 53 | 6.76 | 92 | 12c0585920 |
+| sorc-m4-07 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 53 | 6.76 | 92 | 12c0585920 |
+| sorc-m4-08 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 53 | 6.99 | 92 | 12c0585920 |
+| sorc-m4-09 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 53 | 6.99 | 92 | 12c0585920 |
+| sorc-m4-10 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 48 | 4.88 | 92 | 12c0585920 |
+
+**Row B, Sorceress seed 601, 15 virtual minute window, Orion**
+
+| run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
+|---|---|---|---|---|---|---|---|---|---|---|
+| sorc-orion-00 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 188 | 36.56 | 92 | 12c0585920 |
+| sorc-orion-01 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 187 | 38.28 | 92 | 12c0585920 |
+| sorc-orion-02 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 788 | 75.58 | 92 | 12c0585920 |
+| sorc-orion-03 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 460 | 38.85 | 92 | 12c0585920 |
+| sorc-orion-04 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 174 | 37.54 | 92 | 12c0585920 |
+| sorc-orion-05 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 208 | 38.99 | 92 | 12c0585920 |
+| sorc-orion-06 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 250 | 39.48 | 92 | 12c0585920 |
+| sorc-orion-07 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 175 | 36.60 | 92 | 12c0585920 |
+| sorc-orion-08 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 235 | 50.19 | 92 | 12c0585920 |
+| sorc-orion-09 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 194 | 36.88 | 92 | 12c0585920 |
+| sorc-orion-10 | age 15 xp 596804 area 42 | 15 | 92 | 0 | 16 | 20 | 184 | 39.71 | 92 | 12c0585920 |
+
+**Row B, Sorceress seed 601, M4, REAL TIME (runs 1, 2, 4 stuck in the Act 2 town: no age-15 minute line; 1, 2, 4 cut by me at 25 to 30 wall minutes)**
+
+| run | outcome | split min | kills | deaths | potions | clvl | wall s | load1 | decision events | decision signature |
+|---|---|---|---|---|---|---|---|---|---|---|
+| sorc-m4rt-01 | no split (BLOCKED) | - | - | - | - | - | 1502 | - | 591 | 5dafac44ce |
+| sorc-m4rt-02 | no split (BLOCKED) | - | - | - | - | - | 1502 | - | 517 | 5201007546 |
+| sorc-m4rt-03 | age 15 xp 596977 area 40 | 15 | 105 | 0 | 17 | 20 | - | - | 94 | 1d7bcfb9e4 |
+| sorc-m4rt-04 | no split (BLOCKED) | - | - | - | - | - | 1601 | - | 593 | 6ac59d219d |
+
