@@ -76,6 +76,7 @@ done
 [ -n "$sc" ] && [ -z "$hasdir" ] && args+=(-dir "$ML/sc/$sc")
 if [ "$kind" = run ] && [ -z "$haspar" ]; then args+=(-parallel "$cap"); fi
 
+export D2SCEN_SNAP_ROOT=${D2SCEN_SNAP_ROOT:-$RUN/snaps} # split snapshots per job (a shared root says "exists already" and stops the next run at once)
 export PG_DIR=$ML/pg PG_D2D_BIN=${PG_D2D_BIN:-$ML/engine/d2d.lab} PG_DATA=$ML/data PG_HERO_CORPUS=${PG_HERO_CORPUS:-$ML/corpus}
 export D2D_HOST_ROLE=$role D2D_PROCS_DIR=$ML/procs D2D_SLOTS=$cap D2D_AGENT=maclab-$job PG_MIN_MB=${PG_MIN_MB:-0}
 [ "$memgb" -lt 16 ] || :

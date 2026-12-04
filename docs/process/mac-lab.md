@@ -1,0 +1,36 @@
+# Mac lab: run Proving Ground jobs on the Mac minis (card maclab, 2026-12-04)
+
+> status: current. Owner decision 2026-12-04: the testing lab (Proving Ground, boss arena, staged-tier chains, nightly lab runs; not the builders) runs on the Mac minis so the worker host is free for the owner. Plan and measurements: docs/research/mac-lab-fleet-2026-12-04.md. Tags V (measured this run), S, U.
+
+## One page for agents
+
+```
+tools/labmac.sh setup                      # once per host: shims, engine record, dirs on the Mac (V: 9 s)
+tools/labmac.sh sync-corpus                # once, and after a new hero set: hero corpus to ~/maclab/corpus
+tools/labmac.sh run [--host m4|m1] [--ttl S] [--sc ROWSDIR] [--env K=V]... run|bossarena|staged [runner flags]
+tools/labmac.sh status | tail JOB [-f] | cancel JOB | fetch JOB [DEST]
+```
+- `run` checks capacity first (exit 75 = busy, nothing started), mirrors the repo with `labrun` (tree = the worktree you run it from), starts `tools/mac/pg-mac.sh` detached and prints the job id. Runner flags are those of `tools/provingground/run.sh` / `bossarena.sh` / `staged.sh` unchanged; `-out` is set for you.
+- `--sc DIR` copies a local scenario dir (rows that are not in the repo) and passes it as `-dir`. `--env D2SCEN_STOP_AFTER_SPLIT=andariel` ends a boss row after the split so `results.json` is written (otherwise the hero keeps playing until the ttl).
+- Results stay on the Mac in `~/maclab/runs/JOB/` (RUN.txt names engine, sha and bot tree; `out/`, `log`); `fetch` copies them to `provingground-out/mac-JOB`. Runs older than 7 days (`MACLAB_KEEP_DAYS`) are deleted at the next job start.
+- Examples: `tools/labmac.sh run --sc rows run -id loadout.pallheld-t18 -class Paladin -parallel 3` | `tools/labmac.sh run bossarena -class Paladin -axis level -values 15,17 -gear T10 -merc on -attempts 8` | `tools/labmac.sh run staged Paladin 421` (needs `tools/provingground/staged.sh`, card stagedtier).
+- Ledger rows carry host role `mac-m4` / `mac-m1`: never mix them into a Linux stability streak. A lab result names the engine: `~/maclab/engine/ENGINE.txt` (commit and sha256), printed in RUN.txt.
+
+## Slots, admission, limits
+- M4: at most 4 slots; M1 (8 GB, Wi-Fi): 1. `tools/mac/capacity-mac.sh` is the check (read-only): NO (exit 75) when memory free (`memory_pressure`) is below 25 percent or would fall under 15 percent after the new slot (1 GB each), swap used grew by more than 512 MB in 10 minutes, load1 per core is above 2.0, or the slot cap is reached. Resident old swap that does not grow is ignored (coordinator measurement 2026-12-04). `tools/d2dslot.sh` calls it for every slot on macOS; `-parallel` above the cap is clamped.
+- Never stop or touch the soaks (`~/didle-0.1.4`) on either mini. Hidden/lab only, `nice -n 19`, no sudo, no Homebrew.
+- The M1 is for one slot or a small run, not a lab host: check `labmac.sh status --host m1` first.
+
+## What is installed on a Mac (V)
+`~/maclab/{bin,engine,corpus,sc,runs,procs,pg,chains,data}`; `bin/` has the Go `flock` and `setsid` of tools/macshims and a `sha256sum` wrapper; `data` is a link to the read-only game folder; `engine/d2d.lab` is the native lab engine (commit d7e6d7769 of the lab line `rebase-20261130-d7e6d776`, game-only Release build, copied from `~/lab-trial/build/eng-b`, sha256 in ENGINE.txt). No LaunchAgent is installed; no system setting was changed. Jobs are detached by labrun (nohup) and survive the ssh session, not a reboot or a logout.
+
+## Switch for the worker host (Orion)
+`echo 0 > ~/.config/d2lab/slots` on the worker host: `tools/d2dslot.sh run` exits 75 and names this page; running slots finish. `1` allows one slot, deleting the file restores 7; `D2D_SLOTS` in the environment wins. While migrating run there only at nice 19.
+
+## Owner steps (nothing here was run: it needs sudo)
+M1, so unattended runs survive: `sudo pmset -a sleep 0 disksleep 0 displaysleep 10`, `sudo pmset -a autorestart 1`, `sudo pmset -a womp 1`; automatic login for the soak user; a wired adapter if possible. M4 already has `sleep 0`, `autorestart 1`. Both: a reboot without auto-login stops jobs.
+
+## Known gaps
+- `featuresoak-row.sh` uses bash 4 (`exec {fd}>`): not ported. Linux-only Go packages stay on the worker host.
+- Nightly on a Mac (`tools/mac/pg-mac.sh nightly`, ops `PG_NIGHTLY_HOST=macmini`) is U: no night has run there.
+- The macOS CI engine job (fork branch `didle/mac-lab`) is not the engine used here; the native build is (decision 6 of the plan doc).
