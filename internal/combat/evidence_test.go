@@ -1,6 +1,9 @@
 package combat
 
 import (
+	"encoding/json"
+	"os"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -152,5 +155,46 @@ func TestStandKept(t *testing.T) {
 	fallen, zombie := &data.Monster{AI: "Fallen"}, &data.Monster{AI: "Zombie"}
 	if !standKept(1, fallen) || standKept(0, fallen) || standKept(1, zombie) || standKept(1, nil) {
 		t.Fatal("only a stander is kept, and only with the knob on")
+	}
+}
+
+// The evid.missile-dodge scenario asserted `rule=` before `outcome=`; the lab logger writes the attributes sorted, so
+// `outcome=` comes first and the assert could never match (readycombat 2026-12-03). The pattern now takes both orders.
+func TestMissileDodgeScenarioPatternMatchesBothOrders(t *testing.T) {
+	raw, err := os.ReadFile("../../tools/provingground/scenarios/evidence.json")
+	if err != nil {
+		t.Skip(err)
+	}
+	var f struct {
+		Scenarios []struct {
+			ID     string `json:"id"`
+			Assert []struct {
+				Pattern string `json:"pattern"`
+			} `json:"assert"`
+		} `json:"scenarios"`
+	}
+	if err := json.Unmarshal(raw, &f); err != nil {
+		t.Fatal(err)
+	}
+	var re *regexp.Regexp
+	for _, s := range f.Scenarios {
+		if s.ID == "evid.missile-dodge" && len(s.Assert) > 0 {
+			re = regexp.MustCompile(s.Assert[0].Pattern)
+		}
+	}
+	if re == nil {
+		t.Fatal("evid.missile-dodge has no assert")
+	}
+	for _, l := range []string{
+		"combat evidence class=lightning missiles=1 nearest=3 outcome=sidestep rule=missileDodge",
+		"combat evidence rule=missileDodge outcome=held missiles=2",
+		"combat evidence missiles=1 outcome=no-room rule=missileDodge",
+	} {
+		if !re.MatchString(l) {
+			t.Errorf("no match: %s", l)
+		}
+	}
+	if re.MatchString("combat evidence missiles=1 nearest=9 outcome=seen-far rule=missileDodge") {
+		t.Error("a diagnostic outcome counted as acting")
 	}
 }
