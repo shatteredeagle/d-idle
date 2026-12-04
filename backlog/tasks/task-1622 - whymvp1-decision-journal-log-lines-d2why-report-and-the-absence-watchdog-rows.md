@@ -1,10 +1,13 @@
 ---
 id: TASK-1622
-title: 'whymvp1: decision journal log lines, d2why report and the absence watchdog rows'
-status: In Progress
+title: >-
+  whymvp1: decision journal log lines, d2why report and the absence watchdog
+  rows
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T14:21:00Z'
+updated_date: '2026-12-04T15:10:00Z'
 labels:
   - bot
   - feature
