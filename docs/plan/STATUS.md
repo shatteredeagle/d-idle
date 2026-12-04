@@ -197,6 +197,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 962a9abf0 12-03 20:44 `Merge agent/recert: Merge branch 'main' into recert` (recert)
+- 7cc448753 12-03 20:43 `Merge branch 'main' into recert` (-)
 - 264076ff7 12-03 20:41 `Merge agent/splitrestore: Merge branch 'main' into splitrestore` (splitrestore)
 - bdca7fdde 12-03 20:39 `Merge branch 'main' into splitrestore` (-)
 - 18712bae9 12-03 20:33 `Merge remote-tracking branch 'origin/main' into agent/splitrestore` (-)
@@ -205,6 +207,4 @@
 - 57a866b1f 12-03 20:21 `Merge agent/govlabels: govlabels: card owns and result` (govlabels)
 - 10cbd4825 12-03 20:06 `Merge agent/knobrule: Merge branch 'main' into knobrule` (knobrule)
 - a255dd1ce 12-03 20:04 `Merge branch 'main' into knobrule` (-)
-- 63ed97089 12-03 20:01 `Merge agent/governrev: Merge branch 'main' into governrev` (governrev)
-- b94e47751 12-03 20:01 `Merge agent/macresearch: Merge branch 'main' into macresearch` (macresearch)
 <!-- statusgen:end -->
