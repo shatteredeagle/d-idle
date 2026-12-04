@@ -1,0 +1,17 @@
+# Sorceress leveler field choice at clvl 15+ (card sorcfields, 2026-12-04)
+
+> status: current. Tags: V = read or run this session (file, log and command named), S = derived, U = not shown. Follows [act1-leveling-curve-2026-12-04.md](act1-leveling-curve-2026-12-04.md) (owner decision 2026-12-04, "Fire Ball default and field fix").
+
+## 1. Cause (V: lab bot log `sorcheld/out-clone`, Sorceress seed 7, 2,111 game minutes; code read)
+- The Sorceress has no active level plan v3 row (`levelplan-normal.json`, `active: false`), so `Plan.Pick` walks the shared `progression-normal.json` rows: Catacombs 2/3/4 are the only fields that pay at clvl 14 to 18 (entry 13/14/14, leave 17/18/18). Nothing in Act 1 after them has a window past 18.
+- A cleared field stays cleared for the rest of the game (`l.cleared`). After the hero clears Catacombs 4, 3 and 2 (the `farm picker` log at clvl 15 shows `chose 37`, `36`, `35` and then `18`, `7`, `5`, `4`, `18`, `7`...), the XP fallback `pickByXP` takes the best OPEN in-window field, however poor: Crypt, Tamoe Highland, Dark Wood, Stony Field, Black Marsh, Burial Grounds (3 to 70 XP/min against about 600 in the Catacombs).
+- The code path that should send the hero home for a fresh game (`Pick` reports nothing, `target0` returns no target, the slice walks home and starts a fresh game) only fires through the `worthFloor` rule, and that needs the cleared field to be four levels past its window. A Sorceress at clvl 15 to 17 is INSIDE the windows of Crypt (leave 17) and Tamoe (14, plus slack), so the poor field always "fits" and no fresh game starts.
+- Second, smaller cause (V, same log, minutes by guard state at clvl 15 to 20): about a third of the off-road minutes are spent while the route guard is closed for a thin kit (`0 mana potions < 2 (caster)`): the Minor Mana Potions run out in the Catacombs, `guardedAreas` excludes the whole road, and the picker takes an off-road field before the town trip restocks (stash gold 10,000+ the whole time). Not changed here (a chores trip on entry is the existing design); noted for the town/kit owner.
+- The Paladin does not hit this: its level plan v3 row is active (Catacombs window to 24, Cathedral, Catacombs 1, Tower Cellars as further fresh fields) and it clears faster than the Catacombs refill matters.
+
+## 2. Fix (data, no class or area literal in Go)
+- New per-class plan data: `fresh_xp_ratio` and `fresh_xp_min_clvl` in the class row of `internal/plandata/levelplan-normal.json` (read for review-only rows too). Sorceress: 0.5 from clvl 15.
+- `Plan.Pick`: when the preferred step is excluded and the XP fallback runs, the best open field's XP per kill (`stepXP`, the existing monster-level estimate with the experience penalty of the research doc section 1.2) is compared with the best field that is CLEARED in this game and still inside its window (+ slack/floor). Under the ratio the pick refuses, which is the existing "nothing left here, take a fresh game" path (`target0` no target, `farmreset`/`startFreshGame`). Guarded or avoided fields never count as the reference: a fresh game does not open a closed road.
+- Paladin and every class without the keys: unchanged (test: `internal/bot/freshratio_test.go`, Sorceress refuses at clvl 15, 16, 17, 19 and 20 with the Catacombs cleared, Paladin still picks, and the same Paladin refuses once its row carries a ratio).
+
+## 3. Lab: game minutes clvl 14 to 18, before and after
