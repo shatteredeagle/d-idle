@@ -28,6 +28,7 @@ owns:
   - "internal/combat/barbshouts_test.go"
   - "internal/buildfile/barbshouts_test.go"
   - "internal/agency/testdata/agreement.json"
+  - "tools/provingground/golden/setup-played.tsv"
 exclusive: []
 contracts: []
 ---
