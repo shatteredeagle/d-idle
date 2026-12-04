@@ -1,10 +1,11 @@
 ---
 id: TASK-1630
 title: 'officialrows: certification rows, runner verdict, entry state, VOID, witness'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:14:00Z'
+updated_date: '2026-12-04T19:18:00Z'
 labels:
   - d2d
   - feature

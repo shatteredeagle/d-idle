@@ -1,10 +1,11 @@
 ---
 id: TASK-1634
 title: 'bossfidelity: boss fidelity inventory, game.exe vs d2d, Andariel'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:25:00Z'
+updated_date: '2026-12-04T19:02:00Z'
 labels:
   - d2d
   - research
