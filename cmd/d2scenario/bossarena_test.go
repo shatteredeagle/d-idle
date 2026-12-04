@@ -209,12 +209,13 @@ func TestReadArenaVoidAndReplay(t *testing.T) {
 	putRun(t, dir, id, "", 506, logKill, runnerJSON("RED", false, true, wornOK))     // runner and log disagree
 	putRun(t, dir, id, "", 507, logKill, "")                                         // no result file
 	putRun(t, dir, id, "", 508, logDeath, runnerJSON("RED", false, true, wornOK))    // a real loss
+	putRun(t, dir, id, "redo1", 503, logKill, kill)                                  // the unchanged rerun of the blocked 503 counts
 	rep, err := ReadArena(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
 	c := rep.Cells[0]
-	if c.N != 2 || c.Kills != 1 || c.Deaths != 1 || c.Voids != 6 || c.Replays != 1 {
+	if c.N != 3 || c.Kills != 2 || c.Deaths != 1 || c.Voids != 6 || c.Replays != 1 {
 		t.Errorf("cell %+v", c)
 	}
 	for _, a := range c.Attempts {

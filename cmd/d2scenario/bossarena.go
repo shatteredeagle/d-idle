@@ -62,6 +62,8 @@ type arenaParams struct {
 	Seeds []int64 `json:"-"`
 	// KitHP1 is the number of healing potions the tier kit and the belt do not already give (pre.kit_extra, after the pack clear).
 	KitHP1 int `json:"kit_hp1,omitempty"`
+	// Tag names the arm in the scenario id (ids, hero names and ledger lines of two arms must differ): `-tag pal-on-merc`.
+	Tag string `json:"tag,omitempty"`
 }
 
 // arenaGold is the faithful starting purse (see arenaParams.Gold). arenaHealing is the gate's healing potion count
@@ -123,6 +125,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	seed := fs.Int64("seed", 11, "seed")
 	attempts := fs.Int("attempts", 3, "attempts (runs) per cell; the same seed again is a replay under lockstep, not a new sample")
 	seeds := fs.String("seeds", "", "comma list of independent seeds, one run each per cell (overrides -seed and -attempts; card arenagates)")
+	tag := fs.String("tag", "", "arm name appended to every cell id, so two sweeps of one class never share ids, hero names or ledger keys")
 	gold := fs.Int("gold", 0, "purse written at the start (0: the faithful default, "+strconv.Itoa(arenaGold)+")")
 	out := fs.String("out", "provingground-out/bossarena", "output directory")
 	knobsDoc := fs.String("knobs", "docs/knobs.md", "knob list the retreat knob is looked up in")
@@ -133,7 +136,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	if !ok {
 		return fmt.Errorf("bossarena: no arena row for boss %q", *boss)
 	}
-	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, Build: *build, Gold: *gold}
+	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, Build: *build, Gold: *gold, Tag: *tag}
 	var err error
 	if *seeds != "" {
 		for _, f := range splitList(*seeds) {
@@ -243,6 +246,9 @@ func arenaBuild(b arenaBoss, class string, seed int64, attempts int, axis string
 			return arenaPlan{}, nil, fmt.Errorf("bossarena: retreat on needs the knob %s in docs/knobs.md: cell %s=%s refused", arenaRetreatKnob, axis, v)
 		}
 		id := arenaID(b, class, axis, v)
+		if p.Tag != "" {
+			id += "." + strings.ToLower(strings.NewReplacer(" ", "-", "/", "-").Replace(p.Tag))
+		}
 		if strings.EqualFold(p.Gear, gearAuto) {
 			if p.Gear, err = autoTier(class, p.Level); err != nil {
 				return arenaPlan{}, nil, fmt.Errorf("bossarena: cell %s: %w", id, err)
@@ -665,6 +671,8 @@ func ReadArena(dir string) (ArenaReport, error) {
 	rep := ArenaReport{Header: arenaHeader, Boss: plan.Boss, Class: plan.Class, Seed: plan.Seed, Axis: plan.Axis, Judge: plan.Judge}
 	for _, c := range plan.Cells {
 		logs, _ := filepath.Glob(filepath.Join(dir, c.ID, "rep*", "*.bot.log"))
+		redo, _ := filepath.Glob(filepath.Join(dir, c.ID, "redo*", "*.bot.log")) // a VOID run rerun unchanged lands in redoN/
+		logs = append(logs, redo...)
 		if more, _ := filepath.Glob(filepath.Join(dir, c.ID, "*.bot.log")); len(more) > 0 {
 			logs = append(logs, more...)
 		}
@@ -686,10 +694,12 @@ func ReadArena(dir string) (ArenaReport, error) {
 			if plan.Judge == "runner" {
 				applyRunner(&a, strings.TrimSuffix(p, ".bot.log")+".json", c.Params.Gear != "")
 			}
-			if a.Seed > 0 && seen[a.Seed] {
-				a.Replay = true
+			if a.Void == "" { // a VOID run does not use up its seed: the rerun counts
+				if a.Seed > 0 && seen[a.Seed] {
+					a.Replay = true
+				}
+				seen[a.Seed] = true
 			}
-			seen[a.Seed] = true
 			at = append(at, a)
 		}
 		rep.Cells = append(rep.Cells, summarize(c, plan.Axis, at))
