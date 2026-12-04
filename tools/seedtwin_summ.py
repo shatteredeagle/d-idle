@@ -35,11 +35,18 @@ def load(d):
     r["boss_killed"] = any(b.get("killed") for b in boss)
     r["boss_runs"] = len(boss)
     r["potion_msgs"] = potions
+    rj = d.rstrip("/") + "/results.json"
+    if os.path.exists(rj):
+        try:
+            rr = json.load(open(rj))["results"][0]
+            r["status"] = rr.get("status"); r["run_wall"] = rr.get("wall_sec")
+        except Exception: pass
     w = d.rstrip("/") + ".log"
     if os.path.exists(w):
         t = open(w).read()
         m = re.findall(r"rc (\d+) wall=(\d+) load=([\d.]+)", t)
         if m: r["rc"], r["wall"], r["load"] = m[-1]
+    if r.get("run_wall"): r["wall"] = r["run_wall"]   # the run's own seconds, not slot wait plus run
     return r
 
 def firstdiff(a, b):
