@@ -1,10 +1,13 @@
 ---
 id: TASK-1624
-title: 'macfleet: move lab soaks to the Mac minis, minis as build servers (plan and first experiments)'
-status: Proposed
+title: >-
+  macfleet: move lab soaks to the Mac minis, minis as build servers (plan and
+  first experiments)
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-04T16:20:00Z'
+updated_date: '2026-12-04T17:26:00Z'
 labels:
   - ops
   - research

@@ -221,7 +221,6 @@ docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesig
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
-docs/research/mac-lab-fleet-2026-12-04.md  live-agent  macfleet
 docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
@@ -284,13 +283,6 @@ internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
-tools/macshims/agentrun-mac.sh  live-agent  macfleet
-tools/macshims/d2dslot-bash32.patch.txt  live-agent  macfleet
-tools/macshims/flock/main.go  live-agent  macfleet
-tools/macshims/mac-engine-build.sh  live-agent  macfleet
-tools/macshims/mac-engine-deps.sh  live-agent  macfleet
-tools/macshims/mac-pg-slot-trial.sh  live-agent  macfleet
-tools/macshims/setsid/main.go  live-agent  macfleet
 tools/macsoak.sh  credit-runner  macdeploy
 tools/provingground/  credit-runner  palproof5
 tools/provingground/golden/  credit-runner  skpbarb
