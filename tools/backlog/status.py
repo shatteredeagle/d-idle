@@ -26,8 +26,9 @@ def frontmatter(text):
     for line in (m.group(1) if m else "").splitlines():
         li = re.match(r"^\s+-\s*(.*)$", line)
         if li and key:
-            d.setdefault(key, []).append(li.group(1).strip().strip("\"'"))
-            continue
+            if isinstance(d.get(key), list):
+                d[key].append(li.group(1).strip().strip("\"'"))
+            continue  # else: folded or plain scalar continuation line
         k = re.match(r"^([A-Za-z_]+):\s*(.*)$", line)
         if k:
             key = k.group(1)
