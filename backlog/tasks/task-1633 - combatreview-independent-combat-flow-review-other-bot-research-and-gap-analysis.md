@@ -16,7 +16,9 @@ no_milestone: "owner-requested independent review, no initiative"
 branch: agent/combatreview
 lane: next
 evidence: docs/research/combat-flow-review-2026-12-04.md
-verified: U
+verified: offline
+result: "Review written (docs only, nothing run live). Engagement discipline confirmed from lab and soak logs: 25-42% of Paladin fights end in a 4 s walk-yield round with hostiles left, 100 fights cancelled by a level-up re-plan, melee clicks a blocked kill-first target for 45 s, chicken chosen before a healing potion. No build-specific code; proposed fixes are profile and knob data."
+controls: "n/a: reading and log counts only, no measured run; direction evidence, not a certified rate (doc section 9)"
 owns:
   - "docs/research/combat-flow-review-2026-12-04.md"
 exclusive: []
@@ -31,8 +33,8 @@ Owner asked 2026-12-04 for an independent review of combat FLOW (not skill usage
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Our combat flow documented from code (file:function), data vs literal marked
-- [ ] #2 Other-bot research with URLs and V/S tags
-- [ ] #3 Engagement discipline section with log evidence, yield-point table and ranked fixes
-- [ ] #4 Ranked gap analysis, testability, top-10 plan with drafted cards, 3 owner decisions
+- [x] #1 Our combat flow documented from code (file:function), data vs literal marked
+- [x] #2 Other-bot research with URLs and V/S tags
+- [x] #3 Engagement discipline section with log evidence, yield-point table and ranked fixes
+- [x] #4 Ranked gap analysis, testability, top-10 plan with drafted cards, 3 owner decisions
 <!-- AC:END -->
