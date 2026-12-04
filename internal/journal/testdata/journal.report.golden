@@ -1,0 +1,30 @@
+d2why: 79 lines, game time span 1m9s
+mode: journal (8 journal lines)
+
+FINAL STATE
+  area=Rogue Encampment family=town goal=- step=- clvl=0
+  last decision: town_trip why=0 antidotes < 2
+  board run sisters_to_the_slaughter/andariel: parked:kit_antidotes
+
+HELD BACK NOW
+  [gate] sisters_to_the_slaughter since +00:00:09 age 1m0s: gate_torso: have no body armour on
+  [park] sisters_to_the_slaughter/andariel since +00:00:59 age 10s: kit_antidotes
+
+HELD-BACK TIMELINE (last 30)
+  +00:00:09 hold      auto-start held back: no_ready_chunk: Sisters to the Slaughter has no ready chunk (needs the gate)
+  +00:00:09 gate      gate unmet: sisters_to_the_slaughter: gate_torso: have no body armour on
+  +00:00:39 refusal   farm: need_potions needs healing potions 3 of 6 (ends when potions>=6)
+  +00:00:39 run       sisters_to_the_slaughter/andariel queued -> running
+  +00:00:59 park      sisters_to_the_slaughter/andariel running -> parked:kit_antidotes
+      after: fight area=Blood Moor life=90
+  +00:00:59 refusal   refusal cleared: farm
+  +00:00:59 hold      auto-start hold cleared
+
+PROFILE (source: tick)
+  parks=1 town trips=0 deaths=0 splits=0
+  area Blood Moor               0m39s
+  area Catacombs Level 4        0m20s
+  area Rogue Encampment         0m10s
+  family level                  0m39s
+  family quest                  0m20s
+  family town                   0m10s

@@ -52,6 +52,10 @@ var invRows = []invRow{
 	{Name: "summon-missing", Secs: 10, Why: "in the field with hostiles near, a summon skill learned and its mana in hand, and the state line reading no own minion (pets=0) for Secs; only where the backend reports the count (d2d); soft: the count rule is unverified live"},
 	{Name: "no-combat-profile", Hard: true, GapSec: 300, Why: "the fighter has no combat profile for the hero's class and build (Fighter.ProfileErr): it refuses to fight instead of using another class's profile and the runner parks the hero in town; hard, so a deploy or flip that loses a profile does not pass its watch"},
 	{Name: "economy-stall", Secs: 7200, Count: 100, Why: "gold in purse and stash under Count for Secs while kills continue"},
+	// The absence watchdog (card whymvp1, docs/research/bot-troubleshooting-tools-2026-12-04.md): a defect that leaves no line.
+	{Name: "boss-gate-unevaluated", Secs: 1800, GapSec: 1800, Why: "a boss quest the board starts by itself reads ready (a safe word, an act at or under the hero's, not done) and no act gate evaluation of it ran for Secs (the board is not being asked)"},
+	{Name: "boss-killed-outside-chunk", GapSec: 120, Why: "a boss monster of a board quest died while no live run of its quest was working a chunk (the general fight killed it: the quest then reads done or the chunk never gets its run)"},
+	{Name: "gate-flapping", Count: 6, Secs: 600, GapSec: 600, Why: "the act gate of one quest toggled between met and unmet Count or more times within Secs"},
 }
 
 // invMode is the progress rule of one state for mode-no-exit: the facts whose change counts as progress, and how long the mode may
@@ -122,10 +126,18 @@ type invFacts struct {
 	kitMissing             []string
 	corpsePending          bool
 	corpseSince            time.Time
-	auraWatch              bool // an aura skill is learned and the backend reports the active aura
-	aura                   int  // the active aura id (0 none), meaningful with auraWatch
-	summonWatch            bool // a summon skill is learned and affordable and the backend reports the minion count
-	minions                int  // the own minion count, meaningful with summonWatch
+	auraWatch              bool          // an aura skill is learned and the backend reports the active aura
+	aura                   int           // the active aura id (0 none), meaningful with auraWatch
+	summonWatch            bool          // a summon skill is learned and affordable and the backend reports the minion count
+	minions                int           // the own minion count, meaningful with summonWatch
+	bossReady              []string      // quest ids of self-starting boss quests that read ready this tick (board on only)
+	bossKills              []invBossKill // boss monsters of board quests that died since the last tick
+}
+
+// invBossKill is a board quest's boss that just died, and whether a live run of the quest was working a chunk then.
+type invBossKill struct {
+	Quest, Boss string
+	InChunk     bool
 }
 
 type invHit struct{ Name, Detail string }
@@ -166,6 +178,26 @@ type invMon struct {
 	refFault              bool           // a real failure (no refusal) happened in the same stretch: the stall is not refusals only
 	refWhy                map[string]int // refusal reason -> count since the last progress (refusal-storm top list)
 	progKey               string
+
+	gateEval   map[string]time.Time   // quest -> last act gate evaluation (noteGateEval)
+	gateMet    map[string]bool        // quest -> the gate read met at that evaluation
+	gateTog    map[string][]time.Time // quest -> met/unmet toggles inside the gate-flapping window
+	readySince map[string]time.Time   // quest -> since when it reads ready (boss-gate-unevaluated)
+}
+
+// noteGateEval records one act gate evaluation of a quest (boardRT.logGate runs it every time the board assesses). A change
+// between met and unmet counts as a toggle for gate-flapping; the evaluation time feeds boss-gate-unevaluated.
+func (m *invMon) noteGateEval(quest string, met bool, now time.Time) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.gateEval == nil {
+		m.gateEval, m.gateMet, m.gateTog = map[string]time.Time{}, map[string]bool{}, map[string][]time.Time{}
+	}
+	m.gateEval[quest] = now
+	if was, seen := m.gateMet[quest]; seen && was != met {
+		m.gateTog[quest] = append(m.gateTog[quest], now)
+	}
+	m.gateMet[quest] = met
 }
 
 // invSince starts or keeps a stopwatch while cond holds and returns how long it has run (0 when cond is false).
@@ -418,6 +450,7 @@ func (m *invMon) tick(f invFacts) []invHit {
 		hit(r.Name, "refusals=%d since the last kill, xp or area change top=[%s]", n, m.topRefusals())
 		m.refusalBase = m.refusals
 	}
+	m.watchdog(f, hit)
 	return m.limit(raw, f.now)
 }
 
@@ -495,6 +528,7 @@ func (r *Runner) InvariantHits() map[string]int { return r.inv.Totals() }
 
 // invTick builds the facts for this tick and logs the hits. snap is a valid in-game snapshot.
 func (r *Runner) invTick(snap *d2.Snapshot, c control) {
+	r.boardJournal() // the decision journal's board lines do not depend on the invariant knob
 	if r.e.Tune.Bot.Invariants == 0 || snap == nil || snap.Player == nil {
 		return
 	}
@@ -513,6 +547,7 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 	r.corpseTown.mu.Lock()
 	f.corpsePending, f.corpseSince = r.corpseTown.pending, r.corpseTown.since
 	r.corpseTown.mu.Unlock()
+	r.boardInvFacts(&f)
 	f.auraWatch, f.aura = r.auraFacts(p)
 	f.summonWatch, f.minions = r.summonFacts(p)
 	if f.inTown && !f.dead {

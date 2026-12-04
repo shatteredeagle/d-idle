@@ -193,6 +193,7 @@ type Runner struct {
 	cp             checkpointState         // checkpoint portals (checkpoint.go)
 	admit          admitState              // admission wiring state (admission.go)
 	explain        explainState            // decision ring and standing refusals (explain.go)
+	jr             journalRT               // board run journal and the watchdog's board facts (journal.go)
 	inv            invMon                  // invariant monitor (invariants.go)
 	relaunch       relaunchLog             // relaunches by reason (relaunch.go)
 	arb            arbShadow               // intent arbiter in shadow mode (shadow.go); always on

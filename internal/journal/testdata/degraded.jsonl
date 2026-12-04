@@ -1,0 +1,166 @@
+{"time":"2026-12-03T03:50:00.000Z","level":"INFO","msg":"minute","area":2,"clvl":19,"xp":1000,"kills":10,"deaths":0,"goal":"level","step":"clear","state":"clearing"}
+{"time":"2026-12-03T03:50:01.000Z","level":"INFO","msg":"tick","vtMs":1001000,"area":"Blood Moor","kills":1,"xp":100,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:02.000Z","level":"INFO","msg":"tick","vtMs":1002000,"area":"Blood Moor","kills":2,"xp":200,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:03.000Z","level":"INFO","msg":"tick","vtMs":1003000,"area":"Blood Moor","kills":3,"xp":300,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:04.000Z","level":"INFO","msg":"tick","vtMs":1004000,"area":"Blood Moor","kills":4,"xp":400,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:05.000Z","level":"INFO","msg":"tick","vtMs":1005000,"area":"Blood Moor","kills":5,"xp":500,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:06.000Z","level":"INFO","msg":"tick","vtMs":1006000,"area":"Blood Moor","kills":6,"xp":600,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:07.000Z","level":"INFO","msg":"tick","vtMs":1007000,"area":"Blood Moor","kills":7,"xp":700,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:08.000Z","level":"INFO","msg":"tick","vtMs":1008000,"area":"Blood Moor","kills":8,"xp":800,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:09.000Z","level":"INFO","msg":"tick","vtMs":1009000,"area":"Blood Moor","kills":9,"xp":900,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:10.000Z","level":"INFO","msg":"tick","vtMs":1010000,"area":"Blood Moor","kills":10,"xp":1000,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:11.000Z","level":"INFO","msg":"tick","vtMs":1011000,"area":"Blood Moor","kills":11,"xp":1100,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:12.000Z","level":"INFO","msg":"tick","vtMs":1012000,"area":"Blood Moor","kills":12,"xp":1200,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:13.000Z","level":"INFO","msg":"tick","vtMs":1013000,"area":"Blood Moor","kills":13,"xp":1300,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:14.000Z","level":"INFO","msg":"tick","vtMs":1014000,"area":"Blood Moor","kills":14,"xp":1400,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:15.000Z","level":"INFO","msg":"tick","vtMs":1015000,"area":"Blood Moor","kills":15,"xp":1500,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:16.000Z","level":"INFO","msg":"tick","vtMs":1016000,"area":"Blood Moor","kills":16,"xp":1600,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:17.000Z","level":"INFO","msg":"tick","vtMs":1017000,"area":"Blood Moor","kills":17,"xp":1700,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:18.000Z","level":"INFO","msg":"tick","vtMs":1018000,"area":"Blood Moor","kills":18,"xp":1800,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:19.000Z","level":"INFO","msg":"tick","vtMs":1019000,"area":"Blood Moor","kills":19,"xp":1900,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:20.000Z","level":"INFO","msg":"tick","vtMs":1020000,"area":"Blood Moor","kills":20,"xp":2000,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:20.000Z","level":"INFO","msg":"act gate unmet: the board holds the boss back","quest":"sisters_to_the_slaughter","short":"gate_potions: carry 4 healing potions of the 6 the boss wants; gate_level: are 1 under the level 21 the bot wants to attempt the boss alone"}
+{"time":"2026-12-03T03:50:21.000Z","level":"INFO","msg":"tick","vtMs":1021000,"area":"Cold Plains","kills":21,"xp":2100,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:22.000Z","level":"INFO","msg":"tick","vtMs":1022000,"area":"Cold Plains","kills":22,"xp":2200,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:23.000Z","level":"INFO","msg":"tick","vtMs":1023000,"area":"Cold Plains","kills":23,"xp":2300,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:24.000Z","level":"INFO","msg":"tick","vtMs":1024000,"area":"Cold Plains","kills":24,"xp":2400,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:25.000Z","level":"INFO","msg":"tick","vtMs":1025000,"area":"Cold Plains","kills":25,"xp":2500,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:26.000Z","level":"INFO","msg":"tick","vtMs":1026000,"area":"Cold Plains","kills":26,"xp":2600,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:27.000Z","level":"INFO","msg":"tick","vtMs":1027000,"area":"Cold Plains","kills":27,"xp":2700,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:28.000Z","level":"INFO","msg":"tick","vtMs":1028000,"area":"Cold Plains","kills":28,"xp":2800,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:29.000Z","level":"INFO","msg":"tick","vtMs":1029000,"area":"Cold Plains","kills":29,"xp":2900,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:30.000Z","level":"INFO","msg":"tick","vtMs":1030000,"area":"Cold Plains","kills":30,"xp":3000,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:31.000Z","level":"INFO","msg":"tick","vtMs":1031000,"area":"Cold Plains","kills":31,"xp":3100,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:32.000Z","level":"INFO","msg":"tick","vtMs":1032000,"area":"Cold Plains","kills":32,"xp":3200,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:33.000Z","level":"INFO","msg":"tick","vtMs":1033000,"area":"Cold Plains","kills":33,"xp":3300,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:34.000Z","level":"INFO","msg":"tick","vtMs":1034000,"area":"Cold Plains","kills":34,"xp":3400,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:35.000Z","level":"INFO","msg":"tick","vtMs":1035000,"area":"Cold Plains","kills":35,"xp":3500,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:35.000Z","level":"INFO","msg":"act gate met: the board may start the boss","quest":"sisters_to_the_slaughter"}
+{"time":"2026-12-03T03:50:36.000Z","level":"INFO","msg":"tick","vtMs":1036000,"area":"Cold Plains","kills":36,"xp":3600,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:37.000Z","level":"INFO","msg":"tick","vtMs":1037000,"area":"Cold Plains","kills":37,"xp":3700,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:38.000Z","level":"INFO","msg":"tick","vtMs":1038000,"area":"Cold Plains","kills":38,"xp":3800,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:39.000Z","level":"INFO","msg":"tick","vtMs":1039000,"area":"Cold Plains","kills":39,"xp":3900,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:40.000Z","level":"INFO","msg":"tick","vtMs":1040000,"area":"Cold Plains","kills":40,"xp":4000,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:40.000Z","level":"INFO","msg":"act gate unmet: the board holds the boss back","quest":"sisters_to_the_slaughter","short":"gate_potions: carry 3 healing potions of the 6 the boss wants"}
+{"time":"2026-12-03T03:50:41.000Z","level":"INFO","msg":"tick","vtMs":1041000,"area":"Cold Plains","kills":41,"xp":4100,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:42.000Z","level":"INFO","msg":"tick","vtMs":1042000,"area":"Cold Plains","kills":42,"xp":4200,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:43.000Z","level":"INFO","msg":"tick","vtMs":1043000,"area":"Cold Plains","kills":43,"xp":4300,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:44.000Z","level":"INFO","msg":"tick","vtMs":1044000,"area":"Cold Plains","kills":44,"xp":4400,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:45.000Z","level":"INFO","msg":"tick","vtMs":1045000,"area":"Cold Plains","kills":45,"xp":4500,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:46.000Z","level":"INFO","msg":"tick","vtMs":1046000,"area":"Cold Plains","kills":46,"xp":4600,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:47.000Z","level":"INFO","msg":"tick","vtMs":1047000,"area":"Cold Plains","kills":47,"xp":4700,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:48.000Z","level":"INFO","msg":"tick","vtMs":1048000,"area":"Cold Plains","kills":48,"xp":4800,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:49.000Z","level":"INFO","msg":"tick","vtMs":1049000,"area":"Cold Plains","kills":49,"xp":4900,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:50.000Z","level":"INFO","msg":"tick","vtMs":1050000,"area":"Cold Plains","kills":50,"xp":5000,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:51.000Z","level":"INFO","msg":"tick","vtMs":1051000,"area":"Cold Plains","kills":51,"xp":5100,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:52.000Z","level":"INFO","msg":"tick","vtMs":1052000,"area":"Cold Plains","kills":52,"xp":5200,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:53.000Z","level":"INFO","msg":"tick","vtMs":1053000,"area":"Cold Plains","kills":53,"xp":5300,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:54.000Z","level":"INFO","msg":"tick","vtMs":1054000,"area":"Cold Plains","kills":54,"xp":5400,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:55.000Z","level":"INFO","msg":"tick","vtMs":1055000,"area":"Cold Plains","kills":55,"xp":5500,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:55.000Z","level":"INFO","msg":"act gate met: the board may start the boss","quest":"sisters_to_the_slaughter"}
+{"time":"2026-12-03T03:50:56.000Z","level":"INFO","msg":"tick","vtMs":1056000,"area":"Cold Plains","kills":56,"xp":5600,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:57.000Z","level":"INFO","msg":"tick","vtMs":1057000,"area":"Cold Plains","kills":57,"xp":5700,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:58.000Z","level":"INFO","msg":"tick","vtMs":1058000,"area":"Cold Plains","kills":58,"xp":5800,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:59.000Z","level":"INFO","msg":"tick","vtMs":1059000,"area":"Cold Plains","kills":59,"xp":5900,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:00.000Z","level":"INFO","msg":"tick","vtMs":1060000,"area":"Cold Plains","kills":60,"xp":6000,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:00.000Z","level":"INFO","msg":"act gate unmet: the board holds the boss back","quest":"sisters_to_the_slaughter","short":"gate_potions: carry 4 healing potions of the 6 the boss wants"}
+{"time":"2026-12-03T03:51:01.000Z","level":"INFO","msg":"tick","vtMs":1061000,"area":"Cold Plains","kills":61,"xp":6100,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:02.000Z","level":"INFO","msg":"tick","vtMs":1062000,"area":"Cold Plains","kills":62,"xp":6200,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:03.000Z","level":"INFO","msg":"tick","vtMs":1063000,"area":"Cold Plains","kills":63,"xp":6300,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:04.000Z","level":"INFO","msg":"tick","vtMs":1064000,"area":"Cold Plains","kills":64,"xp":6400,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:05.000Z","level":"INFO","msg":"tick","vtMs":1065000,"area":"Cold Plains","kills":65,"xp":6500,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:06.000Z","level":"INFO","msg":"tick","vtMs":1066000,"area":"Cold Plains","kills":66,"xp":6600,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:07.000Z","level":"INFO","msg":"tick","vtMs":1067000,"area":"Cold Plains","kills":67,"xp":6700,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:08.000Z","level":"INFO","msg":"tick","vtMs":1068000,"area":"Cold Plains","kills":68,"xp":6800,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:09.000Z","level":"INFO","msg":"tick","vtMs":1069000,"area":"Cold Plains","kills":69,"xp":6900,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:10.000Z","level":"INFO","msg":"tick","vtMs":1070000,"area":"Cold Plains","kills":70,"xp":7000,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:11.000Z","level":"INFO","msg":"tick","vtMs":1071000,"area":"Cold Plains","kills":71,"xp":7100,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:12.000Z","level":"INFO","msg":"tick","vtMs":1072000,"area":"Cold Plains","kills":72,"xp":7200,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:13.000Z","level":"INFO","msg":"tick","vtMs":1073000,"area":"Cold Plains","kills":73,"xp":7300,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:14.000Z","level":"INFO","msg":"tick","vtMs":1074000,"area":"Cold Plains","kills":74,"xp":7400,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:15.000Z","level":"INFO","msg":"tick","vtMs":1075000,"area":"Cold Plains","kills":75,"xp":7500,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:15.000Z","level":"INFO","msg":"act gate met: the board may start the boss","quest":"sisters_to_the_slaughter"}
+{"time":"2026-12-03T03:51:16.000Z","level":"INFO","msg":"tick","vtMs":1076000,"area":"Cold Plains","kills":76,"xp":7600,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:17.000Z","level":"INFO","msg":"tick","vtMs":1077000,"area":"Cold Plains","kills":77,"xp":7700,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:18.000Z","level":"INFO","msg":"tick","vtMs":1078000,"area":"Cold Plains","kills":78,"xp":7800,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:19.000Z","level":"INFO","msg":"tick","vtMs":1079000,"area":"Cold Plains","kills":79,"xp":7900,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:20.000Z","level":"INFO","msg":"tick","vtMs":1080000,"area":"Cold Plains","kills":80,"xp":8000,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:20.000Z","level":"INFO","msg":"act gate unmet: the board holds the boss back","quest":"sisters_to_the_slaughter","short":"gate_potions: carry 3 healing potions of the 6 the boss wants"}
+{"time":"2026-12-03T03:51:21.000Z","level":"INFO","msg":"tick","vtMs":1081000,"area":"Cold Plains","kills":81,"xp":8100,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:22.000Z","level":"INFO","msg":"tick","vtMs":1082000,"area":"Cold Plains","kills":82,"xp":8200,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:23.000Z","level":"INFO","msg":"tick","vtMs":1083000,"area":"Cold Plains","kills":83,"xp":8300,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:24.000Z","level":"INFO","msg":"tick","vtMs":1084000,"area":"Cold Plains","kills":84,"xp":8400,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:25.000Z","level":"INFO","msg":"tick","vtMs":1085000,"area":"Cold Plains","kills":85,"xp":8500,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:26.000Z","level":"INFO","msg":"tick","vtMs":1086000,"area":"Cold Plains","kills":86,"xp":8600,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:27.000Z","level":"INFO","msg":"tick","vtMs":1087000,"area":"Cold Plains","kills":87,"xp":8700,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:28.000Z","level":"INFO","msg":"tick","vtMs":1088000,"area":"Cold Plains","kills":88,"xp":8800,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:29.000Z","level":"INFO","msg":"tick","vtMs":1089000,"area":"Cold Plains","kills":89,"xp":8900,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:30.000Z","level":"INFO","msg":"tick","vtMs":1090000,"area":"Cold Plains","kills":90,"xp":9000,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:31.000Z","level":"INFO","msg":"tick","vtMs":1091000,"area":"Cold Plains","kills":91,"xp":9100,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:32.000Z","level":"INFO","msg":"tick","vtMs":1092000,"area":"Cold Plains","kills":92,"xp":9200,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:33.000Z","level":"INFO","msg":"tick","vtMs":1093000,"area":"Cold Plains","kills":93,"xp":9300,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:34.000Z","level":"INFO","msg":"tick","vtMs":1094000,"area":"Cold Plains","kills":94,"xp":9400,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:35.000Z","level":"INFO","msg":"tick","vtMs":1095000,"area":"Cold Plains","kills":95,"xp":9500,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:35.000Z","level":"INFO","msg":"act gate met: the board may start the boss","quest":"sisters_to_the_slaughter"}
+{"time":"2026-12-03T03:51:36.000Z","level":"INFO","msg":"tick","vtMs":1096000,"area":"Cold Plains","kills":96,"xp":9600,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:37.000Z","level":"INFO","msg":"tick","vtMs":1097000,"area":"Cold Plains","kills":97,"xp":9700,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:38.000Z","level":"INFO","msg":"tick","vtMs":1098000,"area":"Cold Plains","kills":98,"xp":9800,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:39.000Z","level":"INFO","msg":"tick","vtMs":1099000,"area":"Cold Plains","kills":99,"xp":9900,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:40.000Z","level":"INFO","msg":"tick","vtMs":1100000,"area":"Cold Plains","kills":100,"xp":10000,"chain":"level","objectiveArea":"Cold Plains","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:40.000Z","level":"INFO","msg":"act gate unmet: the board holds the boss back","quest":"sisters_to_the_slaughter","short":"gate_potions: carry 4 healing potions of the 6 the boss wants"}
+{"time":"2026-12-03T03:51:40.000Z","level":"INFO","msg":"quest board: sisters_to_the_slaughter/andariel parked: 0 antidotes < 2"}
+{"time":"2026-12-03T03:51:41.000Z","level":"INFO","msg":"tick","vtMs":1101000,"area":"Catacombs Level 4","kills":101,"xp":10100,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:42.000Z","level":"INFO","msg":"tick","vtMs":1102000,"area":"Catacombs Level 4","kills":102,"xp":10200,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:43.000Z","level":"INFO","msg":"tick","vtMs":1103000,"area":"Catacombs Level 4","kills":103,"xp":10300,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:44.000Z","level":"INFO","msg":"tick","vtMs":1104000,"area":"Catacombs Level 4","kills":104,"xp":10400,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:45.000Z","level":"INFO","msg":"tick","vtMs":1105000,"area":"Catacombs Level 4","kills":105,"xp":10500,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:46.000Z","level":"INFO","msg":"tick","vtMs":1106000,"area":"Catacombs Level 4","kills":106,"xp":10600,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:47.000Z","level":"INFO","msg":"tick","vtMs":1107000,"area":"Catacombs Level 4","kills":107,"xp":10700,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:48.000Z","level":"INFO","msg":"tick","vtMs":1108000,"area":"Catacombs Level 4","kills":108,"xp":10800,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:49.000Z","level":"INFO","msg":"tick","vtMs":1109000,"area":"Catacombs Level 4","kills":109,"xp":10900,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:50.000Z","level":"INFO","msg":"tick","vtMs":1110000,"area":"Catacombs Level 4","kills":110,"xp":11000,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:51.000Z","level":"INFO","msg":"tick","vtMs":1111000,"area":"Catacombs Level 4","kills":111,"xp":11100,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:52.000Z","level":"INFO","msg":"tick","vtMs":1112000,"area":"Catacombs Level 4","kills":112,"xp":11200,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:53.000Z","level":"INFO","msg":"tick","vtMs":1113000,"area":"Catacombs Level 4","kills":113,"xp":11300,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:54.000Z","level":"INFO","msg":"tick","vtMs":1114000,"area":"Catacombs Level 4","kills":114,"xp":11400,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:55.000Z","level":"INFO","msg":"tick","vtMs":1115000,"area":"Catacombs Level 4","kills":115,"xp":11500,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:56.000Z","level":"INFO","msg":"tick","vtMs":1116000,"area":"Catacombs Level 4","kills":116,"xp":11600,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:57.000Z","level":"INFO","msg":"tick","vtMs":1117000,"area":"Catacombs Level 4","kills":117,"xp":11700,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:58.000Z","level":"INFO","msg":"tick","vtMs":1118000,"area":"Catacombs Level 4","kills":118,"xp":11800,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:59.000Z","level":"INFO","msg":"tick","vtMs":1119000,"area":"Catacombs Level 4","kills":119,"xp":11900,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:00.000Z","level":"INFO","msg":"tick","vtMs":1120000,"area":"Catacombs Level 4","kills":120,"xp":12000,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:01.000Z","level":"INFO","msg":"tick","vtMs":1121000,"area":"Catacombs Level 4","kills":121,"xp":12100,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:02.000Z","level":"INFO","msg":"tick","vtMs":1122000,"area":"Catacombs Level 4","kills":122,"xp":12200,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:03.000Z","level":"INFO","msg":"tick","vtMs":1123000,"area":"Catacombs Level 4","kills":123,"xp":12300,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:04.000Z","level":"INFO","msg":"tick","vtMs":1124000,"area":"Catacombs Level 4","kills":124,"xp":12400,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:05.000Z","level":"INFO","msg":"tick","vtMs":1125000,"area":"Catacombs Level 4","kills":125,"xp":12500,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:06.000Z","level":"INFO","msg":"tick","vtMs":1126000,"area":"Catacombs Level 4","kills":126,"xp":12600,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:07.000Z","level":"INFO","msg":"tick","vtMs":1127000,"area":"Catacombs Level 4","kills":127,"xp":12700,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:08.000Z","level":"INFO","msg":"tick","vtMs":1128000,"area":"Catacombs Level 4","kills":128,"xp":12800,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:09.000Z","level":"INFO","msg":"tick","vtMs":1129000,"area":"Catacombs Level 4","kills":129,"xp":12900,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:10.000Z","level":"INFO","msg":"tick","vtMs":1130000,"area":"Catacombs Level 4","kills":130,"xp":13000,"chain":"fight","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:10.000Z","level":"INFO","msg":"combat kill","monster":"Andariel","boss":true,"xp":3000,"last_skill":"Frozen Orb"}
+{"time":"2026-12-03T03:52:10.000Z","level":"INFO","msg":"death","area":"Catacombs Level 4"}
+{"time":"2026-12-03T03:52:10.000Z","level":"INFO","msg":"town trip","reason":"potions"}
+{"time":"2026-12-03T03:52:11.000Z","level":"INFO","msg":"tick","vtMs":1131000,"area":"Rogue Encampment","kills":131,"xp":13100,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:12.000Z","level":"INFO","msg":"tick","vtMs":1132000,"area":"Rogue Encampment","kills":132,"xp":13200,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:13.000Z","level":"INFO","msg":"tick","vtMs":1133000,"area":"Rogue Encampment","kills":133,"xp":13300,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:14.000Z","level":"INFO","msg":"tick","vtMs":1134000,"area":"Rogue Encampment","kills":134,"xp":13400,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:15.000Z","level":"INFO","msg":"tick","vtMs":1135000,"area":"Rogue Encampment","kills":135,"xp":13500,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:16.000Z","level":"INFO","msg":"tick","vtMs":1136000,"area":"Rogue Encampment","kills":136,"xp":13600,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:17.000Z","level":"INFO","msg":"tick","vtMs":1137000,"area":"Rogue Encampment","kills":137,"xp":13700,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:18.000Z","level":"INFO","msg":"tick","vtMs":1138000,"area":"Rogue Encampment","kills":138,"xp":13800,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:19.000Z","level":"INFO","msg":"tick","vtMs":1139000,"area":"Rogue Encampment","kills":139,"xp":13900,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:20.000Z","level":"INFO","msg":"tick","vtMs":1140000,"area":"Rogue Encampment","kills":140,"xp":14000,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:21.000Z","level":"INFO","msg":"tick","vtMs":1141000,"area":"Rogue Encampment","kills":141,"xp":14100,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:22.000Z","level":"INFO","msg":"tick","vtMs":1142000,"area":"Rogue Encampment","kills":142,"xp":14200,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:23.000Z","level":"INFO","msg":"tick","vtMs":1143000,"area":"Rogue Encampment","kills":143,"xp":14300,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:24.000Z","level":"INFO","msg":"tick","vtMs":1144000,"area":"Rogue Encampment","kills":144,"xp":14400,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:25.000Z","level":"INFO","msg":"tick","vtMs":1145000,"area":"Rogue Encampment","kills":145,"xp":14500,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:26.000Z","level":"INFO","msg":"tick","vtMs":1146000,"area":"Rogue Encampment","kills":146,"xp":14600,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:27.000Z","level":"INFO","msg":"tick","vtMs":1147000,"area":"Rogue Encampment","kills":147,"xp":14700,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:28.000Z","level":"INFO","msg":"tick","vtMs":1148000,"area":"Rogue Encampment","kills":148,"xp":14800,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:29.000Z","level":"INFO","msg":"tick","vtMs":1149000,"area":"Rogue Encampment","kills":149,"xp":14900,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:30.000Z","level":"INFO","msg":"tick","vtMs":1150000,"area":"Rogue Encampment","kills":150,"xp":15000,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:52:30.000Z","level":"INFO","msg":"split","id":"andariel","clvl":21}
+{"time":"2026-12-03T03:52:30.000Z","level":"INFO","msg":"minute","area":34,"clvl":21,"xp":90000,"kills":80,"deaths":1,"goal":"level","step":"clear","state":"clearing"}

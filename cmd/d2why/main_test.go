@@ -1,0 +1,51 @@
+package main
+
+import (
+	"bytes"
+	"encoding/json"
+	"strings"
+	"testing"
+)
+
+const excerpt = "../../internal/journal/testdata/degraded.jsonl"
+
+func TestRunReport(t *testing.T) {
+	var out, errw bytes.Buffer
+	if code := run([]string{excerpt}, &out, &errw); code != 0 {
+		t.Fatalf("exit %d: %s", code, errw.String())
+	}
+	if !strings.Contains(out.String(), "DEGRADED") || !strings.Contains(out.String(), "HELD-BACK TIMELINE") {
+		t.Fatalf("report:\n%s", out.String())
+	}
+}
+
+// The board data connects the boss name to the quest id the gate lines carry.
+func TestRunWhyUsesBoardAliases(t *testing.T) {
+	var out, errw bytes.Buffer
+	if code := run([]string{"-why", "Andariel", excerpt}, &out, &errw); code != 0 {
+		t.Fatalf("exit %d: %s", code, errw.String())
+	}
+	if !strings.Contains(out.String(), "WHY NOT Andariel") || !strings.Contains(out.String(), "park") {
+		t.Fatalf("answer:\n%s", out.String())
+	}
+	if got := aliases("andariel"); len(got) == 0 {
+		t.Fatal("no alias for a boss of the board")
+	}
+}
+
+func TestRunJSONAndUsage(t *testing.T) {
+	var out, errw bytes.Buffer
+	if code := run([]string{"-json", excerpt}, &out, &errw); code != 0 {
+		t.Fatalf("exit %d", code)
+	}
+	var v map[string]any
+	if err := json.Unmarshal(out.Bytes(), &v); err != nil || v["Model"] == nil {
+		t.Fatalf("json: %v", err)
+	}
+	if code := run(nil, &out, &errw); code != 2 {
+		t.Fatalf("no file: exit %d", code)
+	}
+	if code := run([]string{"/nonexistent/x.log"}, &out, &errw); code != 1 {
+		t.Fatalf("missing file: exit %d", code)
+	}
+}
