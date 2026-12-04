@@ -1,10 +1,13 @@
 ---
 id: TASK-1629
-title: 'testrules: variable-control checklist, controls: card field, claims rules, release_rule'
-status: In Progress
+title: >-
+  testrules: variable-control checklist, controls: card field, claims rules,
+  release_rule
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:02:00Z'
+updated_date: '2026-12-04T18:29:00Z'
 labels:
   - docs
   - chore

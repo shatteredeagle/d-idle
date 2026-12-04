@@ -97,11 +97,13 @@
 | cainfix4 | proposed | - | `internal/bot/rewardhold.go`<br>`internal/bot/rewardhold_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`docs/probes/cainfix4-2026-12-03.md`<br>`internal/bot/goal.go`<br>`internal/town/rewardhold.go`<br>`internal/town/rewardhold_test.go`<br>`internal/town/chores.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go` | - |
 | navsweep | proposed | - | `internal/nav/gatedoor.go`<br>`internal/nav/navdump.go`<br>`internal/nav/exit.go`<br>`internal/nav/seed104_test.go`<br>`internal/nav/seed208_test.go`<br>`internal/d2dworld/border.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/placelinked_test.go`<br>`internal/d2dworld/testdata/seed207/`<br>`internal/d2dworld/testdata/seed208/`<br>`internal/d2dworld/testdata/seed219/`<br>`internal/d2dworld/testdata/seed224/`<br>`internal/d2dworld/testdata/seed104/`<br>`internal/questboard/resume.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_ready_test.go`<br>`data/questboard/resume.json`<br>`docs/probes/nav-sweep-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
-| earnedsorc | proposed | - | `data/seeds/heldout.json`<br>`docs/probes/earned-sorceress-andariel-2026-12-04.md`<br>`docs/probes/test-characters.md` | - |
+| earnedsorc | queued | - | `data/seeds/heldout.json`<br>`docs/probes/earned-sorceress-andariel-2026-12-04.md`<br>`docs/probes/test-characters.md` | - |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
-| testrules | in-progress | - | `docs/process/variable-control.md`<br>`docs/process/labels-and-claims.md`<br>`docs/process/proving-ground.md`<br>`docs/backlog-howto.md`<br>`docs/agents/brief-template.md`<br>`tools/backlog/check.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_new_task.py`<br>`data/seeds/heldout.json`<br>`data/seeds/check.py`<br>`data/seeds/test_check.py`<br>`GLOSSARY.md`<br>`docs/decisions.md`<br>`docs/probes/andariel-heldout-paladin-2026-12-03.md`<br>`docs/probes/andariel-recert-paladin-2026-12-03.md`<br>`docs/probes/andariel-heldout-sorceress-2026-12-03.md`<br>`docs/probes/sorceress-strength-2026-12-03.md`<br>`docs/probes/nav-sweep-2-2026-12-04.md`<br>`docs/probes/bossarena-sweep-2026-12-03.md`<br>`docs/probes/sorceress-atk-arena-2026-12-03.md`<br>`docs/research/act1-leveling-curve-2026-12-04.md`<br>`docs/probes/dark-queue-final-2026-11-27.md`<br>`docs/soaks/gate2-multiseed-20261107-1811-g2h.md` | - |
+| clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
+| maclab | queued | - | `internal/d2denv/proc.go`<br>`internal/d2dinput/userdir.go`<br>`internal/d2dinput/userdir_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`tools/mac`<br>`tools/labmac.sh`<br>`tools/macshims`<br>`tools/d2dslot.sh`<br>`tools/agentreap.sh`<br>`tools/provingground/run.sh`<br>`docs/process/mac-lab.md`<br>`docs/research/mac-lab-fleet-2026-12-04.md`<br>`docs/probes/mac-lab-prove-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
+| townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
@@ -202,14 +204,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 2983ff2e4 12-04 13:15 `Merge agent/testrules: Merge branch 'main' into testrules` (testrules)
-- 1e8a1f6b8 12-04 13:12 `Merge branch 'main' into testrules` (-)
-- 9fbd83183 12-04 13:09 `Merge agent/earnedsorc: Merge branch 'main' into earnedsorc` (earnedsorc)
-- ee8aa92d3 12-04 13:05 `Merge branch 'main' into earnedsorc` (-)
-- c53f3a052 12-04 13:04 `Merge remote-tracking branch 'origin/main' into agent/testrules` (-)
-- ed4bca11d 12-04 12:58 `Merge origin/main into earnedsorc (heldout.json: keep both entries)` (earnedsorc)
-- f804b6a26 12-04 12:55 `Merge agent/testreview: Merge branch 'main' into testreview` (testreview)
-- 82f482ff3 12-04 12:53 `Merge branch 'main' into testreview` (-)
-- faad758b2 12-04 12:52 `Merge agent/earnedpal: earnedpal: informational probe doc, card result, test characters` (earnedpal)
-- d379e148e 12-04 12:46 `Merge remote-tracking branch 'origin/main' into agent/earnedpal` (-)
+- 467d05cd3 12-04 16:49 `Merge agent/fighttrace: Merge remote-tracking branch 'origin/main' into agent/fighttrace` (fighttrace)
+- 9f6aa3e1d 12-04 16:43 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
+- c4ef572be 12-04 16:29 `Merge branch 'main' into fighttrace` (-)
+- f9dfaaaa8 12-04 16:23 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
+- 6774d714b 12-04 16:23 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
+- c8dbd89e1 12-04 16:22 `Merge agent/maclab: Merge branch 'main' into maclab` (maclab)
+- 988db0944 12-04 16:20 `Merge branch 'main' into maclab` (-)
+- 9388d6d13 12-04 16:17 `Merge agent/engagemeasure: Merge branch 'main' into engagemeasure` (engagemeasure)
+- 2794ab34a 12-04 16:14 `Merge branch 'main' into engagemeasure` (-)
+- c729fb01d 12-04 16:14 `Merge remote-tracking branch 'origin/main' into agent/maclab` (-)
 <!-- statusgen:end -->

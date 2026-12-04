@@ -582,7 +582,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [input.md](input.md): Input: helper, client, transform (agent INPUT)
 - [invariants.md](invariants.md): Invariant monitor (knob `bot.invariants`) (status: current (card invmon, 2026-11-25). Logging only. Source: P1 of...)
 - [items.md](items.md): Items, economy and runewords for the offline bot (agent ITEMRESEARCH)
-- [journal.md](journal.md): Decision journal and `d2why` (status: current (card whymvp1, 2026-12-04). Log only: nothing here changes what the hero does. Source:...)
+- [journal.md](journal.md): Decision journal and `d2why` (status: current (cards whymvp1 and fighttrace, 2026-12-04). Log only: nothing here changes what the hero does....)
 - [killcredit.md](killcredit.md): Kill credit and hits per cast (change killcredit)
 - [killfix.md](killfix.md): KILLFIX: removing the two top kill-gap causes on d2d (2026-10-30) (status: current. Tags: V = measured on hidden d2d (fresh uncheated Sorceress, 2 virtual hours per run, parallel...)
 - [killloop.md](killloop.md): killloop: where the seconds per kill go on the sandbox Paladin (2026-11-09 log) (status: analysis, no code change. Tags: V = measured from the sandbox log (11.7 h, 2201 `killtime` lines,...)
@@ -626,6 +626,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [noareameasure.md](noareameasure.md): noareameasure: XP per area, the picker's excluded set and the kit at the Gate 2 seed 13 block (status: corrected 2026-11-04 per the SME review (docs/noareacards2.md): section 5 band 5.08% (not 1.95%), Cave 2...)
 - [npc-skip.md](npc-skip.md): NPC greeting skip (internal/town/skip.go, cmd/npcprobe)
 - [npc.md](npc.md): NPC interaction (town/npc.go, cmd/d2bot/task.go)
+- [official-rows.md](official-rows.md): Certification rows (`official.*`) (status: current (card officialrows, 2026-12-04). Code: `internal/scenario/official*.go`,...)
 - [onboarding-slice-a.md](onboarding-slice-a.md): Onboarding slice A: setup stepper, go-ahead and access (status: Audience: developers (setup stepper design). Players: read standalone-quickstart.md, the one player guide....)
 - [onboarding-tour.md](onboarding-tour.md): Onboarding tour, Help sheet and Now line (TASK-48) (status: Audience: developers (tour and Help sheet design). Players: read standalone-quickstart.md, the one player...)
 - [onboarding.md](onboarding.md): Onboarding on /watch: welcome card, first 30 minutes, reconnect banners (status: Audience: developers of the first-minutes screen. Players: read standalone-quickstart.md, the one player...)
@@ -1112,6 +1113,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [input-verbs2.md](process/input-verbs2.md): Input verbs, second set: buy, sell, waypoint, portal, pickup (Q13, ADR 0021; 2026-11-21) (status: candidate. Fork branch `didle/input-verbs2-20261121` (private remote only, never upstream without the...)
 - [labels-and-claims.md](process/labels-and-claims.md): Labels and claims: what a run may be called (status: current (task govlabels, owner decisions 2026-12-03 from the governance review). Sources: docs/cheats.md,...)
 - [layout-read.md](process/layout-read.md): Level layout read (K1, ADR 0022) (status: current (2026-11-20). Tags: V = verified (say how), U = unverified.)
+- [mac-lab.md](process/mac-lab.md): Mac lab: run Proving Ground jobs on the Mac minis (card maclab, 2026-12-04) (status: current. Owner decision 2026-12-04: the testing lab (Proving Ground, boss arena, staged-tier chains,...)
 - [management-fast-path.md](process/management-fast-path.md): Management fast path (audit, lane design, first slice) (status: GRADUATED 2026-11-28 (card mgmtgrad): the knob `ui.managementFast` is deleted (retired key in...)
 - [matt-pocock-skills-fit.md](process/matt-pocock-skills-fit.md): Matt Pocock skills plugin: fit for d2lod-bot (PLUGINFIT, 2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [mini-grill.md](process/mini-grill.md): Mini-grill: small and medium decisions asked inline
@@ -1286,6 +1288,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [earned-paladin-andariel-2-2026-12-04.md](probes/earned-paladin-andariel-2-2026-12-04.md): Earned Paladin to Andariel, held-out seeds 411-413, 2026-12-04 (card earnedpal) (status: INFORMATIONAL. Stopped early by the owner (decision 2026-12-04: unkitted earned runs are never quality...)
 - [earned-paladin-andariel-accel-2026-12-03.md](probes/earned-paladin-andariel-accel-2026-12-03.md): Earned Paladin to Andariel, accelerated lockstep, seed 13, 2026-12-03 (card earnedandy) (status: current, ONE seed, run stopped by me at game minute 1127 of 3000 (about 72 min wall) because the hero had...)
 - [earned-sorceress-andariel-2026-12-04.md](probes/earned-sorceress-andariel-2026-12-04.md): Earned Sorceress to Andariel (card earnedsorc, 2026-12-04) (status: INFORMATIONAL, runs STOPPED BY THE OWNER (2026-12-04, slots needed for staged-tier chains; unkitted earned...)
+- [engagement-measure-2026-12-04.md](probes/engagement-measure-2026-12-04.md): Engagement fix, before/after on the Mac lab (card engagemeasure, 2026-12-04) (status: measured (direction only, CHEATED/IMPOSSIBLE setup rows). Runs the measurement of card engagefix (its...)
 - [evidence-logs-2026-11-28.md](probes/evidence-logs-2026-11-28.md): Evidence lines for the NOT YET knobs, 2026-11-28 (card evid1) (status: current. Follows docs/probes/graduations-2026-11-28.md section 3. Tags: V = read or run today (how is...)
 - [exitsread-2026-11-22.md](probes/exitsread-2026-11-22.md): exitsread: the engine's link table against the bot's exit data (card exitsread, 2026-11-22) (status: current. Card `exitsread` (map-knowledge review card 4). Tags: V = measured in a named run, S = source or...)
 - [farmloop-live-20261116.md](probes/farmloop-live-20261116.md): Farm loop live check in the sandbox, 2026-11-16 (status: record. Task farmlive (TASK-553). Tags: V = verified in this run (container logs, read only), U = not...)
@@ -1333,6 +1336,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 - [fidprobe.md](probes/fidprobe.md): d2fidprobe run recipe (same-save probe, slice 1) (status: first live run done 2026-11-07 (scenarios 1 to 4, see the last section); the recipe below is VERIFIED LIVE...)
 - [fight-row-rebase-2026-11-29.md](probes/fight-row-rebase-2026-11-29.md): Fight row RED on the rebase-20261130 d2d: diagnosis, 2026-11-29 (status: current (card fightrowdiag, TASK-1249, branch agent/fightrowdiag). Why Proving Ground row...)
+- [fight-trace-2026-12-04.md](probes/fight-trace-2026-12-04.md): Fight trace: first measured symptoms, Paladin vs Sorceress (card fighttrace, 2026-12-04)
 - [firsthour.md](probes/firsthour.md): First hour: fresh hero, 60 realtime minutes at 1x
 - [fork-atomic-save-2026-11-28.md](probes/fork-atomic-save-2026-11-28.md): Fork atomic save (A1), cherry-picked onto the lab round, 2026-11-28 (status: current (2026-11-28, request A1 of fork-requests-2026-11-28.md, owner's go for the cherry-pick onto the...)
 - [fork-integration-2026-11-29.md](probes/fork-integration-2026-11-29.md): Fork integration branch 2026-11-29 (built, tested; nothing switched) (status: current (card forkintegrate, TASK-1209, 2026-11-29). One private fork branch carries the rebased line, the...)
@@ -1363,6 +1367,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ladder-live-2026-11-29.md](probes/ladder-live-2026-11-29.md): Ladder rows in the real game.exe 1.14d, single player (live check for fidelity PR L1) (status: final 2026-11-29 (agent ladderlive). Tags: V verified live (how said), U unverified. Real game.exe under...)
 - [ledger-review-2026-11-28.md](probes/ledger-review-2026-11-28.md): Dark ledger review, 2026-11-28 (reviewer, branch agent/ledgerrev) (status: current. Read-only review of every open row in `data/darklaunch/*.json` at main `11261bcc9`. Question per...)
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
+- [mac-lab-prove-2026-12-04.md](probes/mac-lab-prove-2026-12-04.md): Mac lab proof: pallheld-style Paladin T18 Andariel row and a boss-arena cell, 2026-12-04 (card maclab) (status: current. Tags: V = read from the run's own files this session, S = derived. Label: SETUP-EQUIPPED (clone...)
 - [managementfast-synthetic-2026-11-28.md](probes/managementfast-synthetic-2026-11-28.md): ui.managementFast synthetic proof (2026-11-28) (status: current. Ledger row `ui.managementFast`; user policy 2026-11-28: synthetic proof replaces a human click....)
 - [merc-revive-live-checklist.md](probes/merc-revive-live-checklist.md): Merc revive and hire: what is wired, what is not, live checklist (card mercgold) (status: knob `bot.mercReviveUnverified` retired 2026-11-28 (card ledexec): the legacy chore no longer revives and...)
 - [mercbr-2026-11-21.md](probes/mercbr-2026-11-21.md): mercbr: Blood Raven hand-in at Kashya and the free Act 1 merc (2026-11-21) (status: current. Tags: V verified (run named), S secondary, U unverified. Setups are CHEATED (quest word, level,...)
@@ -1498,6 +1503,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [teleport-proof-2026-12-01.md](probes/teleport-proof-2026-12-01.md): Teleport proof diagnosis, 2026-12-01
 - [test-characters.md](probes/test-characters.md): Test characters created by agents (provenance log) (status: current. One line per character an agent created on a lab slot or in a container (PROVENANCE RULE of the...)
 - [tools-trade-2026-11-22.md](probes/tools-trade-2026-11-22.md): Tools of the Trade stuck at a border exit (card toolstrade, 2026-11-22) (status: current. Tags: V = measured in a named run, S = source reading, U = unverified. Setups are CHEATED...)
+- [town-npc-presets-2026-12-04.md](probes/town-npc-presets-2026-12-04.md): Town NPC presets: what a fresh hero can know on arrival (card townnpcpreset) (status: current. Tags: V = measured in a named run, S = source reading, U = unverified. Setup: one throwaway...)
 - [town-plan-scenarios.md](probes/town-plan-scenarios.md): Town planner scenarios (card town1) (status: current (2026-11-21). Source: docs/design/fable-review-2026-11-21/town-planner-b-model.md section B4.)
 - [town-plan-stage2-2026-11-21.md](probes/town-plan-stage2-2026-11-21.md): Town planner, stages 1 and 2 (2026-11-21) (status: current. Design: docs/design/fable-review-2026-11-21/town-planner.md and appendix B. Nothing here was run...)
 - [town-plan-stage3-2026-11-22.md](probes/town-plan-stage3-2026-11-22.md): Town planner, stage 3 (purse), 2026-11-22 (status: current. Design: docs/design/fable-review-2026-11-21/town-planner-b-model.md (card tp-purse, TASK-757)....)
