@@ -17,6 +17,7 @@ branch: agent/arenagates
 lane: now
 evidence: docs/probes/arena-gates-2026-12-04.md
 verified: U
+result: "PARTIAL. Arena made faithful (tier kit by level, Sorceress T10 rev 2 with Greyform and the Energy to Strength move, potions after the pack clear via pre.kit_extra, purse 3000, full life after the points, per-seed runs, runner verdict, VOID rules, Clopper-Pearson gate); two defects of the 2026-12-03 arena found and fixed (consumables wiped by the tier clearinv, hero started at 30 percent life). Seeds 501-508 pre-registered. Sweeps (336 runs) started on the lab and were still running at hand-over; no gate derived yet. Not verified in the live game; CHEATED setup, direction plus readiness only under the owner rule in docs/process/boss-arena.md."
 owns:
   - "cmd/d2scenario/bossarena.go"
   - "cmd/d2scenario/bossarena_test.go"
@@ -48,10 +49,10 @@ Owner decision 2026-12-04: re-derive the Andariel readiness numbers from a faith
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Fidelity audit of the arena setup per class (V, code and one logged setup) written in the probe doc; rows fixed by data
-- [ ] #2 Seeds 501-508 and the pass rule pre-registered in data/seeds/heldout.json before any sweep run
+- [x] #1 Fidelity audit of the arena setup per class (V, code and one logged setup) written in the probe doc; rows fixed by data
+- [x] #2 Seeds 501-508 and the pass rule pre-registered in data/seeds/heldout.json before any sweep run
 - [ ] #3 Paladin and Sorceress sweeps run, runner-judged, 8 seeds per cell, VOID reruns unchanged
 - [ ] #4 Report per cell with Clopper-Pearson intervals, derived gates, comparison with the current rows
-- [ ] #5 docs/process/boss-arena.md states the owner rule for arena readiness evidence
-- [ ] #6 checks clean: preflight-local, ownscheck, backlog, contracts, seeds check, leakcheck, go tests
+- [x] #5 docs/process/boss-arena.md states the owner rule for arena readiness evidence
+- [x] #6 checks clean: preflight-local, ownscheck, backlog, contracts, seeds check, leakcheck, go tests
 <!-- AC:END -->
