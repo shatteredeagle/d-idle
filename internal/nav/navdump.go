@@ -27,6 +27,7 @@ type NavDump struct {
 	Exits     []d2map.Exit
 	Adjacent  []d2map.Adjacent
 	DoorTried map[string]int
+	Notes     string // the world's last border read, when it can say
 }
 
 // LoadNavDump reads a dump (plain or .gz) and rebuilds the level map.
@@ -82,6 +83,9 @@ func (n *Navigator) dumpFailure(levelNo int, cause error) {
 	d := NavDump{Level: lm.No, To: levelNo, Err: cause.Error(), Rect: lm.Rect, Presets: lm.Presets, Exits: lm.Exits, Adjacent: lm.Adjacent, DoorTried: map[string]int{}}
 	if o, err := n.observe(); err == nil {
 		d.Pos = d2map.Point{X: o.pos.X, Y: o.pos.Y}
+	}
+	if nw, ok := n.w.(interface{ Notes() string }); ok {
+		d.Notes = nw.Notes()
 	}
 	for p, c := range n.doorTried {
 		d.DoorTried[fmt.Sprintf("%d,%d", p.X, p.Y)] = c

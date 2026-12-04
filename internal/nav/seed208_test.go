@@ -29,7 +29,7 @@ func TestSweepSeedsBarracksGate(t *testing.T) {
 	for _, tc := range []struct {
 		seed  string
 		wantX int // the gap is on the west edge (0) or the east edge (279)
-	}{{"seed207", 0}, {"seed208", 279}, {"seed219", 279}} {
+	}{{"seed207", 0}, {"seed208", 279}, {"seed219", 279}, {"seed224", 0}} {
 		t.Run(tc.seed, func(t *testing.T) {
 			n, w := seedCloister(t, tc.seed)
 			lm := w.Current()
