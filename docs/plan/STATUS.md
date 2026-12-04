@@ -93,8 +93,7 @@
 | restartdesign | in-progress | - | `docs/research/adaptive-restart-design-2026-12-03.md` | - |
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
-| navfix | proposed | - | `internal/d2dworld/`<br>`internal/nav/seed103_test.go`<br>`internal/questboard/`<br>`data/questboard/resume.json`<br>`internal/bot/loop.go`<br>`internal/bot/failhazard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`docs/probes/navfix-2026-12-03.md` | - |
-| relsync | proposed | - | `docs/releases/0.1.4.md` | - |
+| navfix | queued | - | `internal/d2dworld/`<br>`internal/nav/seed103_test.go`<br>`internal/questboard/`<br>`data/questboard/resume.json`<br>`internal/bot/loop.go`<br>`internal/bot/failhazard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`docs/probes/navfix-2026-12-03.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
 | governrev | proposed | - | `docs/research/governance-review-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |

@@ -1,7 +1,7 @@
 ---
 id: TASK-1582
 title: 'navfix: nav no exit Outer Cloister to Barracks (link placement) plus no_exit retry timer and cool-down'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-03T23:37:00Z'
@@ -29,6 +29,7 @@ exclusive: []
 contracts: []
 result: "Fixed: d2dworld.placeLinked read a link offset as ABOVE when the Barracks (50x98) lies WEST of the Outer Cloister; the west edge was never scanned. Guessed second readings count only when proven open. Added park code no_exit (resume.json row, 10 min, 3 lifts, also for the auto boss) and knob bot.noExitCoolSec (20 s). Verified live (exploratory post-fix seed 103, SETUP-EQUIPPED Paladin, lockstep, writes after start 0): Barracks reached via the west gate, Andariel killed, split min 21, 0 deaths, Entered Lut Gholein, 0 action failed. Official 2 of 3 unchanged. U: same cause for the thrashlog Inner Cloister streaks."
 evidence: "docs/probes/navfix-2026-12-03.md; tests TestSeed103BarracksGateWest, TestReadyBossNoExitParkRetriesOnATimer, TestNoExitFailureCoolsDown"
+updated_date: '2026-12-04 01:04'
 ---
 
 ## Description
