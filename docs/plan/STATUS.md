@@ -95,6 +95,7 @@
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
 | cainfix4 | proposed | - | `internal/bot/rewardhold.go`<br>`internal/bot/rewardhold_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`docs/probes/cainfix4-2026-12-03.md`<br>`internal/bot/goal.go`<br>`internal/town/rewardhold.go`<br>`internal/town/rewardhold_test.go`<br>`internal/town/chores.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go` | - |
+| navsweep | proposed | - | `internal/nav/gatedoor.go`<br>`internal/nav/navdump.go`<br>`internal/nav/exit.go`<br>`internal/nav/seed104_test.go`<br>`internal/nav/seed208_test.go`<br>`internal/d2dworld/border.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/placelinked_test.go`<br>`internal/d2dworld/testdata/seed207/`<br>`internal/d2dworld/testdata/seed208/`<br>`internal/d2dworld/testdata/seed219/`<br>`internal/d2dworld/testdata/seed224/`<br>`internal/d2dworld/testdata/seed104/`<br>`internal/questboard/resume.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_ready_test.go`<br>`data/questboard/resume.json`<br>`docs/probes/nav-sweep-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | imbueslot | proposed | - | `internal/town/imbue.go`<br>`internal/town/imbue_test.go`<br>`internal/plandata/imbue_slots.go`<br>`internal/plandata/imbue-slots.json`<br>`internal/plandata/chores_defaults_test.go`<br>`docs/town.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
@@ -198,6 +199,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2e950be43 12-04 00:27 `Merge agent/navsweep: Merge branch 'main' into navsweep` (navsweep)
+- 3878136bc 12-04 00:25 `Merge branch 'main' into navsweep` (-)
 - 8b2154d10 12-04 00:09 `Merge agent/cainfix: Merge branch 'main' into cainfix4` (cainfix)
 - 0fa4c75dc 12-04 00:06 `Merge branch 'main' into cainfix4` (-)
 - d2d1f9320 12-03 23:58 `Merge agent/macrelease: Merge branch 'main' into macrelease` (macrelease)
@@ -206,6 +209,4 @@
 - 2ee98efa0 12-03 23:56 `Merge branch 'main' into runresults` (-)
 - 7a485a227 12-03 23:52 `Merge agent/sorcstats: Merge branch 'main' into sorcstats` (sorcstats)
 - d3ffcf793 12-03 23:52 `Merge agent/potionstock: Merge branch 'main' into potionstock` (potionstock)
-- 5aaca3f0f 12-03 23:49 `Merge branch 'main' into sorcstats` (-)
-- a1b1eb759 12-03 23:49 `Merge branch 'main' into potionstock` (-)
 <!-- statusgen:end -->
