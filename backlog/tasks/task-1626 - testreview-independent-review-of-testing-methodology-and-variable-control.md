@@ -1,10 +1,11 @@
 ---
 id: TASK-1626
 title: 'testreview: independent review of testing methodology and variable control'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T17:38:00Z'
+updated_date: '2026-12-04T18:03:00Z'
 labels:
   - docs
   - research
