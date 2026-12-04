@@ -1,0 +1,20 @@
+{
+  "decided": "2026-12-03 (user, popup)",
+  "seeds": [101, 102, 103],
+  "pass_rule": "boss killed on 2 of 3 held-out seeds",
+  "exploratory": "seed 13 and every seed before the decision are exploratory: tuning may use them, a pass on them never counts",
+  "rule": "Nothing is tuned on a held-out seed; a rerun after a fix is exploratory only.",
+  "results": [
+    {
+      "date": "2026-12-03",
+      "build": "Paladin",
+      "label": "kit-solid Paladin/T18 (setup-equipped)",
+      "boss": "Andariel",
+      "per_seed": {"101": "killed", "102": "killed", "103": "failed"},
+      "outcome": "2 of 3",
+      "note": "103 failed on a navigation defect fixed afterwards by agent/navfix; the post-fix rerun is exploratory only.",
+      "evidence": "docs/probes/andariel-heldout-paladin-2026-12-03.md"
+    },
+    {"build": "Sorceress", "status": "pending"}
+  ]
+}
