@@ -349,12 +349,16 @@ func phaseIndex(ph []string, name string) int {
 type hurtOnClear struct {
 	*duel
 	hurt bool
+	to   int // life percent after the first slice (default 30)
 }
 
 func (h *hurtOnClear) ClearAround(ctx context.Context, p Pt, r int, b time.Duration) error {
 	if !h.hurt {
 		h.hurt = true
-		h.life = h.max * 30 / 100
+		if h.to == 0 {
+			h.to = 30
+		}
+		h.life = h.max * h.to / 100
 	}
 	return h.duel.ClearAround(ctx, p, r, b)
 }
@@ -393,5 +397,68 @@ func TestOuterClearRetreatsThroughThePortal(t *testing.T) {
 		if d.life*100/d.max < 30 && d.mons[0].Alive() {
 			t.Errorf("%s: still hurt and the boss alive", h.class)
 		}
+	}
+}
+
+// Crowd line (card bossbehaviour): with five or more hostiles around the hero the row's retreat line rises (Paladin and unscoped
+// rows carry crowdN, crowdRetreatPct; the Sorceress row has none and keeps its own line), a lone boss does not count as a crowd.
+func TestCrowdRaisesTheRetreatLine(t *testing.T) {
+	for _, h := range []struct {
+		class     string
+		melee     bool
+		crowd     int
+		boss      bool
+		lifePct   int
+		wantRetre bool
+	}{
+		{"paladin", true, 8, false, 60, true},
+		{"paladin", true, 2, false, 60, false},
+		{"paladin", true, 0, true, 60, false}, // only her: the 45 line
+		{"paladin", true, 8, false, 40, true},
+		{"sorceress", false, 8, false, 60, false}, // her row has no crowd line
+		{"sorceress", false, 8, false, 35, true},  // under her own line of 40
+	} {
+		d := newDuel(250, 20, 12, h.melee)
+		d.pos = Pt{181, 342}
+		d.life = d.max * h.lifePct / 100
+		for i := 0; i < h.crowd; i++ {
+			d.addBoss(Mon{Class: 60, Pos: Pt{178 + i%3, 340 + i/3}, UniqueNo: -1}, AreaCatacombs4, 5)
+		}
+		e, ok, _ := pickEncounter(NameAndariel, Hero{Class: h.class, Melee: h.melee})
+		if !ok {
+			t.Fatal("no row")
+		}
+		v, _ := d.fake.View(context.Background())
+		got := v.LifePct() < (&e).retreatLine(v)
+		if got != h.wantRetre {
+			t.Errorf("%s crowd %d life %d: retreat %v, want %v (line %d)", h.class, h.crowd, h.lifePct, got, h.wantRetre, (&e).retreatLine(v))
+		}
+	}
+}
+
+// Between waves of the outer clear a hurt hero with nobody close takes a heal trip through the portal (not counted against the
+// retreat trips), then the sweep goes on.
+func TestTopUpBetweenWavesOfTheOuterClear(t *testing.T) {
+	d := &hurtOnClear{duel: newDuel(250, 20, 12, true), to: 60} // 60: over the retreat line, under the pull line
+	d.class, d.pos = "paladin", Pt{181, 342}
+	d.life = d.max // healthy at the pull
+	for i := 0; i < 8; i++ {
+		d.addBoss(Mon{Class: 60, Pos: Pt{175 + i, 340}, UniqueNo: -1}, AreaCatacombs4, 5)
+	}
+	s := andariel()
+	s.Kite = nil
+	res, err := Run(context.Background(), s, d.fake, struct {
+		Actions
+		Stager
+		FightTuner
+	}{d, d, d}, Opts{RetreatForce: true, Behaviour: true})
+	if err != nil {
+		t.Fatalf("%v %v", err, d.log)
+	}
+	if !has(res, "stage-heal") || has(res, "stage-retreat") {
+		t.Fatalf("want a top-up and no retreat: %v notes %v", res.Phases, res.Notes)
+	}
+	if d.trips == 0 {
+		t.Fatalf("no portal trip: %v", d.log)
 	}
 }

@@ -65,6 +65,40 @@ type Encounter struct {
 	// through the portal before the pull (0 = none). Both apply only with knob boss.behaviour on (card bossbehaviour).
 	StageFirst bool `json:"stageFirst,omitempty"`
 	PullMinPct int  `json:"pullMinPct,omitempty"`
+	// Crowd handling (card bossbehaviour, V clips: a clvl 14 hero lost 80 points of life in 20 to 40 s to the crowd at the lair
+	// door and the 45 percent line fired at 21): with CrowdN or more living hostiles within CrowdRadius of the hero the retreat
+	// line is CrowdRetreatPct instead of RetreatPct (0 = no crowd line). ClearSliceMs is the length of one outer-clear slice
+	// (default four fight slices), MaxTopUps the heal trips allowed between waves of the outer clear (they do not use up MaxTrips).
+	CrowdN          int `json:"crowdN,omitempty"`
+	CrowdRadius     int `json:"crowdRadius,omitempty"`
+	CrowdRetreatPct int `json:"crowdRetreatPct,omitempty"`
+	ClearSliceMs    int `json:"clearSliceMs,omitempty"`
+	MaxTopUps       int `json:"maxTopUps,omitempty"`
+}
+
+// retreatLine is the life percent under which the hero retreats now: the row's line, raised to the crowd line while a crowd
+// stands around the hero.
+func (e *Encounter) retreatLine(v View) int {
+	line := e.RetreatPct
+	if e.CrowdN > 0 && e.CrowdRetreatPct > line && e.crowdAround(v) >= e.CrowdN {
+		line = e.CrowdRetreatPct
+	}
+	return line
+}
+
+// crowdAround counts the living hostile non-minion monsters within CrowdRadius (default 12) of the hero that are not the boss.
+func (e *Encounter) crowdAround(v View) int {
+	r := e.CrowdRadius
+	if r <= 0 {
+		r = 12
+	}
+	n := 0
+	for _, m := range v.Monsters {
+		if m.Alive() && m.Hostile && !m.Minion && m.Pos.Dist(v.Pos) <= r && !strings.EqualFold(m.Name, e.Boss) {
+			n++
+		}
+	}
+	return n
 }
 
 // Hero is what a row is matched against: the combat profile's class key and whether it has a melee block.
@@ -131,6 +165,9 @@ func (e Encounter) Validate() error {
 	case "walk-drink":
 	default:
 		return fmt.Errorf("encounter %s: retreat %q (want portal or walk-drink)", e.Boss, e.Retreat)
+	}
+	if e.CrowdRetreatPct < 0 || e.CrowdRetreatPct > 100 || e.CrowdN < 0 || e.MaxTopUps < 0 || e.ClearSliceMs < 0 {
+		return fmt.Errorf("encounter %s: crowd fields out of range", e.Boss)
 	}
 	if e.PullMinPct < 0 || e.PullMinPct > 100 {
 		return fmt.Errorf("encounter %s: pullMinPct %d (want 0 to 100)", e.Boss, e.PullMinPct)
@@ -340,7 +377,14 @@ func (r *runner) slice() time.Duration {
 // script's own lines (escape, drink, chicken), which stay as the last resort once the trips are used up.
 func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
 	e := r.enc
-	if e == nil || e.RetreatPct <= 0 || v.LifePct() >= e.RetreatPct {
+	if e == nil || e.RetreatPct <= 0 {
+		return false, nil
+	}
+	line := e.RetreatPct
+	if r.o.Behaviour {
+		line = e.retreatLine(v)
+	}
+	if v.LifePct() >= line {
 		return false, nil
 	}
 	switch e.Retreat {

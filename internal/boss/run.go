@@ -226,6 +226,10 @@ func (r *runner) clearOuterStaged(ctx context.Context, oc OuterClear, budget tim
 	defer r.tune()()
 	end := r.w.Now().Add(budget)
 	step := 4 * r.slice()
+	if r.enc.ClearSliceMs > 0 {
+		step = time.Duration(r.enc.ClearSliceMs) * time.Millisecond
+	}
+	topUps := 0
 	for r.w.Now().Before(end) {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -240,6 +244,11 @@ func (r *runner) clearOuterStaged(ctx context.Context, oc OuterClear, budget tim
 		if acted, err := r.stageRetreat(ctx, v); err != nil {
 			return err
 		} else if acted {
+			continue
+		}
+		if done, err := r.waveTopUp(ctx, v, &topUps); err != nil {
+			return err
+		} else if done {
 			continue
 		}
 		t0 := r.w.Now()
@@ -263,10 +272,39 @@ func (r *runner) clearOuterStaged(ctx context.Context, oc OuterClear, budget tim
 			} else if acted {
 				continue
 			}
+			if done, err := r.waveTopUp(ctx, v, &topUps); err != nil {
+				return err
+			} else if done {
+				return nil // the wave is cleared and the hero is healed: on to the boss
+			}
 			return nil
 		}
 	}
 	return nil
+}
+
+// waveTopUp: between waves (nobody close), life under the row's PullMinPct and heal trips left (MaxTopUps): one trip through the
+// portal. It reports whether it went.
+func (r *runner) waveTopUp(ctx context.Context, v View, used *int) (bool, error) {
+	e := r.enc
+	if e == nil || e.MaxTopUps <= 0 || *used >= e.MaxTopUps || e.PullMinPct <= 0 || v.LifePct() >= e.PullMinPct || e.crowdAround(v) != 0 {
+		return false, nil
+	}
+	sg, ok := r.a.(Stager)
+	if !ok {
+		return false, nil
+	}
+	*used++
+	r.phase("stage-heal")
+	r.note("top-up between waves at %d%% life (%d of %d)", v.LifePct(), *used, e.MaxTopUps)
+	if err := sg.PortalTrip(ctx); err != nil {
+		if ctx.Err() != nil {
+			return false, ctx.Err()
+		}
+		r.note("top-up trip: %v", err)
+		return false, passFatal(err)
+	}
+	return true, nil
 }
 
 // stageFirst: the row asks for the portal before the door crowd and the behaviour switch is on.
