@@ -27,7 +27,7 @@ func seed207(t *testing.T) (*Navigator, *d2map.LevelMap) {
 	return n, lm
 }
 
-func TestSeed207GapDoorIsTheContactDoor(t *testing.T) {
+func TestSeed207ContactDoor(t *testing.T) {
 	n, lm := seed207(t)
 	o := &obs{lm: lm, pos: input.Point{X: 2, Y: 141}, level: 27, snap: &d2.Snapshot{}}
 	at, ok := n.contactDoor(o, 28)
@@ -45,7 +45,7 @@ func TestSeed207GapDoorIsTheContactDoor(t *testing.T) {
 }
 
 // The open gap needs no door: opened cells in the contact end the offer (the door is not used a second time and shut again).
-func TestSeed207OpenContactOffersNoDoor(t *testing.T) {
+func TestSeed207OpenContact(t *testing.T) {
 	n, lm := seed207(t)
 	openDumpDoor(lm, input.Point{X: 1, Y: 141})
 	o := &obs{lm: lm, pos: input.Point{X: 2, Y: 141}, level: 27, snap: &d2.Snapshot{}}
@@ -55,7 +55,7 @@ func TestSeed207OpenContactOffersNoDoor(t *testing.T) {
 }
 
 // The old rule (the loose pick of a door between the pockets) takes a door in another wall: the witness of the bug.
-func TestSeed207OldRulePicksAnotherWall(t *testing.T) {
+func TestSeed207OldRuleWitness(t *testing.T) {
 	n, lm := seed207(t)
 	o := &obs{lm: lm, pos: input.Point{X: 2, Y: 141}, level: 27, snap: &d2.Snapshot{}}
 	var doors []input.Point
