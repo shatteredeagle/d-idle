@@ -38,6 +38,17 @@
     "evidence": "docs/probes/andariel-recert-paladin-2026-12-03.md",
     "tier": "smoke"
   },
+  "sorceress_earned": {
+    "decided": "2026-12-04 (coordinator brief, committed before any run)",
+    "track": "earned",
+    "seeds": [401, 402, 403],
+    "build": "Sorceress",
+    "pass_rule": "Andariel killed on 2 of 3 by a fresh uncheated Sorceress played from clvl 1, no tier, no clone, no setup write, writes after start 0, accelerated lockstep lab d2d, default build, boss.retreat off, 8 h wall cap per seed",
+    "note": "Seed 7 (the sorcheld clone run) is exploratory: it logged an apparent earned Andariel kill at clvl 18, certified here on held-out seeds. Nothing is changed in code or data between seeds; a failure is diagnosed, not fixed, and a rerun after a fix is exploratory only.",
+    "status": "stopped",
+    "outcome": "INFORMATIONAL, stopped by the owner at game minute about 1200 (clvl 18), no Andariel kill, not a gate",
+    "evidence": "docs/probes/earned-sorceress-andariel-2026-12-04.md"
+  },
   "earned_paladin": {
     "decided": "2026-12-04 (coordinator brief, card earnedpal)",
     "seeds": [
@@ -51,6 +62,7 @@
     "note": "Registered before any run. Nothing is tuned on these seeds; a rerun after a fix is exploratory only.",
     "status": "stopped by the owner, informational (not a gate)",
     "evidence": "docs/probes/earned-paladin-andariel-2-2026-12-04.md"
+
   },
   "results": [
     {
