@@ -152,7 +152,11 @@ func collect(args []string) error {
 			continue
 		}
 		if _, err := os.Stat(filepath.Join(dir, fmt.Sprintf("L%d.json.gz", n))); err == nil {
-			continue // a resumed run
+			a := len(readRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-arrival.txt.gz", n))))
+			u := len(readRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-up.txt.gz", n))))
+			if a > 0 && a == u {
+				continue // a resumed run; a record whose grid after rooms up was cut short is taken again
+			}
 		}
 		t0 := time.Now()
 		rec := visit(ctx, c, *seed, n, truth, *linkWait, dir)
@@ -267,8 +271,17 @@ func visit(ctx context.Context, c *d2dctl.Client, seed, n int, truth map[int]Lvl
 	// rooms up: the cells that change when every room is built (SETUP verb, a writer)
 	c.Do(ctx, "debug rooms up")
 	time.Sleep(2 * time.Second)
-	if rows, err := c.Grid(ctx, 5); err == nil {
-		writeRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-up.txt.gz", n)), rows)
+	nArr := len(readRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-arrival.txt.gz", n))))
+	for try := 0; try < 6; try++ {
+		rows, err := c.Grid(ctx, 5)
+		if err == nil && len(rows) >= nArr {
+			writeRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-up.txt.gz", n)), rows)
+			break
+		}
+		if err == nil && try == 5 {
+			writeRows(filepath.Join(dir, fmt.Sprintf("L%d-grid-up.txt.gz", n)), rows)
+		}
+		time.Sleep(3 * time.Second)
 	}
 	if lm, err := c.LevelMonsters(ctx); err == nil {
 		rec.DoorsPost = lm.ObjPresets
