@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"sort"
 	"strings"
-	"time"
 )
 
 // The fight trace: per-fight symptom metrics and the event list the HTML timeline draws (docs/journal.md "Fight trace").
@@ -429,14 +428,14 @@ func (fm *FightModel) RenderFights(w interface{ Write([]byte) (int, error) }, to
 			p("%-8s %6d %5d %7.2f %6d %8s %6.0f%% %-14s %s\n", firstOf(f.Hero, "?"), f.DurMs/1000, f.Kills, f.AttacksPerSec, f.Moves, secs(f.FirstAtkMs), na, f.End, f.LastNo)
 		}
 	} else {
-		p("%-10s %6s %5s %6s %7s %6s %6s %8s %6s %6s %s\n", "hero", "sec", "kills", "atk/s", "idle", "idle%", "switch", "1st atk", "thrash", "never", "at")
+		p("%-10s %6s %5s %6s %7s %6s %6s %8s %6s %6s %s\n", "hero", "sec", "kills", "atk/s", "idle", "idle%", "switch", "1st atk", "thrash", "never", "log time")
 		for _, f := range fs {
 			open := ""
 			if f.Open {
 				open = " (open)"
 			}
 			p("%-10s %6.1f %5d %6.2f %7s %5.0f%% %6d %8s %6d %6d %s%s\n", firstOf(f.Hero, "?"), float64(f.DurMs)/1000, f.Kills, f.AttacksPerSec, secs(f.IdleMs), f.IdlePct,
-				f.Switches, secs(f.FirstAtkMs), f.Thrash, f.NeverAtk, time.UnixMilli(f.StartMs).UTC().Format("15:04:05"), open)
+				f.Switches, secs(f.FirstAtkMs), f.Thrash, f.NeverAtk, fm.at(f), open)
 		}
 		p("\nInterruptions by cause (lines are rate limited, so counts are floors; idle is exact):\n")
 		agg := map[string]*Cause{}
@@ -468,7 +467,7 @@ func (fm *FightModel) RenderFights(w interface{ Write([]byte) (int, error) }, to
 					break
 				}
 				f := fm.Fights[wr.Fight]
-				p("  %7s idle at +%s of fight %s (%s), %d hostiles in range, cause %s\n", secs(wr.Ms), secs(wr.T), time.UnixMilli(f.StartMs).UTC().Format("15:04:05"), firstOf(wr.Hero, "?"), wr.Host, firstOf(wr.Cause, "none"))
+				p("  %7s idle at +%s of fight %s (%s), %d hostiles in range, cause %s\n", secs(wr.Ms), secs(wr.T), fm.at(f), firstOf(wr.Hero, "?"), wr.Host, firstOf(wr.Cause, "none"))
 			}
 		}
 		if len(fm.Outside) > 0 {
@@ -512,4 +511,10 @@ func topCounts(m map[string]int, n, total int) string {
 		parts = append(parts, fmt.Sprintf("%s %.0f%%", k, 100*float64(m[k])/float64(max(total, 1))))
 	}
 	return strings.Join(parts, ", ")
+}
+
+// at is the start of a fight as m:ss since the first line of the log.
+func (fm *FightModel) at(f *Fight) string {
+	s := max(f.StartMs-fm.FirstMs, 0) / 1000
+	return fmt.Sprintf("%d:%02d", s/60, s%60)
 }

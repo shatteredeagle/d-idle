@@ -70,7 +70,7 @@ svg{width:100%;height:auto;display:block;touch-action:none}.lane text{fill:var(-
 <div class="card"><div class="bar"><button id="play">Play</button><button id="rew">|&lt;</button>
 <label>speed <select id="speed"><option>0.1</option><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select>x</label>
 <input type="range" id="scrub" min="0" max="1000" value="0" step="1"><span id="clock" class="mut"></span></div>
-<svg id="tl" viewBox="0 0 1000 300" preserveAspectRatio="none"></svg>
+<svg id="tl" viewBox="0 0 1000 300" style="min-height:240px"></svg>
 <div class="mut" id="legend"></div><div id="now" class="mut"></div></div>
 <h2>Decision sequence</h2><div class="card log"><table id="ev"></table></div>
 <h2>Worst moments (longest idle with hostiles in range)</h2><div class="card"><table id="worst"></table></div>
@@ -128,7 +128,7 @@ function draw(){var s=$("tl");s.textContent="";var ev=F.events,dur=Math.max(1,F.
  var mh=1;ev.forEach(function(e){mh=Math.max(mh,e.hostiles)});
  var pts=[],hp=[];ev.forEach(function(e){pts.push(X(e.t)+","+(48-26*e.hostiles/mh));hp.push(X(e.t)+","+(258-26*e.hp/100))});
  if(pts.length){s.appendChild(el("polyline",{points:pts.join(" "),fill:"none",stroke:"var(--acc)","stroke-width":1.5}));s.appendChild(el("polyline",{points:hp.join(" "),fill:"none",stroke:"var(--ok)","stroke-width":1.5}))}
- s.appendChild(el("text",{x:2,y:44,class:"lane"},"max "+mh));
+ s.appendChild(el("text",{x:2,y:46,class:"lane"},"max "+mh));
  var segs=[],c=null;ev.forEach(function(e){if(e.code==="target_acquired"||e.code==="target_switch"){if(c)c.to=e.t;c={id:e.id,mon:e.mon,from:e.t,to:F.durMs,tier:e.tier};segs.push(c)}else if((e.code==="target_dead"||e.code==="target_lost")&&c){c.to=e.t;c.end=e.code;c=null}});
  segs.forEach(function(g){var hue=(g.id*47)%360;var r=el("rect",{x:X(g.from),y:68,width:Math.max(1.5,X(g.to)-X(g.from)),height:18,fill:"hsl("+hue+",55%,50%)","fill-opacity":.75});tip(r,function(){return (g.mon||"?")+" #"+g.id+" ("+g.tier+") "+s1(g.from)+" to "+s1(g.to)+(g.end?" "+g.end:"")});s.appendChild(r)});
  ev.forEach(function(e){var x=X(e.t);
