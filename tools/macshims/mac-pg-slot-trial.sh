@@ -11,7 +11,7 @@ EOF
 chmod +x $L/bin/d2d-mac
 export PATH=$L/bin:/usr/bin:/bin:/usr/sbin:/sbin:$L/../.local/go/bin
 export D2D_PROCS_DIR=$L/procs D2D_AGENT=macfleet D2D_SLOTS=3
-export D2D_BIN=$L/bin/d2d-mac D2D_DATA=/Users/$(id -un)/Games/"Diablo II" D2BOT_BIN=$L/bin/d2bot
+export D2D_BIN=$L/bin/d2d-mac D2D_DATA="${D2D_DATA:-$L/../Games/Diablo II}" D2BOT_BIN=$L/bin/d2bot
 export PG_HERO_CORPUS=$L/hero-corpus D2D_HOST_ROLE=mac-m4 SDL_AUDIODRIVER=dummy
 export TMPDIR=/tmp
 rm -rf $L/out-trial; cd $L

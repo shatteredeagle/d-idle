@@ -39,5 +39,5 @@ Owner goal 2026-12-04. Done when the plan doc exists, the lab engine CI result i
 <!-- AC:BEGIN -->
 - [ ] #1 Feasibility with evidence: Proving Ground Linux-only list, lab engine macOS CI, Go on both minis, what the minis cannot build
 - [ ] #2 Plan doc with phases P0 to P4, ops patch, owner decision list
-- [ ] #3 One accelerated slot trial on the M4 compared with Orion (live; may stay unticked)
+- [ ] #3 One accelerated slot trial on the M4 compared with the worker host (live; may stay unticked)
 <!-- AC:END -->
