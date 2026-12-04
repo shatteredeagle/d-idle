@@ -99,6 +99,7 @@
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
+| macfleet | proposed | - | `docs/research/mac-lab-fleet-2026-12-04.md`<br>`tools/macshims/flock/main.go`<br>`tools/macshims/setsid/main.go`<br>`tools/macshims/agentrun-mac.sh`<br>`tools/macshims/d2dslot-bash32.patch.txt`<br>`tools/macshims/mac-engine-deps.sh`<br>`tools/macshims/mac-engine-build.sh`<br>`tools/macshims/mac-pg-slot-trial.sh` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -200,6 +201,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8d7642ccc 12-04 12:18 `Merge agent/macfleet: macfleet: leakcheck fix (host names in the plan doc)` (macfleet)
+- 669ebc533 12-04 12:03 `Merge origin/main into macfleet` (-)
 - d0cbb784b 12-04 11:23 `Merge agent/macsign: macsign: macOS signing and notarization tooling, mac-sign CI job (off), owner steps` (macsign)
 - f7410f244 12-04 09:51 `Merge agent/sorcfields: Merge branch 'main' into sorcfields` (sorcfields)
 - 29d10bf9e 12-04 09:51 `Merge agent/whymvp1: Merge branch 'main' into whymvp1` (whymvp1)
@@ -208,6 +211,4 @@
 - c586113db 12-04 09:24 `Merge origin/main into whymvp1` (-)
 - 81d9a9e6c 12-04 09:22 `Merge origin/main into sorcfields` (-)
 - f92b48a6e 12-04 09:15 `Merge agent/whyreview: Merge branch 'main' into whyreview` (whyreview)
-- 5614b3c51 12-04 09:13 `Merge branch 'main' into whyreview` (-)
-- 91e73a905 12-04 09:07 `Merge agent/sorcfireball: Merge branch 'main' into sorcfireball` (sorcfireball)
 <!-- statusgen:end -->

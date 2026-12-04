@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- macfleet: leakcheck fix (host names in the plan doc) <!--sg:agent/macfleet-->
 - macsign: macOS signing and notarization tooling, mac-sign CI job (off), owner steps <!--sg:agent/macsign-->
 - Merge branch 'main' into sorcfields <!--sg:agent/sorcfields-->
 - Merge branch 'main' into whymvp1 <!--sg:agent/whymvp1-->
