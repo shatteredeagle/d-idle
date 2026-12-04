@@ -132,6 +132,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/d2bot/adapters.go  credit-runner  cainfix4
+cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
@@ -163,7 +164,9 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/questboard/resume.json  credit-runner  navsweep
+data/seeds/heldout.json  live-agent  engagefix
 docs/away-drill.md  live-agent  awaydrill
+docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -209,6 +212,7 @@ docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
+docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
@@ -243,14 +247,18 @@ docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
+internal/bot/engaged.go  live-agent  engagefix
+internal/bot/engaged_test.go  live-agent  engagefix
 internal/bot/failcause.go  credit-runner  navbot
 internal/bot/failcause_test.go  credit-runner  navbot
 internal/bot/failhazard_test.go  credit-runner  navbot
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  cainfix4
+internal/bot/goal.go  live-agent  engagefix
 internal/bot/invariants.go  credit-runner  thrashfix
 internal/bot/invariants_test.go  credit-runner  thrashfix
 internal/bot/loop.go  credit-runner  navbot
+internal/bot/loop.go  live-agent  engagefix
 internal/bot/plan.go  live-agent  sorcfields
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/rewardhold.go  credit-runner  cainfix4
@@ -258,10 +266,23 @@ internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  cainfix4
+internal/bot/runner.go  live-agent  engagefix
+internal/bot/yield.go  live-agent  engagefix
+internal/bot/yield_test.go  live-agent  engagefix
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
+internal/combat/classdata.go  live-agent  engagefix
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/classdata/profiles.json  live-agent  engagefix
+internal/combat/commit.go  live-agent  engagefix
+internal/combat/commit_test.go  live-agent  engagefix
+internal/combat/fight.go  live-agent  engagefix
+internal/combat/fighter.go  live-agent  engagefix
+internal/combat/palprobe_test.go  live-agent  engagefix
+internal/combat/reach.go  live-agent  engagefix
+internal/combat/target.go  live-agent  engagefix
 internal/d2/  credit-runner  missilekind
+internal/d2dcombat/rig.go  live-agent  engagefix
 internal/d2dworld/border.go  credit-runner  navbot
 internal/d2dworld/border.go  credit-runner  navsweep
 internal/d2dworld/doors_test.go  credit-runner  navbot
@@ -281,6 +302,7 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
+internal/env/tuning_bot.go  live-agent  engagefix
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/levelplan/levelplan.go  live-agent  sorcfields
 internal/nav/borderhard_test.go  credit-runner  navbot
@@ -315,9 +337,12 @@ tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macdeploy
 tools/provingground/  credit-runner  palproof5
+tools/provingground/engagement_stats.py  live-agent  engagefix
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/golden/setup-played.tsv  live-agent  engagefix
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
+tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-javelin
@@ -342,6 +367,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
+tools/provingground/scenarios/tiers.json  live-agent  engagefix
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/tester-pack.sh  credit-runner  testerpack
 # END GENERATED OWNERS
