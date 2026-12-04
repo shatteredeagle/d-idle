@@ -84,7 +84,7 @@ Deliverable per item: V run counts (the existing harness style), a deviation row
 
 ### (b) Dynamic: one hidden game.exe instance, low load
 
-Recommendation: ONE instance (the hidden one the coordinator assigns from `tools/instances.conf`; never i0), `nice 19`, the heavy-run window only, three runs of at most 6 minutes each, on a throwaway character. Orion load: one Wine process at about one core for 20 minutes in total; no other instance.
+Recommendation: ONE instance (the hidden one the coordinator assigns from `tools/instances.conf`; never i0), `nice 19`, the heavy-run window only, three runs of at most 6 minutes each, on a throwaway character. Worker-host load: one Wine process at about one core for 20 minutes in total; no other instance.
 
 What is possible on the Wine path (V: docs/cheats.md for each; none new): SETUP by save edit before the start (level, stats, skills by save, quests, waypoints, start act, gear tier through the existing tier staging) and by memory writes (heal, life refill, `setstat`; ADR 0014 SETUP/INSTRUMENTATION/DIAGNOSIS, ledgered, throwaway only). NOT possible on game.exe: the d2d debug verbs (`debug goto`, `debug spawn`, `debug mon set`, `debug cast`, `dump`, `step`); the hero must walk to Catacombs 4 (U how long: the waypoint is at Catacombs 2; the bot and the arena already walk it on d2d) or take Andariel's level by quest and waypoint edits. Reading is free: `mem.OpenGame()` units (mode, position, life percent), the stat list (life, poison state 2, stat 0x4a), the missile table.
 
@@ -107,9 +107,9 @@ n: a sample is one fight window of 3,000 frames (2 minutes); 10 windows per engi
 
 ### Cost
 
-| step | agent-days | Orion / Wine load |
+| step | agent-days | Worker-host / Wine load |
 |---|---|---|
-| (a) S1 to S5 | about 2 to 3 (Sonnet; S3 needs the emulator on the worker host, idle machine) | none on Orion |
+| (a) S1 to S5 | about 2 to 3 (Sonnet; S3 needs the emulator on the worker host, idle machine) | none on the worker host |
 | (b) harness (a read-only Go logger and a script; the only code of this plan, written by a separate task) | about 1.5 | none until run |
 | (b) setup rehearsal on game.exe (reach the room, fixed spot) | about 0.5 | one instance, nice 19, 3 x 6 minutes |
 | (b) the 10 + 10 windows | about 1 | one instance, about 4 hours in all, window 23:00 to 07:00 only, d2d half on a lab slot |
