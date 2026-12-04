@@ -1,10 +1,11 @@
 ---
 id: TASK-1601
 title: 'readyarb: are the arbiter control switches ready to graduate'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T02:39:00Z'
+updated_date: '2026-12-04T06:34:00Z'
 labels:
   - bot
   - probe
