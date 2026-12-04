@@ -1,10 +1,13 @@
 ---
 id: TASK-1592
-title: 'govtools: ownscheck dir owns, ci main concurrency, one card parser, closing fields'
-status: Proposed
+title: >-
+  govtools: ownscheck dir owns, ci main concurrency, one card parser, closing
+  fields
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T01:13:00Z'
+updated_date: '2026-12-04T02:49:00Z'
 labels:
   - ops
   - chore

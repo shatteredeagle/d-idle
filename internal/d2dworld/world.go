@@ -249,6 +249,11 @@ func (w *World) update(ctx context.Context, force bool) (d2map.State, error) {
 		st.NewRooms = w.fetch(ctx, l, rect, pos)
 		if st.LevelChanged {
 			w.logf("d2dworld: arrived in level %d: %s (pending %d, linkwait %v, known %d of %d cells)", li.ID, w.LastBorderNote, l.pending, w.o.LinkWait, l.m.Grid.KnownCount(), rect.W*rect.H)
+			var ex []string
+			for _, e := range l.m.Exits {
+				ex = append(ex, fmt.Sprintf("->%d@%d,%d", e.Dest, e.Pos.X, e.Pos.Y))
+			}
+			w.logf("d2dworld: level %d rect %+v exits %v", li.ID, rect, ex)
 		}
 		if st.LevelChanged && l.pending > 0 && w.o.LinkWait > 0 {
 			t0 := time.Now()
@@ -504,6 +509,11 @@ func mergeRows(g *d2map.Grid, rect d2map.Rect, rows []string, maxCells int) stri
 		}
 	}
 	return note
+}
+
+// Notes is a one-line account of what the last border read saw (for the nav failure dump, card navsweep).
+func (w *World) Notes() string {
+	return fmt.Sprintf("border %q grid %q linked %v link-end %q", w.LastBorderNote, w.LastGridNote, w.LastLinked, w.LinkEnd)
 }
 
 // Doors lists the preset positions of the level whose name says door (U: d2d names; a closed door is probably
@@ -808,4 +818,35 @@ func (w *World) mergeTriggers(ctx context.Context, l *lvl) {
 		}
 	}
 	w.LastTriggerNote = fmt.Sprintf("warptriggers: %d areas", len(doc.Warps))
+}
+
+// RawProbe sends read-only debug verbs to d2d and returns the raw replies, for the nav failure dump (card navsweep2,
+// diagnostics only: it changes nothing in the game). Keys are the verb lines; "blocked x y" lines probe the cells
+// around the hero at a quarter cell, so a replay can compare d2d's own answer with the grid the bot holds.
+func (w *World) RawProbe(ctx context.Context, px, py float64, span float64) map[string]string {
+	type doer interface {
+		Do(ctx context.Context, line string) (*d2dctl.Reply, error)
+	}
+	d, ok := w.v.(doer)
+	if !ok {
+		return nil
+	}
+	out := map[string]string{}
+	ask := func(line string) {
+		r, err := d.Do(ctx, line)
+		if err != nil {
+			out[line] = "err " + err.Error()
+			return
+		}
+		out[line] = strings.Join(r.Lines, "\n") + "\nok " + r.Rest
+	}
+	for _, l := range []string{"debug level", "debug nearby", "debug warps", "debug players", "debug layout", "debug grid 5"} {
+		ask(l)
+	}
+	for y := py - span; y <= py+span; y += 0.25 {
+		for x := px - span; x <= px+span; x += 0.25 {
+			ask(fmt.Sprintf("debug blocked %.2f %.2f", x, y))
+		}
+	}
+	return out
 }

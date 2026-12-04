@@ -222,6 +222,7 @@ type Runner struct {
 	noProfileWhat  string                       // the park line last logged; loop goroutine only
 	boardTraining  atomic.Bool                  // the board's last slice was its training slice: the leveling filler's own work (starvedcause.go)
 	parkedBoard    atomic.Bool                  // quest board Idle mode: standing in town on purpose, the stall watchdog stays quiet (boardmode.go)
+	cpCasting      atomic.Bool                  // checkpointStep's own portal cast is running: the guard must not cancel it
 	noTP           atomic.Bool                  // the running task step has Constraints.NoTownPortal: no safety portal, no trip
 	farmMu         sync.Mutex                   // guards farm
 	farm           farmProgress                 // runs goal progress across farmStep restarts (farm.go)
@@ -233,6 +234,7 @@ type Runner struct {
 	questTravel    atomic.Bool                  // a quest step is walking: a border-loop ban does not stop it (staletarget.go)
 	inTown         atomic.Bool                  // the hero stands in a town area (observe.go): the roam coverage is not read there
 	farmOff        string                       // why the farm loop is off for this session (mu)
+	playerHandIn   atomic.Bool                  // the player's own hand-in tap is being served (boardHandIn): the reward hold is lifted for it
 	bossRun        atomic.Bool                  // a boss script is running (Deps.Task.Boss): routine town trips wait, the guard's re-plan cancels are off
 	chores         choreWatch                   // a town chore is running (townguard.go)
 	backField      choreWatch                   // the leg back to the field is running (townguard.go)

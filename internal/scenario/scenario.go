@@ -304,6 +304,10 @@ type Trigger struct {
 	// TapTry makes the tapper also press the owner's "Try anyway" (verb try, confirmed) on a chunk the board refuses by readiness
 	// (the boss arena tests the fight, not the readiness gate; a measured run never takes the override, V questsapi.go). HTTP tapper only.
 	TapTry bool `json:"tap_try,omitempty"`
+	// TapRetryMin makes the tapper press "Try again" (verb retry) on a chunk of its quest the board parked, once this many virtual
+	// minutes have passed since the park, at most tapRetryMax times (the player who levels the hero and tries again; 0: a park
+	// ends the tapper, as before). HTTP tapper on the virtual grid only.
+	TapRetryMin int `json:"tap_retry_min,omitempty"`
 	// TapChunks limits the taps to these chunks of the scenario's quest (empty: every chunk, a whole chain).
 	TapChunks []string `json:"tap_chunks,omitempty"`
 	// API are calls the runner makes on the bot's answer listener, with a scenario-local token, as the viewer would

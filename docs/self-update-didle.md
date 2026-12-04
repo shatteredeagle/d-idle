@@ -12,6 +12,10 @@ Trigger: push of a tag `didle-vX.Y.Z`, or manual dispatch with `tag` and `dry_ru
 
 `release/didlesign` exists because `cmd/d2sign sign` only accepts the container's schema-1 manifest and refuses the schema-2 one (V: it answers "neither a valid manifest nor a REVOKED document"). Same key files and signature format; tests in `release/didlesign/main_test.go`. Slice 1 or the coordinator may fold it into `d2sign` later.
 
+### Optional: the macOS arm64 bundle (card macrelease)
+
+A fourth job `mac` (macos-15) builds `didle-<ver>-darwin-arm64.tar.gz`; it is OFF unless the repository variable `DIDLE_MAC_ENABLED=true` or a manual run sets the input `mac`. Off, the six-file draft above is unchanged; on, the draft has seven files and the manifest a `darwin/arm64` asset. Read the compatibility hazard (clients before this change cannot parse such a manifest) in [research/macos-release-2026-12-03.md](research/macos-release-2026-12-03.md) before setting the variable. No notarization; ad-hoc signed.
+
 ## What the launcher does with a staged update
 
 A verified staged update (`ReadReady`) is applied at the next start. While the launcher runs, its dashboard probe notices the staged update, sets `update: ready` in `data/state.json` (so `didle status` shows level `update-ready`) and shows one desktop notification, `update-ready`, on by default (`didle notify`, docs/standalone-bundle.md "Background start, autostart, notifications"). Nothing is downloaded or applied by the probe. A hidden start (`--background`) applies the update the same way as a console start.

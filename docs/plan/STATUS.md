@@ -94,7 +94,8 @@
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | thrashfix | proposed | - | `docs/research/town-thrash-analysis-2026-12-03.md`<br>`internal/bot/invariants.go`<br>`internal/bot/invariants_test.go`<br>`docs/invariants.md` | - |
 | macresearch | proposed | - | `docs/research/macos-bundle-2026-12-03.md` | - |
-| govtools | proposed | - | `tools/ci/ownscheck.py`<br>`tools/ci/test_ownscheck.py`<br>`.github/workflows/ci.yml`<br>`tools/backlog/check.py`<br>`tools/backlog/status.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_check.py`<br>`tools/backlog/test_status_frontmatter.py`<br>`tools/backlog/test_new_task.py`<br>`backlog/config.yml`<br>`docs/backlog-howto.md` | - |
+| cainfix4 | proposed | - | `internal/bot/rewardhold.go`<br>`internal/bot/rewardhold_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`docs/probes/cainfix4-2026-12-03.md`<br>`internal/bot/goal.go`<br>`internal/town/rewardhold.go`<br>`internal/town/rewardhold_test.go`<br>`internal/town/chores.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go` | - |
+| navsweep | proposed | - | `internal/nav/gatedoor.go`<br>`internal/nav/navdump.go`<br>`internal/nav/exit.go`<br>`internal/nav/seed104_test.go`<br>`internal/nav/seed208_test.go`<br>`internal/d2dworld/border.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/placelinked_test.go`<br>`internal/d2dworld/testdata/seed207/`<br>`internal/d2dworld/testdata/seed208/`<br>`internal/d2dworld/testdata/seed219/`<br>`internal/d2dworld/testdata/seed224/`<br>`internal/d2dworld/testdata/seed104/`<br>`internal/questboard/resume.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_ready_test.go`<br>`data/questboard/resume.json`<br>`docs/probes/nav-sweep-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -197,14 +198,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 0a364d525 12-03 21:38 `Merge agent/govtools: Merge origin/main into govtools` (govtools)
-- 11c81fcdd 12-03 21:34 `Merge origin/main into govtools` (-)
-- 962a9abf0 12-03 20:44 `Merge agent/recert: Merge branch 'main' into recert` (recert)
-- 7cc448753 12-03 20:43 `Merge branch 'main' into recert` (-)
-- 264076ff7 12-03 20:41 `Merge agent/splitrestore: Merge branch 'main' into splitrestore` (splitrestore)
-- bdca7fdde 12-03 20:39 `Merge branch 'main' into splitrestore` (-)
-- 18712bae9 12-03 20:33 `Merge remote-tracking branch 'origin/main' into agent/splitrestore` (-)
-- 5648e9c0e 12-03 20:29 `Merge agent/govdocs: Merge branch 'main' into govdocs` (govdocs)
-- 190edbc6e 12-03 20:27 `Merge branch 'main' into govdocs` (-)
-- 0f86ee994 12-03 20:23 `Merge branch 'main' into govtools` (-)
+- 716859d70 12-04 02:57 `Merge agent/navsweep2: Merge branch 'main' into navsweep2` (navsweep2)
+- 8bf73887c 12-04 02:56 `Merge branch 'main' into navsweep2` (-)
+- 293a19e27 12-04 02:23 `Merge agent/ckptfix: Merge branch 'main' into ckptfix` (ckptfix)
+- 9a7e324e4 12-04 02:22 `Merge branch 'main' into ckptfix` (-)
+- f867d596b 12-04 02:15 `Merge origin/main into ckptfix` (-)
+- 957ce6a0f 12-04 02:07 `Merge agent/smithfix: Merge branch 'main' into smithfix` (smithfix)
+- 049d0f6a7 12-04 02:05 `Merge branch 'main' into smithfix` (-)
+- b66ef4fae 12-04 01:56 `Merge agent/readycombat: readycombat: tiers rows, Barbarian skill ids in the class check, merge main` (readycombat)
+- e9740a01c 12-04 01:37 `Merge branch 'main' into readycombat` (-)
+- ccf7b7ebf 12-04 01:26 `Merge agent/readyarb: Merge origin/main into readyarb` (readyarb)
 <!-- statusgen:end -->

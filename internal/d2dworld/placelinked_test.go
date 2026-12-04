@@ -160,3 +160,27 @@ func TestAdjacentAlternateReadingLeavesNoUnprovenStrip(t *testing.T) {
 		}
 	}
 }
+
+// Card navsweep (sweep seed 208): a neighbour that starts before our origin on the along-edge axis may reach past our far
+// edge, so its placement covers our whole extent on that axis (the Outer Cloister 56x40 with the Barracks at 56,-21, 60x56).
+func TestPlaceLinkedCoversOurWholeExtentAlongTheEdge(t *testing.T) {
+	own := Placement{Level: 27, X: 3000, Y: 960, W: 56, H: 40}
+	for _, c := range []struct {
+		name string
+		near Near
+		want Placement
+	}{
+		{"east, starts above", Near{28, 56, -21}, Placement{Level: 28, X: 3056, Y: 939, W: 56, H: 61}},
+		{"west, starts above (alternate reading)", Near{28, -50, -8}, Placement{Level: 28, X: 2950, Y: 952, W: 50, H: 48, Alt: true}},
+		{"above, starts left", Near{28, -10, -20}, Placement{Level: 28, X: 2990, Y: 940, W: 66, H: 20}},
+		{"east, starts below (unchanged)", Near{28, 56, 5}, Placement{Level: 28, X: 3056, Y: 965, W: 56, H: 40}},
+	} {
+		found := false
+		for _, g := range placeLinked(own, nil, []Near{c.near}) {
+			found = found || g == c.want
+		}
+		if !found {
+			t.Fatalf("%s: no placement %+v in %+v", c.name, c.want, placeLinked(own, nil, []Near{c.near}))
+		}
+	}
+}
