@@ -97,6 +97,7 @@
 | cainfix4 | proposed | - | `internal/bot/rewardhold.go`<br>`internal/bot/rewardhold_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`docs/probes/cainfix4-2026-12-03.md`<br>`internal/bot/goal.go`<br>`internal/town/rewardhold.go`<br>`internal/town/rewardhold_test.go`<br>`internal/town/chores.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go` | - |
 | navsweep | proposed | - | `internal/nav/gatedoor.go`<br>`internal/nav/navdump.go`<br>`internal/nav/exit.go`<br>`internal/nav/seed104_test.go`<br>`internal/nav/seed208_test.go`<br>`internal/d2dworld/border.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/placelinked_test.go`<br>`internal/d2dworld/testdata/seed207/`<br>`internal/d2dworld/testdata/seed208/`<br>`internal/d2dworld/testdata/seed219/`<br>`internal/d2dworld/testdata/seed224/`<br>`internal/d2dworld/testdata/seed104/`<br>`internal/questboard/resume.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_ready_test.go`<br>`data/questboard/resume.json`<br>`docs/probes/nav-sweep-2026-12-03.md` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
+| act1curve | proposed | - | `docs/research/act1-leveling-curve-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -198,6 +199,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 28641ff3b 12-04 08:47 `Merge agent/act1curve: act1curve: Act 1 Normal leveling curve and Andariel gate levels (research)` (act1curve)
 - c4e284363 12-04 07:59 `Merge agent/sorcheld: Merge remote-tracking branch 'origin/main' into agent/sorcheld` (sorcheld)
 - 7950726e8 12-04 07:53 `Merge remote-tracking branch 'origin/main' into agent/sorcheld` (-)
 - c3754bd11 12-04 05:00 `Merge agent/readytown: Merge branch 'main' into readytown` (readytown)
@@ -207,5 +209,4 @@
 - 293a19e27 12-04 02:23 `Merge agent/ckptfix: Merge branch 'main' into ckptfix` (ckptfix)
 - 9a7e324e4 12-04 02:22 `Merge branch 'main' into ckptfix` (-)
 - f867d596b 12-04 02:15 `Merge origin/main into ckptfix` (-)
-- 957ce6a0f 12-04 02:07 `Merge agent/smithfix: Merge branch 'main' into smithfix` (smithfix)
 <!-- statusgen:end -->
