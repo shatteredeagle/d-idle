@@ -521,3 +521,28 @@ func (n *Navigator) hardNear(p input.Point, r float64) bool {
 	}
 	return false
 }
+
+// TargetGeom describes p against the current level for a log line (diagnosis of walks that end in an exit): level,
+// rectangle, grid flags at p, the exits with their distance to p and whether their read trigger takes a click at p,
+// and the state of the mouth gate.
+func (n *Navigator) TargetGeom(p input.Point) string {
+	if n.w == nil {
+		return "no world"
+	}
+	lm := n.w.Current()
+	if lm == nil {
+		return "no level"
+	}
+	s := fmt.Sprintf("level %d rect %+v inRect %t arrival %t stay %t wantExit %d", lm.No, lm.Rect, lm.Rect.Contains(p.X, p.Y), n.arrival, n.stayLevel == lm.No, n.wantExit)
+	if lm.Grid != nil {
+		fl, ok := lm.Grid.Flags(p.X, p.Y)
+		s += fmt.Sprintf(" known %t flags %#x walkable %t", ok, fl, lm.Grid.Walkable(p.X, p.Y))
+	}
+	for _, e := range lm.Exits {
+		s += fmt.Sprintf(" exit->%d@%d,%d d%.0f trigger %t", e.Dest, e.Pos.X, e.Pos.Y, dist(exitPoint(e.Pos), p), e.Trigger != nil)
+		if e.Trigger != nil {
+			s += fmt.Sprintf(" takes %t", e.Trigger.ClickNear(p.X, p.Y, readTriggerMargin))
+		}
+	}
+	return s
+}
