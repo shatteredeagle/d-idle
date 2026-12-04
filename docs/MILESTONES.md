@@ -37,7 +37,8 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 144 | 107 | 1 | 0 | 29 | 0 | 7 | 74% | 2026-12-04 | 9 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1596 navsweep |
+| (none) no milestone | 145 | 107 | 1 | 0 | 29 | 0 | 8 | 74% | 2026-12-04 | 9 | TASK-1563 restartdesign, TASK-1572 earnedandy, TASK-1596 navsweep |
+| m-6 Combat loadout | 30 | 28 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-04 | 0 | - |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 33 | 11 | 0 | 0 | 0 | 17 | 0 | 33% | 2026-12-04 | 22 | - |
@@ -46,7 +47,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-21 Bot core and arbiter | 138 | 123 | 0 | 0 | 8 | 0 | 4 | 89% | 2026-12-04 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-24 Research and reviews | 64 | 56 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
-| m-6 Combat loadout | 29 | 27 | 0 | 0 | 2 | 0 | 0 | 93% | 2026-12-03 | 0 | - |
 | m-14 Proving Ground and lab | 117 | 111 | 0 | 0 | 4 | 0 | 0 | 95% | 2026-12-03 | 6 | - |
 | m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-03 | 0 | - |
 | m-23 Lab ops and tooling | 18 | 17 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-03 | 3 | TASK-745 mgonejob |

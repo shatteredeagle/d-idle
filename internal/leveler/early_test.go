@@ -319,13 +319,37 @@ func TestEarlyAmazonCastsExplodingArrowFromClvl12(t *testing.T) {
 
 func skillAt(snaps map[int]snapshotAt, lv int, name string) int { return snaps[lv].skills[name] }
 
-// Sorceress (sorcstd, Option A 2026-11-30, community-standard order): Charged Bolt first (no Warmth, no Energy), Frost
+// Sorceress cold table, opt-in by name since 2026-12-04 (sorcstd, Option A 2026-11-30, community-standard order): Charged Bolt first (no Warmth, no Energy), Frost
 // Nova at 6, Static Field and Telekinesis next, Frozen Armor after them, Charged Bolt 7 at clvl 12; 5 Vitality per level
 // after the Str floor. The planner cannot hold the clvl 5 point the guides save, so it goes to Charged Bolt.
+// The fresh Sorceress table since 2026-12-04 (card sorcfireball): Fire Bolt to clvl 11 then Fire Ball, all Vitality.
+func TestBuildV2SorceressFireBallSequence(t *testing.T) {
+	geartest.Need(t)
+	if SelectBuild("sorceress", 1, nil) != SorceressFireBall {
+		t.Fatal("fresh Sorceress is not the Fire Ball table")
+	}
+	snaps, problems := replay(t, "sorceress", 15, 5)
+	for _, p := range problems {
+		t.Error(p)
+	}
+	if got := skillString(snaps[15].skills); got != "Fire Ball=4 Fire Bolt=11" {
+		t.Errorf("clvl 15: %q", got)
+	}
+	if skillAt(snaps, 15, "Charged Bolt") != 0 || skillAt(snaps, 15, "Static Field") != 0 {
+		t.Error("cold skills bought by the Fire Ball table")
+	}
+	ci, _ := gear.ClassStart("sorceress")
+	for lv := 2; lv <= 15; lv++ {
+		if a := snaps[lv].attr; a[Ene] != ci.Ene {
+			t.Errorf("clvl %d: Energy %d moved from %d (all Vitality table)", lv, a[Ene], ci.Ene)
+		}
+	}
+}
+
 func TestBuildV2SorceressSequence(t *testing.T) {
 	geartest.Need(t)
 	for _, denAt := range []int{3, 5, 8} { // the reward point arrives whenever the Den is done: the order is the table's
-		snaps, problems := replay(t, "sorceress", 15, denAt)
+		snaps, problems := replayBuild(t, "sorceress", SorceressNormal30, 15, denAt)
 		for _, p := range problems {
 			t.Errorf("den at %d: %s", denAt, p)
 		}
@@ -343,7 +367,7 @@ func TestBuildV2SorceressSequence(t *testing.T) {
 			t.Errorf("den at %d: Warmth or Energy Shield bought", denAt)
 		}
 	}
-	snaps, _ := replay(t, "sorceress", 15, 5)
+	snaps, _ := replayBuild(t, "sorceress", SorceressNormal30, 15, 5)
 	for lv, w := range map[int]string{
 		4:  "Charged Bolt=3",
 		5:  "Charged Bolt=5",
