@@ -8,6 +8,12 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- skillcards: backlog cards from the skill-usage review (castlen, slotwhen, barbshouts, tablecover, immuneanswer, sorcstatic, tables5, respecdriver, necroready2) <!--sg:agent/skillcards-->
+- Merge branch 'main' into combatreview <!--sg:agent/combatreview-->
+- Merge branch 'main' into skillreview <!--sg:agent/skillreview-->
+- Merge branch 'main' into killbar <!--sg:agent/killbar-->
+- Merge branch 'main' into pacing <!--sg:agent/pacing-->
+- Merge branch 'main' into bossfidelity <!--sg:agent/bossfidelity-->
 - Merge branch 'main' into clips <!--sg:agent/clips-->
 - Merge remote-tracking branch 'origin/main' into agent/officialrows <!--sg:agent/officialrows-->
 - Merge branch 'main' into testrules <!--sg:agent/testrules-->
