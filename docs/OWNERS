@@ -203,6 +203,7 @@ docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
+docs/probes/darklaunch-ready-combat-2026-12-03.md  live-agent  readycombat
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
@@ -269,6 +270,7 @@ internal/power/  credit-runner  dlv-cleanup
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
 internal/questboard/resume.go  credit-runner  navsweep
+internal/scenario/skillid_test.go  live-agent  readycombat
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
@@ -277,6 +279,9 @@ tools/ci/  credit-runner  dlv-cleanup
 tools/provingground/  credit-runner  palproof5
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/golden/setup-played.tsv  live-agent  readycombat
+tools/provingground/readycombat.sh  live-agent  readycombat
+tools/provingground/readycombat_stats.py  live-agent  readycombat
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
@@ -300,8 +305,10 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
+tools/provingground/scenarios/readycombat.json  live-agent  readycombat
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
+tools/provingground/scenarios/tiers.json  live-agent  readycombat
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/tester-pack.sh  credit-runner  testerpack
 # END GENERATED OWNERS
