@@ -223,6 +223,7 @@ docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/boss-arena.md  credit-runner  sorcfireball
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesign
+docs/research/bot-troubleshooting-tools-2026-12-04.md  credit-runner  whyreview
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor

@@ -99,6 +99,7 @@
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfireball | proposed | - | `internal/leveler/build.go`<br>`internal/leveler/buildv3_test.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`internal/leveler/sorcfire_test.go`<br>`internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/plandata/act2plan.json`<br>`internal/plandata/levelplan-normal.json`<br>`internal/plandata/build-sorceress_normal30.json`<br>`internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/plandata/build-catalog.json`<br>`internal/plandata/sorcnormal30_test.go`<br>`internal/buildfile/sorcatk_test.go`<br>`cmd/d2bot/class_test.go`<br>`cmd/d2bot/sorcready_test.go`<br>`docs/probes/sorceress-atk-arena-2026-12-03.md`<br>`docs/process/boss-arena.md`<br>`docs/decisions.md`<br>`tools/provingground/golden/setup-played.tsv` | - |
+| whyreview | proposed | - | `docs/research/bot-troubleshooting-tools-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -200,6 +201,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f92b48a6e 12-04 09:15 `Merge agent/whyreview: Merge branch 'main' into whyreview` (whyreview)
+- 5614b3c51 12-04 09:13 `Merge branch 'main' into whyreview` (-)
 - 91e73a905 12-04 09:07 `Merge agent/sorcfireball: Merge branch 'main' into sorcfireball` (sorcfireball)
 - f8667bc0f 12-04 09:05 `Merge branch 'main' into sorcfireball` (-)
 - 503a1a730 12-04 09:01 `Merge agent/macdeploy: Merge branch 'main' into macdeploy` (macdeploy)
@@ -208,6 +211,4 @@
 - c4e284363 12-04 07:59 `Merge agent/sorcheld: Merge remote-tracking branch 'origin/main' into agent/sorcheld` (sorcheld)
 - 7950726e8 12-04 07:53 `Merge remote-tracking branch 'origin/main' into agent/sorcheld` (-)
 - c3754bd11 12-04 05:00 `Merge agent/readytown: Merge branch 'main' into readytown` (readytown)
-- 76f861819 12-04 04:58 `Merge branch 'main' into readytown` (-)
-- 716859d70 12-04 02:57 `Merge agent/navsweep2: Merge branch 'main' into navsweep2` (navsweep2)
 <!-- statusgen:end -->
