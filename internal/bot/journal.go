@@ -1,6 +1,7 @@
 package bot
 
 import (
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -64,30 +65,38 @@ func (r *Runner) boardJournal() {
 	prev := j.runs
 	j.runs = cur
 	j.mu.Unlock()
-	if prev == nil {
-		prev = map[string]questboard.Run{}
+	for _, c := range runChanges(prev, cur) {
+		r.e.Log.Info(journal.Msg, journal.KV(journal.EvRun, "quest", c.Quest, "chunk", c.Chunk, "from", c.From, "to", c.To, "code", c.Code, "vtMs", now.UnixMilli())...)
 	}
-	emit := func(k string, from, to questboard.Run, closed bool) {
-		ref := to
-		if closed {
-			ref = from
-		}
-		toS, code := string(to.Status), to.Code
-		if closed {
-			toS, code = "closed", ""
-		}
-		r.e.Log.Info(journal.Msg, journal.KV(journal.EvRun, "quest", ref.Quest, "chunk", ref.Chunk, "from", string(from.Status), "to", toS, "code", code, "vtMs", now.UnixMilli())...)
+}
+
+type runChange struct{ Quest, Chunk, From, To, Code string }
+
+// runChanges lists the runs whose status or code differs between prev and cur, in chunk key order; a run that left the live
+// list reads "closed" (finished or stopped), a new one reads from "". The first comparison (prev nil) lists every live run.
+func runChanges(prev, cur map[string]questboard.Run) []runChange {
+	var out []runChange
+	keys := make([]string, 0, len(cur)+len(prev))
+	for k := range cur {
+		keys = append(keys, k)
 	}
-	for k, run := range cur {
-		if old, ok := prev[k]; !ok || old.Status != run.Status || old.Code != run.Code {
-			emit(k, old, run, false)
-		}
-	}
-	for k, old := range prev {
+	for k := range prev {
 		if _, ok := cur[k]; !ok {
-			emit(k, old, questboard.Run{}, true)
+			keys = append(keys, k)
 		}
 	}
+	sort.Strings(keys)
+	for _, k := range keys {
+		old, was := prev[k]
+		run, is := cur[k]
+		switch {
+		case is && (!was || old.Status != run.Status || old.Code != run.Code):
+			out = append(out, runChange{run.Quest, run.Chunk, string(old.Status), string(run.Status), run.Code})
+		case !is:
+			out = append(out, runChange{old.Quest, old.Chunk, string(old.Status), "closed", ""})
+		}
+	}
+	return out
 }
 
 // boardInvFacts fills the watchdog facts of f from the board: quests that read ready, and the boss kills that happened

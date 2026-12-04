@@ -80,6 +80,7 @@ type Model struct {
 	bosses    map[string]*bossRun
 	invs      map[string]int
 	lastVT    time.Time
+	wallLast  time.Time
 	haveVT    bool
 	tickAt    time.Time
 	minArea   map[string]int
@@ -102,12 +103,35 @@ func (m *Model) Degraded() bool { return m.Journal == 0 }
 func (m *Model) stamp(l Line) time.Time {
 	switch {
 	case l.VT > 0:
-		m.lastVT, m.haveVT = time.UnixMilli(l.VT), true
-		return m.lastVT
+		vt := time.UnixMilli(l.VT)
+		if !m.haveVT && !m.wallLast.IsZero() {
+			m.shift(vt.Sub(m.wallLast)) // the lines before the first game-time stamp ran on the wall clock: put them just before it
+		}
+		m.lastVT, m.haveVT = vt, true
+		return vt
 	case m.haveVT:
 		return m.lastVT
 	}
+	if !l.Wall.IsZero() {
+		m.wallLast = l.Wall
+	}
 	return l.Wall
+}
+
+// shift moves every stamp taken so far by d.
+func (m *Model) shift(d time.Duration) {
+	m.First, m.Last = m.First.Add(d), m.Last.Add(d)
+	for i := range m.Timeline {
+		m.Timeline[i].T = m.Timeline[i].T.Add(d)
+	}
+	for _, h := range m.Holds {
+		h.Since = h.Since.Add(d)
+	}
+	for _, g := range m.gates {
+		for i := range g.toggles {
+			g.toggles[i] = g.toggles[i].Add(d)
+		}
+	}
 }
 
 func (m *Model) add(it Item) {
