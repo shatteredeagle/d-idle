@@ -29,7 +29,8 @@ const advance = async (ms) => { clock += ms; const due = timers.filter((t) => t.
 const item = (id, identified, extra) => Object.assign({ id, code: 'cap', name: 'Cap ' + id, state: 'recorded', quality: 'magic', q: 4, ilvl: 5, identified, kind: 'armor', value: 10, pin: false }, extra);
 const view = () => ({ schema: 'watch.vault/1', mode: 'on', hero: 'Sorc', total: items.length, offset: 0, limit: 60, items, kinds: [], types: [], act, marked,
   capacity: { count: 4, capacity: 400, pins: 0, pinLimit: 0, percent: 1, level: 'ok' }, upgrade: { available: false, currency: 'Ether', reason: 'x', max: 2400 } });
-const get = async (p) => (p === '/api/ether' ? { schema: 'watch.ether/1', enabled: false } : view());
+const okA = { ok: true };
+const get = async (p) => (p === '/api/ether' ? { schema: 'watch.ether/1', enabled: false } : p.startsWith('/api/vault/item/') ? { item: items.find((i) => i.id === decodeURIComponent(p.split('/').pop())), actions: undefined, ...{ item: Object.assign({}, items.find((i) => i.id === decodeURIComponent(p.split('/').pop())), { actions: { pin: okA, unpin: okA, discard: okA, keep: okA, sell: okA, reveal: okA } }) } } : view());
 let reply = { ok: true, done: ['v1'] };
 const posts = [];
 const post = async (p, b) => { posts.push([p, b]); return reply; };
@@ -90,10 +91,65 @@ act = { reveal: gold(2, { id: 'g-1', state: 'paid', total: 12, want: 30, done: 0
 await page.reload(false);
 ok(ident().disabled, 'disabled while an order runs');
 
-// ---- hidden at 0 ----
+// ---- never hidden: at 0 it is greyed with the reason ----
 act = { reveal: gold(0, null, 0), sell };
 await page.reload(false);
-ok(ident().hidden, 'hidden when nothing is unrevealed');
+ok(!ident().hidden && ident().disabled, 'at N = 0 the button stays and is disabled');
+ok(/Nothing here is waiting/.test(shownText(cls('vt-whys')[0])), 'at N = 0 the reason line says so: ' + shownText(cls('vt-whys')[0]));
+
+// ---- gold reveals off (the default knob): visible with N from the server, greyed with the reason ----
+items = [item('v1', false), item('v2', false), item('v3', false)];
+act = { reveal: Object.assign(gold(3, null, 3), { gold: { on: false, why: '', order: null, stash: 0, scrollGold: 80, confirmAt: 0, unrevealed: 3 } }), sell };
+await page.reload(false);
+ok(!ident().hidden && ident().textContent === 'Identify all (3)' && ident().disabled, 'gold off: Identify all (3) shown and disabled: ' + ident().textContent);
+ok(/switched off/.test(shownText(cls('vt-whys')[0])), 'gold off: the reason is visible: ' + shownText(cls('vt-whys')[0]));
+act = { reveal: gold(3, null, 3), sell };
+await page.reload(false);
+ok(!ident().hidden && ident().textContent === 'Identify all (3)' && !ident().disabled, 'gold on, N = 3: enabled');
+
+// ---- the item page: Identify for an unrevealed item only ----
+items = [item('v1', true), item('v2', false)];
+await page.reload(false);
+await page.openDetail('v2'); await tick();
+ok(find('d-reveal-gold') && /^Identify for 80 gold$/.test(find('d-reveal-gold').textContent) && !find('d-reveal-gold').attrs['aria-disabled'], 'item page: Identify on an unrevealed item');
+await page.openDetail('v1'); await tick();
+ok(!find('d-reveal-gold'), 'item page: no Identify on an identified item');
+act = { reveal: Object.assign(gold(1, null, 1), { gold: { on: false, why: '', order: null, stash: 0, scrollGold: 80, confirmAt: 0, unrevealed: 1 } }), sell };
+await page.reload(false);
+await page.openDetail('v2'); await tick();
+ok(find('d-reveal-gold') && find('d-reveal-gold').attrs['aria-disabled'] === 'true', 'item page: Identify is disabled, not missing, while gold is off');
+
+// ---- the item menu: right-click, the menu key, long press ----
+act = { reveal: gold(1, null, 1), sell };
+await page.reload(false);
+const cell = cls('vt-cell').find((c) => c.dataset.vid === 'v2');
+ok(!!cell, 'the grid draws the v2 cell');
+const grid = page.grid;
+const target = { closest: (s) => (s === '.vt-cell' ? cell : null) };
+await fire(grid, 'contextmenu', { target, clientX: 40, clientY: 50, preventDefault() {} });
+await tick();
+const menu = find('item-menu');
+ok(menu && !menu.hidden, 'right-click opens the item menu');
+const mkeys = all(menu).map((n) => n.dataset && n.dataset.key).filter(Boolean);
+for (const k of ['m-details', 'm-pin', 'm-keep', 'm-reveal-gold', 'm-sell', 'm-compare', 'm-select']) ok(mkeys.includes(k), 'menu has ' + k + ': ' + mkeys);
+ok(menu.attrs.role === 'menu' && all(menu).filter((n) => n.attrs && n.attrs.role === 'menuitem').length >= 6, 'menu rows are menuitems');
+posts.length = 0;
+await find('m-reveal-gold').click();
+ok(menu.hidden && posts.some((p) => p[0] === '/api/vault/revealgold' && p[1].ids && p[1].ids[0] === 'v2'), 'Identify in the menu sends the gold order for that item: ' + JSON.stringify(posts));
+// the menu key
+await fire(grid, 'keydown', { key: 'ContextMenu', target, preventDefault() {} });
+ok(!find('item-menu').hidden, 'the menu key opens it');
+await fire(find('item-menu'), 'keydown', { key: 'Escape', preventDefault() {}, stopPropagation() {} });
+ok(find('item-menu').hidden, 'Escape closes it');
+await fire(grid, 'keydown', { key: 'F10', shiftKey: true, target, preventDefault() {} });
+ok(!find('item-menu').hidden, 'Shift+F10 opens it');
+await fire(find('item-menu'), 'keydown', { key: 'Escape', preventDefault() {}, stopPropagation() {} });
+// a locked entry shows its reason in the menu
+act = { reveal: Object.assign(gold(1, null, 1), { gold: { on: false, why: '', order: null, stash: 0, scrollGold: 80, confirmAt: 0, unrevealed: 1 } }), sell };
+await page.reload(false);
+await page.openMenu('v2', { x: 10, y: 10 }, cell); await tick();
+ok(find('m-reveal-gold') && find('m-reveal-gold').attrs['aria-disabled'] === 'true' && /switched off/.test(shownText(find('item-menu'))), 'a locked menu entry stays and says why: ' + shownText(find('item-menu')));
+await fire(find('item-menu'), 'keydown', { key: 'Escape', preventDefault() {}, stopPropagation() {} });
 
 // ---- the progress chip follows the order as today ----
 act = { reveal: gold(0, { id: 'g-2', state: 'revealed', total: 12, want: 30, done: 12, paid: 960, stashAfter: 40, line: 'x' }, 18), sell };

@@ -309,21 +309,25 @@ export function revealMethods(rev) {
 
 // identifyAllPlan is the always-visible "Identify all (N)" button and its confirm sheet. N is the server's count of unrevealed
 // records of the WHOLE vault (act.reveal.gold.unrevealed: no filter, search or selection applies). K is what the stash pays for.
-// show is false at N = 0, without gold, or while only other payments are offered; off says the press cannot go (a running order,
+// show is always true (the page hides it only for a read-only viewer); off says the press cannot go (a running order,
 // the server's reason, or a stash below one reveal).
 export function identifyAllPlan(rev, T) {
   const g = rev && rev.gold, n = g ? g.unrevealed | 0 : 0, price = g ? g.scrollGold | 0 : 0, stash = g ? g.stash | 0 : 0;
   const m = { show: false, n, k: 0, cost: 0, stash, after: stash, short: false, off: false, why: '', label: '', title: '', body: '', go: '' };
   const f = (str, o) => String(str || '').replace(/\{(\w+)\}/g, (x, key) => (o[key] !== undefined ? o[key] : ''));
   const via = revealMethods(rev);
-  if (!g || !g.on || n <= 0 || !via.has('gold') || via.has('free')) return m;
+  // Always drawn (owner 2026-12-05): a button that appears only when the knob, the stash and a count line up reads as lost. The
+  // reason it cannot go is its disabled line; the count N is the server's.
   m.show = true;
+  m.label = f(T.identifyAll, { n });
   m.k = price > 0 ? Math.min(n, Math.floor(stash / price)) : 0;
   m.cost = m.k * price; m.after = stash - m.cost; m.short = m.k < n;
-  m.label = f(T.identifyAll, { n });
-  const o = g.order;
-  if (o && (o.state === 'queued' || o.state === 'paid')) { m.off = true; m.why = T.identifyAllRunning; }
+  const o = g && g.order;
+  if (!g || !g.on) { m.off = true; m.why = (g && g.why) || T.identifyAllOff; }
+  else if (via.has('free') || !via.has('gold')) { m.off = true; m.why = T.identifyAllBar; }
+  else if (o && (o.state === 'queued' || o.state === 'paid')) { m.off = true; m.why = T.identifyAllRunning; }
   else if (g.why) { m.off = true; m.why = g.why; }
+  else if (n <= 0) { m.off = true; m.why = T.identifyAllNone; }
   else if (m.k < 1) { m.off = true; m.why = f(T.goldShort, { price: grp(price), stash: grp(stash) }); }
   const a = { n, k: m.k, cost: grp(m.cost), stash: grp(stash), after: grp(m.after) };
   m.title = f(T.identifyAllTitle, a);
