@@ -51,6 +51,7 @@ func (r *Runner) resInputOpt(s *d2.Snapshot, judge bool) resource.Input {
 	in.Belt.HP, in.Belt.MP, in.Belt.RV = c.Belt[supply.HP], c.Belt[supply.MP], c.Belt[supply.RV]
 	in.Belt.HPTier = c.BeltTier[supply.HP]
 	in.Belt.PackHP, in.Belt.PackRV = c.Pack[supply.HP], c.Pack[supply.RV]
+	r.fillLowWater(&in, s, c.Healing(), c.Mana())
 	// BELTFIX5: with no healing potion anywhere the town visit withdraws the stash gold for the kit (Town.withdraw), so
 	// every purse test of the policy (poor, futile, trip floor, recovery) sees purse plus bank. Gate 1 20261103-0338:
 	// 6 gold in the pack, 1418 in the stash, 7 virtual minutes without a potion.
