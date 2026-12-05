@@ -112,10 +112,12 @@
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | engagetune | in-progress | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/commit_test.go`<br>`tools/provingground/engagement_stats.py`<br>`docs/probes/engagement-tune-2026-12-04.md` | - |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
+| necroboss | in-progress | - | `tools/provingground/golden/setup-played.tsv`<br>`internal/leveler/necroapply_test.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/plandata/build-necromancer_leveling_normal30.json`<br>`internal/combat/necro_data_test.go` | - |
+| necroandy | in-progress | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates.go`<br>`internal/plandata/actgates_test.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encclass_test.go` | - |
+| necroarena | in-progress | - | `data/seeds/heldout.json`<br>`docs/probes/necromancer-compare-2026-12-05.md`<br>`docs/probes/necromancer-arena-2026-12.md` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
-| linuxtray | in-progress | - | `internal/dbusmini`<br>`cmd/didlebundle/tray_windows.go`<br>`cmd/didlebundle/tray_test.go`<br>`docs/standalone-bundle.md`<br>`cmd/didlebundle/tray_linux.go`<br>`cmd/didlebundle/tray_linux_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`cmd/didlebundle/tray_model_test.go`<br>`cmd/didlebundle/tray_other.go`<br>`cmd/didlebundle/tray.go`<br>`cmd/didlebundle/main.go`<br>`docs/research/linux-tray-2026-12-05.md`<br>`docs/tray-model.md` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
@@ -212,14 +214,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 690994628 12-05 08:25 `Merge agent/linuxtray: linuxtray: Windows tray persistent (ends on Hide, tray off, logoff); docs and card` (linuxtray)
-- d5b2a4b0c 12-05 08:14 `Merge origin/main into agent/linuxtray` (-)
-- 7de3c3502 12-05 08:02 `Merge agent/fiddyn: fiddyn: retract the setup-difference verdicts, corrected table, card result` (fiddyn)
-- dd7676f25 12-05 01:19 `Merge origin/main into agent/fiddyn` (-)
-- d313bc370 12-04 23:51 `Merge agent/monfid1: Merge branch 'main' into monfid1` (monfid1)
-- 2e11ccd83 12-04 23:49 `Merge branch 'main' into monfid1` (-)
-- 4020c48d0 12-04 23:40 `Merge remote-tracking branch 'origin/main' into agent/monfid1` (-)
-- e7c6271b1 12-04 23:40 `Merge agent/cardfix1743: Merge branch 'main' into dlmana2` (cardfix1743)
-- 8ec30ec0f 12-04 23:39 `Merge branch 'main' into dlmana2` (-)
-- f4bb02d4c 12-04 23:29 `Merge agent/dlgrad2: Merge branch 'main' into dlgrad2` (dlgrad2)
+- d0016f6b3 12-05 09:14 `Merge agent/palexp2: Merge branch 'main' into palexp` (palexp2)
+- 164390844 12-05 09:12 `Merge branch 'main' into palexp` (-)
+- 2381ad167 12-05 09:00 `Merge agent/mactray: Merge branch 'main' into mactray` (mactray)
+- 52b11cc52 12-05 08:58 `Merge branch 'main' into mactray` (-)
+- 1cb94ce82 12-05 08:48 `Merge agent/palexp: Merge branch 'main' into palexp` (palexp)
+- 9d4f189ab 12-05 08:47 `Merge branch 'main' into palexp` (-)
+- 5e2a2300d 12-05 08:42 `Merge agent/necroready2: Merge branch 'main' into necroready2` (necroready2)
+- 6904dca25 12-05 08:41 `Merge remote-tracking branch 'origin/main' into agent/mactray` (-)
+- 374d8fb2c 12-05 08:41 `Merge branch 'main' into necroready2` (-)
+- c5c930705 12-05 08:34 `Merge agent/wincheck: Merge branch 'main' into wincheck` (wincheck)
 <!-- statusgen:end -->

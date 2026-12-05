@@ -22,6 +22,8 @@ type ActGate struct {
 	RequiresRetreat    bool `json:"requiresRetreat,omitempty"`
 	NoRetreatLevel     int  `json:"noRetreatLevel,omitempty"`
 	NoRetreatLevelMerc int  `json:"noRetreatLevelMerc,omitempty"`
+	// Provisional marks a row whose level is a hypothesis (tag U), not a measurement: the arena card that measures it replaces the row.
+	Provisional bool `json:"provisional,omitempty"`
 }
 
 type actGateDiff struct {

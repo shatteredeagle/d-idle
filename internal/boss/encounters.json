@@ -59,6 +59,28 @@
       "corpseRetrieve": true
     },
     {
+      "boss": "Andariel",
+      "class": "necromancer",
+      "enabled": true,
+      "stage": {"area": 37, "at": "arrival", "note": "Necromancer row (card necroandy, 2026-12-05, every number U until the arena card necroarena measures it; none is copied from the Paladin or Sorceress rows). A caster with an army: stage in the stairs room next to an open town portal so the army is raised and the golem stands before the pull, no script kite (it walks the hero away from its own minions, and she runs at 8, faster than the walk, V monstats), portal out when hurt, heal in town, return and re-summon (the golem is the first summon planSummon casts, so it is recast beside the boss on every return). She is not poison immune in Normal (V monstats: poison 80, physical 0, magic 0, fire -50), so Teeth and Bone Spear (magic) are not resisted. OFF by default: the arena decides (onByDefault stays false); the arena arm turns the staged retreat on with knob boss.retreat."},
+      "portalBeforePull": true,
+      "retreat": "portal",
+      "retreatPct": 50,
+      "maxTrips": 4,
+      "chickenPct": 12,
+      "sliceMs": 1000,
+      "kite": "none",
+      "stageAt": "arrival",
+      "holdRings": [12, 22, 32],
+      "pullMinPct": 85,
+      "corpseRetrieve": true,
+      "crowdN": 4,
+      "crowdRadius": 12,
+      "crowdRetreatPct": 60,
+      "clearSliceMs": 2000,
+      "maxTopUps": 3
+    },
+    {
       "boss": "Duriel",
       "enabled": false,
       "stage": {"area": 0, "at": "arrival", "note": "STUB. User 2026-12-02: the room where the Horadric Staff is used (the Tal Rasha tomb chamber with the orifice; the tomb is one of areas 66 to 72, picked per game, so area stays 0 until the run reads it). Lair is area 73 (V internal/boss/act2.go)."},
