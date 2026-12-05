@@ -218,6 +218,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 14dbfe012 12-05 15:50 `Merge agent/gearscore: Merge branch 'main' into gearscore` (gearscore)
+- 060a0379f 12-05 15:47 `Merge branch 'main' into gearscore` (-)
+- 246bb793a 12-05 15:47 `Merge agent/hookfix: hookfix: tools scripts find the repo root from their own path` (hookfix)
 - 7d112427d 12-05 15:08 `Merge agent/cardfix189x: cardfix189x: fill evidence and verified of tasks 1891 to 1893` (cardfix189x)
 - d148c3b90 12-05 14:59 `Merge agent/macnotify: Merge branch 'main' into macnotify` (macnotify)
 - 670d51706 12-05 14:58 `Merge branch 'main' into macnotify` (-)
@@ -225,7 +228,4 @@
 - 53364265f 12-05 14:19 `Merge branch 'main' into nestfight` (-)
 - a1d16dbd2 12-05 14:18 `Merge agent/ciflow: Merge main into ciflow` (ciflow)
 - 6bf554c0a 12-05 14:17 `Merge main into nestfight (heldout.json: keep both)` (-)
-- 4f352cb96 12-05 14:15 `Merge main into ciflow` (-)
-- 3b5238d53 12-05 14:00 `Merge agent/cardfix2020: Merge branch 'main' into priorartkolbot` (cardfix2020)
-- 7946747d3 12-05 13:59 `Merge branch 'main' into priorartkolbot` (-)
 <!-- statusgen:end -->
