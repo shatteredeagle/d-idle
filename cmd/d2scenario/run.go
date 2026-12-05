@@ -649,6 +649,11 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if err := seedEther(p.state, su.Ether); err != nil {
 		return seedOut{}, fmt.Sprintf("ether seed: %v", err)
 	}
+	if su.FullLife && s.Pre.HeroProfile == scenario.HeroPlayed && su.FromSave == "" { // the maximum a played level-up gives (card palexp)
+		if err := grantLevelMana(ctx, c, s, r.Class, tabs, p.ledger); err != nil {
+			return seedOut{}, fmt.Sprintf("mana of the level: %v", err)
+		}
+	}
 	if su.FullLife { // the points and the gear raise the maximum after the first fill: fill again, or the hero starts at 30 percent (card arenagates, V ledger order)
 		if err := fillAgain(ctx, c, p.ledger); err != nil {
 			return seedOut{}, fmt.Sprintf("life after the points and gear: %v", err)
@@ -1417,4 +1422,49 @@ func readScriptedTaps(path string) (taps []string, at []float64) {
 		taps, at = append(taps, r.Tap), append(at, r.At)
 	}
 	return taps, at
+}
+
+// grantLevelMana gives the played hero the maximum mana its level implies. The level is a raw stat write, which grants
+// no per-level gain (card palexp; V clip frames: max mana 15 at clvl 14 to 20 where a played Paladin has about 34): the
+// verb adds (level-1) x charstats ManaPerLevel to the maximum read back and fills the mana to it, both ledgered SETUP
+// writes. Tables without gains (the smoke stand-in) leave the maximum alone.
+func grantLevelMana(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, class string, tabs hero.Tables, ledger string) error {
+	g, ok := tabs.(hero.Gainer)
+	if !ok {
+		return nil
+	}
+	q, ok := g.ManaPerLevel(class)
+	if !ok {
+		return fmt.Errorf("class %q is not in charstats", class)
+	}
+	add := hero.LevelMana(s.Pre.Level, q)
+	if add == 0 {
+		return nil
+	}
+	sv, _, err := c.State(ctx)
+	if err != nil || sv.Mana.Max <= 0 {
+		return fmt.Errorf("no mana read (%v)", err)
+	}
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	defer lf.Close()
+	enc := json.NewEncoder(lf)
+	want := sv.Mana.Max + add
+	for _, v := range []struct{ line, why string }{
+		{fmt.Sprintf("debug stat 9 %d", want*256), fmt.Sprintf("SETUP: maximum mana of clvl %d: %d plus %d a played level-up gives (charstats ManaPerLevel %d quarter points)", s.Pre.Level, sv.Mana.Max, add, q)},
+		{fmt.Sprintf("debug stat 8 %d", want*256), fmt.Sprintf("SETUP: mana to full (%d of %d)", want, want)},
+	} {
+		l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: v.line, Reason: v.why}
+		rep, err := c.Do(ctx, v.line)
+		if rep != nil {
+			l.Reply = rep.Rest
+		}
+		_ = enc.Encode(l)
+		if err != nil {
+			return fmt.Errorf("%s: %w", v.line, err)
+		}
+	}
+	return nil
 }

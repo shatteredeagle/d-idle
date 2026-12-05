@@ -93,3 +93,61 @@ func TestPrepSkipsSelfCheckForFromSave(t *testing.T) {
 		}
 	}
 }
+
+// gainTables is the stand-in tables with the class's per-level mana gain (charstats quarter points: Paladin 6,
+// Sorceress 8 in the 1.14d table).
+type gainTables struct {
+	hero.Tables
+	q map[string]int
+}
+
+func (g gainTables) ManaPerLevel(class string) (int, bool) { q, ok := g.q[class]; return q, ok }
+
+// The raw level write grants no per-level mana (V clips: 15 at clvl 14 to 20); the prep adds (level-1) x ManaPerLevel to
+// the maximum it reads back, ledgered, and fills the mana to it. Two classes; a row with no gain data leaves it alone.
+func TestPrepGrantsTheManaOfTheLevel(t *testing.T) {
+	scs, err := loadAll(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		class string
+		want  int // 25 plus (13 x quarter / 4)
+	}{{"Paladin", 25 + 19}, {"Sorceress", 25 + 26}} {
+		s, err := findScenario(scs, "loadout.paladin-example-clone")
+		if err != nil {
+			t.Fatal(err)
+		}
+		s.Pre.FromSave, s.Pre.Level, s.Pre.FullLife = "", 14, true
+		s.Pre.HeroProfile = scenario.HeroPlayed
+		s.Matrix.Classes = []string{c.class}
+		su, err := scenario.BuildSetup(s, c.class, 11)
+		if err != nil {
+			t.Fatal(err)
+		}
+		g, err := startSmokeGame(c.class)
+		if err != nil {
+			t.Fatal(err)
+		}
+		cl := d2dctl.New(g.Path(), d2dctl.Options{})
+		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+		work := t.TempDir()
+		ledger := filepath.Join(work, "l.jsonl")
+		err = grantLevelMana(ctx, cl, s, c.class, gainTables{hero.NameTables(), map[string]int{"Paladin": 6, "Sorceress": 8}}, ledger)
+		sv, _, serr := cl.State(ctx)
+		none := grantLevelMana(ctx, cl, s, c.class, hero.NameTables(), ledger)
+		cl.Close()
+		cancel()
+		g.Close()
+		_ = su
+		if err != nil || serr != nil || none != nil {
+			t.Fatalf("%s: %v %v %v", c.class, err, serr, none)
+		}
+		if sv.Mana.Max != c.want {
+			t.Errorf("%s clvl 14: max mana %d, want %d", c.class, sv.Mana.Max, c.want)
+		}
+		if b, _ := os.ReadFile(ledger); strings.Count(string(b), "debug stat 9") != 1 || strings.Count(string(b), "debug stat 8") != 1 {
+			t.Errorf("%s: want one ledgered mana write, ledger %s", c.class, b)
+		}
+	}
+}
