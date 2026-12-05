@@ -16,12 +16,15 @@ card: "stalls"
 branch: agent/stalls
 lane: next
 verified: V
-result: "The Neo 10 hour stay was no stall (the owner stopped the bot at 23:25, the next process started 09:29; the detector ran the stay across the gap): detector fixed, Neo resupplying 44314 s -> 616 s. Town stall watchdog bot.townStallMin 10 ships ON (fake clock, Paladin and Sorceress; not live). Nested and pinned: the logs predate nestfight (12-04 vs 12-05 14:21); detector now allows depth 2 by design (Paladin crowd rows 35 -> 0). Packfull: trigger exists, proposal in docs/probes/packfull-2026-12-05.md. Arena no-regression seeds registered, NOT run (hosts busy)."
+result: "The Neo 10 hour stay was no stall (the owner stopped the bot at 23:25, the next process started 09:29; the detector ran the stay across the gap): detector fixed, Neo resupplying 44314 s -> 616 s. Town stall watchdog bot.townStallMin 10 ships ON (fake clock, Paladin and Sorceress; not live). Nested and pinned: the logs predate nestfight (12-04 vs 12-05 14:21); detector now allows depth 2 by design (Paladin crowd rows 35 -> 0). Packfull: trigger exists, proposal in docs/probes/packfull-2026-12-05.md. Pack-full trip is now need-driven (town.makeRoomMin 5, sellable item in the pack, 80 percent stays the fallback; two classes, fail-first). Arena no-regression seeds registered, NOT run (hosts busy)."
 owns:
   - "internal/bot/townstall.go"
   - "internal/bot/townstall_test.go"
   - "internal/bot/runner.go"
   - "internal/bot/loop.go"
+  - "internal/bot/goal.go"
+  - "internal/bot/leftbehind_test.go"
+  - "internal/env/tuning_town.go"
   - "internal/env/tuning_bot.go"
   - "internal/tracedetect"
   - "docs/knobs.md"

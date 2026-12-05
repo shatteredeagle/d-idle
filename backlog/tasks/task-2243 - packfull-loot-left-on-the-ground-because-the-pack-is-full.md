@@ -1,7 +1,7 @@
 ---
 id: TASK-2243
 title: 'packfull: loot left on the ground because the pack is full'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
