@@ -207,6 +207,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 72dd2b112 12-04 20:49 `Merge agent/dlcheck: Merge branch 'main' into dlcheck` (dlcheck)
+- 7c04c2a56 12-04 20:47 `Merge branch 'main' into dlcheck` (-)
+- 69b05f6f0 12-04 19:20 `Merge remote-tracking branch 'origin/main' into agent/dlcheck` (-)
 - a739acb55 12-04 19:19 `Merge agent/fidstatic: Merge remote-tracking branch 'origin/main' into agent/fidstatic` (fidstatic)
 - 30810848c 12-04 19:15 `Merge remote-tracking branch 'origin/main' into agent/fidstatic` (-)
 - cb97e2730 12-04 19:15 `Merge agent/necroready: Merge remote-tracking branch 'origin/main' into agent/necroready` (necroready)
@@ -214,7 +217,4 @@
 - 853747b51 12-04 19:05 `Merge agent/engagetune: Merge remote-tracking branch 'origin/main' into agent/engagetune` (engagetune)
 - ad3c1f39c 12-04 19:01 `Merge remote-tracking branch 'origin/main' into agent/engagetune` (-)
 - f7ed092c8 12-04 18:50 `Merge agent/engagefix: Merge branch 'main' into engagefix` (engagefix)
-- 1a773db28 12-04 18:47 `Merge branch 'main' into engagefix` (-)
-- 9ed9bea17 12-04 18:46 `Merge remote-tracking branch 'origin/main' into agent/engagefix` (-)
-- 897d1f9dd 12-04 18:35 `Merge agent/respecword: Merge remote-tracking branch 'origin/main' into agent/respecword` (respecword)
 <!-- statusgen:end -->
