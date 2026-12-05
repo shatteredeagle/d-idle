@@ -19,7 +19,7 @@ import (
 func main() { os.Exit(run(os.Args[1:])) }
 
 func usage() int {
-	fmt.Fprintln(os.Stderr, "usage: fiddyn game|findframe|d2d [flags]   (see the package comment of cmd/fiddyn/sample.go)")
+	fmt.Fprintln(os.Stderr, "usage: fiddyn game|findframe|arrive|d2d [flags]   (see the package comment of cmd/fiddyn/sample.go)")
 	return 2
 }
 
@@ -36,6 +36,8 @@ func run(args []string) int {
 		return runFindFrame(ctx, args[1:])
 	case "d2d":
 		return runD2D(ctx, args[1:])
+	case "arrive":
+		return runArrive(ctx, args[1:])
 	}
 	return usage()
 }
