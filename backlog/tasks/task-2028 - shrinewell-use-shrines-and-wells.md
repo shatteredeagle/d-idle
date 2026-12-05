@@ -18,6 +18,8 @@ lane: later
 evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
 verified: U
 result: "Rule table and pure decision with two-class test landed (shrine.go, shrinerules.json); the lab count of shrines per game (AC 1) and the id map are NOT done and the walk does not call it yet. Offline only (U live)."
+partial: true
+partial_reason: "lab count of shrines per game needs a live read, not done"
 owns:
   - "internal/bot/shrine.go"
   - "internal/bot/shrine_test.go"
