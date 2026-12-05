@@ -37,18 +37,18 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 173 | 114 | 2 | 3 | 44 | 0 | 10 | 66% | 2026-12-05 | 17 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| (none) no milestone | 177 | 114 | 2 | 4 | 45 | 0 | 12 | 64% | 2026-12-05 | 17 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
 | m-6 Combat loadout | 45 | 30 | 1 | 1 | 3 | 0 | 10 | 67% | 2026-12-04 | 33 | TASK-1658 sorcstatic, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 34 | 12 | 0 | 0 | 0 | 17 | 0 | 35% | 2026-12-04 | 22 | - |
+| m-14 Proving Ground and lab | 118 | 111 | 1 | 0 | 4 | 0 | 0 | 94% | 2026-12-04 | 7 | TASK-1632 sweepnight |
 | m-15 Town and economy | 60 | 49 | 0 | 0 | 3 | 0 | 4 | 82% | 2026-12-04 | 15 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 114 | 107 | 0 | 0 | 4 | 0 | 2 | 94% | 2026-12-04 | 7 | TASK-983 bsmdef, TASK-1594 cainfix4 |
 | m-17 Combat (legacy) | 88 | 74 | 1 | 1 | 0 | 0 | 11 | 84% | 2026-12-04 | 26 | TASK-1650 engagefix, TASK-1703 engagetune, TASK-723 dlv-upkeep-minions |
 | m-21 Bot core and arbiter | 138 | 123 | 0 | 0 | 8 | 0 | 4 | 89% | 2026-12-04 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-24 Research and reviews | 66 | 58 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
-| m-14 Proving Ground and lab | 117 | 111 | 0 | 0 | 4 | 0 | 0 | 95% | 2026-12-03 | 6 | - |
 | m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-03 | 0 | - |
 | m-23 Lab ops and tooling | 18 | 17 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-03 | 3 | TASK-745 mgonejob |
 | m-26 Skill proof | 52 | 25 | 0 | 2 | 2 | 0 | 23 | 48% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
