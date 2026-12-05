@@ -12,6 +12,8 @@
 | Builds (Go, Swift, fork engine) | Mac M4 for Apple, builder for Linux | | |
 | game.exe under Wine, live instances i1..i5 | the desktop worker only (`tools/live.sh`) | | every other host |
 
+`BUILDER` stands for the labrun alias `builder` (the builder container, S: the alias table of `labrun`). `tools/labvenus.sh` is a one-line stub for `tools/labwin.sh` (repo file names avoid the private host name).
+
 Every dispatcher exits 75 when the host is busy and has started nothing: on 75 try the next host of the row, do not wait in a loop.
 
 ## 1. Go tests and vet on the builder (V)
@@ -54,19 +56,19 @@ Same flags and result layout as `tools/labmac.sh`; results stay on the PC under 
 - Windows interop does not work from an ssh session (V: `UtilAcceptVsock ... 110`), so the Linux side cannot call `powershell.exe`; the guard runs on the Windows side only.
 - The distro stays up while its runner session is open; if the owner reboots or closes WSL, jobs end (rc missing in RUN.txt, no `rc` line): rerun.
 
-## 4. Twin check of the hosts (V, row below)
+## 4. Twin check of the hosts (V, table below)
 
 Same seed, same row, same bot source and the same engine bytes on the PC and on the worker host; the Mac uses its own native build. Outcome class and map are compared, not numbers (docs/research/seed-determinism-and-twin-2026-12-04.md: a seed fixes the world, not the run). Row: `boss.arena.andariel.paladin.level.17`, Paladin T10 gear, merc on, seed 9701 (registered in `data/seeds/heldout.d/venuslab.json`, a routing smoke, no gate).
 
 | host (role) | engine | load1 | Andariel | time to kill (virtual s) | lowest life | potions | hits taken | runner | wall time of the cell |
 |---|---|---|---|---|---|---|---|---|---|
 | Windows PC lab, run 1 (winpc-linux) | nightly engine bf8470cc (same bytes) | 1.1 | killed | 65 | 43 % | 3 | 54 | GREEN, writes after start 0 | about 3 min incl. build |
-| Windows PC lab, run 2 (same seed again) | same | 0.95 | killed | 65 | 43 % | 3 | 54 | GREEN | about 3 min |
+| Windows PC lab, run 2 and run 3 (same seed again; run 3 after the file renames) | same | 0.95 / 0.0 | killed | 65 | 43 % | 3 | 54 | GREEN | about 3 min |
 | worker host (the desktop worker, nice 19 beside 15 agents) | same bytes | 37.3 | killed | 94 | 92 % | 0 | 34 | GREEN | slot wait 7 min, then 2 min |
 
 - Map (V): the first four `debug levelmap` response hashes of the d2dctl journals are identical on all three runs (534c83f8ba11, c78d1accea9a, 0373a4f2145c, bd6103b52041): the same world.
 - Outcome class (V): the boss died in all three, no hero death, runner GREEN, `no_writes` true (setup writes only before the start; the row is CHEATED/IMPOSSIBLE-setup, mechanics only).
-- Trajectory (V): the two PC runs agree on every number and on the first 1,265 of about 1,960 commands; the loaded worker host leaves the common path at command 119 and plays a different fight (slower kill, fewer potions). That is the finding of the 2026-12-04 twin research: a seed fixes the world and the class of outcome, not the run, and load changes how soon the paths part.
+- Trajectory (V): the three PC runs agree on every number and on the first 1,265 of about 1,960 commands; the loaded worker host leaves the common path at command 119 and plays a different fight (slower kill, fewer potions). That is the finding of the 2026-12-04 twin research: a seed fixes the world and the class of outcome, not the run, and load changes how soon the paths part.
 - Not the same bot bytes (U): `bot_sha256` is b3063ecd on the PC lab and 6fdff7d6 on the worker host for the same source tree and the same build flags (`go version -m` agrees); the cause was not chased (candidates: cgo link inputs of the two distros, a file of the working copy that the tree copy leaves out). Compare outcome classes, never a number, across hosts.
 - Macs: not compared in this run, both minis were full (M4 4 of 4 slots, M1 2 of 1; V 15:55 to 16:05 EST).
 
