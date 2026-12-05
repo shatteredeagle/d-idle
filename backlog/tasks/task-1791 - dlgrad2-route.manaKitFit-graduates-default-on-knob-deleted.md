@@ -29,6 +29,7 @@ owns:
   - "internal/d2/classtraits.go"
   - "data/darklaunch/route.manaKitFit.json"
   - "docs/knobs.md"
+  - "backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md"
 exclusive: []
 contracts: []
 ---
