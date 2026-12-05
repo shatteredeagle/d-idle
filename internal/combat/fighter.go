@@ -108,6 +108,10 @@ type Fighter struct {
 	questCrowd    atomic.Bool  // a player-started quest chunk runs (SetQuestCrowd)
 	pinned        int          // consecutive evasive moves that went nowhere (evade)
 	noEvadeUntil  time.Time    // pinned: no kite or dodge before this
+	retreatFailAt atomic.Int64 // clock nanos of the last crowd retreat step that went nowhere (nest.go), 0: none
+	retreating    atomic.Bool  // a crowd retreat step walk is running (nest.go)
+	fightDepth    atomic.Int32 // fights running now (nest.go)
+	nestRefused   atomic.Int64 // Clear or Kill calls refused because a fight was already running
 	mouthEvades   int          // evasive moves started inside a cave mouth (evade, FIXMOUTH2)
 	mouthEvadeAt  time.Time
 	mouthHold     mouthHoldState // back-off after nav.ErrMouthGate (FIXMOUTHLOOP)
@@ -1088,7 +1092,7 @@ func (f *Fighter) attackSkills(p *d2.Player) []SkillSpec {
 		} else if sp.Key == "" && p.RightSkill != sp.ID && !f.castsByID() {
 			continue
 		}
-		out = append(out, sp)
+		out = append(out, pr.withRecast(sp))
 	}
 	return f.gearFilter(p, out)
 }

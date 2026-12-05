@@ -26,6 +26,9 @@ import (
 func (r *Runner) Run(ctx context.Context) error {
 	r.e.Log.Info("bot runner started", "profile", r.cfg.Profile)
 	r.lastStep.Store(time.Now().UnixNano())
+	wctx, stopWatch := context.WithCancel(ctx)
+	defer stopWatch()
+	go r.watchSched(wctx)
 	for {
 		r.mu.Lock()
 		fatal := r.fatal

@@ -50,6 +50,8 @@ type Encounter struct {
 	// ChickenPct is the fighter's leave-game line for this fight, distinct from combat.chickenPct. It applies only while
 	// a staging portal is open, so leaving the game stays the last resort.
 	ChickenPct int `json:"chickenPct"`
+	// DrinkPct, when above 0, replaces the script's healing drink line (life percent) for this row; the knob boss.drinkPct wins over it.
+	DrinkPct int `json:"drinkPct,omitempty"`
 	// SliceMs shortens the Attack slice so the retreat line is read often enough (one Andariel hit is 17 to 28 percent
 	// of a clvl 11 to 20 hero's life, V review G1 arithmetic).
 	SliceMs int `json:"sliceMs"`

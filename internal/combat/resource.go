@@ -290,10 +290,10 @@ func (f *Fighter) abortFight(ctx context.Context, snap *d2.Snapshot, hs []Target
 				pts = append(pts, input.Point{X: h.Unit.X, Y: h.Unit.Y})
 			}
 		}
-		if f.mv != nil {
+		if f.mv != nil && f.mayEvade() { // pinned (the last break-away went nowhere): fight in place, card nestfight
 			if pt, ok := awayPoint(me, pts, hostileMissiles(snap), step, f.valid); ok {
 				f.info("abort fight: "+d.Kind.String(), "why", d.Reason, "to", pt)
-				return true, f.move(ctx, pt)
+				return true, f.evadeBounded(ctx, me, pt)
 			}
 		}
 	}

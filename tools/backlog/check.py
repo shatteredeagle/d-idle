@@ -26,7 +26,9 @@ Rules, for every card in backlog/tasks (archived cards live elsewhere):
 Exit 0 when clean, 1 when there are findings. Standard library only.
 """
 import json
+import os
 import re
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -397,14 +399,51 @@ def milestone_warnings(tasks_dir, ledger_dir=None):
     return out
 
 
+def changed_cards(base, repo):
+    """Basenames of the cards this branch changes against `base` (git diff from the merge base to HEAD, plus the working
+    tree); None when git cannot tell, which keeps every finding a FAIL."""
+    def git(*a):
+        r = subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else None
+    mb = git("merge-base", base, "HEAD")
+    names = git("diff", "--name-only", mb.strip(), "--", "backlog/tasks") if mb else None
+    if names is None:
+        return None
+    dirty = git("diff", "--name-only", "HEAD", "--", "backlog/tasks") or ""
+    return {Path(n).name for n in (names + dirty).split("\n") if n}
+
+
+def split_findings(findings, touched):
+    """(fail, warn): a finding that names a card file this branch did not change is a WARN for this branch (main's own CI
+    runs without a base and still fails on it); anything else, such as a duplicate id or a cycle, stays a FAIL."""
+    if touched is None:
+        return list(findings), []
+    fail, warn = [], []
+    for x in findings:
+        m = re.match(r"(task-[^:]*?\.md):", x)
+        (warn if m and m.group(1) not in touched else fail).append(x)
+    return fail, warn
+
+
 def main(argv):
-    d = argv[1] if len(argv) > 1 else str(Path(__file__).resolve().parents[2] / "backlog/tasks")
+    """Usage: check.py [TASKS_DIR] [--base REF]; --base (or $CHECK_BASE) judges only the cards the branch changes since REF."""
+    args = list(argv[1:])
+    base = os.environ.get("CHECK_BASE", "")
+    if "--base" in args:
+        i = args.index("--base")
+        base = args[i + 1] if i + 1 < len(args) else ""
+        del args[i:i + 2]
+    d = args[0] if args else str(Path(__file__).resolve().parents[2] / "backlog/tasks")
     findings = check(d)
+    touched = changed_cards(base, Path(d).resolve().parents[1]) if base else None
+    findings, unchanged = split_findings(findings, touched)
     for x in warnings(d) + milestone_warnings(d):
         print("WARN", x)
+    for x in unchanged:
+        print("WARN (card not changed by this branch; main's CI still fails on it)", x)
     for x in findings:
         print("FAIL", x)
-    print(f"backlog check: {len(findings)} finding(s)")
+    print(f"backlog check: {len(findings)} finding(s)" + (f", {len(unchanged)} on unchanged cards (warned)" if unchanged else ""))
     return 1 if findings else 0
 
 

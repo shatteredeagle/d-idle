@@ -23,6 +23,9 @@ step() { # step NAME CMD...: runs CMD, prints its output only on failure
 	if out=$("$@" 2>&1); then ok "$n"; else bad "$n"; printf '%s\n' "$out" | grep -E '(^|[[:space:]])FAIL' | head -n 8 | sed 's/^/      /'; printf '%s\n' "$out" | tail -n 12 | sed 's/^/      /'; fi
 }
 
+# 0. the fast card checks first (under 10 s), so a bad card shows before the slow ones run
+tools/precommit-cards.sh --base "$base" || fail=1
+
 # 1. mergeq add refuses a worktree with uncommitted tracked changes
 dirty=$(git status --porcelain --untracked-files=no)
 if [ -n "$dirty" ]; then bad "uncommitted tracked changes (commit first):"; printf '%s\n' "$dirty" | head -n 10 | sed 's/^/      /'; else ok "tree committed"; fi
@@ -53,7 +56,8 @@ fi
 # 3. the preflight gates
 step "leakcheck" go run ./cmd/leakcheck -mode fail
 step "hygiene (tools/ci/check.sh --hygiene-only)" tools/ci/check.sh --hygiene-only
-step "backlog check" python3 -I tools/backlog/check.py
+# a bad card this branch does not touch is a WARN (as in the queue); one it changes fails
+step "backlog check" env CHECK_BASE="$base" python3 -I tools/backlog/check.py
 step "contracts check" python3 -I tools/contracts/check.py
 changed=$(git diff --name-only "$(git merge-base "$base" HEAD 2>/dev/null || echo HEAD)" HEAD 2>/dev/null)
 gofiles=$(printf '%s\n' "$changed" | grep -E '\.go$' | while read -r f; do [ -f "$f" ] && echo "$f"; done)

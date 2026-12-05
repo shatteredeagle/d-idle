@@ -34,7 +34,7 @@ func (n *Navigator) pursuers(o *obs, r float64) []d2.Unit {
 // followers behind it (d2play 2026-11-10, docs/pursuers.md). done reports that the walk must plan again.
 func (n *Navigator) pursuit(ctx context.Context, o *obs, w *walkState) (done bool, err error) {
 	t := n.tune()
-	if t.PursuitRadius <= 0 || n.Yield == nil || o.snap.Player == nil || o.snap.Player.InTown() {
+	if t.PursuitRadius <= 0 || n.Yield == nil || input.NoYield(ctx) || o.snap.Player == nil || o.snap.Player.InTown() {
 		w.followed = 0
 		return false, nil
 	}
