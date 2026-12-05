@@ -223,14 +223,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0c46b1faf 12-05 16:17 `Merge agent/trayquit: Merge branch 'main' into trayquit` (trayquit)
+- 634a7de02 12-05 16:12 `Merge branch 'main' into trayquit` (-)
 - 9a91d7b52 12-05 16:12 `Merge agent/priorartround2: Merge branch 'main' into priorartround2` (priorartround2)
 - c4e35c110 12-05 16:10 `Merge branch 'main' into priorartround2` (-)
 - 6fe75c78d 12-05 15:59 `Merge agent/respecmerc: Merge branch 'main' into respecmerc` (respecmerc)
 - 14b37e0c0 12-05 15:58 `Merge agent/townbuy: Merge branch 'main' into townbuy` (townbuy)
+- be81687ab 12-05 15:55 `Merge remote-tracking branch 'origin/main' into agent/trayquit` (-)
 - 8dd8118e8 12-05 15:55 `Merge branch 'main' into respecmerc` (-)
 - 2007be11c 12-05 15:55 `Merge branch 'main' into townbuy` (-)
 - 14dbfe012 12-05 15:50 `Merge agent/gearscore: Merge branch 'main' into gearscore` (gearscore)
-- 6291cc7c6 12-05 15:48 `Merge origin/main into priorartround2` (-)
-- 060a0379f 12-05 15:47 `Merge branch 'main' into gearscore` (-)
-- 246bb793a 12-05 15:47 `Merge agent/hookfix: hookfix: tools scripts find the repo root from their own path` (hookfix)
 <!-- statusgen:end -->
