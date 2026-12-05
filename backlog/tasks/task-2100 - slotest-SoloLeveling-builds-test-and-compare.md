@@ -1,0 +1,47 @@
+---
+id: TASK-2100
+title: 'slotest: SoloLeveling per-class builds as opt-in tables, arena and leveling comparison'
+status: In Progress
+assignee:
+  - claude
+created_date: '2026-12-05T20:00:00Z'
+updated_date: '2026-12-05T20:00:00Z'
+labels:
+  - research
+  - chore
+dependencies: []
+priority: medium
+ordinal: 735000
+card: "slotest"
+no_milestone: "owner request 2026-12-05: test the SoloLeveling builds and compare"
+branch: agent/slotest
+lane: next
+verified: U
+owns:
+  - "internal/plandata/build-sololeveling_paladin_start.json"
+  - "internal/plandata/build-sololeveling_paladin_hammerdin.json"
+  - "internal/plandata/build-sololeveling_sorceress_start.json"
+  - "internal/plandata/build-sololeveling_sorceress_leveling.json"
+  - "internal/plandata/build-sololeveling_necromancer_start.json"
+  - "internal/plandata/build-sololeveling_necromancer_bone.json"
+  - "internal/plandata/build-sololeveling_necromancer_summon.json"
+  - "internal/plandata/build-catalog.json"
+  - "docs/probes/sololeveling-builds-test-2026-12-05.md"
+  - "data/seeds/heldout.json"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: owner asked to test the SoloLeveling builds and compare them with ours. Done when: their per-class leveling builds exist as opt-in tables (facts re-written as data, provenance and licence in the notes), the arena kill rate at clvl 18 and the leveling speed are measured against ours with intervals, and the probe doc carries the diff table and proposals. No default table changes.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Seven opt-in tables (Paladin, Sorceress, Necromancer) pass TestBuildTablesConsistent and the legit validator
+- [ ] #2 Experiment A: arena kills of 8 at clvl 18, ours vs theirs, with A/A on ours (seeds registered first)
+- [ ] #3 Experiment B: time to clvl 18 earned, ours vs theirs (if the lab row supports it)
+- [ ] #4 Probe doc with per-class tables, diff table and proposals; no default changed
+<!-- AC:END -->
