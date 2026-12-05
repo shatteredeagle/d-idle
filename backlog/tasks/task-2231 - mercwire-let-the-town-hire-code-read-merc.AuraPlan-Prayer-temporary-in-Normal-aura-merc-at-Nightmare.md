@@ -16,6 +16,9 @@ card: "mercwire"
 branch: agent/respecmerc
 lane: next
 verified: S
+result: "follow-up wiring card, not started; the pure part is on cards 1905 and 1906; not verified live"
+partial: true
+partial_reason: "wiring not started, filed as a follow-up"
 owns:
   - "internal/town/mercplan_wire.go"
 exclusive: []
