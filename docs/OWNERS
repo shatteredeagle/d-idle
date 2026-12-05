@@ -151,15 +151,6 @@ cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
 cmd/didlebundle/e2e_windows_test.go  live-agent  wincheck
-cmd/didlebundle/main.go  live-agent  linuxtray
-cmd/didlebundle/tray.go  live-agent  linuxtray
-cmd/didlebundle/tray_linux.go  live-agent  linuxtray
-cmd/didlebundle/tray_linux_test.go  live-agent  linuxtray
-cmd/didlebundle/tray_model.go  live-agent  linuxtray
-cmd/didlebundle/tray_model_test.go  live-agent  linuxtray
-cmd/didlebundle/tray_other.go  live-agent  linuxtray
-cmd/didlebundle/tray_test.go  live-agent  linuxtray
-cmd/didlebundle/tray_windows.go  live-agent  linuxtray
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
@@ -270,7 +261,6 @@ docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesig
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
-docs/research/linux-tray-2026-12-05.md  live-agent  linuxtray
 docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
@@ -282,12 +272,10 @@ docs/respec-driver.md  credit-runner  respecdriver
 docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
-docs/standalone-bundle.md  live-agent  linuxtray
 docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
-docs/tray-model.md  live-agent  linuxtray
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
@@ -333,7 +321,6 @@ internal/d2dworld/world.go  credit-runner  navbot
 internal/d2dworld/world.go  credit-runner  navsweep
 internal/d2map/static.go  credit-runner  navbot
 internal/d2map/tracker.go  credit-runner  navbot
-internal/dbusmini  live-agent  linuxtray
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity

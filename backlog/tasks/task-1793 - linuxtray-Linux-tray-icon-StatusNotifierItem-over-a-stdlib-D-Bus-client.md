@@ -1,10 +1,11 @@
 ---
 id: TASK-1793
 title: 'linuxtray: Linux tray icon (StatusNotifierItem over a stdlib D-Bus client)'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-05T12:00:00Z'
+updated_date: '2026-12-05T13:37:00Z'
 labels:
   - ops
   - feature
