@@ -3,7 +3,7 @@ id: TASK-1960
 title: 'd2denvfix: honor a caller D2D_USER_DIR on macOS (bundle regression)'
 status: Verify
 assignee:
-  - claude
+  - credit-runner
 created_date: '2026-12-05T12:00:00Z'
 updated_date: '2026-12-05T12:00:00Z'
 labels:
