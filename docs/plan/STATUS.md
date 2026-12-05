@@ -216,6 +216,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f2db2641a 12-05 11:50 `Merge agent/vaultscfix: Merge remote-tracking branch 'origin/main' into agent/vaultscfix` (vaultscfix)
+- f1d2c906f 12-05 11:47 `Merge remote-tracking branch 'origin/main' into agent/vaultscfix` (-)
 - 4d18278c7 12-05 11:47 `Merge agent/palgate: Merge origin/main into palgate (keep both seed blocks)` (palgate)
 - 65128d171 12-05 11:43 `Merge origin/main into palgate (keep both seed blocks)` (-)
 - 3ea740f15 12-05 11:16 `Merge agent/navstall: Merge origin/main into navstall` (navstall)
@@ -224,6 +226,4 @@
 - 6b9dc2721 12-05 10:44 `Merge agent/openwait: Merge branch 'main' into openwait` (openwait)
 - b4acb22ce 12-05 10:44 `Merge agent/livefeed: Merge branch 'main' into livefeed` (livefeed)
 - 926068a54 12-05 10:43 `Merge branch 'main' into openwait` (-)
-- 0fc25f770 12-05 10:43 `Merge branch 'main' into livefeed` (-)
-- dfbeeb678 12-05 10:42 `Merge agent/vaultstatus: Merge branch 'main' into vaultstatus` (vaultstatus)
 <!-- statusgen:end -->
