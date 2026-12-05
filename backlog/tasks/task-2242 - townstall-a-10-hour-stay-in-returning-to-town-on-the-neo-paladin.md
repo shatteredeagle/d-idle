@@ -1,7 +1,7 @@
 ---
 id: TASK-2242
 title: 'townstall: a 10 hour stay in Returning to town on the Neo Paladin run'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
@@ -31,6 +31,6 @@ Why: d2why -detect phase_time on the Neo run log: 36240 s in one resupplying sta
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Cause named with evidence
-- [ ] #2 Fix or log-line card proposed
+- [x] #1 Cause named with evidence
+- [x] #2 Fix or log-line card proposed
 <!-- AC:END -->

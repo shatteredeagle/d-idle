@@ -1,7 +1,7 @@
 ---
 id: TASK-2240
 title: 'nestdepth: a fight started inside a fight on the Sorceress runs: bound the depth'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'

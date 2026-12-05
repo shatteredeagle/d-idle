@@ -31,11 +31,12 @@ type Config struct {
 	BossReach    int           // "in reach": engage dist at most this (game units of the engage line)
 	PinIdle      time.Duration // no attack with hostiles adjacent for this long
 	PinDist      int           // "adjacent": engage dist at most this
+	NestAllowed  int           // nesting up to this depth is by design (card nestfight: one fight may start from an approach walk's yield, depth 2); deeper is a finding
 	NestWindow   time.Duration // fight records with 0 ticks within this window are one unwinding nested stack
 }
 
 func Default() Config {
-	return Config{WasteLifePct: 70, BossIdle: 8 * time.Second, BossReach: 12, PinIdle: 5 * time.Second, PinDist: 3, NestWindow: time.Second}
+	return Config{WasteLifePct: 70, BossIdle: 8 * time.Second, BossReach: 12, PinIdle: 5 * time.Second, PinDist: 3, NestAllowed: 2, NestWindow: time.Second}
 }
 
 // Finding is one flagged moment.
@@ -199,7 +200,7 @@ func (a *analyzer) journal(e Event) {
 			}
 			a.depth++
 			a.depthAt = e.T
-			if a.depth >= 2 {
+			if a.depth > a.cfg.NestAllowed {
 				if a.nestIdx < 0 {
 					a.add(DNested, e.T, 0, "")
 					a.nestIdx, a.nestMax = len(a.rep.Findings)-1, 0
@@ -211,7 +212,7 @@ func (a *analyzer) journal(e Event) {
 			if a.depth <= 1 { // nested records overlap their outer fight; count the outermost only
 				a.rep.FightSec += e.Float("dur") / 1000
 			}
-			if a.depth = max(a.depth-1, 0); a.depth < 2 {
+			if a.depth = max(a.depth-1, 0); a.depth <= a.cfg.NestAllowed {
 				a.nestIdx = -1
 			}
 		}
