@@ -207,6 +207,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f69cf24c2 12-04 21:36 `Merge agent/barbshouts: Merge remote-tracking branch 'origin/main' into agent/barbshouts` (barbshouts)
+- 2fdfc7e34 12-04 21:31 `Merge remote-tracking branch 'origin/main' into agent/barbshouts` (-)
 - 61216c098 12-04 21:28 `Merge agent/palskill: Merge remote-tracking branch 'origin/main' into agent/palskill` (palskill)
 - d7b17936b 12-04 21:23 `Merge remote-tracking branch 'origin/main' into agent/palskill` (-)
 - 218eb26bb 12-04 21:22 `Merge agent/necrotiers: Merge remote-tracking branch 'origin/main' into agent/necrotiers` (necrotiers)
@@ -215,6 +217,4 @@
 - 4165173d4 12-04 21:08 `Merge remote-tracking branch 'origin/main' into agent/monrange` (-)
 - 72dd2b112 12-04 20:49 `Merge agent/dlcheck: Merge branch 'main' into dlcheck` (dlcheck)
 - 7c04c2a56 12-04 20:47 `Merge branch 'main' into dlcheck` (-)
-- 29a3d36ed 12-04 19:24 `Merge remote-tracking branch 'origin/main' into agent/palskill` (-)
-- 69b05f6f0 12-04 19:20 `Merge remote-tracking branch 'origin/main' into agent/dlcheck` (-)
 <!-- statusgen:end -->
