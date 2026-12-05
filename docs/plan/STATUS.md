@@ -234,6 +234,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dbe3ea2f3 12-05 18:25 `Merge agent/bossdrink2: Merge branch 'main' into bossdrink` (bossdrink2)
+- b6876a362 12-05 18:23 `Merge branch 'main' into bossdrink` (-)
 - f6ed04875 12-05 18:19 `Merge agent/vaultmenu: Merge branch 'main' into vaultmenu` (vaultmenu)
 - 893a86d6f 12-05 18:18 `Merge branch 'main' into vaultmenu` (-)
 - b9244491e 12-05 18:17 `Merge agent/questionsreview: Merge branch 'main' into questionsreview` (questionsreview)
@@ -242,6 +244,4 @@
 - 82bf3d396 12-05 18:04 `Merge branch 'main' into questionsreview` (-)
 - e59bce170 12-05 17:56 `Merge agent/andystage: andystage: probe doc Sorceress new arm, card text after dropping the duplicate density rule` (andystage)
 - e6c36cb57 12-05 17:52 `Merge remote-tracking branch 'origin/main' into agent/andystage` (-)
-- 07dcb2948 12-05 17:48 `Merge origin/main into agent/andystage: take main's awayPoint density rule` (-)
-- 4afcf399c 12-05 17:45 `Merge agent/slotest: Merge branch 'main' into slotest` (slotest)
 <!-- statusgen:end -->
