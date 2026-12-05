@@ -288,18 +288,30 @@ func TestWinRealSwapWithLockedFolder(t *testing.T) {
 	t.Logf("launcher with a held file: %q", out)
 	// the helper retries 20 x 500 ms per rename, then rolls back
 	time.Sleep(20 * time.Second)
-	if v := e.version(); v != "0.1.0" {
-		t.Logf("NOTE version is %s with a file held open (the rename of the folder succeeded?)", v)
-	}
 	b, _ := os.ReadFile(filepath.Join(e.root, "d2d", "d2d.exe"))
-	t.Logf("d2d.exe content while held: %q; journal: %v", b, func() bool { _, err := os.Stat(filepath.Join(e.root, ".upd", "journal.json")); return err == nil }())
-	hold.Close()
-	if e.version() == "0.1.0" {
-		out, _ = e.launcher(args...)
-		t.Logf("after closing the handle: %q", out)
-		if !e.waitVersion("0.2.0", 40*time.Second) {
-			t.Fatalf("no update after the handle closed; version %s", e.version())
+	t.Logf("d2d.exe content while held: %q; staged still: %v", b, e.staged())
+	var left []string
+	filepath.WalkDir(filepath.Join(e.root, ".upd"), func(p string, d os.DirEntry, err error) error {
+		if err == nil && !d.IsDir() {
+			left = append(left, strings.TrimPrefix(p, e.root))
 		}
+		return nil
+	})
+	t.Logf(".upd files after the failed swap: %v", left)
+	if v := e.version(); v != "0.1.0" {
+		t.Fatalf("a held file did not stop the swap: version %s", v)
+	}
+	hold.Close()
+	// what the message says: run --update again; then the next start applies it
+	e.out, e.errb = &sbuf{}, &sbuf{}
+	e.d.Stdout, e.d.Stderr = e.out, e.errb
+	if rc := e.stage(); rc != exitOK {
+		t.Fatalf("second stage rc %d: %s %s", rc, e.out, e.errb)
+	}
+	out, _ = e.launcher(args...)
+	t.Logf("launcher after closing the handle: %q", out)
+	if !e.waitVersion("0.2.0", 40*time.Second) {
+		t.Fatalf("no update after the handle closed; version %s", e.version())
 	}
 	if e.hero() != "hero" {
 		t.Fatal("hero changed")
