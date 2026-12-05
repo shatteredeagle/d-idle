@@ -80,11 +80,11 @@ func TestTraySettingAndOptOut(t *testing.T) {
 }
 
 // The launcher starts the helper on Windows only, and not when the setting or the environment says no.
-func TestLauncherStartsTheTrayOnWindowsOnly(t *testing.T) {
+func TestLauncherStartsTheTrayOnWindowsAndMac(t *testing.T) {
 	for _, c := range []struct {
 		goos, env string
 		want      int
-	}{{"windows", "", 1}, {"windows", "1", 0}, {"linux", "", 0}} {
+	}{{"windows", "", 1}, {"windows", "1", 0}, {"darwin", "", 1}, {"darwin", "1", 0}, {"linux", "", 0}} {
 		d, _, _, _, game := setupMachine(t)
 		root := filepath.Dir(d.Exe)
 		data := filepath.Join(root, "data")
