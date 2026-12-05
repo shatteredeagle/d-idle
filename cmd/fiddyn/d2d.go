@@ -238,6 +238,9 @@ func setupD2D(ctx context.Context, c *d2dctl.Client, dc *d2dCheat, level, life i
 		return "", fmt.Errorf("no walkable spot %.1f cells from her", radius)
 	}
 	if potions {
+		if _, err := dc.do(ctx, "debug equip lbl 8", "a Sash on the belt slot so the potions have boxes (the game.exe arm buys and wears one)"); err != nil {
+			return "", err
+		}
 		if _, err := dc.do(ctx, "debug give hp1 belt 0", "one minor healing potion on belt column 1 (the game.exe arm buys it)"); err != nil {
 			return "", err
 		}
