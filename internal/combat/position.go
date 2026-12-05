@@ -63,7 +63,7 @@ func awayPoint(player input.Point, threats, hazards []input.Point, step int, val
 			if md <= cur+1 {
 				continue
 			}
-			score := md - math.Abs(deg)/45
+			score := md - math.Abs(deg)/45 - crowdPenalty*float64(threatsWithin(c, threats, crowdCellRadius))
 			for _, h := range hazards {
 				if pdist(c, h) < 5 {
 					score -= 20
@@ -78,6 +78,24 @@ func awayPoint(player input.Point, threats, hazards []input.Point, step int, val
 		}
 	}
 	return player, false
+}
+
+// crowdCellRadius and crowdPenalty (card andystage, idea from the Kolbot family's deploy step: the least crowded open cell): a candidate
+// loses crowdPenalty points for every threat within crowdCellRadius subtiles of it, so of two cells equally far from the nearest threat
+// the one with fewer monsters around wins. The penalty is small against the distance term, so the direction still dominates.
+const (
+	crowdCellRadius = 6.0
+	crowdPenalty    = 0.75
+)
+
+func threatsWithin(p input.Point, ps []input.Point, r float64) int {
+	n := 0
+	for _, q := range ps {
+		if pdist(p, q) <= r {
+			n++
+		}
+	}
+	return n
 }
 
 func minDist(p input.Point, ps []input.Point) float64 {
