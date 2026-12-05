@@ -18,7 +18,6 @@ branch: agent/slotest
 lane: next
 verified: U
 owns:
-  - "internal/plandata/build-sololeveling_paladin_hammerdin.json"
   - "internal/plandata/build-sololeveling_paladin_start.json"
   - "internal/plandata/build-sololeveling_sorceress_start.json"
   - "internal/plandata/build-sololeveling_sorceress_leveling.json"
@@ -26,6 +25,7 @@ owns:
   - "internal/plandata/build-sololeveling_necromancer_bone.json"
   - "internal/plandata/build-sololeveling_necromancer_summon.json"
   - "internal/plandata/build-catalog.json"
+  - "internal/combat/testdata/tablerotations.golden.txt"
   - "docs/probes/sololeveling-builds-test-2026-12-05.md"
   - "data/seeds/heldout.json"
 result: "Six opt-in SoloLeveling tables (facts re-written as data, licence in the notes, no default changed). Arena clvl 18 Andariel, runner judged, writes after start 0, verified live on the Mac lab: Paladin theirs 8 of 8 vs ours 6 of 8 twice; Sorceress ours 8 and 7 of 8, theirs Start 0 of 8, theirs Fire Ball Leveling 6 of 8; Necromancer 0 of 8 for ours (2 tables) and theirs (floor). Experiment B (leveling speed) NOT run (lab saturated, hours per run). Proposals in docs/probes/sololeveling-builds-test-2026-12-05.md."
