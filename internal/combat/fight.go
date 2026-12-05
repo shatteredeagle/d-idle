@@ -563,7 +563,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	me := input.Point{X: p.X, Y: p.Y}
 	tr := st.tracks[tg.Unit.ID]
 	if tr == nil {
-		tr = &track{last: now, bestLife: tg.LifePct}
+		tr = &track{last: now, bestLife: tg.LifePct, swings: f.commit.swingsAt(tg.Unit.ID, tg.LifePct)}
 		st.tracks[tg.Unit.ID] = tr
 	}
 	if dt := now.Sub(tr.last); dt > 0 {
@@ -581,7 +581,13 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	// instead of clicking it for 45 s and ignoring it for 90 (docs/research/combat-flow-review-2026-12-04.md E3)
 	if cm := f.commitFor(f.profileFor(p)); cm != nil && cm.BlockedSwings > 0 && tr.swings >= cm.BlockedSwings && sp.only == 0 {
 		tr.swings = 0
+		delete(f.commit.swings, tg.Unit.ID)
 		if f.demote(cm, tg, fmt.Sprintf("%d swings, life %d%% unchanged", cm.BlockedSwings, tg.LifePct)) {
+			return nil
+		}
+		// the requeues are used up: a normal monster that ten swings per round never scratched is behind something
+		if !tg.Boss {
+			f.ignore(st, tg, IgnoreNoProgress, fmt.Sprintf("%d swings, life %d%% unchanged, requeues used up", cm.BlockedSwings, tg.LifePct))
 			return nil
 		}
 	}
@@ -892,7 +898,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		return f.sleep(ctx, ms(t.PollMs))
 	}
 	tr.casts++
-	tr.swings++
+	tr.swings = f.commit.noteSwing(tg.Unit.ID, tg.LifePct)
 	st.noteCast(now)
 	f.egAttack(st, spec.Name)
 	tr.noDrop += tr.dt

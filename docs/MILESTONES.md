@@ -36,8 +36,9 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 194 | 119 | 2 | 3 | 54 | 0 | 16 | 61% | 2026-12-05 | 31 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
-| m-6 Combat loadout | 45 | 30 | 4 | 1 | 3 | 0 | 7 | 67% | 2026-12-04 | 27 | TASK-1711 necroboss, TASK-1712 necroandy, TASK-1714 necroarena |
+| (none) no milestone | 203 | 119 | 2 | 3 | 57 | 0 | 22 | 59% | 2026-12-05 | 38 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| m-23 Lab ops and tooling | 20 | 17 | 0 | 0 | 0 | 0 | 3 | 85% | 2026-12-05 | 5 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-1812 wintestsci |
+| m-6 Combat loadout | 45 | 32 | 2 | 1 | 3 | 0 | 7 | 71% | 2026-12-04 | 27 | TASK-1714 necroarena, TASK-1658 sorcstatic, TASK-1661 respecdriver |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 34 | 12 | 0 | 0 | 0 | 17 | 0 | 35% | 2026-12-04 | 22 | - |
@@ -49,7 +50,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-24 Research and reviews | 66 | 58 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
 | m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-03 | 0 | - |
-| m-23 Lab ops and tooling | 18 | 17 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-12-03 | 3 | TASK-745 mgonejob |
 | m-26 Skill proof | 52 | 25 | 0 | 2 | 2 | 0 | 23 | 48% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
 | m-12 Sandboxes and autodeploy | 29 | 28 | 0 | 0 | 0 | 0 | 1 | 97% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-22 Agency, ladder and epics | 46 | 26 | 0 | 0 | 0 | 0 | 15 | 57% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
