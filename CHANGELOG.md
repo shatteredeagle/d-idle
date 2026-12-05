@@ -8,6 +8,8 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/monrange <!--sg:agent/monrange-->
+- Merge branch 'main' into dlcheck <!--sg:agent/dlcheck-->
 - Merge remote-tracking branch 'origin/main' into agent/fidstatic <!--sg:agent/fidstatic-->
 - Merge remote-tracking branch 'origin/main' into agent/engagetune <!--sg:agent/engagetune-->
 - Merge branch 'main' into engagefix <!--sg:agent/engagefix-->
