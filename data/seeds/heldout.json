@@ -138,6 +138,50 @@
       "tier": "void"
     }
   ],
+  "fidelity_dynamic": {
+    "decided": "2026-12-04 (card fiddyn, owner approval of docs/research/boss-fidelity-2026-12-04.md section 5(b)/(c), committed before any run)",
+    "track": "engine fidelity: original game.exe 1.14d Andariel against d2d's, parts 1 to 4 (cadence, damage per hit, poison dps with potion and antidote, bolts launched against hit); part 5 optional, part 6 only if static item S5 leaves G4 open",
+    "seeds": "free (the distribution is what is compared; the game.exe arm gets a fresh game and a random map each window, the d2d arm uses seeds 11 to 20 in order (seeds 1 and 2 were setup rehearsals on 2026-12-04 and are not measured windows))",
+    "windows": {
+      "game_exe": 10,
+      "d2d": 10,
+      "frames_each": 3000,
+      "fresh_game_each": true,
+      "min_valid_for_a_verdict": 6
+    },
+    "fixed": "Sorceress clvl 18 in both arms (starting kit only, no gear), Normal, no merc, hero life and max life 8000 by SETUP write before the run marker, hero stands still at 6 cells from her spawn on the way in, belt [antidote, healing, healing, healing] (the starting belt of four minor healing potions with one drunk and one antidote bought, or the same by setup verbs in d2d), scripted belt keys at frame 900 (key 2, a healing potion) and 1800 (key 1, the antidote), no other action; same quest and level state (Catacombs 4, level cleared of all but her)",
+    "pass_rule": "per measure: mean ratio d2d/game.exe within 0.90 to 1.10 AND bootstrap 95 percent interval (windows resampled, 2000 draws, seed fixed) inside 0.85 to 1.15 AND two-sample KS p at least 0.05 where the measure is a distribution; otherwise deviates (ratio outside the band or KS rejects) or not enough data (inside the band but the interval is wider than allowed, or fewer than the minimum valid windows or elements)",
+    "void_rule": "a game.exe window is VOID when its mean frame rate is below 24 per wall second, it has no frame counter, the hero died, she was never seen, [AMENDED 2026-12-05 00:20 EST, before any measured game.exe window: another monster within 40 subtiles no longer voids a window, because Catacombs 4 holds dozens that the bot cannot clear (clearing woke and killed her in rehearsal); such windows count for the cadence and missile measures and are excluded from the damage and poison measures] it was shorter than 3000 frames or its footer is missing; VOID windows are counted in the report and re-run, never dropped silently",
+    "judge": "tools/fiddyn/analyze.py reading these criteria; the hand never decides a verdict",
+    "criteria": {
+      "min_fps": 24,
+      "min_windows": 6,
+      "min_elements": 30,
+      "min_abs_mean": 0.02,
+      "ratio_pass": [
+        0.9,
+        1.1
+      ],
+      "ci_pass": [
+        0.85,
+        1.15
+      ],
+      "ks_alpha": 0.05,
+      "bootstrap_n": 2000,
+      "bootstrap_seed": 20261204,
+      "hit_min_life": 1.5,
+      "poison_max_per_frame": 0.5,
+      "hit_attrib_frames": 40,
+      "min_segment_frames": 300,
+      "missile_reach_subtiles": 12,
+    "missile_match_subtiles": 6,
+    "warmup_frames": 100,
+      "bolt_name_substr": [
+        "poisonbolt"
+      ]
+    },
+    "note": "2026-12-05 (before the first measured game.exe window): the game.exe hero stands 15 subtiles from her (at 28 she never woke), so the matched d2d set is 3 cells, seeds 21 to 30; seeds 11 to 20 at 6 cells stay as a sensitivity set. Constants missile_match_subtiles and warmup_frames were added after two d2d rehearsal windows (seeds 1, 2) showed the missile listing index is not stable between frames and that she is already acting at the first frame; nothing else was changed after seeing data, and no measured window existed then. min_elements 30 is lower than the 100 intervals per mode the plan expected: windows can hold fewer attacks than that; the verdict then reads not enough data, never equivalent."
+  },
   "sweeps": {
     "decided": "2026-12-04 (owner decision, card sweepnight; registered in the commit before the first run)",
     "seeds": [
