@@ -17,7 +17,7 @@ no_milestone: "follows the fidelity line (bossfidelity, fidstatic, fiddyn)"
 branch: agent/monfid1
 lane: next
 verified: S
-result: "Trace docs/research/act1-monster-fidelity-2026-12-04.md: 57 Act 1 ids in 23 families, 15 MATCH, 1 DEVIATES (Foul Crow Nest label), 7 UNTESTED; most deviations of the older traces are closed in the fork head by V read; top 10 ranked open items with emulator steps. No emulator job run (outside the 23:00 to 07:00 window), no PR candidate, nothing verified live."
+result: "Pass 1 static only; emulator re-run of the Act 1 thinks (item 1) and mf1_frames (item 2) NOT run yet: window 23:00-07:00 EST not reached, Orion load 37. Trace docs/research/act1-monster-fidelity-2026-12-04.md: 57 Act 1 ids in 23 families, 15 MATCH, 1 DEVIATES (Foul Crow Nest label), 7 UNTESTED; most deviations of the older traces are closed in the fork head by V read; top 10 ranked open items with emulator steps. No emulator job run (outside the 23:00 to 07:00 window), no PR candidate, nothing verified live."
 evidence: "docs/research/act1-monster-fidelity-2026-12-04.md"
 controls: "static audit only: no emulator job, no game, V run counts are those of the cited earlier traces"
 owns:
@@ -25,6 +25,11 @@ owns:
   - "tools/emu/mf1_classes.py"
   - "tools/emu/mf1_killmix.py"
   - "backlog/tasks/task-1731 - monfid2-static-fidelity-audit-of-every-Act-2-monster-class-Normal-against-game-exe.md"
+  - "backlog/tasks/task-1732 - monrange-treat-Fallen-Shamans-Dark-Stalker-and-other-blank-rangedtype-shooters-as-ranged.md"
+  - "backlog/tasks/task-1733 - monstand-decide-the-standing-Fallen-knob-StandOK-from-a-live-drill.md"
+  - "backlog/tasks/task-1734 - monkite-kite-and-step-back-rules-assume-monsters-that-can-be-out-walked.md"
+  - "backlog/tasks/task-1735 - monxp-areaXPPerKill-uses-area-level-instead-of-the-real-per-class-XP.md"
+  - "backlog/tasks/task-1736 - monretreat-boss-retreat-rows-and-early-kit-values-are-against-d2d-only.md"
 exclusive: []
 contracts: []
 ---
