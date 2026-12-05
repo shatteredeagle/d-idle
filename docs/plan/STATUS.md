@@ -219,6 +219,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3b5238d53 12-05 14:00 `Merge agent/cardfix2020: Merge branch 'main' into priorartkolbot` (cardfix2020)
+- 7946747d3 12-05 13:59 `Merge branch 'main' into priorartkolbot` (-)
 - dbd5e1073 12-05 13:53 `Merge agent/bossdrink: Merge branch 'main' into bossdrink` (bossdrink)
 - 032f967c6 12-05 13:52 `Merge branch 'main' into bossdrink` (-)
 - 833c7f694 12-05 13:52 `Merge agent/priorartcommunity: Merge branch 'main' into priorartcommunity` (priorartcommunity)
@@ -227,6 +229,4 @@
 - ae27394d9 12-05 13:44 `Merge origin/main into bossdrink (keep our cards)` (-)
 - f7a156a90 12-05 13:44 `Merge branch 'main' into kolbotskills` (-)
 - 21f2c13c1 12-05 13:41 `Merge remote-tracking branch 'origin/main' into agent/priorartcommunity` (-)
-- 8d48a1e48 12-05 13:39 `Merge origin/main into agent/skillscaffold` (-)
-- 975317e98 12-05 13:30 `Merge agent/priorartengine: Merge branch 'main' into priorartengine` (priorartengine)
 <!-- statusgen:end -->
