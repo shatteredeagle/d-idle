@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"net/http"
 	"os"
@@ -11,6 +12,7 @@ import (
 
 	"d2lod-bot/internal/scenario"
 	"d2lod-bot/internal/vault"
+	"d2lod-bot/internal/vaultkeep"
 )
 
 // vaultSampleFile is the side file that holds the last GET /api/vault answer of the run.
@@ -59,6 +61,7 @@ func addVaultFacts(st *scenario.State, s scenario.Scenario, dataDir, hero, trace
 			vf.Records = append(vf.Records, scenario.VaultRecFact{ID: r.ID, Code: r.Code, State: string(r.State), Pin: r.Pin, Identified: r.Identified, Unlocked: r.Unlocked, Seeded: seeded[r.ID], Gold: r.Gold})
 		}
 		_ = store.Close()
+		vf.Checked, vf.Findings = vaultCheck(dir)
 		log, _ := os.ReadFile(filepath.Join(dir, vault.LogFile))
 		bot, _ := os.ReadFile(trace)
 		vf.Journal = scenario.BuildJournal(log, so.Seq, bot)
@@ -68,4 +71,26 @@ func addVaultFacts(st *scenario.State, s scenario.Scenario, dataDir, hero, trace
 		vf.API = b
 	}
 	st.Vault = vf
+}
+
+// vaultCheck is `d2bot ops vault check --dir dir` without the hero's items (read only): the findings as lines. An unreadable
+// store is a finding, not a silent pass.
+func vaultCheck(dir string) (bool, []string) {
+	var out []string
+	fnd, err := vaultkeep.Check(dir, nil)
+	if err != nil {
+		return true, []string{"unreadable: " + err.Error()}
+	}
+	fnd = append(fnd, vaultkeep.CheckShop(dir)...)
+	pos, err := vault.InspectFindings(dir)
+	if err != nil {
+		return true, []string{"unreadable: " + err.Error()}
+	}
+	for _, p := range pos {
+		fnd = append(fnd, vaultkeep.Finding{Kind: p.Kind, ID: p.ID, Text: p.Text})
+	}
+	for _, f := range fnd {
+		out = append(out, fmt.Sprintf("%s %s %s", f.Kind, f.ID, f.Text))
+	}
+	return true, out
 }
