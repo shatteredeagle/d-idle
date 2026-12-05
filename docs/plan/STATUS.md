@@ -214,6 +214,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e7c6271b1 12-04 23:40 `Merge agent/cardfix1743: Merge branch 'main' into dlmana2` (cardfix1743)
+- 8ec30ec0f 12-04 23:39 `Merge branch 'main' into dlmana2` (-)
 - f4bb02d4c 12-04 23:29 `Merge agent/dlgrad2: Merge branch 'main' into dlgrad2` (dlgrad2)
 - fc2ee6ebf 12-04 23:27 `Merge branch 'main' into dlgrad2` (-)
 - aa6546d0e 12-04 23:22 `Merge agent/bossbehaviour: Merge branch 'main' into bossbehaviour` (bossbehaviour)
@@ -222,6 +224,4 @@
 - 3f48b1de3 12-04 23:13 `Merge branch 'main' into langedit` (-)
 - 4aff5bf7b 12-04 23:13 `Merge agent/langaudit: Merge branch 'main' into langaudit` (langaudit)
 - 22cd14a63 12-04 23:11 `Merge branch 'main' into langaudit` (-)
-- 3364ab3ea 12-04 23:11 `Merge origin/main into bossbehaviour (bossarena Rings kept with Gold/Tag/Budget, heldout.json both, golden regenerated)` (-)
-- d68f6d268 12-04 23:10 `Merge agent/navreview: Merge branch 'main' into navreview` (navreview)
 <!-- statusgen:end -->
