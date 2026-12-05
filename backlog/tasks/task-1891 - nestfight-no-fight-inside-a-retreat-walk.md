@@ -34,7 +34,7 @@ owns:
   - "docs/probes/nest-fight-2026-12-05.md"
 exclusive: []
 contracts: []
-result: "Verified offline, not live. A crowd retreat step walks bounded: no Yield into a fight (input.WithNoYield, nav ends the walk at the first stuck check), a game-clock deadline of combat.crowdStepSec (3); Clear and Kill refuse to start while a fight runs on the Fighter (depth stays 1, logged with depth); a fight started while a retreat walks never picks the crowd retreat. Offline repro (internal/combat/nestguard_test.go, Paladin and Sorceress): old code 8 walks deep, 0 attacks in 12 s; new code depth 1, first attack at 2.06 s. Lab arena rows: see docs/probes/nest-fight-2026-12-05.md."
+result: "Verified offline, not live. A crowd retreat step walks bounded: no Yield into a fight (input.WithNoYield, nav ends the walk at the first stuck check), a game-clock deadline of combat.crowdStepSec (3); Clear and Kill are refused inside a retreat walk and beyond two nested fights (logged with depth); any nested fight, and any fight started while a retreat walks, never picks the crowd retreat. Offline repro (internal/combat/nestguard_test.go, Paladin and Sorceress): old code 8 walks deep, 0 attacks in 12 s; new code walk depth 1, no yield, first attack at 2.06 s. Lab arena rows: see docs/probes/nest-fight-2026-12-05.md."
 ---
 
 ## Description
@@ -45,7 +45,7 @@ Why: docs/probes/neo-incident-2026-12-05.md. A crowd retreat walk stuck against 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 A nested Clear or Kill while a fight runs on the same Fighter returns at once (depth never above 1), and the walk started by evade does not yield into a fight
+- [x] #1 A Clear or Kill while a retreat step walks, or while two fights run on the same Fighter, returns at once (depth never above 2; the arena rows showed ordinary approach walks yield into one nested fight, so a strict 1 would change normal play); a nested fight never chooses the crowd retreat; the walk started by evade does not yield into a fight
 - [x] #2 Offline test with mem.Fake and a mover whose GoTo calls Yield: first swing within the normal time, Paladin and Sorceress
 - [x] #3 Log line with the fight depth when a nested call is refused
 <!-- AC:END -->
