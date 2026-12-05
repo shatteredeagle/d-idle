@@ -948,7 +948,8 @@
     ],
     "pass_rule": "kills of 8 per arm with Clopper-Pearson 95 percent intervals, A/A on ours for noise; direction only, sets no data number, no default table changes",
     "evidence": "docs/probes/sololeveling-builds-test-2026-12-05.md",
-    "status": "registered, not run"
+    "amendment_1": "2026-12-05, before any run of seeds 2172 to 2211: the Teeth and Bone Spear tables (ours necromancer_leveling_normal30 on 2164-2171, theirs sololeveling_necromancer_start on 2188-2195) both killed 0 of 8 at clvl 18, a floor with no signal (the summoner table of another card killed 7 of 7 there). So the A/A arm necromancer_aa (2172-2179) is run with our necromancer_summoner_normal30 and the arm necromancer_sl_bone (2196-2203) is not run. Each seed is still used once.",
+  "status": "registered, not run"
   },
   "sololeveling_leveling": {
     "decided": "2026-12-05 (owner request, agent slotest, card TASK-2100)",
