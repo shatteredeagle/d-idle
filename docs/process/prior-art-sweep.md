@@ -1,6 +1,6 @@
 # Prior art sweep: monthly checklist and row rules
 
-> status: current (card `priorartaudit`, TASK-2000; the recurring run is card `priorartprocess`, TASK-2001). Origin: owner request 2026-12-05 after Kolbot's predecessor SoloLeveling sat in two surveys as a metadata row and nobody read its scripts.
+> status: current (card `priorartaudit`, TASK-2000; the recurring run is card `priorartprocess`, TASK-2001). Origin: owner request 2026-12-05 after SoloLeveling sat in two surveys as a metadata row and nobody read its scripts.
 
 The source of truth is `docs/research/priorart/REGISTER.md`. A bot, tool, guide or write-up that is not in it does not count as known; a row that is in it counts as known only to the depth its read column says.
 
