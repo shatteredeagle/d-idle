@@ -216,6 +216,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 20467eea6 12-05 11:54 `Merge agent/vaultnowhere: Merge remote-tracking branch 'origin/main' into agent/vaultnowhere` (vaultnowhere)
+- 96592c43d 12-05 11:52 `Merge remote-tracking branch 'origin/main' into agent/vaultnowhere` (-)
 - f2db2641a 12-05 11:50 `Merge agent/vaultscfix: Merge remote-tracking branch 'origin/main' into agent/vaultscfix` (vaultscfix)
 - f1d2c906f 12-05 11:47 `Merge remote-tracking branch 'origin/main' into agent/vaultscfix` (-)
 - 4d18278c7 12-05 11:47 `Merge agent/palgate: Merge origin/main into palgate (keep both seed blocks)` (palgate)
@@ -224,6 +226,4 @@
 - b4eda233b 12-05 11:11 `Merge origin/main into navstall` (-)
 - febdc1c19 12-05 11:07 `Merge agent/macbuild3: macbuild3: kit3 and notarize-app3.sh on the Mac, local drill of the signed app` (macbuild3)
 - 6b9dc2721 12-05 10:44 `Merge agent/openwait: Merge branch 'main' into openwait` (openwait)
-- b4acb22ce 12-05 10:44 `Merge agent/livefeed: Merge branch 'main' into livefeed` (livefeed)
-- 926068a54 12-05 10:43 `Merge branch 'main' into openwait` (-)
 <!-- statusgen:end -->

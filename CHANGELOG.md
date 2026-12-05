@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/vaultnowhere <!--sg:agent/vaultnowhere-->
 - Merge remote-tracking branch 'origin/main' into agent/vaultscfix <!--sg:agent/vaultscfix-->
 - Merge origin/main into palgate (keep both seed blocks) <!--sg:agent/palgate-->
 - Merge origin/main into navstall <!--sg:agent/navstall-->
