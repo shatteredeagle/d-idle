@@ -276,6 +276,7 @@ points.paladin-hammerdin-lands-at-30	Paladin	30	145	29	-	-	0	5491371bdc4f
 points.sheet-matches-dump	Paladin	6	25	5	-	-	0	69911c52c2bb
 points.sheet-matches-dump	Sorceress	6	25	5	-	-	0	8980aea9be4f
 points.sorc-fire-lands-at-30	Sorceress	30	145	29	-	-	0	b7820582d42e
+route.manakitfit-sorc	Sorceress	16	75	15	-	-	0	b18239a70b41
 soak.fault.cancel-storm	Paladin	12	55	11	-	-	0	2d0e5613e49a
 soak.fault.cancel-storm	Sorceress	12	55	11	-	-	0	de54f32e1190
 soak.fault.mixed	Paladin	12	55	11	-	-	0	3e6780f1098c

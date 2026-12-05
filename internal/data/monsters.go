@@ -1,5 +1,7 @@
 package data
 
+import "strings"
+
 // Difficulty indexes the per-difficulty arrays (Normal, Nightmare, Hell).
 type Difficulty int
 
@@ -29,26 +31,31 @@ func (d DamageType) String() string {
 // Monster is one monstats.txt row. The class id (the number the game stores
 // in a monster unit's txtFileNo) is the hcIdx column.
 type Monster struct {
-	ID        int    // hcIdx: class id
-	Key       string // Id column, e.g. "skeleton1"
-	BaseKey   string // BaseId column
-	NameKey   string // NameStr: key into the string tables
-	Name      string // resolved display name (empty until a DB resolves it)
-	Type      string // MonType, e.g. "skeleton"
-	AI        string
-	Enabled   bool
-	NPC       bool
-	Interact  bool
-	Killable  bool
-	Melee     bool // isMelee
-	Ranged    bool // rangedtype
-	Boss      bool
-	NoRatio   bool // NoRatio: life, damage and experience ignore the monlvl ratio rows (pets, summons)
-	PrimeEvil bool
-	LUndead   bool
-	HUndead   bool
-	Demon     bool
-	Flying    bool
+	ID       int    // hcIdx: class id
+	Key      string // Id column, e.g. "skeleton1"
+	BaseKey  string // BaseId column
+	NameKey  string // NameStr: key into the string tables
+	Name     string // resolved display name (empty until a DB resolves it)
+	Type     string // MonType, e.g. "skeleton"
+	AI       string
+	Enabled  bool
+	NPC      bool
+	Interact bool
+	Killable bool
+	Melee    bool // isMelee
+	Ranged   bool // rangedtype (blank for many shooters: use Shooter, not this, to decide "attacks at range")
+	// Missiles are the non-blank MissA1..MissSQ cells and SkillNames the Skill1..8 cells; Shoots is set by
+	// linkMonsterShooters once the skills table is loaded.
+	Missiles   []string
+	SkillNames []string
+	Shoots     bool
+	Boss       bool
+	NoRatio    bool // NoRatio: life, damage and experience ignore the monlvl ratio rows (pets, summons)
+	PrimeEvil  bool
+	LUndead    bool
+	HUndead    bool
+	Demon      bool
+	Flying     bool
 	// Minion1/2 are monster keys spawned alongside; SetBoss makes this
 	// monster the leader of its group.
 	Minion1, Minion2   string
@@ -85,6 +92,29 @@ type MonElem struct {
 	Pct, Min, Max int
 }
 
+// Shooter reports whether the row attacks from range: rangedtype, or any missile slot or skill row that fires a
+// missile (monstats MissA1..MissSQ, skills.txt srvmissile*/cltmissile). S: rangedtype alone misses 20 of 53 missile
+// rows (docs/research/act1-monster-fidelity-2026-12-04.md B1).
+func (m *Monster) Shooter() bool { return m != nil && !m.NPC && (m.Ranged || m.Shoots) }
+
+// linkMonsterShooters sets Monster.Shoots from the missile slots and the skill rows each monster lists.
+func linkMonsterShooters(mons []*Monster, skills []*Skill) {
+	fires := map[string]bool{}
+	for _, s := range skills {
+		if s.FiresMissile {
+			fires[strings.ToLower(s.Key)] = true
+		}
+	}
+	for _, m := range mons {
+		m.Shoots = len(m.Missiles) > 0
+		for _, n := range m.SkillNames {
+			if fires[strings.ToLower(n)] {
+				m.Shoots = true
+			}
+		}
+	}
+}
+
 // Immune reports whether the monster is immune to t at difficulty d.
 func (m *Monster) Immune(t DamageType, d Difficulty) bool { return m.Res[d][t] >= 100 }
 
@@ -100,6 +130,8 @@ var monsterCols = []string{
 	"MinHP(N)", "MaxHP(N)", "AC(N)", "Exp(N)", "A1MinD(N)", "A1MaxD(N)", "A1TH(N)", "A2MinD(N)", "A2MaxD(N)", "A2TH(N)", "S1MinD(N)", "S1MaxD(N)", "S1TH(N)",
 	"MinHP(H)", "MaxHP(H)", "AC(H)", "Exp(H)", "A1MinD(H)", "A1MaxD(H)", "A1TH(H)", "A2MinD(H)", "A2MaxD(H)", "A2TH(H)", "S1MinD(H)", "S1MaxD(H)", "S1TH(H)",
 	"El1Mode", "El1Type", "El1Pct", "El1MinD", "El1MaxD", "El2Mode", "El2Type", "El2Pct", "El2MinD", "El2MaxD", "El3Mode", "El3Type", "El3Pct", "El3MinD", "El3MaxD",
+	"MissA1", "MissA2", "MissS1", "MissS2", "MissS3", "MissS4", "MissC", "MissSQ",
+	"Skill1", "Skill2", "Skill3", "Skill4", "Skill5", "Skill6", "Skill7", "Skill8",
 	"TreasureClass1", "TreasureClass2", "TreasureClass3", "TreasureClass4",
 	"TreasureClass1(N)", "TreasureClass2(N)", "TreasureClass3(N)", "TreasureClass4(N)",
 	"TreasureClass1(H)", "TreasureClass2(H)", "TreasureClass3(H)", "TreasureClass4(H)",
@@ -126,6 +158,16 @@ func loadMonsters(t *Table) []*Monster {
 			Melee: r.Bool("isMelee"), NPC: r.Bool("npc"), Interact: r.Bool("interact"), Killable: r.Bool("killable"),
 			Boss: r.Bool("boss"), NoRatio: r.Bool("NoRatio"), PrimeEvil: r.Bool("primeevil"), LUndead: r.Bool("lUndead"), HUndead: r.Bool("hUndead"),
 			Demon: r.Bool("demon"), Flying: r.Bool("flying"),
+		}
+		for _, c := range []string{"MissA1", "MissA2", "MissS1", "MissS2", "MissS3", "MissS4", "MissC", "MissSQ"} {
+			if v := r.Str(c); v != "" {
+				m.Missiles = append(m.Missiles, v)
+			}
+		}
+		for k := 1; k <= 8; k++ {
+			if v := r.Str("Skill" + itoa(k)); v != "" {
+				m.SkillNames = append(m.SkillNames, v)
+			}
 		}
 		res := [...]string{"ResDm", "ResMa", "ResFi", "ResLi", "ResCo", "ResPo"}
 		for d := 0; d < 3; d++ {

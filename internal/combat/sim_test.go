@@ -712,3 +712,23 @@ func TestStaticFieldNeverPlannedWithoutTheSkill(t *testing.T) {
 		t.Fatal("static field fallback without the skill")
 	}
 }
+
+// Card sorcstatic: the default Sorceress table buys one Static Field point at clvl 6, so a clvl 7 hero (Fire Bolt 5, Static
+// Field 1, no Charged Bolt) gets the opener and the cold-immune fallback from her own skills; a Paladin-style hero without
+// the skill gets neither.
+func TestStaticFieldLiveForTheOnePointHero(t *testing.T) {
+	h := newHarness(t)
+	h.f.SetHotkeys(map[int]string{36: "f8", 42: "f1"})
+	tg := Target{Boss: true, Elite: true, Dist: 3, LifePct: 100, Mon: &data.Monster{Key: "andariel"}}
+	hero := &d2.Player{Skills: []d2.Skill{{ID: 36, Level: 5}, {ID: 42, Level: 1}}, Mana: 200, MaxMana: 200}
+	if _, ok := h.f.staticOpener(hero, &tg, &track{}); !ok {
+		t.Fatal("no Static opener for the one-point Sorceress")
+	}
+	if _, ok := h.f.fallbackSkill(hero, &tg); !ok {
+		t.Fatal("no Static fallback for the one-point Sorceress")
+	}
+	other := &d2.Player{Skills: []d2.Skill{{ID: 36, Level: 5}}, Mana: 200, MaxMana: 200}
+	if _, ok := h.f.staticOpener(other, &tg, &track{}); ok {
+		t.Fatal("opener without the skill")
+	}
+}
