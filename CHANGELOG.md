@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into farmsched <!--sg:agent/farmsched-->
+- Merge branch 'main' into dlgrad3 <!--sg:agent/dlgrad3-->
+- Merge branch 'main' into decompwork <!--sg:agent/decompwork-->
 - Merge branch 'main' into backlogcfg <!--sg:agent/backlogcfg-->
 - Merge branch 'main' into tracedetect <!--sg:agent/tracedetect-->
 - Merge branch 'main' into wintestsci <!--sg:agent/wintests2-->

@@ -1,10 +1,11 @@
 ---
 id: TASK-1713
 title: 'necroneeds: arena and boss rows for summoner classes declare read.minions'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T22:00:00Z'
+updated_date: '2026-12-05T21:33:00Z'
 labels:
   - bot
   - feature

@@ -133,7 +133,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks/task-224*  credit-runner  tracekinds
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/boss.go  credit-runner  bossdrink
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
@@ -146,15 +145,12 @@ cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
 cmd/d2scenario/bossarena.go  credit-runner  antidotestack
 cmd/d2scenario/bossarena.go  credit-runner  arenagates
-cmd/d2scenario/bossarena.go  credit-runner  necroneeds
 cmd/d2scenario/bossarena_test.go  credit-runner  arenagates
-cmd/d2scenario/bossarena_test.go  credit-runner  necroneeds
 cmd/d2scenario/main.go  credit-runner  sweepnight
 cmd/d2scenario/run.go  credit-runner  arenagates
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
-cmd/d2why/  credit-runner  tracekinds
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
@@ -195,7 +191,10 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch-cap.json  live-agent  dlgrad3
+data/darklaunch/boss.retreat.json  live-agent  dlgrad3
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
+data/darklaunch/loot.rulesEngine.json  live-agent  dlgrad3
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
@@ -232,6 +231,7 @@ docs/epics/epic-normal.md  live-agent  epic-normal
 docs/invariants.md  credit-runner  thrashfix
 docs/knobs.md  credit-runner  bossdrink
 docs/knobs.md  credit-runner  respecdriver
+docs/knobs.md  live-agent  dlgrad3
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
@@ -283,7 +283,6 @@ docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-npc-presets-2026-12-04.md  credit-runner  townnpcpreset
 docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/tpreserve.md  live-agent  tpreserve-live
-docs/probes/trace-detectors-2026-12-05.md  credit-runner  tracekinds
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/route-sweeps.md  credit-runner  sweepnight
@@ -377,6 +376,7 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/env/tuning_boss.go  credit-runner  bossdrink
+internal/env/tuning_boss.go  live-agent  dlgrad3
 internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_respec.go  credit-runner  respecdriver
@@ -435,7 +435,6 @@ internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/town/seed_test.go  credit-runner  townnpcpreset
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
-internal/tracedetect/  credit-runner  tracekinds
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
 tools/macdeploy.sh  credit-runner  macdeploy
