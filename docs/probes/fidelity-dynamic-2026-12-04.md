@@ -2,20 +2,25 @@
 
 > status: done with deviations (section 6); the bolt and cadence deviations are explained in section 8 (follow-up of the same day: they come from the crowd, not from her think).  Run on the night of 2026-12-04/05: 13 valid game.exe windows, 10 d2d windows at the matched spot (and 10 at the planned 6 cells as a sensitivity set). The hero stood in a crowd of 16 to 29 other monsters in every game.exe window, so the damage and poison parts could not be measured and every cadence and missile difference below is confounded by that crowd. Owner approved 2026-12-04 the dynamic experiment of [boss-fidelity-2026-12-04](../research/boss-fidelity-2026-12-04.md) section 5(b)/(c), parts 1 to 4. Mechanics and engine comparison only: every hero here is CHEATED/IMPOSSIBLE (life 8,000 by SETUP write), so nothing here is evidence about balance, pace or any gate level. Tags: V = observed in this card (say how), S = another doc, U = unverified.
 
-## 1. Verdicts (from `tools/fiddyn/analyze.py`, d2d at the matched spot, seeds 21-30)
+## 1. Verdicts (corrected 2026-12-05; from `tools/fiddyn/analyze.py`)
 
-| measure | verdict |
-|---|---|
-| Part 1 cadence: attack-start gap | deviates: d2d 15 percent shorter (31.6 against 37.4 frames, ratio 0.85, interval 0.73 to 0.94) |
-| Part 1: A1 (melee) duration | equivalent (16.0 and 16.0 frames) |
-| Part 1: spray duration | deviates in distribution only (18.0 against 19.0 frames, ratio 0.95, KS rejects; the original's spray reads one frame longer) |
-| Part 1: gap between melee swings / between sprays | deviates: d2d 19 percent shorter between swings (ratio 0.81, interval 0.65 to 0.95); sprays: distribution differs, mean ratio 0.95 |
-| Part 2 damage per hit | not enough data (0 clean game.exe windows: other monsters hit the hero in all 13) |
-| Part 3 poison, potion, antidote | not enough data (no game.exe window without other monsters; no potion actions were run on game.exe) |
-| Part 4 bolts launched | deviates: game.exe throws about 3.1 poison bolts per 1,000 frames at this spot (118 bolts, all in 5 of the 13 windows), d2d none after the first frames (0 in 10 windows) |
-| Part 4 spray clouds launched / ending near the hero | deviates: d2d launches 38 percent fewer cloud tracks (the two engines are tracked differently, see section 4 (d)); share ending near the hero 0.70 against 0.64, inside the noise |
+**RETRACTED:** the first verdicts of 2026-12-05 ("attack-start cadence: d2d 15 percent shorter", "gap between melee swings: d2d 19 percent shorter", "game.exe throws bolts, d2d none") were a setup difference, not an engine difference. The game.exe arm had a crowd of 16 to 29 other monsters round the hero that blocked her path; the d2d arm had none. With the same kind of crowd on d2d (section 8) those differences disappear. Do not cite them.
 
-Read these with section 6: they say the two arms differ in these numbers, not why.
+Corrected table, game.exe (13 windows) against d2d with the same crowd (10 windows, seeds 41-50); the first column shows what the first comparison said:
+
+| measure | corrected verdict | (retracted first verdict) |
+|---|---|---|
+| Attack-start gap | equivalent in the mean: 37.4 against 37.8 frames (ratio 1.01); the script still prints KS "distribution differs" because of the spray length below | d2d 15 percent shorter |
+| Melee swing (A1) duration | equivalent, 16.0 and 16.0 frames | equivalent |
+| Gap between melee swings | equivalent in the mean (ratio 1.05, wide interval); against d2d without a crowd and only the 8 melee-engaged game.exe windows: 46.0 against 46.2 | d2d 19 percent shorter |
+| Spray duration | **deviates, real, small**: 19 frames on game.exe (215 of 226), exactly 18 on d2d (290 of 290); the next action 34 against 33 frames after a spray; under 1 percent of her damage rate | deviates by one frame |
+| Gap between sprays | mean ratio 0.93 to 0.98 depending on the arm, distribution differs (follows from the spray length) | distribution differs |
+| Bolts launched | equivalent in kind: 3.13 against 3.34 per 1,000 frames with the crowd (ratio 1.07, interval too wide for the word "equivalent"): 5 of 13 game.exe and 5 of 10 d2d windows are blocked and throw 22 to 32 bolts, the rest none | d2d throws none |
+| Spray clouds launched / ending near the hero | not enough data to call (tracking differs between engines; share 0.64 against 0.60) | d2d 38 percent fewer |
+| Damage per hit | not enough data (no clean game.exe window) | same |
+| Poison, potion, antidote | not enough data (no clean game.exe window, no potion actions on game.exe) | same |
+
+The only engine difference found is the one-frame spray. Read section 6 for the deviations of the setup and section 8 for the evidence.
 
 ## 2. Controls (docs/process/variable-control.md section 1, the card's `controls:`; written before any measured run)
 
@@ -93,7 +98,7 @@ Valid windows: game.exe 13, d2d 10. VOID windows: game.exe 0, d2d 0.
 
 **Sensitivity**: d2d at the planned 6 cells gives the same picture (attack-start gap 31.6 frames, ratio 0.84; bolts 0 against 3.1).
 
-**Her behaviour at the spot (the owner's question).** On game.exe she DOES throw poison bolts after the first frames (118 in 5 of the 13 windows, class 203); on d2d she throws one in the first frames and then walks up and melees. That is a real difference at this spot, but the spots are not equal (section 4).
+**Her behaviour at the spot (the owner's question; the answer in this paragraph is RETRACTED, see section 8: the difference came from the crowd in the game.exe arm).** On game.exe she DOES throw poison bolts after the first frames (118 in 5 of the 13 windows, class 203); on d2d she throws one in the first frames and then walks up and melees. That is a real difference at this spot, but the spots are not equal (section 4).
 
 **What differs from the plan (all decided before the first measured game.exe window, after the rehearsal; amendments in `data/seeds/heldout.json`):**
 1. The game.exe hero stands 15 subtiles (3 cells) from her, not 30: at 28 subtiles she never woke (rehearsal g1, a wall between), so the hero was Teleported to 15. The matched d2d set uses 3 cells; the 6 cell set is kept as a check.
