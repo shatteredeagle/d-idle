@@ -1,7 +1,7 @@
 ---
 id: TASK-2100
 title: 'slotest: SoloLeveling per-class builds as opt-in tables, arena and leveling comparison'
-status: In Progress
+status: Verify
 assignee:
   - claude
 created_date: '2026-12-05T20:00:00Z'
@@ -28,6 +28,7 @@ owns:
   - "internal/plandata/build-catalog.json"
   - "docs/probes/sololeveling-builds-test-2026-12-05.md"
   - "data/seeds/heldout.json"
+result: "Seven opt-in SoloLeveling tables (facts re-written as data, licence in the notes, no default changed). Arena clvl 18 Andariel, runner judged, writes after start 0, verified live on the Mac lab: Paladin theirs 8 of 8 vs ours 6 of 8 twice; Sorceress ours 8 and 7 of 8, theirs Start 0 of 8, theirs Fire Ball Leveling 6 of 8; Necromancer 0 of 8 for ours (2 tables) and theirs (floor). Experiment B (leveling speed) NOT run (lab saturated, hours per run). Proposals in docs/probes/sololeveling-builds-test-2026-12-05.md."
 exclusive: []
 contracts: []
 ---
@@ -40,8 +41,8 @@ Why: owner asked to test the SoloLeveling builds and compare them with ours. Don
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Seven opt-in tables (Paladin, Sorceress, Necromancer) pass TestBuildTablesConsistent and the legit validator
-- [ ] #2 Experiment A: arena kills of 8 at clvl 18, ours vs theirs, with A/A on ours (seeds registered first)
+- [x] #1 Seven opt-in tables (Paladin, Sorceress, Necromancer) pass TestBuildTablesConsistent and the legit validator
+- [x] #2 Experiment A: arena kills of 8 at clvl 18, ours vs theirs, with A/A on ours (seeds registered first)
 - [ ] #3 Experiment B: time to clvl 18 earned, ours vs theirs (if the lab row supports it)
-- [ ] #4 Probe doc with per-class tables, diff table and proposals; no default changed
+- [x] #4 Probe doc with per-class tables, diff table and proposals; no default changed
 <!-- AC:END -->
