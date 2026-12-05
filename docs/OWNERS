@@ -264,9 +264,6 @@ internal/combat/  credit-runner  missilekind
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  live-agent  engagetune
 internal/combat/commit_test.go  live-agent  engagetune
-internal/combat/fight.go  pro-runner  monrange
-internal/combat/monrange_test.go  pro-runner  monrange
-internal/combat/threat.go  pro-runner  monrange
 internal/d2/  credit-runner  missilekind
 internal/d2dworld/border.go  credit-runner  navbot
 internal/d2dworld/border.go  credit-runner  navsweep
@@ -283,11 +280,6 @@ internal/d2dworld/world.go  credit-runner  navbot
 internal/d2dworld/world.go  credit-runner  navsweep
 internal/d2map/static.go  credit-runner  navbot
 internal/d2map/tracker.go  credit-runner  navbot
-internal/data/db.go  pro-runner  monrange
-internal/data/monshoot_test.go  pro-runner  monrange
-internal/data/monsters.go  pro-runner  monrange
-internal/data/schema.go  pro-runner  monrange
-internal/data/skills.go  pro-runner  monrange
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
