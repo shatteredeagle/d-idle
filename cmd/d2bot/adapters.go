@@ -433,3 +433,7 @@ func (a townAdapter) HealHeld(level int) bool { return a.t.HealHeld(level) }
 func (a townAdapter) SetRewardHold(held map[int]string, note func(what, need string)) {
 	a.t.SetRewardHold(held, note)
 }
+
+// FightDepth and NestRefusals feed the bot's stall watch (bot.nestProbe, card stallwatch).
+func (a fighterAdapter) FightDepth() int     { return a.f.FightDepth() }
+func (a fighterAdapter) NestRefusals() int64 { return a.f.NestRefusals() }

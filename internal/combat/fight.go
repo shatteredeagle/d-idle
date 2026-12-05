@@ -24,6 +24,7 @@ type fightSpec struct {
 	radius    int
 	deadline  time.Time
 	perUnit   time.Duration
+	noRetreat bool // started while a crowd retreat step walks: never choose the crowd retreat again, fight (nest.go)
 	yield     bool // called by a stalled walk: fight what blocks it, whatever was ignored earlier
 	interlude func(ctx context.Context, snap *d2.Snapshot, nearest float64, danger int) bool
 }
@@ -122,13 +123,16 @@ func (f *Fighter) Clear(ctx context.Context, o ClearOpts) (ClearResult, error) {
 	if err := f.refuseNoProfile(); err != nil {
 		return ClearResult{}, err
 	}
+	if f.refuseNested("clear") {
+		return ClearResult{}, nil
+	}
 	t := f.tune()
 	f.syncMap()
 	snap, err := f.read(ctx)
 	if err != nil {
 		return ClearResult{}, err
 	}
-	spec := fightSpec{radius: o.Radius, perUnit: time.Duration(t.MaxTargetSec) * time.Second, yield: o.Yield, interlude: o.Interlude}
+	spec := fightSpec{radius: o.Radius, perUnit: time.Duration(t.MaxTargetSec) * time.Second, yield: o.Yield, interlude: o.Interlude, noRetreat: f.nestedFight()}
 	if spec.radius <= 0 {
 		spec.radius = t.ClearRadius
 	}
@@ -163,13 +167,16 @@ func (f *Fighter) Kill(ctx context.Context, unitID uint32) error {
 	if err := f.refuseNoProfile(); err != nil {
 		return err
 	}
+	if f.refuseNested("kill") {
+		return ErrTargetGaveUp
+	}
 	t := f.tune()
 	f.syncMap()
 	snap, err := f.read(ctx)
 	if err != nil {
 		return err
 	}
-	spec := fightSpec{only: unitID, radius: 1 << 20, perUnit: time.Duration(t.ClearMaxSec) * time.Second}
+	spec := fightSpec{only: unitID, radius: 1 << 20, perUnit: time.Duration(t.ClearMaxSec) * time.Second, noRetreat: f.nestedFight()}
 	spec.origin = input.Point{X: snap.Player.X, Y: snap.Player.Y}
 	spec.deadline = f.now().Add(spec.perUnit)
 	res, err := f.fight(ctx, spec, snap)
@@ -197,6 +204,7 @@ const noProgressMax = 40
 func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (res ClearResult, err error) {
 	start := f.now()
 	defer f.attacking.Store(0)
+	defer f.enterFight(sp)()
 	f.upk.fightStart()
 	defer f.upk.fightEnd()
 	var ft FightTelemetry
@@ -277,7 +285,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		f.egTick(st, snap, hs)
 
 		// 1. survival
-		if a := f.Safety(snap); a != SafetyNone {
+		if a := f.safetyFor(sp, snap); a != SafetyNone {
 			f.eng(st, journal.CodePreemptedBy, safetyFamily(a), nil, "act", a.String())
 			// Reaction time is a handicap for routine potions; a character about to die reacts at once.
 			if a != Chicken && pct(p.Life, p.MaxLife) > t.ChickenPct+10 {
@@ -1086,6 +1094,12 @@ func (f *Fighter) mayEvade() bool { return !f.now().Before(f.noEvadeUntil) }
 // crowd; moving again only stalls the fight (live: Countess, 10 min without a cast), so evading is off for pinHold and
 // the fighter fights in place. The state lives on the Fighter because Kill and Clear are called in short slices.
 func (f *Fighter) evade(ctx context.Context, from input.Point, to input.Point) error {
+	return f.evadeN(ctx, from, to, false)
+}
+
+// evadeN is evade; bounded (the crowd retreat step, nest.go) walks under a deadline without yielding and pins at the first
+// no-op move.
+func (f *Fighter) evadeN(ctx context.Context, from input.Point, to input.Point, bounded bool) error {
 	if f.nearMouth(from) {
 		// FIXMOUTH2: every walk that starts inside a mouth first steps away from it, so evading from there ping-pongs
 		// between the step-away and the evade target (V DRILLS16: 25,565 step-aways in 200 s at 3.2 from the exit).
@@ -1103,7 +1117,12 @@ func (f *Fighter) evade(ctx context.Context, from input.Point, to input.Point) e
 	} else {
 		f.mouthEvades = 0
 	}
-	err := f.move(ctx, to)
+	var err error
+	if bounded {
+		err = f.boundedMove(ctx, to)
+	} else {
+		err = f.move(ctx, to)
+	}
 	if f.snapFn == nil {
 		return err
 	}
@@ -1115,7 +1134,12 @@ func (f *Fighter) evade(ctx context.Context, from input.Point, to input.Point) e
 		f.pinned = 0
 		return err
 	}
-	if f.pinned++; f.pinned >= pinMoves {
+	moves := pinMoves
+	if bounded {
+		moves = 1
+		f.retreatFailAt.Store(f.now().UnixNano())
+	}
+	if f.pinned++; f.pinned >= moves {
 		f.pinned = 0
 		f.noEvadeUntil = f.now().Add(pinHold)
 		f.info("pinned: evasive moves go nowhere, fighting in place", "at", from, "for", pinHold)

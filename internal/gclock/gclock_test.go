@@ -85,11 +85,12 @@ func TestWithTimeoutDeadline(t *testing.T) {
 // listed here with the reason (host-clock on purpose). A new, unlisted call fails the test: classify it, then either use
 // gclock or add it to the list.
 var allowed = map[string]int{
-	"internal/input/client.go": 3, // dial backoff, heal cooldown, helper RPC deadline: host
-	"internal/bot/loop.go":     2, // recycle and restart deadlines: the game process, host
-	"internal/bot/freeze.go":   3, // freeze, thaw and probe RPC deadlines of the d2d control socket: host
-	"internal/bot/splitlog.go": 1, // save-verb RPC deadline of the d2d control socket: host, like freeze.go
-	"internal/bot/farm.go":     1, // farm duration is a wall-clock goal budget (U: could be game time)
+	"internal/input/client.go":   3, // dial backoff, heal cooldown, helper RPC deadline: host
+	"internal/bot/loop.go":       2, // recycle and restart deadlines: the game process, host
+	"internal/bot/freeze.go":     3, // freeze, thaw and probe RPC deadlines of the d2d control socket: host
+	"internal/bot/stallwatch.go": 1, // the scheduling watch measures the process, so it reads the wall clock (card stallwatch)
+	"internal/bot/splitlog.go":   1, // save-verb RPC deadline of the d2d control socket: host, like freeze.go
+	"internal/bot/farm.go":       1, // farm duration is a wall-clock goal budget (U: could be game time)
 }
 
 var pat = regexp.MustCompile(`\btime\.(Sleep|After|NewTimer|NewTicker|Tick|AfterFunc|Since|Until)\(|context\.With(Timeout|Deadline)(Cause)?\(`)
