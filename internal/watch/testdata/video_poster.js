@@ -17,16 +17,16 @@ function body(payload) {
   let sent = false;
   return { getReader: () => ({ read: () => (sent ? new Promise(() => {}) : (sent = true, Promise.resolve({ done: false, value: chunk }))) }) };
 }
-function mountPanel(storage, now) {
+function mountPanel(storage, now, local) {
   const reqs = [], wl = {};
   const web = { fetch: (u) => { reqs.push({ u, at: Date.now() }); return Promise.resolve({ ok: true, body: body('PIXELS') }); }, ReadableStream: function () {}, AbortController,
     URL: Object.assign(function () {}, { createObjectURL() { return 'blob:live'; }, revokeObjectURL() {} }), Blob: function (p) { this.p = p; } };
   const M = Object.assign({}, load(path.join(dir, '../../mjpeg.js'), web), rest);
-  const P = load(process.argv[2], Object.assign({}, M, web, { sessionStorage: storage, addEventListener: (t, f) => { (wl[t] = wl[t] || []).push(f); }, console: { info() {} } }));
+  const P = load(process.argv[2], Object.assign({}, M, web, { sessionStorage: storage, localStorage: local || null, addEventListener: (t, f) => { (wl[t] = wl[t] || []).push(f); }, console: { info() {} } }));
   const timers = [], s = shellCtx({ frameUrl: '/stream.mjpg' }, {}, timers);
   const t0 = Date.now();
   P.mount(s.root, s.c);
-  return { s, reqs, wl, t0, frame: s.c.body.children[0], shot: s.c.body.children[0].children[0] };
+  return { s, reqs, wl, t0, timers, frame: s.c.body.children[0], shot: s.c.body.children[0].children[0] };
 }
 
 (async () => {
@@ -63,5 +63,21 @@ function mountPanel(storage, now) {
   // storage that throws is no poster
   const d = mountPanel({ getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); } });
   assert.strictEqual(d.shot.hidden, true); (d.wl.pagehide || []).forEach((f) => f());
+  // 2026-12-05 (livefeed2): the picture survives a LONG stay on another page (an hour, not 5 minutes), a NEW tab (localStorage, the
+  // sessionStorage of a new tab is empty), and a page left without pagehide (a periodic save while live).
+  { const ps = PO.posterStore({ sessionStorage: mem(), localStorage: mem() });
+    assert.strictEqual(PO.savePoster(ps, 'data:image/jpeg;base64,AAAA', 1000), true);
+    assert.strictEqual(PO.readPoster(ps, 1000 + 3600e3), 'data:image/jpeg;base64,AAAA', 'an hour old picture is still better than an empty box');
+    assert.strictEqual(PO.readPoster(ps, 1000 + PO.POSTER_MAX_AGE + 1), '');
+    const only = PO.posterStore({ sessionStorage: mem(), localStorage: null }); assert.strictEqual(PO.savePoster(only, 'data:image/jpeg;base64,BB', 5), true);
+  }
+  const loc = mem(), ses1 = mem();
+  const e = mountPanel(ses1, 0, loc);
+  await tick(30);
+  const sweep = e.timers.filter((t) => t.ms >= 1000 && t.ms <= 5000);
+  assert.ok(sweep.length > 0, 'a periodic save is scheduled while the picture is live'); sweep.forEach((t) => t.fn());
+  assert.ok(Object.keys(loc.m).length > 0, 'the periodic save wrote to localStorage without any pagehide');
+  const f = mountPanel(mem(), 0, loc); // a new tab: empty sessionStorage
+  assert.strictEqual(f.frame.dataset.stale, '1', 'the picture shows in a new tab'); assert.strictEqual(f.shot.hidden, false);
   console.log('video_poster ok');
 })().catch((e) => { console.error(e); process.exit(1); });
