@@ -103,8 +103,10 @@
 | maclab | queued | - | `internal/d2denv/proc.go`<br>`internal/d2dinput/userdir.go`<br>`internal/d2dinput/userdir_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`tools/mac`<br>`tools/labmac.sh`<br>`tools/macshims`<br>`tools/d2dslot.sh`<br>`tools/agentreap.sh`<br>`tools/provingground/run.sh`<br>`docs/process/mac-lab.md`<br>`docs/research/mac-lab-fleet-2026-12-04.md`<br>`docs/probes/mac-lab-prove-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
 | navbot | proposed | - | `cmd/navinfer/main.go`<br>`cmd/navinfer/collect.go`<br>`cmd/navinfer/analyze.go`<br>`docs/probes/nav-inference-measurement-2026-12-04.md`<br>`internal/bot/failcause.go`<br>`internal/bot/failcause_test.go`<br>`internal/bot/failhazard_test.go`<br>`internal/bot/loop.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/doors_test.go`<br>`internal/d2map/static.go`<br>`internal/d2map/tracker.go`<br>`internal/nav/nav.go`<br>`internal/nav/borderhard_test.go`<br>`internal/d2dworld/testdata/inference`<br>`internal/d2dworld/npcpreset_test.go`<br>`cmd/navinfer/analyze_test.go`<br>`internal/d2dworld/border.go`<br>`internal/nav/exit.go`<br>`internal/nav/breakers.go`<br>`internal/nav/farside_test.go`<br>`internal/nav/seed242_test.go` | - |
+| engagefix | queued | - | `internal/bot/yield.go`<br>`internal/bot/yield_test.go`<br>`internal/bot/engaged.go`<br>`internal/bot/engaged_test.go`<br>`internal/bot/loop.go`<br>`internal/bot/goal.go`<br>`internal/combat/target.go`<br>`internal/combat/fight.go`<br>`internal/combat/commit.go`<br>`internal/combat/commit_test.go`<br>`internal/combat/palprobe_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/env/tuning_bot.go`<br>`cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/bot/runner.go`<br>`internal/combat/fighter.go`<br>`internal/combat/reach.go`<br>`tools/provingground/golden/setup-played.tsv`<br>`data/seeds/heldout.json`<br>`tools/provingground/scenarios/engagement.json`<br>`tools/provingground/engagement_stats.py`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/engagement-fix-2026-12-04.md`<br>`docs/contracts/combat-loop.md` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
+| engagetune | in-progress | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/commit_test.go`<br>`tools/provingground/engagement_stats.py`<br>`docs/probes/engagement-tune-2026-12-04.md` | - |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
@@ -186,7 +188,7 @@
 - contract [act1-campaign](../contracts/act1-campaign.md): 9 requirements
 - contract [backend-contract](../contracts/backend-contract.md): 42 requirements
 - contract [bot-loop](../contracts/bot-loop.md): 6 requirements
-- contract [combat-loop](../contracts/combat-loop.md): 9 requirements
+- contract [combat-loop](../contracts/combat-loop.md): 12 requirements
 - contract [d2d-farm](../contracts/d2d-farm.md): 8 requirements
 - contract [dashboard-pub](../contracts/dashboard-pub.md): 5 requirements
 - contract [death-rule](../contracts/death-rule.md): 8 requirements
@@ -204,14 +206,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cb97e2730 12-04 19:15 `Merge agent/necroready: Merge remote-tracking branch 'origin/main' into agent/necroready` (necroready)
+- 752336a47 12-04 19:10 `Merge remote-tracking branch 'origin/main' into agent/necroready` (-)
+- 853747b51 12-04 19:05 `Merge agent/engagetune: Merge remote-tracking branch 'origin/main' into agent/engagetune` (engagetune)
+- ad3c1f39c 12-04 19:01 `Merge remote-tracking branch 'origin/main' into agent/engagetune` (-)
+- f7ed092c8 12-04 18:50 `Merge agent/engagefix: Merge branch 'main' into engagefix` (engagefix)
+- 1a773db28 12-04 18:47 `Merge branch 'main' into engagefix` (-)
+- 9ed9bea17 12-04 18:46 `Merge remote-tracking branch 'origin/main' into agent/engagefix` (-)
 - 897d1f9dd 12-04 18:35 `Merge agent/respecword: Merge remote-tracking branch 'origin/main' into agent/respecword` (respecword)
 - 68df22f6b 12-04 18:31 `Merge remote-tracking branch 'origin/main' into agent/respecword` (-)
-- 03ab89307 12-04 18:24 `Merge agent/clips: Merge remote-tracking branch 'origin/main' into agent/clips` (clips)
-- af80fc175 12-04 18:19 `Merge remote-tracking branch 'origin/main' into agent/clips` (-)
-- 0e9d73509 12-04 18:08 `Merge agent/bosslog: Merge origin/main into bosslog (journal conflicts: keep both sides)` (bosslog)
-- 69866b367 12-04 18:00 `Merge origin/main into bosslog (journal conflicts: keep both sides)` (-)
-- 12102965e 12-04 17:50 `Merge agent/doorsverb: Merge branch 'main' into doorsverb` (doorsverb)
-- cf8c7bd9e 12-04 17:48 `Merge branch 'main' into doorsverb` (-)
-- b794cd679 12-04 17:46 `Merge remote-tracking branch 'origin/main' into agent/doorsverb` (-)
-- b51669d31 12-04 17:36 `Merge agent/navbot: Merge remote-tracking branch 'origin/main' into agent/navbot` (navbot)
+- a0dfee195 12-04 18:24 `Merge origin/main into engagefix (heldout.json: keep both seed blocks)` (-)
 <!-- statusgen:end -->

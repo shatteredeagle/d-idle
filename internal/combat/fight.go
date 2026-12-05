@@ -43,6 +43,7 @@ type track struct {
 	plan            reachPlan
 	firePos         input.Point
 	statics         int
+	swings          int // attacks since its life last fell (commit.blockedSwings)
 }
 
 type seenUnit struct {
@@ -414,8 +415,11 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 			snap = nil
 			continue
 		}
-		melee := f.profileFor(p).MeleeClass()
-		ranked := RankFor(cand, t.TargetQuality, f.rng.Float64(), melee)
+		prof := f.profileFor(p)
+		melee := prof.MeleeClass()
+		cm := f.commitFor(prof)
+		ranked := RankWith(cand, t.TargetQuality, f.rng.Float64(), RankOpts{Melee: melee, Commit: cm, Current: f.commit.cur,
+			Held: f.now().Sub(f.commit.curSince), Demoted: f.commit.demoted, Now: f.now()})
 		if melee && !st.fallbackSaid && len(ranked) > 0 {
 			for _, c := range cand {
 				if c.KillFast && c.Dist > meleeKillFastReach && !ranked[0].KillFast {
@@ -439,6 +443,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 			continue
 		}
 		tg := ranked[0]
+		f.noteTarget(tg.Unit.ID)
 		f.refineResists(&tg, p.Difficulty)
 		st.aimPool = cand
 		f.attacking.Store(tg.Unit.ID)
@@ -570,7 +575,15 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	}
 	tr.last = now
 	if tg.LifePct < tr.bestLife {
-		tr.bestLife, tr.noDrop = tg.LifePct, 0
+		tr.bestLife, tr.noDrop, tr.swings = tg.LifePct, 0, 0
+	}
+	// blocked swings: attacks that did not move its life are a blocked or missed target; requeue it for a few seconds
+	// instead of clicking it for 45 s and ignoring it for 90 (docs/research/combat-flow-review-2026-12-04.md E3)
+	if cm := f.commitFor(f.profileFor(p)); cm != nil && cm.BlockedSwings > 0 && tr.swings >= cm.BlockedSwings && sp.only == 0 {
+		tr.swings = 0
+		if f.demote(cm, tg, fmt.Sprintf("%d swings, life %d%% unchanged", cm.BlockedSwings, tg.LifePct)) {
+			return nil
+		}
 	}
 	if tr.engaged > sp.perUnit || (tr.casts > 0 && tr.noDrop+tr.dt > time.Duration(t.NoProgressSec)*time.Second && sp.only == 0) {
 		why := IgnoreNoProgress
@@ -582,6 +595,10 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	}
 	if !tr.inShot && sp.only == 0 && tr.engaged > time.Duration(t.ReachSec)*time.Second {
 		if !standKept(t.StandOK, tg.Mon) {
+			if f.demote(f.commitFor(f.profileFor(p)), tg, "no shot") {
+				tr.engaged = 0
+				return nil
+			}
 			f.ignore(st, tg, IgnoreNoShot, fmt.Sprintf("never in range with a clear line in %v, %d approaches", tr.engaged.Round(time.Second), tr.approaches))
 			return nil
 		}
@@ -799,10 +816,17 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 			plan, fp = f.assess(tr, me, tg, reach)
 		}
 		if plan == planNone {
+			if f.demote(f.commitFor(pr), tg, "unreachable: no path and no firing position") {
+				return nil
+			}
 			f.ignore(st, tg, IgnoreUnreachable, "no path and no firing position with a clear line of sight")
 			return nil
 		}
 		if tr.approaches >= t.MaxApproaches {
+			if f.demote(f.commitFor(pr), tg, "approaches") {
+				tr.approaches = 0
+				return nil
+			}
 			f.ignore(st, tg, IgnoreApproaches, fmt.Sprintf("%d approaches, %.0f subtiles away, player (%d,%d) target (%d,%d) inReach=%t onScreen=%t los=%t", // geometry for the next probe (fixstall3 F12)
 				tr.approaches, tg.Dist, me.X, me.Y, target.X, target.Y, inReach, onScreen(snap, target), f.los(me, target)))
 			return nil
@@ -868,6 +892,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		return f.sleep(ctx, ms(t.PollMs))
 	}
 	tr.casts++
+	tr.swings++
 	st.noteCast(now)
 	f.egAttack(st, spec.Name)
 	tr.noDrop += tr.dt
@@ -1106,8 +1131,15 @@ func (f *Fighter) meleeGuard(ctx context.Context, snap *d2.Snapshot, m *MeleePar
 	}
 	life := pct(p.Life, p.MaxLife)
 	var near, pts []input.Point
+	contactDist, contact := 3.5, 0
+	if m.ContactDist > 0 {
+		contactDist = m.ContactDist
+	}
 	for _, h := range Hostiles(snap, f.hostileCtx(p)) {
 		hp := input.Point{X: h.Unit.X, Y: h.Unit.Y}
+		if h.Dist <= contactDist {
+			contact++
+		}
 		if h.Dist <= 3.5 {
 			near = append(near, hp)
 		}
@@ -1117,6 +1149,12 @@ func (f *Fighter) meleeGuard(ctx context.Context, snap *d2.Snapshot, m *MeleePar
 	}
 	surrounded := m.Surround > 0 && len(near) >= m.Surround && life < m.SurroundLifePct
 	low := m.RetreatLifePct > 0 && life <= m.RetreatLifePct && len(pts) > 0
+	if low && m.BackOff == "contact" && contact > 0 {
+		// followers are already on us: a step away only gives them free hits (96 back-offs in the lab chains, one clvl 20
+		// Andariel kill 12, the walk click did not move the hero); potions and swings come first
+		f.decision(st, "backoff", "held: in contact", "near", contact)
+		low = false
+	}
 	if !surrounded && !low {
 		return false, nil
 	}
