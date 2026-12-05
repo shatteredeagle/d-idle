@@ -25,6 +25,7 @@ type BossTuning struct {
 	BRManaPotions int // mana potions a caster needs
 	BRTPCharges   int // town portal charges (tome) or scrolls
 	BRGold        int // gold kept for the refill a retreat trip triggers
+	DrinkPct      int // boss fight healing drink line, life percent; 0 = the encounter row or script (Andariel 50)
 	BRMaxRetreats int // retreats inside one attempt; the last one ends the attempt (town portal out)
 }
 
@@ -70,5 +71,7 @@ func bossKnobs() []Knob {
 			Desc: "Gold needed at each attempt: a retreat trip refills potions and a portal, and an empty purse made G1 attempt 8 drain its gold. Below it the character levels and farms first."},
 		{Key: "boss.brMaxRetreats", Label: "Blood Raven retreats per attempt", Unit: "count", Default: 2, Min: 1, Max: 4, HigherIsBetter: false, NoHandicap: true,
 			Desc: "Retreats to the entry (drink, regroup) one attempt may use. The last one ends the attempt with a town portal; the next attempt waits for more levels."},
+		{Key: "boss.drinkPct", Label: "Boss fight healing drink line", Unit: "%", Default: 0, Min: 0, Max: 90, HigherIsBetter: false, NoHandicap: true,
+			Desc: "Life percent below which a boss fight drinks a healing potion; 0 = the encounter row (drinkPct) or the script's own line (Andariel 50, other bosses 45 to 50). Kolbot SoloPlay drinks at 80 (card bossdrink A/B, docs/probes/drink-thresholds-2026-12-05.md)."},
 	}
 }

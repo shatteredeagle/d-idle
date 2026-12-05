@@ -23,6 +23,8 @@ type Opts struct {
 	AndarielMinLevel int
 	// MaxRetreats overrides Script.MaxRetreats when above 0 (Tuning.Boss.BRMaxRetreats).
 	MaxRetreats int
+	// DrinkPct overrides the healing drink line of every boss fight when above 0 (Tuning.Boss.DrinkPct, knob boss.drinkPct).
+	DrinkPct int
 	// FloorOff, if set and true, skips the clvl floor of the script: the owner's one-shot try anyway (ADR 0030 amended 2026-11-24).
 	FloorOff func() bool
 	// RetreatForce (knob boss.retreat 1) turns every enabled encounter row on; without it only rows with onByDefault run.
@@ -789,7 +791,7 @@ func (r *runner) fight(ctx context.Context) error {
 			}
 			continue
 		}
-		if s.DrinkPct > 0 && life < s.DrinkPct && v.Potions > 0 && r.cool("drink", 1500*time.Millisecond) {
+		if dl := r.drinkLine(); dl > 0 && life < dl && v.Potions > 0 && r.cool("drink", 1500*time.Millisecond) {
 			if err := r.drink(ctx, v); err != nil {
 				return err
 			}
@@ -1087,4 +1089,15 @@ func (r *runner) clearRings(ctx context.Context, oc OuterClear, step time.Durati
 		}
 	}
 	return nil
+}
+
+// drinkLine is the life percent below which the fight drinks a healing potion: the knob, else the encounter row, else the script.
+func (r *runner) drinkLine() int {
+	switch {
+	case r.o.DrinkPct > 0:
+		return r.o.DrinkPct
+	case r.enc != nil && r.enc.DrinkPct > 0:
+		return r.enc.DrinkPct
+	}
+	return r.s.DrinkPct
 }
