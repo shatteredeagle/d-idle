@@ -834,38 +834,47 @@ func hurtLast(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger s
 		return err
 	}
 	defer lf.Close()
-	if err := hurtTo(ctx, c, su.LifePct, json.NewEncoder(lf)); err != nil {
+	said, err := hurtTo(ctx, c, su.LifePct, json.NewEncoder(lf))
+	if err != nil {
 		return err
 	}
-	sv, _, err := c.State(ctx)
-	if err != nil || sv.Life.Max <= 0 {
-		return fmt.Errorf("life read back: %v", err)
+	var got int
+	var cur, max int
+	for try := 0; try < 3; try++ { // the game's hurt path may land on the next frame: step once before reading
+		if _, err := c.Step(ctx, 2); err != nil {
+			return err
+		}
+		sv, _, err := c.State(ctx)
+		if err != nil || sv.Life.Max <= 0 {
+			return fmt.Errorf("life read back: %v", err)
+		}
+		cur, max = sv.Life.Cur, sv.Life.Max
+		if got = cur * 100 / max; got >= su.LifePct-lifePctSlack && got <= su.LifePct+lifePctSlack {
+			return nil
+		}
 	}
-	if got := sv.Life.Cur * 100 / sv.Life.Max; got < su.LifePct-lifePctSlack || got > su.LifePct+lifePctSlack {
-		return fmt.Errorf("asked for %d%% life, read %d%% (%d of %d)", su.LifePct, got, sv.Life.Cur, sv.Life.Max)
-	}
-	return nil
+	return fmt.Errorf("asked for %d%% life, read %d%% (%d of %d) after %q", su.LifePct, got, cur, max, said)
 }
 
 // hurtTo brings the hero to pct percent of maximum life with `debug hit` (the game's own hurt path, V docs/forkcheats.md),
 // a ledgered SETUP verb whose damage is computed from the live life.
-func hurtTo(ctx context.Context, c *d2dctl.Client, pct int, enc *json.Encoder) error {
+func hurtTo(ctx context.Context, c *d2dctl.Client, pct int, enc *json.Encoder) (string, error) {
 	sv, _, err := c.State(ctx)
 	if err != nil || sv.Life.Max <= 0 {
-		return fmt.Errorf("life setup: no life read (%v)", err)
+		return "", fmt.Errorf("life setup: no life read (%v)", err)
 	}
 	dmg := sv.Life.Cur - sv.Life.Max*pct/100
 	if dmg <= 0 {
-		return nil
+		return "", nil
 	}
 	line := fmt.Sprintf("debug hit %d", dmg)
 	l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: line, Reason: fmt.Sprintf("SETUP: life to %d%% (%d of %d)", pct, sv.Life.Max*pct/100, sv.Life.Max)}
 	rep, err := c.Do(ctx, line)
 	if rep != nil {
-		l.Reply = rep.Rest
+		l.Reply = strings.Join(append([]string{rep.Rest}, rep.Lines...), " | ")
 	}
 	_ = enc.Encode(l)
-	return err
+	return line + " -> " + l.Reply, err
 }
 
 // writeBoardAndTuning writes the player's accepted chunk with the real plan store and the knob overrides.

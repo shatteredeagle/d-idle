@@ -3,7 +3,7 @@
  "scenarios": [
   {
    "id": "danger.crowd.paladin.c14",
-   "title": "Danger score crowd (card dangerscore): 12 Fallen beside a Paladin clvl 14 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
+   "title": "Danger score crowd (card dangerscore): 20 Fallen and 8 Zombies beside a Paladin clvl 14 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -24,12 +24,20 @@
      {
       "code": "hp1",
       "count": 2
+     },
+     {
+      "code": "mp1",
+      "count": 6
      }
     ],
     "spawn": [
      {
       "monster": "fallen1",
-      "n": 12
+      "n": 20
+     },
+     {
+      "monster": "zombie1",
+      "n": 8
      }
     ],
     "life_pct": 35
@@ -74,7 +82,7 @@
   },
   {
    "id": "danger.crowd.paladin.c18",
-   "title": "Danger score crowd (card dangerscore): 12 Fallen beside a Paladin clvl 18 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
+   "title": "Danger score crowd (card dangerscore): 20 Fallen and 8 Zombies beside a Paladin clvl 18 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -95,12 +103,20 @@
      {
       "code": "hp1",
       "count": 2
+     },
+     {
+      "code": "mp1",
+      "count": 6
      }
     ],
     "spawn": [
      {
       "monster": "fallen1",
-      "n": 12
+      "n": 20
+     },
+     {
+      "monster": "zombie1",
+      "n": 8
      }
     ],
     "life_pct": 35
@@ -145,7 +161,7 @@
   },
   {
    "id": "danger.crowd.sorceress.c14",
-   "title": "Danger score crowd (card dangerscore): 12 Fallen beside a Sorceress clvl 14 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
+   "title": "Danger score crowd (card dangerscore): 20 Fallen and 8 Zombies beside a Sorceress clvl 14 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -166,12 +182,20 @@
      {
       "code": "hp1",
       "count": 2
+     },
+     {
+      "code": "mp1",
+      "count": 6
      }
     ],
     "spawn": [
      {
       "monster": "fallen1",
-      "n": 12
+      "n": 20
+     },
+     {
+      "monster": "zombie1",
+      "n": 8
      }
     ],
     "life_pct": 35
@@ -216,7 +240,7 @@
   },
   {
    "id": "danger.crowd.sorceress.c18",
-   "title": "Danger score crowd (card dangerscore): 12 Fallen beside a Sorceress clvl 18 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
+   "title": "Danger score crowd (card dangerscore): 20 Fallen and 8 Zombies beside a Sorceress clvl 18 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
    "kind": "behaviour",
    "tier": "full",
    "covers": [
@@ -237,12 +261,20 @@
      {
       "code": "hp1",
       "count": 2
+     },
+     {
+      "code": "mp1",
+      "count": 6
      }
     ],
     "spawn": [
      {
       "monster": "fallen1",
-      "n": 12
+      "n": 20
+     },
+     {
+      "monster": "zombie1",
+      "n": 8
      }
     ],
     "life_pct": 35
