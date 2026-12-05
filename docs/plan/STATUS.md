@@ -218,6 +218,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d148c3b90 12-05 14:59 `Merge agent/macnotify: Merge branch 'main' into macnotify` (macnotify)
+- 670d51706 12-05 14:58 `Merge branch 'main' into macnotify` (-)
 - dd875ad15 12-05 14:21 `Merge agent/nestfight: Merge branch 'main' into nestfight` (nestfight)
 - 53364265f 12-05 14:19 `Merge branch 'main' into nestfight` (-)
 - a1d16dbd2 12-05 14:18 `Merge agent/ciflow: Merge main into ciflow` (ciflow)
@@ -226,6 +228,4 @@
 - 3b5238d53 12-05 14:00 `Merge agent/cardfix2020: Merge branch 'main' into priorartkolbot` (cardfix2020)
 - 7946747d3 12-05 13:59 `Merge branch 'main' into priorartkolbot` (-)
 - dbd5e1073 12-05 13:53 `Merge agent/bossdrink: Merge branch 'main' into bossdrink` (bossdrink)
-- 032f967c6 12-05 13:52 `Merge branch 'main' into bossdrink` (-)
-- 833c7f694 12-05 13:52 `Merge agent/priorartcommunity: Merge branch 'main' into priorartcommunity` (priorartcommunity)
 <!-- statusgen:end -->
