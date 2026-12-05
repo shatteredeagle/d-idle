@@ -115,6 +115,8 @@ type Profile struct {
 	Stance *ArmyStance `json:"stance,omitempty"`
 	// Moves are the move rows (move.go): Teleport hops, Charge and Leap Attack gap closers.
 	Moves []MoveRule `json:"moves,omitempty"`
+	// HammerSpots are the standing spots of an area skill around its target (hammerspot.go); empty = none.
+	HammerSpots []SpotRule `json:"hammerSpots,omitempty"`
 	// EscapeCC are the crowd control rows cast once before a crowd-pinned town portal (escapecc.go); empty = none.
 	EscapeCC []EscapeCCRule `json:"escapeCC,omitempty"`
 	// Presses are the press rows of held skills (press.go); a held skill without a row uses Melee.HoldMs.
@@ -334,6 +336,9 @@ func loadClassData() *classData {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateMoves(pr.Profiles); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
+		if err := validateSpots(pr.Profiles); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateEscapeCC(pr.Profiles); err != nil {

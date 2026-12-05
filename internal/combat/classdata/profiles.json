@@ -246,6 +246,15 @@
   },
   {
    "class": "paladin",
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "bands": [
     {
      "minLevel": 23,
@@ -359,6 +368,15 @@
   },
   {
    "class": "paladin",
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "build": "hammerdin",
    "bands": [
     {
@@ -1705,6 +1723,15 @@
   },
   {
    "class": "paladin",
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "build": "hammerdin_zeal",
    "bands": [
     {
@@ -1808,6 +1835,15 @@
   },
   {
    "class": "paladin",
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "bands": [
     {
      "minLevel": 23,
