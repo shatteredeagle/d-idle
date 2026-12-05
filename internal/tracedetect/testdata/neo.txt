@@ -1,0 +1,8 @@
+time=2026-12-05T12:30:27.460-05:00 level=INFO msg=state from=fighting to=fighting activity="Crowd retreat"
+time=2026-12-05T12:30:41.000-05:00 level=INFO msg=journal ev=engage code=idle fight=2 hostiles=8 hp=41 id=9 mon="Vile Hunter" dist=2 ms=12000 cause=preempted_by:crowd-retreat
+time=2026-12-05T12:30:42.460-05:00 level=INFO msg="combat fight.tick" ticks=20 attacks=5 moves=2 maxHostiles=8 sec=3 end=error
+time=2026-12-05T12:30:42.500-05:00 level=INFO msg="combat fight.tick" ticks=0 attacks=0 moves=0 maxHostiles=8 sec=5 end=error
+time=2026-12-05T12:30:42.560-05:00 level=INFO msg="combat fight.tick" ticks=0 attacks=0 moves=0 maxHostiles=8 sec=7 end=error
+time=2026-12-05T12:30:42.620-05:00 level=INFO msg="combat fight.tick" ticks=0 attacks=0 moves=0 maxHostiles=8 sec=9 end=error
+time=2026-12-05T12:30:42.680-05:00 level=INFO msg="combat fight.tick" ticks=0 attacks=0 moves=0 maxHostiles=8 sec=11 end=error
+time=2026-12-05T12:30:42.740-05:00 level=INFO msg="combat fight.tick" ticks=0 attacks=0 moves=0 maxHostiles=8 sec=13 end=error

@@ -1,0 +1,31 @@
+time=2026-12-04T23:26:14.516-05:00 level=INFO msg="nav stalled by monsters, yielding" pos="{X:22662 Y:6653}" near=18
+time=2026-12-04T23:26:14.520-05:00 level=INFO msg=journal ev=fight phase=start fight=1796444774520 vtMs=1796444774520 hero=Sorceress level=18 area=35 hp=65
+time=2026-12-04T23:26:14.522-05:00 level=INFO msg=journal ev=engage code=preempted_by fight=1796444774520 vtMs=1796444774522 hostiles=23 hp=65 act=crowd-retreat
+time=2026-12-04T23:26:14.645-05:00 level=INFO msg="combat crowd: stepping away" crowd=22 life=64 to="{X:22671 Y:6646}"
+time=2026-12-04T23:26:16.336-05:00 level=INFO msg="nav stuck" pos="{X:22662 Y:6653}" wp="{X:22661 Y:6650}" rung=0
+time=2026-12-04T23:26:16.336-05:00 level=INFO msg="nav stalled by monsters, yielding" pos="{X:22662 Y:6653}" near=18
+time=2026-12-04T23:26:16.339-05:00 level=INFO msg=journal ev=fight phase=start fight=1796444776339 vtMs=1796444776339 hero=Sorceress level=18 area=35 hp=63
+time=2026-12-04T23:26:16.342-05:00 level=INFO msg=journal ev=engage code=preempted_by fight=1796444776339 vtMs=1796444776342 hostiles=23 hp=63 act=drink-life
+time=2026-12-04T23:26:16.632-05:00 level=INFO msg="combat potion" kind=healing col=2 life=5097 mana=62
+time=2026-12-04T23:26:16.635-05:00 level=INFO msg=journal ev=engage code=preempted_by fight=1796444776339 vtMs=1796444776635 hostiles=23 hp=63 act=crowd-retreat
+time=2026-12-04T23:26:16.758-05:00 level=INFO msg="combat crowd: stepping away" crowd=22 life=63 to="{X:22669 Y:6644}"
+time=2026-12-04T23:26:18.413-05:00 level=INFO msg="nav stuck" pos="{X:22662 Y:6653}" wp="{X:22661 Y:6650}" rung=0
+time=2026-12-04T23:26:18.413-05:00 level=INFO msg="nav stalled by monsters, yielding" pos="{X:22662 Y:6653}" near=19
+time=2026-12-04T23:26:18.417-05:00 level=INFO msg=journal ev=fight phase=start fight=1796444778417 vtMs=1796444778417 hero=Sorceress level=18 area=35 hp=62
+time=2026-12-04T23:26:18.418-05:00 level=INFO msg=journal ev=engage code=preempted_by fight=1796444778417 vtMs=1796444778418 hostiles=23 hp=62 act=crowd-retreat
+time=2026-12-04T23:26:18.541-05:00 level=INFO msg="combat crowd: stepping away" crowd=22 life=62 to="{X:22670 Y:6645}"
+time=2026-12-04T23:26:20.215-05:00 level=INFO msg="nav stuck" pos="{X:22662 Y:6653}" wp="{X:22661 Y:6650}" rung=0
+time=2026-12-04T23:26:20.215-05:00 level=INFO msg="nav stalled by monsters, yielding" pos="{X:22662 Y:6653}" near=19
+time=2026-12-04T23:26:20.219-05:00 level=INFO msg=journal ev=fight phase=start fight=1796444780219 vtMs=1796444780219 hero=Sorceress level=18 area=35 hp=60
+time=2026-12-04T23:26:20.221-05:00 level=INFO msg=journal ev=engage code=preempted_by fight=1796444780219 vtMs=1796444780221 hostiles=23 hp=60 act=crowd-retreat
+time=2026-12-04T23:26:20.344-05:00 level=INFO msg="combat crowd: stepping away" crowd=22 life=60 to="{X:22671 Y:6645}"
+time=2026-12-04T23:26:22.074-05:00 level=INFO msg="nav stuck" pos="{X:22662 Y:6653}" wp="{X:22661 Y:6650}" rung=0
+time=2026-12-04T23:26:22.074-05:00 level=INFO msg="nav stalled by monsters, yielding" pos="{X:22662 Y:6653}" near=19
+time=2026-12-04T23:26:22.079-05:00 level=INFO msg=journal ev=fight phase=start fight=1796444782079 vtMs=1796444782079 hero=Sorceress level=18 area=35 hp=59
+time=2026-12-04T23:26:22.080-05:00 level=INFO msg=journal ev=engage code=preempted_by fight=1796444782079 vtMs=1796444782080 hostiles=23 hp=59 act=crowd-retreat
+time=2026-12-04T23:26:22.203-05:00 level=INFO msg="combat crowd: stepping away" crowd=22 life=59 to="{X:22671 Y:6645}"
+time=2026-12-04T23:26:23.864-05:00 level=INFO msg="nav stuck" pos="{X:22662 Y:6653}" wp="{X:22661 Y:6650}" rung=0
+time=2026-12-04T23:26:23.864-05:00 level=INFO msg="nav stalled by monsters, yielding" pos="{X:22662 Y:6653}" near=12
+time=2026-12-04T23:26:23.868-05:00 level=INFO msg=journal ev=fight phase=start fight=1796444783868 vtMs=1796444783868 hero=Sorceress level=18 area=35 hp=58
+time=2026-12-04T23:26:23.869-05:00 level=INFO msg=journal ev=engage code=preempted_by fight=1796444783868 vtMs=1796444783869 hostiles=22 hp=58 act=crowd-retreat
+time=2026-12-04T23:26:23.992-05:00 level=INFO msg="combat crowd: stepping away" crowd=17 life=58 to="{X:22672 Y:6646}"
