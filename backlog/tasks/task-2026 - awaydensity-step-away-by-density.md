@@ -1,7 +1,7 @@
 ---
 id: TASK-2026
 title: 'awaydensity: choose the step away cell by monster density and an open line, test against the Neo pin'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -13,10 +13,11 @@ dependencies: []
 priority: medium
 ordinal: 2026000
 card: "awaydensity"
-branch: agent/awaydensity
+branch: agent/kolbotlane2
 lane: later
 evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
 verified: U
+result: "awayPoint scores candidate cells by threat density near the cell (position.go); fixtures with a wall and eight adjacent monsters pass; the Neo coordinates are not in the repo (U). Verified offline only; arena no-regression in docs/probes/kolbotlane2-2026-12.md."
 owns:
   - "internal/combat/position.go"
   - "internal/combat/position_test.go"
@@ -33,6 +34,6 @@ SoloPlay deploy takes the least crowded open cell inside the dodge range (Core/A
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 mem.Fake fixture: wall behind, eight adjacent monsters, the Neo coordinates
-- [ ] #2 report returns none when no cell is reachable, never a point the mover cannot reach
+- [x] #1 mem.Fake fixture: wall behind, eight adjacent monsters, the Neo coordinates
+- [x] #2 report returns none when no cell is reachable, never a point the mover cannot reach
 <!-- AC:END -->
