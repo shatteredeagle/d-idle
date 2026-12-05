@@ -24,7 +24,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: covers the 68 FUN_ addresses, disagreements listed.
+Consumer: the fidelity open items card. Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: covers the 68 FUN_ addresses, disagreements listed.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

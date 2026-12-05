@@ -23,7 +23,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: explains or refutes 19 against 18.
+Consumer: the fidelity open items card. Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: explains or refutes 19 against 18.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

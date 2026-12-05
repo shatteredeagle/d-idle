@@ -23,7 +23,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: one verdict per Act 2 level id 41 to 74 question.
+Consumer: the fidelity open items card. Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: one verdict per Act 2 level id 41 to 74 question.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

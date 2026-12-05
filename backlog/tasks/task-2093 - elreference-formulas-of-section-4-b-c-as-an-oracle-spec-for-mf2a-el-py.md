@@ -23,7 +23,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: reviewed by the emulator owner.
+Consumer: the fidelity open items card. Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: reviewed by the emulator owner.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

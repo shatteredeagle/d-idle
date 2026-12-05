@@ -23,7 +23,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: deviation yes or no with test input.
+Consumer: the fidelity open items card. Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: deviation yes or no with test input.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

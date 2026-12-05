@@ -33,8 +33,10 @@ owns:
   - "backlog/tasks/task-2093 - elreference-formulas-of-section-4-b-c-as-an-oracle-spec-for-mf2a-el-py.md"
   - "backlog/tasks/task-2094 - thinkcompare-line-compare-of-d2d-fetish-and-vampire-with-the-reference-te.md"
   - "backlog/tasks/task-2095 - seqend-sq-end-tick-from-monseq-rows-with-d2-recon-g-formulas.md"
+  - "backlog/tasks/task-2090 - savetools-choose-one-d2s-parser-and-stormlib-use.md"
 exclusive: []
 contracts: []
+evidence: "gh api repos metadata, clones of D2MOO, redivivus, libd2, diablo-2-recompilation under the priorart dir, address join script over 68 FUN_ addresses (62 named by all three maps), file and line reads cited in the doc"
 result: "Docs only. Project table (21 rows), answers to open questions a to i with cites (b, c, f, h, i V; a partly conflicting with the audit text, d, e, g reference text only), ten ranked resources and cards 2081 to 2095 proposed. No game run, no d2d comparison (fork checkout absent)."
 ---
 
