@@ -257,7 +257,6 @@ func TestArenaBuildFlag(t *testing.T) {
 	}
 }
 
-<<<<<<< HEAD
 // The faithful row (card arenagates): gear auto picks the tier by level, the healing count the gate wants comes after the
 // tier's pack clear (pre.kit_extra, the tier kit and belt counted), the purse is the earned one, no raw strength write, and one
 // run per independent seed. Two classes.
@@ -312,7 +311,9 @@ func TestArenaFaithfulRow(t *testing.T) {
 	}
 	if _, err := autoTier("Sorceress", 5); err == nil {
 		t.Error("auto tier below the lowest tier must be an error that names the level")
-=======
+	}
+}
+
 // -from-town starts in town (the board's Start tap runs the boss run) and -behaviour sets the knob of the arms; both classes.
 func TestArenaFromTownAndBehaviourArm(t *testing.T) {
 	for _, class := range []string{"Paladin", "Sorceress"} {
@@ -357,6 +358,5 @@ func TestArenaNecromancerBothBuilds(t *testing.T) {
 	p.Gear = "T18"
 	if _, _, err := arenaBuild(andy, "Necromancer", 11, 1, "level", []string{"12"}, p, nil); err == nil || !strings.Contains(err.Error(), "clvl 18") {
 		t.Errorf("tier above level: %v", err)
->>>>>>> origin/main
 	}
 }
