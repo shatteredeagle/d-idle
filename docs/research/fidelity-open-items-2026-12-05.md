@@ -86,7 +86,7 @@ Act 1 B1 to B5, Act 2 A B1 to B4, B B1 to B6, C B1 to B5, D B1 to B6. A card mar
 | D B3 | merc gates count a living merc as one flat level; game.exe halves its damage on boss rows | 1877 mercboss (CREATED) | To Do, waits for D13 |
 | D B4 | Radament's raised skeletons give no experience or drop | none | tuning note, both engines agree |
 | D B5 | Coldworm and Fangskin immunities may not be detected (`AffixResists` rule differs) | 1878 bossimmune (CREATED) | To Do |
-| D B6 | the Summoner is a caster with no melee but may be treated as a melee target | 1879 summonercaster (CREATED) | To Do, may be stale since 1732 |
+| D B6 | the Summoner is a caster with no melee yet may be treated as a melee target | 1879 summonercaster (CREATED) | To Do, may be stale since 1732 |
 
 Conflicts to know: 1872 and 1732 both own `internal/combat/threat.go` (1732 is in Verify: land it first); 1871 and 1876 both own `internal/boss/act2.go` (1871 first); 1734 owns `fight.go` and the kite knobs, 1872 owns only the runner list and the peak. The cards say so in their text.
 
