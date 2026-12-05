@@ -11,7 +11,7 @@ set -eu
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 if [ "${1:-}" != "--here" ]; then
 	command -v labrun >/dev/null || { echo "gowhole-early: no labrun; run with --here on a machine with enough memory" >&2; exit 2; }
-	exec labrun orion -- nice -n 19 tools/ci/gowhole-early.sh --here
+	exec labrun auto -- nice -n 19 tools/ci/gowhole-early.sh --here
 fi
 go vet ./cmd/d2bot ./internal/bot/... ./internal/combat/...
 go test -count=1 -p 2 -run 'Wiring|Satisf|Adapter|Production' ./cmd/d2bot ./internal/bot/... ./internal/combat/...
