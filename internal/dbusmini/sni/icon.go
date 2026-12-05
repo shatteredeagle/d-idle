@@ -18,6 +18,7 @@ var iconPNG []byte
 // Icon kinds, the same words as the tray's (cmd/didlebundle/tray.go).
 const (
 	KindIdle      = "idle"
+	KindBusy      = "busy" // starting or stopping: dimmed like idle, with a small blue-grey dot
 	KindOK        = "ok"
 	KindAttention = "attention"
 	KindError     = "error"
@@ -100,7 +101,7 @@ func Pixmaps(kind string, mono bool) ([]Pixmap, error) {
 	return out, nil
 }
 
-// style tints the icon by kind: idle is dimmed and grey, attention and error get a dot in the lower right corner.
+// style tints the icon by kind: idle and busy are dimmed and grey, busy, attention and error get a dot in the lower right corner.
 func style(img *image.NRGBA, kind string, mono bool) {
 	b := img.Bounds()
 	for y := b.Min.Y; y < b.Max.Y; y++ {
@@ -112,7 +113,7 @@ func style(img *image.NRGBA, kind string, mono bool) {
 			if mono {
 				c.R, c.G, c.B = 0xe6, 0xe6, 0xe6
 			}
-			if kind == KindIdle {
+			if kind == KindIdle || kind == KindBusy {
 				l := uint8((uint32(c.R)*30 + uint32(c.G)*59 + uint32(c.B)*11) / 100)
 				c = color.NRGBA{l, l, l, uint8(uint32(c.A) * 6 / 10)}
 			}
@@ -125,6 +126,8 @@ func style(img *image.NRGBA, kind string, mono bool) {
 		dot = color.NRGBA{0xff, 0x9f, 0x0a, 0xff}
 	case KindError:
 		dot = color.NRGBA{0xe5, 0x39, 0x35, 0xff}
+	case KindBusy:
+		dot = color.NRGBA{0x8a, 0xa4, 0xc8, 0xff}
 	default:
 		return
 	}

@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"sync"
 	"time"
 
 	"d2lod-bot/internal/dbusmini"
@@ -30,7 +31,8 @@ const (
 
 // Icon kinds: the platform maps each to an icon (Windows: a stock icon, no resource file in the bundle).
 const (
-	iconIdle      = "idle"      // not running, starting, stopping
+	iconIdle      = "idle"      // not running (dimmed or outlined)
+	iconBusy      = "busy"      // starting or stopping (dimmed with a small dot)
 	iconOK        = "ok"        // running
 	iconAttention = "attention" // a question for the player, or the hero died
 	iconError     = "error"     // crashed, unresponsive
@@ -45,6 +47,8 @@ func iconFor(level string) string {
 		return iconAttention
 	case lvCrashed:
 		return iconError
+	case lvStarting, lvStopping:
+		return iconBusy
 	}
 	return iconIdle
 }
@@ -67,14 +71,20 @@ type trayApp struct {
 	started time.Time
 	seenPID int
 	gone    int
+	lastMu  sync.Mutex // guards last: the menu goroutine (Model) and the poll loop (Tick, Interval) both touch it
 	last    Status
+	tr      transition
+
+	OnExit   func()                               // the front end ends the tray (Quit d.idle after a completed stop)
+	QuitWait time.Duration                        // how long Quit waits for the stop; 0: trayQuitWait
+	After    func(time.Duration) <-chan time.Time // nil: time.After; tests inject
 }
 
 // Tick reads the status once. It returns false when the tray should end: the launcher it watched is gone (or never came),
 // or another launcher took over (it has its own tray).
 func (a *trayApp) Tick() (Status, bool) {
 	s := a.D.status(a.Data)
-	a.last = s
+	a.setLast(s)
 	if a.Persist {
 		// stays when the launcher is gone, but `didle tray off` or DIDLE_NO_TRAY ends it
 		set, _ := LoadSettings(filepath.Join(a.Data, "didle.json"))

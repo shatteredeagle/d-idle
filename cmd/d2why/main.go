@@ -9,6 +9,7 @@
 //	d2why -f run.log            # follow: reprint when new lines arrived
 //	tail -f run.log | d2why -   # the same through a pipe
 //	d2why -fights run.log       # per-fight symptom metrics (idle with hostiles, thrash, interruptions)
+//	d2why -detect run.log ...   # trace detectors: waste, idle boss, nested fights, pinned time (docs/probes/trace-detectors-2026-12-05.md)
 //	d2why -fights -html fights.html run.log   # a scrubbable fight timeline page (rewritten every few seconds with -f)
 package main
 
@@ -43,9 +44,13 @@ func run(args []string, out, errw io.Writer) int {
 	htmlOut := fs.String("html", "", "with -fights: write the timeline page to `FILE` (self-contained; rewritten on every -f reprint)")
 	clip := fs.String("clip", "", "with -fights -html: name of a video clip of the run; the page shows the time to seek to (no video processing)")
 	clipOff := fs.Float64("clip-offset", 0, "with -clip: seconds to add to the time since the first log line to get the time in the clip")
+	detect := fs.Bool("detect", false, "trace detectors over one or more logs: wasted potions, boss not attacked, casts that hit nothing, loot left, phase time, nested fights and late ticks, pinned time (exit 0 always; -json for the report)")
 	hero := fs.String("hero", "", "with -fights: the hero class of a log that predates the engage lines (default: guessed from the file name)")
 	if err := fs.Parse(args); err != nil {
 		return 2
+	}
+	if *detect {
+		return runDetect(fs.Args(), *asJSON, *n, out, errw)
 	}
 	if fs.NArg() != 1 {
 		fmt.Fprintln(errw, "usage: d2why [-why NAME] [-attempts] [-json] [-f] [-n N] FILE|-")

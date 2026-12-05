@@ -1,0 +1,37 @@
+---
+id: TASK-2240
+title: 'nestdepth: a fight started inside a fight on the Sorceress runs: bound the depth'
+status: To Do
+assignee:
+  - credit-runner
+created_date: '2026-12-05T20:00:00Z'
+updated_date: '2026-12-05T20:00:00Z'
+labels:
+  - bot
+  - bug
+dependencies: []
+priority: high
+ordinal: 802240
+card: "nestdepth"
+no_milestone: "from the trace detector findings (docs/probes/trace-detectors-2026-12-05.md); the coordinator picks the milestone"
+branch: agent/nestdepth
+lane: next
+verified: U
+owns:
+  - "internal/combat/nestguard.go"
+  - "internal/combat/nestguard_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: d2why -detect over 26 Sorceress runs of 2026-12-04 and 05 finds 23 nesting episodes up to 90 fights deep and fight records of 263 to 501 s with 0 attacks (crowd of 20 to 40, nav stuck, yielding, a new fight); the Neo Paladin shows the same four times. Done when: a fight started from a yield hand-over while a fight is open on the same hero is refused (depth 1), and the replay of the real excerpt (internal/tracedetect/testdata/real-sorc.log shape) shows no nesting. Coordinate with TASK-1891 to 1894 (neoincident); do not duplicate their files.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 A depth guard test with a wall and 20 monsters: no fight nested deeper than one
+- [ ] #2 d2why -detect over a replayed run reports 0 nesting episodes
+<!-- AC:END -->
