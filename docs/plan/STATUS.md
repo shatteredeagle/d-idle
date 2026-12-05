@@ -122,6 +122,7 @@
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
+| priorartkolbot | in-progress | - | `docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md`<br>`backlog/tasks/task-2021 - bossdrink-boss-healing-potion-line.md`<br>`backlog/tasks/task-2022 - potpack-pack-potion-stock-rows.md`<br>`backlog/tasks/task-2023 - dangerscore-expected-damage-danger-score.md`<br>`backlog/tasks/task-2024 - antidotestack-antidote-in-Normal-combat.md`<br>`backlog/tasks/task-2025 - evademask-protected-retreat-walk.md`<br>`backlog/tasks/task-2026 - awaydensity-step-away-by-density.md`<br>`backlog/tasks/task-2027 - mercdrink-merc-potion-line-AB.md`<br>`backlog/tasks/task-2028 - shrinewell-use-shrines-and-wells.md`<br>`backlog/tasks/task-2029 - stagehold-Andariel-stage-tile-check.md`<br>`backlog/tasks/task-2030 - escapecc-Howl-or-Terror-before-portal.md`<br>`backlog/tasks/task-2020 - priorartkolbot-Kolbot-ecosystem-deep-read-and-ten-ranked-ideas.md` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | proposed | - | `docs/probes/ready-audit.md` | - |
@@ -216,14 +217,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 975317e98 12-05 13:30 `Merge agent/priorartengine: Merge branch 'main' into priorartengine` (priorartengine)
+- 315cb9ad0 12-05 13:30 `Merge agent/priorartkolbot: Merge branch 'main' into priorartkolbot` (priorartkolbot)
+- 7f1814166 12-05 13:28 `Merge branch 'main' into priorartengine` (-)
+- e8ea86187 12-05 13:28 `Merge branch 'main' into priorartkolbot` (-)
+- 602f2f59c 12-05 13:26 `Merge agent/priorartother: Merge branch 'main' into priorartother` (priorartother)
+- 1794c39c3 12-05 13:24 `Merge branch 'main' into priorartother` (-)
+- 2a08bf177 12-05 13:23 `Merge agent/priorartaudit: Merge branch 'main' into priorartaudit` (priorartaudit)
+- db472748f 12-05 13:21 `Merge branch 'main' into priorartaudit` (-)
 - dd2a054c2 12-05 13:18 `Merge agent/sololeveling: Merge branch 'main' into sololeveling` (sololeveling)
 - 1dc3d5a35 12-05 13:16 `Merge branch 'main' into sololeveling` (-)
-- 5cff61ee1 12-05 13:11 `Merge agent/macnotify: Merge remote-tracking branch 'origin/main' into agent/macnotify` (macnotify)
-- fbcde618a 12-05 13:09 `Merge remote-tracking branch 'origin/main' into agent/macnotify` (-)
-- eb0bff11a 12-05 13:09 `Merge agent/neoincident: Merge remote-tracking branch 'origin/main' into agent/neoincident` (neoincident)
-- 99fbd61f3 12-05 13:07 `Merge remote-tracking branch 'origin/main' into agent/sololeveling` (-)
-- 95ce916cf 12-05 13:06 `Merge remote-tracking branch 'origin/main' into agent/neoincident` (-)
-- 3da8c5d92 12-05 13:06 `Merge agent/act2matrix: Merge branch 'main' into act2matrix` (act2matrix)
-- cbe10c438 12-05 13:05 `Merge branch 'main' into act2matrix` (-)
-- e83404f8a 12-05 13:02 `Merge remote-tracking branch 'origin/main' into agent/act2matrix` (-)
 <!-- statusgen:end -->
