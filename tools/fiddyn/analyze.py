@@ -134,6 +134,7 @@ def derive(w, crit):
     # --- missiles owned by her. game.exe has unit ids; d2d's listing index is not stable between frames, so d2d tracks are
     # made by matching each class frame to frame by distance (a launch is a track that starts; engine from the header).
     andy = {s["a"]["id"] for s in ss if s.get("a")}
+    d["names"] = {m["c"]: m["n"] for s in ss for m in (s.get("ms") or []) if m.get("n")}  # class -> name over the whole window, warm-up included
     engine = w["header"].get("engine", "game")
     tracks = {}  # key -> dict(first, class, name, last=(x, y, hx, hy))
     prev = []    # d2d: [(key, class, x, y)] of the previous frame
@@ -293,9 +294,7 @@ def build_rows(G, D, crit):
     G, D = Gall, Dall
     names_by_class = {}
     for w in D:
-        for m in w["missiles"]["ids"].values():
-            if m["name"]:
-                names_by_class[m["class"]] = m["name"]
+        names_by_class.update(w["names"])
     def kind_of(m):
         nm = names_by_class.get(m["class"], m["name"] or "")
         return "bolt" if any(s in nm.lower() for s in crit["bolt_name_substr"]) else "other"
