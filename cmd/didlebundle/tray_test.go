@@ -15,26 +15,6 @@ func TestIconAndItemsFollowTheLevel(t *testing.T) {
 			t.Errorf("%s: icon %s want %s", lv, got, want)
 		}
 	}
-	enabled := func(s Status, id string) bool {
-		for _, it := range trayItems(s) {
-			if it.ID == id {
-				return it.Enabled
-			}
-		}
-		t.Fatalf("no item %s", id)
-		return false
-	}
-	up := Status{Level: lvRunning, Running: true, Summary: "running"}
-	if !enabled(up, trayItemOpen) || !enabled(up, trayItemStop) || enabled(up, trayItemStatus) {
-		t.Error("running: open and stop on, the headline off")
-	}
-	down := Status{Level: lvStopped, Summary: "not running"}
-	if enabled(down, trayItemOpen) || enabled(down, trayItemStop) || !enabled(down, trayItemLogs) || !enabled(down, trayItemHide) {
-		t.Error("stopped: only logs and hide")
-	}
-	if enabled(Status{Level: lvStopping, Running: true}, trayItemStop) {
-		t.Error("stop offered twice")
-	}
 	if tip := trayTip(Status{Level: lvAttention, Attention: 2, Summary: "x"}); !strings.Contains(tip, "needs you (2)") {
 		t.Errorf("tip %q", tip)
 	}
@@ -77,23 +57,6 @@ func TestTrayAppYieldsToAnotherLauncher(t *testing.T) {
 	}
 }
 
-func TestTrayDoStopWritesTheRequestAndHideEnds(t *testing.T) {
-	d, data, sp := bgDeps(t)
-	d.PidAlive = func(p int) bool { return p == 4242 }
-	_, _ = sp.spawn("x", nil, "")
-	var opened []string
-	d.Open = func(u string) { opened = append(opened, u) }
-	a := &trayApp{D: d, Data: data, Grace: 1}
-	if !a.Do(context.Background(), trayItemHide) || a.Do(context.Background(), trayItemLogs) {
-		t.Error("only Hide ends the tray")
-	}
-	if len(opened) != 1 || !strings.HasSuffix(opened[0], "logs") {
-		t.Errorf("logs: %v", opened)
-	}
-	a.Do(context.Background(), trayItemStop)
-	waitFor(t, func() bool { _, err := os.Stat(filepath.Join(data, stopRequestFile)); return err == nil })
-}
-
 func TestTraySettingAndOptOut(t *testing.T) {
 	d, data, _ := bgDeps(t)
 	d, out, _ := sub(d)
@@ -101,7 +64,7 @@ func TestTraySettingAndOptOut(t *testing.T) {
 	if set, _ := LoadSettings(filepath.Join(data, "didle.json")); !trayEnabled(set, nil) {
 		t.Error("the tray is not on by default")
 	}
-	if rc := cmdTray(context.Background(), d, data, 0, false, []string{"off"}); rc != exitOK {
+	if rc := cmdTray(context.Background(), d, data, 0, []string{"off"}); rc != exitOK {
 		t.Fatal(rc)
 	}
 	set, _ := LoadSettings(filepath.Join(data, "didle.json"))
@@ -111,7 +74,7 @@ func TestTraySettingAndOptOut(t *testing.T) {
 	if !trayEnabled(Settings{}, func(string) string { return "" }) || trayEnabled(Settings{}, func(string) string { return "1" }) {
 		t.Error("DIDLE_NO_TRAY")
 	}
-	if rc := cmdTray(context.Background(), d, data, 0, false, []string{"status"}); rc != exitOK || !strings.Contains(out.String(), "tray icon off") {
+	if rc := cmdTray(context.Background(), d, data, 0, []string{"status"}); rc != exitOK || !strings.Contains(out.String(), "tray icon off") {
 		t.Errorf("status: %s", out)
 	}
 }

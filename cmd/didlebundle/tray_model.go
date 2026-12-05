@@ -4,124 +4,171 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"time"
 )
 
-// The macOS menu bar item (card mactray; docs/research/mac-menubar-2026-12-05.md). All policy lives here, in Go, where it is
-// unit tested: `didle tray model --json` prints what the menu looks like for the current status, `didle tray do ID` performs
-// one entry. The Swift helper (release/macos/menubar) is a dumb renderer of that JSON and runs `didle tray do`; it never reads a
-// status file or a token. The model is platform independent (tested on every OS); only the helper that draws it is macOS.
+// The tray menu model (card linuxtray; schema in docs/tray-model.md). The policy of the menu, what it says, which rows
+// are on and what a click does, lives here and nowhere else: the Windows tray (tray_windows.go), the Linux tray
+// (tray_linux.go) and a macOS agent (`didle tray model --json`) only draw it and run the actions it names.
 
+const modelSchema = 1
+
+// ModelAction is what a click does. Exactly one field is set.
+//
+//	Argv: run `didle --data <data> <argv...>` (the tray runs it in process, an outside tray as a command).
+//	OpenPath: open this folder (relative to the data folder) in the file manager.
+//	Local: an act of the tray itself ("quit": end the tray process, d.idle keeps running).
+type ModelAction struct {
+	Argv     []string `json:"argv,omitempty"`
+	OpenPath string   `json:"open_path,omitempty"`
+	Local    string   `json:"local,omitempty"`
+}
+
+// ModelItem is one row. Type is "", "separator" or "check". A hidden row is not drawn on this platform.
+type ModelItem struct {
+	ID      string       `json:"id"`
+	Label   string       `json:"label,omitempty"`
+	Type    string       `json:"type,omitempty"`
+	Enabled bool         `json:"enabled"`
+	Hidden  bool         `json:"hidden,omitempty"`
+	Checked bool         `json:"checked,omitempty"`
+	Action  *ModelAction `json:"action,omitempty"`
+}
+
+// ModelState is the icon's side: what the status looks like.
+type ModelState struct {
+	Level   string `json:"level"`
+	Icon    string `json:"icon"`   // iconIdle, iconOK, iconAttention, iconError
+	Status  string `json:"status"` // StatusNotifierItem words: Active, Passive, NeedsAttention
+	Tooltip string `json:"tooltip"`
+}
+
+// TrayModel is the whole answer of `didle tray model --json`.
+type TrayModel struct {
+	Schema     int          `json:"schema"`
+	GOOS       string       `json:"goos"`
+	Persistent bool         `json:"persistent"` // the tray stays when d.idle stops, so Start can be used (false on Windows)
+	State      ModelState   `json:"state"`
+	Items      []ModelItem  `json:"items"`
+	Activate   *ModelAction `json:"activate,omitempty"` // a left click
+}
+
+// Row ids, stable for outside trays.
 const (
-	trayItemStart     = "start"
-	trayItemAutostart = "autostart"
-	trayModelSchema   = 1
+	mStatus    = "status"
+	mStart     = "start"
+	mStop      = "stop"
+	mOpen      = "open"
+	mLogs      = "logs"
+	mAutostart = "autostart"
+	mQuit      = "quit"
 )
 
-// ModelItem is one row of the menu model. ID "" is a separator.
-type ModelItem struct {
-	ID      string `json:"id"`
-	Label   string `json:"label"`
-	Enabled bool   `json:"enabled"`
-	Checked bool   `json:"checked,omitempty"` // a toggle that is on (Start at login)
+// autostartInfo is what the model needs of `didle autostart`.
+type autostartInfo struct {
+	Known bool // false: autostart cannot be read here (the row is hidden)
+	On    bool // an entry exists and will run
 }
 
-// Model is the JSON of `didle tray model --json` (schema 1). Never carries the dashboard token.
-type Model struct {
-	Schema  int         `json:"schema"`
-	Enabled bool        `json:"enabled"` // false: the helper should end (didle tray off, DIDLE_NO_TRAY)
-	Level   string      `json:"level"`
-	Icon    string      `json:"icon"`  // idle, ok, attention, error (iconFor)
-	Badge   bool        `json:"badge"` // a dot on the icon: attention or error
-	Tip     string      `json:"tip"`
-	Items   []ModelItem `json:"items"`
-}
-
-// uptimeText is "up 2h 5m", "up 7m", "up 40s".
-func uptimeText(sec int64) string {
+func humanUptime(sec int64) string {
 	d := time.Duration(sec) * time.Second
 	switch {
-	case d >= 24*time.Hour:
-		return fmt.Sprintf("up %dd %dh", int(d.Hours())/24, int(d.Hours())%24)
+	case d >= 48*time.Hour:
+		return fmt.Sprintf("%dd %dh", int(d.Hours())/24, int(d.Hours())%24)
 	case d >= time.Hour:
-		return fmt.Sprintf("up %dh %dm", int(d.Hours()), int(d.Minutes())%60)
+		return fmt.Sprintf("%dh %02dm", int(d.Hours()), int(d.Minutes())%60)
 	case d >= time.Minute:
-		return fmt.Sprintf("up %dm", int(d.Minutes()))
+		return fmt.Sprintf("%dm", int(d.Minutes()))
 	}
-	return fmt.Sprintf("up %ds", sec)
+	return "under a minute"
 }
 
-// statusLine is the disabled headline: what d.idle is doing, the hero's condition and the uptime. status --json carries no hero
-// name or level (only the condition progress, stall, recovery, death), so none is shown.
+// statusLine is the first row: Running / Not running / Needs attention, the hero's state and the uptime when known.
+// `didle status --json` has no hero name or level (Hero is a state word), so none is shown.
 func statusLine(s Status) string {
-	var head string
+	var t string
 	switch s.Level {
-	case lvStopped:
-		head = "Not running"
-	case lvStarting:
-		head = "Starting"
 	case lvRunning:
-		head = "Running"
+		t = "Running"
 	case lvGame:
-		head = "Running (hero " + s.Hero + ")"
-	case lvAttention:
-		head = "Needs attention"
-		if s.Attention > 0 {
-			head = fmt.Sprintf("Needs attention (%d)", s.Attention)
-		}
+		t = "Running, hero " + s.Hero
 	case lvUpdateReady:
-		head = "Running, an update is ready"
+		t = "Running, update ready"
+	case lvAttention:
+		switch {
+		case s.Attention > 0:
+			t = fmt.Sprintf("Needs attention (%d)", s.Attention)
+		case s.Hero == "death":
+			t = "Needs attention: the hero died"
+		default:
+			t = "Needs attention"
+		}
 	case lvUnresponsive:
-		head = "Needs attention: not answering"
+		t = "Needs attention: not answering"
+	case lvStarting:
+		t = "Starting"
 	case lvStopping:
-		head = "Stopping (saving the hero)"
+		t = "Stopping"
 	case lvCrashed:
-		head = "Needs attention: stopped unexpectedly"
+		t = "Not running (crashed)"
 	default:
-		head = clip(s.Summary, 60)
+		t = "Not running"
 	}
-	if s.Running && s.UptimeSec > 0 && s.Level != lvStopping {
-		head += " - " + uptimeText(s.UptimeSec)
+	if s.Running && s.UptimeSec > 0 {
+		t += ", up " + humanUptime(s.UptimeSec)
 	}
-	return head
+	return clip(t, 60)
 }
 
-// buildModel turns a status into the menu. The entries are those of the Windows tray (status line, dashboard, logs folder, stop,
-// hide the icon) plus Start and the login toggle the owner asked for. Start and Stop are enabled only when they apply.
-func buildModel(s Status, enabled, autostart bool) Model {
+func sniStatus(level string) string {
+	switch level {
+	case lvRunning, lvGame, lvUpdateReady, lvStarting, lvStopping:
+		return "Active"
+	case lvAttention, lvUnresponsive, lvCrashed:
+		return "NeedsAttention"
+	}
+	return "Passive"
+}
+
+// buildModel is the one place that decides the menu. persistent: the tray outlives the launcher (not on Windows,
+// whose tray ends two polls after the launcher is gone).
+func buildModel(s Status, goos string, as autostartInfo) TrayModel {
 	up := s.Running
-	icon := iconFor(s.Level)
-	return Model{
-		Schema: trayModelSchema, Enabled: enabled, Level: s.Level, Icon: icon,
-		Badge: icon == iconAttention || icon == iconError,
-		Tip:   trayTip(s),
-		Items: []ModelItem{
-			{trayItemStatus, statusLine(s), false, false},
-			{"", "", false, false},
-			{trayItemStart, "Start d.idle", !up && s.Level != lvStopping, false},
-			{trayItemStop, "Stop d.idle (saves the hero first)", up && s.Level != lvStopping, false},
-			{"", "", false, false},
-			{trayItemOpen, "Open the dashboard", up, false},
-			{trayItemLogs, "Open the logs folder", true, false},
-			{"", "", false, false},
-			{trayItemAutostart, "Start at login", true, autostart},
-			{"", "", false, false},
-			{trayItemHide, "Quit this menu bar icon (d.idle keeps running; use Stop to stop it)", true, false},
-		},
+	idle := !up && s.Level != lvStarting && s.Level != lvStopping
+	hide := "Quit tray icon (d.idle keeps running)"
+	if goos == "windows" {
+		hide = "Hide this icon (d.idle keeps running)"
 	}
+	toggle := []string{"autostart", "on"}
+	if as.On {
+		toggle = []string{"autostart", "off"}
+	}
+	items := []ModelItem{
+		{ID: mStatus, Label: statusLine(s)},
+		{ID: "sep1", Type: "separator"},
+		{ID: mStart, Label: "Start d.idle", Enabled: idle, Action: &ModelAction{Argv: []string{"--background"}}},
+		{ID: mStop, Label: "Stop d.idle (saves the hero first)", Enabled: up && s.Level != lvStopping, Action: &ModelAction{Argv: []string{"stop"}}},
+		{ID: mOpen, Label: "Open the dashboard", Enabled: up, Action: &ModelAction{Argv: []string{"open"}}},
+		{ID: mLogs, Label: "Open the logs folder", Enabled: true, Action: &ModelAction{OpenPath: "logs"}},
+		{ID: "sep2", Type: "separator"},
+		{ID: mAutostart, Label: "Start at login", Type: "check", Enabled: as.Known, Hidden: !as.Known, Checked: as.On, Action: &ModelAction{Argv: toggle}},
+		{ID: mQuit, Label: hide, Enabled: true, Action: &ModelAction{Local: "quit"}},
+	}
+	m := TrayModel{Schema: modelSchema, GOOS: goos, Persistent: goos != "windows",
+		State: ModelState{Level: s.Level, Icon: iconFor(s.Level), Status: sniStatus(s.Level), Tooltip: trayTip(s)}, Items: items}
+	if up {
+		m.Activate = &ModelAction{Argv: []string{"open"}}
+	}
+	return m
 }
 
-func autostartOn(d deps, dataDir string, custom bool) bool {
-	st, err := autostartFor(d, dataDir, custom).status()
-	return err == nil && st.On
-}
-
-func autostartFor(d deps, dataDir string, custom bool) autostartEnv {
+// autostartFor reads `didle autostart status` for the data folder the tray watches.
+func (d deps) autostartEnvFor(dataDir string) autostartEnv {
 	e := autostartEnv{GOOS: firstNonEmpty(d.GOOS, runtime.GOOS), Home: d.Home, Getenv: d.Getenv, Exe: d.Exe, Reg: d.Reg}
-	if custom {
+	if dataDir != filepath.Join(filepath.Dir(d.Exe), "data") {
 		e.Data = dataDir
 	}
 	if e.Reg == nil {
@@ -130,90 +177,86 @@ func autostartFor(d deps, dataDir string, custom bool) autostartEnv {
 	return e
 }
 
-// cmdTrayModel is `didle tray model [--json]`: one status read, one model. Without --json it prints the labels, for people.
-func cmdTrayModel(d deps, dataDir string, custom bool, args []string) int {
-	set, err := LoadSettings(filepath.Join(dataDir, "didle.json"))
+func (d deps) autostartInfo(dataDir string) autostartInfo {
+	st, err := d.autostartEnvFor(dataDir).status()
 	if err != nil {
-		fmt.Fprintf(d.Stderr, "didle: %v\n", err)
-		return exitSetup
+		return autostartInfo{}
 	}
-	m := buildModel(d.status(dataDir), trayEnabled(set, d.Getenv), autostartOn(d, dataDir, custom))
-	if len(args) == 1 && args[0] == "--json" {
-		b, _ := json.Marshal(m)
-		fmt.Fprintln(d.Stdout, string(b))
+	return autostartInfo{Known: true, On: st.On && !st.Disabled}
+}
+
+func (d deps) trayModel(dataDir string) TrayModel {
+	return buildModel(d.status(dataDir), firstNonEmpty(d.GOOS, runtime.GOOS), d.autostartInfo(dataDir))
+}
+
+// cmdTrayModel is `didle tray model [--json]`.
+func cmdTrayModel(d deps, dataDir string, args []string) int {
+	asJSON := false
+	for _, a := range args {
+		if a != "--json" && a != "-json" {
+			fmt.Fprintln(d.Stderr, "didle: usage: didle tray model [--json]")
+			return exitSetup
+		}
+		asJSON = true
+	}
+	m := d.trayModel(dataDir)
+	if asJSON {
+		b, _ := json.MarshalIndent(m, "", "  ")
+		fmt.Fprintf(d.Stdout, "%s\n", b)
 		return exitOK
 	}
+	fmt.Fprintf(d.Stdout, "icon %s, %s, tip: %s\n", m.State.Icon, m.State.Status, m.State.Tooltip)
 	for _, it := range m.Items {
-		if it.ID == "" {
-			continue
+		switch {
+		case it.Hidden:
+		case it.Type == "separator":
+			fmt.Fprintln(d.Stdout, "  ----")
+		default:
+			box := ""
+			if it.Type == "check" {
+				box = "[ ] "
+				if it.Checked {
+					box = "[x] "
+				}
+			}
+			off := ""
+			if !it.Enabled {
+				off = " (off)"
+			}
+			fmt.Fprintf(d.Stdout, "  %s%s%s\n", box, it.Label, off)
 		}
-		mark := " "
-		if it.Checked {
-			mark = "x"
-		}
-		on := "on "
-		if !it.Enabled {
-			on = "off"
-		}
-		fmt.Fprintf(d.Stdout, "[%s] %s %-10s %s\n", mark, on, it.ID, it.Label)
 	}
 	return exitOK
 }
 
-// cmdTrayDo is `didle tray do ID`: perform one menu entry and wait for it (the helper runs it as a child and does not block
-// its menu). "hide" belongs to the helper and is refused here.
-func cmdTrayDo(ctx context.Context, d deps, dataDir string, grace time.Duration, custom bool, args []string) int {
-	if len(args) != 1 {
-		fmt.Fprintln(d.Stderr, "didle: usage: didle tray do start|stop|open|logs|autostart")
-		return exitSetup
-	}
-	switch args[0] {
-	case trayItemOpen:
-		return cmdOpen(d, dataDir)
-	case trayItemLogs:
-		if d.Open == nil {
-			return exitFail
+// RunAction performs a model action for the tray process. quit reports that the tray should end. A long action (stop,
+// start) runs in the background so the menu stays alive.
+func (a *trayApp) RunAction(ctx context.Context, act *ModelAction) (quit bool) {
+	switch {
+	case act == nil:
+	case act.Local == "quit":
+		return true
+	case act.OpenPath != "":
+		if a.D.Open != nil && !strings.Contains(act.OpenPath, "..") {
+			a.D.Open(filepath.Join(a.Data, act.OpenPath))
 		}
-		d.Open(filepath.Join(dataDir, "logs"))
-		return exitOK
-	case trayItemStop:
-		return cmdStop(ctx, d, dataDir, grace)
-	case trayItemStart:
-		return trayStart(ctx, d, dataDir)
-	case trayItemAutostart:
-		e := autostartFor(d, dataDir, custom)
-		want := "on"
-		if st, err := e.status(); err == nil && st.On {
-			want = "off"
+	case len(act.Argv) > 0:
+		d, _, _ := quietDeps(a.D)
+		args := append([]string{"--data", a.Data}, act.Argv...)
+		if a.Grace > 0 {
+			args = append([]string{"--grace", a.Grace.String()}, args...)
 		}
-		return cmdAutostart(d, e, []string{want})
+		go run(ctx, args, d)
 	}
-	fmt.Fprintf(d.Stderr, "didle: tray do: unknown entry %q\n", args[0])
-	return exitSetup
+	return false
 }
 
-// trayStart is `didle --background`; when that says there is no game folder and hero yet it opens the first-run page instead
-// (what a double-click on the app does), as a detached process with its output in logs/app.log.
-func trayStart(ctx context.Context, d deps, dataDir string) int {
-	if d.status(dataDir).Running {
-		fmt.Fprintln(d.Stdout, "didle: already running")
-		return exitOK
+// ModelItemByID finds a row; used by the platform halves to map a click to its action.
+func (m TrayModel) item(id string) *ModelItem {
+	for i := range m.Items {
+		if m.Items[i].ID == id {
+			return &m.Items[i]
+		}
 	}
-	q, _, _ := quietDeps(d)
-	rc := run(ctx, []string{"--data", dataDir, "--background"}, q)
-	if rc != exitSetup {
-		return rc
-	}
-	spawn := d.Spawn
-	if spawn == nil {
-		spawn = realSpawn
-	}
-	if err := os.MkdirAll(filepath.Join(dataDir, "logs"), 0o700); err != nil {
-		return exitFail
-	}
-	if _, err := spawn(d.Exe, []string{"--data", dataDir, "--setup", "--open"}, filepath.Join(dataDir, "logs", "app.log")); err != nil {
-		fmt.Fprintf(d.Stderr, "didle: cannot open the first-run page: %v\n", err)
-		return exitFail
-	}
-	return exitOK
+	return nil
 }

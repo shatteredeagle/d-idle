@@ -55,8 +55,8 @@ const (
 	nimAdd, nimModify, nimDelete = 0, 1, 2
 	nifMessage, nifIcon, nifTip  = 0x1, 0x2, 0x4
 
-	mfString, mfGrayed, mfSeparator = 0x0, 0x1, 0x800
-	tpmRightButton, tpmReturnCmd    = 0x2, 0x100
+	mfString, mfGrayed, mfChecked, mfSeparator = 0x0, 0x1, 0x8, 0x800
+	tpmRightButton, tpmReturnCmd               = 0x2, 0x100
 
 	idiApplication, idiError, idiWarning, idiInformation = 32512, 32513, 32515, 32516
 )
@@ -111,7 +111,6 @@ var trayState struct {
 	ctx       context.Context
 	hwnd      uintptr
 	nid       notifyIconData
-	items     []trayItem
 	icons     map[string]uintptr
 	taskbarCr uint32
 	kind, tip string
@@ -168,7 +167,6 @@ func runTrayUI(ctx context.Context, app *trayApp) error {
 func trayPaint(s Status, op uintptr) {
 	st := &trayState
 	kind, tip := iconFor(s.Level), trayTip(s)
-	st.items = trayItems(s)
 	if op == nimModify && kind == st.kind && tip == st.tip {
 		return
 	}
@@ -223,17 +221,24 @@ func trayWndProc(hwnd, msg, wparam, lparam uintptr) uintptr {
 
 func trayMenu(hwnd uintptr) {
 	st := &trayState
-	items := st.items // the timer may refresh st.items while the menu is up
+	// the shared menu model (tray_model.go): the autostart row is read when the menu opens, not at every poll
+	m := buildModel(st.app.last, "windows", st.app.D.autostartInfo(st.app.Data))
 	menu, _, _ := pCreatePopupMenu.Call()
 	defer pDestroyMenu.Call(menu)
-	for i, it := range items {
-		if it.ID == "" {
+	for i, it := range m.Items {
+		switch {
+		case it.Hidden:
+			continue
+		case it.Type == "separator":
 			pAppendMenu.Call(menu, mfSeparator, 0, 0)
 			continue
 		}
 		flags := uintptr(mfString)
 		if !it.Enabled {
 			flags |= mfGrayed
+		}
+		if it.Checked {
+			flags |= mfChecked
 		}
 		l, _ := syscall.UTF16PtrFromString(it.Label)
 		pAppendMenu.Call(menu, flags, uintptr(i+1), uintptr(unsafe.Pointer(l)))
@@ -242,8 +247,8 @@ func trayMenu(hwnd uintptr) {
 	pGetCursorPos.Call(uintptr(unsafe.Pointer(&p)))
 	pSetForeground.Call(hwnd) // else the menu does not close when the user clicks elsewhere
 	cmd, _, _ := pTrackPopupMenu.Call(menu, tpmRightButton|tpmReturnCmd, uintptr(p.X), uintptr(p.Y), 0, hwnd, 0)
-	if i := int(cmd) - 1; i >= 0 && i < len(items) {
-		if st.app.Do(st.ctx, items[i].ID) {
+	if i := int(cmd) - 1; i >= 0 && i < len(m.Items) {
+		if st.app.RunAction(st.ctx, m.Items[i].Action) {
 			trayQuit()
 		}
 	}
