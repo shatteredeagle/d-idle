@@ -124,12 +124,12 @@
 | packbuffer | queued | - | `internal/resource/packbuffer.go`<br>`internal/resource/packbuffer_test.go` | - |
 | hammerspot | in-progress | - | `internal/combat/hammerspot.go`<br>`internal/combat/hammerspot_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
-| bossdrink | in-progress | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/drinkline_test.go`<br>`internal/env/tuning_boss.go`<br>`cmd/d2bot/boss.go`<br>`docs/knobs.md`<br>`data/seeds/heldout.json`<br>`docs/probes/drink-thresholds-2026-12-05.md` | - |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
 | shrinewell | in-progress | - | `internal/bot/shrine.go`<br>`internal/bot/shrine_test.go`<br>`docs/probes/shrinewell-2026-12.md`<br>`internal/bot/shrinerules.json` | - |
 | escapecc | in-progress | - | `internal/combat/escapecc.go`<br>`internal/combat/escapecc_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/crowd.go` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
+| staticboss | in-progress | - | `internal/combat/classdata/staticboss.json`<br>`internal/combat/staticboss.go`<br>`internal/combat/staticboss_test.go`<br>`internal/combat/fight.go`<br>`docs/probes/sorc-static-opener-2026-12-05.md`<br>`docs/research/staticboss-ab-2026-12-05.md`<br>`data/seeds/heldout.json` | - |
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | proposed | - | `docs/probes/ready-audit.md` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
@@ -138,7 +138,7 @@
 | townbuyact | in-progress | - | `internal/town/potionact.go`<br>`internal/town/potionact_test.go` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
 | ready-meter | deferred | - | `internal/watch/unlockrisk.go`<br>`internal/watch/unlockrisk_test.go` | - |
-| andystage | in-progress | - | `internal/boss/encounters.json`<br>`internal/boss/encounter.go`<br>`internal/boss/run.go`<br>`internal/boss/pullhold_test.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_merc.go`<br>`internal/merc/logs_test.go`<br>`internal/combat/position.go`<br>`internal/combat/pure_test.go`<br>`internal/combat/mercfield_test.go`<br>`cmd/d2bot/boss.go`<br>`docs/knobs.md`<br>`docs/contracts/merc-policy.md`<br>`internal/merc/gear_test.go`<br>`docs/research/andariel-staging-2026-12-05.md`<br>`docs/probes/andystage-2026-12-05.md`<br>`data/seeds/heldout.d/andystage.json`<br>`data/darklaunch/boss.pullHold.json` | - |
+| andystage | queued | - | `internal/boss/encounters.json`<br>`internal/boss/encounter.go`<br>`internal/boss/run.go`<br>`internal/boss/pullhold_test.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_merc.go`<br>`internal/merc/logs_test.go`<br>`internal/combat/position.go`<br>`internal/combat/pure_test.go`<br>`internal/combat/mercfield_test.go`<br>`cmd/d2bot/boss.go`<br>`docs/knobs.md`<br>`docs/contracts/merc-policy.md`<br>`internal/merc/gear_test.go`<br>`docs/research/andariel-staging-2026-12-05.md`<br>`docs/probes/andystage-2026-12-05.md`<br>`data/seeds/heldout.d/andystage.json`<br>`data/darklaunch/boss.pullHold.json` | - |
 | respecwire | proposed | - | `internal/bot/respecdriver_wire.go` | - |
 | ready-whyline | deferred | - | `internal/bot/whyline.go`<br>`internal/bot/whyline_test.go` | - |
 | ready-bossrows | deferred | - | `internal/readiness/bossrows.go`<br>`internal/readiness/bossrows_test.go` | - |
@@ -234,6 +234,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 929886289 12-05 18:35 `Merge agent/sorcopener: Merge origin/main into sorcopener` (sorcopener)
+- b48ba2bf8 12-05 18:31 `Merge origin/main into sorcopener` (staticboss)
 - dbe3ea2f3 12-05 18:25 `Merge agent/bossdrink2: Merge branch 'main' into bossdrink` (bossdrink2)
 - b6876a362 12-05 18:23 `Merge branch 'main' into bossdrink` (-)
 - f6ed04875 12-05 18:19 `Merge agent/vaultmenu: Merge branch 'main' into vaultmenu` (vaultmenu)
@@ -242,6 +244,4 @@
 - 88d856562 12-05 18:16 `Merge branch 'main' into questionsreview` (-)
 - e38697109 12-05 18:06 `Merge remote-tracking branch 'origin/main' into agent/vaultmenu` (-)
 - 82bf3d396 12-05 18:04 `Merge branch 'main' into questionsreview` (-)
-- e59bce170 12-05 17:56 `Merge agent/andystage: andystage: probe doc Sorceress new arm, card text after dropping the duplicate density rule` (andystage)
-- e6c36cb57 12-05 17:52 `Merge remote-tracking branch 'origin/main' into agent/andystage` (-)
 <!-- statusgen:end -->
