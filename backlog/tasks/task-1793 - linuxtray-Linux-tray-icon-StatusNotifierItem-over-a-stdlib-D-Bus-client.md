@@ -18,6 +18,9 @@ lane: next
 verified: offline
 owns:
   - "internal/dbusmini"
+  - "cmd/didlebundle/tray_windows.go"
+  - "cmd/didlebundle/tray_test.go"
+  - "docs/standalone-bundle.md"
   - "cmd/didlebundle/tray_linux.go"
   - "cmd/didlebundle/tray_linux_test.go"
   - "cmd/didlebundle/tray_model.go"
@@ -27,8 +30,8 @@ owns:
   - "cmd/didlebundle/main.go"
   - "docs/research/linux-tray-2026-12-05.md"
   - "docs/tray-model.md"
-evidence: ""
-result: ""
+evidence: "go test -p 1 ./internal/dbusmini/... ./cmd/didlebundle (race on dbusmini); private dbus-daemon test + busctl; didle tray run on a private bus read with busctl; GOOS=windows and darwin vet"
+result: "internal/dbusmini: stdlib D-Bus client (wire, auth, calls, exports, properties), fakebus test double, sni: StatusNotifierItem + dbusmenu. didle tray model --json (docs/tray-model.md) is the one menu policy; the Linux tray (tray_linux.go) and the Windows tray (tray_windows.go) draw it: status line, Start, Stop, Open the dashboard, logs, Start at login, Hide/Quit. Verified offline: wire golden vectors, fake bus, whole tray against a fake bus, real dbus-daemon on a private socket with busctl. NOT verified: any real KDE or GNOME desktop, the Windows tray changes (cross-compile and vet only), the icon look."
 controls: "free: a tray icon only shows and starts or stops the launcher through didle's own commands; it adds no gameplay control"
 exclusive: []
 contracts: []
@@ -42,7 +45,7 @@ Why: owner request 2026-12-05, a tray icon to start and stop d.idle on Linux (an
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 stdlib D-Bus client (internal/dbusmini) with golden wire tests
-- [ ] #2 StatusNotifierItem and dbusmenu on a fake bus and on a private session bus
-- [ ] #3 didle tray model --json, schema in docs/tray-model.md
+- [x] #1 stdlib D-Bus client (internal/dbusmini) with golden wire tests
+- [x] #2 StatusNotifierItem and dbusmenu on a fake bus and on a private session bus
+- [x] #3 didle tray model --json, schema in docs/tray-model.md
 <!-- AC:END -->
