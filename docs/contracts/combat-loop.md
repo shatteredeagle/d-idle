@@ -120,3 +120,24 @@ The default of the `combat.castGapMs` knob SHALL be at least the cast time of th
 #### Scenario: Default tuning
 - **WHEN** the default combat tuning is read
 - **THEN** CastGapMs is at least 560
+
+### Requirement: A walk's pack fight goes on while the pack loses units or life
+The hand-over of a walk that meets a pack (`bot.PackYield`) SHALL continue after a round while hostiles remain in reach and either their number or their summed life percent fell; it SHALL end after `bot.yieldStaleRounds` rounds in a row without either, or after `bot.yieldMaxRounds` rounds. Source: card engagefix; docs/research/combat-flow-review-2026-12-04.md E1; internal/bot/yield.go; tests TestPackYieldLifeFallingIsProgress, TestPackYieldStaleAndCap.
+
+#### Scenario: One big monster losing life
+- **WHEN** a single hostile loses 25 percent of its life per 4 s round and is dead after four rounds
+- **THEN** the hand-over fights all four rounds, for a Paladin and a Sorceress snapshot
+
+### Requirement: A fight is not cancelled for a level-up re-plan or a routine trip
+While `bot.holdEngaged` is 1 and a hostile is within `combat.fightRadius`, the guard SHALL NOT cancel the running step for the level-up re-plan or a routine town trip, for at most `bot.engageHoldMaxSec` of one engagement; survival verdicts, pause, player commands, area re-plans, emergency trips and stall checks keep their right of way (the allow-list is `engagedAllow` in internal/bot/engaged.go). A Clear that returns with hostiles still in reach SHALL NOT be followed by the loot walk in the same pass. Source: card engagefix; review E2, Y4, Y16; tests TestEngagedHoldsLevelReplanAndRoutineTrip, TestEngagedHoldIsBounded, TestSweepDefersLootWhileHostilesRemain.
+
+#### Scenario: Level-up with a Fallen 6 subtiles away
+- **WHEN** the character level changed and a hostile stands 6 subtiles away
+- **THEN** the guard does not cancel; with the knob at 0 it does (Paladin and Sorceress)
+
+### Requirement: Targets are committed, adjacent first for melee, requeued not ignored
+A profile with a `commit` block SHALL keep the current target first for `minCommitMs` and add `stickBonus` to its rank; SHALL rank a melee target that is kill-first but beyond `killFirstReach` subtiles, or beyond `adjacentDist` while a hostile is that close, without the kill-first bonus; SHALL demote (requeue for `demoteSec`, at most three times per unit) a target after `blockedSwings` attacks without a fall in its life and an unreachable or no-shot target, before the 90 s ignore applies. A profile with no block keeps today's ranking. A melee profile with `backOff: contact` SHALL NOT take the low-life back-off step while a hostile is within `contactDist`. Source: card engagefix; review E3, E4, E5; internal/combat/commit.go, fight.go meleeGuard; tests TestCommitKeepsTheCurrentTarget, TestCommitAdjacentBeatsFarKillFirstForMelee, TestDemoteRequeuesThenFallsBackToIgnore, TestPalProbeMeleeGuardThresholds.
+
+#### Scenario: Shaman behind its pack
+- **WHEN** a Paladin has a Fallen at 2 subtiles and a kill-first Shaman at 5.5
+- **THEN** the Fallen is ranked first; for the Sorceress profile the Shaman keeps its bonus

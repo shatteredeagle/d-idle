@@ -1218,7 +1218,7 @@ func (r *Runner) guardOnce(ctx context.Context, cancel context.CancelCauseFunc, 
 			cancel(errReplan) // the Run goroutine acts on it (droughtCheck) as soon as the action ends
 			return true
 		}
-		if why := r.replanCause(snap, st); why != "" {
+		if why := r.replanCause(snap, st); why != "" && !r.heldReplan(why, snap, st) {
 			r.e.Log.Info("action cancelled: re-plan", "why", why, "area", snap.Player.Area, "level", snap.Player.Level)
 			cancel(errReplan)
 			return true
@@ -1236,7 +1236,7 @@ func (r *Runner) guardOnce(ctx context.Context, cancel context.CancelCauseFunc, 
 			cancel(errPoints) // a calm moment with points to spend: the loop spends them, then carries on
 			return true
 		}
-		if (st == StateClearing || st == StateTraveling) && !snap.Player.InTown() && r.tripDue(snap) {
+		if (st == StateClearing || st == StateTraveling) && !snap.Player.InTown() && r.tripDueNow(snap, st) {
 			cancel(errTripDue)
 			return true
 		}
@@ -1246,6 +1246,35 @@ func (r *Runner) guardOnce(ctx context.Context, cancel context.CancelCauseFunc, 
 		}
 	}
 	return false
+}
+
+// heldReplan: a level-up re-plan waits for the running fight (engaged.go); an area change never does.
+func (r *Runner) heldReplan(why string, snap *d2.Snapshot, st State) bool {
+	if why != "character level changed" {
+		return false
+	}
+	if r.engagedHeld(preLevelReplan, snap, st) {
+		r.noteHeld(preLevelReplan)
+		return true
+	}
+	return false
+}
+
+// tripDueNow is tripDue for the guard: a routine trip waits while engaged, an emergency trip does not.
+func (r *Runner) tripDueNow(snap *d2.Snapshot, st State) bool {
+	due, emergency := r.tripState(snap)
+	if !due {
+		return false
+	}
+	cause := preRoutineTrip
+	if emergency {
+		cause = preEmergTrip
+	}
+	if r.engagedHeld(cause, snap, st) {
+		r.noteHeld(cause)
+		return false
+	}
+	return true
 }
 
 // replanCause says why the guard should cancel the running action to re-plan ("" = no reason). A boss run owns the step

@@ -105,3 +105,65 @@ func TestPackYieldStopsWhenNothingDies(t *testing.T) {
 		t.Errorf("rounds %d, want 2", rounds)
 	}
 }
+
+// One big monster that loses life every round but is not dead after two: the hand-over goes on (card engagefix E1; the
+// old rule counted kills only and returned after two dry rounds with the pack alive). Class free: run for a Paladin and
+// a Sorceress snapshot.
+func TestPackYieldLifeFallingIsProgress(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		life, rounds := 100, 0
+		unit := func() []d2.Unit {
+			if life <= 0 {
+				return nil
+			}
+			return []d2.Unit{{ID: 10, Type: d2.TypeMonster, X: 105, Y: 100, Mode: d2.MonModeStand, Monster: &d2.MonsterInfo{LifePct: life}}}
+		}
+		d := YieldDeps{
+			Snapshot: func() (*d2.Snapshot, error) {
+				return &d2.Snapshot{Player: &d2.Player{Area: 3, Class: class, X: 100, Y: 100}, Monsters: unit()}, nil
+			},
+			Friendly: func(*d2.Snapshot, d2.Unit) bool { return false },
+			Clear: func(context.Context, int, time.Duration) error {
+				rounds++
+				life -= 25
+				return context.DeadlineExceeded
+			},
+		}
+		if err := PackYield(d)(context.Background(), unit()); err != nil {
+			t.Fatal(err)
+		}
+		if life > 0 || rounds != 4 {
+			t.Errorf("%v: life %d after %d rounds, want dead after 4", class, life, rounds)
+		}
+	}
+}
+
+// A pack that does not lose a unit or a life point ends the hand-over after StaleRounds, and MaxRounds caps a pack that
+// keeps trickling (both are knobs; the cap keeps the unpinned guard able to see a hero that stands still).
+func TestPackYieldStaleAndCap(t *testing.T) {
+	mk := func(rounds *int, dying func() int) YieldDeps {
+		return YieldDeps{
+			Snapshot: func() (*d2.Snapshot, error) {
+				var ms []d2.Unit
+				for i := 0; i < dying(); i++ {
+					ms = append(ms, d2.Unit{ID: uint32(10 + i), Type: d2.TypeMonster, X: 105, Y: 100, Mode: d2.MonModeStand})
+				}
+				return &d2.Snapshot{Player: &d2.Player{Area: 3, X: 100, Y: 100}, Monsters: ms}, nil
+			},
+			Friendly: func(*d2.Snapshot, d2.Unit) bool { return false },
+			Clear:    func(context.Context, int, time.Duration) error { *rounds++; return context.DeadlineExceeded },
+		}
+	}
+	rounds := 0
+	d := mk(&rounds, func() int { return 3 })
+	d.StaleRounds = 4
+	if err := PackYield(d)(context.Background(), []d2.Unit{{ID: 10}}); err != nil || rounds != 4 {
+		t.Errorf("stale: rounds %d err %v, want 4", rounds, err)
+	}
+	rounds = 0
+	d = mk(&rounds, func() int { return max(1, 40-rounds) })
+	d.MaxRounds = 7
+	if err := PackYield(d)(context.Background(), []d2.Unit{{ID: 10}}); err != nil || rounds != 7 {
+		t.Errorf("cap: rounds %d err %v, want 7", rounds, err)
+	}
+}

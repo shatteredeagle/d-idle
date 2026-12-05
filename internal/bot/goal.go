@@ -1627,7 +1627,9 @@ func (r *Runner) sweepPass(ctx context.Context, area int) error {
 	if !hostile() {
 		r.touchWaypointHere(ctx)
 	}
+	cleared := false // a Clear ran this pass
 	if hostile() {
+		cleared = true
 		res, err := r.d.Fighter.Clear(ctx, ClearOpts{Radius: radius, Interlude: r.goldGrab})
 		if err != nil {
 			return err
@@ -1652,7 +1654,13 @@ func (r *Runner) sweepPass(ctx context.Context, area int) error {
 			l.futile = false
 		}
 	}
-	if r.d.Loot != nil {
+	// Loot waits for the fight: a Clear that returned with hostiles still in reach (round cap, a pack that kept coming)
+	// is followed by another Clear on the next pass, not by a walk to the drops (engagefix, review P6/Y16).
+	deferLoot := cleared && r.e.Tune.Bot.HoldEngaged != 0 && hostile()
+	if deferLoot {
+		r.e.Log.Info("loot deferred: hostiles still in reach after the clear")
+	}
+	if r.d.Loot != nil && !deferLoot {
 		if _, err := r.d.Loot.PickUp(ctx, PickOpts{Radius: radius}); err != nil {
 			return fmt.Errorf("pick up: %w", err)
 		}
@@ -1899,26 +1907,32 @@ func (r *Runner) packFullQuiet() bool {
 
 // tripDue reports whether a town trip is due now, cooldown included.
 func (r *Runner) tripDue(s *d2.Snapshot) bool {
+	due, _ := r.tripState(s)
+	return due
+}
+
+// tripState is tripDue that also says whether the trip is an emergency one (engaged.go holds routine trips only).
+func (r *Runner) tripState(s *d2.Snapshot) (due, emergency bool) {
 	plan, emergency, ok := r.choresDue(s)
 	if !ok {
-		return false
+		return false, false
 	}
 	if !emergency && r.holdForReward(s, plan) { // the same hold as needChores: no cancel for a trip that will not start
-		return false
+		return false, emergency
 	}
 	// A routine trip (full pack, worn gear) waits until the boss run is over: it cancels the fight and the boss heals while
 	// the character shops (V live: Blood Raven went back to 100 percent three times). The boss script has its own escape.
 	if r.bossRun.Load() && !emergency {
-		return false
+		return false, emergency
 	}
 	if r.noTP.Load() { // Constraints.NoTownPortal (Ancients): the step must not be interrupted by a trip
-		return false
+		return false, emergency
 	}
 	gap := sec(r.cfg.ResupplyCooldownSec)
 	if emergency {
 		gap /= 4
 	}
-	return r.e.Clock.Now().Sub(r.getLastTrip()) >= gap
+	return r.e.Clock.Now().Sub(r.getLastTrip()) >= gap, emergency
 }
 
 // ---- low life gate -------------------------------------------------------------------------------
