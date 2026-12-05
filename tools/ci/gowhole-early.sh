@@ -4,7 +4,7 @@
 # TestProductionTypesSatisfyTheRunnersOptionalInterfaces; earlier fighttrace, dlmana and sorcstatic failed go-whole the same way).
 # Run it for ANY change under internal/bot, internal/combat or cmd/d2bot, before tools/preflight-local.sh. It does not replace go-whole.
 #   vet of the packages that wire the bot, then the wiring tests of cmd/d2bot and the packages it adapts.
-# Where: NOT whole-repo and not cmd/d2bot on the small herdr box (4 GB). Without --here the script sends itself to the worker host
+# Where: NOT whole-repo and not cmd/d2bot on the small head box (4 GB). Without --here the script sends itself to the worker host
 # at nice 19 through labrun (run it from INSIDE your worktree; the worktree is synced by labrun). --here runs on this machine.
 # Usage: tools/ci/gowhole-early.sh [--here]
 set -eu
