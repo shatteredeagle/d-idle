@@ -269,6 +269,7 @@ type ChorePlan struct {
 	ReserveGold                                                 int    // > 0: the shop leaves this much for the merc revive (tome, spare scrolls and mana potions only buy above it)
 	KitHealing                                                  int    // > 0: the shop also buys healing (into the pack when the belt plan is full) until belt and pack hold this many (the route guard kit, task chores)
 	KitMana                                                     int    // > 0: the same for mana potions (belt and pack), set at town.plan >= 2
+	BufHealing, BufMana                                         int    // > 0: spare healing and mana potions to carry on top of the belt and the kit minimum (PACKBUFFER, d2.PackBufferFor); bought last, only above the gold floor and the free cells
 	PotionFloor                                                 int    // > 0: buy healing potions only up to this many in the belt, no mana or rejuvenation (recovery keeps the gold for the kit)
 	BossPurse                                                   int    // > 0: the purse the trip leaves town with when the stash has it (the boss kit, supply profile gold_carry); the bank chore keeps it too
 	Profile                                                     string // supply profile of the next excursion for the town plan (internal/supply; empty = field); only read while town.plan > 0
