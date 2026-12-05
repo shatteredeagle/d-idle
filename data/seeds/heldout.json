@@ -83,6 +83,15 @@
     "pass_rule": "kills reported per seed per arm; the pass is a kill; deaths and potions do not count against it (owner rule); judged by the runner (VOID versus FAIL per docs/official-rows.md)",
     "note": "Seeds 600-607 were never used before. A rerun after a fix is exploratory only."
   },
+  "boss_behaviour_3": {
+    "decided": "2026-12-04 (owner go, card palexp, committed before any measured run)",
+    "seeds": [620, 621, 622, 623, 624, 625, 626, 627],
+    "track": "Paladin damage experiment: skill and aura usage against Andariel (arena, CHEATED setup, direction only)",
+    "build": "Paladin clvl 14, T10 faithful kit, merc on, Normal, arena mana fix of card palexp",
+    "arms": "A baseline; A/A (A again, the noise); B no avoid Sacrifice; C Might pinned for bosses and Holy Fire only with 6 or more hostiles; D skill points moved to Sacrifice and Might (opt-in variant table); E = B+C+D if each helps or does not hurt. Same binary, same seeds, one factor per arm (docs/research/paladin-skill-usage-audit-2026-12-04.md section 7)",
+    "pass_rule": "kills of 8 per arm, runner judged, writes after start 0; an arm helps when it is 3 or more kills better than the A/A beyond noise, or hero contact dps is up with no extra deaths; direction evidence, not a gate",
+    "note": "Fresh seeds, never used. A rerun after a fix is exploratory only."
+  },
   "results": [
     {
       "date": "2026-12-03",
