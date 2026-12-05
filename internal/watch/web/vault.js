@@ -5,7 +5,7 @@
 // Reveal and Sell (slice V6) also only queue: the price is shown before the click (revealPlan) and the states come from the GET. The grid and the tooltip are the inventory page's (components.css cells, inventory-tip.js,
 // fed the rows as an inventory view); every text comes from /watch/vault.json or the API and goes in through textContent.
 // Every press is read back: the list is fetched again and what it says is what the page shows.
-import { PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, equipUpgradeWord, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
+import { PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
 
 export const ROUTE = '/api/vault';
 const POLL_MS = 6000;
@@ -1447,8 +1447,6 @@ export function mountVault(d) {
       const w = el('p', 'vt-eq-worn', x.worn ? T.equipWorn + ': ' + x.worn.name : T.equipWorn + ': ' + T.equipEmpty); box.appendChild(w);
       if (x.worn && x.worn.lines && x.worn.lines.length) { const ul = el('ul', 'vt-eq-lines'); x.worn.lines.forEach((l) => ul.appendChild(el('li', '', l))); box.appendChild(ul); }
       box.appendChild(el('p', 'vt-eq-can', x.can ? T.equipCan : fmt(T.equipCant, { why: x.why || '' })));
-      const up = equipUpgradeWord(x);
-      if (x.can && x.worn) box.appendChild(el('p', 'vt-eq-up', up === 'better' ? T.equipBetter : up === 'worse' ? T.equipWorse : T.equipUnknown));
       if (x.note) box.appendChild(el('p', 'vt-eq-note', x.note));
       sheetCard.appendChild(box);
     });
