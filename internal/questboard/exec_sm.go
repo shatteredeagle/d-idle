@@ -299,7 +299,7 @@ func (e *Exec) smCount(quest, chunk string, rs *runState) {
 
 // releaseRetryCodes are the parks a new release retries once: the step kept failing (gave_up), and the two codes that
 // were gave_up before cards cellar3gate and refusalpark split them off (a nav fix or a guard fix ships in a release).
-var releaseRetryCodes = map[string]bool{"gave_up": true, "no_path": true, "no_exit": true, "refused_repeatedly": true}
+var releaseRetryCodes = map[string]bool{"gave_up": true, "no_path": true, "no_exit": true, "nav_no_progress": true, "refused_repeatedly": true}
 
 // smReleaseRetry runs once per Exec: a park of releaseRetryCodes stored by another bot release is retried
 // once, because the failure may be the old release's bug. The park keeps its history (RetriesAfterRelease) and, if the

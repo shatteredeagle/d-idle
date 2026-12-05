@@ -402,6 +402,7 @@ func setupMachine(t *testing.T) (deps, *fakeRunner, *bytes.Buffer, *bytes.Buffer
 		Tick:   func() <-chan time.Time { return nil },
 		Tables: func() (Tables, error) { return tinyTables("patch-114d"), nil }}
 	// nothing in a test may show a real notification or reach a real dashboard
+	d.Up = func(context.Context, string) bool { return true }
 	d.GOOS = "linux"
 	d.LookPath = func(string) (string, error) { return "/usr/bin/notify-send", nil }
 	d.NotifyStart = func(string, []string, []string) error { return nil }

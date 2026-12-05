@@ -8,6 +8,14 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/vaultverbs <!--sg:agent/vaultverbs-->
+- Merge remote-tracking branch 'origin/main' into agent/vaultnowhere <!--sg:agent/vaultnowhere-->
+- Merge remote-tracking branch 'origin/main' into agent/vaultscfix <!--sg:agent/vaultscfix-->
+- Merge origin/main into palgate (keep both seed blocks) <!--sg:agent/palgate-->
+- Merge origin/main into navstall <!--sg:agent/navstall-->
+- macbuild3: kit3 and notarize-app3.sh on the Mac, local drill of the signed app <!--sg:agent/macbuild3-->
+- Merge branch 'main' into openwait <!--sg:agent/openwait-->
+- Merge branch 'main' into livefeed <!--sg:agent/livefeed-->
 - Merge branch 'main' into vaultstatus <!--sg:agent/vaultstatus-->
 - appfresh: card assignee <!--sg:agent/appfresh-->
 - Merge branch 'main' into wintests <!--sg:agent/wintests-->
