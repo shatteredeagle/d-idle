@@ -30,7 +30,8 @@ const (
 
 // Icon kinds: the platform maps each to an icon (Windows: a stock icon, no resource file in the bundle).
 const (
-	iconIdle      = "idle"      // not running, starting, stopping
+	iconIdle      = "idle"      // not running (dimmed or outlined)
+	iconBusy      = "busy"      // starting or stopping (dimmed with a small dot)
 	iconOK        = "ok"        // running
 	iconAttention = "attention" // a question for the player, or the hero died
 	iconError     = "error"     // crashed, unresponsive
@@ -45,6 +46,8 @@ func iconFor(level string) string {
 		return iconAttention
 	case lvCrashed:
 		return iconError
+	case lvStarting, lvStopping:
+		return iconBusy
 	}
 	return iconIdle
 }
@@ -68,6 +71,11 @@ type trayApp struct {
 	seenPID int
 	gone    int
 	last    Status
+	tr      transition
+
+	OnExit   func()                               // the front end ends the tray (Quit d.idle after a completed stop)
+	QuitWait time.Duration                        // how long Quit waits for the stop; 0: trayQuitWait
+	After    func(time.Duration) <-chan time.Time // nil: time.After; tests inject
 }
 
 // Tick reads the status once. It returns false when the tray should end: the launcher it watched is gone (or never came),
