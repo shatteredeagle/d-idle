@@ -143,8 +143,11 @@ func TestHammerdinZealFallbackDealsDamage(t *testing.T) {
 // SME review 2026-11-27, confidence medium: a low-life caster hops before the fourth attacker closes. Every Sorceress
 // profile's Teleport escape row asks for three in contact or 75 percent life; the other classes' escape rows are untouched.
 func TestSorceressTeleportEscapeEarly(t *testing.T) {
-	seen := 0
+	seen, sorc := 0, 0
 	for _, p := range Profiles() {
+		if p.Class == "sorceress" {
+			sorc++
+		}
 		for _, m := range p.Moves {
 			if m.Name != "Teleport" {
 				continue
@@ -159,8 +162,8 @@ func TestSorceressTeleportEscapeEarly(t *testing.T) {
 			}
 		}
 	}
-	if seen != 4 {
-		t.Errorf("%d Sorceress Teleport rows, want 4", seen)
+	if seen != sorc || sorc < 4 {
+		t.Errorf("%d Sorceress Teleport rows for %d Sorceress profiles, want one each", seen, sorc)
 	}
 	for _, p := range Profiles() {
 		for _, m := range p.Moves {

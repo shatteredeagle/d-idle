@@ -36,6 +36,7 @@ type MinionGroup struct {
 	Name      string   `json:"name"`
 	Skills    []string `json:"skills"`
 	Max       int      `json:"max,omitempty"`
+	Curve     string   `json:"curve,omitempty"` // as SummonRule.Curve; "" = one per skill level up to Max
 	Exclusive bool     `json:"exclusive,omitempty"`
 	Corpse    bool     `json:"corpse,omitempty"`    // the cast targets a corpse in reach
 	Strongest bool     `json:"strongest,omitempty"` // corpse aim: the strongest corpse in reach instead of the nearest
@@ -63,7 +64,7 @@ func (p *Profile) minionParams() *MinionParams {
 	}
 	for _, s := range n.Summons {
 		mp.Groups = append(mp.Groups, MinionGroup{Name: s.Kind, Skills: []string{s.Name}, Max: s.Max, Corpse: true,
-			Strongest: s.Kind == "revive", Source: s.Source})
+			Strongest: s.Kind == "revive", Source: s.Source, Curve: s.Curve})
 	}
 	return mp
 }
@@ -82,6 +83,8 @@ func validateMinions(ps []Profile) error {
 			switch {
 			case g.Name == "" || seen[g.Name]:
 				return fmt.Errorf("profile %q: minion group name %q empty or repeated", p.ProfileID(), g.Name)
+			case !validCurve(g.Curve):
+				return fmt.Errorf("profile %q: minion group %q: unknown curve %q", p.ProfileID(), g.Name, g.Curve)
 			case len(g.Skills) == 0:
 				return fmt.Errorf("profile %q: minion group %q has no skills", p.ProfileID(), g.Name)
 			case !g.Exclusive && (g.Max < 1 || !validSource(g.Source)):
@@ -245,7 +248,7 @@ func (f *Fighter) planMinion(snap *d2.Snapshot, pr *Profile, inFight, allowWalk 
 		}
 		want := 1
 		if !g.Exclusive {
-			want = min(sp.Level, g.Max)
+			want = wishFor(g.Curve, sp.Level, g.Max)
 		}
 		n := have[g.Name]
 		if n >= want {
