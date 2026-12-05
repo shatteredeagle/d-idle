@@ -17,7 +17,7 @@ branch: agent/townbuy
 lane: now
 verified: U
 partial: true
-partial_reason: "no-regression arena rows not run: both Mac minis refused (busy) and Orion is overloaded; seeds registered, commands in the branch handoff"
+partial_reason: "no-regression arena rows not run: the worker hosts refused (busy); seeds registered, commands in the branch handoff"
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/encounters.json"
