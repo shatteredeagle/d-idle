@@ -209,7 +209,7 @@ Fork head: branch `didle/navtruth-20261204` at `c8e3eeeab` (the line the lab bin
 | Blood Raven (F22, pace corpus) | 985 of 1,500 | 0 | MATCH (arrow damage D10 open) |
 | Wraith (F14), Skeleton Archer (F11), Gargoyle Trap (F19), pace corpus | 494 / 1,482 label families | 0 / 0 / 0 | MATCH |
 | Skeleton (F4), Goatman (F13), Quill Rat (F8), Griswold, Smith (F23) | 0 | 0 | MATCH |
-| Fetish (F16) | 182 | 14 | DEVIATES (small): d2d asks one more back-off than game.exe did, pace 50 case; 0.5 % |
+| Fetish (F16) | 182 | 14 | DEVIATES (small): d2d asks one more back-off than game.exe recorded (extra ask); 0.5 % |
 | Foul Crow Nest (F6) | 521 of 1,500 | 1,018 (pace corpus) | DEVIATES: the label `gone` vs `die` (D1), unchanged; effect I |
 | Arach (F17) | 378 of 1,500 | 923 | DEVIATES: 723 charge is a run in game.exe (act 6), walk in the head; 99 Spider Lay at no unit; 101 a back-off that cannot set off (label, unexplained) |
 
@@ -220,7 +220,7 @@ Not comparable by design (harness labels, not claims): Andariel 1,112 (cases wit
 | oracle | game.exe function | cases | differ |
 |---|---|---|---|
 | `mode_rates.py`: a monster's animation rate in each of its 16 modes (class x mode x skill x stats), FUN_00623f50 | rate = AnimData speed x percent | 100,000 (seed 20261204) | **0** (d2d `rules::monster_mode_rate`) |
-| `hit_len.py`: get-hit length of a player or a monster, `FUN_005a7c20` family | length in frames | 110,836 (seed 20261204; kind 1 = monster) | **0** (d2d `rules::get_hit_length`) |
+| `hit_len.py`: get-hit length of a player or a monster, `FUN_005a7c20` family | length in frames | 110,836 (seed 20261204; kind 1 = monster) | **0** (d2d `test_combat --get-hit-length`) |
 
 So the mode rate and the hit-recovery length of every Act 1 class (any MonStats row) equal game.exe's. What is still not compared: the action frame inside a mode (it comes from AnimData, D equal tables) and the whole fight loop; L7 therefore drops from U to "rate and recovery V run, action frame D, integration U" and L10 to "length V run, gate V run for players; monster gate S".
 
