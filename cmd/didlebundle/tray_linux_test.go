@@ -28,7 +28,7 @@ func TestGraphicalSessionAndWanted(t *testing.T) {
 		t.Error("a display without a bus is not enough")
 	}
 	both := map[string]string{"DISPLAY": ":0", "DBUS_SESSION_BUS_ADDRESS": "unix:path=/x"}
-	if !trayWanted(deps{Getenv: env(both)}, "linux") || !trayWanted(deps{}, "windows") || trayWanted(deps{Getenv: env(both)}, "darwin") {
+	if !trayWanted(deps{Getenv: env(both)}, "linux") || !trayWanted(deps{}, "windows") || !trayWanted(deps{}, "darwin") {
 		t.Error("trayWanted")
 	}
 }

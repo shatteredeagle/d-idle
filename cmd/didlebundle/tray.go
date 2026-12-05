@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"time"
 
 	"d2lod-bot/internal/dbusmini"
@@ -151,6 +152,13 @@ func cmdTray(ctx context.Context, d deps, dataDir string, grace time.Duration, a
 			fmt.Fprintf(d.Stderr, "didle: cannot save the settings: %v\n", err)
 			return exitFail
 		}
+		if firstNonEmpty(d.GOOS, runtime.GOOS) == "darwin" {
+			if v && d.StartTray != nil { // the menu bar helper has its own lock: a second copy ends at once
+				d.StartTray(d.Exe, dataDir)
+			}
+			fmt.Fprintln(d.Stdout, "didle: saved; the menu bar icon follows within a few seconds")
+			return exitOK
+		}
 		fmt.Fprintln(d.Stdout, "didle: saved; the icon follows at the next start of d.idle")
 		return exitOK
 	case "model":
@@ -174,6 +182,9 @@ func trayWhere(goos string) string {
 	if goos == "linux" {
 		return "desktop notification area through StatusNotifierItem: KDE shows it; GNOME needs the AppIndicator extension; none on a machine without a graphical session"
 	}
+	if goos == "darwin" {
+		return "macOS menu bar, drawn by the helper inside d.idle.app; it stays while d.idle is stopped"
+	}
 	return "no tray on this system: use didle status, didle open and the notices"
 }
 
@@ -183,6 +194,8 @@ func trayWanted(d deps, goos string) bool {
 	switch goos {
 	case "windows":
 		return true
+	case "darwin":
+		return true // the app's menu bar helper; realStartTray does nothing when no helper is known (a bare bundle)
 	case "linux":
 		return d.Getenv != nil && (d.Getenv("DISPLAY") != "" || d.Getenv("WAYLAND_DISPLAY") != "") && dbusmini.SessionAddress(d.Getenv, d.UID) != ""
 	}

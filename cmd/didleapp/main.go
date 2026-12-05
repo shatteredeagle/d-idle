@@ -52,6 +52,12 @@ func realMain(args []string) int {
 		return die("%v", err)
 	}
 	didle := filepath.Join(in.Work, "didle")
+	helper := menubarHelper(filepath.Dir(exe))
+	if helper != "" {
+		if err := recordMenubar(sup, helper); err != nil {
+			fmt.Fprintf(os.Stderr, "d.idle: menu bar helper path: %v\n", err)
+		}
+	}
 
 	// Launch Services adds -psn_... on old systems; it is not ours.
 	var rest []string
@@ -62,6 +68,9 @@ func realMain(args []string) int {
 	}
 	if len(rest) > 0 { // command line use: d.idle status, d.idle --background --game ..., d.idle autostart on
 		return execReplace(didle, rest)
+	}
+	if helper != "" && os.Getenv("DIDLE_NO_TRAY") == "" {
+		startMenubar(helper, didle) // before appStart: the icon is there while the first-run page waits
 	}
 	return appStart(didle)
 }
