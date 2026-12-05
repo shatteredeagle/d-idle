@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -50,5 +51,40 @@ func TestAPICallsListenerAndVaultVersion(t *testing.T) {
 	}
 	if len(reps) != 2 || reps[0].Status != 200 || reps[1].Status != 200 {
 		t.Fatalf("replies %+v", reps)
+	}
+}
+
+// A call with `until` is repeated until the field has the value, and the reply kept is the one that satisfied it
+// (card vaultnowhere: a reveal is read when it happened, not at a clock time that a fast host never reaches).
+func TestRunAPICallsUntil(t *testing.T) {
+	old := apiPollEvery
+	apiPollEvery = 5 * time.Millisecond
+	defer func() { apiPollEvery = old }()
+	var mu sync.Mutex
+	n := 0
+	view := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		n++
+		open := n >= 4
+		mu.Unlock()
+		fmt.Fprintf(w, `{"locked":%v}`, !open)
+	}))
+	defer view.Close()
+	calls := []scenario.APICall{
+		{Path: "/api/vault/shop", Method: "GET", Listener: "view", Until: "locked", UntilEquals: false, WithinS: 5},
+		{Path: "/api/vault/shop", Method: "GET", Listener: "view", Until: "nope", UntilEquals: true, WithinS: 1},
+	}
+	var log strings.Builder
+	reps := runAPICalls(context.Background(), view.URL, view.URL, "tok", calls, nil, &log)
+	if len(reps) != 2 || reps[0].Status != 200 || !strings.Contains(string(reps[0].Body), `"locked":false`) {
+		t.Fatalf("replies %+v", reps)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if n < 4 {
+		t.Fatalf("asked %d times, want the repeats until open", n)
+	}
+	if (scenario.APICall{Until: "a", UntilEquals: float64(2)}).Satisfied([]byte(`{"a":1}`)) || !(scenario.APICall{}).Satisfied(nil) {
+		t.Fatal("Satisfied")
 	}
 }

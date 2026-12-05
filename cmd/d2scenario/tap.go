@@ -320,6 +320,9 @@ func newWatchToken(path string) (string, error) {
 	return tok, os.WriteFile(path, []byte(tok), 0o600)
 }
 
+// apiPollEvery is the pause between the repeats of a call with `until`.
+var apiPollEvery = time.Second
+
 // runAPICalls sends the scenario's trigger.api calls to the bot's answer listener, once each in order, writes the
 // reply to the taps log and returns the parsed replies for the api_reply assertion. The token is the scenario-local one
 // of newWatchToken. A {{...}} in a path or body is resolved just before the call (scenario.Resolver): a seeded vault
@@ -350,22 +353,42 @@ func runAPICalls(ctx context.Context, base, view, token string, calls []scenario
 		if c.Listener == "view" {
 			root = view
 		}
-		req, _ := http.NewRequestWithContext(ctx, method, root+path, bytes.NewReader(b))
-		req.Header.Set("Authorization", "Bearer "+token)
-		req.Header.Set("Content-Type", "application/json")
-		resp, err := client.Do(req)
+		status := 0
+		var rb []byte
+		until := time.Now().Add(time.Duration(c.WithinS) * time.Second)
+		for {
+			req, _ := http.NewRequestWithContext(ctx, method, root+path, bytes.NewReader(b))
+			req.Header.Set("Authorization", "Bearer "+token)
+			req.Header.Set("Content-Type", "application/json")
+			resp, derr := client.Do(req)
+			if derr != nil {
+				err = derr
+				break
+			}
+			err = nil
+			status = resp.StatusCode
+			rb, _ = io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+			resp.Body.Close()
+			if c.Satisfied(rb) || !time.Now().Before(until) || ctx.Err() != nil {
+				break
+			}
+			select {
+			case <-ctx.Done():
+			case <-time.After(apiPollEvery):
+			}
+		}
 		if err != nil {
 			fmt.Fprintf(log, "%s api %s %s: error %v\n", time.Now().Format("15:04:05"), method, path, err)
-			continue
+			if status == 0 { // nothing answered at all; with `until`, the last answer the bot gave before it ended stands
+				continue
+			}
 		}
-		rb, _ := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
-		resp.Body.Close()
 		short := strings.TrimSpace(string(rb))
 		if len(short) > 300 {
 			short = short[:300]
 		}
-		fmt.Fprintf(log, "%s api %s %s: HTTP %d %s\n", time.Now().Format("15:04:05"), method, path, resp.StatusCode, short)
-		rep := parseReply(i, path, resp.StatusCode, rb)
+		fmt.Fprintf(log, "%s api %s %s: HTTP %d %s\n", time.Now().Format("15:04:05"), method, path, status, short)
+		rep := parseReply(i, path, status, rb)
 		if json.Valid(rb) {
 			rep.Body = rb
 		}
