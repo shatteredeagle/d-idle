@@ -655,5 +655,36 @@
     ],
     "table": "same as necro_compare_a, run a second time on fresh seeds at one level (A/A noise check)",
     "status": "registered, not run"
+  },
+  "paladin_gate_confirm2": {
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-05 (owner, card navstall: rerun of the clvl 18 gate cells after the nav and blocked-swing fixes)",
+    "registered": "2026-12-05, before any run of this card",
+    "state": "fresh (never used before; the register has no seed at or above 1500 before this entry)",
+    "judge": "the runner's result file per run (assert boss_killed, status, no_writes); no hand verdict",
+    "attempts": "one run per seed per cell; a replay of one seed is never counted twice; a VOID run is rerun unchanged on the same seed",
+    "merc": "on",
+    "retreat": "on (current main default per the Paladin row)",
+    "from_town": true,
+    "levels": [
+      18
+    ],
+    "gear": "T18 (arena default of -gear auto at clvl 18)",
+    "seeds": [
+      1500,
+      1501,
+      1502,
+      1503,
+      1504,
+      1505,
+      1506,
+      1507,
+      1508,
+      1509
+    ],
+    "pass_rule": "kills of 10 with the Clopper-Pearson 95 percent interval and the classes (kill, behaviour, power, void) from d2why -attempts; direction evidence, the gate is decided by the coordinator",
+    "evidence": "docs/probes/nav-stall-2026-12-05.md",
+    "status": "registered, not run"
   }
 }
