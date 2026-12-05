@@ -4,15 +4,15 @@
 
 ## What changed for a friend (plain words)
 
-- **Vault is faster.** Opening and scrolling the Vault page no longer recomputes everything on each refresh; the type counts come with every reload. "Sell all" writes a whole batch in one go instead of item by item.
-- **Buttons show they are working.** A pressed button on the watch page now shows a busy state until the answer comes back.
-- **Mercenary equip from the Vault.** An "Equip on merc" button puts a Vault item on your mercenary; the old piece goes into the Vault.
-- **Charms: Carry and Stow.** Move a charm from the Vault into the backpack and back. A charm you marked "keep" stays in the pack when the hero tidies up. Big charms are accepted by the Vault preset.
-- **Akara hand-in fix.** The quest hand-in that silently did nothing (for example Search for Cain) now logs the tap, drops a stale request and tells you the wait reason on the page.
-- **Return screen.** A tour and Help, plus advice text wiring (the advice itself is off, see below).
-- **Tester feedback bundle.** One command writes a scrubbed report file; nothing is sent. See "What to send us".
-- **Classes.** Necromancer: a summoner profile, Bone Spear for the leveling table, hotkeys that match the layout, and an early Rogue hire. Druid (tornado), Barbarian (war cry), Amazon (javelin) and Paladin (zeal) got profile and hotkey fixes; Paladin quest points are spent when granted.
-- **Town.** A short-gold priority table decides what to buy first when gold is short, with a hand-over to sell, stash and Vault. The staged town plan is still opt-in (below).
+- Vault is faster. Opening and scrolling the Vault page no longer recomputes everything on each refresh; the type counts come with every reload. "Sell all" writes a whole batch in one go instead of item by item.
+- Buttons show they are working. A pressed button on the watch page now shows a busy state until the answer comes back.
+- Mercenary equip from the Vault. An "Equip on merc" button puts a Vault item on your mercenary; the old piece goes into the Vault.
+- Charms: Carry and Stow. Move a charm from the Vault into the backpack and back. A charm you marked "keep" stays in the pack when the hero tidies up. Big charms are accepted by the Vault preset.
+- Akara hand-in fix. The quest hand-in that silently did nothing (for example Search for Cain) now logs the tap, drops a stale request and tells you the wait reason on the page.
+- Return screen. A tour and Help, plus advice text wiring (the advice itself is off, see below).
+- Tester feedback bundle. One command writes a scrubbed report file; nothing is sent. See "What to send us".
+- Classes. Necromancer: a summoner profile, Bone Spear for the leveling table, hotkeys that match the layout, and an early Rogue hire. Druid (tornado), Barbarian (war cry), Amazon (javelin) and Paladin (zeal) got profile and hotkey fixes; Paladin quest points are spent when granted.
+- Town. A short-gold priority table decides what to buy first when gold is short, with a hand-over to sell, stash and Vault. The staged town plan is still opt-in (below).
 
 ## Not in this release (off by default; do not promise these)
 

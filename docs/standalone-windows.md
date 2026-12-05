@@ -1,6 +1,6 @@
 # Stand-alone app on Windows (offline parts)
 
-> status: current (card winport, 2026-11-30). Continues [standalone-bundle.md](standalone-bundle.md) and [standalone-bundle2.md](standalone-bundle2.md); decision D2 of the [research doc](research/standalone-app-2026-11-30.md) (Linux, then Windows, then macOS). Tags: V = verified by a Linux test or a cross-compile named here, S = secondary (a doc or Microsoft documentation, named), U = unverified, needs a Windows machine. Nothing here ran on Windows, started d2d or touched the network. No d2d source or patch is in this repo.
+> status: current (card winport, 2026-11-30). Continues [standalone-bundle.md](standalone-bundle.md) and [standalone-bundle2.md](standalone-bundle2.md); decision D2 of the [research doc](research/standalone-app-2026-11-30.md) (Linux, then Windows, then macOS). Tags: V = verified by a Linux test or a cross-compile named here, S = secondary (a doc or Microsoft documentation, named), U = unverified, needs a Windows machine. This page was written before any Windows run; its V and U tags are as of 2026-11-30. Later runs on a Windows PC (the three drills of 2026-12-01 and the 0.1.4 soak, 5.3 hours, 2026-12-03) are in [docs/probes/](probes/bundle-windows-soak-0.1.4-2026-12-03.md); hands-on checks at a Windows desktop are still pending. No d2d source or patch is in this repo.
 
 ## 1. What is proven
 
@@ -13,7 +13,7 @@
 | `JOBOBJECT_EXTENDED_LIMIT_INFORMATION` has the x64 size (144 bytes) and offsets | V `TestJobObjectLayout` (S size from winnt.h) |
 | `didlepack --os windows` writes `.exe` names and puts the DLLs next to `d2d.exe`; `--zip` is deterministic (sorted, fixed 1980 time, slash names, folder entries) | V `TestAssembleWindows`, `TestWriteZip`, `TestRunFlagsZipWindows` |
 
-Everything that calls Windows (`proc_windows.go`, `lock_windows.go`) compiles but has never run: U.
+Everything that calls Windows (`proc_windows.go`, `lock_windows.go`) compiled but had not run when this page was written (2026-11-30); the 2026-12-01 drills and the 0.1.4 soak then ran it on a Windows PC (V, see the probe records).
 
 ## 2. Audit: Linux assumptions and what was done
 

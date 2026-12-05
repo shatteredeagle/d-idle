@@ -66,7 +66,7 @@
     if (!(s.gear || []).length) g.appendChild(el('li', '', 'Nothing you wear has a requirement.'));
     $('autodesc').textContent = s.autopilot
       ? 'On: the hero spends new points by itself from its plan table.'
-      : 'Off: new points are banked and you are asked. Nothing is spent behind your back.';
+      : 'Off: new points are banked and the hero asks you first. Nothing is spent without your answer.';
     var ab = $('auto'); ab.textContent = s.autopilot ? 'Turn autopilot off' : 'Turn autopilot on';
     ab.onclick = function () { act('/api/hero/points/autopilot', { on: !s.autopilot }); };
     var tr = $('trail'); clear(tr);
