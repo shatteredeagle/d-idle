@@ -200,7 +200,36 @@ func TestUpkeepParamsDefaults(t *testing.T) {
 	if u := p.upkeepParams(); u.ShareEvery != 2 || u.ManaReservePct != 25 {
 		t.Fatalf("profile %+v", u)
 	}
-	if env.DefaultTuning().Combat.DeliveryUpkeep != 0 {
-		t.Fatal("combat.deliveryUpkeep must ship at 0 (dark launch)")
+	if env.DefaultTuning().Combat.DeliveryUpkeep != 2 {
+		t.Fatal("combat.deliveryUpkeep must default to 2 (graduated 2026-12-04)")
+	}
+}
+
+// Graduated 2026-12-04: with the default tuning (no override) the driver acts for both builds, and mode 0 still
+// takes the old pass (the learned-state recast is the driver's, so it must not happen there).
+func TestUpkeepOnByDefaultAndOffPath(t *testing.T) {
+	def := env.DefaultTuning().Combat.DeliveryUpkeep
+	for _, b := range upkeepBuilds() {
+		h, w := upkeepSetup(t, b, def)
+		buffNow(t, h)
+		setState(w.snap.Player, b.row.StateID, true)
+		h.s.Sleep(10 * time.Second)
+		buffNow(t, h) // learned
+		setState(w.snap.Player, b.row.StateID, false)
+		buffNow(t, h)
+		if len(w.casts) != 2 {
+			t.Errorf("%v: default mode %d: casts %d, want 2 (driver recasts on the lost state)", b.class, def, len(w.casts))
+		}
+		h, w = upkeepSetup(t, b, 0)
+		buffNow(t, h)
+		if len(w.casts) != 1 {
+			t.Errorf("%v: mode 0: opening casts %d, want 1 (old pass still casts)", b.class, len(w.casts))
+		}
+		setState(w.snap.Player, b.row.StateID, true)
+		h.s.Sleep(10 * time.Second)
+		buffNow(t, h)
+		if len(w.casts) != 1 {
+			t.Errorf("%v: mode 0: casts %d with the buff up, want 1", b.class, len(w.casts))
+		}
 	}
 }

@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"os"
 	"strings"
 	"testing"
 )
@@ -47,5 +48,22 @@ func TestRunJSONAndUsage(t *testing.T) {
 	}
 	if code := run([]string{"/nonexistent/x.log"}, &out, &errw); code != 1 {
 		t.Fatalf("missing file: exit %d", code)
+	}
+}
+
+// -attempts prints the same text as the journal golden, for a Paladin log and a Sorceress log.
+func TestRunAttempts(t *testing.T) {
+	for _, n := range []string{"attempts-paladin", "attempts-sorceress"} {
+		var out, errw bytes.Buffer
+		if code := run([]string{"-attempts", "../../internal/journal/testdata/" + n + ".jsonl"}, &out, &errw); code != 0 {
+			t.Fatalf("exit %d: %s", code, errw.String())
+		}
+		want, err := os.ReadFile("../../internal/journal/testdata/" + n + ".attempts.golden")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if out.String() != string(want) {
+			t.Errorf("%s:\n%s", n, out.String())
+		}
 	}
 }

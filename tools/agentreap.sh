@@ -8,7 +8,11 @@
 set -u
 KILL_WAIT=${AGENTRUN_KILL_WAIT:-5}
 root=${D2D_PROCS_DIR:-$HOME/d2d-lab/procs}
-starttime() { local s; s=$(cat "/proc/$1/stat" 2>/dev/null) || return 1; s=${s##*) }; set -- $s; echo "${20}"; }
+if [ "$(uname -s)" = Darwin ]; then # no /proc: same token as tools/macshims/agentrun-mac.sh (card maclab)
+	starttime() { local s; s=$(LC_ALL=C ps -o lstart= -p "$1" 2>/dev/null) || return 1; [ -n "$s" ] || return 1; echo "${s// /_}"; }
+else
+	starttime() { local s; s=$(cat "/proc/$1/stat" 2>/dev/null) || return 1; s=${s##*) }; set -- $s; echo "${20}"; }
+fi
 # alive_match PID ST PGID: the live pid is the recorded process (same starttime, still the leader of the recorded group)
 alive_match() { [ "$(starttime "$1")" = "$2" ] && [ "$(ps -o pgid= -p "$1" 2>/dev/null | tr -d ' ')" = "$3" ]; }
 records() { # [agent]: print record file paths
@@ -47,7 +51,14 @@ case ${1:-} in
 	# runners we know; deliberately narrow. Unregistered = pgid not in any live record.
 	pat='d2bot|d2d\.lab|d2dslot\.sh|d2dsoak|d2dview|rf\.sh|pair\.sh|pm\.sh|until \['
 	reg=" $(for f in $(records); do read -r _p g _r < "$f" && echo "$g"; done | tr '\n' ' ') "
-	ps -eo pid=,ppid=,pgid=,etimes=,args= | while read -r pid ppid pgid et args; do
+	if [ "$(uname -s)" = Darwin ]; then # BSD ps has etime ([[dd-]hh:]mm:ss), no etimes
+		psl() { ps -axo pid=,ppid=,pgid=,etime=,command= | while read -r pid ppid pgid e args; do
+			d=0; case $e in *-*) d=${e%%-*}; e=${e#*-} ;; esac
+			IFS=: read -r a b c <<< "$e"
+			if [ -n "$c" ]; then t=$((10#$a * 3600 + 10#$b * 60 + 10#$c)); else t=$((10#$a * 60 + 10#$b)); fi
+			echo "$pid $ppid $pgid $((t + 10#$d * 86400)) $args"; done; }
+	else psl() { ps -eo pid=,ppid=,pgid=,etimes=,args=; }; fi
+	psl | while read -r pid ppid pgid et args; do
 		[ "$ppid" = 1 ] || continue
 		printf '%s' "$args" | grep -Eq "$pat" || continue
 		case $args in *until\ \[*) [ "$et" -ge 7200 ] || continue ;; esac

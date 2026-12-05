@@ -1,6 +1,6 @@
 # Quest layer: internal/quest (agent QUESTS, offline)
 
-> UNVERIFIED (2026-11-30): the quest word 41 value after the free respec is used. `internal/quest/dialog.go` says `0x8002` after use (from the 2026-10-28 reading, which saw only `0x2002`); the d2d source says use sets bit 0 and clears bit 1. The respec token reader (`internal/d2/respectoken.go`) keeps the conservative rule: bit 0 or bit 15 reads USED, and any unknown word never opens the token. Settle it with the live checklist of docs/design/respec-2026-11-30.md section 7.
+> V live (2026-12-04, lab d2d, docs/probes/respec-verb-2026-12-04.md): quest word 41 reads `0x2002` while the free respec is open and `0x2001` after it is used (the old `0x8002` note was wrong). The respec token reader (`internal/d2/respectoken.go`) treats bit 0 or bit 15 as USED and never opens on an unknown word. The Akara confirm menu is header `Reset Stat/Skill Points`, `ok`, `cancel` (V live, same probe). Not run against game.exe.
 
 Package `internal/quest`, stdlib plus `internal/saves` only. Nothing here touches the game; every claim that needs it is tagged U and
 listed in "Live checks" below. Tags: V verified live, S secondary source, U unverified.
