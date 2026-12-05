@@ -34,6 +34,8 @@ owns:
   - "data/seeds/heldout.json"
   - "tools/probes/palexp_metrics.py"
   - "tools/provingground/golden/setup-played.tsv"
+  - "cmd/d2bot/hotkeydrift_test.go"
+  - "internal/bot/manamatrix_test.go"
 evidence: "TBD"
 result: "TBD"
 controls: "one factor per arm; same binary and seeds; A/A estimates the noise; seeds 620-627 registered as boss_behaviour_3 before any run; judge: the runner (boss_killed assert), writes after start 0"
