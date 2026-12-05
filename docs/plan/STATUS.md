@@ -217,7 +217,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 975317e98 12-05 13:30 `Merge agent/priorartengine: Merge branch 'main' into priorartengine` (priorartengine)
 - 315cb9ad0 12-05 13:30 `Merge agent/priorartkolbot: Merge branch 'main' into priorartkolbot` (priorartkolbot)
+- 7f1814166 12-05 13:28 `Merge branch 'main' into priorartengine` (-)
 - e8ea86187 12-05 13:28 `Merge branch 'main' into priorartkolbot` (-)
 - 602f2f59c 12-05 13:26 `Merge agent/priorartother: Merge branch 'main' into priorartother` (priorartother)
 - 1794c39c3 12-05 13:24 `Merge branch 'main' into priorartother` (-)
@@ -225,6 +227,4 @@
 - db472748f 12-05 13:21 `Merge branch 'main' into priorartaudit` (-)
 - dd2a054c2 12-05 13:18 `Merge agent/sololeveling: Merge branch 'main' into sololeveling` (sololeveling)
 - 1dc3d5a35 12-05 13:16 `Merge branch 'main' into sololeveling` (-)
-- 61026dfc3 12-05 13:15 `Merge origin/main into agent/priorartkolbot` (-)
-- 945479e1c 12-05 13:14 `Merge origin/main into agent/priorartaudit` (-)
 <!-- statusgen:end -->

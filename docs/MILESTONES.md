@@ -35,7 +35,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 259 | 119 | 2 | 3 | 75 | 0 | 60 | 46% | 2026-12-05 | 148 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| (none) no milestone | 275 | 119 | 2 | 3 | 76 | 0 | 75 | 43% | 2026-12-05 | 178 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
 | m-15 Town and economy | 61 | 49 | 0 | 0 | 3 | 0 | 5 | 80% | 2026-12-05 | 17 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 115 | 107 | 0 | 0 | 4 | 0 | 3 | 93% | 2026-12-05 | 9 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
 | m-21 Bot core and arbiter | 146 | 123 | 0 | 0 | 8 | 0 | 12 | 84% | 2026-12-05 | 31 | TASK-973 arbmig, TASK-2021 bossdrink, TASK-2023 dangerscore |
