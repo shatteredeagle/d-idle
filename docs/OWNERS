@@ -138,6 +138,12 @@ cmd/d2bot/respecd2d.go  credit-runner  respecdriver
 cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
 cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
+cmd/d2scenario/arenastats.go  credit-runner  arenagates
+cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
+cmd/d2scenario/bossarena.go  credit-runner  arenagates
+cmd/d2scenario/bossarena_test.go  credit-runner  arenagates
+cmd/d2scenario/run.go  credit-runner  arenagates
+cmd/d2scenario/seed_test.go  credit-runner  arenagates
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
@@ -168,7 +174,10 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
+data/gearTiers/paladin.json  credit-runner  arenagates
+data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/resume.json  credit-runner  navsweep
+data/seeds/heldout.json  credit-runner  arenagates
 docs/away-drill.md  live-agent  awaydrill
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
@@ -212,6 +221,7 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
@@ -233,6 +243,7 @@ docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/town-npc-presets-2026-12-04.md  credit-runner  townnpcpreset
 docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/tpreserve.md  live-agent  tpreserve-live
+docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesign
 docs/research/design-brief-v1.md  credit-runner  designbrief
@@ -324,6 +335,10 @@ internal/power/  credit-runner  dlv-cleanup
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
 internal/questboard/resume.go  credit-runner  navsweep
+internal/scenario/geartier_test.go  credit-runner  arenagates
+internal/scenario/scenario.go  credit-runner  arenagates
+internal/scenario/setup.go  credit-runner  arenagates
+internal/scenario/setup_test.go  credit-runner  arenagates
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/npc.go  credit-runner  townnpcpreset
@@ -339,11 +354,14 @@ tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macdeploy
 tools/provingground/  credit-runner  palproof5
+tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagetune
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/loadout-atk.json  credit-runner  arenagates
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-javelin
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-multishot
