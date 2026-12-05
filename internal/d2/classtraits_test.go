@@ -87,3 +87,31 @@ func TestMercAuraHireableInItsDifficulty(t *testing.T) {
 		}
 	}
 }
+
+// TestPackBufferFor: the buffer is data per class and level; mana scales to the pool; an unknown class is an error.
+func TestPackBufferFor(t *testing.T) {
+	cases := []struct {
+		name         string
+		c            Class
+		clvl, mana   int
+		wantHP, want int
+	}{
+		{"sorceress clvl 16, 35 mana", Sorceress, 16, 35, 2, 3},
+		{"sorceress clvl 16, 65 mana", Sorceress, 16, 65, 2, 5},
+		{"sorceress clvl 30, 400 mana is capped", Sorceress, 30, 400, 2, 8},
+		{"sorceress clvl 1, unknown mana asks the row minimum", Sorceress, 1, 0, 1, 2},
+		{"paladin clvl 4 has none yet", Paladin, 4, 60, 0, 0},
+		{"paladin clvl 10", Paladin, 10, 60, 2, 0},
+		{"paladin clvl 20 has more healing, still no spare mana", Paladin, 20, 200, 4, 0},
+		{"barbarian clvl 20", Barbarian, 20, 0, 5, 0},
+	}
+	for _, tc := range cases {
+		hp, mp, err := PackBufferFor(tc.c, tc.clvl, tc.mana, 30)
+		if err != nil || hp != tc.wantHP || mp != tc.want {
+			t.Errorf("%s: got hp %d mp %d err %v, want %d and %d", tc.name, hp, mp, err, tc.wantHP, tc.want)
+		}
+	}
+	if _, _, err := PackBufferFor(Class(9), 10, 50, 30); err == nil {
+		t.Error("an unknown class must be an error")
+	}
+}

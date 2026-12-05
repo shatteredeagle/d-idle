@@ -23,6 +23,20 @@ type ClassTraits struct {
 	// MercAura: the Act 2 hireling aura the class wants, by difficulty ("normal", "nightmare", "hell") to a skills.txt aura
 	// name. An absent difficulty means "no class preference" (the caller's default). Design: docs/design/merc-aura-by-archetype.md.
 	MercAura map[string]string `json:"mercAura"`
+	// PackBuffer: spare potions carried in the pack on top of the kit minimum, by character level (rows ascending by
+	// FromClvl; the last row not above the level applies; no row = no buffer). See PackBufferFor.
+	PackBuffer []PackBufferRow `json:"packBuffer"`
+}
+
+// PackBufferRow is one level band of a class's pack buffer. HP is a count; mana scales to the hero's pool: MPBarPct is the
+// percent of max mana the spare mana potions restore together (rounded up to whole potions, at least MPMin, at most MPMax).
+// MPBarPct 0 = no spare mana. The numbers are judgment (U), ideas only from the SoloLeveling read (docs/research/pack-buffer-2026-12-05.md).
+type PackBufferRow struct {
+	FromClvl int `json:"fromClvl"`
+	HP       int `json:"hp"`
+	MPBarPct int `json:"mpBarPct"`
+	MPMin    int `json:"mpMin"`
+	MPMax    int `json:"mpMax"`
 }
 
 // MercAuraFor returns the class's wanted merc aura for a difficulty ("normal", "nightmare", "hell", case-insensitive).
@@ -67,6 +81,15 @@ var classTraits = func() map[string]ClassTraits {
 			}
 		}
 	}
+	for _, n := range classNames {
+		prev := 0
+		for _, r := range m[n].PackBuffer {
+			if r.FromClvl <= prev || r.HP < 0 || r.MPBarPct < 0 || r.MPMin < 0 || r.MPMax < r.MPMin {
+				panic("d2: classtraits.json: bad packBuffer row for " + n)
+			}
+			prev = r.FromClvl
+		}
+	}
 	for _, k := range []string{"normal", "nightmare", "hell", "rogue"} {
 		if m[defaultTraitsRow].MercAura[k] == "" {
 			panic("d2: classtraits.json: the default row has no mercAura " + k)
@@ -102,4 +125,33 @@ func (c Class) ManaNeed() int {
 		return t.ManaNeed
 	}
 	return 1
+}
+
+// PackBufferFor is the spare potions a hero of class c at character level clvl carries in the pack beyond the kit minimum:
+// healing as a count, mana scaled to maxMana with potions of manaRestore each (the early shop's Minor Mana Potion). A level
+// below the class's first row, or a class with no rows, gets none; an unknown class is an error naming it. Unknown max mana
+// (0) with a mana row asks the row's minimum.
+func PackBufferFor(c Class, clvl, maxMana, manaRestore int) (hp, mp int, err error) {
+	t, err := TraitsOf(c)
+	if err != nil {
+		return 0, 0, err
+	}
+	var row *PackBufferRow
+	for i := range t.PackBuffer {
+		if t.PackBuffer[i].FromClvl <= clvl {
+			row = &t.PackBuffer[i]
+		}
+	}
+	if row == nil {
+		return 0, 0, nil
+	}
+	hp = row.HP
+	if row.MPBarPct > 0 {
+		mp = row.MPMin
+		if maxMana > 0 && manaRestore > 0 {
+			mp = (maxMana*row.MPBarPct + 100*manaRestore - 1) / (100 * manaRestore)
+		}
+		mp = min(max(mp, row.MPMin), row.MPMax)
+	}
+	return hp, mp, nil
 }
