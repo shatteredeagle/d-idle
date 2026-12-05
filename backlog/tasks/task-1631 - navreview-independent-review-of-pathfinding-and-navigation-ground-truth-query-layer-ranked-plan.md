@@ -1,7 +1,7 @@
 ---
 id: TASK-1631
 title: 'navreview: independent review of pathfinding and navigation, ground-truth query layer, ranked plan'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:19:00Z'
@@ -22,6 +22,7 @@ owns:
   - "docs/research/pathfinding-review-2026-12-04.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-05 04:20'
 ---
 
 ## Description
