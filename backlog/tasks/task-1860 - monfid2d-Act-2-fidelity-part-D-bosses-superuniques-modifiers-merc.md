@@ -1,11 +1,13 @@
 ---
 id: TASK-1860
-title: 'monfid2d: Act 2 fidelity part D, bosses, superuniques, modifiers, Act 2 mercenary'
-status: In Progress
+title: >-
+  monfid2d: Act 2 fidelity part D, bosses, superuniques, modifiers, Act 2
+  mercenary
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T13:00:00Z'
-updated_date: '2026-12-05T13:00:00Z'
+updated_date: '2026-12-05T17:18:00Z'
 labels:
   - docs
   - research

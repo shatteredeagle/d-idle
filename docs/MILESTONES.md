@@ -8,7 +8,6 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 
 | Knob | Status | Since | Review by | Enable criteria |
 |---|---|---|---|---|
-| loot.vaultTabs | enabled | 2026-11-28 | 2026-12-01 | go test ./internal/vault green (replay both directions, torn lines, occupancy property test), then scenarios vault.tabs-place and vault.tabs-nowhere green once cards tabwire and tabapi land; no hard invariant breach in the 2 h window and `d2bot ops vault check` clean on the sandbox vault after it |
 | quests.stepExec | enabled | 2026-11-26 | 2026-12-03 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
 | merc.rehireRatio | dark | 2026-12-02 | 2026-12-05 | go test ./internal/merc ./internal/town green; a hire actor that waits for the hire line (not the Resurrect line) is wired and shown in a sandbox run; sandbox Sorceress run at clvl 14+: fewer merc revive lines, new merc: hired lines priced 285 to 442, no death-spiral, writes after start: 0 |
 | boss.retreat | dark | 2026-12-03 | 2026-12-06 | arena sweep kill rate with retreat on >= off and no safety cancels while staged |
@@ -36,7 +35,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 206 | 119 | 3 | 4 | 60 | 0 | 20 | 58% | 2026-12-05 | 35 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| (none) no milestone | 209 | 119 | 2 | 4 | 65 | 0 | 19 | 57% | 2026-12-05 | 36 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
 | m-23 Lab ops and tooling | 20 | 17 | 0 | 0 | 0 | 0 | 3 | 85% | 2026-12-05 | 5 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-1812 wintestsci |
 | m-25 Fidelity gates | 25 | 16 | 0 | 0 | 1 | 0 | 1 | 64% | 2026-12-05 | 7 | TASK-216 ready-audit |
 | m-6 Combat loadout | 45 | 32 | 2 | 1 | 3 | 0 | 7 | 71% | 2026-12-04 | 27 | TASK-1714 necroarena, TASK-1658 sorcstatic, TASK-1661 respecdriver |
