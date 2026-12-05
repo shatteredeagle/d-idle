@@ -225,6 +225,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 342b261b1 12-05 16:28 `Merge agent/decompwork: Merge branch 'main' into decompwork` (decompwork)
+- 42ea71728 12-05 16:25 `Merge branch 'main' into decompwork` (-)
 - 6cbded25b 12-05 16:25 `Merge agent/backlogcfg: Merge branch 'main' into backlogcfg` (backlogcfg)
 - 6fbf832ba 12-05 16:22 `Merge branch 'main' into backlogcfg` (-)
 - dff61f841 12-05 16:18 `Merge agent/tracedetect: Merge branch 'main' into tracedetect` (tracedetect)
@@ -233,6 +235,4 @@
 - 0c46b1faf 12-05 16:17 `Merge agent/trayquit: Merge branch 'main' into trayquit` (trayquit)
 - 8d8f40d77 12-05 16:12 `Merge branch 'main' into tracedetect` (-)
 - 2944c7d55 12-05 16:12 `Merge branch 'main' into wintestsci` (-)
-- 1bb2b54e9 12-05 16:12 `Merge branch 'main' into necroready3` (-)
-- 634a7de02 12-05 16:12 `Merge branch 'main' into trayquit` (-)
 <!-- statusgen:end -->
