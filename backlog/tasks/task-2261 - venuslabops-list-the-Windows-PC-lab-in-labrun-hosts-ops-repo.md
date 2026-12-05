@@ -28,7 +28,7 @@ controls: "not a measuring card; TODO before any run"
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: tools/labvenus.sh does its own mirror and detach because the PC is not a labrun host. Done when: either labrun hosts lists it (ops repo change, owner merges) or the doc says why not.
+Why: tools/labwin.sh does its own mirror and detach because the PC is not a labrun host. Done when: either labrun hosts lists it (ops repo change, owner merges) or the doc says why not.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

@@ -1,9 +1,9 @@
-# Owner watchdog for one lab job on the Windows PC (card venuslab). Started detached by tools/labvenus.sh (a CIM process, so it outlives the
-# ssh session). Every 60 s it runs capacity-venus.ps1; after two busy answers in a row it stops the job (agentreap of the job's process
+# Owner watchdog for one lab job on the Windows PC (card venuslab). Started detached by tools/labwin.sh (a CIM process, so it outlives the
+# ssh session). Every 60 s it runs capacity-winpc.ps1; after two busy answers in a row it stops the job (agentreap of the job's process
 # group inside the distro) and notes it in the job's RUN.txt. It ends when the job has written its `rc` line, or after MaxSecs.
 param([string]$Job, [string]$Distro, [string]$User, [string]$Dir, [int]$MaxSecs = 30000)
 $ErrorActionPreference = 'SilentlyContinue'
-$guard = Join-Path $Dir 'capacity-venus.ps1'
+$guard = Join-Path $Dir 'capacity-winpc.ps1'
 $log = Join-Path $Dir "watch-$Job.log"
 $t0 = Get-Date; $bad = 0
 function InDistro($cmd) { & wsl.exe -d $Distro -u $User -e bash -c $cmd 2>&1 }
