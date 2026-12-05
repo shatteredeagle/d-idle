@@ -101,3 +101,13 @@ time=2026-12-05T10:00:01.000-05:00 level=INFO msg=journal ev=engage code=preempt
 		t.Errorf("potions = %d, want 1", c[DPotions])
 	}
 }
+
+// The pack-full line and the pickup summary of the same drop count once.
+func TestLootCountedOnce(t *testing.T) {
+	r, _ := Analyze(strings.NewReader(`time=2026-12-05T10:00:00.000-05:00 level=INFO msg="loot: pack full, item left on the ground" item=x
+time=2026-12-05T10:00:00.500-05:00 level=INFO msg="loot: 1 seen, picked 0, skipped 1 (1x no room), gold +0"
+`), Default())
+	if c := counts(r); c[DLoot] != 1 {
+		t.Errorf("loot = %d, want 1", c[DLoot])
+	}
+}

@@ -17,6 +17,8 @@ no_milestone: "prior art follow-up from priorartother; the coordinator picks the
 branch: agent/tracedetect
 lane: next
 verified: U
+evidence: "go test -p 1 ./internal/tracedetect ./cmd/d2why; d2why -detect over 26 Sorceress runs and the Neo Paladin run log (read-only, offline)"
+result: "d2why -detect (internal/tracedetect, Go, replaces the planned Python script): 7 detectors with a verdict line each, phase table, -json, exit 0. Over the Neo Paladin log: nested 4, pinned 5 (65 s), loot left 8, a 36240 s stay in Returning to town; over 26 Sorceress runs: nested 36 episodes (depth up to 90), pinned 49 records (6377 s), casts with no effect 61. Findings and cards 2240 to 2243 in docs/probes/trace-detectors-2026-12-05.md. Not verified: boss_not_attacked on a real log (no boss in the logs read), mana potion waste. No bot log line was added."
 owns:
   - "internal/tracedetect/"
   - "cmd/d2why/"
@@ -34,7 +36,7 @@ Why: the jcageman Trace tool names detectors that find waste in recorded games (
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Detectors with one positive and one clean golden excerpt each
-- [ ] #2 Report over one real log, numbers pasted in the result
-- [ ] #3 No private hostnames or home paths in output
+- [x] #1 Detectors with one positive and one clean golden excerpt each
+- [x] #2 Report over one real log, numbers pasted in the result
+- [x] #3 No private hostnames or home paths in output
 <!-- AC:END -->

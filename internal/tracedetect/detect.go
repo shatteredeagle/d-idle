@@ -88,8 +88,13 @@ type analyzer struct {
 	zero     []time.Time // times of fight.tick records with 0 ticks
 	inNest   bool
 	nestPrev time.Time
+	packFull time.Time
 	depth    int // fights started and not yet ended
 	depthAt  time.Time
+	nestIdx  int // index in Findings of the open nesting episode, -1 when none
+	nestMax  int
+	pinIdx   int // the last pinned fight record's finding, to fold a stack of them into one episode
+	pinAt    time.Time
 	sawDrink bool // the log has engage drink lines, so the fight summary is not counted again
 }
 
@@ -100,7 +105,7 @@ var (
 
 // Analyze reads one log.
 func Analyze(r io.Reader, cfg Config) (Report, error) {
-	a := &analyzer{cfg: cfg, tier: map[string]string{}, counts: map[string]int{}, secs: map[string]float64{}, phases: map[string]*Phase{}}
+	a := &analyzer{nestIdx: -1, cfg: cfg, tier: map[string]string{}, counts: map[string]int{}, secs: map[string]float64{}, phases: map[string]*Phase{}}
 	sc := bufio.NewScanner(r)
 	sc.Buffer(make([]byte, 1<<20), 16<<20)
 	for sc.Scan() {
@@ -137,8 +142,8 @@ func (a *analyzer) feed(e Event) {
 	}
 	switch e.Msg {
 	case "combat fight":
-		if n := e.Int("potions"); n > 0 && !a.sawDrink && e.Int("minlife") >= a.cfg.WasteLifePct {
-			a.add(DPotions, e.T, 0, "%d potion(s) in a fight that never fell below %d%% life (damage %d)", n, e.Int("minlife"), e.Int("damage"))
+		if n := e.Int("potions"); n > 0 && !a.sawDrink && e.Int("minlife") >= a.cfg.WasteLifePct && manaOK(e) {
+			a.add(DPotions, e.T, 0, "%d potion(s) in a fight that never fell below %d%% life (damage %d, mana %d%% after)", n, e.Int("minlife"), e.Int("damage"), e.Int("mana"))
 			a.counts[DPotions] += n - 1
 		}
 	case "potion: pack drink":
@@ -154,6 +159,7 @@ func (a *analyzer) feed(e Event) {
 	case "invariant: a nested fight was refused":
 		a.add(DNested, e.T, 0, "nested fight refused at depth %s (refused %s)", e.KV["depth"], e.KV["refused"])
 	case "loot: pack full, item left on the ground":
+		a.packFull = e.T
 		a.add(DLoot, e.T, 0, "pack full, left %s", e.KV["item"])
 	case "loot deferred: hostiles still in reach after the clear":
 		a.add(DLoot, e.T, 0, "pickup deferred, hostiles in reach")
@@ -167,7 +173,7 @@ func (a *analyzer) feed(e Event) {
 				a.add(DPotions, e.T, 0, "guard drank %s at %d%% life", m[1], pct)
 			}
 		} else if strings.HasPrefix(e.Msg, "loot: ") && strings.Contains(e.Msg, " seen, picked ") {
-			if m := noRoom.FindStringSubmatch(e.Msg); m != nil {
+			if m := noRoom.FindStringSubmatch(e.Msg); m != nil && e.T.Sub(a.packFull) > 5*time.Second { // else the pack-full line already counted it
 				n, _ := strconv.Atoi(m[1])
 				a.add(DLoot, e.T, 0, "%d item(s) skipped, no room", n)
 				a.counts[DLoot] += n - 1
@@ -187,11 +193,20 @@ func (a *analyzer) journal(e Event) {
 			a.depth++
 			a.depthAt = e.T
 			if a.depth >= 2 {
-				a.add(DNested, e.T, 0, "fight %s started inside a fight (depth %d)", e.KV["fight"], a.depth)
+				if a.nestIdx < 0 {
+					a.add(DNested, e.T, 0, "")
+					a.nestIdx, a.nestMax = len(a.rep.Findings)-1, 0
+				}
+				a.nestMax = max(a.nestMax, a.depth)
+				a.rep.Findings[a.nestIdx].Detail = fmt.Sprintf("a fight started inside a fight, depth up to %d (from fight %s)", a.nestMax, e.KV["fight"])
 			}
 		} else if e.KV["phase"] == "end" {
-			a.rep.FightSec += e.Float("dur") / 1000
-			a.depth = max(a.depth-1, 0)
+			if a.depth <= 1 { // nested records overlap their outer fight; count the outermost only
+				a.rep.FightSec += e.Float("dur") / 1000
+			}
+			if a.depth = max(a.depth-1, 0); a.depth < 2 {
+				a.nestIdx = -1
+			}
 		}
 	case "engage":
 		id := e.KV["id"]
@@ -229,8 +244,20 @@ func (a *analyzer) journal(e Event) {
 func (a *analyzer) tick(e Event) {
 	sec := e.Float("sec")
 	if e.Int("attacks") == 0 && sec >= a.cfg.PinIdle.Seconds() && e.Int("maxHostiles") > 0 {
+		if a.pinIdx > 0 && e.T.Sub(a.pinAt) <= a.cfg.NestWindow { // a stack of records ending together is one episode
+			f := &a.rep.Findings[a.pinIdx-1]
+			if sec > f.Secs {
+				a.secs[DPinned] += sec - f.Secs
+				f.Secs = sec
+				f.Detail = fmt.Sprintf("fight of %.0fs with 0 attacks, %d hostiles at most (ticks %d, end %s), a stack of nested records", sec, e.Int("maxHostiles"), e.Int("ticks"), e.KV["end"])
+			}
+			a.pinAt = e.T
+			goto nest
+		}
+		a.pinIdx, a.pinAt = len(a.rep.Findings)+1, e.T
 		a.add(DPinned, e.T, sec, "fight of %.0fs with 0 attacks, %d hostiles at most (ticks %d, end %s)", sec, e.Int("maxHostiles"), e.Int("ticks"), e.KV["end"])
 	}
+nest:
 	if e.Int("ticks") != 0 {
 		return
 	}
@@ -312,7 +339,7 @@ func (a *analyzer) verdict(d string) Verdict {
 	case DPotions:
 		v.Line = pick(v.Count, "no potion drunk above the life threshold", "%[1]d potion(s) drunk at or above the waste threshold")
 	case DBoss:
-		v.Line = pick(v.Count, "no boss idle in reach", "%[1]d time(s) a live boss in reach was not attacked, %[2].0fs in all")
+		v.Line = pick(v.Count, "no boss idle in reach", "%[1]d time(s) a live boss in reach was not attacked, %.0[2]fs in all")
 	case DNothing:
 		v.Line = pick(v.Count, "no cast or attack that hit nothing", "%[1]d cast(s) or attack(s) with no effect or no target")
 	case DLoot:
@@ -320,7 +347,7 @@ func (a *analyzer) verdict(d string) Verdict {
 	case DNested:
 		v.Line = pick(v.Count, "no nested fight or late tick", "%[1]d nested-fight or late-tick event(s)")
 	case DPinned:
-		v.Line = pick(v.Count, "no pinned time", "%[1]d pinned episode(s), %[2].0fs without a swing")
+		v.Line = pick(v.Count, "no pinned time", "%[1]d pinned episode(s), %.0[2]fs without a swing")
 	}
 	if v.Count > 0 && strings.Count(v.Line, "%") > 0 {
 		v.Line = fmt.Sprintf(v.Line, v.Count, v.Secs)
@@ -389,15 +416,26 @@ func Render(w io.Writer, r Report, perDetector int) {
 			fmt.Fprintf(w, "%-14s %8.0f %6d %8.0f  %s\n", p.State, p.Secs, p.Visits, p.MaxSecs, p.MaxWhat)
 		}
 	}
-	shown := map[string]int{}
-	for _, f := range r.Findings {
-		if shown[f.Detector] == perDetector {
-			continue
+	for _, d := range order {
+		n := 0
+		for _, f := range r.Findings {
+			if f.Detector != d {
+				continue
+			}
+			if n == 0 {
+				fmt.Fprintf(w, "\n%s:\n", d)
+			}
+			if n++; n > perDetector {
+				break
+			}
+			fmt.Fprintf(w, "  %s  %s\n", f.At.Format("15:04:05.0"), f.Detail)
 		}
-		if shown[f.Detector] == 0 {
-			fmt.Fprintf(w, "\n%s:\n", f.Detector)
-		}
-		shown[f.Detector]++
-		fmt.Fprintf(w, "  %s  %s\n", f.At.Format("15:04:05.0"), f.Detail)
 	}
+}
+
+// manaOK says the potion in a fight summary was not a mana potion: the summary counts both kinds, so a drink at high
+// life is only called a waste when mana ended high too (a heuristic, U), or when the line has no mana field.
+func manaOK(e Event) bool {
+	_, has := e.KV["mana"]
+	return !has || e.Int("mana") >= 50
 }
