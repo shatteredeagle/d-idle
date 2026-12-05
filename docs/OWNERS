@@ -182,6 +182,7 @@ data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/resume.json  credit-runner  navsweep
 data/seeds/heldout.json  credit-runner  arenagates
 data/seeds/heldout.json  credit-runner  sweepnight
+data/seeds/heldout.json  live-agent  dlmana2
 data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
@@ -238,6 +239,7 @@ docs/probes/engagement-tune-2026-12-04.md  live-agent  engagetune
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
+docs/probes/mana-kit-fit-2026-12-04.md  live-agent  dlmana2
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
 docs/probes/ready-audit.md  live-agent  ready-audit
@@ -285,6 +287,7 @@ internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/invariants.go  credit-runner  thrashfix
 internal/bot/invariants_test.go  credit-runner  thrashfix
 internal/bot/loop.go  credit-runner  navbot
+internal/bot/manakitfit_test.go  live-agent  dlmana2
 internal/bot/plan.go  live-agent  sorcfields
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/respec.go  credit-runner  respecdriver
@@ -293,6 +296,7 @@ internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/routeguard.go  credit-runner  towerguard
+internal/bot/routeguard.go  live-agent  dlmana2
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  cainfix4
 internal/combat/  credit-runner  dlv-cleanup
@@ -376,6 +380,7 @@ tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagetune
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/golden/setup-banked.tsv  live-agent  dlmana2
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
@@ -401,8 +406,10 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
+tools/provingground/scenarios/manakitfit.json  live-agent  dlmana2
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
+tools/provingground/scenarios/tiers.json  live-agent  dlmana2
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight

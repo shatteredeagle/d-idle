@@ -116,6 +116,7 @@
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
+| dlmana2 | proposed | - | `docs/probes/mana-kit-fit-2026-12-04.md`<br>`tools/provingground/scenarios/manakitfit.json`<br>`data/seeds/heldout.json`<br>`tools/provingground/scenarios/tiers.json`<br>`internal/bot/routeguard.go`<br>`internal/bot/manakitfit_test.go`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
@@ -212,6 +213,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3670de497 12-04 22:59 `Merge agent/dlmana: Merge branch 'main' into dlmana2` (dlmana)
+- 257c84034 12-04 22:57 `Merge branch 'main' into dlmana2` (-)
 - 9a899bef7 12-04 22:55 `Merge agent/releasepath: Merge remote-tracking branch 'origin/main' into agent/releasepath` (releasepath)
 - 5339ef308 12-04 22:51 `Merge remote-tracking branch 'origin/main' into agent/releasepath` (-)
 - 474ff70ba 12-04 22:46 `Merge agent/sweepnight: Merge branch 'main' into sweepnight` (sweepnight)
@@ -220,6 +223,4 @@
 - b78816ec2 12-04 22:42 `Merge branch 'main' into macapp` (-)
 - 019d31a7a 12-04 22:37 `Merge origin/main into sweepnight (heldout.json: keep both)` (-)
 - 40cdb4e3c 12-04 22:35 `Merge agent/arenagates: arenagates: drop the second lab path` (arenagates)
-- de524e00d 12-04 22:19 `Merge remote-tracking branch 'origin/main' into agent/arenagates` (-)
-- 8e235a6b9 12-04 22:15 `Merge origin/main into arenagates (setup-played.tsv regenerated)` (-)
 <!-- statusgen:end -->
