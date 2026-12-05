@@ -3,7 +3,7 @@ id: TASK-1803
 title: 'appfresh: the app refreshes its working copy when the BUILD stamp differs'
 status: Verify
 assignee:
-  - claude
+  - credit-runner
 created_date: '2026-12-05T12:00:00Z'
 updated_date: '2026-12-05T12:00:00Z'
 labels:
