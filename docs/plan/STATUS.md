@@ -118,7 +118,6 @@
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
-| mactray | in-progress | - | `cmd/didleapp/main.go`<br>`cmd/didleapp/menubar.go`<br>`cmd/didleapp/menubar_test.go`<br>`cmd/didlebundle/tray_darwin.go`<br>`cmd/didlebundle/tray_other.go`<br>`cmd/didlebundle/tray.go`<br>`cmd/didlebundle/tray_linux_test.go`<br>`cmd/didlebundle/tray_test.go`<br>`release/macos/menubar/main.swift`<br>`tools/macapp.sh`<br>`tools/macapp_test.sh`<br>`.github/workflows/didle-release.yml`<br>`docs/research/mac-menubar-2026-12-05.md`<br>`docs/probes/mac-menubar-2026-12-05.md` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
