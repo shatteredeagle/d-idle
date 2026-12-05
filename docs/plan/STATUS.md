@@ -206,6 +206,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a739acb55 12-04 19:19 `Merge agent/fidstatic: Merge remote-tracking branch 'origin/main' into agent/fidstatic` (fidstatic)
+- 30810848c 12-04 19:15 `Merge remote-tracking branch 'origin/main' into agent/fidstatic` (-)
 - cb97e2730 12-04 19:15 `Merge agent/necroready: Merge remote-tracking branch 'origin/main' into agent/necroready` (necroready)
 - 752336a47 12-04 19:10 `Merge remote-tracking branch 'origin/main' into agent/necroready` (-)
 - 853747b51 12-04 19:05 `Merge agent/engagetune: Merge remote-tracking branch 'origin/main' into agent/engagetune` (engagetune)
@@ -214,6 +216,4 @@
 - 1a773db28 12-04 18:47 `Merge branch 'main' into engagefix` (-)
 - 9ed9bea17 12-04 18:46 `Merge remote-tracking branch 'origin/main' into agent/engagefix` (-)
 - 897d1f9dd 12-04 18:35 `Merge agent/respecword: Merge remote-tracking branch 'origin/main' into agent/respecword` (respecword)
-- 68df22f6b 12-04 18:31 `Merge remote-tracking branch 'origin/main' into agent/respecword` (-)
-- a0dfee195 12-04 18:24 `Merge origin/main into engagefix (heldout.json: keep both seed blocks)` (-)
 <!-- statusgen:end -->
