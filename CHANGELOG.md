@@ -8,6 +8,28 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into backlogcfg <!--sg:agent/backlogcfg-->
+- Merge branch 'main' into tracedetect <!--sg:agent/tracedetect-->
+- Merge branch 'main' into wintestsci <!--sg:agent/wintests2-->
+- Merge branch 'main' into necroready3 <!--sg:agent/necroready3-->
+- Merge branch 'main' into trayquit <!--sg:agent/trayquit-->
+- Merge branch 'main' into priorartround2 <!--sg:agent/priorartround2-->
+- Merge branch 'main' into respecmerc <!--sg:agent/respecmerc-->
+- Merge branch 'main' into townbuy <!--sg:agent/townbuy-->
+- Merge branch 'main' into gearscore <!--sg:agent/gearscore-->
+- hookfix: tools scripts find the repo root from their own path <!--sg:agent/hookfix-->
+- cardfix189x: fill evidence and verified of tasks 1891 to 1893 <!--sg:agent/cardfix189x-->
+- Merge branch 'main' into nestfight <!--sg:agent/nestfight-->
+- Merge main into ciflow <!--sg:agent/ciflow-->
+- Merge branch 'main' into priorartkolbot <!--sg:agent/cardfix2020-->
+- Merge branch 'main' into bossdrink <!--sg:agent/bossdrink-->
+- Merge branch 'main' into priorartcommunity <!--sg:agent/priorartcommunity-->
+- Merge branch 'main' into kolbotskills <!--sg:agent/skillscaffold-->
+- Merge branch 'main' into priorartengine <!--sg:agent/priorartengine-->
+- Merge branch 'main' into priorartkolbot <!--sg:agent/priorartkolbot-->
+- Merge branch 'main' into priorartother <!--sg:agent/priorartother-->
+- Merge branch 'main' into priorartaudit <!--sg:agent/priorartaudit-->
+- Merge branch 'main' into sololeveling <!--sg:agent/sololeveling-->
 - Merge remote-tracking branch 'origin/main' into agent/macnotify <!--sg:agent/macnotify-->
 - Merge remote-tracking branch 'origin/main' into agent/neoincident <!--sg:agent/neoincident-->
 - Merge branch 'main' into act2matrix <!--sg:agent/act2matrix-->

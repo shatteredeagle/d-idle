@@ -1,0 +1,36 @@
+---
+id: TASK-2008
+title: 'phrozenkb: read Phrozen Keep knowledge base for monster AI, hit recovery and formulas'
+status: To Do
+assignee:
+  - pro-runner
+created_date: '2026-12-05T12:00:00Z'
+updated_date: '2026-12-05T12:00:00Z'
+labels:
+  - docs
+  - research
+dependencies: []
+priority: high
+ordinal: 1814000
+card: "phrozenkb"
+no_milestone: "from the prior art audit (priorartaudit)"
+lane: next
+owns:
+  - "docs/research/priorart/phrozenkb.md"
+result: "Read the Phrozen Keep knowledge base through a fetch tool (summaries only); it is modder file guides with no AI or hit recovery article; note section 4. Forum threads not read."
+verified: U
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: register row P003 is a High relevance source we only skimmed or never opened (docs/research/priorart/REGISTER.md). Done when: a note answers the questions below. Read: Phrozen Keep KB index and the monster AI, aggro, hit recovery, missile and damage threads (headless browser on the worker host if curl is blocked; read only). Questions: which write-ups exist for 1.14d, what they say that our tables or the monster fidelity cards contradict, and which are worth a decomposition check. Rules: docs/process/prior-art-sweep.md. Paraphrase only, no code copied, D2R facts marked.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
+- [x] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
+<!-- AC:END -->

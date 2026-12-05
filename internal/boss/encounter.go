@@ -50,6 +50,8 @@ type Encounter struct {
 	// ChickenPct is the fighter's leave-game line for this fight, distinct from combat.chickenPct. It applies only while
 	// a staging portal is open, so leaving the game stays the last resort.
 	ChickenPct int `json:"chickenPct"`
+	// DrinkPct, when above 0, replaces the script's healing drink line (life percent) for this row; the knob boss.drinkPct wins over it.
+	DrinkPct int `json:"drinkPct,omitempty"`
 	// SliceMs shortens the Attack slice so the retreat line is read often enough (one Andariel hit is 17 to 28 percent
 	// of a clvl 11 to 20 hero's life, V review G1 arithmetic).
 	SliceMs int `json:"sliceMs"`
@@ -82,6 +84,13 @@ type Encounter struct {
 	CrowdRetreatPct int `json:"crowdRetreatPct,omitempty"`
 	ClearSliceMs    int `json:"clearSliceMs,omitempty"`
 	MaxTopUps       int `json:"maxTopUps,omitempty"`
+	// Cure potions per boss (card bosscure, community sweep 2026-12-05 A28: guides carry 3 to 5 antidotes and drink one on arrival).
+	// PreAntidotes is how many are drunk before the first attack (0 = the script's own single drink); CarryAntidotes is the stock
+	// the town visits buy before the pull (0 = the gate's own count). The game adds 30 s per drink and the resist does not stack
+	// (V read, docs/probes/drink-thresholds-2026-12-05.md), so more than one drink only lengthens the window. Read for any enabled
+	// row, with the retreat tactic on or off.
+	PreAntidotes   int `json:"preAntidotes,omitempty"`
+	CarryAntidotes int `json:"carryAntidotes,omitempty"`
 }
 
 // retreatLine is the life percent under which the hero retreats now: the row's line, raised to the crowd line while a crowd
@@ -158,6 +167,9 @@ func (e Encounter) Validate() error {
 	case "", "none":
 	default:
 		return fmt.Errorf("encounter %s: kite %q (want none or empty)", e.Boss, e.Kite)
+	}
+	if e.PreAntidotes < 0 || e.PreAntidotes > 9 || e.CarryAntidotes < 0 || e.CarryAntidotes > 12 || e.PreAntidotes > e.CarryAntidotes && e.CarryAntidotes > 0 {
+		return fmt.Errorf("encounter %s: preAntidotes %d / carryAntidotes %d out of range", e.Boss, e.PreAntidotes, e.CarryAntidotes)
 	}
 	if !e.Enabled {
 		return nil
@@ -263,6 +275,16 @@ func pickEncounter(boss string, h Hero) (Encounter, bool, error) {
 		}
 	}
 	return best, bestN >= 0, nil
+}
+
+// CureFor returns the antidotes the picked enabled row of the boss drinks before the pull and the stock the town buys for it;
+// ok is false without an enabled row (the caller keeps its own default, never a class guess).
+func CureFor(bossName string, h Hero) (pre, carry int, ok bool) {
+	e, found, err := pickEncounter(bossName, h)
+	if err != nil || !found || !e.Enabled || (e.PreAntidotes == 0 && e.CarryAntidotes == 0) {
+		return 0, 0, false
+	}
+	return e.PreAntidotes, e.CarryAntidotes, true
 }
 
 // RetreatOn reports whether the staged retreat runs for the boss and hero: the picked row is enabled and either the knob

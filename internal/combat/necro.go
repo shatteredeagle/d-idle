@@ -165,7 +165,19 @@ func (f *Fighter) armyStands(snap *d2.Snapshot) bool {
 
 // wantMinions is how many of a kind we try to hold: the skill level up to the rule's Max (U: skills.txt params were
 // not read); the real cap is found by evidence (capSeen), so a high wish only costs one probe cast.
-func wantMinions(r SummonRule, level int) int { return min(level, r.Max) }
+func wantMinions(r SummonRule, level int) int { return wishFor(r.Curve, level, r.Max) }
+
+// wishFor is the wanted minion count at a skill level: the curve, bounded by max. "" is one per level; "step3" is one
+// per level below 4, then level/3 + 2 (S: Kolbot SkillData.js:402 and 480, the game's own Raise Skeleton count).
+func wishFor(curve string, level, max int) int {
+	n := level
+	if curve == "step3" && level >= 4 {
+		n = level/3 + 2
+	}
+	return min(n, max)
+}
+
+func validCurve(c string) bool { return c == "" || c == "step3" }
 
 // Of is the census count of a summon rule kind.
 func (m Minions) Of(kind string) int {

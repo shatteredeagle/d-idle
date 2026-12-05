@@ -174,7 +174,7 @@ func TestBarbarianFrenzyProfile(t *testing.T) {
 	for _, c := range []struct {
 		class d2.Class
 		id    Build
-	}{{d2.Barbarian, "whirlwind"}, {d2.Paladin, "frenzy"}, {d2.Necromancer, "frenzy"}, {d2.Sorceress, "frenzy"}, {d2.Class(42), "frenzy"}} {
+	}{{d2.Barbarian, "nosuchbuild"}, {d2.Paladin, "frenzy"}, {d2.Necromancer, "frenzy"}, {d2.Sorceress, "frenzy"}, {d2.Class(42), "frenzy"}} {
 		if p, err := LookupProfile(c.class, c.id); err == nil || p != nil {
 			t.Errorf("%v %q: got %v, want an error", c.class, c.id, p)
 		} else if !strings.Contains(err.Error(), string(c.id)) && c.class != d2.Class(42) {

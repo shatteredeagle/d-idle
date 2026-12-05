@@ -103,12 +103,12 @@ func sweepCoverageMD(args []string, w io.Writer) error {
 	return os.WriteFile(*out, []byte(md), 0o644)
 }
 
-// sweepSeeds reads the registered regression seeds (data/seeds/heldout.json key `sweeps`).
+// sweepSeeds reads the registered regression seeds (key `sweeps` of data/seeds/heldout.json or a file in data/seeds/heldout.d/).
 func sweepSeeds(path string) ([]int64, error) {
-	b, err := os.ReadFile(path)
-	if err != nil {
+	if _, err := os.Stat(path); err != nil {
 		return nil, err
 	}
+	b := scenario.ReadRegister(path)
 	var f struct {
 		Sweeps struct {
 			Seeds []int64 `json:"seeds"`

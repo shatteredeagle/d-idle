@@ -51,6 +51,14 @@ def yaml_value(v):
     return v if plain else dq(v)
 
 
+# `backlog task create` runs `git log -- backlog` for every local and remote branch (config.yml check_active_branches and
+# remote_operations) to find the next free id: with hundreds of branches that takes minutes, which looked like a hang.
+CREATE_TIMEOUT = 240
+CREATE_HANG = (f"new_task.py: `backlog task create` did not finish in {CREATE_TIMEOUT} s. Cause: the CLI scans every branch for task ids "
+               "(backlog/config.yml check_active_branches, remote_operations). Prune old branches (git branch -D merged agent/*), or hand-write "
+               "the card from backlog/tasks/task-1623*.md with a free id.\n")
+
+
 BRANCH = re.compile(r"agent/[A-Za-z0-9._-]+")
 
 
@@ -236,7 +244,11 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         cmd += ["--ac", x]
     cmd += ["--priority", a.priority]
     cmd += ["-d", a.description or "Why: TODO. Done when: TODO."]
-    r = run(cmd, capture_output=True, text=True)
+    try:
+        r = run(cmd, capture_output=True, text=True, timeout=CREATE_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        sys.stderr.write(CREATE_HANG)
+        return 1
     if r.returncode != 0:
         sys.stderr.write(r.stdout + r.stderr)
         return 1

@@ -119,3 +119,28 @@ func TestManaBurnIgnoresOwnCasting(t *testing.T) {
 		mana = 70
 	}
 }
+
+// Card antidotestack: with the knob combat.antidoteNormal the Normal hero drinks an antidote on the poison state like Hell;
+// Hell is unchanged and Nightmare keeps its own rule (none).
+func TestAntidoteNeededNormal(t *testing.T) {
+	h := HellCtx{Poisoned: true, Antidotes: 2, PoisonRes: 0}
+	for _, c := range []struct {
+		d    d2.Difficulty
+		on   bool
+		ctx  HellCtx
+		want bool
+	}{
+		{d2.Normal, false, h, false},
+		{d2.Normal, true, h, true},
+		{d2.Normal, true, HellCtx{Poisoned: true, Antidotes: 0}, false},
+		{d2.Normal, true, HellCtx{Poisoned: false, Antidotes: 2}, false},
+		{d2.Normal, true, HellCtx{Poisoned: true, Antidotes: 2, PoisonRes: AntidoteResist}, false},
+		{d2.Nightmare, true, h, false},
+		{d2.Hell, false, h, true},
+		{d2.Hell, true, h, true},
+	} {
+		if got := AntidoteNeededOn(c.d, c.ctx, c.on); got != c.want {
+			t.Errorf("%v on=%v %+v: %v, want %v", c.d, c.on, c.ctx, got, c.want)
+		}
+	}
+}
