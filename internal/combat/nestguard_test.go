@@ -104,37 +104,50 @@ func TestRetreatWalkDoesNotNestAFight(t *testing.T) {
 	}
 }
 
-// A fight that runs on the Fighter refuses a nested Clear and Kill at once (depth stays 1) and counts the refusal.
-func TestNestedClearAndKillAreRefused(t *testing.T) {
+// A fight may yield into one nested fight (a walk of the fight stalls on its pack) that never retreats; a third level, and any
+// Clear or Kill while a retreat step walks, is refused at once and counted.
+func TestNestedFightDepthIsBounded(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		h := newHarness(t)
 		h.s.class = class
-		h.s.addMon(10, clsFallen, 104, 100, 400, 1, 3)
-		var inner ClearResult
-		var innerErr, killErr error
-		var depthIn int
-		h.s.onCast = func() {
-			if depthIn == 0 {
-				depthIn = h.f.FightDepth()
-				inner, innerErr = h.f.Clear(context.Background(), ClearOpts{Timeout: time.Second})
+		h.s.addMon(10, clsFallen, 140, 100, 400, 1, 0) // far and still: the fight walks to it
+		var maxDepth int
+		var killErr error
+		var tried1, tried2 bool
+		hook := func() {
+			d := h.f.FightDepth()
+			maxDepth = max(maxDepth, d)
+			switch {
+			case d == 1 && !tried1:
+				tried1 = true
+				_, _ = h.f.Clear(context.Background(), ClearOpts{Timeout: time.Second, Yield: true})
+			case d == 2 && !tried2:
+				tried2 = true
+				if r, err := h.f.Clear(context.Background(), ClearOpts{Timeout: time.Second}); err != nil || r.Elapsed != 0 {
+					t.Errorf("%v: third level Clear = %+v, %v; want an empty result at once", class, r, err)
+				}
 				killErr = h.f.Kill(context.Background(), 10)
 			}
 		}
-		_, _ = h.f.Clear(context.Background(), ClearOpts{Timeout: 5 * time.Second})
-		if depthIn != 1 {
-			t.Fatalf("%v: depth inside a fight = %d, want 1", class, depthIn)
-		}
-		if innerErr != nil || inner.Kills != 0 || inner.Elapsed != 0 {
-			t.Fatalf("%v: nested Clear = %+v, %v; want an empty result at once", class, inner, innerErr)
+		h.f.mv = &hookMover{Mover: h.s, hook: hook}
+		_, _ = h.f.Clear(context.Background(), ClearOpts{Timeout: 8 * time.Second})
+		if maxDepth != 2 {
+			t.Fatalf("%v: deepest fight = %d, want 2", class, maxDepth)
 		}
 		if !errors.Is(killErr, ErrTargetGaveUp) {
-			t.Fatalf("%v: nested Kill = %v", class, killErr)
+			t.Fatalf("%v: third level Kill = %v", class, killErr)
 		}
 		if n := h.f.NestRefusals(); n != 2 {
 			t.Fatalf("%v: refusals = %d, want 2", class, n)
 		}
 		if h.f.FightDepth() != 0 {
 			t.Fatalf("%v: depth after the fight = %d", class, h.f.FightDepth())
+		}
+		// a retreat step walks: no fight inside it, whatever the depth
+		h.f.fightDepth.Store(1)
+		h.f.retreating.Store(true)
+		if r, err := h.f.Clear(context.Background(), ClearOpts{Timeout: time.Second}); err != nil || r.Elapsed != 0 || h.f.NestRefusals() != 3 {
+			t.Fatalf("%v: Clear inside a retreat walk = %+v, %v, refusals %d", class, r, err, h.f.NestRefusals())
 		}
 	}
 }
@@ -220,4 +233,15 @@ func TestNoRetreatWhilePotionCoolsAfterFailure(t *testing.T) {
 			t.Fatalf("%v: retreat offered again after a failed one with the potion cooling", class)
 		}
 	}
+}
+
+// hookMover runs hook before every walk, outside the sim's lock.
+type hookMover struct {
+	Mover
+	hook func()
+}
+
+func (m *hookMover) GoTo(ctx context.Context, p input.Point) error {
+	m.hook()
+	return m.Mover.GoTo(ctx, p)
 }

@@ -21,10 +21,19 @@ func (f *Fighter) FightDepth() int { return int(f.fightDepth.Load()) }
 // NestRefusals counts the Clear and Kill calls refused because a fight was already running. Safe from any goroutine.
 func (f *Fighter) NestRefusals() int64 { return f.nestRefused.Load() }
 
-// refuseNested reports (and logs) that a fight is running already: the call returns at once, the running fight goes on.
+// maxFightDepth is the deepest fight allowed: a walk of a fight that stalls on its pack may still yield into one nested
+// Clear (it lifts earlier ignore decisions; V arena rows: the approach walk of an ordinary fight yields 1 to 4 times per
+// run), but that fight never chooses the crowd retreat and never nests again.
+const maxFightDepth = 2
+
+// nestedFight reports that a Clear or Kill starting now would run inside a fight or a retreat walk: it must not retreat.
+func (f *Fighter) nestedFight() bool { return f.fightDepth.Load() > 0 || f.retreating.Load() }
+
+// refuseNested reports (and logs) that the call must not start a fight: one is running and either a retreat step walks
+// (no fight inside a retreat walk) or the nesting limit is reached. The running fight goes on.
 func (f *Fighter) refuseNested(what string) bool {
 	d := f.fightDepth.Load()
-	if d <= 0 {
+	if d <= 0 || (d < maxFightDepth && !f.retreating.Load()) {
 		return false
 	}
 	n := f.nestRefused.Add(1)

@@ -132,7 +132,7 @@ func (f *Fighter) Clear(ctx context.Context, o ClearOpts) (ClearResult, error) {
 	if err != nil {
 		return ClearResult{}, err
 	}
-	spec := fightSpec{radius: o.Radius, perUnit: time.Duration(t.MaxTargetSec) * time.Second, yield: o.Yield, interlude: o.Interlude, noRetreat: f.retreating.Load()}
+	spec := fightSpec{radius: o.Radius, perUnit: time.Duration(t.MaxTargetSec) * time.Second, yield: o.Yield, interlude: o.Interlude, noRetreat: f.nestedFight()}
 	if spec.radius <= 0 {
 		spec.radius = t.ClearRadius
 	}
@@ -176,7 +176,7 @@ func (f *Fighter) Kill(ctx context.Context, unitID uint32) error {
 	if err != nil {
 		return err
 	}
-	spec := fightSpec{only: unitID, radius: 1 << 20, perUnit: time.Duration(t.ClearMaxSec) * time.Second, noRetreat: f.retreating.Load()}
+	spec := fightSpec{only: unitID, radius: 1 << 20, perUnit: time.Duration(t.ClearMaxSec) * time.Second, noRetreat: f.nestedFight()}
 	spec.origin = input.Point{X: snap.Player.X, Y: snap.Player.Y}
 	spec.deadline = f.now().Add(spec.perUnit)
 	res, err := f.fight(ctx, spec, snap)
