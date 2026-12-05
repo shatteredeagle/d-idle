@@ -5,7 +5,7 @@
 # Ground setup golden files. Exit 0 clean, 1 when any check fails. No game, no network except `git fetch`.
 # Usage: tools/preflight-local.sh [--no-fetch] [--base REF]   (default base origin/main)
 set -u
-cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
+cd "$(dirname "$0")/.." || exit 2
 base=origin/main fetch=1
 while [ $# -gt 0 ]; do
 	case $1 in
