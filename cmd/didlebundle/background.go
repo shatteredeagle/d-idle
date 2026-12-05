@@ -1,11 +1,11 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 	"time"
 )
 
@@ -100,16 +100,24 @@ func cmdOpen(d deps, dataDir string) int {
 		fmt.Fprintf(d.Stderr, "didle: not running (%s); start it first\n", st.Summary)
 		return exitStopped
 	}
-	tok, _ := os.ReadFile(filepath.Join(dataDir, "watch.token"))
-	if strings.TrimSpace(string(tok)) == "" {
-		fmt.Fprintln(d.Stderr, "didle: the dashboard has no token yet (still starting); try again in a few seconds")
-		return exitStarting
-	}
 	if d.Open == nil {
 		fmt.Fprintln(d.Stderr, "didle: no way to open a browser here")
 		return exitFail
 	}
-	d.Open(DashboardURL(st.Dashboard, string(tok)))
+	// Running includes "starting": wait (bounded) for the token file, then for the server to answer, before opening.
+	tokFile := filepath.Join(dataDir, "watch.token")
+	read := func() string { b, _ := os.ReadFile(tokFile); return string(b) }
+	ctx, cancel := context.WithTimeout(context.Background(), openWaitMax)
+	defer cancel()
+	tok, ok := d.waitFor(ctx, read)
+	if !ok {
+		fmt.Fprintln(d.Stderr, "didle: the dashboard has no token yet (still starting); try again in a few seconds")
+		return exitStarting
+	}
+	if !d.openWhenUp(context.Background(), st.Dashboard, DashboardURL(st.Dashboard, tok), d.poll) {
+		fmt.Fprintln(d.Stderr, "didle: the dashboard did not answer within "+openWaitMax.String()+"; opened the page anyway, refresh it in a moment")
+		return exitOK
+	}
 	fmt.Fprintln(d.Stdout, "didle: opened the dashboard in your browser")
 	return exitOK
 }
