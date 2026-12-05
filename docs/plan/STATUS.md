@@ -112,7 +112,6 @@
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | engagetune | in-progress | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/commit_test.go`<br>`tools/provingground/engagement_stats.py`<br>`docs/probes/engagement-tune-2026-12-04.md` | - |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
-| necroneeds | in-progress | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go` | - |
 | necroarena | in-progress | - | `data/seeds/heldout.json`<br>`docs/probes/necromancer-compare-2026-12-05.md`<br>`docs/probes/necromancer-arena-2026-12.md` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
