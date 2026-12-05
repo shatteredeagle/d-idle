@@ -96,3 +96,20 @@ Reading (I):
 ## 5. Evidence
 
 Job ids and fetched runs are under the lab's run store of the Mac (7 days); the per-cell numbers above come from `tools/probes/palexp_metrics.py ARM=DIR` on the fetched jobs. Commands: see section 2 item 7 and the arm flags of item 6. Branch tip named in the card result.
+
+## 6. Round 2: arena life fixed, plain main, clvl 14 only (owner decision 2026-12-04)
+
+Thesis tested: a properly built clvl 14 Paladin can kill Andariel. **It does not hold: 0 of 8 in every arm.**
+
+| arm (seeds 640-647, one attempt each, runner judged) | kills of 8 | deaths (cells) | Andariel hurt below 50 percent | hero life at the pull (mean of first attacks on her) | retreat trips |
+|---|---|---|---|---|---|
+| A baseline (main default, `boss.behaviour` 1) | 0 | 2 | 0 of 8 (mean lowest life seen 78%) | 73% | 22 |
+| A/A (A again) | 0 | 3 | 0 of 8 (82%) | 72% | 17 |
+| C `combat.holyFireMinMonsters` 6 | 0 | 1 | 0 of 8 (76%) | 80% | 21 |
+| N no staging (`boss.behaviour` 0) | 0 | 3 | 0 of 8 (82%) | 69% | 15 |
+
+(V, `tools/probes/palexp_metrics.py` on the 32 fetched cells; per-cell values in the run store of the Mac lab, 7 days. The seeds were registered as `boss_behaviour_4` before any run; `writes after start: 0`, the `no_writes` assert held in all 32 cells. "Hurt" and "life at the pull" come from logged lines, so a short dip is missed (U). Zeal was 78 to 99 percent of the attacks on her.)
+
+- Life fix (V live): `grantLevelMana` now also adds `(level-1) x charstats LifePerLevel / 4` to max life (`debug stat 7`) and fills it; ledger in all 32 cells: `maximum life of clvl 14: 175 plus 26` and `maximum mana of clvl 14: 15 plus 19`; the state lines read `life 201/201` and `mana 34/34`. The grant runs after the second fill, because that fill read the old maximum (first live cell started at 175 of 201). Tests: `TestPrepGrantsTheManaOfTheLevel` now covers life (Paladin 8 quarter points, Sorceress 4) and failed to compile before.
+- Tree: plain main (bossbehaviour is merged there; the stairs-room ring clear `boss.holdRings` is not) plus my fixes; the round 1 cells ran with the ring clear, these do not.
+- Reading (I): with 201 life, 34 mana and Zeal in use the hero still never takes her below about 60 percent in any cell (lowest seen 62 percent). She is reached late and hurt (pull at about 73 percent life), the hero retreats 1 to 6 times and the 20 virtual minutes run out. Turning the staging off (N) changes nothing; the A/A differs from A by one death. The limit is not the hero's build at clvl 14 in this setup (T10 gear, Rogue merc) but how she is reached (door crowd, merc dying) and the gear: the thesis "a clvl 14 Paladin with the right life and mana kills her" is refuted for this kit and these behaviours. A kill needs either a stronger kit or the crowd handled; the earlier field-start duel kill (`boss-behaviour` section 4) had no crowd.
