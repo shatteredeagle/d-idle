@@ -1,7 +1,7 @@
 ---
 id: TASK-1901
 title: 'packbuffer: a pack buffer of potions separate from the belt (SoloLeveling idea)'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
@@ -22,6 +22,7 @@ owns:
   - "internal/resource/packbuffer_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-05 22:02'
 ---
 
 ## Description
