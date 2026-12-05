@@ -1,11 +1,11 @@
 ---
 id: TASK-1893
 title: 'stallwatch: scheduling-gap and nested-depth lines in the bot log'
-status: Queued
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
-updated_date: '2026-12-05 19:31'
+updated_date: '2026-12-05T19:40:00Z'
 labels:
   - bot
   - chore

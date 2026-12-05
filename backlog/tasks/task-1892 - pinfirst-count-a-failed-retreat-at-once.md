@@ -1,11 +1,11 @@
 ---
 id: TASK-1892
 title: 'pinfirst: count a failed retreat at once, drink before a second retreat'
-status: Queued
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
-updated_date: '2026-12-05 19:31'
+updated_date: '2026-12-05T19:40:00Z'
 labels:
   - bot
   - bug
