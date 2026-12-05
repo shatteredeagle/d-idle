@@ -12,7 +12,9 @@ set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
 export PATH=$PATH:/opt/go/bin:$HOME/.local/bin
 case " $* " in *" -dry-run "*) dry=1 ;; *) dry= ;; esac
-avail=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo)
+if [ "$(uname -s)" = Darwin ]; then # no /proc (card maclab): free + inactive + speculative pages from vm_stat
+	avail=$(vm_stat | awk '/page size of/{ps=$8} /^Pages (free|inactive|speculative):/{n+=$NF+0} END{print int(n*ps/1048576)}')
+else avail=$(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo); fi
 if [ -z "$dry" ] && [ "${avail:-0}" -lt "${PG_MIN_MB:-2500}" ]; then echo "provingground: only ${avail} MB available, need ${PG_MIN_MB:-2500}" >&2; exit 75; fi
 W=${PG_DIR:-/data/d2d-lab/provingground}; mkdir -p "$W/bin"
 go build -o "$W/bin/d2scenario" ./cmd/d2scenario || exit 1

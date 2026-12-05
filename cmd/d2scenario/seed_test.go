@@ -325,7 +325,7 @@ func TestApplySeedsGearTierClearsThePackFirst(t *testing.T) {
 		t.Run(class, func(t *testing.T) {
 			dir := t.TempDir()
 			g := &fakeGame{}
-			s := seedScenario(class, scenario.Pre{GearTier: class + "/T10", FromSave: "clvl-24"})
+			s := seedScenario(class, scenario.Pre{GearTier: class + "/T24", FromSave: "clvl-24"}) // T24: no stat move (T10 and T18 of the Sorceress move Energy to Strength)
 			su, err := scenario.BuildSetup(s, class, 11)
 			if err != nil {
 				t.Fatal(err)
@@ -375,5 +375,59 @@ func TestMoveStatKeepsTotal(t *testing.T) {
 				t.Fatal("moving more points than the stat holds must fail")
 			}
 		})
+	}
+}
+
+// Card vaultnowhere: tab_fill reads one real 1 by 1 item and stores copies of it, one per cell of Main and the plain tabs.
+func TestApplySeedsTabFill(t *testing.T) {
+	dir := t.TempDir()
+	g := &fakeGame{}
+	pre := scenario.Pre{Vault: &scenario.VaultSeed{TabFill: &scenario.TabFill{Code: "rin", Quality: 4, Count: scenario.TabFillMax}}}
+	su, err := scenario.BuildSetup(seedScenario("Sorceress", pre), "Sorceress", 3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := applySeeds(context.Background(), g, su, filepath.Join(dir, "l"), dir, chainStub, "PgTabs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(out.VaultIDs) != 1 || len(g.items) != 0 {
+		t.Fatalf("%d seed ids, hero carries %d; want 1, 0", len(out.VaultIDs), len(g.items))
+	}
+	if ok, fnd := vaultCheck(vault.HeroDir(filepath.Join(dir, "vaults"), "PgTabs")); !ok || len(fnd) != 0 {
+		t.Fatalf("vault check of the filled tabs: checked %v, findings %v", ok, fnd)
+	}
+	st, err := vault.Open(vault.HeroDir(filepath.Join(dir, "vaults"), "PgTabs"), "PgTabs", vault.Options{NoSync: true, Tabs: func() bool { return true }})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	for _, tab := range []string{"main", "t1", "t2", "t3"} {
+		o, err := st.Occupancy(tab)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if o.Used() != 96 {
+			t.Errorf("tab %s used %d cells, want 96", tab, o.Used())
+		}
+	}
+	if n := len(st.Dump()); n != scenario.TabFillMax {
+		t.Errorf("%d live records, want %d", n, scenario.TabFillMax)
+	}
+}
+
+func TestTabFillValidate(t *testing.T) {
+	bad := []scenario.VaultSeed{
+		{TabFill: &scenario.TabFill{Code: "cap", Count: 5}},
+		{TabFill: &scenario.TabFill{Code: "rin", Count: 0}},
+		{TabFill: &scenario.TabFill{Code: "rin", Count: scenario.TabFillMax + 1}},
+	}
+	for i, v := range bad {
+		if v.Validate() == nil {
+			t.Errorf("case %d validated", i)
+		}
+	}
+	if err := (scenario.VaultSeed{TabFill: &scenario.TabFill{Code: "jew", Quality: 4, Count: 383}}).Validate(); err != nil {
+		t.Error(err)
 	}
 }

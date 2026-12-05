@@ -1,7 +1,6 @@
 package main
 
 import (
-	"os"
 	"regexp"
 	"sort"
 	"strings"
@@ -49,10 +48,7 @@ var entryOnlyBot = map[string]string{
 
 func readEntrypoint(t *testing.T) string {
 	t.Helper()
-	b, err := os.ReadFile(entrypointPath)
-	if err != nil {
-		t.Fatal(err)
-	}
+	b := readRepoFile(t, entrypointPath)
 	var keep []string
 	for _, l := range strings.Split(string(b), "\n") {
 		if s := strings.TrimSpace(l); s != "" && !strings.HasPrefix(s, "#") {

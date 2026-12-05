@@ -187,8 +187,9 @@ type Runner struct {
 
 	tpd            tpDumper // inv-tp-dump rate limit (tpdump.go)
 	obMu           sync.Mutex
-	healthMu       sync.Mutex // serialises Health.Step, which runs outside obMu (see healthProbe)
-	tpBuyMin       int        // scrolls bought this minute, set by tpDiag under obMu for failsafeKV
+	navStall       stallMemory // card navstall: watchdog cancels of board steps by spot (navstall.go)
+	healthMu       sync.Mutex  // serialises Health.Step, which runs outside obMu (see healthProbe)
+	tpBuyMin       int         // scrolls bought this minute, set by tpDiag under obMu for failsafeKV
 	ob             observer
 	cp             checkpointState         // checkpoint portals (checkpoint.go)
 	admit          admitState              // admission wiring state (admission.go)
@@ -236,6 +237,9 @@ type Runner struct {
 	inTown         atomic.Bool                  // the hero stands in a town area (observe.go): the roam coverage is not read there
 	farmOff        string                       // why the farm loop is off for this session (mu)
 	playerHandIn   atomic.Bool                  // the player's own hand-in tap is being served (boardHandIn): the reward hold is lifted for it
+	engageHolds    atomic.Int64                 // guard cancels that engaged.go held back (log only)
+	engagedLogAt   atomic.Int64                 // clock nanos of the last "engaged: pre-emption held" line
+	engagedSince   atomic.Int64                 // clock nanos when the current engagement began (engaged.go), 0 = none
 	bossRun        atomic.Bool                  // a boss script is running (Deps.Task.Boss): routine town trips wait, the guard's re-plan cancels are off
 	chores         choreWatch                   // a town chore is running (townguard.go)
 	backField      choreWatch                   // the leg back to the field is running (townguard.go)

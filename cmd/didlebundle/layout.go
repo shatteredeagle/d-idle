@@ -38,6 +38,10 @@ func FindLayout(fsys fs.FS, root string) (Layout, error) {
 	return FindLayoutOS(fsys, root, runtime.GOOS)
 }
 
+// hostHasModeBits: a Windows file system has no executable bit, whatever layout is being checked (tests on a Windows
+// host check the Linux layout names against files that can never carry the bit).
+var hostHasModeBits = runtime.GOOS != "windows"
+
 // FindLayoutOS is FindLayout for a given OS: on Windows the three programs end in .exe and have no execute bit.
 func FindLayoutOS(fsys fs.FS, root, goos string) (Layout, error) {
 	sfx := exeSuffix(goos)
@@ -50,7 +54,7 @@ func FindLayoutOS(fsys fs.FS, root, goos string) (Layout, error) {
 			return l, fmt.Errorf("the bundle is incomplete: %s is missing; unpack the whole folder again", rel)
 		case !fi.Mode().IsRegular():
 			return l, fmt.Errorf("the bundle is damaged: %s is not a file", rel)
-		case goos != "windows" && fi.Mode().Perm()&0o111 == 0:
+		case goos != "windows" && hostHasModeBits && fi.Mode().Perm()&0o111 == 0:
 			return l, fmt.Errorf("%s is not executable; run chmod +x on it", rel)
 		}
 	}

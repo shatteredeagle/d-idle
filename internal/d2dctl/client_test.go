@@ -371,7 +371,7 @@ func TestLongLineFromServer(t *testing.T) {
 		conn, _ := ln.Accept()
 		buf := make([]byte, 64)
 		conn.Read(buf)
-		conn.Write([]byte(strings.Repeat("a", 70<<10) + "\nok\n"))
+		conn.Write([]byte(strings.Repeat("a", d2dctl.MaxReplyLine+10) + "\nok\n"))
 	}()
 	c := d2dctl.New(path, d2dctl.Options{Timeout: time.Second})
 	defer c.Close()

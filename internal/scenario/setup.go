@@ -129,6 +129,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		add(fmt.Sprintf("quest record %d", q.Record), fmt.Sprintf("debug quest set %d 0x%04x", q.Record, q.Word))
 		tags["quest-word"] = true
 	}
+	var lateKit []Seed    // pack items of a scenario with a gear tier: the tier's `debug clearinv` runs after the verbs, so they are given after it (card bossbehaviour, V clips 2026-12-04: the potions were wiped)
 	var floor [][2]string // ground items, dropped after the position verb: a drop before it lands where the hero stood (the town)
 	items := append(append([]Item(nil), p.Items...), p.Pack...)
 	for _, it := range items {
@@ -146,6 +147,11 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		switch it.Where {
 		case "", "pack":
 			for i := 0; i < n; i++ {
+				if p.GearTier != "" && it.Quality == 0 && !it.Unid {
+					lateKit = append(lateKit, Seed{Kind: SeedKit, Code: it.Code, Give: GiveLine(it.Code, 0, false),
+						Reason: reason(fmt.Sprintf("item %s (%d of %d), after the gear tier's pack clear", it.Code, i+1, n))})
+					continue
+				}
 				add("item "+it.Code, fmt.Sprintf("debug give %s pack%s", it.Code, flags))
 			}
 		case "ground": // the verb without a place drops the item beside the hero and takes the quality as a bare number (V docs/forkcheats.md)
@@ -253,6 +259,9 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	var gearN int
 	var statTags []string
 	gearLabel := ""
+	if len(p.KitExtra) > 0 && p.GearTier == "" {
+		return Setup{}, fmt.Errorf("scenario %s: pre.kit_extra needs pre.gear_tier (the tier clears the pack first)", s.ID)
+	}
 	if p.GearTier != "" {
 		t, label, err := ResolveGearTier(p.GearTier, class)
 		if err != nil {
@@ -265,7 +274,9 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 			}
 		}
 		// with pre.from_save the save's level is only known at the staging: the runner reads it before the gear is written
-		su.Gear = &GearPlan{Label: label, Tier: t}
+		entry := t.Entry
+		t.Entry = nil // the entry state is the runner's (official.go); it stays out of the setup, so the golden hashes of existing rows hold
+		su.Gear = &GearPlan{Label: label, Tier: t, Entry: entry}
 		for _, w := range p.Worn { // the table is the only source of worn gear: nothing else may be smuggled in beside it
 			if !t.inTier(w) {
 				return Setup{}, fmt.Errorf("scenario %s: pre.worn %s q%d in %s is not in gear tier %s", s.ID, w.Code, w.Quality, w.Slot, label)
@@ -274,8 +285,15 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		// an earned clone arrives with a full pack: without room `debug give ... pack` fails (V earnedandy probe 2026-12-03). The
 		// clear is a ledgered SETUP write before the run start and part of the tier, so it keeps the label SETUP-EQUIPPED.
 		gs := append([]Seed{{Kind: SeedClear, Give: "debug clearinv", Reason: reason("gear tier " + label + ": empty the pack so the tier's items fit")}}, t.gearSeeds(label, reason)...)
+		for _, k := range p.KitExtra {
+			for i := 0; i < max(k.Count, 1); i++ {
+				gs = append(gs, Seed{Kind: SeedKit, Code: k.Code, Give: GiveLine(k.Code, 0, false),
+					Reason: reason(fmt.Sprintf("gear tier %s: extra kit %s (%d of %d)", label, k.Code, i+1, max(k.Count, 1)))})
+			}
+		}
 		su.Seeds = append(su.Seeds, gs...)
 		gearN, gearLabel = len(gs), label
+		su.Seeds = append(su.Seeds, lateKit...)
 		tags[gearTierTag] = true
 		for _, m := range t.Stats {
 			statTags = append(statTags, fmt.Sprintf("%s%s>=%d", StatMoveTagPrefix, m.To, m.Min))
@@ -384,6 +402,8 @@ func needsWrites(needs []string) bool {
 type GearPlan struct {
 	Label string   `json:"label"` // <class>/T<n>
 	Tier  GearTier `json:"tier"`
+	// Entry is the tier's entry state (nil: none); not part of the setup JSON.
+	Entry *GearEntry `json:"-"`
 }
 
 // HeroName is the throwaway character name of one run: stable per scenario, class and seed, valid for the board store
@@ -431,9 +451,11 @@ type Seed struct {
 	Bare     bool   `json:"bare,omitempty"` // vault seed: store the record without held affixes
 	Sealed   string `json:"sealed,omitempty"`
 	// Filler marks a record whose item is any distinct real item (the count of a full vault); Fill is its running number.
-	Filler bool   `json:"filler,omitempty"`
-	Fill   int    `json:"fill,omitempty"`
-	Reason string `json:"reason"`
+	Filler bool `json:"filler,omitempty"`
+	Fill   int  `json:"fill,omitempty"`
+	// TabCopies > 0 (a tab_fill seed): the record is read once and stored TabCopies times, each in the next free cell.
+	TabCopies int    `json:"tab_copies,omitempty"`
+	Reason    string `json:"reason"`
 }
 
 // GiveLine is the verb that puts an item in the pack (V docs/forkcheats.md: `give <code> pack q<n> [unid]`).
@@ -469,6 +491,9 @@ func vaultSeeds(v VaultSeed, reason func(string) string) []Seed {
 		}
 		out = append(out, Seed{Kind: SeedVault, Code: code, Give: GiveLine(code, quality, false), Filler: true, Fill: f,
 			Pin: pin(len(out)), Reason: reason(fmt.Sprintf("vault filler record %d", f))})
+	}
+	if f := v.TabFill; f != nil {
+		out = append(out, Seed{Kind: SeedVault, Code: f.Code, Give: GiveLine(f.Code, f.Quality, false), TabCopies: f.Count, Reason: reason("vault tab fill " + f.Code)})
 	}
 	return out
 }

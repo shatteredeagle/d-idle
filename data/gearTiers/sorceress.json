@@ -2,20 +2,23 @@
  "version": "didle.geartiers/1",
  "class": "Sorceress",
  "source": "V: docs/research/fixed-loadouts-2026-12-02.md (read from the 1.14d tables there, not re-read in this card)",
- "note": "Fixed Normal gear tiers. quality 0 is the code's normal quality. Only items whose code the research doc tags V; named finds, runewords and rings that no give verb can fix by base code are listed in gaps, not worn. T18 (card sorcheld): rev 3 items (all quality fixed, str 0 except Greyform, Quilted str 12) plus a stat need (Strength at least 12, shortfall moved from Energy) so Greyform can be worn; T10, T24 and T30 are unchanged rev 1 data.",
+ "note": "Fixed Normal gear tiers. quality 0 is the code's normal quality. Only items whose code the research doc tags V; named finds, runewords and rings that no give verb can fix by base code are listed in gaps, not worn. T18 (card sorcheld): rev 3 items (all quality fixed, str 0 except Greyform, Quilted str 12) plus a stat need (Strength at least 12, shortfall moved from Energy) so Greyform can be worn; T10 (card arenagates, rev 2): the same item list, kit and stat need as T18 (every item needs clvl 7 or less, V armor/uniqueitems/setitems tables of the lab data), so a clvl 10 to 17 Sorceress wears what the staged one wears; T24 and T30 are unchanged rev 1 data.",
  "tiers": {
   "T10": {
    "clvl": 10,
+   "entry": {"clvl": 18, "clvl_margin": 1, "gold_max": 2900, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
    "items": [
     {
      "slot": "rhand",
      "code": "sst",
-     "name": "Short Staff"
+     "name": "Bane Ash",
+     "quality": 7
     },
     {
      "slot": "torso",
-     "code": "lea",
-     "name": "Leather Armor"
+     "code": "qui",
+     "name": "Greyform",
+     "quality": 7
     },
     {
      "slot": "head",
@@ -25,20 +28,27 @@
     {
      "slot": "gloves",
      "code": "lgl",
-     "name": "Gloves (L)"
+     "name": "Death's Hand",
+     "quality": 5
     },
     {
      "slot": "feet",
      "code": "lbt",
-     "name": "Leather Boots"
+     "name": "Hotspur",
+     "quality": 7
     },
     {
      "slot": "belt",
      "code": "lbl",
-     "name": "Sash"
+     "name": "Lenyms Cord",
+     "quality": 7
     }
    ],
-   "gaps": [],
+   "gaps": [
+    "Rings and amulet (Nagelring, Manald Heal, Angelic Halo/Wings, Nokozan Relic, Eye of Etlich): several uniques/sets share the base code, a give by code is not deterministic; wait for a fork verb that gives a named unique/set item (index).",
+    "Merc hire (Id 6 Prayer from Act 2) and merc gear: no verb gives or equips merc gear; whites only, later",
+    "Body armor: Greyform (Quilted, str 12, level 7) with the stat move that makes it wearable (owner decision 2026-12-03, T18; carried to T10 by card arenagates 2026-12-04 so the arena Sorceress is dressed like the staged one at clvl 10 to 17): Strength at least 12 (moving the shortfall from Energy, a SETUP stat write before runstart, none when the hero already has 12; within the 5 points per level budget)"
+   ],
    "kit": [
     {
      "code": "yps",
@@ -49,11 +59,24 @@
      "code": "tsc",
      "name": "Scroll of Town Portal",
      "count": 1
+    },
+    {
+     "code": "hp1",
+     "name": "Light Healing Potion",
+     "count": 6
+    }
+   ],
+   "stats": [
+    {
+     "from": "ene",
+     "to": "str",
+     "min": 12
     }
    ]
   },
   "T18": {
    "clvl": 18,
+   "entry": {"clvl": 18, "clvl_margin": 1, "gold_max": 2900, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
    "items": [
     {
      "slot": "rhand",
@@ -123,6 +146,7 @@
   },
   "T24": {
    "clvl": 24,
+   "entry": {"clvl": 24, "clvl_margin": 1, "gold_max": 3900, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
    "items": [
     {
      "slot": "rhand",
@@ -174,6 +198,7 @@
   },
   "T30": {
    "clvl": 30,
+   "entry": {"clvl": 30, "clvl_margin": 1, "gold_max": 4900, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
    "items": [
     {
      "slot": "rhand",

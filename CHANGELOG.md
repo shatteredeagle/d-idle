@@ -8,6 +8,71 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/vaultnowhere <!--sg:agent/vaultnowhere-->
+- Merge remote-tracking branch 'origin/main' into agent/vaultscfix <!--sg:agent/vaultscfix-->
+- Merge origin/main into palgate (keep both seed blocks) <!--sg:agent/palgate-->
+- Merge origin/main into navstall <!--sg:agent/navstall-->
+- macbuild3: kit3 and notarize-app3.sh on the Mac, local drill of the signed app <!--sg:agent/macbuild3-->
+- Merge branch 'main' into openwait <!--sg:agent/openwait-->
+- Merge branch 'main' into livefeed <!--sg:agent/livefeed-->
+- Merge branch 'main' into vaultstatus <!--sg:agent/vaultstatus-->
+- appfresh: card assignee <!--sg:agent/appfresh-->
+- Merge branch 'main' into wintests <!--sg:agent/wintests-->
+- Merge branch 'main' into winswapfix <!--sg:agent/winswapfix-->
+- Merge branch 'main' into palexp <!--sg:agent/palexp2-->
+- Merge branch 'main' into mactray <!--sg:agent/mactray-->
+- Merge branch 'main' into palexp <!--sg:agent/palexp-->
+- Merge branch 'main' into necroready2 <!--sg:agent/necroready2-->
+- Merge branch 'main' into wincheck <!--sg:agent/wincheck-->
+- linuxtray: Windows tray persistent (ends on Hide, tray off, logoff); docs and card <!--sg:agent/linuxtray-->
+- fiddyn: retract the setup-difference verdicts, corrected table, card result <!--sg:agent/fiddyn-->
+- Merge branch 'main' into monfid1 <!--sg:agent/monfid1-->
+- Merge branch 'main' into dlmana2 <!--sg:agent/cardfix1743-->
+- Merge branch 'main' into dlgrad2 <!--sg:agent/dlgrad2-->
+- Merge branch 'main' into langedit <!--sg:agent/langedit-->
+- Merge branch 'main' into langaudit <!--sg:agent/langaudit-->
+- Merge branch 'main' into navreview <!--sg:agent/navreview-->
+- Merge branch 'main' into dlmana2 <!--sg:agent/dlmana-->
+- Merge remote-tracking branch 'origin/main' into agent/releasepath <!--sg:agent/releasepath-->
+- Merge branch 'main' into sweepnight <!--sg:agent/sweepnight-->
+- Merge branch 'main' into macapp <!--sg:agent/macapp-->
+- arenagates: drop the second lab path <!--sg:agent/arenagates-->
+- Merge origin/main into respecdriver (test-characters.md: keep both) <!--sg:agent/respecdriver-->
+- sorcstatic: class_test follows the Fire Ball table owning Static Field; card partial for the unrun arena cells <!--sg:agent/sorcstatic-->
+- Merge remote-tracking branch 'origin/main' into agent/barbshouts <!--sg:agent/barbshouts-->
+- Merge remote-tracking branch 'origin/main' into agent/palskill <!--sg:agent/palskill-->
+- Merge remote-tracking branch 'origin/main' into agent/necrotiers <!--sg:agent/necrotiers-->
+- Merge remote-tracking branch 'origin/main' into agent/monrange <!--sg:agent/monrange-->
+- Merge branch 'main' into dlcheck <!--sg:agent/dlcheck-->
+- Merge remote-tracking branch 'origin/main' into agent/fidstatic <!--sg:agent/fidstatic-->
+- Merge remote-tracking branch 'origin/main' into agent/engagetune <!--sg:agent/engagetune-->
+- Merge branch 'main' into engagefix <!--sg:agent/engagefix-->
+- Merge remote-tracking branch 'origin/main' into agent/respecword <!--sg:agent/respecword-->
+- Merge origin/main into bosslog (journal conflicts: keep both sides) <!--sg:agent/bosslog-->
+- Merge branch 'main' into doorsverb <!--sg:agent/doorsverb-->
+- Merge remote-tracking branch 'origin/main' into agent/navbot <!--sg:agent/navbot-->
+- Merge remote-tracking branch 'origin/main' into agent/bossbehaviour <!--sg:agent/bossbehaviour-->
+- Merge remote-tracking branch 'origin/main' into agent/seedtwin <!--sg:agent/seedtwin-->
+- Merge remote-tracking branch 'origin/main' into agent/fighttrace <!--sg:agent/fighttrace-->
+- Merge branch 'main' into maclab <!--sg:agent/maclab-->
+- Merge branch 'main' into engagemeasure <!--sg:agent/engagemeasure-->
+- Merge branch 'main' into townnpcpreset <!--sg:agent/townnpc2-->
+- Merge branch 'main' into paladinrow <!--sg:agent/paladinrow-->
+- Merge branch 'main' into dlgrad1 <!--sg:agent/dlgrad1-->
+- merge origin/main <!--sg:agent/townnpc-->
+- skillcards: backlog cards from the skill-usage review (castlen, slotwhen, barbshouts, tablecover, immuneanswer, sorcstatic, tables5, respecdriver, necroready2) <!--sg:agent/skillcards-->
+- Merge branch 'main' into combatreview <!--sg:agent/combatreview-->
+- Merge branch 'main' into skillreview <!--sg:agent/skillreview-->
+- Merge branch 'main' into killbar <!--sg:agent/killbar-->
+- Merge branch 'main' into pacing <!--sg:agent/pacing-->
+- Merge branch 'main' into bossfidelity <!--sg:agent/bossfidelity-->
+- Merge branch 'main' into clips <!--sg:agent/clips-->
+- Merge remote-tracking branch 'origin/main' into agent/officialrows <!--sg:agent/officialrows-->
+- Merge branch 'main' into testrules <!--sg:agent/testrules-->
+- Merge branch 'main' into earnedsorc <!--sg:agent/earnedsorc-->
+- Merge branch 'main' into testreview <!--sg:agent/testreview-->
+- earnedpal: informational probe doc, card result, test characters <!--sg:agent/earnedpal-->
+- macfleet: leakcheck fix (host names in the plan doc) <!--sg:agent/macfleet-->
 - macsign: macOS signing and notarization tooling, mac-sign CI job (off), owner steps <!--sg:agent/macsign-->
 - Merge branch 'main' into sorcfields <!--sg:agent/sorcfields-->
 - Merge branch 'main' into whymvp1 <!--sg:agent/whymvp1-->

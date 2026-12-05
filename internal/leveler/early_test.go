@@ -322,7 +322,7 @@ func skillAt(snaps map[int]snapshotAt, lv int, name string) int { return snaps[l
 // Sorceress cold table, opt-in by name since 2026-12-04 (sorcstd, Option A 2026-11-30, community-standard order): Charged Bolt first (no Warmth, no Energy), Frost
 // Nova at 6, Static Field and Telekinesis next, Frozen Armor after them, Charged Bolt 7 at clvl 12; 5 Vitality per level
 // after the Str floor. The planner cannot hold the clvl 5 point the guides save, so it goes to Charged Bolt.
-// The fresh Sorceress table since 2026-12-04 (card sorcfireball): Fire Bolt to clvl 11 then Fire Ball, all Vitality.
+// The fresh Sorceress table since 2026-12-04 (card sorcfireball): Fire Bolt to clvl 11 then Fire Ball, all Vitality; one Static Field point at clvl 6 (card sorcstatic).
 func TestBuildV2SorceressFireBallSequence(t *testing.T) {
 	geartest.Need(t)
 	if SelectBuild("sorceress", 1, nil) != SorceressFireBall {
@@ -332,10 +332,10 @@ func TestBuildV2SorceressFireBallSequence(t *testing.T) {
 	for _, p := range problems {
 		t.Error(p)
 	}
-	if got := skillString(snaps[15].skills); got != "Fire Ball=4 Fire Bolt=11" {
+	if got := skillString(snaps[15].skills); got != "Fire Ball=4 Fire Bolt=10 Static Field=1" {
 		t.Errorf("clvl 15: %q", got)
 	}
-	if skillAt(snaps, 15, "Charged Bolt") != 0 || skillAt(snaps, 15, "Static Field") != 0 {
+	if skillAt(snaps, 15, "Charged Bolt") != 0 || skillAt(snaps, 15, "Frost Nova") != 0 {
 		t.Error("cold skills bought by the Fire Ball table")
 	}
 	ci, _ := gear.ClassStart("sorceress")
@@ -514,5 +514,36 @@ func TestBuildV2ExistingCharacterKeepsOldTable(t *testing.T) {
 	acts := b.Plan(have, nil, nil)
 	if len(acts) != 1 || acts[0].Skill != "Charged Bolt" {
 		t.Errorf("Soaky-like next point: %v", acts)
+	}
+}
+
+// Card sorcstatic: the default Sorceress table reaches Static Field at clvl 6 (one point, no Frost Nova); a second class
+// table does not carry it, and an unknown class still errors instead of falling back to the Sorceress.
+func TestSorceressTableReachesStaticFieldAtClvl6(t *testing.T) {
+	first := func(name, skill string) int {
+		b, err := LoadBuild(name, "")
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		for _, r := range b.Rows {
+			for _, s := range r.Skills {
+				if s.Skill == skill && s.Points > 0 {
+					return r.Clvl
+				}
+			}
+		}
+		return 0
+	}
+	if got := first(SelectBuild("sorceress", 1, nil), "Static Field"); got != 6 {
+		t.Errorf("sorceress Static Field at clvl %d, want 6", got)
+	}
+	if got := first(SelectBuild("sorceress", 1, nil), "Frost Nova"); got != 0 {
+		t.Errorf("sorceress buys Frost Nova at clvl %d", got)
+	}
+	if got := first(DefaultBuildName("paladin"), "Static Field"); got != 0 {
+		t.Errorf("paladin table buys Static Field at clvl %d", got)
+	}
+	if n := SelectBuild("warlock", 1, nil); n != "" {
+		t.Errorf("unknown class selected %q", n)
 	}
 }

@@ -82,6 +82,17 @@ type Scenario struct {
 	// (field start only; lab soak, never a gate row; docs/probes/faultsoak-design-2026-11-26.md). The soak driver may override it.
 	Faults string `json:"faults,omitempty"`
 	Notes  string `json:"notes,omitempty"`
+	// Witness names the known-bad state this row was seen RED on (a commit or an arm), so the row is known to be able to
+	// fail (review 2026-12-04 finding 9; `d2scenario witness` lists the rows without one, report-only).
+	Witness *Witness `json:"witness,omitempty"`
+}
+
+// Witness is the proof that a row can go RED: Commit is a known-bad commit (or a tag) the row was run against, Arm the id of
+// a sibling row or knob arm that is the known-bad variant. Exactly one is set; Note says where the RED result is recorded.
+type Witness struct {
+	Commit string `json:"commit,omitempty"`
+	Arm    string `json:"arm,omitempty"`
+	Note   string `json:"note,omitempty"`
 }
 
 // QuestRef names a chunk of data/questboard.
@@ -107,6 +118,9 @@ type Pre struct {
 	// GearTier is "<class>/T<n>": the hero wears the fixed gear tier of data/gearTiers before the start (card gearsetup, ADR 0033).
 	// With no other pre write the setup is SETUP-EQUIPPED, with any other it is CHEATED; items outside the table are refused.
 	GearTier string `json:"gear_tier,omitempty"`
+	// KitExtra is given into the pack after the tier's own kit (the tier clears the pack first, so items in Items or Pack
+	// would be wiped; card arenagates: the gate's six healing potions). Needs GearTier; ledgered as part of the tier.
+	KitExtra []Item `json:"kit_extra,omitempty"`
 	// HeroProfile is the hero library profile of the prepared hero (internal/scenario/hero): "played" (opt-in: the points
 	// are spent as the build table spends them and the main attack is bound, so the hero fights with its class skills) or
 	// "banked" (every point left unspent, as before the profile existed). Mandatory: Validate refuses a scenario without it.
@@ -330,6 +344,21 @@ type APICall struct {
 	Listener string         `json:"listener,omitempty"`
 	Path     string         `json:"path"`
 	Body     map[string]any `json:"body,omitempty"`
+	// Until makes a GET wait for a state instead of a clock: the call is repeated every second (up to WithinS wall seconds)
+	// until the JSON field at path Until equals UntilEquals; the reply kept is the last one. Wall-clock reads miss on a
+	// fast host (a Mac lab run is a few minutes of play in about a minute), so a reveal is read when it happened.
+	Until       string `json:"until,omitempty"`
+	UntilEquals any    `json:"until_equals,omitempty"`
+	WithinS     int    `json:"within_s,omitempty"`
+}
+
+// Satisfied reports whether a reply body meets the call's Until condition (true when the call has none).
+func (c APICall) Satisfied(body []byte) bool {
+	if c.Until == "" {
+		return true
+	}
+	v, ok := JSONPath(body, c.Until)
+	return ok && jsonEqual(v, c.UntilEquals)
 }
 
 // TappedQuest is the quest id the board driver taps ("" when the scenario has no driver).
@@ -350,6 +379,11 @@ const DriverBoardTaps = "board-taps"
 type Budget struct {
 	VirtualMin float64 `json:"virtual_min"`
 	WallMin    int     `json:"wall_min,omitempty"`
+	// StopOn ends the run by itself on an event instead of at the virtual budget: "boss_killed" stops the bot StopGraceS
+	// virtual seconds (default 90) after the boss_killed assert's kill line and the run is judged (official.go). The virtual
+	// budget stays the cap; the wall minutes only the VOID cap.
+	StopOn     string `json:"stop_on,omitempty"`
+	StopGraceS int    `json:"stop_grace_s,omitempty"`
 }
 
 // Matrix is the class and seed set of the full tier; the fast tier uses the first class and first seed unless the
@@ -417,6 +451,9 @@ func LoadDir(dir string) ([]Scenario, error) {
 			return nil, err
 		}
 		for _, s := range f.Scenarios {
+			if err := CheckOfficialFile(s.ID, n); err != nil {
+				return nil, err
+			}
 			if prev, dup := seen[s.ID]; dup {
 				return nil, fmt.Errorf("scenario id %q in %s and %s", s.ID, prev, n)
 			}
@@ -492,6 +529,12 @@ func (s Scenario) Validate() error {
 		if c.Listener != "" && c.Listener != "answer" && c.Listener != "view" {
 			return fmt.Errorf("%s: trigger.api[%d]: listener %q (want answer or view)", at, i, c.Listener)
 		}
+		if c.Until != "" && (c.UntilEquals == nil || c.WithinS < 1 || c.WithinS > 600 || (c.Method != "GET")) {
+			return fmt.Errorf("%s: trigger.api[%d]: until needs method GET, until_equals and within_s 1..600", at, i)
+		}
+		if c.Until == "" && (c.UntilEquals != nil || c.WithinS != 0) {
+			return fmt.Errorf("%s: trigger.api[%d]: until_equals and within_s need until", at, i)
+		}
 	}
 	if s.Trigger.RestartNewRelease && s.Trigger.RestartAtS <= 0 {
 		return fmt.Errorf("%s: trigger.restart_new_release needs restart_at_s", at)
@@ -540,6 +583,9 @@ func (s Scenario) Validate() error {
 	}
 	if !s.Pending() && len(s.Assert) == 0 {
 		return fmt.Errorf("%s: no assertions", at)
+	}
+	if err := s.validateOfficial(); err != nil {
+		return err
 	}
 	for i, a := range s.Assert {
 		if err := a.Validate(); err != nil {

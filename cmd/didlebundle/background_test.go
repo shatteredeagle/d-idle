@@ -92,6 +92,7 @@ func TestStartBackgroundChildDiesAndAlreadyRunning(t *testing.T) {
 	d.PidAlive = func(p int) bool { return p == 77 }
 	var opened string
 	d.Open = func(u string) { opened = u }
+	d.Up = func(context.Context, string) bool { return true }
 	d.Now = func() time.Time { return time.Now() }
 	spawned := false
 	d.Spawn = func(string, []string, string) (int, error) { spawned = true; return 1, nil }
@@ -114,7 +115,8 @@ func TestCmdOpen(t *testing.T) {
 	_ = os.MkdirAll(data, 0o700)
 	b, _ := json.Marshal(stateDoc{Schema: 2, State: stStarting, PID: 5, Dashboard: "http://127.0.0.1:9", Started: ts(-time.Hour), Updated: ts(0)})
 	writeFile(t, filepath.Join(data, "state.json"), string(b), 0o600)
-	d.Now = time.Now
+	clk := time.Now()
+	d.Now = func() time.Time { clk = clk.Add(30 * time.Second); return clk } // the 90 s wait passes in three calls
 	d3, _, errb3 := sub(d)
 	d3.Open = func(string) { t.Error("opened without a token") }
 	if rc := cmdOpen(d3, data); rc != exitStarting || !strings.Contains(errb3.String(), "no token yet") {

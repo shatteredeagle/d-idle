@@ -283,3 +283,272 @@ func indexOf(log []string, prefix string) int {
 	}
 	return -1
 }
+
+// Card bossbehaviour. With Opts.Behaviour the row's stageFirst opens the portal before the door crowd, a hero under the row's
+// pullMinPct takes one top-up trip before any clear or attack, and the crowd is fought with the retreat line live; with it off
+// the order is the old one (crowd, then portal) and no top-up. Paladin- and Sorceress-shaped heroes (Andariel rows exist for both;
+// the Sorceress row has no stageFirst, so her order stays the old one even with the switch on, and the test pins that).
+func TestStageFirstOrderAndTopUp(t *testing.T) {
+	for _, h := range []struct {
+		name      string
+		class     string
+		melee     bool
+		maxLife   int
+		lifePct   int
+		behaviour bool
+		portalFst bool // the "stage" phase comes before "outer-clear"
+		topUp     bool
+	}{
+		{"paladin on, hurt", "paladin", true, 250, 55, true, true, true},
+		{"paladin on, healthy", "paladin", true, 250, 100, true, true, false},
+		{"paladin off", "paladin", true, 250, 100, false, false, false},
+		{"sorceress on keeps the old order", "sorceress", false, 170, 100, true, false, false},
+	} {
+		t.Run(h.name, func(t *testing.T) {
+			d := newDuel(h.maxLife, 20, 12, h.melee)
+			d.class = h.class
+			d.life = d.max * h.lifePct / 100
+			d.pos = Pt{181, 342}
+			for i := 0; i < 8; i++ {
+				d.addBoss(Mon{Class: 60, Pos: Pt{175 + i, 340}, UniqueNo: -1}, AreaCatacombs4, 5)
+			}
+			s := andariel()
+			s.Kite = nil
+			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: h.behaviour})
+			if err != nil {
+				t.Fatalf("run: %v (phases %v notes %v log %v)", err, res.Phases, res.Notes, d.log)
+			}
+			pi, oi := phaseIndex(res.Phases, "stage"), phaseIndex(res.Phases, "outer-clear")
+			if oi < 0 || pi < 0 {
+				t.Fatalf("phases %v: want both stage and outer-clear (log %v)", res.Phases, d.log)
+			}
+			if (pi < oi) != h.portalFst {
+				t.Errorf("portal before the crowd: %v, want %v (phases %v)", pi < oi, h.portalFst, res.Phases)
+			}
+			if got := has(res, "stage-heal"); got != h.topUp {
+				t.Errorf("top-up %v, want %v (phases %v notes %v)", got, h.topUp, res.Phases, res.Notes)
+			}
+			if h.topUp && indexOf(d.log, "portal-trip") > indexOf(d.log, "clear") {
+				t.Errorf("the top-up trip must come before the first clear: %v", d.log)
+			}
+		})
+	}
+}
+
+func phaseIndex(ph []string, name string) int {
+	for i, p := range ph {
+		if p == name {
+			return i
+		}
+	}
+	return -1
+}
+
+// hurtOnClear is a duel whose door crowd hurts: the first clear slice drops the hero to 30 percent, as the Andariel antechamber
+// did to a clvl 14 hero (V clips of this card: life 63 to 16 percent in 36 s of outer clear, the run cancelled from outside).
+type hurtOnClear struct {
+	*duel
+	hurt bool
+	to   int // life percent after the first slice (default 30)
+}
+
+func (h *hurtOnClear) ClearAround(ctx context.Context, p Pt, r int, b time.Duration) error {
+	if !h.hurt {
+		h.hurt = true
+		if h.to == 0 {
+			h.to = 30
+		}
+		h.life = h.max * h.to / 100
+	}
+	return h.duel.ClearAround(ctx, p, r, b)
+}
+
+func TestOuterClearRetreatsThroughThePortal(t *testing.T) {
+	for _, h := range []struct {
+		class string
+		melee bool
+		max   int
+	}{{"paladin", true, 250}, {"sorceress", false, 170}} {
+		d := &hurtOnClear{duel: newDuel(h.max, 20, 12, h.melee)}
+		d.class = h.class
+		d.pos = Pt{181, 342}
+		for i := 0; i < 8; i++ {
+			d.addBoss(Mon{Class: 60, Pos: Pt{175 + i, 340}, UniqueNo: -1}, AreaCatacombs4, 5)
+		}
+		s := andariel()
+		s.Kite = nil
+		// the sorceress row has no stageFirst: force the order through a paladin-shaped class key so one path is exercised for
+		// both hero shapes; the retreat line itself is class-free (row data)
+		d.class = "paladin"
+		res, err := Run(context.Background(), s, d.fake, struct {
+			Actions
+			Stager
+			FightTuner
+		}{d, d, d}, Opts{RetreatForce: true, Behaviour: true})
+		if err != nil {
+			t.Fatalf("%s: %v (%v %v)", h.class, err, res.Phases, d.log)
+		}
+		if i, j := phaseIndex(res.Phases, "stage-retreat"), phaseIndex(res.Phases, "locate"); d.trips == 0 || i < 0 || j >= 0 && i > j {
+			t.Errorf("%s: the retreat did not come during the outer clear (before locate): phases %v", h.class, res.Phases)
+		}
+		if d.trips == 0 || indexOf(d.log, "portal-trip") > indexOf(d.log, "attack") {
+			t.Errorf("%s: no retreat trip during the outer clear: trips %d log %v", h.class, d.trips, d.log)
+		}
+		if d.life*100/d.max < 30 && d.mons[0].Alive() {
+			t.Errorf("%s: still hurt and the boss alive", h.class)
+		}
+	}
+}
+
+// Crowd line (card bossbehaviour): with five or more hostiles around the hero the row's retreat line rises (Paladin and unscoped
+// rows carry crowdN, crowdRetreatPct; the Sorceress row has none and keeps its own line), a lone boss does not count as a crowd.
+func TestCrowdRaisesTheRetreatLine(t *testing.T) {
+	for _, h := range []struct {
+		class     string
+		melee     bool
+		crowd     int
+		boss      bool
+		lifePct   int
+		wantRetre bool
+	}{
+		{"paladin", true, 8, false, 60, true},
+		{"paladin", true, 2, false, 60, false},
+		{"paladin", true, 0, true, 60, false}, // only her: the 45 line
+		{"paladin", true, 8, false, 40, true},
+		{"sorceress", false, 8, false, 60, false}, // her row has no crowd line
+		{"sorceress", false, 8, false, 35, true},  // under her own line of 40
+	} {
+		d := newDuel(250, 20, 12, h.melee)
+		d.pos = Pt{181, 342}
+		d.life = d.max * h.lifePct / 100
+		for i := 0; i < h.crowd; i++ {
+			d.addBoss(Mon{Class: 60, Pos: Pt{178 + i%3, 340 + i/3}, UniqueNo: -1}, AreaCatacombs4, 5)
+		}
+		e, ok, _ := pickEncounter(NameAndariel, Hero{Class: h.class, Melee: h.melee})
+		if !ok {
+			t.Fatal("no row")
+		}
+		v, _ := d.fake.View(context.Background())
+		got := v.LifePct() < (&e).retreatLine(v)
+		if got != h.wantRetre {
+			t.Errorf("%s crowd %d life %d: retreat %v, want %v (line %d)", h.class, h.crowd, h.lifePct, got, h.wantRetre, (&e).retreatLine(v))
+		}
+	}
+}
+
+// Between waves of the outer clear a hurt hero with nobody close takes a heal trip through the portal (not counted against the
+// retreat trips), then the sweep goes on.
+func TestTopUpBetweenWavesOfTheOuterClear(t *testing.T) {
+	d := &hurtOnClear{duel: newDuel(250, 20, 12, true), to: 60} // 60: over the retreat line, under the pull line
+	d.class, d.pos = "paladin", Pt{181, 342}
+	d.life = d.max // healthy at the pull
+	for i := 0; i < 8; i++ {
+		d.addBoss(Mon{Class: 60, Pos: Pt{175 + i, 340}, UniqueNo: -1}, AreaCatacombs4, 5)
+	}
+	s := andariel()
+	s.Kite = nil
+	res, err := Run(context.Background(), s, d.fake, struct {
+		Actions
+		Stager
+		FightTuner
+	}{d, d, d}, Opts{RetreatForce: true, Behaviour: true})
+	if err != nil {
+		t.Fatalf("%v %v", err, d.log)
+	}
+	if !has(res, "stage-heal") || has(res, "stage-retreat") {
+		t.Fatalf("want a top-up and no retreat: %v notes %v", res.Phases, res.Notes)
+	}
+	if d.trips == 0 {
+		t.Fatalf("no portal trip: %v", d.log)
+	}
+}
+
+// Owner direction 2026-12-04: the staging room is the stairs room (stageAt "arrival"), the crowd is cleared ring by ring around
+// the stage point with a walk back to it between rings. Paladin row: rings 14, 24, 34 in that order, the hero returns to the stage
+// point between them; with Opts.Rings off the old single sweep (radius 30) runs; the Sorceress row (stageAt "lair_door") keeps the
+// sweep whatever the switch says.
+func TestHoldRingsClearFromTheStairsRoom(t *testing.T) {
+	for _, h := range []struct {
+		name      string
+		class     string
+		melee     bool
+		rings     bool
+		wantClear []string
+	}{
+		{"paladin rings", "paladin", true, true, []string{"clear 14", "clear 24", "clear 34"}},
+		{"paladin single sweep", "paladin", true, false, []string{"clear 30"}},
+		{"sorceress keeps the door tactic", "sorceress", false, true, []string{"clear 30"}},
+	} {
+		t.Run(h.name, func(t *testing.T) {
+			d := newDuel(250, 20, 12, h.melee)
+			d.class, d.pos = h.class, Pt{181, 342}
+			for i := 0; i < 8; i++ {
+				d.addBoss(Mon{Class: 60, Pos: Pt{175 + i, 340}, UniqueNo: -1}, AreaCatacombs4, 5)
+			}
+			s := andariel()
+			s.Kite = nil
+			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, Rings: h.rings})
+			if err != nil {
+				t.Fatalf("%v %v", err, d.log)
+			}
+			var got []string
+			for _, l := range d.log {
+				if len(l) > 6 && l[:6] == "clear " && l != "clear 12" {
+					got = append(got, l)
+				}
+			}
+			if len(got) < len(h.wantClear) {
+				t.Fatalf("clears %v, want %v (phases %v)", got, h.wantClear, res.Phases)
+			}
+			for i, w := range h.wantClear {
+				if got[i] != w {
+					t.Errorf("clear %d = %q, want %q (all %v)", i, got[i], w, got)
+				}
+			}
+			if h.rings && h.class == "paladin" && !has(res, "hold-ring") {
+				t.Errorf("no walk back between rings: %v", res.Phases)
+			}
+		})
+	}
+}
+
+func TestStageAtValidation(t *testing.T) {
+	good := Encounter{Boss: "x", Enabled: true, Stage: Stage{At: "arrival"}, PortalBeforePull: true, Retreat: "portal", RetreatPct: 40, MaxTrips: 2, ChickenPct: 10, StageAt: "arrival", HoldRings: []int{10, 20}}
+	if err := good.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	for name, mod := range map[string]func(e *Encounter){
+		"unknown room":  func(e *Encounter) { e.StageAt = "crater" },
+		"falling rings": func(e *Encounter) { e.HoldRings = []int{20, 10} },
+		"zero ring":     func(e *Encounter) { e.HoldRings = []int{0, 10} },
+	} {
+		e := good
+		mod(&e)
+		if e.Validate() == nil {
+			t.Errorf("%s accepted", name)
+		}
+	}
+}
+
+// The ring clear does not wait for five visible hostiles: the next room's crowd is not in the unit list from the arrival room.
+func TestHoldRingsRunWithFewVisibleHostiles(t *testing.T) {
+	for _, h := range []struct {
+		class string
+		melee bool
+		rings bool
+		want  bool
+	}{{"paladin", true, true, true}, {"paladin", true, false, false}, {"sorceress", false, true, false}} {
+		d := newDuel(250, 20, 12, h.melee)
+		d.class, d.pos = h.class, Pt{181, 342}
+		d.addBoss(Mon{Class: 60, Pos: Pt{175, 340}, UniqueNo: -1}, AreaCatacombs4, 5)
+		s := andariel()
+		s.Kite = nil
+		res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, Rings: h.rings})
+		if err != nil {
+			t.Fatalf("%v", err)
+		}
+		if got := has(res, "hold-ring"); got != h.want {
+			t.Errorf("%s rings %v: hold-ring %v, want %v (%v)", h.class, h.rings, got, h.want, res.Phases)
+		}
+	}
+}

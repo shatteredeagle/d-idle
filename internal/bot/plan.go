@@ -55,6 +55,9 @@ type Step struct {
 	// or starts a fresh game instead. 0 = the package default earlyGap. Cold Plains sets 1 so that a clvl 4 caster is
 	// never sent there because Blood Moor was cleared (Gate 2 g2f seed 13: died at clvl 4-5 to the Cold Plains pack, V).
 	EarlyGap int
+	// BossGuard (progression "boss_guard") names a boss whose level this step is: the picker keeps out of it while the boss's
+	// act gate is unmet (bossguard.go). The area comes from the boss's encounter row, not from here.
+	BossGuard string
 	// NoMercAdd (level plan v3 "no_merc_add") raises the entry level without a living merc (PickOptions.Merc).
 	NoMercAdd int
 }
@@ -322,6 +325,7 @@ func (p *Plan) parseSteps(diff string, b []byte) error {
 		s.MeleeMin, _ = e.num("melee_min_clvl")
 		s.FallbackKit = e.boolean("xp_fallback_full_kit")
 		s.Farm = e.boolean("farm")
+		s.BossGuard = e.str("boss_guard")
 		s.EarlyGap, _ = e.num("early_gap")
 		s.LeaveLvl, ok = e.num("leave_clvl", "target_clvl", "leave")
 		if !ok || s.LeaveLvl < s.EnterLvl {

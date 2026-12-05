@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -97,7 +98,7 @@ func TestStateRoundTripAndSchema1(t *testing.T) {
 	if err != nil || got.Schema != 2 || got.State != stStarting || got.Updated != ts(0) || got.Game != "ok" {
 		t.Fatalf("round trip: %+v %v", got, err)
 	}
-	if fi, _ := os.Stat(f); fi.Mode().Perm() != 0o600 {
+	if fi, _ := os.Stat(f); runtime.GOOS != "windows" && fi.Mode().Perm() != 0o600 { // Windows: the ACL, not mode bits
 		t.Errorf("mode %v", fi.Mode())
 	}
 	// unknown keys from a later schema are ignored

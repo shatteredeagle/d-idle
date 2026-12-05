@@ -82,7 +82,7 @@ func TestManaNeedKitShopBeltAgree(t *testing.T) {
 				townMana := band.Capacity(belt.MP, 4) > 0
 				// belt_healing_cols 4 (Paladin v2): no mana column below belt_mana_from_clvl, so the town never buys
 				// mana there; belt and town still agree with each other.
-				if need == 1 && level < 31 && !plan.HasMana() && !townMana && shop.Allow && build == "paladin_normal30_v2" {
+				if need == 1 && level < 31 && !plan.HasMana() && !townMana && shop.Allow && (build == "paladin_normal30_v2" || strings.HasPrefix(build, "paladin_v2_")) {
 					continue
 				}
 				if plan.HasMana() != (need > 0) || shop.Allow != (need > 0) || townMana != (need > 0) {

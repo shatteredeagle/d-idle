@@ -1,4 +1,4 @@
-//go:build !windows
+//go:build !windows && !linux && !darwin
 
 package main
 
@@ -7,7 +7,7 @@ import (
 	"errors"
 )
 
-// runTrayUI: no tray here (see tray.go).
+// runTrayUI: no tray on this system (macOS has its own agent, which reads `didle tray model --json`).
 func runTrayUI(context.Context, *trayApp) error {
 	return errors.New("there is no tray icon on this system; use didle status, didle open and the notices")
 }

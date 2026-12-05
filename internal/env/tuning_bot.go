@@ -23,7 +23,13 @@ type BotTuning struct {
 	FarmResetCooldownMin int // least minutes between two farm resets
 	ReflexDrink          int // 1: the guard sends a belt drink itself without cancelling the running action (internal/bot/safetylat.go; Fable review P3 c)
 	ReflexDeadlineMs     int // ms after a portal, chicken or crowd cancel when the guard carries the action out itself if the cancelled action has not returned (0 = off)
-	LootShadow           int // 1: the loot rules engine also judges every item decision and logs where it differs from today's code (docs/lootrules.md); log only, never acts
+	// Engagement discipline (card engagefix, docs/probes/engagement-fix-2026-12-04.md): a walk that meets a pack fights it out.
+	YieldRoundSec    int // length of one hand-over round of a walk that meets a pack (was the literal 4 s of cmd/d2bot packYield)
+	YieldStaleRounds int // rounds in a row without a kill or a fall in the hostiles' life that end the hand-over (was the literal 2)
+	YieldMaxRounds   int // hard cap of one hand-over in rounds (was the literal 10)
+	HoldEngaged      int // 1: a level-up re-plan and a routine town trip wait while hostiles are within combat.fightRadius (internal/bot/engaged.go)
+	EngageHoldMaxSec int // longest the hold lasts in one engagement; after it the re-plan or trip goes ahead
+	LootShadow       int // 1: the loot rules engine also judges every item decision and logs where it differs from today's code (docs/lootrules.md); log only, never acts
 
 	// Death policy (PLAN.md "Death is normal"; docs/bot.md "Death").
 	CorpseValueMin      int // estimated gold value of the lost gear below which the corpse is abandoned
@@ -32,6 +38,8 @@ type BotTuning struct {
 	DangerBanMin        int // minutes the breaker keeps the character out of an area (a Config.DangerBanSec above 0 overrides)
 	NavSkipSec          int // seconds a nav fault (stuck, no exit) keeps the planner out of an area
 	NoExitCoolSec       int // seconds the loop waits after a travel step found no exit (instead of retrying at once)
+	NavStallReplans     int // card navstall: a board step the watchdog cancelled for no progress is replanned this many times at the same spot, then it fails typed as nav_no_progress (0 = never typed, the old silent retry)
+	NavStallRadius      int // card navstall: subtiles; two watchdog cancels of one step closer together than this (same area) are the same stall
 	StallWarnMin        int // campaign stall ladder (internal/bot/stall.go): virtual minutes without campaign progress before the WARN and a fresh game (0 = ladder off)
 	StallExitMin        int // virtual minutes still without progress after the fresh game before the bot exits for a supervisor restart
 	AreaIdleSec         int // longest wait in town for area bans that are not a death streak before the least bad area is farmed anyway
@@ -168,8 +176,8 @@ type BotTuning struct {
 func DefaultBotTuning() BotTuning {
 	return BotTuning{
 		TickMs: 100, WatchMs: 50, ReactionMs: 0, ResupplyPotions: 2, InvFullPct: 85,
-		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, ReflexDrink: 1, ReflexDeadlineMs: 1000,
-		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 1, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseMinValue: 50, NavSkipSec: 150, NoExitCoolSec: 20, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
+		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000,
+		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 1, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseMinValue: 50, NavSkipSec: 150, NoExitCoolSec: 20, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
 		PointsRetrySec: 30, GearCheckSec: 60, GearMinGold: 150, GearBudgetPct: 70, GearReserve: 100,
 		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SaveAtSplit: 1, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
 		Invariants: 1, TypedOutcome: 1, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3,
@@ -221,6 +229,16 @@ func botKnobs() []Knob {
 			Desc: "1: when the safety check wants a life or rejuvenation potion from the belt, the guard sends the key itself through the input controller and does not cancel the running action (a drink needs no stop). 0: the old way, the guard cancels the action and the loop drinks after it returns. A drink that needs the pack, a portal, a chicken and a crowd retreat always cancel. Measured by safetyLatAvgMs, safetyLatMaxMs and reflexDrinks on the minute line."},
 		{Key: "bot.reflexDeadlineMs", Label: "Reflex deadline", Unit: "ms", Default: 1000, Min: 0, Max: 5000, NoHandicap: true,
 			Desc: "A portal, chicken or crowd cancel gives the running action this long to return; after that the guard carries the safety action out itself, so a stuck action cannot hold a flee back. 0 turns the deadline off."},
+		{Key: "bot.yieldRoundSec", Label: "Pack fight round", Unit: "s", Default: 4, Min: 2, Max: 20, NoHandicap: true,
+			Desc: "A walk that meets a pack hands over to the fight in rounds of this length (short so the stuck guard can see a character that is going nowhere); rounds repeat while the pack loses units or life (bot.yieldStaleRounds, bot.yieldMaxRounds)."},
+		{Key: "bot.yieldStaleRounds", Label: "Pack fight stale rounds", Unit: "count", Default: 4, Min: 1, Max: 10, NoHandicap: true,
+			Desc: "Rounds in a row of a walk's pack fight with no kill and no fall in the hostiles' life percent that end the fight and let the walk go on. Was 2 and counted kills only; 25 to 42 percent of Paladin fights ended with the pack alive (docs/research/combat-flow-review-2026-12-04.md E1)."},
+		{Key: "bot.yieldMaxRounds", Label: "Pack fight round cap", Unit: "count", Default: 15, Min: 1, Max: 40, NoHandicap: true,
+			Desc: "Hard cap on the rounds of one pack fight on a walk (cap in seconds is this times bot.yieldRoundSec). Was 10."},
+		{Key: "bot.holdEngaged", Label: "Hold re-plans while engaged", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "1: the guard does not cancel a fight for the level-up re-plan or a routine town trip while a hostile is within combat.fightRadius (survival, pause, player commands, emergency trips and area changes still pre-empt; the list is data in internal/bot/engaged.go). 0: today's behaviour before card engagefix (100 Paladin fights were cancelled by the level-up re-plan)."},
+		{Key: "bot.engageHoldMaxSec", Label: "Engagement hold cap", Unit: "s", Default: 120, Min: 10, Max: 600, NoHandicap: true,
+			Desc: "Longest one engagement may hold back a re-plan or routine trip (bot.holdEngaged); afterwards they go ahead."},
 		{Key: "bot.lootShadow", Label: "Loot rules shadow", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: false, NoHandicap: true,
 			Desc: "1: the loot rules engine (docs/lootrules.md) judges every ground pickup, tidy and sell decision next to today's code and logs the differences as `loot shadow: ...` lines (read-only report at /api/lootrules/shadow). Log only: it never changes what the bot does. 0 turns it off."},
 		{Key: "bot.corpseValueMin", Label: "Corpse value threshold", Unit: "gold", Default: 1000, Min: 1, Max: 20000,
@@ -245,6 +263,10 @@ func botKnobs() []Knob {
 			Desc: "How long a navigation fault (stuck, no exit to the area) keeps the planner out of an area. Short on purpose: it is a bot fault, not danger."},
 		{Key: "bot.noExitCoolSec", Label: "Cool-down after a no-exit failure", Unit: "s", Default: 20, Min: 0, Max: 300,
 			Desc: "After an action failed with \"no exit to that level\" the loop waits this long before the next try (the map link may appear when the hero is near the edge) instead of five immediate retries; 0 keeps the short retry pause."},
+		{Key: "bot.navStallReplans", Label: "Watchdog replans before a typed park", Unit: "tries", Default: 1, Min: 0, Max: 5,
+			Desc: "Card navstall. A board step the progress watchdog cancelled (no kill, no damage, no real move) is replanned this many times at the same spot; the next cancel there fails the step as nav_no_progress, a park code the pause policy retries on a timer. 0 keeps the old silent retry (the step starts over without a count)."},
+		{Key: "bot.navStallRadius", Label: "Watchdog: same-spot radius", Unit: "subtiles", Default: 15, Min: 2, Max: 60,
+			Desc: "Two watchdog cancels of one board step in the same area closer together than this are one stall."},
 		{Key: "bot.areaIdleSec", Label: "Longest wait for area bans", Unit: "s", Default: 60, Min: 15, Max: 600,
 			Desc: "When every candidate area is skipped or banned, the bot waits this long in town at most, then farms the least bad area anyway (a death streak waits at least the starter ban cap)."},
 		{Key: "bot.questBlockedFarmMin", Label: "Blocked quest step: farm after", Unit: "min", Default: 10, Min: 1, Max: 120,

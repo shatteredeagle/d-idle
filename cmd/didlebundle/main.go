@@ -62,11 +62,12 @@ type deps struct {
 	Rand           io.Reader                  // nil: crypto/rand; the access token source
 	NewRunner      func(logDir string) Runner
 	Open           func(url string)
-	Tick           func() <-chan time.Time // dashboard token poll
-	Tables         func() (Tables, error)  // nil: the embedded gamefiles.json; tests pass tiny sizes
-	Stdin          io.Reader               // nil in tests: no wizard
-	Interactive    bool                    // Stdin is a terminal: the wizard may start by itself on a first run
-	WebSetup       bool                    // the first-run questions are a browser page (--terminal asks in the console instead)
+	Up             func(ctx context.Context, url string) bool // nil: a real HTTP GET; the dashboard answers (openwait.go)
+	Tick           func() <-chan time.Time                    // dashboard token poll
+	Tables         func() (Tables, error)                     // nil: the embedded gamefiles.json; tests pass tiny sizes
+	Stdin          io.Reader                                  // nil in tests: no wizard
+	Interactive    bool                                       // Stdin is a terminal: the wizard may start by itself on a first run
+	WebSetup       bool                                       // the first-run questions are a browser page (--terminal asks in the console instead)
 	Home           string
 	GOOS           string
 	SaveDirs       []string                  // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
@@ -230,6 +231,9 @@ func run(ctx context.Context, args []string, d deps) int {
 		}
 	}
 	if fl.NArg() > 0 {
+		if fl.Arg(0) == "status" {
+			newUpdater(d, root, l.Data, Settings{}, goos).printLastSwap() // stderr: --json on stdout stays clean
+		}
 		return subcommand(ctx, d, fl.Args(), l.Data, *grace, *data != "")
 	}
 	if err := os.MkdirAll(l.Data, 0o700); err != nil {
@@ -243,6 +247,12 @@ func run(ctx context.Context, args []string, d deps) int {
 		return fail(exitSetup, "%v", err)
 	}
 	upd := newUpdater(d, root, l.Data, set, goos)
+	if *selftu == "" && !*clean {
+		upd.printLastSwap()
+		if d.Tmp != "" {
+			cleanSwapHelpers(d.Tmp, upd.now(), d.alive())
+		}
+	}
 	switch {
 	case *selftu != "":
 		return upd.selfTest(*selftu)
@@ -461,8 +471,8 @@ func run(ctx context.Context, args []string, d deps) int {
 	keeper := newStateKeeper(filepath.Join(l.Data, "state.json"), stateDoc{PID: os.Getpid(), Dashboard: plan.Dashboard, Ports: ports,
 		Started: d.clock().UTC().Format(time.RFC3339), Version: bundleVersion, Data: l.Data, Game: rep.Verdict}, d.clock)
 	keeper.write()
-	if goos == "windows" && d.StartTray != nil && trayEnabled(set, d.Getenv) {
-		d.StartTray(d.Exe, l.Data) // the hidden tray helper; it ends by itself when this launcher is gone
+	if d.StartTray != nil && trayWanted(d, goos) && trayEnabled(set, d.Getenv) {
+		d.StartTray(d.Exe, l.Data) // the hidden tray helper (Windows: ends with this launcher; Linux: stays, one per data folder)
 	}
 	runCtx, cancelRun := context.WithCancel(ctx)
 	defer cancelRun()
@@ -645,7 +655,7 @@ func announce(ctx context.Context, d deps, p Plan, set Settings, open bool) {
 		fmt.Fprintf(d.Stdout, "open: %s\n(the link holds your access token: do not share it)\n", u)
 	}
 	if open && d.Open != nil {
-		d.Open(u)
+		d.openWhenUp(ctx, p.Dashboard, u, d.Tick)
 	}
 }
 

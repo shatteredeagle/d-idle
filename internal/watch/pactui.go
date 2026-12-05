@@ -57,6 +57,6 @@ function draw(v){note.textContent=v.note;
 document.getElementById('clear').onclick=function(){sel={};load(false);};
 document.getElementById('apply').onclick=function(){var picks=Object.keys(sel).map(function(k){return {id:k,rank:sel[k]};});
  base().then(function(u){return fetch(u+'/api/pacts/select',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({picks:picks})});})
- .then(function(r){return r.json();}).then(function(j){say(j.ok?'Chosen.':(j.error||'failed'));if(j.ok)setTimeout(function(){location.reload();},500);}).catch(function(){say('the answer route is not reachable');});};
+ .then(function(r){return r.json();}).then(function(j){say(j.ok?'Chosen.':(j.error||'failed'));if(j.ok)setTimeout(function(){location.reload();},500);}).catch(function(){say('d.idle did not answer. Reload the page and try again.');});};
 load(true);
 })();`

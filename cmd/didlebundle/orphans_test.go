@@ -240,6 +240,7 @@ func TestAnnounceHidesLinkInLog(t *testing.T) {
 	p := Plan{Dashboard: "http://127.0.0.1:9", TokenFile: tf}
 	opened := ""
 	d.Open = func(u string) { opened = u }
+	d.Up = func(context.Context, string) bool { return true }
 	d.Tick = fast
 	d.HideLink = true
 	announce(context.Background(), d, p, Settings{}, true)
@@ -254,7 +255,7 @@ func TestAnnounceHidesLinkInLog(t *testing.T) {
 // A clean stop removes the per-run socket folder; no file the launcher writes holds the token.
 func TestCleanStopRemovesRunDirAndLeaksNoToken(t *testing.T) {
 	d, _, _, _, game := setupMachine(t)
-	xdg := t.TempDir()
+	xdg := shortRunBase(t)
 	d.Getenv = func(k string) string {
 		if k == "XDG_RUNTIME_DIR" {
 			return xdg

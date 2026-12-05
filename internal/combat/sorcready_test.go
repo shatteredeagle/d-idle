@@ -17,6 +17,12 @@ func TestAvoidListIsPerProfile(t *testing.T) {
 			}
 			continue
 		}
+		if p.Class == "paladin" && p.Build == "palsac" { // the opt-in arm B of card palexp: Sacrifice is a life-price attack
+			if len(p.Avoid) != 0 || len(p.LifePrice) != 1 || p.LifePrice[0] != "Sacrifice" {
+				t.Errorf("palsac avoid %v lifePrice %v", p.Avoid, p.LifePrice)
+			}
+			continue
+		}
 		if p.Class == "paladin" { // Sacrifice is a prerequisite only (aura2b)
 			if len(p.Avoid) != 1 || p.Avoid[0] != "Sacrifice" {
 				t.Errorf("%s/%s avoids %v", p.Class, p.Build, p.Avoid)
@@ -74,5 +80,18 @@ func TestColdProfileBands(t *testing.T) {
 	}
 	if o := ProfileFor(d2.Paladin, BuildBlizzard).AttackNames(15, learned("Zeal")); o[0] != "Zeal" {
 		t.Errorf("paladin %v", o)
+	}
+}
+
+// Arm B of card palexp: the opt-in palsac line puts Sacrifice ahead of Zeal at clvl 12 and up, the default line does not.
+func TestPalsacOrdersSacrificeFirst(t *testing.T) {
+	all := func(string) bool { return true }
+	sac := ProfileFor(d2.Paladin, "palsac").AttackNames(14, all)
+	if len(sac) < 2 || sac[0] != "Sacrifice" || sac[1] != "Zeal" {
+		t.Errorf("palsac clvl 14: %v", sac)
+	}
+	def := ProfileFor(d2.Paladin, "paladin").AttackNames(14, all)
+	if len(def) < 1 || def[0] != "Zeal" {
+		t.Errorf("default clvl 14: %v", def)
 	}
 }

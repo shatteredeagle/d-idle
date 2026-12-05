@@ -26,6 +26,8 @@ type seedOut struct {
 	Seq      int64
 	// Worn is the worn set read back after the seeding of a gear-tier run (nil: no tier).
 	Worn []scenario.WornRead
+	// Entry is the entry state of an official gear-tier run (nil otherwise): the level, purse before and after the write.
+	Entry *scenario.EntryRecord
 }
 
 // seedGame is the part of the d2d control client the seeding uses (a test double stands in for it).
@@ -166,7 +168,7 @@ func applySeeds(ctx context.Context, c seedGame, su scenario.Setup, ledger, data
 			}
 		case scenario.SeedVault:
 			if st == nil {
-				if st, err = vault.OpenHero(filepath.Join(dataDir, "vaults"), hero, vault.Options{}); err != nil {
+				if st, err = vault.OpenHero(filepath.Join(dataDir, "vaults"), hero, vault.Options{Tabs: func() bool { return tabFill(su.Seeds) }}); err != nil {
 					return out, err
 				}
 				defer st.Close() // a second Close after the explicit one is harmless
@@ -179,6 +181,11 @@ func applySeeds(ctx context.Context, c seedGame, su scenario.Setup, ledger, data
 				return out, err
 			}
 			out.VaultIDs = append(out.VaultIDs, id)
+			if sd.TabCopies > 0 {
+				if err := fillTabs(st, id, sd.TabCopies); err != nil {
+					return out, fmt.Errorf("vault tab fill %s: %w", sd.Code, err)
+				}
+			}
 		default:
 			return out, fmt.Errorf("seed kind %q", sd.Kind)
 		}
@@ -197,6 +204,51 @@ func applySeeds(ctx context.Context, c seedGame, su scenario.Setup, ledger, data
 		out.Seq = lastSeq(filepath.Join(vault.HeroDir(filepath.Join(dataDir, "vaults"), hero), vault.LogFile))
 	}
 	return out, nil
+}
+
+// tabFill reports whether a seed asks for the tab model (pre.vault_records.tab_fill): the store is then opened with tabs on, as
+// the bot's own page does under loot.vaultTabs, and the seeded copies are unit records with positions.
+func tabFill(seeds []scenario.Seed) bool {
+	for _, sd := range seeds {
+		if sd.TabCopies > 0 {
+			return true
+		}
+	}
+	return false
+}
+
+// fillTabs places the record id (already added, on the shelf) in the first cell of the first tab and adds n-1 copies of its
+// item (unit records), each 1 by 1, into the following cells: tab order, then row by row.
+func fillTabs(st *vault.Store, id string, n int) error {
+	rec, ok := st.Get(id)
+	if !ok {
+		return fmt.Errorf("record %s is gone", id)
+	}
+	var cells []vault.At
+	for _, t := range st.Tabs() {
+		if !t.Grid() {
+			continue
+		}
+		cols, rows := max(t.Cols, vault.DefaultCols), max(t.Rows, vault.DefaultRows)
+		for y := 0; y < rows; y++ {
+			for x := 0; x < cols; x++ {
+				cells = append(cells, vault.At{Tab: t.ID, X: x, Y: y, W: 1, H: 1})
+			}
+		}
+	}
+	if n > len(cells) {
+		return fmt.Errorf("%d copies, the tabs have %d cells", n, len(cells))
+	}
+	if err := st.Place(id, cells[0], 0); err != nil {
+		return err
+	}
+	for i := 1; i < n; i++ {
+		at := cells[i]
+		if _, err := st.AddAt(rec.Item, &at, 0); err != nil {
+			return fmt.Errorf("copy %d at %s: %w", i, at, err)
+		}
+	}
+	return nil
 }
 
 // vaultIndex is the position of seed i among the vault seeds.

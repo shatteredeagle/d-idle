@@ -14,6 +14,8 @@ type BossTuning struct {
 	AndarielMinLevel     int // clvl at which the Normal campaign attempts Andariel without a living merc (22 reproduces the old hold)
 	AndarielMinLevelMerc int // the same with a living merc
 	Retreat              int // 1: the staged boss retreat (staging portal, retreat trips, boss chicken line; docs/boss-staging.md) is on
+	Behaviour            int // 1 (default): the player-like boss behaviours of card bossbehaviour (a ready potion before the boss chicken line, corpse recovery after a boss death when the encounter row says so); 0 is the before arm of the Boss Testing Ground
+	HoldRings            int // 1 (default): the outer crowd is cleared ring by ring from the stage point (encounter row holdRings); 0 is the single sweep
 	AndarielHold         int // 1: the campaign makes no unattended Andariel attempt until the throwaway fight (card m3-andariel) has won once
 
 	// Blood Raven kit gate (plan-v2 10.1; numbers from docs/sme/blood-raven-caster.md, U: judgment, not measured).
@@ -36,7 +38,7 @@ func (b BossTuning) AndarielLowFloor() int {
 }
 
 func DefaultBossTuning() BossTuning {
-	return BossTuning{AndarielHold: 1, BRCasterLevel: 9, BRMeleeLevel: 8, BRPotions: 4, BRManaPotions: 2,
+	return BossTuning{Behaviour: 1, HoldRings: 1, AndarielHold: 1, BRCasterLevel: 9, BRMeleeLevel: 8, BRPotions: 4, BRManaPotions: 2,
 		BRTPCharges: 2, BRGold: 250, BRMaxRetreats: 2}
 }
 
@@ -48,6 +50,10 @@ func bossKnobs() []Knob {
 			Desc: "The same override with a living merc; 0 = the class row (every class 10, recommended 13). The quest board starts her by itself only above the act gate level (internal/plandata/actgates.json), never below these floors."},
 		{Key: "boss.retreat", Label: "Boss staging portal and retreat", Unit: "bool", Default: 0, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
 			Desc: "[dark-launch] 0: only encounter rows with onByDefault run (data, internal/boss/encounters.json: today the Paladin Andariel row); the rest keep today's behaviour (the shared chicken line and the safety town portal). 1: every enabled row runs. A running row (today Andariel) opens a staging portal before the pull, retreats through it under retreatPct to heal, and uses the row's own leave line instead of the field chicken line while the portal is open (docs/boss-staging.md). Lets the Boss Testing Ground compare on and off."},
+		{Key: "boss.behaviour", Label: "Boss fight: player-like behaviours", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
+			Desc: "1: while a boss staging portal is open a ready healing potion is drunk before the boss chicken line leaves the game, and after a death to a boss whose encounter row says corpseRetrieve (data, internal/boss/encounters.json: Andariel) the hero goes back for its corpse instead of writing it off. 0: today's behaviour before card bossbehaviour (the before arm of docs/probes/boss-behaviour-2026-12-04.md)."},
+		{Key: "boss.holdRings", Label: "Boss: clear the crowd in rings from the stage point", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
+			Desc: "1: with boss.behaviour on, a row with holdRings (data, internal/boss/encounters.json: Andariel) clears the crowd in the stairs room, then the next ring, and walks back to the staging portal between rings to heal. 0: the single outer sweep of before (the 'current' arm of docs/probes/boss-behaviour-2026-12-04.md)."},
 		{Key: "boss.andarielHold", Label: "Andariel: no unattended attempt yet", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: the board-off campaign (quests.board 0) does not enter Andariel unattended (log: boss: held for andariel (unattended hold ...)) until the throwaway fight of card m3-andariel has won once; the level farms instead. With quests.board on (the default) it has no effect: the board starts her itself when the act gate holds. Attended runs (bossrun) are not affected. ADR 0011 gate 3."},
 		{Key: "boss.brCasterLevel", Label: "Blood Raven floor (Sorc/Druid/Ama)", Unit: "levels", Default: 9, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,

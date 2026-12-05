@@ -94,3 +94,21 @@ func TestActGateRetreatAndSorceressLevels(t *testing.T) {
 		t.Error("a retreat row whose no-retreat level is below the retreat level must be rejected")
 	}
 }
+
+// Card necroandy: the Necromancer has its own PROVISIONAL class row (hypothesis 18, U; the arena card measures it); the
+// Sorceress and Paladin rows are unchanged and the row is a class row, not the summoner archetype it used to inherit.
+func TestActGateNecromancerProvisional(t *testing.T) {
+	nec, err := ActGateFor(GateAndariel, "normal", "summoner", "necromancer")
+	if err != nil {
+		t.Fatal(err)
+	}
+	arch, _ := ActGateFor(GateAndariel, "normal", "summoner", "x")
+	if !nec.Provisional || nec.Level != 18 || nec.LevelMerc != 18 || nec.RequiresRetreat || arch.Provisional {
+		t.Fatalf("necromancer %+v archetype %+v", nec, arch)
+	}
+	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
+	sor, _ := ActGateFor(GateAndariel, "normal", "caster", "sorceress")
+	if pal.Provisional || sor.Provisional || pal.Level != 15 || sor.Level != 18 {
+		t.Fatalf("neighbour rows changed: %+v %+v", pal, sor)
+	}
+}

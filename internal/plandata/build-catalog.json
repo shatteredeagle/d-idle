@@ -1263,6 +1263,18 @@
   {
    "table": "sorceress_normal30_atk",
    "reason": "the DEFAULT Sorceress table since 2026-12-04 (card sorcfireball; Fire Ball attack table for the Andariel window (Fire Bolt to clvl 11, then Fire Ball, no Static Field, all Vitality; card sorcatk, docs/research/sorceress-andariel-damage-plan-2026-12-04.md)); no catalog build page yet"
+  },
+  {
+   "table": "paladin_v2_sac",
+   "reason": "opt-in arm B of card palexp (Sacrifice ahead of Zeal, rows of paladin_normal30_v2); not a player build"
+  },
+  {
+   "table": "paladin_v2_pts",
+   "reason": "opt-in arm D of card palexp (skill points moved to Sacrifice and Might); not a player build"
+  },
+  {
+   "table": "paladin_v2_sacpts",
+   "reason": "opt-in arm E of card palexp (arms B and D together); not a player build"
   }
  ]
 }

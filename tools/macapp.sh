@@ -1,0 +1,186 @@
+#!/usr/bin/env bash
+# Build d.idle.app (and a dmg) from a d.idle bundle folder. Runs on a Mac. Design: docs/research/mac-installer-2026-12-04.md.
+#
+#   MACSIGN_IDENTITY=<Developer ID Application identity> MACSIGN_NOTARY_PROFILE=<notarytool keychain profile> \
+#     tools/macapp.sh [--dry-run] [--adhoc-test] [--notarize] [--dmg] [--launcher BIN] [--menubar BIN] [--icon PNG] [--out DIR] BUNDLE_DIR
+#
+# BUNDLE_DIR is a bundle folder (didle, bin/, d2d/, licenses/, VERSION); it is COPIED into the app and signed inside the
+# app, the folder itself is not changed. Without --launcher the Go launcher cmd/didleapp is built with `go` for arm64. Without
+# --menubar the menu bar helper release/macos/menubar/main.swift is compiled with `swiftc` (it goes to Contents/MacOS/d.idle-menubar).
+# --notarize: notarize and staple the app, then (with --dmg) the dmg too. Never reads or prints a certificate, key or
+# password. Bash 3.2 compatible (macOS /bin/bash).
+set -eu
+
+here=$(cd "$(dirname "$0")" && pwd)
+repo=$(cd "$here/.." && pwd)
+dry=0 adhoc=0 notarize=0 dmg=0 launcher="" menubar="" icon="$repo/assets/branding/final/icon-512.png" out="" bundle=""
+
+usage() { sed -n 2,11p "$0" | sed 's/^# \{0,1\}//'; exit "${1:-2}"; }
+die() { echo "macapp: $*" >&2; exit 1; }
+
+while [ $# -gt 0 ]; do
+  case $1 in
+    --dry-run) dry=1 ;;
+    --adhoc-test) adhoc=1 ;;
+    --notarize) notarize=1 ;;
+    --dmg) dmg=1 ;;
+    --launcher) shift; launcher=${1:?--launcher needs a file} ;;
+    --menubar) shift; menubar=${1:?--menubar needs a file} ;;
+    --icon) shift; icon=${1:?--icon needs a png} ;;
+    --out) shift; out=${1:?--out needs a directory} ;;
+    -h|--help) usage 0 ;;
+    -*) usage ;;
+    *) [ -z "$bundle" ] || usage; bundle=$1 ;;
+  esac
+  shift
+done
+[ -n "$bundle" ] || usage
+[ -d "$bundle" ] || die "$bundle is not a folder"
+bundle=$(cd "$bundle" && pwd)
+[ -f "$bundle/VERSION" ] || die "$bundle/VERSION is missing"
+[ ! -e "$bundle/data" ] || die "$bundle/data exists: the app must not carry user data (use a clean bundle)"
+version=$(head -n 1 "$bundle/VERSION" | sed 's/^bundle //' | tr -d '[:space:]')
+case $version in [0-9]*.[0-9]*.[0-9]*) ;; *) die "VERSION line 1 is not x.y.z: $version" ;; esac
+case $version in *[!0-9.]*) die "VERSION line 1 is not x.y.z: $version" ;; esac
+[ -n "$out" ] || out="$(dirname "$bundle")/macapp-out"
+app="$out/d.idle.app"
+
+if [ "$adhoc" = 1 ]; then
+  [ -z "${CI:-}${GITHUB_ACTIONS:-}" ] || die "--adhoc-test is for local mechanics tests and refuses in CI"
+  [ "$notarize" = 0 ] || die "--adhoc-test cannot notarize"
+  ident=-
+else
+  ident=${MACSIGN_IDENTITY:-}
+  [ -n "$ident" ] || die "MACSIGN_IDENTITY is not set (name or hash of the Developer ID Application identity)"
+  [ "$ident" != "-" ] || die "the ad hoc identity '-' is refused: it cannot be notarized"
+  case $ident in "Apple Development"*) die "an Apple Development identity cannot sign a release: use Developer ID Application" ;; esac
+  [ "$notarize" = 0 ] || [ -n "${MACSIGN_NOTARY_PROFILE:-}" ] || die "MACSIGN_NOTARY_PROFILE is not set"
+fi
+
+run() { echo "+ $*"; [ "$dry" = 1 ] || "$@"; }
+
+# --- the launcher
+if [ -z "$launcher" ]; then
+  launcher="$out/d.idle-launcher"
+  run mkdir -p "$out"
+  echo "+ GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -o $launcher ./cmd/didleapp"
+  [ "$dry" = 1 ] || (cd "$repo" && GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -o "$launcher" ./cmd/didleapp)
+fi
+[ "$dry" = 1 ] || [ -f "$launcher" ] || die "$launcher not found"
+
+# --- the menu bar helper (Swift, AppKit only, no packages): a renderer of `didle tray model --json`
+if [ -z "$menubar" ]; then
+  menubar="$out/d.idle-menubar"
+  run mkdir -p "$out"
+  run swiftc -O -swift-version 5 -o "$menubar" "$repo/release/macos/menubar/main.swift"
+fi
+[ "$dry" = 1 ] || [ -f "$menubar" ] || die "$menubar not found"
+
+# --- the skeleton
+run rm -rf "$app"
+run mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+run cp "$launcher" "$app/Contents/MacOS/d.idle"
+run chmod 755 "$app/Contents/MacOS/d.idle"
+run cp "$menubar" "$app/Contents/MacOS/d.idle-menubar"
+run chmod 755 "$app/Contents/MacOS/d.idle-menubar"
+echo "+ sed s/@VERSION@/$version/ release/macos/Info.plist.in > $app/Contents/Info.plist"
+[ "$dry" = 1 ] || sed "s/@VERSION@/$version/g" "$repo/release/macos/Info.plist.in" > "$app/Contents/Info.plist"
+echo "+ printf APPL???? > $app/Contents/PkgInfo"
+[ "$dry" = 1 ] || printf 'APPL????' > "$app/Contents/PkgInfo"
+run ditto "$bundle" "$app/Contents/Resources/bundle"
+# BUILD stamp: the launcher refreshes the working copy when VERSION is equal but BUILD differs (cmd/didleapp/install.go).
+# Computed from the UNSIGNED input bundle (signing changes the bytes) and written before the app is sealed.
+if [ "$dry" = 1 ]; then
+  echo "+ BUILD = sha256(didle + bot-commit lines of VERSION) > $app/Contents/Resources/bundle/BUILD"
+else
+  build=$( { cat "$bundle/didle"; grep -i 'bot' "$bundle/VERSION" || true; } | shasum -a 256 | cut -d' ' -f1)
+  printf 'sha256:%s\n' "$build" > "$app/Contents/Resources/bundle/BUILD"
+fi
+
+# --- the icon: the project's own icon-512.png, resized into an iconset (no @2x 512 entry: the source is 512 px)
+if [ "$dry" = 1 ]; then
+  echo "+ iconutil -c icns <iconset from $icon> -o $app/Contents/Resources/AppIcon.icns"
+else
+  [ -f "$icon" ] || die "$icon not found"
+  set_=$(mktemp -d)/AppIcon.iconset; mkdir -p "$set_"
+  mk() { sips -z "$2" "$2" "$icon" --out "$set_/icon_$1.png" >/dev/null; }
+  mk 16x16 16; mk 16x16@2x 32; mk 32x32 32; mk 32x32@2x 64; mk 128x128 128; mk 128x128@2x 256
+  mk 256x256 256; mk 256x256@2x 512; mk 512x512 512
+  iconutil -c icns "$set_" -o "$app/Contents/Resources/AppIcon.icns"
+  rm -rf "$(dirname "$set_")"
+fi
+
+# --- sign inside-out: every Mach-O of the embedded bundle, then the launcher, then the app that seals them
+if [ "$adhoc" = 1 ]; then
+  run "$here/macsign.sh" --adhoc-test --sign-only "$app/Contents/Resources/bundle"
+  run codesign --force --timestamp=none --sign - "$app/Contents/MacOS/d.idle-menubar"
+  run codesign --force --timestamp=none --sign - "$app/Contents/MacOS/d.idle"
+  run codesign --force --timestamp=none --sign - "$app"
+else
+  run env MACSIGN_IDENTITY="$ident" "$here/macsign.sh" --sign-only "$app/Contents/Resources/bundle"
+  run codesign --force --options runtime --timestamp --identifier app.didle.app.menubar --sign "$ident" "$app/Contents/MacOS/d.idle-menubar"
+  run codesign --force --options runtime --timestamp --sign "$ident" "$app/Contents/MacOS/d.idle"
+  run codesign --force --options runtime --timestamp --sign "$ident" "$app"
+fi
+run codesign --verify --deep --strict --verbose=2 "$app"
+
+notarize_file() {
+  if [ "$dry" = 1 ]; then
+    echo "+ xcrun notarytool submit $1 --keychain-profile \$MACSIGN_NOTARY_PROFILE --wait"
+    echo "+ (on failure) xcrun notarytool log <submission id> --keychain-profile \$MACSIGN_NOTARY_PROFILE"
+    return 0
+  fi
+  log=$(mktemp)
+  xcrun notarytool submit "$1" --keychain-profile "$MACSIGN_NOTARY_PROFILE" --wait 2>&1 | tee "$log" || true
+  id=$(sed -n 's/^ *id: *//p' "$log" | head -n 1)
+  if grep -q 'status: Accepted' "$log"; then rm -f "$log"; return 0; fi
+  [ -z "$id" ] || xcrun notarytool log "$id" --keychain-profile "$MACSIGN_NOTARY_PROFILE" || true
+  rm -f "$log"
+  die "notarization of $1 was not accepted (log above)"
+}
+
+if [ "$notarize" = 1 ]; then
+  run ditto -c -k --keepParent "$app" "$out/d.idle-$version-app.zip"
+  notarize_file "$out/d.idle-$version-app.zip"
+  run xcrun stapler staple "$app"
+  run xcrun stapler validate "$app"
+  run spctl -a -vvv -t exec "$app"
+fi
+
+if [ "$dmg" = 1 ]; then
+  stage="$out/dmg-stage"
+  d="$out/d.idle-$version.dmg"
+  run rm -rf "$stage" "$d"
+  run mkdir -p "$stage"
+  run ditto "$app" "$stage/d.idle.app"
+  run ln -s /Applications "$stage/Applications"
+  echo "+ write $stage/README.txt"
+  if [ "$dry" = 0 ]; then
+    cat > "$stage/README.txt" <<README
+d.idle $version
+
+1. Drag d.idle into Applications.
+2. Open d.idle from Applications. It opens a page in your browser that asks for your Diablo II 1.14d folder
+   and a hero name. The game files are not part of d.idle and are only read, never changed.
+3. Later starts of d.idle open the dashboard of the running bot.
+4. A small d appears in the menu bar: Start, Stop, the dashboard and Start at login are there. Quitting the icon does not stop d.idle.
+
+Command line (Terminal):  /Applications/d.idle.app/Contents/MacOS/d.idle status | stop | autostart on
+Your data lives in ~/Library/Application Support/d.idle. Delete that folder and d.idle.app to remove everything.
+README
+  fi
+  run hdiutil create -volname "d.idle $version" -srcfolder "$stage" -ov -format UDZO "$d"
+  run rm -rf "$stage"
+  if [ "$adhoc" = 1 ]; then
+    run codesign --force --timestamp=none --sign - "$d"
+  else
+    run codesign --force --timestamp --sign "$ident" "$d"
+  fi
+  if [ "$notarize" = 1 ]; then
+    notarize_file "$d"
+    run xcrun stapler staple "$d"
+    run xcrun stapler validate "$d"
+    run spctl -a -vvv -t open --context context:primary-signature "$d"
+  fi
+fi
+echo "macapp: done (app=$app, dmg=$dmg, notarize=$notarize, adhoc-test=$adhoc, dry-run=$dry)"

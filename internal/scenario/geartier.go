@@ -69,6 +69,21 @@ type GearTier struct {
 	Kit []KitItem `json:"kit,omitempty"`
 	// Stats are attribute moves staged before the gear (so an item that needs the moved attribute can be worn).
 	Stats []StatMove `json:"stats,omitempty"`
+	// Entry is the state a hero enters the boss segment in when it wears this tier (review 2026-12-04 finding 2): the level
+	// the gate is set at, a capped purse, the merc and the potion count. Nil: the tier is not certified (official rows refuse it).
+	Entry *GearEntry `json:"entry,omitempty"`
+}
+
+// GearEntry is GearTier.Entry. Clvl is the level the tier's gate is set at (not the level its items need: T10 items are worn
+// from clvl 10, the Paladin gate is clvl 15), ClvlMargin how far above it a clone may be, GoldMax the purse the runner writes
+// the clone down to (a ledgered SETUP write inside SETUP-EQUIPPED), Merc "on" or "off", Potions the gate's potion count.
+type GearEntry struct {
+	Clvl       int    `json:"clvl"`
+	ClvlMargin int    `json:"clvl_margin"`
+	GoldMax    int    `json:"gold_max"`
+	Merc       string `json:"merc"`
+	Potions    int    `json:"potions"`
+	Source     string `json:"source,omitempty"`
 }
 
 // GearTierFile is data/gearTiers/<class>.json.
@@ -88,6 +103,15 @@ func LoadGearTierFile(class string) (GearTierFile, error) {
 	if err != nil {
 		return GearTierFile{}, fmt.Errorf("no gear tier table for class %q (data/gearTiers/%s.json)", class, strings.ToLower(class))
 	}
+	return parseGearTierFile(b, class)
+}
+
+// requiredGearSlots are the slots every tier fills: a tier is a whole kit (weapon in the right hand, body armour, helm,
+// gloves, boots, belt), never a partial one whose missing slot would read as a bare hero. A class that cannot wear a slot
+// says so in gaps and stays out of the arena until the data is complete.
+var requiredGearSlots = []string{"rhand", "torso", "head", "gloves", "feet", "belt"}
+
+func parseGearTierFile(b []byte, class string) (GearTierFile, error) {
 	var f GearTierFile
 	dec := json.NewDecoder(bytes.NewReader(b))
 	dec.DisallowUnknownFields()
@@ -105,11 +129,22 @@ func LoadGearTierFile(class string) (GearTierFile, error) {
 			}
 			seen[it.Slot] = true
 		}
+		for _, slot := range requiredGearSlots {
+			if !seen[slot] {
+				return GearTierFile{}, fmt.Errorf("gear tiers %s/%s: no %s item (a tier needs %s)", class, name, slot, strings.Join(requiredGearSlots, ", "))
+			}
+		}
 		for _, m := range t.Stats {
 			_, okF := StatIDs[m.From]
 			_, okT := StatIDs[m.To]
 			if !okF || !okT || m.From == m.To || m.Min < 1 || m.Min > 200 {
 				return GearTierFile{}, fmt.Errorf("gear tiers %s/%s: bad stat move %+v (from and to one of str, dex, vit, ene, different, a minimum of 1 to 200)", class, name, m)
+			}
+		}
+		if e := t.Entry; e != nil {
+			if e.Clvl < t.Clvl || e.Clvl > 99 || e.ClvlMargin < 0 || e.ClvlMargin > 5 || e.GoldMax < 0 || e.GoldMax > 100000 ||
+				e.Merc != "on" && e.Merc != "off" || e.Potions < 0 || e.Potions > 16 {
+				return GearTierFile{}, fmt.Errorf("gear tiers %s/%s: bad entry %+v (clvl at least the tier's, margin 0 to 5, gold_max 0 to 100000, merc on or off, potions 0 to 16)", class, name, *e)
 			}
 		}
 		for _, k := range t.Kit {

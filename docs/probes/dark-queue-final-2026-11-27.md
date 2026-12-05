@@ -1,6 +1,7 @@
 # Dark queue: the final flip list (2026-11-27)
 
 > status: current (docs only; nothing was flipped, no lab run was made in this card). Supersedes the verdict column of `docs/probes/dark-queue-plan-2026-11-27.md` (the dossier, kept for the per-row evidence) and the "Flips ready" table of `docs/roadmap-fable.md` where they differ. Rule in force: user decision 2026-11-27, no 24 h waits: flip as soon as the scenario, drill or accelerated soak is green, 2 h hard watch (`tools/flip/flip.py` default), auto-revert. Tags: V = read in the cited file or ledger row on main 093a1aac1, S = secondary claim, U = unverified. All lab evidence is CHEATED-setup, mechanics only.
+> status (2026-12-04, testing methodology review, owner decisions in [variable-control](../process/variable-control.md)): a clean window is not evidence for a knob whose case never arose (standOK, missileDodge, checkpointEnable); see the 2026-12-03 readiness reports (finding 15). Review: [testing-methodology-review-2026-12-04](../research/testing-methodology-review-2026-12-04.md).
 
 ## 1. Where the two docs disagreed, and the ruling
 
