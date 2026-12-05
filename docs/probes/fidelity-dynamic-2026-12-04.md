@@ -34,7 +34,7 @@ Unit tests: `go test -p 1 ./cmd/fiddyn` (mem.Fake and fake d2d), `python3 -I too
 
 ## 4. Setup plan for game.exe (written before any run; every step U until the rehearsal says otherwise)
 
-All on hidden instance i5 only (`D2_INSTANCE=i5 tools/live.sh fiddyn ...`), 23:00 to 07:00 EST, nice 19, after `labrun orion -- top -bn2 -d1` and `tools/capacity.sh --add 1` do not say NO.
+All on hidden instance i5 only (`D2_INSTANCE=i5 tools/live.sh fiddyn ...`), 23:00 to 07:00 EST, nice 19, after the worker-host load check and `tools/capacity.sh --add 1` do not say NO.
 
 1. `tools/game.sh start i5 && tools/game.sh helper i5`, then OOG `create Fiddy sorceress` (name logged in docs/probes/test-characters.md; `D2CHEAT_ALLOW=Fiddy` for the cheat tool, a decision noted in the report). `oog leave`.
 2. Game stopped, save edit (SETUP, ledgered): `d2cheat --reason ... save Fiddy level=18 gold=2000 waypoints=1 skills=54:1,36:8`. Teleport (54) for the hops, Fire Bolt (36) for the combat package on the way; neither is used during a window.
@@ -43,7 +43,7 @@ All on hidden instance i5 only (`D2_INSTANCE=i5 tools/live.sh fiddyn ...`), 23:0
 5. `fiddyn arrive`: waypoint to Catacombs 2 (area 35), exits to areas 36 and 37, then GoTo the point 30 subtiles from her on the line to the hero; the walk length is U (the first rehearsal measures it; the plan allows 6 minutes per rehearsal).
 6. `fiddyn findframe` once (it finds the counter; the address goes into the header and this doc), then per window: `d2cheat --reason ... runstart fidN`, `fiddyn game -frame-addr A -window gN -out ...` (3,000 frames, belt key 2 at frame 900 and key 1 at frame 1800), `d2cheat ledger --since-run fidN` must print `writes after start: 0`.
 7. Fresh game for the next window: `oog leave`, `oog "start Fiddy"` (the character is the same, the game and the map are new; the hero is back in the town with its belt reduced by the two potions: the town step 3 is repeated, buy again). A window is one fresh game each, as the plan asks.
-8. End of night: character alive, in town, no panel open, `d2cheat restore --maxlife N` if the save would otherwise keep 8,000 (the game writes the server unit's max life on Save and Exit), `tools/game.sh stop i5`, `tools/jobs.sh list` empty; HANDOFF in `~/d2d-lab/fiddyn/HANDOFF.md`.
+8. End of night: character alive, in town, no panel open, `d2cheat restore --maxlife N` if the save would otherwise keep 8,000 (the game writes the server unit's max life on Save and Exit), `tools/game.sh stop i5`, `tools/jobs.sh list` empty; the handoff note is kept outside the repo (the report names it).
 
 Known differences between the arms that the analysis cannot remove (named, not hidden): (a) game.exe: she wakes while the hero walks in, so the first frames differ; the first 100 frames of every window are ignored in both arms (`warmup_frames`). (b) The d2d hero is warped to the spot and the level cleared of everything but her; the game.exe hero walks and the window is VOID when anything else stands within 40 subtiles. (c) d2d does not report the poison state of the hero: the poison measures use the net life loss between hits, the same in both arms. (d) The d2d missile list index is not stable between frames: d2d missiles are tracked by distance matching, game.exe by unit id.
 
