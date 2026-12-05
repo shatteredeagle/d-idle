@@ -266,6 +266,7 @@ func arriveEnv(ctx context.Context, log *slog.Logger, gameDir, cache string, dry
 	nv := nav.New(e)
 	cb := combat.New(e, nv)
 	cat := combat.NewCatalog(e.Data)
+	nv.TeleportKeyFn = cb.TeleportKey // as cmd/d2bot/telewire.go does (bossrun does not)
 	nv.Yield = bot.PackYield(bot.YieldDeps{
 		Timeout:  4 * time.Second,
 		Snapshot: e.Snapshot,
