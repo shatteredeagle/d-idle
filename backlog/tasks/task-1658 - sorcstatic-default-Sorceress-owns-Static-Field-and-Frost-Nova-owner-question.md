@@ -16,6 +16,8 @@ card: "sorcstatic"
 branch: agent/sorcstatic
 evidence: docs/research/skill-usage-review-2026-12-04.md
 verified: offline
+partial: true
+partial_reason: "criterion 2: the table row is done and tested offline; the Duriel and Mephisto arena cells with and without combat.staticCasts (n >= 8 per cell) were not run, so any benefit of Static Field is unmeasured (U)"
 result: "Owner decision 2026-12-04: default Sorceress (sorceress_normal30_atk) buys one Static Field point at clvl 6 (replaces the clvl 6 Fire Bolt point; Warmth at clvl 26 becomes Fire Bolt, so Fire Bolt is 10 from clvl 11 to 25, 11 from 26). Static opener and immune fallback are now live for her; the crowd cast and Frost Nova stay dead (Frost Nova not bought). Offline only (not verified live); Duriel/Mephisto arena cells with and without combat.staticCasts not run. Build-specific data: internal/plandata/build-sorceress_normal30_atk.json."
 controls: "table rows only; stats, gear tiers and knobs unchanged; the cold table sorceress_normal30 untouched (docs/process/variable-control.md)"
 owns:
@@ -23,6 +25,7 @@ owns:
   - "internal/leveler/build.go"
   - "internal/leveler/early_test.go"
   - "internal/leveler/palzeal_test.go"
+  - "cmd/d2bot/class_test.go"
   - "internal/buildfile/sorcatk_test.go"
   - "internal/combat/sim_test.go"
 exclusive: []
