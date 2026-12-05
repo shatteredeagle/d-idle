@@ -216,14 +216,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f6d756d70 12-05 13:01 `Merge agent/livefeed2: Merge remote-tracking branch 'origin/main' into agent/livefeed2` (livefeed2)
+- 1cee72299 12-05 12:59 `Merge remote-tracking branch 'origin/main' into agent/livefeed2` (-)
 - 86914f908 12-05 12:57 `Merge agent/d2denvfix: Merge remote-tracking branch 'origin/main' into agent/d2denvfix` (d2denvfix)
 - 81a50032e 12-05 12:55 `Merge remote-tracking branch 'origin/main' into agent/d2denvfix` (-)
 - 9ac17a14f 12-05 12:55 `Merge agent/cardfix1806: cardfix1806: fill the controls line of the vaultnowhere card` (cardfix1806)
+- 78fbd9db8 12-05 12:45 `Merge remote-tracking branch 'origin/main' into agent/livefeed2` (-)
 - 7fb9082ef 12-05 12:35 `Merge agent/cardfix1805: cardfix1805: fill the controls line of the vaultscfix card` (cardfix1805)
 - 2275c269a 12-05 12:20 `Merge agent/monfid2a: Merge branch 'main' into monfid2a` (monfid2a)
 - a197dbc6b 12-05 12:18 `Merge branch 'main' into monfid2a` (-)
 - dbd379d54 12-05 12:13 `Merge agent/monfid2b: Merge branch 'main' into monfid2b` (monfid2b)
-- e5494ba45 12-05 12:13 `Merge agent/monfid2c: Merge branch 'main' into monfid2c` (monfid2c)
-- 7e758e129 12-05 12:12 `Merge agent/vaultgrad: Merge branch 'main' into vaultgrad` (vaultgrad)
-- 404fd7b27 12-05 12:10 `Merge branch 'main' into monfid2b` (-)
 <!-- statusgen:end -->
