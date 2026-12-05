@@ -847,6 +847,271 @@
     "pass_rule": "separation of level and gear: kills of 8 per arm with Clopper-Pearson 95 percent intervals; no gate claim from 8",
     "track": "Paladin from town with the crowd: (a) clvl 16 T18, (b) clvl 18 T10"
   },
+  "sololeveling_arena": {
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-05 (owner request: test the SoloLeveling builds and compare; agent slotest, card TASK-2100)",
+    "registered": "2026-12-05, before any run of this card",
+    "state": "fresh (never used before; the register has no seed at or above 2100 before this entry)",
+    "judge": "the runner's result file per run (assert boss_killed, status, no_writes); no hand verdict",
+    "attempts": "one run per seed per cell; a replay of one seed is never counted twice; a VOID run is rerun unchanged on the same seed",
+    "levels": [
+      18
+    ],
+    "merc": "on",
+    "retreat": "on",
+    "from_town": true,
+    "gear": "auto (T18 at clvl 18)",
+    "seed_split_by_arm": {
+      "paladin_ours": [
+        2100,
+        2107
+      ],
+      "paladin_aa": [
+        2108,
+        2115
+      ],
+      "paladin_sl_start": [
+        2116,
+        2123
+      ],
+      "paladin_sl_hammerdin": [
+        2124,
+        2131
+      ],
+      "sorceress_ours": [
+        2132,
+        2139
+      ],
+      "sorceress_aa": [
+        2140,
+        2147
+      ],
+      "sorceress_sl_start": [
+        2148,
+        2155
+      ],
+      "sorceress_sl_leveling": [
+        2156,
+        2163
+      ],
+      "necromancer_ours_bone": [
+        2164,
+        2171
+      ],
+      "necromancer_aa": [
+        2172,
+        2179
+      ],
+      "necromancer_ours_summoner": [
+        2180,
+        2187
+      ],
+      "necromancer_sl_start": [
+        2188,
+        2195
+      ],
+      "necromancer_sl_bone": [
+        2196,
+        2203
+      ],
+      "necromancer_sl_summon": [
+        2204,
+        2211
+      ]
+    },
+    "seeds": [
+      2100,
+      2101,
+      2102,
+      2103,
+      2104,
+      2105,
+      2106,
+      2107,
+      2108,
+      2109,
+      2110,
+      2111,
+      2112,
+      2113,
+      2114,
+      2115,
+      2116,
+      2117,
+      2118,
+      2119,
+      2120,
+      2121,
+      2122,
+      2123,
+      2124,
+      2125,
+      2126,
+      2127,
+      2128,
+      2129,
+      2130,
+      2131,
+      2132,
+      2133,
+      2134,
+      2135,
+      2136,
+      2137,
+      2138,
+      2139,
+      2140,
+      2141,
+      2142,
+      2143,
+      2144,
+      2145,
+      2146,
+      2147,
+      2148,
+      2149,
+      2150,
+      2151,
+      2152,
+      2153,
+      2154,
+      2155,
+      2156,
+      2157,
+      2158,
+      2159,
+      2160,
+      2161,
+      2162,
+      2163,
+      2164,
+      2165,
+      2166,
+      2167,
+      2168,
+      2169,
+      2170,
+      2171,
+      2172,
+      2173,
+      2174,
+      2175,
+      2176,
+      2177,
+      2178,
+      2179,
+      2180,
+      2181,
+      2182,
+      2183,
+      2184,
+      2185,
+      2186,
+      2187,
+      2188,
+      2189,
+      2190,
+      2191,
+      2192,
+      2193,
+      2194,
+      2195,
+      2196,
+      2197,
+      2198,
+      2199,
+      2200,
+      2201,
+      2202,
+      2203,
+      2204,
+      2205,
+      2206,
+      2207,
+      2208,
+      2209,
+      2210,
+      2211
+    ],
+    "pass_rule": "kills of 8 per arm with Clopper-Pearson 95 percent intervals, A/A on ours for noise; direction only, sets no data number, no default table changes",
+    "evidence": "docs/probes/sololeveling-builds-test-2026-12-05.md",
+    "amendment_1": "2026-12-05, before any run of seeds 2172 to 2211: the Teeth and Bone Spear tables (ours necromancer_leveling_normal30 on 2164-2171, theirs sololeveling_necromancer_start on 2188-2195) both killed 0 of 8 at clvl 18, a floor with no signal (the summoner table of another card killed 7 of 7 there). So the A/A arm necromancer_aa (2172-2179) is run with our necromancer_summoner_normal30 and the arm necromancer_sl_bone (2196-2203) is not run. Each seed is still used once.",
+  "status": "registered, not run"
+  },
+  "sololeveling_leveling": {
+    "decided": "2026-12-05 (owner request, agent slotest, card TASK-2100)",
+    "registered": "2026-12-05, before any run of this card",
+    "state": "fresh (never used before; seeds 2220 to 2255 are not in the register)",
+    "track": "earned leveling speed to clvl 18, no kit, no setup write, writes after start 0; ours vs SoloLeveling Start table, 6 seeds per arm per class",
+    "seed_split_by_arm": {
+      "paladin_ours": [
+        2220,
+        2225
+      ],
+      "paladin_sl_start": [
+        2226,
+        2231
+      ],
+      "sorceress_ours": [
+        2232,
+        2237
+      ],
+      "sorceress_sl_start": [
+        2238,
+        2243
+      ],
+      "necromancer_ours": [
+        2244,
+        2249
+      ],
+      "necromancer_sl_start": [
+        2250,
+        2255
+      ]
+    },
+    "seeds": [
+      2220,
+      2221,
+      2222,
+      2223,
+      2224,
+      2225,
+      2226,
+      2227,
+      2228,
+      2229,
+      2230,
+      2231,
+      2232,
+      2233,
+      2234,
+      2235,
+      2236,
+      2237,
+      2238,
+      2239,
+      2240,
+      2241,
+      2242,
+      2243,
+      2244,
+      2245,
+      2246,
+      2247,
+      2248,
+      2249,
+      2250,
+      2251,
+      2252,
+      2253,
+      2254,
+      2255
+    ],
+    "pass_rule": "time to clvl 18 in virtual minutes, deaths, potions per arm; informational, no gate, no default change",
+    "evidence": "docs/probes/sololeveling-builds-test-2026-12-05.md",
+    "status": "registered, not run"
+  },
   "drink_thresholds": {
     "key": "drink_thresholds",
     "boss": "Andariel",
