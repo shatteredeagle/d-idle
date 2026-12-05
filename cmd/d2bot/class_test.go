@@ -22,7 +22,7 @@ func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
 		lv      string
 	}{
 		{d2.Paladin, "", "paladin", "paladin", "paladin-normal30"},                                         // the table names the class default profile (review 8 fix 4)
-		{d2.Sorceress, "", "sorceress/lightning", combat.BuildLightning, "fallback"},                       // 2026-12-04: a hero owning Static Field (cold table) keeps the class default, not the Fire Ball table
+		{d2.Sorceress, "", "sorceress/fire", combat.Build("fire"), "sorceress_normal30_atk"},               // 2026-12-04 (card sorcstatic): the Fire Ball table buys Static Field, so a hero owning it stays on the class default (Fire Ball)
 		{d2.Sorceress, "sorceress_normal30", "sorceress/cold", combat.Build("cold"), "sorceress_normal30"}, // the cold table, opt-in by name
 		{d2.Sorceress, "fallback", "sorceress/lightning", combat.BuildLightning, "fallback"},
 		{d2.Sorceress, "primary", "sorceress/blizzard", combat.BuildBlizzard, "primary"},

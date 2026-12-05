@@ -8,6 +8,24 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into langedit <!--sg:agent/langedit-->
+- Merge branch 'main' into langaudit <!--sg:agent/langaudit-->
+- Merge branch 'main' into navreview <!--sg:agent/navreview-->
+- Merge branch 'main' into dlmana2 <!--sg:agent/dlmana-->
+- Merge remote-tracking branch 'origin/main' into agent/releasepath <!--sg:agent/releasepath-->
+- Merge branch 'main' into sweepnight <!--sg:agent/sweepnight-->
+- Merge branch 'main' into macapp <!--sg:agent/macapp-->
+- arenagates: drop the second lab path <!--sg:agent/arenagates-->
+- Merge origin/main into respecdriver (test-characters.md: keep both) <!--sg:agent/respecdriver-->
+- sorcstatic: class_test follows the Fire Ball table owning Static Field; card partial for the unrun arena cells <!--sg:agent/sorcstatic-->
+- Merge remote-tracking branch 'origin/main' into agent/barbshouts <!--sg:agent/barbshouts-->
+- Merge remote-tracking branch 'origin/main' into agent/palskill <!--sg:agent/palskill-->
+- Merge remote-tracking branch 'origin/main' into agent/necrotiers <!--sg:agent/necrotiers-->
+- Merge remote-tracking branch 'origin/main' into agent/monrange <!--sg:agent/monrange-->
+- Merge branch 'main' into dlcheck <!--sg:agent/dlcheck-->
+- Merge remote-tracking branch 'origin/main' into agent/fidstatic <!--sg:agent/fidstatic-->
+- Merge remote-tracking branch 'origin/main' into agent/engagetune <!--sg:agent/engagetune-->
+- Merge branch 'main' into engagefix <!--sg:agent/engagefix-->
 - Merge remote-tracking branch 'origin/main' into agent/respecword <!--sg:agent/respecword-->
 - Merge origin/main into bosslog (journal conflicts: keep both sides) <!--sg:agent/bosslog-->
 - Merge branch 'main' into doorsverb <!--sg:agent/doorsverb-->

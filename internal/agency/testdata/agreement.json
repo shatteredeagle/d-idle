@@ -314,9 +314,9 @@
   "table": "barbarian_melee_normal30",
   "class": "barbarian",
   "clvl": 30,
-  "profile": "Bash",
-  "plan": "Bash",
-  "best": "Bash",
+  "profile": "Frenzy",
+  "plan": "Frenzy",
+  "best": "Frenzy",
   "agree": true
  },
  {

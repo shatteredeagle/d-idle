@@ -41,7 +41,11 @@
   "sorceress_earned": {
     "decided": "2026-12-04 (coordinator brief, committed before any run)",
     "track": "earned",
-    "seeds": [401, 402, 403],
+    "seeds": [
+      401,
+      402,
+      403
+    ],
     "build": "Sorceress",
     "pass_rule": "Andariel killed on 2 of 3 by a fresh uncheated Sorceress played from clvl 1, no tier, no clone, no setup write, writes after start 0, accelerated lockstep lab d2d, default build, boss.retreat off, 8 h wall cap per seed",
     "note": "Seed 7 (the sorcheld clone run) is exploratory: it logged an apparent earned Andariel kill at clvl 18, certified here on held-out seeds. Nothing is changed in code or data between seeds; a failure is diagnosed, not fixed, and a rerun after a fix is exploratory only.",
@@ -62,7 +66,16 @@
     "note": "Registered before any run. Nothing is tuned on these seeds; a rerun after a fix is exploratory only.",
     "status": "stopped by the owner, informational (not a gate)",
     "evidence": "docs/probes/earned-paladin-andariel-2-2026-12-04.md"
-
+  },
+  "engagement": {
+    "decided": "2026-12-04 (coordinator brief, card engagefix)",
+    "track": "engagement-arena",
+    "seeds": [800, 801, 802, 803, 804, 805, 806, 807],
+    "build": "Paladin and Sorceress",
+    "pass_rule": "NOT a pass/fail gate: direction evidence. Before and after arms of card engagefix on the same seeds, one factor (the bot commit); metrics: time to clear, kills per minute, fights ended with hostiles left, targets dropped, idle with hostiles.",
+    "note": "Registered before any run. Arena rows are CHEATED/IMPOSSIBLE-setup (mechanics only, docs/process/boss-arena.md); nothing is tuned on these seeds; a rerun after a change is exploratory only.",
+    "status": "pending",
+    "evidence": "docs/probes/engagement-fix-2026-12-04.md"
   },
   "boss_behaviour": {
     "decided": "2026-12-04 (coordinator brief, card bossbehaviour, committed before any measured run)",
@@ -72,6 +85,26 @@
     "arms": "before: boss.behaviour 0; after: boss.behaviour 1; same binary, same seeds, boss.retreat default (the Paladin Andariel row is onByDefault), start in town with the board Start tap so the boss run runs",
     "pass_rule": "kills reported per seed per arm; the pass is a kill; deaths and potions do not count against it (owner rule); judged by the runner (VOID versus FAIL per docs/official-rows.md)",
     "note": "Seeds 600-607 were never used before. A rerun after a fix is exploratory only."
+  },
+  "boss_behaviour_2": {
+    "decided": "2026-12-04 (coordinator brief after the 0 of 8 measurement, card bossbehaviour, committed before any run)",
+    "seeds": [610, 611, 612, 613, 614, 615, 616, 617],
+    "track": "boss behaviour, stairs-room staging (arena, CHEATED setup, direction only)",
+    "build": "Paladin clvl 14 and clvl 16, T10 faithful kit, merc on, Normal",
+    "arms": "before: boss.behaviour 0; current: boss.behaviour 1 boss.holdRings 0 (as of aeee9f5ea); stairs: boss.behaviour 1 boss.holdRings 1; A/A: the before arm run twice on the same seeds (same-seed pairs share the map only, docs/research/seed-determinism-and-twin-2026-12-04.md)",
+    "pass_rule": "kills of 8 per arm and level, runner judged, writes after start 0; the pass is a kill (owner rule); the 8-of-10 release rule is the yardstick, not the gate",
+    "note": "Fresh seeds, never used. A rerun after a fix is exploratory only."
+  },
+  "manakitfit": {
+    "decided": "2026-12-04 (coordinator brief, committed before any run)",
+    "track": "criteria",
+    "seeds": [930, 931, 932, 933, 934, 935, 936, 937],
+    "build": "Sorceress",
+    "status": "done",
+    "outcome": "criteria not met: the knob is inert in the task guard, see evidence",
+    "pass_rule": "enable criteria of dark-launch row route.manaKitFit: the knob 1 arm has no `route guard: blocked monastery (N mana potions` line, no death, no new hard invariant breach, writes after start 0, same 8 seeds as the knob 0 arm",
+    "evidence": "docs/probes/mana-kit-fit-2026-12-04.md",
+    "note": "Criteria run, not a release claim and not part of the 10-seed rule. Evidence: docs/probes/mana-kit-fit-2026-12-04.md"
   },
   "results": [
     {
@@ -104,5 +137,183 @@
       "evidence": "docs/probes/andariel-heldout-sorceress-2026-12-03.md",
       "tier": "void"
     }
-  ]
+  ],
+  "sweeps": {
+    "decided": "2026-12-04 (owner decision, card sweepnight; registered in the commit before the first run)",
+    "seeds": [
+      700,
+      701,
+      702,
+      703,
+      704,
+      705,
+      706,
+      707,
+      708,
+      709,
+      710,
+      711,
+      712,
+      713,
+      714,
+      715,
+      716,
+      717,
+      718,
+      719,
+      720,
+      721,
+      722,
+      723,
+      724,
+      725,
+      726,
+      727,
+      728,
+      729,
+      730,
+      731,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      738,
+      739,
+      740,
+      741,
+      742,
+      743,
+      744,
+      745,
+      746,
+      747,
+      748,
+      749,
+      750,
+      751,
+      752,
+      753,
+      754,
+      755,
+      756,
+      757,
+      758,
+      759,
+      760,
+      761,
+      762,
+      763,
+      764,
+      765,
+      766,
+      767,
+      768,
+      769,
+      770,
+      771,
+      772,
+      773,
+      774,
+      775,
+      776,
+      777,
+      778,
+      779,
+      780,
+      781,
+      782,
+      783,
+      784,
+      785,
+      786,
+      787,
+      788,
+      789,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      796,
+      797,
+      798,
+      799
+    ],
+    "track": "regression",
+    "pass_rule": "none: these are REGRESSION seeds for the standing route sweeps (data/sweeps, d2scenario sweep). They are reusable, tuned on freely, and never support a claim about a solid build or a release; a night takes a window of n of them (default 20), the weekly all 100.",
+    "note": "Exploratory range 700-799; no overlap with the held-out, earned or recert sets above. Each segment x class x seed is one run; the trend (sweeps/trend.jsonl) is per segment and class, not per seed.",
+    "evidence": "docs/probes/route-sweep-first-2026-12-04.md"
+  },
+  "arena_gates": {
+    "decided": "2026-12-04 (owner, popup: faithful arena, 8 seeds per cell; card arenagates)",
+    "registered": "2026-12-04, before any sweep run of this card",
+    "seeds": [
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      508
+    ],
+    "state": "fresh (never used before; the register has no entry at or above 500 except this one)",
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "track": "boss arena, CHEATED setup of a FAITHFUL hero (kit, stats and skills as the staged runs; docs/probes/arena-gates-2026-12-04.md section 1). Sets a readiness level only with n >= 8 per cell and the runner's verdict.",
+    "cells": {
+      "Paladin": {
+        "levels": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "merc": [
+          "on",
+          "off"
+        ],
+        "retreat": [
+          "on",
+          "off"
+        ],
+        "build": "default (Paladin table of internal/plandata)",
+        "note": "retreat off is not selectable on main (boss.retreat 0 keeps the Paladin row on by data); the off arm runs on a scratch tree that differs by that one data bit, stated in the doc"
+      },
+      "Sorceress": {
+        "levels": [
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22
+        ],
+        "merc": [
+          "on"
+        ],
+        "retreat": [
+          "off"
+        ],
+        "builds": [
+          "sorceress_normal30_atk (default, Fire Ball)",
+          "sorceress_normal30 (cold, comparison arm, direction only, same seeds)"
+        ]
+      }
+    },
+    "attempts": "one run per seed per cell (8 independent seeds); a replay of one seed is never counted twice",
+    "judge": "the runner's result file per run (assert boss_killed, status, no_writes); no hand verdict",
+    "void": "a run without a boss decision (no boss run line, no kill, no death), a BLOCKED run, a worn set that differs from the tier at the start, or writes after start above 0 is VOID: rerun unchanged on the same seed, not counted as a fail",
+    "pass_rule": "gate level = the lowest level L of a sweep such that kills >= 7 of 8 at L and at every higher tested level of the same sweep; reported with the 95 percent Clopper-Pearson interval of the kill rate at L. A sweep without such a level has no gate in the tested range.",
+    "comparison": "cold versus Fire Ball: direction only, paired on the same seeds (sign test on discordant seeds); never sets a number",
+    "after": "the seeds are spent by the first complete sweep; a second sweep after a code or data fix draws new seeds (509 and up) and the record lists every set drawn",
+    "status": "registered, not run"
+  }
 }
