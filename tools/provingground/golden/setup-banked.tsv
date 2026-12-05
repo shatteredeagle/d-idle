@@ -256,7 +256,7 @@ nav.inner-cloister-cathedral	Paladin	30	145	29	-	-	0	b35a9a414e8e
 necro.act1-earned	Necromancer	1	0	0	-	-	0	783c3e21469e
 necro.earned-act2	Necromancer	1	0	0	-	-	0	e34465da493a
 necro.level-1-30	Necromancer	1	0	0	-	-	0	e34465da493a
-official.paladin-andariel-t10	Paladin	1	0	0	-	-	0	e42c8b9e14c4
+official.paladin-andariel-t10	Paladin	1	0	0	-	-	0	d6dbd7c466ff
 official.sorceress-andariel-t18	Sorceress	1	0	0	-	-	0	a494cf7c06ba
 points.api-skill-legal-and-illegal	Paladin	6	25	5	-	-	0	838209f05016
 points.api-skill-legal-and-illegal	Sorceress	6	25	5	-	-	0	92c46fd28923
@@ -276,6 +276,7 @@ points.paladin-hammerdin-lands-at-30	Paladin	30	145	29	-	-	0	5491371bdc4f
 points.sheet-matches-dump	Paladin	6	25	5	-	-	0	69911c52c2bb
 points.sheet-matches-dump	Sorceress	6	25	5	-	-	0	8980aea9be4f
 points.sorc-fire-lands-at-30	Sorceress	30	145	29	-	-	0	b7820582d42e
+route.manakitfit-sorc	Sorceress	16	75	15	-	-	0	b18239a70b41
 soak.fault.cancel-storm	Paladin	12	55	11	-	-	0	2d0e5613e49a
 soak.fault.cancel-storm	Sorceress	12	55	11	-	-	0	de54f32e1190
 soak.fault.mixed	Paladin	12	55	11	-	-	0	3e6780f1098c

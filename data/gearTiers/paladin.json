@@ -44,7 +44,7 @@
      "name": "Light Belt"
     }
    ],
-   "gaps": [],
+   "gaps": ["merc kit: a basic weapon and body armour for the hired Rogue (one set per merc type and level, nothing amazing, owner direction 2026-12-04) is NOT set: the fork has no merc equip verb (docs/forkcheats.md lists hire, level, heal, kill, revive, hurt only); the merc fights with its hire gear"],
    "kit": [
     {
      "code": "yps",

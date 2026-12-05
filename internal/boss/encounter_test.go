@@ -462,3 +462,93 @@ func TestTopUpBetweenWavesOfTheOuterClear(t *testing.T) {
 		t.Fatalf("no portal trip: %v", d.log)
 	}
 }
+
+// Owner direction 2026-12-04: the staging room is the stairs room (stageAt "arrival"), the crowd is cleared ring by ring around
+// the stage point with a walk back to it between rings. Paladin row: rings 14, 24, 34 in that order, the hero returns to the stage
+// point between them; with Opts.Rings off the old single sweep (radius 30) runs; the Sorceress row (stageAt "lair_door") keeps the
+// sweep whatever the switch says.
+func TestHoldRingsClearFromTheStairsRoom(t *testing.T) {
+	for _, h := range []struct {
+		name      string
+		class     string
+		melee     bool
+		rings     bool
+		wantClear []string
+	}{
+		{"paladin rings", "paladin", true, true, []string{"clear 14", "clear 24", "clear 34"}},
+		{"paladin single sweep", "paladin", true, false, []string{"clear 30"}},
+		{"sorceress keeps the door tactic", "sorceress", false, true, []string{"clear 30"}},
+	} {
+		t.Run(h.name, func(t *testing.T) {
+			d := newDuel(250, 20, 12, h.melee)
+			d.class, d.pos = h.class, Pt{181, 342}
+			for i := 0; i < 8; i++ {
+				d.addBoss(Mon{Class: 60, Pos: Pt{175 + i, 340}, UniqueNo: -1}, AreaCatacombs4, 5)
+			}
+			s := andariel()
+			s.Kite = nil
+			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, Rings: h.rings})
+			if err != nil {
+				t.Fatalf("%v %v", err, d.log)
+			}
+			var got []string
+			for _, l := range d.log {
+				if len(l) > 6 && l[:6] == "clear " && l != "clear 12" {
+					got = append(got, l)
+				}
+			}
+			if len(got) < len(h.wantClear) {
+				t.Fatalf("clears %v, want %v (phases %v)", got, h.wantClear, res.Phases)
+			}
+			for i, w := range h.wantClear {
+				if got[i] != w {
+					t.Errorf("clear %d = %q, want %q (all %v)", i, got[i], w, got)
+				}
+			}
+			if h.rings && h.class == "paladin" && !has(res, "hold-ring") {
+				t.Errorf("no walk back between rings: %v", res.Phases)
+			}
+		})
+	}
+}
+
+func TestStageAtValidation(t *testing.T) {
+	good := Encounter{Boss: "x", Enabled: true, Stage: Stage{At: "arrival"}, PortalBeforePull: true, Retreat: "portal", RetreatPct: 40, MaxTrips: 2, ChickenPct: 10, StageAt: "arrival", HoldRings: []int{10, 20}}
+	if err := good.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	for name, mod := range map[string]func(e *Encounter){
+		"unknown room":  func(e *Encounter) { e.StageAt = "crater" },
+		"falling rings": func(e *Encounter) { e.HoldRings = []int{20, 10} },
+		"zero ring":     func(e *Encounter) { e.HoldRings = []int{0, 10} },
+	} {
+		e := good
+		mod(&e)
+		if e.Validate() == nil {
+			t.Errorf("%s accepted", name)
+		}
+	}
+}
+
+// The ring clear does not wait for five visible hostiles: the next room's crowd is not in the unit list from the arrival room.
+func TestHoldRingsRunWithFewVisibleHostiles(t *testing.T) {
+	for _, h := range []struct {
+		class string
+		melee bool
+		rings bool
+		want  bool
+	}{{"paladin", true, true, true}, {"paladin", true, false, false}, {"sorceress", false, true, false}} {
+		d := newDuel(250, 20, 12, h.melee)
+		d.class, d.pos = h.class, Pt{181, 342}
+		d.addBoss(Mon{Class: 60, Pos: Pt{175, 340}, UniqueNo: -1}, AreaCatacombs4, 5)
+		s := andariel()
+		s.Kite = nil
+		res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, Rings: h.rings})
+		if err != nil {
+			t.Fatalf("%v", err)
+		}
+		if got := has(res, "hold-ring"); got != h.want {
+			t.Errorf("%s rings %v: hold-ring %v, want %v (%v)", h.class, h.rings, got, h.want, res.Phases)
+		}
+	}
+}

@@ -16,7 +16,6 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | bot.savePointInPlace | dark | 2026-12-03 | 2026-12-06 | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
 | bot.savePointRiskPct | dark | 2026-12-03 | 2026-12-06 | Same arm as bot.savePointCapMin. |
 | respec.driver | dark | 2026-12-04 | 2026-12-07 | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
-| route.manaKitFit | dark | 2026-12-04 | 2026-12-07 | go test ./internal/task ./internal/bot green; sandbox Sorceress run: no `route guard: blocked monastery (N mana potions` lines at 65 max mana, no new hard invariant breach and no death on a guarded transit in the 2 h window |
 | bot.arbiterControl | enabled | 2026-11-26 | 2026-12-09 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-09 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-09 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
@@ -37,7 +36,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 174 | 114 | 2 | 4 | 44 | 0 | 10 | 66% | 2026-12-05 | 17 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| (none) no milestone | 180 | 115 | 3 | 5 | 46 | 0 | 11 | 64% | 2026-12-05 | 19 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
 | m-6 Combat loadout | 45 | 30 | 1 | 1 | 3 | 0 | 10 | 67% | 2026-12-04 | 33 | TASK-1658 sorcstatic, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |

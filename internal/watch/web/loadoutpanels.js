@@ -141,7 +141,7 @@
   }
   function advPut(body) {
     put('/api/loadout/advisor', body).then(function (j) { if (j.ok && j.view) { adv = j.view; renderNotes(); } else say(j.error || ('error ' + j.status)); })
-      .catch(function () { say('The answer route is not reachable.'); });
+      .catch(function () { say('d.idle did not answer. Reload the page and try again.'); });
   }
 
   // ---- survival ----
@@ -196,7 +196,7 @@
       if (j.ok && j.view) { surv = j.view; cur = copyChoice(surv.choice); renderSurv(); say(T.saved); return; }
       if (j.code === 'conflict') { say(T.conflict); loadSurv(); return; }
       say(j.error || ('error ' + j.status));
-    }).catch(function () { say('The answer route is not reachable.'); });
+    }).catch(function () { say('d.idle did not answer. Reload the page and try again.'); });
   }
   function copyChoice(c) { return { dial: c.dial, base: c.base || c.dial, stops: (c.stops || []).slice() }; }
   function loadSurv() {

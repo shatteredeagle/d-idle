@@ -21,7 +21,7 @@
       return fetch(u + path, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: '{}' });
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok || !j.ok) throw new Error((j && j.error) || ('the answer route said HTTP ' + r.status));
+        if (!r.ok || !j.ok) throw new Error((j && j.error) || ('d.idle said HTTP ' + r.status));
         return j;
       });
     });

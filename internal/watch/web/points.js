@@ -29,7 +29,7 @@
     post(path, body).then(function (j) {
       if (!j.ok) say(j.reason || j.error || ('error ' + j.status));
       else if (done) done(j);
-    }).catch(function () { say('the answer route is not reachable'); }).then(function () { busy = false; load(); });
+    }).catch(function () { say('d.idle did not answer. Reload the page and try again.'); }).then(function () { busy = false; load(); });
   }
 
   function render(s) {
@@ -66,7 +66,7 @@
     if (!(s.gear || []).length) g.appendChild(el('li', '', 'Nothing you wear has a requirement.'));
     $('autodesc').textContent = s.autopilot
       ? 'On: the hero spends new points by itself from its plan table.'
-      : 'Off: new points are banked and you are asked. Nothing is spent behind your back.';
+      : 'Off: new points are banked and the hero asks you first. Nothing is spent without your answer.';
     var ab = $('auto'); ab.textContent = s.autopilot ? 'Turn autopilot off' : 'Turn autopilot on';
     ab.onclick = function () { act('/api/hero/points/autopilot', { on: !s.autopilot }); };
     var tr = $('trail'); clear(tr);
@@ -158,7 +158,7 @@
       if (j.needsConfirm && !confirmed) { pickBuild(name, true); return; }
       say(j.ok ? '' : (j.reason || j.error || ('error ' + j.status)));
       loadBuild(); $('t-build').focus();
-    }).catch(function () { say('the answer route is not reachable'); });
+    }).catch(function () { say('d.idle did not answer. Reload the page and try again.'); });
   }
   // The Auto-spend switch names the revision it was read at; a stale one (409 conflict) re-reads the state and says why.
   function setAutoSpend(on, btn) {
@@ -167,7 +167,7 @@
     post('/api/hero/build/autospend', { on: on, rev: st.rev || 0 }).then(function (j) {
       say(j.ok ? '' : (j.reason || j.error || ('error ' + j.status)));
       bkey = ''; loadBuild();
-    }).catch(function () { btn.disabled = false; say('the answer route is not reachable'); });
+    }).catch(function () { btn.disabled = false; say('d.idle did not answer. Reload the page and try again.'); });
   }
   function loadBuild() {
     if (sheet) return; // a sheet is open: do not redraw under it
