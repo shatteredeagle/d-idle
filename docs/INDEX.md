@@ -1343,6 +1343,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [fidelity-dynamic-2026-12-04.md](probes/fidelity-dynamic-2026-12-04.md): Dynamic fidelity: Andariel on the original game.exe against d2d (card fiddyn, 2026-12-04) (status: done with deviations (section 6); the bolt and cadence deviations are explained in section 8 (follow-up of...)
 - [fidprobe.md](probes/fidprobe.md): d2fidprobe run recipe (same-save probe, slice 1) (status: first live run done 2026-11-07 (scenarios 1 to 4, see the last section); the recipe below is VERIFIED LIVE...)
 - [fight-row-rebase-2026-11-29.md](probes/fight-row-rebase-2026-11-29.md): Fight row RED on the rebase-20261130 d2d: diagnosis, 2026-11-29 (status: current (card fightrowdiag, TASK-1249, branch agent/fightrowdiag). Why Proving Ground row...)
 - [fight-trace-2026-12-04.md](probes/fight-trace-2026-12-04.md): Fight trace: first measured symptoms, Paladin vs Sorceress (card fighttrace, 2026-12-04)
