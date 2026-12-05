@@ -233,3 +233,24 @@ func TestRespecPaladinStep(t *testing.T) {
 		t.Errorf("cross class: %v", err)
 	}
 }
+
+// The refund key (card respecdriver): absent is the game's reset, skills and stats are the fork's split, anything else is an
+// error. Two classes, so the rule is not a Sorceress one.
+func TestRespecRefund(t *testing.T) {
+	for _, class := range []string{"sorceress", "paladin"} {
+		for _, c := range []struct{ key, want string }{{``, RefundBoth}, {`,"refund":"both"`, RefundBoth}, {`,"refund":"Skills"`, RefundSkills}, {`,"refund":"stats"`, RefundStats}} {
+			r := strings.Replace(goodStep, `"to":"tgt"`, `"to":"tgt"`+c.key, 1)
+			b, err := ParseBuild(buildJSON(class, "src", r))
+			if err != nil {
+				t.Fatalf("%s %q: %v", class, c.key, err)
+			}
+			if got := b.RespecSteps[0].Refund; got != c.want || b.RespecSteps[0].GameBehaviour() != (c.want == RefundBoth) {
+				t.Errorf("%s %q: refund %q (game behaviour %v), want %q", class, c.key, got, b.RespecSteps[0].GameBehaviour(), c.want)
+			}
+		}
+		bad := strings.Replace(goodStep, `"to":"tgt"`, `"to":"tgt","refund":"gold"`, 1)
+		if _, err := ParseBuild(buildJSON(class, "src", bad)); !errors.Is(err, ErrRespecBad) {
+			t.Errorf("%s: refund gold: %v", class, err)
+		}
+	}
+}

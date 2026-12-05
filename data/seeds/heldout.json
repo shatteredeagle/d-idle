@@ -114,5 +114,74 @@
       "evidence": "docs/probes/andariel-heldout-sorceress-2026-12-03.md",
       "tier": "void"
     }
-  ]
+  ],
+  "arena_gates": {
+    "decided": "2026-12-04 (owner, popup: faithful arena, 8 seeds per cell; card arenagates)",
+    "registered": "2026-12-04, before any sweep run of this card",
+    "seeds": [
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      508
+    ],
+    "state": "fresh (never used before; the register has no entry at or above 500 except this one)",
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "track": "boss arena, CHEATED setup of a FAITHFUL hero (kit, stats and skills as the staged runs; docs/probes/arena-gates-2026-12-04.md section 1). Sets a readiness level only with n >= 8 per cell and the runner's verdict.",
+    "cells": {
+      "Paladin": {
+        "levels": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "merc": [
+          "on",
+          "off"
+        ],
+        "retreat": [
+          "on",
+          "off"
+        ],
+        "build": "default (Paladin table of internal/plandata)",
+        "note": "retreat off is not selectable on main (boss.retreat 0 keeps the Paladin row on by data); the off arm runs on a scratch tree that differs by that one data bit, stated in the doc"
+      },
+      "Sorceress": {
+        "levels": [
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22
+        ],
+        "merc": [
+          "on"
+        ],
+        "retreat": [
+          "off"
+        ],
+        "builds": [
+          "sorceress_normal30_atk (default, Fire Ball)",
+          "sorceress_normal30 (cold, comparison arm, direction only, same seeds)"
+        ]
+      }
+    },
+    "attempts": "one run per seed per cell (8 independent seeds); a replay of one seed is never counted twice",
+    "judge": "the runner's result file per run (assert boss_killed, status, no_writes); no hand verdict",
+    "void": "a run without a boss decision (no boss run line, no kill, no death), a BLOCKED run, a worn set that differs from the tier at the start, or writes after start above 0 is VOID: rerun unchanged on the same seed, not counted as a fail",
+    "pass_rule": "gate level = the lowest level L of a sweep such that kills >= 7 of 8 at L and at every higher tested level of the same sweep; reported with the 95 percent Clopper-Pearson interval of the kill rate at L. A sweep without such a level has no gate in the tested range.",
+    "comparison": "cold versus Fire Ball: direction only, paired on the same seeds (sign test on discordant seeds); never sets a number",
+    "after": "the seeds are spent by the first complete sweep; a second sweep after a code or data fix draws new seeds (509 and up) and the record lists every set drawn",
+    "status": "registered, not run"
+  }
 }
