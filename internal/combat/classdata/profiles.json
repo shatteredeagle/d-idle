@@ -3,6 +3,12 @@
   {
    "class": "sorceress",
    "build": "blizzard",
+   "commit": {
+    "stickBonus": 300,
+    "minCommitMs": 800,
+    "killFirstReach": 20,
+    "demoteSec": 8
+   },
    "avoid": [
     "Chain Lightning",
     "Lightning"
@@ -69,6 +75,12 @@
   {
    "class": "sorceress",
    "build": "cold",
+   "commit": {
+    "stickBonus": 300,
+    "minCommitMs": 800,
+    "killFirstReach": 20,
+    "demoteSec": 8
+   },
    "bands": [
     {
      "minLevel": 24,
@@ -125,6 +137,12 @@
   {
    "class": "sorceress",
    "build": "lightning",
+   "commit": {
+    "stickBonus": 300,
+    "minCommitMs": 800,
+    "killFirstReach": 20,
+    "demoteSec": 8
+   },
    "avoid": [
     "Chain Lightning",
     "Lightning"
@@ -173,6 +191,12 @@
   {
    "class": "sorceress",
    "build": "fire",
+   "commit": {
+    "stickBonus": 300,
+    "minCommitMs": 800,
+    "killFirstReach": 20,
+    "demoteSec": 8
+   },
    "avoid": [
     "Chain Lightning",
     "Lightning"
@@ -308,7 +332,16 @@
      "source": "U judgment: range and gap are planning values; Charge targets a unit and the paladin must hold a melee weapon (live look pending)"
     }
    ],
+   "commit": {
+    "stickBonus": 800,
+    "minCommitMs": 1500,
+    "killFirstReach": 4,
+    "adjacentDist": 3.5,
+    "blockedSwings": 10,
+    "demoteSec": 8
+   },
    "melee": {
+    "backOff": "contact",
     "reach": 4,
     "holdMs": 600,
     "retreatLifePct": 40,
@@ -403,7 +436,16 @@
      "source": "U judgment: range and gap are planning values; Charge targets a unit and the paladin must hold a melee weapon (live look pending)"
     }
    ],
+   "commit": {
+    "stickBonus": 800,
+    "minCommitMs": 1500,
+    "killFirstReach": 4,
+    "adjacentDist": 3.5,
+    "blockedSwings": 10,
+    "demoteSec": 8
+   },
    "melee": {
+    "backOff": "contact",
     "reach": 4,
     "holdMs": 600,
     "retreatLifePct": 40,
@@ -911,7 +953,16 @@
      "source": "U judgment: one leg per fight tick; the attack-sequence rate waits for fidelity A1"
     }
    ],
+   "commit": {
+    "stickBonus": 800,
+    "minCommitMs": 1500,
+    "killFirstReach": 4,
+    "adjacentDist": 3.5,
+    "blockedSwings": 10,
+    "demoteSec": 8
+   },
    "melee": {
+    "backOff": "contact",
     "reach": 4,
     "holdMs": 500,
     "retreatLifePct": 40,
@@ -1116,7 +1167,16 @@
      "source": "U judgment: range, gap and escape numbers are planning values; the landing rule of Leap Attack (a point, not a unit) is the live look of the move card"
     }
    ],
+   "commit": {
+    "stickBonus": 800,
+    "minCommitMs": 1500,
+    "killFirstReach": 4,
+    "adjacentDist": 3.5,
+    "blockedSwings": 10,
+    "demoteSec": 8
+   },
    "melee": {
+    "backOff": "contact",
     "reach": 4,
     "holdMs": 500,
     "retreatLifePct": 40,
@@ -1430,7 +1490,16 @@
     "Battle Command": "f5",
     "Double Swing": "f6"
    },
+   "commit": {
+    "stickBonus": 800,
+    "minCommitMs": 1500,
+    "killFirstReach": 4,
+    "adjacentDist": 3.5,
+    "blockedSwings": 10,
+    "demoteSec": 8
+   },
    "melee": {
+    "backOff": "contact",
     "reach": 4,
     "holdMs": 500,
     "retreatLifePct": 40,
@@ -1619,7 +1688,16 @@
     "Prayer": "f7",
     "Zeal": "f8"
    },
+   "commit": {
+    "stickBonus": 800,
+    "minCommitMs": 1500,
+    "killFirstReach": 4,
+    "adjacentDist": 3.5,
+    "blockedSwings": 10,
+    "demoteSec": 8
+   },
    "melee": {
+    "backOff": "contact",
     "reach": 4,
     "holdMs": 600,
     "retreatLifePct": 40,
