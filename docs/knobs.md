@@ -70,6 +70,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.championEarlyPct | 10 | 0..25 | pp | 0 | 0 | Percentage points added to the healing potion line and the rejuvenation (boss) line while champions (not bosses) are in range, in Normal below character level 15. Champions have about 3x life and +50% damage. 0 = off. SME rule of thumb, EXP. |
 | combat.chickenPct | 25 | 15..45 | % | 15 | 3 | Life percent at or below which the bot leaves the game (Normal, Nightmare). |
 | combat.chickenHellPct | 30 | 20..50 | % | 20 | 2 | Same as chicken, in Hell. |
+| combat.antidoteNormal | 0 | 0..1 | bool | 0 | 2 | [dark-launch] 1: a poisoned Normal hero with an antidote in the belt and poison resist under 75 drinks one (once per 30 s duration, the Hell rule); 0 = no ordinary-combat antidote in Normal (the boss script's own poison hazard is separate). Card antidotestack, docs/probes/drink-thresholds-2026-12-05.md. |
 | combat.drinkManaPct | 25 | 5..60 | % | 5 | 2 | Mana percent that triggers a mana potion. |
 | combat.townPotionMin | 2 | 0..4 | count | 0 | 2 | Healing potions left in the belt at which the bot wants a town trip. |
 | combat.crowdN | 8 | 0..20 | count | 20 | 9 | Hostiles within 8 subtiles that make a crowd: below it the normal drink and chicken rules apply alone. 0 turns the crowd rule off. |
@@ -376,6 +377,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | boss.brTPCharges | 2 | 1..5 | count | 2 | 0 | Town portal tome charges or scrolls needed before each attempt. The bot cannot read charges yet (U), then any portal counts. |
 | boss.brGold | 250 | 0..1500 | gold | 250 | 0 | Gold needed at each attempt: a retreat trip refills potions and a portal, and an empty purse made G1 attempt 8 drain its gold. Below it the character levels and farms first. |
 | boss.brMaxRetreats | 2 | 1..4 | count | 2 | 2 | Retreats to the entry (drink, regroup) one attempt may use. The last one ends the attempt with a town portal; the next attempt waits for more levels. |
+| boss.preAntidotes | 0 | -1..9 | count | 0 | 4 | Antidotes drunk in a row before the first attack when poison resist is under the script's line (Andariel 75); 0 = the script's own single drink, -1 = none, N = N (each adds 30 s to the running state in the game, V read). Card antidotestack probe. |
+| boss.drinkPct | 0 | 0..90 | % | 0 | 10 | Life percent below which a boss fight drinks a healing potion; 0 = the encounter row (drinkPct) or the script's own line (Andariel 50, other bosses 45 to 50). Kolbot SoloPlay drinks at 80 (card bossdrink A/B, docs/probes/drink-thresholds-2026-12-05.md). |
 
 ### merc.*
 

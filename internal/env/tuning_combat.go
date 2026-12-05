@@ -7,6 +7,7 @@ type CombatTuning struct {
 	// Survival thresholds (docs/plan/data/potions-belt.json).
 	DrinkLifePct      int // drink a healing potion below this life %
 	DrinkRejuvPct     int // drink a rejuvenation potion below this life %
+	AntidoteNormal    int // 1: a poisoned Normal hero drinks an antidote like Hell does (card antidotestack); 0 = today
 	DrinkRejuvBossPct int // same against a champion/boss pack once the fight is on (0 = off)
 	ChampionEarlyPct  int // extra life percentage points on the drink lines against champions in Normal below clvl 15 (0 = off)
 	ChickenPct        int // leave the game at or below this life % (Normal, Nightmare)
@@ -133,6 +134,7 @@ func combatKnobs() []Knob {
 		k("championEarlyPct", "Champion early extra", "pp", "Percentage points added to the healing potion line and the rejuvenation (boss) line while champions (not bosses) are in range, in Normal below character level 15. Champions have about 3x life and +50% damage. 0 = off. SME rule of thumb, EXP.", float64(d.ChampionEarlyPct), 0, 25, true),
 		k("chickenPct", "Leave game at", "%", "Life percent at or below which the bot leaves the game (Normal, Nightmare).", float64(d.ChickenPct), 15, 45, true),
 		k("chickenHellPct", "Leave game at (Hell)", "%", "Same as chicken, in Hell.", float64(d.ChickenHellPct), 20, 50, true),
+		k("antidoteNormal", "Antidote on poison in Normal", "bool", "[dark-launch] 1: a poisoned Normal hero with an antidote in the belt and poison resist under 75 drinks one (once per 30 s duration, the Hell rule); 0 = no ordinary-combat antidote in Normal (the boss script's own poison hazard is separate). Card antidotestack, docs/probes/drink-thresholds-2026-12-05.md.", float64(d.AntidoteNormal), 0, 1, true),
 		k("drinkManaPct", "Drink mana potion below", "%", "Mana percent that triggers a mana potion.", float64(d.DrinkManaPct), 5, 60, true),
 		k("townPotionMin", "Town trip at potions left", "count", "Healing potions left in the belt at which the bot wants a town trip.", float64(d.TownPotionMin), 0, 4, true),
 		k("crowdN", "Crowd size", "count", "Hostiles within 8 subtiles that make a crowd: below it the normal drink and chicken rules apply alone. 0 turns the crowd rule off.", float64(d.CrowdN), 0, 20, false),

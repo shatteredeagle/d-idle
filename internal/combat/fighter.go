@@ -1092,7 +1092,7 @@ func (f *Fighter) attackSkills(p *d2.Player) []SkillSpec {
 		} else if sp.Key == "" && p.RightSkill != sp.ID && !f.castsByID() {
 			continue
 		}
-		out = append(out, sp)
+		out = append(out, pr.withRecast(sp))
 	}
 	return f.gearFilter(p, out)
 }

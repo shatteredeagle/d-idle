@@ -17,6 +17,7 @@ card: "priorartkolbot"
 branch: agent/priorartkolbot
 lane: next
 verified: U
+evidence: "tools/preflight-local.sh printed preflight-local: clean on agent/priorartkolbot; leakcheck clean; code read in the Kolbot and SoloPlay clones, nothing run"
 result: "Docs only. docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md (code read in the Kolbot and SoloPlay clones, no run, no live game) and ten To Do cards 2021 to 2030. tools/preflight-local.sh and leakcheck run; nothing verified live."
 owns:
   - "docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md"
