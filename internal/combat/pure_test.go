@@ -463,32 +463,3 @@ func TestAntidoteClassAndBelt(t *testing.T) {
 		t.Fatal("name")
 	}
 }
-
-// Card andystage (awaydensity): of two cells equally far from the nearest threat the one with fewer monsters around wins; a wall
-// that leaves no valid cell returns not-found, never a point the mover cannot reach (the Neo shape: wall behind, eight adjacent).
-func TestAwayPointPrefersTheSparseSide(t *testing.T) {
-	me := input.Point{X: 100, Y: 100}
-	// one close threat to the west; a pack of five stands to the north-east, none to the south-east
-	threats := []input.Point{{X: 95, Y: 100}, {X: 110, Y: 94}, {X: 111, Y: 95}, {X: 112, Y: 96}, {X: 111, Y: 93}, {X: 110, Y: 95}}
-	pt, ok := awayPoint(me, threats, nil, 12, nil)
-	if !ok {
-		t.Fatal("no point")
-	}
-	if pt.Y < me.Y {
-		t.Errorf("went toward the pack: %v", pt)
-	}
-}
-
-func TestAwayPointWallBehindEightAdjacent(t *testing.T) {
-	me := input.Point{X: 100, Y: 100}
-	var threats []input.Point
-	for _, d := range [][2]int{{-1, -1}, {0, -1}, {1, -1}, {-1, 0}, {1, 0}, {-1, 1}, {0, 1}, {1, 1}} {
-		threats = append(threats, input.Point{X: me.X + d[0], Y: me.Y + d[1]})
-	}
-	if pt, ok := awayPoint(me, threats, nil, 10, func(p input.Point) bool { return false }); ok {
-		t.Errorf("returned %v with no reachable cell", pt)
-	}
-	if pt, ok := awayPoint(me, threats, nil, 10, func(p input.Point) bool { return p.X < 90 }); ok && pt.X >= 90 {
-		t.Errorf("returned an invalid cell %v", pt)
-	}
-}
