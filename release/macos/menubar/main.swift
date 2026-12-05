@@ -194,17 +194,55 @@ final class Notices: NSObject, UNUserNotificationCenterDelegate {
         let center = UNUserNotificationCenter.current()
         center.getNotificationSettings { s in
             switch s.authorizationStatus {
-            case .denied:
-                trace("notice dropped: notifications are off for d.idle")
+            case .denied:  // the owner said no: respect it silently
+                self.log("notifications: denied (System Settings, Notifications, d.idle, can allow it again); notice dropped")
             case .notDetermined:
-                center.requestAuthorization(options: [.alert]) { ok, err in
-                    trace("permission asked: \(ok) \(err.map { String(describing: $0) } ?? "")")
-                    if ok { self.send(title, body) }
+                DispatchQueue.main.async {
+                    // an accessory app must be active, or macOS may not show its prompt
+                    NSApp.activate(ignoringOtherApps: true)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                        center.requestAuthorization(options: [.alert]) { ok, err in
+                            let code = (err as NSError?)?.code ?? 0
+                            trace("permission asked: \(ok) \(err.map { String(describing: $0) } ?? "")")
+                            if ok { self.log("notifications: allowed"); self.send(title, body); return }
+                            // refused: did the owner say no, or did macOS refuse before any prompt?
+                            center.getNotificationSettings { after in
+                                if after.authorizationStatus == .denied {
+                                    self.log("notifications: denied (code \(code)); System Settings, Notifications, d.idle can allow it again; notice dropped")
+                                } else {
+                                    self.log("notifications: not available (code \(code)); using osascript")
+                                    self.fallback(title, body)
+                                }
+                            }
+                        }
+                    }
                 }
             default:
                 self.send(title, body)
             }
         }
+    }
+
+    // macOS refused before the owner could answer: show the notice the old way so alerts are not lost. The text is argv, never in the script.
+    func fallback(_ title: String, _ body: String) {
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
+        p.arguments = ["-e", "on run argv", "-e", "display notification (item 2 of argv) with title (item 1 of argv)", "-e", "end run",
+                       title.hasPrefix("-") ? " " + title : title, body.hasPrefix("-") ? " " + body : body]
+        p.standardOutput = FileHandle.nullDevice
+        p.standardError = FileHandle.nullDevice
+        try? p.run()
+    }
+
+    // One line in <data>/logs/didle.log so the owner can read what happened.
+    func log(_ line: String) {
+        let logs = (dir as NSString).deletingLastPathComponent + "/logs"
+        try? FileManager.default.createDirectory(atPath: logs, withIntermediateDirectories: true)
+        let f = logs + "/didle.log"
+        let l = "\(ISO8601DateFormatter().string(from: Date())) \(line)\n"
+        if let h = FileHandle(forWritingAtPath: f) { h.seekToEndOfFile(); h.write(Data(l.utf8)); h.closeFile() }
+        else { FileManager.default.createFile(atPath: f, contents: Data(l.utf8)) }
+        trace(line)
     }
 
     func send(_ title: String, _ body: String) {
