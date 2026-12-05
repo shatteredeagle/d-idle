@@ -11,6 +11,7 @@ Cell: Paladin clvl 18, T18 kit, from town (the board's Start tap, crowd at the d
 | Paladin | new | 3200-3207 | 8 | 63 to 100 | 0 | 152 | 6 of 8 | 0.8 |
 | Paladin | old | 3210-3217 | 7 | 47 to 100 | 0 | 209 | 5 of 8 | 1.6 |
 | Paladin | A/A (old) | 3220-3227 | pending | | | | | |
-| Sorceress | new, old, A/A | 3300-3327 | pending | | | | | |
+| Sorceress | new | 3300-3307 | 7 (1 void: seed 3300 RED, no boss decision) | 59 to 100 of 7 | 0 | 46 | 6 of 7 | 0.0 |
+| Sorceress | old, A/A | 3310-3327 | pending (launcher queued) | | | | | |
 
 Reading (I): Paladin new is not below old (8 against 7, one seed; the old miss, seed 3214, ended "other", not a death). Zero deaths in 16 cells, so there is no death to explain with d2why. No A/A yet, so the difference of one kill is not yet separable from noise; the median kill time is lower (152 against 209 s) and the Paladin used fewer retreat trips. The Sorceress cell and the A/A decide whether the hold stays ON for the Sorceress row; if the new arm drops beyond the A/A gap, the hold ships dark: set `boss.pullHold` default 0 and add `data/darklaunch/boss.pullHold.json` (review_by within 3 days).

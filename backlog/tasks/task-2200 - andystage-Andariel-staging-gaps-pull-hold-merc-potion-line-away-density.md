@@ -1,6 +1,6 @@
 ---
 id: TASK-2200
-title: 'andystage: Andariel staging gaps (pull hold, merc potion line 75, away cell by density)'
+title: 'andystage: Andariel staging gaps (pull hold, merc potion line 75)'
 status: In Progress
 assignee:
   - credit-runner
@@ -18,7 +18,7 @@ lane: next
 verified: U
 partial: true
 partial_reason: "the no-regression arena runs (6 arms of 8) are queued behind a full Mac lab; launcher and handoff in the lab dir; box 3 stays open"
-result: "Pull hold (pullHoldMs 3000 radius 30 on the Paladin, unscoped and Sorceress Andariel rows; knob boss.pullHold default 1), merc potion line 75, away-cell density term, tests for Paladin and Sorceress, all ON. Offline tests green. NOT verified live: the arena no-regression check (kills of 8, A/A) has not run yet. escapecc (2030) and Necromancer items not implemented."
+result: "Pull hold (pullHoldMs 3000 radius 30 on the Paladin, unscoped and Sorceress Andariel rows; knob boss.pullHold default 1), merc potion line 75, tests for Paladin and Sorceress, all ON (the away-cell density rule is main's from kolbotlane2; mine was dropped). Offline tests green. NOT verified live: the arena no-regression check (kills of 8, A/A) has not run yet. escapecc (2030) and Necromancer items not implemented."
 owns:
   - "internal/boss/encounters.json"
   - "internal/boss/encounter.go"

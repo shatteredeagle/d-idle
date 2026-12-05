@@ -34,3 +34,5 @@
 ## 5. No-regression check
 
 See `docs/probes/andystage-2026-12-05.md` (arms, seeds, A/A, kills of 8 with intervals, how each death happened).
+
+Note 2026-12-05 (merge): the awayPoint density rule was also added by agent kolbotlane2 and is merged; this branch keeps main's version and drops its own.
