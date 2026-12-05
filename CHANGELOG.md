@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- andystage: probe doc Sorceress new arm, card text after dropping the duplicate density rule <!--sg:agent/andystage-->
 - Merge branch 'main' into slotest <!--sg:agent/slotest-->
 - Merge remote-tracking branch 'origin/main' into agent/viewerfps2 <!--sg:agent/viewerfps2-->
 - Merge branch 'main' into kolbotlane2 <!--sg:agent/kolbotlane2-->

@@ -20,6 +20,8 @@
       "crowdRetreatPct": 65,
       "clearSliceMs": 2000,
       "maxTopUps": 3,
+      "pullHoldMs": 3000,
+      "pullHoldRadius": 30,
       "preAntidotes": 1,
       "carryAntidotes": 4
     },
@@ -44,6 +46,8 @@
       "crowdRetreatPct": 65,
       "clearSliceMs": 2000,
       "maxTopUps": 3,
+      "pullHoldMs": 3000,
+      "pullHoldRadius": 30,
       "preAntidotes": 1,
       "carryAntidotes": 4
     },
@@ -61,6 +65,8 @@
       "kite": "none",
       "stageAt": "lair_door",
       "corpseRetrieve": true,
+      "pullHoldMs": 3000,
+      "pullHoldRadius": 30,
       "preAntidotes": 1,
       "carryAntidotes": 4
     },
