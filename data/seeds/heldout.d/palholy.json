@@ -1,0 +1,109 @@
+{
+  "palholy_arena": {
+    "key": "palholy_arena",
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-05 (owner request via the coordinator, card palholy)",
+    "registered": "2026-12-05, before any run of this block",
+    "state": "fresh (never used before; ids 5000 and up are not in heldout.json or any heldout.d file)",
+    "judge": "the runner's result file per run (boss_killed, status, no_writes, worn_start_ok); no hand verdict",
+    "attempts": "one run per seed per arm; a VOID or lab-refused run (rc 75, BLOCKED kit) is rerun unchanged on the same seed",
+    "arms": "Paladin, from town with the level crowd, kit read back at start and end (T18 at clvl 18, T10 at clvl 16), merc on, retreat on, no setup write beyond the kit (writes after start: 0). ours = paladin-normal30-v2 (explicit -build), hf = paladin_holyfire_first (slotest's sololeveling_paladin_start with strength 48 at clvl 18 so the kit needs no strength write). A/A = ours again on other seeds. Pass rule for 'Holy Fire first is better': kills of 12 higher than ours AND outside the A/A spread (Fisher one-sided p below 0.1 and the A/A arms within 2 kills of each other)",
+    "cells": {
+      "pal18_ours": [
+        5000,
+        5001,
+        5002,
+        5003,
+        5004,
+        5005,
+        5006,
+        5007,
+        5008,
+        5009,
+        5010,
+        5011
+      ],
+      "pal18_ours_aa": [
+        5012,
+        5013,
+        5014,
+        5015,
+        5016,
+        5017,
+        5018,
+        5019,
+        5020,
+        5021,
+        5022,
+        5023
+      ],
+      "pal18_hf": [
+        5024,
+        5025,
+        5026,
+        5027,
+        5028,
+        5029,
+        5030,
+        5031,
+        5032,
+        5033,
+        5034,
+        5035
+      ],
+      "pal16_ours": [
+        5040,
+        5041,
+        5042,
+        5043,
+        5044,
+        5045,
+        5046,
+        5047,
+        5048,
+        5049,
+        5050,
+        5051
+      ],
+      "pal16_hf": [
+        5052,
+        5053,
+        5054,
+        5055,
+        5056,
+        5057,
+        5058,
+        5059,
+        5060,
+        5061,
+        5062,
+        5063
+      ]
+    }
+  },
+  "palholy_necro_reconcile": {
+    "key": "palholy_necro_reconcile",
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-05 (owner request via the coordinator, card palholy)",
+    "registered": "2026-12-05, before any run of this block",
+    "state": "RERUN of already used seeds on purpose (the question is why two earlier runs of the same cell disagree), so these are not samples for any gate",
+    "judge": "the runner's result file per run",
+    "arms": "table necromancer_summoner_normal30, Necromancer clvl 18, flags as the two earlier runs; same tree and host for both seed sets",
+    "cells": {
+      "necro_seeds_rerun": [
+        1216,
+        1217,
+        1218,
+        1219
+      ],
+      "slotest_seeds_rerun": [
+        2180,
+        2181,
+        2182,
+        2183
+      ]
+    }
+  }
+}

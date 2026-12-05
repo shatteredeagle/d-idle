@@ -1275,6 +1275,10 @@
   {
    "table": "paladin_v2_sacpts",
    "reason": "opt-in arm E of card palexp (arms B and D together); not a player build"
+  },
+  {
+   "table": "paladin_holyfire_first",
+   "reason": "opt-in test variant: Holy Fire first, facts of a GPL-3.0 prior-art build re-written as data with one stat fix (card palholy, docs/probes/palholy-holyfire-ab-2026-12-05.md); off by default, not a player build"
   }
  ]
 }
