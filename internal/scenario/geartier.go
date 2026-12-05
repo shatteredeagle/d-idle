@@ -103,6 +103,15 @@ func LoadGearTierFile(class string) (GearTierFile, error) {
 	if err != nil {
 		return GearTierFile{}, fmt.Errorf("no gear tier table for class %q (data/gearTiers/%s.json)", class, strings.ToLower(class))
 	}
+	return parseGearTierFile(b, class)
+}
+
+// requiredGearSlots are the slots every tier fills: a tier is a whole kit (weapon in the right hand, body armour, helm,
+// gloves, boots, belt), never a partial one whose missing slot would read as a bare hero. A class that cannot wear a slot
+// says so in gaps and stays out of the arena until the data is complete.
+var requiredGearSlots = []string{"rhand", "torso", "head", "gloves", "feet", "belt"}
+
+func parseGearTierFile(b []byte, class string) (GearTierFile, error) {
 	var f GearTierFile
 	dec := json.NewDecoder(bytes.NewReader(b))
 	dec.DisallowUnknownFields()
@@ -119,6 +128,11 @@ func LoadGearTierFile(class string) (GearTierFile, error) {
 				return GearTierFile{}, fmt.Errorf("gear tiers %s/%s: bad item %+v (slot, 3-character code, quality, one item per slot)", class, name, it)
 			}
 			seen[it.Slot] = true
+		}
+		for _, slot := range requiredGearSlots {
+			if !seen[slot] {
+				return GearTierFile{}, fmt.Errorf("gear tiers %s/%s: no %s item (a tier needs %s)", class, name, slot, strings.Join(requiredGearSlots, ", "))
+			}
 		}
 		for _, m := range t.Stats {
 			_, okF := StatIDs[m.From]

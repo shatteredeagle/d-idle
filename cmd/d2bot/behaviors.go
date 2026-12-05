@@ -243,10 +243,13 @@ var (
 func packYield(e *env.Env, cb *combat.Fighter) func(context.Context, []d2.Unit) error {
 	cat := combat.NewCatalog(e.Data)
 	var pin pinState // belt and braces next to combat's own pinned-evade guard (unpinned, boss.go)
+	bt := e.Tune.Bot
 	return bot.PackYield(bot.YieldDeps{
-		Timeout:  4 * time.Second, // short calls so unpinned can see a stuck character
-		Snapshot: e.Snapshot,
-		Friendly: func(s *d2.Snapshot, u d2.Unit) bool { return combat.IsFriendly(s, u, cat) },
+		Timeout:     time.Duration(bt.YieldRoundSec) * time.Second, // short calls so unpinned can see a stuck character
+		StaleRounds: bt.YieldStaleRounds,
+		MaxRounds:   bt.YieldMaxRounds,
+		Snapshot:    e.Snapshot,
+		Friendly:    func(s *d2.Snapshot, u d2.Unit) bool { return combat.IsFriendly(s, u, cat) },
 		Clear: func(ctx context.Context, radius int, timeout time.Duration) error {
 			return unpinned(e, &pin, func() error {
 				_, err := cb.Clear(ctx, combat.ClearOpts{Radius: radius, Timeout: timeout, Yield: true})

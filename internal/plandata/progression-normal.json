@@ -145,7 +145,8 @@
    "name": "Catacombs 4",
    "enter_clvl": 14,
    "leave_clvl": 18,
-   "purpose": "Catacombs 4: Andariel (boss.andarielMinLevel, default 17 without a merc, 15 with; humans kill her at clvl 14 to 18)"
+   "boss_guard": "Andariel",
+   "purpose": "Catacombs 4: Andariel's level. Enter 14 and leave 18 are the XP window of this plan, not her readiness: the class floor is 11 (10 with a merc) and the recommended level 14 (13 with a merc, internal/plandata/boss_levels.go), and the board's act gate (actgates.json) decides when the board starts her. boss_guard keeps the level picker out of this level while that gate is unmet and she is alive (internal/bot/bossguard.go)"
   },
   {
    "area": 40,

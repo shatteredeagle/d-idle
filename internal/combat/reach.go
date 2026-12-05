@@ -84,6 +84,7 @@ func (f *Fighter) ignore(st *fightState, tg Target, why IgnoreReason, detail str
 	st.ignored = append(st.ignored, rec.Ignored)
 	f.note(Note{Kind: "ignore", Text: "Ignoring " + tg.Name + " (" + string(why) + ")", X: tg.Unit.X, Y: tg.Unit.Y, HasPos: true,
 		Secs: int(rec.until.Sub(f.now()).Seconds())})
+	f.eng(st, ignoreCode(why), "", &tg, "why", string(why), "detail", shortDetail(detail))
 	f.info("ignoring target", "monster", tg.Name, "id", tg.Unit.ID, "why", string(why), "detail", detail, "dist", int(tg.Dist))
 }
 
@@ -99,7 +100,7 @@ func (f *Fighter) IgnoredTargets() []Ignored {
 }
 
 // ForgetIgnored clears the memory (the bot calls it when it changes area).
-func (f *Fighter) ForgetIgnored() { f.ignores = nil }
+func (f *Fighter) ForgetIgnored() { f.ignores, f.commit = nil, commitState{} }
 
 // ---- line of sight and firing positions ---------------------------------------------------------------
 

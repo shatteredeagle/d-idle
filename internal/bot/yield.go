@@ -17,14 +17,22 @@ type YieldDeps struct {
 	Clear   func(ctx context.Context, radius int, timeout time.Duration) error
 	Radius  int           // 0 = 12 subtiles
 	Timeout time.Duration // 0 = 20s
+	// StaleRounds ends the hand-over after this many rounds in a row without progress (a kill, or a fall in the life of
+	// the hostiles in reach); 0 = yieldStaleRounds (knob bot.yieldStaleRounds).
+	StaleRounds int
+	// MaxRounds is the hard cap of one hand-over in rounds of Timeout; 0 = yieldMaxRounds (knob bot.yieldMaxRounds).
+	MaxRounds int
 }
 
-// yieldMaxRounds bounds one hand-over: rounds of d.Timeout each (4 s in the live wiring, so about 40 s).
-const yieldMaxRounds = 10
+// Defaults of the hand-over when the wiring gives none: the numbers before card engagefix (2 stale rounds, 10 rounds).
+const (
+	yieldStaleRounds = 2
+	yieldMaxRounds   = 10
+)
 
-// remaining counts the living, non-friendly monsters within the clear radius of the player.
-func (d YieldDeps) remaining(s *d2.Snapshot) int {
-	n := 0
+// remaining counts the living, non-friendly monsters within the clear radius of the player and adds up their life
+// percent (100 when the game gave none), so a fight against one big monster that is losing life counts as progress.
+func (d YieldDeps) remaining(s *d2.Snapshot) (n, life int) {
 	for _, u := range s.Monsters {
 		if !u.Alive() || u.Type != d2.TypeMonster || d.Friendly(s, u) {
 			continue
@@ -32,9 +40,14 @@ func (d YieldDeps) remaining(s *d2.Snapshot) int {
 		dx, dy := float64(u.X-s.Player.X), float64(u.Y-s.Player.Y)
 		if dx*dx+dy*dy <= float64(d.Radius*d.Radius) {
 			n++
+			pct := 100
+			if u.Monster != nil && u.Monster.LifePct > 0 {
+				pct = min(u.Monster.LifePct, 100)
+			}
+			life += pct
 		}
 	}
-	return n
+	return n, life
 }
 
 // PackYield returns the nav Yield hook: a short clear when a walk is stalled by a pack. It does nothing in town or
@@ -46,6 +59,12 @@ func PackYield(d YieldDeps) func(ctx context.Context, near []d2.Unit) error {
 	}
 	if d.Timeout <= 0 {
 		d.Timeout = 20 * time.Second
+	}
+	if d.StaleRounds <= 0 {
+		d.StaleRounds = yieldStaleRounds
+	}
+	if d.MaxRounds <= 0 {
+		d.MaxRounds = yieldMaxRounds
 	}
 	return func(ctx context.Context, near []d2.Unit) error {
 		snap, err := d.Snapshot()
@@ -65,9 +84,12 @@ func PackYield(d YieldDeps) func(ctx context.Context, near []d2.Unit) error {
 		// One call is short on purpose (the unpinned guard needs to see a stuck character), but a pack is not done after
 		// one: live d2play-20261108 had 48 of 108 big fights end at exactly the 4 s timeout with the rest of the pack
 		// alive, and the walk then ran on ("kills two or three, then runs away"). Go on while hostiles stay in reach
-		// and the count keeps falling; two rounds without a kill, or yieldMaxRounds, end it.
-		last, stale := d.remaining(snap), 0
-		for round := 0; round < yieldMaxRounds; round++ {
+		// and the pack keeps losing units or life; StaleRounds without either, or MaxRounds, end it (card engagefix:
+		// a melee hero needs 1.6 s to land the first swing, so two dry 4 s rounds were common and 25 to 42 percent of
+		// Paladin fights ended with the pack alive).
+		last, lastLife := d.remaining(snap)
+		stale := 0
+		for round := 0; round < d.MaxRounds; round++ {
 			err = d.Clear(ctx, d.Radius, d.Timeout)
 			if cerr := ctx.Err(); cerr != nil {
 				return cerr
@@ -79,18 +101,18 @@ func PackYield(d YieldDeps) func(ctx context.Context, near []d2.Unit) error {
 			if serr != nil || s == nil || s.Player == nil || s.Player.InTown() {
 				return nil
 			}
-			left := d.remaining(s)
+			left, life := d.remaining(s)
 			if left == 0 {
 				return nil
 			}
-			if left >= last {
-				if stale++; stale >= 2 {
+			if left >= last && life >= lastLife {
+				if stale++; stale >= d.StaleRounds {
 					return nil
 				}
 			} else {
 				stale = 0
 			}
-			last = left
+			last, lastLife = left, life
 		}
 		return nil
 	}
