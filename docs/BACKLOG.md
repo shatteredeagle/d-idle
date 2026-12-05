@@ -2124,6 +2124,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - mactray: macOS menu bar icon for d.idle (Swift helper over the shared tray model) (TASK-1797, merged 2026-12-05, acceptance 4 of 5): release/macos/menubar/main.swift (AppKit NSStatusItem, no packages) renders `didle tray model --json` (docs/tray-model.md, card linuxtray) every 3 s and runs the row actions ... <!--sg:agent/mactray-->
 - agent/palexp2: Merge branch 'main' into palexp (merged 2026-12-05) <!--sg:agent/palexp2-->
 - winswapfix: Windows swap helper leaves no copy and a failed swap says so (TASK-1798, merged 2026-12-05, acceptance 3 of 3): The helper swaps, then a hidden cmd deletes its temp copy after a ping delay; copies older than 10 minutes whose launcher pid is gone (or older than a day) are swept at the next launcher start and by the helper. ... <!--sg:agent/winswapfix-->
+- wintests: the Windows unit tests of the updater and launcher run green (TASK-1799, merged 2026-12-05, acceptance 3 of 3): Run as .exe on the Windows PC: internal/didleupdate 72 pass, 0 fail, 3 skip; cmd/didlebundle 183 pass, 0 fail, 29 skip (was 14 and 52 failures). ... <!--sg:agent/wintests-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
