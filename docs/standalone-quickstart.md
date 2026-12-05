@@ -2,7 +2,7 @@
 
 > status: THE player guide (UX decision 2026-12-03, Q8): the one page for someone who wants to run d.idle and play along. Audience: players. Developers read [running.md](running.md); the other first-run pages are banner-marked with their audience (quickstart.md, first-session.md, first-hour.md, onboarding*.md). Written from the code of `cmd/didlebundle` and the slice docs ([standalone-bundle.md](standalone-bundle.md), [standalone-bundle2.md](standalone-bundle2.md), [standalone-windows.md](standalone-windows.md)). The clean-machine drill (`docs/probes/bundle-drill-2026-11-30.md`) has not been read into this page yet: anything marked UNVERIFIED depends on it and must be re-checked against that record before release. Windows is partly verified (see its section).
 
-Your hero starts out needing you. The more you teach it, the more it does alone.
+At first the hero asks you to decide most things. Each unlock hands one more decision to the bot.
 
 ## How it plays
 

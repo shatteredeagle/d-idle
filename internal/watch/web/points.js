@@ -29,7 +29,7 @@
     post(path, body).then(function (j) {
       if (!j.ok) say(j.reason || j.error || ('error ' + j.status));
       else if (done) done(j);
-    }).catch(function () { say('the answer route is not reachable'); }).then(function () { busy = false; load(); });
+    }).catch(function () { say('d.idle did not answer. Reload the page and try again.'); }).then(function () { busy = false; load(); });
   }
 
   function render(s) {
@@ -158,7 +158,7 @@
       if (j.needsConfirm && !confirmed) { pickBuild(name, true); return; }
       say(j.ok ? '' : (j.reason || j.error || ('error ' + j.status)));
       loadBuild(); $('t-build').focus();
-    }).catch(function () { say('the answer route is not reachable'); });
+    }).catch(function () { say('d.idle did not answer. Reload the page and try again.'); });
   }
   // The Auto-spend switch names the revision it was read at; a stale one (409 conflict) re-reads the state and says why.
   function setAutoSpend(on, btn) {
@@ -167,7 +167,7 @@
     post('/api/hero/build/autospend', { on: on, rev: st.rev || 0 }).then(function (j) {
       say(j.ok ? '' : (j.reason || j.error || ('error ' + j.status)));
       bkey = ''; loadBuild();
-    }).catch(function () { btn.disabled = false; say('the answer route is not reachable'); });
+    }).catch(function () { btn.disabled = false; say('d.idle did not answer. Reload the page and try again.'); });
   }
   function loadBuild() {
     if (sheet) return; // a sheet is open: do not redraw under it
