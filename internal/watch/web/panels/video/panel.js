@@ -2,6 +2,7 @@ import { videoController, openStream, streamingSupported, registerVideo } from '
 import { questCaption } from '../quest-board/panel.js';
 import { mountBrightness } from './brightness.js';
 import { mountReveal } from './reveal.js';
+import { savePoster, readPoster, bytesToDataUrl, posterStore } from './poster.js';
 import { StreamMonitor, SlowGate, draw as drawStats, HEIGHT_FULL, HEIGHT_COMPACT } from '../../streamstats.js';
 
 // Game video (stage band), shown only when the server offers a stream (/api/config frameUrl). The stream is read by
@@ -39,6 +40,24 @@ export function mount(root, ctx) {
   cap.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); capToggle(); } });
   frame.append(shot, cv, wait, badge, retry, cap);
   ctx.body.append(frame);
+  // The last picture of the previous page load, painted at once (dimmed) until the first live picture: coming back to this page
+  // from another one no longer shows an empty box for the stream's cold start (poster.js).
+  const pstore = () => { try { if (typeof posterStore !== 'function') return null; return posterStore({ localStorage: typeof localStorage !== 'undefined' ? localStorage : null, sessionStorage: typeof sessionStorage !== 'undefined' ? sessionStorage : null }); } catch (e) { return null; } };
+  let poster = false, lastBytes = null, lastType = '';
+  if (typeof readPoster === 'function') {
+    const u = readPoster(pstore(), Date.now());
+    if (u) { poster = true; frame.dataset.stale = '1'; shot.src = u; shot.hidden = false; wait.hidden = true; }
+  }
+  const freshPicture = () => { if (frame.dataset.stale) delete frame.dataset.stale; poster = false; };
+  function keepPoster() {
+    if (typeof savePoster !== 'function' || poster) return; // a poster still on screen is not a newer picture
+    try {
+      if (mode === 'pal' && !cv.hidden && cv.toDataURL) savePoster(pstore(), cv.toDataURL('image/jpeg', 0.8), Date.now());
+      else if (lastBytes) savePoster(pstore(), bytesToDataUrl(lastBytes, lastType), Date.now());
+    } catch (e) { /* no poster */ }
+  }
+  const saveLoop = () => { keepPoster(); ctx.later(saveLoop, 3000); };
+  ctx.later(saveLoop, 3000);
   // The controls are a toolbar BELOW the picture, never over it (a phone's five buttons wrapped across the top of the picture and
   // covered the quest caption and the game's own text; the fit check now fails any control that touches a caption or other text of
   // the card). It wraps, so a button added later never overflows: add one with window.d2video.controls.add({key, label, title,
@@ -260,7 +279,7 @@ export function mount(root, ctx) {
     mon.player = 'palette'; mon.target = 30;
     player = new P.Player({
       canvas: cv, url: src(palUrl), mon,
-      onFrame: () => { palFails = 0; if (cv.hidden) { cv.hidden = false; shot.hidden = true; wait.hidden = true; sharpBtn.hidden = false; palFit(); } onFrame(); },
+      onFrame: () => { palFails = 0; freshPicture(); if (cv.hidden) { cv.hidden = false; shot.hidden = true; wait.hidden = true; sharpBtn.hidden = false; palFit(); } onFrame(); },
       onBytes: (n) => bytes.push([Date.now(), n]),
       log,
       onEnd: (e) => {
@@ -309,6 +328,7 @@ export function mount(root, ctx) {
   function show(bytes, type) {
     if (busy) { pending = [bytes, type]; return; }
     busy = true;
+    lastBytes = bytes; lastType = type;
     const u = URL.createObjectURL(new Blob([bytes], { type }));
     if (shown) URL.revokeObjectURL(shown);
     shown = u;
@@ -320,20 +340,22 @@ export function mount(root, ctx) {
   }
   function openFetch(onFrame, onEnd) {
     mon.player = 'jpeg'; mon.target = 0;
-    return openStream(src(), (b, type) => { bytes.push([Date.now(), b.length]); mon.arrive(b.length, false); show(b, type); onFrame(); }, onEnd);
+    return openStream(src(), (b, type) => { freshPicture(); bytes.push([Date.now(), b.length]); mon.arrive(b.length, false); show(b, type); onFrame(); }, onEnd);
   }
   // <img> fallback: the browser plays the MJPEG itself; 'error' (refused, ended) is the only end signal
   let imgEnd = null, imgFrame = null;
   function openImg(onFrame, onEnd) {
-    imgFrame = onFrame; imgEnd = onEnd;
+    imgFrame = onFrame; imgEnd = onEnd; freshPicture();
     shot.src = src();
     return () => { imgEnd = imgFrame = null; };
   }
   shot.addEventListener('load', () => {
+    if (poster) return; // the poster decoded: it is not a live picture (no state, no fps)
     if (streaming) { blobErrs = 0; decoded(); mon.shownFrame(); } else if (imgFrame) imgFrame();
     shot.hidden = false; wait.hidden = true;
   });
   shot.addEventListener('error', () => {
+    if (poster) { poster = false; delete frame.dataset.stale; shot.hidden = true; wait.hidden = false; return; } // an unreadable poster
     if (streaming) {
       decoded();
       // frames that never decode (a page policy without blob: images): fall back to the browser's own MJPEG <img>
@@ -364,13 +386,13 @@ export function mount(root, ctx) {
   ctl.stats = stats;
   watchRate();
   if (typeof document.addEventListener === 'function') {
-    document.addEventListener('visibilitychange', () => ctl.visibility(document.visibilityState === 'hidden'));
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') keepPoster(); ctl.visibility(document.visibilityState === 'hidden'); });
   }
   if (typeof window.addEventListener === 'function') {
     window.addEventListener('focus', () => ctl.wake());
     window.addEventListener('online', () => ctl.wake());
     // leaving the page closes the stream at once (a navigation or reload must not leave the old page's stream holding a connection)
-    window.addEventListener('pagehide', () => ctl.stop());
+    window.addEventListener('pagehide', () => { keepPoster(); ctl.stop(); });
     window.addEventListener('pageshow', (e) => { if (e && e.persisted) ctl.reconnect(); else ctl.wake(); });
   }
   // Item labels (docs/video-feed.md, "Item labels"): the game's ground item names, as with Alt held in D2. The button is hidden

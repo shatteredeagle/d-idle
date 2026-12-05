@@ -1,0 +1,186 @@
+{
+  "version": "didle.scenario/1",
+  "scenarios": [
+    {
+      "id": "vault.tabs-nowhere",
+      "title": "Vault tabs: every tab full, one drop has nowhere to go: a miss (nowhere), and the shop and filter open",
+      "kind": "behaviour",
+      "tier": "full",
+      "covers": [
+        "town.vault"
+      ],
+      "touches": [
+        "internal/vault/",
+        "internal/vaultplace/",
+        "internal/loot/vault.go",
+        "internal/loot/vaulttabs.go",
+        "internal/watch/vaultapi_tabs.go"
+      ],
+      "pre": {
+        "hero_profile": "banked",
+        "level": 20,
+        "gold": 5000,
+        "stash": 0,
+        "start": "field",
+        "area": 2,
+        "items": [
+          {
+            "code": "hp2",
+            "count": 8
+          },
+          {
+            "code": "mp2",
+            "count": 6
+          },
+          {
+            "code": "lgl",
+            "where": "ground",
+            "quality": 6
+          }
+        ],
+        "vault_records": {
+          "tab_fill": {
+            "code": "rin",
+            "quality": 4,
+            "count": 384
+          }
+        },
+        "belt": [
+          "hp2",
+          "hp2",
+          "hp2",
+          "mp2"
+        ]
+      },
+      "trigger": {
+        "goals": "reach:25",
+        "knobs": {
+          "loot.vaultKeep": 1
+        },
+        "api": [
+          {
+            "after_s": 2,
+            "method": "GET",
+            "listener": "view",
+            "path": "/api/vault/shop"
+          },
+          {
+            "after_s": 2,
+            "method": "GET",
+            "listener": "view",
+            "path": "/api/lootfilter"
+          },
+          {
+            "after_s": 3,
+            "method": "GET",
+            "listener": "view",
+            "path": "/api/vault/shop",
+            "until": "locked",
+            "until_equals": false,
+            "within_s": 150
+          },
+          {
+            "after_s": 3,
+            "method": "GET",
+            "listener": "view",
+            "path": "/api/lootfilter",
+            "until": "locked",
+            "until_equals": false,
+            "within_s": 20
+          }
+        ]
+      },
+      "budget": {
+        "virtual_min": 20
+      },
+      "matrix": {
+        "classes": [
+          "Paladin",
+          "Sorceress"
+        ],
+        "seeds": [
+          11,
+          3
+        ]
+      },
+      "provenance": "SETUP (CHEATED, mechanics only): level, gold and stash gold by stat verbs; vault records and ground items by the declared item verbs. Not evidence about balance or parity.",
+      "assert": [
+        {
+          "kind": "api_reply",
+          "index": 0,
+          "status": 200,
+          "path": "locked",
+          "equals": true,
+          "why": "before the first miss the shop is locked"
+        },
+        {
+          "kind": "api_reply",
+          "index": 1,
+          "status": 200,
+          "path": "locked",
+          "equals": true,
+          "why": "before the first miss the main-tab filter is locked"
+        },
+        {
+          "kind": "vault_api",
+          "path": "tabs.tabs.0.used",
+          "equals": 96,
+          "why": "Main is full from the start (384 one-cell seeded records fill Main and the three plain tabs); nothing was lost"
+        },
+        {
+          "kind": "vault_api",
+          "path": "tabs.tabs.3.used",
+          "equals": 96,
+          "why": "the last plain tab is full too"
+        },
+        {
+          "kind": "vault_missed",
+          "min": 1,
+          "why": "the rare gloves (2 by 2) and anything else the hero picked up had nowhere to go: missed drops are counted (the page omits the counter at zero)"
+        },
+        {
+          "kind": "vault_log",
+          "pattern": "^missed nowhere",
+          "min": 1,
+          "why": "a miss line with reason nowhere (journal word of the `miss` line), at least one: the field start has more drops than the gloves"
+        },
+        {
+          "kind": "vault_log",
+          "pattern": "^recorded",
+          "max": 0,
+          "why": "no drop was recorded: there was no room, and a full tab never trims or sells by itself"
+        },
+        {
+          "kind": "api_reply",
+          "index": 2,
+          "status": 200,
+          "path": "locked",
+          "equals": false,
+          "why": "after the miss the shop is open (ladder row vaultshop)"
+        },
+        {
+          "kind": "api_reply",
+          "index": 3,
+          "status": 200,
+          "path": "locked",
+          "equals": false,
+          "why": "after the miss the filter is open (ladder row lootfilter)"
+        },
+        {
+          "kind": "vault_check",
+          "why": "`d2bot ops vault check` on the vault after the run: 0 findings (enable criterion of the dark-launch row loot.vaultTabs)"
+        },
+        {
+          "kind": "no_writes"
+        }
+      ],
+      "notes": "Design sections 5.1 step 4, 10 and 13 (`vault.tabs-nowhere`). pre.vault_records.tab_fill reads one real magic ring from the fork and stores 384 copies of its record (unit records, tabs on), one per cell of Main and the three plain tabs: every grid is full. The hero stands in a field with rare leather gloves (2 by 2) at its feet: the placer finds no hole, writes one `miss` with reason `nowhere` and emits the seen event `vault_nowhere`, which opens the three ladder rows vaultshop, vaultaffinity and lootfilter together (data/unlocks/ladder.json: all three share the trigger). The two read routes GET /api/vault/shop and GET /api/lootfilter answer {locked:true} until their row opens (V: internal/watch/vaultshopapi.go, lootfilterapi.go); vaultaffinity has no read route, so it is covered by sharing the trigger. Replaces the 383-filler variant of loot.filter-reveal for the nowhere path: the seeding of fillers gave no positions, so those tabs were empty and nothing was ever missed (scratch run 2026-12-03). The hero starts with a belt and pack of potions (a field start without a kit makes it walk to town for potions first, and it leaves the drops lying: Mac lab runs 2026-12-05, 2 of 12 RED for that reason).",
+      "needs": [
+        "item.create",
+        "item.full",
+        "item.vault",
+        "unlock.state"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "nest.crowd.paladin",
+   "title": "Crowd at a hurt hero (card nestfight): 16 Fallen beside a hero at 35 percent life with no potion and no portal, in Blood Moor; first attacks, deaths, time to clear from the bot log",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/bot/yield.go",
+    "internal/bot/engaged.go"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "difficulty": "normal",
+    "start": "field",
+    "area": 2,
+    "level": 10,
+    "gear_tier": "Paladin/T10",
+    "gold": 2000,
+    "items": [
+     {
+      "code": "mp1",
+      "count": 2
+     }
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 16
+     }
+    ],
+    "life_pct": 35
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor"
+   },
+   "budget": {
+    "virtual_min": 8
+   },
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     1600,
+     1601,
+     1602,
+     1603
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED/IMPOSSIBLE, mechanics and direction only, never evidence about balance or play): level, gold, tier kit, potions by debug verbs, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card nestfight (docs/probes/nest-fight-2026-12-05.md). Before and after arms on seeds 1600-1603 (data/seeds/heldout.json key nestfight). Verdict numbers come from the bot logs, not from these asserts.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight.tick ",
+     "min": 1,
+     "why": "the fight loop ran (V marker: castfirst.go fightTick)"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "nest.crowd.sorceress",
+   "title": "Crowd at a hurt hero (card nestfight): 16 Fallen beside a hero at 35 percent life with no potion and no portal, in Blood Moor; first attacks, deaths, time to clear from the bot log",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/bot/yield.go",
+    "internal/bot/engaged.go"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "difficulty": "normal",
+    "start": "field",
+    "area": 2,
+    "level": 10,
+    "gear_tier": "Sorceress/T10",
+    "gold": 2000,
+    "items": [
+     {
+      "code": "mp1",
+      "count": 2
+     }
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 16
+     }
+    ],
+    "life_pct": 35
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor"
+   },
+   "budget": {
+    "virtual_min": 8
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     1600,
+     1601,
+     1602,
+     1603
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED/IMPOSSIBLE, mechanics and direction only, never evidence about balance or play): level, gold, tier kit, potions by debug verbs, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card nestfight (docs/probes/nest-fight-2026-12-05.md). Before and after arms on seeds 1600-1603 (data/seeds/heldout.json key nestfight). Verdict numbers come from the bot logs, not from these asserts.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight.tick ",
+     "min": 1,
+     "why": "the fight loop ran (V marker: castfirst.go fightTick)"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}

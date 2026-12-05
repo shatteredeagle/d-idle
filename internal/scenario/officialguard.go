@@ -3,7 +3,6 @@ package scenario
 import (
 	"encoding/json"
 	"fmt"
-	"os"
 	"path/filepath"
 	"strings"
 )
@@ -143,8 +142,7 @@ func OfficialLabel(problems []string, override bool, register string) (label, wh
 	return LabelDryRun, "an exploratory seed: the dry run of the exact official row", nil
 }
 
-// ReadHeldOut reads data/seeds/heldout.json under root ("" when absent).
+// ReadHeldOut reads the seed register under root: data/seeds/heldout.json merged with data/seeds/heldout.d/*.json (ReadRegister).
 func ReadHeldOut(root string) []byte {
-	b, _ := os.ReadFile(filepath.Join(root, "data", "seeds", "heldout.json"))
-	return b
+	return ReadRegister(filepath.Join(root, "data", "seeds", "heldout.json"))
 }

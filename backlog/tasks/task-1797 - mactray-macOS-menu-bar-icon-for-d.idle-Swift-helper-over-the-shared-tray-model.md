@@ -1,10 +1,13 @@
 ---
 id: TASK-1797
-title: 'mactray: macOS menu bar icon for d.idle (Swift helper over the shared tray model)'
-status: In Progress
+title: >-
+  mactray: macOS menu bar icon for d.idle (Swift helper over the shared tray
+  model)
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-05T13:00:00Z'
+updated_date: '2026-12-05T14:17:00Z'
 labels:
   - ops
   - feature

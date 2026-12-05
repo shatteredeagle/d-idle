@@ -97,7 +97,7 @@ func wireVaultKeep(ref *runnerRef, e *env.Env, c *d2dctl.Client, dataDir, curren
 	k.SellPerVisit = func() int { return e.Tune.Loot.VaultSellPerVisit }
 	autoTrim := func() bool { return e.Tune.Loot.VaultAutoTrim != 0 }
 	home.setAutoTrim(autoTrim)
-	home.setTabs(func() bool { return e.Tune.Loot.VaultTabs != 0 && os.Getenv("D2BOT_RUN") == "" })
+	home.setTabs(tabsEnabled)
 	k.AutoSell = autoTrim
 	k.Prompt = func() bool { return e.Tune.Loot.VaultSellPrompt != 0 }
 	k.IdentifyPolicy = func() int { return bulkid.Effective(e.Tune.Identify, os.Getenv("D2BOT_RUN") != "").Policy }
@@ -723,3 +723,7 @@ func revealMethods(mask int) []string {
 	}
 	return out
 }
+
+// tabsEnabled is the tab model of the vault (graduated from the knob loot.vaultTabs, card vaultgrad): always on for a hero's
+// own play. A measured run (D2BOT_RUN set) keeps the item-count store as before, so its numbers never depend on the tabs.
+func tabsEnabled() bool { return os.Getenv("D2BOT_RUN") == "" }

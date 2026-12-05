@@ -83,6 +83,11 @@ func TestVideoPanelReconnectAndCollapse(t *testing.T) {
 	runNode(t, "testdata/video_panel.js", "web/panels/video/panel.js")
 }
 
+// The last picture is kept across page switches and painted at once on the next mount (poster.js).
+func TestVideoPanelKeepsLastPicture(t *testing.T) {
+	runNode(t, "testdata/video_poster.js", "web/panels/video/panel.js")
+}
+
 func TestVideoPanelLosslessFeedPathAndFallback(t *testing.T) {
 	runNode(t, "testdata/video_pal_panel.js", "web/panels/video/panel.js")
 }

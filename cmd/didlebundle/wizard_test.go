@@ -244,10 +244,7 @@ func TestClasses(t *testing.T) {
 }
 
 func TestClassesMatchSetup(t *testing.T) {
-	raw, err := os.ReadFile("../d2dsetup/tables.json")
-	if err != nil {
-		t.Fatal(err)
-	}
+	raw := readRepoFile(t, "../d2dsetup/tables.json")
 	var setup, mine struct {
 		Classes      []Class `json:"classes"`
 		DefaultClass string  `json:"default_class"`
@@ -271,7 +268,7 @@ func TestCandidateDirs(t *testing.T) {
 	l := CandidateDirs("linux", hm)
 	found := false
 	for _, c := range l {
-		if strings.HasPrefix(c, hm+"/.wine/drive_c/Program Files (x86)") {
+		if strings.HasPrefix(c, filepath.Join(hm, ".wine", "drive_c", "Program Files (x86)")) {
 			found = true
 		}
 	}

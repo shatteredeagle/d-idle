@@ -40,8 +40,7 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vaultKeep": 1,
-          "loot.vaultTabs": 1
+          "loot.vaultKeep": 1
         },
         "api": [
           {
@@ -119,8 +118,6 @@
       "title": "Loot: the first item with nowhere to go opens the shop, affinity and filter entries",
       "kind": "behaviour",
       "tier": "full",
-      "status": "pending",
-      "pending_reason": "the tabs are not filled: the runner cannot lay out the tabs before the start: pre.vault_records puts every seeded record on the shelf (no position) and a bought tab, a tab affinity or a filter cannot be set (a seed step in cmd/d2scenario, not built; internal/scenario has no key for it yet); the fillers also need to be 1 by 1; needs a hidden lab slot: the item verbs (item.create, item.full, item.vault) and a field start with ground items; the recorder is dark (`loot.vaultTabs` default 0, card tabwire) and this scenario turns it on",
       "covers": [
         "town.vault"
       ],
@@ -140,6 +137,14 @@
         "area": 2,
         "items": [
           {
+            "code": "hp2",
+            "count": 8
+          },
+          {
+            "code": "mp2",
+            "count": 6
+          },
+          {
             "code": "rin",
             "where": "ground",
             "quality": 6
@@ -151,40 +156,54 @@
           }
         ],
         "vault_records": {
-          "count": 383,
-          "quality": "normal"
-        }
+          "tab_fill": {
+            "code": "rin",
+            "quality": 4,
+            "count": 383
+          }
+        },
+        "belt": [
+          "hp2",
+          "hp2",
+          "hp2",
+          "mp2"
+        ]
       },
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vaultKeep": 1,
-          "loot.vaultTabs": 1
+          "loot.vaultKeep": 1
         },
         "api": [
           {
-            "after_s": 5,
+            "after_s": 2,
             "method": "GET",
             "listener": "view",
             "path": "/api/vault/shop"
           },
           {
-            "after_s": 5,
+            "after_s": 2,
             "method": "GET",
             "listener": "view",
             "path": "/api/lootfilter"
           },
           {
-            "after_s": 1100,
+            "after_s": 3,
             "method": "GET",
             "listener": "view",
-            "path": "/api/vault/shop"
+            "path": "/api/vault/shop",
+            "until": "locked",
+            "until_equals": false,
+            "within_s": 150
           },
           {
-            "after_s": 1100,
+            "after_s": 3,
             "method": "GET",
             "listener": "view",
-            "path": "/api/lootfilter"
+            "path": "/api/lootfilter",
+            "until": "locked",
+            "until_equals": false,
+            "within_s": 20
           }
         ]
       },
@@ -222,15 +241,13 @@
         {
           "kind": "vault_missed",
           "min": 1,
-          "max": 1,
-          "why": "the 2 by 2 gloves had nowhere to go; the ring fitted the last free cell"
+          "why": "the 2 by 2 gloves had nowhere to go (the ring fitted the last free cell): at least one drop missed; a field start can miss more"
         },
         {
           "kind": "vault_log",
           "pattern": "^missed nowhere",
           "min": 1,
-          "max": 1,
-          "why": "one miss line with reason nowhere (journal word of the `miss` line)"
+          "why": "at least one miss line with reason nowhere (journal word of the `miss` line)"
         },
         {
           "kind": "api_reply",
@@ -247,9 +264,16 @@
           "path": "locked",
           "equals": false,
           "why": "after the miss the filter is open (ladder row lootfilter; vaultaffinity opens on the same trigger and has no read route)"
+        },
+        {
+          "kind": "vault_check",
+          "why": "`d2bot ops vault check` on the vault after the run: 0 findings (enable criterion of the dark-launch row loot.vaultTabs)"
+        },
+        {
+          "kind": "no_writes"
         }
       ],
-      "notes": "Design sections 5.1 step 4 and 10; the section 13 scenario `vault.tabs-nowhere`. Main plus three plain tabs of 96 cells hold 383 one-cell records (one free cell). A rare ring (1 by 1) fits and nothing opens; rare leather gloves (2 by 2) have nowhere: one `miss` with reason `nowhere`, the seen event `vault_nowhere`, and the three ladder rows open. The unlock state is read on the viewer listener: GET /api/vault/shop and GET /api/lootfilter answer {locked:true} until their row opens (V: internal/watch/vaultshopapi.go, lootfilterapi.go). The fillers must be 1 by 1 (jewels or rings) so that the count fills the grid exactly: U, the seed has no size control.",
+      "notes": "Design sections 5.1 step 4 and 10; the section 13 scenario `vault.tabs-nowhere`. Main plus three plain tabs of 96 cells hold 383 one-cell records (one free cell). A rare ring (1 by 1) fits and nothing opens; rare leather gloves (2 by 2) have nowhere: one `miss` with reason `nowhere`, the seen event `vault_nowhere`, and the three ladder rows open. The unlock state is read on the viewer listener: GET /api/vault/shop and GET /api/lootfilter answer {locked:true} until their row opens (V: internal/watch/vaultshopapi.go, lootfilterapi.go). pre.vault_records.tab_fill (card vaultnowhere) stores 383 copies of one real 1 by 1 ring, one per cell, so 383 of the 384 cells are really taken (the old count of 383 mixed fillers had no positions, so the tabs stayed empty and nothing was missed). The reveal is read when it happened (`until`), because a fast host plays the 20 minutes in about a minute of wall time. The hero starts with a belt and pack of potions (a field start without a kit makes it walk to town for potions first, and it leaves the drops lying: Mac lab runs 2026-12-05, 2 of 12 RED for that reason).",
       "needs": [
         "item.create",
         "item.full",
@@ -287,8 +311,7 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vaultKeep": 1,
-          "loot.vaultTabs": 1
+          "loot.vaultKeep": 1
         },
         "api": [
           {
@@ -355,8 +378,6 @@
       "title": "Vault tabs: drops land in the main tab by reading order",
       "kind": "behaviour",
       "tier": "full",
-      "status": "pending",
-      "pending_reason": "all assertion paths are real fields now (replayed offline by TestVaultTabsScenarios); the run needs a hidden lab slot: the item verbs (item.create, item.full, item.vault) and a field start with ground items; the recorder is dark (`loot.vaultTabs` default 0, card tabwire) and this scenario turns it on",
       "covers": [
         "town.vault"
       ],
@@ -376,6 +397,14 @@
         "area": 2,
         "items": [
           {
+            "code": "hp2",
+            "count": 8
+          },
+          {
+            "code": "mp2",
+            "count": 6
+          },
+          {
             "code": "lgl",
             "where": "ground",
             "quality": 6
@@ -387,19 +416,25 @@
           },
           {
             "code": "gcb",
-            "where": "ground"
+            "where": "ground",
+            "quality": 2
           }
         ],
         "vault_records": {
           "count": 1,
           "quality": "normal"
-        }
+        },
+        "belt": [
+          "hp2",
+          "hp2",
+          "hp2",
+          "mp2"
+        ]
       },
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vaultKeep": 1,
-          "loot.vaultTabs": 1
+          "loot.vaultKeep": 1
         }
       },
       "budget": {
@@ -421,8 +456,7 @@
           "kind": "vault_log",
           "pattern": "^recorded",
           "min": 3,
-          "max": 3,
-          "why": "three drops recorded (the seeding is not in the journal)"
+          "why": "at least the three drops lying at the start were recorded (the seeding is not in the journal; a field start kills and picks up more)"
         },
         {
           "kind": "vault_missed",
@@ -432,8 +466,8 @@
         {
           "kind": "vault_api",
           "path": "tabs.tabs.0.used",
-          "equals": 9,
-          "why": "gloves 2 by 2, boots 2 by 2 and one gem cover 9 cells of Main (footprints S: the game's item table)"
+          "why": "gloves 2 by 2, boots 2 by 2 and one gem cover 9 cells of Main at least (footprints S: the game's item table); later pickups add more",
+          "min": 9
         },
         {
           "kind": "vault_api",
@@ -446,9 +480,16 @@
           "path": "tabs.shelf",
           "equals": 1,
           "why": "the seeded filler stays on the shelf: seeding gives no position"
+        },
+        {
+          "kind": "vault_check",
+          "why": "`d2bot ops vault check` on the vault after the run: 0 findings (enable criterion of the dark-launch row loot.vaultTabs)"
+        },
+        {
+          "kind": "no_writes"
         }
       ],
-      "notes": "Design section 5.3 row 7 (filter OFF) as a scenario, with the default tabs Main, t1, t2, t3. Rare gloves, magic boots and a chipped sapphire lie at the hero's feet; all three are recorded in Main (no affinity, no filter before the reveal). Read back by GET /api/vault: Main `used` 9, t1 `used` 0, shelf 1 (the seeded filler). Rows 1 to 6 of 5.3 (affinity, filter, currency tab) are the placer's unit tests (internal/vaultplace) and the scenarios vault.tabs-affinity and vault.gemtab-cap. A filtered (ignored) drop leaves no trace by design, so it is asserted by absence only.",
+      "notes": "Design section 5.3 row 7 (filter OFF) as a scenario, with the default tabs Main, t1, t2, t3. Rare gloves, magic boots and a chipped sapphire lie at the hero's feet; all three are recorded in Main (no affinity, no filter before the reveal). Read back by GET /api/vault: Main `used` 9, t1 `used` 0, shelf 1 (the seeded filler). Rows 1 to 6 of 5.3 (affinity, filter, currency tab) are the placer's unit tests (internal/vaultplace) and the scenarios vault.tabs-affinity and vault.gemtab-cap. A filtered (ignored) drop leaves no trace by design, so it is asserted by absence only. Counts are floors, not exact numbers: a field start records everything the hero picks up in 20 virtual minutes (scratch run 2026-12-03: 7 to 8 recorded, 20 to 21 Main cells). The exact placement rows are the placer's unit tests. The hero starts with a belt and pack of potions (a field start without a kit makes it walk to town for potions first, and it leaves the drops lying: Mac lab runs 2026-12-05, 2 of 12 RED for that reason).",
       "needs": [
         "item.create",
         "item.full",
@@ -460,8 +501,6 @@
       "title": "Vault tabs: moves are all-or-none, an occupied target and a stale version are refused",
       "kind": "behaviour",
       "tier": "full",
-      "status": "pending",
-      "pending_reason": "all assertion paths are real fields now and the whole api script replays offline (TestVaultTabsScenarios); the run needs a hidden lab slot for the three real items (item.create, item.full, item.vault) and the bot with `loot.vaultTabs` 1 (dark)",
       "covers": [
         "town.vault"
       ],
@@ -494,8 +533,7 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vaultKeep": 1,
-          "loot.vaultTabs": 1
+          "loot.vaultKeep": 1
         },
         "api": [
           {
@@ -509,7 +547,9 @@
                   "at": {
                     "tab": "t2",
                     "x": 0,
-                    "y": 0
+                    "y": 0,
+                    "w": 2,
+                    "h": 2
                   }
                 },
                 {
@@ -517,7 +557,9 @@
                   "at": {
                     "tab": "t2",
                     "x": 2,
-                    "y": 0
+                    "y": 0,
+                    "w": 2,
+                    "h": 2
                   }
                 }
               ]
@@ -534,7 +576,9 @@
                   "at": {
                     "tab": "t2",
                     "x": 1,
-                    "y": 0
+                    "y": 0,
+                    "w": 2,
+                    "h": 3
                   }
                 }
               ]
@@ -551,7 +595,9 @@
                   "at": {
                     "tab": "t2",
                     "x": 0,
-                    "y": 4
+                    "y": 4,
+                    "w": 2,
+                    "h": 3
                   }
                 }
               ]
@@ -615,7 +661,7 @@
           "why": "the armor never left the shelf"
         }
       ],
-      "notes": "Design sections 4.4 and 5.4. Seeded: two magic caps (2 by 2) and a magic leather armor (2 by 3), all on the shelf. Call 0 moves both caps into t2 in one `move` line (the version is read when the call is made: `{{vault.ver}}` is `tabs.version` of GET /api/vault). Call 1 aims the armor at a cell the first cap covers: 409 overlap. Call 2 sends version 1, which is stale: 409 stale. After the run the log replays to the same occupancy (`d2bot ops vault check` clean). V: the whole script replays offline against the real handler and store (TestVaultTabsScenarios; footprints from a test table).",
+      "notes": "Design sections 4.4 and 5.4. Seeded: two magic caps (2 by 2) and a magic leather armor (2 by 3), all on the shelf. Call 0 moves both caps into t2 in one `move` line (the version is read when the call is made: `{{vault.ver}}` is `tabs.version` of GET /api/vault). Call 1 aims the armor at a cell the first cap covers: 409 overlap. Call 2 sends version 1, which is stale: 409 stale. After the run the log replays to the same occupancy (`d2bot ops vault check` clean). V: the whole script replays offline against the real handler and store (TestVaultTabsScenarios; footprints from a test table). A move names the footprint (w by h) of the item: the real handler refuses a position whose size is not the game's (code footprint), so the caps are 2 by 2 and the armor 2 by 3 in the calls (Mac lab 2026-12-05).",
       "needs": [
         "item.create",
         "item.full",
@@ -666,8 +712,7 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vaultKeep": 1,
-          "loot.vaultTabs": 1
+          "loot.vaultKeep": 1
         }
       },
       "budget": {
@@ -765,8 +810,7 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vaultKeep": 1,
-          "loot.vaultTabs": 1
+          "loot.vaultKeep": 1
         }
       },
       "budget": {
@@ -851,8 +895,7 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vaultKeep": 1,
-          "loot.vaultTabs": 1
+          "loot.vaultKeep": 1
         },
         "api": [
           {
@@ -980,8 +1023,7 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vaultKeep": 1,
-          "loot.vaultTabs": 1
+          "loot.vaultKeep": 1
         },
         "api": [
           {
@@ -1086,8 +1128,7 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vaultKeep": 1,
-          "loot.vaultTabs": 1
+          "loot.vaultKeep": 1
         },
         "api": [
           {

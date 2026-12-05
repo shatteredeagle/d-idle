@@ -1,10 +1,11 @@
 ---
 id: TASK-1712
 title: 'necroandy: Necromancer Andariel encounter row (stage, retreat, no kite)'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T22:00:00Z'
+updated_date: '2026-12-05T15:41:00Z'
 labels:
   - bot
   - feature

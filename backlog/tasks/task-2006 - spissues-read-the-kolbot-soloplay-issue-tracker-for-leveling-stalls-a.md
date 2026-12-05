@@ -1,0 +1,34 @@
+---
+id: TASK-2006
+title: 'spissues: read the Kolbot-SoloPlay issue tracker for leveling stalls and deaths'
+status: To Do
+assignee:
+  - pro-runner
+created_date: '2026-12-05T12:00:00Z'
+updated_date: '2026-12-05T12:00:00Z'
+labels:
+  - docs
+  - research
+dependencies: []
+priority: high
+ordinal: 1812000
+card: "spissues"
+no_milestone: "from the prior art audit (priorartaudit)"
+lane: next
+owns:
+  - "docs/research/priorart/spissues.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: register row P002 is a High relevance source we only skimmed or never opened (docs/research/priorart/REGISTER.md). Done when: a note answers the questions below. Read: gh issue list and view for blizzhackers/kolbot-SoloPlay (open and closed), with the fix commits. Questions: which stalls, loops and deaths at clvl 1 to 30 users report, what the author changed, and which of those our bot can reach. Group by cause, cite issue numbers. Rules: docs/process/prior-art-sweep.md. Paraphrase only, no code copied, D2R facts marked.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
+- [ ] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
+<!-- AC:END -->

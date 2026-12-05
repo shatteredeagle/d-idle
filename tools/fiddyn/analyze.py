@@ -330,7 +330,9 @@ def main(argv):
     ap.add_argument("--json")
     ap.add_argument("--md")
     a = ap.parse_args(argv)
-    crit = json.load(open(a.criteria))["fidelity_dynamic"]["criteria"]
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "seeds"))
+    import check as seeds_register  # the base file plus data/seeds/heldout.d/*.json
+    crit = seeds_register.load(a.criteria)[0]["fidelity_dynamic"]["criteria"]
     G, vg = collect(a.game, crit, "game")
     D, vd = collect(a.d2d, crit, "d2d")
     rows = build_rows(G, D, crit)

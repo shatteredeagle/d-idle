@@ -190,3 +190,34 @@ func TestParseDecodeLine(t *testing.T) {
 		t.Fatal("caps")
 	}
 }
+
+// V live (card vaultverbs): the rebase-20261130 fork line lists unit-less items as `#-1`.
+const noUnitLine = "#-1 raw=aa00 norm=aa00 code=hp1 q=2 ilvl=1 uid=0 id'd=1 eth=0 sock=0 def=-1 dur=0/0 qty=1 pre=0 suf=0 rare=0,0 aff=0. set=-1 uniq=-1 rw=-1 nprops=0 props= children=0"
+
+func TestParseVaultLineNoUnit(t *testing.T) {
+	r, err := ParseVaultLine(noUnitLine)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !r.NoUnit || r.UnitID != -1 || r.Code != "hp1" || r.Norm != "aa00" {
+		t.Fatalf("no-unit record %+v", r)
+	}
+	if g, _ := ParseVaultLine(vaultLine); g.NoUnit {
+		t.Fatal("a real unit flagged no-unit")
+	}
+	for _, bad := range []string{"#-2 raw=aa norm=bb", "#-1x raw=aa norm=bb", "#-1"} {
+		if _, err := ParseVaultLine(bad); err == nil {
+			t.Fatalf("%q parsed", bad)
+		}
+	}
+}
+
+func TestParseVaultLinesSkipsNoUnit(t *testing.T) {
+	recs, err := parseVaultLines(&Reply{Lines: []string{vaultLine, noUnitLine, ""}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(recs) != 1 || recs[0].UnitID != 12 {
+		t.Fatalf("records %+v", recs)
+	}
+}

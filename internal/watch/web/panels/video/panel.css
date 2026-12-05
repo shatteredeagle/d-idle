@@ -3,6 +3,8 @@
      as tall as the picture and its head, at every width; the picture is contained and centred in the frame */
   [data-panel="video"] .frame { aspect-ratio: 4 / 3; min-block-size: 0; display: grid; place-items: center; background: var(--d-video-bg); color: var(--d-video-text); border-radius: var(--d-r-2); overflow: hidden; }
   [data-panel="video"] .shot { inline-size: 100%; block-size: 100%; min-block-size: 0; object-fit: contain; object-position: center; }
+  /* the last picture of the previous page load, until the first live one arrives (poster.js) */
+  [data-panel="video"] .frame[data-stale] .shot { opacity: 0.55; }
   /* the lossless feed's canvas: hard pixel edges, never smoothed; the page sets whole device pixels per frame pixel (palFit) */
   /* viewer-side brightness (brightness.js): unset at 100%, so the default path has no filter */
   [data-panel="video"] .frame[data-bright]:not([data-bright="100"]) .shot { filter: brightness(var(--vid-bright, 1)); }

@@ -1146,6 +1146,16 @@ func (r *Runner) boardSlice(ctx context.Context, snap *d2.Snapshot, c control, p
 		if l.task.err != nil {
 			return l.task.err
 		}
+		if bp, ok := pl.(boardPlan); ok {
+			key := questboard.ChunkKey(bp.q.ID, bp.c.ID)
+			if typed, ok := r.stallAnswer(ctx, res, key, snap); ok {
+				res = typed // counted by the board; the closure still returns nil so the stuck ladder of do() stays off
+				return nil
+			}
+			if res.Outcome == task.OutRan {
+				r.navStall.forget(key)
+			}
+		}
 		if res.Outcome == task.OutInterrupted {
 			var si safetyInterrupt
 			if cause := context.Cause(ctx); errors.As(cause, &si) {

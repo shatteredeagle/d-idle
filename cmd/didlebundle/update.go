@@ -279,6 +279,7 @@ func (u *updater) applyLocked() (applyResult, int) {
 	if err := u.recordApplied(res.From, res.To, ready.Seq); err != nil {
 		u.warn("updated, but cannot write %s: %v", filepath.Join(u.data, filepath.FromSlash(stateRel)), err)
 	}
+	u.clearSwapResult()
 	u.say("updated %s -> %s", res.From, res.To)
 	return applyDone, exitOK
 }
@@ -470,8 +471,15 @@ func helperMain(d deps, bundle, goos string, rollback bool) int {
 		}
 		time.Sleep(500 * time.Millisecond)
 	}
+	op := "update"
+	if rollback {
+		op = "rollback"
+	}
+	// The helper has no console: its result goes into .upd/last-swap.json, which the next start prints.
+	defer helperCleanup(d, u)
 	if err != nil {
 		u.warn("the update helper could not get the data lock: %v", err)
+		_ = u.writeSwapResult(swapResult{Op: op, Step: "lock", Error: "could not get the data lock: " + err.Error(), Kept: keptNote(nil)})
 		return exitFail
 	}
 	defer release()
@@ -489,11 +497,13 @@ func helperMain(d deps, bundle, goos string, rollback bool) int {
 	}
 	if err != nil {
 		u.warn("update helper: %v", err)
+		_ = u.writeSwapResult(swapResult{Op: op, Step: "swap", Error: err.Error(), From: res.From, To: res.To, Kept: keptNote(err)})
 		return exitFail
 	}
 	if err := u.recordApplied(res.From, res.To, seq); err != nil {
 		u.warn("cannot write the update state: %v", err)
 	}
+	u.clearSwapResult()
 	u.say("updated %s -> %s; start didle again", res.From, res.To)
 	return exitOK
 }
@@ -567,4 +577,15 @@ func (s *syncWriter) Write(p []byte) (int, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return s.w.Write(p)
+}
+
+// helperCleanup runs when the helper ends: it asks the OS to delete the helper's own temp copy after it has
+// exited (a running exe cannot delete itself on Windows) and sweeps older copies of earlier runs.
+func helperCleanup(d deps, u *updater) {
+	if isHelperCopy(d.Exe, d.Tmp) {
+		scheduleSelfDelete(d.Exe)
+	}
+	if d.Tmp != "" {
+		cleanSwapHelpers(d.Tmp, u.now(), d.alive())
+	}
 }

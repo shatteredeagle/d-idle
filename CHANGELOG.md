@@ -8,6 +8,45 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- cardfix189x: fill evidence and verified of tasks 1891 to 1893 <!--sg:agent/cardfix189x-->
+- Merge branch 'main' into nestfight <!--sg:agent/nestfight-->
+- Merge main into ciflow <!--sg:agent/ciflow-->
+- Merge branch 'main' into priorartkolbot <!--sg:agent/cardfix2020-->
+- Merge branch 'main' into bossdrink <!--sg:agent/bossdrink-->
+- Merge branch 'main' into priorartcommunity <!--sg:agent/priorartcommunity-->
+- Merge branch 'main' into kolbotskills <!--sg:agent/skillscaffold-->
+- Merge branch 'main' into priorartengine <!--sg:agent/priorartengine-->
+- Merge branch 'main' into priorartkolbot <!--sg:agent/priorartkolbot-->
+- Merge branch 'main' into priorartother <!--sg:agent/priorartother-->
+- Merge branch 'main' into priorartaudit <!--sg:agent/priorartaudit-->
+- Merge branch 'main' into sololeveling <!--sg:agent/sololeveling-->
+- Merge remote-tracking branch 'origin/main' into agent/macnotify <!--sg:agent/macnotify-->
+- Merge remote-tracking branch 'origin/main' into agent/neoincident <!--sg:agent/neoincident-->
+- Merge branch 'main' into act2matrix <!--sg:agent/act2matrix-->
+- Merge remote-tracking branch 'origin/main' into agent/livefeed2 <!--sg:agent/livefeed2-->
+- Merge remote-tracking branch 'origin/main' into agent/d2denvfix <!--sg:agent/d2denvfix-->
+- cardfix1806: fill the controls line of the vaultnowhere card <!--sg:agent/cardfix1806-->
+- cardfix1805: fill the controls line of the vaultscfix card <!--sg:agent/cardfix1805-->
+- Merge branch 'main' into monfid2a <!--sg:agent/monfid2a-->
+- Merge branch 'main' into monfid2b <!--sg:agent/monfid2b-->
+- Merge branch 'main' into monfid2c <!--sg:agent/monfid2c-->
+- Merge branch 'main' into vaultgrad <!--sg:agent/vaultgrad-->
+- Merge branch 'main' into monfid2d <!--sg:agent/monfid2d-->
+- Merge branch 'main' into palgatefix <!--sg:agent/palgatefix-->
+- Merge branch 'main' into act1matrix <!--sg:agent/act1matrix-->
+- Merge remote-tracking branch 'origin/main' into agent/vaultverbs <!--sg:agent/vaultverbs-->
+- Merge remote-tracking branch 'origin/main' into agent/vaultnowhere <!--sg:agent/vaultnowhere-->
+- Merge remote-tracking branch 'origin/main' into agent/vaultscfix <!--sg:agent/vaultscfix-->
+- Merge origin/main into palgate (keep both seed blocks) <!--sg:agent/palgate-->
+- Merge origin/main into navstall <!--sg:agent/navstall-->
+- macbuild3: kit3 and notarize-app3.sh on the Mac, local drill of the signed app <!--sg:agent/macbuild3-->
+- Merge branch 'main' into openwait <!--sg:agent/openwait-->
+- Merge branch 'main' into livefeed <!--sg:agent/livefeed-->
+- Merge branch 'main' into vaultstatus <!--sg:agent/vaultstatus-->
+- appfresh: card assignee <!--sg:agent/appfresh-->
+- Merge branch 'main' into wintests <!--sg:agent/wintests-->
+- Merge branch 'main' into winswapfix <!--sg:agent/winswapfix-->
+- Merge branch 'main' into palexp <!--sg:agent/palexp2-->
 - Merge branch 'main' into mactray <!--sg:agent/mactray-->
 - Merge branch 'main' into palexp <!--sg:agent/palexp-->
 - Merge branch 'main' into necroready2 <!--sg:agent/necroready2-->

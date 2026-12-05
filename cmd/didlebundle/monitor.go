@@ -69,6 +69,24 @@ func httpGet(ctx context.Context, url, token string) ([]byte, error) {
 	return io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 }
 
+// dashboardUp is the real probe: any HTTP answer from the dashboard address counts (a 401 or a redirect also
+// proves the server listens). No token is sent.
+func dashboardUp(ctx context.Context, url string) bool {
+	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return false
+	}
+	c := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	resp, err := c.Do(req)
+	if err != nil {
+		return false
+	}
+	resp.Body.Close()
+	return true
+}
+
 func readyUpdate(root string) (string, bool) {
 	r, err := didleupdate.ReadReady(root)
 	return r.Version, err == nil

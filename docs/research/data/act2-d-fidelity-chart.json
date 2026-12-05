@@ -1,0 +1,1397 @@
+{
+ "title": "Act 2 monster fidelity chart data, part D (bosses, superuniques, family mods, Act 2 mercenary)",
+ "date": "2026-12-05",
+ "card": "monfid2d",
+ "sources": [
+  "docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md",
+  "docs/research/covmonai2-trace.md",
+  "docs/research/monster-mods-trace.md",
+  "docs/research/mercstats-trace.md"
+ ],
+ "target": "classic 1.14d vs d2d fork commit cbd04ef7b (static read, no run in this card)",
+ "kill_mix": {
+  "logs": 0,
+  "kills": 0,
+  "caveat": "no Act 2 kill logs were counted; weights are null",
+  "unattributed_pct": null
+ },
+ "value_legend": {
+  "MATCH": "compared or read and equal",
+  "DEVIATES": "a difference was found",
+  "UNTESTED": "not compared, or only a part compared (see partial)",
+  "NA": "the layer does not apply"
+ },
+ "tag_legend": {
+  "V run": "game.exe's own code run against d2d, counts cited from earlier traces",
+  "V read": "read in disassembly or source",
+  "S": "an existing trace or upstream proof, not re-run",
+  "I": "inferred",
+  "U": "unverified"
+ },
+ "layers": [
+  "stats",
+  "think",
+  "wake",
+  "melee_roll",
+  "cadence",
+  "missiles_flight",
+  "status_effects",
+  "regeneration",
+  "velocity",
+  "special",
+  "uniques_champions"
+ ],
+ "families": [
+  {
+   "id": "A2D1",
+   "name": "Radament",
+   "monster_ids": [
+    "radament"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 1500,
+     "note": "GreaterMummy 5f2b10 1,500 cases 0 differ (S covmonai2); the search results (corpse, kin, reach aip5+10) were supplied to both sides"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "physical roll oracle 100,000 cases 0 differ (class-wide)"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "S",
+     "count": 3416,
+     "note": "UnHolyBolt record row 77: 3,416 cases 0 differ (S covmissiles2); flight by upstream missile oracle, hit share not run",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "I",
+     "count": null,
+     "note": "melee poison El1 25 percent 181 to 272 over 1,000: the conversion read for Andariel (min x 10, dur x 2) gives thousands of life, not understood for long rows (D3)"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 0 (D); the regen event removes itself at 0 (V read, Andariel static Q28)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "raise (Resurrect2), Bestow, death kill-around and missile 347: read on both sides, game side V run by boss_deaths.py WANT lines, d2d S tests; raise outcome and search not compared (D9, D11)",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 157618,
+     "note": "superunique mod 6 Extra Fast: init equal in 157,618 cases (S monster-mods-trace)"
+    }
+   }
+  },
+  {
+   "id": "A2D2",
+   "name": "Bloodwitch the Wild and her panthers",
+   "monster_ids": [
+    "pantherwoman1"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 1500,
+     "note": "PantherWoman 5f22b0 1,500 cases 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "physical roll oracle 100,000 cases 0 differ (class-wide)"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "melee only"
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "Cursed mod: Amplify Damage on a melee hit, 3 in 4 on the unit seed, level stat12 / 5 + 1; d2d melee only, same odds; rolls not run (D10)"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 2, zeroed by hpmultiply on a unique (V read game); d2d zeroing U"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no special skill"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": null,
+     "note": "Extra Strong init equal (V run); Cursed hook structural only (D10)",
+     "partial": true
+    }
+   }
+  },
+  {
+   "id": "A2D3",
+   "name": "Fangskin and her vipers",
+   "monster_ids": [
+    "clawviper3"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 1500,
+     "note": "ClawViper 5f1b60 1,500 cases 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "physical roll oracle 100,000 cases 0 differ (class-wide)"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "melee; Lightning Enchanted bolts are the only missiles (row lightunique)"
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "El1 fire 100 percent 50 to 91 on the hit; rule class-wide V read"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 2, zeroed by hpmultiply (V read game)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "SerpentCharge (do 67) usable gate read; charge frames not run",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": null,
+     "note": "Lightning Enchanted + Extra Fast inits equal; LE bolt hook (needs a whole-point drop in d2d, any 256th in game.exe) structural only (D8)",
+     "partial": true
+    }
+   }
+  },
+  {
+   "id": "A2D4",
+   "name": "Beetleburst and the scarab family",
+   "monster_ids": [
+    "scarab2"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 1500,
+     "note": "Scarab 5f2540 1,500 cases 0 differ (32 double counted cases fixed in the replay)"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "physical roll oracle 100,000 cases 0 differ (class-wide)"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "family mod 20: 8 buglightning bolts after a hit or death, both sides read, not run (D1)",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "El1 lightning 20 percent 9 to 27; class-wide V read"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 3, zeroed by hpmultiply (V read game)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "leader sends the group charging; Jab sequence; scarab burst (D1)",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 157618,
+     "note": "Magic Resistant init equal (157,618 cases, S)"
+    }
+   }
+  },
+  {
+   "id": "A2D5",
+   "name": "Leatherarm and the mummy family",
+   "monster_ids": [
+    "mummy2"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 1500,
+     "note": "Mummy 5f2850 1,500 cases 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "physical roll oracle 100,000 cases 0 differ (class-wide)"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "corpse poison cloud on death (family mod 10), standing strike V run (one hit per frame, S standing_rehit.py); cloud damage record not run (D2)",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "I",
+     "count": null,
+     "note": "El1 poison 10 percent 33 over 200: conversion for long rows not understood (D3)"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 2, zeroed by hpmultiply (V read game)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "poisondead cloud 4 frames after death (D2)",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": null,
+     "note": "Extra Strong, Cold Enchanted inits equal (cold length fixed at head, V read); CE death nova structural (D8)",
+     "partial": true
+    }
+   }
+  },
+  {
+   "id": "A2D6",
+   "name": "Coldworm the Burrower",
+   "monster_ids": [
+    "maggotqueen1"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 1500,
+     "note": "SandMaggotQueen 5f9cf0 1,500 cases 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no melee numbers"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "S",
+     "count": null,
+     "note": "MissA2 goospit1 row; flight not run",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "poison hit (mod 23) not differenced (S)"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 2, zeroed by hpmultiply (V read game)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "MagottUp / Down / Lay, egg hatch on rings 1 to 4 (game) against nearest free spots (d2d), QueenDeath sequence (D12)",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": null,
+     "note": "Cold Enchanted + Magic Resistant inits equal; cold 115 (immune) by my sum (I)",
+     "partial": true
+    }
+   }
+  },
+  {
+   "id": "A2D7",
+   "name": "Fire Eye and the sand raiders",
+   "monster_ids": [
+    "sandraider3"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 1500,
+     "note": "SandRaider 5f0700 1,500 cases 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "A1 roll class-wide V run; S1 Fire Hit damage built in mode 8 (S1 80 to 100 + fire 100 to 130) not run",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "melee"
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "Fire Hit (do 83) element rule read on both sides (monster-ai.md)"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 2, zeroed by hpmultiply (V read game)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "Fire Hit skill damage build; d2d MonStats::s1_min swap",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": null,
+     "note": "Fire Enchanted + Extra Fast inits equal; FE death blast structural (D8)",
+     "partial": true
+    }
+   }
+  },
+  {
+   "id": "A2D8",
+   "name": "Dark Elder and his zombies",
+   "monster_ids": [
+    "zombie5"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": 3000,
+     "note": "Zombie 5efe20: 649 of 3,000 differed in the pace before the fix; fixed at head (thinks/act1.hpp:27-34, V read); no after-replay run here"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "physical roll oracle 100,000 cases 0 differ (class-wide)"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "melee"
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "I",
+     "count": null,
+     "note": "El1 poison 50 percent 27 to 54 over 400: conversion for long rows not understood (D3)"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 2, zeroed by hpmultiply (V read game)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "none"
+    },
+    "uniques_champions": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 157618,
+     "note": "Extra Fast and Magic Resistant inits equal (157,618 cases, S)"
+    }
+   },
+   "note": "verdict MATCH follows the Act 1 convention (cadence and the poison unit stay partial, listed)"
+  },
+  {
+   "id": "A2D9",
+   "name": "The Summoner",
+   "monster_ids": [
+    "summoner"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "Summoner 5f85c0 3,000 cases 0 differ (S covmonai2, 2 seeds)"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no melee numbers (D)"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "S",
+     "count": 2541,
+     "note": "VampireFirewall maker row 130: 2,541 cases 0 differ; Fire Ball, Glacial Spike, Frost Nova carried skills not compared on the skill path (D5)",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "Weaken curse (do 30) rule read; length 350 frames V run (S covstates2)"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 0 (D); the regen event removes itself at 0 (V read, Andariel static Q28)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "first think opens the quest; back-off 6; act-boss flag 0x800 and FUN_00573570 effect U; no Teleport skill or mod in the data (D)",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 157618,
+     "note": "Extra Strong + Extra Fast inits equal (157,618 cases, S)"
+    }
+   }
+  },
+  {
+   "id": "A2D10",
+   "name": "Ancient Kaa the Soulless",
+   "monster_ids": [
+    "unraveler3"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 1500,
+     "note": "GreaterMummy 5f2b10 1,500 cases 0 differ (shared with Radament)"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "physical roll oracle 100,000 cases 0 differ (class-wide)"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "S",
+     "count": null,
+     "note": "UnHolyBolt mummy3 row; flight not run",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "I",
+     "count": null,
+     "note": "El1 poison 25 percent 123 to 153 over 1,200: conversion for long rows not understood (D3)"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 3, zeroed by hpmultiply (V read game)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "raise (not a unique, no +10 reach) and Bestow: read, not run (D9, D11)",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": null,
+     "note": "Mana Burn, Extra Strong, Lightning Enchanted inits equal; Mana Burn strike and LE bolts structural (D8)",
+     "partial": true
+    }
+   }
+  },
+  {
+   "id": "A2D11",
+   "name": "Duriel",
+   "monster_ids": [
+    "duriel"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 242220,
+     "note": "base row life 3,995 (the column 4,757 is a percent), defence 112, exp 6,007: monster-stats-trace Duriel row; 242,220 cases 0 differ"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "Duriel 5f67b0 3,000 cases 0 differ (2 seeds); aip4 and aip5 empty so no charge from the think (I)"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "A1 roll class-wide V run; A2 19 to 22 and the Smite / Jab sequence hits not run",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "melee and aura only"
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "Holy Freeze (do 81) slow of velocity, attack rate, cast rate by dm34 at level 1 + cold 2 to 3 per 50 frames; stun El1 100 percent 15; both read on both sides, values not run (D6, D7)"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 0 (D); the regen event removes itself at 0 (V read, Andariel static Q28)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "quest 14 death handler FUN_0059d050 and the way down read and ported (d2d S test); Charge never cast by the think",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no mods: family mods 11 and 22 have no handler (V read upstream)"
+    }
+   }
+  },
+  {
+   "id": "A2D12",
+   "name": "The Feature Creep (Hephasto row, hcIdx 41)",
+   "monster_ids": [
+    "hephasto"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "Smith 5e3890 3,000 cases 0 differ (S monster-ai-trace)"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "physical roll oracle 100,000 cases 0 differ (class-wide)"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "melee"
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "El1 fire on the hit; class-wide read"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 0 (D); the regen event removes itself at 0 (V read, Andariel static Q28)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "placement and role unknown; recorded because the brief names Creeping Feature",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": null,
+     "note": "mods 27 spectral hit, 30 aura: Spectral init equal, aura init hooked out of the oracle (U)",
+     "partial": true
+    }
+   },
+   "note": "the table row sits in the expansion tail; not shown to be Act 2"
+  },
+  {
+   "id": "A2D13",
+   "name": "Scarab family mod (every Dung Soldier and scarab)",
+   "monster_ids": [
+    "scarab1",
+    "scarab2",
+    "scarab3",
+    "scarab4"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 1500,
+     "note": "Scarab 5f2540 1,500 cases 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "physical roll oracle 100,000 cases 0 differ (class-wide)"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "8 buglightning bolts 2 frames after a hit or death (5a2eb0, 5a2ee0); steering 5c9290 V run upstream; burst not run (D1)",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "none beyond the bolts"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 3 on plain rows (V read, head)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "family mod 20 hook both sides read (D1)",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "mod 20 is a family mod, not a unique mod"
+    }
+   }
+  },
+  {
+   "id": "A2D14",
+   "name": "Mummy family mod (every mummy)",
+   "monster_ids": [
+    "mummy1",
+    "mummy2",
+    "mummy3",
+    "mummy4"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "base rows 242,220 cases, 85,213 units, boss-level 184,064 cases, 0 differ (S monster-stats-trace, boss_level.py); A1 only"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 1500,
+     "note": "Mummy 5f2850 1,500 cases 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "physical roll oracle 100,000 cases 0 differ (class-wide)"
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "mode rate and get-hit length class-wide V run (100,000 / 110,836, S); action frames of the sequence skills not run; Andariel's spray ran one frame longer on game.exe (dynamic doc), root cause U",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "corpsepoisoncloud on death, row 155 at its level; cloud strike rule V run (S); cloud damage not run (D2)",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "I",
+     "count": null,
+     "note": "mummy El1 poison 10 percent 33 over 200: conversion U (D3)"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "DamageRegen 2 on plain rows (V read, head)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 122646,
+     "note": "velocity 122,646 cases x 2 seeds 0 mismatches (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "family mod 10 hook both sides read (D2)",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "mod 10 is a family mod, not a unique mod"
+    }
+   }
+  },
+  {
+   "id": "A2D15",
+   "name": "Desert Mercenary (Act 2 hireling, class 338)",
+   "monster_ids": [
+    "hireling 6 to 14"
+   ],
+   "kill_share_pct": null,
+   "weight": null,
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 2940,
+     "note": "stats by level 2,940 (Id x level) cases 0 differ; hire 108,000 offers and revive 256 levels 0 differ (S mercstats, merc2)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "hireable_think 100,000 + 100,000 cases 0 differ (leash, target, attack roll; S mercstats, pets-merc)"
+    },
+    "wake": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "a hireling follows its owner; leash rule counted under think"
+    },
+    "melee_roll": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "attack skill roll V run; the boss-row damage factor HireableBossDamagePercent (50 / 35 / 25) read on both sides, oracles stub FUN_0057c060 (D13)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "Jab sequence frames not run (D4)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "melee"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "Act 2 auras: merc pulse, Prayer heals owner and merc, states on merc and player at head (V read, palaura D1 and D2 closed); no value differential"
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "merc_life_regen (life / 2000 per frame from the level-up) at head; the 2026-11-02 gap D2 is closed (V read)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": null,
+     "note": "walk speed: S walk-speed-trace, class-wide velocity rule"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V read",
+     "count": null,
+     "note": "revive is a price only (V run); free Rogue not Act 2; merc never retreats or drinks (V read)",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "a hireling carries no unique mods"
+    }
+   }
+  }
+ ],
+ "modifiers": [
+  {
+   "id": 5,
+   "name": "Extra Strong",
+   "act2_users": [
+    "Bloodwitch",
+    "Leatherarm",
+    "Summoner",
+    "Kaa"
+   ],
+   "init": "MATCH V run",
+   "hook": "NA",
+   "status": "MATCH"
+  },
+  {
+   "id": 6,
+   "name": "Extra Fast",
+   "act2_users": [
+    "Radament",
+    "Fangskin",
+    "Fire Eye",
+    "Dark Elder",
+    "Summoner"
+   ],
+   "init": "MATCH V run",
+   "hook": "NA",
+   "status": "MATCH"
+  },
+  {
+   "id": 7,
+   "name": "Cursed",
+   "act2_users": [
+    "Bloodwitch"
+   ],
+   "init": "none",
+   "hook": "structural",
+   "status": "UNTESTED"
+  },
+  {
+   "id": 8,
+   "name": "Magic Resistant",
+   "act2_users": [
+    "Beetleburst",
+    "Coldworm",
+    "Dark Elder"
+   ],
+   "init": "MATCH V run",
+   "hook": "NA",
+   "status": "MATCH"
+  },
+  {
+   "id": 9,
+   "name": "Fire Enchanted",
+   "act2_users": [
+    "Fire Eye"
+   ],
+   "init": "MATCH V run",
+   "hook": "structural",
+   "status": "UNTESTED"
+  },
+  {
+   "id": 17,
+   "name": "Lightning Enchanted",
+   "act2_users": [
+    "Fangskin",
+    "Kaa"
+   ],
+   "init": "MATCH V run",
+   "hook": "structural",
+   "status": "UNTESTED"
+  },
+  {
+   "id": 18,
+   "name": "Cold Enchanted",
+   "act2_users": [
+    "Leatherarm",
+    "Coldworm"
+   ],
+   "init": "MATCH V run",
+   "hook": "structural",
+   "status": "UNTESTED"
+  },
+  {
+   "id": 25,
+   "name": "Mana Burn",
+   "act2_users": [
+    "Kaa"
+   ],
+   "init": "MATCH V run",
+   "hook": "structural",
+   "status": "UNTESTED"
+  },
+  {
+   "id": 23,
+   "name": "Poison hit",
+   "act2_users": [
+    "Coldworm"
+   ],
+   "init": "not differenced",
+   "hook": "not differenced",
+   "status": "UNTESTED"
+  },
+  {
+   "id": 10,
+   "name": "poisondead (family)",
+   "act2_users": [
+    "every mummy"
+   ],
+   "init": "NA",
+   "hook": "V read both",
+   "status": "UNTESTED"
+  },
+  {
+   "id": 20,
+   "name": "scarab (family)",
+   "act2_users": [
+    "every scarab"
+   ],
+   "init": "NA",
+   "hook": "V read both",
+   "status": "UNTESTED"
+  }
+ ],
+ "verdict_tally": {
+  "UNTESTED": 14,
+  "MATCH": 1
+ }
+}

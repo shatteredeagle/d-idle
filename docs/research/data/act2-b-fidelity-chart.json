@@ -1,0 +1,1528 @@
+{
+ "schema": "families x layers; cell {v: MATCH|DEVIATES|UNTESTED|NA, tag: V run|V read|S|I|U|D, n, note}; weight_pct = spawn weight percent of the Act 2 dungeon levels (I)",
+ "card": "monfid2b",
+ "date": "2026-12-05",
+ "fork_head": "didle/navtruth-20261204 c8e3eeeab",
+ "layers": [
+  "stats",
+  "think",
+  "wake",
+  "melee_roll",
+  "melee_element",
+  "cadence_rate_recovery",
+  "cadence_loop",
+  "missile_record",
+  "missile_flight",
+  "status_effects",
+  "regeneration",
+  "velocity",
+  "special_mechanics",
+  "uniques_champions"
+ ],
+ "families": [
+  {
+   "id": "F1",
+   "verdict": "MATCH",
+   "family": "Skeleton (skeleton4 Burning Dead, skeleton5 Horror)",
+   "ai": "Skeleton",
+   "weight_pct": 6.2,
+   "levels": "Sewers 1-3, Stony Tomb 1-2",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 3000,
+     "note": "Skeleton 5efcf0: 3000 cases vs the old d2d 0 differ; head text = Act 1 night run, 0 differ at the head; head replay pending (night run)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "UNTESTED",
+     "tag": "I",
+     "n": 0,
+     "note": "El1 fire 50 percent 22-55 percent of MonLvl damage on A1 (skeleton4); El1 ltng 60 percent on A2 (skeleton5); d2d rolls whole points"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "missile_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a at spawn, applied each frame at the head (monsters.cpp:303, strike.cpp:1031); DamageRegen 2"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "SkeletonRaise slot is a spawn skill; the think never casts it (act1.hpp Skeleton)"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F2",
+   "verdict": "MATCH",
+   "family": "Skeleton Archer (sk_archer4 Burning Dead Archer, sk_archer5 Horror Archer)",
+   "ai": "SkeletonBow",
+   "weight_pct": 7.2,
+   "levels": "Sewers 1-2, Harem 2, Palace Cellar 1-3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 3000,
+     "note": "SkeletonBow 5f6070: 3000 cases vs the old d2d 0 differ; head text = Act 1 night run, 0 differ at the head (pace corpus); head replay pending (night run)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "UNTESTED",
+     "tag": "I",
+     "n": 0,
+     "note": "El1 fire 100 percent 25-55 percent (sk_archer4), ltng 5-80 percent (sk_archer5) on A1; d2d whole points"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 213,
+     "note": "skbowarrow4 fire 7-17 NM, skbowarrow5 lightning, ToHit set (monster-missile-trace rows 79-80); record closed at the head (C7, V read)"
+    },
+    "missile_flight": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "flight, aim, collision never differenced (L6)"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "keeps distance, shoots aip1 percent; no line test in the think (monsterskill Q5)"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F3",
+   "verdict": "UNTESTED",
+   "family": "Skeleton Mage (7 ids: skmage_pois3/4, cold4, fire3/4, ltng3/4)",
+   "ai": "SkeletonMage",
+   "weight_pct": 8.4,
+   "levels": "Sewers 3, Stony Tomb 1-2, Harem 2, Palace Cellar 1-3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 48,
+     "note": "SkeletonMage 5f96c0: no own run; head CI corpus 48 cases; head text head act1.hpp:280; head replay pending (night run). SkeletonMage was never run (covmonai2 dead end 8)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "UNTESTED",
+     "tag": "I",
+     "n": 0,
+     "note": "El1 100 percent on A1 (pois 33, cold 60-110, fire 70-120, ltng 40-150 percent) but the mage shoots; the El rows ride its missile (monster-missile D3)"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 213,
+     "note": "skmage1 poison cloud (no physical, 23.4 / 78.1 / 195.3 per 25 frames), skmage2 cold, skmage3 fire, skmage4 lightning; unblockable (monster-missile-trace rows 62-71); head closed (C7)"
+    },
+    "missile_flight": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "flight and aim (L6); skmage1 leaves a poison cloud"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "SkeletonRaise slot is never cast by the think; close in to aip2, back off 5, shoot aip1 percent"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F4",
+   "verdict": "UNTESTED",
+   "family": "Sand Raider (sandraider1 Sand Raider, sandraider3 Invader)",
+   "ai": "SandRaider",
+   "weight_pct": 7.2,
+   "levels": "Sewers 1-2, Harem 2, Palace Cellar 1-3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "SandRaider 5f0700: 1500 cases vs the old d2d 0 differ; head text identical to the f8aab0e8 text except walk0 renamed walk_in; head replay pending (night run)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "UNTESTED",
+     "tag": "I",
+     "n": 0,
+     "note": "S1 fire 100 percent 100-130 percent of MonLvl damage on the Fire Hit swing (the biggest hit of the family)"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "missile_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "Fire Hit (srvstfunc 42, FUN_005cae40): the hit is its S1 damage; ported with addresses, never run; overlay and state 0x5a / 0x5b timing in the think V run"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F5",
+   "verdict": "MATCH",
+   "family": "Dune Beast (baboon1)",
+   "ai": "Baboon",
+   "weight_pct": 4.7,
+   "levels": "Harem 2, Palace Cellar 1-3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "Baboon 5f0cd0: 1500 cases vs the old d2d 0 differ; head text identical; head replay pending (night run). flee under aip1 percent life swaps regeneration (stat 0x4a effect), pace Run / Velocity"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "missile_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2; the think adds aip5 / 8 of it while fleeing (effect compared in the run)"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "flee, regen swap and circle in the think run; Vel 7 Run 12"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F6",
+   "verdict": "MATCH",
+   "family": "Huntress (pantherwoman1)",
+   "ai": "PantherWoman",
+   "weight_pct": 1.6,
+   "levels": "Sewers 3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "PantherWoman 5f22b0: 1500 cases vs the old d2d 0 differ; head text identical; head replay pending (night run). aip1 percent runs in at pace 75, walks to kin past aip3"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "missile_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "run pace 75 in the think; kin search is the feed (U, L12)"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F7",
+   "verdict": "MATCH",
+   "family": "Spear Cat (slinger2)",
+   "ai": "PantherJavelin",
+   "weight_pct": 4.4,
+   "levels": "Halls of the Dead 1-3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "PantherJavelin 5e1080: 1500 cases vs the old d2d 0 differ; head text identical; head replay pending (night run)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "UNTESTED",
+     "tag": "I",
+     "n": 0,
+     "note": "El1 cold with no chance or damage in the row: d2d turns it into type -2 and skips it"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 213,
+     "note": "pantherjav2: 5-12 / 15-26 / 38-64 physical, ToHit set, blockable (monster-missile-trace row 82)"
+    },
+    "missile_flight": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "javelin vel 20 range 80: flight and aim (L6)"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "back off 16 under 8, keeps aip6 range"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F8",
+   "verdict": "UNTESTED",
+   "family": "Maggots (sandmaggot1 Sand Maggot, sandmaggot2 Rock Worm) with their eggs, larvae and Coldworm's queen row",
+   "ai": "SandMaggot",
+   "weight_pct": 6.9,
+   "levels": "Maggot Lair 1-3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "SandMaggot 5f1800: 1500 cases vs the old d2d 0 differ; head text identical; head replay pending (night run). egg 5f6530, larva 5f6220 and queen 5f9cf0 also 1,500 each 0 differ; queen corpus 24 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 213,
+     "note": "goospit1/2 poison cloud, physical 0.1-0.2, HitShift 1 and the row element closed at the head (C7, V read); monster-missile D2 / D3"
+    },
+    "missile_flight": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "spit vel 10 range 24; cloud lingering"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "burrow (MagottDown), emerge spot (FUN_005cb170 mask 0x1c09), egg lay two subtiles toward the target (FUN_005cb3c0), hatch calc1 larvae (FUN_005cafa0): ported with addresses, outcome never run"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F9",
+   "verdict": "DEVIATES",
+   "family": "Black Locusts (swarm2)",
+   "ai": "Swarm",
+   "weight_pct": 3.5,
+   "levels": "Maggot Lair 1-3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "Swarm 5f2460: 1500 cases vs the old d2d 0 differ; head text identical; head replay pending (night run)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "DEVIATES",
+     "tag": "V read",
+     "n": 0,
+     "note": "El1 stam (Stamina Drain, ElemTypes.txt D) 60 percent 72-90 percent of MonLvl damage on A1: d2d maps it to type -2 and never applies it (monsters.cpp:321, combat.cpp:1226); game side I; direction EASIER"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "missile_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "Swarm Move (seq_swarmmove) is walk then swing; the think casts no skill (ai.cpp:1720)"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F10",
+   "verdict": "UNTESTED",
+   "family": "Scarabs (scarab1 Dung Soldier, scarab2 Sand Warrior, scarab3 Scarab)",
+   "ai": "Scarab",
+   "weight_pct": 9.0,
+   "levels": "Stony Tomb 1-2, Maggot Lair 1-3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "Scarab 5f2540: 1500 cases vs the old d2d 0 differ; head text identical except walk0 renamed walk_in; head replay pending (night run). group charge command; rally effect"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "UNTESTED",
+     "tag": "I",
+     "n": 0,
+     "note": "El1 ltng 20-25 percent 9-27 percent of MonLvl damage on A1"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "missile_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2 / 3 / 4: scarab3 regenerates 4 / 4096 of its life per frame, about 2.4 percent per second"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "Jab (srvdofunc 7, FUN_005db2d0): S1 hit; group charge rides the leader feed (L12)"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F11",
+   "verdict": "MATCH",
+   "family": "Mummies (mummy1 Dried Corpse, mummy2 Decayed, mummy3 Embalmed)",
+   "ai": "Mummy",
+   "weight_pct": 10.9,
+   "levels": "Sewers 1-3, Halls of the Dead 1-3, Claw Viper Temple 1-2",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "Mummy 5f2850: 1500 cases vs the old d2d 0 differ; head text identical; head replay pending (night run)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "UNTESTED",
+     "tag": "I",
+     "n": 0,
+     "note": "El1 poison 10 percent 33 percent x10 over Dur 200 (Hell 400): d2d `resisted(roll x 10)` over dur x 2 ticks; game unit U"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "missile_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "poison resistance 70 (D); poison stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "plain melee, no skill"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F12",
+   "verdict": "UNTESTED",
+   "family": "Greater Mummy (unraveler1 Hollow One, unraveler2 Guardian) and Radament (class 229)",
+   "ai": "GreaterMummy",
+   "weight_pct": 11.2,
+   "levels": "Halls of the Dead 1-3, Claw Viper Temple 1-2; Radament Sewers 3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "GreaterMummy 5f2b10: 1500 cases vs the old d2d 0 differ; head text identical; head replay pending (night run). casts Bestow on a hurt kin, raises a corpse, UnHolyBolt"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "UNTESTED",
+     "tag": "I",
+     "n": 0,
+     "note": "El1 poison 15-20 percent 116-160 percent over Dur 1000-1100 on A1"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 213,
+     "note": "mummy1/2 poison cloud 7.0 / 14.1 per frame set, unholybolt2 magic 3-7 (rows 51, 52, 59); Radament mummy4 / unholybolt1"
+    },
+    "missile_flight": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "unholybolt vel 12 range 40, cloud"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 3 (Radament 0)"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "Resurrect2 corpse pick (low undead, within aip5, Radament aip5 + 10) and place test FUN_005fd470 mask 0x3c01 read two ways; raised unit full life, flags 0x4020000; Bestow heal; none run"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "Radament: fixed life 498, think is this row's with a wider reach; superunique 10; kill drops Book of Skill (quest)"
+    }
+   }
+  },
+  {
+   "id": "F13",
+   "verdict": "UNTESTED",
+   "family": "Claw Viper (clawviper2 Claw Viper, clawviper3 Salamander) and Fangskin",
+   "ai": "ClawViper",
+   "weight_pct": 9.5,
+   "levels": "Claw Viper Temple 1-2",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "ClawViper 5f1b60: 1500 cases vs the old d2d 0 differ; head text identical; head replay pending (night run). SerpentCharge needs path mask 0xc01 (charge_line prep)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "UNTESTED",
+     "tag": "I",
+     "n": 0,
+     "note": "El1 ltng 100 percent 5-120 percent (clawviper2, the widest roll in the list) and fire 50-91 percent (clawviper3) on A1"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "missile_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "cold resistance 20 / 40 (D)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "SerpentCharge (srvstfunc 31, FUN_005cf6b0): runs at the target at Run 10 / 12, swings at the end; usable test (path) fed by charge_line; charge hit FUN_005cf900; none run"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "Fangskin (superunique 12, clawviper3 class) guards the altar; mods inits MATCH, runtime U"
+    }
+   }
+  },
+  {
+   "id": "F14",
+   "verdict": "UNTESTED",
+   "family": "Desert Wing (batdemon1)",
+   "ai": "BatDemon",
+   "weight_pct": 4.4,
+   "levels": "Halls of the Dead 1-3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "BatDemon 5f5040: 1500 cases vs the old d2d 0 differ; head text identical except walk0 renamed walk_in; head replay pending (night run). rise, drop, flee states with a regeneration swap"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "UNTESTED",
+     "tag": "I",
+     "n": 0,
+     "note": "El1 ltng 65 percent 70-100 percent on A2"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "missile_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 2; the think raises it by aip5 / 8 while aloft (effect compared)"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "flight modes S2 / S3 / S4 and whether it can be hit aloft: unit flags not read here"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F15",
+   "verdict": "UNTESTED",
+   "family": "Blunderbore (blunderbore1)",
+   "ai": "PinHead",
+   "weight_pct": 4.7,
+   "levels": "Harem 2, Palace Cellar 1-3",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "PinHead 5f6340: 1500 cases vs the old d2d 0 differ; head text identical; head replay pending (night run)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "missile_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "Smite stuns the hero (calc2 frames); stun on a player not run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "DamageRegen 4 (life 160-200): about 2.4 percent per second"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "Smite (srvdofunc 150, FUN_005ce9f0): A2 damage, knockback, calc2 frames of stun; applied at ai.cpp:2998"
+    },
+    "uniques_champions": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects UNTESTED (act1 doc F20)"
+    }
+   }
+  },
+  {
+   "id": "F16",
+   "verdict": "UNTESTED",
+   "family": "Act 2 dungeon superuniques (Radament, Bloodwitch the Wild, Fangskin, Coldworm the Burrower, Fire Eye, Leatherarm) and champions",
+   "ai": "class think",
+   "weight_pct": 0.0,
+   "levels": "by preset; U where",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "rows x 3 difficulties x levels (R1); 85,213 real Normal units 0 differ (R3) (monster-stats-trace)"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "their class think is the family's; Coldworm queen 5f9cf0 0 of 1,500"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "stand / search 141,088 and aidel 55,268 cases 0 differ (mon-wake-trace); room reach U (L12)"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "physical roll, to-hit, get-hit 100,000 / 100,000 / 100,672 cases 0 differ (monster-attack-trace)"
+    },
+    "melee_element": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "mod elements ride every blow (boss enchants stack, head combat.cpp:1236)"
+    },
+    "cadence_rate_recovery": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ at the fork head (act1 doc section 14)"
+    },
+    "cadence_loop": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "action frame comes from AnimData (D equal); the fight loop was never differenced"
+    },
+    "missile_record": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "missile_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "status_effects": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "freeze, chill, Static Field equal (MA11); poison, stun not re-run; the put rule of curses differs (covstates2)"
+    },
+    "regeneration": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no such part in this family"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "122,646 cases x 2 seeds 0 mismatches (fid-monster-move); base 75 percent at the head"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "Coldworm's maggot spawns and the unique placement are presets (U); death explosions and Teleport of unique mods untested"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (MA06); runtime effects never run"
+    }
+   }
+  }
+ ]
+}

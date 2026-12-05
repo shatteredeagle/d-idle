@@ -29,3 +29,22 @@
 
 - Notarization and stapling (profile missing on the Mac, see the probe), Gatekeeper's verdict on a quarantined app, a launch from Finder or `open`, Dock behaviour, login autostart, a Sparkle-style app auto-update (the app is replaced by hand; the working copy updates itself).
 - The first run still shows the browser first-run page; the bot's hero data lives in the working copy, so deleting `~/Library/Application Support/d.idle` removes the hero (the README says so).
+
+
+## Refresh rule with a BUILD stamp (appfresh, 2026-12-05)
+
+Bug: a new app with the same VERSION but a newer didle never refreshed the working copy. `tools/macapp.sh` now writes `Contents/Resources/bundle/BUILD` (`sha256:` of the unsigned launcher `didle`, which embeds the bot commit, plus any bot lines of VERSION). `cmd/didleapp` compares VERSION first, then BUILD:
+
+| App VERSION vs copy | BUILD | Floor / running | Outcome |
+|---|---|---|---|
+| lower | any | - | Newer (left alone; the updater moved ahead) |
+| equal | app has none | - | Current (nothing to compare) |
+| equal | same | - | Current |
+| equal | differs, or copy has none (older app) | floor above app VERSION | Newer |
+| equal | differs, or copy has none | instance running | Busy (stop, start the app again) |
+| equal | differs, or copy has none | idle | Refreshed |
+| higher | any | floor above app VERSION | Newer |
+| higher | any | running | Busy |
+| higher | any | idle | Refreshed |
+
+A refresh never touches `data/` (renamed across), builds `bundle.new`, swaps by rename, and now keeps the replaced program files as `bundle.prev` (one generation, no data inside) instead of deleting them. The menu bar helper's failure text is now "d.idle needs an update: reopen d.idle.app". A Swift or launcher change needs a new notarization run by the owner.

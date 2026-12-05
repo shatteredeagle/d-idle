@@ -67,6 +67,8 @@ type arenaParams struct {
 	Seeds []int64 `json:"-"`
 	// KitHP1 is the number of healing potions the tier kit and the belt do not already give (pre.kit_extra, after the pack clear).
 	KitHP1 int `json:"kit_hp1,omitempty"`
+	// KitAntidotes are antidotes given after the tier kit (pre.kit_extra, code yps), on top of the tier's own (card antidotestack).
+	KitAntidotes int `json:"kit_antidotes,omitempty"`
 	// Budget is the virtual minutes of one run (0: 20). The boss is decided in the first minutes; a shorter budget saves wall time
 	// (the bot plays on after the kill until the budget ends); a run that reaches no boss decision in it is VOID.
 	Budget float64 `json:"budget_min,omitempty"`
@@ -147,6 +149,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	retreat := fs.String("retreat", "off", "staging retreat on or off unless the axis is retreat")
 	chicken := fs.Int("chicken", 0, "combat.chickenPct unless the axis is chicken (0 keeps the default)")
 	belt := fs.String("belt", "hp1,hp1,hp1,hp1", "belt potion codes in order (a caster: hp1,hp1,mp1,mp1)")
+	antidotes := fs.Int("antidotes", 0, "antidote potions given after the tier kit (pre.kit_extra), on top of the tier's own")
 	strength := fs.Int("strength", 0, "strength stat written by SETUP so the gear tier can be worn (0 leaves it; a Sorceress needs 15 for leather armor)")
 	build := fs.String("build", "", "leveler build (skill and stat table) by name, e.g. an opt-in table such as sorceress_normal30_atk; empty keeps the class default")
 	fromTown := fs.Bool("from-town", false, "start in town and let the board's Start tap run the boss (the boss run), instead of a field start at the boss")
@@ -170,7 +173,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	if !ok {
 		return fmt.Errorf("bossarena: no arena row for boss %q", *boss)
 	}
-	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, Build: *build, Gold: *gold, Tag: *tag, Budget: *budget, FromTown: *fromTown, Goal: *goal, Behaviour: *behaviour, Rings: *rings}
+	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, KitAntidotes: *antidotes, Build: *build, Gold: *gold, Tag: *tag, Budget: *budget, FromTown: *fromTown, Goal: *goal, Behaviour: *behaviour, Rings: *rings}
 	base.Knobs = knobFlags.m
 	var err error
 	if *seeds != "" {
@@ -359,7 +362,7 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		// The tier clears the pack before it gives its items (V, setup.go: `debug clearinv`), so potions or scrolls given as plain
 		// items before it are wiped; the first arena sweeps wrote Items that never reached the hero (docs/probes/arena-gates-2026-12-04.md
 		// section 1). The healing count the gate wants comes as pre.kit_extra, after the tier's own kit.
-		KitExtra: kitExtra(p.KitHP1),
+		KitExtra: append(kitExtra(p.KitHP1), kitAntidotes(p.KitAntidotes)...),
 		// The Act 1 board state the drills of questdrill.json use (Andariel's chunk is offered, Den and Blood Raven done) and
 		// every waypoint, so the boss script runs the way a played hero reaches it (goal `boss:` only farms the area, V smoke run).
 		Quests:    []scenario.QWord{{Record: 4, Word: 8209}, {Record: 1, Word: 1}, {Record: 2, Word: 1}},
@@ -461,6 +464,13 @@ func kitExtra(n int) []scenario.Item {
 		return nil
 	}
 	return []scenario.Item{{Code: "hp1", Count: n}}
+}
+
+func kitAntidotes(n int) []scenario.Item {
+	if n <= 0 {
+		return nil
+	}
+	return []scenario.Item{{Code: "yps", Count: n}}
 }
 
 func countCode(l []string, code string) int {
