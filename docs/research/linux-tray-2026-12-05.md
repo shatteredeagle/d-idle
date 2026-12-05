@@ -19,7 +19,7 @@
 
 - No second tray policy: the model decides labels, flags and actions; a click runs `didle --data DIR <argv>` in process through `run`, the same code path as the command line.
 - Windows Start is mostly moot: that tray ends two polls after the launcher is gone, as before (the coordinator asked to keep that). The model carries `persistent`; making Windows persistent is one flag (`Persist` in `cmdTray`).
-- A tray that runs with a bus address that does not answer, or without a display, exits 0 silently (the herdr box case).
+- A tray that runs with a bus address that does not answer, or without a display, exits 0 silently (the headless worker host case).
 - Without a StatusNotifierWatcher the item logs once to `data/logs/tray.log` after 5 s and retries every 5 s quietly. GNOME needs the AppIndicator extension (U: not tried); KDE Plasma has the watcher built in.
 - Hero name and level are not in `didle status --json` (`hero` is a state word), so the status line shows the state and uptime only.
 - The macOS agent branch `agent/mactray` had no commits when this was written; it should read `docs/tray-model.md` and run `didle tray model --json`.
