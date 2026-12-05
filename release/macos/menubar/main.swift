@@ -210,8 +210,8 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard let m = m else {
             misses += 1
             if misses >= 3 {
-                var bad = Model(icon: "error", tip: "d.idle: cannot read its status")
-                bad.items = [Item(id: "status", label: "d.idle: cannot read its status", separator: false, enabled: false, checked: false, action: nil),
+                var bad = Model(icon: "error", tip: "d.idle needs an update: reopen d.idle.app")
+                bad.items = [Item(id: "status", label: "d.idle needs an update: reopen d.idle.app (or download it again)", separator: false, enabled: false, checked: false, action: nil),
                              Item(id: "quit", label: "Quit tray icon (d.idle keeps running)", separator: false, enabled: true, checked: false,
                                   action: Action(argv: nil, openPath: nil, local: "quit"))]
                 show(bad)

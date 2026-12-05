@@ -112,12 +112,12 @@
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | engagetune | in-progress | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/commit_test.go`<br>`tools/provingground/engagement_stats.py`<br>`docs/probes/engagement-tune-2026-12-04.md` | - |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
-| necroboss | in-progress | - | `tools/provingground/golden/setup-played.tsv`<br>`internal/leveler/necroapply_test.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/plandata/build-necromancer_leveling_normal30.json`<br>`internal/combat/necro_data_test.go` | - |
-| necroandy | in-progress | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates.go`<br>`internal/plandata/actgates_test.go`<br>`internal/boss/encounters.json`<br>`internal/boss/encclass_test.go` | - |
 | necroarena | in-progress | - | `data/seeds/heldout.json`<br>`docs/probes/necromancer-compare-2026-12-05.md`<br>`docs/probes/necromancer-arena-2026-12.md` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
+| ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
+| wintestsci | proposed | - | `.github/workflows/ci.yml` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
@@ -214,6 +214,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dfbeeb678 12-05 10:42 `Merge agent/vaultstatus: Merge branch 'main' into vaultstatus` (vaultstatus)
+- 3a5346de6 12-05 10:41 `Merge branch 'main' into vaultstatus` (-)
+- d3367f219 12-05 09:42 `Merge agent/appfresh: appfresh: card assignee` (appfresh)
 - d6162bfc5 12-05 09:24 `Merge agent/wintests: Merge branch 'main' into wintests` (wintests)
 - 45e2b9696 12-05 09:22 `Merge branch 'main' into wintests` (-)
 - 7c2bcf7c5 12-05 09:20 `Merge agent/winswapfix: Merge branch 'main' into winswapfix` (winswapfix)
@@ -221,7 +224,4 @@
 - d0016f6b3 12-05 09:14 `Merge agent/palexp2: Merge branch 'main' into palexp` (palexp2)
 - 164390844 12-05 09:12 `Merge branch 'main' into palexp` (-)
 - 2381ad167 12-05 09:00 `Merge agent/mactray: Merge branch 'main' into mactray` (mactray)
-- 52b11cc52 12-05 08:58 `Merge branch 'main' into mactray` (-)
-- 1cb94ce82 12-05 08:48 `Merge agent/palexp: Merge branch 'main' into palexp` (palexp)
-- 9d4f189ab 12-05 08:47 `Merge branch 'main' into palexp` (-)
 <!-- statusgen:end -->
