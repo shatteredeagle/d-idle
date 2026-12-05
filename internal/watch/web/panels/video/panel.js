@@ -2,7 +2,7 @@ import { videoController, openStream, streamingSupported, registerVideo } from '
 import { questCaption } from '../quest-board/panel.js';
 import { mountBrightness } from './brightness.js';
 import { mountReveal } from './reveal.js';
-import { savePoster, readPoster, bytesToDataUrl, posterStore, SAVE_EVERY } from './poster.js';
+import { savePoster, readPoster, bytesToDataUrl, posterStore } from './poster.js';
 import { StreamMonitor, SlowGate, draw as drawStats, HEIGHT_FULL, HEIGHT_COMPACT } from '../../streamstats.js';
 
 // Game video (stage band), shown only when the server offers a stream (/api/config frameUrl). The stream is read by
@@ -42,7 +42,7 @@ export function mount(root, ctx) {
   ctx.body.append(frame);
   // The last picture of the previous page load, painted at once (dimmed) until the first live picture: coming back to this page
   // from another one no longer shows an empty box for the stream's cold start (poster.js).
-  const pstore = () => { try { return posterStore({ localStorage: typeof localStorage !== 'undefined' ? localStorage : null, sessionStorage: typeof sessionStorage !== 'undefined' ? sessionStorage : null }); } catch (e) { return null; } };
+  const pstore = () => { try { if (typeof posterStore !== 'function') return null; return posterStore({ localStorage: typeof localStorage !== 'undefined' ? localStorage : null, sessionStorage: typeof sessionStorage !== 'undefined' ? sessionStorage : null }); } catch (e) { return null; } };
   let poster = false, lastBytes = null, lastType = '';
   if (typeof readPoster === 'function') {
     const u = readPoster(pstore(), Date.now());
@@ -56,8 +56,8 @@ export function mount(root, ctx) {
       else if (lastBytes) savePoster(pstore(), bytesToDataUrl(lastBytes, lastType), Date.now());
     } catch (e) { /* no poster */ }
   }
-  const saveLoop = () => { keepPoster(); ctx.later(saveLoop, SAVE_EVERY); };
-  ctx.later(saveLoop, SAVE_EVERY);
+  const saveLoop = () => { keepPoster(); ctx.later(saveLoop, 3000); };
+  ctx.later(saveLoop, 3000);
   // The controls are a toolbar BELOW the picture, never over it (a phone's five buttons wrapped across the top of the picture and
   // covered the quest caption and the game's own text; the fit check now fails any control that touches a caption or other text of
   // the card). It wraps, so a button added later never overflows: add one with window.d2video.controls.add({key, label, title,

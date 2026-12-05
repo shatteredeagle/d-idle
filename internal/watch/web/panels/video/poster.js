@@ -5,7 +5,7 @@
 export const POSTER_KEY = 'd2video.poster';
 export const POSTER_MAX_AGE = 12 * 3600 * 1000; // an older picture is shown empty instead; a stay of minutes on the Vault is normal, and it is dimmed anyway
 export const POSTER_MAX_LEN = 720000;           // characters of data URL (a 512 KiB part is about 700000); a bigger picture is not worth a storage write
-export const SAVE_EVERY = 3000;                 // ms between saves while the picture is live: a page left without pagehide (crash, discard, new tab) still has one
+export const SAVE_EVERY = 3000; // documents the 3 s save loop in panel.js (a page left without pagehide still has a picture)
 
 export function bytesToDataUrl(bytes, type) {
   let s = '';
