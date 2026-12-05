@@ -876,6 +876,9 @@ func parkCode(why string) string {
 	return "gave_up"
 }
 
+// ParkCode is parkCode for the bot's tests.
+func ParkCode(why string) string { return parkCode(why) }
+
 // sameTryMarks are the failure texts that say the world refused, not the hero: a navigation refusal that names its cause,
 // a level with no known exit to the next one (nav.ErrNoExit) and an NPC that is not in the reachable part of the level
 // (the step executor's Approach). Repeating the step at once cannot change any of them.
