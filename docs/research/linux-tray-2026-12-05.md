@@ -13,12 +13,12 @@
 | The menu model, one Go place | `cmd/didlebundle/tray_model.go`, schema `docs/tray-model.md` | V: `tray_model_test.go` (rows per GOOS, enabled flags per status, JSON) |
 | The Linux tray process: silent without display or bus, one per data folder (`data/tray.lock`), stays when d.idle stops, Quit ends only the tray | `cmd/didlebundle/tray_linux.go` | V: `tray_linux_test.go` runs the whole thing against the fake bus: registers, menu rows, clicks run Stop, Open logs, Start at login (really writes the autostart entry), a second tray yields, Quit ends it. V by hand: the built binary on a private `dbus-daemon`, `busctl` read Status, ToolTip and the layout; a second `tray run` and a run with no display both exit 0 and print nothing |
 | Launcher starts it | `main.go` via `trayWanted` | V: DISPLAY or WAYLAND_DISPLAY plus a session bus, else nothing (`TestGraphicalSessionAndWanted`) |
-| Windows renders the same model | `tray_windows.go` | U: cross-compiled and vetted only; adds Start, Start at login (a check mark, reads `didle autostart`, which IS implemented on Windows through the Run key), keeps the old rows, icons, tooltip, opt-out and the two-polls exit. The owner's checklist item 3 in `docs/standalone-bundle.md` covers it |
+| Windows renders the same model | `tray_windows.go` | U: cross-compiled and vetted only; adds Start, Start at login (a check mark, reads `didle autostart`, which IS implemented on Windows through the Run key), keeps the old rows, icons, tooltip and opt-out; persistent now. The owner's checklist item 3 in `docs/standalone-bundle.md` covers it |
 
 ## Decisions
 
 - No second tray policy: the model decides labels, flags and actions; a click runs `didle --data DIR <argv>` in process through `run`, the same code path as the command line.
-- Windows Start is mostly moot: that tray ends two polls after the launcher is gone, as before (the coordinator asked to keep that). The model carries `persistent`; making Windows persistent is one flag (`Persist` in `cmdTray`).
+- The Windows tray is persistent too (coordinator, 2026-12-05): it stays after Stop so Start works; one tray per data folder (`tray.lock`); it ends on Hide, `didle tray off` (checked every poll) and WM_ENDSESSION. U: not run on Windows.
 - A tray that runs with a bus address that does not answer, or without a display, exits 0 silently (the headless worker host case).
 - Without a StatusNotifierWatcher the item logs once to `data/logs/tray.log` after 5 s and retries every 5 s quietly. GNOME needs the AppIndicator extension (U: not tried); KDE Plasma has the watcher built in.
 - Hero name and level are not in `didle status --json` (`hero` is a state word), so the status line shows the state and uptime only.

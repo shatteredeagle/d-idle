@@ -29,7 +29,7 @@
 }
 ```
 
-- `goos`: the platform the model was built for. `persistent`: the tray should stay when d.idle stops (so Start can be used); false on Windows, whose tray ends two polls after the launcher is gone.
+- `goos`: the platform the model was built for. `persistent`: always true; the tray stays when d.idle stops (so Start can be used) and ends on Quit/Hide, on `didle tray off` and at logoff.
 - `state.level`: a status level of `didle status --json` (`stopped starting running game needs-attention update-ready unresponsive stopping crashed`). `state.icon`: `idle`, `ok`, `attention` or `error` (a front end maps each to its own icon; the Linux tray draws the app icon with a coloured dot). `state.status`: StatusNotifierItem words `Active`, `Passive`, `NeedsAttention` (macOS may ignore it). `state.tooltip`: one line, at most 127 characters, never the token.
 - `items`: in order. `type` is absent (a button), `separator` or `check`. `enabled` false means drawn grey. `hidden: true` means do not draw it on this platform (Start at login when autostart cannot be read). `checked` is the state of a check row; its action already names the NEXT state (`autostart on` when unchecked).
 - Row ids are stable: `status`, `start`, `stop`, `open`, `logs`, `autostart`, `quit`, `sep1`, `sep2`. New rows get new ids; a front end ignores ids it does not know.

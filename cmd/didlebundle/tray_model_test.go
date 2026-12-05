@@ -37,7 +37,7 @@ func TestModelEntriesPerGOOS(t *testing.T) {
 		if g := ids(m, false); strings.Join(sortStrings(g), ",") != strings.Join(sortStrings(got), ",") {
 			t.Errorf("%s rows %v", goos, g)
 		}
-		if m.Schema != modelSchema || m.GOOS != goos || m.Persistent != (goos != "windows") {
+		if m.Schema != modelSchema || m.GOOS != goos || !m.Persistent {
 			t.Errorf("%s header %+v", goos, m)
 		}
 		quit := rowOf(t, m, mQuit)
@@ -205,5 +205,20 @@ func TestPersistentTrayStaysWithoutALauncher(t *testing.T) {
 		if _, more := a.Tick(); !more {
 			t.Fatal("a persistent tray ended")
 		}
+	}
+}
+
+func TestPersistentTrayEndsOnTrayOff(t *testing.T) {
+	d, data, _ := bgDeps(t)
+	d, _, _ = sub(d)
+	a := &trayApp{D: d, Data: data, Persist: true}
+	if _, more := a.Tick(); !more {
+		t.Fatal("ended while on")
+	}
+	if rc := cmdTray(context.Background(), d, data, 0, []string{"off"}); rc != exitOK {
+		t.Fatal(rc)
+	}
+	if _, more := a.Tick(); more {
+		t.Error("didle tray off must end a running tray")
 	}
 }

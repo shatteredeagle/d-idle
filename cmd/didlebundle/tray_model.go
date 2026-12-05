@@ -50,7 +50,7 @@ type ModelState struct {
 type TrayModel struct {
 	Schema     int          `json:"schema"`
 	GOOS       string       `json:"goos"`
-	Persistent bool         `json:"persistent"` // the tray stays when d.idle stops, so Start can be used (false on Windows)
+	Persistent bool         `json:"persistent"` // the tray stays when d.idle stops, so Start can be used (true on every platform)
 	State      ModelState   `json:"state"`
 	Items      []ModelItem  `json:"items"`
 	Activate   *ModelAction `json:"activate,omitempty"` // a left click
@@ -133,8 +133,7 @@ func sniStatus(level string) string {
 	return "Passive"
 }
 
-// buildModel is the one place that decides the menu. persistent: the tray outlives the launcher (not on Windows,
-// whose tray ends two polls after the launcher is gone).
+// buildModel is the one place that decides the menu. persistent: the tray outlives the launcher.
 func buildModel(s Status, goos string, as autostartInfo) TrayModel {
 	up := s.Running
 	idle := !up && s.Level != lvStarting && s.Level != lvStopping
@@ -157,7 +156,7 @@ func buildModel(s Status, goos string, as autostartInfo) TrayModel {
 		{ID: mAutostart, Label: "Start at login", Type: "check", Enabled: as.Known, Hidden: !as.Known, Checked: as.On, Action: &ModelAction{Argv: toggle}},
 		{ID: mQuit, Label: hide, Enabled: true, Action: &ModelAction{Local: "quit"}},
 	}
-	m := TrayModel{Schema: modelSchema, GOOS: goos, Persistent: goos != "windows",
+	m := TrayModel{Schema: modelSchema, GOOS: goos, Persistent: true,
 		State: ModelState{Level: s.Level, Icon: iconFor(s.Level), Status: sniStatus(s.Level), Tooltip: trayTip(s)}, Items: items}
 	if up {
 		m.Activate = &ModelAction{Argv: []string{"open"}}
