@@ -26,6 +26,7 @@ type Tuning struct {
 	Input    InputTuning
 	Items    ItemsTuning
 	Respec   RespecTuning
+	Leveler  LevelerTuning
 }
 
 // DefaultTuning returns the optimal profile.
@@ -49,6 +50,7 @@ func DefaultTuning() Tuning {
 		Input:    DefaultInputTuning(),
 		Items:    DefaultItemsTuning(),
 		Respec:   DefaultRespecTuning(),
+		Leveler:  DefaultLevelerTuning(),
 	}
 }
 
@@ -90,5 +92,6 @@ func Knobs() []Knob {
 	k = append(k, inputKnobs()...)
 	k = append(k, itemsKnobs()...)
 	k = append(k, respecKnobs()...)
+	k = append(k, levelerKnobs()...)
 	return k
 }
