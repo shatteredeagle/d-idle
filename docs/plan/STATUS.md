@@ -214,6 +214,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7c2bcf7c5 12-05 09:20 `Merge agent/winswapfix: Merge branch 'main' into winswapfix` (winswapfix)
+- 6789661ec 12-05 09:19 `Merge branch 'main' into winswapfix` (-)
 - d0016f6b3 12-05 09:14 `Merge agent/palexp2: Merge branch 'main' into palexp` (palexp2)
 - 164390844 12-05 09:12 `Merge branch 'main' into palexp` (-)
 - 2381ad167 12-05 09:00 `Merge agent/mactray: Merge branch 'main' into mactray` (mactray)
@@ -222,6 +224,4 @@
 - 9d4f189ab 12-05 08:47 `Merge branch 'main' into palexp` (-)
 - 5e2a2300d 12-05 08:42 `Merge agent/necroready2: Merge branch 'main' into necroready2` (necroready2)
 - 6904dca25 12-05 08:41 `Merge remote-tracking branch 'origin/main' into agent/mactray` (-)
-- 374d8fb2c 12-05 08:41 `Merge branch 'main' into necroready2` (-)
-- c5c930705 12-05 08:34 `Merge agent/wincheck: Merge branch 'main' into wincheck` (wincheck)
 <!-- statusgen:end -->
