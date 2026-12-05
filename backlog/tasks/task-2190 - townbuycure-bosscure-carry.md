@@ -16,6 +16,8 @@ no_milestone: "owner priority 2026-12-05: implement the research strategies"
 branch: agent/townbuy
 lane: now
 verified: U
+partial: true
+partial_reason: "no-regression arena rows not run: both Mac minis refused (busy) and Orion is overloaded; seeds registered, commands in the branch handoff"
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/encounters.json"
