@@ -145,6 +145,7 @@ backlog/tasks/task-2129 - kolbotnecro-scareable-test-curse-ladder-by-boss-kind-C
 backlog/tasks/task-2130 - kolbotrecast-enable-recast-rows-on-poisonnova-and-javelin-behind-a-knob.md  credit-runner  kolbotskills
 backlog/tasks/task-2131 - kolbotranges-measure-real-reach-for-the-40-differing-skill-ranges.md  credit-runner  kolbotskills
 cmd/d2bot/adapters.go  credit-runner  cainfix4
+cmd/d2bot/boss.go  credit-runner  bossdrink
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/respecd2d.go  credit-runner  respecdriver
@@ -153,6 +154,7 @@ cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
+cmd/d2scenario/bossarena.go  credit-runner  antidotestack
 cmd/d2scenario/bossarena.go  credit-runner  arenagates
 cmd/d2scenario/bossarena_test.go  credit-runner  arenagates
 cmd/d2scenario/main.go  credit-runner  sweepnight
@@ -198,12 +200,14 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/seeds/heldout.json  credit-runner  arenagates
+data/seeds/heldout.json  credit-runner  bossdrink
 data/seeds/heldout.json  credit-runner  navstall
 data/seeds/heldout.json  credit-runner  necroarena
 data/seeds/heldout.json  credit-runner  sweepnight
@@ -230,6 +234,7 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/invariants.md  credit-runner  thrashfix
+docs/knobs.md  credit-runner  bossdrink
 docs/knobs.md  credit-runner  respecdriver
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
@@ -258,6 +263,7 @@ docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
+docs/probes/drink-thresholds-2026-12-05.md  credit-runner  bossdrink
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/engagement-tune-2026-12-04.md  live-agent  engagetune
 docs/probes/flipwave2.md  live-agent  flipwave2
@@ -306,6 +312,11 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+internal/boss/drinkline_test.go  credit-runner  bossdrink
+internal/boss/encounter.go  credit-runner  bossdrink
+internal/boss/encounters.json  credit-runner  bossdrink
+internal/boss/preantidote_test.go  credit-runner  antidotestack
+internal/boss/run.go  credit-runner  bossdrink
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
 internal/bot/failcause.go  credit-runner  navbot
@@ -341,6 +352,7 @@ internal/combat/commit.go  credit-runner  navstall
 internal/combat/commit_test.go  live-agent  engagetune
 internal/combat/fight.go  credit-runner  navstall
 internal/combat/fighter.go  credit-runner  kolbotskills
+internal/combat/hard.go  credit-runner  antidotestack
 internal/combat/kolbotskills_test.go  credit-runner  kolbotskills
 internal/combat/minions.go  credit-runner  kolbotskills
 internal/combat/necro.go  credit-runner  kolbotskills
@@ -373,7 +385,9 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
+internal/env/tuning_boss.go  credit-runner  bossdrink
 internal/env/tuning_bot.go  credit-runner  navstall
+internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/leveler/build.go  credit-runner  respecdriver
@@ -401,6 +415,8 @@ internal/questboard/exec_sm.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
+internal/resource/hell.go  credit-runner  antidotestack
+internal/resource/hell_test.go  credit-runner  antidotestack
 internal/scenario/geartier_test.go  credit-runner  arenagates
 internal/scenario/scenario.go  credit-runner  arenagates
 internal/scenario/setup.go  credit-runner  arenagates
