@@ -124,6 +124,7 @@ type SafetyInput struct {
 	RejuvReady bool
 	CastGuard  resource.CastGuard // portal exposure test (resource/castguard.go); the zero value is the old count rule
 	Arrival    bool               // a crowd stood at the arrival in an area with an arrival row (arrival.go): leave at once
+	Staged     bool               // a boss staging portal is open (SetStaged): the retreat line is the escape, a potion comes before leaving the game
 	Quest      bool               // a player-started quest chunk runs: CrowdAbandonQuestN applies (SetQuestCrowd)
 	Tune       env.CombatTuning
 }
@@ -198,6 +199,11 @@ func decideBase(in SafetyInput) SafetyAction {
 		case rejuv && in.RejuvReady:
 			return DrinkRejuv
 		case !in.InFight && heal && in.HealReady:
+			return DrinkLife
+		case in.Staged && heal && in.HealReady:
+			// A boss fight with its staging portal open (card bossbehaviour, V clips 2026-12-04: "chose chicken first" with 4
+			// potions in the belt, then the hero died in the chicken loop): leaving the game is the last resort, so a ready
+			// potion goes first; the chicken line (the encounter row's) fires when none is left or none is ready.
 			return DrinkLife
 		}
 		return Chicken

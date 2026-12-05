@@ -44,7 +44,20 @@ type RespecStep struct {
 	// Enabled is the per-build switch (D3, ships on): only an explicit true acts, an absent key never does.
 	Enabled bool
 	Why     string
+	// Refund is "both" (the game's Akara reset, the default), "skills" or "stats". Only "both" is game behaviour; the other two exist
+	// only through the fork's `debug respec` verb and the Akara dialog can never do them (docs/respec-driver.md).
+	Refund string
 }
+
+// Refund scopes of a respec step.
+const (
+	RefundBoth   = "both"
+	RefundSkills = "skills"
+	RefundStats  = "stats"
+)
+
+// GameBehaviour says whether the step is the game's own reset (refund both).
+func (s RespecStep) GameBehaviour() bool { return s.Refund == RefundBoth }
 
 // parseRespec fills out.Respec, out.RespecPool (the old documentation shape, unchanged) and out.RespecSteps.
 func parseRespec(rb *rawBuild, out *Build) error {
@@ -85,7 +98,14 @@ func parseRespec(rb *rawBuild, out *Build) error {
 }
 
 func (r rawRespec) step() (RespecStep, error) {
-	st := RespecStep{Difficulty: strings.ToLower(r.Difficulty), AtClvl: r.AtClvl, To: r.To, Enabled: r.Enabled != nil && *r.Enabled, Why: r.Why}
+	st := RespecStep{Difficulty: strings.ToLower(r.Difficulty), AtClvl: r.AtClvl, To: r.To, Enabled: r.Enabled != nil && *r.Enabled, Why: r.Why, Refund: strings.ToLower(r.Refund)}
+	switch st.Refund {
+	case "":
+		st.Refund = RefundBoth
+	case RefundBoth, RefundSkills, RefundStats:
+	default:
+		return st, fmt.Errorf("respec to %s: refund %q (want both, skills or stats): %w", r.To, r.Refund, ErrRespecBad)
+	}
 	if st.Difficulty == "" {
 		st.Difficulty = "normal"
 	}

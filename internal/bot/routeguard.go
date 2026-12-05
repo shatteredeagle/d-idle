@@ -280,6 +280,9 @@ func (r *Runner) guardedAreas(s *d2.Snapshot, ex map[int]bool) {
 func (r *Runner) guardedAreasNoFarm(s *d2.Snapshot, ex map[int]bool) string {
 	var why []string
 	r.parkedBossAreas(ex)
+	if w := r.bossGuardExclude(ex, s); w != "" {
+		why = append(why, "bossgate="+w)
+	}
 	if a := r.stalePackArea(s); a != 0 {
 		ex[a] = true // the pack we fled from is still there: level elsewhere until the kit is rebuilt
 		why = append(why, fmt.Sprintf("stalepack=%d", a))

@@ -8,6 +8,31 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- arenagates: drop the second lab path <!--sg:agent/arenagates-->
+- Merge origin/main into respecdriver (test-characters.md: keep both) <!--sg:agent/respecdriver-->
+- sorcstatic: class_test follows the Fire Ball table owning Static Field; card partial for the unrun arena cells <!--sg:agent/sorcstatic-->
+- Merge remote-tracking branch 'origin/main' into agent/barbshouts <!--sg:agent/barbshouts-->
+- Merge remote-tracking branch 'origin/main' into agent/palskill <!--sg:agent/palskill-->
+- Merge remote-tracking branch 'origin/main' into agent/necrotiers <!--sg:agent/necrotiers-->
+- Merge remote-tracking branch 'origin/main' into agent/monrange <!--sg:agent/monrange-->
+- Merge branch 'main' into dlcheck <!--sg:agent/dlcheck-->
+- Merge remote-tracking branch 'origin/main' into agent/fidstatic <!--sg:agent/fidstatic-->
+- Merge remote-tracking branch 'origin/main' into agent/engagetune <!--sg:agent/engagetune-->
+- Merge branch 'main' into engagefix <!--sg:agent/engagefix-->
+- Merge remote-tracking branch 'origin/main' into agent/respecword <!--sg:agent/respecword-->
+- Merge origin/main into bosslog (journal conflicts: keep both sides) <!--sg:agent/bosslog-->
+- Merge branch 'main' into doorsverb <!--sg:agent/doorsverb-->
+- Merge remote-tracking branch 'origin/main' into agent/navbot <!--sg:agent/navbot-->
+- Merge remote-tracking branch 'origin/main' into agent/bossbehaviour <!--sg:agent/bossbehaviour-->
+- Merge remote-tracking branch 'origin/main' into agent/seedtwin <!--sg:agent/seedtwin-->
+- Merge remote-tracking branch 'origin/main' into agent/fighttrace <!--sg:agent/fighttrace-->
+- Merge branch 'main' into maclab <!--sg:agent/maclab-->
+- Merge branch 'main' into engagemeasure <!--sg:agent/engagemeasure-->
+- Merge branch 'main' into townnpcpreset <!--sg:agent/townnpc2-->
+- Merge branch 'main' into paladinrow <!--sg:agent/paladinrow-->
+- Merge branch 'main' into dlgrad1 <!--sg:agent/dlgrad1-->
+- merge origin/main <!--sg:agent/townnpc-->
+- skillcards: backlog cards from the skill-usage review (castlen, slotwhen, barbshouts, tablecover, immuneanswer, sorcstatic, tables5, respecdriver, necroready2) <!--sg:agent/skillcards-->
 - Merge branch 'main' into combatreview <!--sg:agent/combatreview-->
 - Merge branch 'main' into skillreview <!--sg:agent/skillreview-->
 - Merge branch 'main' into killbar <!--sg:agent/killbar-->
