@@ -1,3 +1,7 @@
+import contextlib
+import io
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -268,6 +272,55 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_dir([task(1, "a", extra=dep(1))]), ["dependency cycle: TASK-1 -> TASK-1 (remove one dependency)"])
         self.assertEqual(self.run_dir([task(1, "a", extra=dep(2, 3)), task(2, "b", extra=dep(3)), task(3, "c")]), [])
         self.assertEqual(check.dep_cycles({"A": ["B"], "B": ["A"], "C": ["A"]}), [["A", "B"]])
+
+
+class BaseTest(unittest.TestCase):
+    """--base: a bad card on the base is a WARN for a branch that does not change it, a FAIL when the branch changes it."""
+
+    def git(self, d, *a):
+        subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)
+
+    def repo(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        (Path(d) / "backlog/tasks").mkdir(parents=True)
+        bad = task(1, "bad", "Done", extra="created_date: '2026-12-05 00:00'\nupdated_date: '2026-12-05 01:00'\n")
+        (Path(d) / "backlog/tasks/task-1 - bad.md").write_text(bad)
+        self.git(d, "init", "-q", "-b", "main")
+        self.git(d, "add", "-A")
+        self.git(d, "commit", "-qm", "base")
+        self.git(d, "checkout", "-qb", "agent/x")
+        return d
+
+    def run_main(self, d, *extra):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = check.main(["check.py", str(Path(d) / "backlog/tasks"), *extra])
+        return rc, out.getvalue()
+
+    def test_bad_card_on_base_only_warns(self):
+        d = self.repo()
+        (Path(d) / "backlog/tasks/task-2 - ok.md").write_text(task(2, "ok"))
+        self.git(d, "add", "-A")
+        self.git(d, "commit", "-qm", "branch")
+        self.assertEqual(self.run_main(d)[0], 1)  # main's own CI: no base, still fails
+        rc, out = self.run_main(d, "--base", "main")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("WARN (card not changed", out)
+
+    def test_bad_card_changed_in_branch_fails(self):
+        d = self.repo()
+        p = Path(d) / "backlog/tasks/task-1 - bad.md"
+        p.write_text(p.read_text() + "\nmore\n")
+        self.git(d, "add", "-A")
+        self.git(d, "commit", "-qm", "touch")
+        rc, out = self.run_main(d, "--base", "main")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("FAIL task-1", out)
+
+    def test_no_git_base_keeps_everything_a_fail(self):
+        d = self.repo()
+        self.assertEqual(self.run_main(d, "--base", "nosuchref")[0], 1)
 
 
 if __name__ == "__main__":

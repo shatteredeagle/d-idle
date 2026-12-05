@@ -137,7 +137,7 @@ func crowdPoints(hs []Target) []input.Point {
 
 // canRetreat reports whether a step away from the crowd exists (so Decide never asks for a retreat that cannot happen).
 func (f *Fighter) canRetreat(snap *d2.Snapshot, hs []Target) bool {
-	if f.mv == nil || !f.mayEvade() {
+	if f.mv == nil || !f.mayEvade() || f.retreatFailedRecently() {
 		return false // pinned: a step away goes nowhere, so the crowd is fought in place (no lockstep tick passes in a failed walk)
 	}
 	p := snap.Player
@@ -154,7 +154,7 @@ func (f *Fighter) retreatStep(ctx context.Context, snap *d2.Snapshot, hs []Targe
 		return false, nil
 	}
 	f.info("crowd: stepping away", "crowd", len(crowdPoints(hs)), "life", pct(p.Life, p.MaxLife), "to", pt)
-	return true, f.evade(ctx, me, pt)
+	return true, f.evadeBounded(ctx, me, pt)
 }
 
 // crowdAct carries out CrowdRetreat (one step) or CrowdAbandon (retreat 20+ subtiles, then a portal).
@@ -183,6 +183,9 @@ func (f *Fighter) crowdAct(ctx context.Context, a SafetyAction) error {
 			return err
 		}
 		hs = Hostiles(snap, f.hostileCtx(snap.Player))
+	}
+	if snap, err = f.read(ctx); err == nil {
+		f.escapeCC(ctx, snap, Hostiles(snap, f.hostileCtx(snap.Player)))
 	}
 	if f.Portal != nil {
 		return f.Portal(ctx)

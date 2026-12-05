@@ -246,6 +246,15 @@
   },
   {
    "class": "paladin",
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "bands": [
     {
      "minLevel": 23,
@@ -359,6 +368,15 @@
   },
   {
    "class": "paladin",
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "build": "hammerdin",
    "bands": [
     {
@@ -516,6 +534,17 @@
    "class": "amazon",
    "bands": [
     {
+     "minLevel": 22,
+     "requires": "Strafe",
+     "attack": [
+      "Strafe",
+      "Multiple Shot",
+      "Magic Arrow",
+      "Jab",
+      "Attack"
+     ]
+    },
+    {
      "minLevel": 6,
      "requires": "Multiple Shot",
      "attack": [
@@ -550,10 +579,23 @@
     "Dopplezon": "f8"
    },
    "build": "multishot",
-   "source": "SME review 2026-11-27, confidence medium-high: Multiple Shot is the main attack of the multishot table from clvl 6, so its band starts there (the default band starts at clvl 18); Exploding Arrow does not lead because the table never buys it"
+   "source": "SME review 2026-11-27, confidence medium-high: Multiple Shot is the main attack of the multishot table from clvl 6, so its band starts there (the default band starts at clvl 18); Exploding Arrow does not lead because the table never buys it",
+   "presses": [
+    {
+     "name": "Strafe",
+     "sliceMs": 700,
+     "source": "S Kolbot idea, paraphrased (GPL, no code copied): Strafe is a held bow skill (Skill.js:37-50 lists it among the missile skills); one slice per fight tick like Whirlwind, the real rate waits for fidelity A1 (U)"
+    }
+   ]
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "bands": [
     {
      "minLevel": 18,
@@ -611,13 +653,15 @@
       "name": "Raise Skeleton",
       "kind": "skeleton",
       "max": 12,
-      "source": "U guess: one skeleton per skill level in the game rules, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
       "max": 4,
-      "source": "U guess: mages follow the skill level, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
@@ -672,8 +716,24 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "bonespear",
    "bands": [
+    {
+     "minLevel": 30,
+     "requires": "Bone Spirit",
+     "attack": [
+      "Bone Spirit",
+      "Bone Spear",
+      "Teeth",
+      "Attack"
+     ]
+    },
     {
      "minLevel": 18,
      "requires": "Bone Spear",
@@ -713,13 +773,15 @@
       "name": "Raise Skeleton",
       "kind": "skeleton",
       "max": 12,
-      "source": "U guess: one skeleton per skill level in the game rules, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
       "max": 4,
-      "source": "U guess: mages follow the skill level, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
@@ -775,6 +837,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "summoner",
    "bands": [
     {
@@ -832,13 +900,15 @@
       "name": "Raise Skeleton",
       "kind": "skeleton",
       "max": 12,
-      "source": "U guess: one skeleton per skill level in the game rules, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
       "max": 4,
-      "source": "U guess: mages follow the skill level, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
@@ -895,6 +965,12 @@
   },
   {
    "class": "barbarian",
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "bands": [
     {
      "minLevel": 18,
@@ -1120,6 +1196,12 @@
   },
   {
    "class": "barbarian",
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "frenzy",
    "bands": [
     {
@@ -1147,6 +1229,9 @@
     }
    ],
    "buffs": [
+    [
+     "Battle Command"
+    ],
     [
      "Battle Orders"
     ],
@@ -1289,6 +1374,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "poisonnova",
    "bands": [
     {
@@ -1361,13 +1452,15 @@
       "name": "Raise Skeleton",
       "kind": "skeleton",
       "max": 12,
-      "source": "U guess: one skeleton per skill level in the game rules, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
       "max": 4,
-      "source": "U guess: mages follow the skill level, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
@@ -1463,6 +1556,12 @@
   },
   {
    "class": "barbarian",
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "warcry",
    "bands": [
     {
@@ -1484,6 +1583,9 @@
     }
    ],
    "buffs": [
+    [
+     "Battle Command"
+    ],
     [
      "Battle Orders"
     ],
@@ -1621,6 +1723,15 @@
   },
   {
    "class": "paladin",
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "build": "hammerdin_zeal",
    "bands": [
     {
@@ -1724,6 +1835,15 @@
   },
   {
    "class": "paladin",
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "bands": [
     {
      "minLevel": 23,
@@ -1840,6 +1960,857 @@
     "Sacrifice"
    ],
    "source": "OPT-IN arm B of card palexp: Sacrifice (0 mana, +75 percent per strike, 8 percent of the damage dealt as life) ahead of Zeal in the clvl 12 band, offered only while the life price rules of combat.sacrifice* allow it (V audit section 6); not a default."
+  },
+  {
+   "class": "barbarian",
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
+   "build": "whirlwind",
+   "bands": [
+    {
+     "minLevel": 30,
+     "requires": "Whirlwind",
+     "attack": [
+      "Whirlwind",
+      "Double Swing",
+      "Bash",
+      "Attack"
+     ]
+    },
+    {
+     "minLevel": 6,
+     "requires": "Double Swing",
+     "attack": [
+      "Double Swing",
+      "Bash",
+      "Attack"
+     ]
+    },
+    {
+     "attack": [
+      "Bash",
+      "Attack"
+     ]
+    }
+   ],
+   "buffs": [
+    [
+     "Battle Command"
+    ],
+    [
+     "Battle Orders"
+    ],
+    [
+     "Shout"
+    ]
+   ],
+   "upkeep": {
+    "vital": [
+     "Battle Orders"
+    ]
+   },
+   "layout": {
+    "Bash": "f1",
+    "Double Swing": "f2",
+    "Whirlwind": "f3",
+    "Battle Orders": "f4",
+    "Shout": "f5",
+    "Battle Command": "f6",
+    "Howl": "f7",
+    "Battle Cry": "f8"
+   },
+   "moves": [
+    {
+     "name": "Leap Attack",
+     "uses": ["gap", "escape"],
+     "range": 12,
+     "minGap": 6,
+     "through": 1,
+     "escapeSurround": 4,
+     "escapeLifePct": 55,
+     "source": "U judgment: range, gap and escape numbers are planning values; the landing rule of Leap Attack (a point, not a unit) is the live look of the move card"
+    },
+    {
+     "name": "Whirlwind",
+     "uses": ["whirl"],
+     "range": 10,
+     "minHop": 3,
+     "through": 3,
+     "whirlPack": 3,
+     "whirlRadius": 4,
+     "whirlAbortLifePct": 50,
+     "source": "U judgment (card dlv-whirl): leg length, pack size and radius are planning values; the spin radius waits for fidelity A6. The row acts only once Whirlwind is learned"
+    }
+   ],
+   "presses": [
+    {
+     "name": "Whirlwind",
+     "sliceMs": 700,
+     "source": "U judgment: one leg per fight tick; the attack-sequence rate waits for fidelity A1"
+    }
+   ],
+   "commit": {
+    "stickBonus": 800,
+    "minCommitMs": 1500,
+    "killFirstReach": 4,
+    "adjacentDist": 3.5,
+    "blockedSwings": 10,
+    "demoteSec": 8
+   },
+   "melee": {
+    "backOff": "contact",
+    "reach": 4,
+    "holdMs": 500,
+    "retreatLifePct": 40,
+    "surround": 4,
+    "surroundLifePct": 65,
+    "manaReserve": 4
+   }
+  },
+  {
+   "class": "amazon",
+   "build": "lightningfury",
+   "bands": [
+    {
+     "minLevel": 30,
+     "requires": "Lightning Fury",
+     "attack": [
+      "Lightning Fury",
+      "Lightning Bolt",
+      "Poison Javelin",
+      "Jab",
+      "Attack"
+     ]
+    },
+    {
+     "minLevel": 14,
+     "requires": "Lightning Bolt",
+     "attack": [
+      "Lightning Bolt",
+      "Poison Javelin",
+      "Jab",
+      "Attack"
+     ]
+    },
+    {
+     "minLevel": 6,
+     "requires": "Poison Javelin",
+     "attack": [
+      "Poison Javelin",
+      "Jab",
+      "Attack"
+     ]
+    },
+    {
+     "attack": [
+      "Jab",
+      "Attack"
+     ]
+    }
+   ],
+   "buffs": [
+    [
+     "Valkyrie"
+    ]
+   ],
+   "recasts": [
+    {
+     "name": "Lightning Fury",
+     "minMs": 10000,
+     "source": "S Kolbot idea, paraphrased (GPL, no code copied): Config.LightningFuryDelay default 10 s in _BaseConfigFile.js:653, applied as Lightning Fury is treated as a timed skill (Attacks/Amazon.js:207-221, 271-273)"
+    }
+   ],
+   "marks": [
+    {
+     "name": "Inner Sight",
+     "when": "any",
+     "group": "sight",
+     "radius": 8,
+     "range": 13,
+     "source": "S Kolbot idea, paraphrased (GPL, no code copied): Attacks/Amazon.js:94-100 casts Inner Sight on a monster between 3 and 13 away that lacks the state, with a clear missile line; radius 8 is a U planning value"
+    },
+    {
+     "name": "Slow Missiles",
+     "when": "eliteOrBoss",
+     "group": "slow",
+     "radius": 6,
+     "range": 13,
+     "source": "S Kolbot idea, paraphrased (GPL, no code copied): Attacks/Amazon.js:102-118 casts Slow Missiles on bosses and the lightning enchanted at 13 or less; radius 6 is a U planning value"
+    }
+   ],
+   "minions": {
+    "groups": [
+     {
+      "name": "decoy",
+      "skills": [
+       "Dopplezon"
+      ],
+      "max": 1,
+      "afterFight": false,
+      "source": "S Kolbot idea: Attacks/Amazon.js:154-156 and SoloPlay AmazonAttacks.js:33,87-120 cast Decoy from Nightmare on, away from the fight; U census: whether the decoy counts as a minion of the hero is not read"
+     }
+    ]
+   },
+   "layout": {
+    "Lightning Fury": "f1",
+    "Lightning Bolt": "f2",
+    "Poison Javelin": "f3",
+    "Valkyrie": "f4",
+    "Inner Sight": "f5",
+    "Slow Missiles": "f6",
+    "Dopplezon": "f7",
+    "Jab": "f8"
+   }
+  },
+  {
+   "class": "assassin",
+   "build": "martial",
+   "minions": {
+    "groups": [
+     {
+      "name": "shadow",
+      "skills": [
+       "Shadow Master",
+       "Shadow Warrior"
+      ],
+      "exclusive": true,
+      "afterFight": true
+     }
+    ]
+   },
+   "bands": [
+    {
+     "minLevel": 24,
+     "requires": "Dragon Talon",
+     "attack": [
+      "Dragon Talon",
+      "Tiger Strike",
+      "Cobra Strike",
+      "Attack"
+     ]
+    },
+    {
+     "minLevel": 6,
+     "requires": "Tiger Strike",
+     "attack": [
+      "Tiger Strike",
+      "Attack"
+     ]
+    },
+    {
+     "attack": [
+      "Attack"
+     ]
+    }
+   ],
+   "buffs": [
+    [
+     "Fade",
+     "Quickness"
+    ],
+    [
+     "Venom"
+    ]
+   ],
+   "marks": [
+    {
+     "name": "Cloak of Shadows",
+     "when": "any",
+     "group": "cloak",
+     "self": true,
+     "radius": 12,
+     "range": 20,
+     "source": "S Kolbot idea, paraphrased (GPL, no code copied): Attacks/Assassin.js:75-79 and SoloPlay AssassinAttacks.js:124-165 cast Cloak of Shadows with a monster within 20 unless it is already on (not at lone main bosses); radius 12 is a U planning value"
+    }
+   ],
+   "layout": {
+    "Tiger Strike": "f1",
+    "Dragon Talon": "f2",
+    "Cobra Strike": "f3",
+    "Fade": "f4",
+    "Venom": "f5",
+    "Shadow Warrior": "f6",
+    "Cloak of Shadows": "f7",
+    "Quickness": "f8"
+   },
+   "commit": {
+    "stickBonus": 800,
+    "minCommitMs": 1500,
+    "killFirstReach": 4,
+    "adjacentDist": 3.5,
+    "blockedSwings": 10,
+    "demoteSec": 8
+   },
+   "melee": {
+    "backOff": "contact",
+    "reach": 4,
+    "holdMs": 500,
+    "retreatLifePct": 40,
+    "surround": 4,
+    "surroundLifePct": 65,
+    "manaReserve": 4
+   }
+  },
+  {
+   "class": "druid",
+   "build": "elemental",
+   "minions": {
+    "lifePct": 40,
+    "groups": [
+     {
+      "name": "spirit",
+      "skills": [
+       "Oak Sage",
+       "Heart of Wolverine",
+       "Spirit of Barbs"
+      ],
+      "exclusive": true
+     },
+     {
+      "name": "bear",
+      "skills": [
+       "Summon Grizzly"
+      ],
+      "max": 1,
+      "source": "U guess: one per skill level up to the docs/classes/druid.md cap (S); capSeen finds the real cap live"
+     },
+     {
+      "name": "dire",
+      "skills": [
+       "Summon Fenris"
+      ],
+      "max": 3,
+      "source": "U guess: one per skill level up to the docs/classes/druid.md cap (S); capSeen finds the real cap live"
+     },
+     {
+      "name": "wolf",
+      "skills": [
+       "Summon Spirit Wolf"
+      ],
+      "max": 5,
+      "source": "U guess: one per skill level up to the docs/classes/druid.md cap (S); capSeen finds the real cap live"
+     },
+     {
+      "name": "raven",
+      "skills": [
+       "Raven"
+      ],
+      "max": 5,
+      "source": "U guess: one per skill level up to the docs/classes/druid.md cap (S); capSeen finds the real cap live"
+     },
+     {
+      "name": "vine",
+      "skills": [
+       "Plague Poppy",
+       "Vines",
+       "Cycle of Life"
+      ],
+      "max": 1,
+      "source": "S Kolbot idea: Precast.js:572-574 keeps one vine (Poison Creeper, Carrion Vine or Solar Creeper by config); U map of those names to the 1.14d names in skills.txt"
+     }
+    ]
+   },
+   "aims": [
+    {
+     "name": "Volcano",
+     "rule": "cluster",
+     "radius": 4,
+     "los": "walk",
+     "source": "U radius guessed from the Fissure vent spread; Kolbot only needs a floor cell under the target (Skill.js:33-36, needFloor list)"
+    }
+   ],
+   "bands": [
+    {
+     "minLevel": 30,
+     "requires": "Volcano",
+     "attack": [
+      "Volcano",
+      "Eruption",
+      "Firestorm",
+      "Molten Boulder",
+      "Attack"
+     ]
+    },
+    {
+     "minLevel": 12,
+     "requires": "Eruption",
+     "attack": [
+      "Eruption",
+      "Firestorm",
+      "Molten Boulder",
+      "Attack"
+     ]
+    },
+    {
+     "attack": [
+      "Firestorm",
+      "Molten Boulder",
+      "Attack"
+     ]
+    }
+   ],
+   "buffs": [
+    [
+     "Cyclone Armor"
+    ],
+    [
+     "Armageddon"
+    ],
+    [
+     "Hurricane"
+    ]
+   ],
+   "layout": {
+    "Firestorm": "f1",
+    "Molten Boulder": "f2",
+    "Eruption": "f3",
+    "Volcano": "f4",
+    "Cyclone Armor": "f5",
+    "Armageddon": "f6",
+    "Hurricane": "f7",
+    "Oak Sage": "f8"
+   }
+  },
+  {
+   "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
+   "build": "poisonmage",
+   "bands": [
+    {
+     "minLevel": 30,
+     "requires": "Poison Nova",
+     "attack": [
+      "Poison Nova",
+      "Teeth",
+      "Attack"
+     ]
+    },
+    {
+     "attack": [
+      "Teeth",
+      "Attack"
+     ]
+    }
+   ],
+   "buffs": [
+    [
+     "Bone Armor"
+    ]
+   ],
+   "layout": {
+    "Teeth": "f1",
+    "Poison Nova": "f2",
+    "Bone Armor": "f3",
+    "Lower Resist": "f4",
+    "Decrepify": "f5",
+    "Raise Skeleton": "f6",
+    "Poison Explosion": "f7",
+    "BloodGolem": "f8"
+   },
+   "stance": {
+    "kind": "insidePack",
+    "standOff": 3,
+    "leaveSurround": 4,
+    "leaveLifePct": 55,
+    "source": "U judgment: a nova reaches about 8 subtiles, so the hero stands three from the centroid and leaves earlier than a hammer paladin"
+   },
+   "corpseAims": [
+    {
+     "name": "Poison Explosion",
+     "rule": "corpseNearPack",
+     "radius": 6,
+     "minHit": 2,
+     "source": "U radius 6 and minHit 2 copied from the Corpse Explosion row; Kolbot explodes corpses around the target with radius floor((skill level+7)/3), Attacks/Necromancer.js:482 (U in 1.14d)"
+    },
+    {
+     "name": "Revive",
+     "rule": "corpseBest",
+     "source": "U a higher level monster is a better minion; Kolbot skips specials and unstackables, Attacks/Necromancer.js:561-577"
+    }
+   ],
+   "necro": {
+    "golems": [
+     "BloodGolem",
+     "Clay Golem"
+    ],
+    "summons": [
+     {
+      "name": "Raise Skeleton",
+      "kind": "skeleton",
+      "max": 12,
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+     },
+     {
+      "name": "Raise Skeletal Mage",
+      "kind": "mage",
+      "max": 4,
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
+     },
+     {
+      "name": "Revive",
+      "kind": "revive",
+      "max": 8,
+      "source": "U guess: revive count is bounded by skill level and corpses, skills.txt params not read; capSeen finds the real cap live"
+     }
+    ],
+    "curses": [
+     {
+      "name": "Lower Resist",
+      "when": "eliteOrBoss"
+     },
+     {
+      "name": "Decrepify",
+      "when": "eliteOrBoss"
+     },
+     {
+      "name": "Weaken",
+      "state": 19,
+      "when": "eliteOrBoss"
+     },
+     {
+      "name": "Amplify Damage",
+      "state": 9,
+      "when": "any"
+     },
+     {
+      "name": "Dim Vision"
+     },
+     {
+      "name": "Terror"
+     },
+     {
+      "name": "Confuse"
+     },
+     {
+      "name": "Life Tap"
+     },
+     {
+      "name": "Attract"
+     },
+     {
+      "name": "Iron Maiden"
+     }
+    ],
+    "rules": {
+     "summonReach": 4,
+     "corpseSearch": 14,
+     "curseRange": 20,
+     "curseLifeSec": 30,
+     "curseCover": 5,
+     "source": "V summonReach 4 (docs/classes/smoke-necromancer.md finding 2, exact limit U); curseRange 20 is a U middle of V 11 landed and 28 missed (finding 4); curseLifeSec 30 U (Amplify Damage lasts 24 s at level 1); curseCover 5 U (V live 2026-10-29: one cast per unit burned mana); corpseSearch 14 U"
+    },
+    "explosion": "Poison Explosion"
+   },
+   "recasts": [
+    {
+     "name": "Poison Nova",
+     "minMs": 2000,
+     "source": "S Kolbot idea, paraphrased (GPL, no code copied): Config.PoisonNovaDelay default 2 s (_BaseConfigFile.js:705), Attacks/Necromancer.js:316-327 and 388-391: one nova, then the filler skill until the delay has passed"
+    }
+   ]
+  },
+  {
+   "class": "sorceress",
+   "build": "meteor",
+   "commit": {
+    "stickBonus": 300,
+    "minCommitMs": 800,
+    "killFirstReach": 20,
+    "demoteSec": 8
+   },
+   "avoid": [
+    "Chain Lightning",
+    "Lightning"
+   ],
+   "aims": [
+    {
+     "name": "Meteor",
+     "rule": "lead",
+     "leadFrames": 12,
+     "radius": 4,
+     "los": "none",
+     "source": "U lead 12 frames and radius 4: Meteor falls after a delay and burns the ground (the aim card names it as the lead case); Kolbot casts it at the unit and needs a free floor cell (Skill.js:33-36)"
+    }
+   ],
+   "bands": [
+    {
+     "minLevel": 30,
+     "requires": "Meteor",
+     "attack": [
+      "Meteor",
+      "Fire Ball",
+      "Fire Bolt",
+      "Charged Bolt"
+     ]
+    },
+    {
+     "requires": "Fire Ball",
+     "attack": [
+      "Fire Ball",
+      "Fire Bolt",
+      "Charged Bolt"
+     ]
+    },
+    {
+     "attack": [
+      "Fire Bolt",
+      "Charged Bolt"
+     ]
+    }
+   ],
+   "buffs": [
+    [
+     "Frozen Armor",
+     "Shiver Armor",
+     "Chilling Armor"
+    ],
+    [
+     "Thunder Storm"
+    ],
+    [
+     "Energy Shield"
+    ]
+   ],
+   "layout": {
+    "Meteor": "f1",
+    "Teleport": "f2",
+    "Frozen Armor": "f3",
+    "Fire Bolt": "f4",
+    "Fire Ball": "f5",
+    "Thunder Storm": "f6",
+    "Energy Shield": "f7",
+    "Charged Bolt": "f8"
+   },
+   "moves": [
+    {
+     "name": "Teleport",
+     "uses": ["travel", "escape"],
+     "range": 18,
+     "minHop": 4,
+     "escapeSurround": 3,
+     "escapeLifePct": 75,
+     "source": "V range: a cast moves about 18 subtiles (docs/act2.md live results, nav teleport.go). U escape triggers: three in contact or under 75 percent life (SME review 2026-11-27, confidence medium; was four and 65)"
+    }
+   ]
+  },
+  {
+   "class": "sorceress",
+   "build": "nova",
+   "commit": {
+    "stickBonus": 300,
+    "minCommitMs": 800,
+    "killFirstReach": 20,
+    "demoteSec": 8
+   },
+   "avoid": [
+    "Chain Lightning",
+    "Lightning"
+   ],
+   "bands": [
+    {
+     "minLevel": 18,
+     "requires": "Nova",
+     "attack": [
+      "Nova",
+      "Charged Bolt",
+      "Fire Bolt",
+      "Ice Bolt"
+     ]
+    },
+    {
+     "attack": [
+      "Charged Bolt",
+      "Fire Bolt",
+      "Ice Bolt"
+     ]
+    }
+   ],
+   "buffs": [
+    [
+     "Frozen Armor",
+     "Shiver Armor",
+     "Chilling Armor"
+    ],
+    [
+     "Thunder Storm"
+    ],
+    [
+     "Energy Shield"
+    ]
+   ],
+   "layout": {
+    "Nova": "f1",
+    "Teleport": "f2",
+    "Frozen Armor": "f3",
+    "Charged Bolt": "f4",
+    "Thunder Storm": "f5",
+    "Energy Shield": "f6",
+    "Fire Bolt": "f7",
+    "Ice Bolt": "f8"
+   },
+   "moves": [
+    {
+     "name": "Teleport",
+     "uses": ["travel", "escape"],
+     "range": 18,
+     "minHop": 4,
+     "escapeSurround": 3,
+     "escapeLifePct": 75,
+     "source": "V range: a cast moves about 18 subtiles (docs/act2.md live results, nav teleport.go). U escape triggers: three in contact or under 75 percent life (SME review 2026-11-27, confidence medium; was four and 65)"
+    }
+   ]
+  },
+  {
+   "class": "paladin",
+   "build": "zealer",
+   "bands": [
+    {
+     "minLevel": 30,
+     "requires": "Vengeance",
+     "attack": [
+      "Vengeance",
+      "Zeal",
+      "Attack"
+     ],
+     "aura": [
+      {
+       "name": "Fanaticism"
+      },
+      {
+       "name": "Prayer",
+       "restLifePct": 70,
+       "fightLifePct": 50,
+       "maxPotions": 2
+      },
+      {
+       "name": "Might"
+      }
+     ]
+    },
+    {
+     "minLevel": 12,
+     "requires": "Zeal",
+     "attack": [
+      "Zeal",
+      "Smite",
+      "Attack"
+     ],
+     "aura": [
+      {
+       "name": "Fanaticism"
+      },
+      {
+       "name": "Prayer",
+       "restLifePct": 70,
+       "fightLifePct": 50,
+       "maxPotions": 2
+      },
+      {
+       "name": "Holy Fire",
+       "elem": "fire",
+       "needsCrowd": true
+      },
+      {
+       "name": "Might"
+      }
+     ]
+    },
+    {
+     "minLevel": 2,
+     "requires": "Smite",
+     "attack": [
+      "Smite",
+      "Attack"
+     ]
+    },
+    {
+     "attack": [
+      "Attack"
+     ]
+    }
+   ],
+   "avoid": [
+    "Sacrifice"
+   ],
+   "aura": [
+    {
+     "name": "Redemption",
+     "restLifePct": 50
+    },
+    {
+     "name": "Prayer",
+     "restLifePct": 70,
+     "fightLifePct": 50,
+     "maxPotions": 2
+    },
+    {
+     "name": "Holy Fire",
+     "elem": "fire",
+     "needsCrowd": true
+    },
+    {
+     "name": "Might"
+    }
+   ],
+   "buffs": [
+    [
+     "Holy Shield"
+    ]
+   ],
+   "layout": {
+    "Might": "f1",
+    "Fanaticism": "f2",
+    "Redemption": "f3",
+    "Vigor": "f4",
+    "Holy Shield": "f5",
+    "Conviction": "f6",
+    "Holy Fire": "f7",
+    "Prayer": "f8"
+   },
+   "moves": [
+    {
+     "name": "Charge",
+     "uses": ["gap"],
+     "range": 12,
+     "minGap": 5,
+     "source": "U judgment: range and gap are planning values; Charge targets a unit and the paladin must hold a melee weapon (live look pending)"
+    }
+   ],
+   "commit": {
+    "stickBonus": 800,
+    "minCommitMs": 1500,
+    "killFirstReach": 4,
+    "adjacentDist": 3.5,
+    "blockedSwings": 10,
+    "demoteSec": 8
+   },
+   "melee": {
+    "backOff": "contact",
+    "reach": 4,
+    "holdMs": 600,
+    "retreatLifePct": 40,
+    "surround": 4,
+    "surroundLifePct": 65,
+    "manaReserve": 4
+   },
+   "presses": [
+    {
+     "name": "Zeal",
+     "sliceMs": 600,
+     "source": "S today's melee holdMs, one slice per fight tick; the real attack-sequence rate waits for fidelity A1"
+    }
+   ]
   }
  ]
 }

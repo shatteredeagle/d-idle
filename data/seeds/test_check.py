@@ -46,6 +46,28 @@ class T(unittest.TestCase):
     def test_duplicate_seeds(self):
         self.assertEqual(run({"seeds": [1, 1]}).returncode, 1)
 
+    def with_d(self, base, files):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "heldout.d"))
+            json.dump(dict(base, release_rule=RR), open(os.path.join(d, "heldout.json"), "w"))
+            for n, doc in files.items():
+                json.dump(doc, open(os.path.join(d, "heldout.d", n), "w"))
+            return subprocess.run([sys.executable, "-I", os.path.join(HERE, "check.py"), os.path.join(d, "heldout.json")], capture_output=True, text=True)
+
+    def test_branch_files_merge_and_two_branches_do_not_collide(self):
+        base = {"seeds": [1, 2]}
+        r = self.with_d(base, {"a.json": {"a_recert": {"seeds": [1000]}}, "b.json": {"b_recert": {"seeds": [1001]}}})
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_branch_file_results_are_checked_and_dup_keys_fail(self):
+        base = {"seeds": [1, 2], "x": 1}
+        bad = {"results": [{"build": "b", "tier": "smoke", "per_seed": {"1": "killed", "2": "died"}, "outcome": "2 of 2"}]}
+        self.assertEqual(self.with_d(base, {"a.json": bad}).returncode, 1)
+        self.assertEqual(self.with_d(base, {"a.json": {"x": 2}}).returncode, 1)
+        self.assertEqual(self.with_d(base, {"a.json": {"seeds": [5]}}).returncode, 1)
+        self.assertEqual(self.with_d(base, {"a.json": {"y": 1}, "b.json": {"y": 2}}).returncode, 1)
+        self.assertEqual(self.with_d(base, {"a.json": [1]}).returncode, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

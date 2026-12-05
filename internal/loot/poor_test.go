@@ -175,3 +175,37 @@ func TestRecoverySellPickupUsesTheLastCells(t *testing.T) {
 		}
 	}
 }
+
+// Card goldfloor: the poor line and the sell value come per difficulty from goldfloor.json; Normal keeps the knobs.
+func TestGoldFloorPerDifficulty(t *testing.T) {
+	n, m, err := loot.GoldFloor(d2.Normal, 300, 20)
+	if err != nil || n != 300 || m != 20 {
+		t.Fatalf("normal: %d %d %v, want the knobs", n, m, err)
+	}
+	nm, mm, _ := loot.GoldFloor(d2.Nightmare, 300, 20)
+	hn, hm, _ := loot.GoldFloor(d2.Hell, 300, 20)
+	if nm <= n || mm <= m || hn <= nm || hm <= mm {
+		t.Fatalf("floor must rise with difficulty: normal %d/%d nightmare %d/%d hell %d/%d", n, m, nm, mm, hn, hm)
+	}
+	if hi, _, _ := loot.GoldFloor(d2.Hell, 99999, 20); hi != 99999 {
+		t.Fatalf("a knob above the row stays: %d", hi)
+	}
+}
+
+// The same junk sword is taken to sell at 600 gold in Nightmare (under its floor) and left in Normal (above the floor).
+func TestGoldFloorJudgesByDifficulty(t *testing.T) {
+	l, r := newLooter(t)
+	w := r.W
+	dress(w)
+	sword := w.AddGround("plt", 2, 6021, 4931)
+	for _, c := range []struct {
+		diff d2.Difficulty
+		want loot.Action
+	}{{d2.Normal, loot.Drop}, {d2.Nightmare, loot.Sell}} {
+		w.Player.Gold, w.Player.Difficulty = 600, c.diff
+		got := l.EvaluateUnit(sword)
+		if got.Action != c.want {
+			t.Errorf("%v at 600 gold: %v, want %v", c.diff, got, c.want)
+		}
+	}
+}

@@ -16,6 +16,7 @@ type BossTuning struct {
 	Retreat              int // 1: the staged boss retreat (staging portal, retreat trips, boss chicken line; docs/boss-staging.md) is on
 	Behaviour            int // 1 (default): the player-like boss behaviours of card bossbehaviour (a ready potion before the boss chicken line, corpse recovery after a boss death when the encounter row says so); 0 is the before arm of the Boss Testing Ground
 	HoldRings            int // 1 (default): the outer crowd is cleared ring by ring from the stage point (encounter row holdRings); 0 is the single sweep
+	PullHold             int // 1 (default): the encounter row's short hold at the stage point before the pull (pullHoldMs, card andystage); 0 pulls straight after the crowd clear
 	AndarielHold         int // 1: the campaign makes no unattended Andariel attempt until the throwaway fight (card m3-andariel) has won once
 
 	// Blood Raven kit gate (plan-v2 10.1; numbers from docs/sme/blood-raven-caster.md, U: judgment, not measured).
@@ -25,6 +26,8 @@ type BossTuning struct {
 	BRManaPotions int // mana potions a caster needs
 	BRTPCharges   int // town portal charges (tome) or scrolls
 	BRGold        int // gold kept for the refill a retreat trip triggers
+	PreAntidotes  int // antidotes drunk in a row before the first attack: 0 = the script's one, -1 = none
+	DrinkPct      int // boss fight healing drink line, life percent; 0 = the encounter row or script (Andariel 50)
 	BRMaxRetreats int // retreats inside one attempt; the last one ends the attempt (town portal out)
 }
 
@@ -38,7 +41,7 @@ func (b BossTuning) AndarielLowFloor() int {
 }
 
 func DefaultBossTuning() BossTuning {
-	return BossTuning{Behaviour: 1, HoldRings: 1, AndarielHold: 1, BRCasterLevel: 9, BRMeleeLevel: 8, BRPotions: 4, BRManaPotions: 2,
+	return BossTuning{Behaviour: 1, HoldRings: 1, PullHold: 1, AndarielHold: 1, BRCasterLevel: 9, BRMeleeLevel: 8, BRPotions: 4, BRManaPotions: 2,
 		BRTPCharges: 2, BRGold: 250, BRMaxRetreats: 2}
 }
 
@@ -49,11 +52,13 @@ func bossKnobs() []Knob {
 		{Key: "boss.andarielMinLevelMerc", Label: "Andariel level floor (living merc)", Unit: "levels", Default: 0, Min: 0, Max: 22, HigherIsBetter: true, NoHandicap: true,
 			Desc: "The same override with a living merc; 0 = the class row (every class 10, recommended 13). The quest board starts her by itself only above the act gate level (internal/plandata/actgates.json), never below these floors."},
 		{Key: "boss.retreat", Label: "Boss staging portal and retreat", Unit: "bool", Default: 0, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
-			Desc: "[dark-launch] 0: only encounter rows with onByDefault run (data, internal/boss/encounters.json: today the Paladin Andariel row); the rest keep today's behaviour (the shared chicken line and the safety town portal). 1: every enabled row runs. A running row (today Andariel) opens a staging portal before the pull, retreats through it under retreatPct to heal, and uses the row's own leave line instead of the field chicken line while the portal is open (docs/boss-staging.md). Lets the Boss Testing Ground compare on and off."},
+			Desc: "0: only encounter rows with onByDefault run (data, internal/boss/encounters.json: today the Paladin Andariel row); the rest keep today's behaviour (the shared chicken line and the safety town portal). 1: every enabled row runs. A running row (today Andariel) opens a staging portal before the pull, retreats through it under retreatPct to heal, and uses the row's own leave line instead of the field chicken line while the portal is open (docs/boss-staging.md). Lets the Boss Testing Ground compare on and off."},
 		{Key: "boss.behaviour", Label: "Boss fight: player-like behaviours", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
 			Desc: "1: while a boss staging portal is open a ready healing potion is drunk before the boss chicken line leaves the game, and after a death to a boss whose encounter row says corpseRetrieve (data, internal/boss/encounters.json: Andariel) the hero goes back for its corpse instead of writing it off. 0: today's behaviour before card bossbehaviour (the before arm of docs/probes/boss-behaviour-2026-12-04.md)."},
 		{Key: "boss.holdRings", Label: "Boss: clear the crowd in rings from the stage point", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
 			Desc: "1: with boss.behaviour on, a row with holdRings (data, internal/boss/encounters.json: Andariel) clears the crowd in the stairs room, then the next ring, and walks back to the staging portal between rings to heal. 0: the single outer sweep of before (the 'current' arm of docs/probes/boss-behaviour-2026-12-04.md)."},
+		{Key: "boss.pullHold", Label: "Boss: hold at the stage point before the pull", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
+			Desc: "1: with boss.behaviour on and the staging portal open, a row with pullHoldMs (data, internal/boss/encounters.json: Andariel) clears around the stage point for that long before the boss is looked for, so followers die at the portal. 0: the pull follows the crowd clear at once (the old arm of docs/probes/andystage-2026-12-05.md)."},
 		{Key: "boss.andarielHold", Label: "Andariel: no unattended attempt yet", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: the board-off campaign (quests.board 0) does not enter Andariel unattended (log: boss: held for andariel (unattended hold ...)) until the throwaway fight of card m3-andariel has won once; the level farms instead. With quests.board on (the default) it has no effect: the board starts her itself when the act gate holds. Attended runs (bossrun) are not affected. ADR 0011 gate 3."},
 		{Key: "boss.brCasterLevel", Label: "Blood Raven floor (Sorc/Druid/Ama)", Unit: "levels", Default: 9, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,
@@ -70,5 +75,9 @@ func bossKnobs() []Knob {
 			Desc: "Gold needed at each attempt: a retreat trip refills potions and a portal, and an empty purse made G1 attempt 8 drain its gold. Below it the character levels and farms first."},
 		{Key: "boss.brMaxRetreats", Label: "Blood Raven retreats per attempt", Unit: "count", Default: 2, Min: 1, Max: 4, HigherIsBetter: false, NoHandicap: true,
 			Desc: "Retreats to the entry (drink, regroup) one attempt may use. The last one ends the attempt with a town portal; the next attempt waits for more levels."},
+		{Key: "boss.preAntidotes", Label: "Boss fight: antidotes drunk before the pull", Unit: "count", Default: 0, Min: -1, Max: 9, HigherIsBetter: false, NoHandicap: true,
+			Desc: "Antidotes drunk in a row before the first attack when poison resist is under the script's line (Andariel 75); 0 = the script's own single drink, -1 = none, N = N (each adds 30 s to the running state in the game, V read). Card antidotestack probe."},
+		{Key: "boss.drinkPct", Label: "Boss fight healing drink line", Unit: "%", Default: 0, Min: 0, Max: 90, HigherIsBetter: false, NoHandicap: true,
+			Desc: "Life percent below which a boss fight drinks a healing potion; 0 = the encounter row (drinkPct) or the script's own line (Andariel 50, other bosses 45 to 50). Kolbot SoloPlay drinks at 80 (card bossdrink A/B, docs/probes/drink-thresholds-2026-12-05.md)."},
 	}
 }

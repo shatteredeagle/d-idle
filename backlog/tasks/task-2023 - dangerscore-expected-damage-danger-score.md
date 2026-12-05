@@ -1,0 +1,38 @@
+---
+id: TASK-2023
+title: 'dangerscore: an expected damage danger score as one more input of the safety decision'
+status: To Do
+assignee:
+  - credit-runner
+created_date: '2026-12-05T18:00:00Z'
+labels:
+  - bot
+  - feature
+milestone: m-21
+dependencies: []
+priority: medium
+ordinal: 2023000
+card: "dangerscore"
+branch: agent/dangerscore
+lane: later
+evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
+verified: U
+owns:
+  - "internal/combat/danger.go"
+  - "internal/combat/danger_test.go"
+  - "docs/probes/dangerscore-2026-12.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+SoloPlay decides danger by the damage nearby monsters can deal in the next 2 seconds against the life above the chicken line (Core/Me.js:578-900); we decide by counts and life percent, and the Neo incident was a count rule choosing a retreat the hero could not walk. Done when: a pure function exists, its Andariel hit is within 30 percent of the measured 17 to 23, and a knob wires it in off.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 first step: check the monstats percent reading of the damage columns against the measured Andariel hit; stop and report if it does not fit
+- [ ] #2 table test: Fallen pack, Andariel, Dark Archer pack, for two classes (resist term differs); knob default 0 with a dark launch row
+<!-- AC:END -->

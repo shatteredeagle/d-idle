@@ -1,0 +1,7 @@
+time=2026-12-05T11:00:00.000-05:00 level=INFO msg=state from=idle to=fighting activity="Fighting"
+time=2026-12-05T11:00:01.000-05:00 level=INFO msg=journal ev=engage code=target_acquired fight=1 hostiles=2 hp=100 id=7 mon=Andariel cls=156 tier=boss dist=6
+time=2026-12-05T11:00:02.000-05:00 level=INFO msg=journal ev=engage code=idle fight=1 hostiles=2 hp=100 id=7 mon=Andariel dist=6 ms=1200 cause=anim_lock
+time=2026-12-05T11:00:03.000-05:00 level=INFO msg="combat fight area=37 diff=0 danger=2 kills=1 damage=60 minlife=40 potions=1 dodges=0 sec=9 casts=9 end=cleared remaining=0 life=60 mana=100"
+time=2026-12-05T11:00:04.000-05:00 level=INFO msg="guard: drank Healing Potion at life 35% (state=fighting)"
+time=2026-12-05T11:00:05.000-05:00 level=INFO msg="loot: 2 seen, picked 2, skipped 0 (), gold +10"
+time=2026-12-05T11:00:06.000-05:00 level=INFO msg="combat fight.tick" ticks=40 attacks=9 moves=1 maxHostiles=3 sec=9 kills=1 end=cleared remaining=0
