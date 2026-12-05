@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into bossdrink <!--sg:agent/bossdrink2-->
 - Merge branch 'main' into vaultmenu <!--sg:agent/vaultmenu-->
 - Merge branch 'main' into questionsreview <!--sg:agent/questionsreview-->
 - andystage: probe doc Sorceress new arm, card text after dropping the duplicate density rule <!--sg:agent/andystage-->

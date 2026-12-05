@@ -43,7 +43,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-15 Town and economy | 63 | 49 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-05 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 115 | 107 | 1 | 0 | 4 | 0 | 2 | 93% | 2026-12-05 | 8 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-1594 cainfix4 |
 | m-19 Watch screen and UI | 120 | 118 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-05 | 0 | TASK-2330 viewerfps2mac |
-| m-21 Bot core and arbiter | 147 | 123 | 5 | 0 | 8 | 0 | 8 | 84% | 2026-12-05 | 25 | TASK-2291 stalls, TASK-2021 bossdrink, TASK-2024 antidotestack |
+| m-21 Bot core and arbiter | 147 | 123 | 5 | 0 | 8 | 0 | 8 | 84% | 2026-12-05 | 24 | TASK-2291 stalls, TASK-2021 bossdrink, TASK-2024 antidotestack |
 | m-23 Lab ops and tooling | 20 | 17 | 1 | 0 | 0 | 0 | 2 | 85% | 2026-12-05 | 4 | TASK-1812 wintestsci, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 67 | 59 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-05 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-25 Fidelity gates | 25 | 16 | 0 | 0 | 1 | 0 | 1 | 64% | 2026-12-05 | 7 | TASK-216 ready-audit |
