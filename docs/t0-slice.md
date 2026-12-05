@@ -1,6 +1,6 @@
 # T0 slice (TASK-21, phase A3: offline)
 
-> status: phase A3 is code and tests only (A3 wires the four T0 fight-time points on top of the five T1 points of A2). The flag `ladder.enabled` is OFF by default. The live drill (phase B) has not run: `docs/probes/t0drill.md`. Tags: V = proven by a test in this tree, U = unverified, S = from a doc.
+> status: SUPERSEDED IN PART (owner, 2026-12-05, [ADR 0034](adr/0034-no-live-questions.md)): no question card opens by default any more (knob `ladder.cards` ships 0: policy, then default; 1 restores the cards and learned rules described below); the cards, fading thoughts and learned rules here are being retired. Older status: phase A3 is code and tests only (A3 wires the four T0 fight-time points on top of the five T1 points of A2). The flag `ladder.enabled` is OFF by default. The live drill (phase B) has not run: `docs/probes/t0drill.md`. Tags: V = proven by a test in this tree, U = unverified, S = from a doc.
 
 The first wiring of the decision-point store (`internal/decide`, `docs/research/decision-point-store-spec.md`) into the bot, under one rule: the store must not change behaviour until a person teaches it something. Phase A2 uses the public API Track 2 added: `Store.AskWithDefault(ctx, legacy)` makes the legacy code's own answer the untrained default, so parity is true by construction at every wired point; the golden grids stay as the proof (V: `go test -p 1 ./internal/ladder ./internal/town ./internal/bot`).
 
