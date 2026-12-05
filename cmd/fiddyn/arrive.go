@@ -51,6 +51,7 @@ func runArrive(ctx context.Context, args []string) int {
 	runID := fs.String("run", "", "with -then-window: run id of the marker")
 	life := fs.Int("life", 8000, "with -then-window: hero life and max life after god mode ends (SETUP write before the marker)")
 	thenWindow := fs.Bool("then-window", false, "after reaching the spot: end god mode, write the life, mark the run start and record the window at once")
+	noYield := fs.Bool("noyield", false, "no fighting on the way (only with -god: the navigator walks and teleports through the crowd)")
 	dry := fs.Bool("dry", false, "read only: print where hero and she are, send no input")
 	if err := fs.Parse(args); err != nil {
 		return 2
@@ -87,6 +88,9 @@ func runArrive(ctx context.Context, args []string) int {
 			}
 		}
 		return false
+	}
+	if *noYield {
+		nv.Yield = nil
 	}
 	var stopGod func() error
 	if *godReason != "" {
