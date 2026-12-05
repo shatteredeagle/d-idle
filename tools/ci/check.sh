@@ -55,7 +55,7 @@ python3 -I tools/darklaunch/test_check.py >/dev/null 2>&1 || bad "tools/darklaun
 python3 -I tools/contracts/check.py || fail=1
 python3 -I tools/contracts/test_check.py >/dev/null 2>&1 || bad "tools/contracts/test_check.py"
 
-# --- held-out seed register (data/seeds/heldout.json): a malformed register fails ---
+# --- held-out seed register (data/seeds/heldout.json + heldout.d/*.json): a malformed register fails ---
 python3 -I data/seeds/check.py || fail=1
 python3 -I data/seeds/test_check.py >/dev/null 2>&1 || bad "data/seeds/test_check.py"
 
