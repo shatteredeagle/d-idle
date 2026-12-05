@@ -1,0 +1,1248 @@
+{
+ "schema": {
+  "card": "monfid2c",
+  "date": "2026-12-05",
+  "doc": "docs/research/act2-monster-fidelity-c-late-2026-12-05.md",
+  "fork_head": "c8e3eeeab (branch didle/navtruth-20261204, private fork remote)",
+  "rows": "families (monster behaviour groups) of the Act 2 late levels: Canyon of the Magi 46, Ancient Tunnels 65, Tal Rasha tombs 66-72, Duriel's Lair 73, Arcane Sanctuary 74",
+  "layers": [
+   "stats",
+   "think_ai",
+   "wake",
+   "melee_roll",
+   "cadence",
+   "missiles_flight",
+   "status_effects",
+   "regeneration",
+   "velocity",
+   "special_mechanics",
+   "uniques_champions"
+  ],
+  "cell": {
+   "v": "MATCH | DEVIATES | UNTESTED | NA",
+   "tag": "V run | V read | D | S | I | U",
+   "n": "case count behind the cell (0 where none)",
+   "note": "one line"
+  },
+  "kill_share_weight_pct": "expected share of late Act 2 units (I: Rarity x mean group size per list slot, level weight = units_mean of areaxp.csv; a model, not a population run; tools/emu/mf2c_mix.py)",
+  "verdict": "worst defining cell by the Act 1 convention: MATCH = stats, think, rule at head; UNTESTED = the family's defining mechanic never differenced; DEVIATES = a proven or read-on-both-sides difference"
+ },
+ "families": [
+  {
+   "id": "C1",
+   "name": "Zombie",
+   "ids": [
+    "zombie5"
+   ],
+   "kill_share_weight_pct": 1.7,
+   "weight_tag": "I",
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 3000,
+     "note": "pace corpus 649 before, 0 at head (Act 1 night run); Vel 1 Run 5"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no missile or ranged skill on the row"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "El poison 50 % side part roll and length (monsterhit D5)"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "name": "Brute",
+   "ids": [
+    "brute4"
+   ],
+   "kill_share_weight_pct": 2.4,
+   "weight_tag": "I",
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 3000,
+     "note": "1,820 before, 0 at head"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no missile or ranged skill on the row"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 3000,
+     "note": "circles 4, runs with a pace"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C3",
+   "name": "Sand Raider",
+   "ids": [
+    "sandraider3"
+   ],
+   "kill_share_weight_pct": 0.9,
+   "weight_tag": "I",
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "covmonai2 at f8aab0e8; 133 head corpus cases (S)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no missile or ranged skill on the row"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "Fire Hit S1 strike chain read at head ai.cpp:2955; game side not run"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "name": "Mummy",
+   "ids": [
+    "mummy3",
+    "mummy4"
+   ],
+   "kill_share_weight_pct": 16.5,
+   "weight_tag": "I",
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "covmonai2 at f8aab0e8; 36 head corpus cases (S)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no missile or ranged skill on the row"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "El poison 10 % over 200 frames (monsterhit D5)"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C5",
+   "name": "Greater Mummy",
+   "ids": [
+    "unraveler3"
+   ],
+   "kill_share_weight_pct": 6.9,
+   "weight_tag": "I",
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "covmonai2 at f8aab0e8; 42 head corpus cases (S)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "mummy3 spit and UnHolyBolt records closed at head; flight U"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "raise: life and flags equal by FUN_005cc960 and head ai.cpp:2473; delay, links, reach U"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C6",
+   "name": "Skeleton Mage",
+   "ids": [
+    "skmage_ltng4"
+   ],
+   "kill_share_weight_pct": 1.5,
+   "weight_tag": "I",
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 0,
+     "note": "never run; 36 head corpus cases (S)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "skmage4 lightning bolt, unblockable; flight U"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "SkeletonRaise is a spawn skill the think does not cast (V read)"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C7",
+   "name": "Wraith",
+   "ids": [
+    "wraith3",
+    "wraith4"
+   ],
+   "kill_share_weight_pct": 19.0,
+   "weight_tag": "I",
+   "verdict": "DEVIATES",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 3000,
+     "note": "1,500 old + pace corpus 0 at head"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no missile or ranged skill on the row"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "DEVIATES",
+     "tag": "V read",
+     "n": 0,
+     "note": "El1 mana 50/60 %: game.exe FUN_005a4f50 writes stats 0x3e/0x3f (0x5a53c7), d2d drops it (gamedata_load.cpp:210, combat.cpp:1226); also Act 1 Ghost and Wraith"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C8",
+   "name": "Goatman",
+   "ids": [
+    "goatman4"
+   ],
+   "kill_share_weight_pct": 12.1,
+   "weight_tag": "I",
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 3000,
+     "note": "0 differ at head"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no missile or ranged skill on the row"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "fire El row has no damage; none"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C9",
+   "name": "Vampire",
+   "ids": [
+    "vampire1"
+   ],
+   "kill_share_weight_pct": 10.4,
+   "weight_tag": "I",
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 1500,
+     "note": "11 of 1,500 differ, cause U (covmonai2); 126 head corpus cases (S)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "VampireFireball and Missile via missiles, Firewall and Meteor plain casts; four records never run"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "flees under 33 % life, casts every 11th think; El cold 60 %"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C10",
+   "name": "Pin Head",
+   "ids": [
+    "blunderbore2"
+   ],
+   "kill_share_weight_pct": 6.9,
+   "weight_tag": "I",
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "covmonai2 at f8aab0e8; 24 head corpus cases (S)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no missile or ranged skill on the row"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "Smite: A2 damage, stun calc2 frames, knockback; head ai.cpp:2948-2953; game side not run"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C11",
+   "name": "Scarab",
+   "ids": [
+    "scarab4"
+   ],
+   "kill_share_weight_pct": 17.7,
+   "weight_tag": "I",
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "covmonai2 at f8aab0e8; 54 head corpus cases (S)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no missile or ranged skill on the row"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "Jab S1 strike + lightning 25 %; SetBoss pack of 4 to 5, rally within 19, charge at pace 100: integration U"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C12",
+   "name": "Panther Woman",
+   "ids": [
+    "pantherwoman4"
+   ],
+   "kill_share_weight_pct": 1.7,
+   "weight_tag": "I",
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "covmonai2 at f8aab0e8; 30 head corpus cases (S)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "no missile or ranged skill on the row"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "runs in at pace 75; fire El row has no damage"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C13",
+   "name": "Panther Javelin",
+   "ids": [
+    "slinger4"
+   ],
+   "kill_share_weight_pct": 1.7,
+   "weight_tag": "I",
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "covmonai2 at f8aab0e8; 30 head corpus cases (S)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "ranged row: the javelin is a missile, not a swing"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "pantherjav4 record closed at head; flight U"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "NA",
+     "tag": "D",
+     "n": 0,
+     "note": "backs off 16, throws at second target"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C14",
+   "name": "Sand Maggot",
+   "ids": [
+    "sandmaggot3"
+   ],
+   "kill_share_weight_pct": 0.7,
+   "weight_tag": "I",
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "covmonai2 at f8aab0e8; 42 head corpus cases (S)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "goospit3 poison record closed at head (H1); flight U"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": 0,
+     "note": "MagottLay egg, hatch larvae, burrow: ported from reading (ai.cpp:2397-2460), never differenced"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "C15",
+   "name": "Bosses and uniques of the area (Summoner, Ancient Kaa, Dark Elder, Fire Eye, champions)",
+   "ids": [
+    "summoner",
+    "unraveler3",
+    "zombie5",
+    "sandraider3"
+   ],
+   "kill_share_weight_pct": null,
+   "weight_tag": "not modelled",
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 242220,
+     "note": "R1 all rows x 3 difficulties x level 1..110, R3 85,213 real Normal units (monster-stats-trace); 0 differ"
+    },
+    "think_ai": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 3000,
+     "note": "Summoner 0 differ (covmonai2); class thinks as the families"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "wake radius 35 subtiles, aidel 15; 55,268 cadence cases (mon-wake-trace); 0 differ"
+    },
+    "melee_roll": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "to-hit 100,000, damage 100,000, get-hit 100,672 (monster-attack-trace, monsterhit-trace); 0 differ"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 210836,
+     "note": "mode rate 100,000 and get-hit length 110,836 equal; action frame D; fight loop never compared"
+    },
+    "missiles_flight": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "Summoner five SC skills never run on d2d; fight belongs to fidstatic"
+    },
+    "status_effects": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 225748,
+     "note": "freeze, chill, Static Field equal (matrix MA11, SK08); curse put rule differs (not a bot tool); poison and stun not re-run"
+    },
+    "regeneration": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": 0,
+     "note": "stat 0x4a applied each frame to a hurt monster at head (strike.cpp:1031); V run for the summon formula only (S); DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "every MonStats row in WL and RN, two seeds (fid-monster-move); 0 differ"
+    },
+    "special_mechanics": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": 0,
+     "note": "Mana Burn (Kaa) drain is V run as a mod (H8); Lightning Enchanted spark, Extra Strong runtime U"
+    },
+    "uniques_champions": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": 157618,
+     "note": "mod inits 0 differ after pr-mods (MA06); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  }
+ ],
+ "global_layers": [
+  {
+   "id": "L6",
+   "name": "missile flight, aim, collision",
+   "v": "UNTESTED",
+   "tag": "U"
+  },
+  {
+   "id": "L7",
+   "name": "attack and cast frame loop",
+   "v": "UNTESTED",
+   "tag": "V run for rate and recovery only"
+  },
+  {
+   "id": "L9",
+   "name": "path, door and crowd cases",
+   "v": "UNTESTED",
+   "tag": "U"
+  },
+  {
+   "id": "L12",
+   "name": "pack integration (room list reach, rally, corpse search)",
+   "v": "UNTESTED",
+   "tag": "U"
+  },
+  {
+   "id": "L15",
+   "name": "El side parts of a swing",
+   "v": "DEVIATES",
+   "tag": "V read (mana dropped, D1); poison and lightning rolls U"
+  }
+ ],
+ "totals": {
+  "MATCH": 9,
+  "DEVIATES": 1,
+  "UNTESTED": 5,
+  "NA": 0,
+  "weight_match_pct": 61.6,
+  "weight_deviates_pct": 19.0,
+  "weight_untested_pct": 19.5
+ }
+}
