@@ -2,10 +2,10 @@
  "name": "merc.rehireRatio",
  "built_by": "rehire (card rehire)",
  "dark_since": "2026-12-02",
- "why_off": "The rule is pure policy only: no hire-window reader is wired in production (mercwire hirer is nil) and town.Hire picks the dialog line by a fixed index, which with a dead merc can land on Resurrect. Needs a safe actor before it can act.",
+ "why_off": "The rule is pure policy only: no hire-window reader is wired in production (mercwire hirer is nil) and town.Hire picks the dialog line by a fixed index, which with a dead merc can land on Resurrect. Needs a safe actor before it can act. Extended 2026-12-05 (dlgrad3): still no hire-window row reader, so the knob cannot act; the actor card (hireactor) must land first.",
  "enable_criteria": "go test ./internal/merc ./internal/town green; a hire actor that waits for the hire line (not the Resurrect line) is wired and shown in a sandbox run; sandbox Sorceress run at clvl 14+: fewer merc revive lines, new merc: hired lines priced 285 to 442, no death-spiral, writes after start: 0",
  "owner": "coordinator",
- "review_by": "2026-12-05",
+ "review_by": "2026-12-12",
  "status": "dark",
  "flip_plan": {
   "instance": "doofer",
