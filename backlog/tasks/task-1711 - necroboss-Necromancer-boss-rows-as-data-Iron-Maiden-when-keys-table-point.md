@@ -17,6 +17,7 @@ branch: agent/necroready2
 lane: later
 verified: U
 owns:
+  - "tools/provingground/golden/setup-played.tsv"
   - "internal/leveler/necroapply_test.go"
   - "internal/combat/classdata/profiles.json"
   - "internal/plandata/build-necromancer_leveling_normal30.json"
