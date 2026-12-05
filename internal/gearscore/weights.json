@@ -1,0 +1,15 @@
+{
+ "note": "Our own starting weights, not copied from any bot. Every number is U (a tuning guess, ordered by what a veteran values: potion columns, then resists up to the cap, then life and damage). Scores are unit-less; only the order of two pieces for the same slot means anything.",
+ "classes": {
+  "sor": "caster", "nec": "caster", "dru": "caster",
+  "pal": "melee", "bar": "melee", "ass": "melee", "ama": "melee"
+ },
+ "roles": {
+  "caster": {"life": 1.0, "mana": 0.6, "defense": 0.05, "damage": 1.0, "beltColumn": 40,
+             "resist": {"fire": 1.5, "cold": 1.5, "lightning": 1.5, "poison": 1.0}},
+  "melee":  {"life": 1.2, "mana": 0.1, "defense": 0.1, "damage": 1.5, "beltColumn": 40,
+             "resist": {"fire": 1.5, "cold": 1.5, "lightning": 1.5, "poison": 1.0}},
+  "merc":   {"life": 1.2, "mana": 0.0, "defense": 0.15, "damage": 1.5, "beltColumn": 0,
+             "resist": {"fire": 0.5, "cold": 0.5, "lightning": 0.5, "poison": 0.3}}
+ }
+}
