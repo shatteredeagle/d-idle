@@ -195,7 +195,10 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch-cap.json  live-agent  dlgrad3
+data/darklaunch/boss.retreat.json  live-agent  dlgrad3
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
+data/darklaunch/loot.rulesEngine.json  live-agent  dlgrad3
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
@@ -232,6 +235,7 @@ docs/epics/epic-normal.md  live-agent  epic-normal
 docs/invariants.md  credit-runner  thrashfix
 docs/knobs.md  credit-runner  bossdrink
 docs/knobs.md  credit-runner  respecdriver
+docs/knobs.md  live-agent  dlgrad3
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
@@ -377,6 +381,7 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/env/tuning_boss.go  credit-runner  bossdrink
+internal/env/tuning_boss.go  live-agent  dlgrad3
 internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_respec.go  credit-runner  respecdriver

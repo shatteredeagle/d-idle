@@ -141,6 +141,7 @@
 | ready-policy | deferred | - | `internal/watch/funwire.go` | - |
 | mercwire | proposed | - | `internal/town/mercplan_wire.go` | - |
 | ready-calibrate | deferred | - | `docs/probes/ready-calibrate.md` | - |
+| dlgrad3 | in-progress | - | `data/darklaunch/loot.rulesEngine.json`<br>`data/darklaunch/boss.retreat.json`<br>`data/darklaunch-cap.json`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md` | - |
 | sessions | proposed | - | `docs/session-record.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
@@ -225,7 +226,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1e19829be 12-05 16:28 `Merge agent/dlgrad3: Merge branch 'main' into dlgrad3` (dlgrad3)
 - 342b261b1 12-05 16:28 `Merge agent/decompwork: Merge branch 'main' into decompwork` (decompwork)
+- c1ca4f5e5 12-05 16:25 `Merge branch 'main' into dlgrad3` (-)
 - 42ea71728 12-05 16:25 `Merge branch 'main' into decompwork` (-)
 - 6cbded25b 12-05 16:25 `Merge agent/backlogcfg: Merge branch 'main' into backlogcfg` (backlogcfg)
 - 6fbf832ba 12-05 16:22 `Merge branch 'main' into backlogcfg` (-)
@@ -233,6 +236,4 @@
 - 92eb069e6 12-05 16:18 `Merge agent/wintests2: Merge branch 'main' into wintestsci` (wintests2)
 - 64abb320d 12-05 16:18 `Merge agent/necroready3: Merge branch 'main' into necroready3` (necroready3)
 - 0c46b1faf 12-05 16:17 `Merge agent/trayquit: Merge branch 'main' into trayquit` (trayquit)
-- 8d8f40d77 12-05 16:12 `Merge branch 'main' into tracedetect` (-)
-- 2944c7d55 12-05 16:12 `Merge branch 'main' into wintestsci` (-)
 <!-- statusgen:end -->
