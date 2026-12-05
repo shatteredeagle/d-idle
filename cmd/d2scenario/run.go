@@ -649,14 +649,14 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if err := seedEther(p.state, su.Ether); err != nil {
 		return seedOut{}, fmt.Sprintf("ether seed: %v", err)
 	}
-	if su.FullLife && s.Pre.HeroProfile == scenario.HeroPlayed && su.FromSave == "" { // the maximum a played level-up gives (card palexp)
-		if err := grantLevelMana(ctx, c, s, r.Class, tabs, p.ledger); err != nil {
-			return seedOut{}, fmt.Sprintf("mana of the level: %v", err)
-		}
-	}
 	if su.FullLife { // the points and the gear raise the maximum after the first fill: fill again, or the hero starts at 30 percent (card arenagates, V ledger order)
 		if err := fillAgain(ctx, c, p.ledger); err != nil {
 			return seedOut{}, fmt.Sprintf("life after the points and gear: %v", err)
+		}
+	}
+	if su.FullLife && s.Pre.HeroProfile == scenario.HeroPlayed && su.FromSave == "" { // after the last fill, the maxima a played level-up gives (card palexp)
+		if err := grantLevelMana(ctx, c, s, r.Class, tabs, p.ledger); err != nil {
+			return seedOut{}, fmt.Sprintf("mana and life of the level: %v", err)
 		}
 	}
 	if _, err := c.Step(ctx, 50); err != nil {
