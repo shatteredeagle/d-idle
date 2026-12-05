@@ -233,7 +233,7 @@ func (a *VaultAPI) tabsPost(o AnswerOptions, route string) http.Handler {
 			st = d.store()
 		}
 		if st == nil {
-			writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "the vault is read only (loot.vault is 0 or there is no vault yet)"})
+			writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "the vault is read only (it is switched off in this setup or there is no vault yet)"})
 			return
 		}
 		var moved []vault.Move
@@ -257,7 +257,7 @@ func (a *VaultAPI) tabsPost(o AnswerOptions, route string) http.Handler {
 // gateTabs is the knob and the version check every tab POST starts with.
 func gateTabs(st *vault.Store, ver *uint64) error {
 	if !st.TabsOn() {
-		return refuse(http.StatusConflict, VaultCodeTabsOff, "", "vault tabs are off (loot.vaultTabs 0)")
+		return refuse(http.StatusConflict, VaultCodeTabsOff, "", "vault tabs are off in this setup")
 	}
 	if ver == nil {
 		return refuse(http.StatusBadRequest, "ver", "", "send ver: the version the page planned against")

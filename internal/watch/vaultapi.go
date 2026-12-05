@@ -762,7 +762,7 @@ func (d *VaultDesk) keepAction(ctx context.Context, r *vault.Rec) VaultAction {
 	case d.Keep == nil:
 		return VaultAction{Reason: "Keeping items from the vault is not available on this hero yet"}
 	case !d.on():
-		return VaultAction{Reason: "the vault is read only while loot.vault is 0"}
+		return VaultAction{Reason: "the vault is read only because it is switched off in this setup"}
 	case r.State == vault.KeepQ:
 		return VaultAction{Reason: "already queued: arrives at your next town visit"}
 	case r.State == vault.Kept:
@@ -782,7 +782,7 @@ func (d *VaultDesk) revealAction(ctx context.Context, r *vault.Rec) VaultAction 
 	case d.Act == nil:
 		return VaultAction{Reason: "this bot has no Identify"}
 	case !d.on():
-		return VaultAction{Reason: "the vault is read only while loot.vault is 0"}
+		return VaultAction{Reason: "the vault is read only because it is switched off in this setup"}
 	case r.Identified:
 		return VaultAction{Reason: "it is identified already"}
 	case r.RevQ:
@@ -805,7 +805,7 @@ func (d *VaultDesk) sellAction(ctx context.Context, r *vault.Rec) VaultAction {
 	case d.Act == nil:
 		return VaultAction{Reason: "this bot has no Sell"}
 	case !d.on():
-		return VaultAction{Reason: "the vault is read only while loot.vault is 0"}
+		return VaultAction{Reason: "the vault is read only because it is switched off in this setup"}
 	}
 	inst := false
 	if sa, ok := saleActor(d); ok {
@@ -839,7 +839,7 @@ func (d *VaultDesk) store() *vault.Store {
 // upgradeOf is the placeholder of the capacity meter: the next tier's gain and price from the table, never available until the
 // Ether wallet exists (V7).
 func (d *VaultDesk) upgradeOf() VaultUpgrade {
-	u := VaultUpgrade{Currency: "Ether", Reason: "needs the vault switched on (loot.vault) for the Ether wallet"}
+	u := VaultUpgrade{Currency: "Ether", Reason: "needs the vault switched on for the Ether wallet"}
 	if d.Tiers == nil {
 		return u
 	}
@@ -867,14 +867,14 @@ func (d *VaultDesk) view(ctx context.Context, q vaultQuery, kinds vaultTexts) Va
 	if d.Keep != nil {
 		kv := d.Keep.Progress()
 		if !d.on() {
-			kv.Enabled, kv.Why = false, "the vault is read only while loot.vault is 0"
+			kv.Enabled, kv.Why = false, "the vault is read only because it is switched off in this setup"
 		}
 		v.Keep = &kv
 	}
 	if d.Equip != nil {
 		ok, _, why := d.Equip.Gate(ctx)
 		if !d.on() {
-			ok, why = false, "the vault is read only while loot.vault is 0"
+			ok, why = false, "the vault is read only because it is switched off in this setup"
 		}
 		v.Equip = &VaultEquipFlag{Enabled: ok, Why: why}
 		if de, is := d.Equip.(VaultDirectEquipper); is {
@@ -890,8 +890,8 @@ func (d *VaultDesk) view(ctx context.Context, q vaultQuery, kinds vaultTexts) Va
 	if d.Act != nil {
 		av := d.Act.Act(ctx)
 		if !d.on() {
-			av.Reveal.Enabled, av.Reveal.Why = false, "the vault is read only while loot.vault is 0"
-			av.Sell.Enabled, av.Sell.Why = false, "the vault is read only while loot.vault is 0"
+			av.Reveal.Enabled, av.Reveal.Why = false, "the vault is read only because it is switched off in this setup"
+			av.Sell.Enabled, av.Sell.Why = false, "the vault is read only because it is switched off in this setup"
 			av.Prompt = nil
 		}
 		v.Act = &av
@@ -1003,7 +1003,7 @@ func detailOf(r *vault.Rec, tip VaultTipFunc, readOnly bool, keep, reveal, sell 
 	off := func(ok bool, why string) VaultAction {
 		switch {
 		case readOnly:
-			return VaultAction{Reason: "the vault is read only while loot.vault is 0"}
+			return VaultAction{Reason: "the vault is read only because it is switched off in this setup"}
 		case !live:
 			return VaultAction{Reason: "the item is " + string(r.State)}
 		case !ok:
@@ -1165,7 +1165,7 @@ func (a *VaultAPI) PostHandler(o AnswerOptions, route string) http.Handler {
 			st = d.store()
 		}
 		if st == nil {
-			writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "the vault is read only (loot.vault is 0 or there is no vault yet)"})
+			writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "the vault is read only (it is switched off in this setup or there is no vault yet)"})
 			return
 		}
 		if route == VaultRevealGoldCancelRoute {

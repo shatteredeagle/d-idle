@@ -19,12 +19,31 @@ import (
 // ErrNoRespecLine is returned by Respecer.PickRespecLine when Akara's fourth menu line is not there.
 var ErrNoRespecLine = errors.New("bot: respec: Akara shows no respec line")
 
+// Typed refusals of the reset stages (errors.Is). None of them spends the one-shot token.
+var (
+	// ErrRespecNoToken: the game (or the verb) says there is no open token in the active difficulty; nothing was reset.
+	ErrRespecNoToken = errors.New("bot: respec: no token in the active difficulty")
+	// ErrRespecWrongDifficulty: the step's difficulty is not the one the hero plays; never moved to another token (D2).
+	ErrRespecWrongDifficulty = errors.New("bot: respec: the step belongs to another difficulty")
+	// ErrRespecNotInTown: the hero is not in town (no Akara to walk to).
+	ErrRespecNotInTown = errors.New("bot: respec: not in town")
+	// ErrRespecNeedsVerb: a refund other than both can only be done through the fork verb and none is wired.
+	ErrRespecNeedsVerb = errors.New("bot: respec: refund skills or stats needs the fork verb, which is not wired")
+)
+
 // RespecReadback is what the game shows after the confirm: base skills, unspent points and the token.
 type RespecReadback struct {
 	SkillsZero bool
 	SkillPts   int
 	StatPts    int
 	Token      d2.RespecToken
+}
+
+// VerbRespecer is the fork's `debug respec [skills|stats|both]` verb (internal/d2dctl respec.go): the only way to a refund
+// other than both (NOT game behaviour), the lab and test path, and the typed fallback when the dialog fails while the token is
+// still open. A Respecer may also implement it. The scope is leveler.RefundBoth, RefundSkills or RefundStats.
+type VerbRespecer interface {
+	ResetByVerb(ctx context.Context, scope string) (RespecReadback, error)
 }
 
 // Respecer is the Akara sequence. Each method is one stage; the chore calls them in order and persists between them.
@@ -46,11 +65,15 @@ type RespecDeps struct {
 	// Token reads quest word 41 of difficulty diff; unknown is treated as closed.
 	Token func(diff int) (d2.RespecToken, error)
 	Akara Respecer
+	// Verb is the optional verb path (see VerbRespecer); nil means only the Akara dialog and only refund both.
+	Verb VerbRespecer
+	// PreferVerb runs the verb instead of the dialog even for refund both (lab and tests). The product default is the dialog.
+	PreferVerb bool
 	// Ask raises the Needs-you row (RespecAskText); nil falls back to the standing-refusal note.
 	Ask func(title, detail string)
-	// Expected is the unspent skill and stat points the reset should return (the model of design section 1); nil
-	// skips the amount check (the token is still required).
-	Expected func(s *d2.Snapshot) (skill, stat int, ok bool)
+	// Expected is the unspent skill and stat points the reset should return for a refund scope (the model of design section 1);
+	// nil skips the amount check (the token is still required).
+	Expected func(s *d2.Snapshot, scope string) (skill, stat int, ok bool)
 }
 
 const (
@@ -173,33 +196,101 @@ func (r *Runner) respecResume(ctx context.Context, snap *d2.Snapshot, c control,
 	return false, false // unknown token: ask again next tick
 }
 
-// respecReset runs the reset stages: walk, line, confirm, read back. On success the intent moves to the spend phase.
-func (r *Runner) respecReset(ctx context.Context, snap *d2.Snapshot, c control, in points.RespecIntent) (bool, bool) {
+// respecScope is the refund scope of the stored intent: the step of the source table it came from (both when the table
+// has gone or the key is absent).
+func (r *Runner) respecScope(in points.RespecIntent) string {
+	if src, err := r.d.Respec.Source(); err == nil && src != nil {
+		for _, st := range src.RespecSteps {
+			if st.Difficulty == in.Difficulty && st.To == in.To {
+				return st.Refund
+			}
+		}
+	}
+	return leveler.RefundBoth
+}
+
+// respecDoReset runs one reset: the Akara dialog (product default, refund both only) or the fork verb (refund skills or stats,
+// PreferVerb, or the typed fallback after a failed dialog stage while the token is still open). Typed refusals come back
+// wrapped (errors.Is).
+func (r *Runner) respecDoReset(ctx context.Context, scope string) (RespecReadback, error) {
 	d := r.d.Respec
-	var rb RespecReadback
-	ok := r.do(ctx, c, StateInTown, "Resetting stat and skill points at Akara", sec(r.cfg.TownTimeoutSec), "respec reset", func(ctx context.Context) error {
+	verb := d.Verb
+	if v, ok := d.Akara.(VerbRespecer); ok && verb == nil {
+		verb = v
+	}
+	if scope != leveler.RefundBoth || d.PreferVerb {
+		if verb == nil {
+			return RespecReadback{}, ErrRespecNeedsVerb
+		}
+		return verb.ResetByVerb(ctx, scope)
+	}
+	dialog := func() (RespecReadback, error) {
 		if err := d.Akara.GoToAkara(ctx); err != nil {
-			return err
+			return RespecReadback{}, err
 		}
 		if err := d.Akara.PickRespecLine(ctx); err != nil {
-			return err
+			return RespecReadback{}, err
 		}
 		if err := d.Akara.Confirm(ctx); err != nil {
-			return err
+			return RespecReadback{}, err
 		}
+		var rb RespecReadback
 		var err error
 		for range 3 { // the read-back, not the click, says it happened (design 3.2 step 4)
 			if rb, err = d.Akara.ReadBack(ctx); err == nil && rb.Token == d2.TokenUsed {
-				return nil
+				return rb, nil
 			}
 			r.e.Clock.Sleep(time.Second)
 		}
 		if err == nil {
 			err = fmt.Errorf("respec read-back: token %s after Yes", rb.Token)
 		}
+		return rb, err
+	}
+	rb, err := dialog()
+	if err == nil || verb == nil || errors.Is(err, ErrNoRespecLine) || errors.Is(err, ErrRespecNotInTown) || errors.Is(err, ErrRespecNoToken) {
+		return rb, err
+	}
+	// The dialog failed. Fall back to the verb only when the read-back proves the token is still open: a used token means the
+	// reset happened and the verb would refuse anyway.
+	if cur, rerr := d.Akara.ReadBack(ctx); rerr != nil || cur.Token != d2.TokenOpen {
+		return rb, err
+	}
+	r.e.Log.Warn("respec: the dialog failed with the token open, falling back to the verb", "err", err)
+	return verb.ResetByVerb(ctx, leveler.RefundBoth)
+}
+
+// respecReset runs the reset: guards (town, difficulty), the reset itself, the read-back check. On success the intent moves to
+// the spend phase.
+func (r *Runner) respecReset(ctx context.Context, snap *d2.Snapshot, c control, in points.RespecIntent) (bool, bool) {
+	d := r.d.Respec
+	scope := r.respecScope(in)
+	var rb RespecReadback
+	var rerr error
+	switch {
+	case snap.Player == nil || !snap.Player.InTown():
+		rerr = ErrRespecNotInTown
+	case respecDifficulties[min(max(int(snap.Player.Difficulty), 0), 2)] != in.Difficulty:
+		rerr = ErrRespecWrongDifficulty
+	}
+	ok := rerr == nil && r.do(ctx, c, StateInTown, "Resetting stat and skill points at Akara", sec(r.cfg.TownTimeoutSec), "respec reset", func(ctx context.Context) error {
+		var err error
+		rb, err = r.respecDoReset(ctx, scope)
+		rerr = err
 		return err
 	})
-	if !ok || rb.Token != d2.TokenUsed {
+	if rerr != nil && (errors.Is(rerr, ErrRespecNoToken) || errors.Is(rerr, ErrRespecWrongDifficulty) || errors.Is(rerr, ErrRespecNotInTown) || errors.Is(rerr, ErrRespecNeedsVerb)) {
+		// A typed refusal: nothing was reset and nothing is retried in a loop. The intent goes away (it is rewritten when the
+		// chore is due again), the step is not burned, and the next try waits one backoff.
+		_, _ = d.Store.ClearRespecIntent(r.e.Clock.Now())
+		r.loop.respec.skipUntil = r.e.Clock.Now().Add(respecBackoff)
+		r.e.Log.Info("respec: refused, nothing reset", "difficulty", in.Difficulty, "why", rerr.Error())
+		if errors.Is(rerr, ErrRespecNeedsVerb) {
+			r.noteStanding("free respec", "the plan asks for a refund of "+scope+" only, which needs the fork verb; not wired, nothing was reset")
+		}
+		return true, false
+	}
+	if !ok || rb.Token != d2.TokenUsed || (scope != leveler.RefundStats && !rb.SkillsZero) {
 		r.respecFailed(in)
 		return true, true
 	}
@@ -207,14 +298,14 @@ func (r *Runner) respecReset(ctx context.Context, snap *d2.Snapshot, c control, 
 		return true, true
 	}
 	if d.Expected != nil {
-		if es, et, ok := d.Expected(snap); ok && (abs(es-rb.SkillPts) > respecBigMismatch || abs(et-rb.StatPts) > respecBigMismatch) {
+		if es, et, ok := d.Expected(snap, scope); ok && (abs(es-rb.SkillPts) > respecBigMismatch || abs(et-rb.StatPts) > respecBigMismatch) {
 			r.loop.respec.held = true
 			r.e.Log.Warn("respec: readback off by more than 5 points, spending paused", "skillPts", rb.SkillPts, "wantSkill", es, "statPts", rb.StatPts, "wantStat", et)
 			r.noteStanding("free respec", "the reset returned a different number of points than expected; spending paused")
 			return true, false
 		}
 	}
-	r.e.Log.Info("respec: reset done", "difficulty", in.Difficulty, "skillPts", rb.SkillPts, "statPts", rb.StatPts, "skillsZero", rb.SkillsZero)
+	r.e.Log.Info("respec: reset done", "difficulty", in.Difficulty, "refund", scope, "skillPts", rb.SkillPts, "statPts", rb.StatPts, "skillsZero", rb.SkillsZero)
 	in.Phase = points.PhaseSpend
 	return r.respecSpend(ctx, c, in)
 }

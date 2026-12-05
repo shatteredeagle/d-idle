@@ -278,7 +278,7 @@
       }
       if (j.code === 'conflict') { say(T.conflict); draft = null; past = []; load(); return; }
       say(j.error || ('error ' + j.status)); render();
-    }).catch(function () { busy = false; say('The answer route is not reachable.'); render(); });
+    }).catch(function () { busy = false; say('d.idle did not answer. Reload the page and try again.'); render(); });
   }
 
   // a Buy press: one order key per press, the price the page showed (the server pays its own price or refuses)
@@ -290,7 +290,7 @@
       busy = false;
       if (j.ok) say(T.bought + w.label + '.'); else say(j.error || ('error ' + j.status));
       loadWords();
-    }).catch(function () { busy = false; say('The answer route is not reachable.'); render(); });
+    }).catch(function () { busy = false; say('d.idle did not answer. Reload the page and try again.'); render(); });
   }
 
   function loadWords() {

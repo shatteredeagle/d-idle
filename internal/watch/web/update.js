@@ -16,7 +16,7 @@
     return fetch(answerBase + path, {
       method: 'POST', credentials: 'include',
       headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {})
-    }).then(function (r) { return r.json(); }).catch(function () { return { error: 'the answer route is not reachable' }; });
+    }).then(function (r) { return r.json(); }).catch(function () { return { error: 'd.idle did not answer. Reload the page and try again.' }; });
   }
   function button(label, fn) {
     var b = el('button', label);

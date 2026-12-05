@@ -28,9 +28,12 @@ type Opts struct {
 	// RetreatForce (knob boss.retreat 1) turns every enabled encounter row on; without it only rows with onByDefault run.
 	RetreatForce bool
 	// Behaviour (knob boss.behaviour, default on) turns on the player-like order of card bossbehaviour for rows that ask for it:
-	// the staging portal before the door crowd (Encounter.StageFirst), the top-up trip before the pull (PullMinPct) and the
+	// the staging portal before the door crowd (Encounter.StageAt), the top-up trip before the pull (PullMinPct) and the
 	// retreat line during the outer clear. Off is the order of before that card (outer clear, then the portal).
 	Behaviour bool
+	// Rings (knob boss.holdRings) clears the outer crowd in the rings of Encounter.HoldRings with a fall back to the stage point
+	// between rings; off keeps the single sweep of Script.OuterClear.
+	Rings bool
 }
 
 func (o Opts) canTeleport() bool {
@@ -186,7 +189,10 @@ func (r *runner) clearOuter(ctx context.Context) error {
 	if budget <= 0 {
 		budget = 40 * time.Second
 	}
-	if oc.MinHostiles > 0 || oc.MinLifePct > 0 {
+	ringsOn := r.o.Rings && r.o.Behaviour && r.enc != nil && r.portal && len(r.enc.HoldRings) > 0
+	if (oc.MinHostiles > 0 || oc.MinLifePct > 0) && !ringsOn {
+		// with the ring clear the gate is off: the crowd of the next room is not in the unit list from the arrival room (V clips of
+		// card bossbehaviour round 2: "stage,stage-heal,locate" with no outer clear at all), and the top-up already holds the life line
 		v, err := r.w.View(ctx)
 		if err != nil {
 			return err
@@ -228,6 +234,9 @@ func (r *runner) clearOuterStaged(ctx context.Context, oc OuterClear, budget tim
 	step := 4 * r.slice()
 	if r.enc.ClearSliceMs > 0 {
 		step = time.Duration(r.enc.ClearSliceMs) * time.Millisecond
+	}
+	if r.o.Rings && len(r.enc.HoldRings) > 0 {
+		return r.clearRings(ctx, oc, step)
 	}
 	topUps := 0
 	for r.w.Now().Before(end) {
@@ -309,7 +318,7 @@ func (r *runner) waveTopUp(ctx context.Context, v View, used *int) (bool, error)
 
 // stageFirst: the row asks for the portal before the door crowd and the behaviour switch is on.
 func (r *runner) stageFirst() bool {
-	return r.o.Behaviour && r.enc != nil && r.enc.StageFirst
+	return r.o.Behaviour && r.enc != nil && r.enc.StageAt == "arrival"
 }
 
 // topUp is the pre-pull heal: with the portal open and the life under the row's PullMinPct, one trip through the portal
@@ -1021,4 +1030,61 @@ func (r *runner) floor(d int) int {
 		return r.o.AndarielMinLevel
 	}
 	return r.s.MinLevel[clampDiff(d)]
+}
+
+// clearRings clears the outer crowd ring by ring around the stage point (Encounter.HoldRings). Inside a ring the sweep is sliced
+// like clearOuterStaged (the retreat line and the between-wave top-up are read between slices); after a ring the hero walks back
+// to the stage point and heals when it is under the row's pull line, so the next room is met fresh and the fight stays at the
+// stairs side of the doorway.
+func (r *runner) clearRings(ctx context.Context, oc OuterClear, step time.Duration) error {
+	e := r.enc
+	topUps := 0
+	for _, ring := range e.HoldRings {
+		end := r.w.Now().Add(2 * oc.Budget)
+		for r.w.Now().Before(end) {
+			if err := ctx.Err(); err != nil {
+				return err
+			}
+			v, err := r.w.View(ctx)
+			if err != nil {
+				return err
+			}
+			if v.Dead {
+				return ErrDead
+			}
+			if acted, err := r.stageRetreat(ctx, v); err != nil {
+				return err
+			} else if acted {
+				continue
+			}
+			if done, err := r.waveTopUp(ctx, v, &topUps); err != nil {
+				return err
+			} else if done {
+				continue
+			}
+			t0 := r.w.Now()
+			if err := r.a.ClearAround(ctx, r.stagePoint(), ring, step); err != nil {
+				if ctx.Err() != nil {
+					return ctx.Err()
+				}
+				return passFatal(err)
+			}
+			if r.w.Now().Sub(t0) < step*3/4 {
+				break // the ring is clear
+			}
+		}
+		r.phase("hold-ring")
+		r.note("ring %d clear, back to the stage point", ring)
+		if err := r.a.GoTo(ctx, r.stagePoint()); err != nil {
+			r.note("stage goto: %v", err)
+		}
+		v, err := r.w.View(ctx)
+		if err != nil {
+			return err
+		}
+		if _, err := r.waveTopUp(ctx, v, &topUps); err != nil {
+			return err
+		}
+	}
+	return nil
 }

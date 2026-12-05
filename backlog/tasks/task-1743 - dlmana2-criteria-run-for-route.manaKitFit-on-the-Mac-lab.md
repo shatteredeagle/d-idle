@@ -1,10 +1,11 @@
 ---
 id: TASK-1743
 title: 'dlmana2: criteria run for route.manaKitFit on the Mac lab'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-05T00:37:00Z'
+updated_date: '2026-12-05T04:20:00Z'
 labels:
   - bot
   - probe
