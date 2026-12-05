@@ -21,6 +21,15 @@ owns:
   - "docs/research/priorart/REGISTER.md"
   - "docs/research/priorart/reading-queue-2026-12-05.md"
   - "docs/process/prior-art-sweep.md"
+  - "backlog/tasks/task-2001 - priorartprocess-monthly-prior-art-sweep-and-register-upkeep.md"
+  - "backlog/tasks/task-2002 - spbuilds-read-kolbot-soloplay-per-class-builds-for-sorceress-and-necr.md"
+  - "backlog/tasks/task-2003 - spgear-read-kolbot-soloplay-gear-scoring-dynamictiers-charmequip-ti.md"
+  - "backlog/tasks/task-2004 - bossscripts-read-kolbot-and-soloplay-boss-scripts-andariel-blood-raven-c.md"
+  - "backlog/tasks/task-2005 - kolbotclass-read-kolbot-per-class-attack-files-for-necromancer-barbarian.md"
+  - "backlog/tasks/task-2006 - spissues-read-the-kolbot-soloplay-issue-tracker-for-leveling-stalls-a.md"
+  - "backlog/tasks/task-2007 - kooloroutes-read-koolo-leveling-routes-and-paladin-leveling-go-d2r-go.md"
+  - "backlog/tasks/task-2008 - phrozenkb-read-phrozen-keep-knowledge-base-for-monster-ai-hit-recovery.md"
+  - "backlog/tasks/task-2009 - codexchecks-read-the-d2-114d-codex-behaviour-check-corpus-and-trace-reco.md"
 exclusive: []
 contracts: []
 evidence: "tools/preflight-local.sh (see report); register built from the repo docs and gh api metadata on 2026-12-05"
