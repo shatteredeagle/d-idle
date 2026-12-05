@@ -214,6 +214,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dfbeeb678 12-05 10:42 `Merge agent/vaultstatus: Merge branch 'main' into vaultstatus` (vaultstatus)
+- 3a5346de6 12-05 10:41 `Merge branch 'main' into vaultstatus` (-)
 - d3367f219 12-05 09:42 `Merge agent/appfresh: appfresh: card assignee` (appfresh)
 - d6162bfc5 12-05 09:24 `Merge agent/wintests: Merge branch 'main' into wintests` (wintests)
 - 45e2b9696 12-05 09:22 `Merge branch 'main' into wintests` (-)
@@ -222,6 +224,4 @@
 - d0016f6b3 12-05 09:14 `Merge agent/palexp2: Merge branch 'main' into palexp` (palexp2)
 - 164390844 12-05 09:12 `Merge branch 'main' into palexp` (-)
 - 2381ad167 12-05 09:00 `Merge agent/mactray: Merge branch 'main' into mactray` (mactray)
-- 52b11cc52 12-05 08:58 `Merge branch 'main' into mactray` (-)
-- 1cb94ce82 12-05 08:48 `Merge agent/palexp: Merge branch 'main' into palexp` (palexp)
 <!-- statusgen:end -->
