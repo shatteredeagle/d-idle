@@ -215,6 +215,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- febdc1c19 12-05 11:07 `Merge agent/macbuild3: macbuild3: kit3 and notarize-app3.sh on the Mac, local drill of the signed app` (macbuild3)
 - 6b9dc2721 12-05 10:44 `Merge agent/openwait: Merge branch 'main' into openwait` (openwait)
 - b4acb22ce 12-05 10:44 `Merge agent/livefeed: Merge branch 'main' into livefeed` (livefeed)
 - 926068a54 12-05 10:43 `Merge branch 'main' into openwait` (-)
@@ -224,5 +225,4 @@
 - d3367f219 12-05 09:42 `Merge agent/appfresh: appfresh: card assignee` (appfresh)
 - d6162bfc5 12-05 09:24 `Merge agent/wintests: Merge branch 'main' into wintests` (wintests)
 - 45e2b9696 12-05 09:22 `Merge branch 'main' into wintests` (-)
-- 7c2bcf7c5 12-05 09:20 `Merge agent/winswapfix: Merge branch 'main' into winswapfix` (winswapfix)
 <!-- statusgen:end -->

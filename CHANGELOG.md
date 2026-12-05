@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- macbuild3: kit3 and notarize-app3.sh on the Mac, local drill of the signed app <!--sg:agent/macbuild3-->
 - Merge branch 'main' into openwait <!--sg:agent/openwait-->
 - Merge branch 'main' into livefeed <!--sg:agent/livefeed-->
 - Merge branch 'main' into vaultstatus <!--sg:agent/vaultstatus-->
