@@ -88,8 +88,10 @@
     "track": "criteria",
     "seeds": [930, 931, 932, 933, 934, 935, 936, 937],
     "build": "Sorceress",
-    "status": "pending",
+    "status": "done",
+    "outcome": "criteria not met: the knob is inert in the task guard, see evidence",
     "pass_rule": "enable criteria of dark-launch row route.manaKitFit: the knob 1 arm has no `route guard: blocked monastery (N mana potions` line, no death, no new hard invariant breach, writes after start 0, same 8 seeds as the knob 0 arm",
+    "evidence": "docs/probes/mana-kit-fit-2026-12-04.md",
     "note": "Criteria run, not a release claim and not part of the 10-seed rule. Evidence: docs/probes/mana-kit-fit-2026-12-04.md"
   },
   "results": [
