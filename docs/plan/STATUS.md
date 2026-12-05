@@ -225,14 +225,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9d2f3cbb8 12-05 17:14 `Merge agent/venuslab: Merge branch 'main' into venuslab` (venuslab)
+- 00c4caed9 12-05 17:13 `Merge branch 'main' into venuslab` (-)
 - 3fa3f6e5b 12-05 17:03 `Merge agent/stalls: Merge branch 'main' into stalls` (stalls)
 - 18bcb6d89 12-05 17:02 `Merge branch 'main' into stalls` (-)
+- 1eab3417d 12-05 16:48 `Merge branch 'main' into venuslab` (-)
 - 46ac941a7 12-05 16:48 `Merge branch 'main' into stalls` (-)
 - 887db4817 12-05 16:48 `Merge agent/macbuild5: Merge branch 'main' into macbuild5` (macbuild5)
 - 3fd055328 12-05 16:46 `Merge branch 'main' into macbuild5` (-)
 - 3a53738c4 12-05 16:36 `Merge agent/farmsched: Merge branch 'main' into farmsched` (farmsched)
 - 0e53b4900 12-05 16:34 `Merge branch 'main' into farmsched` (-)
-- f82ecbb9c 12-05 16:29 `Merge remote-tracking branch 'origin/main' into agent/macbuild5` (-)
-- 1e19829be 12-05 16:28 `Merge agent/dlgrad3: Merge branch 'main' into dlgrad3` (dlgrad3)
-- 342b261b1 12-05 16:28 `Merge agent/decompwork: Merge branch 'main' into decompwork` (decompwork)
 <!-- statusgen:end -->
