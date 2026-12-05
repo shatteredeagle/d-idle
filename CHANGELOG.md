@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into vaultgrad <!--sg:agent/vaultgrad-->
 - Merge branch 'main' into monfid2d <!--sg:agent/monfid2d-->
 - Merge branch 'main' into palgatefix <!--sg:agent/palgatefix-->
 - Merge branch 'main' into act1matrix <!--sg:agent/act1matrix-->
