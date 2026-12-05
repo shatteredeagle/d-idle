@@ -41,6 +41,7 @@ owns:
   - "data/seeds/heldout.json"
   - "docs/research/pack-buffer-2026-12-05.md"
   - "docs/probes/pack-buffer-2026-12-05.md"
+  - "backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md"
 exclusive: []
 contracts: []
 ---
