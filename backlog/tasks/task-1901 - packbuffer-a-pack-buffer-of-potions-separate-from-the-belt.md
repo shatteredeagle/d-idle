@@ -18,7 +18,7 @@ ship: on
 evidence: "log line `town: pack buffer bought` after a visit; trip reason `pack buffer low`; row route.manakitfit-sorc"
 lane: later
 verified: U
-result: ""
+result: "Pack buffer shipped ON (data in classtraits.json, knobs resource.packBuffer*, shop buys spares after the kit above a gold floor and within free cells, low-water trip before the road guard). Offline tests two classes, fail-first. Mac lab, row route.manakitfit-sorc 8+8 seeds, 2 arms: blocks 37 to 30 and 50 to 41, NOT zero; deaths 1 to 3 and 2 to 5 (small n); Paladin row no deaths. Verified in the lab, not on a live game. Details docs/probes/pack-buffer-2026-12-05.md"
 owns:
   - "internal/d2/classtraits.go"
   - "internal/d2/classtraits.json"
@@ -53,7 +53,7 @@ Why: SoloLeveling carries spare potions in the pack outside the belt (Sorceress 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 kit planner returns a pack buffer count per class and clvl from data, no class literal in Go
-- [ ] #2 offline test with two classes (Sorceress 10 mana, Paladin 6): 400 gold buys belt first, buffer second
-- [ ] #3 the road guard counts belt plus pack (verified: TestFillKitStages, TestTaskWorldCountsPackMana), so a spare keeps the road open; a low-water trip fires before it closes (test)
+- [x] #1 kit planner returns a pack buffer count per class and clvl from data, no class literal in Go
+- [x] #2 offline test with two classes (Sorceress 10 mana, Paladin 6): 400 gold buys belt first, buffer second
+- [x] #3 the road guard counts belt plus pack (verified: TestFillKitStages, TestTaskWorldCountsPackMana), so a spare keeps the road open; a low-water trip fires before it closes (test)
 <!-- AC:END -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-1792
 title: 'roadmanasupply: why the Sorceress runs out of mana potions on the Monastery road'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T04:04:00Z'
@@ -16,7 +16,7 @@ no_milestone: "follows dlgrad2"
 branch: agent/roadmanasupply
 lane: later
 verified: U
-result: ""
+result: "Diagnosis in the card text stands; the supply fix is card 1901 (pack buffer). Row route.manakitfit-sorc seeds 930-937 with the buffer: 30 block lines versus 37 without, 3 deaths versus 1, so AC 2 is NOT met (blocks remain from the broke start, more deaths at the Gate, 8 seeds). Lab only. docs/probes/pack-buffer-2026-12-05.md"
 owns:
   - "docs/research/roadmanasupply.md"
 exclusive: []
@@ -37,6 +37,6 @@ Diagnosis from code and the first-pair logs (V: read from the Mac lab run job 20
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 diagnosis: why one mana potion at clvl 16, what a played hero carries
+- [x] #1 diagnosis: why one mana potion at clvl 16, what a played hero carries
 - [ ] #2 route.manakitfit-sorc seeds 930-937 with the default on: no 'blocked ... 0 mana potions < 1' lines and no extra deaths versus the dlmana2 knob-on arm (4 deaths)
 <!-- AC:END -->
