@@ -140,7 +140,6 @@
 | ready-policy | deferred | - | `internal/watch/funwire.go` | - |
 | mercwire | proposed | - | `internal/town/mercplan_wire.go` | - |
 | ready-calibrate | deferred | - | `docs/probes/ready-calibrate.md` | - |
-| dlgrad3 | in-progress | - | `data/darklaunch/loot.rulesEngine.json`<br>`data/darklaunch/boss.retreat.json`<br>`data/darklaunch-cap.json`<br>`internal/env/tuning_boss.go`<br>`docs/knobs.md` | - |
 | sessions | proposed | - | `docs/session-record.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
