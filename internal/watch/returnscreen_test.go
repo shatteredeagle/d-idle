@@ -77,7 +77,7 @@ func input(t *testing.T, class, events string) ReturnInput {
 	}
 	h := newSimHub(t, strings.ToLower(class))
 	return ReturnInput{Journal: fixtureJournal(), Events: evs, Since: 0, Now: 14400, Hero: HeroInfo{Class: class, Level: 9, Area: "Cold Plains"},
-		Cat: h.cfg.Cat, OpenAsk: map[string]int{}, OpenRule: map[string]int{}}
+		Cat: h.cfg.Cat}
 }
 
 func newSimHub(t *testing.T, build string) *Hub {
@@ -121,8 +121,8 @@ func TestReturnContent(t *testing.T) {
 	if len(d.Deaths) != 1 || !strings.Contains(d.Deaths[0], "Corpsefire") {
 		t.Errorf("deaths: %v", d.Deaths)
 	}
-	if len(d.Missed) != 2 || d.Missed[0].Count != 2 || d.Missed[0].Point != "t0.retreat.drink" || len(d.Missed[0].Choices) < 2 {
-		t.Errorf("missed (one group per point, outside the window dropped): %+v", d.Missed)
+	if len(d.Decided) != 2 || d.Decided[0].Count != 2 || d.Decided[0].Point != "t0.retreat.drink" || d.Decided[0].Did == "" || d.Decided[0].Reason == "" {
+		t.Errorf("decided (one group per point and answer, outside the window dropped): %+v", d.Decided)
 	}
 	if len(d.Sections) != 2 || d.Sections[0].ID != "proposals" || d.Sections[1].ID != "tally" {
 		t.Errorf("placeholders: %+v", d.Sections)

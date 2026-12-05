@@ -1,0 +1,12 @@
+{
+  "doc": "The policy sheet a player sees at launch (owner decision 2026-12-05, docs/design/player-questions-review-2026-12-05.md section 4): six rows of at most three options plus one risk dial. A row or option not listed is hidden from the page; the stored value and its effect stay. The row a hero already has set to a hidden option still shows that option as the current one.",
+  "rows": [
+    {"id": "repair", "options": ["manual", "break", "hour"]},
+    {"id": "town", "options": ["default", "early", "pack"]},
+    {"id": "potionmix", "options": ["default", "balanced", "h3m1"]},
+    {"id": "whites", "options": ["default", "sellable", "keepers"]},
+    {"id": "sell", "options": ["default", "keep"]},
+    {"id": "stash", "options": ["default", "drop"]}
+  ],
+  "dial": {"id": "stance", "options": ["cautious", "default", "aggressive"]}
+}
