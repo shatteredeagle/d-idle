@@ -10,6 +10,7 @@
 // Built with: swiftc -O -swift-version 5 -o d.idle-menubar release/macos/menubar/main.swift (no packages, AppKit only).
 import AppKit
 import Foundation
+import UserNotifications
 
 // MARK: arguments and the single-instance lock
 
@@ -141,6 +142,84 @@ func trace(_ line: String, _ item: NSStatusItem? = nil) {
     }
 }
 
+// MARK: notices (card macnotify; design: docs/research/mac-notifications-2026-12-05.md)
+//
+// `didle` writes one small JSON file per notice into <data>/notices/ ({"title","body","time"}). This helper polls the folder,
+// deletes each file, and posts the notice with UNUserNotificationCenter, so macOS attributes it to d.idle (this binary lives in
+// d.idle.app, so the bundle identifier and icon are the app's). The first post asks macOS for permission; a "no" is respected
+// silently. A click runs `didle open`, which opens the dashboard once it answers. Files older than 10 minutes are dropped.
+
+final class Notices: NSObject, UNUserNotificationCenterDelegate {
+    let dir: String
+    var asked = false
+    var allowed = false
+
+    init(dir: String) { self.dir = dir }
+
+    func start() {
+        guard Bundle.main.bundleIdentifier != nil else {  // run outside an app (a drill from a folder): nothing to post as
+            trace("notices off: no bundle identifier")
+            return
+        }
+        UNUserNotificationCenter.current().delegate = self
+        Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.poll() }
+    }
+
+    func poll() {
+        guard let names = try? FileManager.default.contentsOfDirectory(atPath: dir) else { return }
+        for name in names.sorted() where name.hasSuffix(".json") {
+            let path = dir + "/" + name
+            let data = try? Data(contentsOf: URL(fileURLWithPath: path))
+            try? FileManager.default.removeItem(atPath: path)
+            guard let d = data, let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any],
+                  let title = j["title"] as? String, let body = j["body"] as? String else { continue }
+            if let t = j["time"] as? Double, Date().timeIntervalSince1970 - t > 600 { continue }
+            post(title: title, body: body)
+        }
+    }
+
+    func post(title: String, body: String) {
+        let center = UNUserNotificationCenter.current()
+        center.getNotificationSettings { s in
+            switch s.authorizationStatus {
+            case .denied:
+                trace("notice dropped: notifications are off for d.idle")
+            case .notDetermined:
+                center.requestAuthorization(options: [.alert]) { ok, err in
+                    trace("permission asked: \(ok) \(err.map { String(describing: $0) } ?? "")")
+                    if ok { self.send(title, body) }
+                }
+            default:
+                self.send(title, body)
+            }
+        }
+    }
+
+    func send(_ title: String, _ body: String) {
+        let c = UNMutableNotificationContent()
+        c.title = title
+        c.body = body
+        let r = UNNotificationRequest(identifier: UUID().uuidString, content: c, trigger: nil)
+        UNUserNotificationCenter.current().add(r) { e in trace("notice posted: \(e == nil ? "ok" : String(describing: e!))") }
+    }
+
+    // Show it as a banner even though this helper counts as the frontmost app.
+    func userNotificationCenter(_ c: UNUserNotificationCenter, willPresent n: UNNotification,
+                                withCompletionHandler done: @escaping (UNNotificationPresentationOptions) -> Void) {
+        done([.banner, .list])
+    }
+
+    func userNotificationCenter(_ c: UNUserNotificationCenter, didReceive r: UNNotificationResponse,
+                                withCompletionHandler done: @escaping () -> Void) {
+        if r.actionIdentifier == UNNotificationDefaultActionIdentifier {
+            trace("notice clicked")
+            DispatchQueue.global(qos: .userInitiated).async { let r = runDidle(["open"]); trace("didle open ended with \(r.status)"); done() }
+        } else {
+            done()
+        }
+    }
+}
+
 // MARK: the app
 
 final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
@@ -152,6 +231,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var busy = false
     var misses = 0
     var timer: Timer?
+    var notices: Notices?
 
     func applicationDidFinishLaunching(_ n: Notification) {
         menu.autoenablesItems = false
@@ -172,6 +252,9 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if ProcessInfo.processInfo.environment["DIDLE_MENUBAR_TRACE"] != nil {
             Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in self?.pollClick() }
         }
+        let base = dataDir.isEmpty ? URL(fileURLWithPath: didlePath).deletingLastPathComponent().appendingPathComponent("data").path : dataDir
+        notices = Notices(dir: base + "/notices")
+        notices?.start()
         signal(SIGTERM) { _ in exit(0) }
     }
 
