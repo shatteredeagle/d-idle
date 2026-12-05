@@ -1,0 +1,1260 @@
+{
+ "card": "monfid2a",
+ "date": "2026-12-05",
+ "part": "A outdoor desert (Levels 41 to 46)",
+ "head": "didle/navtruth-20261204 c8e3eeeab",
+ "layers": [
+  "stats",
+  "think",
+  "wake",
+  "melee",
+  "cadence",
+  "missiles",
+  "status",
+  "regen",
+  "velocity",
+  "special",
+  "uniques"
+ ],
+ "sharedLayers": [
+  "L6 monster missile flight and aim",
+  "L7 action frame and fight loop",
+  "L9 path, crowd, flyer and leaper collision",
+  "L12 pack integration (room scan, rally, kin walk)",
+  "L13 Act 2 spawn population and layout"
+ ],
+ "families": [
+  {
+   "id": "D1",
+   "ids": "zombie5",
+   "name": "Plague Bearer (Lost City; Dark Elder row)",
+   "ai": "Zombie",
+   "killShare": 6.8,
+   "spawnShare": 7.3,
+   "verdict": "UNTESTED",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 3000,
+     "note": "Zombie at the fork head, night run 2026-12-04: 649 before, 0 after"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "UNTESTED",
+     "tag": "D",
+     "n": null,
+     "note": "physical roll V run 100,000 0 differ; the poison side part (El A1, chance 50) roll unit and length not run (monsterhit D5)"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no missile slot"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no skill; runs when aware inside aip2 (Vel 1, Run 5)"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D2",
+   "ids": "brute4",
+   "name": "Crusher (Canyon of the Magi)",
+   "ai": "Brute",
+   "killShare": 0.0,
+   "spawnShare": 6.0,
+   "verdict": "MATCH",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 3000,
+     "note": "Brute at the fork head: 1,820 before, 0 after"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "no side part; A1 and A2 rows"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no missile slot"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "runs with a pace, circle 4 in melee"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D3",
+   "ids": "crownest3 (+ foulcrow3 laid)",
+   "name": "Black Vulture Nest and Black Raptor (Far Oasis)",
+   "ai": "FoulCrowNest / BloodHawk",
+   "killShare": 3.0,
+   "spawnShare": 3.3,
+   "verdict": "DEVIATES",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "DEVIATES",
+     "tag": "V run",
+     "n": 3000,
+     "note": "nest end label gone vs die: 1,018 of 3,000 at head (521 of 1,500 before); Raptor (BloodHawk) 0 of 3,000"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "Raptor A1 poison side part: U (D5)"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no missile slot"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "DEVIATES",
+     "tag": "V run",
+     "n": 1018,
+     "note": "nest ends with mode 0 + flag 0x20000 in game.exe, die in d2d; effect I (equal if 0x20000 means no loot or exp)"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D4",
+   "ids": "sandraider2",
+   "name": "Marauder (Lost City)",
+   "ai": "SandRaider",
+   "killShare": 2.1,
+   "spawnShare": 3.1,
+   "verdict": "UNTESTED",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "SandRaider: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); CI corpus 133 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "UNTESTED",
+     "tag": "D",
+     "n": null,
+     "note": "S1 side part (cold, chance 100) of Fire Hit not run"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no missile slot"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": null,
+     "note": "Fire Hit (srvstfunc 42, FUN_005cae40), its 0x5a / 0x5b state and overlay, walk to the nearest ally under aip1 percent life: head V read, never differenced"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D5",
+   "ids": "sandmaggot1 sandmaggot3 maggotegg1 maggotegg3 maggotbaby1 maggotbaby3",
+   "name": "Sand Maggot and Devourer with eggs and young (Far Oasis, Canyon)",
+   "ai": "SandMaggot / MaggotEgg",
+   "killShare": 0.9,
+   "spawnShare": 3.4,
+   "verdict": "UNTESTED",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "SandMaggot, MaggotEgg: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); CI corpus 42 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "A1 only"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": null,
+     "note": "goospit1 / 3 record closed at head (HitShift, element, poison units: V run 0 of 120,000 on the local branch, S missilediff); flight and poison cloud U"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": null,
+     "note": "MagottUp / Down / Lay (FUN_005cb170, 005cb270, 005cb300, 005cb3c0), egg hatch (FUN_005cafa0), burrow heal calc1 percent: head V read, no run"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D6",
+   "ids": "clawviper2 clawviper3",
+   "name": "Claw Viper and Salamander (Valley of Snakes)",
+   "ai": "ClawViper",
+   "killShare": 0.5,
+   "spawnShare": null,
+   "verdict": "UNTESTED",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "ClawViper: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); CI corpus 66 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "UNTESTED",
+     "tag": "D",
+     "n": null,
+     "note": "A1 lightning (clawviper2) and fire (clawviper3) side parts not run"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no missile slot"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": null,
+     "note": "SerpentCharge (srvstfunc 31, FUN_005cf6b0) runs at Run 10 / 12 with path cap 0x14; usable gate needs a clear path mask 0xc01 (monsterskill D1): head feeds usable only for two AIs"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D7",
+   "ids": "sandleaper1 sandleaper2 sandleaper3",
+   "name": "Sand Leaper, Cave Leaper, Tomb Creeper (Rocky Waste, Dry Hills, Lost City)",
+   "ai": "SandLeaper",
+   "killShare": 24.2,
+   "spawnShare": 10.8,
+   "verdict": "UNTESTED",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "SandLeaper: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); CI corpus 36 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "A1 and A2, no side part"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": null,
+     "note": "leapknockback record (no damage, range 2)"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "UNTESTED",
+     "tag": "V run",
+     "n": null,
+     "note": "landing wait FUN_005da120 V run (leap_land_wait.py, upstream, S); leap start spot FUN_005d9d50, leaper knockback 10 vs 5 and the 15-frame think instead of GH (FUN_005a8520) V read only"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D8",
+   "ids": "pantherwoman1..4",
+   "name": "Huntress, Saber Cat, Night Tiger, Hell Cat (all four areas but Far Oasis)",
+   "ai": "PantherWoman",
+   "killShare": 9.9,
+   "spawnShare": 15.0,
+   "verdict": "MATCH",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "PantherWoman: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); CI corpus 30 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "no side part on any of the four rows"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no missile slot"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "runs in with pace 75 (Run 10 to 13), walks to its nearest kin; both in the think (V run)"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D9",
+   "ids": "swarm1",
+   "name": "Itchies (Far Oasis)",
+   "ai": "Swarm",
+   "killShare": 7.4,
+   "spawnShare": 9.8,
+   "verdict": "UNTESTED",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "Swarm: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); CI corpus 18 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "UNTESTED",
+     "tag": "D",
+     "n": null,
+     "note": "A1 stamina drain side part (chance 40) not run"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no missile slot"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "NA",
+     "tag": "V read",
+     "n": null,
+     "note": "Swarm Move (seq 166) is never cast by the think (head comment, ai.cpp:1720)"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D10",
+   "ids": "scarab1 scarab2 scarab4",
+   "name": "Dung Soldier, Sand Warrior, Steel Weevil (Rocky Waste, Far Oasis, Canyon; Beetleburst row)",
+   "ai": "Scarab",
+   "killShare": 9.8,
+   "spawnShare": 15.9,
+   "verdict": "UNTESTED",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "Scarab: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); CI corpus 54 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "UNTESTED",
+     "tag": "D",
+     "n": null,
+     "note": "A1 lightning side part (chance 20 to 25) not run"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no missile slot"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": null,
+     "note": "Jab (do 7, FUN_005db2d0) S1 hit; leader rally command 1 sends the pack charging at pace 100; room scan reach L12 U"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D11",
+   "ids": "mummy3",
+   "name": "Embalmed (Valley of Snakes)",
+   "ai": "Mummy",
+   "killShare": 0.0,
+   "spawnShare": null,
+   "verdict": "UNTESTED",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "Mummy: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); CI corpus 36 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "UNTESTED",
+     "tag": "D",
+     "n": null,
+     "note": "A1 poison side part (chance 10, 200 frames) not run"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no missile slot"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "none"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D12",
+   "ids": "unraveler2",
+   "name": "Guardian (Valley of Snakes)",
+   "ai": "GreaterMummy",
+   "killShare": 0.2,
+   "spawnShare": null,
+   "verdict": "UNTESTED",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "GreaterMummy: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); CI corpus 42 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "UNTESTED",
+     "tag": "D",
+     "n": null,
+     "note": "A1 poison side part (chance 20, 1,100 frames) not run"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": null,
+     "note": "mummy2 and unholybolt2 records closed at head (V read); flight U"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": null,
+     "note": "Resurrect2 (FUN_005ccb10 / 005cc960, corpse and line test FUN_005fd470 never differenced), Bestow (FUN_005cc840), UnHolyBolt (FUN_005cb0c0), minion skeleton3"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D13",
+   "ids": "vulture1 vulture2",
+   "name": "Carrion Bird and Undead Scavenger (Rocky Waste, Dry Hills, Far Oasis)",
+   "ai": "Vulture",
+   "killShare": 19.6,
+   "spawnShare": 11.8,
+   "verdict": "MATCH",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "Vulture: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); the 719 y-label cases of the first run were a harness artifact, fixed; CI corpus 72 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 100000,
+     "note": "A1 only, no side part"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no missile slot"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no skill; flight and path type U (L9)"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D14a",
+   "ids": "slinger1 slinger4",
+   "name": "Slinger and Hell Slinger (javelins)",
+   "ai": "PantherJavelin",
+   "killShare": 3.3,
+   "spawnShare": 7.4,
+   "verdict": "MATCH",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "PantherJavelin: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); CI corpus 30 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "A1 is the javelin"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": null,
+     "note": "pantherjav1 / 4 record: physical brackets, element chance per hit, to-hit set (V run before the fix, V read at head C7); javelin Pierce 1, speed 20, range 80: flight U (L6)"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "backs off 16 under 8, moves 4 about the target, walks to kin"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D14b",
+   "ids": "slinger5 slinger6",
+   "name": "Spear Cat and Night Slinger (pot throwers)",
+   "ai": "PantherJavelin",
+   "killShare": 12.5,
+   "spawnShare": 6.2,
+   "verdict": "UNTESTED",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 85213,
+     "note": "monster-stats-trace R3: Act 1 and 2 Normal units, 242,220 row cases, 0 differ"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "PantherJavelin: game.exe think vs upstream f8aab0e82 mon_think, 0 differ (covmonai2); head by I (no commit since names it; CI corpus S); CI corpus 30 cases"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "A1 is the pot"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "UNTESTED",
+     "tag": "V read",
+     "n": null,
+     "note": "pantherpotorange (fire, explosion client side) and pantherpotgreen (poison, HitSubMissile1 rancidgascloud): records closed at head, the cloud's own record and flight U"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "same think as the javelin rows"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  },
+  {
+   "id": "D15",
+   "ids": "Beetleburst (scarab2), Dark Elder (zombie5), champions and uniques of every row above",
+   "name": "Desert superuniques and mod packs",
+   "ai": "class think",
+   "killShare": null,
+   "spawnShare": null,
+   "verdict": "UNTESTED",
+   "cells": {
+    "stats": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 184064,
+     "note": "boss_level 184,064 cases, 0 differ (S MA06); the two rows' placement from the superuniques table is I"
+    },
+    "think": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 1500,
+     "note": "their class think (Scarab, Zombie)"
+    },
+    "wake": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 141088,
+     "note": "mon-wake-trace: wake radius and aidel cadence, 0 differ (55,268 more for the think cadence)"
+    },
+    "melee": {
+     "v": "UNTESTED",
+     "tag": "D",
+     "n": null,
+     "note": "mod damage riders"
+    },
+    "cadence": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 100000,
+     "note": "mode rate 100,000 and get-hit length 110,836 cases 0 differ (V run, Act 1 night run); action frame D, fight loop U"
+    },
+    "missiles": {
+     "v": "NA",
+     "tag": "D",
+     "n": null,
+     "note": "no missile slot"
+    },
+    "status": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": null,
+     "note": "freeze, chill, Static Field equal (V run, MA11); poison and stun not re-run; curse put rule differs (54,685 of 100,000)"
+    },
+    "regen": {
+     "v": "MATCH",
+     "tag": "V read",
+     "n": null,
+     "note": "head sets monster_regen at spawn and applies it each frame (fight/strike.cpp:1031); row DamageRegen 2 to 5"
+    },
+    "velocity": {
+     "v": "MATCH",
+     "tag": "V run",
+     "n": 122646,
+     "note": "fid-monster-move: velocity 122,646 cases x 2 seeds, 0 mismatches (S); head base 75 percent"
+    },
+    "special": {
+     "v": "UNTESTED",
+     "tag": "U",
+     "n": null,
+     "note": "Lightning Enchanted spark, Fire Enchanted explosion, Extra Fast, Teleport, Multishot: inits V run, runtime never compared"
+    },
+    "uniques": {
+     "v": "UNTESTED",
+     "tag": "S",
+     "n": 157618,
+     "note": "mod inits 157,618 cases 0 differ (S); runtime effects (death explosion, spark per hit, teleport, volley) never compared"
+    }
+   }
+  }
+ ]
+}
