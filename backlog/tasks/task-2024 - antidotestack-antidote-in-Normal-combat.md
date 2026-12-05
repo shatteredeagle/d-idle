@@ -17,7 +17,7 @@ branch: agent/bossdrink
 lane: later
 evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
 verified: U
-result: "stacking answered by reading the fork and the trace docs (duration adds 30 s per drink, resist +50 does not stack, each drink cures poison); Normal reactive drink exists behind dark knob combat.antidoteNormal (default 0) with a pure-function test, Hell unchanged; the live probe and the 0/2/6 arena arms did NOT run. Not verified live."
+result: "stacking read from the fork (duration adds 30 s per drink, resist +50 does not stack, each drink cures poison); Normal reactive drink behind dark knob combat.antidoteNormal (default 0); arena arms 0/1/2/6 pre-pull antidotes at Paladin 16: kills 1/2/2/2 of 8, no gain, no change adopted. The live state-timer probe was not run. Not verified live."
 owns:
   - "internal/combat/hard.go"
   - "internal/resource/hell.go"
