@@ -1,7 +1,7 @@
 ---
 id: TASK-1809
 title: 'vaultgrad: graduate loot.vaultTabs (default on, knob deleted, retired entry, row default-on)'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T14:41:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/knobs.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-05 17:08'
 ---
 
 ## Description
