@@ -7,7 +7,7 @@
 | Old path is Script Editor | V. In the Mac's `usernoted` log the earlier `osascript` notices show as `app:"com.apple.ScriptEditor2"`, connection path `/usr/bin/osascript`. |
 | App builds and verifies | V. `macapp.sh` compiled the new helper (Swift 6.4), `codesign --verify --deep --strict` valid, `CFBundleIdentifier` is `app.didle.app`. |
 | `didle notify test` with the helper known | V. Printed "test notification sent"; a file `notices/<time>-<id>.json` appeared with mode `-rw-------`; the helper took it away within a second (folder empty after). |
-| Helper acts as d.idle | V. The log shows `[app.didle.app] Requesting authorization` from the `d.idle-menubar` process. |
+| Helper acts as d.idle | V. The log shows `[app.didle.app]` and a permission request from the `d.idle-menubar` process. |
 | Permission prompt | U. The request returned `UNErrorDomain Code=1` at once, with no prompt: the Mac's screen was locked (`CGSSessionScreenIsLocked` true), so macOS cannot show the prompt. The notice was dropped; the next one asks again. |
 | Banner with d.idle name and icon, click opens the dashboard | U (needs the prompt answered). |
 

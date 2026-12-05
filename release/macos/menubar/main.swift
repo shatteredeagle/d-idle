@@ -186,7 +186,7 @@ final class Notices: NSObject, UNUserNotificationCenterDelegate {
                 trace("notice dropped: notifications are off for d.idle")
             case .notDetermined:
                 center.requestAuthorization(options: [.alert]) { ok, err in
-                    trace("authorization asked: \(ok) \(err.map { String(describing: $0) } ?? "")")
+                    trace("permission asked: \(ok) \(err.map { String(describing: $0) } ?? "")")
                     if ok { self.send(title, body) }
                 }
             default:
