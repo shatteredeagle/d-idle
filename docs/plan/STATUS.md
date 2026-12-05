@@ -214,6 +214,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4aff5bf7b 12-04 23:13 `Merge agent/langaudit: Merge branch 'main' into langaudit` (langaudit)
+- 22cd14a63 12-04 23:11 `Merge branch 'main' into langaudit` (-)
 - d68f6d268 12-04 23:10 `Merge agent/navreview: Merge branch 'main' into navreview` (navreview)
 - fe6d67bbc 12-04 23:08 `Merge branch 'main' into navreview` (-)
 - 3670de497 12-04 22:59 `Merge agent/dlmana: Merge branch 'main' into dlmana2` (dlmana)
@@ -222,6 +224,4 @@
 - 9a899bef7 12-04 22:55 `Merge agent/releasepath: Merge remote-tracking branch 'origin/main' into agent/releasepath` (releasepath)
 - 5339ef308 12-04 22:51 `Merge remote-tracking branch 'origin/main' into agent/releasepath` (-)
 - 474ff70ba 12-04 22:46 `Merge agent/sweepnight: Merge branch 'main' into sweepnight` (sweepnight)
-- e2d71a90a 12-04 22:44 `Merge branch 'main' into sweepnight` (-)
-- eb1292ec8 12-04 22:44 `Merge agent/macapp: Merge branch 'main' into macapp` (macapp)
 <!-- statusgen:end -->
