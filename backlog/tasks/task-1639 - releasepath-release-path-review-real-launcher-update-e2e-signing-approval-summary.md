@@ -1,10 +1,13 @@
 ---
 id: TASK-1639
-title: 'releasepath: release path review, real-launcher update e2e, signing approval summary'
-status: Queued
+title: >-
+  releasepath: release path review, real-launcher update e2e, signing approval
+  summary
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-04T18:38:00Z'
+updated_date: '2026-12-05T04:56:00Z'
 labels:
   - ops
   - research
@@ -26,7 +29,6 @@ owns:
   - ".github/workflows/didle-release.yml"
 exclusive: []
 contracts: []
-updated_date: '2026-12-05 03:57'
 ---
 
 ## Description
