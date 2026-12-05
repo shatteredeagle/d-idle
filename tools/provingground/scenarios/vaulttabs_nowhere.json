@@ -55,8 +55,7 @@
       "trigger": {
         "goals": "reach:25",
         "knobs": {
-          "loot.vaultKeep": 1,
-          "loot.vaultTabs": 1
+          "loot.vaultKeep": 1
         },
         "api": [
           {

@@ -22,12 +22,14 @@ func TestActGateRowsAboveBossFloor(t *testing.T) {
 func TestActGateTwoBuilds(t *testing.T) {
 	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
 	sor, _ := ActGateFor(GateAndariel, "normal", "caster", "sorceress")
-	full := ActHero{Level: 15, MercAlive: false, Potions: 6, Torso: true, RetreatOn: true}
+	full := ActHero{Level: 18, MercAlive: false, Potions: 6, Torso: true, RetreatOn: true}
 	if s := pal.Short(full); len(s) != 0 {
-		t.Errorf("paladin at 15 with a kit: %v", s)
+		t.Errorf("paladin at 18 with a kit: %v", s)
 	}
-	if s := sor.Short(full); len(s) != 1 || s[0].Code != "gate_level" {
-		t.Errorf("sorceress at 15 without a merc must be one level short: %v", s)
+	short := full
+	short.Level = 17
+	if s := sor.Short(short); len(s) != 1 || s[0].Code != "gate_level" {
+		t.Errorf("sorceress at 17 without a merc must be one level short: %v", s)
 	}
 	bare := full
 	bare.Torso, bare.Potions = false, 2
@@ -39,9 +41,9 @@ func TestActGateTwoBuilds(t *testing.T) {
 	if s := pal.Short(unread); len(s) != 1 {
 		t.Errorf("unread belt must fail closed: %v", s)
 	}
-	merc := ActHero{Level: 14, MercAlive: true, Potions: 6, Torso: true, RetreatOn: true}
-	if s := pal.Short(merc); len(s) != 0 {
-		t.Errorf("paladin at 14 with a merc: %v", s)
+	merc := ActHero{Level: 17, MercAlive: true, Potions: 6, Torso: true, RetreatOn: true}
+	if s := pal.Short(merc); len(s) != 1 || s[0].Code != "gate_level" {
+		t.Errorf("paladin at 17 with a merc (below the 18 gate): %v", s)
 	}
 }
 
@@ -55,7 +57,7 @@ func TestActGateUnknownNamesIt(t *testing.T) {
 	}
 }
 
-// Paladin 15/14 needs the retreat on; off, the gate falls to the safe number of the arena sweep. The Sorceress row (18 with
+// Paladin 18/18 needs the retreat on; off, the gate falls to the safe number of the arena sweep. The Sorceress row (18 with
 // or without a merc since 2026-12-04, owner decision, card sorcfireball) does not read the retreat; the caster archetype
 // row (any other caster) carries the same 18.
 func TestActGateRetreatAndSorceressLevels(t *testing.T) {
@@ -71,9 +73,11 @@ func TestActGateRetreatAndSorceressLevels(t *testing.T) {
 		retr  bool
 		ready bool
 	}{
-		{"paladin 15 retreat on", pal, 15, false, true, true},
-		{"paladin 14 merc retreat on", pal, 14, true, true, true},
-		{"paladin 15 retreat off", pal, 15, false, false, false},
+		{"paladin 17 retreat on", pal, 17, false, true, false},
+		{"paladin 18 retreat on", pal, 18, false, true, true},
+		{"paladin 17 merc retreat on", pal, 17, true, true, false},
+		{"paladin 18 merc retreat on", pal, 18, true, true, true},
+		{"paladin 18 retreat off", pal, 18, false, false, false},
 		{"paladin 20 merc retreat off", pal, 20, true, false, false},
 		{"paladin 21 retreat off", pal, 21, false, false, true},
 		{"sorceress 17 merc", sor, 17, true, false, false},
@@ -89,7 +93,7 @@ func TestActGateRetreatAndSorceressLevels(t *testing.T) {
 			t.Errorf("%s: ready %v want %v (%v)", c.name, got, c.ready, c.g.Short(h))
 		}
 	}
-	bad := ActGate{Level: 15, LevelMerc: 14, RequiresRetreat: true, NoRetreatLevel: 10, NoRetreatLevelMerc: 10}
+	bad := ActGate{Level: 18, LevelMerc: 18, RequiresRetreat: true, NoRetreatLevel: 10, NoRetreatLevelMerc: 10}
 	if bad.check("g", "x") == nil {
 		t.Error("a retreat row whose no-retreat level is below the retreat level must be rejected")
 	}
@@ -108,7 +112,24 @@ func TestActGateNecromancerProvisional(t *testing.T) {
 	}
 	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
 	sor, _ := ActGateFor(GateAndariel, "normal", "caster", "sorceress")
-	if pal.Provisional || sor.Provisional || pal.Level != 15 || sor.Level != 18 {
+	if pal.Provisional || sor.Provisional || pal.Level != 18 || sor.Level != 18 {
 		t.Fatalf("neighbour rows changed: %+v %+v", pal, sor)
+	}
+}
+
+// Card palgatefix (owner decision 2026-12-05): the Paladin class row is 18/18 and needs the retreat; the Sorceress stays 18;
+// the melee archetype every other melee class inherits stays 15/14 (two builds plus an archetype class).
+func TestActGatePaladin18AndMeleeArchetypeUnchanged(t *testing.T) {
+	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
+	sor, _ := ActGateFor(GateAndariel, "normal", "caster", "sorceress")
+	bar, _ := ActGateFor(GateAndariel, "normal", "melee", "barbarian")
+	if pal.Level != 18 || pal.LevelMerc != 18 || !pal.RequiresRetreat || pal.Potions != 6 || !pal.Torso || pal.NoRetreatLevel != 21 {
+		t.Errorf("paladin %+v", pal)
+	}
+	if sor.Level != 18 || sor.LevelMerc != 18 {
+		t.Errorf("sorceress %+v", sor)
+	}
+	if bar.Level != 15 || bar.LevelMerc != 14 || bar.RequiresRetreat {
+		t.Errorf("melee archetype (barbarian) %+v", bar)
 	}
 }
