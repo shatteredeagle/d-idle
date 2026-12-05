@@ -124,11 +124,11 @@ func (r *Runner) guardWorld(s *d2.Snapshot) *task.World {
 	return &w
 }
 
-// fillManaKit sets the three fields that let the road and tower kit scale the mana floor to the hero's pool (knob
-// route.manaKitFit; 0 leaves the flat count). Both World builders call it: the task World (fillRoute) decides the gate
+// fillManaKit sets the three fields that let the road and tower kit scale the mana floor to the hero's pool (graduated
+// 2026-12-04, knob route.manaKitFit deleted; a class with no percent keeps the flat count). Both World builders call it: the task World (fillRoute) decides the gate
 // and writes the log line, guardWorld serves the orders guard and the facts (probe docs/probes/mana-kit-fit-2026-12-04.md).
 func (r *Runner) fillManaKit(w *task.World, p *d2.Player) {
-	if r.e.Tune.Route.ManaKitFit == 0 || p == nil {
+	if p == nil {
 		return
 	}
 	// An unknown class has no row: the flat count stays (TraitsOf names the class elsewhere).
