@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/viewerfps2 <!--sg:agent/viewerfps2-->
 - Merge branch 'main' into kolbotlane2 <!--sg:agent/kolbotlane2-->
 - Merge branch 'main' into leakfast <!--sg:agent/leakfast-->
 - Merge branch 'main' into venuslab <!--sg:agent/venuslab-->
