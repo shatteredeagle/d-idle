@@ -231,14 +231,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4afcf399c 12-05 17:45 `Merge agent/slotest: Merge branch 'main' into slotest` (slotest)
+- ac11f40e4 12-05 17:44 `Merge branch 'main' into slotest` (-)
+- 9c5a3f099 12-05 17:42 `Merge origin/main into agent/slotest` (-)
 - 8276fb262 12-05 17:41 `Merge agent/viewerfps2: Merge remote-tracking branch 'origin/main' into agent/viewerfps2` (viewerfps2)
 - 1cd5772cc 12-05 17:37 `Merge remote-tracking branch 'origin/main' into agent/viewerfps2` (-)
+- bb48ef028 12-05 17:32 `Merge origin/main into agent/slotest` (-)
 - 5d0543fb8 12-05 17:24 `Merge agent/kolbotlane2: Merge branch 'main' into kolbotlane2` (kolbotlane2)
 - 821f85d1f 12-05 17:22 `Merge branch 'main' into kolbotlane2` (-)
 - 1e9108397 12-05 17:21 `Merge agent/leakfast: Merge branch 'main' into leakfast` (leakfast)
 - fbe54bcb8 12-05 17:20 `Merge branch 'main' into leakfast` (-)
-- 9d2f3cbb8 12-05 17:14 `Merge agent/venuslab: Merge branch 'main' into venuslab` (venuslab)
-- 00c4caed9 12-05 17:13 `Merge branch 'main' into venuslab` (-)
-- 3fa3f6e5b 12-05 17:03 `Merge agent/stalls: Merge branch 'main' into stalls` (stalls)
-- 18bcb6d89 12-05 17:02 `Merge branch 'main' into stalls` (-)
 <!-- statusgen:end -->
