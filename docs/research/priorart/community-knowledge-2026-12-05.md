@@ -41,7 +41,7 @@ Many pages were read through the fetch tool's page summarizer, not as raw HTML, 
 | A27 | Merc round up (search results only: Maxroll mercenary, Gamer Guides, PureDiablo) | mixed | On Normal a Desert mercenary has only three auras (Prayer, Defiance, Might); Act 2 is only reachable after Andariel, so before her the only choice is Act 1 | S for the aura line, I for the rest | merc |
 | A28 | Icy Veins Andariel (fetch refused; text seen in search summaries) | D2R | Normal level 12, 1,024 life; carry 3 to 5 antidotes and drink 1 or 2 on arrival; each gives roughly 30 s of poison resist | S snippet only | antidote kit |
 | A29 | Tom's Hardware archived Usenet thread, https://forums.tomshardware.com/threads/stuck-in-ce-mod-andariel-level.135276/ | old | Mentions a Catacombs 4 layout talk, a clockwise route, and grounding and antidote potions near a crowd; mixes mod content | I, not used for numbers | none |
-| A30 | Reddit through Arctic Shift | 2019 to 2025 | Section 5 | I | field experience |
+| A30 | Reddit through Arctic Shift (curl only) | 2021 | Section 5: sweep mostly failed (API timeouts); two quest bug threads read | I, U | field experience |
 
 ## 2. Andariel in Normal at low levels
 
@@ -50,7 +50,7 @@ Many pages were read through the fetch tool's page summarizer, not as raw HTML, 
 - Speedrun: clvl 12 (A7, S). Almar: 15 to 17 (A5, S) and "16 or higher" for a Necromancer, expect 17 to 20 (A4). Maxroll class guides put her inside the first Normal stage, headed "to clvl 13" for Paladin and Sorceress (A1, A2), after Countess runes; none says "clvl 13 is required" (I: roughly 12 to 15 is the implied range).
 - Our own repo already records a human kill at clvl 9 to 10 (user recalibration 2026-11-24, `internal/plandata/actgates.json` tags, S) and an SME floor of Paladin 8 to Countess, 18 to 20 for the plain attack Paladin (docs/decomp-queue.md:76, I).
 - Our gates today: Paladin 18 (21 without the staged retreat), Sorceress 18, Necromancer 18 (provisional), melee and summoner archetypes 15, 14 with a merc (V `internal/plandata/actgates.json`).
-- Conclusion: every community source is 1 to 6 levels below our gates. The community plays by hand (kites, drinks, retreats on sight); our gate is the point where an unattended kit survives, so a lower gate is not a contradiction, but it is a lever (section 7, idea 1).
+- Conclusion: every community source is 1 to 6 levels below our gates. The community plays by hand (kites, drinks, retreats on sight); our gate is the point where an unattended kit survives, so a lower gate is possible and is the biggest lever here (section 7, idea 1).
 
 ### 2.2 Tactics the community agrees on
 
@@ -135,7 +135,13 @@ I found no published XP per hour table for single Normal areas. The one forum an
 
 ## 5. Reddit (Arctic Shift only)
 
-REDDIT_PLACEHOLDER
+Method: the Arctic Shift API (`https://arctic-shift.photon-reddit.com/api/posts/search` with `subreddit`, `title`, `after`, `before`, `limit`, `fields`; `/api/comments/search?link_id=t3_<id>`), curl only, no browser, no mirror. Wide windows (a month or a year) returned "Timeout. Maybe slow down a bit" for r/diablo2 every time and for r/diablo2resurrected most of the time. Windows of 4 to 10 days with `fields=id,title,score,num_comments` worked for about two in five calls on r/diablo2resurrected for one stretch (2021-09-20 to 2021-10-08) and then failed continuously for the rest of the run, so the title scan of r/diablo2, r/diablo2resurrected and r/Diablo for "Andariel too hard", "how to kill Andariel with X" and Kolbot SoloPlay experience posts is NOT done. Status: U for everything Reddit below; treat this section as a failed sweep, not as evidence of absence.
+
+What I did read (S, anecdote level):
+- Posts of 2021-09 (D2R launch week): "Is my Andariel on normal bugged?", "Andariel bug?", a Hell level quest bug video and a party ad. The comments I read (thread ph859l) are about the once per difficulty quest bug (drop table kept after talking to Warriv and leaving), which matches Maxroll A11 and Almar A6 (S, one more source for the quest bug; it does not touch our gate).
+- No post I got was about low level survival, poison deaths or the pre boss room. The sample (3 to 5 threads) is too small to say anything about what players find hard.
+
+Follow up: rerun the sweep when the API answers (short windows, one call per 15 s, `fields` set, titles filtered by `kill|beat|hard|level|poison|die|too|help`), then read comments by `link_id`. This is cheap to repeat and is part of idea 1 (a source for the gate levels people report). I did not use Chrome, MCP or Redlib.
 
 ## 6. Contradictions with our data and assumptions
 
