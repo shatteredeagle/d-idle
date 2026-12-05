@@ -83,6 +83,15 @@
     "pass_rule": "kills reported per seed per arm; the pass is a kill; deaths and potions do not count against it (owner rule); judged by the runner (VOID versus FAIL per docs/official-rows.md)",
     "note": "Seeds 600-607 were never used before. A rerun after a fix is exploratory only."
   },
+  "manakitfit": {
+    "decided": "2026-12-04 (coordinator brief, committed before any run)",
+    "track": "criteria",
+    "seeds": [930, 931, 932, 933, 934, 935, 936, 937],
+    "build": "Sorceress",
+    "status": "pending",
+    "pass_rule": "enable criteria of dark-launch row route.manaKitFit: the knob 1 arm has no `route guard: blocked monastery (N mana potions` line, no death, no new hard invariant breach, writes after start 0, same 8 seeds as the knob 0 arm",
+    "note": "Criteria run, not a release claim and not part of the 10-seed rule. Evidence: docs/probes/mana-kit-fit-2026-12-04.md"
+  },
   "results": [
     {
       "date": "2026-12-03",

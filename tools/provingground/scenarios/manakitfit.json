@@ -1,0 +1,84 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "route.manakitfit-sorc",
+   "title": "Sorceress clvl 16 with one mana potion and no gold walks toward the Monastery road: the mana kit guard must not close it (knob route.manaKitFit)",
+   "kind": "e2e",
+   "tier": "full",
+   "covers": [
+    "travel.area-transition"
+   ],
+   "touches": [
+    "internal/task/route.go",
+    "internal/bot/routeguard.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     930,
+     931,
+     932,
+     933,
+     934,
+     935,
+     936,
+     937
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "level": 16,
+    "gold": 0,
+    "items": [
+     {
+      "code": "hp1",
+      "count": 4
+     },
+     {
+      "code": "mp1",
+      "count": 1
+     }
+    ],
+    "belt": [
+     "hp1",
+     "hp1",
+     "hp1",
+     "hp1"
+    ]
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 120,
+    "wall_min": 120
+   },
+   "provenance": "CHEATED setup (card dlmana2): level 16, 0 gold, 4 healing potions in the belt and exactly 1 Minor Mana Potion by SETUP verbs, town start; nothing is written after the start. Mechanics of the route guard only, never evidence for pace or balance. Two arms by D2SCEN_KNOBS route.manaKitFit=0 and =1, same seeds.",
+   "notes": "Enable criteria of dark-launch row route.manaKitFit (data/darklaunch/route.manaKitFit.json). The knob 0 arm is the control: the flat count of 2 blocks the road with 1 potion (expected RED on the guard line). U: max mana of a banked level 16 Sorceress is read from the log (the research doc says 65 at clvl 16).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death on a guarded transit in the window"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "route guard: blocked monastery \\(\\d+ mana potions",
+     "max": 0,
+     "why": "the enable criterion: no mana-kit block of the Monastery road at 65 max mana (the knob 0 arm is expected to fail this one)"
+    }
+   ]
+  }
+ ]
+}
