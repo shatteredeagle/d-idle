@@ -58,6 +58,15 @@ func AntidoteNeeded(d d2.Difficulty, h HellCtx) bool {
 	return d == d2.Hell && h.Poisoned && h.Antidotes > 0 && h.PoisonRes < AntidoteResist
 }
 
+// AntidoteNeededOn is AntidoteNeeded plus Normal when normal is set (knob combat.antidoteNormal, card antidotestack):
+// the same poisoned, antidote-in-hand, resist-below-the-line test. Nightmare stays without it.
+func AntidoteNeededOn(d d2.Difficulty, h HellCtx, normal bool) bool {
+	if d == d2.Normal && normal {
+		return h.Poisoned && h.Antidotes > 0 && h.PoisonRes < AntidoteResist
+	}
+	return AntidoteNeeded(d, h)
+}
+
 // AntidotesToCarry is the stock to buy: MinAntidotes in Hell when poison resist is low, else 0.
 func AntidotesToCarry(d d2.Difficulty, poisonRes int) int {
 	if d == d2.Hell && poisonRes < AntidoteResist {
