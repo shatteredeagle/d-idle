@@ -1,6 +1,6 @@
 # Paladin damage experiment, 2026-12-04
 
-> status: measured (card `palexp`, TASK-1750; owner go 2026-12-04, popup "fix the arena mana first, then run all arms"). Arena rows are CHEATED/IMPOSSIBLE setup: mechanics and direction only, never balance evidence (`docs/probes/test-characters.md`). Source plan: [paladin-skill-usage-audit-2026-12-04.md](../research/paladin-skill-usage-audit-2026-12-04.md) section 7.
+> status: measured (card `palexp`, TASK-1750; owner go 2026-12-04, popup "fix the arena mana first, then run all arms"). Arena rows are CHEATED/IMPOSSIBLE setup: mechanics and direction only, never balance evidence (`docs/probes/test-characters.md`). Source plan (on branch `agent/palskill` until it merges): [paladin-skill-usage-audit-2026-12-04.md](../research/paladin-skill-usage-audit-2026-12-04.md) section 7.
 
 Tags: **V** read from a run log, ledger or report of this experiment; **I** my arithmetic; **U** not known.
 
@@ -39,7 +39,7 @@ Not fixed, same cause (U, offered as a follow-up): max life has no per-level gai
 3. Hero entry state: Paladin clvl 14, default table `paladin_normal30_v2` (arms A, A2, C) or the opt-in variant of the arm, fresh from town, gold 5000, Rogue merc clvl 14, quests and waypoints by SETUP words, max mana fixed, full life and mana after the points and the gear.
 4. Gear and supply: `Paladin/T10` worn set read back before the start, belt 4 healing, pack 8 healing and 6 mana potions, 4 antidotes, 3 portal scrolls.
 5. Seeds 620 to 627, registered in `data/seeds/heldout.json` as `boss_behaviour_3` before any measured run (commit before the first cell); one attempt per seed per arm; n = 8 per arm. Same-seed pairs share only the map (`seed-determinism-and-twin-2026-12-04.md`), which is why the A/A is there.
-6. One bot binary (this branch), one lab engine (the Mac lab native build), behaviour on the main default (`boss.behaviour 1`, `boss.holdRings 1`: the stairs-room staging is on main). The arms differ in one factor each:
+6. One bot binary and one lab engine (the Mac lab native build) for all 48 cells. IMPORTANT, the tree that ran: this branch's commits on top of `agent/bossbehaviour` tip e3bc98c17 (stairs-room staging, `boss.holdRings` default 1, `boss.behaviour` 1) and the palskill audit, because that branch was not on main yet; main's own boss behaviour is the same without the stairs-room ring clear. The branch as committed here is rebased onto main without those two branches (same palexp code, merged with the arenagates life fill, `fillAgain`, which now also fills mana after my max write). So the numbers hold for stairs-room staging on; they were not rerun on plain main. The arms differ in one factor each:
    - A, A2: none.
    - B: `-build paladin_v2_sac` (same rows as the default table, combat line `palsac`: profile without `avoid: Sacrifice`, `lifePrice: Sacrifice`, band `[Sacrifice, Zeal, Attack]` from clvl 12).
    - C: `-knob combat.holyFireMinMonsters=6` (default 3). Might is already the aura for a single boss in every arm (V: no aura change inside the fight in the audit's clips), so "Might pinned for bosses" is the existing ladder with this threshold.
