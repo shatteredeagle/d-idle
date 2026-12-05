@@ -1,0 +1,32 @@
+---
+id: TASK-2088
+title: 'structnames: MonStats, Skills, Missiles, DifficultyLevels field names and offsets from D2MOO'
+status: To Do
+assignee:
+  - credit-runner
+created_date: '2026-12-05T18:30:00Z'
+updated_date: '2026-12-05T18:30:00Z'
+labels:
+  - research
+  - chore
+dependencies: []
+priority: medium
+ordinal: 2088000
+card: "structnames"
+owns:
+  - "docs/research/data/d2moo-struct-names.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: table, offsets checked against two d2-recon rows.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 MonStats, Skills, Missiles, DifficultyLevels field names and offsets from D2MOO
+- [ ] #2 table, offsets checked against two d2-recon rows
+<!-- AC:END -->

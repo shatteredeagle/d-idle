@@ -10,7 +10,7 @@
 3. One **conflict with our audit**: all three sources say FUN_005ded40 is a WALK with path type 13, our audit text says the charge is a run (question a). Either the emulator's act label 6 means something else or the audit text is loose. A five line disassembly settles it.
 4. Question f is closed from three sides, and the 400 and 200 case we called not understood is explained: attacker is a prime evil, defender carries the revive flag.
 5. A **symbol map import is worth one tooling card** (2081), as a derived address to name table with a licence line, not a copy of the sources.
-6. Ten resources are ranked in section 5, each with a proposed To Do card (ids 2081 to 2090, files in `backlog/tasks/`).
+6. Ten resources are ranked in section 5, each with a proposed To Do card, plus five fidelity closing cards (ids 2081 to 2095, files in `backlog/tasks/`).
 
 ## 1. Projects found
 
@@ -92,7 +92,7 @@ Is an import worth a tooling card? Yes, small: card 2081 builds `docs/research/d
 ### a. Arach: charge, Spider Lay
 
 - Spider Lay target. V. Arach step 8 calls the skill use with no unit and no point: D2MOO `AI/AiThink.cpp:2799-2805` (`UseSkill(..., nSkill[0], 0, 0, 0)`), d2-recon `docs/specs/monsters/ai/catalogue.md:889` ("SpiderLay, no target", row R26). Matches our game.exe finding (41 of 1,500). Redivivus has the same function at `Source/D2Game/Monster/Ai/AI.cpp:2442`.
-- Charge. All three say the approach is `WalkToTargetWithPathType13`: it sets a path override of 13 (D2MOO `PATHTYPE_TOWARD_FINISH`, `D2Common/include/Path/Path.h:32`) and then moves with mode WALK (D2MOO `AI/AiTactics.cpp:408-417`, Redivivus `Monster/Ai/AiTactics.cpp:845-849`, d2-recon symbol `MonAiWalkToUnitType13`, catalogue `Walk13`). Nothing in the three makes it a run. Our audit says "charge is a run (FUN_005ded40)" with 723 of 3,000 differing at act 6. Reading: the emulator oracle may print act 6 for a mode change that starts as walk and is promoted by the velocity override, or the audit wording is loose. I cannot decide from sources. Proposed check (card 2084): disassemble 0x005DED40 and its callee for the mode argument; run the existing Arach cases and print the mode requested. Until then the fork branch `didle/monfid1-arach` that sets `MonAct::run` should be re read: external text says the head's "walk + state 2" is closer than "run" (I, U on the bytes).
+- Charge. All three say the approach is `WalkToTargetWithPathType13`: it sets a path override of 13 (D2MOO `PATHTYPE_TOWARD_FINISH`, `D2Common/include/Path/Path.h:32`) and then moves with mode WALK (D2MOO `AI/AiTactics.cpp:408-417`, Redivivus `Monster/Ai/AiTactics.cpp:845-849`, d2-recon symbol `MonAiWalkToUnitType13`, catalogue `Walk13`). Nothing in the three makes it a run. Our audit says "charge is a run (FUN_005ded40)" with 723 of 3,000 differing at act 6. Reading: the emulator oracle may print act 6 for a mode change that starts as walk and is promoted by the velocity override, or the audit wording is loose. I cannot decide from sources. Proposed check (card 2091): disassemble 0x005DED40 and its callee for the mode argument; run the existing Arach cases and print the mode requested. Until then the fork branch `didle/monfid1-arach` that sets `MonAct::run` should be re read: external text says the head's "walk + state 2" is closer than "run" (I, U on the bytes).
 - Also from the sources (I): retreat after a lay uses `StepAway(t, 8, 0)` and stops above 75 percent life (d2-recon R26 steps 2 and 9). That may be the 101 residual "back-off that cannot set off": check step 2's `v14` state against the head.
 
 ### b. El drain types, stat ids, units
@@ -110,11 +110,11 @@ V. Poison El rows: stat 57 = 10 times min, stat 58 = 10 times max, stat 59 = 2 t
 
 ### d. Fetish one extra back-off
 
-Reference sequence, V (two sources): state 1 turns to state 2 on `loop > aip(3)` and life above `aip(4)`; in that same think it makes ONE escape call with distance 14 and path override 2, velocity 50, then returns (D2MOO `AiThink.cpp:3380-3390`, Redivivus `AI.cpp:2944` onward). In state 2 with the target within 12 it asks again each think and resets to state 0 when the ask fails. d2-recon R30 and machinery T30 agree. d2d asks one more than game.exe in 14 of 3,000 cases; the likely extra ask is a second call at the state change or one on the first state 2 think (I). Card 2088 compares the d2d think line by line with this text.
+Reference sequence, V (two sources): state 1 turns to state 2 on `loop > aip(3)` and life above `aip(4)`; in that same think it makes ONE escape call with distance 14 and path override 2, velocity 50, then returns (D2MOO `AiThink.cpp:3380-3390`, Redivivus `AI.cpp:2944` onward). In state 2 with the target within 12 it asks again each think and resets to state 0 when the ask fails. d2-recon R30 and machinery T30 agree. d2d asks one more than game.exe in 14 of 3,000 cases; the likely extra ask is a second call at the state change or one on the first state 2 think (I). Card 2094 compares the d2d think line by line with this text.
 
 ### e. Spray sequence length, SQ against SC
 
-Lead, I. d2-recon `anim/timing.md` section G (lines 450-510) documents the monster sequence mode (14): its length comes from the MonSeq rows (`frames` equal row count, length shifted 8), the position advances one step per frame from the sequence record not from animdata, and the end test is `+0x48 < 1`; a non sequence mode ends on `+0x48 <= +0x44 + (i16)+0x4C` (F2, `timing.md:420-422`, [C] over 1,453 advances). D2MOO shows two different start and update functions (`MonsterMode.cpp:1617-1660` for SQ, `1262-1380` for SC) and the sequence update ends at the frame cycle before it runs the action. A one frame difference between SQ and SC therefore has two plausible causes: the end predicate, or the row count off by one (G1 note: loading adds 1 per row to length and frames). It does not decide 19 against 18 by itself. Card 2087: compute the SQ end tick from the AndrialSpray MonSeq rows with the d2-recon formulas and compare with the 215 of 226 windows.
+Lead, I. d2-recon `anim/timing.md` section G (lines 450-510) documents the monster sequence mode (14): its length comes from the MonSeq rows (`frames` equal row count, length shifted 8), the position advances one step per frame from the sequence record not from animdata, and the end test is `+0x48 < 1`; a non sequence mode ends on `+0x48 <= +0x44 + (i16)+0x4C` (F2, `timing.md:420-422`, [C] over 1,453 advances). D2MOO shows two different start and update functions (`MonsterMode.cpp:1617-1660` for SQ, `1262-1380` for SC) and the sequence update ends at the frame cycle before it runs the action. A one frame difference between SQ and SC therefore has two plausible causes: the end predicate, or the row count off by one (G1 note: loading adds 1 per row to length and frames). It does not decide 19 against 18 by itself. Card 2095: compute the SQ end tick from the AndrialSpray MonSeq rows with the d2-recon formulas and compare with the 215 of 226 windows.
 
 ### f. Boss row damage percent (FUN_0057c060)
 
@@ -122,11 +122,11 @@ V, closed. The function is the damage percent applied to the five damage rows: 1
 
 ### g. Vampire think
 
-Reference text, S for the mismatch. Full body in D2MOO `AiThink.cpp:2901-3050` and Redivivus `AI.cpp:2617-2750`. Facts that bear on "7 casts where game.exe's slot is 0, 1 or 2 and d2d's 3": skill flags come from `aip(5)` (bit 1 = slot 0 or 3, bit 2 = slot 1, bit 4 = slot 2); the slot 0 against slot 3 choice is a 50 percent seed roll in four places; the cast target is the nearest hostile found by `FindTargetAndDistance` (not always the think target) and only within 20; slots 1 and 2 are gated by a cooldown counter set to 11 after a cast and by `aip(4)`; below 33 percent life it enters state 2 and flees with a run bonus capped 0 to 120. The draw order matters for seeds: a mismatch of the first 30 percent roll against the `aip(1)` roll order would show as slot differences. Card 2088 lists the compare points. d2-recon catalogue R28 only points to machinery T28 (not read here).
+Reference text, S for the mismatch. Full body in D2MOO `AiThink.cpp:2901-3050` and Redivivus `AI.cpp:2617-2750`. Facts that bear on "7 casts where game.exe's slot is 0, 1 or 2 and d2d's 3": skill flags come from `aip(5)` (bit 1 = slot 0 or 3, bit 2 = slot 1, bit 4 = slot 2); the slot 0 against slot 3 choice is a 50 percent seed roll in four places; the cast target is the nearest hostile found by `FindTargetAndDistance` (not always the think target) and only within 20; slots 1 and 2 are gated by a cooldown counter set to 11 after a cast and by `aip(4)`; below 33 percent life it enters state 2 and flees with a run bonus capped 0 to 120. The draw order matters for seeds: a mismatch of the first 30 percent roll against the `aip(1)` roll order would show as slot differences. Card 2094 lists the compare points. d2-recon catalogue R28 only points to machinery T28 (not read here).
 
 ### h. Regeneration while the hero is away
 
-V, closed. Rooms leave play and their monsters are stored with life and max life and the game frame. On the next entry (restore) the life is kept only when fewer than 7,500 frames (5 minutes at 25 per second) passed; otherwise life is set to max (Redivivus `Source/D2Game/Unit/SUnitInactive.cpp:797`, D2MOO `UNIT/SUnitInactive.cpp:196-205`, d2-recon `docs/specs/drlg/lifecycle.md:100`, [C] run:2026-10-17-lifecycle). No regeneration tick runs while stored. The regen stat itself: maximum life shifted 8 times `DamageRegen` right 12 (D2MOO `MONSTER/Monster.cpp:236`, d2-recon `monsters/stats.md:245`), zero when hp times DamageRegen is under 16 (B8), and the regen event is armed on the first damage (D2MOO `SUnitDmg.cpp:1396-1402`) and re arms itself each frame until life is full (`MonsterMode.cpp:589-690`). The d2mods guide agrees: DamageRegen is per frame, `(REGEN x HP) / 4096` (V, fetched, https://www.d2mods.info/forum/kb/viewarticle?a=360). Action for d2d: the head must restore full life after 7,500 frames away and keep stored life below that (compare `rules` room restore); card 2085.
+V, closed. Rooms leave play and their monsters are stored with life and max life and the game frame. On the next entry (restore) the life is kept only when fewer than 7,500 frames (5 minutes at 25 per second) passed; otherwise life is set to max (Redivivus `Source/D2Game/Unit/SUnitInactive.cpp:797`, D2MOO `UNIT/SUnitInactive.cpp:196-205`, d2-recon `docs/specs/drlg/lifecycle.md:100`, [C] run:2026-10-17-lifecycle). No regeneration tick runs while stored. The regen stat itself: maximum life shifted 8 times `DamageRegen` right 12 (D2MOO `MONSTER/Monster.cpp:236`, d2-recon `monsters/stats.md:245`), zero when hp times DamageRegen is under 16 (B8), and the regen event is armed on the first damage (D2MOO `SUnitDmg.cpp:1396-1402`) and re arms itself each frame until life is full (`MonsterMode.cpp:589-690`). The d2mods guide agrees: DamageRegen is per frame, `(REGEN x HP) / 4096` (V, fetched, https://www.d2mods.info/forum/kb/viewarticle?a=360). Action for d2d: the head must restore full life after 7,500 frames away and keep stored life below that (compare `rules` room restore); card 2092.
 
 ### i. Symbol map
 
@@ -134,7 +134,7 @@ See section 2. The import card is 2081.
 
 ### Other columns the audits flagged unknown
 
-- `aip1` to `aip5`: the d2mods guide only says "parameters in percent to the AI code" (V). The real meanings are per AI: D2MOO has 111 named enums (`AiThink.cpp`, grep `enum D2C_.*AIParams`, e.g. Arach at 2688, Fetish 3312, Vampire 2890) and d2-recon's catalogue gives a table for each row ("aip(1) in melee range chance of A1", R26). Card 2086 imports them as a table.
+- `aip1` to `aip5`: the d2mods guide only says "parameters in percent to the AI code" (V). The real meanings are per AI: D2MOO has 111 named enums (`AiThink.cpp`, grep `enum D2C_.*AIParams`, e.g. Arach at 2688, Fetish 3312, Vampire 2890) and d2-recon's catalogue gives a table for each row ("aip(1) in melee range chance of A1", R26). Card 2083 imports them as a table.
 - `El` types: names are in `D2Common/include/D2Combat.h:13-26` (none, fire, ltng, magic, cold, pois, life, mana, stamina, stun, rand, burn, freeze).
 - `DamageRegen`: see h. `srvmissile`: D2MOO reads `wSrvMissileA`, `B` of the skill row (e.g. `SKILLS/SkillAma.cpp:519-523`), the d2mods guide does not mention the column (V). Side parts "side part units": points in the stat, 256ths in the roll, as in b.
 
@@ -148,31 +148,36 @@ Score is the number of questions a to i the resource helps with (answered or lea
 | 2 | Redivivus (MIT) | a to i (9) | the real 1.14d bodies in C++, names for all 68 addresses | 2081 |
 | 3 | D2MOO (MIT) | a to d, f to i (8) | readable bodies, 1.14d address on 5,802 functions, 111 aip enums, struct layouts | 2083 |
 | 4 | d2mods MonStats guide (Nefarius) | b, c partial, h (3) | column meanings, DamageRegen formula; secondary for 1.14d | 2084 |
-| 5 | libd2 (Zig) | lead for pack and population work, item and drlg oracle | independent clean room implementation of drlg, items, pathfinding; no monster AI | 2085 |
-| 6 | d2-recon `docs/findings` and `experiments.md` run records | a, e, g leads | the checking runs (command lines, logs) we can repeat | 2086 |
-| 7 | Redivivus `.cpp.map` call graphs (`calledFunctions`) | i, plus hooks | a call graph for free to find callers, saves our `skdef_callers.py` runs | 2087 |
-| 8 | D2MOO `D2Common` structs and `D2DataTbls.h` | f, columns | column order and field names of MonStats, Skills, Missiles, DifficultyLevels | 2088 |
+| 5 | libd2 (Zig) | none directly; population and drlg oracle | independent clean room drlg, items, pathfinding; no monster AI | 2085 |
+| 6 | d2-recon `docs/findings` run records | a, e, g leads | the checking runs (command lines, logs) we can repeat | 2086 |
+| 7 | Redivivus `.cpp.map` call graphs (`calledFunctions`) | i, callers | a call graph, replaces our `skdef_callers.py` style runs | 2087 |
+| 8 | D2MOO `D2Common` structs and `D2DataTbls.h` | f, column names | field names and order of MonStats, Skills, Missiles, DifficultyLevels | 2088 |
 | 9 | pvpgn/d2gs109 and jaenster/d2-dedicated-server | none for AI | confirms the server runs Blizzard's own DLL, so no re implemented AI exists there; the dedicated server could be a headless oracle host | 2089 |
 | 10 | .d2s parsers (nokka/d2s, D2SLib) and StormLib | tooling | saves and MPQ for our snapshot tools; not fidelity | 2090 |
 
-### Proposed cards (To Do, ids 2081 to 2090, reserved range 2080 to 2099)
+### Proposed cards (To Do, reserved range 2080 to 2099)
 
-Files were written under `backlog/tasks/` in the same branch, each with `owns:` on separate new files only, `exclusive: []`, no ADR or glossary touched. Summary:
+Files are in `backlog/tasks/` in this branch: `owns:` lists new files only, `exclusive: []`, no ADR or glossary touched. Card 2080 is this research.
 
 | id | card | owns | work | done when |
 |---|---|---|---|---|
-| 2081 | symbolmap | `tools/research/build_symbol_map.py`, `docs/research/data/d2-symbols-1.14d.tsv` | script that joins Redivivus maps, d2-recon csv and D2MOO comments by address; attribution header | table covers the 68 FUN_ addresses of the audits, disagreements listed, `check.py` clean |
-| 2082 | reconintake | `docs/research/priorart/recon-intake.md` | read d2-recon missiles, anim and monsters/ai machinery for L6, L7, L12 questions; one table per layer with our open item | each rank 5 to 8 item of the open items doc has a source line or "none" |
-| 2083 | d2mooaip | `docs/research/data/aip-meanings-1.14d.tsv` | 111 AI enums as table (AI id, slot, name) cross checked with d2-recon R rows | table and 10 sampled rows verified against d2-recon |
-| 2084 | arachwalk | `docs/research/priorart/arach-walk-check.md` | disassemble 0x005DED40, replay Arach with mode logged, settle run or walk | result line says which, fork branch note |
-| 2085 | inactiverestore | `docs/research/priorart/room-restore-reference.md` | restore rule (7,500 frames, life kept) against d2d room restore | deviation yes or no with test input |
-| 2086 | elreference | `docs/research/priorart/el-rows-reference.md` | formulas of section 4 b, c as an oracle spec for `mf2a_el.py` (inputs, outputs, units) | spec reviewed by the emulator owner |
+| 2081 | symbolmap | `tools/research/build_symbol_map.py`, `docs/research/data/d2-symbols-1.14d.tsv` | join Redivivus maps, d2-recon csv and D2MOO comments by address, attribution header, no code | covers the 68 FUN_ addresses, disagreements listed |
+| 2082 | reconintake | `docs/research/priorart/recon-intake.md` | read d2-recon missiles, anim, monsters/ai machinery for L6, L7, L12 | each rank 5 to 8 item of the open items doc has a source line or "none" |
+| 2083 | d2mooaip | `docs/research/data/aip-meanings-1.14d.tsv` | the 111 AI enums as table, cross checked with d2-recon rows | 10 sampled rows verified |
+| 2084 | monguide | `docs/research/data/monstats-columns-d2mods.md` | column meanings from the d2mods guide for the columns our audits flagged | each flagged column has text or "absent" |
+| 2085 | libd2probe | `docs/research/priorart/libd2-probe.md` | read libd2 drlg and monpop packages as an oracle for population (MA04, MA05) | one verdict per Act 2 level id 41 to 74 question |
+| 2086 | reconruns | `docs/research/priorart/recon-runs.md` | list d2-recon run records for Arach, Fetish, Vampire, sequences that we can repeat | table with command, log, our counterpart |
 | 2087 | calledgraph | `tools/research/callers_from_map.py` | query tool over `.cpp.map` `calledFunctions` | answers "who calls FUN_x" for the 68 addresses |
-| 2088 | thinkcompare | `docs/research/priorart/fetish-vampire-compare.md` | line compare d2d Fetish and Vampire against the reference text (g, d) | mismatch cases classified |
-| 2089 | seqend | `docs/research/priorart/sq-end-tick.md` | compute SQ end tick from MonSeq rows with d2-recon G formulas | matches or explains 19 against 18 |
-| 2090 | savetools | `docs/research/priorart/save-and-mpq-tools.md` | choose one d2s parser and StormLib use for snapshot tools | recommendation with licence |
+| 2088 | structnames | `docs/research/data/d2moo-struct-names.md` | MonStats, Skills, Missiles, DifficultyLevels field names and offsets from D2MOO | table, offsets checked against two d2-recon rows |
+| 2089 | serverhost | `docs/research/priorart/dedicated-server-oracle.md` | assess jaenster/d2-dedicated-server as a headless game host (no run) | go or no go with limits |
+| 2090 | savetools | `docs/research/priorart/save-and-mpq-tools.md` | choose one d2s parser and StormLib use | recommendation with licence |
+| 2091 | arachwalk | `docs/research/priorart/arach-walk-check.md` | disassemble 0x005DED40, replay Arach with the mode logged | result says run or walk |
+| 2092 | inactiverestore | `docs/research/priorart/room-restore-reference.md` | restore rule (7,500 frames) against the d2d room restore | deviation yes or no with test input |
+| 2093 | elreference | `docs/research/priorart/el-rows-reference.md` | formulas of section 4 b, c as an oracle spec for `mf2a_el.py` | reviewed by the emulator owner |
+| 2094 | thinkcompare | `docs/research/priorart/fetish-vampire-compare.md` | line compare of d2d Fetish and Vampire with the reference text | mismatch cases classified |
+| 2095 | seqend | `docs/research/priorart/sq-end-tick.md` | SQ end tick from MonSeq rows with d2-recon G formulas | explains or refutes 19 against 18 |
 
-Order: 2081, 2084, 2086, 2088, 2089, 2085 first (they close open fidelity items); 2082 and 2083 next; 2087 and 2090 are convenience.
+Order: 2091, 2093, 2094, 2095, 2092, 2081 first (they close open fidelity items); 2082 and 2086 next; the rest are convenience.
 
 ## 6. Dead ends and limits
 
@@ -181,4 +186,4 @@ Order: 2081, 2084, 2086, 2088, 2089, 2085 first (they close open fidelity items)
 - Phrozen Keep forum pages were not fetched (not reachable by search); the d2mods guide (same community) was.
 - I did not read libd2 sources, d2-web or OpenDiablo2 bodies, only metadata (S).
 - D2MOO is 1.10f: where 1.14d changed behaviour (e.g. the unified Game.exe), D2MOO bodies can be stale. Where D2MOO and Redivivus agree and d2-recon logged runs, the confidence is high; D2MOO alone is S.
-- Our emulator runs remain the authority on conflict with these texts (rule in the open items doc): section 4 a is such a conflict and is parked in card 2084.
+- Our emulator runs remain the authority on conflict with these texts (rule in the open items doc): section 4 a is such a conflict and is parked in card 2091.

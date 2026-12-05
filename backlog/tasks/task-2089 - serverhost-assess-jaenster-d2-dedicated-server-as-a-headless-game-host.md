@@ -1,0 +1,32 @@
+---
+id: TASK-2089
+title: 'serverhost: assess jaenster/d2-dedicated-server as a headless game host (no run)'
+status: To Do
+assignee:
+  - credit-runner
+created_date: '2026-12-05T18:30:00Z'
+updated_date: '2026-12-05T18:30:00Z'
+labels:
+  - research
+  - chore
+dependencies: []
+priority: medium
+ordinal: 2089000
+card: "serverhost"
+owns:
+  - "docs/research/priorart/dedicated-server-oracle.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: proposed by docs/research/priorart/engine-knowledge-2026-12-05.md (card priorartengine). Done when: go or no go with limits.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 assess jaenster/d2-dedicated-server as a headless game host (no run)
+- [ ] #2 go or no go with limits
+<!-- AC:END -->
