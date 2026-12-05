@@ -1,5 +1,5 @@
 ---
-id: TASK-1730
+id: TASK-1741
 title: 'palskill: Paladin skill usage audit (left and right skill, auras, Zeal, build)'
 status: Verify
 assignee:
