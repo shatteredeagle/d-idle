@@ -28,7 +28,7 @@ func TestGearTierTablesLoad(t *testing.T) {
 			}
 		}
 	}
-	if _, err := LoadGearTierFile("Necromancer"); err == nil || !strings.Contains(err.Error(), "Necromancer") {
+	if _, err := LoadGearTierFile("Druid"); err == nil || !strings.Contains(err.Error(), "Druid") {
 		t.Errorf("a class without a table must name it: %v", err)
 	}
 }

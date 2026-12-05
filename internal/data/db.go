@@ -108,6 +108,7 @@ func buildDB(s *sources) (*DB, error) {
 		return nil, err
 	}
 	db.Skills = loadSkills(t, s.table("skilldesc"))
+	linkMonsterShooters(db.Monsters, db.Skills)
 	if t, err = need("charstats"); err != nil {
 		return nil, err
 	}
