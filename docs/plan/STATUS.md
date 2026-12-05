@@ -208,6 +208,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 218eb26bb 12-04 21:22 `Merge agent/necrotiers: Merge remote-tracking branch 'origin/main' into agent/necrotiers` (necrotiers)
+- 485be65ee 12-04 21:17 `Merge remote-tracking branch 'origin/main' into agent/necrotiers` (-)
 - 5e1763667 12-04 21:12 `Merge agent/monrange: Merge remote-tracking branch 'origin/main' into agent/monrange` (monrange)
 - 4165173d4 12-04 21:08 `Merge remote-tracking branch 'origin/main' into agent/monrange` (-)
 - 72dd2b112 12-04 20:49 `Merge agent/dlcheck: Merge branch 'main' into dlcheck` (dlcheck)
@@ -216,6 +218,4 @@
 - a739acb55 12-04 19:19 `Merge agent/fidstatic: Merge remote-tracking branch 'origin/main' into agent/fidstatic` (fidstatic)
 - 30810848c 12-04 19:15 `Merge remote-tracking branch 'origin/main' into agent/fidstatic` (-)
 - cb97e2730 12-04 19:15 `Merge agent/necroready: Merge remote-tracking branch 'origin/main' into agent/necroready` (necroready)
-- 2fd0bef4d 12-04 19:14 `Merge remote-tracking branch 'origin/main' into agent/monrange` (-)
-- 752336a47 12-04 19:10 `Merge remote-tracking branch 'origin/main' into agent/necroready` (-)
 <!-- statusgen:end -->
