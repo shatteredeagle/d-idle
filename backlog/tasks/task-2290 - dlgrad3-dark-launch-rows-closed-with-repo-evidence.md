@@ -18,13 +18,11 @@ branch: agent/dlgrad3
 lane: now
 verified: offline
 evidence: "Ledger runtime state (loot.rulesEngine closed clean 2026-11-28, value 1 equals the code default); docs/probes/paladin-gate-confirm-2026-12-05.md and paladin-damage-experiment-2026-12-04.md (boss.retreat: shipped default is the encounter rows, knob 1 is the arena lever); docs/probes/gradwave-2026-11-29.md and darklaunch-ready-combat-2026-12-03.md (the other enabled rows are HOLD with named missing proof)."
-result: "Dark coordinator rows 6 to 4: loot.rulesEngine synced to enabled (the closed-clean line report.py asked for), boss.retreat by_design (owner decision 2026-12-03, no behaviour change, [dark-launch] tag dropped from the knob text), merc.rehireRatio and bot.savePointInPlace review dates extended with a reason; cap 6 to 5. Not closed: antidoteNormal, respec.driver, the savePoint owner rows (no proof, owner gates); enabled rows arbiterControl, arbiterFamilies, checkpointEnable, standOK, missileDodge, stepExec, advisor stay (named missing proof in the probes above). No code default changed."
+result: "Dark coordinator rows 6 to 4: loot.rulesEngine synced to enabled (the closed-clean line report.py asked for), boss.retreat by_design (owner decision 2026-12-03, no behaviour change, [dark-launch] tag dropped from the knob text), merc.rehireRatio and bot.savePointInPlace left (the rule allows no review extension past 3 days: due 2026-12-05 and 12-06, they need a decision or a flip then); cap 6 to 5. Not closed: antidoteNormal, respec.driver, the savePoint owner rows (no proof, owner gates); enabled rows arbiterControl, arbiterFamilies, checkpointEnable, standOK, missileDodge, stepExec, advisor stay (named missing proof in the probes above). No code default changed."
 controls: "no behaviour change; rollback is a revert of the data files."
 owns:
   - "data/darklaunch/loot.rulesEngine.json"
   - "data/darklaunch/boss.retreat.json"
-  - "data/darklaunch/merc.rehireRatio.json"
-  - "data/darklaunch/bot.savePointInPlace.json"
   - "data/darklaunch-cap.json"
   - "internal/env/tuning_boss.go"
   - "docs/knobs.md"
