@@ -202,3 +202,29 @@ func TestHandSkillsSetupAndValidation(t *testing.T) {
 		}
 	}
 }
+
+// pre.kit_extra comes after the tier's own kit, inside the gear plan (the pack clear comes first and would wipe plain items).
+func TestKitExtraAfterTheKit(t *testing.T) {
+	s := Scenario{ID: "t.kit", Pre: Pre{HeroProfile: HeroPlayed, GearTier: "Paladin/T18", Level: 18, KitExtra: []Item{{Code: "hp1", Count: 2}}}}
+	su, err := BuildSetup(s, "Paladin", 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var extra, kitIdx, clearIdx int = 0, -1, -1
+	for i, sd := range su.Seeds {
+		if sd.Kind == SeedClear {
+			clearIdx = i
+		}
+		if sd.Kind == SeedKit && sd.Code == "hp1" {
+			extra++
+			kitIdx = i
+		}
+	}
+	if extra != 2 || clearIdx != 0 || kitIdx < clearIdx || kitIdx != len(su.Seeds)-1 {
+		t.Errorf("seeds %+v", su.Seeds)
+	}
+	bad := Scenario{ID: "t.kit2", Pre: Pre{HeroProfile: HeroPlayed, KitExtra: []Item{{Code: "hp1", Count: 1}}}}
+	if _, err := BuildSetup(bad, "Paladin", 1); err == nil || !strings.Contains(err.Error(), "gear_tier") {
+		t.Errorf("kit_extra without a tier: %v", err)
+	}
+}

@@ -325,7 +325,7 @@ func TestApplySeedsGearTierClearsThePackFirst(t *testing.T) {
 		t.Run(class, func(t *testing.T) {
 			dir := t.TempDir()
 			g := &fakeGame{}
-			s := seedScenario(class, scenario.Pre{GearTier: class + "/T10", FromSave: "clvl-24"})
+			s := seedScenario(class, scenario.Pre{GearTier: class + "/T24", FromSave: "clvl-24"}) // T24: no stat move (T10 and T18 of the Sorceress move Energy to Strength)
 			su, err := scenario.BuildSetup(s, class, 11)
 			if err != nil {
 				t.Fatal(err)
