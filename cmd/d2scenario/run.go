@@ -659,6 +659,9 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 			return seedOut{}, fmt.Sprintf("mana and life of the level: %v", err)
 		}
 	}
+	if err := hurtLast(ctx, c, su, p.ledger); err != nil {
+		return seedOut{}, fmt.Sprintf("life percentage: %v", err)
+	}
 	if _, err := c.Step(ctx, 50); err != nil {
 		return seedOut{}, fmt.Sprintf("settle: %v", err)
 	}
@@ -767,10 +770,7 @@ func applySetup(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger
 			return err
 		}
 	}
-	if su.LifePct > 0 {
-		return hurtTo(ctx, c, su.LifePct, enc)
-	}
-	return nil
+	return nil // the requested life percentage is applied last, by hurtLast (it was applied here and the later fills undid it)
 }
 
 // fillAgain is the second full-life write, after the points and the gear (ledgered like the first).
@@ -814,6 +814,37 @@ func fillLife(ctx context.Context, c *d2dctl.Client, enc *json.Encoder) error {
 	}
 	_ = enc.Encode(l)
 	return err
+}
+
+// lifePctSlack is how far the life read back after hurtLast may be from the requested percentage (maximum life moves by a
+// point or two while the state settles).
+const lifePctSlack = 4
+
+// hurtLast brings the hero to the requested life percentage as the LAST setup write and reads it back. Defect (card
+// dangerscore, V nest-fight rows 2026-12-05: 35 percent requested, 73 to 75 read at the start): the cut was made inside
+// applySetup, before the points, the gear and the second full-life fill (fillAgain, grantLevelMana), which set the
+// life to the maximum again. A read-back that is not within lifePctSlack is a setup failure, not a silent hero at the
+// wrong life.
+func hurtLast(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger string) error {
+	if su.LifePct <= 0 {
+		return nil
+	}
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	defer lf.Close()
+	if err := hurtTo(ctx, c, su.LifePct, json.NewEncoder(lf)); err != nil {
+		return err
+	}
+	sv, _, err := c.State(ctx)
+	if err != nil || sv.Life.Max <= 0 {
+		return fmt.Errorf("life read back: %v", err)
+	}
+	if got := sv.Life.Cur * 100 / sv.Life.Max; got < su.LifePct-lifePctSlack || got > su.LifePct+lifePctSlack {
+		return fmt.Errorf("asked for %d%% life, read %d%% (%d of %d)", su.LifePct, got, sv.Life.Cur, sv.Life.Max)
+	}
+	return nil
 }
 
 // hurtTo brings the hero to pct percent of maximum life with `debug hit` (the game's own hurt path, V docs/forkcheats.md),

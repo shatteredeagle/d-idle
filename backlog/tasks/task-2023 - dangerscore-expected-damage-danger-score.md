@@ -1,7 +1,7 @@
 ---
 id: TASK-2023
 title: 'dangerscore: an expected damage danger score as one more input of the safety decision'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -20,7 +20,21 @@ verified: U
 owns:
   - "internal/combat/danger.go"
   - "internal/combat/danger_test.go"
+  - "internal/combat/dangerwire.go"
+  - "internal/combat/dangerwire_test.go"
+  - "internal/combat/safety.go"
+  - "internal/combat/crowd.go"
+  - "internal/combat/fight.go"
+  - "internal/env/tuning_combat.go"
+  - "docs/knobs.md"
   - "docs/probes/dangerscore-2026-12.md"
+  - "docs/research/danger-score-2026-12-05.md"
+  - "docs/probes/dangerscore-2026-12.rows.json"
+  - "data/darklaunch/combat.dangerScore.json"
+  - "data/seeds/heldout.d/dangerscore.json"
+  - "cmd/d2scenario/run.go"
+  - "cmd/d2scenario/smokegame.go"
+  - "cmd/d2scenario/herostage_test.go"
 exclusive: []
 contracts: []
 ---
