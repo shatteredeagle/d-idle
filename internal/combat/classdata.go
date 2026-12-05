@@ -124,6 +124,9 @@ type Profile struct {
 	Traps []string `json:"traps,omitempty"`
 	// CorpseAims are the corpse aim rows (aimcorpse.go); a corpse skill without a row takes the corpse its caller always did.
 	CorpseAims []CorpseAim `json:"corpseAims,omitempty"`
+	// Recasts are the recast rows (recast.go): the shortest time between two casts of an attack skill; no row = the
+	// cooldown of skills.txt only.
+	Recasts []RecastRule `json:"recasts,omitempty"`
 }
 
 // NecroParams is the upkeep data of a Necromancer profile; combat/necro.go holds no skill name.
@@ -177,6 +180,10 @@ type SummonRule struct {
 	Name string `json:"name"`
 	Kind string `json:"kind"` // skeleton, mage or revive
 	Max  int    `json:"max"`
+	// Curve is how the wanted count follows the skill level: "" = one per level up to Max; "step3" = one per level
+	// below level 4, then level/3 + 2 (S: Kolbot's count of Raise Skeleton and Raise Skeletal Mage, SkillData.js:402
+	// and 480). Max stays the upper bound.
+	Curve string `json:"curve,omitempty"`
 	// Source says where Max comes from: V (read live), S (read in data or code) or U (a guess). Required.
 	Source string `json:"source"`
 }
@@ -206,7 +213,7 @@ func validateNecro(ps []Profile) error {
 			return fmt.Errorf("profile %q: necro golems, summons and curses must not be empty", p.ProfileID())
 		}
 		for _, s := range n.Summons {
-			if s.Name == "" || s.Max < 1 || (s.Kind != "skeleton" && s.Kind != "mage" && s.Kind != "revive") {
+			if s.Name == "" || s.Max < 1 || !validCurve(s.Curve) || (s.Kind != "skeleton" && s.Kind != "mage" && s.Kind != "revive") {
 				return fmt.Errorf("profile %q: bad summon rule %+v", p.ProfileID(), s)
 			}
 			if !validSource(s.Source) {
@@ -334,6 +341,9 @@ func loadClassData() *classData {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateCorpseAims(pr.Profiles, classDB.skills); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
+		if err := validateRecasts(pr.Profiles, classDB.skills); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		classDB.profiles = pr.Profiles

@@ -611,13 +611,15 @@
       "name": "Raise Skeleton",
       "kind": "skeleton",
       "max": 12,
-      "source": "U guess: one skeleton per skill level in the game rules, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
       "max": 4,
-      "source": "U guess: mages follow the skill level, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
@@ -713,13 +715,15 @@
       "name": "Raise Skeleton",
       "kind": "skeleton",
       "max": 12,
-      "source": "U guess: one skeleton per skill level in the game rules, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
       "max": 4,
-      "source": "U guess: mages follow the skill level, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
@@ -832,13 +836,15 @@
       "name": "Raise Skeleton",
       "kind": "skeleton",
       "max": 12,
-      "source": "U guess: one skeleton per skill level in the game rules, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
       "max": 4,
-      "source": "U guess: mages follow the skill level, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
@@ -1361,13 +1367,15 @@
       "name": "Raise Skeleton",
       "kind": "skeleton",
       "max": 12,
-      "source": "U guess: one skeleton per skill level in the game rules, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 12 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Raise Skeletal Mage",
       "kind": "mage",
       "max": 4,
-      "source": "U guess: mages follow the skill level, skills.txt params not read; capSeen finds the real cap live"
+      "curve": "step3",
+      "source": "S curve step3: Kolbot SkillData.js:402-404 and 480-483 (one per level below 4, then level/3+2), max 4 stays the U upper bound; skills.txt params not read; capSeen still finds the real cap live"
      },
      {
       "name": "Revive",
