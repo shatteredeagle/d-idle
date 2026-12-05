@@ -92,7 +92,7 @@ Conflicts to know: 1872 and 1732 both own `internal/combat/threat.go` (1732 is i
 
 ## 4. Night plan (23:00 to 07:00 EST, worker host, at most 2 jobs at once)
 
-Rules of the window (`AGENTS.private.md`, docs/process/worker-capacity.md): check `TZ=America/New_York date` and `labrun orion -- top -bn2 -d1` first; admission through `tools/capacity.sh --add 1` per job; everything as `labrun orion -- nice -n 19 ...` started through `tools/agentrun.sh <agent> --ttl 3600 -- ...`; no game instance is needed; do not run beside another emulator job when load is above 60; reap before the report. Minutes are estimates (U).
+Rules of the window (`AGENTS.private.md`, docs/process/worker-capacity.md): check `TZ=America/New_York date` and `labrun <worker host> -- top -bn2 -d1` first; admission through `tools/capacity.sh --add 1` per job; everything as `labrun <worker host> -- nice -n 19 ...` started through `tools/agentrun.sh <agent> --ttl 3600 -- ...`; no game instance is needed; do not run beside another emulator job when load is above 60; reap before the report. Minutes are estimates (U).
 
 **Daytime builds first** (no window needed, they are writes of Python or C++ in `tools/emu`): `mf2a_el.py` (rank 1, 2 and 3 share it: the El row runner with a monster attacker and a player defender, reading stats 0x39 to 0x3b, 0x3e / 0x3f and stamina, about 1 agent day), the D13 variant of `monster_damage.py` with the stub removed (0.5 day), and the sequence length oracle for rank 6 (1 day). Ranks 7, 8, 11 and 12 need harness builds of 1 to 2 agent days each and come later.
 
