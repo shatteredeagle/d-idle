@@ -126,6 +126,7 @@
 | bossdrink | in-progress | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/drinkline_test.go`<br>`internal/env/tuning_boss.go`<br>`cmd/d2bot/boss.go`<br>`docs/knobs.md`<br>`data/seeds/heldout.json`<br>`docs/probes/drink-thresholds-2026-12-05.md` | - |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
+| tracekinds | in-progress | - | `internal/tracedetect/`<br>`cmd/d2why/`<br>`docs/probes/trace-detectors-2026-12-05.md`<br>`backlog/tasks/task-224*` | - |
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | proposed | - | `docs/probes/ready-audit.md` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
@@ -224,14 +225,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dff61f841 12-05 16:18 `Merge agent/tracedetect: Merge branch 'main' into tracedetect` (tracedetect)
 - 92eb069e6 12-05 16:18 `Merge agent/wintests2: Merge branch 'main' into wintestsci` (wintests2)
 - 64abb320d 12-05 16:18 `Merge agent/necroready3: Merge branch 'main' into necroready3` (necroready3)
 - 0c46b1faf 12-05 16:17 `Merge agent/trayquit: Merge branch 'main' into trayquit` (trayquit)
+- 8d8f40d77 12-05 16:12 `Merge branch 'main' into tracedetect` (-)
 - 2944c7d55 12-05 16:12 `Merge branch 'main' into wintestsci` (-)
 - 1bb2b54e9 12-05 16:12 `Merge branch 'main' into necroready3` (-)
 - 634a7de02 12-05 16:12 `Merge branch 'main' into trayquit` (-)
 - 9a91d7b52 12-05 16:12 `Merge agent/priorartround2: Merge branch 'main' into priorartround2` (priorartround2)
 - c4e35c110 12-05 16:10 `Merge branch 'main' into priorartround2` (-)
-- 6fe75c78d 12-05 15:59 `Merge agent/respecmerc: Merge branch 'main' into respecmerc` (respecmerc)
-- 14b37e0c0 12-05 15:58 `Merge agent/townbuy: Merge branch 'main' into townbuy` (townbuy)
 <!-- statusgen:end -->
