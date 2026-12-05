@@ -52,21 +52,33 @@ func runDidle(_ args: [String]) -> (status: Int32, out: Data) {
     return (p.terminationStatus, out)
 }
 
-// MARK: the model (the JSON of `didle tray model --json`, schema 1)
+// MARK: the model (the JSON of `didle tray model --json`, schema 1; docs/tray-model.md)
+
+struct Action {
+    var argv: [String]?
+    var openPath: String?
+    var local: String?
+}
 
 struct Item {
     var id: String
     var label: String
+    var separator: Bool
     var enabled: Bool
     var checked: Bool
+    var action: Action?
 }
 
 struct Model {
-    var enabled = true
     var icon = "idle"  // idle, ok, attention, error
-    var badge = false
     var tip = "d.idle"
     var items: [Item] = []
+    var activate: Action?
+}
+
+func parseAction(_ v: Any?) -> Action? {
+    guard let a = v as? [String: Any] else { return nil }
+    return Action(argv: a["argv"] as? [String], openPath: a["open_path"] as? String, local: a["local"] as? String)
 }
 
 func readModel() -> Model? {
@@ -74,20 +86,28 @@ func readModel() -> Model? {
     guard let j = try? JSONSerialization.jsonObject(with: r.out) as? [String: Any],
           (j["schema"] as? Int) == 1, let raw = j["items"] as? [[String: Any]] else { return nil }
     var m = Model()
-    m.enabled = (j["enabled"] as? Bool) ?? true
-    m.icon = (j["icon"] as? String) ?? "idle"
-    m.badge = (j["badge"] as? Bool) ?? false
-    m.tip = (j["tip"] as? String) ?? "d.idle"
-    m.items = raw.map {
-        Item(id: ($0["id"] as? String) ?? "", label: ($0["label"] as? String) ?? "",
-             enabled: ($0["enabled"] as? Bool) ?? false, checked: ($0["checked"] as? Bool) ?? false)
+    let st = j["state"] as? [String: Any] ?? [:]
+    m.icon = (st["icon"] as? String) ?? "idle"
+    m.tip = (st["tooltip"] as? String) ?? "d.idle"
+    m.activate = parseAction(j["activate"])
+    for r in raw where (r["hidden"] as? Bool) != true {
+        m.items.append(Item(id: (r["id"] as? String) ?? "", label: (r["label"] as? String) ?? "",
+                            separator: (r["type"] as? String) == "separator", enabled: (r["enabled"] as? Bool) ?? false,
+                            checked: (r["checked"] as? Bool) ?? false, action: parseAction(r["action"])))
     }
     return m
 }
 
+// The tray setting and DIDLE_NO_TRAY: `didle tray status` says "tray icon off" (the model has no such field).
+func trayOptedOut() -> Bool {
+    let r = runDidle(["tray", "status"])
+    return String(data: r.out, encoding: .utf8)?.contains("tray icon off") ?? false
+}
+
 // MARK: the icon: a monochrome "d", drawn at any scale (no image files); a dot for attention or error
 
-func glyph(icon: String, badge: Bool) -> NSImage {
+func glyph(icon: String) -> NSImage {
+    let badge = icon == "attention" || icon == "error"
     let size = NSSize(width: 18, height: 18)
     let img = NSImage(size: size, flipped: false) { rect in
         let font = NSFont.systemFont(ofSize: 15, weight: .heavy)
@@ -126,7 +146,8 @@ func trace(_ line: String, _ item: NSStatusItem? = nil) {
 final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     let menu = NSMenu()
-    var shown: [String] = []  // ids of the rows now in the menu (a separator is "")
+    var model = Model()
+    var shown: [String] = []  // ids of the rows now in the menu
     var open = false
     var busy = false
     var misses = 0
@@ -135,10 +156,16 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ n: Notification) {
         menu.autoenablesItems = false
         menu.delegate = self
-        item.menu = menu
-        item.button?.image = glyph(icon: "idle", badge: false)
-        item.button?.setAccessibilityLabel("d.idle")
-        item.button?.toolTip = "d.idle"
+        // A left click does what the model's `activate` says (the dashboard); a right click, or a left click when d.idle is not
+        // running, shows the menu. The menu is attached only for the moment of showing it.
+        if let b = item.button {
+            b.image = glyph(icon: "idle")
+            b.setAccessibilityLabel("d.idle")
+            b.toolTip = "d.idle"
+            b.target = self
+            b.action = #selector(clicked(_:))
+            b.sendAction(on: [.leftMouseUp, .rightMouseUp])
+        }
         trace("started", item)
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in self?.refresh() }
@@ -148,6 +175,20 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         signal(SIGTERM) { _ in exit(0) }
     }
 
+    @objc func clicked(_ sender: Any?) {
+        let e = NSApp.currentEvent
+        let right = e?.type == .rightMouseUp || (e?.modifierFlags.contains(.control) ?? false)
+        if !right, let act = model.activate {
+            trace("activate")
+            perform(act)
+            return
+        }
+        refresh()
+        item.menu = menu  // shown by the click that is in progress
+        item.button?.performClick(nil)
+        item.menu = nil
+    }
+
     func menuWillOpen(_ menu: NSMenu) { open = true; refresh() }
     func menuDidClose(_ menu: NSMenu) { open = false }
 
@@ -155,40 +196,46 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if busy { return }
         busy = true
         DispatchQueue.global(qos: .utility).async {
-            let m = readModel()
+            let off = trayOptedOut()
+            let m = off ? nil : readModel()
             DispatchQueue.main.async {
                 self.busy = false
+                if off { NSApp.terminate(nil); return }  // didle tray off, or DIDLE_NO_TRAY
                 self.apply(m)
             }
         }
     }
 
-    func apply(_ model: Model?) {
-        guard let m = model else {
+    func apply(_ m: Model?) {
+        guard let m = m else {
             misses += 1
-            if misses >= 3 { show(Model(enabled: true, icon: "error", badge: true, tip: "d.idle: cannot read its status", items: [
-                Item(id: "", label: "d.idle: cannot read its status", enabled: false, checked: false),
-                Item(id: "hide", label: "Quit this menu bar icon (d.idle keeps running)", enabled: true, checked: false)])) }
+            if misses >= 3 {
+                var bad = Model(icon: "error", tip: "d.idle: cannot read its status")
+                bad.items = [Item(id: "status", label: "d.idle: cannot read its status", separator: false, enabled: false, checked: false, action: nil),
+                             Item(id: "quit", label: "Quit tray icon (d.idle keeps running)", separator: false, enabled: true, checked: false,
+                                  action: Action(argv: nil, openPath: nil, local: "quit"))]
+                show(bad)
+            }
             return
         }
         misses = 0
-        if !m.enabled { NSApp.terminate(nil); return }  // didle tray off, or DIDLE_NO_TRAY
         show(m)
     }
 
     func show(_ m: Model) {
-        item.button?.image = glyph(icon: m.icon, badge: m.badge)
+        model = m
+        item.button?.image = glyph(icon: m.icon)
         item.button?.toolTip = m.tip
-        trace("model icon=\(m.icon) badge=\(m.badge) rows=\(m.items.map { $0.id.isEmpty ? "-" : $0.id + (($0.enabled) ? "+" : "!") + ($0.checked ? "*" : "") }.joined(separator: ","))", item)
-        let ids = m.items.map { $0.id }
+        trace("model icon=\(m.icon) rows=\(m.items.map { $0.separator ? "-" : $0.id + ($0.enabled ? "+" : "!") + ($0.checked ? "*" : "") }.joined(separator: ","))", item)
+        let ids = m.items.map { $0.separator ? "-" : $0.id }
         if ids == shown && menu.items.count == ids.count {  // same rows: change them in place (also while the menu is open)
-            for (row, it) in zip(menu.items, m.items) where !it.id.isEmpty { fill(row, it) }
+            for (row, it) in zip(menu.items, m.items) where !it.separator { fill(row, it) }
             return
         }
         if open { return }  // a different shape waits until the menu is closed
         menu.removeAllItems()
         for it in m.items {
-            if it.id.isEmpty { menu.addItem(.separator()); continue }
+            if it.separator { menu.addItem(.separator()); continue }
             let row = NSMenuItem(title: it.label, action: #selector(chosen(_:)), keyEquivalent: "")
             row.target = self
             row.representedObject = it.id
@@ -200,34 +247,59 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func fill(_ row: NSMenuItem, _ it: Item) {
         row.title = it.label
-        row.isEnabled = it.enabled
+        row.isEnabled = it.enabled && it.action != nil
         row.state = it.checked ? .on : .off
-        if it.id == "status" { row.action = nil }  // the headline is text, not a button
     }
 
-    // Drill hook, only with DIDLE_MENUBAR_TRACE set: a file FILE.click holding an entry id acts as a click on that row, so a drill
-    // without Accessibility permission can run the same code path as a mouse click (and is the only way the file is read).
+    // Drill hook, only with DIDLE_MENUBAR_TRACE set: a file FILE.click holding a row id acts as a click on that row, so a drill
+    // without Accessibility permission runs the same code path as a mouse click (the file is read in no other case).
     func pollClick() {
         guard let path = ProcessInfo.processInfo.environment["DIDLE_MENUBAR_TRACE"], !path.isEmpty,
               let raw = try? String(contentsOfFile: path + ".click", encoding: .utf8) else { return }
         try? FileManager.default.removeItem(atPath: path + ".click")
-        if let row = menu.items.first(where: { ($0.representedObject as? String) == raw.trimmingCharacters(in: .whitespacesAndNewlines) }) {
-            if row.isEnabled { chosen(row) } else { trace("click on a disabled row ignored: \(raw)") }
+        let id = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let row = menu.items.first(where: { ($0.representedObject as? String) == id }), row.isEnabled {
+            chosen(row)
+        } else {
+            trace("click on a missing or disabled row ignored: \(id)")
         }
     }
 
     @objc func chosen(_ s: NSMenuItem) {
-        guard let id = s.representedObject as? String else { return }
+        guard let id = s.representedObject as? String, let it = model.items.first(where: { $0.id == id }), let act = it.action else { return }
         trace("chosen \(id)")
-        if id == "hide" { NSApp.terminate(nil); return }  // only the icon; d.idle is not touched
+        perform(act)
+    }
+
+    // The model decides what a row does; this only carries it out. "quit" ends this icon and never touches d.idle.
+    func perform(_ act: Action) {
+        if act.local == "quit" { NSApp.terminate(nil); return }
+        if let rel = act.openPath {
+            let base = dataDir.isEmpty ? URL(fileURLWithPath: didlePath).deletingLastPathComponent().appendingPathComponent("data").path : dataDir
+            NSWorkspace.shared.open(URL(fileURLWithPath: base).appendingPathComponent(rel))
+            return
+        }
+        guard let argv = act.argv else { return }
         DispatchQueue.global(qos: .userInitiated).async {
-            _ = runDidle(["tray", "do", id])
+            let r = runDidle(argv)
+            // "--background" says 64 when there is no game folder and hero yet: show the first-run page, as a double-click does
+            if argv == ["--background"] && r.status == 64 { startSetupPage() }
             DispatchQueue.main.async { self.refresh() }
         }
         for delay in [1.0, 3.0] {  // Start and Stop take a moment: show the new state without waiting for the poll
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) { self.refresh() }
         }
     }
+}
+
+func startSetupPage() {
+    let p = Process()
+    p.executableURL = URL(fileURLWithPath: didlePath)
+    p.arguments = (dataDir.isEmpty ? [] : ["--data", dataDir]) + ["--setup", "--open"]
+    p.standardOutput = FileHandle.nullDevice
+    p.standardError = FileHandle.nullDevice
+    p.standardInput = FileHandle.nullDevice
+    try? p.run()  // detached: it carries on as the bot once the page is answered
 }
 
 let app = NSApplication.shared
