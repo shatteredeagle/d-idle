@@ -12,7 +12,7 @@ L oog leave | tail -1
 L d2cheat --actor fiddyn --reason "fiddyn SETUP: back to the town of act 1 for a fresh game ($w)" save Fiddy startat=1 | tail -1
 L oog "start Fiddy" | tail -1
 L d2cheat --actor fiddyn --reason "fiddyn SETUP: max life back to 57 so god mode accepts it during the walk ($w)" restore maxlife=57 | tail -1
-out=/home/jesse/d2lod-fiddyn/game/$w.jsonl
+out=$HOME/d2lod-fiddyn/game/$w.jsonl  # on the worker host
 job=$(timeout 100 tools/live.sh --bg --max 900 fiddyn fiddyn arrive -noyield -tele -clear 0 -allow-near -dist "$dist" -timeout 13m \
   -god "fiddyn SETUP: invincible during the walk to Catacombs 4, throwaway Fiddy, ends before the measured window $w" \
   -then-window -act none -frame-addr 0x007a0498 -run "fid-$w" -window "$w" -char Fiddy -out "$out" \
@@ -26,6 +26,6 @@ done
 tools/jobs.sh tail "$job" 2>&1 | grep -E "fiddyn game:|^arrive:|did not reach|panic" | tail -3
 tools/jobs.sh kill "$job" >/dev/null 2>&1
 mkdir -p ~/d2d-lab/fiddyn/game
-timeout 100 labrun orion -- cat "$out" 2>/dev/null | grep '^{' > ~/d2d-lab/fiddyn/game/$w.jsonl
-timeout 100 labrun orion -- sh -c "cat ~/.local/share/d2bot/ledger/cheats.jsonl | grep -c fid-$w" 2>/dev/null | tail -1
+timeout 100 labrun "${FIDDYN_WORKER:-worker}" -- cat "$out" 2>/dev/null | grep '^{' > ~/d2d-lab/fiddyn/game/$w.jsonl
+timeout 100 labrun "${FIDDYN_WORKER:-worker}" -- sh -c "cat ~/.local/share/d2bot/ledger/cheats.jsonl | grep -c fid-$w" 2>/dev/null | tail -1
 wc -l ~/d2d-lab/fiddyn/game/$w.jsonl
