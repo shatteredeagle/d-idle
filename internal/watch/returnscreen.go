@@ -254,17 +254,15 @@ type Choice struct {
 	Label string `json:"label"`
 }
 
-// MissedGroup is the questions that faded unanswered in the window, one group per decision point.
-type MissedGroup struct {
+// DecidedGroup is what the hero decided on its own while the viewer was away, one group per decision point and
+// answer. The reason comes from the situation the decision log recorded; nothing here asks the player anything.
+type DecidedGroup struct {
 	Point    string   `json:"point"`
 	Question string   `json:"question"`
+	Did      string   `json:"did"`    // the answer taken, in words
+	Reason   string   `json:"reason"` // plain language: why that answer
 	Count    int      `json:"count"`
 	Contexts []string `json:"contexts"` // up to three distinct situations, plain language
-	Choices  []Choice `json:"choices"`
-	// OpenAsk and OpenRule are the still open questions and "make this a rule?" confirms of the same point: what the two
-	// buttons can act on (a faded question cannot be answered afterwards; the store refuses it).
-	OpenAsk  int `json:"openAsk"`
-	OpenRule int `json:"openRule"`
 }
 
 // SectionView is what a registered ReturnSection contributes.
@@ -274,7 +272,7 @@ type SectionView struct {
 	Lines       []string `json:"lines,omitempty"`
 	Placeholder string   `json:"placeholder,omitempty"` // shown when Lines is empty
 	Off         bool     `json:"off,omitempty"`         // the feature is switched off: the page leaves the section out
-	After       bool     `json:"after,omitempty"`       // after the missed questions instead of before
+	After       bool     `json:"after,omitempty"`       // after the decided list instead of before
 	// Buttons post a policy change to /api/policy (the sheet's 'change it back'); none for the other sections.
 	Buttons []SectionButton `json:"buttons,omitempty"`
 }
@@ -343,7 +341,7 @@ type ReturnData struct {
 	Quests   []string      `json:"quests"`
 	Moments  []Moment      `json:"moments"`
 	Trips    []Trip        `json:"trips"` // newest first
-	Missed   []MissedGroup `json:"missed"`
+	Decided  []DecidedGroup `json:"decided"`
 	Sections []SectionView `json:"sections"`
 	// Gaps names what the page could not show because no event carries it (honest list, U items of docs/return-screen.md).
 	Gaps []string `json:"gaps"`
@@ -358,9 +356,7 @@ type ReturnInput struct {
 	Since   float64
 	Now     float64
 	Hero    HeroInfo
-	Cat     *decide.Catalogue // names the missed points and their answers; nil: points are shown by id only
-	// OpenAsk and OpenRule count the open questions and confirms per point.
-	OpenAsk, OpenRule map[string]int
+	Cat     *decide.Catalogue // names the decided points and their answers; nil: points are shown by id only
 	Sections          *SectionRegistry // nil: DefaultSections
 }
 
@@ -395,6 +391,17 @@ func lifeRE(s string) int {
 		}
 	}
 	return -1
+}
+
+// decidedReason says why the hero took its usual answer: the danger it saw, else the situation it stood in.
+func decidedReason(key string) string {
+	if w := whyNow(key); w != "" {
+		return strings.Replace(strings.TrimSuffix(w, "."), ", so the answer matters", ", so I acted", 1) + "."
+	}
+	if c := PlainContext(key); c != "" {
+		return "My usual choice when " + strings.ToLower(c[:1]) + c[1:] + "."
+	}
+	return "My usual choice here."
 }
 
 func pointOf(key string) string {
@@ -437,7 +444,7 @@ func deathCause(e AwayEvent) string {
 func BuildReturn(in ReturnInput) ReturnData {
 	d := ReturnData{Schema: returnSchema, Since: in.Since, Now: in.Now, Class: in.Hero.Class,
 		Deaths: []string{}, Drops: []string{}, Areas: []string{}, Quests: []string{}, Moments: []Moment{}, Trips: []Trip{},
-		Missed: []MissedGroup{}, Sections: []SectionView{}, Gaps: []string{}}
+		Decided: []DecidedGroup{}, Sections: []SectionView{}, Gaps: []string{}}
 	var evs []AwayEvent
 	for _, e := range in.Events {
 		if e.T >= in.Since && e.T <= in.Now {
@@ -462,29 +469,50 @@ func BuildReturn(in ReturnInput) ReturnData {
 			closeAt, closeWhere = p, firstClause(l.Text)
 		}
 	}
-	missed := map[string]*MissedGroup{}
+	decided := map[string]*DecidedGroup{}
 	var order []string
+	answered := map[int]bool{} // a thought the player answered is the player's decision, not the hero's
+	for _, l := range in.Journal {
+		if l.Kind == "answer" && l.Thought != 0 {
+			answered[l.Thought] = true
+		}
+	}
+	counted := map[int]bool{}
 	for _, l := range in.Journal {
 		if l.T < in.Since || l.T > in.Now {
 			continue
 		}
 		switch {
-		case l.Kind == "missed" && l.Key != "":
+		case (l.Kind == "missed" || l.Kind == "question") && l.Key != "":
+			if l.Thought != 0 && (answered[l.Thought] || counted[l.Thought]) {
+				continue
+			}
+			counted[l.Thought] = true
 			p := pointOf(l.Key)
-			g := missed[p]
-			if g == nil {
-				g = &MissedGroup{Point: p, Question: p, Choices: []Choice{}, Contexts: []string{}}
-				if in.Cat != nil {
-					if pt, err := in.Cat.Point(p); err == nil {
-						g.Question = pt.Question
-						for _, a := range pt.Answers {
-							g.Choices = append(g.Choices, Choice{ID: a.ID, Label: a.Label})
+			did, q := "", p
+			if in.Cat != nil {
+				if pt, err := in.Cat.Point(p); err == nil {
+					q = pt.Question
+					if ctx, err := decide.ParseKey(l.Key); err == nil {
+						if def, err := in.Cat.Default(ctx); err == nil {
+							for _, a := range pt.Answers {
+								if a.ID == def {
+									did = a.Label
+								}
+							}
 						}
 					}
 				}
-				g.OpenAsk, g.OpenRule = in.OpenAsk[p], in.OpenRule[p]
-				missed[p] = g
-				order = append(order, p)
+			}
+			if did == "" {
+				continue // no answer to name: nothing honest to list
+			}
+			gk := p + "|" + did
+			g := decided[gk]
+			if g == nil {
+				g = &DecidedGroup{Point: p, Question: q, Did: did, Reason: decidedReason(l.Key), Contexts: []string{}}
+				decided[gk] = g
+				order = append(order, gk)
 			}
 			g.Count++
 			if c := PlainContext(l.Key); c != "" && len(g.Contexts) < 3 && !contains(g.Contexts, c) {
@@ -496,9 +524,9 @@ func BuildReturn(in ReturnInput) ReturnData {
 			}
 		}
 	}
-	sort.SliceStable(order, func(i, j int) bool { return missed[order[i]].Count > missed[order[j]].Count })
-	for _, p := range order {
-		d.Missed = append(d.Missed, *missed[p])
+	sort.SliceStable(order, func(i, j int) bool { return decided[order[i]].Count > decided[order[j]].Count })
+	for _, k := range order {
+		d.Decided = append(d.Decided, *decided[k])
 	}
 
 	// Levels, drops, headline.
@@ -805,17 +833,10 @@ func (c ReturnConfig) Return(sinceOverride float64) ReturnData {
 		since = max(0, now-d.Seconds()*sp)
 	}
 	in := ReturnInput{Journal: h.Journal(0, "").Lines, Events: c.Events.Events(), Since: since, Now: now,
-		Cat: h.cfg.Cat, Sections: c.Sections, OpenAsk: map[string]int{}, OpenRule: map[string]int{}}
+		Cat: h.cfg.Cat, Sections: c.Sections}
 	h.mu.Lock()
 	in.Hero = h.hero
 	h.mu.Unlock()
-	for _, t := range h.cfg.Store.OpenThoughts() {
-		if t.Confirm {
-			in.OpenRule[t.Point]++
-		} else {
-			in.OpenAsk[t.Point]++
-		}
-	}
 	d := BuildReturn(in)
 	d.Rules = c.Rules
 	return d
@@ -1065,13 +1086,11 @@ var returnTmpl = template.Must(template.New("return").Funcs(template.FuncMap{"du
 {{range .Deaths}}<p class="bad">Died: {{.}}</p>{{end}}
 </article>{{end}}</div>{{else}}<p class="d-empty">No expedition in this window.</p>{{end}}</section>
 {{range .Sections}}{{if not .After}}{{template "sec" .}}{{end}}{{end}}
-<section class="d-card" aria-labelledby="r-missed"><h2 id="r-missed">Questions I missed</h2>
-{{if .Missed}}{{range .Missed}}<article class="missed" data-point="{{.Point}}"><h3>{{.Question}} <span class="d-badge">{{.Count}}x</span></h3>
+<section class="d-card" aria-labelledby="r-decided"><h2 id="r-decided">What I decided</h2>
+{{if .Decided}}{{range .Decided}}<article class="missed" data-point="{{.Point}}"><h3>{{.Question}} <span class="d-badge">{{.Count}}x</span></h3>
+<p>I chose: {{.Did}}.</p><p class="d-hint">{{.Reason}}</p>
 {{range .Contexts}}<p class="d-hint">{{.}}</p>{{end}}
-{{if .OpenAsk}}<p>Answer once for all {{.OpenAsk}} still open:</p><div class="row">{{$p := .Point}}{{range .Choices}}<button type="button" class="d-btn" data-size="sm" data-variant="ghost" data-act="answer" data-point="{{$p}}" data-answer="{{.ID}}">{{.Label}}</button>{{end}}</div>
-{{else}}<p class="d-hint">Faded questions cannot be answered afterwards. I will ask again and carry on with my default until then.</p>{{end}}
-{{if .OpenRule}}<p>Make this a rule ({{.OpenRule}} waiting):</p><div class="row"><button type="button" class="d-btn" data-size="sm" data-variant="primary" data-act="rule" data-point="{{.Point}}" data-yes="1">Yes, make it a rule</button><button type="button" class="d-btn" data-size="sm" data-variant="ghost" data-act="rule" data-point="{{.Point}}" data-yes="0">No</button></div>{{end}}
-</article>{{end}}{{else}}<p class="d-empty">Nothing was missed.</p>{{end}}</section>
+</article>{{end}}{{else}}<p class="d-empty">Nothing needed deciding.</p>{{end}}</section>
 {{range .Sections}}{{if .After}}{{template "sec" .}}{{end}}{{end}}
 {{if .Notes}}<section class="d-card" aria-labelledby="r-notes"><h2 id="r-notes">Three sentences about this session</h2>
 <textarea id="notes" rows="4" maxlength="900" aria-label="Three sentences about this session"></textarea>
@@ -1120,9 +1139,7 @@ function post(path,body){return base().then(function(b){return fetch(b+path,{met
  .catch(function(){say('d.idle did not answer. Reload the page and try again.');});}
 document.addEventListener('click',function(e){var b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
  var a=b.dataset.act;
- if(a==='answer')post('/api/return/answer-kind',{point:b.dataset.point,answer:b.dataset.answer});
- else if(a==='rule')post('/api/return/answer-kind',{point:b.dataset.point,yes:b.dataset.yes==='1'});
- else if(a==='policy')post('/api/policy',{row:b.dataset.row,option:b.dataset.option});
+ if(a==='policy')post('/api/policy',{row:b.dataset.row,option:b.dataset.option});
  else if(a==='difficulty')post('/api/difficulty/go',{target:b.dataset.row});
  else if(a==='hall')post('/api/hall/answer',{answer:b.dataset.option});
  else if(a==='proposal')post('/api/proposals/answer',{id:parseInt(b.dataset.row,10),answer:b.dataset.option});

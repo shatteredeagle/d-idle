@@ -423,14 +423,6 @@ export function equipPlan(sh) {
   return { state, buttons, ring, order, why: sh.why || '', offWhy: sh.offWhy || '' };
 }
 
-// equipUpgradeWord is the sheet's one word on whether the candidate beats what is worn ('' when the page cannot tell).
-export function equipUpgradeWord(sv) {
-  if (!sv || !sv.worn) return 'empty';
-  if (sv.upgrade === true) return 'better';
-  if (sv.upgrade === false) return 'worse';
-  return '';
-}
-
 // equipOneTap says whether the Equip tap on an item may fire the order at once (no confirm sheet): the item is wearable,
 // the choice is not a ring side, and every slot it could take is empty, so nothing is swapped out. A swap or a ring keeps
 // the sheet as the one confirm. equipTaps counts the taps after the item is open: 1 (Equip) or 2 (Equip, confirm).
