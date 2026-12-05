@@ -83,12 +83,12 @@ func (f *Fighter) antidoteReady() bool {
 // watch (flee when the pool drains, leave the game when it stays empty). It returns errHardActed after acting.
 func (f *Fighter) hardTick(ctx context.Context, snap *d2.Snapshot, hs []Target, st *fightState) error {
 	p := snap.Player
-	if p.Difficulty == d2.Normal {
+	t := f.tune()
+	if p.Difficulty == d2.Normal && t.AntidoteNormal == 0 {
 		return nil
 	}
 	hc := f.hellCtx(snap, hs)
-	t := f.tune()
-	if resource.AntidoteNeeded(p.Difficulty, hc) && pct(p.Life, p.MaxLife) > t.ChickenHellPct+10 {
+	if resource.AntidoteNeededOn(p.Difficulty, hc, t.AntidoteNormal != 0) && pct(p.Life, p.MaxLife) > t.ChickenHellPct+10 {
 		if f.antidoteReady() {
 			if err := f.Antidote(ctx); err == nil {
 				return errHardActed
@@ -97,7 +97,7 @@ func (f *Fighter) hardTick(ctx context.Context, snap *d2.Snapshot, hs []Target, 
 			}
 		}
 	}
-	if !f.manaBurnClose(p, hs) {
+	if p.Difficulty == d2.Normal || !f.manaBurnClose(p, hs) {
 		st.mb.Reset()
 		st.book.Reset()
 		return nil

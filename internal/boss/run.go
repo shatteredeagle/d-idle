@@ -25,6 +25,9 @@ type Opts struct {
 	MaxRetreats int
 	// DrinkPct overrides the healing drink line of every boss fight when above 0 (Tuning.Boss.DrinkPct, knob boss.drinkPct).
 	DrinkPct int
+	// PreAntidotes is how many antidotes are drunk in a row before the first attack (Tuning.Boss.PreAntidotes, knob boss.preAntidotes):
+	// 0 = the script's own single drink under PreAntidoteBelow, -1 = none. The game adds each drink's 30 s to the running state (V read, docs/probes/drink-thresholds-2026-12-05.md).
+	PreAntidotes int
 	// FloorOff, if set and true, skips the clvl floor of the script: the owner's one-shot try anyway (ADR 0030 amended 2026-11-24).
 	FloorOff func() bool
 	// RetreatForce (knob boss.retreat 1) turns every enabled encounter row on; without it only rows with onByDefault run.
@@ -838,9 +841,12 @@ func (r *runner) fight(ctx context.Context) error {
 		r.phase("attack")
 		if !buffed {
 			buffed = true
-			if s.PreAntidoteBelow > 0 && v.PoisonRes < s.PreAntidoteBelow && v.Antidotes > 0 {
-				if err := r.a.Antidote(ctx); err != nil {
-					r.note("pre antidote: %v", err)
+			if s.PreAntidoteBelow > 0 && v.PoisonRes < s.PreAntidoteBelow && v.Antidotes > 0 && r.o.PreAntidotes >= 0 {
+				for i := 0; i < max(r.o.PreAntidotes, 1) && i < v.Antidotes; i++ {
+					if err := r.a.Antidote(ctx); err != nil {
+						r.note("pre antidote: %v", err)
+						break
+					}
 				}
 			}
 			if f := r.o.Hooks.BeforeAttack; f != nil {

@@ -17,6 +17,7 @@ branch: agent/bossdrink
 lane: later
 evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
 verified: U
+result: "knob boss.drinkPct and row field drinkPct (default today, 50) with a two-class lookup test; seeds registered; the arena A/B did NOT run (Mac lab full), no number claimed, nothing shipped ON. Not verified live."
 owns:
   - "internal/boss/encounter.go"
   - "internal/boss/encounters.json"
@@ -25,6 +26,7 @@ owns:
   - "internal/env/tuning_boss.go"
   - "cmd/d2bot/boss.go"
   - "docs/knobs.md"
+  - "data/seeds/heldout.json"
   - "docs/probes/drink-thresholds-2026-12-05.md"
 exclusive: []
 contracts: []
@@ -38,6 +40,6 @@ SoloPlay drinks healing at 80 percent and rejuvenation at 50 (Core/Globals.js:58
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 encounter row field drinkPct (default today's 50), unit test of the lookup for two classes
-- [ ] #2 arena A/B, 10 seeds per arm, real potion kit (arena kit defect fixed first), result in docs/probes/bossdrink-2026-12.md with variable-control labels
+- [x] #1 encounter row field drinkPct (default today's 50), unit test of the lookup for two classes
+- [ ] #2 arena A/B, 10 seeds per arm, real potion kit (arena kit defect fixed first), result in docs/probes/drink-thresholds-2026-12-05.md with variable-control labels
 <!-- AC:END -->

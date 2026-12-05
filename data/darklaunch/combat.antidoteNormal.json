@@ -1,0 +1,10 @@
+{
+ "name": "combat.antidoteNormal",
+ "built_by": "bossdrink (card antidotestack TASK-2024)",
+ "dark_since": "2026-12-05",
+ "why_off": "Ordinary combat in Normal never drank an antidote; the Hell rule is copied behind this knob and was only tested offline. The Andariel script already drinks reactively in the boss fight, so the arena shows no gain to ship it ON.",
+ "enable_criteria": "a Normal soak where poison damage taken from non-boss monsters (Fallen, spiders, Dark Ones) is a measured loss and the drink lowers it with no potion shortage",
+ "owner": "coordinator",
+ "review_by": "2026-12-26",
+ "status": "dark"
+}
