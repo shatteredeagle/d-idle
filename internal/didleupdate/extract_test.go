@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"syscall"
 	"testing"
@@ -120,11 +121,11 @@ func TestExtractGood(t *testing.T) {
 			t.Fatal(err)
 		}
 		st, err := os.Stat(filepath.Join(dst, "bin", "d2bot"))
-		if err != nil || st.Mode().Perm() != 0o755 {
+		if err != nil || (runtime.GOOS != "windows" && st.Mode().Perm() != 0o755) { // Windows has no mode bits
 			t.Fatalf("exec bit lost: %v %v", st, err)
 		}
 		st, _ = os.Stat(filepath.Join(dst, "VERSION"))
-		if st.Mode().Perm() != 0o644 {
+		if runtime.GOOS != "windows" && st.Mode().Perm() != 0o644 {
 			t.Errorf("VERSION mode %v", st.Mode())
 		}
 		if b, _ := os.ReadFile(filepath.Join(dst, "licenses", "a.txt")); string(b) != "lic" {

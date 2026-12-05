@@ -5,7 +5,9 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"errors"
+	"io/fs"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -174,7 +176,10 @@ func TestEmbeddedSetShipsNoRealKey(t *testing.T) {
 // The stand-alone line reuses the updater key (user decision 2026-12-01):
 // the embedded file must stay a byte copy of the container's current key.
 func TestEmbeddedKeyIsContainerCurrent(t *testing.T) {
-	want, err := os.ReadFile("../../deploy/d2d-container/pubkeys/current.pub")
+	want, err := os.ReadFile(filepath.FromSlash("../../deploy/d2d-container/pubkeys/current.pub"))
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("not run from a source checkout (the repo file is absent)")
+	}
 	if err != nil {
 		t.Fatal(err)
 	}

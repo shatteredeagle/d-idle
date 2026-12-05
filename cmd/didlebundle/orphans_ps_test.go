@@ -20,6 +20,7 @@ const psEnvSample = ` 4321 /x/d2bot --addr :1 HOME=/Volumes/Mac/me DIDLE_DATA=/V
 `
 
 func TestBundleProcsFromPS(t *testing.T) {
+	skipOnWindows(t, "parses ps output of a Linux or macOS host")
 	rows := parsePsList(psListSample, time.UTC)
 	if len(rows) != 5 {
 		t.Fatalf("rows %d", len(rows))
@@ -39,6 +40,7 @@ func TestBundleProcsFromPS(t *testing.T) {
 }
 
 func TestHasDataEnvWholeVariable(t *testing.T) {
+	skipOnWindows(t, "compares ps environment text of a Linux or macOS host")
 	if hasDataEnv("x XDIDLE_DATA=/d y", "/d") || hasDataEnv("x DIDLE_DATA=/dd y", "/d") || hasDataEnv("", "/d") {
 		t.Error("partial match accepted")
 	}

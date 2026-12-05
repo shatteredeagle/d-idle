@@ -254,7 +254,7 @@ func TestAnnounceHidesLinkInLog(t *testing.T) {
 // A clean stop removes the per-run socket folder; no file the launcher writes holds the token.
 func TestCleanStopRemovesRunDirAndLeaksNoToken(t *testing.T) {
 	d, _, _, _, game := setupMachine(t)
-	xdg := t.TempDir()
+	xdg := shortRunBase(t)
 	d.Getenv = func(k string) string {
 		if k == "XDG_RUNTIME_DIR" {
 			return xdg
