@@ -1,7 +1,7 @@
 ---
 id: TASK-2043
 title: 'tracekinds: log analyzers for potions wasted, boss not attacked, attacks hitting nothing, loot left, phase cause'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
@@ -14,12 +14,14 @@ priority: medium
 ordinal: 802043
 card: "tracekinds"
 no_milestone: "prior art follow-up from priorartother; the coordinator picks the milestone"
-branch: agent/tracekinds
+branch: agent/tracedetect
 lane: next
 verified: U
 owns:
-  - "tools/tracekinds/tracekinds.py"
-  - "tools/tracekinds/tracekinds_test.py"
+  - "internal/tracedetect/"
+  - "cmd/d2why/"
+  - "docs/probes/trace-detectors-2026-12-05.md"
+  - "backlog/tasks/task-224*"
 exclusive: []
 contracts: []
 ---
