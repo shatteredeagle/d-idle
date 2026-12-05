@@ -1,10 +1,11 @@
 ---
 id: TASK-1794
 title: 'wincheck: Windows hands-on checks of the standalone d.idle over ssh'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-05T13:26:00Z'
+updated_date: '2026-12-05T13:47:00Z'
 labels:
   - docs
   - probe

@@ -360,3 +360,23 @@ func TestArenaNecromancerBothBuilds(t *testing.T) {
 		t.Errorf("tier above level: %v", err)
 	}
 }
+
+// -knob puts an extra tuning override on the cell, and a key that is not in docs/knobs.md is refused. Two classes.
+func TestArenaExtraKnob(t *testing.T) {
+	md := []byte("| combat.holyFireMinMonsters | 3 |\n")
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		p := baseParams(class)
+		p.Knobs = map[string]float64{"combat.holyFireMinMonsters": 6}
+		_, scs, err := arenaBuild(andy, class, 11, 1, "level", []string{"14"}, p, md)
+		if err != nil {
+			t.Fatalf("%s: %v", class, err)
+		}
+		if got := scs[0].Trigger.Knobs["combat.holyFireMinMonsters"]; got != 6.0 {
+			t.Errorf("%s: knob %v", class, got)
+		}
+		p.Knobs = map[string]float64{"combat.nope": 1}
+		if _, _, err := arenaBuild(andy, class, 11, 1, "level", []string{"14"}, p, md); err == nil {
+			t.Errorf("%s: an unknown knob was accepted", class)
+		}
+	}
+}

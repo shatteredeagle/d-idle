@@ -701,7 +701,8 @@
     "Bone Armor": "f3",
     "Amplify Damage": "f4",
     "Corpse Explosion": "f5",
-    "Clay Golem": "f6"
+    "Clay Golem": "f6",
+    "Iron Maiden": "f7"
    },
    "necro": {
     "golems": [
@@ -729,6 +730,10 @@
     ],
     "curses": [
      {
+      "name": "Iron Maiden",
+      "when": "eliteOrBoss"
+     },
+     {
       "name": "Amplify Damage",
       "state": 9,
       "when": "any"
@@ -755,9 +760,6 @@
      },
      {
       "name": "Decrepify"
-     },
-     {
-      "name": "Iron Maiden"
      }
     ],
     "rules": {
@@ -795,7 +797,8 @@
     "Bone Armor": "f5",
     "Amplify Damage": "f6",
     "Corpse Explosion": "f7",
-    "Revive": "f8"
+    "Revive": "f8",
+    "Iron Maiden": "f9"
    },
    "stance": {
     "kind": "behindArmy",
@@ -846,6 +849,10 @@
     ],
     "curses": [
      {
+      "name": "Iron Maiden",
+      "when": "eliteOrBoss"
+     },
+     {
       "name": "Amplify Damage",
       "state": 9,
       "when": "any"
@@ -873,9 +880,6 @@
      },
      {
       "name": "Attract"
-     },
-     {
-      "name": "Iron Maiden"
      }
     ],
     "rules": {
@@ -1717,6 +1721,125 @@
     "leaveLifePct": 50,
     "source": "U judgment, SME review 2026-11-27, confidence medium-low: the hammerdin profile's insidePack numbers (U judgment); knob 2 still waits for the survival model"
    }
+  },
+  {
+   "class": "paladin",
+   "bands": [
+    {
+     "minLevel": 23,
+     "requires": "Blessed Hammer",
+     "attack": [
+      "Blessed Hammer",
+      "Zeal",
+      "Attack"
+     ],
+     "aura": [
+      {
+       "name": "Prayer",
+       "restLifePct": 70,
+       "fightLifePct": 50,
+       "maxPotions": 2
+      },
+      {
+       "name": "Concentration"
+      },
+      {
+       "name": "Holy Fire",
+       "elem": "fire",
+       "needsCrowd": true
+      },
+      {
+       "name": "Might"
+      }
+     ]
+    },
+    {
+     "minLevel": 12,
+     "requires": "Zeal",
+     "attack": [
+      "Sacrifice",
+      "Zeal",
+      "Attack"
+     ]
+    },
+    {
+     "attack": [
+      "Attack"
+     ]
+    }
+   ],
+   "avoid": [],
+   "aura": [
+    {
+     "name": "Prayer",
+     "restLifePct": 70,
+     "fightLifePct": 50,
+     "maxPotions": 2
+    },
+    {
+     "name": "Holy Fire",
+     "elem": "fire",
+     "needsCrowd": true
+    },
+    {
+     "name": "Might"
+    }
+   ],
+   "buffs": [
+    [
+     "Holy Shield"
+    ]
+   ],
+   "layout": {
+    "Might": "f1",
+    "Holy Fire": "f2",
+    "Concentration": "f3",
+    "Vigor": "f4",
+    "Holy Shield": "f5",
+    "Thorns": "f6",
+    "Resist Fire": "f7",
+    "Prayer": "f8"
+   },
+   "moves": [
+    {
+     "name": "Charge",
+     "uses": [
+      "gap"
+     ],
+     "range": 12,
+     "minGap": 5,
+     "source": "U judgment: range and gap are planning values; Charge targets a unit and the paladin must hold a melee weapon (live look pending)"
+    }
+   ],
+   "commit": {
+    "stickBonus": 800,
+    "minCommitMs": 1500,
+    "killFirstReach": 4,
+    "adjacentDist": 3.5,
+    "blockedSwings": 10,
+    "demoteSec": 8
+   },
+   "melee": {
+    "backOff": "contact",
+    "reach": 4,
+    "holdMs": 600,
+    "retreatLifePct": 40,
+    "surround": 4,
+    "surroundLifePct": 65,
+    "manaReserve": 4
+   },
+   "presses": [
+    {
+     "name": "Zeal",
+     "sliceMs": 600,
+     "source": "S today's melee holdMs, one slice per fight tick; the real attack-sequence rate waits for fidelity A1"
+    }
+   ],
+   "build": "palsac",
+   "lifePrice": [
+    "Sacrifice"
+   ],
+   "source": "OPT-IN arm B of card palexp: Sacrifice (0 mana, +75 percent per strike, 8 percent of the damage dealt as life) ahead of Zeal in the clvl 12 band, offered only while the life price rules of combat.sacrifice* allow it (V audit section 6); not a default."
   }
  ]
 }

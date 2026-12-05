@@ -1,7 +1,7 @@
 ---
 id: TASK-1712
 title: 'necroandy: Necromancer Andariel encounter row (stage, retreat, no kite)'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-04T22:00:00Z'
@@ -13,13 +13,17 @@ dependencies: []
 priority: high
 ordinal: 748000
 card: "necroandy"
-branch: agent/necroready
+branch: agent/necroready2
 lane: later
 verified: U
 owns:
+  - "internal/plandata/actgates.json"
+  - "internal/plandata/actgates.go"
+  - "internal/plandata/actgates_test.go"
   - "internal/boss/encounters.json"
   - "internal/boss/encclass_test.go"
 evidence: docs/research/necromancer-readiness-2026-12.md
+result: "Offline, tests only (not live). encounters.json: enabled Necromancer Andariel row (stageAt arrival, holdRings, kite none, retreat portal at 50, chicken 12, 4 trips), numbers U and copied from no neighbour; onByDefault false (the arena arm turns retreat on with boss.retreat 1). actgates.json: provisional necromancer class row 18/18 (hypothesis H1, U, field provisional true), not a measurement."
 exclusive: []
 contracts: []
 ---
@@ -32,7 +36,7 @@ Why: a Necromancer matches only the unscoped Andariel row (no class row): retrea
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 encounters.json has an enabled Necromancer Andariel row with a stage note, retreat and kite fields; its numbers carry U in the note and are copied from no other class
-- [ ] #2 internal/boss/encclass_test.go proves pickEncounter chooses the Necromancer row for a Necromancer hero and still the Sorceress and Paladin rows for theirs
-- [ ] #3 onByDefault stays false until the arena card decides; the result line says so
+- [x] #1 encounters.json has an enabled Necromancer Andariel row with a stage note, retreat and kite fields; its numbers carry U in the note and are copied from no other class
+- [x] #2 internal/boss/encclass_test.go proves pickEncounter chooses the Necromancer row for a Necromancer hero and still the Sorceress and Paladin rows for theirs
+- [x] #3 onByDefault stays false until the arena card decides; the result line says so
 <!-- AC:END -->
