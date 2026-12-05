@@ -44,7 +44,7 @@ func runArrive(ctx context.Context, args []string) int {
 	timeout := fs.Duration("timeout", 10*time.Minute, "hard limit for the walk")
 	gameDir := fs.String("gamedir", os.Getenv("D2BOT_GAMEDIR"), "Diablo II install (default: the instance's prefix)")
 	cache := fs.String("cache", "/tmp/d2lod-fiddyn-cache", "table cache directory")
-	clearR := fs.Int("clear", 60, "kill every other monster within this many subtiles while she is 45 to 75 subtiles away (0: off)")
+	clearR := fs.Int("clear", 40, "kill every other monster within this many subtiles while she is 46 to 80 subtiles away (0: off; keep it at 40 or less, she must stay out of the radius)")
 	wf := addWin(fs)
 	godReason := fs.String("god", "", "REASON: run the walk under the logged god-mode SETUP cheat (throwaway only); it ends before the window")
 	frameAddr := fs.String("frame-addr", "", "with -then-window: the frame counter address")
@@ -120,6 +120,7 @@ func runArrive(ctx context.Context, args []string) int {
 		}
 	}
 	cleared := 0
+	backed := false
 	// In Catacombs 4: look for her, walk toward her until she is in the list, then to the spot.
 	for try := 0; try < 40 && ctx.Err() == nil; try++ {
 		s := snap()
@@ -137,7 +138,16 @@ func runArrive(ctx context.Context, args []string) int {
 			continue
 		}
 		d := dist(s.Player.X-her.X, s.Player.Y-her.Y)
-		if *clearR > 0 && d <= 75 && d > 45 && cleared < 12 {
+		if *clearR > 0 && cleared < 12 && d < 46 && !backed {
+			// too close to clear without waking or fighting her: back off to 60 subtiles on the line first
+			backed = true
+			ang := math.Atan2(float64(s.Player.Y-her.Y), float64(s.Player.X-her.X))
+			if err := nv.GoTo(ctx, input.Point{X: her.X + int(60*math.Cos(ang)), Y: her.Y + int(60*math.Sin(ang))}); err != nil {
+				fmt.Fprintln(os.Stderr, "fiddyn arrive: back off:", err)
+			}
+			continue
+		}
+		if *clearR > 0 && d <= 80 && d >= 46 && cleared < 12 {
 			// Everything else near the spot must be dead before the window (she has no minions; another monster makes it VOID).
 			// Done while she is outside her wake radius (35 subtiles), so she stays asleep.
 			if n := others(s, *clearR); n > 0 {
