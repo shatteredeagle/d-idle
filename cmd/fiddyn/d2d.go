@@ -84,7 +84,7 @@ func runD2D(ctx context.Context, args []string) int {
 	run := fs.String("run", "", "run id for the marker (default fiddyn-<window>)")
 	extra := fs.String("probe", "", "rehearsal only: semicolon list of verbs run (ledgered when they start with debug) after the equip and printed, then the run goes on")
 	crowd := fs.Int("crowd", 0, "SETUP: this many hostile monsters spawned on a ring round the hero before the marker (the game.exe crowd; windows then keep other monsters near)")
-	crowdMon := fs.String("crowd-mon", "darkone1", "MonStats id of the crowd monster")
+	crowdMon := fs.String("crowd-mon", "22", "MonStats id of the crowd monster")
 	potions := fs.Bool("potions", true, "give one healing potion (belt 1) and one antidote (belt 2) as SETUP")
 	if err := fs.Parse(args); err != nil {
 		return 2
