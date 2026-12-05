@@ -593,7 +593,11 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 	// valuables were left on the ground for lack of room: make room (sell, stash, identify) and come back for them.
 	// Pack >= 80 percent only, so a lone 2x3 item that does not fit a nearly empty pack cannot loop trips; the trip
 	// rides the same gates as every routine trip (boss run, no-portal step, cooldown) in tripDue.
-	if lb, ok := r.d.Loot.(leftBehinder); ok && known && !p.InTown() && full >= leftBehindPackPct && !r.packFullQuiet() {
+	// Need-driven (card stalls, owner 2026-12-05, the Kolbot/SoloLeveling rule: ideas only): below that line the trip is
+	// also raised when something in the pack can be sold, at most once per town.makeRoomMin minutes after any trip; with
+	// nothing to sell it stays quiet (a pack of keepers does not loop trips). The 80 percent line stays the fallback.
+	// V (Neo log 2026-12-05 10:14 to 10:21): five items left with the pack at 70 to 77 percent and no trip.
+	if lb, ok := r.d.Loot.(leftBehinder); ok && known && !p.InTown() && !r.packFullQuiet() && (full >= leftBehindPackPct || r.makeRoomDue(s)) {
 		if n := lb.LeftBehind(); n > 0 {
 			hard = true
 			plan.Sell, plan.Stash, plan.Identify = true, true, true
@@ -2203,4 +2207,14 @@ func levelGapRefusal(diff string, level, mlvl int) string {
 		return ""
 	}
 	return fmt.Sprintf("clvl %d too far below monster level %d", level, mlvl)
+}
+
+// makeRoomDue is the need-driven part of the left-behind trip: the pack holds something the town will sell and the last
+// trip is at least town.makeRoomMin minutes ago (0 = the rule is off, only the 80 percent line raises the trip).
+func (r *Runner) makeRoomDue(s *d2.Snapshot) bool {
+	gap := time.Duration(r.e.Tune.Town.MakeRoomMin) * time.Minute
+	if gap <= 0 || r.e.Clock.Now().Sub(r.getLastTrip()) < gap {
+		return false
+	}
+	return r.sellable(s) > 0
 }
