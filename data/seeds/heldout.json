@@ -105,6 +105,7 @@
     "pass_rule": "enable criteria of dark-launch row route.manaKitFit: the knob 1 arm has no `route guard: blocked monastery (N mana potions` line, no death, no new hard invariant breach, writes after start 0, same 8 seeds as the knob 0 arm",
     "evidence": "docs/probes/mana-kit-fit-2026-12-04.md",
     "note": "Criteria run, not a release claim and not part of the 10-seed rule. Evidence: docs/probes/mana-kit-fit-2026-12-04.md"
+  },
   "boss_behaviour_3": {
     "decided": "2026-12-04 (owner go, card palexp, committed before any measured run)",
     "seeds": [620, 621, 622, 623, 624, 625, 626, 627],
