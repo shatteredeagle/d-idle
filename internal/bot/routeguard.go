@@ -26,6 +26,7 @@ func (r *Runner) fillRoute(w *task.World, class d2.Class, p *d2.Player) {
 	w.ImbueUseful = class == d2.Barbarian || class == d2.Paladin || class == d2.Assassin
 	w.TowerMinLevel, w.TowerMinLevelMerc, w.TowerNeedsMerc = t.Route.TowerMinLevel, t.Route.TowerMinLevelMerc, t.Route.TowerNeedsMerc != 0
 	r.fillTower(w, t.Route, class, p)
+	r.fillManaKit(w, p)
 	w.RouteBlocked = task.RouteWhy(*w)
 	w.TowerBlocked = r.towerWhy(*w, p)
 	line := task.RouteLine(*w)
@@ -119,13 +120,21 @@ func (r *Runner) guardWorld(s *d2.Snapshot) *task.World {
 	w.HasTP, w.ManaPotions = in.HasTP, in.Belt.MP
 	r.fillKit(&w, s)
 	w.Caster = s.Player.Class.Caster()
-	if r.e.Tune.Route.ManaKitFit != 0 {
-		// An unknown class has no row: the flat count stays (TraitsOf names the class elsewhere).
-		if t, err := d2.TraitsOf(s.Player.Class); err == nil {
-			w.ManaKitBarPct, w.MaxMana, w.ManaPotRestore = t.ManaKitBarPct, s.Player.MaxMana, minorManaRestore
-		}
-	}
+	r.fillManaKit(&w, s.Player)
 	return &w
+}
+
+// fillManaKit sets the three fields that let the road and tower kit scale the mana floor to the hero's pool (knob
+// route.manaKitFit; 0 leaves the flat count). Both World builders call it: the task World (fillRoute) decides the gate
+// and writes the log line, guardWorld serves the orders guard and the facts (probe docs/probes/mana-kit-fit-2026-12-04.md).
+func (r *Runner) fillManaKit(w *task.World, p *d2.Player) {
+	if r.e.Tune.Route.ManaKitFit == 0 || p == nil {
+		return
+	}
+	// An unknown class has no row: the flat count stays (TraitsOf names the class elsewhere).
+	if t, err := d2.TraitsOf(p.Class); err == nil {
+		w.ManaKitBarPct, w.MaxMana, w.ManaPotRestore = t.ManaKitBarPct, p.MaxMana, minorManaRestore
+	}
 }
 
 // minorManaRestore is the mana a Minor Mana Potion restores, the only mana potion the early shop sells (U: not read from
