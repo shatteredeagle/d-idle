@@ -98,6 +98,7 @@ func (r *Runner) step(ctx context.Context) bool {
 	if isDead(p) {
 		return r.deathWait(c)
 	}
+	r.townStall(snap, c.goal != nil && !c.paused && !r.parkedBoard.Load() && !r.noProfile.Load())
 	if r.campaignStall(ctx, snap, c.goal != nil && !c.paused && !r.parkedBoard.Load() && !r.noProfile.Load()) {
 		return true
 	}
