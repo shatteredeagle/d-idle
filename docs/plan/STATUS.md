@@ -216,7 +216,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d79438466 12-05 12:04 `Merge agent/palgatefix: Merge branch 'main' into palgatefix` (palgatefix)
 - 01b1799ac 12-05 12:04 `Merge agent/act1matrix: Merge branch 'main' into act1matrix` (act1matrix)
+- 51bc06a56 12-05 12:02 `Merge branch 'main' into palgatefix` (-)
 - 9b8d2c295 12-05 12:02 `Merge branch 'main' into act1matrix` (-)
 - a7d7e264e 12-05 11:57 `Merge agent/vaultverbs: Merge remote-tracking branch 'origin/main' into agent/vaultverbs` (vaultverbs)
 - d75b89548 12-05 11:55 `Merge remote-tracking branch 'origin/main' into agent/vaultverbs` (-)
@@ -224,6 +226,4 @@
 - 96592c43d 12-05 11:52 `Merge remote-tracking branch 'origin/main' into agent/vaultnowhere` (-)
 - f2db2641a 12-05 11:50 `Merge agent/vaultscfix: Merge remote-tracking branch 'origin/main' into agent/vaultscfix` (vaultscfix)
 - f1d2c906f 12-05 11:47 `Merge remote-tracking branch 'origin/main' into agent/vaultscfix` (-)
-- 4d18278c7 12-05 11:47 `Merge agent/palgate: Merge origin/main into palgate (keep both seed blocks)` (palgate)
-- 65128d171 12-05 11:43 `Merge origin/main into palgate (keep both seed blocks)` (-)
 <!-- statusgen:end -->
