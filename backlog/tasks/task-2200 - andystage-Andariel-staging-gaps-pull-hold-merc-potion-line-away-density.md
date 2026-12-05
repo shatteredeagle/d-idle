@@ -42,6 +42,7 @@ evidence: "docs/research/andariel-staging-2026-12-05.md; docs/probes/andystage-2
 exclusive: []
 contracts:
   - "docs/contracts/merc-policy.md"
+updated_date: '2026-12-05 23:16'
 ---
 
 ## Description
