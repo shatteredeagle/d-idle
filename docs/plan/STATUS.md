@@ -138,6 +138,7 @@
 | townbuyact | in-progress | - | `internal/town/potionact.go`<br>`internal/town/potionact_test.go` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
 | ready-meter | deferred | - | `internal/watch/unlockrisk.go`<br>`internal/watch/unlockrisk_test.go` | - |
+| andystage | in-progress | - | `internal/boss/encounters.json`<br>`internal/boss/encounter.go`<br>`internal/boss/run.go`<br>`internal/boss/pullhold_test.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_merc.go`<br>`internal/merc/logs_test.go`<br>`internal/combat/position.go`<br>`internal/combat/pure_test.go`<br>`internal/combat/mercfield_test.go`<br>`cmd/d2bot/boss.go`<br>`docs/knobs.md`<br>`docs/contracts/merc-policy.md`<br>`internal/merc/gear_test.go`<br>`docs/research/andariel-staging-2026-12-05.md`<br>`docs/probes/andystage-2026-12-05.md`<br>`data/seeds/heldout.d/andystage.json`<br>`data/darklaunch/boss.pullHold.json` | - |
 | respecwire | proposed | - | `internal/bot/respecdriver_wire.go` | - |
 | ready-whyline | deferred | - | `internal/bot/whyline.go`<br>`internal/bot/whyline_test.go` | - |
 | ready-bossrows | deferred | - | `internal/readiness/bossrows.go`<br>`internal/readiness/bossrows_test.go` | - |
@@ -231,6 +232,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e59bce170 12-05 17:56 `Merge agent/andystage: andystage: probe doc Sorceress new arm, card text after dropping the duplicate density rule` (andystage)
+- e6c36cb57 12-05 17:52 `Merge remote-tracking branch 'origin/main' into agent/andystage` (-)
+- 07dcb2948 12-05 17:48 `Merge origin/main into agent/andystage: take main's awayPoint density rule` (-)
 - 4afcf399c 12-05 17:45 `Merge agent/slotest: Merge branch 'main' into slotest` (slotest)
 - ac11f40e4 12-05 17:44 `Merge branch 'main' into slotest` (-)
 - 9c5a3f099 12-05 17:42 `Merge origin/main into agent/slotest` (-)
@@ -238,7 +242,4 @@
 - 1cd5772cc 12-05 17:37 `Merge remote-tracking branch 'origin/main' into agent/viewerfps2` (-)
 - bb48ef028 12-05 17:32 `Merge origin/main into agent/slotest` (-)
 - 5d0543fb8 12-05 17:24 `Merge agent/kolbotlane2: Merge branch 'main' into kolbotlane2` (kolbotlane2)
-- 821f85d1f 12-05 17:22 `Merge branch 'main' into kolbotlane2` (-)
-- 1e9108397 12-05 17:21 `Merge agent/leakfast: Merge branch 'main' into leakfast` (leakfast)
-- fbe54bcb8 12-05 17:20 `Merge branch 'main' into leakfast` (-)
 <!-- statusgen:end -->
