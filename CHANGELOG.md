@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- linuxtray: Windows tray persistent (ends on Hide, tray off, logoff); docs and card <!--sg:agent/linuxtray-->
 - fiddyn: retract the setup-difference verdicts, corrected table, card result <!--sg:agent/fiddyn-->
 - Merge branch 'main' into monfid1 <!--sg:agent/monfid1-->
 - Merge branch 'main' into dlmana2 <!--sg:agent/cardfix1743-->
