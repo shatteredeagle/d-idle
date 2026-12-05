@@ -217,14 +217,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 833c7f694 12-05 13:52 `Merge agent/priorartcommunity: Merge branch 'main' into priorartcommunity` (priorartcommunity)
+- 16d6f0431 12-05 13:50 `Merge branch 'main' into priorartcommunity` (-)
 - 58aa9f7fa 12-05 13:45 `Merge agent/skillscaffold: Merge branch 'main' into kolbotskills` (skillscaffold)
 - f7a156a90 12-05 13:44 `Merge branch 'main' into kolbotskills` (-)
+- 21f2c13c1 12-05 13:41 `Merge remote-tracking branch 'origin/main' into agent/priorartcommunity` (-)
 - 8d48a1e48 12-05 13:39 `Merge origin/main into agent/skillscaffold` (-)
 - 975317e98 12-05 13:30 `Merge agent/priorartengine: Merge branch 'main' into priorartengine` (priorartengine)
 - 315cb9ad0 12-05 13:30 `Merge agent/priorartkolbot: Merge branch 'main' into priorartkolbot` (priorartkolbot)
 - 7f1814166 12-05 13:28 `Merge branch 'main' into priorartengine` (-)
 - e8ea86187 12-05 13:28 `Merge branch 'main' into priorartkolbot` (-)
-- 602f2f59c 12-05 13:26 `Merge agent/priorartother: Merge branch 'main' into priorartother` (priorartother)
-- 1794c39c3 12-05 13:24 `Merge branch 'main' into priorartother` (-)
-- 2a08bf177 12-05 13:23 `Merge agent/priorartaudit: Merge branch 'main' into priorartaudit` (priorartaudit)
 <!-- statusgen:end -->
