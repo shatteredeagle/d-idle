@@ -19,6 +19,16 @@ lane: next
 verified: U
 owns:
   - "docs/research/priorart/other-bots-and-tools-2026-12-05.md"
+  - "backlog/tasks/task-2041 - farmband-level-banded-farm-schedule-as-data-with-tal-rasha-a.md"
+  - "backlog/tasks/task-2042 - staticboss-sorceress-boss-opener-rules-static-field-count-li.md"
+  - "backlog/tasks/task-2043 - tracekinds-log-analyzers-for-potions-wasted-boss-not-attacke.md"
+  - "backlog/tasks/task-2044 - bandhealth-level-banded-health-and-chicken-table-with-a-town.md"
+  - "backlog/tasks/task-2045 - itemscore-table-driven-item-score-for-the-equip-unlock.md"
+  - "backlog/tasks/task-2046 - progresswatch-no-progress-ladder-with-tile-blacklist-cursor.md"
+  - "backlog/tasks/task-2047 - affixrows-curse-and-aura-rows-amplify-damage-decrepify-lower.md"
+  - "backlog/tasks/task-2048 - pointrules-stat-points-follow-the-next-wanted-item-hold-poin.md"
+  - "backlog/tasks/task-2049 - earlyrules-clvl-1-to-12-small-rules-low-mana-primary-attack.md"
+  - "backlog/tasks/task-2050 - enginehaz-stock-engine-hazards-clock-rollover-belt-pickup-an.md"
 evidence: "read-only clones and gh api metadata, 2026-12-05; doc cites file and line; tools/preflight-local.sh last line in the report"
 exclusive: []
 contracts: []
