@@ -22,7 +22,6 @@ owns:
   - "internal/combat/pinfirst_test.go"
   - "internal/combat/fight.go"
   - "internal/combat/crowd.go"
-  - "internal/combat/nest.go"
 exclusive: []
 contracts: []
 result: "Verified offline, not live. A crowd retreat step that leaves the hero within 2 subtiles pins at once (one no-op, was two) when its bounded walk ends and is remembered for combat.crowdFailSec (5): no second retreat in that window, so the ready potion is drunk and else the hero fights; the flee of abortFight is bounded and respects the pin. Knobs: combat.crowdStepSec (3, the step deadline) and combat.crowdFailSec (5, the memory); defaults ship ON (defect fix). Offline tests Paladin and Sorceress in internal/combat/nestguard_test.go."
