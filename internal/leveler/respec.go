@@ -47,6 +47,8 @@ type RespecStep struct {
 	// Refund is "both" (the game's Akara reset, the default), "skills" or "stats". Only "both" is game behaviour; the other two exist
 	// only through the fork's `debug respec` verb and the Akara dialog can never do them (docs/respec-driver.md).
 	Refund string
+	// WhenOwned are items the hero must own (>= count) besides reaching AtClvl; empty means level only (respecwhen.go).
+	WhenOwned []GearNeed
 }
 
 // Refund scopes of a respec step.
@@ -115,6 +117,10 @@ func (r rawRespec) step() (RespecStep, error) {
 	if st.AtClvl < 2 {
 		return st, fmt.Errorf("respec to %s: at_clvl %d: %w", r.To, st.AtClvl, ErrRespecBad)
 	}
+	var gerr error
+	if st.WhenOwned, gerr = parseGearNeeds(r.WhenOwned); gerr != nil {
+		return st, fmt.Errorf("respec to %s: %w", r.To, gerr)
+	}
 	st.Stats = [numAttr]int{r.Stats.Strength, r.Stats.Dexterity, r.Stats.Vitality, r.Stats.Energy}
 	for _, v := range st.Stats {
 		if v < 0 {
@@ -150,6 +156,8 @@ type RespecState struct {
 	Status map[string]string
 	// Locked and AutoSpend: the hero follows a locked build with Auto-spend on (D4).
 	Locked, AutoSpend bool
+	// Owned counts items the hero holds (stash, inventory, worn) by lower-case key, for steps with when_owned.
+	Owned map[string]int
 }
 
 // RespecDecision is the planner's answer for one town arrival.
@@ -185,7 +193,10 @@ func (b *Build) NextRespec(st RespecState) RespecDecision {
 			d.Missed = append(d.Missed, s)
 			continue
 		}
-		if rank > cur || st.Clvl < s.AtClvl {
+		if rank > cur {
+			continue
+		}
+		if due, _ := RespecDue(s, st.Clvl, st.Owned); !due {
 			continue
 		}
 		switch {
