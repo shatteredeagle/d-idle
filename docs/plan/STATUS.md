@@ -216,14 +216,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a7d7e264e 12-05 11:57 `Merge agent/vaultverbs: Merge remote-tracking branch 'origin/main' into agent/vaultverbs` (vaultverbs)
+- d75b89548 12-05 11:55 `Merge remote-tracking branch 'origin/main' into agent/vaultverbs` (-)
+- 20467eea6 12-05 11:54 `Merge agent/vaultnowhere: Merge remote-tracking branch 'origin/main' into agent/vaultnowhere` (vaultnowhere)
+- 96592c43d 12-05 11:52 `Merge remote-tracking branch 'origin/main' into agent/vaultnowhere` (-)
+- f2db2641a 12-05 11:50 `Merge agent/vaultscfix: Merge remote-tracking branch 'origin/main' into agent/vaultscfix` (vaultscfix)
+- f1d2c906f 12-05 11:47 `Merge remote-tracking branch 'origin/main' into agent/vaultscfix` (-)
+- 4d18278c7 12-05 11:47 `Merge agent/palgate: Merge origin/main into palgate (keep both seed blocks)` (palgate)
+- 65128d171 12-05 11:43 `Merge origin/main into palgate (keep both seed blocks)` (-)
 - 3ea740f15 12-05 11:16 `Merge agent/navstall: Merge origin/main into navstall` (navstall)
 - b4eda233b 12-05 11:11 `Merge origin/main into navstall` (-)
-- febdc1c19 12-05 11:07 `Merge agent/macbuild3: macbuild3: kit3 and notarize-app3.sh on the Mac, local drill of the signed app` (macbuild3)
-- 6b9dc2721 12-05 10:44 `Merge agent/openwait: Merge branch 'main' into openwait` (openwait)
-- b4acb22ce 12-05 10:44 `Merge agent/livefeed: Merge branch 'main' into livefeed` (livefeed)
-- 926068a54 12-05 10:43 `Merge branch 'main' into openwait` (-)
-- 0fc25f770 12-05 10:43 `Merge branch 'main' into livefeed` (-)
-- dfbeeb678 12-05 10:42 `Merge agent/vaultstatus: Merge branch 'main' into vaultstatus` (vaultstatus)
-- 3a5346de6 12-05 10:41 `Merge branch 'main' into vaultstatus` (-)
-- d3367f219 12-05 09:42 `Merge agent/appfresh: appfresh: card assignee` (appfresh)
 <!-- statusgen:end -->

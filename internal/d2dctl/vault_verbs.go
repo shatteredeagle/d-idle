@@ -149,6 +149,7 @@ func mapVaultErr(err error) error {
 // VaultRecord is one item as the fork serialises it: the bytes of a save's item record plus a decoded view.
 type VaultRecord struct {
 	UnitID int
+	NoUnit bool   // the fork printed `#-1`: an item with no unit id; readable, never addressable (parseVaultLines drops it)
 	Raw    string // hex as the item lies (file version 0x60); carries the cell
 	Norm   string // hex with the place cleared: the comparison key and what `item create` takes
 	X, Y   float64
@@ -195,15 +196,18 @@ func (r VaultRecord) DedupeKey(game string) string {
 // ParseVaultLine parses one `#id raw=.. norm=.. [at=x,y] code=.. ...` line.
 func ParseVaultLine(line string) (VaultRecord, error) {
 	var r VaultRecord
-	if !isUnitTok(strings.TrimSpace(line)) {
+	fs := strings.Fields(line)
+	if len(fs) == 0 || (!isUnitTok(fs[0]) && fs[0] != "#-1") {
 		return r, fmt.Errorf("d2dctl: not a vault record line: %q", line)
 	}
-	fs := strings.Fields(line)
 	id, err := unitID(fs[0])
 	if err != nil {
 		return r, err
 	}
 	r.UnitID = id
+	// The rebase-20261130 fork line lists items it holds without a unit id (V live, card vaultverbs) as `#-1`: a real
+	// record (raw and norm are there), but nothing can address it by id (item vault, item full <id>).
+	r.NoUnit = id == -1
 	kv := ParseKV(strings.Join(fs[1:], " "))
 	r.Raw, _ = kv.Get("raw")
 	r.Norm, _ = kv.Get("norm")
@@ -273,6 +277,9 @@ func parseVaultLines(r *Reply) ([]VaultRecord, error) {
 		rec, err := ParseVaultLine(l)
 		if err != nil {
 			return out, err
+		}
+		if rec.NoUnit {
+			continue
 		}
 		out = append(out, rec)
 	}

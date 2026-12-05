@@ -1433,6 +1433,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [paladin-aura-live-2026-11-26.md](probes/paladin-aura-live-2026-11-26.md): Paladin aura state on d2d, measured live (2026-11-26) (status: probe result, read-only on the bot; no fix needed for the pick path. Follows...)
 - [paladin-damage-experiment-2026-12-04.md](probes/paladin-damage-experiment-2026-12-04.md): Paladin damage experiment, 2026-12-04 (status: measured (card `palexp`, TASK-1790; owner go 2026-12-04, popup "fix the arena mana first, then run all...)
 - [paladin-default-proof-2026-11-29.md](probes/paladin-default-proof-2026-11-29.md): Paladin default build: Blessed Hammer, Holy Shield (card skp-paladin-default, TASK-1291) (status: current (agent skp-paladin, branch agent/skp-paladin). No live run was made by this card (see section 1)....)
+- [paladin-gate-confirm-2026-12-05.md](probes/paladin-gate-confirm-2026-12-05.md): Paladin Andariel gate level: confirmation and level-versus-gear separation (2026-12-05) (status: current (card palgate, TASK-1800). Arena evidence, CHEATED setup (position, level, gear, potions, merc,...)
 - [paladin-hammer-rerun2-2026-11-30.md](probes/paladin-hammer-rerun2-2026-11-30.md): Paladin clone rerun 2, Hammerdin guide, 2026-11-30 (TASK-1409, card paladinhammer2)
 - [paladin-hammer-rerun3-2026-12-01.md](probes/paladin-hammer-rerun3-2026-12-01.md): Paladin Hammerdin proof from a fresh hero, 2026-12-01 (TASK-1453, card paladinhammer3)
 - [paladin-hammer-rerun4-2026-12-01.md](probes/paladin-hammer-rerun4-2026-12-01.md): Paladin Hammerdin late-cheated run, 2026-12-01 (TASK-1460, card paladinhammer4)
@@ -1539,6 +1540,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [vault-rings-2026-11-24.md](probes/vault-rings-2026-11-24.md): Why the Vault never holds a ring (2026-11-24)
 - [vault-spike-2026-11-16.md](probes/vault-spike-2026-11-16.md): Ethereal Vault V0 spike: capture and create on the d2d fork (result) (status: RESULT, 2026-11-16 (task TASK-578). Design: `docs/design/loot-vault-2026-11-16.md` section 1.7. Tags: V =...)
 - [vault-tabs-graduation-2026-12-05.md](probes/vault-tabs-graduation-2026-12-05.md): loot.vaultTabs graduation status (card vaultstatus, 2026-12-05)
+- [vault-tabs-graduation-runs-2026-12-05.md](probes/vault-tabs-graduation-runs-2026-12-05.md): loot.vaultTabs graduation: scenario runs on the Mac lab (2026-12-05)
+- [vault-verbs-itemfull-2026-12-05.md](probes/vault-verbs-itemfull-2026-12-05.md): vaultverbs: `item full` answers a `#-1` unit on the rebase-20261130 d2d line (card vaultverbs, 2026-12-05)
 - [vaultflip-2026-11-29.md](probes/vaultflip-2026-11-29.md): Vault tabs flip with the vault cleared (2026-11-29)
 - [verify-sweep-2026-12-03.md](probes/verify-sweep-2026-12-03.md): Verify sweep, 2026-12-03
 - [video-feed-2026-11-15.md](probes/video-feed-2026-11-15.md): Probe: lossless delta feed on real d2d frames (card videofeed, 2026-11-15)

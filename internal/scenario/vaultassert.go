@@ -17,6 +17,7 @@ const (
 	AVaultSold     = "vault_sold"            // min, max: records sold by the instant sale; with index: their gold added up equals the reply's sale.gold, and that equals sale.stashAfter - sale.stashBefore
 	AVaultMissed   = "vault_missed"          // min, max: missed.count of GET /api/vault
 	AVaultAPI      = "vault_api"             // path, equals or min or max: a field of the last GET /api/vault sample
+	AVaultCheck    = "vault_check"           // no findings of `d2bot ops vault check` on the vault after the run (open intents, duplicates, positions the replay put on the shelf)
 	vaultWhichSeed = "seeded"
 )
 
@@ -38,6 +39,9 @@ type VaultFacts struct {
 	Records []VaultRecFact  `json:"records"`
 	Journal []string        `json:"journal,omitempty"`
 	API     json.RawMessage `json:"api,omitempty"`
+	// Checked is true when the runner ran the read-only vault check on the store after the bot ended; Findings are its lines.
+	Checked  bool     `json:"checked,omitempty"`
+	Findings []string `json:"findings,omitempty"`
 }
 
 // VaultJournal words the event of the vault log (internal/vault) as one line `<word> <code> <id>`. The words are the
@@ -94,6 +98,7 @@ func (a Assert) validateVault() error {
 		if a.Max == nil && a.Min == 0 {
 			return fmt.Errorf("%s needs min or max", a.Kind)
 		}
+	case AVaultCheck:
 	case AVaultPresent:
 		if a.Which != "" && a.Which != vaultWhichSeed {
 			return fmt.Errorf("vault_records_present which %q (want seeded)", a.Which)
@@ -190,7 +195,16 @@ func evalVault(a Assert, st State) AssertResult {
 			min = 1
 		}
 		return rangeResult(n, min, a.Max, "vault journal lines matching "+a.Pattern)
+	case AVaultCheck:
+		if !v.Checked {
+			return unobs("vault check", "the vault directory")
+		}
+		return AssertResult{OK: len(v.Findings) == 0, Want: "d2bot ops vault check: 0 findings", Got: fmt.Sprintf("%d: %s", len(v.Findings), strings.Join(v.Findings, "; "))}
 	case AVaultMissed:
+		// the page omits `missed` until a drop was missed: no section on a sampled page is zero
+		if _, has := JSONPath(v.API, "missed"); len(v.API) > 0 && !has {
+			return rangeResult(0, a.Min, a.Max, "missed drops")
+		}
 		return apiNumber(v.API, "missed.count", a.Min, a.Max, "missed drops")
 	case AVaultAPI:
 		if len(v.API) == 0 {
@@ -308,7 +322,7 @@ func NeedsVaultSample(s Scenario) bool {
 func NeedsVault(s Scenario) bool {
 	for _, a := range s.Assert {
 		switch a.Kind {
-		case AVaultLog, AVaultCount, AVaultPresent, AVaultMissed, AVaultAPI, AVaultRevealed, AVaultSold:
+		case AVaultLog, AVaultCount, AVaultPresent, AVaultMissed, AVaultAPI, AVaultRevealed, AVaultSold, AVaultCheck:
 			return true
 		}
 	}
