@@ -112,6 +112,7 @@
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | engagetune | in-progress | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/commit_test.go`<br>`tools/provingground/engagement_stats.py`<br>`docs/probes/engagement-tune-2026-12-04.md` | - |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
+| necroneeds | in-progress | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go` | - |
 | necroarena | in-progress | - | `data/seeds/heldout.json`<br>`docs/probes/necromancer-compare-2026-12-05.md`<br>`docs/probes/necromancer-arena-2026-12.md` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
@@ -223,7 +224,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 64abb320d 12-05 16:18 `Merge agent/necroready3: Merge branch 'main' into necroready3` (necroready3)
 - 0c46b1faf 12-05 16:17 `Merge agent/trayquit: Merge branch 'main' into trayquit` (trayquit)
+- 1bb2b54e9 12-05 16:12 `Merge branch 'main' into necroready3` (-)
 - 634a7de02 12-05 16:12 `Merge branch 'main' into trayquit` (-)
 - 9a91d7b52 12-05 16:12 `Merge agent/priorartround2: Merge branch 'main' into priorartround2` (priorartround2)
 - c4e35c110 12-05 16:10 `Merge branch 'main' into priorartround2` (-)
@@ -231,6 +234,4 @@
 - 14b37e0c0 12-05 15:58 `Merge agent/townbuy: Merge branch 'main' into townbuy` (townbuy)
 - be81687ab 12-05 15:55 `Merge remote-tracking branch 'origin/main' into agent/trayquit` (-)
 - 8dd8118e8 12-05 15:55 `Merge branch 'main' into respecmerc` (-)
-- 2007be11c 12-05 15:55 `Merge branch 'main' into townbuy` (-)
-- 14dbfe012 12-05 15:50 `Merge agent/gearscore: Merge branch 'main' into gearscore` (gearscore)
 <!-- statusgen:end -->
