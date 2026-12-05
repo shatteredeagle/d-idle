@@ -127,7 +127,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
-.github/workflows/didle-release.yml  live-agent  releasepath
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -151,7 +150,6 @@ cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
-cmd/didlebundle/e2e_real_test.go  live-agent  releasepath
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
@@ -262,7 +260,6 @@ docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
-docs/research/release-path-review-2026-12-04.md  live-agent  releasepath
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
@@ -326,7 +323,6 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
-internal/didleupdate/darwin_extract_test.go  live-agent  releasepath
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/leveler/build.go  credit-runner  respecdriver
@@ -372,7 +368,6 @@ internal/town/seed_test.go  credit-runner  townnpcpreset
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
-tools/ci/release-review.sh  live-agent  releasepath
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macdeploy
