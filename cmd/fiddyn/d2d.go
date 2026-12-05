@@ -83,6 +83,8 @@ func runD2D(ctx context.Context, args []string) int {
 	ledgerPath := fs.String("ledger", os.Getenv("D2CHEAT_LEDGER"), "cheat ledger (setup writes; the run marker)")
 	run := fs.String("run", "", "run id for the marker (default fiddyn-<window>)")
 	extra := fs.String("probe", "", "rehearsal only: semicolon list of verbs run (ledgered when they start with debug) after the equip and printed, then the run goes on")
+	crowd := fs.Int("crowd", 0, "SETUP: this many hostile monsters spawned on a ring round the hero before the marker (the game.exe crowd; windows then keep other monsters near)")
+	crowdMon := fs.String("crowd-mon", "darkone1", "MonStats id of the crowd monster")
 	potions := fs.Bool("potions", true, "give one healing potion (belt 1) and one antidote (belt 2) as SETUP")
 	if err := fs.Parse(args); err != nil {
 		return 2
@@ -149,7 +151,7 @@ func runD2D(ctx context.Context, args []string) int {
 		defer c.Close()
 	}
 	dc := &d2dCheat{l: led, c: c, char: *name, run: *run}
-	spot, err := setupD2D(ctx, c, dc, *level, *life, *radius, *potions, *extra)
+	spot, err := setupD2D(ctx, c, dc, *level, *life, *radius, *potions, *extra, *crowd, *crowdMon)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "fiddyn d2d: setup:", err)
 		return 4
@@ -166,7 +168,7 @@ func runD2D(ctx context.Context, args []string) int {
 	defer closeOut()
 	w.Put(Header{K: "h", Engine: "d2d", Window: *wf.window, Frames: *wf.frames, Char: *name, Seed: *seed, Started: time.Now().UTC().Format(time.RFC3339),
 		Binary: *wf.binary, Setup: fmt.Sprintf("level=%d life=%d potions=%v run=%s %s", *level, *life, *potions, *run, *wf.setup), Spot: spot, Frame: "lockstep tick", Acts: *wf.acts})
-	f := RunWindow(ctx, &D2DSampler{C: c, Skip: true}, D2DActor{C: c}, Cfg{Frames: *wf.frames, Acts: acts, MaxWall: 40 * time.Minute}, w, nil)
+	f := RunWindow(ctx, &D2DSampler{C: c, Skip: true}, D2DActor{C: c}, Cfg{Frames: *wf.frames, Acts: acts, MaxWall: 40 * time.Minute, AllowNear: crowdAllow(*crowd)}, w, nil)
 	n, _, werr := led.WritesAfterStart(*run)
 	fmt.Fprintf(os.Stderr, "fiddyn d2d: window %s frames=%d void=%v %s writes after start: %d (err %v)\n", *wf.window, f.Frames, f.Void, f.VoidReason, n, werr)
 	if f.Void || n != 0 || werr != nil {
@@ -177,7 +179,7 @@ func runD2D(ctx context.Context, args []string) int {
 
 // setupD2D is the d2d side SETUP: level, a huge life, Catacombs 4, the level cleared of everything but her, the hero on the
 // spot, a potion and an antidote on the belt. It returns the spot description for the header.
-func setupD2D(ctx context.Context, c *d2dctl.Client, dc *d2dCheat, level, life int, radius float64, potions bool, probe string) (string, error) {
+func setupD2D(ctx context.Context, c *d2dctl.Client, dc *d2dCheat, level, life int, radius float64, potions bool, probe string, crowd int, crowdMon string) (string, error) {
 	step := func(n int) error { _, err := c.Step(ctx, n); return err }
 	if _, err := dc.do(ctx, fmt.Sprintf("debug stat 12 %d", level), "hero level, same as the game.exe arm"); err != nil {
 		return "", err
@@ -269,6 +271,20 @@ func setupD2D(ctx context.Context, c *d2dctl.Client, dc *d2dCheat, level, life i
 			}
 		}
 	}
+	for left := crowd; left > 0; {
+		n := min(left, 15)
+		left -= n
+		if _, err := dc.do(ctx, fmt.Sprintf("debug spawn %s %d near", crowdMon, n), "the game.exe arm has 16 to 29 other monsters round the hero: the same kind of crowd here"); err != nil {
+			return "", err
+		}
+	}
+	if crowd > 0 {
+		if err := step(10); err != nil {
+			return "", err
+		}
+	}
 	// She wakes by herself inside her aggro radius; the hero does nothing until the scripted belt actions.
 	return spot, nil
 }
+
+func crowdAllow(n int) bool { return n > 0 }
