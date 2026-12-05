@@ -3,7 +3,7 @@
 #   pre-commit  runs tools/precommit-cards.sh --staged (card checks, ownscheck, leakcheck on the index; about 5 s)
 # Skip once: SKIP_CARD_CHECKS=1 git commit ... . Remove: tools/install-hooks.sh --remove. Idempotent; never overwrites a foreign hook.
 set -eu
-cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+cd "$(dirname "$0")/.."
 hooks=$(git rev-parse --git-common-dir)/hooks
 mark="# d2lod-bot hook (tools/install-hooks.sh)"
 h=$hooks/pre-commit
