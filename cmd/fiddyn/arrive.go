@@ -43,6 +43,7 @@ func runArrive(ctx context.Context, args []string) int {
 	timeout := fs.Duration("timeout", 10*time.Minute, "hard limit for the walk")
 	gameDir := fs.String("gamedir", os.Getenv("D2BOT_GAMEDIR"), "Diablo II install (default: the instance's prefix)")
 	cache := fs.String("cache", "/tmp/d2lod-fiddyn-cache", "table cache directory")
+	clearR := fs.Int("clear", 60, "kill every other monster within this many subtiles while she is 45 to 75 subtiles away (0: off)")
 	dry := fs.Bool("dry", false, "read only: print where hero and she are, send no input")
 	if err := fs.Parse(args); err != nil {
 		return 2
@@ -50,7 +51,7 @@ func runArrive(ctx context.Context, args []string) int {
 	ctx, cancel := context.WithTimeout(ctx, *timeout)
 	defer cancel()
 	log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelInfo}))
-	e, nv, closeFn, err := arriveEnv(ctx, log, *gameDir, *cache, *dry)
+	e, nv, cb, closeFn, err := arriveEnv(ctx, log, *gameDir, *cache, *dry)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "fiddyn arrive: setup:", err)
 		return 3
@@ -92,6 +93,7 @@ func runArrive(ctx context.Context, args []string) int {
 			return 4
 		}
 	}
+	cleared := 0
 	// In Catacombs 4: look for her, walk toward her until she is in the list, then to the spot.
 	for try := 0; try < 40 && ctx.Err() == nil; try++ {
 		s := snap()
@@ -109,6 +111,16 @@ func runArrive(ctx context.Context, args []string) int {
 			continue
 		}
 		d := dist(s.Player.X-her.X, s.Player.Y-her.Y)
+		if *clearR > 0 && d <= 75 && d > 45 && cleared < 12 {
+			// Everything else near the spot must be dead before the window (she has no minions; another monster makes it VOID).
+			// Done while she is outside her wake radius (35 subtiles), so she stays asleep.
+			if n := others(s, *clearR); n > 0 {
+				cleared++
+				fmt.Fprintf(os.Stderr, "fiddyn arrive: %d other monsters within %d: clearing (round %d)\n", n, *clearR, cleared)
+				_, _ = cb.Clear(ctx, combat.ClearOpts{Radius: *clearR, Timeout: 40 * time.Second})
+				continue
+			}
+		}
 		if math.Abs(d-float64(*spot)) <= 3 {
 			return arriveReport(e, *spot)
 		}
@@ -163,10 +175,10 @@ func arriveReport(e *env.Env, spot int) int {
 }
 
 // arriveEnv builds the nav and combat the way cmd/bossrun's setup does (a copy: package main cannot be imported).
-func arriveEnv(ctx context.Context, log *slog.Logger, gameDir, cache string, dry bool) (*env.Env, *nav.Navigator, func(), error) {
+func arriveEnv(ctx context.Context, log *slog.Logger, gameDir, cache string, dry bool) (*env.Env, *nav.Navigator, *combat.Fighter, func(), error) {
 	src, err := mem.OpenGame() // honours D2BOT_INSTANCE
 	if err != nil {
-		return nil, nil, nil, err
+		return nil, nil, nil, nil, err
 	}
 	if gameDir == "" {
 		lc := launch.Defaults()
@@ -183,7 +195,7 @@ func arriveEnv(ctx context.Context, log *slog.Logger, gameDir, cache string, dry
 	db, err := data.Open(gameDir, filepath.Join(cache, "tables"))
 	if err != nil {
 		src.Close()
-		return nil, nil, nil, fmt.Errorf("game tables (gamedir %s): %w", gameDir, err)
+		return nil, nil, nil, nil, fmt.Errorf("game tables (gamedir %s): %w", gameDir, err)
 	}
 	tune := env.DefaultTuning()
 	e := &env.Env{ID: env.InstanceID(os.Getenv("D2BOT_INSTANCE")), Log: log, Mem: src, Read: d2.New(src), World: d2map.NewTracker(src),
@@ -215,7 +227,18 @@ func arriveEnv(ctx context.Context, log *slog.Logger, gameDir, cache string, dry
 			log.Warn("hotkeys not ensured", "err", err)
 		}
 	}
-	return e, nv, func() { src.Close() }, nil
+	return e, nv, cb, func() { src.Close() }, nil
 }
 
 func dirExists(p string) bool { st, err := os.Stat(p); return err == nil && st.IsDir() }
+
+// others counts the living monsters other than her within r subtiles of the hero (town people and pets are not counted).
+func others(s *d2.Snapshot, r int) int {
+	n := 0
+	for _, u := range s.Monsters {
+		if u.Class != andarielClass && u.Alive() && u.Class != 0 && dist(u.X-s.Player.X, u.Y-s.Player.Y) <= float64(r) {
+			n++
+		}
+	}
+	return n
+}
