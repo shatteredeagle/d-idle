@@ -3,14 +3,14 @@
 #
 #   MACSIGN_IDENTITY=<name or hash of a "Developer ID Application" identity> \
 #   MACSIGN_NOTARY_PROFILE=<keychain profile made once with `xcrun notarytool store-credentials`> \
-#     tools/macsign.sh [--dry-run] [--notarize] [--dmg] [--tar OUT.tar.gz] [--out DIR] [--entitlements FILE] BUNDLE_DIR
+#     tools/macsign.sh [--dry-run] [--sign-only] [--notarize] [--dmg] [--tar OUT.tar.gz] [--out DIR] [--entitlements FILE] BUNDLE_DIR
 #
 # Signs in place: pass a COPY. Never reads, prints or exports a certificate, key or password; the identity is only a name
 # in the keychain and the notary credentials live in the keychain profile. Bash 3.2 compatible (macOS /bin/bash).
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
-dry=0 notarize=0 dmg=0 adhoc=0 tarout="" out="" ent="$here/../release/macos/entitlements.plist" bundle=""
+dry=0 notarize=0 dmg=0 adhoc=0 signonly=0 tarout="" out="" ent="$here/../release/macos/entitlements.plist" bundle=""
 
 usage() { sed -n 2,9p "$0" | sed 's/^# \{0,1\}//'; exit "${1:-2}"; }
 die() { echo "macsign: $*" >&2; exit 1; }
@@ -20,6 +20,7 @@ while [ $# -gt 0 ]; do
     --dry-run) dry=1 ;;
     --notarize) notarize=1 ;;
     --dmg) dmg=1 ;;
+    --sign-only) signonly=1 ;;   # sign and verify the Mach-O files, nothing else (tools/macapp.sh signs the app around them)
     --adhoc-test) adhoc=1 ;;   # testing the mechanics only: signs with "-", no timestamp, no runtime, refuses in CI
     --tar) shift; tarout=${1:?--tar needs a file} ;;
     --out) shift; out=${1:?--out needs a directory} ;;
@@ -85,6 +86,8 @@ if [ "$adhoc" = 0 ]; then
     run codesign --display --verbose=2 "$f" 2>&1 | grep -E 'flags=|Timestamp|TeamIdentifier|Authority=Developer' || true
   done
 fi
+
+if [ "$signonly" = 1 ]; then echo "macsign: signed (sign-only)"; exit 0; fi
 
 # spctl on a bare, not yet notarized Mach-O says "rejected": informational until the ticket exists.
 spctl_check() { for f in ${execs[@]+"${execs[@]}"}; do run spctl -a -vvv -t exec "$f" || echo "macsign: spctl rejected $f ($1)"; done; }

@@ -210,14 +210,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eb1292ec8 12-04 22:44 `Merge agent/macapp: Merge branch 'main' into macapp` (macapp)
+- b78816ec2 12-04 22:42 `Merge branch 'main' into macapp` (-)
 - 40cdb4e3c 12-04 22:35 `Merge agent/arenagates: arenagates: drop the second lab path` (arenagates)
 - de524e00d 12-04 22:19 `Merge remote-tracking branch 'origin/main' into agent/arenagates` (-)
 - 8e235a6b9 12-04 22:15 `Merge origin/main into arenagates (setup-played.tsv regenerated)` (-)
 - 5fdc95fda 12-04 22:05 `Merge agent/respecdriver: Merge origin/main into respecdriver (test-characters.md: keep both)` (respecdriver)
 - f09111e57 12-04 22:01 `Merge origin/main into respecdriver (test-characters.md: keep both)` (-)
 - 679b72744 12-04 21:58 `Merge agent/sorcstatic: sorcstatic: class_test follows the Fire Ball table owning Static Field; card partial for the unrun arena cells` (sorcstatic)
+- b02c83921 12-04 21:44 `Merge origin/main into agent/macapp` (-)
 - 897017435 12-04 21:42 `Merge branch 'main' into sorcstatic` (-)
-- 6ba570bcc 12-04 21:40 `Merge remote-tracking branch 'origin/main' into agent/sorcstatic` (-)
-- f69cf24c2 12-04 21:36 `Merge agent/barbshouts: Merge remote-tracking branch 'origin/main' into agent/barbshouts` (barbshouts)
-- 2fdfc7e34 12-04 21:31 `Merge remote-tracking branch 'origin/main' into agent/barbshouts` (-)
 <!-- statusgen:end -->
