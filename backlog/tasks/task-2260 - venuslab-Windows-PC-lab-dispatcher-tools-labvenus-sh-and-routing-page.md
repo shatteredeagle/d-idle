@@ -22,6 +22,10 @@ owns:
   - "tools/venus/**"
   - "docs/process/lab-routing-2026-12-05.md"
   - "data/seeds/heldout.d/venuslab.json"
+  - "backlog/tasks/task-2261 *"
+  - "backlog/tasks/task-2262 *"
+  - "backlog/tasks/task-2263 *"
+  - "backlog/tasks/task-2264 *"
 evidence: "tools/venus/pg-venus-test.sh ok (offline); PC lab: tools/labvenus.sh run bossarena -class Paladin -axis level -values 17 -gear T10 -merc on -attempts 1 -seed 9701 ran end to end (Andariel killed, runner GREEN, writes after start 0), same seed twice on the PC lab and once on the worker host: same map hashes, same outcome class; labrun tower go test -p 1 ./internal/plandata exit 0 (12 s)"
 result: "tools/labvenus.sh (run, status, tail, cancel, fetch, sync-corpus, setup; exit 75 when busy), tools/venus/pg-venus.sh (Linux side, 3 slots, nice 19, 6 cores), capacity-venus.ps1 (owner guard) and watch-venus.ps1 (owner watchdog), seed 9701 registered, docs/process/lab-routing-2026-12-05.md (job class to host, builder Go route, twin table). Verified live on the PC lab and the builder; the M1 and M4 were full for the whole session (exit 75 shown), so the M1 smoke row did not run."
 exclusive: []
