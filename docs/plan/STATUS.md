@@ -216,6 +216,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5cff61ee1 12-05 13:11 `Merge agent/macnotify: Merge remote-tracking branch 'origin/main' into agent/macnotify` (macnotify)
+- fbcde618a 12-05 13:09 `Merge remote-tracking branch 'origin/main' into agent/macnotify` (-)
 - eb0bff11a 12-05 13:09 `Merge agent/neoincident: Merge remote-tracking branch 'origin/main' into agent/neoincident` (neoincident)
 - 95ce916cf 12-05 13:06 `Merge remote-tracking branch 'origin/main' into agent/neoincident` (-)
 - 3da8c5d92 12-05 13:06 `Merge agent/act2matrix: Merge branch 'main' into act2matrix` (act2matrix)
@@ -224,6 +226,4 @@
 - f6d756d70 12-05 13:01 `Merge agent/livefeed2: Merge remote-tracking branch 'origin/main' into agent/livefeed2` (livefeed2)
 - 1cee72299 12-05 12:59 `Merge remote-tracking branch 'origin/main' into agent/livefeed2` (-)
 - 86914f908 12-05 12:57 `Merge agent/d2denvfix: Merge remote-tracking branch 'origin/main' into agent/d2denvfix` (d2denvfix)
-- 81a50032e 12-05 12:55 `Merge remote-tracking branch 'origin/main' into agent/d2denvfix` (-)
-- 9ac17a14f 12-05 12:55 `Merge agent/cardfix1806: cardfix1806: fill the controls line of the vaultnowhere card` (cardfix1806)
 <!-- statusgen:end -->
