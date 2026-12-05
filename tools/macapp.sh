@@ -2,17 +2,18 @@
 # Build d.idle.app (and a dmg) from a d.idle bundle folder. Runs on a Mac. Design: docs/research/mac-installer-2026-12-04.md.
 #
 #   MACSIGN_IDENTITY=<Developer ID Application identity> MACSIGN_NOTARY_PROFILE=<notarytool keychain profile> \
-#     tools/macapp.sh [--dry-run] [--adhoc-test] [--notarize] [--dmg] [--launcher BIN] [--icon PNG] [--out DIR] BUNDLE_DIR
+#     tools/macapp.sh [--dry-run] [--adhoc-test] [--notarize] [--dmg] [--launcher BIN] [--menubar BIN] [--icon PNG] [--out DIR] BUNDLE_DIR
 #
 # BUNDLE_DIR is a bundle folder (didle, bin/, d2d/, licenses/, VERSION); it is COPIED into the app and signed inside the
-# app, the folder itself is not changed. Without --launcher the Go launcher cmd/didleapp is built with `go` for arm64.
+# app, the folder itself is not changed. Without --launcher the Go launcher cmd/didleapp is built with `go` for arm64. Without
+# --menubar the menu bar helper release/macos/menubar/main.swift is compiled with `swiftc` (it goes to Contents/MacOS/d.idle-menubar).
 # --notarize: notarize and staple the app, then (with --dmg) the dmg too. Never reads or prints a certificate, key or
 # password. Bash 3.2 compatible (macOS /bin/bash).
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
 repo=$(cd "$here/.." && pwd)
-dry=0 adhoc=0 notarize=0 dmg=0 launcher="" icon="$repo/assets/branding/final/icon-512.png" out="" bundle=""
+dry=0 adhoc=0 notarize=0 dmg=0 launcher="" menubar="" icon="$repo/assets/branding/final/icon-512.png" out="" bundle=""
 
 usage() { sed -n 2,11p "$0" | sed 's/^# \{0,1\}//'; exit "${1:-2}"; }
 die() { echo "macapp: $*" >&2; exit 1; }
@@ -24,6 +25,7 @@ while [ $# -gt 0 ]; do
     --notarize) notarize=1 ;;
     --dmg) dmg=1 ;;
     --launcher) shift; launcher=${1:?--launcher needs a file} ;;
+    --menubar) shift; menubar=${1:?--menubar needs a file} ;;
     --icon) shift; icon=${1:?--icon needs a png} ;;
     --out) shift; out=${1:?--out needs a directory} ;;
     -h|--help) usage 0 ;;
@@ -66,11 +68,21 @@ if [ -z "$launcher" ]; then
 fi
 [ "$dry" = 1 ] || [ -f "$launcher" ] || die "$launcher not found"
 
+# --- the menu bar helper (Swift, AppKit only, no packages): a renderer of `didle tray model --json`
+if [ -z "$menubar" ]; then
+  menubar="$out/d.idle-menubar"
+  run mkdir -p "$out"
+  run swiftc -O -swift-version 5 -o "$menubar" "$repo/release/macos/menubar/main.swift"
+fi
+[ "$dry" = 1 ] || [ -f "$menubar" ] || die "$menubar not found"
+
 # --- the skeleton
 run rm -rf "$app"
 run mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 run cp "$launcher" "$app/Contents/MacOS/d.idle"
 run chmod 755 "$app/Contents/MacOS/d.idle"
+run cp "$menubar" "$app/Contents/MacOS/d.idle-menubar"
+run chmod 755 "$app/Contents/MacOS/d.idle-menubar"
 echo "+ sed s/@VERSION@/$version/ release/macos/Info.plist.in > $app/Contents/Info.plist"
 [ "$dry" = 1 ] || sed "s/@VERSION@/$version/g" "$repo/release/macos/Info.plist.in" > "$app/Contents/Info.plist"
 echo "+ printf APPL???? > $app/Contents/PkgInfo"
@@ -93,10 +105,12 @@ fi
 # --- sign inside-out: every Mach-O of the embedded bundle, then the launcher, then the app that seals them
 if [ "$adhoc" = 1 ]; then
   run "$here/macsign.sh" --adhoc-test --sign-only "$app/Contents/Resources/bundle"
+  run codesign --force --timestamp=none --sign - "$app/Contents/MacOS/d.idle-menubar"
   run codesign --force --timestamp=none --sign - "$app/Contents/MacOS/d.idle"
   run codesign --force --timestamp=none --sign - "$app"
 else
   run env MACSIGN_IDENTITY="$ident" "$here/macsign.sh" --sign-only "$app/Contents/Resources/bundle"
+  run codesign --force --options runtime --timestamp --identifier app.didle.app.menubar --sign "$ident" "$app/Contents/MacOS/d.idle-menubar"
   run codesign --force --options runtime --timestamp --sign "$ident" "$app/Contents/MacOS/d.idle"
   run codesign --force --options runtime --timestamp --sign "$ident" "$app"
 fi
@@ -141,6 +155,7 @@ d.idle $version
 2. Open d.idle from Applications. It opens a page in your browser that asks for your Diablo II 1.14d folder
    and a hero name. The game files are not part of d.idle and are only read, never changed.
 3. Later starts of d.idle open the dashboard of the running bot.
+4. A small d appears in the menu bar: Start, Stop, the dashboard and Start at login are there. Quitting the icon does not stop d.idle.
 
 Command line (Terminal):  /Applications/d.idle.app/Contents/MacOS/d.idle status | stop | autostart on
 Your data lives in ~/Library/Application Support/d.idle. Delete that folder and d.idle.app to remove everything.
