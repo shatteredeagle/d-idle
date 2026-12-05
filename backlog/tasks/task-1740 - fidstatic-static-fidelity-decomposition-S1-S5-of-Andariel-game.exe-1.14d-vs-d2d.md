@@ -1,5 +1,5 @@
 ---
-id: TASK-1721
+id: TASK-1740
 title: 'fidstatic: static fidelity decomposition S1-S5 of Andariel (game.exe 1.14d vs d2d)'
 status: Verify
 assignee:
