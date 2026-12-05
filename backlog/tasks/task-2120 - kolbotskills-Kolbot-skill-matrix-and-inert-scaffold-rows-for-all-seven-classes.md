@@ -1,11 +1,13 @@
 ---
 id: TASK-2120
-title: 'kolbotskills: Kolbot skill matrix and inert scaffold rows for all seven classes'
-status: In Progress
+title: >-
+  kolbotskills: Kolbot skill matrix and inert scaffold rows for all seven
+  classes
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
-updated_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-05T19:05:00Z'
 labels:
   - bot
   - feature
