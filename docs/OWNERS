@@ -150,7 +150,6 @@ cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
-cmd/fiddyn  live-agent  fiddyn
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
@@ -183,7 +182,6 @@ data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/resume.json  credit-runner  navsweep
 data/seeds/heldout.json  credit-runner  arenagates
 data/seeds/heldout.json  credit-runner  sweepnight
-data/seeds/heldout.json  live-agent  fiddyn
 data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
@@ -237,7 +235,6 @@ docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/engagement-tune-2026-12-04.md  live-agent  engagetune
-docs/probes/fidelity-dynamic-2026-12-04.md  live-agent  fiddyn
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
@@ -252,7 +249,6 @@ docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  respecdriver
 docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
-docs/probes/test-characters.md  live-agent  fiddyn
 docs/probes/town-npc-presets-2026-12-04.md  credit-runner  townnpcpreset
 docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/tpreserve.md  live-agent  tpreserve-live
@@ -372,7 +368,6 @@ internal/town/seed_test.go  credit-runner  townnpcpreset
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/watch/web/update.js  credit-runner  updwire
 tools/ci/  credit-runner  dlv-cleanup
-tools/fiddyn  live-agent  fiddyn
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macdeploy
