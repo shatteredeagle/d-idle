@@ -209,6 +209,7 @@ docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
+docs/probes/engagement-tune-2026-12-04.md  live-agent  engagetune
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
@@ -261,6 +262,8 @@ internal/bot/runner.go  credit-runner  cainfix4
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/classdata/profiles.json  live-agent  engagetune
+internal/combat/commit_test.go  live-agent  engagetune
 internal/d2/  credit-runner  missilekind
 internal/d2dworld/border.go  credit-runner  navbot
 internal/d2dworld/border.go  credit-runner  navsweep
@@ -315,6 +318,7 @@ tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macdeploy
 tools/provingground/  credit-runner  palproof5
+tools/provingground/engagement_stats.py  live-agent  engagetune
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
