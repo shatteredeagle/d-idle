@@ -1,7 +1,7 @@
 ---
 id: TASK-1714
 title: 'necroarena: Necromancer Andariel arena sweep and first gate-level read'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-04T22:00:00Z'
@@ -13,13 +13,16 @@ dependencies: []
 priority: medium
 ordinal: 750000
 card: "necroarena"
-branch: agent/necroready
+branch: agent/necroready2
 lane: later
 verified: U
 owns:
+  - "data/seeds/heldout.json"
+  - "docs/probes/necromancer-compare-2026-12-05.md"
   - "docs/probes/necromancer-arena-2026-12.md"
 evidence: docs/research/necromancer-readiness-2026-12.md
 controls: TODO
+result: "Phase 2 not run: seeds registered (data/seeds/heldout.json necro_compare_a, _b, _aa), sweep blocked by necroneeds. See docs/probes/necromancer-compare-2026-12-05.md."
 exclusive: []
 contracts: []
 ---
