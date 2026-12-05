@@ -88,6 +88,14 @@ echo "+ sed s/@VERSION@/$version/ release/macos/Info.plist.in > $app/Contents/In
 echo "+ printf APPL???? > $app/Contents/PkgInfo"
 [ "$dry" = 1 ] || printf 'APPL????' > "$app/Contents/PkgInfo"
 run ditto "$bundle" "$app/Contents/Resources/bundle"
+# BUILD stamp: the launcher refreshes the working copy when VERSION is equal but BUILD differs (cmd/didleapp/install.go).
+# Computed from the UNSIGNED input bundle (signing changes the bytes) and written before the app is sealed.
+if [ "$dry" = 1 ]; then
+  echo "+ BUILD = sha256(didle + bot-commit lines of VERSION) > $app/Contents/Resources/bundle/BUILD"
+else
+  build=$( { cat "$bundle/didle"; grep -i 'bot' "$bundle/VERSION" || true; } | shasum -a 256 | cut -d' ' -f1)
+  printf 'sha256:%s\n' "$build" > "$app/Contents/Resources/bundle/BUILD"
+fi
 
 # --- the icon: the project's own icon-512.png, resized into an iconset (no @2x 512 entry: the source is 512 px)
 if [ "$dry" = 1 ]; then

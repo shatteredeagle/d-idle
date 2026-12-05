@@ -28,10 +28,12 @@ type Outcome int
 const (
 	Current   Outcome = iota // the working copy is as new as the app's: nothing changed
 	Installed                // first install
-	Refreshed                // the app carries a newer bundle: the working copy was replaced, data/ kept
+	Refreshed                // the app carries a newer bundle (or the same version with a different BUILD stamp): the working copy was replaced, data/ kept
 	Newer                    // the working copy is newer (self-updated): left alone
 	Busy                     // a refresh is due but d.idle is running: left alone
 )
+
+const buildFile = "BUILD" // build identity stamp written by tools/macapp.sh (sha256 of didle + bot-commit line)
 
 func (o Outcome) String() string {
 	return [...]string{"current", "installed", "refreshed", "newer-working-copy", "busy"}[o]
@@ -62,6 +64,16 @@ func readVersion(dir string) (string, error) {
 		return "", fmt.Errorf("%s/VERSION: %w", dir, err)
 	}
 	return first, nil
+}
+
+// readBuild returns the BUILD stamp of a bundle folder, "" when absent or empty (an older app: unknown build).
+func readBuild(dir string) string {
+	b, err := os.ReadFile(filepath.Join(dir, buildFile))
+	if err != nil {
+		return ""
+	}
+	first, _, _ := strings.Cut(string(b), "\n")
+	return strings.TrimSpace(first)
 }
 
 // floor is the updater's anti-rollback version in data/update/state.json ("" when absent).
@@ -123,11 +135,15 @@ func (in *Installer) Ensure() (Outcome, error) {
 		return Current, fmt.Errorf("the working copy is damaged: %w (move %s away to reinstall from the app; your data folder inside it holds your hero)", err, in.Work)
 	}
 	c := selfupdate.CompareVersions(srcV, workV)
-	if c <= 0 {
-		if c < 0 {
-			return Newer, nil
+	if c < 0 {
+		return Newer, nil
+	}
+	// Equal versions: refresh only when the app carries a build stamp that the copy lacks or differs from. An app
+	// without BUILD never refreshes an equal version (nothing to compare).
+	if c == 0 {
+		if sb := readBuild(in.Src); sb == "" || sb == readBuild(in.Work) {
+			return Current, nil
 		}
-		return Current, nil
 	}
 	// Anti-rollback: never install below the floor the updater recorded (cannot happen with srcV > workV unless the
 	// floor is above both, e.g. after a rollback).
@@ -179,8 +195,13 @@ func (in *Installer) replace(oldV, newV string) error {
 		os.RemoveAll(neu)
 		return err
 	}
-	in.logf("refreshed the working copy %s -> %s (data kept)", oldV, newV)
-	return os.RemoveAll(old)
+	in.logf("refreshed the working copy %s -> %s (data kept; the previous copy is %s.prev)", oldV, newV, in.Work)
+	// Keep the previous program files as <work>.prev for a manual rollback (no data/ inside; one generation).
+	prev := in.Work + ".prev"
+	if err := os.RemoveAll(prev); err != nil || os.Rename(old, prev) != nil {
+		return os.RemoveAll(old)
+	}
+	return nil
 }
 
 func (in *Installer) putDataBack(neu string) {

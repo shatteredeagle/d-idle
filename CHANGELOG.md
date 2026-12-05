@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- appfresh: card assignee <!--sg:agent/appfresh-->
 - Merge branch 'main' into wintests <!--sg:agent/wintests-->
 - Merge branch 'main' into winswapfix <!--sg:agent/winswapfix-->
 - Merge branch 'main' into palexp <!--sg:agent/palexp2-->
