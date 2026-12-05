@@ -78,17 +78,26 @@ func runArrive(ctx context.Context, args []string) int {
 		if s := snap(); s != nil && s.Player.Area == area {
 			return true
 		}
-		if err := f(ctx, area); err != nil {
-			fmt.Fprintf(os.Stderr, "fiddyn arrive: %s: %v\n", name, err)
+		for try := 0; try < 4 && ctx.Err() == nil; try++ {
+			if err := f(ctx, area); err != nil {
+				fmt.Fprintf(os.Stderr, "fiddyn arrive: %s (try %d): %v\n", name, try+1, err)
+			}
+			if s := snap(); s != nil && s.Player.Area == area {
+				return true
+			}
 		}
-		s := snap()
-		return s != nil && s.Player.Area == area
+		return false
 	}
 	var stopGod func() error
 	if *godReason != "" {
 		gate := cheat.Gate{Allow: true, Env: cheat.DefaultEnv(), Actor: "fiddyn"}
 		stopGod = gate.God(context.Background(), *godReason)
 		time.Sleep(1500 * time.Millisecond)
+		defer func() {
+			if err := stopGod(); err != nil { // idempotent: the window path has stopped it already
+				fmt.Fprintln(os.Stderr, "god stop (deferred):", err)
+			}
+		}()
 	}
 	s0 := snap()
 	if s0 == nil {
