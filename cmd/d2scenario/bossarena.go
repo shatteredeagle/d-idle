@@ -77,6 +77,9 @@ type arenaParams struct {
 	Goal string `json:"goal,omitempty"`
 	// Behaviour is "" (knob untouched), "on" or "off": knob boss.behaviour (the arms of the behaviour measurement).
 	Behaviour string `json:"behaviour,omitempty"`
+	// Knobs are extra tuning overrides of the cell ("group.key" to a number; -knob k=v, repeatable): the arms of a
+	// tuning experiment (card palexp: combat.holyFireMinMonsters). Each key must be a knob in docs/knobs.md.
+	Knobs map[string]float64 `json:"knobs,omitempty"`
 }
 
 // arenaGold is the faithful starting purse (see arenaParams.Gold). arenaHealing is the gate's healing potion count
@@ -138,6 +141,8 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	fromTown := fs.Bool("from-town", false, "start in town and let the board's Start tap run the boss (the boss run), instead of a field start at the boss")
 	goal := fs.String("goal", "", "trigger goal (default reach:45); reach:<level> with the hero's own level keeps the planner idle until the tap")
 	behaviour := fs.String("behaviour", "", "knob boss.behaviour on or off (empty leaves it): the arms of card bossbehaviour")
+	var knobFlags knobList
+	fs.Var(&knobFlags, "knob", "extra tuning override group.key=number, repeatable (the key must be in docs/knobs.md)")
 	seed := fs.Int64("seed", 11, "seed")
 	attempts := fs.Int("attempts", 3, "attempts (runs) per cell; the same seed again is a replay under lockstep, not a new sample")
 	seeds := fs.String("seeds", "", "comma list of independent seeds, one run each per cell (overrides -seed and -attempts; card arenagates)")
@@ -154,6 +159,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 		return fmt.Errorf("bossarena: no arena row for boss %q", *boss)
 	}
 	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, Build: *build, Gold: *gold, Tag: *tag, Budget: *budget, FromTown: *fromTown, Goal: *goal, Behaviour: *behaviour}
+	base.Knobs = knobFlags.m
 	var err error
 	if *seeds != "" {
 		for _, f := range splitList(*seeds) {
@@ -259,6 +265,11 @@ func arenaBuild(b arenaBoss, class string, seed int64, attempts int, axis string
 		if err != nil {
 			return arenaPlan{}, nil, fmt.Errorf("bossarena: axis %s value %q: %w", axis, v, err)
 		}
+		for k := range p.Knobs {
+			if !bytes.Contains(knobsMD, []byte("| "+k+" |")) {
+				return arenaPlan{}, nil, fmt.Errorf("bossarena: -knob %s is not in docs/knobs.md: cell %s=%s refused", k, axis, v)
+			}
+		}
 		if p.Retreat && !hasRetreat {
 			return arenaPlan{}, nil, fmt.Errorf("bossarena: retreat on needs the knob %s in docs/knobs.md: cell %s=%s refused", arenaRetreatKnob, axis, v)
 		}
@@ -316,6 +327,9 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		knobs["boss.behaviour"] = 1
 	case "off":
 		knobs["boss.behaviour"] = 0
+	}
+	for k, v := range p.Knobs {
+		knobs[k] = v
 	}
 	pre := scenario.Pre{
 		HeroProfile: scenario.HeroPlayed, Difficulty: "normal", Start: scenario.StartField, Area: b.Area, Level: p.Level,
@@ -431,6 +445,26 @@ func autoTier(class string, level int) (string, error) {
 		return "", fmt.Errorf("no gear tier of %s is at or below clvl %d", class, level)
 	}
 	return best, nil
+}
+
+// knobList is the repeatable -knob flag.
+type knobList struct{ m map[string]float64 }
+
+func (k *knobList) String() string { return fmt.Sprint(k.m) }
+func (k *knobList) Set(v string) error {
+	name, num, ok := strings.Cut(v, "=")
+	if !ok || !strings.Contains(name, ".") {
+		return fmt.Errorf("-knob %q: want group.key=number", v)
+	}
+	f, err := strconv.ParseFloat(num, 64)
+	if err != nil {
+		return fmt.Errorf("-knob %q: %w", v, err)
+	}
+	if k.m == nil {
+		k.m = map[string]float64{}
+	}
+	k.m[name] = f
+	return nil
 }
 
 func boolInt(b bool) int {
