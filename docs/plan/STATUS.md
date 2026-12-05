@@ -214,6 +214,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b4acb22ce 12-05 10:44 `Merge agent/livefeed: Merge branch 'main' into livefeed` (livefeed)
+- 0fc25f770 12-05 10:43 `Merge branch 'main' into livefeed` (-)
 - dfbeeb678 12-05 10:42 `Merge agent/vaultstatus: Merge branch 'main' into vaultstatus` (vaultstatus)
 - 3a5346de6 12-05 10:41 `Merge branch 'main' into vaultstatus` (-)
 - d3367f219 12-05 09:42 `Merge agent/appfresh: appfresh: card assignee` (appfresh)
@@ -222,6 +224,4 @@
 - 7c2bcf7c5 12-05 09:20 `Merge agent/winswapfix: Merge branch 'main' into winswapfix` (winswapfix)
 - 6789661ec 12-05 09:19 `Merge branch 'main' into winswapfix` (-)
 - d0016f6b3 12-05 09:14 `Merge agent/palexp2: Merge branch 'main' into palexp` (palexp2)
-- 164390844 12-05 09:12 `Merge branch 'main' into palexp` (-)
-- 2381ad167 12-05 09:00 `Merge agent/mactray: Merge branch 'main' into mactray` (mactray)
 <!-- statusgen:end -->
