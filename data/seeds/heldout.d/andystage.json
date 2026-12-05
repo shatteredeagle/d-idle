@@ -4,7 +4,7 @@
     "registered_before_any_run": true,
     "claim": "the new Andariel staging (pull hold, merc potion line 75, away density) does not drop kills of 8 beyond A/A noise at the Paladin and Sorceress clvl 18 gate cell",
     "cell": "from town, crowd, dressed kit, merc on, retreat on, clvl 18, Normal, 20 virtual minutes, runner judged, writes after start 0; Paladin T18, Sorceress gear auto (Fire Ball table), belt hp1,hp1,mp1,mp1",
-    "arms": "new = agent/andystage tip; old = origin/main bf44a4444 (scratch worktree; the new arm is the same main plus this branch); aa = a second run of the old arm on other fresh seeds",
+    "arms": "new = agent/andystage tip; old = origin/main e6f6a3cd0 (scratch worktree; the new arm is the same base plus this branch, mirrored before the merge of main); aa = a second run of the old arm on other fresh seeds",
     "seeds": {
       "Paladin": {
         "new": [
