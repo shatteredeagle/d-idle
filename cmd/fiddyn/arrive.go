@@ -121,6 +121,7 @@ func runArrive(ctx context.Context, args []string) int {
 	}
 	cleared := 0
 	backed := false
+	backTries := 0
 	// In Catacombs 4: look for her, walk toward her until she is in the list, then to the spot.
 	for try := 0; try < 40 && ctx.Err() == nil; try++ {
 		s := snap()
@@ -140,10 +141,16 @@ func runArrive(ctx context.Context, args []string) int {
 		d := dist(s.Player.X-her.X, s.Player.Y-her.Y)
 		if *clearR > 0 && cleared < 12 && d < 46 && !backed {
 			// too close to clear without waking or fighting her: back off to 60 subtiles on the line first
-			backed = true
 			ang := math.Atan2(float64(s.Player.Y-her.Y), float64(s.Player.X-her.X))
 			if err := nv.GoTo(ctx, input.Point{X: her.X + int(60*math.Cos(ang)), Y: her.Y + int(60*math.Sin(ang))}); err != nil {
 				fmt.Fprintln(os.Stderr, "fiddyn arrive: back off:", err)
+				// pinned in the crowd: kill what stands next to the hero (radius 14 keeps her, 29 away, out of it) and try again
+				if backTries++; backTries > 8 {
+					backed = true
+				}
+				_, _ = cb.Clear(ctx, combat.ClearOpts{Radius: 14, Timeout: 30 * time.Second})
+			} else {
+				backed = true
 			}
 			continue
 		}
