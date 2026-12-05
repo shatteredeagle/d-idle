@@ -112,7 +112,7 @@ func (in *Installer) Ensure() (Outcome, error) {
 		if err := os.MkdirAll(filepath.Dir(in.Work), 0o755); err != nil {
 			return Current, fmt.Errorf("cannot create %s: %w", filepath.Dir(in.Work), err)
 		}
-		return Installed, in.replace("")
+		return Installed, in.replace("", srcV)
 	case err != nil:
 		return Current, err
 	case fi.Mode()&fs.ModeSymlink != 0 || !fi.IsDir():
@@ -142,12 +142,12 @@ func (in *Installer) Ensure() (Outcome, error) {
 		in.logf("a newer version (%s) is in the app but d.idle is running; run `d.idle stop`, then start the app again to refresh", srcV)
 		return Busy, nil
 	}
-	return Refreshed, in.replace(workV)
+	return Refreshed, in.replace(workV, srcV)
 }
 
 // replace builds <work>.new from the app's bundle, moves data/ across (a rename on the same volume), then swaps the
 // folders. A failure before the swap leaves the old working copy untouched; a failure in the swap puts it back.
-func (in *Installer) replace(oldV string) error {
+func (in *Installer) replace(oldV, newV string) error {
 	neu, old := in.Work+".new", in.Work+".old"
 	for _, p := range []string{neu, old} {
 		if err := os.RemoveAll(p); err != nil {
@@ -179,7 +179,7 @@ func (in *Installer) replace(oldV string) error {
 		os.RemoveAll(neu)
 		return err
 	}
-	in.logf("refreshed the working copy %s -> %s (data kept)", oldV, filepath.Base(in.Src))
+	in.logf("refreshed the working copy %s -> %s (data kept)", oldV, newV)
 	return os.RemoveAll(old)
 }
 

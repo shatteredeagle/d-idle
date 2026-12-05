@@ -4,6 +4,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -101,12 +102,14 @@ func appStart(didle string) int {
 	if st, ok := status(didle); ok && st.Running {
 		return run(didle, "open")
 	}
+	var errOut bytes.Buffer
 	c := exec.Command(didle, "--background", "--open")
-	c.Stdout, c.Stderr = os.Stdout, os.Stderr
+	c.Stdout, c.Stderr = os.Stdout, &errOut
 	err := c.Run()
 	if ee, ok := err.(*exec.ExitError); ok && ee.ExitCode() == exitSetup {
-		return setup(didle)
+		return setup(didle) // "needs a game folder and a hero name": the first-run page is the answer, not an error
 	}
+	os.Stderr.Write(errOut.Bytes())
 	if err != nil {
 		return die("%v", err)
 	}
