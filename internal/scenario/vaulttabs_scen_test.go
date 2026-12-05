@@ -23,7 +23,7 @@ import (
 // can be proven offline is proven here against the REAL code: every field path an assertion reads exists in the real
 // replies, and the api script of vault.tabs-move runs against the real handler and store and passes its own assertions.
 
-var tabsScenarioIDs = []string{"loot.copy-and-sell", "loot.filter-reveal", "loot.filter-reveal-andariel", "vault.tabs-place", "vault.tabs-move",
+var tabsScenarioIDs = []string{"loot.copy-and-sell", "loot.filter-reveal", "loot.filter-reveal-andariel", "vault.tabs-place", "vault.tabs-nowhere", "vault.tabs-move",
 	"vault.tabs-affinity", "vault.gemtab-cap", "vault.shop-buy", "vault.shop-reserve", "cube.gems-from-tab"}
 
 func loadTabsScenarios(t *testing.T) map[string]scenario.Scenario {
