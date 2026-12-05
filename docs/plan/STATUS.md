@@ -216,6 +216,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 86914f908 12-05 12:57 `Merge agent/d2denvfix: Merge remote-tracking branch 'origin/main' into agent/d2denvfix` (d2denvfix)
+- 81a50032e 12-05 12:55 `Merge remote-tracking branch 'origin/main' into agent/d2denvfix` (-)
 - 9ac17a14f 12-05 12:55 `Merge agent/cardfix1806: cardfix1806: fill the controls line of the vaultnowhere card` (cardfix1806)
 - 7fb9082ef 12-05 12:35 `Merge agent/cardfix1805: cardfix1805: fill the controls line of the vaultscfix card` (cardfix1805)
 - 2275c269a 12-05 12:20 `Merge agent/monfid2a: Merge branch 'main' into monfid2a` (monfid2a)
@@ -224,6 +226,4 @@
 - e5494ba45 12-05 12:13 `Merge agent/monfid2c: Merge branch 'main' into monfid2c` (monfid2c)
 - 7e758e129 12-05 12:12 `Merge agent/vaultgrad: Merge branch 'main' into vaultgrad` (vaultgrad)
 - 404fd7b27 12-05 12:10 `Merge branch 'main' into monfid2b` (-)
-- 886b82e06 12-05 12:10 `Merge branch 'main' into monfid2c` (-)
-- c6451b43c 12-05 12:10 `Merge branch 'main' into vaultgrad` (-)
 <!-- statusgen:end -->
