@@ -131,7 +131,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  dlgrad2
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
@@ -178,7 +177,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
-data/darklaunch/route.manaKitFit.json  credit-runner  dlgrad2
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/resume.json  credit-runner  navsweep
@@ -207,7 +205,6 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/invariants.md  credit-runner  thrashfix
-docs/knobs.md  credit-runner  dlgrad2
 docs/knobs.md  credit-runner  respecdriver
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
@@ -288,7 +285,6 @@ internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/invariants.go  credit-runner  thrashfix
 internal/bot/invariants_test.go  credit-runner  thrashfix
 internal/bot/loop.go  credit-runner  navbot
-internal/bot/manakitfit_test.go  credit-runner  dlgrad2
 internal/bot/plan.go  live-agent  sorcfields
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/respec.go  credit-runner  respecdriver
@@ -296,7 +292,6 @@ internal/bot/respec_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
-internal/bot/routeguard.go  credit-runner  dlgrad2
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  cainfix4
@@ -306,7 +301,6 @@ internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  live-agent  engagetune
 internal/combat/commit_test.go  live-agent  engagetune
 internal/d2/  credit-runner  missilekind
-internal/d2/classtraits.go  credit-runner  dlgrad2
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
@@ -329,9 +323,7 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
-internal/env/retired_route_manaKitFit.go  credit-runner  dlgrad2
 internal/env/tuning_respec.go  credit-runner  respecdriver
-internal/env/tuning_route.go  credit-runner  dlgrad2
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/respec.go  credit-runner  respecdriver
@@ -365,8 +357,6 @@ internal/sweep/data.go  credit-runner  sweepnight
 internal/sweep/gen.go  credit-runner  sweepnight
 internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
-internal/task/manakit_test.go  credit-runner  dlgrad2
-internal/task/world.go  credit-runner  dlgrad2
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/npc.go  credit-runner  townnpcpreset

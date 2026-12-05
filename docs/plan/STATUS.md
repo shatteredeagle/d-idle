@@ -117,7 +117,6 @@
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
-| dlgrad2 | in-progress | - | `internal/env/tuning_route.go`<br>`internal/env/retired_route_manaKitFit.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/manakitfit_test.go`<br>`internal/task/world.go`<br>`internal/task/manakit_test.go`<br>`internal/d2/classtraits.go`<br>`data/darklaunch/route.manaKitFit.json`<br>`docs/knobs.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
