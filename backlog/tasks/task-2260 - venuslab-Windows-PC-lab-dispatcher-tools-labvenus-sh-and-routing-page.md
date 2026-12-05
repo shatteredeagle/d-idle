@@ -19,6 +19,7 @@ lane: next
 verified: live
 owns:
   - "tools/labwin.sh"
+  - "tools/labvenus.sh"
   - "tools/winlab/**"
   - "docs/process/lab-routing-2026-12-05.md"
   - "data/seeds/heldout.d/venuslab.json"
