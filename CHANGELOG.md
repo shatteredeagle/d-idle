@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- sorcstatic: class_test follows the Fire Ball table owning Static Field; card partial for the unrun arena cells <!--sg:agent/sorcstatic-->
 - Merge remote-tracking branch 'origin/main' into agent/barbshouts <!--sg:agent/barbshouts-->
 - Merge remote-tracking branch 'origin/main' into agent/palskill <!--sg:agent/palskill-->
 - Merge remote-tracking branch 'origin/main' into agent/necrotiers <!--sg:agent/necrotiers-->

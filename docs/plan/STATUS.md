@@ -105,6 +105,7 @@
 | navbot | proposed | - | `cmd/navinfer/main.go`<br>`cmd/navinfer/collect.go`<br>`cmd/navinfer/analyze.go`<br>`docs/probes/nav-inference-measurement-2026-12-04.md`<br>`internal/bot/failcause.go`<br>`internal/bot/failcause_test.go`<br>`internal/bot/failhazard_test.go`<br>`internal/bot/loop.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/doors_test.go`<br>`internal/d2map/static.go`<br>`internal/d2map/tracker.go`<br>`internal/nav/nav.go`<br>`internal/nav/borderhard_test.go`<br>`internal/d2dworld/testdata/inference`<br>`internal/d2dworld/npcpreset_test.go`<br>`cmd/navinfer/analyze_test.go`<br>`internal/d2dworld/border.go`<br>`internal/nav/exit.go`<br>`internal/nav/breakers.go`<br>`internal/nav/farside_test.go`<br>`internal/nav/seed242_test.go` | - |
 | engagefix | queued | - | `internal/bot/yield.go`<br>`internal/bot/yield_test.go`<br>`internal/bot/engaged.go`<br>`internal/bot/engaged_test.go`<br>`internal/bot/loop.go`<br>`internal/bot/goal.go`<br>`internal/combat/target.go`<br>`internal/combat/fight.go`<br>`internal/combat/commit.go`<br>`internal/combat/commit_test.go`<br>`internal/combat/palprobe_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/env/tuning_bot.go`<br>`cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/bot/runner.go`<br>`internal/combat/fighter.go`<br>`internal/combat/reach.go`<br>`tools/provingground/golden/setup-played.tsv`<br>`data/seeds/heldout.json`<br>`tools/provingground/scenarios/engagement.json`<br>`tools/provingground/engagement_stats.py`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/engagement-fix-2026-12-04.md`<br>`docs/contracts/combat-loop.md` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
+| sorcstatic | in-progress | - | `internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/leveler/build.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`cmd/d2bot/class_test.go`<br>`internal/buildfile/sorcatk_test.go`<br>`internal/combat/sim_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | engagetune | in-progress | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/commit_test.go`<br>`tools/provingground/engagement_stats.py`<br>`docs/probes/engagement-tune-2026-12-04.md` | - |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -207,6 +208,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 679b72744 12-04 21:58 `Merge agent/sorcstatic: sorcstatic: class_test follows the Fire Ball table owning Static Field; card partial for the unrun arena cells` (sorcstatic)
+- 897017435 12-04 21:42 `Merge branch 'main' into sorcstatic` (-)
+- 6ba570bcc 12-04 21:40 `Merge remote-tracking branch 'origin/main' into agent/sorcstatic` (-)
 - f69cf24c2 12-04 21:36 `Merge agent/barbshouts: Merge remote-tracking branch 'origin/main' into agent/barbshouts` (barbshouts)
 - 2fdfc7e34 12-04 21:31 `Merge remote-tracking branch 'origin/main' into agent/barbshouts` (-)
 - 61216c098 12-04 21:28 `Merge agent/palskill: Merge remote-tracking branch 'origin/main' into agent/palskill` (palskill)
@@ -214,7 +218,4 @@
 - 218eb26bb 12-04 21:22 `Merge agent/necrotiers: Merge remote-tracking branch 'origin/main' into agent/necrotiers` (necrotiers)
 - 485be65ee 12-04 21:17 `Merge remote-tracking branch 'origin/main' into agent/necrotiers` (-)
 - 5e1763667 12-04 21:12 `Merge agent/monrange: Merge remote-tracking branch 'origin/main' into agent/monrange` (monrange)
-- 4165173d4 12-04 21:08 `Merge remote-tracking branch 'origin/main' into agent/monrange` (-)
-- 72dd2b112 12-04 20:49 `Merge agent/dlcheck: Merge branch 'main' into dlcheck` (dlcheck)
-- 7c04c2a56 12-04 20:47 `Merge branch 'main' into dlcheck` (-)
 <!-- statusgen:end -->

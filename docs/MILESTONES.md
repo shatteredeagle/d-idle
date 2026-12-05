@@ -37,7 +37,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 171 | 114 | 1 | 3 | 43 | 0 | 10 | 67% | 2026-12-05 | 15 | TASK-1627 maclab, TASK-1742 dlmana, TASK-1563 restartdesign |
-| m-6 Combat loadout | 45 | 30 | 0 | 0 | 3 | 0 | 12 | 67% | 2026-12-04 | 36 | TASK-1652 castlen, TASK-1653 slotwhen, TASK-1656 immuneanswer |
+| m-6 Combat loadout | 45 | 30 | 1 | 0 | 3 | 0 | 11 | 67% | 2026-12-04 | 35 | TASK-1658 sorcstatic, TASK-1652 castlen, TASK-1653 slotwhen |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 34 | 12 | 0 | 0 | 0 | 17 | 0 | 35% | 2026-12-04 | 22 | - |
