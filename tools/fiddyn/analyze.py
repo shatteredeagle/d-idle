@@ -17,6 +17,8 @@ import random
 import sys
 
 ATTACK = ("A1", "A2", "SC", "S1", "S2", "S3", "S4")
+# game.exe reports her spray as mode 14 (SQ, sequence) where d2d prints SC; seen in the first valid game.exe window (g3, 2026-12-05)
+ALIAS = {"SQ": "SC"}
 
 
 def load_window(path):
@@ -84,7 +86,7 @@ def derive(w, crit):
         a = s.get("a")
         if not a:
             continue
-        m = a.get("md")
+        m = ALIAS.get(a.get("md"), a.get("md"))
         if m != prev:
             if s["rf"] >= warm:
                 entries.append((s["rf"], m))
