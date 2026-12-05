@@ -43,7 +43,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-13 Dark ledger | 33 | 11 | 0 | 0 | 0 | 17 | 0 | 33% | 2026-12-04 | 22 | - |
 | m-15 Town and economy | 60 | 49 | 0 | 0 | 3 | 0 | 4 | 82% | 2026-12-04 | 15 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 114 | 107 | 0 | 0 | 4 | 0 | 2 | 94% | 2026-12-04 | 7 | TASK-983 bsmdef, TASK-1594 cainfix4 |
-| m-17 Combat (legacy) | 87 | 74 | 1 | 0 | 0 | 0 | 11 | 85% | 2026-12-04 | 26 | TASK-1650 engagefix, TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point |
+| m-17 Combat (legacy) | 87 | 74 | 0 | 1 | 0 | 0 | 11 | 85% | 2026-12-04 | 26 | TASK-1650 engagefix, TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point |
 | m-21 Bot core and arbiter | 138 | 123 | 0 | 0 | 8 | 0 | 4 | 89% | 2026-12-04 | 17 | TASK-973 arbmig, TASK-990 ckptlive, TASK-1327 towerguard |
 | m-24 Research and reviews | 66 | 58 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-04 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |

@@ -1,7 +1,7 @@
 ---
 id: TASK-1650
 title: 'engagefix: melee fights finish: fight completion, no mid-fight cancels, target stickiness, melee back-off'
-status: In Progress
+status: Queued
 assignee:
   - live-agent
 created_date: '2026-12-04T20:00:00Z'
@@ -49,6 +49,7 @@ owns:
 exclusive: []
 contracts:
   - "combat-loop"
+updated_date: '2026-12-05 00:01'
 ---
 
 ## Description
