@@ -1,6 +1,6 @@
 # Act 1 monster fidelity: every class that spawns in Act 1 Normal, game.exe 1.14d vs d2d (card monfid1, 2026-12-04)
 
-> status: research, current (static audit). Owner question 2026-12-04: does d2d behave like game.exe 1.14d for each Act 1 monster class, so that no off-behaviour monster throws our kill rates, danger and gate numbers out of whack? Docs only: no game, no Wine instance, no d2d slot, no Go change, nothing pushed or posted. NO emulator job was run: the brief allows them only in the 23:00 to 07:00 EST window and this card ran in the evening; every differential below is therefore a named, ready step, and every "V run" is a count from an earlier finished trace (cited), not a new run. The Act 2 pass is the follow-on card `monfid2` (not started). Andariel (S1..S5) belongs to `fidstatic`, the live comparison to `fiddyn`; neither is repeated here.
+> status: research, current (static audit). Owner question 2026-12-04: does d2d behave like game.exe 1.14d for each Act 1 monster class, so that no off-behaviour monster throws our kill rates, danger and gate numbers out of whack? Docs only: no game, no Wine instance, no d2d slot, no Go change, nothing pushed or posted. The first pass (sections 1 to 13) was written in the evening with no emulator job; the night run of 2026-12-04 (23:00 to 23:40 EST, section 14) re-ran the Act 1 think replay and the monster rate and get-hit-length oracles against the fork head and changes the verdicts below as stated there. The Act 2 pass is the follow-on card `monfid2` (not started). Andariel (S1..S5) belongs to `fidstatic`, the live comparison to `fiddyn`; neither is repeated here.
 
 Tags: **V run** game.exe's own code run under the emulator against d2d's code (counts in the cited trace; nothing re-run here); **V read** read in the game.exe disassembly (address) or in the d2d source (file:line, fork head below); **D** derived from the MPQ tables (`tools/emu/mf1_classes.py`, `am_env.sh table`); **S** an existing trace or upstream proof of ours (named); **I** inferred; **U** unverified. A claim a PR or a gate could rest on needs V run; everything else here is a pointer.
 
@@ -11,7 +11,7 @@ d2d read for this card: the fork worktree on branch `didle/navtruth-20261204`, h
 1. **Class list (D):** 57 monster ids are named in the Act 1 `mon` / `nmon` / `umon` columns of Levels.txt (40 Act 1 levels); 55 of them spawn in Normal (`foulcrow1` Foul Crow and `foulcrow2` Blood Hawk are NM / Hell columns only: in Normal the crows come out of the Foul Crow Nest and Blood Hawk Nest rows), plus the Act 1 superuniques (Bishibosh, Bonebreak, Coldcrow, Rakanishu, Treehead WoodFist, Griswold, The Countess, Pitspawn Fouldog, Flamespike, Boneash; Corpsefire is a zombie1 superunique) and the act bosses Blood Raven, The Smith and Andariel. They fall into 23 behaviour families (section 4).
 2. **The rule layers match.** Base stats of every row: 242,220 cases and 85,213 real Normal units, 0 differ (V run, S monster-stats-trace). Wake radius and think cadence: 141,088 and 55,268 cases, 0 differ (V run, S mon-wake-trace). Melee roll, to-hit and get-hit: 100,000 / 100,000 / 100,672 cases, 0 differ (V run, S monster-attack-trace). Velocity: 122,646 cases x 2 seeds, 0 mismatches (V run, S fid-monster-move, matrix MA12). The think of 20 Act 1 AIs was run in game.exe against d2d (V run, S monster-ai-trace, monsterai2-trace, covmonai2-trace, monsterskill-trace).
 3. **Most deviations those traces found are already fixed in the fork head (V read, section 2):** the 75 percent base velocity (#171, 2026-11-02), the paces of Zombie, Brute, Blood Hawk, Corrupt Rogue and Lancer, Fetish, the Fallen flee, the shaman corpse reach (#167, 2026-11-02), boss and minion level / experience / mods (#157 and later), monster regeneration (hostile monsters too, `fight/strike.cpp:1031`), missile physical brackets, HitShift, row element and the can-block gate (2026-11-01 and 2026-11-15), Nightmare / Hell area level (`start_level`), ghostly speed. `rule-coverage.md` and the matrix rows still show the pre-fix state.
-4. **Verdicts (23 families): 15 MATCH, 1 DEVIATES, 7 UNTESTED** (section 4). MATCH means: stats V run, think V run, and the head has the rule by V read; the "after the fix" replay of the committed corpora is in the head's CI (S), not re-run here.
+4. **Verdicts (23 families, after the night run, section 14): 15 MATCH, 3 DEVIATES (Foul Crow Nest label, Fetish back-off, Arach charge), 5 UNTESTED** (section 4 rows are the pre-run text; section 14 lists the changes). MATCH means: stats V run, think V run, and the head has the rule by V read; the "after the fix" replay of the committed corpora is in the head's CI (S), not re-run here.
 5. **Open deviation (D, small):** Foul Crow Nest ends with mode 0 + flag 0x20000, d2d with `die` (521 of 1,500 act labels, effect I).
 6. **The risk that remains is in the layers nobody compared, not in the rules:** monster attack and cast cadence in frames, monster missile flight and collision, path and crowd behaviour at doors, pack integration (room scan reach, rally, dying scan), Fallen Shaman Resurrect outcome, and the runtime effects of unique mods. All are U; section 6 ranks them (top 10 with closing steps).
 7. **Which monsters could make Normal Act 1 easier or harder than the original (I, section 7):** the Fallen family is 41.5 percent of all kills in the recent lab logs and its think is exact; the families that could move the numbers are the shooters (about 15 percent of kills: flight U, direction unknown, a quarter-turn aim comment in d2d points to EASIER), the shamans (7.7 percent: raise outcome U) and every melee family through the cadence layer (U, either way). A guess at the size is a factor between 0.9 and 1.15 on hero damage taken (I, labelled in section 7).
@@ -189,3 +189,48 @@ python3 -I tools/emu/mf1_killmix.py LOG...               # the lab bot logs
 ## Shared-file lines for the merger
 
 Generated from the card (title, result, boxes). No `backlog/merge-lines` file.
+
+
+## 14. Night run 2026-12-04 (V run against the fork head)
+
+Fork head: branch `didle/navtruth-20261204` at `c8e3eeeab` (the line the lab binary family builds from; the library used for the replay is the build of that tree). Worker host, nice 19, never more than two jobs; no game. Method: fresh game.exe cases (seed 20261204, 3,000 per AI; `mon_ais_act1.py` all 25 Act 1 AIs, and `mon_ais_pace.py` for the 7 AIs whose labels it normalises) replayed through the head's own test source `tests/monsters/test_monster_ai.cpp` (`rules::mon_think`), modified only to count instead of abort (`tools/emu/mf1_replay.sh` lists the five edits; `mf1_count.py` counts). Check: the unpatched head reproduces 923 for Arach with the library build and with a freshly compiled `thinks.cpp`.
+
+**Item 1: think replay, before (old traces) and after (this run), mismatching cases of 3,000:**
+
+| AI (families) | before | after at head | verdict |
+|---|---|---|---|
+| Zombie (F3) | 649 | 0 | MATCH |
+| Brute (F10) | 1,820 | 0 | MATCH |
+| Blood Hawk (F6) | 1,686 | 0 | MATCH |
+| Corrupt Rogue (F5) | 917 | 0 | MATCH |
+| Corrupt Lancer (F9) | 1,656 | 0 | MATCH |
+| Fallen with a dying kin (F1, pace corpus) | 416 of 416 dying cases | 0 | MATCH |
+| Fallen Shaman (F2, pace corpus; rally pushed for it) | 176 | 0 | MATCH |
+| Blood Raven (F22, pace corpus) | 985 of 1,500 | 0 | MATCH (arrow damage D10 open) |
+| Wraith (F14), Skeleton Archer (F11), Gargoyle Trap (F19), pace corpus | 494 / 1,482 label families | 0 / 0 / 0 | MATCH |
+| Skeleton (F4), Goatman (F13), Quill Rat (F8), Griswold, Smith (F23) | 0 | 0 | MATCH |
+| Fetish (F16) | 182 | 14 | DEVIATES (small): d2d asks one more back-off than game.exe did, pace 50 case; 0.5 % |
+| Foul Crow Nest (F6) | 521 of 1,500 | 1,018 (pace corpus) | DEVIATES: the label `gone` vs `die` (D1), unchanged; effect I |
+| Arach (F17) | 378 of 1,500 | 923 | DEVIATES: 723 charge is a run in game.exe (act 6), walk in the head; 99 Spider Lay at no unit; 101 a back-off that cannot set off (label, unexplained) |
+
+Not comparable by design (harness labels, not claims): Andariel 1,112 (cases with a skill unset), Dark Wanderer 3,000 (quest-record lookup is d2d code outside `mon_think`), and the act-1-file rows of Fallen, Blood Raven, Wraith, Skeleton Archer, Foul Crow Nest, Fallen Shaman, which are re-run normalised in the pace corpus above. Not run: Corrupt Archer, Bighead, Skeleton Mage, Vampire (not in the two generators; only the old traces and the upstream corpus cover them).
+
+**Item 2: cadence, V run (existing upstream oracles; I wrote no `mf1_frames.py`, the oracles below already run game.exe's own code):**
+
+| oracle | game.exe function | cases | differ |
+|---|---|---|---|
+| `mode_rates.py`: a monster's animation rate in each of its 16 modes (class x mode x skill x stats), FUN_00623f50 | rate = AnimData speed x percent | 100,000 (seed 20261204) | **0** (d2d `rules::monster_mode_rate`) |
+| `hit_len.py`: get-hit length of a player or a monster, `FUN_005a7c20` family | length in frames | 110,836 (seed 20261204; kind 1 = monster) | **0** (d2d `rules::get_hit_length`) |
+
+So the mode rate and the hit-recovery length of every Act 1 class (any MonStats row) equal game.exe's. What is still not compared: the action frame inside a mode (it comes from AnimData, D equal tables) and the whole fight loop; L7 therefore drops from U to "rate and recovery V run, action frame D, integration U" and L10 to "length V run, gate V run for players; monster gate S".
+
+**Fork fix:** one branch on the private fork remote, `didle/monfid1-arach` (commit `9871b4fef`, local worktree `wt-monfid1`): Arach's charge is `MonAct::run` and Spider Lay is cast at no unit. Before 923, after 101 mismatches of 3,000: the residual 101 are unexplained (I: the back-off label), so the rule "before > 0 and after 0" is NOT met: it is a candidate, not a PR, and was not posted. Its game effect is small (Arach Velocity = Run = 6).
+
+**Updated verdicts:** F1, F3, F5, F9, F10, F14, F11, F19 MATCH (V run, 0 differ at head); F2 think MATCH (raise outcome still U); F22 MATCH (think); F6 DEVIATES (nest label; crows MATCH); F16 DEVIATES (14 of 3,000); F17 DEVIATES (923). Totals: **15 MATCH, 3 DEVIATES, 5 UNTESTED** (F2, F15, F18, F20, F21).
+
+**Matrix and rule-coverage text (proposed, not edited):**
+- `docs/coverage/ledger.tsv` rows monster.ai Zombie, Brute, BloodHawk, CorruptRogue, CorruptLancer: TESTED-0-DIFF at head, 3,000 each, seed 20261204 (was TESTED-DEVIATION); Fallen (flee), FallenShaman, BloodRaven: TESTED-0-DIFF 3,000 each; Fetish 14 of 3,000, Arach 923 of 3,000, FoulCrowNest 1,018 of 3,000: TESTED-DEVIATION at head.
+- MA08: "Act 1 AI types: 20 AIs run at the fork head, 0 differ for 14 of them; deviations: Arach (charge run, Spider Lay unit), Fetish (14 of 3,000), Foul Crow Nest label".
+- MA09 / MA12: "monster mode rate 100,000 and get-hit length 110,836 cases 0 differ (fork head)".
+
+**Not done tonight:** the missile flight (L6), pack integration (L12), path and crowd (L9) and unique runtime effects differentials (items 3 to 10 of section 6); no game was run.

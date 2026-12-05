@@ -17,7 +17,7 @@ no_milestone: "follows the fidelity line (bossfidelity, fidstatic, fiddyn)"
 branch: agent/monfid1
 lane: next
 verified: S
-result: "Pass 1 static only; emulator re-run of the Act 1 thinks (item 1) and mf1_frames (item 2) NOT run yet: window 23:00-07:00 EST not reached, Orion load 37. Trace docs/research/act1-monster-fidelity-2026-12-04.md: 57 Act 1 ids in 23 families, 15 MATCH, 1 DEVIATES (Foul Crow Nest label), 7 UNTESTED; most deviations of the older traces are closed in the fork head by V read; top 10 ranked open items with emulator steps. No emulator job run (outside the 23:00 to 07:00 window), no PR candidate, nothing verified live."
+result: "Static audit plus the night run of 2026-12-04 (V run against fork head c8e3eeeab): think replay 3,000 cases per AI: Zombie, Brute, Blood Hawk, Corrupt Rogue and Lancer, Fallen flee, Fallen Shaman, Blood Raven, Wraith, Skeleton Archer 0 differ (were 649 to 1,820); Arach 923, Fetish 14, Foul Crow Nest 1,018 still differ; monster mode rate 100,000 and get-hit length 110,836 cases 0 differ. 15 MATCH, 3 DEVIATES, 5 UNTESTED of 23 families. Fork branch didle/monfid1-arach (9871b4fef, private remote): 923 to 101, not a proven fix, no PR. Missile flight, pack integration, path and unique effects not run. Not verified live."
 evidence: "docs/research/act1-monster-fidelity-2026-12-04.md"
 controls: "static audit only: no emulator job, no game, V run counts are those of the cited earlier traces"
 owns:
