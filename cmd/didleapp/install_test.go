@@ -98,6 +98,79 @@ func TestRefreshKeepsData(t *testing.T) {
 	}
 }
 
+func stamp(t *testing.T, dir, b string) {
+	t.Helper()
+	if b != "" {
+		write(t, filepath.Join(dir, "BUILD"), b+"\n", 0o644)
+	}
+}
+
+func TestSameVersionBuildStamp(t *testing.T) {
+	cases := []struct {
+		name        string
+		src, work   string
+		want        Outcome
+		wantRefresh bool
+	}{
+		{"different BUILD refreshes", "b2", "b1", Refreshed, true},
+		{"equal BUILD stays", "b1", "b1", Current, false},
+		{"copy without BUILD refreshes", "b2", "", Refreshed, true},
+		{"app without BUILD stays", "", "b1", Current, false},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			in := newInst(t, "0.1.4")
+			stamp(t, in.Src, c.src)
+			bundle(t, in.Work, "0.1.4", "old")
+			stamp(t, in.Work, c.work)
+			write(t, filepath.Join(in.Work, "data/save/Hero.d2s"), "SAVE", 0o600)
+			o, err := in.Ensure()
+			if err != nil || o != c.want {
+				t.Fatalf("got %v %v", o, err)
+			}
+			got := read(t, filepath.Join(in.Work, "didle"))
+			if c.wantRefresh != (got == "didle app-0.1.4") {
+				t.Errorf("didle %q", got)
+			}
+			if read(t, filepath.Join(in.Work, "data/save/Hero.d2s")) != "SAVE" {
+				t.Error("data lost")
+			}
+			if c.wantRefresh && read(t, filepath.Join(in.Work+".prev", "didle")) != "didle old" {
+				t.Error("previous copy not kept")
+			}
+		})
+	}
+}
+
+func TestSameVersionBuildBusyAndFloor(t *testing.T) {
+	in := newInst(t, "0.1.4")
+	stamp(t, in.Src, "b2")
+	bundle(t, in.Work, "0.1.4", "old")
+	stamp(t, in.Work, "b1")
+	in.Running = func(string) bool { return true }
+	if o, err := in.Ensure(); err != nil || o != Busy {
+		t.Fatalf("busy: %v %v", o, err)
+	}
+	in.Running = nil
+	write(t, filepath.Join(in.Work, "data/update/state.json"), `{"seq":9,"version":"0.1.7"}`, 0o600)
+	if o, err := in.Ensure(); err != nil || o != Newer {
+		t.Fatalf("floor: %v %v", o, err)
+	}
+}
+
+func TestHigherUpdaterVersionNotDowngradedDespiteBuild(t *testing.T) {
+	in := newInst(t, "0.1.4")
+	stamp(t, in.Src, "b2")
+	bundle(t, in.Work, "0.1.5", "updated")
+	stamp(t, in.Work, "b9")
+	if o, err := in.Ensure(); err != nil || o != Newer {
+		t.Fatalf("got %v %v", o, err)
+	}
+	if read(t, filepath.Join(in.Work, "didle")) != "didle updated" {
+		t.Error("downgraded")
+	}
+}
+
 func TestSelfUpdatedCopyIsLeftAlone(t *testing.T) {
 	in := newInst(t, "0.1.5")
 	bundle(t, in.Work, "0.1.6", "self-updated")

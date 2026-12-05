@@ -118,7 +118,6 @@
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
-| mactray | in-progress | - | `cmd/didleapp/main.go`<br>`cmd/didleapp/menubar.go`<br>`cmd/didleapp/menubar_test.go`<br>`cmd/didlebundle/tray_darwin.go`<br>`cmd/didlebundle/tray_other.go`<br>`cmd/didlebundle/tray.go`<br>`cmd/didlebundle/tray_linux_test.go`<br>`cmd/didlebundle/tray_test.go`<br>`release/macos/menubar/main.swift`<br>`tools/macapp.sh`<br>`tools/macapp_test.sh`<br>`.github/workflows/didle-release.yml`<br>`docs/research/mac-menubar-2026-12-05.md`<br>`docs/probes/mac-menubar-2026-12-05.md` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
@@ -215,14 +214,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d3367f219 12-05 09:42 `Merge agent/appfresh: appfresh: card assignee` (appfresh)
+- d6162bfc5 12-05 09:24 `Merge agent/wintests: Merge branch 'main' into wintests` (wintests)
+- 45e2b9696 12-05 09:22 `Merge branch 'main' into wintests` (-)
+- 7c2bcf7c5 12-05 09:20 `Merge agent/winswapfix: Merge branch 'main' into winswapfix` (winswapfix)
+- 6789661ec 12-05 09:19 `Merge branch 'main' into winswapfix` (-)
+- d0016f6b3 12-05 09:14 `Merge agent/palexp2: Merge branch 'main' into palexp` (palexp2)
+- 164390844 12-05 09:12 `Merge branch 'main' into palexp` (-)
 - 2381ad167 12-05 09:00 `Merge agent/mactray: Merge branch 'main' into mactray` (mactray)
 - 52b11cc52 12-05 08:58 `Merge branch 'main' into mactray` (-)
 - 1cb94ce82 12-05 08:48 `Merge agent/palexp: Merge branch 'main' into palexp` (palexp)
-- 9d4f189ab 12-05 08:47 `Merge branch 'main' into palexp` (-)
-- 5e2a2300d 12-05 08:42 `Merge agent/necroready2: Merge branch 'main' into necroready2` (necroready2)
-- 6904dca25 12-05 08:41 `Merge remote-tracking branch 'origin/main' into agent/mactray` (-)
-- 374d8fb2c 12-05 08:41 `Merge branch 'main' into necroready2` (-)
-- c5c930705 12-05 08:34 `Merge agent/wincheck: Merge branch 'main' into wincheck` (wincheck)
-- 05953c448 12-05 08:33 `Merge branch 'main' into wincheck` (-)
-- 4e7e58324 12-05 08:31 `Merge remote-tracking branch 'origin/main' into agent/necroready2` (-)
 <!-- statusgen:end -->

@@ -22,11 +22,14 @@ func goodBundle() fstest.MapFS {
 }
 
 func TestFindLayout(t *testing.T) {
-	l, err := FindLayout(goodBundle(), "/opt/didle")
+	// the Linux names and the MapFS modes, whatever the host is
+	defer func(old bool) { hostHasModeBits = old }(hostHasModeBits)
+	hostHasModeBits = true
+	l, err := FindLayoutOS(goodBundle(), "/opt/didle", "linux")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if l.Bot != "/opt/didle/bin/d2bot" || l.Daemon != "/opt/didle/d2d/d2d" || l.Data != "/opt/didle/data" {
+	if l.Bot != pj("/opt/didle/bin/d2bot") || l.Daemon != pj("/opt/didle/d2d/d2d") || l.Data != pj("/opt/didle/data") {
 		t.Fatalf("layout %+v", l)
 	}
 	cases := map[string]struct {
@@ -41,13 +44,13 @@ func TestFindLayout(t *testing.T) {
 	for name, c := range cases {
 		fsys := goodBundle()
 		delete(fsys, c.drop)
-		if _, err := FindLayout(fsys, "/b"); err == nil || !strings.Contains(err.Error(), c.want) {
+		if _, err := FindLayoutOS(fsys, "/b", "linux"); err == nil || !strings.Contains(err.Error(), c.want) {
 			t.Errorf("%s: err %v, want %q", name, err, c.want)
 		}
 	}
 	fsys := goodBundle()
 	fsys["d2d/d2d"] = plain()
-	if _, err := FindLayout(fsys, "/b"); err == nil || !strings.Contains(err.Error(), "not executable") {
+	if _, err := FindLayoutOS(fsys, "/b", "linux"); err == nil || !strings.Contains(err.Error(), "not executable") {
 		t.Errorf("non-exec: %v", err)
 	}
 }
@@ -127,10 +130,7 @@ func TestNoFolder(t *testing.T) {
 
 // The embedded table must not drift from the wizard's (same files, same floors, same pinned hash).
 func TestTablesMatchSetup(t *testing.T) {
-	raw, err := os.ReadFile("../d2dsetup/tables.json")
-	if err != nil {
-		t.Fatal(err)
-	}
+	raw := readRepoFile(t, "../d2dsetup/tables.json")
 	var setup Tables
 	if err := json.Unmarshal(raw, &setup); err != nil {
 		t.Fatal(err)

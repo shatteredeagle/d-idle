@@ -113,3 +113,39 @@ Thesis tested: a properly built clvl 14 Paladin can kill Andariel. **It does not
 - Life fix (V live): `grantLevelMana` now also adds `(level-1) x charstats LifePerLevel / 4` to max life (`debug stat 7`) and fills it; ledger in all 32 cells: `maximum life of clvl 14: 175 plus 26` and `maximum mana of clvl 14: 15 plus 19`; the state lines read `life 201/201` and `mana 34/34`. The grant runs after the second fill, because that fill read the old maximum (first live cell started at 175 of 201). Tests: `TestPrepGrantsTheManaOfTheLevel` now covers life (Paladin 8 quarter points, Sorceress 4) and failed to compile before.
 - Tree: plain main (bossbehaviour is merged there; the stairs-room ring clear `boss.holdRings` is not) plus my fixes; the round 1 cells ran with the ring clear, these do not.
 - Reading (I): with 201 life, 34 mana and Zeal in use the hero still never takes her below about 60 percent in any cell (lowest seen 62 percent). She is reached late and hurt (pull at about 73 percent life), the hero retreats 1 to 6 times and the 20 virtual minutes run out. Turning the staging off (N) changes nothing; the A/A differs from A by one death. The limit is not the hero's build at clvl 14 in this setup (T10 gear, Rogue merc) but how she is reached (door crowd, merc dying) and the gear: the thesis "a clvl 14 Paladin with the right life and mana kills her" is refuted for this kit and these behaviours. A kill needs either a stronger kit or the crowd handled; the earlier field-start duel kill (`boss-behaviour` section 4) had no crowd.
+
+## 7. Round 3: capability (Andariel alone) and a level sweep with the crowd (owner decision 2026-12-05)
+
+Setup as in round 2 (life and mana of a played level-up written by SETUP and read back, worn set read back, `no_writes` held in all 40 cells, runner judged, plain main plus these fixes, no opt-in arm). Seeds registered before any run as `boss_behaviour_5` (650-657) and `boss_behaviour_6` (660-667, 670-677, 680-687). Each seed is counted once.
+
+**Capability, Paladin clvl 14, Andariel alone: 4 of 8 kills** (95 percent interval 16 to 84 percent). The A/A on the same seeds gave the identical 4 of 8, seed for seed, so there was no noise to measure here; it is one sample of 8, not 16 (same-seed pairs repeat exactly when no crowd is in the way).
+
+"Alone" is the `clear_spare` setup (CHEATED, mechanics and capability only): a field start in the Catacombs Level 4 and the verb `debug kill spare andariel`, a ledgered SETUP write that kills every other monster of the level before the run; the row is tagged `monsters-cleared` and `position`. The hero then plays on main's default behaviour (the board's "Kill Andariel" step, boss run).
+
+| seed | result | how |
+|---|---|---|
+| 650 | no kill, no death | the boss run was cancelled by the safety chicken after 55 s with 2 healing potions left; the hero went back to town, Andariel at 98 percent |
+| 651 | death | died after one hit (Andariel 99 percent), no retreat |
+| 652 | kill in 51 s | 1 hit taken, merc alive |
+| 653 | death | 136 hits taken, 13 potions, merc died, 2 retreat trips, Andariel to 47 percent |
+| 654 | kill in 71 s | 93 hits taken, 13 potions, merc died, hero down to 27 percent |
+| 655 | kill in 75 s | 20 hits, merc died, hero down to 34 percent |
+| 656 | kill in 64 s | 2 hits, merc alive |
+| 657 | death | died after 2 hits (Andariel 98 percent), merc died |
+
+So without the crowd the clvl 14 hero kills her in half the seeds, in about a minute when it works; the failures are an early burst death (651, 657), a chicken exit (650) and one long losing duel (653). The earlier single duel kill (round 1 doc) was not luck, and it is not reliable either.
+
+**Level sweep with the normal arena pack (from town, `-gear auto`):**
+
+| clvl | gear tier | kills of 8 | 95% interval (Clopper-Pearson) | deaths (cells) | retreat trips | hero life at the pull |
+|---|---|---|---|---|---|---|
+| 14 (round 2, A arm, for reference) | T10 | 0 | 0 to 37% | 2 | 22 | 73% |
+| 16 | T10 | 1 | 0 to 53% | 1 | 21 | 78% |
+| 18 | T18 | 7 | 47 to 100% | 0 | 7 | 86% |
+| 20 | T18 | 8 | 63 to 100% | 0 | 3 | 86% |
+
+Per seed, 16: kill on 660 only; 18: no kill on 672 only; 20: all eight. (V, `tools/probes/palexp_metrics.py` and the runner report on the fetched cells.)
+
+- 20 is 8 of 8, so the lowest level that reaches 8 of 10 expectancy by the runner's interval is not shown by this data: the lower end of the 95 percent interval at 20 is 63 percent, and at 18 it is 47 percent. 8 of 8 is the best a sample of 8 can show; it supports "at least about 63 percent" and the 8-of-10 yardstick (80 percent) needs about 10 or more seeds without a miss, so I do not name a level as meeting it (I). On the observed counts the first level with 7 or more of 8 is 18, the first with all eight is 20.
+- Confound, stated plainly: `-gear auto` moves from the T10 kit at clvl 16 to the T18 kit at 18 and 20, so the jump from 1 of 8 to 7 of 8 is level and gear together (U which part). Round 2's 0 of 32 at clvl 14 was all T10.
+- Infrastructure note: the Mac disk filled during this run (the lab's per-job build copies); 22 cells failed to build and were rerun, none counted from a failed job. I removed my own finished job directories on the Mac.

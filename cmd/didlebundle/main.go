@@ -230,6 +230,9 @@ func run(ctx context.Context, args []string, d deps) int {
 		}
 	}
 	if fl.NArg() > 0 {
+		if fl.Arg(0) == "status" {
+			newUpdater(d, root, l.Data, Settings{}, goos).printLastSwap() // stderr: --json on stdout stays clean
+		}
 		return subcommand(ctx, d, fl.Args(), l.Data, *grace, *data != "")
 	}
 	if err := os.MkdirAll(l.Data, 0o700); err != nil {
@@ -243,6 +246,12 @@ func run(ctx context.Context, args []string, d deps) int {
 		return fail(exitSetup, "%v", err)
 	}
 	upd := newUpdater(d, root, l.Data, set, goos)
+	if *selftu == "" && !*clean {
+		upd.printLastSwap()
+		if d.Tmp != "" {
+			cleanSwapHelpers(d.Tmp, upd.now(), d.alive())
+		}
+	}
 	switch {
 	case *selftu != "":
 		return upd.selfTest(*selftu)
