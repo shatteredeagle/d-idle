@@ -33,7 +33,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: the owner asked whether d2d behaves like game.exe 1.14d for every Act 2 monster family (part A: outdoor desert, levels 41 to 46). Done when: class list from data, per-family rows, ranked deviations and the chart data are written, with tags.
+Consumer: monfid2 (Act 2 fidelity matrix integrator). Why: the owner asked whether d2d behaves like game.exe 1.14d for every Act 2 monster family (part A: outdoor desert, levels 41 to 46). Done when: class list from data, per-family rows, ranked deviations and the chart data are written, with tags.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
