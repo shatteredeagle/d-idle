@@ -240,6 +240,7 @@ func TestAnnounceHidesLinkInLog(t *testing.T) {
 	p := Plan{Dashboard: "http://127.0.0.1:9", TokenFile: tf}
 	opened := ""
 	d.Open = func(u string) { opened = u }
+	d.Up = func(context.Context, string) bool { return true }
 	d.Tick = fast
 	d.HideLink = true
 	announce(context.Background(), d, p, Settings{}, true)

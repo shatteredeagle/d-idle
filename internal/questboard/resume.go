@@ -77,9 +77,15 @@ const CodeNoExit = "no_exit"
 // CodeNoPath is the park code of a step that failed because nav refused a path with a named cause (nav.ErrNoPath, "cause=").
 const CodeNoPath = "no_path"
 
+// CodeNavNoProgress is the park code of a step the progress watchdog cancelled again at the same spot (card navstall): the
+// hero stood or walked in place with no kill and no damage dealt. The why carries area, position and goal.
+const CodeNavNoProgress = "nav_no_progress"
+
 // worldPark reports whether a park code says the MAP refused, not the hero (nothing was fought): the pause policy retries these
 // on a timer also for a boss the board starts itself, because no state needs to change, only the level link or the doors.
-func worldPark(code string) bool { return code == CodeNoExit || code == CodeNoPath }
+func worldPark(code string) bool {
+	return code == CodeNoExit || code == CodeNoPath || code == CodeNavNoProgress
+}
 
 // ResumeOptions switch the policy on (the knob) and carry its table. The zero value resumes nothing.
 type ResumeOptions struct {

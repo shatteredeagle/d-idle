@@ -655,5 +655,108 @@
     ],
     "table": "same as necro_compare_a, run a second time on fresh seeds at one level (A/A noise check)",
     "status": "registered, not run"
+  },
+  "paladin_gate_confirm2": {
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-05 (owner, card navstall: rerun of the clvl 18 gate cells after the nav and blocked-swing fixes)",
+    "registered": "2026-12-05, before any run of this card",
+    "state": "fresh (never used before; the register has no seed at or above 1500 before this entry)",
+    "judge": "the runner's result file per run (assert boss_killed, status, no_writes); no hand verdict",
+    "attempts": "one run per seed per cell; a replay of one seed is never counted twice; a VOID run is rerun unchanged on the same seed",
+    "merc": "on",
+    "retreat": "on (current main default per the Paladin row)",
+    "from_town": true,
+    "levels": [
+      18
+    ],
+    "gear": "T18 (arena default of -gear auto at clvl 18)",
+    "seeds": [
+      1500,
+      1501,
+      1502,
+      1503,
+      1504,
+      1505,
+      1506,
+      1507,
+      1508,
+      1509
+    ],
+    "pass_rule": "kills of 10 with the Clopper-Pearson 95 percent interval and the classes (kill, behaviour, power, void) from d2why -attempts; direction evidence, the gate is decided by the coordinator",
+    "evidence": "docs/probes/nav-stall-2026-12-05.md",
+    "status": "registered, not run"
+  },
+  "paladin_gate_confirm": {
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-05 (owner, Paladin Andariel gate level; agent palgate)",
+    "registered": "2026-12-05, before any run of this card",
+    "state": "fresh (never used before; the register has no seed at or above 1300 before this entry)",
+    "judge": "the runner's result file per run (assert boss_killed, status, no_writes); no hand verdict",
+    "attempts": "one run per seed per cell; a replay of one seed is never counted twice; a VOID run is rerun unchanged on the same seed",
+    "merc": "on",
+    "retreat": "on (current main default per the Paladin row)",
+    "from_town": true,
+    "evidence": "docs/probes/paladin-gate-confirm-2026-12-05.md",
+    "status": "registered, not run",
+    "levels": [
+      18
+    ],
+    "gear": "T18 (arena default of -gear auto at clvl 18)",
+    "seeds": [
+      1400,
+      1401,
+      1402,
+      1403,
+      1404,
+      1405,
+      1406,
+      1407,
+      1408,
+      1409
+    ],
+    "pass_rule": "8 kills of 10 (release_rule yardstick) with the Clopper-Pearson 95 percent interval; arena CHEATED setup, direction and gate-level evidence only",
+    "track": "Paladin clvl 18, T18 kit, crowd, from town"
+  },
+  "paladin_gate_sep": {
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-05 (owner, Paladin Andariel gate level; agent palgate)",
+    "registered": "2026-12-05, before any run of this card",
+    "state": "fresh (never used before; the register has no seed at or above 1300 before this entry)",
+    "judge": "the runner's result file per run (assert boss_killed, status, no_writes); no hand verdict",
+    "attempts": "one run per seed per cell; a replay of one seed is never counted twice; a VOID run is rerun unchanged on the same seed",
+    "merc": "on",
+    "retreat": "on (current main default per the Paladin row)",
+    "from_town": true,
+    "evidence": "docs/probes/paladin-gate-confirm-2026-12-05.md",
+    "status": "registered, not run",
+    "levels": [
+      16,
+      18
+    ],
+    "seeds": [
+      1410,
+      1411,
+      1412,
+      1413,
+      1414,
+      1415,
+      1416,
+      1417,
+      1420,
+      1421,
+      1422,
+      1423,
+      1424,
+      1425,
+      1426,
+      1427
+    ],
+    "seed_split": "1410-1417 arm (a) clvl 16 with the T18 kit; 1420-1427 arm (b) clvl 18 with the T10 kit",
+    "arm_a_amendment": "2026-12-05, before any game run of arm (a): the runner refuses the T18 kit at clvl 16 (a hero below the tier clvl cannot wear it; geartier.go CheckGearLevel), so no 1410-1417 cell started a game. Arm (a) becomes clvl 16 with the T10 kit on the same seeds 1410-1417, each counted once.",
+    "pass_rule": "separation of level and gear: kills of 8 per arm with Clopper-Pearson 95 percent intervals; no gate claim from 8",
+    "track": "Paladin from town with the crowd: (a) clvl 16 T18, (b) clvl 18 T10"
   }
 }
