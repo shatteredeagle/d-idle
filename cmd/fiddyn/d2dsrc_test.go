@@ -24,8 +24,8 @@ func (f *fakeD2D) Do(context.Context, string) (*d2dctl.Reply, error) {
 	return &d2dctl.Reply{Lines: []string{j}}, nil
 }
 func (f *fakeD2D) Monsters(context.Context) (d2dctl.List[d2dctl.Monster], error) {
-	a, _ := d2dctl.ParseMonster("andariel 46.0 20.0 230 100 1024/1024 A1 unique - lvl12 Andariel #77 -")
-	z, _ := d2dctl.ParseMonster("zombie1 41.0 20.0 205 100 30/30 NU - - lvl5 Zombie #3 -")
+	a, _ := d2dctl.ParseMonster("andariel 46.0 20.0 700 300 1024/1024 A1 unique - lvl12 Andariel #77 -")
+	z, _ := d2dctl.ParseMonster("zombie1 41.0 20.0 700 300 30/30 NU - - lvl5 Zombie #3 -")
 	return d2dctl.List[d2dctl.Monster]{Items: []d2dctl.Monster{a, z}}, nil
 }
 func (f *fakeD2D) Missiles(context.Context) (d2dctl.List[d2dctl.Missile], error) {

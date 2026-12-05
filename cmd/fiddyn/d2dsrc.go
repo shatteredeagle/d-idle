@@ -84,11 +84,11 @@ func (d *D2DSampler) Next(ctx context.Context) (Sample, error) {
 	for _, m := range ms.Items {
 		if strings.EqualFold(m.Name, "Andariel") || strings.EqualFold(m.ClassID, "andariel") {
 			if s.Andy == nil {
-				s.Andy = &Andy{ID: uint32(m.Unit), Mode: m.Mode, X: m.SX, Y: m.SY, Life: m.HP.Cur, Max: m.HP.Max}
+				s.Andy = &Andy{ID: uint32(m.Unit), Mode: m.Mode, X: d2dctl.SubTile(m.CellX), Y: d2dctl.SubTile(m.CellY), Life: m.HP.Cur, Max: m.HP.Max}
 			}
 			continue
 		}
-		if m.Alive() && dist2(m.SX-s.HX, m.SY-s.HY) <= nearRadius*nearRadius {
+		if m.Alive() && dist2(d2dctl.SubTile(m.CellX)-s.HX, d2dctl.SubTile(m.CellY)-s.HY) <= nearRadius*nearRadius {
 			s.NB++
 		}
 	}

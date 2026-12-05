@@ -76,7 +76,7 @@ class AnalyzeTest(unittest.TestCase):
     def test_equal_engines_are_equivalent(self):
         v, vg, vd = self.verdicts({}, {})
         self.assertEqual(vg, [])
-        for k in ("cadence: attack_gap (frames)", "damage per hit, all (life points)", "share of bolts that reach the hero"):
+        for k in ("cadence: attack_gap (frames)", "damage per hit, all (life points)", "share of bolt missiles that end within 12 subtiles of the hero"):
             self.assertTrue(v[k].startswith("equivalent"), (k, v[k]))
 
     def test_slower_cadence_deviates_with_direction(self):
@@ -107,7 +107,7 @@ class AnalyzeTest(unittest.TestCase):
 
     def test_bolts_missing_the_hero_deviate(self):
         v, _, _ = self.verdicts({}, {"bolt_reach": False})
-        self.assertTrue(v["share of bolts that reach the hero"].startswith("deviates: d2d lower"))
+        self.assertTrue(v["share of bolt missiles that end within 12 subtiles of the hero"].startswith("deviates: d2d lower"))
 
     def test_ks_identical_and_shifted(self):
         d, p = analyze.ks([1, 2, 3, 4, 5] * 10, [1, 2, 3, 4, 5] * 10)

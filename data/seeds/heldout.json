@@ -141,6 +141,8 @@
       "hit_attrib_frames": 40,
       "min_segment_frames": 300,
       "missile_reach_subtiles": 12,
+    "missile_match_subtiles": 6,
+    "warmup_frames": 100,
       "bolt_name_substr": [
         "poisonbolt"
       ]

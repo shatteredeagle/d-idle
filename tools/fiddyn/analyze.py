@@ -77,6 +77,7 @@ def dedupe(samples):
 def derive(w, crit):
     ss = dedupe(w["samples"])
     d = {"cad": {}, "hits": [], "hit_src": [], "rates": {}, "missiles": {}}
+    warm = crit.get("warmup_frames", 0)  # the first frames differ by construction (game.exe: she wakes while the hero walks in)
     # --- her mode entries
     entries, prev = [], None
     for s in ss:
@@ -85,7 +86,8 @@ def derive(w, crit):
             continue
         m = a.get("md")
         if m != prev:
-            entries.append((s["rf"], m))
+            if s["rf"] >= warm:
+                entries.append((s["rf"], m))
             prev = m
     att = [(f, m) for f, m in entries if m in ATTACK]
     gaps = [b[0] - a[0] for a, b in zip(att, att[1:])]
@@ -107,6 +109,8 @@ def derive(w, crit):
     seg_fr = {"A": 0, "B": 0, "C": 0}
     att_f = [f for f, m in att]
     for p, c in zip(ss, ss[1:]):
+        if c["rf"] < warm:
+            continue
         k = c["rf"] - p["rf"]
         drop = (p["hl"] - c["hl"]) / 256.0
         if drop > hit_min + k * pois_max:
@@ -123,19 +127,40 @@ def derive(w, crit):
     for s in "ABC":
         if seg_fr[s] >= crit["min_segment_frames"]:
             d["rates"][s] = seg_loss[s] / (seg_fr[s] / 25.0)
-    # --- missiles owned by her
+    # --- missiles owned by her. game.exe has unit ids; d2d's listing index is not stable between frames, so d2d tracks are
+    # made by matching each class frame to frame by distance (a launch is a track that starts; engine from the header).
     andy = {s["a"]["id"] for s in ss if s.get("a")}
-    first, lastpos = {}, {}
-    cls = {}
+    engine = w["header"].get("engine", "game")
+    tracks = {}  # key -> dict(first, class, name, last=(x, y, hx, hy))
+    prev = []    # d2d: [(key, class, x, y)] of the previous frame
+    nxt = 0
     for s in ss:
-        for m in s.get("ms") or []:
-            if m.get("ot") == 1 and m.get("o") in andy:
-                first.setdefault(m["id"], s["rf"])
-                lastpos[m["id"]] = (m["x"], m["y"], s["hx"], s["hy"])
-                cls[m["id"]] = (m["c"], m.get("n", ""))
-    d["missiles"] = {"ids": {i: {"class": cls[i][0], "name": cls[i][1], "reach": math.hypot(p[0] - p[2], p[1] - p[3]) <= crit["missile_reach_subtiles"]}
-                             for i, p in lastpos.items()},
-                     "frames": ss[-1]["rf"] if ss else 0}
+        cur = [m for m in (s.get("ms") or []) if m.get("ot") == 1 and m.get("o") in andy]
+        if engine == "game":
+            for m in cur:
+                t = tracks.setdefault(m["id"], {"first": s["rf"], "class": m["c"], "name": m.get("n", "")})
+                t["last"] = (m["x"], m["y"], s["hx"], s["hy"])
+            continue
+        pairs = sorted(((math.hypot(m["x"] - p[2], m["y"] - p[3]), i, j) for i, m in enumerate(cur) for j, p in enumerate(prev) if m["c"] == p[1]), key=lambda z: z[0])
+        used_c, used_p, keys = set(), set(), {}
+        for dist, i, j in pairs:
+            if dist <= crit["missile_match_subtiles"] and i not in used_c and j not in used_p:
+                used_c.add(i)
+                used_p.add(j)
+                keys[i] = prev[j][0]
+        now = []
+        for i, m in enumerate(cur):
+            if i not in keys:
+                nxt += 1
+                keys[i] = nxt
+                tracks[nxt] = {"first": s["rf"], "class": m["c"], "name": m.get("n", "")}
+            tracks[keys[i]]["last"] = (m["x"], m["y"], s["hx"], s["hy"])
+            now.append((keys[i], m["c"], m["x"], m["y"]))
+        prev = now
+    d["missiles"] = {"ids": {i: {"class": t["class"], "name": t["name"],
+                                 "reach": math.hypot(t["last"][0] - t["last"][2], t["last"][1] - t["last"][3]) <= crit["missile_reach_subtiles"]}
+                             for i, t in tracks.items() if "last" in t and t["first"] >= warm},
+                     "frames": max(1, (ss[-1]["rf"] if ss else 0) - warm)}
     return d
 
 
@@ -269,8 +294,9 @@ def build_rows(G, D, crit):
     for kind in ("bolt", "other"):
         f = lambda w, k=kind: [sum(1 for m in w["missiles"]["ids"].values() if kind_of(m) == k) * 1000.0 / max(1, w["missiles"]["frames"])]
         rows.append(judge("missiles launched per 1000 frames, %s" % kind, per_window(G, f), per_window(D, f), crit, rng, True))
-    f = lambda w: [1.0 if m["reach"] else 0.0 for m in w["missiles"]["ids"].values() if kind_of(m) == "bolt"] or None
-    rows.append(judge("share of bolts that reach the hero", per_window(G, f), per_window(D, f), crit, rng))
+    for kind in ("bolt", "other"):
+        f = lambda w, k=kind: [1.0 if m["reach"] else 0.0 for m in w["missiles"]["ids"].values() if kind_of(m) == k] or None
+        rows.append(judge("share of %s missiles that end within %d subtiles of the hero" % (kind, crit["missile_reach_subtiles"]), per_window(G, f), per_window(D, f), crit, rng))
     return rows
 
 
