@@ -701,7 +701,8 @@
     "Bone Armor": "f3",
     "Amplify Damage": "f4",
     "Corpse Explosion": "f5",
-    "Clay Golem": "f6"
+    "Clay Golem": "f6",
+    "Iron Maiden": "f7"
    },
    "necro": {
     "golems": [
@@ -729,6 +730,10 @@
     ],
     "curses": [
      {
+      "name": "Iron Maiden",
+      "when": "eliteOrBoss"
+     },
+     {
       "name": "Amplify Damage",
       "state": 9,
       "when": "any"
@@ -755,9 +760,6 @@
      },
      {
       "name": "Decrepify"
-     },
-     {
-      "name": "Iron Maiden"
      }
     ],
     "rules": {
@@ -795,7 +797,8 @@
     "Bone Armor": "f5",
     "Amplify Damage": "f6",
     "Corpse Explosion": "f7",
-    "Revive": "f8"
+    "Revive": "f8",
+    "Iron Maiden": "f9"
    },
    "stance": {
     "kind": "behindArmy",
@@ -846,6 +849,10 @@
     ],
     "curses": [
      {
+      "name": "Iron Maiden",
+      "when": "eliteOrBoss"
+     },
+     {
       "name": "Amplify Damage",
       "state": 9,
       "when": "any"
@@ -873,9 +880,6 @@
      },
      {
       "name": "Attract"
-     },
-     {
-      "name": "Iron Maiden"
      }
     ],
     "rules": {

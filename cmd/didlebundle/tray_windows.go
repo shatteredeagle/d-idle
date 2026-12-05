@@ -5,6 +5,7 @@ package main
 import (
 	"context"
 	"os/exec"
+	"path/filepath"
 	"runtime"
 	"syscall"
 	"unsafe"
@@ -43,20 +44,21 @@ var (
 )
 
 const (
-	wmDestroy  = 0x0002
-	wmCommand  = 0x0111
-	wmTimer    = 0x0113
-	wmUser     = 0x0400
-	wmTrayCB   = wmUser + 1
-	wmTrayQuit = wmUser + 2 // posted from the Go side to end the loop
-	wmRButtonU = 0x0205
-	wmLButtonU = 0x0202
+	wmDestroy    = 0x0002
+	wmEndSession = 0x0016 // logoff or shutdown: end with the session, no orphan
+	wmCommand    = 0x0111
+	wmTimer      = 0x0113
+	wmUser       = 0x0400
+	wmTrayCB     = wmUser + 1
+	wmTrayQuit   = wmUser + 2 // posted from the Go side to end the loop
+	wmRButtonU   = 0x0205
+	wmLButtonU   = 0x0202
 
 	nimAdd, nimModify, nimDelete = 0, 1, 2
 	nifMessage, nifIcon, nifTip  = 0x1, 0x2, 0x4
 
-	mfString, mfGrayed, mfSeparator = 0x0, 0x1, 0x800
-	tpmRightButton, tpmReturnCmd    = 0x2, 0x100
+	mfString, mfGrayed, mfChecked, mfSeparator = 0x0, 0x1, 0x8, 0x800
+	tpmRightButton, tpmReturnCmd               = 0x2, 0x100
 
 	idiApplication, idiError, idiWarning, idiInformation = 32512, 32513, 32515, 32516
 )
@@ -111,7 +113,6 @@ var trayState struct {
 	ctx       context.Context
 	hwnd      uintptr
 	nid       notifyIconData
-	items     []trayItem
 	icons     map[string]uintptr
 	taskbarCr uint32
 	kind, tip string
@@ -121,6 +122,11 @@ var trayState struct {
 func runTrayUI(ctx context.Context, app *trayApp) error {
 	runtime.LockOSThread() // a window belongs to the thread that made it, and that thread runs its messages
 	defer runtime.UnlockOSThread()
+	if release, err := AcquireLock(filepath.Join(app.Data, "tray.lock")); err != nil {
+		return nil // another tray for this data folder
+	} else {
+		defer release()
+	}
 	st := &trayState
 	st.app, st.ctx = app, ctx
 	st.icons = map[string]uintptr{}
@@ -168,7 +174,6 @@ func runTrayUI(ctx context.Context, app *trayApp) error {
 func trayPaint(s Status, op uintptr) {
 	st := &trayState
 	kind, tip := iconFor(s.Level), trayTip(s)
-	st.items = trayItems(s)
 	if op == nimModify && kind == st.kind && tip == st.tip {
 		return
 	}
@@ -206,7 +211,7 @@ func trayWndProc(hwnd, msg, wparam, lparam uintptr) uintptr {
 			trayMenu(hwnd)
 		}
 		return 0
-	case wmTrayQuit:
+	case wmTrayQuit, wmEndSession:
 		trayQuit()
 		return 0
 	case wmDestroy:
@@ -223,17 +228,24 @@ func trayWndProc(hwnd, msg, wparam, lparam uintptr) uintptr {
 
 func trayMenu(hwnd uintptr) {
 	st := &trayState
-	items := st.items // the timer may refresh st.items while the menu is up
+	// the shared menu model (tray_model.go): the autostart row is read when the menu opens, not at every poll
+	m := buildModel(st.app.last, "windows", st.app.D.autostartInfo(st.app.Data))
 	menu, _, _ := pCreatePopupMenu.Call()
 	defer pDestroyMenu.Call(menu)
-	for i, it := range items {
-		if it.ID == "" {
+	for i, it := range m.Items {
+		switch {
+		case it.Hidden:
+			continue
+		case it.Type == "separator":
 			pAppendMenu.Call(menu, mfSeparator, 0, 0)
 			continue
 		}
 		flags := uintptr(mfString)
 		if !it.Enabled {
 			flags |= mfGrayed
+		}
+		if it.Checked {
+			flags |= mfChecked
 		}
 		l, _ := syscall.UTF16PtrFromString(it.Label)
 		pAppendMenu.Call(menu, flags, uintptr(i+1), uintptr(unsafe.Pointer(l)))
@@ -242,8 +254,8 @@ func trayMenu(hwnd uintptr) {
 	pGetCursorPos.Call(uintptr(unsafe.Pointer(&p)))
 	pSetForeground.Call(hwnd) // else the menu does not close when the user clicks elsewhere
 	cmd, _, _ := pTrackPopupMenu.Call(menu, tpmRightButton|tpmReturnCmd, uintptr(p.X), uintptr(p.Y), 0, hwnd, 0)
-	if i := int(cmd) - 1; i >= 0 && i < len(items) {
-		if st.app.Do(st.ctx, items[i].ID) {
+	if i := int(cmd) - 1; i >= 0 && i < len(m.Items) {
+		if st.app.RunAction(st.ctx, m.Items[i].Action) {
 			trayQuit()
 		}
 	}

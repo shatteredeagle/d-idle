@@ -254,3 +254,61 @@ func TestNecroRulesAreData(t *testing.T) {
 		t.Error("25 subtiles is inside the wide curse range")
 	}
 }
+
+// Card necroboss: Iron Maiden is a profile row with a `when` and a key on both candidate Necromancer lines (bonespear and
+// summoner), so the mark driver casts it at a boss or elite and skips it for trash; the golem recast beside the boss is the
+// existing golem-first rule of planSummon (profile `golems`), not Go. Two builds plus a Paladin (no necro rows, never cast).
+func TestIronMaidenRowsAreData(t *testing.T) {
+	const idMaiden, idAmp = 82, 66
+	known := func(pr Profile) map[string]SkillSpec {
+		k := map[string]SkillSpec{}
+		for _, n := range []string{"Iron Maiden", "Amplify Damage"} {
+			key, ok := pr.Layout[n]
+			if !ok {
+				t.Fatalf("profile %s has no key for %s", pr.ProfileID(), n)
+			}
+			id := idAmp
+			if n == "Iron Maiden" {
+				id = idMaiden
+			}
+			k[n] = SkillSpec{ID: id, Name: n, Key: key, Cost: 5}
+		}
+		return k
+	}
+	for _, b := range []Build{"bonespear", "summoner"} {
+		pr, err := LookupProfile(d2.Necromancer, b)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var maiden *CurseRule
+		for i := range pr.Necro.Curses {
+			if pr.Necro.Curses[i].Name == "Iron Maiden" {
+				maiden = &pr.Necro.Curses[i]
+			}
+		}
+		if maiden == nil || maiden.When != "eliteOrBoss" {
+			t.Fatalf("%s: Iron Maiden row %+v, want when eliteOrBoss", b, maiden)
+		}
+		rows := pr.markRows()
+		if rows[0].Name != "Iron Maiden" {
+			t.Fatalf("%s: first mark row %q, Iron Maiden must outrank Amplify Damage on a boss (one curse group per target)", b, rows[0].Name)
+		}
+		h, w := newNecro(t)
+		p := w.snap.Player
+		p.Mana = 100
+		boss := Target{Unit: mon(2, 6, 112, 100), Name: "andariel", Dist: 12, LifePct: 100, Boss: true}
+		trash := Target{Unit: mon(3, 1, 112, 100), Name: "fallen", Dist: 12, LifePct: 100}
+		trash2 := Target{Unit: mon(4, 1, 113, 101), Name: "fallen", Dist: 12, LifePct: 100}
+		c, ok := h.f.markChoose(p, rows, known(*pr), []Target{boss})
+		if !ok || c.name != "andariel" || c.row.Name != "Iron Maiden" || c.row.Self {
+			t.Fatalf("%s: boss choice %+v %v, want Iron Maiden at the boss, not at the own feet", b, c, ok)
+		}
+		if c, ok = h.f.markChoose(p, rows, known(*pr), []Target{trash, trash2}); !ok || c.row.Name != "Amplify Damage" {
+			t.Fatalf("%s: trash choice %+v %v, want Amplify Damage, never Iron Maiden", b, c, ok)
+		}
+	}
+	// A Paladin profile has no necro rows: nothing to cast.
+	if rows := ProfileFor(d2.Paladin, "").markRows(); len(rows) != 0 {
+		t.Fatalf("paladin mark rows %v", rows)
+	}
+}

@@ -6,27 +6,25 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+
+	"d2lod-bot/internal/dbusmini"
 )
 
-// The tray icon (card notiftray; user decision 2026-12-03; docs/research/tray-monitoring-plan-2026-12-02.md). Standard library
-// only, so there is one implementation: Windows (tray_windows.go: Shell_NotifyIconW through syscall). Linux has no tray: its
-// StatusNotifierItem protocol needs D-Bus, which the standard library does not speak; the desktop notices (notify.go), `didle
-// status` and the browser dashboard are the controls there. The tray is a separate hidden process of the same exe
-// (`didle tray run`) so a fault in it never reaches the bot; it only reads the status files and writes the stop request, like
-// `didle status` and `didle stop`, and it ends by itself when the launcher is gone. Opt out: `didle tray off` (didle.json
-// "tray": false) or the environment variable DIDLE_NO_TRAY=1.
+// The tray icon (cards notiftray and linuxtray; user decisions 2026-12-03 and 2026-12-05;
+// docs/research/tray-monitoring-plan-2026-12-02.md, docs/research/linux-tray-2026-12-05.md). Standard library only, one
+// implementation per platform: Windows (tray_windows.go: Shell_NotifyIconW through syscall) and Linux (tray_linux.go: a
+// StatusNotifierItem over the small D-Bus client in internal/dbusmini). macOS has its own agent. All of them draw one menu
+// model (tray_model.go, docs/tray-model.md). The tray is a separate hidden process of the same exe (`didle tray run`) so a
+// fault in it never reaches the bot; it only reads the status files and runs didle's own commands. It stays when d.idle stops, so the menu can
+// Start it again; it ends on Hide/Quit, on `didle tray off` and when the user logs off. Opt out: `didle tray off`
+// (didle.json "tray": false) or the environment variable DIDLE_NO_TRAY=1.
 
 const (
-	trayPoll       = 2 * time.Second
-	trayGiveUp     = 30 * time.Second // a tray that never sees a running launcher ends after this
-	trayGoneAfter  = 2                // stopped polls in a row, after a launcher was seen, before the tray ends
-	trayTipMax     = 127
-	trayStopPoll   = 400 * time.Millisecond
-	trayItemOpen   = "open"
-	trayItemLogs   = "logs"
-	trayItemStop   = "stop"
-	trayItemHide   = "hide"
-	trayItemStatus = "status"
+	trayPoll      = 2 * time.Second
+	trayGiveUp    = 30 * time.Second // a tray that never sees a running launcher ends after this
+	trayGoneAfter = 2                // stopped polls in a row, after a launcher was seen, before the tray ends
+	trayTipMax    = 127
+	trayStopPoll  = 400 * time.Millisecond
 )
 
 // Icon kinds: the platform maps each to an icon (Windows: a stock icon, no resource file in the bundle).
@@ -36,13 +34,6 @@ const (
 	iconAttention = "attention" // a question for the player, or the hero died
 	iconError     = "error"     // crashed, unresponsive
 )
-
-// trayItem is one menu row; ID "" is a separator.
-type trayItem struct {
-	ID      string
-	Label   string
-	Enabled bool
-}
 
 // iconFor maps a status level (status.go) to an icon kind. The table is the one of the plan, section 4.
 func iconFor(level string) string {
@@ -66,25 +57,12 @@ func trayTip(s Status) string {
 	return clip(t, trayTipMax)
 }
 
-// trayItems is the menu for a status: the headline (disabled), then the actions that make sense for it.
-func trayItems(s Status) []trayItem {
-	up := s.Running
-	return []trayItem{
-		{trayItemStatus, clip(s.Summary, 60), false},
-		{"", "", false},
-		{trayItemOpen, "Open the dashboard", up},
-		{trayItemLogs, "Open the logs folder", true},
-		{"", "", false},
-		{trayItemStop, "Stop d.idle (saves the hero first)", up && s.Level != lvStopping},
-		{trayItemHide, "Hide this icon (d.idle keeps running)", true},
-	}
-}
-
 // trayApp is the platform-independent half: it polls the status and performs the menu actions. The platform half draws.
 type trayApp struct {
 	D       deps
 	Data    string
 	Grace   time.Duration
+	Persist bool // stay when the launcher is gone, so the menu can Start it again (all platforms); the old exit rules stay for tests
 	started time.Time
 	seenPID int
 	gone    int
@@ -96,6 +74,11 @@ type trayApp struct {
 func (a *trayApp) Tick() (Status, bool) {
 	s := a.D.status(a.Data)
 	a.last = s
+	if a.Persist {
+		// stays when the launcher is gone, but `didle tray off` or DIDLE_NO_TRAY ends it
+		set, _ := LoadSettings(filepath.Join(a.Data, "didle.json"))
+		return s, trayEnabled(set, a.D.Getenv)
+	}
 	if a.started.IsZero() {
 		a.started = a.D.clock()
 	}
@@ -114,25 +97,6 @@ func (a *trayApp) Tick() (Status, bool) {
 	}
 	a.gone = 0
 	return s, true
-}
-
-// Do runs a menu item. hide reports that the tray itself should end. Stop runs in the background so the menu stays alive.
-func (a *trayApp) Do(ctx context.Context, id string) (hide bool) {
-	switch id {
-	case trayItemOpen:
-		d, _, _ := quietDeps(a.D)
-		cmdOpen(d, a.Data)
-	case trayItemLogs:
-		if a.D.Open != nil {
-			a.D.Open(filepath.Join(a.Data, "logs"))
-		}
-	case trayItemStop:
-		d, _, _ := quietDeps(a.D)
-		go cmdStop(ctx, d, a.Data, a.Grace)
-	case trayItemHide:
-		return true
-	}
-	return false
 }
 
 // quietDeps is d with its output thrown away: a hidden process has no console to print to.
@@ -189,15 +153,17 @@ func cmdTray(ctx context.Context, d deps, dataDir string, grace time.Duration, a
 		}
 		fmt.Fprintln(d.Stdout, "didle: saved; the icon follows at the next start of d.idle")
 		return exitOK
+	case "model":
+		return cmdTrayModel(d, dataDir, args[1:])
 	case "run": // internal: the hidden helper the launcher starts
-		app := &trayApp{D: d, Data: dataDir, Grace: grace}
+		app := &trayApp{D: d, Data: dataDir, Grace: grace, Persist: true}
 		if err := runTrayUI(ctx, app); err != nil {
 			fmt.Fprintf(d.Stderr, "didle: tray: %v\n", err)
 			return exitFail
 		}
 		return exitOK
 	}
-	fmt.Fprintln(d.Stderr, "didle: usage: didle tray [status] | on | off")
+	fmt.Fprintln(d.Stderr, "didle: usage: didle tray [status] | on | off | model [--json]")
 	return exitSetup
 }
 
@@ -205,5 +171,20 @@ func trayWhere(goos string) string {
 	if goos == "windows" {
 		return "Windows notification area; Windows may keep it under the ^ overflow arrow until you drag it out"
 	}
+	if goos == "linux" {
+		return "desktop notification area through StatusNotifierItem: KDE shows it; GNOME needs the AppIndicator extension; none on a machine without a graphical session"
+	}
 	return "no tray on this system: use didle status, didle open and the notices"
+}
+
+// trayWanted: does the launcher start the tray helper here? Windows always; Linux only with a graphical session and a
+// session bus (a server or a container gets nothing and prints nothing).
+func trayWanted(d deps, goos string) bool {
+	switch goos {
+	case "windows":
+		return true
+	case "linux":
+		return d.Getenv != nil && (d.Getenv("DISPLAY") != "" || d.Getenv("WAYLAND_DISPLAY") != "") && dbusmini.SessionAddress(d.Getenv, d.UID) != ""
+	}
+	return false
 }
