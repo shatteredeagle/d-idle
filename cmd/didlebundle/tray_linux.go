@@ -61,10 +61,12 @@ func runTrayUI(ctx context.Context, app *trayApp) error {
 
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
-	model := app.D.trayModel(app.Data)
+	app.OnExit = cancel // Quit d.idle: after the stop completed the tray ends
+	model := app.Model()
 	var item *sni.Item
+	kick := make(chan struct{}, 1) // wakes the poll loop so it re-reads now and then every 500 ms until the state settles
 	refresh := func() {
-		model = app.D.trayModel(app.Data)
+		model = app.Model()
 		item.Update(sniState(model))
 	}
 	run := func(act *ModelAction) {
@@ -72,21 +74,21 @@ func runTrayUI(ctx context.Context, app *trayApp) error {
 			cancel()
 			return
 		}
-		time.AfterFunc(800*time.Millisecond, func() {
-			if ctx.Err() == nil {
-				refresh()
-			}
-		})
+		refresh() // the pending state ("Stopping...") shows at once
+		select {
+		case kick <- struct{}{}:
+		default:
+		}
 	}
 	item = sni.New(conn, sni.Config{
 		ID: "didle", Title: "d.idle",
 		Activate: func() {
-			if m := app.D.trayModel(app.Data); m.Activate != nil {
+			if m := app.Model(); m.Activate != nil {
 				run(m.Activate)
 			}
 		},
 		Click: func(key string) {
-			m := app.D.trayModel(app.Data)
+			m := app.Model()
 			if it := m.item(key); it != nil && it.Enabled {
 				run(it.Action)
 			}
@@ -98,17 +100,26 @@ func runTrayUI(ctx context.Context, app *trayApp) error {
 		return nil // the bus refused the name or the connection: nothing to show, nothing to report
 	}
 	item.Update(sniState(model))
-	tk := time.NewTicker(trayPoll)
-	defer tk.Stop()
+	tm := time.NewTimer(app.Interval())
+	defer tm.Stop()
 	for {
 		select {
 		case <-ctx.Done():
 			return nil
 		case <-conn.Done():
 			return nil
-		case <-tk.C:
+		case <-kick:
+			refresh()
+		case <-tm.C:
 			refresh()
 		}
+		if !tm.Stop() {
+			select {
+			case <-tm.C:
+			default:
+			}
+		}
+		tm.Reset(app.Interval())
 	}
 }
 

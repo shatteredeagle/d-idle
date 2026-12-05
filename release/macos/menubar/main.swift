@@ -2,8 +2,8 @@
 //
 // A dumb renderer. All policy (labels, which entries are enabled, the icon level, the opt-out) lives in Go, where it is unit
 // tested: this program runs `didle tray model --json` every few seconds, draws what it says, and runs `didle tray do ID` when an
-// entry is chosen. It reads no status file and no token and talks to d.idle through nothing else. The only entry it handles
-// itself is "hide" (quit this icon; it never stops d.idle).
+// entry is chosen. It reads no status file and no token and talks to d.idle through nothing else. "Quit d.idle" is the model's
+// own action (stop, then exit): the helper runs `didle stop`, waits a bounded time, and ends only when d.idle is stopped.
 //
 //   d.idle-menubar --didle PATH_TO_DIDLE [--data DIR]
 //
@@ -59,6 +59,7 @@ struct Action {
     var argv: [String]?
     var openPath: String?
     var local: String?
+    var then: String?
 }
 
 struct Item {
@@ -71,7 +72,9 @@ struct Item {
 }
 
 struct Model {
-    var icon = "idle"  // idle, ok, attention, error
+    var icon = "idle"  // idle, busy, ok, attention, error
+    var level = ""
+    var settled = false
     var tip = "d.idle"
     var items: [Item] = []
     var activate: Action?
@@ -79,17 +82,19 @@ struct Model {
 
 func parseAction(_ v: Any?) -> Action? {
     guard let a = v as? [String: Any] else { return nil }
-    return Action(argv: a["argv"] as? [String], openPath: a["open_path"] as? String, local: a["local"] as? String)
+    return Action(argv: a["argv"] as? [String], openPath: a["open_path"] as? String, local: a["local"] as? String, then: a["then"] as? String)
 }
 
-func readModel() -> Model? {
-    let r = runDidle(["tray", "model", "--json"])
+func readModel(pending: String? = nil) -> Model? {
+    let r = runDidle(["tray", "model", "--json"] + (pending.map { ["--pending", $0] } ?? []))
     guard let j = try? JSONSerialization.jsonObject(with: r.out) as? [String: Any],
           (j["schema"] as? Int) == 1, let raw = j["items"] as? [[String: Any]] else { return nil }
     var m = Model()
     let st = j["state"] as? [String: Any] ?? [:]
     m.icon = (st["icon"] as? String) ?? "idle"
     m.tip = (st["tooltip"] as? String) ?? "d.idle"
+    m.level = (st["level"] as? String) ?? ""
+    m.settled = (j["settled"] as? Bool) ?? false
     m.activate = parseAction(j["activate"])
     for r in raw where (r["hidden"] as? Bool) != true {
         m.items.append(Item(id: (r["id"] as? String) ?? "", label: (r["label"] as? String) ?? "",
@@ -109,15 +114,20 @@ func trayOptedOut() -> Bool {
 
 func glyph(icon: String) -> NSImage {
     let badge = icon == "attention" || icon == "error"
+    let dim = icon == "idle" || icon == "busy"
     let size = NSSize(width: 18, height: 18)
     let img = NSImage(size: size, flipped: false) { rect in
         let font = NSFont.systemFont(ofSize: 15, weight: .heavy)
-        // alpha only carries the shape of a template image; the idle "d" is lighter so a stopped d.idle reads as off
-        let alpha: CGFloat = icon == "idle" ? 0.55 : 1.0
+        // alpha only carries the shape of a template image; the "d" is lighter (0.45) when d.idle is stopped or changing state
+        let alpha: CGFloat = dim ? 0.45 : 1.0
         let attrs: [NSAttributedString.Key: Any] = [.font: font, .foregroundColor: NSColor.labelColor.withAlphaComponent(alpha)]
         let s = NSAttributedString(string: "d", attributes: attrs)
         let b = s.size()
         s.draw(at: NSPoint(x: (rect.width - b.width) / 2 - 1, y: (rect.height - b.height) / 2))
+        if icon == "busy" {  // a small dot in the corner, same template ink as the "d"
+            NSColor.labelColor.setFill()
+            NSBezierPath(ovalIn: NSRect(x: rect.width - 7, y: 1, width: 5, height: 5)).fill()
+        }
         if badge {
             let color = icon == "error" ? NSColor.systemRed : NSColor.systemOrange
             color.setFill()
@@ -133,7 +143,9 @@ func glyph(icon: String) -> NSImage {
 
 func trace(_ line: String, _ item: NSStatusItem? = nil) {
     guard let path = ProcessInfo.processInfo.environment["DIDLE_MENUBAR_TRACE"], !path.isEmpty else { return }
-    var l = "\(Date()) pid \(getpid()) \(line)"
+    let f = ISO8601DateFormatter()
+    f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    var l = "\(f.string(from: Date())) pid \(getpid()) \(line)"
     if let b = item?.button, let w = b.window {
         l += " frame \(w.frame) visible \(w.isVisible) screen \(w.screen != nil) template \(b.image?.isTemplate ?? false) tip \(b.toolTip ?? "")"
     }
@@ -269,6 +281,10 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     var busy = false
     var misses = 0
     var timer: Timer?
+    var pending: String?       // "start" or "stop" after a click, until the model says settled (at most 30 s)
+    var pendingSince = Date()
+    var note: String?          // a message of the helper itself (a stop that did not complete)
+    var fast: Timer?           // 500 ms refresh while a transition settles
     var notices: Notices?
 
     func applicationDidFinishLaunching(_ n: Notification) {
@@ -318,10 +334,12 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         busy = true
         DispatchQueue.global(qos: .utility).async {
             let off = trayOptedOut()
-            let m = off ? nil : readModel()
+            let p = self.pending
+            let m = off ? nil : readModel(pending: p)
             DispatchQueue.main.async {
                 self.busy = false
                 if off { NSApp.terminate(nil); return }  // didle tray off, or DIDLE_NO_TRAY
+                if p != nil, (m?.settled ?? false) || Date().timeIntervalSince(self.pendingSince) > 30 { self.endPending() }
                 self.apply(m)
             }
         }
@@ -333,8 +351,8 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if misses >= 3 {
                 var bad = Model(icon: "error", tip: "d.idle needs an update: reopen d.idle.app")
                 bad.items = [Item(id: "status", label: "d.idle needs an update: reopen d.idle.app (or download it again)", separator: false, enabled: false, checked: false, action: nil),
-                             Item(id: "quit", label: "Quit tray icon (d.idle keeps running)", separator: false, enabled: true, checked: false,
-                                  action: Action(argv: nil, openPath: nil, local: "quit"))]
+                             Item(id: "quit", label: "Quit d.idle", separator: false, enabled: true, checked: false,
+                                  action: Action(argv: ["stop"], openPath: nil, local: nil, then: "exit"))]
                 show(bad)
             }
             return
@@ -343,11 +361,18 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         show(m)
     }
 
-    func show(_ m: Model) {
+    func show(_ m0: Model) {
+        var m = m0
+        if note != nil, m.level == "stopped" || m.level == "crashed" { note = nil }  // the stop finished after all
+        if let n = note, let i = m.items.firstIndex(where: { $0.id == "status" }) {
+            m.items[i].label = n
+            m.icon = "error"
+            m.tip = "d.idle: " + n
+        }
         model = m
         item.button?.image = glyph(icon: m.icon)
         item.button?.toolTip = m.tip
-        trace("model icon=\(m.icon) rows=\(m.items.map { $0.separator ? "-" : $0.id + ($0.enabled ? "+" : "!") + ($0.checked ? "*" : "") }.joined(separator: ","))", item)
+        trace("model icon=\(m.icon) level=\(m.level) status=\"\(m.items.first(where: { $0.id == "status" })?.label ?? "")\" rows=\(m.items.map { $0.separator ? "-" : $0.id + ($0.enabled ? "+" : "!") + ($0.checked ? "*" : "") }.joined(separator: ","))", item)
         let ids = m.items.map { $0.separator ? "-" : $0.id }
         if ids == shown && menu.items.count == ids.count {  // same rows: change them in place (also while the menu is open)
             for (row, it) in zip(menu.items, m.items) where !it.separator { fill(row, it) }
@@ -392,7 +417,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         perform(act)
     }
 
-    // The model decides what a row does; this only carries it out. "quit" ends this icon and never touches d.idle.
+    // The model decides what a row does; this only carries it out.
     func perform(_ act: Action) {
         if act.local == "quit" { NSApp.terminate(nil); return }
         if let rel = act.openPath {
@@ -401,15 +426,62 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return
         }
         guard let argv = act.argv else { return }
+        if act.then == "exit" { quitDidle(argv); return }
+        let kind: String? = argv == ["--background"] ? "start" : (argv == ["stop"] ? "stop" : nil)
+        if let k = kind { beginPending(k) }
         DispatchQueue.global(qos: .userInitiated).async {
             let r = runDidle(argv)
             // "--background" says 64 when there is no game folder and hero yet: show the first-run page, as a double-click does
             if argv == ["--background"] && r.status == 64 { startSetupPage() }
-            DispatchQueue.main.async { self.refresh() }
+            DispatchQueue.main.async {
+                if kind == "stop" || (kind == "start" && r.status != 0) { self.endPending() }
+                self.refresh()
+            }
         }
-        for delay in [1.0, 3.0] {  // Start and Stop take a moment: show the new state without waiting for the poll
-            DispatchQueue.main.asyncAfter(deadline: .now() + delay) { self.refresh() }
+    }
+
+    // Quit d.idle: the same save-then-stop path as Stop, a bounded wait, then this icon ends. If d.idle is still up after the
+    // wait, the icon stays and says so; there is nothing to do in a terminal.
+    func quitDidle(_ argv: [String]) {
+        if !(model.level == "running" || model.level == "game" || model.level == "needs-attention" || model.level == "update-ready"
+             || model.level == "unresponsive" || model.level == "starting" || model.level == "stopping") {
+            NSApp.terminate(nil)  // nothing is running: leave at once
+            return
         }
+        note = nil
+        beginPending("stop")
+        DispatchQueue.global(qos: .userInitiated).async {
+            let done = DispatchSemaphore(value: 0)
+            DispatchQueue.global(qos: .userInitiated).async { _ = runDidle(argv); done.signal() }
+            _ = done.wait(timeout: .now() + 15)
+            let m = readModel()
+            DispatchQueue.main.async {
+                if let m = m, m.level == "stopped" || m.level == "crashed" {
+                    trace("quit: d.idle stopped, helper exits")
+                    NSApp.terminate(nil)
+                    return
+                }
+                self.endPending()
+                self.note = "Could not stop d.idle. Open the logs folder"
+                self.refresh()
+            }
+        }
+    }
+
+    // Right after a click the model is read at once and then every 500 ms until the state settles (30 s at most).
+    func beginPending(_ kind: String) {
+        pending = kind
+        pendingSince = Date()
+        note = nil
+        fast?.invalidate()
+        fast = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in self?.refresh() }
+        refresh()
+    }
+
+    func endPending() {
+        pending = nil
+        fast?.invalidate()
+        fast = nil
     }
 }
 

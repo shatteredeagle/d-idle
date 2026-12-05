@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"syscall"
+	"time"
 	"unsafe"
 )
 
@@ -116,6 +117,7 @@ var trayState struct {
 	icons     map[string]uintptr
 	taskbarCr uint32
 	kind, tip string
+	every     time.Duration // the poll timer now set
 	done      bool
 }
 
@@ -130,7 +132,7 @@ func runTrayUI(ctx context.Context, app *trayApp) error {
 	st := &trayState
 	st.app, st.ctx = app, ctx
 	st.icons = map[string]uintptr{}
-	for k, id := range map[string]uintptr{iconIdle: idiApplication, iconOK: idiInformation, iconAttention: idiWarning, iconError: idiError} {
+	for k, id := range map[string]uintptr{iconIdle: idiApplication, iconBusy: idiApplication, iconOK: idiInformation, iconAttention: idiWarning, iconError: idiError} {
 		h, _, _ := pLoadIcon.Call(0, id)
 		st.icons[k] = h
 	}
@@ -151,8 +153,10 @@ func runTrayUI(ctx context.Context, app *trayApp) error {
 	r, _, _ := pRegisterWinMsg.Call(uintptr(unsafe.Pointer(msg)))
 	st.taskbarCr = uint32(r)
 
+	app.OnExit = func() { pPostMessage.Call(hwnd, wmTrayQuit, 0, 0) } // Quit d.idle: after the stop completed
 	s, _ := app.Tick()
-	trayPaint(s, nimAdd)
+	trayPaint(app.State(s), nimAdd)
+	st.every = trayPoll
 	pSetTimer.Call(hwnd, 1, uintptr(trayPoll/1e6), 0)
 	go func() { // ends the loop when the process is asked to stop
 		<-ctx.Done()
@@ -171,9 +175,9 @@ func runTrayUI(ctx context.Context, app *trayApp) error {
 }
 
 // trayPaint sets the icon and tooltip from the status (add or modify). Only a changed icon or tooltip is sent.
-func trayPaint(s Status, op uintptr) {
+func trayPaint(ms ModelState, op uintptr) {
 	st := &trayState
-	kind, tip := iconFor(s.Level), trayTip(s)
+	kind, tip := ms.Icon, ms.Tooltip
 	if op == nimModify && kind == st.kind && tip == st.tip {
 		return
 	}
@@ -204,7 +208,8 @@ func trayWndProc(hwnd, msg, wparam, lparam uintptr) uintptr {
 			trayQuit()
 			return 0
 		}
-		trayPaint(s, nimModify)
+		trayPaint(st.app.State(s), nimModify)
+		trayRetime() // 500 ms while Start or Stop settles
 		return 0
 	case wmTrayCB:
 		if uint32(lparam) == wmRButtonU || uint32(lparam) == wmLButtonU {
@@ -219,7 +224,7 @@ func trayWndProc(hwnd, msg, wparam, lparam uintptr) uintptr {
 		return 0
 	}
 	if st.taskbarCr != 0 && uint32(msg) == st.taskbarCr {
-		trayPaint(st.app.last, nimAdd)
+		trayPaint(st.app.State(st.app.lastStatus()), nimAdd)
 		return 0
 	}
 	r, _, _ := pDefWindowProc.Call(hwnd, msg, wparam, lparam)
@@ -229,7 +234,8 @@ func trayWndProc(hwnd, msg, wparam, lparam uintptr) uintptr {
 func trayMenu(hwnd uintptr) {
 	st := &trayState
 	// the shared menu model (tray_model.go): the autostart row is read when the menu opens, not at every poll
-	m := buildModel(st.app.last, "windows", st.app.D.autostartInfo(st.app.Data))
+	m := st.app.Model()
+	trayPaint(m.State, nimModify) // refresh when the menu opens
 	menu, _, _ := pCreatePopupMenu.Call()
 	defer pDestroyMenu.Call(menu)
 	for i, it := range m.Items {
@@ -257,7 +263,19 @@ func trayMenu(hwnd uintptr) {
 	if i := int(cmd) - 1; i >= 0 && i < len(m.Items) {
 		if st.app.RunAction(st.ctx, m.Items[i].Action) {
 			trayQuit()
+			return
 		}
+		trayPaint(st.app.Model().State, nimModify) // "Stopping..." at once
+		trayRetime()
+	}
+}
+
+// trayRetime sets the poll timer to the app's interval when it changed.
+func trayRetime() {
+	st := &trayState
+	if d := st.app.Interval(); d != st.every {
+		st.every = d
+		pSetTimer.Call(st.hwnd, 1, uintptr(d/1e6), 0)
 	}
 }
 
