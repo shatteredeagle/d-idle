@@ -9,7 +9,8 @@ package main
 //
 // Inputs (environment, because the box has no Go toolchain; cross-build both launchers on Linux):
 //   DIDLE_E2E_OLD, DIDLE_E2E_NEW  paths of didle.exe built with -X main.bundleVersion=0.1.0 and 0.2.0
-//   DIDLE_E2E_GAME                a folder with the real game files (the launcher checks it before it applies)
+//   DIDLE_E2E_GAME                optional: a folder with the real game files. Unset, the test writes stand-in .mpq files
+//                                 (right header and size, no game content) and passes --ignore-version
 //   DIDLE_E2E_DIR                 optional parent for the install folders (default: the test temp folder)
 
 import (
@@ -47,6 +48,32 @@ type winEnv struct {
 	errb   *sbuf
 	oldExe []byte
 	newExe []byte
+}
+
+// standInGame writes the files the launcher's game check wants with the MPQ header and the minimum size and no
+// game content (the check reads only the header and the size; --ignore-version covers the Patch_D2.mpq hash).
+func standInGame(t *testing.T, parent string) string {
+	t.Helper()
+	dir := filepath.Join(parent, "standin-game")
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for _, n := range []string{"d2data.mpq", "d2exp.mpq", "d2char.mpq", "Patch_D2.mpq"} {
+		f, err := os.Create(filepath.Join(dir, n))
+		if err != nil {
+			t.Fatal(err)
+		}
+		f.Write([]byte("MPQ\x1a"))
+		size := int64(100_000_100)
+		if n == "Patch_D2.mpq" {
+			size = 1_000_100
+		}
+		if err := f.Truncate(size); err != nil {
+			t.Fatal(err)
+		}
+		f.Close()
+	}
+	return dir
 }
 
 func winEnvFile(t *testing.T, name string) []byte {
@@ -97,7 +124,11 @@ func newWinEnv(t *testing.T) *winEnv {
 		t.Cleanup(func() { os.RemoveAll(parent) })
 	}
 	root := filepath.Join(parent, "didle test ü") // a space and a non-ASCII letter (the 0.1.2 installer break)
-	e := &winEnv{t: t, root: root, game: os.Getenv("DIDLE_E2E_GAME"), tag: "didle-v0.2.0", oldExe: oldExe, newExe: newExe,
+	game := os.Getenv("DIDLE_E2E_GAME")
+	if game == "" {
+		game = standInGame(t, parent)
+	}
+	e := &winEnv{t: t, root: root, game: game, tag: "didle-v0.2.0", oldExe: oldExe, newExe: newExe,
 		out: &sbuf{}, errb: &sbuf{}}
 	writeFile(t, filepath.Join(root, "didle.exe"), string(oldExe), 0o755)
 	for _, f := range []string{"bin/d2bot.exe", "bin/d2dview.exe", "d2d/d2d.exe"} {
@@ -199,12 +230,33 @@ func helperLeftovers() []string {
 	return m
 }
 
-func TestWinRealSwapChain(t *testing.T) {
-	if os.Getenv("DIDLE_E2E_GAME") == "" {
-		t.Skip("DIDLE_E2E_GAME not set")
+// newHelperCopies waits up to 20 s for the helper copies that did not exist before the test to disappear (the
+// helper schedules its own deletion a few seconds after it exits) and returns what is still there.
+func newHelperCopies(pre []string) []string {
+	was := map[string]bool{}
+	for _, p := range pre {
+		was[p] = true
 	}
+	var left []string
+	for i := 0; i < 40; i++ {
+		left = left[:0]
+		for _, p := range helperLeftovers() {
+			if !was[p] {
+				left = append(left, p)
+			}
+		}
+		if len(left) == 0 {
+			return nil
+		}
+		time.Sleep(500 * time.Millisecond)
+	}
+	return left
+}
+
+func TestWinRealSwapChain(t *testing.T) {
 	e := newWinEnv(t)
 	before := e.hero()
+	pre := helperLeftovers()
 	t0 := time.Now()
 	if rc := e.stage(); rc != exitOK || !e.staged() {
 		t.Fatalf("stage rc %d: %s %s", rc, e.out, e.errb)
@@ -215,7 +267,7 @@ func TestWinRealSwapChain(t *testing.T) {
 	}
 	// the real old launcher starts, finds the stage, cannot rename itself, delegates to the helper and exits
 	t0 = time.Now()
-	out, err := e.launcher("--console", "--game", e.game, "--name", "Zapp", "--class", "4")
+	out, err := e.launcher("--console", "--game", e.game, "--ignore-version", "--name", "Zapp", "--class", "4")
 	t.Logf("old launcher returned in %v err=%v out=%q", time.Since(t0), err, out)
 	if !strings.Contains(out, "finishing the update in a helper process") {
 		t.Fatalf("the real launcher did not delegate: %q", out)
@@ -228,10 +280,11 @@ func TestWinRealSwapChain(t *testing.T) {
 	if v, err := e.launcher("--version"); err != nil || !strings.Contains(v, "0.2.0") {
 		t.Fatalf("new launcher: %v %q", err, v)
 	}
-	if left := helperLeftovers(); len(left) > 0 {
-		t.Logf("NOTE helper copy left in the temp folder: %v", left)
-	} else {
-		t.Log("no helper copy left in the temp folder")
+	if left := newHelperCopies(pre); len(left) > 0 {
+		t.Errorf("the update left helper copies in the temp folder: %v", left)
+	}
+	if _, err := os.Stat(filepath.Join(e.root, ".upd", swapResultName)); err == nil {
+		t.Error("a successful swap left .upd\\last-swap.json")
 	}
 	if e.hero() != before {
 		t.Fatal("hero save changed")
@@ -264,18 +317,16 @@ func TestWinRealSwapChain(t *testing.T) {
 	if ents, _ := os.ReadDir(filepath.Join(e.root, ".upd")); len(ents) > 0 {
 		t.Fatalf(".upd not empty after --clean-update: %v", ents)
 	}
-	if left := helperLeftovers(); len(left) > 0 {
-		t.Logf("NOTE helper copies left in the temp folder: %v", left)
+	if left := newHelperCopies(pre); len(left) > 0 {
+		t.Errorf("the rollback left helper copies in the temp folder: %v", left)
 	}
 }
 
 // A file held open inside d2d\ blocks the rename of that folder (what an Explorer window, a scanner or a running d2d
 // does): the swap must roll back and leave the old install intact, and work once the handle is closed.
 func TestWinRealSwapWithLockedFolder(t *testing.T) {
-	if os.Getenv("DIDLE_E2E_GAME") == "" {
-		t.Skip("DIDLE_E2E_GAME not set")
-	}
 	e := newWinEnv(t)
+	pre := helperLeftovers()
 	if rc := e.stage(); rc != exitOK || !e.staged() {
 		t.Fatalf("stage rc %d: %s %s", rc, e.out, e.errb)
 	}
@@ -283,7 +334,7 @@ func TestWinRealSwapWithLockedFolder(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	args := []string{"--console", "--game", e.game, "--name", "Zapp", "--class", "4"}
+	args := []string{"--console", "--game", e.game, "--ignore-version", "--name", "Zapp", "--class", "4"}
 	out, _ := e.launcher(args...)
 	t.Logf("launcher with a held file: %q", out)
 	// the helper retries 20 x 500 ms per rename, then rolls back
@@ -301,6 +352,22 @@ func TestWinRealSwapWithLockedFolder(t *testing.T) {
 	if v := e.version(); v != "0.1.0" {
 		t.Fatalf("a held file did not stop the swap: version %s", v)
 	}
+	// the failed helper must not be silent: a result file, and the next start says what happened
+	var res swapResult
+	if b, err := os.ReadFile(filepath.Join(e.root, ".upd", swapResultName)); err != nil || json.Unmarshal(b, &res) != nil || res.OK || res.Step != "swap" || res.Error == "" {
+		t.Fatalf("no failure record after the failed swap: %s %v", b, err)
+	}
+	t.Logf("last-swap.json: %+v", res)
+	if out, _ := e.launcher("--version"); !strings.Contains(out, "0.1.0") {
+		t.Fatalf("version: %q", out)
+	}
+	out, _ = e.launcher("--check", "--game", e.game, "--ignore-version")
+	if !strings.Contains(out, "did not finish") || !strings.Contains(out, "--clean-update") || !strings.Contains(out, res.Error) {
+		t.Fatalf("the next start does not say that the update failed: %q", out)
+	}
+	if left := newHelperCopies(pre); len(left) > 0 {
+		t.Errorf("the failed helper left its copy in the temp folder: %v", left)
+	}
 	hold.Close()
 	// what the message says: run --update again; then the next start applies it
 	e.out, e.errb = &sbuf{}, &sbuf{}
@@ -315,6 +382,9 @@ func TestWinRealSwapWithLockedFolder(t *testing.T) {
 	}
 	if e.hero() != "hero" {
 		t.Fatal("hero changed")
+	}
+	if _, err := os.Stat(filepath.Join(e.root, ".upd", swapResultName)); err == nil {
+		t.Error("the successful swap left the failure record")
 	}
 }
 
