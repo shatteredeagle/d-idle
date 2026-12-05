@@ -46,7 +46,7 @@ func TestRunJSONAndUsage(t *testing.T) {
 	if code := run(nil, &out, &errw); code != 2 {
 		t.Fatalf("no file: exit %d", code)
 	}
-	if code := run([]string{"/nonexistent/x.log"}, &out, &errw); code != 1 {
+	if code := run([]string{"/nonexistent/x.txt"}, &out, &errw); code != 1 {
 		t.Fatalf("missing file: exit %d", code)
 	}
 }
@@ -70,14 +70,14 @@ func TestRunAttempts(t *testing.T) {
 
 func TestDetectMode(t *testing.T) {
 	var out, errw bytes.Buffer
-	if code := run([]string{"-detect", "../../internal/tracedetect/testdata/neo.log"}, &out, &errw); code != 0 {
+	if code := run([]string{"-detect", "../../internal/tracedetect/testdata/neo.txt"}, &out, &errw); code != 0 {
 		t.Fatalf("exit %d: %s", code, errw.String())
 	}
 	if !strings.Contains(out.String(), "nested_or_late") || !strings.Contains(out.String(), "nested fights") {
 		t.Errorf("no nested verdict:\n%s", out.String())
 	}
 	out.Reset()
-	if code := run([]string{"-detect", "-json", "../../internal/tracedetect/testdata/clean.log"}, &out, &errw); code != 0 || !strings.Contains(out.String(), `"verdicts"`) {
+	if code := run([]string{"-detect", "-json", "../../internal/tracedetect/testdata/clean.txt"}, &out, &errw); code != 0 || !strings.Contains(out.String(), `"verdicts"`) {
 		t.Errorf("json mode: exit %d\n%s", code, out.String())
 	}
 }

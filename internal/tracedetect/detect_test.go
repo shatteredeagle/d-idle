@@ -29,7 +29,7 @@ func counts(r Report) map[string]int {
 }
 
 func TestPositive(t *testing.T) {
-	r := run(t, "positive.log")
+	r := run(t, "positive.txt")
 	c := counts(r)
 	want := map[string]int{
 		DPotions: 3, // 2 in a fight that stayed above 70%, 1 guard drink at 88%; the 30% drink is fine
@@ -51,7 +51,7 @@ func TestPositive(t *testing.T) {
 }
 
 func TestClean(t *testing.T) {
-	r := run(t, "clean.log")
+	r := run(t, "clean.txt")
 	for d, n := range counts(r) {
 		if n != 0 && d != DPhase {
 			t.Errorf("%s = %d on a clean log: %+v", d, n, r.Findings)
@@ -61,7 +61,7 @@ func TestClean(t *testing.T) {
 
 // The Neo case: fights nested in a retreat walk, 0 attacks for 12 s, the records all land at once.
 func TestNeo(t *testing.T) {
-	r := run(t, "neo.log")
+	r := run(t, "neo.txt")
 	c := counts(r)
 	if c[DNested] != 1 {
 		t.Errorf("nested = %d, want 1: %+v", c[DNested], r.Findings)
@@ -84,7 +84,7 @@ func TestJSONLine(t *testing.T) {
 
 // A real excerpt of a lab Sorceress run: a crowd of 23, fights started inside the retreat walk (the Neo shape).
 func TestRealSorceressExcerpt(t *testing.T) {
-	c := counts(run(t, "real-sorc.log"))
+	c := counts(run(t, "real-sorc.txt"))
 	if c[DNested] < 1 {
 		t.Errorf("nested = %d, want the fights started inside a fight", c[DNested])
 	}
