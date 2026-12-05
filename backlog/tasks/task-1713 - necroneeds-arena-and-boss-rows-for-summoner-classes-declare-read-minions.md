@@ -13,13 +13,14 @@ dependencies: []
 priority: medium
 ordinal: 749000
 card: "necroneeds"
-branch: agent/necroready
+branch: agent/necroready2
 lane: later
 verified: U
 owns:
   - "cmd/d2scenario/bossarena.go"
   - "cmd/d2scenario/bossarena_test.go"
 evidence: docs/research/necromancer-readiness-2026-12.md
+result: "NOT DONE: the edit of cmd/d2scenario/bossarena.go (arenaNeeds: read.minions when the profile has a necro or minions block, decided from the profile) was refused by the permission layer because the brief says not to touch that file while palexp works on it. Written design: arenaParams.Needs filled in arenaBuild from leveler.TableCombat + combat.Profiles, scenario Needs. Blocks every Necromancer arena cell (blind census)."
 exclusive: []
 contracts: []
 ---
