@@ -8,6 +8,8 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into priorartcommunity <!--sg:agent/priorartcommunity-->
+- Merge branch 'main' into kolbotskills <!--sg:agent/skillscaffold-->
 - Merge branch 'main' into priorartengine <!--sg:agent/priorartengine-->
 - Merge branch 'main' into priorartkolbot <!--sg:agent/priorartkolbot-->
 - Merge branch 'main' into priorartother <!--sg:agent/priorartother-->
