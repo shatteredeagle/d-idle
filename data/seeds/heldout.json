@@ -106,6 +106,14 @@
     "evidence": "docs/probes/mana-kit-fit-2026-12-04.md",
     "note": "Criteria run, not a release claim and not part of the 10-seed rule. Evidence: docs/probes/mana-kit-fit-2026-12-04.md"
   },
+  "packbuffer": {
+    "decided": "2026-12-05 (card packbuffer, committed before any run)",
+    "seeds": [1600, 1601, 1602, 1603, 1604, 1605, 1606, 1607],
+    "track": "criteria",
+    "build": "Sorceress",
+    "pass_rule": "row route.manakitfit-sorc, two arms on the same seeds (resource.packBufferPct 0, then 100): no `route guard: blocked monastery (N mana potions` line, no extra death versus the 0 arm, trips per seed reported, writes after start 0. The fixture gold stays 0, so the row measures timing and the first visits, not a rich hero",
+    "note": "Criteria run, not a release claim and not part of the 10-seed rule. Fresh seeds, never used. Evidence: docs/probes/pack-buffer-2026-12-05.md"
+  },
   "boss_behaviour_3": {
     "decided": "2026-12-04 (owner go, card palexp, committed before any measured run)",
     "seeds": [620, 621, 622, 623, 624, 625, 626, 627],

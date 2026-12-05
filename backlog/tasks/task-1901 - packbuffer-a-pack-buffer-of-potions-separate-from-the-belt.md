@@ -1,0 +1,59 @@
+---
+id: TASK-1901
+title: 'packbuffer: a pack buffer of potions separate from the belt (SoloLeveling idea)'
+status: In Progress
+assignee:
+  - credit-runner
+created_date: '2026-12-05T20:00:00Z'
+labels:
+  - bot
+  - feature
+dependencies: []
+priority: medium
+ordinal: 760000
+card: "packbuffer"
+no_milestone: "follows sololeveling research"
+branch: agent/packbuffer
+ship: on
+evidence: "log line `town: pack buffer bought` after a visit; trip reason `pack buffer low`; row route.manakitfit-sorc"
+lane: later
+verified: U
+result: ""
+owns:
+  - "internal/d2/classtraits.go"
+  - "internal/d2/classtraits.json"
+  - "internal/d2/classtraits_test.go"
+  - "internal/env/tuning_resource.go"
+  - "internal/resource/tuning.go"
+  - "internal/resource/types.go"
+  - "internal/resource/town.go"
+  - "internal/resource/policy_test.go"
+  - "internal/town/packbuffer.go"
+  - "internal/town/packbuffer_test.go"
+  - "internal/town/town.go"
+  - "internal/town/chores.go"
+  - "internal/bot/packbuffer.go"
+  - "internal/bot/packbuffer_test.go"
+  - "internal/bot/contracts.go"
+  - "internal/bot/loop.go"
+  - "internal/bot/resource.go"
+  - "cmd/d2bot/adapters.go"
+  - "data/seeds/heldout.json"
+  - "docs/research/pack-buffer-2026-12-05.md"
+  - "docs/probes/pack-buffer-2026-12-05.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: SoloLeveling carries spare potions in the pack outside the belt (Sorceress 10 mana from clvl 1, Paladin 2 hp and 6 mp from clvl 6; docs/research/sololeveling-deep-read-2026-12-05.md section 4 idea 1). The Sorceress here hits `route guard: blocked monastery (0 mana potions)` because the belt is the only store (TASK-1792). Done when: a per class pack buffer count by clvl is data, the kit planner buys belt first and buffer second, and the route guard still counts belt potions only.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 kit planner returns a pack buffer count per class and clvl from data, no class literal in Go
+- [ ] #2 offline test with two classes (Sorceress 10 mana, Paladin 6): 400 gold buys belt first, buffer second
+- [ ] #3 route guard keeps counting belt potions only (test)
+<!-- AC:END -->
