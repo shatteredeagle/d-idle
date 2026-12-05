@@ -76,7 +76,7 @@ def dedupe(samples):
 
 def derive(w, crit):
     ss = dedupe(w["samples"])
-    d = {"cad": {}, "hits": [], "hit_src": [], "rates": {}, "missiles": {}}
+    d = {"cad": {}, "hits": [], "hit_src": [], "rates": {}, "missiles": {}, "clean": (w["footer"] or {}).get("near_max", 0) == 0}
     warm = crit.get("warmup_frames", 0)  # the first frames differ by construction (game.exe: she wakes while the hero walks in)
     # --- her mode entries
     entries, prev = [], None
@@ -105,10 +105,12 @@ def derive(w, crit):
     acts = sorted(a["f"] - (ss[0]["f"] if ss else 0) for a in w["actions"] if not a.get("err"))
     a1 = acts[0] if len(acts) > 0 else None
     a2 = acts[1] if len(acts) > 1 else None
+    if not d["clean"]:
+        ss_hits = []
     seg_loss = {"A": 0.0, "B": 0.0, "C": 0.0}
     seg_fr = {"A": 0, "B": 0, "C": 0}
     att_f = [f for f, m in att]
-    for p, c in zip(ss, ss[1:]):
+    for p, c in zip(ss if d["clean"] else [], (ss[1:] if d["clean"] else [])):
         if c["rf"] < warm:
             continue
         k = c["rf"] - p["rf"]
@@ -272,7 +274,10 @@ def build_rows(G, D, crit):
     names = ["attack_gap"] + ["dur_" + m for m in ("A1", "SC")] + ["gap_" + m for m in ("A1", "SC")]
     for n in names:
         rows.append(judge("cadence: " + n + " (frames)", per_window(G, lambda w: w["cad"].get(n)), per_window(D, lambda w: w["cad"].get(n)), crit, rng))
-    # damage per hit
+    # damage per hit and poison need windows with no other monster near the hero (clean); cadence and missiles use every valid window
+    Gall, Dall = G, D
+    G = [w for w in G if w["clean"]]
+    D = [w for w in D if w["clean"]]
     rows.append(judge("damage per hit, all (life points)", per_window(G, lambda w: w["hits"] or None), per_window(D, lambda w: w["hits"] or None), crit, rng))
     for src in ("A1", "SC"):
         f = lambda w, s=src: [h for h, x in zip(w["hits"], w["hit_src"]) if x == s] or None
@@ -283,6 +288,7 @@ def build_rows(G, D, crit):
         f = lambda w, s=seg: [w["rates"][s]] if s in w["rates"] else None
         rows.append(judge("net life loss per second between hits, %s (life/s)" % label, per_window(G, f), per_window(D, f), crit, rng, True))
     # missiles
+    G, D = Gall, Dall
     names_by_class = {}
     for w in D:
         for m in w["missiles"]["ids"].values():

@@ -54,6 +54,9 @@ type Cfg struct {
 	MaxWall time.Duration // hard wall limit (0: 4 x Frames x 40 ms)
 	MinFPS  float64       // a mean below this makes the window VOID (24 for game.exe; 0 = no test, d2d lockstep)
 	Acts    []Scheduled
+	// AllowNear keeps a window with other monsters near the hero valid (the footer still carries near_max): Catacombs 4 holds
+	// dozens of them that cannot be cleared; the analysis then drops such windows from the damage and poison measures only.
+	AllowNear bool
 }
 
 // RunWindow samples until Frames frames have passed, performs the scheduled actions and writes samples, actions and the
@@ -147,7 +150,7 @@ func RunWindow(ctx context.Context, s Sampler, a Actor, c Cfg, w *Writer, now fu
 		f.VoidReason = "no frame counter"
 	case f.HeroDied:
 		f.VoidReason = "hero died"
-	case f.NearMax > 0:
+	case f.NearMax > 0 && !c.AllowNear:
 		f.VoidReason = fmt.Sprintf("%d other monster(s) within %d subtiles", f.NearMax, nearRadius)
 	case !andySeen:
 		f.VoidReason = "Andariel never seen"

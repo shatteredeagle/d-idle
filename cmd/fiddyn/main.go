@@ -46,18 +46,20 @@ func run(args []string) int {
 type winFlags struct {
 	out, window, char, setup, spot, acts, binary *string
 	frames                                       *int
+	allowNear                                    *bool
 }
 
 func addWin(fs *flag.FlagSet) winFlags {
 	return winFlags{
-		out:    fs.String("out", "", "output JSONL file (default stdout)"),
-		window: fs.String("window", "w0", "window id"),
-		char:   fs.String("char", "", "character name (header only)"),
-		setup:  fs.String("setup", "", "header text: the declared setup writes and the run id"),
-		spot:   fs.String("spot", "", "header text: hero spot"),
-		acts:   fs.String("act", "900:2,1800:1", "scripted hero actions FRAME:BELTSLOT,..."),
-		binary: fs.String("binary", "", "header text: engine binary name or sha"),
-		frames: fs.Int("frames", 3000, "frames per window"),
+		out:       fs.String("out", "", "output JSONL file (default stdout)"),
+		window:    fs.String("window", "w0", "window id"),
+		char:      fs.String("char", "", "character name (header only)"),
+		setup:     fs.String("setup", "", "header text: the declared setup writes and the run id"),
+		spot:      fs.String("spot", "", "header text: hero spot"),
+		acts:      fs.String("act", "900:2,1800:1", "scripted hero actions FRAME:BELTSLOT,..."),
+		binary:    fs.String("binary", "", "header text: engine binary name or sha"),
+		frames:    fs.Int("frames", 3000, "frames per window"),
+		allowNear: fs.Bool("allow-near", false, "other monsters near the hero do not void the window (see Cfg.AllowNear)"),
 	}
 }
 
@@ -122,7 +124,7 @@ func playWindow(ctx context.Context, src *mem.Proc, wf winFlags, poll time.Durat
 	if len(acts) > 0 {
 		act = keyActor{input.NewGame(input.NewClient(""), input.Reader{Src: src})}
 	}
-	f := RunWindow(ctx, gs, act, Cfg{Frames: *wf.frames, MinFPS: minFPS, Acts: acts}, w, nil)
+	f := RunWindow(ctx, gs, act, Cfg{Frames: *wf.frames, MinFPS: minFPS, Acts: acts, AllowNear: *wf.allowNear}, w, nil)
 	fmt.Fprintf(os.Stderr, "fiddyn game: window %s frames=%d fps=%.1f missed=%d near_max=%d void=%v %s\n", *wf.window, f.Frames, f.FPS, f.Missed, f.NearMax, f.Void, f.VoidReason)
 	if f.Void {
 		return 1
