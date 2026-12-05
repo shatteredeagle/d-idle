@@ -498,7 +498,7 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 			return plan.Potions && t.needWithdraw(s) || t.needShopWithdraw(s, plan)
 		}, func() error { return t.withdraw(ctx, a, plan) }},
 		{"shop", plan.Potions || plan.Scrolls || plan.Antidotes > 0, func(s *d2.Snapshot) bool {
-			return plan.Potions && t.needPotions(s) || plan.Scrolls && t.needScrolls(s) || t.needAntidotes(plan, s)
+			return plan.Potions && (t.needPotions(s) || len(t.bufferWant(s, plan)) > 0) || plan.Scrolls && t.needScrolls(s) || t.needAntidotes(plan, s)
 		}, func() error { return t.shopVisit(ctx, a, plan, &rep) }},
 		// F3 (BELTFIX): d2d purchases land in the pack, so the potions just bought go to the belt before the visit ends
 		{"beltafter", plan.Potions, t.NeedsBeltFill, func() error { _, err := t.FillBelt(ctx); return err }},
@@ -718,6 +718,11 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 	}
 	if plan.Antidotes > 0 {
 		if err := t.buyAntidotes(ctx, npc, plan.Antidotes, rep); err != nil && first == nil {
+			first = err
+		}
+	}
+	if plan.Potions {
+		if err := t.buyBuffer(ctx, npc, plan, rep); err != nil && first == nil {
 			first = err
 		}
 	}
