@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/releasepath <!--sg:agent/releasepath-->
 - Merge branch 'main' into sweepnight <!--sg:agent/sweepnight-->
 - Merge branch 'main' into macapp <!--sg:agent/macapp-->
 - arenagates: drop the second lab path <!--sg:agent/arenagates-->
