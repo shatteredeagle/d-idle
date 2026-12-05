@@ -1,5 +1,5 @@
 ---
-id: TASK-1750
+id: TASK-1790
 title: 'palexp: Paladin damage experiment (arena mana fix, five arms on seeds 620-627)'
 status: Verify
 assignee:

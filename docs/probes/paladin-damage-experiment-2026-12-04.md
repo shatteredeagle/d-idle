@@ -1,6 +1,6 @@
 # Paladin damage experiment, 2026-12-04
 
-> status: measured (card `palexp`, TASK-1750; owner go 2026-12-04, popup "fix the arena mana first, then run all arms"). Arena rows are CHEATED/IMPOSSIBLE setup: mechanics and direction only, never balance evidence (`docs/probes/test-characters.md`). Source plan (on branch `agent/palskill` until it merges): [paladin-skill-usage-audit-2026-12-04.md](../research/paladin-skill-usage-audit-2026-12-04.md) section 7.
+> status: measured (card `palexp`, TASK-1790; owner go 2026-12-04, popup "fix the arena mana first, then run all arms"). Arena rows are CHEATED/IMPOSSIBLE setup: mechanics and direction only, never balance evidence (`docs/probes/test-characters.md`). Source plan (on branch `agent/palskill` until it merges): [paladin-skill-usage-audit-2026-12-04.md](../research/paladin-skill-usage-audit-2026-12-04.md) section 7.
 
 Tags: **V** read from a run log, ledger or report of this experiment; **I** my arithmetic; **U** not known.
 
