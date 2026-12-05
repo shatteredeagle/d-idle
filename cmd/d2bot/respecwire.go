@@ -114,7 +114,7 @@ func buildRespecDeps(st *points.Store, load func(string) (*leveler.Build, error)
 // wireRespec installs the chore on the runner. Only the memory backend has a token reader today; the d2d backend keeps
 // the chore inert. The build is read once here, so a build locked later takes effect at the next start.
 func wireRespec(r *bot.Runner, d *points.Desk, e *env.Env) {
-	if r == nil || d == nil || e == nil {
+	if r == nil || d == nil || e == nil || !respecDriverOn(e) { // dark knob respec.driver (default 0): nothing wired, nothing clicked
 		return
 	}
 	rd, ok := e.Read.(*d2.Reader)

@@ -1,0 +1,2 @@
+{"ok":true,"scope":"stats","game_behaviour":false,"difficulty":0,"token_before":"open","token_after":"used","word_before":8194,"word_after":8193,"before":{"skill_pts":0,"stat_pts":0,"str":25,"ene":15,"dex":20,"vit":40,"max_life":55,"max_mana":15,"max_stamina":89,"skill_levels":9},"after":{"skill_pts":0,"stat_pts":15,"str":25,"ene":15,"dex":20,"vit":25,"max_life":10,"max_mana":15,"max_stamina":74,"skill_levels":9}}
+ok

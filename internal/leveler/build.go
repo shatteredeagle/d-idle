@@ -121,6 +121,8 @@ type rawRespec struct {
 		Energy    int `json:"energy"`
 	} `json:"stats"`
 	Why string `json:"why"`
+	// Refund is what the reset gives back: "both" (default, the game's Akara reset), "skills" or "stats" (the d.idle fork's split, NOT game behaviour, only through the `debug respec` verb).
+	Refund string `json:"refund"`
 }
 
 // ParseBuild decodes a build-*.json file.
