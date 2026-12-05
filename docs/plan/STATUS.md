@@ -128,6 +128,9 @@
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | proposed | - | `docs/probes/ready-audit.md` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
+| townbuycure | in-progress | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/cure_test.go`<br>`internal/bot/loop.go`<br>`internal/bot/hellrules_test.go`<br>`data/seeds/heldout.d/townbuy.json` | - |
+| townbuyfloor | in-progress | - | `internal/loot/goldfloor.go`<br>`internal/loot/goldfloor.json`<br>`internal/loot/loot.go`<br>`internal/loot/poor_test.go` | - |
+| townbuyact | in-progress | - | `internal/town/potionact.go`<br>`internal/town/potionact_test.go` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
 | ready-meter | deferred | - | `internal/watch/unlockrisk.go`<br>`internal/watch/unlockrisk_test.go` | - |
 | ready-whyline | deferred | - | `internal/bot/whyline.go`<br>`internal/bot/whyline_test.go` | - |
@@ -218,6 +221,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 14b37e0c0 12-05 15:58 `Merge agent/townbuy: Merge branch 'main' into townbuy` (townbuy)
+- 2007be11c 12-05 15:55 `Merge branch 'main' into townbuy` (-)
 - 14dbfe012 12-05 15:50 `Merge agent/gearscore: Merge branch 'main' into gearscore` (gearscore)
 - 060a0379f 12-05 15:47 `Merge branch 'main' into gearscore` (-)
 - 246bb793a 12-05 15:47 `Merge agent/hookfix: hookfix: tools scripts find the repo root from their own path` (hookfix)
@@ -226,6 +231,4 @@
 - 670d51706 12-05 14:58 `Merge branch 'main' into macnotify` (-)
 - dd875ad15 12-05 14:21 `Merge agent/nestfight: Merge branch 'main' into nestfight` (nestfight)
 - 53364265f 12-05 14:19 `Merge branch 'main' into nestfight` (-)
-- a1d16dbd2 12-05 14:18 `Merge agent/ciflow: Merge main into ciflow` (ciflow)
-- 6bf554c0a 12-05 14:17 `Merge main into nestfight (heldout.json: keep both)` (-)
 <!-- statusgen:end -->
