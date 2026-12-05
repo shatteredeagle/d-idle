@@ -3,10 +3,12 @@ package bot
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/nav"
 )
 
 // A failed or refused step ran no action, so no guard watched the hero (lab night 2026-11-28, drill.act2.cube.stepexec:
@@ -53,7 +55,7 @@ func TestNoExitFailureCoolsDown(t *testing.T) {
 			t.Fatalf("default cool-down %v", cool)
 		}
 		t0 := g.r.e.Clock.Now()
-		g.r.fail(context.Background(), control{}, "travel to Cathedral", errors.New("exit to Barracks: nav: no exit to that level: level 28 from 27"))
+		g.r.fail(context.Background(), control{}, "travel to Cathedral", fmt.Errorf("exit to Barracks: %w: level 28 from 27", nav.ErrNoExit))
 		if d := g.r.e.Clock.Now().Sub(t0); d < cool {
 			t.Fatalf("class %v: waited %v, want at least %v", cl, d, cool)
 		}

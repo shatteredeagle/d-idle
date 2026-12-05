@@ -548,7 +548,7 @@ func (r *Runner) fail(ctx context.Context, c control, what string, err error) {
 	} else {
 		r.inv.noteFault()
 	}
-	r.e.Log.Warn("action failed", "what", what, "err", err, "consecutive", l.failures)
+	r.e.Log.Warn("action failed", "what", what, "err", err, "cause", causeOf(err).String(), "consecutive", l.failures)
 	r.noteStanding(what, err.Error())
 	if l.failures >= r.cfg.MaxStepFailures {
 		r.escalate(ctx, c, what, err)
@@ -559,11 +559,7 @@ func (r *Runner) fail(ctx context.Context, c control, what string, err error) {
 	// refused steps ("area banned", "no eligible reachable leveling area") for about 100 s of game time, life fell from
 	// 99 to 18 percent with four healing potions in the belt and the first drink came when an action ran again.
 	r.hazard(ctx, r.latest())
-	wait := min(time.Duration(l.failures)*500*time.Millisecond, 5*time.Second)
-	if strings.Contains(err.Error(), "nav: no exit to that level") { // card navfix: immediate retries cannot find a new link
-		wait = max(wait, time.Duration(r.e.Tune.Bot.NoExitCoolSec)*time.Second)
-	}
-	r.pause(ctx, wait)
+	r.pause(ctx, r.failWait(causeOf(err), l.failures))
 }
 
 // gameLost handles a game process that vanished, crashed or hung without the bot restarting it (for example the
@@ -1222,7 +1218,7 @@ func (r *Runner) guardOnce(ctx context.Context, cancel context.CancelCauseFunc, 
 			cancel(errReplan) // the Run goroutine acts on it (droughtCheck) as soon as the action ends
 			return true
 		}
-		if why := r.replanCause(snap, st); why != "" {
+		if why := r.replanCause(snap, st); why != "" && !r.heldReplan(why, snap, st) {
 			r.e.Log.Info("action cancelled: re-plan", "why", why, "area", snap.Player.Area, "level", snap.Player.Level)
 			cancel(errReplan)
 			return true
@@ -1240,7 +1236,7 @@ func (r *Runner) guardOnce(ctx context.Context, cancel context.CancelCauseFunc, 
 			cancel(errPoints) // a calm moment with points to spend: the loop spends them, then carries on
 			return true
 		}
-		if (st == StateClearing || st == StateTraveling) && !snap.Player.InTown() && r.tripDue(snap) {
+		if (st == StateClearing || st == StateTraveling) && !snap.Player.InTown() && r.tripDueNow(snap, st) {
 			cancel(errTripDue)
 			return true
 		}
@@ -1250,6 +1246,35 @@ func (r *Runner) guardOnce(ctx context.Context, cancel context.CancelCauseFunc, 
 		}
 	}
 	return false
+}
+
+// heldReplan: a level-up re-plan waits for the running fight (engaged.go); an area change never does.
+func (r *Runner) heldReplan(why string, snap *d2.Snapshot, st State) bool {
+	if why != "character level changed" {
+		return false
+	}
+	if r.engagedHeld(preLevelReplan, snap, st) {
+		r.noteHeld(preLevelReplan)
+		return true
+	}
+	return false
+}
+
+// tripDueNow is tripDue for the guard: a routine trip waits while engaged, an emergency trip does not.
+func (r *Runner) tripDueNow(snap *d2.Snapshot, st State) bool {
+	due, emergency := r.tripState(snap)
+	if !due {
+		return false
+	}
+	cause := preRoutineTrip
+	if emergency {
+		cause = preEmergTrip
+	}
+	if r.engagedHeld(cause, snap, st) {
+		r.noteHeld(cause)
+		return false
+	}
+	return true
 }
 
 // replanCause says why the guard should cancel the running action to re-plan ("" = no reason). A boss run owns the step

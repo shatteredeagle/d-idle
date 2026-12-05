@@ -1,0 +1,5 @@
+{"time":"2026-12-04T10:00:01.000Z","level":"INFO","msg":"minute","vtMs":2001000,"area":37,"goal":"level","step":"clear:37","clvl":17}
+{"time":"2026-12-04T10:00:02.000Z","level":"INFO","msg":"boss run","vtMs":2002000,"boss":"Andariel","killed":false,"loot":0,"phases":"approach,attack","notes":"","elapsed":"2m","bossMaxLife":0,"err":"boss: character died"}
+{"time":"2026-12-04T10:00:03.000Z","level":"INFO","msg":"boss run","vtMs":2003000,"boss":"Andariel","killed":false,"loot":0,"phases":"stage,locate","notes":"","elapsed":"1m","bossMaxLife":0,"err":"nav: no path to Catacombs Level 4"}
+{"time":"2026-12-04T10:00:04.000Z","level":"INFO","msg":"combat kill","vtMs":2004000,"monster":"Andariel","boss":true,"xp":1036,"path":"leveler"}
+{"time":"2026-12-04T10:00:05.000Z","level":"INFO","msg":"act gate unmet: the board holds the boss back","vtMs":2005000,"quest":"sisters_to_the_slaughter","short":"gate_torso: have no body armour on"}

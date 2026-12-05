@@ -1,0 +1,11 @@
+BOSS ATTEMPTS (3, from event)
+  classes: kill 1, behaviour 1, power 1, void 0
+  behaviour/left_route               1
+  kill                               1
+  power/died_behaving_correctly      1
+  +00:00:02  Andariel     path=board   power/died_behaving_correctly  (retreat fired, a trip completed, the hero kept fighting, and it still died)
+  +00:00:04  Andariel     path=board   behaviour/left_route  (left the route or lost the boss)
+  +00:00:08  Andariel     path=board   kill
+  never started, standing at the end of the log:
+    behaviour/never_started/gate       the_summoner: gate_level: clvl 20 of 24
+  stall events: 1 (a running board run with no status change and no kill)

@@ -21,6 +21,8 @@ const (
 	EvRefusal  = "refusal"  // a standing refusal: act=set|change|clear, what, need, code, wake, count
 	EvRun      = "run"      // a board run status change: quest, chunk, from, to, code
 	EvHold     = "hold"     // the board's auto-start hold changed: code ("" = cleared), why
+	EvAttempt  = "attempt"  // a boss run ended: boss, path, class, cause, detail, killed, why (internal/attempt)
+	EvStall    = "stall"    // a running board run showed no progress for StallMinutes: quest, chunk, mins
 )
 
 // Acts of a refusal line.
