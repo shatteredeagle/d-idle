@@ -724,6 +724,7 @@
       1427
     ],
     "seed_split": "1410-1417 arm (a) clvl 16 with the T18 kit; 1420-1427 arm (b) clvl 18 with the T10 kit",
+    "arm_a_amendment": "2026-12-05, before any game run of arm (a): the runner refuses the T18 kit at clvl 16 (a hero below the tier clvl cannot wear it; geartier.go CheckGearLevel), so no 1410-1417 cell started a game. Arm (a) becomes clvl 16 with the T10 kit on the same seeds 1410-1417, each counted once.",
     "pass_rule": "separation of level and gear: kills of 8 per arm with Clopper-Pearson 95 percent intervals; no gate claim from 8",
     "track": "Paladin from town with the crowd: (a) clvl 16 T18, (b) clvl 18 T10"
   }
