@@ -36,13 +36,13 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 275 | 119 | 2 | 3 | 76 | 0 | 75 | 43% | 2026-12-05 | 178 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| m-6 Combat loadout | 57 | 32 | 3 | 1 | 3 | 0 | 18 | 56% | 2026-12-05 | 71 | TASK-1714 necroarena, TASK-2120 kolbotskills, TASK-1658 sorcstatic |
 | m-15 Town and economy | 61 | 49 | 0 | 0 | 3 | 0 | 5 | 80% | 2026-12-05 | 17 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 115 | 107 | 0 | 0 | 4 | 0 | 3 | 93% | 2026-12-05 | 9 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
 | m-21 Bot core and arbiter | 146 | 123 | 0 | 0 | 8 | 0 | 12 | 84% | 2026-12-05 | 31 | TASK-973 arbmig, TASK-2021 bossdrink, TASK-2023 dangerscore |
 | m-23 Lab ops and tooling | 20 | 17 | 0 | 0 | 0 | 0 | 3 | 85% | 2026-12-05 | 5 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-1812 wintestsci |
 | m-24 Research and reviews | 67 | 59 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-05 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-25 Fidelity gates | 25 | 16 | 0 | 0 | 1 | 0 | 1 | 64% | 2026-12-05 | 7 | TASK-216 ready-audit |
-| m-6 Combat loadout | 45 | 32 | 2 | 1 | 3 | 0 | 7 | 71% | 2026-12-04 | 27 | TASK-1714 necroarena, TASK-1658 sorcstatic, TASK-1661 respecdriver |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 34 | 12 | 0 | 0 | 0 | 17 | 0 | 35% | 2026-12-04 | 22 | - |
