@@ -1,6 +1,6 @@
 ---
 id: TASK-1906
-title: 'mercaura: merc aura plan: temporary merc, then the build aura merc (SoloLeveling idea)'
+title: 'mercplan: merc aura plan: temporary merc, then the build aura merc (SoloLeveling idea)'
 status: To Do
 assignee:
   - credit-runner
@@ -11,9 +11,9 @@ labels:
 dependencies: []
 priority: medium
 ordinal: 765000
-card: "mercaura"
+card: "mercplan"
 no_milestone: "follows sololeveling research"
-branch: agent/mercaura
+branch: agent/mercplan
 lane: later
 verified: U
 result: ""
