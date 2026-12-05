@@ -15,9 +15,11 @@ card: "respecgear"
 no_milestone: "follows sololeveling research"
 branch: agent/respecgear
 lane: later
-verified: U
-result: ""
+verified: S
+result: "respec steps take when_owned (item, min) tested greater-or-equal with the level (RespecDue, NextRespec); parse errors name the entry; tests with Paladin and Sorceress; ships dark with the respec driver; offline only, not verified live; the driver must fill RespecState.Owned from inventory, stash and worn (wiring card 2201)"
 owns:
+  - "internal/leveler/build.go"
+  - "internal/leveler/respec.go"
   - "internal/leveler/respecwhen.go"
   - "internal/leveler/respecwhen_test.go"
 exclusive: []
@@ -32,7 +34,7 @@ Why: SoloLeveling fires its second respec the moment the final gear exists (Glob
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 RespecDue is pure and table driven; no class literal
-- [ ] #2 hero past at_clvl still gets the respec; hero without the required item does not
-- [ ] #3 two builds in tests
+- [x] #1 RespecDue is pure and table driven; no class literal
+- [x] #2 hero past at_clvl still gets the respec; hero without the required item does not
+- [x] #3 two builds in tests
 <!-- AC:END -->
