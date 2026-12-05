@@ -329,20 +329,20 @@ func DefaultSections() *SectionRegistry {
 
 // ReturnData is GET /api/return and the input of the HTML.
 type ReturnData struct {
-	Schema   string        `json:"schema"`
-	Since    float64       `json:"since"`
-	Now      float64       `json:"now"`
-	Class    string        `json:"class,omitempty"`
-	Headline string        `json:"headline"`
-	Levels   int           `json:"levelsGained"`
-	Deaths   []string      `json:"deaths"`
-	Drops    []string      `json:"drops"` // worth noting, best first
-	Areas    []string      `json:"areas"` // entered in the window, in order, towns left out
-	Quests   []string      `json:"quests"`
-	Moments  []Moment      `json:"moments"`
-	Trips    []Trip        `json:"trips"` // newest first
+	Schema   string         `json:"schema"`
+	Since    float64        `json:"since"`
+	Now      float64        `json:"now"`
+	Class    string         `json:"class,omitempty"`
+	Headline string         `json:"headline"`
+	Levels   int            `json:"levelsGained"`
+	Deaths   []string       `json:"deaths"`
+	Drops    []string       `json:"drops"` // worth noting, best first
+	Areas    []string       `json:"areas"` // entered in the window, in order, towns left out
+	Quests   []string       `json:"quests"`
+	Moments  []Moment       `json:"moments"`
+	Trips    []Trip         `json:"trips"` // newest first
 	Decided  []DecidedGroup `json:"decided"`
-	Sections []SectionView `json:"sections"`
+	Sections []SectionView  `json:"sections"`
 	// Gaps names what the page could not show because no event carries it (honest list, U items of docs/return-screen.md).
 	Gaps []string `json:"gaps"`
 	// Rules are the mode rules in force ("ladder runewords: on"), shown under the headline.
@@ -351,13 +351,13 @@ type ReturnData struct {
 
 // ReturnInput is everything BuildReturn reads.
 type ReturnInput struct {
-	Journal []JournalLine
-	Events  []AwayEvent
-	Since   float64
-	Now     float64
-	Hero    HeroInfo
-	Cat     *decide.Catalogue // names the decided points and their answers; nil: points are shown by id only
-	Sections          *SectionRegistry // nil: DefaultSections
+	Journal  []JournalLine
+	Events   []AwayEvent
+	Since    float64
+	Now      float64
+	Hero     HeroInfo
+	Cat      *decide.Catalogue // names the decided points and their answers; nil: points are shown by id only
+	Sections *SectionRegistry  // nil: DefaultSections
 }
 
 // dropRank orders what is worth noting. Data: a new quality is one row. Runes rank by item type, not by quality.
@@ -397,6 +397,13 @@ func lifeRE(s string) int {
 func decidedReason(key string) string {
 	if w := whyNow(key); w != "" {
 		return strings.Replace(strings.TrimSuffix(w, "."), ", so the answer matters", ", so I acted", 1) + "."
+	}
+	for _, want := range []string{"urgency", "life", "drinklife", "lifeengage", "belt", "packused", "kit", "durability"} {
+		for _, f := range Fields(key) {
+			if f.Name == want && f.Text != "" {
+				return "Going by " + f.Text + ", this is my usual choice."
+			}
+		}
 	}
 	return "It is my usual choice for this situation."
 }

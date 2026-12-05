@@ -97,7 +97,7 @@
    "point": "t0.retreat.drink",
    "question": "Life is low: keep fighting, drink, run, portal or leave the game?",
    "did": "drink a potion (rejuvenation first when life is critical)",
-   "reason": "It is my usual choice for this situation.",
+   "reason": "Going by life 26 to 49%, this is my usual choice.",
    "count": 2,
    "contexts": [
     "in act 1, no champion bonus, on Normal, life 26 to 49%, softcore hero, a healing potion at hand, with potions and a portal",
