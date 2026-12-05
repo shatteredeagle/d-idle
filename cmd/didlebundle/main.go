@@ -461,8 +461,8 @@ func run(ctx context.Context, args []string, d deps) int {
 	keeper := newStateKeeper(filepath.Join(l.Data, "state.json"), stateDoc{PID: os.Getpid(), Dashboard: plan.Dashboard, Ports: ports,
 		Started: d.clock().UTC().Format(time.RFC3339), Version: bundleVersion, Data: l.Data, Game: rep.Verdict}, d.clock)
 	keeper.write()
-	if goos == "windows" && d.StartTray != nil && trayEnabled(set, d.Getenv) {
-		d.StartTray(d.Exe, l.Data) // the hidden tray helper; it ends by itself when this launcher is gone
+	if d.StartTray != nil && trayWanted(d, goos) && trayEnabled(set, d.Getenv) {
+		d.StartTray(d.Exe, l.Data) // the hidden tray helper (Windows: ends with this launcher; Linux: stays, one per data folder)
 	}
 	runCtx, cancelRun := context.WithCancel(ctx)
 	defer cancelRun()

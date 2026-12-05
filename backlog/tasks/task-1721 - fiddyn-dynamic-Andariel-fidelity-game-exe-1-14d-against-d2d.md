@@ -1,11 +1,11 @@
 ---
 id: TASK-1721
 title: 'fiddyn: dynamic Andariel fidelity, game.exe 1.14d against d2d'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-04T23:50:00Z'
-updated_date: '2026-12-04T23:50:00Z'
+updated_date: '2026-12-05T13:11:00Z'
 labels:
   - probe
   - d2d
