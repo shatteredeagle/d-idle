@@ -262,6 +262,7 @@ docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
+docs/research/pathfinding-review-2026-12-04.md  credit-runner  navreview
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields

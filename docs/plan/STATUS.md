@@ -103,6 +103,7 @@
 | maclab | queued | - | `internal/d2denv/proc.go`<br>`internal/d2dinput/userdir.go`<br>`internal/d2dinput/userdir_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`tools/mac`<br>`tools/labmac.sh`<br>`tools/macshims`<br>`tools/d2dslot.sh`<br>`tools/agentreap.sh`<br>`tools/provingground/run.sh`<br>`docs/process/mac-lab.md`<br>`docs/research/mac-lab-fleet-2026-12-04.md`<br>`docs/probes/mac-lab-prove-2026-12-04.md` | - |
 | arenagates | in-progress | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go`<br>`cmd/d2scenario/arenastats.go`<br>`cmd/d2scenario/arenastats_test.go`<br>`tools/provingground/bossarena.sh`<br>`data/gearTiers/sorceress.json`<br>`data/gearTiers/paladin.json`<br>`data/seeds/heldout.json`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/geartier_test.go`<br>`internal/scenario/setup_test.go`<br>`docs/probes/arena-gates-2026-12-04.md`<br>`docs/process/boss-arena.md`<br>`tools/provingground/golden/setup-played.tsv`<br>`cmd/d2scenario/seed_test.go`<br>`cmd/d2scenario/run.go`<br>`tools/provingground/scenarios/loadout-atk.json` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
+| navreview | proposed | - | `docs/research/pathfinding-review-2026-12-04.md` | - |
 | sweepnight | in-progress | - | `data/sweeps/coverage.json`<br>`data/sweeps/segments.json`<br>`data/sweeps/embed.go`<br>`data/sweeps/trend.jsonl`<br>`internal/sweep/data.go`<br>`internal/sweep/gen.go`<br>`internal/sweep/classify.go`<br>`internal/sweep/report.go`<br>`internal/sweep/sweep_test.go`<br>`internal/sweep/classify_test.go`<br>`cmd/d2scenario/sweep.go`<br>`cmd/d2scenario/sweep_test.go`<br>`cmd/d2scenario/main.go`<br>`internal/splits/splits.json`<br>`data/seeds/heldout.json`<br>`docs/research/route-coverage-2026-12-04.md`<br>`docs/probes/route-sweep-first-2026-12-04.md`<br>`docs/process/route-sweeps.md`<br>`tools/sweeps/nightly.sh`<br>`tools/sweeps/com.didle.sweepnight.plist`<br>`tools/sweeps/README.md` | `d2d-lab-binary` |
 | releasepath | queued | - | `docs/research/release-path-review-2026-12-04.md`<br>`cmd/didlebundle/e2e_real_test.go`<br>`internal/didleupdate/darwin_extract_test.go`<br>`tools/ci/release-review.sh`<br>`.github/workflows/didle-release.yml` | - |
 | navbot | proposed | - | `cmd/navinfer/main.go`<br>`cmd/navinfer/collect.go`<br>`cmd/navinfer/analyze.go`<br>`docs/probes/nav-inference-measurement-2026-12-04.md`<br>`internal/bot/failcause.go`<br>`internal/bot/failcause_test.go`<br>`internal/bot/failhazard_test.go`<br>`internal/bot/loop.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/doors_test.go`<br>`internal/d2map/static.go`<br>`internal/d2map/tracker.go`<br>`internal/nav/nav.go`<br>`internal/nav/borderhard_test.go`<br>`internal/d2dworld/testdata/inference`<br>`internal/d2dworld/npcpreset_test.go`<br>`cmd/navinfer/analyze_test.go`<br>`internal/d2dworld/border.go`<br>`internal/nav/exit.go`<br>`internal/nav/breakers.go`<br>`internal/nav/farside_test.go`<br>`internal/nav/seed242_test.go` | - |
@@ -213,14 +214,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d68f6d268 12-04 23:10 `Merge agent/navreview: Merge branch 'main' into navreview` (navreview)
+- fe6d67bbc 12-04 23:08 `Merge branch 'main' into navreview` (-)
 - 3670de497 12-04 22:59 `Merge agent/dlmana: Merge branch 'main' into dlmana2` (dlmana)
 - 257c84034 12-04 22:57 `Merge branch 'main' into dlmana2` (-)
+- f8bd4f315 12-04 22:57 `Merge remote-tracking branch 'origin/main' into agent/navreview` (-)
 - 9a899bef7 12-04 22:55 `Merge agent/releasepath: Merge remote-tracking branch 'origin/main' into agent/releasepath` (releasepath)
 - 5339ef308 12-04 22:51 `Merge remote-tracking branch 'origin/main' into agent/releasepath` (-)
 - 474ff70ba 12-04 22:46 `Merge agent/sweepnight: Merge branch 'main' into sweepnight` (sweepnight)
 - e2d71a90a 12-04 22:44 `Merge branch 'main' into sweepnight` (-)
 - eb1292ec8 12-04 22:44 `Merge agent/macapp: Merge branch 'main' into macapp` (macapp)
-- b78816ec2 12-04 22:42 `Merge branch 'main' into macapp` (-)
-- 019d31a7a 12-04 22:37 `Merge origin/main into sweepnight (heldout.json: keep both)` (-)
-- 40cdb4e3c 12-04 22:35 `Merge agent/arenagates: arenagates: drop the second lab path` (arenagates)
 <!-- statusgen:end -->
