@@ -121,6 +121,7 @@
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
 | wintestsci | proposed | - | `.github/workflows/ci.yml` | - |
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
+| monfid2d | in-progress | - | `docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md`<br>`docs/research/data/act2-d-fidelity-chart.json` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
@@ -217,14 +218,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ef9e4fd69 12-05 12:09 `Merge agent/monfid2d: Merge branch 'main' into monfid2d` (monfid2d)
+- df9e57f73 12-05 12:08 `Merge branch 'main' into monfid2d` (-)
 - d79438466 12-05 12:04 `Merge agent/palgatefix: Merge branch 'main' into palgatefix` (palgatefix)
 - 01b1799ac 12-05 12:04 `Merge agent/act1matrix: Merge branch 'main' into act1matrix` (act1matrix)
 - 51bc06a56 12-05 12:02 `Merge branch 'main' into palgatefix` (-)
 - 9b8d2c295 12-05 12:02 `Merge branch 'main' into act1matrix` (-)
+- b3c94596e 12-05 12:01 `Merge origin/main into monfid2d` (-)
 - a7d7e264e 12-05 11:57 `Merge agent/vaultverbs: Merge remote-tracking branch 'origin/main' into agent/vaultverbs` (vaultverbs)
 - d75b89548 12-05 11:55 `Merge remote-tracking branch 'origin/main' into agent/vaultverbs` (-)
 - 20467eea6 12-05 11:54 `Merge agent/vaultnowhere: Merge remote-tracking branch 'origin/main' into agent/vaultnowhere` (vaultnowhere)
-- 96592c43d 12-05 11:52 `Merge remote-tracking branch 'origin/main' into agent/vaultnowhere` (-)
-- f2db2641a 12-05 11:50 `Merge agent/vaultscfix: Merge remote-tracking branch 'origin/main' into agent/vaultscfix` (vaultscfix)
-- f1d2c906f 12-05 11:47 `Merge remote-tracking branch 'origin/main' into agent/vaultscfix` (-)
 <!-- statusgen:end -->
