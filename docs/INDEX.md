@@ -795,7 +795,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [towntests.md](towntests.md): Table-dependent tests that rotted (TASK-401)
 - [townwedge.md](townwedge.md): townwedge: the permanent town-exit wedge (status: fix merged with card townwedge. Tags: VERIFIED = log line or test, INFERRED = reading. Evidence:...)
 - [tphoard.md](tphoard.md): tphoard: loose town portal scrolls beside a tome (status: current (card tphoard, 2026-11-20). Tags: V verified (command or source named), S secondary, U unverified.)
-- [tray-model.md](tray-model.md): Tray menu model: `didle tray model --json` (status: current (card linuxtray, 2026-12-05). One Go place (`cmd/didlebundle/tray_model.go`, function...)
+- [tray-model.md](tray-model.md): Tray menu model: `didle tray model --json` (status: current (cards linuxtray and trayquit, 2026-12-05). Card trayquit changed the last row (Quit d.idle stops...)
 - [ui-design-system.md](ui-design-system.md): d.idle watch UI design system (TASK-228, uidesign) (status: accepted design (user decisions 2026-11-09 in section 13), being implemented in small PRs (section 15)....)
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
@@ -1428,7 +1428,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [necrofloors-2026-11-26.md](probes/necrofloors-2026-11-26.md): Necromancer life floors (card necrofloors, 2026-11-26) (status: current. Source of every number: the d2-sme comparison in docs/probes/necro-readiness-2026-11-26.md (S,...)
 - [necrokeys-2026-11-26.md](probes/necrokeys-2026-11-26.md): Necromancer keys beyond F8 (card necrokeys, 2026-11-26) (status: current. Closes card necrokeys with evidence: on the d2d backend the F-key limit does not apply. Tags: V...)
 - [necromancer-act1-drill-2026-11-22.md](probes/necromancer-act1-drill-2026-11-22.md): Necromancer earned Act 1 drill (card necrodrill, 2026-11-22) (status: current. Verdict: BLOCKED, NOT ready to play. Tags: V verified in a named run, S read in a log, U...)
-- [necromancer-compare-2026-12-05.md](probes/necromancer-compare-2026-12-05.md): Necromancer build comparison: Andariel arena, table A against table B (2026-12-05) (status: PHASE 1 only (offline data and registration). The sweeps have NOT run. Cards TASK-1711 to TASK-1714,...)
+- [necromancer-compare-2026-12-05.md](probes/necromancer-compare-2026-12-05.md): Necromancer build comparison: Andariel arena, table A against table B (2026-12-05) (status: INTERIM. Phase 1 merged (agent/necroready2); necroneeds landed on agent/necroready3; the Phase 2 sweep is...)
 - [necromancer-readiness-2026-11-22.md](probes/necromancer-readiness-2026-11-22.md): Necromancer readiness audit (card necro2, 2026-11-22) (status: current; section 6 (update after the merges of the same day) supersedes sections 1 to 3 where they differ....)
 - [needs-owner-2026-11-28.md](probes/needs-owner-2026-11-28.md): Needs owner (2026-11-28 night)
 - [neo-incident-2026-12-05.md](probes/neo-incident-2026-12-05.md): Neo incident 2026-12-05 12:30: a surrounded Paladin that did not swing (status: current analysis of one owner report (card neoincident, TASK-1890). Evidence: the Neo's bot, viewer and...)
@@ -1539,6 +1539,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [town-plan-scenarios.md](probes/town-plan-scenarios.md): Town planner scenarios (card town1) (status: current (2026-11-21). Source: docs/design/fable-review-2026-11-21/town-planner-b-model.md section B4.)
 - [town-plan-stage2-2026-11-21.md](probes/town-plan-stage2-2026-11-21.md): Town planner, stages 1 and 2 (2026-11-21) (status: current. Design: docs/design/fable-review-2026-11-21/town-planner.md and appendix B. Nothing here was run...)
 - [town-plan-stage3-2026-11-22.md](probes/town-plan-stage3-2026-11-22.md): Town planner, stage 3 (purse), 2026-11-22 (status: current. Design: docs/design/fable-review-2026-11-21/town-planner-b-model.md (card tp-purse, TASK-757)....)
+- [trace-detectors-2026-12-05.md](probes/trace-detectors-2026-12-05.md): Trace detectors: what they find in the lab logs (2026-12-05) (status: current. Tool: `d2why -detect [-json] [-n N] FILE...` (cmd/d2why/detect.go, internal/tracedetect). Card...)
+- [tray-quit-2026-12-05.md](probes/tray-quit-2026-12-05.md): Probe: Quit d.idle, state in the icon, fast refresh, and the rocket icon (2026-12-05) (status: current. Card `trayquit`. Host: the M4 mini (macOS 27.0.1), GUI session through `open -a Terminal...)
 - [treefix3-2026-11-19.md](probes/treefix3-2026-11-19.md): treefix3: why the Inifuss tree was not found for 17 hours (2026-11-19)
 - [upstream-sync-2026-11-29.md](probes/upstream-sync-2026-11-29.md): d2d upstream sync and the item generator PR drafts (2026-11-29) (status: current (card upstreamsync2, TASK-1241, 2026-11-29). Read-only on upstream: `git fetch` and `git...)
 - [userlook-sweep-2026-11-28.md](probes/userlook-sweep-2026-11-28.md): User-look sweep, 2026-11-28

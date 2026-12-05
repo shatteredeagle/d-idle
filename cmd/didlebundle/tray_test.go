@@ -10,7 +10,7 @@ import (
 
 func TestIconAndItemsFollowTheLevel(t *testing.T) {
 	for lv, want := range map[string]string{lvRunning: iconOK, lvGame: iconOK, lvAttention: iconAttention, lvUnresponsive: iconAttention,
-		lvCrashed: iconError, lvStopped: iconIdle, lvStarting: iconIdle, lvStopping: iconIdle} {
+		lvCrashed: iconError, lvStopped: iconIdle, lvStarting: iconBusy, lvStopping: iconBusy} {
 		if got := iconFor(lv); got != want {
 			t.Errorf("%s: icon %s want %s", lv, got, want)
 		}
