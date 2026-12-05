@@ -16,7 +16,8 @@ card: "stallwatch"
 no_milestone: "neo incident follow-up"
 lane: next
 branch: agent/nestfight
-verified: S
+verified: offline
+evidence: "TestRetreatWalkDoesNotNestAFight (Paladin and Sorceress, fake clock): old code 8 nested walks and 0 attacks in 12 s, new code 1 and 9; per-package go test -p 1 combat nav input env gclock cmd/d2bot; tools/preflight-local.sh clean on agent/nestfight; lab crowd rows 1600-1603 showed no regression (retreat not triggered); live Neo case unproven"
 owns:
   - "internal/bot/stallwatch.go"
   - "internal/bot/stallwatch_test.go"
