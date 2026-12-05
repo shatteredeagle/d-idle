@@ -454,6 +454,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [loot-vault-player-agency-2026-11-28.md](design/loot-vault-player-agency-2026-11-28.md): Loot, vault and player agency: the bot's pack, the player's vault, the loot filter and the UI cube (status: DESIGN, 2026-11-28 (card lootspec, TASK-1171). Nothing here is built. Docs only; no game ran. It amends...)
 - [merc-aura-by-archetype.md](design/merc-aura-by-archetype.md): Merc aura by class archetype (design note, no code) (status: built (card mercaura): classtraits.json mercAura, town.HirePolicy(class, ...), task.MercAuraChooser....)
 - [necromancer-sme-answers-2026-11-22.md](design/necromancer-sme-answers-2026-11-22.md): Necromancer build answers for the unattended bot (SME, 2026-11-22) (status: current. Answers the five questions of `docs/probes/necromancer-readiness-2026-11-22.md` section 4 (card...)
+- [player-questions-review-2026-12-05.md](design/player-questions-review-2026-12-05.md): Player questions review, 2026-12-05: should d.idle stop asking? (status: review for an owner decision (card questionsreview, TASK-2340). Read-only: no code, no decision data and...)
 - [proptest-t3.md](design/proptest-t3.md): Property tests on the pure deciders (T3) (status: current (TASK-980, card proptest1). Roadmap row T3, docs/research/fable-logic-review-2026-11-25.md section...)
 - [quest-board-2026-11-16.md](design/quest-board-2026-11-16.md): Quest board: quests as events the player takes part in (status: design proposal (2026-11-16, card questdesign, TASK-575), not built; waits for the user's answers (section...)
 - [respec-2026-11-30.md](design/respec-2026-11-30.md): The free Akara respec at build transitions (design, 2026-11-30) (status: DESIGN only (card respecdesign). No code, no game run. Tags: **V** verified (how said), **S** secondary...)
@@ -1299,7 +1300,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
-- [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: partly done (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the seed registration...)
+- [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
 - [earned-paladin-andariel-2-2026-12-04.md](probes/earned-paladin-andariel-2-2026-12-04.md): Earned Paladin to Andariel, held-out seeds 411-413, 2026-12-04 (card earnedpal) (status: INFORMATIONAL. Stopped early by the owner (decision 2026-12-04: unkitted earned runs are never quality...)
 - [earned-paladin-andariel-accel-2026-12-03.md](probes/earned-paladin-andariel-accel-2026-12-03.md): Earned Paladin to Andariel, accelerated lockstep, seed 13, 2026-12-03 (card earnedandy) (status: current, ONE seed, run stopped by me at game minute 1127 of 3000 (about 72 min wall) because the hero had...)
 - [earned-sorceress-andariel-2026-12-04.md](probes/earned-sorceress-andariel-2026-12-04.md): Earned Sorceress to Andariel (card earnedsorc, 2026-12-04) (status: INFORMATIONAL, runs STOPPED BY THE OWNER (2026-12-04, slots needed for staged-tier chains; unkitted earned...)
