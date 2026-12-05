@@ -15,7 +15,8 @@ ordinal: 802042
 card: "staticboss"
 no_milestone: "prior art follow-up from priorartother; the coordinator picks the milestone"
 branch: agent/sorcopener
-verified: U
+verified: S
+result: "Opener parameters (casts, stop life percent per difficulty, range) are data rows in classdata/staticboss.json (class, build, boss; absent = today knobs), tests incl. unknown class error and a Paladin row not touching the Sorceress. Arena A/B on the M4 (writes after start 0): kills arm A / arm B clvl 14 5 of 7 / 6 of 8, clvl 16 6 of 8 / 7 of 8, clvl 18 7 of 7 / 7 of 8, clvl 12 arm A 0 of 7; no difference shown, her life after the opener stays near half (Andariel lightning resist 50 halves the field). Not run: arm B clvl 12, A/A cell, 3 void reruns (Mac lab full). Ships with no rows (off). Gate row stays 18. Step-back lane not adopted. Verified live: arena only, CHEATED setup, direction evidence."
 owns:
   - "internal/combat/classdata/staticboss.json"
   - "internal/combat/staticboss.go"
@@ -37,7 +38,7 @@ Consumer: staticboss itself (the data file it writes is read by the bot).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Arena A/B record with writes after start 0 and CHEATED tags where the kit is set up
-- [ ] #2 staticboss.json fields with today's value as default
-- [ ] #3 Second build or class passes the same test; an unknown class returns an error naming it
+- [x] #1 Arena A/B record with writes after start 0 and CHEATED tags where the kit is set up
+- [x] #2 staticboss.json fields with today's value as default
+- [x] #3 Second build or class passes the same test; an unknown class returns an error naming it
 <!-- AC:END -->
