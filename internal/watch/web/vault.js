@@ -791,38 +791,13 @@ export function mountVault(d) {
     if (w && w.time) card.appendChild(el('p', 'vt-dfound', fmt(w.area ? T.foundIn : T.found, { when: when(w.time, now()), area: w.area || '' })));
     else if (it.found) card.appendChild(el('p', 'vt-dfound', fmt(it.area ? T.foundIn : T.found, { when: when(it.found, now()), area: it.area || '' })));
     const row = el('div', 'vt-drow');
-    const act = det && det.actions || {};
     const dWhys = el('div', 'vt-whys');
-    const mk = (label, key, a, fn, variant) => { const b = btn(label, { key: 'd-' + key, variant }); if (!a || !a.ok) { b.setAttribute('aria-disabled', 'true'); why(b, a && a.reason, dWhys, label); } b.addEventListener('click', () => { if (a && a.ok) fn(); }); return b; };
-    row.append(it.pin ? mk(T.unpin, 'unpin', act.unpin, () => act1('/api/vault/unpin', [it.id])) : mk(T.pin, 'pin', act.pin, () => act1('/api/vault/pin', [it.id])),
-      mk(T.discard, 'discard', act.discard, () => openDiscard([it.id], row.lastChild), 'danger'));
-    row.appendChild(mk(T.keep, 'keep', act.keep, () => keepAct([it.id], false)));
-    const eqv = S.view && S.view.equip; // one-tap Equip: offered when the bot has it; when it is off the button stays and says why
-    if (eqv && it.state === 'recorded') {
-      const eb = btn(T.equip, { key: 'd-equip' });
-      if (eqv.enabled) eb.addEventListener('click', () => { it._eqAuto = false; openEquip(it, eb); });
-      else { eb.setAttribute('aria-disabled', 'true'); why(eb, eqv.why || T.equipNone, dWhys, T.equip); eb.addEventListener('click', () => setMsg('bad', eqv.why || T.equipNone)); }
-      row.appendChild(eb);
-      if (eqv.merc) { // Equip on merc: the same instant path, the mercenary's slot; refused with a reason when his kind cannot wear it
-        const mb = btn(T.equipMerc, { key: 'd-equip-merc' });
-        const mc = S.cmpData && S.cmpData.id === it.id && S.cmpData.sh && S.cmpData.sh.merc;
-        if (mc && !mc.can) { mb.setAttribute('aria-disabled', 'true'); why(mb, mc.why || T.equipNone, dWhys, T.equipMerc); }
-        mb.addEventListener('click', () => { if (!(mc && !mc.can)) equipMercPress(it, mb); });
-        row.appendChild(mb);
-      }
-    }
-    const cv = S.view && S.view.carry; // a charm is carried by the player's choice: it works only in the backpack
-    if (cv && it.charm && it.state === 'recorded') {
-      const cb = mk(T.carry, 'carry', { ok: cv.enabled && it.identified, reason: !cv.enabled ? cv.why : T.carryReveal }, () => carryAct('/api/vault/carry', it.id));
-      row.appendChild(cb);
-    }
-    const ra = S.view && S.view.act && S.view.act.reveal, via = revealMethods(ra);
-    const gd = ra && ra.gold || {};
-    if (via.has('gold') && !via.has('free') && gd.on && !it.identified) row.appendChild(mk(fmt(T.revealGoldOne, { cost: grp(gd.scrollGold || 0) }), 'reveal-gold', { ok: gd.scrollGold > 0 && gd.stash >= gd.scrollGold && !gd.why, reason: gd.why || fmt(T.goldShort, { price: grp(gd.scrollGold || 0), stash: grp(gd.stash || 0) }) }, () => goldOrder([it.id], gd.scrollGold, (gd.confirmAt || 0) > 0 && gd.scrollGold >= gd.confirmAt)));
-    if (via.has('free')) row.appendChild(mk(T.reveal, 'reveal', act.reveal, () => revealAct([it.id], false)));
-    if (ra && ra.etherPer > 0 && !ra.free && !it.identified && via.has('ether')) row.appendChild(mk(fmt(T.revealEtherOne, { cost: ra.etherPer }), 'reveal-ether', { ok: ra.balance >= ra.etherPer, reason: fmt(T.etherShort, { need: ra.etherPer, have: ra.balance }) }, () => etherAct([it.id])));
-    row.appendChild(mk(T.sell, 'sell', act.sell, () => sellFlow([it.id], row.lastChild)));
-    if (it.reveal === 'queued' || it.sell === 'queued' || it.keep === 'queued') row.appendChild(mk(T.cancelQueued, 'cancel', { ok: true }, () => act1('/api/vault/cancel', [it.id]), 'ghost'));
+    entriesFor(it, det).forEach((e) => {
+      const b = btn(e.label, { key: 'd-' + e.key, variant: e.variant });
+      if (!e.ok) { b.setAttribute('aria-disabled', 'true'); why(b, e.reason, dWhys, e.name || e.label); }
+      b.addEventListener('click', () => { if (e.ok) e.run(b); else if (e.say) setMsg('bad', e.reason); });
+      row.appendChild(b);
+    });
     card.appendChild(row);
     card.appendChild(dWhys);
     if (S.view && S.view.tabs && it.state === 'recorded') card.appendChild(moveBlock(it));
@@ -830,6 +805,41 @@ export function mountVault(d) {
     if (S.cmp !== 'off' && !S.cmpBusy && (!S.cmpData || S.cmpData.id !== it.id || now() - S.cmpData.at > 20000)) loadCompare(it);
     keepInView(it.id);
     if (fk) { const again = aside.querySelector ? aside.querySelector('[data-key="' + fk + '"]') : null; if (again && again.focus) again.focus({ preventScroll: true }); }
+  }
+
+  // entriesFor is the one list of what the player can do with a vault item: the detail card draws it as buttons and the item menu
+  // (right-click, long press, the menu key) as rows, so the two never disagree. ok false keeps the entry and says why (e.reason).
+  function entriesFor(it, det) {
+    const act = det && det.actions || {};
+    const out = [];
+    const add = (label, key, a, run, o) => out.push(Object.assign({ label, key, ok: !!(a && a.ok), reason: a && a.reason, run }, o));
+    if (it.pin) add(T.unpin, 'unpin', act.unpin, () => act1('/api/vault/unpin', [it.id]));
+    else add(T.pin, 'pin', act.pin, () => act1('/api/vault/pin', [it.id]));
+    add(T.discard, 'discard', act.discard, (op) => openDiscard([it.id], op), { variant: 'danger' });
+    add(T.keep, 'keep', act.keep, () => keepAct([it.id], false));
+    const eqv = S.view && S.view.equip; // one-tap Equip: offered when the bot has it; when it is off the entry stays and says why
+    if (eqv && it.state === 'recorded') {
+      add(T.equip, 'equip', { ok: eqv.enabled, reason: eqv.why || T.equipNone }, (op) => { it._eqAuto = false; openEquip(it, op); }, { say: true });
+      if (eqv.merc) { // Equip on merc: the same instant path, the mercenary's slot; refused with a reason when his kind cannot wear it
+        const mc = S.cmpData && S.cmpData.id === it.id && S.cmpData.sh && S.cmpData.sh.merc;
+        add(T.equipMerc, 'equip-merc', { ok: !(mc && !mc.can), reason: mc && mc.why || T.equipNone }, (op) => equipMercPress(it, op));
+      }
+    }
+    const cv = S.view && S.view.carry; // a charm is carried by the player's choice: it works only in the backpack
+    if (cv && it.charm && it.state === 'recorded') add(T.carry, 'carry', { ok: cv.enabled && it.identified, reason: !cv.enabled ? cv.why : T.carryReveal }, () => carryAct('/api/vault/carry', it.id));
+    const ra = S.view && S.view.act && S.view.act.reveal, via = revealMethods(ra);
+    const gd = ra && ra.gold || {};
+    if (!it.identified && it.state === 'recorded') {
+      // Identify of one record: the same order the Reveal bar and Identify all use, never offered as a guess that it will work.
+      if (via.has('free')) add(T.reveal, 'reveal', act.reveal, () => revealAct([it.id], false));
+      else if (via.has('gold')) add(fmt(T.revealGoldOne, { cost: grp(gd.scrollGold || 0) }), 'reveal-gold',
+        { ok: !!gd.on && gd.scrollGold > 0 && gd.stash >= gd.scrollGold && !gd.why, reason: !gd.on ? (gd.why || T.identifyAllOff) : (gd.why || fmt(T.goldShort, { price: grp(gd.scrollGold || 0), stash: grp(gd.stash || 0) })) },
+        () => goldOrder([it.id], gd.scrollGold, (gd.confirmAt || 0) > 0 && gd.scrollGold >= gd.confirmAt));
+      else if (via.has('ether') && ra && ra.etherPer > 0 && !ra.free) add(fmt(T.revealEtherOne, { cost: ra.etherPer }), 'reveal-ether', { ok: ra.balance >= ra.etherPer, reason: fmt(T.etherShort, { need: ra.etherPer, have: ra.balance }) }, () => etherAct([it.id]));
+    } else if (via.has('free')) add(T.reveal, 'reveal', act.reveal, () => revealAct([it.id], false));
+    add(T.sell, 'sell', act.sell, (op) => sellFlow([it.id], op));
+    if (it.reveal === 'queued' || it.sell === 'queued' || it.keep === 'queued') add(T.cancelQueued, 'cancel', { ok: true }, () => act1('/api/vault/cancel', [it.id]), { variant: 'ghost' });
+    return out;
   }
 
   // drawPeek is the preview beside the grid of a grid tab: the item under the pointer (or being dragged), else a hint. The full
@@ -976,7 +986,7 @@ export function mountVault(d) {
   grid.addEventListener('pointerdown', (e) => {
     const c = cellOf(e.target); lpFired = false;
     if (!c || isDim(c) || (e.pointerType === 'mouse' && e.button !== 0) || !d.later) return;
-    lpTimer = d.later(() => { lpTimer = null; lpFired = true; S.sel.toggle(c.dataset.vid); drawBar(); drawList(); }, LONG_PRESS_MS);
+    lpTimer = d.later(() => { lpTimer = null; lpFired = true; openMenu(c.dataset.vid, null, c); }, LONG_PRESS_MS); // a long press is the item menu (it holds Select)
   });
   const endPress = () => { if (lpTimer && d.clear) d.clear(lpTimer); lpTimer = null; };
   grid.addEventListener('pointerup', endPress); grid.addEventListener('pointercancel', endPress); grid.addEventListener('pointermove', (e) => { if (lpTimer && (e.movementX || e.movementY) && Math.abs(e.movementX) + Math.abs(e.movementY) > 6) endPress(); });
@@ -986,7 +996,71 @@ export function mountVault(d) {
     setPeek(c ? rowOf(c.dataset.vid) : null, false);
   });
   grid.addEventListener('pointerleave', () => { if (!DR.on) setPeek(null, false); });
-  grid.addEventListener('contextmenu', (e) => { if (e.pointerType === 'touch' || lpFired) e.preventDefault(); });
+  grid.addEventListener('contextmenu', (e) => { // the item menu: right-click, the menu key and Shift+F10 (the browser sends contextmenu for both), a long press
+    const c = cellOf(e.target);
+    if (!c) return;
+    e.preventDefault();
+    if (!lpFired) openMenu(c.dataset.vid, e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : null, c);
+  });
+  grid.addEventListener('keydown', (e) => {
+    if (e.key !== 'ContextMenu' && !(e.key === 'F10' && e.shiftKey)) return;
+    const c = cellOf(e.target);
+    if (c) { e.preventDefault(); openMenu(c.dataset.vid, null, c); }
+  });
+  // ---- the item menu (right-click, long press, the menu key): the entries of the detail card, plus Details, Compare and Select ----
+  const menuEl = el('div', 'vt-menu'); menuEl.setAttribute('role', 'menu'); menuEl.dataset.key = 'item-menu'; menuEl.hidden = true;
+  page.appendChild(menuEl);
+  let menuFor = null;
+  function closeMenu(focus) {
+    if (!menuFor) return;
+    const o = menuFor.opener; menuFor = null; menuEl.hidden = true; menuEl.replaceChildren();
+    if (focus && o && o.focus) o.focus();
+  }
+  async function openMenu(id, at, opener) {
+    const it = rowOf(id);
+    if (!it) return;
+    closeMenu(false);
+    menuFor = { id, opener };
+    let det = S.detail && S.detail.item && S.detail.item.id === id ? S.detail : null;
+    if (!det) { try { det = await d.get('/api/vault/item/' + encodeURIComponent(id)); } catch (e) { det = null; } }
+    if (!menuFor || menuFor.id !== id) return; // another menu opened or this one was closed while the item loaded
+    menuEl.replaceChildren();
+    menuEl.setAttribute('aria-label', fmt(T.menuLabel, { name: it.name }));
+    const list = el('div', 'vt-menu-list');
+    const whyHost = el('div', 'vt-whys');
+    const row = (label, key, e, run) => {
+      const b = btn(label, { key: 'm-' + key, variant: e && e.variant === 'danger' ? 'danger' : 'ghost' });
+      b.setAttribute('role', 'menuitem'); b.setAttribute('tabindex', '-1'); b.classList.add('vt-menu-item');
+      if (e && !e.ok) { b.setAttribute('aria-disabled', 'true'); why(b, e.reason, whyHost, label); }
+      b.addEventListener('click', () => { if (e && !e.ok) { setMsg('bad', e.reason || T.whyNone); return; } closeMenu(false); run(opener || b); });
+      list.appendChild(b);
+    };
+    row(T.menuDetails, 'details', null, () => openDetail(id));
+    entriesFor(it, det && det.item && det.item.id === id ? det : null).forEach((e) => row(e.label, e.key, e, (op) => e.run(op)));
+    row(T.menuCompare, 'compare', null, () => { if (S.cmp === 'off') { S.cmp = nextCompare(S.cmp); saveCmp(); } openDetail(id); });
+    row(S.sel.has && S.sel.has(id) ? T.menuDeselect : T.menuSelect, 'select', null, () => { S.sel.toggle(id); drawBar(); drawList(); });
+    menuEl.append(list, whyHost);
+    menuEl.hidden = false;
+    const W = (win && win.innerWidth) || 1200, H = (win && win.innerHeight) || 800;
+    let x = at ? at.x : 0, y = at ? at.y : 0;
+    if (!at && opener && opener.getBoundingClientRect) { const r = opener.getBoundingClientRect(); x = r.left; y = r.bottom; } // the keys and a long press: under the cell
+    x = Math.max(8, Math.min(x, W - 272)); y = Math.max(8, Math.min(y, H - 160));
+    menuEl.style.setProperty('--vt-menu-x', x + 'px'); menuEl.style.setProperty('--vt-menu-y', y + 'px');
+    const first = list.children[0];
+    if (first && first.focus) first.focus({ preventScroll: true });
+  }
+  menuEl.addEventListener('keydown', (e) => {
+    const items = [...menuEl.querySelectorAll('.vt-menu-item')], i = items.indexOf(doc.activeElement);
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+    else if (e.key === 'Tab') closeMenu(false);
+    else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) && items.length) {
+      e.preventDefault();
+      const n = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : e.key === 'ArrowUp' ? (i <= 0 ? items.length - 1 : i - 1) : (i + 1) % items.length;
+      items[n].focus({ preventScroll: true });
+    }
+  });
+  doc.addEventListener('pointerdown', (e) => { if (menuFor && !(menuEl.contains && menuEl.contains(e.target))) closeMenu(false); });
+
   grid.addEventListener('click', (e) => {
     const c = cellOf(e.target);
     if (!c) return;
@@ -1838,7 +1912,7 @@ export function mountVault(d) {
     doc.body.appendChild(sc);
   }
   if (d.overlays) d.overlays.register('vault-sheet', sheetWrap, closeSheet); // the page's one modal: Escape and the one-at-a-time rule are the manager's (docs/ui-overlays.md)
-  return { start, reload, draw, state: S, changed, openIdentifyAll, openDiscard, openSell, openConfirm, pressEther, refreshEther, closeSheet, act, main, grid, loadTip };
+  return { start, reload, draw, state: S, changed, openDetail, openMenu, openIdentifyAll, openDiscard, openSell, openConfirm, pressEther, refreshEther, closeSheet, act, main, grid, loadTip };
 }
 
 // ---- the page in a browser ----

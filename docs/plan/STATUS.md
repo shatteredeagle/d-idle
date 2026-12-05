@@ -148,6 +148,8 @@
 | stalls | in-progress | - | `internal/bot/townstall.go`<br>`internal/bot/townstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/loop.go`<br>`internal/bot/goal.go`<br>`internal/bot/leftbehind_test.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_bot.go`<br>`internal/tracedetect`<br>`docs/knobs.md`<br>`docs/probes/townstall-2026-12-05.md`<br>`docs/probes/packfull-2026-12-05.md`<br>`docs/probes/stalls-2026-12-05.md`<br>`data/seeds/heldout.d/stalls.json` | - |
 | kolbotlane2 | in-progress | - | `docs/probes/kolbotlane2-2026-12.md`<br>`data/seeds/heldout.d/kolbotlane2.json` | - |
 | viewerfps2mac | proposed | - | `cmd/didlebundle`<br>`cmd/d2dview`<br>`docs/viewer-fps.md` | - |
+| questionsreview | in-progress | - | `docs/design/player-questions-review-2026-12-05.md`<br>`backlog/tasks/task-2341 - hcparity-softcore-and-hardcore-decide-the-same-in-the-decision-data.md`<br>`backlog/tasks/task-2342 - qevidence-answer-rates-from-the-session-records-at-hand.md`<br>`backlog/tasks/task-2343 - sheetisolation-policy-rows-share-no-knob-and-no-point-data-test.md`<br>`backlog/tasks/task-2344 - cardsoff-one-switch-no-question-card-opens-policy-then-default.md`<br>`backlog/tasks/task-2345 - returndecisions-return-screen-what-I-decided-in-place-of-missed-questions.md`<br>`backlog/tasks/task-2346 - rulesfreeze-learned-rules-frozen-mapped-to-policy-where-exact-told-once.md`<br>`backlog/tasks/task-2347 - sheettrim-visible-policy-sheet-cut-to-the-vetted-rows-proof-row-each.md`<br>`backlog/tasks/task-2348 - onedial-one-risk-dial-in-place-of-survival-dial-stance-and-retreat.md`<br>`backlog/tasks/task-2349 - setuppicks-plan-and-objective-picks-from-vetted-lists-imbue-as-an-order.md`<br>`backlog/tasks/task-2350 - qretire-retire-the-learning-code-and-archive-the-question-docs.md`<br>`backlog/tasks/task-2351 - noadvice-no-better-or-worse-line-and-no-Worth-making-advice.md` | - |
+| vaultmenu | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_identall.mjs`<br>`docs/ui-design-system.md` | - |
 | sessions | proposed | - | `docs/session-record.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
@@ -232,14 +234,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f6ed04875 12-05 18:19 `Merge agent/vaultmenu: Merge branch 'main' into vaultmenu` (vaultmenu)
+- 893a86d6f 12-05 18:18 `Merge branch 'main' into vaultmenu` (-)
+- b9244491e 12-05 18:17 `Merge agent/questionsreview: Merge branch 'main' into questionsreview` (questionsreview)
+- 88d856562 12-05 18:16 `Merge branch 'main' into questionsreview` (-)
+- e38697109 12-05 18:06 `Merge remote-tracking branch 'origin/main' into agent/vaultmenu` (-)
+- 82bf3d396 12-05 18:04 `Merge branch 'main' into questionsreview` (-)
 - e59bce170 12-05 17:56 `Merge agent/andystage: andystage: probe doc Sorceress new arm, card text after dropping the duplicate density rule` (andystage)
 - e6c36cb57 12-05 17:52 `Merge remote-tracking branch 'origin/main' into agent/andystage` (-)
 - 07dcb2948 12-05 17:48 `Merge origin/main into agent/andystage: take main's awayPoint density rule` (-)
 - 4afcf399c 12-05 17:45 `Merge agent/slotest: Merge branch 'main' into slotest` (slotest)
-- ac11f40e4 12-05 17:44 `Merge branch 'main' into slotest` (-)
-- 9c5a3f099 12-05 17:42 `Merge origin/main into agent/slotest` (-)
-- 8276fb262 12-05 17:41 `Merge agent/viewerfps2: Merge remote-tracking branch 'origin/main' into agent/viewerfps2` (viewerfps2)
-- 1cd5772cc 12-05 17:37 `Merge remote-tracking branch 'origin/main' into agent/viewerfps2` (-)
-- bb48ef028 12-05 17:32 `Merge origin/main into agent/slotest` (-)
-- 5d0543fb8 12-05 17:24 `Merge agent/kolbotlane2: Merge branch 'main' into kolbotlane2` (kolbotlane2)
 <!-- statusgen:end -->
