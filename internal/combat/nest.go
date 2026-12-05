@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/gclock"
 	"d2lod-bot/internal/input"
 )
 
@@ -69,7 +70,7 @@ func (f *Fighter) evadeBounded(ctx context.Context, from, to input.Point) error 
 // end of the step, not an error.
 func (f *Fighter) boundedMove(ctx context.Context, to input.Point) error {
 	step := time.Duration(max(f.tune().CrowdStepSec, 1)) * time.Second
-	wctx, cancel := context.WithTimeout(input.WithNoYield(ctx), step)
+	wctx, cancel := gclock.WithTimeout(input.WithNoYield(ctx), step)
 	defer cancel()
 	err := f.move(wctx, to)
 	if err != nil && ctx.Err() == nil && wctx.Err() != nil {
