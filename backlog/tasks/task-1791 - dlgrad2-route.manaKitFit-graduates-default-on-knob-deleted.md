@@ -1,10 +1,11 @@
 ---
 id: TASK-1791
 title: 'dlgrad2: route.manaKitFit graduates default-on, knob deleted'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T04:03:00Z'
+updated_date: '2026-12-05T04:49:00Z'
 labels:
   - bot
   - chore
