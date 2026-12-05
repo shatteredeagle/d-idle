@@ -19,14 +19,14 @@ func TestFarmBandShipped(t *testing.T) {
 }
 
 // Table over clvl 12 to 30 for the default Sorceress and the Paladin: every level is held by some band, the caster
-// leaves the five weak Act 1 fields at 13 for the Catacombs (the measured fix), and Tal Rasha needs the Summoner.
+// leaves the five weak Act 1 fields at 13 for the Catacombs (the measured fix) and a gold errand only while gold is short.
 func TestFarmBandPickTwoClasses(t *testing.T) {
 	f, err := LoadFarmBand()
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, class := range []string{"sorceress", "paladin"} {
-		for l := 12; l <= 26; l++ {
+		for l := 12; l <= 21; l++ {
 			b, ok, err := f.Pick("normal", class, l, nil, false)
 			if err != nil || !ok {
 				t.Fatalf("%s clvl %d: ok=%v err=%v", class, l, ok, err)
@@ -44,14 +44,6 @@ func TestFarmBandPickTwoClasses(t *testing.T) {
 	}
 	if b, _, _ := f.Pick("normal", "paladin", 13, nil, false); b.ID != "catacombs" {
 		t.Errorf("paladin clvl 13: %s", b.ID)
-	}
-	b, _, _ := f.Pick("normal", "sorceress", 26, nil, false)
-	if b.ID == "tal_rasha_tombs" {
-		t.Error("tal rasha picked without summoner_done")
-	}
-	b, _, _ = f.Pick("normal", "sorceress", 26, map[string]bool{"summoner_done": true}, false)
-	if b.ID != "tal_rasha_tombs" {
-		t.Errorf("with the summoner done at 26: %s", b.ID)
 	}
 	if b, _, _ := f.Pick("normal", "sorceress", 8, nil, true); !b.LowGold {
 		t.Errorf("low gold at 8: %s, want the gold errand", b.ID)

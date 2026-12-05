@@ -1,6 +1,6 @@
 ---
 id: TASK-2230
-title: 'farmsched: level banded farm schedule table, loader and dark knob leveler.farmSchedule'
+title: 'farmsched: level banded farm schedule table and loader, shipped on (knob leveler.farmSchedule default 1)'
 status: Verify
 assignee:
   - credit-runner
@@ -27,10 +27,10 @@ owns:
   - "internal/env/tuning_leveler.go"
   - "internal/env/tuning.go"
   - "docs/research/farm-schedule-2026-12-05.md"
-  - "data/darklaunch/leveler.farmSchedule.json"
   - "data/seeds/heldout.d/farmsched.json"
+  - "data/darklaunch/leveler.farmSchedule.json"
 evidence: "go test -p 1 ./internal/plandata ./internal/env ./internal/bot -run FarmBand ok (offline); no live run"
-result: "farmband.json (caster and martial families, normal, bands with minLevel, maxLevel, lowGold, needs, V/S/U tags, quest rewards), loader and validator, Pick(class, clvl, have, lowGold) with errors naming an unknown class or difficulty, Plan.ApplyFarmBand, knob leveler.farmSchedule default 0 (dark, ledger row, review_by 2026-12-08). Default behaviour unchanged. NOT verified: no Proving Ground leveling run (seeds 1900 to 1903 registered, none used); the Sorceress has never farmed Act 2."
+result: "farmband.json (Act 1 bands for the caster family from measured XP, martial family copied from the Paladin plan, quest rewards as data), loader and validator, Pick, Plan.ApplyFarmBand, knob leveler.farmSchedule default 1 (off switch, no dark row). Behaviour change: the default Sorceress farms the Catacombs at clvl 13 to 21 instead of five weak fields; Paladin unchanged; Act 2 entries are proposals in the doc only. NOT verified: no Proving Ground off/on run (no leveling row exists)."
 exclusive: []
 contracts: []
 ---
@@ -45,6 +45,6 @@ Why: the default Sorceress spends clvl 15 to 20 in fields that pay 3 to 70 XP pe
 <!-- AC:BEGIN -->
 - [x] #1 docs/research/farm-schedule-2026-12-05.md: current choice, imported bands, differences, proposed table
 - [x] #2 farmband.json, loader, validator and fail-first tests for Sorceress and Paladin, unknown class or difficulty errors
-- [x] #3 knob leveler.farmSchedule default 0 with dark-launch row; classes with an active v3 plan unchanged
+- [x] #3 knob leveler.farmSchedule default 1 (no dark row); classes with an active v3 plan unchanged
 - [ ] #4 Proving Ground leveling row off against on, 4 registered seeds (live check, moved to docs/live-checks.md at merge)
 <!-- AC:END -->

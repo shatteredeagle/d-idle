@@ -1,7 +1,7 @@
 {
  "schema": "farmband/1",
  "doc": "docs/research/farm-schedule-2026-12-05.md",
- "note": "Level banded farm schedule (card farmband, TASK-2041). Per difficulty, per class family, an ordered list of bands. A band holds the hero while minLevel <= clvl <= maxLevel (both inclusive); areas are in route order (first fresh one is open); needs names a flag the caller must hold (Tal Rasha's tombs: summoner_done); lowGold marks a gold errand run only while gold is short (Koolo's lowGoldRun idea, docs/research/priorart/other-bots-and-tools-2026-12-05.md 3.2). Our measured kill XP per area (internal/levelplan/areaxp.csv, V game.exe room population, I time model) beats any imported band: where Koolo or the guides differ, the doc says so. Shipped OFF behind knob leveler.farmSchedule; classes whose v3 level plan is active keep it (the schedule never overrides one).",
+ "note": "Level banded farm schedule (card farmband, TASK-2041). Per difficulty, per class family, an ordered list of bands. A band holds the hero while minLevel <= clvl <= maxLevel (both inclusive); areas are in route order (first fresh one is open); needs names a flag the caller must hold (Tal Rasha's tombs: summoner_done); lowGold marks a gold errand run only while gold is short (Koolo's lowGoldRun idea, docs/research/priorart/other-bots-and-tools-2026-12-05.md 3.2). Our measured kill XP per area (internal/levelplan/areaxp.csv, V game.exe room population, I time model) beats any imported band: where Koolo or the guides differ, the doc says so. Act 1 bands only (the part backed by measured XP); Act 2 entries are proposals in the doc. A class with no level plan keeps its shipped Act 2 and later rows; classes whose v3 level plan is active keep it (the schedule never overrides one).",
  "families": {
   "caster": [
    "sorceress",
@@ -95,56 +95,6 @@
       "maxLevel": 21,
       "tag": "V",
       "why": "Catacombs 3 and 2 paid about 600 XP/min at clvl 15-20 in the lab logs and the Burial Grounds, Stony Field, Black Marsh, Dark Wood and Cold Plains paid 3 to 70 (act1-leveling-curve 3.2); Act 1 pays nothing after 21. This replaces those five fields for clvl 13 to 21; the shipped caster rows keep them, which is the measured slowdown"
-     },
-     {
-      "id": "rocky_dry_hills",
-      "areas": [
-       41,
-       42
-      ],
-      "minLevel": 18,
-      "maxLevel": 24,
-      "tag": "S",
-      "why": "Act 2 bridge after Andariel; the caster gate is 18 with the Fire Ball table (curve doc 6); entry 18 and not 16 because no run exists for a caster in Act 2 (U)"
-     },
-     {
-      "id": "far_oasis",
-      "areas": [
-       43
-      ],
-      "minLevel": 18,
-      "maxLevel": 25,
-      "tag": "V",
-      "why": "2,412 XP/min at clvl 12 to 16, open field (areaxp)"
-     },
-     {
-      "id": "lost_city",
-      "areas": [
-       44
-      ],
-      "minLevel": 20,
-      "maxLevel": 26,
-      "tag": "V",
-      "why": "3,147 XP/min at clvl 16 and beyond (table is flat past 16, U beyond), the best open Act 2 field"
-     },
-     {
-      "id": "tal_rasha_tombs",
-      "areas": [
-       72,
-       66,
-       67,
-       68,
-       69,
-       70,
-       71
-      ],
-      "minLevel": 22,
-      "maxLevel": 30,
-      "needs": [
-       "summoner_done"
-      ],
-      "tag": "V",
-      "why": "2,400 to 3,266 XP/min at clvl 16-22 and monster levels 19-23 hold the XP longer than Lost City (level 17); Koolo runs them to clvl 23, ours to 30 because the tombs keep paying (U past 25). Needs the Canyon, which opens with the Summoner"
      }
     ]
    },
@@ -360,6 +310,12 @@
     "reward": "+5 stat points",
     "tag": "R (quest-points.json), Act 3; area S (Ruined Temple)"
    }
+  ]
+ },
+ "keepShipped": {
+  "note": "area ids of shipped progression rows kept next to the bands (Den of Evil: the journey's quest stop)",
+  "areas": [
+   8
   ]
  }
 }

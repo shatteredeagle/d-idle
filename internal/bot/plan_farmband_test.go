@@ -36,9 +36,19 @@ func TestApplyFarmBandTwoClasses(t *testing.T) {
 	if _, ok := on.ClassSteps["normal"]["sorceress"]; !ok {
 		t.Fatal("no sorceress steps applied")
 	}
+	// Act 1 comes only from the bands; Act 2 and later rows stay as shipped.
+	late := 0
 	for _, s := range on.ClassSteps["normal"]["sorceress"] {
-		if s.Area >= 66 && s.Area <= 72 {
-			t.Fatalf("Tal Rasha step %d applied without its summoner flag", s.Area)
+		if on.Areas[s.Area].Act > 1 {
+			late++
+		} else if s.Area == 17 || s.Area == 18 {
+			t.Fatalf("shipped Act 1 step %d kept next to the bands", s.Area)
 		}
+	}
+	if late == 0 {
+		t.Fatal("no Act 2 rows kept")
+	}
+	if got, ok := on.Pick("normal", 24, o); !ok || on.Areas[got.Area].Act < 2 {
+		t.Fatalf("sorceress clvl 24: %+v ok=%v", got, ok)
 	}
 }

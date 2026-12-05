@@ -43,6 +43,10 @@ type FarmBand struct {
 	Families     map[string][]string               `json:"families"`
 	Difficulties map[string]map[string]familyBands `json:"difficulties"`
 	QuestRewards map[string][]QuestReward          `json:"quest_rewards"`
+	KeepShipped  struct {
+		Note  string `json:"note"`
+		Areas []int  `json:"areas"`
+	} `json:"keepShipped"`
 }
 
 // LoadFarmBand reads the embedded farmband.json and validates it.
