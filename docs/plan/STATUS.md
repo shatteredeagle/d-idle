@@ -122,6 +122,8 @@
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
+| bossdrink | in-progress | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/drinkline_test.go`<br>`internal/env/tuning_boss.go`<br>`cmd/d2bot/boss.go`<br>`docs/knobs.md`<br>`data/seeds/heldout.json`<br>`docs/probes/drink-thresholds-2026-12-05.md` | - |
+| antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | proposed | - | `docs/probes/ready-audit.md` | - |
@@ -216,14 +218,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- eb0bff11a 12-05 13:09 `Merge agent/neoincident: Merge remote-tracking branch 'origin/main' into agent/neoincident` (neoincident)
-- 95ce916cf 12-05 13:06 `Merge remote-tracking branch 'origin/main' into agent/neoincident` (-)
-- 3da8c5d92 12-05 13:06 `Merge agent/act2matrix: Merge branch 'main' into act2matrix` (act2matrix)
-- cbe10c438 12-05 13:05 `Merge branch 'main' into act2matrix` (-)
-- e83404f8a 12-05 13:02 `Merge remote-tracking branch 'origin/main' into agent/act2matrix` (-)
-- f6d756d70 12-05 13:01 `Merge agent/livefeed2: Merge remote-tracking branch 'origin/main' into agent/livefeed2` (livefeed2)
-- 1cee72299 12-05 12:59 `Merge remote-tracking branch 'origin/main' into agent/livefeed2` (-)
-- 86914f908 12-05 12:57 `Merge agent/d2denvfix: Merge remote-tracking branch 'origin/main' into agent/d2denvfix` (d2denvfix)
-- 81a50032e 12-05 12:55 `Merge remote-tracking branch 'origin/main' into agent/d2denvfix` (-)
-- 9ac17a14f 12-05 12:55 `Merge agent/cardfix1806: cardfix1806: fill the controls line of the vaultnowhere card` (cardfix1806)
+- dd875ad15 12-05 14:21 `Merge agent/nestfight: Merge branch 'main' into nestfight` (nestfight)
+- 53364265f 12-05 14:19 `Merge branch 'main' into nestfight` (-)
+- a1d16dbd2 12-05 14:18 `Merge agent/ciflow: Merge main into ciflow` (ciflow)
+- 6bf554c0a 12-05 14:17 `Merge main into nestfight (heldout.json: keep both)` (-)
+- 4f352cb96 12-05 14:15 `Merge main into ciflow` (-)
+- 3b5238d53 12-05 14:00 `Merge agent/cardfix2020: Merge branch 'main' into priorartkolbot` (cardfix2020)
+- 7946747d3 12-05 13:59 `Merge branch 'main' into priorartkolbot` (-)
+- dbd5e1073 12-05 13:53 `Merge agent/bossdrink: Merge branch 'main' into bossdrink` (bossdrink)
+- 032f967c6 12-05 13:52 `Merge branch 'main' into bossdrink` (-)
+- 833c7f694 12-05 13:52 `Merge agent/priorartcommunity: Merge branch 'main' into priorartcommunity` (priorartcommunity)
 <!-- statusgen:end -->

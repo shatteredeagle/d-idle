@@ -410,6 +410,11 @@ func (n *Navigator) walk(ctx context.Context, tgt func(*obs) (input.Point, float
 			}
 			n.log.Info("nav stuck", "pos", o.pos, "wp", wp, "rung", w.rung)
 			full = nil // the ladder acts on the world: the next look is a full one
+			if input.NoYield(ctx) {
+				// a bounded walk (a crowd retreat step, card nestfight) never hands over to a fight and never climbs the
+				// ladder: the caller counts the failed step and fights in place
+				return fmt.Errorf("%w at %v going to %v (bounded walk)", ErrStuck, o.pos, goal)
+			}
 			if done, err := n.stuckFight(ctx, o, &w); err != nil {
 				return err
 			} else if done {
