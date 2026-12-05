@@ -8,12 +8,17 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
 	"text/tabwriter"
 	"time"
 
+	"d2lod-bot/internal/combat"
+	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/d2dctl"
+	"d2lod-bot/internal/leveler"
 	"d2lod-bot/internal/scenario"
 )
 
@@ -82,6 +87,10 @@ type arenaParams struct {
 	Knobs map[string]float64 `json:"knobs,omitempty"`
 	// Rings is "" (knob untouched), "on" or "off": knob boss.holdRings (the stairs-room ring clear of the encounter row).
 	Rings string `json:"rings,omitempty"`
+	// Needs are the d2d capabilities the cell's scenario declares (scenario.Needs). arenaBuild fills read.minions for a hero whose
+	// combat profile has a minions or necro block (card necroneeds): without it the bot's census is blind on d2d, the golem is
+	// recast every tick and Corpse Explosion never fires (V docs/probes/necro-summons-2026-12-01.md).
+	Needs []string `json:"needs,omitempty"`
 }
 
 // arenaGold is the faithful starting purse (see arenaParams.Gold). arenaHealing is the gate's healing potion count
@@ -299,6 +308,9 @@ func arenaBuild(b arenaBoss, class string, seed int64, attempts int, axis string
 				return arenaPlan{}, nil, fmt.Errorf("bossarena: cell %s: gear tier %s has no %s item: the arena hero must be dressed", id, label, slot)
 			}
 		}
+		if p.Needs, err = arenaNeeds(class, p.Build); err != nil {
+			return arenaPlan{}, nil, fmt.Errorf("bossarena: cell %s: %w", id, err)
+		}
 		p.KitHP1 = max(0, arenaHealing-countCode(splitList(p.Belt), "hp1")-kitCount(tier, "hp1"))
 		s := arenaScenario(b, class, seed, id, p, hasRetreat)
 		if err := s.Validate(); err != nil {
@@ -373,7 +385,7 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 	}
 	return scenario.Scenario{
 		ID: id, Title: fmt.Sprintf("Boss arena: %s %s clvl %d, gear %s, %s, retreat %v", b.Name, class, p.Level, p.Gear, merc, p.Retreat),
-		Kind: scenario.KindBehaviour, Tier: scenario.TierNightly, Build: "lab",
+		Kind: scenario.KindBehaviour, Tier: scenario.TierNightly, Build: "lab", Needs: slices.Clone(p.Needs),
 		Pre:     pre,
 		Trigger: scenario.Trigger{Goals: goal, Driver: scenario.DriverBoardTaps, TapQuest: "sisters_to_the_slaughter", TapTry: true, TapChunks: []string{strings.ToLower(b.Name)}, Knobs: knobs, Build: p.Build},
 		Budget:  scenario.Budget{VirtualMin: float64(cmpOr(int(p.Budget), 20))},
@@ -386,6 +398,39 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 			{Kind: scenario.ANoWrites},
 		},
 	}
+}
+
+// arenaNeeds is the capability list of a hero's cell: read.minions when the combat profile the leveler table names (table ""
+// = the class default table) has a minions or necro block. Decided from the profile data, not the class name; an unknown
+// class, table or profile is an error that names it (never a silent default).
+func arenaNeeds(class, table string) ([]string, error) {
+	if table == "" {
+		if table = leveler.DefaultBuildName(class); table == "" {
+			return nil, fmt.Errorf("no default table for class %q", class)
+		}
+	}
+	cls := d2.Class(-1)
+	for c := d2.Amazon; c <= d2.Assassin; c++ {
+		if strings.EqualFold(c.String(), class) {
+			cls = c
+		}
+	}
+	if cls < 0 {
+		return nil, fmt.Errorf("unknown class %q", class)
+	}
+	// a table with no combat key fights with the class default profile (LookupProfile "")
+	bd, err := leveler.LoadBuild(table, "")
+	if err != nil {
+		return nil, fmt.Errorf("class %q: %w", class, err)
+	}
+	pr, err := combat.LookupProfile(cls, combat.Build(bd.Combat))
+	if err != nil {
+		return nil, fmt.Errorf("table %q: %w", table, err)
+	}
+	if pr.Necro != nil || pr.Minions != nil {
+		return []string{d2dctl.CapReadMinions}, nil
+	}
+	return nil, nil
 }
 
 func tierHasSlot(t scenario.GearTier, slot string) bool {

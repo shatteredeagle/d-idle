@@ -1,7 +1,7 @@
 ---
 id: TASK-1713
 title: 'necroneeds: arena and boss rows for summoner classes declare read.minions'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-04T22:00:00Z'
@@ -13,14 +13,14 @@ dependencies: []
 priority: medium
 ordinal: 749000
 card: "necroneeds"
-branch: agent/necroready2
+branch: agent/necroready3
 lane: later
 verified: U
 owns:
   - "cmd/d2scenario/bossarena.go"
   - "cmd/d2scenario/bossarena_test.go"
 evidence: docs/research/necromancer-readiness-2026-12.md
-result: "NOT DONE: the edit of cmd/d2scenario/bossarena.go (arenaNeeds: read.minions when the profile has a necro or minions block, decided from the profile) was refused by the permission layer because the brief says not to touch that file while palexp works on it. Written design: arenaParams.Needs filled in arenaBuild from leveler.TableCombat + combat.Profiles, scenario Needs. Blocks every Necromancer arena cell (blind census)."
+result: "arenaNeeds adds read.minions from the profile (necro or minions block) to generated arena rows; two-class test TestArenaNeedsReadMinions (Necromancer both tables yes, Paladin and Sorceress no). Offline only, not verified live."
 exclusive: []
 contracts: []
 ---
@@ -33,6 +33,6 @@ Why: without the `read.minions` need the bot census is blind on d2d, the golem i
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 arenaScenario adds needs read.minions when the hero profile has a minions or necro block, and not for the Paladin or Sorceress (two-class test)
+- [x] #1 arenaScenario adds needs read.minions when the hero profile has a minions or necro block, and not for the Paladin or Sorceress (two-class test)
 - [ ] #2 go test ./cmd/d2scenario -run BossArena -p 1 passes; d2scenario bossarena plan -class Necromancer prints the need in the plan once the tier card is merged
 <!-- AC:END -->
