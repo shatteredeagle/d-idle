@@ -84,6 +84,12 @@ type Encounter struct {
 	CrowdRetreatPct int `json:"crowdRetreatPct,omitempty"`
 	ClearSliceMs    int `json:"clearSliceMs,omitempty"`
 	MaxTopUps       int `json:"maxTopUps,omitempty"`
+	// PullHoldMs is the short hold at the stage point before the pull (card andystage, idea from the Rush script of the Kolbot family, a
+	// 3 s hold with a wide clear): with the portal open and the crowd cleared, anything that followed the hero to the stage point is
+	// killed there for this long, so the boss is looked for with an empty room behind the hero. 0 = no hold. PullHoldRadius is the clear
+	// radius (subtiles around the stage point) and is required when the hold is set. Opts.PullHold (knob boss.pullHold) switches it.
+	PullHoldMs     int `json:"pullHoldMs,omitempty"`
+	PullHoldRadius int `json:"pullHoldRadius,omitempty"`
 }
 
 // retreatLine is the life percent under which the hero retreats now: the row's line, raised to the crowd line while a crowd
@@ -188,6 +194,9 @@ func (e Encounter) Validate() error {
 	}
 	if e.CrowdRetreatPct < 0 || e.CrowdRetreatPct > 100 || e.CrowdN < 0 || e.MaxTopUps < 0 || e.ClearSliceMs < 0 {
 		return fmt.Errorf("encounter %s: crowd fields out of range", e.Boss)
+	}
+	if e.PullHoldMs < 0 || e.PullHoldMs > 0 && e.PullHoldRadius <= 0 || e.PullHoldRadius < 0 {
+		return fmt.Errorf("encounter %s: pullHoldMs %d needs pullHoldRadius > 0 (have %d)", e.Boss, e.PullHoldMs, e.PullHoldRadius)
 	}
 	if e.PullMinPct < 0 || e.PullMinPct > 100 {
 		return fmt.Errorf("encounter %s: pullMinPct %d (want 0 to 100)", e.Boss, e.PullMinPct)
