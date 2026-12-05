@@ -10,7 +10,6 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 |---|---|---|---|---|
 | quests.stepExec | enabled | 2026-11-26 | 2026-12-03 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
 | merc.rehireRatio | dark | 2026-12-02 | 2026-12-05 | go test ./internal/merc ./internal/town green; a hire actor that waits for the hire line (not the Resurrect line) is wired and shown in a sandbox run; sandbox Sorceress run at clvl 14+: fewer merc revive lines, new merc: hired lines priced 285 to 442, no death-spiral, writes after start: 0 |
-| boss.retreat | dark | 2026-12-03 | 2026-12-06 | arena sweep kill rate with retreat on >= off and no safety cancels while staged |
 | bot.savePointCapMin | dark | 2026-12-03 | 2026-12-06 | Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0. |
 | bot.savePointInPlace | dark | 2026-12-03 | 2026-12-06 | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
 | bot.savePointRiskPct | dark | 2026-12-03 | 2026-12-06 | Same arm as bot.savePointCapMin. |
@@ -28,7 +27,8 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | town.identifyTome | by_design | 2026-11-15 | 2026-12-09 | None: permanent player option |
 | town.plan | enabled | 2026-11-20 | 2026-12-09 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
 | items.advisor | enabled | 2026-11-27 | 2026-12-11 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
-| loot.rulesEngine | dark | 2026-11-14 | 2026-12-12 | stage 2: tidy stash/drop decisions replay differential then a 2 h flip window |
+| loot.rulesEngine | enabled | 2026-11-14 | 2026-12-12 | stage 2: tidy stash/drop decisions replay differential then a 2 h flip window |
+| boss.retreat | by_design | 2026-12-03 | 2026-12-31 | None: knob 1 is a lab and arena lever (the Boss Testing Ground retreat axis), not a pending default; a class row goes on by editing its onByDefault in data. |
 
 ## Milestones
 
@@ -36,13 +36,13 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 286 | 122 | 2 | 3 | 79 | 0 | 80 | 43% | 2026-12-05 | 184 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
-| m-6 Combat loadout | 57 | 33 | 2 | 1 | 3 | 0 | 18 | 58% | 2026-12-05 | 71 | TASK-1714 necroarena, TASK-1658 sorcstatic, TASK-1661 respecdriver |
-| m-10 Backlog and merge tooling | 28 | 25 | 0 | 0 | 3 | 0 | 0 | 89% | 2026-12-05 | 0 | - |
-| m-15 Town and economy | 61 | 49 | 0 | 0 | 3 | 0 | 5 | 80% | 2026-12-05 | 17 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| (none) no milestone | 305 | 122 | 6 | 3 | 84 | 0 | 90 | 40% | 2026-12-05 | 188 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| m-6 Combat loadout | 57 | 33 | 2 | 1 | 4 | 0 | 17 | 58% | 2026-12-05 | 69 | TASK-1714 necroarena, TASK-1658 sorcstatic, TASK-1661 respecdriver |
+| m-10 Backlog and merge tooling | 29 | 25 | 0 | 0 | 4 | 0 | 0 | 86% | 2026-12-05 | 0 | - |
+| m-15 Town and economy | 63 | 49 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-05 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 115 | 107 | 0 | 0 | 4 | 0 | 3 | 93% | 2026-12-05 | 9 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
 | m-21 Bot core and arbiter | 146 | 123 | 2 | 0 | 8 | 0 | 10 | 84% | 2026-12-05 | 29 | TASK-2021 bossdrink, TASK-2024 antidotestack, TASK-973 arbmig |
-| m-23 Lab ops and tooling | 20 | 17 | 0 | 0 | 0 | 0 | 3 | 85% | 2026-12-05 | 5 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-1812 wintestsci |
+| m-23 Lab ops and tooling | 20 | 17 | 1 | 0 | 0 | 0 | 2 | 85% | 2026-12-05 | 4 | TASK-1812 wintestsci, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 67 | 59 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-05 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-25 Fidelity gates | 25 | 16 | 0 | 0 | 1 | 0 | 1 | 64% | 2026-12-05 | 7 | TASK-216 ready-audit |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
