@@ -108,6 +108,19 @@ func glyph(icon: String, badge: Bool) -> NSImage {
     return img
 }
 
+// MARK: a trace for drills: DIDLE_MENUBAR_TRACE=FILE appends what the item looks like (nothing is written otherwise)
+
+func trace(_ line: String, _ item: NSStatusItem? = nil) {
+    guard let path = ProcessInfo.processInfo.environment["DIDLE_MENUBAR_TRACE"], !path.isEmpty else { return }
+    var l = "\(Date()) pid \(getpid()) \(line)"
+    if let b = item?.button, let w = b.window {
+        l += " frame \(w.frame) visible \(w.isVisible) screen \(w.screen != nil) template \(b.image?.isTemplate ?? false) tip \(b.toolTip ?? "")"
+    }
+    if let h = FileHandle(forWritingAtPath: path) ?? { FileManager.default.createFile(atPath: path, contents: nil); return FileHandle(forWritingAtPath: path) }() {
+        h.seekToEndOfFile(); h.write(Data((l + "\n").utf8)); h.closeFile()
+    }
+}
+
 // MARK: the app
 
 final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
@@ -126,8 +139,12 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         item.button?.image = glyph(icon: "idle", badge: false)
         item.button?.setAccessibilityLabel("d.idle")
         item.button?.toolTip = "d.idle"
+        trace("started", item)
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in self?.refresh() }
+        if ProcessInfo.processInfo.environment["DIDLE_MENUBAR_TRACE"] != nil {
+            Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in self?.pollClick() }
+        }
         signal(SIGTERM) { _ in exit(0) }
     }
 
@@ -162,6 +179,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func show(_ m: Model) {
         item.button?.image = glyph(icon: m.icon, badge: m.badge)
         item.button?.toolTip = m.tip
+        trace("model icon=\(m.icon) badge=\(m.badge) rows=\(m.items.map { $0.id.isEmpty ? "-" : $0.id + (($0.enabled) ? "+" : "!") + ($0.checked ? "*" : "") }.joined(separator: ","))", item)
         let ids = m.items.map { $0.id }
         if ids == shown && menu.items.count == ids.count {  // same rows: change them in place (also while the menu is open)
             for (row, it) in zip(menu.items, m.items) where !it.id.isEmpty { fill(row, it) }
@@ -187,8 +205,20 @@ final class Delegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if it.id == "status" { row.action = nil }  // the headline is text, not a button
     }
 
+    // Drill hook, only with DIDLE_MENUBAR_TRACE set: a file FILE.click holding an entry id acts as a click on that row, so a drill
+    // without Accessibility permission can run the same code path as a mouse click (and is the only way the file is read).
+    func pollClick() {
+        guard let path = ProcessInfo.processInfo.environment["DIDLE_MENUBAR_TRACE"], !path.isEmpty,
+              let raw = try? String(contentsOfFile: path + ".click", encoding: .utf8) else { return }
+        try? FileManager.default.removeItem(atPath: path + ".click")
+        if let row = menu.items.first(where: { ($0.representedObject as? String) == raw.trimmingCharacters(in: .whitespacesAndNewlines) }) {
+            if row.isEnabled { chosen(row) } else { trace("click on a disabled row ignored: \(raw)") }
+        }
+    }
+
     @objc func chosen(_ s: NSMenuItem) {
         guard let id = s.representedObject as? String else { return }
+        trace("chosen \(id)")
         if id == "hide" { NSApp.terminate(nil); return }  // only the icon; d.idle is not touched
         DispatchQueue.global(qos: .userInitiated).async {
             _ = runDidle(["tray", "do", id])
