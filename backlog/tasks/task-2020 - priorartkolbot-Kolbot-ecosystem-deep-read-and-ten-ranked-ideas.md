@@ -1,10 +1,11 @@
 ---
 id: TASK-2020
 title: 'priorartkolbot: Kolbot ecosystem deep read and ten ranked ideas'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-05T18:44:00Z'
 labels:
   - docs
   - research

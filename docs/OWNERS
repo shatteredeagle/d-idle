@@ -133,17 +133,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks/task-2020 - priorartkolbot-Kolbot-ecosystem-deep-read-and-ten-ranked-ideas.md  credit-runner  priorartkolbot
-backlog/tasks/task-2021 - bossdrink-boss-healing-potion-line.md  credit-runner  priorartkolbot
-backlog/tasks/task-2022 - potpack-pack-potion-stock-rows.md  credit-runner  priorartkolbot
-backlog/tasks/task-2023 - dangerscore-expected-damage-danger-score.md  credit-runner  priorartkolbot
-backlog/tasks/task-2024 - antidotestack-antidote-in-Normal-combat.md  credit-runner  priorartkolbot
-backlog/tasks/task-2025 - evademask-protected-retreat-walk.md  credit-runner  priorartkolbot
-backlog/tasks/task-2026 - awaydensity-step-away-by-density.md  credit-runner  priorartkolbot
-backlog/tasks/task-2027 - mercdrink-merc-potion-line-AB.md  credit-runner  priorartkolbot
-backlog/tasks/task-2028 - shrinewell-use-shrines-and-wells.md  credit-runner  priorartkolbot
-backlog/tasks/task-2029 - stagehold-Andariel-stage-tile-check.md  credit-runner  priorartkolbot
-backlog/tasks/task-2030 - escapecc-Howl-or-Terror-before-portal.md  credit-runner  priorartkolbot
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
@@ -289,7 +278,6 @@ docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
-docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md  credit-runner  priorartkolbot
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
