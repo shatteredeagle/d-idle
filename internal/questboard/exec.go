@@ -870,8 +870,14 @@ func parkCode(why string) string {
 	if strings.Contains(why, "nav: no exit to that level") {
 		return "no_exit"
 	}
+	if strings.Contains(why, CodeNavNoProgress+":") {
+		return CodeNavNoProgress
+	}
 	return "gave_up"
 }
+
+// ParkCode is parkCode for the bot's tests.
+func ParkCode(why string) string { return parkCode(why) }
 
 // sameTryMarks are the failure texts that say the world refused, not the hero: a navigation refusal that names its cause,
 // a level with no known exit to the next one (nav.ErrNoExit) and an NPC that is not in the reachable part of the level

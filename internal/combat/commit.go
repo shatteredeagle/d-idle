@@ -30,6 +30,30 @@ type commitState struct {
 	demoted  map[uint32]time.Time
 	requeues map[uint32]int
 	switches int
+	// swings counts the attacks at a unit whose life percentage did not fall. The count has to outlive one Clear call:
+	// a pack fight is called again every 2 to 3 s, and a per-call count never reached BlockedSwings (card navstall,
+	// docs/probes/nav-stall-2026-12-05.md: 120 s of Zeal at an Afflicted behind a wall, 2 swings per call).
+	swings map[uint32]swingMem
+}
+
+type swingMem struct{ n, life int }
+
+// swingsAt is the blocked-swing count of a unit that stands at this life percentage (0 once its life has fallen).
+func (c *commitState) swingsAt(id uint32, life int) int {
+	if m, ok := c.swings[id]; ok && m.life == life {
+		return m.n
+	}
+	return 0
+}
+
+// noteSwing adds one attack at a unit and returns the count.
+func (c *commitState) noteSwing(id uint32, life int) int {
+	if c.swings == nil {
+		c.swings = map[uint32]swingMem{}
+	}
+	n := c.swingsAt(id, life) + 1
+	c.swings[id] = swingMem{n: n, life: life}
+	return n
 }
 
 // RankOpts is the part of the class profile and the fight that RankWith reads.
