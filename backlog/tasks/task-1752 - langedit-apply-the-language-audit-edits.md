@@ -18,7 +18,6 @@ branch: agent/langedit
 lane: next
 verified: offline
 owns:
-  - "-"
   - "README.md"
   - "data/onboarding/en.json"
   - "docs/START-HERE.md"
@@ -45,7 +44,6 @@ owns:
   - "internal/watch/web/shell.js"
   - "internal/watch/web/update.js"
   - "internal/watch/web/vault.json"
-  - "langedit-apply-the-language-audit-edits.md"
   - "web/setup.js"
 evidence: "go test -p 1 of internal/watch, cmd/didleapp, cmd/didlebundle, internal/didleupdate and the other packages whose strings changed; grep -rn of every old string over tests, testdata, data and web files (offline)"
 result: "Commit 1: safe edits and the Windows status fix (player guide cites the 0.1.4 soak, hands-on checks pending). Commit 2: the answer-route wording in 11 UI files now says d.idle did not answer, reload the page; Nothing was changed dropped from characters.json messages where no change ran; welcome card and player guide opener reworded; gearjs_test and onboarding_dom.txt updated. go test -p 1 passes for internal/watch, internal/setup, internal/didleupdate, cmd/didleapp, cmd/didlebundle, cmd/d2dview. Not looked at in a browser."
