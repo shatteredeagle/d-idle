@@ -35,8 +35,8 @@ agent/*)
 *) echo "skip  cardstate, ownscheck (branch $branch is not agent/*)" ;;
 esac
 if [ $staged = 1 ]; then
-	run "leakcheck (staged)" go run ./cmd/leakcheck -mode fail -staged
+	run "leakcheck (staged)" tools/leakcheck.sh -mode fail -staged
 else
-	run "leakcheck (diff against $base)" go run ./cmd/leakcheck -mode fail -staged -range "$base..HEAD"
+	run "leakcheck (diff against $base)" tools/leakcheck.sh -mode fail -base "$base"
 fi
 exit $fail

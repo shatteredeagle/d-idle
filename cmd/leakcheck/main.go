@@ -4,6 +4,7 @@
 //	go run ./cmd/leakcheck                         # warn mode: report, exit 0
 //	go run ./cmd/leakcheck -mode fail              # exit 1 on any hit (switched on at go-live)
 //	go run ./cmd/leakcheck -staged                 # only files in the index; with -range A..B only files changed there
+//	go run ./cmd/leakcheck -base origin/main      # fast local mode: only files changed against the base (REF...HEAD, index, worktree)
 //	go run ./cmd/leakcheck -json | -list
 package main
 
@@ -126,6 +127,7 @@ func main() {
 	mode := flag.String("mode", "warn", "warn (report, exit 0) or fail (exit 1 on any hit)")
 	staged := flag.Bool("staged", false, "scan only changed files: the index, or the files changed in -range")
 	rng := flag.String("range", "", "with -staged: commit range A..B (a push)")
+	base := flag.String("base", "", "fast mode: scan only files changed against REF (REF...HEAD plus index and worktree); empty = full scan (the merge queue's)")
 	asJSON := flag.Bool("json", false, "JSON output")
 	list := flag.Bool("list", false, "list every hit, not only the counts")
 	allowPath := flag.String("allow", "docs/process/leakcheck-allow.txt", "allow list")
@@ -144,6 +146,8 @@ func main() {
 	root := top[0]
 	var files []string
 	switch {
+	case *base != "":
+		files, err = changedSince(root, *base)
 	case *staged && *rng != "" && !strings.HasPrefix(*rng, "0000000000"):
 		files, err = git("diff", "--name-only", "--diff-filter=d", *rng)
 	case *staged:
@@ -178,6 +182,30 @@ func main() {
 	if *mode == "fail" && rep.TotalHits > 0 {
 		os.Exit(1)
 	}
+}
+
+// changedSince lists the existing files that differ from base: committed on this branch (merge-base diff), staged, or
+// modified in the worktree. Deleted files are dropped.
+func changedSince(root, base string) ([]string, error) {
+	seen := map[string]bool{}
+	var out []string
+	for _, args := range [][]string{
+		{"-C", root, "diff", "--name-only", "--diff-filter=d", base + "...HEAD"},
+		{"-C", root, "diff", "--name-only", "--diff-filter=d", "--cached"},
+		{"-C", root, "diff", "--name-only", "--diff-filter=d"},
+	} {
+		l, err := git(args...)
+		if err != nil {
+			return nil, err
+		}
+		for _, f := range l {
+			if !seen[f] {
+				seen[f] = true
+				out = append(out, f)
+			}
+		}
+	}
+	return out, nil
 }
 
 // filterHand returns the hand-kept rules only.

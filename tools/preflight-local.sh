@@ -54,7 +54,7 @@ else
 fi
 
 # 3. the preflight gates
-step "leakcheck" go run ./cmd/leakcheck -mode fail
+step "leakcheck (changed files vs $base; the queue runs the full scan)" tools/leakcheck.sh -mode fail -base "$base"
 step "hygiene (tools/ci/check.sh --hygiene-only)" tools/ci/check.sh --hygiene-only
 # a bad card this branch does not touch is a WARN (as in the queue); one it changes fails
 step "backlog check" env CHECK_BASE="$base" python3 -I tools/backlog/check.py

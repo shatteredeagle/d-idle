@@ -1,0 +1,6 @@
+{"time":"2026-12-04T23:25:48.139481-05:00","level":"INFO","msg":"state","inst":"main","from":"idle","to":"resupplying","activity":"Returning to town"}
+{"time":"2026-12-04T23:25:50.204647-05:00","level":"INFO","msg":"final status","inst":"main","state":"stopped","activity":"Stopped","level":5,"area":"Rogue Encampment"}
+{"time":"2026-12-04T23:25:53.519568-05:00","level":"INFO","msg":"supervise: child ended, not restarting","inst":"main","code":0,"attempt":0}
+{"time":"2026-12-05T09:29:43.60599-05:00","level":"INFO","msg":"d2bot start","inst":"main","version":"0.1.4"}
+{"time":"2026-12-05T09:29:43.618302-05:00","level":"INFO","msg":"supervise: child started","inst":"main","pid":21001}
+{"time":"2026-12-05T09:32:53.833297-05:00","level":"INFO","msg":"state","inst":"main","from":"idle","to":"resupplying","activity":"Returning to town"}
