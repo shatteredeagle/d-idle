@@ -70,7 +70,16 @@
   "engagement": {
     "decided": "2026-12-04 (coordinator brief, card engagefix)",
     "track": "engagement-arena",
-    "seeds": [800, 801, 802, 803, 804, 805, 806, 807],
+    "seeds": [
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807
+    ],
     "build": "Paladin and Sorceress",
     "pass_rule": "NOT a pass/fail gate: direction evidence. Before and after arms of card engagefix on the same seeds, one factor (the bot commit); metrics: time to clear, kills per minute, fights ended with hostiles left, targets dropped, idle with hostiles.",
     "note": "Registered before any run. Arena rows are CHEATED/IMPOSSIBLE-setup (mechanics only, docs/process/boss-arena.md); nothing is tuned on these seeds; a rerun after a change is exploratory only.",
@@ -79,7 +88,16 @@
   },
   "boss_behaviour": {
     "decided": "2026-12-04 (coordinator brief, card bossbehaviour, committed before any measured run)",
-    "seeds": [600, 601, 602, 603, 604, 605, 606, 607],
+    "seeds": [
+      600,
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607
+    ],
     "track": "boss behaviour (arena, CHEATED setup, direction only)",
     "build": "Paladin clvl 14, T10 faithful kit (pack potions after the tier clear), merc on, Normal",
     "arms": "before: boss.behaviour 0; after: boss.behaviour 1; same binary, same seeds, boss.retreat default (the Paladin Andariel row is onByDefault), start in town with the board Start tap so the boss run runs",
@@ -88,7 +106,16 @@
   },
   "boss_behaviour_2": {
     "decided": "2026-12-04 (coordinator brief after the 0 of 8 measurement, card bossbehaviour, committed before any run)",
-    "seeds": [610, 611, 612, 613, 614, 615, 616, 617],
+    "seeds": [
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617
+    ],
     "track": "boss behaviour, stairs-room staging (arena, CHEATED setup, direction only)",
     "build": "Paladin clvl 14 and clvl 16, T10 faithful kit, merc on, Normal",
     "arms": "before: boss.behaviour 0; current: boss.behaviour 1 boss.holdRings 0 (as of aeee9f5ea); stairs: boss.behaviour 1 boss.holdRings 1; A/A: the before arm run twice on the same seeds (same-seed pairs share the map only, docs/research/seed-determinism-and-twin-2026-12-04.md)",
@@ -98,7 +125,16 @@
   "manakitfit": {
     "decided": "2026-12-04 (coordinator brief, committed before any run)",
     "track": "criteria",
-    "seeds": [930, 931, 932, 933, 934, 935, 936, 937],
+    "seeds": [
+      930,
+      931,
+      932,
+      933,
+      934,
+      935,
+      936,
+      937
+    ],
     "build": "Sorceress",
     "status": "done",
     "outcome": "criteria not met: the knob is inert in the task guard, see evidence",
@@ -108,7 +144,16 @@
   },
   "boss_behaviour_3": {
     "decided": "2026-12-04 (owner go, card palexp, committed before any measured run)",
-    "seeds": [620, 621, 622, 623, 624, 625, 626, 627],
+    "seeds": [
+      620,
+      621,
+      622,
+      623,
+      624,
+      625,
+      626,
+      627
+    ],
     "track": "Paladin damage experiment: skill and aura usage against Andariel (arena, CHEATED setup, direction only)",
     "build": "Paladin clvl 14, T10 faithful kit, merc on, Normal, arena mana fix of card palexp",
     "arms": "A baseline; A/A (A again, the noise); B no avoid Sacrifice; C Might pinned for bosses and Holy Fire only with 6 or more hostiles; D skill points moved to Sacrifice and Might (opt-in variant table); E = B+C+D if each helps or does not hurt. Same binary, same seeds, one factor per arm (docs/research/paladin-skill-usage-audit-2026-12-04.md section 7)",
@@ -117,7 +162,16 @@
   },
   "boss_behaviour_4": {
     "decided": "2026-12-04 (owner decision: fix the arena per-level life and rerun clvl 14 only; card palexp, committed before any run)",
-    "seeds": [640, 641, 642, 643, 644, 645, 646, 647],
+    "seeds": [
+      640,
+      641,
+      642,
+      643,
+      644,
+      645,
+      646,
+      647
+    ],
     "track": "properly built clvl 14 Paladin against Andariel (arena, CHEATED setup, direction only)",
     "build": "Paladin clvl 14, T10 faithful kit, merc on, Normal, arena max mana and max life of a played level-up",
     "arms": "A baseline (boss.behaviour default on main); A/A; C combat.holyFireMinMonsters 6; N boss.behaviour 0 (no staging)",
@@ -126,7 +180,16 @@
   },
   "boss_behaviour_5": {
     "decided": "2026-12-05 (owner decision: capability test, card palexp, committed before any run)",
-    "seeds": [650, 651, 652, 653, 654, 655, 656, 657],
+    "seeds": [
+      650,
+      651,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657
+    ],
     "track": "Andariel alone at Paladin clvl 14 (arena, field start, clear_spare: every other monster of the level killed by setup, CHEATED, mechanics and capability only)",
     "build": "Paladin clvl 14, T10 faithful kit, merc on, Normal, arena max mana and max life of a played level-up",
     "arms": "current main default behaviour; A/A on the same seeds",
@@ -135,7 +198,32 @@
   },
   "boss_behaviour_6": {
     "decided": "2026-12-05 (owner decision: level sweep with the crowd, card palexp, committed before any run)",
-    "seeds": [660, 661, 662, 663, 664, 665, 666, 667, 670, 671, 672, 673, 674, 675, 676, 677, 680, 681, 682, 683, 684, 685, 686, 687],
+    "seeds": [
+      660,
+      661,
+      662,
+      663,
+      664,
+      665,
+      666,
+      667,
+      670,
+      671,
+      672,
+      673,
+      674,
+      675,
+      676,
+      677,
+      680,
+      681,
+      682,
+      683,
+      684,
+      685,
+      686,
+      687
+    ],
     "track": "Paladin clvl 16 (660-667), 18 (670-677) and 20 (680-687) from town with the normal arena pack (arena, CHEATED setup, direction only)",
     "build": "Paladin, gear tier auto (highest tier at or below the level: T10 at 16, T18 at 18 and 20), merc on, Normal, arena max mana and life of a played level-up",
     "arms": "current main default behaviour, no opt-in arm",
@@ -210,8 +298,8 @@
       "hit_attrib_frames": 40,
       "min_segment_frames": 300,
       "missile_reach_subtiles": 12,
-    "missile_match_subtiles": 6,
-    "warmup_frames": 100,
+      "missile_match_subtiles": 6,
+      "warmup_frames": 100,
       "bolt_name_substr": [
         "poisonbolt"
       ]
@@ -655,5 +743,76 @@
     ],
     "table": "same as necro_compare_a, run a second time on fresh seeds at one level (A/A noise check)",
     "status": "registered, not run"
+  },
+  "paladin_gate_confirm": {
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-05 (owner, Paladin Andariel gate level; agent palgate)",
+    "registered": "2026-12-05, before any run of this card",
+    "state": "fresh (never used before; the register has no seed at or above 1300 before this entry)",
+    "judge": "the runner's result file per run (assert boss_killed, status, no_writes); no hand verdict",
+    "attempts": "one run per seed per cell; a replay of one seed is never counted twice; a VOID run is rerun unchanged on the same seed",
+    "merc": "on",
+    "retreat": "on (current main default per the Paladin row)",
+    "from_town": true,
+    "evidence": "docs/probes/paladin-gate-confirm-2026-12-05.md",
+    "status": "registered, not run",
+    "levels": [
+      18
+    ],
+    "gear": "T18 (arena default of -gear auto at clvl 18)",
+    "seeds": [
+      1400,
+      1401,
+      1402,
+      1403,
+      1404,
+      1405,
+      1406,
+      1407,
+      1408,
+      1409
+    ],
+    "pass_rule": "8 kills of 10 (release_rule yardstick) with the Clopper-Pearson 95 percent interval; arena CHEATED setup, direction and gate-level evidence only",
+    "track": "Paladin clvl 18, T18 kit, crowd, from town"
+  },
+  "paladin_gate_sep": {
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-05 (owner, Paladin Andariel gate level; agent palgate)",
+    "registered": "2026-12-05, before any run of this card",
+    "state": "fresh (never used before; the register has no seed at or above 1300 before this entry)",
+    "judge": "the runner's result file per run (assert boss_killed, status, no_writes); no hand verdict",
+    "attempts": "one run per seed per cell; a replay of one seed is never counted twice; a VOID run is rerun unchanged on the same seed",
+    "merc": "on",
+    "retreat": "on (current main default per the Paladin row)",
+    "from_town": true,
+    "evidence": "docs/probes/paladin-gate-confirm-2026-12-05.md",
+    "status": "registered, not run",
+    "levels": [
+      16,
+      18
+    ],
+    "seeds": [
+      1410,
+      1411,
+      1412,
+      1413,
+      1414,
+      1415,
+      1416,
+      1417,
+      1420,
+      1421,
+      1422,
+      1423,
+      1424,
+      1425,
+      1426,
+      1427
+    ],
+    "seed_split": "1410-1417 arm (a) clvl 16 with the T18 kit; 1420-1427 arm (b) clvl 18 with the T10 kit",
+    "pass_rule": "separation of level and gear: kills of 8 per arm with Clopper-Pearson 95 percent intervals; no gate claim from 8",
+    "track": "Paladin from town with the crowd: (a) clvl 16 T18, (b) clvl 18 T10"
   }
 }
