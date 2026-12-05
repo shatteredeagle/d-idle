@@ -1,7 +1,7 @@
 ---
 id: TASK-2024
 title: 'antidotestack: antidote drink on poison in ordinary Normal combat, and a probe of stacked antidote duration'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -13,14 +13,19 @@ dependencies: []
 priority: medium
 ordinal: 2024000
 card: "antidotestack"
-branch: agent/antidotestack
+branch: agent/bossdrink
 lane: later
 evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
 verified: U
+result: "stacking answered by reading the fork and the trace docs (duration adds 30 s per drink, resist +50 does not stack, each drink cures poison); Normal reactive drink exists behind dark knob combat.antidoteNormal (default 0) with a pure-function test, Hell unchanged; the live probe and the 0/2/6 arena arms did NOT run. Not verified live."
 owns:
   - "internal/combat/hard.go"
   - "internal/resource/hell.go"
-  - "docs/probes/antidotestack-2026-12.md"
+  - "internal/boss/preantidote_test.go"
+  - "internal/resource/hell_test.go"
+  - "internal/env/tuning_combat.go"
+  - "cmd/d2scenario/bossarena.go"
+  - "data/darklaunch/combat.antidoteNormal.json"
 exclusive: []
 contracts: []
 ---
@@ -34,5 +39,5 @@ Andariel is the poison boss and the clips lost 40 to 100 life to poison before t
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 probe on a throwaway hero: three antidotes in a row, read the state timer and poison resist twice, record the ledger line
-- [ ] #2 mem.Fake poisoned Normal hero drinks once per duration; the Hell test is unchanged
+- [x] #2 mem.Fake poisoned Normal hero drinks once per duration; the Hell test is unchanged
 <!-- AC:END -->

@@ -15,6 +15,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | bot.savePointInPlace | dark | 2026-12-03 | 2026-12-06 | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
 | bot.savePointRiskPct | dark | 2026-12-03 | 2026-12-06 | Same arm as bot.savePointCapMin. |
 | respec.driver | dark | 2026-12-04 | 2026-12-07 | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
+| combat.antidoteNormal | dark | 2026-12-05 | 2026-12-08 | a Normal soak where poison damage taken from non-boss monsters (Fallen, spiders, Dark Ones) is a measured loss and the drink lowers it with no potion shortage |
 | bot.arbiterControl | enabled | 2026-11-26 | 2026-12-09 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-09 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-09 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
@@ -39,7 +40,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-6 Combat loadout | 57 | 32 | 3 | 1 | 3 | 0 | 18 | 56% | 2026-12-05 | 71 | TASK-1714 necroarena, TASK-2120 kolbotskills, TASK-1658 sorcstatic |
 | m-15 Town and economy | 61 | 49 | 0 | 0 | 3 | 0 | 5 | 80% | 2026-12-05 | 17 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 115 | 107 | 0 | 0 | 4 | 0 | 3 | 93% | 2026-12-05 | 9 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
-| m-21 Bot core and arbiter | 146 | 123 | 0 | 0 | 8 | 0 | 12 | 84% | 2026-12-05 | 31 | TASK-973 arbmig, TASK-2021 bossdrink, TASK-2023 dangerscore |
+| m-21 Bot core and arbiter | 146 | 123 | 2 | 0 | 8 | 0 | 10 | 84% | 2026-12-05 | 29 | TASK-2021 bossdrink, TASK-2024 antidotestack, TASK-973 arbmig |
 | m-23 Lab ops and tooling | 20 | 17 | 0 | 0 | 0 | 0 | 3 | 85% | 2026-12-05 | 5 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-1812 wintestsci |
 | m-24 Research and reviews | 67 | 59 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-05 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-25 Fidelity gates | 25 | 16 | 0 | 0 | 1 | 0 | 1 | 64% | 2026-12-05 | 7 | TASK-216 ready-audit |

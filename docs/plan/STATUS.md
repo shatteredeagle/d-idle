@@ -122,6 +122,8 @@
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
+| bossdrink | in-progress | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/drinkline_test.go`<br>`internal/env/tuning_boss.go`<br>`cmd/d2bot/boss.go`<br>`docs/knobs.md`<br>`data/seeds/heldout.json`<br>`docs/probes/drink-thresholds-2026-12-05.md` | - |
+| antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | kolbotskills | in-progress | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/classdata.go`<br>`internal/combat/fighter.go`<br>`internal/combat/minions.go`<br>`internal/combat/necro.go`<br>`internal/combat/recast.go`<br>`internal/combat/recast_test.go`<br>`internal/combat/summoncurve_test.go`<br>`internal/combat/kolbotskills_test.go`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/combat/profileid_test.go`<br>`internal/combat/profileskills_test.go`<br>`docs/research/kolbot-skill-matrix-2026-12-05.md`<br>`backlog/tasks/task-2121 - kolbotbuffs-buff-recast-margin-best-armor-by-level-wear-check-absorb-threshold.md`<br>`backlog/tasks/task-2122 - kolbotsorccaps-capability-driver-flips-for-the-Sorceress-scaffold-Hydra-Thunder-Storm.md`<br>`backlog/tasks/task-2123 - kolbotsorcmeasure-arena-runs-Meteor-lead-Nova-immune-fallback-order-Static-Field-mana-guard.md`<br>`backlog/tasks/task-2124 - kolbotpaladin-doll-avoidance-Holy-Bolt-filter-travel-aura-Redemption-condition-Vengeance.md`<br>`backlog/tasks/task-2125 - kolbotbarbmarks-Howl-Battle-Cry-War-Cry-Taunt-Find-Item-Double-Throw-side-loop-decision.md`<br>`backlog/tasks/task-2126 - kolbotamazon-Plague-Javelin-strike-skills-Jab-trigger-Fend-decoy-census-Inner-Sight-and-Slow-Missiles.md`<br>`backlog/tasks/task-2127 - kolbotassassin-martial-arts-rules-Venom-Blade-Shield-Mind-Blast-Dragon-Flight-row.md`<br>`backlog/tasks/task-2128 - kolbotdruid-Volcano-Armageddon-Hurricane-drivers-vines-Tornado-jitter-animal-counts.md`<br>`backlog/tasks/task-2129 - kolbotnecro-scareable-test-curse-ladder-by-boss-kind-Corpse-Explosion-radius-army-rule-Bone-Prison.md`<br>`backlog/tasks/task-2130 - kolbotrecast-enable-recast-rows-on-poisonnova-and-javelin-behind-a-knob.md`<br>`backlog/tasks/task-2131 - kolbotranges-measure-real-reach-for-the-40-differing-skill-ranges.md` | - |
@@ -217,14 +219,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dbd5e1073 12-05 13:53 `Merge agent/bossdrink: Merge branch 'main' into bossdrink` (bossdrink)
+- 032f967c6 12-05 13:52 `Merge branch 'main' into bossdrink` (-)
 - 833c7f694 12-05 13:52 `Merge agent/priorartcommunity: Merge branch 'main' into priorartcommunity` (priorartcommunity)
 - 16d6f0431 12-05 13:50 `Merge branch 'main' into priorartcommunity` (-)
 - 58aa9f7fa 12-05 13:45 `Merge agent/skillscaffold: Merge branch 'main' into kolbotskills` (skillscaffold)
+- ae27394d9 12-05 13:44 `Merge origin/main into bossdrink (keep our cards)` (-)
 - f7a156a90 12-05 13:44 `Merge branch 'main' into kolbotskills` (-)
 - 21f2c13c1 12-05 13:41 `Merge remote-tracking branch 'origin/main' into agent/priorartcommunity` (-)
 - 8d48a1e48 12-05 13:39 `Merge origin/main into agent/skillscaffold` (-)
 - 975317e98 12-05 13:30 `Merge agent/priorartengine: Merge branch 'main' into priorartengine` (priorartengine)
-- 315cb9ad0 12-05 13:30 `Merge agent/priorartkolbot: Merge branch 'main' into priorartkolbot` (priorartkolbot)
-- 7f1814166 12-05 13:28 `Merge branch 'main' into priorartengine` (-)
-- e8ea86187 12-05 13:28 `Merge branch 'main' into priorartkolbot` (-)
 <!-- statusgen:end -->
