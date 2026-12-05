@@ -34,5 +34,5 @@ Why: without the `read.minions` need the bot census is blind on d2d, the golem i
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 arenaScenario adds needs read.minions when the hero profile has a minions or necro block, and not for the Paladin or Sorceress (two-class test)
-- [ ] #2 go test ./cmd/d2scenario -run BossArena -p 1 passes; d2scenario bossarena plan -class Necromancer prints the need in the plan once the tier card is merged
+- [x] #2 go test ./cmd/d2scenario -run BossArena -p 1 passes; d2scenario bossarena plan -class Necromancer prints the need in the plan once the tier card is merged
 <!-- AC:END -->

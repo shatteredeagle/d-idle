@@ -16,13 +16,18 @@ Done after the palexp merge: `arenaNeeds` puts `read.minions` on every cell whos
 ## Method (V, M4 Mac lab, lab engine d7e6d7769, accelerated lockstep, runner-judged, writes after start 0 on every run)
 `d2scenario bossarena plan -class Necromancer -axis level -values L -build TABLE -gear auto -merc on -retreat on -belt hp1,hp1,mp1,mp1 -from-town -budget 45 -seeds S`; one job per table and level, one attempt per seed, hero dressed from data/gearTiers/necromancer.json (equipment read back at start and end: worn_start_ok true), CHEATED setup (level, tier, potions, merc), so mechanics and direction only. Deviations: `-goal reach:L` ends the run at once (not used); budget 20 vmin gave voids, 45 used; the board refuses the chunk at clvl 14 (route guard on potions) so those cells are mostly VOID.
 
-## Results so far (kills of n; void runs excluded and not counted)
-See the table in the report of the agent; raw: ~/d2d-lab/necro/results (not in the repo). Interim:
+## Results so far (kills of n valid runs; void runs, which have no boss decision, are not counted)
+```
 arm lvl n kills died void  95%CI(kill rate)  merc_alive potions
 A 14 4 0 4 4 0-60% 2 2.5
 A 18 6 0 0 2 0-46% 4 49.5
+A 20 6 0 3 2 0-46% 4 39.7
 B 14 0 0 0 8 0-100% 0 0.0
 B 18 7 7 0 1 59-100% 5 24.7
+```
+A = necromancer_leveling_normal30 (Teeth, Bone Spear, one Iron Maiden), B = necromancer_summoner_normal30 (current default). M4 Mac lab; M4 disk then filled by other jobs and the M1 was busy, so the cells for clvl 16, 20 (B), 22, the A/A and B at 18 seed 1216 are NOT run (a driver on the dev host waits for a free host). No A/A noise estimate exists. Gate proposal below is therefore direction only.
 
-Behaviour seen: Table A at clvl 18 never died but did not kill Andariel inside 45 virtual minutes (74 to 79 potions used, mana at 0 during the fight, 105 Bone Spear and 41 plain Attack lines against her); Table B (summoner) killed 7 of 7 valid seeds at clvl 18. Iron Maiden is cast at elites and bosses (stateReadable false). Log noise: `combat minion census differs` fires 10 thousand times per run on the bonespear profile (read says golem 1, snapshot says none).
+Behaviour seen: table A at clvl 18 and 20 did not kill Andariel in 45 virtual minutes (clvl 20: 3 of 6 died); it used 40 to 79 potions, mana hit 0 in the fight, Bone Spear 105 casts and plain Attack 41 against her. Table B killed 7 of 7 valid seeds at clvl 18. Iron Maiden is cast at elites and bosses (stateReadable false). Log noise: `combat minion census differs` about 10,000 lines per run on the bonespear profile (read golem 1, snapshot none). Clvl 14 cells are mostly void: the board refuses the chunk on route-guard potion minimums and the provisional gate 18.
 
+## Recommendation (owner decides; no default changed here)
+Keep table B (the summoner table, the current default) as the Necromancer default: 7 of 7 against 0 of 6 at clvl 18 is far outside noise even without an A/A, and table A also fails at clvl 20. Gate proposal for actgates.json (coordinator decides): the provisional 18/18 row stays; B's first clean level is at or below 18 (not measured lower: clvl 16 cells not run). Not tested: Iron Maiden plus Clay Golem on table B (it buys no Iron Maiden point; an arm needs a table copy), the poisonmage scaffold.
