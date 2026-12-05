@@ -53,7 +53,7 @@ func addWin(fs *flag.FlagSet) winFlags {
 		char:   fs.String("char", "", "character name (header only)"),
 		setup:  fs.String("setup", "", "header text: the declared setup writes and the run id"),
 		spot:   fs.String("spot", "", "header text: hero spot"),
-		acts:   fs.String("act", "900:1,1800:2", "scripted hero actions FRAME:BELTSLOT,..."),
+		acts:   fs.String("act", "900:2,1800:1", "scripted hero actions FRAME:BELTSLOT,..."),
 		binary: fs.String("binary", "", "header text: engine binary name or sha"),
 		frames: fs.Int("frames", 3000, "frames per window"),
 	}

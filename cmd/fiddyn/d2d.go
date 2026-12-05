@@ -239,12 +239,9 @@ func setupD2D(ctx context.Context, c *d2dctl.Client, dc *d2dCheat, level, life i
 		return "", fmt.Errorf("no walkable spot %.1f cells from her", radius)
 	}
 	if potions {
-		if _, err := dc.do(ctx, "debug equip lbl 8", "a Sash on the belt slot so the potions have boxes (the game.exe arm buys and wears one)"); err != nil {
-			return "", err
-		}
-		if err := step(5); err != nil {
-			return "", err
-		}
+		// The fresh hero already wears four minor healing potions (V rehearsal 2026-12-04: dump items, belt boxes 0 to 3, the
+		// starting kit). The belt of both arms is made [antidote, healing, healing, healing]: the game.exe arm drinks the first
+		// healing potion in town, buys one antidote into the free box 0 (the shop's own belt rule), and the d2d arm writes the same.
 		for _, v := range strings.Split(probe, ";") {
 			if v = strings.TrimSpace(v); v == "" {
 				continue
@@ -260,11 +257,16 @@ func setupD2D(ctx context.Context, c *d2dctl.Client, dc *d2dCheat, level, life i
 			}
 			fmt.Fprintf(os.Stderr, "probe> %s\n%s\nerr=%v\n", v, out, err)
 		}
-		if _, err := dc.do(ctx, "debug give hp1 belt 0", "one minor healing potion on belt column 1 (the game.exe arm buys it)"); err != nil {
+		if _, err := dc.do(ctx, "debug belt clear", "the starting belt is rebuilt as antidote, healing x3 (the game.exe arm reaches the same belt by drinking and buying)"); err != nil {
 			return "", err
 		}
-		if _, err := dc.do(ctx, "debug give yps belt 1", "one antidote on belt column 2 (the game.exe arm buys it)"); err != nil {
+		if _, err := dc.do(ctx, "debug give yps belt 0", "one antidote on belt box 0"); err != nil {
 			return "", err
+		}
+		for i := 1; i <= 3; i++ {
+			if _, err := dc.do(ctx, fmt.Sprintf("debug give hp1 belt %d", i), "a minor healing potion on belt box "+fmt.Sprint(i)); err != nil {
+				return "", err
+			}
 		}
 	}
 	// She wakes by herself inside her aggro radius; the hero does nothing until the scripted belt actions.

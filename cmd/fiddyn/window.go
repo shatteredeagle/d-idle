@@ -24,7 +24,7 @@ type Scheduled struct {
 	Do string
 }
 
-// ParseActs reads "900:1,1800:2" (frame offset, belt slot). An empty string is no actions.
+// ParseActs reads "900:2,1800:1" (frame offset, belt slot). An empty string is no actions.
 func ParseActs(s string) ([]Scheduled, error) {
 	var out []Scheduled
 	for _, p := range strings.Split(s, ",") {

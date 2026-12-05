@@ -2,7 +2,7 @@
 // docs/probes/fidelity-dynamic-2026-12-04.md): one 3,000-frame window of the original game.exe (read only, through
 // internal/mem) or of d2d (lockstep control socket), written as the same JSONL so tools/fiddyn/analyze.py compares them.
 //
-//	fiddyn game    [-out F] [-frames N] [-poll D] [-frame-rva HEX] [-act "900:1,1800:2"] [-window ID]   game.exe window (D2BOT_INSTANCE picks the instance)
+//	fiddyn game    [-out F] [-frames N] [-poll D] [-frame-addr HEX] [-act "900:2,1800:1"] [-window ID]   game.exe window (D2BOT_INSTANCE picks the instance)
 //	fiddyn findframe [-secs N]                                                                  read only: find the dword that counts game frames
 //	fiddyn d2d     [-out F] [-frames N] [-sock PATH | -bin PATH ...] [-act ...] [-window ID]    d2d window
 //
