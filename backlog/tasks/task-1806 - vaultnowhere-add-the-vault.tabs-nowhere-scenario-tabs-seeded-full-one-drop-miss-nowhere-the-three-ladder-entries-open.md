@@ -1,10 +1,13 @@
 ---
 id: TASK-1806
-title: 'vaultnowhere: add the vault.tabs-nowhere scenario (tabs seeded full, one drop: miss nowhere, the three ladder entries open)'
-status: To Do
+title: >-
+  vaultnowhere: add the vault.tabs-nowhere scenario (tabs seeded full, one drop:
+  miss nowhere, the three ladder entries open)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T14:38:00Z'
+updated_date: '2026-12-05T17:39:00Z'
 labels:
   - ops
   - probe

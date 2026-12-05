@@ -216,6 +216,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7fb9082ef 12-05 12:35 `Merge agent/cardfix1805: cardfix1805: fill the controls line of the vaultscfix card` (cardfix1805)
 - 2275c269a 12-05 12:20 `Merge agent/monfid2a: Merge branch 'main' into monfid2a` (monfid2a)
 - a197dbc6b 12-05 12:18 `Merge branch 'main' into monfid2a` (-)
 - dbd379d54 12-05 12:13 `Merge agent/monfid2b: Merge branch 'main' into monfid2b` (monfid2b)
@@ -225,5 +226,4 @@
 - 886b82e06 12-05 12:10 `Merge branch 'main' into monfid2c` (-)
 - c6451b43c 12-05 12:10 `Merge branch 'main' into vaultgrad` (-)
 - ef9e4fd69 12-05 12:09 `Merge agent/monfid2d: Merge branch 'main' into monfid2d` (monfid2d)
-- df9e57f73 12-05 12:08 `Merge branch 'main' into monfid2d` (-)
 <!-- statusgen:end -->
