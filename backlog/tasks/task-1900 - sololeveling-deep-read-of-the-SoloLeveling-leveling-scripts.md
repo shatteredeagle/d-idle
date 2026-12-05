@@ -21,6 +21,16 @@ evidence: "docs/research/sololeveling-deep-read-2026-12-05.md cites file and lin
 result: "docs/research/sololeveling-deep-read-2026-12-05.md: twelve topic comparison, ten ranked ideas with proposed cards 1901 to 1910 (To Do), stale and licence sections. Offline read only; nothing run, no code copied. Overlaps to merge at review: 1901 with TASK-1792, 1902 with the neoincident cards, 1905 with the respec cards."
 owns:
   - "docs/research/sololeveling-deep-read-2026-12-05.md"
+  - "backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md"
+  - "backlog/tasks/task-1902 - flatwatch-bounded-retreat-and-a-watchdog-that-cannot-nest-inside-the-fight.md"
+  - "backlog/tasks/task-1903 - holyfirst-Paladin-table-variant-Holy-Fire-before-Might-A-B-in-the-arena.md"
+  - "backlog/tasks/task-1904 - tierscore-gear-score-with-resist-headroom-net-of-the-replaced-piece.md"
+  - "backlog/tasks/task-1905 - respecgear-respec-trigger-on-owned-gear-and-a-greater-or-equal-level-test.md"
+  - "backlog/tasks/task-1906 - mercplan-merc-aura-plan-temporary-merc-then-the-build-aura-merc.md"
+  - "backlog/tasks/task-1907 - goldfloor-gold-floor-loot-rule-take-sellable-items-when-poor.md"
+  - "backlog/tasks/task-1908 - potionact-buy-potions-in-the-newest-unlocked-act-town.md"
+  - "backlog/tasks/task-1909 - bosscure-cure-potions-as-data-per-boss.md"
+  - "backlog/tasks/task-1910 - hammerspot-Blessed-Hammer-standing-spots-around-the-target.md"
 exclusive: []
 contracts: []
 ---
