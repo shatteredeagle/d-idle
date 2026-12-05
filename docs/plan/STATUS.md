@@ -120,6 +120,9 @@
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
 | wintestsci | proposed | - | `.github/workflows/ci.yml` | - |
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
+| nestfight | in-progress | - | `internal/combat/nestguard.go`<br>`internal/combat/nestguard_test.go`<br>`internal/combat/fight.go`<br>`internal/combat/crowd.go`<br>`internal/nav/walk.go`<br>`internal/combat/nest.go`<br>`internal/combat/resource.go`<br>`internal/combat/fighter.go`<br>`internal/nav/pursuit.go`<br>`internal/nav/noyield_test.go`<br>`internal/input/noyield.go`<br>`internal/env/tuning_combat.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nest-fight-2026-12-05.md`<br>`docs/probes/nest-fight-2026-12-05.rows.json` | - |
+| pinfirst | in-progress | - | `internal/combat/pinfirst.go`<br>`internal/combat/pinfirst_test.go`<br>`internal/combat/fight.go`<br>`internal/combat/crowd.go` | - |
+| stallwatch | in-progress | - | `internal/bot/stallwatch.go`<br>`internal/bot/stallwatch_test.go`<br>`internal/bot/loop.go`<br>`internal/gclock/gclock_test.go`<br>`cmd/d2bot/adapters.go` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | bossdrink | in-progress | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/drinkline_test.go`<br>`internal/env/tuning_boss.go`<br>`cmd/d2bot/boss.go`<br>`docs/knobs.md`<br>`data/seeds/heldout.json`<br>`docs/probes/drink-thresholds-2026-12-05.md` | - |
@@ -218,14 +221,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dd875ad15 12-05 14:21 `Merge agent/nestfight: Merge branch 'main' into nestfight` (nestfight)
+- 53364265f 12-05 14:19 `Merge branch 'main' into nestfight` (-)
 - a1d16dbd2 12-05 14:18 `Merge agent/ciflow: Merge main into ciflow` (ciflow)
+- 6bf554c0a 12-05 14:17 `Merge main into nestfight (heldout.json: keep both)` (-)
 - 4f352cb96 12-05 14:15 `Merge main into ciflow` (-)
 - 3b5238d53 12-05 14:00 `Merge agent/cardfix2020: Merge branch 'main' into priorartkolbot` (cardfix2020)
 - 7946747d3 12-05 13:59 `Merge branch 'main' into priorartkolbot` (-)
 - dbd5e1073 12-05 13:53 `Merge agent/bossdrink: Merge branch 'main' into bossdrink` (bossdrink)
 - 032f967c6 12-05 13:52 `Merge branch 'main' into bossdrink` (-)
 - 833c7f694 12-05 13:52 `Merge agent/priorartcommunity: Merge branch 'main' into priorartcommunity` (priorartcommunity)
-- 16d6f0431 12-05 13:50 `Merge branch 'main' into priorartcommunity` (-)
-- 58aa9f7fa 12-05 13:45 `Merge agent/skillscaffold: Merge branch 'main' into kolbotskills` (skillscaffold)
-- ae27394d9 12-05 13:44 `Merge origin/main into bossdrink (keep our cards)` (-)
 <!-- statusgen:end -->

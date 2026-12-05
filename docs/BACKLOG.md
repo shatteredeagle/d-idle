@@ -2159,6 +2159,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - bossdrink: a per-boss healing potion line, A/B 50 against 70 and 80 for the Andariel row (TASK-2021, merged 2026-12-05, acceptance 1 of 2): knob boss.drinkPct and row field drinkPct (default today, 50) with a two-class lookup test; seeds registered; the arena A/B did NOT run (Mac lab full), no number claimed, nothing shipped ON. Not verified live. <!--sg:agent/bossdrink-->
 - agent/cardfix2020: Merge branch 'main' into priorartkolbot (merged 2026-12-05) <!--sg:agent/cardfix2020-->
 - ciflow: CI flow fixes (card checks at commit, heldout register split, early wiring gate) (TASK-2150, merged 2026-12-05, acceptance 4 of 4): check.py --base/CHECK_BASE turns findings on cards the branch did not change into WARN (main's CI still fails); tools/precommit-cards.sh plus install-hooks.sh (pre-commit) ... <!--sg:agent/ciflow-->
+- nestfight: no fight inside a retreat walk (TASK-1891, merged 2026-12-05, acceptance 3 of 3): Verified offline, not live. A crowd retreat step walks bounded: no Yield into a fight (input.WithNoYield, nav ends the walk at the first stuck check), a game-clock deadline of combat.crowdStepSec (3) ... <!--sg:agent/nestfight-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
