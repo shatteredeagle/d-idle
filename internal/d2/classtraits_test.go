@@ -89,7 +89,7 @@ func TestMercAuraHireableInItsDifficulty(t *testing.T) {
 }
 
 // TestPackBufferFor: the buffer is data per class and level; an unknown class is an error. The casters carry none: the
-// lab rows (docs/probes/pack-buffer-2026-12-05.md, pack-buffer-2-2026-12-05.md) showed more Monastery Gate deaths with it.
+// lab rows (docs/probes/pack-buffer-2026-12-05.md) showed more Monastery Gate deaths with it.
 func TestPackBufferFor(t *testing.T) {
 	cases := []struct {
 		name         string
