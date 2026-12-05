@@ -1,7 +1,7 @@
 ---
 id: TASK-2200
 title: 'andystage: Andariel staging gaps (pull hold, merc potion line 75)'
-status: In Progress
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
@@ -42,6 +42,7 @@ evidence: "docs/research/andariel-staging-2026-12-05.md; docs/probes/andystage-2
 exclusive: []
 contracts:
   - "docs/contracts/merc-policy.md"
+updated_date: '2026-12-05 23:40'
 ---
 
 ## Description

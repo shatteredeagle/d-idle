@@ -927,7 +927,24 @@ func (f *Fighter) castReady() bool {
 
 func (f *Fighter) staticOpener(p *d2.Player, tg *Target, tr *track) (SkillSpec, bool) {
 	t := f.tune()
-	if !(tg.Elite || tg.Boss) || tr.statics >= t.StaticCasts {
+	if !(tg.Elite || tg.Boss) {
+		return SkillSpec{}, false
+	}
+	casts, floor, reach := t.StaticCasts, staticFloor(t, p.Difficulty), -1
+	if r := f.openerRowFor(p, tg); r != nil { // card staticboss: the data row replaces the knob and the skill range
+		if r.Casts != nil {
+			casts = *r.Casts
+		}
+		for name, d := range openerDifficulty {
+			if v, ok := r.StopLifePct[name]; ok && d == p.Difficulty {
+				floor = v
+			}
+		}
+		if r.Range != nil {
+			reach = *r.Range
+		}
+	}
+	if tr.statics >= casts {
 		return SkillSpec{}, false
 	}
 	if tg.Mon != nil && strings.Contains(strings.ToLower(tg.Mon.Key), "bloodraven") && tr.statics >= t.StaticCastsBR {
@@ -937,10 +954,22 @@ func (f *Fighter) staticOpener(p *d2.Player, tg *Target, tr *track) (SkillSpec, 
 	if !ok || (sf.Key == "" && p.RightSkill != sf.ID) || sf.Cost > p.Mana || tg.Immune(sf.Elem) {
 		return SkillSpec{}, false
 	}
-	if tg.LifePct <= staticFloor(t, p.Difficulty) || tg.Dist > float64(sf.Range) {
+	if reach < 0 {
+		reach = sf.Range
+	}
+	if tg.LifePct <= floor || tg.Dist > float64(reach) {
 		return SkillSpec{}, false
 	}
 	return sf, true
+}
+
+// openerRowFor is the staticboss row of the hero's profile and this target (nil: today's knobs).
+func (f *Fighter) openerRowFor(p *d2.Player, tg *Target) *OpenerRow {
+	boss := ""
+	if tg.Mon != nil {
+		boss = strings.ToLower(tg.Mon.Key)
+	}
+	return openerRow(f.profileFor(p), boss)
 }
 
 // fallbackSkill: when every attack is blocked, Static Field still works on cold immunes (plan section 2).
