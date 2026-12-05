@@ -224,14 +224,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 887db4817 12-05 16:48 `Merge agent/macbuild5: Merge branch 'main' into macbuild5` (macbuild5)
+- 3fd055328 12-05 16:46 `Merge branch 'main' into macbuild5` (-)
 - 3a53738c4 12-05 16:36 `Merge agent/farmsched: Merge branch 'main' into farmsched` (farmsched)
 - 0e53b4900 12-05 16:34 `Merge branch 'main' into farmsched` (-)
+- f82ecbb9c 12-05 16:29 `Merge remote-tracking branch 'origin/main' into agent/macbuild5` (-)
 - 1e19829be 12-05 16:28 `Merge agent/dlgrad3: Merge branch 'main' into dlgrad3` (dlgrad3)
 - 342b261b1 12-05 16:28 `Merge agent/decompwork: Merge branch 'main' into decompwork` (decompwork)
 - c1ca4f5e5 12-05 16:25 `Merge branch 'main' into dlgrad3` (-)
 - 42ea71728 12-05 16:25 `Merge branch 'main' into decompwork` (-)
 - 6cbded25b 12-05 16:25 `Merge agent/backlogcfg: Merge branch 'main' into backlogcfg` (backlogcfg)
-- 6fbf832ba 12-05 16:22 `Merge branch 'main' into backlogcfg` (-)
-- dff61f841 12-05 16:18 `Merge agent/tracedetect: Merge branch 'main' into tracedetect` (tracedetect)
-- 92eb069e6 12-05 16:18 `Merge agent/wintests2: Merge branch 'main' into wintestsci` (wintests2)
 <!-- statusgen:end -->
