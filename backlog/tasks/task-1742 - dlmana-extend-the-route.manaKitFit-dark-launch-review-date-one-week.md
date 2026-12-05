@@ -1,7 +1,7 @@
 ---
 id: TASK-1742
 title: 'dlmana: extend the route.manaKitFit dark-launch review date one week'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T00:29:00Z'
@@ -23,6 +23,7 @@ owns:
   - "data/darklaunch/route.manaKitFit.json"
 exclusive: []
 contracts: []
+updated_date: '2026-12-05 01:47'
 ---
 
 ## Description

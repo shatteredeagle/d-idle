@@ -1,10 +1,11 @@
 ---
 id: TASK-1660
 title: 'necroready2: Necromancer readiness, research and gap list'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:59:00Z'
+updated_date: '2026-12-05T01:47:00Z'
 labels:
   - docs
   - research
