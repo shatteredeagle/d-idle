@@ -110,6 +110,7 @@
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
+| dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
@@ -206,14 +207,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 72dd2b112 12-04 20:49 `Merge agent/dlcheck: Merge branch 'main' into dlcheck` (dlcheck)
+- 7c04c2a56 12-04 20:47 `Merge branch 'main' into dlcheck` (-)
+- 69b05f6f0 12-04 19:20 `Merge remote-tracking branch 'origin/main' into agent/dlcheck` (-)
+- a739acb55 12-04 19:19 `Merge agent/fidstatic: Merge remote-tracking branch 'origin/main' into agent/fidstatic` (fidstatic)
+- 30810848c 12-04 19:15 `Merge remote-tracking branch 'origin/main' into agent/fidstatic` (-)
+- cb97e2730 12-04 19:15 `Merge agent/necroready: Merge remote-tracking branch 'origin/main' into agent/necroready` (necroready)
+- 752336a47 12-04 19:10 `Merge remote-tracking branch 'origin/main' into agent/necroready` (-)
 - 853747b51 12-04 19:05 `Merge agent/engagetune: Merge remote-tracking branch 'origin/main' into agent/engagetune` (engagetune)
 - ad3c1f39c 12-04 19:01 `Merge remote-tracking branch 'origin/main' into agent/engagetune` (-)
 - f7ed092c8 12-04 18:50 `Merge agent/engagefix: Merge branch 'main' into engagefix` (engagefix)
-- 1a773db28 12-04 18:47 `Merge branch 'main' into engagefix` (-)
-- 9ed9bea17 12-04 18:46 `Merge remote-tracking branch 'origin/main' into agent/engagefix` (-)
-- 897d1f9dd 12-04 18:35 `Merge agent/respecword: Merge remote-tracking branch 'origin/main' into agent/respecword` (respecword)
-- 68df22f6b 12-04 18:31 `Merge remote-tracking branch 'origin/main' into agent/respecword` (-)
-- a0dfee195 12-04 18:24 `Merge origin/main into engagefix (heldout.json: keep both seed blocks)` (-)
-- 03ab89307 12-04 18:24 `Merge agent/clips: Merge remote-tracking branch 'origin/main' into agent/clips` (clips)
-- af80fc175 12-04 18:19 `Merge remote-tracking branch 'origin/main' into agent/clips` (-)
 <!-- statusgen:end -->
