@@ -15,11 +15,16 @@ card: "vaultverbs"
 no_milestone: "follows vaultstatus"
 branch: agent/vaultverbs
 lane: later
+exclusive: []
+contracts: []
+result: "Decided: the bot side reads it, the fork is unchanged (nothing to push). d2dctl.ParseVaultLine accepts exactly `#-1` and sets VaultRecord.NoUnit (typed, every field parsed); parseVaultLines (GroundFull, ItemFull, ItemVault, GroundTake) drops NoUnit records because no verb can address them. Tests TestParseVaultLineNoUnit and TestParseVaultLinesSkipsNoUnit; go test -p 1 ./internal/d2dctl ./internal/vaultkeep ./internal/d2dloot green. Verified live on the Mac lab (engine d7e6d7769 of the rebase-20261130 line): the vault scenarios seed and run GREEN on it (vault.tabs-place Paladin 11 was the first, then 12 of 12 rows of place, nowhere, filter-reveal); the raw line was captured from a run without the fix: it is the hero's own starting Short Sword (code ssd, ilvl 1), a loaded item with no unit id (V)."
+evidence: "docs/probes/vault-verbs-itemfull-2026-12-05.md"
+verify: live
 verified: U
 owns:
   - "docs/probes/vault-verbs-itemfull-2026-12-05.md"
-exclusive: []
-contracts: []
+  - "internal/d2dctl/vault_verbs.go"
+  - "internal/d2dctl/vault_verbs_test.go"
 ---
 
 ## Description
@@ -30,5 +35,5 @@ Why: blocks any rerun of the tab scenarios (docs/probes/darklaunch-ready-town-qu
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 decide which side is wrong (fork line or d2dctl.ParseVaultLine) and fix it so the vault scenarios seed on the current image line
+- [x] #1 decide which side is wrong (fork line or d2dctl.ParseVaultLine) and fix it so the vault scenarios seed on the current image line
 <!-- AC:END -->
