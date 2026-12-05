@@ -9,7 +9,7 @@ here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 ML=${MACLAB_HOME:-$HOME/maclab}
 export PATH=$ML/bin:$HOME/.local/go/bin:$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH
 export TMPDIR=/tmp GOFLAGS=-buildvcs=false GOTOOLCHAIN=local SDL_AUDIODRIVER=dummy
-n=10 seed=1 class=4 level=18 frames=3000 out= probe= pot=true
+n=10 seed=11 class=4 level=18 frames=3000 out= probe= pot=true
 while getopts n:s:c:l:f:o:p:P o; do case $o in p) probe=$OPTARG ;; P) pot=false ;; n) n=$OPTARG ;; s) seed=$OPTARG ;; c) class=$OPTARG ;; l) level=$OPTARG ;; f) frames=$OPTARG ;; o) out=$OPTARG ;; *) sed -n 2,3p "$0" >&2; exit 2 ;; esac; done
 D2D_BIN=${D2D_BIN:-$ML/engine/d2d.lab}; D2D_DATA=${D2D_DATA:-$ML/data}
 [ -x "$D2D_BIN" ] || { echo "d2d-half: no lab engine at $D2D_BIN (set D2D_BIN)" >&2; exit 2; }

@@ -108,7 +108,7 @@
   "fidelity_dynamic": {
     "decided": "2026-12-04 (card fiddyn, owner approval of docs/research/boss-fidelity-2026-12-04.md section 5(b)/(c), committed before any run)",
     "track": "engine fidelity: original game.exe 1.14d Andariel against d2d's, parts 1 to 4 (cadence, damage per hit, poison dps with potion and antidote, bolts launched against hit); part 5 optional, part 6 only if static item S5 leaves G4 open",
-    "seeds": "free (the distribution is what is compared; the game.exe arm gets a fresh game and a random map each window, the d2d arm uses seeds 1 to 10 in order and the list is recorded in the probe doc)",
+    "seeds": "free (the distribution is what is compared; the game.exe arm gets a fresh game and a random map each window, the d2d arm uses seeds 11 to 20 in order (seeds 1 and 2 were setup rehearsals on 2026-12-04 and are not measured windows))",
     "windows": {
       "game_exe": 10,
       "d2d": 10,
@@ -147,6 +147,6 @@
         "poisonbolt"
       ]
     },
-    "note": "min_elements 30 is lower than the 100 intervals per mode the plan expected: windows can hold fewer attacks than that; the verdict then reads not enough data, never equivalent."
+    "note": "Constants missile_match_subtiles and warmup_frames were added after two d2d rehearsal windows (seeds 1, 2) showed the missile listing index is not stable between frames and that she is already acting at the first frame; nothing else was changed after seeing data, and no measured window existed then. min_elements 30 is lower than the 100 intervals per mode the plan expected: windows can hold fewer attacks than that; the verdict then reads not enough data, never equivalent."
   }
 }
