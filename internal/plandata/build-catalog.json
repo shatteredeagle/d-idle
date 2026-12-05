@@ -1275,6 +1275,30 @@
   {
    "table": "paladin_v2_sacpts",
    "reason": "opt-in arm E of card palexp (arms B and D together); not a player build"
+  },
+  {
+   "table": "sololeveling_paladin_start",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
+  },
+  {
+   "table": "sololeveling_sorceress_start",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
+  },
+  {
+   "table": "sololeveling_sorceress_leveling",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
+  },
+  {
+   "table": "sololeveling_necromancer_start",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
+  },
+  {
+   "table": "sololeveling_necromancer_bone",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
+  },
+  {
+   "table": "sololeveling_necromancer_summon",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
   }
  ]
 }

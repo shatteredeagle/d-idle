@@ -2,6 +2,7 @@ package main
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -159,5 +160,64 @@ func TestForgottenTowerPhrase(t *testing.T) {
 	}
 	if got := classes(scanText("f", "Forgotten Tower", nil))["machine"]; got != 1 {
 		t.Errorf("without the allow entry the phrase hits: %d", got)
+	}
+}
+
+func TestBaseModeScansOnlyChangedFiles(t *testing.T) {
+	dir := t.TempDir()
+	sh := func(args ...string) {
+		t.Helper()
+		c := exec.Command("git", append([]string{"-C", dir, "-c", "user.name=t", "-c", "user.email=t@example.invalid"}, args...)...)
+		if out, err := c.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v\n%s", args, err, out)
+		}
+	}
+	write := func(name, text string) {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(text), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sh("init", "-q", "-b", "main")
+	write("old.txt", "ssh jesse@orion\n") // pre-existing leak on the base
+	write("clean.txt", "fine\n")
+	sh("add", "-A")
+	sh("commit", "-q", "-m", "base")
+	sh("checkout", "-q", "-b", "work")
+	write("new.txt", "see /home/alice/x\n")
+	sh("add", "-A")
+	sh("commit", "-q", "-m", "leaky change")
+	write("clean.txt", "now Desmond\n") // unstaged edit
+	write("staged.txt", "10.0.0.5\n")
+	sh("add", "staged.txt")
+
+	scan := func(files []string) map[string]bool {
+		rep := run(dir, files, &Allow{}, &Manifest{}, "fail")
+		m := map[string]bool{}
+		for _, h := range rep.Hits {
+			m[h.Path] = true
+		}
+		return m
+	}
+	fast, err := changedSince(dir, "main")
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := scan(fast)
+	for _, f := range []string{"new.txt", "clean.txt", "staged.txt"} {
+		if !got[f] {
+			t.Errorf("-base mode missed the leak in changed file %s (files %v)", f, fast)
+		}
+	}
+	if got["old.txt"] {
+		t.Errorf("-base mode scanned the unchanged file old.txt")
+	}
+	full, _ := git("-C", dir, "ls-files")
+	if !scan(full)["old.txt"] {
+		t.Errorf("the full scan must find the pre-existing leak in old.txt")
+	}
+	// staged mode still works on the same repo
+	st, err := git("-C", dir, "diff", "--name-only", "--cached", "--diff-filter=d")
+	if err != nil || len(st) != 1 || st[0] != "staged.txt" || !scan(st)["staged.txt"] {
+		t.Errorf("staged mode: %v %v", st, err)
 	}
 }

@@ -1,0 +1,11 @@
+{
+ "source": "S ideas from Kolbot core/Misc.js shriner (health, mana, refilling, experience shrines and wells by rule); the table and numbers are ours, U until the lab read (card shrinewell AC 1) counts shrines per game",
+ "rules": [
+  {"kind": "refilling", "life": 85, "mana": 85, "needMana": true},
+  {"kind": "health", "life": 80},
+  {"kind": "mana", "mana": 80, "needMana": true},
+  {"kind": "experience", "xp": true},
+  {"kind": "healthWell", "life": 80},
+  {"kind": "manaWell", "mana": 80, "needMana": true}
+ ]
+}

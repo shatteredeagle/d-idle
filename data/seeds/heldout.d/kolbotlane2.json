@@ -1,0 +1,55 @@
+{
+  "kolbotlane2_noregression": {
+    "key": "kolbotlane2_noregression",
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-05 (owner priority brief, agent kolbotlane2)",
+    "registered": "2026-12-05, before any run of this block",
+    "state": "fresh (never used before)",
+    "judge": "the runner's result file per run (boss_killed, status, no_writes); no hand verdict",
+    "attempts": "one run per seed per arm; a VOID run is rerun unchanged on the same seed",
+    "arms": "Paladin and Sorceress clvl 18 gate cell (arenagates recipe), before = origin/main tree, after = agent/kolbotlane2 tip; pass rule: kills of 8 after must not drop beyond A/A noise",
+    "cells": {
+      "pal18_before": [
+        3100,
+        3101,
+        3102,
+        3103,
+        3104,
+        3105,
+        3106,
+        3107
+      ],
+      "pal18_after": [
+        3108,
+        3109,
+        3110,
+        3111,
+        3112,
+        3113,
+        3114,
+        3115
+      ],
+      "sor18_before": [
+        3116,
+        3117,
+        3118,
+        3119,
+        3120,
+        3121,
+        3122,
+        3123
+      ],
+      "sor18_after": [
+        3124,
+        3125,
+        3126,
+        3127,
+        3128,
+        3129,
+        3130,
+        3131
+      ]
+    }
+  }
+}

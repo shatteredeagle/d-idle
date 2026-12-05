@@ -46,6 +46,7 @@ type TownTuning struct {
 	GreetingWaitS      int // after clicking an NPC, wait this long for its menu (first contact plays a speech of about 60 s)
 	GreetingSkip       int // how a first-contact NPC greeting is skipped: 0 wait, 1 click the NPC again, 2 Esc then click, 3 click the NPC tile without hover (internal/town/skip.go)
 	SpareKeep          int // spare potions (pickit tier C) and identify scrolls kept per item code when a full pack is sold down; the surplus is sold
+	MakeRoomMin        int // card stalls: valuables left for lack of room raise a trip below the 80 percent line when the pack holds something sellable, at most once per this many minutes after any trip (0 = off)
 	FutileMinutes      int // a trip reason a visit left unfixed stays quiet this long, whatever the gold
 	PotionsFirst       int // 1: kit potions before the first town portal scroll, which needs gold for the scroll plus TPScrollPotions potions (d2-sme order, D3); 0 = scroll first
 	TPFirstLevel       int // PotionsFirst: extra floor, no first town portal scroll below this clvl (0 = none; the old rule was 4)
@@ -77,7 +78,7 @@ func DefaultTownTuning() TownTuning {
 		BeltFillPct: 100, TPScrollTarget: 2, LooseScrollKeep: 2, TPReserve: 2, TPTomeMinGold: 450, IDScrollTarget: 2, MinGoldReserve: 100, KeyTarget: 0,
 		RepairBelowPct: 30, StashGoldBase: 300, StashGoldPerLvl: 50, SellJunk: 1, BeltBuyLevel: 10,
 		NPCStopDist: 4, NPCOpenTries: 3, UITimeoutMs: 2500, ClickSettleMs: 150, MoveTries: 3, DropTries: 6, CursorStuckMax: 3,
-		RebuyGearTier: 1, RebuyPotionPct: 40, RebuyItemMaxPct: 60, PortalSettle: 4500, ChoreBudgetS: 150, SellMaxS: 60, FutileGoldStep: 100, TripMinSpend: 0, TripEmptyHPBelt: 1, MPCapEarly: 0, MPCapLevel: 0, FutileMinutes: 10, SpareKeep: 4, GreetingWaitS: 90, GreetingSkip: 0, PortalReuseDist: 40, PortalClickFails: 2,
+		RebuyGearTier: 1, RebuyPotionPct: 40, RebuyItemMaxPct: 60, PortalSettle: 4500, ChoreBudgetS: 150, SellMaxS: 60, FutileGoldStep: 100, TripMinSpend: 0, TripEmptyHPBelt: 1, MPCapEarly: 0, MPCapLevel: 0, FutileMinutes: 10, MakeRoomMin: 5, SpareKeep: 4, GreetingWaitS: 90, GreetingSkip: 0, PortalReuseDist: 40, PortalClickFails: 2,
 		PotionsFirst: 1, TPFirstLevel: 0, TPScrollPotions: 2, SellLowGems: 1, IDScrollNeed: 1, IdentifyTome: 0, IdentifyTopUpBelow: 10, BankFirst: 1, WithdrawShop: 1, RepairLatch: 1, EquipKindFails: 2,
 		TidyEnabled: 1, TidyMaxActions: 12, TidyMinPackPct: 60, MercReserve: 1,
 	}
@@ -132,6 +133,7 @@ func townKnobs() []Knob {
 		townK("greetingWaitS", "NPC greeting wait", "s", "Wait for an NPC menu after a click (first contact plays a long speech).", d.GreetingWaitS, 0, 180, false),
 		townK("greetingSkip", "NPC greeting skip", "mode", "How the first-contact greeting is skipped when the menu is not open 1 s after the click: 0 wait it out (greetingWaitS), 1 click the NPC again, 2 Esc then click again, 3 left click on the NPC tile without hover. docs/npc-skip.md.", d.GreetingSkip, 0, 3, false),
 		townK("futileGoldStep", "Futile trip back-off", "gold", "After a town visit could not fix a trip reason, do not ask again until gold grew by this.", d.FutileGoldStep, 0, 5000, false),
+		townK("makeRoomMin", "Make room: trip interval", "min", "Valuables left on the ground for lack of room raise a town trip below the 80 percent pack line when the pack holds something sellable, but not sooner than this after the last trip. 0 keeps only the 80 percent line.", d.MakeRoomMin, 0, 60, false),
 		townK("futileMinutes", "Futile trip quiet time", "min", "A trip reason a visit left unfixed is not raised again for this long.", d.FutileMinutes, 0, 120, false),
 		townK("tidyEnabled", "Tidy: on", "0/1", "1: the Tidy chore stashes by the tidy policy table and drops pure junk from a full pack; it never touches equipment or marked items (docs/tidy.md).", d.TidyEnabled, 0, 1, false),
 		townK("tidyMaxActions", "Tidy: actions per pass", "count", "Most stash and drop actions of one tidy pass (safety valve).", d.TidyMaxActions, 1, 40, false),
