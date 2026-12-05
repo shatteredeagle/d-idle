@@ -187,8 +187,9 @@ type Runner struct {
 
 	tpd            tpDumper // inv-tp-dump rate limit (tpdump.go)
 	obMu           sync.Mutex
-	healthMu       sync.Mutex // serialises Health.Step, which runs outside obMu (see healthProbe)
-	tpBuyMin       int        // scrolls bought this minute, set by tpDiag under obMu for failsafeKV
+	navStall       stallMemory // card navstall: watchdog cancels of board steps by spot (navstall.go)
+	healthMu       sync.Mutex  // serialises Health.Step, which runs outside obMu (see healthProbe)
+	tpBuyMin       int         // scrolls bought this minute, set by tpDiag under obMu for failsafeKV
 	ob             observer
 	cp             checkpointState         // checkpoint portals (checkpoint.go)
 	admit          admitState              // admission wiring state (admission.go)

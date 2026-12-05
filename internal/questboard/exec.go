@@ -870,6 +870,9 @@ func parkCode(why string) string {
 	if strings.Contains(why, "nav: no exit to that level") {
 		return "no_exit"
 	}
+	if strings.Contains(why, CodeNavNoProgress+":") {
+		return CodeNavNoProgress
+	}
 	return "gave_up"
 }
 
