@@ -98,10 +98,11 @@ func TestPrepSkipsSelfCheckForFromSave(t *testing.T) {
 // Sorceress 8 in the 1.14d table).
 type gainTables struct {
 	hero.Tables
-	q map[string]int
+	q, l map[string]int
 }
 
 func (g gainTables) ManaPerLevel(class string) (int, bool) { q, ok := g.q[class]; return q, ok }
+func (g gainTables) LifePerLevel(class string) (int, bool) { q, ok := g.l[class]; return q, ok }
 
 // The raw level write grants no per-level mana (V clips: 15 at clvl 14 to 20); the prep adds (level-1) x ManaPerLevel to
 // the maximum it reads back, ledgered, and fills the mana to it. Two classes; a row with no gain data leaves it alone.
@@ -113,7 +114,8 @@ func TestPrepGrantsTheManaOfTheLevel(t *testing.T) {
 	for _, c := range []struct {
 		class string
 		want  int // 25 plus (13 x quarter / 4)
-	}{{"Paladin", 25 + 19}, {"Sorceress", 25 + 26}} {
+		life  int // 45 plus the life gain
+	}{{"Paladin", 25 + 19, 45 + 26}, {"Sorceress", 25 + 26, 45 + 13}} {
 		s, err := findScenario(scs, "loadout.paladin-example-clone")
 		if err != nil {
 			t.Fatal(err)
@@ -133,7 +135,7 @@ func TestPrepGrantsTheManaOfTheLevel(t *testing.T) {
 		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 		work := t.TempDir()
 		ledger := filepath.Join(work, "l.jsonl")
-		err = grantLevelMana(ctx, cl, s, c.class, gainTables{hero.NameTables(), map[string]int{"Paladin": 6, "Sorceress": 8}}, ledger)
+		err = grantLevelMana(ctx, cl, s, c.class, gainTables{hero.NameTables(), map[string]int{"Paladin": 6, "Sorceress": 8}, map[string]int{"Paladin": 8, "Sorceress": 4}}, ledger)
 		sv, _, serr := cl.State(ctx)
 		none := grantLevelMana(ctx, cl, s, c.class, hero.NameTables(), ledger)
 		cl.Close()
@@ -146,7 +148,10 @@ func TestPrepGrantsTheManaOfTheLevel(t *testing.T) {
 		if sv.Mana.Max != c.want {
 			t.Errorf("%s clvl 14: max mana %d, want %d", c.class, sv.Mana.Max, c.want)
 		}
-		if b, _ := os.ReadFile(ledger); strings.Count(string(b), "debug stat 9") != 1 || strings.Count(string(b), "debug stat 8") != 1 {
+		if sv.Life.Max != c.life {
+			t.Errorf("%s clvl 14: max life %d, want %d", c.class, sv.Life.Max, c.life)
+		}
+		if b, _ := os.ReadFile(ledger); strings.Count(string(b), "debug stat 9") != 1 || strings.Count(string(b), "debug stat 8") != 1 || strings.Count(string(b), "debug stat 7") != 1 || strings.Count(string(b), "debug stat 6") != 1 {
 			t.Errorf("%s: want one ledgered mana write, ledger %s", c.class, b)
 		}
 	}

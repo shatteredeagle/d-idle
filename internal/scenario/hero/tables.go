@@ -56,6 +56,8 @@ func (t dbTables) StarterWeapon(class string) string {
 type Gainer interface {
 	// ManaPerLevel is the class's mana gain per level in quarter points (4 = 1 per level); ok is false for an unknown class.
 	ManaPerLevel(class string) (quarter int, ok bool)
+	// LifePerLevel is the same for life (charstats LifePerLevel).
+	LifePerLevel(class string) (quarter int, ok bool)
 }
 
 func (t dbTables) ManaPerLevel(class string) (int, bool) {
@@ -66,9 +68,20 @@ func (t dbTables) ManaPerLevel(class string) (int, bool) {
 	return c.ManaPerLevel, true
 }
 
+func (t dbTables) LifePerLevel(class string) (int, bool) {
+	c := t.db.ClassByName(class)
+	if c == nil {
+		return 0, false
+	}
+	return c.LifePerLevel, true
+}
+
 // LevelMana is the mana a played hero of the level has above the level-1 maximum: (level-1) x the class gain, in
 // quarter points divided by 4 and rounded down (the game keeps the fraction; the lab verb takes whole points).
-func LevelMana(level, quarterPerLevel int) int {
+func LevelMana(level, quarterPerLevel int) int { return LevelGain(level, quarterPerLevel) }
+
+// LevelGain is the same arithmetic for any per-level stat: (level-1) x quarter points / 4.
+func LevelGain(level, quarterPerLevel int) int {
 	if level < 2 || quarterPerLevel <= 0 {
 		return 0
 	}

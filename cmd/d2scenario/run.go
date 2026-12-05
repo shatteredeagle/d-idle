@@ -1424,26 +1424,23 @@ func readScriptedTaps(path string) (taps []string, at []float64) {
 	return taps, at
 }
 
-// grantLevelMana gives the played hero the maximum mana its level implies. The level is a raw stat write, which grants
-// no per-level gain (card palexp; V clip frames: max mana 15 at clvl 14 to 20 where a played Paladin has about 34): the
-// verb adds (level-1) x charstats ManaPerLevel to the maximum read back and fills the mana to it, both ledgered SETUP
-// writes. Tables without gains (the smoke stand-in) leave the maximum alone.
+// grantLevelMana gives the played hero the maximum mana and life its level implies. The level is a raw stat write, which
+// grants no per-level gain (card palexp; V clip frames: max mana 15 at clvl 14 to 20 where a played Paladin has about
+// 34; life lacks the same 2 per level): each verb adds (level-1) x charstats gain to the maximum read back and fills the
+// current value to it, all ledgered SETUP writes. Tables without gains (the smoke stand-in) leave the maxima alone.
 func grantLevelMana(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, class string, tabs hero.Tables, ledger string) error {
 	g, ok := tabs.(hero.Gainer)
 	if !ok {
 		return nil
 	}
-	q, ok := g.ManaPerLevel(class)
+	qm, ok := g.ManaPerLevel(class)
 	if !ok {
 		return fmt.Errorf("class %q is not in charstats", class)
 	}
-	add := hero.LevelMana(s.Pre.Level, q)
-	if add == 0 {
-		return nil
-	}
+	ql, _ := g.LifePerLevel(class)
 	sv, _, err := c.State(ctx)
-	if err != nil || sv.Mana.Max <= 0 {
-		return fmt.Errorf("no mana read (%v)", err)
+	if err != nil || sv.Mana.Max <= 0 || sv.Life.Max <= 0 {
+		return fmt.Errorf("no mana or life read (%v)", err)
 	}
 	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
 	if err != nil {
@@ -1451,19 +1448,29 @@ func grantLevelMana(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, 
 	}
 	defer lf.Close()
 	enc := json.NewEncoder(lf)
-	want := sv.Mana.Max + add
-	for _, v := range []struct{ line, why string }{
-		{fmt.Sprintf("debug stat 9 %d", want*256), fmt.Sprintf("SETUP: maximum mana of clvl %d: %d plus %d a played level-up gives (charstats ManaPerLevel %d quarter points)", s.Pre.Level, sv.Mana.Max, add, q)},
-		{fmt.Sprintf("debug stat 8 %d", want*256), fmt.Sprintf("SETUP: mana to full (%d of %d)", want, want)},
-	} {
-		l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: v.line, Reason: v.why}
-		rep, err := c.Do(ctx, v.line)
-		if rep != nil {
-			l.Reply = rep.Rest
+	for _, st := range []struct {
+		what         string
+		maxID, curID int
+		have, q      int
+	}{{"mana", 9, 8, sv.Mana.Max, qm}, {"life", 7, 6, sv.Life.Max, ql}} {
+		add := hero.LevelGain(s.Pre.Level, st.q)
+		if add == 0 {
+			continue
 		}
-		_ = enc.Encode(l)
-		if err != nil {
-			return fmt.Errorf("%s: %w", v.line, err)
+		want := st.have + add
+		for _, v := range []struct{ line, why string }{
+			{fmt.Sprintf("debug stat %d %d", st.maxID, want*256), fmt.Sprintf("SETUP: maximum %s of clvl %d: %d plus %d a played level-up gives (charstats %s per level %d quarter points)", st.what, s.Pre.Level, st.have, add, st.what, st.q)},
+			{fmt.Sprintf("debug stat %d %d", st.curID, want*256), fmt.Sprintf("SETUP: %s to full (%d of %d)", st.what, want, want)},
+		} {
+			l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: v.line, Reason: v.why}
+			rep, err := c.Do(ctx, v.line)
+			if rep != nil {
+				l.Reply = rep.Rest
+			}
+			_ = enc.Encode(l)
+			if err != nil {
+				return fmt.Errorf("%s: %w", v.line, err)
+			}
 		}
 	}
 	return nil

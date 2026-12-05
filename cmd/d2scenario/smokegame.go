@@ -38,6 +38,7 @@ type smokeGame struct {
 	level    int
 	exp      int
 	gold     int
+	maxLife  int // `debug stat 7` (x256); 0 reads as 45
 	maxMana  int // `debug stat 9` (x256); 0 reads as the stand-in's 25
 	statPts  int
 	skillPts int
@@ -87,6 +88,13 @@ func startSmokeGame(class string) (*smokeGame, error) {
 	return g, nil
 }
 
+func (g *smokeGame) lifeMax() int {
+	if g.maxLife > 0 {
+		return g.maxLife
+	}
+	return 45
+}
+
 func (g *smokeGame) manaMax() int {
 	if g.maxMana > 0 {
 		return g.maxMana
@@ -133,8 +141,8 @@ func (g *smokeGame) handle(line string) string {
 	case f[0] == "step":
 		return "frame=1 game_ms=40 tick=1\nok\n"
 	case f[0] == "state":
-		return fmt.Sprintf("screen=ingame class=%s name=Smoke difficulty=0 cam=30.70,13.70 walking=0 gold=%d str=15 life=45/45 mana=%d/%d stamina=100/100 level=%d exp=%d pmode=NU gamemenu=0:0 merc=-\nok\n",
-			g.class, g.gold, g.manaMax(), g.manaMax(), g.level, g.exp)
+		return fmt.Sprintf("screen=ingame class=%s name=Smoke difficulty=0 cam=30.70,13.70 walking=0 gold=%d str=15 life=%d/%d mana=%d/%d stamina=100/100 level=%d exp=%d pmode=NU gamemenu=0:0 merc=-\nok\n",
+			g.class, g.gold, g.lifeMax(), g.lifeMax(), g.manaMax(), g.manaMax(), g.level, g.exp)
 	case f[0] == "items":
 		var b strings.Builder
 		for i, code := range g.pack {
@@ -195,6 +203,8 @@ func (g *smokeGame) handle(line string) string {
 				g.exp = num(3)
 			case 14:
 				g.gold = num(3)
+			case 7:
+				g.maxLife = num(3) / 256
 			case 9:
 				g.maxMana = num(3) / 256
 			}

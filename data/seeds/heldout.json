@@ -95,6 +95,15 @@
     "pass_rule": "kills of 8 per arm, runner judged, writes after start 0; an arm helps when it is 3 or more kills better than the A/A beyond noise, or hero contact dps is up with no extra deaths; direction evidence, not a gate",
     "note": "Fresh seeds, never used. A rerun after a fix is exploratory only."
   },
+  "boss_behaviour_4": {
+    "decided": "2026-12-04 (owner decision: fix the arena per-level life and rerun clvl 14 only; card palexp, committed before any run)",
+    "seeds": [640, 641, 642, 643, 644, 645, 646, 647],
+    "track": "properly built clvl 14 Paladin against Andariel (arena, CHEATED setup, direction only)",
+    "build": "Paladin clvl 14, T10 faithful kit, merc on, Normal, arena max mana and max life of a played level-up",
+    "arms": "A baseline (boss.behaviour default on main); A/A; C combat.holyFireMinMonsters 6; N boss.behaviour 0 (no staging)",
+    "pass_rule": "kills of 8 per arm, runner judged, writes after start 0; the thesis holds when any arm kills 5 or more of 8; direction evidence, not a gate",
+    "note": "Fresh seeds, never used. A rerun after a fix is exploratory only."
+  },
   "results": [
     {
       "date": "2026-12-03",

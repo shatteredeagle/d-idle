@@ -33,7 +33,7 @@ def analyse(d):
     for cid, a in cells(d):
         log = os.path.join(d, "out", a["log"])
         sk = collections.Counter()
-        times, low, aura, vmax = [], 100, 0, 0
+        times, low, aura, vmax, pull = [], 100, 0, 0, -1
         for l in open(log, errors="replace"):
             if '"msg":"combat aura up"' in l:
                 aura += 1
@@ -45,6 +45,8 @@ def analyse(d):
             if '"ev":"engage"' in l and '"mon":"Andariel"' in l:
                 e = json.loads(l)
                 times.append(e["vtMs"])
+                if pull < 0 and e.get("code") == "attack":
+                    pull = e.get("hp", -1)
                 if e.get("code") == "attack":
                     sk[e.get("skill", "?")] += 1
         times.sort()
@@ -60,7 +62,7 @@ def analyse(d):
             except Exception:
                 pass
         rows.append(dict(cell=cid, seed=os.path.basename(log).split("_")[-1].split(".")[0], killed=a["killed"], died=a["died"],
-                         trips=a["trips"], low=low, attacks=att, skills=dict(sk), contact=contact,
+                         trips=a["trips"], low=low, pull=pull, attacks=att, skills=dict(sk), contact=contact,
                          dps=(dealt / contact if contact > 0 else 0.0), zeal=(sk["Zeal"] / att if att else 0.0),
                          sac=(sk["Sacrifice"] / att if att else 0.0), aura_pm=aura / vmin, vmin=vmin))
     return rows
