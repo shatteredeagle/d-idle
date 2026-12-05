@@ -101,7 +101,7 @@ func TestTraySettingAndOptOut(t *testing.T) {
 	if set, _ := LoadSettings(filepath.Join(data, "didle.json")); !trayEnabled(set, nil) {
 		t.Error("the tray is not on by default")
 	}
-	if rc := cmdTray(context.Background(), d, data, 0, []string{"off"}); rc != exitOK {
+	if rc := cmdTray(context.Background(), d, data, 0, false, []string{"off"}); rc != exitOK {
 		t.Fatal(rc)
 	}
 	set, _ := LoadSettings(filepath.Join(data, "didle.json"))
@@ -111,17 +111,17 @@ func TestTraySettingAndOptOut(t *testing.T) {
 	if !trayEnabled(Settings{}, func(string) string { return "" }) || trayEnabled(Settings{}, func(string) string { return "1" }) {
 		t.Error("DIDLE_NO_TRAY")
 	}
-	if rc := cmdTray(context.Background(), d, data, 0, []string{"status"}); rc != exitOK || !strings.Contains(out.String(), "tray icon off") {
+	if rc := cmdTray(context.Background(), d, data, 0, false, []string{"status"}); rc != exitOK || !strings.Contains(out.String(), "tray icon off") {
 		t.Errorf("status: %s", out)
 	}
 }
 
 // The launcher starts the helper on Windows only, and not when the setting or the environment says no.
-func TestLauncherStartsTheTrayOnWindowsOnly(t *testing.T) {
+func TestLauncherStartsTheTrayOnWindowsAndMac(t *testing.T) {
 	for _, c := range []struct {
 		goos, env string
 		want      int
-	}{{"windows", "", 1}, {"windows", "1", 0}, {"linux", "", 0}} {
+	}{{"windows", "", 1}, {"windows", "1", 0}, {"darwin", "", 1}, {"darwin", "1", 0}, {"linux", "", 0}} {
 		d, _, _, _, game := setupMachine(t)
 		root := filepath.Dir(d.Exe)
 		data := filepath.Join(root, "data")

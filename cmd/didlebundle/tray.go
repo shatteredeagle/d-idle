@@ -155,7 +155,7 @@ func trayEnabled(set Settings, getenv func(string) string) bool {
 }
 
 // cmdTray is `didle tray [on|off|status|run]`.
-func cmdTray(ctx context.Context, d deps, dataDir string, grace time.Duration, args []string) int {
+func cmdTray(ctx context.Context, d deps, dataDir string, grace time.Duration, custom bool, args []string) int {
 	file := filepath.Join(dataDir, "didle.json")
 	if len(args) == 0 || args[0] == "status" {
 		set, err := LoadSettings(file)
@@ -171,6 +171,10 @@ func cmdTray(ctx context.Context, d deps, dataDir string, grace time.Duration, a
 		return exitOK
 	}
 	switch args[0] {
+	case "model":
+		return cmdTrayModel(d, dataDir, custom, args[1:])
+	case "do":
+		return cmdTrayDo(ctx, d, dataDir, grace, custom, args[1:])
 	case "on", "off":
 		set, err := LoadSettings(file)
 		if err != nil {
@@ -187,6 +191,13 @@ func cmdTray(ctx context.Context, d deps, dataDir string, grace time.Duration, a
 			fmt.Fprintf(d.Stderr, "didle: cannot save the settings: %v\n", err)
 			return exitFail
 		}
+		if firstNonEmpty(d.GOOS) == "darwin" {
+			if v && d.StartTray != nil { // the menu bar helper has its own lock: a second copy ends at once
+				d.StartTray(d.Exe, dataDir)
+			}
+			fmt.Fprintln(d.Stdout, "didle: saved; the menu bar icon follows ("+map[bool]string{true: "starting it now", false: "it ends within a few seconds"}[v]+")")
+			return exitOK
+		}
 		fmt.Fprintln(d.Stdout, "didle: saved; the icon follows at the next start of d.idle")
 		return exitOK
 	case "run": // internal: the hidden helper the launcher starts
@@ -197,13 +208,16 @@ func cmdTray(ctx context.Context, d deps, dataDir string, grace time.Duration, a
 		}
 		return exitOK
 	}
-	fmt.Fprintln(d.Stderr, "didle: usage: didle tray [status] | on | off")
+	fmt.Fprintln(d.Stderr, "didle: usage: didle tray [status] | on | off | model [--json] | do ID")
 	return exitSetup
 }
 
 func trayWhere(goos string) string {
 	if goos == "windows" {
 		return "Windows notification area; Windows may keep it under the ^ overflow arrow until you drag it out"
+	}
+	if goos == "darwin" {
+		return "macOS menu bar; shown by the app d.idle.app, also while d.idle is stopped"
 	}
 	return "no tray on this system: use didle status, didle open and the notices"
 }
