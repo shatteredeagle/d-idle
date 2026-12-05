@@ -21,6 +21,10 @@ result: "Status doc: 0.1.4 still has the item-count vault (loot.vaultTabs defaul
 controls: "none (docs only)"
 owns:
   - "docs/probes/vault-tabs-graduation-2026-12-05.md"
+  - "backlog/tasks/task-1805 - vaultscfix-fix-the-vaulttabs.json-scenario-rows-counts-gem-quality-missed.count-and-run-them-green.md"
+  - "backlog/tasks/task-1806 - vaultnowhere-add-the-vault.tabs-nowhere-scenario-tabs-seeded-full-one-drop-miss-nowhere-the-three-ladder-entries-open.md"
+  - "backlog/tasks/task-1808 - vaultverbs-item-full-answers-a-1-unit-on-the-rebase-20261130-d2d-line-vault-scenarios-blocked-at-seeding.md"
+  - "backlog/tasks/task-1809 - vaultgrad-graduate-loot.vaultTabs-default-on-knob-deleted-retired-entry-row-default-on.md"
 exclusive: []
 contracts: []
 ---
