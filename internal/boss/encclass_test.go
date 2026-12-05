@@ -3,6 +3,7 @@ package boss
 import (
 	"context"
 	"slices"
+	"strings"
 	"testing"
 )
 
@@ -79,8 +80,8 @@ func TestShippedAndarielRowsPaladinAndSorceress(t *testing.T) {
 	}
 }
 
-// With the script kite left in, a non-melee hero walks to a stand point while the boss is close; the Sorceress row
-// suppresses it, the unscoped row (a caster of another class) does not. Boss at 150,130 starts within the kite range.
+// With the script kite left in, a non-melee hero walks to a stand point while the boss is close; the Sorceress and Necromancer rows
+// suppress it, the unscoped row (a caster of another class, here the Druid) does not. Boss at 150,130 starts within the kite range.
 func TestKiteRowControlsScriptKite(t *testing.T) {
 	kites := func(class string) bool {
 		d := newDuel(170, 10, 3, false)
@@ -92,11 +93,13 @@ func TestKiteRowControlsScriptKite(t *testing.T) {
 		}
 		return slices.Contains(res.Phases, "kite")
 	}
-	if !kites("necromancer") {
+	if !kites("druid") {
 		t.Error("unscoped row: the script kite should still run (default unchanged)")
 	}
-	if kites("sorceress") {
-		t.Error("sorceress row: kite none, but the script kited")
+	for _, c := range []string{"sorceress", "necromancer"} {
+		if kites(c) {
+			t.Errorf("%s row: kite none, but the script kited", c)
+		}
 	}
 }
 
@@ -128,5 +131,33 @@ func TestRetreatOnByDefaultPaladinOnly(t *testing.T) {
 		if got := d.did("open-portal"); got != want {
 			t.Errorf("%s: portal opened %d, want %d", class, got, want)
 		}
+	}
+}
+
+// Card necroandy: the Necromancer has its own Andariel row (class scope, no script kite so the hero is not walked away from
+// its army, staged retreat off by default until the arena decides); the Sorceress and Paladin keep theirs, an unknown class
+// still takes the unscoped row, and the numbers are tagged U and copied from neither neighbour.
+func TestShippedAndarielRowNecromancer(t *testing.T) {
+	nec, ok, err := pickEncounter(NameAndariel, Hero{Class: "necromancer"})
+	if err != nil || !ok || nec.Class != "necromancer" || !nec.Enabled || nec.OnByDefault || nec.Kite != "none" || nec.Retreat != "portal" || !nec.PortalBeforePull {
+		t.Fatalf("necromancer row: %+v ok=%v err=%v", nec, ok, err)
+	}
+	if err := nec.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(nec.Stage.Note, "U until the arena") {
+		t.Errorf("the note must tag the numbers U: %q", nec.Stage.Note)
+	}
+	pal, _, _ := pickEncounter(NameAndariel, Hero{Class: "paladin", Melee: true})
+	sor, _, _ := pickEncounter(NameAndariel, Hero{Class: "sorceress"})
+	if pal.Class != "paladin" || !pal.OnByDefault || sor.Class != "sorceress" || sor.Kite != "none" || sor.RetreatPct != 40 {
+		t.Fatalf("neighbour rows changed: pal %+v sor %+v", pal, sor)
+	}
+	if nec.RetreatPct == pal.RetreatPct || nec.RetreatPct == sor.RetreatPct || nec.ChickenPct == pal.ChickenPct || nec.ChickenPct == sor.ChickenPct {
+		t.Errorf("necromancer numbers copied from a neighbour: %+v", nec)
+	}
+	oth, ok, err := pickEncounter(NameAndariel, Hero{Class: "amazon", Melee: true})
+	if err != nil || !ok || oth.Class != "" || oth.Kite != "" {
+		t.Fatalf("a class without a row must take the unscoped row: %+v", oth)
 	}
 }
