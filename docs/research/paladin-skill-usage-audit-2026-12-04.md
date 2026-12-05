@@ -1,6 +1,6 @@
 # Paladin skill usage audit, 2026-12-04
 
-> status: research, offline (card `palskill`, TASK-1730). No code change, no new game run, nothing pushed or posted. Consumer: the next boss-behaviour arena round (section 7). Companion models: [pal-skill-matrix.md](pal-skill-matrix.md) (damage model, I), [boss behaviour probe](../probes/boss-behaviour-2026-12-04.md).
+> status: research, offline (card `palskill`, TASK-1741). No code change, no new game run, nothing pushed or posted. Consumer: the next boss-behaviour arena round (section 7). Companion models: [pal-skill-matrix.md](pal-skill-matrix.md) (damage model, I), [boss behaviour probe](../probes/boss-behaviour-2026-12-04.md).
 
 Tags: **V** read from a log, frame or game table (source named); **S** a source or an earlier doc of ours; **I** my arithmetic from V inputs; **U** not known.
 
