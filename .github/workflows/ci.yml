@@ -63,6 +63,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
+      # Some backlog card file names are longer than the Windows path limit: without this the checkout itself fails.
+      - name: Allow long paths
+        run: git config --system core.longpaths true
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
