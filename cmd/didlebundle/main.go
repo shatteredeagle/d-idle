@@ -369,7 +369,7 @@ func run(ctx context.Context, args []string, d deps) int {
 	if patched {
 		fmt.Fprintf(info, "the pinned 1.14d patch installer in %s is used as the patch layer\n", PatchDir(l.Data))
 	}
-	ntf := newNotifier(d, set)
+	ntf := newNotifier(d, set, l.Data)
 	if rep.Verdict != VerdictOK && !*check && !*dry {
 		ntf.Notify("game-files", rep.Verdict, "d.idle: game folder problem", firstNonEmpty(rep.Fix, rep.Summary))
 	}
