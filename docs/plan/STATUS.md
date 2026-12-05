@@ -119,7 +119,7 @@
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
 | openwait | proposed | - | `cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/openwait_test.go`<br>`cmd/didlebundle/background.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/monitor.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/run_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`docs/probes/open-wait-2026-12-05.md`<br>`docs/standalone-bundle.md` | - |
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
-| wintestsci | proposed | - | `.github/workflows/ci.yml` | - |
+| wintestsci | in-progress | - | `.github/workflows/ci.yml`<br>`cmd/didlebundle/drift_test.go`<br>`cmd/didlebundle/notice_spool_test.go` | - |
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
@@ -224,14 +224,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 92eb069e6 12-05 16:18 `Merge agent/wintests2: Merge branch 'main' into wintestsci` (wintests2)
 - 64abb320d 12-05 16:18 `Merge agent/necroready3: Merge branch 'main' into necroready3` (necroready3)
 - 0c46b1faf 12-05 16:17 `Merge agent/trayquit: Merge branch 'main' into trayquit` (trayquit)
+- 2944c7d55 12-05 16:12 `Merge branch 'main' into wintestsci` (-)
 - 1bb2b54e9 12-05 16:12 `Merge branch 'main' into necroready3` (-)
 - 634a7de02 12-05 16:12 `Merge branch 'main' into trayquit` (-)
 - 9a91d7b52 12-05 16:12 `Merge agent/priorartround2: Merge branch 'main' into priorartround2` (priorartround2)
 - c4e35c110 12-05 16:10 `Merge branch 'main' into priorartround2` (-)
 - 6fe75c78d 12-05 15:59 `Merge agent/respecmerc: Merge branch 'main' into respecmerc` (respecmerc)
 - 14b37e0c0 12-05 15:58 `Merge agent/townbuy: Merge branch 'main' into townbuy` (townbuy)
-- be81687ab 12-05 15:55 `Merge remote-tracking branch 'origin/main' into agent/trayquit` (-)
-- 8dd8118e8 12-05 15:55 `Merge branch 'main' into respecmerc` (-)
 <!-- statusgen:end -->

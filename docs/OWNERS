@@ -158,8 +158,10 @@ cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
 cmd/didlebundle/background.go  credit-runner  openwait
 cmd/didlebundle/background_test.go  credit-runner  openwait
+cmd/didlebundle/drift_test.go  credit-runner  wintestsci
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/monitor.go  credit-runner  openwait
+cmd/didlebundle/notice_spool_test.go  credit-runner  wintestsci
 cmd/didlebundle/openwait.go  credit-runner  openwait
 cmd/didlebundle/openwait_test.go  credit-runner  openwait
 cmd/didlebundle/orphans_test.go  credit-runner  openwait
