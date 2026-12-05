@@ -1,7 +1,7 @@
 ---
 id: TASK-2028
 title: 'shrinewell: use shrines and wells met on the walk, by rule'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -13,14 +13,16 @@ dependencies: []
 priority: medium
 ordinal: 2028000
 card: "shrinewell"
-branch: agent/shrinewell
+branch: agent/kolbotlane2
 lane: later
 evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
 verified: U
+result: "Rule table and pure decision with two-class test landed (shrine.go, shrinerules.json); the lab count of shrines per game (AC 1) and the id map are NOT done and the walk does not call it yet. Offline only (U live)."
 owns:
   - "internal/bot/shrine.go"
   - "internal/bot/shrine_test.go"
   - "docs/probes/shrinewell-2026-12.md"
+  - "internal/bot/shrinerules.json"
 exclusive: []
 contracts: []
 ---
@@ -34,5 +36,5 @@ Kolbot takes health, mana, refilling and experience shrines and wells by rule wh
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 lab read first: count shrines and wells per Act 1 game from the existing area metrics before any code
-- [ ] #2 rule table test with shrine ids, two classes
+- [x] #2 rule table test with shrine ids, two classes
 <!-- AC:END -->

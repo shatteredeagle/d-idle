@@ -1,7 +1,7 @@
 ---
 id: TASK-2030
 title: 'escapecc: Howl or Terror before the town portal for the two classes that own them'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -13,13 +13,17 @@ dependencies: []
 priority: medium
 ordinal: 2030000
 card: "escapecc"
-branch: agent/escapecc
+branch: agent/kolbotlane2
 lane: later
 evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
 verified: U
+result: "escapeCC profile rows (Howl on the four Barbarian profiles, Terror on the five Necromancer ones) cast once at the nearest non-boss hostile before the portal of a crowd abandon (crowd.go); inert without the skill, mana or with a boss nearest; two-class tests pass. Offline only (U live)."
 owns:
   - "internal/combat/escapecc.go"
   - "internal/combat/escapecc_test.go"
+  - "internal/combat/classdata.go"
+  - "internal/combat/classdata/profiles.json"
+  - "internal/combat/crowd.go"
 exclusive: []
 contracts: []
 ---
@@ -32,6 +36,6 @@ SoloPlay casts Howl or Terror before its town trip unless a boss class is neares
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Fake test, two classes, boss and non boss nearest unit
-- [ ] #2 data in the class profile, not a skill id in Go
+- [x] #1 Fake test, two classes, boss and non boss nearest unit
+- [x] #2 data in the class profile, not a skill id in Go
 <!-- AC:END -->
