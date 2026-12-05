@@ -109,7 +109,19 @@ S for every line (fetch tool summaries, `d2mods.info`). The site answered; I saw
 
 ## 5. Reddit rerun (Arctic Shift API, curl only)
 
-REDDIT_PLACEHOLDER
+Method (V, curl to `https://arctic-shift.photon-reddit.com/api/posts/search` and `/api/comments/search?link_id=t3_<id>` only; no browser, mirror or MCP). Results: the API answered "Timeout. Maybe slow down a bit" for most calls, in under a second, which looks like rate shedding rather than a slow scan. What worked was one request at a time, a retry every 30 to 45 seconds up to eight times, windows of about a year, `limit` 40 and `fields=id,title,score,num_comments,created_utc`. About 2 in 3 calls passed that way. The `title` filter matches a phrase, so "Andariel too hard" over 2021-09 to 2026-12 returned nothing in five year windows on r/diablo2 (V: empty `data` arrays).
+
+What came back (S, titles and top comments; paraphrased):
+- r/diablo2, title "kill Andariel": 11 threads in five windows (2021 to 2025). The only ones on topic: "Do you guys kill the elite packs on the way to Andariel and Mephisto or skip" (2021, 19 comments), "how long does it take you to kill Andariel on NM single player" (2022, 13), and "Best way to kill Andariel" (2025, 34 comments). Everything else is drop reports, a Steam Deck post and a Martial Artist Assassin one-hit video.
+- r/diablo2resurrected, "Andariel", "kolbot" and "leveling guide" over 2022 to 2025: 6 threads, none on early survival (visage and drop threads, one "Level 1 HC Andariel" clip whose comments say the clip used fire potions and gained only a sliver of XP at level 1). Kolbot search: 0 posts in four windows (one window failed), SoloPlay experience posts: none found.
+- r/diablo2 "leveling guide": 6 threads (Maxroll Act V Nightmare Sorceress trouble, Necromancer and Barbarian guides, a Wind Druid offline guide). Not read beyond titles.
+
+What the comments of the three on-topic threads say (S, I, endgame players, D2R and 1.14d mixed, not Normal clvl 12 to 18):
+- Elite packs on the way (2021): most commenters kill them for drops; several skip the Mephisto packs because of exploding dolls; one kills packs on the way to Andariel only when a mana potion was used and a restock is wanted. Three mention that a pack in her room dropped a high rune. Bears on staging: killing the middle room before the pull is common practice, for loot and to avoid dying "somewhere in between" (matches `stairs-room staging`, card 2063).
+- "Best way" (2025): fire is the favourite element ("she is scared of fire", fireball or hydra kill her almost at once; one Sorceress uses Meteor, then Static Field to half life, with a Teleport stomp); Blizzard works in two casts for another. The same Static Field before the main spell idea as Koolo, from an independent source (S, one commenter, endgame gear).
+- A Paladin player dropped Hell Andariel rewards on a Steam Deck: no strategy content.
+
+Findings that count: (1) no Reddit thread supports or contradicts the gate 18 or any kit number, because none is about Normal at clvl 12 to 18; (2) the independent mention of Static Field to half life backs card 2255; (3) the community note's "none read" remains true for early survival. Gap: the API cannot be searched by loose phrases in this window, so a later sweep should use single-word title filters in 3 month windows ("Andy", "Andariel") and read comment trees for threads with 10 or more comments.
 
 ## 6. Contradictions with our data
 
@@ -136,13 +148,12 @@ All are To Do, lane later, `verified: U`, kind research or drill, one owned file
 | 2257 | necrostance | Koolo 2026 (V) | Necromancer boss stance: Bone Armor up, Amplify Damage on the boss, stand 10 to 12 tiles away, Bone Prison inside 15, back off below 6, portal out below 30 percent life | arena Andariel clvl 16 and 18 with and without; deaths and kill seconds |
 | 2258 | palfirezeal | Koolo 2023 (V) | Compare our Paladin point order to the Holy Fire route (Might, Sacrifice, Resist Fire 3, Holy Fire 6, Zeal) to clvl 13 as the pull level | a table diff plus an arena run clvl 13 and 15; never lowers our current gate pass rate |
 | 2259 | codexscenarios | codex checks (V) | Rebuild ten of the codex Blood Moor scenarios as our own setup scripts (list in section 3) | each runs twice with the same seed and gives identical output; none reads the codex files |
-| 2260+ | (Reddit) | section 5 | see section 5 | |
 
 ## 8. Proposed register changes (the register itself is edited in this branch, see the commit)
 
 - P002 SoloPlay issue tracker: N MISSED to V (38 of 38 issues read, fix commits not read).
 - P008 Koolo routes: M to V (act 1 to 5 route files and the Paladin, Sorceress files of the 2023 clone; Necromancer, Sorceress, Andariel files of the 2026 fork; Amazon, Druid, Barbarian, Assassin not read).
 - P009 codex checks: S to V for format and corpus shape (about 12 files read); nothing run.
-- P003 Phrozen Keep: N to S (KB read, no AI content); P026 Reddit: see section 5.
+- P003 Phrozen Keep: N to S (KB read, no AI content); P026 Reddit: N to S (about 25 searches and 3 comment trees read; nothing on early survival).
 - New rows: `vietdungdev/Koolo-DiobyteVersion` is already in the lab; add as a row of P008 (MIT, last commit 2026-02-24).
 - Not read: Koolo Amazon, Druid, Barbarian, Assassin and Warlock leveling files, the SoloPlay fix commits, Phrozen Keep forum threads (only the KB and one search page).
