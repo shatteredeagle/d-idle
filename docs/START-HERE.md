@@ -1,13 +1,13 @@
 # START HERE
 
-> status: current (cleanup batch B, 2026-11-05). One page; not a second index. The full map by area is [INDEX.md](INDEX.md).
+> status: current (cleanup batch B, 2026-11-05). One page. The full map by area is [INDEX.md](INDEX.md).
 
 ## What this project is (5 lines)
 - d.idle: an idle-game layer on a Go bot that plays one classic Diablo II: Lord of Destruction 1.14d character, offline single player, with your own game install.
 - The bot runs on d2d (a native reimplementation of the 1.14d engine, primary backend, ADR 0009); original Game.exe is the frozen acceptance reference.
 - Direction: the automation ladder (ADR 0016): the player starts by deciding, the bot takes over rung by rung, each rung gated by measured behaviour.
 - Standard library only, no game files in the repo, no Battle.net; facts are tagged V (verified, say how), S (secondary) or U (unverified).
-- Honest current state: [plan/STATUS.md](plan/STATUS.md) (generated block at the bottom) and [capabilities.md](capabilities.md).
+- Current state: [plan/STATUS.md](plan/STATUS.md) (generated block at the bottom) and [capabilities.md](capabilities.md).
 
 ## Where the direction lives
 - Decisions: [decisions.md](decisions.md) ("Current truth" block first), ADRs in [adr/](adr/README.md); the ladder is [adr/0016-automation-ladder.md](adr/0016-automation-ladder.md) with the working text in [research/automation-ladder.md](research/automation-ladder.md), the decision-point store in [research/decision-point-store-spec.md](research/decision-point-store-spec.md) and the SME review [research/decision-point-sme-review.md](research/decision-point-sme-review.md).

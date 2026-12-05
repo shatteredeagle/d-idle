@@ -14,19 +14,19 @@ The engine it runs on is **d2d**, an open-source reimplementation of the 1.14d e
 
 You bring your own Diablo II 1.14d game files. No game files are in this repository or in any download from it.
 
-## Status: beta, read this first
+## Status
 
-- **Pre-release.** The first stand-alone bundles are published as a pre-release,
+- Pre-release: the first stand-alone bundles are published as a pre-release,
   [didle-v0.1.3](https://github.com/shatteredeagle/d-idle/releases/tag/didle-v0.1.3), for Linux and Windows. Expect rough edges.
-- **What has been checked.** The bundle drill for 0.1.3 downloaded the release into an empty folder, checked the hashes, ran the
+- Checked so far: the bundle drill for 0.1.3 downloaded the release into an empty folder, checked the hashes, ran the
   launcher's own checks on Linux and Windows and compared the licence files ([docs/probes/bundle-drill-0.1.3.md](docs/probes/bundle-drill-0.1.3.md)).
   That drill did not play a hero with a real game folder, and a Windows machine without the Visual C++ runtime was not tested.
-- **What the bot can play.** The longest unattended results are in early Normal Act 1 with a Sorceress; Acts 2 to 5, Nightmare,
+- What the bot can play: the longest unattended results are in early Normal Act 1 with a Sorceress; Acts 2 to 5, Nightmare,
   Hell and the other classes are code, offline simulations and short runs, not proven play. The evidence for every row is in
   [docs/capabilities.md](docs/capabilities.md); the generated project state is [docs/plan/STATUS.md](docs/plan/STATUS.md).
-- **Skills.** Which skills work per class and build is tracked in the generated [skill proof matrix](docs/skill-proof-matrix.md);
+- Skills: which skills work per class and build is tracked in the generated [skill proof matrix](docs/skill-proof-matrix.md);
   a skill is called proven only after a lab run on d2d with no memory writes after the start.
-- **Fidelity.** d2d is not the original game. The gap is measured, not claimed closed ([docs/d2d-baselines-early.md](docs/d2d-baselines-early.md)).
+- Fidelity: d2d differs from the original game. We measure the gap and have not closed it ([docs/d2d-baselines-early.md](docs/d2d-baselines-early.md)).
 
 ## Install the stand-alone bundle (Linux, Windows)
 
@@ -79,7 +79,7 @@ at [d2d-didle](https://github.com/shatteredeagle/d2d-didle) under the tags `SOUR
 
 ## Other ways to run it
 
-- **Container.** A d2d container profile exists for operators and testers ([docs/container.md](docs/container.md)); it is a second packaging, not the main route any more ([ADR 0032](docs/adr/0032-standalone-app.md)).
+- **Container.** A d2d container profile exists for operators and testers ([docs/container.md](docs/container.md)); it is a second way to package d.idle and is no longer the main route ([ADR 0032](docs/adr/0032-standalone-app.md)).
 - **From source** (developers; also needs your game files and a d2d build): [docs/running.md](docs/running.md), [docs/quickstart.md](docs/quickstart.md) (the player guide is [docs/standalone-quickstart.md](docs/standalone-quickstart.md)).
 - **Original Game.exe under Wine** is frozen as a fidelity reference and is not the product ([ADR 0009](docs/adr/0009-d2d-primary-backend.md), [ADR 0013](docs/adr/0013-retire-game-exe-gates.md)).
 
@@ -136,7 +136,7 @@ it owns and the gates it must pass; [AGENTS.md](AGENTS.md) holds the rules for a
 
 - Open an issue or a pull request against `main`; describe what you verified and how (live run, unit test, or neither). One topic per pull request.
 - Tag every game fact you rely on as verified (say how), secondary or unverified, like the rest of the docs do.
-- Community contributors commit under their own name and email, not as `Claude`; when an AI agent helped, add the trailer `Agent: <tool name>` (see "Where you work" in AGENTS.md).
+- Community contributors commit under their own name and email; when an AI agent helped, add the trailer `Agent: <tool name>` (see "Where you work" in AGENTS.md).
 - Do not add game files, extracted game tables beyond what `THIRD_PARTY.md` allows, decompiled code or anything that talks to Battle.net. Keep to the Go standard library.
 - The name is styled **d.idle**, lowercase d.
 - Want to help with decomp traces and independent verification using your own copy of the game and your own agent? See [docs/contributing/agent-work.md](docs/contributing/agent-work.md).

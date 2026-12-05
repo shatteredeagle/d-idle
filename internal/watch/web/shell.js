@@ -448,7 +448,7 @@ async function loadLayout1() {
 function postJSON(answerBase, path, body) {
   return fetch(answerBase + path, {
     method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}),
-  }).then((r) => r.json()).catch(() => { toast('bad', 'the answer route is not reachable'); return null; });
+  }).then((r) => r.json()).catch(() => { toast('bad', 'd.idle did not answer. Reload the page and try again.'); return null; });
 }
 
 function setupLayout(conf, sel, answerBase, ckRoots, ckList) {
@@ -1024,9 +1024,9 @@ async function start() {
   mountLootRules({ ui, toast, doc: document, overlays,
     get: (path) => fetch(path, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     put: (path, body) => fetch(answerBase + path, { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
-      .then((r) => r.json().then((j) => ({ status: r.status, j }))).catch(() => { toast('bad', 'the answer route is not reachable'); return null; }),
+      .then((r) => r.json().then((j) => ({ status: r.status, j }))).catch(() => { toast('bad', 'd.idle did not answer. Reload the page and try again.'); return null; }),
     post: (path, body) => fetch(answerBase + path, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
-      .then((r) => r.json().then((j) => ({ status: r.status, j }))).catch(() => { toast('bad', 'the answer route is not reachable'); return null; }) });
+      .then((r) => r.json().then((j) => ({ status: r.status, j }))).catch(() => { toast('bad', 'd.idle did not answer. Reload the page and try again.'); return null; }) });
   mountSupport({ ui, toast, doc: document, post: (path, body) => postJSON(answerBase, path, body),
     get: (path) => fetch(path, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null) });
   if (qs.get('lootrules') === '1') document.dispatchEvent(new CustomEvent('d2:lootrules-ask', { detail: {} })); // Settings > Rules links here from every page
