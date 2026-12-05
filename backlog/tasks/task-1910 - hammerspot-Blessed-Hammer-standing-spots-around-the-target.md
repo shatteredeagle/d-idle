@@ -1,7 +1,7 @@
 ---
 id: TASK-1910
 title: 'hammerspot: Blessed Hammer standing spots around the target (SoloLeveling idea)'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
@@ -13,13 +13,15 @@ priority: medium
 ordinal: 769000
 card: "hammerspot"
 no_milestone: "follows sololeveling research"
-branch: agent/hammerspot
+branch: agent/kolbotlane2
 lane: later
 verified: U
-result: ""
+result: "Difference read: our hammer aim casts at the target from wherever the hero stands (stance.go H1 unresolved), SoloLeveling stands at fixed offsets with a collision check. Pure chooser hammerSpot with polar offsets as profile data (hammerSpots on the four Paladin hammer profiles) lands with tests; not wired into the fight loop (U live, H1)."
 owns:
   - "internal/combat/hammerspot.go"
   - "internal/combat/hammerspot_test.go"
+  - "internal/combat/classdata.go"
+  - "internal/combat/classdata/profiles.json"
 exclusive: []
 contracts: []
 ---
@@ -32,6 +34,6 @@ Why: SoloLeveling stands at fixed offsets from the target for hammers, with a co
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 first: read our hammer aim and write the difference in the result
-- [ ] #2 chosen spot is one of the offsets and unblocked; fallback when none is free
+- [x] #1 first: read our hammer aim and write the difference in the result
+- [x] #2 chosen spot is one of the offsets and unblocked; fallback when none is free
 <!-- AC:END -->

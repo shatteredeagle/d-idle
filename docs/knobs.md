@@ -96,7 +96,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.maxTargetSec | 45 | 20..90 | s | 90 | 1 | Give up on one target after this long. |
 | combat.noProgressSec | 12 | 5..30 | s | 30 | 1 | Give up on a target whose life did not drop for this long. |
 | combat.clearMaxSec | 180 | 30..600 | s | 30 | 2 | Upper bound of one Clear call. |
-| combat.castGapMs | 650 | 250..1200 | ms | 1200 | 12 | Minimum time between two casts. |
+| combat.castGapMs | 650 | 250..1200 | ms | 1200 | 13 | Minimum time between two casts. |
 | combat.castPerSkill | 1 | 0..1 | bool | 0 | 1 | 1 = the gap after a cast is at least that skill's cast length (Lightning and Chain Lightning take 760 ms in Game.exe, longer than the flat gap; d2d casts them as plain SC and keeps 650); 0 = the flat cast gap for every skill. |
 | combat.castMarginMs | 90 | 0..400 | ms | 400 | 1 | Added to the cast length (in 40 ms ticks, plus one dispatch tick) for the per-skill gap; 90 ms keeps the early Sorceress bolts at the old 650. |
 | combat.castFCR | 0 | 0..200 | % | 0 | 3 | Faster cast rate the per-skill gap assumes; 0 is safe for any gear, a real value shortens the gap of the slow skills. |
@@ -177,6 +177,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | town.greetingWaitS | 90 | 0..180 | s | 180 | 1 | Wait for an NPC menu after a click (first contact plays a long speech). |
 | town.greetingSkip | 0 | 0..3 | mode | 3 | 2 | How the first-contact greeting is skipped when the menu is not open 1 s after the click: 0 wait it out (greetingWaitS), 1 click the NPC again, 2 Esc then click again, 3 left click on the NPC tile without hover. docs/npc-skip.md. |
 | town.futileGoldStep | 100 | 0..5000 | gold | 5000 | 4 | After a town visit could not fix a trip reason, do not ask again until gold grew by this. |
+| town.makeRoomMin | 5 | 0..60 | min | 60 | 1 | Valuables left on the ground for lack of room raise a town trip below the 80 percent pack line when the pack holds something sellable, but not sooner than this after the last trip. 0 keeps only the 80 percent line. |
 | town.futileMinutes | 10 | 0..120 | min | 120 | 3 | A trip reason a visit left unfixed is not raised again for this long. |
 | town.tidyEnabled | 1 | 0..1 | 0/1 | 1 | 2 | 1: the Tidy chore stashes by the tidy policy table and drops pure junk from a full pack; it never touches equipment or marked items (docs/tidy.md). |
 | town.tidyMaxActions | 12 | 1..40 | count | 40 | 2 | Most stash and drop actions of one tidy pass (safety valve). |
@@ -297,6 +298,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | bot.parkAfter | 2 | 0..10 | blocks | 10 | 3 | A quest step that fails with 'not found' this many times (planning blocked, the same step) is parked: the hero farms the level plan instead of waiting in town. 0 turns the rule off. |
 | bot.parkMinutes | 15 | 1..240 | min | 240 | 1 | How long a parked quest step stays parked before the planner offers it again. The reason shows as journeyBlocked in the status. |
 | bot.stallWarnMin | 30 | 0..240 | min | 240 | 1 | Virtual minutes without campaign progress (no kill or xp, no non-town area entered, no purchase, no quest step) before the bot logs 'campaign stalled' and starts a fresh game. 0 turns the stall ladder off. Longest legitimate stretch in the navsoak logs: 19 min. |
+| bot.townStallMin | 10 | 0..60 | min | 60 | 1 | Virtual minutes the hero stays in town with an active goal and no campaign progress before the town stall watchdog acts: first rung logs the cause and drops the trip so the chores are planned again, second rung (one window later) forgets the per-game memory (cleared areas, buffs, steps); the campaign stall ladder (bot.stallWarnMin) stays the last resort. 0 turns the watchdog off. |
 | bot.stallExitMin | 30 | 5..240 | min | 240 | 1 | Virtual minutes still without campaign progress after the fresh game before the bot exits (status 5) so the supervisor restarts the whole process. |
 | bot.spiralMinutes | 15 | 5..15 | min | 5 | 5 | Window in which the deaths are counted. Shorter forgets sooner. |
 | bot.pauseDeathsPerHour | 8 | 8..20 | deaths | 20 | 1 | Deaths in the last hour after which the bot pauses itself and asks the user. |
@@ -368,7 +370,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 |---|---|---|---|---|---|---|
 | boss.andarielMinLevel | 0 | 0..22 | levels | 0 | 5 | Override of the per-class Andariel level floor without a living merc (a dead or unknown merc counts as none); 0 = the class row (internal/plandata/boss_levels.go; every class 11, recommended 14, and a warning below the recommended level instead of a wall). The kit gate (potions, town portal, at least 2 antidotes) applies on top. 22 is the old hold. |
 | boss.andarielMinLevelMerc | 0 | 0..22 | levels | 0 | 1 | The same override with a living merc; 0 = the class row (every class 10, recommended 13). The quest board starts her by itself only above the act gate level (internal/plandata/actgates.json), never below these floors. |
-| boss.retreat | 0 | 0..1 | bool | 0 | 5 | [dark-launch] 0: only encounter rows with onByDefault run (data, internal/boss/encounters.json: today the Paladin Andariel row); the rest keep today's behaviour (the shared chicken line and the safety town portal). 1: every enabled row runs. A running row (today Andariel) opens a staging portal before the pull, retreats through it under retreatPct to heal, and uses the row's own leave line instead of the field chicken line while the portal is open (docs/boss-staging.md). Lets the Boss Testing Ground compare on and off. |
+| boss.retreat | 0 | 0..1 | bool | 0 | 5 | 0: only encounter rows with onByDefault run (data, internal/boss/encounters.json: today the Paladin Andariel row); the rest keep today's behaviour (the shared chicken line and the safety town portal). 1: every enabled row runs. A running row (today Andariel) opens a staging portal before the pull, retreats through it under retreatPct to heal, and uses the row's own leave line instead of the field chicken line while the portal is open (docs/boss-staging.md). Lets the Boss Testing Ground compare on and off. |
 | boss.behaviour | 1 | 0..1 | bool | 1 | 12 | 1: while a boss staging portal is open a ready healing potion is drunk before the boss chicken line leaves the game, and after a death to a boss whose encounter row says corpseRetrieve (data, internal/boss/encounters.json: Andariel) the hero goes back for its corpse instead of writing it off. 0: today's behaviour before card bossbehaviour (the before arm of docs/probes/boss-behaviour-2026-12-04.md). |
 | boss.holdRings | 1 | 0..1 | bool | 1 | 8 | 1: with boss.behaviour on, a row with holdRings (data, internal/boss/encounters.json: Andariel) clears the crowd in the stairs room, then the next ring, and walks back to the staging portal between rings to heal. 0: the single outer sweep of before (the 'current' arm of docs/probes/boss-behaviour-2026-12-04.md). |
 | boss.pullHold | 1 | 0..1 | bool | 1 | 3 | 1: with boss.behaviour on and the staging portal open, a row with pullHoldMs (data, internal/boss/encounters.json: Andariel) clears around the stage point for that long before the boss is looked for, so followers die at the portal. 0: the pull follows the crowd clear at once (the old arm of docs/probes/andystage-2026-12-05.md). |
@@ -585,6 +587,12 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | respec.firstFree | 0 | 0..10 | count | 0 | 0 | How many of a hero's first respecs cost nothing (they do not count for the escalation). 0 = every respec is paid. PLACEHOLDER number: the model matters, the value is not decided (docs/autoalloc.md). |
 | respec.minGold | 1000 | 0..1e+06 | gold | 1000 | 0 | The price before the escalation is at least this. PLACEHOLDER number: the model matters, the value is not decided (docs/autoalloc.md). |
 | respec.maxGold | 1e+05 | 0..1e+07 | gold | 1e+05 | 0 | The price before the escalation is at most this (0 = no cap). PLACEHOLDER number: the model matters, the value is not decided (docs/autoalloc.md). |
+
+### leveler.*
+
+| key | default | range | unit | worst (rookie) | readers | what it changes |
+|---|---|---|---|---|---|---|
+| leveler.farmSchedule | 1 | 0..1 | bool | 1 | 1 | 1 (default): a class whose level plan v3 row is not active (the default Sorceress) farms Act 1 by the level banded schedule internal/plandata/farmband.json (measured XP: Catacombs from clvl 13 to 21 instead of Burial Grounds, Stony Field, Black Marsh, Dark Wood and Cold Plains); Act 2 and later rows stay as in progression-normal.json. 0 keeps progression-normal.json for Act 1 too. Classes with an active v3 plan are never changed. Card farmsched, docs/research/farm-schedule-2026-12-05.md. |
 <!-- knobdump:end -->
 
 ### Fields without a Knob entry (V)

@@ -47,10 +47,13 @@ func TestTrayRunIsSilentWhenHeadless(t *testing.T) {
 }
 
 // The whole tray against an in-process bus: it registers with a watcher, shows the model as a dbusmenu, a click on Stop
-// writes the stop request, a second tray for the same folder yields, and Quit ends the process without stopping d.idle.
+// writes the stop request, a second tray for the same folder yields, and Quit d.idle stops d.idle and ends the process.
 func TestTrayRunEndToEnd(t *testing.T) {
 	d, data, sp := bgDeps(t)
-	d.PidAlive = func(p int) bool { return p == 4242 }
+	d.PidAlive = func(p int) bool { // the fake launcher goes away once a stop is requested
+		_, err := os.Stat(filepath.Join(data, stopRequestFile))
+		return p == 4242 && err != nil
+	}
 	_, _ = sp.spawn("x", nil, "")
 	dir, err := os.MkdirTemp("", "dbt")
 	if err != nil {
@@ -118,7 +121,7 @@ func TestTrayRunEndToEnd(t *testing.T) {
 			labels[l.Val.(string)] = int32(i + 1)
 		}
 	}
-	for _, want := range []string{"Start d.idle", "Stop d.idle (saves the hero first)", "Open the dashboard", "Open the logs folder", "Start at login", "Quit tray icon (d.idle keeps running)"} {
+	for _, want := range []string{"Start d.idle", "Stop d.idle (saves the hero first)", "Open the dashboard", "Open the logs folder", "Start at login", "Quit d.idle"} {
 		if labels[want] == 0 {
 			t.Errorf("missing row %q in %v", want, labels)
 		}
@@ -150,7 +153,7 @@ func TestTrayRunEndToEnd(t *testing.T) {
 	case <-time.After(5 * time.Second):
 		t.Fatal("the second tray did not yield")
 	}
-	click("Quit tray icon (d.idle keeps running)")
+	click("Quit d.idle")
 	select {
 	case err := <-done:
 		if err != nil {

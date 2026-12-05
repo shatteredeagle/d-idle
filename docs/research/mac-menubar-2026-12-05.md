@@ -2,6 +2,8 @@
 
 > status: current. Card `mactray`. Owner request 2026-12-05: "app works well on the Mac; it needs a tray icon to stop and start the process." Builds on [mac-installer-2026-12-04.md](mac-installer-2026-12-04.md) (d.idle.app) and the shared menu model [../tray-model.md](../tray-model.md) (card linuxtray). Tags V (observed on the Mac, probe: [../probes/mac-menubar-2026-12-05.md](../probes/mac-menubar-2026-12-05.md)), S, U.
 
+> superseded in part (card trayquit, owner decision 2026-12-05): the last row is now "Quit d.idle": it stops d.idle (saves the hero first, same path as Stop), then the helper leaves; the old "Quit tray icon (d.idle keeps running)" is gone. The helper also shows Starting.../Stopping... and the dimmed/dotted icon states, and refreshes every 500 ms until the state settles. See docs/tray-model.md.
+
 ## Design (preferred shape: logic in Go, a dumb renderer in Swift)
 
 The Go module is standard library only and cgo is not available, so a menu bar item (NSStatusItem) cannot be written in Go. It is a small separate helper in Swift (AppKit only, one file, no packages): `release/macos/menubar/main.swift`, compiled by `swiftc` into `d.idle.app/Contents/MacOS/d.idle-menubar`.

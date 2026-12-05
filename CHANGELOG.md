@@ -8,6 +8,20 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/viewerfps2 <!--sg:agent/viewerfps2-->
+- Merge branch 'main' into kolbotlane2 <!--sg:agent/kolbotlane2-->
+- Merge branch 'main' into leakfast <!--sg:agent/leakfast-->
+- Merge branch 'main' into venuslab <!--sg:agent/venuslab-->
+- Merge branch 'main' into stalls <!--sg:agent/stalls-->
+- Merge branch 'main' into macbuild5 <!--sg:agent/macbuild5-->
+- Merge branch 'main' into farmsched <!--sg:agent/farmsched-->
+- Merge branch 'main' into dlgrad3 <!--sg:agent/dlgrad3-->
+- Merge branch 'main' into decompwork <!--sg:agent/decompwork-->
+- Merge branch 'main' into backlogcfg <!--sg:agent/backlogcfg-->
+- Merge branch 'main' into tracedetect <!--sg:agent/tracedetect-->
+- Merge branch 'main' into wintestsci <!--sg:agent/wintests2-->
+- Merge branch 'main' into necroready3 <!--sg:agent/necroready3-->
+- Merge branch 'main' into trayquit <!--sg:agent/trayquit-->
 - Merge branch 'main' into priorartround2 <!--sg:agent/priorartround2-->
 - Merge branch 'main' into respecmerc <!--sg:agent/respecmerc-->
 - Merge branch 'main' into townbuy <!--sg:agent/townbuy-->
