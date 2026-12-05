@@ -20,11 +20,15 @@ const modelSchema = 1
 //
 //	Argv: run `didle --data <data> <argv...>` (the tray runs it in process, an outside tray as a command).
 //	OpenPath: open this folder (relative to the data folder) in the file manager.
-//	Local: an act of the tray itself ("quit": end the tray process, d.idle keeps running).
+//	Local: an act of the tray itself ("quit": end the tray process only; the model no longer uses it).
+//
+// Then is set next to Argv: "exit" means end the tray process after the command has finished and d.idle is stopped (the
+// Quit row: stop, then leave). If the stop does not complete the tray stays and says so.
 type ModelAction struct {
 	Argv     []string `json:"argv,omitempty"`
 	OpenPath string   `json:"open_path,omitempty"`
 	Local    string   `json:"local,omitempty"`
+	Then     string   `json:"then,omitempty"`
 }
 
 // ModelItem is one row. Type is "", "separator" or "check". A hidden row is not drawn on this platform.
@@ -41,7 +45,7 @@ type ModelItem struct {
 // ModelState is the icon's side: what the status looks like.
 type ModelState struct {
 	Level   string `json:"level"`
-	Icon    string `json:"icon"`   // iconIdle, iconOK, iconAttention, iconError
+	Icon    string `json:"icon"`   // iconIdle, iconBusy, iconOK, iconAttention, iconError
 	Status  string `json:"status"` // StatusNotifierItem words: Active, Passive, NeedsAttention
 	Tooltip string `json:"tooltip"`
 }
@@ -54,6 +58,7 @@ type TrayModel struct {
 	State      ModelState   `json:"state"`
 	Items      []ModelItem  `json:"items"`
 	Activate   *ModelAction `json:"activate,omitempty"` // a left click
+	Settled    bool         `json:"settled,omitempty"`  // with --pending: the wanted state has been reached, drop the pending flag
 }
 
 // Row ids, stable for outside trays.
@@ -109,9 +114,9 @@ func statusLine(s Status) string {
 	case lvUnresponsive:
 		t = "Needs attention: not answering"
 	case lvStarting:
-		t = "Starting"
+		t = "Starting..."
 	case lvStopping:
-		t = "Stopping"
+		t = "Stopping..."
 	case lvCrashed:
 		t = "Not running (crashed)"
 	default:
@@ -137,10 +142,6 @@ func sniStatus(level string) string {
 func buildModel(s Status, goos string, as autostartInfo) TrayModel {
 	up := s.Running
 	idle := !up && s.Level != lvStarting && s.Level != lvStopping
-	hide := "Quit tray icon (d.idle keeps running)"
-	if goos == "windows" {
-		hide = "Hide this icon (d.idle keeps running)"
-	}
 	toggle := []string{"autostart", "on"}
 	if as.On {
 		toggle = []string{"autostart", "off"}
@@ -154,7 +155,7 @@ func buildModel(s Status, goos string, as autostartInfo) TrayModel {
 		{ID: mLogs, Label: "Open the logs folder", Enabled: true, Action: &ModelAction{OpenPath: "logs"}},
 		{ID: "sep2", Type: "separator"},
 		{ID: mAutostart, Label: "Start at login", Type: "check", Enabled: as.Known, Hidden: !as.Known, Checked: as.On, Action: &ModelAction{Argv: toggle}},
-		{ID: mQuit, Label: hide, Enabled: true, Action: &ModelAction{Local: "quit"}},
+		{ID: mQuit, Label: "Quit d.idle", Enabled: true, Action: &ModelAction{Argv: []string{"stop"}, Then: "exit"}},
 	}
 	m := TrayModel{Schema: modelSchema, GOOS: goos, Persistent: true,
 		State: ModelState{Level: s.Level, Icon: iconFor(s.Level), Status: sniStatus(s.Level), Tooltip: trayTip(s)}, Items: items}
@@ -190,15 +191,27 @@ func (d deps) trayModel(dataDir string) TrayModel {
 
 // cmdTrayModel is `didle tray model [--json]`.
 func cmdTrayModel(d deps, dataDir string, args []string) int {
-	asJSON := false
-	for _, a := range args {
-		if a != "--json" && a != "-json" {
-			fmt.Fprintln(d.Stderr, "didle: usage: didle tray model [--json]")
+	asJSON, pend := false, ""
+	for i := 0; i < len(args); i++ {
+		switch {
+		case args[i] == "--json" || args[i] == "-json":
+			asJSON = true
+		case args[i] == "--pending" && i+1 < len(args) && (args[i+1] == pendStart || args[i+1] == pendStop):
+			pend = args[i+1]
+			i++
+		default:
+			fmt.Fprintln(d.Stderr, "didle: usage: didle tray model [--json] [--pending start|stop]")
 			return exitSetup
 		}
-		asJSON = true
 	}
 	m := d.trayModel(dataDir)
+	if pend != "" { // an outside tray (the macOS helper) says what the owner just asked for; Go decides how that looks
+		if settled(pend, d.status(dataDir)) {
+			m.Settled = true
+		} else {
+			m = m.withPending(pend)
+		}
+	}
 	if asJSON {
 		b, _ := json.MarshalIndent(m, "", "  ")
 		fmt.Fprintf(d.Stdout, "%s\n", b)
@@ -228,8 +241,9 @@ func cmdTrayModel(d deps, dataDir string, args []string) int {
 	return exitOK
 }
 
-// RunAction performs a model action for the tray process. quit reports that the tray should end. A long action (stop,
-// start) runs in the background so the menu stays alive.
+// RunAction performs a model action for the tray process. quit reports that the tray should end now (only the old local
+// "quit"). A long action (stop, start) runs in the background so the menu stays alive; the Quit row ends the tray later
+// through a.OnExit, once d.idle is stopped.
 func (a *trayApp) RunAction(ctx context.Context, act *ModelAction) (quit bool) {
 	switch {
 	case act == nil:
@@ -239,15 +253,58 @@ func (a *trayApp) RunAction(ctx context.Context, act *ModelAction) (quit bool) {
 		if a.D.Open != nil && !strings.Contains(act.OpenPath, "..") {
 			a.D.Open(filepath.Join(a.Data, act.OpenPath))
 		}
+	case len(act.Argv) > 0 && act.Then == "exit":
+		a.begin(pendStop)
+		go a.stopAndExit(ctx, act.Argv)
 	case len(act.Argv) > 0:
-		d, _, _ := quietDeps(a.D)
-		args := append([]string{"--data", a.Data}, act.Argv...)
-		if a.Grace > 0 {
-			args = append([]string{"--grace", a.Grace.String()}, args...)
-		}
-		go run(ctx, args, d)
+		kind := pendingKind(act.Argv)
+		a.begin(kind)
+		go func() {
+			if rc := a.runArgv(ctx, act.Argv); kind == pendStop || (kind == pendStart && rc != exitOK) {
+				a.clearPending(kind)
+			}
+		}()
 	}
 	return false
+}
+
+func (a *trayApp) runArgv(ctx context.Context, argv []string) int {
+	d, _, _ := quietDeps(a.D)
+	args := append([]string{"--data", a.Data}, argv...)
+	if a.Grace > 0 {
+		args = append([]string{"--grace", a.Grace.String()}, args...)
+	}
+	return run(ctx, args, d)
+}
+
+// stopAndExit is the Quit row: the same save-then-stop path as Stop, a bounded wait, then the tray ends. When d.idle is
+// not running there is nothing to stop. When the stop fails or takes too long the tray stays and the status line says so.
+func (a *trayApp) stopAndExit(ctx context.Context, argv []string) {
+	if s := a.D.status(a.Data); s.Running || s.Level == lvStopping || s.Level == lvStarting {
+		done := make(chan int, 1)
+		go func() { done <- a.runArgv(ctx, argv) }()
+		wait := a.QuitWait
+		if wait <= 0 {
+			wait = trayQuitWait
+		}
+		after := a.After
+		if after == nil {
+			after = time.After
+		}
+		select {
+		case <-done:
+		case <-after(wait):
+		}
+		if s := a.D.status(a.Data); s.Running || s.Level == lvStopping {
+			a.clearPending(pendStop)
+			a.setNote(trayStopFailed)
+			return
+		}
+		a.clearPending(pendStop)
+	}
+	if a.OnExit != nil {
+		a.OnExit()
+	}
 }
 
 // ModelItemByID finds a row; used by the platform halves to map a click to its action.
