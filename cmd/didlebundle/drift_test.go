@@ -1,6 +1,7 @@
 package main
 
 import (
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strings"
@@ -164,7 +165,7 @@ func TestEntrypointDriftEnv(t *testing.T) {
 				t.Errorf("DRIFT: the entrypoint exports %s, the launcher plan does not (add it to the plan or to entryOnlyEnv with a reason)", k)
 			}
 		case v != "" && pv != v:
-			if _, known := differentValue[k]; !known && !strings.Contains(pv, "/") {
+			if _, known := differentValue[k]; !known && !strings.Contains(filepath.ToSlash(pv), "/") {
 				t.Errorf("DRIFT: %s is %q in the entrypoint and %q in the plan", k, v, pv)
 			}
 		}

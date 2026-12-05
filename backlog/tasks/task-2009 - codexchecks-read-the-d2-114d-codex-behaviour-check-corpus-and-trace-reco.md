@@ -17,6 +17,8 @@ no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
   - "docs/research/priorart/codexchecks.md"
+result: "Read the codex check format and corpus shape through the GitHub API; note section 3; ten scenarios proposed as card 2259. Nothing run; no clone; nothing copied."
+verified: U
 exclusive: []
 contracts: []
 ---
@@ -29,6 +31,6 @@ Why: register row P009 is a High relevance source we only skimmed or never opene
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
-- [ ] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
+- [x] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
+- [x] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
 <!-- AC:END -->

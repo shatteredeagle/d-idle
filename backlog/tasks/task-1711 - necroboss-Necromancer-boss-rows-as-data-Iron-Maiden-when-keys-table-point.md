@@ -14,7 +14,7 @@ dependencies: []
 priority: high
 ordinal: 747000
 card: "necroboss"
-branch: agent/necroready2
+branch: agent/necroready3
 lane: later
 verified: U
 owns:

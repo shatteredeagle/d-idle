@@ -112,27 +112,34 @@
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | engagetune | in-progress | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/commit_test.go`<br>`tools/provingground/engagement_stats.py`<br>`docs/probes/engagement-tune-2026-12-04.md` | - |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
+| necroneeds | in-progress | - | `cmd/d2scenario/bossarena.go`<br>`cmd/d2scenario/bossarena_test.go` | - |
 | necroarena | in-progress | - | `data/seeds/heldout.json`<br>`docs/probes/necromancer-compare-2026-12-05.md`<br>`docs/probes/necromancer-arena-2026-12.md` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
 | openwait | proposed | - | `cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/openwait_test.go`<br>`cmd/didlebundle/background.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/monitor.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/run_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`docs/probes/open-wait-2026-12-05.md`<br>`docs/standalone-bundle.md` | - |
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
-| wintestsci | proposed | - | `.github/workflows/ci.yml` | - |
+| wintestsci | in-progress | - | `.github/workflows/ci.yml`<br>`cmd/didlebundle/drift_test.go`<br>`cmd/didlebundle/notice_spool_test.go` | - |
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | bossdrink | in-progress | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/drinkline_test.go`<br>`internal/env/tuning_boss.go`<br>`cmd/d2bot/boss.go`<br>`docs/knobs.md`<br>`data/seeds/heldout.json`<br>`docs/probes/drink-thresholds-2026-12-05.md` | - |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
+| tracekinds | in-progress | - | `internal/tracedetect/`<br>`cmd/d2why/`<br>`docs/probes/trace-detectors-2026-12-05.md`<br>`backlog/tasks/task-224*` | - |
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | proposed | - | `docs/probes/ready-audit.md` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
+| townbuycure | in-progress | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/cure_test.go`<br>`internal/bot/loop.go`<br>`internal/bot/hellrules_test.go`<br>`data/seeds/heldout.d/townbuy.json` | - |
+| townbuyfloor | in-progress | - | `internal/loot/goldfloor.go`<br>`internal/loot/goldfloor.json`<br>`internal/loot/loot.go`<br>`internal/loot/poor_test.go` | - |
+| townbuyact | in-progress | - | `internal/town/potionact.go`<br>`internal/town/potionact_test.go` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
 | ready-meter | deferred | - | `internal/watch/unlockrisk.go`<br>`internal/watch/unlockrisk_test.go` | - |
+| respecwire | proposed | - | `internal/bot/respecdriver_wire.go` | - |
 | ready-whyline | deferred | - | `internal/bot/whyline.go`<br>`internal/bot/whyline_test.go` | - |
 | ready-bossrows | deferred | - | `internal/readiness/bossrows.go`<br>`internal/readiness/bossrows_test.go` | - |
 | ready-policy | deferred | - | `internal/watch/funwire.go` | - |
+| mercwire | proposed | - | `internal/town/mercplan_wire.go` | - |
 | ready-calibrate | deferred | - | `docs/probes/ready-calibrate.md` | - |
 | sessions | proposed | - | `docs/session-record.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
@@ -218,14 +225,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 14dbfe012 12-05 15:50 `Merge agent/gearscore: Merge branch 'main' into gearscore` (gearscore)
-- 060a0379f 12-05 15:47 `Merge branch 'main' into gearscore` (-)
-- 246bb793a 12-05 15:47 `Merge agent/hookfix: hookfix: tools scripts find the repo root from their own path` (hookfix)
-- 7d112427d 12-05 15:08 `Merge agent/cardfix189x: cardfix189x: fill evidence and verified of tasks 1891 to 1893` (cardfix189x)
-- d148c3b90 12-05 14:59 `Merge agent/macnotify: Merge branch 'main' into macnotify` (macnotify)
-- 670d51706 12-05 14:58 `Merge branch 'main' into macnotify` (-)
-- dd875ad15 12-05 14:21 `Merge agent/nestfight: Merge branch 'main' into nestfight` (nestfight)
-- 53364265f 12-05 14:19 `Merge branch 'main' into nestfight` (-)
-- a1d16dbd2 12-05 14:18 `Merge agent/ciflow: Merge main into ciflow` (ciflow)
-- 6bf554c0a 12-05 14:17 `Merge main into nestfight (heldout.json: keep both)` (-)
+- 6cbded25b 12-05 16:25 `Merge agent/backlogcfg: Merge branch 'main' into backlogcfg` (backlogcfg)
+- 6fbf832ba 12-05 16:22 `Merge branch 'main' into backlogcfg` (-)
+- dff61f841 12-05 16:18 `Merge agent/tracedetect: Merge branch 'main' into tracedetect` (tracedetect)
+- 92eb069e6 12-05 16:18 `Merge agent/wintests2: Merge branch 'main' into wintestsci` (wintests2)
+- 64abb320d 12-05 16:18 `Merge agent/necroready3: Merge branch 'main' into necroready3` (necroready3)
+- 0c46b1faf 12-05 16:17 `Merge agent/trayquit: Merge branch 'main' into trayquit` (trayquit)
+- 8d8f40d77 12-05 16:12 `Merge branch 'main' into tracedetect` (-)
+- 2944c7d55 12-05 16:12 `Merge branch 'main' into wintestsci` (-)
+- 1bb2b54e9 12-05 16:12 `Merge branch 'main' into necroready3` (-)
+- 634a7de02 12-05 16:12 `Merge branch 'main' into trayquit` (-)
 <!-- statusgen:end -->

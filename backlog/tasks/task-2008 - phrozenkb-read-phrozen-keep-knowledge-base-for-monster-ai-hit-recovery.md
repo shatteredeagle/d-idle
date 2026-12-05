@@ -17,6 +17,8 @@ no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
   - "docs/research/priorart/phrozenkb.md"
+result: "Read the Phrozen Keep knowledge base through a fetch tool (summaries only); it is modder file guides with no AI or hit recovery article; note section 4. Forum threads not read."
+verified: U
 exclusive: []
 contracts: []
 ---
@@ -29,6 +31,6 @@ Why: register row P003 is a High relevance source we only skimmed or never opene
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
-- [ ] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
+- [x] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
+- [x] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
 <!-- AC:END -->

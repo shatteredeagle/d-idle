@@ -17,6 +17,8 @@ no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
   - "docs/research/priorart/kooloroutes.md"
+result: "Read the Koolo 2023 clone act 1 to 5 routes and Paladin and Sorceress files and the 2026 fork Andariel, sequence, Sorceress and Necromancer files; note section 2. Static Field opener, merc antidotes, staged restock became cards 2251, 2252, 2255 to 2258. Other class files of the fork not read. Not run in game."
+verified: U
 exclusive: []
 contracts: []
 ---
@@ -29,6 +31,6 @@ Why: register row P008 is a High relevance source we only skimmed or never opene
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
-- [ ] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
+- [x] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
+- [x] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
 <!-- AC:END -->
