@@ -364,9 +364,9 @@
     },
     {
       "id": "worthmaking", "group": "ui", "price": 120,
-      "trigger": {"kind": "boss_kill", "args": {"boss": "Andariel"}},
+      "trigger": {"kind": "level", "args": {"min": 30}},
       "alt": [{"kind": "tally_spend"}],
-      "reveal": {"title": "Worth making", "text": "The return screen lists runewords and cube recipes your stock could make now. It only suggests; nothing is made for you.", "teaser": "Kill Andariel, or buy it with tally."}
+      "reveal": {"title": "Worth making", "text": "The return screen lists runewords and cube recipes your stock could make now. It only suggests; nothing is made for you.", "teaser": "Reach level 30, or buy it with tally."}
     },
     {
       "id": "loadout_apply", "group": "ui",

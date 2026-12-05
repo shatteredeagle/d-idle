@@ -3,7 +3,7 @@ package watch
 // AdviceSectionID is the Return screen section of the runeword and cube advisor (roadmap R14, internal/advisor).
 const AdviceSectionID = "advice"
 
-// AdviceUnlockID is the late ladder rung that opens the section (Andariel dead, or bought with tally): until then the
+// AdviceUnlockID is the late ladder rung that opens the section (level 30, or bought with tally): until then the
 // return screen gives no hints about what to make (user decision 2026-12-05).
 const AdviceUnlockID = "worthmaking"
 

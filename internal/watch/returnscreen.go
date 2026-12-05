@@ -398,10 +398,7 @@ func decidedReason(key string) string {
 	if w := whyNow(key); w != "" {
 		return strings.Replace(strings.TrimSuffix(w, "."), ", so the answer matters", ", so I acted", 1) + "."
 	}
-	if c := PlainContext(key); c != "" {
-		return "My usual choice when " + strings.ToLower(c[:1]) + c[1:] + "."
-	}
-	return "My usual choice here."
+	return "It is my usual choice for this situation."
 }
 
 func pointOf(key string) string {
@@ -484,6 +481,9 @@ func BuildReturn(in ReturnInput) ReturnData {
 		}
 		switch {
 		case (l.Kind == "missed" || l.Kind == "question") && l.Key != "":
+			if l.Thought == 0 && l.Kind == "question" {
+				continue // a question line without its thought cannot be matched to an answer; the missed line counts it
+			}
 			if l.Thought != 0 && (answered[l.Thought] || counted[l.Thought]) {
 				continue
 			}
