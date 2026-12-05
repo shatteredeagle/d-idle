@@ -52,6 +52,7 @@ func runArrive(ctx context.Context, args []string) int {
 	life := fs.Int("life", 8000, "with -then-window: hero life and max life after god mode ends (SETUP write before the marker)")
 	thenWindow := fs.Bool("then-window", false, "after reaching the spot: end god mode, write the life, mark the run start and record the window at once")
 	noYield := fs.Bool("noyield", false, "no fighting on the way (only with -god: the navigator walks and teleports through the crowd)")
+	tele := fs.Bool("tele", false, "the last leg to the spot is a Teleport hop instead of a walk (a crowd blocks the walk)")
 	dry := fs.Bool("dry", false, "read only: print where hero and she are, send no input")
 	if err := fs.Parse(args); err != nil {
 		return 2
@@ -179,9 +180,16 @@ func runArrive(ctx context.Context, args []string) int {
 			bx, by := float64(s.Player.X-her.X), float64(s.Player.Y-her.Y)
 			ang := math.Atan2(by, bx) + a
 			px, py := her.X+int(float64(*spot)*math.Cos(ang)), her.Y+int(float64(*spot)*math.Sin(ang))
-			if err := nv.GoTo(ctx, input.Point{X: px, Y: py}); err == nil {
+			var gerr error
+			if *tele {
+				gerr = nv.TeleportTo(ctx, px, py)
+			} else {
+				gerr = nv.GoTo(ctx, input.Point{X: px, Y: py})
+			}
+			if gerr == nil {
 				break
 			}
+			fmt.Fprintln(os.Stderr, "fiddyn arrive: leg:", gerr)
 		}
 	}
 	fmt.Fprintln(os.Stderr, "fiddyn arrive: did not reach the spot")

@@ -13,7 +13,7 @@ L d2cheat --actor fiddyn --reason "fiddyn SETUP: back to the town of act 1 for a
 L oog "start Fiddy" | tail -1
 L d2cheat --actor fiddyn --reason "fiddyn SETUP: max life back to 57 so god mode accepts it during the walk ($w)" restore maxlife=57 | tail -1
 out=/home/jesse/d2lod-fiddyn/game/$w.jsonl
-job=$(timeout 100 tools/live.sh --bg --max 900 fiddyn fiddyn arrive -noyield -clear 0 -allow-near -dist "$dist" -timeout 13m \
+job=$(timeout 100 tools/live.sh --bg --max 900 fiddyn fiddyn arrive -noyield -tele -clear 0 -allow-near -dist "$dist" -timeout 13m \
   -god "fiddyn SETUP: invincible during the walk to Catacombs 4, throwaway Fiddy, ends before the measured window $w" \
   -then-window -act "" -frame-addr 0x007a0498 -run "fid-$w" -window "$w" -char Fiddy -out "$out" \
   -setup "clvl18 no gear, life 8000 by setstat before the marker, no potion actions, dist $dist" 2>&1 | grep -oE 'fiddyn/[0-9-]+-fiddyn' | head -1)
