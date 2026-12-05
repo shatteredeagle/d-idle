@@ -23,6 +23,7 @@ owns:
   - "docs/probes/mana-kit-fit-2026-12-04.md"
   - "tools/provingground/scenarios/manakitfit.json"
   - "data/seeds/heldout.json"
+  - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
 ---
