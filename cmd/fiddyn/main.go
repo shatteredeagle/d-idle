@@ -94,10 +94,15 @@ func runGame(ctx context.Context, args []string) int {
 		return 3
 	}
 	defer src.Close()
-	gs := &GameSampler{R: d2.New(src), Poll: *poll}
+	return playWindow(ctx, src, wf, *poll, *frameAddr, *minFPS, acts)
+}
+
+// playWindow records one game.exe window of the hero where it stands.
+func playWindow(ctx context.Context, src *mem.Proc, wf winFlags, poll time.Duration, frameAddr string, minFPS float64, acts []Scheduled) int {
+	gs := &GameSampler{R: d2.New(src), Poll: poll}
 	fsrc := "none"
-	if *frameAddr != "" {
-		a, err := strconv.ParseUint(strings.TrimPrefix(*frameAddr, "0x"), 16, 32)
+	if frameAddr != "" {
+		a, err := strconv.ParseUint(strings.TrimPrefix(frameAddr, "0x"), 16, 32)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "fiddyn: bad -frame-addr")
 			return 2
@@ -113,13 +118,12 @@ func runGame(ctx context.Context, args []string) int {
 	defer closeOut()
 	w.Put(Header{K: "h", Engine: "game", Window: *wf.window, Frames: *wf.frames, Char: *wf.char, Started: time.Now().UTC().Format(time.RFC3339),
 		Binary: *wf.binary, Setup: *wf.setup, Spot: *wf.spot, Frame: fsrc, Acts: *wf.acts})
-	// Belt keys go through the real input channel (the helper of this instance); no memory write.
 	var act Actor
 	if len(acts) > 0 {
 		act = keyActor{input.NewGame(input.NewClient(""), input.Reader{Src: src})}
 	}
-	f := RunWindow(ctx, gs, act, Cfg{Frames: *wf.frames, MinFPS: *minFPS, Acts: acts}, w, nil)
-	fmt.Fprintf(os.Stderr, "fiddyn game: window %s frames=%d fps=%.1f missed=%d void=%v %s\n", *wf.window, f.Frames, f.FPS, f.Missed, f.Void, f.VoidReason)
+	f := RunWindow(ctx, gs, act, Cfg{Frames: *wf.frames, MinFPS: minFPS, Acts: acts}, w, nil)
+	fmt.Fprintf(os.Stderr, "fiddyn game: window %s frames=%d fps=%.1f missed=%d near_max=%d void=%v %s\n", *wf.window, f.Frames, f.FPS, f.Missed, f.NearMax, f.Void, f.VoidReason)
 	if f.Void {
 		return 1
 	}

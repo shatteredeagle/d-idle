@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/bot"
+	"d2lod-bot/internal/cheat"
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/d2map"
@@ -44,6 +45,12 @@ func runArrive(ctx context.Context, args []string) int {
 	gameDir := fs.String("gamedir", os.Getenv("D2BOT_GAMEDIR"), "Diablo II install (default: the instance's prefix)")
 	cache := fs.String("cache", "/tmp/d2lod-fiddyn-cache", "table cache directory")
 	clearR := fs.Int("clear", 60, "kill every other monster within this many subtiles while she is 45 to 75 subtiles away (0: off)")
+	wf := addWin(fs)
+	godReason := fs.String("god", "", "REASON: run the walk under the logged god-mode SETUP cheat (throwaway only); it ends before the window")
+	frameAddr := fs.String("frame-addr", "", "with -then-window: the frame counter address")
+	runID := fs.String("run", "", "with -then-window: run id of the marker")
+	life := fs.Int("life", 8000, "with -then-window: hero life and max life after god mode ends (SETUP write before the marker)")
+	thenWindow := fs.Bool("then-window", false, "after reaching the spot: end god mode, write the life, mark the run start and record the window at once")
 	dry := fs.Bool("dry", false, "read only: print where hero and she are, send no input")
 	if err := fs.Parse(args); err != nil {
 		return 2
@@ -76,6 +83,12 @@ func runArrive(ctx context.Context, args []string) int {
 		}
 		s := snap()
 		return s != nil && s.Player.Area == area
+	}
+	var stopGod func() error
+	if *godReason != "" {
+		gate := cheat.Gate{Allow: true, Env: cheat.DefaultEnv(), Actor: "fiddyn"}
+		stopGod = gate.God(context.Background(), *godReason)
+		time.Sleep(1500 * time.Millisecond)
 	}
 	s0 := snap()
 	if s0 == nil {
@@ -122,7 +135,14 @@ func runArrive(ctx context.Context, args []string) int {
 			}
 		}
 		if math.Abs(d-float64(*spot)) <= 3 {
-			return arriveReport(e, *spot)
+			rc := arriveReport(e, *spot)
+			if rc != 0 || !*thenWindow {
+				if stopGod != nil {
+					fmt.Fprintln(os.Stderr, "god stop:", stopGod())
+				}
+				return rc
+			}
+			return finishAndRecord(ctx, e, stopGod, wf, *frameAddr, *runID, *life)
 		}
 		// the point on the line her -> hero at the wanted distance, then nearby points on a ring if that one is not reachable
 		for _, a := range []float64{0, 0.26, -0.26, 0.52, -0.52, 0.79, -0.79} {
@@ -241,4 +261,38 @@ func others(s *d2.Snapshot, r int) int {
 		}
 	}
 	return n
+}
+
+// finishAndRecord ends god mode (it restores the real max life), writes the 8,000 life pool (SETUP, ledgered), marks the
+// run start and records the window straight away; the three steps take a couple of seconds, during which she may already
+// act (the first 100 frames are ignored by the analysis).
+func finishAndRecord(ctx context.Context, e *env.Env, stopGod func() error, wf winFlags, frameAddr, run string, life int) int {
+	if stopGod != nil {
+		if err := stopGod(); err != nil {
+			fmt.Fprintln(os.Stderr, "fiddyn: god stop:", err)
+		}
+	}
+	ce := cheat.DefaultEnv()
+	for _, st := range []int{7, 6} {
+		_, err := ce.Do(ctx, cheat.Request{Kind: cheat.KindSetStat, Actor: "fiddyn", Reason: "fiddyn SETUP: hero life and max life " + fmt.Sprint(life) + " before the run marker (dynamic fidelity, throwaway Fiddy)",
+			Params: map[string]any{"unit": "both", "vec": "both", "stat": st, "value": life * 256}})
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "fiddyn: setstat:", err)
+			return 3
+		}
+	}
+	if err := ce.Ledger.MarkRun(run, "fiddyn", ce.Instance, "fiddyn: setup done, measured window starts", time.Now()); err != nil {
+		fmt.Fprintln(os.Stderr, "fiddyn: marker:", err)
+		return 3
+	}
+	acts, err := ParseActs(*wf.acts)
+	if err != nil {
+		return 2
+	}
+	src, ok := e.Mem.(*mem.Proc)
+	if !ok {
+		fmt.Fprintln(os.Stderr, "fiddyn: no process")
+		return 3
+	}
+	return playWindow(ctx, src, wf, 20*time.Millisecond, frameAddr, 24, acts)
 }
