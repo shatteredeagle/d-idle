@@ -119,6 +119,7 @@
 | openwait | proposed | - | `cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/openwait_test.go`<br>`cmd/didlebundle/background.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/monitor.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/run_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`docs/probes/open-wait-2026-12-05.md`<br>`docs/standalone-bundle.md` | - |
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
 | wintestsci | proposed | - | `.github/workflows/ci.yml` | - |
+| navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
@@ -215,6 +216,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3ea740f15 12-05 11:16 `Merge agent/navstall: Merge origin/main into navstall` (navstall)
+- b4eda233b 12-05 11:11 `Merge origin/main into navstall` (-)
 - febdc1c19 12-05 11:07 `Merge agent/macbuild3: macbuild3: kit3 and notarize-app3.sh on the Mac, local drill of the signed app` (macbuild3)
 - 6b9dc2721 12-05 10:44 `Merge agent/openwait: Merge branch 'main' into openwait` (openwait)
 - b4acb22ce 12-05 10:44 `Merge agent/livefeed: Merge branch 'main' into livefeed` (livefeed)
@@ -223,6 +226,4 @@
 - dfbeeb678 12-05 10:42 `Merge agent/vaultstatus: Merge branch 'main' into vaultstatus` (vaultstatus)
 - 3a5346de6 12-05 10:41 `Merge branch 'main' into vaultstatus` (-)
 - d3367f219 12-05 09:42 `Merge agent/appfresh: appfresh: card assignee` (appfresh)
-- d6162bfc5 12-05 09:24 `Merge agent/wintests: Merge branch 'main' into wintests` (wintests)
-- 45e2b9696 12-05 09:22 `Merge branch 'main' into wintests` (-)
 <!-- statusgen:end -->
