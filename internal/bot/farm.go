@@ -162,8 +162,8 @@ func (r *Runner) farmStep(ctx context.Context, snap *d2.Snapshot, c control) boo
 	}
 	r.setWhy(WhyFarmRuns, "area", p.Area)
 	return r.do(ctx, c, StateClearing, "Farm runs: "+p.Area, 0, "farm runs", func(ctx context.Context) error {
-		r.bossRun.Store(true)
-		defer r.bossRun.Store(false)
+		r.setBossRun(true)
+		defer r.setBossRun(false)
 		rep, err := r.d.Task.Farm(ctx, call)
 		r.e.Log.Info("farm loop ended", "stop", rep.Stop, "runs", rep.Runs, "kills", rep.Kills, "deaths", rep.Deaths, "loot", rep.Loot, "elapsed", rep.Elapsed.Round(time.Second).String())
 		if errors.Is(err, boss.ErrRunLocked) {

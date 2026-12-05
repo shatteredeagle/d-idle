@@ -8,6 +8,11 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/respecword <!--sg:agent/respecword-->
+- Merge origin/main into bosslog (journal conflicts: keep both sides) <!--sg:agent/bosslog-->
+- Merge branch 'main' into doorsverb <!--sg:agent/doorsverb-->
+- Merge remote-tracking branch 'origin/main' into agent/navbot <!--sg:agent/navbot-->
+- Merge remote-tracking branch 'origin/main' into agent/bossbehaviour <!--sg:agent/bossbehaviour-->
 - Merge remote-tracking branch 'origin/main' into agent/seedtwin <!--sg:agent/seedtwin-->
 - Merge remote-tracking branch 'origin/main' into agent/fighttrace <!--sg:agent/fighttrace-->
 - Merge branch 'main' into maclab <!--sg:agent/maclab-->

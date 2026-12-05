@@ -1,10 +1,13 @@
 ---
 id: TASK-1642
-title: 'bossbehaviour: Andariel by player behaviour (staging portal, retreat and heal, corpse run) at the low gate level'
-status: Proposed
+title: >-
+  bossbehaviour: Andariel by player behaviour (staging portal, retreat and heal,
+  corpse run) at the low gate level
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:52:00Z'
+updated_date: '2026-12-04T22:46:00Z'
 labels:
   - bot
   - probe

@@ -100,10 +100,9 @@
 | earnedsorc | queued | - | `data/seeds/heldout.json`<br>`docs/probes/earned-sorceress-andariel-2026-12-04.md`<br>`docs/probes/test-characters.md` | - |
 | macdeploy | proposed | - | `.github/workflows/didle-mac-bundle.yml`<br>`tools/macdeploy.sh`<br>`tools/macsoak.sh`<br>`tools/macdeploy_test.sh`<br>`docs/standalone-macos.md` | - |
 | sorcfields | proposed | - | `internal/bot/plan.go`<br>`internal/bot/freshratio_test.go`<br>`internal/levelplan/levelplan.go`<br>`internal/plandata/levelplan-normal.json`<br>`docs/research/sorcfields-2026-12-04.md` | - |
-| clips | queued | - | `cmd/clipstap/main.go`<br>`docs/research/andariel-fight-anatomy-2026-12-04.md`<br>`tools/clips/fightlog.py`<br>`tools/clips/series.py`<br>`tools/clips/encode.py` | - |
 | maclab | queued | - | `internal/d2denv/proc.go`<br>`internal/d2dinput/userdir.go`<br>`internal/d2dinput/userdir_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`tools/mac`<br>`tools/labmac.sh`<br>`tools/macshims`<br>`tools/d2dslot.sh`<br>`tools/agentreap.sh`<br>`tools/provingground/run.sh`<br>`docs/process/mac-lab.md`<br>`docs/research/mac-lab-fleet-2026-12-04.md`<br>`docs/probes/mac-lab-prove-2026-12-04.md` | - |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
-| seedtwin | in-progress | - | `docs/research/seed-determinism-and-twin-2026-12-04.md`<br>`tools/seedtwin_summ.py` | - |
+| navbot | proposed | - | `cmd/navinfer/main.go`<br>`cmd/navinfer/collect.go`<br>`cmd/navinfer/analyze.go`<br>`docs/probes/nav-inference-measurement-2026-12-04.md`<br>`internal/bot/failcause.go`<br>`internal/bot/failcause_test.go`<br>`internal/bot/failhazard_test.go`<br>`internal/bot/loop.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/doors_test.go`<br>`internal/d2map/static.go`<br>`internal/d2map/tracker.go`<br>`internal/nav/nav.go`<br>`internal/nav/borderhard_test.go`<br>`internal/d2dworld/testdata/inference`<br>`internal/d2dworld/npcpreset_test.go`<br>`cmd/navinfer/analyze_test.go`<br>`internal/d2dworld/border.go`<br>`internal/nav/exit.go`<br>`internal/nav/breakers.go`<br>`internal/nav/farside_test.go`<br>`internal/nav/seed242_test.go` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -205,14 +204,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 0b5d691c0 12-04 17:17 `Merge agent/seedtwin: Merge remote-tracking branch 'origin/main' into agent/seedtwin` (seedtwin)
-- 2182be14a 12-04 17:13 `Merge remote-tracking branch 'origin/main' into agent/seedtwin` (-)
-- 467d05cd3 12-04 16:49 `Merge agent/fighttrace: Merge remote-tracking branch 'origin/main' into agent/fighttrace` (fighttrace)
-- 9f6aa3e1d 12-04 16:43 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
-- c4ef572be 12-04 16:29 `Merge branch 'main' into fighttrace` (-)
-- f9dfaaaa8 12-04 16:23 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
-- 6774d714b 12-04 16:23 `Merge remote-tracking branch 'origin/main' into agent/fighttrace` (-)
-- c8dbd89e1 12-04 16:22 `Merge agent/maclab: Merge branch 'main' into maclab` (maclab)
-- 988db0944 12-04 16:20 `Merge branch 'main' into maclab` (-)
-- 9388d6d13 12-04 16:17 `Merge agent/engagemeasure: Merge branch 'main' into engagemeasure` (engagemeasure)
+- 897d1f9dd 12-04 18:35 `Merge agent/respecword: Merge remote-tracking branch 'origin/main' into agent/respecword` (respecword)
+- 68df22f6b 12-04 18:31 `Merge remote-tracking branch 'origin/main' into agent/respecword` (-)
+- 03ab89307 12-04 18:24 `Merge agent/clips: Merge remote-tracking branch 'origin/main' into agent/clips` (clips)
+- af80fc175 12-04 18:19 `Merge remote-tracking branch 'origin/main' into agent/clips` (-)
+- 0e9d73509 12-04 18:08 `Merge agent/bosslog: Merge origin/main into bosslog (journal conflicts: keep both sides)` (bosslog)
+- 69866b367 12-04 18:00 `Merge origin/main into bosslog (journal conflicts: keep both sides)` (-)
+- 12102965e 12-04 17:50 `Merge agent/doorsverb: Merge branch 'main' into doorsverb` (doorsverb)
+- cf8c7bd9e 12-04 17:48 `Merge branch 'main' into doorsverb` (-)
+- b794cd679 12-04 17:46 `Merge remote-tracking branch 'origin/main' into agent/doorsverb` (-)
+- b51669d31 12-04 17:36 `Merge agent/navbot: Merge remote-tracking branch 'origin/main' into agent/navbot` (navbot)
 <!-- statusgen:end -->

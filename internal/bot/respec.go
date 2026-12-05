@@ -31,7 +31,7 @@ type RespecReadback struct {
 type Respecer interface {
 	GoToAkara(ctx context.Context) error      // walk to Akara and open the dialog
 	PickRespecLine(ctx context.Context) error // the line "Reset Stat/Skill Points"; ErrNoRespecLine when absent
-	Confirm(ctx context.Context) error        // Yes in the confirm menu
+	Confirm(ctx context.Context) error        // the confirm menu's "ok" line (V live 2026-12-04: header, ok, cancel; not Yes/No)
 	ReadBack(ctx context.Context) (RespecReadback, error)
 	Spend(ctx context.Context, table *leveler.Build) error // one uninterrupted pass toward table (stats for gear first)
 	Rebind(ctx context.Context) error                      // hotkeys
