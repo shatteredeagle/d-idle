@@ -112,7 +112,7 @@ func TestFeedHubFunLoop(t *testing.T) {
 			// the policy sheet: the hero's class picks the rows, a change goes through the answer listener and the knob path
 			answer := "http://" + rig.Served.Answer.String()
 			var pv watch.PolicyView
-			if code := httpDo(t, "GET", view+"/api/policy", nil, &pv); code != 200 || pv.Class != strings.ToLower(class) || len(pv.Rows) < 10 {
+			if code := httpDo(t, "GET", view+"/api/policy", nil, &pv); code != 200 || pv.Class != strings.ToLower(class) || len(pv.Rows) != 7 { // six rows and the risk dial (card questionsui); hidden rows still take POSTs
 				t.Fatalf("policy sheet: %d %q rows %d", code, pv.Class, len(pv.Rows))
 			}
 			if code := httpDo(t, "POST", view+"/api/policy", map[string]string{"row": "repair", "option": "never"}, nil); code != 405 {
@@ -132,8 +132,11 @@ func TestFeedHubFunLoop(t *testing.T) {
 				t.Fatal(code)
 			}
 			for _, r := range pv.Rows {
-				if (r.ID == "repair" && r.Current != "never") || (r.ID == "belt" && r.Current != "half") {
+				if r.ID == "repair" && r.Current != "never" {
 					t.Errorf("row %s = %s", r.ID, r.Current)
+				}
+				if r.ID == "belt" {
+					t.Errorf("belt is hidden from the page")
 				}
 			}
 		})

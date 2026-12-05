@@ -19,6 +19,7 @@ verified: U
 owns:
   - "internal/watch"
   - "data/unlocks/ladder.json"
+  - "cmd/d2bot/funwire_test.go"
   - "docs/design/questions-ui-wave1-2026-12-05.md"
 result: "see docs/design/questions-ui-wave1-2026-12-05.md; verified offline (go test internal/watch, goldens, screenshots), not live"
 evidence: "go test -short ./internal/watch ok; goldens returnscreen and policysheet updated; screenshots at 390 and 1200 wide"
