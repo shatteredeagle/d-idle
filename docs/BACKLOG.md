@@ -2143,6 +2143,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - monfid2b: Act 2 dungeon monster fidelity, game.exe vs d2d (Sewers to Maggot Lair) (TASK-1840, merged 2026-12-05, acceptance 2 of 3): Trace of 31 Act 2 dungeon ids in 16 family rows (6 MATCH, 1 DEVIATES, 9 UNTESTED), chart data json, one deviation found by reading (Black Locust stamina drain not applied in d2d, game side inferred), ranked top 10 with closing steps, night-run commands. ... <!--sg:agent/monfid2b-->
 - monfid2a: Act 2 outdoor desert monster fidelity, game.exe vs d2d (part A of 4) (TASK-1830, merged 2026-12-05, acceptance 2 of 3): Trace with 16 family rows (4 MATCH, 1 DEVIATES nest label, 11 UNTESTED), 13 deviation rows, ranked top 10 with closing steps, bot findings B1..B4, chart JSON, night commands. Static only: no emulator run, nothing verified live, no PR candidate. <!--sg:agent/monfid2a-->
 - agent/cardfix1805: cardfix1805: fill the controls line of the vaultscfix card (merged 2026-12-05) <!--sg:agent/cardfix1805-->
+- agent/cardfix1806: cardfix1806: fill the controls line of the vaultnowhere card (merged 2026-12-05) <!--sg:agent/cardfix1806-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
