@@ -82,6 +82,7 @@ func runD2D(ctx context.Context, args []string) int {
 	radius := fs.Float64("spot-cells", 6, "hero spot: cells from her spawn")
 	ledgerPath := fs.String("ledger", os.Getenv("D2CHEAT_LEDGER"), "cheat ledger (setup writes; the run marker)")
 	run := fs.String("run", "", "run id for the marker (default fiddyn-<window>)")
+	extra := fs.String("probe", "", "rehearsal only: semicolon list of verbs run (ledgered when they start with debug) after the equip and printed, then the run goes on")
 	potions := fs.Bool("potions", true, "give one healing potion (belt 1) and one antidote (belt 2) as SETUP")
 	if err := fs.Parse(args); err != nil {
 		return 2
@@ -148,7 +149,7 @@ func runD2D(ctx context.Context, args []string) int {
 		defer c.Close()
 	}
 	dc := &d2dCheat{l: led, c: c, char: *name, run: *run}
-	spot, err := setupD2D(ctx, c, dc, *level, *life, *radius, *potions)
+	spot, err := setupD2D(ctx, c, dc, *level, *life, *radius, *potions, *extra)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "fiddyn d2d: setup:", err)
 		return 4
@@ -176,7 +177,7 @@ func runD2D(ctx context.Context, args []string) int {
 
 // setupD2D is the d2d side SETUP: level, a huge life, Catacombs 4, the level cleared of everything but her, the hero on the
 // spot, a potion and an antidote on the belt. It returns the spot description for the header.
-func setupD2D(ctx context.Context, c *d2dctl.Client, dc *d2dCheat, level, life int, radius float64, potions bool) (string, error) {
+func setupD2D(ctx context.Context, c *d2dctl.Client, dc *d2dCheat, level, life int, radius float64, potions bool, probe string) (string, error) {
 	step := func(n int) error { _, err := c.Step(ctx, n); return err }
 	if _, err := dc.do(ctx, fmt.Sprintf("debug stat 12 %d", level), "hero level, same as the game.exe arm"); err != nil {
 		return "", err
@@ -243,6 +244,21 @@ func setupD2D(ctx context.Context, c *d2dctl.Client, dc *d2dCheat, level, life i
 		}
 		if err := step(5); err != nil {
 			return "", err
+		}
+		for _, v := range strings.Split(probe, ";") {
+			if v = strings.TrimSpace(v); v == "" {
+				continue
+			}
+			var out string
+			var err error
+			if strings.HasPrefix(v, "debug ") {
+				out, err = dc.do(ctx, v, "rehearsal probe of the belt setup")
+			} else if r, e := c.Do(ctx, v); r != nil {
+				out, err = r.Text(), e
+			} else {
+				err = e
+			}
+			fmt.Fprintf(os.Stderr, "probe> %s\n%s\nerr=%v\n", v, out, err)
 		}
 		if _, err := dc.do(ctx, "debug give hp1 belt 0", "one minor healing potion on belt column 1 (the game.exe arm buys it)"); err != nil {
 			return "", err
