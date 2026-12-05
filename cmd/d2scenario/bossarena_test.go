@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -378,5 +379,31 @@ func TestArenaExtraKnob(t *testing.T) {
 		if _, _, err := arenaBuild(andy, class, 11, 1, "level", []string{"14"}, p, md); err == nil {
 			t.Errorf("%s: an unknown knob was accepted", class)
 		}
+	}
+}
+
+// Card necroneeds: a cell whose combat profile has a necro or minions block declares read.minions; the Paladin and Sorceress
+// (default tables) do not; both Necromancer tables do (decided from the profile, not the class name).
+func TestArenaNeedsReadMinions(t *testing.T) {
+	for _, c := range []struct {
+		class, build string
+		want         bool
+	}{
+		{"Necromancer", "necromancer_leveling_normal30", true}, {"Necromancer", "necromancer_summoner_normal30", true},
+		{"Necromancer", "", true}, {"Paladin", "", false}, {"Sorceress", "", false},
+	} {
+		p := baseParams(c.class)
+		p.Build = c.build
+		_, scs, err := arenaBuild(andy, c.class, 11, 1, "level", []string{"18"}, p, nil)
+		if err != nil {
+			t.Fatalf("%s %q: %v", c.class, c.build, err)
+		}
+		got := slices.Contains(scs[0].Needs, "read.minions")
+		if got != c.want {
+			t.Errorf("%s %q: needs %v, want read.minions %v", c.class, c.build, scs[0].Needs, c.want)
+		}
+	}
+	if _, err := arenaNeeds("Necromancer", "no_such_table"); err == nil {
+		t.Error("an unknown table must be an error")
 	}
 }

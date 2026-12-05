@@ -10,6 +10,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/env"
@@ -26,6 +27,9 @@ import (
 func (r *Runner) Run(ctx context.Context) error {
 	r.e.Log.Info("bot runner started", "profile", r.cfg.Profile)
 	r.lastStep.Store(time.Now().UnixNano())
+	wctx, stopWatch := context.WithCancel(ctx)
+	defer stopWatch()
+	go r.watchSched(wctx)
 	for {
 		r.mu.Lock()
 		fatal := r.fatal
@@ -1096,6 +1100,10 @@ func (r *Runner) antidotesWanted() int {
 	}
 	if s.Player.Difficulty != d2.Normal || s.Player.Level < r.andarielKitFrom(s.Player.Class)-2 || r.killedBoss(task.BossAndy) {
 		return 0
+	}
+	// the encounter row of the boss carries the community count (card bosscure); no enabled row keeps the old two
+	if _, carry, ok := boss.CureFor(boss.NameAndariel, boss.Hero{Class: strings.ToLower(s.Player.Class.String()), Melee: MeleeTank(s.Player.Class)}); ok && carry > 0 {
+		return carry
 	}
 	return 2
 }

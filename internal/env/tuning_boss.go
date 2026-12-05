@@ -25,6 +25,8 @@ type BossTuning struct {
 	BRManaPotions int // mana potions a caster needs
 	BRTPCharges   int // town portal charges (tome) or scrolls
 	BRGold        int // gold kept for the refill a retreat trip triggers
+	PreAntidotes  int // antidotes drunk in a row before the first attack: 0 = the script's one, -1 = none
+	DrinkPct      int // boss fight healing drink line, life percent; 0 = the encounter row or script (Andariel 50)
 	BRMaxRetreats int // retreats inside one attempt; the last one ends the attempt (town portal out)
 }
 
@@ -49,7 +51,7 @@ func bossKnobs() []Knob {
 		{Key: "boss.andarielMinLevelMerc", Label: "Andariel level floor (living merc)", Unit: "levels", Default: 0, Min: 0, Max: 22, HigherIsBetter: true, NoHandicap: true,
 			Desc: "The same override with a living merc; 0 = the class row (every class 10, recommended 13). The quest board starts her by itself only above the act gate level (internal/plandata/actgates.json), never below these floors."},
 		{Key: "boss.retreat", Label: "Boss staging portal and retreat", Unit: "bool", Default: 0, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
-			Desc: "[dark-launch] 0: only encounter rows with onByDefault run (data, internal/boss/encounters.json: today the Paladin Andariel row); the rest keep today's behaviour (the shared chicken line and the safety town portal). 1: every enabled row runs. A running row (today Andariel) opens a staging portal before the pull, retreats through it under retreatPct to heal, and uses the row's own leave line instead of the field chicken line while the portal is open (docs/boss-staging.md). Lets the Boss Testing Ground compare on and off."},
+			Desc: "0: only encounter rows with onByDefault run (data, internal/boss/encounters.json: today the Paladin Andariel row); the rest keep today's behaviour (the shared chicken line and the safety town portal). 1: every enabled row runs. A running row (today Andariel) opens a staging portal before the pull, retreats through it under retreatPct to heal, and uses the row's own leave line instead of the field chicken line while the portal is open (docs/boss-staging.md). Lets the Boss Testing Ground compare on and off."},
 		{Key: "boss.behaviour", Label: "Boss fight: player-like behaviours", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
 			Desc: "1: while a boss staging portal is open a ready healing potion is drunk before the boss chicken line leaves the game, and after a death to a boss whose encounter row says corpseRetrieve (data, internal/boss/encounters.json: Andariel) the hero goes back for its corpse instead of writing it off. 0: today's behaviour before card bossbehaviour (the before arm of docs/probes/boss-behaviour-2026-12-04.md)."},
 		{Key: "boss.holdRings", Label: "Boss: clear the crowd in rings from the stage point", Unit: "bool", Default: 1, Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
@@ -70,5 +72,9 @@ func bossKnobs() []Knob {
 			Desc: "Gold needed at each attempt: a retreat trip refills potions and a portal, and an empty purse made G1 attempt 8 drain its gold. Below it the character levels and farms first."},
 		{Key: "boss.brMaxRetreats", Label: "Blood Raven retreats per attempt", Unit: "count", Default: 2, Min: 1, Max: 4, HigherIsBetter: false, NoHandicap: true,
 			Desc: "Retreats to the entry (drink, regroup) one attempt may use. The last one ends the attempt with a town portal; the next attempt waits for more levels."},
+		{Key: "boss.preAntidotes", Label: "Boss fight: antidotes drunk before the pull", Unit: "count", Default: 0, Min: -1, Max: 9, HigherIsBetter: false, NoHandicap: true,
+			Desc: "Antidotes drunk in a row before the first attack when poison resist is under the script's line (Andariel 75); 0 = the script's own single drink, -1 = none, N = N (each adds 30 s to the running state in the game, V read). Card antidotestack probe."},
+		{Key: "boss.drinkPct", Label: "Boss fight healing drink line", Unit: "%", Default: 0, Min: 0, Max: 90, HigherIsBetter: false, NoHandicap: true,
+			Desc: "Life percent below which a boss fight drinks a healing potion; 0 = the encounter row (drinkPct) or the script's own line (Andariel 50, other bosses 45 to 50). Kolbot SoloPlay drinks at 80 (card bossdrink A/B, docs/probes/drink-thresholds-2026-12-05.md)."},
 	}
 }

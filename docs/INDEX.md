@@ -795,7 +795,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [towntests.md](towntests.md): Table-dependent tests that rotted (TASK-401)
 - [townwedge.md](townwedge.md): townwedge: the permanent town-exit wedge (status: fix merged with card townwedge. Tags: VERIFIED = log line or test, INFERRED = reading. Evidence:...)
 - [tphoard.md](tphoard.md): tphoard: loose town portal scrolls beside a tome (status: current (card tphoard, 2026-11-20). Tags: V verified (command or source named), S secondary, U unverified.)
-- [tray-model.md](tray-model.md): Tray menu model: `didle tray model --json` (status: current (card linuxtray, 2026-12-05). One Go place (`cmd/didlebundle/tray_model.go`, function...)
+- [tray-model.md](tray-model.md): Tray menu model: `didle tray model --json` (status: current (cards linuxtray and trayquit, 2026-12-05). Card trayquit changed the last row (Quit d.idle stops...)
 - [ui-design-system.md](ui-design-system.md): d.idle watch UI design system (TASK-228, uidesign) (status: accepted design (user decisions 2026-11-09 in section 13), being implemented in small PRs (section 15)....)
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
@@ -1083,6 +1083,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [card-triage-20261104.md](process/card-triage-20261104.md): Card triage and decisions without an ADR, 2026-11-04 (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [chunker.md](process/chunker.md): Roadmap chunker (status: current, APPROVED by the maintainer 2026-11-01 (card chunker). One tool, `tools/contrib/chunker.py`, keeps...)
 - [ci-checks.md](process/ci-checks.md): CI checks (the local and queue check set) (status: current since OpenSpec removal stage 4. The old card checks (changecheck, the OpenSpec validator,...)
+- [ci-failures-2026-12-05.md](process/ci-failures-2026-12-05.md): Why the merge queue and CI keep failing (2026-12-05) (status: current. Card ciflow (TASK-2150). Counts come from the queue file of the merge queue (`queue.jsonl`, items...)
 - [ci-runners-plan.md](process/ci-runners-plan.md): CI runners plan (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-plan.md`). Not part of the public tree.)
 - [ci-runners-worker.md](process/ci-runners-worker.md): CI runners on the worker (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-worker.md`). Not part of the public tree.)
 - [cleanup-plan-20261105.md](process/cleanup-plan-20261105.md): Whole-project cleanup plan (read-only inventory, 2026-11-05) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
@@ -1295,6 +1296,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: partly done (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the seed registration...)
 - [earned-paladin-andariel-2-2026-12-04.md](probes/earned-paladin-andariel-2-2026-12-04.md): Earned Paladin to Andariel, held-out seeds 411-413, 2026-12-04 (card earnedpal) (status: INFORMATIONAL. Stopped early by the owner (decision 2026-12-04: unkitted earned runs are never quality...)
 - [earned-paladin-andariel-accel-2026-12-03.md](probes/earned-paladin-andariel-accel-2026-12-03.md): Earned Paladin to Andariel, accelerated lockstep, seed 13, 2026-12-03 (card earnedandy) (status: current, ONE seed, run stopped by me at game minute 1127 of 3000 (about 72 min wall) because the hero had...)
 - [earned-sorceress-andariel-2026-12-04.md](probes/earned-sorceress-andariel-2026-12-04.md): Earned Sorceress to Andariel (card earnedsorc, 2026-12-04) (status: INFORMATIONAL, runs STOPPED BY THE OWNER (2026-12-04, slots needed for staged-tier chains; unkitted earned...)
@@ -1384,6 +1386,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
 - [mac-app-2026-12-04.md](probes/mac-app-2026-12-04.md): Probe: d.idle.app and the dmg on the Mac (2026-12-04) (status: current. Card `macapp`; design ../research/mac-installer-2026-12-04.md. Everything below ran on the Mac...)
 - [mac-app-build3-2026-12-05.md](probes/mac-app-build3-2026-12-05.md): Probe: kit3 for the next notarized d.idle.app (2026-12-05) (status: current. Card `macbuild3`. Follows mac-menubar-2026-12-05.md. The Mac is the M4 mini (macOS 27). Tags V...)
+- [mac-app-build5-2026-12-05.md](probes/mac-app-build5-2026-12-05.md): Probe: kit5 for the next notarized d.idle.app, with the GUI drill (2026-12-05) (status: current. Card `macbuild5`. Follows mac-app-build3-2026-12-05.md and tray-quit-2026-12-05.md. The Mac is...)
 - [mac-lab-prove-2026-12-04.md](probes/mac-lab-prove-2026-12-04.md): Mac lab proof: pallheld-style Paladin T18 Andariel row and a boss-arena cell, 2026-12-04 (card maclab) (status: current. Tags: V = read from the run's own files this session, S = derived. Label: SETUP-EQUIPPED (clone...)
 - [mac-menubar-2026-12-05.md](probes/mac-menubar-2026-12-05.md): Probe: the macOS menu bar icon on the Mac (2026-12-05) (status: current. Card `mactray`; design ../research/mac-menubar-2026-12-05.md. Mac mini (M4, macOS 27.0.1). The...)
 - [mac-notify-2026-12-05.md](probes/mac-notify-2026-12-05.md): Probe: macOS notices from the d.idle helper (2026-12-05) (status: current. Card `macnotify`; design ../research/mac-notifications-2026-12-05.md. Mac mini (M4, macOS...)
@@ -1426,10 +1429,11 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [necrofloors-2026-11-26.md](probes/necrofloors-2026-11-26.md): Necromancer life floors (card necrofloors, 2026-11-26) (status: current. Source of every number: the d2-sme comparison in docs/probes/necro-readiness-2026-11-26.md (S,...)
 - [necrokeys-2026-11-26.md](probes/necrokeys-2026-11-26.md): Necromancer keys beyond F8 (card necrokeys, 2026-11-26) (status: current. Closes card necrokeys with evidence: on the d2d backend the F-key limit does not apply. Tags: V...)
 - [necromancer-act1-drill-2026-11-22.md](probes/necromancer-act1-drill-2026-11-22.md): Necromancer earned Act 1 drill (card necrodrill, 2026-11-22) (status: current. Verdict: BLOCKED, NOT ready to play. Tags: V verified in a named run, S read in a log, U...)
-- [necromancer-compare-2026-12-05.md](probes/necromancer-compare-2026-12-05.md): Necromancer build comparison: Andariel arena, table A against table B (2026-12-05) (status: PHASE 1 only (offline data and registration). The sweeps have NOT run. Cards TASK-1711 to TASK-1714,...)
+- [necromancer-compare-2026-12-05.md](probes/necromancer-compare-2026-12-05.md): Necromancer build comparison: Andariel arena, table A against table B (2026-12-05) (status: INTERIM. Phase 1 merged (agent/necroready2); necroneeds landed on agent/necroready3; the Phase 2 sweep is...)
 - [necromancer-readiness-2026-11-22.md](probes/necromancer-readiness-2026-11-22.md): Necromancer readiness audit (card necro2, 2026-11-22) (status: current; section 6 (update after the merges of the same day) supersedes sections 1 to 3 where they differ....)
 - [needs-owner-2026-11-28.md](probes/needs-owner-2026-11-28.md): Needs owner (2026-11-28 night)
 - [neo-incident-2026-12-05.md](probes/neo-incident-2026-12-05.md): Neo incident 2026-12-05 12:30: a surrounded Paladin that did not swing (status: current analysis of one owner report (card neoincident, TASK-1890). Evidence: the Neo's bot, viewer and...)
+- [nest-fight-2026-12-05.md](probes/nest-fight-2026-12-05.md): Nested fight inside a crowd retreat (cards nestfight 1891, pinfirst 1892, stallwatch 1893) (status: current. Fix and measurement for the Neo incident of 2026-12-05 (docs/probes/neo-incident-2026-12-05.md,...)
 - [night-log-2026-11-28.md](probes/night-log-2026-11-28.md): Night log 2026-11-28 (coordinator, unattended) (status: living. One line per coordinator tick. Rules: memory 'OVERNIGHT RULES' of 2026-11-28 00:30 (model:...)
 - [open-wait-2026-12-05.md](probes/open-wait-2026-12-05.md): Open before the dashboard answers (2026-12-05) (status: current (card openwait). Tags: V = verified by the named test or run, U = not run.)
 - [pactnative.md](probes/pactnative.md): pactnative: do the native difficulty levers work offline on 1.14d? (TASK-170) (status: probe result of 2026-11-08 (overnight, one hidden instance). Facts for the Pact design note...)
@@ -1536,6 +1540,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [town-plan-scenarios.md](probes/town-plan-scenarios.md): Town planner scenarios (card town1) (status: current (2026-11-21). Source: docs/design/fable-review-2026-11-21/town-planner-b-model.md section B4.)
 - [town-plan-stage2-2026-11-21.md](probes/town-plan-stage2-2026-11-21.md): Town planner, stages 1 and 2 (2026-11-21) (status: current. Design: docs/design/fable-review-2026-11-21/town-planner.md and appendix B. Nothing here was run...)
 - [town-plan-stage3-2026-11-22.md](probes/town-plan-stage3-2026-11-22.md): Town planner, stage 3 (purse), 2026-11-22 (status: current. Design: docs/design/fable-review-2026-11-21/town-planner-b-model.md (card tp-purse, TASK-757)....)
+- [trace-detectors-2026-12-05.md](probes/trace-detectors-2026-12-05.md): Trace detectors: what they find in the lab logs (2026-12-05) (status: current. Tool: `d2why -detect [-json] [-n N] FILE...` (cmd/d2why/detect.go, internal/tracedetect). Card...)
+- [tray-quit-2026-12-05.md](probes/tray-quit-2026-12-05.md): Probe: Quit d.idle, state in the icon, fast refresh, and the rocket icon (2026-12-05) (status: current. Card `trayquit`. Host: the M4 mini (macOS 27.0.1), GUI session through `open -a Terminal...)
 - [treefix3-2026-11-19.md](probes/treefix3-2026-11-19.md): treefix3: why the Inifuss tree was not found for 17 hours (2026-11-19)
 - [upstream-sync-2026-11-29.md](probes/upstream-sync-2026-11-29.md): d2d upstream sync and the item generator PR drafts (2026-11-29) (status: current (card upstreamsync2, TASK-1241, 2026-11-29). Read-only on upstream: `git fetch` and `git...)
 - [userlook-sweep-2026-11-28.md](probes/userlook-sweep-2026-11-28.md): User-look sweep, 2026-11-28

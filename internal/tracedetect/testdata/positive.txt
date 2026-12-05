@@ -1,0 +1,17 @@
+time=2026-12-05T10:00:00.000-05:00 level=INFO msg=state from=idle to=traveling activity="Walking to Andariel"
+time=2026-12-05T10:00:40.000-05:00 level=INFO msg=state from=traveling to=fighting activity="Fighting Andariel"
+time=2026-12-05T10:00:41.000-05:00 level=INFO msg=journal ev=fight phase=start fight=1 hero=Paladin level=24 area=37 hp=100
+time=2026-12-05T10:00:41.100-05:00 level=INFO msg=journal ev=engage code=target_acquired fight=1 hostiles=1 hp=100 id=7 mon=Andariel cls=156 tier=boss dist=6
+time=2026-12-05T10:00:41.900-05:00 level=INFO msg=journal ev=engage code=attack fight=1 hostiles=0 hp=100 id=7 mon=Andariel dist=6 skill=Attack
+time=2026-12-05T10:00:44.000-05:00 level=INFO msg=journal ev=engage code=idle fight=1 hostiles=1 hp=100 id=7 mon=Andariel dist=2 ms=9500 cause=preempted_by:reposition
+time=2026-12-05T10:00:50.000-05:00 level=INFO msg=journal ev=fight phase=end fight=1 dur=9000 kills=0 attacks=1 end=timeout hp=100
+time=2026-12-05T10:00:50.100-05:00 level=INFO msg="combat fight area=37 diff=0 danger=2 kills=0 damage=4 minlife=96 potions=2 dodges=0 sec=9 casts=1 kites=0 approaches=0 novas=0 forced=0 castsPerSec=0.10 end=timeout remaining=1 life=96 mana=100"
+time=2026-12-05T10:00:51.000-05:00 level=INFO msg="guard: drank Healing Potion at life 88% (state=fighting)"
+time=2026-12-05T10:00:52.000-05:00 level=INFO msg="guard: drank Healing Potion at life 30% (state=fighting)"
+time=2026-12-05T10:00:53.000-05:00 level=INFO msg="cast expect failed" skill="Fire Bolt" reason=no_effect defect=true
+time=2026-12-05T10:00:54.000-05:00 level=INFO msg="loot: pack full, item left on the ground" item="superior Quilted Armor" id=83
+time=2026-12-05T10:00:56.000-05:00 level=WARN msg="sched: late tick" gap=1.2s expected=100ms
+time=2026-12-05T10:00:57.000-05:00 level=WARN msg="invariant: a nested fight was refused" depth=1 refused=2
+time=2026-12-05T10:00:59.900-05:00 level=INFO msg="loot: 4 seen, picked 1, skipped 3 (3x no room), gold +0"
+time=2026-12-05T10:01:00.000-05:00 level=INFO msg=state from=fighting to=in_town activity="Chores in town"
+time=2026-12-05T10:01:20.000-05:00 level=INFO msg=state from=in_town to=traveling activity="Walking to Andariel"

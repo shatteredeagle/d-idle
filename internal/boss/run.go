@@ -23,6 +23,11 @@ type Opts struct {
 	AndarielMinLevel int
 	// MaxRetreats overrides Script.MaxRetreats when above 0 (Tuning.Boss.BRMaxRetreats).
 	MaxRetreats int
+	// DrinkPct overrides the healing drink line of every boss fight when above 0 (Tuning.Boss.DrinkPct, knob boss.drinkPct).
+	DrinkPct int
+	// PreAntidotes is how many antidotes are drunk in a row before the first attack (Tuning.Boss.PreAntidotes, knob boss.preAntidotes):
+	// 0 = the script's own single drink under PreAntidoteBelow, -1 = none. The game adds each drink's 30 s to the running state (V read, docs/probes/drink-thresholds-2026-12-05.md).
+	PreAntidotes int
 	// FloorOff, if set and true, skips the clvl floor of the script: the owner's one-shot try anyway (ADR 0030 amended 2026-11-24).
 	FloorOff func() bool
 	// RetreatForce (knob boss.retreat 1) turns every enabled encounter row on; without it only rows with onByDefault run.
@@ -789,7 +794,7 @@ func (r *runner) fight(ctx context.Context) error {
 			}
 			continue
 		}
-		if s.DrinkPct > 0 && life < s.DrinkPct && v.Potions > 0 && r.cool("drink", 1500*time.Millisecond) {
+		if dl := r.drinkLine(); dl > 0 && life < dl && v.Potions > 0 && r.cool("drink", 1500*time.Millisecond) {
 			if err := r.drink(ctx, v); err != nil {
 				return err
 			}
@@ -836,9 +841,16 @@ func (r *runner) fight(ctx context.Context) error {
 		r.phase("attack")
 		if !buffed {
 			buffed = true
-			if s.PreAntidoteBelow > 0 && v.PoisonRes < s.PreAntidoteBelow && v.Antidotes > 0 {
-				if err := r.a.Antidote(ctx); err != nil {
-					r.note("pre antidote: %v", err)
+			if s.PreAntidoteBelow > 0 && v.PoisonRes < s.PreAntidoteBelow && v.Antidotes > 0 && r.o.PreAntidotes >= 0 {
+				n := r.o.PreAntidotes // the knob wins; 0 asks the encounter row (bosscure), then the script's one drink
+				if n == 0 {
+					n, _, _ = CureFor(r.s.Name, Hero{Class: v.Class, Melee: v.Melee})
+				}
+				for i := 0; i < max(n, 1) && i < v.Antidotes; i++ {
+					if err := r.a.Antidote(ctx); err != nil {
+						r.note("pre antidote: %v", err)
+						break
+					}
 				}
 			}
 			if f := r.o.Hooks.BeforeAttack; f != nil {
@@ -1087,4 +1099,15 @@ func (r *runner) clearRings(ctx context.Context, oc OuterClear, step time.Durati
 		}
 	}
 	return nil
+}
+
+// drinkLine is the life percent below which the fight drinks a healing potion: the knob, else the encounter row, else the script.
+func (r *runner) drinkLine() int {
+	switch {
+	case r.o.DrinkPct > 0:
+		return r.o.DrinkPct
+	case r.enc != nil && r.enc.DrinkPct > 0:
+		return r.enc.DrinkPct
+	}
+	return r.s.DrinkPct
 }

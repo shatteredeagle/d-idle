@@ -35,4 +35,6 @@ case $o in *'spctl -a -vvv -t open --context context:primary-signature'*) ;; *) 
 case $o in *"AppIcon.icns"*"Info.plist"*) ;; *) ;; esac
 a=$("$here/macapp.sh" --dry-run --adhoc-test --launcher "$t/launcher" --menubar "$t/menubar" "$b") || fail "adhoc dry-run"
 case $a in *"--options runtime"*) fail "adhoc used the hardened runtime" ;; esac
+# the app is not in the games category (card trayquit: a games category made macOS treat the menu bar helper as a game)
+grep -q "public.app-category.utilities" release/macos/Info.plist.in && ! grep -q 'app-category.games' release/macos/Info.plist.in || { echo "macapp_test: Info.plist.in category must be utilities"; exit 1; }
 echo "macapp_test: ok"

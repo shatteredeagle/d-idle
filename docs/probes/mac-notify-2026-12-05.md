@@ -16,3 +16,7 @@
 On the Mac, unlocked: `open -a Terminal ~/macapp-work/nd.command` (about 2 minutes). Click Allow on the macOS prompt for d.idle, wait for the banner (title d.idle, the d.idle icon), click it. The trace in `~/macapp-work/notifydrill/trace.txt` then shows `notice posted: ok` and `notice clicked`; `didle open` ends with 64 or 69 there because no bot runs in the drill, which is fine. Afterwards `rm -rf ~/macapp-work/notifydrill`.
 
 The new app needs a new notarization run: `d.idle-menubar` and the bundled `didle` changed.
+
+## Second round (the production start, through Launch Services)
+
+V. The owner's first run started the helper by its path and macOS refused at once (`UNErrorDomain 1`, no question), with the screen locked at least once. Starting the helper through Launch Services (`open -n`; drill only: the plist of the scratch copy names the helper as executable) and activating first made usernoted log `Sending request for permission for app.didle.app` and present the question as a banner (not answered; it was removed 85 s later). Afterwards macOS reports the state as `denied` for `app.didle.app`, so the next notices were dropped (logged in `<data>/logs/didle.log`). U: whether the earlier refusals or the unanswered banner stored that `denied`. The owner may need System Settings, Notifications, d.idle, Allow, before the final test; the real app shares the bundle identifier. Final proof needs the notarized build and one click on the Allow banner.
