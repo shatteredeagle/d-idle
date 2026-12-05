@@ -13,7 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 2024000
 card: "antidotestack"
-branch: agent/bossdrink
+branch: agent/bossdrink2
 lane: later
 evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
 verified: U
