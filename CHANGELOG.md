@@ -8,6 +8,8 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into venuslab <!--sg:agent/venuslab-->
+- Merge branch 'main' into stalls <!--sg:agent/stalls-->
 - Merge branch 'main' into macbuild5 <!--sg:agent/macbuild5-->
 - Merge branch 'main' into farmsched <!--sg:agent/farmsched-->
 - Merge branch 'main' into dlgrad3 <!--sg:agent/dlgrad3-->
