@@ -8,6 +8,14 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/releasepath <!--sg:agent/releasepath-->
+- Merge branch 'main' into sweepnight <!--sg:agent/sweepnight-->
+- Merge branch 'main' into macapp <!--sg:agent/macapp-->
+- arenagates: drop the second lab path <!--sg:agent/arenagates-->
+- Merge origin/main into respecdriver (test-characters.md: keep both) <!--sg:agent/respecdriver-->
+- sorcstatic: class_test follows the Fire Ball table owning Static Field; card partial for the unrun arena cells <!--sg:agent/sorcstatic-->
+- Merge remote-tracking branch 'origin/main' into agent/barbshouts <!--sg:agent/barbshouts-->
+- Merge remote-tracking branch 'origin/main' into agent/palskill <!--sg:agent/palskill-->
 - Merge remote-tracking branch 'origin/main' into agent/necrotiers <!--sg:agent/necrotiers-->
 - Merge remote-tracking branch 'origin/main' into agent/monrange <!--sg:agent/monrange-->
 - Merge branch 'main' into dlcheck <!--sg:agent/dlcheck-->

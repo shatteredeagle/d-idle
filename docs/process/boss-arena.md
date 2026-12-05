@@ -1,6 +1,6 @@
 # Boss Testing Ground (card bossarena)
 
-> status: current; first sweeps ran 2026-12-03 on the lab d2d (docs/probes/bossarena-sweep-2026-12-03.md). Setup and driver changed by card arenarun (section "Row shape since arenarun"). Idea: user, 2026-12-03 (iterate boss tactics in minutes instead of 3-hour levelling runs). Built on the Proving Ground (docs/process/proving-ground.md), the gear tiers (ADR 0033) and the `boss_killed` assert of agent/actmetrics.
+> status: current; since 2026-12-04 (card arenagates) the faithful-hero rule below decides what an arena result may set. First sweeps ran 2026-12-03 on the lab d2d (docs/probes/bossarena-sweep-2026-12-03.md). Setup and driver changed by card arenarun (section "Row shape since arenarun"). Idea: user, 2026-12-03 (iterate boss tactics in minutes instead of 3-hour levelling runs). Built on the Proving Ground (docs/process/proving-ground.md), the gear tiers (ADR 0033) and the `boss_killed` assert of agent/actmetrics.
 
 Tags: V = checked offline by a test or a command run in this card, S = another doc, U = unverified until a live run.
 
@@ -50,3 +50,17 @@ The first lab runs found the original row (`goal boss:<name>` from a field start
 
 ## Default Sorceress table (2026-12-04)
 - The fresh Sorceress now plays `sorceress_normal30_atk` (Fire Ball); the cold table is `-build sorceress_normal30`. Arena cells with no `-build` use the Fire Ball table from this date; earlier cells with no `-build` used the cold one. The earned Sorceress track runs (agent/earnedsorc, seeds 401-403) used the old default: re-run on new seeds.
+
+## Owner rule: what an arena result may set (2026-12-04, card arenagates)
+The retreat rule and the damage plan are generic combat mechanics: the arena is fine for mechanics and for choosing between two arms of the same cell. A READINESS LEVEL (`internal/plandata/actgates.json`, `boss_levels.go`) may be set from arena results only when ALL hold; otherwise the result is direction only:
+1. the arena hero is FAITHFUL: the same fixed kit as the staged runs (tier from `data/gearTiers`, per level, `-gear auto`), the stats and skills the build plan gives at that level (the leveler spends the written points by the plan table, V `docs/probes/arena-gates-2026-12-04.md` section 1), the Strength the tier needs by the tier's own move (no raw stat write), the gate's six healing potions (belt plus tier kit plus `pre.kit_extra`), the purse of an earned hero (`arenaGold`), a Rogue merc or none as the gate row says; every remaining difference is a named, bounded residual in the probe doc;
+2. n >= 8 independent seeds per cell (`bossarena plan -seeds`, one fresh game per seed; the same seed again is a lockstep replay and counts once);
+3. the verdict is the runner's (`plan` writes `judge: runner`; `report` reads each run's result file: `boss_killed`, `no_writes`, the worn set at the start); a run without a boss decision is VOID, not a fail, and is rerun unchanged;
+4. the seeds and the pass rule were registered before the run (`data/seeds/heldout.json` `arena_gates`), the level is derived by the registered rule (lowest level with at least 7 of 8 kills at it and at every higher tested level) and is reported with its 95 percent Clopper-Pearson interval;
+5. the record names the bot commit, the engine build and the leveler table by name (never "default").
+
+## Row shape since arenagates (V: docs/probes/arena-gates-2026-12-04.md)
+- `-gear auto` takes, per level, the highest tier of the class table at or below the level; the Sorceress T10 is rev 2 (the T18 item list, kit and the Energy to Strength move, so a clvl 10 to 17 caster wears Greyform like the staged one).
+- Potions and scrolls given as plain items before the tier are wiped by the tier's `debug clearinv` (the first sweeps' Items never reached the hero): the healing count is `pre.kit_extra`, given after the tier's kit.
+- Purse 3000 (the earned Paladin held 3,231 at clvl 20), not 5000; no raw `debug stat 0 20`.
+- `-seeds 501,..` plans one run per seed (the row's matrix holds the seeds); `tools/provingground/bossarena.sh -seeds ...` runs them without `-repeat`.

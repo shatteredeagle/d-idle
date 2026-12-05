@@ -259,6 +259,9 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	var gearN int
 	var statTags []string
 	gearLabel := ""
+	if len(p.KitExtra) > 0 && p.GearTier == "" {
+		return Setup{}, fmt.Errorf("scenario %s: pre.kit_extra needs pre.gear_tier (the tier clears the pack first)", s.ID)
+	}
 	if p.GearTier != "" {
 		t, label, err := ResolveGearTier(p.GearTier, class)
 		if err != nil {
@@ -282,6 +285,12 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		// an earned clone arrives with a full pack: without room `debug give ... pack` fails (V earnedandy probe 2026-12-03). The
 		// clear is a ledgered SETUP write before the run start and part of the tier, so it keeps the label SETUP-EQUIPPED.
 		gs := append([]Seed{{Kind: SeedClear, Give: "debug clearinv", Reason: reason("gear tier " + label + ": empty the pack so the tier's items fit")}}, t.gearSeeds(label, reason)...)
+		for _, k := range p.KitExtra {
+			for i := 0; i < max(k.Count, 1); i++ {
+				gs = append(gs, Seed{Kind: SeedKit, Code: k.Code, Give: GiveLine(k.Code, 0, false),
+					Reason: reason(fmt.Sprintf("gear tier %s: extra kit %s (%d of %d)", label, k.Code, i+1, max(k.Count, 1)))})
+			}
+		}
 		su.Seeds = append(su.Seeds, gs...)
 		gearN, gearLabel = len(gs), label
 		su.Seeds = append(su.Seeds, lateKit...)

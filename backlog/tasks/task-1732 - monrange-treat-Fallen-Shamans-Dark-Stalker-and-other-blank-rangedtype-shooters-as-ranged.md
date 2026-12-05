@@ -1,11 +1,13 @@
 ---
 id: TASK-1732
-title: 'monrange: treat Fallen Shamans, Dark Stalker and other blank-rangedtype shooters as ranged'
-status: In Progress
+title: >-
+  monrange: treat Fallen Shamans, Dark Stalker and other blank-rangedtype
+  shooters as ranged
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-04T19:40:00Z'
-updated_date: '2026-12-04T19:40:00Z'
+updated_date: '2026-12-05T02:26:00Z'
 labels:
   - bot
   - bot-fix
