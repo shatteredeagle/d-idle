@@ -39,7 +39,24 @@ type VaultSeed struct {
 	// Capacity is the vault capacity the scenario assumes; it must equal the table base because the runner cannot change
 	// the bot's capacity (Ether steps are bought, not set): a different value makes the run BLOCKED, never silently wrong.
 	Capacity int `json:"capacity,omitempty"`
+	// TabFill fills the tabs (loot.vaultTabs) with copies of one 1 by 1 item, row by row: Main, then the plain tabs. The
+	// store is opened with tabs on, so identical bytes are separate unit records, each with a position. One real item is
+	// read from the fork, the rest are copies of its record (card vaultnowhere: the grid is full, so the next drop has nowhere to go).
+	TabFill *TabFill `json:"tab_fill,omitempty"`
 }
+
+// TabFill is pre.vault_records.tab_fill.
+type TabFill struct {
+	Code    string `json:"code"`              // a 1 by 1 item code (OneByOne)
+	Quality int    `json:"quality,omitempty"` // 0: the code's default
+	Count   int    `json:"count"`             // cells to fill, 1..TabFillMax
+}
+
+// OneByOne are the item codes a TabFill may use: ring, amulet and jewel cover one cell in the game's table (S: docs/vault.md).
+var OneByOne = map[string]bool{"rin": true, "amu": true, "jew": true}
+
+// TabFillMax is Main plus three plain tabs of 8 by 12 (data/vault/tabs.json start set).
+const TabFillMax = 4 * 8 * 12
 
 // VaultIt is one explicit record: the given item's code, quality, whether it is identified, and pin.
 type VaultIt struct {
@@ -77,6 +94,9 @@ func (v VaultSeed) Total() int {
 	for _, it := range v.Items {
 		n += max(it.N, 1)
 	}
+	if v.TabFill != nil {
+		n += v.TabFill.Count
+	}
 	return n
 }
 
@@ -100,6 +120,11 @@ func (v VaultSeed) Validate() error {
 		}
 		if it.Quality < 0 || it.Quality > 8 || it.N < 0 {
 			return fmt.Errorf("vault_records.items[%d]: quality %d n %d", i, it.Quality, it.N)
+		}
+	}
+	if f := v.TabFill; f != nil {
+		if !OneByOne[f.Code] || f.Count < 1 || f.Count > TabFillMax || f.Quality < 0 || f.Quality > 8 {
+			return fmt.Errorf("vault_records.tab_fill: code %q (want rin, amu or jew), count %d (1..%d), quality %d", f.Code, f.Count, TabFillMax, f.Quality)
 		}
 	}
 	if v.Capacity != 0 {

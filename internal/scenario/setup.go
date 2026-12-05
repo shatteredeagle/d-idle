@@ -451,9 +451,11 @@ type Seed struct {
 	Bare     bool   `json:"bare,omitempty"` // vault seed: store the record without held affixes
 	Sealed   string `json:"sealed,omitempty"`
 	// Filler marks a record whose item is any distinct real item (the count of a full vault); Fill is its running number.
-	Filler bool   `json:"filler,omitempty"`
-	Fill   int    `json:"fill,omitempty"`
-	Reason string `json:"reason"`
+	Filler bool `json:"filler,omitempty"`
+	Fill   int  `json:"fill,omitempty"`
+	// TabCopies > 0 (a tab_fill seed): the record is read once and stored TabCopies times, each in the next free cell.
+	TabCopies int    `json:"tab_copies,omitempty"`
+	Reason    string `json:"reason"`
 }
 
 // GiveLine is the verb that puts an item in the pack (V docs/forkcheats.md: `give <code> pack q<n> [unid]`).
@@ -489,6 +491,9 @@ func vaultSeeds(v VaultSeed, reason func(string) string) []Seed {
 		}
 		out = append(out, Seed{Kind: SeedVault, Code: code, Give: GiveLine(code, quality, false), Filler: true, Fill: f,
 			Pin: pin(len(out)), Reason: reason(fmt.Sprintf("vault filler record %d", f))})
+	}
+	if f := v.TabFill; f != nil {
+		out = append(out, Seed{Kind: SeedVault, Code: f.Code, Give: GiveLine(f.Code, f.Quality, false), TabCopies: f.Count, Reason: reason("vault tab fill " + f.Code)})
 	}
 	return out
 }
