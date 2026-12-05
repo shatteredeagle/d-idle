@@ -13,7 +13,7 @@ priority: medium
 ordinal: 764000
 card: "respecgear"
 no_milestone: "follows sololeveling research"
-branch: agent/respecgear
+branch: agent/respecmerc
 lane: later
 verified: S
 result: "respec steps take when_owned (item, min) tested greater-or-equal with the level (RespecDue, NextRespec); parse errors name the entry; tests with Paladin and Sorceress; ships dark with the respec driver; offline only, not verified live; the driver must fill RespecState.Owned from inventory, stash and worn (wiring card 2201)"
