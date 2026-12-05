@@ -184,3 +184,44 @@ func TestRunChanges(t *testing.T) {
 		t.Fatalf("closed: %+v", got)
 	}
 }
+
+func TestStallWatch(t *testing.T) {
+	t0 := time.Unix(1000, 0)
+	run := func(st questboard.RunStatus) map[string]questboard.Run {
+		return map[string]questboard.Run{"q/c": {Quest: "q", Chunk: "c", Status: st}}
+	}
+	j := &journalRT{}
+	ch := []runChange{{Quest: "q", Chunk: "c", From: "queued", To: "running"}}
+	lim := 20 * time.Minute
+	if got := stallWatch(j, run(questboard.RunRunning), ch, t0, lim); len(got) != 0 {
+		t.Fatalf("fresh run: %v", got)
+	}
+	if got := stallWatch(j, run(questboard.RunRunning), nil, t0.Add(19*time.Minute), lim); len(got) != 0 {
+		t.Fatalf("19 min: %v", got)
+	}
+	j.killAt = t0.Add(15 * time.Minute) // a kill is progress
+	if got := stallWatch(j, run(questboard.RunRunning), nil, t0.Add(30*time.Minute), lim); len(got) != 0 {
+		t.Fatalf("a kill 15 min in: %v", got)
+	}
+	got := stallWatch(j, run(questboard.RunRunning), nil, t0.Add(36*time.Minute), lim)
+	if len(got) != 1 || got[0].Quest != "q" || got[0].Idle < lim {
+		t.Fatalf("21 min after the kill: %v", got)
+	}
+	if again := stallWatch(j, run(questboard.RunRunning), nil, t0.Add(40*time.Minute), lim); len(again) != 0 {
+		t.Errorf("written once per status: %v", again)
+	}
+	if held := stallWatch(j, run(questboard.RunHeld), nil, t0.Add(90*time.Minute), lim); len(held) != 0 {
+		t.Errorf("a held run is not a stall: %v", held)
+	}
+}
+
+func TestEngageFamily(t *testing.T) {
+	for _, c := range []struct{ code, chain, want string }{
+		{WhyWalk, "level", "walk"}, {WhyTownChores, "chores", "chores"}, {WhyClaimTrip, "claim", "claim"},
+		{WhyQuestStep, "quest", "goal_hook"}, {WhyGuardExit, "survive", "survive"}, {WhyPlayerItems, "player", "player"},
+	} {
+		if got := engageFamily(c.code, c.chain); got != c.want {
+			t.Errorf("%s/%s: %s, want %s", c.code, c.chain, got, c.want)
+		}
+	}
+}

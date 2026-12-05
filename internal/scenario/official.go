@@ -227,17 +227,71 @@ func BossDecision(botLog []byte, boss string) bool {
 	return false
 }
 
+// KillPathBoard and KillPathLeveler are the path values of a boss kill line (docs/journal.md, internal/attempt).
+const (
+	KillPathBoard   = "board"
+	KillPathLeveler = "leveler"
+)
+
+// BossKillPath says how the bot log shows the boss dying: "board" when a boss run line of it says killed=true or a kill line
+// carries path=board, "leveler" when only kill lines with path=leveler name it (the leveler's plain clear met the boss; it is
+// labelled and never counts for an official result), "" when the log shows no labelled kill (also every log recorded before
+// the field existed, which keeps its old reading).
+func BossKillPath(botLog []byte, boss string) string {
+	var leveler bool
+	for _, l := range bytes.Split(botLog, []byte{'\n'}) {
+		if !bytes.Contains(l, []byte(`"boss`)) && !bytes.Contains(l, []byte(`"monster`)) {
+			continue
+		}
+		var v struct {
+			Msg     string `json:"msg"`
+			Boss    any    `json:"boss"`
+			Monster string `json:"monster"`
+			Killed  any    `json:"killed"`
+			Path    string `json:"path"`
+		}
+		if json.Unmarshal(l, &v) != nil {
+			continue
+		}
+		switch v.Msg {
+		case "boss run":
+			if b, _ := v.Boss.(string); strings.EqualFold(b, boss) && v.Killed == true {
+				return KillPathBoard
+			}
+		case "combat kill":
+			if !strings.EqualFold(v.Monster, boss) {
+				continue
+			}
+			switch v.Path {
+			case KillPathBoard:
+				return KillPathBoard
+			case KillPathLeveler:
+				leveler = true
+			}
+		}
+	}
+	if leveler {
+		return KillPathLeveler
+	}
+	return ""
+}
+
 // ClassifyMeasured applies decision 5 (virtual-minute budgets, VOID against FAIL) to the result of a row that has a measured
 // event (budget.stop_on). BLOCKED because the run ended or never started (a wall cap, a signal, a harness stop, an aborted
 // start) becomes VOID, except a preflight refusal, which stays BLOCKED. A RED whose only failed assertion is the boss kill,
 // with no boss decision in the log, becomes VOID: the bot never fought, so it did not fail the fight. A failed no_writes is
-// RED whatever else happened. GREEN is kept. The reason keeps the original text.
+// RED whatever else happened. GREEN is kept, except a GREEN whose boss kill came from the leveler's plain clear (path=leveler
+// and no board boss run killed it): that is VOID, the measured event was not the board's. The reason keeps the original text.
 func ClassifyMeasured(res Result, s Scenario, botLog []byte) Result {
 	if s.Budget.StopOn == "" {
 		return res
 	}
 	boss, _ := s.BossAssert()
 	switch res.Status {
+	case Green:
+		if BossKillPath(botLog, boss.Code) == KillPathLeveler {
+			res.Status, res.Reason = Void, fmt.Sprintf("%s was killed by the leveler's plain clear (path=leveler), not a board boss run: it does not count (%s)", boss.Code, res.Reason)
+		}
 	case Blocked:
 		if res.Cause == CausePreflight {
 			return res

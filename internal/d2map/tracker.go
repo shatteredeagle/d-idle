@@ -25,6 +25,15 @@ type LevelMap struct {
 	// Pending counts abutting levels whose border is not readable yet (not linked, or linked with no open cell across):
 	// a missing gate may only be late (d2dworld keeps probing). Zero on backends without a layout.
 	Pending int
+	// Doors are the level's door presets with the engine's room and built flag (empty without the levelmonsters verb).
+	Doors []Door
+	// ClosedAcross holds the linked neighbours whose collision is built (d2d lists them) but whose cells across every abutting
+	// edge read closed: toward them the gap is shut, typically a door that belongs to the neighbour (card navfarside).
+	ClosedAcross map[int]bool
+	// FarSideDoor holds the neighbours that own a shut door standing against this level (engine truth from "debug doors":
+	// owner, shut, and this level in its Pair). The door is in the neighbour's object list, not in this level's, so it cannot be
+	// operated from here (V live: docs/probes/doors-verb-2026-12-04.md); with ClosedAcross it needs no wait (card doorsverb).
+	FarSideDoor map[int]bool
 	// Unproven are the strips toward linked neighbours whose collision is not readable across yet: the inside cells are
 	// walkable, nothing proves the way through. Route and BorderCells ignore them; ExitTo walks there to make the border readable.
 	Unproven []Adjacent

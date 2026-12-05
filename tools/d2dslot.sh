@@ -14,11 +14,18 @@
 # The lock is held only while CMD runs. Exit codes: CMD's own (99 is reserved: "slot busy"), 75 no slot free within the wait (default 600 s), 2 usage.
 # Default pool size: see docs/process/worker-compute.md (measured knee minus 1); never above MAXSLOTS.
 MAXSLOTS=12
+# Lab share switch (card maclab): ~/.config/d2lab/slots holds the pool size of THIS host (0 = lab off: Proving Ground work goes to the Macs,
+# tools/labmac.sh); the env D2D_SLOTS wins over the file. Slots already held keep running; `status`/`ports` still answer.
+cfg=${D2D_SLOTS_FILE:-$HOME/.config/d2lab/slots}
+[ -n "${D2D_SLOTS:-}" ] || { [ -r "$cfg" ] && D2D_SLOTS=$(head -1 "$cfg" | tr -d ' \t'); }
 SLOTS=${D2D_SLOTS:-7}
 case $SLOTS in ''|*[!0-9]*) echo "d2dslot: bad D2D_SLOTS $SLOTS" >&2; exit 2 ;; esac
-[ "$SLOTS" -ge 1 ] || SLOTS=1
+LABOFF=; [ "$SLOTS" -ge 1 ] || { LABOFF=1; SLOTS=1; }
 [ "$SLOTS" -le "$MAXSLOTS" ] || SLOTS=$MAXSLOTS
 FREE_SLOTS=4
+# macOS (card maclab): bash 3.2, no /proc, no flock/setsid binaries (tools/macshims, put on PATH by tools/mac/pg-mac.sh). Every slot is admitted
+# by tools/mac/capacity-mac.sh (memory pressure first), the pool size is the host's slot cap.
+DARWIN=; [ "$(uname -s)" != Darwin ] || { DARWIN=1; FREE_SLOTS=0; }
 BOT_BASE=9100 VIEW_BASE=9200
 # Ports taken by other services on the worker (ss -ltn, 2026-10-30 + docs): the slot ranges must stay clear of these.
 OCCUPIED="8420 8431 8433 8445 8471 8475 8476 8477 8478 8890 8891 8895 8897 8899 4000"
@@ -34,6 +41,10 @@ pooljson() {
 # D2D_ADMIT=ok|busy forces the answer (tests). Window D2D_ADMIT_WINDOW seconds (default 10).
 admit() {
 	case ${D2D_ADMIT:-} in ok) return 0 ;; busy) echo "forced busy" ; return 1 ;; esac
+	if [ -n "$DARWIN" ]; then
+		_m=$("$(dirname "$0")/mac/capacity-mac.sh" --add 1 --quiet 2>&1) || { echo " $_m;"; return 1; }
+		return 0
+	fi
 	load1=${D2D_LOAD1:-$(cut -d' ' -f1 /proc/loadavg)}
 	w=${D2D_ADMIT_WINDOW:-10}
 	a=$(grep '^cpu ' /proc/stat); sleep "$w"; b=$(grep '^cpu ' /proc/stat)
@@ -65,7 +76,7 @@ ports)
 	for n in $(seq 0 $((SLOTS - 1))); do echo "$n $((BOT_BASE + n)) $((VIEW_BASE + n))"; done
 	exit 0 ;;
 pool) cat "$HOME/d2d-lab/slots/pool.json"; exit 0 ;;
-run) ;;
+run) [ -z "$LABOFF" ] || { echo "d2dslot: the lab share of this host is off ($cfg = 0); run it on a Mac: tools/labmac.sh run ... (docs/process/mac-lab.md)" >&2; exit 75; } ;;
 *) sed -n 2,4p "$0"; exit 2 ;;
 esac
 
@@ -87,7 +98,7 @@ case $want in ''|[0-9]*) ;; *) echo "d2dslot: bad slot $want" >&2; exit 2 ;; esa
 # group under agentrun.sh (next to this script, ship both), so killing it, a TTL (-t SECS) or an agentreap leaves no child
 # and no held lock behind. Registry agent name: $D2D_AGENT (default "slot").
 if [ -z "${D2D_UNDER_AGENTRUN:-}" ]; then
-	ar=$(dirname "$0")/agentrun.sh
+	ar=$(dirname "$0")/agentrun.sh; [ -z "$DARWIN" ] || ar=$(dirname "$0")/macshims/agentrun-mac.sh
 	if [ -x "$ar" ]; then
 		exec "$ar" "${D2D_AGENT:-slot}" ${ttl:+--ttl "$ttl"} -- env D2D_UNDER_AGENTRUN=1 "$0" run ${want:+-n "$want"} -w "$wait" -- "$@"
 	fi
@@ -117,7 +128,7 @@ while :; do
 		[ $rc = 99 ] || exit $rc
 	done
 	if [ "$(date +%s)" -ge "$deadline" ]; then
-		[ -z "$busy" ] || echo "d2dslot: host busy$(case $busy in *"(load)"*) echo " (load)";; esac), slot >= $FREE_SLOTS refused:$busy" >&2
+		if [ -n "$busy" ]; then lt=; case $busy in *"(load)"*) lt=" (load)" ;; esac; echo "d2dslot: host busy$lt, slot >= $FREE_SLOTS refused:$busy" >&2; fi
 		echo "d2dslot: no free slot within ${wait}s" >&2; exit 75
 	fi
 	sleep 2

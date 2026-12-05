@@ -1,0 +1,199 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "engage.pack.paladin",
+   "title": "Engagement arena, Paladin: a mixed Fallen pack (8 Fallen, 2 Shamans) in Blood Moor, then a walk through Cold Plains and back, clear time and fight endings measured from the fight log (card engagefix)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/bot/yield.go",
+    "internal/bot/engaged.go"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "difficulty": "normal",
+    "start": "field",
+    "area": 2,
+    "level": 10,
+    "gear_tier": "Paladin/T10",
+    "gold": 2000,
+    "items": [
+     {
+      "code": "hp1",
+      "count": 8
+     },
+     {
+      "code": "mp1",
+      "count": 4
+     },
+     {
+      "code": "tsc",
+      "count": 4
+     }
+    ],
+    "belt": [
+     "hp1",
+     "hp1",
+     "hp1",
+     "hp1"
+    ],
+    "full_life": true,
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 8
+     },
+     {
+      "monster": "fallenshaman1",
+      "n": 2
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor"
+   },
+   "budget": {
+    "virtual_min": 8
+   },
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     800,
+     801,
+     802,
+     803,
+     804,
+     805,
+     806,
+     807
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED/IMPOSSIBLE, mechanics and direction only, never evidence about balance or play): level, gold, tier kit, potions by debug verbs, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card engagefix (docs/probes/engagement-fix-2026-12-04.md). Two arms: the bot at the commit before the card and at the card tip, same seeds 800-807 (data/seeds/heldout.json key engagement). The verdict numbers come from tools/provingground/engagement_stats.py over the bot logs, not from these asserts.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight.tick ",
+     "min": 1,
+     "why": "the fight loop ran (V marker: castfirst.go fightTick)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "engage.pack.sorceress",
+   "title": "Engagement arena, Sorceress: a mixed Fallen pack (8 Fallen, 2 Shamans) in Blood Moor, then a walk through Cold Plains and back, clear time and fight endings measured from the fight log (card engagefix)",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/bot/yield.go",
+    "internal/bot/engaged.go"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "difficulty": "normal",
+    "start": "field",
+    "area": 2,
+    "level": 10,
+    "gear_tier": "Sorceress/T10",
+    "gold": 2000,
+    "items": [
+     {
+      "code": "hp1",
+      "count": 8
+     },
+     {
+      "code": "mp1",
+      "count": 4
+     },
+     {
+      "code": "tsc",
+      "count": 4
+     }
+    ],
+    "belt": [
+     "hp1",
+     "hp1",
+     "hp1",
+     "hp1"
+    ],
+    "full_life": true,
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 8
+     },
+     {
+      "monster": "fallenshaman1",
+      "n": 2
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor"
+   },
+   "budget": {
+    "virtual_min": 8
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     800,
+     801,
+     802,
+     803,
+     804,
+     805,
+     806,
+     807
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED/IMPOSSIBLE, mechanics and direction only, never evidence about balance or play): level, gold, tier kit, potions by debug verbs, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card engagefix (docs/probes/engagement-fix-2026-12-04.md). Two arms: the bot at the commit before the card and at the card tip, same seeds 800-807 (data/seeds/heldout.json key engagement). The verdict numbers come from tools/provingground/engagement_stats.py over the bot logs, not from these asserts.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight.tick ",
+     "min": 1,
+     "why": "the fight loop ran (V marker: castfirst.go fightTick)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}
