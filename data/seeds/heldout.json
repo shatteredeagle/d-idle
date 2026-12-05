@@ -106,6 +106,42 @@
     "evidence": "docs/probes/mana-kit-fit-2026-12-04.md",
     "note": "Criteria run, not a release claim and not part of the 10-seed rule. Evidence: docs/probes/mana-kit-fit-2026-12-04.md"
   },
+  "boss_behaviour_3": {
+    "decided": "2026-12-04 (owner go, card palexp, committed before any measured run)",
+    "seeds": [620, 621, 622, 623, 624, 625, 626, 627],
+    "track": "Paladin damage experiment: skill and aura usage against Andariel (arena, CHEATED setup, direction only)",
+    "build": "Paladin clvl 14, T10 faithful kit, merc on, Normal, arena mana fix of card palexp",
+    "arms": "A baseline; A/A (A again, the noise); B no avoid Sacrifice; C Might pinned for bosses and Holy Fire only with 6 or more hostiles; D skill points moved to Sacrifice and Might (opt-in variant table); E = B+C+D if each helps or does not hurt. Same binary, same seeds, one factor per arm (docs/research/paladin-skill-usage-audit-2026-12-04.md section 7)",
+    "pass_rule": "kills of 8 per arm, runner judged, writes after start 0; an arm helps when it is 3 or more kills better than the A/A beyond noise, or hero contact dps is up with no extra deaths; direction evidence, not a gate",
+    "note": "Fresh seeds, never used. A rerun after a fix is exploratory only."
+  },
+  "boss_behaviour_4": {
+    "decided": "2026-12-04 (owner decision: fix the arena per-level life and rerun clvl 14 only; card palexp, committed before any run)",
+    "seeds": [640, 641, 642, 643, 644, 645, 646, 647],
+    "track": "properly built clvl 14 Paladin against Andariel (arena, CHEATED setup, direction only)",
+    "build": "Paladin clvl 14, T10 faithful kit, merc on, Normal, arena max mana and max life of a played level-up",
+    "arms": "A baseline (boss.behaviour default on main); A/A; C combat.holyFireMinMonsters 6; N boss.behaviour 0 (no staging)",
+    "pass_rule": "kills of 8 per arm, runner judged, writes after start 0; the thesis holds when any arm kills 5 or more of 8; direction evidence, not a gate",
+    "note": "Fresh seeds, never used. A rerun after a fix is exploratory only."
+  },
+  "boss_behaviour_5": {
+    "decided": "2026-12-05 (owner decision: capability test, card palexp, committed before any run)",
+    "seeds": [650, 651, 652, 653, 654, 655, 656, 657],
+    "track": "Andariel alone at Paladin clvl 14 (arena, field start, clear_spare: every other monster of the level killed by setup, CHEATED, mechanics and capability only)",
+    "build": "Paladin clvl 14, T10 faithful kit, merc on, Normal, arena max mana and max life of a played level-up",
+    "arms": "current main default behaviour; A/A on the same seeds",
+    "pass_rule": "kills of 8, runner judged, writes after start 0; the kill is the point (owner rule), deaths and potions do not matter",
+    "note": "Fresh seeds, never used. Capability evidence, not a readiness claim."
+  },
+  "boss_behaviour_6": {
+    "decided": "2026-12-05 (owner decision: level sweep with the crowd, card palexp, committed before any run)",
+    "seeds": [660, 661, 662, 663, 664, 665, 666, 667, 670, 671, 672, 673, 674, 675, 676, 677, 680, 681, 682, 683, 684, 685, 686, 687],
+    "track": "Paladin clvl 16 (660-667), 18 (670-677) and 20 (680-687) from town with the normal arena pack (arena, CHEATED setup, direction only)",
+    "build": "Paladin, gear tier auto (highest tier at or below the level: T10 at 16, T18 at 18 and 20), merc on, Normal, arena max mana and life of a played level-up",
+    "arms": "current main default behaviour, no opt-in arm",
+    "pass_rule": "kills of 8 per level, runner judged, writes after start 0; Clopper-Pearson 95 percent interval from the report; the lowest level at 8 of 10 expectancy is named only if the interval supports it",
+    "note": "Fresh seeds, never used; each seed counted once (seed-determinism study)."
+  },
   "results": [
     {
       "date": "2026-12-03",

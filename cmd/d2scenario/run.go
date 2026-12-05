@@ -654,6 +654,11 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 			return seedOut{}, fmt.Sprintf("life after the points and gear: %v", err)
 		}
 	}
+	if su.FullLife && s.Pre.HeroProfile == scenario.HeroPlayed && su.FromSave == "" { // after the last fill, the maxima a played level-up gives (card palexp)
+		if err := grantLevelMana(ctx, c, s, r.Class, tabs, p.ledger); err != nil {
+			return seedOut{}, fmt.Sprintf("mana and life of the level: %v", err)
+		}
+	}
 	if _, err := c.Step(ctx, 50); err != nil {
 		return seedOut{}, fmt.Sprintf("settle: %v", err)
 	}
@@ -1417,4 +1422,56 @@ func readScriptedTaps(path string) (taps []string, at []float64) {
 		taps, at = append(taps, r.Tap), append(at, r.At)
 	}
 	return taps, at
+}
+
+// grantLevelMana gives the played hero the maximum mana and life its level implies. The level is a raw stat write, which
+// grants no per-level gain (card palexp; V clip frames: max mana 15 at clvl 14 to 20 where a played Paladin has about
+// 34; life lacks the same 2 per level): each verb adds (level-1) x charstats gain to the maximum read back and fills the
+// current value to it, all ledgered SETUP writes. Tables without gains (the smoke stand-in) leave the maxima alone.
+func grantLevelMana(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, class string, tabs hero.Tables, ledger string) error {
+	g, ok := tabs.(hero.Gainer)
+	if !ok {
+		return nil
+	}
+	qm, ok := g.ManaPerLevel(class)
+	if !ok {
+		return fmt.Errorf("class %q is not in charstats", class)
+	}
+	ql, _ := g.LifePerLevel(class)
+	sv, _, err := c.State(ctx)
+	if err != nil || sv.Mana.Max <= 0 || sv.Life.Max <= 0 {
+		return fmt.Errorf("no mana or life read (%v)", err)
+	}
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	defer lf.Close()
+	enc := json.NewEncoder(lf)
+	for _, st := range []struct {
+		what         string
+		maxID, curID int
+		have, q      int
+	}{{"mana", 9, 8, sv.Mana.Max, qm}, {"life", 7, 6, sv.Life.Max, ql}} {
+		add := hero.LevelGain(s.Pre.Level, st.q)
+		if add == 0 {
+			continue
+		}
+		want := st.have + add
+		for _, v := range []struct{ line, why string }{
+			{fmt.Sprintf("debug stat %d %d", st.maxID, want*256), fmt.Sprintf("SETUP: maximum %s of clvl %d: %d plus %d a played level-up gives (charstats %s per level %d quarter points)", st.what, s.Pre.Level, st.have, add, st.what, st.q)},
+			{fmt.Sprintf("debug stat %d %d", st.curID, want*256), fmt.Sprintf("SETUP: %s to full (%d of %d)", st.what, want, want)},
+		} {
+			l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: v.line, Reason: v.why}
+			rep, err := c.Do(ctx, v.line)
+			if rep != nil {
+				l.Reply = rep.Rest
+			}
+			_ = enc.Encode(l)
+			if err != nil {
+				return fmt.Errorf("%s: %w", v.line, err)
+			}
+		}
+	}
+	return nil
 }
