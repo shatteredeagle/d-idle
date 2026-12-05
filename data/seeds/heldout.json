@@ -64,6 +64,25 @@
     "evidence": "docs/probes/earned-paladin-andariel-2-2026-12-04.md"
 
   },
+  "engagement": {
+    "decided": "2026-12-04 (coordinator brief, card engagefix)",
+    "track": "engagement-arena",
+    "seeds": [800, 801, 802, 803, 804, 805, 806, 807],
+    "build": "Paladin and Sorceress",
+    "pass_rule": "NOT a pass/fail gate: direction evidence. Before and after arms of card engagefix on the same seeds, one factor (the bot commit); metrics: time to clear, kills per minute, fights ended with hostiles left, targets dropped, idle with hostiles.",
+    "note": "Registered before any run. Arena rows are CHEATED/IMPOSSIBLE-setup (mechanics only, docs/process/boss-arena.md); nothing is tuned on these seeds; a rerun after a change is exploratory only.",
+    "status": "pending",
+    "evidence": "docs/probes/engagement-fix-2026-12-04.md"
+  },
+  "boss_behaviour": {
+    "decided": "2026-12-04 (coordinator brief, card bossbehaviour, committed before any measured run)",
+    "seeds": [600, 601, 602, 603, 604, 605, 606, 607],
+    "track": "boss behaviour (arena, CHEATED setup, direction only)",
+    "build": "Paladin clvl 14, T10 faithful kit (pack potions after the tier clear), merc on, Normal",
+    "arms": "before: boss.behaviour 0; after: boss.behaviour 1; same binary, same seeds, boss.retreat default (the Paladin Andariel row is onByDefault), start in town with the board Start tap so the boss run runs",
+    "pass_rule": "kills reported per seed per arm; the pass is a kill; deaths and potions do not count against it (owner rule); judged by the runner (VOID versus FAIL per docs/official-rows.md)",
+    "note": "Seeds 600-607 were never used before. A rerun after a fix is exploratory only."
+  },
   "results": [
     {
       "date": "2026-12-03",

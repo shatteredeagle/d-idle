@@ -129,6 +129,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		add(fmt.Sprintf("quest record %d", q.Record), fmt.Sprintf("debug quest set %d 0x%04x", q.Record, q.Word))
 		tags["quest-word"] = true
 	}
+	var lateKit []Seed    // pack items of a scenario with a gear tier: the tier's `debug clearinv` runs after the verbs, so they are given after it (card bossbehaviour, V clips 2026-12-04: the potions were wiped)
 	var floor [][2]string // ground items, dropped after the position verb: a drop before it lands where the hero stood (the town)
 	items := append(append([]Item(nil), p.Items...), p.Pack...)
 	for _, it := range items {
@@ -146,6 +147,11 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		switch it.Where {
 		case "", "pack":
 			for i := 0; i < n; i++ {
+				if p.GearTier != "" && it.Quality == 0 && !it.Unid {
+					lateKit = append(lateKit, Seed{Kind: SeedKit, Code: it.Code, Give: GiveLine(it.Code, 0, false),
+						Reason: reason(fmt.Sprintf("item %s (%d of %d), after the gear tier's pack clear", it.Code, i+1, n))})
+					continue
+				}
 				add("item "+it.Code, fmt.Sprintf("debug give %s pack%s", it.Code, flags))
 			}
 		case "ground": // the verb without a place drops the item beside the hero and takes the quality as a bare number (V docs/forkcheats.md)
@@ -287,6 +293,7 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 		}
 		su.Seeds = append(su.Seeds, gs...)
 		gearN, gearLabel = len(gs), label
+		su.Seeds = append(su.Seeds, lateKit...)
 		tags[gearTierTag] = true
 		for _, m := range t.Stats {
 			statTags = append(statTags, fmt.Sprintf("%s%s>=%d", StatMoveTagPrefix, m.To, m.Min))

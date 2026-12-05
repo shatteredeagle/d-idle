@@ -1,0 +1,268 @@
+{
+ "version": "didle.geartiers/1",
+ "class": "Necromancer",
+ "source": "V for the item codes, requirements and base stats: this install's armor.tsv, weapons.tsv and charstats.tsv (read in this card, strength 15 dex 25 base, wand and staff bases need no strength, Necromancer heads ne1..ne5 need 12 to 25); V for the strength by level: the plan rows of internal/plandata/build-necromancer_leveling_normal30.json and build-necromancer_summoner_normal30.json, which buy the same strength (15 base, 35 at clvl 18, 47 from clvl 21); S for the choice of a caster wand plus necromancer head from Maxroll and SoloPlay (docs/research/necromancer-readiness-2026-12.md section 1).",
+ "note": "Fixed Normal gear tiers, white (quality 0) shop bases only, so the floor a median player could buy or find by that level; no named unique, set item or runeword is worn because no give verb makes one deterministic (gaps say which). Strength is the limit, not the plan: each tier's armour fits the strength of BOTH candidate tables (Teeth and Bone Spear leveling table and the summoner default). Belt columns are staged by the arena (-belt hp1,hp1,mp1,mp1: healing and mana), not by this file. Entry blocks carry no gate number: tagged U, owner card necroarena. No combat profile, encounter or gate row is touched.",
+ "tiers": {
+  "T10": {
+   "clvl": 10,
+   "entry": {
+    "clvl": 10,
+    "clvl_margin": 1,
+    "gold_max": 1600,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: no Necromancer gate level exists yet (card necroarena, TASK-1714, owns the measurement); clvl is the tier's own floor, not a gate. Purse is about 160 gold per level of the tier rounded up to 100 (the Paladin earned-curve rule of docs/research/testing-methodology-review-2026-12-04.md finding 2, class independent income, U for a Necromancer); merc on is the free Rogue of ADR 0006; potions 6 is the summoner archetype row of internal/plandata/actgates.json (S, provisional)."
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "wnd",
+     "name": "Wand"
+    },
+    {
+     "slot": "lhand",
+     "code": "ne1",
+     "name": "Preserved Head"
+    },
+    {
+     "slot": "torso",
+     "code": "lea",
+     "name": "Leather Armor"
+    },
+    {
+     "slot": "head",
+     "code": "skp",
+     "name": "Skull Cap"
+    },
+    {
+     "slot": "gloves",
+     "code": "vgl",
+     "name": "Heavy Gloves"
+    },
+    {
+     "slot": "feet",
+     "code": "lbt",
+     "name": "Leather Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "vbl",
+     "name": "Light Belt"
+    }
+   ],
+   "gaps": [
+    "Strength 15 (the class base; plan rows buy none before clvl 12): Leather Armor (15) and Skull Cap (15) are the heaviest pieces that fit, Heavy Boots (18) and Belt(M) (25) do not",
+    "Teeth wand or staff with +skills (Akara shop, S Maxroll) and Iros Torch: affixes and uniques are not deterministic by base code, a white Wand is worn",
+    "Merc gear: no verb gives or equips merc gear (fork gap)"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T18": {
+   "clvl": 18,
+   "entry": {
+    "clvl": 18,
+    "clvl_margin": 1,
+    "gold_max": 2900,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: no Necromancer gate level exists yet (card necroarena, TASK-1714, owns the measurement); clvl is the tier's own floor, not a gate. Purse is about 160 gold per level of the tier rounded up to 100 (the Paladin earned-curve rule of docs/research/testing-methodology-review-2026-12-04.md finding 2, class independent income, U for a Necromancer); merc on is the free Rogue of ADR 0006; potions 6 is the summoner archetype row of internal/plandata/actgates.json (S, provisional)."
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "ywn",
+     "name": "Yew Wand"
+    },
+    {
+     "slot": "lhand",
+     "code": "ne3",
+     "name": "Unraveller Head"
+    },
+    {
+     "slot": "torso",
+     "code": "brs",
+     "name": "Breast Plate"
+    },
+    {
+     "slot": "head",
+     "code": "hlm",
+     "name": "Helm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl",
+     "name": "Bracers (M)"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Chain Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "mbl",
+     "name": "Belt (M)"
+    }
+   ],
+   "gaps": [
+    "Strength 35 at clvl 18 in both candidate tables (15 base plus 20 plan points at clvl 12, 13, 17, 18): Breast Plate (30) is the best torso that fits, Chain Mail (48) does not",
+    "Maelstromwrath (Yew Wand unique), Bone Wand: left white, uniques and +skill rolls are not deterministic by base code",
+    "Rings, amulet, Rune/Charsi finds: left out; Merc gear: no verb (fork gap)"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T24": {
+   "clvl": 24,
+   "entry": {
+    "clvl": 24,
+    "clvl_margin": 1,
+    "gold_max": 3900,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: no Necromancer gate level exists yet (card necroarena, TASK-1714, owns the measurement); clvl is the tier's own floor, not a gate. Purse is about 160 gold per level of the tier rounded up to 100 (the Paladin earned-curve rule of docs/research/testing-methodology-review-2026-12-04.md finding 2, class independent income, U for a Necromancer); merc on is the free Rogue of ADR 0006; potions 6 is the summoner archetype row of internal/plandata/actgates.json (S, provisional)."
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "bwn",
+     "name": "Bone Wand"
+    },
+    {
+     "slot": "lhand",
+     "code": "ne5",
+     "name": "Demon Head"
+    },
+    {
+     "slot": "torso",
+     "code": "brs",
+     "name": "Breast Plate"
+    },
+    {
+     "slot": "head",
+     "code": "bhm",
+     "name": "Bone Helm"
+    },
+    {
+     "slot": "gloves",
+     "code": "tgl",
+     "name": "Light Gauntlets"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Chain Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "tbl",
+     "name": "Heavy Belt"
+    }
+   ],
+   "gaps": [
+    "Strength 47 at clvl 24 (35 plus plan points at 19, 20, 21): Splint Mail (51) and Light Plate Boots (50) do not fit, Breast Plate (30) and Chain Boots (30) stay",
+    "Gravenspine (+10 str, +10 dex) and Wormskull (Bone Helm unique): left white, uniques are not deterministic by base code",
+    "Rings, amulet, merc gear: left out (fork gap)"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T30": {
+   "clvl": 30,
+   "entry": {
+    "clvl": 30,
+    "clvl_margin": 1,
+    "gold_max": 4900,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: no Necromancer gate level exists yet (card necroarena, TASK-1714, owns the measurement); clvl is the tier's own floor, not a gate. Purse is about 160 gold per level of the tier rounded up to 100 (the Paladin earned-curve rule of docs/research/testing-methodology-review-2026-12-04.md finding 2, class independent income, U for a Necromancer); merc on is the free Rogue of ADR 0006; potions 6 is the summoner archetype row of internal/plandata/actgates.json (S, provisional)."
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "gwn",
+     "name": "Grim Wand"
+    },
+    {
+     "slot": "lhand",
+     "code": "ne5",
+     "name": "Demon Head"
+    },
+    {
+     "slot": "torso",
+     "code": "brs",
+     "name": "Breast Plate"
+    },
+    {
+     "slot": "head",
+     "code": "bhm",
+     "name": "Bone Helm"
+    },
+    {
+     "slot": "gloves",
+     "code": "tgl",
+     "name": "Light Gauntlets"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Chain Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "tbl",
+     "name": "Heavy Belt"
+    }
+   ],
+   "gaps": [
+    "Strength 47 at clvl 30 (the plan buys no more after clvl 21): same body armour limits as T24",
+    "Uniques and +skill rolls on wand, shield and helm: left white, not deterministic by base code",
+    "Rings, amulet, merc gear: left out (fork gap)"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  }
+ }
+}

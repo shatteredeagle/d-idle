@@ -257,6 +257,7 @@ func TestArenaBuildFlag(t *testing.T) {
 	}
 }
 
+<<<<<<< HEAD
 // The faithful row (card arenagates): gear auto picks the tier by level, the healing count the gate wants comes after the
 // tier's pack clear (pre.kit_extra, the tier kit and belt counted), the purse is the earned one, no raw strength write, and one
 // run per independent seed. Two classes.
@@ -311,5 +312,51 @@ func TestArenaFaithfulRow(t *testing.T) {
 	}
 	if _, err := autoTier("Sorceress", 5); err == nil {
 		t.Error("auto tier below the lowest tier must be an error that names the level")
+=======
+// -from-town starts in town (the board's Start tap runs the boss run) and -behaviour sets the knob of the arms; both classes.
+func TestArenaFromTownAndBehaviourArm(t *testing.T) {
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		for _, arm := range []string{"on", "off", ""} {
+			p := baseParams(class)
+			p.FromTown, p.Behaviour = true, arm
+			_, scs, err := arenaBuild(andy, class, 600, 1, "level", []string{"14"}, p, nil)
+			if err != nil {
+				t.Fatalf("%s: %v", class, err)
+			}
+			s := scs[0]
+			if s.Pre.Start != "town" || s.Pre.Area != 0 || s.Pre.ClearSpare != "" {
+				t.Errorf("%s: pre start %q area %d spare %q", class, s.Pre.Start, s.Pre.Area, s.Pre.ClearSpare)
+			}
+			v, has := s.Trigger.Knobs["boss.behaviour"]
+			want := map[string]any{"on": 1, "off": 0}[arm]
+			if arm == "" && has || arm != "" && v != want {
+				t.Errorf("%s arm %q: knob %v (set %v)", class, arm, v, has)
+			}
+		}
+	}
+}
+
+// A Necromancer cell builds at every tier with either candidate table (Teeth and Bone Spear leveling table, summoner default);
+// a table of another class is refused; the Paladin and Sorceress rows keep building (card necrotiers).
+func TestArenaNecromancerBothBuilds(t *testing.T) {
+	for _, build := range []string{"", "necromancer_leveling_normal30", "necromancer_summoner_normal30"} {
+		p := arenaParams{Level: 30, Gear: "T10", Merc: true, Belt: "hp1,hp1,mp1,mp1", Build: build}
+		plan, scs, err := arenaBuild(andy, "Necromancer", 11, 3, "gear", []string{"T10", "T18", "T30"}, p, nil)
+		if err != nil {
+			t.Fatalf("build %q: %v", build, err)
+		}
+		if len(plan.Cells) != 3 || scs[1].Pre.GearTier != "Necromancer/T18" || scs[0].Trigger.Build != build {
+			t.Errorf("build %q: %+v %q", build, scs[1].Pre.GearTier, scs[0].Trigger.Build)
+		}
+	}
+	p := arenaParams{Level: 30, Gear: "T10", Belt: "hp1,hp1,mp1,mp1", Build: "sorceress_normal30_atk"}
+	if _, _, err := arenaBuild(andy, "Necromancer", 11, 1, "level", []string{"18"}, p, nil); err == nil {
+		t.Error("a Sorceress table for a Necromancer cell was accepted")
+	}
+	p.Build, p.Level = "necromancer_leveling_normal30", 12
+	p.Gear = "T18"
+	if _, _, err := arenaBuild(andy, "Necromancer", 11, 1, "level", []string{"12"}, p, nil); err == nil || !strings.Contains(err.Error(), "clvl 18") {
+		t.Errorf("tier above level: %v", err)
+>>>>>>> origin/main
 	}
 }

@@ -72,10 +72,12 @@ type Fighter struct {
 	gridFn  func(*d2.Snapshot) (panel.Grid, error) // tests; nil = the data tables
 	sight   func(a, b input.Point) bool            // tests; nil = Sighter or the collision grid
 	ignores map[uint32]ignoreRec
+	commit  commitState // target commitment and requeues (commit.go)
 	rng     *rand.Rand
 
 	keys          map[int]string // skill id -> verified F-key
 	dmu           sync.Mutex     // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
+	board         atomic.Bool    // a board boss run is running (SetBoard): a boss kill line says path=board
 	staged        atomic.Bool    // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
 	sendMu        sync.Mutex     // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
 	lastDrink     map[PotionKind]time.Time
@@ -304,6 +306,7 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 		}
 	}
 	in.Walking = f.walking.Load()
+	in.Staged = f.staged.Load() && f.e.Tune.Boss.Behaviour != 0
 	in.Quest = f.questCrowd.Load()
 	in.Crowd, in.Adjacent = Crowd(p, hs, float64(t.CrowdAdjacent))
 	in.Arrival = f.arrivalCrowd(p, hs)
@@ -440,6 +443,18 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 // SetStaged says a boss staging portal is open: while set, Safety offers no town portal (or crowd abandon) of its own, so a
 // boss fight is not ended by the escape portal; the encounter row's retreat and its chicken line decide (review G1, G2).
 func (f *Fighter) SetStaged(on bool) { f.staged.Store(on) }
+
+// SetBoard says a board boss run owns the fight (set by the runner around the boss script, docs/journal.md "Path"): a boss
+// kill logged while it is set carries path=board, otherwise path=leveler (the leveler's plain clear met the boss).
+func (f *Fighter) SetBoard(on bool) { f.board.Store(on) }
+
+// killPath is the path field of a boss kill line.
+func (f *Fighter) killPath() string {
+	if f.board.Load() {
+		return "board"
+	}
+	return "leveler"
+}
 
 // Staged reports SetStaged.
 func (f *Fighter) Staged() bool { return f.staged.Load() }
