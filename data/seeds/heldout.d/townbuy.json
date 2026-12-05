@@ -1,0 +1,55 @@
+{
+  "townbuy_noregression": {
+    "key": "townbuy_noregression",
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-05 (owner priority brief, agent townbuy)",
+    "registered": "2026-12-05, before any run of this block",
+    "state": "fresh (never used before)",
+    "judge": "the runner's result file per run (boss_killed, status, no_writes); no hand verdict",
+    "attempts": "one run per seed per arm; a VOID run is rerun unchanged on the same seed",
+    "arms": "Paladin and Sorceress clvl 18 gate cell (arenagates recipe), before = origin/main tree, after = agent/townbuy tip (carry 4 antidotes from the encounter row, gold floor per difficulty); pass rule: kills of 8 after must not drop beyond A/A noise",
+    "cells": {
+      "pal18_before": [
+        2200,
+        2201,
+        2202,
+        2203,
+        2204,
+        2205,
+        2206,
+        2207
+      ],
+      "pal18_after": [
+        2208,
+        2209,
+        2210,
+        2211,
+        2212,
+        2213,
+        2214,
+        2215
+      ],
+      "sor18_before": [
+        2216,
+        2217,
+        2218,
+        2219,
+        2220,
+        2221,
+        2222,
+        2223
+      ],
+      "sor18_after": [
+        2224,
+        2225,
+        2226,
+        2227,
+        2228,
+        2229,
+        2230,
+        2231
+      ]
+    }
+  }
+}

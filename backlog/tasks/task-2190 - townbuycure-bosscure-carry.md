@@ -23,6 +23,7 @@ owns:
   - "internal/boss/cure_test.go"
   - "internal/bot/loop.go"
   - "internal/bot/hellrules_test.go"
+  - "data/seeds/heldout.d/townbuy.json"
 result: "Ships ON. Row data: Andariel rows (all four) preAntidotes 1 (same single drink as before, V by reading the runner) and carryAntidotes 4 (was 2). CureFor, runner and bot.antidotesWanted read it; unit tests pass offline (boss, bot). Duriel and Mephisto stubs stay off. Not verified live: see the no-regression line in the branch report."
 exclusive: []
 contracts: []
