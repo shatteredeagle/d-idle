@@ -41,7 +41,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: the four Act 2 monster audits (monfid2a to monfid2d) each proposed matrix text, chart data, bot findings and a night run. Done when: the matrix carries one set of cross-act rows, one combined validated chart, one ranked open-items list with the bot findings tied to cards, and a night plan for the emulator differentials.
+Consumer: TASK-1871 to TASK-1879 (bot cards) and the night run of docs/research/fidelity-open-items-2026-12-05.md. Why: the four Act 2 monster audits (monfid2a to monfid2d) each proposed matrix text, chart data, bot findings and a night run. Done when: the matrix carries one set of cross-act rows, one combined validated chart, one ranked open-items list with the bot findings tied to cards, and a night plan for the emulator differentials.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
