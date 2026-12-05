@@ -30,5 +30,8 @@ Both arms are RED on the same assertion (`ran but is still needed`, a quest step
 - Trips are unchanged (168 to 174, 170 to 172): the extra low-water trips replace mana trips that would have come later.
 - Not verified live: a live equipment readback (the row carries no gear check beyond the bot log), the Paladin potions used, a rich hero (gold above the floor from the start), and max mana 65.
 
-## Decision for the owner
-The knob `resource.packBufferPct` ships at 100. If the death rise is judged real, set it to 0 (the old behaviour) while the Gate kit gets its own card.
+## Second check (card packbuffer2, seeds 3000-3007 so far)
+Seeds 3000-3015 were registered first (`data/seeds/heldout.d/packbuffer2.json`); the first half (3000-3007, M4) is in: off 5 deaths, on 7. Pooled over the three 8-seed sets: off 8 of 24 runs, on 15 of 24, ratio 1.9. Where they died: 13 of the 15 deaths with the buffer are in area 26 (the Monastery Gate), 5 of the 8 without. At death the heroes with the buffer carried 3 to 6 healing and 2 to 5 mana potions in the pack and a thin belt: pack potions cannot be drunk in a fight, and the guard counts them, so the buffer opens the road to a hero whose belt is not full (S, from the minute lines before each death; U as the cause). The deaths are not the buffer trips themselves: 5 low-water trips per 8 seeds and none of the deaths follows one. The second half (3008-3015) was still running when this was written.
+
+## Decision
+The class table now gives the Sorceress, Necromancer and Druid no pack buffer (data, `classtraits.json`); the Paladin, Amazon, Assassin and Barbarian keep the healing buffer (Paladin row: no deaths). `resource.packBufferPct` stays 100 and is the global scale. The measured Sorceress need (a belt column that stays full on the road) is a belt-fill question, not a shop-buffer one.

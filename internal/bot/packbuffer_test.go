@@ -21,10 +21,10 @@ func TestPackBufferFromData(t *testing.T) {
 		pct    int
 		hp, mp int
 	}{
-		{"sorceress clvl 16, 35 mana", bufSnap(d2.Sorceress, 16, 35), 100, 2, 3},
-		{"sorceress clvl 16, 65 mana", bufSnap(d2.Sorceress, 16, 65), 100, 2, 5},
-		{"sorceress at half size", bufSnap(d2.Sorceress, 16, 65), 50, 1, 3},
-		{"sorceress, knob off", bufSnap(d2.Sorceress, 16, 65), 0, 0, 0},
+		{"sorceress carries none (more gate deaths in the lab)", bufSnap(d2.Sorceress, 16, 35), 100, 0, 0},
+		{"barbarian clvl 20", bufSnap(d2.Barbarian, 20, 0), 100, 5, 0},
+		{"paladin at half size", bufSnap(d2.Paladin, 20, 60), 50, 2, 0},
+		{"paladin, knob off", bufSnap(d2.Paladin, 20, 60), 0, 0, 0},
 		{"paladin clvl 10", bufSnap(d2.Paladin, 10, 40), 100, 2, 0},
 		{"paladin clvl 4", bufSnap(d2.Paladin, 4, 20), 100, 0, 0},
 		{"unknown class", bufSnap(d2.Class(9), 16, 65), 100, 0, 0},
@@ -42,7 +42,7 @@ func TestFullChoresCarryThePackBuffer(t *testing.T) {
 	for _, tc := range []struct {
 		class  d2.Class
 		hp, mp int
-	}{{d2.Sorceress, 2, 3}, {d2.Paladin, 4, 0}} {
+	}{{d2.Barbarian, 5, 0}, {d2.Paladin, 4, 0}} {
 		rg := newRig(t)
 		s := bufSnap(tc.class, 16, 35)
 		s.Player.Life, s.Player.MaxLife = 100, 100
@@ -71,11 +71,11 @@ func TestLowWaterBeforeTheGuard(t *testing.T) {
 		haveHP, haveMP int
 		wantTrip       bool
 	}{
-		{"sorceress, 2 mana left, gold", d2.Sorceress, 900, 16, 6, 2, true},
-		{"sorceress, 5 mana", d2.Sorceress, 900, 16, 6, 5, false},
-		{"sorceress, 2 mana, no gold above the floor", d2.Sorceress, 200, 16, 6, 2, false},
-		{"sorceress, 2 mana, below the kit gate level", d2.Sorceress, 900, 5, 6, 2, false},
+		{"sorceress has no buffer, so no buffer trip", d2.Sorceress, 900, 16, 6, 0, false},
+		{"paladin, healing down to 2 of 6, below the kit gate level", d2.Paladin, 900, 5, 2, 0, false},
+		{"paladin, no gold above the floor", d2.Paladin, 200, 16, 2, 0, false},
 		{"paladin, healing down to 4 of 6", d2.Paladin, 900, 16, 4, 0, true},
+		{"barbarian, healing down", d2.Barbarian, 900, 16, 5, 0, true},
 		{"paladin, healing 8", d2.Paladin, 900, 16, 8, 0, false},
 		{"paladin never trips for mana", d2.Paladin, 900, 16, 8, 0, false},
 	} {

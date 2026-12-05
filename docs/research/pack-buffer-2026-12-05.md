@@ -19,11 +19,11 @@ Data first. `internal/d2/classtraits.json` gets a `packBuffer` list per class: r
 
 | class | rows (U, judgment) |
 |---|---|
-| Sorceress, Necromancer, Druid | clvl 1: hp 1, mana 200 percent of max mana (2 to 8 potions); clvl 12: hp 2, same mana |
+| Sorceress, Necromancer, Druid | none since 2026-12-05 (the first table had hp 1 to 2 and mana 200 percent of max mana, 2 to 8 potions; removed after the lab showed more deaths at the Monastery Gate, probe doc section 'Second check'). The mana code path stays and is tested with a synthetic row |
 | Paladin, Amazon, Assassin | clvl 6: hp 2; clvl 15: hp 4; no spare mana |
 | Barbarian | clvl 6: hp 3; clvl 15: hp 5; no spare mana |
 
-Examples: Sorceress clvl 16 with 35 mana: 3 spare mana and 2 healing; with 65 mana: 5 and 2. Paladin clvl 16: 4 healing.
+Examples: Paladin clvl 16: 4 healing. The removed Sorceress row gave 3 spare mana at 35 max mana and 5 at 65.
 
 Knobs (ship ON, safe defaults, `resource.packBuffer*`): `packBufferPct` 100 (scales the table, 0 = off), `packBufferGold` 250 (gold that must stay in the purse after a spare is bought), `packBufferKeepCells` 8 (free pack cells kept), `packBufferLowPct` 50 (trip mark, 0 = no buffer trip).
 

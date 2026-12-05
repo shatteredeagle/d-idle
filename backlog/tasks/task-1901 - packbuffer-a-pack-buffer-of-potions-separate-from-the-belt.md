@@ -18,7 +18,7 @@ ship: on
 evidence: "log line `town: pack buffer bought` after a visit; trip reason `pack buffer low`; row route.manakitfit-sorc"
 lane: later
 verified: U
-result: "Pack buffer shipped ON (data in classtraits.json, knobs resource.packBuffer*, shop buys spares after the kit above a gold floor and within free cells, low-water trip before the road guard). Offline tests two classes, fail-first. Mac lab, row route.manakitfit-sorc 8+8 seeds, 2 arms: blocks 37 to 30 and 50 to 41, NOT zero; deaths 1 to 3 and 2 to 5 (small n); Paladin row no deaths. Verified in the lab, not on a live game. Details docs/probes/pack-buffer-2026-12-05.md"
+result: "Pack buffer shipped ON (data in classtraits.json, knobs resource.packBuffer*, shop buys spares after the kit above a gold floor and within free cells, low-water trip before the road guard). Offline tests two classes, fail-first. Mac lab, row route.manakitfit-sorc 8+8 seeds, 2 arms: blocks 37 to 30 and 50 to 41, NOT zero; deaths rose (pooled 24 seeds: off 8, on 15), so the casters carry no buffer since the second check (data); Paladin row no deaths. Verified in the lab, not on a live game. Details docs/probes/pack-buffer-2026-12-05.md"
 owns:
   - "internal/d2/classtraits.go"
   - "internal/d2/classtraits.json"

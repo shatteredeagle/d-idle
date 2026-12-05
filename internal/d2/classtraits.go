@@ -136,14 +136,20 @@ func PackBufferFor(c Class, clvl, maxMana, manaRestore int) (hp, mp int, err err
 	if err != nil {
 		return 0, 0, err
 	}
+	hp, mp = packBufferOf(t.PackBuffer, clvl, maxMana, manaRestore)
+	return hp, mp, nil
+}
+
+// packBufferOf is PackBufferFor over a row list (the class table, or a synthetic one in a test).
+func packBufferOf(rows []PackBufferRow, clvl, maxMana, manaRestore int) (hp, mp int) {
 	var row *PackBufferRow
-	for i := range t.PackBuffer {
-		if t.PackBuffer[i].FromClvl <= clvl {
-			row = &t.PackBuffer[i]
+	for i := range rows {
+		if rows[i].FromClvl <= clvl {
+			row = &rows[i]
 		}
 	}
 	if row == nil {
-		return 0, 0, nil
+		return 0, 0
 	}
 	hp = row.HP
 	if row.MPBarPct > 0 {
@@ -153,5 +159,5 @@ func PackBufferFor(c Class, clvl, maxMana, manaRestore int) (hp, mp int, err err
 		}
 		mp = min(max(mp, row.MPMin), row.MPMax)
 	}
-	return hp, mp, nil
+	return hp, mp
 }

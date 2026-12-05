@@ -88,7 +88,8 @@ func TestMercAuraHireableInItsDifficulty(t *testing.T) {
 	}
 }
 
-// TestPackBufferFor: the buffer is data per class and level; mana scales to the pool; an unknown class is an error.
+// TestPackBufferFor: the buffer is data per class and level; an unknown class is an error. The casters carry none: the
+// lab rows (docs/probes/pack-buffer-2026-12-05.md, pack-buffer-2-2026-12-05.md) showed more Monastery Gate deaths with it.
 func TestPackBufferFor(t *testing.T) {
 	cases := []struct {
 		name         string
@@ -96,13 +97,11 @@ func TestPackBufferFor(t *testing.T) {
 		clvl, mana   int
 		wantHP, want int
 	}{
-		{"sorceress clvl 16, 35 mana", Sorceress, 16, 35, 2, 3},
-		{"sorceress clvl 16, 65 mana", Sorceress, 16, 65, 2, 5},
-		{"sorceress clvl 30, 400 mana is capped", Sorceress, 30, 400, 2, 8},
-		{"sorceress clvl 1, unknown mana asks the row minimum", Sorceress, 1, 0, 1, 2},
+		{"sorceress carries none", Sorceress, 16, 35, 0, 0},
+		{"necromancer carries none", Necromancer, 20, 80, 0, 0},
 		{"paladin clvl 4 has none yet", Paladin, 4, 60, 0, 0},
 		{"paladin clvl 10", Paladin, 10, 60, 2, 0},
-		{"paladin clvl 20 has more healing, still no spare mana", Paladin, 20, 200, 4, 0},
+		{"paladin clvl 20 has more healing, no spare mana", Paladin, 20, 200, 4, 0},
 		{"barbarian clvl 20", Barbarian, 20, 0, 5, 0},
 	}
 	for _, tc := range cases {
@@ -113,5 +112,15 @@ func TestPackBufferFor(t *testing.T) {
 	}
 	if _, _, err := PackBufferFor(Class(9), 10, 50, 30); err == nil {
 		t.Error("an unknown class must be an error")
+	}
+}
+
+// The mana part scales to the pool (a synthetic mana row: no class ships one now).
+func TestPackBufferManaScales(t *testing.T) {
+	rows := []PackBufferRow{{FromClvl: 1, HP: 1, MPBarPct: 200, MPMin: 2, MPMax: 8}}
+	for _, tc := range []struct{ mana, want int }{{35, 3}, {65, 5}, {400, 8}, {0, 2}} {
+		if _, mp := packBufferOf(rows, 16, tc.mana, 30); mp != tc.want {
+			t.Errorf("max mana %d: %d spare mana potions, want %d", tc.mana, mp, tc.want)
+		}
 	}
 }
