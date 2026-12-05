@@ -16,19 +16,19 @@ card: "priorartkolbot"
 branch: agent/priorartkolbot
 lane: next
 verified: U
-result: ""
+result: "Docs only. docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md (code read in the Kolbot and SoloPlay clones, no run, no live game) and ten To Do cards 2021 to 2030. tools/preflight-local.sh and leakcheck run; nothing verified live."
 owns:
   - "docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md"
-  - "backlog/tasks/task-2021 - bossdrink-a-per-boss-healing-potion-line-A-B-50-against-70-and-80-for-the-Andari.md"
-  - "backlog/tasks/task-2022 - potpack-class-and-level-rows-for-the-pack-potion-stock-healing-and-mana.md"
-  - "backlog/tasks/task-2023 - dangerscore-an-expected-damage-danger-score-as-one-more-input-of-the-safety-decisi.md"
-  - "backlog/tasks/task-2024 - antidotestack-antidote-drink-on-poison-in-ordinary-Normal-combat-and-a-probe-of-stac.md"
-  - "backlog/tasks/task-2025 - evademask-a-protected-section-for-retreat-walks-upkeep-gold-interlude-pickup-and.md"
-  - "backlog/tasks/task-2026 - awaydensity-choose-the-step-away-cell-by-monster-density-and-an-open-line-test-aga.md"
-  - "backlog/tasks/task-2027 - mercdrink-merc-potion-line-A-B-at-50-against-75-in-the-Andariel-arena.md"
-  - "backlog/tasks/task-2028 - shrinewell-use-shrines-and-wells-met-on-the-walk-by-rule.md"
-  - "backlog/tasks/task-2029 - stagehold-check-our-Andariel-stage-tile-against-the-Rush-script-tile-and-the-3-s.md"
-  - "backlog/tasks/task-2030 - escapecc-Howl-or-Terror-before-the-town-portal-for-the-two-classes-that-own-the.md"
+  - "backlog/tasks/task-2021 - bossdrink-boss-healing-potion-line.md"
+  - "backlog/tasks/task-2022 - potpack-pack-potion-stock-rows.md"
+  - "backlog/tasks/task-2023 - dangerscore-expected-damage-danger-score.md"
+  - "backlog/tasks/task-2024 - antidotestack-antidote-in-Normal-combat.md"
+  - "backlog/tasks/task-2025 - evademask-protected-retreat-walk.md"
+  - "backlog/tasks/task-2026 - awaydensity-step-away-by-density.md"
+  - "backlog/tasks/task-2027 - mercdrink-merc-potion-line-AB.md"
+  - "backlog/tasks/task-2028 - shrinewell-use-shrines-and-wells.md"
+  - "backlog/tasks/task-2029 - stagehold-Andariel-stage-tile-check.md"
+  - "backlog/tasks/task-2030 - escapecc-Howl-or-Terror-before-portal.md"
   - "backlog/tasks/task-2020 - priorartkolbot-Kolbot-ecosystem-deep-read-and-ten-ranked-ideas.md"
 exclusive: []
 contracts: []
@@ -42,7 +42,7 @@ Why: the owner asked for every community script and write-up that could tighten 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Deep read doc with V/S/I/U tags, comparison table and ten ranked ideas
-- [ ] #2 Ten To Do cards (2021 to 2030) with owns, acceptance criteria and a test shape
-- [ ] #3 Preflight clean (or the task-1806 failure on main named)
+- [x] #1 Deep read doc with V/S/I/U tags, comparison table and ten ranked ideas
+- [x] #2 Ten To Do cards (2021 to 2030) with owns, acceptance criteria and a test shape
+- [x] #3 Preflight clean (or the task-1806 failure on main named)
 <!-- AC:END -->
