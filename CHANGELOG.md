@@ -8,6 +8,12 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/macnotify <!--sg:agent/macnotify-->
+- Merge remote-tracking branch 'origin/main' into agent/neoincident <!--sg:agent/neoincident-->
+- Merge branch 'main' into act2matrix <!--sg:agent/act2matrix-->
+- Merge remote-tracking branch 'origin/main' into agent/livefeed2 <!--sg:agent/livefeed2-->
+- Merge remote-tracking branch 'origin/main' into agent/d2denvfix <!--sg:agent/d2denvfix-->
+- cardfix1806: fill the controls line of the vaultnowhere card <!--sg:agent/cardfix1806-->
 - cardfix1805: fill the controls line of the vaultscfix card <!--sg:agent/cardfix1805-->
 - Merge branch 'main' into monfid2a <!--sg:agent/monfid2a-->
 - Merge branch 'main' into monfid2b <!--sg:agent/monfid2b-->
