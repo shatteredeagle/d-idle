@@ -27,7 +27,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Guides say: portal before the middle room, clear it from the door, shut the door behind you if you can, she is passive until the carpet. Owner suggests staging at the stairs room. Done when a scenario measures deaths before the boss, followers pulled to the carpet and portal trips with staging at the stairs versus at the middle room door, using our own tile data for room names.
 
-Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7.
+Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7. Consumer: the actgates.json and plan data owner (coordinator picks the card when the measurement is done).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

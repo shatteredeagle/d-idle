@@ -27,7 +27,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Guides say she can get stuck on the pool of blood and that barrels and the pool give kiting cover; our kite uses fixed offsets (docs/boss.md). Done when the room geometry from our tile data and a kite path around the pool are tested in the arena against the current offsets.
 
-Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7.
+Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7. Consumer: the actgates.json and plan data owner (coordinator picks the card when the measurement is done).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

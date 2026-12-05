@@ -27,7 +27,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Guides carry 3 to 5 antidotes and drink one or two on arrival; our gate has 2 and drinks when poisoned. Poison is most of her damage (spray 50 to 100, sting 100 to 200 per community tables). Done when the antidote value and duration for 1.14d are read from the game data and an arena comparison of 2 late versus 4 early antidotes shows poison life lost per fight and potions used.
 
-Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7.
+Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7. Consumer: the actgates.json and plan data owner (coordinator picks the card when the measurement is done).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

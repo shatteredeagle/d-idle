@@ -27,7 +27,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Andariel fire is -50 and lightning 50, so a fire spell does about three times the damage of a lightning one at equal base (community numbers plus docs/data.md). The default Sorceress uses Charged Bolt (about 20 dps, kill 50 s in the anatomy clips). Done when an arena comparison of a Charged Bolt table against a Fire Bolt table (skill 5 to 9) gives kill seconds, mana use and the level at which the swap pays, and the wrong 'lightning is her weakest resist' line in andariel-chain-needs is corrected by the owner of that file.
 
-Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7.
+Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7. Consumer: the actgates.json and plan data owner (coordinator picks the card when the measurement is done).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

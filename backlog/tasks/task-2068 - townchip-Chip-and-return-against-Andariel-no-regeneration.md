@@ -27,7 +27,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Act bosses do not regenerate and guides expect several tries; fidstatic read no regeneration but left her activity while the hero is in town as inferred. Done when an arena trace shows her life across a hero trip to town, how many trips a clvl 14 and clvl 16 hero needs, and that she does not act while the hero is in town.
 
-Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7.
+Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7. Consumer: the actgates.json and plan data owner (coordinator picks the card when the measurement is done).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

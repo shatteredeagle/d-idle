@@ -27,7 +27,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Every Maxroll class guide throws Strangling Gas at elite groups from clvl 6 and restocks by selling and rebuying. The bot throws none. Done when a leveling run clvl 5 to 12 with and without gas potions gives XP per game minute, gold and deaths, and the target families' poison resist (not Andariel, 80 percent) is listed from monstats.
 
-Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7.
+Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7. Consumer: the actgates.json and plan data owner (coordinator picks the card when the measurement is done).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

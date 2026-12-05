@@ -27,7 +27,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Secondary sources disagree on act boss experience (x1 versus 500 percent), and Maxroll lists Andariel at level 13 and 1,282 base experience against our level 12. Done when monstats and the experience code give the three numbers with V tags and act1curve is marked right or wrong.
 
-Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7.
+Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7. Consumer: the actgates.json and plan data owner (coordinator picks the card when the measurement is done).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

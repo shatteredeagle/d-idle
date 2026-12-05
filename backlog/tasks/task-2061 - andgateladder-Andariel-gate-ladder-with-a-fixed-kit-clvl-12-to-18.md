@@ -27,7 +27,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Community players kill Normal Andariel at clvl 12 to 17; our gates sit at 18 (Paladin, Sorceress, Necromancer provisional). Each gate level costs 100 to 400 game minutes of leveling (act1curve). Done when a ladder of arena cells with a fixed staged kit (not the cheated T10 kit), retreat on, three seeds per cell, records win, deaths, life at the pull and kill seconds, and says which gate level the data supports.
 
-Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7.
+Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7. Consumer: the actgates.json and plan data owner (coordinator picks the card when the measurement is done).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

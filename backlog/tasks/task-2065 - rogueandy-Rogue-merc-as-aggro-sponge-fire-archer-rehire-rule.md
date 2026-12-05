@@ -27,7 +27,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Before Andariel the only merc is the Act 1 Rogue; guides pick fire arrows (her fire is -50) and rehire after each death. Our chain doc calls the Rogue effectively required. Done when hero life lost per second with and without a living Rogue, the revive and rehire gold from the shop log, and the right arrow type are measured.
 
-Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7.
+Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7. Consumer: the actgates.json and plan data owner (coordinator picks the card when the measurement is done).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

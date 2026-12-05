@@ -27,7 +27,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Maxroll and Almar say Iron Maiden plus a golem or skeletons next to her kills her, clvl 16 enough. Our docs have no necromancer Andariel recipe and the gate is provisional at 18. Done when an emulator check shows whether Iron Maiden reflects her damage in 1.14d and whether Dim Vision limits her ranged attacks (tools/emu/vq_curse.py style), and two arena cells (clvl 16 and 18) test the recipe.
 
-Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7.
+Source: docs/research/priorart/community-knowledge-2026-12-05.md section 7. Consumer: the actgates.json and plan data owner (coordinator picks the card when the measurement is done).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
