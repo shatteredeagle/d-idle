@@ -134,6 +134,7 @@ backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 cmd/d2bot/adapters.go  credit-runner  cainfix4
+cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  bossdrink
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
@@ -193,12 +194,14 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch/boss.pullHold.json  credit-runner  andystage
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
+data/seeds/heldout.d/andystage.json  credit-runner  andystage
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
 data/seeds/heldout.d/stalls.json  credit-runner  stalls
 data/seeds/heldout.d/townbuy.json  credit-runner  townbuycure
@@ -213,6 +216,7 @@ data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
 docs/away-drill.md  live-agent  awaydrill
 docs/contracts/decision-queue.md  credit-runner  qqueue
+docs/contracts/merc-policy.md  credit-runner  andystage
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
@@ -230,6 +234,7 @@ docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/invariants.md  credit-runner  thrashfix
+docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  bossdrink
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stalls
@@ -256,6 +261,7 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
@@ -294,6 +300,7 @@ docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesign
+docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
@@ -317,11 +324,15 @@ docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/viewer-fps.md  credit-runner  viewerfps2mac
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/drinkline_test.go  credit-runner  bossdrink
+internal/boss/encounter.go  credit-runner  andystage
 internal/boss/encounter.go  credit-runner  bossdrink
 internal/boss/encounter.go  credit-runner  townbuycure
+internal/boss/encounters.json  credit-runner  andystage
 internal/boss/encounters.json  credit-runner  bossdrink
 internal/boss/encounters.json  credit-runner  townbuycure
 internal/boss/preantidote_test.go  credit-runner  antidotestack
+internal/boss/pullhold_test.go  credit-runner  andystage
+internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  bossdrink
 internal/boss/run.go  credit-runner  townbuycure
 internal/bot/  credit-runner  amazonbow
@@ -378,8 +389,11 @@ internal/combat/fight.go  credit-runner  navstall
 internal/combat/hammerspot.go  credit-runner  hammerspot
 internal/combat/hammerspot_test.go  credit-runner  hammerspot
 internal/combat/hard.go  credit-runner  antidotestack
+internal/combat/mercfield_test.go  credit-runner  andystage
+internal/combat/position.go  credit-runner  andystage
 internal/combat/position.go  credit-runner  awaydensity
 internal/combat/position_test.go  credit-runner  awaydensity
+internal/combat/pure_test.go  credit-runner  andystage
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
@@ -403,10 +417,12 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
+internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  bossdrink
 internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stalls
 internal/env/tuning_combat.go  credit-runner  antidotestack
+internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_town.go  credit-runner  stalls
 internal/fidvendor  live-agent  fidprobe-vendor
@@ -418,6 +434,8 @@ internal/loot/goldfloor.go  credit-runner  townbuyfloor
 internal/loot/goldfloor.json  credit-runner  townbuyfloor
 internal/loot/loot.go  credit-runner  townbuyfloor
 internal/loot/poor_test.go  credit-runner  townbuyfloor
+internal/merc/gear_test.go  credit-runner  andystage
+internal/merc/logs_test.go  credit-runner  andystage
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navbot
