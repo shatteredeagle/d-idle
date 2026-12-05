@@ -16,7 +16,7 @@ no_milestone: "dark-launch criteria run"
 branch: agent/dlmana
 lane: now
 evidence: docs/probes/mana-kit-fit-2026-12-04.md
-result: "Criteria run on the Mac lab (M4), 8 seeds x 2 arms, 16 runs, writes after start 0: NOT MET. Knob 1 still shows `blocked monastery (N mana potions < 3)` on every seed (256 lines vs 290 at knob 0, seed noise): fillRoute (task World) never gets ManaKitBarPct/MaxMana, only guardWorld does, so the knob is inert for the gate and the log. go test task and bot green. Verified live on the lab (CHEATED fixture, mechanics only). Not flipped, not graduated; fix proposed in the doc."
+result: "Wiring fixed (fillManaKit helper shared by fillRoute and guardWorld, test TestFillRouteManaKitFit fails first) and the 8-seed run repeated on the Mac lab (M4), writes after start 0: flat-floor blocks gone (290 lines at knob 0 vs 50 at knob 1, all `0 mana potions < 1`), 4 deaths vs 3 at the Monastery Gate, invariants about equal (no-earn 1 at knob 1 only). Criteria NOT met as written (remaining blocks, deaths in both arms). Equipment readback not captured. Verified live on the lab (CHEATED fixture, mechanics only). Not flipped, not graduated."
 verified: 2026-12-04 Mac lab run, docs/probes/mana-kit-fit-2026-12-04.md
 controls: "knob 0 arm is the control: it must show the route guard block line (flat count 2 with 1 potion); a knob 0 arm without it means the setup does not reach the guard and the run proves nothing"
 owns:
