@@ -80,11 +80,13 @@ if [ -n "$scname" ]; then mkdir -p \$VL/sc/$scname; tar xzf $stage_wsl/in/labven
 mkdir -p \$VL/runs
 cd \$T
 LABVENUS_JOB=$job setsid nohup bash $inner > \$VL/runs/$job.start.log 2>&1 < /dev/null &
-echo started
+pid=\$!; sleep 4 # the session must outlive the start: a job whose launcher exits at once is killed with it
+kill -0 \$pid 2>/dev/null && echo started || { echo "job did not start: \$(cat \$VL/runs/$job.start.log)"; exit 1; }
 EOS
+	[ $? = 0 ] || { echo "labvenus: the job did not start" >&2; exit 4; }
 	echo "$job" > "$state/$job"
 	# the owner watchdog: a Windows-side process (CIM, so it outlives this ssh session); it stops the job when the owner starts using the PC
-	ssh "${SSHO[@]}" "$LABWIN_SSH" "\$r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine = 'powershell -NoProfile -ExecutionPolicy Bypass -File $LABWIN_STAGE/watch-venus.ps1 -Job $job -Distro $LABWIN_DISTRO -User $LABWIN_USER -Dir $LABWIN_STAGE -MaxSecs ${ttl:-28800}'}; \$r.ReturnValue" 2>/dev/null | grep -qx 0 || echo "labvenus: WARNING the owner watchdog did not start" >&2
+	ssh "${SSHO[@]}" "$LABWIN_SSH" "\$r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{CommandLine = 'powershell -NoProfile -ExecutionPolicy Bypass -File $LABWIN_STAGE/watch-venus.ps1 -Job $job -Distro $LABWIN_DISTRO -User $LABWIN_USER -Dir $LABWIN_STAGE -MaxSecs ${ttl:-28800}'}; \$r.ReturnValue" 2>/dev/null | tr -d '\r' | grep -qx 0 || echo "labvenus: WARNING the owner watchdog did not start" >&2
 	echo "$job"; echo "labvenus: job $job; follow: tools/labvenus.sh tail $job | status | cancel $job | fetch $job" >&2 ;;
 status)
 	ctl_ship || exit 4
