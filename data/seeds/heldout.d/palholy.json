@@ -24,20 +24,7 @@
         5010,
         5011
       ],
-      "pal18_ours_aa": [
-        5012,
-        5013,
-        5014,
-        5015,
-        5016,
-        5017,
-        5018,
-        5019,
-        5020,
-        5021,
-        5022,
-        5023
-      ],
+      "pal18_ours_aa": [],
       "pal18_hf": [
         5024,
         5025,
@@ -79,8 +66,52 @@
         5061,
         5062,
         5063
-      ]
-    }
+      ],
+      "m4_pal18_ours": [
+        5100,
+        5101,
+        5102,
+        5103,
+        5104,
+        5105,
+        5106,
+        5107,
+        5108,
+        5109,
+        5110,
+        5111
+      ],
+      "m4_pal18_hf": [
+        5112,
+        5113,
+        5114,
+        5115,
+        5116,
+        5117,
+        5118,
+        5119,
+        5120,
+        5121,
+        5122,
+        5123
+      ],
+      "m4_pal18_ours_aa": [
+        5124,
+        5125,
+        5126,
+        5127,
+        5128,
+        5129,
+        5130,
+        5131,
+        5132,
+        5133,
+        5134,
+        5135
+      ],
+      "pal18_ours_aa_note": "M1 A/A not run (ceiling); seeds 5012-5023 stay unused"
+    },
+    "amendment_1": "2026-12-05, before any run of the M4 cells: the first cells ran on the M1 mini (a different engine build than the M4: pal18_ours 12 of 12, pal18_hf 12 of 12, a ceiling), so the same A/B repeats on the M4 (the engine of the slotest cells) with new seeds; host is part of the cell name. pal18_aa and pal16 cells run on the M4 only."
   },
   "palholy_necro_reconcile": {
     "key": "palholy_necro_reconcile",
