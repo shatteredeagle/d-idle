@@ -133,6 +133,17 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+backlog/tasks/task-2341 - hcparity-softcore-and-hardcore-decide-the-same-in-the-decision-data.md  credit-runner  questionsreview
+backlog/tasks/task-2342 - qevidence-answer-rates-from-the-session-records-at-hand.md  credit-runner  questionsreview
+backlog/tasks/task-2343 - sheetisolation-policy-rows-share-no-knob-and-no-point-data-test.md  credit-runner  questionsreview
+backlog/tasks/task-2344 - cardsoff-one-switch-no-question-card-opens-policy-then-default.md  credit-runner  questionsreview
+backlog/tasks/task-2345 - returndecisions-return-screen-what-I-decided-in-place-of-missed-questions.md  credit-runner  questionsreview
+backlog/tasks/task-2346 - rulesfreeze-learned-rules-frozen-mapped-to-policy-where-exact-told-once.md  credit-runner  questionsreview
+backlog/tasks/task-2347 - sheettrim-visible-policy-sheet-cut-to-the-vetted-rows-proof-row-each.md  credit-runner  questionsreview
+backlog/tasks/task-2348 - onedial-one-risk-dial-in-place-of-survival-dial-stance-and-retreat.md  credit-runner  questionsreview
+backlog/tasks/task-2349 - setuppicks-plan-and-objective-picks-from-vetted-lists-imbue-as-an-order.md  credit-runner  questionsreview
+backlog/tasks/task-2350 - qretire-retire-the-learning-code-and-archive-the-question-docs.md  credit-runner  questionsreview
+backlog/tasks/task-2351 - noadvice-no-better-or-worse-line-and-no-Worth-making-advice.md  credit-runner  questionsreview
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  bossdrink
@@ -217,6 +228,7 @@ data/sweeps/trend.jsonl  credit-runner  sweepnight
 docs/away-drill.md  live-agent  awaydrill
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
+docs/design/player-questions-review-2026-12-05.md  credit-runner  questionsreview
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
