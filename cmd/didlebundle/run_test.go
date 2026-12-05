@@ -28,7 +28,7 @@ func TestBuildPlan(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p.Dashboard != "http://127.0.0.1:40001" || p.Ctl != "/run/user/1000/didle-abcd/d2d.sock.ctl" {
+	if p.Dashboard != "http://127.0.0.1:40001" || p.Ctl != pj("/run/user/1000/didle-abcd/d2d.sock.ctl") {
 		t.Fatalf("%+v", p)
 	}
 	args := strings.Join(p.Bot.Args, " ")
@@ -42,7 +42,7 @@ func TestBuildPlan(t *testing.T) {
 	}
 	env := strings.Join(p.Bot.Env, "\n")
 	for _, w := range []string{"D2D_BIN=/b/d2d/d2d", "D2D_DATA=/games/D2", "D2BOT_WATCH_ADDR=127.0.0.1:40001", "D2BOT_WATCH_ANSWER_ADDR=127.0.0.1:40002",
-		"D2DVIEW_ADDR=127.0.0.1:40003", "D2BOT_WATCH_TOKEN_FILE=/b/data/watch.token", "D2BOT_DATA=/b/data"} {
+		"D2DVIEW_ADDR=127.0.0.1:40003", "D2BOT_WATCH_TOKEN_FILE=" + pj("/b/data/watch.token"), "D2BOT_DATA=/b/data"} {
 		if !strings.Contains(env, w) {
 			t.Errorf("env lacks %q", w)
 		}
@@ -136,10 +136,10 @@ func TestRunDir(t *testing.T) {
 		return ""
 	}
 	a := RunDir(env, "/tmp", 7, "/data/a")
-	if !strings.HasPrefix(a, "/run/user/7/didle-") || a == RunDir(env, "/tmp", 7, "/data/b") {
+	if !strings.HasPrefix(a, pj("/run/user/7/didle-")) || a == RunDir(env, "/tmp", 7, "/data/b") {
 		t.Fatalf("%s", a)
 	}
-	if b := RunDir(func(string) string { return "" }, "/tmp", 7, "/data/a"); !strings.HasPrefix(b, "/tmp/didle-7/didle-") {
+	if b := RunDir(func(string) string { return "" }, "/tmp", 7, "/data/a"); !strings.HasPrefix(b, pj("/tmp/didle-7/didle-")) {
 		t.Fatalf("%s", b)
 	}
 }
@@ -393,7 +393,7 @@ func setupMachine(t *testing.T) (deps, *fakeRunner, *bytes.Buffer, *bytes.Buffer
 	var out, errb bytes.Buffer
 	d := deps{Stdout: &out, Stderr: &errb, Getenv: func(k string) string {
 		if k == "XDG_RUNTIME_DIR" {
-			return t.TempDir()
+			return shortRunBase(t)
 		}
 		return ""
 	}, Environ: []string{"PATH=/bin"}, Exe: filepath.Join(root, "didle"), Tmp: t.TempDir(), UID: 1,

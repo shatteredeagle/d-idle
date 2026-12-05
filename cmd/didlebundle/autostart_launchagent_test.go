@@ -30,7 +30,7 @@ func TestLaunchAgentText(t *testing.T) {
 	if len(args) != 4 || args[0] != e.Exe || args[3] != e.Data {
 		t.Errorf("round trip: %q", args)
 	}
-	if got := e.launchAgentFile(); got != "/h/Library/LaunchAgents/app.didle.launcher.plist" {
+	if got := e.launchAgentFile(); got != pj("/h/Library/LaunchAgents/app.didle.launcher.plist") {
 		t.Errorf("file %s", got)
 	}
 }

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sync"
 	"time"
 )
@@ -66,13 +67,41 @@ func writeJSONAtomic(file string, v any) error {
 	if err := os.WriteFile(tmp, b, 0o600); err != nil {
 		return err
 	}
-	return os.Rename(tmp, file)
+	return retrySharing(func() error { return os.Rename(tmp, file) })
+}
+
+// Windows refuses to rename over a file a reader has open, and refuses to open one that is being renamed over
+// ("being used by another process"). The heartbeat rewrites state.json while `didle status` and the tray read it, so
+// both sides retry for a moment; without it status reported a false "crashed: state.json is unreadable" (found by
+// the wintests unit run on Windows). Other systems get the plain call: their errors are real.
+var sharingTries = func() int {
+	if runtime.GOOS == "windows" {
+		return 20
+	}
+	return 1
+}()
+
+const sharingWait = 10 * time.Millisecond
+
+// retrySharing calls fn up to sharingTries times while it fails with an error that is not "does not exist".
+func retrySharing(fn func() error) error {
+	err := fn()
+	for i := 1; i < sharingTries && err != nil && !missing(err); i++ {
+		time.Sleep(sharingWait)
+		err = fn()
+	}
+	return err
+}
+
+func readFileSharing(file string) (b []byte, err error) {
+	err = retrySharing(func() error { b, err = os.ReadFile(file); return err })
+	return b, err
 }
 
 // readState returns os.ErrNotExist-wrapping errors for a missing file and a plain error for unreadable JSON.
 func readState(file string) (stateDoc, error) {
 	var s stateDoc
-	b, err := os.ReadFile(file)
+	b, err := readFileSharing(file)
 	if err != nil {
 		return s, err
 	}
@@ -87,7 +116,7 @@ func readState(file string) (stateDoc, error) {
 
 func readLastExit(file string) (lastExit, error) {
 	var l lastExit
-	b, err := os.ReadFile(file)
+	b, err := readFileSharing(file)
 	if err != nil {
 		return l, err
 	}
