@@ -211,6 +211,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7de3c3502 12-05 08:02 `Merge agent/fiddyn: fiddyn: retract the setup-difference verdicts, corrected table, card result` (fiddyn)
+- dd7676f25 12-05 01:19 `Merge origin/main into agent/fiddyn` (-)
 - d313bc370 12-04 23:51 `Merge agent/monfid1: Merge branch 'main' into monfid1` (monfid1)
 - 2e11ccd83 12-04 23:49 `Merge branch 'main' into monfid1` (-)
 - 4020c48d0 12-04 23:40 `Merge remote-tracking branch 'origin/main' into agent/monfid1` (-)
@@ -219,6 +221,4 @@
 - f4bb02d4c 12-04 23:29 `Merge agent/dlgrad2: Merge branch 'main' into dlgrad2` (dlgrad2)
 - e929b4f0a 12-04 23:27 `Merge origin/main into monfid1 (task-1732: keep the monrange version)` (-)
 - fc2ee6ebf 12-04 23:27 `Merge branch 'main' into dlgrad2` (-)
-- aa6546d0e 12-04 23:22 `Merge agent/bossbehaviour: Merge branch 'main' into bossbehaviour` (bossbehaviour)
-- 4c2ac8ff0 12-04 23:20 `Merge branch 'main' into bossbehaviour` (-)
 <!-- statusgen:end -->
