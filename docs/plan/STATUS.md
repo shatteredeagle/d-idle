@@ -113,9 +113,9 @@
 | engagetune | in-progress | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/commit_test.go`<br>`tools/provingground/engagement_stats.py`<br>`docs/probes/engagement-tune-2026-12-04.md` | - |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
-| fiddyn | in-progress | - | `cmd/fiddyn`<br>`tools/fiddyn`<br>`docs/probes/fidelity-dynamic-2026-12-04.md`<br>`docs/probes/test-characters.md`<br>`data/seeds/heldout.json` | `instance:i5` |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
+| linuxtray | in-progress | - | `internal/dbusmini`<br>`cmd/didlebundle/tray_windows.go`<br>`cmd/didlebundle/tray_test.go`<br>`docs/standalone-bundle.md`<br>`cmd/didlebundle/tray_linux.go`<br>`cmd/didlebundle/tray_linux_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`cmd/didlebundle/tray_model_test.go`<br>`cmd/didlebundle/tray_other.go`<br>`cmd/didlebundle/tray.go`<br>`cmd/didlebundle/main.go`<br>`docs/research/linux-tray-2026-12-05.md`<br>`docs/tray-model.md` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
@@ -212,6 +212,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 690994628 12-05 08:25 `Merge agent/linuxtray: linuxtray: Windows tray persistent (ends on Hide, tray off, logoff); docs and card` (linuxtray)
+- d5b2a4b0c 12-05 08:14 `Merge origin/main into agent/linuxtray` (-)
 - 7de3c3502 12-05 08:02 `Merge agent/fiddyn: fiddyn: retract the setup-difference verdicts, corrected table, card result` (fiddyn)
 - dd7676f25 12-05 01:19 `Merge origin/main into agent/fiddyn` (-)
 - d313bc370 12-04 23:51 `Merge agent/monfid1: Merge branch 'main' into monfid1` (monfid1)
@@ -220,6 +222,4 @@
 - e7c6271b1 12-04 23:40 `Merge agent/cardfix1743: Merge branch 'main' into dlmana2` (cardfix1743)
 - 8ec30ec0f 12-04 23:39 `Merge branch 'main' into dlmana2` (-)
 - f4bb02d4c 12-04 23:29 `Merge agent/dlgrad2: Merge branch 'main' into dlgrad2` (dlgrad2)
-- e929b4f0a 12-04 23:27 `Merge origin/main into monfid1 (task-1732: keep the monrange version)` (-)
-- fc2ee6ebf 12-04 23:27 `Merge branch 'main' into dlgrad2` (-)
 <!-- statusgen:end -->
