@@ -1,0 +1,38 @@
+---
+id: TASK-2021
+title: 'bossdrink: a per-boss healing potion line, A/B 50 against 70 and 80 for the Andariel row'
+status: To Do
+assignee:
+  - credit-runner
+created_date: '2026-12-05T18:00:00Z'
+labels:
+  - bot
+  - feature
+milestone: m-21
+dependencies: []
+priority: medium
+ordinal: 2021000
+card: "bossdrink"
+branch: agent/bossdrink
+lane: later
+evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
+verified: U
+owns:
+  - "internal/boss/encounters.json"
+  - "internal/boss/act1.go"
+  - "docs/probes/bossdrink-2026-12.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+SoloPlay drinks healing at 80 percent and rejuvenation at 50 (Core/Globals.js:589-590); our Andariel script drinks at 50 and the Paladin heals 0 to 87 life in a fight whose clocks are 1.1 to 1.9. Done when: the encounter row carries a drinkPct, and an arena A/B with the real potion kit shows the kill rate and potions used at 50, 70 and 80.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 encounter row field drinkPct (default today's 50), unit test of the lookup for two classes
+- [ ] #2 arena A/B, 10 seeds per arm, real potion kit (arena kit defect fixed first), result in docs/probes/bossdrink-2026-12.md with variable-control labels
+<!-- AC:END -->
