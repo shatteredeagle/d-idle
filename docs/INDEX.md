@@ -1540,6 +1540,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [warp-sandbox-2026-11-12.md](probes/warp-sandbox-2026-11-12.md): Warp-arrival fix on the play sandbox (devp4), 2026-11-12
 - [warpclick-2026-11-14.md](probes/warpclick-2026-11-14.md): Warps on the rebased d2d need a Select-box click (TASK-412, 2026-11-14) (status: result record. Tags: V = run and seen on the worker host (headless throwaway heroes, seed 7 unless said);...)
 - [warptrigger-2026-11-22.md](probes/warptrigger-2026-11-22.md): warptrigger: the trigger areas of warps, read from the engine (card warptrigger, 2026-11-22) (status: current. Card `warptrigger` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user...)
+- [windows-hands-on-2026-12-05.md](probes/windows-hands-on-2026-12-05.md): Windows hands-on checks over ssh, didle 0.1.4 (2026-12-05) (status: current (card wincheck, TASK-1794). Continues the 0.1.4 Windows soak and the Windows list in...)
 - [zone-pooledk.md](probes/zone-pooledk.md): Why the zone model never picks the Tower Cellars (toolstrade39, 2026-11-24)
 - [sentinel.md](sentinel.md): Sentinel: layer 2 failsafes (agent SENTINEL)
 - [soak-analysis.md](soak-analysis.md): Soaky soak analysis (SOAKANALYSIS, 2026-10-29) (status: SUPERSEDED in part: pre-fix baseline; the approved death rule is plan-v2 section 10.2 and...)
