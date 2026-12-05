@@ -1,10 +1,13 @@
 ---
 id: TASK-2021
-title: 'bossdrink: a per-boss healing potion line, A/B 50 against 70 and 80 for the Andariel row'
-status: In Progress
+title: >-
+  bossdrink: a per-boss healing potion line, A/B 50 against 70 and 80 for the
+  Andariel row
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-05T23:40:00Z'
 labels:
   - bot
   - feature
