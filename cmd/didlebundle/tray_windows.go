@@ -56,7 +56,7 @@ const (
 	nifMessage, nifIcon, nifTip  = 0x1, 0x2, 0x4
 
 	mfString, mfGrayed, mfChecked, mfSeparator = 0x0, 0x1, 0x8, 0x800
-	tpmRightButton, tpmReturnCmd    = 0x2, 0x100
+	tpmRightButton, tpmReturnCmd               = 0x2, 0x100
 
 	idiApplication, idiError, idiWarning, idiInformation = 32512, 32513, 32515, 32516
 )

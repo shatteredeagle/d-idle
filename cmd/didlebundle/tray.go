@@ -7,6 +7,8 @@ import (
 	"path/filepath"
 	"runtime"
 	"time"
+
+	"d2lod-bot/internal/dbusmini"
 )
 
 // The tray icon (cards notiftray and linuxtray; user decisions 2026-12-03 and 2026-12-05;
@@ -172,4 +174,16 @@ func trayWhere(goos string) string {
 		return "desktop notification area through StatusNotifierItem: KDE shows it; GNOME needs the AppIndicator extension; none on a machine without a graphical session"
 	}
 	return "no tray on this system: use didle status, didle open and the notices"
+}
+
+// trayWanted: does the launcher start the tray helper here? Windows always; Linux only with a graphical session and a
+// session bus (a server or a container gets nothing and prints nothing).
+func trayWanted(d deps, goos string) bool {
+	switch goos {
+	case "windows":
+		return true
+	case "linux":
+		return d.Getenv != nil && (d.Getenv("DISPLAY") != "" || d.Getenv("WAYLAND_DISPLAY") != "") && dbusmini.SessionAddress(d.Getenv, d.UID) != ""
+	}
+	return false
 }
