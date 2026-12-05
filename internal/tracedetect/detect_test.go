@@ -111,3 +111,14 @@ time=2026-12-05T10:00:00.500-05:00 level=INFO msg="loot: 1 seen, picked 0, skipp
 		t.Errorf("loot = %d, want 1", c[DLoot])
 	}
 }
+
+// The Neo 10 hour "Returning to town" (card stalls, 2026-12-05): the owner stopped the bot at 23:25 (state line, final
+// status, child ended), the next process started at 09:29. A stay ends with its process; it must not run across the gap.
+func TestStayEndsWithTheProcess(t *testing.T) {
+	r := run(t, "neo-stop.txt")
+	for _, p := range r.Phases {
+		if p.MaxSecs > 600 {
+			t.Fatalf("state %s: a stay of %.0f s across a process restart", p.State, p.MaxSecs)
+		}
+	}
+}

@@ -78,6 +78,7 @@ type analyzer struct {
 	rep      Report
 	first    time.Time
 	last     time.Time
+	prev     time.Time         // the event before this one (a process start closes the stay at it)
 	tier     map[string]string // monster id -> tier of the current fight
 	counts   map[string]int
 	secs     map[string]float64
@@ -129,7 +130,7 @@ func (a *analyzer) feed(e Event) {
 		if a.first.IsZero() {
 			a.first = e.T
 		}
-		a.last = e.T
+		a.prev, a.last = a.last, e.T
 	}
 	if rest, ok := strings.CutPrefix(e.Msg, "combat fight area="); ok { // the fight summary carries its fields inside the message
 		kv := parseText("area=" + rest)
@@ -165,6 +166,12 @@ func (a *analyzer) feed(e Event) {
 		a.add(DLoot, e.T, 0, "pickup deferred, hostiles in reach")
 	case "state":
 		a.state(e)
+	case "final status", "supervise: child ended, not restarting", "supervise: child ended":
+		a.endStateAt(e.T) // the process ended: a stay does not run on into the next process (card stalls: the Neo 10 hour stay)
+	case "d2bot start":
+		if !a.prev.IsZero() {
+			a.endStateAt(a.prev)
+		}
 	case "journal":
 		a.journal(e)
 	default:
