@@ -22,6 +22,7 @@ owns:
   - "internal/bot/stallwatch_test.go"
   - "internal/bot/loop.go"
   - "internal/gclock/gclock_test.go"
+  - "cmd/d2bot/adapters.go"
 exclusive: []
 contracts: []
 result: "Verified offline, not live. internal/bot/stallwatch.go: a wall-clock watch goroutine logs sched: late tick (a 250 ms tick that is over 500 ms late, with the gap) and, once per episode, invariant: a nested fight was refused (Fighter.NestRefusals). Fake-time tests in stallwatch_test.go; nothing logs on a normal run. Fighter also logs combat fight start with depth and combat: nested fight refused."
