@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into sweepnight <!--sg:agent/sweepnight-->
 - Merge branch 'main' into macapp <!--sg:agent/macapp-->
 - arenagates: drop the second lab path <!--sg:agent/arenagates-->
 - Merge origin/main into respecdriver (test-characters.md: keep both) <!--sg:agent/respecdriver-->
