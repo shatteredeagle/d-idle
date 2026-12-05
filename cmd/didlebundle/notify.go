@@ -9,7 +9,7 @@ import (
 )
 
 // Desktop notifications from the launcher (slice didlebg of docs/research/tray-monitoring-plan-2026-12-02.md). No
-// library: Linux runs notify-send when it is installed, macOS osascript, Windows a hidden PowerShell that shows a balloon tip. The
+// library: Linux runs notify-send when it is installed, macOS the menu bar helper (osascript when there is none), Windows a hidden PowerShell that shows a balloon tip. The
 // launcher never waits for one (the process is started and reaped in the background), the same event is shown once
 // (dedupe) and a burst is cut off (rate limit).
 
@@ -110,6 +110,11 @@ type Notifier struct {
 	Now   func() time.Time
 	Logf  func(string, ...any)
 
+	// macOS only: Helper says the d.idle menu bar helper can post the notice (so it comes from d.idle and a click opens the
+	// dashboard); Spool hands it over. Without them, or when Helper is false, the osascript command below is used.
+	Helper func() bool
+	Spool  func(title, body string) error
+
 	mu   sync.Mutex
 	seen map[string]time.Time
 	sent []time.Time
@@ -121,9 +126,14 @@ func (n *Notifier) Notify(kind, key, title, body string) bool {
 	if n == nil || !n.Prefs.Enabled(kind) {
 		return false
 	}
-	name, args, env, ok := notifyCommand(n.GOOS, n.Look, title, body)
-	if !ok {
-		return false
+	viaHelper := n.GOOS == "darwin" && n.Helper != nil && n.Spool != nil && n.Helper()
+	var name string
+	var args, env []string
+	if !viaHelper {
+		var ok bool
+		if name, args, env, ok = notifyCommand(n.GOOS, n.Look, title, body); !ok {
+			return false
+		}
 	}
 	now := n.Now()
 	n.mu.Lock()
@@ -149,6 +159,12 @@ func (n *Notifier) Notify(kind, key, title, body string) bool {
 	n.seen[id] = now
 	n.sent = append(n.sent, now)
 	n.mu.Unlock()
+	if viaHelper {
+		if err := n.Spool(clip(title, 80), clip(body, 300)); err != nil && n.Logf != nil {
+			n.Logf("notification not shown: %v", err)
+		}
+		return true
+	}
 	if err := n.Start(name, args, env); err != nil && n.Logf != nil {
 		n.Logf("notification not shown: %v", err)
 	}
@@ -180,8 +196,8 @@ func notifyCommand(goos string, look func(string) (string, error), title, body s
 
 // osascriptArgs shows a notification through AppleScript. The text is passed as the script's own arguments (argv),
 // never spliced into the script, so quotes and backslashes in it cannot break out. A word that starts with "-" could
-// be read as an option, so it gets a leading space. U: not run on a Mac; no tray on macOS, notices and the dashboard
-// are the controls (docs/standalone-macos.md).
+// be read as an option, so it gets a leading space. This is the fallback (no helper, tray off);
+// the helper path is preferred (notice_spool.go).
 func osascriptArgs(title, body string) []string {
 	safe := func(s string) string {
 		if strings.HasPrefix(s, "-") {

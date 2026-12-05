@@ -8,6 +8,10 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into priorartother <!--sg:agent/priorartother-->
+- Merge branch 'main' into priorartaudit <!--sg:agent/priorartaudit-->
+- Merge branch 'main' into sololeveling <!--sg:agent/sololeveling-->
+- Merge remote-tracking branch 'origin/main' into agent/macnotify <!--sg:agent/macnotify-->
 - Merge remote-tracking branch 'origin/main' into agent/neoincident <!--sg:agent/neoincident-->
 - Merge branch 'main' into act2matrix <!--sg:agent/act2matrix-->
 - Merge remote-tracking branch 'origin/main' into agent/livefeed2 <!--sg:agent/livefeed2-->
