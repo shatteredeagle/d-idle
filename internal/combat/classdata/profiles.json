@@ -6,6 +6,7 @@
    "commit": {
     "stickBonus": 300,
     "minCommitMs": 800,
+    "killFirstReach": 20,
     "demoteSec": 8
    },
    "avoid": [
@@ -77,6 +78,7 @@
    "commit": {
     "stickBonus": 300,
     "minCommitMs": 800,
+    "killFirstReach": 20,
     "demoteSec": 8
    },
    "bands": [
@@ -138,6 +140,7 @@
    "commit": {
     "stickBonus": 300,
     "minCommitMs": 800,
+    "killFirstReach": 20,
     "demoteSec": 8
    },
    "avoid": [
@@ -191,6 +194,7 @@
    "commit": {
     "stickBonus": 300,
     "minCommitMs": 800,
+    "killFirstReach": 20,
     "demoteSec": 8
    },
    "avoid": [
