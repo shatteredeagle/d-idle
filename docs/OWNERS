@@ -141,6 +141,7 @@ cmd/d2bot/respecd2d.go  credit-runner  respecdriver
 cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
 cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
+cmd/d2dview  credit-runner  viewerfps2mac
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
 cmd/d2scenario/bossarena.go  credit-runner  antidotestack
@@ -151,6 +152,7 @@ cmd/d2scenario/run.go  credit-runner  arenagates
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
+cmd/didlebundle  credit-runner  viewerfps2mac
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
@@ -312,6 +314,7 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/viewer-fps.md  credit-runner  viewerfps2mac
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/drinkline_test.go  credit-runner  bossdrink
 internal/boss/encounter.go  credit-runner  bossdrink

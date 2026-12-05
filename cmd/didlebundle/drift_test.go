@@ -244,6 +244,9 @@ func TestEntrypointDriftFlags(t *testing.T) {
 	delete(tap, "-fps") // examples inside the D2DVIEW_FLAGS note, not flags the entrypoint passes
 	delete(tap, "-feed")
 	ptap := planFlags(live.Tap.Args)
+	// The app turns the video knobs on (card viewerfps2); the container sets them through D2DVIEW_FLAGS instead.
+	delete(ptap, "-fps")
+	delete(ptap, "-feed")
 	for f := range tap {
 		if _, ok := ptap[f]; !ok {
 			t.Errorf("DRIFT: the entrypoint passes d2dview %s, the launcher does not", f)

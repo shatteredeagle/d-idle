@@ -146,6 +146,7 @@
 | ready-calibrate | deferred | - | `docs/probes/ready-calibrate.md` | - |
 | stalls | in-progress | - | `internal/bot/townstall.go`<br>`internal/bot/townstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/loop.go`<br>`internal/bot/goal.go`<br>`internal/bot/leftbehind_test.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_bot.go`<br>`internal/tracedetect`<br>`docs/knobs.md`<br>`docs/probes/townstall-2026-12-05.md`<br>`docs/probes/packfull-2026-12-05.md`<br>`docs/probes/stalls-2026-12-05.md`<br>`data/seeds/heldout.d/stalls.json` | - |
 | kolbotlane2 | in-progress | - | `docs/probes/kolbotlane2-2026-12.md`<br>`data/seeds/heldout.d/kolbotlane2.json` | - |
+| viewerfps2mac | proposed | - | `cmd/didlebundle`<br>`cmd/d2dview`<br>`docs/viewer-fps.md` | - |
 | sessions | proposed | - | `docs/session-record.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
@@ -230,6 +231,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8276fb262 12-05 17:41 `Merge agent/viewerfps2: Merge remote-tracking branch 'origin/main' into agent/viewerfps2` (viewerfps2)
+- 1cd5772cc 12-05 17:37 `Merge remote-tracking branch 'origin/main' into agent/viewerfps2` (-)
 - 5d0543fb8 12-05 17:24 `Merge agent/kolbotlane2: Merge branch 'main' into kolbotlane2` (kolbotlane2)
 - 821f85d1f 12-05 17:22 `Merge branch 'main' into kolbotlane2` (-)
 - 1e9108397 12-05 17:21 `Merge agent/leakfast: Merge branch 'main' into leakfast` (leakfast)
@@ -238,6 +241,4 @@
 - 00c4caed9 12-05 17:13 `Merge branch 'main' into venuslab` (-)
 - 3fa3f6e5b 12-05 17:03 `Merge agent/stalls: Merge branch 'main' into stalls` (stalls)
 - 18bcb6d89 12-05 17:02 `Merge branch 'main' into stalls` (-)
-- 93c5784f4 12-05 16:48 `Merge branch 'main' into leakfast` (-)
-- 1eab3417d 12-05 16:48 `Merge branch 'main' into venuslab` (-)
 <!-- statusgen:end -->
