@@ -62,11 +62,12 @@ type deps struct {
 	Rand           io.Reader                  // nil: crypto/rand; the access token source
 	NewRunner      func(logDir string) Runner
 	Open           func(url string)
-	Tick           func() <-chan time.Time // dashboard token poll
-	Tables         func() (Tables, error)  // nil: the embedded gamefiles.json; tests pass tiny sizes
-	Stdin          io.Reader               // nil in tests: no wizard
-	Interactive    bool                    // Stdin is a terminal: the wizard may start by itself on a first run
-	WebSetup       bool                    // the first-run questions are a browser page (--terminal asks in the console instead)
+	Up             func(ctx context.Context, url string) bool // nil: a real HTTP GET; the dashboard answers (openwait.go)
+	Tick           func() <-chan time.Time                    // dashboard token poll
+	Tables         func() (Tables, error)                     // nil: the embedded gamefiles.json; tests pass tiny sizes
+	Stdin          io.Reader                                  // nil in tests: no wizard
+	Interactive    bool                                       // Stdin is a terminal: the wizard may start by itself on a first run
+	WebSetup       bool                                       // the first-run questions are a browser page (--terminal asks in the console instead)
 	Home           string
 	GOOS           string
 	SaveDirs       []string                  // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
@@ -654,7 +655,7 @@ func announce(ctx context.Context, d deps, p Plan, set Settings, open bool) {
 		fmt.Fprintf(d.Stdout, "open: %s\n(the link holds your access token: do not share it)\n", u)
 	}
 	if open && d.Open != nil {
-		d.Open(u)
+		d.openWhenUp(ctx, p.Dashboard, u, d.Tick)
 	}
 }
 
