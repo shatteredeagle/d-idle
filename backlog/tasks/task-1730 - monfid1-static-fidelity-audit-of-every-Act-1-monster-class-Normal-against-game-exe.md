@@ -24,6 +24,7 @@ owns:
   - "docs/research/act1-monster-fidelity-2026-12-04.md"
   - "tools/emu/mf1_classes.py"
   - "tools/emu/mf1_killmix.py"
+  - "backlog/tasks/task-1731 - monfid2-static-fidelity-audit-of-every-Act-2-monster-class-Normal-against-game-exe.md"
 exclusive: []
 contracts: []
 ---
