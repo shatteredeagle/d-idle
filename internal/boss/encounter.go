@@ -63,8 +63,16 @@ type Encounter struct {
 	// StageFirst opens the staging portal at the arrival point BEFORE the door crowd is cleared (default: after it), and runs
 	// the outer clear with the retreat line live. PullMinPct is the life percent under which the hero takes one top-up trip
 	// through the portal before the pull (0 = none). Both apply only with knob boss.behaviour on (card bossbehaviour).
-	StageFirst bool `json:"stageFirst,omitempty"`
-	PullMinPct int  `json:"pullMinPct,omitempty"`
+	// StageAt names the staging room (owner direction 2026-12-04): "arrival" is the room the hero arrives in, the stairs room (the
+	// portal opens there first and the crowd is fought from it); "lair_door" is the old order (crowd first, portal after; the
+	// sorceress row keeps it). Empty means "lair_door". The point itself is read at run time from where the hero arrived, never a
+	// literal coordinate (Stage.At "arrival").
+	StageAt string `json:"stageAt,omitempty"`
+	// HoldRings are the radii (subtiles around the stage point) of the clear waves with Opts.Rings: the nearest room first, the hero
+	// falls back to the stage point between rings (heal, top-up) and only then goes on to the next ring, so the crowd of the next
+	// room is met in small groups and never at the lair door (the stairs room, the doorway, the crater room).
+	HoldRings  []int `json:"holdRings,omitempty"`
+	PullMinPct int   `json:"pullMinPct,omitempty"`
 	// Crowd handling (card bossbehaviour, V clips: a clvl 14 hero lost 80 points of life in 20 to 40 s to the crowd at the lair
 	// door and the 45 percent line fired at 21): with CrowdN or more living hostiles within CrowdRadius of the hero the retreat
 	// line is CrowdRetreatPct instead of RetreatPct (0 = no crowd line). ClearSliceMs is the length of one outer-clear slice
@@ -165,6 +173,16 @@ func (e Encounter) Validate() error {
 	case "walk-drink":
 	default:
 		return fmt.Errorf("encounter %s: retreat %q (want portal or walk-drink)", e.Boss, e.Retreat)
+	}
+	switch e.StageAt {
+	case "", "arrival", "lair_door":
+	default:
+		return fmt.Errorf("encounter %s: stageAt %q (want arrival or lair_door)", e.Boss, e.StageAt)
+	}
+	for i, r := range e.HoldRings {
+		if r <= 0 || i > 0 && r <= e.HoldRings[i-1] {
+			return fmt.Errorf("encounter %s: holdRings must be positive and rising", e.Boss)
+		}
 	}
 	if e.CrowdRetreatPct < 0 || e.CrowdRetreatPct > 100 || e.CrowdN < 0 || e.MaxTopUps < 0 || e.ClearSliceMs < 0 {
 		return fmt.Errorf("encounter %s: crowd fields out of range", e.Boss)

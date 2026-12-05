@@ -77,6 +77,8 @@ type arenaParams struct {
 	Goal string `json:"goal,omitempty"`
 	// Behaviour is "" (knob untouched), "on" or "off": knob boss.behaviour (the arms of the behaviour measurement).
 	Behaviour string `json:"behaviour,omitempty"`
+	// Rings is "" (knob untouched), "on" or "off": knob boss.holdRings (the stairs-room ring clear of the encounter row).
+	Rings string `json:"rings,omitempty"`
 }
 
 // arenaGold is the faithful starting purse (see arenaParams.Gold). arenaHealing is the gate's healing potion count
@@ -137,6 +139,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	build := fs.String("build", "", "leveler build (skill and stat table) by name, e.g. an opt-in table such as sorceress_normal30_atk; empty keeps the class default")
 	fromTown := fs.Bool("from-town", false, "start in town and let the board's Start tap run the boss (the boss run), instead of a field start at the boss")
 	goal := fs.String("goal", "", "trigger goal (default reach:45); reach:<level> with the hero's own level keeps the planner idle until the tap")
+	rings := fs.String("rings", "", "knob boss.holdRings on or off (empty leaves it): the ring clear from the stairs room")
 	behaviour := fs.String("behaviour", "", "knob boss.behaviour on or off (empty leaves it): the arms of card bossbehaviour")
 	seed := fs.Int64("seed", 11, "seed")
 	attempts := fs.Int("attempts", 3, "attempts (runs) per cell; the same seed again is a replay under lockstep, not a new sample")
@@ -153,7 +156,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	if !ok {
 		return fmt.Errorf("bossarena: no arena row for boss %q", *boss)
 	}
-	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, Build: *build, Gold: *gold, Tag: *tag, Budget: *budget, FromTown: *fromTown, Goal: *goal, Behaviour: *behaviour}
+	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, Build: *build, Gold: *gold, Tag: *tag, Budget: *budget, FromTown: *fromTown, Goal: *goal, Behaviour: *behaviour, Rings: *rings}
 	var err error
 	if *seeds != "" {
 		for _, f := range splitList(*seeds) {
@@ -310,6 +313,12 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 	}
 	if hasRetreat {
 		knobs[arenaRetreatKnob] = boolInt(p.Retreat)
+	}
+	switch p.Rings {
+	case "on":
+		knobs["boss.holdRings"] = 1
+	case "off":
+		knobs["boss.holdRings"] = 0
 	}
 	switch p.Behaviour {
 	case "on":

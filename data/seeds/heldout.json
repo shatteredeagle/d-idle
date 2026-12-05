@@ -86,6 +86,15 @@
     "pass_rule": "kills reported per seed per arm; the pass is a kill; deaths and potions do not count against it (owner rule); judged by the runner (VOID versus FAIL per docs/official-rows.md)",
     "note": "Seeds 600-607 were never used before. A rerun after a fix is exploratory only."
   },
+  "boss_behaviour_2": {
+    "decided": "2026-12-04 (coordinator brief after the 0 of 8 measurement, card bossbehaviour, committed before any run)",
+    "seeds": [610, 611, 612, 613, 614, 615, 616, 617],
+    "track": "boss behaviour, stairs-room staging (arena, CHEATED setup, direction only)",
+    "build": "Paladin clvl 14 and clvl 16, T10 faithful kit, merc on, Normal",
+    "arms": "before: boss.behaviour 0; current: boss.behaviour 1 boss.holdRings 0 (as of aeee9f5ea); stairs: boss.behaviour 1 boss.holdRings 1; A/A: the before arm run twice on the same seeds (same-seed pairs share the map only, docs/research/seed-determinism-and-twin-2026-12-04.md)",
+    "pass_rule": "kills of 8 per arm and level, runner judged, writes after start 0; the pass is a kill (owner rule); the 8-of-10 release rule is the yardstick, not the gate",
+    "note": "Fresh seeds, never used. A rerun after a fix is exploratory only."
+  },
   "manakitfit": {
     "decided": "2026-12-04 (coordinator brief, committed before any run)",
     "track": "criteria",
