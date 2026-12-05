@@ -37,10 +37,10 @@ const (
 // cmd/bossrun, which it copies for its setup); it writes nothing to the game. It prints one summary line and exits 0 only
 // when the hero stands within 3 subtiles of the wanted distance and she is alive and in sight.
 //
-//	fiddyn arrive [-spot 30] [-timeout 10m] [-gamedir DIR] [-cache DIR] [-dry]
+//	fiddyn arrive [-dist 30] [-timeout 10m] [-gamedir DIR] [-cache DIR] [-dry]
 func runArrive(ctx context.Context, args []string) int {
 	fs := flag.NewFlagSet("fiddyn arrive", flag.ContinueOnError)
-	spot := fs.Int("spot", 30, "wanted distance to her in subtiles (6 cells)")
+	spot := fs.Int("dist", 30, "wanted distance to her in subtiles (6 cells)")
 	timeout := fs.Duration("timeout", 10*time.Minute, "hard limit for the walk")
 	gameDir := fs.String("gamedir", os.Getenv("D2BOT_GAMEDIR"), "Diablo II install (default: the instance's prefix)")
 	cache := fs.String("cache", "/tmp/d2lod-fiddyn-cache", "table cache directory")
