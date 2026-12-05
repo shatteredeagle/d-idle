@@ -19,6 +19,10 @@ lane: next
 verified: offline
 owns:
   - "docs/probes/neo-incident-2026-12-05.md"
+  - "backlog/tasks/task-1891 - nestfight-no-fight-inside-a-retreat-walk.md"
+  - "backlog/tasks/task-1892 - pinfirst-count-a-failed-retreat-at-once.md"
+  - "backlog/tasks/task-1893 - stallwatch-scheduling-gap-and-nested-depth-lines.md"
+  - "backlog/tasks/task-1894 - arrivalcrowd-return-portal-into-the-same-pack.md"
 exclusive: []
 contracts: []
 evidence: "docs/probes/neo-incident-2026-12-05.md: d2bot.log lines 9296 to 9402 (seven fight.tick records within 0.3 s with sec 3 to 13 and ticks 0 = nested fights unwinding at the 15 s safety context), same signature at 23:03, 09:35, 10:00; Neo read-only pmset and ps"
