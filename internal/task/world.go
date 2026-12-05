@@ -109,7 +109,7 @@ type World struct {
 	KitPlan        *KitPlan              // the town planner's view of the guard kit (knob town.plan >= 2); nil = the constants below
 	ManaPotions    int                   // mana potions in belt and pack
 	MaxMana        int                   // the hero's max mana, for ManaKitBarPct
-	ManaKitBarPct  int                   // percent of max mana the road kit must restore (class trait, knob route.manaKitFit); 0 = the flat count
+	ManaKitBarPct  int                   // percent of max mana the road kit must restore (class trait); 0 = the flat count
 	ManaPotRestore int                   // mana one potion of the kind the shop sells restores
 	Caster         bool                  // the class lives on mana (Sorceress, Necromancer, Druid); the boss gate checks mana for it
 	WPs            map[Area]bool         // waypoints activated
