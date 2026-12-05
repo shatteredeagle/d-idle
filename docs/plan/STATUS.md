@@ -106,6 +106,7 @@
 | engagefix | queued | - | `internal/bot/yield.go`<br>`internal/bot/yield_test.go`<br>`internal/bot/engaged.go`<br>`internal/bot/engaged_test.go`<br>`internal/bot/loop.go`<br>`internal/bot/goal.go`<br>`internal/combat/target.go`<br>`internal/combat/fight.go`<br>`internal/combat/commit.go`<br>`internal/combat/commit_test.go`<br>`internal/combat/palprobe_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/env/tuning_bot.go`<br>`cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/bot/runner.go`<br>`internal/combat/fighter.go`<br>`internal/combat/reach.go`<br>`tools/provingground/golden/setup-played.tsv`<br>`data/seeds/heldout.json`<br>`tools/provingground/scenarios/engagement.json`<br>`tools/provingground/engagement_stats.py`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/engagement-fix-2026-12-04.md`<br>`docs/contracts/combat-loop.md` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | sorcstatic | in-progress | - | `internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/leveler/build.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`cmd/d2bot/class_test.go`<br>`internal/buildfile/sorcatk_test.go`<br>`internal/combat/sim_test.go` | - |
+| respecdriver | in-progress | - | `docs/research/respec-driver-2026-12.md`<br>`docs/respec-driver.md`<br>`docs/probes/respec-verb-2026-12-04.md`<br>`docs/probes/test-characters.md`<br>`internal/leveler/build.go`<br>`internal/leveler/respec.go`<br>`internal/leveler/respec_test.go`<br>`internal/bot/respec.go`<br>`internal/bot/respec_test.go`<br>`internal/bot/respecdriver_test.go`<br>`internal/d2dctl/respec.go`<br>`internal/d2dctl/respec_test.go`<br>`internal/d2dctl/testdata/respec_stats_reply.txt`<br>`internal/env/tuning_respec.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/respecd2d_test.go`<br>`cmd/d2bot/respeclive_test.go`<br>`cmd/d2bot/respecwire.go`<br>`cmd/d2bot/d2dbackend.go`<br>`data/darklaunch/respec.driver.json`<br>`docs/knobs.md` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | engagetune | in-progress | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/commit_test.go`<br>`tools/provingground/engagement_stats.py`<br>`docs/probes/engagement-tune-2026-12-04.md` | - |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -208,6 +209,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5fdc95fda 12-04 22:05 `Merge agent/respecdriver: Merge origin/main into respecdriver (test-characters.md: keep both)` (respecdriver)
+- f09111e57 12-04 22:01 `Merge origin/main into respecdriver (test-characters.md: keep both)` (-)
 - 679b72744 12-04 21:58 `Merge agent/sorcstatic: sorcstatic: class_test follows the Fire Ball table owning Static Field; card partial for the unrun arena cells` (sorcstatic)
 - 897017435 12-04 21:42 `Merge branch 'main' into sorcstatic` (-)
 - 6ba570bcc 12-04 21:40 `Merge remote-tracking branch 'origin/main' into agent/sorcstatic` (-)
@@ -216,6 +219,4 @@
 - 61216c098 12-04 21:28 `Merge agent/palskill: Merge remote-tracking branch 'origin/main' into agent/palskill` (palskill)
 - d7b17936b 12-04 21:23 `Merge remote-tracking branch 'origin/main' into agent/palskill` (-)
 - 218eb26bb 12-04 21:22 `Merge agent/necrotiers: Merge remote-tracking branch 'origin/main' into agent/necrotiers` (necrotiers)
-- 485be65ee 12-04 21:17 `Merge remote-tracking branch 'origin/main' into agent/necrotiers` (-)
-- 5e1763667 12-04 21:12 `Merge agent/monrange: Merge remote-tracking branch 'origin/main' into agent/monrange` (monrange)
 <!-- statusgen:end -->

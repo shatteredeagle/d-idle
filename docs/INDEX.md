@@ -699,6 +699,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [repair.md](repair.md): Manual repair (TASK-226, repairmanual) and the repair trip (TASK-303, repairtrip) (status: since 2026-11-11 "Repair now" is a TRIP, not a wait for the next town visit (user decision, section "The...)
 - [reset.md](reset.md): Reset: leave the game and rejoin (status: current (botreset + resetinstant, 2026-11-15). Offline tested only; not verified live (checklist at the end).)
 - [resource.md](resource.md): Resource policy: internal/resource (agent RESOURCE)
+- [respec-driver.md](respec-driver.md): The free Akara respec: verb, refund scope and live driver (card respecdriver) (status: current (2026-12-04). Implements the owner decision of 2026-12-04 (plans may depend on the free Akara...)
 - [restloop.md](restloop.md): restloop (archived)
 - [retreatdrill.md](retreatdrill.md): retreatdrill: the P29 retreat action executed live (designed, offline-tested, not run)
 - [retreatfix.md](retreatfix.md): retreatfix: RT.drink setup life and RT.portal bound
@@ -1453,6 +1454,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [questy-chunk-start-2026-11-27.md](probes/questy-chunk-start-2026-11-27.md): Why Questy's quest chunks never start (2026-11-27) (status: probe result, read-only on the Questy sandbox (2026-11-28 00:22 UTC). Answers the open question of...)
 - [questy-fresh-2026-11-28.md](probes/questy-fresh-2026-11-28.md): Questy fresh hero, 2026-11-28
 - [readiness-floors-2026-11-24.md](probes/readiness-floors-2026-11-24.md): Readiness floors from game data, not from the SME ballpark (2026-11-24)
+- [respec-verb-2026-12-04.md](probes/respec-verb-2026-12-04.md): Probe: the respec verb and the Akara dialog respec on the lab d2d (card respecdriver, 2026-12-04) (status: done. Tags: **V live** (ran on the lab d2d, how said), **S** source or offline test, **U** not run. Both...)
 - [review-sweep-2026-11-28.md](probes/review-sweep-2026-11-28.md): Review sweep 2026-11-28: what is still open from the 13 Fable reviews (status: current on 2026-11-28 (card sweep1, TASK-1122). A snapshot: statuses were read from the cards and branches...)
 - [review-sweep2-2026-11-28.md](probes/review-sweep2-2026-11-28.md): Review sweep 2, 2026-11-28: the OPEN rows of sweep 1 after the fixers merged (status: current on 2026-11-28 (card sweep2, TASK-1128). A snapshot against main at `f58d585f2` (fix1b, vault2,...)
 - [roadmap-refresh-2026-11-28.md](probes/roadmap-refresh-2026-11-28.md): Roadmap refresh 2026-11-28: every row of roadmap-fable.md against main (status: current (card roadfresh, TASK-1123; docs and one read-only script, no game run). Consumer: the...)
