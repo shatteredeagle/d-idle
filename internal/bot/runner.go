@@ -392,6 +392,11 @@ func New(e *env.Env, d Deps, cfg Config) (*Runner, error) {
 		if err != nil {
 			return nil, err
 		}
+		if e.Tune != nil && e.Tune.Leveler.FarmSchedule > 0 {
+			if err := p.ApplyFarmBand(); err != nil {
+				return nil, err
+			}
+		}
 		d.Plan = p
 	}
 	if d.Snapshot == nil {

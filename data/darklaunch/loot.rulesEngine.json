@@ -6,10 +6,12 @@
  "enable_criteria": "stage 2: tidy stash/drop decisions replay differential then a 2 h flip window",
  "owner": "coordinator",
  "review_by": "2026-12-12",
- "status": "dark",
+ "status": "enabled",
  "flip_plan": {
   "instance": "both",
   "bundle": "loot.rulesEngine",
   "window": "2h"
- }
+ },
+ "graduate_by": "2026-12-12",
+ "note": "2026-12-05 dlgrad3: runtime ledger says closed clean (2 h window 2026-11-28, value 1); the code default is already 1, so stage 1 is graduated. Stages 2 and 3 are further values of this one knob and are not proven: graduate_by is the date to either raise the default after the tidy replay differential or split the knob."
 }
