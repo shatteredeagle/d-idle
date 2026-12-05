@@ -33,13 +33,16 @@ owns:
   - "internal/combat/mercfield_test.go"
   - "cmd/d2bot/boss.go"
   - "docs/knobs.md"
+  - "docs/contracts/merc-policy.md"
+  - "internal/merc/gear_test.go"
   - "docs/research/andariel-staging-2026-12-05.md"
   - "docs/probes/andystage-2026-12-05.md"
   - "data/seeds/heldout.d/andystage.json"
   - "data/darklaunch/boss.pullHold.json"
 evidence: "docs/research/andariel-staging-2026-12-05.md; docs/probes/andystage-2026-12-05.md"
 exclusive: []
-contracts: []
+contracts:
+  - "docs/contracts/merc-policy.md"
 ---
 
 ## Description

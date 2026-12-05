@@ -123,6 +123,8 @@ type rawRespec struct {
 	Why string `json:"why"`
 	// Refund is what the reset gives back: "both" (default, the game's Akara reset), "skills" or "stats" (the d.idle fork's split, NOT game behaviour, only through the `debug respec` verb).
 	Refund string `json:"refund"`
+	// WhenOwned: items that must be owned (>= min) as well as at_clvl (respecwhen.go).
+	WhenOwned []rawGearNeed `json:"when_owned"`
 }
 
 // ParseBuild decodes a build-*.json file.

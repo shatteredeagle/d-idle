@@ -21,7 +21,9 @@
       "clearSliceMs": 2000,
       "maxTopUps": 3,
       "pullHoldMs": 3000,
-      "pullHoldRadius": 30
+      "pullHoldRadius": 30,
+      "preAntidotes": 1,
+      "carryAntidotes": 4
     },
     {
       "boss": "Andariel",
@@ -45,7 +47,9 @@
       "clearSliceMs": 2000,
       "maxTopUps": 3,
       "pullHoldMs": 3000,
-      "pullHoldRadius": 30
+      "pullHoldRadius": 30,
+      "preAntidotes": 1,
+      "carryAntidotes": 4
     },
     {
       "boss": "Andariel",
@@ -62,7 +66,9 @@
       "stageAt": "lair_door",
       "corpseRetrieve": true,
       "pullHoldMs": 3000,
-      "pullHoldRadius": 30
+      "pullHoldRadius": 30,
+      "preAntidotes": 1,
+      "carryAntidotes": 4
     },
     {
       "boss": "Andariel",
@@ -84,7 +90,9 @@
       "crowdRadius": 12,
       "crowdRetreatPct": 60,
       "clearSliceMs": 2000,
-      "maxTopUps": 3
+      "maxTopUps": 3,
+      "preAntidotes": 1,
+      "carryAntidotes": 4
     },
     {
       "boss": "Duriel",

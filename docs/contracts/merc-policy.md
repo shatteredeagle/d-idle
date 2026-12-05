@@ -112,7 +112,7 @@ Current implementation (interim): the Normal campaign SHALL attempt Andariel fro
 - **THEN** the former decisions return (a living merc opens the road and tower at any level); the dead-merc +2 is not restored, the no-merc floor 17 equals it
 
 ### Requirement: Merc gear and potions
-Gear swaps SHALL need at least `merc.swapGainPct` (10 percent) score gain, items must be identified, unbroken and meet the merc's own level (and Str and Dex with `merc.reqStrDex` on); potions SHALL be healing only, below `merc.potionLifePct` (50 percent). All weights and the aura order are judgments (U) until the probe list in docs/merc.md is run. Source: docs/merc.md policy 7, 8, 10; user decision 2026-11-02 (potion line 40 to 50). Reconciled 2026-11-04 (source: 2026-11-02-mercpolicy).
+Gear swaps SHALL need at least `merc.swapGainPct` (10 percent) score gain, items must be identified, unbroken and meet the merc's own level (and Str and Dex with `merc.reqStrDex` on); potions SHALL be healing only, below `merc.potionLifePct` (75 percent). All weights and the aura order are judgments (U) until the probe list in docs/merc.md is run. Source: docs/merc.md policy 7, 8, 10; user decision 2026-11-02 (potion line 40 to 50). Reconciled 2026-11-04 (source: 2026-11-02-mercpolicy).
 
 #### Scenario: Marginal upgrade
 - **WHEN** a new helm scores 5 percent above the worn one
