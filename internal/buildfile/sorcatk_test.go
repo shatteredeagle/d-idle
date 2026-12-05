@@ -62,8 +62,20 @@ func TestSorceressAtkTableOptIn(t *testing.T) {
 	if got := fireBall(atk); got != 12 {
 		t.Errorf("atk first Fire Ball point at clvl %d, want 12", got)
 	}
-	if has(atk, "Static Field") {
-		t.Error("atk table buys Static Field")
+	// Card sorcstatic (owner 2026-12-04): one Static Field point at clvl 6, no Frost Nova.
+	sf := 0
+	for _, r := range atk.Rows {
+		for _, s := range r.Skills {
+			if s.Skill == "Static Field" && sf == 0 {
+				sf = r.Clvl
+			}
+		}
+	}
+	if sf != 6 {
+		t.Errorf("atk first Static Field point at clvl %d, want 6", sf)
+	}
+	if has(atk, "Frost Nova") {
+		t.Error("atk table buys Frost Nova")
 	}
 	if fireBall(def) != 0 || !has(def, "Static Field") {
 		t.Error("default table changed: it must keep Static Field and have no Fire Ball")
