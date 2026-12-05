@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "note": "Gold floor per difficulty (card goldfloor, SoloLeveling idea, PickitOverrides lines 103-111: below a gold floor it also takes sellable items). poorBelow raises the poor-mode gold line and poorMinSell the sell value a junk item needs; the knobs loot.poorGoldBelow and loot.poorMinSell are the minimum in every difficulty, so Normal (rows absent) is exactly today's behaviour. Nightmare and Hell numbers are U (potions and repairs cost more there; no measurement yet).",
+  "rows": [
+    {"difficulty": "Nightmare", "poorBelow": 1000, "poorMinSell": 60},
+    {"difficulty": "Hell", "poorBelow": 3000, "poorMinSell": 150}
+  ]
+}
