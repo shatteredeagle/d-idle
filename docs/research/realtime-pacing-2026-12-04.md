@@ -34,7 +34,7 @@ Minute at the first line of the level; hours = minutes / 60 x factor (1.0 = lab 
 | 9 | 97 | 1.6 / 2.3 / 3.2 | 151 | 2.5 / 3.5 / 5.0 |
 | 10 | 144 | 2.4 / 3.4 / 4.8 | 169 | 2.8 / 3.9 / 5.6 |
 | 14 | 346 | 5.8 / 8.1 / 11.5 | 323 | 5.4 / 7.5 / 10.8 |
-| 15 (Paladin gate alone) | 390 | 6.5 / 9.1 / 13.0 | 404 | 6.7 / 9.4 / 13.5 |
+| 15 (old Paladin gate) | 390 | 6.5 / 9.1 / 13.0 | 404 | 6.7 / 9.4 / 13.5 |
 | 16 | 445 | 7.4 / 10.4 / 14.8 | 551 | 9.2 / 12.9 / 18.4 |
 | 18 (Sorceress gate, provisional) | 569 | 9.5 / 13.3 / 19.0 | 960 | 16.0 / 22.4 / 32.0 |
 | 20 | 863 | 14.4 / 20.1 / 28.8 | 1,914 | 31.9 / 44.7 / 63.8 |
@@ -73,3 +73,7 @@ Design note (S, owner decisions in `docs/decisions.md`: pacing gates are a price
 
 ## 7. Controls (docs/process/variable-control.md checklist, read-only measurement)
 Claim: "game minutes equal wall minutes at 1x and the real-time hero progresses at 0.7 to 1.0 of the lab XP rate over the first 3 h" (V on two heroes; label: uncheated bundle runs, not a gate). Measured event: minute lines count and clvl at minute. Hero entry: fresh Paladin and Sorceress, bundle 0.1.4, `campaign:normal_act1`, no cheats. Seeds: one per run, not independent n. Code and engine: lab bot at the earnedandy / sorcheld commits against the 0.1.4 bundle (not equal, named). Clock and host: lab 15.6x lockstep at nice 19, Mac minis at 1x, no other load known. Judge: none (observation). Can fail: not applicable (no assert). Decision rule: none; recommendations only.
+
+## Update 2026-12-05: the Paladin gate moved from 15 to 18
+
+Owner decision (card palgatefix): the Paladin Andariel gate is clvl 18 with or without a merc, not 15/14. With the table above (lab minutes x factor) the gate costs 569 lab minutes instead of 390: 9.5 h at factor 1.0, 13.3 h at 1.4, 19.0 h at 2.0, against 6.5 / 9.1 / 13.0 h before, so about 3 h more at 1.0, 4 h at 1.4 and 6 h at 2.0 (S, from the curve in `act1-leveling-curve-2026-12-04.md`; U for the real-time factor past clvl 10). The statements above that name 15 or 14 as the Paladin gate describe the earlier row. The "Paladin" line in the expected-day list shifts the gate moment from the evening (9 h) to about 13 h, so the next morning rather than the first evening.
