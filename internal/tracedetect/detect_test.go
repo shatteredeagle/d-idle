@@ -111,3 +111,29 @@ time=2026-12-05T10:00:00.500-05:00 level=INFO msg="loot: 1 seen, picked 0, skipp
 		t.Errorf("loot = %d, want 1", c[DLoot])
 	}
 }
+
+// The Neo 10 hour "Returning to town" (card stalls, 2026-12-05): the owner stopped the bot at 23:25 (state line, final
+// status, child ended), the next process started at 09:29. A stay ends with its process; it must not run across the gap.
+func TestStayEndsWithTheProcess(t *testing.T) {
+	r := run(t, "neo-stop.txt")
+	for _, p := range r.Phases {
+		if p.MaxSecs > 600 {
+			t.Fatalf("state %s: a stay of %.0f s across a process restart", p.State, p.MaxSecs)
+		}
+	}
+}
+
+// Depth 2 is the nestfight design (an approach walk may yield into one fight); depth 3 is a finding.
+func TestNestDepthAllowed(t *testing.T) {
+	line := func(sec int, phase string, f int) string {
+		return "time=2026-12-05T16:00:" + string(rune('0'+sec/10)) + string(rune('0'+sec%10)) + ".000-05:00 level=INFO msg=journal ev=fight phase=" + phase + " fight=" + string(rune('0'+f)) + " dur=1000\n"
+	}
+	two := line(1, "start", 1) + line(2, "start", 2) + line(3, "end", 2) + line(4, "end", 1)
+	three := line(1, "start", 1) + line(2, "start", 2) + line(3, "start", 3) + line(4, "end", 3) + line(5, "end", 2) + line(6, "end", 1)
+	if r, _ := Analyze(strings.NewReader(two), Default()); counts(r)[DNested] != 0 {
+		t.Errorf("depth 2 flagged: %+v", r.Findings)
+	}
+	if r, _ := Analyze(strings.NewReader(three), Default()); counts(r)[DNested] != 1 {
+		t.Errorf("depth 3 not flagged: %+v", r.Findings)
+	}
+}
