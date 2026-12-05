@@ -402,7 +402,8 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 		be.Proc.LeaveWhy = runner.LeaveReason
 		wireGoldFarm(ref, runner)
 		wireQuestBoard(ip.State(), ref, runner, log.Info)
-		wirePoints(ip.State(), charName, ref, runner, e, be.Client, db, pverbs)
+		desk := wirePoints(ip.State(), charName, ref, runner, e, be.Client, db, pverbs)
+		wireRespecD2D(runner, desk, e, be.Client, db, deps.Prepare, func() string { return charName })
 		emit.bind(e.Emit)
 		e.Emit = emit.send
 	}

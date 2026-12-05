@@ -68,7 +68,7 @@
     const origin = () => Promise.resolve(env.base()).then((b) => b || '');
     const post = (path, body) => origin().then((b) => env.fetch(b + path, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }))
       .then((r) => r.json().then((j) => ({ ok: !!j.ok, error: j.error || ('error ' + r.status) })))
-      .catch(() => ({ ok: false, error: 'The answer route is not reachable.' }));
+      .catch(() => ({ ok: false, error: 'd.idle did not answer. Reload the page and try again.' }));
     function paint(rs, failed) {
       list.replaceChildren();
       live = failed ? 0 : rs.live || 0;

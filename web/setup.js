@@ -299,7 +299,7 @@ function topErr() { return formErr._top ? h('div', { class: 'wz-note bad', role:
 
 function screenWelcome() {
   return h('section', { class: 'wz-card', 'aria-labelledby': 'wz-h' },
-    h('h2', { id: 'wz-h' }, 'Let\u2019s get d.idle ready'),
+    h('h2', { id: 'wz-h' }, 'Set up d.idle'),
     h('p', { class: 'wz-lead' }, 'd.idle plays your own copy of Diablo II while you do something else. Setup takes about 20 minutes, and most of that is waiting. You make a few choices and the rest happens by itself.'),
     h('div', { class: 'wz-note' }, h('strong', null, 'What you need'),
       'Your own Diablo II and Lord of Destruction files (an installer folder, or an existing install), the 1.14d patch file, and your CD keys on hand for the game\u2019s installer.'),

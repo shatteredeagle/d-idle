@@ -88,17 +88,17 @@
     "bad_class": "That class is not known.",
     "confirm_mismatch": "The typed name does not match. Nothing was deleted.",
     "bad_archive": "That archive is not known. Nothing was restored.",
-    "body": "The request was not understood. Nothing was changed.",
+    "body": "The request was not understood.",
     "not_found": "That hero is not in the save folder any more. The list is up to date now.",
-    "measured_run": "A measured run is in progress, so heroes are never changed. Nothing was changed.",
+    "measured_run": "A measured run is in progress, so heroes are never changed.",
     "switch_in_progress": "A switch is already under way. Wait until it is done.",
-    "no_supervisor": "Switching needs the bot to run under its supervisor. Nothing was changed.",
+    "no_supervisor": "Switching needs the bot to run under its supervisor.",
     "already_active": "That hero is already playing.",
     "active": "That hero is playing now. Switch to another hero first.",
     "damaged": "That save is damaged, so it cannot be played. It can still be archived with Delete.",
     "corrupt": "That save failed its check, so it was not started. Nothing was changed.",
     "dead_hardcore": "That hardcore hero has died and cannot be played.",
-    "exists": "A hero with that name already exists. Nothing was changed.",
+    "exists": "A hero with that name already exists.",
     "hardcore_unbuilt": "Hardcore is not available yet.",
     "save_failed": "The game did not save, so nothing was changed. The hero keeps playing.",
     "delete_failed": "The delete did not finish. Look at the list and the archive before trying again.",
@@ -110,7 +110,7 @@
     "no_save_dir": "The save folder does not exist yet. The first save creates it.",
     "origin": "This page is not allowed to change heroes from here.",
     "token": "You are not signed in for changes. Open the page from the watch screen.",
-    "method": "The request was not understood. Nothing was changed.",
-    "content-type": "The request was not understood. Nothing was changed."
+    "method": "The request was not understood.",
+    "content-type": "The request was not understood."
   }
 }

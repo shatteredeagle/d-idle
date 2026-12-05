@@ -1117,7 +1117,7 @@ function base(){return fetch('/api/config',{cache:'no-store'}).then(function(r){
 function post(path,body){return base().then(function(b){return fetch(b+path,{method:'POST',credentials:'include',
  headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}).then(function(r){return r.json();})
  .then(function(j){say(j.ok?'Done'+(j.answered?' ('+j.answered+' answered)':''):(j.error||'failed'));if(j.ok&&(j.answered||j.changed))setTimeout(function(){location.reload();},600);})
- .catch(function(){say('the answer route is not reachable');});}
+ .catch(function(){say('d.idle did not answer. Reload the page and try again.');});}
 document.addEventListener('click',function(e){var b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
  var a=b.dataset.act;
  if(a==='answer')post('/api/return/answer-kind',{point:b.dataset.point,answer:b.dataset.answer});

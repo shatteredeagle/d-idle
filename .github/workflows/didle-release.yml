@@ -186,6 +186,10 @@ jobs:
         with:
           ref: refs/tags/${{ inputs.tag || github.ref_name }}
           persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5  # v5.5.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
         with:
           name: didle-mac
@@ -230,6 +234,19 @@ jobs:
           cp mac-in/SOURCE-mac.txt mac-out/
           # the signature adds bytes: the manifest wants the unpacked size of the SIGNED folder
           find "mac-work/didle-$version" -type f -exec stat -f %z {} + | awk '{s+=$1} END {print s}' > mac-out/unpacked.txt
+      # The installer: d.idle.app (the signed bundle above plus the launcher cmd/didleapp) in a dmg, notarized and stapled
+      # (docs/research/mac-installer-2026-12-04.md). Uploaded as its own artifact; nothing here attaches it to a release.
+      - name: Build, sign and notarize d.idle.app and the dmg
+        env:
+          RAW_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -eu
+          version=${RAW_TAG#didle-v}
+          tools/macapp.sh --notarize --dmg --out mac-app "mac-work/didle-$version"
+          rm -rf mac-app/d.idle.app mac-app/dmg-stage
+          rm -f mac-app/*-app.zip
+          spctl -a -vvv -t open --context context:primary-signature "mac-app/d.idle-$version.dmg"
+          xcrun stapler validate "mac-app/d.idle-$version.dmg"
       - name: Remove the temporary keychain and credentials
         if: ${{ always() }}
         run: |
@@ -238,6 +255,12 @@ jobs:
         with:
           name: didle-mac-signed
           path: mac-out/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: didle-mac-app
+          path: mac-app/*.dmg
           if-no-files-found: error
           retention-days: 14
 
@@ -253,6 +276,7 @@ jobs:
     outputs:
       version: ${{ steps.meta.outputs.version }}
       channel: ${{ steps.meta.outputs.channel }}
+      bot_commit: ${{ steps.meta.outputs.bot_commit }}
       mac: ${{ steps.macin.outputs.present }}
     steps:
       - name: Resolve the tag
@@ -481,6 +505,39 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # The `sign` job waits for the `app-release` reviewer BEFORE any of its steps run, so nothing it prints can inform the
+      # approval. This job's summary is what the reviewer reads on the run page: identity, bundle hashes and sizes, and the
+      # manifest compared with the previous published release (card releasepath, tools/ci/release-review.sh).
+      - name: Review summary for the signing approver (shown before the gate)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          SEQ: ${{ steps.meta.outputs.seq }}
+          CHANNEL: ${{ steps.meta.outputs.channel }}
+          BOT_COMMIT: ${{ steps.meta.outputs.bot_commit }}
+          FORK_REPO: ${{ steps.meta.outputs.fork_repo }}
+          FORK_TAG: ${{ steps.meta.outputs.fork_tag }}
+          FORK_COMMIT: ${{ steps.meta.outputs.fork_commit }}
+          FORK_RUN: ${{ steps.meta.outputs.fork_run }}
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -u
+          # Informational only: a failed lookup of the previous release must never fail the build.
+          mkdir -p prev
+          prevtag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isDraft --jq '[.[] | select(.isDraft | not) | .tagName | select(startswith("didle-v"))] | .[]' 2>/dev/null | grep -vx "$TAG" | sort -V | tail -n 1) || prevtag=""
+          PREV_SIG=unchecked
+          if [ -n "$prevtag" ] && gh release download "$prevtag" --repo "$GITHUB_REPOSITORY" -p MANIFEST.json -p MANIFEST.json.sig -D prev 2>/dev/null; then
+            pubs=$(ls internal/didleupdate/pubkeys/*.pub | paste -sd, -)
+            if out/tools/didlesign verify -pub "$pubs" -in prev/MANIFEST.json -sig prev/MANIFEST.json.sig >/dev/null 2>&1; then PREV_SIG="ok ($prevtag)"; else PREV_SIG="FAILED ($prevtag): do not trust this comparison"; fi
+          else
+            rm -rf prev; mkdir -p prev
+          fi
+          export PREV_SIG
+          tools/ci/release-review.sh didle-out prev >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: didle-assets
@@ -506,11 +563,18 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: false
+      # A tag can be deleted and re-pushed between the build and the approval: sign only what was built from this commit.
+      - name: The tag still points at the built commit
+        env:
+          BUILT: ${{ needs.build.outputs.bot_commit }}
+        run: |
+          set -eu
+          [ "$(git rev-parse HEAD)" = "$BUILT" ] || { echo "the tag now points at $(git rev-parse HEAD), the build was made from $BUILT: refusing to sign" >&2; exit 1; }
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
         with:
           name: didle-assets
           path: didle-out
-      - name: Review summary (what the approver signed off on)
+      - name: Record what was signed (the approver's view is the build job summary, this job only runs after approval)
         run: |
           go run ./cmd/didlemanifest summary -in didle-out/MANIFEST.json | tee -a "$GITHUB_STEP_SUMMARY"
           echo '--- SHA256SUMS' | tee -a "$GITHUB_STEP_SUMMARY"

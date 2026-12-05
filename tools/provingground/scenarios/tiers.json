@@ -709,6 +709,11 @@
    "tier": "T3",
    "source": "catalogue"
   },
+  "route.manakitfit-sorc": {
+   "tier": "none",
+   "source": "map",
+   "note": "A/B probe row for dark-launch route.manaKitFit (card dlmana2): run by hand with D2SCEN_KNOBS, never a gate"
+  },
   "soak.fault.cancel-storm": {
    "tier": "T4",
    "source": "map",
