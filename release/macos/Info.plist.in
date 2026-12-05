@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Template of d.idle.app/Contents/Info.plist; tools/macapp.sh fills @VERSION@. Design: docs/research/mac-installer-2026-12-04.md.
-     LSUIElement: the launcher stub shows no window and exits within a second, so it gets no Dock icon (no bounce). -->
+     LSUIElement: the launcher stub shows no window and exits within a second, so it gets no Dock icon (no bounce).
+     LSApplicationCategoryType is utilities, not games: the menu bar helper is registered under this bundle id, and a games
+     category makes macOS 26 and later treat it as a game (Game Mode and the Games app machinery); card trayquit, owner report of a
+     second, rocket-like menu bar icon next to the d. -->
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
@@ -25,7 +28,7 @@
 	<key>CFBundleVersion</key>
 	<string>@VERSION@</string>
 	<key>LSApplicationCategoryType</key>
-	<string>public.app-category.games</string>
+	<string>public.app-category.utilities</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>15.0</string>
 	<key>LSUIElement</key>

@@ -842,7 +842,11 @@ func (r *runner) fight(ctx context.Context) error {
 		if !buffed {
 			buffed = true
 			if s.PreAntidoteBelow > 0 && v.PoisonRes < s.PreAntidoteBelow && v.Antidotes > 0 && r.o.PreAntidotes >= 0 {
-				for i := 0; i < max(r.o.PreAntidotes, 1) && i < v.Antidotes; i++ {
+				n := r.o.PreAntidotes // the knob wins; 0 asks the encounter row (bosscure), then the script's one drink
+				if n == 0 {
+					n, _, _ = CureFor(r.s.Name, Hero{Class: v.Class, Melee: v.Melee})
+				}
+				for i := 0; i < max(n, 1) && i < v.Antidotes; i++ {
 					if err := r.a.Antidote(ctx); err != nil {
 						r.note("pre antidote: %v", err)
 						break
