@@ -24,6 +24,8 @@ owns:
   - "docs/research/act1-monster-fidelity-2026-12-04.md"
   - "tools/emu/mf1_classes.py"
   - "tools/emu/mf1_killmix.py"
+  - "tools/emu/mf1_count.py"
+  - "tools/emu/mf1_replay.sh"
   - "backlog/tasks/task-1731 - monfid2-static-fidelity-audit-of-every-Act-2-monster-class-Normal-against-game-exe.md"
   - "backlog/tasks/task-1732 - monrange-treat-Fallen-Shamans-Dark-Stalker-and-other-blank-rangedtype-shooters-as-ranged.md"
   - "backlog/tasks/task-1733 - monstand-decide-the-standing-Fallen-knob-StandOK-from-a-live-drill.md"
