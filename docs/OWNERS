@@ -220,6 +220,7 @@ data/seeds/heldout.json  credit-runner  arenagates
 data/seeds/heldout.json  credit-runner  bossdrink
 data/seeds/heldout.json  credit-runner  navstall
 data/seeds/heldout.json  credit-runner  necroarena
+data/seeds/heldout.json  credit-runner  staticboss
 data/seeds/heldout.json  credit-runner  sweepnight
 data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
@@ -298,6 +299,7 @@ docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
 docs/probes/shrinewell-2026-12.md  credit-runner  shrinewell
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
+docs/probes/sorc-static-opener-2026-12-05.md  credit-runner  staticboss
 docs/probes/sorceress-newbuild-2026-11-30.md  live-agent  sorcnew
 docs/probes/stalls-2026-12-05.md  credit-runner  stalls
 docs/probes/test-characters.md  credit-runner  earnedandy
@@ -321,6 +323,7 @@ docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/standalone-release-and-update-2026-12-01.md  credit-runner  standaloneupd
+docs/research/staticboss-ab-2026-12-05.md  credit-runner  staticboss
 docs/research/town-thrash-analysis-2026-12-03.md  credit-runner  thrashfix
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/respec-driver.md  credit-runner  respecdriver
@@ -393,12 +396,14 @@ internal/combat/classdata/profiles.json  credit-runner  escapecc
 internal/combat/classdata/profiles.json  credit-runner  hammerspot
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  live-agent  engagetune
+internal/combat/classdata/staticboss.json  credit-runner  staticboss
 internal/combat/commit.go  credit-runner  navstall
 internal/combat/commit_test.go  live-agent  engagetune
 internal/combat/crowd.go  credit-runner  escapecc
 internal/combat/escapecc.go  credit-runner  escapecc
 internal/combat/escapecc_test.go  credit-runner  escapecc
 internal/combat/fight.go  credit-runner  navstall
+internal/combat/fight.go  credit-runner  staticboss
 internal/combat/hammerspot.go  credit-runner  hammerspot
 internal/combat/hammerspot_test.go  credit-runner  hammerspot
 internal/combat/hard.go  credit-runner  antidotestack
@@ -407,6 +412,8 @@ internal/combat/position.go  credit-runner  andystage
 internal/combat/position.go  credit-runner  awaydensity
 internal/combat/position_test.go  credit-runner  awaydensity
 internal/combat/pure_test.go  credit-runner  andystage
+internal/combat/staticboss.go  credit-runner  staticboss
+internal/combat/staticboss_test.go  credit-runner  staticboss
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
