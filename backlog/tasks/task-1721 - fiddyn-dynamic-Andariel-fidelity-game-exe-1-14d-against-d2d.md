@@ -17,6 +17,7 @@ no_milestone: "follows the bossfidelity research card"
 branch: agent/fiddyn
 lane: now
 verified: U
+result: "PARTIAL, not verified live on game.exe. Offline: logger (cmd/fiddyn: game, findframe, arrive, d2d), analysis script with test, criteria frozen in data/seeds/heldout.json fidelity_dynamic, setup plan written. d2d arm measured: 10 of 10 valid windows (seeds 11-20, Mac lab engine). game.exe arm NOT run (needs the 23:00-07:00 EST window): 0 windows, so every measure reads not enough data; no verdict."
 evidence: docs/probes/fidelity-dynamic-2026-12-04.md
 controls: "see docs/probes/fidelity-dynamic-2026-12-04.md section 2 (ten lines filled before any run)"
 exclusive:
@@ -38,9 +39,9 @@ Why: owner approved 2026-12-04 the dynamic experiment of docs/research/boss-fide
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Offline: logger, d2d half script, analysis script, setup plan and pre-registered criteria committed before any run
+- [x] #1 Offline: logger, d2d half script, analysis script, setup plan and pre-registered criteria committed before any run
 - [ ] #2 game.exe setup rehearsal done, or the blocker recorded
 - [ ] #3 game.exe windows measured (count in the result)
-- [ ] #4 d2d windows measured (count in the result)
+- [x] #4 d2d windows measured (count in the result)
 - [ ] #5 Per-measure verdict from the committed analysis script in the probe doc
 <!-- AC:END -->

@@ -1,10 +1,10 @@
 # Dynamic fidelity: Andariel on the original game.exe against d2d (card fiddyn, 2026-12-04)
 
-> status: in progress. Owner approved 2026-12-04 the dynamic experiment of [boss-fidelity-2026-12-04](../research/boss-fidelity-2026-12-04.md) section 5(b)/(c), parts 1 to 4. Mechanics and engine comparison only: every hero here is CHEATED/IMPOSSIBLE (life 8,000 by SETUP write), so nothing here is evidence about balance, pace or any gate level. Tags: V = observed in this card (say how), S = another doc, U = unverified.
+> status: PARTIAL. The d2d half is measured (10 windows); the game.exe half was NOT run: it needs the 23:00 to 07:00 EST window and this agent stopped at 19:30 EST (section 6). No verdict exists yet. Owner approved 2026-12-04 the dynamic experiment of [boss-fidelity-2026-12-04](../research/boss-fidelity-2026-12-04.md) section 5(b)/(c), parts 1 to 4. Mechanics and engine comparison only: every hero here is CHEATED/IMPOSSIBLE (life 8,000 by SETUP write), so nothing here is evidence about balance, pace or any gate level. Tags: V = observed in this card (say how), S = another doc, U = unverified.
 
 ## 1. Verdicts
 
-TO BE FILLED from `tools/fiddyn/analyze.py` output (section 6). Nothing in this section is written by hand.
+Every measure: **not enough data** (0 game.exe windows). Nothing here is written by hand; the judge prints verdicts once `--game DIR` holds at least 6 valid windows.
 
 ## 2. Controls (docs/process/variable-control.md section 1, the card's `controls:`; written before any measured run)
 
@@ -53,8 +53,15 @@ Hero = fresh `--start-class 4` Sorceress, `debug stat 12 18`, `debug stat 7/6 20
 
 ## 6. Results
 
-TO BE FILLED.
+**d2d arm (V, Mac lab engine, seeds 11 to 20, 10 of 10 valid, `writes after start: 0` each, 3,000 ticks, 1 to 3 s wall each).** Descriptive means only, no comparison yet: her attack-start gap 31.6 frames (906 intervals), A1 lasts 16 frames and starts every 43.9, spray (SC) lasts 18 frames and starts every 108.7; 151.7 hits per window on the hero of 11.4 life on average (the spray clouds hit repeatedly); net life loss between hits 5.6 per second with no potion, 5.0 after a healing potion, 3.5 after the antidote; she walks up to melee the hero (hero 6 cells away) and throws a poison bolt only in the first frames: no bolt after the warm-up in 10 windows, so the "bolts launched against hit" measure has no d2d bolt sample at this spot (the spray clouds are measured instead). Raw windows are outside the repo (1 MB each).
+
+**game.exe arm: not run.** Rehearsal, frame counter, arrival walk and windows are all still open; the logger, the walker and the analysis were tested offline only (fake memory and fake d2d), so nothing about game.exe is V.
 
 ## 7. Dead ends and open questions
 
-TO BE FILLED.
+- The d2d `debug missiles` index is not stable between frames: missile identity needs distance matching (analysis does it for d2d; game.exe uses unit ids).
+- `debug give ... belt` answers "no belt box" while the starting four potions fill the belt (V): clear the belt first.
+- The frame counter of game.exe is not known: `fiddyn findframe` must find it on the first rehearsal (U).
+- `tools/live.sh fiddyn ...` would default to i0 (not in instances.conf): always set `D2_INSTANCE=i5`.
+- Whether `fiddyn arrive` (a copy of cmd/bossrun's nav and combat setup) reaches Catacombs 4 and how long it takes: U.
+- To resume at 23:00 EST: section 4 steps 1 to 8, then `python3 -I tools/fiddyn/analyze.py --game GAMEDIR --d2d D2DDIR`.
