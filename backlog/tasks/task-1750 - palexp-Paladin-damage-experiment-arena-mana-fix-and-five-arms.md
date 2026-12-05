@@ -1,0 +1,54 @@
+---
+id: TASK-1750
+title: 'palexp: Paladin damage experiment (arena mana fix, five arms on seeds 620-627)'
+status: In Progress
+assignee:
+  - live-agent
+created_date: '2026-12-04T19:45:00Z'
+updated_date: '2026-12-04T19:45:00Z'
+labels:
+  - bot
+  - probe
+dependencies: []
+priority: medium
+ordinal: 736000
+card: "palexp"
+no_milestone: "owner go 2026-12-04 (popup: fix the arena mana first, then run all arms)"
+branch: agent/palexp
+lane: next
+verified: live
+owns:
+  - "docs/probes/paladin-damage-experiment-2026-12-04.md"
+  - "cmd/d2scenario/bossarena.go"
+  - "cmd/d2scenario/bossarena_test.go"
+  - "cmd/d2scenario/run.go"
+  - "cmd/d2scenario/smokegame.go"
+  - "cmd/d2scenario/herostage_test.go"
+  - "internal/scenario/hero/tables.go"
+  - "internal/combat/classdata/profiles.json"
+  - "internal/combat/sorcready_test.go"
+  - "internal/plandata/build-paladin_v2_sac.json"
+  - "internal/plandata/build-paladin_v2_pts.json"
+  - "internal/plandata/build-paladin_v2_sacpts.json"
+  - "internal/plandata/build-catalog.json"
+  - "data/seeds/heldout.json"
+  - "tools/probes/palexp_metrics.py"
+  - "tools/provingground/golden/setup-played.tsv"
+evidence: "TBD"
+result: "TBD"
+controls: "one factor per arm; same binary and seeds; A/A estimates the noise; seeds 620-627 registered as boss_behaviour_3 before any run; judge: the runner (boss_killed assert), writes after start 0"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: Paladin clvl 14 gets 0 to 1 of 8 kills against Andariel in every behaviour arm; the audit (docs/research/paladin-skill-usage-audit-2026-12-04.md) found max mana 15 in the arena, Sacrifice on the avoid list and aura flapping. Done when: the arena mana is fixed, five arms are measured on seeds 620-627 and the table of kills of 8 per arm is in the probe doc.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 Arena mana fix: the arena hero has the max mana its level implies (test, live readback 34 of 34 at clvl 14)
+- [ ] #2 Five arms on seeds 620-627, kills of 8 per arm, writes after start 0
+<!-- AC:END -->
