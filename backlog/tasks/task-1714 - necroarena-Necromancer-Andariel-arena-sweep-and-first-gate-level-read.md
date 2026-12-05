@@ -13,7 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 750000
 card: "necroarena"
-branch: agent/necroready2
+branch: agent/necroready3
 lane: later
 verified: U
 owns:
@@ -22,7 +22,9 @@ owns:
   - "docs/probes/necromancer-arena-2026-12.md"
 evidence: docs/research/necromancer-readiness-2026-12.md
 controls: TODO
-result: "Phase 2 not run: seeds registered (data/seeds/heldout.json necro_compare_a, _b, _aa), sweep blocked by necroneeds. See docs/probes/necromancer-compare-2026-12-05.md."
+result: "Partly run on the M4 (CHEATED arena, mechanics and direction only): clvl 18 table B 7 of 7 against table A 0 of 6, clvl 20 table A 0 of 6; clvl 14 void; remaining cells and the A/A not run (hosts full or busy). Recommendation in docs/probes/necromancer-compare-2026-12-05.md: keep B, no data changed. Not a gate."
+partial: true
+partial_reason: "sweep partly run: clvl 18 and 20 for table A, clvl 18 for table B; the other cells and the A/A wait for a free lab host"
 exclusive: []
 contracts: []
 ---
