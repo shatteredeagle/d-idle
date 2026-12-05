@@ -36,8 +36,9 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 199 | 119 | 2 | 3 | 55 | 0 | 20 | 60% | 2026-12-05 | 35 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| (none) no milestone | 203 | 119 | 2 | 3 | 57 | 0 | 22 | 59% | 2026-12-05 | 36 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
 | m-23 Lab ops and tooling | 20 | 17 | 0 | 0 | 0 | 0 | 3 | 85% | 2026-12-05 | 5 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-1812 wintestsci |
+| m-25 Fidelity gates | 25 | 16 | 0 | 0 | 1 | 0 | 1 | 64% | 2026-12-05 | 7 | TASK-216 ready-audit |
 | m-6 Combat loadout | 45 | 32 | 2 | 1 | 3 | 0 | 7 | 71% | 2026-12-04 | 27 | TASK-1714 necroarena, TASK-1658 sorcstatic, TASK-1661 respecdriver |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |
@@ -57,7 +58,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-5 Vault tabs | 33 | 31 | 0 | 0 | 1 | 0 | 1 | 94% | 2026-11-30 | 1 | TASK-1333 fam-vaulttabs |
 | m-20 Loot and vault (legacy) | 59 | 57 | 0 | 0 | 0 | 0 | 2 | 97% | 2026-11-30 | 2 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-18 Upstream PRs (decomp) | 100 | 99 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-11-27 | 2 | TASK-45 upstream-next |
-| m-25 Fidelity gates | 24 | 16 | 0 | 0 | 0 | 0 | 1 | 67% | 2026-11-22 | 7 | TASK-216 ready-audit |
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |

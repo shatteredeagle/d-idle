@@ -344,6 +344,21 @@ type APICall struct {
 	Listener string         `json:"listener,omitempty"`
 	Path     string         `json:"path"`
 	Body     map[string]any `json:"body,omitempty"`
+	// Until makes a GET wait for a state instead of a clock: the call is repeated every second (up to WithinS wall seconds)
+	// until the JSON field at path Until equals UntilEquals; the reply kept is the last one. Wall-clock reads miss on a
+	// fast host (a Mac lab run is a few minutes of play in about a minute), so a reveal is read when it happened.
+	Until       string `json:"until,omitempty"`
+	UntilEquals any    `json:"until_equals,omitempty"`
+	WithinS     int    `json:"within_s,omitempty"`
+}
+
+// Satisfied reports whether a reply body meets the call's Until condition (true when the call has none).
+func (c APICall) Satisfied(body []byte) bool {
+	if c.Until == "" {
+		return true
+	}
+	v, ok := JSONPath(body, c.Until)
+	return ok && jsonEqual(v, c.UntilEquals)
 }
 
 // TappedQuest is the quest id the board driver taps ("" when the scenario has no driver).
@@ -513,6 +528,12 @@ func (s Scenario) Validate() error {
 		}
 		if c.Listener != "" && c.Listener != "answer" && c.Listener != "view" {
 			return fmt.Errorf("%s: trigger.api[%d]: listener %q (want answer or view)", at, i, c.Listener)
+		}
+		if c.Until != "" && (c.UntilEquals == nil || c.WithinS < 1 || c.WithinS > 600 || (c.Method != "GET")) {
+			return fmt.Errorf("%s: trigger.api[%d]: until needs method GET, until_equals and within_s 1..600", at, i)
+		}
+		if c.Until == "" && (c.UntilEquals != nil || c.WithinS != 0) {
+			return fmt.Errorf("%s: trigger.api[%d]: until_equals and within_s need until", at, i)
 		}
 	}
 	if s.Trigger.RestartNewRelease && s.Trigger.RestartAtS <= 0 {
