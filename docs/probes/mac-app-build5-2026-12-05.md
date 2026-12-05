@@ -4,7 +4,7 @@
 
 ## What is in kit5
 
-Built on the dev host (cross build for darwin/arm64, the release job's flags) from main plus two branches that were NOT yet merged when the card started: `agent/macnotify` (the helper activates itself, logs the permission result, osascript only when undecided) and `agent/trayquit` (Quit d.idle stops the bot, busy icon, fast refresh, app category utilities). They merged cleanly except one place in the Swift helper (both added fields to the app delegate); both kept. The merge commit lives on the local branch `kit5-build` (not in main); `didle --version` prints its hash as the bot commit. When both branches are in main the next kit needs no merge.
+Rebuilt from plain main (head `8ca7f71d3`, with trayquit, macnotify and the other queued cards all merged; no hand-merged branch): cross build for darwin/arm64 with the release job's flags on the dev host. `didle --version` prints that commit as the bot commit. The first kit of this card was a hand merge of two then-unmerged branches; it is replaced.
 
 `~/macapp-work/kit5` on the Mac has the kit4 layout: `didle`, `launcher`, `bin/d2bot`, `bin/d2dview`, `tools/macapp.sh`, `tools/macsign.sh`, `release/macos`, `assets/branding/final`. V: `didle --version` and the commit text inside `d2bot` match.
 
@@ -25,6 +25,8 @@ Built on the dev host (cross build for darwin/arm64, the release job's flags) fr
 | Gate readout Paladin 18 | V for the data (the d2bot's act gate table has Paladin level 18). The live board for a level 1 hero still shows the old level guide ("10 levels under the recommended 11"), so the 18 is not on screen yet (U) |
 | Second (rocket) icon | V that there is exactly one `lsappinfo` entry for `app.didle.app` (the helper); the app category is `utilities` in this kit. U whether the rocket is gone on the Neo (the owner looks) |
 | `didle notify test` after `open -n` | The permission result is in `<data>/logs/didle.log`: `notifications: not available (code 1); using osascript`, and the helper trace says `permission asked: false ... UNErrorDomain Code=1`. U: no prompt was shown because the Mac's screen was locked (`CGSSessionScreenIsLocked` true), so macOS could not ask; the notice fell back to osascript |
+
+The drill's `.command` script closes its own Terminal window at the end (the d2lod-close-window snippet). The notification Allow check and the Neo tests are parked by the owner; the permission line above is only recorded.
 
 Cleaned up: the drill's processes, scratch folders and dry-run outputs are gone; only `kit5`, the two scripts and `drill5/out.txt` stay.
 
