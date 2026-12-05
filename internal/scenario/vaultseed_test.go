@@ -309,3 +309,42 @@ func TestBuildSetupWornHands(t *testing.T) {
 		t.Fatal("hands share a slot")
 	}
 }
+
+// V (internal/watch VaultView): `missed` is omitted from GET /api/vault while nothing was missed, so a sampled page without it
+// means zero missed drops; the card vaultscfix found the old reading ("no number at missed.count") RED on every clean run.
+func TestVaultMissedAbsentIsZero(t *testing.T) {
+	st := State{Has: []string{"vault"}, Vault: &VaultFacts{API: json.RawMessage(`{"capacity":{"level":"ok","count":3},"autoTrim":false}`)}}
+	zero := 0
+	if r := Evaluate([]Assert{{Kind: AVaultMissed, Max: &zero}}, st); !r[0].OK || r[0].Unobserved {
+		t.Errorf("no missed section is zero missed: %+v", r)
+	}
+	if r := Evaluate([]Assert{{Kind: AVaultMissed, Min: 1}}, st); r[0].OK || r[0].Unobserved {
+		t.Errorf("no missed section must fail min 1: %+v", r)
+	}
+	st.Vault.API = nil
+	if r := Evaluate([]Assert{{Kind: AVaultMissed, Max: &zero}}, st); r[0].OK || !r[0].Unobserved {
+		t.Errorf("an unsampled page is unobserved, not zero: %+v", r)
+	}
+}
+
+func TestVaultCheckAssertion(t *testing.T) {
+	a := Assert{Kind: AVaultCheck}
+	if err := a.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	st := State{Has: []string{"vault"}, Vault: &VaultFacts{}}
+	if r := Evaluate([]Assert{a}, st); r[0].OK || !r[0].Unobserved {
+		t.Errorf("a vault the runner did not check is unobserved: %+v", r)
+	}
+	st.Vault.Checked = true
+	if r := Evaluate([]Assert{a}, st); !r[0].OK {
+		t.Errorf("no findings is clean: %+v", r)
+	}
+	st.Vault.Findings = []string{"dup v-1 two live copies"}
+	if r := Evaluate([]Assert{a}, st); r[0].OK || r[0].Unobserved {
+		t.Errorf("a finding fails: %+v", r)
+	}
+	if !NeedsVault(Scenario{Assert: []Assert{a}}) {
+		t.Error("vault_check reads the vault")
+	}
+}

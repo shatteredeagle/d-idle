@@ -247,7 +247,7 @@ func (a Assert) Validate() error {
 		}
 	case ABoard, ABoardHeadsLE, ABoardReasons, AAPIReply:
 		return a.validateBoard()
-	case AVaultLog, AVaultCount, AVaultPresent, AVaultMissed, AVaultAPI, AVaultRevealed, AVaultSold:
+	case AVaultLog, AVaultCount, AVaultPresent, AVaultMissed, AVaultAPI, AVaultRevealed, AVaultSold, AVaultCheck:
 		return a.validateVault()
 	case ANoWrites:
 	default:
@@ -451,7 +451,7 @@ func evalOne(a Assert, st State) AssertResult {
 		return evalBoardReasons(st)
 	case AAPIReply:
 		return evalAPIReply(a, st)
-	case AVaultLog, AVaultCount, AVaultPresent, AVaultMissed, AVaultAPI, AVaultRevealed, AVaultSold:
+	case AVaultLog, AVaultCount, AVaultPresent, AVaultMissed, AVaultAPI, AVaultRevealed, AVaultSold, AVaultCheck:
 		return evalVault(a, st)
 	case ANoWrites:
 		if st.WritesAfterStart < 0 {
