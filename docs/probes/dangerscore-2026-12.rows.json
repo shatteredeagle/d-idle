@@ -1,0 +1,289 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "danger.crowd.paladin.c14",
+   "title": "Danger score crowd (card dangerscore): 12 Fallen beside a Paladin clvl 14 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "difficulty": "normal",
+    "start": "field",
+    "area": 2,
+    "level": 14,
+    "gear_tier": "Paladin/T10",
+    "gold": 2000,
+    "items": [
+     {
+      "code": "hp1",
+      "count": 2
+     }
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 12
+     }
+    ],
+    "life_pct": 35
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor"
+   },
+   "budget": {
+    "virtual_min": 8
+   },
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2100,
+     2101,
+     2102,
+     2103,
+     2104,
+     2105,
+     2106,
+     2107
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED/IMPOSSIBLE, mechanics and direction only, never evidence about balance or play): level, gold, tier kit, potions by debug verbs, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card dangerscore (docs/probes/dangerscore-2026-12.md). Arms: D2SCEN_KNOBS combat.dangerScore=0 vs 1 on seeds 2100-2107 (data/seeds/heldout.d/dangerscore.json). Verdict numbers come from the bot logs.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight.tick ",
+     "min": 1,
+     "why": "the fight loop ran (V marker: castfirst.go fightTick)"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "danger.crowd.paladin.c18",
+   "title": "Danger score crowd (card dangerscore): 12 Fallen beside a Paladin clvl 18 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "difficulty": "normal",
+    "start": "field",
+    "area": 2,
+    "level": 18,
+    "gear_tier": "Paladin/T10",
+    "gold": 2000,
+    "items": [
+     {
+      "code": "hp1",
+      "count": 2
+     }
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 12
+     }
+    ],
+    "life_pct": 35
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor"
+   },
+   "budget": {
+    "virtual_min": 8
+   },
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2100,
+     2101,
+     2102,
+     2103,
+     2104,
+     2105,
+     2106,
+     2107
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED/IMPOSSIBLE, mechanics and direction only, never evidence about balance or play): level, gold, tier kit, potions by debug verbs, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card dangerscore (docs/probes/dangerscore-2026-12.md). Arms: D2SCEN_KNOBS combat.dangerScore=0 vs 1 on seeds 2100-2107 (data/seeds/heldout.d/dangerscore.json). Verdict numbers come from the bot logs.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight.tick ",
+     "min": 1,
+     "why": "the fight loop ran (V marker: castfirst.go fightTick)"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "danger.crowd.sorceress.c14",
+   "title": "Danger score crowd (card dangerscore): 12 Fallen beside a Sorceress clvl 14 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "difficulty": "normal",
+    "start": "field",
+    "area": 2,
+    "level": 14,
+    "gear_tier": "Sorceress/T10",
+    "gold": 2000,
+    "items": [
+     {
+      "code": "hp1",
+      "count": 2
+     }
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 12
+     }
+    ],
+    "life_pct": 35
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor"
+   },
+   "budget": {
+    "virtual_min": 8
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2100,
+     2101,
+     2102,
+     2103,
+     2104,
+     2105,
+     2106,
+     2107
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED/IMPOSSIBLE, mechanics and direction only, never evidence about balance or play): level, gold, tier kit, potions by debug verbs, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card dangerscore (docs/probes/dangerscore-2026-12.md). Arms: D2SCEN_KNOBS combat.dangerScore=0 vs 1 on seeds 2100-2107 (data/seeds/heldout.d/dangerscore.json). Verdict numbers come from the bot logs.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight.tick ",
+     "min": 1,
+     "why": "the fight loop ran (V marker: castfirst.go fightTick)"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "danger.crowd.sorceress.c18",
+   "title": "Danger score crowd (card dangerscore): 12 Fallen beside a Sorceress clvl 18 at 35 percent life with two healing potions and no portal, in Blood Moor; deaths, kills, retreats, potions, time pinned from the bot log",
+   "kind": "behaviour",
+   "tier": "full",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/"
+   ],
+   "pre": {
+    "hero_profile": "played",
+    "difficulty": "normal",
+    "start": "field",
+    "area": 2,
+    "level": 18,
+    "gear_tier": "Sorceress/T10",
+    "gold": 2000,
+    "items": [
+     {
+      "code": "hp1",
+      "count": 2
+     }
+    ],
+    "spawn": [
+     {
+      "monster": "fallen1",
+      "n": 12
+     }
+    ],
+    "life_pct": 35
+   },
+   "trigger": {
+    "goals": "farm:Blood Moor"
+   },
+   "budget": {
+    "virtual_min": 8
+   },
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2100,
+     2101,
+     2102,
+     2103,
+     2104,
+     2105,
+     2106,
+     2107
+    ]
+   },
+   "needs": [
+    "lab-verbs-attach"
+   ],
+   "provenance": "SETUP (CHEATED/IMPOSSIBLE, mechanics and direction only, never evidence about balance or play): level, gold, tier kit, potions by debug verbs, field start by debug goto, monsters by debug spawn. Written before the run starts; writes after start 0.",
+   "notes": "Card dangerscore (docs/probes/dangerscore-2026-12.md). Arms: D2SCEN_KNOBS combat.dangerScore=0 vs 1 on seeds 2100-2107 (data/seeds/heldout.d/dangerscore.json). Verdict numbers come from the bot logs.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "^combat fight.tick ",
+     "min": 1,
+     "why": "the fight loop ran (V marker: castfirst.go fightTick)"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  }
+ ]
+}
