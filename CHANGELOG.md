@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/livefeed2 <!--sg:agent/livefeed2-->
 - Merge remote-tracking branch 'origin/main' into agent/d2denvfix <!--sg:agent/d2denvfix-->
 - cardfix1806: fill the controls line of the vaultnowhere card <!--sg:agent/cardfix1806-->
 - cardfix1805: fill the controls line of the vaultscfix card <!--sg:agent/cardfix1805-->
