@@ -32,6 +32,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 seeds registered before any run
+- [x] #1 seeds registered before any run
 - [ ] #2 Paladin and Sorceress clvl 18 gate cell, 8 seeds per arm, runner judged, writes after start 0
 <!-- AC:END -->
