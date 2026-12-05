@@ -117,6 +117,7 @@
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
+| dlgrad2 | in-progress | - | `internal/env/tuning_route.go`<br>`internal/env/retired_route_manaKitFit.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/manakitfit_test.go`<br>`internal/task/world.go`<br>`internal/task/manakit_test.go`<br>`internal/d2/classtraits.go`<br>`data/darklaunch/route.manaKitFit.json`<br>`docs/knobs.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
@@ -213,14 +214,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e7c6271b1 12-04 23:40 `Merge agent/cardfix1743: Merge branch 'main' into dlmana2` (cardfix1743)
+- 8ec30ec0f 12-04 23:39 `Merge branch 'main' into dlmana2` (-)
+- f4bb02d4c 12-04 23:29 `Merge agent/dlgrad2: Merge branch 'main' into dlgrad2` (dlgrad2)
+- fc2ee6ebf 12-04 23:27 `Merge branch 'main' into dlgrad2` (-)
 - aa6546d0e 12-04 23:22 `Merge agent/bossbehaviour: Merge branch 'main' into bossbehaviour` (bossbehaviour)
 - 4c2ac8ff0 12-04 23:20 `Merge branch 'main' into bossbehaviour` (-)
 - 56fc988bf 12-04 23:15 `Merge agent/langedit: Merge branch 'main' into langedit` (langedit)
 - 3f48b1de3 12-04 23:13 `Merge branch 'main' into langedit` (-)
 - 4aff5bf7b 12-04 23:13 `Merge agent/langaudit: Merge branch 'main' into langaudit` (langaudit)
 - 22cd14a63 12-04 23:11 `Merge branch 'main' into langaudit` (-)
-- 3364ab3ea 12-04 23:11 `Merge origin/main into bossbehaviour (bossarena Rings kept with Gold/Tag/Budget, heldout.json both, golden regenerated)` (-)
-- d68f6d268 12-04 23:10 `Merge agent/navreview: Merge branch 'main' into navreview` (navreview)
-- fe6d67bbc 12-04 23:08 `Merge branch 'main' into navreview` (-)
-- 3670de497 12-04 22:59 `Merge agent/dlmana: Merge branch 'main' into dlmana2` (dlmana)
 <!-- statusgen:end -->

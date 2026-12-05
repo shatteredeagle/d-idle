@@ -8,7 +8,7 @@ import (
 	"d2lod-bot/internal/task"
 )
 
-// manaFitWorld is a caster with the kit minus mana potions, the way the bot fills it with route.manaKitFit on: the
+// manaFitWorld is a caster with the kit minus mana potions, the way the bot fills it: the
 // percent comes from the class traits row, never from a literal here.
 func manaFitWorld(t *testing.T, class d2.Class, maxMana, potions int) task.World {
 	t.Helper()
