@@ -2007,6 +2007,180 @@ build-primary-blizzard.json clvl 97: attack Blizzard|Glacial Spike|Ice Blast|Cha
 build-primary-blizzard.json clvl 98: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 99: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 9: attack Charged Bolt; buffs ; auras 
+build-sololeveling_necromancer_bone.json clvl 10: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 11: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 12: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 13: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 14: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 15: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 16: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 17: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 18: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 19: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 20: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 21: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 22: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 23: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 24: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 25: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 26: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 27: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 28: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 29: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_necromancer_bone.json clvl 30: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 3: attack Teeth|Attack; buffs ; auras 
+build-sololeveling_necromancer_bone.json clvl 4: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 5: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 6: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 7: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 8: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bone.json clvl 9: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 10: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 11: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 12: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 13: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 14: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 15: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 16: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 17: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 18: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 19: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 20: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 21: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 22: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 23: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 24: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 25: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 26: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 27: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 28: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 29: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 2: attack Teeth|Attack; buffs ; auras 
+build-sololeveling_necromancer_start.json clvl 30: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 3: attack Teeth|Attack; buffs ; auras 
+build-sololeveling_necromancer_start.json clvl 4: attack Teeth|Attack; buffs ; auras 
+build-sololeveling_necromancer_start.json clvl 5: attack Teeth|Attack; buffs ; auras 
+build-sololeveling_necromancer_start.json clvl 6: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 7: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 8: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_start.json clvl 9: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 10: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 11: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 12: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 13: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 14: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 15: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 16: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 17: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 18: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 19: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 20: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 21: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 22: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 23: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 24: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 25: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 26: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 27: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 28: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 29: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_necromancer_summon.json clvl 30: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 3: attack Attack; buffs ; auras 
+build-sololeveling_necromancer_summon.json clvl 4: attack Attack; buffs ; auras 
+build-sololeveling_necromancer_summon.json clvl 5: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 6: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 7: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 8: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_summon.json clvl 9: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_paladin_start.json clvl 10: attack Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 11: attack Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 12: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 13: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 14: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 15: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 16: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 17: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 18: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 19: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 20: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 21: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 22: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 23: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 24: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 25: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 26: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 27: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 28: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 29: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 2: attack Attack; buffs ; auras Might
+build-sololeveling_paladin_start.json clvl 30: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 3: attack Attack; buffs ; auras Might
+build-sololeveling_paladin_start.json clvl 4: attack Attack; buffs ; auras Might
+build-sololeveling_paladin_start.json clvl 5: attack Attack; buffs ; auras Might
+build-sololeveling_paladin_start.json clvl 6: attack Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 7: attack Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 8: attack Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_paladin_start.json clvl 9: attack Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_sorceress_leveling.json clvl 10: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 11: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 12: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 13: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 14: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 15: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 16: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 17: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 18: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 19: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 20: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 21: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 22: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 23: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 24: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 25: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 26: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 27: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 28: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 29: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 2: attack Fire Bolt; buffs ; auras 
+build-sololeveling_sorceress_leveling.json clvl 30: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 3: attack Fire Bolt; buffs ; auras 
+build-sololeveling_sorceress_leveling.json clvl 4: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 5: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 6: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 7: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 8: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_leveling.json clvl 9: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 10: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 11: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 12: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 13: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 14: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 15: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 16: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 17: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 18: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 19: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 20: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 21: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 22: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 23: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 24: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 25: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 26: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 27: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 28: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 29: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 2: attack Charged Bolt; buffs ; auras 
+build-sololeveling_sorceress_start.json clvl 30: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 3: attack Charged Bolt; buffs ; auras 
+build-sololeveling_sorceress_start.json clvl 4: attack Charged Bolt; buffs ; auras 
+build-sololeveling_sorceress_start.json clvl 5: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 6: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 7: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 8: attack Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 9: attack Charged Bolt; buffs [Frozen Armor]; auras 
 build-sorceress_blizzard_endgame90.json clvl 10: attack Ice Bolt; buffs [Frozen Armor]; auras 
 build-sorceress_blizzard_endgame90.json clvl 11: attack Ice Bolt; buffs [Frozen Armor]; auras 
 build-sorceress_blizzard_endgame90.json clvl 12: attack Ice Bolt; buffs [Frozen Armor]; auras 

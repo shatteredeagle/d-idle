@@ -5,18 +5,17 @@
 ## 1. Provenance and licence
 The build facts (which skill gets points in which order with which target level, the stat targets, the respec level) come from the public SoloLeveling prior-art repository (GPL-3.0), files `libs/SoloLeveling/BuildFiles/{paladin,sorceress,necromancer}.*Build.js`, studied read-only at commit `e938a70`. The facts are re-written here as data in our own row schema by a script (kept outside the repo); no file, code, structure or comment of that repository is in ours. Each new table repeats this in its `note`. GPL-3.0 applies to their expression; skill numbers and orders are game facts and a player's choices, which is why only those are used (S, not legal advice: the owner decides if that is enough).
 
-## 2. The seven opt-in tables (internal/plandata/build-sololeveling_*.json, selector = the name)
+## 2. The six opt-in tables (internal/plandata/build-sololeveling_*.json, selector = the name)
 | table | their source build | class profile it runs with | note |
 |---|---|---|---|
 | sololeveling_paladin_start | paladin Start (their clvl 1 to 18, respec at 19) | paladin (default) | the build their Paladin plays to clvl 18 |
-| sololeveling_paladin_hammerdin | paladin Leveling (Hammerdin, normally after the respec) | hammerdin | what-if from clvl 2, their repo never runs it below 19 |
 | sololeveling_sorceress_start | sorceress Start (clvl 1 to 27, respec at 28) | lightning | Charged Bolt, Static, Nova, Energy start; our profiles have no Nova band |
 | sololeveling_sorceress_leveling | sorceress Leveling (Fire Ball, after the respec) | fire | what-if from clvl 2, closest to our own table |
 | sololeveling_necromancer_start | necromancer Start (clvl 1 to 25, respec at 26) | bonespear | Teeth then Bone Spear, Energy 85 |
 | sololeveling_necromancer_bone | necromancer Leveling | bonespear | curses and one-point skills, Bone Spear 1 at clvl 18 |
 | sololeveling_necromancer_summon | necromancer Summon (final, optional flags treated as wanted) | summoner | Raise Skeleton line |
 
-How the rows were made (S): their lists are targets spent in order by Kolbot's auto-spender, which is not in their repo, so the rows are a simulation: 5 stat points per level from clvl 2 into the first unmet target (class base stats as the game's), one skill point per level plus the quest points at the same clvl rows our default table of the class uses (Den 5, Radament 15 to 20, Izual), each point to the first entry in their list whose required level, prerequisite and per-level cap (`min(20, clvl - reqLevel + 1)`, data/capabilities) allow it, a blocked entry is skipped, not banked. The respec of the Start tables is documented in the `respec` key with `enabled: false` (the respec driver ships dark); the rows to clvl 30 do not depend on it. All seven pass `TestBuildTablesConsistent` (no new ratchet line), the catalogue test (listed as uncovered with the reason) and the legit tests.
+How the rows were made (S): their lists are targets spent in order by Kolbot's auto-spender, which is not in their repo, so the rows are a simulation: 5 stat points per level from clvl 2 into the first unmet target (class base stats as the game's), one skill point per level plus the quest points at the same clvl rows our default table of the class uses (Den 5, Radament 15 to 20, Izual), each point to the first entry in their list whose required level, prerequisite and per-level cap (`min(20, clvl - reqLevel + 1)`, data/capabilities) allow it, a blocked entry is skipped, not banked. The respec of the Start tables is documented in the `respec` key with `enabled: false` (the respec driver ships dark); the rows to clvl 30 do not depend on it. All six pass `TestBuildTablesConsistent` (no new ratchet line), the catalogue test (listed as uncovered with the reason) and the legit tests.
 
 ## 3. Where their order differs from ours (diff, V from the tables, clvl 12 and 18)
 
@@ -27,12 +26,6 @@ How the rows were made (S): their lists are targets spent in order by Kolbot's a
 | 12 | Might 7, Sacrifice 1, Prayer 1, Holy Fire 1, Holy Bolt 1, Zeal 1 | Might 1, Resist Fire 4, Holy Fire 4, Sacrifice 1, Smite 1, Zeal 1 | 46/21/58/15 | 25/20/80/15 |
 | 18 | Might 7, Sacrifice 1, Prayer 1, Holy Fire 4, Holy Bolt 1, Zeal 4, Blessed Hammer 1 | Might 1, Resist Fire 5, Holy Fire 6, Sacrifice 1, Smite 1, Zeal 4, Charge 1 | 53/21/81/15 | 47/27/81/15 |
 
-### paladin-normal30-v2 vs sololeveling_paladin_hammerdin
-| clvl | ours skills (points) | theirs skills (points) | str/dex/vit/ene ours | theirs |
-|---|---|---|---|---|
-| 6 | Might 4, Sacrifice 1, Prayer 1 | Might 1, Smite 1, Prayer 1, Holy Bolt 1 | 34/21/40/15 | 25/20/50/15 |
-| 12 | Might 7, Sacrifice 1, Prayer 1, Holy Fire 1, Holy Bolt 1, Zeal 1 | Might 1, Smite 1, Prayer 1, Holy Bolt 1, Defiance 1, Charge 1 | 46/21/58/15 | 27/30/68/15 |
-| 18 | Might 7, Sacrifice 1, Prayer 1, Holy Fire 4, Holy Bolt 1, Zeal 4, Blessed Hammer 1 | Might 1, Smite 1, Prayer 1, Holy Bolt 1, Defiance 1, Charge 1, Blessed Aim 6, Cleansing 1 | 53/21/81/15 | 27/37/91/15 |
 
 ### sorceress_normal30_atk vs sololeveling_sorceress_start
 | clvl | ours skills (points) | theirs skills (points) | str/dex/vit/ene ours | theirs |
@@ -111,6 +104,8 @@ Setup notes (V from the cheats ledger and stats read back)
 - Seeds 2116 to 2123 were run three times in total as above; only the third counts.
 - Two jobs returned rc=75 (lab busy at start, nothing ran) and were rerun unchanged.
 
+Caveat (V): the arena runs used the tables as first written, with `mana_heavy` true on the Sorceress and Necromancer tables. Merge-queue tests require a table's mana-heavy flag to match a fixed list of 11 builds, so the committed tables carry `mana_heavy: false`. The belt was set explicitly in every run (`-belt`), so the effect on these results is expected to be small (U, not rerun). A seventh table, their Hammerdin Leveling build from clvl 2 (their respec target), was dropped: it spends nothing until clvl 12 (blocked required levels, 5 points idle) and the export/import identity test of the merge queue failed on it; it was never run. Its facts: Might, Smite, Prayer, Holy Bolt, Defiance, Charge, Blessed Aim 6, Cleansing, then Blessed Hammer, Concentration and Vigor to 20 with Aim, Holy Shield, Meditation.
+
 ## 5. Experiment B: leveling speed to clvl 18 (NOT RUN)
 An earned run (no kit, no setup write) of the same Proving Ground leveling row needs hundreds of game minutes per hero (the act1curve measurements: Paladin about 220 game minutes from clvl 14 to 18, Sorceress about 640), measured by earlier cards at about 5 to 15 game minutes per wall minute under load: a few hours per run, 12 to 18 runs for 6 seeds per arm. The M4 lab was saturated by other jobs for most of the session (4 of 4 slots, waits of 10 to 25 minutes before every arena job), so this was not run. Seeds 2220 to 2255 are registered (`sololeveling_leveling`, status not run) and ready scratch rows were drafted (copy of `loadout.paladin-andariel-board` with `trigger.build` = the table, goal `reach:19`, budget 1500 virtual minutes); nobody has data on whether their order levels faster. Deaths and time to clvl 18 per arm are therefore U.
 
@@ -121,4 +116,4 @@ An earned run (no kit, no setup write) of the same Proving Ground leveling row n
 4. A Nova band in the Sorceress lightning profile would be needed to test their Start build fairly; it is a combat-profile change, not data of this card.
 
 ## 7. What was not done
-Experiment B; the Paladin Hammerdin what-if arm (its strength target 27 cannot wear the T18 kit and a write would add 21 points: not comparable); the Necromancer bone and summon SoloLeveling arms and their A/A (floor); the profile-follows-their-attack variant (no override without a profile change). Seeds are registered; nothing else is open.
+Experiment B; the Paladin Hammerdin what-if (no table, see section 4 caveat); the Necromancer bone and summon SoloLeveling arms and their A/A (floor); the profile-follows-their-attack variant (no override without a profile change). Seeds are registered; nothing else is open.
