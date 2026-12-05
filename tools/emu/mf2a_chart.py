@@ -31,7 +31,7 @@ def thinkold(ai, n=1500, note=""):
 
 
 F = [
- dict(id="D1", ids="zombie5", name="Plague Bearer (Lost City; Dark Elder row)", ai="Zombie", killShare=6.8, spawnShare=7.3, verdict="UNTESTED",
+ dict(id="D1", ids="zombie5", name="Plague Bearer, Lost City, Dark Elder row", ai="Zombie", killShare=6.8, spawnShare=7.3, verdict="UNTESTED",
   cells=dict(stats=STATS, think=c("MATCH", "V run", 3000, "Zombie at the fork head, night run 2026-12-04: 649 before, 0 after"), wake=WAKE,
    melee=c("UNTESTED", "D", None, "physical roll V run 100,000 0 differ; the poison side part (El A1, chance 50) roll unit and length not run (monsterhit D5)"),
    cadence=CAD, missiles=NAM, status=STAT, regen=REGEN, velocity=VEL,
