@@ -1,7 +1,7 @@
 ---
 id: TASK-1750
 title: 'palexp: Paladin damage experiment (arena mana fix, five arms on seeds 620-627)'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-04T19:45:00Z'
@@ -36,8 +36,8 @@ owns:
   - "tools/provingground/golden/setup-played.tsv"
   - "cmd/d2bot/hotkeydrift_test.go"
   - "internal/bot/manamatrix_test.go"
-evidence: "TBD"
-result: "TBD"
+evidence: "48 arena cells on the Mac lab (M4), seeds 620-627 x arms A, A/A, B, C, D, E, runner judged, no_writes held in all 48; mana readback 34/34 at clvl 14 in the ledger and bot logs; tools/probes/palexp_metrics.py"
+result: "Arena mana fix: max mana 15 to 34 at clvl 14 (ManaPerLevel from charstats, ledgered SETUP, test, live readback); Zeal share of attacks on Andariel 45 to 88-100 percent. Kills of 8 (Paladin clvl 14, T10, merc, seeds 620-627): A 0, A/A 0, B Sacrifice first 0, C Holy Fire at 6+ 1, D points moved 0, E=B+C 0; no arm beats the noise, no palfix prepared. Opt-in data only (palsac profile, three tables, bossarena -knob). Verified live on the Mac lab (CHEATED arena setup, direction only); life per level still missing in the arena (U)."
 controls: "one factor per arm; same binary and seeds; A/A estimates the noise; seeds 620-627 registered as boss_behaviour_3 before any run; judge: the runner (boss_killed assert), writes after start 0"
 exclusive: []
 contracts: []
@@ -52,5 +52,5 @@ Why: Paladin clvl 14 gets 0 to 1 of 8 kills against Andariel in every behaviour 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Arena mana fix: the arena hero has the max mana its level implies (test, live readback 34 of 34 at clvl 14)
-- [ ] #2 Five arms on seeds 620-627, kills of 8 per arm, writes after start 0
+- [x] #2 Five arms on seeds 620-627, kills of 8 per arm, writes after start 0
 <!-- AC:END -->
