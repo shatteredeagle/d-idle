@@ -12,7 +12,7 @@ func TestRespecTokenOf(t *testing.T) {
 		w    uint16
 		want RespecToken
 	}{
-		{0, TokenClosed}, {0x2002, TokenOpen}, {0x8002, TokenUsed}, {0x2003, TokenUsed},
+		{0, TokenClosed}, {0x2002, TokenOpen}, {0x2001, TokenUsed}, {0x8002, TokenUsed}, {0x2003, TokenUsed},
 		{0x0001, TokenUsed}, {0x0002, TokenUnknown}, {0x2000, TokenUnknown},
 	} {
 		if got := RespecTokenOf(c.w); got != c.want {
@@ -29,7 +29,7 @@ func TestReadRespecTokenPerDifficulty(t *testing.T) {
 		binary.LittleEndian.PutUint16(b[:], w)
 		f.WriteAt(b[:], 0x500000+0x800+0x80*uint32(d)+2*QuestWordRespec)
 	}
-	put(0, 0x8002)
+	put(0, 0x2001)
 	put(1, 0x2002)
 	r := New(f)
 	for d, want := range []RespecToken{TokenUsed, TokenOpen, TokenClosed} {

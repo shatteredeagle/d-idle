@@ -146,7 +146,7 @@ func hostileMissileUnits(snap *d2.Snapshot) []d2.Unit {
 // (attack 1, attack 2, special 1 and the elemental slots). unblockable is I: a ranged monster whose attack columns
 // carry no physical damage but an elemental one (Skeleton Mage, Bighead rows in the trace's list). Zero for a melee row.
 func ShooterPeak(m *data.Monster, d d2.Difficulty) (peak int, unblockable bool) {
-	if m == nil || !m.Ranged || d < 0 || int(d) > 2 {
+	if m == nil || !m.Shooter() || d < 0 || int(d) > 2 {
 		return 0, false
 	}
 	phys := max(m.A1Max[d], m.A2Max[d])

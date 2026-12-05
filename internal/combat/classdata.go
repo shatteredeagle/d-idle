@@ -78,7 +78,11 @@ type MeleeParams struct {
 	RetreatLifePct  int `json:"retreatLifePct"`  // step back at or below this life percent
 	Surround        int `json:"surround"`        // this many monsters within 3 subtiles count as surrounded
 	SurroundLifePct int `json:"surroundLifePct"` // back out of a surround only below this life percent
-	ManaReserve     int `json:"manaReserve"`     // extra mana needed to switch TO a mana-costing left skill (hysteresis)
+	// BackOff selects when the low-life retreat step is issued: "" = whenever a hostile is within 8 (the old rule),
+	// "contact" = not while a hostile is within ContactDist (the step cannot break contact with followers).
+	BackOff     string  `json:"backOff,omitempty"`
+	ContactDist float64 `json:"contactDist,omitempty"` // subtiles; 0 = 3.5
+	ManaReserve int     `json:"manaReserve"`           // extra mana needed to switch TO a mana-costing left skill (hysteresis)
 }
 
 // Profile is the combat profile of a class (and Sorceress build).
@@ -96,6 +100,8 @@ type Profile struct {
 	Buffs     [][]string        `json:"buffs"`
 	Layout    map[string]string `json:"layout"`
 	Melee     *MeleeParams      `json:"melee"`
+	// Commit is the target commitment block (commit.go); nil keeps the old ranking.
+	Commit *CommitParams `json:"commit,omitempty"`
 	// Necro is the summon, curse and golem data of a Necromancer profile (card necro4): required on every
 	// necromancer profile, rejected on any other class (validateNecro).
 	Necro *NecroParams `json:"necro"`

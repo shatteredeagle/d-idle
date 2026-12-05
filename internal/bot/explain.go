@@ -175,6 +175,7 @@ func (r *Runner) explainTick(snap *d2.Snapshot, acted bool) {
 	now := r.e.Clock.Now()
 	x.ring = append(x.ring, ExplainDecision{T: now, Tick: x.tick, Family: fam, Code: w.Code, Params: p, Area: area, Ticks: 1})
 	r.e.Log.Info(journal.Msg, journal.KV(journal.EvDecision, append([]any{"code", w.Code, "family", fam, "area", area, "held", held, "vtMs", now.UnixMilli()}, journal.ParamKV(p)...)...)...)
+	r.engagePreempt(snap, w.Code, fam, now)
 }
 
 func sameParams(a, b map[string]string) bool {

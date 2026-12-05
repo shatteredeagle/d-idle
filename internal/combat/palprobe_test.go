@@ -155,7 +155,8 @@ func TestPalProbeMeleeGuardThresholds(t *testing.T) {
 		{"surrounded and healthy", 90, 5, false},
 		{"surrounded below 65 percent", 60, 5, true},
 		{"three around and hurt: under the pack size", 60, 3, false},
-		{"one attacker at 40 percent", 40, 1, true},
+		{"one adjacent attacker at 40 percent: in contact, a step buys nothing (engagefix)", 40, 1, false},
+		{"one attacker 6 subtiles away at 40 percent", 40, -1, true},
 		{"one attacker at 50 percent", 50, 1, false},
 	} {
 		h, g := newHandGame(t)
@@ -163,6 +164,9 @@ func TestPalProbeMeleeGuardThresholds(t *testing.T) {
 		h.s.life = c.life
 		for i := 0; i < c.mons; i++ {
 			h.s.addMon(uint32(10+i), clsFallen, 101+float64(i%3), 101+float64(i/3), 400, 0, 0)
+		}
+		if c.mons < 0 {
+			h.s.addMon(10, clsFallen, 106, 101, 400, 0, 0)
 		}
 		snap, _ := g.snap()
 		moved, err := h.f.meleeGuard(context.Background(), snap, ProfileFor(d2.Paladin, "").Melee, newFightState())

@@ -148,3 +148,38 @@ func TestParamKVSorted(t *testing.T) {
 		t.Fatalf("%v", kv)
 	}
 }
+
+// Two heroes: the Paladin log carries the class fields and `journal ev=attempt` lines, the Sorceress log is old (boss run lines
+// without class fields, a kill line labelled path=leveler), so its classes are derived.
+func TestAttemptsGolden(t *testing.T) {
+	for _, n := range []string{"attempts-paladin", "attempts-sorceress"} {
+		m := reduceFile(t, "testdata/"+n+".jsonl")
+		var b bytes.Buffer
+		m.RenderAttempts(&b)
+		golden(t, n+".attempts", b.String())
+	}
+}
+
+func TestLevelerKillIsLabelled(t *testing.T) {
+	m := reduceFile(t, "testdata/attempts-sorceress.jsonl")
+	if got := m.LevelerKills()["andariel"]; got != 1 {
+		t.Fatalf("leveler kills = %d", got)
+	}
+	var b bytes.Buffer
+	for _, a := range m.Anomalies() {
+		b.WriteString(a + "\n")
+	}
+	if !strings.Contains(b.String(), "LEVELER-KILL") || strings.Contains(b.String(), "outside its chunk") {
+		t.Errorf("anomalies: %s", b.String())
+	}
+	if a := m.WhyNot("Andariel", nil); !strings.Contains(a.Verdict, "path=leveler") {
+		t.Errorf("verdict: %s", a.Verdict)
+	}
+	p := reduceFile(t, "testdata/attempts-paladin.jsonl")
+	if len(p.LevelerKills()) != 0 || strings.Contains(strings.Join(p.Anomalies(), ""), "LEVELER") {
+		t.Error("a path=board kill is not a leveler kill")
+	}
+	if a := p.WhyNot("Andariel", nil); !strings.Contains(a.Verdict, "boss run killed it") {
+		t.Errorf("verdict: %s", a.Verdict)
+	}
+}

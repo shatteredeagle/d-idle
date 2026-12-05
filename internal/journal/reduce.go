@@ -5,6 +5,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"d2lod-bot/internal/attempt"
 )
 
 // Flapping defaults of the report (the same numbers as the gate-flapping invariant row, docs/invariants.md).
@@ -73,10 +75,16 @@ type Model struct {
 	Runs     map[string]string `json:"runs,omitempty"` // quest/chunk -> status[:code]
 	Timeline []Item            `json:"timeline"`
 	Prof     Profile           `json:"profile"`
+	// Attempts are the boss attempts the log shows, each with its class (internal/attempt); Stalls counts `journal ev=stall`.
+	Attempts []Attempt `json:"attempts,omitempty"`
+	Stalls   int       `json:"stalls,omitempty"`
 
 	gates     map[string]*gateTrack
 	kills     map[string]int
 	bossKills map[string]int
+	pathKills map[string]map[string]int // boss -> path (board, leveler) -> boss kill lines that carry a path
+	runAtt    []Attempt                 // attempts read from `boss run` lines (used when no `journal ev=attempt` line exists)
+	evAtt     []Attempt                 // attempts read from `journal ev=attempt` lines
 	bosses    map[string]*bossRun
 	invs      map[string]int
 	lastVT    time.Time
@@ -92,7 +100,7 @@ type Model struct {
 
 // NewModel is an empty model.
 func NewModel() *Model {
-	return &Model{Holds: map[string]*Hold{}, Runs: map[string]string{}, gates: map[string]*gateTrack{}, kills: map[string]int{}, bossKills: map[string]int{},
+	return &Model{Holds: map[string]*Hold{}, Runs: map[string]string{}, gates: map[string]*gateTrack{}, kills: map[string]int{}, bossKills: map[string]int{}, pathKills: map[string]map[string]int{},
 		bosses: map[string]*bossRun{}, invs: map[string]int{}, minArea: map[string]int{},
 		Prof: Profile{Millis: map[string]int64{}, Family: map[string]int64{}}}
 }
@@ -168,6 +176,8 @@ func (m *Model) Feed(l Line) {
 		m.Last = t
 	}
 	switch {
+	case l.Msg == Msg && (l.Get("ev") == EvEngage || l.Get("ev") == EvFight):
+		// the fight trace (fights.go) reads these; they do not make the log "journal" for this report
 	case l.Msg == Msg:
 		m.Journal++
 		m.journal(l, t)
@@ -200,7 +210,14 @@ func (m *Model) Feed(l Line) {
 	case l.Msg == "combat kill":
 		m.kills[strings.ToLower(l.Get("monster"))]++
 		if l.Get("boss") == "true" {
-			m.bossKills[strings.ToLower(l.Get("monster"))]++
+			b := strings.ToLower(l.Get("monster"))
+			m.bossKills[b]++
+			if p := l.Get("path"); p != "" {
+				if m.pathKills[b] == nil {
+					m.pathKills[b] = map[string]int{}
+				}
+				m.pathKills[b][p]++
+			}
 		}
 	case strings.HasPrefix(l.Msg, "invariant "):
 		name := strings.TrimPrefix(l.Msg, "invariant ")
@@ -321,6 +338,7 @@ func (m *Model) bossLine(t time.Time, l Line) {
 		m.bosses[b] = br
 	}
 	br.runs++
+	m.runAtt = append(m.runAtt, attemptOfRun(t, l))
 	if l.Get("killed") == "true" {
 		br.killed++
 	}
@@ -387,6 +405,12 @@ func (m *Model) journal(l Line, t time.Time) {
 		}
 		m.Holds[key] = &Hold{Kind: "refusal", Key: key, Detail: d, Since: t, Count: 1}
 		m.add(Item{T: t, Kind: "refusal", Key: key, Text: l.Get("what") + ": " + d})
+	case EvAttempt:
+		m.evAtt = append(m.evAtt, Attempt{T: t, Boss: l.Get("boss"), Path: firstOf(l.Get("path"), attempt.PathBoard), Class: l.Get("class"), Cause: l.Get("cause"),
+			Detail: l.Get("detail"), Killed: l.Get("killed") == "true", Why: l.Get("why")})
+	case EvStall:
+		m.Stalls++
+		m.add(Item{T: t, Kind: "stall", Key: l.Get("quest") + "/" + l.Get("chunk"), Text: "no progress for " + l.Get("mins") + " min: " + l.Get("quest") + "/" + l.Get("chunk")})
 	case EvRun:
 		k := l.Get("quest") + "/" + l.Get("chunk")
 		to := l.Get("to")
@@ -428,6 +452,7 @@ func paramText(l Line) string {
 
 // Finish settles the profile after the last line (the minute fallback) and orders the holds.
 func (m *Model) Finish() {
+	m.finishAttempts()
 	if !m.hasTick {
 		for a, n := range m.minArea {
 			m.Prof.Millis[a] = int64(n) * 60000

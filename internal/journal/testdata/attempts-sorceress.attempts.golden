@@ -1,0 +1,10 @@
+BOSS ATTEMPTS (2, from derived)
+  classes: kill 0, behaviour 2, power 0, void 0
+  behaviour/misfire/retreat          1
+  behaviour/nav                      1
+  +00:00:01  Andariel     path=board   behaviour/misfire/retreat  (died and the retreat rule never fired (off, or its line was never crossed: a rule change c...)
+  +00:00:02  Andariel     path=board   behaviour/nav  (the arena was not reachable)
+  never started, standing at the end of the log:
+    behaviour/never_started/gate       sisters_to_the_slaughter: gate_torso: have no body armour on
+  LEVELER-KILL: andariel killed 1 time(s) by the leveler's plain clear (path=leveler): labelled, never counts for official or gate results
+  degraded log (no journal lines): classes are derived from boss run lines; stalls and attempt events were not recorded
