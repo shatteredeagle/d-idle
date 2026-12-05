@@ -184,6 +184,9 @@ func (f *Fighter) crowdAct(ctx context.Context, a SafetyAction) error {
 		}
 		hs = Hostiles(snap, f.hostileCtx(snap.Player))
 	}
+	if snap, err = f.read(ctx); err == nil {
+		f.escapeCC(ctx, snap, Hostiles(snap, f.hostileCtx(snap.Player)))
+	}
 	if f.Portal != nil {
 		return f.Portal(ctx)
 	}
