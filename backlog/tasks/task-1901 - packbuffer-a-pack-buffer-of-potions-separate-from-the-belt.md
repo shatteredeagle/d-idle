@@ -38,6 +38,7 @@ owns:
   - "internal/bot/loop.go"
   - "internal/bot/resource.go"
   - "cmd/d2bot/adapters.go"
+  - "cmd/d2bot/resource_test.go"
   - "data/seeds/heldout.json"
   - "docs/research/pack-buffer-2026-12-05.md"
   - "docs/probes/pack-buffer-2026-12-05.md"
