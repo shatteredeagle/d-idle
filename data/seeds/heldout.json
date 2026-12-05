@@ -157,6 +157,6 @@
         "poisonbolt"
       ]
     },
-    "note": "Constants missile_match_subtiles and warmup_frames were added after two d2d rehearsal windows (seeds 1, 2) showed the missile listing index is not stable between frames and that she is already acting at the first frame; nothing else was changed after seeing data, and no measured window existed then. min_elements 30 is lower than the 100 intervals per mode the plan expected: windows can hold fewer attacks than that; the verdict then reads not enough data, never equivalent."
+    "note": "2026-12-05 (before the first measured game.exe window): the game.exe hero stands 15 subtiles from her (at 28 she never woke), so the matched d2d set is 3 cells, seeds 21 to 30; seeds 11 to 20 at 6 cells stay as a sensitivity set. Constants missile_match_subtiles and warmup_frames were added after two d2d rehearsal windows (seeds 1, 2) showed the missile listing index is not stable between frames and that she is already acting at the first frame; nothing else was changed after seeing data, and no measured window existed then. min_elements 30 is lower than the 100 intervals per mode the plan expected: windows can hold fewer attacks than that; the verdict then reads not enough data, never equivalent."
   }
 }

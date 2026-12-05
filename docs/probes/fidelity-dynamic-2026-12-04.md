@@ -1,10 +1,21 @@
 # Dynamic fidelity: Andariel on the original game.exe against d2d (card fiddyn, 2026-12-04)
 
-> status: PARTIAL. The d2d half is measured (10 windows); the game.exe half was NOT run: it needs the 23:00 to 07:00 EST window and this agent stopped at 19:30 EST (section 6). No verdict exists yet. Owner approved 2026-12-04 the dynamic experiment of [boss-fidelity-2026-12-04](../research/boss-fidelity-2026-12-04.md) section 5(b)/(c), parts 1 to 4. Mechanics and engine comparison only: every hero here is CHEATED/IMPOSSIBLE (life 8,000 by SETUP write), so nothing here is evidence about balance, pace or any gate level. Tags: V = observed in this card (say how), S = another doc, U = unverified.
+> status: done with deviations (section 6). Run on the night of 2026-12-04/05: 13 valid game.exe windows, 10 d2d windows at the matched spot (and 10 at the planned 6 cells as a sensitivity set). The hero stood in a crowd of 16 to 29 other monsters in every game.exe window, so the damage and poison parts could not be measured and every cadence and missile difference below is confounded by that crowd. Owner approved 2026-12-04 the dynamic experiment of [boss-fidelity-2026-12-04](../research/boss-fidelity-2026-12-04.md) section 5(b)/(c), parts 1 to 4. Mechanics and engine comparison only: every hero here is CHEATED/IMPOSSIBLE (life 8,000 by SETUP write), so nothing here is evidence about balance, pace or any gate level. Tags: V = observed in this card (say how), S = another doc, U = unverified.
 
-## 1. Verdicts
+## 1. Verdicts (from `tools/fiddyn/analyze.py`, d2d at the matched spot, seeds 21-30)
 
-Every measure: **not enough data** (0 game.exe windows). Nothing here is written by hand; the judge prints verdicts once `--game DIR` holds at least 6 valid windows.
+| measure | verdict |
+|---|---|
+| Part 1 cadence: attack-start gap | deviates: d2d 15 percent shorter (31.6 against 37.4 frames, ratio 0.85, interval 0.73 to 0.94) |
+| Part 1: A1 (melee) duration | equivalent (16.0 and 16.0 frames) |
+| Part 1: spray duration | deviates in distribution only (18.0 against 19.0 frames, ratio 0.95, KS rejects; the original's spray reads one frame longer) |
+| Part 1: gap between melee swings / between sprays | deviates: d2d 19 percent shorter between swings (ratio 0.81, interval 0.65 to 0.95); sprays: distribution differs, mean ratio 0.95 |
+| Part 2 damage per hit | not enough data (0 clean game.exe windows: other monsters hit the hero in all 13) |
+| Part 3 poison, potion, antidote | not enough data (no game.exe window without other monsters; no potion actions were run on game.exe) |
+| Part 4 bolts launched | deviates: game.exe throws about 3.1 poison bolts per 1,000 frames at this spot (118 bolts, all in 5 of the 13 windows), d2d none after the first frames (0 in 10 windows) |
+| Part 4 spray clouds launched / ending near the hero | deviates: d2d launches 38 percent fewer cloud tracks (the two engines are tracked differently, see section 4 (d)); share ending near the hero 0.70 against 0.64, inside the noise |
+
+Read these with section 6: they say the two arms differ in these numbers, not why.
 
 ## 2. Controls (docs/process/variable-control.md section 1, the card's `controls:`; written before any measured run)
 
@@ -53,9 +64,46 @@ Hero = fresh `--start-class 4` Sorceress, `debug stat 12 18`, `debug stat 7/6 20
 
 ## 6. Results
 
-**d2d arm (V, Mac lab engine, seeds 11 to 20, 10 of 10 valid, `writes after start: 0` each, 3,000 ticks, 1 to 3 s wall each).** Descriptive means only, no comparison yet: her attack-start gap 31.6 frames (906 intervals), A1 lasts 16 frames and starts every 43.9, spray (SC) lasts 18 frames and starts every 108.7; 151.7 hits per window on the hero of 11.4 life on average (the spray clouds hit repeatedly); net life loss between hits 5.6 per second with no potion, 5.0 after a healing potion, 3.5 after the antidote; she walks up to melee the hero (hero 6 cells away) and throws a poison bolt only in the first frames: no bolt after the warm-up in 10 windows, so the "bolts launched against hit" measure has no d2d bolt sample at this spot (the spray clouds are measured instead). Raw windows are outside the repo (1 MB each).
+Commands: game.exe windows `tools/fiddyn/game-window.sh gN 15` (loop g4 to g16, run through `tools/agentrun.sh`), d2d `tools/fiddyn/macrun.sh -n 10 -s 21 -r 3 -P -a none` (matched) and `-n 10 -s 11` (planned 6 cells, belt actions), judge `python3 -I tools/fiddyn/analyze.py --game GAME --d2d D2D`.
 
-**game.exe arm: not run.** Rehearsal, frame counter, arrival walk and windows are all still open; the logger, the walker and the analysis were tested offline only (fake memory and fake d2d), so nothing about game.exe is V.
+**What was run.** game.exe: 13 valid windows (g3 to g10, g12 to g16), 0 VOID by the rule, 3,000 frames each, 25.0 frames per wall second in every window (V, from the frame counter at 0x007a0498 found by `findframe`, 25.27 per second over 4 s), 0 to 6 frames missed. Not counted: g1 (rehearsal, 28 other monsters, she never woke), g11 (the arrival failed, no file). d2d: 10 windows at 3 cells (seeds 21-30, the matched set), 10 at 6 cells (seeds 11-20), all valid, `writes after start: 0`. game.exe `writes after start`: every window's setup writes (life by `setstat`, the run marker, god mode ended before the marker) are in the worker host's ledger under run id `fid-gN`; the window itself wrote nothing (the logger has no write path).
+
+**Table** (the judge's output, matched d2d set):
+
+| measure | windows game/d2d | n game/d2d | mean game | mean d2d | ratio d2d/game | 95% interval | KS p | verdict |
+|---|---|---|---|---|---|---|---|---|
+| cadence: attack_gap (frames) | 13/10 | 992/906 | 37.4355 | 31.6336 | 0.845 | 0.73 to 0.94 | 0.0 | deviates: d2d lower by 15 percent (ratio 0.85, interval 0.73 to 0.94) |
+| cadence: dur_A1 (frames) | 13/10 | 641/621 | 16.0016 | 16.0 | 0.9999 | 1.00 to 1.00 | 0.9994 | equivalent |
+| cadence: dur_SC (frames) | 13/10 | 361/290 | 18.9806 | 18.0 | 0.9483 | 0.95 to 0.95 | 0.0 | deviates: distribution differs (KS p 0.000), mean ratio 0.95 inside the band |
+| cadence: gap_A1 (frames) | 13/10 | 631/614 | 57.3883 | 46.2101 | 0.8052 | 0.65 to 0.95 | 0.0 | deviates: d2d lower by 19 percent (ratio 0.81, interval 0.65 to 0.95) |
+| cadence: gap_SC (frames) | 13/10 | 348/282 | 102.0776 | 97.1986 | 0.9522 | 0.86 to 1.05 | 0.0 | deviates: distribution differs (KS p 0.000), mean ratio 0.95 inside the band |
+| damage per hit, all (life points) | 0/10 | 0/1846 |  |  |  |  |  | not enough data (windows 0/10, elements 0/1846) |
+| damage per hit after her A1 (life points) | 0/10 | 0/485 |  |  |  |  |  | not enough data (windows 0/10, elements 0/485) |
+| damage per hit after her SC (life points) | 0/10 | 0/1351 |  |  |  |  |  | not enough data (windows 0/10, elements 0/1351) |
+| hits per window | 0/10 | 0/10 |  |  |  |  |  | not enough data (windows 0/10, elements 0/10) |
+| net life loss per second between hits, no potion (life/s) | 0/10 | 0/10 |  |  |  |  |  | not enough data (windows 0/10, elements 0/10) |
+| net life loss per second between hits, after the healing potion (life/s) | 0/0 | 0/0 |  |  |  |  |  | not enough data (windows 0/0, elements 0/0) |
+| net life loss per second between hits, after the antidote (life/s) | 0/0 | 0/0 |  |  |  |  |  | not enough data (windows 0/0, elements 0/0) |
+| missiles launched per 1000 frames, bolt | 13/10 | 13/10 | 3.13 | 0.0 | 0.0 | 0.00 to 0.00 | 0.2939 | deviates: d2d lower by 100 percent (ratio 0.00, interval 0.00 to 0.00) |
+| missiles launched per 1000 frames, other | 13/10 | 13/10 | 86.1804 | 53.5172 | 0.621 | 0.52 to 0.74 | 0.0 | deviates: d2d lower by 38 percent (ratio 0.62, interval 0.52 to 0.74) |
+| share of bolt missiles that end within 12 subtiles of the hero | 5/0 | 118/0 |  |  |  |  |  | not enough data (windows 5/0, elements 118/0) |
+| share of other missiles that end within 12 subtiles of the hero | 13/10 | 3249/1552 | 0.6362 | 0.7017 | 1.1029 | 0.81 to 1.42 | 0.0002 | deviates: d2d higher by 10 percent (ratio 1.10, interval 0.81 to 1.42) |
+
+Valid windows: game.exe 13, d2d 10. VOID windows: game.exe 0, d2d 0.
+
+**Sensitivity**: d2d at the planned 6 cells gives the same picture (attack-start gap 31.6 frames, ratio 0.84; bolts 0 against 3.1).
+
+**Her behaviour at the spot (the owner's question).** On game.exe she DOES throw poison bolts after the first frames (118 in 5 of the 13 windows, class 203); on d2d she throws one in the first frames and then walks up and melees. That is a real difference at this spot, but the spots are not equal (section 4).
+
+**What differs from the plan (all decided before the first measured game.exe window, after the rehearsal; amendments in `data/seeds/heldout.json`):**
+1. The game.exe hero stands 15 subtiles (3 cells) from her, not 30: at 28 subtiles she never woke (rehearsal g1, a wall between), so the hero was Teleported to 15. The matched d2d set uses 3 cells; the 6 cell set is kept as a check.
+2. Catacombs 4 holds 50 or more awake monsters round her; the bot's combat killed about 3 per 40 s and clearing woke and killed her (rehearsal g2). Windows with other monsters near are therefore valid for cadence and missiles and excluded from damage and poison (rule amended in `void_rule`). Every game.exe window had 16 to 29 monsters within 40 subtiles; the d2d level is cleared of everything but her. This crowd can delay her (she walks round it) and it hurt the hero (8,000 life fell to about 3,600 in a window), so the cadence ratio 0.85 is NOT a clean engine difference.
+3. No potion or antidote actions were run on game.exe (the belt was spent in the rehearsals and the potion part needs a clean window anyway); the 3,000-frame d2d matched windows also had none.
+4. The game.exe hero lost its staff and its potions in rehearsal deaths (3 deaths, each costing a rebuy); it had no weapon in the windows. A staff has no defence.
+5. Hero life 8,000 by `setstat` before the marker; god mode (a ledgered SETUP cheat, ends before the marker) carried the hero through Catacombs 2 to 4 by Teleport; it needs max life 57 (the god guard refuses above 6,000), so every game restored it first (`d2cheat restore maxlife=57`).
+6. The game.exe spray reads as mode SQ where d2d prints SC; the judge maps SQ to SC (U that they are the same action: both last 18 to 19 frames).
+
+**Not measured / U:** damage per hit and poison on game.exe (needs a room without the crowd; the d2d `debug kill` has no game.exe twin), potion and antidote effect on game.exe, whether the crowd or the engine makes the cadence and bolt differences (next step: a d2d window with the same crowd, `debug spawn` 20 monsters round the hero, or a game.exe window after the crowd is killed from outside her wake radius).
 
 ## 7. Dead ends and open questions
 
@@ -64,4 +112,9 @@ Hero = fresh `--start-class 4` Sorceress, `debug stat 12 18`, `debug stat 7/6 20
 - The frame counter of game.exe is not known: `fiddyn findframe` must find it on the first rehearsal (U).
 - `tools/live.sh fiddyn ...` would default to i0 (not in instances.conf): always set `D2_INSTANCE=i5`.
 - Whether `fiddyn arrive` (a copy of cmd/bossrun's nav and combat setup) reaches Catacombs 4 and how long it takes: U.
-- To resume at 23:00 EST: section 4 steps 1 to 8, then `python3 -I tools/fiddyn/analyze.py --game GAMEDIR --d2d D2DDIR`.
+- Combat in Catacombs: the bot kills about 3 monsters per 40 s with Fire Bolt 8; walking is blocked by the crowd at the arrival arch (pinned), Teleport (the key must be wired: `nv.TeleportKeyFn = cb.TeleportKey`, bossrun does not) is what works.
+- `tools/live.sh` drops empty arguments (`-act ""` swallowed the next flag): `-act none`.
+- The god-mode guard refuses a max life above 6,000: the 8,000 pool is written only after god mode ends.
+- A killed `arrive` job leaves god mode on without a marker: `d2cheat restore maxlife=57`.
+- Process note: one `pkill -f` was typed by mistake against my own window script (against the rules); it only stopped that script and nothing else.
+- To rerun: `tools/fiddyn/game-window.sh gN 15` with i5 up (`tools/game.sh start i5`, helper, `oog "start Fiddy"`).

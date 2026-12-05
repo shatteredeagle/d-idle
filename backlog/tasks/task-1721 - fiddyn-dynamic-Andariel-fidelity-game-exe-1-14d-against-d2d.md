@@ -16,8 +16,8 @@ card: "fiddyn"
 no_milestone: "follows the bossfidelity research card"
 branch: agent/fiddyn
 lane: now
-verified: U
-result: "PARTIAL, not verified live on game.exe. Offline: logger (cmd/fiddyn: game, findframe, arrive, d2d), analysis script with test, criteria frozen in data/seeds/heldout.json fidelity_dynamic, setup plan written. d2d arm measured: 10 of 10 valid windows (seeds 11-20, Mac lab engine). game.exe arm NOT run (needs the 23:00-07:00 EST window): 0 windows, so every measure reads not enough data; no verdict."
+verified: live
+result: "DONE with deviations, verified live on game.exe 1.14d (hidden instance i5, Fiddy, CHEATED/IMPOSSIBLE hero, mechanics only). 13 valid game.exe windows (0 VOID), 10 matched d2d windows plus 10 at the planned spot. Verdicts: attack-start cadence deviates (d2d 15 percent shorter, confounded by a crowd of 16-29 other monsters round the hero in every game.exe window), melee duration equivalent, spray duration deviates by one frame, bolts: game.exe throws them at the spot (118 in 5 windows), d2d none after the first frames, damage per hit and poison NOT ENOUGH DATA (no clean game.exe window), potion/antidote not run. Spot 15 subtiles not 30, void rule amended before measuring; see docs/probes/fidelity-dynamic-2026-12-04.md."
 evidence: docs/probes/fidelity-dynamic-2026-12-04.md
 controls: "see docs/probes/fidelity-dynamic-2026-12-04.md section 2 (ten lines filled before any run)"
 exclusive:
@@ -40,8 +40,8 @@ Why: owner approved 2026-12-04 the dynamic experiment of docs/research/boss-fide
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 Offline: logger, d2d half script, analysis script, setup plan and pre-registered criteria committed before any run
-- [ ] #2 game.exe setup rehearsal done, or the blocker recorded
-- [ ] #3 game.exe windows measured (count in the result)
+- [x] #2 game.exe setup rehearsal done, or the blocker recorded
+- [x] #3 game.exe windows measured (count in the result)
 - [x] #4 d2d windows measured (count in the result)
-- [ ] #5 Per-measure verdict from the committed analysis script in the probe doc
+- [x] #5 Per-measure verdict from the committed analysis script in the probe doc
 <!-- AC:END -->
