@@ -25,7 +25,6 @@ owns:
   - "internal/plandata/actgates_test.go"
   - "docs/questboard.md"
   - "docs/research/realtime-pacing-2026-12-04.md"
-  - "backlog/tasks/task-1817 - palgatefix-Paladin-Andariel-act-gate-clvl-18-T18-kit-merc-on-retreat-on.md"
 exclusive: []
 contracts: []
 ---
