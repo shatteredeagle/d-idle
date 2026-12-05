@@ -1,10 +1,13 @@
 ---
 id: TASK-1805
-title: 'vaultscfix: fix the vaulttabs.json scenario rows (counts, gem quality, missed.count) and run them green'
-status: To Do
+title: >-
+  vaultscfix: fix the vaulttabs.json scenario rows (counts, gem quality,
+  missed.count) and run them green
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T14:36:00Z'
+updated_date: '2026-12-05T17:08:00Z'
 labels:
   - ops
   - probe
