@@ -330,6 +330,7 @@ internal/bot/questboard.go  credit-runner  navstall
 internal/bot/respec.go  credit-runner  respecdriver
 internal/bot/respec_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_test.go  credit-runner  respecdriver
+internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/routeguard.go  credit-runner  towerguard
@@ -417,6 +418,7 @@ internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  cainfix4
+internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/npc.go  credit-runner  townnpcpreset
 internal/town/npcpreset.go  credit-runner  townnpcpreset
 internal/town/npcpreset_test.go  credit-runner  townnpcpreset

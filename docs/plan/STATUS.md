@@ -133,9 +133,11 @@
 | townbuyact | in-progress | - | `internal/town/potionact.go`<br>`internal/town/potionact_test.go` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
 | ready-meter | deferred | - | `internal/watch/unlockrisk.go`<br>`internal/watch/unlockrisk_test.go` | - |
+| respecwire | proposed | - | `internal/bot/respecdriver_wire.go` | - |
 | ready-whyline | deferred | - | `internal/bot/whyline.go`<br>`internal/bot/whyline_test.go` | - |
 | ready-bossrows | deferred | - | `internal/readiness/bossrows.go`<br>`internal/readiness/bossrows_test.go` | - |
 | ready-policy | deferred | - | `internal/watch/funwire.go` | - |
+| mercwire | proposed | - | `internal/town/mercplan_wire.go` | - |
 | ready-calibrate | deferred | - | `docs/probes/ready-calibrate.md` | - |
 | sessions | proposed | - | `docs/session-record.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
@@ -221,7 +223,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6fe75c78d 12-05 15:59 `Merge agent/respecmerc: Merge branch 'main' into respecmerc` (respecmerc)
 - 14b37e0c0 12-05 15:58 `Merge agent/townbuy: Merge branch 'main' into townbuy` (townbuy)
+- 8dd8118e8 12-05 15:55 `Merge branch 'main' into respecmerc` (-)
 - 2007be11c 12-05 15:55 `Merge branch 'main' into townbuy` (-)
 - 14dbfe012 12-05 15:50 `Merge agent/gearscore: Merge branch 'main' into gearscore` (gearscore)
 - 060a0379f 12-05 15:47 `Merge branch 'main' into gearscore` (-)
@@ -229,6 +233,4 @@
 - 7d112427d 12-05 15:08 `Merge agent/cardfix189x: cardfix189x: fill evidence and verified of tasks 1891 to 1893` (cardfix189x)
 - d148c3b90 12-05 14:59 `Merge agent/macnotify: Merge branch 'main' into macnotify` (macnotify)
 - 670d51706 12-05 14:58 `Merge branch 'main' into macnotify` (-)
-- dd875ad15 12-05 14:21 `Merge agent/nestfight: Merge branch 'main' into nestfight` (nestfight)
-- 53364265f 12-05 14:19 `Merge branch 'main' into nestfight` (-)
 <!-- statusgen:end -->
