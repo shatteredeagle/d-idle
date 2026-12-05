@@ -1,11 +1,11 @@
 ---
 id: TASK-2043
 title: 'tracekinds: log analyzers for potions wasted, boss not attacked, attacks hitting nothing, loot left, phase cause'
-status: In Progress
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-05T18:30:00Z'
+updated_date: '2026-12-05 21:33'
 labels:
   - ops
   - feature
