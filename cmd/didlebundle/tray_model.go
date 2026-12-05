@@ -150,7 +150,7 @@ func buildModel(s Status, goos string, as autostartInfo) TrayModel {
 		{ID: "sep1", Type: "separator"},
 		{ID: mStart, Label: "Start d.idle", Enabled: idle, Action: &ModelAction{Argv: []string{"--background"}}},
 		{ID: mStop, Label: "Stop d.idle (saves the hero first)", Enabled: up && s.Level != lvStopping, Action: &ModelAction{Argv: []string{"stop"}}},
-		{ID: mOpen, Label: "Open the dashboard", Enabled: up, Action: &ModelAction{Argv: []string{"open"}}},
+		{ID: mOpen, Label: "Open the dashboard", Enabled: up && s.Level != lvStarting, Action: &ModelAction{Argv: []string{"open"}}},
 		{ID: mLogs, Label: "Open the logs folder", Enabled: true, Action: &ModelAction{OpenPath: "logs"}},
 		{ID: "sep2", Type: "separator"},
 		{ID: mAutostart, Label: "Start at login", Type: "check", Enabled: as.Known, Hidden: !as.Known, Checked: as.On, Action: &ModelAction{Argv: toggle}},
@@ -158,7 +158,7 @@ func buildModel(s Status, goos string, as autostartInfo) TrayModel {
 	}
 	m := TrayModel{Schema: modelSchema, GOOS: goos, Persistent: true,
 		State: ModelState{Level: s.Level, Icon: iconFor(s.Level), Status: sniStatus(s.Level), Tooltip: trayTip(s)}, Items: items}
-	if up {
+	if up && s.Level != lvStarting {
 		m.Activate = &ModelAction{Argv: []string{"open"}}
 	}
 	return m
