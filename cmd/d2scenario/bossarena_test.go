@@ -222,3 +222,27 @@ func TestArenaFromTownAndBehaviourArm(t *testing.T) {
 		}
 	}
 }
+
+// A Necromancer cell builds at every tier with either candidate table (Teeth and Bone Spear leveling table, summoner default);
+// a table of another class is refused; the Paladin and Sorceress rows keep building (card necrotiers).
+func TestArenaNecromancerBothBuilds(t *testing.T) {
+	for _, build := range []string{"", "necromancer_leveling_normal30", "necromancer_summoner_normal30"} {
+		p := arenaParams{Level: 30, Gear: "T10", Merc: true, Belt: "hp1,hp1,mp1,mp1", Build: build}
+		plan, scs, err := arenaBuild(andy, "Necromancer", 11, 3, "gear", []string{"T10", "T18", "T30"}, p, nil)
+		if err != nil {
+			t.Fatalf("build %q: %v", build, err)
+		}
+		if len(plan.Cells) != 3 || scs[1].Pre.GearTier != "Necromancer/T18" || scs[0].Trigger.Build != build {
+			t.Errorf("build %q: %+v %q", build, scs[1].Pre.GearTier, scs[0].Trigger.Build)
+		}
+	}
+	p := arenaParams{Level: 30, Gear: "T10", Belt: "hp1,hp1,mp1,mp1", Build: "sorceress_normal30_atk"}
+	if _, _, err := arenaBuild(andy, "Necromancer", 11, 1, "level", []string{"18"}, p, nil); err == nil {
+		t.Error("a Sorceress table for a Necromancer cell was accepted")
+	}
+	p.Build, p.Level = "necromancer_leveling_normal30", 12
+	p.Gear = "T18"
+	if _, _, err := arenaBuild(andy, "Necromancer", 11, 1, "level", []string{"12"}, p, nil); err == nil || !strings.Contains(err.Error(), "clvl 18") {
+		t.Errorf("tier above level: %v", err)
+	}
+}

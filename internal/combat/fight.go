@@ -951,7 +951,7 @@ func (f *Fighter) kiteThreats(snap *d2.Snapshot, p *d2.Player, d int) []Target {
 		if h.Dist >= float64(d) {
 			break
 		}
-		if h.Mon != nil && h.Mon.Ranged {
+		if h.Mon != nil && h.Mon.Shooter() {
 			continue
 		}
 		out = append(out, h)
