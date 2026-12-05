@@ -47,15 +47,25 @@ func TestPaladinV2ConcentrationWithHammer(t *testing.T) {
 	}
 }
 
-// guidefix-pal-bar: with no respec the Barbarian table follows the Singer route before the clvl 30 War Cry respec: no
-// filler, no Frenzy, no Battle Orders; Double Swing from 6; the same point count as before (22 level + 3 quest rows).
+// guidefix-pal-bar, amended by barbshouts (owner approval 2026-12-04): the Barbarian default still follows the Singer
+// start (Bash, Axe Mastery, Double Swing from 6), but it now buys the shouts and Frenzy its own combat profile names
+// (Howl and Shout as prerequisites by 13, Double Throw at 14, Battle Orders at 24, Frenzy from 25), so no setup write
+// is needed. No Increased Stamina or Iron Skin.
 func TestBarbarianMeleeSingerRoute(t *testing.T) {
 	const table = "barbarian_melee_normal30"
 	at30 := skillsAt(t, table, 30)
-	for _, sk := range []string{"Howl", "Shout", "Double Throw", "Increased Stamina", "Iron Skin", "Frenzy", "Battle Orders"} {
+	for _, sk := range []string{"Increased Stamina", "Iron Skin"} {
 		if at30[sk] != 0 {
 			t.Errorf("%s: %d points, neither guide buys it before the clvl 30 respec", sk, at30[sk])
 		}
+	}
+	for sk, n := range map[string]int{"Howl": 1, "Shout": 1, "Double Throw": 1, "Battle Orders": 1, "Frenzy": 6} {
+		if at30[sk] != n {
+			t.Errorf("%s: %d points at clvl 30, want %d", sk, at30[sk], n)
+		}
+	}
+	if g := skillsAt(t, table, 21); g["Shout"] != 1 {
+		t.Errorf("Shout at clvl 21: %d, want 1", g["Shout"])
 	}
 	if g := skillsAt(t, table, 5); g["Bash"] != 1 || g["Axe Mastery"] != 4 || g["Double Swing"] != 0 {
 		t.Errorf("clvl 5: %v, want Bash 1, mastery 4 (Den included)", g)
