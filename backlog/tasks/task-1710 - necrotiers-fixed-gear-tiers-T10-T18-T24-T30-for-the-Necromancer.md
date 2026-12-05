@@ -1,10 +1,11 @@
 ---
 id: TASK-1710
 title: 'necrotiers: fixed gear tiers T10 T18 T24 T30 for the Necromancer'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T22:00:00Z'
+updated_date: '2026-12-05T02:40:00Z'
 labels:
   - bot
   - feature
