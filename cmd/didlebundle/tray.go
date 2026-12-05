@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"sync"
 	"time"
 
 	"d2lod-bot/internal/dbusmini"
@@ -70,6 +71,7 @@ type trayApp struct {
 	started time.Time
 	seenPID int
 	gone    int
+	lastMu  sync.Mutex // guards last: the menu goroutine (Model) and the poll loop (Tick, Interval) both touch it
 	last    Status
 	tr      transition
 
@@ -82,7 +84,7 @@ type trayApp struct {
 // or another launcher took over (it has its own tray).
 func (a *trayApp) Tick() (Status, bool) {
 	s := a.D.status(a.Data)
-	a.last = s
+	a.setLast(s)
 	if a.Persist {
 		// stays when the launcher is gone, but `didle tray off` or DIDLE_NO_TRAY ends it
 		set, _ := LoadSettings(filepath.Join(a.Data, "didle.json"))

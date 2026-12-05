@@ -139,7 +139,7 @@ func (m TrayModel) withNote(note string) TrayModel {
 // Model is what the tray draws now: the status files, plus the pending transition and any note.
 func (a *trayApp) Model() TrayModel {
 	s := a.D.status(a.Data)
-	a.last = s
+	a.setLast(s)
 	return a.decorate(buildModel(s, firstNonEmpty(a.D.GOOS, runtime.GOOS), a.D.autostartInfo(a.Data)), s)
 }
 
@@ -149,7 +149,7 @@ func (a *trayApp) decorate(m TrayModel, s Status) TrayModel {
 }
 
 // Interval is the wait before the next poll: 500 ms while a transition settles, else trayPoll.
-func (a *trayApp) Interval() time.Duration { return a.tr.interval(a.last, a.D.clock()) }
+func (a *trayApp) Interval() time.Duration { return a.tr.interval(a.lastStatus(), a.D.clock()) }
 
 func (a *trayApp) begin(kind string)        { a.tr.begin(kind, a.D.clock()) }
 func (a *trayApp) clearPending(kind string) { a.tr.clear(kind) }
@@ -160,4 +160,11 @@ func (a *trayApp) State(s Status) ModelState {
 	kind, note := a.tr.current(s, a.D.clock())
 	m := TrayModel{State: ModelState{Level: s.Level, Icon: iconFor(s.Level), Status: sniStatus(s.Level), Tooltip: trayTip(s)}}
 	return m.withPending(kind).withNote(note).State
+}
+
+func (a *trayApp) setLast(s Status) { a.lastMu.Lock(); a.last = s; a.lastMu.Unlock() }
+func (a *trayApp) lastStatus() Status {
+	a.lastMu.Lock()
+	defer a.lastMu.Unlock()
+	return a.last
 }

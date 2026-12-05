@@ -224,7 +224,7 @@ func trayWndProc(hwnd, msg, wparam, lparam uintptr) uintptr {
 		return 0
 	}
 	if st.taskbarCr != 0 && uint32(msg) == st.taskbarCr {
-		trayPaint(st.app.State(st.app.last), nimAdd)
+		trayPaint(st.app.State(st.app.lastStatus()), nimAdd)
 		return 0
 	}
 	r, _, _ := pDefWindowProc.Call(hwnd, msg, wparam, lparam)
