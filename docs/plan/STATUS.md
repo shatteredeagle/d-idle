@@ -213,14 +213,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d313bc370 12-04 23:51 `Merge agent/monfid1: Merge branch 'main' into monfid1` (monfid1)
+- 2e11ccd83 12-04 23:49 `Merge branch 'main' into monfid1` (-)
+- 4020c48d0 12-04 23:40 `Merge remote-tracking branch 'origin/main' into agent/monfid1` (-)
 - e7c6271b1 12-04 23:40 `Merge agent/cardfix1743: Merge branch 'main' into dlmana2` (cardfix1743)
 - 8ec30ec0f 12-04 23:39 `Merge branch 'main' into dlmana2` (-)
 - f4bb02d4c 12-04 23:29 `Merge agent/dlgrad2: Merge branch 'main' into dlgrad2` (dlgrad2)
+- e929b4f0a 12-04 23:27 `Merge origin/main into monfid1 (task-1732: keep the monrange version)` (-)
 - fc2ee6ebf 12-04 23:27 `Merge branch 'main' into dlgrad2` (-)
 - aa6546d0e 12-04 23:22 `Merge agent/bossbehaviour: Merge branch 'main' into bossbehaviour` (bossbehaviour)
 - 4c2ac8ff0 12-04 23:20 `Merge branch 'main' into bossbehaviour` (-)
-- 56fc988bf 12-04 23:15 `Merge agent/langedit: Merge branch 'main' into langedit` (langedit)
-- 3f48b1de3 12-04 23:13 `Merge branch 'main' into langedit` (-)
-- 4aff5bf7b 12-04 23:13 `Merge agent/langaudit: Merge branch 'main' into langaudit` (langaudit)
-- 22cd14a63 12-04 23:11 `Merge branch 'main' into langaudit` (-)
 <!-- statusgen:end -->
