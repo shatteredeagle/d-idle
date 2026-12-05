@@ -49,7 +49,7 @@ FAMILIES = [
                     missile_flight=c("UNTESTED", "U", 0, "flight, aim, collision never differenced (L6)"),
                     regeneration=c("MATCH", "V read", 0, "DamageRegen 2"),
                     special_mechanics=c("MATCH", "V read", 0, "keeps distance, shoots aip1 percent; no line test in the think (monsterskill Q5)"))),
-    dict(id="F3", name="Skeleton Mage (8 ids: skmage_pois3/4, cold4, fire3/4, ltng3/4)", ai="SkeletonMage", weight=8.4, levels="Sewers 3, Stony Tomb 1-2, Harem 2, Palace Cellar 1-3",
+    dict(id="F3", name="Skeleton Mage (7 ids: skmage_pois3/4, cold4, fire3/4, ltng3/4)", ai="SkeletonMage", weight=8.4, levels="Sewers 3, Stony Tomb 1-2, Harem 2, Palace Cellar 1-3",
          cells=dict(think=think("SkeletonMage", "5f96c0", 0, 48, "head act1.hpp:280", "SkeletonMage was never run (covmonai2 dead end 8)"),
                     melee_element=c("UNTESTED", "I", 0, "El1 100 percent on A1 (pois 33, cold 60-110, fire 70-120, ltng 40-150 percent) but the mage shoots; the El rows ride its missile (monster-missile D3)"),
                     missile_record=c("MATCH", "V run", 213, "skmage1 poison cloud (no physical, 23.4 / 78.1 / 195.3 per 25 frames), skmage2 cold, skmage3 fire, skmage4 lightning; unblockable (monster-missile-trace rows 62-71); head closed (C7)"),

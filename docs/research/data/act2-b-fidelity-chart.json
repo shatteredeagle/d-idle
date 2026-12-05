@@ -211,7 +211,7 @@
   {
    "id": "F3",
    "verdict": "UNTESTED",
-   "family": "Skeleton Mage (8 ids: skmage_pois3/4, cold4, fire3/4, ltng3/4)",
+   "family": "Skeleton Mage (7 ids: skmage_pois3/4, cold4, fire3/4, ltng3/4)",
    "ai": "SkeletonMage",
    "weight_pct": 8.4,
    "levels": "Sewers 3, Stony Tomb 1-2, Harem 2, Palace Cellar 1-3",
