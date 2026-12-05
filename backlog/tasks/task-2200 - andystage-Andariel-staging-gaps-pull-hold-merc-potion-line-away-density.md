@@ -26,7 +26,6 @@ owns:
   - "internal/boss/pullhold_test.go"
   - "internal/env/tuning_boss.go"
   - "internal/env/tuning_merc.go"
-  - "internal/merc/gear_test.go"
   - "internal/merc/logs_test.go"
   - "internal/combat/position.go"
   - "internal/combat/pure_test.go"
