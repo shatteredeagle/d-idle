@@ -24,6 +24,7 @@ owns:
   - "internal/bot/plan_farmband.go"
   - "internal/bot/plan_farmband_test.go"
   - "internal/bot/runner.go"
+  - "internal/bot/fakes_test.go"
   - "internal/env/tuning_leveler.go"
   - "internal/env/tuning.go"
   - "docs/research/farm-schedule-2026-12-05.md"
