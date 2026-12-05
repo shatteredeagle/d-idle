@@ -1,7 +1,7 @@
 ---
 id: TASK-1658
 title: 'sorcstatic: default Sorceress owns Static Field and Frost Nova? (owner question)'
-status: In Progress
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:56:00Z'
@@ -30,6 +30,7 @@ owns:
   - "internal/combat/sim_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-05 03:15'
 ---
 
 ## Description
