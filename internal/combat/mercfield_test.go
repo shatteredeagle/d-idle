@@ -71,7 +71,7 @@ func TestMercPotionGivenBelowThreshold(t *testing.T) {
 	if !h.f.mercPotion(snap, hs) || len(ss.belts) != 2 {
 		t.Error("no potion after the gap")
 	}
-	st.LifePct = 50
+	st.LifePct = 75
 	h.s.t = h.s.t.Add(mercPotionGap)
 	if h.f.mercPotion(snap, hs) {
 		t.Error("given at the threshold itself (rule is below)")
