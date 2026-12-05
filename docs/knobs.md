@@ -584,6 +584,12 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | respec.firstFree | 0 | 0..10 | count | 0 | 0 | How many of a hero's first respecs cost nothing (they do not count for the escalation). 0 = every respec is paid. PLACEHOLDER number: the model matters, the value is not decided (docs/autoalloc.md). |
 | respec.minGold | 1000 | 0..1e+06 | gold | 1000 | 0 | The price before the escalation is at least this. PLACEHOLDER number: the model matters, the value is not decided (docs/autoalloc.md). |
 | respec.maxGold | 1e+05 | 0..1e+07 | gold | 1e+05 | 0 | The price before the escalation is at most this (0 = no cap). PLACEHOLDER number: the model matters, the value is not decided (docs/autoalloc.md). |
+
+### leveler.*
+
+| key | default | range | unit | worst (rookie) | readers | what it changes |
+|---|---|---|---|---|---|---|
+| leveler.farmSchedule | 0 | 0..1 | bool | 0 | 1 | [dark-launch] 1: a class whose level plan v3 row is not active (the default Sorceress) farms by internal/plandata/farmband.json, which sends a caster from clvl 13 to the Catacombs instead of Burial Grounds, Stony Field, Black Marsh, Dark Wood and Cold Plains, then to Act 2 fields; classes with an active v3 plan are never changed. 0 (default) keeps progression-normal.json. Card farmsched, docs/research/farm-schedule-2026-12-05.md, ledger row data/darklaunch/leveler.farmSchedule.json. |
 <!-- knobdump:end -->
 
 ### Fields without a Knob entry (V)

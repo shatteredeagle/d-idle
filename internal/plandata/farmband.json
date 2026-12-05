@@ -1,0 +1,365 @@
+{
+ "schema": "farmband/1",
+ "doc": "docs/research/farm-schedule-2026-12-05.md",
+ "note": "Level banded farm schedule (card farmband, TASK-2041). Per difficulty, per class family, an ordered list of bands. A band holds the hero while minLevel <= clvl <= maxLevel (both inclusive); areas are in route order (first fresh one is open); needs names a flag the caller must hold (Tal Rasha's tombs: summoner_done); lowGold marks a gold errand run only while gold is short (Koolo's lowGoldRun idea, docs/research/priorart/other-bots-and-tools-2026-12-05.md 3.2). Our measured kill XP per area (internal/levelplan/areaxp.csv, V game.exe room population, I time model) beats any imported band: where Koolo or the guides differ, the doc says so. Shipped OFF behind knob leveler.farmSchedule; classes whose v3 level plan is active keep it (the schedule never overrides one).",
+ "families": {
+  "caster": [
+   "sorceress",
+   "necromancer",
+   "druid"
+  ],
+  "martial": [
+   "paladin",
+   "barbarian",
+   "amazon",
+   "assassin"
+  ]
+ },
+ "difficulties": {
+  "normal": {
+   "caster": {
+    "bands": [
+     {
+      "id": "blood_moor",
+      "areas": [
+       2
+      ],
+      "minLevel": 1,
+      "maxLevel": 4,
+      "tag": "V",
+      "why": "the only field of clvl 1-2 (areaxp: Blood Moor 156 XP/min)"
+     },
+     {
+      "id": "cold_plains",
+      "areas": [
+       3
+      ],
+      "minLevel": 5,
+      "maxLevel": 8,
+      "kitLevel": 4,
+      "tag": "S",
+      "why": "436 XP/min at clvl 3-7; entry kept from the shipped caster plan rows"
+     },
+     {
+      "id": "caves",
+      "areas": [
+       9,
+       13
+      ],
+      "minLevel": 6,
+      "maxLevel": 9,
+      "tag": "S",
+      "why": "filler when Cold Plains is cleared (Cave 1 385, Cave 2 488 XP/min)"
+     },
+     {
+      "id": "stony_field",
+      "areas": [
+       4
+      ],
+      "minLevel": 8,
+      "maxLevel": 12,
+      "tag": "S",
+      "why": "627 XP/min; caster entry 8 as in the shipped rows"
+     },
+     {
+      "id": "tamoe_marsh",
+      "areas": [
+       7,
+       6,
+       5
+      ],
+      "minLevel": 9,
+      "maxLevel": 13,
+      "tag": "V",
+      "why": "Tamoe 1,209 / Black Marsh 980 / Dark Wood 1,023 XP/min at clvl 8, best open fields below the Catacombs"
+     },
+     {
+      "id": "gold_cairn",
+      "areas": [
+       3
+      ],
+      "minLevel": 5,
+      "maxLevel": 13,
+      "lowGold": true,
+      "tag": "U",
+      "why": "Koolo runs a gold errand (Stony Field cairn) while gold is short; here a plain re-visit of Cold Plains, no measured gold rate"
+     },
+     {
+      "id": "catacombs",
+      "areas": [
+       36,
+       35,
+       34
+      ],
+      "minLevel": 13,
+      "maxLevel": 21,
+      "tag": "V",
+      "why": "Catacombs 3 and 2 paid about 600 XP/min at clvl 15-20 in the lab logs and the Burial Grounds, Stony Field, Black Marsh, Dark Wood and Cold Plains paid 3 to 70 (act1-leveling-curve 3.2); Act 1 pays nothing after 21. This replaces those five fields for clvl 13 to 21; the shipped caster rows keep them, which is the measured slowdown"
+     },
+     {
+      "id": "rocky_dry_hills",
+      "areas": [
+       41,
+       42
+      ],
+      "minLevel": 18,
+      "maxLevel": 24,
+      "tag": "S",
+      "why": "Act 2 bridge after Andariel; the caster gate is 18 with the Fire Ball table (curve doc 6); entry 18 and not 16 because no run exists for a caster in Act 2 (U)"
+     },
+     {
+      "id": "far_oasis",
+      "areas": [
+       43
+      ],
+      "minLevel": 18,
+      "maxLevel": 25,
+      "tag": "V",
+      "why": "2,412 XP/min at clvl 12 to 16, open field (areaxp)"
+     },
+     {
+      "id": "lost_city",
+      "areas": [
+       44
+      ],
+      "minLevel": 20,
+      "maxLevel": 26,
+      "tag": "V",
+      "why": "3,147 XP/min at clvl 16 and beyond (table is flat past 16, U beyond), the best open Act 2 field"
+     },
+     {
+      "id": "tal_rasha_tombs",
+      "areas": [
+       72,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71
+      ],
+      "minLevel": 22,
+      "maxLevel": 30,
+      "needs": [
+       "summoner_done"
+      ],
+      "tag": "V",
+      "why": "2,400 to 3,266 XP/min at clvl 16-22 and monster levels 19-23 hold the XP longer than Lost City (level 17); Koolo runs them to clvl 23, ours to 30 because the tombs keep paying (U past 25). Needs the Canyon, which opens with the Summoner"
+     }
+    ]
+   },
+   "martial": {
+    "bands": [
+     {
+      "id": "blood_moor",
+      "areas": [
+       2
+      ],
+      "minLevel": 1,
+      "maxLevel": 3,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "cold_plains",
+      "areas": [
+       3
+      ],
+      "minLevel": 3,
+      "maxLevel": 6,
+      "tag": "S",
+      "kitLevel": 4,
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "stony_field",
+      "areas": [
+       4
+      ],
+      "minLevel": 5,
+      "maxLevel": 8,
+      "tag": "S",
+      "kitLevel": 6,
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "caves",
+      "areas": [
+       9,
+       13
+      ],
+      "minLevel": 6,
+      "maxLevel": 9,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "black_marsh",
+      "areas": [
+       6
+      ],
+      "minLevel": 7,
+      "maxLevel": 11,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "dark_wood",
+      "areas": [
+       5
+      ],
+      "minLevel": 8,
+      "maxLevel": 11,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "tamoe",
+      "areas": [
+       7
+      ],
+      "minLevel": 9,
+      "maxLevel": 13,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "jail",
+      "areas": [
+       29
+      ],
+      "minLevel": 11,
+      "maxLevel": 14,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "catacombs",
+      "areas": [
+       35,
+       36
+      ],
+      "minLevel": 12,
+      "maxLevel": 18,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "forgotten_cellars",
+      "areas": [
+       24,
+       21,
+       22,
+       23
+      ],
+      "minLevel": 15,
+      "maxLevel": 22,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "catacombs_late",
+      "areas": [
+       36,
+       35,
+       34,
+       33
+      ],
+      "minLevel": 15,
+      "maxLevel": 24,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "rocky_dry_hills",
+      "areas": [
+       41,
+       42
+      ],
+      "minLevel": 16,
+      "maxLevel": 24,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "far_oasis",
+      "areas": [
+       43
+      ],
+      "minLevel": 17,
+      "maxLevel": 25,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "lost_city",
+      "areas": [
+       44
+      ],
+      "minLevel": 19,
+      "maxLevel": 26,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "claw_viper_temple",
+      "areas": [
+       58,
+       61
+      ],
+      "minLevel": 21,
+      "maxLevel": 27,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     },
+     {
+      "id": "ancient_tunnels",
+      "areas": [
+       65
+      ],
+      "minLevel": 22,
+      "maxLevel": 28,
+      "tag": "S",
+      "why": "copied from the shipped Paladin level plan v3 row of the same id (levelplan-normal.json); not changed here"
+     }
+    ]
+   }
+  }
+ },
+ "quest_rewards": {
+  "normal": [
+   {
+    "id": "den_of_evil",
+    "area": 8,
+    "minLevel": 2,
+    "maxLevel": 6,
+    "reward": "1 skill point",
+    "tag": "V (quest-points.json)"
+   },
+   {
+    "id": "blood_raven",
+    "area": 17,
+    "minLevel": 8,
+    "maxLevel": 14,
+    "reward": "the free Rogue mercenary",
+    "tag": "S (community-knowledge A5)"
+   },
+   {
+    "id": "radament",
+    "area": 49,
+    "minLevel": 18,
+    "maxLevel": 30,
+    "reward": "book of skill, +1 skill point",
+    "tag": "V (quest-points.json)"
+   },
+   {
+    "id": "lam_esen",
+    "area": 94,
+    "minLevel": 24,
+    "maxLevel": 40,
+    "reward": "+5 stat points",
+    "tag": "R (quest-points.json), Act 3; area S (Ruined Temple)"
+   }
+  ]
+ }
+}
