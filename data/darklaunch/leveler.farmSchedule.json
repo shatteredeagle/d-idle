@@ -6,5 +6,6 @@
  "enable_criteria": "Proving Ground leveling row, default Sorceress fresh to clvl 14 then 18, 4 registered seeds (data/seeds/heldout.d/farmsched.json), schedule on beats off in game minutes to clvl 18 with deaths not higher and writes after start 0; go test -p 1 ./internal/plandata ./internal/bot green; owner go",
  "owner": "coordinator",
  "review_by": "2026-12-08",
+ "flip_plan": {"instance": "doofer", "bundle": "leveler", "window": "2h"},
  "status": "dark"
 }
