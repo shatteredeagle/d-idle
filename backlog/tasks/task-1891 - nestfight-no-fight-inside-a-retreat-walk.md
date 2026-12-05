@@ -1,11 +1,11 @@
 ---
 id: TASK-1891
 title: 'nestfight: no fight inside a retreat walk'
-status: In Progress
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
-updated_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-05 19:31'
 labels:
   - bot
   - bug
