@@ -855,7 +855,7 @@ function box(row){return document.querySelector('[data-preview="'+row+'"]');}
 function close(row){var b=box(row);if(b){b.hidden=true;b.textContent='';}}
 function save(row,option){post('/api/policy',{row:row,option:option}).then(function(j){
  say(j.ok?(j.changed?'Changed':'Already set'):(j.error||'failed'));if(j.ok&&j.changed)setTimeout(function(){location.reload();},500);})
- .catch(function(){say('the answer route is not reachable');});}
+ .catch(function(){say('d.idle did not answer. Reload the page and try again.');});}
 function render(row,option,label,j){var b=box(row);b.textContent='';b.hidden=false;
  b.appendChild(el('h3','','Preview: '+label));
  if(!j||j.error){b.appendChild(el('p','d-hint',(j&&j.error)||'The preview is not available.'));}
@@ -875,12 +875,12 @@ function render(row,option,label,j){var b=box(row);b.textContent='';b.hidden=fal
 document.addEventListener('click',function(e){var u=e.target.closest('button[data-act="buy"]');
  if(u&&!u.disabled){u.disabled=true;post('/api/unlocks/buy',{id:u.dataset.unlock}).then(function(j){
   say(j.ok?'Unlocked':(j.error||'failed'));if(j.ok)setTimeout(function(){location.reload();},500);else u.disabled=false;})
-  .catch(function(){say('the answer route is not reachable');u.disabled=false;});return;}
+  .catch(function(){say('d.idle did not answer. Reload the page and try again.');u.disabled=false;});return;}
  var b=e.target.closest('button[data-act="policy"]');if(!b||b.disabled)return;
  var row=b.dataset.row,option=b.dataset.option;if(b.getAttribute('aria-pressed')==='true')return;
  say('Computing the preview...');
  post('/api/policy/preview',{row:row,option:option}).then(function(j){say('');render(row,option,b.textContent,j);})
- .catch(function(){say('');render(row,option,b.textContent,{error:'The preview route is not reachable; you can still save.'});});});
+ .catch(function(){say('');render(row,option,b.textContent,{error:'The preview did not answer; you can still save.'});});});
 })();`
 
 // Now is the sheet's clock in seconds (the same one the counters use).
