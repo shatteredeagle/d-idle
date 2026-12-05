@@ -36,7 +36,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 189 | 119 | 2 | 3 | 49 | 0 | 16 | 63% | 2026-12-05 | 30 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| (none) no milestone | 190 | 119 | 2 | 3 | 50 | 0 | 16 | 63% | 2026-12-05 | 30 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
 | m-6 Combat loadout | 45 | 30 | 4 | 1 | 3 | 0 | 7 | 67% | 2026-12-04 | 27 | TASK-1711 necroboss, TASK-1712 necroandy, TASK-1714 necroarena |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-10 Backlog and merge tooling | 26 | 25 | 0 | 0 | 1 | 0 | 0 | 96% | 2026-12-04 | 0 | - |

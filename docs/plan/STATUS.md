@@ -214,6 +214,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1cb94ce82 12-05 08:48 `Merge agent/palexp: Merge branch 'main' into palexp` (palexp)
+- 9d4f189ab 12-05 08:47 `Merge branch 'main' into palexp` (-)
 - 5e2a2300d 12-05 08:42 `Merge agent/necroready2: Merge branch 'main' into necroready2` (necroready2)
 - 374d8fb2c 12-05 08:41 `Merge branch 'main' into necroready2` (-)
 - c5c930705 12-05 08:34 `Merge agent/wincheck: Merge branch 'main' into wincheck` (wincheck)
@@ -222,6 +224,4 @@
 - 690994628 12-05 08:25 `Merge agent/linuxtray: linuxtray: Windows tray persistent (ends on Hide, tray off, logoff); docs and card` (linuxtray)
 - d5b2a4b0c 12-05 08:14 `Merge origin/main into agent/linuxtray` (-)
 - 7de3c3502 12-05 08:02 `Merge agent/fiddyn: fiddyn: retract the setup-difference verdicts, corrected table, card result` (fiddyn)
-- dd7676f25 12-05 01:19 `Merge origin/main into agent/fiddyn` (-)
-- d313bc370 12-04 23:51 `Merge agent/monfid1: Merge branch 'main' into monfid1` (monfid1)
 <!-- statusgen:end -->
