@@ -26,7 +26,7 @@ func cmdNotify(d deps, dataDir string, args []string) int {
 		}
 		return exitOK
 	case len(args) == 1 && args[0] == "test":
-		n := newNotifier(d, Settings{})
+		n := newNotifier(d, Settings{}, dataDir)
 		if !n.Notify("crash", "test", "d.idle", "This is a test notification from didle notify test.") {
 			fmt.Fprintln(d.Stderr, "didle: no way to show a notification on this system (Linux needs notify-send)")
 			return exitFail
@@ -73,7 +73,7 @@ func cmdNotify(d deps, dataDir string, args []string) int {
 }
 
 // newNotifier is the notifier of this process: the real platform command unless a test supplied one.
-func newNotifier(d deps, set Settings) *Notifier {
+func newNotifier(d deps, set Settings, dataDir string) *Notifier {
 	start, look := d.NotifyStart, d.LookPath
 	if start == nil {
 		start = realNotifyStart
@@ -81,6 +81,7 @@ func newNotifier(d deps, set Settings) *Notifier {
 	if look == nil {
 		look = lookPath
 	}
-	return &Notifier{GOOS: firstNonEmpty(d.GOOS, goosNow()), Prefs: set.Notify, Start: start, Look: look, Now: d.clock,
+	usable, spool := helperHooks(d, set, dataDir)
+	return &Notifier{GOOS: firstNonEmpty(d.GOOS, goosNow()), Prefs: set.Notify, Start: start, Look: look, Now: d.clock, Helper: usable, Spool: spool,
 		Logf: func(f string, a ...any) { fmt.Fprintf(d.Stderr, "didle: "+f+"\n", a...) }}
 }
