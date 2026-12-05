@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into langedit <!--sg:agent/langedit-->
 - Merge branch 'main' into langaudit <!--sg:agent/langaudit-->
 - Merge branch 'main' into navreview <!--sg:agent/navreview-->
 - Merge branch 'main' into dlmana2 <!--sg:agent/dlmana-->
