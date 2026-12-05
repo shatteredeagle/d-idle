@@ -126,6 +126,7 @@ type SafetyInput struct {
 	Arrival    bool               // a crowd stood at the arrival in an area with an arrival row (arrival.go): leave at once
 	Staged     bool               // a boss staging portal is open (SetStaged): the retreat line is the escape, a potion comes before leaving the game
 	Quest      bool               // a player-started quest chunk runs: CrowdAbandonQuestN applies (SetQuestCrowd)
+	Danger     Danger             // expected damage over the horizon (danger.go); read only when Tune.DangerScore is on and Known
 	Tune       env.CombatTuning
 }
 
@@ -207,6 +208,9 @@ func decideBase(in SafetyInput) SafetyAction {
 			return DrinkLife
 		}
 		return Chicken
+	}
+	if a, ok := dangerDecide(in, lp, heal, rejuv); ok {
+		return a
 	}
 	if a, ok := crowdDecide(in, lp, heal, rejuv); ok {
 		return a

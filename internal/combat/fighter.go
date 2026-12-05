@@ -319,6 +319,12 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 	}
 	in.CrowdFar = CrowdWithin(hs, float64(t.CrowdFarRadius))
 	in.CastGuard = castGuard(f.e.Tune.Bot, t, p, hs)
+	if t.DangerScore != 0 && in.InFight {
+		in.Danger = DangerScore(p, hs, chickenLifeOf(p, t), dangerTables, DangerParamsOf(t))
+		if in.Danger.Known && in.Danger.Score >= float64(t.DangerLeaveAt)/100 {
+			in.CanRetreat = f.canRetreat(snap, hs)
+		}
+	}
 	if t.CrowdN > 0 {
 		if in.Crowd >= t.CrowdN {
 			in.CanRetreat = f.canRetreat(snap, hs)
