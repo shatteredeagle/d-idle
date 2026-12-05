@@ -79,6 +79,8 @@ func main() {
 	linkWait := flag.Duration("linkwait", 4*time.Minute, "wall time to wait on arrival for d2d to link the neighbour levels (V: 30 s to over 100 s on a loaded box)")
 	clear := flag.Bool("clear", false, "PRIVATE FORK ONLY: `debug kill` the current level's monsters before every move command (nav has no combat here: a Fallen standing in a corridor stalls it)")
 	verbose := flag.Bool("v", false, "debug-level nav logs")
+	layoutRead := flag.Bool("layoutread", false, "turn on the fork's read verbs (levelmonsters, doors; the knob quests.layoutRead) in the world source")
+	setup := flag.String("setup", "", "SETUP verbs sent before the walk, ';' separated (for example \"debug goto 33;debug warp 14.2 32.5\"): placing the hero, no write after the walk starts")
 	flag.Parse()
 	if *sock == "" {
 		fmt.Fprintln(os.Stderr, "d2dwalk: need -sock or $D2D_SOCK")
@@ -93,10 +95,10 @@ func main() {
 		}
 		legs = append(legs, n)
 	}
-	os.Exit(run(*sock, legs, *wall, *virt, *chunk, *verbose, *cheat, *linkWait, *clear))
+	os.Exit(run(*sock, legs, *wall, *virt, *chunk, *verbose, *cheat, *linkWait, *clear, *layoutRead, *setup))
 }
 
-func run(sock string, legs []int, wall, virt time.Duration, chunk int, verbose bool, life int, linkWait time.Duration, clearMobs bool) int {
+func run(sock string, legs []int, wall, virt time.Duration, chunk int, verbose bool, life int, linkWait time.Duration, clearMobs, layoutRead bool, setup string) int {
 	level := slog.LevelInfo
 	if verbose {
 		level = slog.LevelDebug
@@ -117,6 +119,16 @@ func run(sock string, legs []int, wall, virt time.Duration, chunk int, verbose b
 		}
 		fmt.Printf("  cheat: clvl 30, life %d (throwaway private-fork character)\n", life)
 	}
+	for _, verb := range strings.Split(setup, ";") {
+		if verb = strings.TrimSpace(verb); verb == "" {
+			continue
+		}
+		if _, err := c.Do(ctx, verb); err != nil {
+			fmt.Printf("FAIL setup %q: %v\n", verb, err)
+			return 1
+		}
+		fmt.Printf("  setup: %s\n", verb)
+	}
 	pace := &d2dinput.Pacer{C: c, Ctx: ctx, Chunk: chunk}
 	if ci, err := c.Clock(ctx); err != nil || !ci.Lockstep {
 		fmt.Printf("FAIL setup: lockstep clock not available (err=%v clock=%+v): start the fork with --lockstep\n", err, ci)
@@ -125,7 +137,7 @@ func run(sock string, legs []int, wall, virt time.Duration, chunk int, verbose b
 	src := d2dsrc.New(c, d2dsrc.Options{Logf: func(string, ...any) {}})
 	lp := 0
 	var world *d2dworld.World
-	world = d2dworld.New(d2dworld.Client{Client: c}, d2dworld.Options{Timeout: linkWait + 30*time.Second, LinkWait: linkWait,
+	world = d2dworld.New(d2dworld.Client{Client: c}, d2dworld.Options{Timeout: linkWait + 30*time.Second, LinkWait: linkWait, LayoutRead: func() bool { return layoutRead },
 		Sleep: func(d time.Duration) {
 			time.Sleep(50 * time.Millisecond)
 			pace.Sleep(d)
@@ -168,6 +180,7 @@ func run(sock string, legs []int, wall, virt time.Duration, chunk int, verbose b
 				fmt.Printf(" %d(%d cells)", a.LevelNo, len(lm.BorderCells(a.LevelNo)))
 			}
 			fmt.Printf("\n  grid: %s; borders: %s\n", world.LastGridNote, world.LastBorderNote)
+			fmt.Printf("  adjacent %+v unproven %+v closedAcross %v farSideDoor %v doors %d\n", lm.Adjacent, lm.Unproven, lm.ClosedAcross, lm.FarSideDoor, len(lm.Doors))
 		}
 	} else {
 		fmt.Println("  world.Update:", err)

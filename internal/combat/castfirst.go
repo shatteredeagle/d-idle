@@ -45,6 +45,9 @@ func (f *Fighter) evadeOK(st *fightState) bool {
 // decision is the debug line for a tick that did not cast, and remembers why for the watchdog.
 func (f *Fighter) decision(st *fightState, act, why string, args ...any) {
 	st.lastNoCast = act + ": " + why
+	if code, sub := decisionCode(act, why); code != "" {
+		f.eng(st, code, sub, nil, "act", act, "why", why)
+	}
 	f.log().Debug("combat decision", append([]any{"act", act, "why", why}, args...)...)
 }
 
@@ -121,6 +124,7 @@ func (f *Fighter) novaTick(snap *d2.Snapshot, st *fightState) (bool, error) {
 	st.lastNova = now
 	st.novas++
 	st.noteCast(now)
+	f.egAttack(st, nova.Name)
 	f.log().Debug("combat decision", "act", "nova", "why", "crowd", "n", n)
 	f.castLogTargets(n)
 	return true, f.cast(snap, nova, input.Point{X: p.X, Y: p.Y})
@@ -179,6 +183,7 @@ func (f *Fighter) forceCast(snap *d2.Snapshot, cand []Target, st *fightState, id
 		}
 		st.forced++
 		st.noteCast(now)
+		f.egAttack(st, sp.Name)
 		st.book.Add(f.now().Sub(st.t0).Seconds(), sp.Cost)
 		f.log().Info(fmt.Sprintf("combat: forced cast (no cast for %ds, %s)", int(idle.Seconds()), why),
 			"skill", sp.Name, "target", tg.Name, "dist", int(tg.Dist))

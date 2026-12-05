@@ -21,6 +21,37 @@ type Preset struct {
 	Waypoint bool
 }
 
+// Door is a door object of the level, or of a neighbour linked past its edge, with what the fork's "debug levelmonsters" (card
+// navbot) and "debug doors" (card doorsverb) say about it: the room it stands in and whether a made object stands there, that
+// is whether the room is up. A door of a room that is not up has no collision yet. The fields after Built come only from
+// "debug doors" (Verb true); an engine without it leaves them zero and the planner falls back to the 3 x 3 stamp.
+type Door struct {
+	Class int
+	Pos   Point
+	Room  int
+	Built bool
+	// Verb: the row is the engine's own "debug doors" row.
+	Verb bool
+	// Owner is the Levels.txt Id of the level whose object list holds the door; 0 when it is the level of the map (or
+	// unknown). A neighbour's door is not in this level's list: it cannot be hovered or interacted with from here.
+	Owner int
+	// W and H are the footprint in subtiles (objects.txt SizeX x SizeY), centred on Pos; 0 unknown.
+	W, H int
+	// Mode is the object mode as the engine says (NU OP ON S1..S5) or "unbuilt" for a preset of a room that is not up.
+	Mode string
+	// Pair lists the other levels whose rectangle lies within 3 cells of the door (the current level included).
+	Pair []int
+}
+
+// Shut reports whether the door blocks walking now: not open (ON) and not opening (OP). Without the verb Mode is empty and a
+// door that is not built counts as shut (it will be, on approach).
+func (d Door) Shut() bool {
+	if d.Mode == "" {
+		return !d.Built
+	}
+	return d.Mode != "ON" && d.Mode != "OP"
+}
+
 // RoomTile links a tile number to the Room2 on the other side of a level transition.
 type RoomTile struct {
 	Dest uint32 // Room2 address across the transition

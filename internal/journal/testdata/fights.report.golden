@@ -1,0 +1,19 @@
+2 fights
+
+hero          sec kills  atk/s    idle  idle% switch  1st atk thrash  never log time
+Paladin       9.5     2   0.74    3.5s    37%      2     0.9s      1      1 0:00
+Sorceress     3.4     2   1.47    0.0s     0%      0     0.4s      0      0 16:40
+
+Interruptions by cause (lines are rate limited, so counts are floors; idle is exact):
+  preempted_by:kite                       1 lines      3.2s idle
+  wait_cooldown                           0 lines      0.3s idle
+  no_los                                  1 lines      0.0s idle
+
+Worst idle-with-hostiles moments:
+     3.2s idle at +2.4s of fight 0:00 (Paladin), 4 hostiles in range, cause preempted_by:kite
+
+Pre-empted outside a fight with hostiles near (lines): map[chores (town_trip):1]
+
+Summary per hero:
+  Paladin      1 fights    9.5s     2 kills  0.74 atk/s  idle 36.8%  switches 12.6/min  thrash 50 per 100 switches  median first attack 0.9s  worst idle 3.5s  adjacent never attacked 1
+  Sorceress    1 fights    3.4s     2 kills  1.47 atk/s  idle 0.0%  switches 0.0/min  thrash 0 per 100 switches  median first attack 0.4s  worst idle 0.0s  adjacent never attacked 0
