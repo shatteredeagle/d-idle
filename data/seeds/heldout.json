@@ -758,5 +758,20 @@
     "arm_a_amendment": "2026-12-05, before any game run of arm (a): the runner refuses the T18 kit at clvl 16 (a hero below the tier clvl cannot wear it; geartier.go CheckGearLevel), so no 1410-1417 cell started a game. Arm (a) becomes clvl 16 with the T10 kit on the same seeds 1410-1417, each counted once.",
     "pass_rule": "separation of level and gear: kills of 8 per arm with Clopper-Pearson 95 percent intervals; no gate claim from 8",
     "track": "Paladin from town with the crowd: (a) clvl 16 T18, (b) clvl 18 T10"
+  },
+  "nestfight": {
+    "decided": "2026-12-05 (coordinator brief, cards nestfight pinfirst)",
+    "track": "engagement-arena",
+    "seeds": [
+      1600,
+      1601,
+      1602,
+      1603
+    ],
+    "build": "Paladin and Sorceress",
+    "pass_rule": "NOT a pass/fail gate: direction evidence. Before (origin/main) and after (card tip) arms of the engage.pack rows on the same seeds, one factor (the bot commit); metrics: attacks in the first 5 s, deaths, time to clear.",
+    "note": "Registered before any run. Arena rows are CHEATED/IMPOSSIBLE-setup (mechanics only, docs/process/boss-arena.md); nothing is tuned on these seeds; a rerun after a change is exploratory only.",
+    "status": "pending",
+    "evidence": "docs/probes/nest-fight-2026-12-05.md"
   }
 }
