@@ -5,6 +5,7 @@ package main
 import (
 	"context"
 	"os/exec"
+	"path/filepath"
 	"runtime"
 	"syscall"
 	"unsafe"
@@ -43,14 +44,15 @@ var (
 )
 
 const (
-	wmDestroy  = 0x0002
-	wmCommand  = 0x0111
-	wmTimer    = 0x0113
-	wmUser     = 0x0400
-	wmTrayCB   = wmUser + 1
-	wmTrayQuit = wmUser + 2 // posted from the Go side to end the loop
-	wmRButtonU = 0x0205
-	wmLButtonU = 0x0202
+	wmDestroy    = 0x0002
+	wmEndSession = 0x0016 // logoff or shutdown: end with the session, no orphan
+	wmCommand    = 0x0111
+	wmTimer      = 0x0113
+	wmUser       = 0x0400
+	wmTrayCB     = wmUser + 1
+	wmTrayQuit   = wmUser + 2 // posted from the Go side to end the loop
+	wmRButtonU   = 0x0205
+	wmLButtonU   = 0x0202
 
 	nimAdd, nimModify, nimDelete = 0, 1, 2
 	nifMessage, nifIcon, nifTip  = 0x1, 0x2, 0x4
@@ -120,6 +122,11 @@ var trayState struct {
 func runTrayUI(ctx context.Context, app *trayApp) error {
 	runtime.LockOSThread() // a window belongs to the thread that made it, and that thread runs its messages
 	defer runtime.UnlockOSThread()
+	if release, err := AcquireLock(filepath.Join(app.Data, "tray.lock")); err != nil {
+		return nil // another tray for this data folder
+	} else {
+		defer release()
+	}
 	st := &trayState
 	st.app, st.ctx = app, ctx
 	st.icons = map[string]uintptr{}
@@ -204,7 +211,7 @@ func trayWndProc(hwnd, msg, wparam, lparam uintptr) uintptr {
 			trayMenu(hwnd)
 		}
 		return 0
-	case wmTrayQuit:
+	case wmTrayQuit, wmEndSession:
 		trayQuit()
 		return 0
 	case wmDestroy:

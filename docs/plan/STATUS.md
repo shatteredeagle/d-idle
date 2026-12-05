@@ -115,6 +115,7 @@
 | pactoverlay | deferred | - | `docs/research/pact-overlay.md` | - |
 | pactnightmare | deferred | - | `internal/pact/nightmare.go`<br>`internal/pact/nightmare_test.go` | - |
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
+| wincheck | proposed | - | `docs/probes/windows-hands-on-2026-12-05.md`<br>`cmd/didlebundle/e2e_windows_test.go` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
@@ -211,14 +212,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c5c930705 12-05 08:34 `Merge agent/wincheck: Merge branch 'main' into wincheck` (wincheck)
+- 05953c448 12-05 08:33 `Merge branch 'main' into wincheck` (-)
+- 690994628 12-05 08:25 `Merge agent/linuxtray: linuxtray: Windows tray persistent (ends on Hide, tray off, logoff); docs and card` (linuxtray)
+- d5b2a4b0c 12-05 08:14 `Merge origin/main into agent/linuxtray` (-)
 - 7de3c3502 12-05 08:02 `Merge agent/fiddyn: fiddyn: retract the setup-difference verdicts, corrected table, card result` (fiddyn)
 - dd7676f25 12-05 01:19 `Merge origin/main into agent/fiddyn` (-)
 - d313bc370 12-04 23:51 `Merge agent/monfid1: Merge branch 'main' into monfid1` (monfid1)
 - 2e11ccd83 12-04 23:49 `Merge branch 'main' into monfid1` (-)
 - 4020c48d0 12-04 23:40 `Merge remote-tracking branch 'origin/main' into agent/monfid1` (-)
 - e7c6271b1 12-04 23:40 `Merge agent/cardfix1743: Merge branch 'main' into dlmana2` (cardfix1743)
-- 8ec30ec0f 12-04 23:39 `Merge branch 'main' into dlmana2` (-)
-- f4bb02d4c 12-04 23:29 `Merge agent/dlgrad2: Merge branch 'main' into dlgrad2` (dlgrad2)
-- e929b4f0a 12-04 23:27 `Merge origin/main into monfid1 (task-1732: keep the monrange version)` (-)
-- fc2ee6ebf 12-04 23:27 `Merge branch 'main' into dlgrad2` (-)
 <!-- statusgen:end -->

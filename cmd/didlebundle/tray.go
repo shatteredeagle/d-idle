@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
 	"time"
 
 	"d2lod-bot/internal/dbusmini"
@@ -16,8 +15,8 @@ import (
 // implementation per platform: Windows (tray_windows.go: Shell_NotifyIconW through syscall) and Linux (tray_linux.go: a
 // StatusNotifierItem over the small D-Bus client in internal/dbusmini). macOS has its own agent. All of them draw one menu
 // model (tray_model.go, docs/tray-model.md). The tray is a separate hidden process of the same exe (`didle tray run`) so a
-// fault in it never reaches the bot; it only reads the status files and runs didle's own commands. On Windows it ends by
-// itself when the launcher is gone; on Linux it stays, so the menu can Start d.idle again. Opt out: `didle tray off`
+// fault in it never reaches the bot; it only reads the status files and runs didle's own commands. It stays when d.idle stops, so the menu can
+// Start it again; it ends on Hide/Quit, on `didle tray off` and when the user logs off. Opt out: `didle tray off`
 // (didle.json "tray": false) or the environment variable DIDLE_NO_TRAY=1.
 
 const (
@@ -63,7 +62,7 @@ type trayApp struct {
 	D       deps
 	Data    string
 	Grace   time.Duration
-	Persist bool // stay when the launcher is gone (Linux, macOS: the menu can Start it again); Windows ends instead
+	Persist bool // stay when the launcher is gone, so the menu can Start it again (all platforms); the old exit rules stay for tests
 	started time.Time
 	seenPID int
 	gone    int
@@ -76,7 +75,9 @@ func (a *trayApp) Tick() (Status, bool) {
 	s := a.D.status(a.Data)
 	a.last = s
 	if a.Persist {
-		return s, true
+		// stays when the launcher is gone, but `didle tray off` or DIDLE_NO_TRAY ends it
+		set, _ := LoadSettings(filepath.Join(a.Data, "didle.json"))
+		return s, trayEnabled(set, a.D.Getenv)
 	}
 	if a.started.IsZero() {
 		a.started = a.D.clock()
@@ -162,7 +163,7 @@ func cmdTray(ctx context.Context, d deps, dataDir string, grace time.Duration, a
 	case "model":
 		return cmdTrayModel(d, dataDir, args[1:])
 	case "run": // internal: the hidden helper the launcher starts
-		app := &trayApp{D: d, Data: dataDir, Grace: grace, Persist: firstNonEmpty(d.GOOS, runtime.GOOS) != "windows"}
+		app := &trayApp{D: d, Data: dataDir, Grace: grace, Persist: true}
 		if err := runTrayUI(ctx, app); err != nil {
 			fmt.Fprintf(d.Stderr, "didle: tray: %v\n", err)
 			return exitFail
