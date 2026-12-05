@@ -34,7 +34,7 @@ owns:
   - "docs/probes/nest-fight-2026-12-05.md"
 exclusive: []
 contracts: []
-result: "Verified offline, not live. A crowd retreat step walks bounded: no Yield into a fight (input.WithNoYield, nav ends the walk at the first stuck check), a game-clock deadline of combat.crowdStepSec (3); Clear and Kill are refused inside a retreat walk and beyond two nested fights (logged with depth); any nested fight, and any fight started while a retreat walks, never picks the crowd retreat. Offline repro (internal/combat/nestguard_test.go, Paladin and Sorceress): old code 8 walks deep, 0 attacks in 12 s; new code walk depth 1, no yield, first attack at 2.06 s. Lab arena rows: see docs/probes/nest-fight-2026-12-05.md."
+result: "Verified offline, not live. A crowd retreat step walks bounded: no Yield into a fight (input.WithNoYield, nav ends the walk at the first stuck check), a game-clock deadline of combat.crowdStepSec (3); Clear and Kill are refused inside a retreat walk and beyond two nested fights (logged with depth); any nested fight, and any fight started while a retreat walks, never picks the crowd retreat. Offline repro (internal/combat/nestguard_test.go, Paladin and Sorceress): old code 8 walks deep, 0 attacks in 12 s; new code walk depth 1, no yield, first attack at 2.06 s. Lab crowd rows (Mac lab, seeds 1600-1603, both classes, before and after): identical, but the rows never triggered a crowd retreat, so they show no regression only (docs/probes/nest-fight-2026-12-05.md)."
 ---
 
 ## Description

@@ -771,7 +771,7 @@
     "build": "Paladin and Sorceress",
     "pass_rule": "NOT a pass/fail gate: direction evidence. Before (origin/main) and after (card tip) arms of the engage.pack rows on the same seeds, one factor (the bot commit); metrics: attacks in the first 5 s, deaths, time to clear.",
     "note": "Registered before any run. Arena rows are CHEATED/IMPOSSIBLE-setup (mechanics only, docs/process/boss-arena.md); nothing is tuned on these seeds; a rerun after a change is exploratory only.",
-    "status": "pending",
+    "status": "run 2026-12-05, no difference (the rows did not trigger the crowd retreat)",
     "evidence": "docs/probes/nest-fight-2026-12-05.md"
   }
 }
