@@ -216,14 +216,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 7fb9082ef 12-05 12:35 `Merge agent/cardfix1805: cardfix1805: fill the controls line of the vaultscfix card` (cardfix1805)
-- 2275c269a 12-05 12:20 `Merge agent/monfid2a: Merge branch 'main' into monfid2a` (monfid2a)
-- a197dbc6b 12-05 12:18 `Merge branch 'main' into monfid2a` (-)
-- dbd379d54 12-05 12:13 `Merge agent/monfid2b: Merge branch 'main' into monfid2b` (monfid2b)
-- e5494ba45 12-05 12:13 `Merge agent/monfid2c: Merge branch 'main' into monfid2c` (monfid2c)
-- 7e758e129 12-05 12:12 `Merge agent/vaultgrad: Merge branch 'main' into vaultgrad` (vaultgrad)
-- 404fd7b27 12-05 12:10 `Merge branch 'main' into monfid2b` (-)
-- 886b82e06 12-05 12:10 `Merge branch 'main' into monfid2c` (-)
-- c6451b43c 12-05 12:10 `Merge branch 'main' into vaultgrad` (-)
-- ef9e4fd69 12-05 12:09 `Merge agent/monfid2d: Merge branch 'main' into monfid2d` (monfid2d)
+- dd2a054c2 12-05 13:18 `Merge agent/sololeveling: Merge branch 'main' into sololeveling` (sololeveling)
+- 1dc3d5a35 12-05 13:16 `Merge branch 'main' into sololeveling` (-)
+- 5cff61ee1 12-05 13:11 `Merge agent/macnotify: Merge remote-tracking branch 'origin/main' into agent/macnotify` (macnotify)
+- fbcde618a 12-05 13:09 `Merge remote-tracking branch 'origin/main' into agent/macnotify` (-)
+- eb0bff11a 12-05 13:09 `Merge agent/neoincident: Merge remote-tracking branch 'origin/main' into agent/neoincident` (neoincident)
+- 99fbd61f3 12-05 13:07 `Merge remote-tracking branch 'origin/main' into agent/sololeveling` (-)
+- 95ce916cf 12-05 13:06 `Merge remote-tracking branch 'origin/main' into agent/neoincident` (-)
+- 3da8c5d92 12-05 13:06 `Merge agent/act2matrix: Merge branch 'main' into act2matrix` (act2matrix)
+- cbe10c438 12-05 13:05 `Merge branch 'main' into act2matrix` (-)
+- e83404f8a 12-05 13:02 `Merge remote-tracking branch 'origin/main' into agent/act2matrix` (-)
 <!-- statusgen:end -->
