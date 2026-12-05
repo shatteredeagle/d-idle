@@ -1,10 +1,13 @@
 ---
 id: TASK-1808
-title: 'vaultverbs: item full answers a #-1 unit on the rebase-20261130 d2d line, vault scenarios blocked at seeding'
-status: To Do
+title: >-
+  vaultverbs: item full answers a #-1 unit on the rebase-20261130 d2d line,
+  vault scenarios blocked at seeding
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T14:39:00Z'
+updated_date: '2026-12-05T17:18:00Z'
 labels:
   - d2d
   - bug
