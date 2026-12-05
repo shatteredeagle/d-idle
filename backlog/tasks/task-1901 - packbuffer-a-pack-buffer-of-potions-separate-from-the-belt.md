@@ -48,12 +48,12 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: SoloLeveling carries spare potions in the pack outside the belt (Sorceress 10 mana from clvl 1, Paladin 2 hp and 6 mp from clvl 6; docs/research/sololeveling-deep-read-2026-12-05.md section 4 idea 1). The Sorceress here hits `route guard: blocked monastery (0 mana potions)` because the belt is the only store (TASK-1792). Done when: a per class pack buffer count by clvl is data, the kit planner buys belt first and buffer second, and the route guard still counts belt potions only.
+Why: SoloLeveling carries spare potions in the pack outside the belt (Sorceress 10 mana from clvl 1, Paladin 2 hp and 6 mp from clvl 6; docs/research/sololeveling-deep-read-2026-12-05.md section 4 idea 1). The Sorceress here hits `route guard: blocked monastery (0 mana potions)` because the belt is the only store (TASK-1792). Done when: a per class pack buffer count by clvl is data, the kit planner buys belt first and buffer second, and the trip comes before the road closes.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 kit planner returns a pack buffer count per class and clvl from data, no class literal in Go
 - [ ] #2 offline test with two classes (Sorceress 10 mana, Paladin 6): 400 gold buys belt first, buffer second
-- [ ] #3 route guard keeps counting belt potions only (test)
+- [ ] #3 the road guard counts belt plus pack (verified: TestFillKitStages, TestTaskWorldCountsPackMana), so a spare keeps the road open; a low-water trip fires before it closes (test)
 <!-- AC:END -->
