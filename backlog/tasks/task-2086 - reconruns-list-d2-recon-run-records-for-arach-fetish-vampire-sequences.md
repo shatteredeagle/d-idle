@@ -7,11 +7,12 @@ assignee:
 created_date: '2026-12-05T18:30:00Z'
 updated_date: '2026-12-05T18:30:00Z'
 labels:
+  - docs
   - research
-  - chore
 dependencies: []
 priority: medium
 ordinal: 2086000
+no_milestone: "research side card"
 card: "reconruns"
 owns:
   - "docs/research/priorart/recon-runs.md"

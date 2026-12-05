@@ -7,11 +7,12 @@ assignee:
 created_date: '2026-12-05T18:30:00Z'
 updated_date: '2026-12-05T18:30:00Z'
 labels:
+  - docs
   - research
-  - chore
 dependencies: []
 priority: medium
 ordinal: 2090000
+no_milestone: "research side card"
 card: "savetools"
 owns:
   - "docs/research/priorart/save-and-mpq-tools.md"

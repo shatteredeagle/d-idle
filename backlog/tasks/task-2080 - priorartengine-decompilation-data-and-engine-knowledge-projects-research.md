@@ -7,11 +7,12 @@ assignee:
 created_date: '2026-12-05T18:00:00Z'
 updated_date: '2026-12-05T19:00:00Z'
 labels:
+  - docs
   - research
-  - chore
 dependencies: []
 priority: medium
 ordinal: 2080000
+no_milestone: "research side card"
 card: "priorartengine"
 branch: agent/priorartengine
 lane: next
