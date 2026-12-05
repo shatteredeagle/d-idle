@@ -216,6 +216,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3da8c5d92 12-05 13:06 `Merge agent/act2matrix: Merge branch 'main' into act2matrix` (act2matrix)
+- cbe10c438 12-05 13:05 `Merge branch 'main' into act2matrix` (-)
+- e83404f8a 12-05 13:02 `Merge remote-tracking branch 'origin/main' into agent/act2matrix` (-)
 - f6d756d70 12-05 13:01 `Merge agent/livefeed2: Merge remote-tracking branch 'origin/main' into agent/livefeed2` (livefeed2)
 - 1cee72299 12-05 12:59 `Merge remote-tracking branch 'origin/main' into agent/livefeed2` (-)
 - 86914f908 12-05 12:57 `Merge agent/d2denvfix: Merge remote-tracking branch 'origin/main' into agent/d2denvfix` (d2denvfix)
@@ -223,7 +226,4 @@
 - 9ac17a14f 12-05 12:55 `Merge agent/cardfix1806: cardfix1806: fill the controls line of the vaultnowhere card` (cardfix1806)
 - 78fbd9db8 12-05 12:45 `Merge remote-tracking branch 'origin/main' into agent/livefeed2` (-)
 - 7fb9082ef 12-05 12:35 `Merge agent/cardfix1805: cardfix1805: fill the controls line of the vaultscfix card` (cardfix1805)
-- 2275c269a 12-05 12:20 `Merge agent/monfid2a: Merge branch 'main' into monfid2a` (monfid2a)
-- a197dbc6b 12-05 12:18 `Merge branch 'main' into monfid2a` (-)
-- dbd379d54 12-05 12:13 `Merge agent/monfid2b: Merge branch 'main' into monfid2b` (monfid2b)
 <!-- statusgen:end -->
