@@ -150,10 +150,19 @@
           4323,
           4324,
           4325
+        ],
+        "c4_f1fa06bb0_questionsui": [
+          4340,
+          4341,
+          4342,
+          4343,
+          4344,
+          4345
         ]
       },
       "cell": "Sorceress clvl 18, same flags as the main cell, Mac hosts only (one engine build)",
-      "rule": "a step is bad when 2 or more of its 6 seeds never start the boss run (end timeout, no boss attempt); good when 0; 1 is extended by 6 fresh seeds"
+      "rule": "a step is bad when 2 or more of its 6 seeds never start the boss run (end timeout, no boss attempt); good when 0; 1 is extended by 6 fresh seeds",
+      "note": "c4 (the merge just before the packbuffer merge 4523feafc) added 2026-12-05 after reading the packbuffer diff: casters lost the pack buffer of 2 to 8 mana potions and the Andariel route guard wants 3; registered before its first run"
     }
   }
 }
