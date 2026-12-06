@@ -30,3 +30,29 @@ No Barbarian level from 14 to 24 has a kill rate to stand on (best cell 2 of 8 a
 ## Not done
 - A/A on one cell (never launched: the Mac lab was full and the Windows PC watchdog kills jobs while the owner uses the PC, rc 143, so no cell ran there); clvl 26; the hp2 belt arm (launch refused after start, rc 75); Taunt, Battle Cry, Howl, Find Item rows (card 2125 owns them); merc choice (the Rogue only); deaths through `d2why -attempts` (the deaths are 0 or 1 per cell except clvl 14).
 - Levers not tried and suggested: a belt refill from the pack during the lair fight (card beltrefill), a better potion grade, a larger weapon tier (the tier weapons are normal quality Double Axe and Military Pick), Battle Orders from clvl 24.
+
+# Follow-up 2026-12-05 (late): survival analysis and the stance lever
+Author: Claude (agent barbarian, TASK-2410). Status: analysis V; the lever is data and measured as far as the labs allowed (see "Measurement").
+
+### 1. What kills or chases the hero (V: d2why and bot logs of the clvl 22 cell, seeds 7240 to 7247, job 20261205-214259-192ae2-14a39f)
+- Safety decisions over the 8 runs: 23 chicken, 54 crowd-retreat, 2 crowd-abandon, 3 town-portal. 19 of 23 chickens happen on Catacombs level 4 (area 37) at 16 to 28 percent life. Andariel stays at 100 percent life in 199 of her views.
+- Every chicken line is preceded by `belt=hp=0`: the six Minor Healing potions in the two healing columns are drunk by the reflex guard inside about 17 s of a crowd fight (a Minor Healing Potion is 12 percent of a 377 life hero), while 8 to 11 more potions sit in the pack. A fight cannot drink the pack; the field belt refill (card beltrefill) only runs with no hostile near, which a crowd fight never has. `belt0` log lines per run: 0 to 16.
+- `d2why -fights`: 234 fights, many 23 to 25 s fights with 0 kills and 0.2 to 0.4 attacks per second. Idle time by cause: 665 s `anim_lock` (hit recovery under the crowd), 123 s `preempted_by:reposition`, 53 s `preempted_by:upkeep`. `d2why -detect`: 8 pinned episodes (142 s without a swing) in one run, `combat melee: backing off` with `surrounded: true` at 57 to 62 percent life and 6 to 7 hostiles near, `combat pinned: evasive moves go nowhere`.
+- Shout is cast again on every fight start (60 `combat buff` lines, `Shout: no_effect` 28 times in one run): the Barbarian buff states are not read (docs/process/barbarian-support.md B3), so the clock recasts it. Small cost (one animation each), not the cause.
+- The merc is dead in 34 of the logged merc lines of one run (revive is a town chore).
+Reading (I): the hero is not killed, it is worn down by a crowd of weak hits that lock its swing animation, it backs off while surrounded (no gain, free hits), runs through six weak potions, and leaves by chicken; each leave costs a walk back through four Catacombs levels inside a 45 minute budget.
+
+### 2. What the proven community Barbarians do (S, ideas only: docs/research/kolbot-skill-matrix-2026-12-05.md, sololeveling-deep-read-2026-12-05.md)
+Kolbot SoloPlay: shouts precast (Battle Command, Battle Orders, Shout; the default table cannot buy them before clvl 24), Double Swing or Frenzy as the attack, Whirlwind only in the final build (clvl 30 plus, an unsupported driver here), a pack buffer of 6 healing potions, potion at 75 percent life, chicken at 10, no melee retreat or dodge for the Barbarian at all (SoloLeveling reading section 2.4). The Barbarian does not back off from a crowd; it fights on with potions and a merc.
+
+### 3. Candidates and what was done
+| candidate | data home | state |
+|---|---|---|
+| Fight on in a surround (surround 6 below 50 percent life, the warcry profile's numbers; was 4 below 65) | `internal/combat/classdata/profiles.json` default `barbarian` melee block | DONE (data, commit fadb3c446), measurement below |
+| Shouts before clvl 24 (Howl, Shout, Battle Orders rows earlier in the table) | `build-barbarian_melee_normal30` table | NOT done: the kit setup is cheated and the shout rows are bought by table order; moving them costs attack skill points at clvl 14 to 22 (U); needs its own cell |
+| Whirlwind against crowds | profile `barbarian/whirlwind` exists | NOT done: no table selects it, the driver is unsupported (docs/process/barbarian-support.md B4), fidelity A6 unrun |
+| In-fight potion refill and a better potion grade | town and resource code (not a Barbarian profile row) | NOT done: outside this card's owns; the log evidence above is the case for a card |
+| Merc revive and choice | merc code | NOT done |
+
+### 4. Measurement
+See the table at the end (filled from the runs that completed).
