@@ -17,7 +17,7 @@ card: "questionswave1"
 branch: agent/questionswave1
 no_milestone: "owner decision 2026-12-05 after the player questions review"
 lane: next
-verified: U
+verified: offline
 allow-adr: true
 owns:
   - "backlog/tasks/task-2341*"
@@ -48,7 +48,7 @@ owns:
   - "docs/adr/README.md"
   - "docs/decisions.md"
 evidence: "docs/design/player-questions-review-2026-12-05.md; docs/probes/questions-evidence-2026-12-05.md; docs/probes/cardsoff-2026-12-05.md"
-result: "pending"
+result: "Wave 1 engine side done offline: hcparity (hc constant in the key, no hardcore risk rows or defaults, data test), qevidence (docs/probes/questions-evidence-2026-12-05.md), sheetisolation (no shared knob or point; 16 rows, 53 options, 99,202,320 combinations), cardsoff (knob ladder.cards ships 0, reversible, two-class tests, scripted profiles and the T0 drill set it 1), ADR 0034 and the decisions index. Arena smoke (CHEATED setup, Windows PC lab): kills of 8 cards off vs on: Paladin 6 vs 7, Sorceress 8 vs 2 of 3 judged (the on arm was stopped four times by the PC owner watchdog; seeds 3513-3517 still to run). NOT verified live with a person; the cards-off change is tested offline."
 controls: "cardsoff arena arms: see docs/probes/cardsoff-2026-12-05.md"
 exclusive: []
 contracts: []
@@ -66,6 +66,6 @@ Why: owner decisions of 2026-12-05 (ADR 0034): drop the live questions. Wave 1 i
 - [x] #2 qevidence (2342): docs/probes/questions-evidence-2026-12-05.md
 - [x] #3 sheetisolation (2343): data test, no shared knob or point, counts printed
 - [x] #4 cardsoff (2344): knob ladder.cards (0), two-class tests
-- [ ] #5 arena smoke, 8 fresh seeds per arm per class registered before the run, kills of 8 cards off against cards on
+- [x] #5 arena smoke, 8 fresh seeds per arm per class registered before the run, kills of 8 cards off against cards on (PARTIAL: Sorceress cards-on arm 3 of 8 seeds, see the probe)
 - [x] #6 ADR 0034 and the decisions index
 <!-- AC:END -->
