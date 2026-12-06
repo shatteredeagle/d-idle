@@ -489,6 +489,14 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 		{"bosspurse", plan.Gold && plan.BossPurse > 0, func(s *d2.Snapshot) bool { return t.needBossPurse(s, plan) }, func() error { return t.bossPurse(ctx, a, plan) }},
 		{"beltbuy", plan.Potions, t.needBelt, func() error { return t.buyBelt(ctx, a, &rep) }},
 		{"repair", plan.Repair, t.needRepair, func() error { return t.repair(ctx, a, &rep) }},
+		// right after the repair, before the shop spends the purse: the second merc revive of the visit (the first runs before
+		// the chores, cmd/d2bot mercTown); Kolbot's town order revives first and again after the repair (card mercchores)
+		{"mercrevive", plan.Revive != nil, func(s *d2.Snapshot) bool { return plan.Revive.ReviveDue(s) }, func() error {
+			if what := plan.Revive.ReviveNow(ctx); what != "" {
+				t.e.Log.Info("town chore mercrevive: " + what)
+			}
+			return nil
+		}},
 		// before shop: potions already in the pack go to the belt first, so the shop buys only the shortfall
 		{"belt", plan.Potions, t.NeedsBeltFill, func() error { _, err := t.FillBelt(ctx); return err }},
 		// before shop: the surplus is banked first, so the shop cannot spend it (BASICSFIX bankFirst)
@@ -569,6 +577,14 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 			return at(x.name) - at(y.name)
 		})
 	}
+	steps = afterRepair(steps, "mercrevive", func(x struct {
+		name    string
+		enabled bool
+		need    func(*d2.Snapshot) bool
+		run     func() error
+	}) string {
+		return x.name
+	})
 	for _, st := range steps {
 		if err := step(st.name, st.enabled, st.need, st.run); err != nil {
 			return rep, err
@@ -1054,4 +1070,21 @@ func (t *Town) markUnrepairable(before, after *d2.Snapshot) {
 		t.unrepairable[u.ID] = [2]int{pct, n}
 		t.e.Log.Info("repair: the smith left an item as it was", "item", t.nameOf(u), "durability", pct, "times", n)
 	}
+}
+
+// afterRepair moves the step named name right behind the "repair" step, whatever order the earlier rules (a requested repair,
+// the town.plan route) left: the merc revive must see the purse after the repair and before the shop. Without a repair step
+// the list is unchanged.
+func afterRepair[T any](steps []T, name string, nameOf func(T) string) []T {
+	from := slices.IndexFunc(steps, func(x T) bool { return nameOf(x) == name })
+	if from < 0 {
+		return steps
+	}
+	st := steps[from]
+	rest := slices.Delete(slices.Clone(steps), from, from+1)
+	ri := slices.IndexFunc(rest, func(x T) bool { return nameOf(x) == "repair" })
+	if ri < 0 {
+		return steps
+	}
+	return slices.Insert(rest, ri+1, st)
 }
