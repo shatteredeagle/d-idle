@@ -108,8 +108,29 @@
     7345,
     7346,
     7347
+   ],
+   "default_18_belt_hp1x4": [
+    7350,
+    7351,
+    7352,
+    7353,
+    7354,
+    7355,
+    7356,
+    7357
+   ],
+   "default_18_belt_hp2x4": [
+    7360,
+    7361,
+    7362,
+    7363,
+    7364,
+    7365,
+    7366,
+    7367
    ]
   },
-  "superseded_seeds": "12000 to 12149 were registered first and every run was BLOCKED at the prep save (hero name of 16 characters: the name is Pg + 8 letters + class letter + the last 5 seed digits, 15 characters at most): no run reached the boss, no outcome was seen, so none was cherry-picked; 4-digit seeds replace them (checked free in data/seeds and docs/probes)"
+  "superseded_seeds": "12000 to 12149 were registered first and every run was BLOCKED at the prep save (hero name of 16 characters: the name is Pg + 8 letters + class letter + the last 5 seed digits, 15 characters at most): no run reached the boss, no outcome was seen, so none was cherry-picked; 4-digit seeds replace them (checked free in data/seeds and docs/probes)",
+  "belt_arms": "registered 2026-12-05 after the first default_18 cell (2 of 8) and before any belt run: the arena belt hp1,hp1,mp1,mp1 gives a mana-free Barbarian two empty mana columns and only two healing columns (bot log: mana 2, 'needs 3 potions, have 0' at the boss, Minor Healing potions); arms: belt hp1,hp1,hp1,hp1 (seeds 7350) and hp2,hp2,hp2,hp2 (seeds 7360), same cell otherwise (clvl 18, default table)"
  }
 }
