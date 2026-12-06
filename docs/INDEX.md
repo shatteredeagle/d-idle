@@ -571,6 +571,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [friend-guide.md](friend-guide.md): d.idle friends pack: install guide (Linux) (status: BUILT offline (TASK-274, 2026-11-10); the install script was run once on the worker host in a scratch...)
 - [friendly.md](friendly.md): Friendly units (FRIENDLY)
 - [gear-policy.md](gear-policy.md): Gear policy: the player decides equipment (TASK gearplayer)
+- [gear-score-equip.md](gear-score-equip.md): Gear score equip (card slgear, opt-in experiment) (status: experiment, default off. Knob `leveler.gearScore` (0 default). Not a dark-launch row: it is an owner-run...)
 - [gear.md](gear.md): Gear and ammo model (agent GEAR, package `internal/gear`)
 - [gearsets.md](gearsets.md): Drag and drop onto the doll, and gear sets (TASK-380, gearsets)
 - [geninv.md](geninv.md): Run invariants and holdout seeds (card gen-invariants, 2026-10-31) (status: current. Code: `internal/d2dsoakstat/invariants.go`, `invreport.go`; spec: soak-gates (Per-seed...)
