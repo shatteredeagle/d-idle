@@ -604,3 +604,29 @@ func TestChainHomeIncludesTheTowerAndTheMonasteryRoute(t *testing.T) {
 		t.Error("the lair is no chain home")
 	}
 }
+
+// Card manaidle: an early caster with no mana potion swings the basic attack instead of waiting or backing off, whatever the pack
+// size; a mana potion, a higher level, the knob at 0 or an elite pack keep the old ladder. Two classes (Sorceress, Paladin).
+func TestAttackChoiceEarlyCasterSwings(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, c := range []struct {
+			name string
+			mod  func(*Input)
+			knob int
+			want AttackKind
+		}{
+			{"early, no mana potion, big pack", func(i *Input) { i.Level, i.Hostiles = 5, 6 }, 12, Melee},
+			{"early, mana potion held", func(i *Input) { i.Level, i.Hostiles, i.Belt.MP = 5, 6, 2 }, 12, Retreat},
+			{"clvl 12", func(i *Input) { i.Level, i.Hostiles = 12, 6 }, 12, Retreat},
+			{"knob off", func(i *Input) { i.Level, i.Hostiles = 5, 6 }, 0, Retreat},
+			{"early, elite pack", func(i *Input) { i.Level, i.Hostiles, i.PackDanger = 5, 6, 2 }, 12, Retreat},
+		} {
+			tu := DefaultTuning()
+			tu.IdleBasicClvl = c.knob
+			in := with(func(i *Input) { i.Class, i.Mana, i.Belt.MP = class, 1, 0; c.mod(i) })
+			if got := AttackChoice(in, tu); got.Kind != c.want {
+				t.Errorf("%v %s: got %v (%s), want %v", class, c.name, got.Kind, got.Reason, c.want)
+			}
+		}
+	}
+}

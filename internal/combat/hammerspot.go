@@ -11,7 +11,8 @@ import (
 // Hammer spirals outward from the hero, so a hero standing on a free cell a few subtiles from the target at a fixed
 // angle makes the spiral cross it; a walking target needs a farther spot because it closes in. The offsets are profile
 // data (Profile.HammerSpots), polar around the target: Dist subtiles at Deg degrees (0 = east, counter-clockwise on the
-// subtile grid). This file is the pure chooser; the fight loop does not call it yet (the cast aim stays the target, see
+// subtile grid). hammerSpot is the pure chooser; standSpot calls it from the fight for a row with Stand set (card palskills),
+// which walks to the spot before the cast, at most spotMovesMax times per target. The cast aim stays the target (see
 // stance.go: whether the clicked point of the hammer matters is the live look H1). U: the numbers are first guesses.
 
 // SpotOffset is one standing spot around the target.
@@ -27,8 +28,11 @@ type SpotRule struct {
 	Still   []SpotOffset `json:"still"`
 	Walking []SpotOffset `json:"walking"`
 	// BigExtra widens every spot by this many subtiles against a big target (a monster with a large collision size).
-	BigExtra int    `json:"bigExtra,omitempty"`
-	Source   string `json:"source"` // V, S or U first
+	BigExtra int `json:"bigExtra,omitempty"`
+	// Stand wires the row into the fight (standSpot): off = the chooser stays unused. Ships off until the arena pair
+	// of card palskills shows the spiral landing more (live look H1 is still open).
+	Stand  bool   `json:"stand,omitempty"`
+	Source string `json:"source"` // V, S or U first
 }
 
 func validateSpots(ps []Profile) error {
@@ -80,4 +84,50 @@ func hammerSpot(r *SpotRule, hero, target input.Point, walking, big bool, free f
 		}
 	}
 	return best, found
+}
+
+// monModeWalk is the monster walk mode (D2BS Constants, U).
+const monModeWalk = 2
+
+// spotMovesMax bounds the walks to a standing spot per target: the target keeps moving, so the spot is a few tries, not a chase.
+const spotMovesMax = 3
+
+// spotRuleFor is the profile's spot row of the skill (nil: none).
+func spotRuleFor(pr *Profile, name string) *SpotRule {
+	if pr == nil {
+		return nil
+	}
+	for i := range pr.HammerSpots {
+		if pr.HammerSpots[i].Name == name {
+			return &pr.HammerSpots[i]
+		}
+	}
+	return nil
+}
+
+// standSpot is the spot the hero should walk to before casting skill name at tg: ok false when the profile has no
+// wired row, the hero already stands on the ring of the row (within one subtile of an offset distance) or no spot is
+// free.
+func (f *Fighter) standSpot(pr *Profile, name string, me input.Point, tg Target) (input.Point, bool) {
+	r := spotRuleFor(pr, name)
+	if r == nil || !r.Stand {
+		return input.Point{}, false
+	}
+	target := input.Point{X: tg.Unit.X, Y: tg.Unit.Y}
+	walking := tg.Unit.Mode == monModeWalk
+	offs := r.Still
+	if walking {
+		offs = r.Walking
+	}
+	d := pdist(me, target)
+	for _, o := range offs {
+		want := float64(o.Dist)
+		if tg.Boss {
+			want += float64(r.BigExtra)
+		}
+		if d >= want-1 && d <= want+1 {
+			return input.Point{}, false
+		}
+	}
+	return hammerSpot(r, me, target, walking, tg.Boss, f.validApproach)
 }

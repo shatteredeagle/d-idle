@@ -84,7 +84,7 @@ func TestBarbarianVitalUpkeep(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if u := p.upkeepParams(); len(u.Vital) != 1 || u.Vital[0] != "Battle Orders" {
+	if u := p.upkeepParams(); len(u.Vital) != 2 || u.Vital[0] != "Battle Orders" || u.Vital[1] != "Shout" { // Shout since barbarianfull
 		t.Errorf("barbarian vital %v", u.Vital)
 	}
 	q, err := LookupProfile(d2.Paladin, "paladin")

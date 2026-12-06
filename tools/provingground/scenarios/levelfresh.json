@@ -1,0 +1,61 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "level.fresh-clvl18",
+   "title": "Fresh hero levels to clvl 18 through the campaign leveler, zero setup writes; the run ends itself at clvl 18 (leveler.farmSchedule off against on)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     1900,
+     1901,
+     1902,
+     1903,
+     1904,
+     1905
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 2400,
+    "wall_min": 600,
+    "stop_on": "level_at_least"
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d, town start, default knobs. Not CHEATED if no_writes holds. The farm schedule arm is the env knob D2SCEN_KNOBS=leveler.farmSchedule=0 or 1 (tools/provingground/levelfresh.sh).",
+   "notes": "Card levelfresh, measurement for card farmsched (TASK-2230, data/seeds/heldout.d/farmsched.json: seeds 1900 to 1907 registered before any run; this row uses 1900 to 1905). The run ends itself on the first minute line that reads clvl 18 (budget.stop_on level_at_least); result.leveling has min_to_target (game minutes of the lockstep clock), ticks_to_target, deaths and the first minute of every clvl. A run that hits the 2400 virtual minute cap is RED and censored (reached false): count it as 'not reached by 2400', never as a time. The default Paladin has an active level plan v3, so the schedule never changes it: its on and off arms are an A/A pair for the noise. Deaths is the bot's own deaths counter on the minute line.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "level_at_least",
+     "min": 18,
+     "why": "the measured event: clvl 18 reached by play (the run stops on the minute line that reads it)"
+    }
+   ]
+  }
+ ]
+}

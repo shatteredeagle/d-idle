@@ -611,6 +611,9 @@ func feedHub(ctx context.Context, hub *watch.Hub, o *watch.GoalsOrders, fun *wat
 func ladderEnv(l ladderOptions, t *env.Tuning) {
 	if l.on {
 		t.Ladder.Enabled = 1
+		if l.profile != "" {
+			t.Ladder.Cards = 1 // a scripted player exists to answer cards: the drills that use one need them open
+		}
 	}
 }
 

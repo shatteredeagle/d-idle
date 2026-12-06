@@ -307,3 +307,22 @@ func TestShouldHireRehire(t *testing.T) {
 		}
 	}
 }
+
+// Card mercwhen: knob merc.earlyHireLevel lets a paid Rogue through before Blood Raven from that clvl, for any class (not only the
+// mercEarlyRogue trait); 0 keeps the free-rogue wait. Two classes (Paladin, Sorceress).
+func TestEarlyHireLevel(t *testing.T) {
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		o := HireOffer{Class: ClassRogue, Aura: "Cold Arrow", Price: 100, Level: 5}
+		c := Ctx{Gold: 5000, Kit: 100, Difficulty: Normal, Act: 1, PlayerClass: class, Knobs: DefaultKnobs()}
+		c.EarlyRogue = false
+		for _, k := range []struct {
+			knob, lvl int
+			want      bool
+		}{{0, 9, false}, {8, 7, false}, {8, 8, true}, {8, 0, false}} {
+			c.Knobs.EarlyHireLevel, c.Level = k.knob, k.lvl
+			if got := ShouldHire(o, MercState{Known: true}, c).Do; got != k.want {
+				t.Errorf("%s knob %d clvl %d: hire %v, want %v", class, k.knob, k.lvl, got, k.want)
+			}
+		}
+	}
+}

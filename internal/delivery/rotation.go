@@ -25,6 +25,13 @@ type When struct {
 	CrowdKnob bool `json:"crowdKnob,omitempty"`
 	// TargetNotImmuneTo is an element the target must not be immune to ("" none); today the aura's own element.
 	TargetNotImmuneTo string `json:"targetNotImmuneTo,omitempty"`
+	// HeroManaBelowPct also wants a resting slot while mana is below this percent; MinCorpses wants that many corpses near
+	// the hero (Redemption, card palskills). Travel wants the aura only between fights (Vigor); WhenPoisoned only while
+	// the hero is poisoned (Cleansing).
+	HeroManaBelowPct int  `json:"heroManaBelowPct,omitempty"`
+	MinCorpses       int  `json:"minCorpses,omitempty"`
+	Travel           bool `json:"travel,omitempty"`
+	WhenPoisoned     bool `json:"whenPoisoned,omitempty"`
 }
 
 // Slot is one entry of a rotation.

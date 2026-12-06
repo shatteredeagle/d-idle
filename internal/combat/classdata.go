@@ -61,6 +61,16 @@ type AuraPref struct {
 	// NeedsCrowd marks an area aura that only pays against a pack (Holy Fire, 1.75 dps per monster at level 4 against
 	// Might's +40 percent on every swing): wanted only with combat.holyFireMinMonsters hostiles close.
 	NeedsCrowd bool `json:"needsCrowd"`
+	// RestManaPct > 0 also wants a resting aura while resting with mana below this percent (Redemption: Kolbot checks
+	// life or mana under 50 percent after a clear). MinCorpses > 0 wants at least that many corpses near the hero
+	// (Redemption needs bodies to feed on). Both only apply to a resting aura.
+	RestManaPct int `json:"restManaPct,omitempty"`
+	MinCorpses  int `json:"minCorpses,omitempty"`
+	// Travel marks the aura worn while walking between fights (Vigor: faster run, Kolbot Config.Vigor): wanted only with
+	// no target, not resting and no fight in the last auraHold. The next fight tick puts the fighting aura back.
+	Travel bool `json:"travel,omitempty"`
+	// WhenPoisoned wants the aura (Cleansing) while the hero is poisoned and no target is near.
+	WhenPoisoned bool `json:"whenPoisoned,omitempty"`
 }
 
 // Band is a level band of a profile: the first band that is reached and whose Requires skill is known wins.
@@ -131,6 +141,8 @@ type Profile struct {
 	// Recasts are the recast rows (recast.go): the shortest time between two casts of an attack skill; no row = the
 	// cooldown of skills.txt only.
 	Recasts []RecastRule `json:"recasts,omitempty"`
+	// SkillRows are the per-skill rows (skillrows.go): target filter, no-walk, hold-off from exploders, worn-item check, buff margin.
+	SkillRows []SkillRow `json:"skillRows,omitempty"`
 }
 
 // NecroParams is the upkeep data of a Necromancer profile; combat/necro.go holds no skill name.
@@ -351,6 +363,9 @@ func loadClassData() *classData {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateCorpseAims(pr.Profiles, classDB.skills); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
+		if err := validateSkillRows(pr.Profiles, classDB.skills); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateRecasts(pr.Profiles, classDB.skills); err != nil {

@@ -36,7 +36,7 @@ func TestContextKey(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "t0.retreat.drink|act=1,champbonus=none,diff=normal,drinklife=26-49,hc=hardcore,held=none,kit=THIN"
+	want := "t0.retreat.drink|act=1,champbonus=none,diff=normal,drinklife=26-49,hc=normal,held=none,kit=THIN"
 	if ctx.Key != want {
 		t.Fatalf("key = %s", ctx.Key)
 	}
@@ -49,10 +49,10 @@ func TestContextKey(t *testing.T) {
 	if c2, _ := c.Build("t0.retreat.drink", o2, 1, nil); c2.Key != want {
 		t.Fatal("same band must give the same key")
 	}
-	// hc is always part of the key: softcore and hardcore never share a streak
+	// softcore and hardcore share the key (owner rule 2026-12-05; hc is a constant in the key)
 	o3 := o.with(map[string]string{"hc": "normal"}, nil)
-	if c3, _ := c.Build("t0.retreat.drink", o3, 1, nil); c3.Key == want {
-		t.Fatal("hc missing from the key")
+	if c3, _ := c.Build("t0.retreat.drink", o3, 1, nil); c3.Key != want {
+		t.Fatal("hc must not change the key")
 	}
 }
 

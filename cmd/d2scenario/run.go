@@ -506,6 +506,13 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		kw = newKillWatch(trace, newKillStop(boss.Code, s.Budget.StopGrace()), stopBot)
 		kw.Start()
 	}
+	var cs *clvlStop
+	if s.Budget.StopOn == scenario.StopOnLevel {
+		la, _ := s.LevelAssert()
+		cs = newClvlStop(la.Min)
+		kw = newKillWatch(trace, cs, stopBot)
+		kw.Start()
+	}
 	refused, taps, tapsAt, berr := runBot(bctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
 	stoppedAt := ""
 	if sw != nil {
@@ -559,7 +566,13 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		lb, _ := os.ReadFile(trace)
 		res.VirtualMin = lastVirtualMin(lb)
 	}
-	if s.Budget.StopOn != "" || seeded.Entry != nil {
+	if cs != nil { // a level stop: the minutes come from the bot's own clock at the minute line that read the level, never the cap
+		res.Leveling = cs.record()
+		if cs.didFire() {
+			res.VirtualMin = res.Leveling.MinToTarget
+		}
+	}
+	if s.Budget.StopOn == scenario.StopOnBossKilled || seeded.Entry != nil {
 		res.Official = &scenario.OfficialRecord{Entry: seeded.Entry}
 		if bossStopped {
 			res.Official.StoppedOn = fmt.Sprintf("%s + %d s", s.Budget.StopOn, s.Budget.StopGrace())
