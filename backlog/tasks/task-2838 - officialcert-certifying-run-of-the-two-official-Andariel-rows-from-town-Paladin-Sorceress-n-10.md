@@ -15,10 +15,10 @@ card: "officialcert"
 no_milestone: "follow-up of officialtown (TASK-2655)"
 branch: agent/officialcert
 lane: next
-verified: U
+verified: live
 controls: "none: a measurement, no A/B"
 evidence: "docs/probes/official-cert-2026-12-06.md"
-result: "Seeds 9810-9819 (Paladin) and 9820-9829 (Sorceress) registered before any run. Certifying run in progress; not yet verified live."
+result: "OFFICIAL, runner-judged, from a clean Mac clone at origin/main 86d9f8d2f (engine d7e6d7769, no override): Paladin 9 of 10 GREEN (seeds 9810-9819, RED 9818), Sorceress 10 of 10 GREEN (9820-9829), writes after start 0, one attempt per seed; both meet 8 of 10. Verified live on the M4 Mac lab. Setup is setup-equipped (CHEATED/IMPOSSIBLE): kit-solid, not earned."
 owns:
   - "data/seeds/heldout.d/officialcert.json"
   - "docs/probes/official-cert-2026-12-06.md"
@@ -36,4 +36,5 @@ Why: officialtown's runs were EXPLORATORY (no git in the Mac tree). Done when: 1
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 fresh seeds registered in data/seeds/heldout.d/officialcert.json before any run
+- [x] #2 both classes run n = 10 from a clean checkout on main, label OFFICIAL, results recorded in docs/probes/official-cert-2026-12-06.md
 <!-- AC:END -->
