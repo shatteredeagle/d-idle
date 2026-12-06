@@ -429,7 +429,7 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 			return errNoBeltColumn
 		}
 		if kind == PotionHealing || kind == PotionRejuv {
-			if pct(snap.Player.Life, snap.Player.MaxLife) < f.tune().DrinkRejuvPct {
+			if pct(snap.Player.Life, snap.Player.MaxLife) < packDrinkLine(f.tune()) {
 				return f.drinkFromPack(ctx, snap, kind)
 			}
 		}

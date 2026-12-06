@@ -1,0 +1,62 @@
+{
+ "potsupply_barbarian": {
+  "key": "potsupply",
+  "decided": "2026-12-06 (coordinator brief, card potsupply)",
+  "registered_before_any_run": true,
+  "claim": "combat.packDrinkPct 55 (new) vs 0 (old window, under drinkRejuvPct 35): Barbarian clvl 22 Andariel from town (kit auto, Rogue merc, retreat on, belt hp1,hp1,mp1,mp1, 45 virtual minutes), chickens and kills of 8; Paladin clvl 18 sanity cell",
+  "arms": "A knob 0 on seeds 2400-2407; B default on the same seeds 2400-2407; A2 (A/A control) knob 0 on seeds 2408-2415; Paladin: A and B on 2416-2423",
+  "seeds": {
+   "barb22_A": [
+    2400,
+    2401,
+    2402,
+    2403,
+    2404,
+    2405,
+    2406,
+    2407
+   ],
+   "barb22_B": [
+    2400,
+    2401,
+    2402,
+    2403,
+    2404,
+    2405,
+    2406,
+    2407
+   ],
+   "barb22_AA": [
+    2408,
+    2409,
+    2410,
+    2411,
+    2412,
+    2413,
+    2414,
+    2415
+   ],
+   "pal18_A": [
+    2416,
+    2417,
+    2418,
+    2419,
+    2420,
+    2421,
+    2422,
+    2423
+   ],
+   "pal18_B": [
+    2416,
+    2417,
+    2418,
+    2419,
+    2420,
+    2421,
+    2422,
+    2423
+   ]
+  },
+  "judge": "runner boss_killed, chicken lines in the bot log, writes after start 0; setup CHEATED, mechanics only"
+ }
+}
