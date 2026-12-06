@@ -74,6 +74,8 @@ type Result struct {
 	WornDiff    []string   `json:"worn_diff,omitempty"`
 	WornStartOK *bool      `json:"worn_start_ok,omitempty"`
 	WornEndOK   *bool      `json:"worn_end_ok,omitempty"`
+	// Basis is what the runner knew for the display label (run labels, runlabel.go); nil on older results.
+	Basis *RunBasis `json:"label_basis,omitempty"`
 	// Faults says which fault set ran and what it injected (nil: no fault proxy).
 	Faults *FaultReport `json:"faults,omitempty"`
 }
@@ -116,7 +118,7 @@ func Report(w io.Writer, rs []Result) {
 	sorted := append([]Result(nil), rs...)
 	sort.SliceStable(sorted, func(i, j int) bool { return sorted[i].Key() < sorted[j].Key() })
 	counts := map[string]int{}
-	fmt.Fprintf(w, "%-8s %-34s %-10s %5s  %s\n", "STATUS", "SCENARIO", "CLASS/SEED", "VMIN", "DETAIL")
+	fmt.Fprintf(w, "%-8s %-34s %-10s %5s  %-16s %s\n", "STATUS", "SCENARIO", "CLASS/SEED", "VMIN", "LABEL", "DETAIL")
 	for _, r := range sorted {
 		counts[r.Status]++
 		cs := "-"
@@ -127,7 +129,7 @@ func Report(w io.Writer, rs []Result) {
 		if len(r.Tags) > 0 && r.Tags[0] == "CHEATED" {
 			detail += " [CHEATED setup]"
 		}
-		fmt.Fprintf(w, "%-8s %-34s %-10s %5.1f  %s\n", r.Status, r.ID, cs, r.VirtualMin, strings.TrimSpace(detail))
+		fmt.Fprintf(w, "%-8s %-34s %-10s %5.1f  %-16s %s\n", r.Status, r.ID, cs, r.VirtualMin, DisplayLabel(r), strings.TrimSpace(detail))
 	}
 	fmt.Fprintf(w, "\nGREEN %d  RED %d  BLOCKED %d  PENDING %d\n", counts[Green], counts[Red], counts[Blocked], counts[Pending])
 	if counts[Void] > 0 {

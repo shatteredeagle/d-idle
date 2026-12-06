@@ -248,6 +248,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a82ba715b 12-06 17:50 `Merge agent/slbuilds: Merge branch 'main' into runlabels` (slbuilds)
+- 4611051d9 12-06 17:49 `Merge branch 'main' into runlabels` (-)
 - 2ba357eaa 12-06 16:51 `Merge agent/potionloop2: potionloop2: gofmt` (potionloop2)
 - b96856fb9 12-06 15:15 `Merge agent/slbuilds: Merge branch 'main' into potionloop` (slbuilds)
 - 82000b193 12-06 15:14 `Merge branch 'main' into potionloop` (-)
@@ -256,6 +258,4 @@
 - f3ec59d7a 12-06 13:32 `Merge origin/main into slgear2` (-)
 - dc87cfbc6 12-06 11:30 `Merge agent/officialtool: Merge branch 'main' into officialtool` (officialtool)
 - e9dec3997 12-06 11:28 `Merge branch 'main' into officialtool` (-)
-- 44d5bc5c4 12-06 11:26 `Merge agent/officialcert: Merge branch 'main' into officialcert` (officialcert)
-- 9e5d0fccc 12-06 11:26 `Merge agent/fidissues: Merge branch 'main' into fidissues` (fidissues)
 <!-- statusgen:end -->
