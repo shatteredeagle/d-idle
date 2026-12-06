@@ -28,6 +28,7 @@ def main(pop, monstats):
         if flags:
             flagged[lid][(ids.get(cls, cls), flags)] += 1
     pooled = collections.Counter()
+    units = collections.Counter()
     for lid in sorted(per):
         n = len(seeds[lid])
         tot = collections.Counter()
@@ -37,12 +38,16 @@ def main(pop, monstats):
         for c, k in tot.most_common():
             print(f"    {c:16s} {k / n:6.2f}")
             pooled[c] += k / n
+            units[c] += k
         if flagged[lid]:
             print("    flagged (class, flags): " + ", ".join(f"{c} {f}: {k / n:.2f}" for (c, f), k in flagged[lid].most_common(8)))
     tot = sum(pooled.values())
     print("pooled over the five levels (equal level weight not applied: unit counts summed):")
     for c, k in pooled.most_common():
         print(f"    {c:16s} {100 * k / tot:5.1f} %")
+    print("units over all seeds and levels:")
+    for c, k in units.most_common():
+        print(f"    {c:16s} {k}")
 
 
 if __name__ == "__main__":
