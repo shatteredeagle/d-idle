@@ -222,3 +222,122 @@ func TestAntidoteDrunkFromPack(t *testing.T) {
 		}
 	}
 }
+
+// refillGame fakes a pack of healing potions in one row: a shift-left click on a potion cell while the panel is open moves
+// that potion into the belt (up to beltRoom), a right click drinks it.
+type refillGame struct {
+	*sim
+	open     bool
+	ids      []uint32
+	beltRoom int
+	shifts   int
+	rights   int
+	cells    map[input.Screen]uint32
+}
+
+func (g *refillGame) Key(name string) error {
+	if name == "i" {
+		g.open = !g.open
+	}
+	return nil
+}
+func (g *refillGame) CloseAll() error          { g.open = false; return nil }
+func (g *refillGame) MoveMouse(x, y int) error { return nil }
+func (g *refillGame) Click(b input.Button, x, y int, m ...input.Mod) error {
+	id, ok := g.cells[input.Screen{X: x, Y: y}]
+	if !g.open || !ok {
+		return nil
+	}
+	for i, p := range g.ids {
+		if p != id {
+			continue
+		}
+		switch {
+		case b == input.Left && len(m) == 1 && m[0] == input.ModShift:
+			g.shifts++
+			if g.beltRoom > 0 {
+				g.beltRoom--
+				g.ids = append(g.ids[:i], g.ids[i+1:]...)
+				g.sim.stock(itHP1, 0, 1)
+			}
+		case b == input.Right:
+			g.rights++
+			g.ids = append(g.ids[:i], g.ids[i+1:]...)
+			g.sim.life = g.sim.maxL
+		}
+		return nil
+	}
+	return nil
+}
+func (g *refillGame) snap() (*d2.Snapshot, error) {
+	s, _ := g.sim.snapshot()
+	if g.open {
+		s.UI[d2.UIInventory] = 1
+	}
+	s.Screen = d2.Point{X: 800, Y: 600}
+	var keep []d2.Unit
+	for _, u := range s.Inventory.Items {
+		if u.Class != itTSC && u.Class != itTome {
+			keep = append(keep, u)
+		}
+	}
+	s.Inventory.Items = keep
+	for _, id := range g.ids {
+		s.Inventory.Items = append(s.Inventory.Items, d2.Unit{Type: d2.TypeItem, Class: itHP1, ID: id, Item: &d2.Item{Where: d2.ContInventory, GX: int(id) - 90, GY: 1}})
+	}
+	return s, nil
+}
+
+func newRefillHarness(t *testing.T, class d2.Class, packN, beltRoom int) (*harness, *refillGame) {
+	h := newHarness(t)
+	h.s.class = class
+	g := &refillGame{sim: h.s, beltRoom: beltRoom, cells: map[input.Screen]uint32{}}
+	grid := panel.Grid{Name: "inventory", Cols: 10, Rows: 4, Left: 497, Top: 375, CellW: 29, CellH: 29}
+	for i := 0; i < packN; i++ {
+		id := uint32(90 + i)
+		g.ids = append(g.ids, id)
+		g.cells[input.Screen{X: grid.Left + i*29 + 14, Y: grid.Top + 29 + 14}] = id
+	}
+	h.f.e.In = g
+	h.f.snapFn = g.snap
+	h.f.gridFn = func(*d2.Snapshot) (panel.Grid, error) { return grid, nil }
+	h.f.Portal = nil
+	h.s.life = 40
+	h.s.addMon(10, clsFallen, 104, 100, 500, 0, 0)
+	return h, g
+}
+
+// Card potgrade: an empty healing belt and a pack of five potions: one panel visit shift-clicks combat.fightRefillN (4) of
+// them into the belt and drinks nothing; the next tick drinks from the belt. Amazon and Sorceress.
+func TestFightRefillMovesSeveral(t *testing.T) {
+	for _, class := range []d2.Class{d2.Amazon, d2.Sorceress} {
+		h, g := newRefillHarness(t, class, 5, 9)
+		snap, _ := g.snap()
+		if a := h.f.Safety(snap); a != DrinkLife {
+			t.Fatalf("class %v: safety %v", class, a)
+		}
+		if err := h.f.Act(t.Context(), DrinkLife); err != nil {
+			t.Fatalf("class %v: %v", class, err)
+		}
+		if g.shifts != 4 || g.rights != 0 || len(g.ids) != 1 || g.open {
+			t.Errorf("class %v: shifts %d rights %d pack %d open %v", class, g.shifts, g.rights, len(g.ids), g.open)
+		}
+		snap, _ = g.snap()
+		if err := h.f.Act(t.Context(), DrinkLife); err != nil || g.rights != 0 || g.sim.life != 40 && g.sim.life == g.sim.maxL {
+			t.Errorf("class %v: belt drink err %v rights %d", class, err, g.rights)
+		}
+	}
+}
+
+// A full belt moves nothing: the visit falls back to drinking one from the pack. Knob 0 keeps the old single drink.
+func TestFightRefillFallbacks(t *testing.T) {
+	h, g := newRefillHarness(t, d2.Amazon, 3, 0)
+	if err := h.f.Act(t.Context(), DrinkLife); err != nil || g.shifts != 1 || g.rights != 1 {
+		t.Errorf("full belt: err %v shifts %d rights %d", err, g.shifts, g.rights)
+	}
+	h2, g2 := newRefillHarness(t, d2.Sorceress, 3, 9)
+	h2.f.e.Tune.Combat.FightRefillN = 0
+	if err := h2.f.Act(t.Context(), DrinkLife); err != nil || g2.shifts != 0 || g2.rights != 1 {
+		t.Errorf("knob 0: err %v shifts %d rights %d", err, g2.shifts, g2.rights)
+	}
+}

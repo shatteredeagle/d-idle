@@ -10,6 +10,7 @@ import (
 	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/input"
+	"d2lod-bot/internal/town/panel"
 )
 
 // Pack drink (docs/beltfix.md): the belt holds no healing or rejuvenation potion, life is under combat.drinkRejuvPct and the
@@ -95,6 +96,10 @@ func (f *Fighter) drinkFromPack(ctx context.Context, snap *d2.Snapshot, kind Pot
 		}
 	}
 	defer f.e.In.CloseAll()
+	if n := f.refillBelt(ctx, snap, grid, kind); n > 0 {
+		f.info("potion: in-fight belt refill", "kind", kind.String(), "moved", n, "life", snap.Player.Life, "max", snap.Player.MaxLife)
+		return nil // the belt drinks by hotkey on the next tick
+	}
 	w, h := f.itemSize(it.Class)
 	c := grid.ItemCenter(it.Item.GX, it.Item.GY, w, h)
 	if err := f.e.In.MoveMouse(c.X, c.Y); err != nil {
@@ -136,4 +141,61 @@ func packHas(s *d2.Snapshot, id uint32) bool {
 		}
 	}
 	return false
+}
+
+// packPotionCount is how many pack potions of the kind the snapshot holds.
+func (f *Fighter) packPotionCount(snap *d2.Snapshot, kind PotionKind) int {
+	n := 0
+	for i := range snap.Inventory.Items {
+		u := &snap.Inventory.Items[i]
+		if u.Item != nil && u.Item.Where == d2.ContInventory && f.cat.Item(u.Class).Potion == kind {
+			n++
+		}
+	}
+	return n
+}
+
+// refillBelt moves up to combat.fightRefillN pack potions of the kind into the belt with shift-clicks in the one open
+// panel visit (card potgrade): the belt then drinks by hotkey, where each pack drink costs a visit. It stops at the first
+// click that moves nothing (belt full for the kind; S: docs/research/belt-trace.md) and reports how many moved. The
+// panel is open when it runs; it returns 0 (nothing done, caller drinks one) with fewer than two potions in the pack.
+func (f *Fighter) refillBelt(ctx context.Context, snap *d2.Snapshot, grid panel.Grid, kind PotionKind) int {
+	max := f.tune().FightRefillN
+	if max <= 0 || f.packPotionCount(snap, kind) < 2 {
+		return 0
+	}
+	moved := 0
+	cur := snap
+	for moved < max {
+		it := f.packPotion(cur, kind)
+		if it == nil || (moved > 0 && f.packPotionCount(cur, kind) < 1) {
+			break
+		}
+		w, h := f.itemSize(it.Class)
+		c := grid.ItemCenter(it.Item.GX, it.Item.GY, w, h)
+		if f.e.In.MoveMouse(c.X, c.Y) != nil || f.sleep(ctx, 60*time.Millisecond) != nil {
+			break
+		}
+		if f.e.In.Click(input.Left, c.X, c.Y, input.ModShift) != nil {
+			break
+		}
+		ok := false
+		for i := 0; i < 3 && !ok; i++ {
+			if f.sleep(ctx, 100*time.Millisecond) != nil {
+				return moved
+			}
+			s, e := f.snapFn()
+			if e != nil || s == nil || s.Inventory == nil {
+				continue
+			}
+			if !packHas(s, it.ID) {
+				ok, cur = true, s
+			}
+		}
+		if !ok {
+			break
+		}
+		moved++
+	}
+	return moved
 }
