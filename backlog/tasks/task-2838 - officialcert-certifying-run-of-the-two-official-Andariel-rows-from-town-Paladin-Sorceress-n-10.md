@@ -1,10 +1,13 @@
 ---
 id: TASK-2838
-title: 'officialcert: certifying run of the two official Andariel rows from town (Paladin, Sorceress, n = 10)'
-status: Queued
+title: >-
+  officialcert: certifying run of the two official Andariel rows from town
+  (Paladin, Sorceress, n = 10)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T15:52:00Z'
+updated_date: '2026-12-06T16:41:00Z'
 labels:
   - bot
   - d2d-measure
@@ -25,7 +28,6 @@ owns:
   - "docs/probes/official-cert-2026-12-06/"
 exclusive: []
 contracts: []
-updated_date: '2026-12-06 16:25'
 ---
 
 ## Description
