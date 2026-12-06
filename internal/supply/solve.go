@@ -37,6 +37,7 @@ type PlanLine struct {
 	Have, Min, Target, Buy int
 	Cost                   int
 	Status                 string // ok, buy, short, dropped, clamped
+	Clamped                bool   // the min was cut to the carry limit (Status may have moved on to buy or short)
 	Why                    string
 }
 
@@ -68,17 +69,17 @@ func Solve(n Need, c Count, p Prices, pol Policy, saleEstimate int) Plan {
 	for _, name := range names {
 		l := Line(name)
 		q := n.Lines[l]
-		st := "ok"
+		st, clamped := "ok", false
 		if q.Max > 0 && (q.Min > q.Max || q.Target > q.Max) {
 			q.Min, q.Target = min(q.Min, q.Max), min(q.Target, q.Max)
-			st = "clamped" // an impossible need is lowered to what the hero can carry (data error, no guard waits on it)
+			st, clamped = "clamped", true // an impossible need is lowered to what the hero can carry (data error, no guard waits on it)
 		}
 		have := c.Have(l)
 		if l == GoldCarry {
 			have = 0 // gold the excursion keeps is reserved, not carried: it consumes budget at its priority
 		}
 		idx[l] = len(pl.Lines)
-		pl.Lines = append(pl.Lines, PlanLine{Line: l, Have: have, Min: q.Min, Target: q.Target, Status: st, Why: q.MinWhy})
+		pl.Lines = append(pl.Lines, PlanLine{Line: l, Have: have, Min: q.Min, Target: q.Target, Status: st, Clamped: clamped, Why: q.MinWhy})
 	}
 	left := pl.Budget
 	for _, step := range order {
@@ -182,6 +183,17 @@ func (p Plan) MinOf(l Line) int {
 		}
 	}
 	return 0
+}
+
+// ClampedLine reports whether the min of a line was cut to what the hero can carry (PlanLine.Clamped): the floor then
+// equals the carry limit, so a single drink puts the hero under it.
+func (p Plan) ClampedLine(l Line) bool {
+	for _, ln := range p.Lines {
+		if ln.Line == l {
+			return ln.Clamped
+		}
+	}
+	return false
 }
 
 // Why is the sentence a guard says when the plan cannot close a min line with the gold the hero owns, "" when it can

@@ -248,7 +248,7 @@ func kitWhyFor(w World, healing, mana int) string { return kitWhyAt(w, healing, 
 func kitWhyAt(w World, healing, mana int, mid bool) string {
 	portals := routePortals
 	if k := w.KitPlan; k != nil { // the plan's minima, clamped to what the hero can carry (an impossible line never blocks)
-		healing, mana, portals = k.Healing, k.Mana, k.Portals
+		healing, mana, portals = max(k.Healing-k.HealingSlack, 1), k.Mana, k.Portals
 	}
 	if mid {
 		healing, mana = max(1, healing/2), mana/2
