@@ -1,0 +1,114 @@
+{
+ "barbarian_andariel": {
+  "decided": "2026-12-05 (owner: Barbarian full treatment, card barbarianfull 2410)",
+  "registered_before_any_run": true,
+  "claim": "Barbarian Andariel from town, crowd, dressed kit (data/gearTiers/barbarian.json, SETUP-EQUIPPED), Rogue merc, staged retreat on, Normal, 45 virtual minutes, runner judged, writes after start 0: kills of 8 per cell at clvl 14, 16, 18, 20, 22; build comparison at clvl 18; A/A on the default at clvl 18",
+  "builds": {
+   "default": "barbarian_melee_normal30",
+   "frenzy": "barbarian_frenzy_guide",
+   "warcry": "barbarian_warcry_endgame90"
+  },
+  "seeds": {
+   "default_14": [
+    12000,
+    12001,
+    12002,
+    12003,
+    12004,
+    12005,
+    12006,
+    12007
+   ],
+   "default_16": [
+    12010,
+    12011,
+    12012,
+    12013,
+    12014,
+    12015,
+    12016,
+    12017
+   ],
+   "default_18": [
+    12020,
+    12021,
+    12022,
+    12023,
+    12024,
+    12025,
+    12026,
+    12027
+   ],
+   "default_20": [
+    12030,
+    12031,
+    12032,
+    12033,
+    12034,
+    12035,
+    12036,
+    12037
+   ],
+   "default_22": [
+    12040,
+    12041,
+    12042,
+    12043,
+    12044,
+    12045,
+    12046,
+    12047
+   ],
+   "frenzy_18": [
+    12100,
+    12101,
+    12102,
+    12103,
+    12104,
+    12105,
+    12106,
+    12107
+   ],
+   "warcry_18": [
+    12110,
+    12111,
+    12112,
+    12113,
+    12114,
+    12115,
+    12116,
+    12117
+   ],
+   "default_18_aa": [
+    12120,
+    12121,
+    12122,
+    12123,
+    12124,
+    12125,
+    12126,
+    12127
+   ],
+   "default_20_noretreat": [
+    12130,
+    12131,
+    12132,
+    12133,
+    12134,
+    12135,
+    12136,
+    12137
+   ],
+   "default_22_after": [
+    12140,
+    12141,
+    12142,
+    12143,
+    12144,
+    12145,
+    12146,
+    12147
+   ]
+  }
+ }
+}
