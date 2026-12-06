@@ -26,9 +26,9 @@ func TestResourceKnobsRegistered(t *testing.T) {
 			t.Errorf("%s: field default %v, knob default %v", k.Key, v, k.Default)
 		}
 	}
-	// 55 before the kit gate; kitGateLevel, kitMinHP, kitMinMP and kitTripCap added 4; recoveryStall* added 3; beltPlan and beltCol1..4 added 5; gearDecisions added 1; skillCapPerLevel retired (-1); packBufferPct, packBufferGold, packBufferKeepCells, packBufferLowPct added 4.
-	if n != 75 {
-		t.Fatalf("%d resource knobs registered, want 75", n)
+	// 55 before the kit gate; kitGateLevel, kitMinHP, kitMinMP and kitTripCap added 4; recoveryStall* added 3; beltPlan and beltCol1..4 added 5; gearDecisions added 1; skillCapPerLevel retired (-1); packBufferPct, packBufferGold, packBufferKeepCells, packBufferLowPct added 4; idleBasicClvl added 1 (card manaidle).
+	if n != 76 {
+		t.Fatalf("%d resource knobs registered, want 76", n)
 	}
 }
 

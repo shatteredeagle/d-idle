@@ -35,6 +35,7 @@ owns:
   - "internal/env/tuning_resource.go"
   - "cmd/d2bot/boss.go"
   - "cmd/d2bot/bossstage.go"
+  - "cmd/d2bot/resource_test.go"
   - "data/darklaunch/merc.earlyHireLevel.json"
   - "data/seeds/heldout.d/stage2.json"
   - "docs/knobs.md"
