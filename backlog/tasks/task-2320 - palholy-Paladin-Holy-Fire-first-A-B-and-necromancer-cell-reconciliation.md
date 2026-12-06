@@ -17,6 +17,7 @@ branch: agent/palholy
 lane: next
 verified: U
 owns:
+  - "internal/combat/testdata/tablerotations.golden.txt"
   - "internal/plandata/build-paladin_holyfire_first.json"
   - "internal/plandata/build-catalog.json"
   - "data/seeds/heldout.d/palholy.json"
