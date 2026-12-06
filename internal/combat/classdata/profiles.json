@@ -246,6 +246,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "hammerSpots": [
     {
      "name": "Blessed Hammer",
@@ -368,6 +374,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "hammerSpots": [
     {
      "name": "Blessed Hammer",
@@ -1723,6 +1735,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "hammerSpots": [
     {
      "name": "Blessed Hammer",
@@ -1835,6 +1853,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "hammerSpots": [
     {
      "name": "Blessed Hammer",
@@ -2673,6 +2697,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "build": "zealer",
    "bands": [
     {
@@ -2684,6 +2714,9 @@
       "Attack"
      ],
      "aura": [
+      {"name": "Cleansing", "whenPoisoned": true},
+      {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+      {"name": "Vigor", "travel": true},
       {
        "name": "Fanaticism"
       },
@@ -2707,6 +2740,9 @@
       "Attack"
      ],
      "aura": [
+      {"name": "Cleansing", "whenPoisoned": true},
+      {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+      {"name": "Vigor", "travel": true},
       {
        "name": "Fanaticism"
       },
@@ -2744,10 +2780,9 @@
     "Sacrifice"
    ],
    "aura": [
-    {
-     "name": "Redemption",
-     "restLifePct": 50
-    },
+    {"name": "Cleansing", "whenPoisoned": true},
+    {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+    {"name": "Vigor", "travel": true},
     {
      "name": "Prayer",
      "restLifePct": 70,
