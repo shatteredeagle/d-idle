@@ -24,6 +24,33 @@ func approachPoint(from, target input.Point, want float64) input.Point {
 	}
 }
 
+// approachAngles are the turns tried, in degrees around the target, when the straight approach point is unusable.
+var approachAngles = []float64{0, 25, -25, 50, -50, 80, -80}
+
+// approachPointClear is approachPoint, turned around the target by approachAngles until bad (a point in a cave mouth's
+// trigger area) is false. When every turn is bad it returns the straight point and false: the caller keeps its old
+// behaviour. Needed because a ranged or caster hero approaching a far boss stepped 9 subtiles at a time along the straight
+// line and gave up after 12 skipped steps when the line crossed a mouth (V necrosolid, Andariel's level, 4 of 24 runs).
+func approachPointClear(from, target input.Point, want float64, bad func(input.Point) bool) (input.Point, bool) {
+	straight := approachPoint(from, target, want)
+	if bad == nil || !bad(straight) {
+		return straight, true
+	}
+	d := pdist(from, target)
+	if d < 0.5 {
+		return straight, false
+	}
+	base := math.Atan2(float64(from.Y-target.Y), float64(from.X-target.X))
+	for _, deg := range approachAngles[1:] {
+		a := base + deg*math.Pi/180
+		q := input.Point{X: target.X + int(math.Round(want*math.Cos(a))), Y: target.Y + int(math.Round(want*math.Sin(a)))}
+		if !bad(q) {
+			return q, true
+		}
+	}
+	return straight, false
+}
+
 var retreatAngles = []float64{0, 30, -30, 60, -60, 90, -90, 120, -120, 180}
 
 // awayPoint finds a point about step subtiles from the player that keeps farther from every threat than the player
