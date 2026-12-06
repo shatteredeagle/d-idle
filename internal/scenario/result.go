@@ -170,7 +170,8 @@ func WriteJSON(w io.Writer, rs []Result) error {
 type LevelingRecord struct {
 	Target      int     `json:"target"`
 	Reached     bool    `json:"reached"`
-	MinToTarget float64 `json:"min_to_target"`
+	MinToTarget float64 `json:"min_to_target"` // game minutes: the count of the bot's minute lines up to the one that read the level
+	PaceMin     float64 `json:"pace_min"`      // the last pace line before it, game minutes (cross-check; a pace line is 15 to 20 game minutes apart)
 	TicksTo     int64   `json:"ticks_to_target"`
 	ClvlEnd     int     `json:"clvl_end"`
 	Deaths      int     `json:"deaths"`

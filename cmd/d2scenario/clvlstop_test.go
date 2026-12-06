@@ -24,14 +24,14 @@ func minute(clvl, deaths int) string {
 
 func TestClvlStopFiresOnTarget(t *testing.T) {
 	k := newClvlStop(3)
-	if feedAll(k, pace(10, 100), minute(1, 0), pace(20, 200), minute(2, 0), `not json`, `{"msg":"other"}`) {
+	if feedAll(k, pace(10, 100), minute(1, 0), pace(20, 200), minute(2, 0), minute(2, 0), `not json`, `{"msg":"other"}`) {
 		t.Fatal("fired below the target")
 	}
 	if !feedAll(k, pace(31, 310), minute(3, 1)) || !k.didFire() {
 		t.Fatal("did not fire at the target")
 	}
 	r := k.record()
-	if !r.Reached || r.MinToTarget != 31 || r.TicksTo != 310 || r.Deaths != 1 || r.ClvlAtMin[2] != 20 || r.ClvlEnd != 3 {
+	if !r.Reached || r.MinToTarget != 4 || r.PaceMin != 31 || r.TicksTo != 310 || r.Deaths != 1 || r.ClvlAtMin[2] != 2 || r.ClvlEnd != 3 {
 		t.Fatalf("%+v", r)
 	}
 	if k.Feed([]byte(minute(4, 9)), time.Time{}) || k.record().ClvlEnd != 3 {

@@ -8,13 +8,14 @@ import (
 )
 
 // clvlStop is the stopper of a row with budget.stop_on level_at_least (card levelfresh). It reads the bot's own log: the
-// "pace" lines give the virtual clock and the lockstep ticks, the "minute" lines give clvl and deaths. The run ends on the
-// first minute line at or above the target; the record keeps the pace line before it (a pace line comes every few wall
-// seconds, so the resolution is a fraction of a game minute).
+// "minute" lines (one per game minute on the lockstep clock, V run 20261205-230923: 58 lines in about 60 game minutes) give
+// the game minute count, clvl and deaths; the "pace" lines (one per wall minute, so 15 to 20 game minutes apart) give the
+// lockstep ticks and a cross-check clock. The run ends on the first minute line at or above the target.
 type clvlStop struct {
 	target  int
 	rec     scenario.LevelingRecord
 	vtNs    int64
+	minutes int
 	ticks   int64
 	fired   bool
 	pending bool
@@ -45,7 +46,9 @@ func (k *clvlStop) Feed(line []byte, _ time.Time) bool {
 		if l.Clvl <= 0 {
 			return false
 		}
-		min := float64(k.vtNs) / 6e10
+		k.minutes++
+		min := float64(k.minutes)
+		k.rec.PaceMin = float64(k.vtNs) / 6e10
 		if _, ok := k.rec.ClvlAtMin[l.Clvl]; !ok {
 			k.rec.ClvlAtMin[l.Clvl] = min
 		}
