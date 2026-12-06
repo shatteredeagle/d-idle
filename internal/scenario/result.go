@@ -32,6 +32,8 @@ type Result struct {
 	Cause string `json:"cause,omitempty"`
 	// Official is set for a certification row (official.go): label, runner verdict, hashes, seed register, host and clock.
 	Official *OfficialRecord `json:"official,omitempty"`
+	// Leveling is set for a row with budget.stop_on level_at_least (card levelfresh).
+	Leveling *LevelingRecord `json:"leveling,omitempty"`
 	Asserts  []AssertResult  `json:"asserts,omitempty"`
 	// VirtualMin is how many virtual minutes the bot played; BudgetMin the scenario's budget.
 	VirtualMin float64 `json:"virtual_min"`
@@ -159,4 +161,20 @@ func WriteJSON(w io.Writer, rs []Result) error {
 		Version string   `json:"version"`
 		Results []Result `json:"results"`
 	}{ResultVersion, rs})
+}
+
+// LevelingRecord is the measurement of a fresh-to-clvl run (budget.stop_on level_at_least), read from the bot's own log:
+// the first minute line at or above Target, the virtual minutes and lockstep ticks of the last pace line before it, and the
+// deaths counted on that line. Reached false: the run hit the virtual budget first (censored; MinToTarget then holds the
+// last pace line, ClvlEnd the last clvl seen).
+type LevelingRecord struct {
+	Target      int     `json:"target"`
+	Reached     bool    `json:"reached"`
+	MinToTarget float64 `json:"min_to_target"` // game minutes: the count of the bot's minute lines up to the one that read the level
+	PaceMin     float64 `json:"pace_min"`      // the last pace line before it, game minutes (cross-check; a pace line is 15 to 20 game minutes apart)
+	TicksTo     int64   `json:"ticks_to_target"`
+	ClvlEnd     int     `json:"clvl_end"`
+	Deaths      int     `json:"deaths"`
+	// ClvlAtMin is the first virtual minute at which each clvl was seen (key: clvl), for the curve.
+	ClvlAtMin map[int]float64 `json:"clvl_at_min,omitempty"`
 }
