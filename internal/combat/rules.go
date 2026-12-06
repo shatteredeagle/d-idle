@@ -36,8 +36,20 @@ const (
 // monsterRule is a class-id keyed rule (monstats Id, V tables); effects are U unless noted.
 type monsterRule struct {
 	match func(key string) bool
+	// when, if set, must also hold for the target at this difficulty (data-driven gate, e.g. a resist from monstats).
+	when  func(t Target, diff d2.Difficulty) bool
 	apply func(p *Plan)
 	note  string
+}
+
+// lightningImmune reports whether the target is lightning immune at this difficulty: the effective resist of the
+// target when known, else the monstats row of the difficulty (V read: Normal 40/50/60, Nightmare/Hell 100 on the
+// fingermage rows).
+func lightningImmune(t Target, diff d2.Difficulty) bool {
+	if t.HasRes {
+		return t.Immune(data.Lightning)
+	}
+	return t.Mon != nil && t.Mon.Immune(data.Lightning, data.Difficulty(diff))
 }
 
 func hasPrefixAny(key string, prefixes ...string) bool {
@@ -71,8 +83,10 @@ var monsterRules = []monsterRule{
 		apply: func(p *Plan) { p.KeepRange = max(p.KeepRange, dollSpacing) },
 		note:  "stygian doll: do not stand next to it when it dies (fire explosion, U)",
 	},
-	{ // Finger Mage line (the community "Mind Flayer", the string does not exist here, V): lightning immune
+	{ // Finger Mage line (the community "Mind Flayer", the string does not exist here, V): lightning immune only
+		// where its resist says so (the monstats rows, not the name)
 		match: func(k string) bool { return strings.HasPrefix(k, "fingermage") },
+		when:  lightningImmune,
 		apply: func(p *Plan) { p.NoMelee = true; p.KeepRange = max(p.KeepRange, 5) },
 		note:  "finger mage: lightning immune caster, do not melee (U)",
 	},
@@ -134,7 +148,7 @@ func PlanForBuildTarget(t Target, c d2.Class, build string, diff d2.Difficulty, 
 	if t.Mon != nil {
 		key := strings.ToLower(t.Mon.Key)
 		for _, r := range monsterRules {
-			if r.match(key) {
+			if r.match(key) && (r.when == nil || r.when(t, diff)) {
 				r.apply(&p)
 				notes = append(notes, r.note)
 			}
