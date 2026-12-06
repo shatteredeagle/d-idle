@@ -1,11 +1,11 @@
 ---
 id: TASK-2370
 title: 'questionswave1: drop the live questions, wave 1 (engine side)'
-status: In Progress
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T22:00:00Z'
-updated_date: '2026-12-05T22:00:00Z'
+updated_date: '2026-12-06 02:31'
 labels:
   - bot
   - feature
