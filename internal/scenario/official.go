@@ -18,7 +18,11 @@ const (
 	OfficialPrefix = "official."
 	OfficialFile   = "official.json"
 	// StopOnBossKilled ends the run StopGraceS virtual seconds after the kill line of the row's boss_killed assert.
-	StopOnBossKilled  = "boss_killed"
+	StopOnBossKilled = "boss_killed"
+	// StopOnLevel ends the run the moment the bot log's minute line reads the clvl of the row's level_at_least assert (card
+	// levelfresh: the fresh-to-clvl leveling measurement). The virtual budget stays the cap; a run that hits it is RED
+	// (censored: it did not reach the level), never VOID.
+	StopOnLevel       = "level_at_least"
 	DefaultStopGraceS = 90
 	// Void is a run without the measured event (no boss decision, aborted start, harness or signal stop, wall cap): neither
 	// a pass nor a fail. The same seed is run again with the same code; a VOID run never spends a seed.
@@ -70,6 +74,16 @@ func (b Budget) StopGrace() int {
 	return DefaultStopGraceS
 }
 
+// LevelAssert is the row's first level_at_least assertion that has a min.
+func (s Scenario) LevelAssert() (Assert, bool) {
+	for _, a := range s.Assert {
+		if a.Kind == ALevelAtLeast && a.Min > 0 {
+			return a, true
+		}
+	}
+	return Assert{}, false
+}
+
 // BossAssert is the row's first boss_killed assertion.
 func (s Scenario) BossAssert() (Assert, bool) {
 	for _, a := range s.Assert {
@@ -85,8 +99,20 @@ func (s Scenario) validateOfficial() error {
 	if w := s.Witness; w != nil && (w.Commit == "") == (w.Arm == "") {
 		return fmt.Errorf("%s: witness needs exactly one of commit or arm", at)
 	}
-	if s.Budget.StopOn != "" && s.Budget.StopOn != StopOnBossKilled {
-		return fmt.Errorf("%s: budget.stop_on %q (want %s)", at, s.Budget.StopOn, StopOnBossKilled)
+	if s.Budget.StopOn != "" && s.Budget.StopOn != StopOnBossKilled && s.Budget.StopOn != StopOnLevel {
+		return fmt.Errorf("%s: budget.stop_on %q (want %s or %s)", at, s.Budget.StopOn, StopOnBossKilled, StopOnLevel)
+	}
+	if s.Budget.StopOn == StopOnLevel {
+		if _, ok := s.LevelAssert(); !ok {
+			return fmt.Errorf("%s: budget.stop_on level_at_least needs a level_at_least assertion with min", at)
+		}
+		if s.Budget.StopGraceS != 0 {
+			return fmt.Errorf("%s: budget.stop_grace_s is for boss_killed only (a level stop is immediate)", at)
+		}
+		if IsOfficial(s.ID) {
+			return fmt.Errorf("%s: an official row ends on boss_killed", at)
+		}
+		return nil
 	}
 	if s.Budget.StopGraceS < 0 || s.Budget.StopGraceS > 600 || s.Budget.StopGraceS > 0 && s.Budget.StopOn == "" {
 		return fmt.Errorf("%s: budget.stop_grace_s %d (0 to 600, and only with stop_on)", at, s.Budget.StopGraceS)
@@ -284,6 +310,12 @@ func BossKillPath(botLog []byte, boss string) string {
 // and no board boss run killed it): that is VOID, the measured event was not the board's. The reason keeps the original text.
 func ClassifyMeasured(res Result, s Scenario, botLog []byte) Result {
 	if s.Budget.StopOn == "" {
+		return res
+	}
+	if s.Budget.StopOn == StopOnLevel { // no boss: a blocked run is VOID, a RED (level not reached by the cap) is a censored data point
+		if res.Status == Blocked && res.Cause != CausePreflight {
+			res.Status, res.Reason = Void, fmt.Sprintf("no measured event at game minute %.0f: %s", res.VirtualMin, res.Reason)
+		}
 		return res
 	}
 	boss, _ := s.BossAssert()
