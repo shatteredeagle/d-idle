@@ -159,6 +159,7 @@
 | sessions | proposed | - | `docs/session-record.md` | - |
 | levelfresh | proposed | - | `cmd/d2scenario/clvlstop.go`<br>`cmd/d2scenario/clvlstop_test.go`<br>`cmd/d2scenario/official.go`<br>`cmd/d2scenario/run.go`<br>`internal/scenario/official.go`<br>`internal/scenario/result.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/levelfresh.sh`<br>`docs/probes/levelfresh-2026-12-05.md` | - |
 | uiwire | in-progress | - | `docs/design/ui-inspiration-wireframe-2026-12-06.html` | - |
+| cardfixdup | proposed | - | `backlog/tasks/task-2330 - viewerfps2-Mac-app-video-at-the-viewerfps1-rate-framefeed-ring-fps-25.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
@@ -242,6 +243,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 378a1247d 12-06 00:46 `Merge agent/cardfixdup: Merge branch 'main' into cardfixdup` (cardfixdup)
+- 941dfc0af 12-06 00:44 `Merge branch 'main' into cardfixdup` (-)
 - 760174480 12-06 00:43 `Merge agent/barbarian: Merge branch 'main' into barbarianfull` (barbarian)
 - 60f997b75 12-06 00:41 `Merge branch 'main' into barbarianfull` (-)
 - 033c7e67b 12-06 00:34 `Merge agent/palholy: Merge branch 'main' into palholy` (palholy)
@@ -250,6 +253,4 @@
 - b77fc678e 12-06 00:28 `Merge remote-tracking branch 'origin/main' into agent/palholy` (-)
 - 317be36db 12-05 23:39 `Merge agent/levelfresh: Merge branch 'main' into levelfresh` (levelfresh)
 - ada214fcf 12-05 23:37 `Merge branch 'main' into levelfresh` (-)
-- f18718d15 12-05 23:14 `Merge remote-tracking branch 'origin/main' into agent/barbarian` (-)
-- a0e5318c5 12-05 23:04 `Merge agent/barbarian: Merge origin/main into agent/barbarian` (barbarian)
 <!-- statusgen:end -->
