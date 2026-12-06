@@ -1,6 +1,6 @@
 ---
 id: TASK-2330
-title: 'viewerfps2: Mac app video at the viewerfps1 rate (framefeed ring, -fps 25)'
+title: 'viewerfps2mac: Mac app video at the viewerfps1 rate (framefeed ring, -fps 25)'
 status: Proposed
 assignee:
   - credit-runner
