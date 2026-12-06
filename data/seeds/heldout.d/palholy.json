@@ -109,9 +109,38 @@
         5134,
         5135
       ],
-      "pal18_ours_aa_note": "M1 A/A not run (ceiling); seeds 5012-5023 stay unused"
+      "pal18_ours_aa_note": "M1 A/A not run (ceiling); seeds 5012-5023 stay unused",
+      "m4_pal16_ours": [
+        5140,
+        5141,
+        5142,
+        5143,
+        5144,
+        5145,
+        5146,
+        5147,
+        5148,
+        5149,
+        5150,
+        5151
+      ],
+      "m4_pal16_hf": [
+        5152,
+        5153,
+        5154,
+        5155,
+        5156,
+        5157,
+        5158,
+        5159,
+        5160,
+        5161,
+        5162,
+        5163
+      ]
     },
-    "amendment_1": "2026-12-05, before any run of the M4 cells: the first cells ran on the M1 mini (a different engine build than the M4: pal18_ours 12 of 12, pal18_hf 12 of 12, a ceiling), so the same A/B repeats on the M4 (the engine of the slotest cells) with new seeds; host is part of the cell name. pal18_aa and pal16 cells run on the M4 only."
+    "amendment_1": "2026-12-05, before any run of the M4 cells: the first cells ran on the M1 mini (a different engine build than the M4: pal18_ours 12 of 12, pal18_hf 12 of 12, a ceiling), so the same A/B repeats on the M4 (the engine of the slotest cells) with new seeds; host is part of the cell name. pal18_aa and pal16 cells run on the M4 only.",
+    "amendment_2": "2026-12-05, before any run of the cells: pal16 hf ran on the M1 first (9 of 12) and the M1 never had a free slot for pal16_ours in hours, so the clvl 16 A/B repeats on the M4 with new seeds (host is part of the cell name)."
   },
   "palholy_necro_reconcile": {
     "key": "palholy_necro_reconcile",
