@@ -226,10 +226,19 @@ func (k *killStop) due(now time.Time) bool {
 	return false
 }
 
-// killWatch tails the bot log into a killStop and stops the bot when it fires.
+// stopper decides from the bot log when a run with budget.stop_on ends (killStop for boss_killed, clvlStop for level_at_least).
+type stopper interface {
+	Feed(line []byte, now time.Time) bool
+	due(now time.Time) bool
+	didFire() bool
+}
+
+func (k *killStop) didFire() bool { return k.fired }
+
+// killWatch tails the bot log into a stopper and stops the bot when it fires.
 type killWatch struct {
 	trace string
-	ks    *killStop
+	ks    stopper
 	stop  func()
 	mu    sync.Mutex
 	off   int64
@@ -238,7 +247,7 @@ type killWatch struct {
 	done  chan struct{}
 }
 
-func newKillWatch(trace string, ks *killStop, stop func()) *killWatch {
+func newKillWatch(trace string, ks stopper, stop func()) *killWatch {
 	return &killWatch{trace: trace, ks: ks, stop: stop, quit: make(chan struct{}), done: make(chan struct{})}
 }
 
@@ -261,7 +270,7 @@ func (w *killWatch) Start() {
 func (w *killWatch) Finish() { close(w.quit); <-w.done; w.Poll() }
 
 // Fired reports whether the run ended itself on the kill.
-func (w *killWatch) Fired() bool { w.mu.Lock(); defer w.mu.Unlock(); return w.ks.fired }
+func (w *killWatch) Fired() bool { w.mu.Lock(); defer w.mu.Unlock(); return w.ks.didFire() }
 
 // Poll reads the lines the log gained and feeds them; with no new line it still lets the wall fallback fire.
 func (w *killWatch) Poll() {
