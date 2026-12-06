@@ -1,5 +1,5 @@
 ---
-id: TASK-2470
+id: TASK-2472
 title: 'barbsmelevers: portal-first crowd rule and Howl crowd row for the Barbarian (levers 1 to 3 of the SME review)'
 status: In Progress
 assignee:
@@ -28,6 +28,10 @@ owns:
   - "internal/combat/mark.go"
   - "internal/combat/slot_test.go"
   - "data/seeds/heldout.d/barbarian.json"
+  - "internal/town/shop.go"
+  - "internal/town/town_test.go"
+  - "internal/env/tuning_town.go"
+  - "docs/knobs.md"
   - "docs/probes/barbarian-levers-2026-12-06.md"
 exclusive: []
 contracts: []

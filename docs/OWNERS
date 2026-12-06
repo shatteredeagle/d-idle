@@ -252,6 +252,7 @@ docs/epics/epic-normal.md  live-agent  epic-normal
 docs/invariants.md  credit-runner  thrashfix
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stalls
+docs/knobs.md  live-agent  barbsmelevers
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
@@ -456,6 +457,7 @@ internal/env/tuning_bot.go  credit-runner  stalls
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_town.go  credit-runner  stalls
+internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/respec.go  credit-runner  respecdriver
@@ -515,7 +517,9 @@ internal/town/potionact_test.go  credit-runner  townbuyact
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/town/seed_test.go  credit-runner  townnpcpreset
+internal/town/shop.go  live-agent  barbsmelevers
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
+internal/town/town_test.go  live-agent  barbsmelevers
 internal/tracedetect  credit-runner  stalls
 internal/watch/testdata/vault_identall.mjs  credit-runner  vaultmenu
 internal/watch/web/update.js  credit-runner  updwire
