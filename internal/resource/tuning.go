@@ -20,6 +20,7 @@ type Tuning struct {
 	LowManaWaitMs   int // wait this long when nothing can be done but wait
 	WaitMaxSec      int // longest single stretch of waiting for mana inside a fight
 	BackoffMaxSteps int // consecutive back-off steps after which the melee fallback ignores pack size and danger 2; 0 = never
+	IdleBasicClvl   int // below this clvl a caster with no mana potion swings the free basic attack instead of waiting (card manaidle); 0 = off
 
 	// PotionPolicy
 	DrinkLifePct      int
@@ -94,6 +95,7 @@ func Knobs() []env.Knob {
 		k("lowManaWaitMs", "Low-mana wait", "ms", "Wait when out of mana and nothing else is possible.", d.LowManaWaitMs, 300, 2000, false),
 		k("waitMaxSec", "Longest wait in a fight", "s", "Longest stretch of waiting for mana inside a fight before retreating.", d.WaitMaxSec, 2, 30, false),
 		k("backoffMaxSteps", "Back-off cap", "steps", "Consecutive out-of-mana back-off steps before a weak caster swings its weapon instead of running on (any pack size, danger below 3, life above the melee line). 0 = never.", d.BackoffMaxSteps, 0, 30, false),
+		k("idleBasicClvl", "Free basic attack instead of waiting", "clvl", "Below this character level a caster that is out of mana, holds no mana potion and has a weapon swings it instead of waiting for mana (any pack size, danger below 2, life above the melee line; Kolbot-SoloPlay issue 31). 0 = off.", d.IdleBasicClvl, 0, 30, false),
 		k("recoveryManaFloor", "Recovery mana potions", "count", "While recovering, a caster may also buy mana potions up to this many (belt plus pack), after the healing floor. 0 = none.", d.RecoveryManaFloor, 0, 4, true),
 		k("poorGold", "Poor below", "gold", "Below this gold life potions come before mana potions.", d.PoorGold, 50, 500, true),
 		k("reserveGold", "Gold reserve", "gold", "Never spend below this on potions.", d.ReserveGold, 0, 200, true),
@@ -167,7 +169,7 @@ func FromEnv(t env.Tuning) Tuning {
 		RestStartManaPct: r.RestStartManaPct, CastsPerMonster: r.CastsPerMonster, RestMaxSec: r.RestMaxSec,
 		EngageLifePct: r.EngageLifePct, MinEngageLifePct: r.MinEngageLifePct, RetreatDanger: r.RetreatDanger, HPReserve: r.HPReserve,
 		EconomyManaPct: r.EconomyManaPct, MeleeMinLifePct: r.MeleeMinLifePct, MeleeMaxPack: r.MeleeMaxPack,
-		LowManaWaitMs: r.LowManaWaitMs, WaitMaxSec: r.WaitMaxSec, BackoffMaxSteps: r.BackoffMaxSteps,
+		LowManaWaitMs: r.LowManaWaitMs, WaitMaxSec: r.WaitMaxSec, BackoffMaxSteps: r.BackoffMaxSteps, IdleBasicClvl: r.IdleBasicClvl,
 		DrinkLifePct: c.DrinkLifePct, DrinkRejuvPct: c.DrinkRejuvPct, DrinkRejuvBossPct: c.DrinkRejuvBossPct, ChampionEarlyPct: c.ChampionEarlyPct, ChickenPct: c.ChickenPct, ChickenHell: c.ChickenHellPct, DrinkManaPct: c.DrinkManaPct,
 		PoorGold: r.PoorGold, ReserveGold: r.ReserveGold, PotionGoldPct: r.PotionGoldPct, HPFirst: r.HPFirst, MPFirst: r.MPFirst,
 		TripHPMin: r.TripHPMin, TripMPMin: r.TripMPMin, TripMinGold: r.TripMinGold, FutileStep: r.FutileStep, TripHealPct: r.TripHealPct,

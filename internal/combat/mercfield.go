@@ -130,7 +130,7 @@ func castBlockedBool(in SafetyInput) bool { b, _ := in.castBlocked(); return b }
 // the healing potion. It reports how many went; an input without the semantic verb gives none (logged once a minute elsewhere).
 func (f *Fighter) GiveMercAntidotes(n int) int {
 	sem, ok := input.AsSemantic(f.e.In)
-	if !ok || f.e.Snapshot == nil {
+	if !ok {
 		return 0
 	}
 	gave := 0
