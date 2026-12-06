@@ -8,6 +8,17 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into officialtool <!--sg:agent/officialtool-->
+- Merge branch 'main' into fidissues <!--sg:agent/fidissues-->
+- Merge branch 'main' into fidupstream <!--sg:agent/fidupstream-->
+- Merge branch 'main' into act5fid <!--sg:agent/act5fid-->
+- Merge branch 'main' into fmlight <!--sg:agent/fmlight-->
+- Act 4 Normal monster fidelity audit: 6,124 real units 0 differ, 60,000 think cases 0 differ except Diablo (72 of 3,000), animation rate 71,535 cases 0 differ; skill outcomes and missiles still untested (docs/research/act4-monster-fidelity-2026-12-06.md) <!--sg:agent/act4fid-->
+- Merge branch 'main' into officialcert <!--sg:agent/officialcert-->
+- Merge branch 'main' into act3fid <!--sg:agent/act3fid-->
+- Merge branch 'main' into barbsmefin <!--sg:agent/barbsmefin-->
+- Merge branch 'main' into officialtown <!--sg:agent/officialtown-->
+- Merge branch 'main' into slbuilds <!--sg:agent/slbuilds-->
 - slgear: tiers for the two new rows <!--sg:agent/slgear-->
 - solidstatus: status table, fresh Paladin 11/12 and Sorceress 12/12 on main, card TASK-2641 <!--sg:agent/solidstatus-->
 - Merge branch 'main' into amazonfull <!--sg:agent/amazon-->

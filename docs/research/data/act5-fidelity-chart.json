@@ -1,0 +1,1858 @@
+{
+ "title": "Act 5 monster fidelity chart data",
+ "date": "2026-12-06",
+ "card": "act5fid",
+ "sources": [
+  "docs/research/act5-monster-fidelity-2026-12-06.md",
+  "docs/research/data/act5-population.tsv",
+  "docs/research/act1-monster-fidelity-2026-12-04.md",
+  "docs/research/boss-fidelity-static-2026-12-04.md"
+ ],
+ "target": "classic 1.14d vs d2d fork head 4a766efab (branch didle/rebase-20261205; think replay, oracles and population run 2026-12-06)",
+ "population_mix": {
+  "basis": "game.exe population, Levels 110 to 131 Normal, 12 seeds, 50572 units; weight = share of all units placed (doors, town Barbarians and other Idle / Wussie units are the unattributed rest)",
+  "weight_tag": "V run",
+  "unattributed_pct": 2.2,
+  "caveat": "per-clear unit mix, not a kill share: no Act 5 kill logs exist. F14 to F16 stand in Bloody Foothills only and did not appear in the 12 seeds (its monsters come from presets the population run places differently), F20 (superuniques) and the Ancients' arena have no unit in a plain clear; F19 counts the BaalThrone and BaalTaunt units only"
+ },
+ "value_legend": {
+  "MATCH": "compared or read and equal",
+  "DEVIATES": "a difference was found",
+  "UNTESTED": "not compared, or only a part compared (see partial)",
+  "NA": "the layer does not apply to the family"
+ },
+ "tag_legend": {
+  "V run": "game.exe's own code run against d2d, counts cited",
+  "V read": "read in disassembly or source",
+  "S": "an existing trace or upstream proof, not re-run",
+  "I": "inferred",
+  "U": "unverified"
+ },
+ "layers": [
+  "stats",
+  "think",
+  "wake",
+  "melee_roll",
+  "cadence",
+  "missiles_flight",
+  "status_effects",
+  "regeneration",
+  "velocity",
+  "special",
+  "uniques_champions"
+ ],
+ "verdict_tally": {
+  "UNTESTED": 16,
+  "MATCH": 5
+ },
+ "families": [
+  {
+   "id": "F1",
+   "name": "Reanimated Horde (RotWalker ... Defiled Warrior)",
+   "monster_ids": [
+    "reanimatedhorde1",
+    "reanimatedhorde2",
+    "reanimatedhorde3",
+    "reanimatedhorde4",
+    "reanimatedhorde5"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "Skill1 Self-resurrect and Skill2 Charge (monster skill do-functions) never compared: how often it rises, with what life, and the charge speed"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.1488,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F2",
+   "name": "Siege Beast (Crush Biest) and its Imp riders",
+   "monster_ids": [
+    "siegebeast2"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 1024,
+     "note": "riding imp init 1,024 cases 0 differ (ai_imp_ride_init, this run); Siege Beast Stomp (do 134, FUN_005d2320) and Charge effects never compared"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.0222,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F3",
+   "name": "Snow Yeti (Brute AI)",
+   "monster_ids": [
+    "snowyeti1",
+    "snowyeti2",
+    "snowyeti4"
+   ],
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "Brute think replayed at the fork head with the Act 1 pace corpus (this run, section 6 of the doc): 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no skill; Cold resist 75 is a table value (D)"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.0236,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F4",
+   "name": "Minion line (Hell Spawn, Slayer, Ice Spawn, Greater Hell Spawn)",
+   "monster_ids": [
+    "minion1",
+    "minion2",
+    "minion6",
+    "minion7"
+   ],
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "no skill; Bloodlust and the Cry Help command arrive as inputs of the think, in the 3,000 cases"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.1946,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F5",
+   "name": "Frenzied Ice Spawn (Suicide Minion)",
+   "monster_ids": [
+    "suicideminion6"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "walks in and dies (the think, 3,000 cases 0 differ); what its death does to the hero (damage record, cold) never compared"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.0044,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F6",
+   "name": "Succubus line (Vile Temptress, Stygian Harlot, Hell Temptress, Blood Temptress)",
+   "monster_ids": [
+    "succubus2",
+    "succubus3",
+    "succubus4",
+    "succubus5"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "S",
+     "count": null,
+     "note": "curse put rule differs in d2d for monsters (S matrix MA11); how a curse of a monster lands on the hero not compared",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "Defense Curse and Blood Mana (skills 1 to 3) as put on the hero never compared"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.0498,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F7",
+   "name": "Succubus Witch line (Vile Witch, Stygian Fury)",
+   "monster_ids": [
+    "succubuswitch2",
+    "succubuswitch3"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "UNTESTED",
+     "tag": "S",
+     "count": null,
+     "note": "as F6",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "Amplify Damage, Weaken, Defense Curse, Blood Mana put on the hero never compared"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.0194,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F8",
+   "name": "Overseer line (Shenk the Overseer's class, Lasher, Over Lord, Blood Boss)",
+   "monster_ids": [
+    "overseer1",
+    "overseer2",
+    "overseer3",
+    "overseer4"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "S",
+     "count": null,
+     "note": "Cry Help, Overseer Whip (bloodlust on a minion), Healing Vortex, Smite: read upstream (monster-ai.md, do 128 / 131); the Cry Help overlay has its own d2d test; effects never compared with game.exe"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.0178,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F9",
+   "name": "Imp line (Imp1, Imp2, Imp4, Imp5)",
+   "monster_ids": [
+    "imp1",
+    "imp2",
+    "imp4",
+    "imp5"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 29471,
+     "note": "impmiss21 / 22 / 24 / 25 records 0 differ (this run); the skills ImpBolt, Imp Fireball, Imp Fire Missile go through the skill path: not compared; flight U",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 1088,
+     "note": "teleport destination 1,088 cases 0 differ and ride init 1,024 cases 0 differ (this run); the bolt, fireball and fire missile skill effects never compared"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.2268,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F10",
+   "name": "Frozen Horror",
+   "monster_ids": [
+    "frozenhorror1",
+    "frozenhorror2",
+    "frozenhorror3"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "Horror Arctic Blast (skill 4 / 5) is a skill missile: record and flight never compared"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "Arctic Blast effect (cold, length, hit on the hero) never compared"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.0336,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F11",
+   "name": "Blood Lord",
+   "monster_ids": [
+    "bloodlord1",
+    "bloodlord2",
+    "bloodlord3",
+    "bloodlord5"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "BloodLordFrenzy (a self buff: state, rate, damage) never compared"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.0477,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F12",
+   "name": "Death Mauler",
+   "monster_ids": [
+    "deathmauler1",
+    "deathmauler2",
+    "deathmauler3"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "S",
+     "count": null,
+     "note": "Death Maul (skills 1 to 3): timing of the sequence run in game.exe (death_maul_timing.py, S upstream), the damage record never compared with d2d"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.117,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F13",
+   "name": "Putrid Defiler",
+   "monster_ids": [
+    "putriddefiler1",
+    "putriddefiler2",
+    "putriddefiler3",
+    "putriddefiler4"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 3000,
+     "note": "8 of 3000 differ in the cast skill number where the generated scene leaves the skill slot unset (never in the data), 0 in the other 2,992; the think's two find callbacks have an upstream oracle (S act5_search)",
+     "partial": true
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "S",
+     "count": null,
+     "note": "Impregnate (do 133): find and order checked upstream (act5_search); state 0x6e and the painworm on its death never compared"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.0139,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F14",
+   "name": "Burning Dead Archer (SkeletonBow AI)",
+   "monster_ids": [
+    "sk_archer6"
+   ],
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "SkeletonBow think replayed at the fork head with the Act 1 pace corpus (this run): 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 29471,
+     "note": "record (physical, element, poison, can-block) 0 differ in the mm_diff run on the Act 5 shooter rows (29,471 cases); flight, aim, collision U (L6)",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no special rule beyond the think"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": null,
+   "weight_tag": null
+  },
+  {
+   "id": "F15",
+   "name": "Afflicted (Bighead6)",
+   "monster_ids": [
+    "bighead6"
+   ],
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 29471,
+     "note": "record (physical, element, poison, can-block) 0 differ in the mm_diff run on the Act 5 shooter rows (29,471 cases); flight, aim, collision U (L6)",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no special rule beyond the think"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": null,
+   "weight_tag": null
+  },
+  {
+   "id": "F16",
+   "name": "Quill Rat (QuillRat6)",
+   "monster_ids": [
+    "quillrat6"
+   ],
+   "verdict": "MATCH",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "QuillRat think replayed at the fork head with the Act 1 pace corpus (this run): 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 29471,
+     "note": "record (physical, element, poison, can-block) 0 differ in the mm_diff run on the Act 5 shooter rows (29,471 cases); flight, aim, collision U (L6)",
+     "partial": true
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no special rule beyond the think"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": null,
+   "weight_tag": null
+  },
+  {
+   "id": "F17",
+   "name": "Ancient Barbarians (Talic, Madawc, Korlic; Rocky Summit)",
+   "monster_ids": [
+    "ancientbarb1",
+    "ancientbarb2",
+    "ancientbarb3"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "0 differ when the target's spot and the AI distance agree (the real feed); the raw random scenes (distance and spots independent) give 468 of 3,000: the generator's scene, D1; Korlic 1,024 and Madawc 1,152 no-skill oracles 0 differ (this run)"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "Ancient throwing axe (Madawc's MissA1) cannot be a case-line word in the missile oracle: not compared"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 0, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "Whirlwind@15, Shout@5, Leap Attack@5 never compared; the altar, the wake and the death chain of the quest (a5q5) read upstream only"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run), the rows are also superuniques 43 to 45; runtime effects never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": null,
+   "weight_tag": null
+  },
+  {
+   "id": "F18",
+   "name": "Nihlathak",
+   "monster_ids": [
+    "nihlathakboss"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "fresh game.exe cases (seed 20261206) replayed through rules::mon_think at the fork head 4a766efab: act, pace, effects, seed after, 0 differ"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 0, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "his teleport, Corpse Explosion, Bone Armor-like skills and the minion call never compared; the quest marker tries have an upstream oracle (S nihlathak_tries)"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": null,
+   "weight_tag": null
+  },
+  {
+   "id": "F19",
+   "name": "Baal (throne Baal, Vile Effigy clone, tentacles, minions, the wave Subjects)",
+   "monster_ids": [
+    "baalthrone",
+    "baalcrab",
+    "baalclone",
+    "baaltentacle1",
+    "baalminion1",
+    "baalminion2",
+    "baalminion3",
+    "baalhighpriest",
+    "venomlord",
+    "fallenshaman5",
+    "unraveler5"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "BaalCrab, BaalCrabClone, BaalTentacle, BaalMinion, HighPriest, Megademon, GreaterMummy: 3,000 each, 0 differ; Baal's choice oracles 2,048 / 1,536 / 1,536 / 1,536 cases 0 differ once the room spot input is supplied (D2); clone count 24, portal range 11, target score 10 cases 0 differ (this run)"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 0, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "U",
+     "count": null,
+     "note": "BaalThrone (waves, MonAI 134, game/ai/act5.cpp:239-298) and BaalToStairs have no think generator; the skills Nova, Inferno, Tentacle, Cold Missiles, Teleport, Clone effects, the wave timing and the leave rule never compared"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.0009,
+   "weight_tag": "V run"
+  },
+  {
+   "id": "F20",
+   "name": "Act 5 superuniques and champions (Shenk, Eyeback ... Frozenstein, Nihlathak Boss, Baal Subjects)",
+   "monster_ids": [
+    "overseer1",
+    "siegebeast3",
+    "snowyeti4",
+    "deathmauler1",
+    "bloodlord3",
+    "imp3",
+    "minion1",
+    "reanimatedhorde2",
+    "reanimatedhorde5",
+    "frozenhorror1",
+    "succubus4",
+    "succubuswitch2"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 3000,
+     "note": "the class think of each host row, as its family"
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "I",
+     "count": null,
+     "note": "the 18 Act 5 superunique mod sets and their minion packs: inits equal (boss_level), runtime effects never compared; Shenk's quest rules U"
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": null,
+   "weight_tag": null
+  },
+  {
+   "id": "F21",
+   "name": "Siege engines and spawners (Catapult, Catapult Spotter, Barricade Tower, Minion Spawner, Evil Hut, Act 5 Barbarians, Baal Taunt)",
+   "monster_ids": [
+    "catapult1",
+    "catapultspotter1",
+    "barricadetower",
+    "minionspawner1",
+    "evilhut",
+    "act5barb1",
+    "baaltaunt"
+   ],
+   "verdict": "UNTESTED",
+   "layers": {
+    "stats": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level.py at the fork head: 45,348 of 136,624 cases on Act 5 rows (plain, champion, unique, superunique, minion kinds) 0 differ; monstats.py 2,202 row x difficulty cases equal (this run)"
+    },
+    "think": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 3000,
+     "note": "Catapult, SiegeTower, MinionSpawner, NpcBarb 0 differ; Catapult Spotter 4 and Generic Spawner 7 of 3,000 differ where the scene leaves a skill slot unset (I)",
+     "partial": true
+    },
+    "wake": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
+    },
+    "melee_roll": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": 100000,
+     "note": "physical roll oracle 0 differ (class-wide, S monster-attack-trace); the oracle draws the damage range itself, so the Act 5 rows' ranges are not special (I)",
+     "partial": true
+    },
+    "cadence": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 100000,
+     "note": "mode rate 100,000 cases drawn from the Act 5 rows only 0 differ; get-hit length 110,836 cases 0 differ (this run); action frame D, fight loop U (L7, L10)",
+     "partial": true
+    },
+    "missiles_flight": {
+     "value": "NA",
+     "tag": "I",
+     "count": null,
+     "note": "no ranged skill or missile on the row"
+    },
+    "status_effects": {
+     "value": "MATCH",
+     "tag": "S",
+     "count": null,
+     "note": "freeze, chill, Static Field equal (S matrix MA11); poison and stun on monsters not re-run",
+     "partial": true
+    },
+    "regeneration": {
+     "value": "MATCH",
+     "tag": "V read",
+     "count": null,
+     "note": "stat 0x4a from DamageRegen 2, applied each frame (head fight/strike.cpp:1031, S act1 C5)"
+    },
+    "velocity": {
+     "value": "MATCH",
+     "tag": "V run",
+     "count": 100000,
+     "note": "moving-mode rate from the row's Velocity / Run inside the 100,000-case mode-rate run 0 differ (this run); velocity base 75 percent 122,646 cases x 2 seeds 0 differ (class-wide, S MA12)"
+    },
+    "special": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 5,
+     "note": "catapult launcher 5, spawner lay 9, minion detach / remove / retreat cases 0 differ (this run); the quest chain, the Baal Taunt effect (600 runs S) and the siege events never compared",
+     "partial": true
+    },
+    "uniques_champions": {
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 45348,
+     "note": "boss_level 45,348 Act 5 cases 0 differ (this run); runtime effects (death explosion, spark per hit, teleport, volley) never compared",
+     "partial": true
+    }
+   },
+   "note": "",
+   "weight": 0.0579,
+   "weight_tag": "V run"
+  }
+ ]
+}

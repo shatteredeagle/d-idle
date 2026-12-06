@@ -1,11 +1,11 @@
 ---
 id: TASK-2560
 title: 'slgear: gear score equip knob and fresh Paladin to Andariel A/B'
-status: In Progress
+status: Queued
 assignee:
   - live-agent
 created_date: '2026-12-06T10:00:00Z'
-updated_date: '2026-12-06T10:00:00Z'
+updated_date: '2026-12-06 20:13'
 labels:
   - bot
   - chore
@@ -18,7 +18,7 @@ branch: agent/slgear
 lane: next
 verified: U
 partial: true
-partial_reason: "live A/B runs still in flight on the Mac lab when the branch was queued"
+partial_reason: "A/B runs on seed 2600 launched 2026-12-06 (jobs 20261206-130258-15146c-f330f8 and 20261206-133218-1759e0-5a395e) were still reaching Andariel when the branch was queued; seeds 2601 to 2605 not launched"
 owns:
   - "internal/leveler/gearscore.go"
   - "internal/leveler/gearscore_test.go"

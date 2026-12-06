@@ -90,7 +90,7 @@ Notable Hell rows (V tables, Level(H) in brackets):
 - Magic immune (resist 100): Horadrim Ancient/Guardian/Unraveler lines (`unraveler2-9`, [77-85]); `zombie5`, `brute5` (rare). `unraveler2` = Guardian is magic+fire, `unraveler3` = Unraveler is magic+cold; Dark Elder (superunique, zombie5) has magic.
 - Fire immune (>=100): Fire Golem, `fallen*`/`fallenshaman*`, Fetishes 3+ (Soul Killer has lightning 110, Stygian Doll has fire 100/110, Flayer has cold 100 or fire 105), `doomknight1`/`2` (fire 110, lightning 100), `councilmember1` (fire 120, others 100 -> immune per member differs), `megademon1-3` Balrog/Pit Lord/Venom Lord, Siege Beasts, Fire Boars, Hell Spawn (fire 110-120), Slayer.
 - Cold immune: Oblivion Knight `doomknight3` (cold 180), Frozen Horror line (cold 150-190), Vile Mother/Child (cold 140-160), Trapped Soul (cold 150 and poison 90), Frozen Creeper..., Ghoul/Night/Dark/Blood Lord vampire line (cold 110-150), Siren/Hell Witch (cold 125-160), Ice Boar/Spawn (130-160).
-- Lightning immune: Black/Burning Soul / Gloam wisps (100-115), `fingermage*` (Doom Caster, Strangler, Storm Caster: lightning 100), scarabs, Hollow One, Skeleton mages (lightning variants), Baboons Hell (fire 100-110 instead), Council Member 2/3.
+- Lightning immune: Black/Burning Soul / Gloam wisps (100-115), `fingermage*` (Doom Caster, Strangler, Storm Caster: lightning 100 in Hell only; Normal 40-60, Nightmare 50-75, V read monstats), scarabs, Hollow One, Skeleton mages (lightning variants), Baboons Hell (fire 100-110 instead), Council Member 2/3.
 - Poison immune: Skeleton archers, Mummies, Sand Maggots/queens, Mosquitos, Bone Fetish, Regurgitators, Tentacles, Defilers (Putrid/Wretched/Fetid/Rancid/Rank poison 100-120 Hell, V), Griswold (poison 120).
 - Multiple: `megademon6` Pit Lord row: ALL five resists 145 in Hell (hcIdx 712, [84]); enabled in monstats but I have not found where it spawns (U: probably an Act 5 guest/Uber-adjacent row). `unraveler2/3`, `flyingscimitar` (fire+lightning 100+), `lightningspire` (lightning+poison).
 
@@ -189,7 +189,7 @@ Each item: what, the exact numbers, tag of the numbers. P1 first. All are offlin
 ### P2 Specific monsters (class-id keyed, V tables)
 16. `doomknight3` (Oblivion Knight, id 312): kill-first, ranged pack, expect a curse caster (U); cold immune: Sorc/Necro cold builds skip.
 17. `fetish5`/`fetish7`/`fetishblow5`/`fetishblow7` Stygian Doll and `fetishshaman5/7`: keep distance >= 4 subtiles when they die, fire explosion U; fire immune.
-18. Fingermages `fingermage1-5`: lightning immune, do not melee for U reasons.
+18. Fingermages `fingermage1-5`: lightning immune in Hell only (V read monstats: Normal 40/50/60, Nightmare 50/60/75/75/75, Hell 100); do not melee only where the resist says immune (rules.go gates on the target's resist, not the name).
 19. Ghost/Wraith/Specter and `swarm1-5`: physical immune; melee/physical builds skip unless an elemental/magic skill is ready.
 20. Horadrim Ancient/Unraveler (`unraveler2-9`, Hell 77-85): magic immune and they raise skeletons: treat as `KillFast` (already) and flag magic-only builds as blocked.
 21. Pit Lord `megademon6` (all five resists 145): hard skip (V tables) if seen.

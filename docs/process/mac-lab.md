@@ -9,6 +9,7 @@ tools/labmac.sh setup                      # once per host: shims, engine record
 tools/labmac.sh sync-corpus                # once, and after a new hero set: hero corpus to ~/maclab/corpus
 tools/labmac.sh run [--host m4|m1] [--ttl S] [--sc ROWSDIR] [--env K=V]... run|bossarena|staged [runner flags]
 tools/labmac.sh status | tail JOB [-f] | cancel JOB | fetch JOB [DEST]
+tools/labmac.sh official [--host m4] [--dry] (--seeds "S S" | --seeds-file F) ROW   # certifying run, label OFFICIAL (below)
 ```
 - `run` checks capacity first (exit 75 = busy, nothing started), mirrors the repo with `labrun` (tree = the worktree you run it from), starts `tools/mac/pg-mac.sh` detached and prints the job id. Runner flags are those of `tools/provingground/run.sh` / `bossarena.sh` / `staged.sh` unchanged; `-out` is set for you.
 - `--sc DIR` copies a local scenario dir (rows that are not in the repo) and passes it as `-dir`. `--env D2SCEN_STOP_AFTER_SPLIT=andariel` ends a boss row after the split so `results.json` is written (otherwise the hero keeps playing until the ttl).
@@ -37,3 +38,7 @@ M1, so unattended runs survive: `sudo pmset -a sleep 0 disksleep 0 displaysleep 
 - `featuresoak-row.sh` uses bash 4 (`exec {fd}>`): not ported. Linux-only Go packages stay on the worker host.
 - Nightly on a Mac (`tools/mac/pg-mac.sh nightly`, ops `PG_NIGHTLY_HOST` set to the M4 labrun name) is U: no night has run there.
 - The macOS CI engine job (fork branch `didle/mac-lab`) is not the engine used here; the native build is (decision 6 of the plan doc).
+
+## Certifying runs (`labmac.sh official`, card officialtool)
+The labrun mirror has no `.git`, so a row run there is EXPLORATORY. `official` ships a git bundle of origin/main (the Mac keeps a bare mirror in `~/maclab/official/mirror.git`; later runs ship only the new commits), clones it at the current HEAD, and runs `tools/mac/official-mac.sh drive` from the clean clone: `-dir` inside the repo, `-parallel 1`, one attempt per seed, host busy (75) retried. Refused locally: a dirty tree (untracked files count) or a HEAD that is not on origin/main. `D2D_ENGINE_COMMIT` is the 40-hex commit in `~/maclab/engine/ENGINE.txt` and `D2D_DATA_VERSION` is `1.14d Patch_D2.mpq sha256:<hash of the data folder's Patch_D2.mpq>`; both are read on the Mac and the run stops with exit 3 when either is missing (nothing is invented). `fetch JOB` copies `~/maclab/runs/<stamp>/seed-N/` and writes `ledger.jsonl` (the runner's lines, per seed) and `results.tsv`. `--dry` does the guards, bundle, clone and the two reads, then removes the clone. The seeds must be registered and merged first (docs/official-rows.md).
+`virtual_min` in a result is the last `pace` line (one per wall minute) or the last `vtMs` of the bot log, whichever is larger: rows that finish in under a wall minute (Andariel from town, 30 to 40 s) read 0.0 before card officialtool because no pace line existed. `load_start`/`load_end` stay 0 on the Mac (U, not looked into).

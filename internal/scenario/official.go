@@ -127,8 +127,11 @@ func (s Scenario) validateOfficial() error {
 	switch {
 	case s.Budget.StopOn != StopOnBossKilled:
 		return fmt.Errorf("%s: an official row needs budget.stop_on boss_killed (the run ends itself, no hand stop)", at)
-	case s.Pre.FromSave == "" || s.Pre.GearTier == "":
-		return fmt.Errorf("%s: an official row is a staged kit run: pre.from_save and pre.gear_tier", at)
+	case s.Pre.GearTier == "":
+		return fmt.Errorf("%s: an official row is a kit run: pre.gear_tier", at)
+	case s.Pre.FromSave == "" && !(s.Pre.HeroProfile == HeroPlayed && s.Pre.Level > 0 && s.Pre.Start == StartTown):
+		// the from-town form (card officialtown): a fresh played hero at the gate level, SETUP-equipped, started in town
+		return fmt.Errorf("%s: an official row stages a clone (pre.from_save) or declares a from-town played hero (hero_profile played, pre.level, pre.start town)", at)
 	}
 	if _, ok := BossQuests()[strings.ToLower(boss.Code)]; !ok {
 		return fmt.Errorf("%s: no quest word known for boss %q (internal/scenario/bossquests.json)", at, boss.Code)

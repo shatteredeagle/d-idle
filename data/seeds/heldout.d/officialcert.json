@@ -1,0 +1,14 @@
+{
+ "officialcert": {
+  "decided": "2026-12-06 (coordinator brief: certifying run of official.paladin-andariel-t18-town and official.sorceress-andariel-t18-town, card officialcert)",
+  "registered_before_any_run": true,
+  "state": "fresh (9810-9819 and 9820-9829 appear nowhere in data/seeds before this file; 9500-9509 and 9600-9609 were the exploratory dry run of card officialtown)",
+  "claim": "official.paladin-andariel-t18-town and official.sorceress-andariel-t18-town from a clean checkout at a commit on origin/main: a clvl 18 hero with the fixed T18 kit, Rogue merc, staging retreat on, started in town, kills Andariel in at least 8 of 10 fresh seeds, runner-judged, writes after start 0",
+  "attempts": "one run per seed; a VOID run is rerun unchanged on the same seed",
+  "rule": "release_rule of heldout.json: 8 of 10 per class",
+  "seeds": {
+   "Paladin": [9810, 9811, 9812, 9813, 9814, 9815, 9816, 9817, 9818, 9819],
+   "Sorceress": [9820, 9821, 9822, 9823, 9824, 9825, 9826, 9827, 9828, 9829]
+  }
+ }
+}
