@@ -1,10 +1,11 @@
 ---
 id: TASK-2473
 title: 'amazonfull: Amazon gear tiers, seeds, Andariel arena cells'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-06T13:05:00Z'
+updated_date: '2026-12-06T14:32:00Z'
 labels:
   - bot
   - probe

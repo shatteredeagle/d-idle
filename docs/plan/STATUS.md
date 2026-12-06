@@ -163,7 +163,6 @@
 | farmmana | proposed | - | `internal/task/steps.go`<br>`internal/task/gate.go`<br>`internal/task/gatechores_test.go`<br>`data/seeds/heldout.d/farmmana.json`<br>`docs/probes/farmmana-2026-12-06.md` | - |
 | barbsme | queued | - | `docs/probes/barbarian-sme-review-2026-12-06.md` | - |
 | barbsmelevers | queued | - | `internal/combat/safetyrule.go`<br>`internal/combat/safetyrule_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/fighter.go`<br>`internal/combat/mark.go`<br>`internal/combat/slot_test.go`<br>`data/seeds/heldout.d/barbarian.json`<br>`internal/town/shop.go`<br>`internal/town/town_test.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`docs/probes/barbarian-levers-2026-12-06.md` | - |
-| amazonfull | proposed | - | `data/gearTiers/amazon.json`<br>`internal/scenario/geartier_amazon_test.go`<br>`data/seeds/heldout.d/amazon.json`<br>`docs/probes/amazon-andariel-2026-12-06.md`<br>`cmd/d2scenario/seed.go`<br>`cmd/d2scenario/seed_test.go` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
