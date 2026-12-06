@@ -164,7 +164,9 @@ cmd/d2scenario/main.go  credit-runner  sweepnight
 cmd/d2scenario/official.go  credit-runner  levelfresh
 cmd/d2scenario/run.go  credit-runner  arenagates
 cmd/d2scenario/run.go  credit-runner  levelfresh
+cmd/d2scenario/seed.go  live-agent  amazonfull
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
+cmd/d2scenario/seed_test.go  live-agent  amazonfull
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/didlebundle  credit-runner  viewerfps2mac
@@ -210,10 +212,12 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
+data/gearTiers/amazon.json  live-agent  amazonfull
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
+data/seeds/heldout.d/amazon.json  live-agent  amazonfull
 data/seeds/heldout.d/farmmana.json  credit-runner  farmmana
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
 data/seeds/heldout.d/palskills.json  live-agent  palskills
@@ -274,6 +278,7 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/amazon-andariel-2026-12-06.md  live-agent  amazonfull
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
@@ -479,6 +484,7 @@ internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
 internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
+internal/scenario/geartier_amazon_test.go  live-agent  amazonfull
 internal/scenario/geartier_test.go  credit-runner  arenagates
 internal/scenario/official.go  credit-runner  levelfresh
 internal/scenario/result.go  credit-runner  levelfresh

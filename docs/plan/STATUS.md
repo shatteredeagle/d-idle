@@ -163,6 +163,7 @@
 | farmmana | proposed | - | `internal/task/steps.go`<br>`internal/task/gate.go`<br>`internal/task/gatechores_test.go`<br>`data/seeds/heldout.d/farmmana.json`<br>`docs/probes/farmmana-2026-12-06.md` | - |
 | barbsme | queued | - | `docs/probes/barbarian-sme-review-2026-12-06.md` | - |
 | barbsmelevers | queued | - | `internal/combat/safetyrule.go`<br>`internal/combat/safetyrule_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/fighter.go`<br>`internal/combat/mark.go`<br>`internal/combat/slot_test.go`<br>`data/seeds/heldout.d/barbarian.json`<br>`internal/town/shop.go`<br>`internal/town/town_test.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`docs/probes/barbarian-levers-2026-12-06.md` | - |
+| amazonfull | proposed | - | `data/gearTiers/amazon.json`<br>`internal/scenario/geartier_amazon_test.go`<br>`data/seeds/heldout.d/amazon.json`<br>`docs/probes/amazon-andariel-2026-12-06.md`<br>`cmd/d2scenario/seed.go`<br>`cmd/d2scenario/seed_test.go` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
@@ -246,6 +247,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f18a1769d 12-06 09:18 `Merge agent/amazon: Merge branch 'main' into amazonfull` (amazon)
+- af07ca7cf 12-06 09:17 `Merge branch 'main' into amazonfull` (-)
 - 81b11ef5c 12-06 09:12 `Merge agent/launchstopfix: Merge branch 'main' into launchstopfix` (launchstopfix)
 - 4bbe07872 12-06 09:10 `Merge branch 'main' into launchstopfix` (-)
 - bbee6a76a 12-06 08:19 `Merge agent/beltgrade: Merge branch 'main' into 2476` (beltgrade)
@@ -254,6 +257,4 @@
 - 2c1d322f0 12-06 08:02 `Merge agent/barbsme: Merge branch 'main' into barbsmelevers` (barbsme)
 - 2f11df644 12-06 08:01 `Merge branch 'main' into barbsmelevers` (-)
 - bc846b018 12-06 06:44 `Merge agent/labwinleak: labwinleak: labwin.sh removes /tmp tarballs on every exit path (trap), card TASK-2470` (labwinleak)
-- 9084082c8 12-06 06:40 `Merge agent/levelfresh3: Merge branch 'main' into levelfresh` (levelfresh3)
-- c7d35ea4c 12-06 06:39 `Merge branch 'main' into levelfresh` (-)
 <!-- statusgen:end -->
