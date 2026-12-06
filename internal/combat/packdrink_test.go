@@ -233,6 +233,7 @@ type refillGame struct {
 	shifts   int
 	rights   int
 	cells    map[input.Screen]uint32
+	portal   bool
 }
 
 func (g *refillGame) Key(name string) error {
@@ -277,7 +278,7 @@ func (g *refillGame) snap() (*d2.Snapshot, error) {
 	s.Screen = d2.Point{X: 800, Y: 600}
 	var keep []d2.Unit
 	for _, u := range s.Inventory.Items {
-		if u.Class != itTSC && u.Class != itTome {
+		if g.portal || u.Class != itTSC && u.Class != itTome {
 			keep = append(keep, u)
 		}
 	}
@@ -339,5 +340,25 @@ func TestFightRefillFallbacks(t *testing.T) {
 	h2.f.e.Tune.Combat.FightRefillN = 0
 	if err := h2.f.Act(t.Context(), DrinkLife); err != nil || g2.shifts != 0 || g2.rights != 1 {
 		t.Errorf("knob 0: err %v shifts %d rights %d", err, g2.shifts, g2.rights)
+	}
+}
+
+// Card potgrade: with a portal scroll Decide answers TownPortal below the drink line when the belt has no healing (the
+// pack was never reached in the bossarena logs); two or more pack potions turn that into the belt refill, one potion
+// keeps the portal, and knob 0 restores the old answer. Amazon and Sorceress.
+func TestFightRefillOverridesTownPortal(t *testing.T) {
+	for _, class := range []d2.Class{d2.Amazon, d2.Sorceress} {
+		for _, c := range []struct {
+			pack, knob int
+			want       SafetyAction
+		}{{3, 4, DrinkLife}, {1, 4, TownPortal}, {3, 0, TownPortal}} {
+			h, g := newRefillHarness(t, class, c.pack, 9)
+			g.portal = true
+			h.f.e.Tune.Combat.FightRefillN = c.knob
+			snap, _ := g.snap()
+			if a := h.f.Safety(snap); a != c.want {
+				t.Errorf("class %v pack %d knob %d: safety %v, want %v", class, c.pack, c.knob, a, c.want)
+			}
+		}
 	}
 }

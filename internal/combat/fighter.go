@@ -333,6 +333,12 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 	if a == SafetyNone && f.packDrinkWanted(snap, in) {
 		a = DrinkLife // the belt is empty: drink() falls back to the pack (packdrink.go)
 	}
+	// Card potgrade (V, bot logs of the potsupply cells: the pack drink above never ran, 0 healing pack drinks in 8 runs):
+	// with no healing potion in the belt Decide answers TownPortal below the drink line, so the pack was never reached. A
+	// pack of two or more potions is refilled into the belt instead of a portal walk (combat.fightRefillN).
+	if a == TownPortal && f.refillWanted(snap, in) {
+		a = DrinkLife
+	}
 	if why := drinkSkipReason(in, a); why != "" {
 		f.noteDrinkSkip(why, in)
 	}

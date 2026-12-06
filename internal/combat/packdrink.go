@@ -199,3 +199,12 @@ func (f *Fighter) refillBelt(ctx context.Context, snap *d2.Snapshot, grid panel.
 	}
 	return moved
 }
+
+// refillWanted says a fight with an empty healing belt and two or more healing potions in the pack may spend one panel
+// visit on refilling the belt (combat.fightRefillN > 0) where Decide asked for a town portal.
+func (f *Fighter) refillWanted(snap *d2.Snapshot, in SafetyInput) bool {
+	if in.Tune.FightRefillN <= 0 || snap == nil || snap.Inventory == nil || !f.packDrinkWanted(snap, in) {
+		return false
+	}
+	return f.packPotionCount(snap, PotionHealing) >= 2
+}
