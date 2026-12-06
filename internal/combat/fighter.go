@@ -336,7 +336,7 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 	// Card potgrade (V, bot logs of the potsupply cells: the pack drink above never ran, 0 healing pack drinks in 8 runs):
 	// with no healing potion in the belt Decide answers TownPortal below the drink line, so the pack was never reached. A
 	// pack of two or more potions is refilled into the belt instead of a portal walk (combat.fightRefillN).
-	if a == TownPortal && f.refillWanted(snap, in) {
+	if (a == TownPortal || a == SafetyNone) && f.refillWanted(snap, in) {
 		a = DrinkLife
 	}
 	if why := drinkSkipReason(in, a); why != "" {
@@ -419,6 +419,9 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 	}
 	kind := map[SafetyAction]PotionKind{DrinkLife: PotionHealing, DrinkMana: PotionMana, DrinkRejuv: PotionRejuv}[a]
 	belt := BeltOf(snap.Inventory, f.cat)
+	if !beltOnly && kind == PotionHealing && f.refillOK(snap, belt) && f.refillVisit(ctx, snap, kind) > 0 {
+		return nil // the belt drinks by hotkey on the next tick
+	}
 	// an emergency takes the strongest potion, a scratch the weakest
 	best := a == DrinkRejuv || pct(snap.Player.Life, snap.Player.MaxLife) < f.tune().DrinkRejuvPct
 	lp := pct(snap.Player.Life, snap.Player.MaxLife)

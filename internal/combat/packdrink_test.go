@@ -362,3 +362,20 @@ func TestFightRefillOverridesTownPortal(t *testing.T) {
 		}
 	}
 }
+
+// Card potgrade (V, bot logs): the belt runs dry while a Minor Healing is still working above combat.potionEmergencyPct,
+// where HealReady is false and nothing asked for a drink: the refill must not wait for it. Amazon and Sorceress.
+func TestFightRefillDuringHealEffect(t *testing.T) {
+	for _, class := range []d2.Class{d2.Amazon, d2.Sorceress} {
+		h, g := newRefillHarness(t, class, 4, 9)
+		h.f.noteDrunk(PotionHealing, 1, class)
+		g.sim.life = 40 // over potionEmergencyPct (30), under packDrinkPct (55)
+		snap, _ := g.snap()
+		if a := h.f.Safety(snap); a != DrinkLife {
+			t.Fatalf("class %v: safety %v, want DrinkLife", class, a)
+		}
+		if err := h.f.Act(t.Context(), DrinkLife); err != nil || g.shifts != 4 || g.rights != 0 {
+			t.Errorf("class %v: err %v shifts %d rights %d", class, err, g.shifts, g.rights)
+		}
+	}
+}

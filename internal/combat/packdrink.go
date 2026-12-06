@@ -96,10 +96,6 @@ func (f *Fighter) drinkFromPack(ctx context.Context, snap *d2.Snapshot, kind Pot
 		}
 	}
 	defer f.e.In.CloseAll()
-	if n := f.refillBelt(ctx, snap, grid, kind); n > 0 {
-		f.info("potion: in-fight belt refill", "kind", kind.String(), "moved", n, "life", snap.Player.Life, "max", snap.Player.MaxLife)
-		return nil // the belt drinks by hotkey on the next tick
-	}
 	w, h := f.itemSize(it.Class)
 	c := grid.ItemCenter(it.Item.GX, it.Item.GY, w, h)
 	if err := f.e.In.MoveMouse(c.X, c.Y); err != nil {
@@ -201,10 +197,48 @@ func (f *Fighter) refillBelt(ctx context.Context, snap *d2.Snapshot, grid panel.
 }
 
 // refillWanted says a fight with an empty healing belt and two or more healing potions in the pack may spend one panel
-// visit on refilling the belt (combat.fightRefillN > 0) where Decide asked for a town portal.
+// visit on refilling the belt (combat.fightRefillN > 0). It does not wait for HealReady: a Minor Healing still working
+// above combat.potionEmergencyPct holds the next drink back (healAllowed), which is exactly when the belt runs dry (V, bot
+// logs: chicken at 27 to 29 percent with the belt empty and 11 potions in the pack).
 func (f *Fighter) refillWanted(snap *d2.Snapshot, in SafetyInput) bool {
-	if in.Tune.FightRefillN <= 0 || snap == nil || snap.Inventory == nil || !f.packDrinkWanted(snap, in) {
+	return in.InFight && f.refillOK(snap, in.Belt)
+}
+
+// refillOK is refillWanted without the fight test (drinkMode already follows a decision): knob on, not in town, no
+// healing or rejuvenation in the belt, life under the pack drink line, no backoff, two or more pack potions.
+func (f *Fighter) refillOK(snap *d2.Snapshot, belt Belt) bool {
+	if snap == nil || snap.Inventory == nil || snap.Player == nil || snap.Player.InTown() || f.tune().FightRefillN <= 0 {
 		return false
 	}
-	return f.packPotionCount(snap, PotionHealing) >= 2
+	if belt.Count(PotionHealing)+belt.Count(PotionRejuv) > 0 || pct(snap.Player.Life, snap.Player.MaxLife) >= packDrinkLine(f.tune()) {
+		return false
+	}
+	f.diagMu.Lock()
+	backed := f.now().Before(f.packDrinkBackoff)
+	f.diagMu.Unlock()
+	return !backed && f.packPotionCount(snap, PotionHealing) >= 2
+}
+
+// refillVisit opens the inventory, moves pack potions into the belt (refillBelt) and closes it. It reports how many moved;
+// a visit that moved none backs off like a failed pack drink.
+func (f *Fighter) refillVisit(ctx context.Context, snap *d2.Snapshot, kind PotionKind) int {
+	grid, err := f.inventoryGrid(snap)
+	if err != nil {
+		return 0
+	}
+	if !snap.UI.Open(d2.UIInventory) {
+		if f.e.In.Key("i") != nil || !f.waitUI(ctx, d2.UIInventory) {
+			return 0
+		}
+	}
+	defer f.e.In.CloseAll()
+	n := f.refillBelt(ctx, snap, grid, kind)
+	if n == 0 {
+		f.diagMu.Lock()
+		f.packDrinkBackoff = f.now().Add(packDrinkBackoff)
+		f.diagMu.Unlock()
+		return 0
+	}
+	f.info("potion: in-fight belt refill", "kind", kind.String(), "moved", n, "life", snap.Player.Life, "max", snap.Player.MaxLife)
+	return n
 }
