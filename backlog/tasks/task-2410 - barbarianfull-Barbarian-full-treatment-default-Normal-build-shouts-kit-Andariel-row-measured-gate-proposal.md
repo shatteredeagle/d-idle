@@ -27,6 +27,9 @@ owns:
   - "docs/classes/barbarian.md"
   - "internal/combat/classdata/profiles.json"
   - "internal/combat/barbarian_shouts_test.go"
+  - "internal/combat/barbshouts_test.go"
+  - "internal/combat/necro.go"
+  - "internal/combat/upkeep.go"
 evidence: "offline unit tests (gear tier, encounter row, shout rows); arena cells in docs/probes/barbarian-andariel-2026-12-05.md"
 result: "TODO"
 exclusive: []

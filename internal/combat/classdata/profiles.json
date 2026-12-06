@@ -1000,8 +1000,10 @@
    ],
    "upkeep": {
     "vital": [
-     "Battle Orders"
-    ]
+     "Battle Orders",
+     "Shout"
+    ],
+    "recastPct": 25
    },
    "layout": {
     "Battle Orders": "f1",
@@ -1239,6 +1241,14 @@
      "Shout"
     ]
    ],
+   "upkeep": {
+    "vital": [
+     "Battle Command",
+     "Battle Orders",
+     "Shout"
+    ],
+    "recastPct": 25
+   },
    "layout": {
     "Bash": "f1",
     "Double Swing": "f2",
@@ -1593,6 +1603,14 @@
      "Shout"
     ]
    ],
+   "upkeep": {
+    "vital": [
+     "Battle Command",
+     "Battle Orders",
+     "Shout"
+    ],
+    "recastPct": 25
+   },
    "layout": {
     "Bash": "f1",
     "War Cry": "f2",
@@ -2010,8 +2028,11 @@
    ],
    "upkeep": {
     "vital": [
-     "Battle Orders"
-    ]
+     "Battle Command",
+     "Battle Orders",
+     "Shout"
+    ],
+    "recastPct": 25
    },
    "layout": {
     "Bash": "f1",
