@@ -14,6 +14,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | bot.savePointRiskPct | by_design | 2026-12-03 | 2026-12-06 | Same arm as bot.savePointCapMin. |
 | respec.driver | by_design | 2026-12-04 | 2026-12-07 | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
 | combat.antidoteNormal | dark | 2026-12-05 | 2026-12-08 | a Normal soak where poison damage taken from non-boss monsters (Fallen, spiders, Dark Ones) is a measured loss and the drink lowers it with no potion shortage |
+| merc.earlyHireLevel | dark | 2026-12-05 | 2026-12-08 | Pace table clvl 8 to 15 with the early hire: game minutes, deaths and gold per hour no worse than today; proposed on value 8 (Koolo) |
 | bot.arbiterControl | enabled | 2026-11-26 | 2026-12-09 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-09 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
 | bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-09 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
@@ -35,8 +36,8 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (none) no milestone | 335 | 124 | 10 | 7 | 95 | 0 | 99 | 37% | 2026-12-06 | 214 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
 | m-10 Backlog and merge tooling | 30 | 25 | 0 | 0 | 5 | 0 | 0 | 83% | 2026-12-06 | 0 | - |
-| (none) no milestone | 332 | 124 | 10 | 6 | 94 | 0 | 98 | 37% | 2026-12-05 | 212 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
 | m-6 Combat loadout | 57 | 33 | 2 | 1 | 4 | 0 | 17 | 58% | 2026-12-05 | 69 | TASK-1714 necroarena, TASK-1658 sorcstatic, TASK-1661 respecdriver |
 | m-14 Proving Ground and lab | 119 | 111 | 2 | 0 | 4 | 0 | 0 | 93% | 2026-12-05 | 8 | TASK-1632 sweepnight, TASK-2300 kolbotlane2 |
 | m-15 Town and economy | 63 | 49 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-05 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
