@@ -34,7 +34,7 @@ func TestBeltFillStep(t *testing.T) {
 	if r.beltFillStep(context.Background(), s) || bf.calls != 1 {
 		t.Error("filled again inside the backoff")
 	}
-	r.e.Clock.Sleep(beltFillBackoff + time.Second)
+	r.e.Clock.Sleep(time.Duration(r.e.Tune.Resource.BeltRefillSec)*time.Second + time.Second)
 	bf.needs = false
 	if r.beltFillStep(context.Background(), s) || bf.calls != 1 {
 		t.Error("filled without a need")
@@ -58,8 +58,10 @@ func TestBeltFillStepUrgentRadius(t *testing.T) {
 			p := &d2.Player{Area: 7, Life: 200, MaxLife: 250, Class: class, X: 100, Y: 100}
 			inv := &d2.Inventory{}
 			inv.Items = append(inv.Items, d2.Unit{ID: 50, Type: d2.TypeItem, Class: 1, Item: &d2.Item{Where: d2.ContInventory}})
-			if tc.beltHP {
-				inv.Items = append(inv.Items, d2.Unit{ID: 51, Type: d2.TypeItem, Class: 1, Item: &d2.Item{Where: d2.ContBelt}})
+			if tc.beltHP { // a belt at the kit minimum (the urgent radius is for a belt under it, card beltrefill)
+				for i := 0; i < rg.r.e.Tune.Resource.KitMinHP; i++ {
+					inv.Items = append(inv.Items, d2.Unit{ID: uint32(51 + i), Type: d2.TypeItem, Class: 1, Item: &d2.Item{Where: d2.ContBelt}})
+				}
 			}
 			m := d2.Unit{ID: 9, Type: d2.TypeMonster, Class: 10, Mode: d2.MonModeStand, X: 100 + tc.hostileAt, Y: 100}
 			s := &d2.Snapshot{State: d2.StateInGame, Player: p, Inventory: inv, Monsters: []d2.Unit{m}}
