@@ -169,6 +169,7 @@
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
+| officialcert | proposed | - | `data/seeds/heldout.d/officialcert.json`<br>`docs/probes/official-cert-2026-12-06.md`<br>`docs/probes/official-cert-2026-12-06/` | - |
 | testerpack | proposed | - | `tools/tester-pack.sh`<br>`docs/tester-guide.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
@@ -248,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c66155982 12-06 10:58 `Merge agent/officialcert: Merge branch 'main' into officialcert` (officialcert)
+- 35efcf7c4 12-06 10:57 `Merge branch 'main' into officialcert` (-)
 - 180e51b9e 12-06 10:55 `Merge agent/act3fid: Merge branch 'main' into act3fid` (act3fid)
 - 473342392 12-06 10:54 `Merge branch 'main' into act3fid` (-)
 - 6528d935c 12-06 10:53 `Merge agent/barbsmefin: Merge branch 'main' into barbsmefin` (barbsmefin)
@@ -256,6 +259,4 @@
 - 2f24440df 12-06 10:48 `Merge branch 'main' into officialtown` (-)
 - 714e762c0 12-06 10:42 `Merge agent/slbuilds: Merge branch 'main' into slbuilds` (slbuilds)
 - 85528f837 12-06 10:40 `Merge branch 'main' into slbuilds` (-)
-- d20631509 12-06 10:39 `Merge agent/slgear: slgear: tiers for the two new rows` (slgear)
-- 11a8681c6 12-06 10:35 `Merge origin/main into agent/slbuilds` (-)
 <!-- statusgen:end -->
