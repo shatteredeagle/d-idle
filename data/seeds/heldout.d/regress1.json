@@ -212,9 +212,24 @@
           4429,
           4430,
           4431
+        ],
+        "new_farmsched_off_on_win_12": [
+          4440,
+          4441,
+          4442,
+          4443,
+          4444,
+          4445,
+          4446,
+          4447,
+          4448,
+          4449,
+          4450,
+          4451
         ]
       },
-      "rule": "if the base arm also fails to start the boss run on the Windows lab (about half the seeds) the drop is a host effect, not a code regression; if the base is fine on Windows and the new arm is fine on a Mac, the same; if the new arm fails on both hosts it is a regression and the bisect names the lane"
+      "rule": "if the base arm also fails to start the boss run on the Windows lab (about half the seeds) the drop is a host effect, not a code regression; if the base is fine on Windows and the new arm is fine on a Mac, the same; if the new arm fails on both hosts it is a regression and the bisect names the lane",
+      "note3": "arm new_farmsched_off: the tip with -knob leveler.farmSchedule=0 (the off switch of the farmsched lane), Windows lab, registered before its run"
     }
   }
 }
