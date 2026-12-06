@@ -40,7 +40,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-6 Combat loadout | 57 | 33 | 2 | 1 | 4 | 0 | 17 | 58% | 2026-12-05 | 69 | TASK-1714 necroarena, TASK-1658 sorcstatic, TASK-1661 respecdriver |
 | m-14 Proving Ground and lab | 119 | 111 | 2 | 0 | 4 | 0 | 0 | 93% | 2026-12-05 | 8 | TASK-1632 sweepnight, TASK-2300 kolbotlane2 |
 | m-15 Town and economy | 63 | 49 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-05 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-16 Quests and navigation | 116 | 107 | 1 | 1 | 4 | 0 | 2 | 92% | 2026-12-05 | 10 | TASK-2440 wiredeliv, TASK-2028 shrinewell, TASK-983 bsmdef |
+| m-16 Quests and navigation | 116 | 107 | 2 | 0 | 4 | 0 | 2 | 92% | 2026-12-05 | 10 | TASK-2440 wiredeliv, TASK-2028 shrinewell, TASK-983 bsmdef |
 | m-19 Watch screen and UI | 120 | 118 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-05 | 0 | TASK-2330 viewerfps2mac |
 | m-21 Bot core and arbiter | 147 | 123 | 4 | 0 | 9 | 0 | 8 | 84% | 2026-12-05 | 24 | TASK-2291 stalls, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 20 | 17 | 1 | 0 | 0 | 0 | 2 | 85% | 2026-12-05 | 4 | TASK-1812 wintestsci, TASK-745 mgonejob, TASK-1811 ciwinfix |

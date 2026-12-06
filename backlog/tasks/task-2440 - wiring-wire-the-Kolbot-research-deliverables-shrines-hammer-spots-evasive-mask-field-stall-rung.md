@@ -1,7 +1,7 @@
 ---
 id: TASK-2440
 title: 'wiredeliv: call the Kolbot research deliverables (shrines, hammer spots, evasive mask, field stall rung)'
-status: Queued
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'
@@ -44,7 +44,7 @@ owns:
   - "docs/probes/wiring-2026-12.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-06 02:31'
+updated_date: '2026-12-06 02:39'
 ---
 
 ## Description
