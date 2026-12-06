@@ -35,7 +35,13 @@ func TestKitHealingSlackOnClampedFloor(t *testing.T) {
 // grounds are unchanged. The self-heal relax lowers the floor by one more potion, never below one.
 func TestTowerLeaveHalvesTheKitAndRelaxLowersTheFloor(t *testing.T) {
 	for name, caster := range map[string]bool{"paladin": false, "sorceress": true} {
-		w := routeWorld(19, func(w *task.World) { w.Caster = caster; w.ManaPotions = 9; w.HasMerc = true; w.MaxLife = 300; w.TowerMinLevel = 15 })
+		w := routeWorld(19, func(w *task.World) {
+			w.Caster = caster
+			w.ManaPotions = 9
+			w.HasMerc = true
+			w.MaxLife = 300
+			w.TowerMinLevel = 15
+		})
 		w.KitPlan = &task.KitPlan{Healing: 6, Portals: 1, HealingSlack: 1}
 		w.Potions = 2
 		if why := task.TowerWhy(w); why == "" {
