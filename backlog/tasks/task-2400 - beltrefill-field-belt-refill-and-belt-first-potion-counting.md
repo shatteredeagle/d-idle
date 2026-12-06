@@ -17,8 +17,10 @@ branch: agent/beltrefill
 ship: on
 lane: next
 verified: U
+partial: true
+partial_reason: "labs were full: arm C (caster buffer on) and seeds 4008-4015 not run; the caster buffer stays off"
 evidence: "log line `belt refill: moved N potions from the pack`; row route.manakitfit-sorc seeds 4000-4015 (data/seeds/heldout.d/beltrefill.json)"
-result: "Offline part done: the field belt fill (beltFillStep) now has knobs resource.beltRefillSec and resource.beltRefillRadius, its urgent radius covers a mana gap and a healing belt under the kit minimum (was: healing belt empty), and the road guard and kit gate count pack potions only when the belt cannot take them or a fill moved nothing. Lab arms: see docs/probes/belt-refill-2026-12-05.md. Not verified on a live game."
+result: "Offline part done: the field belt fill (beltFillStep) now has knobs resource.beltRefillSec and resource.beltRefillRadius, its urgent radius covers a mana gap and a healing belt under the kit minimum (was: healing belt empty), and the road guard and kit gate count pack potions only when the belt cannot take them or a fill moved nothing. Lab: arm B 0 deaths in 8 seeds (4000-4007, M4), arm A 0 in 4 (M1), arm C not run; see docs/probes/belt-refill-2026-12-05.md. Not verified on a live game."
 owns:
   - "internal/bot/resource.go"
   - "internal/bot/routeguard.go"
