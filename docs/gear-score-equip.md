@@ -16,4 +16,15 @@ Lessons so far (2026-12-06):
 - `labrun` runs one job per mirrored tree: each concurrent run needs its own worktree (A and B of one seed need two).
 - Relaunched with the fix: arm A job 20261206-130258-15146c-f330f8 (m4, started 13:03 EST), arm B job 20261206-133218-1759e0-5a395e (m4, started 13:32 EST), seed 2600. Seeds 2601 to 2605 not launched (m4 slots shared with other agents, 5 of 4 at times).
 
-Results: (filled in below when the runs finish; fetch with `tools/labmac.sh fetch JOB`)
+Results, seed 2600, UNDECIDED (one seed per arm, no Andariel fight started, the A/B is not a verdict):
+
+| | arm A (default build, default equip) | arm B (sololeveling_paladin_start, gearScore 1) |
+|---|---|---|
+| job | 20261206-130258-15146c-f330f8 | 20261206-133218-1759e0-5a395e |
+| game minute at clvl 10 / 14 / 18 | 110 / 290 / 1099 | 123 / 266 / 718 |
+| first at clvl 19 / 20 | 1950 / not reached | 882 / 1177 |
+| state when cancelled (15:05 EST) | game minute 2015, clvl 19, 1 death, gold 188 | game minute 1508, clvl 20, 2 deaths, gold 2623 plus 6644 stash |
+| Andariel | never started | never started |
+| writes after start | 0 (no setup writes) | 0 |
+
+Both runs looped on the early-route potion guard (`route guard: blocked tower (N healing potions < 6)`, `< 5` for arm B, with 3 to 5 potions in the pack) from about game minute 1100 (A) and 700 (B), farming Dark Wood and Stony Field while burning potions (A used 509, B 422; 15 and 37 bot restarts). A had no gold; B had gold and did not refill. Cancelled at 15:05 EST to free the Mac slots. The fix is card earnpath (potion floor); seeds 2600 to 2605 are to be relaunched on the fixed tip, both arms, one worktree per concurrent job. Full bot logs, journals and board files are kept in ~/.cache/slgear/evidence/<job>/out (not in git).
