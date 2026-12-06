@@ -541,8 +541,7 @@
     "necromancer_summoner_normal30",
     "necromancer_summoner_endgame90",
     "necromancer_summoner_guide",
-    "necromancer_summoner_sme",
-    "necromancer_summoner_solid"
+    "necromancer_summoner_sme"
    ],
    "identity": "Army caster with skeletons and mages.",
    "summary": "Minions take the hits, so the hero rarely dies in Normal. Slow on bosses at clvl 25 to 35 and the army needs upkeep in every area.",
@@ -620,11 +619,6 @@
      "table": "necromancer_summoner_sme",
      "label": "Veteran's path (newer)",
      "why": "A plan from a Diablo II veteran; newer and less proven."
-    },
-    {
-     "table": "necromancer_summoner_solid",
-     "label": "Summoner with more Energy",
-     "why": "Table B, 15 stat points moved from Vitality to Energy at level 14 to 16, for army upkeep mana. Measured in necrosolid."
     }
    ]
   },
