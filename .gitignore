@@ -51,3 +51,6 @@ cmd/d2dsetup/d2dsetup
 # Archify output (tools/arch/arch.sh), never committed
 /docs/arch/out/
 /tools/leakcheck-bin/
+
+# lab mirror facts (tools/mirrorfacts.sh); sent to a mirror without .git, never committed
+/MIRROR_FACTS.json

@@ -1500,11 +1500,27 @@ func runBasis(s scenario.Scenario, r scenario.Run, dir string) *scenario.RunBasi
 	}
 	knobs = envKnobs(knobs, os.Getenv("D2SCEN_KNOBS"))
 	st := gitRepoState(dir)
+	// The register is read from the checkout the runner runs in (git root of dir), so a lab host with a real checkout
+	// finds it. A mirror without .git (the Mac and Windows labs) carries MIRROR_FACTS.json from its dispatcher instead
+	// (docs/process/run-labels.md); with neither there are no register bytes and the run is Unverified.
+	var reg []byte
+	clean, onMain, source, note := st.Root != "" && len(st.Dirty) == 0, st.OnMain, "git", ""
+	switch {
+	case st.Root != "":
+		reg = scenario.ReadHeldOut(st.Root)
+	default:
+		if root := scenario.FindMirrorRoot(dir); root != "" {
+			mb := scenario.ReadMirrorBasis(root)
+			reg, clean, onMain, source, note = mb.Register, mb.TreeClean, mb.OnMain, "mirror", mb.Note
+		}
+	}
 	return &scenario.RunBasis{
 		GearDecisions:  scenario.KnobOn(knobs, scenario.KnobGearDecisions, true),
 		GearScore:      scenario.KnobOn(knobs, scenario.KnobGearScore, false),
-		SeedRegistered: scenario.SeedRegistered(scenario.ReadHeldOut(st.Root), r.Seed),
-		TreeClean:      st.Root != "" && len(st.Dirty) == 0,
-		OnMain:         st.OnMain,
+		SeedRegistered: scenario.SeedRegistered(reg, r.Seed),
+		TreeClean:      clean,
+		OnMain:         onMain,
+		Source:         source,
+		Note:           note,
 	}
 }

@@ -332,3 +332,32 @@ func TestWitnessCommand(t *testing.T) {
 		t.Errorf("%s", out.String())
 	}
 }
+
+// The label basis reads the seed register from the git root of the checkout the runner runs in (the lab host too): a
+// listed seed registers, an unlisted four-digit seed does not, and a tree with no git root registers nothing.
+func TestRunBasisSeedRegisterFromCheckout(t *testing.T) {
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Skip("no git")
+	}
+	repo := t.TempDir()
+	gitIn(t, repo, "init", "-q")
+	sd := filepath.Join(repo, "data", "seeds")
+	if err := os.MkdirAll(filepath.Join(sd, "heldout.d"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	os.WriteFile(filepath.Join(sd, "heldout.json"), []byte(`{"seeds":[101]}`), 0o644)
+	os.WriteFile(filepath.Join(sd, "heldout.d", "x.json"), []byte(`{"x":{"seeds":{"Paladin":[4000],"Sorceress":[4100]}}}`), 0o644)
+	gitIn(t, repo, "add", "-A")
+	gitIn(t, repo, "commit", "-qm", "one")
+	gitIn(t, repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+	for seed, want := range map[int64]bool{101: true, 4000: true, 4100: true, 4001: false, 1500: false} {
+		b := runBasis(scenario.Scenario{}, scenario.Run{Seed: seed}, repo)
+		if b.SeedRegistered != want || !b.TreeClean || !b.OnMain {
+			t.Errorf("seed %d: %+v", seed, b)
+		}
+	}
+	bare := t.TempDir() // a rsync mirror without .git
+	if b := runBasis(scenario.Scenario{}, scenario.Run{Seed: 101}, bare); b.SeedRegistered || b.TreeClean {
+		t.Errorf("no git root: %+v", b)
+	}
+}
