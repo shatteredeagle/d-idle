@@ -245,6 +245,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9084082c8 12-06 06:40 `Merge agent/levelfresh3: Merge branch 'main' into levelfresh` (levelfresh3)
+- c7d35ea4c 12-06 06:39 `Merge branch 'main' into levelfresh` (-)
 - ac473ef48 12-06 05:43 `Merge agent/potgrade: potgrade: probe note card id` (potgrade)
 - 85de0a306 12-06 05:31 `Merge agent/barbsme: barbsme: card boxes and result` (barbsme)
 - 53aaacf66 12-06 04:21 `Merge agent/ownsrename: Merge branch 'main' into ownsrename` (ownsrename)
@@ -253,6 +255,4 @@
 - effe6d57a 12-06 03:53 `Merge origin/main into agent/farmmana` (-)
 - a37c6cba2 12-06 02:15 `Merge agent/potsupply: potsupply: renumber card to TASK-2465 (2463 taken by cardfixdup)` (potsupply)
 - 413d66066 12-06 02:00 `Merge branch 'main' into potsupply` (-)
-- 5fd10f08d 12-06 01:34 `Merge agent/regress1: Merge remote-tracking branch 'origin/main' into agent/regress1` (regress1)
-- 35955f9ad 12-06 01:29 `Merge remote-tracking branch 'origin/main' into agent/regress1` (-)
 <!-- statusgen:end -->
