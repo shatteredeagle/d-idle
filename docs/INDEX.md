@@ -1249,6 +1249,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [belt-refill-2026-12-05.md](probes/belt-refill-2026-12-05.md): Belt refill and belt-first potion counting (card beltrefill 2400), 2026-12-05 (status: PARTIAL. Code and offline tests are done; the three-arm death check is only partly run because the Mac and...)
 - [boardorder-2026-11-20.md](probes/boardorder-2026-11-20.md): boardorder scenarios, builder long lane, 2026-11-20 (CHEATED setups: mechanics only)
 - [boardsm-progress-2026-11-21.md](probes/boardsm-progress-2026-11-21.md): Quest board state machine: migration progress (2026-11-21) (status: current. One line per merged card (design `docs/design/fable-review-2026-11-21/quest-board.md` section 5)....)
 - [boardsm-scenarios-2026-11-21.md](probes/boardsm-scenarios-2026-11-21.md): Quest board state machine scenarios, first live run (2026-11-21) (status: current. Tags: V verified (run id named), S secondary, U unverified. Host: the second worker host (16...)

@@ -5,6 +5,8 @@
 # Ground setup golden files. Exit 0 clean, 1 when any check fails. No game, no network except `git fetch`.
 # Usage: tools/preflight-local.sh [--no-fetch] [--base REF]   (default base origin/main)
 set -u
+# Go temp files on disk, not on a tmpfs /tmp (see tools/agentrun.sh); only when GOTMPDIR is unset.
+if [ -z "${GOTMPDIR:-}" ]; then GOTMPDIR=$HOME/.cache/gotmp; mkdir -p "$GOTMPDIR" 2>/dev/null && export GOTMPDIR; fi
 cd "$(dirname "$0")/.." || exit 2
 base=origin/main fetch=1
 while [ $# -gt 0 ]; do

@@ -24,6 +24,10 @@ done
 [ $# -gt 0 ] || usage
 case $ttl in ''|*[!0-9]*) echo "agentrun: bad ttl" >&2; exit 2 ;; esac
 
+# Go build and test scratch goes to disk, not to a tmpfs /tmp (2026-12-05: orphaned go-build dirs filled a 32 GB tmpfs and the
+# merge gate failed with "no space left"); only when the caller did not choose one. GOCACHE stays where it is.
+if [ -z "${GOTMPDIR:-}" ]; then GOTMPDIR=$HOME/.cache/gotmp; mkdir -p "$GOTMPDIR" 2>/dev/null && export GOTMPDIR; fi
+
 # starttime (clock ticks since boot) of a pid, field 22 of /proc/PID/stat; comm may hold spaces, so cut after the last ')'
 starttime() { local s; s=$(cat "/proc/$1/stat" 2>/dev/null) || return 1; s=${s##*) }; set -- $s; echo "${20}"; }
 
