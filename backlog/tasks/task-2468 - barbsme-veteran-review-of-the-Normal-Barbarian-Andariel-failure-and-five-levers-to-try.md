@@ -1,7 +1,7 @@
 ---
 id: TASK-2468
 title: 'barbsme: veteran review of the Normal Barbarian Andariel failure and five levers to try'
-status: Proposed
+status: Queued
 assignee:
   - live-agent
 created_date: '2026-12-06T10:23:00Z'
@@ -21,6 +21,7 @@ owns:
   - "docs/probes/barbarian-sme-review-2026-12-06.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-06 10:58'
 ---
 
 ## Description
