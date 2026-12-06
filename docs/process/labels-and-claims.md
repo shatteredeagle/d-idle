@@ -3,6 +3,8 @@
 > status: current (task govlabels, owner decisions 2026-12-03 from the governance review). Sources: [docs/cheats.md](../cheats.md), [ADR 0033](../adr/0033-setup-equipped.md), [ADR 0014](../adr/0014-memory-writes-allowed-no-crutch.md), GLOSSARY "SOLID".
 
 ## 1. The three run labels
+> Display words since 2026-12-06: Unverified, Verified (kit), Earned (play), derived from the tags below. Definitions, mapping and rules: [run-labels.md](run-labels.md). The internal tags in this section are unchanged.
+
 Every measured run carries exactly one label, set by the ledger (`d2cheat ledger --since-run <run>`), not by the author.
 
 | label | meaning |
