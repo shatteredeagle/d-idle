@@ -1,0 +1,404 @@
+{
+ "build": "sololeveling_amazon_leveling",
+ "selector": "sololeveling_amazon_leveling",
+ "class": "amazon",
+ "combat": "javelin",
+ "mana_heavy": false,
+ "tier": "experimental",
+ "unproven": true,
+ "schema": "per-clvl allocation, same shape as build-paladin-normal30-v2.json (leveler.ParseBuild). Quest points use the same clvl rows as the class's own default table (den_of_evil 5, radament, izual) so only the order differs.",
+ "note": "OPT-IN VARIANT, never a default (card slbuilds, owner request 2026-12-06: every SoloLeveling build selectable). Power Strike to 12 with Poison Javelin and Lightning Bolt (their javelin phase after the clvl 25 respec). Their repo plays this list after the clvl 25 respec; this table applies it from clvl 2 as a what-if, which their repo never does (S). Combat profile javelin is the closest of ours to their attack skill (their attack for the phase is in docs/research/sololeveling-build-inventory-2026-12-06.md). PROVENANCE AND LICENCE: the build facts (skill spending order with target levels, stat targets) are read from the public SoloLeveling prior-art repository (GPL-3.0, libs/SoloLeveling/BuildFiles/amazon.LevelingBuild.js, studied at commit e938a70) and RE-WRITTEN here as data in our own row schema by a simulation; no code, text, structure or comments of that repo are copied. This table assumes (S) the first eligible entry in list order gets each point (required level, prerequisite and the per-level skill cap min(20, clvl - reqLevel + 1) of data/capabilities respected, a blocked entry is skipped, not banked), that a point no entry can take yet waits for the next level (a quest point keeps its quest tag), that an entry blocked only by a missing prerequisite skill buys that prerequisite first (one point, as our planner does), and that stat points go to the first unmet target, 5 per level from clvl 2, class base stats as the game's. Target levels in the source: Critical Strike 1, Penetrate 1, Jab 1, Power Strike 1, Poison Javelin 1, Lightning Bolt 1, Plague Javelin 1, Charged Strike 13, Power Strike 12, Pierce 1, Lightning Fury 1, Pierce 2, Lightning Fury 2, Pierce 3, Lightning Fury 3, Pierce 5, Lightning Fury 20, Charged Strike 20, Dodge 1, Avoid 1, Evade 1, Inner Sight 1, Slow Missiles 1, Dopplezon 1, Valkyrie 1, Power Strike 20, Lightning Strike 20, Lightning Bolt 20. Stat targets: dexterity 45, strength 45, vitality 100, dexterity 55, strength 55, vitality 115, dexterity 80, strength 90, vitality 145, dexterity 90, strength 107, vitality 175, dexterity 110, vitality 210, dexterity 120, vitality 250, dexterity 147, vitality all. The optional flag some source entries carry is ignored (all entries wanted). Points this table never reaches by clvl 30: Pierce (no points left by clvl 30); Lightning Fury (no points left by clvl 30); Charged Strike (13 of 20 points by clvl 30); Avoid (no points left by clvl 30); Evade (no points left by clvl 30); Slow Missiles (no points left by clvl 30); Dopplezon (no points left by clvl 30); Valkyrie (no points left by clvl 30); Power Strike (12 of 20 points by clvl 30); Lightning Strike (no points left by clvl 30); Lightning Bolt (1 of 20 points by clvl 30). Unproven: no arena or soak run measured this table. Not verified live.",
+ "rows": [
+  {
+   "clvl": 2,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Critical Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 3,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Jab",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 4,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Inner Sight",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 5,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": []
+  },
+  {
+   "clvl": 6,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Power Strike",
+     "points": 1
+    },
+    {
+     "skill": "Dodge",
+     "points": 1
+    },
+    {
+     "skill": "Poison Javelin",
+     "points": 1,
+     "quest": "den_of_evil"
+    }
+   ]
+  },
+  {
+   "clvl": 7,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Power Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 8,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Power Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 9,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Power Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 10,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Power Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 11,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Power Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 12,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Lightning Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 13,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Power Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 14,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Power Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 15,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Power Strike",
+     "points": 1
+    },
+    {
+     "skill": "Power Strike",
+     "points": 1,
+     "quest": "radament"
+    }
+   ]
+  },
+  {
+   "clvl": 16,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Power Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 17,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Power Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 18,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Penetrate",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 19,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Plague Javelin",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 20,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 21,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 22,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 23,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Strike",
+     "points": 1
+    },
+    {
+     "skill": "Charged Strike",
+     "points": 2,
+     "quest": "izual"
+    }
+   ]
+  },
+  {
+   "clvl": 24,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 25,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 26,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 27,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 28,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 29,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Strike",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 30,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charged Strike",
+     "points": 1
+    }
+   ]
+  }
+ ]
+}
