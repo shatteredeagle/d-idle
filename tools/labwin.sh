@@ -23,6 +23,10 @@ fi
 : "${LABWIN_SSH:?set LABWIN_SSH (~/.config/d2lab/labwin.env)}" "${LABWIN_DISTRO:?set LABWIN_DISTRO}" "${LABWIN_USER:?set LABWIN_USER}" "${LABWIN_STAGE:?set LABWIN_STAGE}"
 state=${LABVENUS_STATE:-$HOME/.cache/labvenus}; mkdir -p "$state"
 SSHO=(-o BatchMode=yes -o ConnectTimeout=10)
+# every /tmp file this invocation builds is listed here and removed on every exit path (a busy or unreachable lab must not leak ~270 MB tarballs)
+TMPF=()
+cleanup() { [ ${#TMPF[@]} -eq 0 ] || rm -f -- "${TMPF[@]}"; }
+trap cleanup EXIT; trap 'exit 130' INT; trap 'exit 143' TERM
 quiet() { grep -v -E 'post-quantum|store now, decrypt|server may need to be upgraded|^$'; }
 # wsl: run a bash script (stdin) in the lab distro as the lab user; extra args are the script's $1...
 wsl() { ssh "${SSHO[@]}" "$LABWIN_SSH" "wsl -d $LABWIN_DISTRO -u $LABWIN_USER -e bash -s -- $*" 2> >(quiet >&2); }
@@ -65,9 +69,10 @@ run)
 	scname=
 	if [ -n "$sc" ]; then
 		[ -d "$sc" ] || { echo "labvenus: --sc $sc is not a directory" >&2; exit 2; }
-		scname=$(basename "$sc"); tar czf "/tmp/labvenus-sc-$job.tgz" -C "$sc" . && put "/tmp/labvenus-sc-$job.tgz" && rm -f "/tmp/labvenus-sc-$job.tgz" || exit 4
+		scname=$(basename "$sc"); TMPF+=("/tmp/labvenus-sc-$job.tgz"); tar czf "/tmp/labvenus-sc-$job.tgz" -C "$sc" . && put "/tmp/labvenus-sc-$job.tgz" && rm -f "/tmp/labvenus-sc-$job.tgz" || exit 4
 	fi
 	# the tree: tracked and untracked files that are not ignored, the working copy as it is (uncommitted work included)
+	TMPF+=("/tmp/labvenus-tree-$job.tgz")
 	git ls-files -z --cached --others --exclude-standard | tar --null -T - -czf "/tmp/labvenus-tree-$job.tgz" 2>/dev/null || exit 4
 	put "/tmp/labvenus-tree-$job.tgz" || exit 4; rm -f "/tmp/labvenus-tree-$job.tgz"
 	inner="tools/winlab/pg-winlab.sh"; [ -z "$ttl" ] || inner="$inner --ttl $ttl"; [ -z "$scname" ] || inner="$inner --sc $scname"
@@ -112,12 +117,12 @@ fetch)
 	j=${1:?job}; dest=${2:-provingground-out/win-$j}
 	ssh "${SSHO[@]}" "$LABWIN_SSH" "New-Item -ItemType Directory -Force '$LABWIN_STAGE/out' | Out-Null" 2>&1 | quiet >/dev/null
 	wsl <<< "tar czf $stage_wsl/out/$j.tgz -C \$HOME/venuslab/runs $j" || exit 4
-	mkdir -p "$dest" && scp -q "${SSHO[@]}" "$LABWIN_SSH:$LABWIN_STAGE/out/$j.tgz" "/tmp/labvenus-$j.tgz" 2> >(quiet >&2) && tar xzf "/tmp/labvenus-$j.tgz" -C "$dest" --strip-components=1 && rm -f "/tmp/labvenus-$j.tgz" \
+	TMPF+=("/tmp/labvenus-$j.tgz"); mkdir -p "$dest" && scp -q "${SSHO[@]}" "$LABWIN_SSH:$LABWIN_STAGE/out/$j.tgz" "/tmp/labvenus-$j.tgz" 2> >(quiet >&2) && tar xzf "/tmp/labvenus-$j.tgz" -C "$dest" --strip-components=1 && rm -f "/tmp/labvenus-$j.tgz" \
 		&& wsl <<< "rm -f $stage_wsl/out/$j.tgz" && echo "labvenus: fetched to $dest" ;;
 sync-corpus)
 	src=${1:-${LABWIN_CORPUS:?set LABWIN_CORPUS}}; [ -d "$src" ] || { echo "labvenus: corpus $src not found" >&2; exit 2; }
 	ssh "${SSHO[@]}" "$LABWIN_SSH" "New-Item -ItemType Directory -Force '$LABWIN_STAGE/in' | Out-Null" 2>&1 | quiet >/dev/null
-	tar cf /tmp/labvenus-corpus.tar -C "$src" . && put /tmp/labvenus-corpus.tar && rm -f /tmp/labvenus-corpus.tar || exit 4
+	TMPF+=(/tmp/labvenus-corpus.tar); tar cf /tmp/labvenus-corpus.tar -C "$src" . && put /tmp/labvenus-corpus.tar && rm -f /tmp/labvenus-corpus.tar || exit 4
 	wsl <<EOS && echo "labvenus: corpus synced from $src"
 VL=\$HOME/venuslab; rm -rf \$VL/corpus; mkdir -p \$VL/corpus; tar xf $stage_wsl/in/labvenus-corpus.tar -C \$VL/corpus; rm -f $stage_wsl/in/labvenus-corpus.tar
 EOS
@@ -127,6 +132,7 @@ setup)
 	# linked against (the distro's glibc is older, so the engine runs through the bundled loader). Game data: links to the MPQs of the
 	# owner's own install in the distro (LABWIN_GAMEDATA); nothing of Blizzard's is copied into this repo or the forge.
 	ctl_ship || exit 4
+	TMPF+=(/tmp/labvenus-go.tgz /tmp/labvenus-d2d.lab /tmp/labvenus-BUILD.txt /tmp/labvenus-vlib.tgz)
 	have=$(wsl <<< '[ -x $HOME/venuslab/sdk/go/bin/go ] && echo go; [ -x $HOME/venuslab/engine/d2d.lab ] && echo engine') 
 	case $have in *go*) ;; *) goroot=$(go env GOROOT) && tar czf /tmp/labvenus-go.tgz -C "$(dirname "$goroot")" "$(basename "$goroot")" && put /tmp/labvenus-go.tgz && rm -f /tmp/labvenus-go.tgz || exit 4
 		wsl <<EOS
