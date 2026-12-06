@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into necrosolid <!--sg:agent/necrosolid-->
 - Merge branch 'main' into mercchores <!--sg:agent/mercchores-->
 - Merge origin/main into mirrorfacts <!--sg:agent/mirrorfacts-->
 - crutchlabel: card assignee <!--sg:agent/crutchlabel-->

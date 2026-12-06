@@ -249,6 +249,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7894e970c 12-06 18:50 `Merge agent/necrosolid: Merge branch 'main' into necrosolid` (necrosolid)
+- dc6a4d3c3 12-06 18:49 `Merge branch 'main' into necrosolid` (-)
+- df71a6aab 12-06 18:40 `Merge remote-tracking branch 'origin/main' into agent/necrosolid` (-)
 - 26117f773 12-06 18:38 `Merge agent/mercchores: Merge branch 'main' into mercchores` (mercchores)
 - abc88cee8 12-06 18:37 `Merge branch 'main' into mercchores` (-)
 - 81de3819a 12-06 18:27 `Merge agent/mirrorfacts: Merge origin/main into mirrorfacts` (mirrorfacts)
@@ -256,7 +259,4 @@
 - 6f6f9f7e8 12-06 18:16 `Merge agent/slbuilds: Merge branch 'main' into runlabel2` (slbuilds)
 - ee8b4756b 12-06 18:15 `Merge branch 'main' into runlabel2` (-)
 - 9174880b1 12-06 18:13 `Merge agent/crutchlabel: crutchlabel: card assignee` (crutchlabel)
-- cca5cef58 12-06 18:03 `Merge agent/necroctl: necroctl: card controls` (necroctl)
-- 581c45ef8 12-06 17:57 `Merge remote-tracking branch 'origin/main' into agent/necroctl` (-)
-- c469953e4 12-06 17:54 `Merge agent/runlabeldocs: Merge branch 'main' into runlabeldocs` (runlabeldocs)
 <!-- statusgen:end -->
