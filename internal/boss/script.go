@@ -147,6 +147,12 @@ type Hooks struct {
 	BeforeAttack func(ctx context.Context, v View, b Mon) error // buffs (no script opens with Static Field: fixstatic)
 }
 
+// MercWatcher is the optional Actions extension that switches the fighter's merc watch (the merc-down leave rule) for a run
+// whose script sets MercWatchOff. The returned func restores it.
+type MercWatcher interface {
+	MercWatch(on bool) (restore func())
+}
+
 // Script is one boss as data plus the shared runner (Run).
 type Script struct {
 	Name     string // task.BossXxx display name
@@ -170,8 +176,11 @@ type Script struct {
 	DrinkPct         int  // life below this: drink a healing potion (the script's own line, on top of combat's)
 	PreAntidoteBelow int  // drink an antidote before the first attack when poison resist is below this and one exists
 	NoTP             bool // Ancients style: never portal out
-	MinPotions       int  // approach refuses (ErrAborted) when the character carries fewer healing potions
-	RouteMinLifePct  int  // after each route hop, life below this escapes (deep levels without a waypoint)
+	// MercWatchOff turns the fighter's merc-down leave rule off from the arrival in the arena to the end of the run (MercWatcher):
+	// a dead merc does not end the boss fight (Kolbot's Andariel script switches its merc watch off; owner direction 2026-12-06).
+	MercWatchOff    bool
+	MinPotions      int // approach refuses (ErrAborted) when the character carries fewer healing potions
+	RouteMinLifePct int // after each route hop, life below this escapes (deep levels without a waypoint)
 	// OuterClear kills the monsters around the arrival point before the boss is looked for (Blood Raven's outer skeletons
 	// and zombies, SME section 3). Zero Radius = off.
 	OuterClear OuterClear

@@ -134,6 +134,15 @@ type ChorePlan struct {
 	BufHealing, BufMana int
 	// BossPurse > 0: the gold the visit leaves with when the stash has it (the boss kit, supply profile gold_carry).
 	BossPurse int
+	// Revive, when set (the merc wiring sets it), runs the merc revive again right after the repair (card mercchores).
+	Revive MercReviver
+}
+
+// MercReviver is the merc revive as a town chore: ReviveDue says the merc is owned and dead, ReviveNow runs the revive policy
+// and says what it did ("" = nothing). Same method set as town.MercReviver.
+type MercReviver interface {
+	ReviveDue(s *d2.Snapshot) bool
+	ReviveNow(ctx context.Context) string
 }
 
 // ChoreReport is what the visit achieved. Done lists chore names that completed.

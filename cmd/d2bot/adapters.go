@@ -211,6 +211,9 @@ func (a townAdapter) Chores(ctx context.Context, p bot.ChorePlan) (bot.ChoreRepo
 	// pack still buys the town portal and the potion kit when gold allows (G1 attempt 6).
 	tp := town.ChorePlan{Heal: p.Heal, Identify: p.Identify, Sell: p.Sell, Potions: true, Scrolls: true, Repair: p.Repair,
 		Stash: p.Stash, Gold: true, Insure: p.Insure, Ammo: true, Force: p.Poverty, PotionFloor: p.PotionFloor, ReserveGold: p.ReserveGold, Antidotes: p.Antidotes, KitHealing: p.KitHealing, KitMana: p.KitMana, BufHealing: p.BufHealing, BufMana: p.BufMana, BossPurse: p.BossPurse}
+	if p.Revive != nil {
+		tp.Revive = p.Revive
+	}
 	rep, err := a.t.Chores(ctx, tp)
 	out := bot.ChoreReport{}
 	for _, s := range rep.Steps {

@@ -79,6 +79,7 @@ type Fighter struct {
 	dmu           sync.Mutex     // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
 	board         atomic.Bool    // a board boss run is running (SetBoard): a boss kill line says path=board
 	staged        atomic.Bool    // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
+	mercWatchOff  atomic.Bool    // a boss run turned the merc-down leave rule off (SetMercWatch, boss.Script.MercWatchOff)
 	sendMu        sync.Mutex     // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
 	lastDrink     map[PotionKind]time.Time
 	heal          healEffect // the healing potion still working (potioneffect.go)
@@ -470,6 +471,10 @@ func (f *Fighter) killPath() string {
 	}
 	return "leveler"
 }
+
+// SetMercWatch switches the merc-down leave rule (mercDownLeave) on or off; a boss script with MercWatchOff turns it off for
+// its run (card mercchores).
+func (f *Fighter) SetMercWatch(on bool) { f.mercWatchOff.Store(!on) }
 
 // Staged reports SetStaged.
 func (f *Fighter) Staged() bool { return f.staged.Load() }

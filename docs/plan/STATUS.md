@@ -176,6 +176,7 @@
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
 | ladder-t1 | deferred | - | `docs/ladder-t1.md` | - |
 | ladder-t2 | deferred | - | `docs/ladder-t2.md` | - |
+| mercchores | in-progress | - | `internal/questboard/readiness.go`<br>`internal/questboard/readiness_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/actgate_test.go`<br>`internal/env/tuning_quests.go`<br>`internal/env/tuning_merc.go`<br>`internal/town/chores.go`<br>`internal/town/town.go`<br>`internal/town/mercrevive_test.go`<br>`internal/bot/contracts.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/mercwire_chores_test.go`<br>`cmd/d2bot/boss.go`<br>`internal/boss/script.go`<br>`internal/boss/run.go`<br>`internal/boss/act1.go`<br>`internal/boss/mercwatch_test.go`<br>`internal/combat/mercfield.go`<br>`internal/combat/fighter.go`<br>`internal/combat/mercfield_test.go`<br>`data/seeds/heldout.d/mercchores.json` | - |
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
@@ -248,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 26117f773 12-06 18:38 `Merge agent/mercchores: Merge branch 'main' into mercchores` (mercchores)
+- abc88cee8 12-06 18:37 `Merge branch 'main' into mercchores` (-)
 - 81de3819a 12-06 18:27 `Merge agent/mirrorfacts: Merge origin/main into mirrorfacts` (mirrorfacts)
 - 7d4a387b3 12-06 18:23 `Merge origin/main into mirrorfacts` (-)
 - 6f6f9f7e8 12-06 18:16 `Merge agent/slbuilds: Merge branch 'main' into runlabel2` (slbuilds)
@@ -256,6 +259,4 @@
 - cca5cef58 12-06 18:03 `Merge agent/necroctl: necroctl: card controls` (necroctl)
 - 581c45ef8 12-06 17:57 `Merge remote-tracking branch 'origin/main' into agent/necroctl` (-)
 - c469953e4 12-06 17:54 `Merge agent/runlabeldocs: Merge branch 'main' into runlabeldocs` (runlabeldocs)
-- 33931d339 12-06 17:52 `Merge branch 'main' into runlabeldocs` (-)
-- a82ba715b 12-06 17:50 `Merge agent/slbuilds: Merge branch 'main' into runlabels` (slbuilds)
 <!-- statusgen:end -->
