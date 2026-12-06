@@ -143,5 +143,30 @@
   "superseded_seeds": "12000 to 12149 were registered first and every run was BLOCKED at the prep save (hero name of 16 characters: the name is Pg + 8 letters + class letter + the last 5 seed digits, 15 characters at most): no run reached the boss, no outcome was seen, so none was cherry-picked; 4-digit seeds replace them (checked free in data/seeds and docs/probes)",
   "belt_arms": "registered 2026-12-05 after the first default_18 cell (2 of 8) and before any belt run: the arena belt hp1,hp1,mp1,mp1 gives a mana-free Barbarian two empty mana columns and only two healing columns (bot log: mana 2, 'needs 3 potions, have 0' at the boss, Minor Healing potions); arms: belt hp1,hp1,hp1,hp1 (seeds 7350) and hp2,hp2,hp2,hp2 (seeds 7360), same cell otherwise (clvl 18, default table)",
   "default_24": "registered 2026-12-05 before any clvl 24 run: 20 failed, 22 is running, so the next level is 24 (gear tier T24)"
+ },
+ "barbarian_andariel_levers": {
+  "decided": "2026-12-06 (card barbsmelevers, TASK-2470), registered before any run of it",
+  "registered_before_any_run": true,
+  "claim": "Barbarian Andariel from town at clvl 22, default table barbarian_melee_normal30, Rogue merc, retreat on, belt hp1,hp1,mp1,mp1, 45 virtual minutes, runner judged: arms base (commit before the levers) twice (A/A) and levers (portal-first safety rule plus Howl crowd row); paired seeds, continuous metrics (chickens, Andariel life at end, anim_lock s, hostiles near, kills)",
+  "seeds": {
+   "paired_16": [
+    7400,
+    7401,
+    7402,
+    7403,
+    7404,
+    7405,
+    7406,
+    7407,
+    7408,
+    7409,
+    7410,
+    7411,
+    7412,
+    7413,
+    7414,
+    7415
+   ]
+  }
  }
 }
