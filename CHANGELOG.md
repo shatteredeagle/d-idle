@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into questionswave1 <!--sg:agent/questionswave1-->
 - tmpfix: Go temp dir on disk (agentrun, preflight-local, gowhole-early) <!--sg:agent/tmpfix-->
 - beltrefill: card partial (arm C not run) <!--sg:agent/beltrefill-->
 - Merge remote-tracking branch 'origin/main' into agent/palskills <!--sg:agent/palskills-->
