@@ -93,8 +93,7 @@
    "skills": [
     {
      "skill": "Power Strike",
-     "points": 1,
-     "quest": "den_of_evil"
+     "points": 1
     }
    ]
   },
@@ -175,7 +174,8 @@
     },
     {
      "skill": "Power Strike",
-     "points": 1
+     "points": 1,
+     "quest": "den_of_evil"
     }
    ]
   },

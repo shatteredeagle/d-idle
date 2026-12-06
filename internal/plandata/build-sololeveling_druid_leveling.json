@@ -76,8 +76,7 @@
    "skills": [
     {
      "skill": "Oak Sage",
-     "points": 1,
-     "quest": "den_of_evil"
+     "points": 1
     }
    ]
   },
@@ -163,7 +162,8 @@
     },
     {
      "skill": "Oak Sage",
-     "points": 1
+     "points": 1,
+     "quest": "den_of_evil"
     }
    ]
   },
