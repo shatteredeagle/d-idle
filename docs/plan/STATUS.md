@@ -160,6 +160,8 @@
 | uiwire | in-progress | - | `docs/design/ui-inspiration-wireframe-2026-12-06.html` | - |
 | cardfixdup | proposed | - | `backlog/tasks/task-2330 - viewerfps2-Mac-app-video-at-the-viewerfps1-rate-framefeed-ring-fps-25.md` | - |
 | levelfresh2 | proposed | - | `tools/provingground/levelfresh.sh` | - |
+| farmmana | proposed | - | `internal/task/steps.go`<br>`internal/task/gate.go`<br>`internal/task/gatechores_test.go`<br>`data/seeds/heldout.d/farmmana.json`<br>`docs/probes/farmmana-2026-12-06.md` | - |
+| barbsme | queued | - | `docs/probes/barbarian-sme-review-2026-12-06.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
@@ -243,14 +245,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 7d20a9701 12-06 01:14 `Merge agent/levelfresh2: levelfresh2: pass a 8 h ttl to the Mac runs` (levelfresh2)
-- 378a1247d 12-06 00:46 `Merge agent/cardfixdup: Merge branch 'main' into cardfixdup` (cardfixdup)
-- 941dfc0af 12-06 00:44 `Merge branch 'main' into cardfixdup` (-)
-- 760174480 12-06 00:43 `Merge agent/barbarian: Merge branch 'main' into barbarianfull` (barbarian)
-- 60f997b75 12-06 00:41 `Merge branch 'main' into barbarianfull` (-)
-- 033c7e67b 12-06 00:34 `Merge agent/palholy: Merge branch 'main' into palholy` (palholy)
-- 3fea8047e 12-06 00:32 `Merge branch 'main' into palholy` (-)
-- a86fd9dc0 12-06 00:31 `Merge agent/uiwire: UI inspiration wireframe page (Kolbot, SoloPlay, SoloLeveling, Koolo) under docs/design` (uiwire)
-- b77fc678e 12-06 00:28 `Merge remote-tracking branch 'origin/main' into agent/palholy` (-)
-- 317be36db 12-05 23:39 `Merge agent/levelfresh: Merge branch 'main' into levelfresh` (levelfresh)
+- ac473ef48 12-06 05:43 `Merge agent/potgrade: potgrade: probe note card id` (potgrade)
+- 85de0a306 12-06 05:31 `Merge agent/barbsme: barbsme: card boxes and result` (barbsme)
+- 53aaacf66 12-06 04:21 `Merge agent/ownsrename: Merge branch 'main' into ownsrename` (ownsrename)
+- 81bc65ca4 12-06 04:19 `Merge branch 'main' into ownsrename` (-)
+- ad7a62c52 12-06 04:11 `Merge agent/farmmana: farmmana: measurement, probe note, card renumbered TASK-2466` (farmmana)
+- effe6d57a 12-06 03:53 `Merge origin/main into agent/farmmana` (-)
+- a37c6cba2 12-06 02:15 `Merge agent/potsupply: potsupply: renumber card to TASK-2465 (2463 taken by cardfixdup)` (potsupply)
+- 413d66066 12-06 02:00 `Merge branch 'main' into potsupply` (-)
+- 5fd10f08d 12-06 01:34 `Merge agent/regress1: Merge remote-tracking branch 'origin/main' into agent/regress1` (regress1)
+- 35955f9ad 12-06 01:29 `Merge remote-tracking branch 'origin/main' into agent/regress1` (-)
 <!-- statusgen:end -->

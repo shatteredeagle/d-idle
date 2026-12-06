@@ -1243,6 +1243,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [backlog-verify-2026-11-29.md](probes/backlog-verify-2026-11-29.md): Backlog Verify backfill (card backlogstates, 2026-11-29) (status: current (one-off record of the Verify backfill; reader: the coordinator, who sets each card Done after its...)
 - [backlog-web-2026-11-29.md](probes/backlog-web-2026-11-29.md): Backlog.md web board on the NAS: back online (2026-11-29) (status: current. Design and deploy steps: `docs/process/backlog-board-nas.md` (deployed 2026-11-05). Tags: V...)
 - [barbarian-andariel-2026-12-05.md](probes/barbarian-andariel-2026-12-05.md): Barbarian Andariel from town: kit, builds and levels (card barbarianfull, 2026-12-05)
+- [barbarian-sme-review-2026-12-06.md](probes/barbarian-sme-review-2026-12-06.md): Barbarian Andariel: veteran review and five levers (card barbsme, 2026-12-06)
 - [barbshouts-buff-uptime-2026-12-04.md](probes/barbshouts-buff-uptime-2026-12-04.md): barbshouts: Barbarian buff uptime on the Mac lab, default table before and after (2026-12-04)
 
 `probes/baseline-runs/20261102/`
@@ -1317,6 +1318,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [farmloop-live-20261116.md](probes/farmloop-live-20261116.md): Farm loop live check in the sandbox, 2026-11-16 (status: record. Task farmlive (TASK-553). Tags: V = verified in this run (container logs, read only), U = not...)
 - [farmloop-measure.md](probes/farmloop-measure.md): Recipe: kills per minute against coverage (farm loop decay curve) (status: current. Tool `tools/farmloop/measure.py` (stdlib Python, reads stdin). Tags: V = ran once...)
 - [farmloop-on-20261115.md](probes/farmloop-on-20261115.md): Farm loop switched on in the sandbox, 2026-11-15 (status: record. Task farmloopon. Tags: V = verified in this run, U = not verified.)
+- [farmmana-2026-12-06.md](probes/farmmana-2026-12-06.md): farmmana: gate chores restock a caster's mana potions (card farmmana) (status: current (card farmmana). Tags: V = verified, S = derived, U = unchecked.)
 - [faultsoak-design-2026-11-26.md](probes/faultsoak-design-2026-11-26.md): faultsoak (TASK-979, P12) design notes, from the quest drill agent (status: runner side built (2026-11-26, card faultsoak); fork verbs are a proposal for the owner; nothing here was...)
 - [feature-soak-2026-11-26.md](probes/feature-soak-2026-11-26.md): Feature soak campaign, accelerated lab (2026-11-26, card featuresoak) (status: current. Everything here is a CHEATED/lab result: lockstep d2d lab slots, a prepared hero (declared SETUP...)
 
@@ -1478,6 +1480,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [postfix-soak1.md](probes/postfix-soak1.md): postfix-soak1: first soak on the fixed bot, Gate 1 shape (2026-10-31) (status: current. Read-only analysis of one finished hidden d2d soak (exit 0, 120 wall min, one injected d2d kill)....)
 - [postfix-soak2-analysis.md](probes/postfix-soak2-analysis.md): postfix-soak2 analysis: root causes of F1 to F6, the walking share and a ranked fix-card list (card... (status: current. Offline study of the finished Gate 1 soak 2 (postfix-soak2.md, origin/main 0b0bdb2, one seed, 2 h...)
 - [postfix-soak2.md](probes/postfix-soak2.md): postfix-soak2: Gate 1 of the d2d gate ladder on current main (2026-10-31) (status: current. One finished hidden d2d soak (exit 0, 120 wall min, one injected d2d kill), n=1 seed, not a...)
+- [potgrade-2026-12-06.md](probes/potgrade-2026-12-06.md): potgrade: in-fight belt refill and potion grade (card potgrade, 2026-12-06)
+- [potsupply-2026-12-06.md](probes/potsupply-2026-12-06.md): potsupply: pack potion drink window (card potsupply, 2026-12-06)
 - [provingground-act1more-2026-11-20.md](probes/provingground-act1more-2026-11-20.md): Act 1 boss scenarios: Blood Raven, Tools of the Trade, Andariel (card act1more, 2026-11-20) (status: current. Tags: V verified (named run or test), S secondary, U unverified. Every setup is CHEATED (level,...)
 - [provingground-act1next-2026-11-20.md](probes/provingground-act1next-2026-11-20.md): Act 1 inventory and the next two scenario parts (card act1next, 2026-11-20) (status: current. Tags: V verified (named run or test), S secondary, U unverified. Every scenario setup is CHEATED...)
 - [provingground-cain-2026-11-19.md](probes/provingground-cain-2026-11-19.md): Proving Ground rerun: Cain scroll scenarios on main with cainfix2 (2026-11-19) (status: current (card pgcain). Tags: V verified (run named), S secondary, U unverified. All runs on the builder...)
@@ -1493,6 +1497,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [questy-chunk-start-2026-11-27.md](probes/questy-chunk-start-2026-11-27.md): Why Questy's quest chunks never start (2026-11-27) (status: probe result, read-only on the Questy sandbox (2026-11-28 00:22 UTC). Answers the open question of...)
 - [questy-fresh-2026-11-28.md](probes/questy-fresh-2026-11-28.md): Questy fresh hero, 2026-11-28
 - [readiness-floors-2026-11-24.md](probes/readiness-floors-2026-11-24.md): Readiness floors from game data, not from the SME ballpark (2026-11-24)
+- [regress1-2026-12-05.md](probes/regress1-2026-12-05.md): regress1: combined no-regression check of the second wave of 2026-12-05 (card TASK-2450) (status: current (card regress1). Tags: V = read from the runner report or a log named here, S = derived from V...)
 - [respec-verb-2026-12-04.md](probes/respec-verb-2026-12-04.md): Probe: the respec verb and the Akara dialog respec on the lab d2d (card respecdriver, 2026-12-04) (status: done. Tags: **V live** (ran on the lab d2d, how said), **S** source or offline test, **U** not run. Both...)
 - [review-sweep-2026-11-28.md](probes/review-sweep-2026-11-28.md): Review sweep 2026-11-28: what is still open from the 13 Fable reviews (status: current on 2026-11-28 (card sweep1, TASK-1122). A snapshot: statuses were read from the cards and branches...)
 - [review-sweep2-2026-11-28.md](probes/review-sweep2-2026-11-28.md): Review sweep 2, 2026-11-28: the OPEN rows of sweep 1 after the fixers merged (status: current on 2026-11-28 (card sweep2, TASK-1128). A snapshot against main at `f58d585f2` (fix1b, vault2,...)

@@ -35,3 +35,8 @@ When the belt has no healing and no rejuvenation potion, a hostile is in the fig
 1. Hidden instance, throwaway Paladin, belt: three mana potions in columns 0-2, two healing potions in the pack, in town: expect `belt layout: violated`, mana back in the pack, healing in the belt.
 2. Field, belt empty of healing, one healing potion in the pack, life under 35 percent in a fight: expect `combat potion: pack drink`; check the potion left the pack and life rose. If the right click does nothing on d2d: `error ... pack potion was not used`, then the verb layer (`item use`) is the next step.
 3. Where do 6 potions in 8 boxes come from on a belt-less hero (the root of the slot misread)? Dump the equipment read and `Slots` on the sandbox character.
+
+
+## Pack drink window (card potsupply, 2026-12-06)
+
+The pack drink above fires below `combat.packDrinkPct` (55, 0 = the old window `combat.drinkRejuvPct`). The old window sat between the chicken line (25) and 35, which a crowd crosses in one tick: the Barbarian clvl 22 Andariel cell chickened 19 of 23 times with the belt empty and 8 to 11 potions in the pack (docs/probes/barbarian-andariel-2026-12-05.md). Measurement: docs/probes/potsupply-2026-12-06.md.
