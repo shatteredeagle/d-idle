@@ -214,6 +214,7 @@ data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
+data/seeds/heldout.d/farmmana.json  credit-runner  farmmana
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
 data/seeds/heldout.d/palskills.json  live-agent  palskills
 data/seeds/heldout.d/stalls.json  credit-runner  stalls
@@ -280,6 +281,7 @@ docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/engagement-tune-2026-12-04.md  live-agent  engagetune
+docs/probes/farmmana-2026-12-06.md  credit-runner  farmmana
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
@@ -490,6 +492,9 @@ internal/sweep/data.go  credit-runner  sweepnight
 internal/sweep/gen.go  credit-runner  sweepnight
 internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
+internal/task/gate.go  credit-runner  farmmana
+internal/task/gatechores_test.go  credit-runner  farmmana
+internal/task/steps.go  credit-runner  farmmana
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/mercplan_wire.go  credit-runner  mercwire
