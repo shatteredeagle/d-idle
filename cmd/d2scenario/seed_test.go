@@ -431,3 +431,94 @@ func TestTabFillValidate(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+// twoHandGame refuses a bow while both hands hold an item, like the fork's item verbs, and reports body slots.
+type twoHandGame struct {
+	fakeGame
+	slot map[int]int // item id -> body slot while worn
+}
+
+func (g *twoHandGame) Do(ctx context.Context, line string) (*d2dctl.Reply, error) {
+	f := strings.Fields(line)
+	if len(f) == 4 && f[0] == "item" && f[1] == "equip" {
+		id, _ := strconv.Atoi(f[2])
+		sl, _ := strconv.Atoi(f[3])
+		for _, it := range g.items {
+			if it.id == id && it.code == "hbw" {
+				held := 0
+				for _, s := range g.slot {
+					if s == 4 || s == 5 {
+						held++
+					}
+				}
+				if held == 2 {
+					g.lines = append(g.lines, line)
+					return nil, fmt.Errorf("d2d: twohand a second item would have to come off")
+				}
+			}
+		}
+		if _, err := g.fakeGame.Do(ctx, line); err != nil {
+			return nil, err
+		}
+		for oid, s := range g.slot { // a worn item of the slot goes back to the pack
+			if s == sl {
+				delete(g.slot, oid)
+			}
+		}
+		g.slot[id] = sl
+		return &d2dctl.Reply{Rest: "ok"}, nil
+	}
+	if len(f) == 3 && f[0] == "item" && f[1] == "unequip" {
+		id, _ := strconv.Atoi(f[2])
+		delete(g.slot, id)
+		for _, it := range g.items {
+			if it.id == id {
+				it.loc = 0
+			}
+		}
+		g.lines = append(g.lines, line)
+		return &d2dctl.Reply{Rest: "ok"}, nil
+	}
+	return g.fakeGame.Do(ctx, line)
+}
+
+func (g *twoHandGame) Items(ctx context.Context) ([]d2dctl.Item, *d2dctl.Reply, error) {
+	out, r, err := g.fakeGame.Items(ctx)
+	for i := range out {
+		id, _ := strconv.Atoi(out[i].Attrs["id"])
+		if s, ok := g.slot[id]; ok {
+			out[i].Attrs["slot"] = strconv.Itoa(s)
+			out[i].Attrs["loc"] = "1"
+		}
+	}
+	return out, r, err
+}
+
+// An Amazon bow tier: the bow is refused while the start items hold both hands, the seeding takes the other hand off and
+// wears the bow again; a Barbarian one-hander tier never needs it (card amazonfull).
+func TestApplySeedsBowTakesTheOtherHandOff(t *testing.T) {
+	for _, class := range []string{"Amazon", "Barbarian"} {
+		t.Run(class, func(t *testing.T) {
+			dir := t.TempDir()
+			g := &twoHandGame{slot: map[int]int{1: 4, 2: 5}} // start Javelin (rhand) and Buckler (lhand)
+			g.items = []*fakeItem{{id: 1, code: "jav", loc: 1}, {id: 2, code: "buc", loc: 1}}
+			s := seedScenario(class, scenario.Pre{GearTier: class + "/T18", FromSave: "clvl-18"})
+			su, err := scenario.BuildSetup(s, class, 11)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := applySeeds(context.Background(), g, su, filepath.Join(dir, "ledger.jsonl"), dir, chainStub, "h"); err != nil {
+				t.Fatal(err)
+			}
+			unequips := 0
+			for _, l := range g.lines {
+				if strings.HasPrefix(l, "item unequip") {
+					unequips++
+				}
+			}
+			if class == "Amazon" && unequips != 1 || class == "Barbarian" && unequips != 0 {
+				t.Errorf("%s: %d unequips, lines %v", class, unequips, g.lines)
+			}
+		})
+	}
+}

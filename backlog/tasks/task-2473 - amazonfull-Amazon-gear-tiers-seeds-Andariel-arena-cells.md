@@ -22,6 +22,8 @@ owns:
   - "internal/scenario/geartier_amazon_test.go"
   - "data/seeds/heldout.d/amazon.json"
   - "docs/probes/amazon-andariel-2026-12-06.md"
+  - "cmd/d2scenario/seed.go"
+  - "cmd/d2scenario/seed_test.go"
 exclusive: []
 contracts: []
 ---

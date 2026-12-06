@@ -30,8 +30,8 @@ func TestAmazonTiersLoad(t *testing.T) {
 				t.Errorf("%s: %s needs strength %d dex %d (known %v), the table gives %d/%d", name, it.Code, r, reqDex[it.Code], ok, str, dex)
 			}
 		}
-		if tr.Items[0].Slot != "lhand" {
-			t.Errorf("%s: the quiver goes on first (a worn Buckler blocks a bow)", name)
+		if tr.Items[0].Slot != "rhand" || tr.Items[1].Slot != "lhand" {
+			t.Errorf("%s: the bow goes on first, then the quiver", name)
 		}
 		if slots["rhand"] != "hbw" || slots["lhand"] != "aqv" {
 			t.Errorf("%s: bow path wants hbw in rhand and aqv in lhand, got %v", name, slots)
