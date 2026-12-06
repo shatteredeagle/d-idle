@@ -85,6 +85,10 @@ func BRLine(w World) string {
 // Akara; U: price not read from the install here). Below it the gate passes without them.
 const antidoteGold = 150
 
+// manaPotGold is the gold from which a missing mana potion counts as a kit shortfall a chores trip can fix (a Minor Mana
+// Potion costs about 30 gold at the shop, three of them about 100, U: judgment; below it the trip would end "ran but still needed").
+const manaPotGold = 100
+
 // MercAlive is the optional merc state reader hook (M3 fills it): alive is meaningful only when known. The default,
 // nil, means unknown and the merc rule passes. Set it once at start-up, before the bot runs.
 var MercAlive func() (alive bool, known bool)
@@ -271,7 +275,7 @@ func gateReady(q string) func(World) *Fault {
 	}
 }
 
-// choresStep is StepChores that also runs while the gate's antidotes are short (only those: a missing potion or scroll
+// choresStep is StepChores that also runs while the gate's antidotes or a caster's mana potions are short (only those: a missing potion or scroll
 // the purse cannot buy must not loop the chores, TestFreshCharacterStartsWithTheDen...). StepChores alone only needs
 // healing potions, so a gate that failed on antidotes inserted a step that skipped itself and the quest parked after
 // three tries ("0 antidotes < 2" with 7 town visits that bought none, probe andariel-setup-equipped-2026-12-03).
@@ -280,6 +284,11 @@ func (g BossGate) choresStep(stepID string) Step {
 	base := s.Need
 	s.Need = func(w World) (bool, Evidence) {
 		if g.Antidotes > 0 && w.Antidotes < g.Antidotes && w.Gold >= antidoteGold {
+			return true, EvMemory
+		}
+		// a caster short of the gate's mana potions: the farm bands (Catacombs) drink them and healing alone never sent the hero
+		// shopping, so the quest parked after three tries ("2 mana potions < 3 (caster)", regress1 2026-12-05, 7 of 12 seeds)
+		if g.ManaPots > 0 && w.Caster && w.ManaPotions < g.ManaPots && w.Gold >= manaPotGold {
 			return true, EvMemory
 		}
 		return base(w)
