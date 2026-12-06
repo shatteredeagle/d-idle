@@ -163,6 +163,41 @@
       "cell": "Sorceress clvl 18, same flags as the main cell, Mac hosts only (one engine build)",
       "rule": "a step is bad when 2 or more of its 6 seeds never start the boss run (end timeout, no boss attempt); good when 0; 1 is extended by 6 fresh seeds",
       "note": "c4 (the merge just before the packbuffer merge 4523feafc) added 2026-12-05 after reading the packbuffer diff: casters lost the pack buffer of 2 to 8 mana potions and the Andariel route guard wants 3; registered before its first run"
+    },
+    "host_control": {
+      "registered_before_any_run": true,
+      "decided": "2026-12-05 after the Sorceress main cell (new on the Windows lab 5 of 12, base on a Mac 10 of 11) and the tip control on a Mac (5 of 6): the arms ran on different engine builds, so the cell needs a 2x2 host control",
+      "seeds": {
+        "base_on_win_12": [
+          4400,
+          4401,
+          4402,
+          4403,
+          4404,
+          4405,
+          4406,
+          4407,
+          4408,
+          4409,
+          4410,
+          4411
+        ],
+        "new_on_mac_12": [
+          4420,
+          4421,
+          4422,
+          4423,
+          4424,
+          4425,
+          4426,
+          4427,
+          4428,
+          4429,
+          4430,
+          4431
+        ]
+      },
+      "rule": "if the base arm also fails to start the boss run on the Windows lab (about half the seeds) the drop is a host effect, not a code regression; if the base is fine on Windows and the new arm is fine on a Mac, the same; if the new arm fails on both hosts it is a regression and the bisect names the lane"
     }
   }
 }
