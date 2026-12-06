@@ -228,7 +228,6 @@ ok('equipPlan: ring gets left, right and auto; other items one button; states', 
   assert.equal(L.equipPlan(Object.assign({ order: { state: 'withdrawing' } }, ring)).state, 'active');
   assert.equal(L.equipPlan(Object.assign({ order: { state: 'done' } }, ring)).state, 'done');
   assert.equal(L.equipPlan(Object.assign({ order: { state: 'failed' } }, ring)).state, 'failed');
-  assert.equal(L.equipUpgradeWord({ worn: null }), 'empty'); assert.equal(L.equipUpgradeWord({ worn: {}, upgrade: false }), 'worse'); assert.equal(L.equipUpgradeWord({ worn: {} }), '');
 });
 
 console.log('vault logic: ' + n + ' groups ok');

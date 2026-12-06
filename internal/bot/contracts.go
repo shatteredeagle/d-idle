@@ -129,6 +129,9 @@ type ChorePlan struct {
 	KitHealing int
 	// KitMana > 0: the same for mana potions (town.plan >= 2: the planner's mana minimum for the guard kit).
 	KitMana int
+	// BufHealing and BufMana > 0: spare potions on top of the belt and the kit minimum, bought last when the gold and the
+	// pack cells allow (PACKBUFFER, d2.PackBufferFor).
+	BufHealing, BufMana int
 	// BossPurse > 0: the gold the visit leaves with when the stash has it (the boss kit, supply profile gold_carry).
 	BossPurse int
 }

@@ -7,6 +7,7 @@ package watch
 // sets the 'after' window against an equally long 'before' window.
 
 import (
+	_ "embed"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -527,6 +528,35 @@ type PolicyOptionView struct {
 	Teaser string `json:"teaser,omitempty"`
 }
 
+//go:embed policyvisible.json
+var policyVisibleJSON []byte
+
+type visibleRow struct {
+	ID      string   `json:"id"`
+	Options []string `json:"options"`
+}
+
+// policyVisible is the launch sheet: the visible rows in order, then the risk dial (card sheettrim).
+var policyVisible = func() []visibleRow {
+	var f struct {
+		Rows []visibleRow `json:"rows"`
+		Dial visibleRow   `json:"dial"`
+	}
+	if err := json.Unmarshal(policyVisibleJSON, &f); err != nil {
+		panic("policyvisible.json: " + err.Error())
+	}
+	return append(f.Rows, f.Dial)
+}()
+
+// PolicyVisibleRows lists the visible rows and their options (the proof rows cover exactly these).
+func PolicyVisibleRows() map[string][]string {
+	m := map[string][]string{}
+	for _, r := range policyVisible {
+		m[r.ID] = r.Options
+	}
+	return m
+}
+
 type PolicyEffectView struct {
 	Since    float64        `json:"since"`
 	Option   string         `json:"option"`
@@ -540,7 +570,8 @@ type PolicyRowView struct {
 	Help    string             `json:"help"`
 	Current string             `json:"current"`
 	Default string             `json:"default"`
-	Changed bool               `json:"changed"` // not the default
+	Changed bool               `json:"changed"`        // not the default
+	Dial    bool               `json:"dial,omitempty"` // the one risk dial, shown last
 	Options []PolicyOptionView `json:"options"`
 	Effect  *PolicyEffectView  `json:"effect,omitempty"`
 	// EffectNote says why there is no effect line (never changed this run, set before this run).
@@ -565,11 +596,19 @@ func (p *PolicySheet) View() (PolicyView, error) {
 	}
 	now := p.now()
 	v := PolicyView{Schema: policySchema, Class: class, Now: now, Rows: []PolicyRowView{}, Legend: policyLegend}
+	byRow := map[string]*decide.PolicyRow{}
 	for _, r := range rows {
+		byRow[r.ID] = r
+	}
+	for vi, vr := range policyVisible {
+		r := byRow[vr.ID]
+		if r == nil {
+			continue
+		}
 		cur := p.current(r)
-		rv := PolicyRowView{ID: r.ID, Label: r.Label, Help: r.Help, Current: cur, Default: r.Default, Changed: cur != r.Default, Options: []PolicyOptionView{}}
+		rv := PolicyRowView{Dial: vi == len(policyVisible)-1, ID: r.ID, Label: r.Label, Help: r.Help, Current: cur, Default: r.Default, Changed: cur != r.Default, Options: []PolicyOptionView{}}
 		for _, o := range r.Options {
-			if o.Hidden && o.ID != cur {
+			if (o.Hidden || !containsStr(vr.Options, o.ID)) && o.ID != cur {
 				continue
 			}
 			ov := PolicyOptionView{ID: o.ID, Label: o.Label, Current: o.ID == cur, Default: o.ID == r.Default, Suboptimal: o.Suboptimal,
@@ -819,7 +858,7 @@ var policyTmpl = template.Must(template.New("policy").Parse(`<!DOCTYPE html>
 <section class="d-card" aria-labelledby="p-head"><h1 id="p-head">Policy sheet ({{.Class}})</h1>
 <p>How the hero handles its chores. Set it once, change it any time. Poor choices are allowed: try them and read what they cost.</p>
 <p class="d-hint">{{.Legend}}</p></section>
-{{range .Rows}}<section class="d-card" data-row="{{.ID}}" aria-labelledby="row-{{.ID}}"><h2 id="row-{{.ID}}">{{.Label}}</h2><p>{{.Help}}</p>
+{{range .Rows}}<section class="d-card" data-row="{{.ID}}" aria-labelledby="row-{{.ID}}"><h2 id="row-{{.ID}}">{{.Label}}{{if .Dial}} <span class="d-badge">risk dial</span>{{end}}</h2><p>{{.Help}}</p>
 <div class="opts">{{$row := .ID}}{{range .Options}}<div class="opt{{if .Current}} cur{{end}}">
 {{if .Locked}}<button type="button" class="d-btn" data-size="sm" data-variant="ghost" disabled aria-disabled="true">{{.Label}}</button> <span class="d-badge">locked</span> <span class="d-hint">{{.Teaser}}{{if .Price}} Costs {{.Price}} tally.{{end}}</span> <button type="button" class="d-btn" data-size="sm" data-variant="ghost" data-act="buy" data-unlock="{{.Unlock}}">Unlock{{if .Price}} ({{.Price}} tally){{end}}</button>{{else}}<button type="button" class="btn small{{if .Current}} primary{{end}}" data-act="policy" data-row="{{$row}}" data-option="{{.ID}}" {{if .Current}}aria-pressed="true"{{else}}aria-pressed="false"{{end}}>{{.Label}}</button>{{end}}
 {{if .Says}}<span class="d-hint">{{.Says}}</span>{{end}}{{if .Default}}<span class="d-badge">default</span>{{end}}{{if .Suboptimal}}<span class="d-badge">your call</span> <span class="d-hint">{{.Risk}}</span>{{end}}

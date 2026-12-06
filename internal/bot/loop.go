@@ -1041,6 +1041,7 @@ func (r *Runner) fullChores(reason string) ChorePlan {
 	p := ChorePlan{Reason: reason, Heal: true, Potions: true, Repair: true, Identify: true, Sell: true, Stash: true, GoldFloor: r.e.Tune.Bot.GoldFloor,
 		Antidotes: r.antidotesWanted()}
 	p.KitHealing, p.KitMana = r.routeKit()
+	r.fillPackBuffer(&p, r.latest())
 	p.BossPurse = r.bossPurse()
 	return p
 }
@@ -1052,6 +1053,9 @@ func (r *Runner) fullChores(reason string) ChorePlan {
 func (r *Runner) withRouteKit(p ChorePlan) ChorePlan {
 	if p.Potions && p.KitHealing == 0 {
 		p.KitHealing, p.KitMana = r.routeKit()
+	}
+	if p.Potions && p.BufHealing+p.BufMana == 0 {
+		r.fillPackBuffer(&p, r.latest())
 	}
 	if p.Potions && p.Antidotes == 0 { // the potion and heal trips of the resource policy bought none; the Andariel gate checks the stock
 		p.Antidotes = r.antidotesWanted()
