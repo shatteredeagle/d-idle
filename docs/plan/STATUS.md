@@ -246,6 +246,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b9c24c5e7 12-06 10:28 `Merge agent/solidstatus: solidstatus: status table, fresh Paladin 11/12 and Sorceress 12/12 on main, card TASK-2641` (solidstatus)
 - f18a1769d 12-06 09:18 `Merge agent/amazon: Merge branch 'main' into amazonfull` (amazon)
 - af07ca7cf 12-06 09:17 `Merge branch 'main' into amazonfull` (-)
 - 81b11ef5c 12-06 09:12 `Merge agent/launchstopfix: Merge branch 'main' into launchstopfix` (launchstopfix)
@@ -255,5 +256,4 @@
 - ce730a046 12-06 08:13 `Merge agent/barbsme: barbsmelevers: renumber card to TASK-2472 (2470 is labwinleak's), town.tpTomeTarget knob (tome top-up 7, was fixed 5), portal supply finding` (barbsme)
 - 2c1d322f0 12-06 08:02 `Merge agent/barbsme: Merge branch 'main' into barbsmelevers` (barbsme)
 - 2f11df644 12-06 08:01 `Merge branch 'main' into barbsmelevers` (-)
-- bc846b018 12-06 06:44 `Merge agent/labwinleak: labwinleak: labwin.sh removes /tmp tarballs on every exit path (trap), card TASK-2470` (labwinleak)
 <!-- statusgen:end -->
