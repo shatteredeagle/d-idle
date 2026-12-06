@@ -56,7 +56,7 @@ func (n *Navigator) waitMana(ctx context.Context, o *obs) (bool, error) {
 		if p.MaxMana <= 0 || p.Mana >= need {
 			return true, nil
 		}
-		if n.Refill != nil {
+		if n.Refill != nil && !input.Evasive(ctx) {
 			if err := n.Refill(ctx, p.Mana, need); err != nil {
 				return false, err
 			}

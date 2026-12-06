@@ -72,3 +72,55 @@ func TestValidateSpots(t *testing.T) {
 		}
 	}
 }
+
+// standSpot (card palskills): the fight's call of the chooser. Off by default (row.Stand), two classes through the same
+// row type: a Paladin hammer ring and a synthetic Sorceress row for a self-centred area skill.
+func TestStandSpotWiring(t *testing.T) {
+	h := newHarness(t)
+	row := func(name string, stand bool) SpotRule {
+		return SpotRule{Name: name, Still: []SpotOffset{{Dist: 3, Deg: 0}}, Walking: []SpotOffset{{Dist: 5, Deg: 180}}, BigExtra: 1, Stand: stand, Source: "U test"}
+	}
+	tgt := Target{Unit: d2.Unit{X: 100, Y: 100, Mode: d2.MonModeStand}}
+	far := input.Point{X: 110, Y: 100}
+	for _, class := range []string{"paladin", "sorceress"} {
+		skill := map[string]string{"paladin": "Blessed Hammer", "sorceress": "Nova"}[class]
+		off := &Profile{Class: class, HammerSpots: []SpotRule{row(skill, false)}}
+		on := &Profile{Class: class, HammerSpots: []SpotRule{row(skill, true)}}
+		if _, ok := h.f.standSpot(off, skill, far, tgt); ok {
+			t.Errorf("%s: a row without Stand must not walk", class)
+		}
+		if _, ok := h.f.standSpot(on, "Other", far, tgt); ok {
+			t.Errorf("%s: another skill has no row", class)
+		}
+		pt, ok := h.f.standSpot(on, skill, far, tgt)
+		if !ok || pt != (input.Point{X: 103, Y: 100}) {
+			t.Errorf("%s: spot %v ok=%v, want 3 east of the target", class, pt, ok)
+		}
+		if _, ok := h.f.standSpot(on, skill, input.Point{X: 103, Y: 101}, tgt); ok {
+			t.Errorf("%s: already on the ring, no walk", class)
+		}
+		walker := tgt
+		walker.Unit.Mode = monModeWalk
+		if pt, _ := h.f.standSpot(on, skill, far, walker); pt != (input.Point{X: 95, Y: 100}) {
+			t.Errorf("%s: walking target spot %v", class, pt)
+		}
+	}
+	if _, ok := h.f.standSpot(nil, "x", far, tgt); ok {
+		t.Error("nil profile")
+	}
+}
+
+func TestShippedSpotRowsStandOff(t *testing.T) {
+	n := 0
+	for _, p := range Profiles() {
+		for _, r := range p.HammerSpots {
+			n++
+			if r.Stand {
+				t.Errorf("%s: %s ships with Stand on before the arena pair", p.ProfileID(), r.Name)
+			}
+		}
+	}
+	if n == 0 {
+		t.Fatal("no shipped spot rows")
+	}
+}

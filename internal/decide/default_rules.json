@@ -58,7 +58,6 @@
     {"point": "t1.gamble", "when": {}, "answer": "save", "knobs": "none (proposed: town.gambleAbove); no gamble code path", "vs": "match"},
 
     {"point": "t2.repeat", "when": {}, "answer": "again", "knobs": "the goal order count (internal/goals/runs.go) decides, not a knob", "vs": "match"},
-    {"point": "t2.failstreak", "when": {"hc": "hardcore"}, "answer": "stop", "knobs": "spec 5.1: hardcore stops at 1 death (hardcore is unbuilt)", "vs": "match"},
     {"point": "t2.failstreak", "when": {"deaths": "4+"}, "answer": "stop", "knobs": "resource.gearDeathsHigh 4", "vs": "match"},
     {"point": "t2.failstreak", "when": {}, "answer": "continue", "knobs": "resource.gearDeathsHigh 4", "vs": "match"},
     {"point": "t2.slowrun", "when": {}, "answer": "continue", "knobs": "none (proposed: route.slowRunRatio); no run-time-versus-expected measure", "vs": "match"},

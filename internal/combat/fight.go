@@ -45,6 +45,7 @@ type track struct {
 	firePos         input.Point
 	statics         int
 	swings          int // attacks since its life last fell (commit.blockedSwings)
+	spotMoves       int // walks to a standing spot (hammerspot.go)
 }
 
 type seenUnit struct {
@@ -680,7 +681,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	}
 	f.noteGear(snap)
 	f.noteLifePrice(snap)
-	order := f.attackSkills(p)
+	order := filterRows(pr, &tg, f.attackSkills(p))
 	pick := PickAttack
 	if hard {
 		pick = PickByResist
@@ -733,12 +734,14 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		f.ignore(st, tg, IgnoreAvoid, "plan: no melee ("+plan.Notes+")")
 		return nil
 	}
-	if hard && f.mv != nil && f.mayEvade() && f.evadeOK(st) && plan.KeepRange > 0 && tg.Dist < float64(plan.KeepRange) && spec.Kind != KindMelee && spec.Kind != KindSelf && st.kites < 2*t.KiteMaxSteps {
+	keepRange, rowKeep := plan.KeepRange, rowKeepRange(pr, spec.Name, &tg)
+	keepRange = max(keepRange, rowKeep)
+	if (hard || rowKeep > 0) && f.mv != nil && f.mayEvade() && f.evadeOK(st) && keepRange > 0 && tg.Dist < float64(keepRange) && spec.Kind != KindMelee && spec.Kind != KindSelf && st.kites < 2*t.KiteMaxSteps {
 		if pt, ok := awayPoint(me, []input.Point{target}, hostileMissiles(snap), t.KiteRetreat, f.valid); ok {
 			st.kites++
 			st.lastKite = now
 			f.decision(st, "keep-range", "plan keep range", "from", tg.Name)
-			f.info("keeping range", "from", tg.Name, "range", plan.KeepRange, "to", pt)
+			f.info("keeping range", "from", tg.Name, "range", keepRange, "to", pt)
 			return f.evade(ctx, me, pt)
 		}
 	}
@@ -804,6 +807,9 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	// melee profile only walks when the target is beyond its sight range or off screen (live: zombies 4 subtiles away
 	// behind a failing line-of-sight test were dropped after 12 approach steps).
 	meleeGo := pr.MeleeClass() && spec.Kind == KindMelee && tg.Dist <= float64(spec.Range) && onScreen(snap, target)
+	if !meleeGo && rowNoWalk(pr, spec.Name) && tg.Dist <= float64(spec.Range) && onScreen(snap, target) {
+		meleeGo = true // a no-walk row (Smite): the click walks the hero by itself, the fight does not
+	}
 	inReach := tg.Dist <= float64(reach)
 	if spec.Kind != KindMelee && spec.Kind != KindSelf {
 		inReach = tg.Dist <= float64(spec.Range) // the margin is for walking, a target inside the range is shot at
@@ -890,6 +896,14 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		f.egAttack(st, sf.Name)
 		tr.noDrop += tr.dt
 		return f.cast(snap, sf, target)
+	}
+
+	if tr.spotMoves < spotMovesMax && f.mv != nil && f.mayEvade() {
+		if pt, ok := f.standSpot(pr, spec.Name, me, tg); ok {
+			tr.spotMoves++
+			f.decision(st, "stand-spot", "hammer spot", "to", pt)
+			return f.move(ctx, pt)
+		}
 	}
 
 	if f.swingIntoMouth(spec, me, target) {
@@ -1147,6 +1161,7 @@ func (f *Fighter) evadeN(ctx context.Context, from input.Point, to input.Point, 
 		f.mouthEvades = 0
 	}
 	var err error
+	ctx = evasiveCtx(ctx) // card evademask: no town trip or refill inside the step
 	if bounded {
 		err = f.boundedMove(ctx, to)
 	} else {

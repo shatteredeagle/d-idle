@@ -32,8 +32,6 @@ type UpkeepParams struct {
 	Vital          []string `json:"vital,omitempty"`
 	ShareEvery     int      `json:"shareEvery,omitempty"`
 	ManaReservePct int      `json:"manaReservePct,omitempty"`
-	// RecastPct recasts a timed buff when this percent of its real duration is left (0: the fixed knob buffMarginSec).
-	RecastPct int `json:"recastPct,omitempty"`
 }
 
 const (
@@ -117,7 +115,7 @@ func (f *Fighter) upkeepDue(p *d2.Player, sp SkillSpec) bool {
 		f.upk.learned = map[int]bool{}
 	}
 	at, seen := f.buffAt[sp.ID]
-	limit, timed := f.buffLimitPct(sp, f.profileFor(p).upkeepParams().RecastPct)
+	limit, timed := f.buffLimitFor(p, sp)
 	if st := f.upkeepStateID(sp); st > 0 {
 		if p.States.Has(st) {
 			f.upk.learned[st] = true

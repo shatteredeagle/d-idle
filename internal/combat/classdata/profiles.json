@@ -246,6 +246,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "hammerSpots": [
     {
      "name": "Blessed Hammer",
@@ -368,6 +374,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "hammerSpots": [
     {
      "name": "Blessed Hammer",
@@ -1002,9 +1014,13 @@
     "vital": [
      "Battle Orders",
      "Shout"
-    ],
-    "recastPct": 25
+    ]
    },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
+   ],
    "layout": {
     "Battle Orders": "f1",
     "Shout": "f2",
@@ -1246,9 +1262,13 @@
      "Battle Command",
      "Battle Orders",
      "Shout"
-    ],
-    "recastPct": 25
+    ]
    },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
+   ],
    "layout": {
     "Bash": "f1",
     "Double Swing": "f2",
@@ -1608,9 +1628,13 @@
      "Battle Command",
      "Battle Orders",
      "Shout"
-    ],
-    "recastPct": 25
+    ]
    },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
+   ],
    "layout": {
     "Bash": "f1",
     "War Cry": "f2",
@@ -1741,6 +1765,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "hammerSpots": [
     {
      "name": "Blessed Hammer",
@@ -1853,6 +1883,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "hammerSpots": [
     {
      "name": "Blessed Hammer",
@@ -2031,9 +2067,13 @@
      "Battle Command",
      "Battle Orders",
      "Shout"
-    ],
-    "recastPct": 25
+    ]
    },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
+   ],
    "layout": {
     "Bash": "f1",
     "Double Swing": "f2",
@@ -2694,6 +2734,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "build": "zealer",
    "bands": [
     {
@@ -2705,6 +2751,9 @@
       "Attack"
      ],
      "aura": [
+      {"name": "Cleansing", "whenPoisoned": true},
+      {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+      {"name": "Vigor", "travel": true},
       {
        "name": "Fanaticism"
       },
@@ -2728,6 +2777,9 @@
       "Attack"
      ],
      "aura": [
+      {"name": "Cleansing", "whenPoisoned": true},
+      {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+      {"name": "Vigor", "travel": true},
       {
        "name": "Fanaticism"
       },
@@ -2765,10 +2817,9 @@
     "Sacrifice"
    ],
    "aura": [
-    {
-     "name": "Redemption",
-     "restLifePct": 50
-    },
+    {"name": "Cleansing", "whenPoisoned": true},
+    {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+    {"name": "Vigor", "travel": true},
     {
      "name": "Prayer",
      "restLifePct": 70,

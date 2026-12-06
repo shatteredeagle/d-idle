@@ -509,7 +509,7 @@ func (f *Fighter) necroTick(ctx context.Context, snap *d2.Snapshot) (bool, error
 func (f *Fighter) buffDue(p *d2.Player, sp SkillSpec) bool {
 	f.necro.init()
 	at, seen := f.buffAt[sp.ID]
-	limit, timed := f.buffLimitPct(sp, f.profileFor(p).upkeepParams().RecastPct)
+	limit, timed := f.buffLimitFor(p, sp)
 	if st, ok := buffStates[sp.Name]; ok {
 		if p.States.Has(st) {
 			f.necro.learned[st] = true
@@ -526,13 +526,11 @@ func (f *Fighter) buffDue(p *d2.Player, sp SkillSpec) bool {
 // duration at its current level (Skills.txt auralencalc, 25 frames per second) minus BuffMarginSec is shorter. timed
 // says that a real duration is known.
 func (f *Fighter) buffLimit(sp SkillSpec) (limit time.Duration, timed bool) {
-	return f.buffLimitPct(sp, 0)
+	return f.buffLimitM(sp, f.tune().BuffMarginSec)
 }
 
-// buffLimitPct is buffLimit with the profile's recast margin: pct above 0 recasts when that percent of the real duration
-// is left (the Kolbot rule "recast when under 25 percent remains", S Precast.js; card barbarianfull) instead of the
-// fixed BuffMarginSec; 0 keeps the knob.
-func (f *Fighter) buffLimitPct(sp SkillSpec, pct int) (limit time.Duration, timed bool) {
+// buffLimitM is buffLimit with an explicit margin in seconds.
+func (f *Fighter) buffLimitM(sp SkillSpec, marginSec int) (limit time.Duration, timed bool) {
 	limit = time.Duration(f.tune().BuffRecastSec) * time.Second
 	if f.cat == nil {
 		return limit, false
@@ -545,11 +543,6 @@ func (f *Fighter) buffLimitPct(sp SkillSpec, pct int) (limit time.Duration, time
 	if !ok {
 		return limit, false
 	}
-	full := time.Duration(frames) * 40 * time.Millisecond
-	margin := time.Duration(f.tune().BuffMarginSec) * time.Second
-	if pct > 0 {
-		margin = full * time.Duration(min(pct, 90)) / 100
-	}
-	real := full - margin
+	real := time.Duration(frames)*40*time.Millisecond - time.Duration(marginSec)*time.Second
 	return min(limit, max(real, 4*time.Second)), true
 }

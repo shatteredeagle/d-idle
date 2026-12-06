@@ -189,6 +189,8 @@ type Store struct {
 
 	policy map[string]*PolicyState // sheet row -> its current option (policy.go)
 
+	noCards bool // SetCards(false): Ask opens no thought and reads no learned rule (policy, then default)
+
 	answers, faded int
 }
 
@@ -250,6 +252,15 @@ const (
 func (s *Store) SetRepeatPolicy(cooldown time.Duration, quietAfter int) {
 	s.mu.Lock()
 	s.cooldown, s.quietAfter = cooldown, quietAfter
+	s.mu.Unlock()
+}
+
+// SetCards switches the question cards. Off, Ask and AskWithDefault answer from the policy sheet, else the default (or
+// the call site's legacy answer), open no thought and read no learned rule; the observer still sees every firing.
+// On (the state of a new store), behaviour is as before. The log keeps every rule, so switching back restores it.
+func (s *Store) SetCards(on bool) {
+	s.mu.Lock()
+	s.noCards = !on
 	s.mu.Unlock()
 }
 
@@ -565,6 +576,9 @@ func (s *Store) askLocked(ctx Context, legacy string) (Decision, error) {
 	}
 	if a, ok := s.policyAnswer(ctx); ok { // the sheet is the player's standing choice: it answers before any card
 		return Decision{Answer: a, Source: "policy"}, nil
+	}
+	if s.noCards {
+		return Decision{Answer: def, Source: src}, nil
 	}
 	if r := s.recs[ctx.Key]; r != nil && r.Rule != nil && !r.Rule.Revoked {
 		return Decision{Answer: r.Rule.Answer, Source: "rule"}, nil

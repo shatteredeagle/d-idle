@@ -282,6 +282,7 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 	bossRow := r.bossCorpseWanted(src.Killer, rec.area, snap)
 	switch {
 	case r.cfg.Hardcore:
+		// Allowed branch (owner rule 2026-12-05): what follows a death differs, no decision changes. No hardcore hero exists yet.
 		return false, "hardcore: no corpse policy yet"
 	case rec.why != "":
 		return false, rec.why
@@ -478,6 +479,7 @@ func (r *Runner) sweepDeathGold(ctx context.Context, c control, rec *recovery) {
 }
 
 // corpseWorthChasing: the body holds something and the game can move it (softcore, a death in the field).
+// A hardcore hero has no corpse to chase: a consequence of death, the one branch the owner rule 2026-12-05 allows.
 func (r *Runner) corpseWorthChasing(rec *recovery) bool {
 	return !r.cfg.Hardcore && rec.area != 0 && !r.d.Plan.IsTown(rec.area) && corpseWorth(rec.rec) > 0 && rec.why != "corpse holds nothing" &&
 		r.e.Tune.Bot.CorpseRetries > 0

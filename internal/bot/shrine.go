@@ -12,8 +12,9 @@ import (
 // decision only: given what the hero needs, is the shrine or well worth the detour. The rule table is data
 // (shrinerules.json). A row names a kind and the need that makes it worth taking: life below Life percent, mana below
 // Mana percent (only for a class that spends mana, d2.ClassTraits.ManaNeed), or an experience bonus that is not already
-// running. Nothing is taken while a boss is near. UNVERIFIED: the game ids of the kinds (kind names are ours; the lab
-// read that counts shrines per game and maps objects.txt ids to kinds is still to do), so the walk does not call this yet.
+// running. Nothing is taken while a boss is near. The walk calls shrineStep (below, card wiring): objects.txt names the
+// kind of a well and of the fixed health and mana shrines, the random "Shrine" rows are not taken (their type is not in
+// the object row). UNVERIFIED: the lab count of shrines per game (the `shrine seen` and `shrine used` log lines).
 
 //go:embed shrinerules.json
 var shrineRulesJSON []byte
@@ -41,12 +42,27 @@ const xpBuffMinLeftS = 30
 
 type shrineTable struct {
 	Rules []ShrineRule `json:"rules"`
+	// Reach is how far (subtiles) a shrine or well is walked to; KindsByObjectName maps the lower-case objects.txt name
+	// to the rule kinds it can serve (a well restores life and mana: both kinds).
+	Reach             int                 `json:"reach"`
+	KindsByObjectName map[string][]string `json:"kindsByObjectName"`
 }
 
 func loadShrineRules() ([]ShrineRule, error) {
+	t, err := loadShrineTable()
+	if err != nil {
+		return nil, err
+	}
+	return t.Rules, nil
+}
+
+func loadShrineTable() (*shrineTable, error) {
 	var t shrineTable
 	if err := json.Unmarshal(shrineRulesJSON, &t); err != nil {
 		return nil, err
+	}
+	if t.Reach <= 0 {
+		return nil, fmt.Errorf("bot: shrine table needs a reach")
 	}
 	seen := map[string]bool{}
 	for _, r := range t.Rules {
@@ -55,7 +71,14 @@ func loadShrineRules() ([]ShrineRule, error) {
 		}
 		seen[r.Kind] = true
 	}
-	return t.Rules, nil
+	for name, kinds := range t.KindsByObjectName {
+		for _, k := range kinds {
+			if !seen[k] {
+				return nil, fmt.Errorf("bot: shrine object %q names unknown kind %q", name, k)
+			}
+		}
+	}
+	return &t, nil
 }
 
 // ShrineWanted says whether the kind is worth taking now. An unknown kind or an unknown class is an error naming it.
