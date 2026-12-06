@@ -1,7 +1,7 @@
 ---
 id: TASK-2440
 title: 'wiredeliv: call the Kolbot research deliverables (shrines, hammer spots, evasive mask, field stall rung)'
-status: In Progress
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'
