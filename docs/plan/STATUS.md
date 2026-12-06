@@ -246,6 +246,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 81b11ef5c 12-06 09:12 `Merge agent/launchstopfix: Merge branch 'main' into launchstopfix` (launchstopfix)
+- 4bbe07872 12-06 09:10 `Merge branch 'main' into launchstopfix` (-)
 - bbee6a76a 12-06 08:19 `Merge agent/beltgrade: Merge branch 'main' into 2476` (beltgrade)
 - 727b525b3 12-06 08:18 `Merge branch 'main' into 2476` (-)
 - ce730a046 12-06 08:13 `Merge agent/barbsme: barbsmelevers: renumber card to TASK-2472 (2470 is labwinleak's), town.tpTomeTarget knob (tome top-up 7, was fixed 5), portal supply finding` (barbsme)
@@ -254,6 +256,4 @@
 - bc846b018 12-06 06:44 `Merge agent/labwinleak: labwinleak: labwin.sh removes /tmp tarballs on every exit path (trap), card TASK-2470` (labwinleak)
 - 9084082c8 12-06 06:40 `Merge agent/levelfresh3: Merge branch 'main' into levelfresh` (levelfresh3)
 - c7d35ea4c 12-06 06:39 `Merge branch 'main' into levelfresh` (-)
-- ac473ef48 12-06 05:43 `Merge agent/potgrade: potgrade: probe note card id` (potgrade)
-- 85de0a306 12-06 05:31 `Merge agent/barbsme: barbsme: card boxes and result` (barbsme)
 <!-- statusgen:end -->
