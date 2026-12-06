@@ -12,7 +12,18 @@ import mon_ais as M
 import mon_ais_act1 as A
 
 ACT4 = ["VileMother", "FingerMage", "Regurgitator", "DoomKnight", "AbyssKnight", "OblivionKnight", "Megademon", "SandLeaper",
-        "WillOWisp", "BatDemon", "SandMaggot", "PinHead", "Izual", "Diablo", "Smith", "Minion"]
+        "WillOWisp", "BatDemon", "SandMaggot", "PinHead", "Izual", "Diablo", "Smith", "Minion", "VileDog", "MaggotEgg", "MaggotLarva"]
+
+
+def setup(rng, ai):
+    s = A.setup(rng, ai)
+    if ai == "WillOWisp" and os.environ.get("A4_WISP_REACHABLE"):
+        # the think writes only state 5 (word 3 = its place + 1, 1..5) or 6..12 (word 3 1..4): covmonai2 mai3_ais.py setup3, same restriction
+        st = s["ctrl"][0]
+        if st >= 5:
+            s["ctrl"][0] = min(st, 12)
+            s["ctrl"][2] = rng.randint(1, 5) if s["ctrl"][0] == 5 else rng.randint(1, 4)
+    return s
 
 
 def main():
@@ -23,7 +34,7 @@ def main():
     for name, addr in A.NEW.items():
         M.AIS.setdefault(name, addr)
     M.ORDER[:] = list(M.AIS)
-    M._setup, M.setup = M.setup, A.setup
+    M._setup, M.setup = M.setup, setup
     e = M.emu.Emu()
     A.patch(e)
     M.install(e)
