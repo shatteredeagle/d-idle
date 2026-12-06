@@ -19,3 +19,27 @@ func TestGateChoresStepRunsForAntidotes(t *testing.T) {
 		t.Fatal("kit complete: chores step should not run")
 	}
 }
+
+// A caster short of the gate's mana potions gets a chores step that runs (farmmana); a class without mana use and a purse
+// that cannot pay do not.
+func TestGateChoresStepRunsForCasterMana(t *testing.T) {
+	g := bossGates[QAndariel]
+	for _, c := range []struct {
+		name   string
+		caster bool
+		mana   int
+		gold   int
+		want   bool
+	}{
+		{"sorceress short", true, 2, 500, true},
+		{"necromancer short", true, 0, 500, true},
+		{"caster complete", true, 3, 500, false},
+		{"caster broke", true, 2, 90, false},
+		{"paladin short", false, 0, 500, false},
+	} {
+		w := World{Level: 30, Potions: 8, HasTP: true, ManaPotions: c.mana, Gold: c.gold, Antidotes: 2, InTown: true, Caster: c.caster}
+		if need, _ := g.choresStep("x").Need(w); need != c.want {
+			t.Errorf("%s: need = %v, want %v", c.name, need, c.want)
+		}
+	}
+}
