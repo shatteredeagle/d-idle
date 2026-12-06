@@ -317,6 +317,7 @@ func cmdExecOne(args []string) error {
 	res.BudgetMin = s.Budget.VirtualMin
 	res.WallSec = int(time.Since(start).Seconds())
 	res.Prov = collectProv(*bot)
+	res.Basis = runBasis(s, r, *dir)
 	res.Prov.Pace = scenario.PaceOf(res.VirtualMin, res.WallSec)
 	res.Prov.Parallel = slotParallel()
 	if s.Budget.StopOn != "" { // VOID against FAIL, then the official record (card officialrows)
@@ -1487,4 +1488,23 @@ func grantLevelMana(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, 
 		}
 	}
 	return nil
+}
+
+// runBasis records what the display label needs beyond the result itself (internal/scenario/runlabel.go): the effective
+// equip policy (a measured run's bot decides gear unless the row sets resource.gearDecisions to 0), whether the seed is in
+// a register and the state of the tree the runner came from. Git failures leave the tree not clean, never clean by guess.
+func runBasis(s scenario.Scenario, r scenario.Run, dir string) *scenario.RunBasis {
+	knobs := map[string]any{}
+	for k, v := range s.Trigger.Knobs {
+		knobs[k] = v
+	}
+	knobs = envKnobs(knobs, os.Getenv("D2SCEN_KNOBS"))
+	st := gitRepoState(dir)
+	return &scenario.RunBasis{
+		GearDecisions:  scenario.KnobOn(knobs, scenario.KnobGearDecisions, true),
+		GearScore:      scenario.KnobOn(knobs, scenario.KnobGearScore, false),
+		SeedRegistered: scenario.SeedRegistered(scenario.ReadHeldOut(st.Root), r.Seed),
+		TreeClean:      st.Root != "" && len(st.Dirty) == 0,
+		OnMain:         st.OnMain,
+	}
 }

@@ -133,6 +133,7 @@ type Runner struct {
 
 	sellMemo sellMemo  // the last sell count and its snapshot (sellable.go)
 	planWarn sync.Once // a failing town planner is logged once (routeguard.go kitPlanOf)
+	kitRelax kitRelax  // the road kit self-heal clock (kitrelax.go)
 	cfg      Config
 	ch       chan goals.Event
 	bus      *event.Bus

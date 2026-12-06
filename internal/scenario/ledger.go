@@ -69,6 +69,8 @@ type LedgerRecord struct {
 	WallS      int     `json:"wall_s"`
 	Cut        bool    `json:"cut,omitempty"`
 	WritesN    *int    `json:"writes_after_start,omitempty"`
+	// RunLabel is the display label (Unverified, Verified, Earned, runlabel.go); Setup stays the internal tag.
+	RunLabel string `json:"run_label,omitempty"`
 	// WornStartOK and WornEndOK are the worn-set checks of a gear-tier run: the table against the game's own worn read at the run
 	// start and at the end (nil: not read). Wording "wearing the fixed kit" needs WornEndOK true (EquippedSentence).
 	WornStartOK *bool  `json:"worn_start_ok,omitempty"`
@@ -147,6 +149,7 @@ func NewLedgerRecord(r Result, c LedgerCtx) (LedgerRecord, error) {
 	if rec.Setup == SetupEquipped && r.State != nil && r.State.Source != "none" && r.State.WritesAfterStart > 0 {
 		rec.Setup = SetupCheated // a write after the start ends the claim: gear before runstart, nothing after
 	}
+	rec.RunLabel, _ = RunLabelOf(r)
 	rec.Run = fmt.Sprintf("%s/%s", c.Job, r.Key())
 	return rec, rec.Validate()
 }

@@ -248,7 +248,7 @@ func kitWhyFor(w World, healing, mana int) string { return kitWhyAt(w, healing, 
 func kitWhyAt(w World, healing, mana int, mid bool) string {
 	portals := routePortals
 	if k := w.KitPlan; k != nil { // the plan's minima, clamped to what the hero can carry (an impossible line never blocks)
-		healing, mana, portals = k.Healing, k.Mana, k.Portals
+		healing, mana, portals = KitHealingFloor(w), k.Mana, k.Portals
 	}
 	if mid {
 		healing, mana = max(1, healing/2), mana/2
@@ -303,6 +303,34 @@ func RouteLeaveWhy(w World) string {
 		n = routeMana
 	}
 	return kitWhyAt(w, routeHealing, n, true)
+}
+
+// TowerLeaveWhy is TowerWhy for a hero that already stands in the tower (areas 20-25): the level grounds are the same,
+// the potion floors are halved like RouteLeaveWhy. With the strict verdict a Paladin that left town with the floor and
+// drank two on the way down was sent home from Tower Cellar 3 at every visit (V lab 2026-12-06, job
+// 20261206-152559-270820-b52af1: "guard: leaving guarded area 23 first (2 healing potions < 5)").
+func TowerLeaveWhy(w World) string {
+	if why := TowerLevelWhy(w); why != "" {
+		return why
+	}
+	return TowerKitLeaveWhy(w)
+}
+
+// TowerKitLeaveWhy is the kit part of TowerLeaveWhy: TowerKitWhy with the potion floors halved ("" = enough or guard off).
+func TowerKitLeaveWhy(w World) string {
+	if w.TowerMinLevel <= 0 || !normalDiff(w) {
+		return ""
+	}
+	return kitWhyAt(w, routeHealing, towerManaNeed(w), true)
+}
+
+// KitHealingFloor is the healing floor the road guards compare against for w (the plan's clamped minimum less its slack
+// and the self-heal relax, or the constant), before the mid-route halving.
+func KitHealingFloor(w World) int {
+	if k := w.KitPlan; k != nil {
+		return max(k.Healing-k.HealingSlack-k.Relax, 1)
+	}
+	return routeHealing
 }
 
 // RouteLine is the log line of the guard verdict: `route guard: blocked monastery (why)` or `route guard: open`.
