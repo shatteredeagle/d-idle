@@ -248,6 +248,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2ba357eaa 12-06 16:51 `Merge agent/potionloop2: potionloop2: gofmt` (potionloop2)
+- b96856fb9 12-06 15:15 `Merge agent/slbuilds: Merge branch 'main' into potionloop` (slbuilds)
+- 82000b193 12-06 15:14 `Merge branch 'main' into potionloop` (-)
 - f17b9b570 12-06 15:10 `Merge agent/slgear: slgear: record the partial seed 2600 leveling data as UNDECIDED` (slgear)
 - cbe68f1f4 12-06 13:38 `Merge agent/slgear: slgear: card partial reason` (slgear)
 - f3ec59d7a 12-06 13:32 `Merge origin/main into slgear2` (-)
@@ -255,7 +258,4 @@
 - e9dec3997 12-06 11:28 `Merge branch 'main' into officialtool` (-)
 - 44d5bc5c4 12-06 11:26 `Merge agent/officialcert: Merge branch 'main' into officialcert` (officialcert)
 - 9e5d0fccc 12-06 11:26 `Merge agent/fidissues: Merge branch 'main' into fidissues` (fidissues)
-- 3b95b6aa7 12-06 11:25 `Merge branch 'main' into officialcert` (-)
-- 1a14da6b9 12-06 11:25 `Merge branch 'main' into fidissues` (-)
-- fdd2f67f9 12-06 11:15 `Merge agent/fidupstream: Merge branch 'main' into fidupstream` (fidupstream)
 <!-- statusgen:end -->
