@@ -243,6 +243,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a37c6cba2 12-06 02:15 `Merge agent/potsupply: potsupply: renumber card to TASK-2465 (2463 taken by cardfixdup)` (potsupply)
+- 413d66066 12-06 02:00 `Merge branch 'main' into potsupply` (-)
 - 5fd10f08d 12-06 01:34 `Merge agent/regress1: Merge remote-tracking branch 'origin/main' into agent/regress1` (regress1)
 - 35955f9ad 12-06 01:29 `Merge remote-tracking branch 'origin/main' into agent/regress1` (-)
 - 7d20a9701 12-06 01:14 `Merge agent/levelfresh2: levelfresh2: pass a 8 h ttl to the Mac runs` (levelfresh2)
@@ -251,6 +253,4 @@
 - 760174480 12-06 00:43 `Merge agent/barbarian: Merge branch 'main' into barbarianfull` (barbarian)
 - 60f997b75 12-06 00:41 `Merge branch 'main' into barbarianfull` (-)
 - 033c7e67b 12-06 00:34 `Merge agent/palholy: Merge branch 'main' into palholy` (palholy)
-- 3fea8047e 12-06 00:32 `Merge branch 'main' into palholy` (-)
-- a86fd9dc0 12-06 00:31 `Merge agent/uiwire: UI inspiration wireframe page (Kolbot, SoloPlay, SoloLeveling, Koolo) under docs/design` (uiwire)
 <!-- statusgen:end -->
