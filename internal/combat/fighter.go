@@ -95,7 +95,6 @@ type Fighter struct {
 	mark          markState                 // the mark driver (mark.go)
 	aim           aimState                  // the point aim driver (aim.go)
 	stance        stanceState               // the army stance (stance.go)
-	hammer        hammerState               // the standing-spot steps (hammerspot.go)
 	moves         moveState                 // move driver counters (move.go)
 	press         pressState                // press rows: shadow and gate counters (press.go)
 	holds         map[string]map[string]int // driver -> reason -> held ticks of this fight (holds.go)
@@ -134,6 +133,7 @@ type Fighter struct {
 	auraPotions  int            // healing and rejuvenation potions in the belt, read by keepAura
 	auraPotKnown bool           // the snapshot had an inventory
 	auraFightAt  time.Time      // the last keepAura call with a target (auraHold)
+	auraCorpses  int            // corpses near the hero at the last resting aura check (AuraPref.MinCorpses)
 	auraCrowd    int            // hostiles close, set by the fight loop before KeepAura (AuraPref.NeedsCrowd)
 	lifePrice    lifePriceState // noteLifePrice, read by attackSkills
 	necro        necroState
@@ -816,7 +816,7 @@ func (f *Fighter) buffPass(ctx context.Context, snap *d2.Snapshot) (cast bool, e
 	for _, group := range f.rotationFor(p, prof, has).Groups() {
 		for _, name := range group {
 			sp, ok := known[name]
-			if !ok || (sp.Key == "" && p.RightSkill != sp.ID) {
+			if !ok || (sp.Key == "" && p.RightSkill != sp.ID) || !f.wornOK(snap, prof, name) {
 				continue
 			}
 			mark := curses[name]

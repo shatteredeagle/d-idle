@@ -1,12 +1,9 @@
 package combat
 
 import (
-	"context"
 	"fmt"
 	"math"
-	"time"
 
-	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/input"
 )
 
@@ -14,8 +11,9 @@ import (
 // Hammer spirals outward from the hero, so a hero standing on a free cell a few subtiles from the target at a fixed
 // angle makes the spiral cross it; a walking target needs a farther spot because it closes in. The offsets are profile
 // data (Profile.HammerSpots), polar around the target: Dist subtiles at Deg degrees (0 = east, counter-clockwise on the
-// subtile grid). hammerSpot is the pure chooser; hammerTick calls it from the fight loop (card wiring; the cast aim stays
-// the target, see stance.go: whether the clicked point of the hammer matters is the live look H1). U: the numbers are first guesses.
+// subtile grid). hammerSpot is the pure chooser; standSpot calls it from the fight for a row with Stand set (card palskills),
+// which walks to the spot before the cast, at most spotMovesMax times per target. The cast aim stays the target (see
+// stance.go: whether the clicked point of the hammer matters is the live look H1). U: the numbers are first guesses.
 
 // SpotOffset is one standing spot around the target.
 type SpotOffset struct {
@@ -30,8 +28,11 @@ type SpotRule struct {
 	Still   []SpotOffset `json:"still"`
 	Walking []SpotOffset `json:"walking"`
 	// BigExtra widens every spot by this many subtiles against a big target (a monster with a large collision size).
-	BigExtra int    `json:"bigExtra,omitempty"`
-	Source   string `json:"source"` // V, S or U first
+	BigExtra int `json:"bigExtra,omitempty"`
+	// Stand wires the row into the fight (standSpot): off = the chooser stays unused. Ships off until the arena pair
+	// of card palskills shows the spiral landing more (live look H1 is still open).
+	Stand  bool   `json:"stand,omitempty"`
+	Source string `json:"source"` // V, S or U first
 }
 
 func validateSpots(ps []Profile) error {
@@ -85,67 +86,48 @@ func hammerSpot(r *SpotRule, hero, target input.Point, walking, big bool, free f
 	return best, found
 }
 
-// hammerState is the fight's memory of the standing-spot steps (hammerTick).
-type hammerState struct {
-	at    time.Time // last step
-	steps int       // steps taken, for the log and the tests
+// monModeWalk is the monster walk mode (D2BS Constants, U).
+const monModeWalk = 2
+
+// spotMovesMax bounds the walks to a standing spot per target: the target keeps moving, so the spot is a few tries, not a chase.
+const spotMovesMax = 3
+
+// spotRuleFor is the profile's spot row of the skill (nil: none).
+func spotRuleFor(pr *Profile, name string) *SpotRule {
+	if pr == nil {
+		return nil
+	}
+	for i := range pr.HammerSpots {
+		if pr.HammerSpots[i].Name == name {
+			return &pr.HammerSpots[i]
+		}
+	}
+	return nil
 }
 
-const (
-	hammerStepGap  = 2 * time.Second // at least this long between two spot steps
-	hammerMaxWalk  = 8               // the target must be within this many subtiles: the hero never walks across the room for a spot
-	hammerSlack    = 1.5             // the hero within this of the spot stands still
-	hammerContact  = 3.0             // a hostile this close (melee contact) cancels the step: swings and potions come first
-	monModeWalking = 2               // monmode.txt WL (S: the walking mode of a monster; Run is not used by ground monsters in 1.14d)
-)
-
-// HammerSteps is the number of standing-spot steps the fight took. Safe only from the fight goroutine.
-func (f *Fighter) HammerSteps() int { return f.hammer.steps }
-
-// hammerTick is the fight-loop hook after the stance: with a profile that carries a spot row for the attack skill it
-// would cast, and a target within hammerMaxWalk, it steps to the free spot the row names (hammerSpot) instead of casting
-// from where it stands. It is skipped when anything stands in melee contact, when a step ran within hammerStepGap, when
-// the fight did not cast recently (evadeOK: the casts always come first) and in a retreat or pin. true = the tick was
-// spent on the step. The cast aim stays the target (H1 is a live look). Runs only with the delivery driver on
-// (combat.deliveryUpkeep 2, the default).
-func (f *Fighter) hammerTick(ctx context.Context, snap *d2.Snapshot, tg *Target, st *fightState) (bool, error) {
-	p := snap.Player
-	if p == nil || f.mv == nil || f.upkeepMode() < 2 || p.InTown() {
-		return false, nil
+// standSpot is the spot the hero should walk to before casting skill name at tg: ok false when the profile has no
+// wired row, the hero already stands on the ring of the row (within one subtile of an offset distance) or no spot is
+// free.
+func (f *Fighter) standSpot(pr *Profile, name string, me input.Point, tg Target) (input.Point, bool) {
+	r := spotRuleFor(pr, name)
+	if r == nil || !r.Stand {
+		return input.Point{}, false
 	}
-	rows := f.profileFor(p).HammerSpots
-	if len(rows) == 0 || !f.mayEvade() || !f.evadeOK(st) || f.now().Sub(f.hammer.at) < hammerStepGap {
-		return false, nil
-	}
-	var row *SpotRule
-	for _, sp := range f.attackSkills(p) {
-		for i := range rows {
-			if rows[i].Name == sp.Name && f.skillReady(sp) {
-				row = &rows[i]
-			}
-		}
-		if row != nil {
-			break
-		}
-	}
-	if row == nil || tg.Dist > hammerMaxWalk {
-		return false, nil
-	}
-	for _, h := range Hostiles(snap, f.hostileCtx(p)) {
-		if h.Dist <= hammerContact {
-			return false, nil
-		}
-	}
-	hero := input.Point{X: p.X, Y: p.Y}
 	target := input.Point{X: tg.Unit.X, Y: tg.Unit.Y}
-	big := tg.Mon != nil && tg.Boss
-	spot, ok := hammerSpot(row, hero, target, tg.Unit.Mode == monModeWalking, big, f.valid)
-	if !ok || pdist(hero, spot) <= hammerSlack {
-		return false, nil
+	walking := tg.Unit.Mode == monModeWalk
+	offs := r.Still
+	if walking {
+		offs = r.Walking
 	}
-	f.hammer.at = f.now()
-	f.hammer.steps++
-	f.decision(st, "hammerspot", row.Name)
-	f.info("hammer spot", "skill", row.Name, "to", spot, "target", tg.Name, "dist", tg.Dist)
-	return true, f.evade(ctx, hero, spot)
+	d := pdist(me, target)
+	for _, o := range offs {
+		want := float64(o.Dist)
+		if tg.Boss {
+			want += float64(r.BigExtra)
+		}
+		if d >= want-1 && d <= want+1 {
+			return input.Point{}, false
+		}
+	}
+	return hammerSpot(r, me, target, walking, tg.Boss, f.validApproach)
 }
