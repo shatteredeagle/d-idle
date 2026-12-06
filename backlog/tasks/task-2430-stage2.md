@@ -17,6 +17,8 @@ no_milestone: "owner priority 2026-12-05, coordinator picks the milestone"
 branch: agent/stage2
 lane: next
 verified: U
+partial: true
+partial_reason: "the gate-cell arms need the lab (seeds registered, not run)"
 owns:
   - "internal/boss"
   - "internal/merc"
