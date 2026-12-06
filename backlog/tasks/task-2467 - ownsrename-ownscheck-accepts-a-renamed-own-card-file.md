@@ -1,5 +1,5 @@
 ---
-id: TASK-2466
+id: TASK-2467
 title: 'ownsrename: ownscheck accepts a renamed own card file'
 status: Verify
 assignee:
