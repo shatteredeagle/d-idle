@@ -87,24 +87,11 @@ func (f *Fighter) drinkFromPack(ctx context.Context, snap *d2.Snapshot, kind Pot
 	if err != nil {
 		return err
 	}
-	if !snap.UI.Open(d2.UIInventory) {
-		if err := f.e.In.Key("i"); err != nil {
-			return err
-		}
-		if !f.waitUI(ctx, d2.UIInventory) {
-			return errors.New("combat: inventory panel did not open for the pack drink")
-		}
+	if err := f.openPack(ctx, snap); err != nil {
+		return err
 	}
 	defer f.e.In.CloseAll()
-	w, h := f.itemSize(it.Class)
-	c := grid.ItemCenter(it.Item.GX, it.Item.GY, w, h)
-	if err := f.e.In.MoveMouse(c.X, c.Y); err != nil {
-		return err
-	}
-	if err := f.sleep(ctx, 100*time.Millisecond); err != nil {
-		return err
-	}
-	if err := f.e.In.Click(input.Right, c.X, c.Y); err != nil {
+	if err := f.clickPackItem(ctx, grid, it, input.Right, 100*time.Millisecond); err != nil {
 		return err
 	}
 	for i := 0; i < 6; i++ {
@@ -167,12 +154,7 @@ func (f *Fighter) refillBelt(ctx context.Context, snap *d2.Snapshot, grid panel.
 		if it == nil || (moved > 0 && f.packPotionCount(cur, kind) < 1) {
 			break
 		}
-		w, h := f.itemSize(it.Class)
-		c := grid.ItemCenter(it.Item.GX, it.Item.GY, w, h)
-		if f.e.In.MoveMouse(c.X, c.Y) != nil || f.sleep(ctx, 60*time.Millisecond) != nil {
-			break
-		}
-		if f.e.In.Click(input.Left, c.X, c.Y, input.ModShift) != nil {
+		if f.clickPackItem(ctx, grid, it, input.Left, 60*time.Millisecond, input.ModShift) != nil {
 			break
 		}
 		ok := false
@@ -226,10 +208,8 @@ func (f *Fighter) refillVisit(ctx context.Context, snap *d2.Snapshot, kind Potio
 	if err != nil {
 		return 0
 	}
-	if !snap.UI.Open(d2.UIInventory) {
-		if f.e.In.Key("i") != nil || !f.waitUI(ctx, d2.UIInventory) {
-			return 0
-		}
+	if f.openPack(ctx, snap) != nil {
+		return 0
 	}
 	defer f.e.In.CloseAll()
 	n := f.refillBelt(ctx, snap, grid, kind)
@@ -241,4 +221,31 @@ func (f *Fighter) refillVisit(ctx context.Context, snap *d2.Snapshot, kind Potio
 	}
 	f.info("potion: in-fight belt refill", "kind", kind.String(), "moved", n, "life", snap.Player.Life, "max", snap.Player.MaxLife)
 	return n
+}
+
+// openPack opens the inventory panel unless it is open.
+func (f *Fighter) openPack(ctx context.Context, snap *d2.Snapshot) error {
+	if snap.UI.Open(d2.UIInventory) {
+		return nil
+	}
+	if err := f.e.In.Key("i"); err != nil {
+		return err
+	}
+	if !f.waitUI(ctx, d2.UIInventory) {
+		return errors.New("combat: inventory panel did not open for the pack potion")
+	}
+	return nil
+}
+
+// clickPackItem hovers a pack item, waits for the hover and clicks it with the button and modifiers.
+func (f *Fighter) clickPackItem(ctx context.Context, grid panel.Grid, it *d2.Unit, b input.Button, hover time.Duration, mods ...input.Mod) error {
+	w, h := f.itemSize(it.Class)
+	c := grid.ItemCenter(it.Item.GX, it.Item.GY, w, h)
+	if err := f.e.In.MoveMouse(c.X, c.Y); err != nil {
+		return err
+	}
+	if err := f.sleep(ctx, hover); err != nil {
+		return err
+	}
+	return f.e.In.Click(b, c.X, c.Y, mods...)
 }
