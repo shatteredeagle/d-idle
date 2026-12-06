@@ -161,6 +161,7 @@
 | cardfixdup | proposed | - | `backlog/tasks/task-2330 - viewerfps2-Mac-app-video-at-the-viewerfps1-rate-framefeed-ring-fps-25.md` | - |
 | levelfresh2 | proposed | - | `tools/provingground/levelfresh.sh` | - |
 | farmmana | proposed | - | `internal/task/steps.go`<br>`internal/task/gate.go`<br>`internal/task/gatechores_test.go`<br>`data/seeds/heldout.d/farmmana.json`<br>`docs/probes/farmmana-2026-12-06.md` | - |
+| barbsme | proposed | - | `docs/probes/barbarian-sme-review-2026-12-06.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
@@ -244,6 +245,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 85de0a306 12-06 05:31 `Merge agent/barbsme: barbsme: card boxes and result` (barbsme)
 - 53aaacf66 12-06 04:21 `Merge agent/ownsrename: Merge branch 'main' into ownsrename` (ownsrename)
 - 81bc65ca4 12-06 04:19 `Merge branch 'main' into ownsrename` (-)
 - ad7a62c52 12-06 04:11 `Merge agent/farmmana: farmmana: measurement, probe note, card renumbered TASK-2466` (farmmana)
@@ -253,5 +255,4 @@
 - 5fd10f08d 12-06 01:34 `Merge agent/regress1: Merge remote-tracking branch 'origin/main' into agent/regress1` (regress1)
 - 35955f9ad 12-06 01:29 `Merge remote-tracking branch 'origin/main' into agent/regress1` (-)
 - 7d20a9701 12-06 01:14 `Merge agent/levelfresh2: levelfresh2: pass a 8 h ttl to the Mac runs` (levelfresh2)
-- 378a1247d 12-06 00:46 `Merge agent/cardfixdup: Merge branch 'main' into cardfixdup` (cardfixdup)
 <!-- statusgen:end -->
