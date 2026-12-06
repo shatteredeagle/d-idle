@@ -12,11 +12,13 @@ milestone: m-16
 dependencies: []
 priority: high
 ordinal: 2440000
-card: "wiring"
+card: "wiredeliv"
 branch: agent/wiring
 lane: now
 evidence: docs/probes/wiring-2026-12.md
 verified: U
+partial: true
+partial_reason: "shrines per game and the arena cells need lab runs (labs were busy at the time)"
 result: "Wired and ON, offline tests only (U live): shrineStep walks to wells and the fixed health and mana shrines by shrinerules.json (reach, name map) and logs `shrine seen` and `shrine used`; hammerTick steps a Blessed Hammer build to its hammerSpots spot; evademask: evasive walks carry input.WithEvasive and the navigator runs no town portal escape or mana refill inside them; one new field stall rung (walk home after 12 virtual minutes without progress) from fieldstallrungs.json; escapecc Necromancer Terror test. Shrines per game and the no-regression arena cells: see docs/probes/wiring-2026-12.md."
 owns:
   - "internal/input/evasive.go"
