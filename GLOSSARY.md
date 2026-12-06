@@ -533,6 +533,18 @@ scripted lockstep quest scenarios on d2d used as a merge gate; a scenario gates 
 **SETUP-EQUIPPED**:
 the fifth ledger setup tag, between EARNED and SETUP: the gear is written from a fixed table (`data/gearTiers/<class>.json`) before `runstart`, everything else is earned, writes after start are 0. Worded "kills X wearing the fixed <class>/T<n> kit (setup-equipped)", never "uncheated". ADR 0033.
 
+**Unverified**:
+the run label for any run that lacks a runner judgment or has any write after the start; also CHEATED or IMPOSSIBLE runs, an unregistered seed, a dirty tree, a commit not on origin/main, or a result that predates the labels. It carries no weight: the claim is the reporter's word. `docs/process/run-labels.md`.
+
+**Verified**:
+the run label (kit) for a clean run with a declared item set: a fixed gear tier (`pre.gear_tier`) with the worn set confirmed at the run start, which removes drop randomness. Proves bot behaviour and is the comparison when tuning it; roughly the old SETUP-EQUIPPED. "Solid against d2d" rests on it. `docs/process/run-labels.md`.
+
+**Earned**:
+the run label (play) for a clean run on a fresh hero or an EARNED-chain save, no premade item set, items only from play, and the bot equips by a scored comparison (`resource.gearDecisions` and `leveler.gearScore`). Measures overall balance and human-like timings; reported with intervals; the standalone-app claim also needs it. `docs/process/run-labels.md`.
+
+**OFFICIAL / EXPLORATORY**:
+a separate axis printed after the run label ("Verified, OFFICIAL"): official rows have a registered seed, a clean commit on main and a real engine commit and data version; DRYRUN and EXPLORATORY rows do not count for a release claim. It never changes the label. `docs/process/run-labels.md`.
+
 **Vault**:
 the per-hero store of items the bot keeps, sells or equips by player order; tabs with physical grid space, a gold shop and affinity (docs/vault.md, docs/contracts/vault-tabs.md); gold payments follow ADR 0029.
 _Avoid_: "Ethereal Vault" (retired name, UX decision 2026-12-03; "ethereal" is an item property); the page and nav say "Vault".

@@ -211,7 +211,8 @@ func (r *Runner) areaGuardWhy(s *d2.Snapshot, a int) string {
 	return r.admitEnter(s, a)
 }
 
-// areaLeaveWhy is areaGuardWhy for a hero that already stands in area a: the road guard uses its mid-route verdict.
+// areaLeaveWhy is areaGuardWhy for a hero that already stands in area a: the road and the tower guards use their
+// mid-route verdicts.
 func (r *Runner) areaLeaveWhy(s *d2.Snapshot, a int) string {
 	if task.RouteGuarded(task.Area(a)) {
 		if w := r.guardWorld(s); w != nil {
@@ -220,6 +221,19 @@ func (r *Runner) areaLeaveWhy(s *d2.Snapshot, a int) string {
 			}
 		}
 		return r.barracksGuardWhy(s, a)
+	}
+	if task.TowerGuarded(task.Area(a)) {
+		// the tower's mid-route verdict, like the road's: a hero that drank on the way down is not sent home at the floor
+		// it entered with (V lab 2026-12-06, "leaving guarded area 23 first (2 healing potions < 5)", every visit)
+		w := r.guardWorld(s)
+		if w == nil {
+			return ""
+		}
+		why := r.towerWhy(*w, s.Player)
+		if why != "" && why == task.TowerKitWhy(*w) {
+			return task.TowerKitLeaveWhy(*w)
+		}
+		return why
 	}
 	if len(earlyRoutesAt(a)) > 0 {
 		return "" // a hero already in the Underground Passage or the Dark Wood walks on or home: the guard is about entering
@@ -234,7 +248,7 @@ func (r *Runner) areaLeaveWhy(s *d2.Snapshot, a int) string {
 // 2026-11-29, Sorceress sorceress/cold: 11 refusals "1 mana potions < 2" at Black Marsh, the Catacombs never entered, clvl 15 to 16 for
 // 700 virtual minutes).
 func (r *Runner) hopGuardWhy(s *d2.Snapshot, h, cur int) string {
-	if cur != 0 && !r.d.Plan.IsTown(cur) && task.RouteGuarded(task.Area(h)) {
+	if cur != 0 && !r.d.Plan.IsTown(cur) && task.AreaGuarded(task.Area(h)) {
 		return r.areaLeaveWhy(s, h)
 	}
 	return r.areaGuardWhy(s, h)
@@ -514,7 +528,11 @@ func (r *Runner) kitPlanOf(s *d2.Snapshot) *task.KitPlan {
 		return nil
 	}
 	hand := pl.Handover(supply.Gold{Sellable: r.sellableCached() > 0, VaultPrompt: r.e.Tune.Loot.VaultSellPrompt != 0})
-	return &task.KitPlan{Healing: pl.MinOf(supply.Healing), Mana: pl.MinOf(supply.Mana), Portals: pl.MinOf(supply.Portal), GoldCarry: pl.MinOf(supply.GoldCarry), Short: pl.Why(), Hand: hand.Reason}
+	slack := 0
+	if pl.ClampedLine(supply.Healing) {
+		slack = 1
+	}
+	return &task.KitPlan{HealingSlack: slack, Healing: pl.MinOf(supply.Healing), Mana: pl.MinOf(supply.Mana), Portals: pl.MinOf(supply.Portal), GoldCarry: pl.MinOf(supply.GoldCarry), Short: pl.Why(), Hand: hand.Reason}
 }
 
 // fillKit counts the kit by the one counter and, at stage 2, attaches the plan.
@@ -532,6 +550,7 @@ func (r *Runner) fillKit(w *task.World, s *d2.Snapshot) {
 		return
 	}
 	w.KitPlan = r.kitPlanOf(s)
+	r.relaxKit(w)
 }
 
 // andarielKitOn: the hero is close enough to Andariel's floor in Normal and has not killed her, so the town visits buy the boss
