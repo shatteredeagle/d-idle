@@ -246,6 +246,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bbee6a76a 12-06 08:19 `Merge agent/beltgrade: Merge branch 'main' into 2476` (beltgrade)
+- 727b525b3 12-06 08:18 `Merge branch 'main' into 2476` (-)
 - ce730a046 12-06 08:13 `Merge agent/barbsme: barbsmelevers: renumber card to TASK-2472 (2470 is labwinleak's), town.tpTomeTarget knob (tome top-up 7, was fixed 5), portal supply finding` (barbsme)
 - 2c1d322f0 12-06 08:02 `Merge agent/barbsme: Merge branch 'main' into barbsmelevers` (barbsme)
 - 2f11df644 12-06 08:01 `Merge branch 'main' into barbsmelevers` (-)
@@ -254,6 +256,4 @@
 - c7d35ea4c 12-06 06:39 `Merge branch 'main' into levelfresh` (-)
 - ac473ef48 12-06 05:43 `Merge agent/potgrade: potgrade: probe note card id` (potgrade)
 - 85de0a306 12-06 05:31 `Merge agent/barbsme: barbsme: card boxes and result` (barbsme)
-- 53aaacf66 12-06 04:21 `Merge agent/ownsrename: Merge branch 'main' into ownsrename` (ownsrename)
-- 81bc65ca4 12-06 04:19 `Merge branch 'main' into ownsrename` (-)
 <!-- statusgen:end -->
