@@ -161,7 +161,7 @@
 | cardfixdup | proposed | - | `backlog/tasks/task-2330 - viewerfps2-Mac-app-video-at-the-viewerfps1-rate-framefeed-ring-fps-25.md` | - |
 | levelfresh2 | proposed | - | `tools/provingground/levelfresh.sh` | - |
 | farmmana | proposed | - | `internal/task/steps.go`<br>`internal/task/gate.go`<br>`internal/task/gatechores_test.go`<br>`data/seeds/heldout.d/farmmana.json`<br>`docs/probes/farmmana-2026-12-06.md` | - |
-| barbsme | proposed | - | `docs/probes/barbarian-sme-review-2026-12-06.md` | - |
+| barbsme | queued | - | `docs/probes/barbarian-sme-review-2026-12-06.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
