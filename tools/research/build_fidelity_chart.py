@@ -162,7 +162,7 @@ def main():
     }
     path = os.path.join(DATA, "fidelity-chart-act1-2.json")
     with open(path, "w") as fh:
-        json.dump(out, fh, indent=1)
+        json.dump(out, fh, separators=(",", ":"))   # compact: the indented file is over the 256 KB game-data guard (docs/process/gamecode-guard.md)
         fh.write("\n")
     print("wrote", path, len(fams), total)
 

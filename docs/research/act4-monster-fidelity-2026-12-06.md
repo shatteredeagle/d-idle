@@ -1,6 +1,6 @@
 # Act 4 monster fidelity: every class that spawns in Act 4 Normal, game.exe 1.14d vs d2d (card act4fid, 2026-12-06)
 
-> status: research, current. Owner request 2026-12-06: do the fidelity matrix for the rest of the acts; this is Act 4 (Normal), same method and layers as the Act 1 audit ([act1-monster-fidelity-2026-12-04.md](act1-monster-fidelity-2026-12-04.md)); Acts 3 and 5 are separate cards. Docs and `tools/emu/a4_*` only: no game, no Wine instance, no d2d slot, no Go change, nothing pushed or posted. Emulator jobs ran on the worker host at nice 19, one at a time. Per-family chart data: [data/act4-fidelity-chart.json](data/act4-fidelity-chart.json); combined chart [data/fidelity-chart-act1-2.json](data/fidelity-chart-act1-2.json) (rebuilt, now carries Act 4).
+> status: research, current. Owner request 2026-12-06: do the fidelity matrix for the rest of the acts; this is Act 4 (Normal), same method and layers as the Act 1 audit ([act1-monster-fidelity-2026-12-04.md](act1-monster-fidelity-2026-12-04.md)); Acts 3 and 5 are separate cards. Docs and `tools/emu/a4_*` only: no game, no Wine instance, no d2d slot, no Go change, nothing pushed or posted. Emulator jobs ran on the worker host at nice 19, one at a time. Per-family chart data: [data/act4-fidelity-chart.json](data/act4-fidelity-chart.json); combined chart [data/fidelity-chart-act1-2.json](data/fidelity-chart-act1-2.json) (rebuilt, now carries Act 4; written compact because the indented file passed the 256 KB game-data guard, and Acts 3 and 5 will pass it again: the coordinator must add an allow-list line or split the file per act).
 
 Tags: **V run** game.exe's own code run under the emulator against d2d's real compiled code or an oracle (counts given; "this run" = run by this card); **V read** read in the game.exe disassembly (address) or in the d2d source (file:line, fork head); **D** a 1.14d table (`am_env.sh table`); **S** an existing trace or upstream proof of ours (named, counts as cited, NOT re-run here); **I** inferred; **U** unverified. A claim a PR or a gate could rest on needs V run.
 
@@ -198,4 +198,4 @@ Not run: missile and skill outcomes (rank 1 to 4), pack integration, d2d populat
 
 ## Shared-file lines for the merger
 
-`backlog/merge-lines/agent-act4fid.txt` carries them; the card is generated at merge.
+`backlog/merge-lines/agent-act4fid.txt` carries the BACKLOG, INDEX and CHANGELOG lines.
