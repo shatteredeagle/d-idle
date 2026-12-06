@@ -16,6 +16,7 @@ no_milestone: "follows barbarianfull line"
 branch: agent/barbsme
 lane: next
 verified: U
+result: "Review doc with known/likely/guess tags and five ranked levers; no measurement, not verified live."
 owns:
   - "docs/probes/barbarian-sme-review-2026-12-06.md"
 exclusive: []
@@ -30,6 +31,6 @@ Why: the Barbarian kills Andariel 0 to 2 of 8 at clvl 14 to 24 and no lever move
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Review doc answers the three questions with known/likely/guess tags
-- [ ] #2 Five ranked changes each with expected effect and an arena measurement
+- [x] #1 Review doc answers the three questions with known/likely/guess tags
+- [x] #2 Five ranked changes each with expected effect and an arena measurement
 <!-- AC:END -->
