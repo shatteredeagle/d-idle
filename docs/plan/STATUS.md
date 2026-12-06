@@ -248,6 +248,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 81de3819a 12-06 18:27 `Merge agent/mirrorfacts: Merge origin/main into mirrorfacts` (mirrorfacts)
+- 7d4a387b3 12-06 18:23 `Merge origin/main into mirrorfacts` (-)
 - 6f6f9f7e8 12-06 18:16 `Merge agent/slbuilds: Merge branch 'main' into runlabel2` (slbuilds)
 - ee8b4756b 12-06 18:15 `Merge branch 'main' into runlabel2` (-)
 - 9174880b1 12-06 18:13 `Merge agent/crutchlabel: crutchlabel: card assignee` (crutchlabel)
@@ -256,6 +258,4 @@
 - c469953e4 12-06 17:54 `Merge agent/runlabeldocs: Merge branch 'main' into runlabeldocs` (runlabeldocs)
 - 33931d339 12-06 17:52 `Merge branch 'main' into runlabeldocs` (-)
 - a82ba715b 12-06 17:50 `Merge agent/slbuilds: Merge branch 'main' into runlabels` (slbuilds)
-- 4611051d9 12-06 17:49 `Merge branch 'main' into runlabels` (-)
-- 2ba357eaa 12-06 16:51 `Merge agent/potionloop2: potionloop2: gofmt` (potionloop2)
 <!-- statusgen:end -->
