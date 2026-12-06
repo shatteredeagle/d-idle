@@ -227,6 +227,230 @@
      "count": 1
     }
    ]
+  },
+  "T41": {
+   "clvl": 18,
+   "entry": {
+    "clvl": 18,
+    "clvl_margin": 1,
+    "gold_max": 2900,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: placeholder at the proposed Barbarian gate level, purse as the Paladin rows (about 160 gold per level, U); merc on is the free Rogue of ADR 0006"
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "hax"
+    },
+    {
+     "slot": "lhand",
+     "code": "lrg"
+    },
+    {
+     "slot": "torso",
+     "code": "brs"
+    },
+    {
+     "slot": "head",
+     "code": "hlm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt"
+    },
+    {
+     "slot": "belt",
+     "code": "mbl"
+    }
+   ],
+   "gaps": [
+    "merc kit: not set (the fork has no merc equip verb); runewords, rings, amulets, Find Item and charms are not worn"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T42": {
+   "clvl": 18,
+   "entry": {
+    "clvl": 18,
+    "clvl_margin": 1,
+    "gold_max": 2900,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: placeholder at the proposed Barbarian gate level, purse as the Paladin rows (about 160 gold per level, U); merc on is the free Rogue of ADR 0006"
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "2ax"
+    },
+    {
+     "slot": "lhand",
+     "code": "buc"
+    },
+    {
+     "slot": "torso",
+     "code": "brs"
+    },
+    {
+     "slot": "head",
+     "code": "hlm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt"
+    },
+    {
+     "slot": "belt",
+     "code": "mbl"
+    }
+   ],
+   "gaps": [
+    "merc kit: not set (the fork has no merc equip verb); runewords, rings, amulets, Find Item and charms are not worn"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T43": {
+   "clvl": 18,
+   "entry": {
+    "clvl": 18,
+    "clvl_margin": 1,
+    "gold_max": 2900,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: placeholder at the proposed Barbarian gate level, purse as the Paladin rows (about 160 gold per level, U); merc on is the free Rogue of ADR 0006"
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "2ax"
+    },
+    {
+     "slot": "lhand",
+     "code": "lrg"
+    },
+    {
+     "slot": "torso",
+     "code": "hla"
+    },
+    {
+     "slot": "head",
+     "code": "hlm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt"
+    },
+    {
+     "slot": "belt",
+     "code": "mbl"
+    }
+   ],
+   "gaps": [
+    "merc kit: not set (the fork has no merc equip verb); runewords, rings, amulets, Find Item and charms are not worn"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T44": {
+   "clvl": 18,
+   "entry": {
+    "clvl": 18,
+    "clvl_margin": 1,
+    "gold_max": 2900,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: placeholder at the proposed Barbarian gate level, purse as the Paladin rows (about 160 gold per level, U); merc on is the free Rogue of ADR 0006"
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "2ax"
+    },
+    {
+     "slot": "lhand",
+     "code": "lrg"
+    },
+    {
+     "slot": "torso",
+     "code": "brs"
+    },
+    {
+     "slot": "head",
+     "code": "skp"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt"
+    },
+    {
+     "slot": "belt",
+     "code": "mbl"
+    }
+   ],
+   "gaps": [
+    "merc kit: not set (the fork has no merc equip verb); runewords, rings, amulets, Find Item and charms are not worn"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
   }
  }
 }
