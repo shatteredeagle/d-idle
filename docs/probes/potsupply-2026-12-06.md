@@ -1,6 +1,6 @@
 # potsupply: pack potion drink window (card potsupply, 2026-12-06)
 
-Author: Claude (agent potsupply, TASK-2463). Setup is CHEATED (level, kit, potions, Rogue merc): mechanics and direction only.
+Author: Claude (agent potsupply, TASK-2465). Setup is CHEATED (level, kit, potions, Rogue merc): mechanics and direction only.
 
 ## Change (V, offline tests)
 `combat.packDrinkPct` (55; 0 = old window). With no healing or rejuvenation potion in the belt, a fight drinks the strongest pack potion below this life percent, where it was only below `combat.drinkRejuvPct` (35), a window a crowd crosses in one tick above the chicken line (25). Class-agnostic (`packDrinkLine`, `internal/combat/packdrink.go`); tests `TestPackDrinkWindowKnob`, `TestPackDrinkLines` on Amazon and Sorceress. Ships ON (no dark-launch row). The in-fight belt refill (moving several potions in one panel visit) and a better potion grade by level were NOT done.

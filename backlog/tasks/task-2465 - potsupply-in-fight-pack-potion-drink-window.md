@@ -1,5 +1,5 @@
 ---
-id: TASK-2463
+id: TASK-2465
 title: 'potsupply: drink a pack potion in a fight when the belt has none (combat.packDrinkPct)'
 status: Verify
 assignee:
