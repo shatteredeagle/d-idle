@@ -1012,9 +1012,15 @@
    ],
    "upkeep": {
     "vital": [
-     "Battle Orders"
+     "Battle Orders",
+     "Shout"
     ]
    },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
+   ],
    "layout": {
     "Battle Orders": "f1",
     "Shout": "f2",
@@ -1250,6 +1256,18 @@
     [
      "Shout"
     ]
+   ],
+   "upkeep": {
+    "vital": [
+     "Battle Command",
+     "Battle Orders",
+     "Shout"
+    ]
+   },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
    ],
    "layout": {
     "Bash": "f1",
@@ -1604,6 +1622,18 @@
     [
      "Shout"
     ]
+   ],
+   "upkeep": {
+    "vital": [
+     "Battle Command",
+     "Battle Orders",
+     "Shout"
+    ]
+   },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
    ],
    "layout": {
     "Bash": "f1",
@@ -2034,9 +2064,16 @@
    ],
    "upkeep": {
     "vital": [
-     "Battle Orders"
+     "Battle Command",
+     "Battle Orders",
+     "Shout"
     ]
    },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
+   ],
    "layout": {
     "Bash": "f1",
     "Double Swing": "f2",
