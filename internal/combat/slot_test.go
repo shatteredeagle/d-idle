@@ -137,12 +137,12 @@ func TestProfileSideLoops(t *testing.T) {
 			byClass[pr.Class] = true
 		}
 	}
-	for _, c := range []string{"necromancer", "druid", "assassin"} {
+	for _, c := range []string{"necromancer", "druid", "assassin", "barbarian"} { // barbarian: the Howl crowd row (card barbsme)
 		if !byClass[c] {
 			t.Errorf("%s: no profile with a side loop", c)
 		}
 	}
-	for _, c := range []string{"paladin", "sorceress", "barbarian"} {
+	for _, c := range []string{"paladin", "sorceress"} {
 		if byClass[c] {
 			t.Errorf("%s: a profile with a side loop", c)
 		}

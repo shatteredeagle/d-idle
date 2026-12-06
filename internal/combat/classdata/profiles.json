@@ -977,6 +977,23 @@
   },
   {
    "class": "barbarian",
+   "safety": {
+    "crowdN": 4,
+    "crowdPortalPct": 45,
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
+   },
+   "marks": [
+    {
+     "name": "Howl",
+     "when": "any",
+     "group": "howl",
+     "self": true,
+     "radius": 6,
+     "minNear": 4,
+     "maxLifePct": 85,
+     "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): the Barbarian attack rules cast Howl when more than the near-monster limit stand within 6 and life is 85 percent or less; radius 6, minNear 4 and 85 are those numbers, U live effect (card barbsme)"
+    }
+   ],
    "escapeCC": [
     {
      "name": "Howl",
@@ -1022,6 +1039,7 @@
     {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
    ],
    "layout": {
+    "Howl": "f3",
     "Battle Orders": "f1",
     "Shout": "f2",
     "Battle Command": "f4"
@@ -1214,6 +1232,23 @@
   },
   {
    "class": "barbarian",
+   "safety": {
+    "crowdN": 4,
+    "crowdPortalPct": 45,
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
+   },
+   "marks": [
+    {
+     "name": "Howl",
+     "when": "any",
+     "group": "howl",
+     "self": true,
+     "radius": 6,
+     "minNear": 4,
+     "maxLifePct": 85,
+     "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): the Barbarian attack rules cast Howl when more than the near-monster limit stand within 6 and life is 85 percent or less; radius 6, minNear 4 and 85 are those numbers, U live effect (card barbsme)"
+    }
+   ],
    "escapeCC": [
     {
      "name": "Howl",
@@ -1586,6 +1621,23 @@
   },
   {
    "class": "barbarian",
+   "safety": {
+    "crowdN": 4,
+    "crowdPortalPct": 45,
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
+   },
+   "marks": [
+    {
+     "name": "Howl",
+     "when": "any",
+     "group": "howl",
+     "self": true,
+     "radius": 6,
+     "minNear": 4,
+     "maxLifePct": 85,
+     "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): the Barbarian attack rules cast Howl when more than the near-monster limit stand within 6 and life is 85 percent or less; radius 6, minNear 4 and 85 are those numbers, U live effect (card barbsme)"
+    }
+   ],
    "escapeCC": [
     {
      "name": "Howl",
@@ -1636,6 +1688,7 @@
     {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
    ],
    "layout": {
+    "Howl": "f7",
     "Bash": "f1",
     "War Cry": "f2",
     "Shout": "f3",
@@ -2017,6 +2070,23 @@
   },
   {
    "class": "barbarian",
+   "safety": {
+    "crowdN": 4,
+    "crowdPortalPct": 45,
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
+   },
+   "marks": [
+    {
+     "name": "Howl",
+     "when": "any",
+     "group": "howl",
+     "self": true,
+     "radius": 6,
+     "minNear": 4,
+     "maxLifePct": 85,
+     "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): the Barbarian attack rules cast Howl when more than the near-monster limit stand within 6 and life is 85 percent or less; radius 6, minNear 4 and 85 are those numbers, U live effect (card barbsme)"
+    }
+   ],
    "escapeCC": [
     {
      "name": "Howl",
