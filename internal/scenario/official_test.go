@@ -25,6 +25,19 @@ func TestOfficialRowValidates(t *testing.T) {
 	}
 }
 
+func TestOfficialRowFromTownValidates(t *testing.T) {
+	s := officialRow("Paladin", "T18")
+	s.Pre.FromSave = ""
+	s.Pre.HeroProfile, s.Pre.Level, s.Pre.Start = HeroPlayed, 18, StartTown
+	if err := s.Validate(); err != nil {
+		t.Errorf("from-town row: %v", err)
+	}
+	s.Pre.Start = StartField
+	if err := s.Validate(); err == nil {
+		t.Error("a field start without a clone must be refused")
+	}
+}
+
 func TestOfficialRowRejects(t *testing.T) {
 	cases := map[string]func(*Scenario){
 		"no stop_on":        func(s *Scenario) { s.Budget.StopOn = "" },
