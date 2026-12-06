@@ -157,6 +157,7 @@
 | wiredeliv | queued | - | `internal/input/evasive.go`<br>`internal/nav/walk.go`<br>`internal/nav/teleport.go`<br>`internal/nav/evasive_test.go`<br>`internal/combat/evademask.go`<br>`internal/combat/evademask_test.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/escapecc_test.go`<br>`internal/bot/shrine.go`<br>`internal/bot/shrinerules.json`<br>`internal/bot/shrinestep.go`<br>`internal/bot/shrinestep_test.go`<br>`internal/bot/fieldstall.go`<br>`internal/bot/fieldstall_test.go`<br>`internal/bot/fieldstallrungs.json`<br>`internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`data/seeds/heldout.d/wiring.json`<br>`docs/probes/wiring-2026-12.md` | - |
 | sessions | proposed | - | `docs/session-record.md` | - |
 | levelfresh | proposed | - | `cmd/d2scenario/clvlstop.go`<br>`cmd/d2scenario/clvlstop_test.go`<br>`cmd/d2scenario/official.go`<br>`cmd/d2scenario/run.go`<br>`internal/scenario/official.go`<br>`internal/scenario/result.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/levelfresh.sh`<br>`docs/probes/levelfresh-2026-12-05.md` | - |
+| uiwire | in-progress | - | `docs/design/ui-inspiration-wireframe-2026-12-06.html` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
@@ -240,6 +241,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a86fd9dc0 12-06 00:31 `Merge agent/uiwire: UI inspiration wireframe page (Kolbot, SoloPlay, SoloLeveling, Koolo) under docs/design` (uiwire)
 - 317be36db 12-05 23:39 `Merge agent/levelfresh: Merge branch 'main' into levelfresh` (levelfresh)
 - ada214fcf 12-05 23:37 `Merge branch 'main' into levelfresh` (-)
 - a0e5318c5 12-05 23:04 `Merge agent/barbarian: Merge origin/main into agent/barbarian` (barbarian)
@@ -249,5 +251,4 @@
 - b9adabe75 12-05 21:46 `Merge origin/main into agent/barbarian: shouts use the skill-row margin` (barbarianfull)
 - fbd4d787b 12-05 21:20 `Merge agent/questionswave1: Merge branch 'main' into questionswave1` (questionswave1)
 - 82e3dc532 12-05 21:20 `Merge agent/wiring: Merge branch 'main' into wiredeliv` (wiring)
-- ff02e8651 12-05 21:18 `Merge branch 'main' into questionswave1` (-)
 <!-- statusgen:end -->
