@@ -137,10 +137,25 @@
         5161,
         5162,
         5163
+      ],
+      "m4_pal16_ours_aa": [
+        5170,
+        5171,
+        5172,
+        5173,
+        5174,
+        5175,
+        5176,
+        5177,
+        5178,
+        5179,
+        5180,
+        5181
       ]
     },
     "amendment_1": "2026-12-05, before any run of the M4 cells: the first cells ran on the M1 mini (a different engine build than the M4: pal18_ours 12 of 12, pal18_hf 12 of 12, a ceiling), so the same A/B repeats on the M4 (the engine of the slotest cells) with new seeds; host is part of the cell name. pal18_aa and pal16 cells run on the M4 only.",
-    "amendment_2": "2026-12-05, before any run of the cells: pal16 hf ran on the M1 first (9 of 12) and the M1 never had a free slot for pal16_ours in hours, so the clvl 16 A/B repeats on the M4 with new seeds (host is part of the cell name)."
+    "amendment_2": "2026-12-05, before any run of the cells: pal16 hf ran on the M1 first (9 of 12) and the M1 never had a free slot for pal16_ours in hours, so the clvl 16 A/B repeats on the M4 with new seeds (host is part of the cell name).",
+    "amendment_3": "2026-12-05, before any run of the cell: A/A on ours at clvl 16 on the M4 (the clvl 16 cells had no A/A)."
   },
   "palholy_necro_reconcile": {
     "key": "palholy_necro_reconcile",
