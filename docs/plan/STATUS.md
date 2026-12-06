@@ -248,6 +248,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cbe68f1f4 12-06 13:38 `Merge agent/slgear: slgear: card partial reason` (slgear)
+- f3ec59d7a 12-06 13:32 `Merge origin/main into slgear2` (-)
 - dc87cfbc6 12-06 11:30 `Merge agent/officialtool: Merge branch 'main' into officialtool` (officialtool)
 - e9dec3997 12-06 11:28 `Merge branch 'main' into officialtool` (-)
 - 44d5bc5c4 12-06 11:26 `Merge agent/officialcert: Merge branch 'main' into officialcert` (officialcert)
@@ -256,6 +258,4 @@
 - 1a14da6b9 12-06 11:25 `Merge branch 'main' into fidissues` (-)
 - fdd2f67f9 12-06 11:15 `Merge agent/fidupstream: Merge branch 'main' into fidupstream` (fidupstream)
 - 08fe49446 12-06 11:14 `Merge branch 'main' into fidupstream` (-)
-- bfb394653 12-06 11:12 `Merge agent/act5fid: Merge branch 'main' into act5fid` (act5fid)
-- 638659774 12-06 11:11 `Merge branch 'main' into act5fid` (-)
 <!-- statusgen:end -->
