@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- potionloop2: gofmt <!--sg:agent/potionloop2-->
 - Merge branch 'main' into officialtool <!--sg:agent/officialtool-->
 - Merge branch 'main' into fidissues <!--sg:agent/fidissues-->
 - Merge branch 'main' into fidupstream <!--sg:agent/fidupstream-->

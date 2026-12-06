@@ -171,6 +171,7 @@
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | testerpack | proposed | - | `tools/tester-pack.sh`<br>`docs/tester-guide.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
+| potionloop2 | in-progress | - | `internal/task/route.go`<br>`internal/task/world.go`<br>`internal/task/kitslack_test.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/kitrelax.go`<br>`internal/bot/kitrelax_test.go`<br>`internal/bot/runner.go`<br>`internal/env/tuning_route.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
@@ -248,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2ba357eaa 12-06 16:51 `Merge agent/potionloop2: potionloop2: gofmt` (potionloop2)
 - b96856fb9 12-06 15:15 `Merge agent/slbuilds: Merge branch 'main' into potionloop` (slbuilds)
 - 82000b193 12-06 15:14 `Merge branch 'main' into potionloop` (-)
 - f17b9b570 12-06 15:10 `Merge agent/slgear: slgear: record the partial seed 2600 leveling data as UNDECIDED` (slgear)
@@ -257,5 +259,4 @@
 - e9dec3997 12-06 11:28 `Merge branch 'main' into officialtool` (-)
 - 44d5bc5c4 12-06 11:26 `Merge agent/officialcert: Merge branch 'main' into officialcert` (officialcert)
 - 9e5d0fccc 12-06 11:26 `Merge agent/fidissues: Merge branch 'main' into fidissues` (fidissues)
-- 3b95b6aa7 12-06 11:25 `Merge branch 'main' into officialcert` (-)
 <!-- statusgen:end -->

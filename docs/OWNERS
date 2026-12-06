@@ -355,6 +355,8 @@ internal/bot/goal.go  credit-runner  stalls
 internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/invariants.go  credit-runner  thrashfix
 internal/bot/invariants_test.go  credit-runner  thrashfix
+internal/bot/kitrelax.go  credit-runner  potionloop2
+internal/bot/kitrelax_test.go  credit-runner  potionloop2
 internal/bot/leftbehind_test.go  credit-runner  stalls
 internal/bot/loop.go  credit-runner  navbot
 internal/bot/loop.go  credit-runner  stalls
@@ -370,10 +372,12 @@ internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
+internal/bot/routeguard.go  credit-runner  potionloop2
 internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  navstall
+internal/bot/runner.go  credit-runner  potionloop2
 internal/bot/runner.go  credit-runner  stalls
 internal/bot/shrine.go  credit-runner  shrinewell
 internal/bot/shrine_test.go  credit-runner  shrinewell
@@ -446,6 +450,7 @@ internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stalls
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_respec.go  credit-runner  respecdriver
+internal/env/tuning_route.go  credit-runner  potionloop2
 internal/env/tuning_town.go  credit-runner  stalls
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/leveler/build.go  credit-runner  respecdriver
@@ -494,7 +499,10 @@ internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
 internal/task/gate.go  credit-runner  farmmana
 internal/task/gatechores_test.go  credit-runner  farmmana
+internal/task/kitslack_test.go  credit-runner  potionloop2
+internal/task/route.go  credit-runner  potionloop2
 internal/task/steps.go  credit-runner  farmmana
+internal/task/world.go  credit-runner  potionloop2
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/mercplan_wire.go  credit-runner  mercwire
@@ -524,12 +532,14 @@ tools/provingground/engagement_stats.py  live-agent  engagetune
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  levelfresh
+tools/provingground/golden/setup-banked.tsv  credit-runner  potionloop2
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
 tools/provingground/levelfresh.sh  credit-runner  levelfresh
 tools/provingground/levelfresh.sh  credit-runner  levelfresh2
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/levelfresh.json  credit-runner  levelfresh
+tools/provingground/scenarios/levelfresh.json  credit-runner  potionloop2
 tools/provingground/scenarios/loadout-atk.json  credit-runner  arenagates
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-javelin
