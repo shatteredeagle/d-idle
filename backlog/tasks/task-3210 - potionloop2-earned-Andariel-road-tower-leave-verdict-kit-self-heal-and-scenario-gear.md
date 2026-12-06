@@ -1,11 +1,13 @@
 ---
 id: TASK-3210
-title: 'potionloop2: the earned Andariel runs equip, the tower keeps a thinned kit and a road floor out of reach heals itself'
-status: In Progress
+title: >-
+  potionloop2: the earned Andariel runs equip, the tower keeps a thinned kit and
+  a road floor out of reach heals itself
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-06T22:00:00Z'
-updated_date: '2026-12-06T22:00:00Z'
+updated_date: '2026-12-06T22:12:00Z'
 labels:
   - bot
   - bug
