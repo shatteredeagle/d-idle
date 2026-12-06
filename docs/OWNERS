@@ -521,6 +521,7 @@ tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  levelfresh
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
 tools/provingground/levelfresh.sh  credit-runner  levelfresh
+tools/provingground/levelfresh.sh  credit-runner  levelfresh2
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/levelfresh.json  credit-runner  levelfresh
