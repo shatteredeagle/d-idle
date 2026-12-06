@@ -375,6 +375,10 @@ type loopState struct {
 	townStallStage int       // town stall rungs taken in this stay (townstall.go)
 	townStallAt    time.Time // start of the current rung's window
 	townStallSeen  time.Time // campaignAt at the window start: a different value is progress
+	townLoopWas    bool      // the last look was in town (townloop.go)
+	townLoopTrips  int       // town arrivals in a row with no kill, xp or quest step in between
+	townLoopSeenK  time.Time // killXPAt at the previous arrival
+	townLoopSeenQ  time.Time // questStepAt at the previous arrival
 	emptyLast      time.Time // last call: a longer pause (town trip, new game) restarts the count
 	task           taskState
 	wp             wpState
