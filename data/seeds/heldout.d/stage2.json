@@ -1,0 +1,77 @@
+{
+  "stage2": {
+    "decided": "2026-12-05 (owner priority: implement the research, ship ON where precedented, then a no-regression check)",
+    "registered_before_any_run": true,
+    "claim": "the arrival restock visit with the merc antidote share (cards stageonce, mercantidote), the early-caster basic attack (manaidle) and the town loop guard (townloopguard) do not drop kills of 8 beyond A/A noise at the Paladin and Sorceress clvl 18 Andariel gate cell",
+    "cell": "from town, crowd, dressed kit, merc on, retreat on, clvl 18, Normal, 20 virtual minutes, runner judged, writes after start 0; Paladin T18, Sorceress gear auto (Fire Ball table), belt hp1,hp1,mp1,mp1",
+    "arms": "new = agent/stage2 tip; old = origin/main 7f46b46b6 (scratch worktree); aa = a second run of the old arm on other fresh seeds. merc on in all arms.",
+    "seeds": {
+      "Paladin": {
+        "new": [
+          3400,
+          3401,
+          3402,
+          3403,
+          3404,
+          3405,
+          3406,
+          3407
+        ],
+        "old": [
+          3410,
+          3411,
+          3412,
+          3413,
+          3414,
+          3415,
+          3416,
+          3417
+        ],
+        "aa": [
+          3420,
+          3421,
+          3422,
+          3423,
+          3424,
+          3425,
+          3426,
+          3427
+        ]
+      },
+      "Sorceress": {
+        "new": [
+          3500,
+          3501,
+          3502,
+          3503,
+          3504,
+          3505,
+          3506,
+          3507
+        ],
+        "old": [
+          3510,
+          3511,
+          3512,
+          3513,
+          3514,
+          3515,
+          3516,
+          3517
+        ],
+        "aa": [
+          3520,
+          3521,
+          3522,
+          3523,
+          3524,
+          3525,
+          3526,
+          3527
+        ]
+      }
+    },
+    "rule": "kills of 8 per arm with 95 percent Clopper-Pearson intervals; no regression = new is not lower than old by more than the old-vs-A/A difference (and an interval overlap); a drop beyond that ships the pull hold dark with a darklaunch row. One attempt per seed; nothing is tuned on these seeds; a rerun after a fix is exploratory.",
+    "judge": "runner (assert boss_killed, no_writes)"
+  }
+}

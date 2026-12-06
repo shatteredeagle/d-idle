@@ -21,6 +21,7 @@ type ResourceTuning struct {
 	LowManaWaitMs   int
 	WaitMaxSec      int
 	BackoffMaxSteps int // consecutive out-of-mana back-off steps before the melee fallback; 0 = never
+	IdleBasicClvl   int // below this clvl a caster with no mana potion swings the basic attack instead of waiting; 0 = off
 
 	PoorGold      int
 	ReserveGold   int
@@ -95,7 +96,7 @@ type ResourceTuning struct {
 func DefaultResourceTuning() ResourceTuning {
 	return ResourceTuning{
 		RestStartManaPct: 60, CastsPerMonster: 3, RestMaxSec: 45, EngageLifePct: 65, MinEngageLifePct: 40, RetreatDanger: 2, HPReserve: 1,
-		EconomyManaPct: 40, MeleeMinLifePct: 50, MeleeMaxPack: 3, LowManaWaitMs: 700, WaitMaxSec: 8, BackoffMaxSteps: 8,
+		EconomyManaPct: 40, MeleeMinLifePct: 50, MeleeMaxPack: 3, LowManaWaitMs: 700, WaitMaxSec: 8, BackoffMaxSteps: 8, IdleBasicClvl: 12,
 		PoorGold: 150, ReserveGold: 30, PotionGoldPct: 80, HPFirst: 3, MPFirst: 2,
 		TripHPMin: 1, TripMPMin: 0, TripMinGold: 60, FutileStep: 100, TripHealPct: 50,
 		MercDeadPack: 2,

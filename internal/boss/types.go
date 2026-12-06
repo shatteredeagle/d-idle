@@ -86,6 +86,7 @@ type View struct {
 	Potions    int  // healing + rejuvenation potions
 	BeltSlots  int  // potion slots of the equipped belt, 0 = unknown
 	HasTP      bool
+	MercAlive  bool // a hired merc is alive (the adapter's merc state; false when unknown)
 	Monsters   []Mon
 	Dangers    []Danger
 	// Melee: the hero fights in melee (its combat profile has a melee block): a script's Kite step is skipped, it would
