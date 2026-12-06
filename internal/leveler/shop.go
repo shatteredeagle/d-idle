@@ -176,6 +176,9 @@ func (l *Leveler) shopAt(ctx context.Context, h *hand.Hand, v Vendor, class int,
 				stock = append(stock, c)
 			}
 		}
+		if l.gearScoreOn() {
+			l.rescoreGear(s.Player, eq, stock)
+		}
 		buys := PlanBuys(eq, pack, stock, *budget)
 		if len(buys) == 0 {
 			return nil
