@@ -2,7 +2,7 @@
  "version": "didle.geartiers/1",
  "class": "Amazon",
  "source": "U: item codes and requirements from memory of the 1.14d base tables (reqs listed in the test geartier_amazon_test.go; docs/gear.md V gives Hunter's Bow dex 28 and the quiver in the left hand), bow path of the default table amazon_bow_normal30 (stats from its rows: str 27 and dex 28 from clvl 14, the rest vitality), so bow and armour stay inside 27 str / 28 dex. Card amazonfull (2471). Fixed, never earned: SETUP-EQUIPPED",
- "note": "Fixed Normal gear tiers for the Amazon arena (card amazonfull). quality 0 is the code's normal quality. T18 and T22 carry the same items on purpose: the default table spends every stat point on vitality after clvl 13, so no Normal base item beyond them is wearable (str 27, dex 28).",
+ "note": "Fixed Normal gear tiers for the Amazon arena (card amazonfull). quality 0 is the code's normal quality. T18 and T22 carry the same items on purpose: the default table spends every stat point on vitality after clvl 13, so no Normal base item beyond them is wearable (str 27, dex 28). The quiver is listed before the bow: the start Buckler sits in the left hand and a two-handed bow cannot be worn while another item must come off (V arena smoke, BLOCKED seeding 'twohand a second item would have to come off').",
  "tiers": {
   "T14": {
    "clvl": 14,
@@ -16,12 +16,12 @@
    },
    "items": [
     {
-     "slot": "rhand",
-     "code": "hbw"
-    },
-    {
      "slot": "lhand",
      "code": "aqv"
+    },
+    {
+     "slot": "rhand",
+     "code": "hbw"
     },
     {
      "slot": "torso",
@@ -72,12 +72,12 @@
    },
    "items": [
     {
-     "slot": "rhand",
-     "code": "hbw"
-    },
-    {
      "slot": "lhand",
      "code": "aqv"
+    },
+    {
+     "slot": "rhand",
+     "code": "hbw"
     },
     {
      "slot": "torso",
@@ -128,12 +128,12 @@
    },
    "items": [
     {
-     "slot": "rhand",
-     "code": "hbw"
-    },
-    {
      "slot": "lhand",
      "code": "aqv"
+    },
+    {
+     "slot": "rhand",
+     "code": "hbw"
     },
     {
      "slot": "torso",
