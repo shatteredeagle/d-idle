@@ -169,7 +169,7 @@
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
-| officialcert | proposed | - | `data/seeds/heldout.d/officialcert.json`<br>`docs/probes/official-cert-2026-12-06.md`<br>`docs/probes/official-cert-2026-12-06/` | - |
+| officialcert | queued | - | `data/seeds/heldout.d/officialcert.json`<br>`docs/probes/official-cert-2026-12-06.md`<br>`docs/probes/official-cert-2026-12-06/` | - |
 | testerpack | proposed | - | `tools/tester-pack.sh`<br>`docs/tester-guide.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
@@ -249,14 +249,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 44d5bc5c4 12-06 11:26 `Merge agent/officialcert: Merge branch 'main' into officialcert` (officialcert)
+- 9e5d0fccc 12-06 11:26 `Merge agent/fidissues: Merge branch 'main' into fidissues` (fidissues)
+- 3b95b6aa7 12-06 11:25 `Merge branch 'main' into officialcert` (-)
+- 1a14da6b9 12-06 11:25 `Merge branch 'main' into fidissues` (-)
 - fdd2f67f9 12-06 11:15 `Merge agent/fidupstream: Merge branch 'main' into fidupstream` (fidupstream)
 - 08fe49446 12-06 11:14 `Merge branch 'main' into fidupstream` (-)
 - bfb394653 12-06 11:12 `Merge agent/act5fid: Merge branch 'main' into act5fid` (act5fid)
 - 638659774 12-06 11:11 `Merge branch 'main' into act5fid` (-)
 - 0eb3125f5 12-06 11:05 `Merge agent/fmlight: Merge branch 'main' into fmlight` (fmlight)
 - abe9f60d4 12-06 11:03 `Merge branch 'main' into fmlight` (-)
-- 2a32416db 12-06 11:00 `Merge origin/main into act5fid` (-)
-- b406821a9 12-06 11:00 `Merge agent/act4fid: Merge branch 'main' into act4fid` (act4fid)
-- 88b914208 12-06 10:58 `Merge branch 'main' into act4fid` (-)
-- c66155982 12-06 10:58 `Merge agent/officialcert: Merge branch 'main' into officialcert` (officialcert)
 <!-- statusgen:end -->
