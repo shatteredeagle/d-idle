@@ -248,6 +248,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f17b9b570 12-06 15:10 `Merge agent/slgear: slgear: record the partial seed 2600 leveling data as UNDECIDED` (slgear)
 - cbe68f1f4 12-06 13:38 `Merge agent/slgear: slgear: card partial reason` (slgear)
 - f3ec59d7a 12-06 13:32 `Merge origin/main into slgear2` (-)
 - dc87cfbc6 12-06 11:30 `Merge agent/officialtool: Merge branch 'main' into officialtool` (officialtool)
@@ -257,5 +258,4 @@
 - 3b95b6aa7 12-06 11:25 `Merge branch 'main' into officialcert` (-)
 - 1a14da6b9 12-06 11:25 `Merge branch 'main' into fidissues` (-)
 - fdd2f67f9 12-06 11:15 `Merge agent/fidupstream: Merge branch 'main' into fidupstream` (fidupstream)
-- 08fe49446 12-06 11:14 `Merge branch 'main' into fidupstream` (-)
 <!-- statusgen:end -->
