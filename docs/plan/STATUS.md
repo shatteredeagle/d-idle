@@ -242,14 +242,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 760174480 12-06 00:43 `Merge agent/barbarian: Merge branch 'main' into barbarianfull` (barbarian)
+- 60f997b75 12-06 00:41 `Merge branch 'main' into barbarianfull` (-)
 - 033c7e67b 12-06 00:34 `Merge agent/palholy: Merge branch 'main' into palholy` (palholy)
 - 3fea8047e 12-06 00:32 `Merge branch 'main' into palholy` (-)
 - a86fd9dc0 12-06 00:31 `Merge agent/uiwire: UI inspiration wireframe page (Kolbot, SoloPlay, SoloLeveling, Koolo) under docs/design` (uiwire)
 - b77fc678e 12-06 00:28 `Merge remote-tracking branch 'origin/main' into agent/palholy` (-)
 - 317be36db 12-05 23:39 `Merge agent/levelfresh: Merge branch 'main' into levelfresh` (levelfresh)
 - ada214fcf 12-05 23:37 `Merge branch 'main' into levelfresh` (-)
+- f18718d15 12-05 23:14 `Merge remote-tracking branch 'origin/main' into agent/barbarian` (-)
 - a0e5318c5 12-05 23:04 `Merge agent/barbarian: Merge origin/main into agent/barbarian` (barbarian)
-- b5558fd92 12-05 23:01 `Merge origin/main into agent/barbarian` (-)
-- 8231c3b29 12-05 22:27 `Merge agent/stage2: Merge origin/main into agent/stage2` (stage2)
-- 85baa52c5 12-05 22:18 `Merge origin/main into agent/stage2` (-)
 <!-- statusgen:end -->
