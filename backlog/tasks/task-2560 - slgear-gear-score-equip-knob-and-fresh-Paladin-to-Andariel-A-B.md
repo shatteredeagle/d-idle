@@ -1,11 +1,11 @@
 ---
 id: TASK-2560
 title: 'slgear: gear score equip knob and fresh Paladin to Andariel A/B'
-status: Queued
+status: In Progress
 assignee:
   - live-agent
 created_date: '2026-12-06T10:00:00Z'
-updated_date: '2026-12-06 15:51'
+updated_date: '2026-12-06 18:48'
 labels:
   - bot
   - chore
