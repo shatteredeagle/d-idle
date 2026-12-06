@@ -503,8 +503,8 @@ func (n *Navigator) stuckAfter(t env.NavTuning, w *walkState, pos input.Point) t
 // from there); a refused or failed escape (no portal, in town) is logged and the ladder carries on.
 func (n *Navigator) walkEscape(ctx context.Context, o *obs, w *walkState) error {
 	w.escTried = true
-	if n.Escape == nil || n.escaping {
-		return nil
+	if n.Escape == nil || n.escaping || input.Evasive(ctx) {
+		return nil // an evasive move runs no town trip (card evademask)
 	}
 	n.escaping = true
 	defer func() { n.escaping = false }()

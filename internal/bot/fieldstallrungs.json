@@ -1,0 +1,6 @@
+{
+ "source": "S idea: Koolo and the Kolbot-family supervisors climb an escalating no-progress ladder; the rungs below fill the gap between the navigator's stuck ladder (internal/nav, seconds) and the campaign stall ladder (fresh game after bot.stallWarnMin, exit after bot.stallExitMin). Thresholds ours, U until a lab run reaches one.",
+ "rungs": [
+  {"name": "town", "afterMin": 12, "what": "walk home by town portal (Townsman.ToTown); the town stall ladder and the chores plan start fresh from there"}
+ ]
+}

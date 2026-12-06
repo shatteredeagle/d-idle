@@ -1161,6 +1161,7 @@ func (f *Fighter) evadeN(ctx context.Context, from input.Point, to input.Point, 
 		f.mouthEvades = 0
 	}
 	var err error
+	ctx = evasiveCtx(ctx) // card evademask: no town trip or refill inside the step
 	if bounded {
 		err = f.boundedMove(ctx, to)
 	} else {

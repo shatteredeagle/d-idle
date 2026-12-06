@@ -111,6 +111,11 @@ func (c *Catalogue) Build(pointID string, o Obs, stage int, urg UrgencyProvider)
 			if !contains(f.Values, v) {
 				return Context{}, fmt.Errorf("decide: field %q: unknown value %q", n, v)
 			}
+			if n == "hc" {
+				// Softcore and hardcore decide the same (owner, 2026-12-05): the field stays in the key only
+				// so stored keys keep their shape; it is a constant, never the hero's flag.
+				v = "normal"
+			}
 			fields[n] = v
 		default:
 			src := n

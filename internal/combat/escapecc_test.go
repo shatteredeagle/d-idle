@@ -77,3 +77,16 @@ func TestValidateEscapeCC(t *testing.T) {
 		t.Error("duplicate accepted")
 	}
 }
+
+// The Necromancer row (Terror) takes the same rules as Howl: nearest hostile, never with a boss nearest, from the profile data.
+func TestEscapeCCNecromancerTerror(t *testing.T) {
+	rows := ProfileFor(d2.Necromancer, "").EscapeCC
+	known := map[string]SkillSpec{"Terror": {ID: 77, Name: "Terror", Cost: 9}}
+	p := &d2.Player{MaxMana: 100, Mana: 50}
+	if sp, _, ok := escapeCCPick(rows, known, p, []Target{ccTarget(12, 10, 3, false)}); !ok || sp.Name != "Terror" {
+		t.Fatalf("got %v %v, want Terror", sp.Name, ok)
+	}
+	if _, _, ok := escapeCCPick(rows, known, p, []Target{ccTarget(12, 10, 3, true), ccTarget(10, 10, 8, false)}); ok {
+		t.Fatal("Terror with a boss nearest")
+	}
+}

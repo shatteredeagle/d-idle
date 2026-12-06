@@ -44,6 +44,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0031-synthetic-proof-over-user-look.md](adr/0031-synthetic-proof-over-user-look.md): 0031: Synthetic proof replaces "the user has seen it work live"
 - [0032-standalone-app.md](adr/0032-standalone-app.md): 0032: d.idle ships as a stand-alone app; free Akara respec from plan data
 - [0033-setup-equipped.md](adr/0033-setup-equipped.md): 0033: SETUP-EQUIPPED, a run label for fixed gear tiers
+- [0034-no-live-questions.md](adr/0034-no-live-questions.md): 0034: d.idle drops the live player questions
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -778,7 +779,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [wiring-2026-11-15.md](survival/wiring-2026-11-15.md): Survival shadow lines missing in the sandbox (diagnosis 2026-11-15)
 - [zonemodel.md](survival/zonemodel.md): Survival slice S-D: bot.zoneModel (card survsd, 2026-11-16) (status: RETIRED 2026-11-28 (card zoneretire, user decision): bot.zoneModel and the zone-model code path were...)
 - [swingmodel.md](swingmodel.md): Swing model of the resource simulator (TASK-404)
-- [t0-slice.md](t0-slice.md): T0 slice (TASK-21, phase A3: offline) (status: phase A3 is code and tests only (A3 wires the four T0 fight-time points on top of the five T1 points of...)
+- [t0-slice.md](t0-slice.md): T0 slice (TASK-21, phase A3: offline) (status: SUPERSEDED IN PART (owner, 2026-12-05, ADR 0034): no question card opens by default any more (knob...)
 - [tally-strip.md](tally-strip.md): Tally strip: credits from events, the strip, the charter sink (status: built offline 2026-11-07 and wired into the bot by TASK-140 (see Wiring), TASK-129 (fun loop, ADR 0018,...)
 - [task.md](task.md): Task layer (internal/task) and how the bot wires it (agent TASKLAYER)
 - [teletune.md](teletune.md): teletune: when a Teleport hop is worth it (status: card teletune, verified live in DRILLS24 (docs/probes/drills/README.md; per-hop time 18 ticks, not 33 or...)
@@ -1249,6 +1250,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [belt-refill-2026-12-05.md](probes/belt-refill-2026-12-05.md): Belt refill and belt-first potion counting (card beltrefill 2400), 2026-12-05 (status: PARTIAL. Code and offline tests are done; the three-arm death check is only partly run because the Mac and...)
 - [boardorder-2026-11-20.md](probes/boardorder-2026-11-20.md): boardorder scenarios, builder long lane, 2026-11-20 (CHEATED setups: mechanics only)
 - [boardsm-progress-2026-11-21.md](probes/boardsm-progress-2026-11-21.md): Quest board state machine: migration progress (2026-11-21) (status: current. One line per merged card (design `docs/design/fable-review-2026-11-21/quest-board.md` section 5)....)
 - [boardsm-scenarios-2026-11-21.md](probes/boardsm-scenarios-2026-11-21.md): Quest board state machine scenarios, first live run (2026-11-21) (status: current. Tags: V verified (run id named), S secondary, U unverified. Host: the second worker host (16...)
@@ -1272,6 +1274,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [cain-tree-scroll-2026-11-21.md](probes/cain-tree-scroll-2026-11-21.md): Cain tree stall: record 0x0018 means the scroll is long gone (cainscroll, 2026-11-21) (status: current. Tags: V verified (source named), S secondary (fork source read, not run), U unverified. Setup of...)
 - [cainfix4-2026-12-03.md](probes/cainfix4-2026-12-03.md): cainfix4: the Cain report hand-in against the reward hold, 2026-12-03 (status: current. Tags: V = read this run (bot log, taps log, split lines in the lab dir on the worker host), S =...)
 - [cainstart-2026-11-19.md](probes/cainstart-2026-11-19.md): cainstart: why `cain.scroll` stayed RED from the camp (2026-11-19) (status: current (card cainstart). Tags: V verified (run named), U unverified. CHEATED setup (clvl 17, waypoints,...)
+- [cardsoff-2026-12-05.md](probes/cardsoff-2026-12-05.md): cardsoff arena smoke, 2026-12-05 (card TASK-2344 / TASK-2370) (status: PARTIAL. Three of four arms ran in full; the Sorceress cards-on arm was cut short (3 of 8 seeds judged)...)
 - [cast-noeffect-2026-12-01.md](probes/cast-noeffect-2026-12-01.md): Cast expectation no_effect lines, 2026-12-01
 - [cellar3-gate-capture.md](probes/cellar3-gate-capture.md): Tower Cellar 3: the cut-off gate (card cellar3gate)
 - [chores2-2026-11-21.md](probes/chores2-2026-11-21.md): chores2: restock to the route guard kit, stash pays (2026-11-21) (status: current. Tags: V verified (named run or test), S secondary, U unverified. Setups of the scenario runs are...)
@@ -1483,6 +1486,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ptrclick.md](probes/ptrclick.md): ptrclick: is d2d's click-targeting a deviation from game.exe, or only our harness? (TASK-179) (status: plan, nothing run live. Tags: V verified (how stated), S read in code, U unverified. Card:...)
 - [quest-drill-matrix-2026-11-23.md](probes/quest-drill-matrix-2026-11-23.md): Quest drill matrix, 2026-11-23 (card qdmatrix) (status: current, kept up to date through the night of 2026-11-22. Tags: V verified (named run), S secondary...)
 - [quest-step-catalogue.md](probes/quest-step-catalogue.md): Quest step catalogue (generated) (status: current. GENERATED by `go run ./cmd/stepcat catalogue` from `data/questboard/act1..5.json`,...)
+- [questions-evidence-2026-12-05.md](probes/questions-evidence-2026-12-05.md): Question answer rates from the records at hand, 2026-12-05 (status: read-only evidence for the owner decision to drop the live questions (card qevidence, TASK-2342; review...)
 - [questy-chunk-start-2026-11-27.md](probes/questy-chunk-start-2026-11-27.md): Why Questy's quest chunks never start (2026-11-27) (status: probe result, read-only on the Questy sandbox (2026-11-28 00:22 UTC). Answers the open question of...)
 - [questy-fresh-2026-11-28.md](probes/questy-fresh-2026-11-28.md): Questy fresh hero, 2026-11-28
 - [readiness-floors-2026-11-24.md](probes/readiness-floors-2026-11-24.md): Readiness floors from game data, not from the SME ballpark (2026-11-24)
@@ -1578,6 +1582,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [warpclick-2026-11-14.md](probes/warpclick-2026-11-14.md): Warps on the rebased d2d need a Select-box click (TASK-412, 2026-11-14) (status: result record. Tags: V = run and seen on the worker host (headless throwaway heroes, seed 7 unless said);...)
 - [warptrigger-2026-11-22.md](probes/warptrigger-2026-11-22.md): warptrigger: the trigger areas of warps, read from the engine (card warptrigger, 2026-11-22) (status: current. Card `warptrigger` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user...)
 - [windows-hands-on-2026-12-05.md](probes/windows-hands-on-2026-12-05.md): Windows hands-on checks over ssh, didle 0.1.4 (2026-12-05) (status: current (card wincheck, TASK-1794). Continues the 0.1.4 Windows soak and the Windows list in...)
+- [wiring-2026-12.md](probes/wiring-2026-12.md): Wiring probe, 2026-12-05 (card wiring, TASK-2440) (status: current. Offline work; tags: V verified, S source idea, U unverified.)
 - [zone-pooledk.md](probes/zone-pooledk.md): Why the zone model never picks the Tower Cellars (toolstrade39, 2026-11-24)
 - [sentinel.md](sentinel.md): Sentinel: layer 2 failsafes (agent SENTINEL)
 - [soak-analysis.md](soak-analysis.md): Soaky soak analysis (SOAKANALYSIS, 2026-10-29) (status: SUPERSEDED in part: pre-fix baseline; the approved death rule is plan-v2 section 10.2 and...)

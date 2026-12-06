@@ -116,7 +116,9 @@ func (r *Runner) guardWorld(s *d2.Snapshot) *task.World {
 	}
 	in := r.resInputOpt(s, false) // the watch API calls this too: no sell judgement (sellsnap)
 	w.Potions, _, _ = r.beltAndInv(s)
-	w.Potions += in.Belt.PackHP + in.Belt.PackRV
+	if r.packIsStock(s) { // a pack potion is not drinkable in a fight: it counts once the belt cannot take it (packIsStock)
+		w.Potions += in.Belt.PackHP + in.Belt.PackRV
+	}
 	w.HasTP, w.ManaPotions = in.HasTP, in.Belt.MP
 	r.fillKit(&w, s)
 	w.Caster = s.Player.Class.Caster()
@@ -521,7 +523,10 @@ func (r *Runner) fillKit(w *task.World, s *d2.Snapshot) {
 	// conflict I8): with the belt only a caster with its potions in the pack was refused "0 mana potions" by the quest
 	// gate while the shop saw nothing to buy (run 20261122-190434, 29 minutes stuck).
 	if c, ok := r.supplyCount(s); ok {
-		w.ManaPotions = c.Mana()
+		w.ManaPotions = c.Belt[supply.MP]
+		if r.packIsStock(s) {
+			w.ManaPotions += c.Pack[supply.MP]
+		}
 	}
 	if !r.kitPlanOn() {
 		return

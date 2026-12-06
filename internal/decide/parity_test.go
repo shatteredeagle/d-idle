@@ -79,9 +79,6 @@ func legacyDefault(point string, f map[string]string) (ans, split string) {
 	case "t2.repeat":
 		return "again", "" // V the goal order count decides
 	case "t2.failstreak":
-		if is("hc", "hardcore") {
-			return "stop", "" // spec 5.1; hardcore is unbuilt
-		}
 		if is("deaths", "4+") {
 			return "stop", "" // gearDeathsHigh 4
 		}

@@ -68,7 +68,7 @@ type Tuning struct {
 	RecoveryXPEarly, RecoveryKitGate, PovertySellMin, RecoveryEndOnKit                                                                                                                                                            int
 	KitGateLevel, KitMinHP, KitMinMP, KitTripCap                                                                                                                                                                                  int
 	BeltPlan, BeltCol1, BeltCol2, BeltCol3, BeltCol4                                                                                                                                                                              int // the belt plan knob (beltspec.go)
-	PackBufferPct, PackBufferGold, PackBufferKeepCells, PackBufferLowPct                                                                                                                                                          int
+	BeltRefillSec, BeltRefillRadius, PackBufferPct, PackBufferGold, PackBufferKeepCells, PackBufferLowPct                                                                                                                         int
 	BRAttempts, BRLevelGap                                                                                                                                                                                                        int
 }
 
@@ -146,6 +146,8 @@ func Knobs() []env.Knob {
 		k("kitMinMP", "Minimum kit mana potions", "count", "Minimum kit from kitGateLevel: mana potions in the belt. Advisor range 3-4. Casters only (a build that needs no mana is not asked).", d.KitMinMP, 0, 4, true),
 		k("kitTripCap", "Kit trips before proceeding", "trips", "Kit town trips with the kit still incomplete before the bot proceeds anyway and logs kitgate-skip.", d.KitTripCap, 1, 5, false),
 		k("povertySellMin", "Poverty sell trip items", "items", "A poor character walks to town to sell junk only with this many sellable items (XPGAP: 4-item trips netted +23 gold for 3.5 minutes). 0 = built-in 4 on foot, 6 with a portal scroll.", d.PovertySellMin, 0, 16, true),
+		k("beltRefillSec", "Field belt refill spacing", "s", "Seconds between field belt refills: potions in the pack move to free belt slots (the only potions a fight can drink) when no hostile is near. 0 = no field refill (town chores still fill the belt).", d.BeltRefillSec, 0, 600, true),
+		k("beltRefillRadius", "Field belt refill calm radius", "subtiles", "Hostile-free radius a field refill needs when the belt holds none of a potion kind the pack has (a thin belt cannot wait for the wide sweep radius to clear).", d.BeltRefillRadius, 4, 40, true),
 		k("packBufferPct", "Pack buffer size", "%", "Spare potions carried in the pack on top of the kit minimum, as a percent of the class table (d2.PackBufferFor: healing by level, mana scaled to max mana). A town visit buys them after the kit when the gold allows; 0 = no pack buffer.", d.PackBufferPct, 0, 200, true),
 		k("packBufferGold", "Pack buffer gold floor", "gold", "A spare potion is bought only while this much gold stays in the purse afterwards, so the buffer never takes the money of the kit, a portal scroll or a repair.", d.PackBufferGold, 0, 1000, true),
 		k("packBufferKeepCells", "Pack buffer keeps cells free", "cells", "Free inventory cells the spare potions leave (they take one cell each and do not stack), so loot and scrolls still fit.", d.PackBufferKeepCells, 0, 20, true),
@@ -180,7 +182,7 @@ func FromEnv(t env.Tuning) Tuning {
 		TripBudget: r.TripBudget, TripWindowMin: r.TripWindowMin, TripGoldFloor: r.TripGoldFloor,
 		RecoveryOn: r.RecoveryOn, RecoveryKitGold: r.RecoveryKitGold, RecoveryTargetGold: r.RecoveryTargetGold,
 		RecoveryMaxMin: r.RecoveryMaxMin, RecoveryCooldownMin: r.RecoveryCooldownMin, RecoveryStallMin: r.RecoveryStallMin, RecoveryStallGold: r.RecoveryStallGold, RecoveryStallHoldMin: r.RecoveryStallHoldMin, RecoveryPotionFloor: r.RecoveryPotionFloor, RecoveryManaFloor: r.RecoveryManaFloor, RecoveryXPPick: r.RecoveryXPPick, RecoveryMaxAreaAbove: r.RecoveryMaxAreaAbove, RecoveryXPEarly: r.RecoveryXPEarly, RecoveryKitGate: r.RecoveryKitGate, KitGateLevel: r.KitGateLevel, KitMinHP: r.KitMinHP, KitMinMP: r.KitMinMP, KitTripCap: r.KitTripCap, PovertySellMin: r.PovertySellMin, RecoveryEndOnKit: r.RecoveryEndOnKit, BRAttempts: r.BRAttempts, BRLevelGap: r.BRLevelGap,
-		PackBufferPct: r.PackBufferPct, PackBufferGold: r.PackBufferGold, PackBufferKeepCells: r.PackBufferKeepCells, PackBufferLowPct: r.PackBufferLowPct,
+		BeltRefillSec: r.BeltRefillSec, BeltRefillRadius: r.BeltRefillRadius, PackBufferPct: r.PackBufferPct, PackBufferGold: r.PackBufferGold, PackBufferKeepCells: r.PackBufferKeepCells, PackBufferLowPct: r.PackBufferLowPct,
 		BeltPlan: r.BeltPlan, BeltCol1: r.BeltCol1, BeltCol2: r.BeltCol2, BeltCol3: r.BeltCol3, BeltCol4: r.BeltCol4,
 	}
 }
