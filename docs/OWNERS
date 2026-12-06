@@ -230,6 +230,7 @@ docs/away-drill.md  live-agent  awaydrill
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/design/player-questions-review-2026-12-05.md  credit-runner  questionsreview
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
+docs/design/ui-inspiration-wireframe-2026-12-06.html  credit-runner  uiwire
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
