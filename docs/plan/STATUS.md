@@ -237,6 +237,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4165ddeea 12-05 21:08 `Merge agent/tmpfix: tmpfix: Go temp dir on disk (agentrun, preflight-local, gowhole-early)` (tmpfix)
 - 0473a96e4 12-05 21:08 `Merge agent/beltrefill: beltrefill: card partial (arm C not run)` (beltrefill)
 - 3704016f5 12-05 20:03 `Merge remote-tracking branch 'origin/main' into agent/beltrefill` (-)
 - 2e11470a9 12-05 19:45 `Merge agent/palskills: Merge remote-tracking branch 'origin/main' into agent/palskills` (palskills)
@@ -246,5 +247,4 @@
 - f1fa06bb0 12-05 18:42 `Merge agent/questionsui: Merge branch 'main' into questionsui` (questionsui)
 - 059d65099 12-05 18:42 `Merge origin/main into agent/packbuffer` (-)
 - d50547afb 12-05 18:41 `Merge branch 'main' into questionsui` (-)
-- 929886289 12-05 18:35 `Merge agent/sorcopener: Merge origin/main into sorcopener` (sorcopener)
 <!-- statusgen:end -->
