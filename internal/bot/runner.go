@@ -367,19 +367,24 @@ type loopState struct {
 	emptySince time.Time
 	levelSlice bool // the running sweep belongs to a leveling slice (taskActs.LevelTo): bot.clearIdleMin applies
 	// failed explores per area since the last kill (exploreGaveUp)
-	exploreFails   map[int]exploreFail
-	pp             pingPong // area ping-pong guard (noteArea)
-	tpSeen         tpDebounce
-	stallStage     int       // campaign stall ladder (stallguard.go): 0 quiet, 1 warned and fresh game tried
-	stallAt        time.Time // when stage 1 was reached
-	townStallStage int       // town stall rungs taken in this stay (townstall.go)
-	townStallAt    time.Time // start of the current rung's window
-	townStallSeen  time.Time // campaignAt at the window start: a different value is progress
-	emptyLast      time.Time // last call: a longer pause (town trip, new game) restarts the count
-	task           taskState
-	wp             wpState
-	prepared       bool
-	prepTries      int
+	exploreFails    map[int]exploreFail
+	pp              pingPong // area ping-pong guard (noteArea)
+	tpSeen          tpDebounce
+	stallStage      int             // campaign stall ladder (stallguard.go): 0 quiet, 1 warned and fresh game tried
+	stallAt         time.Time       // when stage 1 was reached
+	shrineSeen      map[uint32]bool // shrines and wells seen this game (shrinestep.go)
+	shrineTries     map[uint32]int  // walks to each, by unit id
+	shrineUsed      int             // shrines and wells used this game
+	fieldStallTaken int             // field stall rungs taken in this window (fieldstall.go)
+	fieldStallSeen  time.Time       // campaignAt at the window start: a different value is progress
+	townStallStage  int             // town stall rungs taken in this stay (townstall.go)
+	townStallAt     time.Time       // start of the current rung's window
+	townStallSeen   time.Time       // campaignAt at the window start: a different value is progress
+	emptyLast       time.Time       // last call: a longer pause (town trip, new game) restarts the count
+	task            taskState
+	wp              wpState
+	prepared        bool
+	prepTries       int
 }
 
 // New builds a Runner. It installs e.Emit (if unset) so behaviors publishing through the Env feed the same event channel.

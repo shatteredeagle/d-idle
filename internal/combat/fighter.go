@@ -95,6 +95,7 @@ type Fighter struct {
 	mark          markState                 // the mark driver (mark.go)
 	aim           aimState                  // the point aim driver (aim.go)
 	stance        stanceState               // the army stance (stance.go)
+	hammer        hammerState               // the standing-spot steps (hammerspot.go)
 	moves         moveState                 // move driver counters (move.go)
 	press         pressState                // press rows: shadow and gate counters (press.go)
 	holds         map[string]map[string]int // driver -> reason -> held ticks of this fight (holds.go)

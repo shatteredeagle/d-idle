@@ -671,6 +671,10 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		f.eng(st, journal.CodePreemptedBy, journal.FamReposition, &tg, "act", "stance")
 		return err
 	}
+	if acted, err := f.hammerTick(ctx, snap, &tg, st); acted || err != nil {
+		f.eng(st, journal.CodePreemptedBy, journal.FamReposition, &tg, "act", "hammer_spot")
+		return err
+	}
 	if acted, err := f.moveTick(snap, st); acted || err != nil {
 		f.eng(st, journal.CodePreemptedBy, journal.FamReposition, &tg, "act", "move_driver")
 		return err
