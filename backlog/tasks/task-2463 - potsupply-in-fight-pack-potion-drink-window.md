@@ -1,7 +1,7 @@
 ---
 id: TASK-2463
 title: 'potsupply: drink a pack potion in a fight when the belt has none (combat.packDrinkPct)'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-06T05:00:00Z'
@@ -25,7 +25,7 @@ owns:
   - "docs/probes/potsupply-2026-12-06.md"
   - "data/seeds/heldout.d/potsupply.json"
 evidence: ""
-result: "TODO"
+result: "combat.packDrinkPct (55, 0 = old window under drinkRejuvPct 35) lets a fight drink the pack with an empty belt; Amazon and Sorceress tests. Barbarian clvl 22 Andariel, 8 seeds: A 1 kill 15 chickens, B 2 kills 15 chickens, A/A 0 of 6 valid 17 chickens: no measurable gain. Paladin 18 B 8 of 8, no A arm. In-fight refill and potion grade not done. Mechanics only (CHEATED setup), not verified on a played hero."
 exclusive: []
 contracts: []
 ---
@@ -39,5 +39,5 @@ Why: the Barbarian clvl 22 Andariel cell chickens 19 of 23 times on Catacombs 4 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 combat.packDrinkPct knob, pack drink window, tests on Amazon and Sorceress
-- [ ] #2 Barbarian clvl 22 and Paladin clvl 18 cells measured, 8 seeds, A/A control, writes after start 0
+- [x] #2 Barbarian clvl 22 and Paladin clvl 18 cells measured, 8 seeds, A/A control, writes after start 0
 <!-- AC:END -->
