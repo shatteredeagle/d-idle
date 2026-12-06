@@ -210,6 +210,7 @@ func run() int {
 			return 2
 		}
 		tune.Ladder.Enabled = 1
+		tune.Ladder.Cards = 1 // the drill answers cards
 		drills = drill.T0(l, cfg)
 	case "D0": // harness self-test of the P35 gate: the drill leaves the pack open on purpose
 		drills = []drill.Drill{{ID: "D0.gate", Primitive: "P35", Title: "selftest: the drill leaves the inventory open, the gate must flag and recover it", Limit: time.Minute,

@@ -65,19 +65,11 @@ func TestSkipNeverUsedOnRiskyClass(t *testing.T) {
 	if r.pendingConfirm(c) == 0 {
 		t.Fatal("5 answers open the confirm")
 	}
-	// hardcore retreat is risky too, and a non-risky answer at the same point still consumes the banked skip
+	// hardcore is the same key and the same risk class as softcore (owner rule 2026-12-05)
 	hc := r.ctx("t0.retreat.drink", map[string]string{"hc": "hardcore"}, nil)
 	soft := r.ctx("t0.retreat.drink", nil, nil)
-	r.say(soft, "drink")
-	r.s.Sacrifice("t0.retreat.drink")
-	r.say(hc, "drink")
-	r.say(hc, "drink")
-	if rec := r.rec(hc); rec.Streak != 2 {
-		t.Fatalf("hardcore key used the skip: %+v", rec)
-	}
-	r.say(soft, "drink") // 1 + 1 + the skip the hardcore answers left alone
-	if rec := r.rec(soft); rec.Streak != 3 || !r.learned(soft) {
-		t.Fatalf("the softcore key should have used the banked skip: %+v", rec)
+	if hc.Key != soft.Key {
+		t.Fatalf("hardcore key %s differs from %s", hc.Key, soft.Key)
 	}
 }
 

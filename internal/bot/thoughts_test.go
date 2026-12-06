@@ -20,7 +20,7 @@ func TestEnableLadderFollowsTheKnob(t *testing.T) {
 	if l, err := g.r.EnableLadder("", "t0", nil); l != nil || err != nil || ladder.Active() != nil {
 		t.Fatalf("knob off must install nothing: %v %v", l, err)
 	}
-	g.e.Tune.Ladder.Enabled = 1
+	g.e.Tune.Ladder.Enabled, g.e.Tune.Ladder.Cards = 1, 1
 	l, err := g.r.EnableLadder("", "t0", nil)
 	if err != nil || l == nil || ladder.Active() != l {
 		t.Fatalf("knob on: %v %v", l, err)
@@ -132,7 +132,7 @@ func TestEnableLadderWithWiresAfterTheStore(t *testing.T) {
 	if _, err := os.Stat(dir); err == nil {
 		t.Fatal("the knob off made the state dir")
 	}
-	g.e.Tune.Ladder.Enabled = 1
+	g.e.Tune.Ladder.Enabled, g.e.Tune.Ladder.Cards = 1, 1
 	l, err := g.r.EnableLadderWith(dir, "human", wire)
 	if err != nil || l == nil || wired != 1 || ladder.Active() != l {
 		t.Fatalf("knob on: %v %v %d", l, err, wired)
@@ -161,7 +161,7 @@ func TestLadderQuestionsReachThePlayerInTheField(t *testing.T) {
 		for _, radius := range []int{22, 12} {
 			g, _, s := gateRig(t, 1, 0, 5000)
 			g.e.Tune.Combat.FightRadius = radius
-			g.e.Tune.Ladder.Enabled = 1
+			g.e.Tune.Ladder.Enabled, g.e.Tune.Ladder.Cards = 1, 1
 			g.w.set(func(w *world) { w.area = 6 })
 			s, _ = g.w.snapshot()
 			ladder.Install(nil)
@@ -221,7 +221,7 @@ func TestLadderPumpRunsFromTheLoop(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Barbarian} {
 		for _, delaySec := range []int{1, 100} {
 			g, _, s := gateRig(t, 1, 0, 5000)
-			g.e.Tune.Ladder.Enabled = 1
+			g.e.Tune.Ladder.Enabled, g.e.Tune.Ladder.Cards = 1, 1
 			g.w.set(func(w *world) { w.area = 6 })
 			s, _ = g.w.snapshot()
 			ladder.Install(nil)
@@ -280,7 +280,7 @@ func TestLadderPumpRunsFromTheLoop(t *testing.T) {
 // The loop itself calls it: one step with a ladder installed answers a due question.
 func TestStepPumpsTheLadder(t *testing.T) {
 	g, _, s := gateRig(t, 1, 0, 5000)
-	g.e.Tune.Ladder.Enabled = 1
+	g.e.Tune.Ladder.Enabled, g.e.Tune.Ladder.Cards = 1, 1
 	ladder.Install(nil)
 	src, err := ladder.ParseScript([]byte(`{"rows":[{"point":"` + ladder.PointTrigger + `","answer":"continue","confirm":"yes","delaySec":1}]}`))
 	if err != nil {
