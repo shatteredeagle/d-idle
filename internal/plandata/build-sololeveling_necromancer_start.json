@@ -4,6 +4,8 @@
  "class": "necromancer",
  "combat": "bonespear",
  "mana_heavy": false,
+ "tier": "experimental",
+ "unproven": true,
  "schema": "per-clvl allocation, same shape as build-paladin-normal30-v2.json (leveler.ParseBuild). Quest points use the same clvl rows as the class's own default table (den_of_evil 5, radament, izual) so only the order differs.",
  "note": "OPT-IN VARIANT, never a default (card slotest, owner request 2026-12-05 to test SoloLeveling builds). Start (before their first respec at clvl 26): Teeth then Bone Spear, Clay Golem, Iron Maiden, Corpse Explosion, Energy 85. PROVENANCE AND LICENCE: the build facts (skill spending order with target levels, stat targets) are read from the public SoloLeveling prior-art repository (GPL-3.0, libs/SoloLeveling/BuildFiles/necromancer.StartBuild.js, studied at commit e938a70) and RE-WRITTEN here as data in our own row schema by a simulation; no code, text, structure or comments of that repo are copied. Their Kolbot engine spends toward the list in order; this table assumes (S) the first eligible entry in list order gets each point (required level, prerequisite and the per-level skill cap min(20, clvl - reqLevel + 1) of data/capabilities respected, a blocked entry is skipped, not banked) and that stat points go to the first unmet target, 5 per level from clvl 2, class base stats as the game's. Target levels in the source: Teeth 5, Bone Armor 1, Dim Vision 1, Clay Golem 1, Teeth 12, Iron Maiden 1, Golem Mastery 1, Amplify Damage 1, Corpse Explosion 1, Bone Spear 7, Bone Wall 4. Stat targets: vitality 70, strength 35, energy 85, vitality all. The optional flag some source entries carry is ignored. Not verified live.",
  "respec": {

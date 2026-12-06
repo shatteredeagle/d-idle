@@ -1706,7 +1706,27 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "official.paladin-andariel-t18-town": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "official.sorceress-andariel-t18-town": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "level.fresh-clvl18": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-a": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-b": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"

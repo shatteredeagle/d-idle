@@ -1245,6 +1245,618 @@
      "why": "The whole plan up to level 90."
     }
    ]
+  },
+  {
+   "id": "sololeveling_paladin",
+   "name": "Paladin, SoloLeveling orders (experimental)",
+   "class": "paladin",
+   "tables": [
+    "sololeveling_paladin_start",
+    "sololeveling_paladin_hammerdin",
+    "sololeveling_paladin_smiter"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_paladin_start",
+     "label": "Opening order, Holy Fire and Zeal",
+     "why": "Tested once: 8 of 8 boss kills at level 18 with set-up gear. Direction only."
+    },
+    {
+     "table": "sololeveling_paladin_hammerdin",
+     "label": "Hammer order from level 2",
+     "why": "Blessed Hammer with Concentration. Many points wait for level 12. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_paladin_smiter",
+     "label": "Smite order from level 2",
+     "why": "Smite first, Holy Bolt next, resistances later. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_paladin_start",
+   "identity": "Every Paladin skill order of the SoloLeveling bot, kept as data.",
+   "summary": "Four Paladin skill and stat orders taken from a public leveling bot: its opening, the hammer build and the smite build. Each is a plan from level 2. Unproven: nothing here replaces the standard Paladin plans.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds"
+  },
+  {
+   "id": "sololeveling_sorceress",
+   "name": "Sorceress, SoloLeveling orders (experimental)",
+   "class": "sorceress",
+   "tables": [
+    "sololeveling_sorceress_start",
+    "sololeveling_sorceress_leveling",
+    "sololeveling_sorceress_blizzballer",
+    "sololeveling_sorceress_blova",
+    "sololeveling_sorceress_cold",
+    "sololeveling_sorceress_meteorb"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_sorceress_start",
+     "label": "Opening order, Charged Bolt and Nova",
+     "why": "Tested once: 0 of 8 boss kills at level 18. Weak with our attack rotation."
+    },
+    {
+     "table": "sololeveling_sorceress_leveling",
+     "label": "Fire Ball leveling order",
+     "why": "Tested once: 6 of 8 boss kills at level 18 with set-up gear. Direction only."
+    },
+    {
+     "table": "sololeveling_sorceress_blizzballer",
+     "label": "Blizzard and Fire Ball order",
+     "why": "Fire line first, Blizzard much later. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_sorceress_blova",
+     "label": "Blizzard and Nova order",
+     "why": "Ice Bolt, Ice Blast and Nova, then Teleport. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_sorceress_cold",
+     "label": "Pure cold order",
+     "why": "Ice Bolt, Ice Blast, Teleport. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_sorceress_meteorb",
+     "label": "Meteor and Fire Ball order",
+     "why": "Fire line first, Meteor much later. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_sorceress_start",
+   "identity": "Every Sorceress skill order of the SoloLeveling bot, kept as data.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a lightning opening, its fire leveling plan and four endgame builds, each applied from level 2. Unproven: the lightning-line Chain Lightning build is left out because the fighter blocks it.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds"
+  },
+  {
+   "id": "sololeveling_necromancer",
+   "name": "Necromancer, SoloLeveling orders (experimental)",
+   "class": "necromancer",
+   "tables": [
+    "sololeveling_necromancer_start",
+    "sololeveling_necromancer_bone",
+    "sololeveling_necromancer_summon",
+    "sololeveling_necromancer_bonefinal",
+    "sololeveling_necromancer_poison"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_necromancer_start",
+     "label": "Opening order, Teeth then Bone Spear",
+     "why": "Tested once: 0 of 8 boss kills at level 18, like every necromancer plan tested."
+    },
+    {
+     "table": "sololeveling_necromancer_bone",
+     "label": "Bone and curses leveling order",
+     "why": "Curses and one-point skills first. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_necromancer_summon",
+     "label": "Skeleton summoner order",
+     "why": "Raise Skeleton line from level 2. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_necromancer_bonefinal",
+     "label": "Bone final order",
+     "why": "Bone Wall and Bone Spear late. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_necromancer_poison",
+     "label": "Poison final order",
+     "why": "Poison Dagger first, Poison Nova later. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_necromancer_start",
+   "identity": "Every Necromancer skill order of the SoloLeveling bot, kept as data.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a Teeth opening, a bone and curse leveling plan, a summoner, a bone final and a poison final. Unproven: a level 18 boss test did not separate any necromancer plan.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds"
+  },
+  {
+   "id": "sololeveling_amazon",
+   "name": "Amazon, SoloLeveling orders (experimental)",
+   "class": "amazon",
+   "tables": [
+    "sololeveling_amazon_start",
+    "sololeveling_amazon_leveling",
+    "sololeveling_amazon_javazon",
+    "sololeveling_amazon_witchyzon"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_amazon_start",
+     "label": "Opening order, Fire and Exploding Arrow",
+     "why": "Fire Arrow first, then Exploding Arrow. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_amazon_leveling",
+     "label": "Javelin leveling order",
+     "why": "Power Strike and Poison Javelin. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_amazon_javazon",
+     "label": "Lightning javelin order",
+     "why": "Only the late skills are listed; the plan buys the chain to them. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_amazon_witchyzon",
+     "label": "Multishot bow order",
+     "why": "Dodge and Avoid first, then bow skills. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_amazon_start",
+   "identity": "Every Amazon skill order of the SoloLeveling bot, kept as data.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a fire arrow opening, a javelin leveling plan and two final builds, each applied from level 2. Unproven: most final-build skills are out of reach before level 30.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds"
+  },
+  {
+   "id": "sololeveling_assassin",
+   "name": "Assassin, SoloLeveling orders (experimental)",
+   "class": "assassin",
+   "tables": [
+    "sololeveling_assassin_start",
+    "sololeveling_assassin_leveling",
+    "sololeveling_assassin_trapsin"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_assassin_start",
+     "label": "Opening order, Fire Blast and Burst of Speed",
+     "why": "Fire Blast, Burst of Speed, Wake of Fire. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_assassin_leveling",
+     "label": "Fire Blast leveling order",
+     "why": "Fire Blast with Shock Web and sentries. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_assassin_trapsin",
+     "label": "Trap final order",
+     "why": "Same early points as the leveling order. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_assassin_start",
+   "identity": "Every Assassin skill order of the SoloLeveling bot, kept as data.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a fire blast opening, a leveling plan and the trap final build, each applied from level 2. Unproven: the sentry and shadow skills are out of reach before level 30.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds"
+  },
+  {
+   "id": "sololeveling_barbarian",
+   "name": "Barbarian, SoloLeveling orders (experimental)",
+   "class": "barbarian",
+   "tables": [
+    "sololeveling_barbarian_start",
+    "sololeveling_barbarian_leveling",
+    "sololeveling_barbarian_frenzy",
+    "sololeveling_barbarian_singer",
+    "sololeveling_barbarian_whirlwind"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_barbarian_start",
+     "label": "Opening order, Double Swing and Bash",
+     "why": "Mace Mastery, Bash, Double Swing. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_barbarian_leveling",
+     "label": "War cry leveling order",
+     "why": "Taunt and War Cry. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_barbarian_frenzy",
+     "label": "Frenzy order",
+     "why": "Double Swing, then Frenzy later. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_barbarian_singer",
+     "label": "Shout order",
+     "why": "A shout caster, not a melee plan. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_barbarian_whirlwind",
+     "label": "Whirlwind order",
+     "why": "Sword Mastery and Shout first. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_barbarian_start",
+   "identity": "Every Barbarian skill order of the SoloLeveling bot, kept as data.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a melee opening, a war cry leveling plan and three final builds, each applied from level 2. Unproven: several of the final builds live on shouts, not melee.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds"
+  },
+  {
+   "id": "sololeveling_druid",
+   "name": "Druid, SoloLeveling orders (experimental)",
+   "class": "druid",
+   "tables": [
+    "sololeveling_druid_start",
+    "sololeveling_druid_leveling",
+    "sololeveling_druid_wind",
+    "sololeveling_druid_elemental",
+    "sololeveling_druid_fury",
+    "sololeveling_druid_rabies"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_druid_start",
+     "label": "Opening order, Firestorm and Fissure",
+     "why": "Firestorm, Molten Boulder, Fissure. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_druid_leveling",
+     "label": "Wind leveling order",
+     "why": "Oak Sage, Cyclone Armor, Arctic Blast. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_druid_wind",
+     "label": "Wind final order",
+     "why": "Same early points as the leveling order. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_druid_elemental",
+     "label": "Fire final order",
+     "why": "Fissure and Firestorm, Volcano later. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_druid_fury",
+     "label": "Werewolf Fury order",
+     "why": "Points only: no shapeshift rotation yet. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_druid_rabies",
+     "label": "Werewolf Rabies order",
+     "why": "Points only: no shapeshift rotation yet. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_druid_start",
+   "identity": "Every Druid skill order of the SoloLeveling bot, kept as data.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a fire opening, a wind leveling plan and four final builds, each applied from level 2. Unproven: our fighter has no werewolf rotation, so the two shapeshift orders only buy the points.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds"
   }
  ],
  "uncovered": [
@@ -1279,30 +1891,6 @@
   {
    "table": "paladin_holyfire_first",
    "reason": "opt-in test variant: Holy Fire first, facts of a GPL-3.0 prior-art build re-written as data with one stat fix (card palholy, docs/probes/palholy-holyfire-ab-2026-12-05.md); off by default, not a player build"
-  },
-  {
-   "table": "sololeveling_paladin_start",
-   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
-  },
-  {
-   "table": "sololeveling_sorceress_start",
-   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
-  },
-  {
-   "table": "sololeveling_sorceress_leveling",
-   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
-  },
-  {
-   "table": "sololeveling_necromancer_start",
-   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
-  },
-  {
-   "table": "sololeveling_necromancer_bone",
-   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
-  },
-  {
-   "table": "sololeveling_necromancer_summon",
-   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
   }
  ]
 }

@@ -59,6 +59,9 @@ func (l *Leveler) gearState(s *d2.Snapshot) (eq map[int]Cand, pack []Cand) {
 			}
 		}
 	}
+	if l.gearScoreOn() {
+		l.rescoreGear(s.Player, eq, pack)
+	}
 	return
 }
 
