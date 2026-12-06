@@ -17,6 +17,8 @@ no_milestone: "owner direction 2026-12-06 (Kolbot and SoloLeveling merc handling
 branch: agent/mercchores
 lane: next
 verified: U
+partial: true
+partial_reason: "paid Act 1 hire not wired (no hire window reader); lab results pending when the card was handed in"
 ship: on
 owns:
   - "internal/questboard/readiness.go"
@@ -42,7 +44,7 @@ owns:
   - "internal/combat/mercfield_test.go"
   - "data/seeds/heldout.d/mercchores.json"
 evidence: "bot log line 'act gate met over the margin wall: the boss may start' and the Andariel chunk starting without a living merc; town chore step mercrevive with 'merc: revived'"
-result: ""
+result: "Offline, not verified live yet. Act gate met (merc-less level while no merc lives) turns a margin wall into risky (quests.gateOverWall 1, reasons gate_met and margin_low; auto-start still safe only); town step mercrevive runs the revive again right after the repair; Andariel script MercWatchOff (merc-down leave off for her run); merc-down leave at most once per merc.leaveGapSec 5 s. Build-specific: none (act gate levels stay in plandata actgates.json; MercWatchOff is boss data on the Andariel script). Tests Paladin and Sorceress (merc dead, none, alive; under gate; knob off). Lab started: fresh earned Paladin seed 2601 on M4 job 20261206-183352-61d8d-c306c6; arena base vs tip clvl 18 on M1, seeds data/seeds/heldout.d/mercchores.json, Paladin base 20261206-182942-543f5-8dbbed, the other arms queued (~/.cache/mercchores/jobs.txt). NOT done: paid Act 1 hire (no hire window reader in d2d; production hirer is nil)."
 exclusive: []
 contracts: []
 ---
@@ -56,9 +58,9 @@ Done when: a met act gate lifts the margin wall to risky (merc dead, none or ali
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Readiness: act gate met (merc-less level without a living merc) turns a margin wall into risky with reasons gate_met and margin_low (knob quests.gateOverWall 1); Paladin and Sorceress, merc dead/none/alive, under-gate and knob-off cases tested
-- [ ] #2 Town chores: merc revive runs first and again right after repair (step mercrevive), never a trip only for the merc when gold is short
-- [ ] #3 Merc watch off for the Andariel fight (script data), merc-down leave at most once per merc.leaveGapSec (5) s
-- [ ] #4 go vet and go test of the changed packages, tools/preflight-local.sh clean
-- [ ] #5 Lab: one fresh earned Paladin run started on the Mac lab, Verified-kit regression base vs tip queued (job ids in result)
+- [x] #1 Readiness: act gate met (merc-less level without a living merc) turns a margin wall into risky with reasons gate_met and margin_low (knob quests.gateOverWall 1); Paladin and Sorceress, merc dead/none/alive, under-gate and knob-off cases tested
+- [x] #2 Town chores: merc revive runs first and again right after repair (step mercrevive), never a trip only for the merc when gold is short
+- [x] #3 Merc watch off for the Andariel fight (script data), merc-down leave at most once per merc.leaveGapSec (5) s
+- [x] #4 go vet and go test of the changed packages, tools/preflight-local.sh clean
+- [x] #5 Lab: one fresh earned Paladin run started on the Mac lab, Verified-kit regression base vs tip queued (job ids in result)
 <!-- AC:END -->
