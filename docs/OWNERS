@@ -205,10 +205,12 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
+data/gearTiers/barbarian.json  live-agent  barbarianfull
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
+data/seeds/heldout.d/barbarian.json  live-agent  barbarianfull
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
 data/seeds/heldout.d/palskills.json  live-agent  palskills
 data/seeds/heldout.d/stalls.json  credit-runner  stalls
@@ -223,6 +225,7 @@ data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
 docs/away-drill.md  live-agent  awaydrill
+docs/classes/barbarian.md  live-agent  barbarianfull
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/design/player-questions-review-2026-12-05.md  credit-runner  questionsreview
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
@@ -269,6 +272,7 @@ docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
+docs/probes/barbarian-andariel-2026-12-05.md  live-agent  barbarianfull
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
@@ -331,8 +335,10 @@ docs/ui-design-system.md  credit-runner  vaultmenu
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/viewer-fps.md  credit-runner  viewerfps2mac
 internal/boss/cure_test.go  credit-runner  townbuycure
+internal/boss/encclass_test.go  live-agent  barbarianfull
 internal/boss/encounter.go  credit-runner  townbuycure
 internal/boss/encounters.json  credit-runner  townbuycure
+internal/boss/encounters.json  live-agent  barbarianfull
 internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/run.go  credit-runner  townbuycure
 internal/bot/  credit-runner  amazonbow
@@ -375,6 +381,8 @@ internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/aura.go  live-agent  palskills
 internal/combat/auraconds_test.go  live-agent  palskills
+internal/combat/barbarian_shouts_test.go  live-agent  barbarianfull
+internal/combat/barbshouts_test.go  live-agent  barbarianfull
 internal/combat/blockedswings_test.go  credit-runner  navstall
 internal/combat/classdata.go  credit-runner  escapecc
 internal/combat/classdata.go  credit-runner  hammerspot
@@ -382,6 +390,7 @@ internal/combat/classdata.go  live-agent  palskills
 internal/combat/classdata/profiles.json  credit-runner  escapecc
 internal/combat/classdata/profiles.json  credit-runner  hammerspot
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/classdata/profiles.json  live-agent  barbarianfull
 internal/combat/classdata/profiles.json  live-agent  engagetune
 internal/combat/classdata/profiles.json  live-agent  palskills
 internal/combat/classdata/staticboss.json  credit-runner  staticboss
@@ -470,6 +479,7 @@ internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
 internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
+internal/scenario/geartier_barbarian_test.go  live-agent  barbarianfull
 internal/scenario/geartier_test.go  credit-runner  arenagates
 internal/scenario/scenario.go  credit-runner  arenagates
 internal/scenario/setup.go  credit-runner  arenagates
