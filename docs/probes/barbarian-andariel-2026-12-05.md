@@ -48,11 +48,17 @@ Kolbot SoloPlay: shouts precast (Battle Command, Battle Orders, Shout; the defau
 ### 3. Candidates and what was done
 | candidate | data home | state |
 |---|---|---|
-| Fight on in a surround (surround 6 below 50 percent life, the warcry profile's numbers; was 4 below 65) | `internal/combat/classdata/profiles.json` default `barbarian` melee block | DONE (data, commit fadb3c446), measurement below |
+| Fight on in a surround (surround 6 below 50 percent life, the warcry profile's numbers; was 4 below 65) | `internal/combat/classdata/profiles.json` default `barbarian` melee block | TRIED, then REVERTED (commit fadb3c446, reverted in the next commit): 0 of 8 kills, no gain, see section 4 |
 | Shouts before clvl 24 (Howl, Shout, Battle Orders rows earlier in the table) | `build-barbarian_melee_normal30` table | NOT done: the kit setup is cheated and the shout rows are bought by table order; moving them costs attack skill points at clvl 14 to 22 (U); needs its own cell |
 | Whirlwind against crowds | profile `barbarian/whirlwind` exists | NOT done: no table selects it, the driver is unsupported (docs/process/barbarian-support.md B4), fidelity A6 unrun |
 | In-fight potion refill and a better potion grade | town and resource code (not a Barbarian profile row) | NOT done: outside this card's owns; the log evidence above is the case for a card |
 | Merc revive and choice | merc code | NOT done |
 
 ### 4. Measurement
-See the table at the end (filled from the runs that completed).
+Method as above (clvl 18, `barbarian_melee_normal30`, hp1,hp1,mp1,mp1 belt, Rogue merc, from town, 45 virtual minutes, runner-judged `boss_killed`, `writes after start: 0` on all 16 runs, M1 lab, registered seeds, never rerun).
+| arm | seeds | kills of 8 | chickens (8 runs) |
+|---|---|---|---|
+| baseline (earlier cell, same code as the A/A) | 7220 to 7227 | 2 | n/a (log not fetched) |
+| A/A control, same code | 7320 to 7327 (job 20261205-230531-27d770-768a68) | 0 | 15 |
+| stance lever (surround 6 below 50 percent) | 7220 to 7227 (job 20261205-234707-30b867-01e2de) | 0 | 10 |
+Reading: the A/A control already differs from the baseline by 2 kills of 8 (same code, different seeds), so a 0 of 8 arm cannot be told from either. The lever shows no kill gain; chickens 10 against 15 is inside the same noise (8 runs each, U). The profile change was therefore reverted: nothing here supports shipping a stance change that also changes every non-boss Barbarian fight. Not measured for lack of lab time (the labs were full for about two hours; the worker host not tried): the shout rows earlier in the table, the potion levers (in-fight belt refill, a stronger grade), merc revive, Whirlwind. The evidence in section 1 points at the potion supply first: the belt is empty at every chicken while the pack holds 8 to 11 potions. No actgates.json row was written.
