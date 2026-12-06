@@ -40,7 +40,7 @@ owns:
   - "internal/combat/mercfield.go"
   - "internal/combat/fighter.go"
   - "internal/combat/mercfield_test.go"
-  - "data/proving/heldout.d/mercchores.json"
+  - "data/seeds/heldout.d/mercchores.json"
 evidence: "bot log line 'act gate met over the margin wall: the boss may start' and the Andariel chunk starting without a living merc; town chore step mercrevive with 'merc: revived'"
 result: ""
 exclusive: []
