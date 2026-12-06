@@ -1,0 +1,416 @@
+{
+ "build": "sololeveling_barbarian_start",
+ "selector": "sololeveling_barbarian_start",
+ "class": "barbarian",
+ "combat": "barbarian",
+ "mana_heavy": false,
+ "tier": "experimental",
+ "unproven": true,
+ "schema": "per-clvl allocation, same shape as build-paladin-normal30-v2.json (leveler.ParseBuild). Quest points use the same clvl rows as the class's own default table (den_of_evil 5, radament, izual) so only the order differs.",
+ "note": "OPT-IN VARIANT, never a default (card slbuilds, owner request 2026-12-06: every SoloLeveling build selectable). Mace Mastery, Bash then Double Swing, Howl, Taunt, Battle Cry (their Start build, clvl 1 to 31). Their repo plays this list before the clvl 32 respec (phase Start). Combat profile barbarian is the closest of ours to their attack skill (their attack for the phase is in docs/research/sololeveling-build-inventory-2026-12-06.md). PROVENANCE AND LICENCE: the build facts (skill spending order with target levels, stat targets) are read from the public SoloLeveling prior-art repository (GPL-3.0, libs/SoloLeveling/BuildFiles/barbarian.StartBuild.js, studied at commit e938a70) and RE-WRITTEN here as data in our own row schema by a simulation; no code, text, structure or comments of that repo are copied. This table assumes (S) the first eligible entry in list order gets each point (required level, prerequisite and the per-level skill cap min(20, clvl - reqLevel + 1) of data/capabilities respected, a blocked entry is skipped, not banked), that a point no entry can take yet waits for the next level (a quest point keeps its quest tag), that an entry blocked only by a missing prerequisite skill buys that prerequisite first (one point, as our planner does), and that stat points go to the first unmet target, 5 per level from clvl 2, class base stats as the game's. Target levels in the source: Mace Mastery 3, Bash 2, Double Swing 6, Bash 6, Howl 1, Taunt 1, Mace Mastery 4, Battle Cry 1, Mace Mastery 5, Increased Stamina 1, Shout 1, Double Throw 1, Frenzy 1, Increased Speed 1, Battle Orders 1, Frenzy 2, Battle Orders 2, Bash 9, War Cry 1, Battle Command 1, War Cry 2. Stat targets: vitality 55, dexterity 35, strength 61, vitality all. The optional flag some source entries carry is ignored (all entries wanted). Points this table never reaches by clvl 30: War Cry (1 of 2 points by clvl 30). Unproven: no arena or soak run measured this table. Not verified live.",
+ "respec": {
+  "at_clvl": 32,
+  "enabled": false,
+  "to": "sololeveling_barbarian_leveling",
+  "require": "documented only: the respec driver ships dark; this table is used for the pre-respec phase (rows to clvl 30 do not depend on a respec)",
+  "refund_all": true
+ },
+ "rows": [
+  {
+   "clvl": 2,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Mace Mastery",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 3,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Mace Mastery",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 4,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Mace Mastery",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 5,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Bash",
+     "points": 1
+    },
+    {
+     "skill": "Bash",
+     "points": 1,
+     "quest": "den_of_evil"
+    }
+   ]
+  },
+  {
+   "clvl": 6,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Double Swing",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 7,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Double Swing",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 8,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Double Swing",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 9,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Double Swing",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 10,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Double Swing",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 11,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Double Swing",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 12,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Bash",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 13,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Bash",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 14,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Bash",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 15,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Bash",
+     "points": 1
+    },
+    {
+     "skill": "Howl",
+     "points": 1,
+     "quest": "radament"
+    }
+   ]
+  },
+  {
+   "clvl": 16,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Taunt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 17,
+   "strength": 1,
+   "dexterity": 0,
+   "vitality": 4,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Mace Mastery",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 18,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Battle Cry",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 19,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Mace Mastery",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 20,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Increased Stamina",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 21,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Shout",
+     "points": 1
+    },
+    {
+     "skill": "Double Throw",
+     "points": 1,
+     "quest": "izual"
+    },
+    {
+     "skill": "Bash",
+     "points": 1,
+     "quest": "izual"
+    }
+   ]
+  },
+  {
+   "clvl": 22,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Bash",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 23,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Bash",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 24,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Frenzy",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 25,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Increased Speed",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 26,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Battle Orders",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 27,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Frenzy",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 28,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Battle Orders",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 29,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": []
+  },
+  {
+   "clvl": 30,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "War Cry",
+     "points": 1
+    },
+    {
+     "skill": "Battle Command",
+     "points": 1
+    }
+   ]
+  }
+ ]
+}

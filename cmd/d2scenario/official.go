@@ -368,7 +368,7 @@ func applyEntryState(ctx context.Context, g entryGame, plan *scenario.GearPlan, 
 // It returns a BLOCKED reason (with the preflight prefix) or "".
 func preflightTargets(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, fromSave string) string {
 	var hs *scenario.HeroSet
-	if scenario.IsOfficial(s.ID) {
+	if scenario.IsOfficial(s.ID) && fromSave != "" { // the from-town form has no clone and so no recipe
 		corpus, err := scenario.CorpusFromEnv()
 		if err != nil {
 			return preflightPrefix + err.Error()

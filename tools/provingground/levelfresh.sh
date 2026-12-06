@@ -11,11 +11,11 @@ here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 if [ "${1:-}" = report ]; then
 	# from the bot logs (the minute lines are the game minutes; works for runs made before PaceMin existed)
 	shift
-	find "$@" -name 'level.fresh-clvl18_*.bot.log' 2>/dev/null | LC_ALL=C sort | python3 -I -c '
+	find "$@" -name 'level.fresh-*.bot.log' 2>/dev/null | LC_ALL=C sort | python3 -I -c '
 import json,sys,re
 T=int(18)
 for f in sys.stdin.read().split():
-    m=re.search(r"level.fresh-clvl18_(\w+)_(\d+)",f); n=0; end=0; d=0; hit=None; ticks=0; first={}
+    m=re.search(r"level.fresh-([\w-]+?)_(\w+)_(\d+)",f); n=0; end=0; d=0; hit=None; ticks=0; first={}
     for line in open(f,errors="replace"):
         if "\"msg\":\"pace\"" in line:
             try: ticks=json.loads(line)["ticks"]
@@ -26,7 +26,7 @@ for f in sys.stdin.read().split():
             n+=1; end=max(end,r["clvl"]); d=max(d,r.get("deaths",0)); first.setdefault(r["clvl"],n)
             if r["clvl"]>=T and hit is None: hit=(n,ticks,d)
     st="reached" if hit else "censored"
-    print(m.group(1),m.group(2),st,"min=%d"%(hit[0] if hit else n),"ticks=%d"%(hit[1] if hit else ticks),"deaths=%d"%(hit[2] if hit else d),"clvl_end=%d"%end,"first_min_of_clvl=%s"%",".join("%d:%d"%(k,v) for k,v in sorted(first.items()) if k in (10,14,18)),f)
+    print(m.group(1),m.group(2),m.group(3),st,"min=%d"%(hit[0] if hit else n),"ticks=%d"%(hit[1] if hit else ticks),"deaths=%d"%(hit[2] if hit else d),"clvl_end=%d"%end,"first_min_of_clvl=%s"%",".join("%d:%d"%(k,v) for k,v in sorted(first.items()) if k in (10,14,18)),f)
 '
 	exit 0
 fi
