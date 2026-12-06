@@ -39,10 +39,12 @@ def check(d):
     tally = {}
     for f in fams:
         fid = f.get("id", "?")
-        if f.get("act") not in (1, 2):
-            errs.append("%s: act must be 1 or 2" % fid)
+        if f.get("act") not in (1, 2, 4):
+            errs.append("%s: act must be 1, 2 or 4" % fid)
         if f.get("act") == 2 and f.get("part") not in ("desert", "dungeons", "late", "bosses"):
             errs.append("%s: Act 2 family needs a part" % fid)
+        if f.get("act") == 4 and f.get("part") not in ("levels", "bosses"):
+            errs.append("%s: Act 4 family needs a part (levels or bosses)" % fid)
         if f.get("act") == 1 and f.get("part") is not None:
             errs.append("%s: Act 1 family has no part" % fid)
         if not f.get("monster_ids"):
