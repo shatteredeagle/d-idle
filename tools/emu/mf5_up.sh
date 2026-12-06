@@ -1,6 +1,6 @@
 #!/bin/bash
 # mf5 (card act5fid): run the upstream Act 5 / Baal / Ancient / imp / minion oracles (game.exe's own code vs the fork tree's rules library).
-#   mf5_up.sh TREE BUILD OUT     (TREE = fork worktree, BUILD = cmake build dir with components/rules/librules.a; worker host, nice 19)
+#   mf5_up.sh TREE BUILD OUT [SCRIPTS]     (SCRIPTS = a space separated subset of the --cpp oracles; TREE = fork worktree, BUILD = cmake build dir with components/rules/librules.a; worker host, nice 19)
 # Prints one line per oracle: its last output line. Recipes are those of docs/research/re/monster-ai.md in the tree.
 . "${D2_EMU_DIR:-$HOME/d2d-lab/emu}/env.sh"
 TREE=${1:?tree}; B=${2:?build}; OUT=${3:?out}; mkdir -p "$OUT"
@@ -9,6 +9,7 @@ export PYTHONPATH="$TREE/tools/emu:$EMU"
 cd "$TREE"
 INC=$(find components -type d | sed 's/^/-I/' | tr '\n' ' ')
 mkdir -p "$OUT/inc/rules"; ln -sfn "$TREE/components/rules/ai/thinks" "$OUT/inc/rules/thinks"   # the oracle scripts' include rules/thinks/... predates the by-subject move (2026-11-23)
+ln -sfn "$TREE/components/rules/monsters/monsters.hpp" "$OUT/inc/rules/monsters.hpp"
 INC="$INC -I$OUT/inc"
 cpp() {   # name script [extra compile flags]
     local n=$1 s=$2; mkdir -p "$OUT/$n"
@@ -18,7 +19,8 @@ cpp() {   # name script [extra compile flags]
     nice -n 19 "$PY" "tools/emu/$s.py" --cases "$OUT/$n/cases.txt" --exe "$GAME_EXE" > "$OUT/$n/cmp.txt" 2>&1
     echo "$n: rc=$? $(tail -1 "$OUT/$n/cmp.txt" | cut -c1-160)"
 }
-for s in ai_korlic_no_skill ai_madawc_no_skill ai_baal_clone_count ai_baal_melee_choice ai_baal_blocked_choice ai_baal_clear_choice ai_baal_portal_probe ai_baal_score_probe ai_imp_teleport_point ai_imp_ride_init; do cpp "$s" "$s"; done
+for s in ${4:-ai_korlic_no_skill ai_madawc_no_skill ai_baal_clone_count ai_baal_melee_choice ai_baal_blocked_choice ai_baal_clear_choice ai_baal_portal_probe ai_baal_score_probe ai_imp_teleport_point ai_imp_ride_init}; do cpp "$s" "$s"; done
+[ -n "${4:-}" ] && exit 0
 for s in ai_baal_choice_dispatch ai_baal_hand_predicate; do
     nice -n 19 "$PY" "tools/emu/$s.py" --cases "$OUT/ai_baal_blocked_choice/cases.txt" --exe "$GAME_EXE" > "$OUT/$s.txt" 2>&1; echo "$s: rc=$? $(tail -1 "$OUT/$s.txt" | cut -c1-160)"
 done
