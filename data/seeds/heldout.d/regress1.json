@@ -1,0 +1,118 @@
+{
+  "regress1": {
+    "decided": "2026-12-05 (owner policy: ship proven changes ON, then one combined no-regression check)",
+    "registered_before_any_run": true,
+    "state": "fresh (4000-4223 never used before)",
+    "claim": "origin/main of the second wave of 2026-12-05 does not lose kills of 12 against the notarized kit5 base commit 8ca7f71d3 at the Andariel gate cell, for Paladin, Sorceress and Necromancer",
+    "cell": "from town, crowd, dressed kit (-gear T18 Paladin, auto Sorceress/Necromancer), merc on, retreat on, clvl 18, Normal, runner judged (assert boss_killed, no_writes), writes after start 0; Sorceress and Necromancer belt hp1,hp1,mp1,mp1; budget 20 virtual minutes (Paladin, Sorceress), 45 (Necromancer, default table B, see docs/probes/necromancer-compare-2026-12-05.md)",
+    "arms": "base = 8ca7f71d3 (scratch worktree); new = origin/main at the start of the run (commit in docs/probes/regress1-2026-12-05.md); aa = a second run of the base arm on other seeds (Paladin only)",
+    "attempts": "one run per seed per arm; a VOID run is rerun unchanged on the same seed; each seed once",
+    "rule": "regression = kills of 12 lower by 3 or more with a non-overlapping story (deaths in a new place) or a new failure class; else PASS. On a regression: bisect over the merge commits, 6 seeds per step.",
+    "seeds": {
+      "Paladin": {
+        "new": [
+          4000,
+          4001,
+          4002,
+          4003,
+          4004,
+          4005,
+          4006,
+          4007,
+          4008,
+          4009,
+          4010,
+          4011
+        ],
+        "base": [
+          4012,
+          4013,
+          4014,
+          4015,
+          4016,
+          4017,
+          4018,
+          4019,
+          4020,
+          4021,
+          4022,
+          4023
+        ],
+        "aa": [
+          4024,
+          4025,
+          4026,
+          4027,
+          4028,
+          4029,
+          4030,
+          4031,
+          4032,
+          4033,
+          4034,
+          4035
+        ]
+      },
+      "Sorceress": {
+        "new": [
+          4100,
+          4101,
+          4102,
+          4103,
+          4104,
+          4105,
+          4106,
+          4107,
+          4108,
+          4109,
+          4110,
+          4111
+        ],
+        "base": [
+          4112,
+          4113,
+          4114,
+          4115,
+          4116,
+          4117,
+          4118,
+          4119,
+          4120,
+          4121,
+          4122,
+          4123
+        ]
+      },
+      "Necromancer": {
+        "new": [
+          4200,
+          4201,
+          4202,
+          4203,
+          4204,
+          4205,
+          4206,
+          4207,
+          4208,
+          4209,
+          4210,
+          4211
+        ],
+        "base": [
+          4212,
+          4213,
+          4214,
+          4215,
+          4216,
+          4217,
+          4218,
+          4219,
+          4220,
+          4221,
+          4222,
+          4223
+        ]
+      }
+    }
+  }
+}
