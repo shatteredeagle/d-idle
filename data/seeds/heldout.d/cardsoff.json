@@ -1,0 +1,57 @@
+{
+  "cardsoff": {
+    "decided": "2026-12-05 (owner decision: drop live questions; cards off by default, reversible)",
+    "registered_before_any_run": true,
+    "claim": "with cards off (ladder.cards 0, the shipped value) the bot kills the boss in as many of 8 as with cards on and unanswered (ladder.cards 1), beyond A/A noise at the Paladin and Sorceress clvl 18 gate cell; the ladder is on in both arms (board-taps driver), so every wired point fires in both",
+    "cell": "from town, crowd, dressed kit, merc on, retreat on, clvl 18, Normal, 20 virtual minutes, runner judged, writes after start 0; Paladin T18, Sorceress gear auto (Fire Ball table)",
+    "arms": "cards_off = branch tip, knobs untouched; cards_on = the same binary with D2SCEN_KNOBS=ladder.cards=1 (today's behaviour, nobody answers the cards)",
+    "seeds": {
+      "Paladin": {
+        "cards_off": [
+          3400,
+          3401,
+          3402,
+          3403,
+          3404,
+          3405,
+          3406,
+          3407
+        ],
+        "cards_on": [
+          3410,
+          3411,
+          3412,
+          3413,
+          3414,
+          3415,
+          3416,
+          3417
+        ]
+      },
+      "Sorceress": {
+        "cards_off": [
+          3500,
+          3501,
+          3502,
+          3503,
+          3504,
+          3505,
+          3506,
+          3507
+        ],
+        "cards_on": [
+          3510,
+          3511,
+          3512,
+          3513,
+          3514,
+          3515,
+          3516,
+          3517
+        ]
+      }
+    },
+    "rule": "kills of 8 per arm with 95 percent Clopper-Pearson intervals; no regression = cards_off is not lower than cards_on by more than one kill and the intervals overlap; a drop beyond that keeps ladder.cards at 1 and the owner is told. One attempt per seed, a run with no boss decision is VOID and rerun unchanged (max 2 rounds); nothing is tuned on these seeds.",
+    "judge": "runner (assert boss_killed, no_writes)"
+  }
+}

@@ -246,6 +246,21 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "bands": [
     {
      "minLevel": 23,
@@ -359,6 +374,21 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "build": "hammerdin",
    "bands": [
     {
@@ -572,6 +602,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "bands": [
     {
      "minLevel": 18,
@@ -692,6 +728,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "bonespear",
    "bands": [
     {
@@ -807,6 +849,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "summoner",
    "bands": [
     {
@@ -929,6 +977,12 @@
   },
   {
    "class": "barbarian",
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "bands": [
     {
      "minLevel": 18,
@@ -1154,6 +1208,12 @@
   },
   {
    "class": "barbarian",
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "frenzy",
    "bands": [
     {
@@ -1326,6 +1386,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "poisonnova",
    "bands": [
     {
@@ -1502,6 +1568,12 @@
   },
   {
    "class": "barbarian",
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "warcry",
    "bands": [
     {
@@ -1663,6 +1735,21 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "build": "hammerdin_zeal",
    "bands": [
     {
@@ -1766,6 +1853,21 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "bands": [
     {
      "minLevel": 23,
@@ -1885,6 +1987,12 @@
   },
   {
    "class": "barbarian",
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "whirlwind",
    "bands": [
     {
@@ -2293,6 +2401,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "poisonmage",
    "bands": [
     {
@@ -2583,6 +2697,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "build": "zealer",
    "bands": [
     {
@@ -2594,6 +2714,9 @@
       "Attack"
      ],
      "aura": [
+      {"name": "Cleansing", "whenPoisoned": true},
+      {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+      {"name": "Vigor", "travel": true},
       {
        "name": "Fanaticism"
       },
@@ -2617,6 +2740,9 @@
       "Attack"
      ],
      "aura": [
+      {"name": "Cleansing", "whenPoisoned": true},
+      {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+      {"name": "Vigor", "travel": true},
       {
        "name": "Fanaticism"
       },
@@ -2654,10 +2780,9 @@
     "Sacrifice"
    ],
    "aura": [
-    {
-     "name": "Redemption",
-     "restLifePct": 50
-    },
+    {"name": "Cleansing", "whenPoisoned": true},
+    {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+    {"name": "Vigor", "travel": true},
     {
      "name": "Prayer",
      "restLifePct": 70,

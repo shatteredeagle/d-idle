@@ -298,7 +298,13 @@ func NewFun(c FunConfig) (*Fun, error) {
 		sec.Register(QuestSectionID, QuestSection(c.Quests))
 	}
 	if c.Advice != nil {
-		sec.Register(AdviceSectionID, AdviceSection(c.Advice))
+		adv := c.Advice
+		sec.Register(AdviceSectionID, AdviceSection(func() []string {
+			if c.Unlock == nil || !c.Unlock.Has(AdviceUnlockID) {
+				return nil
+			}
+			return adv()
+		}))
 	}
 	sec.Register("points", PointsSection(func() PointsDesk {
 		if f.Points == nil {

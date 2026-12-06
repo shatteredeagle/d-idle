@@ -1,11 +1,11 @@
 ---
 id: TASK-2290
 title: 'dlgrad3: close dark-launch rows that the repo evidence supports, lower the cap'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-05T20:00:00Z'
-updated_date: '2026-12-05T20:00:00Z'
+updated_date: '2026-12-05T22:02:00Z'
 labels:
   - bot
   - chore

@@ -38,9 +38,12 @@ func (r *Runner) kitRead(s *d2.Snapshot) (k kit, known bool) {
 	}
 	in := r.resInput(s)
 	rt := r.e.Tune.Resource
-	k = kit{TP: in.HasTP, HP: in.Belt.HP + in.Belt.RV + in.Belt.PackHP + in.Belt.PackRV, MP: in.Belt.MP, minHP: rt.KitMinHP}
+	k = kit{TP: in.HasTP, HP: in.Belt.HP + in.Belt.RV, MP: in.Belt.MP, minHP: rt.KitMinHP}
 	if resource.ManaNeedFor(in.Class, in.Build) >= 2 {
 		k.minMP = rt.KitMinMP
+	}
+	if r.packIsStock(s) {
+		k.HP += in.Belt.PackHP + in.Belt.PackRV
 	}
 	spec := resource.SpecOfEnv(rt)
 	if !spec.IsDefault() {

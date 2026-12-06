@@ -185,7 +185,11 @@ func BuildPlan(in PlanInput) (Plan, error) {
 	if botParentWatch != "" { // systems with no parent-death signal: the bot watches its parent (macOS)
 		botEnv = append(append([]string(nil), env...), "DIDLE_PARENT_WATCH="+botParentWatch)
 	}
-	tapArgs := []string{"-addr", tapAddr, "-upstream", sock, "-bot-sock", ctl, "-shots", filepath.Join(in.RunDir, "shots"), "-jpeg"}
+	tapArgs := []string{"-addr", tapAddr, "-upstream", sock, "-bot-sock", ctl, "-shots", filepath.Join(in.RunDir, "shots"), "-jpeg",
+		// Video: the tap's own default is -fps 6 on the screenshot verb, which stalls d2d's game thread per sample (docs/viewer-fps.md
+		// section 1) and cannot reach the 12.5 fps minimum. -feed auto uses the fork's framefeed ring (the bundled d2d has the verb,
+		// S: the line carries commit 80cc7adc); a d2d without it falls back to screenshots by itself. Both are idle while nobody watches.
+		"-fps", TapFPS, "-feed", "auto"}
 	botArgs := []string{"--backend", "d2d", "--managed", "--addr", api, "--char", s.Name,
 		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", "autoloot=off,autoparty=off",
 		"--d2d-class", class, "--goals", s.Goals}
@@ -206,6 +210,10 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		Base:      in.BaseEnv,
 	}, nil
 }
+
+// TapFPS is d2dview's frame target for the app (card viewerfps2): the game draws 25 fps in real time, the requirement is at
+// least half of that. d2dview picks the nearest even divisor of d2d's draw rate and backs off by its own encode cost.
+const TapFPS = "25"
 
 // D2DArgs are the flags the bundle starts d2d with (docs/standalone-bundle.md, Engine flags).
 const D2DArgs = "--item-verbs --vault-verbs"

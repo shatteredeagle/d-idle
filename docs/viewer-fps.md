@@ -278,3 +278,24 @@ and the same on the window's `show` and `restore`. The page's own visibility han
 
 Deploy check: dev-update (d2bot only). Open the watch page, leave it 20 min, hide the tab 1 min and come back, sleep
 the laptop: the picture resumes by itself within a few seconds, the badge shows while it does.
+
+## 9. The Mac app ran at 6 fps (card viewerfps2mac, TASK-2330, 2026-12-05)
+
+Owner report: Neo, live view 6 fps, `jpeg | ... | 677x435 @dpr2`. Cause (V by code and by the M4 run): `cmd/didlebundle/plan.go` started d2dview with `-jpeg` only, so it kept the default `-fps 6` and no `-feed`: screenshot verb, one PNG encode on d2d's game thread per sample, and the lossless palette feed stayed off ("-palette-feed needs -feed"). Not a power problem.
+
+Fix: the launcher passes `-fps 25 -feed auto` (`TapFPS`, ring in the user's temp folder on macOS). Idle cost unchanged: the sampler and the ring lease run only while a viewer is connected. A d2d without the verb falls back to screenshots by itself. Test: `TestTapAsksForVideoRateAndRing`; the entrypoint drift test exempts these two flags (the container sets them through D2DVIEW_FLAGS).
+
+M4 measurement (V; a scratch copy of the signed 0.1.4 bundle with kit5's d2bot and d2d, only d2dview and didle swapped; fresh Paladin, one `/stream.mjpg` client for 70 s, shared box at load 6.5):
+
+| | before (`-fps 6`, no ring) | after (`-fps 25 -feed auto`) |
+|---|---|---|
+| source | screenshot | framefeed (every 3rd of about 51 Hz draws) |
+| delivered fps | 5.2 to 5.6 | 17.1 |
+| grab / encode per frame | 38 to 45 ms / 16 ms | 0.4 ms / 13 ms |
+| d2dview CPU | 10 percent | 24 percent |
+| d2d CPU | 47 to 50 percent | 34 percent |
+| kills per minute (fresh hero, random fights) | 21.5 (19 in 53 s) | 21 (23 in 66 s) |
+
+Bot pace: not slower (kills equal, d2d CPU down because the PNG encode is gone). A fresh level-1 hero fights randomly, so this is a sanity check, not a gate. The first 25 s log line says DEGRADED while d2d starts (ring empty); it clears by itself.
+
+Not measured: the Neo itself (A18 Pro; 13 ms encode on the loaded M4 will be longer there and the back-off then picks every 3rd or 4th draw, so expect 12 to 17 fps), the page in a browser (the Low rate toggle is a page and watch-server feature, untouched), APFS write-back cost of the file-backed ring (about 38 MB/s of dirty pages while watched; U, a RAM-backed path does not exist for a user install). If the Neo drops under 12.5, `-frame-half` or `-frame-backoff 3` is the next step (tap flags, one line in plan.go).

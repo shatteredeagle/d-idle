@@ -39,6 +39,9 @@ type Opts struct {
 	// Rings (knob boss.holdRings) clears the outer crowd in the rings of Encounter.HoldRings with a fall back to the stage point
 	// between rings; off keeps the single sweep of Script.OuterClear.
 	Rings bool
+	// PullHold (knob boss.pullHold, default on) runs the row's short hold at the stage point before the boss is looked for
+	// (Encounter.PullHoldMs); it needs the staging portal open and Behaviour on.
+	PullHold bool
 }
 
 func (o Opts) canTeleport() bool {
@@ -169,6 +172,9 @@ func (r *runner) run(ctx context.Context) error {
 			return err
 		}
 	}
+	if err := r.pullHold(ctx); err != nil {
+		return err
+	}
 	boss, err := r.locate(ctx)
 	if err != nil {
 		return err
@@ -293,6 +299,35 @@ func (r *runner) clearOuterStaged(ctx context.Context, oc OuterClear, budget tim
 			}
 			return nil
 		}
+	}
+	return nil
+}
+
+// pullHold is the short hold at the stage point before the pull (Encounter.PullHoldMs): the retreat line is read first, then the
+// hero clears around the stage point for the row's time, so followers die at the portal and not at the boss. It does nothing
+// without the open portal, the behaviour switch, the knob or a row that asks for it.
+func (r *runner) pullHold(ctx context.Context) error {
+	e := r.enc
+	if e == nil || !r.o.PullHold || !r.o.Behaviour || !r.portal || e.PullHoldMs <= 0 {
+		return nil
+	}
+	v, err := r.w.View(ctx)
+	if err != nil {
+		return err
+	}
+	if v.Dead {
+		return ErrDead
+	}
+	if acted, err := r.stageRetreat(ctx, v); err != nil || acted {
+		return err
+	}
+	r.phase("pull-hold")
+	defer r.tune()()
+	if err := r.a.ClearAround(ctx, r.stagePoint(), e.PullHoldRadius, time.Duration(e.PullHoldMs)*time.Millisecond); err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		return passFatal(err)
 	}
 	return nil
 }

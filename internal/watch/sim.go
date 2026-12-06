@@ -28,7 +28,7 @@ func (c *SimClock) Advance(d time.Duration) {
 // differ here (build-flexibility rule, AGENTS.md).
 type SimBuild struct {
 	Class    d2.Class
-	Hardcore bool // hardcore makes the retreat point risky: N=5 and a confirm before the rule is learned
+	Hardcore bool // no effect on decisions since 2026-12-05 (softcore and hardcore decide the same, ADR 0034); kept for the hero data
 	Life     float64
 	Danger   string
 	Areas    []string
@@ -42,7 +42,7 @@ type SimBuild struct {
 // SimBuilds are the two builds of the scenarios: a softcore Sorceress and a hardcore Paladin.
 var SimBuilds = map[string]SimBuild{
 	"sorceress": {Class: d2.Sorceress, Life: 30, Danger: "2", Level: 6, TowerFloor: 16, MaxLife: 120, MaxMana: 140},
-	"paladin":   {Class: d2.Paladin, Hardcore: true, Life: 45, Danger: "3", Level: 12, TowerFloor: 14, MaxLife: 260, MaxMana: 60},
+	"paladin":   {Class: d2.Paladin, Life: 45, Danger: "3", Level: 12, TowerFloor: 14, MaxLife: 260, MaxMana: 60},
 }
 
 // pointRetreat is the decision point the sim asks while fighting (the T0 retreat question of the shipped catalogue).

@@ -40,6 +40,7 @@ func (r *Runner) sweepDecision(rec *recovery, snap *d2.Snapshot) (bool, string) 
 	pile := expectedPile(d)
 	switch {
 	case r.cfg.Hardcore:
+		// Allowed branch (owner rule 2026-12-05): a hardcore death leaves no body to sweep for; a consequence of death only.
 		return false, "hardcore"
 	case rec.tries >= 1<<20:
 		return false, "second death on the way"

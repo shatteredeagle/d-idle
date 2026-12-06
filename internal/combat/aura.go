@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/delivery"
 	"d2lod-bot/internal/input"
 )
 
@@ -107,8 +108,21 @@ func (f *Fighter) wantAura(p *d2.Player, pr *Profile, tg *Target, resting bool) 
 				return sp, true
 			}
 		}
+		if a.WhenPoisoned {
+			if tg == nil && p.Poisoned() {
+				return sp, true
+			}
+			continue
+		}
+		if a.Travel {
+			if tg == nil && !resting && f.now().Sub(f.auraFightAt) >= auraHold {
+				return sp, true
+			}
+			continue
+		}
 		if a.RestLifePct > 0 {
-			if resting && pct(p.Life, p.MaxLife) < a.RestLifePct {
+			low := pct(p.Life, p.MaxLife) < a.RestLifePct || (a.RestManaPct > 0 && pct(p.Mana, p.MaxMana) < a.RestManaPct)
+			if resting && low && f.auraCorpses >= a.MinCorpses {
 				return sp, true
 			}
 			continue
@@ -182,6 +196,10 @@ func (f *Fighter) keepAura(ctx context.Context, snap *d2.Snapshot, tg *Target, f
 	if f.auraPotKnown {
 		b := BeltOf(snap.Inventory, f.cat)
 		f.auraPotions = b.Count(PotionHealing) + b.Count(PotionRejuv)
+	}
+	f.auraCorpses = 0
+	if resting && needsCorpses(f.rotationFor(p, pr, func(n string) bool { _, ok := KnownSkills(p, f.cat, f.keys)[n]; return ok })) {
+		f.auraCorpses = len(Corpses(snap, f.cat, input.Point{X: p.X, Y: p.Y}, corpseNear, nil))
 	}
 	want, ok := f.wantAura(p, pr, tg, resting)
 	if !ok {
@@ -289,4 +307,17 @@ func (f *Fighter) repickVia(p *d2.Player, id int) (int, bool) {
 		}
 	}
 	return best, found
+}
+
+// corpseNear is how far (subtiles) a corpse counts as near for a MinCorpses aura (Kolbot looks at the monsters in its
+// attack range; U, the Redemption reach is about 15 yards).
+const corpseNear = 15
+
+func needsCorpses(r delivery.Rotation) bool {
+	for _, a := range auraPrefs(r) {
+		if a.MinCorpses > 0 {
+			return true
+		}
+	}
+	return false
 }

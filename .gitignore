@@ -50,3 +50,4 @@ cmd/d2dsetup/d2dsetup
 
 # Archify output (tools/arch/arch.sh), never committed
 /docs/arch/out/
+/tools/leakcheck-bin/

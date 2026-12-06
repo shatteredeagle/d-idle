@@ -211,6 +211,11 @@ func TestTownTripTrigger(t *testing.T) {
 			i.MaxMana = 400
 			i.Mana = 20
 		}), true, false, ByPortal},
+		{"pack buffer low, mana (sorceress)", with(func(i *Input) { i.Belt.MP, i.HaveMP, i.LowMP = 1, 1, 3 }), true, false, ByPortal},
+		{"pack buffer low, healing (paladin)", with(func(i *Input) { i.Class = d2.Paladin; i.HaveHP, i.LowHP = 3, 5 }), true, false, ByPortal},
+		{"pack buffer at the mark", with(func(i *Input) { i.HaveMP, i.LowMP, i.HaveHP, i.LowHP = 3, 3, 5, 5 }), false, false, NoTrip},
+		{"pack buffer low but the last trip left the gold the same", with(func(i *Input) { i.HaveMP, i.LowMP, i.Gold, i.LastTripGold = 1, 3, 500, 480 }), false, true, ByPortal},
+		{"pack buffer low, no way home", with(func(i *Input) { i.HaveMP, i.LowMP, i.HasTP = 1, 3, false }), false, false, NoTrip},
 		{"walk when no portal", with(func(i *Input) { i.Belt.HP = 0; i.HasTP = false; i.NearTown = true }), true, false, ByWalk},
 		{"no way", with(func(i *Input) { i.Belt.HP = 0; i.HasTP = false }), false, false, NoTrip},
 		{"free heal even when broke", with(func(i *Input) { i.Life = 20; i.Gold = 0 }), true, false, ByPortal},

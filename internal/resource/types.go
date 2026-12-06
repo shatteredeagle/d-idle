@@ -60,6 +60,12 @@ type Input struct {
 	Poor          bool // poverty mode: no gold to refill potions
 	MaxPackDanger int  // with Poor and no healing potion: packs rated above this are not engaged
 
+	// PACKBUFFER low-water marks (docs/research/pack-buffer-2026-12-05.md): healing (with rejuvenation) and mana carried in
+	// belt plus pack, and the count below which a trip tops the spares up. The caller sets a mark only when the gold covers
+	// a refill above the buffer gold floor; 0 = no buffer trip for that kind.
+	HaveHP, HaveMP int
+	LowHP, LowMP   int
+
 	Hostiles     int       // awake hostile monsters inside the fight radius
 	PackSeen     int       // monsters of a not-yet-engaged pack in view (asleep or far)
 	ChampionPack bool      // a champion (not a boss) is among the hostiles in range: Tuning.ChampionEarlyPct applies in early Normal

@@ -9,11 +9,10 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | Knob | Status | Since | Review by | Enable criteria |
 |---|---|---|---|---|
 | quests.stepExec | enabled | 2026-11-26 | 2026-12-03 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
-| merc.rehireRatio | dark | 2026-12-02 | 2026-12-05 | go test ./internal/merc ./internal/town green; a hire actor that waits for the hire line (not the Resurrect line) is wired and shown in a sandbox run; sandbox Sorceress run at clvl 14+: fewer merc revive lines, new merc: hired lines priced 285 to 442, no death-spiral, writes after start: 0 |
-| bot.savePointCapMin | dark | 2026-12-03 | 2026-12-06 | Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0. |
-| bot.savePointInPlace | dark | 2026-12-03 | 2026-12-06 | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
-| bot.savePointRiskPct | dark | 2026-12-03 | 2026-12-06 | Same arm as bot.savePointCapMin. |
-| respec.driver | dark | 2026-12-04 | 2026-12-07 | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
+| bot.savePointCapMin | by_design | 2026-12-03 | 2026-12-06 | Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0. |
+| bot.savePointInPlace | by_design | 2026-12-03 | 2026-12-06 | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
+| bot.savePointRiskPct | by_design | 2026-12-03 | 2026-12-06 | Same arm as bot.savePointCapMin. |
+| respec.driver | by_design | 2026-12-04 | 2026-12-07 | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
 | combat.antidoteNormal | dark | 2026-12-05 | 2026-12-08 | a Normal soak where poison damage taken from non-boss monsters (Fallen, spiders, Dark Ones) is a measured loss and the drink lowers it with no potion shortage |
 | bot.arbiterControl | enabled | 2026-11-26 | 2026-12-09 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
 | bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-09 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
@@ -36,21 +35,21 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 305 | 122 | 6 | 3 | 84 | 0 | 90 | 40% | 2026-12-05 | 188 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| m-10 Backlog and merge tooling | 30 | 25 | 0 | 0 | 5 | 0 | 0 | 83% | 2026-12-06 | 0 | - |
+| (none) no milestone | 332 | 124 | 10 | 6 | 94 | 0 | 98 | 37% | 2026-12-05 | 212 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
 | m-6 Combat loadout | 57 | 33 | 2 | 1 | 4 | 0 | 17 | 58% | 2026-12-05 | 69 | TASK-1714 necroarena, TASK-1658 sorcstatic, TASK-1661 respecdriver |
-| m-10 Backlog and merge tooling | 29 | 25 | 0 | 0 | 4 | 0 | 0 | 86% | 2026-12-05 | 0 | - |
+| m-14 Proving Ground and lab | 119 | 111 | 2 | 0 | 4 | 0 | 0 | 93% | 2026-12-05 | 8 | TASK-1632 sweepnight, TASK-2300 kolbotlane2 |
 | m-15 Town and economy | 63 | 49 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-05 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-16 Quests and navigation | 115 | 107 | 0 | 0 | 4 | 0 | 3 | 93% | 2026-12-05 | 9 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
-| m-21 Bot core and arbiter | 146 | 123 | 2 | 0 | 8 | 0 | 10 | 84% | 2026-12-05 | 29 | TASK-2021 bossdrink, TASK-2024 antidotestack, TASK-973 arbmig |
+| m-16 Quests and navigation | 116 | 107 | 1 | 1 | 4 | 0 | 2 | 92% | 2026-12-05 | 10 | TASK-2440 wiredeliv, TASK-2028 shrinewell, TASK-983 bsmdef |
+| m-19 Watch screen and UI | 120 | 118 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-05 | 0 | TASK-2330 viewerfps2mac |
+| m-21 Bot core and arbiter | 147 | 123 | 4 | 0 | 9 | 0 | 8 | 84% | 2026-12-05 | 24 | TASK-2291 stalls, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 20 | 17 | 1 | 0 | 0 | 0 | 2 | 85% | 2026-12-05 | 4 | TASK-1812 wintestsci, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 67 | 59 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-05 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-25 Fidelity gates | 25 | 16 | 0 | 0 | 1 | 0 | 1 | 64% | 2026-12-05 | 7 | TASK-216 ready-audit |
 | m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 34 | 12 | 0 | 0 | 0 | 17 | 0 | 35% | 2026-12-04 | 22 | - |
-| m-14 Proving Ground and lab | 118 | 111 | 1 | 0 | 4 | 0 | 0 | 94% | 2026-12-04 | 7 | TASK-1632 sweepnight |
 | m-17 Combat (legacy) | 88 | 74 | 1 | 1 | 0 | 0 | 11 | 84% | 2026-12-04 | 26 | TASK-1650 engagefix, TASK-1703 engagetune, TASK-723 dlv-upkeep-minions |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |
-| m-19 Watch screen and UI | 119 | 118 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-03 | 0 | - |
 | m-26 Skill proof | 52 | 25 | 0 | 2 | 2 | 0 | 23 | 48% | 2026-12-03 | 65 | TASK-1492 paldiffs, TASK-1520 sorcenergy2, TASK-1291 skp-paladin-default |
 | m-12 Sandboxes and autodeploy | 29 | 28 | 0 | 0 | 0 | 0 | 1 | 97% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-22 Agency, ladder and epics | 46 | 26 | 0 | 0 | 0 | 0 | 15 | 57% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |

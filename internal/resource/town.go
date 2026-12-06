@@ -1,5 +1,7 @@
 package resource
 
+import "fmt"
+
 // TripMethod is how to reach town.
 type TripMethod int
 
@@ -85,6 +87,9 @@ func TownTripTrigger(in Input, t Tuning) Trip {
 			}
 		}
 	}
+	if potion == "" && heal == "" {
+		potion = packBufferLow(in) // the spares ran down before the road guard or the belt would notice
+	}
 	if in.LifeRegen <= 0 && in.LifePct() < t.TripHealPct {
 		heal = "life low, cannot regenerate, free heal"
 	}
@@ -119,4 +124,17 @@ func TownTripTrigger(in Input, t Tuning) Trip {
 		return Trip{Reason: reason + " (no portal, town too far)"}
 	}
 	return Trip{Go: true, Method: method, Reason: reason}
+}
+
+// packBufferLow names the spare potions that ran below their low-water mark ("" = none): the trip that tops them up comes
+// before the belt is thin and before the route guard closes the road (card roadmanasupply: the guard line printed from
+// the first drink to the next shop visit).
+func packBufferLow(in Input) string {
+	switch {
+	case in.LowMP > 0 && in.HaveMP < in.LowMP:
+		return fmt.Sprintf("pack buffer low (mana %d/%d)", in.HaveMP, in.LowMP)
+	case in.LowHP > 0 && in.HaveHP < in.LowHP:
+		return fmt.Sprintf("pack buffer low (healing %d/%d)", in.HaveHP, in.LowHP)
+	}
+	return ""
 }

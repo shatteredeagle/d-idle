@@ -28,7 +28,7 @@ type MercTuning struct {
 
 func DefaultMercTuning() MercTuning {
 	return MercTuning{ReviveMaxPerHour: 2, ReviveGoldMult: 1, StopDeathsPerHour: 3, StopGoldMult: 5, HireGoldMult: 1,
-		FreeRogueOnly: 0, ReplaceAtAct2: 1, SwapGainPct: 10, ReqStrDex: 1, PotionLifePct: 50, KitReservePct: 100, GoldFarmMaxLevel: 17,
+		FreeRogueOnly: 0, ReplaceAtAct2: 1, SwapGainPct: 10, ReqStrDex: 1, PotionLifePct: 75, KitReservePct: 100, GoldFarmMaxLevel: 17,
 		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, Enabled: 1}
 }
 
@@ -52,7 +52,7 @@ func mercKnobs() []Knob {
 			Desc: "A merc item is swapped only when its score is this much better. Lower swaps more often."},
 		{Key: "merc.reqStrDex", Label: "Merc gear Str/Dex rule", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1 checks the merc's own Strength and Dexterity against gear (d2decomped finding, UNVERIFIED live); 0 checks only level."},
-		{Key: "merc.potionLifePct", Label: "Merc potion life", Unit: "%", Default: 50, Min: 10, Max: 80, NoHandicap: true,
+		{Key: "merc.potionLifePct", Label: "Merc potion life", Unit: "%", Default: 75, Min: 10, Max: 80, NoHandicap: true,
 			Desc: "A healing potion goes to the merc only below this life percent in a non-trivial fight."},
 		{Key: "merc.kitReservePct", Label: "Merc kit reserve", Unit: "%", Default: 100, Min: 0, Max: 500, NoHandicap: true,
 			Desc: "A hire also needs this percent of the full kit refill cost (town portal, resource.kitMinHP healing, resource.kitMinMP mana) in gold on top of the price: potions first, then the merc."},

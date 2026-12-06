@@ -55,7 +55,8 @@ func (p *Profile) presetSlots(attack []string, aura []AuraPref) []delivery.Slot 
 			continue
 		}
 		s = append(s, delivery.Slot{Skill: a.Name, Role: delivery.RoleAura,
-			When: delivery.When{HeroLifeBelowPct: a.RestLifePct, FightHeroLifeBelowPct: a.FightLifePct, FightMaxPotions: a.MaxPotions, CrowdKnob: a.NeedsCrowd, TargetNotImmuneTo: a.Elem}})
+			When: delivery.When{HeroLifeBelowPct: a.RestLifePct, FightHeroLifeBelowPct: a.FightLifePct, FightMaxPotions: a.MaxPotions, CrowdKnob: a.NeedsCrowd, TargetNotImmuneTo: a.Elem,
+				HeroManaBelowPct: a.RestManaPct, MinCorpses: a.MinCorpses, Travel: a.Travel, WhenPoisoned: a.WhenPoisoned}})
 	}
 	return s
 }

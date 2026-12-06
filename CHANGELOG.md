@@ -8,6 +8,25 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into questionswave1 <!--sg:agent/questionswave1-->
+- tmpfix: Go temp dir on disk (agentrun, preflight-local, gowhole-early) <!--sg:agent/tmpfix-->
+- beltrefill: card partial (arm C not run) <!--sg:agent/beltrefill-->
+- Merge remote-tracking branch 'origin/main' into agent/palskills <!--sg:agent/palskills-->
+- Merge origin/main into agent/packbuffer <!--sg:agent/packbuffer-->
+- Merge branch 'main' into questionsui <!--sg:agent/questionsui-->
+- Merge origin/main into sorcopener <!--sg:agent/sorcopener-->
+- Merge branch 'main' into bossdrink <!--sg:agent/bossdrink2-->
+- Merge branch 'main' into vaultmenu <!--sg:agent/vaultmenu-->
+- Merge branch 'main' into questionsreview <!--sg:agent/questionsreview-->
+- andystage: probe doc Sorceress new arm, card text after dropping the duplicate density rule <!--sg:agent/andystage-->
+- Merge branch 'main' into slotest <!--sg:agent/slotest-->
+- Merge remote-tracking branch 'origin/main' into agent/viewerfps2 <!--sg:agent/viewerfps2-->
+- Merge branch 'main' into kolbotlane2 <!--sg:agent/kolbotlane2-->
+- Merge branch 'main' into leakfast <!--sg:agent/leakfast-->
+- Merge branch 'main' into venuslab <!--sg:agent/venuslab-->
+- Merge branch 'main' into stalls <!--sg:agent/stalls-->
+- Merge branch 'main' into macbuild5 <!--sg:agent/macbuild5-->
+- Merge branch 'main' into farmsched <!--sg:agent/farmsched-->
 - Merge branch 'main' into dlgrad3 <!--sg:agent/dlgrad3-->
 - Merge branch 'main' into decompwork <!--sg:agent/decompwork-->
 - Merge branch 'main' into backlogcfg <!--sg:agent/backlogcfg-->

@@ -1279,6 +1279,30 @@
   {
    "table": "paladin_holyfire_first",
    "reason": "opt-in test variant: Holy Fire first, facts of a GPL-3.0 prior-art build re-written as data with one stat fix (card palholy, docs/probes/palholy-holyfire-ab-2026-12-05.md); off by default, not a player build"
+  },
+  {
+   "table": "sololeveling_paladin_start",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
+  },
+  {
+   "table": "sololeveling_sorceress_start",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
+  },
+  {
+   "table": "sololeveling_sorceress_leveling",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
+  },
+  {
+   "table": "sololeveling_necromancer_start",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
+  },
+  {
+   "table": "sololeveling_necromancer_bone",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
+  },
+  {
+   "table": "sololeveling_necromancer_summon",
+   "reason": "opt-in test variant: SoloLeveling prior-art build facts (GPL-3.0, facts only) re-written as data; never a default (card slotest, docs/probes/sololeveling-builds-test-2026-12-05.md); not a player build"
   }
  ]
 }
