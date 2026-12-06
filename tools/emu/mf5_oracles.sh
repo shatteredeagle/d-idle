@@ -14,7 +14,7 @@ mkdir -p "$OUT/tree/tools" "$OUT/tree/build/tools/mpq-cat"
 rm -rf "$OUT/tree/tools/emu"; cp -r "$TREE/tools/emu" "$OUT/tree/tools/emu"     # a copy: the scripts find mpq-cat at ../../build/tools/mpq-cat
 ln -sf "$MPQCAT" "$OUT/tree/build/tools/mpq-cat/mpq-cat"
 for d in "$TREE"/*; do n=$(basename "$d"); case $n in tools|build) ;; *) ln -sfn "$d" "$OUT/tree/$n" ;; esac; done
-H=$OUT/tree/tools/emu; cd "$EMU"
+H=$OUT/tree/tools/emu; cd "$H"
 export PYTHONPATH="$H:$EMU" D2_MPQ_DIR
 python3 -I - "$TAB" "$OUT" <<'P'
 import csv, sys
