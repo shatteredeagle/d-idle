@@ -56,6 +56,126 @@
      "why": "the measured event: clvl 18 reached by play (the run stops on the minute line that reads it)"
     }
    ]
+  },
+  {
+   "id": "level.fresh-andariel-a",
+   "title": "Fresh default Paladin plays the campaign to Andariel (default build, default equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2600,
+     2601,
+     2602,
+     2603,
+     2604,
+     2605
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "boss.retreat": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "act1_done"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-b",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays the campaign to Andariel, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2600,
+     2601,
+     2602,
+     2603,
+     2604,
+     2605
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "act1_done",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
   }
  ]
 }

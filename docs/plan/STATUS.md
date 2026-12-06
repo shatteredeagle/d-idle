@@ -165,8 +165,11 @@
 | barbsmelevers | queued | - | `internal/combat/safetyrule.go`<br>`internal/combat/safetyrule_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/fighter.go`<br>`internal/combat/mark.go`<br>`internal/combat/slot_test.go`<br>`data/seeds/heldout.d/barbarian.json`<br>`internal/town/shop.go`<br>`internal/town/town_test.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`docs/probes/barbarian-levers-2026-12-06.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
+| slgear | queued | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/score.go`<br>`internal/leveler/shop.go`<br>`internal/env/tuning_leveler.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/levelfresh.sh`<br>`data/seeds/heldout.d/slgear.json`<br>`docs/gear-score-equip.md`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
+| barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
+| officialcert | proposed | - | `data/seeds/heldout.d/officialcert.json`<br>`docs/probes/official-cert-2026-12-06.md`<br>`docs/probes/official-cert-2026-12-06/` | - |
 | testerpack | proposed | - | `tools/tester-pack.sh`<br>`docs/tester-guide.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
@@ -246,14 +249,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- b9c24c5e7 12-06 10:28 `Merge agent/solidstatus: solidstatus: status table, fresh Paladin 11/12 and Sorceress 12/12 on main, card TASK-2641` (solidstatus)
-- f18a1769d 12-06 09:18 `Merge agent/amazon: Merge branch 'main' into amazonfull` (amazon)
-- af07ca7cf 12-06 09:17 `Merge branch 'main' into amazonfull` (-)
-- 81b11ef5c 12-06 09:12 `Merge agent/launchstopfix: Merge branch 'main' into launchstopfix` (launchstopfix)
-- 4bbe07872 12-06 09:10 `Merge branch 'main' into launchstopfix` (-)
-- bbee6a76a 12-06 08:19 `Merge agent/beltgrade: Merge branch 'main' into 2476` (beltgrade)
-- 727b525b3 12-06 08:18 `Merge branch 'main' into 2476` (-)
-- ce730a046 12-06 08:13 `Merge agent/barbsme: barbsmelevers: renumber card to TASK-2472 (2470 is labwinleak's), town.tpTomeTarget knob (tome top-up 7, was fixed 5), portal supply finding` (barbsme)
-- 2c1d322f0 12-06 08:02 `Merge agent/barbsme: Merge branch 'main' into barbsmelevers` (barbsme)
-- 2f11df644 12-06 08:01 `Merge branch 'main' into barbsmelevers` (-)
+- c66155982 12-06 10:58 `Merge agent/officialcert: Merge branch 'main' into officialcert` (officialcert)
+- 35efcf7c4 12-06 10:57 `Merge branch 'main' into officialcert` (-)
+- 180e51b9e 12-06 10:55 `Merge agent/act3fid: Merge branch 'main' into act3fid` (act3fid)
+- 473342392 12-06 10:54 `Merge branch 'main' into act3fid` (-)
+- 6528d935c 12-06 10:53 `Merge agent/barbsmefin: Merge branch 'main' into barbsmefin` (barbsmefin)
+- fad3e9685 12-06 10:51 `Merge branch 'main' into barbsmefin` (-)
+- 1ffeeb54d 12-06 10:49 `Merge agent/officialtown: Merge branch 'main' into officialtown` (officialtown)
+- 2f24440df 12-06 10:48 `Merge branch 'main' into officialtown` (-)
+- 714e762c0 12-06 10:42 `Merge agent/slbuilds: Merge branch 'main' into slbuilds` (slbuilds)
+- 85528f837 12-06 10:40 `Merge branch 'main' into slbuilds` (-)
 <!-- statusgen:end -->

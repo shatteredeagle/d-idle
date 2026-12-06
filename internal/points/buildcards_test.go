@@ -33,9 +33,9 @@ func TestCardsThreeClasses(t *testing.T) {
 		ids    []string
 		first  int // variants of the first card
 	}{
-		{d2.Paladin, []string{"paladin-normal30", "paladin-normal30-v2", "paladin_hammerdin_guide", "paladin_hammerdin_endgame90", "paladin-zealot-lite"}, []string{"paladin_hammerdin", "paladin_zeal_start"}, 4},
-		{d2.Sorceress, []string{"sorceress_normal30", "primary-blizzard"}, []string{"sorceress_blizzard", "sorceress_fire", "sorceress_lightning"}, 2},
-		{d2.Necromancer, []string{"necromancer_summoner_normal30"}, []string{"necromancer_summoner", "necromancer_bone", "necromancer_poison_nova"}, 1},
+		{d2.Paladin, []string{"paladin-normal30", "paladin-normal30-v2", "paladin_hammerdin_guide", "paladin_hammerdin_endgame90", "paladin-zealot-lite"}, []string{"paladin_hammerdin", "paladin_zeal_start", "sololeveling_paladin"}, 4},
+		{d2.Sorceress, []string{"sorceress_normal30", "primary-blizzard"}, []string{"sorceress_blizzard", "sorceress_fire", "sorceress_lightning", "sololeveling_sorceress"}, 2},
+		{d2.Necromancer, []string{"necromancer_summoner_normal30"}, []string{"necromancer_summoner", "necromancer_bone", "necromancer_poison_nova", "sololeveling_necromancer"}, 1},
 	} {
 		cards, err := cardDesk(t, c.class, c.tables...).Cards(c.class.String())
 		if err != nil {
@@ -94,7 +94,7 @@ func TestBuildDetail(t *testing.T) {
 
 func TestBuildViewCarriesCards(t *testing.T) {
 	v := cardDesk(t, d2.Sorceress, "sorceress_normal30").BuildView()
-	if len(v.Cards) != 3 || v.CardsErr != "" || v.Class != "Sorceress" {
+	if len(v.Cards) != 4 || v.CardsErr != "" || v.Class != "Sorceress" {
 		t.Errorf("cards %d err %q class %q", len(v.Cards), v.CardsErr, v.Class)
 	}
 }

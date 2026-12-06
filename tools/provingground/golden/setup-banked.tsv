@@ -202,6 +202,8 @@ heal.town	Sorceress	10	45	9	-	-	0	fa0739df57b9
 input.cast-point-lands	Paladin	18	85	17	-	-	0	ab398261e56d
 input.cast-point-lands	Sorceress	18	85	17	-	-	0	7082f744b4fb
 input.skill-select-verb	Paladin	12	55	11	-	-	0	0fa212339796
+level.fresh-andariel-a	Paladin	1	0	0	-	-	0	193b3bc656ea
+level.fresh-andariel-b	Paladin	1	0	0	-	-	0	8be9361b1329
 level.fresh-clvl18	Paladin	1	0	0	-	-	0	44a777a512d7
 level.fresh-clvl18	Sorceress	1	0	0	-	-	0	44a777a512d7
 loadout.paladin-act1-andariel	Paladin	1	0	0	-	-	0	a2e279945ecc
