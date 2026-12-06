@@ -92,6 +92,7 @@
     "knobs": {
      "quests.board": 1,
      "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
      "boss.retreat": 1
     },
     "driver": "board-taps",
@@ -104,7 +105,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards). Fix 2026-12-06: tap_quest was act1_done, which is locked until Sisters to the Slaughter, so the first live runs (jobs 20261206-102552-2c3f61-245a7f and 20261206-111536-709c0-f6946b) farmed at clvl 20 and never started Blood Raven or Andariel; the tapper now taps the Act 1 quests in board order.",
+   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards). Fix 2026-12-06: tap_quest was act1_done, which is locked until Sisters to the Slaughter, so the first live runs (jobs 20261206-102552-2c3f61-245a7f and 20261206-111536-709c0-f6946b) farmed at clvl 20 and never started Blood Raven or Andariel; the tapper now taps the Act 1 quests in board order. Fix 2026-12-06 (card potionloop2): the rows set resource.pointsDecisions but not resource.gearDecisions, so the bot never equipped (gear.decisions = player, no D2BOT_RUN in a scenario run): jobs 20261206-152559-270820-b52af1 and 20261206-152619-270d5d-21b61f stood at clvl 19-20 in the starter weapon and shield (no torso, no belt, defence 5), the act gate read 'gate_torso: have no body armour on', the board's margin read too_hard and no tap could start Andariel; arm B's leveler.gearScore had no effect. Both rows now set resource.gearDecisions 1 ('default equip' is the bot's equip path).",
    "assert": [
     {
      "kind": "no_writes"
@@ -151,6 +152,7 @@
     "knobs": {
      "quests.board": 1,
      "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
      "boss.retreat": 1,
      "leveler.gearScore": 1
     },
@@ -165,7 +167,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards). Fix 2026-12-06: tap_quest was act1_done, which is locked until Sisters to the Slaughter, so the first live runs (jobs 20261206-102552-2c3f61-245a7f and 20261206-111536-709c0-f6946b) farmed at clvl 20 and never started Blood Raven or Andariel; the tapper now taps the Act 1 quests in board order.",
+   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards). Fix 2026-12-06: tap_quest was act1_done, which is locked until Sisters to the Slaughter, so the first live runs (jobs 20261206-102552-2c3f61-245a7f and 20261206-111536-709c0-f6946b) farmed at clvl 20 and never started Blood Raven or Andariel; the tapper now taps the Act 1 quests in board order. Fix 2026-12-06 (card potionloop2): the rows set resource.pointsDecisions but not resource.gearDecisions, so the bot never equipped (gear.decisions = player, no D2BOT_RUN in a scenario run): jobs 20261206-152559-270820-b52af1 and 20261206-152619-270d5d-21b61f stood at clvl 19-20 in the starter weapon and shield (no torso, no belt, defence 5), the act gate read 'gate_torso: have no body armour on', the board's margin read too_hard and no tap could start Andariel; arm B's leveler.gearScore had no effect. Both rows now set resource.gearDecisions 1 ('default equip' is the bot's equip path).",
    "assert": [
     {
      "kind": "no_writes"

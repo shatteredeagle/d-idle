@@ -89,9 +89,13 @@ type KitPlan struct {
 	// the carry limit (a hero that leaves town with exactly the floor drank one in the first fight and the road closed
 	// again, a restock loop: V lab 2026-12-06, Paladin clvl 19-20, 509 potions, 6 < 6). The boss gate stays strict.
 	HealingSlack int
-	GoldCarry    int    // the purse the excursion wants when the stash has it (profile gold_carry; the boss profiles)
-	Short        string // "" = the plan closes every min with the gold owned; else "short of gold: needs N more for healing"
-	Hand         string // the hand-over of a short-gold plan ("needs N more gold for X: sell, then recovery"); "" when the plan is not short of gold
+	// Relax is the healing potions the road guards forgive on top of HealingSlack after the road stayed closed on healing
+	// alone for route.kitRelaxMin game minutes (the self-heal, card potionloop2): a floor the shop and the farm cannot hold
+	// must not loop the hero between town and the field. Set by the bot; the boss gate stays strict.
+	Relax     int
+	GoldCarry int    // the purse the excursion wants when the stash has it (profile gold_carry; the boss profiles)
+	Short     string // "" = the plan closes every min with the gold owned; else "short of gold: needs N more for healing"
+	Hand      string // the hand-over of a short-gold plan ("needs N more gold for X: sell, then recovery"); "" when the plan is not short of gold
 }
 
 // EarlyBlock is why an area of the early road is closed now.
