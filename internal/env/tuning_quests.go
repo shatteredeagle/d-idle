@@ -17,10 +17,14 @@ type QuestsTuning struct {
 	// LegacyWall: levels under a quest's legacy level floor at which a chunk judged by that floor alone reads too hard and is not
 	// offered; 0 = warn only (ADR 0011, "warn, never wall"). Default 2: a hero more than two levels under the floor waits.
 	LegacyWall int
+
+	// GateOverWall 1 (default): an act boss quest whose act gate row is met (the merc-less level without a living merc) reads
+	// risky instead of too hard when the margin model walls it, so a missing or dead merc never blocks the boss by itself.
+	GateOverWall int
 }
 
 func DefaultQuestsTuning() QuestsTuning {
-	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, LegacyWall: 2}
+	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, LegacyWall: 2, GateOverWall: 1}
 }
 
 func questsKnobs() []Knob {
@@ -41,5 +45,7 @@ func questsKnobs() []Knob {
 			Desc: "At most this many auto-started chunks in 24 hours; 0 turns auto-start off."},
 		{Key: "quests.legacyWall", Label: "Level wall for floor-only quests", Unit: "levels", Default: 2, Min: 0, Max: 10, NoHandicap: true,
 			Desc: "A chunk judged only by the old level guide (no boss margin) reads too hard, and is not startable, when the hero is more than this many levels under its floor: the board said risky for a clvl 4 Paladin and the Cain scroll walk through the Underground Passage killed it (Questy bed 2026-11-25, floor 9). 0: warn only, as ADR 0011 had it (the owner's Start anyway still starts it)."},
+		{Key: "quests.gateOverWall", Label: "Act gate over the margin wall", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "1 (default): an act boss quest whose act gate row (internal/plandata/actgates.json: level, potions, body armour, resist; the merc-less level while no merc lives) is met reads risky, not too hard, when the survival margin walls it, so the player's Start (and a scenario tap) can start it; the margin stays as a 'hard fight' reason. A missing or dead merc lowers the odds but never blocks the boss by itself (owner direction 2026-12-06, Kolbot and SoloLeveling practice, card mercchores). Auto-start still takes safe words only. 0: the margin wall stands."},
 	}
 }

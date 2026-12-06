@@ -360,6 +360,20 @@ func (a bossActs) BossSurvival(chickenPct int) func() {
 		}
 	}
 }
+
+// MercWatch implements boss.MercWatcher: a script with MercWatchOff (Andariel) switches the fighter's merc-down leave rule off
+// for its run (card mercchores).
+func (a bossActs) MercWatch(on bool) func() {
+	if a.g.f == nil {
+		return func() {}
+	}
+	a.g.f.SetMercWatch(on)
+	if !on {
+		a.g.e.Log.Info("merc: watch off for the boss fight (a dead merc does not end it)")
+	}
+	return func() { a.g.f.SetMercWatch(true) }
+}
+
 func (a bossActs) Chicken(ctx context.Context) error {
 	return a.g.f.Act(ctx, combat.Chicken)
 }

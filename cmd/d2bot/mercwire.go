@@ -1011,6 +1011,7 @@ func (t *mercTown) Chores(ctx context.Context, plan bot.ChorePlan) (bot.ChoreRep
 			}
 		}
 	}
+	plan.Revive = mercReviveHook{t.w}
 	rep, err := t.Townsman.Chores(ctx, plan)
 	if first != "" {
 		rep.Done = append(rep.Done, first)
@@ -1024,6 +1025,26 @@ func (t *mercTown) Chores(ctx context.Context, plan bot.ChorePlan) (bot.ChoreRep
 		}
 	}
 	return rep, err
+}
+
+// mercReviveHook is the second merc revive of a town visit, right after the repair (town step mercrevive, card mercchores):
+// the same policy as ReviveFirst (the purse before the shop, the stash covers a shortfall, silent when short).
+type mercReviveHook struct{ w *mercWire }
+
+func (h mercReviveHook) ReviveDue(s *d2.Snapshot) bool {
+	if s == nil || s.Player == nil || !s.Player.InTown() || h.w.rev == nil {
+		return false
+	}
+	st, err := h.w.State()
+	return err == nil && st.Known && st.Owned && !st.Alive
+}
+
+func (h mercReviveHook) ReviveNow(ctx context.Context) string {
+	s, err := h.w.e.Snapshot()
+	if err != nil {
+		return ""
+	}
+	return h.w.ReviveFirst(ctx, s)
 }
 
 // TPCount and TakeTPBought forward bot.TPDiag: the runner finds the minute line fields tp and tpBuy by a type assertion

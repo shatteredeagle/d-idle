@@ -24,13 +24,14 @@ type MercTuning struct {
 	EarlyHireLevel       int // [dark-launch] paid Act 1 Rogue at this clvl even before Blood Raven is done; 0 = off
 	RehireRatio          int // [dark-launch] rehire a bare dead merc when the revive quote is at least this x the hire quote; 0 = off
 	QuoteMaxAgeHours     int // a read revive quote is reused for this many game hours while the merc level is unchanged; 0 = no age limit
+	LeaveGapSec          int // a merc-down leave (portal or retreat step) is offered at most once per this many seconds; 0 = every tick
 	Enabled              int // 1: the bot runs the merc policy (revive, guard input, status); 0: Game.exe and d2d behave as before
 }
 
 func DefaultMercTuning() MercTuning {
 	return MercTuning{ReviveMaxPerHour: 2, ReviveGoldMult: 1, StopDeathsPerHour: 3, StopGoldMult: 5, HireGoldMult: 1,
 		FreeRogueOnly: 0, ReplaceAtAct2: 1, SwapGainPct: 10, ReqStrDex: 1, PotionLifePct: 75, KitReservePct: 100, GoldFarmMaxLevel: 17,
-		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, Enabled: 1}
+		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, LeaveGapSec: 5, Enabled: 1}
 }
 
 func mercKnobs() []Knob {
@@ -77,6 +78,8 @@ func mercKnobs() []Knob {
 			Desc: "[dark-launch] A dead merc that wears no gear is replaced by a new hire when the revive quote is at least this many times the hire quote and the offered level is within 1 of his; unknown quote, level or gear means revive. 0 (default) = revive only. Ships dark because no hire-window reader is wired in production and town.Hire picks the menu line by a fixed index, so with a dead merc it could click Resurrect (docs/research/merc-revive-economics-2026-12-02.md section 6); the proposed on value is 3."},
 		{Key: "merc.quoteMaxAgeHours", Label: "Merc quote max age", Unit: "h", Default: 4, Min: 0, Max: 48, NoHandicap: true,
 			Desc: "The revive price read from the Kashya menu is used for the gold farm trigger and the revive bar for this many game hours while the merc level is unchanged; after that, or at a new level, the next visit reads it again. The level formula is only the fallback before any quote was read. 0 = never stale."},
+		{Key: "merc.leaveGapSec", Label: "Merc-down leave gap", Unit: "s", Default: 5, Min: 0, Max: 60, NoHandicap: true,
+			Desc: "With the merc down in a crowd the fighter leaves (town portal or a retreat step) at most once per this many seconds (Kolbot: one merc trip per 5 s); the boss scripts that switch the merc watch off (Andariel) never leave for the merc. 0 = every safety tick."},
 		{Key: "merc.enabled", Label: "Merc policy on", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1 runs the mercenary policy in the bot (revive, Act 2 hire, merc state for the route guards, status line); 0 leaves the bot exactly as it was. On by default since the 2026-11-02 merc decision (docs/merc-wire.md)."},
 	}

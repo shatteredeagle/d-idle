@@ -173,6 +173,7 @@ func andariel() *Script {
 		Hazards:    []Hazard{NoPotionLowLife(35), PoisonStatus(), PoisonCloud(6, 10), RaisedAdds(5, 12, 10*time.Second)},
 		MinLevel:   [3]int{env.DefaultAndarielMinLevel, 45, 65}, PreAntidoteBelow: 75, MinPotions: 3,
 		Timeout: 12 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50,
+		MercWatchOff: true, // the merc is not a gate for her: a dead merc does not end the fight (owner direction 2026-12-06, card mercchores)
 		PostKillWait: 2 * time.Second,
 		Loot:         LootSpec{Radius: 25, Kinds: []string{"any"}},
 	}
