@@ -40,3 +40,23 @@ func TestAwayPointWallBehindEightAdjacent(t *testing.T) {
 		t.Fatalf("unreachable cell %v returned", got)
 	}
 }
+
+func TestApproachPointClearTurnsAroundAMouth(t *testing.T) {
+	from, target := input.Point{X: 102, Y: 130}, input.Point{X: 83, Y: 98}
+	straight := approachPoint(from, target, 28)
+	bad := func(p input.Point) bool { return pdist(p, straight) < 4 } // a mouth around the straight point
+	got, ok := approachPointClear(from, target, 28, bad)
+	if !ok || bad(got) || got == straight {
+		t.Fatalf("got %v ok=%v, straight %v", got, ok, straight)
+	}
+	if d := pdist(got, target); d < 27 || d > 29 {
+		t.Fatalf("the turned point is %.1f from the target, want 28", d)
+	}
+	if g, ok := approachPointClear(from, target, 28, nil); !ok || g != straight {
+		t.Fatalf("no mouth: got %v ok=%v want the straight point", g, ok)
+	}
+	all := func(input.Point) bool { return true }
+	if g, ok := approachPointClear(from, target, 28, all); ok || g != straight {
+		t.Fatalf("every turn bad: got %v ok=%v want the straight point and false", g, ok)
+	}
+}

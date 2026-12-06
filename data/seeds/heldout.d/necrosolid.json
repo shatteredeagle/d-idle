@@ -1,0 +1,87 @@
+{
+  "necrosolid": {
+    "key": "necrosolid",
+    "boss": "Andariel",
+    "difficulty": "normal",
+    "decided": "2026-12-06 (owner priority, card necrosolid)",
+    "registered": "2026-12-06, before any run of this block",
+    "state": "fresh (6500-6599 appear in no heldout file or other worktree)",
+    "judge": "runner result file per run (boss_killed, no_writes, worn_start_ok); no hand verdict",
+    "attempts": "one run per seed per arm; BLOCKED or lab-refused runs are rerun unchanged",
+    "arms": "Necromancer clvl 18 from town, declared dressed kit tier T18 (-gear auto), merc on, retreat on, belt hp1,hp1,mp1,mp1, budget 45. base = origin/main bd01611b8 table necromancer_summoner_normal30; aa = same tree, other seeds, same host; new = this branch's tip. Pass: new kills of 12 >= 8 and clear of the A/A spread.",
+    "cells": {
+      "base": [
+        6500,
+        6501,
+        6502,
+        6503,
+        6504,
+        6505,
+        6506,
+        6507,
+        6508,
+        6509,
+        6510,
+        6511
+      ],
+      "aa": [
+        6512,
+        6513,
+        6514,
+        6515,
+        6516,
+        6517,
+        6518,
+        6519,
+        6520,
+        6521,
+        6522,
+        6523
+      ],
+      "new": [
+        6530,
+        6531,
+        6532,
+        6533,
+        6534,
+        6535,
+        6536,
+        6537,
+        6538,
+        6539,
+        6540,
+        6541
+      ],
+      "fixB": [
+        6542,
+        6543,
+        6544,
+        6545,
+        6546,
+        6547,
+        6548,
+        6549,
+        6550,
+        6551,
+        6552,
+        6553
+      ],
+      "fixB_aa": [
+        6554,
+        6555,
+        6556,
+        6557,
+        6558,
+        6559,
+        6560,
+        6561,
+        6562,
+        6563,
+        6564,
+        6565
+      ]
+    },
+    "amended": "2026-12-06 12:50, before any run of 6542-6565: cells new_aa/new_m1 renamed fixB (table B plus the approach fix) and fixsolid (table solid plus the approach fix) after the base cell showed the approach failure class; arms base, aa, new unchanged. base ran on a tree without the boss_killed killtime fix; aa and later on trees with it.",
+    "amended2": "2026-12-06 14:06, before any run of 6554-6565: cell fixsolid renamed fixB_aa (A/A of the fixB arm; table solid scored 6 of 12 so it gets no fix arm)."
+  }
+}

@@ -861,7 +861,8 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		if want > tg.Dist*0.75 {
 			want = tg.Dist * 0.75
 		}
-		return f.move(ctx, approachPoint(me, target, want))
+		pt, _ := approachPointClear(me, target, want, f.nearMouth)
+		return f.move(ctx, pt)
 	}
 
 	tr.inShot = true

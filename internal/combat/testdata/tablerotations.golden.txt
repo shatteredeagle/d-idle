@@ -1459,6 +1459,35 @@ build-necromancer_summoner_sme.json clvl 97: attack Attack; buffs [Bone Armor]; 
 build-necromancer_summoner_sme.json clvl 98: attack Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_sme.json clvl 99: attack Attack; buffs [Bone Armor]; auras 
 build-necromancer_summoner_sme.json clvl 9: attack Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 10: attack Teeth|Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 11: attack Teeth|Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 12: attack Teeth|Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 13: attack Teeth|Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 14: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 15: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 16: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 17: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 18: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 19: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 20: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 21: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 22: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 23: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 24: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 25: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 26: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 27: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 28: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 29: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 2: attack Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 30: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-necromancer_summoner_solid.json clvl 3: attack Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 4: attack Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 5: attack Teeth|Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 6: attack Teeth|Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 7: attack Teeth|Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 8: attack Teeth|Attack; buffs ; auras 
+build-necromancer_summoner_solid.json clvl 9: attack Teeth|Attack; buffs ; auras 
 build-paladin-normal30-v2.json clvl 10: attack Attack; buffs ; auras Prayer|Holy Fire|Might
 build-paladin-normal30-v2.json clvl 11: attack Attack; buffs ; auras Prayer|Holy Fire|Might
 build-paladin-normal30-v2.json clvl 12: attack Zeal|Attack; buffs ; auras Prayer|Holy Fire|Might
