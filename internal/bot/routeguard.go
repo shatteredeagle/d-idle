@@ -514,7 +514,11 @@ func (r *Runner) kitPlanOf(s *d2.Snapshot) *task.KitPlan {
 		return nil
 	}
 	hand := pl.Handover(supply.Gold{Sellable: r.sellableCached() > 0, VaultPrompt: r.e.Tune.Loot.VaultSellPrompt != 0})
-	return &task.KitPlan{Healing: pl.MinOf(supply.Healing), Mana: pl.MinOf(supply.Mana), Portals: pl.MinOf(supply.Portal), GoldCarry: pl.MinOf(supply.GoldCarry), Short: pl.Why(), Hand: hand.Reason}
+	slack := 0
+	if pl.ClampedLine(supply.Healing) {
+		slack = 1
+	}
+	return &task.KitPlan{HealingSlack: slack, Healing: pl.MinOf(supply.Healing), Mana: pl.MinOf(supply.Mana), Portals: pl.MinOf(supply.Portal), GoldCarry: pl.MinOf(supply.GoldCarry), Short: pl.Why(), Hand: hand.Reason}
 }
 
 // fillKit counts the kit by the one counter and, at stage 2, attaches the plan.
