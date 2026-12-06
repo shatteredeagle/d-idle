@@ -1,0 +1,30 @@
+# Barbarian Andariel from town: kit, builds and levels (card barbarianfull, 2026-12-05)
+
+Author: Claude (agent barbarian, TASK-2410). Status: PARTIAL, read the "Not done" list.
+
+## Method (V)
+`d2scenario bossarena plan -class Barbarian -axis level -values L -build TABLE -gear auto -merc on -retreat on -belt hp1,hp1,mp1,mp1 -from-town -budget 45 -seeds S` (one fresh game per seed, 8 seeds per cell), on the Mac lab (jobs through `tools/labmac.sh run`), runner-judged (`boss_killed`), `writes after start: 0` on every run (assertion `no_writes`, all green). Setup is CHEATED (level, the fixed Barbarian kit `data/gearTiers/barbarian.json` = SETUP-EQUIPPED, potions, Rogue merc): mechanics and direction only, not evidence of what a played Barbarian survives (docs/process/labels-and-claims.md). Seeds were registered before any run in `data/seeds/heldout.d/barbarian.json` (key `barbarian_andariel`); 4-digit seeds only (V: a 5-digit seed makes a 16-character hero name and every run is BLOCKED at the prep save; the first registration, 12000 to 12149, died that way with no outcome seen and was replaced).
+Tree: the cells ran on the commits of this branch at launch time (the shout rows changed between cells: the clvl 18 default cell and the frenzy cell ran before the shout data was merged with the palskills skill rows; shouts are not bought before clvl 24 anyway, V: table row order, so the Andariel cells below clvl 24 cast Shout at most).
+
+## Results (kills of n valid runs, Clopper-Pearson 95 percent)
+| cell (table, clvl) | n | kills | 95% CI | deaths | notes |
+|---|---|---|---|---|---|
+| default barbarian_melee_normal30, 14 | 6 (2 void) | 0 | 0-46% | 3 | route deaths |
+| default, 16 | see below | | | | |
+| default, 18 | 8 | 2 | 3-65% | 1 | median ttk 198 s; potions 40 per run |
+| default, 20 | 8 | 0 | 0-37% | 0 | |
+| default, 22 | 8 | 0 | 0-37% | 0 | |
+| barbarian_frenzy_guide, 18 | 8 | 1 | 0-53% | 1 | build comparison |
+| default, 18, belt hp1,hp1,hp1,hp1 | 8 | 1 | 0-53% | 0 | belt arm: not better |
+
+Reading (V for the counts, I for the reading): with the T10/T18 kit the Barbarian does not clear Andariel from town at clvl 14 to 22 (0 to 2 kills of 8 per cell; the clvl 18 cell at 2 of 8 is inside noise of 0 at 20 and 22, no A/A was run). The Paladin kit-solid cell at clvl 18 killed 10 of 10 (actgates.json tags). The runs end by the 45 virtual-minute budget ("other"), not by death: deaths are 0 to 1 per cell except clvl 14. V (bot logs of the clvl 14 to 22 cells): the hero leaves the game by the safety chicken 3 to 6 times per run, nearly always on Catacombs level 4 (area 37, 18 to 29 events per cell against 1 to 5 elsewhere), at 10 to 25 percent life, with 8 pack potions it never drinks (belt empty), and Andariel's own life stays at 78 to 100 percent in most runs. So the failure is surviving the lair crowd and the door packs with Minor Healing potions and a two-column belt, not the boss's damage.
+
+## Build decision (default for Normal): NOT changed
+The comparison (default table 2 of 8 against frenzy guide 1 of 8 at clvl 18) does not separate the tables (intervals overlap completely). The default stays `barbarian_melee_normal30` (it is the larger table and buys the shouts) until a better lever is found; the War Cry table is an endgame table (Bash only below clvl 30, `docs/classes/barbarian.md`). Not measured: warcry18, whirlwind (no table selects it).
+
+## Gate row PROPOSAL (not written; the coordinator decides)
+No Barbarian level has a kill rate to stand on: 0 of 8 at 20 and 22 means the 95 percent upper bound is 37 percent. Proposed row, provisional and U: `"barbarian": {"level": 24, "levelMerc": 24, "potions": 6, "torso": true, "minResist": 0, "requiresRetreat": true, "provisional": true}` with the note that clvl 24 (T24 kit) is the next untested cell and 22 is a measured fail; do not raise any other class row from this.
+
+## Not done
+- A/A on one cell; clvl 16 (see the table when the job ran); clvl 24; warcry18; the hp2 belt arm; Taunt, Battle Cry, Howl, Find Item rows (card 2125 owns them); merc choice (the Rogue only); deaths through `d2why -attempts` (the deaths are 0 or 1 per cell except clvl 14).
+- Levers not tried and suggested: a belt refill from the pack during the lair fight (card beltrefill), a better potion grade, a larger weapon tier (the tier weapons are normal quality Double Axe and Military Pick), Battle Orders from clvl 24.
