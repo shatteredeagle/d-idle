@@ -1433,6 +1433,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [necro-cell-reconcile-2026-12-05.md](probes/necro-cell-reconcile-2026-12-05.md): Necromancer clvl 18 arena: why 7 of 7 in one run and 0 of 8 in another (2026-12-05) (status: current (card palholy, TASK-2320, branch agent/palholy). Tags: V = run or read this session, S = derived,...)
 - [necro-readiness-2026-11-26.md](probes/necro-readiness-2026-11-26.md): Necromancer readiness audit (card necro1, 2026-11-26) (status: current. Updates docs/probes/necromancer-readiness-2026-11-22.md (S1 to S11 table) with the state of...)
 - [necro-summons-2026-12-01.md](probes/necro-summons-2026-12-01.md): Necromancer summons did not grow, Corpse Explosion never fired (2026-12-01)
 - [necrocaps-2026-11-26.md](probes/necrocaps-2026-11-26.md): Necromancer caps, curse memory and the corpse rule (cards necrocaps and necrocorpse, 2026-11-26) (status: current. Tags: V verified (how said), S read in code or data, U unverified.)
@@ -1466,6 +1467,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [paladin-tomefix-rerun-2026-11-30.md](probes/paladin-tomefix-rerun-2026-11-30.md): Paladin clone rerun after the tome id fix, 2026-11-30 (card paladintomefix, TASK-1359)
 - [paladin-uncheated-proof-2026-12-02.md](probes/paladin-uncheated-proof-2026-12-02.md): Paladin default plan, uncheated proof seeds, 2026-12-02 (card palproof1) (status: three seeds (11, 12, 13) finished, all RED; verdict in section 4. Tags: V = read in the run's result JSON,...)
 - [paladin-uncheated-proof2-2026-12-02.md](probes/paladin-uncheated-proof2-2026-12-02.md): Paladin default plan, uncheated proof 2 on main after palroute, 2026-12-02 (card palproof2) (status: three seeds (11, 12, 13) finished, all RED on the row's asserts; verdict in section 4. Tags: V = read from...)
+- [palholy-holyfire-ab-2026-12-05.md](probes/palholy-holyfire-ab-2026-12-05.md): Paladin Holy Fire first against our default: clean A/B in the Andariel arena (2026-12-05) (status: current (card palholy, TASK-2320, branch agent/palholy). Tags: V = run or read this session, S = derived,...)
 - [palskills-2026-12.md](probes/palskills-2026-12.md): palskills: Paladin skill rows, aura conditions, hammer stand spots (TASK-2420), 2026-12-05
 - [panels-live.md](probes/panels-live.md): Live check of the watch panels against real lockstep runs (panelslive) (status: measured 2026-11-08 (EST). Tags: V verified live (how stated), S code reading, U unverified. Evidence is a...)
 - [park-retry-after-release-2026-11-21.md](probes/park-retry-after-release-2026-11-21.md): Park retry after a new release (2026-11-21)

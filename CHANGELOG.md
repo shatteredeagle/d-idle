@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into palholy <!--sg:agent/palholy-->
 - UI inspiration wireframe page (Kolbot, SoloPlay, SoloLeveling, Koolo) under docs/design <!--sg:agent/uiwire-->
 - Merge branch 'main' into levelfresh <!--sg:agent/levelfresh-->
 - Merge origin/main into agent/barbarian <!--sg:agent/barbarian-->
