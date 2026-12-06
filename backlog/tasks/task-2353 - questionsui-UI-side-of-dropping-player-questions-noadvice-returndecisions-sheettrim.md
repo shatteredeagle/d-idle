@@ -1,10 +1,13 @@
 ---
 id: TASK-2353
-title: 'questionsui: UI side of dropping player questions (noadvice, returndecisions, sheettrim)'
-status: Proposed
+title: >-
+  questionsui: UI side of dropping player questions (noadvice, returndecisions,
+  sheettrim)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T23:22:00Z'
+updated_date: '2026-12-06T00:10:00Z'
 labels:
   - watch
   - feature
