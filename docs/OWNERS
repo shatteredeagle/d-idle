@@ -157,8 +157,12 @@ cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
 cmd/d2scenario/bossarena.go  credit-runner  antidotestack
 cmd/d2scenario/bossarena.go  credit-runner  arenagates
 cmd/d2scenario/bossarena_test.go  credit-runner  arenagates
+cmd/d2scenario/clvlstop.go  credit-runner  levelfresh
+cmd/d2scenario/clvlstop_test.go  credit-runner  levelfresh
 cmd/d2scenario/main.go  credit-runner  sweepnight
+cmd/d2scenario/official.go  credit-runner  levelfresh
 cmd/d2scenario/run.go  credit-runner  arenagates
+cmd/d2scenario/run.go  credit-runner  levelfresh
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
@@ -278,6 +282,7 @@ docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
+docs/probes/levelfresh-2026-12-05.md  credit-runner  levelfresh
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
@@ -471,6 +476,8 @@ internal/questboard/sm_reason.go  credit-runner  navstall
 internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
 internal/scenario/geartier_test.go  credit-runner  arenagates
+internal/scenario/official.go  credit-runner  levelfresh
+internal/scenario/result.go  credit-runner  levelfresh
 internal/scenario/scenario.go  credit-runner  arenagates
 internal/scenario/setup.go  credit-runner  arenagates
 internal/scenario/setup_test.go  credit-runner  arenagates
@@ -509,9 +516,12 @@ tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagetune
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/golden/setup-banked.tsv  credit-runner  levelfresh
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
+tools/provingground/levelfresh.sh  credit-runner  levelfresh
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/levelfresh.json  credit-runner  levelfresh
 tools/provingground/scenarios/loadout-atk.json  credit-runner  arenagates
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-javelin
@@ -535,6 +545,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
+tools/provingground/scenarios/tiers.json  credit-runner  levelfresh
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/sweeps/README.md  credit-runner  sweepnight
