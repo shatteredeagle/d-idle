@@ -1243,6 +1243,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [backlog-verify-2026-11-29.md](probes/backlog-verify-2026-11-29.md): Backlog Verify backfill (card backlogstates, 2026-11-29) (status: current (one-off record of the Verify backfill; reader: the coordinator, who sets each card Done after its...)
 - [backlog-web-2026-11-29.md](probes/backlog-web-2026-11-29.md): Backlog.md web board on the NAS: back online (2026-11-29) (status: current. Design and deploy steps: `docs/process/backlog-board-nas.md` (deployed 2026-11-05). Tags: V...)
 - [barbarian-andariel-2026-12-05.md](probes/barbarian-andariel-2026-12-05.md): Barbarian Andariel from town: kit, builds and levels (card barbarianfull, 2026-12-05)
+- [barbarian-levers-2026-12-06.md](probes/barbarian-levers-2026-12-06.md): Barbarian Andariel levers 1 to 3 (card barbsmelevers, TASK-2472, 2026-12-06)
+- [barbarian-sme-review-2026-12-06.md](probes/barbarian-sme-review-2026-12-06.md): Barbarian Andariel: veteran review and five levers (card barbsme, 2026-12-06)
 - [barbshouts-buff-uptime-2026-12-04.md](probes/barbshouts-buff-uptime-2026-12-04.md): barbshouts: Barbarian buff uptime on the Mac lab, default table before and after (2026-12-04)
 
 `probes/baseline-runs/20261102/`
@@ -1252,6 +1254,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [belt-refill-2026-12-05.md](probes/belt-refill-2026-12-05.md): Belt refill and belt-first potion counting (card beltrefill 2400), 2026-12-05 (status: PARTIAL. Code and offline tests are done; the three-arm death check is only partly run because the Mac and...)
+- [beltgrade-2026-12-06.md](probes/beltgrade-2026-12-06.md): beltgrade: best healing grade in the belt (card beltgrade, 2026-12-06)
 - [boardorder-2026-11-20.md](probes/boardorder-2026-11-20.md): boardorder scenarios, builder long lane, 2026-11-20 (CHEATED setups: mechanics only)
 - [boardsm-progress-2026-11-21.md](probes/boardsm-progress-2026-11-21.md): Quest board state machine: migration progress (2026-11-21) (status: current. One line per merged card (design `docs/design/fable-review-2026-11-21/quest-board.md` section 5)....)
 - [boardsm-scenarios-2026-11-21.md](probes/boardsm-scenarios-2026-11-21.md): Quest board state machine scenarios, first live run (2026-11-21) (status: current. Tags: V verified (run id named), S secondary, U unverified. Host: the second worker host (16...)
@@ -1392,6 +1395,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [lab-night-results-2026-11-28c.md](probes/lab-night-results-2026-11-28c.md): Lab night results 2026-11-28, part c: head-of-main reruns (status: current (lab operator labops3, no task card; docs and scenario data, lab slots only, no live game)....)
 - [ladder-live-2026-11-29.md](probes/ladder-live-2026-11-29.md): Ladder rows in the real game.exe 1.14d, single player (live check for fidelity PR L1) (status: final 2026-11-29 (agent ladderlive). Tags: V verified live (how said), U unverified. Real game.exe under...)
 - [ledger-review-2026-11-28.md](probes/ledger-review-2026-11-28.md): Dark ledger review, 2026-11-28 (reviewer, branch agent/ledgerrev) (status: current. Read-only review of every open row in `data/darklaunch/*.json` at main `11261bcc9`. Question per...)
+- [levelfresh-2026-12-05.md](probes/levelfresh-2026-12-05.md): Fresh to clvl 18 leveling, farmSchedule off against on (card levelfresh) (status: PARTIAL (2026-12-06). Row `level.fresh-clvl18`, runner `tools/provingground/levelfresh.sh`. Tags: V = run...)
 - [live-feed-resume-2-2026-12-05.md](probes/live-feed-resume-2-2026-12-05.md): Live video resume, second look (2026-12-05)
 - [live-feed-resume-2026-12-05.md](probes/live-feed-resume-2026-12-05.md): Live video resume after a page switch (2026-12-05)
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
@@ -1479,6 +1483,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [postfix-soak1.md](probes/postfix-soak1.md): postfix-soak1: first soak on the fixed bot, Gate 1 shape (2026-10-31) (status: current. Read-only analysis of one finished hidden d2d soak (exit 0, 120 wall min, one injected d2d kill)....)
 - [postfix-soak2-analysis.md](probes/postfix-soak2-analysis.md): postfix-soak2 analysis: root causes of F1 to F6, the walking share and a ranked fix-card list (card... (status: current. Offline study of the finished Gate 1 soak 2 (postfix-soak2.md, origin/main 0b0bdb2, one seed, 2 h...)
 - [postfix-soak2.md](probes/postfix-soak2.md): postfix-soak2: Gate 1 of the d2d gate ladder on current main (2026-10-31) (status: current. One finished hidden d2d soak (exit 0, 120 wall min, one injected d2d kill), n=1 seed, not a...)
+- [potgrade-2026-12-06.md](probes/potgrade-2026-12-06.md): potgrade: in-fight belt refill and potion grade (card potgrade, 2026-12-06)
 - [potsupply-2026-12-06.md](probes/potsupply-2026-12-06.md): potsupply: pack potion drink window (card potsupply, 2026-12-06)
 - [provingground-act1more-2026-11-20.md](probes/provingground-act1more-2026-11-20.md): Act 1 boss scenarios: Blood Raven, Tools of the Trade, Andariel (card act1more, 2026-11-20) (status: current. Tags: V verified (named run or test), S secondary, U unverified. Every setup is CHEATED (level,...)
 - [provingground-act1next-2026-11-20.md](probes/provingground-act1next-2026-11-20.md): Act 1 inventory and the next two scenario parts (card act1next, 2026-11-20) (status: current. Tags: V verified (named run or test), S secondary, U unverified. Every scenario setup is CHEATED...)

@@ -37,6 +37,11 @@ type MarkRule struct {
 	Radius int  `json:"radius,omitempty"`
 	Range  int  `json:"range,omitempty"`
 	Self   bool `json:"self,omitempty"` // cast at the own feet
+	// MinNear and MaxLifePct gate a Self row as a crowd side action (card barbsme; idea from the Kolbot SoloPlay Barbarian
+	// attack rules, ours, no code copied): cast only with at least MinNear unmarked hostiles within Radius of the hero and,
+	// when MaxLifePct is set, only at or below that life percent. 0 = no gate (the old rule: any two in reach).
+	MinNear    int `json:"minNear,omitempty"`
+	MaxLifePct int `json:"maxLifePct,omitempty"`
 	// State is the monster state the mark sets when the skill table has none (0: unknown).
 	State int `json:"state,omitempty"`
 	// Source says where Radius, Range and State come from (V, S or U); required when one of them is set.
@@ -98,6 +103,10 @@ func validateMarks(ps []Profile) error {
 				return fmt.Errorf("%s: no name", where)
 			case !markWhen[r.When]:
 				return fmt.Errorf("%s (%s): unknown when %q", where, r.Name, r.When)
+			case r.MinNear < 0 || r.MaxLifePct < 0 || r.MaxLifePct > 100 || (r.MinNear > 0 && !r.Self):
+				return fmt.Errorf("%s (%s): minNear and maxLifePct are for self rows, maxLifePct 0 to 100", where, r.Name)
+			case (r.MinNear > 0 || r.MaxLifePct > 0) && r.Source == "":
+				return fmt.Errorf("%s (%s): minNear or maxLifePct set without a source tag", where, r.Name)
 			case r.Radius < 0 || r.Range < 0 || r.State < 0:
 				return fmt.Errorf("%s (%s): negative number", where, r.Name)
 			case (r.Radius > 0 || r.Range > 0 || r.State > 0) && r.Source == "":
@@ -231,6 +240,9 @@ func (f *Fighter) markChoose(p *d2.Player, rows []MarkRule, known map[string]Ski
 		if r.When == "" || !ok || (sp.Key == "" && p.RightSkill != sp.ID) || sp.Cost*2 > p.Mana {
 			continue
 		}
+		if r.MaxLifePct > 0 && pct(p.Life, p.MaxLife) > r.MaxLifePct {
+			continue
+		}
 		if c, ok := f.markTarget(p, rows, known, r, hs); ok {
 			c.row, c.sp = r, sp
 			return c, true
@@ -264,7 +276,7 @@ func (f *Fighter) markTarget(p *d2.Player, rows []MarkRule, known map[string]Ski
 		for _, o := range open {
 			elite = elite || (o.Boss || o.Elite) && dist(p.X, p.Y, o.Unit.X, o.Unit.Y) <= rad
 		}
-		if !worth || (n < 2 && !elite) {
+		if !worth || (n < 2 && !elite) || n < r.MinNear {
 			return markChoice{}, false
 		}
 		return markChoice{at: input.Point{X: p.X, Y: p.Y}, name: "self", covers: n}, true

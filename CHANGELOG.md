@@ -8,6 +8,12 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into 2476 <!--sg:agent/beltgrade-->
+- labwinleak: labwin.sh removes /tmp tarballs on every exit path (trap), card TASK-2470 <!--sg:agent/labwinleak-->
+- Merge branch 'main' into levelfresh <!--sg:agent/levelfresh3-->
+- potgrade: probe note card id <!--sg:agent/potgrade-->
+- barbsme: card boxes and result <!--sg:agent/barbsme-->
+- Merge branch 'main' into ownsrename <!--sg:agent/ownsrename-->
 - farmmana: measurement, probe note, card renumbered TASK-2466 <!--sg:agent/farmmana-->
 - potsupply: renumber card to TASK-2465 (2463 taken by cardfixdup) <!--sg:agent/potsupply-->
 - Merge remote-tracking branch 'origin/main' into agent/regress1 <!--sg:agent/regress1-->

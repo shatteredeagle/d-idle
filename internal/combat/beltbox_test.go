@@ -39,3 +39,17 @@ func TestBeltOfSeesEveryBox(t *testing.T) {
 		t.Fatalf("mixed column: %+v", m.Cols[1])
 	}
 }
+
+// Card beltgrade: the hotkey drinks the lowest box of a column, so a Light Healing behind a Minor one in the same column does
+// not make that column a Light Healing column. Class-free (BeltOf reads boxes), run for both emergency modes.
+func TestBeltColumnTierIsTheFrontPotion(t *testing.T) {
+	cat := testCatalog()
+	inv := &d2.Inventory{Items: []d2.Unit{potion(itHP1, 0), potion(itHP3, 4), potion(itHP3, 1)}}
+	b := BeltOf(inv, cat)
+	if b.Cols[0].Tier != 1 || b.Cols[1].Tier != 3 {
+		t.Fatalf("column tiers %d %d, want 1 3", b.Cols[0].Tier, b.Cols[1].Tier)
+	}
+	if col, ok := b.ColumnFor(PotionHealing, true); !ok || col != 1 {
+		t.Fatalf("best column %d %v, want 1 (the column whose front is the better grade)", col, ok)
+	}
+}

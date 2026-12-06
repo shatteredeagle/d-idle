@@ -1,0 +1,17 @@
+{
+ "beltgrade_barbarian": {
+  "key": "beltgrade",
+  "decided": "2026-12-06 (coordinator brief, card beltgrade)",
+  "registered_before_any_run": true,
+  "claim": "town.beltUpgradeMax 8 (new, swap weaker belt potions for a better pack grade) vs 0: Barbarian clvl 22 Andariel from town (kit auto, 2 Light Healing given to the pack by SETUP, Rogue merc, retreat on, belt hp1,hp1,mp1,mp1, 45 virtual minutes), kills and chickens of 8; Paladin clvl 18 sanity cell",
+  "arms": "A knob 0 and B default on seeds 2470-2477; A2 (A/A control, knob 0, same host) on 2478-2485; Paladin A and B on 2486-2493",
+  "seeds": {
+   "barb22_A": [2470, 2471, 2472, 2473, 2474, 2475, 2476, 2477],
+   "barb22_B": [2470, 2471, 2472, 2473, 2474, 2475, 2476, 2477],
+   "barb22_AA": [2478, 2479, 2480, 2481, 2482, 2483, 2484, 2485],
+   "pal18_A": [2486, 2487, 2488, 2489, 2490, 2491, 2492, 2493],
+   "pal18_B": [2486, 2487, 2488, 2489, 2490, 2491, 2492, 2493]
+  },
+  "judge": "runner boss_killed, chicken lines in the bot log, writes after start 0; setup CHEATED, mechanics only"
+ }
+}
