@@ -19,6 +19,7 @@ lane: next
 verified: U
 owns:
   - "internal/scenario/official.go"
+  - "cmd/d2scenario/official.go"
   - "internal/scenario/official_test.go"
   - "tools/provingground/scenarios/official.json"
   - "tools/provingground/scenarios/tiers.json"
