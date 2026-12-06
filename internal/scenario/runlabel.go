@@ -36,6 +36,17 @@ type RunBasis struct {
 	SeedRegistered bool `json:"seed_registered"`
 	TreeClean      bool `json:"tree_clean"`
 	OnMain         bool `json:"on_main"`
+	// Source is "git" (the runner asked git) or "mirror" (MIRROR_FACTS.json of a mirror without .git); Note says why a
+	// mirror basis is not clean (stale or edited facts, dirty or off-main dispatch).
+	Source string `json:"source,omitempty"`
+	Note   string `json:"note,omitempty"`
+}
+
+func (b *RunBasis) noteSuffix() string {
+	if b.Note == "" {
+		return ""
+	}
+	return ": " + b.Note
 }
 
 // KnobOn reads a tuning override as a switch: numbers other than 0 and true are on; absent returns def.
@@ -120,11 +131,11 @@ func RunLabelOf(r Result) (label, why string) {
 	case b == nil:
 		return un("seed register and tree state not recorded")
 	case !b.SeedRegistered:
-		return un("seed not registered (seed %d)", r.Seed)
+		return un("seed not registered (seed %d)%s", r.Seed, b.noteSuffix())
 	case !b.TreeClean || (r.Prov != nil && r.Prov.BotDirty):
-		return un("dirty tree")
+		return un("dirty tree%s", b.noteSuffix())
 	case !b.OnMain:
-		return un("commit is not on origin/main")
+		return un("commit is not on origin/main%s", b.noteSuffix())
 	}
 	if tag == SetupEquipped {
 		if GearTierOf(r.Tags) == "" && r.FromSave == "" {
