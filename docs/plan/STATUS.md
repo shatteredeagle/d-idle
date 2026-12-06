@@ -245,6 +245,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ac473ef48 12-06 05:43 `Merge agent/potgrade: potgrade: probe note card id` (potgrade)
 - 85de0a306 12-06 05:31 `Merge agent/barbsme: barbsme: card boxes and result` (barbsme)
 - 53aaacf66 12-06 04:21 `Merge agent/ownsrename: Merge branch 'main' into ownsrename` (ownsrename)
 - 81bc65ca4 12-06 04:19 `Merge branch 'main' into ownsrename` (-)
@@ -254,5 +255,4 @@
 - 413d66066 12-06 02:00 `Merge branch 'main' into potsupply` (-)
 - 5fd10f08d 12-06 01:34 `Merge agent/regress1: Merge remote-tracking branch 'origin/main' into agent/regress1` (regress1)
 - 35955f9ad 12-06 01:29 `Merge remote-tracking branch 'origin/main' into agent/regress1` (-)
-- 7d20a9701 12-06 01:14 `Merge agent/levelfresh2: levelfresh2: pass a 8 h ttl to the Mac runs` (levelfresh2)
 <!-- statusgen:end -->
