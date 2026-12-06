@@ -1,11 +1,11 @@
 ---
 id: TASK-3870
 title: 'mercchores: Act 1 merc never blocks progress, revive as a town chore'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-06T23:30:00Z'
-updated_date: '2026-12-06T23:30:00Z'
+updated_date: '2026-12-06T23:59:00Z'
 labels:
   - bot
   - feature
