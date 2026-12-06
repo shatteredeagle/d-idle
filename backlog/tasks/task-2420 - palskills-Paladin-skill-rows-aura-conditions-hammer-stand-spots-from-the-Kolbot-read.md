@@ -40,8 +40,10 @@ owns:
   - "docs/probes/palskills-2026-12.md"
 exclusive: []
 contracts: []
-result: "TODO"
-controls: "TODO"
+partial: true
+partial_reason: "arena not run: M4, M1 and the Windows lab refused every start (busy); commands in docs/probes/palskills-2026-12.md"
+result: "Offline only, not verified live. SkillRows (Holy Bolt undead filter, Smite no-walk, Blessed Hammer hold-off from dolls, Holy Shield worn-shield check, buff margin) ship ON on the Paladin profiles; Redemption mana and corpse conditions, travel Vigor and Cleansing are aura data on the zealer build only; hammer stand spots are wired but Stand is off on all four hammer profiles. Arena no-regression NOT run: the M4, the M1 and the Windows lab refused every start (busy) for the whole session and the worker host is outside its night window, so there are no kills-of-8 numbers; cells are registered, commands in docs/probes/palskills-2026-12.md. Vengeance driver and Redemption on shipped profiles left open."
+controls: "free: offline unit tests only, no run. 1 claim: none made about kills. 2 event: n/a. 3 hero: n/a. 4 gear: n/a. 5 seeds: registered, none drawn. 6 code: origin/main at branch point. 7 clock: n/a. 8 judge: go test. 9 can fail: tests assert the refusals. 10 rule: owner brief 2026-12-05."
 ---
 
 ## Description
@@ -52,10 +54,10 @@ Why: owner priority 2026-12-05, implement the research findings for the Paladin:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 SkillRows profile data: Holy Bolt undead-only filter, Smite no-walk, hold-off from exploding dolls for Blessed Hammer, Holy Shield worn-shield check, buff recast margin per row; tests on Paladin and a second class
-- [ ] #2 Aura conditions as data: Redemption by mana and corpse count, travel aura (Vigor), Cleansing while poisoned; round trip through the delivery slot
-- [ ] #3 Hammer stand spots wired into the fight behind a per-row Stand flag (ships off)
-- [ ] #4 Seeds registered before any run (data/seeds/heldout.d/palskills.json)
+- [x] #1 SkillRows profile data: Holy Bolt undead-only filter, Smite no-walk, hold-off from exploding dolls for Blessed Hammer, Holy Shield worn-shield check, buff recast margin per row; tests on Paladin and a second class
+- [x] #2 Aura conditions as data: Redemption by mana and corpse count, travel aura (Vigor), Cleansing while poisoned; round trip through the delivery slot
+- [x] #3 Hammer stand spots wired into the fight behind a per-row Stand flag (ships off)
+- [x] #4 Seeds registered before any run (data/seeds/heldout.d/palskills.json)
 - [ ] #5 Arena no-regression: Paladin clvl 16 and 18 Andariel, 8 seeds per arm, A/A at 18, writes after start 0
 - [ ] #6 Vengeance driver from none after a Proving Ground row
 <!-- AC:END -->
