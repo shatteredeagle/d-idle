@@ -11,4 +11,9 @@ Tests: `internal/leveler` TestGearScoreEquipTwoClasses (Paladin and Sorceress, k
 ## Measurement (rows level.fresh-andariel-a and -b, seeds 2600 to 2605, data/seeds/heldout.d/slgear.json)
 Arm A: default Paladin table, default equip. Arm B: `trigger.build sololeveling_paladin_start` plus `leveler.gearScore 1`. Fresh earned hero, kit earned, zero setup writes, Mac lab m4 (`tools/labmac.sh`), the run stops 90 game seconds after the Andariel kill or at 4000 virtual minutes (RED, censored). Read per-run bot logs with `tools/provingground/levelfresh.sh report DIR...`.
 
-Results: (filled in below when the runs finish)
+Lessons so far (2026-12-06):
+- First attempt (jobs 20261206-102552-2c3f61-245a7f arm A, 20261206-111536-709c0-f6946b arm B, seed 2600) used `tap_quest act1_done`, which the board keeps locked until Sisters to the Slaughter; the hero farmed to clvl 20 (A: clvl 19 at game minute about 1250, B: clvl 20 about 1450, 0 deaths) and never started Blood Raven or Andariel. Both cancelled at about 13:05 EST. Fixed by tapping the Act 1 quests in board order (`tap_quest` comma list).
+- `labrun` runs one job per mirrored tree: each concurrent run needs its own worktree (A and B of one seed need two).
+- Relaunched with the fix: arm A job 20261206-130258-15146c-f330f8 (m4, started 13:03 EST), arm B job 20261206-133218-1759e0-5a395e (m4, started 13:32 EST), seed 2600. Seeds 2601 to 2605 not launched (m4 slots shared with other agents, 5 of 4 at times).
+
+Results: (filled in below when the runs finish; fetch with `tools/labmac.sh fetch JOB`)
