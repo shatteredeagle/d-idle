@@ -12,7 +12,7 @@ import mon_ais as M
 import mon_ais_act1 as A
 
 ACT4 = ["VileMother", "FingerMage", "Regurgitator", "DoomKnight", "AbyssKnight", "OblivionKnight", "Megademon", "SandLeaper",
-        "WillOWisp", "BatDemon", "SandMaggot", "PinHead", "Izual", "Diablo", "Smith", "Minion", "VileDog", "MaggotEgg", "MaggotLarva"]
+        "WillOWisp", "BatDemon", "SandMaggot", "PinHead", "Izual", "Diablo", "Smith", "Minion", "VileDog", "MaggotEgg", "MaggotLarva", "TrappedSoul", "HellMeteor"]
 
 
 def setup(rng, ai):
