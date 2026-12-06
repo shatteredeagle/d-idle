@@ -32,7 +32,7 @@ type RunBasis struct {
 	// items with the scored comparison of internal/gearscore (leveler.gearScore).
 	GearDecisions bool `json:"gear_decisions"`
 	GearScore     bool `json:"gear_score"`
-	// SeedRegistered: the seed is in data/seeds (any block's seeds, or the held-out range).
+	// SeedRegistered: the seed is listed in a block of data/seeds (heldout.json, heldout.d); the range alone does not count.
 	SeedRegistered bool `json:"seed_registered"`
 	TreeClean      bool `json:"tree_clean"`
 	OnMain         bool `json:"on_main"`
@@ -57,29 +57,34 @@ func KnobOn(k map[string]any, key string, def bool) bool {
 	return def
 }
 
-// SeedRegistered reports whether a seed is in the register file (bytes of data/seeds/heldout.json merged with heldout.d):
-// the held-out range, any block's `seeds` list or a spent per_seed key. Exploratory seeds that no block names are not
-// registered (seed 13 and the pre-decision seeds).
+// SeedRegistered reports whether a seed is listed in the register file (bytes of data/seeds/heldout.json merged with
+// heldout.d): any block's `seeds` list. The numeric range (HeldOutFrom) does NOT register a seed here (owner decision
+// 2026-12-06): an unlisted four-digit seed is Unverified. Exploratory seeds that no block names are not registered
+// either (seed 13 and the pre-decision seeds). Without register bytes nothing is registered. This is independent of the
+// OFFICIAL axis, which keeps its own range rule (SeedRegisterOf).
 func SeedRegistered(register []byte, seed int64) bool {
-	if SeedRegisterOf(register, seed) != SeedExploratory {
-		return true
-	}
-	var f map[string]json.RawMessage
+	var f any
 	if len(register) == 0 || json.Unmarshal(register, &f) != nil {
 		return false
 	}
-	for _, raw := range f {
-		var l []int64
-		var o struct {
-			Seeds []int64 `json:"seeds"`
+	return seedListed(f, false, float64(seed))
+}
+
+// seedListed walks the register: under any `seeds` key every number, at any depth, is a registered seed (blocks list them
+// as a flat list or as named lists per class and arm). The `results` records are not registers and are skipped.
+func seedListed(v any, inSeeds bool, seed float64) bool {
+	switch x := v.(type) {
+	case float64:
+		return inSeeds && x == seed
+	case []any:
+		for _, e := range x {
+			if seedListed(e, inSeeds, seed) {
+				return true
+			}
 		}
-		if json.Unmarshal(raw, &l) == nil {
-			o.Seeds = l
-		} else if json.Unmarshal(raw, &o) != nil {
-			continue
-		}
-		for _, s := range o.Seeds {
-			if s == seed {
+	case map[string]any:
+		for k, e := range x {
+			if k != "results" && seedListed(e, inSeeds || k == "seeds", seed) {
 				return true
 			}
 		}
@@ -115,7 +120,7 @@ func RunLabelOf(r Result) (label, why string) {
 	case b == nil:
 		return un("seed register and tree state not recorded")
 	case !b.SeedRegistered:
-		return un("seed %d is not registered", r.Seed)
+		return un("seed not registered (seed %d)", r.Seed)
 	case !b.TreeClean || (r.Prov != nil && r.Prov.BotDirty):
 		return un("dirty tree")
 	case !b.OnMain:

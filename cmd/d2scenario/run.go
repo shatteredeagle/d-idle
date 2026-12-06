@@ -1500,10 +1500,16 @@ func runBasis(s scenario.Scenario, r scenario.Run, dir string) *scenario.RunBasi
 	}
 	knobs = envKnobs(knobs, os.Getenv("D2SCEN_KNOBS"))
 	st := gitRepoState(dir)
+	// The register is read from the checkout the runner runs in (git root of dir), so a lab host with a real checkout
+	// finds it; with no git root there are no register bytes and the run is Unverified (it is not clean either).
+	var reg []byte
+	if st.Root != "" {
+		reg = scenario.ReadHeldOut(st.Root)
+	}
 	return &scenario.RunBasis{
 		GearDecisions:  scenario.KnobOn(knobs, scenario.KnobGearDecisions, true),
 		GearScore:      scenario.KnobOn(knobs, scenario.KnobGearScore, false),
-		SeedRegistered: scenario.SeedRegistered(scenario.ReadHeldOut(st.Root), r.Seed),
+		SeedRegistered: scenario.SeedRegistered(reg, r.Seed),
 		TreeClean:      st.Root != "" && len(st.Dirty) == 0,
 		OnMain:         st.OnMain,
 	}
