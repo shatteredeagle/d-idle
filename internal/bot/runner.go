@@ -344,6 +344,7 @@ type loopState struct {
 	rogueClaimUntil time.Time      // no free Rogue claim before this (rogueClaimStep)
 	respec          respecState    // the free Akara respec chore (respec.go)
 	beltFillNext    time.Time      // no belt fill attempt before this
+	beltFillStuck   atomic.Bool    // the last belt fill moved nothing although the pack held beltable potions (packIsStock)
 	diffBan         map[string]time.Time
 	forceTrip       bool
 	refusal         refusalState      // the last typed refusal (outcome.go)

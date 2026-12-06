@@ -35,9 +35,9 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 330 | 124 | 10 | 5 | 89 | 0 | 102 | 38% | 2026-12-05 | 222 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| m-10 Backlog and merge tooling | 30 | 25 | 0 | 0 | 5 | 0 | 0 | 83% | 2026-12-06 | 0 | - |
+| (none) no milestone | 331 | 124 | 11 | 5 | 89 | 0 | 102 | 37% | 2026-12-05 | 224 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
 | m-6 Combat loadout | 57 | 33 | 2 | 1 | 4 | 0 | 17 | 58% | 2026-12-05 | 69 | TASK-1714 necroarena, TASK-1658 sorcstatic, TASK-1661 respecdriver |
-| m-10 Backlog and merge tooling | 29 | 25 | 0 | 0 | 4 | 0 | 0 | 86% | 2026-12-05 | 0 | - |
 | m-14 Proving Ground and lab | 119 | 111 | 2 | 0 | 4 | 0 | 0 | 93% | 2026-12-05 | 8 | TASK-1632 sweepnight, TASK-2300 kolbotlane2 |
 | m-15 Town and economy | 63 | 49 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-05 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 115 | 107 | 1 | 0 | 4 | 0 | 2 | 93% | 2026-12-05 | 8 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-1594 cainfix4 |
