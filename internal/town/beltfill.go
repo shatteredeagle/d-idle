@@ -91,7 +91,7 @@ func (t *Town) beltFillCandidates(s *d2.Snapshot) []d2.Unit {
 
 // NeedsBeltFill is the pure check: the pack holds potions the belt has room and plan for.
 func (t *Town) NeedsBeltFill(s *d2.Snapshot) bool {
-	if len(t.beltFillCandidates(s)) > 0 {
+	if len(t.beltFillCandidates(s)) > 0 || len(t.beltUpgrade(s)) > 0 {
 		return true
 	}
 	_, _, _, repair := t.beltRepair(s) // BELTFIX: a belt with no column for a planned kind (docs/beltfix.md)
@@ -137,7 +137,7 @@ func (t *Town) fillBelt(ctx context.Context) (BeltFillReport, error) {
 	rep.Before = belt.Read(t.e.Data, s.Inventory)
 	rep.After = rep.Before
 	_, _, _, repair := t.beltRepair(s)
-	if len(cand) == 0 && !repair {
+	if len(cand) == 0 && !repair && len(t.beltUpgrade(s)) == 0 {
 		return rep, nil
 	}
 	s, err = t.h.OpenInventory(ctx)
@@ -151,6 +151,12 @@ func (t *Town) fillBelt(ctx context.Context) (BeltFillReport, error) {
 	}
 	if repair {
 		t.repairBelt(ctx, lay, &rep)
+		if s, err = t.current(); err != nil {
+			return rep, err
+		}
+	}
+	if up := t.beltUpgrade(s); len(up) > 0 {
+		t.upgradeBelt(ctx, lay, up, &rep)
 		if s, err = t.current(); err != nil {
 			return rep, err
 		}
