@@ -1,7 +1,7 @@
 ---
 id: TASK-2472
 title: 'barbsmelevers: portal-first crowd rule and Howl crowd row for the Barbarian (levers 1 to 3 of the SME review)'
-status: In Progress
+status: Queued
 assignee:
   - live-agent
 created_date: '2026-12-06T13:00:00Z'
@@ -35,6 +35,7 @@ owns:
   - "docs/probes/barbarian-levers-2026-12-06.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-06 13:38'
 ---
 
 ## Description
