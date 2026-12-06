@@ -43,3 +43,17 @@ func TestGateChoresStepRunsForCasterMana(t *testing.T) {
 		}
 	}
 }
+
+// The plain chores step (the one a road guard inserts) also runs for a caster short of mana, and not for a Paladin.
+func TestChoresStepRunsForCasterMana(t *testing.T) {
+	for _, c := range []struct {
+		caster bool
+		mana   int
+		want   bool
+	}{{true, 0, true}, {true, RouteKitMana, false}, {false, 0, false}} {
+		w := World{Potions: 8, Gold: 500, ManaPotions: c.mana, Caster: c.caster, InTown: true}
+		if need, _ := StepChores("x").Need(w); need != c.want {
+			t.Errorf("caster=%v mana=%d: need = %v, want %v", c.caster, c.mana, need, c.want)
+		}
+	}
+}

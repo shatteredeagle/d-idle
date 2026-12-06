@@ -17,10 +17,14 @@ branch: agent/farmmana
 lane: next
 verified: U
 owns:
+  - "internal/task/steps.go"
   - "internal/task/gate.go"
   - "internal/task/gatechores_test.go"
   - "data/seeds/heldout.d/farmmana.json"
   - "docs/probes/farmmana-2026-12-06.md"
+result: "gate chores step now runs for a caster short of the gate mana potions (unit test, Sorceress and Necromancer vs Paladin). NOT verified live: the 12-seed arm run was refused by every lab, see docs/probes/farmmana-2026-12-06.md; no kill counts claimed."
+partial: true
+partial_reason: "arena run pending, labs busy"
 exclusive: []
 contracts: []
 ---
@@ -33,6 +37,6 @@ Why: the farm band spends a caster's mana potions and the gate's chores step onl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 gate chores step runs for a caster short of mana potions (two classes tested)
+- [x] #1 gate chores step runs for a caster short of mana potions (two classes tested)
 - [ ] #2 12-seed arena run fixed vs farmSchedule=0, same host, writes after start 0
 <!-- AC:END -->
