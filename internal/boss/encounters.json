@@ -23,7 +23,9 @@
       "pullHoldMs": 3000,
       "pullHoldRadius": 30,
       "preAntidotes": 1,
-      "carryAntidotes": 4
+      "carryAntidotes": 4,
+      "mercAntidotes": 4,
+      "restockVisit": true
     },
     {
       "boss": "Andariel",
@@ -49,7 +51,9 @@
       "pullHoldMs": 3000,
       "pullHoldRadius": 30,
       "preAntidotes": 1,
-      "carryAntidotes": 4
+      "carryAntidotes": 4,
+      "mercAntidotes": 4,
+      "restockVisit": true
     },
     {
       "boss": "Andariel",
@@ -68,7 +72,9 @@
       "pullHoldMs": 3000,
       "pullHoldRadius": 30,
       "preAntidotes": 1,
-      "carryAntidotes": 4
+      "carryAntidotes": 4,
+      "mercAntidotes": 4,
+      "restockVisit": true
     },
     {
       "boss": "Andariel",
@@ -92,7 +98,9 @@
       "clearSliceMs": 2000,
       "maxTopUps": 3,
       "preAntidotes": 1,
-      "carryAntidotes": 4
+      "carryAntidotes": 4,
+      "mercAntidotes": 4,
+      "restockVisit": true
     },
     {
       "boss": "Duriel",

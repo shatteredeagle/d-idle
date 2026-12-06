@@ -125,3 +125,29 @@ func (f *Fighter) mercPotion(snap *d2.Snapshot, hs []Target) bool {
 }
 
 func castBlockedBool(in SafetyInput) bool { b, _ := in.castBlocked(); return b }
+
+// GiveMercAntidotes hands the merc up to n antidotes from the belt (card mercantidote), one verb per potion with the same gap as
+// the healing potion. It reports how many went; an input without the semantic verb gives none (logged once a minute elsewhere).
+func (f *Fighter) GiveMercAntidotes(n int) int {
+	sem, ok := input.AsSemantic(f.e.In)
+	if !ok || f.e.Snapshot == nil {
+		return 0
+	}
+	gave := 0
+	for ; gave < n; gave++ {
+		snap, err := f.e.Snapshot()
+		if err != nil || snap.Player == nil {
+			break
+		}
+		col, ok := BeltOf(snap.Inventory, f.cat).ColumnFor(PotionAntidote, false)
+		if !ok {
+			break
+		}
+		if err := sem.Belt(col, true); err != nil {
+			f.log().Info(fmt.Sprintf("%santidote failed col=%d err=%v", merc.Prefix, col+1, err))
+			break
+		}
+		f.log().Info(fmt.Sprintf("%sgave antidote col=%d", merc.Prefix, col+1))
+	}
+	return gave
+}

@@ -42,6 +42,9 @@ type Opts struct {
 	// PullHold (knob boss.pullHold, default on) runs the row's short hold at the stage point before the boss is looked for
 	// (Encounter.PullHoldMs); it needs the staging portal open and Behaviour on.
 	PullHold bool
+	// Restock (knob boss.restockVisit, default on) runs the row's one restock visit at the arrival portal (Encounter.RestockVisit, card
+	// stageonce); MercShare (knob boss.mercShare, default on) adds the merc's antidote share to the stock and feeds it (card mercantidote).
+	Restock, MercShare bool
 }
 
 func (o Opts) canTeleport() bool {
@@ -158,6 +161,9 @@ func (r *runner) run(ctx context.Context) error {
 		if err := r.stageUp(ctx); err != nil {
 			return err
 		}
+		if err := r.restockVisit(ctx); err != nil {
+			return err
+		}
 		if err := r.topUp(ctx); err != nil {
 			return err
 		}
@@ -169,6 +175,9 @@ func (r *runner) run(ctx context.Context) error {
 			return err
 		}
 		if err := r.stageUp(ctx); err != nil {
+			return err
+		}
+		if err := r.restockVisit(ctx); err != nil {
 			return err
 		}
 	}

@@ -25,6 +25,11 @@ type stageKit struct {
 	// here reads the level the hero stands in and the antidotes it holds (belt and pack).
 	here func() (area, antidotes int, err error)
 
+	// want, if set, is the antidote stock the row asks for now (boss.StockFor with the merc state); the trip refills to the larger.
+	want func() int
+	// feed hands the merc n antidotes from the belt (nil: the merc is not fed).
+	feed func(ctx context.Context, n int) error
+
 	area, antidotes int // taken when the portal was opened: the trip returns there and refills to it
 }
 
@@ -41,6 +46,28 @@ func (g *bossGame) stageKitOf() *stageKit {
 			return s.Player.Area, g.f.AntidotesHeld(s), nil
 		}
 	}
+	if g.stage.want == nil {
+		g.stage.want = func() int {
+			s, err := g.e.Snapshot()
+			if err != nil || s.Player == nil || g.e.Tune.Boss.MercShare == 0 {
+				return 0
+			}
+			v := g.viewOf(s)
+			stock, _, ok := boss.StockFor(boss.NameAndariel, boss.Hero{Class: v.Class, Melee: v.Melee}, v.MercAlive)
+			if !ok {
+				return 0
+			}
+			return stock
+		}
+	}
+	if g.stage.feed == nil {
+		g.stage.feed = func(ctx context.Context, n int) error {
+			if g.f.GiveMercAntidotes(n) == 0 {
+				return fmt.Errorf("boss stage: merc not fed (no antidote or no verb)")
+			}
+			return nil
+		}
+	}
 	return g.stage
 }
 
@@ -50,7 +77,10 @@ type stagedActs struct {
 	k *stageKit
 }
 
-var _ boss.Stager = stagedActs{}
+var (
+	_ boss.Stager     = stagedActs{}
+	_ boss.MercFeeder = stagedActs{}
+)
 
 // OpenPortal casts the portal and notes the level and the antidote kit to restore.
 func (a stagedActs) OpenPortal(ctx context.Context) error {
@@ -75,7 +105,11 @@ func (a stagedActs) PortalTrip(ctx context.Context) error {
 	if err := a.k.town.ToTown(ctx); err != nil {
 		return fmt.Errorf("boss stage trip: to town: %w", err)
 	}
-	rep, err := a.k.town.Chores(ctx, bot.ChorePlan{Reason: "boss stage retreat", Heal: true, Potions: true, Antidotes: a.k.antidotes})
+	want := a.k.antidotes
+	if a.k.want != nil {
+		want = max(want, a.k.want()) // the row's carry count plus the merc share (cards stageonce, mercantidote)
+	}
+	rep, err := a.k.town.Chores(ctx, bot.ChorePlan{Reason: "boss stage retreat", Heal: true, Potions: true, Antidotes: want})
 	if err != nil {
 		a.g.e.Log.Warn("boss stage trip: chores", "err", err, "skipped", rep.Skipped)
 	}
@@ -86,4 +120,12 @@ func (a stagedActs) PortalTrip(ctx context.Context) error {
 		return fmt.Errorf("boss stage trip: back to level %d: %w", a.k.area, err)
 	}
 	return nil
+}
+
+// FeedMerc hands the merc its antidote share after the restock visit (card mercantidote). No feeder, no error.
+func (a stagedActs) FeedMerc(ctx context.Context, n int) error {
+	if a.k.feed == nil || n <= 0 {
+		return nil
+	}
+	return a.k.feed(ctx, n)
 }
