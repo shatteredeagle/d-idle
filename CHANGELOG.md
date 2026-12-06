@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into slbuilds <!--sg:agent/slbuilds-->
+- slgear: tiers for the two new rows <!--sg:agent/slgear-->
+- solidstatus: status table, fresh Paladin 11/12 and Sorceress 12/12 on main, card TASK-2641 <!--sg:agent/solidstatus-->
 - Merge branch 'main' into amazonfull <!--sg:agent/amazon-->
 - Merge branch 'main' into launchstopfix <!--sg:agent/launchstopfix-->
 - Merge branch 'main' into 2476 <!--sg:agent/beltgrade-->

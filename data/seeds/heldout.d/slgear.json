@@ -1,0 +1,11 @@
+{
+ "slgear_paladin_andariel": {
+  "key": "slgear",
+  "decided": "2026-12-06 (coordinator brief, card slgear)",
+  "registered_before_any_run": true,
+  "claim": "Fresh earned Paladin to a killed Andariel: default build and equip (A) against sololeveling_paladin_start with leveler.gearScore 1 (B); zero setup writes",
+  "arms": "A and B on the same seeds, same host",
+  "seeds": {"A": [2600, 2601, 2602, 2603, 2604, 2605], "B": [2600, 2601, 2602, 2603, 2604, 2605]},
+  "judge": "runner boss_killed, chicken lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}
