@@ -243,6 +243,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5fd10f08d 12-06 01:34 `Merge agent/regress1: Merge remote-tracking branch 'origin/main' into agent/regress1` (regress1)
+- 35955f9ad 12-06 01:29 `Merge remote-tracking branch 'origin/main' into agent/regress1` (-)
 - 7d20a9701 12-06 01:14 `Merge agent/levelfresh2: levelfresh2: pass a 8 h ttl to the Mac runs` (levelfresh2)
 - 378a1247d 12-06 00:46 `Merge agent/cardfixdup: Merge branch 'main' into cardfixdup` (cardfixdup)
 - 941dfc0af 12-06 00:44 `Merge branch 'main' into cardfixdup` (-)
@@ -251,6 +253,4 @@
 - 033c7e67b 12-06 00:34 `Merge agent/palholy: Merge branch 'main' into palholy` (palholy)
 - 3fea8047e 12-06 00:32 `Merge branch 'main' into palholy` (-)
 - a86fd9dc0 12-06 00:31 `Merge agent/uiwire: UI inspiration wireframe page (Kolbot, SoloPlay, SoloLeveling, Koolo) under docs/design` (uiwire)
-- b77fc678e 12-06 00:28 `Merge remote-tracking branch 'origin/main' into agent/palholy` (-)
-- 317be36db 12-05 23:39 `Merge agent/levelfresh: Merge branch 'main' into levelfresh` (levelfresh)
 <!-- statusgen:end -->

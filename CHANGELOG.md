@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge remote-tracking branch 'origin/main' into agent/regress1 <!--sg:agent/regress1-->
 - levelfresh2: pass a 8 h ttl to the Mac runs <!--sg:agent/levelfresh2-->
 - Merge branch 'main' into cardfixdup <!--sg:agent/cardfixdup-->
 - Merge branch 'main' into palholy <!--sg:agent/palholy-->
