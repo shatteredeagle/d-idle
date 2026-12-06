@@ -95,7 +95,7 @@
      "boss.retreat": 1
     },
     "driver": "board-taps",
-    "tap_quest": "act1_done"
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter"
    },
    "budget": {
     "virtual_min": 4000,
@@ -104,7 +104,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards).",
+   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards). Fix 2026-12-06: tap_quest was act1_done, which is locked until Sisters to the Slaughter, so the first live runs (jobs 20261206-102552-2c3f61-245a7f and 20261206-111536-709c0-f6946b) farmed at clvl 20 and never started Blood Raven or Andariel; the tapper now taps the Act 1 quests in board order.",
    "assert": [
     {
      "kind": "no_writes"
@@ -155,7 +155,7 @@
      "leveler.gearScore": 1
     },
     "driver": "board-taps",
-    "tap_quest": "act1_done",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
     "build": "sololeveling_paladin_start"
    },
    "budget": {
@@ -165,7 +165,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards).",
+   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards). Fix 2026-12-06: tap_quest was act1_done, which is locked until Sisters to the Slaughter, so the first live runs (jobs 20261206-102552-2c3f61-245a7f and 20261206-111536-709c0-f6946b) farmed at clvl 20 and never started Blood Raven or Andariel; the tapper now taps the Act 1 quests in board order.",
    "assert": [
     {
      "kind": "no_writes"
