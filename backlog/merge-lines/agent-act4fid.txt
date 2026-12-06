@@ -1,0 +1,3 @@
+BACKLOG: act4fid: Act 4 Normal monster fidelity vs game.exe (20 chart rows: 4 MATCH, 1 DEVIATES Diablo think, 15 UNTESTED), docs/research/act4-monster-fidelity-2026-12-06.md
+INDEX: docs/research/act4-monster-fidelity-2026-12-06.md: Act 4 Normal monster fidelity, game.exe 1.14d vs d2d, per-family chart (card act4fid)
+CHANGELOG: Act 4 Normal monster fidelity audit: 6,124 real units 0 differ, 60,000 think cases 0 differ except Diablo (72 of 3,000), animation rate 71,535 cases 0 differ; skill outcomes and missiles still untested (docs/research/act4-monster-fidelity-2026-12-06.md)
