@@ -509,7 +509,7 @@ func (f *Fighter) necroTick(ctx context.Context, snap *d2.Snapshot) (bool, error
 func (f *Fighter) buffDue(p *d2.Player, sp SkillSpec) bool {
 	f.necro.init()
 	at, seen := f.buffAt[sp.ID]
-	limit, timed := f.buffLimit(sp)
+	limit, timed := f.buffLimitFor(p, sp)
 	if st, ok := buffStates[sp.Name]; ok {
 		if p.States.Has(st) {
 			f.necro.learned[st] = true
@@ -526,6 +526,11 @@ func (f *Fighter) buffDue(p *d2.Player, sp SkillSpec) bool {
 // duration at its current level (Skills.txt auralencalc, 25 frames per second) minus BuffMarginSec is shorter. timed
 // says that a real duration is known.
 func (f *Fighter) buffLimit(sp SkillSpec) (limit time.Duration, timed bool) {
+	return f.buffLimitM(sp, f.tune().BuffMarginSec)
+}
+
+// buffLimitM is buffLimit with an explicit margin in seconds.
+func (f *Fighter) buffLimitM(sp SkillSpec, marginSec int) (limit time.Duration, timed bool) {
 	limit = time.Duration(f.tune().BuffRecastSec) * time.Second
 	if f.cat == nil {
 		return limit, false
@@ -538,6 +543,6 @@ func (f *Fighter) buffLimit(sp SkillSpec) (limit time.Duration, timed bool) {
 	if !ok {
 		return limit, false
 	}
-	real := time.Duration(frames)*40*time.Millisecond - time.Duration(f.tune().BuffMarginSec)*time.Second
+	real := time.Duration(frames)*40*time.Millisecond - time.Duration(marginSec)*time.Second
 	return min(limit, max(real, 4*time.Second)), true
 }

@@ -22,7 +22,8 @@ func (p *Profile) Rotation(clvl int, known func(string) bool) delivery.Rotation 
 			continue
 		}
 		r.Slots = append(r.Slots, delivery.Slot{Skill: a.Name, Role: delivery.RoleAura,
-			When: delivery.When{HeroLifeBelowPct: a.RestLifePct, FightHeroLifeBelowPct: a.FightLifePct, FightMaxPotions: a.MaxPotions, CrowdKnob: a.NeedsCrowd, TargetNotImmuneTo: a.Elem}})
+			When: delivery.When{HeroLifeBelowPct: a.RestLifePct, FightHeroLifeBelowPct: a.FightLifePct, FightMaxPotions: a.MaxPotions, CrowdKnob: a.NeedsCrowd, TargetNotImmuneTo: a.Elem,
+				HeroManaBelowPct: a.RestManaPct, MinCorpses: a.MinCorpses, Travel: a.Travel, WhenPoisoned: a.WhenPoisoned}})
 	}
 	return r
 }
@@ -31,7 +32,8 @@ func (p *Profile) Rotation(clvl int, known func(string) bool) delivery.Rotation 
 func auraPrefs(r delivery.Rotation) []AuraPref {
 	var out []AuraPref
 	for _, s := range r.Of(delivery.RoleAura) {
-		out = append(out, AuraPref{Name: s.Skill, Elem: s.When.TargetNotImmuneTo, RestLifePct: s.When.HeroLifeBelowPct, FightLifePct: s.When.FightHeroLifeBelowPct, MaxPotions: s.When.FightMaxPotions, NeedsCrowd: s.When.CrowdKnob})
+		out = append(out, AuraPref{Name: s.Skill, Elem: s.When.TargetNotImmuneTo, RestLifePct: s.When.HeroLifeBelowPct, FightLifePct: s.When.FightHeroLifeBelowPct, MaxPotions: s.When.FightMaxPotions, NeedsCrowd: s.When.CrowdKnob,
+			RestManaPct: s.When.HeroManaBelowPct, MinCorpses: s.When.MinCorpses, Travel: s.When.Travel, WhenPoisoned: s.When.WhenPoisoned})
 	}
 	return out
 }

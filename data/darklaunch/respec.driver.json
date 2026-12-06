@@ -6,6 +6,11 @@
  "enable_criteria": "go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go",
  "owner": "coordinator",
  "review_by": "2026-12-07",
- "flip_plan": {"instance": "doofer", "bundle": "respec", "window": "2h"},
- "status": "dark"
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "respec",
+  "window": "2h"
+ },
+ "status": "by_design",
+ "note": "2026-12-05: status by_design (owner-gated, no review date): owner gates the respec driver (verb identical to Akara's; owner go only)."
 }
