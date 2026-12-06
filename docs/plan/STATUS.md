@@ -167,6 +167,7 @@
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | slgear | queued | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/score.go`<br>`internal/leveler/shop.go`<br>`internal/env/tuning_leveler.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/levelfresh.sh`<br>`data/seeds/heldout.d/slgear.json`<br>`docs/gear-score-equip.md`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
+| barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | testerpack | proposed | - | `tools/tester-pack.sh`<br>`docs/tester-guide.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
@@ -247,14 +248,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 180e51b9e 12-06 10:55 `Merge agent/act3fid: Merge branch 'main' into act3fid` (act3fid)
+- 473342392 12-06 10:54 `Merge branch 'main' into act3fid` (-)
+- 6528d935c 12-06 10:53 `Merge agent/barbsmefin: Merge branch 'main' into barbsmefin` (barbsmefin)
+- fad3e9685 12-06 10:51 `Merge branch 'main' into barbsmefin` (-)
 - 1ffeeb54d 12-06 10:49 `Merge agent/officialtown: Merge branch 'main' into officialtown` (officialtown)
 - 2f24440df 12-06 10:48 `Merge branch 'main' into officialtown` (-)
 - 714e762c0 12-06 10:42 `Merge agent/slbuilds: Merge branch 'main' into slbuilds` (slbuilds)
 - 85528f837 12-06 10:40 `Merge branch 'main' into slbuilds` (-)
 - d20631509 12-06 10:39 `Merge agent/slgear: slgear: tiers for the two new rows` (slgear)
 - 11a8681c6 12-06 10:35 `Merge origin/main into agent/slbuilds` (-)
-- 6d861ff4a 12-06 10:35 `Merge origin/main into slgear` (-)
-- b9c24c5e7 12-06 10:28 `Merge agent/solidstatus: solidstatus: status table, fresh Paladin 11/12 and Sorceress 12/12 on main, card TASK-2641` (solidstatus)
-- f18a1769d 12-06 09:18 `Merge agent/amazon: Merge branch 'main' into amazonfull` (amazon)
-- af07ca7cf 12-06 09:17 `Merge branch 'main' into amazonfull` (-)
 <!-- statusgen:end -->
