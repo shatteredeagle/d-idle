@@ -113,6 +113,47 @@
           4223
         ]
       }
+    },
+    "bisect": {
+      "registered_before_any_run": true,
+      "decided": "2026-12-05 after the Sorceress cell dropped (new 5 of 12 against base 10 of 11): 7 new-arm seeds never started the boss run (route guard: 2 mana potions < 3)",
+      "claim": "the commit that introduced the Sorceress never-start class lies between base 8ca7f71d3 and tip 362bf25a2",
+      "seeds": {
+        "ctl_tip_on_mac": [
+          4330,
+          4331,
+          4332,
+          4333,
+          4334,
+          4335
+        ],
+        "c1_3fa3f6e5b_stalls": [
+          4300,
+          4301,
+          4302,
+          4303,
+          4304,
+          4305
+        ],
+        "c2_e59bce170_andystage": [
+          4310,
+          4311,
+          4312,
+          4313,
+          4314,
+          4315
+        ],
+        "c3_929886289_sorcopener": [
+          4320,
+          4321,
+          4322,
+          4323,
+          4324,
+          4325
+        ]
+      },
+      "cell": "Sorceress clvl 18, same flags as the main cell, Mac hosts only (one engine build)",
+      "rule": "a step is bad when 2 or more of its 6 seeds never start the boss run (end timeout, no boss attempt); good when 0; 1 is extended by 6 fresh seeds"
     }
   }
 }
