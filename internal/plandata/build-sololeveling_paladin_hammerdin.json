@@ -1,0 +1,404 @@
+{
+ "build": "sololeveling_paladin_hammerdin",
+ "selector": "sololeveling_paladin_hammerdin",
+ "class": "paladin",
+ "combat": "hammerdin",
+ "mana_heavy": false,
+ "tier": "experimental",
+ "unproven": true,
+ "schema": "per-clvl allocation, same shape as build-paladin-normal30-v2.json (leveler.ParseBuild). Quest points use the same clvl rows as the class's own default table (den_of_evil 5, radament, izual) so only the order differs.",
+ "note": "OPT-IN VARIANT, never a default (card slbuilds, owner request 2026-12-06: every SoloLeveling build selectable). Blessed Hammer with Concentration, Blessed Aim and Vigor; also their Leveling phase after the clvl 19 respec (the two files hold the same skill list). Their repo plays this list after the clvl 19 respec; this table applies it from clvl 2 as a what-if, which their repo never does (S). Combat profile hammerdin is the closest of ours to their attack skill (their attack for the phase is in docs/research/sololeveling-build-inventory-2026-12-06.md). PROVENANCE AND LICENCE: the build facts (skill spending order with target levels, stat targets) are read from the public SoloLeveling prior-art repository (GPL-3.0, libs/SoloLeveling/BuildFiles/paladin.HammerdinBuild.js, studied at commit e938a70) and RE-WRITTEN here as data in our own row schema by a simulation; no code, text, structure or comments of that repo are copied. This table assumes (S) the first eligible entry in list order gets each point (required level, prerequisite and the per-level skill cap min(20, clvl - reqLevel + 1) of data/capabilities respected, a blocked entry is skipped, not banked), that a point no entry can take yet waits for the next level (a quest point keeps its quest tag), that an entry blocked only by a missing prerequisite skill buys that prerequisite first (one point, as our planner does), and that stat points go to the first unmet target, 5 per level from clvl 2, class base stats as the game's. Target levels in the source: Might 1, Smite 1, Prayer 1, Holy Bolt 1, Defiance 1, Charge 1, Blessed Aim 1, Cleansing 1, Blessed Aim 6, Blessed Hammer 1, Concentration 1, Vigor 1, Blessed Aim 7, Blessed Hammer 2, Concentration 2, Vigor 2, Blessed Hammer 7, Holy Shield 1, Meditation 1, Blessed Hammer 12, Redemption 1, Blessed Hammer 20, Concentration 3, Vigor 3, Concentration 4, Vigor 4, Concentration 5, Vigor 5, Concentration 6, Vigor 6, Concentration 7, Vigor 7, Concentration 8, Vigor 8, Concentration 9, Vigor 9, Concentration 10, Vigor 10, Concentration 11, Vigor 11, Concentration 12, Vigor 12, Concentration 13, Vigor 13, Concentration 14, Vigor 14, Concentration 15, Vigor 15, Concentration 16, Vigor 16, Concentration 17, Vigor 17, Concentration 18, Vigor 18, Concentration 19, Vigor 19, Concentration 20, Vigor 20, Blessed Aim 20, Holy Shield 20. Stat targets: vitality 60, dexterity 30, strength 27, vitality 91, dexterity 44, strength 30, vitality 96, dexterity 59, strength 60, vitality 109, dexterity 77, strength 95, vitality 137, dexterity 89, vitality 173, dexterity 103, vitality 208, dexterity 118, vitality 243, dexterity 133, vitality 279, dexterity 147, vitality all. The optional flag some source entries carry is ignored (all entries wanted). Points this table never reaches by clvl 30: Blessed Hammer (11 of 12 points by clvl 30); Redemption (no points left by clvl 30); Concentration (3 of 4 points by clvl 30); Vigor (3 of 4 points by clvl 30); Blessed Aim (7 of 20 points by clvl 30); Holy Shield (1 of 20 points by clvl 30). Unproven: no arena or soak run measured this table. Not verified live.",
+ "rows": [
+  {
+   "clvl": 2,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Might",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 3,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Smite",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 4,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Prayer",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 5,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": []
+  },
+  {
+   "clvl": 6,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Holy Bolt",
+     "points": 1
+    },
+    {
+     "skill": "Defiance",
+     "points": 1,
+     "quest": "den_of_evil"
+    }
+   ]
+  },
+  {
+   "clvl": 7,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": []
+  },
+  {
+   "clvl": 8,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": []
+  },
+  {
+   "clvl": 9,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": []
+  },
+  {
+   "clvl": 10,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": []
+  },
+  {
+   "clvl": 11,
+   "strength": 2,
+   "dexterity": 0,
+   "vitality": 3,
+   "energy": 0,
+   "skills": []
+  },
+  {
+   "clvl": 12,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Charge",
+     "points": 1
+    },
+    {
+     "skill": "Blessed Aim",
+     "points": 1
+    },
+    {
+     "skill": "Cleansing",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 13,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Aim",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 14,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Aim",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 15,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Aim",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 16,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Aim",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 17,
+   "strength": 0,
+   "dexterity": 2,
+   "vitality": 3,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Aim",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 18,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
+    {
+     "skill": "Concentration",
+     "points": 1
+    },
+    {
+     "skill": "Vigor",
+     "points": 1
+    },
+    {
+     "skill": "Blessed Aim",
+     "points": 1,
+     "quest": "radament"
+    }
+   ]
+  },
+  {
+   "clvl": 19,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
+    {
+     "skill": "Concentration",
+     "points": 1
+    },
+    {
+     "skill": "Vigor",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 20,
+   "strength": 3,
+   "dexterity": 2,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 21,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 22,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 23,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    },
+    {
+     "skill": "Concentration",
+     "points": 1,
+     "quest": "izual"
+    },
+    {
+     "skill": "Vigor",
+     "points": 1,
+     "quest": "izual"
+    }
+   ]
+  },
+  {
+   "clvl": 24,
+   "strength": 0,
+   "dexterity": 5,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 25,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Holy Shield",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 26,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Meditation",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 27,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 28,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 29,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 30,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blessed Hammer",
+     "points": 1
+    }
+   ]
+  }
+ ]
+}
