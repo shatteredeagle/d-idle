@@ -13,7 +13,7 @@ priority: medium
 ordinal: 2441000
 card: "levelfresh"
 no_milestone: "measurement row for card farmsched; the coordinator picks the milestone"
-branch: agent/levelfresh
+branch: agent/levelfresh3
 lane: next
 verified: U
 controls: TODO
