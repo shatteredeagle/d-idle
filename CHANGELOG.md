@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- labwinleak: labwin.sh removes /tmp tarballs on every exit path (trap), card TASK-2470 <!--sg:agent/labwinleak-->
 - Merge branch 'main' into levelfresh <!--sg:agent/levelfresh3-->
 - potgrade: probe note card id <!--sg:agent/potgrade-->
 - barbsme: card boxes and result <!--sg:agent/barbsme-->

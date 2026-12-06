@@ -245,6 +245,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bc846b018 12-06 06:44 `Merge agent/labwinleak: labwinleak: labwin.sh removes /tmp tarballs on every exit path (trap), card TASK-2470` (labwinleak)
 - 9084082c8 12-06 06:40 `Merge agent/levelfresh3: Merge branch 'main' into levelfresh` (levelfresh3)
 - c7d35ea4c 12-06 06:39 `Merge branch 'main' into levelfresh` (-)
 - ac473ef48 12-06 05:43 `Merge agent/potgrade: potgrade: probe note card id` (potgrade)
@@ -254,5 +255,4 @@
 - ad7a62c52 12-06 04:11 `Merge agent/farmmana: farmmana: measurement, probe note, card renumbered TASK-2466` (farmmana)
 - effe6d57a 12-06 03:53 `Merge origin/main into agent/farmmana` (-)
 - a37c6cba2 12-06 02:15 `Merge agent/potsupply: potsupply: renumber card to TASK-2465 (2463 taken by cardfixdup)` (potsupply)
-- 413d66066 12-06 02:00 `Merge branch 'main' into potsupply` (-)
 <!-- statusgen:end -->
