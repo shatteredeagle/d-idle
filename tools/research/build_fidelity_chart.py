@@ -36,6 +36,10 @@ GROUPS = [
      "weight_tag": "I", "note": "model (Rarity x group size x area level weight)"},
     {"id": "act2-late", "act": 2, "part": "late", "basis": "expected unit mix of the late Act 2 levels (Rarity x group size, areaxp units)",
      "weight_tag": "I", "note": "model, not a population run"},
+    {"id": "act4-levels", "act": 4, "part": "levels", "basis": "share of units in game.exe's own room fill of the five Act 4 Normal levels (6 seeds, ms_spawn.py)",
+     "weight_tag": "V run", "note": "a population share, not a kill share; Izual, Hephasto and the Malachai NPC (0.3 percent) are not in a family of this group"},
+    {"id": "act4-bosses", "act": 4, "part": "bosses", "basis": "none (Izual, Diablo, Hephasto, the seal bosses and the field superuniques are single kills; weights null)",
+     "weight_tag": "U", "note": "boss rows are single kills; no share"},
     {"id": "act2-bosses", "act": 2, "part": "bosses", "basis": "none (no Act 2 kill logs; weights null)",
      "weight_tag": "U", "note": "boss rows are single kills; no share"},
 ]
@@ -114,6 +118,11 @@ def main():
     for f in d["families"]:
         fams.append(fam(f, 2, "bosses", "A2D", "act2-bosses", None, "U", RENAME["D"]))
 
+    a4 = load("act4-fidelity-chart.json")
+    for f in a4["families"]:
+        fams.append(fam(f, 4, f["part"], "A4", f["weight_group"], f.get("weight"), f.get("weight_tag", "V run"), {},
+                        {"units_sampled": f.get("units_sampled")}))
+
     tally = {}
     for f in fams:
         key = "act%d%s" % (f["act"], "" if f["part"] is None else "-" + f["part"])
@@ -125,11 +134,11 @@ def main():
             total[k] += v
 
     out = {
-        "title": "Act 1 and Act 2 monster fidelity chart data (combined)",
+        "title": "Act 1, Act 2 and Act 4 monster fidelity chart data (combined)",
         "date": "2026-12-05", "card": "act2matrix",
         "generated_by": "tools/research/build_fidelity_chart.py from the five source files below; edit those, then rerun",
         "sources": ["act1-fidelity-chart.json", "act2-a-fidelity-chart.json", "act2-b-fidelity-chart.json",
-                    "act2-c-fidelity-chart.json", "act2-d-fidelity-chart.json"],
+                    "act2-c-fidelity-chart.json", "act2-d-fidelity-chart.json", "act4-fidelity-chart.json"],
         "target": "classic 1.14d against the d2d fork head c8e3eeeab (Act 1 night run 2026-12-04; Act 2 parts are static, no run)",
         "acts": [
             {"act": 1, "doc": "docs/research/act1-monster-fidelity-2026-12-04.md", "parts": [],
@@ -139,6 +148,8 @@ def main():
              "weight_basis": "spawn-model weights (tag I), normalised within each part; never summed with Act 1 kill share",
              "shared_layers": a.get("sharedLayers"), "part_c_global_layers": c.get("global_layers"),
              "part_d_modifiers": d.get("modifiers")},
+            {"act": 4, "doc": "docs/research/act4-monster-fidelity-2026-12-06.md", "parts": ["levels", "bosses"],
+             "kill_mix": a4["kill_mix"], "weight_basis": "room-fill population share (V run) for the levels part, normalised within it; bosses null"},
         ],
         "weight_basis": "Weights are normalised per weight_group only. Act 1 is a kill share measured in lab logs (V run); "
                         "each Act 2 part is a spawn-model share (I). Do not add or compare them across groups.",
@@ -151,7 +162,7 @@ def main():
     }
     path = os.path.join(DATA, "fidelity-chart-act1-2.json")
     with open(path, "w") as fh:
-        json.dump(out, fh, indent=1)
+        json.dump(out, fh, separators=(",", ":"))   # compact: the indented file is over the 256 KB game-data guard (docs/process/gamecode-guard.md)
         fh.write("\n")
     print("wrote", path, len(fams), total)
 
