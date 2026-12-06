@@ -1,5 +1,6 @@
 #!/bin/bash
 # Fresh-to-clvl-18 leveling measurement, schedule off against on (card levelfresh; row level.fresh-clvl18, farmsched TASK-2230).
+# The Mac default ttl for a run is 7200 s: the first live run (1900 Sorceress, schedule on) was cut at clvl 17 after 1296 game minutes (rc 124); hence --ttl 28800.
 #   tools/provingground/levelfresh.sh HOST ARM CLASS SEED [runner flags]
 #     HOST  m4 | m1 (Mac minis through tools/labmac.sh; exit 75 = busy, nothing started)
 #     ARM   off | on     (env D2SCEN_KNOBS=leveler.farmSchedule=0|1)
@@ -31,6 +32,6 @@ for f in sys.stdin.read().split():
 fi
 host=${1:?host m4|m1}; arm=${2:?arm off|on}; cls=${3:?class}; seed=${4:?seed}; shift 4
 case $arm in off) k=0 ;; on) k=1 ;; *) echo "levelfresh: arm must be off or on" >&2; exit 2 ;; esac
-jid=$(tools/labmac.sh run --host "$host" --env "D2SCEN_KNOBS=leveler.farmSchedule=$k" run -id level.fresh-clvl18 -class "$cls" -seed "$seed" -parallel 1 "$@") || exit $?
+jid=$(tools/labmac.sh run --host "$host" --ttl "${LEVELFRESH_TTL:-28800}" --env "D2SCEN_KNOBS=leveler.farmSchedule=$k" run -id level.fresh-clvl18 -class "$cls" -seed "$seed" -parallel 1 "$@") || exit $?
 echo "$jid" # the job log: job host arm class seed
 echo "$jid $host $arm $cls $seed" >> "${LABMAC_STATE:-$HOME/.cache/labmac}/levelfresh.jobs"

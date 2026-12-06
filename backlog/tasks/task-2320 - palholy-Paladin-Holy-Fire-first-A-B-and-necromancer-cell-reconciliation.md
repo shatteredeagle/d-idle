@@ -1,10 +1,13 @@
 ---
 id: TASK-2320
-title: 'palholy: Paladin Holy Fire first A/B in the arena, and why two clvl 18 necromancer cells disagree'
-status: In Progress
+title: >-
+  palholy: Paladin Holy Fire first A/B in the arena, and why two clvl 18
+  necromancer cells disagree
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'
+updated_date: '2026-12-06T05:46:00Z'
 labels:
   - bot
   - feature

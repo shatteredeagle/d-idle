@@ -148,7 +148,6 @@
 | ready-calibrate | deferred | - | `docs/probes/ready-calibrate.md` | - |
 | stalls | in-progress | - | `internal/bot/townstall.go`<br>`internal/bot/townstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/loop.go`<br>`internal/bot/goal.go`<br>`internal/bot/leftbehind_test.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_bot.go`<br>`internal/tracedetect`<br>`docs/knobs.md`<br>`docs/probes/townstall-2026-12-05.md`<br>`docs/probes/packfull-2026-12-05.md`<br>`docs/probes/stalls-2026-12-05.md`<br>`data/seeds/heldout.d/stalls.json` | - |
 | kolbotlane2 | in-progress | - | `docs/probes/kolbotlane2-2026-12.md`<br>`data/seeds/heldout.d/kolbotlane2.json` | - |
-| palholy | in-progress | - | `internal/combat/testdata/tablerotations.golden.txt`<br>`internal/plandata/build-paladin_holyfire_first.json`<br>`internal/plandata/build-catalog.json`<br>`data/seeds/heldout.d/palholy.json`<br>`docs/probes/palholy-holyfire-ab-2026-12-05.md`<br>`docs/probes/necro-cell-reconcile-2026-12-05.md` | - |
 | viewerfps2mac | proposed | - | `cmd/didlebundle`<br>`cmd/d2dview`<br>`docs/viewer-fps.md` | - |
 | questionsreview | in-progress | - | `docs/design/player-questions-review-2026-12-05.md`<br>`backlog/tasks/task-2341 - hcparity-softcore-and-hardcore-decide-the-same-in-the-decision-data.md`<br>`backlog/tasks/task-2342 - qevidence-answer-rates-from-the-session-records-at-hand.md`<br>`backlog/tasks/task-2343 - sheetisolation-policy-rows-share-no-knob-and-no-point-data-test.md`<br>`backlog/tasks/task-2344 - cardsoff-one-switch-no-question-card-opens-policy-then-default.md`<br>`backlog/tasks/task-2345 - returndecisions-return-screen-what-I-decided-in-place-of-missed-questions.md`<br>`backlog/tasks/task-2346 - rulesfreeze-learned-rules-frozen-mapped-to-policy-where-exact-told-once.md`<br>`backlog/tasks/task-2347 - sheettrim-visible-policy-sheet-cut-to-the-vetted-rows-proof-row-each.md`<br>`backlog/tasks/task-2348 - onedial-one-risk-dial-in-place-of-survival-dial-stance-and-retreat.md`<br>`backlog/tasks/task-2349 - setuppicks-plan-and-objective-picks-from-vetted-lists-imbue-as-an-order.md`<br>`backlog/tasks/task-2350 - qretire-retire-the-learning-code-and-archive-the-question-docs.md`<br>`backlog/tasks/task-2351 - noadvice-no-better-or-worse-line-and-no-Worth-making-advice.md` | - |
 | vaultmenu | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault.css`<br>`internal/watch/testdata/vault_identall.mjs`<br>`docs/ui-design-system.md` | - |
@@ -159,6 +158,8 @@
 | sessions | proposed | - | `docs/session-record.md` | - |
 | levelfresh | proposed | - | `cmd/d2scenario/clvlstop.go`<br>`cmd/d2scenario/clvlstop_test.go`<br>`cmd/d2scenario/official.go`<br>`cmd/d2scenario/run.go`<br>`internal/scenario/official.go`<br>`internal/scenario/result.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/levelfresh.sh`<br>`docs/probes/levelfresh-2026-12-05.md` | - |
 | uiwire | in-progress | - | `docs/design/ui-inspiration-wireframe-2026-12-06.html` | - |
+| cardfixdup | proposed | - | `backlog/tasks/task-2330 - viewerfps2-Mac-app-video-at-the-viewerfps1-rate-framefeed-ring-fps-25.md` | - |
+| levelfresh2 | proposed | - | `tools/provingground/levelfresh.sh` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
@@ -242,14 +243,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5fd10f08d 12-06 01:34 `Merge agent/regress1: Merge remote-tracking branch 'origin/main' into agent/regress1` (regress1)
+- 35955f9ad 12-06 01:29 `Merge remote-tracking branch 'origin/main' into agent/regress1` (-)
+- 7d20a9701 12-06 01:14 `Merge agent/levelfresh2: levelfresh2: pass a 8 h ttl to the Mac runs` (levelfresh2)
+- 378a1247d 12-06 00:46 `Merge agent/cardfixdup: Merge branch 'main' into cardfixdup` (cardfixdup)
+- 941dfc0af 12-06 00:44 `Merge branch 'main' into cardfixdup` (-)
+- 760174480 12-06 00:43 `Merge agent/barbarian: Merge branch 'main' into barbarianfull` (barbarian)
+- 60f997b75 12-06 00:41 `Merge branch 'main' into barbarianfull` (-)
 - 033c7e67b 12-06 00:34 `Merge agent/palholy: Merge branch 'main' into palholy` (palholy)
 - 3fea8047e 12-06 00:32 `Merge branch 'main' into palholy` (-)
 - a86fd9dc0 12-06 00:31 `Merge agent/uiwire: UI inspiration wireframe page (Kolbot, SoloPlay, SoloLeveling, Koolo) under docs/design` (uiwire)
-- b77fc678e 12-06 00:28 `Merge remote-tracking branch 'origin/main' into agent/palholy` (-)
-- 317be36db 12-05 23:39 `Merge agent/levelfresh: Merge branch 'main' into levelfresh` (levelfresh)
-- ada214fcf 12-05 23:37 `Merge branch 'main' into levelfresh` (-)
-- a0e5318c5 12-05 23:04 `Merge agent/barbarian: Merge origin/main into agent/barbarian` (barbarian)
-- b5558fd92 12-05 23:01 `Merge origin/main into agent/barbarian` (-)
-- 8231c3b29 12-05 22:27 `Merge agent/stage2: Merge origin/main into agent/stage2` (stage2)
-- 85baa52c5 12-05 22:18 `Merge origin/main into agent/stage2` (-)
 <!-- statusgen:end -->

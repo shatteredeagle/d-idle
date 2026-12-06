@@ -133,6 +133,7 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+backlog/tasks/task-2330 - viewerfps2-Mac-app-video-at-the-viewerfps1-rate-framefeed-ring-fps-25.md  credit-runner  cardfixdup
 backlog/tasks/task-2341 - hcparity-softcore-and-hardcore-decide-the-same-in-the-decision-data.md  credit-runner  questionsreview
 backlog/tasks/task-2342 - qevidence-answer-rates-from-the-session-records-at-hand.md  credit-runner  questionsreview
 backlog/tasks/task-2343 - sheetisolation-policy-rows-share-no-knob-and-no-point-data-test.md  credit-runner  questionsreview
@@ -214,7 +215,6 @@ data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
-data/seeds/heldout.d/palholy.json  credit-runner  palholy
 data/seeds/heldout.d/palskills.json  live-agent  palskills
 data/seeds/heldout.d/stalls.json  credit-runner  stalls
 data/seeds/heldout.d/townbuy.json  credit-runner  townbuycure
@@ -288,12 +288,10 @@ docs/probes/levelfresh-2026-12-05.md  credit-runner  levelfresh
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
-docs/probes/necro-cell-reconcile-2026-12-05.md  credit-runner  palholy
 docs/probes/necromancer-arena-2026-12.md  credit-runner  necroarena
 docs/probes/necromancer-compare-2026-12-05.md  credit-runner  necroarena
 docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/packfull-2026-12-05.md  credit-runner  stalls
-docs/probes/palholy-holyfire-ab-2026-12-05.md  credit-runner  palholy
 docs/probes/palskills-2026-12.md  live-agent  palskills
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
@@ -417,7 +415,6 @@ internal/combat/skillrows.go  live-agent  palskills
 internal/combat/skillrows_test.go  live-agent  palskills
 internal/combat/staticboss.go  credit-runner  staticboss
 internal/combat/staticboss_test.go  credit-runner  staticboss
-internal/combat/testdata/tablerotations.golden.txt  credit-runner  palholy
 internal/combat/upkeep.go  live-agent  palskills
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
@@ -469,8 +466,6 @@ internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/nav/seed242_test.go  credit-runner  navbot
 internal/plandata/  credit-runner  amazonbow
-internal/plandata/build-catalog.json  credit-runner  palholy
-internal/plandata/build-paladin_holyfire_first.json  credit-runner  palholy
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/power/  credit-runner  dlv-cleanup
 internal/questboard/auto.go  credit-runner  navsweep
@@ -526,6 +521,7 @@ tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  levelfresh
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
 tools/provingground/levelfresh.sh  credit-runner  levelfresh
+tools/provingground/levelfresh.sh  credit-runner  levelfresh2
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/levelfresh.json  credit-runner  levelfresh
