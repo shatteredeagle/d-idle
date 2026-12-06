@@ -247,14 +247,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 714e762c0 12-06 10:42 `Merge agent/slbuilds: Merge branch 'main' into slbuilds` (slbuilds)
+- 85528f837 12-06 10:40 `Merge branch 'main' into slbuilds` (-)
 - d20631509 12-06 10:39 `Merge agent/slgear: slgear: tiers for the two new rows` (slgear)
+- 11a8681c6 12-06 10:35 `Merge origin/main into agent/slbuilds` (-)
 - 6d861ff4a 12-06 10:35 `Merge origin/main into slgear` (-)
 - b9c24c5e7 12-06 10:28 `Merge agent/solidstatus: solidstatus: status table, fresh Paladin 11/12 and Sorceress 12/12 on main, card TASK-2641` (solidstatus)
 - f18a1769d 12-06 09:18 `Merge agent/amazon: Merge branch 'main' into amazonfull` (amazon)
 - af07ca7cf 12-06 09:17 `Merge branch 'main' into amazonfull` (-)
 - 81b11ef5c 12-06 09:12 `Merge agent/launchstopfix: Merge branch 'main' into launchstopfix` (launchstopfix)
 - 4bbe07872 12-06 09:10 `Merge branch 'main' into launchstopfix` (-)
-- bbee6a76a 12-06 08:19 `Merge agent/beltgrade: Merge branch 'main' into 2476` (beltgrade)
-- 727b525b3 12-06 08:18 `Merge branch 'main' into 2476` (-)
-- ce730a046 12-06 08:13 `Merge agent/barbsme: barbsmelevers: renumber card to TASK-2472 (2470 is labwinleak's), town.tpTomeTarget knob (tome top-up 7, was fixed 5), portal supply finding` (barbsme)
 <!-- statusgen:end -->
