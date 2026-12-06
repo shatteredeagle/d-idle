@@ -16,6 +16,7 @@ no_milestone: "one-off design research for the owner"
 branch: agent/uiwire
 lane: next
 verified: U
+result: "docs/design/ui-inspiration-wireframe-2026-12-06.html: research summary of how Kolbot with D2Bot#, Kolbot-SoloPlay, SoloLeveling and Koolo present setup, status and history (own words, sources named), six d.idle wireframe screens each with the borrowed idea and the owner rule, ranked ideas to adopt and avoid, five owner questions. Also published as a private artifact. Design document only, no code, nothing verified live. Not verified: D2Bot# list columns and item log look, user opinions."
 owns:
   - "docs/design/ui-inspiration-wireframe-2026-12-06.html"
 exclusive: []
@@ -30,6 +31,6 @@ Why: the owner asked how Kolbot, SoloPlay and SoloLeveling present UI, controls 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Wireframe page with research summary, d.idle screens and ranked ideas saved under docs/design
-- [ ] #2 Same page published as a private artifact for the owner
+- [x] #1 Wireframe page with research summary, d.idle screens and ranked ideas saved under docs/design
+- [x] #2 Same page published as a private artifact for the owner
 <!-- AC:END -->

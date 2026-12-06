@@ -1,0 +1,348 @@
+<title>d.idle UI Inspiration Wireframes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column; each screen is a phone-width wire on the left with its notes on the right, stacking on phones. */
+:root {
+  --bg: #eef1f5; --surface: #ffffff; --ink: #1b2531; --muted: #55637a; --line: #8894a6; --faint: #d5dbe4;
+  --borrow: #0c6a69; --borrow-bg: #dff1ef; --rule: #7d4700; --rule-bg: #f6e9d2; --warn: #a3282e;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161c; --surface: #19212b; --ink: #e2e8f0; --muted: #a0adbf; --line: #6f7f93; --faint: #2c3744;
+  --borrow: #63cfc6; --borrow-bg: #123231; --rule: #e6ad62; --rule-bg: #35280f; --warn: #f08a8f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11161c; --surface: #19212b; --ink: #e2e8f0; --muted: #a0adbf; --line: #6f7f93; --faint: #2c3744;
+  --borrow: #63cfc6; --borrow-bg: #123231; --rule: #e6ad62; --rule-bg: #35280f; --warn: #f08a8f; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+.page { max-width: 1040px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 44px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2rem; } h2 { font-size: 1.4rem; } h3 { font-size: 1.08rem; }
+p { margin: 0; max-width: 68ch; } a { color: var(--borrow); }
+.eyebrow { font: 500 .74rem var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.lede { color: var(--muted); font-size: 1.05rem; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.cols > * { min-width: 0; }
+ul.plain { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 7px; max-width: 68ch; }
+.src { font-size: .86rem; color: var(--muted); overflow-wrap: anywhere; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--faint); }
+th { font: 500 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+/* screen block */
+.screen { display: grid; grid-template-columns: minmax(0, 350px) minmax(0, 1fr); gap: 28px; align-items: start; padding-top: 22px; border-top: 2px solid var(--ink); }
+@media (max-width: 760px) { .screen { grid-template-columns: minmax(0, 1fr); } }
+.notes { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.note { padding: 10px 12px; border-radius: 4px; font-size: .94rem; }
+.note b { display: block; font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 3px; }
+.note.borrow { background: var(--borrow-bg); } .note.borrow b { color: var(--borrow); }
+.note.rule { background: var(--rule-bg); } .note.rule b { color: var(--rule); }
+.note.plainnote { border: 1px dashed var(--line); color: var(--muted); }
+/* the wire itself */
+.wf { background: var(--surface); border: 2px solid var(--ink); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 9px; font: 13px/1.4 var(--mono); max-width: 350px; width: 100%; box-sizing: border-box; }
+.wf > * { min-width: 0; }
+.wf-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 7px; font-weight: 500; }
+.box { border: 1px solid var(--line); border-radius: 4px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.box.dash { border-style: dashed; }
+.box h4 { margin: 0; font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.row.between { justify-content: space-between; }
+.btn { border: 1.5px solid var(--ink); border-radius: 4px; padding: 3px 8px; white-space: nowrap; }
+.btn.on { background: var(--ink); color: var(--surface); }
+.btn.off { border-style: dashed; border-color: var(--line); color: var(--muted); }
+.chip { border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; color: var(--muted); white-space: nowrap; }
+.chip.hot { border-color: var(--warn); color: var(--warn); }
+.dim { color: var(--muted); }
+.video { border: 1px solid var(--line); aspect-ratio: 16 / 9; max-width: 100%; display: grid; place-items: center; color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 9px, var(--faint) 9px 10px); }
+.meter { height: 7px; border: 1px solid var(--line); border-radius: 2px; position: relative; flex: 1; min-width: 40px; }
+.meter i { position: absolute; inset: 0 auto 0 0; background: var(--line); }
+.grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+.grid span { aspect-ratio: 1; border: 1px solid var(--faint); }
+.grid span.it { border-color: var(--line); background: var(--faint); }
+.grid span.sel { border: 2px solid var(--ink); }
+.menu { border: 1.5px solid var(--ink); border-radius: 4px; padding: 4px 0; margin-left: 30%; }
+.menu div { padding: 2px 9px; }
+.tabs { display: flex; border-top: 1px solid var(--line); padding-top: 7px; justify-content: space-around; color: var(--muted); }
+.tabs .cur { color: var(--ink); font-weight: 500; text-decoration: underline; }
+.check { display: grid; grid-template-columns: 1.4em 1fr; }
+ol.rank { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 10px; max-width: 70ch; }
+.q { border-left: 3px solid var(--rule); padding-left: 14px; display: flex; flex-direction: column; gap: 5px; }
+.q .rec { color: var(--muted); font-size: .94rem; }
+</style>
+
+<div class="page">
+
+<header class="stack">
+  <span class="eyebrow">d.idle design note, 2026-12-06, wireframes only</span>
+  <h1>How the old bots talk to their owner, and what d.idle can borrow</h1>
+  <p class="lede">Kolbot, Kolbot-SoloPlay, SoloLeveling and Koolo all solve the same problem as d.idle: a character plays by itself and a person wants to know what it is doing, why, and what they may change. This page sums up how each one shows that, then sketches six d.idle screens that reuse the good ideas inside the owner's rules.</p>
+  <p class="src">Those projects are GPL-3. Everything here is described in our own words. No code, text or table is copied, and none should be when building these screens.</p>
+</header>
+
+<section class="stack" id="research">
+  <span class="eyebrow">Part 1</span>
+  <h2>What the other bots show their owner</h2>
+  <p>Read on 2026-12-06 from the projects' own docs and source files. Koolo is a Diablo II Resurrected bot and its original repository is gone, so its facts come from a living fork.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Project</th><th>How you set it up</th><th>How it reports while playing</th><th>How you catch up later</th></tr></thead>
+    <tbody>
+      <tr><td><b>Kolbot with the D2Bot# manager</b></td>
+        <td>A profile form with about nineteen fields (account, character, difficulty, launch flags, entry script, schedule). Then a per-character JavaScript config file: one true or false line per boss or area script, numeric dials such as the life share at which the bot leaves the game, and item rule files switched on by uncommenting lines.</td>
+        <td>The bot pushes one status string to the manager's profile row (character, level, game, timer). A toolbar gives Start, Stop, Show window and Hide window for the selected profiles. About a dozen unlabelled hotkeys in the game: pause, quit, reveal map, print stats, log gear.</td>
+        <td>A console pane with bot messages and found items, a Char Viewer for browsing logged characters and their items, crash lines that name the script and area.</td></tr>
+      <tr><td><b>Kolbot-SoloPlay</b></td>
+        <td>Almost none. The profile name encodes mode and class, and one free-text tag names the end build. The readme advertises that there are no config files. A typo in the tag breaks it.</td>
+        <td>A boxed overlay in the game: name, difficulty, level, the four resistances, current build, total and in-game time, gold, and a per-act quest list coloured done or open. It hides while a game panel is open.</td>
+        <td>Per-profile tracker files: a levelling sheet (time, area, level, experience per minute, gold, resistances) and a per-script sheet with a result column. Files on disk only.</td></tr>
+      <tr><td><b>SoloLeveling</b> (the older add-on)</td>
+        <td>Same idea: profile name plus build tag. Installing it overwrites two of Kolbot's own files.</td>
+        <td>The original of the SoloPlay overlay: times, name, difficulty, level, resistances, gold, quest lines per act.</td>
+        <td>A tracker that writes experience per script when a developer switch is on.</td></tr>
+      <tr><td><b>Koolo</b> (fork)</td>
+        <td>Browser forms for everything: character settings, run list, a sequence editor, an item rule editor. A new character can be cloned from an existing one.</td>
+        <td>A web dashboard with one card per character: status dot and badge, class and level, start or pause and stop buttons, and tiles for Games, Drops, Chickens, Deaths and Errors.</td>
+        <td>An All Drops page and a per-character drops count. A Discord bot answers commands for status, stats and drops. A Telegram bot exists too.</td></tr>
+    </tbody></table></div>
+  <div class="cols">
+    <div class="stack"><h3>What they do well</h3>
+      <ul class="plain">
+        <li><b>One line of status per character.</b> D2Bot# and Koolo both let you see at a glance that a character is alive and where it is.</li>
+        <li><b>Counters that build trust.</b> Koolo's tiles for games, drops, chickens, deaths and errors tell you how the session is going without reading a log.</li>
+        <li><b>Setup by identity.</b> SoloPlay asks for class and end build and derives everything else. A newcomer gets a playing character from two short inputs.</li>
+        <li><b>The journey as a checklist.</b> The SoloPlay overlay shows quests per act as done or open, next to level and difficulty. It is the clearest answer to "how far along is it".</li>
+        <li><b>Big obvious controls.</b> Start, pause and stop sit on every Koolo card and on the D2Bot# toolbar.</li>
+        <li><b>Config in a browser.</b> Koolo moved the settings from text files into forms with toggles.</li>
+      </ul></div>
+    <div class="stack"><h3>What they do badly</h3>
+      <ul class="plain">
+        <li><b>Nobody explains why.</b> All four show what the character is doing (a script name, an area). None says why it went to town, why it fled or why it skipped something. Reasons live in developer logs, if anywhere.</li>
+        <li><b>Editing code is the settings screen.</b> Kolbot's config is JavaScript. One missing comma stops the bot, and the full list of dials is only discoverable by reading the file.</li>
+        <li><b>Magic strings.</b> SoloPlay's naming scheme is short but unforgiving: exact spelling, exact prefix, no trailing space.</li>
+        <li><b>Hidden hotkeys.</b> A dozen keys do important things and nothing on screen lists them in bot mode.</li>
+        <li><b>Expert numbers everywhere.</b> Overlays print resistances, cast-rate breakpoints and item scores. That helps a veteran and tells a newcomer nothing. It also hands out game knowledge, which d.idle does not want to do.</li>
+        <li><b>History is a pile of files.</b> Tracker sheets and JSON logs hold good data that almost no owner will open.</li>
+        <li><b>Built for fleets.</b> Key lists, schedules, mule logs and multi-profile toolbars are there for running many accounts online. A single offline hero needs none of it.</li>
+      </ul></div>
+  </div>
+  <div class="stack src">
+    <span><b>Sources read</b> (described, never quoted):</span>
+    <span>D2Bot# manager setup, Kolbot character config and hotkeys: <a href="https://github.com/blizzhackers/documentation">github.com/blizzhackers/documentation</a> (d2bot/ManagerSetup.md, kolbot/CharacterConfig.md, kolbot/Hotkeys.md)</span>
+    <span>Kolbot starter script, tools thread and manual-play text hooks: <a href="https://github.com/blizzhackers/kolbot">github.com/blizzhackers/kolbot</a></span>
+    <span>SoloPlay readme, Tools/Overlay.js, Tools/Tracker.js: <a href="https://github.com/blizzhackers/Kolbot-SoloPlay">github.com/blizzhackers/Kolbot-SoloPlay</a></span>
+    <span>SoloLeveling readme and overlay: <a href="https://github.com/isid0re/SoloLeveling">github.com/isid0re/SoloLeveling</a></span>
+    <span>Koolo dashboard templates, config pages and Discord bot: <a href="https://github.com/jnrabit/koolo-rotw">github.com/jnrabit/koolo-rotw</a> (fork; the original hectorgimenez/koolo returned 404)</span>
+    <span>Ours: internal/watch (web assets, whyline.json, policyvisible.json, returnscreen.go), docs/design/player-questions-review-2026-12-05.md, docs/research/sololeveling-deep-read-2026-12-05.md, docs/research/priorart/.</span>
+    <span><b>Not verified:</b> the exact columns of the D2Bot# profile list and how its item log draws items (docs only, no screenshots read); any on-screen status line in base Kolbot's bot mode (none found); real user opinions (the Reddit archive returned only titles of setup-help posts before it rate-limited).</span>
+  </div>
+</section>
+
+<section class="stack">
+  <span class="eyebrow">Part 2</span>
+  <h2>Six wireframe screens</h2>
+  <p>Each sketch is a phone layout. On a desktop the same blocks sit side by side, with the video on the left. Under every sketch, a teal note names the borrowed idea and an amber note names the owner rule it keeps.</p>
+</section>
+
+<section class="screen" id="setup">
+  <div class="wf" aria-label="Wireframe: first run setup">
+    <div class="wf-top"><span>New hero</span><span class="dim">step 2 of 3</span></div>
+    <div class="box"><h4>Class</h4><div class="row"><span class="btn on">Sorceress</span><span class="btn">Paladin</span><span class="btn">Necromancer</span><span class="btn">more</span></div></div>
+    <div class="box"><h4>Plan (vetted)</h4>
+      <div class="row between"><span class="btn on">Plan A</span><span class="chip">proven to act boss</span></div>
+      <div class="row between"><span class="btn">Plan B</span><span class="chip">proven to act boss</span></div>
+      <div class="row between"><span class="btn off">My own points</span><span class="chip">you spend by hand</span></div>
+      <span class="dim">Picking a plan turns Auto-spend on. You can switch it off under Skills.</span></div>
+    <div class="box"><h4>Mode</h4><div class="row"><span class="btn on">Softcore</span><span class="btn">Hardcore</span></div>
+      <span class="dim">The hero plays the same in both. Only what follows a death differs.</span></div>
+    <div class="box dash"><h4>First objective</h4><div class="row"><span class="btn on">Finish Act 1</span><span class="btn">Reach level 12</span></div></div>
+    <div class="row between"><span class="btn">Back</span><span class="btn on">Start playing</span></div>
+  </div>
+  <div class="notes">
+    <span class="eyebrow">Screen 1</span>
+    <h3>First run: three picks, then the hero walks</h3>
+    <p>A stranger should reach a moving hero in under a minute. Three taps choose class, plan and mode. Everything else has a default.</p>
+    <div class="note borrow"><b>Borrowed</b>SoloPlay needs almost no setup: the profile name carries mode and class, one tag names the end build, and the bot derives the rest. Koolo does the same job with browser forms. We keep the "one short identity, everything else follows" idea and drop the file editing.</div>
+    <div class="note rule"><b>Owner rule kept</b>Target player is a stranger with the standalone app. Picking a vetted plan turns Auto-spend on. Softcore and hardcore are identical apart from death consequences, and the screen says so in one line.</div>
+    <div class="note plainnote">Plan names in the sketch are placeholders. Plan cards show only what we have proven (how far the plan has been driven), never advice about which is stronger.</div>
+  </div>
+</section>
+
+<section class="screen" id="watch">
+  <div class="wf" aria-label="Wireframe: live watch view with reasons feed">
+    <div class="wf-top"><span>Mira, Sorceress 24</span><span class="chip hot">Needs you: 2</span></div>
+    <div class="row"><span>Life</span><span class="meter"><i style="width:72%"></i></span><span>Mana</span><span class="meter"><i style="width:40%"></i></span></div>
+    <div class="video">live video</div>
+    <div class="box"><h4>Now</h4><span>Finish Act 2 &gt; find the staff &gt; fighting in the Maggot Lair</span></div>
+    <div class="row"><span class="chip">session 3h 12m</span><span class="chip">town trips 9</span><span class="chip">close calls 1</span><span class="chip">deaths 0</span></div>
+    <div class="box"><h4>Why it did that</h4>
+      <span>14:02 Went to town: belt was out of healing potions.</span>
+      <span>14:05 Back out. Chores are done.</span>
+      <span>14:11 Stepped back from a pack: life 31%, my line is 35%.</span>
+      <span>14:12 Skipped a chest: the objective is the staff. <span class="dim">[I would have done otherwise]</span></span>
+      <span class="dim">Show older</span></div>
+    <div class="row between"><span class="btn">Pause</span><span class="btn">Send to town</span><span class="btn">Change objective</span></div>
+    <div class="tabs"><span class="cur">Live</span><span>Gear</span><span>Skills</span><span>Vault</span><span>More</span></div>
+  </div>
+  <div class="notes">
+    <span class="eyebrow">Screen 2</span>
+    <h3>Live view: one status line, a row of counters, a feed of reasons</h3>
+    <p>The top of the page answers "is it fine" in two seconds. The Now line is a breadcrumb from objective to current action. The feed below it gives one plain sentence per decision, in the hero's voice, and never asks anything.</p>
+    <div class="note borrow"><b>Borrowed</b>Koolo's character card (status badge, tiles for games, drops, chickens, deaths and errors, start or pause and stop buttons) becomes our counter chips and order buttons. The one status string Kolbot pushes to the D2Bot# profile row becomes the Now line. The feed fills the gap all of them leave: a reason per decision.</div>
+    <div class="note rule"><b>Owner rule kept</b>No player-facing questions during fights or chores. The feed tells and the hero keeps moving. "Needs you" only links to the return screen. The marker "I would have done otherwise" changes nothing in play; it is the proposal from the player-questions review for gathering evidence.</div>
+    <div class="note plainnote">What exists today: the Live page, the why line (whyline.json), hero meters, orders, pause. New here: the fixed counter row and the breadcrumb.</div>
+  </div>
+</section>
+
+<section class="screen" id="return">
+  <div class="wf" aria-label="Wireframe: return screen with defaults">
+    <div class="wf-top"><span>While you were away</span><span class="dim">6h 40m</span></div>
+    <div class="box"><h4>What happened</h4>
+      <span>Level 22 to 24. Act 2 finished.</span>
+      <span>1 close call, 0 deaths, 14 town trips.</span>
+      <span class="dim">Read the full story</span></div>
+    <div class="box"><h4>Objective finished</h4>
+      <span>Act 2 is done. I am farming safely near town until you choose.</span>
+      <div class="row"><span class="btn on">Go on to Act 3 (default)</span><span class="btn">Stay and farm</span><span class="btn">Other</span></div>
+      <span class="dim">Nothing is waiting on this. The hero keeps farming.</span></div>
+    <div class="box"><h4>To open</h4>
+      <div class="row between"><span>17 unidentified items</span><span class="btn">Open vault</span></div>
+      <div class="row between"><span>2 skill points, 5 stat points</span><span class="chip">Auto-spend placed them</span></div></div>
+    <div class="box dash"><h4>Unlocked since you left</h4><span>Repair: new option "every hour".</span></div>
+    <div class="row between"><span class="btn">Go to Live</span><span class="btn on">Done</span></div>
+  </div>
+  <div class="notes">
+    <span class="eyebrow">Screen 3</span>
+    <h3>Return screen: the payout, with every question pre-answered</h3>
+    <p>This is the page a returning player lands on. It reads top to bottom: what happened, the one decision that is open, things to open, things earned. Every question shows its default already selected.</p>
+    <div class="note borrow"><b>Borrowed</b>D2Bot# gives the owner a console of found items and a Char Viewer to catch up after hours away. Koolo has an All Drops page and answers status and drops commands in Discord. SoloPlay writes a levelling sheet per profile. We fold all three into one digest inside the app.</div>
+    <div class="note rule"><b>Owner rule kept</b>At an objective end the hero farms safely and asks here, with a default. Fights and chores never wait. Auto-spend already placed the points because a vetted plan was picked.</div>
+    <div class="note plainnote">What exists today: the return screen (returnscreen.go), unlock reveals, the away spool. New here: the default button is pre-pressed and the page states that nothing is blocked.</div>
+  </div>
+</section>
+
+<section class="screen" id="policy">
+  <div class="wf" aria-label="Wireframe: policy sheet">
+    <div class="wf-top"><span>Policy sheet</span><span class="dim">Sorceress</span></div>
+    <div class="box"><h4>Repair</h4><div class="row"><span class="btn on">When I say</span><span class="btn">When broken</span><span class="btn off">Every hour (locked)</span></div></div>
+    <div class="box"><h4>Town trips</h4><div class="row"><span class="btn on">Normal</span><span class="btn">Early</span><span class="btn">Full pack</span></div>
+      <span class="dim">Since you changed this (2h ago): town trips 5, close calls 0.</span></div>
+    <div class="box"><h4>Potion mix</h4><div class="row"><span class="btn on">Normal</span><span class="btn">Balanced</span><span class="btn">3 heal, 1 mana</span></div></div>
+    <div class="box"><h4>White items</h4><div class="row"><span class="btn on">Normal</span><span class="btn">Sellable</span><span class="btn">Keepers</span></div></div>
+    <div class="box"><h4>Selling</h4><div class="row"><span class="btn on">Normal</span><span class="btn">Keep all</span></div></div>
+    <div class="box"><h4>Full stash</h4><div class="row"><span class="btn on">Normal</span><span class="btn">Drop</span></div></div>
+    <div class="box"><h4>Risk dial</h4><div class="row"><span class="btn">Cautious</span><span class="btn on">Normal</span><span class="btn">Aggressive</span></div>
+      <span class="dim">Earned at the first near-death.</span></div>
+  </div>
+  <div class="notes">
+    <span class="eyebrow">Screen 4</span>
+    <h3>Policy sheet: the whole config file on one phone screen</h3>
+    <p>Six rows, at most three choices each, and one risk dial. Each row shows what changed since the player last touched it, so a dial has a visible effect.</p>
+    <div class="note borrow"><b>Borrowed</b>Kolbot gives its owner real control through a character config file: numbers such as the life share at which the bot leaves the game, plus long lists of switches, all edited as code. We keep a handful of dials and show them as buttons. Koolo already moved its settings into browser forms.</div>
+    <div class="note rule"><b>Owner rule kept</b>Six rows of at most three options plus one risk dial, exactly as in policyvisible.json. Locked options are earned through unlocks, so friction-free play is a reward.</div>
+    <div class="note plainnote">What exists today: the policy sheet page with previews, locked options and the "since you changed this" counters. Row labels in the sketch are placeholders for the real ones.</div>
+  </div>
+</section>
+
+<section class="screen" id="vault">
+  <div class="wf" aria-label="Wireframe: vault with right-click menu">
+    <div class="wf-top"><span>Vault</span><span class="btn on">Identify All (17)</span></div>
+    <div class="row"><span class="chip">All</span><span class="chip">Unidentified</span><span class="chip">Marked to sell</span><span class="chip">Kept</span></div>
+    <div class="grid" aria-hidden="true">
+      <span class="it"></span><span class="it"></span><span></span><span class="it sel"></span><span></span><span class="it"></span><span></span><span></span>
+      <span class="it"></span><span></span><span></span><span></span><span class="it"></span><span class="it"></span><span></span><span></span>
+      <span></span><span class="it"></span><span class="it"></span><span></span><span></span><span></span><span class="it"></span><span></span>
+    </div>
+    <div class="menu">
+      <div>Identify</div><div>Equip</div><div>Give to mercenary</div><div>Move to stash</div><div>Mark for sale</div><div>Keep</div><div class="dim">Trash (asks once more)</div>
+    </div>
+    <div class="box"><h4>Item</h4><span>The game's own tooltip: name, stats, requirements.</span><span class="dim">No verdict line. No comparison arrows.</span></div>
+    <div class="box dash"><h4>Queued</h4><span>Equip ring: at the next town visit.</span></div>
+    <div class="tabs"><span>Live</span><span>Gear</span><span>Skills</span><span class="cur">Vault</span><span>More</span></div>
+  </div>
+  <div class="notes">
+    <span class="eyebrow">Screen 5</span>
+    <h3>Vault: the player's own skill is reading items</h3>
+    <p>One button identifies everything. One menu per item holds every verb. A greyed verb says why it is unavailable. Orders queue and the hero carries them out on its next town visit, which the Queued box makes visible.</p>
+    <div class="note borrow"><b>Borrowed</b>D2Bot# lists found items in its console and lets the owner browse logged items in the Char Viewer. Koolo has a drops page and an item rule editor in the browser. We keep "see everything the hero found" and reduce the item rule files to two marks: Keep and Mark for sale.</div>
+    <div class="note rule"><b>Owner rule kept</b>Vault has Identify All and a right-click item menu. No game-knowledge giveaways: the tooltip is the game's text and nothing ranks one item over another.</div>
+    <div class="note plainnote">What exists today: vault page, Identify All, the item menu (inventory-actions.js) with reasons on disabled verbs. The player-questions review notes that the equip sheet still prints a better or worse line; this sketch leaves it out.</div>
+  </div>
+</section>
+
+<section class="screen" id="path">
+  <div class="wf" aria-label="Wireframe: progress and unlock path">
+    <div class="wf-top"><span>Journey</span><span class="dim">Normal</span></div>
+    <div class="box"><h4>Act 2 quests</h4>
+      <div class="check"><span>[x]</span><span>Radament's Lair</span></div>
+      <div class="check"><span>[x]</span><span>The Horadric Staff</span></div>
+      <div class="check"><span>[ ]</span><span>The Arcane Sanctuary <span class="dim">now</span></span></div>
+      <div class="check"><span>[ ]</span><span>The Seven Tombs</span></div>
+      <div class="row"><span>Act</span><span class="meter"><i style="width:55%"></i></span><span>3 of 6</span></div></div>
+    <div class="box"><h4>Earned so far</h4>
+      <span>[x] Risk dial <span class="dim">first near-death</span></span>
+      <span>[x] Repair when broken <span class="dim">20 repairs by hand</span></span></div>
+    <div class="box dash"><h4>Next to earn</h4>
+      <div class="row between"><span>Repair every hour</span><span class="chip">12 of 30 tally</span></div>
+      <div class="row between"><span>Sell marked items by itself</span><span class="chip">locked</span></div>
+      <span class="dim">Each unlock removes one chore from your list.</span></div>
+    <div class="box"><h4>If the hero dies</h4><span>Softcore: back in town, some gold lost.</span><span class="dim">Hardcore shows its own line here. Nothing else on this page changes.</span></div>
+  </div>
+  <div class="notes">
+    <span class="eyebrow">Screen 6</span>
+    <h3>Journey: a quest checklist and an unlock ladder on one page</h3>
+    <p>The top half shows where the hero is in the game. The bottom half shows what the player has earned and what comes next. Together they answer "what am I working toward".</p>
+    <div class="note borrow"><b>Borrowed</b>SoloPlay (and SoloLeveling before it) draws an overlay in the game with a per-act quest list marked done or open, the difficulty and level, and timers. It is the best "where am I in the journey" display of the four. We lift that checklist out of the game window, leave its resistance and breakpoint rows behind, and pair it with our unlock path.</div>
+    <div class="note rule"><b>Owner rule kept</b>Friction-free is earned through unlocks, so the ladder shows the price of each convenience. Softcore and hardcore share this page; only the death line differs. Quest names are the game's own, so nothing is given away.</div>
+    <div class="note plainnote">What exists today: quest strip and quest board panels, unlock reveals, tally. Unlock names and prices in the sketch are placeholders.</div>
+  </div>
+</section>
+
+<section class="stack" id="ideas">
+  <span class="eyebrow">Part 3</span>
+  <h2>Ideas, ranked</h2>
+  <div class="cols">
+    <div class="stack"><h3>Adopt, best first</h3>
+      <ol class="rank">
+        <li><b>A reason on every decision.</b> This is the gap all four bots leave open and the thing we already started with the why line. Make it the centre of the Live page. With no questions asked, the feed is what keeps a death or a sold item from feeling unfair.</li>
+        <li><b>A fixed row of trust counters.</b> Session time, town trips, close calls, deaths. Same place on every visit, as on Koolo's cards.</li>
+        <li><b>Setup by identity.</b> Class, vetted plan, mode, go. SoloPlay's idea with buttons in place of a naming scheme.</li>
+        <li><b>The journey checklist.</b> Quests per act ticked off, beside level and difficulty, paired with our unlock ladder.</li>
+        <li><b>A catch-up digest with defaults.</b> One page that replaces the console, the item log and the tracker sheets, and carries the only questions the game ever asks.</li>
+        <li><b>Three always-visible orders.</b> Pause, send to town, change objective. Buttons with words on them, never hidden keys.</li>
+        <li><b>Effect lines on dials.</b> "Since you changed this" next to a policy row is something none of the other tools has. Keep it and make it prominent.</li>
+      </ol></div>
+    <div class="stack"><h3>Avoid</h3>
+      <ol class="rank">
+        <li><b>Settings as a file or a long form.</b> Koolo's forms are easier than Kolbot's files and are still dozens of toggles. Six rows and a dial is the cap.</li>
+        <li><b>Expert readouts as the default view.</b> Resistance rows, breakpoint prints and item scores are advice in disguise. They break the no-giveaway rule.</li>
+        <li><b>Magic strings and unlabelled hotkeys.</b> Anything that fails on a typo or needs a wiki page.</li>
+        <li><b>Fleet features.</b> Schedules, key lists, multi-profile toolbars, mule viewers. One hero, one page.</li>
+        <li><b>Developer status words.</b> Script names and error counts mean nothing to a stranger. Show an objective and a sentence.</li>
+        <li><b>Reports that leave the app at launch.</b> Chat bots are a second product to support. See question 4.</li>
+      </ol></div>
+  </div>
+</section>
+
+<section class="stack" id="questions">
+  <span class="eyebrow">For the owner</span>
+  <h2>Five open questions</h2>
+  <div class="q"><h3>1. Should the Live page show close calls and deaths as permanent counters?</h3>
+    <p>In plain words: a small row of numbers at the top that always shows how many times the hero nearly died and did die this session. It builds trust on a good day and puts failures in view on a bad one.</p>
+    <p class="rec">Suggestion: yes, the same row for softcore and hardcore, with the hardcore death shown on the Hall page instead of as a number.</p></div>
+  <div class="q"><h3>2. Does "I would have done otherwise" ship in the first version of the feed?</h3>
+    <p>In plain words: a tap on a feed line that records the player's disagreement and changes nothing in play. It comes from the player-questions review as the way to learn which new dial players want. The risk is that players expect the tap to teach the hero.</p>
+    <p class="rec">Suggestion: ship it only with a one-line explanation beside it, or hold it until a second version.</p></div>
+  <div class="q"><h3>3. May the Journey page list quests the hero has not reached yet?</h3>
+    <p>In plain words: SoloPlay shows the whole act's quest list up front. Quest names are the game's own text, yet a full list tells a newcomer what is coming.</p>
+    <p class="rec">Suggestion: show finished quests and the current one by name, and show the rest as empty boxes with a count.</p></div>
+  <div class="q"><h3>4. Do we want any report outside the app (phone push, Discord)?</h3>
+    <p>In plain words: Koolo lets its owner ask for status from a chat app. For d.idle this would mean a message such as "objective finished, a choice is waiting" reaching the player while the app is closed.</p>
+    <p class="rec">Suggestion: leave it out at launch. If it comes later, make it an earned unlock and send only "something is waiting", never loot details.</p></div>
+  <div class="q"><h3>5. What does a plan card show at setup?</h3>
+    <p>In plain words: the player picks a vetted plan before they know the game. The card needs enough to choose by, and anything about strength is advice. The sketch shows only how far we have proven the plan.</p>
+    <p class="rec">Suggestion: plan name, a one-line play style in neutral words (for example "fights from range"), and the proof line. No ratings.</p></div>
+</section>
+
+</div>
