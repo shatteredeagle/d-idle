@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into ownsrename <!--sg:agent/ownsrename-->
 - farmmana: measurement, probe note, card renumbered TASK-2466 <!--sg:agent/farmmana-->
 - potsupply: renumber card to TASK-2465 (2463 taken by cardfixdup) <!--sg:agent/potsupply-->
 - Merge remote-tracking branch 'origin/main' into agent/regress1 <!--sg:agent/regress1-->
