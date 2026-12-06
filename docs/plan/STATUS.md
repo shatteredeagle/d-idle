@@ -248,6 +248,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9174880b1 12-06 18:13 `Merge agent/crutchlabel: crutchlabel: card assignee` (crutchlabel)
 - cca5cef58 12-06 18:03 `Merge agent/necroctl: necroctl: card controls` (necroctl)
 - 581c45ef8 12-06 17:57 `Merge remote-tracking branch 'origin/main' into agent/necroctl` (-)
 - c469953e4 12-06 17:54 `Merge agent/runlabeldocs: Merge branch 'main' into runlabeldocs` (runlabeldocs)
@@ -257,5 +258,4 @@
 - 2ba357eaa 12-06 16:51 `Merge agent/potionloop2: potionloop2: gofmt` (potionloop2)
 - b96856fb9 12-06 15:15 `Merge agent/slbuilds: Merge branch 'main' into potionloop` (slbuilds)
 - 82000b193 12-06 15:14 `Merge branch 'main' into potionloop` (-)
-- f17b9b570 12-06 15:10 `Merge agent/slgear: slgear: record the partial seed 2600 leveling data as UNDECIDED` (slgear)
 <!-- statusgen:end -->
