@@ -73,7 +73,8 @@ run)
 	fi
 	# the tree: tracked and untracked files that are not ignored, the working copy as it is (uncommitted work included)
 	TMPF+=("/tmp/labvenus-tree-$job.tgz")
-	git ls-files -z --cached --others --exclude-standard | tar --null -T - -czf "/tmp/labvenus-tree-$job.tgz" 2>/dev/null || exit 4
+	tools/mirrorfacts.sh || { echo "labvenus: could not write MIRROR_FACTS.json; nothing started" >&2; exit 4; }
+	{ git ls-files -z --cached --others --exclude-standard; printf 'MIRROR_FACTS.json\0'; } | tar --null -T - -czf "/tmp/labvenus-tree-$job.tgz" 2>/dev/null || exit 4
 	put "/tmp/labvenus-tree-$job.tgz" || exit 4; rm -f "/tmp/labvenus-tree-$job.tgz"
 	inner="tools/winlab/pg-winlab.sh"; [ -z "$ttl" ] || inner="$inner --ttl $ttl"; [ -z "$scname" ] || inner="$inner --sc $scname"
 	for a in ${envs[@]+"${envs[@]}"} "$@"; do inner="$inner $(printf '%q' "$a")"; done

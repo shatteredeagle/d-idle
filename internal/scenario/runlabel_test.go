@@ -116,9 +116,42 @@ func TestRunLabelOfficialAxisOrthogonal(t *testing.T) {
 
 func TestSeedRegistered(t *testing.T) {
 	reg := []byte(`{"seeds":[101],"boss_behaviour":{"seeds":[600,601]},"results":[]}`)
-	for seed, want := range map[int64]bool{101: true, 600: true, 13: false, 1000: true, 602: false} {
+	for seed, want := range map[int64]bool{101: true, 600: true, 13: false, 1000: false, 1500: false, 9999: false, 602: false} {
 		if got := SeedRegistered(reg, seed); got != want {
 			t.Errorf("seed %d: %v", seed, got)
+		}
+	}
+}
+
+func TestSeedRegisteredShippedRegister(t *testing.T) {
+	b := ReadHeldOut("../..")
+	if len(b) == 0 {
+		t.Fatal("shipped register not readable")
+	}
+	if !SeedRegistered(b, 101) || !SeedRegistered(b, 1100) || !SeedRegistered(b, 4000) || !SeedRegistered(b, 2600) || !SeedRegistered(b, 9701) {
+		t.Error("listed seeds (flat, nested per class, heldout.d) must be registered")
+	}
+	if SeedRegistered(b, 13) || SeedRegistered(b, 1001) || SeedRegistered(b, 12345) || SeedRegistered(nil, 101) {
+		t.Error("unlisted seed or empty register must not be registered")
+	}
+	// OFFICIAL axis keeps its range rule.
+	if SeedRegisterOf(b, 12345) != SeedHeldOut {
+		t.Error("range rule of the official axis changed")
+	}
+}
+
+func TestUnlistedFourDigitSeedUnverified(t *testing.T) {
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		r := Result{Run: Run{ID: "arena", Class: class, Seed: 4321}, Status: Green, State: cleanState(), Basis: cleanBasis(),
+			Tags: []string{SetupEquipped, GearTierTagPrefix + class + "/T18"}, WornStartOK: okBool(true)}
+		r.Basis.SeedRegistered = SeedRegistered([]byte(`{"seeds":[101]}`), r.Seed)
+		l, why := RunLabelOf(r)
+		if l != RunUnverified || !strings.Contains(why, "seed not registered") {
+			t.Errorf("%s: %q %q", class, l, why)
+		}
+		r.Official = &OfficialRecord{Label: LabelOfficial, Verdict: Green}
+		if OfficialAxis(r) != LabelOfficial {
+			t.Errorf("%s: official axis changed", class)
 		}
 	}
 }

@@ -6,6 +6,7 @@
 #   tools/labmac.sh official [--host H] [--ttl SECS] [--dry] (--seeds "S S..." | --seeds-file F) ROW    certifying run (label OFFICIAL): ships a git bundle of
 #        the CURRENT commit (clean tree, on origin/main, else refused), clones it on the Mac, reads the engine commit and the data version from the Mac's own records
 #        (fails when missing), one attempt per seed (-parallel 1); F = one seed per line, # comments; --dry = everything except the game run; prints the job id
+#        the mirror has no .git: run writes MIRROR_FACTS.json first (tools/mirrorfacts.sh: commit, clean, on origin/main, register hash) and sends it
 #   tools/labmac.sh status [--host H]    capacity line, running lab processes, recent jobs
 #   tools/labmac.sh tail JOB [-f]        the job's log (last 60 lines, or follow)
 #   tools/labmac.sh cancel JOB           stop the job (labrun cancel + agentreap of its process group)
@@ -125,7 +126,9 @@ run)
 	fi
 	inner="tools/mac/pg-mac.sh"; [ -z "$ttl" ] || inner="$inner --ttl $ttl"; [ -z "$scname" ] || inner="$inner --sc $scname"; inner="$inner$envs"
 	for a in "$@"; do inner="$inner $(printf '%q' "$a")"; done
-	jid=$(labrun "$lh" --detach --no-pull -- "$inner" | tail -1) || exit 4
+	# the mirror has no .git: ship what git says here and now, so the run label basis can be computed there (MIRROR_FACTS.json)
+	tools/mirrorfacts.sh || { echo "labmac: could not write MIRROR_FACTS.json; nothing started" >&2; exit 4; }
+	jid=$(labrun "$lh" --detach --no-pull --send MIRROR_FACTS.json -- "$inner" | tail -1) || exit 4
 	case $jid in 20*) ;; *) echo "labmac: labrun did not give a job id: $jid" >&2; exit 4 ;; esac
 	echo "$jid $host $ssh $(mirror)" > "$state/$jid"
 	echo "$jid"; echo "labmac: job $jid on $host; follow: tools/labmac.sh tail $jid | status | cancel $jid | fetch $jid" >&2 ;;
