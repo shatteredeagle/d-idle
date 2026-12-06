@@ -161,3 +161,24 @@ func TestShippedAndarielRowNecromancer(t *testing.T) {
 		t.Fatalf("a class without a row must take the unscoped row: %+v", oth)
 	}
 }
+
+// Card barbarianfull: the Barbarian has its own Andariel row (class scope, staged retreat off by default until the arena
+// decides, numbers tagged U); the Paladin row stays on by default and a class without a row still takes the unscoped row.
+func TestShippedAndarielRowBarbarian(t *testing.T) {
+	bar, ok, err := pickEncounter(NameAndariel, Hero{Class: "barbarian", Melee: true})
+	if err != nil || !ok || bar.Class != "barbarian" || !bar.Enabled || bar.OnByDefault || bar.Retreat != "portal" || !bar.PortalBeforePull {
+		t.Fatalf("barbarian row: %+v ok=%v err=%v", bar, ok, err)
+	}
+	if err := bar.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(bar.Stage.Note, "U until its arena") {
+		t.Errorf("the note must tag the numbers U: %q", bar.Stage.Note)
+	}
+	if RetreatOn(NameAndariel, Hero{Class: "barbarian", Melee: true}, false) || !RetreatOn(NameAndariel, Hero{Class: "barbarian", Melee: true}, true) {
+		t.Error("barbarian retreat: off by default, on when the knob forces it")
+	}
+	if pal, _, _ := pickEncounter(NameAndariel, Hero{Class: "paladin", Melee: true}); pal.Class != "paladin" || !pal.OnByDefault {
+		t.Errorf("paladin row changed: %+v", pal)
+	}
+}

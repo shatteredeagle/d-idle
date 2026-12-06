@@ -239,14 +239,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a0e5318c5 12-05 23:04 `Merge agent/barbarian: Merge origin/main into agent/barbarian` (barbarian)
+- b5558fd92 12-05 23:01 `Merge origin/main into agent/barbarian` (-)
 - 8231c3b29 12-05 22:27 `Merge agent/stage2: Merge origin/main into agent/stage2` (stage2)
 - 85baa52c5 12-05 22:18 `Merge origin/main into agent/stage2` (-)
+- b9adabe75 12-05 21:46 `Merge origin/main into agent/barbarian: shouts use the skill-row margin` (barbarianfull)
 - fbd4d787b 12-05 21:20 `Merge agent/questionswave1: Merge branch 'main' into questionswave1` (questionswave1)
 - 82e3dc532 12-05 21:20 `Merge agent/wiring: Merge branch 'main' into wiredeliv` (wiring)
 - ff02e8651 12-05 21:18 `Merge branch 'main' into questionswave1` (-)
 - d51f4e9fc 12-05 21:18 `Merge branch 'main' into wiredeliv` (-)
 - 4165ddeea 12-05 21:08 `Merge agent/tmpfix: tmpfix: Go temp dir on disk (agentrun, preflight-local, gowhole-early)` (tmpfix)
-- 0473a96e4 12-05 21:08 `Merge agent/beltrefill: beltrefill: card partial (arm C not run)` (beltrefill)
-- e2b4fa5bf 12-05 20:28 `Merge remote-tracking branch 'origin/main' into agent/questionswave1` (-)
-- f532cd722 12-05 20:20 `wiring: merge main; hammer spots stay with palskills (standSpot), drop hammerTick` (-)
 <!-- statusgen:end -->
