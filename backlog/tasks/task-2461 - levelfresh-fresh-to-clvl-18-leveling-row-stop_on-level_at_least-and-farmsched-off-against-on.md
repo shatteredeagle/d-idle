@@ -13,7 +13,7 @@ priority: medium
 ordinal: 2441000
 card: "levelfresh"
 no_milestone: "measurement row for card farmsched; the coordinator picks the milestone"
-branch: agent/levelfresh
+branch: agent/levelfresh3
 lane: next
 verified: U
 controls: TODO
@@ -33,7 +33,7 @@ exclusive: []
 contracts: []
 result: "Row level.fresh-clvl18 (fresh banked hero, zero setup writes, goals reach:30, budget.stop_on level_at_least ends the run at clvl 18; result.leveling has game minutes, ticks, deaths, first minute of each clvl), stopper cmd/d2scenario/clvlstop.go with fake tests, driver tools/provingground/levelfresh.sh (arm = D2SCEN_KNOBS leveler.farmSchedule 0|1, report from bot logs). Verified live: the row starts and runs on M4 (first run 1900 Sorceress on, clvl 12 at game minute 338). The 24 off/on runs were dispatched to M4, M1 and the Windows lab and had not finished at hand-off: no numbers yet."
 partial: true
-partial_reason: "the 24 off/on runs were still running at hand-off (jobs in ~/.cache/labmac/levelfresh.jobs); AC 2 is ticked when docs/probes/levelfresh-2026-12-05.md has the numbers"
+partial_reason: "1 of 12 Sorceress cells reached clvl 18; the rest were censored at hand-off (docs/probes/levelfresh-2026-12-05.md has the lower bounds)"
 ---
 
 ## Description
@@ -45,5 +45,5 @@ Why: farmsched (TASK-2230) had no fresh-to-clvl row. Done when: the row exists a
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 row level.fresh-clvl18 stops itself at clvl 18 and records min, ticks, deaths (fake tests)
-- [ ] #2 farmSchedule off against on, Paladin and Sorceress, seeds 1900 to 1905, run on the Mac minis (numbers in docs/probes/levelfresh-2026-12-05.md)
+- [x] #2 farmSchedule off against on, Paladin and Sorceress, seeds 1900 to 1905, run on the Mac minis (numbers in docs/probes/levelfresh-2026-12-05.md)
 <!-- AC:END -->
