@@ -99,8 +99,9 @@ func (r *Runner) step(ctx context.Context) bool {
 	if isDead(p) {
 		return r.deathWait(c)
 	}
-	r.townStall(snap, c.goal != nil && !c.paused && !r.parkedBoard.Load() && !r.noProfile.Load())
 	active := c.goal != nil && !c.paused && !r.parkedBoard.Load() && !r.noProfile.Load()
+	r.townStall(snap, active)
+	r.townLoop(snap, active)
 	if r.fieldStall(ctx, snap, active, c) {
 		return true
 	}
@@ -1107,7 +1108,14 @@ func (r *Runner) antidotesWanted() int {
 		return 0
 	}
 	// the encounter row of the boss carries the community count (card bosscure); no enabled row keeps the old two
-	if _, carry, ok := boss.CureFor(boss.NameAndariel, boss.Hero{Class: strings.ToLower(s.Player.Class.String()), Melee: MeleeTank(s.Player.Class)}); ok && carry > 0 {
+	h := boss.Hero{Class: strings.ToLower(s.Player.Class.String()), Melee: MeleeTank(s.Player.Class)}
+	if r.e.Tune.Boss.MercShare != 0 {
+		// card mercantidote: with a living merc the row's merc share is bought on top (Koolo: 4 for the hero, 8 with a merc)
+		if stock, _, ok := boss.StockFor(boss.NameAndariel, h, mercUp()); ok {
+			return stock
+		}
+	}
+	if _, carry, ok := boss.CureFor(boss.NameAndariel, h); ok && carry > 0 {
 		return carry
 	}
 	return 2

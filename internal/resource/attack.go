@@ -87,6 +87,15 @@ func AttackChoice(in Input, t Tuning) AttackDecision {
 			}
 		}
 	}
+	// Card manaidle (Kolbot-SoloPlay issue 31, a low necromancer waited for one mana): an early caster with no mana potion left does not
+	// stand and wait, the free basic attack goes on. Pack size does not matter at this level; danger 2 and a hurt hero still do.
+	if t.IdleBasicClvl > 0 && in.Level > 0 && in.Level < t.IdleBasicClvl && in.Belt.MP == 0 && in.hasMelee() && in.LifePct() >= t.MeleeMinLifePct && in.PackDanger < 2 {
+		for _, s := range in.Skills {
+			if s.Melee {
+				return AttackDecision{Kind: Melee, Skill: s, Reason: "out of mana, no mana potion, early level: basic attack"}
+			}
+		}
+	}
 	// A back-off loop that has run its course: the pack follows, mana does not come back on the move, and standing
 	// still is "unsafe" for ever. Swing the weapon (any pack size) rather than run in circles; danger 3 still flees.
 	if t.BackoffMaxSteps > 0 && in.BackoffSteps >= t.BackoffMaxSteps && in.hasMelee() && in.LifePct() >= t.MeleeMinLifePct && in.PackDanger < 3 {

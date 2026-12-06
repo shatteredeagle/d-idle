@@ -75,3 +75,59 @@ func TestTownStallResets(t *testing.T) {
 	}
 	_ = context.Background
 }
+
+func (g *rig) loopArrival(killed bool) {
+	g.w.set(func(w *world) { w.area = 2 })
+	g.clock.Sleep(time.Minute)
+	g.r.poll()
+	g.r.townLoop(g.r.latest(), true)
+	if killed {
+		g.r.obMu.Lock()
+		g.r.ob.killXPAt = g.r.e.Clock.Now()
+		g.r.obMu.Unlock()
+	}
+	g.w.set(func(w *world) { w.area = 1 })
+	g.clock.Sleep(time.Minute)
+	g.r.poll()
+	g.r.townLoop(g.r.latest(), true)
+}
+
+// Card townloopguard: town arrivals with no kill, xp or quest step between them end at bot.townLoopTrips (the trip is dropped and
+// its cooldown restarted); a kill between arrivals resets the count; knob 0 and an inactive goal are silent. Both classes.
+func TestTownLoopGuard(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		g := newRig(t)
+		g.w.set(func(w *world) { w.area, w.class = 1, class })
+		g.r.e.Tune.Bot.TownLoopTrips = 3
+		g.r.poll()
+		g.r.townLoop(g.r.latest(), true) // first look: arms
+		g.r.loop.trip = &trip{stage: 1}
+		g.loopArrival(false) // arrival 2 (count 1 armed at first? the first look in town is arrival 1)
+		if g.r.loop.trip == nil {
+			t.Fatalf("%v: acted at arrival 2", class)
+		}
+		g.loopArrival(false)
+		if g.r.loop.trip != nil {
+			t.Fatalf("%v: trip not dropped at arrival 3 (count %d)", class, g.r.loop.townLoopTrips)
+		}
+		if g.r.ob.lastTrip.IsZero() {
+			t.Fatalf("%v: trip cooldown not restarted", class)
+		}
+		// a kill between arrivals resets the count
+		g.r.loop.trip = &trip{stage: 1}
+		g.loopArrival(true)
+		g.loopArrival(true)
+		g.loopArrival(true)
+		if g.r.loop.trip == nil {
+			t.Fatalf("%v: acted although the hero killed between the arrivals", class)
+		}
+		// knob 0: silent
+		g.r.e.Tune.Bot.TownLoopTrips = 0
+		for i := 0; i < 5; i++ {
+			g.loopArrival(false)
+		}
+		if g.r.loop.trip == nil {
+			t.Fatalf("%v: knob 0 acted", class)
+		}
+	}
+}
