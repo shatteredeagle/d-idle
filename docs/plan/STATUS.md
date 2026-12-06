@@ -169,7 +169,7 @@
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
-| officialcert | proposed | - | `data/seeds/heldout.d/officialcert.json`<br>`docs/probes/official-cert-2026-12-06.md`<br>`docs/probes/official-cert-2026-12-06/` | - |
+| officialcert | queued | - | `data/seeds/heldout.d/officialcert.json`<br>`docs/probes/official-cert-2026-12-06.md`<br>`docs/probes/official-cert-2026-12-06/` | - |
 | testerpack | proposed | - | `tools/tester-pack.sh`<br>`docs/tester-guide.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |

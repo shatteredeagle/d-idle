@@ -1,7 +1,7 @@
 ---
 id: TASK-2838
 title: 'officialcert: certifying run of the two official Andariel rows from town (Paladin, Sorceress, n = 10)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-06T15:52:00Z'
@@ -25,6 +25,7 @@ owns:
   - "docs/probes/official-cert-2026-12-06/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-06 16:25'
 ---
 
 ## Description
