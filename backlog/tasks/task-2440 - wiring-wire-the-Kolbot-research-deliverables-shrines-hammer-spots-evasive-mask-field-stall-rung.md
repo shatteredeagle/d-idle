@@ -1,6 +1,6 @@
 ---
 id: TASK-2440
-title: 'wiring: call the Kolbot research deliverables (shrines, hammer spots, evasive mask, field stall rung)'
+title: 'wiredeliv: call the Kolbot research deliverables (shrines, hammer spots, evasive mask, field stall rung)'
 status: In Progress
 assignee:
   - credit-runner
