@@ -100,7 +100,11 @@ func (r *Runner) step(ctx context.Context) bool {
 		return r.deathWait(c)
 	}
 	r.townStall(snap, c.goal != nil && !c.paused && !r.parkedBoard.Load() && !r.noProfile.Load())
-	if r.campaignStall(ctx, snap, c.goal != nil && !c.paused && !r.parkedBoard.Load() && !r.noProfile.Load()) {
+	active := c.goal != nil && !c.paused && !r.parkedBoard.Load() && !r.noProfile.Load()
+	if r.fieldStall(ctx, snap, active, c) {
+		return true
+	}
+	if r.campaignStall(ctx, snap, active) {
 		return true
 	}
 	if r.droughtCheck(ctx, snap, c) {
