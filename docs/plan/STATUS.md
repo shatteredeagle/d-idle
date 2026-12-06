@@ -249,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dc87cfbc6 12-06 11:30 `Merge agent/officialtool: Merge branch 'main' into officialtool` (officialtool)
+- e9dec3997 12-06 11:28 `Merge branch 'main' into officialtool` (-)
 - 44d5bc5c4 12-06 11:26 `Merge agent/officialcert: Merge branch 'main' into officialcert` (officialcert)
 - 9e5d0fccc 12-06 11:26 `Merge agent/fidissues: Merge branch 'main' into fidissues` (fidissues)
 - 3b95b6aa7 12-06 11:25 `Merge branch 'main' into officialcert` (-)
@@ -257,6 +259,4 @@
 - 08fe49446 12-06 11:14 `Merge branch 'main' into fidupstream` (-)
 - bfb394653 12-06 11:12 `Merge agent/act5fid: Merge branch 'main' into act5fid` (act5fid)
 - 638659774 12-06 11:11 `Merge branch 'main' into act5fid` (-)
-- 0eb3125f5 12-06 11:05 `Merge agent/fmlight: Merge branch 'main' into fmlight` (fmlight)
-- abe9f60d4 12-06 11:03 `Merge branch 'main' into fmlight` (-)
 <!-- statusgen:end -->
