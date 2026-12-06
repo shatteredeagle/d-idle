@@ -143,6 +143,8 @@ type Profile struct {
 	Recasts []RecastRule `json:"recasts,omitempty"`
 	// SkillRows are the per-skill rows (skillrows.go): target filter, no-walk, hold-off from exploders, worn-item check, buff margin.
 	SkillRows []SkillRow `json:"skillRows,omitempty"`
+	// Safety overrides the crowd numbers of the survival ladder for this profile (safetyrule.go); nil = the knobs alone.
+	Safety *SafetyRule `json:"safety,omitempty"`
 }
 
 // NecroParams is the upkeep data of a Necromancer profile; combat/necro.go holds no skill name.
@@ -334,6 +336,9 @@ func loadClassData() *classData {
 				classDB.blocked[s.Name] = true
 			}
 			classDB.skills[s.Name] = skillMeta{Kind: kindOf(s.Kind), Range: s.Range, Hand: handOf(s.Hand), Hold: s.Hold}
+		}
+		if err := validateSafety(pr.Profiles); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateMarks(pr.Profiles); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())

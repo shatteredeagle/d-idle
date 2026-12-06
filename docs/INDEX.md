@@ -1243,6 +1243,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [backlog-verify-2026-11-29.md](probes/backlog-verify-2026-11-29.md): Backlog Verify backfill (card backlogstates, 2026-11-29) (status: current (one-off record of the Verify backfill; reader: the coordinator, who sets each card Done after its...)
 - [backlog-web-2026-11-29.md](probes/backlog-web-2026-11-29.md): Backlog.md web board on the NAS: back online (2026-11-29) (status: current. Design and deploy steps: `docs/process/backlog-board-nas.md` (deployed 2026-11-05). Tags: V...)
 - [barbarian-andariel-2026-12-05.md](probes/barbarian-andariel-2026-12-05.md): Barbarian Andariel from town: kit, builds and levels (card barbarianfull, 2026-12-05)
+- [barbarian-levers-2026-12-06.md](probes/barbarian-levers-2026-12-06.md): Barbarian Andariel levers 1 to 3 (card barbsmelevers, TASK-2472, 2026-12-06)
 - [barbarian-sme-review-2026-12-06.md](probes/barbarian-sme-review-2026-12-06.md): Barbarian Andariel: veteran review and five levers (card barbsme, 2026-12-06)
 - [barbshouts-buff-uptime-2026-12-04.md](probes/barbshouts-buff-uptime-2026-12-04.md): barbshouts: Barbarian buff uptime on the Mac lab, default table before and after (2026-12-04)
 
@@ -1253,6 +1254,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [belt-refill-2026-12-05.md](probes/belt-refill-2026-12-05.md): Belt refill and belt-first potion counting (card beltrefill 2400), 2026-12-05 (status: PARTIAL. Code and offline tests are done; the three-arm death check is only partly run because the Mac and...)
+- [beltgrade-2026-12-06.md](probes/beltgrade-2026-12-06.md): beltgrade: best healing grade in the belt (card beltgrade, 2026-12-06)
 - [boardorder-2026-11-20.md](probes/boardorder-2026-11-20.md): boardorder scenarios, builder long lane, 2026-11-20 (CHEATED setups: mechanics only)
 - [boardsm-progress-2026-11-21.md](probes/boardsm-progress-2026-11-21.md): Quest board state machine: migration progress (2026-11-21) (status: current. One line per merged card (design `docs/design/fable-review-2026-11-21/quest-board.md` section 5)....)
 - [boardsm-scenarios-2026-11-21.md](probes/boardsm-scenarios-2026-11-21.md): Quest board state machine scenarios, first live run (2026-11-21) (status: current. Tags: V verified (run id named), S secondary, U unverified. Host: the second worker host (16...)

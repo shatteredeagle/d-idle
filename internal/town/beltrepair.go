@@ -3,6 +3,8 @@ package town
 import (
 	"context"
 	"fmt"
+	"slices"
+	"sort"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/input"
@@ -84,15 +86,9 @@ func beltUnitAt(inv *d2.Inventory, box int) (d2.Unit, bool) {
 	return d2.Unit{}, false
 }
 
-// beltToPack takes one potion out of its belt box into the first free pack cell: the item verb when the backend has one
-// (U: the verb is documented for pack and stash; a belt item is the same ToCursor/ToGrid pair), else a click on the box
-// and a put in the pack (U for d2d: does a left click on a belt box lift the potion; game.exe does).
+// beltToPack takes one potion out of its belt box into the first free pack cell: a click on the box and a put in the pack
+// (V live on the M4 lab, card beltgrade: the item verb refuses a belt item, "place: not in a grid", and Move means pack and stash) (U for d2d: does a left click on a belt box lift the potion; game.exe does).
 func (t *Town) beltToPack(ctx context.Context, lay *panel.Layout, u d2.Unit, slots int) error {
-	if t.mover != nil {
-		if done, err := t.mover.Move(ctx, u.ID, false); done {
-			return err
-		}
-	}
 	slot, ok := lay.Slots["belt"]
 	if !ok {
 		return fmt.Errorf("town: no belt slot in the layout")
@@ -122,4 +118,95 @@ func (t *Town) beltToPack(ctx context.Context, lay *panel.Layout, u d2.Unit, slo
 		return fmt.Errorf("town: %s is not in the pack after the move", t.nameOf(u))
 	}
 	return nil
+}
+
+// beltUpgrade lists the belt potions to swap for a better grade of the same kind that sits in the pack (beltgrade: Minor
+// Healing filled the belt while Light Healing drops stayed in the pack and the hero chickened with a belt of weak
+// potions). Healing and mana only (rejuvenation is already best-first), only in town, only grades the plan band allows,
+// the weakest belt potions first, at most BeltUpgradeMax. Each pair is belt grade < pack grade, so after the swap the
+// fill puts the better grade into the freed boxes and nothing is left to swap: it converges. Pure.
+func (t *Town) beltUpgrade(s *d2.Snapshot) []d2.Unit {
+	if s == nil || s.Inventory == nil || s.Player == nil || !s.Player.InTown() || t.tune().BeltUpgradeMax <= 0 {
+		return nil
+	}
+	band := t.plan(s.Player)
+	var out []d2.Unit
+	for _, k := range []belt.Kind{belt.HP, belt.MP} {
+		var inBelt, inPack []d2.Unit
+		for _, u := range s.Inventory.Container(d2.ContBelt) {
+			if u.Item != nil && belt.PotionKind(t.base(u)) == k {
+				inBelt = append(inBelt, u)
+			}
+		}
+		for _, u := range s.Inventory.Container(d2.ContInventory) {
+			if belt.PotionKind(t.base(u)) == k && belt.Tier(t.base(u)) <= band.MaxTier(k) {
+				inPack = append(inPack, u)
+			}
+		}
+		room := band.Capacity(k, belt.Read(t.e.Data, s.Inventory).Slots) - len(inBelt)
+		if room < 0 {
+			continue // over the plan: a swapped-out potion would not come back, so the belt would end up thinner
+		}
+		sort.SliceStable(inBelt, func(i, j int) bool { return belt.Tier(t.base(inBelt[i])) < belt.Tier(t.base(inBelt[j])) })
+		sort.SliceStable(inPack, func(i, j int) bool { return belt.Tier(t.base(inPack[i])) > belt.Tier(t.base(inPack[j])) })
+		// the fill puts the best `room` pack potions into free boxes without any swap; only the ones beyond that need one
+		for i := 0; i < len(inBelt) && room+i < len(inPack) && len(out) < t.tune().BeltUpgradeMax; i++ {
+			if belt.Tier(t.base(inBelt[i])) >= belt.Tier(t.base(inPack[room+i])) {
+				break
+			}
+			out = append(out, inBelt[i])
+		}
+		// ORDER: the hotkey drinks the lowest box of a column, so a weaker potion below a better one is drunk first. Pull
+		// such a front potion out; the fill puts it back on top of the column (the lowest FREE box). Each potion at most once,
+		// so a backend whose belt does not close the gap cannot loop (t.pulled).
+		for _, u := range inBelt {
+			if len(out) >= t.tune().BeltUpgradeMax || slices.ContainsFunc(out, func(o d2.Unit) bool { return o.ID == u.ID }) || t.pulled[u.ID] {
+				continue
+			}
+			if beltHasBetterAbove(t, inBelt, u) {
+				out = append(out, u)
+			}
+		}
+	}
+	return out
+}
+
+// beltHasBetterAbove reports a potion of a better grade in the same belt column, in a higher box than u.
+func beltHasBetterAbove(t *Town, same []d2.Unit, u d2.Unit) bool {
+	box := u.Item.GY*belt.Columns + u.Item.GX
+	for _, o := range same {
+		ob := o.Item.GY*belt.Columns + o.Item.GX
+		if ob%belt.Columns == box%belt.Columns && ob > box && belt.Tier(t.base(o)) > belt.Tier(t.base(u)) {
+			return true
+		}
+	}
+	return false
+}
+
+// upgradeBelt moves the potions beltUpgrade chose out to the pack (the pack must be open); the fill that follows puts the
+// better grade in, best first. Returns how many it moved.
+func (t *Town) upgradeBelt(ctx context.Context, lay *panel.Layout, up []d2.Unit, rep *BeltFillReport) int {
+	moved := 0
+	s, err := t.current()
+	if err != nil {
+		return 0
+	}
+	slots := belt.Read(t.e.Data, s.Inventory).Slots
+	t.e.Log.Info(fmt.Sprintf("belt grade: swapping %d belt potions for a better grade from the pack", len(up)), "slots", slots)
+	for _, u := range up {
+		if ctx.Err() != nil {
+			break
+		}
+		if t.pulled == nil {
+			t.pulled = map[uint32]bool{}
+		}
+		t.pulled[u.ID] = true
+		if err := t.beltToPack(ctx, lay, u, slots); err != nil {
+			t.e.Log.Warn("belt grade: could not move a potion out", "item", t.nameOf(u), "err", err)
+			break
+		}
+		moved++
+		rep.Repaired++
+	}
+	return moved
 }

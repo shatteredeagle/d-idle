@@ -539,7 +539,8 @@ func heartbeat(ctx context.Context, d deps, k *stateKeeper, dataDir, tokenFile s
 		}
 		stopFile := filepath.Join(dataDir, stopRequestFile)
 		if _, err := os.Stat(stopFile); err == nil {
-			_ = os.Remove(stopFile)
+			// Windows refuses to delete a file its writer (`didle stop`) still has open; retry, as for state.json.
+			_ = retrySharing(func() error { return os.Remove(stopFile) })
 			k.setState(stStopping)
 			onStop()
 			return
