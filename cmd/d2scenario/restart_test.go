@@ -17,3 +17,10 @@ func TestRestartBudget(t *testing.T) {
 		t.Fatalf("a spent budget still gets one minute: %s", h)
 	}
 }
+
+func TestLastVirtualMinFromVtMsWithoutPace(t *testing.T) {
+	log := []byte(`{"msg":"x","vtMs":9960}` + "\n" + `{"msg":"y","vtMs":554600}` + "\n")
+	if m := lastVirtualMin(log); m < 9.2 || m > 9.25 {
+		t.Fatalf("virtual minutes from vtMs = %v, want about 9.24", m)
+	}
+}
