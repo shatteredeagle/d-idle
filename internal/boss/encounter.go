@@ -97,6 +97,13 @@ type Encounter struct {
 	// row, with the retreat tactic on or off.
 	PreAntidotes   int `json:"preAntidotes,omitempty"`
 	CarryAntidotes int `json:"carryAntidotes,omitempty"`
+	// MercAntidotes (card mercantidote, Koolo: 4 antidotes for the hero, 8 with a merc) is the share added to the stock while a merc
+	// lives and handed to the merc after the restock visit (Opts.MercShare, knob boss.mercShare). 0 = none.
+	MercAntidotes int `json:"mercAntidotes,omitempty"`
+	// RestockVisit (card stageonce, Koolo: arrive, portal out, restock, portal back, one fixed stand point) runs one restock trip through
+	// the staging portal at the arrival, before the crowd and the pull, when the kit is short or the merc is owed its share. The hero
+	// returns to the one fixed stand point (the stage point). Opts.Restock (knob boss.restockVisit) switches it.
+	RestockVisit bool `json:"restockVisit,omitempty"`
 }
 
 // retreatLine is the life percent under which the hero retreats now: the row's line, raised to the crowd line while a crowd
@@ -176,6 +183,9 @@ func (e Encounter) Validate() error {
 	}
 	if e.PreAntidotes < 0 || e.PreAntidotes > 9 || e.CarryAntidotes < 0 || e.CarryAntidotes > 12 || e.PreAntidotes > e.CarryAntidotes && e.CarryAntidotes > 0 {
 		return fmt.Errorf("encounter %s: preAntidotes %d / carryAntidotes %d out of range", e.Boss, e.PreAntidotes, e.CarryAntidotes)
+	}
+	if e.MercAntidotes < 0 || e.MercAntidotes > 8 || e.MercAntidotes > 0 && e.CarryAntidotes <= 0 || e.RestockVisit && e.CarryAntidotes <= 0 {
+		return fmt.Errorf("encounter %s: mercAntidotes %d / restockVisit need carryAntidotes > 0 (have %d)", e.Boss, e.MercAntidotes, e.CarryAntidotes)
 	}
 	if !e.Enabled {
 		return nil
@@ -296,6 +306,24 @@ func CureFor(bossName string, h Hero) (pre, carry int, ok bool) {
 	return e.PreAntidotes, e.CarryAntidotes, true
 }
 
+// StockFor is the antidote stock the town visits buy for the boss: the row's carry count plus its merc share while a merc lives
+// (card mercantidote). ok is false without an enabled row; share reports the merc part.
+func StockFor(bossName string, h Hero, mercAlive bool) (stock, share int, ok bool) {
+	e, found, err := pickEncounter(bossName, h)
+	if err != nil || !found || !e.Enabled || e.CarryAntidotes == 0 {
+		return 0, 0, false
+	}
+	if mercAlive {
+		share = e.MercAntidotes
+	}
+	return e.CarryAntidotes + share, share, true
+}
+
+// MercFeeder is the optional Actions extension that hands the merc n antidotes (the hero's cursor onto the merc, as with potions).
+type MercFeeder interface {
+	FeedMerc(ctx context.Context, antidotes int) error
+}
+
 // RetreatOn reports whether the staged retreat runs for the boss and hero: the picked row is enabled and either the knob
 // forces every row on (force) or the row is on by default.
 func RetreatOn(boss string, h Hero, force bool) bool {
@@ -358,6 +386,59 @@ func (r *runner) pickEncounter(ctx context.Context) error {
 	}
 	r.enc = r.encounter(Hero{Class: v.Class, Melee: v.Melee})
 	r.encPicked = true
+	return nil
+}
+
+// restockVisit is the one staged restock trip at the arrival (card stageonce, mercantidote): with the portal open it goes to town
+// when the antidote stock is short of the row's carry count (plus the merc share while a merc lives) or the life is under the
+// pull line, hands the merc its share, and walks back to the one fixed stand point. It does not use up a retreat trip.
+func (r *runner) restockVisit(ctx context.Context) error {
+	e := r.enc
+	if e == nil || !r.portal || !r.o.Restock || !e.RestockVisit {
+		return nil
+	}
+	sg, ok := r.a.(Stager)
+	if !ok {
+		return nil
+	}
+	v, err := r.w.View(ctx)
+	if err != nil {
+		return err
+	}
+	share := 0
+	if v.MercAlive && r.o.MercShare {
+		share = e.MercAntidotes
+	}
+	want := e.CarryAntidotes + share
+	if v.Antidotes >= want && (e.PullMinPct <= 0 || v.LifePct() >= e.PullMinPct) {
+		return nil
+	}
+	r.phase("restock-visit")
+	r.note("restock visit: %d antidotes of %d (merc share %d), life %d%%", v.Antidotes, want, share, v.LifePct())
+	if err := sg.PortalTrip(ctx); err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		r.note("restock trip: %v", err)
+		return passFatal(err)
+	}
+	if share > 0 {
+		if mf, ok := r.a.(MercFeeder); ok {
+			if err := mf.FeedMerc(ctx, share); err != nil {
+				if ctx.Err() != nil {
+					return ctx.Err()
+				}
+				r.note("feed merc: %v", err)
+			}
+		}
+	}
+	if p := r.stagePoint(); r.w != nil {
+		if v2, err := r.w.View(ctx); err == nil && v2.Pos.Dist(p) > 6 {
+			if err := r.a.GoTo(ctx, p); err != nil {
+				r.note("stand point goto: %v", err)
+			}
+		}
+	}
 	return nil
 }
 

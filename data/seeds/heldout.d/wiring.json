@@ -1,0 +1,75 @@
+{
+ "wiring_noregression": {
+  "key": "wiring_noregression",
+  "boss": "Andariel",
+  "difficulty": "normal",
+  "decided": "2026-12-05 (owner priority brief, agent wiring)",
+  "registered": "2026-12-05, before any run of this block",
+  "state": "fresh (never used before)",
+  "judge": "the runner's result file per run (boss_killed, status, no_writes); no hand verdict",
+  "attempts": "one run per seed per arm; a VOID run is rerun unchanged on the same seed",
+  "arms": "Paladin and Sorceress clvl 18 gate cell (arenagates recipe): before = origin/main tree, after = agent/wiring tip, aa = a second run of origin/main on other fresh seeds; pass rule: kills of 8 after must not drop below before by more than the before-vs-aa difference",
+  "cells": {
+   "pal18_before": [
+    4300,
+    4301,
+    4302,
+    4303,
+    4304,
+    4305,
+    4306,
+    4307
+   ],
+   "pal18_after": [
+    4308,
+    4309,
+    4310,
+    4311,
+    4312,
+    4313,
+    4314,
+    4315
+   ],
+   "pal18_aa": [
+    4316,
+    4317,
+    4318,
+    4319,
+    4320,
+    4321,
+    4322,
+    4323
+   ],
+   "sor18_before": [
+    4324,
+    4325,
+    4326,
+    4327,
+    4328,
+    4329,
+    4330,
+    4331
+   ],
+   "sor18_after": [
+    4332,
+    4333,
+    4334,
+    4335,
+    4336,
+    4337,
+    4338,
+    4339
+   ],
+   "sor18_aa": [
+    4340,
+    4341,
+    4342,
+    4343,
+    4344,
+    4345,
+    4346,
+    4347
+   ]
+  }
+ }
+}

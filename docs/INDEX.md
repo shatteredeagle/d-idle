@@ -44,6 +44,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0031-synthetic-proof-over-user-look.md](adr/0031-synthetic-proof-over-user-look.md): 0031: Synthetic proof replaces "the user has seen it work live"
 - [0032-standalone-app.md](adr/0032-standalone-app.md): 0032: d.idle ships as a stand-alone app; free Akara respec from plan data
 - [0033-setup-equipped.md](adr/0033-setup-equipped.md): 0033: SETUP-EQUIPPED, a run label for fixed gear tiers
+- [0034-no-live-questions.md](adr/0034-no-live-questions.md): 0034: d.idle drops the live player questions
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -778,7 +779,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [wiring-2026-11-15.md](survival/wiring-2026-11-15.md): Survival shadow lines missing in the sandbox (diagnosis 2026-11-15)
 - [zonemodel.md](survival/zonemodel.md): Survival slice S-D: bot.zoneModel (card survsd, 2026-11-16) (status: RETIRED 2026-11-28 (card zoneretire, user decision): bot.zoneModel and the zone-model code path were...)
 - [swingmodel.md](swingmodel.md): Swing model of the resource simulator (TASK-404)
-- [t0-slice.md](t0-slice.md): T0 slice (TASK-21, phase A3: offline) (status: phase A3 is code and tests only (A3 wires the four T0 fight-time points on top of the five T1 points of...)
+- [t0-slice.md](t0-slice.md): T0 slice (TASK-21, phase A3: offline) (status: SUPERSEDED IN PART (owner, 2026-12-05, ADR 0034): no question card opens by default any more (knob...)
 - [tally-strip.md](tally-strip.md): Tally strip: credits from events, the strip, the charter sink (status: built offline 2026-11-07 and wired into the bot by TASK-140 (see Wiring), TASK-129 (fun loop, ADR 0018,...)
 - [task.md](task.md): Task layer (internal/task) and how the bot wires it (agent TASKLAYER)
 - [teletune.md](teletune.md): teletune: when a Teleport hop is worth it (status: card teletune, verified live in DRILLS24 (docs/probes/drills/README.md; per-hop time 18 ticks, not 33 or...)
@@ -1241,6 +1242,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [backlog-inprogress-2026-11-29.md](probes/backlog-inprogress-2026-11-29.md): In Progress triage, 2026-11-29 (status: one-off record of card `boardfix`. The permanent rule and tools are in docs/backlog-howto.md, "The board...)
 - [backlog-verify-2026-11-29.md](probes/backlog-verify-2026-11-29.md): Backlog Verify backfill (card backlogstates, 2026-11-29) (status: current (one-off record of the Verify backfill; reader: the coordinator, who sets each card Done after its...)
 - [backlog-web-2026-11-29.md](probes/backlog-web-2026-11-29.md): Backlog.md web board on the NAS: back online (2026-11-29) (status: current. Design and deploy steps: `docs/process/backlog-board-nas.md` (deployed 2026-11-05). Tags: V...)
+- [barbarian-andariel-2026-12-05.md](probes/barbarian-andariel-2026-12-05.md): Barbarian Andariel from town: kit, builds and levels (card barbarianfull, 2026-12-05)
 - [barbshouts-buff-uptime-2026-12-04.md](probes/barbshouts-buff-uptime-2026-12-04.md): barbshouts: Barbarian buff uptime on the Mac lab, default table before and after (2026-12-04)
 
 `probes/baseline-runs/20261102/`
@@ -1249,6 +1251,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [belt-refill-2026-12-05.md](probes/belt-refill-2026-12-05.md): Belt refill and belt-first potion counting (card beltrefill 2400), 2026-12-05 (status: PARTIAL. Code and offline tests are done; the three-arm death check is only partly run because the Mac and...)
 - [boardorder-2026-11-20.md](probes/boardorder-2026-11-20.md): boardorder scenarios, builder long lane, 2026-11-20 (CHEATED setups: mechanics only)
 - [boardsm-progress-2026-11-21.md](probes/boardsm-progress-2026-11-21.md): Quest board state machine: migration progress (2026-11-21) (status: current. One line per merged card (design `docs/design/fable-review-2026-11-21/quest-board.md` section 5)....)
 - [boardsm-scenarios-2026-11-21.md](probes/boardsm-scenarios-2026-11-21.md): Quest board state machine scenarios, first live run (2026-11-21) (status: current. Tags: V verified (run id named), S secondary, U unverified. Host: the second worker host (16...)
@@ -1272,6 +1275,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [cain-tree-scroll-2026-11-21.md](probes/cain-tree-scroll-2026-11-21.md): Cain tree stall: record 0x0018 means the scroll is long gone (cainscroll, 2026-11-21) (status: current. Tags: V verified (source named), S secondary (fork source read, not run), U unverified. Setup of...)
 - [cainfix4-2026-12-03.md](probes/cainfix4-2026-12-03.md): cainfix4: the Cain report hand-in against the reward hold, 2026-12-03 (status: current. Tags: V = read this run (bot log, taps log, split lines in the lab dir on the worker host), S =...)
 - [cainstart-2026-11-19.md](probes/cainstart-2026-11-19.md): cainstart: why `cain.scroll` stayed RED from the camp (2026-11-19) (status: current (card cainstart). Tags: V verified (run named), U unverified. CHEATED setup (clvl 17, waypoints,...)
+- [cardsoff-2026-12-05.md](probes/cardsoff-2026-12-05.md): cardsoff arena smoke, 2026-12-05 (card TASK-2344 / TASK-2370) (status: PARTIAL. Three of four arms ran in full; the Sorceress cards-on arm was cut short (3 of 8 seeds judged)...)
 - [cast-noeffect-2026-12-01.md](probes/cast-noeffect-2026-12-01.md): Cast expectation no_effect lines, 2026-12-01
 - [cellar3-gate-capture.md](probes/cellar3-gate-capture.md): Tower Cellar 3: the cut-off gate (card cellar3gate)
 - [chores2-2026-11-21.md](probes/chores2-2026-11-21.md): chores2: restock to the route guard kit, stash pays (2026-11-21) (status: current. Tags: V verified (named run or test), S secondary, U unverified. Setups of the scenario runs are...)
@@ -1429,6 +1433,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [necro-cell-reconcile-2026-12-05.md](probes/necro-cell-reconcile-2026-12-05.md): Necromancer clvl 18 arena: why 7 of 7 in one run and 0 of 8 in another (2026-12-05) (status: current (card palholy, TASK-2320, branch agent/palholy). Tags: V = run or read this session, S = derived,...)
 - [necro-readiness-2026-11-26.md](probes/necro-readiness-2026-11-26.md): Necromancer readiness audit (card necro1, 2026-11-26) (status: current. Updates docs/probes/necromancer-readiness-2026-11-22.md (S1 to S11 table) with the state of...)
 - [necro-summons-2026-12-01.md](probes/necro-summons-2026-12-01.md): Necromancer summons did not grow, Corpse Explosion never fired (2026-12-01)
 - [necrocaps-2026-11-26.md](probes/necrocaps-2026-11-26.md): Necromancer caps, curse memory and the corpse rule (cards necrocaps and necrocorpse, 2026-11-26) (status: current. Tags: V verified (how said), S read in code or data, U unverified.)
@@ -1462,6 +1467,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [paladin-tomefix-rerun-2026-11-30.md](probes/paladin-tomefix-rerun-2026-11-30.md): Paladin clone rerun after the tome id fix, 2026-11-30 (card paladintomefix, TASK-1359)
 - [paladin-uncheated-proof-2026-12-02.md](probes/paladin-uncheated-proof-2026-12-02.md): Paladin default plan, uncheated proof seeds, 2026-12-02 (card palproof1) (status: three seeds (11, 12, 13) finished, all RED; verdict in section 4. Tags: V = read in the run's result JSON,...)
 - [paladin-uncheated-proof2-2026-12-02.md](probes/paladin-uncheated-proof2-2026-12-02.md): Paladin default plan, uncheated proof 2 on main after palroute, 2026-12-02 (card palproof2) (status: three seeds (11, 12, 13) finished, all RED on the row's asserts; verdict in section 4. Tags: V = read from...)
+- [palholy-holyfire-ab-2026-12-05.md](probes/palholy-holyfire-ab-2026-12-05.md): Paladin Holy Fire first against our default: clean A/B in the Andariel arena (2026-12-05) (status: current (card palholy, TASK-2320, branch agent/palholy). Tags: V = run or read this session, S = derived,...)
 - [palskills-2026-12.md](probes/palskills-2026-12.md): palskills: Paladin skill rows, aura conditions, hammer stand spots (TASK-2420), 2026-12-05
 - [panels-live.md](probes/panels-live.md): Live check of the watch panels against real lockstep runs (panelslive) (status: measured 2026-11-08 (EST). Tags: V verified live (how stated), S code reading, U unverified. Evidence is a...)
 - [park-retry-after-release-2026-11-21.md](probes/park-retry-after-release-2026-11-21.md): Park retry after a new release (2026-11-21)
@@ -1472,6 +1478,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [postfix-soak1.md](probes/postfix-soak1.md): postfix-soak1: first soak on the fixed bot, Gate 1 shape (2026-10-31) (status: current. Read-only analysis of one finished hidden d2d soak (exit 0, 120 wall min, one injected d2d kill)....)
 - [postfix-soak2-analysis.md](probes/postfix-soak2-analysis.md): postfix-soak2 analysis: root causes of F1 to F6, the walking share and a ranked fix-card list (card... (status: current. Offline study of the finished Gate 1 soak 2 (postfix-soak2.md, origin/main 0b0bdb2, one seed, 2 h...)
 - [postfix-soak2.md](probes/postfix-soak2.md): postfix-soak2: Gate 1 of the d2d gate ladder on current main (2026-10-31) (status: current. One finished hidden d2d soak (exit 0, 120 wall min, one injected d2d kill), n=1 seed, not a...)
+- [potsupply-2026-12-06.md](probes/potsupply-2026-12-06.md): potsupply: pack potion drink window (card potsupply, 2026-12-06)
 - [provingground-act1more-2026-11-20.md](probes/provingground-act1more-2026-11-20.md): Act 1 boss scenarios: Blood Raven, Tools of the Trade, Andariel (card act1more, 2026-11-20) (status: current. Tags: V verified (named run or test), S secondary, U unverified. Every setup is CHEATED (level,...)
 - [provingground-act1next-2026-11-20.md](probes/provingground-act1next-2026-11-20.md): Act 1 inventory and the next two scenario parts (card act1next, 2026-11-20) (status: current. Tags: V verified (named run or test), S secondary, U unverified. Every scenario setup is CHEATED...)
 - [provingground-cain-2026-11-19.md](probes/provingground-cain-2026-11-19.md): Proving Ground rerun: Cain scroll scenarios on main with cainfix2 (2026-11-19) (status: current (card pgcain). Tags: V verified (run named), S secondary, U unverified. All runs on the builder...)
@@ -1483,9 +1490,11 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ptrclick.md](probes/ptrclick.md): ptrclick: is d2d's click-targeting a deviation from game.exe, or only our harness? (TASK-179) (status: plan, nothing run live. Tags: V verified (how stated), S read in code, U unverified. Card:...)
 - [quest-drill-matrix-2026-11-23.md](probes/quest-drill-matrix-2026-11-23.md): Quest drill matrix, 2026-11-23 (card qdmatrix) (status: current, kept up to date through the night of 2026-11-22. Tags: V verified (named run), S secondary...)
 - [quest-step-catalogue.md](probes/quest-step-catalogue.md): Quest step catalogue (generated) (status: current. GENERATED by `go run ./cmd/stepcat catalogue` from `data/questboard/act1..5.json`,...)
+- [questions-evidence-2026-12-05.md](probes/questions-evidence-2026-12-05.md): Question answer rates from the records at hand, 2026-12-05 (status: read-only evidence for the owner decision to drop the live questions (card qevidence, TASK-2342; review...)
 - [questy-chunk-start-2026-11-27.md](probes/questy-chunk-start-2026-11-27.md): Why Questy's quest chunks never start (2026-11-27) (status: probe result, read-only on the Questy sandbox (2026-11-28 00:22 UTC). Answers the open question of...)
 - [questy-fresh-2026-11-28.md](probes/questy-fresh-2026-11-28.md): Questy fresh hero, 2026-11-28
 - [readiness-floors-2026-11-24.md](probes/readiness-floors-2026-11-24.md): Readiness floors from game data, not from the SME ballpark (2026-11-24)
+- [regress1-2026-12-05.md](probes/regress1-2026-12-05.md): regress1: combined no-regression check of the second wave of 2026-12-05 (card TASK-2450) (status: current (card regress1). Tags: V = read from the runner report or a log named here, S = derived from V...)
 - [respec-verb-2026-12-04.md](probes/respec-verb-2026-12-04.md): Probe: the respec verb and the Akara dialog respec on the lab d2d (card respecdriver, 2026-12-04) (status: done. Tags: **V live** (ran on the lab d2d, how said), **S** source or offline test, **U** not run. Both...)
 - [review-sweep-2026-11-28.md](probes/review-sweep-2026-11-28.md): Review sweep 2026-11-28: what is still open from the 13 Fable reviews (status: current on 2026-11-28 (card sweep1, TASK-1122). A snapshot: statuses were read from the cards and branches...)
 - [review-sweep2-2026-11-28.md](probes/review-sweep2-2026-11-28.md): Review sweep 2, 2026-11-28: the OPEN rows of sweep 1 after the fixers merged (status: current on 2026-11-28 (card sweep2, TASK-1128). A snapshot against main at `f58d585f2` (fix1b, vault2,...)
@@ -1578,6 +1587,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [warpclick-2026-11-14.md](probes/warpclick-2026-11-14.md): Warps on the rebased d2d need a Select-box click (TASK-412, 2026-11-14) (status: result record. Tags: V = run and seen on the worker host (headless throwaway heroes, seed 7 unless said);...)
 - [warptrigger-2026-11-22.md](probes/warptrigger-2026-11-22.md): warptrigger: the trigger areas of warps, read from the engine (card warptrigger, 2026-11-22) (status: current. Card `warptrigger` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user...)
 - [windows-hands-on-2026-12-05.md](probes/windows-hands-on-2026-12-05.md): Windows hands-on checks over ssh, didle 0.1.4 (2026-12-05) (status: current (card wincheck, TASK-1794). Continues the 0.1.4 Windows soak and the Windows list in...)
+- [wiring-2026-12.md](probes/wiring-2026-12.md): Wiring probe, 2026-12-05 (card wiring, TASK-2440) (status: current. Offline work; tags: V verified, S source idea, U unverified.)
 - [zone-pooledk.md](probes/zone-pooledk.md): Why the zone model never picks the Tower Cellars (toolstrade39, 2026-11-24)
 - [sentinel.md](sentinel.md): Sentinel: layer 2 failsafes (agent SENTINEL)
 - [soak-analysis.md](soak-analysis.md): Soaky soak analysis (SOAKANALYSIS, 2026-10-29) (status: SUPERSEDED in part: pre-fix baseline; the approved death rule is plan-v2 section 10.2 and...)

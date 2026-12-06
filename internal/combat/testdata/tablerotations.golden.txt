@@ -1822,6 +1822,35 @@ build-paladin_hammerdin_zeal_endgame90.json clvl 89: attack Blessed Hammer|Zeal|
 build-paladin_hammerdin_zeal_endgame90.json clvl 8: attack Smite|Attack; buffs ; auras Might
 build-paladin_hammerdin_zeal_endgame90.json clvl 90: attack Blessed Hammer|Zeal|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
 build-paladin_hammerdin_zeal_endgame90.json clvl 9: attack Smite|Attack; buffs ; auras Might
+build-paladin_holyfire_first.json clvl 10: attack Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 11: attack Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 12: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 13: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 14: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 15: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 16: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 17: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 18: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 19: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 20: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 21: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 22: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 23: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 24: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 25: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 26: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 27: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 28: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 29: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 2: attack Attack; buffs ; auras Might
+build-paladin_holyfire_first.json clvl 30: attack Zeal|Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 3: attack Attack; buffs ; auras Might
+build-paladin_holyfire_first.json clvl 4: attack Attack; buffs ; auras Might
+build-paladin_holyfire_first.json clvl 5: attack Attack; buffs ; auras Might
+build-paladin_holyfire_first.json clvl 6: attack Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 7: attack Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 8: attack Attack; buffs ; auras Holy Fire|Might
+build-paladin_holyfire_first.json clvl 9: attack Attack; buffs ; auras Holy Fire|Might
 build-paladin_v2_pts.json clvl 10: attack Attack; buffs ; auras Might
 build-paladin_v2_pts.json clvl 11: attack Attack; buffs ; auras Might
 build-paladin_v2_pts.json clvl 12: attack Zeal|Attack; buffs ; auras Might

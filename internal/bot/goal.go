@@ -231,6 +231,7 @@ func (r *Runner) forgetGame() {
 	l := &r.loop
 	l.cleared = map[int]bool{}
 	l.sweepKills = nil
+	l.shrineSeen, l.shrineTries, l.shrineUsed = nil, nil, 0
 	l.needBuff = true
 	l.stepArea = 0
 	l.waitNote = false
@@ -1670,6 +1671,9 @@ func (r *Runner) sweepPass(ctx context.Context, area int) error {
 		}
 	}
 	if !hostile() {
+		if r.shrineStep(ctx, radius) {
+			return nil // the next pass looks again
+		}
 		r.walkBackLoot(ctx, area, hostile)
 		if r.emptyAreaLeave(area) {
 			r.goldBeforeLeaving(ctx, area, radius, hostile)

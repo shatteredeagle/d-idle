@@ -119,18 +119,41 @@ func TestPackDrinkNotUsedWhenBeltHasHealing(t *testing.T) {
 	}
 }
 
-// Above the rejuvenation line nothing is drunk from the pack, and below the chicken line the character leaves.
+// Above combat.packDrinkPct (55) nothing is drunk from the pack, and below the chicken line the character leaves.
 func TestPackDrinkLines(t *testing.T) {
 	h, g := newPackHarness(t, d2.Amazon)
-	g.sim.life = 50
+	g.sim.life = 60
 	snap, _ := g.snap()
 	if a := h.f.Safety(snap); a == DrinkLife {
-		t.Errorf("50 percent: pack drink asked (%v)", a)
+		t.Errorf("60 percent: pack drink asked (%v)", a)
 	}
 	g.sim.life = 20
 	snap, _ = g.snap()
 	if a := h.f.Safety(snap); a != Chicken {
 		t.Errorf("20 percent: %v, want Chicken", a)
+	}
+}
+
+// Card potsupply: with an empty healing belt the pack is drunk from combat.packDrinkPct (55) down, not only under
+// combat.drinkRejuvPct (35) where a crowd crosses the window between two ticks. 0 restores the old window. Amazon and Sorceress.
+func TestPackDrinkWindowKnob(t *testing.T) {
+	for _, class := range []d2.Class{d2.Amazon, d2.Sorceress} {
+		h, g := newPackHarness(t, class)
+		g.sim.life = 45
+		snap, _ := g.snap()
+		if a := h.f.Safety(snap); a != DrinkLife {
+			t.Fatalf("class %v: 45 percent, safety %v, want DrinkLife", class, a)
+		}
+		if err := h.f.Act(t.Context(), DrinkLife); err != nil || !g.gone {
+			t.Errorf("class %v: act err %v gone %v", class, err, g.gone)
+		}
+		h2, g2 := newPackHarness(t, class)
+		h2.f.e.Tune.Combat.PackDrinkPct = 0
+		g2.sim.life = 45
+		snap, _ = g2.snap()
+		if a := h2.f.Safety(snap); a == DrinkLife {
+			t.Errorf("class %v: knob 0 still asks for a pack drink", class)
+		}
 	}
 }
 

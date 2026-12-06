@@ -20,7 +20,7 @@ func TestStreakTable(t *testing.T) {
 		{"safe 2", "t1.restock", nil, "no", 2, false},
 		{"normal 3", "t0.retreat.drink", nil, "run", 3, false},
 		{"risky 5 confirms", "t2.bossunsafe", nil, "go", 5, true},
-		{"hardcore drink is risky", "t0.retreat.drink", map[string]string{"hc": "hardcore"}, "run", 5, true},
+		{"hardcore drink is normal like softcore", "t0.retreat.drink", map[string]string{"hc": "hardcore"}, "run", 3, false},
 		{"return kit OK is safe", "t1.return", map[string]string{"kit": "OK"}, "no", 2, false},
 		{"return kit NONE is normal", "t1.return", map[string]string{"kit": "NONE"}, "yes", 3, false},
 		{"keep rune is normal", "t1.keep.kind", map[string]string{"itemkind": "rune"}, "sell", 3, false},

@@ -8,6 +8,18 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- potsupply: renumber card to TASK-2465 (2463 taken by cardfixdup) <!--sg:agent/potsupply-->
+- Merge remote-tracking branch 'origin/main' into agent/regress1 <!--sg:agent/regress1-->
+- levelfresh2: pass a 8 h ttl to the Mac runs <!--sg:agent/levelfresh2-->
+- Merge branch 'main' into cardfixdup <!--sg:agent/cardfixdup-->
+- Merge branch 'main' into palholy <!--sg:agent/palholy-->
+- UI inspiration wireframe page (Kolbot, SoloPlay, SoloLeveling, Koolo) under docs/design <!--sg:agent/uiwire-->
+- Merge branch 'main' into levelfresh <!--sg:agent/levelfresh-->
+- Merge origin/main into agent/barbarian <!--sg:agent/barbarian-->
+- Merge origin/main into agent/stage2 <!--sg:agent/stage2-->
+- Merge branch 'main' into questionswave1 <!--sg:agent/questionswave1-->
+- tmpfix: Go temp dir on disk (agentrun, preflight-local, gowhole-early) <!--sg:agent/tmpfix-->
+- beltrefill: card partial (arm C not run) <!--sg:agent/beltrefill-->
 - Merge remote-tracking branch 'origin/main' into agent/palskills <!--sg:agent/palskills-->
 - Merge origin/main into agent/packbuffer <!--sg:agent/packbuffer-->
 - Merge branch 'main' into questionsui <!--sg:agent/questionsui-->

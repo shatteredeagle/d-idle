@@ -21,6 +21,7 @@ type ResourceTuning struct {
 	LowManaWaitMs   int
 	WaitMaxSec      int
 	BackoffMaxSteps int // consecutive out-of-mana back-off steps before the melee fallback; 0 = never
+	IdleBasicClvl   int // below this clvl a caster with no mana potion swings the basic attack instead of waiting; 0 = off
 
 	PoorGold      int
 	ReserveGold   int
@@ -87,13 +88,15 @@ type ResourceTuning struct {
 	PackBufferPct        int // percent of the class's pack buffer (d2.PackBufferFor) a town visit buys and a trip tops up; 0 = no pack buffer (docs/research/pack-buffer-2026-12-05.md)
 	PackBufferGold       int // gold that must remain after a buffer potion is bought: the buffer never eats the kit money
 	PackBufferKeepCells  int // free pack cells the buffer leaves free (potions take a cell each and do not stack)
+	BeltRefillSec        int // seconds between field belt refills (pack potions moved to free belt slots with nothing near); 0 = no field refill
+	BeltRefillRadius     int // subtiles that must be free of hostiles for a refill when the belt holds none of a kind the pack has
 	PackBufferLowPct     int // a town trip tops the buffer up when the spare potions fall below this percent of the buffer target
 }
 
 func DefaultResourceTuning() ResourceTuning {
 	return ResourceTuning{
 		RestStartManaPct: 60, CastsPerMonster: 3, RestMaxSec: 45, EngageLifePct: 65, MinEngageLifePct: 40, RetreatDanger: 2, HPReserve: 1,
-		EconomyManaPct: 40, MeleeMinLifePct: 50, MeleeMaxPack: 3, LowManaWaitMs: 700, WaitMaxSec: 8, BackoffMaxSteps: 8,
+		EconomyManaPct: 40, MeleeMinLifePct: 50, MeleeMaxPack: 3, LowManaWaitMs: 700, WaitMaxSec: 8, BackoffMaxSteps: 8, IdleBasicClvl: 12,
 		PoorGold: 150, ReserveGold: 30, PotionGoldPct: 80, HPFirst: 3, MPFirst: 2,
 		TripHPMin: 1, TripMPMin: 0, TripMinGold: 60, FutileStep: 100, TripHealPct: 50,
 		MercDeadPack: 2,
@@ -101,7 +104,7 @@ func DefaultResourceTuning() ResourceTuning {
 		RetreatBelt: 0, RetreatCountPack: 1, ManaPaysCasts: 3, MinFieldBeltPct: 0,
 		PointsApi: 1, GearGateMode: 1, GearRiskMedium: 3, GearRiskHigh: 6, GearDeathsHigh: 4, EarlyGearMax: 15,
 		TripBudget: 3, TripWindowMin: 10, TripGoldFloor: 300,
-		PackBufferPct: 100, PackBufferGold: 250, PackBufferKeepCells: 8, PackBufferLowPct: 50,
+		PackBufferPct: 100, PackBufferGold: 250, PackBufferKeepCells: 8, PackBufferLowPct: 50, BeltRefillSec: 60, BeltRefillRadius: 12,
 		RecoveryOn: 1, RecoveryKitGold: 500, RecoveryTargetGold: 900, RecoveryMaxMin: 45, RecoveryCooldownMin: 15, RecoveryStallMin: 20, RecoveryStallGold: 100, RecoveryStallHoldMin: 60, RecoveryPotionFloor: 2, RecoveryManaFloor: 2, RecoveryXPPick: 1, RecoveryKitGate: 1, KitGateLevel: 8, KitMinHP: 4, KitMinMP: 3, KitTripCap: 2, RecoveryMaxAreaAbove: 1, BRAttempts: 3, BRLevelGap: 2,
 	}
 }
