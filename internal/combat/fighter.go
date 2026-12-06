@@ -302,7 +302,8 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 		RejuvReady: ready(PotionRejuv, t.RejuvGapMs),
 		Tune:       t,
 	}
-	in.Tune.DrinkManaPct = 0 // the mana potion is the resource policy's call (below), not Decide's
+	in.Tune = f.profileFor(p).Safety.apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
+	in.Tune.DrinkManaPct = 0                        // the mana potion is the resource policy's call (below), not Decide's
 	hs := Hostiles(snap, f.hostileCtx(p))
 	for _, h := range hs {
 		if h.Dist <= float64(t.FightRadius) {
@@ -320,8 +321,8 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 	}
 	in.CrowdFar = CrowdWithin(hs, float64(t.CrowdFarRadius))
 	in.CastGuard = castGuard(f.e.Tune.Bot, t, p, hs)
-	if t.CrowdN > 0 {
-		if in.Crowd >= t.CrowdN {
+	if in.Tune.CrowdN > 0 {
+		if in.Crowd >= in.Tune.CrowdN {
 			in.CanRetreat = f.canRetreat(snap, hs)
 		}
 	}
