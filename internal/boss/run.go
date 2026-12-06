@@ -151,6 +151,9 @@ func (r *runner) run(ctx context.Context) error {
 		return err
 	}
 	r.st.Arrival = v.Pos
+	if mw, ok := r.a.(MercWatcher); ok && r.s.MercWatchOff {
+		defer mw.MercWatch(false)()
+	}
 	if r.o.Behaviour {
 		if err := r.pickEncounter(ctx); err != nil {
 			return err

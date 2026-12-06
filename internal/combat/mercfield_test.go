@@ -213,3 +213,35 @@ func TestMercDownLeaveRetreatRespectsRunnerGuard(t *testing.T) {
 		t.Errorf("surrounded: %v", got)
 	}
 }
+
+// Card mercchores: the merc-down leave is offered at most once per merc.leaveGapSec (5 s, Kolbot's mid-fight merc trip
+// rate), and never while a boss script switched the merc watch off (Andariel). The rule reads no class: a melee and a
+// caster hero get the same answers.
+func TestMercDownLeaveGapAndWatchOff(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		t.Run(class.String(), func(t *testing.T) {
+			h, _, _ := mercHarness(t, merc.MercState{Known: true, Owned: true})
+			snap := &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{ID: 1, X: 100, Y: 100, Area: 5, Class: class}}
+			in := crowdIn(100, 8, 0, nil)
+			if got := h.f.mercDownLeave(snap, in); got != TownPortal {
+				t.Fatalf("first: %v", got)
+			}
+			if got := h.f.mercDownLeave(snap, in); got != SafetyNone {
+				t.Fatalf("inside the gap: %v", got)
+			}
+			h.f.e.Clock.Sleep(time.Duration(h.f.e.Tune.Merc.LeaveGapSec)*time.Second + time.Millisecond)
+			if got := h.f.mercDownLeave(snap, in); got != TownPortal {
+				t.Fatalf("after the gap: %v", got)
+			}
+			h.f.SetMercWatch(false)
+			h.f.e.Clock.Sleep(time.Minute)
+			if got := h.f.mercDownLeave(snap, in); got != SafetyNone {
+				t.Fatalf("watch off: %v", got)
+			}
+			h.f.SetMercWatch(true)
+			if got := h.f.mercDownLeave(snap, in); got != TownPortal {
+				t.Fatalf("watch back on: %v", got)
+			}
+		})
+	}
+}
