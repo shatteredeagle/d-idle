@@ -134,7 +134,26 @@ func applySeeds(ctx context.Context, c seedGame, su scenario.Setup, ledger, data
 				return out, fmt.Errorf("worn %s: the give left no new %s in the pack", sd.Code, sd.Code)
 			}
 			if err := do(fmt.Sprintf("item equip %d %d", id, sd.Slot), sd.Reason+" (equip)"); err != nil {
-				return out, err
+				// A two-hander (a bow) is refused while both hands hold an item (V arena smoke, card amazonfull: the start
+				// Javelin and Buckler). Take the other hand's item off into the emptied pack and wear it again; the
+				// start item stays in the pack, ledgered as a setup verb like every other seeding write.
+				if !strings.Contains(err.Error(), "twohand") || (sd.Slot != 4 && sd.Slot != 5) {
+					return out, err
+				}
+				cur, perr := packIDs(ctx, c)
+				if perr != nil {
+					return out, perr
+				}
+				for oid, it := range cur {
+					if s, _ := strconv.Atoi(it.Attrs["slot"]); it.Loc() == 1 && s == 9-sd.Slot {
+						if uerr := do(fmt.Sprintf("item unequip %d", oid), sd.Reason+" (the other hand comes off for a two-hander)"); uerr != nil {
+							return out, uerr
+						}
+					}
+				}
+				if err := do(fmt.Sprintf("item equip %d %d", id, sd.Slot), sd.Reason+" (equip, second try)"); err != nil {
+					return out, err
+				}
 			}
 			worn, err := packIDs(ctx, c)
 			if err != nil {

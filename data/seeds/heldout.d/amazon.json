@@ -1,0 +1,45 @@
+{
+ "amazon_andariel": {
+  "decided": "2026-12-06 (owner: Amazon class treatment after the Barbarian, card amazonfull 2471)",
+  "registered_before_any_run": true,
+  "claim": "Amazon Andariel from town, crowd, dressed kit (data/gearTiers/amazon.json, SETUP-EQUIPPED), Rogue merc, staged retreat on, Normal, 45 virtual minutes, runner judged, writes after start 0: kills of 8 per cell at clvl 18 and 22; A/A on the default at clvl 18 (same code, other seeds); 4-digit seeds only",
+  "builds": {
+   "default": "amazon_bow_normal30"
+  },
+  "seeds": {
+   "default_18": [
+    8100,
+    8101,
+    8102,
+    8103,
+    8104,
+    8105,
+    8106,
+    8107
+   ],
+   "default_22": [
+    8110,
+    8111,
+    8112,
+    8113,
+    8114,
+    8115,
+    8116,
+    8117
+   ],
+   "aa_default_18": [
+    8120,
+    8121,
+    8122,
+    8123,
+    8124,
+    8125,
+    8126,
+    8127
+   ],
+   "smoke_18": [
+    8190
+   ]
+  }
+ }
+}
