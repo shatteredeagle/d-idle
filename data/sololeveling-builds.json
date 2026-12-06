@@ -1,0 +1,313 @@
+{
+ "note": "Inventory of every SoloLeveling build file (libs/SoloLeveling/BuildFiles, commit e938a70, GPL-3.0; names and numbers only). Card slbuilds, 2026-12-06. Read by internal/leveler/sololeveling_test.go; the prose is docs/research/sololeveling-build-inventory-2026-12-06.md.",
+ "builds": [
+  {
+   "class": "amazon",
+   "their_file": "amazon.JavazonBuild.js",
+   "their_build": "Javazon",
+   "phase": "final",
+   "respec_clvl": 25,
+   "status": "implemented",
+   "table": "sololeveling_amazon_javazon"
+  },
+  {
+   "class": "amazon",
+   "their_file": "amazon.LevelingBuild.js",
+   "their_build": "Leveling",
+   "phase": "leveling",
+   "respec_clvl": 25,
+   "status": "implemented",
+   "table": "sololeveling_amazon_leveling"
+  },
+  {
+   "class": "amazon",
+   "their_file": "amazon.StartBuild.js",
+   "their_build": "Start",
+   "phase": "start",
+   "respec_clvl": 25,
+   "status": "implemented",
+   "table": "sololeveling_amazon_start"
+  },
+  {
+   "class": "amazon",
+   "their_file": "amazon.WitchyzonBuild.js",
+   "their_build": "Witchyzon",
+   "phase": "final",
+   "respec_clvl": 25,
+   "status": "implemented",
+   "table": "sololeveling_amazon_witchyzon"
+  },
+  {
+   "class": "assassin",
+   "their_file": "assassin.LevelingBuild.js",
+   "their_build": "Leveling",
+   "phase": "leveling",
+   "respec_clvl": 30,
+   "status": "implemented",
+   "table": "sololeveling_assassin_leveling"
+  },
+  {
+   "class": "assassin",
+   "their_file": "assassin.StartBuild.js",
+   "their_build": "Start",
+   "phase": "start",
+   "respec_clvl": 30,
+   "status": "implemented",
+   "table": "sololeveling_assassin_start"
+  },
+  {
+   "class": "assassin",
+   "their_file": "assassin.TrapsinBuild.js",
+   "their_build": "Trapsin",
+   "phase": "final",
+   "respec_clvl": 30,
+   "status": "implemented",
+   "table": "sololeveling_assassin_trapsin"
+  },
+  {
+   "class": "barbarian",
+   "their_file": "barbarian.FrenzyBuild.js",
+   "their_build": "Frenzy",
+   "phase": "final",
+   "respec_clvl": 32,
+   "status": "implemented",
+   "table": "sololeveling_barbarian_frenzy"
+  },
+  {
+   "class": "barbarian",
+   "their_file": "barbarian.LevelingBuild.js",
+   "their_build": "Leveling",
+   "phase": "leveling",
+   "respec_clvl": 32,
+   "status": "implemented",
+   "table": "sololeveling_barbarian_leveling"
+  },
+  {
+   "class": "barbarian",
+   "their_file": "barbarian.SingerBuild.js",
+   "their_build": "Singer",
+   "phase": "final",
+   "respec_clvl": 32,
+   "status": "implemented",
+   "table": "sololeveling_barbarian_singer"
+  },
+  {
+   "class": "barbarian",
+   "their_file": "barbarian.StartBuild.js",
+   "their_build": "Start",
+   "phase": "start",
+   "respec_clvl": 32,
+   "status": "implemented",
+   "table": "sololeveling_barbarian_start"
+  },
+  {
+   "class": "barbarian",
+   "their_file": "barbarian.WhirlwindBuild.js",
+   "their_build": "Whirlwind",
+   "phase": "final",
+   "respec_clvl": 32,
+   "status": "implemented",
+   "table": "sololeveling_barbarian_whirlwind"
+  },
+  {
+   "class": "druid",
+   "their_file": "druid.ElementalBuild.js",
+   "their_build": "Elemental",
+   "phase": "final",
+   "respec_clvl": 24,
+   "status": "implemented",
+   "table": "sololeveling_druid_elemental"
+  },
+  {
+   "class": "druid",
+   "their_file": "druid.FuryBuild.js",
+   "their_build": "Fury",
+   "phase": "final",
+   "respec_clvl": 24,
+   "status": "implemented",
+   "table": "sololeveling_druid_fury"
+  },
+  {
+   "class": "druid",
+   "their_file": "druid.LevelingBuild.js",
+   "their_build": "Leveling",
+   "phase": "leveling",
+   "respec_clvl": 24,
+   "status": "implemented",
+   "table": "sololeveling_druid_leveling"
+  },
+  {
+   "class": "druid",
+   "their_file": "druid.RabiesBuild.js",
+   "their_build": "Rabies",
+   "phase": "final",
+   "respec_clvl": 24,
+   "status": "implemented",
+   "table": "sololeveling_druid_rabies"
+  },
+  {
+   "class": "druid",
+   "their_file": "druid.StartBuild.js",
+   "their_build": "Start",
+   "phase": "start",
+   "respec_clvl": 24,
+   "status": "implemented",
+   "table": "sololeveling_druid_start"
+  },
+  {
+   "class": "druid",
+   "their_file": "druid.WindBuild.js",
+   "their_build": "Wind",
+   "phase": "final",
+   "respec_clvl": 24,
+   "status": "implemented",
+   "table": "sololeveling_druid_wind"
+  },
+  {
+   "class": "necromancer",
+   "their_file": "necromancer.BoneBuild.js",
+   "their_build": "Bone",
+   "phase": "final",
+   "respec_clvl": 26,
+   "status": "implemented",
+   "table": "sololeveling_necromancer_bonefinal"
+  },
+  {
+   "class": "necromancer",
+   "their_file": "necromancer.LevelingBuild.js",
+   "their_build": "Leveling",
+   "phase": "leveling",
+   "respec_clvl": 26,
+   "status": "implemented",
+   "table": "sololeveling_necromancer_bone"
+  },
+  {
+   "class": "necromancer",
+   "their_file": "necromancer.PoisonBuild.js",
+   "their_build": "Poison",
+   "phase": "final",
+   "respec_clvl": 26,
+   "status": "implemented",
+   "table": "sololeveling_necromancer_poison"
+  },
+  {
+   "class": "necromancer",
+   "their_file": "necromancer.StartBuild.js",
+   "their_build": "Start",
+   "phase": "start",
+   "respec_clvl": 26,
+   "status": "implemented",
+   "table": "sololeveling_necromancer_start"
+  },
+  {
+   "class": "necromancer",
+   "their_file": "necromancer.SummonBuild.js",
+   "their_build": "Summon",
+   "phase": "final",
+   "respec_clvl": 26,
+   "status": "implemented",
+   "table": "sololeveling_necromancer_summon"
+  },
+  {
+   "class": "paladin",
+   "their_file": "paladin.HammerdinBuild.js",
+   "their_build": "Hammerdin",
+   "phase": "final",
+   "respec_clvl": 19,
+   "status": "implemented",
+   "table": "sololeveling_paladin_hammerdin"
+  },
+  {
+   "class": "paladin",
+   "their_file": "paladin.LevelingBuild.js",
+   "their_build": "Leveling",
+   "phase": "leveling",
+   "respec_clvl": 19,
+   "status": "alias",
+   "table": "sololeveling_paladin_hammerdin",
+   "reason": "the Leveling file and the Hammerdin file hold the same skill and stat list; one table serves both"
+  },
+  {
+   "class": "paladin",
+   "their_file": "paladin.SmiterBuild.js",
+   "their_build": "Smiter",
+   "phase": "final",
+   "respec_clvl": 19,
+   "status": "implemented",
+   "table": "sololeveling_paladin_smiter"
+  },
+  {
+   "class": "paladin",
+   "their_file": "paladin.StartBuild.js",
+   "their_build": "Start",
+   "phase": "start",
+   "respec_clvl": 19,
+   "status": "implemented",
+   "table": "sololeveling_paladin_start"
+  },
+  {
+   "class": "sorceress",
+   "their_file": "sorceress.BlizzballerBuild.js",
+   "their_build": "Blizzballer",
+   "phase": "final",
+   "respec_clvl": 28,
+   "status": "implemented",
+   "table": "sololeveling_sorceress_blizzballer"
+  },
+  {
+   "class": "sorceress",
+   "their_file": "sorceress.BlovaBuild.js",
+   "their_build": "Blova",
+   "phase": "final",
+   "respec_clvl": 28,
+   "status": "implemented",
+   "table": "sololeveling_sorceress_blova"
+  },
+  {
+   "class": "sorceress",
+   "their_file": "sorceress.ColdBuild.js",
+   "their_build": "Cold",
+   "phase": "final",
+   "respec_clvl": 28,
+   "status": "implemented",
+   "table": "sololeveling_sorceress_cold"
+  },
+  {
+   "class": "sorceress",
+   "their_file": "sorceress.LevelingBuild.js",
+   "their_build": "Leveling",
+   "phase": "leveling",
+   "respec_clvl": 28,
+   "status": "implemented",
+   "table": "sololeveling_sorceress_leveling"
+  },
+  {
+   "class": "sorceress",
+   "their_file": "sorceress.LightningBuild.js",
+   "their_build": "Lightning",
+   "phase": "final",
+   "respec_clvl": 28,
+   "status": "not_implemented",
+   "table": "",
+   "reason": "its main skills Lightning and Chain Lightning are blocked in the capability table (broken on the lab d2d, docs/d2d-deviations.md R01) and a guard test forbids any Sorceress table from spending points on them; lift the block, then run the generator again"
+  },
+  {
+   "class": "sorceress",
+   "their_file": "sorceress.MeteorbBuild.js",
+   "their_build": "Meteorb",
+   "phase": "final",
+   "respec_clvl": 28,
+   "status": "implemented",
+   "table": "sololeveling_sorceress_meteorb"
+  },
+  {
+   "class": "sorceress",
+   "their_file": "sorceress.StartBuild.js",
+   "their_build": "Start",
+   "phase": "start",
+   "respec_clvl": 28,
+   "status": "implemented",
+   "table": "sololeveling_sorceress_start"
+  }
+ ]
+}

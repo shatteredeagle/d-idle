@@ -68,6 +68,9 @@ type Build struct {
 	// LadderOnly names runewords the table's gear and stat targets assume that cannot be made offline (ladder-only in
 	// 1.14d, docs/points.md). They are tagged, not removed: the table is data the player may follow with other gear.
 	LadderOnly []string
+	// Unproven marks a table nobody has measured in a real run (data key "unproven"): the build picker lists it as
+	// experimental and asks for the extra confirmation, whatever its skills' capability tiers say.
+	Unproven bool
 }
 
 // Hotkey is one entry of a build's hotkey plan: bind Skill to Key on Hand ("left" or "right") from clvl FromClvl
@@ -87,6 +90,7 @@ type rawBuild struct {
 	Ammo       string   `json:"ammo"`
 	Hotkeys    []Hotkey `json:"hotkeys"`
 	LadderOnly []string `json:"ladder_only"`
+	Unproven   bool     `json:"unproven"`
 	Rows       []struct {
 		Clvl      int `json:"clvl"`
 		Strength  int `json:"strength"`
@@ -133,7 +137,7 @@ func ParseBuild(b []byte) (*Build, error) {
 	if err := json.Unmarshal(b, &rb); err != nil {
 		return nil, err
 	}
-	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, LadderOnly: rb.LadderOnly}
+	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, LadderOnly: rb.LadderOnly, Unproven: rb.Unproven}
 	if !ammoPaths[rb.Ammo] {
 		return nil, fmt.Errorf("build %s: unknown ammo path %q", rb.Build, rb.Ammo)
 	}

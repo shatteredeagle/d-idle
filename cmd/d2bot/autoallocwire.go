@@ -80,6 +80,11 @@ func (w *allocWire) builds() []points.BuildInfo {
 				bi.Note = cb.Name + ": " + cb.Identity
 			}
 		}
+		if b.Unproven {
+			// An unmeasured table is experimental whatever its skills' tiers say (data key "unproven").
+			bi.Tier = points.BuildExperimental
+			bi.Note = strings.TrimSpace("Experimental, not measured in a real run. " + bi.Note)
+		}
 		seen := map[string]bool{}
 		for _, r := range b.Rows {
 			if r.Clvl > previewLevels {

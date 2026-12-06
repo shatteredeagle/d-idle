@@ -2036,6 +2036,528 @@ build-primary-blizzard.json clvl 97: attack Blizzard|Glacial Spike|Ice Blast|Cha
 build-primary-blizzard.json clvl 98: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 99: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 9: attack Charged Bolt; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 10: attack Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 11: attack Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 12: attack Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 13: attack Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 14: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 15: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 16: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 17: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 18: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 19: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 20: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 21: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 22: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 23: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 24: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 25: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 26: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 27: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 28: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 29: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 30: attack Lightning Bolt|Poison Javelin|Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 3: attack Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 4: attack Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 5: attack Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 6: attack Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 7: attack Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 8: attack Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_javazon.json clvl 9: attack Jab|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 10: attack Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 11: attack Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 12: attack Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 13: attack Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 14: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 15: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 16: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 17: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 18: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 19: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 20: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 21: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 22: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 23: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 24: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 25: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 26: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 27: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 28: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 29: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 30: attack Lightning Bolt|Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 3: attack Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 4: attack Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 5: attack Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 6: attack Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 7: attack Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 8: attack Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_leveling.json clvl 9: attack Poison Javelin|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 10: attack Magic Arrow|Fire Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 11: attack Magic Arrow|Fire Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 12: attack Exploding Arrow|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 13: attack Exploding Arrow|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 14: attack Exploding Arrow|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 15: attack Exploding Arrow|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 16: attack Exploding Arrow|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 17: attack Exploding Arrow|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 18: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 19: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 20: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 21: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 22: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 23: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 24: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 25: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 26: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 27: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 28: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 29: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 30: attack Exploding Arrow|Multiple Shot|Fire Arrow|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 3: attack Fire Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 4: attack Fire Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 5: attack Fire Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 6: attack Fire Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 7: attack Fire Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 8: attack Fire Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_start.json clvl 9: attack Fire Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 10: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 11: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 12: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 13: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 14: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 15: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 16: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 17: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 18: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 19: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 20: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 21: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 22: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 23: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 24: attack Strafe|Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 25: attack Strafe|Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 26: attack Strafe|Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 27: attack Strafe|Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 28: attack Strafe|Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 29: attack Strafe|Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 2: attack Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 30: attack Strafe|Multiple Shot|Magic Arrow|Attack; buffs [Valkyrie]; auras 
+build-sololeveling_amazon_witchyzon.json clvl 3: attack Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 4: attack Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 5: attack Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 6: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 7: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 8: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_amazon_witchyzon.json clvl 9: attack Multiple Shot|Magic Arrow|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 10: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 11: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 12: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 13: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 14: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 15: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 16: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 17: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 18: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_leveling.json clvl 19: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 20: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 21: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 22: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 23: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 24: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 25: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 26: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 27: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 28: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 29: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 2: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 30: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_leveling.json clvl 3: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 4: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 5: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 6: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 7: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 8: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_leveling.json clvl 9: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_start.json clvl 10: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 11: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 12: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 13: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 14: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 15: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 16: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 17: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 18: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 19: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 20: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 21: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 22: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 23: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 24: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 25: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 26: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 27: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 28: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 29: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 2: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_start.json clvl 30: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 3: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_start.json clvl 4: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_start.json clvl 5: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_start.json clvl 6: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 7: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 8: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_start.json clvl 9: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_trapsin.json clvl 10: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 11: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 12: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 13: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 14: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 15: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 16: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 17: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 18: attack Fire Trauma|Attack; buffs [Quickness]; auras 
+build-sololeveling_assassin_trapsin.json clvl 19: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 20: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 21: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 22: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 23: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 24: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 25: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 26: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 27: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 28: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 29: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 2: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 30: attack Fire Trauma|Attack; buffs [Quickness|Fade]; auras 
+build-sololeveling_assassin_trapsin.json clvl 3: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 4: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 5: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 6: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 7: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 8: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_assassin_trapsin.json clvl 9: attack Fire Trauma|Attack; buffs ; auras 
+build-sololeveling_barbarian_frenzy.json clvl 10: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 11: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 12: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 13: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 14: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 15: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 16: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 17: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 18: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 19: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 20: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 21: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 22: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 23: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 24: attack Frenzy|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 25: attack Frenzy|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 26: attack Frenzy|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 27: attack Frenzy|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 28: attack Frenzy|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 29: attack Frenzy|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 2: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_frenzy.json clvl 30: attack Frenzy|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 3: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_frenzy.json clvl 4: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_frenzy.json clvl 5: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_frenzy.json clvl 6: attack Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_frenzy.json clvl 7: attack Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_frenzy.json clvl 8: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_frenzy.json clvl 9: attack Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 10: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 11: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 12: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 13: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 14: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 15: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 16: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 17: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 18: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 19: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 20: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 21: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 22: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 23: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 24: attack Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 25: attack Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 26: attack Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 27: attack Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 28: attack Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 29: attack Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_leveling.json clvl 30: attack Bash|Double Swing|Attack; buffs [Battle Command][Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 3: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_leveling.json clvl 4: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_leveling.json clvl 5: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_leveling.json clvl 6: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 7: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 8: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_leveling.json clvl 9: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 10: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 11: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 12: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 13: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 14: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 15: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 16: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 17: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 18: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 19: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 20: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 21: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 22: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 23: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 24: attack Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 25: attack Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 26: attack Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 27: attack Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 28: attack Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 29: attack Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_singer.json clvl 30: attack Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 3: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_singer.json clvl 4: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_singer.json clvl 5: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_singer.json clvl 6: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 7: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 8: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_singer.json clvl 9: attack Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 10: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 11: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 12: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 13: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 14: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 15: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 16: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 17: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 18: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 19: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 20: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 21: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 22: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 23: attack Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 24: attack Frenzy|Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 25: attack Frenzy|Bash|Double Swing|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 26: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 27: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 28: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 29: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 30: attack Frenzy|Bash|Double Swing|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_start.json clvl 3: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 4: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 5: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 6: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 7: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 8: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_start.json clvl 9: attack Bash|Double Swing|Attack; buffs ; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 10: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 11: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 12: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 13: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 14: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 15: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 16: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 17: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 18: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 19: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 20: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 21: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 22: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 23: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 24: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 25: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 26: attack Bash|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 27: attack Bash|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 28: attack Bash|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 29: attack Bash|Attack; buffs [Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 30: attack Bash|Attack; buffs [Battle Command][Battle Orders][Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 3: attack Attack; buffs ; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 4: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 5: attack Bash|Attack; buffs ; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 6: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 7: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 8: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_barbarian_whirlwind.json clvl 9: attack Bash|Attack; buffs [Shout]; auras 
+build-sololeveling_druid_elemental.json clvl 10: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 11: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 12: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 13: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 14: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 15: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 16: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 17: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 18: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 19: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 20: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 21: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 22: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 23: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 24: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 25: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 26: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 27: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 28: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 29: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 2: attack Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 30: attack Volcano|Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 3: attack Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 4: attack Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 5: attack Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 6: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 7: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 8: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_elemental.json clvl 9: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 10: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 11: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 12: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 13: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 14: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 15: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 16: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 17: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 18: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 19: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 20: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 21: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 22: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 23: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 24: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 25: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 26: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 27: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 28: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 29: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 30: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 3: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 4: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 5: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 6: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 7: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 8: attack Attack; buffs ; auras 
+build-sololeveling_druid_fury.json clvl 9: attack Attack; buffs ; auras 
+build-sololeveling_druid_leveling.json clvl 10: attack Arctic Blast|Attack; buffs ; auras 
+build-sololeveling_druid_leveling.json clvl 11: attack Arctic Blast|Attack; buffs ; auras 
+build-sololeveling_druid_leveling.json clvl 12: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 13: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 14: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 15: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 16: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 17: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 18: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 19: attack Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 20: attack Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 21: attack Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 22: attack Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 23: attack Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 24: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 25: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 26: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 27: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 28: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 29: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_druid_leveling.json clvl 30: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_leveling.json clvl 3: attack Attack; buffs ; auras 
+build-sololeveling_druid_leveling.json clvl 4: attack Attack; buffs ; auras 
+build-sololeveling_druid_leveling.json clvl 5: attack Attack; buffs ; auras 
+build-sololeveling_druid_leveling.json clvl 6: attack Arctic Blast|Attack; buffs ; auras 
+build-sololeveling_druid_leveling.json clvl 7: attack Arctic Blast|Attack; buffs ; auras 
+build-sololeveling_druid_leveling.json clvl 8: attack Arctic Blast|Attack; buffs ; auras 
+build-sololeveling_druid_leveling.json clvl 9: attack Arctic Blast|Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 10: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 11: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 12: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 13: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 14: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 15: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 16: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 17: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 18: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 19: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 20: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 21: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 22: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 23: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 24: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 25: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 26: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 27: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 28: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 29: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 30: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 3: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 4: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 5: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 6: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 7: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 8: attack Attack; buffs ; auras 
+build-sololeveling_druid_rabies.json clvl 9: attack Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 10: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 11: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 12: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 13: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 14: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 15: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 16: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 17: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 18: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 19: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 20: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 21: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 22: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 23: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 24: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 25: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 26: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 27: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 28: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 29: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 2: attack Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 30: attack Eruption|Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 3: attack Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 4: attack Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 5: attack Firestorm|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 6: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 7: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 8: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_start.json clvl 9: attack Firestorm|Molten Boulder|Attack; buffs ; auras 
+build-sololeveling_druid_wind.json clvl 10: attack Arctic Blast|Attack; buffs ; auras 
+build-sololeveling_druid_wind.json clvl 11: attack Arctic Blast|Attack; buffs ; auras 
+build-sololeveling_druid_wind.json clvl 12: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 13: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 14: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 15: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 16: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 17: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 18: attack Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 19: attack Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 20: attack Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 21: attack Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 22: attack Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 23: attack Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 24: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 25: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 26: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 27: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 28: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 29: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_druid_wind.json clvl 30: attack Tornado|Twister|Arctic Blast|Attack; buffs [Cyclone Armor]; auras 
+build-sololeveling_druid_wind.json clvl 3: attack Attack; buffs ; auras 
+build-sololeveling_druid_wind.json clvl 4: attack Attack; buffs ; auras 
+build-sololeveling_druid_wind.json clvl 5: attack Attack; buffs ; auras 
+build-sololeveling_druid_wind.json clvl 6: attack Arctic Blast|Attack; buffs ; auras 
+build-sololeveling_druid_wind.json clvl 7: attack Arctic Blast|Attack; buffs ; auras 
+build-sololeveling_druid_wind.json clvl 8: attack Arctic Blast|Attack; buffs ; auras 
+build-sololeveling_druid_wind.json clvl 9: attack Arctic Blast|Attack; buffs ; auras 
 build-sololeveling_necromancer_bone.json clvl 10: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_bone.json clvl 11: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_bone.json clvl 12: attack Teeth|Attack; buffs [Bone Armor]; auras 
@@ -2065,6 +2587,64 @@ build-sololeveling_necromancer_bone.json clvl 6: attack Teeth|Attack; buffs [Bon
 build-sololeveling_necromancer_bone.json clvl 7: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_bone.json clvl 8: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_bone.json clvl 9: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 10: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 11: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 12: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 13: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 14: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 15: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 16: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 17: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 18: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 19: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 20: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 21: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 22: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 23: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 24: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 25: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 26: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 27: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 28: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 29: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 2: attack Attack; buffs ; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 30: attack Bone Spear|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 3: attack Teeth|Attack; buffs ; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 4: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 5: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 6: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 7: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 8: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_bonefinal.json clvl 9: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 10: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 11: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 12: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 13: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 14: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 15: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 16: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 17: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 18: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 19: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 20: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 21: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 22: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 23: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 24: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 25: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 26: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 27: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 28: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 29: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 2: attack Teeth|Attack; buffs ; auras 
+build-sololeveling_necromancer_poison.json clvl 30: attack Poison Nova|Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 3: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 4: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 5: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 6: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 7: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 8: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_necromancer_poison.json clvl 9: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_start.json clvl 10: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_start.json clvl 11: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_start.json clvl 12: attack Teeth|Attack; buffs [Bone Armor]; auras 
@@ -2123,6 +2703,64 @@ build-sololeveling_necromancer_summon.json clvl 6: attack Teeth|Attack; buffs [B
 build-sololeveling_necromancer_summon.json clvl 7: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_summon.json clvl 8: attack Teeth|Attack; buffs [Bone Armor]; auras 
 build-sololeveling_necromancer_summon.json clvl 9: attack Teeth|Attack; buffs [Bone Armor]; auras 
+build-sololeveling_paladin_hammerdin.json clvl 10: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 11: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 12: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 13: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 14: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 15: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 16: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 17: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 18: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 19: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 20: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 21: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 22: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 23: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 24: attack Blessed Hammer|Smite|Attack; buffs ; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 25: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 26: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 27: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 28: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 29: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 2: attack Attack; buffs ; auras Might
+build-sololeveling_paladin_hammerdin.json clvl 30: attack Blessed Hammer|Smite|Attack; buffs [Holy Shield]; auras Prayer|Concentration|Might
+build-sololeveling_paladin_hammerdin.json clvl 3: attack Smite|Attack; buffs ; auras Might
+build-sololeveling_paladin_hammerdin.json clvl 4: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 5: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 6: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 7: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 8: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_hammerdin.json clvl 9: attack Smite|Attack; buffs ; auras Prayer|Might
+build-sololeveling_paladin_smiter.json clvl 10: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 11: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 12: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 13: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 14: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 15: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 16: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 17: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 18: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 19: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 20: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 21: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 22: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 23: attack Smite|Attack; buffs ; auras Might
+build-sololeveling_paladin_smiter.json clvl 24: attack Smite|Attack; buffs [Holy Shield]; auras Might
+build-sololeveling_paladin_smiter.json clvl 25: attack Smite|Attack; buffs [Holy Shield]; auras Might
+build-sololeveling_paladin_smiter.json clvl 26: attack Smite|Attack; buffs [Holy Shield]; auras Might
+build-sololeveling_paladin_smiter.json clvl 27: attack Smite|Attack; buffs [Holy Shield]; auras Might
+build-sololeveling_paladin_smiter.json clvl 28: attack Smite|Attack; buffs [Holy Shield]; auras Might
+build-sololeveling_paladin_smiter.json clvl 29: attack Smite|Attack; buffs [Holy Shield]; auras Might
+build-sololeveling_paladin_smiter.json clvl 2: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 30: attack Smite|Attack; buffs [Holy Shield]; auras Might
+build-sololeveling_paladin_smiter.json clvl 3: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 4: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 5: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 6: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 7: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 8: attack Smite|Attack; buffs ; auras 
+build-sololeveling_paladin_smiter.json clvl 9: attack Smite|Attack; buffs ; auras 
 build-sololeveling_paladin_start.json clvl 10: attack Attack; buffs ; auras Holy Fire|Might
 build-sololeveling_paladin_start.json clvl 11: attack Attack; buffs ; auras Holy Fire|Might
 build-sololeveling_paladin_start.json clvl 12: attack Zeal|Attack; buffs ; auras Holy Fire|Might
@@ -2152,6 +2790,93 @@ build-sololeveling_paladin_start.json clvl 6: attack Attack; buffs ; auras Holy 
 build-sololeveling_paladin_start.json clvl 7: attack Attack; buffs ; auras Holy Fire|Might
 build-sololeveling_paladin_start.json clvl 8: attack Attack; buffs ; auras Holy Fire|Might
 build-sololeveling_paladin_start.json clvl 9: attack Attack; buffs ; auras Holy Fire|Might
+build-sololeveling_sorceress_blizzballer.json clvl 10: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 11: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 12: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 13: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 14: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 15: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 16: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 17: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 18: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 19: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 20: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 21: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 22: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 23: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 24: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 25: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 26: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 27: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 28: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 29: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 2: attack Fire Bolt; buffs ; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 30: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 3: attack Fire Bolt; buffs ; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 4: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 5: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 6: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 7: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 8: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blizzballer.json clvl 9: attack Fire Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 10: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 11: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 12: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 13: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 14: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 15: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 16: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 17: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 18: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 19: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 20: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 21: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 22: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 23: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 24: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 25: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 26: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 27: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 28: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 29: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 2: attack ; buffs ; auras 
+build-sololeveling_sorceress_blova.json clvl 30: attack Nova|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 3: attack ; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 4: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 5: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 6: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 7: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 8: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_blova.json clvl 9: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 10: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 11: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 12: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 13: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 14: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 15: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 16: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 17: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 18: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 19: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 20: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 21: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 22: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 23: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 24: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 25: attack Blizzard|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 26: attack Blizzard|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 27: attack Blizzard|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 28: attack Blizzard|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 29: attack Blizzard|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 2: attack ; buffs ; auras 
+build-sololeveling_sorceress_cold.json clvl 30: attack Blizzard|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 3: attack ; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 4: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 5: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 6: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 7: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 8: attack Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_cold.json clvl 9: attack Ice Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_leveling.json clvl 10: attack Fire Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_leveling.json clvl 11: attack Fire Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_leveling.json clvl 12: attack Fire Bolt; buffs [Frozen Armor]; auras 
@@ -2181,6 +2906,35 @@ build-sololeveling_sorceress_leveling.json clvl 6: attack Fire Bolt; buffs [Froz
 build-sololeveling_sorceress_leveling.json clvl 7: attack Fire Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_leveling.json clvl 8: attack Fire Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_leveling.json clvl 9: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 10: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 11: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 12: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 13: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 14: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 15: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 16: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 17: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 18: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 19: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 20: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 21: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 22: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 23: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 24: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 25: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 26: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 27: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 28: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 29: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 2: attack Fire Bolt; buffs ; auras 
+build-sololeveling_sorceress_meteorb.json clvl 30: attack Meteor|Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 3: attack Fire Bolt; buffs ; auras 
+build-sololeveling_sorceress_meteorb.json clvl 4: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 5: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 6: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 7: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 8: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_meteorb.json clvl 9: attack Fire Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_start.json clvl 10: attack Charged Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_start.json clvl 11: attack Charged Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_start.json clvl 12: attack Charged Bolt; buffs [Frozen Armor]; auras 
