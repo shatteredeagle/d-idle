@@ -31,6 +31,7 @@ owns:
   - "data/seeds/heldout.d/slgear.json"
   - "docs/gear-score-equip.md"
   - "tools/provingground/golden/setup-banked.tsv"
+  - "tools/provingground/scenarios/tiers.json"
 evidence: "go test ./internal/leveler ./internal/env ./internal/gearscore ./tools/knobdump ok (Paladin and Sorceress); live A/B numbers in docs/gear-score-equip.md"
 result: "knob leveler.gearScore (default 0, opt-in experiment, no dark-launch row): equip and shop rate items with internal/gearscore. Rows level.fresh-andariel-a/-b (fresh earned Paladin, zero setup writes, stop on Andariel kill). Live results: see docs/gear-score-equip.md (U until filled)."
 exclusive: []
