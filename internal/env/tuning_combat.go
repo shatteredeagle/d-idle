@@ -7,6 +7,7 @@ type CombatTuning struct {
 	// Survival thresholds (docs/plan/data/potions-belt.json).
 	DrinkLifePct      int // drink a healing potion below this life %
 	DrinkRejuvPct     int // drink a rejuvenation potion below this life %
+	PackDrinkPct      int // belt holds no healing potion: drink one from the pack below this life % (0 = only below DrinkRejuvPct, the old rule; card potsupply)
 	AntidoteNormal    int // 1: a poisoned Normal hero drinks an antidote like Hell does (card antidotestack); 0 = today
 	DrinkRejuvBossPct int // same against a champion/boss pack once the fight is on (0 = off)
 	ChampionEarlyPct  int // extra life percentage points on the drink lines against champions in Normal below clvl 15 (0 = off)
@@ -111,7 +112,7 @@ func (t CombatTuning) AbandonN(quest bool) int {
 
 func DefaultCombatTuning() CombatTuning {
 	return CombatTuning{
-		DrinkLifePct: 55, DrinkRejuvPct: 35, DrinkRejuvBossPct: 50, ChampionEarlyPct: 10, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
+		DrinkLifePct: 55, DrinkRejuvPct: 35, PackDrinkPct: 55, DrinkRejuvBossPct: 50, ChampionEarlyPct: 10, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
 		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
@@ -130,6 +131,7 @@ func combatKnobs() []Knob {
 	return []Knob{
 		k("drinkLifePct", "Drink healing potion below", "%", "Life percent that triggers a healing potion.", float64(d.DrinkLifePct), 35, 80, true),
 		k("drinkRejuvPct", "Drink rejuvenation below", "%", "Life percent that triggers a rejuvenation potion.", float64(d.DrinkRejuvPct), 20, 60, true),
+		k("packDrinkPct", "Pack potion drink below", "%", "Life percent below which a fight drinks a healing potion straight from the pack while the belt holds no healing or rejuvenation potion (the belt refill never runs with a hostile near). 0 = only below combat.drinkRejuvPct (the old window, which a crowd crosses in one tick). Card potsupply, docs/probes/barbarian-andariel-2026-12-05.md.", float64(d.PackDrinkPct), 0, 80, true),
 		k("drinkRejuvBossPct", "Drink rejuvenation below (boss)", "%", "Life percent that triggers a rejuvenation potion in a fight against champions, uniques or bosses (danger 1+); 0 = off. SME advice, EXP.", float64(d.DrinkRejuvBossPct), 0, 70, true),
 		k("championEarlyPct", "Champion early extra", "pp", "Percentage points added to the healing potion line and the rejuvenation (boss) line while champions (not bosses) are in range, in Normal below character level 15. Champions have about 3x life and +50% damage. 0 = off. SME rule of thumb, EXP.", float64(d.ChampionEarlyPct), 0, 25, true),
 		k("chickenPct", "Leave game at", "%", "Life percent at or below which the bot leaves the game (Normal, Nightmare).", float64(d.ChickenPct), 15, 45, true),

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/input"
 )
@@ -41,13 +42,21 @@ func (f *Fighter) packPotion(snap *d2.Snapshot, kind PotionKind) *d2.Unit {
 	return best
 }
 
+// packDrinkLine is the life percent below which the pack is drunk: combat.packDrinkPct, or combat.drinkRejuvPct when it is 0.
+func packDrinkLine(t env.CombatTuning) int {
+	if t.PackDrinkPct > 0 {
+		return t.PackDrinkPct
+	}
+	return t.DrinkRejuvPct
+}
+
 // packDrinkWanted says whether Safety should ask for a healing drink although the belt has none: in a fight, below
 // the rejuvenation line, with a pack potion, not backed off. The chicken line stays above it (decideBase runs first).
 func (f *Fighter) packDrinkWanted(snap *d2.Snapshot, in SafetyInput) bool {
 	if in.InTown || !in.InFight || !in.HealReady || in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) > 0 {
 		return false
 	}
-	if pct(in.Life, in.Max) >= in.Tune.DrinkRejuvPct {
+	if pct(in.Life, in.Max) >= packDrinkLine(in.Tune) {
 		return false
 	}
 	f.diagMu.Lock()
