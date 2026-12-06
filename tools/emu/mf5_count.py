@@ -9,10 +9,15 @@ import sys
 w = sys.argv[1]
 names = [m.group(1) for m in (re.match(r'\s*\{\s*"([^"]+)"', l) for l in open(w + "/mon_ais_names.inc")) if m]
 tot = collections.Counter()
-for l in open(w + "/mon_ais5_cases.inc"):
-    m = re.match(r'"(\d+) ', l)
-    if m:
-        tot[names[int(m.group(1))]] += 1
+src = {}
+import glob
+for f in sorted(glob.glob(w + "/mon_ais*_cases.inc")):
+    tag = re.sub(r"^mon_ais_?|_cases.inc$", "", f.split("/")[-1]) or "base"
+    for l in open(f):
+        m = re.match(r'"(\d+) (.*)",\s*$', l)
+        if m:
+            tot[(tag, names[int(m.group(1))])] += 1
+            src[m.group(1) + " " + m.group(2)] = tag
 bad = collections.defaultdict(lambda: collections.defaultdict(set))
 cur = None
 for l in open(w + "/replay.err"):
@@ -22,8 +27,8 @@ for l in open(w + "/replay.err"):
         continue
     if cur and l.startswith("  "):
         t = "ask" if "ask" in l else "effects" if "effect" in l else "act"
-        bad[names[int(cur.split()[0])]][t].add(cur)
-for ai, n in tot.items():
-    b = bad.get(ai, {})
+        bad[(src.get(cur, "?"), names[int(cur.split()[0])])][t].add(cur)
+for (tag, ai), n in sorted(tot.items()):
+    b = bad.get((tag, ai), {})
     allc = set().union(*b.values()) if b else set()
-    print(ai, n, len(allc), {t: len(v) for t, v in b.items()})
+    print(ai, n, len(allc), {t: len(v) for t, v in b.items()}, "corpus", tag)

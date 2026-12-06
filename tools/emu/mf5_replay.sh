@@ -26,7 +26,7 @@ if os.environ.get("TIE"):
 open("test.cpp", "w").write(s)
 P
 for f in mon_ais3 mon_ais4 mon_ais_act1 mon_ais_baal mon_ais mon_ais_coldworm mon_ais_imp_ride mon_ais_late mon_ais_pace mon_ais_uber mon_ais_unplaced; do : > ${f}_cases.inc; done
-cp "$GEN/mon_ais5_cases.inc" "$GEN/mon_ais_names.inc" .
+cp "$GEN"/mon_ais*_cases.inc "$GEN/mon_ais_names.inc" .    # any corpora in GEN (mf5_gen.sh: mon_ais5; the Act 1 pace and act1 generators: pace, act1)
 cd "$TREE"
 IN=$(find components -type d | sed 's/^/-I/' | tr '\n' ' ')
 nice -n 19 c++ -std=c++26 -O1 -include cmake/no_near_far.hpp -Wno-missing-field-initializers -Wno-error $IN -Itests -Itests/monsters -I"$W" -c "$W/test.cpp" -o "$W/replay.o"
