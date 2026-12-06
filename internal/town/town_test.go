@@ -4,6 +4,7 @@ import (
 	"context"
 	"d2lod-bot/internal/gear/geartest"
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -631,6 +632,31 @@ func choresAtRouteStage(t *testing.T, cls d2.Class) {
 	for _, s := range rep2.Steps {
 		if s.Ran && s.Name != "close" {
 			t.Errorf("second run executed %s", s.Name)
+		}
+	}
+}
+
+// barbsmelevers: with a tome the shop tops it up to town.tpTomeTarget (it was a fixed 5), for two classes. The Barbarian's
+// portal-first retreats burn a scroll each; the rule is class-agnostic.
+func TestTomeTopUpTarget(t *testing.T) {
+	geartest.Need(t)
+	for _, cls := range []d2.Class{d2.Barbarian, d2.Sorceress} {
+		for _, target := range []int{5, 7} {
+			t.Run(fmt.Sprintf("%s target %d", cls, target), func(t *testing.T) {
+				r := newRig(t)
+				r.W.Player.Class = cls
+				r.W.Player.Gold = 5000
+				tome := r.W.Add("tbk", d2.ContInventory, 0, 0)
+				r.W.Stats[tome.Addr] = d2.Stats{70: 0}
+				r.Env.Tune.Town.TPTomeTarget = target
+				rep, err := r.T.Chores(context.Background(), town.ChorePlan{Scrolls: true})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if n := rep.Bought["Scroll of Town Portal"]; n != target {
+					t.Fatalf("bought %d scrolls, want %d: %v", n, target, rep.Bought)
+				}
+			})
 		}
 	}
 }

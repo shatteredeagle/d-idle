@@ -145,7 +145,7 @@
   "default_24": "registered 2026-12-05 before any clvl 24 run: 20 failed, 22 is running, so the next level is 24 (gear tier T24)"
  },
  "barbarian_andariel_levers": {
-  "decided": "2026-12-06 (card barbsmelevers, TASK-2470), registered before any run of it",
+  "decided": "2026-12-06 (card barbsmelevers, TASK-2472), registered before any run of it",
   "registered_before_any_run": true,
   "claim": "Barbarian Andariel from town at clvl 22, default table barbarian_melee_normal30, Rogue merc, retreat on, belt hp1,hp1,mp1,mp1, 45 virtual minutes, runner judged: arms base (commit before the levers) twice (A/A) and levers (portal-first safety rule plus Howl crowd row); paired seeds, continuous metrics (chickens, Andariel life at end, anim_lock s, hostiles near, kills)",
   "seeds": {
