@@ -216,7 +216,6 @@ data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/seeds/heldout.d/farmmana.json  credit-runner  farmmana
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
-data/seeds/heldout.d/officialcert.json  credit-runner  officialcert
 data/seeds/heldout.d/palskills.json  live-agent  palskills
 data/seeds/heldout.d/stalls.json  credit-runner  stalls
 data/seeds/heldout.d/townbuy.json  credit-runner  townbuycure
@@ -293,8 +292,6 @@ docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
 docs/probes/necromancer-arena-2026-12.md  credit-runner  necroarena
 docs/probes/necromancer-compare-2026-12-05.md  credit-runner  necroarena
-docs/probes/official-cert-2026-12-06.md  credit-runner  officialcert
-docs/probes/official-cert-2026-12-06/  credit-runner  officialcert
 docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/packfull-2026-12-05.md  credit-runner  stalls
 docs/probes/palskills-2026-12.md  live-agent  palskills
