@@ -145,11 +145,8 @@ backlog/tasks/task-2349 - setuppicks-plan-and-objective-picks-from-vetted-lists-
 backlog/tasks/task-2350 - qretire-retire-the-learning-code-and-archive-the-question-docs.md  credit-runner  questionsreview
 backlog/tasks/task-2351 - noadvice-no-better-or-worse-line-and-no-Worth-making-advice.md  credit-runner  questionsreview
 cmd/d2bot/adapters.go  credit-runner  cainfix4
-cmd/d2bot/boss.go  credit-runner  stage2
-cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
-cmd/d2bot/resource_test.go  credit-runner  stage2
 cmd/d2bot/respecd2d.go  credit-runner  respecdriver
 cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
 cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
@@ -207,7 +204,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
-data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
@@ -215,7 +211,6 @@ data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
 data/seeds/heldout.d/palskills.json  live-agent  palskills
-data/seeds/heldout.d/stage2.json  credit-runner  stage2
 data/seeds/heldout.d/stalls.json  credit-runner  stalls
 data/seeds/heldout.d/townbuy.json  credit-runner  townbuycure
 data/seeds/heldout.json  credit-runner  arenagates
@@ -248,7 +243,6 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/invariants.md  credit-runner  thrashfix
 docs/knobs.md  credit-runner  respecdriver
-docs/knobs.md  credit-runner  stage2
 docs/knobs.md  credit-runner  stalls
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
@@ -336,7 +330,6 @@ docs/tester-guide.md  credit-runner  testerpack
 docs/ui-design-system.md  credit-runner  vaultmenu
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/viewer-fps.md  credit-runner  viewerfps2mac
-internal/boss  credit-runner  stage2
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  townbuycure
 internal/boss/encounters.json  credit-runner  townbuycure
@@ -355,12 +348,10 @@ internal/bot/invariants.go  credit-runner  thrashfix
 internal/bot/invariants_test.go  credit-runner  thrashfix
 internal/bot/leftbehind_test.go  credit-runner  stalls
 internal/bot/loop.go  credit-runner  navbot
-internal/bot/loop.go  credit-runner  stage2
 internal/bot/loop.go  credit-runner  stalls
 internal/bot/loop.go  credit-runner  townbuycure
 internal/bot/navstall.go  credit-runner  navstall
 internal/bot/navstall_test.go  credit-runner  navstall
-internal/bot/observe.go  credit-runner  stage2
 internal/bot/plan.go  live-agent  sorcfields
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
@@ -374,14 +365,11 @@ internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  navstall
-internal/bot/runner.go  credit-runner  stage2
 internal/bot/runner.go  credit-runner  stalls
 internal/bot/shrine.go  credit-runner  shrinewell
 internal/bot/shrine_test.go  credit-runner  shrinewell
 internal/bot/shrinerules.json  credit-runner  shrinewell
-internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall.go  credit-runner  stalls
-internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stalls
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
@@ -411,7 +399,6 @@ internal/combat/hammerspot.go  live-agent  palskills
 internal/combat/hammerspot_test.go  credit-runner  hammerspot
 internal/combat/hammerspot_test.go  live-agent  palskills
 internal/combat/hard.go  credit-runner  antidotestack
-internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/necro.go  live-agent  palskills
 internal/combat/position.go  credit-runner  awaydensity
 internal/combat/position_test.go  credit-runner  awaydensity
@@ -446,13 +433,9 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/rotation.go  live-agent  palskills
-internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
-internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  stalls
 internal/env/tuning_combat.go  credit-runner  antidotestack
-internal/env/tuning_merc.go  credit-runner  stage2
-internal/env/tuning_resource.go  credit-runner  stage2
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_town.go  credit-runner  stalls
 internal/fidvendor  live-agent  fidprobe-vendor
@@ -464,7 +447,6 @@ internal/loot/goldfloor.go  credit-runner  townbuyfloor
 internal/loot/goldfloor.json  credit-runner  townbuyfloor
 internal/loot/loot.go  credit-runner  townbuyfloor
 internal/loot/poor_test.go  credit-runner  townbuyfloor
-internal/merc  credit-runner  stage2
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navbot
@@ -486,7 +468,6 @@ internal/questboard/exec_sm.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
-internal/resource  credit-runner  stage2
 internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
 internal/scenario/geartier_test.go  credit-runner  arenagates

@@ -1,11 +1,11 @@
 ---
 id: TASK-2430
 title: 'stage2: Koolo and SoloPlay research in the bot (restock visit, merc share, loop guard, manaidle, mercwhen)'
-status: In Progress
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'
-updated_date: '2026-12-05T21:00:00Z'
+updated_date: '2026-12-06 03:49'
 labels:
   - bot
   - feature
