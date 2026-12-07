@@ -47,7 +47,6 @@
 | auraoffclass | proposed | - | `internal/bot/` | - |
 | designbrief | proposed | - | `docs/research/design-brief-v1.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
-| navtemplate2 | in-progress | - | `cmd/navtemplate/`<br>`docs/nav-template-coverage.md`<br>`data/navtemplate/` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
