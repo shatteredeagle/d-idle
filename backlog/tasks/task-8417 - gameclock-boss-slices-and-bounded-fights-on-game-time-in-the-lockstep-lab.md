@@ -1,7 +1,7 @@
 ---
 id: TASK-8417
 title: 'gameclock: boss slices and bounded fights on game time in the lockstep lab'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-07T17:20:00Z'
@@ -32,7 +32,7 @@ owns:
   - "cmd/d2bot/objects.go"
   - "cmd/bossrun/adapter.go"
   - "docs/probes/wallclock-vs-gameclock-2026-12-07.md"
-result: ""
+result: "gclock.ClockTimeout ends a context after d of the run clock (Pacer.AfterGame on the stepping goroutine under lockstep, 8x wall backstop; the old wall-scaled deadline elsewhere, so the product at 1x is unchanged). Boss attack/clear/explore slices (d2bot, bossrun), the bounded retreat step, the paused fight and the object search use it. Class-agnostic, no build data. Tests: TestSliceCadenceIsGameTime (Paladin and Sorceress rows, 1x and 10x identical, 1 s game slices), gclock and Pacer units. NOT verified live or in the arena: A/B owed (coordinator). Audit and pace of earlier runs: docs/probes/wallclock-vs-gameclock-2026-12-07.md"
 exclusive: []
 contracts: []
 ---
@@ -45,8 +45,8 @@ Why: the boss runner reads its retreat line between Attack slices, and the slice
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 gclock.ClockTimeout: game-time deadline on a stepped clock (Pacer.AfterGame, LateClock.AfterGame), wall-scaled fallback otherwise; unit tests
-- [ ] #2 Boss attack, clear and explore slices (cmd/d2bot, cmd/bossrun), bounded retreat step, paused fight and object search on ClockTimeout
-- [ ] #3 Test: boss runner check cadence equal in game time at 1x and 10x, Paladin and Sorceress rows; product path identical at 1x
-- [ ] #4 Audit table and pace of earlier measurements in docs/probes/wallclock-vs-gameclock-2026-12-07.md
+- [x] #1 gclock.ClockTimeout: game-time deadline on a stepped clock (Pacer.AfterGame, LateClock.AfterGame), wall-scaled fallback otherwise; unit tests
+- [x] #2 Boss attack, clear and explore slices (cmd/d2bot, cmd/bossrun), bounded retreat step, paused fight and object search on ClockTimeout
+- [x] #3 Test: boss runner check cadence equal in game time at 1x and 10x, Paladin and Sorceress rows; product path identical at 1x
+- [x] #4 Audit table and pace of earlier measurements in docs/probes/wallclock-vs-gameclock-2026-12-07.md
 <!-- AC:END -->
