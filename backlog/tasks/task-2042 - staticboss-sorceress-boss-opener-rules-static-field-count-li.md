@@ -1,11 +1,13 @@
 ---
 id: TASK-2042
-title: 'staticboss: Sorceress boss opener rules (Static Field count, life stop, range, step back lane) as profile fields'
-status: In Progress
+title: >-
+  staticboss: Sorceress boss opener rules (Static Field count, life stop, range,
+  step back lane) as profile fields
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-05T18:30:00Z'
+updated_date: '2026-12-07T21:46:00Z'
 labels:
   - bot
   - research
@@ -15,7 +17,7 @@ ordinal: 802042
 card: "staticboss"
 no_milestone: "prior art follow-up from priorartother; the coordinator picks the milestone"
 branch: agent/sorcopener
-verified: S
+verified: U
 result: "Opener parameters (casts, stop life percent per difficulty, range) are data rows in classdata/staticboss.json (class, build, boss; absent = today knobs), tests incl. unknown class error and a Paladin row not touching the Sorceress. Arena A/B on the M4 (writes after start 0): kills arm A / arm B clvl 14 5 of 7 / 6 of 8, clvl 16 6 of 8 / 7 of 8, clvl 18 7 of 7 / 7 of 8, clvl 12 arm A 0 of 7; no difference shown, her life after the opener stays near half (Andariel lightning resist 50 halves the field). Not run: arm B clvl 12, A/A cell, 3 void reruns (Mac lab full). Ships with no rows (off). Gate row stays 18. Step-back lane not adopted. Verified live: arena only, CHEATED setup, direction evidence."
 owns:
   - "internal/combat/classdata/staticboss.json"
@@ -27,6 +29,7 @@ owns:
   - "data/seeds/heldout.json"
 exclusive: []
 contracts: []
+evidence: "merged to origin/main in 929886289 (agent/sorcopener); internal/combat/staticboss_test.go; docs/research/staticboss-ab-2026-12-05.md"
 ---
 
 ## Description

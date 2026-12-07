@@ -37,17 +37,17 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 450 | 131 | 14 | 2 | 191 | 0 | 112 | 29% | 2026-12-07 | 229 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 454 | 140 | 7 | 2 | 196 | 0 | 109 | 31% | 2026-12-07 | 229 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-6 Combat loadout | 58 | 33 | 2 | 0 | 5 | 0 | 18 | 57% | 2026-12-07 | 70 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
-| m-24 Research and reviews | 68 | 61 | 0 | 0 | 4 | 0 | 2 | 90% | 2026-12-07 | 5 | TASK-1512 didlestatus, TASK-8902 imbuesock |
-| m-8 Fork and upstream sync | 17 | 15 | 1 | 0 | 1 | 0 | 0 | 88% | 2026-12-06 | 0 | TASK-4610 forkrebasefix |
-| m-10 Backlog and merge tooling | 31 | 25 | 0 | 0 | 5 | 0 | 1 | 81% | 2026-12-06 | 0 | TASK-2463 cardfixdup |
+| m-24 Research and reviews | 68 | 62 | 0 | 0 | 4 | 0 | 1 | 91% | 2026-12-07 | 5 | TASK-1512 didlestatus |
+| m-8 Fork and upstream sync | 17 | 16 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-06 | 0 | - |
+| m-10 Backlog and merge tooling | 31 | 26 | 0 | 0 | 5 | 0 | 0 | 84% | 2026-12-06 | 0 | - |
 | m-14 Proving Ground and lab | 119 | 111 | 2 | 0 | 4 | 0 | 0 | 93% | 2026-12-05 | 8 | TASK-1632 sweepnight, TASK-2300 kolbotlane2 |
 | m-15 Town and economy | 63 | 49 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-05 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 116 | 107 | 1 | 0 | 4 | 0 | 3 | 92% | 2026-12-05 | 10 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-2440 wiredeliv |
-| m-19 Watch screen and UI | 120 | 118 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-05 | 0 | TASK-2330 viewerfps2mac |
-| m-21 Bot core and arbiter | 147 | 125 | 3 | 0 | 9 | 0 | 7 | 85% | 2026-12-05 | 24 | TASK-2291 stalls, TASK-2024 antidotestack, TASK-2026 awaydensity |
-| m-23 Lab ops and tooling | 20 | 17 | 1 | 0 | 0 | 0 | 2 | 85% | 2026-12-05 | 4 | TASK-1812 wintestsci, TASK-745 mgonejob, TASK-1811 ciwinfix |
+| m-19 Watch screen and UI | 120 | 119 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-05 | 0 | - |
+| m-21 Bot core and arbiter | 147 | 126 | 2 | 0 | 9 | 0 | 7 | 86% | 2026-12-05 | 24 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
+| m-23 Lab ops and tooling | 20 | 18 | 0 | 0 | 0 | 0 | 2 | 90% | 2026-12-05 | 4 | TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-25 Fidelity gates | 25 | 16 | 0 | 0 | 1 | 0 | 1 | 64% | 2026-12-05 | 7 | TASK-216 ready-audit |
 | m-13 Dark ledger | 34 | 12 | 0 | 0 | 0 | 17 | 0 | 35% | 2026-12-04 | 22 | - |
 | m-17 Combat (legacy) | 88 | 75 | 0 | 0 | 0 | 0 | 12 | 85% | 2026-12-04 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
