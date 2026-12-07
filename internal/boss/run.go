@@ -108,6 +108,7 @@ type runner struct {
 	enc       *Encounter // the boss's encounter row, nil = none (encounter.go)
 	portal    bool       // the staging portal is open
 	trips     int        // portal trips of this run
+	yielded   bool       // the fighter ended a slice on the row's retreat line (yieldLine); the next stageRetreat acts on it
 }
 
 // Run executes the script from wherever the character is: in town, on the route, or already in the arena.

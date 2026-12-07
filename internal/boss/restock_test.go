@@ -48,6 +48,7 @@ func TestRestockVisitAndMercShare(t *testing.T) {
 		t.Run(c.name, func(t *testing.T) {
 			d := &feederDuel{duel: newDuel(250, 1, 12, c.melee)}
 			d.class, d.pos, d.antidotes, d.mercAlive = c.class, Pt{181, 342}, c.kit, c.merc
+			d.potions = 8 // a full potion kit: this test is about antidotes (the door's potion check: yield_test.go)
 			s := andariel()
 			s.Kite = nil
 			res, err := Run(context.Background(), s, d.fake, d, Opts{RetreatForce: true, Behaviour: true, Restock: c.restock, MercShare: c.share})
