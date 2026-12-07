@@ -114,6 +114,13 @@ func (n *Navigator) useDoorAt(ctx context.Context, o *obs, at input.Point, level
 	cur, oerr := n.observeWait(ctx)
 	if err != nil && !errors.Is(err, ErrAlreadyThere) && (oerr != nil || dist(cur.pos, at) > doorUseReach) {
 		// a walk onto the door's own blocked cell ends stuck beside it, which is close enough to use it
+		if ctx.Err() != nil || oerr != nil || cur.level != o.level {
+			// a fight or a retreat stopped the walk, or the character left the level: no reach failure, and the
+			// once-per-game grid stays for a real one (card gatedoorlog: Sorceress seed 2710 logged 21 "could not
+			// reach" lines, 19 "context canceled" and 2 "left the game to survive", and its one grid was the town's)
+			n.log.Info("nav: gate door walk interrupted", "err", err, "door", at)
+			return true
+		}
 		n.log.Info("nav: could not reach the gate door", "err", err)
 		if cur != nil && cur.lm != nil && cur.lm.Grid != nil && !n.doorMapLogged {
 			// diagnosis (card smithfix): the grid around the door, the walk's start and its end, once per game; the Gate
