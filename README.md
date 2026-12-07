@@ -70,6 +70,7 @@ didle never checks or downloads by itself. `didle --update --check` asks whether
 downloads, verifies signature, size and hash, stages the new version and asks before installing; `didle --rollback` goes back one
 version. Your `data/` folder is never replaced. A once-per-start version check can be switched on in the settings
 (`update_check`, default off), and `DIDLE_UPDATE=off` disables every outbound update call. Details: [docs/standalone-update.md](docs/standalone-update.md).
+No update feed is currently running (the old friends' feed was retired 2026-12-07) and a new update path is planned; release 0.1.3 stands as shipped.
 
 ### Licence and source
 
