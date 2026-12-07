@@ -2062,7 +2062,7 @@ func (r *Runner) lowLifeWait(why string) bool {
 	}
 	r.setWhy(WhyWaitHeal, "why", why)
 	r.setState(StateResupplying, why+"; retrying in "+l.lowLifeUntil.Sub(now).Round(time.Second).String())
-	r.e.Clock.Sleep(time.Duration(r.e.Tune.Bot.WatchMs) * time.Millisecond)
+	r.pause(context.Background(), time.Duration(r.e.Tune.Bot.WatchMs)*time.Millisecond) // watched in the field: the chicken line still applies
 	return true
 }
 
