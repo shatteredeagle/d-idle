@@ -1,11 +1,11 @@
 ---
 id: TASK-4410
 title: 'repairauto: repair is automatic at every town visit (default mode always)'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-06T20:00:00Z'
-updated_date: '2026-12-06T20:00:00Z'
+updated_date: '2026-12-07T02:14:00Z'
 labels:
   - bot
   - bug

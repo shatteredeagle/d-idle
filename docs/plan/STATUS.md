@@ -179,7 +179,6 @@
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
-| repairauto | in-progress | - | `internal/repair/`<br>`internal/decide/policy_chores.json`<br>`internal/watch/repairapi_test.go`<br>`internal/town/repairgate_test.go`<br>`data/unlocks/ladder.json`<br>`docs/repair.md`<br>`docs/decisions.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
