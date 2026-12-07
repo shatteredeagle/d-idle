@@ -1,7 +1,6 @@
 // The status sentence of the cockpit band (J-second-attempt.md section 2): a state chip, the place and the reason on one
 // line, cut with an ellipsis; a click opens a popover with what is happening now, what would change it, what is next, the
-// uptime and the hero's voice line. From GET /api/glance (sentence). Only the sentence is aria-live. The margin of
-// survival shows as words (safe, risky, too hard), never as a number.
+// uptime and the hero's voice line. From GET /api/glance (sentence). Only the sentence is aria-live. No verdict on the hero (no "too hard", no "not ready"): only what it does and why.
 const TONES = ['ok', 'warn', 'danger', 'info'];
 
 export function tone(t) { return TONES.includes(t) ? t : 'info'; }
@@ -16,7 +15,6 @@ export function rows(s) {
     ['Now', w.now || s.reason],
     ['Would change it', w.change],
     ['Next', (w.next || '').replace(/^Next:\s*/i, '')],
-    ['Risk here', s.margin],
     ['Uptime', s.uptime],
     ['Voice', s.voice],
   ].filter((r) => r[1]);
