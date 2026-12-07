@@ -1114,7 +1114,7 @@ func (a taskActs) Chores(ctx context.Context) error {
 		// a boss gate's chores (Andariel's antidotes) below the level antidotesWanted starts buying at: buy what the gate checks
 		plan.Antidotes = max(n, a.r.antidoteStock())
 	}
-	_, err := a.r.d.Town.Chores(ctx, plan)
+	_, err := a.r.townChores(ctx, plan)
 	a.r.poll() // the executor confirms the step on the latest snapshot: it must see what was just bought
 	if err != nil {
 		return task.Wrap(task.KindResource, err)
