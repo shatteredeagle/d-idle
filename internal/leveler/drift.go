@@ -50,7 +50,26 @@ func (b *Build) skillSeq(questPts int) []tableEntry {
 	return seq
 }
 
+// skillDrift compares the spent points with the table. A quest point reaches the hero when the quest is done, which
+// can be after the next row's level came (Den of Evil at clvl 6 with the row at clvl 5): the planner then rightly
+// spends that row's point first. So the spent points may follow the table with any number of the held quest points
+// counted, from all of them down to none (a point the hero has not got yet cannot be spent); only a spend that fits
+// none of those walks is drift, and the line names the first one.
 func (b *Build) skillDrift(h Have) string {
+	first := ""
+	for q := h.QuestPts; q >= 0; q-- {
+		d := b.skillDriftWith(h, q)
+		if d == "" {
+			return ""
+		}
+		if first == "" {
+			first = d
+		}
+	}
+	return first
+}
+
+func (b *Build) skillDriftWith(h Have, questPts int) string {
 	spent := map[string]int{}
 	n := 0
 	for k, v := range h.Skills {
@@ -59,7 +78,7 @@ func (b *Build) skillDrift(h Have) string {
 			n += v
 		}
 	}
-	seq := b.skillSeq(h.QuestPts)
+	seq := b.skillSeq(questPts)
 	want := map[string]int{}
 	for i := 0; i < n && i < len(seq); i++ {
 		want[seq[i].skill]++

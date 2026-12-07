@@ -54,6 +54,8 @@ type HeroView struct {
 	Explored *HeroExplored `json:"explored,omitempty"`
 	// Ether is the wallet chip ("Ether 35"), present only while loot.vault is on and the account has a wallet (SetEtherSource).
 	Ether string `json:"ether,omitempty"`
+	// Plan is the build the hero follows (additive; absent while no plan table is known).
+	Plan *HeroPlan `json:"plan,omitempty"`
 }
 
 // HeroExplored is how much of the zone the roam visited: Pct is whole percent, Threshold the share (bot.exploredPct)
@@ -172,7 +174,7 @@ func (h *Hub) Hero() HeroView {
 	up := h.Uptime()
 	ov := h.OrdersView()
 	h.mu.Lock()
-	hi, gold, stats, expl, fr, chip := h.hero, h.gold, h.stats, h.explored, h.farmReset, h.etherChip
+	hi, gold, stats, expl, fr, chip, planTable := h.hero, h.gold, h.stats, h.explored, h.farmReset, h.etherChip, h.planTable
 	from, fromT, seen, now := h.xpFrom, h.xpFromT, h.xpSeen, h.cfg.Clock.Now()
 	h.mu.Unlock()
 	v := HeroView{Schema: heroSchema, Known: hi.Known || hi.Class != "", Name: safeText(hi.Name, 40), Class: hi.Class, Level: hi.Level,
@@ -180,6 +182,9 @@ func (h *Hub) Hero() HeroView {
 		XP: hi.XP, XPNext: hi.XPNext, State: up.State, StateLabel: up.Label, Activity: hi.Activity, Queue: []string{}}
 	if chip != nil {
 		v.Ether = chip()
+	}
+	if planTable != nil {
+		v.Plan = PlanForTable(planTable(), hi.Class)
 	}
 	if lo, ok := telemetry.DefaultExpForLevel(hi.Level); ok {
 		v.XPLevel = int64(lo)

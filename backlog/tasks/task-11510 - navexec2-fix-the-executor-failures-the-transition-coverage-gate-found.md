@@ -1,11 +1,11 @@
 ---
 id: TASK-11510
 title: 'navexec2: fix the executor failures the transition coverage gate found'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-07T21:00:00Z'
-updated_date: '2026-12-07T21:00:00Z'
+updated_date: '2026-12-07T23:00:00Z'
 labels:
   - bot
   - bot-fix

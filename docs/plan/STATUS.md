@@ -47,7 +47,6 @@
 | auraoffclass | proposed | - | `internal/bot/` | - |
 | designbrief | proposed | - | `docs/research/design-brief-v1.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
-| navexec2 | in-progress | - | `internal/nav/`<br>`docs/nav-executor-coverage.md` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
@@ -234,14 +233,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- e97eb0df4 12-07 17:36 `Merge agent/navexec2: Merge branch 'main' into navexec2` (navexec2)
-- 5300fec33 12-07 17:30 `Merge branch 'main' into navexec2` (-)
-- b1eb8fe6d 12-07 17:24 `Merge agent/uihdr: Merge branch 'main' into uihdr` (uihdr)
-- 23cd56c3b 12-07 17:23 `Merge branch 'main' into uihdr` (-)
-- c0480a91c 12-07 17:22 `Merge agent/dlapply1207: Merge branch 'main' into dlapply1207` (dlapply1207)
-- 6bab67053 12-07 17:21 `Merge branch 'main' into dlapply1207` (-)
-- 668ea99a8 12-07 17:10 `Merge agent/dochyg: Merge branch 'main' into dochyg` (dochyg)
-- e3b40d2c0 12-07 17:10 `Merge agent/backlogdrift2: Merge branch 'main' into backlogdrift2` (backlogdrift2)
-- 2c741413f 12-07 17:10 `Merge agent/feedretire: Merge branch 'main' into feedretire` (feedretire)
-- 7e865cfb4 12-07 17:10 `Merge agent/modeflag: Merge branch 'main' into modeflag` (modeflag)
+- a8d1001f0 12-07 18:24 `Merge agent/hallfit14900: Merge branch 'main' into hallfit` (hallfit14900)
+- 1db94196d 12-07 18:24 `Merge agent/uijourney: Merge branch 'main' into uijourney` (uijourney)
+- 6be809c4a 12-07 18:24 `Merge agent/uiret2wait: Merge branch 'main' into TASK-14400` (uiret2wait)
+- 64093ff5a 12-07 18:21 `Merge branch 'main' into hallfit` (-)
+- 800880a74 12-07 18:21 `Merge branch 'main' into uijourney` (-)
+- c438aee4d 12-07 18:21 `Merge branch 'main' into TASK-14400` (-)
+- 869e5295e 12-07 18:18 `Merge origin/main into uijourney` (-)
+- 683589ffa 12-07 18:15 `Merge agent/uisetup: Merge branch 'main' into uisetup` (uisetup)
+- 6390e89fc 12-07 18:15 `Merge agent/uiret2: Merge branch 'main' into uiret2` (uiret2)
+- 80b90c6ea 12-07 18:15 `Merge agent/needsquiet: Merge branch 'main' into needsquiet` (needsquiet)
 <!-- statusgen:end -->

@@ -102,11 +102,11 @@ for (const id of Object.keys(cases)) {
   assert.strictEqual(S.tone('danger'), 'danger'); assert.strictEqual(S.tone('weird'), 'info'); assert.strictEqual(S.tone(undefined), 'info');
   assert.strictEqual(JSON.stringify(S.rows({ why: {}, reason: '' })), '[]');
   assert.strictEqual(JSON.stringify(S.rows({ reason: 'r', why: { now: 'n' } }).map((r) => r[0])), '["Now"]');
-  assert.strictEqual(S.rows(base).length, 6);
-  assert.ok(!/\d/.test(S.rows({ margin: 'risky', why: {} }).map((r) => r[1]).join('')), 'the margin is a word');
+  assert.strictEqual(S.rows(base).length, 5, 'no Risk here verdict row');
+  assert.strictEqual(S.rows({ margin: 'risky', why: {} }).length, 0, 'the margin is not shown: no verdict on the hero');
   assert.strictEqual(N.worst([]), ''); assert.strictEqual(N.worst([need('info', 'a'), need('warn', 'b')]), 'warn');
   assert.strictEqual(N.worst([need('danger', 'a'), need('warn', 'b')]), 'danger'); assert.strictEqual(N.worst([need('odd', 'a')]), 'info');
-  assert.strictEqual(N.label(0), 'all quiet'); assert.strictEqual(N.label(1), '1 needs you'); assert.strictEqual(N.label(3), '3 need you');
+  assert.strictEqual(N.label(0), 'all quiet'); assert.strictEqual(N.label(1), '1 note'); assert.strictEqual(N.label(3), '3 notes');
 }
 // only the sentence is live, and the long line keeps its full text in the title
 {

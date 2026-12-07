@@ -44,7 +44,7 @@ func mountPages(m *http.ServeMux, sim *watch.Sim, class string) {
 	mountDemos(m)
 	hallFixture(m)
 	mountBuilds(m)
-	rc := watch.ReturnConfig{Hub: sim.Hub, Events: watch.NewAwayLog(nil), Visit: watch.NewVisit("", func() time.Time { return time.Unix(1700000000, 0) }), Speed: 1}
+	rc := returnFixture()
 	rh := rc.ReturnHandler(nil)
 	for _, p := range watch.ReturnRoutes {
 		m.Handle(p, rh)
@@ -223,4 +223,37 @@ var p=demo.center(a[0]),q=demo.center(a[1]);demo.fire('pointerdown',p[0],p[1],a[
 var p=demo.center(a[0]),q=demo.center(a[1]);demo.fire('pointerdown',p[0],p[1],a[0]);demo.fire('pointermove',p[0]+20,p[1]+20,document);demo.fire('pointermove',q[0],q[1],document);});`,
 	// the Apply preview of the first set, opened
 	"preview": `demo.when(function(){return document.querySelector('[data-act="apply"]');},function(b){b.click();});`,
+}
+
+// returnFixture is the return page over its own frozen sim (its clock advanced two hours so the window has a length), with an
+// away log of a busy session: kills, a death, town trips, a quest and a kept drop, and two waiting items (an imbue choice and a
+// failed hand-in). Card uiret2 checks it at 390 and 1280 px.
+func returnFixture() watch.ReturnConfig {
+	s, err := watch.NewSim("sorceress", 0)
+	if err != nil {
+		panic(err)
+	}
+	s.Clock.Advance(2*time.Hour + 5*time.Minute)
+	log := watch.NewAwayLog(nil)
+	for _, e := range []watch.AwayEvent{
+		{T: 100, Kind: watch.AwayArea, Area: "Blood Moor", AreaID: 2},
+		{T: 200, Kind: watch.AwayKill, Monster: "Fallen", XP: 30},
+		{T: 300, Kind: watch.AwayKill, Monster: "Fallen", XP: 30},
+		{T: 400, Kind: watch.AwayDrop, Item: "Tyrael's Might", Quality: "unique", Type: "armor"},
+		{T: 500, Kind: watch.AwayDeath, Monster: "Corpsefire", Area: "Den of Evil"},
+		{T: 600, Kind: watch.AwayArea, Area: "Rogue Encampment", AreaID: 1},
+		{T: 700, Kind: watch.AwayArea, Area: "Cold Plains", AreaID: 3},
+		{T: 800, Kind: watch.AwayKill, Monster: "Blood Raven", Boss: true, XP: 900},
+		{T: 900, Kind: watch.AwayQuest, Quest: "sisters_burial_grounds", Done: true},
+		{T: 1000, Kind: watch.AwayArea, Area: "Rogue Encampment", AreaID: 1},
+	} {
+		log.Add(e)
+	}
+	return watch.ReturnConfig{Hub: s.Hub, Events: log, Visit: watch.NewVisit("", func() time.Time { return time.Unix(1700000000, 0) }), Speed: 1,
+		Waiting: func() []watch.WaitingItem {
+			return []watch.WaitingItem{
+				{Kind: "choice", Text: "Charsi waits for you to pick the item she imbues for Imbue. This is permanent and happens once.", Link: "Open the choice card", Mount: watch.ChoiceMount},
+				{Kind: "handin", Text: "The hand-in for Sisters' Burial Grounds did not go through. Tap to let the hero try again.",
+					Buttons: []watch.SectionButton{{Label: "Hand in Sisters' Burial Grounds", Row: "sisters_burial_grounds", Option: "c1", Act: "handin"}}}}
+		}}
 }

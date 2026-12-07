@@ -84,6 +84,7 @@ type Hub struct {
 	explain   explainHolder                     // the decision ring for /api/explain (SetExplainSource); lock-free
 	survival  survivalHolder                    // the survival shadow choice for /api/survival (SetSurvivalSource); lock-free
 	layout    layoutStore                       // the layout manifest in force (layout.go); its own mutex
+	planTable func() string                     // the plan table the hero follows, for /api/hero plan (SetPlanSource); guarded by mu
 	farmReset func() int                        // the farm loop's reset share for /api/hero (SetFarmResetSource); guarded by mu
 	explored  ExploredSource                    // zone coverage for /api/hero (SetExploredSource); guarded by mu
 	gold      GoldSource                        // gold for /api/hero (SetGoldSource); guarded by mu

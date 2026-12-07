@@ -20,9 +20,10 @@ func init() {
 // next to the other pages of the shared frame.
 func hallFixture(m *http.ServeMux) {
 	m.HandleFunc(watch.HallPage, func(w http.ResponseWriter, r *http.Request) {
-		v := &watch.HallView{Account: "2 heroes", Heroes: []watch.HallLine{
-			{HallRecord: watch.HallRecord{Name: "Zapp", Class: "sorceress", Level: 31, Kills: 1204, GameSecs: 90000, WallSecs: 40000, BestItem: "Griffon's Eye"}, Status: "retired", Title: "Slayer of Andariel"},
+		v := &watch.HallView{Account: "2 retired, 1 fallen", Heroes: []watch.HallLine{
+			{HallRecord: watch.HallRecord{Name: "Zapp", Class: "sorceress", Level: 31, Kills: 1204, GameSecs: 90000, WallSecs: 40000, BestItem: "Griffon's Eye", Cause: "retired"}, Status: "retired", Title: "Slayer of Andariel"},
 			{HallRecord: watch.HallRecord{Name: "Holy", Class: "paladin", Level: 24, Deaths: 1, GameSecs: 30000, WallSecs: 12000, Cause: "killed by Mephisto"}, Status: "dead", Title: "Fallen Paladin"},
+			{HallRecord: watch.HallRecord{Name: "Bartholomew-the-Unbreakable", Class: "necromancer", Level: 40, Kills: 20511, Deaths: 3, GameSecs: 190000, WallSecs: 99000, BestItem: "Unique Harlequin Crest of the Whale", Cause: "retired"}, Status: "retired", Title: "Slayer of Andariel", Flavour: "She fell and so did the long name"},
 		}}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Header().Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")

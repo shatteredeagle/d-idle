@@ -1,0 +1,5 @@
+@layer panels {
+  /* the Journey page mounts inside the quest-board drawer and the quest-list tab: its rules (jn-*) live in those two panel.css files, so a
+     selector keeps the id of the panel that holds the page */
+  [data-panel="journey"] .jn-box { min-block-size: 0; }
+}

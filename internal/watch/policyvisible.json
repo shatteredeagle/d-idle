@@ -1,12 +1,33 @@
 {
-  "doc": "The policy sheet a player sees at launch (owner decision 2026-12-05, docs/design/player-questions-review-2026-12-05.md section 4): six rows of at most three options plus one risk dial. A row or option not listed is hidden from the page; the stored value and its effect stay. The row a hero already has set to a hidden option still shows that option as the current one.",
+  "doc": "The policy sheet a player sees at launch (owner decision 2026-12-05; ADR 0034): six rows of at most three options plus one risk dial. A row or option not listed is hidden from the page; the stored value and its effect stay. The row a hero already has set to a hidden option still shows that option as the current one. 'title', 'line' and each option's 'label' and 'says' are the player-facing words (one line each, no file names, no internal ids); a missing one falls back to the table's text.",
   "rows": [
-    {"id": "repair", "options": ["manual", "break", "hour"]},
-    {"id": "town", "options": ["default", "early", "pack"]},
-    {"id": "potionmix", "options": ["default", "balanced", "h3m1"]},
-    {"id": "whites", "options": ["default", "sellable", "keepers"]},
-    {"id": "sell", "options": ["default", "keep"]},
-    {"id": "stash", "options": ["default", "drop"]}
+    {"id": "repair", "title": "Repairs", "line": "When the hero mends its gear in town.", "options": ["manual", "break", "hour"],
+     "text": {"always": {"label": "Every visit", "says": "Mends anything damaged at every town visit."},
+              "manual": {"label": "On your word", "says": "Mends only when you press Repair now."},
+              "break": {"label": "When it breaks", "says": "Mends once an item breaks."},
+              "hour": {"label": "Hourly", "says": "Mends at most once an hour."},
+              "half": {"label": "Half-hourly", "says": "Mends at most every half hour."}}},
+    {"id": "town", "title": "Trips to town", "line": "What sends the hero home.", "options": ["default", "early", "pack"],
+     "text": {"default": {"label": "Usual", "says": "Home when the pack is nearly full or the belt runs thin."},
+              "early": {"label": "Early", "says": "Home sooner: half a belt or a mostly full pack."},
+              "pack": {"label": "Pack only", "says": "Home only when the pack is full. The belt can run dry far from town."}}},
+    {"id": "potionmix", "title": "Belt potions", "line": "What the belt holds.", "options": ["default", "balanced", "h3m1"],
+     "text": {"default": {"label": "Plan's own", "says": "The mix the plan was written for."},
+              "balanced": {"label": "Balanced", "says": "Two healing, one mana, one rejuvenation."},
+              "h3m1": {"label": "Mostly healing", "says": "Three healing columns to one mana."}}},
+    {"id": "whites", "title": "Plain items", "line": "How much loot the hero walks to.", "options": ["default", "sellable", "keepers"],
+     "text": {"default": {"label": "Usual", "says": "Picks up the plain items worth carrying."},
+              "sellable": {"label": "Also sellables", "says": "Picks up what sells too. The pack fills faster."},
+              "keepers": {"label": "Keepers only", "says": "Leaves the gold plain items would sell for."}}},
+    {"id": "sell", "title": "Selling", "line": "What happens to junk in town.", "options": ["default", "keep"],
+     "text": {"default": {"label": "Sell junk", "says": "Sells what is not worth keeping."},
+              "keep": {"label": "Keep all", "says": "Sells nothing. The pack and stash fill up."}}},
+    {"id": "stash", "title": "Full stash", "line": "What the hero does with a surplus.", "options": ["default", "drop"],
+     "text": {"default": {"label": "Sell it", "says": "Sells the surplus."},
+              "drop": {"label": "Drop it", "says": "Drops the surplus for good."}}}
   ],
-  "dial": {"id": "stance", "options": ["cautious", "default", "aggressive"]}
+  "dial": {"id": "stance", "title": "Boldness", "line": "How boldly the hero fights.", "options": ["cautious", "default", "aggressive"],
+    "text": {"cautious": {"label": "Cautious", "says": "Fights only what comes close, drinks early, leaves a fight sooner."},
+             "default": {"label": "Balanced", "says": "The usual balance of risk and speed."},
+             "aggressive": {"label": "Bold", "says": "Chases from farther away and takes more risk."}}}
 }
