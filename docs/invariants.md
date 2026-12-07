@@ -11,7 +11,7 @@
 ## Rows
 | name | fires when |
 |---|---|
-| `potion-not-drunk` | in the field under the drink line, healing potion in the belt, none drunk for 8 s |
+| `potion-not-drunk` | in the field under the drink line, healing potion in the belt, none drunk for 8 s, with a hostile near now or within 5 s (an idle hurt hero regenerates; 2026-12-07 false positive at hostiles=0) |
 | `guard-stall` | no log line for 60 s while 2 or more hostiles are near (soft, diagnostic: `stallguard.go` logs one `stall: goroutine stack` per 5 min with the bot goroutines' stacks, the action name and its age; the minute line carries `stalls`) |
 | `no-earn` | in a clearing, traveling or resupplying state for 5 min with no change of xp, kills or gold, not paused or parked (soft; area changes do not count) |
 | `fight-stall` | a Fighting action older than 120 s with no kill, xp or target life change for 60 s (soft): the guard breaks the action and keeps the target out for 5 min (`stallguard.go`, `fightStallCheck`) |
