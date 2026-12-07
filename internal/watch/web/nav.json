@@ -16,6 +16,10 @@
     { "id": "settings", "label": "Settings", "href": "?settings=1", "key": "menu-settings" },
     { "id": "help", "label": "Help", "href": "/watch?live=1&drawer=onboarding" }
   ],
+  "titles": {
+    "/watch": "Live", "/watch/inventory": "Gear", "/watch/skills": "Skills", "/watch/points": "Points", "/watch/loadout": "Loadout",
+    "/watch/vault": "Vault", "/watch/characters": "Characters", "/watch/return": "Return", "/watch/policy": "Policy", "/watch/hall": "Hall of Fame"
+  },
   "areas": {
     "skills": [
       { "id": "tree", "label": "Tree", "href": "/watch/skills" },
