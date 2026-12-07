@@ -44,7 +44,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0031-synthetic-proof-over-user-look.md](adr/0031-synthetic-proof-over-user-look.md): 0031: Synthetic proof replaces "the user has seen it work live"
 - [0032-standalone-app.md](adr/0032-standalone-app.md): 0032: d.idle ships as a stand-alone app; free Akara respec from plan data
 - [0033-setup-equipped.md](adr/0033-setup-equipped.md): 0033: SETUP-EQUIPPED, a run label for fixed gear tiers
-- [0034-no-live-questions.md](adr/0034-no-live-questions.md): 0034: d.idle drops the live player questions
+- [0034-no-live-questions.md](adr/0034-no-live-questions.md): 0034: d.idle drops the live player questions (status: accepted; hardcore parity amended 2026-12-07 by ADR 0035 (owner): the item 1 sentence "Softcore and...)
+- [0035-one-system-mode-keyed-variables.md](adr/0035-one-system-mode-keyed-variables.md): 0035: One difficulty-agnostic system, mode-keyed variables (hardcore)
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -455,6 +456,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [loot-vault-2026-11-16.md](design/loot-vault-2026-11-16.md): Ethereal Vault: a database of every drop, created in the game only on Keep (design and feasibility) (status: PARTLY SUPERSEDED 2026-11-29 (card tabs-docs): the vault becomes TABS with physical grid space, a gold...)
 - [loot-vault-player-agency-2026-11-28.md](design/loot-vault-player-agency-2026-11-28.md): Loot, vault and player agency: the bot's pack, the player's vault, the loot filter and the UI cube (status: DESIGN, 2026-11-28 (card lootspec, TASK-1171). Nothing here is built. Docs only; no game ran. It amends...)
 - [merc-aura-by-archetype.md](design/merc-aura-by-archetype.md): Merc aura by class archetype (design note, no code) (status: built (card mercaura): classtraits.json mercAura, town.HirePolicy(class, ...), task.MercAuraChooser....)
+- [mode-keyed-variables-2026-12-07.md](design/mode-keyed-variables-2026-12-07.md): Mode-keyed variables: hardcore values for the existing safety lines (2026-12-07) (status: design note, docs only (card `hcmodevars`, TASK-11800). No code or data value changed. Rule: ADR 0035. All...)
 - [necromancer-sme-answers-2026-11-22.md](design/necromancer-sme-answers-2026-11-22.md): Necromancer build answers for the unattended bot (SME, 2026-11-22) (status: current. Answers the five questions of `docs/probes/necromancer-readiness-2026-11-22.md` section 4 (card...)
 - [player-questions-review-2026-12-05.md](design/player-questions-review-2026-12-05.md): Player questions review, 2026-12-05: should d.idle stop asking? (status: review for an owner decision (card questionsreview, TASK-2340). Read-only: no code, no decision data and...)
 - [proptest-t3.md](design/proptest-t3.md): Property tests on the pure deciders (T3) (status: current (TASK-980, card proptest1). Roadmap row T3, docs/research/fable-logic-review-2026-11-25.md section...)
