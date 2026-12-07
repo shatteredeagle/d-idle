@@ -81,7 +81,6 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
-| dlretire1207 | in-progress | - | `data/darklaunch/bot.corpseSpiralRun.json`<br>`data/darklaunch/combat.antidoteNormal.json`<br>`data/darklaunch/merc.earlyHireLevel.json`<br>`internal/env`<br>`internal/bot`<br>`internal/combat/hard.go`<br>`internal/resource`<br>`internal/merc`<br>`docs/knobs.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | updwire | proposed | - | `cmd/didlebundle/`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`internal/watch/web/update.js` | - |
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
