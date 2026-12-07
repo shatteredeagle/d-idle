@@ -55,7 +55,6 @@ type recovery struct {
 	nextSample  time.Duration
 	lostCore    string // "weapon", "body armour" or both: core gear the body holds (empty: none or unknown)
 	gearFirst   bool   // the after-death chores rebuy gear before the corpse run (the gear gate would close the road)
-	liftBan     bool   // the corpse run may enter the corpse area although it is banned (bot.corpseSpiralRun)
 }
 
 // deathWait runs while the character is dead: it opens the recovery once per death and waits for the respawn.
@@ -310,16 +309,16 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 		return false, why
 	}
 	if r.banned(rec.area) {
-		return r.spiralCorpseRun(rec, snap, "area avoided after a death spiral")
+		return retrievalAbandon("area avoided after a death spiral")
 	}
 	if r.crowdSpotAgain(src, rec.rec.Time) {
-		return r.spiralCorpseRun(rec, snap, "a crowd killed it here and this area took a death in the last 12 h: not walking into it again")
+		return retrievalAbandon("a crowd killed it here and this area took a death in the last 12 h: not walking into it again")
 	}
 	r.obMu.Lock()
 	recent := r.dlog.since(now.Add(-time.Duration(t.SpiralMinutes)*time.Minute), rec.area)
 	r.obMu.Unlock()
 	if recent >= t.SpiralDeaths-1 {
-		return r.spiralCorpseRun(rec, snap, fmt.Sprintf("%d recent deaths in this area", recent))
+		return retrievalAbandon(fmt.Sprintf("%d recent deaths in this area", recent))
 	}
 	return true, fmt.Sprintf("corpse worth about %d gold, area survivable", worth)
 }
@@ -345,21 +344,10 @@ func (r *Runner) corpseOutOfReach(area int, snap *d2.Snapshot) string {
 	return ""
 }
 
-// spiralCorpseRun is the answer to a death spiral, a crowd spot or recent deaths in the corpse area: abandon (a fresh game
-// moves the corpse to town, corpsereset.go) unless bot.corpseSpiralRun is on and the body holds the weapon or the body
-// armour; then the hero heals, restocks and rebuys gear in town first and goes back, the ban lifted for that run only.
-// bot.corpseSpotTries still caps the runs to the spot (Kolbot gives up after a few tries too).
-func (r *Runner) spiralCorpseRun(rec *recovery, snap *d2.Snapshot, why string) (bool, string) {
-	if r.e.Tune.Bot.CorpseSpiralRun <= 0 || !rec.target.IsZero() {
-		return false, why
-	}
-	lost := r.lostCore(rec, snap)
-	if lost == "" {
-		return false, why
-	}
-	rec.lostCore, rec.gearFirst, rec.liftBan = lost, true, true
-	return true, fmt.Sprintf("gear-first corpse run (%s on the body) instead of: %s", lost, why)
-}
+// retrievalAbandon is the answer to a death spiral, a crowd spot or recent deaths in the corpse area: abandon, a fresh game
+// moves the corpse to town (corpsereset.go). The gear-first run past the area ban (knob bot.corpseSpiralRun) was retired
+// 2026-12-07 with the knob at 0: no live evidence it was safe.
+func retrievalAbandon(why string) (bool, string) { return false, why }
 
 // lostCore names the core gear the body holds: the hero respawned with fewer worn items than it died with and now lacks
 // a weapon (classes that need one) or body armour. UNVERIFIED that the missing piece was worn at death (only the count is
@@ -485,10 +473,6 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 		if !rec.target.IsZero() {
 			runAt = rec.target
 		}
-		if rec.liftBan {
-			r.corpseLift.Store(int32(rec.area))
-			defer r.corpseLift.Store(0)
-		}
 		for try := 1; try <= tries && !retrieved; try++ {
 			rec.tries++
 			rec.attempting = true
@@ -498,7 +482,7 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 			pre := r.latest()
 			before, ownedBefore := equipCount(pre), ownedCount(pre)
 			r.noteCorpseRun(runAt)
-			r.e.Log.Info("corpse: retrieving", "try", try, "of", tries, "area", rec.area, "gearFirst", rec.gearFirst, "liftBan", rec.liftBan)
+			r.e.Log.Info("corpse: retrieving", "try", try, "of", tries, "area", rec.area, "gearFirst", rec.gearFirst)
 			r.setWhy(WhyDeathCorpse)
 			ok := r.do(ctx, c, StateRecovering, "Retrieving the corpse", sec(r.cfg.TravelTimeoutSec), "corpse", func(ctx context.Context) error {
 				return r.retrieveCorpse(ctx, rec.area, rec.pos)
