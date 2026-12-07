@@ -1,6 +1,7 @@
 package main
 
 import (
+	"d2lod-bot/internal/questboard"
 	"os"
 	"strings"
 	"testing"
@@ -9,7 +10,7 @@ import (
 // Every quest fixture variant builds, in both builds, and shows the state its name says.
 func TestQuestFixtureVariants(t *testing.T) {
 	for _, class := range []string{"Paladin", "Sorceress"} {
-		for variant, want := range map[string]string{"offer": "offers", "running": "running", "awaiting": "awaiting", "handing": "handIn", "confirming": "handIn", "failed": "handIn", "blocked": "blocked", "training": "offers", "done": "offers", "auto": "autoOn", "countdown": "countdown", "away": "away", "mid": "offers"} {
+		for variant, want := range map[string]string{"offer": "offers", "running": "running", "awaiting": "awaiting", "handing": "handIn", "confirming": "handIn", "failed": "handIn", "blocked": "blocked", "training": "offers", "done": "offers", "auto": "autoOn", "countdown": "countdown", "away": "away", "mid": "offers", "journey": "finished", "journeyparked": "blocked", "journeychoice": "choice"} {
 			v := questView(variant, class)
 			if !v.Enabled {
 				t.Fatalf("%s %s: the board is off", class, variant)
@@ -39,6 +40,17 @@ func TestQuestFixtureVariants(t *testing.T) {
 				ok = v.HandIn != nil && v.Awaiting != nil
 			case "blocked":
 				ok = v.Blocked != nil && v.Blocked.Why != ""
+			case "finished": // the Journey: two quests done, one of them paid in Ether
+				n, paid := 0, false
+				for _, r := range v.Quests {
+					if r.State == questboard.Done {
+						n++
+						paid = paid || len(r.Paid) > 0
+					}
+				}
+				ok = n >= 2 && paid
+			case "choice":
+				ok = len(v.Choices) == 1 && v.Choices[0].Deferred
 			}
 			if !ok {
 				t.Errorf("%s %s: view has no %s (needs %+v)", class, variant, want, v.Needs)

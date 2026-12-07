@@ -459,6 +459,10 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	if x := os.Getenv("XDG_DATA_HOME"); x != "" {
 		saveRoots = append(saveRoots, x)
 	}
+	o.ladder.gameDir = o.gameDir
+	if o.ladder.gameDir == "" {
+		o.ladder.gameDir = o.d2d.data
+	}
 	o.ladder.characters = charactersDesk(ip, func() string { return charName }, saveRoots, runner, leave)
 	o.ladder.sensesTier = tune.Senses.Tier
 	o.ladder.proposalFacts = runner.ProposalFacts

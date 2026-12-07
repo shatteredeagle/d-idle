@@ -103,6 +103,7 @@ type ladderOptions struct {
 	recall        watch.RecallDesk     // the player's Recall now command (recallwire.go); nil: none
 	labels        watch.LabelsDesk     // the item labels toggle (labelswire.go); nil: none
 	reset         watch.ResetDesk      // the player's Reset command (resetwire.go); nil: none
+	gameDir       string               // the folder with the game's .mpq files, for GET /api/setup/gamecheck ("" = none set)
 	characters    watch.CharactersDesk // the Character Select backend (charwire.go, docs/charselect.md); nil: no routes (the Game.exe backend is not wired yet)
 	repair        *repair.Controller   // the repair policy (repairwire.go); nil: none
 	farm          *goldfarm.Controller // the Farm gold order (repairwire.go); nil: none
@@ -345,6 +346,8 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 			rig.Fun.Reset.Bind(l.reset)
 		}
 		rig.Fun.Support = newSupportAPI(l, stateDir, watchTok, apiToken)
+		rig.Fun.Setup = watch.NewSetupAPI()
+		rig.Fun.Setup.BindGameDir(func() string { return l.gameDir })
 		if l.characters != nil {
 			rig.Fun.Characters = watch.NewCharactersAPI()
 			rig.Fun.Characters.Bind(l.characters)

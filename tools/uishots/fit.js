@@ -118,7 +118,7 @@ export function measure(win, opts) {
   }
   const video = { controls: vn, overlap: vo };
   return {
-    nav: navPage(win, d, vis, cs), builds: buildsPage(win, d, vis, cs), video, orderCut, zones, vw, vh, scrollH: se.scrollHeight, scrollW: se.scrollWidth, overflow: over, outside: out, cv: cvx, chars: chx, vault: vtx, empty, unready, slots,
+    nav: navPage(win, d, vis, cs), builds: buildsPage(win, d, vis, cs), journey: journeyPage(win, d, vis, cs), video, orderCut, zones, vw, vh, scrollH: se.scrollHeight, scrollW: se.scrollWidth, overflow: over, outside: out, cv: cvx, chars: chx, vault: vtx, empty, unready, slots,
     covered: Math.round((covered * 100) / (cols * rows)), hole: best * cs2, holeAt: [(bx - best + 1) * cs2, (by - best + 1) * cs2],
   };
 }
@@ -616,6 +616,28 @@ function buildsPage(win, d, vis, cs) {
   for (const b of list.querySelectorAll('.bc-details, .bc-choose')) { const r = vis(b); if (r && r.height < 43.5) o.small.push(b.className + ' ' + Math.round(r.height)); }
   for (const st of list.querySelectorAll('.bc-stars')) if (!/: [1-5] of 5 stars, (estimate|measured)/.test(st.getAttribute('aria-label') || '') || !/^[\u2605\u2606]{5}$/.test(st.textContent)) o.notext.push(st.getAttribute('aria-label') || '(none)');
   return o;
+}
+// The Journey page (card uijourney): the shared header, a Now and a Finished section, every control 44 px, no question asked.
+// Returns null on a page without the Journey box.
+function journeyPage(win, d, vis, cs) {
+  const box = d.querySelector('.jn-box');
+  if (!box || !vis(box)) return null;
+  const hdr = d.querySelector('header.d-hdr');
+  const o = { header: !!(hdr && vis(hdr)), sections: [], small: [], question: [], past: [], names: [] };
+  for (const s of box.querySelectorAll('section')) if (vis(s)) o.sections.push(s.className.replace('jn-sec ', ''));
+  for (const b of box.querySelectorAll('button, input, select, [role=button]')) { const r = vis(b); if (r && cs(b).visibility !== 'hidden' && (r.height < 43.5 || r.width < 43.5)) o.small.push((b.dataset.key || b.className) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
+  for (const n of box.querySelectorAll('*')) {
+    if (![...n.childNodes].some((c) => c.nodeType === 3 && /\?/.test(c.textContent))) continue;
+    o.question.push(n.className + ': ' + n.textContent.trim().slice(0, 40));
+  }
+  const vw = win.innerWidth;
+  for (const n of box.querySelectorAll('*')) { const r = vis(n); if (r && (r.left < -1 || r.right > vw + 1)) o.past.push(n.tagName.toLowerCase() + '.' + n.className + ' ' + Math.round(r.left) + '..' + Math.round(r.right)); }
+  o.names = [...box.querySelectorAll('.jn-cur b, .jn-done b')].map((n) => n.textContent);
+  return o;
+}
+export function journeyNow(win) {
+  const vis = (n) => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? r : null; };
+  return journeyPage(win, win.document, vis, (n) => win.getComputedStyle(n));
 }
 export function navNow(win) {
   const vis = (n) => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0 ? r : null; };
