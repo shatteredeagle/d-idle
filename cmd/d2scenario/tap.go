@@ -66,8 +66,8 @@ type boardView struct {
 	Blocked *struct {
 		Quest, Chunk, Why string
 	} `json:"blocked"`
-	// HandIn is the hand-in in flight OR the last one that finished (questboard.HandInView): only running and
-	// confirming mean a dialogue is still on (inFlight).
+	// HandIn is the hand-in in flight OR the last one that finished (questboard.HandInView): only running means a
+	// dialogue is still on (inFlight); confirming is written after the dialogue ended.
 	HandIn *handInView `json:"handIn"`
 	Offers []struct {
 		Quest, Chunk, Why string
