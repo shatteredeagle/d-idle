@@ -97,14 +97,38 @@ func (t *Town) beltToPack(ctx context.Context, lay *panel.Layout, u d2.Unit, slo
 	rows := max(slots/belt.Columns, 1)
 	cw, ch := (slot.R-slot.L)/belt.Columns, (slot.B-slot.T)/rows
 	p := panel.Pt{X: slot.L + box%belt.Columns*cw + cw/2, Y: slot.B - box/belt.Columns*ch - ch/2}
-	if err := t.h.E.In.Click(input.Left, p.X, p.Y); err != nil {
+	var wornBelt uint32
+	if s, err := t.current(); err == nil && s.Inventory != nil {
+		if w := s.Inventory.Equipped(d2.BodyBelt); w != nil {
+			wornBelt = w.ID
+		}
+	}
+	click := func() error { return t.h.E.In.Click(input.Left, p.X, p.Y) } // the box click; also puts a lifted belt back
+	if err := click(); err != nil {
 		return err
 	}
-	if _, ok, err := t.h.Wait(ctx, t.uiTimeout(), func(s *d2.Snapshot) bool {
-		return s.Inventory.Cursor != nil && s.Inventory.Cursor.ID == u.ID
+	if s, ok, err := t.h.Wait(ctx, t.uiTimeout(), func(s *d2.Snapshot) bool {
+		return s.Inventory.Cursor != nil && (s.Inventory.Cursor.ID == u.ID || wornBelt != 0 && s.Inventory.Cursor.ID == wornBelt)
 	}); err != nil {
 		return err
-	} else if !ok {
+	} else if !ok || s.Inventory.Cursor.ID != u.ID {
+		if ok {
+			// The rectangle is the paper-doll belt slot (inventory.txt "belt"): in d2d the click lifts the worn belt, not a potion
+			// (V lab run level.fresh-andariel-sorc-a seed 2712, 2026-12-07: the Sash went to the cursor, the pack was full, the
+			// cursor could not be cleared and the hero lost its belt and could not use a waypoint). Put it straight back.
+			t.e.Log.Warn("belt box click lifted the worn belt; putting it back", "box", box)
+			if err := click(); err != nil {
+				return err
+			}
+			if _, back, err := t.h.Wait(ctx, t.uiTimeout(), func(s *d2.Snapshot) bool {
+				w := s.Inventory.Equipped(d2.BodyBelt)
+				return s.Inventory.Cursor == nil && w != nil && w.ID == wornBelt
+			}); err != nil {
+				return err
+			} else if !back {
+				return fmt.Errorf("%w: belt box %d lifted the worn belt and it did not go back", hand.ErrCursor, box)
+			}
+		}
 		return fmt.Errorf("%w: belt box %d did not lift %s", hand.ErrCursor, box, t.nameOf(u))
 	}
 	if err := t.h.ClearCursor(ctx); err != nil {

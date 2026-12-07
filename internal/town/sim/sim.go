@@ -25,6 +25,9 @@ type World struct {
 
 	BeltRows   int  // rows of the belt grid for belt-box clicks (0 = 1, the four-box rig belt)
 	NoAutoBelt bool // d2d: a bought or picked potion lands in the pack, never in the belt
+	// BeltSlotLifts: a click on the paper-doll belt slot lifts the worn belt, never a belt potion (d2d, V lab run 2026-12-07,
+	// card sorcearned); off keeps the old belt-box model (game.exe, U).
+	BeltSlotLifts bool
 
 	Player  d2.Player
 	Items   []d2.Unit // player inventory lists: backpack, belt, stash, equipment
