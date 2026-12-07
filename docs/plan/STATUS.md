@@ -226,6 +226,7 @@
 | fid-death | deferred | - | `docs/probes/fid/fid-death.md` | - |
 | fid-gatea-ab | deferred | - | `docs/probes/fid/fid-gatea-ab.md` | - |
 | fid-adapter-rows | deferred | - | `docs/probes/fid/fid-adapter-rows.md` | - |
+| macprune | in-progress | - | `tools/labmac.sh`<br>`tools/labmac_test.sh`<br>`tools/mac/capacity-mac.sh`<br>`tools/mac/capacity-mac-test.sh`<br>`docs/process/mac-lab.md` | - |
 | fid-lowvalue | deferred | - | `docs/probes/fid/fid-lowvalue.md` | - |
 | ckptlive | proposed | - | `docs/probes/checkpoint-live-drill.md` | - |
 | flipwave2 | proposed | - | `docs/probes/flipwave2.md` | - |
@@ -253,6 +254,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 86fec41e7 12-07 13:37 `Merge agent/macprune: Merge branch 'main' into macprune` (macprune)
+- ae98d9a91 12-07 13:36 `Merge branch 'main' into macprune` (-)
 - 2f5cd18a5 12-07 13:30 `Merge agent/sliceab: Merge branch 'main' into sliceab` (sliceab)
 - 803622886 12-07 13:28 `Merge branch 'main' into sliceab` (-)
 - 4319039c1 12-07 13:22 `Merge agent/choiceboard: Merge branch 'main' into choiceboard` (choiceboard)
@@ -261,6 +264,4 @@
 - 9beffd43e 12-07 13:13 `Merge branch 'main' into navledger` (-)
 - 5da99c089 12-07 13:08 `Merge agent/itemsvc: Merge branch 'main' into itemsvc` (itemsvc)
 - b785fbdc3 12-07 13:06 `Merge branch 'main' into itemsvc` (-)
-- dc731ef37 12-07 12:56 `Merge agent/gameclock: Merge branch 'main' into gameclock` (gameclock)
-- adb17c50a 12-07 12:53 `Merge branch 'main' into gameclock` (-)
 <!-- statusgen:end -->

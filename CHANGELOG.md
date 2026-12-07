@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into macprune <!--sg:agent/macprune-->
 - Merge branch 'main' into sliceab <!--sg:agent/sliceab-->
 - Merge branch 'main' into choiceboard <!--sg:agent/choiceboard-->
 - Merge branch 'main' into navledger <!--sg:agent/navledger-->
