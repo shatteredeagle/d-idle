@@ -293,3 +293,29 @@ func TestFitBuildsJudge(t *testing.T) {
 		t.Error("a page without the list is not judged here")
 	}
 }
+
+// The Journey page verdicts (card uijourney): the shared header, the Now / Finished / Still ahead sections, 44 px targets, no question.
+func TestFitJourneyJudge(t *testing.T) {
+	good := &fitJourney{Header: true, Sections: []string{"jn-current", "jn-finished", "jn-ahead", "jn-between"}}
+	if bad := good.judge(390, 390); len(bad) != 0 {
+		t.Errorf("a fit Journey is judged bad: %v", bad)
+	}
+	var nilJ *fitJourney
+	if bad := nilJ.judge(390, 390); bad != nil {
+		t.Errorf("a page without the Journey is not judged here: %v", bad)
+	}
+	for name, j := range map[string]*fitJourney{
+		"no header":   {Sections: good.Sections},
+		"no finished": {Header: true, Sections: []string{"jn-current", "jn-ahead"}},
+		"small":       {Header: true, Sections: good.Sections, Small: []string{"mode-farm 138x20"}},
+		"question":    {Header: true, Sections: good.Sections, Question: []string{"jn-r: Hand in now?"}},
+		"past":        {Header: true, Sections: good.Sections, Past: []string{"b.x 10..500"}},
+	} {
+		if bad := j.judge(390, 390); len(bad) != 1 {
+			t.Errorf("%s: want one finding, got %v", name, bad)
+		}
+	}
+	if bad := good.judge(390, 420); len(bad) != 1 {
+		t.Errorf("sideways scroll: %v", bad)
+	}
+}

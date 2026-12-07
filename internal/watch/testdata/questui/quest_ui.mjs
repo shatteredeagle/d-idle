@@ -271,7 +271,7 @@ for (const cls of ['paladin', 'sorceress']) {
   assert.equal(c.hidden, true);
 }
 
-// ---- the board sheet ----
+// ---- the Journey page (card uijourney): the drawer and the phone's Quests tab are the same view ----
 {
   fresh();
   const posts = [];
@@ -279,28 +279,20 @@ for (const cls of ['paladin', 'sorceress']) {
   const b = B.mount(node('div', 'd-panel'), c);
   const v = gold('offers-paladin');
   b.update(v);
-  const t = texts(c.body);
+  let t = texts(c.body);
   assert.match(t, /Act I, Normal/);
+  assert.match(t, /0 quests finished/);
+  assert.match(t, /Next up/, 'nothing runs: the next quest is named as such');
   assert.match(t, /Den of Evil/);
-  assert.match(t, /Sisters' Burial Grounds/);
-  assert.match(t, /The Search for Cain/);
-  assert.match(t, /3 parts|4 parts/, 'a quest of parts says so');
-  assert.match(t, /Radament's Lair/);
-  assert.match(t, /Act II/, 'grouped by act');
-  assert.match(t, /safe/);
-  assert.match(t, /risky/);
-  assert.match(t, /too hard/);
-  assert.doesNotMatch(t, /auto: coming/, 'the auto switch is live now');
-  assert.ok(byKey(c.body, 'auto-den_of_evil'), 'a live switch while the API offers it');
-  assert.match(t, /auto: always you/, 'a quest the data keeps for the player is greyed with the reason');
-  assert.ok(!byKey(c.body, 'auto-search_for_cain'), 'no switch on a never quest');
-  const rows = all(c.body, (x) => x.className === 'qb-row').map((x) => x.dataset.group);
-  assert.ok(rows.indexOf('ready') < rows.indexOf('available') && rows.indexOf('available') < rows.indexOf('locked'), 'ready, then not yet, then locked');
-  // every part has its own state; Start only where ready
+  assert.doesNotMatch(t, /Sisters' Burial Grounds|The Search for Cain|Radament's Lair/, 'quests not reached are never listed');
+  assert.match(t, /quests not reached yet/, 'they are only counted');
+  assert.equal(all(c.body, (x) => x.className === 'jn-empty-box').length, 12, 'as empty boxes');
+  assert.doesNotMatch(t, /\?/, 'the page asks no question');
+  assert.deepEqual(all(c.body, (x) => x.tag === 'section').map((x) => x.className), ['jn-sec jn-current', 'jn-sec jn-finished', 'jn-sec jn-ahead', 'jn-sec jn-between']);
   const starts = all(c.body, (x) => x.dataset && /^start-/.test(x.dataset.key || ''));
-  assert.deepEqual(starts.map((x) => x.dataset.key), ['start-den_of_evil-clear_den', 'start-sisters_burial_grounds-blood_raven']);
-  byKey(c.body, 'start-sisters_burial_grounds-blood_raven').click(); await tick();
-  assert.deepEqual(posts[0], ['/api/quests/sisters_burial_grounds/start', { chunk: 'blood_raven' }]);
+  assert.deepEqual(starts.map((x) => x.dataset.key), ['start-den_of_evil-clear_den']);
+  starts[0].click(); await tick();
+  assert.deepEqual(posts[0], ['/api/quests/den_of_evil/start', { chunk: 'clear_den' }]);
   byKey(c.body, 'mode-idle').click(); await tick();
   assert.deepEqual(posts.at(-1), ['/api/quests/mode', { mode: 'idle' }]);
   // the auto switch posts {on} to the real route; the page reads the new flag from the next GET
@@ -315,37 +307,62 @@ for (const cls of ['paladin', 'sorceress']) {
   assert.equal(sw.attrs['aria-checked'], 'true');
   sw.click(); await tick();
   assert.deepEqual(posts.at(-1), ['/api/quests/den_of_evil/auto', { on: false }]);
-  // the board off: the cell says so, no switch
-  const v3 = clone(v); v3.autoStart = { available: false, note: '' };
-  b.update(v3);
-  assert.match(texts(c.body), /auto: off/);
-  // running: the Now row, with the stop confirm
+  // running: the quest is current, with its step in words and the armed Stop
   b.update(gold('running-paladin'));
-  assert.match(texts(c.body), /Running: Den of Evil/);
-  assert.equal(texts(byKey(c.body, 'now-cancel')), 'Stop');
-  // history
-  const h = gold('running-paladin'); h.history = [{ quest: 'x', chunk: 'y', title: 'Den of Evil', confirmed: true }];
-  b.update(h);
-  assert.match(texts(c.body), /Recent/);
-  assert.match(texts(c.body), /handed in/);
-  assert.doesNotMatch(texts(c.body), /Ether/, 'no wallet, no Ether words');
-  // with a wallet: the offer chip, the payoff under the quest row and in Recent
-  const w = gold('offers-paladin'); w.offers[0].pays = [{ kind: 'ether', amount: 2, key: 'k' }];
-  b.update(w);
-  assert.match(texts(c.body), /pays 2 Ether/);
-  const pd = gold('running-paladin'); pd.quests[0].state = 'done'; pd.quests[0].chunks[0].state = 'done'; pd.quests[0].paid = [{ kind: 'ether', amount: 2 }];
-  pd.history = [{ quest: 'x', chunk: 'y', title: 'Den of Evil', confirmed: true, paid: [{ kind: 'ether', amount: 2 }] }];
+  t = texts(c.body);
+  assert.match(t, /Running/);
+  assert.match(t, /step 2 of 4, Walk blood moor, next Akara/);
+  assert.equal(texts(byKey(c.body, 'cancel-den_of_evil-clear_den')), 'Stop');
+  byKey(c.body, 'cancel-den_of_evil-clear_den').click(); await tick();
+  assert.equal(posts.filter((p) => /cancel/.test(p[0])).length, 0, 'the first press only arms the stop');
+  assert.equal(texts(byKey(c.body, 'cancel-den_of_evil-clear_den')), 'Stop it?');
+  // waiting at the NPC: the hand-in button
+  b.update(gold('awaiting-paladin'));
+  assert.match(texts(c.body), /Waiting for you/);
+  assert.match(texts(c.body), /Waiting at Akara to hand in/);
+  assert.ok(byKey(c.body, 'handin-den_of_evil-clear_den'));
+  // parked: the reason and what wakes it
+  const pk = clone(gold('running-paladin'));
+  pk.blocked = Object.assign({}, pk.running, { state: 'blocked', why: 'could not find the Cairn Stone' }); pk.running = null;
+  const pq = pk.quests.find((q) => q.id === 'den_of_evil'); pq.state = 'blocked'; pq.chunks[0].state = 'blocked';
+  pq.chunks[0].whyNot = { admission: 'the step failed', wake: 'the hero is in the Blood Moor' };
+  b.update(pk);
+  assert.match(texts(c.body), /Parked: could not find the Cairn Stone/);
+  assert.match(texts(c.body), /Wakes when the hero is in the Blood Moor/);
+  // finished quests are named with their reward in words; the rest stay a count
+  const pd = gold('running-paladin'); pd.quests[0].state = 'done'; pd.quests[0].chunks[0].state = 'done'; pd.quests[0].paid = [{ kind: 'ether', amount: 2 }]; pd.running = null;
   b.update(pd);
-  assert.match(texts(c.body), /\+2 Ether/);
-  assert.match(texts(c.body), /handed in, \+2 Ether/);
+  t = texts(c.body);
+  assert.match(t, /1 quest finished/);
+  assert.match(t, /FinishedAct IDen of EvilEarned 2 Ether/);
+  assert.doesNotMatch(t, /pays 2 Ether/);
+  const pn = gold('running-paladin'); pn.quests[0].state = 'done'; pn.quests[0].chunks[0].state = 'done'; pn.running = null;
+  b.update(pn);
+  assert.match(texts(c.body), /Den of EvilDone/, 'no wallet: just done');
   // off: the empty state names the knob
   b.update({ schema: 'watch.quests/1', enabled: false, reason: 'the quest board is off (knob quests.board is 0)' });
   assert.match(texts(c.body), /Turn on the Quest board in settings/);
-  assert.match(texts(c.body), /quests\.board = 1/);
   assert.equal(c.st, 'ready');
-  // no answer
   b.update(null);
   assert.match(texts(c.body), /did not answer/);
+}
+
+// the phone's Quests tab is the same page
+{
+  fresh();
+  const c = ctxFor([], { ok: true });
+  const l = L.mount(node('div', 'd-panel'), c);
+  l.update(gold('offers-sorceress'));
+  assert.match(texts(c.body), /Den of Evil/);
+  assert.equal(all(c.body, (x) => x.className === 'qb-box jn-box')[0].dataset.tab, '1');
+}
+
+// every control of the page is a real button with a name (the 44 px size is the CSS rule, checked by tools/uishots)
+{
+  fresh();
+  const c = ctxFor([], { ok: true });
+  B.mount(node('div', 'd-panel'), c).update(gold('running-paladin'));
+  for (const x of all(c.body, (n) => n.tag === 'button')) assert.match(x.className, /^jn-(btn|seg)/, x.className);
 }
 
 // slice S8: the countdown of an auto-start, the levels to go in words, the away card, the step list
@@ -417,18 +434,8 @@ for (const cls of ['paladin', 'sorceress']) {
   // a countdown is a Now row with its Cancel
   const cd = gold('offers-paladin'); cd.autoStart = { available: true, countdown: { quest: 'den_of_evil', questTitle: 'Den of Evil', chunk: 'clear_den', secondsLeft: 9 } };
   b.update(cd);
-  assert.match(texts(c.body), /Den of Evil starts by itself in 9 seconds/);
+  assert.match(texts(c.body), /Starts by itself in 9 seconds/);
   assert.equal(texts(byKey(c.body, 'now-cancel')), 'Cancel');
-}
-
-// the phone's Quests tab is the same list
-{
-  fresh();
-  const c = ctxFor([], { ok: true });
-  const l = L.mount(node('div', 'd-panel'), c);
-  l.update(gold('offers-sorceress'));
-  assert.match(texts(c.body), /Den of Evil/);
-  assert.equal(all(c.body, (x) => x.className === 'qb-box')[0].dataset.tab, '1');
 }
 
 // the video card's caption: the strip publishes it, the video panel shows it
@@ -467,6 +474,7 @@ for (const cls of ['paladin', 'sorceress']) {
     { state: 'skipped', action: null, btn: null },
   ];
   for (const tab of [false, true]) for (const r of table) {
+    if (r.state === 'available' || r.state === 'locked' || r.state === 'done' || r.state === 'skipped') continue; // not reached or finished: no line, no button (only counted)
     fresh();
     const posts = [], c = ctxFor(posts, { ok: true });
     const b = tab ? L.mount(node('div', 'd-panel'), c) : B.mount(node('div', 'd-panel'), c);
@@ -477,15 +485,16 @@ for (const cls of ['paladin', 'sorceress']) {
     if (r.action) ch.action = r.action; else delete ch.action;
     if (r.reason) ch.reason = r.reason;
     q.state = r.state;
+    const den = v.quests.find((x) => x.id === 'den_of_evil'); den.state = 'done'; den.chunks.forEach((x) => { x.state = 'done'; });
     v.offers = v.offers.filter((o) => o.chunk !== 'blood_raven');
     v.running = v.awaiting = null;
     b.update(v);
     const what = JSON.stringify(r) + ' tab=' + tab;
-    const line = all(c.body, (x) => x.className === 'qb-chunk' && x.dataset.state === r.state && /Blood Raven/.test(texts(x)))[0] || all(c.body, (x) => x.className === 'qb-chunk' && /Blood Raven/.test(texts(x)))[0];
+    const line = all(c.body, (x) => x.className === 'jn-cur' && /Burial Grounds/.test(texts(x)))[0];
     if (r.state === 'done' || r.state === 'skipped') continue; // finished rows show no part line
     assert.ok(line, 'part line ' + what);
     const key = r.btn && r.btn + '-sisters_burial_grounds-blood_raven';
-    const buttons = all(line, (x) => x.tag === 'button');
+    const buttons = all(line, (x) => x.tag === 'button' && !/^auto-/.test(x.dataset.key));
     if (!r.btn) {
       assert.equal(buttons.length, 0, 'no button ' + what);
       assert.ok(texts(line).length > ch.title.length + 3, 'a stated reason ' + what);

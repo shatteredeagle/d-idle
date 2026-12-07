@@ -1,0 +1,22 @@
+{
+  "schema": "watch.panel/1",
+  "version": 1,
+  "id": "journey",
+  "title": "Journey",
+  "band": "side",
+  "size": "m",
+  "priority": 24,
+  "tab": "hero",
+  "defaultOpen": true,
+  "endpoint": "/api/quests",
+  "poll": 2,
+  "unlock": "",
+  "skeleton": 0,
+  "slot": true,
+  "scroll": true,
+  "fit": true,
+  "optIn": true,
+  "cockpitOnly": true,
+  "owner": "uijourney",
+  "doc": "docs/design/ui-inspiration-decisions-2026-12-06.md"
+}

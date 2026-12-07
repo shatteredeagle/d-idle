@@ -91,6 +91,8 @@ func cockpitPanelFiles(t *testing.T) []string {
 			}
 		}
 	}
+	// the Journey page is imported by quest-board and quest-list (a ../ import the scan above does not follow): count it
+	out = append(out, "panels/journey/panel.js", "panels/journey/panel.css")
 	sort.Strings(out)
 	return out
 }
@@ -119,4 +121,5 @@ func TestAssetBudget(t *testing.T) {
 }
 
 // budgetCeiling is today's measured gzip total plus about 8 percent (docs/ui-design-system.md "Asset budget").
-var budgetCeiling = map[string]int{"watch.html": 180000, "vault.html": 110000}
+// Cockpit 182,000 (card uijourney; the same value uilive2 sets): the Journey page (panels/journey) and its jn-* rules replace the board list, 180,550 bytes measured (V: the test log).
+var budgetCeiling = map[string]int{"watch.html": 182000, "vault.html": 110000}
