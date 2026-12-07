@@ -189,6 +189,7 @@
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
+| slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -250,6 +251,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e33cadb89 12-07 08:06 `Merge agent/slgear2: slgear: earned A/B table for seeds 2600 to 2603` (slgear2)
 - ef114b675 12-07 07:38 `Merge agent/invdrinkfix: Merge branch 'main' into invdrinkfix` (invdrinkfix)
 - a36857798 12-07 07:37 `Merge branch 'main' into invdrinkfix` (-)
 - 75b126fc0 12-07 07:29 `Merge remote-tracking branch 'origin/main' into agent/invdrinkfix` (-)
@@ -259,5 +261,4 @@
 - cc052d4f5 12-07 07:17 `Merge branch 'main' into tapperrearm` (-)
 - da13afa68 12-07 07:12 `Merge agent/gatedoorlog: Merge branch 'main' into gatedoorlog` (gatedoorlog)
 - 71a66dc19 12-07 07:11 `Merge branch 'main' into gatedoorlog` (-)
-- 661c2ba91 12-07 07:06 `Merge agent/stopstartunpark: stopstartunpark: a player Start lifts the task executor's block of the chunk` (stopstartunpark)
 <!-- statusgen:end -->
