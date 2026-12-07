@@ -43,8 +43,8 @@
  ],
  "verdict_tally": {
   "MATCH": 8,
-  "DEVIATES": 5,
-  "UNTESTED": 21
+  "DEVIATES": 0,
+  "UNTESTED": 26
  },
  "families": [
   {
@@ -58,7 +58,7 @@
     "bonefetish4",
     "bonefetish5"
    ],
-   "verdict": "DEVIATES",
+   "verdict": "UNTESTED",
    "layers": {
     "stats": {
      "value": "MATCH",
@@ -67,10 +67,10 @@
      "note": "rows 242,220 cases 0 differ (S monster-stats-trace R1); Act 3 units: 29,429 plain units of the game.exe population (12 seeds, Levels 75 to 102) 0 differ in level, life range, experience, defence, resists (this run)"
     },
     "think": {
-     "value": "DEVIATES",
+     "value": "MATCH",
      "tag": "V run",
      "count": 3000,
-     "note": "Fetish 13 of 3000 differ against the fork head (this run, seed 20261206); one extra back-off ask (the Act 1 deviation, 14 of 3,000, same code)"
+     "note": "Fetish 0 of 3,000 differ on upstream main 32caac4 (card act345refresh, seed 20261207); the 13 of 3,000 at the fork head were the replay feed of the target's life (upstream test 70a2d11; the Act 1 refresh control reproduces them)"
     },
     "wake": {
      "value": "MATCH",
@@ -510,7 +510,7 @@
      "value": "UNTESTED",
      "tag": "S",
      "count": 100000,
-     "note": "physical roll 100,000 cases 0 differ (S); A2 El type stun 100 percent, duration 7: d2d types stun and mana as -2 (no effect, gamedata_load.cpp:205-210, monsters.cpp:320-321, V read), game.exe side I (D3)",
+     "note": "physical roll 100,000 cases 0 differ (S); A2 El type stun 100 percent, duration 7: applied since upstream 9baf321c (stun length, V read; the drain oracle covers life, mana, stamina, not the stun, U)",
      "partial": true
     },
     "cadence": {
@@ -991,7 +991,7 @@
     "arach4",
     "arach5"
    ],
-   "verdict": "DEVIATES",
+   "verdict": "UNTESTED",
    "layers": {
     "stats": {
      "value": "MATCH",
@@ -1000,10 +1000,10 @@
      "note": "rows 242,220 cases 0 differ (S monster-stats-trace R1); Act 3 units: 29,429 plain units of the game.exe population (12 seeds, Levels 75 to 102) 0 differ in level, life range, experience, defence, resists (this run)"
     },
     "think": {
-     "value": "DEVIATES",
+     "value": "MATCH",
      "tag": "V run",
      "count": 3000,
-     "note": "Arach 832 of 3000 differ against the fork head (this run, seed 20261206); the charge is a run in game.exe and a walk in the head, Spider Lay casts at no unit (the Act 1 deviation, 923 of 3,000 there; branch didle/monfid1-arach reaches 101 residual there)"
+     "note": "Arach 0 of 3,000 differ on upstream main 32caac4 (card act345refresh, seed 20261207) (was 832 at the fork head: the walk and Spider Lay at no unit were fixed upstream by cc46d2c and 43a9c27, the oracle's flags-0 back-offs by 967600d)"
     },
     "wake": {
      "value": "MATCH",
@@ -1184,7 +1184,7 @@
      "value": "UNTESTED",
      "tag": "S",
      "count": 100000,
-     "note": "physical roll 100,000 cases 0 differ (S); A1 El type stam 90 percent, 78 to 92: d2d gives no effect (V read), game side I (MA18)",
+     "note": "physical roll 100,000 cases 0 differ (S); A1 El type stam 90 percent, 78 to 92: lands on the player since upstream 9baf321c (V read; monster_drain.py 4,000 fresh cases 0 differ, V run); the per-row roll unit U (MA18)",
      "partial": true
     },
     "cadence": {
@@ -1421,7 +1421,7 @@
     "mosquito2",
     "mosquito4"
    ],
-   "verdict": "DEVIATES",
+   "verdict": "UNTESTED",
    "layers": {
     "stats": {
      "value": "MATCH",
@@ -1445,7 +1445,7 @@
      "value": "UNTESTED",
      "tag": "S",
      "count": 100000,
-     "note": "physical roll 100,000 cases 0 differ (S); A1 El type stam 60 to 90 percent, 357 to 562: d2d no effect (V read), game side I (MA18)",
+     "note": "physical roll 100,000 cases 0 differ (S); A1 El type stam 60 to 90 percent, 357 to 562: lands on the player since upstream 9baf321c (V read; the drain record monster_drain.py, 4,000 fresh cases, 0 differ, V run, act345refresh); the per-row roll unit U (MA19)",
      "partial": true
     },
     "cadence": {
@@ -1481,10 +1481,10 @@
      "note": "velocity base 75 percent, 122,646 cases x 2 seeds 0 differ (class-wide, S matrix MA12); not re-run here"
     },
     "special": {
-     "value": "DEVIATES",
-     "tag": "V read",
-     "count": null,
-     "note": "Mosquito skill (do 107, FUN_005cda00; table 0x7322b0 entry 107): game.exe strikes (FUN_0057c6c0) and heals the mosquito by a share of the damage; d2d has no do-function 107 (skills.hpp), so the aip4 percent of melee thinks that cast it do nothing (D2); effect size I",
+     "value": "UNTESTED",
+     "tag": "V run",
+     "count": 2000,
+     "note": "Mosquito skill (do 107, FUN_005cda00): ported upstream by 4a0de480; its oracle mosquito_bite.py, 2,000 fresh game.exe cases (seed 20261207), 0 differ against test_mosquito_bite (V run, act345refresh); the skill inside a live fight U (was D2)",
      "partial": true
     },
     "uniques_champions": {
@@ -1592,7 +1592,7 @@
    "monster_ids": [
     "willowisp1"
    ],
-   "verdict": "DEVIATES",
+   "verdict": "UNTESTED",
    "layers": {
     "stats": {
      "value": "MATCH",
@@ -1604,7 +1604,7 @@
      "value": "MATCH",
      "tag": "V run",
      "count": 3000,
-     "note": "52 of 3,000 differ, all at dance state 5 with word 3 = 0, which the effects never set (they set word 3 = 1..5, I): 325 of 325 state-5 cases with word 3 >= 1 equal (this run); counted MATCH on the reachable inputs"
+     "note": "57 of 3,000 differ on unrestricted scenes (all at dance state 5 with word 3 = 0, which the effects never set, I); 0 of 3,000 on reachable scenes (a4_gen.py with A4_WISP_REACHABLE, upstream main 32caac4 (card act345refresh, seed 20261207))"
     },
     "wake": {
      "value": "MATCH",
@@ -1613,10 +1613,11 @@
      "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
     },
     "melee_roll": {
-     "value": "DEVIATES",
+     "value": "UNTESTED",
      "tag": "V read",
      "count": 100000,
-     "note": "physical roll 0 differ (S); A1 El type mana 40 percent, 14 to 64: d2d types mana as -2, no effect (V read, D3), game side V read in act2 c D1 (MA18)"
+     "note": "physical roll 0 differ (S); A1 El type mana 40 percent, 14 to 64: lands on the player since upstream 9baf321c (V read; monster_drain.py 4,000 fresh cases 0 differ, V run); the per-row roll unit U (MA18, MA19)",
+     "partial": true
     },
     "cadence": {
      "value": "UNTESTED",
@@ -2510,7 +2511,7 @@
    "monster_ids": [
     "wraith5"
    ],
-   "verdict": "DEVIATES",
+   "verdict": "UNTESTED",
    "layers": {
     "stats": {
      "value": "MATCH",
@@ -2522,7 +2523,7 @@
      "value": "MATCH",
      "tag": "V run",
      "count": 3000,
-     "note": "pace corpus 0 of 3,000 differ against the fork head (this run, seed 20261206); the act-file run shows 516 differing cases, the `keep` y label of the Act 1 audit"
+     "note": "pace corpus 0 of 3,000 differ (Act 1 refresh, upstream main 32caac4, seed 20261207); the act-file run shows 499 differing cases, the `keep` y label of the Act 1 audit (act345refresh)"
     },
     "wake": {
      "value": "MATCH",
@@ -2531,10 +2532,11 @@
      "note": "stand 85,820 and aidel 55,268 cases 0 differ (class-wide, S matrix MA07; random inputs, not re-run here)"
     },
     "melee_roll": {
-     "value": "DEVIATES",
+     "value": "UNTESTED",
      "tag": "V read",
      "count": 100000,
-     "note": "physical roll 0 differ (S); A1 El type mana 70 percent, 50 to 107: d2d types mana as -2, no effect (gamedata_load.cpp:205-210, monsters.cpp:320-321, V read), game.exe writes the mana stats (FUN_005a4f50, S act2 c D1) (D3)"
+     "note": "physical roll 0 differ (S); A1 El type mana 70 percent, 50 to 107: lands on the player since upstream 9baf321c (V read; monster_drain.py 4,000 fresh cases 0 differ, V run); the per-row roll unit U (D3 fixed upstream)",
+     "partial": true
     },
     "cadence": {
      "value": "UNTESTED",

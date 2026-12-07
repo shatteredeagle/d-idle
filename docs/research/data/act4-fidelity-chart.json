@@ -1408,7 +1408,7 @@
    "weight": null,
    "weight_tag": "U",
    "weight_group": "act4-bosses",
-   "verdict": "DEVIATES",
+   "verdict": "UNTESTED",
    "layers": {
     "stats": {
      "value": "MATCH",
@@ -1417,10 +1417,10 @@
      "note": "real Normal units of this family from game.exe's room fill: level, life range, exp, defence, six resists 0 differ vs the fork head rows (a4_stats.sh); all 734 rows 242,220 cases 0 differ (S monster-stats-trace R1)"
     },
     "think": {
-     "value": "DEVIATES",
+     "value": "MATCH",
      "tag": "V run",
      "count": 3000,
-     "note": "72 of 3,000 differ (seed 20261206): act 4 skill cast with no unit and act 15 unit fields, the signature of covmonai2 D4 (pending Skill1 with the target gone, FUN_005dead0 third argument) and D5; the rest of the 72 not isolated (I); other cases 2,928 equal"
+     "note": "Diablo 0 of 3,000 differ on upstream main 32caac4 (card act345refresh, seed 20261207); was 72 of 3,000 at the fork head (seed 20261206): fixed upstream by 39b189c6 (2026-12-06: the solo Bone Prison difficulty gate, the null-target unit, the portal-prison arguments), the signature of covmonai2 D4 / D5"
     },
     "wake": {
      "value": "MATCH",
