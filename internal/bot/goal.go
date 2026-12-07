@@ -938,7 +938,7 @@ func (r *Runner) routeBanned(h, target int) bool {
 		return false
 	}
 	why := r.avoidWhyOf(h)
-	if r.questWins(h, why) {
+	if r.questWins(h, why) || r.corpseLiftsBan(h) {
 		return false
 	}
 	if h == target {

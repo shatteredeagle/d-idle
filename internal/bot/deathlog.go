@@ -43,6 +43,7 @@ type DeathRecord struct {
 	CostSeconds    int          `json:"costSeconds"`
 	Why            string       `json:"why,omitempty"`          // policy decision text
 	RepeatBanMin   int          `json:"repeatBanMin,omitempty"` // minutes of the repeat-site ban this death triggered (escalation counts these)
+	CorpseRuns     int          `json:"corpseRuns,omitempty"`   // corpse runs made to this body (bot.corpseSpotTries counts them per spot)
 	Autopsy        *Autopsy     `json:"autopsy,omitempty"`
 }
 
