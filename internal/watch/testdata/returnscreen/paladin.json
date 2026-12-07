@@ -8,6 +8,41 @@
  "deaths": [
   "died in Den of Evil (cause not reported)"
  ],
+ "stats": [
+  {
+   "label": "Time away",
+   "value": "4 h 00 min"
+  },
+  {
+   "label": "Monsters killed",
+   "value": "1"
+  },
+  {
+   "label": "Deaths",
+   "value": "1"
+  },
+  {
+   "label": "Close calls",
+   "value": "0"
+  },
+  {
+   "label": "Town trips",
+   "value": "0"
+  },
+  {
+   "label": "Quests done",
+   "value": "0"
+  },
+  {
+   "label": "Items kept",
+   "value": "1"
+  }
+ ],
+ "deathNotes": [
+  "Died in Den of Evil (cause not reported)."
+ ],
+ "waiting": [],
+ "questNames": null,
  "drops": [
   "Sigon's Gage (set)"
  ],
