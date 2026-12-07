@@ -69,6 +69,8 @@ type PolicySheet struct {
 	// starts gives the option ids a class starts on (plandata.Chores); nil reads the embedded table.
 	starts func(class string) (map[string]string, error)
 	plan   func(class string) *PolicyPlan
+	// planTable tells the plan table the hero follows (SetPlanTable); nil: the class's first catalogue build.
+	planTable func() string
 
 	mu      sync.Mutex
 	changes []PolicyChange
@@ -623,15 +625,33 @@ type PolicyPlan struct {
 // SetPlan sets where the plan card comes from; nil reads the class's default build from the catalogue.
 func (p *PolicySheet) SetPlan(f func(class string) *PolicyPlan) { p.plan = f }
 
+// SetPlanTable sets the plan table the hero follows; the plan card then names that table's catalogue build (PlanForTable),
+// not the class's first build. An unknown table or one of another class shows no card.
+func (p *PolicySheet) SetPlanTable(f func() string) { p.planTable = f }
+
 func (p *PolicySheet) planFor(class string) *PolicyPlan {
 	if p.plan != nil {
 		return p.plan(class)
 	}
+	if p.planTable != nil {
+		hp := PlanForTable(p.planTable(), class)
+		if hp == nil {
+			return nil
+		}
+		return &PolicyPlan{Name: hp.Name, Style: hp.Style, Proof: policyProof(hp.Proof)}
+	}
 	return catalogPlan(class)
 }
 
-// catalogPlan is the first build of the class in the catalogue. Its proof line says "estimate" until a rating of it is
-// measured (rating source other than "estimate").
+// policyProof words the proof line of the card: the catalogue's measured line, else the plain "not yet measured".
+func policyProof(line string) string {
+	if line == "" {
+		return "Proof: written for this class, not yet measured on a played hero."
+	}
+	return "Proof: " + strings.ToLower(line[:1]) + line[1:]
+}
+
+// catalogPlan is the first build of the class in the catalogue: the fallback when no plan table is wired (previews).
 func catalogPlan(class string) *PolicyPlan {
 	doc, err := plandata.Catalog()
 	if err != nil {
@@ -642,14 +662,7 @@ func catalogPlan(class string) *PolicyPlan {
 		return nil
 	}
 	b := bs[0]
-	proof := "Proof: written for this class, not yet measured on a played hero."
-	for _, r := range b.Ratings {
-		if r.Source != "" && r.Source != "estimate" {
-			proof = "Proof: measured on played heroes."
-			break
-		}
-	}
-	return &PolicyPlan{Name: b.Name, Style: b.Identity, Proof: proof}
+	return &PolicyPlan{Name: b.Name, Style: b.PlayStyle, Proof: policyProof(b.ProofLine())}
 }
 
 const policyLegend = "(U) marks a counter whose link to the setting is a guess, not a measurement. 'Not reported' means no event carries it yet."

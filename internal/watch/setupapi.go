@@ -82,7 +82,7 @@ type PlanView struct {
 	Name      string `json:"name"`
 	Class     string `json:"class"`
 	Identity  string `json:"identity"`
-	PlayStyle string `json:"playStyle"` // empty until the catalogue carries the line (card heroplan14001, #2424)
+	PlayStyle string `json:"playStyle"` // one plain line on how the hero fights; empty when not written
 	Proof     string `json:"proof"`     // empty until a rating comes from a measured scenario
 }
 
@@ -123,7 +123,7 @@ func (a *SetupAPI) PlansHandler() http.Handler {
 		}
 		v := PlansView{Schema: PlansSchema, Class: bs0class(bs, class), Plans: []PlanView{}}
 		for _, b := range bs {
-			v.Plans = append(v.Plans, PlanView{ID: b.ID, Name: b.Name, Class: b.Class, Identity: b.Identity, Proof: planProof(b)})
+			v.Plans = append(v.Plans, PlanView{ID: b.ID, Name: b.Name, Class: b.Class, Identity: b.Identity, PlayStyle: b.PlayStyle, Proof: planProof(b)})
 		}
 		w.Header().Set("Cache-Control", "no-store")
 		writeJSON(w, 200, v)
