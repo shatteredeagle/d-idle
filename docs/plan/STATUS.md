@@ -251,6 +251,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 90eaba6e5 12-07 07:19 `Merge agent/tapperrearm: Merge branch 'main' into tapperrearm` (tapperrearm)
+- cc052d4f5 12-07 07:17 `Merge branch 'main' into tapperrearm` (-)
 - da13afa68 12-07 07:12 `Merge agent/gatedoorlog: Merge branch 'main' into gatedoorlog` (gatedoorlog)
 - 71a66dc19 12-07 07:11 `Merge branch 'main' into gatedoorlog` (-)
 - 661c2ba91 12-07 07:06 `Merge agent/stopstartunpark: stopstartunpark: a player Start lifts the task executor's block of the chunk` (stopstartunpark)
@@ -259,6 +261,4 @@
 - 9276897d8 12-07 05:02 `Merge agent/monkgatenav: monkgatenav: card TASK-6040` (monkgatenav)
 - 7cebd62eb 12-07 04:49 `Merge agent/sorcearned: sorcearned: final probe doc and card result (0 of 4 kills, blockers)` (sorcearned)
 - 0aca4d0b2 12-07 04:44 `Merge remote-tracking branch 'origin/main' into agent/sorcearned` (-)
-- eb623faf2 12-07 03:05 `Merge agent/andykit: andykit: the Andariel gate's chores buy the antidotes the gate checks, at any level` (andykit)
-- 27558967d 12-07 01:53 `Merge agent/healholdtap: healholdtap: a confirming hand-in no longer holds the next tap; the low life gate serves it under the heal hold` (healholdtap)
 <!-- statusgen:end -->

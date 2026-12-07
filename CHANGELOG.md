@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into tapperrearm <!--sg:agent/tapperrearm-->
 - Merge branch 'main' into gatedoorlog <!--sg:agent/gatedoorlog-->
 - stopstartunpark: a player Start lifts the task executor's block of the chunk <!--sg:agent/stopstartunpark-->
 - questdrink: card <!--sg:agent/questdrink-->
