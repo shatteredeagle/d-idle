@@ -1071,12 +1071,7 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		r.boardNote("fail "+k, fmt.Sprintf("quest board: %s: %s", k, out.Why))
 	}
 	rt.exec.Report(d, out)
-	if d := failSpend(failed, idle); d > 0 {
-		// A refused step that ran nothing (a path or exit error, Proving Ground necro.act1-stage1 2026-11-23: the hero stood in
-		// the Barracks and the tick loop spun 49 minutes wall with the lockstep clock stopped) spends no game time, so the
-		// failure gap never elapses and the three counted failures that park the chunk never come. Spend a third of the gap.
-		r.e.Clock.Sleep(d)
-	}
+	r.boardFailSpend(ctx, failed, idle)
 	if held {
 		return r.boardTrain(ctx, snap, c)
 	}
@@ -1092,6 +1087,19 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		return r.rest(ctx, snap, c)
 	}
 	return ok
+}
+
+// boardFailSpend spends the game time of a failed board step. A refused step that ran nothing (a path or exit error,
+// Proving Ground necro.act1-stage1 2026-11-23: the hero stood in the Barracks and the tick loop spun 49 minutes wall with
+// the lockstep clock stopped) spends no game time, so the failure gap never elapses and the three counted failures that
+// park the chunk never come: spend a third of the gap. It is a loop pause, watched in the field (fieldpause.go): no
+// action runs, so no guard reads life. V earned Paladin seed 2603, 2026-12-07 (job 76af5b): the Tools of the Trade step
+// failed at once every tick in Catacombs Level 3 (nav: no exit), each blind 5 s sleep stepped the lockstep game with 7
+// hostiles near; life fell to 43 % (drink line 50 %) with 5 healing potions in the belt and none drunk for 70 s.
+func (r *Runner) boardFailSpend(ctx context.Context, failed, idle bool) {
+	if d := failSpend(failed, idle); d > 0 {
+		r.pause(ctx, d)
+	}
 }
 
 // failSpend is the game time one board tick spends after a failed step that did not already wait (idle ticks spend theirs below).
