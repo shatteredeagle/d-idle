@@ -251,7 +251,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 706add842 12-07 07:19 `Merge agent/farsidetp: Merge branch 'main' into farsidetp` (farsidetp)
 - 90eaba6e5 12-07 07:19 `Merge agent/tapperrearm: Merge branch 'main' into tapperrearm` (tapperrearm)
+- 7028bce9e 12-07 07:18 `Merge branch 'main' into farsidetp` (-)
 - cc052d4f5 12-07 07:17 `Merge branch 'main' into tapperrearm` (-)
 - da13afa68 12-07 07:12 `Merge agent/gatedoorlog: Merge branch 'main' into gatedoorlog` (gatedoorlog)
 - 71a66dc19 12-07 07:11 `Merge branch 'main' into gatedoorlog` (-)
@@ -259,6 +261,4 @@
 - 6cd3f2b5b 12-07 06:41 `Merge agent/questdrink: questdrink: card` (questdrink)
 - c3dc5bb6a 12-07 05:02 `Merge agent/casterrestock: casterrestock: gate kit short in the field holds for gold, then walks home; caster mana floor follows the belt plan` (casterrestock)
 - 9276897d8 12-07 05:02 `Merge agent/monkgatenav: monkgatenav: card TASK-6040` (monkgatenav)
-- 7cebd62eb 12-07 04:49 `Merge agent/sorcearned: sorcearned: final probe doc and card result (0 of 4 kills, blockers)` (sorcearned)
-- 0aca4d0b2 12-07 04:44 `Merge remote-tracking branch 'origin/main' into agent/sorcearned` (-)
 <!-- statusgen:end -->
