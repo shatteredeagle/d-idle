@@ -81,6 +81,7 @@ func (r *Runner) step(ctx context.Context) bool {
 	if snap == nil {
 		return r.notInGame(ctx, c)
 	}
+	r.noteMode(snap)
 	r.invTick(snap, c)
 	p := snap.Player
 	r.obMu.Lock()
