@@ -656,6 +656,9 @@ func (n *Navigator) waitStill(max time.Duration) {
 	}
 }
 
+// stepClick is the one click of the stuck ladder's side steps and corner nudges.
+func (n *Navigator) stepClick(p input.Point) { _ = n.in.ClickWorld(p) }
+
 // sidestep clicks a walkable point d subtiles to one side of the heading, alternating sides.
 func (n *Navigator) sidestep(f *Field, pos input.Point, heading, d float64, w *walkState) {
 	for try := 0; try < 2; try++ {
@@ -666,7 +669,7 @@ func (n *Navigator) sidestep(f *Field, pos input.Point, heading, d float64, w *w
 		a := heading + float64(w.side)*math.Pi/2
 		p := input.Point{X: pos.X + int(math.Round(d*math.Cos(a))), Y: pos.Y + int(math.Round(d*math.Sin(a)))}
 		if f.Walkable(p.X, p.Y) {
-			_ = n.in.ClickWorld(p)
+			n.stepClick(p)
 			return
 		}
 	}
@@ -1061,7 +1064,7 @@ func (n *Navigator) wallNudge(f *Field, pos input.Point, heading float64) bool {
 		p := input.Point{X: pos.X + int(math.Round(ux*l)), Y: pos.Y + int(math.Round(uy*l))}
 		if p != pos && f.Walkable(p.X, p.Y) && f.los(pos.X, pos.Y, p.X, p.Y, 0) {
 			n.log.Info("nav: stepping off a wall corner", "from", pos, "to", p)
-			_ = n.in.ClickWorld(p)
+			n.stepClick(p)
 			return true
 		}
 	}
