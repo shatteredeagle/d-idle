@@ -250,6 +250,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 661c2ba91 12-07 07:06 `Merge agent/stopstartunpark: stopstartunpark: a player Start lifts the task executor's block of the chunk` (stopstartunpark)
 - 6cd3f2b5b 12-07 06:41 `Merge agent/questdrink: questdrink: card` (questdrink)
 - c3dc5bb6a 12-07 05:02 `Merge agent/casterrestock: casterrestock: gate kit short in the field holds for gold, then walks home; caster mana floor follows the belt plan` (casterrestock)
 - 9276897d8 12-07 05:02 `Merge agent/monkgatenav: monkgatenav: card TASK-6040` (monkgatenav)
@@ -259,5 +260,4 @@
 - 27558967d 12-07 01:53 `Merge agent/healholdtap: healholdtap: a confirming hand-in no longer holds the next tap; the low life gate serves it under the heal hold` (healholdtap)
 - 2fdf5744c 12-07 01:25 `Merge agent/beltslotlift: Merge branch 'main' into beltslotlift` (beltslotlift)
 - 02d44b621 12-07 01:22 `Merge branch 'main' into beltslotlift` (-)
-- ffc223b0f 12-07 01:18 `Merge agent/sevenfix: sevenfix: restore seven_tombs requires summoner (V lab 2026-11-23)` (sevenfix)
 <!-- statusgen:end -->

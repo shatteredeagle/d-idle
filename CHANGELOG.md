@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- stopstartunpark: a player Start lifts the task executor's block of the chunk <!--sg:agent/stopstartunpark-->
 - questdrink: card <!--sg:agent/questdrink-->
 - casterrestock: gate kit short in the field holds for gold, then walks home; caster mana floor follows the belt plan <!--sg:agent/casterrestock-->
 - monkgatenav: card TASK-6040 <!--sg:agent/monkgatenav-->
