@@ -250,6 +250,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6cd3f2b5b 12-07 06:41 `Merge agent/questdrink: questdrink: card` (questdrink)
 - c3dc5bb6a 12-07 05:02 `Merge agent/casterrestock: casterrestock: gate kit short in the field holds for gold, then walks home; caster mana floor follows the belt plan` (casterrestock)
 - 9276897d8 12-07 05:02 `Merge agent/monkgatenav: monkgatenav: card TASK-6040` (monkgatenav)
 - 7cebd62eb 12-07 04:49 `Merge agent/sorcearned: sorcearned: final probe doc and card result (0 of 4 kills, blockers)` (sorcearned)
@@ -259,5 +260,4 @@
 - 2fdf5744c 12-07 01:25 `Merge agent/beltslotlift: Merge branch 'main' into beltslotlift` (beltslotlift)
 - 02d44b621 12-07 01:22 `Merge branch 'main' into beltslotlift` (-)
 - ffc223b0f 12-07 01:18 `Merge agent/sevenfix: sevenfix: restore seven_tombs requires summoner (V lab 2026-11-23)` (sevenfix)
-- bbcf4dd79 12-07 01:03 `Merge agent/questgatefix: questgatefix: board gates match the game (rite_of_passage, terrors_end, seven_tombs)` (questgatefix)
 <!-- statusgen:end -->
