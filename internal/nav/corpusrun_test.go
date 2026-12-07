@@ -104,7 +104,9 @@ func corpusTable(res []corpusResult) (string, int, int) {
 	for k := range by {
 		keys = append(keys, k)
 	}
-	sort.Slice(keys, func(i, j int) bool { return keys[i][0] < keys[j][0] || keys[i][0] == keys[j][0] && keys[i][1] < keys[j][1] })
+	sort.Slice(keys, func(i, j int) bool {
+		return keys[i][0] < keys[j][0] || keys[i][0] == keys[j][0] && keys[i][1] < keys[j][1]
+	})
 	var b strings.Builder
 	b.WriteString("| from | to | runs | arrived | share | failures |\n|---|---|---|---|---|---|\n")
 	for _, k := range keys {

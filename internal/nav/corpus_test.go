@@ -163,7 +163,8 @@ type corpusWorld struct {
 	exits  map[int][]d2map.Exit // per level, shared frame
 	warps  []corpusWarp
 	doors  map[uint32]d2map.Rect
-	objs   map[int][]d2Obj // per level: the snapshot lists the objects of the hero's own level only
+	org    map[int]input.Point // per level: the origin in the sim's frame
+	objs   map[int][]d2Obj     // per level: the snapshot lists the objects of the hero's own level only
 }
 
 type d2Obj struct{ Unit d2.Unit }
@@ -255,10 +256,29 @@ func (s *corpusSeed) buildWorld(from int) (*corpusWorld, bool) {
 	}
 	sort.Ints(include[1:])
 	truth := d2map.NewGrid()
-	w := &corpusWorld{from: from, levels: map[int]*simLevel{}, exits: map[int][]d2map.Exit{}, doors: map[uint32]d2map.Rect{}}
+	w := &corpusWorld{from: from, levels: map[int]*simLevel{}, exits: map[int][]d2map.Exit{}, doors: map[uint32]d2map.Rect{}, org: map[int]input.Point{}}
+	// the levels a walk touches keep their frame; a tile destination lies anywhere in the act's frame (the grid would grow past
+	// its cap), so it is moved next to the others, which a warp does not notice
+	right := frect.Right()
+	for _, id := range include {
+		r, _ := s.rect(id)
+		if id == from || !contact(frect, r).Empty() {
+			w.org[id] = input.Point{X: r.X, Y: r.Y}
+			right = max(right, r.Right())
+		}
+	}
+	for _, id := range include {
+		if _, ok := w.org[id]; ok {
+			continue
+		}
+		r, _ := s.rect(id)
+		w.org[id] = input.Point{X: right + 60, Y: frect.Y}
+		right += 60 + r.W
+	}
 	var lvls []*simLevel
 	for _, id := range include {
 		r, _ := s.rect(id)
+		r.X, r.Y = w.org[id].X, w.org[id].Y
 		cells := make([]uint16, r.W*r.H)
 		for y, row := range s.grid(id) {
 			for x := 0; x < r.W && x < len(row); x++ {
@@ -289,7 +309,7 @@ func (s *corpusSeed) buildWorld(from int) (*corpusWorld, bool) {
 		if rec == nil {
 			continue
 		}
-		o := s.origin(id)
+		o := w.org[id]
 		l := w.levels[id]
 		for _, p := range rec.Bot.Presets {
 			p.Pos = d2map.Point{X: p.Pos.X + o.X, Y: p.Pos.Y + o.Y}
@@ -345,29 +365,40 @@ func (s *corpusSeed) buildWorld(from int) (*corpusWorld, bool) {
 	// What d2dworld reports for a linked neighbour whose cells across every abutting edge read closed (ClosedAcross), and
 	// FarSideDoor when the neighbour owns a door within 3 subtiles of the shared edge (the engine's "debug doors").
 	for _, l := range lvls {
-		for _, a := range l.lm.Adjacent {
-			nb := w.levels[a.LevelNo]
+		contacts := map[int][]d2map.Rect{}
+		for _, a := range append(append([]d2map.Adjacent(nil), l.lm.Adjacent...), l.lm.Unproven...) {
+			contacts[a.LevelNo] = append(contacts[a.LevelNo], a.Contact)
+		}
+		for no, cs := range contacts {
+			nb := w.levels[no]
 			if nb == nil {
 				continue
 			}
 			open := false
-			for _, c := range l.lm.BorderCells(a.LevelNo) {
+			ours := 0
+			for _, c := range cellsOf(cs) {
+				if !l.rect.Contains(c.X, c.Y) || !truth.Walkable(c.X, c.Y) {
+					continue
+				}
+				ours++
 				for _, dd := range [][2]int{{0, 1}, {0, -1}, {1, 0}, {-1, 0}} {
 					if x, y := c.X+dd[0], c.Y+dd[1]; nb.rect.Contains(x, y) && truth.Walkable(x, y) {
 						open = true
 					}
 				}
 			}
-			if open {
+			if open || ours == 0 {
 				continue
 			}
 			if l.lm.ClosedAcross == nil {
 				l.lm.ClosedAcross, l.lm.FarSideDoor = map[int]bool{}, map[int]bool{}
 			}
-			l.lm.ClosedAcross[a.LevelNo] = true
-			for _, o := range objs[a.LevelNo] {
-				if u := o.Unit; nb.rect.Contains(u.X, u.Y) && strings.EqualFold(objName(s, a.LevelNo, u.Class), "door") && rectDist(a.Contact, u.X, u.Y) <= 3 {
-					l.lm.FarSideDoor[a.LevelNo] = true
+			l.lm.ClosedAcross[no] = true
+			for _, o := range objs[no] {
+				for _, c := range cs {
+					if u := o.Unit; nb.rect.Contains(u.X, u.Y) && strings.EqualFold(objName(s, no, u.Class), "door") && rectDist(c, u.X, u.Y) <= 3 {
+						l.lm.FarSideDoor[no] = true
+					}
 				}
 			}
 		}
@@ -394,7 +425,7 @@ func (s *corpusSeed) buildWorld(from int) (*corpusWorld, bool) {
 		if !ok || dist(sm.pos(), input.Point{X: box.X + box.W/2, Y: box.Y + box.H/2}) > doorUseReach+2 {
 			return nil
 		}
-		openDoor(sm, box)
+		openBox(sm, box)
 		delete(w.doors, t.ID)
 		return nil
 	}
@@ -439,8 +470,34 @@ func (s *corpusSeed) buildWorld(from int) (*corpusWorld, bool) {
 	return w, true
 }
 
+func cellsOf(rs []d2map.Rect) []d2map.Point {
+	var out []d2map.Point
+	for _, r := range rs {
+		for y := r.Y; y < r.Bottom(); y++ {
+			for x := r.X; x < r.Right(); x++ {
+				out = append(out, d2map.Point{X: x, Y: y})
+			}
+		}
+	}
+	return out
+}
+
 func overlaps(a, b d2map.Rect) bool {
 	return a.X < b.Right() && b.X < a.Right() && a.Y < b.Bottom() && b.Y < a.Bottom()
+}
+
+// openBox opens the cells of box in the truth and in every level grid it overlaps (a door on a border opens both sides).
+func openBox(sm *sim, box d2map.Rect) {
+	sm.truth.SetBlock(box, make([]uint16, box.W*box.H))
+	for _, l := range sm.levels {
+		for y := box.Y; y < box.Bottom(); y++ {
+			for x := box.X; x < box.Right(); x++ {
+				if l.rect.Contains(x, y) {
+					l.known.SetBlock(d2map.Rect{X: x, Y: y, W: 1, H: 1}, []uint16{0})
+				}
+			}
+		}
+	}
 }
 
 func (w *corpusWorld) ownsObject(level int, id uint32) bool {
@@ -476,7 +533,7 @@ func (w *corpusWorld) arrivalIn(s *corpusSeed, dest, from int) (input.Point, boo
 	if l == nil {
 		return input.Point{}, false
 	}
-	o := s.origin(dest)
+	o := w.org[dest]
 	if rec := s.rec(dest); rec != nil {
 		for _, e := range rec.Bot.Exits {
 			if e.Dest == from {
@@ -522,7 +579,7 @@ func (w *corpusWorld) entries(s *corpusSeed) []corpusEntry {
 	l := w.levels[w.from]
 	var out []corpusEntry
 	f := s.frames[w.from]
-	o := s.origin(w.from)
+	o := w.org[w.from]
 	if p, ok := nearestOpen(w.s.truth, l.rect, input.Point{X: o.X + int(5*f.HX), Y: o.Y + int(5*f.HY)}, 12); ok {
 		out = append(out, corpusEntry{"arrival", p})
 	}
