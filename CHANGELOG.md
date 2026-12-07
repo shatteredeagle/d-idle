@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into bossliterals <!--sg:agent/bossliterals-->
 - Merge branch 'main' into TASK-12420 <!--sg:agent/necrorerun-->
 - Merge branch 'main' into navtemplate2 <!--sg:agent/navtemplate2-->
 - Merge branch 'main' into dlreview1207 <!--sg:agent/dlreview1207-->
