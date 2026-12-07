@@ -380,3 +380,66 @@ func TestDriftForNamesTheFirstDivergence(t *testing.T) {
 		}
 	}
 }
+
+// Seed 2711 (earned Sorceress run): the Den of Evil point sits in the clvl 5 row but was claimed after clvl 6, so the
+// hero spent the clvl 6 Static Field point first and then the Den point on Fire Bolt. That is not drift (a point the
+// hero does not hold cannot be spent); a quest point spent on a later row's skill while a table row is open still is.
+func TestDriftLateQuestPointIsNotDrift(t *testing.T) {
+	geartest.Need(t)
+	for _, name := range []string{SorceressFireBall, PaladinV2, "amazon_bow_normal30"} {
+		b, err := LoadBuild(name, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		// Table rows in point order, quest points taken from the table's first quest row.
+		var plain, quest []string
+		qi := -1
+		for _, r := range b.Rows {
+			for _, sp := range r.Skills {
+				if sp.Quest != "" && qi < 0 {
+					qi = len(plain)
+					quest = append(quest, sp.Skill)
+					continue
+				}
+				if sp.Quest == "" {
+					plain = append(plain, sp.Skill)
+				}
+			}
+			if qi >= 0 && len(plain) > qi+1 {
+				break
+			}
+		}
+		if qi < 0 {
+			t.Fatalf("%s: no quest row", name)
+		}
+		free := map[string]int{}
+		if name == SorceressFireBall {
+			free["Fire Bolt"] = 1
+		}
+		have := func(spent []string, q int) Have {
+			h := Have{Level: 12, QuestPts: q, Skills: map[string]int{}, Free: free}
+			for _, s := range spent {
+				h.Skills[s]++
+			}
+			for k, v := range free {
+				h.Skills[k] += v
+			}
+			return h
+		}
+		// the quest point arrives (held, unspent) after the point behind its row was spent
+		late := plain[:qi+1]
+		if d := b.Drift(have(late, 1)); d != "" {
+			t.Errorf("%s: late quest point flagged: %s", name, d)
+		}
+		// and once spent (QuestPoints counts held and spent ones)
+		if d := b.Drift(have(append(append([]string{}, late...), quest...), 1)); d != "" {
+			t.Errorf("%s: late quest point spent is flagged: %s", name, d)
+		}
+		// a real drift stays: the table's last skill bought instead
+		last := b.Rows[len(b.Rows)-1].Skills[0].Skill
+		bad := append(append([]string{}, plain[:qi]...), last)
+		if d := b.Drift(have(bad, 1)); !strings.Contains(d, last) {
+			t.Errorf("%s: drift to %s not flagged: %q", name, last, d)
+		}
+	}
+}

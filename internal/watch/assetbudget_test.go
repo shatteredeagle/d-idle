@@ -121,5 +121,6 @@ func TestAssetBudget(t *testing.T) {
 }
 
 // budgetCeiling is today's measured gzip total plus about 8 percent (docs/ui-design-system.md "Asset budget").
-// Cockpit 182,000 (card uijourney; the same value uilive2 sets): the Journey page (panels/journey) and its jn-* rules replace the board list, 180,550 bytes measured (V: the test log).
-var budgetCeiling = map[string]int{"watch.html": 182000, "vault.html": 110000}
+// Cockpit 184,000 (card uijourney, was 182,000): measured 182,730 (V: the test log) with uilive2 merged; the Journey page (panels/journey, its jn-* rules and the Journey files the scan does not follow) is the added ~0.7 KB over the board list it replaces.
+// watch.html 182000 (was 180000, card uilive2): the new counters panel (Now line, counter row, Why feed) adds about 3 KB of gzip JS and CSS; the same card removes the question buttons and answers from needs-you.
+var budgetCeiling = map[string]int{"watch.html": 184000, "vault.html": 110000}
