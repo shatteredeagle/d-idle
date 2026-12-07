@@ -10,7 +10,8 @@
 #   tools/labmac.sh status [--host H]    capacity line, running lab processes, recent jobs
 #   tools/labmac.sh tail JOB [-f]        the job's log (last 60 lines, or follow)
 #   tools/labmac.sh cancel JOB           stop the job (labrun cancel + agentreap of its process group)
-#   tools/labmac.sh fetch JOB [DEST]     copy the result dir (default provingground-out/mac-JOB)
+#   tools/labmac.sh fetch JOB [DEST] [--prune]   copy the result dir (default provingground-out/mac-JOB); --prune deletes the Mac copy after a clean copy
+#   tools/labmac.sh prune [--host H] [--hours N]   remove finished run dirs older than N hours (default 6) on the Mac; never a running job's (labrun jobs + ps)
 #   tools/labmac.sh sync-corpus [--host H] [SRC]   hero corpus (PG_HERO_CORPUS dir; default MACLAB_CORPUS) to the Mac
 #   tools/labmac.sh setup [--host H]     build shims, install the lab engine record on the Mac
 # Hosts: m4 = the M4 mini (10 cores, up to 4 slots), m1 = the M1 mini (8 GB, 1 slot); names in the env file above. Exit 75 = the Mac is busy (nothing started).
@@ -28,6 +29,17 @@ hostargs() { while [ $# -gt 0 ]; do case $1 in --host) host=${2:-m4}; shift 2 ;;
 sel() { case $host in m4) lh=${MACLAB_M4_LABRUN:?set MACLAB_M4_LABRUN}; ssh=${MACLAB_M4_SSH:?set MACLAB_M4_SSH} ;; m1) lh=${MACLAB_M1_LABRUN:?set MACLAB_M1_LABRUN}; ssh=${MACLAB_M1_SSH:?set MACLAB_M1_SSH} ;; *) echo "labmac: host must be m4 or m1" >&2; exit 2 ;; esac; }
 rssh() { ssh -o BatchMode=yes -o ConnectTimeout=8 "$ssh" "$@"; }
 mirror() { echo "labrun/$(hostname -s)/${repo#$HOME/}"; }
+# prune_host HOURS: run the Mac-side prune (tools/mac/capacity-mac.sh --prune-only); ids that labrun lists as running are never touched
+prune_host() {
+	local keep; keep=$(labrun jobs 2>/dev/null | grep -i 'running' | grep -o '20[0-9]\{6\}-[0-9A-Za-z_-]*' | sort -u | tr '\n' ',' | sed 's/,$//')
+	rssh "bash -s -- --prune-only --hours $1 --keep '$keep'" < tools/mac/capacity-mac.sh
+}
+# maybe_prune: before a capacity check, prune finished runs when the data volume has less than MACLAB_PRUNE_BELOW_GB (25) free
+maybe_prune() {
+	local fg; fg=$(rssh 'df -Pk "${MACLAB_HOME:-$HOME/maclab}" 2>/dev/null | awk "NR==2{print int(\$4/1048576)}"' 2>/dev/null)
+	case $fg in ''|*[!0-9]*) return 0 ;; esac
+	[ "$fg" -ge "${MACLAB_PRUNE_BELOW_GB:-25}" ] || { echo "labmac: $host has $fg GB free, pruning runs older than 6h" >&2; prune_host 6 >&2; }
+}
 # official_ledger DIR: the per-seed ledger of a fetched official job: DIR/ledger.jsonl (the runner's own lines of every seed, in seed order) and DIR/results.tsv
 official_ledger() {
 	local d=$1
@@ -72,6 +84,7 @@ official)
 	head=$(git rev-parse HEAD); git merge-base --is-ancestor "$head" origin/main || { echo "labmac official: refused, HEAD ${head:0:12} is not on origin/main (merge first, then certify from main)" >&2; exit 3; }
 	[ -f "tools/provingground/scenarios/official.json" ] && git cat-file -e "$head:tools/provingground/scenarios/official.json" || { echo "labmac official: no official rows at HEAD" >&2; exit 3; }
 	grep -q "\"id\": *\"$row\"" tools/provingground/scenarios/official.json || { echo "labmac official: row $row is not in tools/provingground/scenarios/official.json" >&2; exit 2; }
+	maybe_prune
 	v=$(rssh 'bash -s' < tools/mac/capacity-mac.sh 2>&1); rc=$?
 	[ $rc = 0 ] || { echo "labmac: $host busy, nothing started: $v" >&2; exit 75; }
 	echo "labmac: $host $v" >&2
@@ -115,6 +128,7 @@ run)
 		esac
 	done
 	sel; [ $# -ge 1 ] || { sed -n 2,5p "$0" >&2; exit 2; }
+	maybe_prune
 	v=$(rssh 'bash -s' < tools/mac/capacity-mac.sh 2>&1); rc=$?
 	[ $rc = 0 ] || { echo "labmac: $host busy, nothing started: $v" >&2; exit 75; }
 	echo "labmac: $host $v" >&2
@@ -145,11 +159,17 @@ cancel)
 	j=${1:?job}; read -r _ host ssh m _stamp < "$state/$j" 2>/dev/null || { echo "labmac: unknown job $j" >&2; exit 2; }
 	labrun cancel "$j"
 	ssh -o BatchMode=yes "$ssh" "cd ~/$m && tools/agentreap.sh maclab-$j; for d in \$(ls ~/maclab/runs | grep \"^${_stamp:-NONE}-s\"); do tools/agentreap.sh maclab-\$d; done; tools/agentreap.sh --list" ;;
+prune)
+	hours=6; while [ $# -gt 0 ]; do case $1 in --host) host=${2:-m4}; shift 2 ;; --hours) hours=${2:-}; shift 2 ;; *) echo "labmac prune: unknown arg $1" >&2; exit 2 ;; esac; done
+	case $hours in ''|*[!0-9]*) echo "labmac prune: --hours needs a number" >&2; exit 2 ;; esac
+	sel; echo "== $host" >&2; prune_host "$hours" ;;
 fetch)
+	pr=; a=(); for x in "$@"; do if [ "$x" = --prune ]; then pr=1; else a+=("$x"); fi; done; set -- ${a[@]+"${a[@]}"}
 	j=${1:?job}; dest=${2:-provingground-out/mac-$j}; read -r _ host ssh _m _stamp < "$state/$j" 2>/dev/null || { echo "labmac: unknown job $j" >&2; exit 2; }
 	[ -n "${_stamp:-}" ] && src=$_stamp || src=$j
 	mkdir -p "$dest" && rsync -a "$ssh:maclab/runs/$src/" "$dest/" && echo "labmac: fetched to $dest" || exit 4
-	[ -z "${_stamp:-}" ] || official_ledger "$dest" ;;
+	[ -z "${_stamp:-}" ] || official_ledger "$dest" || exit 4
+	if [ -n "$pr" ]; then rssh "rm -rf \"\$HOME/maclab/runs/$src\"" && echo "labmac: removed maclab/runs/$src on $host after the fetch" >&2; fi ;;
 sync-corpus)
 	src=; while [ $# -gt 0 ]; do case $1 in --host) host=${2:-m4}; shift 2 ;; *) src=$1; shift ;; esac; done; sel
 	: "${src:=${MACLAB_CORPUS:?set MACLAB_CORPUS}}"; [ -d "$src" ] || { echo "labmac: corpus $src not found" >&2; exit 2; }
