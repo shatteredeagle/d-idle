@@ -6,6 +6,11 @@
  "enable_criteria": "a fresh earned soak with the knob on where gear-first corpse runs after a spiral end with 'corpse attempt ... retrieved true' and add no second death at the same spot (bot.corpseSpotTries holds)",
  "owner": "coordinator",
  "review_by": "2026-12-09",
- "status": "dark",
- "flip_plan": {"instance": "doofer", "bundle": "corpse-spiral-run", "window": "2h"}
+ "status": "retired",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "corpse-spiral-run",
+  "window": "2h"
+ },
+ "note": "Retired 2026-12-07 by owner decision (card dlretire1207). No live evidence that lifting the area ban for the corpse run is safe, so the knob is removed with the behaviour kept OFF (spiral, crowd spot and recent deaths abandon; a fresh game moves the body to town). The gear-first run past the ban is deleted."
 }

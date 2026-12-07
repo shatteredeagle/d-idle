@@ -1,108 +1,47 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>d.idle - policy sheet</title>
+<html lang="en"><head><meta charset="utf-8"><title>d.idle - plan and chores</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="/watch/tokens.css"><link rel="stylesheet" href="/watch/reset.css"><link rel="stylesheet" href="/watch/return.css"><link rel="stylesheet" href="/watch/components.css"><link rel="stylesheet" href="/watch/nav.css">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/watch/tokens.css"><link rel="stylesheet" href="/watch/reset.css"><link rel="stylesheet" href="/watch/return.css"><link rel="stylesheet" href="/watch/components.css"><link rel="stylesheet" href="/watch/nav.css"><link rel="stylesheet" href="/watch/policy.css">
 </head><body>
 <main class="ret" id="policy">
-<section class="d-card" aria-labelledby="p-head"><h1 id="p-head">Policy sheet (sorceress)</h1>
-<p>How the hero handles its chores. Set it once, change it any time. Poor choices are allowed: try them and read what they cost.</p>
-<p class="d-hint">(U) marks a counter whose link to the setting is a guess, not a measurement. &#39;Not reported&#39; means no event carries it yet.</p></section>
-<section class="d-card" data-row="repair" aria-labelledby="row-repair"><h2 id="row-repair">Repair gear</h2><p>When the hero repairs its gear in town.</p>
-<div class="opts"><div class="opt cur">
-<button type="button" class="btn small primary" data-act="policy" data-row="repair" data-option="default" aria-pressed="true">Repair under 30 percent durability (today&#39;s rule)</button>
-<span class="d-badge">default</span>
+<section class="d-card" aria-labelledby="p-head"><h1 id="p-head">Plan and chores</h1>
+<p class="plan"><strong>Sorceress Blizzard</strong> <span class="d-hint">Teleporting cold caster.</span></p><p class="d-hint">Proof: written for this class, not yet measured on a played hero.</p>
+</section>
+<section class="d-card" data-row="repair" aria-labelledby="row-repair"><h2 id="row-repair">Repairs <span class="d-hint">When the hero mends its gear in town.</span></h2>
+<div class="seg" role="group" aria-labelledby="row-repair"><button type="button" class="pbtn on" data-act="policy" data-row="repair" data-option="default" aria-pressed="true">Repair under 30 percent durability (today&#39;s rule)</button></div>
 
-</div></div>
 <div class="preview" data-preview="repair" hidden></div>
-<p class="d-hint">Not changed. This row follows today&#39;s behaviour.</p>
-</section><section class="d-card" data-row="town" aria-labelledby="row-town"><h2 id="row-town">When to go to town</h2><p>What sends the hero home on its own: a full pack, a thin belt, or nothing.</p>
-<div class="opts"><div class="opt cur">
-<button type="button" class="btn small primary" data-act="policy" data-row="town" data-option="default" aria-pressed="true">Resource rule: pack at 80 percent or a thin belt (today&#39;s rule)</button>
-<span class="d-badge">default</span>
 
-</div><div class="opt">
-<button type="button" class="btn small" data-act="policy" data-row="town" data-option="early" aria-pressed="false">Go early: half belt or pack at 80 percent</button>
-
-
-</div><div class="opt">
-<button type="button" class="btn small" data-act="policy" data-row="town" data-option="pack" aria-pressed="false">Only when the pack is full</button>
-<span class="d-badge">your call</span> <span class="d-hint">The belt can run dry far from town.</span>
-
-</div></div>
+</section><section class="d-card" data-row="town" aria-labelledby="row-town"><h2 id="row-town">Trips to town <span class="d-hint">What sends the hero home.</span></h2>
+<div class="seg" role="group" aria-labelledby="row-town"><button type="button" class="pbtn on" data-act="policy" data-row="town" data-option="default" aria-pressed="true">Usual</button><button type="button" class="pbtn" data-act="policy" data-row="town" data-option="early" aria-pressed="false">Early</button><button type="button" class="pbtn" data-act="policy" data-row="town" data-option="pack" aria-pressed="false">Pack only</button></div>
+<p class="says">Home when the pack is nearly full or the belt runs thin.</p>
 <div class="preview" data-preview="town" hidden></div>
-<p class="d-hint">Not changed. This row follows today&#39;s behaviour.</p>
-</section><section class="d-card" data-row="potionmix" aria-labelledby="row-potionmix"><h2 id="row-potionmix">Potion mix</h2><p>What the four belt columns hold, so what the hero buys and refills in town. The default is the build&#39;s own plan (casters about half mana, a Barbarian no mana). Rejuvenation columns buy healing until the shop sells rejuvenation. docs/belt-plan.md.</p>
-<div class="opts"><div class="opt cur">
-<button type="button" class="btn small primary" data-act="policy" data-row="potionmix" data-option="default" aria-pressed="true">The build&#39;s own mix (today&#39;s rule)</button>
-<span class="d-badge">default</span>
 
-</div><div class="opt">
-<button type="button" class="btn small" data-act="policy" data-row="potionmix" data-option="balanced" aria-pressed="false">Balanced: two healing, one mana, one rejuvenation</button>
-
-
-</div><div class="opt">
-<button type="button" class="btn small" data-act="policy" data-row="potionmix" data-option="h3m1" aria-pressed="false">Three healing columns to one mana column</button>
-
-
-</div></div>
+</section><section class="d-card" data-row="potionmix" aria-labelledby="row-potionmix"><h2 id="row-potionmix">Belt potions <span class="d-hint">What the belt holds.</span></h2>
+<div class="seg" role="group" aria-labelledby="row-potionmix"><button type="button" class="pbtn on" data-act="policy" data-row="potionmix" data-option="default" aria-pressed="true">Plan&#39;s own</button><button type="button" class="pbtn" data-act="policy" data-row="potionmix" data-option="balanced" aria-pressed="false">Balanced</button><button type="button" class="pbtn" data-act="policy" data-row="potionmix" data-option="h3m1" aria-pressed="false">Mostly healing</button></div>
+<p class="says">The mix the plan was written for.</p>
 <div class="preview" data-preview="potionmix" hidden></div>
-<p class="d-hint">Not changed. This row follows today&#39;s behaviour.</p>
-</section><section class="d-card" data-row="whites" aria-labelledby="row-whites"><h2 id="row-whites">Pick up plain (white) items</h2><p>How much loot the hero walks to: only keepers, or also what sells.</p>
-<div class="opts"><div class="opt cur">
-<button type="button" class="btn small primary" data-act="policy" data-row="whites" data-option="default" aria-pressed="true">Normal pickup (today&#39;s rule)</button>
-<span class="d-badge">default</span>
 
-</div><div class="opt">
-<button type="button" class="btn small" data-act="policy" data-row="whites" data-option="sellable" aria-pressed="false">Also pick up what sells</button>
-<span class="d-badge">your call</span> <span class="d-hint">The pack fills with whites; more town trips.</span>
-
-</div><div class="opt">
-<button type="button" class="btn small" data-act="policy" data-row="whites" data-option="keepers" aria-pressed="false">Keepers only</button>
-<span class="d-badge">your call</span> <span class="d-hint">Leaves the gold that white items would sell for.</span>
-
-</div></div>
+</section><section class="d-card" data-row="whites" aria-labelledby="row-whites"><h2 id="row-whites">Plain items <span class="d-hint">How much loot the hero walks to.</span></h2>
+<div class="seg" role="group" aria-labelledby="row-whites"><button type="button" class="pbtn on" data-act="policy" data-row="whites" data-option="default" aria-pressed="true">Usual</button><button type="button" class="pbtn" data-act="policy" data-row="whites" data-option="sellable" aria-pressed="false">Also sellables</button><button type="button" class="pbtn" data-act="policy" data-row="whites" data-option="keepers" aria-pressed="false">Keepers only</button></div>
+<p class="says">Picks up the plain items worth carrying.</p>
 <div class="preview" data-preview="whites" hidden></div>
-<p class="d-hint">Not changed. This row follows today&#39;s behaviour.</p>
-</section><section class="d-card" data-row="sell" aria-labelledby="row-sell"><h2 id="row-sell">Sell junk in town</h2><p>Whether the hero sells what the pickit rates as sell.</p>
-<div class="opts"><div class="opt cur">
-<button type="button" class="btn small primary" data-act="policy" data-row="sell" data-option="default" aria-pressed="true">Sell junk (today&#39;s rule)</button>
-<span class="d-badge">default</span>
 
-</div><div class="opt">
-<button type="button" class="btn small" data-act="policy" data-row="sell" data-option="keep" aria-pressed="false">Keep everything</button>
-<span class="d-badge">your call</span> <span class="d-hint">The pack and the stash fill; the hero stops picking up.</span>
-
-</div></div>
+</section><section class="d-card" data-row="sell" aria-labelledby="row-sell"><h2 id="row-sell">Selling <span class="d-hint">What happens to junk in town.</span></h2>
+<div class="seg" role="group" aria-labelledby="row-sell"><button type="button" class="pbtn on" data-act="policy" data-row="sell" data-option="default" aria-pressed="true">Sell junk</button><button type="button" class="pbtn" data-act="policy" data-row="sell" data-option="keep" aria-pressed="false">Keep all</button></div>
+<p class="says">Sells what is not worth keeping.</p>
 <div class="preview" data-preview="sell" hidden></div>
-<p class="d-hint">Not changed. This row follows today&#39;s behaviour.</p>
-</section><section class="d-card" data-row="stash" aria-labelledby="row-stash"><h2 id="row-stash">A full stash</h2><p>Sell the surplus, drop it, or pause.</p>
-<div class="opts"><div class="opt cur">
-<button type="button" class="btn small primary" data-act="policy" data-row="stash" data-option="default" aria-pressed="true">Sell the surplus (today&#39;s rule)</button>
-<span class="d-badge">default</span>
 
-</div><div class="opt">
-<button type="button" class="btn small" data-act="policy" data-row="stash" data-option="drop" aria-pressed="false">Drop the surplus</button>
-<span class="d-badge">your call</span> <span class="d-hint">Dropped items are gone for good.</span>
-<span class="d-badge">not wired yet</span> <span class="d-hint">The bot does not ask t1.stash.full yet (docs/t0-slice.md).</span>
-</div></div>
+</section><section class="d-card" data-row="stash" aria-labelledby="row-stash"><h2 id="row-stash">Full stash <span class="d-hint">What the hero does with a surplus.</span></h2>
+<div class="seg" role="group" aria-labelledby="row-stash"><button type="button" class="pbtn on" data-act="policy" data-row="stash" data-option="default" aria-pressed="true">Sell it</button><button type="button" class="pbtn" data-act="policy" data-row="stash" data-option="drop" aria-pressed="false">Drop it</button></div>
+<p class="says">Sells the surplus.</p>
 <div class="preview" data-preview="stash" hidden></div>
-<p class="d-hint">Not changed. This row follows today&#39;s behaviour.</p>
-</section><section class="d-card" data-row="stance" aria-labelledby="row-stance"><h2 id="row-stance">How boldly the hero fights <span class="d-badge">risk dial</span></h2><p>How far the hero notices and chases monsters and how early it backs off. It moves existing fight settings together: how far away a monster is noticed, how long a chase lasts, the life lines for potions and for leaving the game, extra care against champions, and when the potion count sends the hero to town. A melee hero and a caster get different numbers for the same stance (sheet: Knobs).</p>
-<div class="opts"><div class="opt">
-<button type="button" class="btn small" data-act="policy" data-row="stance" data-option="cautious" aria-pressed="false">Cautious</button>
-<span class="d-hint">Cautious: only fights what comes close (noticed within about 4 tiles for a melee hero, 5 for a caster), gives up a chase sooner, drinks a healing potion at 65 percent life, leaves the game at 35 percent, takes extra care with champions and goes to town when 3 healing potions are left.</span>
 
-</div><div class="opt cur">
-<button type="button" class="btn small primary" data-act="policy" data-row="stance" data-option="default" aria-pressed="true">Balanced</button>
-<span class="d-hint">Balanced: today&#39;s behaviour. Monsters within 6 tiles are fought, a healing potion at 55 percent life, the game is left at 25 percent, a town trip at 2 healing potions.</span><span class="d-badge">default</span>
-
-</div><div class="opt">
-<button type="button" class="btn small" data-act="policy" data-row="stance" data-option="aggressive" aria-pressed="false">Aggressive</button>
-<span class="d-hint">Aggressive: goes after monsters from farther away (about 8 tiles for a melee hero, 7 for a caster), chases longer, drinks at 50 percent life, leaves the game at 22 percent (20 for a caster), takes less extra care with champions and goes to town only when 1 healing potion is left. A melee hero starts here: it has to walk up to its target.</span>
-
-</div></div>
+</section><section class="d-card" data-row="stance" aria-labelledby="row-stance"><h2 id="row-stance">Boldness <span class="d-hint">How boldly the hero fights.</span></h2>
+<div class="seg" role="group" aria-labelledby="row-stance"><button type="button" class="pbtn" data-act="policy" data-row="stance" data-option="cautious" aria-pressed="false">Cautious</button><button type="button" class="pbtn on" data-act="policy" data-row="stance" data-option="default" aria-pressed="true">Balanced</button><button type="button" class="pbtn" data-act="policy" data-row="stance" data-option="aggressive" aria-pressed="false">Bold</button></div>
+<p class="says">The usual balance of risk and speed.</p>
 <div class="preview" data-preview="stance" hidden></div>
-<p class="d-hint">Not changed. This row follows today&#39;s behaviour.</p>
+
 </section>
 </main>
 <p id="msg" class="d-hint" role="status"></p>
