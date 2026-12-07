@@ -89,8 +89,12 @@ func (e *TapEngine) allowed(chunk string) bool {
 // HandInInFlight says whether a board hand-in view (questboard.HandInView.State) is a dialogue still going on. The view keeps
 // the LAST hand-in after it ended (done, failed, blocked), so testing the view for nil held every later Hand in tap of a
 // campaign: job 20261206-225729-3dcf12-8cf1c8 handed in the Den, then left The Search for Cain awaiting its hand-in for 60
-// virtual minutes until the bot's stall watchdog ended the run.
-func HandInInFlight(state string) bool { return state == "running" || state == "confirming" }
+// virtual minutes until the bot's stall watchdog ended the run. Only "running" is a dialogue: the desk writes "confirming" when
+// the dialogue has ENDED and the reward waits for its evidence (questboard Desk.runHandIn), and keeps it until the next hand-in.
+// Counting it as in flight held the next Hand in for good (jobs 20261206-235208-415bd-0c750d and 20261207-001529-87ea4-d7b582:
+// the Cain read hand-in ended "confirming", the report then ran awaiting its tap for 30 virtual minutes). The chunk whose
+// hand-in is confirming shows its own button disabled, so it is still not tapped twice.
+func HandInInFlight(state string) bool { return state == "running" }
 
 // Due reports whether the virtual second v is at or past the next grid point (cheap: the caller reads the board only then).
 func (e *TapEngine) Due(v float64) bool { return v >= e.next }
