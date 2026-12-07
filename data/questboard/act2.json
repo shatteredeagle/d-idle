@@ -450,14 +450,14 @@
    "risk": "hazard",
    "autoStart": "never",
    "tags": {
-    "requires": "U softAfter summoner is inferred (docs/research/quest-gates-vs-game-2026-12-07.md); the Staff gate is requiresCleared horadric_staff",
+    "requires": "V docs/goals/execution.md s3 (Req)",
     "boss": "V docs/goals/execution.md s3 (right tomb per game, U)",
     "rewards": "V docs/goals/execution.md s3",
     "minutes": "I",
     "meta": "U placeholder",
     "legacyFloor": "U (the task layer clvl gate; caster +2 and summoner +3 as in act 1)"
    },
-   "softAfter": [
+   "requires": [
     "summoner"
    ],
    "requiresCleared": [
