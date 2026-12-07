@@ -4,9 +4,12 @@ import (
 	"bufio"
 	"compress/gzip"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -87,6 +90,7 @@ func collect(args []string) error {
 	from := fs.Int("from", 1, "first level")
 	to := fs.Int("to", 132, "last level")
 	linkWait := fs.Duration("linkwait", 20*time.Second, "bot link wait at arrival")
+	lite := fs.Bool("lite", false, "corpus mode (docs/nav-corpus.md): no edge probes, so no warps beside edges; writes MANIFEST.json")
 	fs.Parse(args)
 	if *engine == "" || *data == "" || *out == "" || *seed == 0 {
 		return fmt.Errorf("need -engine -data -out -seed")
@@ -148,6 +152,11 @@ func collect(args []string) error {
 	tb, _ := json.Marshal(truth)
 	os.WriteFile(filepath.Join(dir, "truth.json"), tb, 0o644)
 
+	man := manifest{Seed: *seed, Mode: "full", Arrival: "setup-goto", Started: time.Now().UTC().Format(time.RFC3339)}
+	if *lite {
+		man.Mode = "lite"
+	}
+	man.Engine = fileSHA(*engine)
 	// pass 2: the visit
 	for n := *from; n <= *to; n++ {
 		if _, ok := truth[n]; !ok {
@@ -163,14 +172,41 @@ func collect(args []string) error {
 			}
 		}
 		t0 := time.Now()
-		rec := visit(ctx, c, *seed, n, truth, *linkWait, dir)
+		rec := visit(ctx, c, *seed, n, truth, *linkWait, dir, *lite)
 		rec.Secs = time.Since(t0).Seconds()
 		if err := writeGz(filepath.Join(dir, fmt.Sprintf("L%d.json.gz", n)), rec); err != nil {
 			return err
 		}
 		fmt.Printf("seed %d level %d: %d edges, adj %d, unproven %d, %.0fs %s\n", *seed, n, len(rec.Edges), len(rec.Bot.Adjacent), len(rec.Bot.Unproven), rec.Secs, rec.Err)
 	}
-	return nil
+	man.Levels, man.Finished = len(truth), time.Now().UTC().Format(time.RFC3339)
+	mb, _ := json.MarshalIndent(man, "", " ")
+	return os.WriteFile(filepath.Join(dir, "MANIFEST.json"), append(mb, '\n'), 0o644)
+}
+
+// manifest marks a finished seed dir (the packer refuses a dir without it). Arrival "setup-goto": the arrival cell of each
+// level is where `debug goto` put the hero, not a play entry, so the coverage gate never starts a crossing there.
+type manifest struct {
+	Seed     int
+	Mode     string // full: edge probes with warps (navledger walk needs them); lite: no edge probes (the corpus)
+	Engine   string // sha256 of the engine binary
+	Arrival  string
+	Levels   int
+	Started  string
+	Finished string
+}
+
+func fileSHA(path string) string {
+	f, err := os.Open(path)
+	if err != nil {
+		return ""
+	}
+	defer f.Close()
+	h := sha256.New()
+	if _, err := io.Copy(h, f); err != nil {
+		return ""
+	}
+	return hex.EncodeToString(h.Sum(nil))
 }
 
 func writeGz(path string, v any) error {
@@ -201,7 +237,7 @@ func writeRows(path string, rows []string) {
 	zw.Close()
 }
 
-func visit(ctx context.Context, c *d2dctl.Client, seed, n int, truth map[int]Lvl, linkWait time.Duration, dir string) *Rec {
+func visit(ctx context.Context, c *d2dctl.Client, seed, n int, truth map[int]Lvl, linkWait time.Duration, dir string, lite bool) *Rec {
 	rec := &Rec{Seed: seed, Level: n, L: truth[n]}
 	if _, err := c.Do(ctx, fmt.Sprintf("debug goto %d", n)); err != nil {
 		rec.Err = "goto: " + err.Error()
@@ -250,8 +286,13 @@ func visit(ctx context.Context, c *d2dctl.Client, seed, n int, truth map[int]Lvl
 		}
 		return m
 	}
-	// the true edges to every neighbour, probed with the hero where the link exists
-	for _, e := range trueEdges(rec.L, truth) {
+	// the true edges to every neighbour, probed with the hero where the link exists (not in lite mode: the warps beside the
+	// edges are what took most of the time and moved the hero to places no play path reaches)
+	edges := trueEdges(rec.L, truth)
+	if lite {
+		edges = nil
+	}
+	for _, e := range edges {
 		l := linked()
 		if !l[e.N] {
 			// the engine links a neighbour only near its edge: put the hero beside the middle of the edge (SETUP)
