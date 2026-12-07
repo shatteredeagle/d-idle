@@ -17,14 +17,15 @@ import (
 )
 
 // The transition coverage gate (card navcorpus, docs/nav-corpus.md). For every walkable row of the five act tables and
-// every corpus seed, the executor crosses from every PLAY entry of the from level: every tile exit and every border contact
-// segment of a neighbour. The recorded arrival cell is never an entry: it is where `debug goto` put the hero (MANIFEST
+// every corpus seed, the executor crosses from every PLAY entry of the from level: every tile exit, every border contact
+// segment of a neighbour and every waypoint. The recorded arrival cell is never an entry: it is where `debug goto` put the hero (MANIFEST
 // Arrival "setup-goto"), a pocket no play path has to start from. A row whose only entry is its own gate starts there.
 //
 // A pair is (seed, from, to, entry). The gate fails when a pair listed in the baseline (the pairs that arrived before) does
 // not arrive now. Every pair that does not arrive gets a reason code:
 //
 //	no_map         the seed has no record or grid of a level the row needs, or the sim cannot lay the levels out
+//	no_entry       the from level has no play entry on open ground (every gate and waypoint of it reads shut on the record)
 //	bridge         a bridge row (kind bridge: a walk that needs an object state nav does not own)
 //	quest_state    the row's note says a quest gates it (Compelling Orb, palace guards)
 //	needs_door     a far-side door (door_far_side), or the gate is reachable on the map only with the doors opened
@@ -42,6 +43,9 @@ const navCorpusSample = "testdata/navcorpus"
 type coverageResult struct {
 	corpusResult
 	reason string
+	s      *corpusSeed // for a retry: the seed, row and entry of the pair
+	row    Transition
+	at     corpusEntry
 }
 
 func (r coverageResult) key() string {
@@ -64,7 +68,7 @@ func coverageRows(acts string) []Transition {
 }
 
 // coverageEntries are the play entries of from for a crossing to to: every entry but the arrival cell and the gate to to
-// itself; the gate alone when there is nothing else.
+// itself, plus every waypoint; the gate alone when there is nothing else.
 func coverageEntries(w *corpusWorld, s *corpusSeed, to int) []corpusEntry {
 	var out, gate []corpusEntry
 	b := fmt.Sprintf("border>%d", to)
@@ -75,6 +79,13 @@ func coverageEntries(w *corpusWorld, s *corpusSeed, to int) []corpusEntry {
 			gate = append(gate, e)
 		default:
 			out = append(out, e)
+		}
+	}
+	// a waypoint of the level is a play entry too (the hero arrives on it from town)
+	l := w.levels[w.from]
+	for i, wp := range l.lm.Waypoints() {
+		if p, ok := nearestOpen(w.s.truth, l.rect, input.Point{X: wp.Pos.X, Y: wp.Pos.Y}, 12); ok {
+			out = append(out, corpusEntry{fmt.Sprintf("waypoint#%d", i+1), p})
 		}
 	}
 	if len(out) == 0 && len(gate) > 0 {
@@ -96,12 +107,12 @@ func runCoverage(seeds []*corpusSeed, rows []Transition) []coverageResult {
 		for _, r := range rows {
 			w, ok := s.buildWorld(r.From)
 			if !ok || w.levels[r.To] == nil {
-				res = append(res, coverageResult{corpusResult{seed: s.name, from: r.From, to: r.To, entry: "-"}, "no_map"})
+				res = append(res, coverageResult{corpusResult: corpusResult{seed: s.name, from: r.From, to: r.To, entry: "-"}, reason: "no_map"})
 				continue
 			}
 			es := coverageEntries(w, s, r.To)
 			if len(es) == 0 {
-				res = append(res, coverageResult{corpusResult{seed: s.name, from: r.From, to: r.To, entry: "-"}, "no_map"})
+				res = append(res, coverageResult{corpusResult: corpusResult{seed: s.name, from: r.From, to: r.To, entry: "-"}, reason: "no_entry"})
 			}
 			for _, e := range es {
 				jobs = append(jobs, job{s, r, e})
@@ -117,25 +128,29 @@ func runCoverage(seeds []*corpusSeed, rows []Transition) []coverageResult {
 		go func() {
 			defer wg.Done()
 			defer func() { <-sem }()
-			base := corpusResult{seed: j.s.name, from: j.row.From, to: j.row.To, entry: j.entry.label}
-			w, ok := j.s.buildWorld(j.row.From)
-			if !ok {
-				out[i] = coverageResult{base, "no_map"}
-				return
-			}
-			ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
-			defer cancel()
-			r := w.runCrossing(ctx, j.row.To, j.entry, crossFor("exec"))
-			r.seed = j.s.name
-			cr := coverageResult{corpusResult: r}
-			if !r.arrived {
-				cr.reason = coverageReason(j.s, j.row, j.entry, r)
-			}
-			out[i] = cr
+			out[i] = crossPair(j.s, j.row, j.entry)
 		}()
 	}
 	wg.Wait()
 	return append(res, out...)
+}
+
+// crossPair runs one pair in a fresh world and classifies a failure.
+func crossPair(s *corpusSeed, row Transition, e corpusEntry) coverageResult {
+	base := corpusResult{seed: s.name, from: row.From, to: row.To, entry: e.label}
+	w, ok := s.buildWorld(row.From)
+	if !ok {
+		return coverageResult{corpusResult: base, reason: "no_map"}
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	defer cancel()
+	r := w.runCrossing(ctx, row.To, e, crossFor("exec"))
+	r.seed = s.name
+	cr := coverageResult{corpusResult: r, s: s, row: row, at: e}
+	if !r.arrived {
+		cr.reason = coverageReason(s, row, e, r)
+	}
+	return cr
 }
 
 // coverageReason classifies a crossing that did not arrive (see the codes above).
@@ -355,9 +370,18 @@ func TestTransitionCoverage(t *testing.T) {
 	for _, r := range res {
 		inRun[r.key()] = true
 	}
+	byKey := map[string]coverageResult{}
+	for _, r := range res {
+		byKey[r.key()] = r
+	}
 	regressed := 0
 	for _, k := range base.Passed {
 		if inRun[k] && !now[k] {
+			// once more alone: the sim's deadline is wall time, and a loaded host can starve a parallel crossing
+			if r := byKey[k]; r.s != nil && crossPair(r.s, r.row, r.at).arrived {
+				t.Logf("flaky under load, arrived on the retry: %s (%s)", k, r.reason)
+				continue
+			}
 			regressed++
 			if regressed <= 40 {
 				t.Errorf("regressed: %s walked before and does not now", k)

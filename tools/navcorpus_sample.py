@@ -33,8 +33,8 @@ def cut(rec):
     out = {"Level": rec.get("Level"), "Err": rec.get("Err", ""), "UpLevel": rec.get("UpLevel", 0)}
     bot = rec.get("Bot") or {}
     out["Bot"] = {k: bot.get(k) for k in KEEP_BOT if bot.get(k) not in (None, [], 0)}
-    doors = [{k: d.get(k) for k in ("Class", "Name", "Kind", "X", "Y")} for d in rec.get("DoorsPost") or []
-             if d.get("Kind") == "door" or "barrel" in (d.get("Name") or "").lower()]
+    doors = [{k: d.get(k) for k in ("class", "name", "kind", "x", "y")} for d in rec.get("DoorsPost") or []
+             if d.get("kind") == "door" or "barrel" in (d.get("name") or "").lower()]
     if doors:
         out["DoorsPost"] = doors
     return json.dumps(out, separators=(",", ":"), sort_keys=True).encode()
