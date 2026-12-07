@@ -658,7 +658,7 @@ func ParseAttempt(r io.Reader, area int, boss string, merc bool) (Attempt, error
 			if h := num("hpMinPct"); h < 100 && (a.LowestLife < 0 || h < a.LowestLife) {
 				a.LowestLife = h
 			}
-		case "combat kill":
+		case "combat kill", "killtime": // any death of the boss counts in a solo game (owner 2026-12-07)
 			if strings.EqualFold(str("monster"), boss) {
 				a.Killed = true
 			}

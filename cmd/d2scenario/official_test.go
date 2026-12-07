@@ -361,3 +361,15 @@ func TestRunBasisSeedRegisterFromCheckout(t *testing.T) {
 		t.Errorf("no git root: %+v", b)
 	}
 }
+
+func TestKillStopCountsKilltime(t *testing.T) {
+	k, t0 := ks("Andariel"), time.Unix(1000, 0)
+	k.Feed([]byte(`{"msg":"killtime","monster":"Duriel","vtMs":1000}`), t0)
+	if k.killed {
+		t.Fatal("another monster's killtime does not count")
+	}
+	k.Feed([]byte(`{"msg":"killtime","monster":"Andariel","vtMs":2000}`), t0)
+	if !k.killed {
+		t.Fatal("a minion or merc kill (killtime only) starts the grace")
+	}
+}

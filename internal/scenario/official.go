@@ -242,18 +242,35 @@ var (
 // BossDecision reports whether the bot log shows a decision for the boss: a `boss run` line naming it (killed true or
 // false) or a kill line. A run without one never reached the measured event.
 func BossDecision(botLog []byte, boss string) bool {
-	kill := regexp.MustCompile(`(?i)"msg":"combat kill".*"monster":"` + regexp.QuoteMeta(boss) + `"`)
 	for _, l := range bytes.Split(botLog, []byte{'\n'}) {
 		if bossRunLine.Match(l) {
 			if m := bossFields.FindSubmatch(l); m != nil && strings.EqualFold(string(m[1]), boss) {
 				return true
 			}
 		}
-		if kill.Match(l) {
+		if IsBossDeathLine(l, boss) {
 			return true
 		}
 	}
 	return false
+}
+
+// IsBossDeathLine reports whether a bot log line (JSON) records the death of boss: the hero's `combat kill` line or the
+// observer's `killtime` line, which follows the monster table and so also sees deaths by minions, a mercenary, traps or damage
+// over time. In a solo game any death of the target monster counts as our kill (owner 2026-12-07); the killer is not looked at
+// and no class is special-cased. Another monster's line never counts.
+func IsBossDeathLine(l []byte, boss string) bool {
+	if !bytes.Contains(l, []byte(`"monster"`)) {
+		return false
+	}
+	var v struct {
+		Msg     string `json:"msg"`
+		Monster string `json:"monster"`
+	}
+	if json.Unmarshal(l, &v) != nil {
+		return false
+	}
+	return (v.Msg == "combat kill" || v.Msg == "killtime") && strings.EqualFold(v.Monster, boss)
 }
 
 // KillPathBoard and KillPathLeveler are the path values of a boss kill line (docs/journal.md, internal/attempt).
