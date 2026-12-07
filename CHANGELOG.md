@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into questverbs <!--sg:agent/questverbs-->
 - Merge branch 'main' into act2earned <!--sg:agent/act2earned-->
 - rewardheal: a pending quest reward never blocks town healing or any service chore <!--sg:agent/rewardheal-->
 - slgear: seed 2602 arm B was a kill (coordinator-cancelled later) <!--sg:agent/slgearfix-->
