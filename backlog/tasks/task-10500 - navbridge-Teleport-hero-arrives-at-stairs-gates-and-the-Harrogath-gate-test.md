@@ -14,7 +14,7 @@ priority: high
 ordinal: 734300
 card: "navbridge"
 no_milestone: "two executor findings of navact25 (#2391)"
-branch: agent/navbridge
+branch: agent/navbridge2
 lane: next
 verified: U
 ship: on
