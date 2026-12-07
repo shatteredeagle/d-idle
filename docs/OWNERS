@@ -198,7 +198,6 @@ cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
-cmd/navinfer/collect.go  credit-runner  navcorpus
 cmd/navinfer/main.go  credit-runner  navbot
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
@@ -285,7 +284,6 @@ docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  credit-runner  stalls
 docs/knobs.md  live-agent  barbsmelevers
-docs/nav-corpus.md  credit-runner  navcorpus
 docs/nav-transitions.md  credit-runner  navexec
 docs/plan/data/potions-belt.json  credit-runner  sorcenergy2
 docs/probes/  credit-runner  skb-unsupported
@@ -610,8 +608,6 @@ internal/merc/logs_test.go  credit-runner  andystage
 internal/nav/  credit-runner  navexec
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
-internal/nav/corpus_test.go  credit-runner  navcorpus
-internal/nav/coverage_test.go  credit-runner  navcorpus
 internal/nav/evasive_test.go  credit-runner  wiredeliv
 internal/nav/exit.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navsweep
@@ -625,7 +621,6 @@ internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/nav/seed242_test.go  credit-runner  navbot
 internal/nav/teleport.go  credit-runner  wiredeliv
-internal/nav/testdata/navcorpus/  credit-runner  navcorpus
 internal/nav/walk.go  credit-runner  wiredeliv
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  sorcenergy2
@@ -701,13 +696,10 @@ tools/ci/  credit-runner  dlv-cleanup
 tools/d2dslot.sh  live-agent  maclab
 tools/labmac.sh  live-agent  maclab
 tools/mac  live-agent  maclab
-tools/mac/navcorpus-mac.sh  credit-runner  navcorpus
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macshims  live-agent  maclab
 tools/macsoak.sh  credit-runner  macdeploy
-tools/navcorpus.sh  credit-runner  navcorpus
-tools/navcorpus_sample.py  credit-runner  navcorpus
 tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagefix
 tools/provingground/golden/  credit-runner  skpbarb

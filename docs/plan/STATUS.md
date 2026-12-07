@@ -41,7 +41,6 @@
 | sliceab3 | proposed | - | `docs/probes/slice-ab2-2026-12-07.md`<br>`data/seeds/heldout.d/sliceab2.json` | - |
 | h1baseline | proposed | - | `docs/probes/h1-baseline.md` | - |
 | qdensity | proposed | - | `internal/decide/variants.go`<br>`internal/decide/variants_test.go`<br>`docs/t0-variants.md` | - |
-| navcorpus | in-progress | - | `cmd/navinfer/collect.go`<br>`internal/nav/corpus_test.go`<br>`internal/nav/coverage_test.go`<br>`internal/nav/testdata/navcorpus/`<br>`tools/navcorpus.sh`<br>`tools/navcorpus_sample.py`<br>`tools/mac/navcorpus-mac.sh`<br>`docs/nav-corpus.md` | - |
 | h3verdict | proposed | - | `docs/probes/h3-verdict.md` | - |
 | missilekind | proposed | - | `internal/combat/`<br>`internal/d2/`<br>`tools/provingground/scenarios/evidence.json` | - |
 | amazonbow | proposed | - | `internal/plandata/`<br>`internal/bot/`<br>`tools/provingground/scenarios/amazon-assassin.json` | - |

@@ -1,11 +1,11 @@
 ---
 id: TASK-10910
 title: 'navcorpus: large offline map corpus and a transition coverage gate'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-07T20:30:00Z'
-updated_date: '2026-12-07T20:30:00Z'
+updated_date: '2026-12-07T21:56:00Z'
 labels:
   - bot
   - bot-fix
