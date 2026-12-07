@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- slpaths: SoloLeveling and SoloPlay Act 2 to 5 paths against our quest board chains <!--sg:agent/slpaths-->
 - handintap: scenario tapper hands in again after a finished hand-in <!--sg:agent/handintap-->
 - Merge branch 'main' into parkletgo <!--sg:agent/parkletgo-->
 - parkedhead: card, TapRetryMin doc <!--sg:agent/parkedhead-->

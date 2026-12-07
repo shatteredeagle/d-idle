@@ -249,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 09bcf6dce 12-07 00:43 `Merge agent/slpaths: slpaths: SoloLeveling and SoloPlay Act 2 to 5 paths against our quest board chains` (slpaths)
 - 453ed279d 12-06 23:56 `Merge agent/handintap: handintap: scenario tapper hands in again after a finished hand-in` (handintap)
 - 85c0b9ba5 12-06 22:39 `Merge agent/parkletgo: Merge branch 'main' into parkletgo` (parkletgo)
 - 42dd0a399 12-06 22:37 `Merge branch 'main' into parkletgo` (-)
@@ -258,5 +259,4 @@
 - b7c286878 12-06 21:15 `Merge branch 'main' into issuefinal` (-)
 - 3dfc7795f 12-06 21:10 `Merge agent/uidecisions: Merge branch 'main' into uidecisions` (uidecisions)
 - ff4a1d1d6 12-06 21:08 `Merge branch 'main' into uidecisions` (-)
-- 1e2c6007e 12-06 21:01 `Merge agent/repairauto: repairauto: leakcheck wording` (repairauto)
 <!-- statusgen:end -->
