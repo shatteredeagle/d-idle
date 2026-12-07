@@ -873,6 +873,13 @@ func (n *Navigator) ToArea(ctx context.Context, levelNo int) error {
 		}
 	}
 	cur := o.level
+	if _, _, ok := waypointSlot(levelNo); !ok && hops > 1 && len(o.lm.Waypoints()) > 0 {
+		if no, err := n.waypointHop(ctx, o.level, levelNo); err != nil {
+			return err
+		} else if no != 0 {
+			cur = no
+		}
+	}
 	for reroute := 0; reroute < 4; reroute++ {
 		route, err := n.Route(cur, levelNo)
 		if err != nil {
@@ -901,6 +908,41 @@ func (n *Navigator) ToArea(ctx context.Context, levelNo int) error {
 		}
 	}
 	return fmt.Errorf("%w: no working route to level %d", ErrNoExit, levelNo)
+}
+
+// maxHopTries caps the waypoint levels waypointHop tries before it leaves the walk to the caller.
+const maxHopTries = 2
+
+// waypointHop shortens the walk to a level that has no waypoint of its own (the Catacombs level 4 of Andariel after a
+// save-and-exit chicken closed the town portal, docs/probes/slice-ab2-2026-12-07.md: the whole chain from the town on
+// foot ended in "no route from level 27 to 37"). It takes the waypoint of the route level nearest to the target (Catacombs
+// level 2 for level 37) and falls back to the next nearer one when a waypoint was never touched. It returns the level the
+// hero stands on afterwards (0: no hop happened, walk from where it is); only a dead or aborted hero is an error.
+func (n *Navigator) waypointHop(ctx context.Context, from, levelNo int) (int, error) {
+	route, err := n.Route(from, levelNo)
+	if err != nil || len(route) < 2 {
+		return 0, nil
+	}
+	tries := 0
+	for i := len(route) - 2; i >= 1 && tries < maxHopTries; i-- { // i = 0 is a neighbour: walking it is as short
+		if _, _, ok := waypointSlot(route[i]); !ok {
+			continue
+		}
+		tries++
+		err := n.TakeWaypoint(ctx, route[i])
+		if err == nil {
+			n.log.Info("nav: waypoint hop toward a level without waypoint", "from", from, "via", route[i], "to", levelNo)
+			return n.levelNow(), nil
+		}
+		if errors.Is(err, ErrDead) || errors.Is(err, ErrAborted) || ctx.Err() != nil {
+			return 0, err
+		}
+		n.log.Info("nav waypoint hop failed, trying a nearer one or walking", "via", route[i], "to", levelNo, "err", err)
+		if no := n.levelNow(); no != 0 && no != from {
+			return no, nil // the click led somewhere else: plan from there
+		}
+	}
+	return 0, nil
 }
 
 // stepOff finds a walkable cell 6 to 12 subtiles from p with a clear line back to it.

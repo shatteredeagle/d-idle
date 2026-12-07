@@ -411,3 +411,36 @@ func TestCrossRefusesAPortalRow(t *testing.T) {
 }
 
 var _ = context.Background
+
+// Regression, lab slice A/B seed 9905 (Paladin Andariel arena void: Catacombs 3 to Catacombs 4 "cut_off", 0 tries). U: the
+// seed's own map was not recorded, so this runs the same crossing on the recorded seeds, from the stairs the hero really
+// arrives by (the arrival entry of the navinfer dumps is where the collector warped the hero, in a sealed pocket on 5 of 27
+// seeds; V: seeds 204, 207, 231, 232, 247 fail from it with the old ExitTo and with the executor alike, and they are not
+// a play path). Both builds: Paladin walks, Sorceress has a Teleport key.
+func TestCrossCatacombs3ToLairFromTheStairs(t *testing.T) {
+	for _, s := range fixtureSeeds(t) {
+		for _, h := range transitHeroes {
+			t.Run(s.name+"/"+h.name, func(t *testing.T) {
+				w, ok := s.buildWorld(36)
+				if !ok {
+					t.Skip("seed has no Catacombs 3")
+				}
+				found := false
+				for _, e := range w.entries(s) {
+					if e.label != "tile>35" && e.label != "border>35" && !strings.HasPrefix(e.label, "border>35#") {
+						continue
+					}
+					found = true
+					w2, _ := s.buildWorld(36)
+					r, log := crossWith(t, w2, 37, e, h, true)
+					if !r.arrived {
+						t.Fatalf("entry %s ended in %d: %v\n%s", e.label, r.ended, r.err, log)
+					}
+				}
+				if !found {
+					t.Skip("no stairs entry from Catacombs 2")
+				}
+			})
+		}
+	}
+}
