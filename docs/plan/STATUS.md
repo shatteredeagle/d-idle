@@ -178,7 +178,6 @@
 | ladder-t2 | deferred | - | `docs/ladder-t2.md` | - |
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
-| monkgate | in-progress | - | `internal/bot/failfight.go`<br>`internal/bot/failfight_test.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/env/tuning_bot.go`<br>`docs/probes/monkgate-2026-12-06.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
@@ -249,6 +248,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c51a2e589 12-06 20:22 `Merge agent/armorrebuy: Merge branch 'main' into brokengear` (armorrebuy)
+- 6a061ceb7 12-06 20:21 `Merge branch 'main' into brokengear` (-)
 - 5d73c5573 12-06 20:11 `Merge agent/monkgate: monkgate: card result and criteria` (monkgate)
 - 9c239e325 12-06 19:48 `Merge agent/corpseretrieve: corpseretrieve: knobs.md for the three corpse knobs` (corpseretrieve)
 - 2827db2c4 12-06 19:16 `Merge agent/weaponrebuy: weaponrebuy: the poverty rebuy spends the whole purse and tops it up from the stash` (weaponrebuy)
@@ -257,6 +258,4 @@
 - df71a6aab 12-06 18:40 `Merge remote-tracking branch 'origin/main' into agent/necrosolid` (-)
 - 26117f773 12-06 18:38 `Merge agent/mercchores: Merge branch 'main' into mercchores` (mercchores)
 - abc88cee8 12-06 18:37 `Merge branch 'main' into mercchores` (-)
-- 81de3819a 12-06 18:27 `Merge agent/mirrorfacts: Merge origin/main into mirrorfacts` (mirrorfacts)
-- 7d4a387b3 12-06 18:23 `Merge origin/main into mirrorfacts` (-)
 <!-- statusgen:end -->

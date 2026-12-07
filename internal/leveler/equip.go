@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"slices"
 	"time"
 
 	"d2lod-bot/internal/d2"
@@ -62,7 +63,34 @@ func (l *Leveler) gearState(s *d2.Snapshot) (eq map[int]Cand, pack []Cand) {
 	if l.gearScoreOn() {
 		l.rescoreGear(s.Player, eq, pack)
 	}
+	// A broken item (durability 0) adds nothing in game.exe: no defence, no damage bonus. Rated at its full base it was
+	// never replaced, and with repair the player's call (docs/repair.md) the earned Paladin of seed 2601 wore a whole
+	// set of broken pieces at defence 5 at clvl 17 (docs/research/earned-defence-collapse-2026-12-06.md). Rated 0,
+	// any wearable pack or vendor piece replaces it. A pinned slot stays the player's.
+	for slot, c := range eq {
+		if c.Score != pinnedScore && l.broken(c.Unit) {
+			c.Score, c.Name = 0, c.Name+" (broken)"
+			eq[slot] = c
+		}
+	}
+	pack = slices.DeleteFunc(pack, func(c Cand) bool { return l.broken(c.Unit) })
 	return
+}
+
+// Item stat ids of durability (ItemStatCost rows 72 and 73; the same ids the town's repair reads).
+const stDurability, stMaxDurability = 72, 73
+
+// broken says whether item u has durability and it is at 0. Items without durability (max 0 or absent: indestructible,
+// stackables) and items whose stats cannot be read are never broken here.
+func (l *Leveler) broken(u d2.Unit) bool {
+	if l.e == nil || l.e.Read == nil || u.Item == nil {
+		return false
+	}
+	st, err := l.e.Read.UnitStats(u.Addr)
+	if err != nil || !st.Has(stMaxDurability) || st.Get(stMaxDurability) <= 0 {
+		return false
+	}
+	return st.Get(stDurability) <= 0
 }
 
 func (l *Leveler) baseCost(u d2.Unit) int {
