@@ -159,10 +159,12 @@ func render(d *ds1, ts *tileSet, o renderOpts) *coll {
 					seen[k] = true
 					c.usedKeys = append(c.usedKeys, k)
 				}
-				if len(vs) == 0 {
-					// No tile for the key (hidden marker walls such as style 49 with bit 31): nothing is placed, so
-					// it adds no collision (calib: drlg-dump's grids are open there).
+				if len(ts.byKey[k]) == 0 {
+					// No tile of its own: the game places the list's fallback (orientation 10 style 0 sequence 0,
+					// pickable), or nothing when the list has none. Missing counts these for the level type fit.
 					c.Missing[k] = true
+				}
+				if len(vs) == 0 {
 					continue
 				}
 				frames := o.animate && ts.byKey[k] != nil && ts.byKey[k][0].Animated
@@ -197,35 +199,6 @@ func render(d *ds1, ts *tileSet, o renderOpts) *coll {
 		}
 	}
 	return c
-}
-
-// levelArea drops a preset DS1's last tile column and row: the level is one tile smaller than its DS1 each way, the
-// extra row and column lie on the neighbouring level's first tile (V: drlg-dump's level size is the DS1 size minus one
-// for levels 26, 33, 102, 120, 121, 124 and 131; LvlPrest SizeX/SizeY say the same for the one-def maze levels). Arreat
-// Summit and Nihlathak's Temple hold a lone floor tile in that corner, which looked like an edge exit.
-func (c *coll) levelArea() *coll {
-	w, h := c.W-5, c.H-5
-	if w <= 0 || h <= 0 {
-		return c
-	}
-	o := *c
-	o.W, o.H = w, h
-	o.Worst, o.Best = make([]bool, w*h), make([]bool, w*h)
-	for y := 0; y < h; y++ {
-		copy(o.Worst[y*w:(y+1)*w], c.Worst[y*c.W:y*c.W+w])
-		copy(o.Best[y*w:(y+1)*w], c.Best[y*c.W:y*c.W+w])
-	}
-	in := func(ps []tilePos) []tilePos {
-		var out []tilePos
-		for _, p := range ps {
-			if p.X*5 < w && p.Y*5 < h {
-				out = append(out, p)
-			}
-		}
-		return out
-	}
-	o.Doors, o.Warps = in(c.Doors), in(c.Warps)
-	return &o
 }
 
 func sortedKeys(m map[tileKey]bool) []tileKey {

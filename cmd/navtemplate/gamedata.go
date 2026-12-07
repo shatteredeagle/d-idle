@@ -101,7 +101,14 @@ func (t *table) num(r []string, c string) int {
 type levelRow struct {
 	ID, Act, Type, Drlg int
 	Name                string
+	VisTo               []int // Vis slots with a level
+	WalkTo              []int // of those, Warp -1: the levels joined across the border (no warp tile)
 }
+
+// warpOnly reports a level whose Levels.txt links all go through warp tiles (Arreat Summit, Nihlathak's Temple, the
+// Kurast temples): its border has no exit, so an open run on a DS1 edge is not a target. A level with no Vis at all
+// (the towns: their links come from the act layout at run time) keeps its edge runs.
+func (r levelRow) warpOnly() bool { return len(r.VisTo) > 0 && len(r.WalkTo) == 0 }
 
 // prestRow is one LvlPrest def.
 type prestRow struct {
@@ -133,7 +140,18 @@ func loadTables(g *gameData) (*tables, error) {
 		if id == 0 {
 			continue
 		}
-		tb.levels[id] = levelRow{ID: id, Act: lv.num(r, "Act") + 1, Type: lv.num(r, "LevelType"), Drlg: lv.num(r, "DrlgType"), Name: lv.str(r, "Name")}
+		row := levelRow{ID: id, Act: lv.num(r, "Act") + 1, Type: lv.num(r, "LevelType"), Drlg: lv.num(r, "DrlgType"), Name: lv.str(r, "Name")}
+		for k := 0; k < 8; k++ {
+			to := lv.num(r, fmt.Sprintf("Vis%d", k))
+			if to <= 0 {
+				continue
+			}
+			row.VisTo = append(row.VisTo, to)
+			if strings.TrimSpace(lv.str(r, fmt.Sprintf("Warp%d", k))) == "-1" {
+				row.WalkTo = append(row.WalkTo, to)
+			}
+		}
+		tb.levels[id] = row
 	}
 	lp, err := g.table("LvlPrest")
 	if err != nil {
