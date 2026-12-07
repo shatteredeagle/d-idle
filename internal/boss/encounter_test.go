@@ -105,11 +105,13 @@ type duel struct {
 	trips       int
 	staged      bool
 	tuned       []int
+	scale       int         // game seconds per slice second (a lockstep lab runs the game faster than the wall slice); 0 = 1
+	stepHook    func() bool // asked after every step; true ends the slice (the fighter's staged yield)
 }
 
 func (d *duel) Attack(ctx context.Context, id uint32, slice time.Duration) error {
 	d.logf("attack %d", id)
-	for step := time.Duration(0); step < slice; step += 500 * time.Millisecond {
+	for step := time.Duration(0); step < slice*time.Duration(max(d.scale, 1)); step += 500 * time.Millisecond {
 		d.now = d.now.Add(500 * time.Millisecond)
 		d.acc += 500 * time.Millisecond
 		for _, m := range d.mons {
@@ -133,6 +135,10 @@ func (d *duel) Attack(ctx context.Context, id uint32, slice time.Duration) error
 		if d.life*100/d.max <= d.chickenAt {
 			d.logf("fighter-chicken")
 			return ErrChicken
+		}
+		if d.stepHook != nil && d.stepHook() {
+			d.logf("yield")
+			return nil
 		}
 	}
 	return nil
@@ -401,7 +407,7 @@ func TestOuterClearRetreatsThroughThePortal(t *testing.T) {
 }
 
 // Crowd line (card bossbehaviour): with five or more hostiles around the hero the row's retreat line rises (Paladin and unscoped
-// rows carry crowdN, crowdRetreatPct; the Sorceress row has none and keeps its own line), a lone boss does not count as a crowd.
+// rows carry crowdN, crowdRetreatPct; the Sorceress row since card sorcstandoff too), a lone boss does not count as a crowd.
 func TestCrowdRaisesTheRetreatLine(t *testing.T) {
 	for _, h := range []struct {
 		class     string
@@ -415,7 +421,8 @@ func TestCrowdRaisesTheRetreatLine(t *testing.T) {
 		{"paladin", true, 2, false, 60, false},
 		{"paladin", true, 0, true, 60, false}, // only her: the 45 line
 		{"paladin", true, 8, false, 40, true},
-		{"sorceress", false, 8, false, 60, false}, // her row has no crowd line
+		{"sorceress", false, 8, false, 60, true},  // card sorcstandoff: her row has the crowd line too
+		{"sorceress", false, 2, false, 60, false}, // no crowd: her own line of 40
 		{"sorceress", false, 8, false, 35, true},  // under her own line of 40
 	} {
 		d := newDuel(250, 20, 12, h.melee)
