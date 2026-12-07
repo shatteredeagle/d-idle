@@ -1,11 +1,13 @@
 package bot
 
 import (
+	"context"
 	"fmt"
 	"sort"
 	"strings"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/task"
 )
 
@@ -66,4 +68,38 @@ func (r *Runner) rewardLeftToPlayer(class int) (string, bool) {
 		return "", false
 	}
 	return fmt.Sprintf("the reward of %s waits for you; the bot does not claim it", strings.Join(qs, ", ")), true
+}
+
+// townChores runs the town chores and, when a reward the player was to claim has been paid in passing (the game pays it
+// on the first contact with the NPC, a heal included; owner decision 2026-12-07), emits one EvRewardPaid per quest so the
+// feed and the return card say so. The bot never talks the reward itself: it only notices that the held set shrank.
+func (r *Runner) townChores(ctx context.Context, plan ChorePlan) (ChoreReport, error) {
+	before := r.heldQuests()
+	rep, err := r.d.Town.Chores(ctx, plan)
+	if len(before) == 0 {
+		return rep, err
+	}
+	after := r.heldQuests()
+	var paid []string
+	for q := range before {
+		if !after[q] {
+			paid = append(paid, q)
+		}
+	}
+	sort.Strings(paid)
+	for _, q := range paid {
+		r.emit(goals.Event{Type: goals.EvRewardPaid, Quest: q, Message: execPlayerName[q]})
+	}
+	return rep, err
+}
+
+// heldQuests is rewardHeld as a set of quest ids.
+func (r *Runner) heldQuests() map[string]bool {
+	out := map[string]bool{}
+	for _, qs := range r.rewardHeld(r.latest()) {
+		for _, q := range qs {
+			out[q] = true
+		}
+	}
+	return out
 }

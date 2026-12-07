@@ -129,7 +129,7 @@ func (o farmOps) Chores(ctx context.Context) error {
 			return err
 		}
 	}
-	_, err := o.r.d.Town.Chores(ctx, o.r.fullChores("farm run"))
+	_, err := o.r.townChores(ctx, o.r.fullChores("farm run"))
 	return err
 }
 

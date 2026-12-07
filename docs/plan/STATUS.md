@@ -251,6 +251,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1a0944ab9 12-07 10:02 `Merge agent/rewardpaid: Merge branch 'main' into rewardpaid` (rewardpaid)
+- c4509fb33 12-07 10:01 `Merge branch 'main' into rewardpaid` (-)
 - f7defc67c 12-07 10:00 `Merge agent/questverbs: Merge branch 'main' into questverbs` (questverbs)
 - 343f05642 12-07 09:59 `Merge branch 'main' into questverbs` (-)
 - 28d3a323b 12-07 09:46 `Merge agent/act2earned: Merge branch 'main' into act2earned` (act2earned)
@@ -259,6 +261,4 @@
 - 1519754d0 12-07 08:09 `Merge agent/slgearfix: slgear: seed 2602 arm B was a kill (coordinator-cancelled later)` (slgearfix)
 - e33cadb89 12-07 08:06 `Merge agent/slgear2: slgear: earned A/B table for seeds 2600 to 2603` (slgear2)
 - ef114b675 12-07 07:38 `Merge agent/invdrinkfix: Merge branch 'main' into invdrinkfix` (invdrinkfix)
-- a36857798 12-07 07:37 `Merge branch 'main' into invdrinkfix` (-)
-- 75b126fc0 12-07 07:29 `Merge remote-tracking branch 'origin/main' into agent/invdrinkfix` (-)
 <!-- statusgen:end -->
