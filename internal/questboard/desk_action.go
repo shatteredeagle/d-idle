@@ -35,6 +35,11 @@ func chunkAction(st State, off *OfferView, run *Run, reason *ReasonView, paused 
 			return nil
 		}
 		return &ActionView{Verb: "try", Label: "Try anyway (risk)", Confirm: true, ConfirmLabel: "Really try?", Risk: TryRisk}
+	case AwaitingChoice:
+		if reason != nil && reason.Code == "confirming" {
+			return &ActionView{Verb: "choose", Label: "Applying...", Disabled: true, Why: "The reward is being spent"}
+		}
+		return &ActionView{Verb: "choose", Label: "Choose an item"}
 	case Awaiting:
 		switch {
 		case reason != nil && reason.Code == CodeHandInReady:
