@@ -232,6 +232,9 @@ type ChunkRow struct {
 	Action *ActionView `json:"action,omitempty"`
 	// WhyNot is the "Why not?" row: readiness word, floor, need, wake, last refusal; nil for a part that moves.
 	WhyNot *WhyNotView `json:"whyNot,omitempty"`
+	// Cooling says why the board does not start this part by itself now: it was parked and released, or the player
+	// stopped it (release.go). The player's Start still works; a scripted tapper leaves the row alone.
+	Cooling string `json:"cooling,omitempty"`
 }
 
 // RunView is the accepted chunk: running, awaiting the tap or parked.
@@ -422,6 +425,7 @@ func (d *Desk) build() View {
 	if d.cfg.Class != nil {
 		class = d.cfg.Class()
 	}
+	cooling := x.ReleaseHolds()
 	for _, qv := range status.Views {
 		q, qerr := d.b.Quest(qv.ID)
 		if qerr != nil {
@@ -447,6 +451,9 @@ func (d *Desk) build() View {
 				}
 			}
 			cr := ChunkRow{ID: cv.ID, Title: c.Title, State: cv.State, Readiness: cv.Reason, Why: why, Confirmed: cv.Confirmed}
+			if cv.State == Ready || cv.State == Available {
+				cr.Cooling = cooling[ChunkKey(qv.ID, cv.ID)]
+			}
 			cr.Auto, cr.WaitingFor = autoWord(row.Auto, row.AutoOK), ""
 			if cv.State == Ready {
 				cr.WaitingFor = waitingFor(row.Auto, row.AutoOK, cv.Reason)
@@ -479,6 +486,9 @@ func (d *Desk) build() View {
 					o.Why = d.title(status.Active.Quest) + " is paused and holds the board."
 					if r, ok := smRuns[ChunkKey(status.Active.Quest, status.Active.Chunk)]; ok {
 						o.Why += " " + x.ResumeNote(r)
+						if n, ok := x.ReleaseIn(r); ok {
+							o.Why += " " + releaseInText(n)
+						}
 					}
 				}
 				off = &o
@@ -726,7 +736,7 @@ func (d *Desk) awayCard(x *Exec) *AwayCard {
 		return nil
 	}
 	card := &AwayCard{Events: []AwayEvent{}}
-	for _, ev := range evs {
+	for i, ev := range evs {
 		t := d.title(ev.Quest)
 		a := AwayEvent{At: ev.At, Quest: ev.Quest, QuestTitle: t, Chunk: ev.Chunk}
 		switch ev.Kind {
@@ -738,6 +748,10 @@ func (d *Desk) awayCard(x *Exec) *AwayCard {
 			a.Kind, a.Text = "retried", t+" tried again by itself after a change ("+ev.Note+")"
 		case EvBossFailed:
 			a.Kind, a.Text = "bossFailed", t+" stays for you: "+ev.Note
+		case EvParkRelease:
+			a.Kind, a.Text = "released", releaseLine(d, ev, evs[i+1:])
+		case EvParkRetry:
+			a.Kind, a.Text = "retried", t+" tried again by itself after it was parked ("+ev.Note+")"
 		case EvAutoHandIn:
 			a.Kind, a.Text, a.Awarded = "handedIn", "Handed in "+t, ev.Awarded
 			if ev.Note != "" {

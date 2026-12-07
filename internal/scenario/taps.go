@@ -116,6 +116,9 @@ func (e *TapEngine) Poll(v questboard.View, at float64, press func(verb, quest, 
 			if a.Verb == "handin" && v.HandIn != nil || a.Verb == "start" && v.Running != nil {
 				continue
 			}
+			if a.Verb == "start" && c.Cooling != "" {
+				continue // the board let go of it after a park (or it was stopped): the other quests first, the board retries it
+			}
 			if a.Verb == "handin" {
 				e.handing = q.ID + "/" + c.ID
 			}

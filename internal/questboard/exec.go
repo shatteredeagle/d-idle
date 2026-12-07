@@ -397,6 +397,9 @@ func (e *Exec) AcceptRuns(quest, chunk string) ([]Ref, error) {
 	if err := e.acceptLocked(vs, plan, diff, quest, chunk, nil); err != nil {
 		return nil, err
 	}
+	if err := e.st.dropRelease(quest, chunk, Difficulties[diff]); err != nil { // the player's own Start: a fresh count
+		e.o.Log("quest board: release record not cleared", "chunk", ChunkKey(quest, chunk), "err", err)
+	}
 	if e.boardLegacy() {
 		return []Ref{{quest, chunk}}, nil
 	}
@@ -603,6 +606,9 @@ func (e *Exec) CancelRuns(quest, chunk string) ([]Ref, error) {
 	if !e.boardLegacy() {
 		e.lastChanged = nil
 		err := e.smCancel(q, c)
+		if err == nil && len(e.lastChanged) > 0 {
+			e.noteStop(quest, chunk) // the board does not start it again by itself before its back-off (release.go)
+		}
 		return e.lastChanged, err
 	}
 	deps := e.dependantsLocked(quest, chunk)
