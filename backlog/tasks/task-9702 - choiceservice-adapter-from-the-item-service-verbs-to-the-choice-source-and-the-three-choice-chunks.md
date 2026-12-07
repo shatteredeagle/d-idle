@@ -30,6 +30,7 @@ owns:
   - "internal/bot/questchoice_test.go"
   - "internal/bot/runner.go"
   - "cmd/d2bot/questwire.go"
+  - "cmd/d2bot/cain_test.go"
   - "data/questboard/act1.json"
   - "data/questboard/act5.json"
   - "data/alerts/rules.json"
