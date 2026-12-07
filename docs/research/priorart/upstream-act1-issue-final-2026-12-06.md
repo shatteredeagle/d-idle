@@ -1,6 +1,7 @@
 # Act 1 tracking issue for upstream, final text (DRAFT HOLD)
 
 > status: DRAFT HOLD, 2026-12-06, card `issuefinal`. NOT POSTED. Nothing was posted, commented or changed upstream; only read-only `gh api` GETs and a shallow clone of upstream main (8a946dd9d, 2026-12-06) were used. Posting needs the owner's separate go (ADR 0003 and its 2026-11-07 amendment). Supersedes the "Act 1" section of `upstream-issue-drafts-2026-12-06.md`. Docs only.
+> status 2026-12-07: still DRAFT HOLD, nothing posted. Re-run on upstream main `32caac449` (`docs/research/act1-refresh-upstream-main-2026-12-07.md`): Fetish 0 of 3,000 on three seeds (the old 14 and 16 were a replay-feed artifact, fixed upstream in the test by `70a2d11`; control reproduces them), Arach, Foul Crow Nest, Skeleton Mage, Vampire 0; mode rate and get-hit length 0 differ. No open Act 1 think row is left from this draft's three; the draft's value as an issue is now close to nil (recommend posting nothing for Act 1).
 > Tags: V (read or run by me this round, with address or file), S (secondary or earlier trace, not re-run), U (unverified). The fork docs branch `didle/fidelity-docs` is not on this box; the counts below come from `docs/research/act1-monster-fidelity-2026-12-04.md` and `act5-monster-fidelity-2026-12-06.md` in this repo (V read), so the chart file itself was not re-read (U).
 
 ## Result in one paragraph
