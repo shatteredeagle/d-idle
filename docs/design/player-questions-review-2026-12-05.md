@@ -1,6 +1,8 @@
 # Player questions review, 2026-12-05: should d.idle stop asking?
 
 > status: review for an owner decision (card questionsreview, TASK-2340). Read-only: no code, no decision data and no contract changed. Tree: `09c1ff589` (origin/main at the read). Tags: **V** read in this tree or run here (file given), **S** reasoned from what was read, **I** inferred from a log or a number, **U** unproven. Web sources are listed in section 9 and tagged W where used.
+>
+> status: owner decisions on the wireframe questions (2026-12-06) are in [ui-inspiration-decisions-2026-12-06](ui-inspiration-decisions-2026-12-06.md).
 
 ## 0. Summary in ten lines
 
