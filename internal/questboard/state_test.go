@@ -435,7 +435,7 @@ func TestActGateIsPerDifficulty(t *testing.T) {
 }
 
 // The Canyon of the Magi (Duriel's tombs) opens by the red portal that touching the Summoner's journal makes, so the Seven
-// Tombs wait for the Summoner (V lab 2026-11-23: no exit leads to the Canyon from any field; card qdmatrix).
+// Tombs follow the Summoner (soft since 2026-12-07, owner verdict; V lab 2026-11-23: no exit leads to the Canyon from any field; card qdmatrix).
 func TestSevenTombsWaitForTheSummoner(t *testing.T) {
 	b := mustBoard(t)
 	q, err := b.Quest("seven_tombs")
@@ -443,11 +443,16 @@ func TestSevenTombsWaitForTheSummoner(t *testing.T) {
 		t.Fatal(err)
 	}
 	var has bool
-	for _, r := range q.Requires {
+	for _, r := range q.SoftAfter {
 		has = has || r == "summoner"
 	}
 	if !has {
-		t.Fatalf("seven_tombs requires %v", q.Requires)
+		t.Fatalf("seven_tombs softAfter %v", q.SoftAfter)
+	}
+	for _, r := range q.Requires {
+		if r == "summoner" {
+			t.Fatalf("seven_tombs must not hard-require the Summoner (game gate is the Staff)")
+		}
 	}
 }
 

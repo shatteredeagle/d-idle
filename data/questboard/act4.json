@@ -268,7 +268,7 @@
     "meta": "U placeholder"
    },
    "requires": [
-    "izual"
+    "guardian"
    ],
    "boss": "diablo",
    "rewards": [
