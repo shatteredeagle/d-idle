@@ -11,7 +11,7 @@ FAIL (exit 1)
   3. a generated block is stale against its generator's own check: docs/INDEX.md (tools/cleanup/build_index.py --check),
      docs/plan/STATUS.md (tools/backlog/status.py status), docs/knobs.md (go test ./tools/knobdump). docs/BACKLOG.md has
      no check mode (lines are appended at merge, tools/sharedgen), so it is not compared. These blocks are rewritten by the
-     merge step, so on an agent/* branch the check is skipped (--generated yes forces it).
+     merge step, so the check runs on main (a push to main in CI) only; on agent/* branches and the merge preview (detached HEAD) it is skipped (--generated yes forces it).
 WARN (exit 0, listed)
   4. a data/darklaunch row of status dark or trial whose review_by is before today;
   5. a doc under docs/ (not docs/archive) with no inbound link or path mention, untouched for 30 days.
@@ -165,8 +165,9 @@ def check_links(d, allow, fails, inbound):
 
 
 def check_generated(root, d, mode, branch, fails, run_knobs):
-    if mode == "no" or (mode == "auto" and branch.startswith("agent/")):
-        return "skipped (branch %s: the merge step regenerates these)" % (branch or "?")
+    on_main = branch == "main" or (not branch and os.environ.get("GITHUB_REF_NAME") == "main")
+    if mode == "no" or (mode == "auto" and not on_main):
+        return "skipped (branch %s, not main: the merge step regenerates these)" % (branch or "detached")
     idx = os.path.join(root, "tools/cleanup/build_index.py")
     if os.path.exists(idx) and os.path.exists(os.path.join(root, "docs/INDEX.md")):
         r = subprocess.run([sys.executable, "-I", idx, "--check"], cwd=root, capture_output=True, text=True)
