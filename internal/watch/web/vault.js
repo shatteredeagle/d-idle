@@ -30,7 +30,8 @@ export function edgeStep(y, h) {
   return 0;
 }
 
-const fmt = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : ''));
+const plain = (s) => String(s == null ? '' : s).replace(/\bEther\b(?!eal)/g, 'Vault points'); // the account wallet is called Ether by the server; the page says Vault points
+const fmt = (s, o) => plain(String(s || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : '')));
 
 export function mountVault(d) {
   const doc = d.doc || document, T = d.texts, now = d.now || Date.now, win = d.win || (typeof window !== 'undefined' ? window : null);
@@ -51,7 +52,7 @@ export function mountVault(d) {
     if (!p) { p = el('p', 'd-why'); p.id = 'vt-why-' + (b.dataset.key || whys.size); p.hidden = true; host.appendChild(p); whys.set(b, p); }
     const off = b.disabled || b.getAttribute('aria-disabled') === 'true';
     const t = off ? (text || T.whyNone) : '';
-    p.textContent = t && name ? name + ': ' + t : t; p.hidden = !t;
+    p.textContent = plain(t && name ? name + ': ' + t : t); p.hidden = !t;
     if (t) b.setAttribute('aria-describedby', p.id); else b.removeAttribute('aria-describedby');
     b.removeAttribute('title');
   }
@@ -64,7 +65,7 @@ export function mountVault(d) {
 
   // ---- header: title, capacity meter, the placeholder Upgrade ----
   const head = el('header', 'vt-head');
-  const h1 = el('h1', '', T.title);
+  const h1 = el('h1', '', T.headTitle || T.title);
   const heroName = el('span', 'vt-hero');
   const meterBox = el('div', 'vt-capacity');
   const meterLabel = el('span', 'd-sr-only', T.capacity); meterLabel.id = 'vt-meter-label';
@@ -204,7 +205,7 @@ export function mountVault(d) {
   sheetWrap.appendChild(sheetCard);
 
   // quick filter chips: one tap for a slot (card mobilequests). A chip is the Type filter with a name and a count; the slot list is data (vault.json "slots").
-  const slotRow = el('div', 'vt-slots'); slotRow.setAttribute('role', 'group'); slotRow.dataset.hscroll = ''; // a row that scrolls sideways on purpose (the slot chips)
+  const slotRow = el('div', 'vt-slots'); slotRow.setAttribute('role', 'group'); // the slot chips wrap (card uivault2)
    slotRow.setAttribute('aria-label', T.slotsLabel || ''); slotRow.hidden = !(T.slots && T.slots.length);
   // The slot is NOT remembered between loads (user decision 2026-11-30): a stored slot silently dimmed the whole vault on a phone.
   function pickSlot(id) { S.f.type = id; changed(); }
@@ -243,6 +244,9 @@ export function mountVault(d) {
   const floatG = el('div', 'vt-float'); floatG.hidden = true; floatG.setAttribute('aria-hidden', 'true'); // follows the pointer during a drag
   page.append(head, legend, banner, tabBar, tools, fbar, identWhys, saChip, filters, bar, body, floatG);
   root.replaceChildren ? root.replaceChildren(page, sheetWrap) : (root.appendChild(page), root.appendChild(sheetWrap));
+  // Server lines still say Ether: one sweep keeps every word on the page plain.
+  const sweep = (n) => { const w = doc.createTreeWalker(n, 4); let t, x; while ((t = w.nextNode())) if ((x = plain(t.nodeValue)) !== t.nodeValue) t.nodeValue = x; };
+  if (win && win.MutationObserver && doc.createTreeWalker) new win.MutationObserver(() => { sweep(page); sweep(sheetWrap); }).observe(root, { childList: true, subtree: true, characterData: true });
 
   // ---- loading ----
   const tabParam = () => (S.tab && S.tab !== TAB_ALL ? S.tab : '');
@@ -354,7 +358,8 @@ export function mountVault(d) {
 
   function drawHead() {
     const v = S.view, c = v && v.capacity;
-    heroName.textContent = v && v.hero ? v.hero : '';
+    const kept = v && v.capacity ? v.capacity.count : 0, tv0 = v && v.tabs ? tabsView() : null, tabsN = tv0 ? tv0.tabs.length : 0;
+    heroName.textContent = v ? [fmt(tabsN ? T.keptCount : T.keptCountNoTabs, { n: kept, t: tabsN })].filter(Boolean).join(', ') : '';
     const cv = capacityView(c, T, v);
     meter.dataset.level = cv.level;
     meter.setAttribute('aria-valuemax', String(cv.max)); meter.setAttribute('aria-valuenow', String(cv.now)); meter.setAttribute('aria-valuetext', cv.text);
@@ -373,16 +378,18 @@ export function mountVault(d) {
   // without the wallet (loot.vault 0) the old placeholder stands, with the server's reason.
   function drawEther(v) {
     const e = S.eth && S.eth.enabled ? S.eth : null, u = v && v.upgrade;
-    wallet.hidden = !e; wallet.textContent = e ? e.chip : '';
-    wallet.setAttribute('aria-label', e ? fmt(T.walletLabel, { chip: e.chip }) : '');
+    wallet.hidden = !e; wallet.textContent = e ? plain(e.chip) : '';
+    wallet.setAttribute('aria-label', e ? fmt(T.walletLabel, { chip: plain(e.chip) }) : '');
     if (!e) {
+      upgrade.hidden = true; upgradeWhy.hidden = true; // no wallet: nothing the player can do here
       if (u && u.next) upgrade.textContent = fmt(T.upgradeFor, { add: u.next.add, price: u.next.price, cur: u.currency });
       else upgrade.textContent = u && !u.next && v.capacity.capacity ? T.upgradeMax : T.upgrade;
       upgrade.setAttribute('aria-disabled', 'true');
-      upgradeWhy.textContent = u && u.reason ? u.reason : T.upgradeWhy;
+      upgradeWhy.textContent = plain(u && u.reason ? u.reason : T.upgradeWhy);
       downgrade.hidden = true; downWhy.textContent = '';
       return;
     }
+    upgrade.hidden = false; upgradeWhy.hidden = false;
     const n = e.next;
     if (n) {
       upgrade.textContent = fmt(T.upgradeFor, { add: n.add, price: n.price, cur: e.currency });
@@ -531,7 +538,7 @@ export function mountVault(d) {
     const mk = S.view && S.view.marked;
     const ia = identifyAllPlan(a && a.reveal, T);
     identB.hidden = !ia.show || ro;
-    if (ia.show) { identB.textContent = ia.label; identB.disabled = ia.off; why(identB, ia.why, identWhys, T.identAllName); }
+    if (ia.show) { identB.textContent = ia.label; identB.disabled = ia.off; why(identB, ia.why, identWhys); }
     S.ro = ro; drawSellAll();
     markChip.hidden = !mk || ro;
     if (mk) markChip.textContent = fmt(T.markedChip, { n: mk.n });

@@ -211,7 +211,7 @@ ok('bar: a finished or cancelled order ends the chain and cannot be cancelled', 
 ok('bar: Ether and free words', () => {
   const r = rev(); r.bar.options = [opt('free', { count: 1, ids: ['a'] }), opt('ether', { cost: 29, count: 29 })]; r.bar.default = 'free';
   assert.equal(L.revealBarModel(r, '', RT).go, 'Identify 1 item');
-  assert.equal(L.revealBarModel(r, 'ether', RT).go, 'Identify 29 with 29 Ether');
+  assert.equal(L.revealBarModel(r, 'ether', RT).go, 'Identify 29 with 29 Vault points');
 });
 
 ok('equipPlan: ring gets left, right and auto; other items one button; states', () => {
