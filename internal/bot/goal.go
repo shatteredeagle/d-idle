@@ -1490,6 +1490,9 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 		r.touchWaypointHere(ctx)
 		next := path[1]
 		if err := r.d.Mover.ExitTo(ctx, next); err != nil {
+			if errors.Is(err, nav.ErrArrivedElsewhere) && ctx.Err() == nil {
+				continue // the crossing ended on another level (nav logged why): plan again from the level the hero is on
+			}
 			if r.farSideToTown(ctx, cur, next, err, &farSideTried) {
 				continue
 			}
