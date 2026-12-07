@@ -191,7 +191,13 @@ func loadTables(g *gameData) (*tables, error) {
 	return tb, nil
 }
 
-// dt1Files is the DT1 list a def loads: the level type's files selected by the def's Dt1Mask (bit i = File i+1).
+// alwaysDT1 are the files the game appends to every room's DT1 list after the masked ones (V: the d2d fork's
+// room_dt1_list, FUN_0066f240). Their tiles matter where a key has no tile in the level's own files: the fallback
+// pick, orientation 10 style 0 sequence 0, then comes from the first list file that has one.
+var alwaysDT1 = []string{"Act1/Outdoors/Blank.dt1", "Act1/Barracks/InvisWal.dt1", "Act1/Barracks/Warp.dt1"}
+
+// dt1Files is the DT1 list a def loads: the level type's files selected by the def's Dt1Mask (bit i = File i+1),
+// then the three files every room lists.
 func (tb *tables) dt1Files(levelType, mask int) []string {
 	var out []string
 	for i, f := range tb.types[levelType] {
@@ -199,5 +205,5 @@ func (tb *tables) dt1Files(levelType, mask int) []string {
 			out = append(out, f)
 		}
 	}
-	return out
+	return append(out, alwaysDT1...)
 }

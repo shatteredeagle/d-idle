@@ -29,7 +29,9 @@ func newTileSet(g *gameData, cache map[string][]dt1Tile, files []string) (*tileS
 			}
 			cache[f] = tl
 		}
-		for i := range tl {
+		// Each file's tiles in reverse file order (the game's hash bucket lists are built by inserting at the front; V:
+		// the d2d fork's tile_candidates, FUN_00604ae0): the first candidate is the one a key without rarity places.
+		for i := len(tl) - 1; i >= 0; i-- {
 			k := tl[i].Key
 			if len(ts.byKey[k]) < 40 {
 				ts.byKey[k] = append(ts.byKey[k], &tl[i])
@@ -195,6 +197,35 @@ func render(d *ds1, ts *tileSet, o renderOpts) *coll {
 		}
 	}
 	return c
+}
+
+// levelArea drops a preset DS1's last tile column and row: the level is one tile smaller than its DS1 each way, the
+// extra row and column lie on the neighbouring level's first tile (V: drlg-dump's level size is the DS1 size minus one
+// for levels 26, 33, 102, 120, 121, 124 and 131; LvlPrest SizeX/SizeY say the same for the one-def maze levels). Arreat
+// Summit and Nihlathak's Temple hold a lone floor tile in that corner, which looked like an edge exit.
+func (c *coll) levelArea() *coll {
+	w, h := c.W-5, c.H-5
+	if w <= 0 || h <= 0 {
+		return c
+	}
+	o := *c
+	o.W, o.H = w, h
+	o.Worst, o.Best = make([]bool, w*h), make([]bool, w*h)
+	for y := 0; y < h; y++ {
+		copy(o.Worst[y*w:(y+1)*w], c.Worst[y*c.W:y*c.W+w])
+		copy(o.Best[y*w:(y+1)*w], c.Best[y*c.W:y*c.W+w])
+	}
+	in := func(ps []tilePos) []tilePos {
+		var out []tilePos
+		for _, p := range ps {
+			if p.X*5 < w && p.Y*5 < h {
+				out = append(out, p)
+			}
+		}
+		return out
+	}
+	o.Doors, o.Warps = in(c.Doors), in(c.Warps)
+	return &o
 }
 
 func sortedKeys(m map[tileKey]bool) []tileKey {

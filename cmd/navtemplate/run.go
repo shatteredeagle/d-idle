@@ -545,6 +545,7 @@ func walkPreset(l *lib, sum *summary, lv levelRow, p *prestRow, row, suffix stri
 		if err != nil {
 			res.Reason, res.Detail = "unreadable", err.Error()
 		} else {
+			c = c.levelArea()
 			ts := presetTargets(c)
 			res.Targets = len(ts)
 			res.Reason, res.Detail = classify(c, ts, true)
