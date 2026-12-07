@@ -1955,85 +1955,85 @@ build-primary-blizzard.json clvl 23: attack Charged Bolt; buffs [Frozen Armor]; 
 build-primary-blizzard.json clvl 24: attack Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 25: attack Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 26: attack Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 27: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 28: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 29: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 27: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 28: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 29: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 2: attack Charged Bolt; buffs ; auras 
-build-primary-blizzard.json clvl 30: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 31: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 32: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 33: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 34: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 35: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 36: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 37: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 38: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 39: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 30: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 31: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 32: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 33: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 34: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 35: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 36: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 37: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 38: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 39: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 3: attack Charged Bolt; buffs ; auras 
-build-primary-blizzard.json clvl 40: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 41: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 42: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 43: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 44: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 45: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 46: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 47: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 48: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 49: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 40: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 41: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 42: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 43: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 44: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 45: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 46: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 47: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 48: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 49: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 4: attack Charged Bolt; buffs ; auras 
-build-primary-blizzard.json clvl 50: attack Blizzard|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 51: attack Blizzard|Glacial Spike|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 52: attack Blizzard|Glacial Spike|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 53: attack Blizzard|Glacial Spike|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 54: attack Blizzard|Glacial Spike|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 55: attack Blizzard|Glacial Spike|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 56: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 57: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 58: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 59: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 50: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 51: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 52: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 53: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 54: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 55: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 56: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 57: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 58: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 59: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 5: attack Charged Bolt; buffs ; auras 
-build-primary-blizzard.json clvl 60: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 61: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 62: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 63: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 64: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 65: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 66: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 67: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 68: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 69: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 60: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 61: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 62: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 63: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 64: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 65: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 66: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 67: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 68: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 69: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 6: attack Charged Bolt; buffs ; auras 
-build-primary-blizzard.json clvl 70: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 71: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 72: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 73: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 74: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 75: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 76: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 77: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 78: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 79: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 70: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 71: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 72: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 73: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 74: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 75: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 76: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 77: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 78: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 79: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 7: attack Charged Bolt; buffs ; auras 
-build-primary-blizzard.json clvl 80: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 81: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 82: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 83: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 84: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 85: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 86: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 87: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 88: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 89: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 80: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 81: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 82: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 83: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 84: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 85: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 86: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 87: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 88: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 89: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 8: attack Charged Bolt; buffs ; auras 
-build-primary-blizzard.json clvl 90: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 91: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 92: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 93: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 94: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 95: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 96: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 97: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
-build-primary-blizzard.json clvl 98: attack Blizzard|Glacial Spike|Ice Blast|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 90: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 91: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 92: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 93: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 94: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 95: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 96: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 97: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
+build-primary-blizzard.json clvl 98: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 99: attack Blizzard|Glacial Spike|Ice Blast|Ice Bolt|Charged Bolt; buffs [Frozen Armor]; auras 
 build-primary-blizzard.json clvl 9: attack Charged Bolt; buffs ; auras 
 build-sololeveling_amazon_javazon.json clvl 10: attack Jab|Attack; buffs ; auras 

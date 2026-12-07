@@ -644,7 +644,12 @@
     },
     {
      "skill": "Raise Skeleton",
-     "points": 2,
+     "points": 1,
+     "quest": "izual"
+    },
+    {
+     "skill": "Skeleton Mastery",
+     "points": 1,
      "quest": "izual"
     }
    ]
@@ -677,7 +682,7 @@
    "energy": 1,
    "skills": [
     {
-     "skill": "Skeleton Mastery",
+     "skill": "Raise Skeletal Mage",
      "points": 1
     }
    ]
@@ -699,7 +704,7 @@
    "energy": 1,
    "skills": [
     {
-     "skill": "Raise Skeletal Mage",
+     "skill": "Revive",
      "points": 1
     }
    ]
@@ -718,13 +723,7 @@
   {
    "clvl": 63,
    "vitality": 4,
-   "energy": 1,
-   "skills": [
-    {
-     "skill": "Revive",
-     "points": 1
-    }
-   ]
+   "energy": 1
   },
   {
    "clvl": 64,

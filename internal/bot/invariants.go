@@ -52,6 +52,7 @@ var invRows = []invRow{
 	{Name: "aura-off", Secs: 10, Why: "in the field with an aura skill learned and the state line reading no active aura (aura=0) for Secs; only where the backend reports the aura (d2d)"},
 	{Name: "summon-missing", Secs: 10, Why: "in the field with hostiles near, a summon skill learned and its mana in hand, and the state line reading no own minion (pets=0) for Secs; only where the backend reports the count (d2d); soft: the count rule is unverified live"},
 	{Name: "no-combat-profile", Hard: true, GapSec: 300, Why: "the fighter has no combat profile for the hero's class and build (Fighter.ProfileErr): it refuses to fight instead of using another class's profile and the runner parks the hero in town; hard, so a deploy or flip that loses a profile does not pass its watch"},
+	{Name: "build-drift", Hard: true, GapSec: 600, Why: "the hero's base skill or stat points are not the first points of its build table (BUILDDRIFT, owner direction 2026-12-07: only a skill's required level and prerequisites decide when a point goes in, item +skills never; a point the next row cannot take yet is held, and held points are not drift). Checked after every level-up and spend; the detail names the table and the first divergence (leveler.Build.Drift)"},
 	{Name: "economy-stall", Secs: 7200, Count: 100, Why: "gold in purse and stash under Count for Secs while kills continue"},
 	// The absence watchdog (card whymvp1, docs/research/bot-troubleshooting-tools-2026-12-04.md): a defect that leaves no line.
 	{Name: "boss-gate-unevaluated", Secs: 1800, GapSec: 1800, Why: "a boss quest the board starts by itself reads ready (a safe word, an act at or under the hero's, not done) and no act gate evaluation of it ran for Secs (the board is not being asked)"},
@@ -167,6 +168,7 @@ type invMon struct {
 	summonSince           time.Time
 	xpAt                  time.Time
 	lastXP                uint32
+	driftKey              string // clvl and unspent points of the last build-drift check
 	modeKey               string
 	modeSince             time.Time
 	modeProg              string
@@ -294,6 +296,23 @@ func (m *invMon) noteNoProfile(what string) {
 	m.mu.Lock()
 	m.pending = append(m.pending, invHit{"no-combat-profile", what})
 	m.mu.Unlock()
+}
+
+// checkDrift runs drift once per new key (clvl and unspent points: a level-up or a spend) and records a non-empty
+// result as a build-drift hit.
+func (m *invMon) checkDrift(key string, drift func() string) {
+	m.mu.Lock()
+	if key == m.driftKey {
+		m.mu.Unlock()
+		return
+	}
+	m.driftKey = key
+	m.mu.Unlock()
+	if d := drift(); d != "" {
+		m.mu.Lock()
+		m.pending = append(m.pending, invHit{"build-drift", d})
+		m.mu.Unlock()
+	}
 }
 
 // noteStarved records that the arbiter left one source's proposal unserved for too long (soft row arbiter-starved).
@@ -578,6 +597,9 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 	if err := r.profileErr(p); err != nil {
 		r.inv.noteNoProfile(err.Error())
 	}
+	if dl, ok := r.d.Leveler.(driftReader); ok {
+		r.inv.checkDrift(fmt.Sprintf("%d/%d/%d", p.Level, p.SkillPoints, p.StatPoints), func() string { return dl.Drift(p) })
+	}
 	for _, h := range r.inv.tick(f) {
 		r.e.Log.Warn("invariant "+h.Name, "detail", h.Detail)
 		if r.d.OnInvariant != nil {
@@ -585,6 +607,12 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 		}
 		r.noteMonitorIncident(snap, h)
 	}
+}
+
+// driftReader is the leveler's build-drift check (leveler.Leveler.Drift): "" when the hero's base points are the
+// first points of its table.
+type driftReader interface {
+	Drift(p *d2.Player) string
 }
 
 func (m *invMon) wasInTown() bool {
