@@ -249,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ffc223b0f 12-07 01:18 `Merge agent/sevenfix: sevenfix: restore seven_tombs requires summoner (V lab 2026-11-23)` (sevenfix)
 - bbcf4dd79 12-07 01:03 `Merge agent/questgatefix: questgatefix: board gates match the game (rite_of_passage, terrors_end, seven_tombs)` (questgatefix)
 - 9a1cfddde 12-07 00:51 `Merge agent/questgates: Merge branch 'main' into questgates` (questgates)
 - 71b6dba26 12-07 00:48 `Merge branch 'main' into questgates` (-)
@@ -258,5 +259,4 @@
 - 42dd0a399 12-06 22:37 `Merge branch 'main' into parkletgo` (-)
 - e1314bed3 12-06 22:11 `Merge agent/parkedhead: parkedhead: card, TapRetryMin doc` (parkedhead)
 - 2f11a3d52 12-06 21:49 `Merge agent/forkrebasefix: forkrebasefix: fork rebase status 2026-12-06 (three failing fork tests: causes, fixes, private fork commit)` (forkrebasefix)
-- 210999a75 12-06 21:16 `Merge agent/issuefinal: Merge branch 'main' into issuefinal` (issuefinal)
 <!-- statusgen:end -->
