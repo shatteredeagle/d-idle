@@ -62,15 +62,15 @@ func All() map[string]*Script {
 // stands in Sewers 3 and raises undead. The Book of Skill is a quest item and always taken. The Horadric Scroll chest
 // in the same room is opened by the quest handler, not here.
 func radament() *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: NameRadament, Act: 2, WP: AreaSewers2, Route: []int{AreaSewers3}, Arena: AreaSewers3,
 		Match:    Match{Class: ClassRadament, UniqueNo: uniqueNoRadament, Name: NameRadament},
 		Anchor:   Anchor{Boss: true},
 		Hazards:  []Hazard{NoPotionLowLife(30), RaisedAdds(5, 12, 10*time.Second)},
 		MinLevel: [3]int{16, 45, 70}, // Normal 16 is his monster level (V monstats), the rest follows the Summoner's spacing (U)
-		Timeout:  8 * time.Minute, EscapePct: 25, DrinkPct: 45, PostKillWait: 2 * time.Second,
+		Timeout:  8 * time.Minute, PostKillWait: 2 * time.Second,
 		Loot: LootSpec{Radius: 25, Quest: []string{"Book of Skill"}, Kinds: []string{"any"}},
-	}
+	})
 }
 
 // The Summoner: the Arcane Sanctuary is a maze of arms over a void; the waypoint is the arrival point and the
@@ -78,7 +78,7 @@ func radament() *Script {
 // (V: 129..172), so the run is mostly about reaching him: Teleport makes it short, walking needs the Explore budget.
 // The red portal to the Canyon appears when the journal is touched, which the quest handler does.
 func summoner() *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: NameSummoner, Act: 2, WP: AreaArcane, Arena: AreaArcane,
 		Match: Match{Class: ClassSummoner, UniqueNo: -1, Name: NameSummoner, ClassOnly: true},
 		Anchor: Anchor{
@@ -87,9 +87,9 @@ func summoner() *Script {
 		},
 		Hazards:  []Hazard{NoPotionLowLife(30), RaisedAdds(6, 12, 10*time.Second)},
 		MinLevel: [3]int{24, 50, 70}, // catalog.md boss.summoner
-		Timeout:  12 * time.Minute, EscapePct: 25, DrinkPct: 45, PostKillWait: 2 * time.Second,
+		Timeout:  12 * time.Minute, PostKillWait: 2 * time.Second,
 		Loot: LootSpec{Radius: 25, Kinds: []string{"any"}},
-	}
+	})
 }
 
 // Duriel: Duriel's Lair (area 73). The lair is entered through the tomb after the Staff is placed, so the script
@@ -100,7 +100,7 @@ func summoner() *Script {
 // (S): cold damage and slow while close, so the script steps away when hurt and kites between two relative points.
 // Normal stats V: 4757 life, cold resist 50, level 22; floor 24 from runs.json.
 func duriel() *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: NameDuriel, Act: 2, Arena: AreaDurielsLair,
 		Match:  Match{Class: ClassDuriel, UniqueNo: -1, Name: NameDuriel},
 		Anchor: Anchor{Boss: true},
@@ -111,9 +111,9 @@ func duriel() *Script {
 		Kite:     &Kite{Range: 8, Every: 2 * time.Second, Away: 12},
 		Hazards:  []Hazard{NoPotionLowLife(35), ColdAura(7, 12, 55), RaisedAdds(4, 10, 8*time.Second)},
 		MinLevel: [3]int{24, 50, 70},
-		Timeout:  15 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50, PostKillWait: 3 * time.Second,
+		Timeout:  15 * time.Minute, PostKillWait: 3 * time.Second,
 		Loot: LootSpec{Radius: 30, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
-	}
+	})
 }
 
 // ColdAura steps away from the boss while it stands within near subtiles and life is under pct: Duriel's Holy Freeze
