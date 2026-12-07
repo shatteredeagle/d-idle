@@ -37,7 +37,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 418 | 128 | 13 | 11 | 165 | 0 | 101 | 31% | 2026-12-07 | 223 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| (none) no milestone | 419 | 128 | 13 | 11 | 166 | 0 | 101 | 31% | 2026-12-07 | 223 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
 | m-24 Research and reviews | 68 | 59 | 0 | 0 | 4 | 0 | 4 | 87% | 2026-12-07 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-8 Fork and upstream sync | 17 | 15 | 1 | 0 | 1 | 0 | 0 | 88% | 2026-12-06 | 0 | TASK-4610 forkrebasefix |
 | m-10 Backlog and merge tooling | 31 | 25 | 0 | 0 | 5 | 0 | 1 | 81% | 2026-12-06 | 0 | TASK-2463 cardfixdup |
