@@ -214,6 +214,15 @@ func (g *bossGame) Presets(ctx context.Context) ([]boss.Preset, error) {
 	return out, nil
 }
 
+// clock is the env's clock for gclock.ClockTimeout (the lockstep lab clock steps game time; nil and wall clocks fall back
+// to the scaled wall deadline).
+func (g *bossGame) clock() any {
+	if g.e == nil {
+		return nil
+	}
+	return g.e.Clock
+}
+
 // ---- Actions ----
 
 type bossActs struct{ g *bossGame }
@@ -231,7 +240,7 @@ func (a bossActs) GoTo(ctx context.Context, p boss.Pt) error {
 // Explore reveals the level for at most budget and stops as soon as stop() is true. Nothing left to explore and the
 // budget running out are both a normal end.
 func (a bossActs) Explore(ctx context.Context, budget time.Duration, stop func() bool) error {
-	ectx, cancel := gclock.WithTimeout(ctx, budget)
+	ectx, cancel := gclock.ClockTimeout(ctx, a.g.clock(), budget)
 	defer cancel()
 	err := a.g.nv.Explore(ectx, stop)
 	if errors.Is(err, nav.ErrExplored) || ctx.Err() == nil && errors.Is(err, context.DeadlineExceeded) {
@@ -240,9 +249,11 @@ func (a bossActs) Explore(ctx context.Context, budget time.Duration, stop func()
 	return err
 }
 
-// Attack is Fighter.Kill for one slice. Combat's escapes become the package's errors; the slice ending is not one.
+// Attack is Fighter.Kill for one slice. Combat's escapes become the package's errors; the slice ending is not one. The slice is
+// game time (gclock.ClockTimeout): the runner reads its retreat, drink and hazard lines between slices, so a wall slice under
+// the lockstep lab clock spaced those checks about ten game seconds apart (card gameclock).
 func (a bossActs) Attack(ctx context.Context, id uint32, slice time.Duration) error {
-	sctx, cancel := gclock.WithTimeout(ctx, slice)
+	sctx, cancel := gclock.ClockTimeout(ctx, a.g.clock(), slice)
 	defer cancel()
 	// V live (i2, Combi, 2026-10-29): pinned in the escort crowd, combat's kite and missile dodge moved nowhere for 10 minutes
 	// and never cast (Countess stayed at 75%); with both off she died in 10 s. See unpinned.
@@ -280,7 +291,7 @@ func mapKillErr(parent, slice context.Context, err error) error {
 	case slice.Err() != nil && (errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled)):
 		return nil // the slice ran out: the script polls and attacks again
 	}
-	// A fight that failed for its own reason is an error even when the slice ended meanwhile: the slice is wall time, and a
+	// A fight that failed for its own reason is an error even when the slice ended meanwhile: the slice was wall time, and a
 	// lockstep run that fails each approach in almost no game time never counted a failed attack (V lab night 2026-11-28,
 	// drill.act2.summoner.stepexec: 251 failed approaches, fail counter 0, ended by the runner watchdog).
 	return err
@@ -288,7 +299,7 @@ func mapKillErr(parent, slice context.Context, err error) error {
 
 func (a bossActs) ClearAround(ctx context.Context, p boss.Pt, radius int, budget time.Duration) error {
 	origin := input.Point{X: p.X, Y: p.Y}
-	sctx, cancel := gclock.WithTimeout(ctx, budget)
+	sctx, cancel := gclock.ClockTimeout(ctx, a.g.clock(), budget)
 	defer cancel()
 	_, err := a.g.f.Clear(sctx, combat.ClearOpts{Radius: radius, Origin: &origin, Timeout: budget})
 	return mapKillErr(ctx, sctx, err)
