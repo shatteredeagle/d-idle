@@ -155,6 +155,7 @@
     "paladin_hammerdin_endgame90"
    ],
    "identity": "The magic-hammer Paladin.",
+   "playStyle": "Fights up close with hammers that circle the hero.",
    "summary": "Blessed Hammer from level 18 with Holy Shield and cheap gear. Slow early, then the sturdiest unattended caster. Hammers miss in corridors and drink mana.",
    "pros": [
     "Almost nothing resists its damage",
@@ -242,6 +243,7 @@
     "paladin_hammerdin_zeal_endgame90"
    ],
    "identity": "Melee Paladin that holds Zeal with cheap auras.",
+   "playStyle": "Fights in melee and keeps swinging.",
    "summary": "Zeal with Might or Holy Fire levels steadily and needs little mana. A bridge to hammers, weak if kept past them.",
    "pros": [
     "Steady early levels",
@@ -316,6 +318,7 @@
     "sorceress_blizzard_endgame90"
    ],
    "identity": "Teleporting cold caster.",
+   "playStyle": "Fights from range and teleports between packs.",
    "summary": "Ground cold from range with Teleport. The classic Baal and Hell runner. Thin life, cold-immune packs must be skipped, and the bot cannot swap element.",
    "pros": [
     "Kills at range and slows",
@@ -397,6 +400,7 @@
     "sorceress_fire_normal30"
    ],
    "identity": "Fire caster, simple and strong early.",
+   "playStyle": "Fights from range with fire spells.",
    "summary": "Fire Bolt then Fire Ball is the simplest strong early caster. Fire immunes in Nightmare and Hell cut farming. Experimental in the bot today.",
    "pros": [
     "Strong and simple early",
@@ -465,6 +469,7 @@
     "fallback-lightning-v3"
    ],
    "identity": "Chain Lightning caster.",
+   "playStyle": "Fights from range and clears packs fast.",
    "summary": "The highest clear speed when it works, with uneven damage and the biggest mana bill. The fighter cannot use its attacks well yet.",
    "pros": [
     "Fastest clear",
@@ -544,6 +549,7 @@
     "necromancer_summoner_sme"
    ],
    "identity": "Army caster with skeletons and mages.",
+   "playStyle": "Lets an army of minions do the fighting.",
    "summary": "Minions take the hits, so the hero rarely dies in Normal. Slow on bosses at clvl 25 to 35 and the army needs upkeep in every area.",
    "pros": [
     "Minions take the hits",
@@ -630,6 +636,7 @@
     "necromancer_leveling_normal30"
    ],
    "identity": "Ranged bone caster.",
+   "playStyle": "Fights from range with bone spells.",
    "summary": "Teeth and Bone Spear from range, magic damage and a cheap start. Corpse Explosion needs a corpse and aim, and there is no tank.",
    "pros": [
     "Works early with Teeth and Bone Spear",
@@ -696,6 +703,7 @@
     "necromancer_poison_nova_sme"
    ],
    "identity": "Poison caster, no aim needed.",
+   "playStyle": "Fights from range with a poison cloud around the hero.",
    "summary": "Flat 20 mana and strong on packs from clvl 36 to 40. Poison immunes hurt and life is thin (about 320 at clvl 30). Experimental.",
    "pros": [
     "No aim needed",
@@ -767,6 +775,7 @@
     "amazon_multishot_endgame90"
    ],
    "identity": "Exploding Arrow then Multishot archer.",
+   "playStyle": "Fights from range with a bow.",
    "summary": "Strong from range with a merc. Arrows and quiver need upkeep and the Multishot endgame needs real gear. Second-pass rating, lower confidence.",
    "pros": [
     "Range",
@@ -839,6 +848,7 @@
     "amazon_javelin_normal30"
    ],
    "identity": "Poison Javelin and Lightning Fury thrower.",
+   "playStyle": "Throws javelins from a short distance.",
    "summary": "A great Normal leveler that needs good javelins. Lightning immunes cut it late. Second-pass rating, lower confidence.",
    "pros": [
     "Strong early",
@@ -906,6 +916,7 @@
     "assassin_sentry_endgame90"
    ],
    "identity": "Trap layer with Wake of Fire and sentries.",
+   "playStyle": "Lays traps and lets them do the damage.",
    "summary": "Sentries do the damage but need placement and aim, so the bot must lay traps well. Second-pass rating, lower confidence.",
    "pros": [
     "Strong damage",
@@ -979,6 +990,7 @@
     "barbarian_frenzy_guide"
    ],
    "identity": "Tanky melee fighter with Frenzy.",
+   "playStyle": "Fights in melee and takes hits.",
    "summary": "No mana problem and plenty of life, but it needs gear and a merc. Second-pass rating, lower confidence.",
    "pros": [
     "Tanky",
@@ -1050,6 +1062,7 @@
     "barbarian_warcry_endgame90"
    ],
    "identity": "Endgame stun and area damage.",
+   "playStyle": "Stuns nearby enemies and hits the whole area.",
    "summary": "War Cry stuns and hits an area, strong late and good on bosses. Mana hungry and an endgame table only. Second-pass rating, lower confidence.",
    "pros": [
     "Stuns and area damage",
@@ -1117,6 +1130,7 @@
     "druid_fire_guide"
    ],
    "identity": "Fissure, Firestorm and Molten Boulder.",
+   "playStyle": "Fights from range with fire and boulders.",
    "summary": "Easy early with strong area damage and cheap points. Fire immunes and mana limit it. Second-pass rating, lower confidence.",
    "pros": [
     "Simple early",
@@ -1188,6 +1202,7 @@
     "druid_tornado_endgame90"
    ],
    "identity": "Endgame tornado caster.",
+   "playStyle": "Fights from range with tornadoes.",
    "summary": "Random hits at a distance with strong sustained damage. Random aim and heavy mana use, endgame table only. Second-pass rating, lower confidence.",
    "pros": [
     "Ranged random hits",
@@ -1274,6 +1289,7 @@
    ],
    "defaultVariant": "sololeveling_paladin_start",
    "identity": "Every Paladin skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "Skill orders kept as data; no single style.",
    "summary": "Four Paladin skill and stat orders taken from a public leveling bot: its opening, the hammer build and the smite build. Each is a plan from level 2. Unproven: nothing here replaces the standard Paladin plans.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1370,6 +1386,7 @@
    ],
    "defaultVariant": "sololeveling_sorceress_start",
    "identity": "Every Sorceress skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "Skill orders kept as data; no single style.",
    "summary": "Skill and stat orders taken from a public leveling bot: a lightning opening, its fire leveling plan and four endgame builds, each applied from level 2. Unproven: the lightning-line Chain Lightning build is left out because the fighter blocks it.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1460,6 +1477,7 @@
    ],
    "defaultVariant": "sololeveling_necromancer_start",
    "identity": "Every Necromancer skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "Skill orders kept as data; no single style.",
    "summary": "Skill and stat orders taken from a public leveling bot: a Teeth opening, a bone and curse leveling plan, a summoner, a bone final and a poison final. Unproven: a level 18 boss test did not separate any necromancer plan.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1544,6 +1562,7 @@
    ],
    "defaultVariant": "sololeveling_amazon_start",
    "identity": "Every Amazon skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "Skill orders kept as data; no single style.",
    "summary": "Skill and stat orders taken from a public leveling bot: a fire arrow opening, a javelin leveling plan and two final builds, each applied from level 2. Unproven: most final-build skills are out of reach before level 30.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1622,6 +1641,7 @@
    ],
    "defaultVariant": "sololeveling_assassin_start",
    "identity": "Every Assassin skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "Skill orders kept as data; no single style.",
    "summary": "Skill and stat orders taken from a public leveling bot: a fire blast opening, a leveling plan and the trap final build, each applied from level 2. Unproven: the sentry and shadow skills are out of reach before level 30.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1712,6 +1732,7 @@
    ],
    "defaultVariant": "sololeveling_barbarian_start",
    "identity": "Every Barbarian skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "Skill orders kept as data; no single style.",
    "summary": "Skill and stat orders taken from a public leveling bot: a melee opening, a war cry leveling plan and three final builds, each applied from level 2. Unproven: several of the final builds live on shouts, not melee.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1808,6 +1829,7 @@
    ],
    "defaultVariant": "sololeveling_druid_start",
    "identity": "Every Druid skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "Skill orders kept as data; no single style.",
    "summary": "Skill and stat orders taken from a public leveling bot: a fire opening, a wind leveling plan and four final builds, each applied from level 2. Unproven: our fighter has no werewolf rotation, so the two shapeshift orders only buy the points.",
    "pros": [
     "Every skill order comes from a public bot",

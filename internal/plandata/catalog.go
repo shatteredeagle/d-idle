@@ -68,19 +68,32 @@ type VariantDef struct {
 
 // Build is one real build: its text, its ratings and the plan tables that implement it.
 type Build struct {
-	ID                  string               `json:"id"`
-	Name                string               `json:"name"`
-	Class               string               `json:"class"`
-	Tables              []string             `json:"tables"`
-	Variants            []VariantDef         `json:"variants"`
-	DefaultVariant      string               `json:"defaultVariant"`
-	Identity            string               `json:"identity"`
+	ID             string       `json:"id"`
+	Name           string       `json:"name"`
+	Class          string       `json:"class"`
+	Tables         []string     `json:"tables"`
+	Variants       []VariantDef `json:"variants"`
+	DefaultVariant string       `json:"defaultVariant"`
+	Identity       string       `json:"identity"`
+	// PlayStyle is one plain line on how the hero fights ("Fights from range."); empty when not written. No strength words.
+	PlayStyle           string               `json:"playStyle,omitempty"`
 	Summary             string               `json:"summary"`
 	Pros                []string             `json:"pros"`
 	Cons                []string             `json:"cons"`
 	Ratings             map[string]Rating    `json:"ratings"`
 	DefenseByDifficulty *DefenseByDifficulty `json:"defenseByDifficulty,omitempty"`
 	ThresholdsRef       string               `json:"thresholdsRef"`
+}
+
+// ProofLine is the one-line proof of the build for the header chip: empty until a rating of it comes from a named
+// measured scenario (Source "measured"); it never counts or guesses.
+func (b *Build) ProofLine() string {
+	for _, r := range b.Ratings {
+		if r.Source == SourceMeasured {
+			return "Measured on played heroes."
+		}
+	}
+	return ""
 }
 
 // Uncovered is a plan table that deliberately has no catalogue build, with the reason.
