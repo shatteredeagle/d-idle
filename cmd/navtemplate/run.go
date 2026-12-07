@@ -360,11 +360,15 @@ func runCmd(args []string) error {
 	return nil
 }
 
-// presetTargets: warps and open runs on the four edge lines of a preset DS1 (exits to neighbouring levels).
-func presetTargets(c *coll) []target {
+// presetTargets: warps and, when the level has border links (edges), open runs on the four edge lines of a preset
+// DS1 (exits to neighbouring levels).
+func presetTargets(c *coll, edges bool) []target {
 	var ts []target
 	g := c.grid(vWorstOpen)
 	for _, s := range []int{1, 2, 4, 8} {
+		if !edges {
+			break
+		}
 		line := edgeLine(c, s)
 		for k, r := range runsOn(g, line) {
 			ts = append(ts, target{Name: fmt.Sprintf("%s%d", sideNames[s], k), Key: sideNames[s], Cells: runCells(line, r)})
@@ -545,7 +549,7 @@ func walkPreset(l *lib, sum *summary, lv levelRow, p *prestRow, row, suffix stri
 		if err != nil {
 			res.Reason, res.Detail = "unreadable", err.Error()
 		} else {
-			ts := presetTargets(c)
+			ts := presetTargets(c, !lv.warpOnly())
 			res.Targets = len(ts)
 			res.Reason, res.Detail = classify(c, ts, true)
 			if res.Reason == reasonPocket {
