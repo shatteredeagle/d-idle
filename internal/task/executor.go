@@ -356,9 +356,12 @@ func (e *Executor) Tick(ctx context.Context, p Planner) (Result, error) {
 		}
 	}
 	e.inserted = live
-	if len(live) == 0 {
-		e.insDepth = 0
-	}
+	// The splice depth bounds one tick's chain (Ready of the gate, then chores, then the walk home). Carried over while a
+	// spliced step stayed unsatisfied it only grew: a gate that spliced its chores twice in one tick left the depth at the
+	// cap, the chores step in the field could no longer splice the walk home and the chunk parked "chores run in town" 7
+	// times (V lab level.fresh-andariel-sorc-a seed 2712, 2026-12-07, card casterrestock). Splices are deduplicated by
+	// step id (handleFault), so the queue stays bounded without the carry-over.
+	e.insDepth = 0
 	var (
 		n           Node
 		ev          Evidence
@@ -685,14 +688,21 @@ func (e *Executor) handleFault(plan Plan, s Step, f *Fault, r Result) Result {
 	r.Kind, r.Code, r.Hold = f.Kind, f.Code, f.Hold
 	pol := e.Policy.norm()
 	if len(f.Insert) > 0 && e.insDepth < pol.MaxInsert && !e.givenUp(f.Insert) {
-		e.insDepth++
+		// A prerequisite already queued is not spliced again: inserted steps are picked first, so when the faulting step is
+		// picked the queued one is not needed and splicing it again only repeats the tick. Nothing new to splice falls
+		// through to the hold or fail path below.
 		front := make([]Node, 0, len(f.Insert)+len(e.inserted))
 		for _, is := range f.Insert {
-			front = append(front, Node{Step: is})
+			if !e.isInserted(is.ID) {
+				front = append(front, Node{Step: is})
+			}
 		}
-		e.inserted = append(front, e.inserted...) // prerequisites of a prerequisite run first
-		r.Outcome = OutInserted
-		return r
+		if len(front) > 0 {
+			e.insDepth++
+			e.inserted = append(front, e.inserted...) // prerequisites of a prerequisite run first
+			r.Outcome = OutInserted
+			return r
+		}
 	}
 	if f.Hold { // a hold is no failure: nothing is counted and the group is never escaped or blocked by it
 		r.Outcome = OutRetry
