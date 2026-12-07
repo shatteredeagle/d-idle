@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- sevenfix: restore seven_tombs requires summoner (V lab 2026-11-23) <!--sg:agent/sevenfix-->
 - questgatefix: board gates match the game (rite_of_passage, terrors_end, seven_tombs) <!--sg:agent/questgatefix-->
 - Merge branch 'main' into questgates <!--sg:agent/questgates-->
 - slpaths: SoloLeveling and SoloPlay Act 2 to 5 paths against our quest board chains <!--sg:agent/slpaths-->

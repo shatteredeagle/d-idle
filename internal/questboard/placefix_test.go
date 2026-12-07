@@ -21,10 +21,10 @@ func TestSevenTombsOpensOnTheStaffMade(t *testing.T) {
 	if c := chunk(view(t, b, in)["seven_tombs"], "duriel"); c.State == Locked {
 		t.Fatalf("Staff in the pack, word 0x0c78: duriel = %s %q, want open", c.State, c.Why)
 	}
-	// The Summoner is only a recommended order (softAfter, inferred; docs/research/quest-gates-vs-game-2026-12-07.md).
+	// The Summoner still gates it on exact evidence.
 	f[0]["summoner"] = done(TierProxy)
-	if c := chunk(view(t, b, in)["seven_tombs"], "duriel"); c.State == Locked {
-		t.Errorf("Summoner on a proxy: duriel = %s %q, want open", c.State, c.Why)
+	if c := chunk(view(t, b, in)["seven_tombs"], "duriel"); c.State != Locked || !strings.Contains(c.Why, "Summoner") {
+		t.Errorf("Summoner on a proxy: duriel = %s %q, want locked", c.State, c.Why)
 	}
 }
 
