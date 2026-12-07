@@ -321,6 +321,7 @@ docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesig
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/imbue-socket-verbs-feasibility-2026-12-07.md  credit-runner  imbuesock
 docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
