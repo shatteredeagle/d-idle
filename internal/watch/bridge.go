@@ -123,6 +123,10 @@ func (g *GoalsOrders) OnGoalEvent(ev goals.Event) {
 		if first {
 			g.Hub.Activity(KindRecovery, "back after dying")
 		}
+	case goals.EvRewardPaid:
+		if line := RewardPaidLine(ev.Message, ev.Quest); line != "" {
+			g.Hub.Say(line)
+		}
 	case goals.EvQuest:
 		// A finished quest marks its area cleared on the map (Normal only: the map is the Normal Act 1 map; U whether
 		// "done" can precede the boss kill for the quest word, the boss quests read Done when the quest is complete).
