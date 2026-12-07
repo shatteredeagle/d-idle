@@ -321,6 +321,7 @@ docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesig
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/imbue-socket-verbs-feasibility-2026-12-07.md  credit-runner  imbuesock
 docs/research/macos-bundle-2026-12-03.md  credit-runner  macresearch
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
@@ -422,9 +423,13 @@ internal/combat/staticboss.go  credit-runner  staticboss
 internal/combat/staticboss_test.go  credit-runner  staticboss
 internal/combat/upkeep.go  live-agent  palskills
 internal/d2/  credit-runner  missilekind
+internal/d2dctl/item_service.go  pro-runner  itemsvc
+internal/d2dctl/item_service_test.go  pro-runner  itemsvc
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
+internal/d2dinput/itemservice.go  pro-runner  itemsvc
+internal/d2dinput/itemservice_test.go  pro-runner  itemsvc
 internal/d2dworld/border.go  credit-runner  navbot
 internal/d2dworld/border.go  credit-runner  navsweep
 internal/d2dworld/doors_test.go  credit-runner  navbot
@@ -451,6 +456,8 @@ internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_town.go  credit-runner  stalls
 internal/fidvendor  live-agent  fidprobe-vendor
+internal/input/itemservice.go  pro-runner  itemsvc
+internal/input/itemservice_test.go  pro-runner  itemsvc
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver

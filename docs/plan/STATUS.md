@@ -201,10 +201,12 @@
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
 | fid-sorc-upstream | deferred | - | `docs/probes/fid/fid-sorc-upstream.md` | - |
+| imbuesock | proposed | - | `docs/research/imbue-socket-verbs-feasibility-2026-12-07.md` | - |
 | m1-liveproof | deferred | drills | `docs/basics-audit.md`<br>`docs/basics-live.md`<br>`docs/primitives.md`<br>`docs/probes/basics/**`<br>`cmd/d2drill/**`<br>`internal/drill/**`<br>`docs/probes/drills/**` | `soak-slot:0` |
 | fid-teleport | deferred | - | `docs/probes/fid/fid-teleport.md` | - |
 | fid-lab-rebase | deferred | - | `docs/probes/fid/fid-lab-rebase.md` | - |
 | fid-quest-den-raven | deferred | - | `docs/probes/fid/fid-quest-den-raven.md` | - |
+| itemsvc | proposed | - | `internal/d2dctl/item_service.go`<br>`internal/d2dctl/item_service_test.go`<br>`internal/input/itemservice.go`<br>`internal/input/itemservice_test.go`<br>`internal/d2dinput/itemservice.go`<br>`internal/d2dinput/itemservice_test.go` | `fork-branch:didle/item-verbs` |
 | epic-act1 | proposed | - | `docs/epics/epic-act1.md` | - |
 | epic-act2 | proposed | - | `docs/epics/epic-act2.md` | - |
 | epic-act3 | proposed | - | `docs/epics/epic-act3.md` | - |
@@ -251,14 +253,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- ea2e5a15e 12-07 12:46 `Merge agent/navroot: Merge branch 'main' into navroot` (navroot)
-- f02fbfe6b 12-07 12:44 `Merge branch 'main' into navroot` (-)
-- adcfb7d57 12-07 12:39 `Merge agent/navid: navid: a preset barrel blocker takes the listed object's unit id so the sealed gate opens` (navid)
-- 107399925 12-07 12:11 `Merge agent/builddrift: Merge branch 'main' into builddrift` (builddrift)
-- 793318a8f 12-07 12:09 `Merge branch 'main' into builddrift` (-)
-- b2c3d4f2a 12-07 12:04 `Merge agent/sorcstandoff: sorcstandoff: card and diagnosis doc` (sorcstandoff)
-- e82f984f6 12-07 11:42 `Merge agent/sorcandy: sorcaheadhold: card keys` (sorcandy)
-- 25a07f56b 12-07 11:13 `Merge agent/chartsync: chartsync: Act 1 and combined fidelity charts follow the upstream-main refresh` (chartsync)
-- 0829204e0 12-07 11:09 `Merge remote-tracking branch 'origin/main' into agent/chartsync` (-)
-- 95ff797ac 12-07 11:09 `Merge agent/act345refresh: Merge branch 'main' into act345refresh` (act345refresh)
+- 23099ad78 12-07 13:14 `Merge agent/navledger: Merge branch 'main' into navledger` (navledger)
+- 9beffd43e 12-07 13:13 `Merge branch 'main' into navledger` (-)
+- 5da99c089 12-07 13:08 `Merge agent/itemsvc: Merge branch 'main' into itemsvc` (itemsvc)
+- b785fbdc3 12-07 13:06 `Merge branch 'main' into itemsvc` (-)
+- dc731ef37 12-07 12:56 `Merge agent/gameclock: Merge branch 'main' into gameclock` (gameclock)
+- adb17c50a 12-07 12:53 `Merge branch 'main' into gameclock` (-)
+- 3eb85f557 12-07 12:53 `Merge agent/imbuesock: Merge branch 'main' into imbuesock` (imbuesock)
+- 3d11db26c 12-07 12:51 `Merge branch 'main' into imbuesock` (-)
+- 82cb0d182 12-07 12:48 `Merge agent/imbuechoice: Merge branch 'main' into imbuechoice` (imbuechoice)
+- 835550e9c 12-07 12:47 `Merge branch 'main' into imbuechoice` (-)
 <!-- statusgen:end -->

@@ -307,7 +307,7 @@ func (r *Runner) pausedFight(ctx context.Context, snap *d2.Snapshot) {
 		r.carryOut(ctx, a)
 		return
 	}
-	fctx, cancel := gclock.WithTimeout(ctx, 15*time.Second)
+	fctx, cancel := gclock.ClockTimeout(ctx, r.e.Clock, 15*time.Second) // a fight slice: game time (card gameclock)
 	defer cancel()
 	if _, err := r.d.Fighter.Clear(fctx, ClearOpts{Radius: r.e.Tune.Bot.ClearRadius}); err != nil && fctx.Err() == nil {
 		r.e.Log.Warn("paused: fight failed", "err", err)
