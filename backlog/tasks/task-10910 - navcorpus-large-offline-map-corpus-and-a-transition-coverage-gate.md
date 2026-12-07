@@ -28,7 +28,7 @@ owns:
   - "tools/mac/navcorpus-mac.sh"
   - "docs/nav-corpus.md"
 evidence: "offline only, no canary judgement: TestTransitionCoverage on internal/nav/testdata/navcorpus in CI (go test -run TestTransitionCoverage ./internal/nav/), tools/navcorpus.sh gate on the full corpus"
-result: ""
+result: "navinfer collect -lite (no edge warps, MANIFEST.json, goto cell marked setup), tools/navcorpus.sh (gen on the Mac within capacity-mac.sh, fetch, unpack, gate, sample) and tools/mac/navcorpus-mac.sh (pack <seed>.tar.zst, 0.45 MB a seed), packed-seed loader, TestTransitionCoverage (every walkable row of the five tables, play entries only, reason codes, baseline regression with a serial retry) on a committed 20-seed sample (8 MB). Coverage, 24 complete old seeds: act 1..5 94.9/94.1/80.3/61.7/90.0 %, all 88.3 % of 12487 pairs (31 seeds incl. partial: 80.0 %). First 100 lite seeds (900001..900100) started on the M4 as labrun job 20261207-151649-33a940-420fe5 (TTL 12 h), waiting for a free slot; no lite seed measured yet. Offline only, NOT verified live. Build-specific: none."
 exclusive: []
 contracts: []
 ---
@@ -41,8 +41,8 @@ Why: the offline proof of the nav executor rests on 31 recorded seeds made by `n
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 navinfer collect -lite (no edge warps, MANIFEST.json) and tools/navcorpus.sh + tools/mac/navcorpus-mac.sh (gen on the Mac within capacity-mac.sh, pack .tar.zst, fetch, unpack, gate, sample)
-- [ ] #2 TestTransitionCoverage: every walkable row of act1..act5 from every play entry on every seed, per-act table, reason codes, fails when a pair of the baseline regresses; runs on the committed sample in CI
-- [ ] #3 docs/nav-corpus.md: format, where it lives, how to add seeds, how the gate works, seeds per hour, coverage per act before (31 seeds) and after the first batch if it finished
-- [ ] #4 first batch of 100 new seeds started on the M4 with a TTL (job id in the result)
+- [x] #1 navinfer collect -lite (no edge warps, MANIFEST.json) and tools/navcorpus.sh + tools/mac/navcorpus-mac.sh (gen on the Mac within capacity-mac.sh, pack .tar.zst, fetch, unpack, gate, sample)
+- [x] #2 TestTransitionCoverage: every walkable row of act1..act5 from every play entry on every seed, per-act table, reason codes, fails when a pair of the baseline regresses; runs on the committed sample in CI
+- [x] #3 docs/nav-corpus.md: format, where it lives, how to add seeds, how the gate works, seeds per hour, coverage per act before (31 seeds) and after the first batch if it finished
+- [x] #4 first batch of 100 new seeds started on the M4 with a TTL (job id in the result)
 <!-- AC:END -->
